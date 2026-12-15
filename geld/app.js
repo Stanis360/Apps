@@ -1,7 +1,7 @@
 // Eigenständige Geld-App. Die Bausteine liegen in js/ (geld.js, db.js, ui.js …).
 import { db, DEMO } from "./js/db.js";
 import { zustand, h, datum, uhrzeit, toast, versuch, leer, pfeil } from "./js/ui.js";
-import { geldKonfigurieren, aboBuchen, geldHinweise, viewGeld, viewBuchungen, viewRechnungen, viewAbos, viewKasse } from "./js/geld.js";
+import { geldKonfigurieren, aboBuchen, viewGeld, viewBuchungen, viewRechnungen, viewAbos, viewKasse } from "./js/geld.js";
 import { wiederherstellen, endgueltigLoeschen, tageUebrig, aufraeumen, AUFBEWAHRUNG_TAGE } from "./js/papierkorb.js";
 import { sicherungErstellen, sicherungEinspielen, letzteSicherung } from "./js/sicherung.js";
 
@@ -126,8 +126,9 @@ async function viewMehr() {
 //  Router
 // ---------------------------------------------------------------------
 async function viewStart() {
-  const [v, hinweise] = await Promise.all([viewGeld(), geldHinweise().catch(() => "")]);
-  return { ...v, titel: NAME, html: sicherungsErinnerung() + hinweise + v.html };
+  // Startseite: oben nur Zahlen und offene Rechnungen. Die Sicherungs-Erinnerung steht ganz unten.
+  const v = await viewGeld();
+  return { ...v, titel: NAME, html: v.html + sicherungsErinnerung() };
 }
 const ROUTEN = { geld: viewStart, buchungen: viewBuchungen, rechnungen: viewRechnungen, abos: viewAbos, kasse: viewKasse, mehr: viewMehr };
 

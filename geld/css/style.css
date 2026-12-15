@@ -367,3 +367,17 @@ h2 .betrag { font-size: 14px; letter-spacing: 0; }
 .klein-text { font-size: 13px; padding: 2px; }
 .suche.abstand-oben { margin-top: 12px; }
 .tabs a { font-size: 11px; }
+
+/* ---------- Übersicht: große Zahlen, "Mehr Zahlen" zum Aufklappen ---------- */
+.kacheln.gross .kachel { padding: 16px; }
+.kacheln.gross .kachel small { font-size: 14px; }
+.kacheln.gross .kachel b { font-size: 24px; }
+.mehr-zahlen { margin-top: 20px; }
+.mehr-zahlen > summary {
+  cursor: pointer; list-style: none; text-align: center; padding: 12px; border-radius: var(--radius);
+  color: var(--primaer); font-weight: 600; background: var(--karte); box-shadow: 0 1px 2px rgba(16,24,40,.06);
+}
+.mehr-zahlen > summary::-webkit-details-marker { display: none; }
+.mehr-zahlen > summary::after { content: " ▾"; }
+.mehr-zahlen[open] > summary::after { content: " ▴"; }
+.mehr-zahlen > .karte:first-of-type { margin-top: 12px; }
