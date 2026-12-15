@@ -518,7 +518,6 @@ export async function viewGeld() {
   const schulden = rechnungen.filter((r) => r.richtung === "eingang" && !r.bezahlt_am).sort(nachFaellig);
   const aktiveAbos = abos.filter(aboAktiv);
   const aboKosten = aktiveAbos.filter((a) => (a.richtung || "aus") === "aus").reduce((s, a) => s + proMonat(a), 0);
-  const baldAbos = aktiveAbos.map((a) => ({ ...a, n: aboNaechste(a) })).filter((a) => a.n && tageBis(a.n) <= 14).sort((a, b) => a.n.localeCompare(b.n));
   const kuendigen = aktiveAbos.filter((a) => a.kuendbar_bis && !a.gekuendigt_zum && tageBis(a.kuendbar_bis) >= 0 && tageBis(a.kuendbar_bis) <= 30);
   const kasse = kassenstand(buchungen);
   const ohneBeleg = aus.filter((b) => !b.beleg && !b.rechnung_id && !b.abo_id && Number(b.betrag) >= 10).length;
@@ -528,52 +527,44 @@ export async function viewGeld() {
     aktion: ["＋", () => buchungFormular()],
     html: `
       ${reiterHtml("geld")}
+      ${periodeHtml()}
+      <div class="kacheln zwei gross">
+        <a class="kachel" href="#/buchungen" data-filter-setzen="ein"><small>Einnahmen</small><b class="betrag ein">${money(sEin)}</b></a>
+        <a class="kachel" href="#/buchungen" data-filter-setzen="aus"><small>Ausgaben</small><b class="betrag aus">${money(sAus)}</b></a>
+      </div>
+
+      <h2>Muss ich zahlen (${schulden.length}) <b class="betrag aus">${money(summe(schulden))}</b></h2>
+      <div class="karte liste" id="schulden">${schulden.slice(0, 5).map(rechnungZeile).join("") || leer("Nichts offen")}
+        ${schulden.length > 5 ? `<a class="zeile mehr-zeile" href="#/rechnungen">Alle ${schulden.length} anzeigen ${pfeil}</a>` : ""}</div>
+
+      <h2>Bekomme ich noch (${forderungen.length}) <b class="betrag ein">${money(summe(forderungen))}</b></h2>
+      <div class="karte liste" id="forderungen">${forderungen.slice(0, 5).map(rechnungZeile).join("") || leer("Alles bezahlt")}
+        ${forderungen.length > 5 ? `<a class="zeile mehr-zeile" href="#/rechnungen">Alle ${forderungen.length} anzeigen ${pfeil}</a>` : ""}</div>
+
+      ${kuendigen.length ? `<h2>Kündigen bis</h2><div class="karte liste">${kuendigen.map((a) => aboZeile(a)).join("")}</div>` : ""}
+
       <div class="schnell vier">
         <button class="btn primaer" data-neu="aus">− Ausgabe</button>
         <button class="btn primaer" data-neu="ein">＋ Einnahme</button>
         <button class="btn" data-neu="rechnung">🧾 Rechnung</button>
         <button class="btn" data-neu="abo">🔁 Abo</button>
       </div>
-      ${periodeHtml()}
-      <div class="kacheln">
-        <a class="kachel" href="#/buchungen" data-filter-setzen="ein"><small>Einnahmen</small><b class="betrag ein">${money(sEin)}</b></a>
-        <a class="kachel" href="#/buchungen" data-filter-setzen="aus"><small>Ausgaben</small><b class="betrag aus">${money(sAus)}</b></a>
-        <a class="kachel" href="#/buchungen" data-filter-setzen="alle"><small>${ergebnis >= 0 ? "Gewinn" : "Verlust"}</small><b class="betrag ${ergebnis >= 0 ? "ein" : "aus"}">${money(ergebnis)}</b></a>
-      </div>
-      ${ust || vst ? `
-      <div class="karte summe">
-        <div><span>Umsatzsteuer eingenommen</span><b>${money(ust)}</b></div>
-        <div><span>Vorsteuer bezahlt</span><b>${money(vst)}</b></div>
-        <div class="gesamt"><span>${ust - vst >= 0 ? "ans Finanzamt (ca.)" : "Erstattung (ca.)"}</span><b>${money(Math.abs(ust - vst))}</b></div>
-      </div>` : ""}
-      ${ohneBeleg ? `<a class="hinweis-karte" href="#/buchungen">📎 ${ohneBeleg} Ausgabe${ohneBeleg === 1 ? "" : "n"} ab 10 € ohne Beleg-Foto in diesem Zeitraum <b>ansehen ›</b></a>` : ""}
 
-      <h2>Kasse <a class="btn klein" href="#/kasse">Kassenbuch ›</a></h2>
-      <a class="karte kasse-karte" href="#/kasse"><span>💶 Bargeld in der Kasse</span><b class="${kasse < 0 ? "betrag aus" : ""}">${money(kasse)}</b></a>
-
-      <h2>${opt.werkstatt ? "Kunden schulden dir" : "Du bekommst noch"} (${forderungen.length}) <b class="betrag ein">${money(summe(forderungen))}</b></h2>
-      <div class="karte liste" id="forderungen">${forderungen.slice(0, 6).map(rechnungZeile).join("") || leer("Alle Kundenrechnungen sind bezahlt 🎉")}
-        ${forderungen.length > 6 ? `<a class="zeile mehr-zeile" href="#/rechnungen">Alle ${forderungen.length} anzeigen ${pfeil}</a>` : ""}</div>
-
-      <h2>Du musst bezahlen (${schulden.length}) <b class="betrag aus">${money(summe(schulden))}</b></h2>
-      <div class="karte liste" id="schulden">${schulden.slice(0, 6).map(rechnungZeile).join("") || leer("Keine offenen Rechnungen")}
-        ${schulden.length > 6 ? `<a class="zeile mehr-zeile" href="#/rechnungen">Alle ${schulden.length} anzeigen ${pfeil}</a>` : ""}</div>
-
-      <h2>Abos & Verträge <a class="btn klein" href="#/abos">Alle ›</a></h2>
-      <div class="karte liste">
-        <a class="zeile" href="#/abos"><div class="inhalt"><strong>${money(aboKosten)} pro Monat</strong>
-          <small>${aktiveAbos.length} laufende${aktiveAbos.length === 1 ? "s Abo" : " Abos"} · ${money(aboKosten * 12)} im Jahr</small></div>${pfeil}</a>
-        ${kuendigen.map((a) => aboZeile(a)).join("")}
-        ${baldAbos.filter((a) => !kuendigen.some((k) => k.id === a.id)).slice(0, 4).map((a) => aboZeile(a)).join("")}
-      </div>
-
-      ${aus.length ? `<h2>Ausgaben nach Kategorie</h2><div class="karte balken-liste">${balkenHtml(nachKategorie(aus), "aus")}</div>` : ""}
-      ${ein.length ? `<h2>Einnahmen nach Kategorie</h2><div class="karte balken-liste">${balkenHtml(nachKategorie(ein), "ein")}</div>` : ""}
-      ${!buchungen.length ? `<div class="karte text-block"><p><b>So geht's los:</b></p><ol class="schritte">
-        <li><b>Abos eintragen</b> (Handy, Strom, Software …) – die Zahlungen bucht die App dann automatisch.</li>
-        <li><b>Bargeld zählen</b> unter „Kasse“, damit der Anfangsbestand stimmt.</li>
-        <li>Jede <b>Barausgabe</b> mit „− Ausgabe“ erfassen und den Kassenzettel fotografieren.</li>
-        <li><b>Rechnungen</b> eintragen${opt.werkstatt ? " – Kundenrechnungen gehen auch direkt aus einem Auftrag" : ", die du schreibst oder bekommst"}.</li></ol></div>` : ""}
+      <details class="mehr-zahlen">
+        <summary>Mehr Zahlen</summary>
+        <div class="karte summe">
+          <div><span>${ergebnis >= 0 ? "Gewinn" : "Verlust"}</span><b class="betrag ${ergebnis >= 0 ? "ein" : "aus"}">${money(ergebnis)}</b></div>
+          ${ust || vst ? `
+          <div><span>MwSt. eingenommen</span><b>${money(ust)}</b></div>
+          <div><span>MwSt. bezahlt</span><b>${money(vst)}</b></div>
+          <div><span>${ust - vst >= 0 ? "Steuer zu zahlen (ca.)" : "Steuer zurück (ca.)"}</span><b>${money(Math.abs(ust - vst))}</b></div>` : ""}
+          <div><span>Bargeld in der Kasse</span><b class="${kasse < 0 ? "betrag aus" : ""}">${money(kasse)}</b></div>
+          <div><span>Abos pro Monat</span><b>${money(aboKosten)}</b></div>
+          ${ohneBeleg ? `<div><span>Ausgaben ohne Beleg</span><b>${ohneBeleg}</b></div>` : ""}
+        </div>
+        ${aus.length ? `<h2>Ausgaben nach Kategorie</h2><div class="karte balken-liste">${balkenHtml(nachKategorie(aus), "aus")}</div>` : ""}
+        ${ein.length ? `<h2>Einnahmen nach Kategorie</h2><div class="karte balken-liste">${balkenHtml(nachKategorie(ein), "ein")}</div>` : ""}
+      </details>
     `,
     nachher(root) {
       periodeAktivieren(root);
