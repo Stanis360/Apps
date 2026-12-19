@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Geld</title>
-  <meta name="theme-color" content="#0f5c45">
+  <meta name="theme-color" content="#0f5c45" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b1b19" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,10 +14,6 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    :root { --primaer: #0f5c45; }
-    @media (prefers-color-scheme: dark) { :root { --primaer: #4fbf93; } }
-  </style>
 </head>
 <body>
   <!-- Login -->
@@ -39,19 +36,19 @@
   <!-- App -->
   <div id="app" hidden>
     <header class="kopf">
-      <a id="zurueck" class="kopf-knopf" href="#" hidden aria-label="Zurück">‹</a>
+      <a id="zurueck" class="kopf-knopf" href="#" hidden aria-label="Zurück" data-icon="links"></a>
       <h1 id="titel"></h1>
       <button id="aktion" class="kopf-knopf rechts" hidden></button>
     </header>
     <div id="demo-banner" class="demo-banner" hidden>Demo-Modus – Daten nur auf diesem Gerät</div>
     <main id="inhalt"></main>
     <nav class="tabs">
-      <a href="#/geld" data-tab="geld"><span>📊</span>Übersicht</a>
-      <a href="#/buchungen" data-tab="buchungen"><span>📒</span>Buchungen</a>
-      <a href="#/rechnungen" data-tab="rechnungen"><span>🧾</span>Rechnungen</a>
-      <a href="#/abos" data-tab="abos"><span>🔁</span>Abos</a>
-      <a href="#/kasse" data-tab="kasse"><span>💶</span>Kasse</a>
-      <a href="#/mehr" data-tab="mehr"><span>⚙️</span>Mehr</a>
+      <a href="#/geld" data-tab="geld"><span data-icon="uebersicht"></span>Übersicht</a>
+      <a href="#/buchungen" data-tab="buchungen"><span data-icon="buchungen"></span>Buchungen</a>
+      <a href="#/rechnungen" data-tab="rechnungen"><span data-icon="rechnung"></span>Rechnungen</a>
+      <a href="#/abos" data-tab="abos"><span data-icon="abo"></span>Abos</a>
+      <a href="#/kasse" data-tab="kasse"><span data-icon="kasse"></span>Kasse</a>
+      <a href="#/mehr" data-tab="mehr"><span data-icon="mehr"></span>Mehr</a>
     </nav>
   </div>
 

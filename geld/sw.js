@@ -1,8 +1,8 @@
 // Service Worker der Geld-App: speichert nur die App-Dateien zwischen. Daten kommen live aus der Datenbank.
-const VERSION = "geld-v2";
+const VERSION = "geld-v3";
 const DATEIEN = [
   "./", "index.html", "config.js", "app.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png",
-  "css/style.css", "js/db.js", "js/ui.js", "js/geld.js", "js/papierkorb.js", "js/sicherung.js",
+  "css/style.css", "js/db.js", "js/ui.js", "js/icons.js", "js/geld.js", "js/papierkorb.js", "js/sicherung.js",
   "vendor/supabase.js", "vendor/jszip.min.js",
 ];
 

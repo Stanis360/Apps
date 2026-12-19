@@ -159,7 +159,32 @@ function demoBackend() {
     save("termine", [{ id: crypto.randomUUID(), kunde_id: k.id, fahrzeug_id: f.id, beginn: termin.toISOString(), dauer_min: 90, titel: "Reifenwechsel auf Sommerreifen", notizen: "Reifen eingelagert", erledigt: false, created_at: new Date().toISOString() }]);
   }
 
-  // Beispiel-Daten für den Geld-Bereich
+  // Beispiel-Daten für die eigenständige Geld-App (Fliesen, Pflaster, Naturstein)
+  if (APP === "geld" && !localStorage.getItem(key("init_geld"))) {
+    localStorage.setItem(key("init_geld"), "1");
+    const tag = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+    const neu = (o) => ({ id: crypto.randomUUID(), created_at: new Date().toISOString(), ...o });
+    const jahr = new Date().getFullYear();
+    const r1 = neu({ richtung: "ausgang", nummer: jahr + "-001", partner: "Familie Huber", datum: tag(-20), faellig: tag(-6), betrag: 2480, mwst: 19, kategorie: "Rechnung / Auftrag", text: "Bad fliesen, 18 m²" });
+    const r2 = neu({ richtung: "eingang", nummer: "RE-48812", partner: "Fliesenhandel Berger", datum: tag(-4), faellig: tag(10), betrag: 1214.2, mwst: 19, kategorie: "Material", text: "Feinsteinzeug 60×60, Fliesenkleber" });
+    const r3 = neu({ richtung: "ausgang", nummer: jahr + "-002", partner: "Gasthof Mair", datum: tag(-3), faellig: tag(-3), betrag: 180, mwst: 19, kategorie: "Rechnung / Auftrag", text: "Pflaster Einfahrt ausgebessert", bezahlt_am: tag(-3), zahlungsart: "bar" });
+    save("rechnungen", [r1, r2, r3]);
+    save("abos", [
+      neu({ name: "Buchhaltungs-Software", anbieter: "Softwarefirma", betrag: 49, intervall: "monat", beginn: tag(5), naechste: tag(5), zahlungsart: "lastschrift", richtung: "aus", mwst: 19, kategorie: "Abos & Software", auto_buchen: true, kuendbar_bis: tag(20) }),
+      neu({ name: "Handyvertrag", anbieter: "Telefonanbieter", betrag: 29.99, intervall: "monat", beginn: tag(12), naechste: tag(12), zahlungsart: "lastschrift", richtung: "aus", mwst: 19, kategorie: "Telefon & Internet", auto_buchen: true }),
+      neu({ name: "Betriebshaftpflicht", anbieter: "Versicherung", betrag: 420, intervall: "jahr", beginn: tag(80), naechste: tag(80), zahlungsart: "lastschrift", richtung: "aus", mwst: 0, kategorie: "Versicherung", auto_buchen: true }),
+    ]);
+    save("buchungen", [
+      neu({ datum: tag(-25), richtung: "ein", betrag: 200, mwst: 0, kategorie: "Anfangsbestand", text: "Anfangsbestand", zahlungsart: "bar" }),
+      neu({ datum: tag(-3), richtung: "ein", betrag: 180, mwst: 19, kategorie: "Rechnung / Auftrag", text: "Rechnung " + r3.nummer + " · Pflaster Einfahrt ausgebessert", partner: r3.partner, zahlungsart: "bar", rechnung_id: r3.id }),
+      neu({ datum: tag(-2), richtung: "aus", betrag: 23.49, mwst: 19, kategorie: "Material", text: "Fugenmasse & Silikon", partner: "Baumarkt", zahlungsart: "bar" }),
+      neu({ datum: tag(-1), richtung: "aus", betrag: 8.8, mwst: 7, kategorie: "Essen & Trinken", text: "Kaffee & Brotzeit", partner: "Bäckerei", zahlungsart: "bar" }),
+      neu({ datum: tag(-1), richtung: "aus", betrag: 74.3, mwst: 19, kategorie: "Auto & Tanken", text: "Diesel Transporter", partner: "Tankstelle", zahlungsart: "karte" }),
+      neu({ datum: tag(0), richtung: "ein", betrag: 40, mwst: 19, kategorie: "Verkauf", text: "Restplatten verkauft", zahlungsart: "bar" }),
+    ]);
+  }
+
+  // Beispiel-Daten für den Geld-Bereich der Werkstatt-App
   if (!localStorage.getItem(key("init_geld"))) {
     localStorage.setItem(key("init_geld"), "1");
     const tag = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };

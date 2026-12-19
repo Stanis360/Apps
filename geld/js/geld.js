@@ -3,6 +3,7 @@ import { db } from "./db.js";
 import { inPapierkorb } from "./papierkorb.js";
 import { csv } from "./sicherung.js";
 import { zustand, sperren, h, money, datum, heute, tageBis, formular, toast, versuch, leer, pfeil, bildVerkleinern } from "./ui.js";
+import { ic } from "./icons.js";
 
 const render = () => zustand.render();
 
@@ -18,13 +19,13 @@ export function geldKonfigurieren(o) {
 //  Stammdaten
 // ---------------------------------------------------------------------
 export const ZAHLUNGSARTEN = {
-  bar: ["💶", "Bar"],
-  karte: ["💳", "Karte (EC/Kredit)"],
-  ueberweisung: ["🏦", "Überweisung"],
-  lastschrift: ["🔁", "Lastschrift"],
-  paypal: ["📱", "PayPal / online"],
+  bar: ["bar", "Bar"],
+  karte: ["karte", "Karte (EC/Kredit)"],
+  ueberweisung: ["bank", "Überweisung"],
+  lastschrift: ["abo", "Lastschrift"],
+  paypal: ["handy", "PayPal / online"],
 };
-const ZA_OPTIONEN = Object.entries(ZAHLUNGSARTEN).map(([k, [s, n]]) => [k, `${s} ${n}`]);
+const ZA_OPTIONEN = Object.entries(ZAHLUNGSARTEN).map(([k, [, n]]) => [k, n]);
 
 // [Name, Monate] – Woche wird gesondert gerechnet
 const INTERVALLE = {
@@ -162,7 +163,7 @@ async function belegZeigen(pfad) {
     <img src="${h(url)}" alt="Beleg">
     <div class="lightbox-leiste"><span>Beleg</span><span>
       <a class="btn klein" href="${h(url)}" target="_blank" rel="noopener">Öffnen</a>
-      <button class="btn klein" data-zu>✕</button></span></div>`;
+      <button class="btn klein" data-zu>Schließen</button></span></div>`;
   box.querySelector("[data-zu]").onclick = () => box.remove();
   box.querySelector("img").onclick = () => box.remove();
   document.body.append(box);
@@ -234,8 +235,8 @@ export async function buchungFormular(b, vorgabe = {}) {
     werte: w,
     setup(form) {
       form.elements.richtung.onchange = () => datalistSetzen(form, "kategorie", kategorien(form.elements.richtung.value));
-      if (b?.beleg) knopfEinfuegen(form, "📎 Beleg ansehen", () => belegZeigen(b.beleg));
-      if (b?.abo_id) knopfEinfuegen(form, "🔁 Zum Abo", () => { location.hash = "#/abos"; form.querySelector("[data-abbrechen]").click(); });
+      if (b?.beleg) knopfEinfuegen(form, "Beleg ansehen", () => belegZeigen(b.beleg));
+      if (b?.abo_id) knopfEinfuegen(form, "Zum Abo", () => { location.hash = "#/abos"; form.querySelector("[data-abbrechen]").click(); });
     },
     async speichern(d) {
       if (!(d.betrag > 0)) throw new Error("Bitte einen Betrag größer als 0 eingeben (Ausgabe oder Einnahme über „Art“ wählen)");
@@ -267,7 +268,7 @@ export async function rechnungFormular(r, vorgabe = {}) {
       { name: "partner", label: opt.werkstatt ? "Kunde / Lieferant" : "Von wem / an wen?", pflicht: true, vorschlaege: partner(w.richtung) },
       { name: "nummer", label: "Rechnungsnummer", halb: true },
       { name: "datum", label: "Rechnungsdatum", typ: "datum", pflicht: true, halb: true },
-      { name: "text", label: "Wofür?", platzhalter: "z.B. Inspektion M-AB 1234, Teilelieferung" },
+      { name: "text", label: "Wofür?", platzhalter: opt.werkstatt ? "z.B. Inspektion M-AB 1234, Teilelieferung" : "z.B. Bad fliesen, Materiallieferung" },
       { name: "betrag", label: "Betrag in € (brutto)", typ: "zahl", pflicht: true, halb: true },
       { name: "mwst", label: "MwSt. im Betrag", typ: "select", halb: true, optionen: MWST },
       { name: "faellig", label: "Zahlbar bis", typ: "datum", halb: true },
@@ -287,14 +288,14 @@ export async function rechnungFormular(r, vorgabe = {}) {
         if (!r && el.richtung.value === "eingang" && el.nummer.value === naechsteNummer(alle)) el.nummer.value = "";
       };
       if (!r?.bezahlt_am) {
-        knopfEinfuegen(form, "✓ Heute bezahlt", () => {
+        knopfEinfuegen(form, "Heute bezahlt", () => {
           el.bezahlt_am.value = heute();
           if (!el.zahlungsart.value) el.zahlungsart.value = "ueberweisung";
           toast("Datum eingetragen – jetzt „Speichern“");
         });
       }
-      if (r?.beleg) knopfEinfuegen(form, "📎 Rechnung ansehen", () => belegZeigen(r.beleg));
-      if (r?.auftrag_id) knopfEinfuegen(form, "📋 Zum Auftrag", () => { location.hash = "#/auftrag/" + r.auftrag_id; form.querySelector("[data-abbrechen]").click(); });
+      if (r?.beleg) knopfEinfuegen(form, "Rechnung ansehen", () => belegZeigen(r.beleg));
+      if (r?.auftrag_id) knopfEinfuegen(form, "Zum Auftrag", () => { location.hash = "#/auftrag/" + r.auftrag_id; form.querySelector("[data-abbrechen]").click(); });
     },
     async speichern(d) {
       if (!(d.betrag > 0)) throw new Error("Bitte einen Betrag größer als 0 eingeben");
@@ -317,7 +318,7 @@ async function aboFormular(a) {
   formular({
     titel: a ? a.name : "Neues Abo / Vertrag",
     felder: [
-      { name: "name", label: "Was?", pflicht: true, platzhalter: "z.B. Handyvertrag, Strom, Werkstatt-Software" },
+      { name: "name", label: "Was?", pflicht: true, platzhalter: opt.werkstatt ? "z.B. Handyvertrag, Strom, Werkstatt-Software" : "z.B. Handyvertrag, Strom, Buchhaltungs-Software" },
       { name: "anbieter", label: "Anbieter", halb: true, platzhalter: "z.B. Telekom", vorschlaege: eindeutig(alle.map((x) => x.anbieter)) },
       { name: "kategorie", label: "Kategorie", halb: true, vorschlaege: eindeutig([...KAT_AUS, ...alle.map((x) => x.kategorie)]) },
       { name: "betrag", label: "Betrag in €", typ: "zahl", pflicht: true, halb: true },
@@ -356,7 +357,7 @@ async function kasseZaehlen(stand, leerKasse) {
   const gezaehlt = geldZahl(t);
   if (isNaN(gezaehlt)) return toast("Das ist keine gültige Zahl", true);
   const diff = rund(gezaehlt - stand);
-  if (Math.abs(diff) < 0.005) return toast("✓ Kasse stimmt genau");
+  if (Math.abs(diff) < 0.005) return toast("Kasse stimmt genau");
   const kat = leerKasse ? "Anfangsbestand" : "Kassendifferenz";
   if (!leerKasse && !confirm(`Differenz: ${diff > 0 ? "+" : "−"}${money(Math.abs(diff))}\n\nAls Kassendifferenz buchen, damit der Kassenstand wieder stimmt?`)) return;
   await db.insert("buchungen", {
@@ -388,12 +389,12 @@ function periodeHtml() {
   const p = periode();
   return `
     <div class="woche-nav">
-      <button class="btn klein" data-periode="-1" aria-label="Zurück">‹</button>
+      <button class="btn klein" data-periode="-1" aria-label="Zurück">${ic("links")}</button>
       <div class="woche-titel">
         <strong>${h(p.label)}</strong>
         <small><button class="btn-text klein-text" data-periode-art="${zeitraum.art === "monat" ? "jahr" : "monat"}">${zeitraum.art === "monat" ? "ganzes Jahr zeigen" : "einzelne Monate zeigen"}</button></small>
       </div>
-      <button class="btn klein" data-periode="1" aria-label="Weiter">›</button>
+      <button class="btn klein" data-periode="1" aria-label="Weiter">${ic("rechts")}</button>
     </div>
     ${zeitraum.versatz ? `<div class="mitte"><button class="btn-text" data-periode="0">Zurück zu ${zeitraum.art === "monat" ? "diesem Monat" : "diesem Jahr"}</button></div>` : ""}`;
 }
@@ -408,13 +409,13 @@ function periodeAktivieren(root) {
 const vorzeichen = (b) => (b.richtung === "aus" ? "−" : "+");
 
 function buchungZeile(b, saldo) {
-  const [sym] = ZAHLUNGSARTEN[b.zahlungsart] || ["•"];
+  const [sym] = ZAHLUNGSARTEN[b.zahlungsart] || ["buchungen"];
   const titel = b.text || b.kategorie || (b.richtung === "ein" ? "Einnahme" : "Ausgabe");
   const info = [datum(b.datum), b.kategorie !== titel && b.kategorie, b.partner, b.abo_id && "Abo", b.rechnung_id && "Rechnung"].filter(Boolean).map(h);
-  if (b.beleg) info.push("📎");
+  if (b.beleg) info.push(ic("beleg", "inline"));
   return `
     <div class="zeile" data-buchung="${b.id}">
-      <div class="avatar ${b.richtung}">${sym}</div>
+      <div class="avatar">${ic(sym)}</div>
       <div class="inhalt"><strong>${h(titel)}</strong><small>${info.join(" · ")}</small></div>
       <div class="rechts">
         <b class="betrag ${b.richtung}">${vorzeichen(b)}${money(b.betrag)}</b>
@@ -436,13 +437,13 @@ function faelligBadge(r) {
 }
 function rechnungZeile(r) {
   const info = [r.nummer && "Nr. " + r.nummer, datum(r.datum), r.text].filter(Boolean).map(h);
-  if (r.beleg) info.push("📎");
+  if (r.beleg) info.push(ic("beleg", "inline"));
   return `
     <div class="zeile" data-rechnung="${r.id}">
-      <div class="avatar ${r.richtung === "ausgang" ? "ein" : "aus"}">🧾</div>
+      <div class="avatar">${ic("rechnung")}</div>
       <div class="inhalt"><strong>${h(r.partner || "—")}</strong><small>${info.join(" · ")}</small></div>
       <div class="rechts"><b>${money(r.betrag)}</b>${faelligBadge(r)}</div>
-      ${r.bezahlt_am ? "" : `<button class="btn klein" data-bezahlt="${r.id}" title="Als bezahlt markieren" aria-label="Als bezahlt markieren">✓</button>`}
+      ${r.bezahlt_am ? "" : `<button class="btn klein" data-bezahlt="${r.id}" title="Als bezahlt markieren" aria-label="Als bezahlt markieren">${ic("haken")}</button>`}
     </div>`;
 }
 function rechnungenAktivieren(root, rechnungen) {
@@ -473,7 +474,7 @@ function aboZeile(a) {
   const info = [iname, aktiv && naechste && `nächste ${kurzDatum(naechste)}`, a.anbieter, !a.auto_buchen && "wird nicht automatisch gebucht"].filter(Boolean).map(h);
   return `
     <div class="zeile${aktiv ? "" : " vorbei"}" data-abo="${a.id}">
-      <div class="avatar ${a.richtung || "aus"}">🔁</div>
+      <div class="avatar">${ic("abo")}</div>
       <div class="inhalt"><strong>${h(a.name)}</strong><small>${info.join(" · ")}</small></div>
       <div class="rechts">
         <b>${money(a.betrag)}</b>
@@ -524,7 +525,7 @@ export async function viewGeld() {
 
   return {
     titel: "Geld",
-    aktion: ["＋", () => buchungFormular()],
+    aktion: ["Neu", () => buchungFormular()],
     html: `
       ${reiterHtml("geld")}
       ${periodeHtml()}
@@ -544,14 +545,14 @@ export async function viewGeld() {
       ${kuendigen.length ? `<h2>Kündigen bis</h2><div class="karte liste">${kuendigen.map((a) => aboZeile(a)).join("")}</div>` : ""}
 
       <div class="schnell vier">
-        <button class="btn primaer" data-neu="aus">− Ausgabe</button>
-        <button class="btn primaer" data-neu="ein">＋ Einnahme</button>
-        <button class="btn" data-neu="rechnung">🧾 Rechnung</button>
-        <button class="btn" data-neu="abo">🔁 Abo</button>
+        <button class="btn primaer" data-neu="aus">${ic("minus")}Ausgabe</button>
+        <button class="btn primaer" data-neu="ein">${ic("plus")}Einnahme</button>
+        <button class="btn" data-neu="rechnung">${ic("rechnung")}Rechnung</button>
+        <button class="btn" data-neu="abo">${ic("abo")}Abo</button>
       </div>
 
       <details class="mehr-zahlen">
-        <summary>Mehr Zahlen</summary>
+        <summary>Mehr Zahlen${ic("runter")}</summary>
         <div class="karte summe">
           <div><span>${ergebnis >= 0 ? "Gewinn" : "Verlust"}</span><b class="betrag ${ergebnis >= 0 ? "ein" : "aus"}">${money(ergebnis)}</b></div>
           ${ust || vst ? `
@@ -570,7 +571,7 @@ export async function viewGeld() {
       periodeAktivieren(root);
       root.querySelectorAll("[data-neu]").forEach((b) => (b.onclick = () => {
         const art = b.dataset.neu;
-        if (art === "rechnung") return auswahl("Welche Rechnung?", [["ausgang", opt.werkstatt ? "🧾 An einen Kunden (ich bekomme Geld)" : "🧾 Ich habe sie geschrieben (ich bekomme Geld)"], ["eingang", opt.werkstatt ? "📥 Von einem Lieferanten (ich muss zahlen)" : "📥 Ich habe sie bekommen (ich muss zahlen)"]]).then((ri) => ri && rechnungFormular(null, { richtung: ri }));
+        if (art === "rechnung") return auswahl("Welche Rechnung?", [["ausgang", opt.werkstatt ? "An einen Kunden (ich bekomme Geld)" : "Ich habe sie geschrieben (ich bekomme Geld)"], ["eingang", opt.werkstatt ? "Von einem Lieferanten (ich muss zahlen)" : "Ich habe sie bekommen (ich muss zahlen)"]]).then((ri) => ri && rechnungFormular(null, { richtung: ri }));
         if (art === "abo") return aboFormular();
         buchungFormular(null, { richtung: art, ...(art === "ein" && KAT_EIN.includes("Barverkauf") ? { kategorie: "Barverkauf" } : {}) });
       }));
@@ -611,16 +612,17 @@ export async function viewBuchungen() {
   };
   return {
     titel: "Buchungen",
-    aktion: ["＋", () => buchungFormular()],
+    aktion: ["Neu", () => buchungFormular()],
     html: `
       ${reiterHtml("buchungen")}
       ${periodeHtml()}
       <div class="segment">
         ${[["alle", "Alle"], ["ein", "Einnahmen"], ["aus", "Ausgaben"], ["beleg", "Ohne Beleg"]].map(([k, l]) => `<button class="${buchFilter === k ? "an" : ""}" data-filter="${k}">${l}</button>`).join("")}
       </div>
-      <input type="search" class="suche abstand-oben" placeholder="Suche: Text, Kategorie, Ort, Betrag …" value="${h(buchSuche)}">
+      <input type="search" class="suche abstand-oben" placeholder="Suchen" aria-label="Suche nach Text, Kategorie, Ort oder Betrag" value="${h(buchSuche)}">
       <div id="bliste">${liste()}</div>
-      <button class="btn breit" data-export>⬇️ ${h(p.label)} als Excel-Tabelle (CSV) – z.B. für den Steuerberater</button>
+      <button class="btn breit" data-export>${ic("download")}${h(p.label)} als Excel-Tabelle (CSV)</button>
+      <p class="leise einleitung">Zum Beispiel für den Steuerberater</p>
     `,
     nachher(root) {
       periodeAktivieren(root);
@@ -672,7 +674,7 @@ export async function viewRechnungen() {
   const ueberfaellig = offen.filter((r) => r.faellig && tageBis(r.faellig) < 0);
   return {
     titel: "Rechnungen",
-    aktion: ["＋", () => rechnungFormular(null, { richtung: rechRichtung })],
+    aktion: ["Neu", () => rechnungFormular(null, { richtung: rechRichtung })],
     html: `
       ${reiterHtml("rechnungen")}
       <div class="segment">
@@ -686,9 +688,9 @@ export async function viewRechnungen() {
       <div class="filter-chips">
         ${[["offen", `Offen (${offen.length})`], ["bezahlt", "Bezahlt"], ["alle", "Alle"]].map(([k, l]) => `<button class="chip ${rechFilter === k ? "an" : ""}" data-rfilter="${k}">${l}</button>`).join("")}
       </div>
-      <div class="karte liste">${auswahl.map(rechnungZeile).join("") || leer(rechFilter === "offen" ? "Nichts offen 🎉" : "Keine Rechnungen")}</div>
-      <button class="btn primaer breit" data-neu>＋ ${rechRichtung === "ausgang" ? (opt.werkstatt ? "Rechnung an Kunden" : "Rechnung, die ich geschrieben habe") : "Rechnung, die ich bezahlen muss"}</button>
-      ${rechRichtung === "ausgang" && opt.werkstatt ? `<p class="leise einleitung">Tipp: Im Auftrag gibt es „🧾 Rechnung erstellen“ – dann sind Kunde und Betrag schon eingetragen.</p>` : ""}
+      <div class="karte liste">${auswahl.map(rechnungZeile).join("") || leer(rechFilter === "offen" ? "Nichts offen" : "Keine Rechnungen")}</div>
+      <button class="btn primaer breit" data-neu>${ic("plus")}${rechRichtung === "ausgang" ? (opt.werkstatt ? "Rechnung an Kunden" : "Rechnung, die ich geschrieben habe") : "Rechnung, die ich bezahlen muss"}</button>
+      ${rechRichtung === "ausgang" && opt.werkstatt ? `<p class="leise einleitung">Tipp: Im Auftrag gibt es „Rechnung erstellen“ – dann sind Kunde und Betrag schon eingetragen.</p>` : ""}
     `,
     nachher(root) {
       root.querySelectorAll("[data-richtung]").forEach((b) => (b.onclick = () => { rechRichtung = b.dataset.richtung; render(); }));
@@ -710,7 +712,7 @@ export async function viewAbos() {
   for (const a of aktiv.filter((x) => (x.richtung || "aus") === "aus")) gruppen[a.kategorie || "Ohne Kategorie"] = (gruppen[a.kategorie || "Ohne Kategorie"] || 0) + proMonat(a);
   return {
     titel: "Abos & Verträge",
-    aktion: ["＋", () => aboFormular()],
+    aktion: ["Neu", () => aboFormular()],
     html: `
       ${reiterHtml("abos")}
       <div class="kacheln zwei">
@@ -720,7 +722,7 @@ export async function viewAbos() {
       ${ertrag ? `<p class="leise einleitung">Regelmäßige Einnahmen: ${money(ertrag)} pro Monat</p>` : ""}
       <h2>Laufend (${aktiv.length})</h2>
       <div class="karte liste">${aktiv.map(aboZeile).join("") || leer("Noch keine Abos – z.B. Handy, Internet, Strom, Versicherung, Software")}</div>
-      <button class="btn primaer breit" data-neu>＋ Abo / Vertrag hinzufügen</button>
+      <button class="btn primaer breit" data-neu>${ic("plus")}Abo / Vertrag hinzufügen</button>
       ${Object.keys(gruppen).length > 1 ? `<h2>Kosten pro Monat nach Kategorie</h2><div class="karte balken-liste">${balkenHtml(Object.entries(gruppen).sort((a, b) => b[1] - a[1]), "aus")}</div>` : ""}
       ${beendet.length ? `<h2>Beendet (${beendet.length})</h2><div class="karte liste">${beendet.map(aboZeile).join("")}</div>` : ""}
       <p class="leise einleitung">Fällige Zahlungen trägt die App automatisch als Ausgabe ein (am Tag der Abbuchung, sobald die App geöffnet wird).
@@ -744,7 +746,7 @@ export async function viewKasse() {
   const [zeigen, mehr] = [mitSaldo.slice(0, 150), mitSaldo.length > 150];
   return {
     titel: "Kasse",
-    aktion: ["＋", () => buchungFormular(null, { zahlungsart: "bar" })],
+    aktion: ["Neu", () => buchungFormular(null, { zahlungsart: "bar" })],
     html: `
       ${reiterHtml("kasse")}
       <div class="karte kassenstand">
@@ -754,10 +756,10 @@ export async function viewKasse() {
       </div>
       ${stand < 0 ? `<p class="hinweis abstand">Der Kassenstand ist negativ – vermutlich fehlt der Anfangsbestand oder eine Bareinnahme. Mit „Kasse zählen“ korrigieren.</p>` : ""}
       <div class="schnell">
-        <button class="btn primaer" data-neu="aus">− Barausgabe</button>
-        <button class="btn primaer" data-neu="ein">＋ Bareinnahme</button>
+        <button class="btn primaer" data-neu="aus">${ic("minus")}Barausgabe</button>
+        <button class="btn primaer" data-neu="ein">${ic("plus")}Bareinnahme</button>
       </div>
-      <button class="btn breit" data-zaehlen>🧮 ${bar.length ? "Kasse zählen & abgleichen" : "Anfangsbestand eintragen (Kasse zählen)"}</button>
+      <button class="btn breit" data-zaehlen>${ic("rechner")}${bar.length ? "Kasse zählen & abgleichen" : "Anfangsbestand eintragen (Kasse zählen)"}</button>
       <h2>Kassenbuch</h2>
       <div class="karte liste">${zeigen.map(({ b, saldo }) => buchungZeile(b, saldo)).join("") || leer("Noch keine Bar-Buchungen")}</div>
       ${mehr ? `<p class="leise einleitung">Ältere Einträge unter „Buchungen“.</p>` : ""}
@@ -779,9 +781,9 @@ export async function geldHinweise() {
   const zahlen = offen.filter((r) => r.richtung === "eingang" && tageBis(r.faellig) <= 3);
   const kuendigen = abos.filter((a) => aboAktiv(a) && a.kuendbar_bis && !a.gekuendigt_zum && tageBis(a.kuendbar_bis) >= 0 && tageBis(a.kuendbar_bis) <= 14);
   const out = [];
-  if (kunden.length) out.push(`<a class="hinweis-karte" href="#/geld">🧾 ${kunden.length} ${opt.werkstatt ? "Kundenrechnung" : "Rechnung an andere"}${kunden.length === 1 ? "" : "en"} überfällig (${money(summe(kunden))}) <b>ansehen ›</b></a>`);
-  if (zahlen.length) out.push(`<a class="hinweis-karte" href="#/geld">📥 ${zahlen.length} Rechnung${zahlen.length === 1 ? "" : "en"} bald fällig oder überfällig (${money(summe(zahlen))}) <b>bezahlen ›</b></a>`);
-  for (const a of kuendigen) out.push(`<a class="hinweis-karte" href="#/abos">🔁 „${h(a.name)}“: Kündigungsfrist endet am ${datum(a.kuendbar_bis)} <b>ansehen ›</b></a>`);
+  if (kunden.length) out.push(`<a class="hinweis-karte" href="#/geld">${kunden.length} ${opt.werkstatt ? "Kundenrechnung" : "Rechnung an andere"}${kunden.length === 1 ? "" : "en"} überfällig (${money(summe(kunden))}) <b>ansehen ›</b></a>`);
+  if (zahlen.length) out.push(`<a class="hinweis-karte" href="#/geld">${zahlen.length} Rechnung${zahlen.length === 1 ? "" : "en"} bald fällig oder überfällig (${money(summe(zahlen))}) <b>bezahlen ›</b></a>`);
+  for (const a of kuendigen) out.push(`<a class="hinweis-karte" href="#/abos">„${h(a.name)}“: Kündigungsfrist endet am ${datum(a.kuendbar_bis)} <b>ansehen ›</b></a>`);
   return out.join("");
 }
 
@@ -790,8 +792,8 @@ export async function auftragRechnung(auftrag, kunde, fahrzeug, gesamt) {
   const r = (await db.list("rechnungen", { eq: { auftrag_id: auftrag.id } }))[0];
   return {
     html: r
-      ? `<button class="btn" data-auftrag-rechnung>🧾 Rechnung ${h(r.nummer || "")} · ${r.bezahlt_am ? "bezahlt ✓" : "offen"}</button>`
-      : `<button class="btn" data-auftrag-rechnung>🧾 Rechnung erstellen</button>`,
+      ? `<button class="btn" data-auftrag-rechnung>${ic("rechnung")}Rechnung ${h(r.nummer || "")} · ${r.bezahlt_am ? "bezahlt" : "offen"}</button>`
+      : `<button class="btn" data-auftrag-rechnung>${ic("rechnung")}Rechnung erstellen</button>`,
     oeffnen: () => r
       ? rechnungFormular(r)
       : rechnungFormular(null, {
