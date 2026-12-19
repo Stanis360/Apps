@@ -4,6 +4,7 @@ import { zustand, h, datum, uhrzeit, toast, versuch, leer, pfeil } from "./js/ui
 import { geldKonfigurieren, aboBuchen, viewGeld, viewBuchungen, viewRechnungen, viewAbos, viewKasse } from "./js/geld.js";
 import { wiederherstellen, endgueltigLoeschen, tageUebrig, aufraeumen, AUFBEWAHRUNG_TAGE } from "./js/papierkorb.js";
 import { sicherungErstellen, sicherungEinspielen, letzteSicherung } from "./js/sicherung.js";
+import { ic } from "./js/icons.js";
 
 const cfg = window.APP_CONFIG || {};
 const NAME = cfg.NAME || "Geld";
@@ -25,7 +26,7 @@ function sicherungsErinnerung() {
   const l = letzteSicherung();
   const tage = l ? Math.floor((Date.now() - new Date(l)) / 864e5) : null;
   if (tage !== null && tage < 30) return "";
-  return `<a class="hinweis-karte" href="#/mehr">💾 ${tage === null ? "Auf diesem Gerät wurde noch keine Datensicherung gemacht." : `Letzte Datensicherung vor ${tage} Tagen.`} <b>Jetzt sichern ›</b></a>`;
+  return `<a class="hinweis-karte" href="#/mehr">${tage === null ? "Auf diesem Gerät wurde noch keine Datensicherung gemacht." : `Letzte Datensicherung vor ${tage} Tagen.`} <b>Jetzt sichern</b>${ic("rechts")}</a>`;
 }
 
 function fortschrittsAnzeige() {
@@ -36,7 +37,7 @@ function fortschrittsAnzeige() {
   return { setzen: (t) => (info.textContent = t), fertig: () => { info.remove(); zustand.dialogOffen = false; } };
 }
 
-const PK_SYMBOL = { buchung: "💶", rechnung: "🧾", abo: "🔁" };
+const PK_SYMBOL = { buchung: "buchungen", rechnung: "rechnung", abo: "abo" };
 const PK_NAME = { buchung: "Buchung", rechnung: "Rechnung", abo: "Abo" };
 
 async function viewMehr() {
@@ -50,14 +51,14 @@ async function viewMehr() {
         <p>Lädt <b>alle Daten</b> als ZIP-Datei herunter: Buchungen, Rechnungen, Abos und auf Wunsch alle Beleg-Fotos.
         Darin ist auch jede Tabelle als Excel-Datei (CSV). <b>Empfehlung: einmal im Monat</b> sichern und auf einen USB-Stick oder in eine Cloud kopieren.</p>
         <p class="leise">Letzte Sicherung auf diesem Gerät: <b>${l ? datum(l) + ", " + uhrzeit(l) + " Uhr" : "noch nie"}</b></p>
-        <button class="btn primaer breit" data-sichern="1">💾 Sicherung mit Belegen herunterladen</button>
+        <button class="btn primaer breit" data-sichern="1">${ic("sichern")}Sicherung mit Belegen herunterladen</button>
         <button class="btn breit" data-sichern="0">Nur Daten, ohne Belege (kleine Datei)</button>
       </div>
 
       <h2>Sicherung einspielen</h2>
       <div class="karte text-block">
         <p>Stellt alle Daten aus einer Sicherungsdatei wieder her. Auch eine Sicherung der Werkstatt-App geht: Dann werden nur deren Geld-Daten übernommen.</p>
-        <label class="btn breit">📂 Sicherungsdatei auswählen …<input type="file" accept=".zip,application/zip" hidden data-einspielen></label>
+        <label class="btn breit">${ic("ordner")}Sicherungsdatei auswählen<input type="file" accept=".zip,application/zip" hidden data-einspielen></label>
       </div>
 
       <h2>Papierkorb (${papierkorb.length})
@@ -65,7 +66,7 @@ async function viewMehr() {
       <div class="karte liste">
         ${papierkorb.map((e) => `
           <div class="zeile pk">
-            <div class="avatar">${PK_SYMBOL[e.typ] || "?"}</div>
+            <div class="avatar">${ic(PK_SYMBOL[e.typ] || "buchungen")}</div>
             <div class="inhalt">
               <strong>${h(e.titel || PK_NAME[e.typ])}</strong>
               <small>${PK_NAME[e.typ] || ""} · gelöscht ${datum(e.created_at)} · noch ${tageUebrig(e)} Tage</small>
@@ -148,7 +149,7 @@ async function render() {
   $("#zurueck").hidden = true;
   const akt = $("#aktion");
   akt.hidden = !v.aktion;
-  if (v.aktion) { akt.textContent = v.aktion[0]; akt.onclick = v.aktion[1]; }
+  if (v.aktion) { akt.innerHTML = ic("plus"); akt.setAttribute("aria-label", v.aktion[0]); akt.onclick = v.aktion[1]; }
   $$("nav.tabs a").forEach((a) => a.classList.toggle("aktiv", a.dataset.tab === (ROUTEN[name] ? name : "geld")));
   const main = $("#inhalt");
   main.innerHTML = v.html;
@@ -199,6 +200,7 @@ function appStarten() {
 
 (async () => {
   $("#app-name").textContent = NAME;
+  $$("[data-icon]").forEach((el) => (el.innerHTML = ic(el.dataset.icon)));
   if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
   db.onAuth((session) => { if (!session && gestartet) location.reload(); });
   (await db.session()) ? appStarten() : loginZeigen();

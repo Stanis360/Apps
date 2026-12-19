@@ -1,5 +1,6 @@
 // Gemeinsame Bausteine für alle Apps: Formatierung, Meldungen, Formular-Dialog, Bilder
 import { AUFBEWAHRUNG_TAGE } from "./papierkorb.js";
+import { ic } from "./icons.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 
@@ -10,7 +11,7 @@ export function sperren(an) {
   zustand.dialogOffen = an;
   if (!an && zustand.renderWartet) { zustand.renderWartet = false; render(); }
 }
-export const pfeil = `<span class="pfeil">›</span>`;
+export const pfeil = `<span class="pfeil">${ic("rechts")}</span>`;
 export const leer = (text) => `<p class="leer">${h(text)}</p>`;
 
 // ---------------------------------------------------------------------
@@ -122,7 +123,7 @@ export function feldHtml(f, wert) {
     return `<label class="check"><input type="checkbox" name="${f.name}" ${wert ? "checked" : ""}> ${h(f.label)}</label>`;
   } else if (f.typ === "beleg") {
     input = `<input id="${id}" name="${f.name}" type="file" accept="image/*">`;
-    return `<label class="feld" for="${id}"><span>📎 ${h(f.label)}${wert ? " · ✓ vorhanden, neues Foto ersetzt ihn" : ""}</span>${input}</label>`;
+    return `<label class="feld" for="${id}"><span>${h(f.label)}${wert ? " · vorhanden, ein neues Foto ersetzt ihn" : ""}</span>${input}</label>`;
   } else {
     const typen = { zahl: 'type="text" inputmode="decimal"', ganzzahl: 'type="text" inputmode="numeric"', tel: 'type="tel"', email: 'type="email"', datum: 'type="date"', zeit: 'type="time"' };
     let v = wert ?? "";
