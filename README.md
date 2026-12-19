@@ -2,9 +2,7 @@
 
 Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktioniert für sich allein.
 
-| Ordner | Was | Anleitung |
-|---|---|---|
-| [`geld/`](geld/) | **Geld-App**: Einnahmen & Ausgaben, Barausgaben mit Beleg-Foto, Kassenbuch, Rechnungen, Abos & Verträge. Web-App für Handy, Tablet und PC mit Sync über Supabase. | [`geld/README.md`](geld/README.md) |
+Zurzeit liegt hier keine App. Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 
 Andere Apps haben ein eigenes Repository:
 - **Werkstatt-App** (Kfz-Werkstatt): Repository `linta`
