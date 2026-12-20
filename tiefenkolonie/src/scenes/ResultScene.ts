@@ -20,7 +20,6 @@ export class ResultScene extends Phaser.Scene {
     this.add.text(w / 2, 150, T.result[data.outcome], textStyle(data.outcome === 'tod' ? 40 : 64, color)).setOrigin(0.5);
     const lines = [T.result.ore(data.ore), T.result.time(formatTime(data.timeSec)), T.result.kills(data.kills), T.result.level(data.level)];
     lines.forEach((l, i) => this.add.text(w / 2, 270 + i * 50, l, textStyle(30)).setOrigin(0.5));
-    this.add.image(w / 2 - 110, 270, 'ore').setScale(1.2);
 
     const btn = this.add.text(w / 2, 530, T.result.again, { ...textStyle(36, '#1b1230'), backgroundColor: '#5fd068', padding: { x: 24, y: 10 }, strokeThickness: 0 })
       .setOrigin(0.5).setInteractive({ useHandCursor: true });

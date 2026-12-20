@@ -75,7 +75,51 @@ try {
   await sleep(1500);
   await page.screenshot({ path: path.join(shots, 'smoke-hud.png') });
 
-  // @@EXTRA@@
+  // 4) Pause mit Esc
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  s = await state();
+  check(s.paused === true, 'Esc pausiert');
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  s = await state();
+  check(s.paused === false, 'Esc setzt fort');
+
+  // 5) Erz abbauen: still auf einer Erzader stehen
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  const info = await page.evaluate(() => window.__tk.mapInfo());
+  await page.evaluate((v) => window.__tk.teleport(v.x, v.y), info.oreVeins[0]);
+  await sleep(2800);
+  s = await state();
+  check(s.ore >= 5, `Erz abgebaut (${s.ore})`);
+
+  // 6) Boss erscheint nach 60 s (schnell-Modus)
+  // echte Level-ups unterwegs einfach mit Taste 1 wählen
+  const pickIfLevelUp = async () => { if ((await state()).scene === 'levelup') await page.keyboard.press('1'); };
+  for (let i = 0; i < 140 && (await state()).bossHp <= 0; i++) {
+    await sleep(500);
+    await pickIfLevelUp();
+  }
+  check((await state()).bossHp > 0, 'Boss ist da');
+  check(true, 'Boss erscheint');
+  for (let i = 0; i < 5; i++) { await sleep(500); await pickIfLevelUp(); }
+  await page.screenshot({ path: path.join(shots, 'smoke-boss.png') });
+  for (let i = 0; i < 6; i++) { await pickIfLevelUp(); await sleep(200); }
+
+  // 7) Flucht mit dem Aufzug
+  await page.evaluate((v) => window.__tk.teleport(v.x, v.y), info.elevator);
+  await page.waitForFunction(() => window.__tk.state().scene === 'result', null, { timeout: 6000 });
+  check(true, 'Aufzug bringt zum Ergebnis');
+  await sleep(500);
+  await page.screenshot({ path: path.join(shots, 'smoke-result.png') });
+
+  // 8) Neuer Einsatz aus dem Ergebnis heraus
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 3000 });
+  await startRun();
+  await sleep(1500);
+  s = await state();
+  check(s.scene === 'run' && s.ore === 0 && s.turrets === 0, 'zweiter Lauf startet frisch');
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

@@ -20,6 +20,16 @@ export function installTestHook(game: Phaser.Game) {
     grantXp(n: number) {
       run().grantXp(n);
     },
+    setInvincible(on: boolean) {
+      run().invincible = on;
+    },
+    teleport(x: number, y: number) {
+      run().teleport(x, y);
+    },
+    mapInfo() {
+      const m = run().map;
+      return { elevator: m.elevator, oreVeins: m.oreVeins, playerStart: m.playerStart };
+    },
   };
   (window as unknown as { __tk: typeof hook }).__tk = hook;
   return hook;

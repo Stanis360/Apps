@@ -3,7 +3,7 @@ import { BALANCE, isFastMode, runLengthSec } from '../logic/balance';
 import { parseCave, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { CAVE_1 } from '../logic/caveLayout';
 import { distanceField, nextStep } from '../logic/flowfield';
-import { lootAfterDeath } from '../logic/loot';
+import { ExtractProgress, MiningProgress, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
 import { baseStats, type PlayerStats } from '../logic/stats';
@@ -24,7 +24,7 @@ export interface RunState {
   kills: number;
 }
 
-const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 10, spucker: 13, boss: 46 };
+const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 10, spucker: 13, boss: 40 };
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
   kind!: EnemyKind;
@@ -63,6 +63,13 @@ export class RunScene extends Phaser.Scene {
   private lasers: Phaser.GameObjects.Image[] = [];
   private laserAngle = 0;
   private drones: Drone[] = [];
+  private veins: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
+  private mining = new MiningProgress();
+  private miningVein: TilePos | null = null;
+  private extract = new ExtractProgress();
+  private elevatorPos = { x: 0, y: 0 };
+  private ring!: Phaser.GameObjects.Graphics;
+  invincible = false;
 
   constructor() { super('run'); }
 
@@ -77,6 +84,11 @@ export class RunScene extends Phaser.Scene {
     this.turretsLost = 0;
     this.lasers = [];
     this.drones = [];
+    this.veins = [];
+    this.mining = new MiningProgress();
+    this.miningVein = null;
+    this.extract = new ExtractProgress();
+    this.invincible = false;
     this.runSec = runLengthSec(isFastMode(window.location.search));
     this.rng = createRng(Date.now() & 0xffffffff);
     this.spawner = new Spawner(this.rng, this.runSec);
@@ -92,6 +104,17 @@ export class RunScene extends Phaser.Scene {
     layer.setCollision(2);
     const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
     this.physics.world.setBounds(0, 0, worldW, worldH);
+
+    // Aufzug und Erzadern
+    this.elevatorPos = this.tileCenter(this.map.elevator);
+    this.add.image(this.elevatorPos.x, this.elevatorPos.y, 'elevator').setDepth(2);
+    for (const v of this.map.oreVeins) {
+      const c = this.tileCenter(v);
+      const img = this.add.image(c.x, c.y, 'ore').setDepth(3).setScale(1.3);
+      this.tweens.add({ targets: img, scale: 1.4, yoyo: true, repeat: -1, duration: 900 + this.rng() * 400, ease: 'Sine.easeInOut' });
+      this.veins.push({ tile: v, img });
+    }
+    this.ring = this.add.graphics().setDepth(20);
 
     // Spieler
     const start = this.tileCenter(this.map.playerStart);
@@ -118,6 +141,15 @@ export class RunScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
     kb.on('keydown-T', () => this.placeTurret());
+    kb.on('keydown-ESC', () => this.pauseRun());
+    const onHidden = () => { if (document.hidden) this.pauseRun(); };
+    const onBlur = () => this.pauseRun();
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('blur', onBlur);
+    this.events.once('shutdown', () => {
+      document.removeEventListener('visibilitychange', onHidden);
+      window.removeEventListener('blur', onBlur);
+    });
 
     this.scene.launch('hud');
   }
@@ -146,10 +178,56 @@ export class RunScene extends Phaser.Scene {
     this.updateDrones(deltaMs);
     this.updateTurrets(dt, deltaMs);
     this.contactDamage(dt);
+    this.updateMiningAndElevator(dt);
+    if (this.ended) return;
 
     this.events.emit('hud', this.state);
     if (this.state.hp <= 0) { this.endRun('tod'); return; }
     if (this.pendingLevels > 0) this.openLevelUp();
+  }
+
+  pauseRun() {
+    if (this.ended || !this.scene.isActive()) return;
+    this.player.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch('pause');
+  }
+
+  private updateMiningAndElevator(dt: number) {
+    const g = this.ring.clear();
+    const px = this.player.x, py = this.player.y;
+    // Erzader in Reichweite?
+    let near: { tile: TilePos; img: Phaser.GameObjects.Image } | null = null;
+    let best: number = BALANCE.ore.mineRange;
+    for (const v of this.veins) {
+      const d = Phaser.Math.Distance.Between(px, py, v.img.x, v.img.y);
+      if (d <= best) { best = d; near = v; }
+    }
+    if (near && (!this.miningVein || this.miningVein.x !== near.tile.x || this.miningVein.y !== near.tile.y)) {
+      this.mining.reset();
+      this.miningVein = near.tile;
+    }
+    if (this.mining.update(dt, this.moving, !!near) && near) {
+      this.state.ore += BALANCE.ore.orePerVein;
+      this.events.emit('hint', T.hud.oreGained(BALANCE.ore.orePerVein), '#4da6ff');
+      const img = near.img;
+      this.tweens.killTweensOf(img);
+      this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
+      this.veins = this.veins.filter((v) => v !== near);
+      this.mining.reset();
+      this.miningVein = null;
+    } else if (near && this.mining.ratio() > 0) {
+      this.drawRing(g, px, py, this.mining.ratio(), 0x4da6ff);
+    }
+    // Aufzug
+    const onElevator = Phaser.Math.Distance.Between(px, py, this.elevatorPos.x, this.elevatorPos.y) < 28;
+    if (this.extract.update(dt, onElevator)) { this.endRun('flucht'); return; }
+    if (onElevator) this.drawRing(g, px, py, this.extract.ratio(), 0xffe14d);
+  }
+
+  private drawRing(g: Phaser.GameObjects.Graphics, x: number, y: number, ratio: number, color: number) {
+    g.lineStyle(8, 0x1b1230).beginPath().arc(x, y, 28, 0, Math.PI * 2).strokePath();
+    g.lineStyle(5, color).beginPath().arc(x, y, 28, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio).strokePath();
   }
 
   private openLevelUp() {
@@ -305,7 +383,9 @@ export class RunScene extends Phaser.Scene {
     if (kind === 'boss') {
       this.boss = e;
       e.setPushable(false);
-      this.events.emit('boss');
+      e.setCircle(30, e.width / 2 - 30, e.height / 2 - 30);
+      this.events.emit('hint', T.hud.bossArrives, '#ff4d6d');
+      this.cameras.main.shake(400, 0.006);
     }
     e.setScale(0.2);
     this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
@@ -332,6 +412,16 @@ export class RunScene extends Phaser.Scene {
           e.shotMs = 0;
           const a = Phaser.Math.Angle.Between(e.x, e.y, px, py);
           this.fireAcid(e.x, e.y, a, BALANCE.spucker.shotSpeed, BALANCE.spucker.shotDamage);
+        }
+      }
+      if (e.kind === 'boss') {
+        e.shotMs += dt * 1000;
+        if (e.shotMs >= BALANCE.boss.burstIntervalMs) {
+          e.shotMs = 0;
+          const n = BALANCE.boss.burstCount;
+          const off = this.rng() * Math.PI;
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage);
+          this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
       const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
@@ -405,7 +495,13 @@ export class RunScene extends Phaser.Scene {
       if (e.kind === 'spucker') gem.setScale(1.4);
       this.gems.push(gem);
     }
-    if (e === this.boss) this.boss = null;
+    if (e === this.boss) {
+      this.boss = null;
+      e.destroy();
+      this.cameras.main.shake(500, 0.01);
+      this.endRun('sieg', BALANCE.boss.oreDrop);
+      return;
+    }
     e.destroy();
   }
 
@@ -451,6 +547,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   hurtPlayer(amount: number) {
+    if (this.invincible) return;
     this.state.hp = Math.max(0, this.state.hp - amount);
     this.player.setTint(0xff8080);
     this.time.delayedCall(80, () => this.player.clearTint());
@@ -468,7 +565,16 @@ export class RunScene extends Phaser.Scene {
       level: this.state.xp.level,
     };
     this.scene.stop('hud');
+    this.scene.stop('levelup');
+    this.scene.stop('pause');
     this.scene.start('result', result);
+  }
+
+  /** Nur für den Rauchtest. */
+  teleport(tx: number, ty: number) {
+    const c = this.tileCenter({ x: tx, y: ty });
+    this.player.setPosition(c.x, c.y);
+    this.player.body!.reset(c.x, c.y);
   }
 
   snapshot() {
