@@ -25,6 +25,7 @@ npm run dev      # Spiel lokal starten
 npm test         # Spielregeln testen
 npm run smoke    # automatischer Durchlauf im Browser
 npm run build    # fertige Fassung in dist/
+npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```
 
 Spielregeln liegen ohne Phaser in `src/logic/` (getestet), die Darstellung in `src/scenes/`, alle Texte in `src/texts/de.ts`.
