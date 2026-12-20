@@ -1,0 +1,30 @@
+# Tiefenkolonie
+
+Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
+
+**Stand: Stufe 1, erstes spielbares Beispiel.** Eine Klasse (Soldat), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
+
+## Steuerung
+
+| Taste | Aktion |
+|---|---|
+| WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
+| T | Geschütz aufstellen |
+| 1 / 2 / 3 | Verbesserung beim Level-up wählen |
+| Esc | Pause |
+
+- **Erz abbauen:** still neben einer blauen Erzader stehen.
+- **Flüchten:** 3 Sekunden auf dem Aufzug stehen, dann behältst du die ganze Beute. Wer stirbt, verliert die Hälfte.
+- **Boss:** kommt nach 10 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
+
+## Entwickeln
+
+```bash
+npm install
+npm run dev      # Spiel lokal starten
+npm test         # Spielregeln testen
+npm run smoke    # automatischer Durchlauf im Browser
+npm run build    # fertige Fassung in dist/
+```
+
+Spielregeln liegen ohne Phaser in `src/logic/` (getestet), die Darstellung in `src/scenes/`, alle Texte in `src/texts/de.ts`.

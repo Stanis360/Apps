@@ -1,8 +1,8 @@
 /** Alle Spielwerte an einem Ort. Startwerte, werden beim Feinschliff angepasst. */
 export const BALANCE = {
   player: { hp: 100, speed: 200, pickupRadius: 60 },
-  rifle: { damage: 10, intervalMs: 500, range: 420, projectileSpeed: 650 },
-  schwaermer: { hp: 12, speed: 115, contactDps: 8, xp: 1 },
+  rifle: { damage: 10, intervalMs: 450, range: 420, projectileSpeed: 650 },
+  schwaermer: { hp: 10, speed: 115, contactDps: 5, xp: 1 },
   spucker: {
     hp: 30, speed: 65, keepDistance: 260, shotIntervalMs: 2500,
     shotDamage: 10, shotSpeed: 260, xp: 3, contactDps: 8,

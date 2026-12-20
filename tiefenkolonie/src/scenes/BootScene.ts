@@ -31,11 +31,15 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.visor).fillRoundedRect(11, 11, 14, 5, 2);
     });
 
-    tex('schwaermer', 26, 26, (g) => {
-      g.fillStyle(ink).fillTriangle(13, 0, 26, 24, 0, 24);
-      g.fillStyle(COLORS.schwaermer).fillTriangle(13, 5, 22, 21, 4, 21);
-      g.fillStyle(COLORS.white).fillCircle(10, 16, 2.5).fillCircle(16, 16, 2.5);
-      g.fillStyle(ink).fillCircle(10, 16, 1.2).fillCircle(16, 16, 1.2);
+    tex('schwaermer', 32, 30, (g) => {
+      // Beinchen
+      g.lineStyle(3, ink);
+      for (const y of [12, 18, 24]) g.lineBetween(4, y - 3, 28, y + 3).lineBetween(28, y - 3, 4, y + 3);
+      g.fillStyle(ink).fillEllipse(16, 16, 24, 26);
+      g.fillStyle(COLORS.schwaermer).fillEllipse(16, 16, 18, 20);
+      g.fillStyle(0xffc27a).fillEllipse(16, 21, 10, 8);
+      g.fillStyle(COLORS.white).fillCircle(12, 11, 3.5).fillCircle(20, 11, 3.5);
+      g.fillStyle(ink).fillCircle(12, 11, 1.8).fillCircle(20, 11, 1.8);
     });
 
     tex('spucker', 34, 34, (g) => {

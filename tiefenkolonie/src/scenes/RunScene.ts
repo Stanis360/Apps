@@ -24,7 +24,7 @@ export interface RunState {
   kills: number;
 }
 
-const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 10, spucker: 13, boss: 40 };
+const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40 };
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
   kind!: EnemyKind;
@@ -32,6 +32,9 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   maxHp = 0;
   shotMs = 0;
   laserHitAt = 0;
+  /** kleiner fester Versatz, damit Gegner nicht im Gänsemarsch laufen */
+  jx = 0;
+  jy = 0;
 }
 
 type Shot = Phaser.Physics.Arcade.Image & { damage: number; dieAt: number };
@@ -379,6 +382,8 @@ export class RunScene extends Phaser.Scene {
     e.kind = kind;
     e.maxHp = e.hp = BALANCE[kind].hp;
     e.shotMs = 0;
+    e.jx = (this.rng() - 0.5) * 20;
+    e.jy = (this.rng() - 0.5) * 20;
     e.setDepth(kind === 'boss' ? 9 : 5);
     if (kind === 'boss') {
       this.boss = e;
@@ -402,7 +407,7 @@ export class RunScene extends Phaser.Scene {
       let tx = px, ty = py;
       if (dist > TILE * 2) {
         const step = nextStep(this.map, this.field, this.tileOf(e.x, e.y));
-        if (step) { const c = this.tileCenter(step); tx = c.x; ty = c.y; }
+        if (step) { const c = this.tileCenter(step); tx = c.x + e.jx; ty = c.y + e.jy; }
       }
       let speed: number = spec.speed;
       if (e.kind === 'spucker') {

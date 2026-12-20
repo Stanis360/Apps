@@ -1,10 +1,10 @@
 /** Farben und Schrift für den bunten Comic-Look. */
 export const COLORS = {
   ink: 0x1b1230,
-  floor: 0x5b3f63,
-  floorSpot: 0x664872,
-  wall: 0x2a1838,
-  wallTop: 0x3d2552,
+  floor: 0x6a4f6e,
+  floorSpot: 0x76597a,
+  wall: 0x1e1030,
+  wallTop: 0x302048,
   player: 0x5fd068,
   visor: 0xffe14d,
   schwaermer: 0xff8a3d,

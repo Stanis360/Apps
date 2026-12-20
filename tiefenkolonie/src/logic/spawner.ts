@@ -7,8 +7,8 @@ export type EnemyKind = 'schwaermer' | 'spucker' | 'boss';
 export function waveAt(tSec: number, runSec: number): { intervalMs: number; perSpawn: number; spuckerChance: number } {
   const p = Math.min(1, Math.max(0, tSec / runSec));
   return {
-    intervalMs: Math.round(1200 - 800 * p),
-    perSpawn: Math.round(3 + 7 * p),
+    intervalMs: Math.round(1800 - 1400 * p),
+    perSpawn: Math.round(2 + 8 * p),
     spuckerChance: p < 0.3 ? 0 : (0.35 * (p - 0.3)) / 0.7,
   };
 }

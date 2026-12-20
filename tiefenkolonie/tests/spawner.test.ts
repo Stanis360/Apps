@@ -2,7 +2,7 @@ import { waveAt, Spawner } from '../src/logic/spawner';
 import { createRng } from '../src/logic/rng';
 
 test('waveAt am Anfang und am Ende', () => {
-  expect(waveAt(0, 600)).toEqual({ intervalMs: 1200, perSpawn: 3, spuckerChance: 0 });
+  expect(waveAt(0, 600)).toEqual({ intervalMs: 1800, perSpawn: 2, spuckerChance: 0 });
   expect(waveAt(600, 600).intervalMs).toBe(400);
   expect(waveAt(600, 600).perSpawn).toBe(10);
   expect(waveAt(600, 600).spuckerChance).toBeCloseTo(0.35);
