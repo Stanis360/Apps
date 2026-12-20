@@ -55,6 +55,14 @@ try {
   await page.waitForFunction(() => window.__tk.state().scene === 'levelup', null, { timeout: 3000 });
   check(true, 'Level-up-Auswahl erscheint');
   await page.screenshot({ path: path.join(shots, 'smoke-levelup.png') });
+  // Doppelklick-Schutz: zwei schnelle Tastendrücke dürfen nur EIN Level verbrauchen
+  const before = await page.evaluate(() => window.__tk.pendingLevels());
+  await page.keyboard.press('1');
+  await sleep(60);
+  await page.keyboard.press('1');
+  await sleep(100);
+  const after = await page.evaluate(() => window.__tk.pendingLevels());
+  check(before - after === 1, `schneller Doppeldruck verbraucht nur ein Level (${before} → ${after})`);
   for (let i = 0; i < 8 && (await state()).scene === 'levelup'; i++) {
     await page.keyboard.press('1');
     await sleep(300);
@@ -75,13 +83,20 @@ try {
   await sleep(1500);
   await page.screenshot({ path: path.join(shots, 'smoke-hud.png') });
 
-  // 4) Pause mit Esc
+  // 4) Pause mit Esc – Geschosse in der Luft bleiben erhalten
+  for (let i = 0; i < 20 && (await state()).shots === 0; i++) await sleep(50);
   await page.keyboard.press('Escape');
   await sleep(300);
   s = await state();
   check(s.paused === true, 'Esc pausiert');
+  const agesBefore = await page.evaluate(() => window.__tk.shotAges());
+  await sleep(1500);
   await page.keyboard.press('Escape');
-  await sleep(300);
+  await sleep(60);
+  const agesAfter = await page.evaluate(() => window.__tk.shotAges());
+  const kept = Object.keys(agesBefore).filter((id) => id in agesAfter);
+  const aged = kept.map((id) => agesAfter[id] - agesBefore[id]);
+  check(kept.length > 0 && aged.every((d) => d < 400), `Geschosse altern in der Pause nicht (${kept.length} erhalten, +${aged.map((d) => Math.round(d)).join('/')} ms)`);
   s = await state();
   check(s.paused === false, 'Esc setzt fort');
 

@@ -37,7 +37,9 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   jy = 0;
 }
 
-type Shot = Phaser.Physics.Arcade.Image & { damage: number; dieAt: number };
+/** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
+type Shot = Phaser.Physics.Arcade.Image & { damage: number; age: number; life: number; sid: number };
+let shotSeq = 0;
 
 interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; cooldown: number }
 interface Drone { img: Phaser.GameObjects.Image; cooldown: number }
@@ -175,7 +177,7 @@ export class RunScene extends Phaser.Scene {
     this.spawn(deltaMs);
     this.moveEnemies(dt);
     this.fireRifle(deltaMs);
-    this.updateShots();
+    this.updateShots(dt);
     this.updateGems(dt);
     this.updateLasers(dt);
     this.updateDrones(deltaMs);
@@ -440,7 +442,9 @@ export class RunScene extends Phaser.Scene {
     this.acid.add(s);
     s.setCircle(5, 3, 3).setDepth(8);
     s.damage = damage;
-    s.dieAt = this.time.now + 4000;
+    s.age = 0;
+    s.life = 4000;
+    s.sid = ++shotSeq;
     s.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
   }
 
@@ -450,7 +454,9 @@ export class RunScene extends Phaser.Scene {
     this.bullets.add(s);
     s.setCircle(4, 2, 2).setDepth(8);
     s.damage = damage;
-    s.dieAt = this.time.now + (BALANCE.rifle.range / BALANCE.rifle.projectileSpeed) * 1000 + 150;
+    s.age = 0;
+    s.life = (BALANCE.rifle.range / BALANCE.rifle.projectileSpeed) * 1000 + 150;
+    s.sid = ++shotSeq;
     s.setVelocity(Math.cos(a) * BALANCE.rifle.projectileSpeed, Math.sin(a) * BALANCE.rifle.projectileSpeed);
   }
 
@@ -468,12 +474,13 @@ export class RunScene extends Phaser.Scene {
     this.fireBullet(this.player.x, this.player.y, target, BALANCE.rifle.damage * this.state.stats.damageMult);
   }
 
-  private updateShots() {
-    const now = this.time.now;
+  private updateShots(dt: number) {
     for (const g of [this.bullets, this.acid]) {
       for (const obj of [...g.getChildren()]) {
         const s = obj as Shot;
-        if (s.active && now > s.dieAt) s.destroy();
+        if (!s.active) continue;
+        s.age += dt * 1000;
+        if (s.age > s.life) s.destroy();
       }
     }
   }
@@ -582,6 +589,15 @@ export class RunScene extends Phaser.Scene {
     this.player.body!.reset(c.x, c.y);
   }
 
+  /** Nur für den Rauchtest: Alter jedes Geschosses in ms, nach id. */
+  shotAges(): Record<number, number> {
+    const out: Record<number, number> = {};
+    for (const g of [this.bullets, this.acid]) {
+      for (const o of g.getChildren()) { const s = o as Shot; if (s.active) out[s.sid] = s.age; }
+    }
+    return out;
+  }
+
   snapshot() {
     return {
       hp: this.state?.hp ?? 0,
@@ -590,6 +606,7 @@ export class RunScene extends Phaser.Scene {
       timeSec: this.state?.timeSec ?? 0,
       ore: this.state?.ore ?? 0,
       bossHp: this.boss?.active ? this.boss.hp : 0,
+      shots: (this.bullets?.countActive(true) ?? 0) + (this.acid?.countActive(true) ?? 0),
     };
   }
 }
