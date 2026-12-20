@@ -108,8 +108,8 @@ try {
 
   // 7) Flucht mit dem Aufzug
   await page.evaluate((v) => window.__tk.teleport(v.x, v.y), info.elevator);
-  await page.waitForFunction(() => window.__tk.state().scene === 'result', null, { timeout: 6000 });
-  check(true, 'Aufzug bringt zum Ergebnis');
+  for (let i = 0; i < 24 && (await state()).scene !== 'result'; i++) { await pickIfLevelUp(); await sleep(250); }
+  check((await state()).scene === 'result', 'Aufzug bringt zum Ergebnis');
   await sleep(500);
   await page.screenshot({ path: path.join(shots, 'smoke-result.png') });
 
