@@ -1,6 +1,6 @@
 # Tiefenkolonie – Konzept (Arbeitstitel)
 
-Stand: 2026-12-20 · Status: Entwurf, wartet auf Freigabe
+Stand: 2026-12-20 · Status: Entwurf, offene Fragen geklärt, wartet auf Freigabe
 
 ## Worum es geht und warum
 
@@ -40,7 +40,11 @@ Jede Schicht hat am Ende einen **Boss**.
 
 ### Basis (Fabrik-Teil, Stufe 2)
 - Oben baut man in Ruhe eine Fabrik: Minen, Förderbänder, Schmelzen, Werkbänke, Schmieden.
-- Die Fabrik läuft auch weiter, während man unten kämpft.
+- Die Fabrik läuft weiter, während man unten kämpft, aber nur solange das Spiel offen ist
+  (keine Produktion bei geschlossenem Spiel).
+- **Rohstoffe:** Einfache Erze (z. B. Eisen, Kupfer) bauen Minen an der Oberfläche
+  automatisch ab. **Seltene Erze aus der Tiefe gibt es nur durch Einsätze.** So bleiben die
+  Läufe nötig, und der Geologe ist wertvoll.
 - Ketten werden mit der Tiefe länger, zum Beispiel:
   Eisenerz → Schmelze → Eisenbarren → Werkbank → Waffenteile → Waffenschmiede → Gewehr Stufe 2.
 - Vor dem Einsatz rüstet man sich aus: Waffe, Rüstung, Verbrauchsgüter.
@@ -48,9 +52,10 @@ Jede Schicht hat am Ende einen **Boss**.
 **Was die Fabrik liefert:**
 1. **Ausrüstung:** neue und stärkere Waffen, Rüstung (mehr Leben, Schutz gegen Säure oder Feuer).
 2. **Verbrauchsgüter, begrenzt pro Einsatz:** Granaten, Heilpakete, Sprengladungen,
-   Geschütztürme zum Abstellen, **Spezial-Munition** (z. B. Brand- oder Säure-Munition für
+   **Spezial-Munition** (z. B. Brand- oder Säure-Munition für
    eine bestimmte Zeit).
-3. **Ausbau der Basis:** besserer Bohrer/Aufzug schaltet **tiefere Schichten** frei
+3. **Geschütz-Verbesserungen:** stärkere Geschütze oder mehr Plätze über den Standard hinaus.
+4. **Ausbau der Basis:** besserer Bohrer/Aufzug schaltet **tiefere Schichten** frei
    (Hauptfortschritt); bessere Maschinen bringen schnellere Produktion.
 
 **Keine normale Munition:** Die Waffen schießen automatisch und unbegrenzt. Spezial-Munition
@@ -61,12 +66,19 @@ ist nur ein Bonus.
 - **Begrenzte Höhlenkarte**, unregelmäßig geformt, etwa **3–4 Bildschirme** groß, mit
   **Säulen und Engstellen**. So kommen die Gegner zu einem, und Geschütze lohnen sich.
 - Bewegung mit der Tastatur, die Waffen zielen und schießen **automatisch**.
+- Die Klasse wählt man **vor jedem Lauf** neu.
+- **Hauptwaffe** bringt man aus der Fabrik mit.
 - Klassisches Survivors-Hochleveln während des Laufs: Gegner lassen Erfahrung fallen,
-  bei jedem Level-up wählt man aus mehreren Verbesserungen.
+  bei jedem Level-up wählt man aus mehreren Verbesserungen. Dazu gehören
+  **Zusatzwaffen** (z. B. Kreisel-Laser, Drohnen) und Verbesserungen, die **nur für diesen
+  Lauf** gelten.
+- **Geschütze:** Standardmäßig hat man **2–3 Geschütze** pro Lauf zum Aufstellen. Über
+  Verbesserungen (Level-ups im Lauf, Fabrik, Klasse) kommen **bessere und/oder mehr
+  Geschütze** dazu; der Ingenieur bekommt am meisten davon.
 - **Erzadern** in der Höhle: Abbauen bringt Bonus-Beute, aber man steht still und ist
   verwundbar (Risiko gegen Belohnung).
-- Ein Lauf dauert etwa **10 Minuten**, am Ende kommt der **Boss**. Wer ihn besiegt, schaltet
-  die nächste Schicht frei.
+- Ein Lauf dauert etwa **10 Minuten**, am Ende kommt der **Boss**. Eine neue Schicht braucht
+  **beides**: den besiegten Boss und einen ausgebauten Bohrer/Aufzug.
 - **Jederzeit zurück zum Aufzug**, um mit der Beute zu flüchten. Wer stirbt, verliert einen
   Teil der Beute.
 
@@ -131,6 +143,8 @@ Später per Prestige freischaltbar, zum Beispiel: **Drohnen-Pilot**, **Alien-Üb
 - Spielstand wird im Browser gespeichert.
 - Liegt im Repository `apps` in einem **eigenen Ordner**, so wie jede App dort.
 - Ich (Claude) muss das Spiel selbst starten und testen können (automatisierter Browser).
+- Zum Reinspielen bekommt Thomas bei jeder Zwischenstufe einen **privaten Link**.
+- Alle Texte liegen getrennt vom Code, damit später eine englische Fassung für Steam leicht geht.
 - Später für Steam als Windows-Anwendung verpackt.
 
 ## Ansätze, die erwogen wurden
