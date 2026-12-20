@@ -1,0 +1,351 @@
+import Phaser from 'phaser';
+import { BALANCE, isFastMode, runLengthSec } from '../logic/balance';
+import { parseCave, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
+import { CAVE_1 } from '../logic/caveLayout';
+import { distanceField, nextStep } from '../logic/flowfield';
+import { lootAfterDeath } from '../logic/loot';
+import { createRng, type Rng } from '../logic/rng';
+import { Spawner, type EnemyKind } from '../logic/spawner';
+import { baseStats, type PlayerStats } from '../logic/stats';
+import { nearest } from '../logic/targeting';
+import type { UpgradeId } from '../logic/upgrades';
+import { XpTracker } from '../logic/xp';
+import type { RunResult } from './ResultScene';
+
+export interface RunState {
+  stats: PlayerStats;
+  hp: number;
+  xp: XpTracker;
+  ore: number;
+  owned: Partial<Record<UpgradeId, number>>;
+  timeSec: number;
+  kills: number;
+}
+
+const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 10, spucker: 13, boss: 46 };
+
+export class Enemy extends Phaser.Physics.Arcade.Sprite {
+  kind!: EnemyKind;
+  hp = 0;
+  maxHp = 0;
+  shotMs = 0;
+  laserHitAt = 0;
+}
+
+type Shot = Phaser.Physics.Arcade.Image & { damage: number; dieAt: number };
+
+export class RunScene extends Phaser.Scene {
+  state!: RunState;
+  map!: CaveMap;
+  runSec = 600;
+  player!: Phaser.Physics.Arcade.Sprite;
+  enemies!: Phaser.Physics.Arcade.Group;
+  bullets!: Phaser.Physics.Arcade.Group;
+  acid!: Phaser.Physics.Arcade.Group;
+  gems: Phaser.GameObjects.Image[] = [];
+  boss: Enemy | null = null;
+  rng!: Rng;
+  private spawner!: Spawner;
+  private keys!: Record<'up' | 'down' | 'left' | 'right' | 'w' | 'a' | 's' | 'd', Phaser.Input.Keyboard.Key>;
+  private field!: Int32Array;
+  private fieldTile: TilePos = { x: -1, y: -1 };
+  private fireMs = 0;
+  private ended = false;
+  moving = false;
+
+  constructor() { super('run'); }
+
+  create() {
+    this.ended = false;
+    this.gems = [];
+    this.boss = null;
+    this.fireMs = 0;
+    this.fieldTile = { x: -1, y: -1 };
+    this.runSec = runLengthSec(isFastMode(window.location.search));
+    this.rng = createRng(Date.now() & 0xffffffff);
+    this.spawner = new Spawner(this.rng, this.runSec);
+    this.map = parseCave(CAVE_1);
+    const stats = baseStats();
+    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, owned: {}, timeSec: 0, kills: 0 };
+
+    // Karte
+    const data = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : this.rng() < 0.18 ? 1 : 0)));
+    const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
+    const tileset = tm.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
+    const layer = tm.createLayer(0, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
+    layer.setCollision(2);
+    const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
+    this.physics.world.setBounds(0, 0, worldW, worldH);
+
+    // Spieler
+    const start = this.tileCenter(this.map.playerStart);
+    this.player = this.physics.add.sprite(start.x, start.y, 'player').setDepth(10);
+    this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
+    this.physics.add.collider(this.player, layer);
+
+    this.enemies = this.physics.add.group();
+    this.bullets = this.physics.add.group();
+    this.acid = this.physics.add.group();
+    this.physics.add.collider(this.enemies, layer);
+    this.physics.add.collider(this.bullets, layer, (b) => (b as Shot).destroy());
+    this.physics.add.collider(this.acid, layer, (b) => (b as Shot).destroy());
+    this.physics.add.overlap(this.bullets, this.enemies, (b, e) => {
+      const shot = b as Shot;
+      if (!shot.active) return;
+      this.damageEnemy(e as Enemy, shot.damage);
+      shot.destroy();
+    });
+
+    this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
+    this.cameras.main.setBackgroundColor(0x2a1838);
+
+    const kb = this.input.keyboard!;
+    this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
+  }
+
+  tileCenter(t: TilePos) {
+    return { x: t.x * TILE + TILE / 2, y: t.y * TILE + TILE / 2 };
+  }
+
+  tileOf(x: number, y: number): TilePos {
+    return { x: Math.floor(x / TILE), y: Math.floor(y / TILE) };
+  }
+
+  update(_time: number, deltaMs: number) {
+    if (this.ended) return;
+    const dt = Math.min(deltaMs, 50) / 1000;
+    this.state.timeSec += dt;
+
+    this.movePlayer();
+    this.updateField();
+    this.spawn(deltaMs);
+    this.moveEnemies(dt);
+    this.fireRifle(deltaMs);
+    this.updateShots();
+    this.updateGems(dt);
+    this.contactDamage(dt);
+
+    this.events.emit('hud', this.state);
+    if (this.state.hp <= 0) this.endRun('tod');
+  }
+
+  private movePlayer() {
+    const k = this.keys;
+    let vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
+    let vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    const len = Math.hypot(vx, vy);
+    this.moving = len > 0;
+    if (len) { vx /= len; vy /= len; }
+    this.player.setVelocity(vx * this.state.stats.speed, vy * this.state.stats.speed);
+    if (vx) this.player.setFlipX(vx < 0);
+  }
+
+  private updateField() {
+    const t = this.tileOf(this.player.x, this.player.y);
+    if (t.x !== this.fieldTile.x || t.y !== this.fieldTile.y) {
+      this.fieldTile = t;
+      this.field = distanceField(this.map, t);
+    }
+  }
+
+  private spawn(deltaMs: number) {
+    const kinds = this.spawner.update(deltaMs, this.state.timeSec, this.enemies.countActive(true) - (this.boss ? 1 : 0));
+    for (const kind of kinds) {
+      const tile = pickSpawnTile(this.map, this.rng, this.player, BALANCE.spawner.minSpawnDistance);
+      if (!tile) continue;
+      this.spawnEnemy(kind, tile);
+    }
+  }
+
+  spawnEnemy(kind: EnemyKind, tile: TilePos): Enemy {
+    const p = this.tileCenter(tile);
+    const e = new Enemy(this, p.x, p.y, kind);
+    this.add.existing(e);
+    this.enemies.add(e);
+    const r = ENEMY_RADIUS[kind];
+    e.setCircle(r, e.width / 2 - r, e.height / 2 - r);
+    e.kind = kind;
+    e.maxHp = e.hp = BALANCE[kind].hp;
+    e.shotMs = 0;
+    e.setDepth(kind === 'boss' ? 9 : 5);
+    if (kind === 'boss') {
+      this.boss = e;
+      e.setPushable(false);
+      this.events.emit('boss');
+    }
+    e.setScale(0.2);
+    this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
+    return e;
+  }
+
+  private moveEnemies(dt: number) {
+    const px = this.player.x, py = this.player.y;
+    for (const obj of this.enemies.getChildren()) {
+      const e = obj as Enemy;
+      if (!e.active) continue;
+      const spec = BALANCE[e.kind];
+      const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
+      let tx = px, ty = py;
+      if (dist > TILE * 2) {
+        const step = nextStep(this.map, this.field, this.tileOf(e.x, e.y));
+        if (step) { const c = this.tileCenter(step); tx = c.x; ty = c.y; }
+      }
+      let speed: number = spec.speed;
+      if (e.kind === 'spucker') {
+        if (dist < BALANCE.spucker.keepDistance) speed = 0;
+        e.shotMs += dt * 1000;
+        if (dist < BALANCE.spucker.keepDistance + 120 && e.shotMs >= BALANCE.spucker.shotIntervalMs) {
+          e.shotMs = 0;
+          const a = Phaser.Math.Angle.Between(e.x, e.y, px, py);
+          this.fireAcid(e.x, e.y, a, BALANCE.spucker.shotSpeed, BALANCE.spucker.shotDamage);
+        }
+      }
+      const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
+      e.setVelocity(Math.cos(a) * speed, Math.sin(a) * speed);
+      e.setFlipX(px < e.x);
+    }
+  }
+
+  fireAcid(x: number, y: number, angle: number, speed: number, damage: number) {
+    const s = this.physics.add.image(x, y, 'acid') as Shot;
+    this.acid.add(s);
+    s.setCircle(5, 3, 3).setDepth(8);
+    s.damage = damage;
+    s.dieAt = this.time.now + 4000;
+    s.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
+  }
+
+  fireBullet(x: number, y: number, target: { x: number; y: number }, damage: number, texture = 'bullet') {
+    const a = Phaser.Math.Angle.Between(x, y, target.x, target.y);
+    const s = this.physics.add.image(x, y, texture) as Shot;
+    this.bullets.add(s);
+    s.setCircle(4, 2, 2).setDepth(8);
+    s.damage = damage;
+    s.dieAt = this.time.now + (BALANCE.rifle.range / BALANCE.rifle.projectileSpeed) * 1000 + 150;
+    s.setVelocity(Math.cos(a) * BALANCE.rifle.projectileSpeed, Math.sin(a) * BALANCE.rifle.projectileSpeed);
+  }
+
+  activeEnemies(): Enemy[] {
+    return (this.enemies.getChildren() as Enemy[]).filter((e) => e.active);
+  }
+
+  private fireRifle(deltaMs: number) {
+    this.fireMs += deltaMs;
+    const interval = BALANCE.rifle.intervalMs / this.state.stats.fireRateMult;
+    if (this.fireMs < interval) return;
+    const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
+    if (!target) { this.fireMs = interval; return; }
+    this.fireMs = 0;
+    this.fireBullet(this.player.x, this.player.y, target, BALANCE.rifle.damage * this.state.stats.damageMult);
+  }
+
+  private updateShots() {
+    const now = this.time.now;
+    for (const g of [this.bullets, this.acid]) {
+      for (const obj of [...g.getChildren()]) {
+        const s = obj as Shot;
+        if (s.active && now > s.dieAt) s.destroy();
+      }
+    }
+  }
+
+  damageEnemy(e: Enemy, amount: number) {
+    if (!e.active) return;
+    e.hp -= amount;
+    e.setTint(0xff7777);
+    this.time.delayedCall(60, () => e.active && e.clearTint());
+    if (e.hp <= 0) this.killEnemy(e);
+  }
+
+  protected killEnemy(e: Enemy) {
+    this.state.kills++;
+    const burst = this.add.particles(e.x, e.y, 'spark', {
+      speed: { min: 60, max: 180 }, lifespan: 300, scale: { start: 0.8, end: 0 }, quantity: 8, emitting: false,
+      tint: e.kind === 'spucker' ? 0xb45cff : 0xff8a3d,
+    });
+    burst.explode(8);
+    this.time.delayedCall(400, () => burst.destroy());
+    if (e.kind !== 'boss') {
+      const gem = this.add.image(e.x, e.y, 'gem').setDepth(4);
+      gem.setData('xp', BALANCE[e.kind].xp);
+      if (e.kind === 'spucker') gem.setScale(1.4);
+      this.gems.push(gem);
+    }
+    if (e === this.boss) this.boss = null;
+    e.destroy();
+  }
+
+  private updateGems(dt: number) {
+    const r = this.state.stats.pickupRadius;
+    let gained = 0;
+    this.gems = this.gems.filter((g) => {
+      const d = Phaser.Math.Distance.Between(g.x, g.y, this.player.x, this.player.y);
+      if (d < 18) {
+        gained += this.state.xp.add(g.getData('xp') as number);
+        g.destroy();
+        return false;
+      }
+      if (d < r) {
+        const a = Phaser.Math.Angle.Between(g.x, g.y, this.player.x, this.player.y);
+        const v = 420 * dt;
+        g.x += Math.cos(a) * v;
+        g.y += Math.sin(a) * v;
+      }
+      return true;
+    });
+    if (gained > 0) this.events.emit('levelup', gained);
+  }
+
+  private contactDamage(dt: number) {
+    let dps = 0;
+    for (const e of this.activeEnemies()) {
+      if (Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y) < ENEMY_RADIUS[e.kind] + 13) {
+        dps += BALANCE[e.kind].contactDps;
+      }
+    }
+    for (const obj of [...this.acid.getChildren()]) {
+      const s = obj as Shot;
+      if (s.active && Phaser.Math.Distance.Between(s.x, s.y, this.player.x, this.player.y) < 18) {
+        this.hurtPlayer(s.damage);
+        s.destroy();
+      }
+    }
+    if (dps > 0) this.hurtPlayer(dps * dt);
+  }
+
+  hurtPlayer(amount: number) {
+    this.state.hp = Math.max(0, this.state.hp - amount);
+    this.player.setTint(0xff8080);
+    this.time.delayedCall(80, () => this.player.clearTint());
+  }
+
+  endRun(outcome: RunResult['outcome'], extraOre = 0) {
+    if (this.ended) return;
+    this.ended = true;
+    const ore = this.state.ore + extraOre;
+    const result: RunResult = {
+      outcome,
+      ore: outcome === 'tod' ? lootAfterDeath(ore) : ore,
+      timeSec: this.state.timeSec,
+      kills: this.state.kills,
+      level: this.state.xp.level,
+    };
+    this.scene.stop('hud');
+    this.scene.start('result', result);
+  }
+
+  turretCount(): number {
+    return 0;
+  }
+
+  snapshot() {
+    return {
+      hp: this.state?.hp ?? 0,
+      level: this.state?.xp.level ?? 0,
+      enemies: this.enemies?.countActive(true) ?? 0,
+      timeSec: this.state?.timeSec ?? 0,
+      ore: this.state?.ore ?? 0,
+      bossHp: this.boss?.active ? this.boss.hp : 0,
+    };
+  }
+}

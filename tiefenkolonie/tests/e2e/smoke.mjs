@@ -1,0 +1,63 @@
+// Rauchtest: baut das Spiel, startet die Vorschau und spielt automatisch an.
+import { spawn, execSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const shots = path.join(root, 'tests/e2e');
+const PORT = 4173;
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const errors = [];
+let failed = false;
+function check(cond, msg) {
+  console.log(`${cond ? 'OK  ' : 'FEHLER'} ${msg}`);
+  if (!cond) failed = true;
+}
+
+execSync('npx vite build', { cwd: root, stdio: 'ignore' });
+const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'ignore' });
+
+let browser;
+try {
+  for (let i = 0; i < 50; i++) {
+    try { await fetch(`http://localhost:${PORT}/`); break; } catch { await sleep(200); }
+  }
+  browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  const state = () => page.evaluate(() => window.__tk.state());
+  const open = async () => {
+    await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);
+    await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'menu', null, { timeout: 15000 });
+  };
+  const startRun = async () => {
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__tk.state().scene === 'run', null, { timeout: 5000 });
+  };
+
+  // 1) Lauf startet, Zeit läuft, Gegner erscheinen
+  await open();
+  await startRun();
+  await sleep(6000); // die erste Sekunde braucht der Browser zum Aufwärmen
+  let s = await state();
+  check(s.scene === 'run', `Szene ist run (${s.scene})`);
+  check(s.timeSec >= 4, `Zeit läuft (${s.timeSec.toFixed(1)} s)`);
+  check(s.enemies > 0, `Gegner sind da (${s.enemies})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-run.png') });
+
+  // weitere Prüfungen folgen in späteren Schritten
+  // @@EXTRA@@
+} catch (e) {
+  console.log('FEHLER', e.message);
+  failed = true;
+} finally {
+  await browser?.close();
+  server.kill();
+}
+check(errors.length === 0, `keine Fehler in der Konsole${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
+process.exit(failed ? 1 : 0);

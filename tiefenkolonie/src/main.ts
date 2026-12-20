@@ -1,6 +1,12 @@
 import Phaser from 'phaser';
+import { isTestMode } from './logic/balance';
+import { BootScene } from './scenes/BootScene';
+import { MenuScene } from './scenes/MenuScene';
+import { RunScene } from './scenes/RunScene';
+import { ResultScene } from './scenes/ResultScene';
+import { installTestHook } from './debug';
 
-new Phaser.Game({
+const game = new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'spiel',
   width: 1280,
@@ -9,5 +15,7 @@ new Phaser.Game({
   pixelArt: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [],
+  scene: [BootScene, MenuScene, RunScene, ResultScene],
 });
+
+if (isTestMode(window.location.search)) installTestHook(game);
