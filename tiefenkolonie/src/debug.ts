@@ -17,6 +17,9 @@ export function installTestHook(game: Phaser.Game) {
       const snap = inRun ? r.snapshot() : { hp: 0, level: 0, enemies: 0, timeSec: 0, ore: 0, bossHp: 0 };
       return { scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup') };
     },
+    grantXp(n: number) {
+      run().grantXp(n);
+    },
   };
   (window as unknown as { __tk: typeof hook }).__tk = hook;
   return hook;

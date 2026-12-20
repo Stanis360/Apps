@@ -1,0 +1,75 @@
+import Phaser from 'phaser';
+import { T, formatTime } from '../texts/de';
+import { xpForLevel } from '../logic/xp';
+import type { RunScene, RunState } from './RunScene';
+import { COLORS, textStyle } from './style';
+
+/** Anzeige über dem Lauf: Leben, Erfahrung, Zeit, Erz, Geschütze, Hinweise, Boss-Leben. */
+export class HudScene extends Phaser.Scene {
+  private bars!: Phaser.GameObjects.Graphics;
+  private levelText!: Phaser.GameObjects.Text;
+  private hpText!: Phaser.GameObjects.Text;
+  private timeText!: Phaser.GameObjects.Text;
+  private oreText!: Phaser.GameObjects.Text;
+  private turretText!: Phaser.GameObjects.Text;
+  private hintText!: Phaser.GameObjects.Text;
+  private bossText!: Phaser.GameObjects.Text;
+  private hintTween?: Phaser.Tweens.Tween;
+
+  constructor() { super('hud'); }
+
+  create() {
+    const w = this.scale.width;
+    const run = this.scene.get('run') as RunScene;
+    this.bars = this.add.graphics();
+    this.levelText = this.add.text(20, 34, '', textStyle(22, '#3ce8d8'));
+    this.hpText = this.add.text(30, 66, '', textStyle(18));
+    this.timeText = this.add.text(w / 2, 40, '', textStyle(28, '#ffe14d')).setOrigin(0.5, 0);
+    this.oreText = this.add.text(w - 20, 34, '', textStyle(24, '#4da6ff')).setOrigin(1, 0);
+    this.turretText = this.add.text(w - 20, 66, '', textStyle(20, '#ffb020')).setOrigin(1, 0);
+    this.hintText = this.add.text(w / 2, this.scale.height - 70, '', textStyle(26)).setOrigin(0.5).setAlpha(0);
+    this.bossText = this.add.text(w / 2, 84, T.hud.boss, textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false);
+
+    const onHud = (s: RunState) => this.draw(s, run);
+    const onHint = (text: string, color?: string) => this.hint(text, color);
+    run.events.on('hud', onHud);
+    run.events.on('hint', onHint);
+    this.events.once('shutdown', () => {
+      run.events.off('hud', onHud);
+      run.events.off('hint', onHint);
+    });
+  }
+
+  private draw(s: RunState, run: RunScene) {
+    const w = this.scale.width;
+    const g = this.bars.clear();
+    // Erfahrung ganz oben über die volle Breite
+    g.fillStyle(COLORS.ink).fillRect(0, 0, w, 24);
+    g.fillStyle(COLORS.xp).fillRect(3, 3, (w - 6) * Math.min(1, s.xp.xp / xpForLevel(s.xp.level)), 18);
+    // Leben
+    g.fillStyle(COLORS.ink).fillRoundedRect(20, 64, 240, 26, 8);
+    g.fillStyle(COLORS.hp).fillRoundedRect(23, 67, 234 * Math.max(0, s.hp / s.stats.maxHp), 20, 6);
+    this.levelText.setText(T.hud.level(s.xp.level));
+    this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
+    this.oreText.setText(T.hud.ore(s.ore));
+    this.turretText.setText(T.hud.turrets(run.turretsLeft(), s.stats.turretMax));
+
+    const boss = run.boss;
+    if (boss?.active) {
+      this.timeText.setText('');
+      this.bossText.setVisible(true);
+      g.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 250, 40, 500, 34, 10);
+      g.fillStyle(COLORS.boss).fillRoundedRect(w / 2 - 246, 44, 492 * Math.max(0, boss.hp / boss.maxHp), 26, 8);
+    } else {
+      this.bossText.setVisible(false);
+      const left = run.runSec - s.timeSec;
+      this.timeText.setText(left > 0 ? T.hud.bossIn(formatTime(left)) : formatTime(s.timeSec));
+    }
+  }
+
+  private hint(text: string, color = '#ffffff') {
+    this.hintTween?.stop();
+    this.hintText.setText(text).setColor(color).setAlpha(1);
+    this.hintTween = this.tweens.add({ targets: this.hintText, alpha: 0, delay: 1200, duration: 500 });
+  }
+}

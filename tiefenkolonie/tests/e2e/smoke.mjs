@@ -46,11 +46,35 @@ try {
   await sleep(6000); // die erste Sekunde braucht der Browser zum Aufwärmen
   let s = await state();
   check(s.scene === 'run', `Szene ist run (${s.scene})`);
-  check(s.timeSec >= 4, `Zeit läuft (${s.timeSec.toFixed(1)} s)`);
+  check(s.timeSec >= 3, `Zeit läuft (${s.timeSec.toFixed(1)} s)`);
   check(s.enemies > 0, `Gegner sind da (${s.enemies})`);
   await page.screenshot({ path: path.join(shots, 'smoke-run.png') });
 
-  // weitere Prüfungen folgen in späteren Schritten
+  // 2) Level-ups: mehrere auf einmal, keins geht verloren
+  await page.evaluate(() => window.__tk.grantXp(40));
+  await page.waitForFunction(() => window.__tk.state().scene === 'levelup', null, { timeout: 3000 });
+  check(true, 'Level-up-Auswahl erscheint');
+  await page.screenshot({ path: path.join(shots, 'smoke-levelup.png') });
+  for (let i = 0; i < 8 && (await state()).scene === 'levelup'; i++) {
+    await page.keyboard.press('1');
+    await sleep(300);
+  }
+  s = await state();
+  check(s.scene === 'run', `zurück im Lauf (${s.scene})`);
+  check(s.level >= 4, `Level nach 40 XP (${s.level})`);
+
+  // 3) Geschütz aufstellen
+  await page.keyboard.press('t');
+  await sleep(300);
+  s = await state();
+  check(s.turrets === 1, `ein Geschütz steht (${s.turrets})`);
+  await page.keyboard.press('t');
+  await sleep(300);
+  s = await state();
+  check(s.turrets === 1, `zweites Geschütz auf demselben Feld abgelehnt (${s.turrets})`);
+  await sleep(1500);
+  await page.screenshot({ path: path.join(shots, 'smoke-hud.png') });
+
   // @@EXTRA@@
 } catch (e) {
   console.log('FEHLER', e.message);

@@ -8,7 +8,9 @@ import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
 import { baseStats, type PlayerStats } from '../logic/stats';
 import { nearest } from '../logic/targeting';
-import type { UpgradeId } from '../logic/upgrades';
+import { canPlaceTurret } from '../logic/turrets';
+import { applyUpgrade, type UpgradeId } from '../logic/upgrades';
+import { T } from '../texts/de';
 import { XpTracker } from '../logic/xp';
 import type { RunResult } from './ResultScene';
 
@@ -34,6 +36,9 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
 
 type Shot = Phaser.Physics.Arcade.Image & { damage: number; dieAt: number };
 
+interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; cooldown: number }
+interface Drone { img: Phaser.GameObjects.Image; cooldown: number }
+
 export class RunScene extends Phaser.Scene {
   state!: RunState;
   map!: CaveMap;
@@ -52,6 +57,12 @@ export class RunScene extends Phaser.Scene {
   private fireMs = 0;
   private ended = false;
   moving = false;
+  pendingLevels = 0;
+  private turrets: Turret[] = [];
+  private turretsLost = 0;
+  private lasers: Phaser.GameObjects.Image[] = [];
+  private laserAngle = 0;
+  private drones: Drone[] = [];
 
   constructor() { super('run'); }
 
@@ -61,6 +72,11 @@ export class RunScene extends Phaser.Scene {
     this.boss = null;
     this.fireMs = 0;
     this.fieldTile = { x: -1, y: -1 };
+    this.pendingLevels = 0;
+    this.turrets = [];
+    this.turretsLost = 0;
+    this.lasers = [];
+    this.drones = [];
     this.runSec = runLengthSec(isFastMode(window.location.search));
     this.rng = createRng(Date.now() & 0xffffffff);
     this.spawner = new Spawner(this.rng, this.runSec);
@@ -101,6 +117,9 @@ export class RunScene extends Phaser.Scene {
 
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
+    kb.on('keydown-T', () => this.placeTurret());
+
+    this.scene.launch('hud');
   }
 
   tileCenter(t: TilePos) {
@@ -123,10 +142,125 @@ export class RunScene extends Phaser.Scene {
     this.fireRifle(deltaMs);
     this.updateShots();
     this.updateGems(dt);
+    this.updateLasers(dt);
+    this.updateDrones(deltaMs);
+    this.updateTurrets(dt, deltaMs);
     this.contactDamage(dt);
 
     this.events.emit('hud', this.state);
-    if (this.state.hp <= 0) this.endRun('tod');
+    if (this.state.hp <= 0) { this.endRun('tod'); return; }
+    if (this.pendingLevels > 0) this.openLevelUp();
+  }
+
+  private openLevelUp() {
+    this.player.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch('levelup');
+  }
+
+  /** Nur für den Rauchtest. */
+  grantXp(n: number) {
+    this.pendingLevels += this.state.xp.add(n);
+  }
+
+  applyChoice(id: UpgradeId) {
+    const before = this.state.stats;
+    this.state.stats = applyUpgrade(before, id);
+    this.state.owned[id] = (this.state.owned[id] ?? 0) + 1;
+    if (id === 'leben') this.state.hp += this.state.stats.maxHp - before.maxHp;
+    while (this.lasers.length < this.state.stats.orbitLasers) this.lasers.push(this.add.image(this.player.x, this.player.y, 'laser').setDepth(11));
+    while (this.drones.length < this.state.stats.drones) {
+      this.drones.push({ img: this.add.image(this.player.x, this.player.y, 'drone').setDepth(12), cooldown: 0 });
+    }
+  }
+
+  private updateLasers(dt: number) {
+    if (!this.lasers.length) return;
+    const L = BALANCE.orbitLaser;
+    this.laserAngle += L.speedRadPerSec * dt;
+    const now = this.time.now;
+    const enemies = this.activeEnemies();
+    this.lasers.forEach((img, i) => {
+      const a = this.laserAngle + (i / this.lasers.length) * Math.PI * 2;
+      img.setPosition(this.player.x + Math.cos(a) * L.radius, this.player.y + Math.sin(a) * L.radius);
+      for (const e of enemies) {
+        if (now - e.laserHitAt < L.hitCooldownMs) continue;
+        if (Phaser.Math.Distance.Between(img.x, img.y, e.x, e.y) < ENEMY_RADIUS[e.kind] + 10) {
+          e.laserHitAt = now;
+          this.damageEnemy(e, L.damage * this.state.stats.damageMult);
+        }
+      }
+    });
+  }
+
+  private updateDrones(deltaMs: number) {
+    const D = BALANCE.drone;
+    this.drones.forEach((d, i) => {
+      const side = i % 2 ? 1 : -1;
+      const tx = this.player.x + side * 34, ty = this.player.y - 30 + Math.sin(this.time.now / 300 + i) * 4;
+      d.img.x += (tx - d.img.x) * 0.12;
+      d.img.y += (ty - d.img.y) * 0.12;
+      d.cooldown -= deltaMs;
+      if (d.cooldown > 0) return;
+      const target = nearest(d.img, this.activeEnemies(), D.range);
+      if (!target) return;
+      d.cooldown = D.intervalMs;
+      this.fireBullet(d.img.x, d.img.y, target, D.damage * this.state.stats.damageMult);
+    });
+  }
+
+  turretCount(): number {
+    return this.turrets.length;
+  }
+
+  turretsLeft(): number {
+    return Math.max(0, this.state.stats.turretMax - this.turrets.length - this.turretsLost);
+  }
+
+  private placeTurret() {
+    if (this.ended || !this.scene.isActive()) return;
+    const tile = this.tileOf(this.player.x, this.player.y);
+    const max = this.state.stats.turretMax - this.turretsLost;
+    const res = canPlaceTurret(this.map, tile, this.turrets.map((t) => t.tile), max);
+    if (res !== 'ok') {
+      const msg = res === 'wand' ? T.hud.turretWall : res === 'limit' ? T.hud.turretLimit : T.hud.turretTaken;
+      this.events.emit('hint', msg, '#ffb020');
+      return;
+    }
+    const c = this.tileCenter(tile);
+    const base = this.add.image(c.x, c.y, 'turret').setDepth(6);
+    const gun = this.add.image(c.x, c.y, 'turretGun').setOrigin(0.15, 0.5).setDepth(7);
+    base.setScale(0.2);
+    this.tweens.add({ targets: base, scale: 1, duration: 200, ease: 'Back.easeOut' });
+    this.turrets.push({ tile, base, gun, hp: BALANCE.turret.hp, cooldown: 0 });
+  }
+
+  private updateTurrets(dt: number, deltaMs: number) {
+    const TU = BALANCE.turret;
+    const enemies = this.activeEnemies();
+    this.turrets = this.turrets.filter((t) => {
+      t.cooldown -= deltaMs;
+      const target = nearest(t.base, enemies, TU.range);
+      if (target) {
+        t.gun.setRotation(Phaser.Math.Angle.Between(t.base.x, t.base.y, target.x, target.y));
+        if (t.cooldown <= 0) {
+          t.cooldown = TU.intervalMs;
+          this.fireBullet(t.base.x, t.base.y, target, TU.damage * this.state.stats.turretDamageMult);
+        }
+      }
+      for (const e of enemies) {
+        if (Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= BALANCE[e.kind].contactDps * dt;
+      }
+      t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / TU.hp));
+      if (t.hp > 0) return true;
+      this.turretsLost++;
+      const burst = this.add.particles(t.base.x, t.base.y, 'spark', { speed: { min: 80, max: 220 }, lifespan: 400, scale: { start: 1, end: 0 }, emitting: false, tint: 0xffb020 });
+      burst.explode(14);
+      this.time.delayedCall(500, () => burst.destroy());
+      t.base.destroy();
+      t.gun.destroy();
+      return false;
+    });
   }
 
   private movePlayer() {
@@ -293,7 +427,10 @@ export class RunScene extends Phaser.Scene {
       }
       return true;
     });
-    if (gained > 0) this.events.emit('levelup', gained);
+    if (gained > 0) {
+      this.pendingLevels += gained;
+      this.events.emit('levelup', gained);
+    }
   }
 
   private contactDamage(dt: number) {
@@ -332,10 +469,6 @@ export class RunScene extends Phaser.Scene {
     };
     this.scene.stop('hud');
     this.scene.start('result', result);
-  }
-
-  turretCount(): number {
-    return 0;
   }
 
   snapshot() {
