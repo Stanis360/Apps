@@ -72,12 +72,14 @@ ist nur ein Bonus.
   bei jedem Level-up wählt man aus mehreren Verbesserungen. Dazu gehören
   **Zusatzwaffen** (z. B. Kreisel-Laser, Drohnen) und Verbesserungen, die **nur für diesen
   Lauf** gelten.
-- **Geschütze:** Standardmäßig hat man **2–3 Geschütze** pro Lauf zum Aufstellen. Über
-  Verbesserungen (Level-ups im Lauf, Fabrik, Klasse) kommen **bessere und/oder mehr
-  Geschütze** dazu; der Ingenieur bekommt am meisten davon.
+- **Geschütze (nur Ingenieur, geändert am 2026-12-21):** Der Ingenieur hat **3 Geschütze** pro
+  Lauf. Ist das Limit voll und er setzt ein neues, verschwindet das älteste. Zerstörte Geschütze
+  geben ihren Platz wieder frei. Mehr und bessere Geschütze über Level-ups gibt es nur für ihn.
+- **Erzadern wachsen nach:** etwa alle 40 Sekunden eine neue, höchstens 6 gleichzeitig.
+- **Fernkämpfer** bleiben beim Schießen in Bewegung: Abstand halten, seitlich kreisen, zurückweichen.
 - **Erzadern** in der Höhle: Abbauen bringt Bonus-Beute, aber man steht still und ist
   verwundbar (Risiko gegen Belohnung).
-- Ein Lauf dauert etwa **10 Minuten**, am Ende kommt der **Boss**. Eine neue Schicht braucht
+- Ein Lauf dauert **6 Minuten** (geändert am 2026-12-21), am Ende kommt der **Boss**. Eine neue Schicht braucht
   **beides**: den besiegten Boss und einen ausgebauten Bohrer/Aufzug.
 - **Jederzeit zurück zum Aufzug**, um mit der Beute zu flüchten. Wer stirbt, verliert einen
   Teil der Beute.
@@ -96,10 +98,10 @@ ist nur ein Bonus.
 
 Zum Start drei Klassen, jede mit einer eigenen Stärke:
 
-- **Soldat (Waffen):** mehr Waffenschaden, schnelleres Feuern, kann zwei Waffen gleichzeitig
-  tragen. Geschütze nur normal. Spielweise: rennen und ballern.
-- **Ingenieur (Geschütze):** Geschütze machen mehr Schaden, halten mehr aus, mehr davon
-  aufstellbar, er repariert sie im Lauf. Eigene Waffe eher schwach. Spielweise: verschanzen,
+- **Soldat (Waffen):** schießt 25 % schneller, später mehr Waffenschaden und zwei Waffen
+  gleichzeitig. **Keine Geschütze.** Spielweise: rennen und ballern.
+- **Ingenieur (Geschütze):** als Einziger Geschütze (3 Stück), später repariert er sie im Lauf.
+  Eigene Waffe macht 25 % weniger Schaden. Spielweise: verschanzen,
   taktisch aufstellen.
 - **Geologe (Erz und Sprengstoff):** baut Erzadern schneller ab, findet mehr Beute,
   Granaten und Sprengladungen machen mehr Schaden. Weniger Kampfkraft. Spielweise: sammeln

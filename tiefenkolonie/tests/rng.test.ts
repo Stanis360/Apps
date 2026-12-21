@@ -21,7 +21,7 @@ test('pick liefert ein Element der Liste', () => {
 });
 
 test('Lauflänge', () => {
-  expect(runLengthSec(false)).toBe(600);
+  expect(runLengthSec(false)).toBe(360);
   expect(runLengthSec(true)).toBe(60);
   expect(isFastMode('?schnell=1')).toBe(true);
   expect(isFastMode('?test=1&schnell=1')).toBe(true);

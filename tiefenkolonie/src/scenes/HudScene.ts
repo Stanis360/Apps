@@ -52,7 +52,7 @@ export class HudScene extends Phaser.Scene {
     this.levelText.setText(T.hud.level(s.xp.level));
     this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
     this.oreText.setText(T.hud.ore(s.ore));
-    this.turretText.setText(T.hud.turrets(run.turretsLeft(), s.stats.turretMax));
+    this.turretText.setText(T.hud.turrets(run.turretCount(), s.stats.turretMax)).setVisible(s.stats.turretMax > 0);
 
     const boss = run.boss;
     if (boss?.active) {

@@ -35,14 +35,15 @@ try {
     await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);
     await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'menu', null, { timeout: 15000 });
   };
-  const startRun = async () => {
+  const startRun = async (classKey = '1') => {
+    await page.keyboard.press(classKey);
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => window.__tk.state().scene === 'run', null, { timeout: 5000 });
   };
 
   // 1) Lauf startet, Zeit läuft, Gegner erscheinen
   await open();
-  await startRun();
+  await startRun('2'); // Ingenieur
   await sleep(6000); // die erste Sekunde braucht der Browser zum Aufwärmen
   let s = await state();
   check(s.scene === 'run', `Szene ist run (${s.scene})`);
@@ -80,11 +81,22 @@ try {
   await sleep(300);
   s = await state();
   check(s.turrets === 1, `zweites Geschütz auf demselben Feld abgelehnt (${s.turrets})`);
+  // volles Limit: das älteste Geschütz wird versetzt
+  const start = (await page.evaluate(() => window.__tk.mapInfo())).playerStart;
+  const maxT = s.turretMax;
+  for (let dx = -2; dx >= -2 * maxT; dx -= 2) {
+    await page.evaluate((v) => window.__tk.teleport(v.x, v.y), { x: start.x + dx, y: start.y });
+    await sleep(100);
+    await page.keyboard.press('t');
+    await sleep(150);
+  }
+  s = await state();
+  check(s.turrets === maxT, `ein Geschütz über dem Limit ersetzt das älteste (${s.turrets}/${maxT})`);
   await sleep(1500);
   await page.screenshot({ path: path.join(shots, 'smoke-hud.png') });
 
   // 4) Pause mit Esc – Geschosse in der Luft bleiben erhalten
-  for (let i = 0; i < 20 && (await state()).shots === 0; i++) await sleep(50);
+  for (let i = 0; i < 100 && (await state()).shots === 0; i++) await sleep(50);
   await page.keyboard.press('Escape');
   await sleep(300);
   s = await state();
@@ -135,6 +147,10 @@ try {
   await sleep(1500);
   s = await state();
   check(s.scene === 'run' && s.ore === 0 && s.turrets === 0, 'zweiter Lauf startet frisch');
+  await page.keyboard.press('t');
+  await sleep(200);
+  s = await state();
+  check(s.turrets === 0, `Soldat kann keine Geschütze bauen (${s.turrets})`);
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

@@ -2,20 +2,22 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Stufe 1, erstes spielbares Beispiel.** Eine Klasse (Soldat), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
+**Stand: Stufe 1, erstes spielbares Beispiel.** Zwei Klassen (Soldat, Ingenieur), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
 
 ## Steuerung
 
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
-| T | Geschütz aufstellen |
+| 1 / 2 im Menü | Klasse wählen |
+| T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
 | 1 / 2 / 3 | Verbesserung beim Level-up wählen |
 | Esc | Pause |
 
 - **Erz abbauen:** still neben einer blauen Erzader stehen.
 - **Flüchten:** 3 Sekunden auf dem Aufzug stehen, dann behältst du die ganze Beute. Wer stirbt, verliert die Hälfte.
-- **Boss:** kommt nach 10 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
+- **Erz** wächst etwa alle 40 Sekunden nach.
+- **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
 
 ## Entwickeln
 

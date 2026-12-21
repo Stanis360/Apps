@@ -1,5 +1,5 @@
 import type { Rng } from './rng';
-import type { PlayerStats } from './stats';
+import type { ClassId, PlayerStats } from './stats';
 
 export type UpgradeId =
   | 'schaden' | 'feuerrate' | 'tempo' | 'leben' | 'magnet'
@@ -17,9 +17,17 @@ export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   geschuetzSchaden: { maxStacks: 5 },
 };
 
+const TURRET_UPGRADES: UpgradeId[] = ['geschuetzMehr', 'geschuetzSchaden'];
+
+/** Upgrades, die eine Klasse bekommen kann (ohne Klasse: alle). Geschütz-Upgrades nur für den Ingenieur. */
+export function upgradePool(classId?: ClassId): UpgradeId[] {
+  const all = Object.keys(UPGRADES) as UpgradeId[];
+  return classId && classId !== 'ingenieur' ? all.filter((id) => !TURRET_UPGRADES.includes(id)) : all;
+}
+
 /** Bis zu `count` verschiedene, noch nicht ausgereizte Upgrades. */
-export function rollChoices(rng: Rng, owned: Partial<Record<UpgradeId, number>>, count = 3): UpgradeId[] {
-  const pool = (Object.keys(UPGRADES) as UpgradeId[]).filter((id) => (owned[id] ?? 0) < UPGRADES[id].maxStacks);
+export function rollChoices(rng: Rng, owned: Partial<Record<UpgradeId, number>>, count = 3, classId?: ClassId): UpgradeId[] {
+  const pool = upgradePool(classId).filter((id) => (owned[id] ?? 0) < UPGRADES[id].maxStacks);
   const out: UpgradeId[] = [];
   while (out.length < count && pool.length) {
     out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);

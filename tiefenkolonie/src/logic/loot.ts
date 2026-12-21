@@ -45,3 +45,16 @@ export function lootAfterDeath(ore: number): number {
 export function lootAfterExtract(ore: number): number {
   return ore;
 }
+
+/** Lässt abgebaute Erzadern nach und nach nachwachsen. */
+export class OreRespawner {
+  private t = 0;
+
+  /** true, wenn jetzt eine neue Ader erscheinen soll. Bei voller Höhle läuft die Zeit nicht auf. */
+  update(dtSec: number, veinCount: number): boolean {
+    if (veinCount >= BALANCE.ore.maxVeins) { this.t = 0; return false; }
+    this.t += dtSec;
+    if (this.t >= BALANCE.ore.respawnSeconds) { this.t = 0; return true; }
+    return false;
+  }
+}

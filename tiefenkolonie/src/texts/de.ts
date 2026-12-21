@@ -4,18 +4,21 @@ import type { UpgradeId } from '../logic/upgrades';
 export const T = {
   title: 'Tiefenkolonie',
   subtitle: 'Schicht 1 · Die Höhlen',
+  classes: {
+    soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller.\nKeine Geschütze.' },
+    ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T).\nWaffe macht 25 % weniger Schaden.' },
+  },
   menu: {
-    classTitle: 'Klasse: Soldat',
-    classDesc: 'Stark mit Waffen: mehr Schaden, schnelleres Feuern.',
+    pickClass: 'Klasse wählen: 1 / 2, Pfeiltasten oder klicken',
     start: 'Einsatz starten',
     startHint: 'Enter drücken oder klicken',
-    controls: 'Bewegen: WASD / Pfeiltasten   ·   Geschütz aufstellen: T   ·   Pause: Esc',
-    goal: 'Überlebe bis der Boss kommt, baue Erz ab – oder flüchte mit dem Aufzug.',
+    controls: 'Bewegen: WASD / Pfeiltasten   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
+    goal: 'Überlebe, bis der Boss kommt, baue Erz ab – oder flüchte mit dem Aufzug.',
   },
   hud: {
     level: (n: number) => `Level ${n}`,
     ore: (n: number) => `Erz ${n}`,
-    turrets: (free: number, max: number) => `Geschütze ${free}/${max}`,
+    turrets: (placed: number, max: number) => `Geschütze ${placed}/${max}`,
     bossIn: (t: string) => `Boss in ${t}`,
     boss: 'Brutmutter',
     mining: 'Abbauen …',
@@ -23,13 +26,15 @@ export const T = {
     turretWall: 'Hier kann kein Geschütz stehen',
     turretLimit: 'Keine Geschütze mehr übrig',
     turretTaken: 'Hier steht schon ein Geschütz',
+    turretNone: 'Nur der Ingenieur kann Geschütze bauen',
+    turretMoved: 'Ältestes Geschütz versetzt',
     bossArrives: 'Die Brutmutter kommt!',
     oreGained: (n: number) => `+${n} Erz`,
   },
   levelUp: {
     title: 'Level aufgestiegen!',
     pick: 'Wähle eine Verbesserung (1–3 oder klicken)',
-    stack: (n: number, max: number) => `Stufe ${n}/${max}`,
+    stack: (have: number, max: number) => (have === 0 ? 'Neu' : `Jetzt: Stufe ${have}/${max}`),
   },
   pause: {
     title: 'Pause',

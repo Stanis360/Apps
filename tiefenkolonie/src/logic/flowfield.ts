@@ -1,4 +1,4 @@
-import { isFloor, type CaveMap, type TilePos } from './cave';
+import { isFloor, TILE, type CaveMap, type TilePos } from './cave';
 
 /** Schritte (4er-Nachbarschaft) von jedem Bodenfeld zum Ziel; Wände und Unerreichbares = -1. Index y*width+x. */
 export function distanceField(map: CaveMap, target: TilePos): Int32Array {
@@ -37,4 +37,43 @@ export function nextStep(map: CaveMap, field: Int32Array, from: TilePos): TilePo
     }
   }
   return best;
+}
+
+type Px = { x: number; y: number };
+
+/** Ist die Strecke a→b für einen Körper mit Radius frei von Wänden? (Mitte und beide Ränder werden abgetastet) */
+export function segmentClear(map: CaveMap, a: Px, b: Px, radius: number): boolean {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const nx = len ? -dy / len : 0, ny = len ? dx / len : 0;
+  const steps = Math.max(1, Math.ceil(len / 6));
+  for (let i = 0; i <= steps; i++) {
+    const px = a.x + (dx * i) / steps, py = a.y + (dy * i) / steps;
+    for (const o of [0, radius, -radius]) {
+      const x = px + nx * o, y = py + ny * o;
+      if (!isFloor(map, Math.floor(x / TILE), Math.floor(y / TILE))) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Lenkziel für einen Gegner: so weit wie möglich den Weg entlang, solange die Strecke frei ist.
+ * Ist nicht einmal der nächste Schritt frei (Gegner klebt an einer Ecke), zuerst zur eigenen Feldmitte.
+ * null = schon im Zielfeld.
+ */
+export function steerTarget(map: CaveMap, field: Int32Array, pos: Px, radius: number, maxSteps = 5): Px | null {
+  let tile = { x: Math.floor(pos.x / TILE), y: Math.floor(pos.y / TILE) };
+  const own = { x: tile.x * TILE + TILE / 2, y: tile.y * TILE + TILE / 2 };
+  let best: Px | null = null;
+  for (let i = 0; i < maxSteps; i++) {
+    const next = nextStep(map, field, tile);
+    if (!next) break;
+    const c = { x: next.x * TILE + TILE / 2, y: next.y * TILE + TILE / 2 };
+    if (!segmentClear(map, pos, c, radius)) break;
+    best = c;
+    tile = next;
+  }
+  if (best) return best;
+  return nextStep(map, field, tile) ? own : null;
 }

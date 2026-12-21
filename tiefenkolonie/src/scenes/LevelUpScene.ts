@@ -33,7 +33,7 @@ export class LevelUpScene extends Phaser.Scene {
     this.cards.forEach((c) => c.destroy());
     this.cards = [];
     const run = this.run();
-    this.choices = rollChoices(run.rng, run.state.owned);
+    this.choices = rollChoices(run.rng, run.state.owned, 3, run.classId);
     if (this.choices.length === 0) { this.finish(); return; }
     const w = this.scale.width;
     const cw = 320, gap = 40;
@@ -47,7 +47,7 @@ export class LevelUpScene extends Phaser.Scene {
       const key = this.add.text(0, -120, `${i + 1}`, textStyle(34, '#ffe14d')).setOrigin(0.5);
       const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
       const desc = this.add.text(0, 20, T.upgrades[id].desc, { ...textStyle(20, '#d6c8ff'), align: 'center', wordWrap: { width: cw - 40 } }).setOrigin(0.5);
-      const stack = this.add.text(0, 110, T.levelUp.stack(have + 1, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
+      const stack = this.add.text(0, 110, T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
       c.add([bg, key, name, desc, stack]);
       c.setSize(cw, 300).setInteractive({ useHandCursor: true });
       c.on('pointerover', () => c.setScale(1.04));

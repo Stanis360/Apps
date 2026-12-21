@@ -1,34 +1,80 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
+import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
 
+const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret' };
+
 export class MenuScene extends Phaser.Scene {
+  private selected: ClassId = 'soldat';
+  private cards: { g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
+
   constructor() { super('menu'); }
 
   create() {
     const { width: w, height: h } = this.scale;
+    this.selected = (this.registry.get('lastClass') as ClassId | undefined) ?? 'soldat';
     this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
-    // ein paar Kristalle als Deko
     for (let i = 0; i < 26; i++) {
       this.add.image(Phaser.Math.Between(40, w - 40), Phaser.Math.Between(40, h - 40), i % 3 ? 'gem' : 'ore')
         .setAlpha(0.25).setScale(Phaser.Math.FloatBetween(0.8, 1.6)).setAngle(Phaser.Math.Between(-20, 20));
     }
-    this.add.text(w / 2, 150, T.title, textStyle(84, '#ffe14d')).setOrigin(0.5);
-    this.add.text(w / 2, 225, T.subtitle, textStyle(28, '#3ce8d8')).setOrigin(0.5);
+    this.add.text(w / 2, 100, T.title, textStyle(76, '#ffe14d')).setOrigin(0.5);
+    this.add.text(w / 2, 168, T.subtitle, textStyle(26, '#3ce8d8')).setOrigin(0.5);
 
-    this.add.image(w / 2 - 190, 340, 'player').setScale(2.2);
-    this.add.text(w / 2 - 140, 318, T.menu.classTitle, textStyle(30)).setOrigin(0, 0.5);
-    this.add.text(w / 2 - 140, 358, T.menu.classDesc, textStyle(20, '#d6c8ff')).setOrigin(0, 0.5);
+    // Klassenkarten
+    this.cards = [];
+    const cw = 360, ch = 190, gap = 40;
+    CLASSES.forEach((id, i) => {
+      const x = w / 2 + (i - 0.5) * (cw + gap);
+      const c = this.add.container(x, 330);
+      const g = this.add.graphics();
+      const icon = this.add.image(-cw / 2 + 60, 0, CLASS_TEX[id]).setScale(2);
+      if (id === 'soldat') icon.setScale(2.2);
+      const key = this.add.text(-cw / 2 + 22, -ch / 2 + 14, `${i + 1}`, textStyle(22, '#ffe14d'));
+      const name = this.add.text(-cw / 2 + 115, -40, T.classes[id].name, textStyle(32)).setOrigin(0, 0.5);
+      const desc = this.add.text(-cw / 2 + 115, 20, T.classes[id].desc, { ...textStyle(18, '#d6c8ff'), lineSpacing: 6 }).setOrigin(0, 0.5);
+      c.add([g, icon, key, name, desc]);
+      c.setSize(cw, ch).setInteractive({ useHandCursor: true });
+      c.on('pointerdown', () => { this.select(id); });
+      this.cards.push({ g, c });
+    });
+    this.add.text(w / 2, 448, T.menu.pickClass, textStyle(18, '#9a8fb8')).setOrigin(0.5);
+    this.select(this.selected);
 
-    const btn = this.add.text(w / 2, 470, T.menu.start, { ...textStyle(40, '#1b1230'), backgroundColor: '#5fd068', padding: { x: 28, y: 12 }, stroke: '#1b1230', strokeThickness: 0 })
+    const btn = this.add.text(w / 2, 530, T.menu.start, { ...textStyle(40, '#1b1230'), backgroundColor: '#5fd068', padding: { x: 28, y: 12 }, strokeThickness: 0 })
       .setOrigin(0.5).setInteractive({ useHandCursor: true });
     this.tweens.add({ targets: btn, scale: 1.05, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.easeInOut' });
-    this.add.text(w / 2, 528, T.menu.startHint, textStyle(18, '#9a8fb8')).setOrigin(0.5);
-    this.add.text(w / 2, 610, T.menu.goal, textStyle(20, '#d6c8ff')).setOrigin(0.5);
-    this.add.text(w / 2, 650, T.menu.controls, textStyle(18, '#9a8fb8')).setOrigin(0.5);
+    this.add.text(w / 2, 585, T.menu.startHint, textStyle(18, '#9a8fb8')).setOrigin(0.5);
+    this.add.text(w / 2, 640, T.menu.goal, textStyle(20, '#d6c8ff')).setOrigin(0.5);
+    this.add.text(w / 2, 680, T.menu.controls, textStyle(18, '#9a8fb8')).setOrigin(0.5);
 
-    const start = () => this.scene.start('run');
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      this.registry.set('lastClass', this.selected);
+      this.scene.start('run', { classId: this.selected });
+    };
     btn.on('pointerdown', start);
-    this.input.keyboard!.once('keydown-ENTER', start);
+    const kb = this.input.keyboard!;
+    kb.once('keydown-ENTER', start);
+    kb.on('keydown-ONE', () => this.select('soldat'));
+    kb.on('keydown-TWO', () => this.select('ingenieur'));
+    kb.on('keydown-LEFT', () => this.select('soldat'));
+    kb.on('keydown-RIGHT', () => this.select('ingenieur'));
+  }
+
+  private select(id: ClassId) {
+    this.selected = id;
+    const cw = 360, ch = 190;
+    CLASSES.forEach((cid, i) => {
+      const { g, c } = this.cards[i];
+      const on = cid === id;
+      g.clear();
+      g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-cw / 2 - 5, -ch / 2 - 5, cw + 10, ch + 10, 24);
+      g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 20);
+      c.setAlpha(on ? 1 : 0.65).setScale(on ? 1.03 : 1);
+    });
   }
 }

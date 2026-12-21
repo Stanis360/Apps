@@ -2,13 +2,13 @@ import Phaser from 'phaser';
 import { BALANCE, isFastMode, runLengthSec } from '../logic/balance';
 import { parseCave, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { CAVE_1 } from '../logic/caveLayout';
-import { distanceField, nextStep } from '../logic/flowfield';
-import { ExtractProgress, MiningProgress, lootAfterDeath } from '../logic/loot';
+import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
+import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
-import { baseStats, type PlayerStats } from '../logic/stats';
+import { baseStats, type ClassId, type PlayerStats } from '../logic/stats';
 import { nearest } from '../logic/targeting';
-import { canPlaceTurret } from '../logic/turrets';
+import { planTurret } from '../logic/turrets';
 import { applyUpgrade, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
 import { XpTracker } from '../logic/xp';
@@ -32,9 +32,10 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   maxHp = 0;
   shotMs = 0;
   laserHitAt = 0;
-  /** kleiner fester Versatz, damit Gegner nicht im Gänsemarsch laufen */
-  jx = 0;
-  jy = 0;
+  steer: { x: number; y: number } | null = null;
+  steerAt = 0;
+  strafeDir = 1;
+  strafeAt = 0;
 }
 
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
@@ -64,12 +65,12 @@ export class RunScene extends Phaser.Scene {
   moving = false;
   pendingLevels = 0;
   private turrets: Turret[] = [];
-  private turretsLost = 0;
   private lasers: Phaser.GameObjects.Image[] = [];
   private laserAngle = 0;
   private drones: Drone[] = [];
   private veins: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
   private mining = new MiningProgress();
+  private oreRespawn = new OreRespawner();
   private miningVein: TilePos | null = null;
   private extract = new ExtractProgress();
   private elevatorPos = { x: 0, y: 0 };
@@ -78,7 +79,10 @@ export class RunScene extends Phaser.Scene {
 
   constructor() { super('run'); }
 
-  create() {
+  classId: ClassId = 'soldat';
+
+  create(init?: { classId?: ClassId }) {
+    this.classId = init?.classId ?? 'soldat';
     this.ended = false;
     this.gems = [];
     this.boss = null;
@@ -86,11 +90,11 @@ export class RunScene extends Phaser.Scene {
     this.fieldTile = { x: -1, y: -1 };
     this.pendingLevels = 0;
     this.turrets = [];
-    this.turretsLost = 0;
     this.lasers = [];
     this.drones = [];
     this.veins = [];
     this.mining = new MiningProgress();
+    this.oreRespawn = new OreRespawner();
     this.miningVein = null;
     this.extract = new ExtractProgress();
     this.invincible = false;
@@ -98,7 +102,7 @@ export class RunScene extends Phaser.Scene {
     this.rng = createRng(Date.now() & 0xffffffff);
     this.spawner = new Spawner(this.rng, this.runSec);
     this.map = parseCave(CAVE_1);
-    const stats = baseStats();
+    const stats = baseStats(this.classId);
     this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, owned: {}, timeSec: 0, kills: 0 };
 
     // Karte
@@ -113,12 +117,7 @@ export class RunScene extends Phaser.Scene {
     // Aufzug und Erzadern
     this.elevatorPos = this.tileCenter(this.map.elevator);
     this.add.image(this.elevatorPos.x, this.elevatorPos.y, 'elevator').setDepth(2);
-    for (const v of this.map.oreVeins) {
-      const c = this.tileCenter(v);
-      const img = this.add.image(c.x, c.y, 'ore').setDepth(3).setScale(1.3);
-      this.tweens.add({ targets: img, scale: 1.4, yoyo: true, repeat: -1, duration: 900 + this.rng() * 400, ease: 'Sine.easeInOut' });
-      this.veins.push({ tile: v, img });
-    }
+    for (const v of this.map.oreVeins) this.addVein(v);
     this.ring = this.add.graphics().setDepth(20);
 
     // Spieler
@@ -198,7 +197,29 @@ export class RunScene extends Phaser.Scene {
     this.scene.launch('pause');
   }
 
+  private addVein(v: TilePos) {
+    const c = this.tileCenter(v);
+    const img = this.add.image(c.x, c.y, 'ore').setDepth(3).setScale(0);
+    this.tweens.add({ targets: img, scale: 1.3, duration: 400, ease: 'Back.easeOut', onComplete: () => {
+      if (img.active) this.tweens.add({ targets: img, scale: 1.4, yoyo: true, repeat: -1, duration: 900 + this.rng() * 400, ease: 'Sine.easeInOut' });
+    } });
+    this.veins.push({ tile: v, img });
+  }
+
+  /** Neue Erzader auf freiem Boden, nicht zu nah am Spieler, nicht auf Aufzug, Ader oder Geschütz. */
+  private respawnVein() {
+    const taken = [this.map.elevator, ...this.veins.map((v) => v.tile), ...this.turrets.map((t) => t.tile)];
+    for (let i = 0; i < 20; i++) {
+      const t = pickSpawnTile(this.map, this.rng, this.player, BALANCE.ore.respawnMinDistance);
+      if (!t) return;
+      if (taken.some((o) => Math.abs(o.x - t.x) <= 1 && Math.abs(o.y - t.y) <= 1)) continue;
+      this.addVein(t);
+      return;
+    }
+  }
+
   private updateMiningAndElevator(dt: number) {
+    if (this.oreRespawn.update(dt, this.veins.length)) this.respawnVein();
     const g = this.ring.clear();
     const px = this.player.x, py = this.player.y;
     // Erzader in Reichweite?
@@ -297,18 +318,22 @@ export class RunScene extends Phaser.Scene {
   }
 
   turretsLeft(): number {
-    return Math.max(0, this.state.stats.turretMax - this.turrets.length - this.turretsLost);
+    return Math.max(0, this.state.stats.turretMax - this.turrets.length);
   }
 
   private placeTurret() {
     if (this.ended || !this.scene.isActive()) return;
     const tile = this.tileOf(this.player.x, this.player.y);
-    const max = this.state.stats.turretMax - this.turretsLost;
-    const res = canPlaceTurret(this.map, tile, this.turrets.map((t) => t.tile), max);
-    if (res !== 'ok') {
-      const msg = res === 'wand' ? T.hud.turretWall : res === 'limit' ? T.hud.turretLimit : T.hud.turretTaken;
+    const plan = planTurret(this.map, tile, this.turrets.map((t) => t.tile), this.state.stats.turretMax);
+    if (plan.action === 'ablehnen') {
+      const msg = plan.reason === 'wand' ? T.hud.turretWall : plan.reason === 'keine' ? T.hud.turretNone : T.hud.turretTaken;
       this.events.emit('hint', msg, '#ffb020');
       return;
+    }
+    if (plan.action === 'ersetzen') {
+      const old = this.turrets.splice(plan.index, 1)[0];
+      this.removeTurret(old, false);
+      this.events.emit('hint', T.hud.turretMoved, '#ffb020');
     }
     const c = this.tileCenter(tile);
     const base = this.add.image(c.x, c.y, 'turret').setDepth(6);
@@ -316,6 +341,16 @@ export class RunScene extends Phaser.Scene {
     base.setScale(0.2);
     this.tweens.add({ targets: base, scale: 1, duration: 200, ease: 'Back.easeOut' });
     this.turrets.push({ tile, base, gun, hp: BALANCE.turret.hp, cooldown: 0 });
+  }
+
+  private removeTurret(t: Turret, destroyed: boolean) {
+    const burst = this.add.particles(t.base.x, t.base.y, 'spark', {
+      speed: { min: 80, max: destroyed ? 220 : 120 }, lifespan: 400, scale: { start: 1, end: 0 }, emitting: false, tint: 0xffb020,
+    });
+    burst.explode(destroyed ? 14 : 6);
+    this.time.delayedCall(500, () => burst.destroy());
+    t.base.destroy();
+    t.gun.destroy();
   }
 
   private updateTurrets(dt: number, deltaMs: number) {
@@ -336,12 +371,7 @@ export class RunScene extends Phaser.Scene {
       }
       t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / TU.hp));
       if (t.hp > 0) return true;
-      this.turretsLost++;
-      const burst = this.add.particles(t.base.x, t.base.y, 'spark', { speed: { min: 80, max: 220 }, lifespan: 400, scale: { start: 1, end: 0 }, emitting: false, tint: 0xffb020 });
-      burst.explode(14);
-      this.time.delayedCall(500, () => burst.destroy());
-      t.base.destroy();
-      t.gun.destroy();
+      this.removeTurret(t, true);
       return false;
     });
   }
@@ -384,8 +414,10 @@ export class RunScene extends Phaser.Scene {
     e.kind = kind;
     e.maxHp = e.hp = BALANCE[kind].hp;
     e.shotMs = 0;
-    e.jx = (this.rng() - 0.5) * 20;
-    e.jy = (this.rng() - 0.5) * 20;
+    e.steer = null;
+    e.steerAt = 0;
+    e.strafeDir = this.rng() < 0.5 ? 1 : -1;
+    e.strafeAt = 0;
     e.setDepth(kind === 'boss' ? 9 : 5);
     if (kind === 'boss') {
       this.boss = e;
@@ -401,24 +433,40 @@ export class RunScene extends Phaser.Scene {
 
   private moveEnemies(dt: number) {
     const px = this.player.x, py = this.player.y;
+    const now = this.time.now;
+    const SP = BALANCE.spucker;
     for (const obj of this.enemies.getChildren()) {
       const e = obj as Enemy;
       if (!e.active) continue;
       const spec = BALANCE[e.kind];
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
-      let tx = px, ty = py;
-      if (dist > TILE * 2) {
-        const step = nextStep(this.map, this.field, this.tileOf(e.x, e.y));
-        if (step) { const c = this.tileCenter(step); tx = c.x + e.jx; ty = c.y + e.jy; }
+      const body = e.kind === 'boss' ? 30 : ENEMY_RADIUS[e.kind];
+
+      // Lenkziel: direkt zum Spieler, wenn frei und nah; sonst den Weg entlang (alle ~150 ms neu)
+      if (now >= e.steerAt) {
+        e.steerAt = now + 120 + this.rng() * 60;
+        if (dist < TILE * 4 && segmentClear(this.map, e, this.player, body)) e.steer = null;
+        else e.steer = steerTarget(this.map, this.field, e, body);
       }
+      let tx = e.steer?.x ?? px, ty = e.steer?.y ?? py;
       let speed: number = spec.speed;
+
       if (e.kind === 'spucker') {
-        if (dist < BALANCE.spucker.keepDistance) speed = 0;
+        // schießen und dabei in Bewegung bleiben: Abstand halten, seitlich kreisen, bei Nähe zurückweichen
+        const inBand = dist < SP.keepDistance + 60;
+        if (inBand && segmentClear(this.map, e, this.player, 6)) {
+          const away = Phaser.Math.Angle.Between(px, py, e.x, e.y);
+          const blocked = !e.body!.blocked.none;
+          if (blocked || now >= e.strafeAt) { e.strafeDir *= -1; e.strafeAt = now + 1500 + this.rng() * 2000; }
+          const a = dist < SP.keepDistance - 40 ? away : away + (Math.PI / 2) * e.strafeDir;
+          tx = e.x + Math.cos(a) * 40;
+          ty = e.y + Math.sin(a) * 40;
+          speed = spec.speed * 0.85;
+        }
         e.shotMs += dt * 1000;
-        if (dist < BALANCE.spucker.keepDistance + 120 && e.shotMs >= BALANCE.spucker.shotIntervalMs) {
+        if (dist < SP.keepDistance + 120 && e.shotMs >= SP.shotIntervalMs) {
           e.shotMs = 0;
-          const a = Phaser.Math.Angle.Between(e.x, e.y, px, py);
-          this.fireAcid(e.x, e.y, a, BALANCE.spucker.shotSpeed, BALANCE.spucker.shotDamage);
+          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage);
         }
       }
       if (e.kind === 'boss') {
@@ -606,6 +654,8 @@ export class RunScene extends Phaser.Scene {
       timeSec: this.state?.timeSec ?? 0,
       ore: this.state?.ore ?? 0,
       bossHp: this.boss?.active ? this.boss.hp : 0,
+      veins: this.veins?.length ?? 0,
+      turretMax: this.state?.stats.turretMax ?? 0,
       shots: (this.bullets?.countActive(true) ?? 0) + (this.acid?.countActive(true) ?? 0),
     };
   }

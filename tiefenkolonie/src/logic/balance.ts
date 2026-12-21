@@ -11,10 +11,14 @@ export const BALANCE = {
     hp: 3000, speed: 70, contactDps: 25, burstIntervalMs: 3000,
     burstCount: 12, shotDamage: 12, shotSpeed: 220, oreDrop: 25,
   },
+  classes: {
+    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0 },
+    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3 },
+  },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },
   orbitLaser: { radius: 90, damage: 15, hitCooldownMs: 300, speedRadPerSec: 3 },
   drone: { intervalMs: 800, range: 300, damage: 6 },
-  ore: { mineSeconds: 2, orePerVein: 5, mineRange: 48 },
+  ore: { mineSeconds: 2, orePerVein: 5, mineRange: 48, respawnSeconds: 40, maxVeins: 6, respawnMinDistance: 200 },
   elevator: { extractSeconds: 3 },
   spawner: { maxAlive: 300, minSpawnDistance: 400 },
   loot: { deathKeepRatio: 0.5 },
@@ -29,5 +33,5 @@ export function isTestMode(search: string): boolean {
 }
 
 export function runLengthSec(fast: boolean): number {
-  return fast ? 60 : 600;
+  return fast ? 60 : 360;
 }

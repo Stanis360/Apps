@@ -32,11 +32,11 @@ test('weniger Auswahl, wenn kaum etwas übrig ist', () => {
 });
 
 test('applyUpgrade verändert nur die Kopie', () => {
-  const base = baseStats();
+  const base = baseStats('ingenieur');
   const s = applyUpgrade(base, 'geschuetzMehr');
   expect(s.turretMax).toBe(4);
   expect(base.turretMax).toBe(3);
-  expect(applyUpgrade(base, 'schaden').damageMult).toBeCloseTo(1.2);
+  expect(applyUpgrade(base, 'schaden').damageMult).toBeCloseTo(base.damageMult + 0.2);
   expect(applyUpgrade(base, 'feuerrate').fireRateMult).toBeCloseTo(1.15);
   expect(applyUpgrade(base, 'tempo').speed).toBe(220);
   expect(applyUpgrade(base, 'leben').maxHp).toBe(120);

@@ -12,15 +12,19 @@ export interface PlayerStats {
   drones: number;
 }
 
-/** Startwerte des Soldaten. */
-export function baseStats(): PlayerStats {
+export type ClassId = 'soldat' | 'ingenieur';
+export const CLASSES: ClassId[] = ['soldat', 'ingenieur'];
+
+/** Startwerte je Klasse. */
+export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
+  const c = BALANCE.classes[classId];
   return {
     maxHp: BALANCE.player.hp,
     speed: BALANCE.player.speed,
-    damageMult: 1,
-    fireRateMult: 1,
+    damageMult: c.damageMult,
+    fireRateMult: c.fireRateMult,
     pickupRadius: BALANCE.player.pickupRadius,
-    turretMax: BALANCE.turret.max,
+    turretMax: c.turretMax,
     turretDamageMult: 1,
     orbitLasers: 0,
     drones: 0,
