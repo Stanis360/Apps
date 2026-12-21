@@ -76,4 +76,17 @@ describe('FactoryHost', () => {
     const h = new FactoryHost(createBaseMap(), null);
     expect(h.nextRunId()).not.toBe(h.nextRunId());
   });
+  it('Klassen-Erfahrung wird einmal gutgeschrieben, gespeichert und beim Zurücksetzen geleert', () => {
+    const st = mem();
+    const h = new FactoryHost(createBaseMap(), st);
+    const id = h.nextRunId();
+    expect(h.creditRun(id, 3, { classId: 'tank', xp: 7 })).toBe(true);
+    expect(h.creditRun(id, 3, { classId: 'tank', xp: 7 })).toBe(false);
+    expect(h.progress.xp.tank).toBe(7);
+    const h2 = new FactoryHost(createBaseMap(), st);
+    expect(h2.progress.xp.tank).toBe(7);
+    h2.reset();
+    expect(h2.progress.xp.tank).toBe(0);
+    expect(new FactoryHost(createBaseMap(), st).progress.xp.tank).toBe(0);
+  });
 });
