@@ -11,10 +11,10 @@ export const T = {
     tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung. Schaden wächst mit den Leben. Langsamer.' },
   },
   menu: {
-    pickClass: 'Klasse wählen: 1 / 2 / 3, Pfeiltasten oder klicken',
+    pickClass: 'Klasse wählen: 1 – 4, Pfeiltasten oder klicken',
     start: 'Einsatz starten',
     startHint: 'Enter drücken oder klicken',
-    controls: 'Bewegen: WASD / Pfeiltasten   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
+    controls: 'Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
     goal: 'Überlebe, bis der Boss kommt, baue Erz ab – oder flüchte mit dem Aufzug.',
     base: 'Zurück zur Basis · Esc',
   },

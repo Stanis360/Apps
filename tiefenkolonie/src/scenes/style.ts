@@ -6,6 +6,7 @@ export const COLORS = {
   wall: 0x1e1030,
   wallTop: 0x302048,
   player: 0x5fd068,
+  tank: 0x3f8f5a,
   visor: 0xffe14d,
   schwaermer: 0xff8a3d,
   spucker: 0xb45cff,

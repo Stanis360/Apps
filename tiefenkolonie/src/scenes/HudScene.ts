@@ -52,6 +52,11 @@ export class HudScene extends Phaser.Scene {
     this.levelText.setText(T.hud.level(s.xp.level));
     this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
     this.oreText.setText(T.hud.ore(s.ore));
+    // Dash-Ring: füllt sich während der Abklingzeit
+    const fr = run.dash.readyFrac;
+    g.fillStyle(COLORS.ink).fillCircle(282, 77, 15);
+    g.fillStyle(fr >= 1 ? COLORS.visor : 0x6b5a8a);
+    g.slice(282, 77, 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * fr, false).fillPath();
     this.turretText.setText(T.hud.turrets(run.turretCount(), s.stats.turretMax)).setVisible(s.stats.turretMax > 0);
 
     const boss = run.boss;

@@ -5,6 +5,7 @@ import type { BaseHudScene } from './scenes/BaseHudScene';
 import type { Dir, Kind } from './logic/factory';
 import { clearSave, safeStorage } from './logic/factorySave';
 import { host } from './scenes/host';
+import { isFloor, TILE } from './logic/cave';
 import type { Item, StockItem } from './logic/factory';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
@@ -30,6 +31,17 @@ export function installTestHook(game: Phaser.Game) {
     },
     pendingLevels() {
       return run().pendingLevels;
+    },
+    /** Bodenfeld, rechts davon Wand (für den Dash-Test). */
+    wallSpot() {
+      const m = run().map;
+      for (let y = 1; y < m.height - 1; y++) for (let x = 1; x < m.width - 2; x++) {
+        if (isFloor(m, x, y) && !isFloor(m, x + 1, y) && !isFloor(m, x + 2, y) && isFloor(m, x - 1, y)) return { x, y };
+      }
+      return null;
+    },
+    floorAt(px: number, py: number) {
+      return isFloor(run().map, Math.floor(px / TILE), Math.floor(py / TILE));
     },
     giveOre(n: number) {
       run().state.ore += n;

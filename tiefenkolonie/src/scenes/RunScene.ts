@@ -6,7 +6,8 @@ import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
-import { baseStats, type ClassId, type PlayerStats } from '../logic/stats';
+import { baseStats, damageTaken, weaponDamageMult, type ClassId, type PlayerStats } from '../logic/stats';
+import { Dash } from '../logic/dash';
 import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
@@ -87,6 +88,7 @@ export class RunScene extends Phaser.Scene {
   /** Schadensfaktor der Hauptwaffe aus der Waffen-Stufe der Fabrik. */
   gearDamage = 1;
   runId = 0;
+  dash!: Dash;
 
   create(init?: { classId?: ClassId }) {
     this.classId = init?.classId ?? 'soldat';
@@ -116,6 +118,7 @@ export class RunScene extends Phaser.Scene {
     this.gearDamage = gear.damageMult;
     this.runId = host().nextRunId();
     host().save();
+    this.dash = new Dash(BALANCE.dash.cooldownMs * stats.dashCooldownMult, BALANCE.dash.durationMs);
     this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
     this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, owned: {}, timeSec: 0, kills: 0 };
 
@@ -136,7 +139,7 @@ export class RunScene extends Phaser.Scene {
 
     // Spieler
     const start = this.tileCenter(this.map.playerStart);
-    this.player = this.physics.add.sprite(start.x, start.y, 'player').setDepth(10);
+    this.player = this.physics.add.sprite(start.x, start.y, this.classId === 'tank' ? 'tank' : 'player').setDepth(10);
     this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
     this.physics.add.collider(this.player, layer);
 
@@ -159,6 +162,7 @@ export class RunScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
     kb.on('keydown-T', () => this.placeTurret());
+    kb.on('keydown-SPACE', () => this.startDash());
     kb.on('keydown-ESC', () => this.pauseRun());
     const onHidden = () => { if (document.hidden) this.pauseRun(); };
     const onBlur = () => this.pauseRun();
@@ -196,6 +200,7 @@ export class RunScene extends Phaser.Scene {
     this.updateDrones(deltaMs);
     this.updateGrenades(deltaMs);
     this.updateTurrets(dt, deltaMs);
+    this.dash.update(dt * 1000);
     this.contactDamage(dt);
     this.updateMiningAndElevator(dt);
     if (this.ended) return;
@@ -428,6 +433,12 @@ export class RunScene extends Phaser.Scene {
     const len = Math.hypot(vx, vy);
     this.moving = len > 0;
     if (len) { vx /= len; vy /= len; }
+    this.dash.remember(vx, vy);
+    if (this.dash.active) {
+      const v = (BALANCE.dash.distance / BALANCE.dash.durationMs) * 1000;
+      this.player.setVelocity(this.dash.dir.x * v, this.dash.dir.y * v);
+      return;
+    }
     this.player.setVelocity(vx * this.state.stats.speed, vy * this.state.stats.speed);
     if (vx) this.player.setFlipX(vx < 0);
   }
@@ -564,7 +575,7 @@ export class RunScene extends Phaser.Scene {
     const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
     if (!target) { this.fireMs = interval; return; }
     this.fireMs = 0;
-    this.fireBullet(this.player.x, this.player.y, target, BALANCE.rifle.damage * this.state.stats.damageMult * this.gearDamage);
+    this.fireBullet(this.player.x, this.player.y, target, BALANCE.rifle.damage * weaponDamageMult(this.state.stats) * this.gearDamage);
   }
 
   private updateShots(dt: number) {
@@ -651,8 +662,20 @@ export class RunScene extends Phaser.Scene {
     if (dps > 0) this.hurtPlayer(dps * dt);
   }
 
+  /** Ausweichsprung (Leertaste); während des Sprungs unverwundbar. */
+  private startDash() {
+    if (this.ended || this.scene.isPaused()) return;
+    const k = this.keys;
+    const vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
+    const vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    if (!this.dash.tryStart(vx, vy)) return;
+    this.player.setAlpha(0.55);
+    this.time.delayedCall(BALANCE.dash.durationMs, () => this.player.setAlpha(1));
+  }
+
   hurtPlayer(amount: number) {
-    if (this.invincible) return;
+    if (this.invincible || this.dash.active) return;
+    amount = damageTaken(this.state.stats, amount, this.state.hp / this.state.stats.maxHp);
     this.state.hp = Math.max(0, this.state.hp - amount);
     this.player.setTint(0xff8080);
     this.time.delayedCall(80, () => this.player.clearTint());
@@ -696,6 +719,10 @@ export class RunScene extends Phaser.Scene {
     return {
       hp: this.state?.hp ?? 0,
       maxHp: this.state?.stats.maxHp ?? 0,
+      px: this.player?.x ?? 0,
+      py: this.player?.y ?? 0,
+      dashReady: this.dash?.ready ?? false,
+      armor: this.state?.stats.armor ?? 0,
       gearDamage: this.gearDamage,
       level: this.state?.xp.level ?? 0,
       enemies: this.enemies?.countActive(true) ?? 0,

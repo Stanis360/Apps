@@ -307,6 +307,39 @@ try {
   await openBase();
   b = await baseState();
   check(b.stock.kristallerz === 7, `Kristallerz nach Neuladen gespeichert, nicht doppelt (${b.stock.kristallerz})`);
+
+  // 14) Tank und Dash
+  await open();
+  await page.screenshot({ path: path.join(shots, 'smoke-menu.png') });
+  await startRun('4');
+  s = await state();
+  const rTier = await page.evaluate(() => window.__tk.base.state().tiers.ruestung);
+  check(s.maxHp === 180 + 20 * (rTier - 1), `Tank startet mit 180 Leben + Rüstung (${s.maxHp}, Stufe ${rTier})`);
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  await sleep(400);
+  const p0 = await state();
+  await page.keyboard.press('Space');
+  await sleep(350);
+  const p1 = await state();
+  check(Math.hypot(p1.px - p0.px, p1.py - p0.py) >= 100, `Dash springt weg (${Math.round(Math.hypot(p1.px - p0.px, p1.py - p0.py))} px)`);
+  check(p1.dashReady === false, 'Dash danach gesperrt');
+  // Spielzeit läuft nur ohne Levelauswahl: bis zu 12 s warten, Levelups wegklicken
+  let ready = false;
+  const tReady = Date.now();
+  while (!ready && Date.now() - tReady < 12000) {
+    await sleep(500);
+    await pickIfLevelUp();
+    ready = (await state()).dashReady === true;
+  }
+  check(ready && Date.now() - tReady >= 5000, `Dash nach ~6 s wieder bereit (${Date.now() - tReady} ms)`);
+  const spot = await page.evaluate(() => window.__tk.wallSpot());
+  await page.evaluate((v) => window.__tk.teleport(v.x, v.y), spot);
+  await sleep(100);
+  await page.keyboard.press('Space');
+  await sleep(400);
+  const p2 = await state();
+  check(await page.evaluate((v) => window.__tk.floorAt(v.px, v.py), p2), `Dash gegen die Wand bleibt auf dem Boden (${Math.round(p2.px)}/${Math.round(p2.py)})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-tank.png') });
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

@@ -24,16 +24,16 @@ export class MenuScene extends Phaser.Scene {
 
     // Klassenkarten
     this.cards = [];
-    const cw = 360, ch = 190, gap = 30;
+    const cw = 290, ch = 190, gap = 16;
     CLASSES.forEach((id, i) => {
       const x = w / 2 + (i - (CLASSES.length - 1) / 2) * (cw + gap);
       const c = this.add.container(x, 330);
       const g = this.add.graphics();
-      const icon = this.add.image(-cw / 2 + 60, 0, CLASS_TEX[id]).setScale(2);
+      const icon = this.add.image(-cw / 2 + 48, 0, CLASS_TEX[id]).setScale(1.8);
       if (id === 'soldat') icon.setScale(2.2);
       const key = this.add.text(-cw / 2 + 22, -ch / 2 + 14, `${i + 1}`, textStyle(22, '#ffe14d'));
-      const name = this.add.text(-cw / 2 + 115, -40, T.classes[id].name, textStyle(32)).setOrigin(0, 0.5);
-      const desc = this.add.text(-cw / 2 + 115, 24, T.classes[id].desc, { ...textStyle(17, '#d6c8ff'), lineSpacing: 4, wordWrap: { width: cw - 135 } }).setOrigin(0, 0.5);
+      const name = this.add.text(-cw / 2 + 92, -48, T.classes[id].name, textStyle(28)).setOrigin(0, 0.5);
+      const desc = this.add.text(-cw / 2 + 92, 20, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 3, wordWrap: { width: cw - 104 } }).setOrigin(0, 0.5);
       c.add([g, icon, key, name, desc]);
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on('pointerdown', () => { this.select(id); });
@@ -70,7 +70,7 @@ export class MenuScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     kb.once('keydown-ENTER', start);
     kb.once('keydown-B', toBase);
-    ['ONE', 'TWO', 'THREE'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
     kb.on('keydown-LEFT', () => step(-1));
     kb.on('keydown-RIGHT', () => step(1));
@@ -78,7 +78,7 @@ export class MenuScene extends Phaser.Scene {
 
   private select(id: ClassId) {
     this.selected = id;
-    const cw = 360, ch = 190;
+    const cw = 290, ch = 190;
     CLASSES.forEach((cid, i) => {
       const { g, c } = this.cards[i];
       const on = cid === id;
