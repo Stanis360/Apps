@@ -89,21 +89,24 @@ schon ein Lager neben dem Aufzug.
   - Rüstung: `15 × 1,6^(n−1)` Eisenbarren (gerundet) und `10 × 1,6^(n−1)` Kristallerz
 - Wirkung je Stufe über 1: **Waffe +20 % Schaden** für die Hauptwaffe, **Rüstung +20 Leben**.
 - Gibt es mehrere Schmieden derselben Art, sammeln sie in denselben Topf.
+- Der Topf nimmt nur so viel an, wie die nächste Stufe kostet. Ist er voll, staut sich das Band,
+  bis genug Kristallerz im Lager ist. Bei Stufe 5 nimmt die Schmiede nichts mehr an.
+- Wird die letzte Schmiede einer Art abgerissen, wandert ihr Topf ins Lager.
 
 ### Verbindung zum Einsatz
 - Klick auf den Aufzug → Klassenwahl (wie bisher) → Einsatz.
 - Nach dem Einsatz geht es zurück in die Basis. Die Erz-Beute aus dem Lauf, also volle Beute bei
   Flucht oder Sieg und die Hälfte bei Tod, kommt als **Kristallerz** ins Lager.
 - Waffen- und Rüstungs-Stufe gelten im Einsatz von Anfang an.
-- **Die Fabrik läuft auch während des Einsatzes weiter**, solange das Spiel offen ist. Bei
-  geschlossenem Spiel steht sie still.
+- **Die Fabrik läuft auch während des Einsatzes weiter**, auch im Pausen- und Stufenaufstieg-Bildschirm,
+  solange das Spiel offen ist. Bei geschlossenem Spiel oder Browser-Tab im Hintergrund steht sie still.
 
 ### Bedienung
 - **Bauleiste** unten: Symbol, Name und Kosten jedes Gebäudes. Ein Gebäude ist ausgegraut, wenn das
   Lager nicht reicht. Klick wählt, Taste 1–7 auch.
 - **Linksklick** setzt. **Bänder:** Mit gedrückter Maus ziehen legt eine Linie; die Richtung folgt
   der Zugrichtung. **R** dreht vor dem Setzen.
-- **Rechtsklick** reißt ab und gibt die Kosten **voll zurück**. Was in der Maschine lag, kommt ins Lager.
+- **Rechtsklick** (ohne Ziehen) reißt ab und gibt die Kosten **voll zurück**. Was in der Maschine lag, kommt ins Lager.
 - **Esc** bricht das Bauen ab.
 - **Maus über einem Gebäude** zeigt Rezept, Fortschritt und Speicher.
 - **Oben:** Lagerbestand (Eisenbarren, Kupferbarren, Kristallerz) sowie Waffen- und Rüstungs-Stufe.
@@ -147,14 +150,16 @@ Schicht 2, Spielfigur in der Basis, Angriffe auf die Basis, Produktion bei gesch
 
 1. **Beispiel zum Ausprobieren:** Basis mit Kamera, Erzfeldern, Aufzug, Lager, Bändern, Bohrmine und
    Schmelze. Bauen, Abreißen, Fluss bis ins Lager, Speichern. Noch ohne Werkbank und Schmieden, noch
-   ohne Verbindung zum Einsatz.
+   ohne Verbindung zum Einsatz. Erreichbar über eine eigene Schaltfläche „Basis (Beispiel)“ im
+   Startmenü; der bisherige Einsatz bleibt unverändert.
 2. **Nach Thomas' Okay:** Werkbank, Schmieden, Ausrüstungs-Stufen, Ablauf Basis ↔ Einsatz,
    Kristallerz aus den Einsätzen.
 
 ## Mein Vorschlag, von Thomas noch nicht bestätigt
 Alle Zahlen (Kosten, Takte, Kartengröße, Startbestand), die Größen der Gebäude, die Regel „gibt auf
 ein Band ab, das von ihr weg zeigt“, das automatische Abbuchen von Kristallerz beim Schmieden und die
-Bedienung im Detail. Die Zahlen werden nach dem Ausprobieren angepasst.
+Bedienung im Detail. Ebenso: Schmiede-Topf nur bis zu den Kosten der nächsten Stufe; Fabrik steht
+bei Tab im Hintergrund still; Beispiel über eigene Menü-Schaltfläche. Die Zahlen werden nach dem Ausprobieren angepasst.
 
 ## Dem Bauenden überlassen
 Aufbau des Codes, Darstellung der Gebäude als Platzhalter-Formen, Speicherformat im Detail,
