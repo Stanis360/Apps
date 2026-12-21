@@ -2,7 +2,7 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Stufe 1 spielbar, Fabrik als erstes Beispiel.** Drei Klassen (Soldat, Ingenieur, Geologe), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Drei Klassen (Soldat, Ingenieur, Geologe), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
 
 ## Steuerung
 
@@ -19,23 +19,26 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Erz** wächst etwa alle 40 Sekunden nach.
 - **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
 
-## Basis (Beispiel)
+## Basis und Fabrik
 
-Im Menü oben rechts **„Basis (Beispiel)“** oder Taste **B**. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-fabrik-design.md`.
+Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-fabrik-design.md`.
 
 | Taste / Maus | Aktion |
 |---|---|
-| 1 / 2 / 3 / 4 | Förderband, Bohrmine, Schmelze oder Lager wählen (nochmal drücken hebt auf) |
-| Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen |
+| 1 – 7 | Förderband, Bohrmine, Schmelze, Lager, Werkbank, Waffenschmiede, Rüstungsschmiede wählen |
+| Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen; ohne Auswahl auf eine Schmiede: zeigt, was fehlt |
+| Aufzug anklicken / Enter | in den Einsatz (Klassenwahl; Esc führt zurück) |
 | R | Drehen |
 | Rechtsklick | abreißen (Kosten kommen voll zurück) |
 | Rechte Maus ziehen / WASD | Kamera verschieben |
 | Mausrad | Zoom |
 | Esc | Auswahl aufheben |
 
-- Bohrminen stehen auf den Erzfeldern (lila: Eisen, grün: Kupfer) und geben Erz auf Bänder ab, die von ihnen weg zeigen.
-- Ein Band, das in eine Maschine zeigt, liefert hinein. Die Schmelze macht aus Erz Barren, das Lager nimmt alles an.
-- Der Spielstand wird im Browser gespeichert (alle 10 Sekunden und beim Verlassen).
+- **Kette:** Bohrmine → Schmelze → Barren. Werkbank: 2 Eisenbarren + 1 Kupferbarren → Waffenteil.
+- **Schmieden:** Die Waffenschmiede sammelt Waffenteile, die Rüstungsschmiede Eisenbarren. Ist genug da und liegt genug **Kristallerz** im Lager, steigt die Stufe (bis 5): Waffe +20 % Schaden der Hauptwaffe, Rüstung +20 Leben je Stufe.
+- **Kristallerz** gibt es nur aus Einsätzen: Die Erz-Beute kommt als Kristallerz ins Lager (bei Tod die Hälfte).
+- Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
+- Der Spielstand wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).
 
 ## Entwickeln
 
