@@ -33,7 +33,7 @@ export class LevelUpScene extends Phaser.Scene {
     this.cards.forEach((c) => c.destroy());
     this.cards = [];
     const run = this.run();
-    this.choices = rollChoices(run.rng, run.state.owned, 3, run.classId);
+    this.choices = rollChoices(run.rng, run.state.owned, 3, run.classId, run.state.stats);
     if (this.choices.length === 0) { this.finish(); return; }
     const w = this.scale.width;
     const cw = 320, gap = 40;

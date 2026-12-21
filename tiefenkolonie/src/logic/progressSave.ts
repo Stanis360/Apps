@@ -1,5 +1,5 @@
 import { CLASSES } from './stats';
-import { emptyProgress, skillOf, type ClassProgress } from './skills';
+import { buy, emptyProgress, skillOf, type ClassProgress, type SkillId } from './skills';
 
 export const PROGRESS_KEY = 'tiefenkolonie.klassen';
 
@@ -17,7 +17,11 @@ export function loadProgress(storage: Storage | null): ClassProgress {
       p.xp[c] = Math.floor(xp);
       const bought = d.bought?.[c] ?? [];
       if (!Array.isArray(bought)) return emptyProgress();
-      p.bought[c] = [...new Set(bought.filter((id: unknown) => typeof id === 'string' && skillOf(c, id as never)))];
+      // gültige Fähigkeiten nach Reihe neu kaufen: was gegen die Baumregeln verstößt, fällt weg
+      const ids = [...new Set(bought.filter((id: unknown) => typeof id === 'string' && skillOf(c, id as never)))] as SkillId[];
+      ids.sort((a, b) => skillOf(c, a)!.row - skillOf(c, b)!.row);
+      p.bought[c] = [];
+      for (const id of ids) buy(p, c, id);
     }
     return p;
   } catch {

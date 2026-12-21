@@ -71,7 +71,7 @@ export class MenuScene extends Phaser.Scene {
       started = true;
       this.scene.start('base');
     };
-    this.input.keyboard!.once('keydown-ESC', toBase);
+    this.input.keyboard!.on('keydown-ESC', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
     baseBtn.on('pointerdown', toBase);
     const start = () => {
       if (started) return;
@@ -84,7 +84,7 @@ export class MenuScene extends Phaser.Scene {
     // gehaltene Enter-Taste (Wiederholung) startet keinen Einsatz
     kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!e.repeat) start(); });
     kb.on('keydown-K', (e: KeyboardEvent) => { if (!e.repeat) toSkills(); });
-    kb.once('keydown-B', toBase);
+    kb.on('keydown-B', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
     kb.on('keydown-LEFT', () => step(-1));

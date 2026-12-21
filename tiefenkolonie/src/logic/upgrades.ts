@@ -45,6 +45,24 @@ export const LIMITS = { shots: 15, drones: 12, grenades: 12, grenadeRadiusMult: 
 export const shotsPerVolley = (s: PlayerStats) => Math.min(LIMITS.shots, 1 + s.multishot);
 export const droneCount = (s: PlayerStats) => Math.min(LIMITS.drones, s.drones);
 export const grenadesPerThrow = (s: PlayerStats) => Math.min(LIMITS.grenades, s.grenadeCount);
+/** Winkelversatz je Kugel: erste genau aufs Ziel, weitere abwechselnd +1, −1, +2, −2 … Schritte. */
+export function volleyOffsets(n: number, step: number): number[] {
+  const out = [0];
+  for (let i = 1; i < n; i++) out.push(Math.ceil(i / 2) * step * (i % 2 ? 1 : -1));
+  return out;
+}
+
+/** Bonus bringt bei diesen Werten nichts mehr (Obergrenze erreicht)? */
+export function isCapped(id: UpgradeId, s: PlayerStats): boolean {
+  switch (id) {
+    case 'kugelhagel': return shotsPerVolley(s) >= LIMITS.shots;
+    case 'schwarm': case 'drohne': return droneCount(s) >= LIMITS.drones;
+    case 'splittergranate': return grenadesPerThrow(s) >= LIMITS.grenades;
+    case 'sprengmeister': return s.grenadeRadiusMult >= LIMITS.grenadeRadiusMult;
+    default: return false;
+  }
+}
+
 export const grenadeRadius = (s: PlayerStats, base: number) => base * Math.min(LIMITS.grenadeRadiusMult, s.grenadeRadiusMult);
 
 /** Upgrades, die nur eine bestimmte Klasse bekommt. */
@@ -64,8 +82,8 @@ export function upgradePool(classId?: ClassId): UpgradeId[] {
 }
 
 /** Bis zu `count` verschiedene, noch nicht ausgereizte Upgrades. */
-export function rollChoices(rng: Rng, owned: Partial<Record<UpgradeId, number>>, count = 3, classId?: ClassId): UpgradeId[] {
-  const pool = upgradePool(classId).filter((id) => (owned[id] ?? 0) < UPGRADES[id].maxStacks);
+export function rollChoices(rng: Rng, owned: Partial<Record<UpgradeId, number>>, count = 3, classId?: ClassId, stats?: PlayerStats): UpgradeId[] {
+  const pool = upgradePool(classId).filter((id) => (owned[id] ?? 0) < UPGRADES[id].maxStacks && !(stats && isCapped(id, stats)));
   const out: UpgradeId[] = [];
   while (out.length < count && pool.length) {
     out.push(pool.splice(Math.floor(rng() * pool.length), 1)[0]);

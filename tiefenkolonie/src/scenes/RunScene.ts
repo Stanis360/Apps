@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { BALANCE, isFastMode, runLengthSec } from '../logic/balance';
-import { parseCave, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
+import { isFloor, parseCave, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { CAVE_1 } from '../logic/caveLayout';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
@@ -13,7 +13,7 @@ import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applySkills } from '../logic/skills';
-import { applyUpgrade, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
+import { applyUpgrade, volleyOffsets, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
 import { XpTracker } from '../logic/xp';
 import type { RunResult } from './ResultScene';
@@ -613,13 +613,11 @@ export class RunScene extends Phaser.Scene {
     const st = this.state.stats;
     const dmg = BALANCE.rifle.damage * weaponDamageMult(st) * this.gearDamage;
     const n = shotsPerVolley(st);
-    // Fächer: mittlere Kugel voll, jede weitere 70 %
-    // Fächer höchstens ~70° breit, auch bei vielen Kugeln
-    const step = n > 1 ? Math.min(BALANCE.rifle.spreadRad, 1.2 / (n - 1)) : 0;
-    for (let i = 0; i < n; i++) {
-      const off = (i - (n - 1) / 2) * step;
-      this.fireBullet(this.player.x, this.player.y, target, i === Math.floor((n - 1) / 2) ? dmg : dmg * BALANCE.rifle.extraShotDamage, 'bullet', off, st.pierce);
-    }
+    // Fächer: erste Kugel genau aufs Ziel mit vollem Schaden, jede weitere 70 %; höchstens ~70° breit
+    const step = n > 1 ? Math.min(BALANCE.rifle.spreadRad, 0.6 / Math.ceil((n - 1) / 2)) : 0;
+    volleyOffsets(n, step).forEach((off, i) => {
+      this.fireBullet(this.player.x, this.player.y, target, i === 0 ? dmg : dmg * BALANCE.rifle.extraShotDamage, 'bullet', off, st.pierce);
+    });
   }
 
   private updateShots(dt: number) {
@@ -724,7 +722,13 @@ export class RunScene extends Phaser.Scene {
       if (d > ENEMY_RADIUS[e.kind] + 20) continue;
       this.dashHit.add(e);
       const a = Phaser.Math.Angle.Between(this.player.x, this.player.y, e.x, e.y);
-      if (e.kind !== 'boss') e.setPosition(e.x + Math.cos(a) * 36, e.y + Math.sin(a) * 36);
+      if (e.kind !== 'boss') {
+        // nur so weit schieben, wie Boden ist (nie in eine Wand)
+        for (const push of [36, 24, 12]) {
+          const nx = e.x + Math.cos(a) * push, ny = e.y + Math.sin(a) * push;
+          if (isFloor(this.map, Math.floor(nx / TILE), Math.floor(ny / TILE))) { e.setPosition(nx, ny); break; }
+        }
+      }
       this.damageEnemy(e, st.dashKnock * weaponDamageMult(st));
     }
   }

@@ -1,4 +1,5 @@
 import type { ClassId, PlayerStats } from './stats';
+import { BALANCE } from './balance';
 
 export type SkillId =
   | 'ruhigeHand' | 'schnellabzug' | 'sprinter' | 'vollmantel' | 'adrenalin' | 'doppellauf'
@@ -89,7 +90,7 @@ export function applySkills(stats: PlayerStats, c: ClassId, bought: SkillId[]): 
       case 'kettenreaktion': s.grenadeCount += 1; break;
       case 'erzrausch': s.oreXp = true; break;
       case 'dornen': s.thorns += 6; break;
-      case 'dickeHaut': s.armor = Math.min(0.75, s.armor + 0.05); break;
+      case 'dickeHaut': s.armor = Math.min(BALANCE.armor.max, s.armor + 0.05); break;
       case 'bollwerk': s.maxHp += 40; break;
       case 'schulterstoss': s.dashKnock += 20; break;
       case 'unbeugsam': s.lowHpArmor += 0.2; break;

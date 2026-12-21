@@ -104,3 +104,34 @@ test('Obergrenzen für Kugeln, Drohnen und Granaten', () => {
   expect(LIMITS.drones).toBe(12);
   expect(shotsPerVolley(baseStats('soldat'))).toBe(1);
 });
+
+import { volleyOffsets } from '../src/logic/upgrades';
+
+test('Fächer: immer eine Kugel genau aufs Ziel, die anderen abwechselnd daneben', () => {
+  for (let n = 1; n <= 15; n++) {
+    const o = volleyOffsets(n, 0.1);
+    expect(o.length).toBe(n);
+    expect(o[0]).toBe(0);
+    expect(new Set(o.map((x) => x.toFixed(6))).size).toBe(n);
+    expect(Math.max(...o.map(Math.abs))).toBeLessThanOrEqual(0.1 * Math.ceil((n - 1) / 2) + 1e-9);
+  }
+  expect(volleyOffsets(3, 0.1)).toEqual([0, 0.1, -0.1]);
+});
+
+test('ausgereizte Klassen-Boni werden nicht mehr angeboten', () => {
+  const rng = createRng(11);
+  const capped = { ...baseStats('ingenieur'), drones: 12 };
+  for (let i = 0; i < 200; i++) {
+    const c = rollChoices(rng, {}, 3, 'ingenieur', capped);
+    expect(c).not.toContain('schwarm');
+    expect(c).not.toContain('drohne');
+  }
+  const so = { ...baseStats('soldat'), multishot: 14 };
+  for (let i = 0; i < 200; i++) expect(rollChoices(rng, {}, 3, 'soldat', so)).not.toContain('kugelhagel');
+  const ge = { ...baseStats('geologe'), grenadeCount: 12, grenadeRadiusMult: 4 };
+  for (let i = 0; i < 200; i++) {
+    const c = rollChoices(rng, {}, 3, 'geologe', ge);
+    expect(c).not.toContain('splittergranate');
+    expect(c).not.toContain('sprengmeister');
+  }
+});

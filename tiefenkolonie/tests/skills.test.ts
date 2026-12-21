@@ -99,3 +99,12 @@ test('Fortschritt speichern und laden', () => {
   expect(loadProgress(st).bought.tank).toEqual(['dornen']);
   expect(loadProgress(null)).toEqual(emptyProgress());
 });
+
+test('Laden prüft die Baumregeln: zu teure oder lose Fähigkeiten fliegen raus', () => {
+  const st = new MemStorage() as unknown as Storage;
+  st.setItem(PROGRESS_KEY, JSON.stringify({ xp: { tank: 0 }, bought: { tank: ['dornenkoenig', 'unbeugsam'] } }));
+  expect(loadProgress(st).bought.tank).toEqual([]);
+  st.setItem(PROGRESS_KEY, JSON.stringify({ xp: { tank: 15 }, bought: { tank: ['dornenkoenig', 'dornen', 'bollwerk'] } }));
+  // 3 Punkte: Dornen (1) + Bollwerk (2); Dornenkönig ohne Punkte übrig
+  expect(loadProgress(st).bought.tank).toEqual(['dornen', 'bollwerk']);
+});
