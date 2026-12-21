@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createBaseMap } from '../src/logic/baseMap';
-import { Factory, BUILD, forgeCost, gearBonus, MAX_TIER, START_STOCK, type Stock } from '../src/logic/factory';
+import { Factory, BUILD, forgeCost, gearBonus, MAX_TIER, START_STOCK, workbenchMissing, workbenchJammed, type Stock } from '../src/logic/factory';
 
 const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0 };
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
@@ -157,5 +157,21 @@ describe('Schmieden', () => {
     f.at(10, 10)!.inBuf.push(...new Array(10).fill('eisenbarren'), ...new Array(5).fill('kupferbarren'));
     run(f, 200);
     expect(f.tiers.waffe).toBe(2);
+  });
+});
+
+describe('Werkbank meldet, worauf sie wartet', () => {
+  it('fehlende Zutaten und festgefahren bei voller anderer Zutat', () => {
+    const f = rich();
+    f.place('werkbank', 10, 10, 0);
+    const wb = f.at(10, 10)!;
+    expect(workbenchMissing(wb)).toEqual(['eisenbarren', 'kupferbarren']);
+    expect(workbenchJammed(wb)).toBe(false);
+    wb.inBuf.push(...Array(10).fill('kupferbarren'), 'eisenbarren');
+    expect(workbenchMissing(wb)).toEqual(['eisenbarren']);
+    expect(workbenchJammed(wb)).toBe(true);
+    wb.inBuf.push('eisenbarren');
+    expect(workbenchMissing(wb)).toEqual([]);
+    expect(workbenchJammed(wb)).toBe(false);
   });
 });

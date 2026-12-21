@@ -56,7 +56,10 @@ export const T = {
     carries: (item: string) => `Trägt: ${item}`,
     empty: 'leer',
     storage: 'Nimmt alles an, was hineinfährt',
-    elevator: 'Führt hinab in die Mine (kommt bald)',
+    elevator: 'Führt hinab in die Mine · Klick oder Enter',
+    waitsFor: (items: string) => `Wartet auf ${items}`,
+    jammed: 'Steckt fest: eine Zutat ist voll, die andere kommt nicht an. Eisen und Kupfer auf getrennten Bändern zuführen.',
+    partsInStorage: (n: number) => `${n} Waffenteile im Lager (eine Waffenschmiede nimmt nur Teile vom Band)`,
     controls: 'Aufzug anklicken oder Enter: Einsatz · Rechte Maus ziehen / WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen',
   },
   hud: {

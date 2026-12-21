@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { TILE } from '../logic/cave';
 import { createBaseMap, oreAt } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, DX, DY, FORGES, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BELT_TICKS, BUILD, DX, DY, FORGES, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, workbenchJammed, workbenchMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
 
@@ -322,6 +322,9 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'werkbank') {
       lines.push(T.base.recipeWorkbench, T.base.progress(Math.round((b.progress / WORKBENCH_TICKS) * 100)));
+      const missing = workbenchMissing(b);
+      if (workbenchJammed(b)) lines.push(T.base.jammed);
+      else if (missing.length) lines.push(T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
     } else if (gearOf(b)) {
       const g = gearOf(b)!;
@@ -330,7 +333,10 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
       if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
       else lines.push(T.base.maxTier);
-    } else if (b.kind === 'lager') lines.push(T.base.storage);
+    } else if (b.kind === 'lager') {
+      lines.push(T.base.storage);
+      if (this.factory.stock.waffenteil > 0) lines.push(T.base.partsInStorage(this.factory.stock.waffenteil));
+    }
     else lines.push(T.base.elevator);
     return lines.join('\n');
   }

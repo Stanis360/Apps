@@ -18,6 +18,8 @@ export const MINE_TICKS = 20;
 export const SMELT_TICKS = 20;
 export const BUFFER_MAX = 10;
 export const WORKBENCH_TICKS = 30;
+/** Rezept der Werkbank: 2 Eisenbarren + 1 Kupferbarren → 1 Waffenteil. */
+export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
 
 export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   band: { size: 1, cost: { eisenbarren: 1 } },
@@ -224,9 +226,9 @@ export class Factory {
           b.progress = 0;
         }
       } else if (b.kind === 'werkbank') {
-        if (count(b.inBuf, 'eisenbarren') >= 2 && count(b.inBuf, 'kupferbarren') >= 1 && ++b.progress >= WORKBENCH_TICKS) {
-          take(b.inBuf, 'eisenbarren', 2);
-          take(b.inBuf, 'kupferbarren', 1);
+        if (workbenchMissing(b).length === 0 && ++b.progress >= WORKBENCH_TICKS) {
+          take(b.inBuf, 'eisenbarren', WORKBENCH_RECIPE.eisenbarren);
+          take(b.inBuf, 'kupferbarren', WORKBENCH_RECIPE.kupferbarren);
           b.outBuf.push('waffenteil');
           b.progress = 0;
         }
@@ -364,4 +366,15 @@ export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir
   }
   if (!hint && placed === 0 && occupied) hint = 'belegt';
   return { placed, hint };
+}
+
+/** Zutaten, die der Werkbank fürs nächste Waffenteil noch fehlen. */
+export function workbenchMissing(b: Building): ('eisenbarren' | 'kupferbarren')[] {
+  return (Object.keys(WORKBENCH_RECIPE) as ('eisenbarren' | 'kupferbarren')[]).filter((i) => count(b.inBuf, i) < WORKBENCH_RECIPE[i]);
+}
+
+/** Steckt die Werkbank fest? Eine Zutat ist voll, die andere fehlt – auf einem gemischten Band kommt sie nie an. */
+export function workbenchJammed(b: Building): boolean {
+  const missing = workbenchMissing(b);
+  return missing.length === 1 && count(b.inBuf, missing[0] === 'eisenbarren' ? 'kupferbarren' : 'eisenbarren') >= BUFFER_MAX;
 }
