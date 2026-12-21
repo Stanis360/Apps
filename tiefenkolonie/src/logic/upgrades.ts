@@ -4,7 +4,9 @@ import type { ClassId, PlayerStats } from './stats';
 export type UpgradeId =
   | 'schaden' | 'feuerrate' | 'tempo' | 'leben' | 'magnet'
   | 'kreiselLaser' | 'drohne' | 'geschuetzMehr' | 'geschuetzSchaden'
-  | 'granateSchaden' | 'granateTempo';
+  | 'granateSchaden' | 'granateTempo'
+  | 'durchschlag' | 'kugelhagel' | 'schwarm' | 'ueberladung'
+  | 'splittergranate' | 'sprengmeister' | 'dornenpanzer' | 'koloss';
 
 export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   schaden: { maxStacks: 5 },
@@ -18,7 +20,32 @@ export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   geschuetzSchaden: { maxStacks: 5 },
   granateSchaden: { maxStacks: 5 },
   granateTempo: { maxStacks: 5 },
+  // Klassen-Boni: beliebig oft stapelbar
+  durchschlag: { maxStacks: Infinity },
+  kugelhagel: { maxStacks: Infinity },
+  schwarm: { maxStacks: Infinity },
+  ueberladung: { maxStacks: Infinity },
+  splittergranate: { maxStacks: Infinity },
+  sprengmeister: { maxStacks: Infinity },
+  dornenpanzer: { maxStacks: Infinity },
+  koloss: { maxStacks: Infinity },
 };
+
+/** Die zwei unbegrenzten Boni jeder Klasse. */
+export const CLASS_BONUS: Record<ClassId, UpgradeId[]> = {
+  soldat: ['durchschlag', 'kugelhagel'],
+  ingenieur: ['schwarm', 'ueberladung'],
+  geologe: ['splittergranate', 'sprengmeister'],
+  tank: ['dornenpanzer', 'koloss'],
+};
+
+/** Obergrenzen, damit das Spiel flüssig bleibt. */
+export const LIMITS = { shots: 15, drones: 12, grenades: 12, grenadeRadiusMult: 4, armor: 0.75 };
+
+export const shotsPerVolley = (s: PlayerStats) => Math.min(LIMITS.shots, 1 + s.multishot);
+export const droneCount = (s: PlayerStats) => Math.min(LIMITS.drones, s.drones);
+export const grenadesPerThrow = (s: PlayerStats) => Math.min(LIMITS.grenades, s.grenadeCount);
+export const grenadeRadius = (s: PlayerStats, base: number) => base * Math.min(LIMITS.grenadeRadiusMult, s.grenadeRadiusMult);
 
 /** Upgrades, die nur eine bestimmte Klasse bekommt. */
 const CLASS_ONLY: Partial<Record<UpgradeId, ClassId>> = {
@@ -26,6 +53,7 @@ const CLASS_ONLY: Partial<Record<UpgradeId, ClassId>> = {
   geschuetzSchaden: 'ingenieur',
   granateSchaden: 'geologe',
   granateTempo: 'geologe',
+  ...Object.fromEntries(Object.entries(CLASS_BONUS).flatMap(([c, ids]) => ids.map((id) => [id, c]))),
 };
 
 /** Upgrades, die eine Klasse bekommen kann (ohne Klasse: alle). */
@@ -59,6 +87,14 @@ export function applyUpgrade(stats: PlayerStats, id: UpgradeId): PlayerStats {
     case 'geschuetzSchaden': s.turretDamageMult += 0.25; break;
     case 'granateSchaden': s.grenadeDamageMult += 0.25; break;
     case 'granateTempo': s.grenadeRateMult += 0.15; break;
+    case 'durchschlag': s.pierce += 1; break;
+    case 'kugelhagel': s.multishot += 1; break;
+    case 'schwarm': s.drones += 1; break;
+    case 'ueberladung': s.turretFireRateMult += 0.2; break;
+    case 'splittergranate': s.grenadeCount += 1; break;
+    case 'sprengmeister': s.grenadeRadiusMult += 0.15; break;
+    case 'dornenpanzer': s.thorns += 6; break;
+    case 'koloss': s.maxHp += 25; s.armor = Math.min(LIMITS.armor, s.armor + 0.03); break;
   }
   return s;
 }

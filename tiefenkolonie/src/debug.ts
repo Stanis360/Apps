@@ -7,6 +7,7 @@ import { clearSave, safeStorage } from './logic/factorySave';
 import { host } from './scenes/host';
 import { isFloor, TILE } from './logic/cave';
 import type { Item, StockItem } from './logic/factory';
+import type { UpgradeId } from './logic/upgrades';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
 export function installTestHook(game: Phaser.Game) {
@@ -31,6 +32,10 @@ export function installTestHook(game: Phaser.Game) {
     },
     pendingLevels() {
       return run().pendingLevels;
+    },
+    /** Upgrade n-mal geben, wie beim Levelaufstieg. */
+    upgrade(id: UpgradeId, n = 1) {
+      for (let i = 0; i < n; i++) run().applyChoice(id);
     },
     /** Bodenfeld, rechts davon Wand (für den Dash-Test). */
     wallSpot() {

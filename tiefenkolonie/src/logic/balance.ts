@@ -1,7 +1,7 @@
 /** Alle Spielwerte an einem Ort. Startwerte, werden beim Feinschliff angepasst. */
 export const BALANCE = {
   player: { hp: 100, speed: 200, pickupRadius: 60 },
-  rifle: { damage: 10, intervalMs: 450, range: 420, projectileSpeed: 650 },
+  rifle: { damage: 10, intervalMs: 450, range: 420, projectileSpeed: 650, spreadRad: 0.12, extraShotDamage: 0.7 },
   schwaermer: { hp: 10, speed: 115, contactDps: 5, xp: 1 },
   spucker: {
     hp: 30, speed: 65, keepDistance: 260, shotIntervalMs: 2500,
@@ -21,6 +21,7 @@ export const BALANCE = {
   armor: { max: 0.75, lowHpThreshold: 0.3 },
   might: { hpPerPercent: 5, baseHp: 100 },
   dash: { cooldownMs: 6000, durationMs: 150, distance: 170 },
+  thorns: { intervalMs: 500 },
   grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },
   orbitLaser: { radius: 90, damage: 15, hitCooldownMs: 300, speedRadPerSec: 3 },

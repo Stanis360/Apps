@@ -340,6 +340,39 @@ try {
   const p2 = await state();
   check(await page.evaluate((v) => window.__tk.floorAt(v.px, v.py), p2), `Dash gegen die Wand bleibt auf dem Boden (${Math.round(p2.px)}/${Math.round(p2.py)})`);
   await page.screenshot({ path: path.join(shots, 'smoke-tank.png') });
+  // Dornen: Gegner, die den Tank berühren, nehmen Schaden
+  await page.evaluate(() => window.__tk.upgrade('dornenpanzer', 3));
+  const thorn0 = (await state()).thornHits;
+  const tThorn = Date.now();
+  while ((await state()).thornHits === thorn0 && Date.now() - tThorn < 25000) { await sleep(500); await pickIfLevelUp(); }
+  check((await state()).thornHits > thorn0, `Dornen treffen berührende Gegner (${(await state()).thornHits})`);
+
+  // 15) Klassen-Boni ohne Obergrenze
+  await open();
+  await startRun('1');
+  await page.evaluate(() => window.__tk.upgrade('kugelhagel', 30));
+  await page.evaluate(() => window.__tk.upgrade('durchschlag', 5));
+  const tK = Date.now();
+  while ((await state()).shots < 10 && Date.now() - tK < 20000) { await sleep(200); await pickIfLevelUp(); }
+  s = await state();
+  check(s.owned.kugelhagel === 30 && s.shots >= 10, `Kugelhagel 30× feuert Fächer (${s.shots} Kugeln aktiv)`);
+  await page.screenshot({ path: path.join(shots, 'smoke-kugelhagel.png') });
+  await open();
+  await startRun('2');
+  await page.evaluate(() => window.__tk.upgrade('schwarm', 30));
+  s = await state();
+  check(s.drones === 12, `Schwarm 30× ergibt höchstens 12 Drohnen (${s.drones})`);
+  await open();
+  await startRun('3');
+  await page.evaluate(() => window.__tk.upgrade('splittergranate', 3));
+  const g0 = (await state()).grenades;
+  const tG = Date.now();
+  while ((await state()).grenades === g0 && Date.now() - tG < 15000) { await sleep(300); await pickIfLevelUp(); }
+  s = await state();
+  check((s.grenades - g0) % 4 === 0 && s.grenades > g0, `Splittergranate 3× wirft 4 Granaten (${s.grenades - g0})`);
+  const hp0 = s.maxHp;
+  await page.evaluate(() => window.__tk.upgrade('koloss', 1));
+  check((await state()).maxHp === hp0 + 25, `Koloss gibt +25 Leben (${(await state()).maxHp})`);
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

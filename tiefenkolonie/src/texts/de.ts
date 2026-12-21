@@ -8,7 +8,7 @@ export const T = {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
     geologe: { name: 'Geologe', desc: 'Wirft Granaten. Baut schneller und mehr Erz ab. Schwächere Waffe.' },
-    tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung. Schaden wächst mit den Leben. Langsamer.' },
+    tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung. Mehr Leben = mehr Schaden. Langsamer.' },
   },
   menu: {
     pickClass: 'Klasse wählen: 1 – 4, Pfeiltasten oder klicken',
@@ -75,7 +75,7 @@ export const T = {
   levelUp: {
     title: 'Level aufgestiegen!',
     pick: 'Wähle eine Verbesserung (1–3 oder klicken)',
-    stack: (have: number, max: number) => (have === 0 ? 'Neu' : `Jetzt: Stufe ${have}/${max}`),
+    stack: (have: number, max: number) => (have === 0 ? 'Neu' : max === Infinity ? `Jetzt: Stufe ${have} · ohne Grenze` : `Jetzt: Stufe ${have}/${max}`),
   },
   pause: {
     title: 'Pause',
@@ -105,6 +105,14 @@ export const T = {
     geschuetzSchaden: { name: 'Geschütz-Tuning', desc: '+25 % Geschützschaden' },
     granateSchaden: { name: 'Sprengstoff-Mix', desc: '+25 % Granatenschaden' },
     granateTempo: { name: 'Schnellwurf', desc: 'Wirft 15 % öfter Granaten' },
+    durchschlag: { name: 'Durchschlag', desc: 'Kugeln durchdringen 1 Gegner mehr' },
+    kugelhagel: { name: 'Kugelhagel', desc: '+1 Kugel pro Schuss im Fächer (70 % Schaden)' },
+    schwarm: { name: 'Schwarm', desc: '+1 Drohne (höchstens 12)' },
+    ueberladung: { name: 'Überladung', desc: 'Geschütze schießen 20 % schneller' },
+    splittergranate: { name: 'Splittergranate', desc: '+1 Granate pro Wurf' },
+    sprengmeister: { name: 'Sprengmeister', desc: 'Granatenradius +15 %' },
+    dornenpanzer: { name: 'Dornenpanzer', desc: '+6 Dornenschaden an Gegnern, die dich berühren' },
+    koloss: { name: 'Koloss', desc: '+25 maximales Leben und +3 % Rüstung' },
   } satisfies Record<UpgradeId, { name: string; desc: string }>,
 } as const;
 
