@@ -1,4 +1,4 @@
-import { type BaseMap, isBuildable, oreAt } from './baseMap';
+import { type BaseMap, type OreKind, isBuildable, oreAt } from './baseMap';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
@@ -40,6 +40,21 @@ export interface Building {
   progress: number;
   rr: number;
   lastSide: 0 | 1;
+}
+
+const SMELT: Partial<Record<Item, Item>> = { eisenerz: 'eisenbarren', kupfererz: 'kupferbarren' };
+
+/** Welches Erz fördert die Mine? Mehrheit der Erzfelder darunter, bei Gleichstand Eisen. */
+export function mineOre(f: Factory, b: Building): OreKind {
+  let eisen = 0, kupfer = 0;
+  for (let dy = 0; dy < b.size; dy++) {
+    for (let dx = 0; dx < b.size; dx++) {
+      const o = oreAt(f.map, b.x + dx, b.y + dy);
+      if (o === 'eisen') eisen++;
+      else if (o === 'kupfer') kupfer++;
+    }
+  }
+  return kupfer > eisen ? 'kupfer' : 'eisen';
 }
 
 export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'belegt' | 'keinErz' | 'zuTeuer' };
@@ -130,17 +145,69 @@ export class Factory {
   tick(): void {
     this.tickCount++;
     const belts: Building[] = [];
-    for (const b of this.byId.values()) if (b.kind === 'band') belts.push(b);
+    for (const b of this.byId.values()) {
+      if (b.kind === 'band') belts.push(b);
+      else if (b.kind === 'mine' || b.kind === 'schmelze') this.runMachine(b);
+    }
     for (const b of belts) if (b.slot) b.slot.age++;
     // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
     const state = new Map<number, number>();
     for (const b of belts) if (b.slot && !state.has(b.id)) this.moveBelt(b, state);
   }
 
+  private runMachine(b: Building) {
+    if (b.outBuf.length < BUFFER_MAX) {
+      if (b.kind === 'mine') {
+        if (++b.progress >= MINE_TICKS) {
+          b.outBuf.push(mineOre(this, b) === 'kupfer' ? 'kupfererz' : 'eisenerz');
+          b.progress = 0;
+        }
+      } else if (b.inBuf.length > 0) {
+        if (++b.progress >= SMELT_TICKS) {
+          b.outBuf.push(SMELT[b.inBuf.shift()!]!);
+          b.progress = 0;
+        }
+      }
+    }
+    if (b.outBuf.length > 0) {
+      const outs = this.outputBelts(b);
+      for (let i = 0; i < outs.length; i++) {
+        const k = (b.rr + i) % outs.length;
+        const t = outs[k];
+        if (!t.slot) {
+          t.slot = { item: b.outBuf.shift()!, age: 0, from: t.dir };
+          b.rr = (k + 1) % outs.length;
+          break;
+        }
+      }
+    }
+  }
+
+  /** Angrenzende Bänder, die von der Maschine weg zeigen. */
+  outputBelts(b: Building): Building[] {
+    const res: Building[] = [];
+    for (let d = 0; d < 4; d++) {
+      for (let k = 0; k < b.size; k++) {
+        const x = d === 0 ? b.x + b.size : d === 2 ? b.x - 1 : b.x + k;
+        const y = d === 1 ? b.y + b.size : d === 3 ? b.y - 1 : b.y + k;
+        const t = this.at(x, y);
+        if (t && t.kind === 'band' && t.dir === d) res.push(t);
+      }
+    }
+    return res;
+  }
+
   /** Nimmt die Maschine (kein Band) das Teil an? Legt es dann hinein. */
   protected accept(target: Building, item: Item): boolean {
     if (target.kind === 'lager') {
       this.stock[item]++;
+      return true;
+    }
+    if (target.kind === 'schmelze' && SMELT[item]) {
+      let n = 0;
+      for (const it of target.inBuf) if (it === item) n++;
+      if (n >= BUFFER_MAX) return false;
+      target.inBuf.push(item);
       return true;
     }
     return false;
