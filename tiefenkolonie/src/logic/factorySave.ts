@@ -1,0 +1,111 @@
+import { type BaseMap, isBuildable } from './baseMap';
+import { Factory, type BeltSlot, type Dir, type Item, type Kind, type Stock } from './factory';
+
+export const SAVE_VERSION = 1;
+export const SAVE_KEY = 'tiefenkolonie.spielstand';
+
+export interface SavedBuilding {
+  kind: Kind | 'aufzug';
+  x: number;
+  y: number;
+  dir: Dir;
+  inBuf: Item[];
+  outBuf: Item[];
+  progress: number;
+  slot: BeltSlot | null;
+  rr: number;
+  lastSide: 0 | 1;
+}
+export interface SaveV1 { v: 1; tick: number; stock: Stock; buildings: SavedBuilding[] }
+
+const KINDS = ['band', 'mine', 'schmelze', 'lager', 'aufzug'];
+const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren'];
+const STOCK_KEYS = [...ITEMS, 'kristallerz'];
+
+export function serialize(f: Factory): SaveV1 {
+  return {
+    v: 1,
+    tick: f.tickCount,
+    stock: { ...f.stock },
+    buildings: f.all().map((b) => ({
+      kind: b.kind, x: b.x, y: b.y, dir: b.dir, inBuf: [...b.inBuf], outBuf: [...b.outBuf],
+      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide,
+    })),
+  };
+}
+
+const isInt = (v: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): v is number =>
+  typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
+const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100 && v.every((i) => ITEMS.includes(i as string));
+
+/** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
+export function deserialize(map: BaseMap, data: unknown): Factory | null {
+  if (!data || typeof data !== 'object') return null;
+  const d = data as Partial<SaveV1>;
+  if (d.v !== SAVE_VERSION || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
+  const stock = {} as Stock;
+  for (const k of STOCK_KEYS) {
+    const n = (d.stock as Record<string, unknown>)[k];
+    if (!isInt(n)) return null;
+    stock[k as keyof Stock] = n;
+  }
+  const f = new Factory(map, stock, false);
+  f.tickCount = d.tick;
+  let elevators = 0;
+  for (const raw of d.buildings as unknown[]) {
+    if (!raw || typeof raw !== 'object') return null;
+    const s = raw as SavedBuilding;
+    if (!KINDS.includes(s.kind) || !isInt(s.x) || !isInt(s.y) || !isInt(s.dir, 0, 3)) return null;
+    if (!isItems(s.inBuf) || !isItems(s.outBuf) || !isInt(s.progress) || !isInt(s.rr) || (s.lastSide !== 0 && s.lastSide !== 1)) return null;
+    const size = s.kind === 'band' ? 1 : 2;
+    for (let dy = 0; dy < size; dy++) {
+      for (let dx = 0; dx < size; dx++) {
+        if (!isBuildable(map, s.x + dx, s.y + dy) || f.at(s.x + dx, s.y + dy)) return null;
+      }
+    }
+    let slot: BeltSlot | null = null;
+    if (s.slot) {
+      if (s.kind !== 'band' || !ITEMS.includes(s.slot.item) || !isInt(s.slot.age) || (s.slot.from !== null && !isInt(s.slot.from, 0, 3))) return null;
+      slot = { item: s.slot.item, age: s.slot.age, from: s.slot.from };
+    }
+    if (s.kind === 'aufzug') {
+      if (s.x !== map.elevator.x || s.y !== map.elevator.y) return null;
+      elevators++;
+    }
+    const b = f.addBuilding(s.kind, s.x, s.y, s.dir as Dir);
+    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress: s.progress, slot, rr: s.rr, lastSide: s.lastSide });
+  }
+  return elevators === 1 ? f : null;
+}
+
+/** localStorage, falls vorhanden und benutzbar. */
+export function safeStorage(): Storage | null {
+  try {
+    const s = globalThis.localStorage;
+    if (!s) return null;
+    s.getItem(SAVE_KEY);
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+export function loadSave(s: Storage | null): unknown {
+  if (!s) return null;
+  try {
+    const raw = s.getItem(SAVE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSave(s: Storage | null, f: Factory): void {
+  if (!s) return;
+  try { s.setItem(SAVE_KEY, JSON.stringify(serialize(f))); } catch { /* Speicher voll oder gesperrt */ }
+}
+
+export function clearSave(s: Storage | null): void {
+  if (!s) return;
+  try { s.removeItem(SAVE_KEY); } catch { /* egal */ }
+}
