@@ -272,3 +272,23 @@ export class Factory {
     }
   }
 }
+
+type RefuseReason = Extract<PlaceCheck, { ok: false }>['reason'];
+
+/**
+ * Legt Bänder auf alle freien, bezahlbaren Felder einer gezogenen Linie.
+ * Hinweis: der erste Grund außer „belegt“ (Geld aus, Rand, …); „belegt“ nur, wenn gar nichts gelegt wurde.
+ */
+export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir: Dir): { placed: number; hint: RefuseReason | null } {
+  let placed = 0;
+  let hint: RefuseReason | null = null;
+  let occupied = false;
+  for (const t of tiles) {
+    const r = f.place('band', t.x, t.y, dir);
+    if (r.ok) placed++;
+    else if (r.reason === 'belegt') occupied = true;
+    else hint ??= r.reason;
+  }
+  if (!hint && placed === 0 && occupied) hint = 'belegt';
+  return { placed, hint };
+}

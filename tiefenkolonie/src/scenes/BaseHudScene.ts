@@ -37,7 +37,7 @@ export class BaseHudScene extends Phaser.Scene {
     const button = (name: string, label: string, x: number, bg: string, color: string, onClick: () => void) => {
       const t = this.add.text(x, HUD_TOP / 2, label, { ...textStyle(19, color), backgroundColor: bg, padding: { x: 12, y: 6 }, strokeThickness: 0 })
         .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
-      t.on('pointerdown', onClick);
+      t.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) onClick(); });
       this.buttons.set(name, t);
       return t;
     };
@@ -61,7 +61,7 @@ export class BaseHudScene extends Phaser.Scene {
       const cost = this.add.text(-CARD_W / 2 + 80, 14, T.base.cost(BUILD[kind].cost.eisenbarren ?? 0), textStyle(14, '#d6c8ff')).setOrigin(0, 0.5);
       c.add([g, icon, key, name, cost]);
       c.setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true });
-      c.on('pointerdown', () => this.base.toggleSelect(kind));
+      c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.base.toggleSelect(kind); });
       this.cards.push({ kind, g, c });
     });
 
@@ -141,11 +141,12 @@ export class BaseHudScene extends Phaser.Scene {
       .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
     const no = this.add.text(w / 2 + 20, h / 2 + 40, T.base.no, { ...textStyle(22, '#1b1230'), backgroundColor: '#d6c8ff', padding: { x: 16, y: 8 }, strokeThickness: 0 })
       .setOrigin(0, 0.5).setInteractive({ useHandCursor: true });
-    yes.on('pointerdown', () => {
+    yes.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (p.button !== 0) return;
       this.base.resetGame();
       this.showConfirm(false);
     });
-    no.on('pointerdown', () => this.showConfirm(false));
+    no.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.showConfirm(false); });
     this.buttons.set('yes', yes);
     this.buttons.set('no', no);
     this.confirm = this.add.container(0, 0, [shade, panel, ask, yes, no]).setDepth(20).setVisible(false);

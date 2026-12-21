@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { TILE } from '../logic/cave';
 import { createBaseMap, oreAt } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, DX, DY, Factory, SMELT_TICKS, TICK_MS, mineOre, type Building, type Dir, type Item, type Kind } from '../logic/factory';
+import { BELT_TICKS, BUILD, DX, DY, Factory, SMELT_TICKS, TICK_MS, mineOre, placeBeltLine, type Building, type Dir, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { clearSave, deserialize, loadSave, safeStorage, writeSave } from '../logic/factorySave';
 
@@ -106,6 +106,10 @@ export class BaseScene extends Phaser.Scene {
         return;
       }
       if (p.button === 0 && this.dragStart) {
+        if (this.blocked(p.x, p.y)) {
+          this.dragStart = null; // über einer Leiste losgelassen: nichts Verstecktes bauen
+          return;
+        }
         const tiles = this.lineTo(this.dragStart, this.anchorTile(p.x, p.y, 'band'));
         this.dragStart = null;
         this.placeLine(tiles);
@@ -151,6 +155,7 @@ export class BaseScene extends Phaser.Scene {
 
     if (this.dirty) this.syncBuildings();
     this.drawItems();
+    if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
     this.updateGhosts();
     this.updateHover();
     if (n > 0) this.events.emit('stock', this.factory.stock);
@@ -222,14 +227,8 @@ export class BaseScene extends Phaser.Scene {
 
   private placeLine({ tiles, dir }: { tiles: Tile[]; dir: Dir }) {
     this.rotation = dir;
-    let placed = 0;
-    let firstReason: string | null = null;
-    for (const t of tiles) {
-      const r = this.factory.place('band', t.x, t.y, dir);
-      if (r.ok) placed++;
-      else firstReason ??= T.base.reasons[r.reason];
-    }
-    if (placed === 0 && firstReason) this.events.emit('hint', firstReason);
+    const r = placeBeltLine(this.factory, tiles, dir);
+    if (r.hint) this.events.emit('hint', T.base.reasons[r.hint]);
   }
 
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
@@ -253,10 +252,13 @@ export class BaseScene extends Phaser.Scene {
       const here = this.anchorTile(p.x, p.y, kind);
       const { tiles, dir } = this.dragStart ? this.lineTo(this.dragStart, here) : { tiles: [here], dir: this.rotation };
       const size = BUILD[kind].size;
+      let budget = this.factory.stock.eisenbarren;
+      const price = BUILD[kind].cost.eisenbarren ?? 0;
       for (const t of tiles) {
         const g = this.ghosts[used] ?? (this.ghosts[used] = this.add.image(0, 0, 'b-band').setDepth(5).setAlpha(0.6));
         used++;
-        const ok = this.factory.check(kind, t.x, t.y, dir).ok;
+        const ok = this.factory.check(kind, t.x, t.y, dir).ok && budget >= price;
+        if (ok) budget -= price;
         g.setTexture(`b-${kind}`).setPosition((t.x + size / 2) * TILE, (t.y + size / 2) * TILE)
           .setAngle(kind === 'band' ? dir * 90 : 0).setTint(ok ? 0x9dff9d : 0xff7777).setVisible(true);
       }

@@ -230,6 +230,16 @@ try {
   await clickTile(31, 19, 'right');
   b = await baseState();
   check(b.buildings === countBefore && (await kindAt(31, 19)) === 'aufzug', 'Aufzug lässt sich nicht abreißen');
+  // Band-Ziehen, das über der Bauleiste losgelassen wird, legt nichts
+  const beltsBefore = (await baseState()).belts;
+  await page.keyboard.press('1');
+  { const a = await at(16, 15); await page.mouse.move(a.x, a.y); await page.mouse.down(); await page.mouse.move(a.x, 700, { steps: 8 }); await page.mouse.up(); await sleep(150); }
+  await page.keyboard.press('Escape');
+  b = await baseState();
+  check(b.belts === beltsBefore, `Ziehen bis in die Bauleiste legt keine versteckten Bänder (${beltsBefore} → ${b.belts})`);
+  // Rechtsklick auf „Menü“ verlässt die Basis nicht
+  { const m = await page.evaluate(() => window.__tk.base.button('back')); await page.mouse.click(m.x, m.y, { button: 'right' }); await sleep(250); }
+  check((await state()).scene === 'base', 'Rechtsklick auf Menü bleibt in der Basis');
   const btn = async (name) => { const p = await page.evaluate((n) => window.__tk.base.button(n), name); await page.mouse.click(p.x, p.y); await sleep(200); };
   await btn('reset');
   await btn('yes');

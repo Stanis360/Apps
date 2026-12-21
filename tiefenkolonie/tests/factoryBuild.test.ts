@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { createBaseMap } from '../src/logic/baseMap';
-import { Factory, START_STOCK, BUILD } from '../src/logic/factory';
+import { Factory, START_STOCK, BUILD, placeBeltLine } from '../src/logic/factory';
 
 const fresh = () => new Factory(createBaseMap());
 
@@ -94,5 +94,34 @@ describe('Fabrik: Bauen und Abreißen', () => {
     const f = fresh();
     f.place('band', 5, 5, 0);
     expect(START_STOCK.eisenbarren).toBe(60);
+  });
+});
+
+describe('Band-Linie legen', () => {
+  const tiles = (x0: number, x1: number, y: number) => Array.from({ length: x1 - x0 + 1 }, (_, i) => ({ x: x0 + i, y }));
+  it('legt nur bezahlbare Felder und meldet, dass das Geld ausging', () => {
+    const f = new Factory(createBaseMap(), { eisenbarren: 8, kupferbarren: 0, kristallerz: 0, eisenerz: 0, kupfererz: 0 });
+    const r = placeBeltLine(f, tiles(5, 24, 5), 0);
+    expect(r.placed).toBe(8);
+    expect(r.hint).toBe('zuTeuer');
+    expect(f.stock.eisenbarren).toBe(0);
+  });
+  it('über bestehende Gebäude ziehen: kein Hinweis, wenn etwas gelegt wurde', () => {
+    const f = new Factory(createBaseMap());
+    f.place('band', 7, 5, 0);
+    const r = placeBeltLine(f, tiles(5, 9, 5), 0);
+    expect(r.placed).toBe(4);
+    expect(r.hint).toBeNull();
+  });
+  it('nur belegte Felder: Hinweis belegt', () => {
+    const f = new Factory(createBaseMap());
+    f.place('band', 7, 5, 0);
+    expect(placeBeltLine(f, tiles(7, 7, 5), 0)).toEqual({ placed: 0, hint: 'belegt' });
+  });
+  it('bis in den Randfels gezogen: Hinweis rand', () => {
+    const f = new Factory(createBaseMap());
+    const r = placeBeltLine(f, tiles(60, 63, 5), 0);
+    expect(r.placed).toBe(3);
+    expect(r.hint).toBe('rand');
   });
 });
