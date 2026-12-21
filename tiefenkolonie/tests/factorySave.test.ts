@@ -85,3 +85,42 @@ describe('Spielstand', () => {
     expect(() => writeSave(asStorage(m), chain())).not.toThrow();
   });
 });
+
+describe('Spielstand Version 2', () => {
+  it('Stufen und Töpfe bleiben erhalten', () => {
+    const f = chain();
+    f.tiers = { waffe: 3, ruestung: 2 };
+    f.pots = { waffe: 4, ruestung: 7 };
+    f.stock.waffenteil = 9;
+    const g = deserialize(createBaseMap(), JSON.parse(JSON.stringify(serialize(f))))!;
+    expect(g.tiers).toEqual({ waffe: 3, ruestung: 2 });
+    expect(g.pots).toEqual({ waffe: 4, ruestung: 7 });
+    expect(g.stock.waffenteil).toBe(9);
+  });
+  it('alter Spielstand (Version 1) wird übernommen', () => {
+    const v2 = serialize(chain());
+    const { tiers: _t, pots: _p, ...rest } = v2;
+    const { waffenteil: _w, ...stock } = v2.stock;
+    const v1 = { ...rest, v: 1, stock };
+    const g = deserialize(createBaseMap(), v1)!;
+    expect(g).not.toBeNull();
+    expect(g.tiers).toEqual({ waffe: 1, ruestung: 1 });
+    expect(g.pots).toEqual({ waffe: 0, ruestung: 0 });
+    expect(g.stock.waffenteil).toBe(0);
+    expect(g.all().length).toBe(chain().all().length);
+  });
+  it('ungültige Stufen oder Töpfe ergeben null', () => {
+    const map = createBaseMap();
+    const good = serialize(chain());
+    expect(deserialize(map, { ...good, tiers: { waffe: 0, ruestung: 1 } })).toBeNull();
+    expect(deserialize(map, { ...good, tiers: { waffe: 1, ruestung: 6 } })).toBeNull();
+    expect(deserialize(map, { ...good, pots: { waffe: -1, ruestung: 0 } })).toBeNull();
+    expect(deserialize(map, { ...good, tiers: undefined })).toBeNull();
+  });
+  it('Schmelze-Eingang mit Barren im Spielstand wird abgelehnt', () => {
+    const map = createBaseMap();
+    const good = serialize(chain());
+    const bad = { ...good, buildings: good.buildings.map((b) => (b.kind === 'schmelze' ? { ...b, inBuf: ['eisenbarren'] } : b)) };
+    expect(deserialize(map, bad)).toBeNull();
+  });
+});

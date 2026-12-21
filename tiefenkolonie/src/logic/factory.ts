@@ -5,25 +5,52 @@ export type Dir = 0 | 1 | 2 | 3;
 export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
-export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren';
+export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil';
 export type StockItem = Item | 'kristallerz';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager';
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede';
+export type GearKind = 'waffe' | 'ruestung';
+export const MAX_TIER = 5;
 
 export const TICK_MS = 100;
 export const BELT_TICKS = 4;
 export const MINE_TICKS = 20;
 export const SMELT_TICKS = 20;
 export const BUFFER_MAX = 10;
+export const WORKBENCH_TICKS = 30;
 
 export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   band: { size: 1, cost: { eisenbarren: 1 } },
   mine: { size: 2, cost: { eisenbarren: 8 } },
   schmelze: { size: 2, cost: { eisenbarren: 10 } },
   lager: { size: 2, cost: { eisenbarren: 10 } },
+  werkbank: { size: 2, cost: { eisenbarren: 10, kupferbarren: 5 } },
+  waffenschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
+  ruestungsschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
 };
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0 });
+/** Welche Schmiede gehört zu welcher Ausrüstung, und was sammelt sie? */
+export const FORGES: Record<GearKind, { kind: Kind; item: Item; base: number }> = {
+  waffe: { kind: 'waffenschmiede', item: 'waffenteil', base: 10 },
+  ruestung: { kind: 'ruestungsschmiede', item: 'eisenbarren', base: 15 },
+};
+
+/** Kosten von Stufe tier auf tier + 1; null ab der Höchststufe. */
+export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number } | null {
+  if (tier >= MAX_TIER) return null;
+  const f = 1.6 ** (tier - 1);
+  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f) };
+}
+
+/** Wirkung der Ausrüstung im Einsatz. */
+export function gearBonus(tiers: Record<GearKind, number>): { damageMult: number; hpBonus: number } {
+  return { damageMult: 1 + 0.2 * (tiers.waffe - 1), hpBonus: 20 * (tiers.ruestung - 1) };
+}
+
+const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
+  kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
+
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 
@@ -40,6 +67,19 @@ export interface Building {
   progress: number;
   rr: number;
   lastSide: 0 | 1;
+}
+
+function count(items: Item[], item: Item): number {
+  let n = 0;
+  for (const i of items) if (i === item) n++;
+  return n;
+}
+
+/** Nimmt n Stück einer Sorte aus der Liste (die ersten zuerst). */
+function take(items: Item[], item: Item, n: number) {
+  for (let i = 0; i < items.length && n > 0; ) {
+    if (items[i] === item) { items.splice(i, 1); n--; } else i++;
+  }
 }
 
 const SMELT: Partial<Record<Item, Item>> = { eisenerz: 'eisenbarren', kupfererz: 'kupferbarren' };
@@ -63,6 +103,8 @@ export class Factory {
   readonly map: BaseMap;
   stock: Stock;
   tickCount = 0;
+  tiers: Record<GearKind, number> = { waffe: 1, ruestung: 1 };
+  pots: Record<GearKind, number> = { waffe: 0, ruestung: 0 };
   onChange?: () => void;
   protected grid: Int32Array;
   protected byId = new Map<number, Building>();
@@ -124,6 +166,11 @@ export class Factory {
     for (const it of b.outBuf) this.stock[it]++;
     this.forEachTile(b, (i) => { this.grid[i] = 0; });
     this.byId.delete(b.id);
+    const g = forgeOf(b.kind);
+    if (g && !this.all().some((o) => o.kind === b.kind)) {
+      this.stock[FORGES[g].item] += this.pots[g];
+      this.pots[g] = 0;
+    }
     this.onChange?.();
     return true;
   }
@@ -147,12 +194,26 @@ export class Factory {
     const belts: Building[] = [];
     for (const b of this.byId.values()) {
       if (b.kind === 'band') belts.push(b);
-      else if (b.kind === 'mine' || b.kind === 'schmelze') this.runMachine(b);
+      else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank') this.runMachine(b);
     }
     for (const b of belts) if (b.slot) b.slot.age++;
     // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
     const state = new Map<number, number>();
     for (const b of belts) if (b.slot && !state.has(b.id)) this.moveBelt(b, state);
+    this.forgeUpgrades();
+  }
+
+  /** Volle Töpfe mit Kristallerz aus dem Lager zur nächsten Stufe schmieden. */
+  private forgeUpgrades() {
+    for (const g of ['waffe', 'ruestung'] as GearKind[]) {
+      const cost = forgeCost(g, this.tiers[g]);
+      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal) continue;
+      if (!this.all().some((b) => b.kind === FORGES[g].kind)) continue;
+      this.pots[g] -= cost.parts;
+      this.stock.kristallerz -= cost.crystal;
+      this.tiers[g]++;
+      this.onChange?.();
+    }
   }
 
   private runMachine(b: Building) {
@@ -160,6 +221,13 @@ export class Factory {
       if (b.kind === 'mine') {
         if (++b.progress >= MINE_TICKS) {
           b.outBuf.push(mineOre(this, b) === 'kupfer' ? 'kupfererz' : 'eisenerz');
+          b.progress = 0;
+        }
+      } else if (b.kind === 'werkbank') {
+        if (count(b.inBuf, 'eisenbarren') >= 2 && count(b.inBuf, 'kupferbarren') >= 1 && ++b.progress >= WORKBENCH_TICKS) {
+          take(b.inBuf, 'eisenbarren', 2);
+          take(b.inBuf, 'kupferbarren', 1);
+          b.outBuf.push('waffenteil');
           b.progress = 0;
         }
       } else if (b.inBuf.length > 0) {
@@ -203,11 +271,16 @@ export class Factory {
       this.stock[item]++;
       return true;
     }
-    if (target.kind === 'schmelze' && SMELT[item]) {
-      let n = 0;
-      for (const it of target.inBuf) if (it === item) n++;
-      if (n >= BUFFER_MAX) return false;
+    if ((target.kind === 'schmelze' && SMELT[item]) || (target.kind === 'werkbank' && (item === 'eisenbarren' || item === 'kupferbarren'))) {
+      if (count(target.inBuf, item) >= BUFFER_MAX) return false;
       target.inBuf.push(item);
+      return true;
+    }
+    const g = forgeOf(target.kind);
+    if (g && FORGES[g].item === item) {
+      const cost = forgeCost(g, this.tiers[g]);
+      if (!cost || this.pots[g] >= cost.parts) return false;
+      this.pots[g]++;
       return true;
     }
     return false;

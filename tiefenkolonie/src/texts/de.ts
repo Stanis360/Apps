@@ -18,8 +18,8 @@ export const T = {
     base: 'Basis (Beispiel) · B',
   },
   base: {
-    names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', aufzug: 'Aufzug' },
-    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz' },
+    names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', aufzug: 'Aufzug' },
+    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile' },
     reasons: {
       rand: 'Außerhalb des Baugeländes',
       belegt: 'Hier ist schon etwas gebaut',

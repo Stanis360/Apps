@@ -1,7 +1,7 @@
 import { type BaseMap, isBuildable } from './baseMap';
-import { Factory, type BeltSlot, type Dir, type Item, type Kind, type Stock } from './factory';
+import { Factory, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
 
 export interface SavedBuilding {
@@ -16,15 +16,23 @@ export interface SavedBuilding {
   rr: number;
   lastSide: 0 | 1;
 }
-export interface SaveV1 { v: 1; tick: number; stock: Stock; buildings: SavedBuilding[] }
+export interface SaveV2 { v: 2; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number> }
 
-const KINDS = ['band', 'mine', 'schmelze', 'lager', 'aufzug'];
-const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren'];
+const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'aufzug'];
+const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil'];
 const STOCK_KEYS = [...ITEMS, 'kristallerz'];
+/** Was im Eingang und Ausgang je Gebäude liegen darf. */
+const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
+  mine: { in: [], out: ['eisenerz', 'kupfererz'] },
+  schmelze: { in: ['eisenerz', 'kupfererz'], out: ['eisenbarren', 'kupferbarren'] },
+  werkbank: { in: ['eisenbarren', 'kupferbarren'], out: ['waffenteil'] },
+};
 
-export function serialize(f: Factory): SaveV1 {
+export function serialize(f: Factory): SaveV2 {
   return {
-    v: 1,
+    v: 2,
+    tiers: { ...f.tiers },
+    pots: { ...f.pots },
     tick: f.tickCount,
     stock: { ...f.stock },
     buildings: f.all().map((b) => ({
@@ -41,22 +49,34 @@ const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100
 /** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
 export function deserialize(map: BaseMap, data: unknown): Factory | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as Partial<SaveV1>;
-  if (d.v !== SAVE_VERSION || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
+  const d = data as Partial<Omit<SaveV2, 'v'>> & { v?: number };
+  if ((d.v !== 1 && d.v !== 2) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
   const stock = {} as Stock;
   for (const k of STOCK_KEYS) {
-    const n = (d.stock as Record<string, unknown>)[k];
+    let n = (d.stock as Record<string, unknown>)[k];
+    if (d.v === 1 && k === 'waffenteil' && n === undefined) n = 0;
     if (!isInt(n)) return null;
     stock[k as keyof Stock] = n;
   }
   const f = new Factory(map, stock, false);
   f.tickCount = d.tick;
+  if (d.v === 2) {
+    const t = d.tiers as Record<string, unknown> | undefined, p = d.pots as Record<string, unknown> | undefined;
+    if (!t || !p || typeof t !== 'object' || typeof p !== 'object') return null;
+    for (const g of ['waffe', 'ruestung'] as GearKind[]) {
+      if (!isInt(t[g], 1, MAX_TIER) || !isInt(p[g])) return null;
+      f.tiers[g] = t[g] as number;
+      f.pots[g] = p[g] as number;
+    }
+  }
   let elevators = 0;
   for (const raw of d.buildings as unknown[]) {
     if (!raw || typeof raw !== 'object') return null;
     const s = raw as SavedBuilding;
     if (!KINDS.includes(s.kind) || !isInt(s.x) || !isInt(s.y) || !isInt(s.dir, 0, 3)) return null;
     if (!isItems(s.inBuf) || !isItems(s.outBuf) || !isInt(s.progress) || !isInt(s.rr) || (s.lastSide !== 0 && s.lastSide !== 1)) return null;
+    const ok = BUF_OK[s.kind] ?? { in: [], out: [] };
+    if (!s.inBuf.every((i) => ok.in.includes(i)) || !s.outBuf.every((i) => ok.out.includes(i))) return null;
     const size = s.kind === 'band' ? 1 : 2;
     for (let dy = 0; dy < size; dy++) {
       for (let dx = 0; dx < size; dx++) {
