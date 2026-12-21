@@ -12,10 +12,15 @@ export const BALANCE = {
     burstCount: 12, shotDamage: 12, shotSpeed: 220, oreDrop: 25,
   },
   classes: {
-    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false },
-    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false },
-    geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true },
+    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false },
+    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false },
+    geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true, hp: 100, speed: 200, armor: 0, mightPerHp: false },
+    tank: { fireRateMult: 1, damageMult: 0.9, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 180, speed: 175, armor: 0.3, mightPerHp: true },
   },
+  /** Rüstung höchstens 75 %; Wucht: +1 % Schaden je 5 Leben über 100. */
+  armor: { max: 0.75, lowHpThreshold: 0.3 },
+  might: { hpPerPercent: 5, baseHp: 100 },
+  dash: { cooldownMs: 6000, durationMs: 150, distance: 170 },
   grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },
   orbitLaser: { radius: 90, damage: 15, hitCooldownMs: 300, speedRadPerSec: 3 },

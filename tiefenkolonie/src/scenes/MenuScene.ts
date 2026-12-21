@@ -3,7 +3,7 @@ import { T } from '../texts/de';
 import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
 
-const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore' };
+const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank' };
 
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';

@@ -8,6 +8,7 @@ export const T = {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
     geologe: { name: 'Geologe', desc: 'Wirft Granaten. Baut schneller und mehr Erz ab. Schwächere Waffe.' },
+    tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung. Schaden wächst mit den Leben. Langsamer.' },
   },
   menu: {
     pickClass: 'Klasse wählen: 1 / 2 / 3, Pfeiltasten oder klicken',
