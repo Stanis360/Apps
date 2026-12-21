@@ -203,6 +203,6 @@ export class BootScene extends Phaser.Scene {
     item('i-waffenteil', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(0xd9d9e8).fillCircle(9, 9, 6.5); g.fillStyle(ink).fillCircle(9, 9, 2.5); g.fillRect(8, 0, 2, 5).fillRect(8, 13, 2, 5).fillRect(0, 8, 5, 2).fillRect(13, 8, 5, 2); });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
 
-    this.scene.start('menu');
+    this.scene.start('base');
   }
 }

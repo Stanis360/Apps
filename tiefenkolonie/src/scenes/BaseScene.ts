@@ -128,6 +128,7 @@ export class BaseScene extends Phaser.Scene {
     KEY_NAMES.forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
     kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
     kb.on('keydown-ESC', () => this.setSelected(null));
+    kb.on('keydown-ENTER', () => { if (!this.inputLocked) this.goMission(); });
 
     this.events.once('shutdown', () => {
       host().onReset = undefined;
@@ -238,8 +239,18 @@ export class BaseScene extends Phaser.Scene {
   private clickBuilding(sx: number, sy: number) {
     const t = this.tileAt(sx, sy);
     const b = this.factory.at(t.x, t.y);
+    if (b?.kind === 'aufzug') {
+      this.goMission();
+      return;
+    }
     const g = b ? gearOf(b) : null;
     if (g) this.events.emit('hint', this.forgeStatus(g));
+  }
+
+  /** Aufzug: hinab zur Klassenwahl und in den Einsatz. */
+  goMission() {
+    host().save();
+    this.scene.start('menu');
   }
 
   /** „Noch 6 Waffenteile und 10 Kristallerz bis Stufe 2“ und Ähnliches. */

@@ -58,6 +58,7 @@ export class MenuScene extends Phaser.Scene {
       started = true;
       this.scene.start('base');
     };
+    this.input.keyboard!.once('keydown-ESC', toBase);
     baseBtn.on('pointerdown', toBase);
     const start = () => {
       if (started) return;

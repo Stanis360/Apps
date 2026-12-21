@@ -31,6 +31,9 @@ export function installTestHook(game: Phaser.Game) {
     pendingLevels() {
       return run().pendingLevels;
     },
+    giveOre(n: number) {
+      run().state.ore += n;
+    },
     grantXp(n: number) {
       run().grantXp(n);
     },

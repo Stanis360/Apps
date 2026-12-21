@@ -33,7 +33,9 @@ try {
   const state = () => page.evaluate(() => window.__tk.state());
   const open = async () => {
     await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);
-    await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'menu', null, { timeout: 15000 });
+    await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'base', null, { timeout: 15000 });
+    await page.keyboard.press('Enter'); // Aufzug → Klassenwahl
+    await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 5000 });
   };
   const startRun = async (classKey = '1') => {
     await page.keyboard.press(classKey);
@@ -140,7 +142,10 @@ try {
   await sleep(500);
   await page.screenshot({ path: path.join(shots, 'smoke-result.png') });
 
-  // 8) Neuer Einsatz aus dem Ergebnis heraus
+  // 8) Neuer Einsatz aus dem Ergebnis heraus (über die Basis)
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'base', null, { timeout: 3000 });
+  await sleep(200);
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 3000 });
   await startRun();
@@ -164,11 +169,9 @@ try {
   const baseState = () => page.evaluate(() => window.__tk.base.state());
   const openBase = async () => {
     await page.goto(`http://localhost:${PORT}/?test=1`);
-    await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'menu', null, { timeout: 15000 });
-    await page.keyboard.press('b');
-    await page.waitForFunction(() => window.__tk.state().scene === 'base', null, { timeout: 5000 });
+    await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'base', null, { timeout: 15000 });
   };
-  await open();
+  await openBase();
   await page.evaluate(() => window.__tk.base.clear());
   await openBase();
   let b = await baseState();
@@ -268,6 +271,42 @@ try {
   await clickTile(20, 14); // ohne Auswahl: Hinweis, was bis zur nächsten Stufe fehlt
   await sleep(200);
   await page.screenshot({ path: path.join(shots, 'smoke-base-schmiede.png') });
+
+  // 13) Ablauf Basis ↔ Einsatz: Ausrüstung wirkt, Fabrik läuft weiter, Kristallerz kommt genau einmal an
+  await page.evaluate(() => { window.__tk.base.clear(); window.__tk.base.setTiers(3, 2); window.__tk.base.save(); });
+  await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);
+  await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'base', null, { timeout: 15000 });
+  check(true, 'Spiel startet in der Basis');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 3000 });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.__tk.state().scene === 'base', null, { timeout: 3000 });
+  check(true, 'Esc in der Klassenwahl führt zurück in die Basis');
+  { const e = await at(31, 19); await page.mouse.click(e.x, e.y); }
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 3000 });
+  check(true, 'Klick auf den Aufzug führt zur Klassenwahl');
+  await startRun('1');
+  s = await state();
+  check(s.maxHp === 120 && Math.abs(s.gearDamage - 1.4) < 1e-9, `Ausrüstung wirkt im Einsatz (${s.maxHp} Leben, Schaden ×${s.gearDamage})`);
+  const ft0 = (await baseState()).tick;
+  await sleep(2500);
+  await pickIfLevelUp();
+  const ft1 = (await baseState()).tick;
+  check(ft1 - ft0 >= 10, `Fabrik läuft während des Einsatzes weiter (+${ft1 - ft0} Takte)`);
+  await page.evaluate(() => { window.__tk.setInvincible(true); window.__tk.giveOre(7); });
+  const info2 = await page.evaluate(() => window.__tk.mapInfo());
+  await page.evaluate((v) => window.__tk.teleport(v.x, v.y), info2.elevator);
+  for (let i = 0; i < 30 && (await state()).scene !== 'result'; i++) { await pickIfLevelUp(); await sleep(250); }
+  check((await state()).scene === 'result', 'Flucht zum Ergebnis');
+  await sleep(500);
+  await page.screenshot({ path: path.join(shots, 'smoke-result-basis.png') });
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'base', null, { timeout: 3000 });
+  b = await baseState();
+  check(b.stock.kristallerz === 7, `Beute als Kristallerz im Lager (${b.stock.kristallerz})`);
+  await openBase();
+  b = await baseState();
+  check(b.stock.kristallerz === 7, `Kristallerz nach Neuladen gespeichert, nicht doppelt (${b.stock.kristallerz})`);
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

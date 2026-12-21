@@ -15,7 +15,7 @@ export const T = {
     startHint: 'Enter drücken oder klicken',
     controls: 'Bewegen: WASD / Pfeiltasten   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
     goal: 'Überlebe, bis der Boss kommt, baue Erz ab – oder flüchte mit dem Aufzug.',
-    base: 'Basis (Beispiel) · B',
+    base: 'Zurück zur Basis · Esc',
   },
   base: {
     names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', aufzug: 'Aufzug' },
@@ -53,7 +53,7 @@ export const T = {
     empty: 'leer',
     storage: 'Nimmt alles an, was hineinfährt',
     elevator: 'Führt hinab in die Mine (kommt bald)',
-    controls: 'Ziehen (rechte Maus) oder WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen',
+    controls: 'Aufzug anklicken oder Enter: Einsatz · Rechte Maus ziehen / WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen',
   },
   hud: {
     level: (n: number) => `Level ${n}`,
@@ -88,7 +88,8 @@ export const T = {
     time: (t: string) => `Zeit: ${t}`,
     kills: (n: number) => `Besiegte Gegner: ${n}`,
     level: (n: number) => `Level: ${n}`,
-    again: 'Neuer Einsatz',
+    again: 'Zur Basis',
+    credited: (n: number) => `+${n} Kristallerz ins Lager`,
     againHint: 'Enter drücken oder klicken',
   },
   upgrades: {

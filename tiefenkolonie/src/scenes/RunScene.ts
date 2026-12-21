@@ -7,6 +7,8 @@ import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '.
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
 import { baseStats, type ClassId, type PlayerStats } from '../logic/stats';
+import { gearBonus } from '../logic/factory';
+import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applyUpgrade, type UpgradeId } from '../logic/upgrades';
@@ -82,6 +84,9 @@ export class RunScene extends Phaser.Scene {
   constructor() { super('run'); }
 
   classId: ClassId = 'soldat';
+  /** Schadensfaktor der Hauptwaffe aus der Waffen-Stufe der Fabrik. */
+  gearDamage = 1;
+  runId = 0;
 
   create(init?: { classId?: ClassId }) {
     this.classId = init?.classId ?? 'soldat';
@@ -106,6 +111,11 @@ export class RunScene extends Phaser.Scene {
     this.spawner = new Spawner(this.rng, this.runSec);
     this.map = parseCave(CAVE_1);
     const stats = baseStats(this.classId);
+    const gear = gearBonus(host().factory.tiers);
+    stats.maxHp += gear.hpBonus;
+    this.gearDamage = gear.damageMult;
+    this.runId = host().nextRunId();
+    host().save();
     this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
     this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, owned: {}, timeSec: 0, kills: 0 };
 
@@ -554,7 +564,7 @@ export class RunScene extends Phaser.Scene {
     const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
     if (!target) { this.fireMs = interval; return; }
     this.fireMs = 0;
-    this.fireBullet(this.player.x, this.player.y, target, BALANCE.rifle.damage * this.state.stats.damageMult);
+    this.fireBullet(this.player.x, this.player.y, target, BALANCE.rifle.damage * this.state.stats.damageMult * this.gearDamage);
   }
 
   private updateShots(dt: number) {
@@ -658,6 +668,7 @@ export class RunScene extends Phaser.Scene {
       timeSec: this.state.timeSec,
       kills: this.state.kills,
       level: this.state.xp.level,
+      runId: this.runId,
     };
     this.scene.stop('hud');
     this.scene.stop('levelup');
@@ -684,6 +695,8 @@ export class RunScene extends Phaser.Scene {
   snapshot() {
     return {
       hp: this.state?.hp ?? 0,
+      maxHp: this.state?.stats.maxHp ?? 0,
+      gearDamage: this.gearDamage,
       level: this.state?.xp.level ?? 0,
       enemies: this.enemies?.countActive(true) ?? 0,
       timeSec: this.state?.timeSec ?? 0,
