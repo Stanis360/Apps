@@ -1,6 +1,6 @@
 # Tiefenkolonie – Stufe 2: Fabrik (Konzept)
 
-Stand: 2026-12-21 · Status: Entwurf, wartet auf Freigabe
+Stand: 2026-12-21 · Status: freigegeben am 2026-12-21
 Baut auf: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md` (Grundkonzept, Stufe 1 fertig)
 
 ## Worum es geht
