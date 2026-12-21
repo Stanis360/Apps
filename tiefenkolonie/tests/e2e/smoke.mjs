@@ -373,6 +373,39 @@ try {
   const hp0 = s.maxHp;
   await page.evaluate(() => window.__tk.upgrade('koloss', 1));
   check((await state()).maxHp === hp0 + 25, `Koloss gibt +25 Leben (${(await state()).maxHp})`);
+
+  // 16) Skillbaum
+  await page.evaluate(() => window.__tk.base.clear());
+  await open();
+  await page.evaluate(() => window.__tk.progress.give('ingenieur', 5));
+  await page.keyboard.press('2');
+  await page.keyboard.press('k');
+  await page.waitForFunction(() => window.__tk.state().scene === 'skills', null, { timeout: 5000 });
+  { const p = await page.evaluate(() => window.__tk.progress.cardPos('vierterTurm')); await page.mouse.click(p.x, p.y); await sleep(200); }
+  check((await page.evaluate(() => window.__tk.progress.state())).bought.ingenieur.length === 0, 'Reihe 2 ohne Reihe 1 nicht kaufbar');
+  { const p = await page.evaluate(() => window.__tk.progress.cardPos('startdrohne')); await page.mouse.click(p.x, p.y); await sleep(200); }
+  let pr = await page.evaluate(() => window.__tk.progress.state());
+  check(pr.bought.ingenieur.includes('startdrohne'), 'Startdrohne per Klick gekauft');
+  await page.screenshot({ path: path.join(shots, 'smoke-skilltree.png') });
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 5000 });
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'run', null, { timeout: 5000 });
+  await sleep(300);
+  s = await state();
+  check(s.drones === 1, `Ingenieur startet mit Drohne aus dem Skillbaum (${s.drones})`);
+  await page.evaluate(() => window.__tk.grantXp(40));
+  for (let i = 0; i < 12; i++) { await sleep(250); await pickIfLevelUp(); }
+  const lvl = (await state()).level;
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  { const info = await page.evaluate(() => window.__tk.mapInfo()); await page.evaluate((v) => window.__tk.teleport(v.x, v.y), info.elevator); }
+  let lvlEnd = lvl;
+  for (let i = 0; i < 30 && (await state()).scene !== 'result'; i++) { lvlEnd = Math.max(lvlEnd, (await state()).level); await pickIfLevelUp(); await sleep(250); }
+  pr = await page.evaluate(() => window.__tk.progress.state());
+  check(pr.xp.ingenieur === 5 + (lvlEnd - 1) && lvlEnd > 1, `Klassen-Erfahrung nach dem Einsatz (${pr.xp.ingenieur}, Level ${lvlEnd})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-result-klasse.png') });
+  await openBase();
+  check((await page.evaluate(() => window.__tk.progress.state())).bought.ingenieur.includes('startdrohne'), 'Skillbaum nach Neuladen gespeichert');
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

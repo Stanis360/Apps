@@ -12,6 +12,7 @@ import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
+import { applySkills } from '../logic/skills';
 import { applyUpgrade, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
 import { XpTracker } from '../logic/xp';
@@ -45,7 +46,7 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
 type Shot = Phaser.Physics.Arcade.Image & { damage: number; age: number; life: number; sid: number; pierce: number; hit?: Set<Enemy> };
 let shotSeq = 0;
 
-interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; cooldown: number }
+interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; maxHp: number; cooldown: number }
 interface Drone { img: Phaser.GameObjects.Image; cooldown: number }
 
 export class RunScene extends Phaser.Scene {
@@ -75,6 +76,8 @@ export class RunScene extends Phaser.Scene {
   private mining = new MiningProgress();
   private grenadeMs = 0;
   private thornsMs = 0;
+  private adrenalineUntil = 0;
+  private dashHit = new Set<Enemy>();
   thornHits = 0;
   grenadesThrown = 0;
   private oreRespawn = new OreRespawner();
@@ -108,6 +111,8 @@ export class RunScene extends Phaser.Scene {
     this.grenadesThrown = 0;
     this.thornsMs = 0;
     this.thornHits = 0;
+    this.adrenalineUntil = 0;
+    this.dashHit = new Set();
     this.oreRespawn = new OreRespawner();
     this.miningVein = null;
     this.extract = new ExtractProgress();
@@ -116,7 +121,7 @@ export class RunScene extends Phaser.Scene {
     this.rng = createRng(Date.now() & 0xffffffff);
     this.spawner = new Spawner(this.rng, this.runSec);
     this.map = parseCave(CAVE_1);
-    const stats = baseStats(this.classId);
+    const stats = applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
     const gear = gearBonus(host().factory.tiers);
     stats.maxHp += gear.hpBonus;
     this.gearDamage = gear.damageMult;
@@ -209,6 +214,7 @@ export class RunScene extends Phaser.Scene {
     this.updateDrones(deltaMs);
     this.updateGrenades(deltaMs);
     this.updateTurrets(dt, deltaMs);
+    this.dashKnock();
     this.dash.update(dt * 1000);
     this.contactDamage(dt);
     this.updateMiningAndElevator(dt);
@@ -266,6 +272,10 @@ export class RunScene extends Phaser.Scene {
       const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
       this.state.ore += gain;
       this.events.emit('hint', T.hud.oreGained(gain), '#4da6ff');
+      if (this.state.stats.oreXp) {
+        const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
+        if (lv > 0) { this.pendingLevels += lv; this.events.emit('levelup', lv); }
+      }
       const img = near.img;
       this.tweens.killTweensOf(img);
       this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
@@ -411,7 +421,8 @@ export class RunScene extends Phaser.Scene {
     const gun = this.add.image(c.x, c.y, 'turretGun').setOrigin(0.15, 0.5).setDepth(7);
     base.setScale(0.2);
     this.tweens.add({ targets: base, scale: 1, duration: 200, ease: 'Back.easeOut' });
-    this.turrets.push({ tile, base, gun, hp: BALANCE.turret.hp, cooldown: 0 });
+    const thp = BALANCE.turret.hp * this.state.stats.turretHpMult;
+    this.turrets.push({ tile, base, gun, hp: thp, maxHp: thp, cooldown: 0 });
   }
 
   private removeTurret(t: Turret, destroyed: boolean) {
@@ -440,7 +451,8 @@ export class RunScene extends Phaser.Scene {
       for (const e of enemies) {
         if (Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= BALANCE[e.kind].contactDps * dt;
       }
-      t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / TU.hp));
+      if (t.hp > 0) t.hp = Math.min(t.maxHp, t.hp + this.state.stats.turretRegen * dt);
+      t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / t.maxHp));
       if (t.hp > 0) return true;
       this.removeTurret(t, true);
       return false;
@@ -592,7 +604,8 @@ export class RunScene extends Phaser.Scene {
 
   private fireRifle(deltaMs: number) {
     this.fireMs += deltaMs;
-    const interval = BALANCE.rifle.intervalMs / this.state.stats.fireRateMult;
+    const adren = this.state.timeSec < this.adrenalineUntil ? 1 + this.state.stats.adrenaline : 1;
+    const interval = BALANCE.rifle.intervalMs / (this.state.stats.fireRateMult * adren);
     if (this.fireMs < interval) return;
     const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
     if (!target) { this.fireMs = interval; return; }
@@ -701,6 +714,21 @@ export class RunScene extends Phaser.Scene {
     if (dps > 0) this.hurtPlayer(dps * dt);
   }
 
+  /** Schulterstoß (Tank): Dash stößt Gegner weg und macht Schaden, je Gegner einmal pro Dash. */
+  private dashKnock() {
+    const st = this.state.stats;
+    if (!st.dashKnock || !this.dash.active) return;
+    for (const e of this.activeEnemies()) {
+      if (this.dashHit.has(e)) continue;
+      const d = Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y);
+      if (d > ENEMY_RADIUS[e.kind] + 20) continue;
+      this.dashHit.add(e);
+      const a = Phaser.Math.Angle.Between(this.player.x, this.player.y, e.x, e.y);
+      if (e.kind !== 'boss') e.setPosition(e.x + Math.cos(a) * 36, e.y + Math.sin(a) * 36);
+      this.damageEnemy(e, st.dashKnock * weaponDamageMult(st));
+    }
+  }
+
   /** Ausweichsprung (Leertaste); während des Sprungs unverwundbar. */
   private startDash() {
     if (this.ended || this.scene.isPaused()) return;
@@ -708,6 +736,8 @@ export class RunScene extends Phaser.Scene {
     const vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
     const vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
     if (!this.dash.tryStart(vx, vy)) return;
+    this.dashHit.clear();
+    if (this.state.stats.adrenaline > 0) this.adrenalineUntil = this.state.timeSec + BALANCE.adrenalineSec;
     this.player.setAlpha(0.55);
     this.time.delayedCall(BALANCE.dash.durationMs, () => this.player.setAlpha(1));
   }
@@ -731,6 +761,7 @@ export class RunScene extends Phaser.Scene {
       kills: this.state.kills,
       level: this.state.xp.level,
       runId: this.runId,
+      classId: this.classId,
     };
     this.scene.stop('hud');
     this.scene.stop('levelup');

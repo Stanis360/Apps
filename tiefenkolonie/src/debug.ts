@@ -8,6 +8,9 @@ import { host } from './scenes/host';
 import { isFloor, TILE } from './logic/cave';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
+import type { SkillId } from './logic/skills';
+import type { ClassId } from './logic/stats';
+import type { SkillTreeScene } from './scenes/SkillTreeScene';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
 export function installTestHook(game: Phaser.Game) {
@@ -22,6 +25,7 @@ export function installTestHook(game: Phaser.Game) {
       else if (sm.isActive('run') || sm.isPaused('run')) scene = 'run';
       else if (sm.isActive('base')) scene = 'base';
       else if (sm.isActive('menu')) scene = 'menu';
+      else if (sm.isActive('skills')) scene = 'skills';
       const r = run();
       const inRun = scene === 'run' || scene === 'levelup';
       const snap = inRun ? r.snapshot() : { hp: 0, level: 0, enemies: 0, timeSec: 0, ore: 0, bossHp: 0, shots: 0, veins: 0, turretMax: 0, grenades: 0 };
@@ -32,6 +36,11 @@ export function installTestHook(game: Phaser.Game) {
     },
     pendingLevels() {
       return run().pendingLevels;
+    },
+    progress: {
+      state: () => JSON.parse(JSON.stringify(host().progress)),
+      give: (c: ClassId, xp: number) => { host().progress.xp[c] += xp; host().save(); },
+      cardPos: (id: SkillId) => (sm.getScene('skills') as SkillTreeScene).cardPos(id),
     },
     /** Upgrade n-mal geben, wie beim Levelaufstieg. */
     upgrade(id: UpgradeId, n = 1) {

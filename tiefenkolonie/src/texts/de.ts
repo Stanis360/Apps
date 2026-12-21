@@ -1,3 +1,4 @@
+import type { SkillId } from '../logic/skills';
 import type { UpgradeId } from '../logic/upgrades';
 
 /** Alle sichtbaren Texte des Spiels (Deutsch). */
@@ -17,6 +18,8 @@ export const T = {
     controls: 'Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
     goal: 'Überlebe, bis der Boss kommt, baue Erz ab – oder flüchte mit dem Aufzug.',
     base: 'Zurück zur Basis · Esc',
+    skills: 'Skillbaum · K',
+    freePoints: (n: number) => (n > 0 ? `${n} Skillpunkt${n === 1 ? '' : 'e'} frei` : ''),
   },
   base: {
     names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', aufzug: 'Aufzug' },
@@ -91,6 +94,7 @@ export const T = {
     level: (n: number) => `Level: ${n}`,
     again: 'Zur Basis',
     credited: (n: number) => `+${n} Kristallerz ins Lager`,
+    classXp: (xp: number, cls: string, free: number) => `+${xp} Klassen-Erfahrung (${cls})${free > 0 ? ` · ${free} Skillpunkt${free === 1 ? '' : 'e'} frei` : ''}`,
     againHint: 'Enter drücken oder klicken',
   },
   upgrades: {
@@ -114,6 +118,47 @@ export const T = {
     dornenpanzer: { name: 'Dornenpanzer', desc: '+6 Dornenschaden an Gegnern, die dich berühren' },
     koloss: { name: 'Koloss', desc: '+25 maximales Leben und +3 % Rüstung' },
   } satisfies Record<UpgradeId, { name: string; desc: string }>,
+  skillTree: {
+    title: (cls: string) => `Skillbaum · ${cls}`,
+    xp: (xp: number, next: number) => `Klassen-Erfahrung ${xp} · nächster Punkt in ${next}`,
+    free: (n: number) => `Freie Punkte: ${n}`,
+    row: (n: number) => `Reihe ${n} · ${n} Punkt${n === 1 ? '' : 'e'}`,
+    owned: 'Gekauft',
+    locked: 'Erst eine Fähigkeit der Reihe darüber kaufen',
+    tooExpensive: 'Zu wenig Punkte',
+    buy: (n: number) => `Kaufen · ${n} Punkt${n === 1 ? '' : 'e'}`,
+    refund: 'Punkte zurückholen',
+    back: 'Zurück · Esc',
+    help: 'Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte). Je 5 Erfahrung 1 Skillpunkt.',
+    bought: (name: string) => `${name} gekauft`,
+    refunded: 'Alle Punkte zurückgeholt',
+  },
+  skills: {
+    ruhigeHand: { name: 'Ruhige Hand', desc: '+10 % Schaden' },
+    schnellabzug: { name: 'Schnellabzug', desc: '+10 % Feuerrate' },
+    sprinter: { name: 'Sprinter', desc: 'Dash-Abklingzeit −1,5 s' },
+    vollmantel: { name: 'Vollmantel', desc: 'Startet mit Durchschlag 1' },
+    adrenalin: { name: 'Adrenalin', desc: 'Nach jedem Dash 3 s lang +40 % Feuerrate' },
+    doppellauf: { name: 'Doppellauf', desc: 'Startet mit Kugelhagel 1' },
+    startdrohne: { name: 'Startdrohne', desc: 'Startet mit 1 Drohne' },
+    feinmechanik: { name: 'Feinmechanik', desc: 'Geschütze +15 % Schaden' },
+    vierterTurm: { name: 'Vierter Turm', desc: '+1 Geschütz' },
+    robusteTuerme: { name: 'Robuste Türme', desc: 'Geschütze +50 % Leben' },
+    schwarmlogik: { name: 'Schwarmlogik', desc: 'Startet mit 1 weiteren Drohne' },
+    selbstreparatur: { name: 'Selbstreparatur', desc: 'Geschütze heilen 5 Leben pro Sekunde' },
+    erzspuerer: { name: 'Erzspürer', desc: '+20 % Erz' },
+    sprengkopf: { name: 'Sprengkopf', desc: 'Granaten +15 % Schaden' },
+    schnellbohrer: { name: 'Schnellbohrer', desc: 'Abbau 30 % schneller' },
+    weitwurf: { name: 'Weitwurf', desc: 'Granatenreichweite +30 %' },
+    kettenreaktion: { name: 'Kettenreaktion', desc: 'Startet mit Splittergranate 1' },
+    erzrausch: { name: 'Erzrausch', desc: 'Erz abbauen gibt auch Erfahrung' },
+    dornen: { name: 'Dornen', desc: 'Startet mit Dornenpanzer 1' },
+    dickeHaut: { name: 'Dicke Haut', desc: '+5 % Rüstung' },
+    bollwerk: { name: 'Bollwerk', desc: '+40 Leben' },
+    schulterstoss: { name: 'Schulterstoß', desc: 'Dash stößt Gegner weg und macht 20 Schaden' },
+    unbeugsam: { name: 'Unbeugsam', desc: 'Unter 30 % Leben +20 % Rüstung' },
+    dornenkoenig: { name: 'Dornenkönig', desc: 'Dornenschaden ×2' },
+  } satisfies Record<SkillId, { name: string; desc: string }>,
 } as const;
 
 export function formatTime(sec: number): string {

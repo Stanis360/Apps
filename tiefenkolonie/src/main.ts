@@ -9,6 +9,7 @@ import { LevelUpScene } from './scenes/LevelUpScene';
 import { PauseScene } from './scenes/PauseScene';
 import { BaseScene } from './scenes/BaseScene';
 import { BaseHudScene } from './scenes/BaseHudScene';
+import { SkillTreeScene } from './scenes/SkillTreeScene';
 import { installTestHook } from './debug';
 import { host } from './scenes/host';
 
@@ -21,7 +22,7 @@ const game = new Phaser.Game({
   pixelArt: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene],
+  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene, SkillTreeScene],
 });
 
 // Die Fabrik läuft in jeder Szene weiter, solange das Spiel sichtbar ist.

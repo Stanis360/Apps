@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { T } from '../texts/de';
 import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
+import { freePoints } from '../logic/skills';
+import { host } from './host';
 
 const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank' };
 
@@ -34,7 +36,8 @@ export class MenuScene extends Phaser.Scene {
       const key = this.add.text(-cw / 2 + 22, -ch / 2 + 14, `${i + 1}`, textStyle(22, '#ffe14d'));
       const name = this.add.text(-cw / 2 + 92, -48, T.classes[id].name, textStyle(28)).setOrigin(0, 0.5);
       const desc = this.add.text(-cw / 2 + 92, 20, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 3, wordWrap: { width: cw - 104 } }).setOrigin(0, 0.5);
-      c.add([g, icon, key, name, desc]);
+      const pts = this.add.text(cw / 2 - 16, ch / 2 - 14, T.menu.freePoints(freePoints(host().progress, id)), textStyle(15, '#5fd068')).setOrigin(1, 1);
+      c.add([g, icon, key, name, desc, pts]);
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on('pointerdown', () => { this.select(id); });
       this.cards.push({ g, c });
@@ -52,7 +55,17 @@ export class MenuScene extends Phaser.Scene {
     const baseBtn = this.add.text(w - 16, 14, T.menu.base, { ...textStyle(20, '#1b1230'), backgroundColor: '#3ce8d8', padding: { x: 14, y: 6 }, strokeThickness: 0 })
       .setOrigin(1, 0).setInteractive({ useHandCursor: true });
 
+    const skillBtn = this.add.text(16, 14, T.menu.skills, { ...textStyle(20, '#1b1230'), backgroundColor: '#ffe14d', padding: { x: 14, y: 6 }, strokeThickness: 0 })
+      .setOrigin(0, 0).setInteractive({ useHandCursor: true });
+
     let started = false;
+    const toSkills = () => {
+      if (started) return;
+      started = true;
+      this.registry.set('lastClass', this.selected);
+      this.scene.start('skills', { classId: this.selected });
+    };
+    skillBtn.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) toSkills(); });
     const toBase = () => {
       if (started) return;
       started = true;
@@ -68,7 +81,9 @@ export class MenuScene extends Phaser.Scene {
     };
     btn.on('pointerdown', start);
     const kb = this.input.keyboard!;
-    kb.once('keydown-ENTER', start);
+    // gehaltene Enter-Taste (Wiederholung) startet keinen Einsatz
+    kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!e.repeat) start(); });
+    kb.on('keydown-K', (e: KeyboardEvent) => { if (!e.repeat) toSkills(); });
     kb.once('keydown-B', toBase);
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);

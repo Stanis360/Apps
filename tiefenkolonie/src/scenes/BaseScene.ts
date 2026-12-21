@@ -128,7 +128,7 @@ export class BaseScene extends Phaser.Scene {
     KEY_NAMES.forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
     kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
     kb.on('keydown-ESC', () => this.setSelected(null));
-    kb.on('keydown-ENTER', () => { if (!this.inputLocked) this.goMission(); });
+    kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!this.inputLocked && !e.repeat) this.goMission(); });
 
     this.events.once('shutdown', () => {
       host().onReset = undefined;
