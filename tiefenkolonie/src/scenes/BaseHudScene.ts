@@ -5,11 +5,12 @@ import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
 
 const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'kristallerz'];
-const CARD_W = 190, CARD_H = 84, CARD_GAP = 14;
+const CARD_W = 168, CARD_H = 84, CARD_GAP = 8;
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
 export class BaseHudScene extends Phaser.Scene {
   private base!: BaseScene;
+  private gearText!: Phaser.GameObjects.Text;
   private stockTexts = new Map<StockItem, Phaser.GameObjects.Text>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
   private buttons = new Map<string, Phaser.GameObjects.Text>();
@@ -30,10 +31,11 @@ export class BaseHudScene extends Phaser.Scene {
     // Leiste oben: Bestand und Knöpfe
     this.add.rectangle(0, 0, w, HUD_TOP, COLORS.ink, 0.88).setOrigin(0);
     STOCK_SHOWN.forEach((item, i) => {
-      const x = 28 + i * 210;
+      const x = 24 + i * 190;
       this.add.image(x, HUD_TOP / 2, `i-${item}`).setScale(1.5);
       this.stockTexts.set(item, this.add.text(x + 20, HUD_TOP / 2, '', textStyle(20)).setOrigin(0, 0.5));
     });
+    this.gearText = this.add.text(24 + STOCK_SHOWN.length * 190, HUD_TOP / 2, '', textStyle(19, '#ffe14d')).setOrigin(0, 0.5);
     const button = (name: string, label: string, x: number, bg: string, color: string, onClick: () => void) => {
       const t = this.add.text(x, HUD_TOP / 2, label, { ...textStyle(19, color), backgroundColor: bg, padding: { x: 12, y: 6 }, strokeThickness: 0 })
         .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
@@ -55,10 +57,11 @@ export class BaseHudScene extends Phaser.Scene {
       const x = w / 2 - total / 2 + CARD_W / 2 + i * (CARD_W + CARD_GAP);
       const c = this.add.container(x, h - CARD_H / 2 - 10);
       const g = this.add.graphics();
-      const icon = this.add.image(-CARD_W / 2 + 40, 0, `b-${kind}`).setScale(BUILD[kind].size === 2 ? 0.8 : 1.4);
+      const icon = this.add.image(-CARD_W / 2 + 32, 4, `b-${kind}`).setScale(BUILD[kind].size === 2 ? 0.66 : 1.2);
       const key = this.add.text(-CARD_W / 2 + 8, -CARD_H / 2 + 4, `${i + 1}`, textStyle(16, '#ffe14d'));
-      const name = this.add.text(-CARD_W / 2 + 80, -12, T.base.names[kind], textStyle(18)).setOrigin(0, 0.5);
-      const cost = this.add.text(-CARD_W / 2 + 80, 14, T.base.cost(BUILD[kind].cost.eisenbarren ?? 0), textStyle(14, '#d6c8ff')).setOrigin(0, 0.5);
+      const two = T.base.cardNames[kind];
+      const name = this.add.text(-CARD_W / 2 + 62, two ? -10 : -12, two ?? T.base.names[kind], { ...textStyle(15), lineSpacing: -2 }).setOrigin(0, 0.5);
+      const cost = this.add.text(-CARD_W / 2 + 62, two ? 26 : 18, T.base.cost(BUILD[kind].cost.eisenbarren ?? 0, BUILD[kind].cost.kupferbarren ?? 0), textStyle(12, '#d6c8ff')).setOrigin(0, 0.5);
       c.add([g, icon, key, name, cost]);
       c.setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true });
       c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.base.toggleSelect(kind); });
@@ -98,6 +101,8 @@ export class BaseHudScene extends Phaser.Scene {
 
   private drawStock(s: Stock) {
     for (const [item, t] of this.stockTexts) t.setText(`${s[item]} ${T.base.items[item]}`);
+    const tiers = this.base.factory.tiers;
+    this.gearText.setText(`${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`);
     this.drawCards();
   }
 

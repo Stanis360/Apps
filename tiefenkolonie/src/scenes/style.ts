@@ -30,6 +30,9 @@ export const COLORS = {
   mine: 0x4da6ff,
   smelter: 0xff6b3d,
   storage: 0x8c6a3d,
+  workbench: 0x5fd068,
+  weaponForge: 0xff4d6d,
+  armorForge: 0x7f8cff,
 } as const;
 
 export const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';

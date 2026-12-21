@@ -1,22 +1,24 @@
 import Phaser from 'phaser';
 import { TILE } from '../logic/cave';
 import { createBaseMap, oreAt } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, DX, DY, Factory, SMELT_TICKS, TICK_MS, mineOre, placeBeltLine, type Building, type Dir, type Item, type Kind } from '../logic/factory';
+import { BELT_TICKS, BUILD, DX, DY, FORGES, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
-import { clearSave, deserialize, loadSave, safeStorage, writeSave } from '../logic/factorySave';
+import { host } from './host';
 
-const SAVE_EVERY_MS = 10000;
-const MAX_TICKS_PER_FRAME = 10;
 const PAN_SPEED = 700;
 export const ZOOM_MIN = 0.5;
 export const ZOOM_MAX = 1.5;
-export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager'];
+export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede'];
+const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN'];
 /** Höhe der Leisten oben und unten; dort wird nicht gebaut. */
 export const HUD_TOP = 56;
 export const HUD_BOTTOM = 124;
 const CLICK_SLOP = 6;
 
 type Tile = { x: number; y: number };
+
+const gearOf = (b: Building): GearKind | null =>
+  b.kind === 'waffenschmiede' ? 'waffe' : b.kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
 /** „3 Eisenerz, 1 Kupfererz“ oder „leer“. */
 function listItems(items: Item[]): string {
@@ -28,15 +30,11 @@ function listItems(items: Item[]): string {
 
 /** Die Basis an der Oberfläche: Karte, Gebäude, Teile auf Bändern, Kamera und Fabrik-Takt. */
 export class BaseScene extends Phaser.Scene {
-  factory!: Factory;
-  private storage: Storage | null = null;
-  private acc = 0;
-  private saveTimer = 0;
   private images = new Map<number, Phaser.GameObjects.Image>();
   private itemPool: Phaser.GameObjects.Image[] = [];
   private dirty = true;
+  private lastKey = '';
   private keys!: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
-  private onPageHide = () => this.saveNow();
   selected: Kind | null = null;
   rotation: Dir = 0;
   /** Gesperrt, solange im HUD eine Abfrage offen ist. */
@@ -48,10 +46,8 @@ export class BaseScene extends Phaser.Scene {
   constructor() { super('base'); }
 
   create() {
-    this.storage = safeStorage();
-    this.acc = 0;
-    this.saveTimer = 0;
     this.images = new Map();
+    this.lastKey = '';
     this.itemPool = [];
     this.ghosts = [];
     this.selected = null;
@@ -60,8 +56,13 @@ export class BaseScene extends Phaser.Scene {
     this.dragStart = null;
     this.rightDown = null;
     const map = createBaseMap();
-    this.factory = deserialize(map, loadSave(this.storage)) ?? new Factory(map);
     this.hookFactory();
+    host().onReset = () => {
+      for (const img of this.images.values()) img.destroy();
+      this.images.clear();
+      this.hookFactory();
+      this.setSelected(null);
+    };
 
     const data: number[][] = [];
     for (let y = 0; y < map.h; y++) {
@@ -93,7 +94,11 @@ export class BaseScene extends Phaser.Scene {
         this.rightDown = p.rightButtonDown() ? { x: p.x, y: p.y, moved: 0 } : null;
         return;
       }
-      if (!this.selected || this.blocked(p.x, p.y)) return;
+      if (this.blocked(p.x, p.y)) return;
+      if (!this.selected) {
+        this.clickBuilding(p.x, p.y);
+        return;
+      }
       const t = this.anchorTile(p.x, p.y, this.selected);
       if (this.selected === 'band') this.dragStart = t;
       else this.tryPlace(this.selected, t.x, t.y, this.rotation);
@@ -120,14 +125,14 @@ export class BaseScene extends Phaser.Scene {
     });
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys('W,A,S,D') as BaseScene['keys'];
-    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
+    KEY_NAMES.forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
     kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
     kb.on('keydown-ESC', () => this.setSelected(null));
 
-    window.addEventListener('pagehide', this.onPageHide);
     this.events.once('shutdown', () => {
-      window.removeEventListener('pagehide', this.onPageHide);
-      this.saveNow();
+      host().onReset = undefined;
+      this.factory.onChange = undefined;
+      host().save();
       this.scene.stop('basehud');
     });
     this.scene.launch('basehud');
@@ -141,24 +146,22 @@ export class BaseScene extends Phaser.Scene {
     if (this.keys.W.isDown) cam.scrollY -= step;
     if (this.keys.S.isDown) cam.scrollY += step;
 
-    this.acc += Math.min(delta, 1000);
-    let n = 0;
-    while (this.acc >= TICK_MS && n < MAX_TICKS_PER_FRAME) {
-      this.factory.tick();
-      this.acc -= TICK_MS;
-      n++;
-    }
-    this.acc = Math.min(this.acc, TICK_MS);
-
-    this.saveTimer += delta;
-    if (this.saveTimer >= SAVE_EVERY_MS) this.saveNow();
-
     if (this.dirty) this.syncBuildings();
     this.drawItems();
     if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
     this.updateGhosts();
     this.updateHover();
-    if (n > 0) this.events.emit('stock', this.factory.stock);
+    const f = this.factory;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}`;
+    if (key !== this.lastKey) {
+      this.lastKey = key;
+      this.events.emit('stock', f.stock);
+    }
+  }
+
+  /** Die Fabrik gehört dem Taktgeber, nicht der Szene. */
+  get factory(): Factory {
+    return host().factory;
   }
 
   /** Zoomt so, dass der Weltpunkt unter (sx, sy) stehen bleibt. */
@@ -231,6 +234,25 @@ export class BaseScene extends Phaser.Scene {
     if (r.hint) this.events.emit('hint', T.base.reasons[r.hint]);
   }
 
+  /** Klick ohne Bauauswahl: Schmieden sagen, was bis zur nächsten Stufe fehlt. */
+  private clickBuilding(sx: number, sy: number) {
+    const t = this.tileAt(sx, sy);
+    const b = this.factory.at(t.x, t.y);
+    const g = b ? gearOf(b) : null;
+    if (g) this.events.emit('hint', this.forgeStatus(g));
+  }
+
+  /** „Noch 6 Waffenteile und 10 Kristallerz bis Stufe 2“ und Ähnliches. */
+  forgeStatus(g: GearKind): string {
+    const f = this.factory;
+    const cost = forgeCost(g, f.tiers[g]);
+    if (!cost) return T.base.maxTier;
+    const parts = Math.max(0, cost.parts - f.pots[g]);
+    const crystal = Math.max(0, cost.crystal - f.stock.kristallerz);
+    if (parts === 0 && crystal === 0) return T.base.ready(f.tiers[g] + 1);
+    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1);
+  }
+
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
     const r = this.factory.place(kind, x, y, dir);
     if (!r.ok) this.events.emit('hint', T.base.reasons[r.reason]);
@@ -287,29 +309,28 @@ export class BaseScene extends Phaser.Scene {
     } else if (b.kind === 'schmelze') {
       lines.push(T.base.recipe, T.base.progress(Math.round((b.progress / SMELT_TICKS) * 100)));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
+    } else if (b.kind === 'werkbank') {
+      lines.push(T.base.recipeWorkbench, T.base.progress(Math.round((b.progress / WORKBENCH_TICKS) * 100)));
+      lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
+    } else if (gearOf(b)) {
+      const g = gearOf(b)!;
+      const f = this.factory;
+      const cost = forgeCost(g, f.tiers[g]);
+      lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
+      if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
+      else lines.push(T.base.maxTier);
     } else if (b.kind === 'lager') lines.push(T.base.storage);
     else lines.push(T.base.elevator);
     return lines.join('\n');
   }
 
   saveNow() {
-    this.saveTimer = 0;
-    writeSave(this.storage, this.factory);
+    host().save();
   }
 
   /** Löscht den Spielstand und baut die Startbasis neu. */
   resetGame() {
-    clearSave(this.storage);
-    this.factory = new Factory(createBaseMap());
-    for (const img of this.images.values()) img.destroy();
-    this.images.clear();
-    this.hookFactory();
-    this.setSelected(null);
-    this.saveNow();
-  }
-
-  clearStorage() {
-    clearSave(this.storage);
+    host().reset();
   }
 
   private hookFactory() {
@@ -340,7 +361,7 @@ export class BaseScene extends Phaser.Scene {
   }
 
   private drawItems() {
-    const frac = this.acc / TICK_MS;
+    const frac = host().frac;
     let i = 0;
     for (const b of this.factory.all()) {
       if (!b.slot) continue;

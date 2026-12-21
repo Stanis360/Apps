@@ -174,11 +174,33 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.visor).fillTriangle(32, 18, 24, 30, 40, 30).fillTriangle(32, 46, 24, 34, 40, 34);
     });
 
+    machine('b-werkbank', COLORS.workbench, (g) => {
+      g.fillStyle(ink).fillRoundedRect(10, 26, 44, 12, 3);
+      g.fillStyle(0xc98d4f).fillRoundedRect(12, 28, 40, 8, 2);
+      g.fillStyle(ink).fillRect(16, 38, 6, 14).fillRect(42, 38, 6, 14);
+      g.fillStyle(0xd9d9e8).fillCircle(24, 18, 6);
+      g.fillStyle(ink).fillCircle(24, 18, 2.5);
+      g.lineStyle(4, ink).lineBetween(36, 10, 46, 22);
+    });
+    machine('b-waffenschmiede', COLORS.weaponForge, (g) => {
+      g.fillStyle(ink).fillTriangle(10, 34, 54, 34, 32, 50);
+      g.fillStyle(ink).fillRoundedRect(14, 24, 36, 12, 3);
+      g.fillStyle(0xd9d9e8).fillRoundedRect(16, 26, 32, 8, 2);
+      g.lineStyle(4, ink).lineBetween(22, 8, 40, 26);
+      g.fillStyle(COLORS.visor).fillCircle(22, 8, 5);
+    });
+    machine('b-ruestungsschmiede', COLORS.armorForge, (g) => {
+      g.fillStyle(ink).fillRoundedRect(16, 10, 32, 40, 12);
+      g.fillStyle(0xd9d9e8).fillRoundedRect(20, 14, 24, 32, 9);
+      g.fillStyle(ink).fillRect(30, 16, 4, 28);
+    });
+
     const item = (key: string, draw: (g: Phaser.GameObjects.Graphics) => void) => tex(key, 18, 18, draw);
     item('i-eisenerz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.ironOre).fillCircle(9, 9, 6); });
     item('i-kupfererz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.copperOre).fillCircle(9, 9, 6); });
     item('i-eisenbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xd8d0e6).fillRoundedRect(3, 6, 12, 6, 2); });
     item('i-kupferbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xff9a4d).fillRoundedRect(3, 6, 12, 6, 2); });
+    item('i-waffenteil', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(0xd9d9e8).fillCircle(9, 9, 6.5); g.fillStyle(ink).fillCircle(9, 9, 2.5); g.fillRect(8, 0, 2, 5).fillRect(8, 13, 2, 5).fillRect(0, 8, 5, 2).fillRect(13, 8, 5, 2); });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
 
     this.scene.start('menu');

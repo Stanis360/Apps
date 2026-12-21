@@ -10,6 +10,7 @@ import { PauseScene } from './scenes/PauseScene';
 import { BaseScene } from './scenes/BaseScene';
 import { BaseHudScene } from './scenes/BaseHudScene';
 import { installTestHook } from './debug';
+import { host } from './scenes/host';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -22,5 +23,9 @@ const game = new Phaser.Game({
   physics: { default: 'arcade', arcade: { debug: false } },
   scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene],
 });
+
+// Die Fabrik läuft in jeder Szene weiter, solange das Spiel sichtbar ist.
+game.events.on('step', (_time: number, delta: number) => host().update(delta));
+window.addEventListener('pagehide', () => host().save());
 
 if (isTestMode(window.location.search)) installTestHook(game);

@@ -103,9 +103,9 @@ try {
   check(s.paused === true, 'Esc pausiert');
   const agesBefore = await page.evaluate(() => window.__tk.shotAges());
   await sleep(1500);
+  const agesAfter = await page.evaluate(() => window.__tk.shotAges()); // noch in der Pause messen: nach dem Weiterspielen treffen Geschosse sofort
   await page.keyboard.press('Escape');
   await sleep(60);
-  const agesAfter = await page.evaluate(() => window.__tk.shotAges());
   const kept = Object.keys(agesBefore).filter((id) => id in agesAfter);
   const aged = kept.map((id) => agesAfter[id] - agesBefore[id]);
   check(kept.length > 0 && aged.every((d) => d < 400), `Geschosse altern in der Pause nicht (${kept.length} erhalten, +${aged.map((d) => Math.round(d)).join('/')} ms)`);
@@ -245,6 +245,29 @@ try {
   await btn('yes');
   b = await baseState();
   check(b.buildings === 2 && b.stock.eisenbarren === 60, `Zurücksetzen baut die Startbasis neu (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
+
+  // 12) Werkbank und Waffenschmiede: Waffenteile heben die Waffen-Stufe
+  await page.keyboard.press('5'); await clickTile(16, 14);
+  await page.keyboard.press('6'); await clickTile(20, 14);
+  await page.keyboard.press('Escape');
+  b = await baseState();
+  check((await kindAt(16, 14)) === 'werkbank' && (await kindAt(20, 14)) === 'waffenschmiede', 'Werkbank und Waffenschmiede per Taste 5 und 6 gesetzt');
+  check(b.stock.eisenbarren === 30 && b.stock.kupferbarren === 5, `Kosten abgebucht (${b.stock.eisenbarren} Eisenbarren, ${b.stock.kupferbarren} Kupferbarren)`);
+  await page.evaluate(() => {
+    const t = window.__tk.base;
+    t.place('band', 18, 14, 0); t.place('band', 19, 14, 0);
+    t.give('kristallerz', 10);
+    t.feed(16, 14, 'eisenbarren', 10); t.feed(16, 14, 'kupferbarren', 5);
+    t.ticks(170);
+    t.feed(16, 14, 'eisenbarren', 10); t.feed(16, 14, 'kupferbarren', 5);
+    t.ticks(200);
+  });
+  await sleep(300);
+  b = await baseState();
+  check(b.tiers.waffe === 2 && b.stock.kristallerz === 0, `Waffen-Stufe 2 geschmiedet (Stufe ${b.tiers.waffe}, ${b.stock.kristallerz} Kristallerz übrig)`);
+  await clickTile(20, 14); // ohne Auswahl: Hinweis, was bis zur nächsten Stufe fehlt
+  await sleep(200);
+  await page.screenshot({ path: path.join(shots, 'smoke-base-schmiede.png') });
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

@@ -4,6 +4,8 @@ import type { BaseScene } from './scenes/BaseScene';
 import type { BaseHudScene } from './scenes/BaseHudScene';
 import type { Dir, Kind } from './logic/factory';
 import { clearSave, safeStorage } from './logic/factorySave';
+import { host } from './scenes/host';
+import type { Item, StockItem } from './logic/factory';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
 export function installTestHook(game: Phaser.Game) {
@@ -40,31 +42,42 @@ export function installTestHook(game: Phaser.Game) {
     },
     base: {
       state() {
-        const f = base().factory;
+        const f = host().factory;
         const all = f.all();
-        return { stock: { ...f.stock }, buildings: all.length, items: f.beltItems(), tick: f.tickCount, belts: all.filter((b) => b.kind === 'band').length };
+        return { stock: { ...f.stock }, buildings: all.length, items: f.beltItems(), tick: f.tickCount, belts: all.filter((b) => b.kind === 'band').length, tiers: { ...f.tiers }, pots: { ...f.pots } };
       },
       place(kind: Kind, x: number, y: number, dir: Dir) {
-        return base().factory.place(kind, x, y, dir);
+        return host().factory.place(kind, x, y, dir);
       },
       ticks(n: number) {
-        for (let i = 0; i < n; i++) base().factory.tick();
+        for (let i = 0; i < n; i++) host().factory.tick();
       },
       tileToScreen(x: number, y: number) {
         return base().tileToScreen(x, y);
       },
       save() {
-        base().saveNow();
+        host().save();
       },
       clear() {
-        if (sm.isActive('base')) base().resetGame();
-        else clearSave(safeStorage());
+        clearSave(safeStorage());
+        host().reset();
+      },
+      give(item: StockItem, n: number) {
+        host().factory.stock[item] += n;
+        host().factory.onChange?.();
+      },
+      feed(x: number, y: number, item: Item, n: number) {
+        const b = host().factory.at(x, y);
+        if (b) for (let i = 0; i < n; i++) b.inBuf.push(item);
+      },
+      setTiers(waffe: number, ruestung: number) {
+        host().factory.tiers = { waffe, ruestung };
       },
       button(name: string) {
         return (sm.getScene('basehud') as BaseHudScene).buttonPos(name);
       },
       kindAt(x: number, y: number) {
-        return base().factory.at(x, y)?.kind ?? null;
+        return host().factory.at(x, y)?.kind ?? null;
       },
     },
     mapInfo() {
