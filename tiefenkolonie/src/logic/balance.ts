@@ -12,9 +12,11 @@ export const BALANCE = {
     burstCount: 12, shotDamage: 12, shotSpeed: 220, oreDrop: 25,
   },
   classes: {
-    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0 },
-    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3 },
+    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false },
+    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false },
+    geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true },
   },
+  grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },
   orbitLaser: { radius: 90, damage: 15, hitCooldownMs: 300, speedRadPerSec: 3 },
   drone: { intervalMs: 800, range: 300, damage: 6 },

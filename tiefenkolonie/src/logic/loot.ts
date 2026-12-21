@@ -25,7 +25,7 @@ class HoldProgress {
 }
 
 export class MiningProgress extends HoldProgress {
-  constructor() { super(BALANCE.ore.mineSeconds); }
+  constructor(seconds: number = BALANCE.ore.mineSeconds) { super(seconds); }
   update(dtSec: number, playerMoving: boolean, inRange: boolean): boolean {
     return this.step(dtSec, inRange && !playerMoving);
   }

@@ -16,8 +16,27 @@ test('Ingenieur: 3 Geschütze, 25 % weniger Waffenschaden', () => {
   expect(s.fireRateMult).toBe(1);
 });
 
-test('es gibt genau Soldat und Ingenieur', () => {
-  expect(CLASSES).toEqual(['soldat', 'ingenieur']);
+test('es gibt Soldat, Ingenieur und Geologe', () => {
+  expect(CLASSES).toEqual(['soldat', 'ingenieur', 'geologe']);
+});
+
+test('Geologe: schneller abbauen, mehr Erz, Granaten, schwächere Waffe, keine Geschütze', () => {
+  const s = baseStats('geologe');
+  expect(s.turretMax).toBe(0);
+  expect(s.damageMult).toBeCloseTo(0.8);
+  expect(s.mineSpeedMult).toBe(2);
+  expect(s.oreYieldMult).toBeCloseTo(1.6);
+  expect(s.grenades).toBe(true);
+  expect(baseStats('soldat').grenades).toBe(false);
+  expect(baseStats('soldat').mineSpeedMult).toBe(1);
+});
+
+test('Granaten-Upgrades nur für den Geologen', () => {
+  expect(upgradePool('geologe')).toContain('granateSchaden');
+  expect(upgradePool('geologe')).toContain('granateTempo');
+  expect(upgradePool('geologe')).not.toContain('geschuetzMehr');
+  expect(upgradePool('soldat')).not.toContain('granateSchaden');
+  expect(upgradePool('ingenieur')).not.toContain('granateTempo');
 });
 
 test('Geschütz-Upgrades nur für den Ingenieur', () => {

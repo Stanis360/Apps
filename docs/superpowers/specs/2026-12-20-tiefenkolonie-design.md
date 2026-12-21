@@ -103,8 +103,8 @@ Zum Start drei Klassen, jede mit einer eigenen Stärke:
 - **Ingenieur (Geschütze):** als Einziger Geschütze (3 Stück), später repariert er sie im Lauf.
   Eigene Waffe macht 25 % weniger Schaden. Spielweise: verschanzen,
   taktisch aufstellen.
-- **Geologe (Erz und Sprengstoff):** baut Erzadern schneller ab, findet mehr Beute,
-  Granaten und Sprengladungen machen mehr Schaden. Weniger Kampfkraft. Spielweise: sammeln
+- **Geologe (Erz und Sprengstoff):** baut Erzadern doppelt so schnell ab und bekommt 60 % mehr Erz,
+  wirft automatisch Granaten (Flächenschaden), eigene Waffe macht 20 % weniger Schaden. Granaten-Upgrades nur für ihn. Weniger Kampfkraft. Spielweise: sammeln
   und sprengen, bringt am meisten Ressourcen für die Fabrik.
 
 Später per Prestige freischaltbar, zum Beispiel: **Drohnen-Pilot**, **Alien-Überläufer**.

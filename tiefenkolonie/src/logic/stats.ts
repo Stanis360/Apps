@@ -10,10 +10,15 @@ export interface PlayerStats {
   turretDamageMult: number;
   orbitLasers: number;
   drones: number;
+  mineSpeedMult: number;
+  oreYieldMult: number;
+  grenades: boolean;
+  grenadeDamageMult: number;
+  grenadeRateMult: number;
 }
 
-export type ClassId = 'soldat' | 'ingenieur';
-export const CLASSES: ClassId[] = ['soldat', 'ingenieur'];
+export type ClassId = 'soldat' | 'ingenieur' | 'geologe';
+export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe'];
 
 /** Startwerte je Klasse. */
 export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
@@ -28,5 +33,10 @@ export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
     turretDamageMult: 1,
     orbitLasers: 0,
     drones: 0,
+    mineSpeedMult: c.mineSpeedMult,
+    oreYieldMult: c.oreYieldMult,
+    grenades: c.grenades,
+    grenadeDamageMult: 1,
+    grenadeRateMult: 1,
   };
 }

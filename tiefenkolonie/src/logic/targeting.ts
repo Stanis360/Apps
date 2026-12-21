@@ -11,3 +11,8 @@ export function nearest<T extends Point>(from: Point, list: T[], range: number):
   }
   return best;
 }
+
+/** Alle Elemente, deren Körper (Radius r) den Kreis um `center` berührt. */
+export function withinRadius<T extends Point & { r: number }>(center: Point, list: T[], radius: number): T[] {
+  return list.filter((it) => Math.hypot(it.x - center.x, it.y - center.y) <= radius + it.r);
+}

@@ -7,7 +7,7 @@ import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '.
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
 import { baseStats, type ClassId, type PlayerStats } from '../logic/stats';
-import { nearest } from '../logic/targeting';
+import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applyUpgrade, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
@@ -70,6 +70,8 @@ export class RunScene extends Phaser.Scene {
   private drones: Drone[] = [];
   private veins: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
   private mining = new MiningProgress();
+  private grenadeMs = 0;
+  grenadesThrown = 0;
   private oreRespawn = new OreRespawner();
   private miningVein: TilePos | null = null;
   private extract = new ExtractProgress();
@@ -93,7 +95,8 @@ export class RunScene extends Phaser.Scene {
     this.lasers = [];
     this.drones = [];
     this.veins = [];
-    this.mining = new MiningProgress();
+    this.grenadeMs = 0;
+    this.grenadesThrown = 0;
     this.oreRespawn = new OreRespawner();
     this.miningVein = null;
     this.extract = new ExtractProgress();
@@ -103,6 +106,7 @@ export class RunScene extends Phaser.Scene {
     this.spawner = new Spawner(this.rng, this.runSec);
     this.map = parseCave(CAVE_1);
     const stats = baseStats(this.classId);
+    this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
     this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, owned: {}, timeSec: 0, kills: 0 };
 
     // Karte
@@ -180,6 +184,7 @@ export class RunScene extends Phaser.Scene {
     this.updateGems(dt);
     this.updateLasers(dt);
     this.updateDrones(deltaMs);
+    this.updateGrenades(deltaMs);
     this.updateTurrets(dt, deltaMs);
     this.contactDamage(dt);
     this.updateMiningAndElevator(dt);
@@ -234,8 +239,9 @@ export class RunScene extends Phaser.Scene {
       this.miningVein = near.tile;
     }
     if (this.mining.update(dt, this.moving, !!near) && near) {
-      this.state.ore += BALANCE.ore.orePerVein;
-      this.events.emit('hint', T.hud.oreGained(BALANCE.ore.orePerVein), '#4da6ff');
+      const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
+      this.state.ore += gain;
+      this.events.emit('hint', T.hud.oreGained(gain), '#4da6ff');
       const img = near.img;
       this.tweens.killTweensOf(img);
       this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
@@ -311,6 +317,35 @@ export class RunScene extends Phaser.Scene {
       d.cooldown = D.intervalMs;
       this.fireBullet(d.img.x, d.img.y, target, D.damage * this.state.stats.damageMult);
     });
+  }
+
+  private updateGrenades(deltaMs: number) {
+    const st = this.state.stats;
+    if (!st.grenades) return;
+    const G = BALANCE.grenade;
+    this.grenadeMs += deltaMs;
+    if (this.grenadeMs < G.intervalMs / st.grenadeRateMult) return;
+    const target = nearest(this.player, this.activeEnemies(), G.range);
+    if (!target) return;
+    this.grenadeMs = 0;
+    this.grenadesThrown++;
+    const tx = target.x, ty = target.y;
+    const g = this.add.image(this.player.x, this.player.y, 'grenade').setDepth(13);
+    this.tweens.add({ targets: g, x: tx, y: ty, angle: 540, duration: G.flightMs, ease: 'Quad.easeOut' });
+    this.tweens.add({ targets: g, scale: 1.6, yoyo: true, duration: G.flightMs / 2, ease: 'Sine.easeOut',
+      onComplete: () => { g.destroy(); this.explode(tx, ty, G.radius, G.damage * st.grenadeDamageMult); } });
+  }
+
+  private explode(x: number, y: number, radius: number, damage: number) {
+    if (this.ended) return;
+    const ring = this.add.circle(x, y, radius, 0xffb020, 0.45).setDepth(12).setScale(0.3);
+    this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 260, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+    const burst = this.add.particles(x, y, 'spark', { speed: { min: 100, max: 260 }, lifespan: 350, scale: { start: 1.2, end: 0 }, emitting: false, tint: [0xffe14d, 0xff8a3d] });
+    burst.explode(16);
+    this.time.delayedCall(450, () => burst.destroy());
+    this.cameras.main.shake(90, 0.003);
+    const hits = withinRadius({ x, y }, this.activeEnemies().map((e) => ({ x: e.x, y: e.y, r: ENEMY_RADIUS[e.kind], e })), radius);
+    for (const h of hits) this.damageEnemy(h.e, damage);
   }
 
   turretCount(): number {
@@ -656,6 +691,7 @@ export class RunScene extends Phaser.Scene {
       bossHp: this.boss?.active ? this.boss.hp : 0,
       veins: this.veins?.length ?? 0,
       turretMax: this.state?.stats.turretMax ?? 0,
+      grenades: this.grenadesThrown ?? 0,
       shots: (this.bullets?.countActive(true) ?? 0) + (this.acid?.countActive(true) ?? 0),
     };
   }

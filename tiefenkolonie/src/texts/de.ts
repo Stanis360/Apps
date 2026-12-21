@@ -7,9 +7,10 @@ export const T = {
   classes: {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
+    geologe: { name: 'Geologe', desc: 'Wirft Granaten. Baut schneller und mehr Erz ab. Schwächere Waffe.' },
   },
   menu: {
-    pickClass: 'Klasse wählen: 1 / 2, Pfeiltasten oder klicken',
+    pickClass: 'Klasse wählen: 1 / 2 / 3, Pfeiltasten oder klicken',
     start: 'Einsatz starten',
     startHint: 'Enter drücken oder klicken',
     controls: 'Bewegen: WASD / Pfeiltasten   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
@@ -61,6 +62,8 @@ export const T = {
     drohne: { name: 'Kampfdrohne', desc: 'Eine Drohne folgt dir und schießt mit' },
     geschuetzMehr: { name: 'Zusatz-Geschütz', desc: '+1 Geschütz zum Aufstellen' },
     geschuetzSchaden: { name: 'Geschütz-Tuning', desc: '+25 % Geschützschaden' },
+    granateSchaden: { name: 'Sprengstoff-Mix', desc: '+25 % Granatenschaden' },
+    granateTempo: { name: 'Schnellwurf', desc: 'Wirft 15 % öfter Granaten' },
   } satisfies Record<UpgradeId, { name: string; desc: string }>,
 } as const;
 

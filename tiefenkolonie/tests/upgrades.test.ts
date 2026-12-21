@@ -44,4 +44,6 @@ test('applyUpgrade verändert nur die Kopie', () => {
   expect(applyUpgrade(base, 'kreiselLaser').orbitLasers).toBe(1);
   expect(applyUpgrade(base, 'drohne').drones).toBe(1);
   expect(applyUpgrade(base, 'geschuetzSchaden').turretDamageMult).toBeCloseTo(1.25);
+  expect(applyUpgrade(base, 'granateSchaden').grenadeDamageMult).toBeCloseTo(1.25);
+  expect(applyUpgrade(base, 'granateTempo').grenadeRateMult).toBeCloseTo(1.15);
 });

@@ -3,7 +3,7 @@ import { T } from '../texts/de';
 import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
 
-const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret' };
+const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore' };
 
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';
@@ -24,9 +24,9 @@ export class MenuScene extends Phaser.Scene {
 
     // Klassenkarten
     this.cards = [];
-    const cw = 360, ch = 190, gap = 40;
+    const cw = 360, ch = 190, gap = 30;
     CLASSES.forEach((id, i) => {
-      const x = w / 2 + (i - 0.5) * (cw + gap);
+      const x = w / 2 + (i - (CLASSES.length - 1) / 2) * (cw + gap);
       const c = this.add.container(x, 330);
       const g = this.add.graphics();
       const icon = this.add.image(-cw / 2 + 60, 0, CLASS_TEX[id]).setScale(2);
@@ -59,10 +59,10 @@ export class MenuScene extends Phaser.Scene {
     btn.on('pointerdown', start);
     const kb = this.input.keyboard!;
     kb.once('keydown-ENTER', start);
-    kb.on('keydown-ONE', () => this.select('soldat'));
-    kb.on('keydown-TWO', () => this.select('ingenieur'));
-    kb.on('keydown-LEFT', () => this.select('soldat'));
-    kb.on('keydown-RIGHT', () => this.select('ingenieur'));
+    ['ONE', 'TWO', 'THREE'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
+    const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
+    kb.on('keydown-LEFT', () => step(-1));
+    kb.on('keydown-RIGHT', () => step(1));
   }
 
   private select(id: ClassId) {

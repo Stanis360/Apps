@@ -115,6 +115,13 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.white).fillCircle(10, 10, 2);
     });
 
+    tex('grenade', 18, 18, (g) => {
+      g.fillStyle(ink).fillCircle(9, 9, 9);
+      g.fillStyle(0x4f7d3a).fillCircle(9, 9, 6.5);
+      g.fillStyle(COLORS.visor).fillRect(3, 8, 12, 3);
+      g.fillStyle(ink).fillRect(7, 0, 4, 4);
+    });
+
     tex('spark', 8, 8, (g) => { g.fillStyle(COLORS.white).fillCircle(4, 4, 4); });
 
     this.scene.start('menu');

@@ -29,3 +29,9 @@ test('Beute', () => {
   expect(lootAfterDeath(0)).toBe(0);
   expect(lootAfterExtract(25)).toBe(25);
 });
+
+test('Erzabbau mit eigener Dauer (Geologe: halbe Zeit)', () => {
+  const p = new MiningProgress(1);
+  expect(p.update(0.9, false, true)).toBe(false);
+  expect(p.update(0.1, false, true)).toBe(true);
+});

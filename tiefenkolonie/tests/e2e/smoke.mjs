@@ -151,6 +151,14 @@ try {
   await sleep(200);
   s = await state();
   check(s.turrets === 0, `Soldat kann keine Geschütze bauen (${s.turrets})`);
+
+  // 9) Geologe wirft Granaten
+  await open();
+  await startRun('3');
+  for (let i = 0; i < 20 && (await state()).grenades === 0; i++) { await sleep(500); if ((await state()).scene === 'levelup') await page.keyboard.press('1'); }
+  s = await state();
+  check(s.grenades > 0, `Geologe wirft Granaten (${s.grenades})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-geologe.png') });
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

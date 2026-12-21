@@ -2,14 +2,14 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Stufe 1, erstes spielbares Beispiel.** Zwei Klassen (Soldat, Ingenieur), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
+**Stand: Stufe 1, erstes spielbares Beispiel.** Drei Klassen (Soldat, Ingenieur, Geologe), eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
 
 ## Steuerung
 
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
-| 1 / 2 im Menü | Klasse wählen |
+| 1 / 2 / 3 im Menü | Klasse wählen |
 | T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
 | 1 / 2 / 3 | Verbesserung beim Level-up wählen |
 | Esc | Pause |
