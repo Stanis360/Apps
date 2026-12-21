@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import type { RunScene } from './scenes/RunScene';
 import type { BaseScene } from './scenes/BaseScene';
+import type { BaseHudScene } from './scenes/BaseHudScene';
 import type { Dir, Kind } from './logic/factory';
 import { clearSave, safeStorage } from './logic/factorySave';
 
@@ -56,7 +57,11 @@ export function installTestHook(game: Phaser.Game) {
         base().saveNow();
       },
       clear() {
-        clearSave(safeStorage());
+        if (sm.isActive('base')) base().resetGame();
+        else clearSave(safeStorage());
+      },
+      button(name: string) {
+        return (sm.getScene('basehud') as BaseHudScene).buttonPos(name);
       },
       kindAt(x: number, y: number) {
         return base().factory.at(x, y)?.kind ?? null;

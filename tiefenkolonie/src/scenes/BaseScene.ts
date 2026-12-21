@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { TILE } from '../logic/cave';
 import { createBaseMap, oreAt } from '../logic/baseMap';
-import { BELT_TICKS, DX, DY, Factory, TICK_MS, type Building } from '../logic/factory';
+import { BELT_TICKS, BUILD, DX, DY, Factory, SMELT_TICKS, TICK_MS, mineOre, type Building, type Dir, type Item, type Kind } from '../logic/factory';
+import { T } from '../texts/de';
 import { clearSave, deserialize, loadSave, safeStorage, writeSave } from '../logic/factorySave';
 
 const SAVE_EVERY_MS = 10000;
@@ -9,6 +10,21 @@ const MAX_TICKS_PER_FRAME = 10;
 const PAN_SPEED = 700;
 export const ZOOM_MIN = 0.5;
 export const ZOOM_MAX = 1.5;
+export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager'];
+/** Höhe der Leisten oben und unten; dort wird nicht gebaut. */
+export const HUD_TOP = 56;
+export const HUD_BOTTOM = 124;
+const CLICK_SLOP = 6;
+
+type Tile = { x: number; y: number };
+
+/** „3 Eisenerz, 1 Kupfererz“ oder „leer“. */
+function listItems(items: Item[]): string {
+  if (items.length === 0) return T.base.empty;
+  const counts = new Map<Item, number>();
+  for (const i of items) counts.set(i, (counts.get(i) ?? 0) + 1);
+  return [...counts].map(([i, n]) => `${n} ${T.base.items[i]}`).join(', ');
+}
 
 /** Die Basis an der Oberfläche: Karte, Gebäude, Teile auf Bändern, Kamera und Fabrik-Takt. */
 export class BaseScene extends Phaser.Scene {
@@ -21,6 +37,13 @@ export class BaseScene extends Phaser.Scene {
   private dirty = true;
   private keys!: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
   private onPageHide = () => this.saveNow();
+  selected: Kind | null = null;
+  rotation: Dir = 0;
+  /** Gesperrt, solange im HUD eine Abfrage offen ist. */
+  inputLocked = false;
+  private ghosts: Phaser.GameObjects.Image[] = [];
+  private dragStart: Tile | null = null;
+  private rightDown: { x: number; y: number; moved: number } | null = null;
 
   constructor() { super('base'); }
 
@@ -30,6 +53,12 @@ export class BaseScene extends Phaser.Scene {
     this.saveTimer = 0;
     this.images = new Map();
     this.itemPool = [];
+    this.ghosts = [];
+    this.selected = null;
+    this.rotation = 0;
+    this.inputLocked = false;
+    this.dragStart = null;
+    this.rightDown = null;
     const map = createBaseMap();
     this.factory = deserialize(map, loadSave(this.storage)) ?? new Factory(map);
     this.hookFactory();
@@ -56,12 +85,40 @@ export class BaseScene extends Phaser.Scene {
       if (p.rightButtonDown() || p.middleButtonDown()) {
         cam.scrollX -= (p.x - p.prevPosition.x) / cam.zoom;
         cam.scrollY -= (p.y - p.prevPosition.y) / cam.zoom;
+        if (this.rightDown) this.rightDown.moved = Math.max(this.rightDown.moved, Math.hypot(p.x - this.rightDown.x, p.y - this.rightDown.y));
+      }
+    });
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (p.rightButtonDown() || p.middleButtonDown()) {
+        this.rightDown = p.rightButtonDown() ? { x: p.x, y: p.y, moved: 0 } : null;
+        return;
+      }
+      if (!this.selected || this.blocked(p.x, p.y)) return;
+      const t = this.anchorTile(p.x, p.y, this.selected);
+      if (this.selected === 'band') this.dragStart = t;
+      else this.tryPlace(this.selected, t.x, t.y, this.rotation);
+    });
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (p.button === 2) {
+        const r = this.rightDown;
+        this.rightDown = null;
+        if (r && r.moved < CLICK_SLOP && !this.blocked(p.x, p.y)) this.removeAt(p.x, p.y);
+        return;
+      }
+      if (p.button === 0 && this.dragStart) {
+        const tiles = this.lineTo(this.dragStart, this.anchorTile(p.x, p.y, 'band'));
+        this.dragStart = null;
+        this.placeLine(tiles);
       }
     });
     this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
       this.zoomAt(p.x, p.y, dy > 0 ? 1 / 1.1 : 1.1);
     });
-    this.keys = this.input.keyboard!.addKeys('W,A,S,D') as BaseScene['keys'];
+    const kb = this.input.keyboard!;
+    this.keys = kb.addKeys('W,A,S,D') as BaseScene['keys'];
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
+    kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
+    kb.on('keydown-ESC', () => this.setSelected(null));
 
     window.addEventListener('pagehide', this.onPageHide);
     this.events.once('shutdown', () => {
@@ -94,6 +151,8 @@ export class BaseScene extends Phaser.Scene {
 
     if (this.dirty) this.syncBuildings();
     this.drawItems();
+    this.updateGhosts();
+    this.updateHover();
     if (n > 0) this.events.emit('stock', this.factory.stock);
   }
 
@@ -125,6 +184,112 @@ export class BaseScene extends Phaser.Scene {
     return { x: r.left + (gx * r.width) / this.scale.width, y: r.top + (gy * r.height) / this.scale.height };
   }
 
+  toggleSelect(kind: Kind) {
+    this.setSelected(this.selected === kind ? null : kind);
+  }
+
+  setSelected(kind: Kind | null) {
+    this.selected = kind;
+    this.dragStart = null;
+    this.events.emit('select', kind);
+  }
+
+  private blocked(sx: number, sy: number) {
+    return this.inputLocked || sy < HUD_TOP || sy > this.scale.height - HUD_BOTTOM;
+  }
+
+  /** Linkes oberes Feld eines Gebäudes unter dem Zeiger; 2 × 2 sitzt mittig um den Zeiger. */
+  private anchorTile(sx: number, sy: number, kind: Kind): Tile {
+    const cam = this.cameras.main;
+    const wx = cam.scrollX + cam.width / 2 + (sx - cam.width / 2) / cam.zoom;
+    const wy = cam.scrollY + cam.height / 2 + (sy - cam.height / 2) / cam.zoom;
+    const off = BUILD[kind].size === 2 ? 0.5 : 0;
+    return { x: Math.floor(wx / TILE - off), y: Math.floor(wy / TILE - off) };
+  }
+
+  /** Gerade Linie in Zugrichtung (längere Achse); setzt dabei die Drehung. */
+  private lineTo(a: Tile, b: Tile): { tiles: Tile[]; dir: Dir } {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    if (dx === 0 && dy === 0) return { tiles: [a], dir: this.rotation };
+    const horizontal = Math.abs(dx) >= Math.abs(dy);
+    const n = horizontal ? Math.abs(dx) : Math.abs(dy);
+    const sx = horizontal ? Math.sign(dx) : 0, sy = horizontal ? 0 : Math.sign(dy);
+    const dir: Dir = horizontal ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3);
+    const tiles: Tile[] = [];
+    for (let i = 0; i <= n; i++) tiles.push({ x: a.x + sx * i, y: a.y + sy * i });
+    return { tiles, dir };
+  }
+
+  private placeLine({ tiles, dir }: { tiles: Tile[]; dir: Dir }) {
+    this.rotation = dir;
+    let placed = 0;
+    let firstReason: string | null = null;
+    for (const t of tiles) {
+      const r = this.factory.place('band', t.x, t.y, dir);
+      if (r.ok) placed++;
+      else firstReason ??= T.base.reasons[r.reason];
+    }
+    if (placed === 0 && firstReason) this.events.emit('hint', firstReason);
+  }
+
+  private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
+    const r = this.factory.place(kind, x, y, dir);
+    if (!r.ok) this.events.emit('hint', T.base.reasons[r.reason]);
+  }
+
+  private removeAt(sx: number, sy: number) {
+    const t = this.tileAt(sx, sy);
+    const b = this.factory.at(t.x, t.y);
+    if (!b) return;
+    if (b.kind === 'aufzug') this.events.emit('hint', T.base.noRemove);
+    else this.factory.remove(t.x, t.y);
+  }
+
+  private updateGhosts() {
+    const p = this.input.activePointer;
+    let used = 0;
+    if (this.selected && !this.blocked(p.x, p.y)) {
+      const kind = this.selected;
+      const here = this.anchorTile(p.x, p.y, kind);
+      const { tiles, dir } = this.dragStart ? this.lineTo(this.dragStart, here) : { tiles: [here], dir: this.rotation };
+      const size = BUILD[kind].size;
+      for (const t of tiles) {
+        const g = this.ghosts[used] ?? (this.ghosts[used] = this.add.image(0, 0, 'b-band').setDepth(5).setAlpha(0.6));
+        used++;
+        const ok = this.factory.check(kind, t.x, t.y, dir).ok;
+        g.setTexture(`b-${kind}`).setPosition((t.x + size / 2) * TILE, (t.y + size / 2) * TILE)
+          .setAngle(kind === 'band' ? dir * 90 : 0).setTint(ok ? 0x9dff9d : 0xff7777).setVisible(true);
+      }
+    }
+    for (let i = used; i < this.ghosts.length; i++) this.ghosts[i].setVisible(false);
+  }
+
+  private updateHover() {
+    const p = this.input.activePointer;
+    if (this.selected || this.blocked(p.x, p.y)) {
+      this.events.emit('hover', null);
+      return;
+    }
+    const t = this.tileAt(p.x, p.y);
+    const b = this.factory.at(t.x, t.y);
+    this.events.emit('hover', b ? this.describe(b) : null, p.x, p.y);
+  }
+
+  /** Text für die Info beim Darüberfahren. */
+  describe(b: Building): string {
+    const lines: string[] = [T.base.names[b.kind]];
+    if (b.kind === 'band') lines.push(b.slot ? T.base.carries(T.base.items[b.slot.item]) : T.base.empty);
+    else if (b.kind === 'mine') {
+      lines.push(T.base.mines(T.base.items[mineOre(this.factory, b) === 'kupfer' ? 'kupfererz' : 'eisenerz']));
+      lines.push(T.base.output(listItems(b.outBuf)));
+    } else if (b.kind === 'schmelze') {
+      lines.push(T.base.recipe, T.base.progress(Math.round((b.progress / SMELT_TICKS) * 100)));
+      lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
+    } else if (b.kind === 'lager') lines.push(T.base.storage);
+    else lines.push(T.base.elevator);
+    return lines.join('\n');
+  }
+
   saveNow() {
     this.saveTimer = 0;
     writeSave(this.storage, this.factory);
@@ -134,7 +299,10 @@ export class BaseScene extends Phaser.Scene {
   resetGame() {
     clearSave(this.storage);
     this.factory = new Factory(createBaseMap());
+    for (const img of this.images.values()) img.destroy();
+    this.images.clear();
     this.hookFactory();
+    this.setSelected(null);
     this.saveNow();
   }
 

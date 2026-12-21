@@ -186,6 +186,55 @@ try {
   await openBase();
   b = await baseState();
   check(b.buildings === 3 && b.stock.eisenbarren === 52, `Spielstand nach Neuladen erhalten (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
+
+  // 11) Bauen, Abreißen und Zurücksetzen mit echter Maus und Tastatur
+  await page.evaluate(() => window.__tk.base.clear());
+  await openBase();
+  const at = (x, y) => page.evaluate(([x, y]) => window.__tk.base.tileToScreen(x, y), [x, y]);
+  const kindAt = (x, y) => page.evaluate(([x, y]) => window.__tk.base.kindAt(x, y), [x, y]);
+  const clickTile = async (x, y, button = 'left') => { const p = await at(x, y); await page.mouse.click(p.x, p.y, { button }); await sleep(120); };
+  const dragTiles = async (x0, y0, x1, y1) => {
+    const a = await at(x0, y0), c = await at(x1, y1);
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    await page.mouse.move(c.x, c.y, { steps: 8 }); await page.mouse.up(); await sleep(120);
+  };
+  const hold = async (key, ms) => { await page.keyboard.down(key); await sleep(ms); await page.keyboard.up(key); await sleep(100); };
+  await hold('w', 700); // Kamera nach oben, damit die Erzfelder frei von den Leisten liegen
+  await page.keyboard.press('2'); await clickTile(22, 9);
+  b = await baseState();
+  check((await kindAt(22, 9)) === 'mine' && b.stock.eisenbarren === 52, `Bohrmine per Maus gesetzt (${b.stock.eisenbarren} Eisenbarren)`);
+  await page.keyboard.press('1'); await dragTiles(24, 9, 28, 9);
+  b = await baseState();
+  check(b.belts === 5, `5 Bänder per Ziehen gelegt (${b.belts})`);
+  await page.keyboard.press('3'); await clickTile(29, 9);
+  await page.keyboard.press('1'); await dragTiles(31, 9, 32, 9);
+  await page.keyboard.press('4'); await clickTile(33, 9);
+  b = await baseState();
+  check((await kindAt(29, 9)) === 'schmelze' && (await kindAt(33, 9)) === 'lager' && b.stock.eisenbarren === 25, `Kette gebaut (${b.stock.eisenbarren} Eisenbarren)`);
+  await page.evaluate(() => window.__tk.base.ticks(600));
+  await sleep(300);
+  b = await baseState();
+  check(b.stock.eisenbarren > 25, `Kette liefert Eisenbarren ins Lager (${b.stock.eisenbarren})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-base-kette.png') });
+  await page.keyboard.press('Escape');
+  const beforeRemove = b.stock.eisenbarren;
+  await clickTile(29, 9, 'right');
+  b = await baseState();
+  check((await kindAt(29, 9)) === null && b.stock.eisenbarren >= beforeRemove + 10, `Schmelze per Rechtsklick abgerissen (${beforeRemove} → ${b.stock.eisenbarren})`);
+  const countBefore = b.buildings;
+  await page.keyboard.press('2'); await clickTile(14, 15);
+  b = await baseState();
+  check(b.buildings === countBefore, `Mine ohne Erz abgelehnt (${b.buildings})`);
+  await page.keyboard.press('Escape');
+  await hold('s', 400);
+  await clickTile(31, 19, 'right');
+  b = await baseState();
+  check(b.buildings === countBefore && (await kindAt(31, 19)) === 'aufzug', 'Aufzug lässt sich nicht abreißen');
+  const btn = async (name) => { const p = await page.evaluate((n) => window.__tk.base.button(n), name); await page.mouse.click(p.x, p.y); await sleep(200); };
+  await btn('reset');
+  await btn('yes');
+  b = await baseState();
+  check(b.buildings === 2 && b.stock.eisenbarren === 60, `Zurücksetzen baut die Startbasis neu (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;
