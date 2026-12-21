@@ -1,16 +1,21 @@
 import type Phaser from 'phaser';
 import type { RunScene } from './scenes/RunScene';
+import type { BaseScene } from './scenes/BaseScene';
+import type { Dir, Kind } from './logic/factory';
+import { clearSave, safeStorage } from './logic/factorySave';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
 export function installTestHook(game: Phaser.Game) {
   const sm = game.scene;
   const run = () => sm.getScene('run') as RunScene;
+  const base = () => sm.getScene('base') as BaseScene;
   const hook = {
     state() {
       let scene = 'boot';
       if (sm.isActive('result')) scene = 'result';
       else if (sm.isActive('levelup')) scene = 'levelup';
       else if (sm.isActive('run') || sm.isPaused('run')) scene = 'run';
+      else if (sm.isActive('base')) scene = 'base';
       else if (sm.isActive('menu')) scene = 'menu';
       const r = run();
       const inRun = scene === 'run' || scene === 'levelup';
@@ -31,6 +36,31 @@ export function installTestHook(game: Phaser.Game) {
     },
     teleport(x: number, y: number) {
       run().teleport(x, y);
+    },
+    base: {
+      state() {
+        const f = base().factory;
+        const all = f.all();
+        return { stock: { ...f.stock }, buildings: all.length, items: f.beltItems(), tick: f.tickCount, belts: all.filter((b) => b.kind === 'band').length };
+      },
+      place(kind: Kind, x: number, y: number, dir: Dir) {
+        return base().factory.place(kind, x, y, dir);
+      },
+      ticks(n: number) {
+        for (let i = 0; i < n; i++) base().factory.tick();
+      },
+      tileToScreen(x: number, y: number) {
+        return base().tileToScreen(x, y);
+      },
+      save() {
+        base().saveNow();
+      },
+      clear() {
+        clearSave(safeStorage());
+      },
+      kindAt(x: number, y: number) {
+        return base().factory.at(x, y)?.kind ?? null;
+      },
     },
     mapInfo() {
       const m = run().map;

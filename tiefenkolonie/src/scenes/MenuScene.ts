@@ -49,7 +49,16 @@ export class MenuScene extends Phaser.Scene {
     this.add.text(w / 2, 640, T.menu.goal, textStyle(20, '#d6c8ff')).setOrigin(0.5);
     this.add.text(w / 2, 680, T.menu.controls, textStyle(18, '#9a8fb8')).setOrigin(0.5);
 
+    const baseBtn = this.add.text(w - 16, 14, T.menu.base, { ...textStyle(20, '#1b1230'), backgroundColor: '#3ce8d8', padding: { x: 14, y: 6 }, strokeThickness: 0 })
+      .setOrigin(1, 0).setInteractive({ useHandCursor: true });
+
     let started = false;
+    const toBase = () => {
+      if (started) return;
+      started = true;
+      this.scene.start('base');
+    };
+    baseBtn.on('pointerdown', toBase);
     const start = () => {
       if (started) return;
       started = true;
@@ -59,6 +68,7 @@ export class MenuScene extends Phaser.Scene {
     btn.on('pointerdown', start);
     const kb = this.input.keyboard!;
     kb.once('keydown-ENTER', start);
+    kb.once('keydown-B', toBase);
     ['ONE', 'TWO', 'THREE'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
     kb.on('keydown-LEFT', () => step(-1));

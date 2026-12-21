@@ -21,6 +21,15 @@ export const COLORS = {
   hp: 0xff4d6d,
   xp: 0x3ce8d8,
   white: 0xffffff,
+  ground: 0x4f7a6a,
+  groundSpot: 0x5d8a78,
+  ironOre: 0x8f86a8,
+  copperOre: 0x3fbf7f,
+  belt: 0x5a5370,
+  beltArrow: 0xffe14d,
+  mine: 0x4da6ff,
+  smelter: 0xff6b3d,
+  storage: 0x8c6a3d,
 } as const;
 
 export const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';

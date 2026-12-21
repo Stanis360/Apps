@@ -124,6 +124,63 @@ export class BootScene extends Phaser.Scene {
 
     tex('spark', 8, 8, (g) => { g.fillStyle(COLORS.white).fillCircle(4, 4, 4); });
 
+    // ---- Basis an der Oberfläche ----
+    // Kacheln: 0 Boden, 1 Fels, 2 Eisenerz, 3 Kupfererz
+    tex('basetiles', TILE * 4, TILE, (g) => {
+      g.fillStyle(COLORS.ground).fillRect(0, 0, TILE, TILE);
+      g.fillStyle(COLORS.groundSpot).fillCircle(8, 9, 2).fillCircle(23, 20, 2.5).fillCircle(14, 26, 1.5);
+      g.fillStyle(COLORS.wall).fillRect(TILE, 0, TILE, TILE);
+      g.fillStyle(COLORS.wallTop).fillRect(TILE + 3, 3, TILE - 6, 10);
+      for (const [o, c, hi] of [[2, COLORS.ironOre, 0xd8d0e6], [3, COLORS.copperOre, 0x9cf0c0]] as const) {
+        const x0 = TILE * o;
+        g.fillStyle(COLORS.ground).fillRect(x0, 0, TILE, TILE);
+        g.fillStyle(ink).fillCircle(x0 + 10, 11, 7).fillCircle(x0 + 23, 21, 6).fillCircle(x0 + 9, 25, 4);
+        g.fillStyle(c).fillCircle(x0 + 10, 11, 5).fillCircle(x0 + 23, 21, 4).fillCircle(x0 + 9, 25, 2.5);
+        g.fillStyle(hi).fillCircle(x0 + 8, 9, 1.5).fillCircle(x0 + 22, 19, 1.2);
+      }
+    });
+
+    tex('b-band', TILE, TILE, (g) => {
+      g.fillStyle(ink).fillRect(0, 2, TILE, TILE - 4);
+      g.fillStyle(COLORS.belt).fillRect(0, 5, TILE, TILE - 10);
+      g.fillStyle(COLORS.beltArrow).fillTriangle(10, 10, 10, 22, 22, 16);
+    });
+
+    const machine = (key: string, body: number, draw: (g: Phaser.GameObjects.Graphics) => void) =>
+      tex(key, TILE * 2, TILE * 2, (g) => {
+        g.fillStyle(ink).fillRoundedRect(1, 1, TILE * 2 - 2, TILE * 2 - 2, 10);
+        g.fillStyle(body).fillRoundedRect(4, 4, TILE * 2 - 8, TILE * 2 - 8, 8);
+        draw(g);
+      });
+    machine('b-mine', COLORS.mine, (g) => {
+      g.fillStyle(ink).fillCircle(32, 32, 17);
+      g.fillStyle(0xd9d9e8).fillCircle(32, 32, 13);
+      g.fillStyle(ink).fillTriangle(32, 20, 26, 40, 38, 40);
+    });
+    machine('b-schmelze', COLORS.smelter, (g) => {
+      g.fillStyle(ink).fillRoundedRect(14, 18, 36, 30, 6);
+      g.fillStyle(0xffb020).fillRoundedRect(18, 30, 28, 14, 4);
+      g.fillStyle(0xfff0a0).fillRect(22, 34, 20, 4);
+      g.fillStyle(ink).fillRect(40, 6, 8, 14);
+    });
+    machine('b-lager', COLORS.storage, (g) => {
+      g.fillStyle(ink).fillRoundedRect(12, 14, 40, 36, 4);
+      g.fillStyle(0xc98d4f).fillRoundedRect(15, 17, 34, 30, 3);
+      g.lineStyle(3, ink).lineBetween(15, 32, 49, 32).lineBetween(32, 17, 32, 47);
+    });
+    machine('b-aufzug', COLORS.elevator, (g) => {
+      g.fillStyle(ink).fillRect(14, 10, 36, 44);
+      g.fillStyle(0x3a2a55).fillRect(18, 14, 28, 36);
+      g.fillStyle(COLORS.visor).fillTriangle(32, 18, 24, 30, 40, 30).fillTriangle(32, 46, 24, 34, 40, 34);
+    });
+
+    const item = (key: string, draw: (g: Phaser.GameObjects.Graphics) => void) => tex(key, 18, 18, draw);
+    item('i-eisenerz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.ironOre).fillCircle(9, 9, 6); });
+    item('i-kupfererz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.copperOre).fillCircle(9, 9, 6); });
+    item('i-eisenbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xd8d0e6).fillRoundedRect(3, 6, 12, 6, 2); });
+    item('i-kupferbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xff9a4d).fillRoundedRect(3, 6, 12, 6, 2); });
+    item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
+
     this.scene.start('menu');
   }
 }

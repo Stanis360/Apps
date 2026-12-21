@@ -159,6 +159,33 @@ try {
   s = await state();
   check(s.grenades > 0, `Geologe wirft Granaten (${s.grenades})`);
   await page.screenshot({ path: path.join(shots, 'smoke-geologe.png') });
+
+  // 10) Basis: erreichbar über Taste B, Takt läuft, Spielstand bleibt nach Neuladen
+  const baseState = () => page.evaluate(() => window.__tk.base.state());
+  const openBase = async () => {
+    await page.goto(`http://localhost:${PORT}/?test=1`);
+    await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'menu', null, { timeout: 15000 });
+    await page.keyboard.press('b');
+    await page.waitForFunction(() => window.__tk.state().scene === 'base', null, { timeout: 5000 });
+  };
+  await open();
+  await page.evaluate(() => window.__tk.base.clear());
+  await openBase();
+  let b = await baseState();
+  check(b.buildings === 2, `Basis startet mit Aufzug und Lager (${b.buildings})`);
+  check(b.stock.eisenbarren === 60, `Startbestand 60 Eisenbarren (${b.stock.eisenbarren})`);
+  await sleep(3000); // Aufwärmen des Browsers
+  const tick0 = (await baseState()).tick;
+  await sleep(3000);
+  b = await baseState();
+  check(b.tick - tick0 >= 20, `Fabrik-Takt läuft (${b.tick - tick0} Takte in 3 s)`);
+  await page.screenshot({ path: path.join(shots, 'smoke-base.png') });
+  const placed = await page.evaluate(() => window.__tk.base.place('mine', 22, 9, 0));
+  check(placed.ok, 'Bohrmine über den Testzugang gesetzt');
+  await page.evaluate(() => window.__tk.base.save());
+  await openBase();
+  b = await baseState();
+  check(b.buildings === 3 && b.stock.eisenbarren === 52, `Spielstand nach Neuladen erhalten (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

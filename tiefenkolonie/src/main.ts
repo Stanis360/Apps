@@ -7,6 +7,8 @@ import { ResultScene } from './scenes/ResultScene';
 import { HudScene } from './scenes/HudScene';
 import { LevelUpScene } from './scenes/LevelUpScene';
 import { PauseScene } from './scenes/PauseScene';
+import { BaseScene } from './scenes/BaseScene';
+import { BaseHudScene } from './scenes/BaseHudScene';
 import { installTestHook } from './debug';
 
 const game = new Phaser.Game({
@@ -18,7 +20,7 @@ const game = new Phaser.Game({
   pixelArt: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
-  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene],
+  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene],
 });
 
 if (isTestMode(window.location.search)) installTestHook(game);
