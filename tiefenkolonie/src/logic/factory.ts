@@ -113,8 +113,81 @@ export class Factory {
     return true;
   }
 
+  /** Legt ein Teil auf ein leeres Band. */
+  putOnBelt(x: number, y: number, item: Item, from: Dir | null = null): boolean {
+    const b = this.at(x, y);
+    if (!b || b.kind !== 'band' || b.slot) return false;
+    b.slot = { item, age: 0, from };
+    return true;
+  }
+
+  beltItems(): number {
+    let n = 0;
+    for (const b of this.byId.values()) if (b.slot) n++;
+    return n;
+  }
+
   tick(): void {
     this.tickCount++;
+    const belts: Building[] = [];
+    for (const b of this.byId.values()) if (b.kind === 'band') belts.push(b);
+    for (const b of belts) if (b.slot) b.slot.age++;
+    // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
+    const state = new Map<number, number>();
+    for (const b of belts) if (b.slot && !state.has(b.id)) this.moveBelt(b, state);
+  }
+
+  /** Nimmt die Maschine (kein Band) das Teil an? Legt es dann hinein. */
+  protected accept(target: Building, item: Item): boolean {
+    if (target.kind === 'lager') {
+      this.stock[item]++;
+      return true;
+    }
+    return false;
+  }
+
+  private ready(b: Building | undefined, state: Map<number, number>): b is Building {
+    return !!b && b.kind === 'band' && !!b.slot && b.slot.age >= BELT_TICKS && state.get(b.id) !== 2;
+  }
+
+  private moveBelt(b: Building, state: Map<number, number>) {
+    if (!b.slot || b.slot.age < BELT_TICKS) return;
+    state.set(b.id, 1);
+    const tx = b.x + DX[b.dir], ty = b.y + DY[b.dir];
+    const t = this.at(tx, ty);
+    if (t && t.kind === 'band') {
+      if ((t.dir + 2) % 4 !== b.dir) {
+        if (t.slot && !state.has(t.id)) this.moveBelt(t, state);
+        if (!t.slot && this.winner(t, state) === b) {
+          const side = b.dir === t.dir ? -1 : this.sideIndex(t, b);
+          t.slot = { item: b.slot.item, age: 0, from: b.dir };
+          b.slot = null;
+          if (side >= 0) t.lastSide = (1 - side) as 0 | 1;
+        }
+      }
+    } else if (t && this.accept(t, b.slot.item)) {
+      b.slot = null;
+    }
+    state.set(b.id, 2);
+  }
+
+  /** Seite 0: im Uhrzeigersinn neben der Bandrichtung, Seite 1: gegen den Uhrzeigersinn. */
+  private sideIndex(t: Building, src: Building): number {
+    const d0 = (t.dir + 1) % 4;
+    return src.x === t.x + DX[d0] && src.y === t.y + DY[d0] ? 0 : 1;
+  }
+
+  /** Wer darf als Nächstes auf das Band t? Zuerst hinten, dann die Seiten abwechselnd. */
+  private winner(t: Building, state: Map<number, number>): Building | undefined {
+    const feeds = (dir: number): Building | undefined => {
+      const s = this.at(t.x + DX[dir], t.y + DY[dir]);
+      if (!this.ready(s, state)) return undefined;
+      return s.x + DX[s.dir] === t.x && s.y + DY[s.dir] === t.y ? s : undefined;
+    };
+    const back = feeds((t.dir + 2) % 4);
+    if (back) return back;
+    const sides = [feeds((t.dir + 1) % 4), feeds((t.dir + 3) % 4)];
+    return sides[t.lastSide] ?? sides[1 - t.lastSide];
   }
 
   /** Setzt ein Gebäude ohne Prüfung und ohne Kosten (Start, Laden). */
