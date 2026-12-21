@@ -33,7 +33,7 @@ export class MenuScene extends Phaser.Scene {
       if (id === 'soldat') icon.setScale(2.2);
       const key = this.add.text(-cw / 2 + 22, -ch / 2 + 14, `${i + 1}`, textStyle(22, '#ffe14d'));
       const name = this.add.text(-cw / 2 + 115, -40, T.classes[id].name, textStyle(32)).setOrigin(0, 0.5);
-      const desc = this.add.text(-cw / 2 + 115, 20, T.classes[id].desc, { ...textStyle(18, '#d6c8ff'), lineSpacing: 6 }).setOrigin(0, 0.5);
+      const desc = this.add.text(-cw / 2 + 115, 24, T.classes[id].desc, { ...textStyle(17, '#d6c8ff'), lineSpacing: 4, wordWrap: { width: cw - 135 } }).setOrigin(0, 0.5);
       c.add([g, icon, key, name, desc]);
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on('pointerdown', () => { this.select(id); });

@@ -5,8 +5,8 @@ export const T = {
   title: 'Tiefenkolonie',
   subtitle: 'Schicht 1 · Die Höhlen',
   classes: {
-    soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller.\nKeine Geschütze.' },
-    ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T).\nWaffe macht 25 % weniger Schaden.' },
+    soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
+    ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
   },
   menu: {
     pickClass: 'Klasse wählen: 1 / 2, Pfeiltasten oder klicken',
