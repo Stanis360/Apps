@@ -7,7 +7,10 @@ export type SkillId =
   | 'ruhigeHand' | 'schnellabzug' | 'sprinter' | 'vollmantel' | 'adrenalin' | 'doppellauf'
   | 'startdrohne' | 'feinmechanik' | 'vierterTurm' | 'robusteTuerme' | 'schwarmlogik' | 'selbstreparatur'
   | 'erzspuerer' | 'sprengkopf' | 'schnellbohrer' | 'weitwurf' | 'kettenreaktion' | 'erzrausch'
-  | 'dornen' | 'dickeHaut' | 'bollwerk' | 'schulterstoss' | 'unbeugsam' | 'dornenkoenig';
+  | 'dornen' | 'dickeHaut' | 'bollwerk' | 'schulterstoss' | 'unbeugsam' | 'dornenkoenig'
+  | 'handaufzucht' | 'zaeheBrut' | 'lauterRuf' | 'groesseresNest' | 'zwillingsei' | 'blutsband'
+  | 'schutzanzug' | 'zunder' | 'schnellkuehlung' | 'breiteDuese' | 'rueckstoss' | 'verbrannteErde'
+  | 'gummistiefel' | 'langerArm' | 'festerStand' | 'schnelllader' | 'doppelblitz' | 'letzterKnall';
 
 export interface Skill { id: SkillId; row: 1 | 2 | 3; cost: number }
 
@@ -20,6 +23,9 @@ export const SKILLS: Record<ClassId, Skill[]> = {
   ingenieur: tree(['startdrohne', 'feinmechanik', 'vierterTurm', 'robusteTuerme', 'schwarmlogik', 'selbstreparatur']),
   geologe: tree(['erzspuerer', 'sprengkopf', 'schnellbohrer', 'weitwurf', 'kettenreaktion', 'erzrausch']),
   tank: tree(['dornen', 'dickeHaut', 'bollwerk', 'schulterstoss', 'unbeugsam', 'dornenkoenig']),
+  zaehmer: tree(['handaufzucht', 'zaeheBrut', 'lauterRuf', 'groesseresNest', 'zwillingsei', 'blutsband']),
+  brenner: tree(['schutzanzug', 'zunder', 'schnellkuehlung', 'breiteDuese', 'rueckstoss', 'verbrannteErde']),
+  blitzwerfer: tree(['gummistiefel', 'langerArm', 'festerStand', 'schnelllader', 'doppelblitz', 'letzterKnall']),
 };
 
 export const XP_PER_POINT = 5;
@@ -28,15 +34,15 @@ export interface ClassProgress { xp: Record<ClassId, number>; bought: Record<Cla
 
 export function emptyProgress(): ClassProgress {
   return {
-    xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0 },
-    bought: { soldat: [], ingenieur: [], geologe: [], tank: [] },
+    xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0, zaehmer: 0, brenner: 0, blitzwerfer: 0 },
+    bought: { soldat: [], ingenieur: [], geologe: [], tank: [], zaehmer: [], brenner: [], blitzwerfer: [] },
     bossesBeaten: [],
   };
 }
 
 /** Start-Skills als Stufen der passenden unbegrenzten Klassen-Boni, damit die Level-up-Karten richtig zählen. */
 export function startUpgrades(c: ClassId, bought: SkillId[]): Partial<Record<UpgradeId, number>> {
-  const map: Partial<Record<SkillId, UpgradeId>> = { dornen: 'dornenpanzer', startdrohne: 'schwarm', schwarmlogik: 'schwarm' };
+  const map: Partial<Record<SkillId, UpgradeId>> = { dornen: 'dornenpanzer', startdrohne: 'schwarm', schwarmlogik: 'schwarm', groesseresNest: 'grossesRudel' };
   const out: Partial<Record<UpgradeId, number>> = {};
   for (const id of bought) {
     const u = map[id];
@@ -114,6 +120,24 @@ export function applySkills(stats: PlayerStats, c: ClassId, bought: SkillId[]): 
       case 'schulterstoss': s.dashKnock += 20; break;
       case 'unbeugsam': s.lowHpArmor += 0.2; break;
       case 'dornenkoenig': s.thornsMult *= 2; break;
+      case 'gummistiefel': s.acidResist += 0.25; break;
+      case 'langerArm': s.boltRange += 50; break;
+      case 'festerStand': s.rodSec += 3; break;
+      case 'schnelllader': s.fireRateMult += 0.1; break;
+      case 'doppelblitz': s.doubleBolt = true; break;
+      case 'letzterKnall': s.rodBlast += 80; break;
+      case 'schutzanzug': s.maxHp += 20; break;
+      case 'zunder': s.burnSec += 1.5; break;
+      case 'schnellkuehlung': s.jamSec = 0.8; break;
+      case 'breiteDuese': s.flameWidth += 1 / 3; break;
+      case 'rueckstoss': s.ventPush = true; break;
+      case 'verbrannteErde': s.burnSlow += 0.15; break;
+      case 'handaufzucht': s.bugs += 2; break;
+      case 'zaeheBrut': s.bugHpMult += 0.2; break;
+      case 'lauterRuf': s.callCooldownMult -= 0.3; break; // 10 s → 7 s
+      case 'groesseresNest': s.bugSlots += 1; break;
+      case 'zwillingsei': s.twinEggs = true; break;
+      case 'blutsband': s.bloodBond += 0.25; break;
     }
   }
   return s;

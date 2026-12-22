@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
+import { isClassCard, isMaster, rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
+import { host } from './host';
 import type { RunScene } from './RunScene';
 import { COLORS, textStyle } from './style';
 
@@ -16,13 +17,18 @@ export class LevelUpScene extends Phaser.Scene {
     const { width: w, height: h } = this.scale;
     this.add.rectangle(0, 0, w, h, COLORS.ink, 0.72).setOrigin(0);
     this.add.text(w / 2, 130, T.levelUp.title, textStyle(52, '#ffe14d')).setOrigin(0.5);
-    this.add.text(w / 2, 190, T.levelUp.pick, textStyle(22, '#d6c8ff')).setOrigin(0.5);
+    this.add.text(w / 2, 190, T.levelUp.pick(this.count()), textStyle(22, '#d6c8ff')).setOrigin(0.5);
     const kb = this.input.keyboard!;
     // gehaltene Tasten (Wiederholung) zählen nicht als neue Wahl
     const onKey = (i: number) => (ev: KeyboardEvent) => { if (!ev.repeat) this.choose(i); };
-    ['ONE', 'TWO', 'THREE'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
-    ['NUMPAD_ONE', 'NUMPAD_TWO', 'NUMPAD_THREE'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
+    ['NUMPAD_ONE', 'NUMPAD_TWO', 'NUMPAD_THREE', 'NUMPAD_FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
     this.showChoices();
+  }
+
+  /** Vierte Wahl aus dem Sternenbaum: eine Karte mehr. */
+  private count() {
+    return host().prestige.bought.includes('vierteWahl') ? 4 : 3;
   }
 
   private run() {
@@ -33,22 +39,24 @@ export class LevelUpScene extends Phaser.Scene {
     this.cards.forEach((c) => c.destroy());
     this.cards = [];
     const run = this.run();
-    this.choices = rollChoices(run.rng, run.state.owned, 3, run.classId, run.state.stats);
+    this.choices = rollChoices(run.rng, run.state.owned, this.count(), run.classId, run.state.stats, run.state.xp.level - run.pendingLevels + 1);
     if (this.choices.length === 0) { this.finish(); return; }
     const w = this.scale.width;
-    const cw = 320, gap = 40;
+    const cw = this.count() > 3 ? 284 : 320, gap = this.count() > 3 ? 24 : 40;
     const x0 = w / 2 - ((this.choices.length - 1) * (cw + gap)) / 2;
     this.choices.forEach((id, i) => {
       const have = run.state.owned[id] ?? 0;
       const c = this.add.container(x0 + i * (cw + gap), 400);
       const bg = this.add.graphics();
-      bg.fillStyle(COLORS.ink).fillRoundedRect(-cw / 2 - 4, -154, cw + 8, 308, 22);
+      const master = isMaster(id);
+      bg.fillStyle(master ? COLORS.visor : COLORS.ink).fillRoundedRect(-cw / 2 - 4, -154, cw + 8, 308, 22);
       bg.fillStyle(0x3d2552).fillRoundedRect(-cw / 2, -150, cw, 300, 18);
       const key = this.add.text(0, -120, `${i + 1}`, textStyle(34, '#ffe14d')).setOrigin(0.5);
-      const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
+      const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28, master ? '#ffe14d' : '#ffffff'), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
       const desc = this.add.text(0, 20, T.upgrades[id].desc, { ...textStyle(20, '#d6c8ff'), align: 'center', wordWrap: { width: cw - 40 } }).setOrigin(0.5);
-      const stack = this.add.text(0, 110, T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
-      c.add([bg, key, name, desc, stack]);
+      const kind = this.add.text(0, 96, master ? T.levelUp.master : isClassCard(id) ? T.classes[run.classId].name : T.levelUp.everyone, textStyle(16, master ? '#ffe14d' : '#b3a8d0')).setOrigin(0.5);
+      const stack = this.add.text(0, 124, master ? T.levelUp.once : T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
+      c.add([bg, key, name, desc, kind, stack]);
       c.setSize(cw, 300).setInteractive({ useHandCursor: true });
       c.on('pointerover', () => c.setScale(1.04));
       c.on('pointerout', () => c.setScale(1));

@@ -1,5 +1,5 @@
 import { createRng, type Rng } from './rng';
-import { floorDistance, isFloor, type CaveMap, type Tile, type TilePos } from './cave';
+import { floorDistance, isFloor, isOpen, type CaveMap, type Tile, type TilePos } from './cave';
 
 /** Werte für eine zufällige Höhle. */
 export interface CaveGenParams {
@@ -11,10 +11,25 @@ export interface CaveGenParams {
   /** Anzahl freistehender Kristallsäulen (Wandblöcke 1×1 oder 2×2). */
   pillars: number;
   veins: number;
+  /** Schicht 3: Lavaseen und Geysire, höchstens so viele wie Platz haben. */
+  lava?: number;
+  geysers?: number;
+  /** Schicht 4: Magnetfelsen. */
+  magnets?: number;
+  /** Schicht 5: Brutnester, jedes muss Platz finden. */
+  nests?: number;
 }
 
 const MAX_TRIES = 20;
 const VEIN_GAP = 6;
+/** Geysire: Abstand untereinander, zum Start und zum Aufzug (hier wartet man 3 s), zu Adern (hier steht man still). */
+const GEYSER_GAP = 7, GEYSER_START = 6, GEYSER_ELEVATOR = 5, GEYSER_VEIN = 4;
+/** Magnetfelsen reichen gut 4 Felder weit: am Start, am Aufzug und an Adern darf keiner ziehen. */
+const MAGNET_GAP = 10, MAGNET_FREE = 6;
+/** Mindestens dieser Anteil der gewünschten Magnetfelsen muss Platz finden. */
+const MAGNET_MIN = 0.75;
+/** Nester: weit verteilt, Schleim (3 Felder) nie an Start, Aufzug oder Ader. */
+const NEST_GAP = 18, NEST_START = 14, NEST_FREE = 6;
 const FLOOR_MIN = 0.4, FLOOR_MAX = 0.6;
 const ELEVATOR_DIST = 0.4;
 
@@ -49,8 +64,12 @@ function tryCave(p: CaveGenParams, seed: number): CaveMap | null {
   keepLargestRegion(m);
   widenNarrow(m);
   placePillars(m, rng, p.pillars);
+  placeLava(m, rng, p.lava ?? 0);
   if (!placeStartAndElevator(m, rng)) return null;
   placeVeins(m, rng, p.veins);
+  if (p.geysers) placeGeysers(m, rng, p.geysers);
+  if (p.magnets) placeMagnets(m, rng, p.magnets);
+  if (p.nests) placeNests(m, rng, p.nests);
   return m;
 }
 
@@ -123,6 +142,70 @@ function placePillars(m: CaveMap, rng: Rng, count: number) {
   }
 }
 
+/**
+ * Lavaseen: rundliche Flecken. Rundum werden 2 Felder Boden freigeräumt, also ist Lava nie der einzige Weg
+ * und nie eine Engstelle.
+ */
+function placeLava(m: CaveMap, rng: Rng, count: number) {
+  let placed = 0;
+  for (let tries = 0; placed < count && tries < count * 60; tries++) {
+    const rx = 1.5 + rng() * 2, ry = 1.4 + rng() * 1.4;
+    const cx = 7 + rng() * (m.width - 14), cy = 7 + rng() * (m.height - 14);
+    const lake: TilePos[] = [], shore: TilePos[] = [];
+    let walls = 0, blocked = false;
+    for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
+      if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) lake.push({ x, y });
+    }
+    if (lake.length < 5) continue;
+    for (const t of lake) for (let y = t.y - 2; y <= t.y + 2; y++) for (let x = t.x - 2; x <= t.x + 2; x++) {
+      if (m.tiles[y][x] === 'lava') blocked = true;
+      shore.push({ x, y });
+    }
+    for (const t of lake) if (m.tiles[t.y][t.x] === 'wall') walls++;
+    // nur in Hallen und an deren Rand, nicht mitten im Fels
+    if (blocked || walls > lake.length * 0.3) continue;
+    for (const t of shore) m.tiles[t.y][t.x] = 'floor';
+    for (const t of lake) m.tiles[t.y][t.x] = 'lava';
+    placed++;
+  }
+  if (placed) widenNarrow(m);
+}
+
+function placeGeysers(m: CaveMap, rng: Rng, count: number) {
+  const out: TilePos[] = m.geysers = [];
+  const far = (a: TilePos, b: TilePos, d: number) => Math.hypot(a.x - b.x, a.y - b.y) >= d;
+  for (let tries = 0; out.length < count && tries < 4000; tries++) {
+    const t = { x: 2 + Math.floor(rng() * (m.width - 4)), y: 2 + Math.floor(rng() * (m.height - 4)) };
+    if (!areaFloor(m, t.x - 1, t.y - 1, t.x + 1, t.y + 1)) continue;
+    if (far(t, m.playerStart, GEYSER_START) && far(t, m.elevator, GEYSER_ELEVATOR) && out.every((o) => far(t, o, GEYSER_GAP)) && m.oreVeins.every((o) => far(t, o, GEYSER_VEIN))) out.push(t);
+  }
+}
+
+/** Ein Wandfeld mit 2 Feldern Boden rundum, damit keine Engstelle entsteht. */
+function placeMagnets(m: CaveMap, rng: Rng, count: number) {
+  const out: TilePos[] = m.magnets = [];
+  const quiet = [m.playerStart, m.elevator, ...m.oreVeins];
+  const far = (a: TilePos, b: TilePos, d: number) => Math.hypot(a.x - b.x, a.y - b.y) >= d;
+  for (let tries = 0; out.length < count && tries < 6000; tries++) {
+    const t = { x: 3 + Math.floor(rng() * (m.width - 6)), y: 3 + Math.floor(rng() * (m.height - 6)) };
+    if (!areaFloor(m, t.x - 2, t.y - 2, t.x + 2, t.y + 2)) continue;
+    if (!out.every((o) => far(t, o, MAGNET_GAP)) || !quiet.every((q) => far(t, q, MAGNET_FREE))) continue;
+    m.tiles[t.y][t.x] = 'wall';
+    out.push(t);
+  }
+}
+
+/** Brutnester stehen frei auf Boden und versperren keinen Weg. */
+function placeNests(m: CaveMap, rng: Rng, count: number) {
+  const out: TilePos[] = m.nests = [];
+  const far = (a: TilePos, b: TilePos, d: number) => Math.hypot(a.x - b.x, a.y - b.y) >= d;
+  for (let tries = 0; out.length < count && tries < 6000; tries++) {
+    const t = { x: 3 + Math.floor(rng() * (m.width - 6)), y: 3 + Math.floor(rng() * (m.height - 6)) };
+    if (!areaFloor(m, t.x - 2, t.y - 2, t.x + 2, t.y + 2) || !far(t, m.playerStart, NEST_START)) continue;
+    if (out.every((o) => far(t, o, NEST_GAP)) && [m.elevator, ...m.oreVeins].every((q) => far(t, q, NEST_FREE))) out.push(t);
+  }
+}
+
 function placeStartAndElevator(m: CaveMap, rng: Rng): boolean {
   const starts: TilePos[] = [];
   for (let y = 3; y < m.height - 3; y++) for (let x = 3; x < m.width - 3; x++) if (areaFloor(m, x - 2, y - 2, x + 2, y + 2)) starts.push({ x, y });
@@ -181,8 +264,9 @@ export function checkCave(m: CaveMap, p: CaveGenParams): string | null {
   for (let x = 0; x < w; x++) if (isFloor(m, x, 0) || isFloor(m, x, h - 1)) return 'rand';
   for (let y = 0; y < h; y++) if (isFloor(m, 0, y) || isFloor(m, w - 1, y)) return 'rand';
   const dist = floorDistance(m, m.playerStart);
-  let floor = 0;
+  let floor = 0, open = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (isOpen(m, x, y)) open++;
     if (!isFloor(m, x, y)) continue;
     floor++;
     if (dist[y * w + x] < 0) return 'verbunden';
@@ -192,8 +276,12 @@ export function checkCave(m: CaveMap, p: CaveGenParams): string | null {
   if (!areaFloor(m, e.x - 1, e.y - 1, e.x + 1, e.y + 1)) return 'aufzugplatz';
   if (dist[e.y * w + e.x] < ELEVATOR_DIST * Math.max(w, h)) return 'aufzugweg';
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (pinched(m, x, y)) return 'gang';
-  const ratio = floor / (w * h);
+  const ratio = open / (w * h);
   if (ratio < FLOOR_MIN || ratio > FLOOR_MAX) return 'boden';
+  if (p.lava && open - floor < p.lava * 4) return 'lava';
+  if (p.geysers && (m.geysers?.length ?? 0) < p.geysers) return 'geysire';
+  if (p.magnets && (m.magnets?.length ?? 0) < p.magnets * MAGNET_MIN) return 'magnete';
+  if (p.nests && (m.nests?.length ?? 0) < p.nests) return 'nester';
   if (m.oreVeins.length !== p.veins) return 'adern';
   for (const [i, v] of m.oreVeins.entries()) {
     if (!isFloor(m, v.x, v.y) || Math.hypot(v.x - s.x, v.y - s.y) < VEIN_GAP) return 'adern';

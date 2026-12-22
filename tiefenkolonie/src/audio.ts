@@ -87,6 +87,10 @@ const SOUNDS: Record<SfxId, () => void> = {
   bauen: () => { tone('square', 600, 600, 0.03, 0.08); tone('square', 900, 900, 0.04, 0.07, 0.035); },
   abreissen: () => { tone('square', 500, 250, 0.08, 0.07); noise(0.06, 0.1, 'lowpass', 1200, 400); },
   kaufen: () => { tone('square', 988, 988, 0.08, 0.07); tone('square', 1319, 1319, 0.22, 0.07, 0.08); },
+  flamme: () => noise(0.2, 0.09, 'bandpass', 700, 420),
+  hitzestoss: () => { noise(0.4, 0.4, 'lowpass', 2600, 200); tone('sine', 160, 50, 0.35, 0.2); },
+  blitz: () => { noise(0.14, 0.24, 'highpass', 3800, 900); tone('sawtooth', 1500, 180, 0.12, 0.06); },
+  ruf: () => { tone('triangle', 520, 1040, 0.14, 0.13); tone('triangle', 700, 1400, 0.2, 0.12, 0.13); },
   schmiede: () => { noise(0.08, 0.25, 'bandpass', 2500); [392, 523, 659].forEach((f, i) => tone('triangle', f, f, 0.3, 0.1, 0.05 + i * 0.1)); },
 };
 
@@ -161,6 +165,8 @@ export const audio = {
   install() {
     const wake = () => { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); else ac(); };
     window.addEventListener('pointerdown', wake);
+    // am Handy erlaubt der Browser Töne erst beim Loslassen
+    window.addEventListener('pointerup', wake);
     window.addEventListener('keydown', (e) => {
       wake();
       if ((e.key === 'm' || e.key === 'M') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) audio.toggleMute();

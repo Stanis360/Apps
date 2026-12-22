@@ -18,36 +18,56 @@ export class Spawner {
   private acc = 0;
   private bossSpawned = false;
   private swarmMs = 0;
+  /** Faktor auf die Wellen: im Urnest kleiner, wenn Nester zerstört sind. */
+  waves = 1;
 
-  constructor(private rng: Rng, private runSec: number, private layer: LayerId = 1) {}
+  /** from: Stelle des Einsatzes (0 … 1), bei der die Wellen beginnen; bosses: kommen gemeinsam am Ende. */
+  constructor(
+    private rng: Rng, private runSec: number, private layer: LayerId = 1,
+    private from = 0, private bosses: EnemyKind[] = [LAYERS[layer].boss],
+  ) {}
 
-  /** Gibt die Gegner zurück, die jetzt erscheinen sollen. Der Boss zählt nicht gegen das Limit. */
+  /** Fortschritt der Wellen, ab 1 kommt der Boss. */
+  private progress(tSec: number): number {
+    return this.from + (1 - this.from) * (tSec / this.runSec);
+  }
+
+  /** Gibt die Gegner zurück, die jetzt erscheinen sollen. Bosse zählen nicht gegen das Limit. */
   update(dtMs: number, tSec: number, aliveCount: number): EnemyKind[] {
     const out: EnemyKind[] = [];
-    const wave = waveAt(tSec, this.runSec);
+    const p = this.progress(tSec);
+    const wave = waveAt(p, 1);
     const L = LAYERS[this.layer];
-    const p = tSec / this.runSec;
     let room = L.maxAlive - aliveCount;
     this.acc += dtMs;
     while (this.acc >= wave.intervalMs) {
       this.acc -= wave.intervalMs;
-      for (let i = 0; i < wave.perSpawn * L.spawnMult && room > 0; i++, room--) {
+      for (let i = 0; i < wave.perSpawn * L.spawnMult * this.waves && room > 0; i++, room--) {
         if (p >= L.panzerFrom && this.rng() < L.panzerShare) out.push('panzerkaefer');
-        else out.push(this.rng() < wave.spuckerChance ? 'spucker' : 'schwaermer');
+        else out.push(this.extra(p) ?? (this.rng() < wave.spuckerChance ? 'spucker' : 'schwaermer'));
       }
     }
     if (!this.bossSpawned && tSec >= this.runSec) {
       this.bossSpawned = true;
-      out.push(L.boss);
+      out.push(...this.bosses);
     }
     return out;
+  }
+
+  /** Besondere Gegner der Schicht, sonst null. */
+  private extra(p: number): EnemyKind | null {
+    const list = LAYERS[this.layer].extra.filter((x) => p >= x.from);
+    if (!list.length) return null;
+    let r = this.rng();
+    for (const x of list) if ((r -= x.share) < 0) return x.kind;
+    return null;
   }
 
   /** 0 oder die Größe eines Splitterflieger-Schwarms, der jetzt fällig ist. Bei vollem Limit wartet der Schwarm. */
   swarmDue(dtMs: number, tSec: number, aliveCount = 0): number {
     if (!LAYERS[this.layer].swarms) return 0;
     const F = BALANCE.splitterflieger;
-    const p = Math.min(1, Math.max(0, tSec / this.runSec));
+    const p = Math.min(1, Math.max(0, this.progress(tSec)));
     this.swarmMs += dtMs;
     if (this.swarmMs < F.swarmEveryMs + (F.swarmEveryLateMs - F.swarmEveryMs) * p) return 0;
     if (aliveCount >= LAYERS[this.layer].maxAlive) return 0;

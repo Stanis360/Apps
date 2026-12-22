@@ -11,11 +11,17 @@ import type { EnemyKind } from './logic/layers';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
 import { checkCave } from './logic/caveGen';
+import type { ZoneId } from './logic/baseMap';
+import { DRILLS, DRILL_KINDS } from './logic/drills';
+import type { BossKind } from './scenes/BaseHudScene';
 import { Dash } from './logic/dash';
 import { nearest } from './logic/targeting';
 import { LAYERS, type LayerId } from './logic/layers';
 import type { SkillId } from './logic/skills';
+import type { Prestige } from './logic/prestige';
 import type { ClassId } from './logic/stats';
+import type { DescendScene } from './scenes/DescendScene';
+import type { StarTreeScene } from './scenes/StarTreeScene';
 import type { SkillTreeScene } from './scenes/SkillTreeScene';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
@@ -34,15 +40,17 @@ export function installTestHook(game: Phaser.Game) {
       let scene = 'boot';
       if (sm.isActive('result')) scene = 'result';
       else if (sm.isActive('levelup')) scene = 'levelup';
+      else if (sm.isActive('descend')) scene = 'descend';
       else if (sm.isActive('run') || sm.isPaused('run')) scene = 'run';
       else if (sm.isActive('base')) scene = 'base';
       else if (sm.isActive('menu')) scene = 'menu';
       else if (sm.isActive('skills')) scene = 'skills';
+      else if (sm.isActive('stars')) scene = 'stars';
       const r = run();
-      const inRun = scene === 'run' || scene === 'levelup';
+      const inRun = scene === 'run' || scene === 'levelup' || scene === 'descend';
       const snap = inRun ? r.snapshot() : { hp: 0, level: 0, enemies: 0, timeSec: 0, ore: 0, bossHp: 0, shots: 0, veins: 0, turretMax: 0, grenades: 0 };
       return {
-        scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup'),
+        scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup') && !sm.isActive('descend'),
         layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
         kinds: inRun ? kindCount(r) : {},
         warnings: inRun ? r.warnings : 0,
@@ -65,6 +73,16 @@ export function installTestHook(game: Phaser.Game) {
       give: (c: ClassId, xp: number) => { host().progress.xp[c] += xp; host().save(); },
       cardPos: (id: SkillId) => (sm.getScene('skills') as SkillTreeScene).cardPos(id),
     },
+    records: () => JSON.parse(JSON.stringify(host().records)),
+    descendPos: (name: 'up' | 'down') => (sm.getScene('descend') as DescendScene).pos(name),
+    prestige: {
+      state: () => JSON.parse(JSON.stringify(host().prestige)),
+      set: (o: Partial<Prestige>) => { Object.assign(host().prestige, o); host().save(); },
+      pos: (name: string) => (sm.getScene('stars') as StarTreeScene).pos(name),
+    },
+    hurt(n: number) {
+      run().hurtPlayer(n);
+    },
     /** Spieler neben den nächsten Gegner setzen, damit Nahkampf-Prüfungen nicht vom Höhlenweg abhängen. */
     goToEnemy() {
       const r = run();
@@ -85,10 +103,11 @@ export function installTestHook(game: Phaser.Game) {
         r.spawnEnemyAt(kind, x, y);
       }
     },
-    /** Leben des aktiven Bosses (Brutmutter oder Königin) auf 0. */
+    /** Leben aller aktiven Bosse auf 0. */
     killBoss() {
       const r = run();
-      if (r.boss?.active) r.damageEnemy(r.boss, r.boss.hp);
+      if (r.urnest?.mutter) Object.assign(r.urnest.mutter.cycle, { stage: 2, mode: 'kampf' }); // sonst trinkt sie
+      for (const b of [...r.bosses]) if (b.active) { b.hidden = false; r.damageEnemy(b, b.hp * 10); } // auch durch Platten
     },
     fps() {
       return game.loop.actualFps;
@@ -225,6 +244,30 @@ export function installTestHook(game: Phaser.Game) {
       },
       zones() {
         return { unlocked: [...host().factory.unlocked], views: base().lockedViews() };
+      },
+      power() {
+        const f = host().factory;
+        return { cap: f.powerCap, need: f.powerNeed, bonus: f.powerBonus, label: (sm.getScene('basehud') as BaseHudScene).powerLabel(), views: base().poweredViews() };
+      },
+      /** Bosse 3 und 4 als besiegt eintragen, damit Glutofen, Montagewerk und Bohrer frei sind. */
+      unlockDrills() {
+        (host().progress.bossesBeaten as number[]).push(...DRILL_KINDS.map((k) => DRILLS[k].unlockBoss));
+        host().factory.onChange?.();
+      },
+      unlockZone(id: ZoneId) {
+        host().factory.unlocked.add(id);
+        host().factory.onChange?.();
+      },
+      /** Glutstein im Ofen auf diesem Feld und seine Leistung. */
+      oven(x: number, y: number) {
+        const f = host().factory;
+        return { fuel: f.at(x, y)?.fuel ?? 0, load: f.glutLoad };
+      },
+      drillPos(kind: BossKind) {
+        return (sm.getScene('basehud') as BaseHudScene).drillPos(kind);
+      },
+      toolPos(name: string) {
+        return (sm.getScene('basehud') as BaseHudScene).toolPos(name);
       },
       coreViews() {
         return base().coreViews();

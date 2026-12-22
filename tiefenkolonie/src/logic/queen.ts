@@ -1,4 +1,4 @@
-import { allFloorConnected, isFloor, TILE, type CaveMap, type TilePos } from './cave';
+import { allFloorConnected, isFloor, isOpen, TILE, type CaveMap, type TilePos } from './cave';
 import type { Rng } from './rng';
 
 const RING_MIN = 2;
@@ -46,13 +46,13 @@ export function pickPillarTiles(map: CaveMap, rng: Rng, player: TilePos, avoid: 
   return out;
 }
 
-/** Endpunkt des Strahls: letzter Bodenpunkt vor der ersten Wand, höchstens maxLen weit. */
+/** Endpunkt des Strahls: letzter freier Punkt vor der ersten Wand, höchstens maxLen weit. */
 export function beamEnd(map: CaveMap, from: { x: number; y: number }, angle: number, maxLen: number): { x: number; y: number } {
   const dx = Math.cos(angle), dy = Math.sin(angle);
   let end = { ...from };
   for (let d = BEAM_STEP; d <= maxLen; d += BEAM_STEP) {
     const x = from.x + dx * d, y = from.y + dy * d;
-    if (!isFloor(map, Math.floor(x / TILE), Math.floor(y / TILE))) break;
+    if (!isOpen(map, Math.floor(x / TILE), Math.floor(y / TILE))) break;
     end = { x, y };
   }
   return end;

@@ -1,3 +1,8 @@
+import { BALANCE } from './balance';
+
+/** Abklingzeit in ms: Stiefel nehmen je Stufe 1 s weg, der Skillbaum danach seinen Anteil. */
+export const dashCooldown = (mult: number, boots: number) => (BALANCE.dash.cooldownMs - boots * 1000) * mult;
+
 /** Ausweichsprung: kurz aktiv, danach Abklingzeit. Richtung = Laufrichtung oder zuletzt gelaufene. */
 export class Dash {
   dir = { x: 1, y: 0 };
@@ -24,6 +29,11 @@ export class Dash {
     this.activeMs = this.durationMs;
     this.cooldownLeft = this.cooldownMs;
     return true;
+  }
+
+  /** Verkürzt die laufende Abklingzeit. */
+  reduce(ms: number) {
+    this.cooldownLeft = Math.max(0, this.cooldownLeft - ms);
   }
 
   update(dtMs: number) {

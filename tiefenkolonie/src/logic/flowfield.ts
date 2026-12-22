@@ -1,4 +1,4 @@
-import { isFloor, TILE, type CaveMap, type TilePos } from './cave';
+import { isFloor, isOpen, TILE, type CaveMap, type TilePos } from './cave';
 
 /** Schritte (4er-Nachbarschaft) von jedem Bodenfeld zum Ziel; Wände und Unerreichbares = -1. Index y*width+x. */
 export function distanceField(map: CaveMap, target: TilePos): Int32Array {
@@ -39,10 +39,19 @@ export function nextStep(map: CaveMap, field: Int32Array, from: TilePos): TilePo
   return best;
 }
 
+/**
+ * Bosse laufen mit schmalem Körper: mit ihrer vollen Breite passen sie nicht auf die Feldmitten
+ * neben einer Wand und blieben in zwei Felder breiten Gängen für immer hängen.
+ */
+export const BOSS_PATH_RADIUS = 13;
+
 type Px = { x: number; y: number };
 
-/** Ist die Strecke a→b für einen Körper mit Radius frei von Wänden? (Mitte und beide Ränder werden abgetastet) */
-export function segmentClear(map: CaveMap, a: Px, b: Px, radius: number): boolean {
+/**
+ * Ist die Strecke a→b für einen Körper mit Radius frei? (Mitte und beide Ränder werden abgetastet)
+ * free: isFloor zum Laufen, isOpen zum Schießen (Lava stört dann nicht).
+ */
+export function segmentClear(map: CaveMap, a: Px, b: Px, radius: number, free: typeof isFloor = isFloor): boolean {
   const dx = b.x - a.x, dy = b.y - a.y;
   const len = Math.hypot(dx, dy);
   const nx = len ? -dy / len : 0, ny = len ? dx / len : 0;
@@ -53,11 +62,14 @@ export function segmentClear(map: CaveMap, a: Px, b: Px, radius: number): boolea
     const r = Math.max(0, radius - 0.5);
     for (const o of [0, r, -r]) {
       const x = px + nx * o, y = py + ny * o;
-      if (!isFloor(map, Math.floor(x / TILE), Math.floor(y / TILE))) return false;
+      if (!free(map, Math.floor(x / TILE), Math.floor(y / TILE))) return false;
     }
   }
   return true;
 }
+
+/** Freie Schusslinie: nur Wände stören. */
+export const shotClear = (map: CaveMap, a: Px, b: Px, radius: number) => segmentClear(map, a, b, radius, isOpen);
 
 /**
  * Lenkziel für einen Gegner: so weit wie möglich den Weg entlang, solange die Strecke frei ist.

@@ -2,3 +2,11 @@ node_modules
 dist
 tests/e2e/*.png
 dist-artifact
+dist-boni
+dist-zaehmer
+dist-brenner
+dist-glut
+dist-blitz
+dist-touch
+dist-magnet
+dist-urnest

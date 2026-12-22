@@ -1,7 +1,11 @@
 import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
-import { BUFFER_MAX, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
+import { DRILL_KINDS } from './drills';
+import { GLUTOFEN } from './glutofen';
+import { MAX_BOOTS } from './montagewerk';
+import { MAX_ROBOT } from './roboterwerk';
+import { BUFFER_MAX, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, isUnique, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 12;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
 
 export interface SavedBuilding {
@@ -16,32 +20,37 @@ export interface SavedBuilding {
   rr: number;
   lastSide: 0 | 1;
   core: number;
+  fuel: number;
 }
-export interface SaveV7 { v: 7; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
+export interface SaveV12 { v: 12; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; boots: number; robot: number; unlocked: ZoneId[] }
 
-const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'aufzug'];
+const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator', 'glutofen', 'montagewerk', 'roboterwerk', ...DRILL_KINDS, 'aufzug'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
-const STOCK_KEYS = [...ITEMS, 'kristallerz', 'leuchterz'];
+const STOCK_KEYS = [...ITEMS, 'kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil', 'bernstein'];
 /** Was im Eingang und Ausgang je Gebäude liegen darf. */
 const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   mine: { in: [], out: ['eisenerz', 'kupfererz', 'kohle'] },
   schmelze: { in: ['eisenerz', 'kupfererz'], out: ['eisenbarren', 'kupferbarren'] },
   werkbank: { in: ['eisenbarren', 'kupferbarren'], out: ['waffenteil'] },
   hochofen: { in: ['eisenbarren', 'kohle'], out: ['stahl'] },
+  kessel: { in: ['kohle'], out: [] },
+  montagewerk: { in: ['stahl'], out: [] },
 };
 
-export function serialize(f: Factory): SaveV7 {
+export function serialize(f: Factory): SaveV12 {
   return {
-    v: 7,
+    v: 12,
     storageTier: f.storageTier,
     unlocked: [...f.unlocked],
     tiers: { ...f.tiers },
     pots: { ...f.pots },
+    boots: f.boots,
+    robot: f.robot,
     tick: f.tickCount,
     stock: { ...f.stock },
     buildings: f.all().map((b) => ({
       kind: b.kind, x: b.x, y: b.y, dir: b.dir, inBuf: [...b.inBuf], outBuf: [...b.outBuf],
-      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide, core: b.core,
+      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide, core: b.core, fuel: b.fuel,
     })),
   };
 }
@@ -53,7 +62,7 @@ const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100
 /** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
 export function deserialize(map: BaseMap, data: unknown): Factory | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as Partial<Omit<SaveV7, 'v'>> & { v?: number };
+  const d = data as Partial<Omit<SaveV12, 'v'>> & { v?: number };
   if (!isInt(d.v, 1, SAVE_VERSION) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
   const stock = {} as Stock;
   for (const k of STOCK_KEYS) {
@@ -61,6 +70,9 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     if (d.v === 1 && k === 'waffenteil' && n === undefined) n = 0;
     if (d.v < 3 && k === 'leuchterz' && n === undefined) n = 0;
     if (d.v < 6 && (k === 'kohle' || k === 'stahl') && n === undefined) n = 0;
+    if (d.v < 9 && k === 'glutstein' && n === undefined) n = 0;
+    if (d.v < 11 && (k === 'magneterz' || k === 'bauteil') && n === undefined) n = 0;
+    if (d.v < 12 && k === 'bernstein' && n === undefined) n = 0;
     if (!isInt(n)) return null;
     stock[k as keyof Stock] = n;
   }
@@ -75,6 +87,14 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
       f.tiers[g] = t[g] as number;
       f.pots[g] = p[g] as number;
     }
+  }
+  if (d.v >= 11) {
+    if (!isInt(d.boots, 0, MAX_BOOTS)) return null;
+    f.boots = d.boots;
+  }
+  if (d.v >= 12) {
+    if (!isInt(d.robot, 0, MAX_ROBOT)) return null;
+    f.robot = d.robot;
   }
   if (d.v >= 5) {
     if (!isInt(d.storageTier, 1, MAX_STORAGE_TIER)) return null;
@@ -98,12 +118,16 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     // Leuchtkerne gibt es ab Version 7, nur in Maschinen
     const core = d.v >= 7 ? s.core : 0;
     if (!isInt(core, 0, CORE_KINDS.includes(s.kind as Kind) ? MAX_CORE : 0)) return null;
+    // Glutstein im Glutofen gibt es ab Version 10
+    const fuel = d.v >= 10 ? s.fuel : 0;
+    if (!isInt(fuel, 0, s.kind === 'glutofen' ? GLUTOFEN.max : 0)) return null;
     const size = s.kind === 'band' ? 1 : 2;
     for (let dy = 0; dy < size; dy++) {
       for (let dx = 0; dx < size; dx++) {
         if (!f.isOpen(s.x + dx, s.y + dy) || f.at(s.x + dx, s.y + dy)) return null;
       }
     }
+    if (s.kind !== 'aufzug' && isUnique(s.kind) && f.has(s.kind)) return null;
     let slot: BeltSlot | null = null;
     if (s.slot) {
       if (s.kind !== 'band' || !ITEMS.includes(s.slot.item) || !isInt(s.slot.age) || (s.slot.from !== null && !isInt(s.slot.from, 0, 3))) return null;
@@ -114,9 +138,9 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
       elevators++;
     }
     const b = f.addBuilding(s.kind, s.x, s.y, s.dir as Dir);
-    // bis Version 6 zählte der Fortschritt in ganzen Takten
-    const progress = d.v >= 7 ? s.progress : s.progress * PROGRESS_SCALE;
-    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress, slot, rr: s.rr, lastSide: s.lastSide, core });
+    // bis Version 6 zählte der Fortschritt in ganzen, in Version 7 in halben Takten
+    const progress = s.progress * (d.v >= 8 ? 1 : d.v === 7 ? PROGRESS_SCALE / 2 : PROGRESS_SCALE);
+    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress, slot, rr: s.rr, lastSide: s.lastSide, core, fuel });
   }
   return elevators === 1 ? f : null;
 }

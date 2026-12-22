@@ -2,7 +2,8 @@ import type { Rng } from './rng';
 
 export const TILE = 32;
 
-export type Tile = 'wall' | 'floor';
+/** Lava ist kein Boden (Gegner, Adern und Geschütze meiden sie), hält aber keine Schüsse auf. */
+export type Tile = 'wall' | 'floor' | 'lava';
 export type TilePos = { x: number; y: number };
 
 export interface CaveMap {
@@ -13,6 +14,12 @@ export interface CaveMap {
   playerStart: TilePos;
   elevator: TilePos;
   oreVeins: TilePos[];
+  /** Nur Schicht 3. */
+  geysers?: TilePos[];
+  /** Nur Schicht 4: Magnetfelsen, jeder steht als Wand auf einem Feld. */
+  magnets?: TilePos[];
+  /** Nur Schicht 5: Brutnester, sie stehen auf Boden. */
+  nests?: TilePos[];
 }
 
 /** Zeichen: # Wand, . Boden, @ Start, A Aufzug, E Erzader (alles außer # ist Boden). */
@@ -43,6 +50,11 @@ export function parseCave(rows: string[]): CaveMap {
 export function isFloor(map: CaveMap, x: number, y: number): boolean {
   if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
   return map.tiles[y][x] === 'floor';
+}
+
+/** Weder Wand noch Rand: Schüsse, Strahlen und Blicke gehen hier durch, auch über Lava. */
+export function isOpen(map: CaveMap, x: number, y: number): boolean {
+  return x >= 0 && y >= 0 && x < map.width && y < map.height && map.tiles[y][x] !== 'wall';
 }
 
 /** Laufweg in Feldern ab `from` (4er-Nachbarschaft, Breitensuche); −1 = unerreichbar. Index y * width + x. */

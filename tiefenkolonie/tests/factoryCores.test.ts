@@ -7,8 +7,8 @@ const RICH: Stock = { ...START_STOCK, eisenbarren: 100000, kupferbarren: 100000,
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 
 describe('Leuchtkerne', () => {
-  it('Stufe I kostet 10 Leuchterz, Stufe II weitere 25, danach nichts mehr', () => {
-    expect([0, 1, 2].map(coreCost)).toEqual([10, 25, null]);
+  it('Kern I kostet 10 Leuchterz, Kern II weitere 25, der Glutkern 15 Glutstein, danach nichts mehr', () => {
+    expect([0, 1, 2, 3].map(coreCost)).toEqual([{ item: 'leuchterz', n: 10 }, { item: 'leuchterz', n: 25 }, { item: 'glutstein', n: 15 }, null]);
     const f = new Factory(createBaseMap(), RICH);
     f.place('mine', 22, 9, 0);
     expect(f.addCore(22, 9).ok).toBe(true);
@@ -16,7 +16,13 @@ describe('Leuchtkerne', () => {
     expect(f.stock.leuchterz).toBe(90);
     expect(f.addCore(23, 10).ok).toBe(true); // jedes Feld der Maschine zählt
     expect(f.stock.leuchterz).toBe(65);
+    expect(f.addCore(22, 9)).toEqual({ ok: false, reason: 'zuTeuer' });
+    f.stock.glutstein = 20;
+    expect(f.addCore(22, 9).ok).toBe(true);
+    expect(f.stock.glutstein).toBe(5);
     expect(f.addCore(22, 9)).toEqual({ ok: false, reason: 'maxStufe' });
+    f.remove(22, 9);
+    expect([f.stock.leuchterz, f.stock.glutstein]).toEqual([100, 20]);
   });
 
   it('nur Bohrmine, Schmelze, Werkbank und Hochofen; ohne Leuchterz kein Kern', () => {
@@ -68,7 +74,7 @@ describe('Leuchtkerne', () => {
     expect(g.at(22, 9)!.core).toBe(1);
     expect(g.at(22, 9)!.progress).toBe(f.at(22, 9)!.progress);
     const bad = serialize(f) as unknown as { buildings: { kind: string; core: number }[] };
-    bad.buildings.find((b) => b.kind === 'mine')!.core = 3;
+    bad.buildings.find((b) => b.kind === 'mine')!.core = 4;
     expect(deserialize(createBaseMap(), bad)).toBeNull();
     // alter Stand: Fortschritt in ganzen Takten, ohne Kern
     const h = new Factory(createBaseMap(), RICH);
