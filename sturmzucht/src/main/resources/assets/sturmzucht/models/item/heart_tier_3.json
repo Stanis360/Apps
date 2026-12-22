@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sturmzucht:item/heart_tier_3"
+  }
+}

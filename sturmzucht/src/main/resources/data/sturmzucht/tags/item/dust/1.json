@@ -1,0 +1,25 @@
+{
+  "values": [
+    "minecraft:sand",
+    "minecraft:red_sand",
+    "minecraft:gravel",
+    "minecraft:soul_sand",
+    "minecraft:blaze_powder",
+    {
+      "id": "#c:sands",
+      "required": false
+    },
+    {
+      "id": "exdeorum:dust",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_netherrack",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_end_stone",
+      "required": false
+    }
+  ]
+}

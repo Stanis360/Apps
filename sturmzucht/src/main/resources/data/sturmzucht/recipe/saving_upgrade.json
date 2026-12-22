@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "SBS",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:glass_blocks"
+    },
+    "S": {
+      "tag": "c:dusts/glowstone"
+    },
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "id": "sturmzucht:saving_upgrade",
+    "count": 1
+  }
+}

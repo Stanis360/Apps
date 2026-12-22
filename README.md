@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Sturmzucht** (`sturmzucht/`): Minecraft-Mod für All the Mods 10 Sky, züchtet einen Sturm und macht aus seinen Blitzen Strom.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 

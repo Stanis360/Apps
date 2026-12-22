@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DAD",
+    "AHA",
+    "DAD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "A": {
+      "tag": "c:gems/amethyst"
+    },
+    "H": {
+      "item": "sturmzucht:heart_tier_3"
+    }
+  },
+  "result": {
+    "id": "sturmzucht:heart_tier_4",
+    "count": 1
+  }
+}
