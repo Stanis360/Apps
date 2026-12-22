@@ -49,7 +49,6 @@ class PlanetLogicTest {
         double far = PlanetMath.closeness(95, 95, 35, 25, 14);
         assertEquals(1, exact, 1e-9);
         assertTrue(near < exact && far < 0.001);
-        assertTrue(PlanetMath.oreChance(1, 0, far) < 0.001);
     }
 
     /**

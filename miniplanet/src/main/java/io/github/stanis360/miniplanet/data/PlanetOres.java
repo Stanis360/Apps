@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.JsonOps;
 import io.github.stanis360.miniplanet.logic.PlanetMath;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -122,10 +123,47 @@ public final class PlanetOres extends SimpleJsonResourceReloadListener {
 
     /** Würfelt einen neuen Block aus. {@code null} heißt taubes Gestein. */
     @Nullable
-    public Resolved roll(int tier, int richness, int heat, int pressure, double configMultiplier, RandomSource random) {
+    public Resolved roll(int tier, double maxChance, int heat, int pressure, RandomSource random) {
         List<Resolved> ores = all();
         double[] weights = new double[ores.size()];
-        double sum = 0;
+        double best = weigh(ores, tier, heat, pressure, weights);
+        return random.nextDouble() < maxChance * Math.min(1, best * 1.4) ? pick(ores, weights, random) : null;
+    }
+
+    /** Ein beliebiges Erz bis zu dieser Kernstufe, unabhängig von Hitze und Druck. Für Ring und Supernova. */
+    @Nullable
+    public Resolved rollAny(int tier, RandomSource random) {
+        List<Resolved> ores = all();
+        double[] weights = new double[ores.size()];
+        for (int i = 0; i < weights.length; i++) {
+            OreEntry e = ores.get(i).entry();
+            weights[i] = e.minTier() <= tier ? e.weight() : 0;
+        }
+        return pick(ores, weights, random);
+    }
+
+    /** Anteile aller Erze bei dieser Einstellung, das häufigste zuerst. Die Summe ist höchstens {@code maxChance}. */
+    public List<Share> shares(int tier, double maxChance, int heat, int pressure) {
+        List<Resolved> ores = all();
+        double[] weights = new double[ores.size()];
+        double best = weigh(ores, tier, heat, pressure, weights);
+        double sum = Arrays.stream(weights).sum();
+        if (sum <= 0) {
+            return List.of();
+        }
+        double scale = Math.min(1, maxChance * Math.min(1, best * 1.4)) / sum;
+        List<Share> shares = new ArrayList<>();
+        for (int i = 0; i < weights.length; i++) {
+            if (weights[i] * scale >= 0.0005) {
+                shares.add(new Share(ores.get(i).block(), weights[i] * scale));
+            }
+        }
+        shares.sort(Comparator.comparingDouble(Share::chance).reversed());
+        return shares;
+    }
+
+    /** Füllt {@code weights} und gibt zurück, wie gut das am besten passende Erz trifft. */
+    private static double weigh(List<Resolved> ores, int tier, int heat, int pressure, double[] weights) {
         double best = 0;
         for (int i = 0; i < weights.length; i++) {
             OreEntry e = ores.get(i).entry();
@@ -133,13 +171,14 @@ public final class PlanetOres extends SimpleJsonResourceReloadListener {
                 double c = PlanetMath.closeness(heat, pressure, e.heat(), e.pressure(), e.spread());
                 best = Math.max(best, c);
                 weights[i] = c * e.weight();
-                sum += weights[i];
             }
         }
-        if (sum <= 0 || random.nextDouble() >= PlanetMath.oreChance(tier, richness, best) * configMultiplier) {
-            return null;
-        }
-        double pick = random.nextDouble() * sum;
+        return best;
+    }
+
+    @Nullable
+    private static Resolved pick(List<Resolved> ores, double[] weights, RandomSource random) {
+        double pick = random.nextDouble() * Arrays.stream(weights).sum();
         for (int i = 0; i < weights.length; i++) {
             pick -= weights[i];
             if (pick < 0) {
@@ -147,31 +186,5 @@ public final class PlanetOres extends SimpleJsonResourceReloadListener {
             }
         }
         return null;
-    }
-
-    /** Die häufigsten Erze bei dieser Einstellung, für die Vorschau im Menü. */
-    public List<Share> preview(int tier, int richness, int heat, int pressure, double configMultiplier, int limit) {
-        List<Share> shares = new ArrayList<>();
-        double sum = 0;
-        double best = 0;
-        for (Resolved ore : all()) {
-            OreEntry e = ore.entry();
-            if (e.minTier() <= tier) {
-                double c = PlanetMath.closeness(heat, pressure, e.heat(), e.pressure(), e.spread());
-                best = Math.max(best, c);
-                sum += c * e.weight();
-                shares.add(new Share(ore.block(), c * e.weight()));
-            }
-        }
-        if (sum <= 0) {
-            return List.of();
-        }
-        double scale = Math.min(1, PlanetMath.oreChance(tier, richness, best) * configMultiplier) / sum;
-        return shares.stream()
-                .map(s -> new Share(s.block(), s.chance() * scale))
-                .filter(s -> s.chance() >= 0.0005)
-                .sorted(Comparator.comparingDouble(Share::chance).reversed())
-                .limit(limit)
-                .toList();
     }
 }

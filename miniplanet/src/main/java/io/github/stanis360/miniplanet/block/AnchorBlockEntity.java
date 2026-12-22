@@ -4,8 +4,11 @@ import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.PlanetConfig;
 import io.github.stanis360.miniplanet.data.Filler;
 import io.github.stanis360.miniplanet.data.PlanetOres;
+import io.github.stanis360.miniplanet.item.CapsuleItem;
+import io.github.stanis360.miniplanet.item.PlanetData;
 import io.github.stanis360.miniplanet.item.UpgradeItem;
 import io.github.stanis360.miniplanet.item.UpgradeType;
+import io.github.stanis360.miniplanet.logic.OrbitMath;
 import io.github.stanis360.miniplanet.logic.PlanetMath;
 import io.github.stanis360.miniplanet.logic.PlanetShape;
 import io.github.stanis360.miniplanet.menu.AnchorMenu;
@@ -13,6 +16,7 @@ import java.util.BitSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -24,6 +28,8 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,30 +37,45 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
+import org.jetbrains.annotations.VisibleForTesting;
 
 /** Herz der Mod: hält Futter, Energie und Einstellungen und lässt den Planeten darüber Block für Block wachsen. */
-public final class AnchorBlockEntity extends BlockEntity implements MenuProvider {
+public final class AnchorBlockEntity extends BlockEntity implements MenuProvider, StoreOwner {
     public static final int FEED_SLOTS = 3;
     public static final int FUEL_SLOT = 3;
     public static final int FIRST_UPGRADE_SLOT = 4;
-    public static final int SLOTS = FIRST_UPGRADE_SLOT + UpgradeType.values().length;
+    /** Für Supernova-Zünder und leere Planetenkapseln. */
+    public static final int SPECIAL_SLOT = FIRST_UPGRADE_SLOT + UpgradeType.values().length;
+    public static final int SLOTS = SPECIAL_SLOT + 1;
+    /** Ablauf der Supernova: erst stürzt der Planet zusammen, dann blitzt es, dann leuchtet es nach. */
+    public static final int NOVA_COLLAPSE = 140;
+    public static final int NOVA_AFTERGLOW = 60;
     public static final int PREVIEW_SIZE = 8;
     public static final int FE_PER_BURN_TICK = 10;
 
     private static final int SYNC_INTERVAL = 10;
+    private static final long LOOT_CAPACITY = 5_000_000;
     /** So viele Positionen werden höchstens pro Tick auf Lücken geprüft. */
     private static final int SCAN_LIMIT = 256;
     private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
-    public enum Status { GROWING, COMPLETE, NO_MASS, NO_ENERGY, BLOCKED }
+    public enum Status { GROWING, COMPLETE, NO_MASS, NO_ENERGY, BLOCKED, NOVA }
+
+    /** Verstärkung durch Monde. Läuft von selbst ab, wenn die Orbitstation verschwindet. */
+    public record OrbitBonus(double laserSpeed, double energyCost, double richness) {
+        public static final OrbitBonus NONE = new OrbitBonus(1, 1, 0);
+    }
 
     /** Vorschau-Eintrag fürs Menü, Chance in Zehntelprozent. */
     public record Preview(Block block, int permille) {}
@@ -70,7 +91,22 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     private BitSet grown = new BitSet();
     private List<Preview> preview = List.of();
     private int syncedCells;
+    private long syncedLoot;
     private boolean dirtyForClient = true;
+    private int nova;
+    private int vitality;
+    /** Spielzeit, zu der die laufende Supernova blitzt. 0 heißt: keine. */
+    private long novaFlash;
+    private OrbitBonus bonus = OrbitBonus.NONE;
+    private long bonusUntil;
+    private double shellCover;
+    /** Pro Planet arbeitet nur eine Orbitstation und eine Schale, sonst ließe sich alles beliebig vervielfachen. */
+    @Nullable
+    private BlockPos orbitOwner;
+    @Nullable
+    private BlockPos shellOwner;
+    private long shellUntil;
+    private final BulkStore loot = new BulkStore(LOOT_CAPACITY, this::setChanged);
 
     private final ItemStackHandler items = new ItemStackHandler(SLOTS) {
         @Override
@@ -81,55 +117,67 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             if (slot == FUEL_SLOT) {
                 return stack.getBurnTime(null) > 0;
             }
+            if (slot == SPECIAL_SLOT) {
+                return stack.is(ModContent.NOVA_IGNITER) || stack.is(ModContent.CAPSULE) && !CapsuleItem.isFull(stack);
+            }
             return stack.getItem() instanceof UpgradeItem upgrade
                     && upgrade.type.ordinal() == slot - FIRST_UPGRADE_SLOT;
         }
 
         @Override
         public int getSlotLimit(int slot) {
-            return slot < FIRST_UPGRADE_SLOT ? 64 : UpgradeType.values()[slot - FIRST_UPGRADE_SLOT].max;
+            return slot < FIRST_UPGRADE_SLOT || slot == SPECIAL_SLOT ? 64 : UpgradeType.values()[slot - FIRST_UPGRADE_SLOT].max;
         }
 
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();
-            if (slot >= FIRST_UPGRADE_SLOT) {
+            if (slot >= FIRST_UPGRADE_SLOT && slot != SPECIAL_SLOT) {
                 refreshPreview();
             }
         }
     };
 
+    /** Futter, Brennstoff und Zünder hinein, Supernova-Beute und leere Eimer heraus. */
     private final IItemHandler automation = new IItemHandler() {
+        private static final int INPUTS = FIRST_UPGRADE_SLOT + 1;
+
+        private int map(int slot) {
+            return slot == INPUTS - 1 ? SPECIAL_SLOT : slot;
+        }
+
         @Override
         public int getSlots() {
-            return FIRST_UPGRADE_SLOT;
+            return INPUTS + loot.getSlots();
         }
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return items.getStackInSlot(slot);
+            return slot < INPUTS ? items.getStackInSlot(map(slot)) : loot.getStackInSlot(slot - INPUTS);
         }
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return items.insertItem(slot, stack, simulate);
+            return slot < INPUTS ? items.insertItem(map(slot), stack, simulate) : stack;
         }
 
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
-            // Nur leere Eimer und Ähnliches dürfen wieder heraus.
+            if (slot >= INPUTS) {
+                return loot.extractItem(slot - INPUTS, amount, simulate);
+            }
             boolean leftover = slot == FUEL_SLOT && !items.isItemValid(slot, items.getStackInSlot(slot));
             return leftover ? items.extractItem(slot, amount, simulate) : ItemStack.EMPTY;
         }
 
         @Override
         public int getSlotLimit(int slot) {
-            return items.getSlotLimit(slot);
+            return slot < INPUTS ? items.getSlotLimit(map(slot)) : loot.getSlotLimit(slot - INPUTS);
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return items.isItemValid(slot, stack);
+            return slot < INPUTS && items.isItemValid(map(slot), stack);
         }
     };
 
@@ -189,9 +237,17 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (!(level instanceof ServerLevel server)) {
             return;
         }
+        loot.tick(server, worldPosition);
         consumeFuel();
         consumeFeed();
-        grow(server);
+        if (novaFlash > 0) {
+            tickNova(server);
+        } else {
+            grow(server);
+            if (server.getGameTime() % 20 == 0) {
+                useSpecialItem(server);
+            }
+        }
         if (server.getGameTime() % SYNC_INTERVAL == 0) {
             if (preview.isEmpty()) {
                 refreshPreview();
@@ -237,13 +293,14 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     }
 
     private void grow(ServerLevel server) {
-        double rate = PlanetMath.blocksPerTick(coreTier(), upgrades(UpgradeType.GROWTH)) * PlanetConfig.GROWTH_SPEED.get();
+        double rate = PlanetMath.blocksPerTick(coreTier(), upgrades(UpgradeType.GROWTH))
+                * OrbitMath.novaFactor(nova) * PlanetConfig.GROWTH_SPEED.get();
         // Gespartes Wachstum ist gedeckelt, sonst explodiert ein lange pausierter Planet auf einen Schlag.
         growthProgress = Math.min(growthProgress + rate, Math.max(1, rate * 2));
         int scansLeft = SCAN_LIMIT;
         while (growthProgress >= 1) {
             double massCost = PlanetMath.massPerBlock(upgrades(UpgradeType.DENSITY));
-            int energyCost = scaledEnergy(PlanetMath.energyPerBlock(coreTier(), heat, pressure));
+            int energyCost = energyCost(PlanetMath.energyPerBlock(coreTier(), heat, pressure));
             if (mass < massCost) {
                 setStatus(Status.NO_MASS);
                 return;
@@ -291,17 +348,125 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         server.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.4, 0.4, 0.4, 0.01);
     }
 
+    /** Setzt den ganzen Planeten auf einmal. Nur für Tests gedacht. */
+    @VisibleForTesting
+    public void growFully(ServerLevel server) {
+        for (int i = 0; i < cellCount(); i++) {
+            placeCell(server, i);
+        }
+    }
+
+    @VisibleForTesting
+    public void setPower(int newNova, int newVitality) {
+        nova = newNova;
+        vitality = newVitality;
+    }
+
     private Block pickBlock(ServerLevel server, int index) {
         if (index == 0) {
             return ModContent.PLANET_CORE.get();
         }
         PlanetShape.Cell cell = PlanetShape.cell(index);
-        PlanetOres.Resolved ore = PlanetOres.INSTANCE.roll(coreTier(), upgrades(UpgradeType.RICHNESS), heat, pressure,
-                PlanetConfig.ORE_CHANCE.get(), server.random);
+        PlanetOres.Resolved ore = PlanetOres.INSTANCE.roll(coreTier(), maxOreChance(), heat, pressure, server.random);
         if (ore != null) {
             return pressure >= 60 || cell.distance() < radius() / 2.0 ? ore.deep() : ore.block();
         }
         return Filler.pick(cell, radius(), heat, pressure, server.random);
+    }
+
+    // ---------------------------------------------------------------- Supernova und Kapsel
+
+    private boolean isGrownEnough() {
+        return grownCells() >= cellCount() * OrbitMath.GROWN_ENOUGH;
+    }
+
+    /** Zündet oder verkapselt von selbst, sobald alles passt. So geht auch das vollautomatisch. */
+    private void useSpecialItem(ServerLevel server) {
+        ItemStack special = items.getStackInSlot(SPECIAL_SLOT);
+        if (special.isEmpty() || coreTier() < PlanetMath.MAX_TIER || !isGrownEnough()) {
+            return;
+        }
+        if (special.is(ModContent.NOVA_IGNITER)) {
+            int cost = energyCost(OrbitMath.NOVA_ENERGY);
+            if (heat >= OrbitMath.NOVA_MIN_SETTING && pressure >= OrbitMath.NOVA_MIN_SETTING && energy >= cost) {
+                energy -= cost;
+                items.extractItem(SPECIAL_SLOT, 1, false);
+                novaFlash = server.getGameTime() + NOVA_COLLAPSE;
+                setStatus(Status.NOVA);
+                server.playSound(null, center(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.BLOCKS, 8, 0.6f);
+                setChanged();
+            }
+        } else if (nova > 0) {
+            ItemStack capsule = ModContent.CAPSULE.toStack();
+            capsule.set(ModContent.PLANET_DATA, new PlanetData(heat, pressure, upgrades(UpgradeType.RICHNESS), nova));
+            items.extractItem(SPECIAL_SLOT, 1, false);
+            loot.add(capsule, 1);
+            removeCells(server, 0);
+            server.playSound(null, center(), SoundEvents.BEACON_DEACTIVATE, SoundSource.BLOCKS, 6, 1.4f);
+            setChanged();
+        }
+    }
+
+    private void tickNova(ServerLevel server) {
+        long left = novaFlash - server.getGameTime();
+        BlockPos center = center();
+        if (left > 0) {
+            removeCells(server, (int) (cellCount() * Math.min(1.0, left / (double) NOVA_COLLAPSE)));
+            server.sendParticles(ParticleTypes.REVERSE_PORTAL, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5,
+                    40, 3, 3, 3, 0.4);
+        } else if (left == 0) {
+            removeCells(server, 0);
+            giveNovaLoot(server);
+            nova = Math.min(OrbitMath.MAX_NOVA, nova + 1);
+            server.playSound(null, center, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 12, 0.5f);
+            server.playSound(null, center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 4, 1.2f);
+            server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5,
+                    12, 4, 4, 4, 0);
+            server.sendParticles(ParticleTypes.END_ROD, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5,
+                    600, 1, 1, 1, 0.6);
+            refreshPreview();
+            setChanged();
+        } else if (left < -NOVA_AFTERGLOW) {
+            novaFlash = 0;
+            cursor = 0;
+            setStatus(Status.NO_MASS);
+            setChanged();
+        }
+    }
+
+    /** Entfernt alle selbst gewachsenen Zellen ab {@code from}, von außen nach innen. */
+    private void removeCells(ServerLevel server, int from) {
+        for (int i = grown.length() - 1; i >= from && i >= 0; i = i == 0 ? -1 : grown.previousSetBit(i - 1)) {
+            BlockPos pos = cellPos(i);
+            if (grown.get(i) && server.isLoaded(pos) && !server.getBlockState(pos).hasBlockEntity()) {
+                server.setBlock(pos, Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
+            }
+            grown.clear(i);
+        }
+    }
+
+    private void giveNovaLoot(ServerLevel server) {
+        // Weniger, dafür größere Würfe: Zehntausende einzelne Beutewürfe in einem Tick würden ruckeln.
+        int rolls = 1000;
+        long each = Math.round(OrbitMath.novaLoot(nova) * PlanetConfig.NOVA_LOOT.get() / rolls);
+        for (int i = 0; i < rolls; i++) {
+            PlanetOres.Resolved ore = PlanetOres.INSTANCE.rollAny(PlanetMath.MAX_TIER, server.random);
+            if (ore != null) {
+                Block.getDrops(ore.block().defaultBlockState(), server, center(), null).forEach(drop -> loot.add(drop, each));
+            }
+        }
+        loot.add(ModContent.STAR_REMNANT.toStack(OrbitMath.novaRemnants(nova)), 1);
+    }
+
+    /** Weltenbaum-Früchte und Ähnliches machen den Kern dauerhaft reicher. */
+    public boolean feedFruit() {
+        if (vitality >= OrbitMath.MAX_VITALITY) {
+            return false;
+        }
+        vitality++;
+        refreshPreview();
+        setChanged();
+        return true;
     }
 
     // ---------------------------------------------------------------- Ernte durch Laser
@@ -331,7 +496,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     }
 
     public boolean useEnergy(int amount) {
-        int cost = scaledEnergy(amount);
+        int cost = energyCost(amount);
         if (energy < cost) {
             return false;
         }
@@ -345,8 +510,100 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         setChanged();
     }
 
-    private static int scaledEnergy(int amount) {
-        return (int) Math.min(Integer.MAX_VALUE, amount * PlanetConfig.ENERGY_COST.get());
+    public boolean takeMass(double amount) {
+        if (mass < amount) {
+            return false;
+        }
+        mass -= amount;
+        setChanged();
+        return true;
+    }
+
+    private int energyCost(int amount) {
+        return (int) Math.min(Integer.MAX_VALUE, amount * PlanetConfig.ENERGY_COST.get() * bonus().energyCost());
+    }
+
+    // ---------------------------------------------------------------- Monde und Schale
+
+    @Nullable
+    public static AnchorBlockEntity findNearest(ServerLevel server, BlockPos from, int range) {
+        AnchorBlockEntity nearest = null;
+        double best = range * range + 0.5;
+        for (int x = from.getX() - range >> 4; x <= from.getX() + range >> 4; x++) {
+            for (int z = from.getZ() - range >> 4; z <= from.getZ() + range >> 4; z++) {
+                LevelChunk chunk = server.getChunkSource().getChunkNow(x, z);
+                if (chunk == null) {
+                    continue;
+                }
+                for (BlockEntity be : chunk.getBlockEntities().values()) {
+                    if (be instanceof AnchorBlockEntity anchor && anchor.getBlockPos().distSqr(from) < best) {
+                        best = anchor.getBlockPos().distSqr(from);
+                        nearest = anchor;
+                    }
+                }
+            }
+        }
+        return nearest;
+    }
+
+    public boolean isOrbitFree(BlockPos station, long time) {
+        return orbitOwner == null || orbitOwner.equals(station) || time > bonusUntil;
+    }
+
+    public boolean isShellFree(BlockPos controller, long time) {
+        return shellOwner == null || shellOwner.equals(controller) || time > shellUntil;
+    }
+
+    public void setBonus(BlockPos station, OrbitBonus newBonus, long until) {
+        orbitOwner = station;
+        boolean changed = !bonus().equals(newBonus);
+        bonus = newBonus;
+        bonusUntil = until;
+        if (changed) {
+            refreshPreview();
+        }
+    }
+
+    private OrbitBonus bonus() {
+        return level != null && level.getGameTime() <= bonusUntil ? bonus : OrbitBonus.NONE;
+    }
+
+    public void setShellCover(BlockPos controller, double cover, long until) {
+        shellOwner = controller;
+        shellCover = cover;
+        shellUntil = until;
+    }
+
+    /** Eine geschlossene Schale versperrt den Lasern den Weg, der Eismond kühlt sie und macht sie schneller. */
+    public double laserFactor() {
+        double open = level != null && level.getGameTime() <= shellUntil ? 1 - shellCover : 1;
+        return open * bonus().laserSpeed();
+    }
+
+    private double maxOreChance() {
+        return Math.min(0.95, PlanetMath.maxOreChance(coreTier(), upgrades(UpgradeType.RICHNESS) + bonus().richness())
+                * OrbitMath.vitalityFactor(vitality) * PlanetConfig.ORE_CHANCE.get());
+    }
+
+    public int nova() {
+        return nova;
+    }
+
+    public int vitality() {
+        return vitality;
+    }
+
+    public long lootCount() {
+        return level != null && level.isClientSide ? syncedLoot : loot.total();
+    }
+
+    /** Ticks bis zum Blitz, negativ während des Nachleuchtens. Nur sinnvoll, wenn {@link #isNova()}. */
+    public float ticksToFlash(float partialTick) {
+        return level == null ? 0 : novaFlash - level.getGameTime() - partialTick;
+    }
+
+    public boolean isNova() {
+        return novaFlash > 0;
     }
 
     // ---------------------------------------------------------------- Werte
@@ -363,8 +620,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (level == null || level.isClientSide) {
             return;
         }
-        preview = PlanetOres.INSTANCE.preview(coreTier(), upgrades(UpgradeType.RICHNESS), heat, pressure,
-                        PlanetConfig.ORE_CHANCE.get(), PREVIEW_SIZE).stream()
+        preview = PlanetOres.INSTANCE.shares(coreTier(), maxOreChance(), heat, pressure).stream()
+                .limit(PREVIEW_SIZE)
                 .map(s -> new Preview(s.block(), (int) Math.round(s.chance() * 1000)))
                 .toList();
         dirtyForClient = true;
@@ -476,7 +733,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (level == null || level.isClientSide) {
             return;
         }
-        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells());
+        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaFlash, loot.total());
         if (dirtyForClient || hash != lastSyncHash) {
             dirtyForClient = false;
             lastSyncHash = hash;
@@ -490,6 +747,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         tag.putDouble("mass", mass);
         tag.putInt("energy", energy);
         tag.putInt("status", status.ordinal());
+        tag.putInt("nova", nova);
+        tag.putInt("vitality", vitality);
+        tag.putLong("nova_flash", novaFlash);
         tag.put("items", items.serializeNBT(registries));
     }
 
@@ -500,6 +760,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         tag.putInt("cursor", cursor);
         tag.putDouble("growth", growthProgress);
         tag.putLongArray("grown", grown.toLongArray());
+        tag.put("loot", loot.save(registries));
     }
 
     @Override
@@ -510,15 +771,60 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         mass = tag.getDouble("mass");
         energy = tag.getInt("energy");
         status = Status.values()[Math.clamp(tag.getInt("status"), 0, Status.values().length - 1)];
-        items.deserializeNBT(registries, tag.getCompound("items"));
+        loadItems(tag.getCompound("items"), registries);
+        nova = tag.getInt("nova");
+        vitality = tag.getInt("vitality");
+        novaFlash = tag.getLong("nova_flash");
         cursor = tag.getInt("cursor");
         growthProgress = tag.getDouble("growth");
         grown = BitSet.valueOf(tag.getLongArray("grown"));
         if (tag.contains("preview")) {
             syncedCells = tag.getInt("cells");
+            syncedLoot = tag.getLong("loot_total");
             preview = tag.getList("preview", Tag.TAG_COMPOUND).stream().map(CompoundTag.class::cast)
                     .map(p -> new Preview(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(p.getString("id"))), p.getInt("n")))
                     .toList();
+        } else {
+            loot.load(tag, "loot", registries);
+        }
+    }
+
+    /** Version 0.1.0 hatte einen Platz weniger. Die gespeicherte Größe würde den neuen Platz sonst wieder entfernen. */
+    private void loadItems(CompoundTag tag, HolderLookup.Provider registries) {
+        CompoundTag resized = tag.copy();
+        resized.putInt("Size", SLOTS);
+        items.deserializeNBT(registries, resized);
+    }
+
+    @Override
+    protected void collectImplicitComponents(DataComponentMap.Builder components) {
+        super.collectImplicitComponents(components);
+        CompoundTag kept = new CompoundTag();
+        if (nova > 0) {
+            kept.putInt("nova", nova);
+        }
+        if (vitality > 0) {
+            kept.putInt("vitality", vitality);
+        }
+        if (level != null && loot.total() > 0) {
+            kept.put("loot", loot.save(level.registryAccess()));
+        }
+        if (!kept.isEmpty()) {
+            components.set(ModContent.MACHINE_DATA, CustomData.of(kept));
+        }
+    }
+
+    @Override
+    protected void applyImplicitComponents(DataComponentInput components) {
+        super.applyImplicitComponents(components);
+        CustomData kept = components.get(ModContent.MACHINE_DATA);
+        if (kept != null) {
+            CompoundTag tag = kept.copyTag();
+            nova = tag.getInt("nova");
+            vitality = tag.getInt("vitality");
+            if (level != null) {
+                loot.load(tag, "loot", level.registryAccess());
+            }
         }
     }
 
@@ -527,6 +833,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         CompoundTag tag = new CompoundTag();
         saveShared(tag, registries);
         tag.putInt("cells", grownCells());
+        tag.putLong("loot_total", loot.total());
         ListTag list = new ListTag();
         for (Preview p : preview) {
             CompoundTag entry = new CompoundTag();

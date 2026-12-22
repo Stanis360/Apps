@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "miniplanet:anchor"
+          "name": "miniplanet:anchor",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "miniplanet:machine"
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

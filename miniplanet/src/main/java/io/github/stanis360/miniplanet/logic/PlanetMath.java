@@ -25,7 +25,7 @@ public final class PlanetMath {
     }
 
     /** Anteil der neuen Blöcke, die Erz werden, wenn Hitze und Druck genau passen. */
-    public static double maxOreChance(int tier, int richnessUpgrades) {
+    public static double maxOreChance(int tier, double richnessUpgrades) {
         return Math.min(0.9, 0.15 + 0.06 * (clampTier(tier) - 1) + 0.025 * richnessUpgrades);
     }
 
@@ -34,11 +34,6 @@ public final class PlanetMath {
         double dh = (heat - oreHeat) / spread;
         double dp = (pressure - orePressure) / spread;
         return Math.exp(-0.5 * (dh * dh + dp * dp));
-    }
-
-    /** Liegt kein Erz in der Nähe der Einstellung, wächst fast nur taubes Gestein. */
-    public static double oreChance(int tier, int richnessUpgrades, double bestCloseness) {
-        return maxOreChance(tier, richnessUpgrades) * Math.min(1, bestCloseness * 1.4);
     }
 
     public static double massPerBlock(int densityUpgrades) {

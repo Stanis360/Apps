@@ -1,11 +1,13 @@
 package io.github.stanis360.miniplanet.item;
 
+import io.github.stanis360.miniplanet.ModContent;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
 
 public final class HintBlockItem extends BlockItem {
@@ -19,5 +21,16 @@ public final class HintBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(hintKey).withStyle(ChatFormatting.GRAY));
+        CustomData kept = stack.get(ModContent.MACHINE_DATA);
+        if (kept != null) {
+            int nova = kept.copyTag().getInt("nova");
+            int vitality = kept.copyTag().getInt("vitality");
+            if (nova > 0 || vitality > 0) {
+                lines.add(Component.translatable("tooltip.miniplanet.anchor_power", nova, vitality).withStyle(ChatFormatting.AQUA));
+            }
+            if (kept.contains("loot")) {
+                lines.add(Component.translatable("tooltip.miniplanet.keeps_loot").withStyle(ChatFormatting.DARK_GRAY));
+            }
+        }
     }
 }

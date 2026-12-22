@@ -4,11 +4,20 @@ import io.github.stanis360.miniplanet.MiniPlanet;
 import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
 import io.github.stanis360.miniplanet.block.LaserTier;
+import io.github.stanis360.miniplanet.block.OrbitBlockEntity;
+import io.github.stanis360.miniplanet.block.ShellBlockEntity;
+import io.github.stanis360.miniplanet.block.StarBlockEntity;
 import io.github.stanis360.miniplanet.data.PlanetOres;
+import io.github.stanis360.miniplanet.item.MoonData;
+import io.github.stanis360.miniplanet.item.MoonItem;
+import io.github.stanis360.miniplanet.item.MoonType;
+import io.github.stanis360.miniplanet.item.PlanetData;
 import io.github.stanis360.miniplanet.item.UpgradeType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -17,6 +26,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.items.IItemHandler;
 
 /** Läuft nur mit {@code gradlew runGameTestServer}, im normalen Spiel passiert hier nichts. */
 @GameTestHolder(MiniPlanet.ID)
@@ -123,7 +133,7 @@ public final class PlanetGameTests {
     }
 
     private static void assertMostCommon(GameTestHelper helper, int tier, int heat, int pressure, Block expected) {
-        Block first = PlanetOres.INSTANCE.preview(tier, 0, heat, pressure, 1, 1).getFirst().block();
+        Block first = PlanetOres.INSTANCE.shares(tier, 0.2, heat, pressure).getFirst().block();
         helper.assertTrue(first == expected, "Bei " + heat + "/" + pressure + " kam " + first);
     }
 
@@ -131,7 +141,204 @@ public final class PlanetGameTests {
     public static void everyItemHasARecipe(GameTestHelper helper) {
         long recipes = helper.getLevel().getRecipeManager().getRecipes().stream()
                 .map(RecipeHolder::id).filter(id -> id.getNamespace().equals(MiniPlanet.ID)).count();
-        helper.assertTrue(recipes == 14, "14 Rezepte erwartet, geladen: " + recipes);
+        helper.assertTrue(recipes == 29, "29 Rezepte erwartet, geladen: " + recipes);
         helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- Supernova, Monde, Schale, Sonnensystem
+
+    /** Anker mit vollem Stern-Planeten, sofort ausgewachsen. */
+    private static AnchorBlockEntity grownStar(GameTestHelper helper, int heat, int pressure) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 5);
+        anchor.setSettings(heat, pressure);
+        anchor.addMass(anchor.massCapacity());
+        fillEnergy(anchor);
+        anchor.growFully(helper.getLevel());
+        return anchor;
+    }
+
+    private static void fillEnergy(AnchorBlockEntity anchor) {
+        anchor.energyInput().receiveEnergy(anchor.energyCapacity(), false);
+    }
+
+    private static int count(IItemHandler handler, Item item) {
+        int sum = 0;
+        for (int i = 0; i < handler.getSlots(); i++) {
+            if (handler.getStackInSlot(i).is(item)) {
+                sum += handler.getStackInSlot(i).getCount();
+            }
+        }
+        return sum;
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void supernovaLeavesLootAndStrongerCore(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 100, 100);
+        fillEnergy(anchor);
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack(2));
+        helper.runAfterDelay(300, () -> {
+            helper.assertTrue(anchor.nova() == 1, "Nova-Stufe " + anchor.nova());
+            helper.assertTrue(anchor.items().getStackInSlot(AnchorBlockEntity.SPECIAL_SLOT).getCount() == 1, "Genau ein Zünder pro Nova");
+            helper.assertTrue(anchor.lootCount() > 15_000, "Zu wenig Beute: " + anchor.lootCount());
+            helper.assertTrue(count(anchor.automationItems(), ModContent.STAR_REMNANT.get()) == 4, "Vier Sternenreste erwartet");
+            helper.assertTrue(planetBlocks(helper) < 200, "Der Planet muss weg sein: " + planetBlocks(helper));
+
+            // Abbauen und neu setzen: Nova-Stufe und Beute bleiben.
+            long loot = anchor.lootCount();
+            ItemStack dropped = Block.getDrops(anchor.getBlockState(), helper.getLevel(), anchor.getBlockPos(), anchor).getFirst();
+            BlockPos other = new BlockPos(1, 1, 1);
+            helper.setBlock(other, ModContent.ANCHOR.get());
+            AnchorBlockEntity copy = helper.getBlockEntity(other);
+            copy.applyComponentsFromItemStack(dropped);
+            helper.assertTrue(copy.nova() == 1 && copy.lootCount() == loot, "Anker vergisst beim Abbauen: " + copy.nova() + ", " + copy.lootCount());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void capsuleCatchesPlanetOnlyAfterNova(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 35, 26);
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.CAPSULE.toStack());
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(anchor.lootCount() == 0, "Ohne Supernova darf nichts eingefangen werden");
+            anchor.setPower(3, 0);
+            helper.runAfterDelay(25, () -> {
+                IItemHandler out = anchor.automationItems();
+                PlanetData data = null;
+                for (int i = 0; i < out.getSlots(); i++) {
+                    if (out.getStackInSlot(i).has(ModContent.PLANET_DATA)) {
+                        data = out.getStackInSlot(i).get(ModContent.PLANET_DATA);
+                    }
+                }
+                helper.assertTrue(data != null && data.heat() == 35 && data.nova() == 3, "Kapsel: " + data);
+                helper.assertTrue(anchor.nova() == 3, "Der Kern bleibt im Anker");
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void moonsDeliverGrowAndBoost(GameTestHelper helper) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 5);
+        anchor.setPower(8, 0);
+        BlockPos pos = new BlockPos(3, 1, 8);
+        helper.setBlock(pos, ModContent.ORBIT_STATION.get());
+        helper.setBlock(pos.west(), Blocks.CHEST);
+        OrbitBlockEntity orbit = helper.getBlockEntity(pos);
+        for (MoonType type : MoonType.values()) {
+            ItemStack rest = orbit.items().insertItem(type.ordinal(), ModContent.MOONS.get(type).toStack(), false);
+            helper.assertTrue(rest.isEmpty(), type + " passt nicht hinein");
+        }
+        helper.assertTrue(!orbit.items().isItemValid(1, ModContent.MOONS.get(MoonType.ICE).toStack()), "Zwei Eismonde dürfen nicht gehen");
+        orbit.items().insertItem(OrbitBlockEntity.RING_SLOT, ModContent.RING_SEGMENT.toStack(16), false);
+        anchor.addMass(anchor.massCapacity());
+        helper.runAfterDelay(400, () -> {
+            helper.assertTrue(orbit.status() == OrbitBlockEntity.Status.ORBITING, "Status: " + orbit.status());
+            MoonData ice = MoonItem.data(orbit.moon(MoonType.ICE.ordinal()));
+            helper.assertTrue(ice.fed() > 0 || ice.level() > 1, "Monde müssen fressen");
+            helper.assertTrue(anchor.laserFactor() > 1.05, "Eismond kühlt nicht: " + anchor.laserFactor());
+            ChestBlockEntity chest = helper.getBlockEntity(pos.west());
+            long kinds = java.util.stream.IntStream.range(0, chest.getContainerSize())
+                    .filter(i -> !chest.getItem(i).isEmpty()).count();
+            helper.assertTrue(kinds >= 8, "Zu wenig verschiedene Beute: " + kinds);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public static void shellMakesPowerAndBlocksLasers(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 100, 50);
+        BlockPos pos = new BlockPos(3, 1, 8);
+        helper.setBlock(pos, ModContent.SHELL_CONTROLLER.get());
+        ShellBlockEntity shell = helper.getBlockEntity(pos);
+        shell.items().setStackInSlot(3, ModContent.PLATES.get(3).toStack(96));
+        shell.setSlider(50);
+        helper.runAfterDelay(400, () -> {
+            helper.assertTrue(shell.status() == ShellBlockEntity.Status.RUNNING, "Status: " + shell.status());
+            helper.assertTrue(shell.perTick() == 240_000, "Leistung: " + shell.perTick());
+            helper.assertTrue(Math.abs(anchor.laserFactor() - 0.5) < 0.01, "Laser: " + anchor.laserFactor());
+            helper.assertTrue(anchor.energy() > anchor.energyCapacity() * 0.9, "Schale muss den Anker versorgen");
+            helper.assertTrue(shell.energyOutput().extractEnergy(1_000_000, false) == 1_000_000, "Strom lässt sich nicht abzapfen");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 1400)
+    public static void closedShellOverheatsWithoutCoolers(GameTestHelper helper) {
+        grownStar(helper, 100, 50);
+        BlockPos pos = new BlockPos(3, 1, 8);
+        helper.setBlock(pos, ModContent.SHELL_CONTROLLER.get());
+        ShellBlockEntity shell = helper.getBlockEntity(pos);
+        shell.items().setStackInSlot(0, ModContent.PLATES.get(0).toStack(96));
+        shell.setSlider(100);
+        helper.runAfterDelay(560, () -> {
+            helper.assertTrue(shell.status() == ShellBlockEntity.Status.OVERHEATED, "Status: " + shell.status() + " " + shell.temperature());
+            helper.assertTrue(shell.perTick() == 2000, "Halbe Leistung erwartet: " + shell.perTick());
+            shell.items().setStackInSlot(ShellBlockEntity.COOLER_SLOT, ModContent.COOLER.toStack(4));
+            helper.runAfterDelay(600, () -> {
+                helper.assertTrue(shell.status() == ShellBlockEntity.Status.RUNNING, "Kühler helfen nicht: " + shell.temperature());
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void starShinesAndDelivers(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(8, 1, 8);
+        helper.setBlock(pos, ModContent.STAR_CRADLE.get());
+        StarBlockEntity star = helper.getBlockEntity(pos);
+        helper.assertTrue(!star.items().isItemValid(StarBlockEntity.FIRST_PLANET_SLOT, ModContent.CAPSULE.toStack()), "Leere Kapsel darf nicht hinein");
+        ItemStack capsule = ModContent.CAPSULE.toStack();
+        capsule.set(ModContent.PLANET_DATA, new PlanetData(35, 26, 4, 4));
+        for (int i = 0; i < 6; i++) {
+            star.items().setStackInSlot(StarBlockEntity.FIRST_PLANET_SLOT + i, capsule.copy());
+        }
+        star.addMass(StarBlockEntity.MASS_CAPACITY);
+        helper.runAfterDelay(210, () -> {
+            helper.assertTrue(star.ignition() == 1 && star.status() == StarBlockEntity.Status.SHINING, "Status: " + star.status());
+            // 6 Planeten, je 40 x 2 (Nova 4) x 1,4 (Erzader) = 672 Blöcke pro Sekunde.
+            helper.assertTrue(star.storedCount() > 4_000 && star.storedCount() < 20_000, "Ausbeute: " + star.storedCount());
+            helper.assertTrue(count(star.automationItems(), Items.RAW_IRON) > 1000, "Eisen fehlt");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void anchorFromFirstVersionStillLoads(GameTestHelper helper) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 3);
+        CompoundTag tag = anchor.saveWithFullMetadata(helper.getLevel().registryAccess());
+        for (String key : java.util.List.of("nova", "vitality", "nova_flash", "loot")) {
+            tag.remove(key);
+        }
+        tag.getCompound("items").putInt("Size", 8);
+        AnchorBlockEntity loaded = (AnchorBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
+                anchor.getBlockPos(), anchor.getBlockState(), tag, helper.getLevel().registryAccess());
+        helper.assertTrue(loaded != null && loaded.coreTier() == 3, "Kernstufe verloren");
+        loaded.items().insertItem(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack(), false);
+        helper.assertTrue(!loaded.items().getStackInSlot(AnchorBlockEntity.SPECIAL_SLOT).isEmpty(), "Neuer Platz fehlt");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void onlyOneShellAndStationPerPlanet(GameTestHelper helper) {
+        grownStar(helper, 100, 50);
+        for (int z : new int[] {4, 12}) {
+            BlockPos pos = new BlockPos(3, 1, z);
+            helper.setBlock(pos, ModContent.SHELL_CONTROLLER.get());
+            ShellBlockEntity shell = helper.getBlockEntity(pos);
+            shell.items().setStackInSlot(0, ModContent.PLATES.get(0).toStack(96));
+            helper.setBlock(pos.west(), ModContent.ORBIT_STATION.get());
+        }
+        helper.runAfterDelay(120, () -> {
+            ShellBlockEntity a = helper.getBlockEntity(new BlockPos(3, 1, 4));
+            ShellBlockEntity b = helper.getBlockEntity(new BlockPos(3, 1, 12));
+            OrbitBlockEntity c = helper.getBlockEntity(new BlockPos(2, 1, 4));
+            OrbitBlockEntity d = helper.getBlockEntity(new BlockPos(2, 1, 12));
+            helper.assertTrue((a.status() == ShellBlockEntity.Status.OCCUPIED) != (b.status() == ShellBlockEntity.Status.OCCUPIED),
+                    "Schalen: " + a.status() + ", " + b.status());
+            helper.assertTrue((c.status() == OrbitBlockEntity.Status.OCCUPIED) != (d.status() == OrbitBlockEntity.Status.OCCUPIED),
+                    "Stationen: " + c.status() + ", " + d.status());
+            helper.succeed();
+        });
     }
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "miniplanet:diamond_plate"
+    },
+    "G": {
+      "item": "miniplanet:star_remnant"
+    }
+  },
+  "result": {
+    "id": "miniplanet:star_plate",
+    "count": 8
+  }
+}

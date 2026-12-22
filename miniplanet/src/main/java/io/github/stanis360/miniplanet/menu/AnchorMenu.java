@@ -2,7 +2,11 @@ package io.github.stanis360.miniplanet.menu;
 
 import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
+import io.github.stanis360.miniplanet.data.PlanetOres;
 import io.github.stanis360.miniplanet.logic.PlanetMath;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -10,6 +14,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 public final class AnchorMenu extends AbstractContainerMenu {
@@ -20,15 +25,36 @@ public final class AnchorMenu extends AbstractContainerMenu {
     public static final int INVENTORY_Y = 158;
     private static final int PRESSURE_OFFSET = PlanetMath.MAX_SETTING + 1;
 
+    /** Ein Punkt auf der Erzkarte. */
+    public record MapOre(Block block, int heat, int pressure, int minTier) {}
+
     public final AnchorBlockEntity anchor;
+    public final List<MapOre> mapOres;
 
     public AnchorMenu(int id, Inventory inventory, RegistryFriendlyByteBuf data) {
-        this(id, inventory, (AnchorBlockEntity) inventory.player.level().getBlockEntity(data.readBlockPos()));
+        this(id, inventory, (AnchorBlockEntity) inventory.player.level().getBlockEntity(data.readBlockPos()),
+                data.readList(b -> new MapOre(BuiltInRegistries.BLOCK.byId(b.readVarInt()), b.readByte(), b.readByte(), b.readByte())));
     }
 
     public AnchorMenu(int id, Inventory inventory, AnchorBlockEntity anchor) {
+        this(id, inventory, anchor, List.of());
+    }
+
+    /** Die Erzliste kommt vom Server, weil nur er das Datenpaket kennt. */
+    public static void writeOpenData(RegistryFriendlyByteBuf data, BlockPos pos) {
+        data.writeBlockPos(pos);
+        data.writeCollection(PlanetOres.INSTANCE.all(), (b, ore) -> {
+            b.writeVarInt(BuiltInRegistries.BLOCK.getId(ore.block()));
+            b.writeByte((int) ore.entry().heat());
+            b.writeByte((int) ore.entry().pressure());
+            b.writeByte(ore.entry().minTier());
+        });
+    }
+
+    private AnchorMenu(int id, Inventory inventory, AnchorBlockEntity anchor, List<MapOre> mapOres) {
         super(ModContent.ANCHOR_MENU.get(), id);
         this.anchor = anchor;
+        this.mapOres = mapOres;
         for (int i = 0; i < AnchorBlockEntity.SLOTS; i++) {
             addSlot(new SlotItemHandler(anchor.items(), i, slotX(i), MACHINE_Y));
         }
@@ -46,7 +72,10 @@ public final class AnchorMenu extends AbstractContainerMenu {
         if (slot < AnchorBlockEntity.FEED_SLOTS) {
             return 9 + slot * 18;
         }
-        return slot == AnchorBlockEntity.FUEL_SLOT ? 80 : 133 + (slot - AnchorBlockEntity.FIRST_UPGRADE_SLOT) * 18;
+        if (slot == AnchorBlockEntity.SPECIAL_SLOT) {
+            return 100;
+        }
+        return slot == AnchorBlockEntity.FUEL_SLOT ? 74 : 133 + (slot - AnchorBlockEntity.FIRST_UPGRADE_SLOT) * 18;
     }
 
     public static int heatButton(int value) {

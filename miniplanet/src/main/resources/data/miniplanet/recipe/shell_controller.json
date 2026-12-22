@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "RMR",
+    "OOO"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "M": {
+      "item": "minecraft:comparator"
+    },
+    "O": {
+      "tag": "c:obsidians"
+    }
+  },
+  "result": {
+    "id": "miniplanet:shell_controller",
+    "count": 1
+  }
+}

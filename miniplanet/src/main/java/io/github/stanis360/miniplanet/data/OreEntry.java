@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 /**
  * Ein Erz im Planeten. {@code blocks} listet Kandidaten der Reihe nach, entweder Block-IDs oder Tags mit "#". Der erste
  * vorhandene gewinnt. Fehlt alles, wird das Erz still ausgelassen, damit die Mod auch ohne andere Mods läuft.
+ * {@code minTier} 6 heißt: gibt es nur im Sonnensystem.
  */
 public record OreEntry(List<String> blocks, double weight, double heat, double pressure, double spread, int minTier) {
     public static final Codec<OreEntry> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -16,7 +17,7 @@ public record OreEntry(List<String> blocks, double weight, double heat, double p
             Codec.doubleRange(0, 100).fieldOf("heat").forGetter(OreEntry::heat),
             Codec.doubleRange(0, 100).fieldOf("pressure").forGetter(OreEntry::pressure),
             Codec.doubleRange(1, 200).optionalFieldOf("spread", 14.0).forGetter(OreEntry::spread),
-            Codec.intRange(1, 5).optionalFieldOf("min_tier", 1).forGetter(OreEntry::minTier)
+            Codec.intRange(1, 6).optionalFieldOf("min_tier", 1).forGetter(OreEntry::minTier)
     ).apply(i, OreEntry::new));
 
     public static final Codec<List<OreEntry>> FILE_CODEC = CODEC.listOf().fieldOf("ores").codec();

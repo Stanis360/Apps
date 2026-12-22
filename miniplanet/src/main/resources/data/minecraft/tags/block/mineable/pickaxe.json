@@ -5,6 +5,9 @@
     "miniplanet:laser_mk1",
     "miniplanet:laser_mk2",
     "miniplanet:laser_mk3",
-    "miniplanet:laser_mk4"
+    "miniplanet:laser_mk4",
+    "miniplanet:orbit_station",
+    "miniplanet:shell_controller",
+    "miniplanet:star_cradle"
   ]
 }

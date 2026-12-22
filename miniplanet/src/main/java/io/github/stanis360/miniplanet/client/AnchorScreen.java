@@ -6,98 +6,128 @@ import io.github.stanis360.miniplanet.menu.AnchorMenu;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.function.IntUnaryOperator;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractSliderButton;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /** Das Menü ist komplett gezeichnet statt aus einer Textur, darum lässt es sich leicht umbauen. */
-public final class AnchorScreen extends AbstractContainerScreen<AnchorMenu> {
-    private static final int BACKGROUND = 0xFF1B1830;
-    private static final int PANEL = 0xFF262243;
-    private static final int BORDER = 0xFFE0A93B;
-    private static final int SLOT = 0xFF100E1F;
-    private static final int SLOT_EDGE = 0xFF4A4470;
-    private static final int TEXT = 0xFFECE9FF;
-    private static final int MUTED = 0xFFA9A3CC;
+public final class AnchorScreen extends PanelScreen<AnchorMenu> {
     private static final int PLANET_X = 9;
     private static final int PLANET_Y = 20;
     private static final int PLANET_SIZE = 60;
-    private static final int BAR_X = 78;
-    private static final int BAR_WIDTH = 125;
     private static final int ORES_Y = 105;
-    private static final String[] SLOT_HINTS = {"feed", "feed", "feed", "fuel", "core", "growth", "richness", "density"};
+    private static final String[] SLOT_HINTS = {"feed", "feed", "feed", "fuel", "core", "growth", "richness", "density", "special"};
+
+    private static final int MAP_X = 9;
+    private static final int MAP_Y = 20;
+    private static final int MAP_WIDTH = 194;
+    private static final int MAP_HEIGHT = 111;
 
     private final AnchorBlockEntity anchor;
+    private SettingSlider heat;
+    private SettingSlider pressure;
+    private boolean showMap;
 
     public AnchorScreen(AnchorMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title);
+        super(menu, inventory, title, AnchorMenu.WIDTH, AnchorMenu.HEIGHT);
         anchor = menu.anchor;
-        imageWidth = AnchorMenu.WIDTH;
-        imageHeight = AnchorMenu.HEIGHT;
     }
 
     @Override
     protected void init() {
         super.init();
-        addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, "heat", anchor.heat(), AnchorMenu::heatButton));
-        addRenderableWidget(new SettingSlider(leftPos + 108, topPos + 85, "pressure", anchor.pressure(), AnchorMenu::pressureButton));
+        heat = addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, 95, "gui.miniplanet.heat", anchor.heat(), AnchorMenu::heatButton));
+        pressure = addRenderableWidget(new SettingSlider(leftPos + 108, topPos + 85, 95, "gui.miniplanet.pressure", anchor.pressure(), AnchorMenu::pressureButton));
+        addRenderableWidget(Button.builder(Component.translatable("gui.miniplanet.map"), b -> setShowMap(!showMap))
+                .bounds(leftPos + 88, topPos + 4, 34, 13).build());
+        setShowMap(showMap);
     }
 
-    private final class SettingSlider extends AbstractSliderButton {
-        private final String key;
-        private final IntUnaryOperator button;
-        private int sent;
+    private void setShowMap(boolean show) {
+        showMap = show;
+        heat.visible = !show;
+        pressure.visible = !show;
+    }
 
-        SettingSlider(int x, int y, String key, int start, IntUnaryOperator button) {
-            super(x, y, 95, 16, Component.empty(), start / (double) PlanetMath.MAX_SETTING);
-            this.key = key;
-            this.button = button;
-            this.sent = start;
-            updateMessage();
+    private int mapX(int heatValue) {
+        return leftPos + MAP_X + 5 + heatValue * (MAP_WIDTH - 10) / 100;
+    }
+
+    private int mapY(int pressureValue) {
+        return topPos + MAP_Y + MAP_HEIGHT - 5 - pressureValue * (MAP_HEIGHT - 10) / 100;
+    }
+
+    /** Ein Klick auf die Karte stellt Hitze und Druck genau dort ein. */
+    @Override
+    public boolean mouseClicked(double x, double y, int button) {
+        if (showMap && x >= leftPos + MAP_X && x < leftPos + MAP_X + MAP_WIDTH && y >= topPos + MAP_Y && y < topPos + MAP_Y + MAP_HEIGHT) {
+            AnchorMenu.MapOre hovered = hoveredMapOre(x, y);
+            heat.set(hovered != null ? hovered.heat() : (int) Math.round((x - leftPos - MAP_X - 5) * 100 / (MAP_WIDTH - 10)));
+            pressure.set(hovered != null ? hovered.pressure() : (int) Math.round((topPos + MAP_Y + MAP_HEIGHT - 5 - y) * 100 / (MAP_HEIGHT - 10)));
+            return true;
         }
+        return super.mouseClicked(x, y, button);
+    }
 
-        private int setting() {
-            return (int) Math.round(value * PlanetMath.MAX_SETTING);
-        }
-
-        @Override
-        protected void updateMessage() {
-            setMessage(Component.translatable("gui.miniplanet." + key, setting()));
-        }
-
-        @Override
-        protected void applyValue() {
-            if (setting() != sent && minecraft != null && minecraft.gameMode != null) {
-                sent = setting();
-                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button.applyAsInt(sent));
+    @Nullable
+    private AnchorMenu.MapOre hoveredMapOre(double x, double y) {
+        AnchorMenu.MapOre best = null;
+        double nearest = 7;
+        for (AnchorMenu.MapOre ore : menu.mapOres) {
+            double d = Math.hypot(x - mapX(ore.heat()), y - mapY(ore.pressure()));
+            if (d < nearest) {
+                nearest = d;
+                best = ore;
             }
         }
+        return best;
     }
 
-    /** Der Container verschluckt sonst das Ziehen, bevor es beim Regler ankommt. */
-    @Override
-    public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
-        if (getFocused() instanceof SettingSlider slider && isDragging() && button == 0) {
-            return slider.mouseDragged(x, y, button, dx, dy);
+    private void renderMap(GuiGraphics g) {
+        int x0 = leftPos + MAP_X;
+        int y0 = topPos + MAP_Y;
+        // Kalt nach heiß von links nach rechts, hoher Druck wird dunkler.
+        for (int i = 0; i < MAP_WIDTH; i++) {
+            float t = i / (float) MAP_WIDTH;
+            int low = 0xFF000000 | mix(0x24405E, 0x7A3320, t, 1);
+            int high = 0xFF000000 | mix(0x24405E, 0x7A3320, t, 0.45f);
+            g.fillGradient(x0 + i, y0, x0 + i + 1, y0 + MAP_HEIGHT, high, low);
         }
-        return super.mouseDragged(x, y, button, dx, dy);
+        int cx = mapX(anchor.heat());
+        int cy = mapY(anchor.pressure());
+        g.fill(cx, y0, cx + 1, y0 + MAP_HEIGHT, 0x80FFFFFF);
+        g.fill(x0, cy, x0 + MAP_WIDTH, cy + 1, 0x80FFFFFF);
+        for (AnchorMenu.MapOre ore : menu.mapOres) {
+            int x = mapX(ore.heat());
+            int y = mapY(ore.pressure());
+            g.pose().pushPose();
+            g.pose().translate(x - 5, y - 5, 0);
+            g.pose().scale(0.625f, 0.625f, 0.625f);
+            g.renderItem(new ItemStack(ore.block()), 0, 0);
+            g.pose().popPose();
+            if (ore.minTier() > anchor.coreTier()) {
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 200);
+                g.fill(x - 5, y - 5, x + 5, y + 5, 0xB0100E1F);
+                g.pose().popPose();
+            }
+        }
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 220);
+        g.renderOutline(cx - 7, cy - 7, 15, 15, 0xFFFFFFFF);
+        g.pose().popPose();
     }
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, BORDER);
-        g.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + imageHeight - 1, BACKGROUND);
-        for (Slot slot : menu.slots) {
-            int x = leftPos + slot.x;
-            int y = topPos + slot.y;
-            g.fill(x - 1, y - 1, x + 17, y + 17, SLOT_EDGE);
-            g.fill(x, y, x + 16, y + 16, SLOT);
+        renderPanel(g);
+        if (showMap) {
+            renderMap(g);
+            return;
         }
         renderPlanet(g, leftPos + PLANET_X, topPos + PLANET_Y);
 
@@ -109,30 +139,23 @@ public final class AnchorScreen extends AbstractContainerScreen<AnchorMenu> {
                 anchor.energy() / (double) anchor.energyCapacity(), 0xFFFF6B4A);
         bar(g, 56, Component.translatable("gui.miniplanet.growth", cells, total), cells / (double) total, 0xFF6BE6FF);
 
-        boolean fine = anchor.status() == AnchorBlockEntity.Status.GROWING || anchor.status() == AnchorBlockEntity.Status.COMPLETE;
+        if (anchor.lootCount() > 0) {
+            g.drawString(font, Component.translatable("gui.miniplanet.loot", number(anchor.lootCount())), leftPos + BAR_X, topPos + 73, BORDER, false);
+            renderOres(g);
+            return;
+        }
+        boolean fine = anchor.status() == AnchorBlockEntity.Status.GROWING || anchor.status() == AnchorBlockEntity.Status.COMPLETE
+                || anchor.status() == AnchorBlockEntity.Status.NOVA;
         g.drawString(font, Component.translatable("gui.miniplanet.status." + anchor.status().name().toLowerCase(Locale.ROOT)),
                 leftPos + BAR_X, topPos + 73, fine ? 0xFF8CF29A : 0xFFFFC04D, false);
         renderOres(g);
     }
 
-    private void bar(GuiGraphics g, int y, Component label, double fraction, int color) {
-        int x = leftPos + BAR_X;
-        g.drawString(font, label, x, topPos + y, TEXT, false);
-        int top = topPos + y + 10;
-        g.fill(x, top, x + BAR_WIDTH, top + 4, SLOT);
-        g.fill(x, top, x + (int) (BAR_WIDTH * Mth.clamp(fraction, 0, 1)), top + 4, color);
-    }
-
     /** Kleiner Pixelplanet, der mit dem echten mitwächst und sich mit der Hitze verfärbt. */
     private void renderPlanet(GuiGraphics g, int x0, int y0) {
-        g.fill(x0, y0, x0 + PLANET_SIZE, y0 + PLANET_SIZE, 0xFF0B0A18);
+        sky(g, x0, y0, PLANET_SIZE);
         int pixel = 3;
         int grid = PLANET_SIZE / pixel;
-        for (int i = 0; i < 14; i++) {
-            int sx = x0 + (i * 37 + 11) % (PLANET_SIZE - 1);
-            int sy = y0 + (i * 53 + 7) % (PLANET_SIZE - 1);
-            g.fill(sx, sy, sx + 1, sy + 1, 0xFF8F8AB8);
-        }
         double full = 4 + anchor.coreTier();
         double radius = full * Math.cbrt(anchor.grownCells() / (double) anchor.cellCount());
         float heat = anchor.heat() / 100f;
@@ -161,15 +184,6 @@ public final class AnchorScreen extends AbstractContainerScreen<AnchorMenu> {
         }
     }
 
-    private static int mix(int a, int b, float t, float shade) {
-        int result = 0;
-        for (int shift = 0; shift <= 16; shift += 8) {
-            float channel = Mth.lerp(t, (a >> shift) & 255, (b >> shift) & 255) * shade;
-            result |= Mth.clamp((int) channel, 0, 255) << shift;
-        }
-        return result;
-    }
-
     private void renderOres(GuiGraphics g) {
         g.fill(leftPos + 9, topPos + ORES_Y - 1, leftPos + 203, topPos + ORES_Y + 26, PANEL);
         List<AnchorBlockEntity.Preview> ores = anchor.preview();
@@ -196,35 +210,45 @@ public final class AnchorScreen extends AbstractContainerScreen<AnchorMenu> {
         return permille >= 100 ? Math.round(permille / 10f) + "%" : String.format(Locale.GERMANY, "%.1f%%", permille / 10.0);
     }
 
-    private static String number(int value) {
-        if (value >= 1_000_000) {
-            return String.format(Locale.GERMANY, "%.1fM", value / 1_000_000.0);
-        }
-        return value >= 10_000 ? value / 1000 + "k" : Integer.toString(value);
-    }
-
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(font, title, 9, 7, BORDER, false);
-        Component tier = Component.translatable("gui.miniplanet.tier", anchor.coreTier());
+        Component tier = anchor.nova() > 0
+                ? Component.translatable("gui.miniplanet.tier_nova", anchor.coreTier(), anchor.nova())
+                : Component.translatable("gui.miniplanet.tier", anchor.coreTier());
         g.drawString(font, tier, imageWidth - 9 - font.width(tier), 7, MUTED, false);
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.render(g, mouseX, mouseY, partialTick);
-        renderTooltip(g, mouseX, mouseY);
-        if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < SLOT_HINTS.length && menu.getCarried().isEmpty()) {
-            g.renderTooltip(font, font.split(Component.translatable("gui.miniplanet.slot." + SLOT_HINTS[hoveredSlot.index]), 170), mouseX, mouseY);
-        }
-        List<AnchorBlockEntity.Preview> ores = anchor.preview();
-        for (int i = 0; i < ores.size(); i++) {
-            if (mouseX >= oreX(i) && mouseX < oreX(i) + 16 && mouseY >= topPos + ORES_Y && mouseY < topPos + ORES_Y + 16) {
-                List<Component> lines = new ArrayList<>();
-                lines.add(ores.get(i).block().getName());
-                lines.add(Component.translatable("gui.miniplanet.ore_share", percent(ores.get(i).permille())).withColor(MUTED));
-                g.renderComponentTooltip(font, lines, mouseX, mouseY);
+    protected String slotHint(int slot) {
+        return slot < SLOT_HINTS.length ? "gui.miniplanet.slot." + SLOT_HINTS[slot] : null;
+    }
+
+    @Override
+    protected void renderExtraTooltips(GuiGraphics g, int mouseX, int mouseY) {
+        List<Component> lines = new ArrayList<>();
+        if (showMap) {
+            AnchorMenu.MapOre ore = hoveredMapOre(mouseX, mouseY);
+            if (ore != null) {
+                lines.add(ore.block().getName());
+                lines.add(Component.translatable("gui.miniplanet.map.ore", ore.heat(), ore.pressure()).withColor(MUTED));
+                if (ore.minTier() > PlanetMath.MAX_TIER) {
+                    lines.add(Component.translatable("gui.miniplanet.map.star").withColor(BORDER));
+                } else if (ore.minTier() > anchor.coreTier()) {
+                    lines.add(Component.translatable("gui.miniplanet.map.locked", ore.minTier()).withColor(BORDER));
+                }
             }
+        } else {
+            List<AnchorBlockEntity.Preview> ores = anchor.preview();
+            for (int i = 0; i < ores.size(); i++) {
+                if (mouseX >= oreX(i) && mouseX < oreX(i) + 16 && mouseY >= topPos + ORES_Y && mouseY < topPos + ORES_Y + 16) {
+                    lines.add(ores.get(i).block().getName());
+                    lines.add(Component.translatable("gui.miniplanet.ore_share", percent(ores.get(i).permille())).withColor(MUTED));
+                }
+            }
+        }
+        if (!lines.isEmpty()) {
+            g.renderComponentTooltip(font, lines, mouseX, mouseY);
         }
     }
 }

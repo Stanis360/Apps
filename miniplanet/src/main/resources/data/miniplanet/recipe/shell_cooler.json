@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IPI",
+    "PCP",
+    "IPI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "minecraft:packed_ice"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "id": "miniplanet:shell_cooler",
+    "count": 1
+  }
+}

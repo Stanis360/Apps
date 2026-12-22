@@ -23,7 +23,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
@@ -31,7 +30,7 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /** Schießt Blöcke aus dem nächsten Planeten und legt die Beute in angrenzende Kisten. Strom kommt vom Anker. */
-public final class LaserBlockEntity extends BlockEntity {
+public final class LaserBlockEntity extends BlockEntity implements StoreOwner {
     public static final int RANGE = 16;
     public static final int MAX_FORTUNE = 3;
     private static final int BUFFER_SLOTS = 18;
@@ -112,7 +111,7 @@ public final class LaserBlockEntity extends BlockEntity {
         if (anchor == null) {
             setStatus(Status.NO_PLANET);
         } else {
-            double rate = tier().blocksPerTick * PlanetConfig.LASER_SPEED.get();
+            double rate = tier().blocksPerTick * PlanetConfig.LASER_SPEED.get() * anchor.laserFactor();
             progress = Math.min(progress + rate, Math.max(1, rate * 2));
             while (progress >= 1 && harvest(server, anchor)) {
                 progress -= 1;
@@ -135,27 +134,7 @@ public final class LaserBlockEntity extends BlockEntity {
         if (time % SEARCH_INTERVAL != 0) {
             return null;
         }
-        AnchorBlockEntity nearest = null;
-        double best = RANGE * RANGE + 0.5;
-        int chunkX = worldPosition.getX() >> 4;
-        int chunkZ = worldPosition.getZ() >> 4;
-        for (int x = chunkX - 1; x <= chunkX + 1; x++) {
-            for (int z = chunkZ - 1; z <= chunkZ + 1; z++) {
-                LevelChunk chunk = server.getChunkSource().getChunkNow(x, z);
-                if (chunk == null) {
-                    continue;
-                }
-                for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    if (be instanceof AnchorBlockEntity anchor) {
-                        double distance = anchor.getBlockPos().distSqr(worldPosition);
-                        if (distance < best) {
-                            best = distance;
-                            nearest = anchor;
-                        }
-                    }
-                }
-            }
-        }
+        AnchorBlockEntity nearest = AnchorBlockEntity.findNearest(server, worldPosition, RANGE);
         anchorPos = nearest == null ? null : nearest.getBlockPos();
         return nearest;
     }
@@ -222,7 +201,7 @@ public final class LaserBlockEntity extends BlockEntity {
     private void pushToNeighbours(ServerLevel server) {
         for (Direction side : Direction.values()) {
             BlockPos pos = worldPosition.relative(side);
-            if (!server.isLoaded(pos) || server.getBlockEntity(pos) instanceof AnchorBlockEntity) {
+            if (!server.isLoaded(pos) || server.getBlockEntity(pos) instanceof StoreOwner) {
                 continue;
             }
             IItemHandler handler = server.getCapability(Capabilities.ItemHandler.BLOCK, pos, side.getOpposite());

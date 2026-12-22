@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:core_tier_5"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.core.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.core.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "core_tier_5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:core_tier_5"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:root"
+}

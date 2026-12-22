@@ -8,6 +8,10 @@ public final class PlanetConfig {
     public static final ModConfigSpec.DoubleValue ENERGY_COST;
     public static final ModConfigSpec.DoubleValue LASER_SPEED;
     public static final ModConfigSpec.IntValue PLANET_HEIGHT;
+    public static final ModConfigSpec.DoubleValue NOVA_LOOT;
+    public static final ModConfigSpec.DoubleValue MOON_SPEED;
+    public static final ModConfigSpec.DoubleValue SHELL_POWER;
+    public static final ModConfigSpec.DoubleValue STAR_SPEED;
     public static final ModConfigSpec SPEC;
 
     static {
@@ -22,6 +26,14 @@ public final class PlanetConfig {
                 .defineInRange("laser_speed", 1.0, 0.01, 100);
         PLANET_HEIGHT = b.comment("Höhe der Planetenmitte über dem Anker. Nicht ändern, während ein Planet schwebt.")
                 .defineInRange("planet_height", 13, 9, 60);
+        NOVA_LOOT = b.comment("Multiplikator auf die Beute einer Supernova")
+                .defineInRange("nova_loot", 1.0, 0, 100);
+        MOON_SPEED = b.comment("Multiplikator auf die Ausbeute von Monden und Ring")
+                .defineInRange("moon_speed", 1.0, 0, 100);
+        SHELL_POWER = b.comment("Multiplikator auf den Strom der Planetenschale")
+                .defineInRange("shell_power", 1.0, 0, 1000);
+        STAR_SPEED = b.comment("Multiplikator auf die Ausbeute des Sonnensystems")
+                .defineInRange("star_speed", 1.0, 0, 100);
         SPEC = b.build();
     }
 

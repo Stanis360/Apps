@@ -1,5 +1,7 @@
 {
   "ores": [
+    {"blocks": ["miniplanet:sand_clod"], "weight": 5, "heat": 50, "pressure": 4, "min_tier": 1},
+    {"blocks": ["miniplanet:gravel_clod"], "weight": 5, "heat": 4, "pressure": 40, "min_tier": 1},
     {"blocks": ["minecraft:coal_ore"], "weight": 10, "heat": 10, "pressure": 10, "min_tier": 1},
     {"blocks": ["minecraft:clay"], "weight": 4, "heat": 8, "pressure": 0, "min_tier": 1},
     {"blocks": ["minecraft:moss_block"], "weight": 3, "heat": 14, "pressure": 4, "min_tier": 1},
@@ -57,6 +59,8 @@
     {"blocks": ["#c:ores/draconium", "draconicevolution:end_draconium_ore"], "weight": 1.5, "heat": 96, "pressure": 86, "min_tier": 4},
     {"blocks": ["minecraft:ancient_debris"], "weight": 1, "heat": 96, "pressure": 76, "min_tier": 4},
     {"blocks": ["#c:ores/iesnium", "occultism:iesnium_ore"], "weight": 1.5, "heat": 90, "pressure": 82, "min_tier": 4},
-    {"blocks": ["#c:ores/allthemodium", "allthemodium:allthemodium_ore"], "weight": 0.08, "heat": 100, "pressure": 100, "min_tier": 5, "spread": 10}
+    {"blocks": ["#c:ores/allthemodium", "allthemodium:allthemodium_ore"], "weight": 0.08, "heat": 100, "pressure": 100, "min_tier": 5, "spread": 10},
+    {"blocks": ["#c:ores/vibranium", "allthemodium:vibranium_ore"], "weight": 0.05, "heat": 100, "pressure": 88, "min_tier": 6, "spread": 9},
+    {"blocks": ["#c:ores/unobtainium", "allthemodium:unobtainium_ore"], "weight": 0.03, "heat": 88, "pressure": 100, "min_tier": 6, "spread": 8}
   ]
 }

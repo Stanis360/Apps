@@ -1,7 +1,11 @@
 package io.github.stanis360.miniplanet;
 
 import io.github.stanis360.miniplanet.data.PlanetOres;
+import io.github.stanis360.miniplanet.block.MachineBlockEntity;
+import java.util.List;
+import java.util.function.Supplier;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -35,5 +39,11 @@ public final class MiniPlanet {
                 (anchor, side) -> anchor.energyInput());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModContent.LASER_ENTITY.get(),
                 (laser, side) -> laser.automationItems());
+        for (Supplier<? extends BlockEntityType<? extends MachineBlockEntity>> type
+                : List.of(ModContent.ORBIT_ENTITY, ModContent.SHELL_ENTITY, ModContent.STAR_ENTITY)) {
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, type.get(), (machine, side) -> machine.automationItems());
+        }
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModContent.SHELL_ENTITY.get(),
+                (shell, side) -> shell.energyOutput());
     }
 }
