@@ -11,7 +11,8 @@ export type Probe = 'probe1' | 'probe2' | 'probe3';
 /** Barren von anderen Planeten. Sie kommen per Raumfrachter ins Lager und nur von dort ins Teilewerk. */
 export type Metall = 'nickel' | 'titan' | 'silizium' | 'lithium';
 export type Zutat = Ware | Probe | Metall;
-export type Posten = 'barren' | 'stoff' | Probe | Metall | TeilId;
+/** Fällt beim Abtragen von Bergen an und wird zu Beton. Liegt nur im Lager. */
+export type Posten = 'barren' | 'stoff' | 'gestein' | Probe | Metall | TeilId;
 export type Kosten = Partial<Record<Posten, number>>;
 export type Typ = 'band' | 'mine' | 'schmelze' | 'montage' | 'wind' | 'mast' | 'solar' | Eigenwerk | 'bohrer' | 'kraft' | 'kapsel'
   | 'labor' | 'teilewerk' | 'frachter' | 'rampe' | Freischaltbar;
@@ -103,6 +104,9 @@ export const TUNNEL_WEITE = 5;
 /** Proben je Rohr ab der zweiten Schicht. */
 export const PROBEN = 10;
 export const START_BARREN = 100;
+export const START_GESTEIN = 40;
+/** Alle sieben Minuten fällt ein Meteorit. */
+export const METEOR_SEKUNDEN = 420;
 export const ROHRE = 60;
 export const TAG_SEKUNDEN = 240;
 /** Ware, Menge: Ladung des Schiffs für einen Flug. */
@@ -224,7 +228,8 @@ export function beschreibung(typ: Typ, id: PlanetId): string {
 }
 
 /** Name einer Ware oder Probe, bei Bauteilen passend zur Menge. */
-export function postenName(w: Zutat, id: PlanetId, menge = 2): string {
+export function postenName(w: Zutat | 'gestein', id: PlanetId, menge = 2): string {
+  if (w === 'gestein') return 'Gestein';
   if (istProbe(w)) return `${menge === 1 ? 'Probe' : 'Proben'}: ${PLANETEN[id].schichten[Number(w[5])][0]}`;
   if (istMetall(w)) return PLANETEN[heimat(w)].waren.barren;
   if (w in TEILE) return menge === 1 ? TEILE[w as TeilId].name : TEILE[w as TeilId].mehr;

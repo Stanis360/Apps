@@ -20,18 +20,19 @@ const KOPF: Record<Reiter, [string, string]> = {
 };
 
 /** Zeichnet eine Ware, Probe oder ein Bauteil auf eine quadratische Leinwand. */
-export function malePosten(c: HTMLCanvasElement, w: Zutat, id: PlanetId) {
+export function malePosten(c: HTMLCanvasElement, w: Zutat | 'gestein', id: PlanetId) {
   c.width = c.height = 80;
   const x = c.getContext('2d')!;
   x.scale(40, 40);
   if (istProbe(w)) {
     hex(x, 1, 1.1, 0.72, C.dark, 0.3);
     hex(x, 1, 1, 0.68, PLANETEN[id].schichten[Number(w[5])][1], 0.3);
-  } else if (istMetall(w)) zeichneWare(x, 'barren', 1, 1, 0.4, heimat(w), 4);
+  } else if (w === 'gestein') for (const [a, b, r, c] of [[0.72, 1.2, 0.5, '#77707f'], [1.32, 1.26, 0.42, '#5e5862'], [1.02, 0.78, 0.46, '#a9a2b1']] as const) hex(x, a, b, r, c, a);
+  else if (istMetall(w)) zeichneWare(x, 'barren', 1, 1, 0.4, heimat(w), 4);
   else if (w in TEILBILDER) TEILBILDER[w as TeilId](x);
   else zeichneWare(x, w, 1, 1, 0.4, id, w === 'rohr' ? 2.8 : 4);
 }
-const postenBild = (w: Zutat) => `<canvas data-posten="${w}"></canvas>`;
+const postenBild = (w: Posten | Zutat) => `<canvas data-posten="${w}"></canvas>`;
 
 const haus = (typ: keyof typeof FIGUREN): Bild => (x, id) => {
   x.save();

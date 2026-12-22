@@ -2,8 +2,9 @@ import { PLANETEN, ROHRE, postenName } from './daten';
 import type { Kosten, PlanetId, Posten } from './daten';
 import type { Fabrik } from './fabrik';
 import { FESTE, festeErforscht } from './forschung';
+import { dX, weite } from './karte';
 
-/** 20 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
+/** 25 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
 export interface Meilenstein {
   key: string;
   name(id: PlanetId): string;
@@ -40,6 +41,11 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('sternentor', 'Sternentor', 'Alle zwölf Abschnitte des Sternentors bauen', (f) => [f.anderer.tor, 12], { formfeder: 100, kernrechner: 100, grosszelle: 100 }, true),
   M('ausgelernt', 'Ausgelernt', `Alle ${FESTE} festen Forschungen eines Planeten abschließen`, (f) => [festeErforscht(f.id, f.forschung), FESTE], { steuer: 40, kern: 20 }, true),
   M('ausgebaut', 'Ausgebaut', 'Alle zwölf Schächte bis zum Kern bohren', (f) => [f.fertigeSchaechte, 12], { barren: 5000, stoff: 2500, kern: 50 }, true),
+  M('landschaft', 'Landschaftsbau', '150 Felder abtragen oder betonieren', (f) => [f.umgebaut, 150], { gestein: 100, zahnrad: 20 }, true),
+  M('schatzsuche', 'Schatzsuche', 'Alle Wracks früherer Expeditionen auf einem Planeten bergen', (f) => [f.geborgen.length, f.karte.wracks.length], { steuer: 15, turbine: 15 }, true),
+  M('sternenstaub', 'Sternenstaub', 'Fünf Meteoriten einsammeln', (f) => [f.gesammelt, 5], { gestein: 100, probe1: 20 }, true),
+  M('fernefabrik', 'Hinter dem Horizont', 'Mehr als 40 Felder von der Kapsel entfernt eine Bohrmine bauen', (f) => ja(f.gebaeude.some((g) => (g.typ === 'mine' || g.typ === 'grossmine') && weite(g.x, g.y, ...f.karte.kapsel) > 40)), { barren: 200, motor: 10 }),
+  M('immertag', 'Immer irgendwo Tag', 'Solarfelder auf beiden Seiten des Planeten betreiben', (f) => { const s = f.gebaeude.filter((g) => g.typ === 'solar' && f.netzVon(g)); return ja(s.some((a) => s.some((b) => Math.abs(dX(a.x, b.x)) > 110))); }, { spule: 60, kern: 5 }),
 ];
 
 export const paketText = (k: Kosten, id: PlanetId) => (Object.entries(k) as [Posten, number][]).map(([p, n]) => `${n} ${postenName(p, id, n)}`).join(', ');

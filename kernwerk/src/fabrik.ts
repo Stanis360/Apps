@@ -1,9 +1,10 @@
-import { FLUG, GEBAEUDE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
+import { FLUG, GEBAEUDE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, START_GESTEIN, METEOR_SEKUNDEN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
 import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware, Zutat } from './daten';
 import { STUFEN, baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
 import type { Boni, Maschine, Stand, Werte } from './forschung';
-import { BREITE, HOEHE, drin, feld, ladeKarte } from './karte';
+import { BREITE, HOEHE, MITTE_X, NORD, SUED, UFER, dX, drin, feld, ladeKarte, um, weite } from './karte';
 import type { Karte } from './karte';
+import { wuerfel } from './rauschen';
 
 /** 0 oben, 1 rechts, 2 unten, 3 links. */
 export type Richtung = 0 | 1 | 2 | 3;
@@ -19,6 +20,10 @@ export type Rolle = 'ein' | 'aus';
 
 /** Masten, deren Kreise sich berühren. Jedes Netz rechnet seinen Strom für sich. */
 export interface Netz { masten: Gebaeude[]; angebot: number; bedarf: number; anteil: number }
+
+/** Umbau eines Felds durch den Spieler. */
+export const PLANIERT = 1, BETON = 2;
+export interface Meteor { x: number; y: number; /** Spielzeit des Einschlags. */ seit: number }
 
 export interface Gebaeude {
   typ: Typ;
@@ -71,7 +76,7 @@ export const PUMPEN: ReadonlySet<Typ> = new Set<Typ>(['pumpe', 'lavapumpe', 'san
 const SCHMELZEN: ReadonlySet<Typ> = new Set<Typ>(['schmelze', 'grossschmelze', 'lavaschmelze', 'sonnenofen', 'elektrolyse']);
 export const DREHBAR: ReadonlySet<Typ> = new Set<Typ>(['band', 'filter']);
 const NUR_AUF: Partial<Record<Typ, PlanetId>> = { zelle: 'eis', geo: 'lava', turm: 'wueste', osmose: 'salz' };
-export const POSTEN: Posten[] = ['barren', 'stoff', ...PROBEN_IDS, ...METALLE, ...TEIL_IDS];
+export const POSTEN: Posten[] = ['barren', 'stoff', ...PROBEN_IDS, ...METALLE, ...TEIL_IDS, 'gestein'];
 const istPosten = (w: string): w is Posten => (POSTEN as string[]).includes(w);
 
 export const schichtBei = (tiefe: number): number => {
@@ -83,7 +88,7 @@ export class Fabrik {
   readonly karte: Karte;
   readonly gebaeude: Gebaeude[] = [];
   private readonly belegt = new Map<number, Gebaeude>();
-  lager = { ...Object.fromEntries(POSTEN.map((p) => [p, 0])), barren: START_BARREN } as Record<Posten, number>;
+  lager = { ...Object.fromEntries(POSTEN.map((p) => [p, 0])), barren: START_BARREN, gestein: START_GESTEIN } as Record<Posten, number>;
   /** Verbaute Rohre je Schacht, 0 bis 60. */
   schaechte: number[] = [0];
   zeit = 0;
@@ -102,6 +107,16 @@ export class Fabrik {
   private readonly amNetz = new Map<Gebaeude, Netz>();
   /** Nach jedem Bau und Abriss werden die Netze neu bestimmt. */
   private netzeAlt = true;
+
+  /** Abgetragene Berge und Beton, ein Eintrag je Feld. */
+  readonly umbau = new Uint8Array(BREITE * HOEHE);
+  /** Zählt jede Änderung am Gelände, damit die Ansicht nachzieht. */
+  umbauStand = 0;
+  umgebaut = 0;
+  /** Nummern der geborgenen Wracks. */
+  geborgen: number[] = [];
+  meteore: Meteor[] = [];
+  gesammelt = 0;
 
   forschung: Stand = {};
   leistung: Stand = {};
@@ -148,6 +163,10 @@ export class Fabrik {
   /** 0 = Mitternacht, 0,5 = Mittag. Das Spiel beginnt am Vormittag. */
   get tageszeit(): number { return (this.zeit / TAG_SEKUNDEN + 0.35) % 1; }
   get licht(): number { return Math.min(1, Math.max(0, (Math.sin((this.tageszeit - 0.25) * Math.PI * 2) + 0.18) / 0.5)); }
+  /** Ortszeit: Im Osten geht die Sonne früher auf, auf der Rückseite des Planeten ist Nacht, wenn an der Kapsel Tag ist. */
+  tageszeitBei(x: number): number { return (this.zeit / TAG_SEKUNDEN + 1.35 + dX(x, MITTE_X) / BREITE) % 1; }
+  /** Sonnenlicht an einem Ort, 0 bis 1. */
+  lichtBei(x: number): number { return Math.min(1, Math.max(0, (Math.sin((this.tageszeitBei(x) - 0.25) * Math.PI * 2) + 0.18) / 0.5)); }
   /** Sandsturm auf dem Wüstenplaneten, 0 bis 1: jeden zweiten Nachmittag, gut 40 Sekunden lang. */
   get sturm(): number {
     if (this.id !== 'wueste' || Math.floor(this.zeit / TAG_SEKUNDEN + 0.35) % 2 === 0) return 0;
@@ -163,8 +182,77 @@ export class Fabrik {
     return 1.15 + (this.w.eisschild ? 0 : 1.6 * this.anteilTiefe);
   }
   /** Trockengefallener Boden eines Salzsees. Er ist reines Lithiumsalz. */
-  seebett(x: number, y: number): boolean { return this.id === 'salz' && this.karte.abstand(x, y) < 1.15 && !this.gesperrt(x, y); }
-  gesperrt(x: number, y: number): boolean { return this.karte.abstand(x, y) < this.wegBreite; }
+  seebett(x: number, y: number): boolean { return this.id === 'salz' && this.karte.abstand(x, y) < UFER && !this.beton(x, y) && !this.gesperrt(x, y); }
+  gesperrt(x: number, y: number): boolean { return this.karte.abstand(x, y) < this.wegBreite && !this.beton(x, y); }
+  beton(x: number, y: number): boolean { return this.umbau[feld(x, y)] === BETON; }
+  berg(x: number, y: number): boolean { return this.karte.berg(x, y) && !(drin(x, y) && this.umbau[feld(x, y)]); }
+  /** Nummer des Wracks auf diesem Feld, solange es noch niemand geborgen hat. */
+  wrackBei(x: number, y: number): number { return this.karte.wracks.findIndex(([a, b], i) => dX(x, a) >= 0 && dX(x, a) < 2 && y >= b && y < b + 2 && !this.geborgen.includes(i)); }
+  meteorBei(x: number, y: number): Meteor | undefined { return this.meteore.find((m) => m.x === um(x) && m.y === y); }
+
+  // ---------- Gelände umbauen ----------
+  /** Liefert den Grund, warum sich dieses Feld nicht abtragen oder betonieren lässt, oder null. */
+  umbauHindernis(was: 'graben' | 'beton', x: number, y: number): string | null {
+    if (!drin(x, y)) return 'Die Polkappen bleiben, wie sie sind.';
+    if (was === 'graben') return this.berg(x, y) ? null : 'Hier ist kein Berg.';
+    if (this.beton(x, y)) return 'Hier liegt schon Beton.';
+    if (this.berg(x, y)) return 'Hier steht ein Berg. Trag ihn zuerst ab.';
+    // Auf dem Eisplaneten lässt sich auch das Ufer sichern, bevor es überflutet wird.
+    if (!this.gesperrt(x, y) && !(this.id === 'eis' && !this.w.eisschild && this.karte.abstand(x, y) < 2.8)) return `Beton legst du auf ${PLANETEN[this.id].weg}.`;
+    const g = this.bei(x, y);
+    if (g && (PUMPEN.has(g.typ) || g.typ === 'magma' || g.typ === 'solarteich')) return `${GEBAEUDE[g.typ].name} braucht ${PLANETEN[this.id].weg} unter sich.`;
+    return this.lager.gestein < 1 ? 'Dir fehlt Gestein. Trag einen Berg ab, dann hast du wieder welches.' : null;
+  }
+  /** Baut ein Quadrat aus 3 x 3 Feldern um. Liefert die geänderten Felder und sonst den Grund. */
+  baueUm(was: 'graben' | 'beton', mx: number, my: number): { felder: [number, number][]; grund: string | null } {
+    const geaendert: [number, number][] = [];
+    // Der Grund für das Feld unter der Maus zählt mehr als der seiner Nachbarn.
+    let grund = this.umbauHindernis(was, mx, my);
+    for (const [i, j] of [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const x = mx + i, y = my + j, h = this.umbauHindernis(was, x, y);
+      if (h) { if (h.startsWith('Dir fehlt')) grund = h; continue; }
+      this.umbau[feld(x, y)] = was === 'graben' ? PLANIERT : BETON;
+      this.lager.gestein += was === 'graben' ? 1 : -1;
+      geaendert.push([um(x), y]);
+    }
+    if (geaendert.length) { this.umbauStand++; this.umgebaut += geaendert.length; }
+    return { felder: geaendert, grund: geaendert.length ? null : grund };
+  }
+  /** Nimmt Beton wieder weg und gibt das Gestein zurück. */
+  brichBetonAuf(x: number, y: number): boolean {
+    if (!drin(x, y) || !this.beton(x, y) || this.bei(x, y)) return false;
+    this.umbau[feld(x, y)] = this.karte.berg(x, y) ? PLANIERT : 0;
+    this.lager.gestein++;
+    this.umbauStand++;
+    return true;
+  }
+
+  // ---------- Funde ----------
+  private nimmFund(k: Kosten): Kosten { for (const [p, n] of Object.entries(k)) this.lager[p as Posten] += n!; return k; }
+  birgWrack(nr: number): Kosten | null {
+    if (!this.karte.wracks[nr] || this.geborgen.includes(nr)) return null;
+    this.geborgen.push(nr);
+    const teile: Kosten[] = [{ zahnrad: 15 }, { spule: 15 }, { motor: 8 }, { probe1: 15 }, { turbine: 5 }];
+    return this.nimmFund({ barren: 60, stoff: 30, gestein: 20, ...teile[nr % teile.length] });
+  }
+  sammleMeteor(m: Meteor): Kosten | null {
+    const i = this.meteore.indexOf(m);
+    if (i < 0) return null;
+    this.meteore.splice(i, 1);
+    this.gesammelt++;
+    return this.nimmFund({ gestein: 25, barren: 20, ...(this.tiefe >= 13 ? { probe1: 8 } : {}), ...(this.tiefe >= 30 ? { probe2: 5 } : {}) });
+  }
+  /** Meteoriten fallen auf freie Felder in der Nähe der Kapsel. Höchstens drei bleiben liegen. */
+  private pruefeMeteor(vorher: number): void {
+    const n = Math.floor(this.zeit / METEOR_SEKUNDEN);
+    if (n === Math.floor(vorher / METEOR_SEKUNDEN) || this.meteore.length >= 3) return;
+    for (let v = 0; v < 40; v++) {
+      const x = um(this.karte.kapsel[0] + Math.floor((wuerfel(n, v, 1) - 0.5) * 56)), y = this.karte.kapsel[1] + Math.floor((wuerfel(n, v, 2) - 0.5) * 34);
+      if (!drin(x, y) || this.bei(x, y) || this.berg(x, y) || this.gesperrt(x, y) || this.karte.erz(x, y) || this.wrackBei(x, y) >= 0) continue;
+      this.meteore.push({ x, y, seit: this.zeit });
+      return;
+    }
+  }
 
   bei(x: number, y: number): Gebaeude | undefined { return drin(x, y) ? this.belegt.get(feld(x, y)) : undefined; }
   anzahl(typ: Typ): number { return this.gebaeude.reduce((n, g) => n + (g.typ === typ ? 1 : 0), 0); }
@@ -237,11 +325,14 @@ export class Fabrik {
     if (!this.verfuegbar(typ)) return typ === 'rampe' || typ === 'frachter' ? 'Dafür musst du erst einen Kern erreichen.' : 'Das musst du erst erforschen.';
     const imFluss = PUMPEN.has(typ), weg = PLANETEN[this.id].weg, alle = felder(typ, x, y);
     for (const [a, b] of alle) {
-      if (!drin(a, b)) return 'Hier endet die Karte.';
+      if (!drin(a, b)) return 'Hier endet die Karte: Auf den Polkappen kannst du nicht bauen.';
       if (this.belegt.has(feld(a, b))) return 'Hier steht schon etwas.';
+      if (this.berg(a, b)) return 'Hier steht ein Berg. Trag ihn zuerst ab, unter Gelände.';
+      if (this.wrackBei(a, b) >= 0) return 'Hier liegt ein Wrack. Klick es ohne Werkzeug an, um es zu bergen.';
+      if (this.meteorBei(a, b)) return 'Hier liegt ein Meteorit. Klick ihn ohne Werkzeug an, um ihn einzusammeln.';
       if (imFluss && !this.gesperrt(a, b)) return `Das geht nur auf ${weg}.`;
-      if (!this.w.ponton && !imFluss && typ !== 'magma' && typ !== 'solarteich' && this.gesperrt(a, b)) return `Auf ${weg} kannst du nicht bauen.`;
-      if (typ === 'solarteich' && this.karte.abstand(a, b) >= 1.15) return 'Der Solarteich braucht vier Felder im Salzsee oder in seinem trockenen Bett.';
+      if (!this.w.ponton && !imFluss && typ !== 'magma' && typ !== 'solarteich' && this.gesperrt(a, b)) return `Auf ${weg} kannst du nicht bauen. Mit Beton, unter Gelände, wird fester Boden daraus.`;
+      if (typ === 'solarteich' && (this.karte.abstand(a, b) >= UFER || this.beton(a, b))) return 'Der Solarteich braucht vier Felder im Salzsee oder in seinem trockenen Bett.';
       if (typ === 'geo' && this.karte.erz(a, b) !== 'eigen') return 'Das Erdwärmewerk braucht eine heiße Spalte unter sich.';
       if (typ === 'turm' && this.karte.erz(a, b) !== 'eigen') return 'Der Solarturm braucht harten Fels unter sich.';
     }
@@ -265,6 +356,7 @@ export class Fabrik {
 
   /** Stellt ein Gebäude ohne Prüfung und ohne Kosten auf (Kapsel, Laden). */
   setze(typ: Typ, x: number, y: number, richtung: Richtung = 1): Gebaeude {
+    x = um(x);
     const g: Gebaeude = { typ, x, y, richtung, waren: [], eingang: {}, ausgang: [], fortschritt: 0, arbeitet: false, uhr: 0, naechstesBand: 0 };
     if (typ === 'teilewerk') g.wahl = 'zahnrad';
     if (typ === 'filter') g.wahl = 'barren';
@@ -345,8 +437,9 @@ export class Fabrik {
 
   // ---------- Ablauf ----------
   schritt(dt: number): void {
-    const sekunde = Math.floor(this.zeit);
+    const vorher = this.zeit, sekunde = Math.floor(vorher);
     this.zeit += dt;
+    this.pruefeMeteor(vorher);
     if (Math.floor(this.zeit) !== sekunde) this.minute[Math.floor(this.zeit) % 60] = 0;
     this.rechneStrom(dt);
     this.pruefeNacht();
@@ -375,7 +468,7 @@ export class Fabrik {
 
   /** Tempo einer Maschine aus Strom, Überladung und der endlosen Forschung „Tempo“. */
   tempoVon(g: Gebaeude): number {
-    if (g.typ === 'sonnenofen') return this.licht * this.sonneImSturm * this.w.alle;
+    if (g.typ === 'sonnenofen') return this.lichtBei(g.x) * this.sonneImSturm * this.w.alle;
     if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub(g) * this.w.alle;
     const a = this.netzVon(g)?.anteil ?? 0;
     return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub(g) * this.w.alle;
@@ -398,10 +491,10 @@ export class Fabrik {
     return this.gebaeude.some((g) => ERZEUGER.has(g.typ)) ? this.gebaeude.filter((g) => this.brauchtNetz(g.typ) && !this.netzVon(g)) : [];
   }
   private imUmkreis(m: { x: number; y: number }, g: Gebaeude): boolean {
-    return felder(g.typ, g.x, g.y).some(([a, b]) => Math.hypot(a - m.x, b - m.y) <= this.mastWeite);
+    return felder(g.typ, g.x, g.y).some(([a, b]) => weite(a, b, m.x, m.y) <= this.mastWeite);
   }
   /** Zwei Masten teilen sich ihren Strom, sobald sich ihre Kreise berühren. */
-  verbunden(a: { x: number; y: number }, b: { x: number; y: number }): boolean { return Math.hypot(a.x - b.x, a.y - b.y) <= this.mastWeite * 2 + 1; }
+  verbunden(a: { x: number; y: number }, b: { x: number; y: number }): boolean { return weite(a.x, a.y, b.x, b.y) <= this.mastWeite * 2 + 1; }
 
   private bildeNetze(): void {
     this.netzeAlt = false;
@@ -424,13 +517,15 @@ export class Fabrik {
   /** Stellt kostenlos so viele Masten auf, dass alles in einem Netz hängt. Für Spielstände aus der Zeit ohne Masten. */
   versorge(): void {
     const frei: [number, number, number][] = [];
-    for (let y = 0; y < HOEHE; y++) for (let x = 0; x < BREITE; x++) {
-      if (this.bei(x, y) || this.gesperrt(x, y)) continue;
+    // Nur rund um die Fabrik suchen, nicht auf dem ganzen Planeten.
+    const xs = this.gebaeude.map((g) => dX(g.x, MITTE_X) + MITTE_X), ys = this.gebaeude.map((g) => g.y), rand = this.mastWeite < 20 ? 8 : 2;
+    for (let y = Math.max(NORD, Math.min(...ys) - rand); y < Math.min(SUED, Math.max(...ys) + rand); y++) for (let x = Math.min(...xs) - rand; x < Math.max(...xs) + rand; x++) {
+      if (this.bei(x, y) || this.gesperrt(x, y) || this.berg(x, y)) continue;
       // Lieber nicht auf Erz und nicht mitten in die Fabrik.
       const eng = RICHTUNGEN.filter(([a, b]) => this.bei(x + a, y + b)).length;
       frei.push([x, y, (this.karte.erz(x, y) ? 0.5 : 0) + eng * 0.1]);
     }
-    const abstand = (x: number, y: number, g: Gebaeude) => Math.hypot(g.x - x, g.y - y);
+    const abstand = (x: number, y: number, g: Gebaeude) => weite(g.x, g.y, x, y);
     for (let offen = this.ohneNetz; offen.length; offen = offen.filter((g) => !this.netzVon(g))) {
       const masten = this.gebaeude.filter((g) => g.typ === 'mast'), ziel = offen[0];
       let bester: [number, number] | null = null, wert = 0;
@@ -464,9 +559,9 @@ export class Fabrik {
       const netz = this.amNetz.get(g);
       let p = 0;
       if (!netz && ERZEUGER.has(g.typ)) p = 0;
-      else if (g.typ === 'wind') p = w.wind * (this.licht < 0.5 ? w.nachtwind : 1) * (1 + (this.w.sturm.wind - 1) * this.sturm);
-      else if (g.typ === 'solar') p = w.solar * this.licht * sonne;
-      else if (g.typ === 'turm') p = w.turm * Math.max(this.licht * sonne, w.turmNacht);
+      else if (g.typ === 'wind') p = w.wind * (this.lichtBei(g.x) < 0.5 ? w.nachtwind : 1) * (1 + (this.w.sturm.wind - 1) * this.sturm);
+      else if (g.typ === 'solar') p = w.solar * this.lichtBei(g.x) * sonne;
+      else if (g.typ === 'turm') p = w.turm * Math.max(this.lichtBei(g.x) * sonne, w.turmNacht);
       else if (g.typ === 'osmose') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.osmose : 0;
       else if (g.typ === 'solarteich') p = w.solarteich;
       else if (g.typ === 'geo') p = w.geo * (1 - this.w.geoVerlust * t);
@@ -651,7 +746,7 @@ export class Fabrik {
     const e = pumpe ? undefined : (this.sorte(g.typ, g.x, g.y) ?? (g.typ === 'grossmine' ? 'erz' : undefined));
     g.arbeitet = (pumpe || !!e) && g.ausgang.length < AUSGANG_MAX;
     if (!g.arbeitet) return;
-    g.fortschritt += pumpe ? (dt * this.w.mine.erz) / TEMPO.pumpe : (dt * this.w.mine[e!] * (g.typ === 'grossmine' ? 6 : 1)) / TEMPO.mine;
+    g.fortschritt += pumpe ? (dt * this.w.mine.erz) / TEMPO.pumpe : (dt * this.w.mine[e!] * (g.typ === 'grossmine' ? 6 : 1) * (this.karte.reich(g.x, g.y) ? 2 : 1)) / TEMPO.mine;
     if (g.fortschritt < 1) return;
     g.fortschritt = Math.min(0.99, g.fortschritt - 1);
     g.ausgang.push(g.typ === 'pumpe' || g.typ === 'solepumpe' || e === 'eigen' ? 'eis' : pumpe ? 'erz' : e!);
@@ -747,7 +842,7 @@ export class Fabrik {
       const menge = Math.min(10, g.ausgang.filter((w) => w === ware).length, STATION_MAX - z.ausgang.length - unterwegs);
       if (menge <= 0) continue;
       for (let i = 0; i < menge; i++) g.ausgang.splice(g.ausgang.indexOf(ware), 1);
-      g.flug = { x: z.x, y: z.y, ware, menge, t: 0, dauer: (2 * Math.hypot(z.x - g.x, z.y - g.y)) / TEMPO.drohne + 1, da: false };
+      g.flug = { x: z.x, y: z.y, ware, menge, t: 0, dauer: (2 * weite(z.x, z.y, g.x, g.y)) / TEMPO.drohne + 1, da: false };
       g.naechstesBand = (g.naechstesBand + k + 1) % ziele.length;
       return;
     }
@@ -822,8 +917,8 @@ export class Fabrik {
       return g.typ === 'methan' ? 'Wartet auf Methaneis.' : g.typ === 'solar' ? 'Wartet auf den Tag.' : 'Wartet auf einen Schacht vom Kernbohrer.';
     }
     if (g.ausgang.length >= AUSGANG_MAX && !g.laeuft) return 'Voll: Kein freies Band daneben.';
-    if (g.typ === 'sonnenofen' && this.licht < 0.05) return 'Wartet auf den Tag.';
-    if (g.arbeitet) return this.tempoText(g) ?? (g.typ === 'bohrer' ? this.bohrText(g) : 'Arbeitet mit vollem Tempo.');
+    if (g.typ === 'sonnenofen' && this.lichtBei(g.x) < 0.05) return 'Wartet auf den Tag.';
+    if (g.arbeitet) return this.tempoText(g) ?? (g.typ === 'bohrer' ? this.bohrText(g) : (g.typ === 'mine' || g.typ === 'grossmine') && this.karte.reich(g.x, g.y) ? 'Reiches Vorkommen: fördert doppelt so viel.' : 'Arbeitet mit vollem Tempo.');
     if (g.typ === 'elektrolyse') return `Wartet auf ${w.erz}.`;
     if (SCHMELZEN.has(g.typ)) return `Wartet auf ${w.erz} oder ${w.roh}.`;
     if (g.typ === 'bohrer') return this.schaechte[g.schacht!] >= ROHRE ? 'Am Kern angekommen. Mit weiteren Rohren holt er Proben.' : 'Wartet auf Bohrrohre.';
