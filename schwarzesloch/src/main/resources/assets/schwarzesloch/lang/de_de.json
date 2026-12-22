@@ -30,7 +30,7 @@
   "item.schwarzesloch.time_lens": "Zeitlinse",
   "tooltip.schwarzesloch.upgrade.lens": "Maschinen in der Nähe laufen schneller. Größere Löcher wirken stärker und weiter.",
   "item.schwarzesloch.twin_horizon": "Zwillingshorizont",
-  "tooltip.schwarzesloch.upgrade.twin": "Doppelt so viele Mobs pro Umlaufbahn",
+  "tooltip.schwarzesloch.upgrade.twin": "50 % mehr Mobs pro Umlaufbahn, zusätzlich zum Sog",
   "tooltip.schwarzesloch.upgrade.ring": "Das Loch kann eine Stufe größer werden",
   "tooltip.schwarzesloch.upgrade.max": "Höchstens %s pro Loch",
   "tooltip.schwarzesloch.shadow.level": "Stufe %s von %s",

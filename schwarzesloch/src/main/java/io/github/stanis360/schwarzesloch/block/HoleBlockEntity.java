@@ -42,6 +42,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -278,7 +279,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
     private void orbit(ServerLevel server, long time, int stage) {
         int saving = upgrades(UpgradeType.SAVING);
-        double wanted = HoleMath.killsPerTick(stage, nearness, upgrades(UpgradeType.PULL), upgrades(UpgradeType.TWIN));
+        double power = HoleMath.killsPerTick(stage, nearness, upgrades(UpgradeType.PULL), upgrades(UpgradeType.TWIN));
         int active = 0;
         double kills = 0;
         double spent = 0;
@@ -311,7 +312,9 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
                 blocked[i] = !arrived;
                 continue;
             }
-            double cost = HoleMath.energyPerKill(stage, health, nearness, saving) * HoleConfig.ENERGY.get();
+            boolean boss = mob.getType().is(Tags.EntityTypes.BOSSES);
+            double wanted = power / HoleMath.effort(health, boss);
+            double cost = HoleMath.energyPerKill(stage, health, boss, nearness, saving) * HoleConfig.ENERGY.get();
             double affordable = cost <= 0 ? wanted : Math.min(wanted, energy / cost);
             if (affordable < wanted * 0.01) {
                 noPower = true;

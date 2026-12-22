@@ -28,7 +28,7 @@ public final class HoleConfig {
         TIME_LENS_MACHINES = b.comment("So viele Maschinen beschleunigt ein Loch höchstens").defineInRange("time_lens_machines", 48, 1, 1000);
         TIME_LENS_EXCLUDED = b.comment("Mods, deren Maschinen nie beschleunigt werden, zum Beispiel weil sie sonst Strom oder Rohstoffe verdoppeln")
                 .defineListAllowEmpty("time_lens_excluded", List.of("schwarzesloch", "sturmzucht", "miniplanet", "weltenbaum", "stadtimglas", "sternweber",
-                        "ae2", "extendedae", "advanced_ae", "fluxnetworks", "justdirethings"), () -> "", o -> o instanceof String);
+                        "ae2", "extendedae", "advanced_ae", "fluxnetworks", "justdirethings", "mekanismgenerators"), () -> "", o -> o instanceof String);
         SERVER = b.build();
 
         ModConfigSpec.Builder c = new ModConfigSpec.Builder();

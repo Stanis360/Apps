@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -128,7 +129,7 @@ public final class HoleGameTests {
         helper.runAfterDelay(ROUND * 2 + 2, () -> {
             ShadowData wither = ShadowItem.data(hole.items().getStackInSlot(0));
             double expected = (wither.kills() - HoleMath.killsForLevel(HoleMath.MAX_LEVEL)) * HoleMath.lootFactor(HoleMath.MAX_LEVEL);
-            helper.assertTrue(expected > 1000 && Math.abs(count(hole, Items.NETHER_STAR) - expected) <= 40,
+            helper.assertTrue(expected > 10 && Math.abs(count(hole, Items.NETHER_STAR) - expected) <= 15,
                     "Nethersterne: " + count(hole, Items.NETHER_STAR) + " statt " + expected);
             helper.assertTrue(count(hole, Items.BONE) > 500, "Knochen: " + count(hole, Items.BONE));
             helper.assertTrue(count(hole, Items.MAGMA_CREAM) > 100, "Magmacreme: " + count(hole, Items.MAGMA_CREAM));
@@ -140,12 +141,13 @@ public final class HoleGameTests {
     @GameTest(template = "empty", timeoutTicks = 900)
     public static void luckMakesSkullsCommon(GameTestHelper helper) {
         HoleBlockEntity hole = place(helper, 4);
-        shadow(hole, 0, EntityType.WITHER_SKELETON, 1);
+        hole.items().setStackInSlot(0, ShadowItem.of(EntityType.getKey(EntityType.WITHER_SKELETON), HoleMath.killsForLevel(HoleMath.MAX_LEVEL)));
         upgrade(hole, UpgradeType.LUCK, ModContent.LUCK.toStack(8));
         hole.setNearness(100);
         helper.runAfterDelay(ROUND * 4 + 2, () -> {
             ShadowData data = ShadowItem.data(hole.items().getStackInSlot(0));
-            double share = count(hole, Items.WITHER_SKELETON_SKULL) / (double) data.kills();
+            double share = count(hole, Items.WITHER_SKELETON_SKULL)
+                    / (double) (data.kills() - HoleMath.killsForLevel(HoleMath.MAX_LEVEL)) / HoleMath.lootFactor(HoleMath.MAX_LEVEL);
             // Rechnerisch 0,025 hoch 1 / 2,2, also etwa 19 %. Ohne Glück wären es 2,5 %.
             helper.assertTrue(share > 0.07 && share < 0.35, "Schädel pro Mob: " + share);
             helper.succeed();
@@ -302,7 +304,7 @@ public final class HoleGameTests {
     public static void overflowBecomesDarkMatter(GameTestHelper helper) {
         HoleBlockEntity hole = place(helper, 3);
         helper.assertTrue(hole.feed(new ItemStack(Items.NETHER_STAR), false).isEmpty(), "Großes Loch muss immer fressen");
-        helper.assertTrue(count(hole, ModContent.DARK_MATTER.get()) == 4, "Dunkle Materie: " + count(hole, ModContent.DARK_MATTER.get()));
+        helper.assertTrue(count(hole, ModContent.DARK_MATTER.get()) == 8, "Dunkle Materie: " + count(hole, ModContent.DARK_MATTER.get()));
         helper.succeed();
     }
 
@@ -332,7 +334,7 @@ public final class HoleGameTests {
                 .thenIdle(25)
                 .thenExecute(() -> {
                     long kills = ShadowItem.data(hole.items().getStackInSlot(0)).kills();
-                    helper.assertTrue(kills > 0 && kills < 150, "Wither bekam " + kills + " Mobs");
+                    helper.assertTrue(kills < 2, "Wither bekam " + kills + " Mobs");
                 }).thenSucceed();
     }
 
@@ -360,8 +362,8 @@ public final class HoleGameTests {
         HoleMenu menu = new HoleMenu(1, player.getInventory(), hole);
         ItemStack kind = ModContent.DARK_MATTER.toStack();
         menu.clickLoot(player, kind, LootClickPayload.TAKE_TO_INVENTORY);
-        helper.assertTrue(player.getInventory().countItem(kind.getItem()) == 8 && count(hole, kind.getItem()) == 0, "Beute kam nicht an");
-        hole.setMass(50_000);
+        helper.assertTrue(player.getInventory().countItem(kind.getItem()) == 16 && count(hole, kind.getItem()) == 0, "Beute kam nicht an");
+        hole.setMass(20_000);
         long before = hole.mass();
         player.getInventory().setItem(20, new ItemStack(Items.COBBLESTONE, 64));
         int slot = menu.slots.stream().filter(s -> s.getItem().is(Items.COBBLESTONE)).findFirst().orElseThrow().index;
@@ -376,7 +378,7 @@ public final class HoleGameTests {
     public static void recipesAndMassLoad(GameTestHelper helper) {
         long recipes = helper.getLevel().getRecipeManager().getRecipes().stream()
                 .map(RecipeHolder::id).filter(id -> id.getNamespace().equals(SchwarzesLoch.ID)).count();
-        helper.assertTrue(recipes == 12 + 16, "28 Rezepte ohne Mekanism erwartet, geladen: " + recipes);
+        helper.assertTrue(recipes == 28 + (ModList.get().isLoaded("mekanism") ? 2 : 0), "28 Rezepte erwartet, mit Mekanism 30, geladen: " + recipes);
         helper.assertTrue(ModContent.mass(new ItemStack(Items.COBBLESTONE)) == 1, "Bruchstein");
         helper.assertTrue(ModContent.mass(new ItemStack(Items.IRON_INGOT)) == 3, "Eisen");
         helper.assertTrue(ModContent.mass(new ItemStack(Items.NETHERITE_BLOCK)) == 4000, "Netheritblock " + ModContent.mass(new ItemStack(Items.NETHERITE_BLOCK)));

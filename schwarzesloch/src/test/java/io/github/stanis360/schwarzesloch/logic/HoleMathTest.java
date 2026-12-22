@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 class HoleMathTest {
     private static double energyPerTick(int stage, int orbits, int nearness, int pull, int saving, int twins) {
-        return orbits * HoleMath.killsPerTick(stage, nearness, pull, twins) * HoleMath.energyPerKill(stage, 20, nearness, saving);
+        return orbits * HoleMath.killsPerTick(stage, nearness, pull, twins) * HoleMath.energyPerKill(stage, 20, false, nearness, saving);
     }
 
     @Test
@@ -15,7 +15,7 @@ class HoleMathTest {
         assertEquals(0, HoleMath.stage(63, 5));
         assertEquals(1, HoleMath.stage(64, 5));
         assertEquals(1, HoleMath.stage(1_000_000, 1));
-        assertEquals(5, HoleMath.stage(6_000_000, 5));
+        assertEquals(5, HoleMath.stage(1_000_000, 5));
     }
 
     @Test
@@ -34,7 +34,7 @@ class HoleMathTest {
     @Test
     void fullQuasarFitsTheEternalStorm() {
         double use = energyPerTick(5, 9, 100, 8, 5, 4);
-        assertTrue(use > 5_000_000 && use < 20_000_000, "Verbrauch: " + use);
+        assertTrue(use > 2_000_000 && use < 20_000_000, "Verbrauch: " + use);
     }
 
     @Test
@@ -48,7 +48,7 @@ class HoleMathTest {
     @Test
     void beingCloserIsFasterButLessEfficient() {
         assertEquals(4, HoleMath.killsPerTick(3, 100, 0, 0) / HoleMath.killsPerTick(3, 0, 0, 0), 1e-9);
-        assertEquals(4, HoleMath.energyPerKill(3, 20, 100, 0) / HoleMath.energyPerKill(3, 20, 0, 0), 1e-9);
+        assertEquals(4, HoleMath.energyPerKill(3, 20, false, 100, 0) / HoleMath.energyPerKill(3, 20, false, 0, 0), 1e-9);
     }
 
     @Test
@@ -68,5 +68,14 @@ class HoleMathTest {
         assertEquals(HoleMath.MAX_LEVEL, HoleMath.level(HoleMath.killsForLevel(HoleMath.MAX_LEVEL)));
         assertEquals(HoleMath.MAX_LEVEL, HoleMath.level(Long.MAX_VALUE));
         assertEquals(2.8, HoleMath.lootFactor(HoleMath.MAX_LEVEL), 1e-9);
+    }
+
+    /** Eine Umlaufbahn zieht immer gleich viel Strom, egal wie stark der Mob ist. */
+    @Test
+    void strongMobsTakeLongerButDrawTheSamePower() {
+        double zombie = HoleMath.energyPerKill(4, 20, false, 0, 0) / HoleMath.effort(20, false);
+        assertEquals(zombie, HoleMath.energyPerKill(4, 300, true, 0, 0) / HoleMath.effort(300, true), 1e-6);
+        assertEquals(150, HoleMath.effort(300, true), 1e-9);
+        assertEquals(1, HoleMath.effort(4, false), 1e-9);
     }
 }

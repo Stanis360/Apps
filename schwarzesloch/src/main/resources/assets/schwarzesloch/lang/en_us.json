@@ -30,7 +30,7 @@
   "item.schwarzesloch.time_lens": "Time Lens",
   "tooltip.schwarzesloch.upgrade.lens": "Nearby machines run faster. Larger holes act stronger and farther.",
   "item.schwarzesloch.twin_horizon": "Twin Horizon",
-  "tooltip.schwarzesloch.upgrade.twin": "Twice as many mobs per orbit",
+  "tooltip.schwarzesloch.upgrade.twin": "50% more mobs per orbit, on top of pull",
   "tooltip.schwarzesloch.upgrade.ring": "The hole can grow one stage larger",
   "tooltip.schwarzesloch.upgrade.max": "At most %s per hole",
   "tooltip.schwarzesloch.shadow.level": "Level %s of %s",

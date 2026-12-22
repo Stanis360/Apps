@@ -17,27 +17,29 @@ Vorher am besten eine Sicherung der Welt machen.
 4. Den Schatten in den Sockel klicken und ein Stromkabel anschließen. 5 FE/t reichen am Anfang.
 5. Eine Kiste neben den Sockel stellen. Die Beute kommt von selbst.
 
-Rohre, Trichter und ME-Exportbusse füttern **von oben**. Von den Seiten und von unten kommt nur Beute heraus, dort passt auch ein ME-Speicherbus.
+Rohre, Trichter und ME-Exportbusse füttern **von oben**. Von den Seiten und von unten kommt nur Beute heraus, dort passt auch ein ME-Speicherbus. Für große Löcher ist er die beste Wahl: Er sieht die ganze Beute auf einmal, eine ME-Schnittstelle schafft nur rund 2.000 Stück pro Sekunde.
 
 ## Ausbauen
 
 | Haltering | Loch | Masse | Schatten | Mobs pro Minute | Strom |
 |---|---|---|---|---|---|
 | ohne | Mikroloch | 64 | 1 | 7 | 4 FE/t |
-| 2 | Kleines Loch | 2.500 | 2 | 53 | 44 FE/t |
-| 3 | Stellares Loch | 40.000 | 4 | 530 | 530 FE/t |
-| 4 | Riesenloch | 600.000 | 6 | 4.000 | 4.700 FE/t |
-| 5 | Quasar | 6 Mio. | 9 | 36.000 | 48.000 FE/t |
-| 5, alles voll | Quasar | | 9 | 6,9 Mio. | 15 Mio. FE/t |
+| 2 | Kleines Loch | 1.500 | 2 | 53 | 44 FE/t |
+| 3 | Stellares Loch | 15.000 | 4 | 530 | 530 FE/t |
+| 4 | Riesenloch | 120.000 | 6 | 4.000 | 4.700 FE/t |
+| 5 | Quasar | 1 Mio. | 9 | 36.000 | 48.000 FE/t |
+| 5, alles voll | Quasar | | 9 | 1,3 Mio. | 2,8 Mio. FE/t |
 
-Das sind Rechenwerte für Mobs mit 20 Leben. Stärkere Mobs kosten mehr Strom und brauchen ein größeres Loch: Endermen ein Kleines, der Wither ein Riesenloch, der Wärter einen Quasar.
+Das sind Rechenwerte für Mobs mit 20 Leben. Stärkere Mobs brauchen ein größeres Loch: Endermen ein Kleines, der Wither ein Riesenloch, der Wärter einen Quasar. Sie dauern auch länger: Ein Mob mit 40 Leben braucht doppelt so lange wie ein Zombie, ein Boss noch einmal zehnmal so lange. Der Stromverbrauch pro Umlaufbahn bleibt dabei gleich.
+
+Eisengolems lassen sich nicht einfangen. Metalle in großen Mengen sind die Aufgabe des Mini-Planeten.
 
 - **Nähe zum Loch** (Regler): bis zu 4 Mal so schnell, jeder Mob kostet dann aber auch bis zu 4 Mal so viel Strom.
 - **Schatten steigen auf**, je mehr das Loch verarbeitet, von Stufe 1 bis 10. Auf Stufe 10 gibt es 2,8 Mal so viel Beute.
-- **Sog** (bis 8): 25 % mehr Mobs. **Zwillingshorizont** (bis 4): jedes Mal doppelt so viele. **Plünderung** (bis 5): wie die Verzauberung. **Sparen** (bis 5): 12 % weniger Strom und Masse.
+- **Sog** (bis 8): 25 % mehr Mobs. **Zwillingshorizont** (bis 4): je 50 % mehr, zusätzlich zum Sog. **Plünderung** (bis 5): wie die Verzauberung. **Sparen** (bis 5): 12 % weniger Strom und Masse.
 - **Glück** (bis 8): Seltene Beute fällt viel öfter. Witherskelettschädel steigen voll ausgebaut von 2,5 % auf rund 19 %.
-- **Zeitlinse** (bis 4): Maschinen in der Nähe laufen schneller, beim Quasar mit vier Linsen 21 Mal so schnell. Kostet 25 FE pro zusätzlichem Tick.
-- **Dunkle Materie** entsteht ab dem Stellaren Loch, 1 Stück pro 5.000 gefressener Masse. Sie steckt in den großen Halteringen und Upgrades. Mit Mekanism wird daraus auch Polonium und Plutonium, ganz ohne Reaktor.
+- **Zeitlinse** (bis 4): Maschinen in der Nähe laufen schneller, beim Quasar mit vier Linsen 21 Mal so schnell. Kostet 25 FE pro zusätzlichem Tick. Kraftwerke und AE2 beschleunigt sie nicht.
+- **Dunkle Materie** entsteht ab dem Stellaren Loch, 1 Stück pro 2.500 gefressener Masse. Sie steckt in den großen Halteringen und Upgrades. Mit Mekanism wird daraus auch Polonium und Plutonium, ganz ohne Reaktor.
 
 ## Beute sortieren
 

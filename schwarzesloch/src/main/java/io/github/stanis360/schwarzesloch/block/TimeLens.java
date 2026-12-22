@@ -5,6 +5,7 @@ import io.github.stanis360.schwarzesloch.ModContent;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -12,6 +13,8 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 
 /** Nahe am Loch vergeht die Zeit schneller: Maschinen im Umkreis bekommen zusätzliche Ticks. */
 final class TimeLens {
@@ -89,6 +92,19 @@ final class TimeLens {
         BlockState state = machine.getBlockState();
         return !state.is(ModContent.NO_LENS)
                 && !HoleConfig.TIME_LENS_EXCLUDED.get().contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())
-                && state.getTicker(level, machine.getType()) != null;
+                && state.getTicker(level, machine.getType()) != null && !isGenerator(level, machine, state);
+    }
+
+    /** Kraftwerke bleiben außen vor, sonst käme aus der Linse mehr Strom heraus, als sie kostet. */
+    private static boolean isGenerator(ServerLevel level, BlockEntity machine, BlockState state) {
+        for (Direction side : Direction.values()) {
+            IEnergyStorage energy = level.getCapability(Capabilities.EnergyStorage.BLOCK, machine.getBlockPos(), state, machine, side);
+            // Manche Mods melden immer "nimmt Strom an", deshalb zählt auch, ob wirklich etwas hinein oder heraus geht.
+            if (energy != null && energy.canExtract() && (!energy.canReceive()
+                    || energy.extractEnergy(1000, true) > 0 && energy.receiveEnergy(1000, true) == 0)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
