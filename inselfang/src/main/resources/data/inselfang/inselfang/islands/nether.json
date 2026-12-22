@@ -1,0 +1,93 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:netherrack"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:quartz"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:glowstone_dust"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:nether_wart"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:soul_sand"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:magma_cream"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:crimson_stem"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:warped_stem"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:basalt"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:blackstone"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:blaze_rod"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:ghast_tear"
+      ],
+      "weight": 0.2,
+      "level": 4
+    },
+    {
+      "items": [
+        "minecraft:ancient_debris"
+      ],
+      "weight": 0.04,
+      "level": 5
+    },
+    {
+      "items": [
+        "minecraft:wither_skeleton_skull"
+      ],
+      "weight": 0.02,
+      "level": 6
+    }
+  ],
+  "fluid": "minecraft:lava"
+}

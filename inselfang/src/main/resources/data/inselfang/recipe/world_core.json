@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KKK",
+    "KKK",
+    "KKK"
+  ],
+  "key": {
+    "K": {
+      "item": "inselfang:core"
+    }
+  },
+  "result": {
+    "id": "inselfang:world_core",
+    "count": 1
+  }
+}

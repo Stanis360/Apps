@@ -1,0 +1,105 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:kelp"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:prismarine_shard"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:prismarine_crystals"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:ink_sac"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:cod"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:salmon"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:sea_pickle"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:tube_coral_block"
+      ],
+      "weight": 0.7
+    },
+    {
+      "items": [
+        "minecraft:brain_coral_block"
+      ],
+      "weight": 0.7
+    },
+    {
+      "items": [
+        "minecraft:bubble_coral_block"
+      ],
+      "weight": 0.7
+    },
+    {
+      "items": [
+        "minecraft:fire_coral_block"
+      ],
+      "weight": 0.7
+    },
+    {
+      "items": [
+        "minecraft:horn_coral_block"
+      ],
+      "weight": 0.7
+    },
+    {
+      "items": [
+        "minecraft:sponge"
+      ],
+      "weight": 0.5,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:turtle_scute"
+      ],
+      "weight": 0.3,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:nautilus_shell"
+      ],
+      "weight": 0.15,
+      "level": 4
+    },
+    {
+      "items": [
+        "minecraft:heart_of_the_sea"
+      ],
+      "weight": 0.01,
+      "level": 6
+    }
+  ],
+  "fluid": "minecraft:water"
+}

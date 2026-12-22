@@ -1,0 +1,55 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:snow_block"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:ice"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:spruce_log"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:sweet_berries"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:packed_ice"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:lapis_lazuli"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:blue_ice"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:powder_snow_bucket"
+      ],
+      "weight": 0.1,
+      "level": 4
+    }
+  ]
+}

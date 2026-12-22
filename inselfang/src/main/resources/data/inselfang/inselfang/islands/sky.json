@@ -1,0 +1,68 @@
+{
+  "yields": [
+    {
+      "items": [
+        "inselfang:sky_crystal"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "inselfang:cloud"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:phantom_membrane"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:feather"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "inselfang:shard"
+      ],
+      "weight": 0.8
+    },
+    {
+      "items": [
+        "minecraft:wind_charge"
+      ],
+      "weight": 1.5
+    },
+    {
+      "items": [
+        "minecraft:breeze_rod"
+      ],
+      "weight": 0.4,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:diamond_block"
+      ],
+      "weight": 0.05,
+      "level": 4
+    },
+    {
+      "items": [
+        "minecraft:nether_star"
+      ],
+      "weight": 0.01,
+      "level": 5
+    },
+    {
+      "items": [
+        "#c:raw_materials/allthemodium"
+      ],
+      "weight": 0.03,
+      "level": 5
+    }
+  ]
+}

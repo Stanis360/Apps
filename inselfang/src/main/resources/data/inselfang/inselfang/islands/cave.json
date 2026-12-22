@@ -1,0 +1,86 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:amethyst_shard"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:dripstone_block"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:pointed_dripstone"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:moss_block"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:clay_ball"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:glow_berries"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:glow_ink_sac"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:calcite"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:tuff"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "#c:gems/certus_quartz"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "items": [
+        "ae2:sky_stone_block"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "items": [
+        "#c:gems/fluorite"
+      ],
+      "weight": 1,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:spore_blossom"
+      ],
+      "weight": 0.1,
+      "level": 4
+    }
+  ]
+}

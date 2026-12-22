@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SRS",
+    "CKC",
+    "SRS"
+  ],
+  "key": {
+    "S": {
+      "item": "inselfang:shard"
+    },
+    "R": {
+      "item": "minecraft:repeater"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    },
+    "K": {
+      "item": "inselfang:core"
+    }
+  },
+  "result": {
+    "id": "inselfang:autopilot",
+    "count": 1
+  }
+}

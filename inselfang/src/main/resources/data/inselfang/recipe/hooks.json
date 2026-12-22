@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KTK",
+    "TCT",
+    "KTK"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "T": {
+      "item": "minecraft:tripwire_hook"
+    },
+    "K": {
+      "item": "inselfang:core"
+    }
+  },
+  "result": {
+    "id": "inselfang:hooks",
+    "count": 1
+  }
+}
