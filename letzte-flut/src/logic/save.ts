@@ -17,6 +17,9 @@ export const slotOf = (g: Game): SaveSlot => (g.trip ? 'trip' : g.mission ? 'mis
 /** Die beiden Enden: Stöpsel zurückstecken oder heimfahren und bewerten. */
 export type Ending = 'plug' | 'review';
 
+/** Baupläne, die man für immer behält. */
+export const keepPlans = (plans: BuildId[]) => plans.filter((x) => x === 'wall' || x === 'trap' || x === 'turret');
+
 export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean;
   /** Höchste erreichte Insel und das Werkzeug, das man dorthin mitnimmt. */
   reached: number;
@@ -28,6 +31,8 @@ export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: numbe
   best: TripScore | null;
   /** Erreichte Erfolge und das gewählte Aussehen. */
   achievements: string[]; look: Look;
+  /** Auf welchen Inseln der Boss schon besiegt ist. */
+  bosses: number[];
   /** Je Mission, wie viele Schwierigkeiten bis zur höchsten geschafft sind: 1 leicht, 2 mittel, 3 schwer. */
   missions: Partial<Record<MissionId, number>> }
 export interface TripScore { nights: number; islands: number; seconds: number }
@@ -50,7 +55,7 @@ export function loadProfile(s: Store | null): Profile {
   }
   return {
     achievements, look: look as Look,
-    plans: Array.isArray(p.plans) ? p.plans.filter((x) => x === 'wall' || x === 'trap') : [],
+    plans: Array.isArray(p.plans) ? keepPlans(p.plans) : [],
     escapes: Number(p.escapes) || 0,
     bestSeconds: typeof p.bestSeconds === 'number' ? p.bestSeconds : null,
     muted: p.muted === true,
@@ -60,6 +65,7 @@ export function loadProfile(s: Store | null): Profile {
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
     letters: ISLANDS.map((_, i) => Math.max(0, Math.floor(Number(Array.isArray(p.letters) ? p.letters[i] : 0)) || 0)),
     endings: (['plug', 'review'] as const).filter((e) => Array.isArray(p.endings) && p.endings.includes(e)),
+    bosses: ISLANDS.map((_, i) => i).filter((i) => Array.isArray(p.bosses) && p.bosses.includes(i)),
     missions: Object.fromEntries(MISSIONS.map((m) => [m.id, Math.min(LEVELS.length, Math.max(0, Math.floor(Number(p.missions?.[m.id]) || 0)))]).filter(([, n]) => n)),
     best: p.best && [p.best.nights, p.best.islands, p.best.seconds].every(Number.isFinite) ? p.best : null,
   };
@@ -78,6 +84,11 @@ export function loadGame(s: Store | null, slot: SaveSlot = 'story'): { game: Gam
     && (!g.mission || (MISSIONS.some((m) => m.id === g.mission!.id) && Array.isArray(g.mission.def?.waves)));
   if (!ok) return null;
   // Stände aus der ersten Version kennen weder Frösche noch Geschosse oder Hartholz.
+  g.perks ??= [];
+  g.player.dashAt ??= -9;
+  g.player.dashTo ??= 0;
+  g.player.combo ??= 0;
+  g.player.lastHit ??= -9;
   g.shots ??= [];
   g.slungAt ??= -9;
   g.bombs ??= [];

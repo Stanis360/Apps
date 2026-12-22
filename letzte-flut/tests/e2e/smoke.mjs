@@ -14,6 +14,8 @@ try {
   const S = (fn, arg) => page.evaluate(fn, arg);
   const shot = (name) => page.screenshot({ path: new URL(`./${name}.png`, import.meta.url).pathname });
   const at = async (x, y) => { const q = await S(([a, b]) => window.spiel.screen(a, b), [x, y]); await page.mouse.move(q.x, q.y); return q; };
+  /** Eine offene Souvenirwahl erledigen. */
+  const pick = async () => { await page.waitForTimeout(550); while (await page.isVisible('#wahl')) { await page.keyboard.press('1'); await page.waitForTimeout(550); } };
   const click = async (x, y, button = 'left') => { const q = await at(x, y); await page.mouse.click(q.x, q.y, { button }); };
 
   await page.goto('http://localhost:4199/?test=1&seed=42');
@@ -105,6 +107,7 @@ try {
   check((await page.textContent('#uhr-tag')) === 'Nacht 1', 'Die Nacht beginnt');
   await S(() => { window.spiel.game.time = 188; window.spiel.game.spawned = 99; window.spiel.game.items.wreck = 0; window.spiel.skip(3); });
   check((await S(() => window.spiel.game.drops.filter((d) => d.item === 'wreck').length)) === 4, 'Morgens liegen Wrackteile am Ufer');
+  await pick();
   await S(() => { const p = window.spiel.game.drops.find((d) => d.item === 'wreck'); window.spiel.game.player.x = p.x + 1.4; window.spiel.game.player.y = p.y; });
   await page.waitForTimeout(1200);
   await shot('3-ufer');
@@ -154,6 +157,38 @@ try {
   await page.click('text=Zum Menü');
   check(await page.isVisible('text=Neue Strandinsel') && await page.isVisible('text=Neue Dschungelinsel'), 'Im Menü sind beide Inseln wählbar');
   await shot('8-menue');
+
+  // Ausweichrolle, Souvenirwahl und Boss.
+  await page.click('text=Neue Strandinsel');
+  await page.waitForTimeout(300);
+  await page.keyboard.down('d'); await page.keyboard.press('Shift'); await page.waitForTimeout(80);
+  check(await S(() => window.spiel.game.player.dashAt > 0), 'Umschalt rollt zur Seite');
+  await page.keyboard.up('d');
+  await S(() => { const g = window.spiel.game, d = window.spiel.world.island.def; g.time = d.daySeconds + d.nightSeconds - 0.2; g.spawned = 99; g.bossCame = true; });
+  await page.waitForSelector('#wahl:not([hidden])');
+  check((await page.locator('.karten button').count()) === 3 && (await S(() => window.spiel.mode)) === 'choice', 'Am Morgen stehen drei Souvenirs zur Wahl, und das Spiel wartet');
+  await page.waitForTimeout(500);
+  await shot('21-souvenirs');
+  await page.keyboard.press('2');
+  check(await S(() => window.spiel.game.perks.length === 1 && window.spiel.mode === 'play') && (await page.locator('#souvenirs span').count()) === 1, 'Taste 2 nimmt das zweite Souvenir, und es geht weiter');
+  await S(() => {
+    const g = window.spiel.game, d = window.spiel.world.island.def, p = g.player;
+    g.time = d.daySeconds + d.nightSeconds + d.daySeconds + 15; g.spawned = 99; p.health = 100; g.tools = ['axe', 'pick', 'spear'];
+    g.crabs = [{ id: 900, kind: 'boss', x: p.x + 1.6, y: p.y, hp: 20, max: 340, biteAt: 0, angle: 3, hurtAt: -9, leaving: false, castAt: g.time + 9 }];
+  });
+  await page.waitForTimeout(300);
+  check(await page.isVisible('#boss >> text=Direktor Kneifzange'), 'Der Boss hat Namen und Lebensbalken');
+  for (let i = 0; i < 8 && (await S(() => window.spiel.mode)) !== 'choice'; i++) {
+    const c = await S(() => window.spiel.game.crabs.find((q) => q.kind === 'boss'));
+    if (!c) break;
+    await at(c.x, c.y); await page.mouse.down(); await page.waitForTimeout(450); await page.mouse.up();
+  }
+  await page.waitForSelector('#wahl:not([hidden])');
+  check(await S(() => window.spiel.game.plans.includes('turret')), 'Der besiegte Boss lässt den Bauplan der Kokoskanone da');
+  await pick();
+  check(await S(() => [...document.querySelectorAll('#leiste .platz')].some((q) => !q.hidden && q.textContent.trim().startsWith('R'))), 'Die Kokoskanone steht in der Leiste');
+  await page.keyboard.press('Escape');
+  await page.click('text=Zum Menü');
 
   // Vulkan: aus dem Dschungel hinüberfahren.
   await page.click('text=Neue Dschungelinsel');
@@ -277,7 +312,7 @@ try {
   await page.click('text=Zum Menü');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 20 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 22 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');

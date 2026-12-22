@@ -42,7 +42,7 @@ export const MISSIONS: Plan[] = [
   {
     id: 'light', island: 0, seed: 4711, tools: ['axe', 'pick', 'spear'], plans: ['wall', 'trap'], items: { wood: 30, stone: 16, fiber: 10, berry: 6 },
     def: (l) => ({
-      seaLevels: [1, 2.6, 4.2, 5.6], waves: [[7, 12, 18], [11, 20, 28], [15, 26, 36]][l], frogs: [[0, 0, 0], [0, 3, 5], [2, 5, 8]][l], brutes: [[0, 0, 0], [0, 0, 1], [0, 1, 2]][l],
+      seaLevels: [1, 2.6, 4.2, 5.6], waves: [[7, 12, 18], [11, 20, 28], [15, 26, 36]][l], frogs: [[0, 0, 0], [0, 3, 5], [2, 5, 8]][l], brutes: [[0, 0, 0], [0, 0, 1], [0, 1, 2]][l], boss: l === 2,
       daySeconds: [80, 70, 60][l], nightSeconds: 60, chests: [], wreck: [],
     }),
   },
@@ -85,7 +85,7 @@ export const MISSIONS: Plan[] = [
 export const planOf = (id: MissionId) => MISSIONS.find((m) => m.id === id)!;
 
 export function startMission(id: MissionId, level: Level): { game: Game; world: World } {
-  const plan = planOf(id), def: IslandDef = { ...ISLANDS[plan.island], ...plan.def(level) };
+  const plan = planOf(id), def: IslandDef = { ...ISLANDS[plan.island], boss: false, ...plan.def(level) };
   const run = newGame(plan.island, plan.seed, plan.plans, plan.tools, { mission: { id, level, need: plan.need?.[level] ?? 0, found: 0, def } });
   Object.assign(run.game.items, plan.items);
   if (id === 'light') buildTower(run.game, run.world);

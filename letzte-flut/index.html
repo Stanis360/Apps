@@ -19,8 +19,11 @@
     <section id="koerper">
       <div class="wert leben"><span>Leben</span><i><b id="leben"></b></i></div>
       <div class="wert hunger"><span>Hunger</span><i><b id="hunger"></b></i></div>
+      <div class="wert rolle"><span>Rolle</span><i><b id="rolle"></b></i></div>
       <button id="essen"></button>
     </section>
+    <section id="souvenirs" aria-label="Souvenirs"></section>
+    <section id="boss" hidden><strong id="boss-name"></strong><i><b id="boss-leben"></b></i></section>
     <section id="vorrat"></section>
     <section id="leiste"></section>
     <p id="hinweis" hidden></p>
@@ -28,6 +31,7 @@
     <div id="meldungen" aria-live="polite"></div>
   </div>
 
+  <div id="wahl" role="dialog" aria-label="Souvenir wählen" hidden></div>
   <main id="tafel"></main>
   <script type="module" src="./src/main.ts"></script>
 </body>

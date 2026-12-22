@@ -1,7 +1,7 @@
 export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian';
 export type Cost = Partial<Record<Item, number>>;
 export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
-export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower';
+export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret';
 export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian';
 
 export const MAP = 80;
@@ -9,6 +9,8 @@ export const MAP = 80;
 export const PLAYER = {
   speed: 4.3, wadeFactor: 0.68, swimFactor: 0.5, radius: 0.3,
   swimDamage: 4, hungerPerSecond: 0.3, starveDamage: 1.5,
+  /** Ausweichrolle: kurz sehr schnell und unverwundbar. */
+  dashSeconds: 0.22, dashFactor: 3.3, dashEvery: 1.3,
   restHeal: 0.4, fireHeal: 2.5, swingSeconds: 0.38,
 };
 
@@ -24,7 +26,9 @@ export const TOOLS: Record<ToolId, Cost> = {
   sling: { hardwood: 2, fiber: 6 },
   glass: { obsidian: 4, wood: 4, fiber: 4 },
 };
-export const DAMAGE = { fist: 7, axe: 11, spear: 19, glass: 32, spearReach: 2.2 };
+export const DAMAGE = { fist: 7, axe: 11, spear: 19, glass: 32, spearReach: 2.2,
+  /** Der dritte Treffer in Folge ist ein Rundumschlag. */
+  combo: 3, comboSeconds: 0.85, comboFactor: 1.6, comboPush: 2.4 };
 
 export interface BuildDef { cost: Cost; hp: number; w: number; h: number; needsPlan?: boolean }
 export const BUILDS: Record<BuildId, BuildDef> = {
@@ -34,10 +38,12 @@ export const BUILDS: Record<BuildId, BuildDef> = {
   boat: { cost: { wood: 10, fiber: 4 }, hp: 220, w: 3, h: 2 },
   wall: { cost: { stone: 4 }, hp: 240, w: 1, h: 1, needsPlan: true },
   trap: { cost: { wood: 3, fiber: 2 }, hp: 8, w: 1, h: 1, needsPlan: true },
+  // Bauplan gibt es für den ersten besiegten Boss.
+  turret: { cost: { wood: 8, stone: 6, fiber: 4 }, hp: 110, w: 1, h: 1, needsPlan: true },
   // Nur in der Mission am Leuchtturm, nicht baubar.
   tower: { cost: {}, hp: 500, w: 2, h: 2, needsPlan: true },
 };
-export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap'];
+export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap', 'turret'];
 export const TOOL_ORDER: ToolId[] = ['axe', 'pick', 'spear'];
 /** Schleuder: verschießt Steine auf Entfernung. */
 export const SLING = { damage: 18, speed: 13, range: 9, seconds: 0.65 };
@@ -77,5 +83,14 @@ export const FROG = {
   hp: 26, speed: 2.5, rangePlayer: 5.4, rangeBoat: 4.6, spitSeconds: 2.4, warnSeconds: 0.7,
   spitSpeed: 5.5, spitPlayer: 7, spitBuild: 8, meatChance: 0.35,
 };
+/** Boss je Insel. In der vorletzten Nacht kommt er an Land. Die Lebenspunkte wachsen mit der Insel. */
+export const BOSS = {
+  ...CRAB, hp: 400, hpPerIsland: [340, 410, 600], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 18, biteBuild: 30, fireSlow: 1, meatChance: 1,
+  /** So oft holt er zum Spezialangriff aus, so lange warnt er vorher. */
+  castEvery: 6, castSeconds: 1.1, castRange: 7.5,
+  slamRadius: 2.9, slamPlayer: 24, slamBuild: 45, spits: 10, bombs: 5,
+};
+/** Kokoskanone: schießt von selbst auf den nächsten Angreifer. */
+export const TURRET = { range: 6.8, seconds: 1.5, damage: 17, speed: 12, max: 4 };
 export const FIRE = { range: 3.4 };
 export const TRAP = { damage: 24, cooldown: 0.9 };

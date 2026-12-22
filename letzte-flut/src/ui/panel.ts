@@ -1,7 +1,7 @@
 import { ACHIEVEMENTS, owns, SKINS, SLOTS_LOOK, unlockedBy, type Achievement, type Look, type Slot, type Tier } from '../logic/achievements';
 import { playedSeconds, type Game } from '../logic/state';
 import { drawFlame, drawPlayer } from '../render/figures';
-import { buildingSprite, draw } from '../render/sprites';
+import { buildingSprite, draw, perkSprite } from '../render/sprites';
 import { ACHIEVEMENT, AWARD, SKIN, SLOT, TIER } from '../texts/erfolge';
 import { tripSums } from '../logic/endless';
 import type { Ending, Profile } from '../logic/save';
@@ -11,7 +11,9 @@ import { LEVELS, MISSIONS, planOf, type Level, type MissionId } from '../logic/m
 import { LEVEL, MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { ENDINGS, LETTERS, MOTTO, STORY, TRIP, type Letter } from '../texts/briefe';
 import { CAUSE, EXCUSE, ISLAND, TOOL } from '../texts/de';
-import { $, clockText, letterParts } from './hud';
+import type { PerkId } from '../logic/perks';
+import { OFFER, PERK_TEXT } from '../texts/souvenirs';
+import { $, clockText, icon, letterParts } from './hud';
 
 const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; return e; };
 const row = (...buttons: [string, () => void][]) => {
@@ -52,6 +54,7 @@ function keys() {
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen'],
     ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
+    ['Umschalt', 'ausweichen: kurz unverwundbar'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'],
   ]) dl.append(el('dt', k), el('dd', v));
   return dl;
 }
@@ -127,6 +130,19 @@ function showLook(p: Profile, save: () => void, back: () => void) {
     return [el('h3', SLOT[slot]), tiles];
   });
   show(el('h2', AWARD.look), row(['Zurück', back]), el('p', AWARD.lookText), ...parts);
+}
+
+/** Drei Souvenirs zur Wahl. Das Spiel steht so lange still. Auch mit den Tasten 1 bis 3, siehe main.ts. */
+export function showOffer(g: Game, loot: boolean, choose: (id: PerkId) => void) {
+  const cards = el('div', '', 'karten');
+  g.offer!.forEach((id, i) => {
+    const t = PERK_TEXT[id], b = el('button') as HTMLButtonElement;
+    b.append(el('kbd', String(i + 1)), icon(perkSprite(id), 160), el('b', t.name), el('span', t.text), el('small', `„${t.joke}“`));
+    b.onclick = () => choose(id);
+    cards.append(b);
+  });
+  $('wahl').replaceChildren(el('h2', OFFER.title), el('p', `${loot ? OFFER.loot : OFFER.morning} ${g.trip ? OFFER.keepTrip : OFFER.keep}`), cards);
+  $('wahl').hidden = false;
 }
 
 export const hidePanel = () => $('tafel').replaceChildren();

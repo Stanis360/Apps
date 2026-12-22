@@ -1,6 +1,7 @@
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
 import type { Trip } from './endless';
+import type { PerkId } from './perks';
 import type { Mission } from './missions';
 import { ISLANDS, type IslandDef } from './islands';
 
@@ -12,15 +13,19 @@ export interface Building {
   leak?: boolean;
   /** Falle: wieder scharf ab. Feuer: aus, wenn es nass wurde. */
   readyAt?: number; out?: boolean;
+  /** Kokoskanone: Richtung des letzten Schusses. */
+  aim?: number;
 }
 
-export type CreatureKind = 'crab' | 'frog' | 'brute';
+export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
-export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean }
+export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
+  /** Nur Boss: volle Lebenspunkte, nächstes Ausholen und wann der laufende Angriff losgeht. */
+  max?: number; castAt?: number; castEnd?: number }
 
 /** Lavabrocken im Flug, landet zur Zeit at. */
 export interface Bomb { id: number; x: number; y: number; at: number }
-export interface Shot { id: number; from: 'player' | 'frog'; x: number; y: number; vx: number; vy: number; left: number }
+export interface Shot { id: number; from: 'player' | 'frog' | 'turret'; x: number; y: number; vx: number; vy: number; left: number }
 
 /** Zähler für die Erfolge, je Insel. */
 export interface Log {
@@ -50,7 +55,15 @@ export interface Game {
   rush?: boolean;
   phase: Phase;
   cause?: LossCause;
-  player: { x: number; y: number; facing: number; health: number; hunger: number; swingAt: number; hurtAt: number; moving: boolean };
+  player: { x: number; y: number; facing: number; health: number; hunger: number; swingAt: number; hurtAt: number; moving: boolean;
+    /** Letzte Ausweichrolle und ihre Richtung, dazu die laufende Schlagfolge. */
+    dashAt: number; dashTo: number; combo: number; lastHit: number };
+  /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
+  perks: PerkId[];
+  offer?: PerkId[];
+  extraOffer?: boolean;
+  /** Der Boss dieser Insel war schon da. */
+  bossCame?: boolean;
   items: Record<Item, number>;
   tools: ToolId[];
   plans: BuildId[];
@@ -83,8 +96,9 @@ export function mapChanged(w: World) {
 }
 
 export type GameEvent =
-  | { type: 'swing' }
-  | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab' }
+  | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
+  | { type: 'boss' } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean }
+  | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }
   | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'crafted' }
@@ -99,13 +113,13 @@ export type GameEvent =
 /** Zahlen der aktuellen Insel: aus der Story, gewürfelt oder aus der Mission. */
 export const defOf = (g: Pick<Game, 'islandIndex' | 'trip' | 'mission'>): IslandDef => g.trip?.def ?? g.mission?.def ?? ISLANDS[g.islandIndex];
 
-export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = [], extra: Pick<Game, 'trip' | 'mission'> = {}): { game: Game; world: World } {
-  const { island, objects, start } = makeIsland(defOf({ islandIndex, ...extra }), seed);
+export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = [], extra: Pick<Game, 'trip' | 'mission'> & { perks?: PerkId[] } = {}): { game: Game; world: World } {
+  const { perks = [], ...mode } = extra, { island, objects, start } = makeIsland(defOf({ islandIndex, ...mode }), seed);
   return {
     world: { island },
     game: {
-      ...extra, islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, skipped: 0, phase: 'playing',
-      player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
+      ...mode, perks: [...perks], islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, skipped: 0, phase: 'playing',
+      player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false, dashAt: -9, dashTo: 0, combo: 0, lastHit: -9 },
       items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
       tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],
       spawned: 0, kills: 0, log: newLog(), nextId: 10000,

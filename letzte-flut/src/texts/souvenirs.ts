@@ -1,0 +1,32 @@
+import type { PerkId } from '../logic/perks';
+
+/** Name, Wirkung und der Kommentar des Reiseveranstalters. */
+export const PERK_TEXT: Record<PerkId, { name: string; text: string; joke: string }> = {
+  flipflops: { name: 'Flipflops', text: 'Du läufst 15 % schneller.', joke: 'Nur echt mit dem Geräusch.' },
+  sunscreen: { name: 'Sonnencreme LSF 500', text: 'Treffer tun dir ein Viertel weniger weh.', joke: 'Schützt auch gegen Scheren.' },
+  buffet: { name: 'All-inclusive-Bändchen', text: 'Du wirst fast halb so schnell hungrig.', joke: 'Das Buffet war leider schon leer.' },
+  gym: { name: 'Fitnessraum-Karte', text: 'Deine Schläge machen 30 % mehr Schaden.', joke: 'Der Fitnessraum ist ein Stein.' },
+  lounger: { name: 'Handtuch für die Liege', text: 'Du heilst von selbst dreimal so schnell.', joke: 'Reserviert seit 1987.' },
+  magnet: { name: 'Kühlschrankmagnet', text: 'Beute in der Nähe kommt zu dir.', joke: 'Ein Kühlschrank ist nicht enthalten.' },
+  craft: { name: 'Bastelkurs-Urkunde', text: 'Bäume, Steine und Pflanzen geben ein Drittel mehr.', joke: 'Kursziel: ein Boot. Kursdauer: jetzt.' },
+  tape: { name: 'Klebeband', text: 'Reparieren wirkt mehr als doppelt so gut.', joke: 'Hält auch unser Flugzeug zusammen.' },
+  urchin: { name: 'Seeigel-Deko', text: 'Wer in deine Mauern beißt, verletzt sich.', joke: 'Bitte nicht auf die Liege legen.' },
+  floaties: { name: 'Schwimmflügel', text: 'Du schwimmst schneller, und die Strömung schadet dir kaum.', joke: 'Bis 30 Kilo. Also nur für den linken Arm.' },
+  energy: { name: 'Energydrink', text: 'Du kannst doppelt so oft ausweichen.', joke: 'Geschmack: gelb.' },
+  fan: { name: 'Souvenirpaddel', text: 'Du triffst breiter und stößt Angreifer weiter weg.', joke: 'Das Boot dazu kostet extra.' },
+  lighter: { name: 'Grillanzünder', text: 'Dein Feuer verbrennt Angreifer in der Nähe.', joke: 'Riecht nach Sommer und Krabbe.' },
+  shell: { name: 'Glücksmuschel', text: 'Besiegte Angreifer lassen öfter Essen fallen.', joke: 'Man hört darin die Kasse rauschen.' },
+};
+export const OFFER = {
+  title: 'Wähle ein Souvenir',
+  morning: 'Eine Nacht geschafft! Ebbe & Flott schenkt dir eine Kleinigkeit.',
+  loot: 'Der Boss hat das hier fallen lassen.',
+  keep: 'Es gilt, bis du die Insel verlässt.',
+  keepTrip: 'Es gilt für den ganzen Endlos-Urlaub.',
+};
+export const BOSS_TEXT = ['Direktor Kneifzange', 'Kapellmeister Quaak', 'Sicherheitschef Glut'];
+export const BOSS_HINT = [
+  'Hebt er die Scheren, lauf aus dem roten Kreis oder weich mit Umschalt aus!',
+  'Bläht er sich auf, spuckt er in alle Richtungen. Such Deckung oder weich aus!',
+  'Er ruft Lavabrocken auf dich herab. Bleib in Bewegung!',
+];

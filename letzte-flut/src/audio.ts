@@ -74,7 +74,13 @@ export class Sound {
       if (now - (this.last.get(key) ?? -1) < 0.06) continue;
       this.last.set(key, now);
       switch (e.type) {
-        case 'swing': this.puff(1500, 0.08, 0.07); break;
+        case 'swing': if (e.finisher) { this.puff(900, 0.18, 0.4); this.tone(180, 520, 0.14, 'triangle', 0.25); } else this.puff(1500, 0.08, 0.07); break;
+        case 'dash': this.puff(1900, 0.2, 0.28); break;
+        case 'shoot': this.tone(260, 90, 0.12, 'triangle', 0.35); this.puff(700, 0.09, 0.3); break;
+        case 'boss': [98, 93, 87, 65].forEach((f, i) => this.tone(f, f * 0.96, 0.9, 'sawtooth', 0.2, i * 0.34)); break;
+        case 'cast': this.tone(120, 420, 0.95, 'sawtooth', 0.12); break;
+        case 'slam': this.tone(80, 30, 0.6, 'triangle', 0.9); this.puff(200, 0.5, 0.9); break;
+        case 'bossDead': [392, 523, 659, 784, 1047].forEach((f, i) => this.tone(f, f, 0.45, 'triangle', 0.24, 0.15 + i * 0.12)); break;
         case 'hit':
           if (e.what === 'wood') { this.puff(700, 0.09, 0.5, 2); this.tone(170, 90, 0.1, 'triangle', 0.35); }
           else if (e.what === 'stone') { this.puff(2600, 0.07, 0.35, 4); this.tone(520, 310, 0.06, 'square', 0.07); }

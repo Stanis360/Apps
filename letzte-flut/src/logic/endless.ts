@@ -1,5 +1,6 @@
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { clockAt } from './clock';
+import type { PerkId } from './perks';
 import { ISLANDS, type IslandDef } from './islands';
 import { makeRng } from './rng';
 import { defOf, newGame, newLog, playedSeconds, type Game, type Log, type World } from './state';
@@ -48,6 +49,7 @@ export function endlessDef(island: number, seed: number, level: number, motto: M
     frogs: waves.map((n) => Math.round(n * frogShare)),
     brutes: waves.map((n, i) => Math.round(n * bruteShare * (i ? 1 : 0.5))),
     ...(base.eruptions && { eruptions: each(nights, (i) => Math.max(6, (24 - level - i * 3) * (motto === 'stones' ? 0.6 : 1))) }),
+    boss: level > 0 && level % 2 === 0,
     daySeconds: Math.max(95, (motto === 'short' ? 115 : 145) - level * 4),
     nightSeconds: 65,
     counts: Object.fromEntries(Object.entries(base.counts).map(([k, n]) => [k, Math.round(n * (k === 'berry' || k === 'fiber' ? area : k === 'obsidian' && motto === 'stones' ? 1.8 : plenty))])) as IslandDef['counts'],
@@ -57,21 +59,21 @@ export function endlessDef(island: number, seed: number, level: number, motto: M
   };
 }
 
-function trip(seed: number, before: { island: number; motto: Motto } | null, sums: Pick<Trip, 'level' | 'nights' | 'seconds' | 'kills' | 'log'>, plans: BuildId[], tools: ToolId[]) {
+function trip(seed: number, before: { island: number; motto: Motto } | null, sums: Pick<Trip, 'level' | 'nights' | 'seconds' | 'kills' | 'log'>, plans: BuildId[], tools: ToolId[], perks: PerkId[]) {
   const rng = makeRng(seed ^ 0x1b873593);
   const pick = <T>(list: T[]) => list[Math.floor(rng() * list.length)];
   // Der Urlaub beginnt nie auf dem Vulkan, und keine Insel gleicht der davor.
   const island = pick([0, 1, 2].filter((i) => (before ? i !== before.island : i < 2)));
   const motto = before ? pick([...MOTTOS, ...(island === 2 ? ['stones' as const] : [])].filter((m) => m !== before.motto)) : 'start';
-  return newGame(island, seed, plans, tools, { trip: { ...sums, motto, def: endlessDef(island, seed, sums.level, motto) } });
+  return newGame(island, seed, plans, tools, { trip: { ...sums, motto, def: endlessDef(island, seed, sums.level, motto) }, perks });
 }
 
 /** Neuer Endlos-Urlaub, mit leeren Händen. */
-export const startTrip = (seed: number, plans: BuildId[]) => trip(seed, null, { level: 0, nights: 0, seconds: 0, kills: 0, log: newLog() }, plans, []);
+export const startTrip = (seed: number, plans: BuildId[]) => trip(seed, null, { level: 0, nights: 0, seconds: 0, kills: 0, log: newLog() }, plans, [], []);
 
 /** Nach der Flucht: die nächste Insel, eine Stufe schwerer. Werkzeug und Baupläne kommen mit. */
 export const nextTrip = (g: Game, seed: number): { game: Game; world: World } =>
-  trip(seed, { island: g.islandIndex, motto: g.trip!.motto }, { ...tripSums(g), log: sumLogs(g) }, g.plans, g.tools);
+  trip(seed, { island: g.islandIndex, motto: g.trip!.motto }, { ...tripSums(g), log: sumLogs(g) }, g.plans, g.tools, g.perks);
 
 function sumLogs(g: Game): Log {
   const sum = newLog(), a = g.trip!.log, b = g.log;

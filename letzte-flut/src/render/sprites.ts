@@ -1,4 +1,5 @@
 import type { Look } from '../logic/achievements';
+import type { PerkId } from '../logic/perks';
 import { makeRng } from '../logic/rng';
 import type { BuildId, Item, ObjectKind, ToolId } from '../logic/balance';
 
@@ -393,6 +394,15 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       if (extra) oval(c, 0, 4, 6, 3, '#3a3a3f');
       break;
     case 'tower': lighthouse(c, worn); break;
+    case 'turret':
+      shadow(c, 2, 11, 16, 6);
+      for (const x of [-10, 10]) line(c, [x, 13, x * 0.3, -4], '#6b4528', 4.4);
+      line(c, [0, 15, 0, -4], '#8a5a34', 4.4);
+      line(c, [-8, 6, 8, 6], '#d9c07a', 2.4);
+      oval(c, 0, -4, 8, 4.6, '#6b4528'); oval(c, 0, -5.4, 8, 4.4, '#b07c48');
+      for (const [x, y] of [[-12, 13], [-6, 16], [12, 14]]) { oval(c, x, y, 3.6, 3.4, '#6b4020'); oval(c, x - 1, y - 1.2, 1.2, 1, '#b98050'); }
+      if (worn > 0.4) line(c, [-6, 0, 3, 6, -2, 11], '#3b2414', 1.4);
+      break;
     case 'boat': {
       // Mittelpunkt des 3 × 2 Felder großen Platzes. extra = fertige Teile.
       shadow(c, 3, 19, 48, 11);
@@ -606,6 +616,40 @@ export function decorSprite(kind: DecorKind, v: number): Sprite {
       case 'bones':
         line(c, [-6, 2, 5, -2], '#e6dcc4', 1.7); for (const [x, y] of [[-6.4, 1], [-5.8, 3], [4.8, -3], [5.6, -1.2]]) oval(c, x, y, 1.3, 1.3, '#f3ead2');
         break;
+    }
+  });
+}
+
+/** Drehbares Rohr der Kokoskanone, zeigt nach rechts. */
+export function barrelSprite(): Sprite {
+  return sprite('barrel', 48, 30, 16, 15, (c) => {
+    poly(c, [-9, -6, 22, -5, 22, 5, -9, 6], '#8f9b45'); poly(c, [-9, -6, 22, -5, 22, -2, -9, -2.4], '#c3cf6a'); poly(c, [-9, 2.6, 22, 2, 22, 5, -9, 6], '#66702f');
+    for (const x of [-3, 6, 15]) line(c, [x, -5.6, x, 5.6], '#5a632a', 1.4);
+    oval(c, 22, 0, 2.4, 5, '#2d3319'); oval(c, -9, 0, 3.4, 6, '#a7b356');
+    line(c, [-2, -6, -2, 6], '#d9c07a', 2.6); line(c, [10, -5.4, 10, 5.4], '#d9c07a', 2.6);
+  });
+}
+
+/** Kleine Bilder der Souvenirs. */
+export function perkSprite(id: PerkId): Sprite {
+  return sprite(`perk-${id}`, 40, 40, 20, 20, (c) => {
+    const ring = (x: number, y: number, r: number, col: string, w: number) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
+    const box = (x: number, y: number, w: number, h: number, r: number, col: string) => { c.beginPath(); c.roundRect(x, y, w, h, r); c.fillStyle = col; c.fill(); };
+    switch (id) {
+      case 'flipflops': for (const x of [-7, 7]) { oval(c, x, 1, 5.8, 13, '#2fa7a4'); oval(c, x, 0, 4.6, 11.4, '#7fdcd2'); line(c, [x - 4, 2, x, -5, x + 4, 2], '#e4573d', 2.2); } break;
+      case 'sunscreen': box(-7, -9, 14, 24, 4, '#ff9a3c'); box(-7, -9, 5, 24, 3, '#ffbf72'); box(-4, -16, 8, 7, 2, '#fff3d6'); oval(c, 0, 3, 5, 5, '#ffe58a'); for (let i = 0; i < 8; i++) line(c, [Math.cos(i * 0.785) * 6, 3 + Math.sin(i * 0.785) * 6, Math.cos(i * 0.785) * 7.6, 3 + Math.sin(i * 0.785) * 7.6], '#fff3d6', 1.2); break;
+      case 'buffet': c.save(); c.scale(1, 0.62); ring(0, 2, 13, '#b3263a', 9); ring(0, 0, 13, '#e4573d', 6); c.restore(); box(-5, 3, 10, 9, 2, '#ffd66e'); line(c, [-2, 7.5, 2, 7.5], '#8a5a1a', 1.4); break;
+      case 'gym': line(c, [-10, 4, 10, -4], '#c7cbca', 3.4); for (const s of [-1, 1]) { line(c, [s * 9 - 2.4, -s * 3.6 - 6, s * 9 + 2.4, -s * 3.6 + 6], '#35557c', 6); line(c, [s * 13 - 1.8, -s * 5.2 - 4, s * 13 + 1.8, -s * 5.2 + 4], '#1e3553', 4.4); } break;
+      case 'lounger': poly(c, [-13, -8, 9, -13, 14, 8, -8, 13], '#eaf6f4'); for (const t of [0.12, 0.42, 0.72]) poly(c, [-13 + 22 * t, -8 - 5 * t, -13 + 22 * (t + 0.15), -8 - 5 * (t + 0.15), -8 + 22 * (t + 0.15), 13 - 5 * (t + 0.15), -8 + 22 * t, 13 - 5 * t], '#ff8ba0'); break;
+      case 'magnet': c.beginPath(); c.arc(0, 0, 9, 0, Math.PI, true); c.lineTo(-9, 10); c.moveTo(9, 0); c.lineTo(9, 10); c.lineCap = 'butt'; c.strokeStyle = '#e4573d'; c.lineWidth = 7; c.stroke(); for (const x of [-9, 9]) box(x - 3.5, 7, 7, 6, 0.5, '#e6ecef'); c.lineCap = 'round'; break;
+      case 'craft': box(-13, -10, 26, 19, 2, '#fbf1da'); for (const y of [-5, -1]) line(c, [-8, y, 8, y], '#a68f70', 1.6); oval(c, 7, 6, 4.6, 4.6, '#e4573d'); poly(c, [4, 9, 10, 9, 10, 16, 7, 13.4, 4, 16], '#b3263a'); break;
+      case 'tape': c.save(); c.rotate(-0.3); ring(0, 0, 9.5, '#8d949a', 8); ring(0, 0, 11, '#c2c4bd', 3.4); ring(0, 0, 6, '#b98548', 2.4); poly(c, [2, 9, 15, 9, 14, 14, 0, 14], '#aeb4b6'); c.restore(); break;
+      case 'urchin': for (let i = 0; i < 16; i++) { const a = i * 0.3927; line(c, [Math.cos(a) * 5, Math.sin(a) * 5, Math.cos(a) * (i % 2 ? 15 : 12), Math.sin(a) * (i % 2 ? 15 : 12)], i % 3 ? '#4b2f6b' : '#7a54a8', 2.2); } oval(c, 0, 0, 8, 7.6, '#5d3d85'); oval(c, -2.4, -2.6, 2.6, 2, '#a07fd0'); break;
+      case 'floaties': for (const [x, y] of [[-6, 3], [7, -3]]) { oval(c, x, y, 8, 9.5, '#ff9a3c', 0.3); oval(c, x - 2, y - 2.6, 4, 4.6, '#ffc987', 0.3); oval(c, x + 1, y + 1, 2.8, 4.4, '#b5561c', 0.3); } break;
+      case 'energy': box(-7, -13, 14, 27, 3, '#3f7fc0'); box(-7, -13, 5, 27, 3, '#7fb4ea'); oval(c, 0, -13, 7, 2.2, '#e6ecef'); poly(c, [2, -8, -5, 2, -0.6, 2, -2, 10, 5, -1, 0.8, -1], '#ffe04a'); break;
+      case 'fan': line(c, [-13, 13, 3, -3], '#8a5a34', 3.8); c.save(); c.translate(8, -8); c.rotate(0.785); oval(c, 0, 0, 6.4, 10.5, '#d29a58'); oval(c, -1.6, -1, 3, 8, '#edc48a'); line(c, [-5, 2, 5, 2], '#e4573d', 2.4); c.restore(); break;
+      case 'lighter': box(-6, -4, 12, 19, 2.6, '#e4573d'); box(-6, -4, 4, 19, 2, '#ff8f75'); box(-5, -8, 10, 4.6, 1, '#c7cbca'); c.beginPath(); c.moveTo(0, -20); c.quadraticCurveTo(6, -12, 0, -8.6); c.quadraticCurveTo(-6, -12, 0, -20); c.fillStyle = '#ffb53c'; c.fill(); oval(c, 0, -11, 1.7, 2.6, '#fff3c9'); break;
+      case 'shell': c.beginPath(); c.arc(0, 4, 13, Math.PI, 0); c.quadraticCurveTo(4, 13, 0, 13); c.quadraticCurveTo(-4, 13, -13, 4); c.fillStyle = '#ffb3a0'; c.fill(); for (let i = -3; i <= 3; i++) line(c, [0, 12, i * 3.7, -7.6 + Math.abs(i) * 1.9], i % 2 ? '#fff0dc' : '#e07f70', 1.7); oval(c, 0, 12, 3.4, 2.4, '#e07f70'); break;
     }
   });
 }

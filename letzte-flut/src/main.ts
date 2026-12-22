@@ -3,7 +3,7 @@ import { craft, demolish, eat, interact, place, placeProblem } from './logic/act
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
-import { clearGame, loadGame, loadProfile, recordEscape, recordMission, recordTrip, saveGame, saveProfile, slotOf, takeLetter, toolsFor, type Ending } from './logic/save';
+import { clearGame, loadGame, loadProfile, recordEscape, recordMission, recordTrip, keepPlans, saveGame, saveProfile, slotOf, takeLetter, toolsFor, type Ending } from './logic/save';
 import { nextTrip, startTrip } from './logic/endless';
 import { sinks } from './logic/islands';
 import { startMission, type Level, type MissionId } from './logic/missions';
@@ -13,9 +13,11 @@ import { Renderer } from './render/renderer';
 import { Sound } from './audio';
 import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
 import { award } from './logic/achievements';
-import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showPause, showTrip, showTripEnd } from './ui/panel';
+import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showOffer, showPause, showTrip, showTripEnd } from './ui/panel';
 import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
+import { choosePerk, type PerkId } from './logic/perks';
+import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { BUILD, TEXT } from './texts/de';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -28,7 +30,7 @@ const sound = new Sound(profile.muted);
 const hud = new Hud(chooseSlot);
 
 let game: Game, world: World;
-let mode: 'menu' | 'play' | 'pause' | 'end' = 'menu';
+let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' = 'menu';
 let building: BuildId | null = null;
 let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
@@ -58,6 +60,29 @@ function play() {
   window.focus();
   sound.start();
   sound.setQuiet(false);
+  if (game.offer && game.phase === 'playing') offer(false);
+}
+/** Ein Souvenir aussuchen. Das Spiel wartet. */
+let offeredAt = 0;
+function offer(loot: boolean) {
+  mode = 'choice';
+  offeredAt = performance.now();
+  mouse.down = false;
+  keys.clear();
+  building = null;
+  saveGame(store, game);
+  showOffer(game, loot, choose);
+}
+function choose(id: PerkId | undefined) {
+  // Ein kurzer Riegel, damit ein Klick aus dem Kampf nichts auswählt.
+  if (mode !== 'choice' || !id || performance.now() - offeredAt < 450 || !choosePerk(game, id)) return;
+  $('wahl').hidden = true;
+  mode = 'play';
+  sound.award();
+  hud.toast(`${PERK_TEXT[id].name}: ${PERK_TEXT[id].text}`);
+  saveGame(store, game);
+  (document.activeElement as HTMLElement | null)?.blur();
+  if (game.offer) offer(true);
 }
 const fresh = (island: number) => newGame(island, freshSeed(), profile.plans, toolsFor(profile, island));
 function startNew(island: number) {
@@ -176,7 +201,7 @@ function ending(e: Ending) {
 
 function handle(events: GameEvent[]) {
   if (!events.length) return;
-  renderer.react(events);
+  renderer.react(events, game);
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
@@ -186,11 +211,19 @@ function handle(events: GameEvent[]) {
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
         hud.toast(e.known ? TEXT.planKnown : TEXT.plan(BUILD[e.plan].name));
-        profile.plans = game.plans.filter((p) => p === 'wall' || p === 'trap');
+        profile.plans = keepPlans(game.plans);
         saveProfile(store, profile);
         post();
         break;
       case 'needTool': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needTool(e.tool)); } break;
+      case 'boss': hud.toast(`${BOSS_TEXT[game.islandIndex]} kommt an Land! ${BOSS_HINT[game.islandIndex]}`, true); break;
+      case 'bossDead':
+        hud.toast(TEXT.bossDead);
+        if (e.plan) hud.toast(TEXT.bossPlan);
+        if (!game.mission) profile.plans = keepPlans(game.plans);
+        if (!profile.bosses.includes(game.islandIndex)) profile.bosses.push(game.islandIndex);
+        saveProfile(store, profile);
+        break;
       case 'supplies': hud.toast(TEXT.supplies); post(); break;
       case 'luggage': hud.toast(MISSIONS_TEXT.luggage(e.found, game.mission!.need)); break;
       case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
@@ -201,10 +234,12 @@ function handle(events: GameEvent[]) {
   }
   if (mode !== 'play') return;
   const won = award(profile, game);
-  if (!won.length) return;
-  saveProfile(store, profile);
-  for (const a of won) hud.toast(awardText(a), false, true);
-  sound.award();
+  if (won.length) {
+    saveProfile(store, profile);
+    for (const a of won) hud.toast(awardText(a), false, true);
+    sound.award();
+  }
+  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead'));
 }
 
 function chooseSlot(s: Slot | undefined) {
@@ -235,6 +270,7 @@ addEventListener('resize', () => renderer.resize());
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyM' && !e.repeat) { toggleSound(); return; }
+  if (mode === 'choice') { const n = /^(?:Digit|Numpad)([1-3])$/.exec(e.code); if (n && !e.repeat) choose(game.offer?.[Number(n[1]) - 1]); return; }
   if (e.code === 'Escape' && !e.repeat) {
     if (mode === 'pause') play();
     else if (building) building = null;
@@ -247,6 +283,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat) return;
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
+  else if (e.code === 'KeyR') chooseSlot(SLOTS.find((s) => s.key === 'R' && slotShown(game, s)));
   else if (e.code === 'KeyE') handle(interact(game, world));
   else if (e.code === 'KeyN') callFlood();
   else if (e.code === 'KeyL') toggleLetter();
@@ -286,7 +323,7 @@ function input(): Input {
   const on = (...codes: string[]) => (codes.some((c) => keys.has(c)) ? 1 : 0);
   const i: Input = {
     dx: on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'), dy: on('KeyS', 'ArrowDown') - on('KeyW', 'ArrowUp'),
-    swing: false, aim: null,
+    swing: false, aim: null, dash: !!on('ShiftLeft', 'ShiftRight'),
   };
   const p = game.player;
   if (on('KeyQ')) {
@@ -323,7 +360,10 @@ function frame(now: number) {
   const dt = Math.min(0.1, (now - before) / 1000);
   before = now;
   if (mode === 'play') {
-    rest += dt;
+    // Ein kurzer Stillstand macht starke Treffer spürbar.
+    const hold = renderer.calm ? 0 : Math.min(dt, renderer.freeze);
+    renderer.freeze -= hold;
+    rest += dt - hold;
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }

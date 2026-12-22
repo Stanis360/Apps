@@ -2,6 +2,7 @@ import { MAP, type Item } from '../src/logic/balance';
 import { boatOf, centerOf, prizeOf, craft, demolish, distanceTo, eat, interact, missing, place, placeProblem } from '../src/logic/actions';
 import { clockAt } from '../src/logic/clock';
 import { heightAt, tileHeight } from '../src/logic/island';
+import { choosePerk } from '../src/logic/perks';
 import { tilesOf } from '../src/logic/path';
 import { canRush, depthAt, toggleRush, update, type Input } from '../src/logic/sim';
 import { boatStages, type Game, type World } from '../src/logic/state';
@@ -96,6 +97,7 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
   };
 
   while (g.phase === 'playing' && g.time < limit) {
+    if (g.offer) choosePerk(g, g.offer[0]);
     const p = g.player;
     const clock = clockAt(w.island.def, g.time);
     if (style.shell && g.items.wood >= 2 && (clock.night || (clock.secondsLeft < 12 && clock.day < w.island.def.waves.length - 1) || (shell !== null && g.crabs.some((c) => Math.hypot(c.x - p.x, c.y - p.y) < 6)))) {
@@ -207,6 +209,23 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
       const at = (i: number) => ({ dx: (i % MAP) + 0.5 - p.x, dy: Math.floor(i / MAP) + 0.5 - p.y });
       while (flight.length && Math.hypot(at(flight[0]).dx, at(flight[0]).dy) < 0.15) flight.shift();
       update(g, w, { ...(flight.length ? at(flight[0]) : { dx: 0, dy: 0 }), swing: false, aim: null }, dt);
+      thinkAt = 0;
+      continue;
+    }
+    // Ohne Speer dem Boss ausweichen: Er ist viel langsamer.
+    const giant = style.bare && g.crabs.find((c) => c.kind === 'boss' && !c.leaving && Math.hypot(c.x - p.x, c.y - p.y) < 5);
+    if (giant) {
+      if (g.time >= fleeAt || !flight.length) { fleeAt = g.time + 0.3; flight = flee(); }
+      const at = (i: number) => ({ dx: (i % MAP) + 0.5 - p.x, dy: Math.floor(i / MAP) + 0.5 - p.y });
+      while (flight.length && Math.hypot(at(flight[0]).dx, at(flight[0]).dy) < 0.15) flight.shift();
+      update(g, w, { ...(flight.length ? at(flight[0]) : { dx: 0, dy: 0 }), swing: false, aim: null }, dt);
+      thinkAt = 0;
+      continue;
+    }
+    // Holt der Boss am Strand aus, aus dem Kreis laufen.
+    const slam = w.island.def.look === 'beach' && g.crabs.find((c) => c.castEnd !== undefined && Math.hypot(c.x - p.x, c.y - p.y) < 3.2);
+    if (slam) {
+      update(g, w, { dx: p.x - slam.x || 1, dy: p.y - slam.y, swing: false, aim: null, dash: true }, dt);
       thinkAt = 0;
       continue;
     }

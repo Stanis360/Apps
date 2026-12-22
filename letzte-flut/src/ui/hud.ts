@@ -1,13 +1,14 @@
 import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
 import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
-import { canRush } from '../logic/sim';
+import { canRush, dashWait } from '../logic/sim';
 import { sinks } from '../logic/islands';
 import { progress } from '../logic/missions';
+import { BOSS_TEXT, PERK_TEXT } from '../texts/souvenirs';
 import { MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { heightAt } from '../logic/island';
 import { boatStages, type Game, type World } from '../logic/state';
-import { buildingSprite, itemSprite, toolSprite, type Sprite } from '../render/sprites';
+import { barrelSprite, buildingSprite, itemSprite, perkSprite, toolSprite, type Sprite } from '../render/sprites';
 import { drawFlame } from '../render/figures';
 import { tripSums } from '../logic/endless';
 import { MOTTO, TRIP, type Letter } from '../texts/briefe';
@@ -16,7 +17,7 @@ import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, STAGES, TEXT, TOOL } from '../texts
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const clockText = (s: number) => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
-function icon(s: Sprite, size = 80): HTMLCanvasElement {
+export function icon(s: Sprite, size = 80): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const k = Math.min(size / s.w, size / s.h);
@@ -34,10 +35,10 @@ export function letterParts(l: Letter): HTMLElement[] {
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
 const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'berry', 'meat'];
 
-export type Slot = { key: number; tool: ToolId; build?: undefined } | { key: number; build: BuildId; tool?: undefined };
+export type Slot = { key: number | 'R'; tool: ToolId; build?: undefined } | { key: number | 'R'; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
   ...TOOL_ORDER.map((tool, i) => ({ key: i + 1, tool })),
-  ...BUILD_ORDER.map((build, i) => ({ key: i + 1 + TOOL_ORDER.length, build })),
+  ...BUILD_ORDER.map((build, i) => ({ key: build === 'turret' ? ('R' as const) : i + 1 + TOOL_ORDER.length, build })),
   { key: 0, tool: 'sling' },
   // Liegt auf derselben Taste wie der Speer und löst ihn ab, siehe slotShown.
   { key: 3, tool: 'glass' },
@@ -46,6 +47,7 @@ export const SLOTS: Slot[] = [
 /** Welche Plätze es auf dieser Insel gibt. */
 export function slotShown(g: Game, s: Slot): boolean {
   const glass = g.tools.includes('glass') || (g.tools.includes('spear') && g.islandIndex >= 2);
+  if (s.build === 'turret') return known(g, 'turret');
   if (s.build === 'boat' && g.mission && g.mission.id !== 'rush') return false;
   if (s.tool === 'sling') return g.islandIndex > 0 || g.tools.includes('sling');
   if (s.tool === 'glass') return glass;
@@ -81,6 +83,7 @@ export class Hud {
       name.textContent = text.name;
       tip.append(name, text.info);
       const picture = icon(slot.tool ? toolSprite(slot.tool) : buildingSprite(slot.build!, 1, slot.build === 'boat' ? 3 : 0), 100);
+      if (slot.build === 'turret') { const b = barrelSprite(); picture.getContext('2d')!.drawImage(b.image, 24, 28, 64, 40); }
       if (slot.build === 'fire') drawFlame(picture.getContext('2d')!, 48, 66, 66, 0.4);
       el.append(key, picture, costs, tip);
       el.onmousedown = (e) => e.preventDefault();
@@ -199,6 +202,16 @@ export class Hud {
     for (const [id, v] of [['leben', g.player.health], ['hunger', g.player.hunger]] as const) {
       $(id).style.width = `${v}%`;
       $(id).parentElement!.parentElement!.classList.toggle('knapp', v < 30);
+    }
+    const wait = Math.min(1, (g.time - g.player.dashAt) / dashWait(g));
+    $('rolle').style.width = `${Math.max(0, wait) * 100}%`;
+    const boss = g.crabs.find((q) => q.kind === 'boss');
+    $('boss').hidden = !boss;
+    if (boss) { $('boss-name').textContent = BOSS_TEXT[g.islandIndex]; $('boss-leben').style.width = `${(boss.hp / boss.max!) * 100}%`; }
+    const perks = g.perks.join();
+    if ($('souvenirs').dataset.now !== perks) {
+      $('souvenirs').dataset.now = perks;
+      $('souvenirs').replaceChildren(...g.perks.map((id) => { const s = document.createElement('span'); s.title = `${PERK_TEXT[id].name}: ${PERK_TEXT[id].text}`; s.append(icon(perkSprite(id), 72)); return s; }));
     }
     const food = edible(g), eat = $<HTMLButtonElement>('essen');
     eat.disabled = !food;

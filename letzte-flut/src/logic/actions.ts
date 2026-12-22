@@ -1,6 +1,7 @@
-import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, TURRET, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
+import { has, PERK } from './perks';
 import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
 
 const entries = (c: Cost) => Object.entries(c) as [Item, number][];
@@ -22,12 +23,13 @@ export const towerOf = (g: Game) => g.buildings.find((b) => b.kind === 'tower');
 export const prizeOf = (g: Game) => boatOf(g) ?? towerOf(g);
 export const known = (g: Game, kind: BuildId) => !BUILDS[kind].needsPlan || g.plans.includes(kind);
 
-export type PlaceProblem = 'plan' | 'cost' | 'far' | 'water' | 'blocked' | 'second' | null;
+export type PlaceProblem = 'plan' | 'cost' | 'far' | 'water' | 'blocked' | 'second' | 'many' | null;
 
 export function placeProblem(g: Game, w: World, kind: BuildId, tx: number, ty: number): PlaceProblem {
   const def = BUILDS[kind];
   if (!known(g, kind)) return 'plan';
   if (kind === 'boat' && boatOf(g)) return 'second';
+  if (kind === 'turret' && g.buildings.filter((b) => b.kind === 'turret').length >= TURRET.max) return 'many';
   if (!canPay(g, def.cost)) return 'cost';
   if (Math.hypot(tx + def.w / 2 - g.player.x, ty + def.h / 2 - g.player.y) > 5) return 'far';
   const sea = seaLevel(w.island.def, g.time);
@@ -185,7 +187,7 @@ export function interact(g: Game, w: World): GameEvent[] {
     b.hp = BUILDS.boat.hp;
     mapChanged(w);
   }
-  else b.hp = Math.min(BUILDS[b.kind].hp, b.hp + 40);
+  else b.hp = Math.min(BUILDS[b.kind].hp, b.hp + 40 * (has(g, 'tape') ? PERK.repair : 1));
   return [{ type: 'built', ...centerOf(b) }];
 }
 

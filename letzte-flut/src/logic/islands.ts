@@ -21,6 +21,8 @@ export interface IslandDef {
   lava?: number;
   /** Sekunden zwischen zwei Ausbrüchen, je Tag. */
   eruptions?: number[];
+  /** Kommt in der letzten Nacht, die man überstehen kann, ein Boss? */
+  boss?: boolean;
   daySeconds: number;
   nightSeconds: number;
   counts: { tree: number; rock: number; fiber: number; berry: number; giant: number; thicket: number; obsidian: number };
@@ -34,6 +36,8 @@ export interface IslandDef {
 
 /** Geht die Insel in der letzten Nacht unter? In manchen Missionen kommt vorher Rettung. */
 export const sinks = (def: IslandDef) => def.seaLevels.at(-1)! > def.peak;
+/** Tag, in dessen Nacht der Boss kommt, sonst -1. */
+export const bossNight = (def: IslandDef) => (def.boss ? def.waves.length - (sinks(def) ? 2 : 1) : -1);
 
 export const ISLANDS: IslandDef[] = [
   {
@@ -46,6 +50,7 @@ export const ISLANDS: IslandDef[] = [
     waves: [12, 24, 36],
     frogs: [0, 0, 0],
     brutes: [0, 0, 0],
+    boss: true,
     daySeconds: 130,
     nightSeconds: 60,
     counts: { tree: 150, rock: 70, fiber: 90, berry: 34, giant: 0, thicket: 0, obsidian: 0 },
@@ -63,6 +68,7 @@ export const ISLANDS: IslandDef[] = [
     waves: [10, 16, 22, 30],
     frogs: [2, 5, 8, 12],
     brutes: [0, 0, 0, 0],
+    boss: true,
     daySeconds: 150,
     nightSeconds: 65,
     counts: { tree: 150, rock: 75, fiber: 60, berry: 40, giant: 34, thicket: 110, obsidian: 0 },
@@ -82,6 +88,7 @@ export const ISLANDS: IslandDef[] = [
     brutes: [0, 1, 2, 3, 5],
     lava: 9,
     eruptions: [24, 21, 18, 15, 13],
+    boss: true,
     daySeconds: 160,
     nightSeconds: 70,
     counts: { tree: 170, rock: 95, fiber: 95, berry: 40, giant: 0, thicket: 0, obsidian: 20 },

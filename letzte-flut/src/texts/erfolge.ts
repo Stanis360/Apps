@@ -16,6 +16,8 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   bombs: { name: 'Hot-Stone-Massage', text: `Lass den Vulkan auf einer Insel ${GOALS.bombs} Angreifer erschlagen.` },
   express: { name: 'Expressabreise', text: `Entkomme vom Strand in höchstens ${Math.floor(GOALS.express / 60)}:${String(GOALS.express % 60).padStart(2, '0')} Minuten.` },
   nights: { name: 'Stammgast', text: `Überstehe ${GOALS.nights} Nächte in einem Endlos-Urlaub.` },
+  boss: { name: 'Beschwerde beim Chef', text: 'Besiege einen Boss.' },
+  allbosses: { name: 'Feindliche Übernahme', text: 'Besiege den Boss auf jeder der drei Inseln.' },
   noleak: { name: 'Wasserdicht', text: 'Entkomme aus dem Dschungel, ohne dass dein Boot ein Leck bekommt.' },
   nowalls: { name: 'Freiluftcamping', text: 'Entkomme vom Vulkan, ohne Palisade, Tor, Mauer oder Falle zu bauen.' },
   nofire: { name: 'Kalte Küche', text: `Überstehe die ersten ${GOALS.noFireNights} Nächte eines Endlos-Urlaubs, ohne ein Feuer zu bauen.` },
@@ -27,7 +29,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
 
 export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
 export const SKIN: Record<Slot, Record<string, string>> = {
-  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut' },
+  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone' },
   wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform' },
   sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel' },
   fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },

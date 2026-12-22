@@ -17,6 +17,7 @@ export const BUILD: Record<BuildId, { name: string; info: string }> = {
   boat: { name: 'Bootsgerüst', info: 'Dein Weg von der Insel. Krabben greifen es an.' },
   wall: { name: 'Steinmauer', info: 'Hält dreimal so viel aus wie eine Palisade.' },
   trap: { name: 'Stachelfalle', info: 'Verletzt Krabben, die darüberlaufen. Hält 8 Treffer.' },
+  turret: { name: 'Kokoskanone', info: 'Schießt von selbst auf Angreifer in der Nähe. Höchstens 4 Stück. Den Bauplan hat der erste Boss.' },
   tower: { name: 'Leuchtturm', info: 'Halte ihn, bis das Rettungsschiff kommt.' },
 };
 export const PROBLEM: Record<Exclude<PlaceProblem, null>, string> = {
@@ -26,6 +27,7 @@ export const PROBLEM: Record<Exclude<PlaceProblem, null>, string> = {
   water: 'Hier steht Wasser.',
   blocked: 'Hier ist kein Platz.',
   second: 'Dein Boot liegt schon bereit.',
+  many: 'Mehr als vier Kokoskanonen darfst du nicht aufstellen.',
 };
 export const STAGES = ['Rumpf', 'Mast', 'Segel'];
 export const CAUSE: Record<LossCause, string> = {
@@ -76,6 +78,8 @@ export const TEXT = {
   rushStop: 'N: Doch noch warten',
   rushOn: 'Du rufst die Flut. Noch einmal N hält sie auf.',
   allBeaten: 'Alle besiegt! Der Morgen kommt früher.',
+  bossDead: 'Boss besiegt! Er hat Material und Fleisch dagelassen.',
+  bossPlan: 'Neuer Bauplan: Kokoskanone (Taste R). Den behältst du für immer.',
   fireOut: 'Das Wasser hat ein Lagerfeuer gelöscht.',
   boatLow: (n: number) => `Achtung: Dieser Platz steht nach Nacht ${n} unter Wasser.`,
 };

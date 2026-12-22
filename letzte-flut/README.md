@@ -9,9 +9,11 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | laufen |
+| Umschalt | ausweichen: eine kurze Rolle, dabei unverwundbar |
 | Linksklick halten | schlagen: sammeln und kämpfen (Leertaste zielt selbst) |
 | 1 – 3 | Steinaxt, Spitzhacke, Speer herstellen (auf dem Vulkan auf 3 der Obsidianspeer) |
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |
+| R | Kokoskanone (Bauplan vom ersten Boss) |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, Boot beladen, reparieren, ablegen |
 | N | Flut sofort rufen, noch einmal N hält sie auf |
@@ -26,6 +28,10 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kein Leerlauf:** Mit N läuft der Rest des Tages im Zeitraffer. Sind nachts alle Angreifer besiegt, kommt der Morgen von selbst früher. Vorgespulte Zeit zählt nicht als Spielzeit.
 - **Boot:** Rumpf, Mast, Segel. Für Mast und Segel braucht man Wrackteile, die nach jeder Nacht am Ufer liegen. Deshalb gelingt die Flucht frühestens am letzten Tag.
 - **Krabben** greifen dich und das Boot an. Ein zerbissenes Boot hat ein Leck und muss mit 10 Holz geflickt werden.
+- **Kampf:** Jeder dritte Treffer in schneller Folge ist ein starker Rundumschlag. Die Ausweichrolle hat eine kurze Pause (Balken „Rolle“).
+- **Souvenirs:** Nach jeder Nacht wählt man eines von dreien, etwa Flipflops (schneller) oder Seeigel-Deko (Mauern stechen). Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. Regeln: `src/logic/perks.ts`, Texte: `src/texts/souvenirs.ts`.
+- **Bosse:** In einer der letzten Nächte jeder Insel kommt ein Boss: Direktor Kneifzange (schlägt im roten Kreis zu), Kapellmeister Quaak (spuckt in alle Richtungen), Sicherheitschef Glut (ruft Lavabrocken). Er lässt Material, Fleisch und ein weiteres Souvenir da, der erste auch den Bauplan der Kokoskanone. Wer ihn nicht besiegt, kann trotzdem entkommen.
+- **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.
 - **Nächste Insel:** Wer entkommt, nimmt sein Werkzeug und die Baupläne mit, das Material bleibt zurück. Wer im Dschungel stirbt, beginnt ihn mit dem mitgebrachten Werkzeug neu. Der Strand beginnt immer ohne Werkzeug.
 - **Dschungel:** Urwaldriesen (nur mit Steinaxt) geben Hartholz fürs Boot und die Schleuder. Dickicht versperrt Wege und gibt Fasern.
@@ -67,8 +73,8 @@ Sechs kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jed
 
 ## Erfolge und Aussehen
 
-- 20 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
-- 16 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
+- 22 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.
 

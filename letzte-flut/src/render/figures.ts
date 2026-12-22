@@ -8,7 +8,9 @@ export interface PlayerPose { facing: number; walk: number; moving: boolean; swi
   /** Andere Urlauber: Farbe der Streifen und ein winkender Arm. */
   stripes?: string; wave?: boolean;
   /** Gewähltes Aussehen, sonst Strohhut und Ringelshirt. */
-  hat?: Look['hat']; wear?: Look['wear'] }
+  hat?: Look['hat']; wear?: Look['wear'];
+  /** Ausweichrolle von 0 bis 1, sonst fehlt der Wert. */
+  roll?: number }
 
 /** Kopfbedeckung mit Mitte bei x. */
 function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'], band?: string) {
@@ -34,6 +36,12 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
     poly(c, [x - 7, -38, x + 7, -38, x + 7, -39.6, x - 7, -39.6], '#1e3553');
     poly(c, [x - 4, -39.6, x + 4, -39.6, x + 4, -44, x - 4, -44], '#ffe58a'); oval(c, x, -41.8, 2.2, 1.8, '#fffbe0');
     poly(c, [x - 5.6, -44, x + 5.6, -44, x, -48.5], '#c8432d');
+  } else if (hat === 'crown') {
+    poly(c, [x - 8, -30, x + 8, -30, x + 9.5, -41, x + 4.4, -35.5, x, -42.5, x - 4.4, -35.5, x - 9.5, -41], '#f6c945');
+    poly(c, [x + 2, -30, x + 8, -30, x + 9.5, -41, x + 4.4, -35.5], '#c98f1d');
+    poly(c, [x - 8, -31.5, x + 8, -31.5, x + 8, -28.4, x - 8, -28.4], '#ffe58a');
+    for (const [dx, y, col] of [[-9.5, -41, '#e4573d'], [0, -42.8, '#5fc4d8'], [9.5, -41, '#e4573d']] as const) oval(c, x + dx, y, 1.6, 1.6, col);
+    if (!back) for (const [dx, col] of [[-4.5, '#5fc4d8'], [0, '#e4573d'], [4.5, '#5fc4d8']] as const) oval(c, x + dx + fx, -30, 1.3, 1.2, col);
   } else {
     // Der Stöpsel, falsch herum aufgesetzt.
     poly(c, [x - 7, -29, x + 7, -29, x + 9.5, -38, x - 9.5, -38], '#c8432d');
@@ -49,7 +57,16 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
 export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: PlayerPose) {
   const k = unit / U;
   if (p.depth < 0.35) blob(c, x + 2 * k, y + 2 * k, 11 * k, 5 * k);
-  inked(c, x, y, unit, 1.9, (q) => paintPlayer(q, unit, p));
+  inked(c, x, y, unit, 1.9, (q) => {
+    if (p.roll !== undefined) {
+      // Ein Purzelbaum um die Körpermitte.
+      q.translate(0, -14 * k);
+      q.rotate(p.roll * Math.PI * 2 * (Math.cos(p.facing) < 0 ? -1 : 1));
+      q.scale(0.86, 0.86);
+      q.translate(0, 14 * k);
+    }
+    paintPlayer(q, unit, p);
+  });
   if (p.depth > 0.08) ripple(c, x, y + k, 12 * k, p.walk, p.moving);
 }
 
@@ -199,6 +216,35 @@ function paintCrab(c: Ctx, unit: number, o: CrabPose) {
     oval(c, s * 4 + fx * 1.25, -15 + fy * 1.2, 1.2, 1.5, '#241b2b');
   }
   if (fy >= 0) claws();
+  c.restore();
+}
+
+/** Boss je Landschaft: die bekannte Figur in riesig, mit Krone. cast läuft beim Ausholen von 0 bis 1. */
+export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 'beach' | 'jungle' | 'volcano'; angle: number; time: number; hurt: boolean; biting: number; depth: number; id: number; cast: number }) {
+  const lift = o.cast > 0 ? Math.sin(o.cast * Math.PI * 0.5) : 0, sit = 1 + lift * 0.08, breath = 1 + Math.sin(o.time * 2.2) * 0.012;
+  c.save();
+  c.translate(x, y);
+  c.scale(sit * (2 - breath), sit * breath);
+  const pose = { angle: o.angle, time: o.time * 0.45, hurt: o.hurt, biting: o.cast > 0 ? 0.5 : o.biting, depth: o.depth, health: 1, id: o.id };
+  let top: number, wide: number;
+  if (o.look === 'jungle') {
+    drawFrog(c, 0, 0, unit * 2.7, { angle: o.angle, hurt: o.hurt, puff: lift, air: o.cast > 0 ? 0 : Math.abs(Math.sin(o.time * 3)) * 2, depth: o.depth, health: 1 });
+    top = -1.3; wide = 0.58;
+  } else {
+    drawCrab(c, 0, 0, unit * (o.look === 'volcano' ? 1.75 : 2.75), { ...pose, brute: o.look === 'volcano' });
+    top = o.look === 'volcano' ? -1.36 : -1.06; wide = 0.44;
+  }
+  // Die Krone sitzt zwischen den Augen.
+  const k = (unit * wide) / 16, cx = Math.cos(o.angle) * unit * 0.12, cy = unit * top + Math.sin(o.angle) * unit * 0.1;
+  c.translate(cx, cy);
+  c.rotate(Math.sin(o.time * 2.2) * 0.05);
+  c.scale(k, k);
+  const crown = [-8, 0, 8, 0, 10, -12, 4.6, -5.6, 0, -14, -4.6, -5.6, -10, -12];
+  c.lineJoin = 'round'; c.strokeStyle = '#1d2630'; c.lineWidth = 2.6; c.beginPath();
+  for (let i = 0; i < crown.length; i += 2) c.lineTo(crown[i], crown[i + 1]);
+  c.closePath(); c.stroke();
+  poly(c, crown, '#f6c945'); poly(c, [2, 0, 8, 0, 10, -12, 4.6, -5.6], '#c98f1d'); poly(c, [-8, -2, 8, -2, 8, 1.6, -8, 1.6], '#ffe58a');
+  for (const [dx, dy, col] of [[-10, -12, '#e4573d'], [0, -14, '#5fc4d8'], [10, -12, '#e4573d'], [-4, -0.2, '#5fc4d8'], [4, -0.2, '#e4573d']] as const) oval(c, dx, dy, 1.7, 1.7, col);
   c.restore();
 }
 
