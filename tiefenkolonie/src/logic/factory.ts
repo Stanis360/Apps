@@ -1,4 +1,5 @@
 import { type BaseMap, type OreKind, type ZoneId, ZONES, inMap, isBuildable, oreAt, tileIndex, zoneAt } from './baseMap';
+import { DRILLS, DRILL_ZONE, isDrill, type DrillKind } from './drills';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
@@ -8,7 +9,7 @@ export const DY = [0, 1, 0, -1] as const;
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
 export type StockItem = Item | 'kristallerz' | 'leuchterz';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator';
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 5;
 
@@ -62,7 +63,12 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   hochofen: { size: 2, cost: { eisenbarren: 30, kupferbarren: 10 } },
   kessel: { size: 2, cost: { eisenbarren: 15, kupferbarren: 5 } },
   generator: { size: 2, cost: { eisenbarren: 15, kupferbarren: 10 } },
+  bohrer1: { size: 2, cost: DRILLS.bohrer1.cost },
+  bohrer2: { size: 2, cost: DRILLS.bohrer2.cost },
 };
+
+/** Takte je Stück bei so vielen Stück pro Minute. */
+export const drillTicks = (perMin: number) => Math.round(60000 / TICK_MS / perMin);
 
 /** Welche Schmiede gehört zu welcher Ausrüstung, und was sammelt sie? */
 export const FORGES: Record<GearKind, { kind: Kind; item: Item; base: number }> = {
@@ -151,7 +157,7 @@ export function mineOre(f: Factory, b: Building): OreKind {
 /** Was die Mine aus dem Erzfeld holt. */
 export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfererz', kohle: 'kohle' };
 
-export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' };
+export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' | 'nurOst' | 'schonDa' };
 export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
 export type CoreCheck = { ok: true } | { ok: false; reason: 'keineMaschine' | 'maxStufe' | 'zuTeuer' };
 export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
@@ -212,6 +218,12 @@ export class Factory {
     for (let dy = 0; dy < s; dy++) {
       for (let dx = 0; dx < s; dx++) if (!isBuildable(this.map, x + dx, y + dy)) return { ok: false, reason: 'rand' };
     }
+    if (isDrill(kind)) {
+      for (let dy = 0; dy < s; dy++) {
+        for (let dx = 0; dx < s; dx++) if (zoneAt(this.map, x + dx, y + dy)?.id !== DRILL_ZONE) return { ok: false, reason: 'nurOst' };
+      }
+      if (this.has(kind)) return { ok: false, reason: 'schonDa' };
+    }
     for (let dy = 0; dy < s; dy++) {
       for (let dx = 0; dx < s; dx++) {
         if (!this.isOpen(x + dx, y + dy)) return { ok: false, reason: 'gesperrt' };
@@ -224,6 +236,12 @@ export class Factory {
       if (this.stock[k] < n) return { ok: false, reason: 'zuTeuer' };
     }
     return { ok: true };
+  }
+
+  /** Steht mindestens ein Gebäude dieser Art? */
+  has(kind: Kind): boolean {
+    for (const b of this.byId.values()) if (b.kind === kind) return true;
+    return false;
   }
 
   /** Platz je Sorte auf der aktuellen Lager-Stufe. */
@@ -355,6 +373,7 @@ export class Factory {
     for (const b of this.byId.values()) {
       if (b.kind === 'band') belts.push(b);
       else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank' || b.kind === 'hochofen') this.runMachine(b);
+      else if (isDrill(b.kind)) this.runDrill(b, b.kind);
     }
     for (const b of belts) if (b.slot) b.slot.age++;
     // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
@@ -457,6 +476,14 @@ export class Factory {
     if (b.progress < ticks * PROGRESS_SCALE) return false;
     b.progress -= ticks * PROGRESS_SCALE;
     return true;
+  }
+
+  /** Bohrer: festes Tempo, ohne Strom und Band; der Fund geht direkt ins Lager. */
+  private runDrill(b: Building, kind: DrillKind) {
+    const { item, perMin } = DRILLS[kind];
+    if (++b.progress < drillTicks(perMin)) return;
+    b.progress = 0;
+    this.stock[item]++;
   }
 
   private runMachine(b: Building) {

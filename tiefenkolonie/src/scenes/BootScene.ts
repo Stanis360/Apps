@@ -338,6 +338,18 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.visor);
       bolt(g, 22, 16, 1.3);
     });
+    // Bohrer für alte Schichten: dunkler Schacht, Bohrkopf mit Rillen, Kristall in der Farbe des Fundes
+    for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow]] as const) {
+      machine(key, COLORS.drill, (g) => {
+        g.fillStyle(ink).fillCircle(32, 34, 23);
+        g.fillStyle(0x3a2a55).fillCircle(32, 34, 19);
+        g.fillStyle(ink).fillRect(20, 8, 24, 13).fillTriangle(17, 20, 47, 20, 32, 53);
+        g.fillStyle(0xd9d9e8).fillRect(23, 11, 18, 8).fillTriangle(22, 23, 42, 23, 32, 46);
+        g.lineStyle(3, ink).lineBetween(24, 31, 41, 26).lineBetween(28, 38, 38, 34);
+        g.fillStyle(ink).fillTriangle(48, 36, 39, 48, 57, 48).fillTriangle(39, 47, 57, 47, 48, 58);
+        g.fillStyle(find).fillTriangle(48, 40, 43, 47, 53, 47).fillTriangle(43, 47, 53, 47, 48, 54);
+      });
+    }
     // Strom: gelbes Glühen unter der Maschine und kleiner Blitz
     tex('stromglow', 120, 120, (g) => {
       for (let r = 60; r > 28; r -= 4) g.fillStyle(COLORS.visor, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);
