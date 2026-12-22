@@ -89,8 +89,9 @@ public final class OrbitMath {
 
     // ---- Sonnensystem
 
-    public static double starBlocksPerSecond(int nova, int richness, int orbitUpgrades) {
-        return 40 * novaFactor(nova) * (1 + 0.1 * richness) * (1 + 0.25 * orbitUpgrades);
+    public static double starBlocksPerSecond(int nova, int richness, int tier, int orbitUpgrades) {
+        double size = Math.pow(PlanetMath.radius(tier) / (double) PlanetMath.radius(PlanetMath.MAX_TIER), 2);
+        return 40 * size * novaFactor(nova) * (1 + 0.1 * richness) * (1 + 0.25 * orbitUpgrades);
     }
 
     public static double starMassPerSecond(int planets, int orbitUpgrades) {

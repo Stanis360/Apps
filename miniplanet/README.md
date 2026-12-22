@@ -72,7 +72,7 @@ Danach liegt im Anker Beute aus 20.000 Erzblöcken (jede weitere Supernova 10.00
 
 ## Dein eigenes Sonnensystem
 
-1. Leere **Planetenkapsel** in den mittleren Einzelplatz eines Ankers legen. Sie fängt den ausgewachsenen Planeten samt Hitze, Druck, Erzader-Upgrades und Supernova-Stufe ein. Das geht erst nach der ersten Supernova. Der Kern bleibt im Anker, der nächste Planet wächst sofort nach.
+1. Leere **Planetenkapsel** in den mittleren Einzelplatz eines Ankers legen. Sie fängt den ausgewachsenen Planeten samt Hitze, Druck, Erzader-Upgrades und Supernova-Stufe ein. Das geht erst nach der ersten Supernova (für Modpacks abschaltbar mit `capsule_needs_nova = false`, dann passt jeder ausgewachsene Planet hinein und liefert je nach Kernstufe weniger). Der Kern bleibt im Anker, der nächste Planet wächst sofort nach.
 2. **Sonnenwiege** bauen, 26 Blöcke darüber und ringsum viel Platz lassen. Mit 100.000 Masse füttern, dann zündet die Sonne.
 3. Bis zu 6 volle Kapseln einlegen. Die Planeten kreisen sichtbar um die Sonne und liefern Erz, ohne dass ein Block abgebaut werden muss. Jeder braucht dafür 50 Masse pro Sekunde.
 

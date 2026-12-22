@@ -78,6 +78,7 @@
   "item.miniplanet.star_remnant.hint": "Only left behind by a supernova.",
   "item.miniplanet.planet_capsule": "Empty Planet Capsule",
   "item.miniplanet.planet_capsule.hint": "Put it into the anchor. Captures a fully grown core tier 5 planet that has been through a supernova. The core stays in the anchor.",
+  "item.miniplanet.planet_capsule.hint_any": "Put it into the anchor. Captures any fully grown planet. Bigger planets yield more in the solar system. The core stays in the anchor.",
   "item.miniplanet.planet_capsule.full": "Planet Capsule",
   "item.miniplanet.planet_capsule.full.hint": "Put it into a star cradle.",
   "item.miniplanet.copper_plate": "Copper Shell Plate",

@@ -19,6 +19,19 @@ final class LaserRenderer implements BlockEntityRenderer<LaserBlockEntity> {
         }
         Vec3 end = Vec3.atCenterOf(target.subtract(laser.getBlockPos()));
         Beam.draw(pose, buffers, laser.getLevel(), partialTick, MUZZLE, end, laser.tier().color, 0.06f);
+        // Glühender Einschlag und ein Schimmer an der Mündung.
+        float flicker = 0.8f + 0.2f * (float) Math.sin((laser.getLevel().getGameTime() % 24000 + partialTick) * 1.3 + target.hashCode() % 7);
+        Vec3 surface = end.subtract(end.subtract(MUZZLE).normalize().scale(0.8));
+        glow(pose, buffers, surface, 1.5f * flicker, laser.tier().color);
+        glow(pose, buffers, surface, 0.6f * flicker, 0xFFFFFF);
+        glow(pose, buffers, MUZZLE, 0.45f, laser.tier().color);
+    }
+
+    private static void glow(PoseStack pose, MultiBufferSource buffers, Vec3 at, float radius, int color) {
+        pose.pushPose();
+        pose.translate(at.x, at.y, at.z);
+        Glow.spark(pose, buffers, radius, color, 0.9f);
+        pose.popPose();
     }
 
     @Override

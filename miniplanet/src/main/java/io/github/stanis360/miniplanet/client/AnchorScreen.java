@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
@@ -42,8 +41,7 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
         super.init();
         heat = addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, 95, "gui.miniplanet.heat", anchor.heat(), AnchorMenu::heatButton));
         pressure = addRenderableWidget(new SettingSlider(leftPos + 108, topPos + 85, 95, "gui.miniplanet.pressure", anchor.pressure(), AnchorMenu::pressureButton));
-        addRenderableWidget(Button.builder(Component.translatable("gui.miniplanet.map"), b -> setShowMap(!showMap))
-                .bounds(leftPos + 88, topPos + 4, 34, 13).build());
+        addRenderableWidget(new PanelButton(leftPos + 88, topPos + 4, 34, 13, Component.translatable("gui.miniplanet.map"), () -> setShowMap(!showMap)));
         setShowMap(showMap);
     }
 

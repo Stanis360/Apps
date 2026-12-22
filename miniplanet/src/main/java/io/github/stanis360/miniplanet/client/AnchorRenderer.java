@@ -1,6 +1,7 @@
 package io.github.stanis360.miniplanet.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import io.github.stanis360.miniplanet.PlanetConfig;
 import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -10,6 +11,8 @@ import net.minecraft.world.phys.Vec3;
 
 final class AnchorRenderer implements BlockEntityRenderer<AnchorBlockEntity> {
     private static final int COLOR = 0xFF6BE6FF;
+    private static final float CLOUDS_FROM = 0.7f;
+    private static final int CLOUDS_MIN_RADIUS = 4;
 
     @Override
     public void render(AnchorBlockEntity anchor, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
@@ -27,6 +30,25 @@ final class AnchorRenderer implements BlockEntityRenderer<AnchorBlockEntity> {
         double grownRadius = Math.cbrt(anchor.grownCells() * 3 / (4 * Math.PI));
         double top = PlanetConfig.PLANET_HEIGHT.get() + 0.5 - Math.max(0, grownRadius - 0.6);
         Beam.draw(pose, buffers, anchor.getLevel(), partialTick, new Vec3(0.5, 0.9, 0.5), new Vec3(0.5, top, 0.5), COLOR, 0.09f);
+        pose.pushPose();
+        pose.translate(0.5, PlanetConfig.PLANET_HEIGHT.get() + 0.5, 0.5);
+        renderAir(anchor, partialTick, pose, buffers, (float) grownRadius);
+        pose.popPose();
+    }
+
+    /** Dunstrand in der Farbe des Klimas und Wolken, sobald der Planet fast ausgewachsen ist. */
+    private static void renderAir(AnchorBlockEntity anchor, float partialTick, PoseStack pose, MultiBufferSource buffers, float radius) {
+        double heat = anchor.grownHeat();
+        float daylight = Glow.daylight(anchor.getLevel(), partialTick);
+        int air = heat < 15 ? 0xCFEAFF : heat < 45 ? 0x7CC0FF : heat < 70 ? 0xFFC890 : 0xFF6A2A;
+        float grown = anchor.grownCells() / (float) anchor.cellCount();
+        Glow.halo(pose, buffers, GlowTypes.HAZE, radius + 0.4f, radius + 1 + 3 * grown, heat < 70 ? VoxelBall.shade(air, daylight) : air, 0.5f * grown);
+        float density = Math.clamp((grown - CLOUDS_FROM) / 0.2f, 0, 1);
+        if (density > 0 && !Clouds.isCovered(anchor.getBlockPos(), anchor.getLevel().getGameTime()) && anchor.radius() >= CLOUDS_MIN_RADIUS) {
+            double time = anchor.getLevel().getGameTime() % 1_728_000 + partialTick;
+            pose.mulPose(Axis.YP.rotationDegrees((float) (time * 0.06 % 360)));
+            Clouds.draw(pose, buffers, anchor.radius(), VoxelBall.shade(heat < 70 ? 0xFFFFFF : 0x5A4A48, daylight * daylight), density * (heat < 70 ? 0.6f : 0.7f));
+        }
     }
 
     /** Der Kern glüht beim Zusammenfallen auf, dann rast eine Leuchtwelle nach außen und verblasst. */
@@ -35,17 +57,9 @@ final class AnchorRenderer implements BlockEntityRenderer<AnchorBlockEntity> {
         pose.pushPose();
         pose.translate(0.5, PlanetConfig.PLANET_HEIGHT.get() + 0.5, 0.5);
         if (left > 0) {
-            float charge = 1 - left / AnchorBlockEntity.NOVA_COLLAPSE;
-            float shake = (float) Math.sin(left * 1.7) * 0.2f * charge;
-            Shapes3D.softGlow(pose, buffers, 1 + 2 * charge + shake, 2 + 5 * charge + shake, 0xFFE9A0, 0.4f + 0.6f * charge, 6);
-            Shapes3D.softGlow(pose, buffers, anchor.radius() * (1.2f - 0.6f * charge), anchor.radius() * (1.6f - 0.7f * charge) + shake, 0xFF9A3C, 0.4f, 5);
+            NovaEffect.collapse(pose, buffers, 1 - left / AnchorBlockEntity.NOVA_COLLAPSE, left, anchor.radius());
         } else {
-            float fade = Math.max(0, 1 + left / AnchorBlockEntity.NOVA_AFTERGLOW);
-            float wave = 1 - fade;
-            float front = 3 + 34 * (float) Math.sqrt(wave);
-            Shapes3D.softGlow(pose, buffers, front * 0.8f, front, 0xFFE9A0, 0.7f * fade, 6);
-            Shapes3D.softGlow(pose, buffers, 2 + 16 * wave, 4 + 24 * wave, 0xFF7A3C, 0.8f * fade, 8);
-            Shapes3D.softGlow(pose, buffers, 3 * fade, 2 + 8 * fade, 0xFFFFFF, 1.6f * fade, 8);
+            NovaEffect.burst(pose, buffers, Math.clamp(-left / AnchorBlockEntity.NOVA_AFTERGLOW, 0, 1));
         }
         pose.popPose();
     }
@@ -62,6 +76,6 @@ final class AnchorRenderer implements BlockEntityRenderer<AnchorBlockEntity> {
 
     @Override
     public AABB getRenderBoundingBox(AnchorBlockEntity anchor) {
-        return new AABB(anchor.getBlockPos()).expandTowards(0, PlanetConfig.PLANET_HEIGHT.get(), 0).inflate(anchor.isNova() ? 40 : 0);
+        return new AABB(anchor.getBlockPos()).expandTowards(0, PlanetConfig.PLANET_HEIGHT.get(), 0).inflate(anchor.isNova() ? NovaEffect.RANGE : anchor.radius() + 5);
     }
 }

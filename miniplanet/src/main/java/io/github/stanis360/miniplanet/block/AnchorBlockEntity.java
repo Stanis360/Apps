@@ -418,10 +418,18 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         return grownCells() >= cellCount() * OrbitMath.GROWN_ENOUGH;
     }
 
+    private boolean fits(ItemStack special) {
+        boolean biggest = coreTier() >= PlanetMath.MAX_TIER;
+        if (special.is(ModContent.NOVA_IGNITER)) {
+            return biggest;
+        }
+        return biggest && nova > 0 || !PlanetConfig.CAPSULE_NEEDS_NOVA.get();
+    }
+
     /** Zündet oder verkapselt von selbst, sobald alles passt. So geht auch das vollautomatisch. */
     private void useSpecialItem(ServerLevel server) {
         ItemStack special = items.getStackInSlot(SPECIAL_SLOT);
-        if (special.isEmpty() || coreTier() < PlanetMath.MAX_TIER || loot.isFull() || !isGrownEnough()) {
+        if (special.isEmpty() || !fits(special) || loot.isFull() || !isGrownEnough()) {
             return;
         }
         checkAllCells(server);
@@ -439,9 +447,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
                 server.playSound(null, center(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.BLOCKS, 8, 0.6f);
                 setChanged();
             }
-        } else if (nova > 0) {
+        } else {
             ItemStack capsule = ModContent.CAPSULE.toStack();
-            capsule.set(ModContent.PLANET_DATA, new PlanetData((int) Math.round(grownHeat), (int) Math.round(grownPressure), upgrades(UpgradeType.RICHNESS), nova));
+            capsule.set(ModContent.PLANET_DATA, new PlanetData((int) Math.round(grownHeat), (int) Math.round(grownPressure), upgrades(UpgradeType.RICHNESS), nova, coreTier()));
             items.extractItem(SPECIAL_SLOT, 1, false);
             loot.add(capsule, 1);
             removeCells(server, 0);

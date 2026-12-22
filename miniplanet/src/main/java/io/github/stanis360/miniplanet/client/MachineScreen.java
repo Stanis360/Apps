@@ -1,5 +1,7 @@
 package io.github.stanis360.miniplanet.client;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
 import io.github.stanis360.miniplanet.block.MachineBlockEntity;
 import io.github.stanis360.miniplanet.block.OrbitBlockEntity;
@@ -14,9 +16,12 @@ import java.util.List;
 import java.util.Locale;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 
 /** Anzeige für Orbitstation, Schalensteuerung und Sonnenwiege. */
 public final class MachineScreen extends PanelScreen<MachineMenu> {
@@ -24,7 +29,6 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
     private static final int VIEW_Y = 20;
     private static final int VIEW_SIZE = 60;
     private static final int[] MOON_COLORS = {0xFF9CCBFF, 0xFFFF7A3C, 0xFF7DC45A, 0xFFB98CFF};
-    private static final int[] PLATE_COLORS = {0xFFD9774A, 0xFFF2C84B, 0xFF6BE6E0, 0xFFFFF1B8};
 
     private final MachineBlockEntity machine;
 
@@ -59,17 +63,26 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
         return Util.getMillis() / 1000.0 / periodSeconds * Math.PI * 2 + offset;
     }
 
-    private static void ball(GuiGraphics g, double cx, double cy, double radius, int color) {
-        for (int py = (int) Math.floor(-radius); py <= radius; py++) {
-            for (int px = (int) Math.floor(-radius); px <= radius; px++) {
-                if (px * px + py * py <= radius * radius + 0.5) {
-                    float shade = 1 - (px + py + (float) radius) / (float) (radius * 6);
-                    int x = (int) cx + px;
-                    int y = (int) cy + py;
-                    g.fill(x, y, x + 1, y + 1, 0xFF000000 | mix(color, color, 0, shade));
-                }
-            }
-        }
+    /** Zeichnet einen Himmelskörper auf einer waagerechten Bahn, er verschwindet hinter der Mitte. */
+    private static void circling(PoseStack pose, MultiBufferSource buffers, VoxelBall.Mesh mesh, double angle, float distance, float size) {
+        pose.pushPose();
+        pose.translate(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
+        spinning(pose, buffers, mesh, size);
+        pose.popPose();
+    }
+
+    private static void spinning(PoseStack pose, MultiBufferSource buffers, VoxelBall.Mesh mesh, float size) {
+        pose.pushPose();
+        pose.mulPose(Axis.YP.rotation((float) angle(24, 0)));
+        VoxelBall.draw(pose, buffers, mesh, size, STAGE_LIGHT, 0.35f, 0xFFFFFF);
+        pose.popPose();
+    }
+
+    private static VoxelBall.Mesh planetOf(MachineBlockEntity machine, @Nullable BlockPos anchorPos) {
+        boolean known = machine.getLevel() != null && anchorPos != null;
+        return known && machine.getLevel().getBlockEntity(anchorPos) instanceof AnchorBlockEntity anchor
+                ? Landscapes.planet(Landscapes.climate(anchor.grownHeat(), anchor.grownPressure()))
+                : Landscapes.planet(Landscapes.Climate.EARTH);
     }
 
     private void status(GuiGraphics g, int y, String key, boolean good) {
@@ -83,16 +96,23 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
     // ---------------------------------------------------------------- Orbitstation
 
     private void renderOrbit(GuiGraphics g, OrbitBlockEntity orbit, int x, int y) {
-        double cx = x + VIEW_SIZE / 2.0;
-        double cy = y + VIEW_SIZE / 2.0;
         int segments = orbit.items().getStackInSlot(OrbitBlockEntity.RING_SLOT).getCount();
-        for (int i = 0; i < segments * 4; i++) {
-            double a = angle(30, i * Math.PI * 2 / (segments * 4));
-            int px = (int) (cx + Math.cos(a) * 16);
-            int py = (int) (cy + Math.sin(a) * 6);
-            g.fill(px, py, px + 1, py + 1, 0xFFBFB6A0);
-        }
-        ball(g, cx, cy, 9, 0xFF6E8B4E);
+        stage(g, x, y, VIEW_SIZE, 1.3f, (pose, buffers) -> {
+            spinning(pose, buffers, planetOf(orbit, orbit.anchorPos()), 7.5f);
+            for (int i = 0; i < OrbitBlockEntity.MOONS; i++) {
+                ItemStack stack = orbit.moon(i);
+                if (!stack.isEmpty()) {
+                    circling(pose, buffers, Landscapes.moon(OrbitBlockEntity.type(stack)), angle(9 + 3 * i, i * Math.PI / 2), 16 + i * 2, 1.9f + 0.3f * MoonItem.data(stack).level());
+                }
+            }
+            float full = segments / (float) OrbitMath.MAX_RING_SEGMENTS;
+            pose.mulPose(Axis.ZP.rotationDegrees(-16));
+            for (int i = 0; i + 1 < OrbitRenderer.DUST.length; i++) {
+                Glow.band(pose, buffers, GlowTypes.HAZE, OrbitRenderer.DUST[i][0], OrbitRenderer.DUST[i + 1][0],
+                        Glow.argb(OrbitRenderer.DUST[i][1] * full * 1.6f, OrbitRenderer.DUST_COLORS[i]),
+                        Glow.argb(OrbitRenderer.DUST[i + 1][1] * full * 1.6f, OrbitRenderer.DUST_COLORS[i + 1]), false);
+            }
+        });
         for (int i = 0; i < OrbitBlockEntity.MOONS; i++) {
             ItemStack stack = orbit.moon(i);
             if (stack.isEmpty()) {
@@ -101,8 +121,6 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
             }
             MoonData data = MoonItem.data(stack);
             int color = MOON_COLORS[OrbitBlockEntity.type(stack).ordinal()];
-            double a = angle(6 + 2 * i, i * Math.PI / 2);
-            ball(g, cx + Math.cos(a) * 23, cy + Math.sin(a) * 23, 1 + data.level() * 0.6, color);
             Component progress = data.level() >= OrbitMath.MAX_MOON_LEVEL
                     ? Component.translatable("gui.miniplanet.orbit.max", stack.getHoverName())
                     : Component.translatable("gui.miniplanet.orbit.moon", stack.getHoverName(), data.level(),
@@ -117,21 +135,12 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
     // ---------------------------------------------------------------- Planetenschale
 
     private void renderShell(GuiGraphics g, ShellBlockEntity shell, int x, int y) {
-        double cx = x + VIEW_SIZE / 2.0;
-        double cy = y + VIEW_SIZE / 2.0;
-        ball(g, cx, cy, 12, 0xFF6E8B4E);
-        int[] counts = shell.plateCounts();
-        int index = 0;
         boolean hot = shell.status() == ShellBlockEntity.Status.OVERHEATED;
-        for (int sort = 0; sort < counts.length; sort++) {
-            for (int i = 0; i < counts[sort] && index < OrbitMath.SHELL_PLATES; i++, index++) {
-                double a = Math.PI / 2 + (index % 2 == 0 ? 1 : -1) * (index / 2 + 0.5) * Math.PI * 2 / OrbitMath.SHELL_PLATES;
-                double r = 18 + (100 - shell.closed()) * 0.07;
-                int px = (int) (cx + Math.cos(a) * r);
-                int py = (int) (cy + Math.sin(a) * r);
-                g.fill(px, py, px + 2, py + 2, hot ? 0xFFFF5A3C : PLATE_COLORS[sort]);
-            }
-        }
+        stage(g, x, y, VIEW_SIZE, 2, (pose, buffers) -> {
+            spinning(pose, buffers, planetOf(shell, shell.anchorPos()), 7.5f);
+            pose.mulPose(Axis.YP.rotation((float) angle(40, 0)));
+            ShellRenderer.drawPlates(pose, buffers, shell, 7.5f + ShellRenderer.GAP, STAGE_LIGHT);
+        });
         bar(g, 20, Component.translatable("gui.miniplanet.shell.power", number(shell.perTick())),
                 shell.energy() / (double) ShellBlockEntity.CAPACITY, 0xFFFFD65C);
         double heat = shell.temperature();
@@ -148,23 +157,23 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
     // ---------------------------------------------------------------- Sonnenwiege
 
     private void renderStar(GuiGraphics g, StarBlockEntity star, int x, int y) {
-        double cx = x + VIEW_SIZE / 2.0;
-        double cy = y + VIEW_SIZE / 2.0;
         double lit = star.ignition();
-        ball(g, cx, cy, 2 + 6 * lit, 0xFF000000 | mix(0x6B3A2A, 0xFFD54A, (float) lit, 1));
         List<PlanetData> planets = star.planets();
-        for (int i = 0; i < planets.size(); i++) {
-            double a = angle(4 + 3 * i, i * 1.7);
-            double r = 11 + i * 3.2;
-            ball(g, cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.6, 0xFF000000 | mix(0x5FA8E0, 0xD9502B, planets.get(i).heat() / 100f, 1));
-        }
+        stage(g, x, y, VIEW_SIZE, 1.1f, (pose, buffers) -> {
+            VoxelBall.draw(pose, buffers, Landscapes.sun(), 2 + 4 * (float) lit, null, 1, StarRenderer.fire((float) lit));
+            for (int i = 0; i < planets.size(); i++) {
+                float distance = 9.5f + i * 3.1f;
+                Glow.band(pose, buffers, GlowTypes.HAZE, distance - 0.2f, distance + 0.2f, 0x60FFE2B0, 0x60FFE2B0, false);
+                circling(pose, buffers, Landscapes.planet(Landscapes.climate(planets.get(i))), angle(7 + 4 * i, i * 1.7), distance, 1.9f);
+            }
+        });
         bar(g, 20, Component.translatable("gui.miniplanet.mass", number(star.mass()), number(StarBlockEntity.MASS_CAPACITY)),
                 star.mass() / (double) StarBlockEntity.MASS_CAPACITY, 0xFFB98A5A);
         if (lit < 1) {
             bar(g, 37, Component.translatable("gui.miniplanet.star.ignition", (int) (lit * 100)), lit, 0xFFFFB13B);
         } else {
             double perSecond = planets.stream()
-                    .mapToDouble(p -> OrbitMath.starBlocksPerSecond(p.nova(), p.richness(), star.speedUpgrades())).sum();
+                    .mapToDouble(p -> OrbitMath.starBlocksPerSecond(p.nova(), p.richness(), p.tier(), star.speedUpgrades())).sum();
             line(g, 37, Component.translatable("gui.miniplanet.star.rate", number(Math.round(perSecond))), TEXT);
         }
         line(g, 54, Component.translatable("gui.miniplanet.star.planets", planets.size(), OrbitMath.STAR_PLANETS), TEXT);

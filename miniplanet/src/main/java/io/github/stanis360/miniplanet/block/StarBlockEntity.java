@@ -7,6 +7,7 @@ import io.github.stanis360.miniplanet.data.PlanetOres;
 import io.github.stanis360.miniplanet.item.CapsuleItem;
 import io.github.stanis360.miniplanet.item.PlanetData;
 import io.github.stanis360.miniplanet.logic.OrbitMath;
+import io.github.stanis360.miniplanet.logic.PlanetMath;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -113,8 +114,10 @@ public final class StarBlockEntity extends MachineBlockEntity {
 
     /** Verteilt die Ausbeute einer Sekunde nach den Erzanteilen und merkt sich Bruchteile, statt einzeln zu würfeln. */
     private void produce(ServerLevel server, PlanetData planet) {
-        double blocks = OrbitMath.starBlocksPerSecond(planet.nova(), planet.richness(), speedUpgrades()) * PlanetConfig.STAR_SPEED.get();
-        for (PlanetOres.Share share : PlanetOres.INSTANCE.shares(STAR_TIER, 1, planet.heat(), planet.pressure())) {
+        double blocks = OrbitMath.starBlocksPerSecond(planet.nova(), planet.richness(), planet.tier(), speedUpgrades()) * PlanetConfig.STAR_SPEED.get();
+        // Nur ausgewachsene Planeten der höchsten Stufe geben die Erze, die es allein im Sonnensystem gibt.
+        int oreTier = planet.tier() >= PlanetMath.MAX_TIER ? STAR_TIER : planet.tier();
+        for (PlanetOres.Share share : PlanetOres.INSTANCE.shares(oreTier, 1, planet.heat(), planet.pressure())) {
             double amount = fractions.getOrDefault(share.block(), 0.0) + blocks * share.chance();
             int whole = (int) amount;
             fractions.put(share.block(), amount - whole);

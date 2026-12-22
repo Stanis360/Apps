@@ -12,6 +12,7 @@ public final class PlanetConfig {
     public static final ModConfigSpec.DoubleValue MOON_SPEED;
     public static final ModConfigSpec.DoubleValue SHELL_POWER;
     public static final ModConfigSpec.DoubleValue STAR_SPEED;
+    public static final ModConfigSpec.BooleanValue CAPSULE_NEEDS_NOVA;
     public static final ModConfigSpec SPEC;
 
     static {
@@ -34,6 +35,9 @@ public final class PlanetConfig {
                 .defineInRange("shell_power", 1.0, 0, 1000);
         STAR_SPEED = b.comment("Multiplikator auf die Ausbeute des Sonnensystems")
                 .defineInRange("star_speed", 1.0, 0, 100);
+        CAPSULE_NEEDS_NOVA = b.comment("true: Nur Planeten der Kernstufe 5 mit mindestens einer Supernova passen in die Planetenkapsel.",
+                        "false: Jeder ausgewachsene Planet passt hinein, kleine Planeten liefern im Sonnensystem entsprechend weniger.")
+                .define("capsule_needs_nova", true);
         SPEC = b.build();
     }
 

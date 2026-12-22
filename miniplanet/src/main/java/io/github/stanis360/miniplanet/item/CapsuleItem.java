@@ -1,6 +1,7 @@
 package io.github.stanis360.miniplanet.item;
 
 import io.github.stanis360.miniplanet.ModContent;
+import io.github.stanis360.miniplanet.PlanetConfig;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -31,7 +32,7 @@ public final class CapsuleItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         PlanetData data = stack.get(ModContent.PLANET_DATA);
         if (data == null) {
-            lines.add(Component.translatable(getDescriptionId() + ".hint").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable(getDescriptionId() + (PlanetConfig.SPEC.isLoaded() && !PlanetConfig.CAPSULE_NEEDS_NOVA.get() ? ".hint_any" : ".hint")).withStyle(ChatFormatting.GRAY));
         } else {
             lines.add(Component.translatable("tooltip.miniplanet.capsule", data.heat(), data.pressure()).withStyle(ChatFormatting.AQUA));
             lines.add(Component.translatable("tooltip.miniplanet.capsule.power", data.richness(), data.nova()).withStyle(ChatFormatting.GRAY));

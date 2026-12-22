@@ -2,6 +2,7 @@ package io.github.stanis360.miniplanet.test;
 
 import io.github.stanis360.miniplanet.MiniPlanet;
 import io.github.stanis360.miniplanet.ModContent;
+import io.github.stanis360.miniplanet.PlanetConfig;
 import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
 import io.github.stanis360.miniplanet.block.LaserTier;
 import io.github.stanis360.miniplanet.block.OrbitBlockEntity;
@@ -219,6 +220,27 @@ public final class PlanetGameTests {
         });
     }
 
+    /** Eigene Gruppe, weil die Einstellung für den ganzen Server gilt. */
+    @GameTest(template = "empty", batch = "capsule_setting")
+    public static void capsuleTakesAnyPlanetWhenAllowed(GameTestHelper helper) {
+        PlanetConfig.CAPSULE_NEEDS_NOVA.set(false);
+        AnchorBlockEntity anchor = placeAnchor(helper, 1);
+        anchor.growFully(helper.getLevel());
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.CAPSULE.toStack());
+        helper.runAfterDelay(25, () -> {
+            PlanetConfig.CAPSULE_NEEDS_NOVA.set(true);
+            PlanetData data = null;
+            IItemHandler out = anchor.automationItems();
+            for (int i = 0; i < out.getSlots(); i++) {
+                if (out.getStackInSlot(i).has(ModContent.PLANET_DATA)) {
+                    data = out.getStackInSlot(i).get(ModContent.PLANET_DATA);
+                }
+            }
+            helper.assertTrue(data != null && data.tier() == 1 && data.nova() == 0, "Kapsel: " + data);
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty", timeoutTicks = 500)
     public static void moonsDeliverGrowAndBoost(GameTestHelper helper) {
         AnchorBlockEntity anchor = placeAnchor(helper, 5);
@@ -298,7 +320,7 @@ public final class PlanetGameTests {
         StarBlockEntity star = helper.getBlockEntity(pos);
         helper.assertTrue(!star.items().isItemValid(StarBlockEntity.FIRST_PLANET_SLOT, ModContent.CAPSULE.toStack()), "Leere Kapsel darf nicht hinein");
         ItemStack capsule = ModContent.CAPSULE.toStack();
-        capsule.set(ModContent.PLANET_DATA, new PlanetData(35, 26, 4, 4));
+        capsule.set(ModContent.PLANET_DATA, new PlanetData(35, 26, 4, 4, 5));
         for (int i = 0; i < 6; i++) {
             star.items().setStackInSlot(StarBlockEntity.FIRST_PLANET_SLOT + i, capsule.copy());
         }

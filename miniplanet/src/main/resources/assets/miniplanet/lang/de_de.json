@@ -78,6 +78,7 @@
   "item.miniplanet.star_remnant.hint": "Bleibt nur nach einer Supernova übrig.",
   "item.miniplanet.planet_capsule": "Leere Planetenkapsel",
   "item.miniplanet.planet_capsule.hint": "In den Anker legen. Fängt einen ausgewachsenen Planeten der Kernstufe 5 ein, der schon eine Supernova hinter sich hat. Der Kern bleibt im Anker.",
+  "item.miniplanet.planet_capsule.hint_any": "In den Anker legen. Fängt jeden ausgewachsenen Planeten ein. Große Planeten liefern im Sonnensystem mehr. Der Kern bleibt im Anker.",
   "item.miniplanet.planet_capsule.full": "Planetenkapsel",
   "item.miniplanet.planet_capsule.full.hint": "In die Sonnenwiege legen.",
   "item.miniplanet.copper_plate": "Kupferplatte",
