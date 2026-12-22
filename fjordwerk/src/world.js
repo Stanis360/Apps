@@ -1,5 +1,5 @@
 // Erzeugt die Karte aus einer Zahl. Gleiche Zahl, gleiche Karte.
-import { MAP, PARCEL } from './data.js';
+import { MAP, PARCEL, CORE, OFF } from './data.js';
 
 export const WATER = 0, GRASS = 1, SAND = 2, ROCK = 3;
 export const idx = (x, y) => y * MAP + x;
@@ -31,7 +31,10 @@ function noise2(seed) {
   return (x, y) => one(x, y) * 0.6 + one(x * 2.1 + 40, y * 2.1 + 17) * 0.28 + one(x * 4.3 + 9, y * 4.3 + 71) * 0.12;
 }
 
-export function makeWorld(seed) {
+// Das Herz der Karte, 96 mal 96 Felder. Muss Feld für Feld gleich bleiben, damit alte Städte darauf passen.
+// gen 1: Karten vor der Vergrößerung, gen 2: weniger Erzfelder rund um den Start
+function makeCore(seed, gen) {
+  const MAP = CORE, idx = (x, y) => y * CORE + x, inMap = (x, y) => x >= 0 && y >= 0 && x < CORE && y < CORE;
   const r = rng(seed * 7919 + 13);
   const nW = noise2(seed + 1), nM = noise2(seed + 2), nF = noise2(seed + 3);
   const N = MAP * MAP;
@@ -93,9 +96,10 @@ export function makeWorld(seed) {
   for (const k of [1, 2, 3, 4]) if (!tryPlace(k, 3, inStart, 1500)) tryPlace(k, 2, inStart, 3000);
   const near = (x, y) => !inStart(x, y) && x > 14 && y > 14 && x < 81 && y < 81;
   const far = (x, y) => x < 20 || y < 20 || x > 74 || y > 74;
-  for (let n = 0; n < 3; n++) tryPlace(5, 3, near);
-  for (let n = 0; n < 3; n++) for (const k of [1, 2, 3, 4]) tryPlace(k, 3 + (r() < 0.4 ? 1 : 0), near);
-  for (let n = 0; n < 2; n++) for (const k of [1, 2, 3, 4, 5]) tryPlace(k, 4, far);
+  const many = gen < 2;
+  for (let n = 0; n < (many ? 3 : 2); n++) tryPlace(5, 3, near);
+  for (let n = 0; n < (many ? 3 : 1); n++) for (const k of [1, 2, 3, 4]) tryPlace(k, 3 + (r() < 0.4 ? 1 : 0), near);
+  for (let n = 0; n < (many ? 2 : 1); n++) for (const k of [1, 2, 3, 4, 5]) tryPlace(k, 4, far);
   let kr = 0;
   for (let n = 0; n < 5; n++) if (tryPlace(6, 2, far)) kr++;
   if (!kr) tryPlace(6, 2, (x, y) => !inStart(x, y), 5000);
@@ -121,16 +125,56 @@ export function makeWorld(seed) {
     const x = start.x + 8 + ((r() * 7) | 0), y = start.y - 14 + ((r() * 10) | 0), i = idx(x, y);
     if (ground[i] === GRASS && !ore[i] && !tree[i]) { tree[i] = 1 + ((r() * 3) | 0); c++; }
   }
-  return { seed, ground, ore, tree, rockH, start };
+  return { ground, ore, tree, rockH, start, nW, nM, nF, fjordX };
+}
+
+// Die ganze Karte: das Herz liegt im Südosten, nach Norden und Westen schließt weites Land an.
+export function makeWorld(seed, gen = 2) {
+  const K = makeCore(seed, gen), { nW, nM, nF, fjordX } = K, r = rng(seed * 6151 + 401), N = MAP * MAP;
+  const ground = new Uint8Array(N), ore = new Uint8Array(N), tree = new Uint8Array(N), rockH = new Float32Array(N);
+  const out = (u, v) => Math.max(-u, -v); // Abstand zum Herz, über 0 heißt: neues Land
+  for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) {
+    const i = idx(x, y), u = x - OFF, v = y - OFF, d = out(u, v);
+    if (d <= 0) { const c = v * CORE + u; ground[i] = K.ground[c]; ore[i] = K.ore[c]; tree[i] = K.tree[c]; rockH[i] = K.rockH[c]; continue; }
+    // Dieselben Formeln wie im Herz, damit Fjord, Seen und Berge ohne Naht weiterlaufen
+    const w = nW(u * 0.09, v * 0.09), ramp = Math.min(1, d / 8);
+    const half = 3.6 + (w - 0.5) * 4 + Math.max(0, (v - 70) * 0.28), dF = Math.abs(u - fjordX(v)) - half;
+    const sea = Math.min(x - 4 + (w - 0.5) * 9, y - 4 + (w - 0.5) * 9, CORE - 7 + (w - 0.5) * 9 - v, CORE + 3 + (w - 0.5) * 10 - u);
+    const lake = 0.29 - ramp * 0.03 - nW(u * 0.075 + 90, v * 0.075 + 31);
+    if (dF < 0 || sea < 0 || lake > 0) continue;
+    const shore = Math.min(dF, sea), m = nM(u * 0.07, v * 0.07) + (CORE / 2 - Math.max(0, v)) * 0.0022 - ramp * 0.09;
+    ground[i] = shore < 1 + w * 1.2 && w > 0.42 ? SAND : GRASS;
+    if (m > 0.62 && shore > 2.5) { ground[i] = ROCK; rockH[i] = Math.min(1, (m - 0.62) * 7); }
+  }
+  for (let y = 1; y < MAP - 1; y++) for (let x = 1; x < MAP - 1; x++) {
+    const i = idx(x, y); if (out(x - OFF, y - OFF) <= 0 || ground[i] !== ROCK) continue;
+    let n = 0; for (const j of [i - 1, i + 1, i - MAP, i + MAP]) if (ground[j] === ROCK) n++;
+    if (n < 2) { ground[i] = GRASS; rockH[i] = 0; }
+  }
+  // Wenige, dafür große Erzfelder, alle weit draußen. Direkt am Herz bleibt freie Wiese zum Siedeln.
+  const free = (x, y) => inMap(x, y) && (ground[idx(x, y)] === GRASS || ground[idx(x, y)] === SAND) && !ore[idx(x, y)];
+  const spot = (rad) => { for (let t = 0; t < 900; t++) {
+    const x = 5 + ((r() * (MAP - 10)) | 0), y = 5 + ((r() * (MAP - 10)) | 0); if (out(x - OFF, y - OFF) < 20 + rad) continue;
+    let ok = true; for (let b = -rad; b <= rad && ok; b++) for (let a = -rad; a <= rad; a++) if (!free(x + a, y + b)) { ok = false; break; } if (ok) return [x, y];
+  } return null; };
+  const field = (k, rad) => { const p = spot(rad) || spot(rad - 2); if (!p) return; for (let b = -rad - 1; b <= rad + 1; b++) for (let a = -rad - 1; a <= rad + 1; a++) { const X = p[0] + a, Y = p[1] + b; if (free(X, Y) && Math.hypot(a, b) <= rad + (nW(X * 0.5, Y * 0.5) - 0.5) * 1.6) ore[idx(X, Y)] = k; } };
+  for (let n = 0; n < 3; n++) for (const k of [1, 2, 3, 4, 5]) field(k, 4 + (n === 0 ? 1 : 0));
+  for (let n = 0; n < 4; n++) field(6, 3);
+  for (let n = 0; n < 4; n++) { const p = spot(2); if (p) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) ore[idx(p[0] + a, p[1] + b)] = 7; }
+  for (let y = 0; y < MAP; y++) for (let x = 0; x < MAP; x++) {
+    const i = idx(x, y), u = x - OFF, v = y - OFF; if (out(u, v) <= 0 || ground[i] !== GRASS || ore[i]) continue;
+    if (nF(u * 0.1, v * 0.1) > 0.56 ? r() < 0.7 : r() < 0.02) tree[i] = 1 + ((r() * 3) | 0);
+  }
+  return { seed, gen, ground, ore, tree, rockH, start: { x: K.start.x + OFF, y: K.start.y + OFF } };
 }
 
 // Sorgt dafür, dass eine neue Karte immer gut spielbar beginnt.
 export function goodSeed(from) {
   for (let s = from; ; s++) {
-    const w = makeWorld(s), have = {};
+    const w = makeCore(s, 2), have = {};
     let land = 0;
     for (let y = 32; y < 64; y++) for (let x = 32; x < 64; x++) {
-      const i = idx(x, y);
+      const i = y * CORE + x;
       have[w.ore[i]] = (have[w.ore[i]] || 0) + 1;
       if (w.ground[i] === GRASS || w.ground[i] === SAND) land++;
     }

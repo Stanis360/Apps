@@ -2,7 +2,9 @@
 // Mengen je Sekunde sind mit "t" (Sekunden je Durchgang) angegeben.
 
 export const TICK = 1 / 20;
-export const MAP = 96;
+export const MAP = 160;
+export const CORE = 96; // so groß war die Karte früher, dieser Teil liegt jetzt ab OFF, OFF
+export const OFF = 64;
 export const PARCEL = 16;
 export const DX = [1, 0, -1, 0]; // 0 rechts, 1 unten, 2 links, 3 oben
 export const DY = [0, 1, 0, -1];

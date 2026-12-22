@@ -340,13 +340,13 @@ export function play(seed = 1, hours = 12, log = () => {}) {
     for (const k of ['zahnrad', 'stoff', 'brot', 'glas', 'quader', 'bretter', 'eisen']) g.sell[k] = 250;
     if ((g.taler > g.landPrice() * 1.8 + 150 && step % 24 === 0) || (landWish > 3 && g.taler > g.landPrice())) {
       landWish = 0; let b = -1, bd = 1e9;
-      for (let p = 0; p < 36; p++) if (g.landFree(p)) { const D = Math.hypot((p % 6) * 16 + 8 - 49, ((p / 6) | 0) * 16 + 8 - 48) - (g.techs.tiefbau && !n('tiefbohrer') && hasOre(p, 6) ? 40 : 0) - (!n('mine', 'sand') && hasOre(p, 5) ? 30 : 0); if (D < bd) { bd = D; b = p; } }
+      for (let p = 0; p < 100; p++) if (g.landFree(p)) { const D = Math.hypot((p % 10) * 16 + 8 - g.world.start.x, ((p / 10) | 0) * 16 + 8 - g.world.start.y) - (g.techs.tiefbau && !n('tiefbohrer') && hasOre(p, 6) ? 40 : 0) - (!n('mine', 'sand') && hasOre(p, 5) ? 30 : 0); if (D < bd) { bd = D; b = p; } }
       if (b >= 0) g.buyLand(b);
     }
     if (step % 360 === 0) log(T(), '---', `Bew ${g.pop | 0} Kräfte ${g.workers}/${g.jobs} Taler ${g.taler | 0} (+${(g.taxRate * 60).toFixed(0)}/min) zufr ${(g.happy * 100) | 0}% Strom ${g.powerMade | 0}/${g.powerCap | 0} Wunsch ${next?.[0]} Forscht ${g.research} ${g.resProg} ${g.labState} ${g.labMiss || ''} Land ${g.landBought}`);
     if (g.projDone('sternwarte')) { win = g.time; break; }
   }
-  function hasOre(p, o) { const x0 = (p % 6) * 16, y0 = ((p / 6) | 0) * 16; let c = 0; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (g.world.ore[idx(x0 + x, y0 + y)] === o) c++; return c > 6; }
+  function hasOre(p, o) { const x0 = (p % 10) * 16, y0 = ((p / 10) | 0) * 16; let c = 0; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (g.world.ore[idx(x0 + x, y0 + y)] === o) c++; return c > 6; }
   return { g, win, module, store, simple, wait };
 }
 if (process.argv[1]?.endsWith('bot.mjs')) {

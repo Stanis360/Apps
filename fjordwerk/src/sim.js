@@ -1,6 +1,6 @@
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Tests).
 import {
-  TICK, MAP, PARCEL, DX, DY, BELT_SPACING, BELT_SPEED, TREE_RADIUS, ITEMS, ITEM_IDS, PACKS, ORES,
+  TICK, MAP, CORE, OFF, PARCEL, DX, DY, BELT_SPACING, BELT_SPEED, TREE_RADIUS, ITEMS, ITEM_IDS, PACKS, ORES,
   RECIPES, BUILDINGS, TIERS, TECHS, STAGES, PROJECTS, LEVELS, EXPEDITIONS, QUESTS, FEATS, SERVICE_NAMES } from './data.js';
 import { makeWorld, goodSeed, rng, idx, inMap, parcelOf, WATER, GRASS, ROCK } from './world.js';
 
@@ -11,9 +11,9 @@ const SECS = 60;
 const zero = () => Object.fromEntries(ITEM_IDS.map((k) => [k, 0]));
 
 export class Game {
-  constructor(seed = 1, exact = false) {
+  constructor(seed = 1, exact = false, gen = 2) {
     this.seed = exact ? seed : goodSeed(seed);
-    this.world = makeWorld(this.seed);
+    this.world = makeWorld(this.seed, gen);
     this.tree = this.world.tree;
     this.rand = rng((this.seed ^ 0x5bd1e995) >>> 0);
     this.grid = new Int32Array(MAP * MAP); // 0 = frei, sonst Gebäude-Nummer
@@ -25,7 +25,7 @@ export class Game {
     Object.assign(this.stock, { bretter: 80, quader: 40, eisen: 10, fisch: 20 });
     this.made = zero(); this.madeTotal = 0;
     this.land = new Uint8Array(PAR * PAR);
-    for (const [x, y] of [[2, 2], [3, 2], [2, 3], [3, 3]]) this.land[y * PAR + x] = 1;
+    for (const [x, y] of [[2, 2], [3, 2], [2, 3], [3, 3]]) this.land[(y + OFF / PARCEL) * PAR + x + OFF / PARCEL] = 1;
     this.landBought = 0;
     this.techs = {}; this.research = null; this.queue = []; this.resProg = 0; // bezahlte Einheiten
     this.quest = 0; this.feats = {};
@@ -321,7 +321,7 @@ export class Game {
     this.emit('upgraded', e);
     return i;
   }
-  landPrice() { return Math.round((120 + 90 * this.landBought + 9 * this.landBought ** 2) / 10) * 10; }
+  landPrice() { return Math.round((120 + 60 * this.landBought + 5 * this.landBought ** 2) / 10) * 10; }
   landFree(p) {
     if (this.land[p]) return false;
     const x = p % PAR, y = (p / PAR) | 0;
@@ -1038,7 +1038,7 @@ export class Game {
 
   // ---------- Speichern ----------
   save() {
-    const w0 = makeWorldTrees(this.seed), cut = [];
+    const w0 = makeWorldTrees(this.seed, this.world.gen), cut = [];
     for (let i = 0; i < w0.length; i++) if (w0[i] && !this.tree[i]) cut.push(i);
     const ents = [];
     for (const e of this.ents.values()) {
@@ -1054,7 +1054,7 @@ export class Game {
       if (e.out && Object.keys(e.out).length) o.out = e.out;
       ents.push(o);
     }
-    const s = { v: SAVE_VERSION, qv: 2, at: Date.now(), seed: this.seed, cut, ents, land: [...this.land] };
+    const s = { v: SAVE_VERSION, map: MAP, gen: this.world.gen, qv: 2, at: Date.now(), seed: this.seed, cut, ents, land: [...this.land] };
     for (const k of PLAIN) s[k] = this[k];
     s.stock = nonzero(this.stock); s.made = nonzero(this.made);
     s.rates = { net: Object.fromEntries(ITEM_IDS.map((k) => [k, +(this.rates.in[k] - this.rates.out[k]).toFixed(2)]).filter((a) => a[1])), taler: this.taxRate * 60 };
@@ -1062,8 +1062,9 @@ export class Game {
   }
   static load(s) {
     if (!s || typeof s !== 'object' || s.v !== SAVE_VERSION || !Array.isArray(s.ents)) throw new Error('Spielstand unlesbar');
+    if (s.map === undefined) s = grow(s);
     if (!Array.isArray(s.land) || s.land.length !== PAR * PAR || !Array.isArray(s.cut)) throw new Error('Spielstand unvollständig');
-    const g = new Game(s.seed | 0, true);
+    const g = new Game(s.seed | 0, true, s.gen === 2 ? 2 : 1);
     g.ents.clear(); g.grid.fill(0);
     for (const i of s.cut) g.tree[i] = 0;
     g.land = Uint8Array.from(s.land);
@@ -1135,4 +1136,10 @@ const kind = (v) => (v === null || v === undefined ? 'leer' : Array.isArray(v) ?
 const items = (o) => Object.fromEntries(Object.entries(kind(o) === 'object' ? o : {}).filter(([k, v]) => ITEMS[k] && num(v, -1) >= 0));
 const nonzero = (o) => Object.fromEntries(Object.entries(o).filter((a) => a[1]).map(([k, v]) => [k, +(+v).toFixed(2)]));
 let treeCache = null;
-function makeWorldTrees(seed) { if (treeCache?.seed !== seed) treeCache = { seed, t: makeWorld(seed).tree.slice() }; return treeCache.t; }
+// Stände von der kleinen Karte: alles rückt an seinen Platz auf der großen
+function grow(s) {
+  const P0 = CORE / PARCEL, o = OFF / PARCEL, land = new Array(PAR * PAR).fill(0); if (!Array.isArray(s.land) || s.land.length !== P0 * P0 || !Array.isArray(s.cut)) return s;
+  s.land.forEach((v, i) => { land[(((i / P0) | 0) + o) * PAR + (i % P0) + o] = v; });
+  return { ...s, map: MAP, gen: 1, land, cut: s.cut.map((i) => idx((i % CORE) + OFF, ((i / CORE) | 0) + OFF)), ents: s.ents.map((e) => ({ ...e, x: e.x + OFF, y: e.y + OFF })) };
+}
+function makeWorldTrees(seed, gen) { if (treeCache?.seed !== seed || treeCache.gen !== gen) treeCache = { seed, gen, t: makeWorld(seed, gen).tree.slice() }; return treeCache.t; }

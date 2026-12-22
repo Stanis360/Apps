@@ -189,7 +189,7 @@ test('Siedlung wächst mit Fisch und Markt und schrumpft nie auf null', () => {
 
 test('Forschung verbraucht Wissen und schaltet frei', () => {
   const g = new Game(1); rich(g, 200); g.taler = 1e5; g.goals = () => {};
-  g.place('akademie', 40, 45, 0).ok || g.place('akademie', 52, 44, 0);
+  for (let i = 0; i < 400 && !g.count('akademie'); i++) g.place('akademie', g.world.start.x - 10 + (i % 20), g.world.start.y - 10 + ((i / 20) | 0), 0);
   assert.ok(g.count('akademie')); assert.equal(g.unlocked('farm'), false);
   const s = g.stock.skizze; g.startResearch('handwerker');
   assert.deepEqual([g.research, ...g.queue], ['landwirtschaft', 'schafzucht', 'handwerker']);
@@ -355,4 +355,14 @@ test('Pfahlbau: Gebäude stehen auf dem Wasser, kosten mehr und geben alles zur�
   assert.ok(Game.load(JSON.parse(JSON.stringify(g.save()))).ents.size >= 1);
   assert.ok(g.demolish(21, 21)); assert.deepEqual([g.stock.bretter, g.stock.beton, g.taler], [bretter, beton, taler]);
   assert.ok(g.blocked('farm', 21, 21)); assert.ok(g.blocked('mine', 21, 21));
+});
+
+test('Alte Stände wachsen auf die große Karte mit', () => {
+  const g = new Game(1, true, 1); rich(g, 500); g.taler = 1e5; const X = g.world.start.x, Y = g.world.start.y; g.place('haus', X + 4, Y + 3, 0); run(g, 5);
+  const s = JSON.parse(JSON.stringify(g.save())), P = MAP / 16, land = []; delete s.map; delete s.gen;
+  for (let y = 4; y < 10; y++) for (let x = 4; x < 10; x++) land.push(s.land[y * P + x]);
+  s.land = land; s.cut = s.cut.map((i) => ((i / MAP) | 0) * 96 - 64 * 96 + (i % MAP) - 64); for (const e of s.ents) { e.x -= 64; e.y -= 64; }
+  const h = Game.load(s); assert.equal(h.ents.size, g.ents.size); assert.equal(h.at(X + 4, Y + 3).type, 'haus'); assert.deepEqual([...h.land], [...g.land]); assert.deepEqual([...h.tree], [...g.tree]);
+  run(g, 60); run(h, 60); assert.ok(Math.abs(h.taler - g.taler) < 1); assert.equal(Game.load(JSON.parse(JSON.stringify(h.save()))).world.gen, 1);
+  assert.equal(new Game(1).world.gen, 2);
 });

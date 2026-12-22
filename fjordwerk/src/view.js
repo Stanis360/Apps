@@ -1,11 +1,11 @@
 // Darstellung: Gelände, Gebäude, Waren, Licht, Kamera.
 import * as THREE from '../vendor/three.module.min.js';
-import { MAP, PARCEL, DX, DY, BUILDINGS, ITEMS, ITEM_IDS, ORES, TICK } from './data.js';
+import { MAP, CORE, OFF, PARCEL, DX, DY, BUILDINGS, ITEMS, ITEM_IDS, ORES, TICK } from './data.js';
 import { WATER, GRASS, SAND, ROCK, idx, inMap, parcelOf } from './world.js';
 import { surface, setRich, footTexture, WATER_GLSL, MAT, SKY } from './look.js';
 import { setFine, model, modelKey, itemGeo, beltGeo, treeGeo, Geo, deckGeo, shipGeo, manGeo, gullGeo } from './models.js';
 
-const PAR = MAP / PARCEL, TAU = Math.PI * 2;
+const PAR = MAP / PARCEL, HOME = OFF + CORE / 2, TAU = Math.PI * 2;
 const hash = (x, y, s = 0) => { let h = Math.imul(x * 374761393 + y * 668265263 + s * 982451653, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const mix = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -27,7 +27,7 @@ export class View {
     R.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene();
     this.cam = new THREE.PerspectiveCamera(34, 1, 1, 600);
-    this.cx = MAP / 2; this.cz = MAP / 2; this.dist = 34; this.yaw = -0.6; this.tx = this.cx; this.tz = this.cz; this.td = this.dist; this.tyaw = this.yaw;
+    this.cx = HOME; this.cz = HOME; this.dist = 34; this.yaw = -0.6; this.tx = this.cx; this.tz = this.cz; this.td = this.dist; this.tyaw = this.yaw;
     this.clock = 60; this.dayLen = 540; this.dayOn = true; this.night = 0; this.t = 0;
     this.sun = new THREE.DirectionalLight(0xffffff, 2);
     this.hemi = new THREE.HemisphereLight(0xffffff, 0x556644, 1);
@@ -118,8 +118,10 @@ export class View {
       for (const [a, b] of [[x - 1, y - 1], [x, y - 1], [x - 1, y], [x, y]]) if (inMap(a, b)) { n++; const t = w.ground[idx(a, b)]; if (t === WATER) wat++; if (t === ROCK) { rock++; h += w.rockH[idx(a, b)]; } }
       this.corner[y * (MAP + 1) + x] = wat === n ? -0.7 : rock === n ? 0.7 + (h / n) * 3.4 + hash(x, y) * 0.9 : 0;
     }
-    for (let p = 0; p < PAR * PAR; p++) this.parcels.push({ land: null, nature: null });
-    for (let p = 0; p < PAR * PAR; p++) this.buildParcel(p);
+    for (let p = 0; p < PAR * PAR; p++) this.parcels.push({ land: null, nature: null, vents: [] });
+    // Erst die Umgebung des Kontors, der Rest entsteht nach und nach, damit der Start nicht stockt
+    const far = (p) => Math.hypot((p % PAR) * PARCEL + 8 - w.start.x, ((p / PAR) | 0) * PARCEL + 8 - w.start.y);
+    this.todo = [...this.parcels.keys()].sort((a, b) => far(b) - far(a)); for (let i = 0; i < 30; i++) this.buildParcel(this.todo.pop());
     this.makeWater(); this.borderLines();
     this.people = []; this.shipPath = null; this.shipFor = null;
     this.cx = this.tx = w.start.x + 0.5; this.cz = this.tz = w.start.y + 0.5;
@@ -402,7 +404,7 @@ export class View {
       fragmentShader: 'varying vec2 u; uniform float t,k; float h(float x){return fract(sin(x*91.7)*4371.5);} float n(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);} void main(){float s=.45+.55*n(u.x*34.+t*.5)*n(u.x*9.-t*.23+4.);float r=.75+.25*n(u.x*150.);float v=smoothstep(0.,.12,u.y)*pow(1.-u.y,1.6);float e=smoothstep(0.,.12,u.x)*smoothstep(1.,.88,u.x);vec3 c=mix(vec3(.25,1.,.62),vec3(.55,.3,.95),smoothstep(.15,.85,u.y));gl_FragColor=vec4(c*s*r*v*e*k,1.);}',
     });
     this.aurora = new THREE.Group();
-    for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(120, 13, 90, 1), this.auroraMat); m.position.set(MAP / 2 + (i - 2) * 7, 13 + (i % 2) * 2, 8 + i * 20); m.rotation.y = 0.12 * (i - 2); this.aurora.add(m); }
+    for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(120, 13, 90, 1), this.auroraMat); m.position.set(HOME + (i - 2) * 7, 13 + (i % 2) * 2, OFF + 8 + i * 20); m.rotation.y = 0.12 * (i - 2); this.aurora.add(m); }
     this.aurora.visible = false; this.scene.add(this.aurora);
     this.beam = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 0.3, 60, 16, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { k: { value: 1 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform float k;void main(){gl_FragColor=vec4(vec3(.35,1.,.75)*pow(1.-u.y,2.)*smoothstep(0.,.06,u.y)*.42*k,1.);}' })); this.beam.visible = false; this.scene.add(this.beam);
   }
@@ -441,7 +443,7 @@ export class View {
     }
     this.folk.count = n; this.folk.instanceMatrix.needsUpdate = true;
     // Möwen
-    for (let i = 0; i < 7; i++) { const a = this.t * (0.16 + i * 0.012) + i * 1.7, r = 5 + i * 1.6, X = MAP / 2 - 11 + Math.cos(a) * r + Math.sin(this.t * 0.05) * 14, Z = MAP / 2 + Math.sin(a) * r * 1.4 + Math.sin(this.t * 0.031) * 26; O.position.set(X, 5 + Math.sin(this.t + i) * 0.4, Z); O.rotation.set(Math.sin(this.t * 7 + i) * 0.12, -a - Math.PI / 2, 0); O.scale.setScalar(1.1); O.updateMatrix(); this.gulls.setMatrixAt(i, O.matrix); } this.gulls.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < 7; i++) { const a = this.t * (0.16 + i * 0.012) + i * 1.7, r = 5 + i * 1.6, X = HOME - 11 + Math.cos(a) * r + Math.sin(this.t * 0.05) * 14, Z = HOME + Math.sin(a) * r * 1.4 + Math.sin(this.t * 0.031) * 26; O.position.set(X, 5 + Math.sin(this.t + i) * 0.4, Z); O.rotation.set(Math.sin(this.t * 7 + i) * 0.12, -a - Math.PI / 2, 0); O.scale.setScalar(1.1); O.updateMatrix(); this.gulls.setMatrixAt(i, O.matrix); } this.gulls.instanceMatrix.needsUpdate = true;
     this.moveShip();
     // Nordlicht: erst ein Hauch in der Nacht, nach dem großen Bau in voller Pracht
     const won = g.projDone('nordlicht'), k = this.night * (won ? 1 : 0.2) * smooth(18, 42, this.dist); this.aurora.visible = k > 0.01; this.auroraMat.uniforms.k.value = k * 0.75; this.auroraMat.uniforms.t.value = this.t; this.water.uniforms.aur.value = this.night * (won ? 1 : 0.12);
@@ -544,7 +546,7 @@ export class View {
   }
   frame(dt, alpha, speed = 1) {
     const g = this.g; if (!g) return; dt = Math.min(dt, 0.1); this.t += dt;
-    if (g.topoDirty) g.rebuild(); if (g.netDirty) g.rebuildNets();
+    if (g.topoDirty) g.rebuild(); if (g.netDirty) g.rebuildNets(); if (this.todo?.length) this.buildParcel(this.todo.pop());
     if (g.treeDirty) { g.treeDirty = false; const hit = new Set(); for (let i = 0; i < g.tree.length; i++) if (g.tree[i] !== this.treeSnap[i]) { hit.add(parcelOf(i % MAP, (i / MAP) | 0)); this.treeSnap[i] = g.tree[i]; } hit.forEach((p) => this.buildNature(p)); }
     if (this.structure !== g.structure) this.syncBuildings();
     else if (Math.hypot(this.cx - this.fx0, this.cz - this.fz0) > 3 || this.dist > this.fd0 * 1.06 || this.dist < this.fd0 * 0.8 || this.w / this.h !== this.fa0) this.fill();
