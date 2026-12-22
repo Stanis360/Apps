@@ -21,6 +21,23 @@ export const WORKBENCH_TICKS = 30;
 /** Rezept der Werkbank: 2 Eisenbarren + 1 Kupferbarren → 1 Waffenteil. */
 export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
 export const HOCHOFEN_TICKS = 40;
+/** Fortschritt zählt in halben Takten, damit Leuchtkern I (×1,5) genau aufgeht. */
+export const PROGRESS_SCALE = 2;
+/** Fortschritt je Takt ohne Kern, mit Kern I und mit Kern II. */
+const CORE_STEP = [2, 3, 4] as const;
+/** Wie viel schneller eine Maschine mit Kern arbeitet. */
+export const CORE_SPEED = CORE_STEP.map((s) => s / CORE_STEP[0]);
+/** Sekunden je Teil, mit Leuchtkern entsprechend weniger. */
+export function machineSeconds(ticks: number, core: number): number {
+  return (ticks * TICK_MS) / 1000 / (CORE_SPEED[core] ?? 1);
+}
+export const MAX_CORE = 2;
+/** Leuchterz für den nächsten Leuchtkern; null ab Kern II. */
+export function coreCost(core: number): number | null {
+  return core === 0 ? 10 : core === 1 ? 25 : null;
+}
+/** Maschinen, die einen Leuchtkern aufnehmen. */
+export const CORE_KINDS: readonly Kind[] = ['mine', 'schmelze', 'werkbank', 'hochofen'];
 /** Rezept des Hochofens: 1 Eisenbarren + 1 Kohle → 1 Stahl. */
 export const HOCHOFEN_RECIPE = { eisenbarren: 1, kohle: 1 } as const;
 
@@ -89,6 +106,8 @@ export interface Building {
   progress: number;
   rr: number;
   lastSide: 0 | 1;
+  /** Leuchtkern: 0 keiner, 1 oder 2. */
+  core: number;
 }
 
 function count(items: Item[], item: Item): number {
@@ -122,6 +141,7 @@ export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfer
 
 export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' };
 export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
+export type CoreCheck = { ok: true } | { ok: false; reason: 'keineMaschine' | 'maxStufe' | 'zuTeuer' };
 export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
 
 export class Factory {
@@ -255,6 +275,7 @@ export class Factory {
     if (b.slot) this.stock[b.slot.item]++;
     for (const it of b.inBuf) this.stock[it]++;
     for (const it of b.outBuf) this.stock[it]++;
+    for (let c = 0; c < b.core; c++) this.stock.leuchterz += coreCost(c)!;
     this.forEachTile(b, (i) => { this.grid[i] = 0; });
     this.byId.delete(b.id);
     const g = forgeOf(b.kind);
@@ -264,6 +285,27 @@ export class Factory {
     }
     this.onChange?.();
     return true;
+  }
+
+  /** Kann in die Maschine auf diesem Feld jetzt ein (weiterer) Leuchtkern? */
+  coreStatus(x: number, y: number): CoreCheck {
+    const b = this.at(x, y);
+    if (!b || !CORE_KINDS.includes(b.kind as Kind)) return { ok: false, reason: 'keineMaschine' };
+    const cost = coreCost(b.core);
+    if (cost === null) return { ok: false, reason: 'maxStufe' };
+    if (this.stock.leuchterz < cost) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Setzt einen Leuchtkern ein (Stufe I, dann II); kostet Leuchterz. */
+  addCore(x: number, y: number): CoreCheck {
+    const c = this.coreStatus(x, y);
+    if (!c.ok) return c;
+    const b = this.at(x, y)!;
+    this.stock.leuchterz -= coreCost(b.core)!;
+    b.core++;
+    this.onChange?.();
+    return c;
   }
 
   /** Legt ein Teil auf ein leeres Band. */
@@ -315,32 +357,32 @@ export class Factory {
     }
   }
 
+  /** Ein Arbeitstakt; true, wenn ein Teil fertig ist (Überschuss zählt fürs nächste). */
+  private work(b: Building, ticks: number): boolean {
+    b.progress += CORE_STEP[b.core] ?? CORE_STEP[0];
+    if (b.progress < ticks * PROGRESS_SCALE) return false;
+    b.progress -= ticks * PROGRESS_SCALE;
+    return true;
+  }
+
   private runMachine(b: Building) {
     if (b.outBuf.length < BUFFER_MAX) {
       if (b.kind === 'mine') {
-        if (++b.progress >= MINE_TICKS) {
-          b.outBuf.push(MINED[mineOre(this, b)]);
-          b.progress = 0;
-        }
+        if (this.work(b, MINE_TICKS)) b.outBuf.push(MINED[mineOre(this, b)]);
       } else if (b.kind === 'werkbank') {
-        if (workbenchMissing(b).length === 0 && ++b.progress >= WORKBENCH_TICKS) {
+        if (workbenchMissing(b).length === 0 && this.work(b, WORKBENCH_TICKS)) {
           take(b.inBuf, 'eisenbarren', WORKBENCH_RECIPE.eisenbarren);
           take(b.inBuf, 'kupferbarren', WORKBENCH_RECIPE.kupferbarren);
           b.outBuf.push('waffenteil');
-          b.progress = 0;
         }
       } else if (b.kind === 'hochofen') {
-        if (recipeMissing(b).length === 0 && ++b.progress >= HOCHOFEN_TICKS) {
+        if (recipeMissing(b).length === 0 && this.work(b, HOCHOFEN_TICKS)) {
           take(b.inBuf, 'eisenbarren', HOCHOFEN_RECIPE.eisenbarren);
           take(b.inBuf, 'kohle', HOCHOFEN_RECIPE.kohle);
           b.outBuf.push('stahl');
-          b.progress = 0;
         }
       } else if (b.inBuf.length > 0) {
-        if (++b.progress >= SMELT_TICKS) {
-          b.outBuf.push(SMELT[b.inBuf.shift()!]!);
-          b.progress = 0;
-        }
+        if (this.work(b, SMELT_TICKS)) b.outBuf.push(SMELT[b.inBuf.shift()!]!);
       }
     }
     if (b.outBuf.length > 0) {
@@ -441,7 +483,7 @@ export class Factory {
   /** Setzt ein Gebäude ohne Prüfung und ohne Kosten (Start, Laden). */
   addBuilding(kind: Kind | 'aufzug', x: number, y: number, dir: Dir): Building {
     const size = kind === 'band' ? 1 : 2;
-    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0 };
+    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0 };
     this.byId.set(b.id, b);
     this.forEachTile(b, (i) => { this.grid[i] = b.id; });
     return b;

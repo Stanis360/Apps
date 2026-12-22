@@ -1,7 +1,7 @@
 import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
-import { BUFFER_MAX, Factory, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
+import { BUFFER_MAX, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
-export const SAVE_VERSION = 6;
+export const SAVE_VERSION = 7;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
 
 export interface SavedBuilding {
@@ -15,8 +15,9 @@ export interface SavedBuilding {
   slot: BeltSlot | null;
   rr: number;
   lastSide: 0 | 1;
+  core: number;
 }
-export interface SaveV6 { v: 6; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
+export interface SaveV7 { v: 7; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
 
 const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'aufzug'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
@@ -29,9 +30,9 @@ const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   hochofen: { in: ['eisenbarren', 'kohle'], out: ['stahl'] },
 };
 
-export function serialize(f: Factory): SaveV6 {
+export function serialize(f: Factory): SaveV7 {
   return {
-    v: 6,
+    v: 7,
     storageTier: f.storageTier,
     unlocked: [...f.unlocked],
     tiers: { ...f.tiers },
@@ -40,7 +41,7 @@ export function serialize(f: Factory): SaveV6 {
     stock: { ...f.stock },
     buildings: f.all().map((b) => ({
       kind: b.kind, x: b.x, y: b.y, dir: b.dir, inBuf: [...b.inBuf], outBuf: [...b.outBuf],
-      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide,
+      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide, core: b.core,
     })),
   };
 }
@@ -52,7 +53,7 @@ const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100
 /** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
 export function deserialize(map: BaseMap, data: unknown): Factory | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as Partial<Omit<SaveV6, 'v'>> & { v?: number };
+  const d = data as Partial<Omit<SaveV7, 'v'>> & { v?: number };
   if (!isInt(d.v, 1, SAVE_VERSION) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
   const stock = {} as Stock;
   for (const k of STOCK_KEYS) {
@@ -94,6 +95,9 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     if (s.outBuf.length > BUFFER_MAX || ITEMS.some((it) => s.inBuf.filter((i) => i === it).length > BUFFER_MAX)) return null;
     const ok = BUF_OK[s.kind] ?? { in: [], out: [] };
     if (!s.inBuf.every((i) => ok.in.includes(i)) || !s.outBuf.every((i) => ok.out.includes(i))) return null;
+    // Leuchtkerne gibt es ab Version 7, nur in Maschinen
+    const core = d.v >= 7 ? s.core : 0;
+    if (!isInt(core, 0, CORE_KINDS.includes(s.kind as Kind) ? MAX_CORE : 0)) return null;
     const size = s.kind === 'band' ? 1 : 2;
     for (let dy = 0; dy < size; dy++) {
       for (let dx = 0; dx < size; dx++) {
@@ -110,7 +114,9 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
       elevators++;
     }
     const b = f.addBuilding(s.kind, s.x, s.y, s.dir as Dir);
-    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress: s.progress, slot, rr: s.rr, lastSide: s.lastSide });
+    // bis Version 6 zählte der Fortschritt in ganzen Takten
+    const progress = d.v >= 7 ? s.progress : s.progress * PROGRESS_SCALE;
+    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress, slot, rr: s.rr, lastSide: s.lastSide, core });
   }
   return elevators === 1 ? f : null;
 }

@@ -226,6 +226,9 @@ export function installTestHook(game: Phaser.Game) {
       zones() {
         return { unlocked: [...host().factory.unlocked], views: base().lockedViews() };
       },
+      coreViews() {
+        return base().coreViews();
+      },
       hoverText() {
         return (sm.getScene('basehud') as BaseHudScene).hoverShown();
       },

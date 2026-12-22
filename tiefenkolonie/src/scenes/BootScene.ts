@@ -284,6 +284,16 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xffe14d).fillTriangle(25, 48, 32, 32, 39, 48);
     });
 
+    // Leuchtkern: weiches Glühen und kleiner Kristall
+    tex('kernglow', 120, 120, (g) => {
+      for (let r = 60; r > 28; r -= 4) g.fillStyle(0x7ff0ff, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);
+    });
+    tex('kern', 16, 20, (g) => {
+      g.fillStyle(ink).fillTriangle(8, 0, 0, 10, 16, 10).fillTriangle(0, 10, 16, 10, 8, 20);
+      g.fillStyle(0x7ff0ff).fillTriangle(8, 3, 3, 10, 13, 10).fillTriangle(3, 10, 13, 10, 8, 17);
+      g.fillStyle(0xffffff).fillRect(6, 7, 2, 3);
+    });
+
     const item = (key: string, draw: (g: Phaser.GameObjects.Graphics) => void) => tex(key, 18, 18, draw);
     item('i-kohle', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(COLORS.coal).fillCircle(9, 9, 6.5); g.fillStyle(0x8a8aa0).fillCircle(7, 7, 1.5); });
     item('i-stahl', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(COLORS.steel).fillRoundedRect(3, 6, 12, 6, 2); g.fillStyle(0xffffff).fillRect(4, 7, 6, 1.5); });

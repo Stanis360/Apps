@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { BUILD, coreCost, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
 import { ZONES, type ZoneId } from '../logic/baseMap';
@@ -101,6 +101,13 @@ export class BaseHudScene extends Phaser.Scene {
       this.ask(T.base.store.ask(f.storageTier + 1, storageUpgradeCost(f.storageTier)!, storageSteelCost(f.storageTier)), T.base.store.yes, '#2e8b57', () => this.base.upgradeStorage());
     };
     ev.on('askStorage', onAskStorage);
+    const onAskCore = (x: number, y: number) => {
+      const b = this.base.factory.at(x, y);
+      if (!b) return;
+      const c = T.base.core, lvl = c.roman[b.core + 1], effect = c.effect[b.core + 1];
+      this.ask(c.ask(lvl, c.into[b.kind], coreCost(b.core)!, effect), c.yes, '#2e8b57', () => this.base.addCore(x, y));
+    };
+    ev.on('askCore', onAskCore);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
@@ -108,6 +115,7 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('hover', onHover);
       ev.off('askZone', onAskZone);
       ev.off('askStorage', onAskStorage);
+      ev.off('askCore', onAskCore);
     });
     this.drawStock(this.base.factory.stock);
   }

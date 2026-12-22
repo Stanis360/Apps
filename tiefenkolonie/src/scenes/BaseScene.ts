@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, DX, DY, FORGES, HOCHOFEN_TICKS, MINED, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BELT_TICKS, BUILD, CORE_KINDS, DX, DY, FORGES, HOCHOFEN_TICKS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -38,6 +38,8 @@ export class BaseScene extends Phaser.Scene {
   private itemPool: Phaser.GameObjects.Image[] = [];
   private dirty = true;
   private lastKey = '';
+  /** Leuchtkern-Bilder je Gebäude: Glühen und 1–2 Kristalle. */
+  private cores = new Map<number, Phaser.GameObjects.Image[]>();
   private keys!: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
   selected: Kind | null = null;
   rotation: Dir = 0;
@@ -56,6 +58,7 @@ export class BaseScene extends Phaser.Scene {
   create() {
     audio.music('basis');
     this.images = new Map();
+    this.cores = new Map();
     this.lastKey = '';
     this.itemPool = [];
     this.ghosts = [];
@@ -70,6 +73,8 @@ export class BaseScene extends Phaser.Scene {
     this.hookFactory();
     host().onReset = () => {
       for (const img of this.images.values()) img.destroy();
+      for (const v of this.cores.values()) v.forEach((o) => o.destroy());
+      this.cores.clear();
       this.images.clear();
       this.hookFactory();
       this.setSelected(null);
@@ -302,8 +307,35 @@ export class BaseScene extends Phaser.Scene {
       else this.events.emit('askStorage');
       return;
     }
+    if (b && CORE_KINDS.includes(b.kind as Kind)) {
+      const p = this.coreProblem(b);
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askCore', b.x, b.y);
+      return;
+    }
     const g = b ? gearOf(b) : null;
     if (g) this.events.emit('hint', this.forgeStatus(g));
+  }
+
+  /** Warum gerade kein Leuchtkern in die Maschine kann; null, wenn es geht. */
+  private coreProblem(b: Building): string | null {
+    const st = this.factory.coreStatus(b.x, b.y);
+    if (st.ok) return null;
+    if (st.reason === 'maxStufe') return T.base.core.max;
+    return T.base.core.short((coreCost(b.core) ?? 0) - this.factory.stock.leuchterz);
+  }
+
+  /** Nach der Abfrage: Leuchtkern einsetzen. */
+  addCore(x: number, y: number) {
+    const b = this.factory.at(x, y);
+    if (!b) return;
+    const r = this.factory.addCore(x, y);
+    if (!r.ok) {
+      this.events.emit('hint', this.coreProblem(b) ?? '');
+      return;
+    }
+    audio.play('kaufen');
+    this.events.emit('hint', T.base.core.done(T.base.names[b.kind], T.base.core.roman[b.core]));
   }
 
   private lockedZoneAt(x: number, y: number): Zone | null {
@@ -386,6 +418,13 @@ export class BaseScene extends Phaser.Scene {
     return [shade, g, lock, name, price, extra];
   }
 
+  /** Angezeigte Leuchtkern-Kristalle (für den Rauchtest). */
+  coreViews(): number {
+    let n = 0;
+    for (const objs of this.cores.values()) n += objs.length - 1;
+    return n;
+  }
+
   /** Anzahl der angezeigten Sperren (für den Rauchtest). */
   lockedViews(): number {
     return this.zoneViews.size;
@@ -459,20 +498,22 @@ export class BaseScene extends Phaser.Scene {
 
   /** Text für die Info beim Darüberfahren. */
   describe(b: Building): string {
-    const lines: string[] = [T.base.names[b.kind]];
+    const lines: string[] = [b.core ? T.base.core.title(T.base.names[b.kind], T.base.core.roman[b.core]) : T.base.names[b.kind]];
+    const pct = (ticks: number) => T.base.progress(Math.round((b.progress / (ticks * PROGRESS_SCALE)) * 100));
     if (b.kind === 'band') {
       lines.push(b.slot ? T.base.carries(T.base.items[b.slot.item]) : T.base.empty);
       if (b.slot && this.factory.at(b.x + DX[b.dir], b.y + DY[b.dir])?.kind === 'lager' && this.factory.isFull(b.slot.item)) lines.push(T.base.store.jam);
     }
     else if (b.kind === 'mine') {
-      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]]));
+      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], machineSeconds(MINE_TICKS, b.core)));
       lines.push(T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'schmelze') {
-      lines.push(T.base.recipe, T.base.progress(Math.round((b.progress / SMELT_TICKS) * 100)));
+      lines.push(T.base.recipe(machineSeconds(SMELT_TICKS, b.core)), pct(SMELT_TICKS));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'werkbank' || b.kind === 'hochofen') {
       const wb = b.kind === 'werkbank';
-      lines.push(wb ? T.base.recipeWorkbench : T.base.recipeFurnace, T.base.progress(Math.round((b.progress / (wb ? WORKBENCH_TICKS : HOCHOFEN_TICKS)) * 100)));
+      const ticks = wb ? WORKBENCH_TICKS : HOCHOFEN_TICKS;
+      lines.push((wb ? T.base.recipeWorkbench : T.base.recipeFurnace)(machineSeconds(ticks, b.core)), pct(ticks));
       const missing = recipeMissing(b);
       if (recipeJammed(b)) lines.push(wb ? T.base.jammed('Eisen', 'Kupfer') : T.base.jammed('Eisenbarren', 'Kohle'));
       else if (missing.length) lines.push(T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')));
@@ -495,6 +536,8 @@ export class BaseScene extends Phaser.Scene {
       lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
     }
     else lines.push(T.base.elevator);
+    const next = CORE_KINDS.includes(b.kind as Kind) ? coreCost(b.core) : null;
+    if (next !== null) lines.push(T.base.core.offer(T.base.core.roman[b.core + 1], next, T.base.core.effect[b.core + 1]));
     return lines.join('\n');
   }
 
@@ -525,6 +568,26 @@ export class BaseScene extends Phaser.Scene {
       const img = this.add.image((b.x + b.size / 2) * TILE, (b.y + b.size / 2) * TILE, `b-${b.kind}`).setDepth(b.kind === 'band' ? 1 : 3);
       if (b.kind === 'band') img.setAngle(b.dir * 90);
       this.images.set(b.id, img);
+    }
+    // Leuchtkerne: türkises Glühen unter der Maschine, je Stufe ein Kristall oben rechts
+    for (const b of this.factory.all()) {
+      const have = this.cores.get(b.id);
+      if ((have ? have.length - 1 : 0) === b.core) continue;
+      have?.forEach((o) => o.destroy());
+      this.cores.delete(b.id);
+      if (!b.core) continue;
+      const cx = (b.x + 1) * TILE, cy = (b.y + 1) * TILE;
+      const glow = this.add.image(cx, cy, 'kernglow').setDepth(2.5).setAlpha(0.85);
+      this.tweens.add({ targets: glow, alpha: 0.5, scale: 1.08, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.easeInOut' });
+      const objs: Phaser.GameObjects.Image[] = [glow];
+      for (let i = 0; i < b.core; i++) objs.push(this.add.image(cx + 26 - i * 13, cy - 27, 'kern').setDepth(4));
+      this.cores.set(b.id, objs);
+    }
+    for (const [id, objs] of this.cores) {
+      if (!alive.has(id)) {
+        objs.forEach((o) => o.destroy());
+        this.cores.delete(id);
+      }
     }
     for (const [id, img] of this.images) {
       if (!alive.has(id)) {

@@ -1,6 +1,9 @@
 import type { SkillId } from '../logic/skills';
 import type { UpgradeId } from '../logic/upgrades';
 
+/** 1,3 statt 1.3333 */
+const sec = (s: number) => s.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+
 /** Alle sichtbaren Texte des Spiels (Deutsch). */
 export const T = {
   title: 'Tiefenkolonie',
@@ -67,8 +70,8 @@ export const T = {
     yes: 'Ja, löschen',
     no: 'Abbrechen',
     cost: (fe: number, cu: number) => (cu ? `${fe} Eisenbarren\n${cu} Kupferbarren` : `${fe} Eisenbarren`),
-    recipeWorkbench: '2 Eisenbarren + 1 Kupferbarren → Waffenteil in 3 s',
-    recipeFurnace: '1 Eisenbarren + 1 Kohle → Stahl in 4 s',
+    recipeWorkbench: (s: number) => `2 Eisenbarren + 1 Kupferbarren → Waffenteil in ${sec(s)} s`,
+    recipeFurnace: (s: number) => `1 Eisenbarren + 1 Kohle → Stahl in ${sec(s)} s`,
     gear: { waffe: 'Waffe', ruestung: 'Rüstung' },
     tier: (name: string, t: number) => `${name} Stufe ${t}`,
     pot: (have: number, need: number, item: string) => `Gesammelt: ${have} / ${need} ${item}`,
@@ -79,8 +82,8 @@ export const T = {
       `Noch ${[parts > 0 ? `${parts} ${item}` : '', crystal > 0 ? `${crystal} Kristallerz` : '', steel > 0 ? `${steel} Stahl` : ''].filter(Boolean).join(', ')} bis Stufe ${next}`,
     ready: (next: number) => `Stufe ${next} wird gleich geschmiedet`,
     forgeEffect: { waffe: '+20 % Schaden der Hauptwaffe je Stufe', ruestung: '+20 Leben je Stufe' },
-    recipe: 'Erz → Barren in 2 s',
-    mines: (ore: string) => `Fördert ${ore} (1 alle 2 s)`,
+    recipe: (s: number) => `Erz → Barren in ${sec(s)} s`,
+    mines: (ore: string, s: number) => `Fördert ${ore} (1 alle ${sec(s)} s)`,
     progress: (p: number) => `Fortschritt ${p} %`,
     input: (list: string) => `Eingang: ${list}`,
     output: (list: string) => `Ausgang: ${list}`,
@@ -89,7 +92,19 @@ export const T = {
     elevator: 'Führt hinab in die Mine · Klick oder Enter',
     waitsFor: (items: string) => `Wartet auf ${items}`,
     jammed: (a: string, b: string) => `Steckt fest: eine Zutat ist voll, die andere kommt nicht an. ${a} und ${b} auf getrennten Bändern zuführen.`,
-    glowInStorage: (n: number) => `${n} Leuchterz im Lager (wird später für Module gebraucht)`,
+    glowInStorage: (n: number) => `${n} Leuchterz im Lager (für Leuchtkerne: Maschine anklicken)`,
+    core: {
+      roman: ['', 'I', 'II'],
+      title: (name: string, lvl: string) => `${name} · Leuchtkern ${lvl}`,
+      effect: ['', '50 % schneller', 'doppelt so schnell'],
+      offer: (lvl: string, cost: number, effect: string) => `Klicken: Leuchtkern ${lvl} für ${cost} Leuchterz (${effect})`,
+      into: { mine: 'die Bohrmine', schmelze: 'die Schmelze', werkbank: 'die Werkbank', hochofen: 'den Hochofen' } as Record<string, string>,
+      ask: (lvl: string, into: string, cost: number, effect: string) => `Leuchtkern ${lvl} in ${into} einsetzen für ${cost} Leuchterz? Danach: ${effect}.`,
+      yes: 'Ja, einsetzen',
+      done: (name: string, lvl: string) => `${name}: Leuchtkern ${lvl} eingesetzt`,
+      short: (n: number) => `Es fehlen ${n} Leuchterz für den Leuchtkern (Leuchterz gibt es in Schicht 2)`,
+      max: 'Leuchtkern II ist schon drin (höchste Stufe)',
+    },
     controls: 'Aufzug anklicken oder Enter: Einsatz · Rechte Maus ziehen / WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen',
   },
   hud: {

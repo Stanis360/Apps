@@ -91,13 +91,22 @@ try {
   // volles Limit: das älteste Geschütz wird versetzt
   const start = (await page.evaluate(() => window.__tk.mapInfo())).playerStart;
   const maxT = s.turretMax;
+  // Gegner dürfen die Test-Geschütze nicht zerstören, sonst stimmt die Zählung nicht
+  const armorTurrets = () => page.evaluate(() => { for (const t of window.__game.scene.getScene("run").turrets) t.hp = 1e9; });
+  await armorTurrets();
   for (let dx = -2; dx >= -2 * maxT; dx -= 2) {
-    await page.evaluate((v) => window.__tk.teleport(v.x, v.y), { x: start.x + dx, y: start.y });
-    await sleep(100);
-    await page.keyboard.press('t');
-    await sleep(150);
-    // Gegner dürfen die Test-Geschütze nicht zerstören, sonst stimmt die Zählung nicht
-    await page.evaluate(() => { for (const t of window.__game.scene.getScene('run').turrets) t.hp = 1e9; });
+    // Ist das Feld belegt (z. B. eine nachgewachsene Erzader) oder schluckt eine Level-up-Auswahl die Taste T: Nachbarfeld probieren
+    for (const dy of [0, 1, -1, 2, -2]) {
+      const before = (await page.evaluate(() => window.__game.scene.getScene('run').turrets.map((t) => `${t.tile.x},${t.tile.y}`))).join(' ');
+      await page.evaluate((v) => window.__tk.teleport(v.x, v.y), { x: start.x + dx, y: start.y + dy });
+      await sleep(100);
+      if ((await state()).scene === 'levelup') { await page.keyboard.press('1'); await sleep(150); }
+      await page.keyboard.press('t');
+      await sleep(150);
+      await armorTurrets();
+      const after = (await page.evaluate(() => window.__game.scene.getScene('run').turrets.map((t) => `${t.tile.x},${t.tile.y}`))).join(' ');
+      if (after !== before) break;
+    }
   }
   s = await state();
   check(s.turrets === maxT, `ein Geschütz über dem Limit ersetzt das älteste (${s.turrets}/${maxT})`);
@@ -351,6 +360,9 @@ try {
   check(st.tier === 1, 'Zurücksetzen setzt die Lager-Stufe auf 1');
 
   // 12) Werkbank und Waffenschmiede: Waffenteile heben die Waffen-Stufe
+  // Kamera fest ausrichten: wie weit sie vorher per Taste wanderte, hängt vom Tempo des Rechners ab
+  await page.evaluate(() => window.__game.scene.getScene('base').cameras.main.centerOn(18 * 32, 14 * 32));
+  await sleep(150);
   await page.keyboard.press('5'); await clickTile(16, 14);
   await page.keyboard.press('6'); await clickTile(20, 14);
   await page.keyboard.press('Escape');
@@ -405,6 +417,26 @@ try {
   // Bei voller Leiste fallen die Namen weg, die Symbole bleiben
   check(/^\d+ \/ 100( Stahl)?$/.test(steelLabel?.text ?? ''), `Stahl steht in der Leiste oben (${steelLabel?.text})`);
   await page.screenshot({ path: path.join(shots, 'smoke-stahl.png') });
+
+  // 12c) Leuchtkerne: Klick auf die Mine fragt, Kern I und II, Glühen, Abriss gibt alles zurück
+  await page.evaluate(() => window.__game.scene.getScene('base').cameras.main.centerOn(-10 * 32, 18 * 32));
+  await sleep(200);
+  await clickTile(-15, 17); await sleep(150);
+  check((await page.evaluate(() => window.__game.scene.getScene('base').inputLocked)) === false, 'ohne Leuchterz keine Abfrage, nur ein Hinweis');
+  await page.evaluate(() => window.__tk.base.give('leuchterz', 40));
+  await clickTile(-15, 17); await sleep(150);
+  await btn('yes'); await sleep(200);
+  b2 = await baseState();
+  check(b2.stock.leuchterz === 30 && (await page.evaluate(() => window.__tk.base.coreViews())) === 1, `Leuchtkern I per Klick und Abfrage eingesetzt (${b2.stock.leuchterz} Leuchterz übrig)`);
+  { const p = await at(-15, 17); await page.mouse.move(p.x + 8, p.y + 8); await sleep(150); }
+  const coreHover = (await page.evaluate(() => window.__tk.base.hoverText())) ?? '';
+  check(/Bohrmine · Leuchtkern I\n/.test(coreHover) && /1 alle 1,3 s/.test(coreHover) && /Leuchtkern II für 25 Leuchterz/.test(coreHover), 'Info zeigt Kern, kürzere Zeit und das Angebot für Kern II');
+  await clickTile(-15, 17); await sleep(150);
+  await btn('yes'); await sleep(200);
+  check((await baseState()).stock.leuchterz === 5 && (await page.evaluate(() => window.__tk.base.coreViews())) === 2, 'Leuchtkern II eingesetzt');
+  await page.screenshot({ path: path.join(shots, 'smoke-kern.png') });
+  await clickTile(-15, 17, 'right');
+  check((await baseState()).stock.leuchterz === 40 && (await page.evaluate(() => window.__tk.base.coreViews())) === 0, 'Abriss gibt das Leuchterz zurück');
 
   // 13) Ablauf Basis ↔ Einsatz: Ausrüstung wirkt, Fabrik läuft weiter, Kristallerz kommt genau einmal an
   await page.evaluate(() => { window.__tk.base.clear(); window.__tk.base.setTiers(3, 2); window.__tk.base.save(); });
