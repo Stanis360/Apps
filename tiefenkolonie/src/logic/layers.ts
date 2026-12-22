@@ -1,5 +1,6 @@
 import { BALANCE } from './balance';
 import type { CaveGenParams } from './caveGen';
+import { dangerMult } from './prestige';
 
 export type EnemyKind = 'schwaermer' | 'spucker' | 'boss' | 'panzerkaefer' | 'splitterflieger' | 'koenigin';
 export type LayerId = 1 | 2;
@@ -41,11 +42,11 @@ export function isBossKind(kind: EnemyKind): boolean {
   return kind === 'boss' || kind === 'koenigin';
 }
 
-/** Gegnerwerte mit den Faktoren der Schicht. */
-export function enemyStats(kind: EnemyKind, layer: LayerId): { hp: number; speed: number; contactDps: number; xp: number } {
+/** Gegnerwerte mit den Faktoren der Schicht und der Gefahrenstufe. */
+export function enemyStats(kind: EnemyKind, layer: LayerId, danger = 0): { hp: number; speed: number; contactDps: number; xp: number } {
   const b = BALANCE[kind] as { hp: number; speed: number; contactDps: number; xp?: number };
-  const L = LAYERS[layer];
-  return { hp: b.hp * L.hpMult, speed: b.speed, contactDps: b.contactDps * L.dmgMult, xp: (b.xp ?? 0) * L.xpMult };
+  const L = LAYERS[layer], D = dangerMult(danger);
+  return { hp: b.hp * L.hpMult * D.hp, speed: b.speed, contactDps: b.contactDps * L.dmgMult * D.dmg, xp: (b.xp ?? 0) * L.xpMult };
 }
 
 const FRONT_HALF_ANGLE = Math.PI / 3; // ±60°

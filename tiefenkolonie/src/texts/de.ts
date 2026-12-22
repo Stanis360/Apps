@@ -1,4 +1,5 @@
 import type { SkillId } from '../logic/skills';
+import type { StarColumn, StarId } from '../logic/prestige';
 import type { UpgradeId } from '../logic/upgrades';
 
 /** 1,3 statt 1.3333 */
@@ -122,6 +123,7 @@ export const T = {
     turretTaken: 'Hier steht schon ein Geschütz',
     turretNone: 'Nur der Ingenieur kann Geschütze bauen',
     turretMoved: 'Ältestes Geschütz versetzt',
+    secondChance: 'Zweite Chance! Du stehst wieder auf',
     bossArrives: 'Die Brutmutter kommt!',
     queenArrives: 'Die Kristallkönigin erwacht!',
     oreGained: (n: number) => `+${n} Erz`,
@@ -129,7 +131,7 @@ export const T = {
   },
   levelUp: {
     title: 'Level aufgestiegen!',
-    pick: 'Wähle eine Verbesserung (1–3 oder klicken)',
+    pick: (n: number) => `Wähle eine Verbesserung (1–${n} oder klicken)`,
     stack: (have: number, max: number) => (have === 0 ? 'Neu' : max === Infinity ? `Jetzt: Stufe ${have} · ohne Grenze` : `Jetzt: Stufe ${have}/${max}`),
   },
   pause: {
@@ -140,7 +142,7 @@ export const T = {
     flucht: 'Geflüchtet',
     tod: 'Gefallen – die Hälfte der Beute ist verloren',
     sieg: 'Schicht erobert',
-    ore: (n: number) => `Erz: ${n}`,
+    ore: (n: number, bonus = 0) => (bonus > 0 ? `Erz: ${n} (davon +${bonus} Bonus)` : `Erz: ${n}`),
     time: (t: string) => `Zeit: ${t}`,
     kills: (n: number) => `Besiegte Gegner: ${n}`,
     level: (n: number) => `Level: ${n}`,
@@ -171,6 +173,46 @@ export const T = {
     dornenpanzer: { name: 'Dornenpanzer', desc: '+6 Dornenschaden an Gegnern, die dich berühren' },
     koloss: { name: 'Koloss', desc: '+25 maximales Leben, +3 % Rüstung und +0,5 Heilung pro Sekunde' },
   } satisfies Record<UpgradeId, { name: string; desc: string }>,
+  danger: {
+    name: (n: number) => `Gefahr ${n}`,
+    menu: (n: number, hp: number, dmg: number, ore: number) => (n === 0 ? 'Gefahr 0 · normale Gegner · G' : `Gefahr ${n} · Gegner +${hp} % Leben, +${dmg} % Schaden · +${ore} % Kristallerz · G`),
+  },
+  stars: {
+    button: (n: number) => `Neue Kolonie · ${n} ★`,
+    resultReady: (n: number) => `Neue Kolonie möglich: ${n} ${n === 1 ? 'Stern' : 'Sterne'} (Knopf in der Basis)`,
+    title: 'Sternenbaum',
+    free: (n: number) => `Freie Sterne: ${n}`,
+    help: 'Boni gelten für immer und für alle Klassen. In jeder Spalte von oben nach unten kaufen.',
+    columns: { fabrik: 'Fabrik', kolonie: 'Kolonie', einsatz: 'Einsatz' } satisfies Record<StarColumn, string>,
+    owned: 'Gekauft',
+    buy: (n: number) => `Kaufen · ${n} ${n === 1 ? 'Stern' : 'Sterne'}`,
+    locked: (n: number) => `${n} Sterne · erst den Bonus darüber`,
+    tooExpensive: (n: number) => `${n} ${n === 1 ? 'Stern' : 'Sterne'} · zu wenig Sterne`,
+    bought: (name: string) => `${name} gekauft`,
+    power: (n: number) => (n > 0 ? `Sternenkraft · Stufe ${n}` : 'Sternenkraft'),
+    powerDesc: (n: number) => `+5 % Schaden und +5 % Startleben je Stufe, ohne Obergrenze${n > 0 ? ` · jetzt +${n * 5} %` : ''}`,
+    earned: (n: number, stars: number) => `In dieser Kolonie verdient: ${n} Kristallerz = ${stars} ${stars === 1 ? 'Stern' : 'Sterne'} (1 je 100)`,
+    needQueen: 'Neu gründen geht, sobald du in dieser Kolonie die Kristallkönigin besiegt hast.',
+    needCrystal: 'Neu gründen geht ab 100 verdientem Kristallerz.',
+    ready: 'Du kannst jetzt neu gründen.',
+    found: (n: number) => `Neu gründen · +${n} ★`,
+    ask: (n: number, danger: number) => `Neue Kolonie gründen?\nDu bekommst ${n} ${n === 1 ? 'Stern' : 'Sterne'}. Fabrik, Lager, Stufen und Gebiete werden gelöscht. Klassen und Skillbäume bleiben. Gefahr\u00a0${danger} wird frei.`,
+    yes: 'Ja, neu gründen',
+    no: 'Abbrechen',
+    founded: (n: number, danger: number) => `Neue Kolonie! +${n} ★ · Gefahr ${danger} ist frei`,
+    back: 'Zurück · Esc',
+    items: {
+      startkapital: { name: 'Startkapital', desc: 'Start mit 100 Eisenbarren und 60 Kupferbarren' },
+      schnelleBaender: { name: 'Schnelle Bänder', desc: 'Förderbänder laufen doppelt so schnell' },
+      flotteMaschinen: { name: 'Flotte Maschinen', desc: 'Alle Maschinen 25 % schneller' },
+      notvorrat: { name: 'Notvorrat', desc: 'Start mit 60 Kristallerz' },
+      landrecht: { name: 'Landrecht', desc: 'Gebiet West mit Kohlefeld ist von Anfang an frei' },
+      altePlaene: { name: 'Alte Baupläne', desc: 'Waffe und Rüstung starten auf Stufe 2' },
+      reicheAdern: { name: 'Reiche Adern', desc: '20 % mehr Kristallerz aus jedem Einsatz' },
+      vierteWahl: { name: 'Vierte Wahl', desc: '4 statt 3 Karten beim Level-up' },
+      zweiteChance: { name: 'Zweite Chance', desc: 'Einmal je Einsatz: mit halbem Leben weiter' },
+    } satisfies Record<StarId, { name: string; desc: string }>,
+  },
   skillTree: {
     title: (cls: string) => `Skillbaum · ${cls}`,
     xp: (xp: number, next: number) => `Klassen-Erfahrung ${xp} · nächster Punkt in ${next}`,

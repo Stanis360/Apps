@@ -12,6 +12,8 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 | 1 – 4 im Menü | Klasse wählen |
 | K im Menü | Skillbaum der gewählten Klasse |
 | S im Menü | Schicht wechseln (sobald Schicht 2 frei ist) |
+| G im Menü | Gefahrenstufe wechseln (ab der zweiten Kolonie) |
+| P in der Basis | Sternenbaum und neue Kolonie |
 | Leertaste | Dash: kurzer Sprung, dabei unverwundbar (alle 6 Sekunden) |
 | T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
 | 1 / 2 / 3 | Verbesserung beim Level-up wählen |
@@ -63,6 +65,16 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 - Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
 - Der Spielstand (Fabrik, Klassen-Erfahrung, Skillbäume) wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).
 
+## Prestige: Neue Kolonie
+
+Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-prestige-design.md`.
+
+- **Neu gründen:** Knopf „Neue Kolonie“ in der Basis. Geht, sobald in dieser Kolonie die Kristallkönigin besiegt ist. Bringt 1 Stern je 100 Kristallerz, das in dieser Kolonie aus Einsätzen kam.
+- **Weg:** Gebäude, Leuchtkerne, Lager, alle Stufen, Gebiete. **Bleibt:** Sterne und Boni, Klassen-Erfahrung, Skillbäume, Schicht 2.
+- **Sternenbaum:** 9 dauerhafte Boni in drei Spalten (1, 2 und 3 Sterne), dazu Sternenkraft ohne Obergrenze (3 Sterne: +5 % Schaden und Startleben). Start-Boni wirken beim Kauf sofort.
+- **Gefahrenstufen:** Jede Gründung macht eine Stufe frei. Je Stufe haben Gegner +25 % Leben und +15 % Schaden, dafür gibt es +25 % Kristallerz. Leuchterz bleibt gleich.
+- Alte Spielstände: Das bisher verdiente Kristallerz wird aus Lager, Stufen und Gebieten zurückgerechnet. Gespeichert unter `tiefenkolonie.prestige`.
+
 ## Entwickeln
 
 ```bash
@@ -70,6 +82,7 @@ npm install
 npm run dev      # Spiel lokal starten
 npm test         # Spielregeln testen
 npm run smoke    # automatischer Durchlauf im Browser
+npm run smoke:prestige  # kurzer Durchlauf nur für Prestige
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```

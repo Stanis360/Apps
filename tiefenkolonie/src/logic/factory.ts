@@ -28,8 +28,8 @@ const CORE_STEP = [2, 3, 4] as const;
 /** Wie viel schneller eine Maschine mit Kern arbeitet. */
 export const CORE_SPEED = CORE_STEP.map((s) => s / CORE_STEP[0]);
 /** Sekunden je Teil, mit Leuchtkern entsprechend weniger. */
-export function machineSeconds(ticks: number, core: number): number {
-  return (ticks * TICK_MS) / 1000 / (CORE_SPEED[core] ?? 1);
+export function machineSeconds(ticks: number, core: number, boost = 1): number {
+  return (ticks * TICK_MS) / 1000 / (CORE_SPEED[core] ?? 1) / boost;
 }
 export const MAX_CORE = 2;
 /** Leuchterz für den nächsten Leuchtkern; null ab Kern II. */
@@ -154,6 +154,9 @@ export class Factory {
   storageTier = 1;
   /** Freigekaufte Gebiete. */
   unlocked = new Set<ZoneId>();
+  /** Takte je Bandfeld und Tempo der Maschinen; der Sternenbaum macht beides schneller. */
+  beltTicks = BELT_TICKS;
+  machineBoost = 1;
   onChange?: () => void;
   protected grid: Int32Array;
   protected byId = new Map<number, Building>();
@@ -359,7 +362,9 @@ export class Factory {
 
   /** Ein Arbeitstakt; true, wenn ein Teil fertig ist (Überschuss zählt fürs nächste). */
   private work(b: Building, ticks: number): boolean {
-    b.progress += CORE_STEP[b.core] ?? CORE_STEP[0];
+    // über die Takte verteilt gerundet: der Fortschritt bleibt ganzzahlig, im Schnitt stimmt das Tempo genau
+    const step = (CORE_STEP[b.core] ?? CORE_STEP[0]) * this.machineBoost;
+    b.progress += Math.floor(step * (this.tickCount + 1)) - Math.floor(step * this.tickCount);
     if (b.progress < ticks * PROGRESS_SCALE) return false;
     b.progress -= ticks * PROGRESS_SCALE;
     return true;
@@ -437,11 +442,11 @@ export class Factory {
   }
 
   private ready(b: Building | undefined, state: Map<number, number>): b is Building {
-    return !!b && b.kind === 'band' && !!b.slot && b.slot.age >= BELT_TICKS && state.get(b.id) !== 2;
+    return !!b && b.kind === 'band' && !!b.slot && b.slot.age >= this.beltTicks && state.get(b.id) !== 2;
   }
 
   private moveBelt(b: Building, state: Map<number, number>) {
-    if (!b.slot || b.slot.age < BELT_TICKS) return;
+    if (!b.slot || b.slot.age < this.beltTicks) return;
     state.set(b.id, 1);
     const tx = b.x + DX[b.dir], ty = b.y + DY[b.dir];
     const t = this.at(tx, ty);

@@ -5,6 +5,7 @@ import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
 import { freePoints, isLayerUnlocked } from '../logic/skills';
 import { LAYER_IDS, type LayerId } from '../logic/layers';
+import { dangerMult } from '../logic/prestige';
 import { host } from './host';
 import { addVolumeSliders } from './volume';
 
@@ -15,6 +16,7 @@ export class MenuScene extends Phaser.Scene {
   layer: LayerId = 1;
   private layerText!: Phaser.GameObjects.Text;
   private layerHint!: Phaser.GameObjects.Text;
+  private dangerText!: Phaser.GameObjects.Text;
   private cards: { g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
 
   constructor() { super('menu'); }
@@ -37,6 +39,10 @@ export class MenuScene extends Phaser.Scene {
     this.layerHint = this.add.text(w / 2, 200, '', textStyle(16, '#9a8fb8')).setOrigin(0.5);
     this.layerText.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.switchLayer(); });
     this.drawLayer();
+    // Gefahrenstufe: links auf den Text tippen = niedriger, rechts = höher
+    this.dangerText = this.add.text(w / 2, 204, '', textStyle(19, '#ff7d93')).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    this.dangerText.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.switchDanger(p.x < w / 2 ? -1 : 1); });
+    this.drawDanger();
 
     // Klassenkarten
     this.cards = [];
@@ -100,11 +106,25 @@ export class MenuScene extends Phaser.Scene {
     kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!e.repeat) start(); });
     kb.on('keydown-K', (e: KeyboardEvent) => { if (!e.repeat) toSkills(); });
     kb.on('keydown-S', (e: KeyboardEvent) => { if (!e.repeat) this.switchLayer(); });
+    kb.on('keydown-G', (e: KeyboardEvent) => { if (!e.repeat) this.switchDanger(1); });
     kb.on('keydown-B', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
     kb.on('keydown-LEFT', () => step(-1));
     kb.on('keydown-RIGHT', () => step(1));
+  }
+
+  /** Nächste oder vorige freie Gefahrenstufe, am Ende von vorn. */
+  private switchDanger(d: number) {
+    const p = host().prestige, n = p.founded + 1;
+    p.danger = (p.danger + d + n) % n;
+    host().save();
+    this.drawDanger();
+  }
+
+  private drawDanger() {
+    const p = host().prestige, m = dangerMult(p.danger), pct = (x: number) => Math.round((x - 1) * 100);
+    this.dangerText.setVisible(p.founded > 0).setText(`◀  ${T.danger.menu(p.danger, pct(m.hp), pct(m.dmg), pct(m.ore))}  ▶`);
   }
 
   /** Wechselt zur nächsten freien Schicht. */

@@ -10,6 +10,7 @@ import { PauseScene } from './scenes/PauseScene';
 import { BaseScene } from './scenes/BaseScene';
 import { BaseHudScene } from './scenes/BaseHudScene';
 import { SkillTreeScene } from './scenes/SkillTreeScene';
+import { StarTreeScene } from './scenes/StarTreeScene';
 import { installTestHook } from './debug';
 import { host } from './scenes/host';
 import { audio } from './audio';
@@ -25,7 +26,7 @@ const game = new Phaser.Game({
   physics: { default: 'arcade', arcade: { debug: false } },
   // Töne macht das Spiel selbst (audio.ts)
   audio: { noAudio: true },
-  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene, SkillTreeScene],
+  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene, SkillTreeScene, StarTreeScene],
 });
 
 // Die Fabrik läuft in jeder Szene weiter, solange das Spiel sichtbar ist.

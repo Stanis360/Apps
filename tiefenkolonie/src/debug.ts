@@ -15,7 +15,9 @@ import { Dash } from './logic/dash';
 import { nearest } from './logic/targeting';
 import { LAYERS, type LayerId } from './logic/layers';
 import type { SkillId } from './logic/skills';
+import type { Prestige } from './logic/prestige';
 import type { ClassId } from './logic/stats';
+import type { StarTreeScene } from './scenes/StarTreeScene';
 import type { SkillTreeScene } from './scenes/SkillTreeScene';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
@@ -38,6 +40,7 @@ export function installTestHook(game: Phaser.Game) {
       else if (sm.isActive('base')) scene = 'base';
       else if (sm.isActive('menu')) scene = 'menu';
       else if (sm.isActive('skills')) scene = 'skills';
+      else if (sm.isActive('stars')) scene = 'stars';
       const r = run();
       const inRun = scene === 'run' || scene === 'levelup';
       const snap = inRun ? r.snapshot() : { hp: 0, level: 0, enemies: 0, timeSec: 0, ore: 0, bossHp: 0, shots: 0, veins: 0, turretMax: 0, grenades: 0 };
@@ -64,6 +67,14 @@ export function installTestHook(game: Phaser.Game) {
       state: () => JSON.parse(JSON.stringify(host().progress)),
       give: (c: ClassId, xp: number) => { host().progress.xp[c] += xp; host().save(); },
       cardPos: (id: SkillId) => (sm.getScene('skills') as SkillTreeScene).cardPos(id),
+    },
+    prestige: {
+      state: () => JSON.parse(JSON.stringify(host().prestige)),
+      set: (o: Partial<Prestige>) => { Object.assign(host().prestige, o); host().save(); },
+      pos: (name: string) => (sm.getScene('stars') as StarTreeScene).pos(name),
+    },
+    hurt(n: number) {
+      run().hurtPlayer(n);
     },
     /** Spieler neben den nächsten Gegner setzen, damit Nahkampf-Prüfungen nicht vom Höhlenweg abhängen. */
     goToEnemy() {
