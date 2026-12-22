@@ -24,9 +24,9 @@ export function loadProgress(storage: Storage | null): ClassProgress {
       p.bought[c] = [];
       for (const id of ids) buy(p, c, id);
     }
-    const beaten = d.bossesBeaten ?? [];
-    if (!Array.isArray(beaten)) return emptyProgress();
-    p.bossesBeaten = [...new Set(beaten.filter((n: unknown): n is LayerId => LAYER_IDS.includes(n as LayerId)))];
+    // kaputtes Feld: nur dieses verwerfen, Erfahrung und Skills bleiben
+    const beaten: unknown[] = Array.isArray(d.bossesBeaten) ? d.bossesBeaten : [];
+    p.bossesBeaten = [...new Set(beaten.filter((n): n is LayerId => LAYER_IDS.includes(n as LayerId)))];
     return p;
   } catch {
     return emptyProgress();

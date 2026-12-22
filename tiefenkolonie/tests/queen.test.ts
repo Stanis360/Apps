@@ -1,4 +1,4 @@
-import { pickPillarTiles, beamHits } from '../src/logic/queen';
+import { pickPillarTiles, beamHits, canGrowPillar } from '../src/logic/queen';
 import { generateCave } from '../src/logic/caveGen';
 import { LAYERS } from '../src/logic/layers';
 import { allFloorConnected, floorDistance, isFloor, parseCave, TILE, type CaveMap, type TilePos } from '../src/logic/cave';
@@ -74,4 +74,18 @@ test('Strahl: trifft auf der Linie, nicht daneben, nicht durch Wände', () => {
   expect(beamHits(m, from3, 0, { x: 9 * TILE + 16, y: from3.y }, 18, 900)).toBe(false);
   // hinter dem Ende des Strahls: zu weit
   expect(beamHits(m, from, 0, { x: 10 * TILE, y: from.y }, 18, 100)).toBe(false);
+});
+
+test('Wachsen wird gegen aktuelle Sperrfelder (Geschütz, Ader) erneut geprüft', () => {
+  const m = parseCave([
+    '##########',
+    '#........#',
+    '#..@.....#',
+    '#........#',
+    '#.......A#',
+    '##########',
+  ]);
+  const t = { x: 6, y: 2 };
+  expect(canGrowPillar(m, t, m.playerStart, [m.elevator])).toBe(true);
+  expect(canGrowPillar(m, t, m.playerStart, [m.elevator], [{ x: 6, y: 2 }])).toBe(false);
 });

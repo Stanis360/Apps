@@ -90,3 +90,11 @@ test('Limit je Schicht: voll heißt nur noch Boss', () => {
   expect(s.update(5000, 100, LAYERS[2].maxAlive)).toEqual([]);
   expect(s.update(5000, 361, LAYERS[2].maxAlive)).toEqual(['koenigin']);
 });
+
+test('Schwarm wartet, solange das Gegnerlimit voll ist, und kommt danach', () => {
+  const s = new Spawner(createRng(9), 360, 2);
+  const full = LAYERS[2].maxAlive;
+  let t = 0;
+  for (; t < 60; t += 0.05) expect(s.swarmDue(50, t, full)).toBe(0);
+  expect(s.swarmDue(50, t, full - 10)).toBeGreaterThanOrEqual(5);
+});

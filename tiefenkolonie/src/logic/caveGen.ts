@@ -146,7 +146,7 @@ function placeStartAndElevator(m: CaveMap, rng: Rng): boolean {
 function placeVeins(m: CaveMap, rng: Rng, count: number) {
   const ok = (t: TilePos) =>
     isFloor(m, t.x, t.y) && Math.hypot(t.x - m.playerStart.x, t.y - m.playerStart.y) >= VEIN_GAP &&
-    !(t.x === m.elevator.x && t.y === m.elevator.y) &&
+    Math.max(Math.abs(t.x - m.elevator.x), Math.abs(t.y - m.elevator.y)) >= 2 &&
     m.oreVeins.every((v) => Math.hypot(t.x - v.x, t.y - v.y) >= VEIN_GAP);
   for (let tries = 0; m.oreVeins.length < count && tries < 4000; tries++) {
     const t = { x: 1 + Math.floor(rng() * (m.width - 2)), y: 1 + Math.floor(rng() * (m.height - 2)) };
@@ -197,6 +197,7 @@ export function checkCave(m: CaveMap, p: CaveGenParams): string | null {
   if (m.oreVeins.length !== p.veins) return 'adern';
   for (const [i, v] of m.oreVeins.entries()) {
     if (!isFloor(m, v.x, v.y) || Math.hypot(v.x - s.x, v.y - s.y) < VEIN_GAP) return 'adern';
+    if (Math.max(Math.abs(v.x - e.x), Math.abs(v.y - e.y)) < 2) return 'adern';
     if (m.oreVeins.some((o, j) => j !== i && Math.hypot(o.x - v.x, o.y - v.y) < VEIN_GAP)) return 'adern';
   }
   return null;

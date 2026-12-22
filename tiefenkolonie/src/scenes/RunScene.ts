@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
 import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { generateCave, parseSeed } from '../logic/caveGen';
-import { enemyStats, frontArmorFactor, LAYERS, type LayerId } from '../logic/layers';
+import { enemyStats, frontArmorFactor, isBossKind, LAYERS, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
@@ -243,7 +243,7 @@ export class RunScene extends Phaser.Scene {
     this.movePlayer();
     this.updateField();
     this.spawn(deltaMs);
-    const swarm = this.spawner.swarmDue(deltaMs, this.state.timeSec);
+    const swarm = this.spawner.swarmDue(deltaMs, this.state.timeSec, this.enemies.countActive(true));
     if (swarm > 0) this.warnSwarm(swarm);
     this.updateQueen(deltaMs);
     this.moveEnemies(dt);
@@ -557,7 +557,7 @@ export class RunScene extends Phaser.Scene {
     e.steerAt = 0;
     e.strafeDir = this.rng() < 0.5 ? 1 : -1;
     e.strafeAt = 0;
-    const isBoss = kind === 'boss' || kind === 'koenigin';
+    const isBoss = isBossKind(kind);
     e.setDepth(isBoss ? 9 : 5);
     if (isBoss) {
       this.boss = e;
@@ -579,7 +579,7 @@ export class RunScene extends Phaser.Scene {
       const e = obj as Enemy;
       if (!e.active) continue;
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
-      const body = e.kind === 'boss' || e.kind === 'koenigin' ? 30 : ENEMY_RADIUS[e.kind];
+      const body = isBossKind(e.kind) ? 30 : ENEMY_RADIUS[e.kind];
 
       if (e.kind === 'splitterflieger') {
         // fliegt geradewegs auf den Spieler zu, über Wände hinweg
@@ -647,7 +647,6 @@ export class RunScene extends Phaser.Scene {
   beams = 0;
   private pillarMs = 0;
   private beamMs = 0;
-  private aimUntil = 0;
   private aimLine: Phaser.GameObjects.Graphics | null = null;
 
   /** Königin: Säulen um den Spieler und Strahl mit Ziellinie. */
@@ -668,7 +667,6 @@ export class RunScene extends Phaser.Scene {
     const angle = Phaser.Math.Angle.Between(q.x, q.y, this.player.x, this.player.y);
     const line = this.add.graphics().setDepth(12);
     this.aimLine = line;
-    this.aimUntil = this.time.now + K.beamAimMs;
     const draw = () => {
       if (!q.active) return;
       const end = beamEnd(this.map, q, angle, K.beamLen);
@@ -716,7 +714,8 @@ export class RunScene extends Phaser.Scene {
       if (this.ended) return;
       let grown = false;
       for (const t of tiles) {
-        if (!canGrowPillar(this.map, t, this.playerTile(), spawnCheck)) continue;
+        // Sperrfelder neu: inzwischen gestellte Geschütze oder nachgewachsene Adern
+        if (!canGrowPillar(this.map, t, this.playerTile(), spawnCheck, this.pillarAvoid())) continue;
         this.growPillar(t);
         grown = true;
       }
@@ -886,7 +885,7 @@ export class RunScene extends Phaser.Scene {
     });
     burst.explode(8);
     this.time.delayedCall(400, () => burst.destroy());
-    if (e.kind !== 'boss' && e.kind !== 'koenigin') {
+    if (!isBossKind(e.kind)) {
       // Flieger sterben auch über Wänden: Kristall auf den nächsten Boden legen
       const onFloor = isFloor(this.map, Math.floor(e.x / TILE), Math.floor(e.y / TILE));
       const at = onFloor ? { x: e.x, y: e.y } : nearestFloor(this.map, e.x, e.y);
@@ -965,7 +964,7 @@ export class RunScene extends Phaser.Scene {
       if (d > ENEMY_RADIUS[e.kind] + 20) continue;
       this.dashHit.add(e);
       const a = Phaser.Math.Angle.Between(this.player.x, this.player.y, e.x, e.y);
-      if (e.kind !== 'boss') {
+      if (!isBossKind(e.kind)) {
         // nur so weit schieben, wie Boden ist (nie in eine Wand)
         for (const push of [36, 24, 12]) {
           const nx = e.x + Math.cos(a) * push, ny = e.y + Math.sin(a) * push;

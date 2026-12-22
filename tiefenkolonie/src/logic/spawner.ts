@@ -43,13 +43,14 @@ export class Spawner {
     return out;
   }
 
-  /** 0 oder die Größe eines Splitterflieger-Schwarms, der jetzt fällig ist. */
-  swarmDue(dtMs: number, tSec: number): number {
+  /** 0 oder die Größe eines Splitterflieger-Schwarms, der jetzt fällig ist. Bei vollem Limit wartet der Schwarm. */
+  swarmDue(dtMs: number, tSec: number, aliveCount = 0): number {
     if (!LAYERS[this.layer].swarms) return 0;
     const F = BALANCE.splitterflieger;
     const p = Math.min(1, Math.max(0, tSec / this.runSec));
     this.swarmMs += dtMs;
     if (this.swarmMs < F.swarmEveryMs + (F.swarmEveryLateMs - F.swarmEveryMs) * p) return 0;
+    if (aliveCount >= LAYERS[this.layer].maxAlive) return 0;
     this.swarmMs = 0;
     return F.swarmMin + Math.floor(this.rng() * (F.swarmMax - F.swarmMin + 1));
   }

@@ -38,3 +38,11 @@ test('Schicht-Werte laut Konzept', () => {
   expect(LAYERS[2].cave.pillars).toBeGreaterThan(0);
   expect(LAYERS[1].cave.pillars).toBe(0);
 });
+
+import { isBossKind } from '../src/logic/layers';
+
+test('isBossKind: Brutmutter und Königin sind Bosse, sonst niemand', () => {
+  expect(isBossKind('boss')).toBe(true);
+  expect(isBossKind('koenigin')).toBe(true);
+  for (const k of ['schwaermer', 'spucker', 'panzerkaefer', 'splitterflieger'] as const) expect(isBossKind(k)).toBe(false);
+});

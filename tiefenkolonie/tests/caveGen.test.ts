@@ -67,3 +67,14 @@ test('floorDistance und allFloorConnected ab beliebigem Feld', () => {
   const cut = parseCave(['#####', '#@#A#', '#####']);
   expect(allFloorConnected(cut, { x: 3, y: 1 })).toBe(false);
 });
+
+test('Startadern liegen nicht direkt am Aufzug (Abstand ≥ 2 Felder)', () => {
+  for (const L of [L1, L2]) {
+    for (let seed = 1; seed <= 300; seed++) {
+      const m = generateCave(L, seed);
+      for (const v of m.oreVeins) expect(Math.max(Math.abs(v.x - m.elevator.x), Math.abs(v.y - m.elevator.y))).toBeGreaterThanOrEqual(2);
+    }
+    const f = fallbackCave(L);
+    for (const v of f.oreVeins) expect(Math.max(Math.abs(v.x - f.elevator.x), Math.abs(v.y - f.elevator.y))).toBeGreaterThanOrEqual(2);
+  }
+});

@@ -1,4 +1,4 @@
-import { allFloorConnected, floorDistance, isFloor, TILE, type CaveMap, type TilePos } from './cave';
+import { allFloorConnected, isFloor, TILE, type CaveMap, type TilePos } from './cave';
 import type { Rng } from './rng';
 
 const RING_MIN = 2;
@@ -11,14 +11,14 @@ const withWall = (map: CaveMap, t: TilePos): CaveMap => ({
   tiles: map.tiles.map((row, y) => (y === t.y ? row.map((c, x) => (x === t.x ? 'wall' : c)) : row)),
 });
 
-/** Darf auf diesem Feld jetzt eine Säule wachsen? Boden, Abstand ≥ 2 zum Spieler, niemand wird abgeschnitten. */
-export function canGrowPillar(map: CaveMap, t: TilePos, player: TilePos, spawnCheck: TilePos[]): boolean {
+/**
+ * Darf auf diesem Feld jetzt eine Säule wachsen? Boden, nicht gesperrt, Abstand ≥ 2 zum Spieler,
+ * und danach ist jeder Boden (also auch jedes spawnCheck-Feld) vom Spieler aus erreichbar.
+ */
+export function canGrowPillar(map: CaveMap, t: TilePos, player: TilePos, spawnCheck: TilePos[], avoid: TilePos[] = []): boolean {
   if (!isFloor(map, t.x, t.y) || ring(t, player) < RING_MIN) return false;
-  if (spawnCheck.some((c) => c.x === t.x && c.y === t.y)) return false;
-  const after = withWall(map, t);
-  if (!allFloorConnected(after, player)) return false;
-  const dist = floorDistance(after, player);
-  return spawnCheck.every((c) => !isFloor(map, c.x, c.y) || dist[c.y * map.width + c.x] >= 0);
+  if ([...spawnCheck, ...avoid].some((c) => c.x === t.x && c.y === t.y)) return false;
+  return allFloorConnected(withWall(map, t), player);
 }
 
 /** Bis zu count Säulenfelder im Ring 2–4 um den Spieler, die keinen Bereich abschneiden. */

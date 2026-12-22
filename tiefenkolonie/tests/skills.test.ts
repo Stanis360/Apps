@@ -128,3 +128,11 @@ test('bossesBeaten wird geprüft geladen, alte Stände ohne Feld laden leer', ()
   expect(loadProgress(st).bossesBeaten).toEqual([]);
   expect(loadProgress(st).xp.tank).toBe(5);
 });
+
+test('Kaputtes bossesBeaten verwirft nur dieses Feld, nicht Erfahrung und Skills', () => {
+  const st = new MemStorage() as unknown as Storage;
+  st.setItem(PROGRESS_KEY, JSON.stringify({ xp: { tank: 12 }, bought: {}, bossesBeaten: 'kaputt' }));
+  const p = loadProgress(st);
+  expect(p.xp.tank).toBe(12);
+  expect(p.bossesBeaten).toEqual([]);
+});

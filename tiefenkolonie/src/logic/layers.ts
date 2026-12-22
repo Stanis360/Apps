@@ -36,6 +36,11 @@ export const LAYERS: Record<LayerId, LayerDef> = {
   },
 };
 
+/** Bosse: Brutmutter und Kristallkönigin. */
+export function isBossKind(kind: EnemyKind): boolean {
+  return kind === 'boss' || kind === 'koenigin';
+}
+
 /** Gegnerwerte mit den Faktoren der Schicht. */
 export function enemyStats(kind: EnemyKind, layer: LayerId): { hp: number; speed: number; contactDps: number; xp: number } {
   const b = BALANCE[kind] as { hp: number; speed: number; contactDps: number; xp?: number };
