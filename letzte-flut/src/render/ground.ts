@@ -224,7 +224,11 @@ export class Ground {
   static create(force: boolean): Ground | null {
     try {
       const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !force });
-      return gl ? new Ground(canvas, gl) : null;
+      if (!gl) return null;
+      // Manche Browser melden eine nachgeahmte Grafikkarte nicht als langsam.
+      const info = gl.getExtension('WEBGL_debug_renderer_info'), card = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+      if (!force && /swiftshader|llvmpipe|software|basic render/i.test(card)) return null;
+      return new Ground(canvas, gl);
     } catch { return null; }
   }
 
