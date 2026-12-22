@@ -495,6 +495,38 @@ try {
   const fps = [];
   for (let i = 0; i < 6; i++) { await sleep(500); fps.push(await page.evaluate(() => window.__tk.fps())); }
   console.log(`INFO fps bei ~600 Gegnern: ${fps.map((f) => Math.round(f)).join('/')}`);
+
+  // 19) Kristallkönigin: Säulen, Strahl, Sieg schaltet nichts Neues frei, bringt aber Leuchterz
+  await page.evaluate(() => window.__tk.base.clear());
+  await open('&seed=4242&schicht=2');
+  await startRun('1');
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  for (let i = 0; i < 160 && !((await state()).kinds.koenigin === 1); i++) { await sleep(500); await pickIfLevelUp(); }
+  check((await state()).kinds.koenigin === 1, 'Kristallkönigin erscheint');
+  const tQ = Date.now();
+  while (Date.now() - tQ < 12000) {
+    s = await state();
+    if (s.pillars > 0 && s.beams > 0) break;
+    await sleep(300);
+    await pickIfLevelUp();
+  }
+  s = await state();
+  check(s.pillars > 0 && s.beams > 0, `Säulen wachsen und Strahl feuert (${s.pillars} Säulen, ${s.beams} Strahlen)`);
+  await page.screenshot({ path: path.join(shots, 'smoke-koenigin.png') });
+  const tGone = Date.now();
+  // Spielzeit steht während der Level-up-Auswahl still, daher großzügig in Echtzeit warten
+  while ((await state()).pillarsGone === 0 && Date.now() - tGone < 30000) { await sleep(300); await pickIfLevelUp(); }
+  check((await state()).pillarsGone > 0, `Säulen zerfallen wieder (${(await state()).pillarsGone})`);
+  check(await page.evaluate(() => window.__tk.caveConnected()), 'Höhle bleibt mit Säulen verbunden');
+  await page.evaluate(() => window.__tk.killBoss());
+  await page.waitForFunction(() => window.__tk.state().scene === 'result', null, { timeout: 5000 });
+  s = await state();
+  check(s.result.outcome === 'sieg' && s.result.layer === 2 && s.result.glow > 0, `Sieg über die Königin bringt Leuchterz (${s.result.glow})`);
+  await sleep(400);
+  await page.screenshot({ path: path.join(shots, 'smoke-koenigin-sieg.png') });
+  const glow = (await page.evaluate(() => window.__tk.base.state())).stock.leuchterz;
+  check(glow > 0, `Leuchterz liegt im Lager (${glow})`);
+  check((await page.evaluate(() => window.__tk.progress.state())).bossesBeaten.includes(2), 'Königin als besiegt gespeichert');
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

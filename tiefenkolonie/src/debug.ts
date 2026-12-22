@@ -5,7 +5,7 @@ import type { BaseHudScene } from './scenes/BaseHudScene';
 import type { Dir, Kind } from './logic/factory';
 import { clearSave, safeStorage } from './logic/factorySave';
 import { host } from './scenes/host';
-import { isFloor, nearestFloor, TILE } from './logic/cave';
+import { allFloorConnected, isFloor, nearestFloor, TILE } from './logic/cave';
 import type { EnemyKind } from './logic/layers';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
@@ -44,6 +44,10 @@ export function installTestHook(game: Phaser.Game) {
         layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
         kinds: inRun ? kindCount(r) : {},
         warnings: inRun ? r.warnings : 0,
+        pillars: inRun ? r.pillars.length : 0,
+        pillarsGone: inRun ? r.pillarsGone : 0,
+        beams: inRun ? r.beams : 0,
+        result: scene === 'result' ? (game.scene.getScene('result') as unknown as { last: unknown }).last : null,
         fliersOverWall: inRun ? r.activeEnemies().filter((e) => e.kind === 'splitterflieger' && !isFloor(r.map, Math.floor(e.x / TILE), Math.floor(e.y / TILE))).length : 0,
       };
     },
@@ -78,6 +82,11 @@ export function installTestHook(game: Phaser.Game) {
         r.spawnEnemyAt(kind, x, y);
       }
     },
+    /** Leben des aktiven Bosses (Brutmutter oder Königin) auf 0. */
+    killBoss() {
+      const r = run();
+      if (r.boss?.active) r.damageEnemy(r.boss, r.boss.hp);
+    },
     fps() {
       return game.loop.actualFps;
     },
@@ -104,6 +113,10 @@ export function installTestHook(game: Phaser.Game) {
     unlockLayer(n: LayerId) {
       if (n > 1 && !host().progress.bossesBeaten.includes((n - 1) as LayerId)) host().progress.bossesBeaten.push((n - 1) as LayerId);
       host().save();
+    },
+    caveConnected() {
+      const r = run();
+      return allFloorConnected(r.map, { x: Math.floor(r.player.x / TILE), y: Math.floor(r.player.y / TILE) });
     },
     caveInfo() {
       const r = run();

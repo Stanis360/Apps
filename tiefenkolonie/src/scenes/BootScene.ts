@@ -96,6 +96,38 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(ink).fillRect(20, 14, 4, 12).fillCircle(22, 31, 2.5);
     });
 
+    tex('koenigin', 120, 120, (g) => {
+      // Krone aus Kristallzacken
+      g.fillStyle(ink);
+      for (let i = 0; i < 7; i++) {
+        const x = 24 + i * 12;
+        g.fillTriangle(x - 8, 40, x + 8, 40, x, 6 + (i % 2) * 10);
+      }
+      g.fillStyle(0xd8fbff);
+      for (let i = 0; i < 7; i++) {
+        const x = 24 + i * 12;
+        g.fillTriangle(x - 5, 38, x + 5, 38, x, 12 + (i % 2) * 10);
+      }
+      g.fillStyle(ink).fillEllipse(60, 72, 100, 86);
+      g.fillStyle(COLORS.splitterflieger).fillEllipse(60, 72, 92, 78);
+      g.fillStyle(0x4fc4d6).fillTriangle(30, 100, 46, 80, 52, 108).fillTriangle(90, 100, 74, 80, 68, 108);
+      g.fillStyle(COLORS.white).fillCircle(44, 64, 11).fillCircle(76, 64, 11);
+      g.fillStyle(0xff4d6d).fillCircle(46, 66, 5.5).fillCircle(74, 66, 5.5);
+      g.fillStyle(ink).fillRoundedRect(48, 86, 24, 6, 3);
+    });
+
+    tex('saeule', 32, 40, (g) => {
+      g.fillStyle(ink).fillTriangle(2, 40, 16, 0, 30, 40);
+      g.fillStyle(COLORS.splitterflieger).fillTriangle(6, 38, 16, 5, 26, 38);
+      g.fillStyle(0xd8fbff).fillTriangle(11, 36, 16, 12, 19, 36);
+    });
+
+    tex('riss', 32, 32, (g) => {
+      g.lineStyle(3, COLORS.splitterflieger);
+      g.lineBetween(4, 16, 12, 12).lineBetween(12, 12, 18, 20).lineBetween(18, 20, 28, 14);
+      g.lineBetween(12, 12, 14, 4).lineBetween(18, 20, 16, 28);
+    });
+
     tex('bullet', 12, 12, (g) => {
       g.fillStyle(ink).fillCircle(6, 6, 6);
       g.fillStyle(COLORS.bullet).fillCircle(6, 6, 4);

@@ -63,7 +63,7 @@ export class HudScene extends Phaser.Scene {
     const boss = run.boss;
     if (boss?.active) {
       this.timeText.setText('');
-      this.bossText.setVisible(true);
+      this.bossText.setText(boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss).setVisible(true);
       g.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 250, 40, 500, 34, 10);
       g.fillStyle(COLORS.boss).fillRoundedRect(w / 2 - 246, 44, 492 * Math.max(0, boss.hp / boss.maxHp), 26, 8);
     } else {

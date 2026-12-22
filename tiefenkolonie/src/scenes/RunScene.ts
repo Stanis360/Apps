@@ -3,6 +3,7 @@ import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance'
 import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { generateCave, parseSeed } from '../logic/caveGen';
 import { enemyStats, frontArmorFactor, LAYERS, type LayerId } from '../logic/layers';
+import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
@@ -16,6 +17,7 @@ import { planTurret } from '../logic/turrets';
 import { applySkills, isLayerUnlocked } from '../logic/skills';
 import { applyUpgrade, volleyOffsets, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
+import { COLORS } from './style';
 import { XpTracker } from '../logic/xp';
 import type { RunResult } from './ResultScene';
 
@@ -139,6 +141,12 @@ export class RunScene extends Phaser.Scene {
     this.extract = new ExtractProgress();
     this.invincible = false;
     this.warnings = 0;
+    this.pillars = [];
+    this.pillarsGone = 0;
+    this.beams = 0;
+    this.pillarMs = 0;
+    this.beamMs = 0;
+    this.aimLine = null;
     this.runSec = runLengthSec(isFastMode(window.location.search));
     this.seed = (test ? parseSeed(window.location.search) : null) ?? (Date.now() & 0x7fffffff);
     this.rng = createRng(this.seed ^ 0x5eed);
@@ -160,6 +168,7 @@ export class RunScene extends Phaser.Scene {
     const tileset = tm.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
     const layer = tm.createLayer(0, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
     layer.setCollision(2);
+    this.wallLayer = layer;
     const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
     this.physics.world.setBounds(0, 0, worldW, worldH);
     // Dash (~19 px je Schritt) darf nicht durch Wände rutschen; Phaser erkennt sonst nur 16 px Überlappung
@@ -235,6 +244,7 @@ export class RunScene extends Phaser.Scene {
     this.spawn(deltaMs);
     const swarm = this.spawner.swarmDue(deltaMs, this.state.timeSec);
     if (swarm > 0) this.warnSwarm(swarm);
+    this.updateQueen(deltaMs);
     this.moveEnemies(dt);
     this.fireRifle(deltaMs);
     this.updateShots(dt);
@@ -546,12 +556,13 @@ export class RunScene extends Phaser.Scene {
     e.steerAt = 0;
     e.strafeDir = this.rng() < 0.5 ? 1 : -1;
     e.strafeAt = 0;
-    e.setDepth(kind === 'boss' ? 9 : 5);
-    if (kind === 'boss') {
+    const isBoss = kind === 'boss' || kind === 'koenigin';
+    e.setDepth(isBoss ? 9 : 5);
+    if (isBoss) {
       this.boss = e;
       e.setPushable(false);
       e.setCircle(30, e.width / 2 - 30, e.height / 2 - 30);
-      this.events.emit('hint', T.hud.bossArrives, '#ff4d6d');
+      this.events.emit('hint', kind === 'koenigin' ? T.hud.queenArrives : T.hud.bossArrives, '#ff4d6d');
       this.cameras.main.shake(400, 0.006);
     }
     e.setScale(0.2);
@@ -567,7 +578,7 @@ export class RunScene extends Phaser.Scene {
       const e = obj as Enemy;
       if (!e.active) continue;
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
-      const body = e.kind === 'boss' ? 30 : ENEMY_RADIUS[e.kind];
+      const body = e.kind === 'boss' || e.kind === 'koenigin' ? 30 : ENEMY_RADIUS[e.kind];
 
       if (e.kind === 'splitterflieger') {
         // fliegt geradewegs auf den Spieler zu, über Wände hinweg
@@ -614,6 +625,8 @@ export class RunScene extends Phaser.Scene {
         }
       }
       const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
+      // Königin bleibt beim Zielen stehen
+      if (e.kind === 'koenigin' && this.aimLine) speed = 0;
       e.setVelocity(Math.cos(a) * speed, Math.sin(a) * speed);
       if (e.kind === 'panzerkaefer') {
         e.facing = a;
@@ -624,6 +637,126 @@ export class RunScene extends Phaser.Scene {
 
   /** Zähler der gezeigten Schwarm-Warnungen (Rauchtest). */
   warnings = 0;
+  private wallLayer!: Phaser.Tilemaps.TilemapLayer;
+  /** Königin: aktive Säulen, Zähler für den Rauchtest, Zeitgeber. */
+  pillars: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
+  pillarsGone = 0;
+  beams = 0;
+  private pillarMs = 0;
+  private beamMs = 0;
+  private aimUntil = 0;
+  private aimLine: Phaser.GameObjects.Graphics | null = null;
+
+  /** Königin: Säulen um den Spieler und Strahl mit Ziellinie. */
+  private updateQueen(deltaMs: number) {
+    const q = this.boss;
+    if (!q || !q.active || q.kind !== 'koenigin') return;
+    const K = BALANCE.koenigin;
+    this.pillarMs += deltaMs;
+    if (this.pillarMs >= K.pillarIntervalMs) {
+      this.pillarMs = 0;
+      this.warnPillars(K.pillarMin + Math.floor(this.rng() * (K.pillarMax - K.pillarMin + 1)));
+    }
+    if (this.aimLine) return;
+    this.beamMs += deltaMs;
+    if (this.beamMs < K.beamIntervalMs) return;
+    this.beamMs = 0;
+    // Richtung beim Zielen festlegen: Seitschritt oder Dash weicht aus
+    const angle = Phaser.Math.Angle.Between(q.x, q.y, this.player.x, this.player.y);
+    const line = this.add.graphics().setDepth(12);
+    this.aimLine = line;
+    this.aimUntil = this.time.now + K.beamAimMs;
+    const draw = () => {
+      if (!q.active) return;
+      const end = beamEnd(this.map, q, angle, K.beamLen);
+      line.clear().lineStyle(3, 0xff4d6d, 0.9).lineBetween(q.x, q.y, end.x, end.y);
+    };
+    draw();
+    const aim = this.time.addEvent({ delay: 50, loop: true, callback: draw });
+    this.time.delayedCall(K.beamAimMs, () => {
+      aim.remove();
+      line.destroy();
+      this.aimLine = null;
+      if (!q.active || this.ended) return;
+      this.fireBeam(q, angle);
+    });
+  }
+
+  private fireBeam(from: { x: number; y: number }, angle: number) {
+    const K = BALANCE.koenigin;
+    const end = beamEnd(this.map, from, angle, K.beamLen);
+    const g = this.add.graphics().setDepth(12);
+    g.lineStyle(K.beamHalfWidth * 2, 0x7ff0ff, 0.85).lineBetween(from.x, from.y, end.x, end.y);
+    g.lineStyle(K.beamHalfWidth, COLORS.white, 0.9).lineBetween(from.x, from.y, end.x, end.y);
+    this.tweens.add({ targets: g, alpha: 0, duration: 200, onComplete: () => g.destroy() });
+    this.beams++;
+    // Körper des Spielers (13 px) zählt mit
+    if (beamHits(this.map, from, angle, this.player, K.beamHalfWidth + 13, K.beamLen)) {
+      this.hurtPlayer(K.beamDamage * LAYERS[this.layer].dmgMult);
+    }
+  }
+
+  /** 1 s Risse auf dem Boden, dann wachsen die Säulen (wenn sie dann noch niemanden einsperren). */
+  private warnPillars(count: number) {
+    const player = this.playerTile();
+    const turretTiles = this.turrets.map((t) => ({ x: Math.floor(t.base.x / TILE), y: Math.floor(t.base.y / TILE) }));
+    const avoid = [...this.elevatorArea(), ...this.map.oreVeins, ...turretTiles, ...this.pillars.map((p) => p.tile)];
+    const spawnCheck = [this.map.elevator];
+    const tiles = pickPillarTiles(this.map, this.rng, player, avoid, count, spawnCheck);
+    const cracks = tiles.map((t) => {
+      const c = this.tileCenter(t);
+      const img = this.add.image(c.x, c.y, 'riss').setDepth(3).setAlpha(0.4);
+      this.tweens.add({ targets: img, alpha: 1, duration: 250, yoyo: true, repeat: 1 });
+      return img;
+    });
+    this.time.delayedCall(BALANCE.koenigin.pillarWarnMs, () => {
+      cracks.forEach((c) => c.destroy());
+      if (this.ended) return;
+      let grown = false;
+      for (const t of tiles) {
+        if (!canGrowPillar(this.map, t, this.playerTile(), spawnCheck)) continue;
+        this.growPillar(t);
+        grown = true;
+      }
+      if (grown) this.fieldTile = { x: -1, y: -1 }; // Wegfindung neu berechnen
+    });
+  }
+
+  private growPillar(t: TilePos) {
+    this.map.tiles[t.y][t.x] = 'wall';
+    this.wallLayer.putTileAt(2, t.x, t.y);
+    const c = this.tileCenter(t);
+    const img = this.add.image(c.x, c.y + 4, 'saeule').setDepth(6).setScale(0.3, 0.1);
+    this.tweens.add({ targets: img, scaleX: 1, scaleY: 1, duration: 180, ease: 'Back.easeOut' });
+    // Gegner auf dem Feld zur Seite schieben
+    for (const e of this.activeEnemies()) {
+      if (e.kind === 'splitterflieger' || Math.floor(e.x / TILE) !== t.x || Math.floor(e.y / TILE) !== t.y) continue;
+      const p = nearestFloor(this.map, e.x, e.y);
+      e.setPosition(p.x, p.y);
+      e.body!.reset(p.x, p.y);
+    }
+    const pillar = { tile: t, img };
+    this.pillars.push(pillar);
+    this.time.delayedCall(BALANCE.koenigin.pillarLifeMs, () => {
+      if (!this.pillars.includes(pillar)) return;
+      this.pillars = this.pillars.filter((p) => p !== pillar);
+      this.map.tiles[t.y][t.x] = 'floor';
+      this.wallLayer.putTileAt(0, t.x, t.y);
+      this.tweens.add({ targets: img, alpha: 0, scaleY: 0.2, duration: 200, onComplete: () => img.destroy() });
+      this.pillarsGone++;
+      this.fieldTile = { x: -1, y: -1 };
+    });
+  }
+
+  private playerTile(): TilePos {
+    return { x: Math.floor(this.player.x / TILE), y: Math.floor(this.player.y / TILE) };
+  }
+
+  private elevatorArea(): TilePos[] {
+    const out: TilePos[] = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) out.push({ x: this.map.elevator.x + dx, y: this.map.elevator.y + dy });
+    return out;
+  }
 
   /** Schwarm ankündigen: 1 s Warnzeichen am Bildrand, dann kommen die Flieger von dort. */
   warnSwarm(n: number) {
@@ -752,7 +885,8 @@ export class RunScene extends Phaser.Scene {
       this.boss = null;
       e.destroy();
       this.cameras.main.shake(500, 0.01);
-      this.endRun('sieg', BALANCE.boss.oreDrop);
+      if (e.kind === 'koenigin') this.endRun('sieg', BALANCE.koenigin.oreDrop, BALANCE.koenigin.glowDrop);
+      else this.endRun('sieg', BALANCE.boss.oreDrop);
       return;
     }
     e.destroy();

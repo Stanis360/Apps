@@ -70,6 +70,7 @@ export const T = {
     turrets: (placed: number, max: number) => `Geschütze ${placed}/${max}`,
     bossIn: (t: string) => `Boss in ${t}`,
     boss: 'Brutmutter',
+    queen: 'Kristallkönigin',
     mining: 'Abbauen …',
     extracting: 'Aufzug fährt hoch …',
     turretWall: 'Hier kann kein Geschütz stehen',
@@ -78,6 +79,7 @@ export const T = {
     turretNone: 'Nur der Ingenieur kann Geschütze bauen',
     turretMoved: 'Ältestes Geschütz versetzt',
     bossArrives: 'Die Brutmutter kommt!',
+    queenArrives: 'Die Kristallkönigin erwacht!',
     oreGained: (n: number) => `+${n} Erz`,
   },
   levelUp: {

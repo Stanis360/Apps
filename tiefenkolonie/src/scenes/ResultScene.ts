@@ -21,8 +21,11 @@ export interface RunResult {
 
 export class ResultScene extends Phaser.Scene {
   constructor() { super('result'); }
+  /** Letztes Ergebnis (Rauchtest). */
+  last: RunResult | null = null;
 
   create(data: RunResult) {
+    this.last = data;
     const { width: w } = this.scale;
     this.add.rectangle(0, 0, w, this.scale.height, COLORS.ink).setOrigin(0);
     const color = data.outcome === 'tod' ? '#ff4d6d' : data.outcome === 'sieg' ? '#ffe14d' : '#5fd068';
