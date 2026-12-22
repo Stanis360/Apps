@@ -1,0 +1,41 @@
+import { GOALS, type Slot, type Tier } from '../logic/achievements';
+
+export const TIER: Record<Tier, string> = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer', extrem: 'Sehr schwer' };
+
+export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
+  escape: { name: 'Abgereist', text: 'Entkomme von einer Insel.' },
+  meat: { name: 'Grillmeister', text: `Iss auf einer Insel ${GOALS.meat} Mal Fleisch am Feuer.` },
+  chests: { name: 'Alles ausgepackt', text: 'Öffne alle Kisten einer Insel, bevor die Flut sie holt.' },
+  story: { name: 'Festland in Sicht', text: 'Entkomme vom Vulkan und erreiche das Festland.' },
+  endings: { name: 'Kritiker und Klempner', text: 'Sieh dir beide Enden an.' },
+  sling: { name: 'Steinschlag', text: `Besiege auf einer Insel ${GOALS.sling} Angreifer mit der Schleuder.` },
+  traps: { name: 'Bitte nicht drauftreten', text: `Besiege auf einer Insel ${GOALS.traps} Angreifer mit Stachelfallen.` },
+  bombs: { name: 'Hot-Stone-Massage', text: `Lass den Vulkan auf einer Insel ${GOALS.bombs} Angreifer erschlagen.` },
+  express: { name: 'Expressabreise', text: `Entkomme vom Strand in höchstens ${Math.floor(GOALS.express / 60)}:${String(GOALS.express % 60).padStart(2, '0')} Minuten.` },
+  nights: { name: 'Stammgast', text: `Überstehe ${GOALS.nights} Nächte in einem Endlos-Urlaub.` },
+  noleak: { name: 'Wasserdicht', text: 'Entkomme aus dem Dschungel, ohne dass dein Boot ein Leck bekommt.' },
+  nowalls: { name: 'Freiluftcamping', text: 'Entkomme vom Vulkan, ohne Palisade, Tor, Mauer oder Falle zu bauen.' },
+  nofire: { name: 'Kalte Küche', text: `Überstehe die ersten ${GOALS.noFireNights} Nächte eines Endlos-Urlaubs, ohne ein Feuer zu bauen.` },
+  barehands: { name: 'Mit bloßen Händen', text: 'Entkomme vom Strand, ohne ein Werkzeug herzustellen.' },
+  peace: { name: 'Ich bin nur im Urlaub', text: 'Entkomme vom Strand, ohne einen einzigen Angreifer zu besiegen.' },
+  untouched: { name: 'Bitte nicht berühren', text: 'Entkomme aus dem Dschungel, ohne ein einziges Mal getroffen zu werden.' },
+  manynights: { name: 'Dauergast', text: `Überstehe ${GOALS.manyNights} Nächte in einem Endlos-Urlaub.` },
+};
+
+export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
+export const SKIN: Record<Slot, Record<string, string>> = {
+  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut' },
+  wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose' },
+  sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel' },
+  fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau' },
+};
+
+export const AWARD = {
+  button: (n: number, all: number) => `Erfolge (${n} von ${all})`,
+  title: 'Erfolge',
+  look: 'Aussehen',
+  lookText: 'Neue Sachen bekommst du für Erfolge. Sie ändern nur, wie etwas aussieht.',
+  won: (name: string, skin?: string) => `Erfolg: ${name}!${skin ? ` Neu bei Aussehen: ${skin}.` : ''}`,
+  gives: (skin: string) => `Belohnung: ${skin}`,
+  locked: (name: string) => `Für „${name}“`,
+};

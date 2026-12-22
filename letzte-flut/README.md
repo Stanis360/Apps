@@ -42,6 +42,13 @@ Wird nach dem Ende der Geschichte im Menü freigeschaltet und hat einen eigenen 
 - Werkzeug und Baupläne kommen mit. Wer untergeht, beendet den Urlaub. Der Rekord zählt zuerst Nächte, dann Inseln.
 - Regeln dazu: `src/logic/endless.ts`.
 
+## Erfolge und Aussehen
+
+- 17 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 13 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
+- Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
+- Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.
+
 ## Entwickeln
 
 ```bash

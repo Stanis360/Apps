@@ -114,14 +114,15 @@ export class Hud {
     $('brief').hidden = true;
   }
 
-  toast(text: string, danger = false) {
+  toast(text: string, danger = false, award = false) {
     const p = document.createElement('p');
     p.textContent = text;
     if (danger) p.className = 'gefahr';
+    if (award) p.className = 'erfolg';
     const box = $('meldungen');
     while (box.children.length > 2) box.firstElementChild!.remove();
     box.append(p);
-    setTimeout(() => p.remove(), 5500);
+    setTimeout(() => p.remove(), award ? 8000 : 5500);
   }
 
   /** Zeigt den Brief am Rand, ohne das Spiel anzuhalten. Er verschwindet nach der Lesezeit von selbst. */

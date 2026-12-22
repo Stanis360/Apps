@@ -57,6 +57,7 @@ export class Sound {
     s.start(t, Math.random() * 3, len + 0.02);
   }
 
+  award() { if (this.ctx && !this.muted) [523, 659, 784, 1047].forEach((f, i) => this.tone(f, f, 0.3, 'triangle', 0.24, 0.1 + i * 0.11)); }
   /** Papier raschelt. */
   letter() { if (this.ctx && !this.muted) { this.puff(3800, 0.12, 0.2); this.puff(2600, 0.3, 0.12); } }
   /** Der Stöpsel sitzt, das Meer gluckert ab. */

@@ -126,12 +126,13 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   mapChanged(w);
 }
 
-function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[]) {
+function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sling' | 'traps' | 'bombs') {
   if (c.hp <= 0) return;
   c.hp -= amount;
   c.hurtAt = g.time;
   if (c.hp > 0) return;
   g.kills++;
+  if (by) g.log[by]++;
   out.push({ type: 'crabDead', x: c.x, y: c.y, kind: c.kind });
   if (random(g) < statsOf(c.kind).meatChance) g.drops.push({ id: g.nextId++, x: c.x, y: c.y, item: 'meat' });
 }
@@ -288,6 +289,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
             out.push({ type: 'hit', x: c.x, y: c.y, what: victim.kind === 'wall' ? 'stone' : 'wood' });
           } else {
             p.hurtAt = g.time;
+            g.log.hits++;
             out.push({ type: 'hurt' });
             hurt(g, m.bitePlayer, 'crab', out);
           }
@@ -314,7 +316,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       if (t.hp <= 0 || (t.readyAt ?? 0) > g.time || !covers(t, Math.floor(c.x), Math.floor(c.y))) continue;
       t.hp--;
       t.readyAt = g.time + TRAP.cooldown;
-      damageCrab(g, c, TRAP.damage, out);
+      damageCrab(g, c, TRAP.damage, out, 'traps');
       out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab' });
     }
   }
@@ -350,7 +352,7 @@ function moveShots(g: Game, w: World, dt: number, out: GameEvent[]) {
     if (s.from === 'player') {
       const c = g.crabs.find((o) => o.hp > 0 && Math.hypot(o.x - s.x, o.y - s.y) < 0.55);
       if (c) {
-        damageCrab(g, c, SLING.damage, out);
+        damageCrab(g, c, SLING.damage, out, 'sling');
         out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab' });
         return false;
       }
@@ -360,6 +362,7 @@ function moveShots(g: Game, w: World, dt: number, out: GameEvent[]) {
     const p = g.player, b = barrier.get(tile);
     if (Math.hypot(p.x - s.x, p.y - s.y) < 0.45) {
       p.hurtAt = g.time;
+      g.log.hits++;
       out.push({ type: 'hurt' }, { type: 'splat', x: s.x, y: s.y });
       hurt(g, FROG.spitPlayer, 'crab', out);
       return false;
@@ -392,10 +395,11 @@ function erupt(g: Game, w: World, out: GameEvent[]) {
     out.push({ type: 'impact', x: b.x, y: b.y, wet });
     if (near(g.player.x, g.player.y)) {
       g.player.hurtAt = g.time;
+      g.log.hits++;
       out.push({ type: 'hurt' });
       hurt(g, BOMB.player, 'lava', out);
     }
-    for (const c of g.crabs) if (near(c.x, c.y)) damageCrab(g, c, BOMB.creature, out);
+    for (const c of g.crabs) if (near(c.x, c.y)) damageCrab(g, c, BOMB.creature, out, 'bombs');
     for (const q of g.buildings) if (!q.leak && q.kind !== 'trap' && distanceTo(q, b.x, b.y) < BOMB.radius * 0.6) q.hp -= BOMB.build;
     const tx = Math.floor(b.x), ty = Math.floor(b.y), { solid } = tilesOf(g, w);
     // Ringsum muss ein Feld frei bleiben, sonst mauern die Brocken den Spieler ein.
@@ -416,6 +420,7 @@ function wreckage(g: Game, w: World, out: GameEvent[]) {
     if (b.kind === 'boat') {
       if (b.leak) continue;
       b.leak = true;
+      g.log.leaks++;
       b.hp = 0;
       w.field = undefined;
       out.push({ type: 'boatDamaged' });

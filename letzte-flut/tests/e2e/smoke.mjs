@@ -110,6 +110,7 @@ try {
   await shot('4-boot');
   await page.keyboard.press('e');
   check(await page.isVisible('text=Du bist entkommen!'), 'Ablegen und gewinnen');
+  check(await page.isVisible('text=Erfolg: Abgereist!'), 'Der erste Erfolg steht auf der Endtafel');
   await shot('5-ende');
   await page.click('text=Zur nächsten Insel');
   check(await S(() => window.spiel.mode === 'play' && window.spiel.game.islandIndex === 1), 'Weiter zur Dschungelinsel');
@@ -232,6 +233,43 @@ try {
   await page.waitForTimeout(1200);
   check(await page.isVisible('text=Urlaub vorbei') && await page.isVisible('text=Neuer Rekord!'), 'Der Untergang beendet den Urlaub mit Rekord');
   await shot('22-urlaub-vorbei');
+  await page.click('text=Zum Menü');
+  // Erfolge und Aussehen.
+  await page.click('text=/^Erfolge \\(/');
+  check((await page.locator('.erfolge li').count()) === 17 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  await shot('23-erfolge');
+  await page.click('text=Zurück');
+  await page.click('text=Aussehen');
+  check(await page.locator('.sachen button', { hasText: 'Goldsegel' }).isDisabled(), 'Unverdientes Aussehen ist gesperrt');
+  await page.click('.sachen button:has-text("Badetuch")');
+  await page.click('.sachen button:has-text("Kapitänsmütze")');
+  check((await page.locator('.sachen button.an').allTextContents()).join() === 'Kapitänsmütze,Ringelshirt,Badetuch,Klassisch', 'Aussehen auswählen');
+  await shot('24-aussehen');
+  await page.reload();
+  await page.click('text=Aussehen');
+  check((await page.locator('.sachen button.an').allTextContents()).join() === 'Kapitänsmütze,Ringelshirt,Badetuch,Klassisch', 'Das Aussehen bleibt nach dem Neuladen');
+  // Alles freischalten und im Spiel ansehen.
+  await S(() => { const k = 'letzte-flut/profil/1', p = JSON.parse(localStorage.getItem(k)); p.achievements = ['escape', 'story', 'endings', 'nights', 'sling', 'traps', 'noleak', 'nowalls', 'nofire', 'peace', 'barehands', 'untouched', 'manynights']; p.look = { hat: 'plug', wear: 'trunks', sail: 'gold', fire: 'violet' }; localStorage.setItem(k, JSON.stringify(p)); });
+  await page.reload();
+  await page.click('text=Aussehen');
+  await page.setViewportSize({ width: 1440, height: 1150 });
+  await page.waitForTimeout(300);
+  await shot('25-alles');
+  await page.setViewportSize({ width: 1440, height: 810 });
+  await page.click('text=Zurück');
+  await page.click('text=Neue Strandinsel');
+  await S(() => {
+    const { game: g, world: w } = window.spiel;
+    g.objects = []; w.tiles = undefined; g.player.x = 42.5; g.player.y = 42.5; g.player.facing = 1.5; g.time = 215; g.spawned = 99;
+    g.buildings = [{ id: 7, kind: 'boat', tx: 44, ty: 40, hp: 220, stage: 3, stock: {} }, { id: 8, kind: 'fire', tx: 40, ty: 42, hp: 60 }];
+    g.items.meat = 5; g.log.meat = 4; g.player.hunger = 20;
+  });
+  await page.waitForTimeout(700);
+  await page.keyboard.press('f');
+  await page.waitForTimeout(300);
+  check(await page.isVisible('#meldungen >> text=Erfolg: Grillmeister!'), 'Ein Erfolg mitten im Spiel');
+  await shot('26-im-spiel');
+  await page.keyboard.press('Escape');
   await page.click('text=Zum Menü');
   await page.click('text=Das Ende noch einmal');
   check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende lässt sich noch einmal ansehen');

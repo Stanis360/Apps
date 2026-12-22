@@ -2,7 +2,7 @@ import type { BuildId, Cost, Item, ToolId } from './balance';
 import { clockAt } from './clock';
 import { ISLANDS, type IslandDef } from './islands';
 import { makeRng } from './rng';
-import { defOf, newGame, type Game, type World } from './state';
+import { defOf, newGame, newLog, type Game, type Log, type World } from './state';
 
 /** Motto einer Endlos-Insel: verändert nur die Zahlen der Insel, keine Regeln. */
 export type Motto = 'start' | 'group' | 'wellness' | 'guards' | 'seaview' | 'short' | 'bare' | 'quiet' | 'stones';
@@ -13,6 +13,8 @@ export interface Trip {
   /** Wie viele Inseln schon geschafft sind, und die Nächte, Sekunden und Siege von dort. */
   level: number; nights: number; seconds: number; kills: number;
   motto: Motto;
+  /** Zähler der Inseln davor, für die Erfolge. */
+  log: Log;
   /** Die gewürfelte Insel, damit alte Spielstände auch nach Änderungen am Würfeln passen. */
   def: IslandDef;
 }
@@ -55,7 +57,7 @@ export function endlessDef(island: number, seed: number, level: number, motto: M
   };
 }
 
-function trip(seed: number, before: { island: number; motto: Motto } | null, sums: Pick<Trip, 'level' | 'nights' | 'seconds' | 'kills'>, plans: BuildId[], tools: ToolId[]) {
+function trip(seed: number, before: { island: number; motto: Motto } | null, sums: Pick<Trip, 'level' | 'nights' | 'seconds' | 'kills' | 'log'>, plans: BuildId[], tools: ToolId[]) {
   const rng = makeRng(seed ^ 0x1b873593);
   const pick = <T>(list: T[]) => list[Math.floor(rng() * list.length)];
   // Der Urlaub beginnt nie auf dem Vulkan, und keine Insel gleicht der davor.
@@ -65,11 +67,17 @@ function trip(seed: number, before: { island: number; motto: Motto } | null, sum
 }
 
 /** Neuer Endlos-Urlaub, mit leeren Händen. */
-export const startTrip = (seed: number, plans: BuildId[]) => trip(seed, null, { level: 0, nights: 0, seconds: 0, kills: 0 }, plans, []);
+export const startTrip = (seed: number, plans: BuildId[]) => trip(seed, null, { level: 0, nights: 0, seconds: 0, kills: 0, log: newLog() }, plans, []);
 
 /** Nach der Flucht: die nächste Insel, eine Stufe schwerer. Werkzeug und Baupläne kommen mit. */
 export const nextTrip = (g: Game, seed: number): { game: Game; world: World } =>
-  trip(seed, { island: g.islandIndex, motto: g.trip!.motto }, tripSums(g), g.plans, g.tools);
+  trip(seed, { island: g.islandIndex, motto: g.trip!.motto }, { ...tripSums(g), log: sumLogs(g) }, g.plans, g.tools);
+
+function sumLogs(g: Game): Log {
+  const sum = newLog(), a = g.trip!.log, b = g.log;
+  for (const k of Object.keys(sum) as Exclude<keyof Log, 'partial'>[]) sum[k] = a[k] + b[k];
+  return a.partial || b.partial ? { ...sum, partial: true } : sum;
+}
 
 /** Stand des ganzen Urlaubs einschließlich der laufenden Insel. level zählt die geschafften Inseln. */
 export function tripSums(g: Game) {

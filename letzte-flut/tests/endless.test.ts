@@ -3,7 +3,7 @@ import { BUILDS, OBJECTS, TOOLS, type Item } from '../src/logic/balance';
 import { endlessDef, nextTrip, startTrip, tripSums } from '../src/logic/endless';
 import { tileHeight } from '../src/logic/island';
 import { loadGame, loadProfile, recordTrip, saveGame } from '../src/logic/save';
-import { newGame } from '../src/logic/state';
+import { newGame, newLog } from '../src/logic/state';
 import { MOTTO } from '../src/texts/briefe';
 import { playBot } from './bot';
 
@@ -55,7 +55,7 @@ describe.each(Object.keys(MOTTO) as (keyof typeof MOTTO)[])('Motto %s', (motto) 
       const wreck = def.boat.reduce((s, c) => s + (c.wreck ?? 0), 0);
       expect(wreck).toBeLessThanOrEqual(def.wreck[n - 2]);
       expect(wreck).toBeGreaterThan(def.wreck[n - 3] ?? 0);
-      const { game, world } = newGame(island, seed, [], [], { level, nights: 0, seconds: 0, kills: 0, motto, def });
+      const { game, world } = newGame(island, seed, [], [], { level, nights: 0, seconds: 0, kills: 0, motto, def, log: newLog() });
       const need: Record<string, number> = {}, have: Record<string, number> = {};
       for (const c of [...def.boat, BUILDS.boat.cost, TOOLS.axe, TOOLS.pick, TOOLS.spear]) for (const [i, k] of Object.entries(c) as [Item, number][]) if (i !== 'wreck') need[i] = (need[i] ?? 0) + k;
       for (const o of game.objects) if (tileHeight(world.island.heights, o.tx, o.ty) > def.seaLevels[1]) for (const [i, k] of Object.entries(OBJECTS[o.kind].gives)) have[i] = (have[i] ?? 0) + k;

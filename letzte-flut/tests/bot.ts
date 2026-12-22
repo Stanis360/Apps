@@ -1,13 +1,25 @@
 import { MAP, type Item } from '../src/logic/balance';
-import { boatOf, centerOf, craft, distanceTo, eat, interact, missing, place, placeProblem } from '../src/logic/actions';
+import { boatOf, centerOf, craft, demolish, distanceTo, eat, interact, missing, place, placeProblem } from '../src/logic/actions';
 import { clockAt } from '../src/logic/clock';
-import { tileHeight } from '../src/logic/island';
+import { heightAt, tileHeight } from '../src/logic/island';
 import { tilesOf } from '../src/logic/path';
 import { depthAt, update, type Input } from '../src/logic/sim';
 import { boatStages, type Game, type World } from '../src/logic/state';
 
+/** Besondere Spielweisen, die zeigen, dass die schweren Erfolge schaffbar sind. */
+export interface Style {
+  /** Kein Werkzeug herstellen. */
+  bare?: boolean;
+  /** Nie jemanden treffen: nachts vor den Angreifern davonlaufen, sie sind langsamer. */
+  peace?: boolean;
+  /** Nachts in einem Ring aus Palisaden stehen, von innen flicken und durch ihn hindurch kämpfen. */
+  shell?: boolean;
+  /** Nie Feuer machen, also nur Beeren essen. */
+  nofire?: boolean;
+}
+
 /** Einfacher automatischer Spieler ohne Tricks: sammelt, baut das Boot, wehrt sich. */
-export function playBot(g: Game, w: World, limit = 1500) {
+export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
   let path: number[] = [], thinkAt = 0, aim: number | null = null, swing = false;
   const dt = 1 / 20, log = { boatAt: 0, minHealth: 100 };
 
@@ -41,19 +53,87 @@ export function playBot(g: Game, w: World, limit = 1500) {
     return near ? [] : route(tx, ty, 1);
   };
 
+  const ready = () => style.bare || g.tools.length >= 3;
+  let shell: number | null = null, mended = 0;
+  /** Nächster Platz mit freiem Ring, der diese Nacht trocken bleibt. */
+  const findShell = () => {
+    const next = w.island.def.seaLevels[clockAt(w.island.def, g.time).day + 1] + 0.1, p = g.player;
+    const ok = (i: number) => [-MAP - 1, -MAP, -MAP + 1, -1, 0, 1, MAP - 1, MAP, MAP + 1].every((d) => {
+      const x = (i + d) % MAP, y = Math.floor((i + d) / MAP), h = tileHeight(w.island.heights, x, y);
+      return h > next && h < (w.island.def.lava ?? 99) && !g.objects.some((o) => o.tx === x && o.ty === y) && !tilesOf(g, w).barrier.has(i + d);
+    });
+    return Array.from({ length: MAP * MAP }, (_, i) => i).filter((i) => heightAt(w.island.heights, i % MAP, Math.floor(i / MAP)) > next && ok(i))
+      .sort((a, b) => Math.hypot((a % MAP) - p.x, Math.floor(a / MAP) - p.y) - Math.hypot((b % MAP) - p.x, Math.floor(b / MAP) - p.y))[0] ?? null;
+  };
+
+  let flight: number[] = [], fleeAt = 0;
+  /** Weg zum sichersten Feld, auf dem unterwegs kein Angreifer früher da ist. */
+  const flee = (): number[] => {
+    const { solid, barrier } = tilesOf(g, w), p = g.player;
+    const from = Math.floor(p.y) * MAP + Math.floor(p.x), prev = new Map<number, [number, number]>([[from, [-1, 0]]]), q = [from];
+    const gap = (i: number) => Math.min(20, ...g.crabs.map((c) => Math.hypot(c.x - (i % MAP) - 0.5, c.y - Math.floor(i / MAP) - 0.5)));
+    let best = from, bestGap = -1;
+    for (let n = 0; n < q.length; n++) {
+      const i = q[n], steps = prev.get(i)![1];
+      const free = gap(i) - steps * 0.45;
+      if (free > bestGap) { bestGap = free; best = i; }
+      if (steps > 22) continue;
+      for (const d of [1, -1, MAP, -MAP]) {
+        const j = i + d;
+        if (prev.has(j) || solid.has(j) || barrier.has(j) || depthAt(g, w, (j % MAP) + 0.5, Math.floor(j / MAP) + 0.5) > 0.5) continue;
+        if (gap(j) < 1.3 + (steps + 1) * 0.5 && gap(j) <= gap(i)) continue;
+        prev.set(j, [i, steps + 1]);
+        q.push(j);
+      }
+    }
+    const out: number[] = [];
+    for (let k = best; k !== -1; k = prev.get(k)![0]) out.unshift(k);
+    return out.slice(1);
+  };
+
   while (g.phase === 'playing' && g.time < limit) {
     const p = g.player;
-    if (!g.tools.includes('axe')) craft(g, 'axe');
+    const clock = clockAt(w.island.def, g.time);
+    if (style.shell && g.items.wood >= 2 && (clock.night || (clock.secondsLeft < 12 && clock.day < w.island.def.waves.length - 1) || (shell !== null && g.crabs.some((c) => Math.hypot(c.x - p.x, c.y - p.y) < 6)))) {
+      if (p.hunger < 60 || p.health < 60) eat(g);
+      shell ??= findShell();
+      if (shell !== null) {
+        const sx = shell % MAP, sy = Math.floor(shell / MAP), input: Input = { dx: 0, dy: 0, swing: false, aim: null };
+        const off = Math.hypot(sx + 0.5 - p.x, sy + 0.5 - p.y);
+        if (off > 0.12) {
+          const way = off < 1 ? [shell] : route(sx, sy, 0), i = way.find((k) => Math.hypot((k % MAP) + 0.5 - p.x, Math.floor(k / MAP) + 0.5 - p.y) > 0.12) ?? shell;
+          input.dx = (i % MAP) + 0.5 - p.x; input.dy = Math.floor(i / MAP) + 0.5 - p.y;
+        } else {
+          // Fehlende Pfähle setzen und Angeschlagenes flicken, höchstens so schnell wie ein Mensch.
+          if (g.time - mended > 0.25) {
+            mended = g.time;
+            let placed = false;
+            for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]]) if (!placed && place(g, w, 'palisade', sx + dx, sy + dy).length) placed = true;
+            if (!placed) for (const b of [...g.buildings]) if (b.kind === 'palisade' && b.hp < 45 && distanceTo(b, p.x, p.y) < 1.3) { interact(g, w); break; }
+          }
+          const foe = g.crabs.filter((c) => Math.hypot(c.x - p.x, c.y - p.y) < (style.bare ? 1.86 : 2.5)).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+          if (foe && !style.peace) { input.aim = Math.atan2(foe.y - p.y, foe.x - p.x); input.swing = true; }
+        }
+        update(g, w, input, dt);
+        continue;
+      }
+    } else if (shell !== null) {
+      // Morgens den Ring öffnen.
+      for (const b of [...g.buildings]) if (b.kind === 'palisade') demolish(g, w, b.tx, b.ty);
+      shell = null;
+    }
+    if (style.bare) { /* mit bloßen Händen */ }
+    else if (!g.tools.includes('axe')) craft(g, 'axe');
     else if (!g.tools.includes('pick')) craft(g, 'pick');
     else if (!g.tools.includes('spear')) craft(g, 'spear');
     if (g.tools.includes('spear')) craft(g, 'glass');
     if (p.hunger < 60 || p.health < 60) eat(g);
-    if ((p.hunger < 50 || p.health < 50) && g.items.berry === 0 && g.items.meat > 0 && g.items.wood >= 5) {
+    if (!style.nofire && (p.hunger < 50 || p.health < 50) && g.items.berry === 0 && g.items.meat > 0 && g.items.wood >= 5) {
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) place(g, w, 'fire', Math.floor(p.x) + dx, Math.floor(p.y) + dy);
       while ((p.hunger < 80 || p.health < 75) && eat(g).length) { /* satt essen */ }
     }
     const boat = boatOf(g);
-    if (!boat && g.tools.length >= 3) {
+    if (!boat && ready()) {
       for (const [dx, dy] of [[1, -1], [1, 0], [-3, -1], [-1, -2], [-1, 1], [-3, 0]]) {
         const tx = Math.floor(p.x) + dx, ty = Math.floor(p.y) + dy;
         if (tileHeight(w.island.heights, tx, ty) > safe - 0.1 && !placeProblem(g, w, 'boat', tx, ty)) { place(g, w, 'boat', tx, ty); break; }
@@ -64,14 +144,16 @@ export function playBot(g: Game, w: World, limit = 1500) {
       thinkAt = g.time + 0.5;
       aim = null; swing = false; path = [];
       const want = (): Item[] => {
-        if (g.items.berry < 3 && p.hunger < 70 && g.items.meat === 0 && g.objects.some((o) => o.kind === 'berry' && o.readyAt <= g.time)) return ['berry'];
-        if (p.hunger < 60 && g.items.berry === 0 && g.items.meat > 0) {
+        if (g.items.berry < 3 && p.hunger < 70 && (style.nofire || g.items.meat === 0) && g.objects.some((o) => o.kind === 'berry' && o.readyAt <= g.time)) return ['berry'];
+        if (!style.nofire && p.hunger < 60 && g.items.berry === 0 && g.items.meat > 0) {
           if (g.items.stone < 3) return ['stone'];
           if (g.items.wood < 5) return ['wood'];
         }
-        if (!g.tools.includes('axe')) return g.items.wood < 3 ? ['wood'] : ['stone'];
-        if (!g.tools.includes('pick')) return g.items.wood < 4 ? ['wood'] : ['stone'];
-        if (!g.tools.includes('spear')) return g.items.wood < 5 ? ['wood'] : g.items.stone < 2 ? ['stone'] : ['fiber'];
+        if (style.shell && ready() && g.items.wood < (style.peace ? 170 : 70)) return ['wood'];
+        if (style.bare) { /* kein Werkzeug nötig */ }
+        else if (!g.tools.includes('axe')) return g.items.wood < 3 ? ['wood'] : ['stone'];
+        else if (!g.tools.includes('pick')) return g.items.wood < 4 ? ['wood'] : ['stone'];
+        else if (!g.tools.includes('spear')) return g.items.wood < 5 ? ['wood'] : g.items.stone < 2 ? ['stone'] : ['fiber'];
         if (g.objects.some((o) => o.kind === 'obsidian') && !g.tools.includes('glass')) return g.items.obsidian < 4 ? ['obsidian'] : g.items.wood < 4 ? ['wood'] : ['fiber'];
         if (!boat) return g.items.wood < 10 ? ['wood'] : g.items.fiber < 4 ? ['fiber'] : [];
         if (boat.leak) return g.items.wood < 10 ? ['wood'] : [];
@@ -79,7 +161,7 @@ export function playBot(g: Game, w: World, limit = 1500) {
       };
       const kinds: Record<Item, string[]> = { wood: ['palm', 'tree'], stone: ['rock'], fiber: ['fiber', 'thicket'], berry: ['berry'], meat: [], wreck: [], hardwood: ['giant'], obsidian: ['obsidian'] };
       const wanted = want();
-      const raider = boat && !boat.leak && g.crabs.filter((c) => !c.leaving && (distanceTo(boat, c.x, c.y) < 7 || (c.kind === 'frog' && Math.hypot(c.x - p.x, c.y - p.y) < 6)))
+      const raider = !style.peace && boat && !boat.leak && g.crabs.filter((c) => !c.leaving && (distanceTo(boat, c.x, c.y) < 7 || (c.kind === 'frog' && Math.hypot(c.x - p.x, c.y - p.y) < 6)))
         .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       if (raider) path = route(Math.floor(raider.x), Math.floor(raider.y));
       // Nachts beim Boot bleiben, wie es ein Mensch auch täte.
@@ -88,7 +170,7 @@ export function playBot(g: Game, w: World, limit = 1500) {
       else if (boat && (wanted.length === 0 || boat.stage! >= boatStages(g).length)) {
         if (distanceTo(boat, p.x, p.y) < 1.2) interact(g, w);
         else { const c = centerOf(boat); path = route(Math.floor(c.x), boat.ty + 2, 0); }
-      } else if (g.tools.length >= 3 && clockAt(w.island.def, g.time).night && depthAt(g, w, p.x, p.y) > 0.3) {
+      } else if (ready() && clockAt(w.island.def, g.time).night && depthAt(g, w, p.x, p.y) > 0.3) {
         path = boat && !boat.leak ? route(boat.tx + 1, boat.ty + 2, 0) : route(camp % MAP, Math.floor(camp / MAP), 0);
       } else {
         const part = wanted.includes('wreck') && g.drops.filter((d) => d.item === 'wreck').sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
@@ -104,6 +186,14 @@ export function playBot(g: Game, w: World, limit = 1500) {
       }
     }
     const input: Input = { dx: 0, dy: 0, swing, aim };
+    if (style.peace && g.crabs.some((c) => Math.hypot(c.x - p.x, c.y - p.y) < (clock.night ? 9 : 3))) {
+      if (g.time >= fleeAt || !flight.length) { fleeAt = g.time + 0.3; flight = flee(); }
+      const at = (i: number) => ({ dx: (i % MAP) + 0.5 - p.x, dy: Math.floor(i / MAP) + 0.5 - p.y });
+      while (flight.length && Math.hypot(at(flight[0]).dx, at(flight[0]).dy) < 0.15) flight.shift();
+      update(g, w, { ...(flight.length ? at(flight[0]) : { dx: 0, dy: 0 }), swing: false, aim: null }, dt);
+      thinkAt = 0;
+      continue;
+    }
     const bomb = g.bombs.find((b) => Math.hypot(b.x - p.x, b.y - p.y) < 1.5);
     if (bomb) {
       // Von acht Richtungen die nehmen, die frei ist und am weitesten von allen Brocken wegführt.
@@ -115,7 +205,7 @@ export function playBot(g: Game, w: World, limit = 1500) {
       }).sort((q, r) => r.score - q.score)[0].a;
       input.dx = Math.cos(best); input.dy = Math.sin(best); input.swing = false;
       thinkAt = 0;
-    } else if (crab && crab.d < 2.4) {
+    } else if (crab && crab.d < 2.4 && !style.peace) {
       input.aim = Math.atan2(crab.c.y - p.y, crab.c.x - p.x);
       input.swing = true;
     } else if (path.length) {

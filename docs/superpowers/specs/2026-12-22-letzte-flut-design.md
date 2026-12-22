@@ -55,6 +55,10 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - Jede Insel hat ein Motto, das nur Zahlen ändert. Jede Insel bleibt schaffbar (Test über alle Mottos).
 - Ein Lauf darf lang werden, deshalb eigener Spielstand neben der Story.
 
+## Erfolge und Aussehen (Wunsch von Stanis am 2026-12-22, vor den Missionen gebaut; Auswahl und Texte sind Vorschläge von Claude)
+- 17 Erfolge in vier Stufen von leicht bis sehr schwer, die sehr schweren sind nachweislich schaffbar.
+- Neues Aussehen für Hut, Kleidung, Segel und Feuer als Belohnung, die seltensten Sachen für die sehr schweren Erfolge. Nur Optik.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

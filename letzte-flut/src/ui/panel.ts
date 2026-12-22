@@ -1,4 +1,8 @@
+import { ACHIEVEMENTS, owns, SKINS, SLOTS_LOOK, unlockedBy, type Achievement, type Look, type Slot, type Tier } from '../logic/achievements';
 import type { Game } from '../logic/state';
+import { drawFlame, drawPlayer } from '../render/figures';
+import { buildingSprite, draw } from '../render/sprites';
+import { ACHIEVEMENT, AWARD, SKIN, SLOT, TIER } from '../texts/erfolge';
 import { tripSums } from '../logic/endless';
 import type { Ending, Profile } from '../logic/save';
 import { ISLANDS } from '../logic/islands';
@@ -19,6 +23,7 @@ const row = (...buttons: [string, () => void][]) => {
 /** Zweite Reihe ohne hervorgehobenen Knopf. */
 const quiet = (...buttons: [string, () => void][]) => {
   const r = row(...buttons);
+  r.classList.add('leise');
   r.querySelectorAll('button').forEach((b) => (b.className = ''));
   return r;
 };
@@ -61,17 +66,72 @@ function showLetters(p: Profile, back: () => void) {
   show(el('h2', 'Deine Post'), row(['Zurück', back]), el('p', read.length ? STORY.luggage : STORY.noLetters), stack);
 }
 
+const skinName = (a: Achievement) => a.skin && `${SKIN[a.skin[0]][a.skin[1]]} (${SLOT[a.skin[0]]})`;
+export const awardText = (a: Achievement) => AWARD.won(ACHIEVEMENT[a.id].name, skinName(a));
+
+/** Setzt neu erreichte Erfolge in die gerade gezeigte Tafel, direkt über die Knöpfe. */
+export function addAwards(list: Achievement[]) {
+  const buttons = [...document.querySelectorAll('#tafel .reihe')].pop();
+  for (const a of list) buttons?.before(el('p', awardText(a), 'erfolg'));
+}
+
+function showAchievements(p: Profile, back: () => void) {
+  const groups = (Object.keys(TIER) as Tier[]).map((tier) => {
+    const ul = el('ul', '', 'erfolge');
+    for (const a of ACHIEVEMENTS.filter((q) => q.tier === tier)) {
+      const li = el('li', '', p.achievements.includes(a.id) ? 'fertig' : ''), gives = skinName(a);
+      li.append(el('b', ACHIEVEMENT[a.id].name), el('span', ACHIEVEMENT[a.id].text), ...(gives ? [el('small', AWARD.gives(gives))] : []));
+      ul.append(li);
+    }
+    return [el('h3', TIER[tier]), ul];
+  });
+  show(el('h2', AWARD.title), row(['Zurück', back]), ...groups.flat());
+}
+
+/** Vorschaubild für ein Aussehen, auf derselben Grundlage gezeichnet wie im Spiel. */
+function preview(slot: Slot, look: Look): HTMLCanvasElement {
+  const c = document.createElement('canvas'), k = c.getContext('2d')!;
+  c.width = c.height = 176;
+  if (slot === 'sail') draw(k, buildingSprite('boat', 1, 3, look.sail), 82, 126, 45);
+  else if (slot === 'fire') { draw(k, buildingSprite('fire', 1), 88, 122, 100); drawFlame(k, 88, 128, 100, 0.4, look.fire); }
+  else drawPlayer(k, 88, slot === 'hat' ? 188 : 160, slot === 'hat' ? 118 : 104, { facing: Math.PI / 2, walk: 0, moving: false, swing: -1, tool: null, hurt: false, depth: 0, wave: true, hat: look.hat, wear: look.wear });
+  return c;
+}
+function showLook(p: Profile, save: () => void, back: () => void) {
+  const parts = SLOTS_LOOK.flatMap((slot) => {
+    const tiles = el('div', '', 'sachen');
+    for (const skin of SKINS[slot]) {
+      const mine = owns(p, slot, skin), b = el('button', '', p.look[slot] === skin ? 'an' : '') as HTMLButtonElement;
+      b.append(preview(slot, { ...p.look, [slot]: skin }), el('b', SKIN[slot][skin]));
+      if (!mine) b.append(el('small', AWARD.locked(ACHIEVEMENT[unlockedBy(slot, skin)!.id].name)));
+      b.disabled = !mine;
+      b.setAttribute('aria-pressed', String(p.look[slot] === skin));
+      b.onclick = () => {
+        Object.assign(p.look, { [slot]: skin });
+        save();
+        const top = $('tafel').scrollTop;
+        showLook(p, save, back);
+        $('tafel').scrollTop = top;
+      };
+      tiles.append(b);
+    }
+    return [el('h3', SLOT[slot]), tiles];
+  });
+  show(el('h2', AWARD.look), row(['Zurück', back]), el('p', AWARD.lookText), ...parts);
+}
+
 export const hidePanel = () => $('tafel').replaceChildren();
 
-export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void, endless: () => void) {
-  const again = () => showMenu(p, resume, start, finale, endless);
+export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void, endless: () => void, save: () => void) {
+  const again = () => showMenu(p, resume, start, finale, endless, save);
   const islands = ISLANDS.slice(0, p.reached + 1).map((d, i): [string, () => void] => [p.reached ? ISLAND[d.id].again : resume ? 'Neue Insel' : 'Spiel starten', () => start(i)]).reverse();
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   show(
     el('h1', 'Letzte Flut'),
     el('p', STORY.intro),
     row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...(p.finished ? [[TRIP.name, endless] as [string, () => void]] : []), ...islands),
-    quiet(lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
+    quiet([AWARD.button(p.achievements.length, ACHIEVEMENTS.length), () => showAchievements(p, again)], [AWARD.look, () => showLook(p, save, again)],
+      lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
       ...(p.reached ? [['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]] : [])),
     ...(p.reached ? [] : [keys()]),
     el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}${p.finished ? ` ${STORY.seen(p.endings.length)}` : ` ${TRIP.locked}`}`

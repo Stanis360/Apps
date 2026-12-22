@@ -46,6 +46,8 @@ export function place(g: Game, w: World, kind: BuildId, tx: number, ty: number):
   const b: Building = { id: g.nextId++, kind, tx, ty, hp: BUILDS[kind].hp };
   if (kind === 'boat') Object.assign(b, { stage: 0, stock: {} });
   g.buildings.push(b);
+  if (kind === 'fire') g.log.fires++;
+  else if (kind !== 'boat') g.log.walls++;
   mapChanged(w);
   return [{ type: 'built', ...centerOf(b) }];
 }
@@ -54,6 +56,7 @@ export function craft(g: Game, tool: ToolId): GameEvent[] {
   if (g.phase !== 'playing' || g.tools.includes(tool) || !canPay(g, TOOLS[tool])) return [];
   pay(g, TOOLS[tool]);
   g.tools.push(tool);
+  g.log.crafted++;
   return [{ type: 'crafted' }];
 }
 
@@ -82,6 +85,7 @@ export function eat(g: Game): GameEvent[] {
   const food = edible(g);
   if (g.phase !== 'playing' || !food || (g.player.hunger > 97 && g.player.health > 97)) return [];
   g.items[food]--;
+  if (food === 'meat') g.log.meat++;
   g.player.hunger = Math.min(100, g.player.hunger + FOOD[food].hunger);
   g.player.health = Math.min(100, g.player.health + FOOD[food].health);
   return [{ type: 'eat' }];
@@ -130,6 +134,7 @@ export function interact(g: Game, w: World): GameEvent[] {
   if (act.kind === 'chest') {
     const chest = g.objects.find((o) => o.id === act.id)!;
     g.objects = g.objects.filter((o) => o !== chest);
+    g.log.chests++;
     mapChanged(w);
     const spot = { x: chest.tx + 0.5, y: chest.ty + 0.5 };
     if (chest.holds === 'wall' || chest.holds === 'trap') {

@@ -9,7 +9,8 @@ import { newGame, type Game, type GameEvent, type World } from './logic/state';
 import { Renderer } from './render/renderer';
 import { Sound } from './audio';
 import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
-import { hidePanel, showChoice, showEnd, showEnding, showMenu, showPause, showTrip, showTripEnd } from './ui/panel';
+import { award } from './logic/achievements';
+import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showPause, showTrip, showTripEnd } from './ui/panel';
 import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
 import { BUILD, TEXT } from './texts/de';
@@ -19,6 +20,7 @@ const params = new URLSearchParams(location.search);
 const profile = loadProfile(store);
 const canvas = $<HTMLCanvasElement>('bild');
 const renderer = new Renderer(canvas);
+renderer.look = profile.look;
 const sound = new Sound(profile.muted);
 const hud = new Hud(chooseSlot);
 
@@ -98,7 +100,9 @@ function menu() {
   const saved = loadGame(store);
   if (saved) use(saved.game, saved.world);
   else { const n = fresh(profile.reached); use(n.game, n.world); }
-  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending), tripMenu);
+  // Auch ältere Fluchten und Enden zählen.
+  if (award(profile, game).length) saveProfile(store, profile);
+  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending), tripMenu, () => saveProfile(store, profile));
 }
 function pause() {
   if (mode !== 'play') return;
@@ -113,22 +117,26 @@ function finish() {
   clearGame(store, !!game.trip);
   if (game.trip) { finishTrip(); return; }
   if (game.phase === 'won') recordEscape(profile, game);
+  const won = award(profile, game);
   saveProfile(store, profile);
   $('hud').hidden = true;
   showEnd(game, profile, startNew, menu, ending);
+  addAwards(won);
 }
 function finishTrip() {
-  const record = recordTrip(profile, game);
+  const record = recordTrip(profile, game), won = award(profile, game);
   saveProfile(store, profile);
   $('hud').hidden = true;
   const next = game.phase === 'won' ? nextTrip(game, freshSeed()) : null;
   // Gleich speichern: Wer hier den Tab schließt, macht später auf der nächsten Insel weiter.
   if (next) saveGame(store, next.game);
   showTripEnd(game, profile, record, next?.game ?? null, next ? () => enterTrip(next) : newTrip, menu);
+  addAwards(won);
 }
 function ending(e: Ending) {
   mode = 'end';
   if (!profile.endings.includes(e)) profile.endings.push(e);
+  const won = award(profile, game);
   saveProfile(store, profile);
   const next = endScene(e);
   use(next.game, next.world);
@@ -139,6 +147,7 @@ function ending(e: Ending) {
   sound.setSea(0);
   if (e === 'plug') sound.plop();
   showEnding(e, ending, menu);
+  addAwards(won);
 }
 
 function handle(events: GameEvent[]) {
@@ -164,6 +173,12 @@ function handle(events: GameEvent[]) {
       case 'end': finish(); break;
     }
   }
+  if (mode !== 'play') return;
+  const won = award(profile, game);
+  if (!won.length) return;
+  saveProfile(store, profile);
+  for (const a of won) hud.toast(awardText(a), false, true);
+  sound.award();
 }
 
 function chooseSlot(s: Slot | undefined) {

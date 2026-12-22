@@ -1,11 +1,44 @@
 import { oval, poly, toolSprite, U } from './sprites';
+import type { Look } from '../logic/achievements';
 import type { ToolId } from '../logic/balance';
 
 type Ctx = CanvasRenderingContext2D;
 
 export interface PlayerPose { facing: number; walk: number; moving: boolean; swing: number; tool: ToolId | null; hurt: boolean; depth: number;
   /** Andere Urlauber: Farbe der Streifen und ein winkender Arm. */
-  stripes?: string; wave?: boolean }
+  stripes?: string; wave?: boolean;
+  /** Gewähltes Aussehen, sonst Strohhut und Ringelshirt. */
+  hat?: Look['hat']; wear?: Look['wear'] }
+
+/** Kopfbedeckung mit Mitte bei x. */
+function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'], band?: string) {
+  if (hat === 'straw') {
+    oval(c, x, -30, 12, 4.6, '#c99a3f');
+    oval(c, x, -30.8, 11.4, 4, '#eec767');
+    c.beginPath(); c.ellipse(x, -31, 6.8, 8, 0, Math.PI, 0); c.fillStyle = '#f5d98a'; c.fill();
+    c.beginPath(); c.ellipse(x, -31.2, 6.8, 2.4, 0, 0, Math.PI); c.lineTo(x - 6.8, -33.4); c.lineTo(x + 6.8, -33.4); c.fillStyle = band ?? '#e4573d'; c.fill();
+  } else if (hat === 'captain') {
+    poly(c, [x - 8, -30, x + 8, -30, x + 10.5, -38, x + 3, -40.5, x - 10.5, -38], '#f7f7f2');
+    poly(c, [x + 2, -30, x + 8, -30, x + 10.5, -38, x + 4, -40], '#d9dfe0');
+    poly(c, [x - 8, -33, x + 8, -33, x + 8, -29, x - 8, -29], '#1e3553');
+    if (!back) { oval(c, x + fx * 2, -28, 8, 2.4, '#14202c'); oval(c, x + fx * 3, -34, 2, 2.2, '#ffd66e'); }
+  } else if (hat === 'frog') {
+    c.beginPath(); c.ellipse(x, -29.5, 8.8, 9.2, 0, Math.PI, 0); c.fillStyle = '#7fb52e'; c.fill();
+    poly(c, [x - 8.8, -31, x + 8.8, -31, x + 8.8, -28, x - 8.8, -28], '#5b7a1f');
+    for (const s of [-1, 1]) {
+      oval(c, x + s * 5, -38, 3.8, 3.8, '#7fb52e');
+      if (!back) { oval(c, x + s * 5 + fx, -38, 2.5, 2.6, '#fff8e4'); oval(c, x + s * 5 + fx * 1.8, -37.7, 1.2, 1.5, '#2a2230'); }
+    }
+  } else {
+    // Der Stöpsel, falsch herum aufgesetzt.
+    poly(c, [x - 7, -29, x + 7, -29, x + 9.5, -38, x - 9.5, -38], '#c8432d');
+    poly(c, [x + 2, -29, x + 7, -29, x + 9.5, -38, x + 4, -38], '#9b3120');
+    oval(c, x, -38.5, 11, 3.6, '#e4573d'); oval(c, x, -39.3, 11, 3.4, '#ff7a5c'); oval(c, x, -39.3, 7, 1.9, '#e4573d');
+    c.strokeStyle = '#dfe5e6'; c.lineWidth = 1.5;
+    c.beginPath(); c.arc(x, -42.6, 2.6, 0, 7); c.stroke();
+    for (const [dx, dy] of [[4.4, -43], [8, -41.4], [11, -38.4], [12.4, -34.6]]) { c.beginPath(); c.ellipse(x + dx, dy, 2.2, 1.5, dx / 9, 0, 7); c.stroke(); }
+  }
+}
 
 /** Figur mit Strohhut. swing läuft beim Schlag von 0 bis 1, sonst -1. */
 export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: PlayerPose) {
@@ -20,10 +53,10 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   c.rect(-40, -70, 80, 72 + (sunk > 1 ? 1 : 12));
   c.clip();
   c.translate(0, sunk - bob);
-  const skin = '#d99a6c', shirt = p.hurt ? '#ffffff' : '#f3ead2', back = fy < -0.3;
+  const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c' }[wear], back = fy < -0.3;
   if (sunk < 8) {
-    poly(c, [-6, -8, -1, -8, -1.5, 1 + step * 2.4, -5.5, 1 + step * 2.4], '#2f5d73');
-    poly(c, [1, -8, 6, -8, 5.5, 1 - step * 2.4, 1.5, 1 - step * 2.4], '#28506a');
+    poly(c, [-6, -8, -1, -8, -1.5, 1 + step * 2.4, -5.5, 1 + step * 2.4], wear === 'trunks' ? skin : '#2f5d73');
+    poly(c, [1, -8, 6, -8, 5.5, 1 - step * 2.4, 1.5, 1 - step * 2.4], wear === 'trunks' ? '#c98a5e' : '#28506a');
   }
   const tool = () => {
     const wide = p.swing >= 0 ? (p.swing < 0.35 ? -1.3 + p.swing * 6 : 0.8 - (p.swing - 0.35) * 1.2) : 0.5;
@@ -43,17 +76,30 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   if (back) tool();
   c.beginPath(); c.roundRect(-8, -21, 16, 15, 5); c.fillStyle = shirt; c.fill();
   c.save(); c.clip();
-  for (const sy of [-18, -12.5]) { c.fillStyle = p.hurt ? '#fff' : p.stripes ?? '#e4573d'; c.fillRect(-9, sy, 18, 2.6); }
+  if (p.hurt) { /* beim Treffer blitzt alles weiß */ }
+  else if (wear === 'stripes') for (const sy of [-18, -12.5]) { c.fillStyle = p.stripes ?? '#e4573d'; c.fillRect(-9, sy, 18, 2.6); }
+  else if (wear === 'hawaii') {
+    for (const [x, y, col] of [[-5, -18, '#ffd66e'], [1, -14, '#ff8ba0'], [6, -18.5, '#ffd66e'], [-5.5, -10, '#ff8ba0'], [5.5, -9.5, '#ffd66e']] as const) {
+      for (let a = 0; a < 5; a++) oval(c, x + Math.cos(a * 1.257) * 1.5, y + Math.sin(a * 1.257) * 1.5, 1.1, 1.1, col);
+      oval(c, x, y, 0.8, 0.8, '#fff3d6');
+    }
+    if (!back) poly(c, [-3, -22, 3, -22, 0, -16.5], skin);
+  } else if (wear === 'vest') {
+    c.fillStyle = '#ff7a2c'; c.fillRect(-9, -22, 18, 17);
+    c.fillStyle = '#fff3d6'; c.fillRect(-9, -13.5, 18, 2.6);
+    if (!back) { c.fillStyle = '#b84a12'; c.fillRect(-0.7, -22, 1.4, 17); c.fillStyle = '#2b3238'; c.fillRect(-2.4, -17.6, 4.8, 2.2); }
+  } else if (!back) for (const s of [-1, 1]) oval(c, s * 3.6, -16, 0.8, 0.8, '#b06f48');
   c.fillStyle = 'rgba(30,40,70,.16)'; c.fillRect(3, -22, 6, 20);
   c.restore();
+  if (wear === 'trunks' && !p.hurt) {
+    poly(c, [-8, -11, 8, -11, 8.4, -2.5, 0.7, -2.5, 0, -5, -0.7, -2.5, -8.4, -2.5], '#ffd66e');
+    for (const [sx, sy] of [[-5, -8], [0.5, -8.4], [5.4, -7.4], [-4, -4.6], [4, -4.4]]) oval(c, sx, sy, 1.2, 1.2, '#e4573d');
+  }
   oval(c, fx * 1.6, -26 + fy, 7.2, 7, skin);
   if (!back) {
     for (const s of [-2.8, 2.8]) oval(c, fx * 4.2 + s * (1 - Math.abs(fx) * 0.4), -25 + fy, 1.1, 1.5, '#2a2230');
   } else oval(c, 0, -25, 7, 6.4, '#6a3f24');
-  oval(c, fx * 1.2, -30, 12, 4.6, '#c99a3f');
-  oval(c, fx * 1.2, -30.8, 11.4, 4, '#eec767');
-  c.beginPath(); c.ellipse(fx * 1.2, -31, 6.8, 8, 0, Math.PI, 0); c.fillStyle = '#f5d98a'; c.fill();
-  c.beginPath(); c.ellipse(fx * 1.2, -31.2, 6.8, 2.4, 0, 0, Math.PI); c.lineTo(fx * 1.2 - 6.8, -33.4); c.lineTo(fx * 1.2 + 6.8, -33.4); c.fillStyle = p.stripes ?? '#e4573d'; c.fill();
+  drawHat(c, fx * 1.2, fx, back, p.hat ?? 'straw', p.stripes);
   if (p.wave) {
     const hx = 13 + Math.sin(p.walk * 7) * 4;
     c.strokeStyle = skin; c.lineWidth = 4; c.lineCap = 'round';
@@ -118,12 +164,20 @@ export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: { angle:
   c.restore();
 }
 
-export function drawFlame(c: Ctx, x: number, y: number, unit: number, time: number) {
+/** Farben des Feuers von außen nach innen, dazu der Lichtschein. */
+export const FLAME: Record<Look['fire'], { colors: [string, string, string]; glow: string }> = {
+  warm: { colors: ['#e4573d', '#ff9a3c', '#ffe58a'], glow: '255,140,50' },
+  green: { colors: ['#1f9e5a', '#5fd36a', '#e6ffb0'], glow: '80,220,110' },
+  violet: { colors: ['#7a3fc0', '#b978ee', '#f3d9ff'], glow: '170,100,240' },
+  blue: { colors: ['#2864d8', '#4fb0f5', '#dff6ff'], glow: '80,150,255' },
+};
+export function drawFlame(c: Ctx, x: number, y: number, unit: number, time: number, fire: Look['fire'] = 'warm') {
+  const [outer, middle, inner] = FLAME[fire].colors;
   const k = unit / U;
   c.save();
   c.translate(x, y);
   c.scale(k, k);
-  for (const [w, h, col, sp] of [[8, 24, '#e4573d', 9], [6, 18, '#ff9a3c', 12], [3.4, 11, '#ffe58a', 15]] as const) {
+  for (const [w, h, col, sp] of [[8, 24, outer, 9], [6, 18, middle, 12], [3.4, 11, inner, 15]] as const) {
     const sway = Math.sin(time * sp) * 2, tall = h * (0.88 + Math.sin(time * sp * 1.4) * 0.12);
     c.beginPath();
     c.moveTo(-w, 3);

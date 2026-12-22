@@ -1,3 +1,4 @@
+import type { Look } from '../logic/achievements';
 import type { BuildId, Item, ObjectKind, ToolId } from '../logic/balance';
 
 type Ctx = CanvasRenderingContext2D;
@@ -227,7 +228,8 @@ function stake(c: Ctx, x: number, y: number, h: number, col: string, side: strin
   poly(c, [x + 1, y, x + 1, y - h - 4.5, x + 4, y - h, x + 4, y], side);
 }
 
-function building(c: Ctx, kind: BuildId, worn: number, extra: number) {
+function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look['sail'] = 'plain') {
+  const cloth = CLOTH[sail];
   switch (kind) {
     case 'palisade':
       shadow(c, 3, 14, 17, 5);
@@ -297,15 +299,40 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number) {
       }
       if (extra >= 3) {
         c.beginPath(); c.moveTo(6, -66); c.quadraticCurveTo(36, -44, 35, -20); c.lineTo(6, -17); c.closePath();
-        c.fillStyle = '#f7ecd0'; c.fill();
+        c.fillStyle = cloth[0]; c.fill();
+        const front = new Path2D('M6 -66 Q36 -44 35 -20 L6 -17 Z');
         c.beginPath(); c.moveTo(-2, -62); c.quadraticCurveTo(-20, -38, -27, -16); c.lineTo(-2, -16); c.closePath();
-        c.fillStyle = '#e6d5ab'; c.fill();
-        c.beginPath(); c.moveTo(6, -48); c.lineTo(27, -46); c.lineTo(32, -36); c.lineTo(6, -36); c.closePath();
-        c.fillStyle = '#e4573d'; c.fill();
-        poly(c, [2, -70, 18, -76, 2, -80], '#e4573d');
+        c.fillStyle = cloth[1]; c.fill();
+        c.save(); c.clip(front); pattern(c, sail); c.restore();
+        poly(c, [2, -70, 18, -76, 2, -80], cloth[2]);
       }
       break;
     }
+  }
+}
+
+/** Vorsegel, Hintersegel und Wimpel je Skin. */
+const CLOTH: Record<Look['sail'], [string, string, string]> = {
+  plain: ['#f7ecd0', '#e6d5ab', '#e4573d'], towel: ['#eaf6f4', '#cfe3e2', '#2fa7a4'], star: ['#24507a', '#1b3d60', '#ffd66e'],
+  pirate: ['#2c2a33', '#1f1d25', '#e4573d'], gold: ['#f6c945', '#d79c22', '#fff3d6'],
+};
+/** Muster auf dem großen Segel, etwa 6..35 breit und -66..-17 hoch. */
+function pattern(c: Ctx, sail: Look['sail']) {
+  if (sail === 'plain') poly(c, [6, -48, 27, -46, 40, -36, 6, -36], '#e4573d');
+  else if (sail === 'towel') for (let y = -62; y < -16; y += 11) poly(c, [4, y, 40, y + 2, 40, y + 7, 4, y + 5], y % 2 ? '#ff8ba0' : '#2fa7a4');
+  else if (sail === 'star') {
+    const points: number[] = [];
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 4.4 : 10.5; points.push(18 + Math.cos(a) * r, -33 + Math.sin(a) * r); }
+    poly(c, points, '#ffd66e');
+  } else if (sail === 'pirate') {
+    // Eine Krabbe statt Totenkopf, die Scheren gekreuzt.
+    for (const s of [-1, 1]) { line(c, [18 - s * 9, -24, 18 + s * 9, -40], '#f3ead2', 3); oval(c, 18 + s * 9.5, -41, 4, 3.2, '#f3ead2', s * 0.6); }
+    oval(c, 18, -32, 8.5, 6.6, '#f3ead2');
+    for (const s of [-1, 1]) oval(c, 18 + s * 3.2, -33, 1.9, 2.3, '#2c2a33');
+  } else {
+    poly(c, [6, -70, 14, -62, 6, -16], '#ffe58a');
+    poly(c, [18, -58, 24, -52, 20, -16, 12, -16], 'rgba(255,240,170,.75)');
+    for (const [x, y] of [[27, -28], [11, -40]]) poly(c, [x, y - 5, x + 1.3, y - 1.3, x + 5, y, x + 1.3, y + 1.3, x, y + 5, x - 1.3, y + 1.3, x - 5, y, x - 1.3, y - 1.3], '#fffbe0');
   }
 }
 
@@ -327,9 +354,9 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
   }
 }
 
-export function buildingSprite(kind: BuildId, whole: number, extra = 0): Sprite {
+export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain'): Sprite {
   const worn = whole > 0.66 ? 0 : whole > 0.33 ? 0.5 : 1;
-  if (kind === 'boat') return sprite(`boat${extra}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra));
+  if (kind === 'boat') return sprite(`boat${extra}${sail}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra, sail));
   return sprite(`${kind}${worn}${extra}`, 44, 56, 21, 36, (c) => building(c, kind, worn, extra));
 }
 

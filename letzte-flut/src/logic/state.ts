@@ -21,6 +21,16 @@ export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp
 export interface Bomb { id: number; x: number; y: number; at: number }
 export interface Shot { id: number; from: 'player' | 'frog'; x: number; y: number; vx: number; vy: number; left: number }
 
+/** Zähler für die Erfolge, je Insel. */
+export interface Log {
+  hits: number; fires: number; walls: number; leaks: number; chests: number; meat: number; crafted: number;
+  /** Siege mit Schleuder, Falle und durch Lavabrocken. */
+  sling: number; traps: number; bombs: number;
+  /** Stand aus einer älteren Version: Es wurde nicht von Anfang an gezählt. */
+  partial?: boolean;
+}
+export const newLog = (): Log => ({ hits: 0, fires: 0, walls: 0, leaks: 0, chests: 0, meat: 0, crafted: 0, sling: 0, traps: 0, bombs: 0 });
+
 export type Phase = 'playing' | 'won' | 'lost';
 export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava';
 
@@ -48,6 +58,7 @@ export interface Game {
   drops: { id: number; x: number; y: number; item: Item }[];
   spawned: number;
   kills: number;
+  log: Log;
   nextId: number;
 }
 
@@ -90,7 +101,7 @@ export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
       items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
       tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],
-      spawned: 0, kills: 0, nextId: 10000,
+      spawned: 0, kills: 0, log: newLog(), nextId: 10000,
     },
   };
 }

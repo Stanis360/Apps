@@ -1,0 +1,72 @@
+import { tripSums } from './endless';
+import type { Profile } from './save';
+import { defOf, type Game, type Log } from './state';
+
+export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
+export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
+export const SKINS = {
+  hat: ['straw', 'captain', 'frog', 'plug'],
+  wear: ['stripes', 'hawaii', 'vest', 'trunks'],
+  sail: ['plain', 'towel', 'star', 'pirate', 'gold'],
+  fire: ['warm', 'green', 'violet', 'blue'],
+} as const;
+export type Look = { [S in Slot]: (typeof SKINS)[S][number] };
+export const SLOTS_LOOK = Object.keys(SKINS) as Slot[];
+export const DEFAULT_LOOK: Look = { hat: 'straw', wear: 'stripes', sail: 'plain', fire: 'warm' };
+
+interface Moment {
+  p: Profile;
+  g: Game;
+  won: boolean;
+  /** Entkommen von dieser Story-Insel, die von Anfang an mitgezählt wurde. */
+  fled: (island: number) => boolean;
+  /** Nächte im laufenden Endlos-Urlaub, 0 in der Story. */
+  nights: number;
+  /** Zähler über den ganzen Endlos-Urlaub. */
+  total: (key: keyof Log) => number;
+}
+export interface Achievement { id: string; tier: Tier; skin?: { [S in Slot]: [S, Look[S]] }[Slot]; done: (m: Moment) => boolean }
+
+export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, express: 570, nights: 8, noFireNights: 5, manyNights: 15 };
+
+/** Reihenfolge ist die Reihenfolge der Anzeige. */
+export const ACHIEVEMENTS: Achievement[] = [
+  { id: 'escape', tier: 'leicht', skin: ['sail', 'towel'], done: ({ p }) => p.escapes > 0 },
+  { id: 'meat', tier: 'leicht', done: ({ g }) => g.log.meat >= GOALS.meat },
+  { id: 'chests', tier: 'leicht', done: ({ g }) => g.log.chests >= defOf(g).chests.length },
+  { id: 'story', tier: 'mittel', skin: ['hat', 'captain'], done: ({ p }) => p.finished > 0 },
+  { id: 'endings', tier: 'mittel', skin: ['sail', 'star'], done: ({ p }) => p.endings.length === 2 },
+  { id: 'sling', tier: 'mittel', skin: ['hat', 'frog'], done: ({ g }) => g.log.sling >= GOALS.sling },
+  { id: 'traps', tier: 'mittel', skin: ['fire', 'green'], done: ({ g }) => g.log.traps >= GOALS.traps },
+  { id: 'bombs', tier: 'mittel', done: ({ g }) => g.log.bombs >= GOALS.bombs },
+  { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && g.time <= GOALS.express },
+  { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },
+  { id: 'noleak', tier: 'schwer', skin: ['sail', 'pirate'], done: ({ g, fled }) => fled(1) && g.log.leaks === 0 },
+  { id: 'nowalls', tier: 'schwer', skin: ['wear', 'vest'], done: ({ g, fled }) => fled(2) && g.log.walls === 0 },
+  { id: 'nofire', tier: 'schwer', skin: ['fire', 'violet'], done: ({ nights, total }) => nights >= GOALS.noFireNights && total('fires') + total('partial') === 0 },
+  { id: 'barehands', tier: 'schwer', skin: ['fire', 'blue'], done: ({ g, fled }) => fled(0) && g.log.crafted === 0 },
+  { id: 'peace', tier: 'extrem', skin: ['wear', 'trunks'], done: ({ g, fled }) => fled(0) && g.kills === 0 },
+  { id: 'untouched', tier: 'extrem', skin: ['hat', 'plug'], done: ({ g, fled }) => fled(1) && g.log.hits === 0 },
+  { id: 'manynights', tier: 'extrem', skin: ['sail', 'gold'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.manyNights },
+];
+
+/** Trägt alles neu Erreichte ins Profil ein und gibt es zurück. */
+export function award(p: Profile, g: Game): Achievement[] {
+  const won = g.phase === 'won';
+  const m: Moment = {
+    p, g, won,
+    fled: (island) => won && !g.trip && !g.log.partial && g.islandIndex === island,
+    nights: g.trip ? tripSums(g).nights : 0,
+    total: (key) => Number(g.log[key] ?? 0) + Number(g.trip?.log[key] ?? 0),
+  };
+  const fresh = ACHIEVEMENTS.filter((a) => !p.achievements.includes(a.id) && a.done(m));
+  p.achievements.push(...fresh.map((a) => a.id));
+  return fresh;
+}
+
+/** Aussehen gibt es von Anfang an oder für einen Erfolg. */
+export const unlockedBy = (slot: Slot, skin: string) => ACHIEVEMENTS.find((a) => a.skin?.[0] === slot && a.skin[1] === skin);
+export function owns(p: Pick<Profile, 'achievements'>, slot: Slot, skin: string): boolean {
+  const a = unlockedBy(slot, skin);
+  return DEFAULT_LOOK[slot] === skin || (!!a && p.achievements.includes(a.id));
+}

@@ -4,7 +4,8 @@ import { clockAt, seaLevel } from '../logic/clock';
 import { depthAt, hop, statsOf } from '../logic/sim';
 import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
-import { drawCrab, drawFlame, drawFrog, drawPlayer } from './figures';
+import { DEFAULT_LOOK, type Look } from '../logic/achievements';
+import { drawCrab, drawFlame, FLAME, drawFrog, drawPlayer } from './figures';
 import { buildingSprite, draw, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { makeTerrain, type Terrain } from './terrain';
 import { Water } from './water';
@@ -29,6 +30,7 @@ export class Renderer {
   private smokeAt = 0;
   cam = { x: MAP / 2, y: MAP / 2 };
   unit = 48;
+  look: Look = DEFAULT_LOOK;
   /** Winkende Urlauber in der Schlussszene. */
   guests: { x: number; y: number; stripes: string }[] = [];
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,8 +158,8 @@ export class Renderer {
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
       const float = depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
       list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + BUILDS[b.kind].h - 0.3, () => {
-        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0), X(x + jx), Y(y + float), u);
-        if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time);
+        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x + jx), Y(y + float), u);
+        if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time, this.look.fire);
         if (b.leak) { c.fillStyle = '#10242c'; c.beginPath(); c.ellipse(X(x - 0.5), Y(y + 0.35), u * 0.16, u * 0.12, 0.4, 0, 7); c.fill(); }
         if (whole < 1 && b.kind !== 'trap') this.bar(X(x), Y(b.ty - (b.kind === 'boat' ? 0.3 : 0.45)), u * (b.kind === 'boat' ? 2.2 : 0.8), whole);
       }]);
@@ -200,7 +202,7 @@ export class Renderer {
     const tool = time - g.slungAt < 0.35 ? 'sling' : best && (target || !g.tools.includes('axe')) ? best : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
     list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
       facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
-      tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
+      hat: this.look.hat, wear: this.look.wear, tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
       facing: Math.PI / 2, walk: time + i * 1.7, moving: false, swing: -1, tool: null, hurt: false, wave: true, stripes: q.stripes, depth: sea - this.heightOf(q.x, q.y),
@@ -236,7 +238,7 @@ export class Renderer {
     if (time > this.smokeAt || time < this.smokeAt - 1) {
       this.smokeAt = time + 0.22;
       for (const b of g.buildings) if (b.kind === 'fire' && !b.out && seen(b.tx, b.ty)) {
-        this.bits.push({ x: b.tx + 0.5 + (Math.random() - 0.5) * 0.2, y: b.ty + 0.5, z: 0.7, vx: 0.15, vy: 0, vz: 1.1, life: 1.3, max: 1.3, color: Math.random() < 0.4 ? '#ffb45c' : 'rgba(120,116,120,.5)', size: 0.08 });
+        this.bits.push({ x: b.tx + 0.5 + (Math.random() - 0.5) * 0.2, y: b.ty + 0.5, z: 0.7, vx: 0.15, vy: 0, vz: 1.1, life: 1.3, max: 1.3, color: Math.random() < 0.4 ? FLAME[this.look.fire].colors[1] : 'rgba(120,116,120,.5)', size: 0.08 });
       }
     }
   }
@@ -343,8 +345,8 @@ export class Renderer {
       if (b.kind !== 'fire' || b.out) continue;
       const r = this.unit * (3 + Math.sin(time * 9 + b.id) * 0.12), x = X(b.tx + 0.5), y = Y(b.ty + 0.4);
       const grad = c.createRadialGradient(x, y, 0, x, y, r);
-      grad.addColorStop(0, 'rgba(255,140,50,.28)');
-      grad.addColorStop(1, 'rgba(255,110,30,0)');
+      grad.addColorStop(0, `rgba(${FLAME[this.look.fire].glow},.28)`);
+      grad.addColorStop(1, `rgba(${FLAME[this.look.fire].glow},0)`);
       c.fillStyle = grad;
       c.fillRect(x - r, y - r, r * 2, r * 2);
     }
@@ -381,7 +383,7 @@ export class Renderer {
       c.beginPath(); c.arc(px, py, r, 0, 7); c.fill();
       c.beginPath(); c.moveTo(px + Math.cos(a) * r * 1.6, py + Math.sin(a) * r * 1.6);
       c.lineTo(px + Math.cos(a + 0.6) * r, py + Math.sin(a + 0.6) * r); c.lineTo(px + Math.cos(a - 0.6) * r, py + Math.sin(a - 0.6) * r); c.fill();
-      if (boatMark) draw(c, buildingSprite('boat', 1, 3), px, py + r * 0.35, u * 0.24);
+      if (boatMark) draw(c, buildingSprite('boat', 1, 3, this.look.sail), px, py + r * 0.35, u * 0.24);
       else draw(c, wreckSprite(), px, py, u * 0.6);
     };
     if (boat) { const m = centerOf(boat); point(m.x, m.y, true); }

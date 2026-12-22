@@ -3,7 +3,8 @@ import { TOOLS } from './balance';
 import { makeHeights } from './island';
 import { ISLANDS } from './islands';
 import { tripSums } from './endless';
-import { defOf, type Game, type World } from './state';
+import { DEFAULT_LOOK, owns, SKINS, SLOTS_LOOK, type Look } from './achievements';
+import { defOf, newLog, type Game, type World } from './state';
 
 const GAME_KEY = 'letzte-flut/spiel/1', TRIP_KEY = 'letzte-flut/endlos/1', PROFILE_KEY = 'letzte-flut/profil/1';
 
@@ -18,7 +19,9 @@ export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: numbe
   /** Wie viele Briefe je Insel schon gelesen sind, und welche Enden man kennt. */
   letters: number[]; endings: Ending[];
   /** Rekord im Endlos-Urlaub. */
-  best: TripScore | null }
+  best: TripScore | null;
+  /** Erreichte Erfolge und das gewählte Aussehen. */
+  achievements: string[]; look: Look }
 export interface TripScore { nights: number; islands: number; seconds: number }
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -31,7 +34,14 @@ const write = (s: Store | null, key: string, value: unknown) => {
 
 export function loadProfile(s: Store | null): Profile {
   const p = (read(s, PROFILE_KEY) ?? {}) as Partial<Profile>;
+  const achievements = Array.isArray(p.achievements) ? p.achievements.filter((a) => typeof a === 'string') : [];
+  const look = { ...DEFAULT_LOOK } as Record<string, string>;
+  for (const s of SLOTS_LOOK) {
+    const wish = p.look?.[s];
+    if (wish && (SKINS[s] as readonly string[]).includes(wish) && owns({ achievements }, s, wish)) look[s] = wish;
+  }
   return {
+    achievements, look: look as Look,
     plans: Array.isArray(p.plans) ? p.plans.filter((x) => x === 'wall' || x === 'trap') : [],
     escapes: Number(p.escapes) || 0,
     bestSeconds: typeof p.bestSeconds === 'number' ? p.bestSeconds : null,
@@ -65,6 +75,8 @@ export function loadGame(s: Store | null, trip = false): { game: Game; world: Wo
   g.nextBombAt ??= 0;
   g.items.hardwood ??= 0;
   g.items.obsidian ??= 0;
+  g.log ??= { ...newLog(), partial: true };
+  if (g.trip) g.trip.log ??= { ...newLog(), partial: true };
   for (const c of g.crabs) c.kind ??= 'crab';
   const def = defOf(g);
   return { game: g, world: { island: { def, seed: g.seed, heights: makeHeights(def, g.seed) } } };
