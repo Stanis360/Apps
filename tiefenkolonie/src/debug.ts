@@ -220,7 +220,8 @@ export function installTestHook(game: Phaser.Game) {
       },
       storage() {
         const f = host().factory;
-        return { tier: f.storageTier, cap: f.capacity(), topText: (sm.getScene('basehud') as BaseHudScene).stockLabel('kupferbarren') };
+        const hud = sm.getScene('basehud') as BaseHudScene;
+        return { tier: f.storageTier, cap: f.capacity(), topText: hud.stockLabel('kupferbarren'), stahl: hud.stockLabel('stahl') };
       },
       zones() {
         return { unlocked: [...host().factory.unlocked], views: base().lockedViews() };

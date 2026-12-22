@@ -206,13 +206,13 @@ export class BootScene extends Phaser.Scene {
     tex('spark', 8, 8, (g) => { g.fillStyle(COLORS.white).fillCircle(4, 4, 4); });
 
     // ---- Basis an der Oberfläche ----
-    // Kacheln: 0 Boden, 1 Fels, 2 Eisenerz, 3 Kupfererz
-    tex('basetiles', TILE * 4, TILE, (g) => {
+    // Kacheln: 0 Boden, 1 Fels, 2 Eisenerz, 3 Kupfererz, 4 Kohle
+    tex('basetiles', TILE * 5, TILE, (g) => {
       g.fillStyle(COLORS.ground).fillRect(0, 0, TILE, TILE);
       g.fillStyle(COLORS.groundSpot).fillCircle(8, 9, 2).fillCircle(23, 20, 2.5).fillCircle(14, 26, 1.5);
       g.fillStyle(COLORS.wall).fillRect(TILE, 0, TILE, TILE);
       g.fillStyle(COLORS.wallTop).fillRect(TILE + 3, 3, TILE - 6, 10);
-      for (const [o, c, hi] of [[2, COLORS.ironOre, 0xd8d0e6], [3, COLORS.copperOre, 0x9cf0c0]] as const) {
+      for (const [o, c, hi] of [[2, COLORS.ironOre, 0xd8d0e6], [3, COLORS.copperOre, 0x9cf0c0], [4, COLORS.coal, 0x8a8aa0]] as const) {
         const x0 = TILE * o;
         g.fillStyle(COLORS.ground).fillRect(x0, 0, TILE, TILE);
         g.fillStyle(ink).fillCircle(x0 + 10, 11, 7).fillCircle(x0 + 23, 21, 6).fillCircle(x0 + 9, 25, 4);
@@ -276,7 +276,17 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(ink).fillRect(30, 16, 4, 28);
     });
 
+    machine('b-hochofen', COLORS.furnace, (g) => {
+      g.fillStyle(ink).fillRect(40, 4, 12, 18);
+      g.fillStyle(0x5a5370).fillRect(43, 7, 6, 14);
+      g.fillStyle(ink).fillRoundedRect(14, 22, 36, 30, 6);
+      g.fillStyle(0xff8a3d).fillRoundedRect(18, 28, 28, 20, 5);
+      g.fillStyle(0xffe14d).fillTriangle(25, 48, 32, 32, 39, 48);
+    });
+
     const item = (key: string, draw: (g: Phaser.GameObjects.Graphics) => void) => tex(key, 18, 18, draw);
+    item('i-kohle', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(COLORS.coal).fillCircle(9, 9, 6.5); g.fillStyle(0x8a8aa0).fillCircle(7, 7, 1.5); });
+    item('i-stahl', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(COLORS.steel).fillRoundedRect(3, 6, 12, 6, 2); g.fillStyle(0xffffff).fillRect(4, 7, 6, 1.5); });
     item('i-eisenerz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.ironOre).fillCircle(9, 9, 6); });
     item('i-kupfererz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.copperOre).fillCircle(9, 9, 6); });
     item('i-eisenbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xd8d0e6).fillRoundedRect(3, 6, 12, 6, 2); });

@@ -5,10 +5,10 @@ export type Dir = 0 | 1 | 2 | 3;
 export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
-export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil';
+export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
 export type StockItem = Item | 'kristallerz' | 'leuchterz';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede';
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen';
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 5;
 
@@ -20,6 +20,9 @@ export const BUFFER_MAX = 10;
 export const WORKBENCH_TICKS = 30;
 /** Rezept der Werkbank: 2 Eisenbarren + 1 Kupferbarren → 1 Waffenteil. */
 export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
+export const HOCHOFEN_TICKS = 40;
+/** Rezept des Hochofens: 1 Eisenbarren + 1 Kohle → 1 Stahl. */
+export const HOCHOFEN_RECIPE = { eisenbarren: 1, kohle: 1 } as const;
 
 export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   band: { size: 1, cost: { eisenbarren: 1 } },
@@ -29,6 +32,7 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   werkbank: { size: 2, cost: { eisenbarren: 10, kupferbarren: 5 } },
   waffenschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
   ruestungsschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
+  hochofen: { size: 2, cost: { eisenbarren: 30, kupferbarren: 10 } },
 };
 
 /** Welche Schmiede gehört zu welcher Ausrüstung, und was sammelt sie? */
@@ -38,10 +42,10 @@ export const FORGES: Record<GearKind, { kind: Kind; item: Item; base: number }> 
 };
 
 /** Kosten von Stufe tier auf tier + 1; null ab der Höchststufe. */
-export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number } | null {
+export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number; steel: number } | null {
   if (tier >= MAX_TIER) return null;
   const f = 1.6 ** (tier - 1);
-  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f) };
+  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f), steel: tier >= 3 ? 15 * 2 ** (tier - 3) : 0 };
 }
 
 /** Wirkung der Ausrüstung im Einsatz. */
@@ -58,13 +62,17 @@ export function storageCap(tier: number): number {
 export function storageUpgradeCost(tier: number): number | null {
   return tier >= MAX_STORAGE_TIER ? null : 20 * 2 ** (tier - 1);
 }
+/** Stahl für die nächste Lager-Stufe: erst Stufe 4 und 5 brauchen welchen. */
+export function storageSteelCost(tier: number): number {
+  return tier >= 3 && tier < MAX_STORAGE_TIER ? 20 * 2 ** (tier - 3) : 0;
+}
 /** Kristallerz und Leuchterz kommen nur aus Einsätzen und sind nicht begrenzt. */
 const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz'];
 
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0 });
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, kohle: 0, stahl: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 
@@ -98,18 +106,19 @@ function take(items: Item[], item: Item, n: number) {
 
 const SMELT: Partial<Record<Item, Item>> = { eisenerz: 'eisenbarren', kupfererz: 'kupferbarren' };
 
-/** Welches Erz fördert die Mine? Mehrheit der Erzfelder darunter, bei Gleichstand Eisen. */
+/** Welches Erz fördert die Mine? Mehrheit der Erzfelder darunter, bei Gleichstand Eisen, dann Kupfer. */
 export function mineOre(f: Factory, b: Building): OreKind {
-  let eisen = 0, kupfer = 0;
+  const n: Record<OreKind, number> = { eisen: 0, kupfer: 0, kohle: 0 };
   for (let dy = 0; dy < b.size; dy++) {
     for (let dx = 0; dx < b.size; dx++) {
       const o = oreAt(f.map, b.x + dx, b.y + dy);
-      if (o === 'eisen') eisen++;
-      else if (o === 'kupfer') kupfer++;
+      if (o) n[o]++;
     }
   }
-  return kupfer > eisen ? 'kupfer' : 'eisen';
+  return (['eisen', 'kupfer', 'kohle'] as OreKind[]).reduce((best, k) => (n[k] > n[best] ? k : best), 'eisen');
 }
+/** Was die Mine aus dem Erzfeld holt. */
+export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfererz', kohle: 'kohle' };
 
 export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' };
 export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
@@ -184,7 +193,7 @@ export class Factory {
   storageStatus(): StorageCheck {
     const cost = storageUpgradeCost(this.storageTier);
     if (cost === null) return { ok: false, reason: 'maxStufe' };
-    if (this.stock.kristallerz < cost) return { ok: false, reason: 'zuTeuer' };
+    if (this.stock.kristallerz < cost || this.stock.stahl < storageSteelCost(this.storageTier)) return { ok: false, reason: 'zuTeuer' };
     return { ok: true };
   }
 
@@ -193,6 +202,7 @@ export class Factory {
     const c = this.storageStatus();
     if (!c.ok) return c;
     this.stock.kristallerz -= storageUpgradeCost(this.storageTier)!;
+    this.stock.stahl -= storageSteelCost(this.storageTier);
     this.storageTier++;
     this.onChange?.();
     return c;
@@ -275,7 +285,7 @@ export class Factory {
     const belts: Building[] = [];
     for (const b of this.byId.values()) {
       if (b.kind === 'band') belts.push(b);
-      else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank') this.runMachine(b);
+      else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank' || b.kind === 'hochofen') this.runMachine(b);
     }
     for (const b of belts) if (b.slot) b.slot.age++;
     // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
@@ -295,10 +305,11 @@ export class Factory {
     }
     for (const g of ['waffe', 'ruestung'] as GearKind[]) {
       const cost = forgeCost(g, this.tiers[g]);
-      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal) continue;
+      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel) continue;
       if (!this.all().some((b) => b.kind === FORGES[g].kind)) continue;
       this.pots[g] -= cost.parts;
       this.stock.kristallerz -= cost.crystal;
+      this.stock.stahl -= cost.steel;
       this.tiers[g]++;
       this.onChange?.();
     }
@@ -308,7 +319,7 @@ export class Factory {
     if (b.outBuf.length < BUFFER_MAX) {
       if (b.kind === 'mine') {
         if (++b.progress >= MINE_TICKS) {
-          b.outBuf.push(mineOre(this, b) === 'kupfer' ? 'kupfererz' : 'eisenerz');
+          b.outBuf.push(MINED[mineOre(this, b)]);
           b.progress = 0;
         }
       } else if (b.kind === 'werkbank') {
@@ -316,6 +327,13 @@ export class Factory {
           take(b.inBuf, 'eisenbarren', WORKBENCH_RECIPE.eisenbarren);
           take(b.inBuf, 'kupferbarren', WORKBENCH_RECIPE.kupferbarren);
           b.outBuf.push('waffenteil');
+          b.progress = 0;
+        }
+      } else if (b.kind === 'hochofen') {
+        if (recipeMissing(b).length === 0 && ++b.progress >= HOCHOFEN_TICKS) {
+          take(b.inBuf, 'eisenbarren', HOCHOFEN_RECIPE.eisenbarren);
+          take(b.inBuf, 'kohle', HOCHOFEN_RECIPE.kohle);
+          b.outBuf.push('stahl');
           b.progress = 0;
         }
       } else if (b.inBuf.length > 0) {
@@ -360,7 +378,8 @@ export class Factory {
       this.stock[item]++;
       return true;
     }
-    if ((target.kind === 'schmelze' && SMELT[item]) || (target.kind === 'werkbank' && (item === 'eisenbarren' || item === 'kupferbarren'))) {
+    const r = RECIPES[target.kind];
+    if ((target.kind === 'schmelze' && SMELT[item]) || (r && item in r)) {
       if (count(target.inBuf, item) >= BUFFER_MAX) return false;
       target.inBuf.push(item);
       return true;
@@ -455,13 +474,22 @@ export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir
   return { placed, hint };
 }
 
-/** Zutaten, die der Werkbank fürs nächste Waffenteil noch fehlen. */
-export function workbenchMissing(b: Building): ('eisenbarren' | 'kupferbarren')[] {
-  return (Object.keys(WORKBENCH_RECIPE) as ('eisenbarren' | 'kupferbarren')[]).filter((i) => count(b.inBuf, i) < WORKBENCH_RECIPE[i]);
+/** Maschinen mit zwei Zutaten. */
+const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE };
+
+/** Zutaten, die Werkbank oder Hochofen fürs nächste Teil noch fehlen. */
+export function recipeMissing(b: Building): Item[] {
+  const r = RECIPES[b.kind] ?? {};
+  return (Object.keys(r) as Item[]).filter((i) => count(b.inBuf, i) < r[i]!);
 }
 
-/** Steckt die Werkbank fest? Eine Zutat ist voll, die andere fehlt – auf einem gemischten Band kommt sie nie an. */
-export function workbenchJammed(b: Building): boolean {
-  const missing = workbenchMissing(b);
-  return missing.length === 1 && count(b.inBuf, missing[0] === 'eisenbarren' ? 'kupferbarren' : 'eisenbarren') >= BUFFER_MAX;
+/** Steckt die Maschine fest? Eine Zutat ist voll, die andere fehlt – auf einem gemischten Band kommt sie nie an. */
+export function recipeJammed(b: Building): boolean {
+  const missing = recipeMissing(b);
+  const other = Object.keys(RECIPES[b.kind] ?? {}).find((i) => i !== missing[0]) as Item | undefined;
+  return missing.length === 1 && !!other && count(b.inBuf, other) >= BUFFER_MAX;
 }
+
+/** Zutaten, die der Werkbank fürs nächste Waffenteil noch fehlen. */
+export const workbenchMissing = (b: Building) => recipeMissing(b) as ('eisenbarren' | 'kupferbarren')[];
+export const workbenchJammed = recipeJammed;

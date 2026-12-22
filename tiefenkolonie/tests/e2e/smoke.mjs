@@ -373,6 +373,39 @@ try {
   await sleep(200);
   await page.screenshot({ path: path.join(shots, 'smoke-base-schmiede.png') });
 
+  // 12b) Kohle und Stahl: Gebiet West, Kohle-Mine, Hochofen per Taste 8, Stahl im Lager
+  await page.evaluate(() => window.__tk.base.clear());
+  await openBase();
+  await page.evaluate(() => {
+    const t = window.__tk.base, sc = window.__game.scene.getScene('base');
+    t.give('kristallerz', 100); t.give('eisenbarren', 100); t.give('kupferbarren', 40);
+    sc.buyZone('west');
+    sc.cameras.main.centerOn(-5 * 32, 18 * 32);
+  });
+  await sleep(200);
+  b = await baseState();
+  await page.keyboard.press('8'); await clickTile(-3, 17); await page.keyboard.press('Escape');
+  let b2 = await baseState();
+  check((await kindAt(-3, 17)) === 'hochofen' && b.stock.eisenbarren - b2.stock.eisenbarren === 30 && b.stock.kupferbarren - b2.stock.kupferbarren === 10, `Hochofen per Taste 8 gesetzt (−${b.stock.eisenbarren - b2.stock.eisenbarren} Eisenbarren, −${b.stock.kupferbarren - b2.stock.kupferbarren} Kupferbarren)`);
+  { const p = await at(-3, 17); await page.mouse.move(p.x + 8, p.y + 8); await sleep(150); }
+  check(/Hochofen\n1 Eisenbarren \+ 1 Kohle → Stahl in 4 s/.test((await page.evaluate(() => window.__tk.base.hoverText())) ?? ''), 'Info am Hochofen zeigt das Rezept');
+  await page.evaluate(() => {
+    const t = window.__tk.base;
+    t.place('mine', -15, 17, 0);
+    for (let x = -13; x <= -4; x++) t.place('band', x, 17, 0);
+    t.place('band', -1, 17, 0); t.place('band', 0, 17, 0);
+    t.place('lager', 1, 17, 0);
+    t.feed(-3, 17, 'eisenbarren', 5);
+    t.ticks(500);
+  });
+  await sleep(300);
+  b2 = await baseState();
+  check(b2.stock.stahl >= 3, `Kohle-Mine und Hochofen liefern Stahl ins Lager (${b2.stock.stahl})`);
+  const steelLabel = await page.evaluate(() => window.__tk.base.storage().stahl);
+  // Bei voller Leiste fallen die Namen weg, die Symbole bleiben
+  check(/^\d+ \/ 100( Stahl)?$/.test(steelLabel?.text ?? ''), `Stahl steht in der Leiste oben (${steelLabel?.text})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-stahl.png') });
+
   // 13) Ablauf Basis ↔ Einsatz: Ausrüstung wirkt, Fabrik läuft weiter, Kristallerz kommt genau einmal an
   await page.evaluate(() => { window.__tk.base.clear(); window.__tk.base.setTiers(3, 2); window.__tk.base.save(); });
   await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);

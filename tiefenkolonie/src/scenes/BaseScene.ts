@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, DX, DY, FORGES, storageCap, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, workbenchJammed, workbenchMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BELT_TICKS, BUILD, DX, DY, FORGES, HOCHOFEN_TICKS, MINED, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -10,8 +10,8 @@ import { textStyle } from './style';
 const PAN_SPEED = 700;
 export const ZOOM_MIN = 0.5;
 export const ZOOM_MAX = 1.5;
-export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede'];
-const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN'];
+export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen'];
+const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'];
 /** Höhe der Leisten oben und unten; dort wird nicht gebaut. */
 export const HUD_TOP = 56;
 export const HUD_BOTTOM = 124;
@@ -19,7 +19,7 @@ const CLICK_SLOP = 6;
 
 type Tile = { x: number; y: number };
 /** Sorten mit Lager-Grenze. */
-const CAPPED: Item[] = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil'];
+const CAPPED: Item[] = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
 
 const gearOf = (b: Building): GearKind | null =>
   b.kind === 'waffenschmiede' ? 'waffe' : b.kind === 'ruestungsschmiede' ? 'ruestung' : null;
@@ -80,7 +80,7 @@ export class BaseScene extends Phaser.Scene {
       const row: number[] = [];
       for (let x = map.x0; x < map.x0 + map.w; x++) {
         const o = oreAt(map, x, y);
-        row.push(!isBuildable(map, x, y) ? 1 : o === 'eisen' ? 2 : o === 'kupfer' ? 3 : 0);
+        row.push(!isBuildable(map, x, y) ? 1 : o === 'eisen' ? 2 : o === 'kupfer' ? 3 : o === 'kohle' ? 4 : 0);
       }
       data.push(row);
     }
@@ -278,7 +278,7 @@ export class BaseScene extends Phaser.Scene {
     const st = f.storageStatus();
     if (st.ok) return null;
     if (st.reason === 'maxStufe') return T.base.store.max;
-    return T.base.store.short(storageUpgradeCost(f.storageTier)! - f.stock.kristallerz);
+    return T.base.store.short(Math.max(0, storageUpgradeCost(f.storageTier)! - f.stock.kristallerz), Math.max(0, storageSteelCost(f.storageTier) - f.stock.stahl));
   }
 
   /** Klick ohne Bauauswahl: Schmieden sagen, was bis zur nächsten Stufe fehlt; gesperrte Gebiete fragen nach dem Kauf. */
@@ -404,8 +404,9 @@ export class BaseScene extends Phaser.Scene {
     if (!cost) return T.base.maxTier;
     const parts = Math.max(0, cost.parts - f.pots[g]);
     const crystal = Math.max(0, cost.crystal - f.stock.kristallerz);
-    if (parts === 0 && crystal === 0) return T.base.ready(f.tiers[g] + 1);
-    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1);
+    const steel = Math.max(0, cost.steel - f.stock.stahl);
+    if (parts === 0 && crystal === 0 && steel === 0) return T.base.ready(f.tiers[g] + 1);
+    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1, steel);
   }
 
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
@@ -464,15 +465,16 @@ export class BaseScene extends Phaser.Scene {
       if (b.slot && this.factory.at(b.x + DX[b.dir], b.y + DY[b.dir])?.kind === 'lager' && this.factory.isFull(b.slot.item)) lines.push(T.base.store.jam);
     }
     else if (b.kind === 'mine') {
-      lines.push(T.base.mines(T.base.items[mineOre(this.factory, b) === 'kupfer' ? 'kupfererz' : 'eisenerz']));
+      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]]));
       lines.push(T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'schmelze') {
       lines.push(T.base.recipe, T.base.progress(Math.round((b.progress / SMELT_TICKS) * 100)));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
-    } else if (b.kind === 'werkbank') {
-      lines.push(T.base.recipeWorkbench, T.base.progress(Math.round((b.progress / WORKBENCH_TICKS) * 100)));
-      const missing = workbenchMissing(b);
-      if (workbenchJammed(b)) lines.push(T.base.jammed);
+    } else if (b.kind === 'werkbank' || b.kind === 'hochofen') {
+      const wb = b.kind === 'werkbank';
+      lines.push(wb ? T.base.recipeWorkbench : T.base.recipeFurnace, T.base.progress(Math.round((b.progress / (wb ? WORKBENCH_TICKS : HOCHOFEN_TICKS)) * 100)));
+      const missing = recipeMissing(b);
+      if (recipeJammed(b)) lines.push(wb ? T.base.jammed('Eisen', 'Kupfer') : T.base.jammed('Eisenbarren', 'Kohle'));
       else if (missing.length) lines.push(T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
     } else if (gearOf(b)) {
@@ -481,15 +483,16 @@ export class BaseScene extends Phaser.Scene {
       const cost = forgeCost(g, f.tiers[g]);
       lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
       if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
+      if (cost?.steel) lines.push(T.base.steelNeed(cost.steel, f.stock.stahl));
       else lines.push(T.base.maxTier);
     } else if (b.kind === 'lager') {
       const f = this.factory, cap = f.capacity(), it = T.base.items, line = (i: Item) => T.base.store.line(it[i], f.stock[i], cap);
       lines[0] = T.base.store.title(f.storageTier);
       lines.push(T.base.store.cap(cap));
-      lines.push(`${line('eisenbarren')} · ${line('kupferbarren')}`, `${line('eisenerz')} · ${line('kupfererz')}`, line('waffenteil'));
+      lines.push(`${line('eisenbarren')} · ${line('kupferbarren')}`, `${line('eisenerz')} · ${line('kupfererz')}`, `${line('waffenteil')} · ${line('kohle')} · ${line('stahl')}`);
       if (f.stock.leuchterz > 0) lines.push(T.base.glowInStorage(f.stock.leuchterz));
       const cost = storageUpgradeCost(f.storageTier);
-      lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost));
+      lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
     }
     else lines.push(T.base.elevator);
     return lines.join('\n');

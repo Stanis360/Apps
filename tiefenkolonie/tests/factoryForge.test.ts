@@ -2,14 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { createBaseMap } from '../src/logic/baseMap';
 import { Factory, BUILD, forgeCost, gearBonus, MAX_TIER, START_STOCK, workbenchMissing, workbenchJammed, type Stock } from '../src/logic/factory';
 
-const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0 };
+const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, kohle: 0, stahl: 0 };
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 const rich = () => new Factory(createBaseMap(), RICH);
 
 describe('Stufen-Kosten und Wirkung', () => {
   it('Kostentabelle laut Konzept', () => {
     expect([1, 2, 3, 4].map((n) => forgeCost('waffe', n))).toEqual([
-      { parts: 10, crystal: 10 }, { parts: 16, crystal: 16 }, { parts: 26, crystal: 26 }, { parts: 41, crystal: 41 },
+      { parts: 10, crystal: 10, steel: 0 }, { parts: 16, crystal: 16, steel: 0 }, { parts: 26, crystal: 26, steel: 15 }, { parts: 41, crystal: 41, steel: 30 },
     ]);
     expect([1, 2, 3, 4].map((n) => forgeCost('ruestung', n)!.parts)).toEqual([15, 24, 38, 61]);
     expect(forgeCost('waffe', MAX_TIER)).toBeNull();

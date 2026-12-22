@@ -28,7 +28,8 @@ describe('Basiskarte', () => {
     expect(oreAt(m, 46, 42)).toBe('kupfer'); // Süd
     expect(oreAt(m, -18, -11)).toBe('kupfer'); // Nordwest
     expect(oreAt(m, 76, 44)).toBe('eisen'); // Südost
-    expect(m.ore.filter((o) => o !== null).length).toBe(75 + 36 + 36 + 16 + 16);
+    expect(oreAt(m, -15, 17)).toBe('kohle'); // West
+    expect(m.ore.filter((o) => o !== null).length).toBe(75 + 36 + 36 + 16 + 16 + 36);
   });
   it('Aufzug und Start-Lager bleiben', () => {
     expect(m.elevator).toEqual({ x: 31, y: 19, w: 2, h: 2 });

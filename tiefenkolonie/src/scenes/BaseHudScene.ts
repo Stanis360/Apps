@@ -1,12 +1,14 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { BUILD, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
 import { ZONES, type ZoneId } from '../logic/baseMap';
 
-const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'kristallerz', 'leuchterz'];
-const CARD_W = 168, CARD_H = 84, CARD_GAP = 8;
+const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz'];
+/** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
+const LATER: StockItem[] = ['stahl'];
+const CARD_W = 150, CARD_H = 84, CARD_GAP = 8;
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
 export class BaseHudScene extends Phaser.Scene {
@@ -66,8 +68,9 @@ export class BaseHudScene extends Phaser.Scene {
       const icon = this.add.image(-CARD_W / 2 + 32, 4, `b-${kind}`).setScale(BUILD[kind].size === 2 ? 0.66 : 1.2);
       const key = this.add.text(-CARD_W / 2 + 8, -CARD_H / 2 + 4, `${i + 1}`, textStyle(16, '#ffe14d'));
       const two = T.base.cardNames[kind];
-      const name = this.add.text(-CARD_W / 2 + 62, two ? -10 : -12, two ?? T.base.names[kind], { ...textStyle(15), lineSpacing: -2 }).setOrigin(0, 0.5);
-      const cost = this.add.text(-CARD_W / 2 + 62, two ? 26 : 18, T.base.cost(BUILD[kind].cost.eisenbarren ?? 0, BUILD[kind].cost.kupferbarren ?? 0), textStyle(12, '#d6c8ff')).setOrigin(0, 0.5);
+      const cu = BUILD[kind].cost.kupferbarren ?? 0;
+      const name = this.add.text(-CARD_W / 2 + 58, two ? -17 : cu ? -14 : -10, two ?? T.base.names[kind], { ...textStyle(15), lineSpacing: -2 }).setOrigin(0, 0.5);
+      const cost = this.add.text(-CARD_W / 2 + 58, cu ? (two ? 21 : 14) : 16, T.base.cost(BUILD[kind].cost.eisenbarren ?? 0, cu), { ...textStyle(12, '#d6c8ff'), lineSpacing: -3 }).setOrigin(0, 0.5);
       c.add([g, icon, key, name, cost]);
       c.setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true });
       c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.base.toggleSelect(kind); });
@@ -75,7 +78,7 @@ export class BaseHudScene extends Phaser.Scene {
     });
 
     this.hintText = this.add.text(w / 2, h - HUD_BOTTOM - 40, '', textStyle(24)).setOrigin(0.5).setAlpha(0);
-    this.hoverText = this.add.text(0, 0, '', { ...textStyle(16), backgroundColor: '#1b1230e6', padding: { x: 10, y: 8 }, lineSpacing: 4, strokeThickness: 0 })
+    this.hoverText = this.add.text(0, 0, '', { ...textStyle(16), backgroundColor: '#1b1230e6', padding: { x: 10, y: 8 }, lineSpacing: 4, strokeThickness: 0, wordWrap: { width: 480 } })
       .setVisible(false).setDepth(10);
     this.buildConfirm(w, h);
 
@@ -95,7 +98,7 @@ export class BaseHudScene extends Phaser.Scene {
     ev.on('askZone', onAskZone);
     const onAskStorage = () => {
       const f = this.base.factory;
-      this.ask(T.base.store.ask(f.storageTier + 1, storageUpgradeCost(f.storageTier)!), T.base.store.yes, '#2e8b57', () => this.base.upgradeStorage());
+      this.ask(T.base.store.ask(f.storageTier + 1, storageUpgradeCost(f.storageTier)!, storageSteelCost(f.storageTier)), T.base.store.yes, '#2e8b57', () => this.base.upgradeStorage());
     };
     ev.on('askStorage', onAskStorage);
     this.events.once('shutdown', () => {
@@ -129,6 +132,10 @@ export class BaseHudScene extends Phaser.Scene {
       let x = 24;
       for (const item of STOCK_SHOWN) {
         const t = this.stockTexts.get(item)!;
+        const shown = !LATER.includes(item) || s[item] > 0 || f.isUnlocked('west');
+        t.setVisible(shown);
+        this.stockIcons.get(item)!.setVisible(shown);
+        if (!shown) continue;
         const capped = item !== 'kristallerz' && item !== 'leuchterz';
         const num = capped ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
         this.stockIcons.get(item)!.setX(x);
