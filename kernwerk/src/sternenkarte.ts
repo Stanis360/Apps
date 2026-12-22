@@ -1,4 +1,5 @@
 import { malePlanet } from './bilder';
+import { kugel } from './gelaende';
 import { PLANETEN, PLANET_IDS, ROHRE, TEILE, planetName, postenName, zahl } from './daten';
 import type { PlanetId, Ware } from './daten';
 import type { Fabrik } from './fabrik';
@@ -188,7 +189,7 @@ export class Sternenkarte {
     for (const id of PLANET_IDS) {
       const [a, b] = this.ort(id), f = r.auf(id, this.system);
       x.globalAlpha = f ? 1 : 0.5;
-      x.drawImage(this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
+      x.drawImage(kugel(id, D * 1.04 * Math.min(2, devicePixelRatio || 1), t + 20, false, this.system) ?? this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
       x.globalAlpha = 1;
       if (f?.kernZeit != null) { x.strokeStyle = C.gold; x.lineWidth = 4; x.beginPath(); x.arc(a, b, D * 0.445, 0, TAU); x.stroke(); }
     }

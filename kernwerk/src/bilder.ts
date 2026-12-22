@@ -1,9 +1,10 @@
 import { PLANETEN, PLANET_IDS } from './daten';
-import type { PlanetId, Rohstoff } from './daten';
+import type { PlanetId } from './daten';
 import { BREITE, HOEHE, zufall } from './karte';
 import type { Karte, Punkt } from './karte';
 import { FARBEN as C, TAU, dot, hex, klemme, mix, rr, stroke } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
+import { kugel } from './gelaende';
 import type { Stift } from './figuren';
 
 /** Streifen des gesperrten Geländes von außen nach innen: Breite, Farbe, Versatz nach unten. */
@@ -17,14 +18,8 @@ const WEGSTREIFEN: Record<PlanetId, [number, string, number][]> = {
 /** Steine: Schatten und Oberseite. */
 const STEIN: Record<PlanetId, [string, string]> = { eis: ['#7398ad', '#e4f0f5'], lava: ['#2b1d23', '#6d5359'], wueste: ['#a06a30', '#c98a5a'], salz: ['#b99aa6', '#fffafa'] };
 
-export interface Boden {
-  /** Fertig gemalte Karte, 72 Bildpunkte je Feld. */
-  bild: HTMLCanvasElement;
-  /** Grobes Leuchten von Lava und heißen Spalten. */
-  glut: HTMLCanvasElement;
-}
-
-export function maleBoden(k0: Karte): Boden {
+/** Einfacher Boden für Browser ohne WebGL 2, 72 Bildpunkte je Feld. Sonst malt gelaende.ts ihn. */
+export function maleBoden(k0: Karte): HTMLCanvasElement {
   const id = k0.id,
     P = PLANETEN[id],
     W = BREITE,
@@ -111,12 +106,6 @@ export function maleBoden(k0: Karte): Boden {
     }
     x.globalAlpha = 1;
   }
-  const erze: [number, number, Rohstoff][] = [];
-  for (let a = 0; a < W; a++)
-    for (let c = 0; c < H; c++) {
-      const e = k0.erz(a, c);
-      if (e) erze.push([a, c, e]);
-    }
   // Steine und Schneehügel
   for (let k = 0; k < 150; k++) {
     const a = rnd() * W,
@@ -151,68 +140,22 @@ export function maleBoden(k0: Karte): Boden {
           x.ellipse(a + (rnd() - 0.5) * 0.9, b + (rnd() - 0.5) * 0.7, 0.14 + rnd() * 0.16, 0.1 + rnd() * 0.1, rnd() * 3, 0, TAU);
           x.fill();
         }
-  for (const [a, b, k] of erze) {
-    const c = P.farben[k];
-    x.fillStyle = c[2];
-    x.globalAlpha = 0.3;
-    rr(x, a - 0.04, b - 0.04, 1.08, 1.08, 0.3);
-    x.fill();
-    x.globalAlpha = 1;
-    if (id === 'wueste' && k === 'eigen') {
-      // Fels zum Bauen, kein Erz: große flache Platten.
-      x.fillStyle = c[2]; rr(x, a + 0.01, b + 0.05, 0.98, 0.95, 0.16); x.fill();
-      x.fillStyle = c[0]; rr(x, a + 0.01, b - 0.02, 0.98, 0.92, 0.16); x.fill();
-      stroke(x, [[a + 0.15 + rnd() * 0.3, b + 0.2], [a + 0.5, b + 0.3 + rnd() * 0.3], [a + 0.6 + rnd() * 0.3, b + 0.75]], 0.05, c[1]);
-      continue;
-    }
-    if (L && k === 'eigen') {
-      for (let n = 0; n < 2; n++) {
-        const p: Punkt[] = [
-          [a + rnd() * 0.3, b + rnd()],
-          [a + 0.35 + rnd() * 0.3, b + rnd()],
-          [a + 0.75 + rnd() * 0.25, b + rnd()],
-        ];
-        stroke(x, p, 0.22, c[2]);
-        stroke(x, p, 0.12, c[0]);
-        stroke(x, p, 0.05, c[1]);
-      }
-      continue;
-    }
-    for (let n = 0; n < 4; n++) {
-      const q = a + 0.27 + (n % 2) * 0.46 + (rnd() - 0.5) * 0.16,
-        s = b + 0.28 + (n >> 1) * 0.46 + (rnd() - 0.5) * 0.16,
-        r = 0.13 + rnd() * 0.1,
-        w = rnd() * 2;
-      if (L && k === 'roh') {
-        hex(x, q, s + 0.06, 0.24, c[2]);
-        hex(x, q, s, 0.23, n % 3 ? c[0] : c[1]);
-        continue;
-      }
-      hex(x, q + 0.02, s + 0.05, r * 1.1, c[2], w);
-      hex(x, q, s, r, c[0], w);
-      x.fillStyle = c[1];
-      x.beginPath();
-      for (const [m, z] of [
-        [0, 1],
-        [1, 1],
-        [2, 1],
-        [1.5, 0.1],
-      ])
-        x.lineTo(q + Math.cos((m * TAU) / 6 + w + 3) * r * z, s + Math.sin((m * TAU) / 6 + w + 3) * r * z);
-      x.fill();
-    }
-  }
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  return bild;
+}
+
+/** Grobes Leuchten von Lava und heißen Spalten, 12 Bildpunkte je Feld. */
+export function maleGlut(k: Karte): HTMLCanvasElement {
   const glut = document.createElement('canvas');
-  glut.width = W * 12;
-  glut.height = H * 12;
+  glut.width = BREITE * 12;
+  glut.height = HOEHE * 12;
   const y = glut.getContext('2d')!;
   y.scale(12, 12);
-  if (L) {
-    y.filter = 'blur(9px)';
-    for (const p of paths) stroke(y, p, 2.4, '#ff5a1a');
-    for (const [a, b, k] of erze) if (k === 'eigen') dot(y, a + 0.5, b + 0.5, 0.7, '#ff5a1a');
-  }
-  return { bild, glut };
+  if (k.id !== 'lava') return glut;
+  y.filter = 'blur(9px)';
+  for (const p of k.wege) stroke(y, p, 2.4, '#ff5a1a');
+  for (let a = 0; a < BREITE; a++) for (let b = 0; b < HOEHE; b++) if (k.erz(a, b) === 'eigen') dot(y, a + 0.5, b + 0.5, 0.7, '#ff5a1a');
+  return glut;
 }
 
 /** Lavaflüsse erstarren, Gletscherspalten tauen auf, Salzseen trocknen aus. breite ist die halbe gesperrte Breite. */
@@ -249,39 +192,44 @@ export function maleKern(x: Stift, id: PlanetId, cx: number, cy: number, r: numb
   const Ls = PLANETEN[id].schichten,
     kr = Ls[3][2] * r,
     pul = 1 + 0.03 * Math.sin(time * 2);
-  let g = x.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * 1.25);
-  g.addColorStop(0, `${PLANETEN[id].schein}66`);
-  g.addColorStop(1, '#0000');
-  x.fillStyle = g;
-  x.fillRect(cx - r * 1.4, cy - r * 1.4, r * 2.8, r * 2.8);
-  Ls.slice(0, 3).forEach(([, c, q], k) => {
-    dot(x, cx, cy, q * r, '#00000040');
-    dot(x, cx, cy, q * r - r * 0.012, c);
-    if (k === 2) return;
-    for (let i = 0; i < 34; i++) {
-      const a = rnd() * TAU,
-        d = mix(Ls[k + 1][2], q, 0.2 + rnd() * 0.6) * r;
-      x.save();
-      x.translate(cx + Math.cos(a) * d, cy + Math.sin(a) * d);
-      x.rotate(a + TAU / 4);
-      x.fillStyle = i % 2 ? '#ffffff1f' : '#0000001f';
-      x.beginPath();
-      x.ellipse(0, 0, r * (0.03 + rnd() * 0.06), r * 0.013, 0, 0, TAU);
-      x.fill();
-      x.restore();
-    }
-  });
-  g = x.createRadialGradient(cx, cy, kr * 0.5, cx, cy, r * 0.68);
-  g.addColorStop(0, '#ffb04aee');
-  g.addColorStop(0.5, '#ff6a2a55');
-  g.addColorStop(1, '#ff6a2a00');
-  x.fillStyle = g;
-  dot(x, cx, cy, r * 0.68, g);
-  g = x.createRadialGradient(cx, cy, 0, cx, cy, kr * pul);
-  g.addColorStop(0, '#fffbe6');
-  g.addColorStop(0.6, '#ffe08a');
-  g.addColorStop(1, Ls[3][1]);
-  dot(x, cx, cy, kr * pul, g);
+  const einfacherKern = () => {
+    let g = x.createRadialGradient(cx, cy, r * 0.95, cx, cy, r * 1.25);
+    g.addColorStop(0, `${PLANETEN[id].schein}66`);
+    g.addColorStop(1, '#0000');
+    x.fillStyle = g;
+    x.fillRect(cx - r * 1.4, cy - r * 1.4, r * 2.8, r * 2.8);
+    Ls.slice(0, 3).forEach(([, c, q], k) => {
+      dot(x, cx, cy, q * r, '#00000040');
+      dot(x, cx, cy, q * r - r * 0.012, c);
+      if (k === 2) return;
+      for (let i = 0; i < 34; i++) {
+        const a = rnd() * TAU,
+          d = mix(Ls[k + 1][2], q, 0.2 + rnd() * 0.6) * r;
+        x.save();
+        x.translate(cx + Math.cos(a) * d, cy + Math.sin(a) * d);
+        x.rotate(a + TAU / 4);
+        x.fillStyle = i % 2 ? '#ffffff1f' : '#0000001f';
+        x.beginPath();
+        x.ellipse(0, 0, r * (0.03 + rnd() * 0.06), r * 0.013, 0, 0, TAU);
+        x.fill();
+        x.restore();
+      }
+    });
+    g = x.createRadialGradient(cx, cy, kr * 0.5, cx, cy, r * 0.68);
+    g.addColorStop(0, '#ffb04aee');
+    g.addColorStop(0.5, '#ff6a2a55');
+    g.addColorStop(1, '#ff6a2a00');
+    x.fillStyle = g;
+    dot(x, cx, cy, r * 0.68, g);
+    g = x.createRadialGradient(cx, cy, 0, cx, cy, kr * pul);
+    g.addColorStop(0, '#fffbe6');
+    g.addColorStop(0.6, '#ffe08a');
+    g.addColorStop(1, Ls[3][1]);
+    dot(x, cx, cy, kr * pul, g);
+  };
+  const bild = kugel(id, Math.min(1400, (r * 2) / 0.81 * x.getTransform().a), time, true);
+  if (bild) x.drawImage(bild, cx - r / 0.81, cy - r / 0.81, (r * 2) / 0.81, (r * 2) / 0.81);
+  else einfacherKern();
   for (const [i, d] of tiefen.entries()) {
     if (d <= 0) continue;
     const a = (UHRZEITEN[i % 12] * TAU) / 12 - TAU / 4;
@@ -345,7 +293,21 @@ export function maleKern(x: Stift, id: PlanetId, cx: number, cy: number, r: numb
 
 /** Planet mit Anschnitt für Auswahl und Sternenkarte, 840 x 840. */
 export function malePlanet(c: HTMLCanvasElement, id: PlanetId, kapsel = true) {
-  const x = c.getContext('2d')!,
+  const x = c.getContext('2d')!, bild = kugel(id, 840, 0);
+  if (bild) x.drawImage(bild, 0, 0);
+  else einfacherPlanet(x, id);
+  if (!kapsel) return;
+  // Landekapsel als Größenvergleich
+  x.save();
+  x.translate(380, 420 - 340 * 0.98 - 52);
+  x.scale(40, 40);
+  FIGUREN.kapsel.male(x, 0, 0, id);
+  x.restore();
+}
+
+/** Gezeichnete Fassung für Browser ohne WebGL 2. */
+function einfacherPlanet(x: Stift, id: PlanetId) {
+  const
     L = id === 'lava',
     r = 340,
     m = 420,
@@ -484,11 +446,4 @@ export function malePlanet(c: HTMLCanvasElement, id: PlanetId, kapsel = true) {
     5,
     '#1b152499',
   );
-  // Landekapsel als Größenvergleich
-  if (!kapsel) return;
-  x.save();
-  x.translate(m - 40, m - r * 0.98 - 52);
-  x.scale(40, 40);
-  FIGUREN.kapsel.male(x, 0, 0, id);
-  x.restore();
 }

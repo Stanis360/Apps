@@ -1,13 +1,13 @@
 import { ausLager } from './daten';
 import type { PlanetId, Typ, Ware } from './daten';
-import { FARBEN as C, GRUNDFIGUREN, TAU, block, can, dot, hex, klemme, mix, rr, stroke, zeichneWare } from './figuren';
+import { FARBEN as C, GRUNDFIGUREN, TAU, block, can, dampf, dot, hex, klemme, mix, rr, stroke, zeichneWare } from './figuren';
 import type { Figur, Stift } from './figuren';
 import { maleZahnrad } from './teilebilder';
 
 const rauch = (x: Stift, t: number, a: number, b: number, n = 3) => {
   for (let k = 0; k < n; k++) {
     const q = (t * 0.35 + k / n) % 1;
-    dot(x, a + q * 0.35 + Math.sin(q * 5 + k) * 0.05, b - q * 0.9, 0.09 + q * 0.16, `rgba(240,230,235,${0.4 * (1 - q)})`);
+    dampf(x, a + q * 0.35 + Math.sin(q * 5 + k) * 0.05, b - q * 0.9, 0.09 + q * 0.18, 0.75 * (1 - q));
   }
 };
 /** Dreht die Zeichnung eines 1 x 1 großen Gebäudes; Grundstellung ist nach rechts. */

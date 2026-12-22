@@ -1,6 +1,7 @@
 import { PLANETEN } from './daten';
 import type { PlanetId, TeilId, Typ, Ware } from './daten';
 import type { Gebaeude, Richtung } from './fabrik';
+import { KRISTALL, kristall } from './erzbilder';
 import { TEILBILDER } from './teilebilder';
 
 /** Alle Figuren in Feldmaßen: ein Feld ist 1 breit, der Aufrufer skaliert. */
@@ -25,31 +26,89 @@ const C = {
 };
 export const FARBEN = C;
 
+/** Hellt eine Farbe auf (t > 0) oder dunkelt sie ab. */
+const toene = new Map<string, string>();
+export function ton(c: string, t: number): string {
+  const k = c + t, da = toene.get(k);
+  if (da) return da;
+  const n = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), z = t > 0 ? [255, 246, 226] : [22, 10, 34], w = Math.abs(t);
+  const f = `#${n.map((v, i) => Math.round(v + (z[i] - v) * w).toString(16).padStart(2, '0')).join('')}`;
+  if (toene.size > 4000) toene.clear();
+  toene.set(k, f);
+  return f;
+}
+
+/** Verläufe hängen nur von Maßen und Farben ab und werden deshalb wiederverwendet. */
+const verlaeufe = new Map<string, CanvasGradient>();
+function verlauf(x: Stift, x0: number, y0: number, x1: number, y1: number, ...c: string[]): CanvasGradient {
+  const k = `${x0},${y0},${x1},${y1},${c}`;
+  let g = verlaeufe.get(k);
+  if (g) return g;
+  if (verlaeufe.size > 5000) verlaeufe.clear();
+  g = x.createLinearGradient(x0, y0, x1, y1);
+  c.forEach((f, i) => g!.addColorStop(i / (c.length - 1), f));
+  verlaeufe.set(k, g);
+  return g;
+}
+
+/** Kratzer und Flecken auf Metall, ein Muster für alle Gebäude. */
+let patina: CanvasPattern | null | undefined;
+function abnutzung(x: Stift): CanvasPattern | null {
+  if (patina !== undefined) return patina;
+  const c = document.createElement('canvas'), y = c.getContext('2d')!;
+  c.width = c.height = 256;
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 260; k++) { y.fillStyle = rnd() < 0.5 ? `rgba(255,250,235,${rnd() * 0.05})` : `rgba(60,34,50,${rnd() * 0.055})`; const r = 3 + rnd() * rnd() * 34; y.beginPath(); y.ellipse(rnd() * 256, rnd() * 256, r, r * (0.3 + rnd() * 0.5), rnd() * 3, 0, TAU); y.fill(); }
+  for (let k = 0; k < 46; k++) { const a = rnd() * 256, b = rnd() * 256; y.strokeStyle = rnd() < 0.6 ? 'rgba(255,255,255,.13)' : 'rgba(30,12,30,.12)'; y.lineWidth = 0.7 + rnd(); y.beginPath(); y.moveTo(a, b); y.lineTo(a + (rnd() - 0.3) * 26, b + (rnd() - 0.5) * 12); y.stroke(); }
+  patina = x.createPattern(c, 'repeat');
+  patina?.setTransform(new DOMMatrix().scale(1 / 128));
+  return patina;
+}
+
 export function rr(x: Stift, a: number, b: number, w: number, h: number, r: number) {
   x.beginPath();
   x.roundRect(a, b, w, h, r);
 }
 /** Quader von schräg oben: Dach und Vorderseite. */
 export function block(x: Stift, a: number, b: number, w: number, d: number, h: number, top: string, side: string, r = 0.06) {
-  x.fillStyle = side;
+  x.fillStyle = verlauf(x, a, b + d - h, a, b + d, ton(side, 0.1), ton(side, -0.32));
   rr(x, a, b - h, w, d + h, r);
   x.fill();
-  x.fillStyle = top;
+  x.fillStyle = verlauf(x, a, b - h, a + w * 0.7, b - h + d, ton(top, 0.2), top, ton(top, -0.16));
   rr(x, a, b - h, w, d, r);
   x.fill();
+  const p = abnutzung(x);
+  if (p) { x.fillStyle = p; x.fill(); }
+  // Lichtkante oben links, dunkle Fuge an der Vorderkante
+  const o = b - h, e = 0.014;
+  x.lineCap = 'round';
+  x.lineWidth = 0.028;
+  x.strokeStyle = '#fffaf066';
+  x.beginPath(); x.moveTo(a + e, o + d - r); x.lineTo(a + e, o + r); x.quadraticCurveTo(a + e, o + e, a + r, o + e); x.lineTo(a + w - r, o + e); x.stroke();
+  x.strokeStyle = '#1a0b2440';
+  x.beginPath(); x.moveTo(a + r, o + d - e); x.lineTo(a + w - r, o + d - e); x.stroke();
+  // Grundplatten bekommen Nieten in den Ecken.
+  if (w < 0.8 || d < 0.7 || top !== C.dark) return;
+  for (const [u, v] of [[a + 0.09, o + 0.09], [a + w - 0.09, o + 0.09], [a + 0.09, o + d - 0.09], [a + w - 0.09, o + d - 0.09]]) { dot(x, u + 0.008, v + 0.01, 0.034, '#1a0b2480'); dot(x, u, v, 0.028, C.steelS); dot(x, u - 0.008, v - 0.009, 0.013, '#fff8'); }
 }
 export function can(x: Stift, a: number, b: number, r: number, h: number, top: string, side: string) {
-  x.fillStyle = side;
+  x.fillStyle = verlauf(x, a - r, 0, a + r, 0, side, ton(side, 0.3), ton(side, 0.04), ton(side, -0.42));
   x.beginPath();
   x.arc(a, b, r, 0, Math.PI);
   x.lineTo(a - r, b - h);
   x.arc(a, b - h, r, Math.PI, TAU);
   x.closePath();
   x.fill();
-  x.fillStyle = top;
+  x.fillStyle = verlauf(x, a - r * 0.7, b - h - r * 0.7, a + r * 0.7, b - h + r * 0.7, ton(top, 0.28), top, ton(top, -0.18));
   x.beginPath();
   x.arc(a, b - h, r, 0, TAU);
   x.fill();
+  x.lineWidth = Math.min(0.03, r * 0.12);
+  x.strokeStyle = '#fffaf070';
+  x.beginPath(); x.arc(a, b - h, r - x.lineWidth / 2, 2.6, 5.4); x.stroke();
+  x.strokeStyle = '#1a0b2438';
+  x.beginPath(); x.arc(a, b - h, r - x.lineWidth / 2, -0.4, 2.1); x.stroke();
 }
 export function dot(x: Stift, a: number, b: number, r: number, c: string | CanvasGradient) {
   x.fillStyle = c;
@@ -64,6 +123,14 @@ export function stroke(x: Stift, p: [number, number][], w: number, c: string) {
   x.beginPath();
   p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b)));
   x.stroke();
+  // Rohre und Streben glänzen auf der Lichtseite.
+  if (w < 0.055 || w > 0.2 || c.length !== 7) return;
+  const o = w * 0.2;
+  x.strokeStyle = '#fffaf05c';
+  x.lineWidth = w * 0.26;
+  x.beginPath();
+  p.forEach(([a, b], i) => (i ? x.lineTo(a - o, b - o) : x.moveTo(a - o, b - o)));
+  x.stroke();
 }
 export function hex(x: Stift, a: number, b: number, r: number, c: string, q = 0) {
   x.fillStyle = c;
@@ -71,6 +138,25 @@ export function hex(x: Stift, a: number, b: number, r: number, c: string, q = 0)
   for (let k = 0; k < 6; k++) x.lineTo(a + Math.cos((k * TAU) / 6 + q) * r, b + Math.sin((k * TAU) / 6 + q) * r);
   x.closePath();
   x.fill();
+}
+
+let wolke: HTMLCanvasElement | undefined;
+/** Weiche Dampfwolke. */
+export function dampf(x: Stift, a: number, b: number, r: number, deckung: number) {
+  if (!wolke) {
+    wolke = document.createElement('canvas');
+    wolke.width = wolke.height = 64;
+    const y = wolke.getContext('2d')!;
+    for (const [u, v, q] of [[32, 34, 26], [22, 28, 18], [42, 26, 18], [30, 20, 14]]) {
+      const g = y.createRadialGradient(u - 4, v - 6, 0, u, v, q);
+      g.addColorStop(0, 'rgba(255,250,246,.75)'); g.addColorStop(0.6, 'rgba(236,224,232,.3)'); g.addColorStop(1, 'rgba(220,205,220,0)');
+      y.fillStyle = g; y.fillRect(0, 0, 64, 64);
+    }
+  }
+  const vorher = x.globalAlpha;
+  x.globalAlpha = vorher * klemme(deckung);
+  x.drawImage(wolke, a - r * 1.5, b - r * 1.5, r * 3, r * 3);
+  x.globalAlpha = vorher;
 }
 
 export interface Figur {
@@ -154,7 +240,7 @@ export const GRUNDFIGUREN = {
       dot(x, 0.5, -0.08, 0.09, C.hot);
       for (let k = 0; k < 3; k++) {
         const q = (t * 0.35 + k / 3) % 1;
-        dot(x, 0.5 + q * 0.35 + Math.sin(q * 5 + k) * 0.05, -0.12 - q * 0.9, 0.09 + q * 0.16, `rgba(240,230,235,${0.4 * (1 - q)})`);
+        dampf(x, 0.5 + q * 0.35 + Math.sin(q * 5 + k) * 0.05, -0.12 - q * 0.9, 0.09 + q * 0.18, 0.75 * (1 - q));
       }
     },
   },
@@ -326,7 +412,7 @@ export const GRUNDFIGUREN = {
       x.fill();
       for (let k = 0; k < 4; k++) {
         const q = (t * 0.4 + k / 4) % 1;
-        dot(x, 1 + Math.sin(k * 9 + q * 3) * 0.2 + q * 0.3, 0.4 - q * 1.2, 0.12 + q * 0.24, `rgba(255,235,225,${0.38 * (1 - q)})`);
+        dampf(x, 1 + Math.sin(k * 9 + q * 3) * 0.2 + q * 0.3, 0.4 - q * 1.2, 0.12 + q * 0.26, 0.75 * (1 - q));
       }
     },
   },
@@ -412,7 +498,7 @@ export const GRUNDFIGUREN = {
         dot(x, a, 0.3, 0.13 + 0.03 * Math.sin(t * 3 + a * 4), C.hot);
         for (let k = 0; k < 3; k++) {
           const q = (t * 0.3 + k / 3 + a) % 1;
-          dot(x, a + q * 0.35, 0.2 - q * 1.1, 0.12 + q * 0.22, `rgba(245,235,235,${0.4 * (1 - q)})`);
+          dampf(x, a + q * 0.35, 0.2 - q * 1.1, 0.12 + q * 0.24, 0.75 * (1 - q));
         }
       }
       block(x, 0.24, 1.22, 1.52, 0.42, 0.2, C.ivory, C.ivoryS);
@@ -483,78 +569,120 @@ export function aufBand(von: Richtung, nach: Richtung, pos: number): [number, nu
   return [mix(a, 0.5, t), mix(b, 0.5, t)];
 }
 
+/** Bildpunkte je Feld der vorgemalten Bänder und Waren. */
+const FEIN = 160, BILDER_JE_TAKT = 20;
+const bandbilder = new Map<string, HTMLCanvasElement>();
+
+/** Ein Bandstück. Jede Form gibt es einmal je Bewegungsschritt als fertiges Bild. */
 export function maleBand(x: Stift, r: Richtung, zu: Richtung[], t: number) {
+  const n = Math.floor(((((t * 4) % 1) + 1) % 1) * BILDER_JE_TAKT), k = `${r}${zu.join('')}/${n}`;
+  let c = bandbilder.get(k);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = c.height = FEIN;
+    const y = c.getContext('2d')!;
+    y.scale(FEIN, FEIN);
+    bandstueck(y, r, zu, n / BILDER_JE_TAKT / 4);
+    bandbilder.set(k, c);
+  }
+  x.drawImage(c, 0, 0, 1, 1);
+}
+
+function bandstueck(x: Stift, r: Richtung, zu: Richtung[], t: number) {
+  const offen = [r, ...zu], quer = r % 2 === 0;
   x.fillStyle = C.darkS;
   x.fillRect(0, 0, 1, 1);
-  x.fillStyle = '#5d5063';
-  x.fillRect(0.11, 0.11, 0.78, 0.78);
-  const offen = [r, ...zu];
-  for (const k of offen) x.fillRect(k === 3 ? 0 : k === 1 ? 0.8 : 0.11, k === 0 ? 0 : k === 2 ? 0.8 : 0.11, k % 2 ? 0.2 : 0.78, k % 2 ? 0.78 : 0.2);
-  x.strokeStyle = '#a294a8';
-  x.lineWidth = 0.07;
+  const arm = (k: number, i: number) => x.rect(k === 3 ? 0 : k === 1 ? 0.5 : i, k === 0 ? 0 : k === 2 ? 0.5 : i, k % 2 ? 0.5 : 1 - 2 * i, k % 2 ? 1 - 2 * i : 0.5);
+  x.save();
+  x.beginPath(); x.rect(0.13, 0.13, 0.74, 0.74); for (const k of offen) arm(k, 0.13);
+  x.clip();
+  x.fillStyle = '#54485b'; x.fillRect(0, 0, 1, 1);
+  const g = quer ? x.createLinearGradient(0.13, 0, 0.87, 0) : x.createLinearGradient(0, 0.13, 0, 0.87);
+  g.addColorStop(0, '#1b0f2499'); g.addColorStop(0.16, '#0000'); g.addColorStop(0.45, '#fff2e01c'); g.addColorStop(0.86, '#0000'); g.addColorStop(1, '#1b0f2470');
+  // Gummirippen, die mitlaufen
+  if (zu.length === 1 && zu[0] === (r + 2) % 4) {
+    const s = r === 1 || r === 2 ? 1 : -1;
+    for (let k = -1; k < 9; k++) {
+      const q = (k + ((t * 2 * s * 8) % 1)) / 8;
+      x.fillStyle = '#3b3143'; quer ? x.fillRect(0, q, 1, 0.022) : x.fillRect(q, 0, 0.022, 1);
+      x.fillStyle = '#6d6076'; quer ? x.fillRect(0, q + 0.022, 1, 0.012) : x.fillRect(q + 0.022, 0, 0.012, 1);
+    }
+  }
+  x.fillStyle = g; x.fillRect(0, 0, 1, 1);
   x.lineCap = x.lineJoin = 'round';
   for (let k = 0; k < 2; k++) {
-    const q = (k / 2 + t * 2) % 1;
-    const [ix, iy] = SEITE[zu[0]],
-      [ox, oy] = SEITE[r];
+    const q = (k / 2 + t * 2) % 1, [ix, iy] = SEITE[zu[0]], [ox, oy] = SEITE[r];
     x.save();
     x.translate(...aufBand(zu[0], r, q));
     x.rotate(q < 0.5 ? Math.atan2(0.5 - iy, 0.5 - ix) : Math.atan2(oy - 0.5, ox - 0.5));
-    x.beginPath();
-    x.moveTo(-0.08, -0.2);
-    x.lineTo(0.08, 0);
-    x.lineTo(-0.08, 0.2);
-    x.stroke();
+    for (const [w, c, o] of [[0.085, '#2c2331', 0.015], [0.07, '#b3a4b8', 0]] as const) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(-0.08, -0.2 + o); x.lineTo(0.08, o); x.lineTo(-0.08, 0.2 + o); x.stroke(); }
     x.restore();
   }
-  x.fillStyle = C.ivory;
-  for (let k = 0; k < 4; k++)
-    if (!offen.includes(k as Richtung)) k % 2 ? x.fillRect(k === 1 ? 0.9 : 0, 0, 0.1, 1) : x.fillRect(0, k === 2 ? 0.9 : 0, 1, 0.1);
+  x.restore();
+  // Seitenleisten aus lackiertem Blech
+  for (let k = 0; k < 4; k++) {
+    if (offen.includes(k as Richtung)) continue;
+    const [a, b, w, h] = k % 2 ? [k === 1 ? 0.89 : 0, 0, 0.11, 1] : [0, k === 2 ? 0.89 : 0, 1, 0.11];
+    x.fillStyle = k === 0 || k === 3 ? C.ivory : ton(C.ivory, -0.1); x.fillRect(a, b, w, h);
+    x.fillStyle = '#fff9'; k % 2 ? x.fillRect(a, 0, 0.02, 1) : x.fillRect(0, b, 1, 0.02);
+    x.fillStyle = '#5a47584d'; k % 2 ? x.fillRect(a + w - 0.022, 0, 0.022, 1) : x.fillRect(0, b + h - 0.022, 1, 0.022);
+    for (const q of [0.25, 0.75]) dot(x, k % 2 ? a + w / 2 : q, k % 2 ? q : b + h / 2, 0.018, C.steelS);
+  }
 }
 
+const warenbilder = new Map<string, HTMLCanvasElement>();
+/** q wählt eine von vier Formen eines Rohstoffs. */
 export function zeichneWare(x: Stift, ware: Ware, a: number, b: number, q: number, id: PlanetId, z = 1) {
-  const p = PLANETEN[id];
-  x.save();
-  x.translate(a, b);
-  x.scale(z, z);
+  const roh = ware === 'erz' || ware === 'roh' || ware === 'eis', form = roh ? Math.abs(Math.floor(q * 1.7)) % 4 : 0, k = `${id}${ware}${form}`;
+  let c = warenbilder.get(k);
+  if (!c) {
+    c = document.createElement('canvas');
+    c.width = c.height = FEIN;
+    const y = c.getContext('2d')!;
+    y.scale(FEIN / 0.8, FEIN / 0.8);
+    y.translate(0.4, 0.4);
+    warenbild(y, ware, form, id);
+    warenbilder.set(k, c);
+  }
+  x.drawImage(c, a - 0.4 * z, b - 0.4 * z, 0.8 * z, 0.8 * z);
+}
+
+function warenbild(x: Stift, ware: Ware, form: number, id: PlanetId) {
+  const p = PLANETEN[id], schatten = (w: number, h: number, y: number) => { x.fillStyle = '#12081a66'; x.beginPath(); x.ellipse(0.025, y, w, h, 0, 0, TAU); x.fill(); };
   if (ware === 'rohr') {
-    x.fillStyle = '#0005';
-    rr(x, -0.27, -0.07, 0.58, 0.28, 0.05);
-    x.fill();
-    x.fillStyle = C.steelS;
-    rr(x, -0.29, -0.14, 0.58, 0.28, 0.05);
-    x.fill();
-    x.fillStyle = '#d6d0de';
-    rr(x, -0.29, -0.14, 0.58, 0.16, 0.05);
-    x.fill();
-    x.fillStyle = C.gold;
-    x.fillRect(-0.25, -0.15, 0.09, 0.3);
-    x.fillRect(0.16, -0.15, 0.09, 0.3);
+    x.fillStyle = '#12081a66'; rr(x, -0.27, -0.06, 0.6, 0.28, 0.08); x.fill();
+    x.fillStyle = verlauf(x, 0, -0.14, 0, 0.14, '#efeaf3', '#c3bccb', '#8b8494', '#575060'); rr(x, -0.3, -0.14, 0.6, 0.28, 0.05); x.fill();
+    for (const a of [-0.25, 0.16]) { x.fillStyle = verlauf(x, 0, -0.15, 0, 0.15, '#ffdf94', C.gold, C.goldS); x.fillRect(a, -0.155, 0.09, 0.31); }
+    x.fillStyle = '#2c2331'; x.beginPath(); x.ellipse(0.3, 0, 0.045, 0.13, 0, 0, TAU); x.fill();
+    x.fillStyle = '#fff9'; x.fillRect(-0.14, -0.105, 0.28, 0.025);
   } else if (ware === 'barren') {
-    x.fillStyle = '#0005';
-    rr(x, -0.15, -0.08, 0.32, 0.25, 0.04);
-    x.fill();
-    x.fillStyle = p.barrenFarbe;
-    rr(x, -0.16, -0.14, 0.32, 0.25, 0.05);
-    x.fill();
-    x.fillStyle = '#fff7';
-    x.fillRect(-0.11, -0.1, 0.22, 0.06);
+    // Gegossener Barren: Kegelstumpf mit heller Oberseite
+    const c = p.barrenFarbe;
+    schatten(0.21, 0.13, 0.08);
+    x.fillStyle = verlauf(x, -0.2, 0, 0.2, 0, ton(c, -0.18), ton(c, -0.5)); x.beginPath(); x.moveTo(-0.2, 0.13); x.lineTo(-0.15, -0.13); x.lineTo(0.15, -0.13); x.lineTo(0.2, 0.13); x.closePath(); x.fill();
+    x.fillStyle = verlauf(x, -0.15, -0.16, 0.12, 0.08, ton(c, 0.55), c, ton(c, -0.12)); rr(x, -0.145, -0.16, 0.29, 0.2, 0.03); x.fill();
+    x.strokeStyle = ton(c, -0.35); x.lineWidth = 0.014; rr(x, -0.095, -0.125, 0.19, 0.13, 0.02); x.stroke();
+    x.fillStyle = '#fffc'; x.fillRect(-0.12, -0.15, 0.2, 0.018);
   } else if (ware === 'stoff') {
-    dot(x, 0.02, 0.05, 0.17, '#0005');
-    dot(x, 0, 0, 0.17, p.stoffFarbe);
-    dot(x, 0, 0, 0.1, '#fff6');
-    dot(x, 0, 0, 0.05, C.dark);
+    // Rolle mit Wicklungen
+    const c = p.stoffFarbe;
+    schatten(0.2, 0.17, 0.05);
+    dot(x, 0, 0.02, 0.185, ton(c, -0.45));
+    dot(x, 0, -0.01, 0.18, verlauf(x, -0.12, -0.14, 0.12, 0.14, ton(c, 0.45), c, ton(c, -0.25)));
+    x.lineWidth = 0.011; x.strokeStyle = ton(c, -0.3); for (const r of [0.15, 0.12, 0.09]) { x.beginPath(); x.arc(0, -0.01, r, 0, TAU); x.stroke(); }
+    dot(x, 0, -0.01, 0.06, C.ivory); dot(x, 0, -0.01, 0.036, C.dark);
   } else if (ware in TEILBILDER) {
-    dot(x, 0.02, 0.05, 0.22, '#0005');
-    dot(x, 0, 0, 0.22, C.ivory);
-    x.scale(0.2, 0.2);
-    x.translate(-1, -1);
+    schatten(0.22, 0.18, 0.06);
+    dot(x, 0, 0.015, 0.225, C.ivoryS);
+    dot(x, 0, 0, 0.22, verlauf(x, -0.15, -0.15, 0.15, 0.15, '#fffaf0', C.ivory, '#dccfb8'));
+    x.scale(0.2, 0.2); x.translate(-1, -1);
     TEILBILDER[ware as TeilId](x);
   } else {
-    const f = p.farben[ware === 'eis' ? 'eigen' : (ware as 'erz' | 'roh')];
-    hex(x, 0.02, 0.06, 0.17, '#0005', q);
-    hex(x, 0, 0, 0.17, f[0], q);
-    hex(x, -0.03, -0.04, 0.08, f[1], q);
+    const e = ware === 'eis' ? 'eigen' : (ware as 'erz' | 'roh');
+    let s = 40 + form * 977;
+    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    rnd();
+    schatten(0.18, 0.11, 0.1);
+    kristall(x, 0, 0.02, 0.17, p.farben[e], KRISTALL[id][e], rnd);
   }
-  x.restore();
 }
