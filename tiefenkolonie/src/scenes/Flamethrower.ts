@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { BALANCE } from '../logic/balance';
 import { burnDps, flameDps, flameHalf, flameRange, Heat, inCone, sparkRange, turnTo, ventDamage } from '../logic/flame';
-import { segmentClear } from '../logic/flowfield';
+import { shotClear } from '../logic/flowfield';
 import { isBossKind } from '../logic/layers';
 import { T } from '../texts/de';
 import { ENEMY_RADIUS, type Enemy, type RunScene } from './RunScene';
@@ -84,7 +84,7 @@ export class Flamethrower {
   update(dt: number) {
     const run = this.run, p = run.player, s = this.stats;
     const range = flameRange(s), half = flameHalf(s);
-    const sees = (e: Enemy) => segmentClear(run.map, p, e, 4);
+    const sees = (e: Enemy) => shotClear(run.map, p, e, 4);
     const near = run.activeEnemies()
       .map((e) => ({ e, d: Math.hypot(e.x - p.x, e.y - p.y) - ENEMY_RADIUS[e.kind] }))
       .filter((o) => o.d <= range)
@@ -153,7 +153,7 @@ export class Flamethrower {
     this.puffs = this.puffs.filter((o) => {
       o.x += o.vx * dt; o.y += o.vy * dt; o.t -= dt;
       // an Wänden endet die Flamme
-      return o.t > 0 && segmentClear(run.map, p, o, 1);
+      return o.t > 0 && shotClear(run.map, p, o, 1);
     });
     for (const o of this.puffs) {
       const k = 1 - o.t / life;

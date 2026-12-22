@@ -329,7 +329,8 @@ export class BaseScene extends Phaser.Scene {
     const st = this.factory.coreStatus(b.x, b.y);
     if (st.ok) return null;
     if (st.reason === 'maxStufe') return T.base.core.max;
-    return T.base.core.short((coreCost(b.core) ?? 0) - this.factory.stock.leuchterz);
+    const c = coreCost(b.core)!;
+    return T.base.core.short(c.n - this.factory.stock[c.item], T.base.items[c.item], c.item === 'glutstein' ? 3 : 2);
   }
 
   /** Nach der Abfrage: Leuchtkern einsetzen. */
@@ -457,8 +458,9 @@ export class BaseScene extends Phaser.Scene {
     const parts = Math.max(0, cost.parts - f.pots[g]);
     const crystal = Math.max(0, cost.crystal - f.stock.kristallerz);
     const steel = Math.max(0, cost.steel - f.stock.stahl);
-    if (parts === 0 && crystal === 0 && steel === 0) return T.base.ready(f.tiers[g] + 1);
-    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1, steel);
+    const glut = Math.max(0, cost.glut - f.stock.glutstein);
+    if (parts === 0 && crystal === 0 && steel === 0 && glut === 0) return T.base.ready(f.tiers[g] + 1);
+    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1, steel, glut);
   }
 
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
@@ -543,6 +545,7 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
       if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
       if (cost?.steel) lines.push(T.base.steelNeed(cost.steel, f.stock.stahl));
+      if (cost?.glut) lines.push(T.base.glutNeed(cost.glut, f.stock.glutstein));
       if (!cost) lines.push(T.base.maxTier);
     } else if (b.kind === 'kessel') {
       lines.push(T.base.power.kessel([...this.factory.steam.values()].filter((k) => k === b).length, KESSEL_GENERATORS));
@@ -556,13 +559,14 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.store.cap(cap));
       lines.push(`${line('eisenbarren')} · ${line('kupferbarren')}`, `${line('eisenerz')} · ${line('kupfererz')}`, `${line('waffenteil')} · ${line('kohle')} · ${line('stahl')}`);
       if (f.stock.leuchterz > 0) lines.push(T.base.glowInStorage(f.stock.leuchterz));
+      if (f.stock.glutstein > 0) lines.push(T.base.glutInStorage(f.stock.glutstein));
       const cost = storageUpgradeCost(f.storageTier);
       lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
     }
     else lines.push(T.base.elevator);
     if (CORE_KINDS.includes(b.kind as Kind) && this.factory.powerBonus > 0) lines.push(T.base.power.machine(this.factory.powerBonus));
     const next = CORE_KINDS.includes(b.kind as Kind) ? coreCost(b.core) : null;
-    if (next !== null) lines.push(T.base.core.offer(T.base.core.roman[b.core + 1], next, T.base.core.effect[b.core + 1]));
+    if (next !== null) lines.push(T.base.core.offer(T.base.core.roman[b.core + 1], next.n, T.base.items[next.item], T.base.core.effect[b.core + 1]));
     return lines.join('\n');
   }
 
@@ -613,7 +617,7 @@ export class BaseScene extends Phaser.Scene {
       const glow = this.add.image(cx, cy, 'kernglow').setDepth(2.5).setAlpha(0.85);
       this.tweens.add({ targets: glow, alpha: 0.5, scale: 1.08, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.easeInOut' });
       const objs: Phaser.GameObjects.Image[] = [glow];
-      for (let i = 0; i < b.core; i++) objs.push(this.add.image(cx + 26 - i * 13, cy - 27, 'kern').setDepth(4));
+      for (let i = 0; i < b.core; i++) objs.push(this.add.image(cx + 26 - i * 13, cy - 27, i === 2 ? 'glutkern' : 'kern').setDepth(4));
       this.cores.set(b.id, objs);
     }
     for (const [id, objs] of this.cores) {

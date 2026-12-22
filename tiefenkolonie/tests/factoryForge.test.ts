@@ -2,18 +2,19 @@ import { describe, it, expect } from 'vitest';
 import { createBaseMap } from '../src/logic/baseMap';
 import { Factory, BUILD, forgeCost, gearBonus, MAX_TIER, START_STOCK, workbenchMissing, workbenchJammed, type Stock } from '../src/logic/factory';
 
-const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, kohle: 0, stahl: 0 };
+const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, kohle: 0, stahl: 0 };
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 const rich = () => new Factory(createBaseMap(), RICH);
 
 describe('Stufen-Kosten und Wirkung', () => {
   it('Kostentabelle laut Konzept', () => {
     expect([1, 2, 3, 4].map((n) => forgeCost('waffe', n))).toEqual([
-      { parts: 10, crystal: 10, steel: 0 }, { parts: 16, crystal: 16, steel: 0 }, { parts: 26, crystal: 26, steel: 15 }, { parts: 41, crystal: 41, steel: 30 },
+      { parts: 10, crystal: 10, steel: 0, glut: 0 }, { parts: 16, crystal: 16, steel: 0, glut: 0 }, { parts: 26, crystal: 26, steel: 15, glut: 0 }, { parts: 41, crystal: 41, steel: 30, glut: 0 },
     ]);
     expect([1, 2, 3, 4].map((n) => forgeCost('ruestung', n)!.parts)).toEqual([15, 24, 38, 61]);
     expect(forgeCost('waffe', MAX_TIER)).toBeNull();
-    expect(MAX_TIER).toBe(5);
+    expect(MAX_TIER).toBe(7);
+    expect([4, 5, 6].map((n) => forgeCost('waffe', n)!.glut)).toEqual([0, 40, 80]);
   });
   it('Wirkung je Stufe über 1', () => {
     expect(gearBonus({ waffe: 1, ruestung: 1 })).toEqual({ damageMult: 1, hpBonus: 0 });
@@ -149,11 +150,24 @@ describe('Schmieden', () => {
     run(f, 3);
     expect(f.pots.ruestung).toBe(0);
   });
-  it('bei Stufe 5 nimmt die Schmiede nichts mehr an', () => {
+  it('Stufe 6 braucht 40 Glutstein', () => {
+    const f = rich();
+    f.place('waffenschmiede', 10, 10, 0);
+    f.tiers.waffe = 5;
+    f.pots.waffe = forgeCost('waffe', 5)!.parts;
+    f.stock.kristallerz = f.stock.stahl = 1000;
+    f.stock.glutstein = 39;
+    run(f, 2);
+    expect(f.tiers.waffe).toBe(5);
+    f.stock.glutstein = 41;
+    run(f, 2);
+    expect([f.tiers.waffe, f.stock.glutstein]).toEqual([6, 1]);
+  });
+  it('bei Stufe 7 nimmt die Schmiede nichts mehr an', () => {
     const f = rich();
     f.place('band', 9, 10, 0);
     f.place('waffenschmiede', 10, 10, 0);
-    f.tiers.waffe = 5;
+    f.tiers.waffe = 7;
     f.putOnBelt(9, 10, 'waffenteil');
     run(f, 20);
     expect(f.at(9, 10)!.slot?.item).toBe('waffenteil');

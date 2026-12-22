@@ -157,9 +157,9 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private drawLayer() {
-    const multi = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l)).length > 1;
+    const free = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l)).length, multi = free > 1;
     this.layerText.setText(multi ? `◀  ${T.layers[this.layer].name}  ▶` : T.layers[this.layer].name);
-    this.layerHint.setText(multi ? '' : T.menu.layerLocked);
+    this.layerHint.setText(T.menu.layerLocked[free] ?? '');
   }
 
   private select(id: ClassId) {

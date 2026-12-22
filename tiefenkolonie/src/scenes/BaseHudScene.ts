@@ -1,15 +1,15 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, coreCost, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { BUILD, UNCAPPED, coreCost, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
 import { host } from './host';
 import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
 
-const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz'];
+const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
-const LATER: StockItem[] = ['stahl'];
+const LATER: StockItem[] = ['stahl', 'glutstein'];
 const CARD_W = 118, CARD_H = 84, CARD_GAP = 6;
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
@@ -114,7 +114,7 @@ export class BaseHudScene extends Phaser.Scene {
       const b = this.base.factory.at(x, y);
       if (!b) return;
       const c = T.base.core, lvl = c.roman[b.core + 1], effect = c.effect[b.core + 1];
-      this.ask(c.ask(lvl, c.into[b.kind], coreCost(b.core)!, effect), c.yes, '#2e8b57', () => this.base.addCore(x, y));
+      this.ask(c.ask(lvl, c.into[b.kind], coreCost(b.core)!.n, T.base.items[coreCost(b.core)!.item], effect), c.yes, '#2e8b57', () => this.base.addCore(x, y));
     };
     ev.on('askCore', onAskCore);
     this.events.once('shutdown', () => {
@@ -149,11 +149,12 @@ export class BaseHudScene extends Phaser.Scene {
       let x = 24;
       for (const item of STOCK_SHOWN) {
         const t = this.stockTexts.get(item)!;
-        const shown = !LATER.includes(item) || s[item] > 0 || f.isUnlocked('west');
+        // Glutstein erst zeigen, wenn es welchen gibt: der Platz oben ist knapp
+        const shown = !LATER.includes(item) || s[item] > 0 || (item === 'stahl' && f.isUnlocked('west'));
         t.setVisible(shown);
         this.stockIcons.get(item)!.setVisible(shown);
         if (!shown) continue;
-        const capped = item !== 'kristallerz' && item !== 'leuchterz';
+        const capped = !UNCAPPED.includes(item);
         const num = capped ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
         this.stockIcons.get(item)!.setX(x);
         t.setText(names ? `${num} ${T.base.items[item]}` : num).setX(x + 18).setColor(capped && f.isFull(item) ? '#ff6b6b' : '#ffffff');

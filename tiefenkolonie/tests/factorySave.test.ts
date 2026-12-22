@@ -113,8 +113,8 @@ describe('Spielstand Version 2', () => {
     const f = chain();
     f.stock.leuchterz = 6;
     const data = JSON.parse(JSON.stringify(serialize(f)));
-    expect(data.v).toBe(8);
-    expect(SAVE_VERSION).toBe(8);
+    expect(data.v).toBe(9);
+    expect(SAVE_VERSION).toBe(9);
     expect(deserialize(createBaseMap(), data)!.stock.leuchterz).toBe(6);
     const { leuchterz: _l, ...stock2 } = data.stock;
     const v2 = { ...data, v: 2, stock: stock2 };
@@ -140,11 +140,20 @@ describe('Spielstand Version 2', () => {
     const fullIn = { ...good, buildings: good.buildings.map((b) => (b.kind === 'schmelze' ? { ...b, inBuf: Array(11).fill('eisenerz') } : b)) };
     expect(deserialize(map, fullIn)).toBeNull();
   });
+  it('Glutstein wird gespeichert; Stände bis Version 8 laden mit 0', () => {
+    const map = createBaseMap(), f = chain();
+    f.stock.glutstein = 12;
+    const save = JSON.parse(JSON.stringify(serialize(f)));
+    expect(deserialize(map, save)!.stock.glutstein).toBe(12);
+    delete save.stock.glutstein;
+    expect(deserialize(map, save)).toBeNull();
+    expect(deserialize(map, { ...save, v: 8 })!.stock.glutstein).toBe(0);
+  });
   it('ungültige Stufen oder Töpfe ergeben null', () => {
     const map = createBaseMap();
     const good = serialize(chain());
     expect(deserialize(map, { ...good, tiers: { waffe: 0, ruestung: 1 } })).toBeNull();
-    expect(deserialize(map, { ...good, tiers: { waffe: 1, ruestung: 6 } })).toBeNull();
+    expect(deserialize(map, { ...good, tiers: { waffe: 1, ruestung: 8 } })).toBeNull();
     expect(deserialize(map, { ...good, pots: { waffe: -1, ruestung: 0 } })).toBeNull();
     expect(deserialize(map, { ...good, tiers: undefined })).toBeNull();
   });

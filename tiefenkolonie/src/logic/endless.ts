@@ -1,4 +1,4 @@
-import type { EnemyKind, LayerId } from './layers';
+import type { BossKind, LayerId } from './layers';
 import { LAYER_IDS, LAYERS } from './layers';
 import type { ClassProgress } from './skills';
 import { CLASSES, type ClassId } from './stats';
@@ -37,9 +37,9 @@ export const depthLengthSec = (fast: boolean) => (fast ? ENDLESS.fastDepthSec : 
 export const isEndlessUnlocked = (p: ClassProgress) => p.bossesBeaten.includes(2);
 
 /** Bosse am Ende einer Tiefe; der Boss der Schicht steht vorn. */
-export function depthBosses(layer: LayerId, depth: number): EnemyKind[] {
+export function depthBosses(layer: LayerId, depth: number): BossKind[] {
   const own = LAYERS[layer].boss;
-  return depth >= ENDLESS.twoBossesFrom ? [own, own === 'boss' ? 'koenigin' : 'boss'] : [own];
+  return depth >= ENDLESS.twoBossesFrom ? [own, own === 'koenigin' ? 'boss' : 'koenigin'] : [own];
 }
 
 /** Tiefste geschaffte Tiefe je Klasse und Schicht, 0 = noch keine. */
