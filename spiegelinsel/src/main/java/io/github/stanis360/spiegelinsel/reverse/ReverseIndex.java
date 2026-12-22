@@ -125,7 +125,9 @@ public final class ReverseIndex {
                 .forEach(source -> source.inputs.keySet().forEach(set -> set.forEach(whole -> pieces.computeIfAbsent(whole, i -> new HashSet<>()).add(item)))));
         sources.forEach((item, list) -> {
             List<Reversal.Part> parts = commonParts(item, list);
-            if (!parts.isEmpty() && !locked.contains(item) && !smelted.containsKey(item) && !forged.containsKey(item)) {
+            // Gepresste Blöcke gehen an der Werkbank ohne Verlust wieder auf, im Spiegel wäre es nur Verschwendung.
+            boolean unpacks = parts.size() == 1 && pieces.getOrDefault(item, Set.of()).contains(parts.getFirst().item().getItem());
+            if (!parts.isEmpty() && !unpacks && !locked.contains(item) && !smelted.containsKey(item) && !forged.containsKey(item)) {
                 apart.put(item, parts);
             }
         });
@@ -171,8 +173,9 @@ public final class ReverseIndex {
                 inputs.merge(items, 1, Integer::sum);
             }
         }
-        // Verdoppeln, Reparieren und Umfüllen sagt nichts darüber, woraus etwas besteht.
-        if (inputs.isEmpty() || inputs.keySet().stream().anyMatch(set -> set.contains(result.getItem()))) {
+        // Verdoppeln, Reparieren und Umfüllen sagt nichts darüber, woraus etwas besteht. Passt neben dem Gegenstand selbst
+        // auch anderes, etwa jeder Setzling, ist es dagegen ein richtiger zweiter Weg.
+        if (inputs.isEmpty() || inputs.keySet().stream().anyMatch(set -> set.size() == 1 && set.contains(result.getItem()))) {
             if (result.getCount() > 1) {
                 locked.add(result.getItem());
             }

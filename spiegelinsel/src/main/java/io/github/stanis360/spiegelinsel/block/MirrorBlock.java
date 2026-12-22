@@ -4,8 +4,6 @@ import com.mojang.serialization.MapCodec;
 import io.github.stanis360.spiegelinsel.ModContent;
 import java.util.List;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -85,12 +83,6 @@ public final class MirrorBlock extends BaseEntityBlock {
             player.openMenu(mirror);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        level.addParticle(ParticleTypes.END_ROD, pos.getX() + random.nextDouble(), pos.getY() + 0.5, pos.getZ() + random.nextDouble(),
-                0, random.nextBoolean() ? 0.03 : -0.03, 0);
     }
 
     /** Beim Abbauen bleibt alles im Kern: Schimmer, Strom, Lager und Upgrades. */

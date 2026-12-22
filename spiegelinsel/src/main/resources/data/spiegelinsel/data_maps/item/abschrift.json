@@ -2,7 +2,6 @@
   "values": {
     "minecraft:name_tag": 1000,
     "minecraft:saddle": 1000,
-    "minecraft:goat_horn": 1000,
     "minecraft:nautilus_shell": 1000,
     "minecraft:experience_bottle": 1000,
     "minecraft:disc_fragment_5": 1000,
@@ -23,7 +22,6 @@
     "minecraft:totem_of_undying": 4000,
     "minecraft:ominous_trial_key": 4000,
     "minecraft:breeze_rod": 4000,
-    "minecraft:wither_skeleton_skull": 4000,
     "minecraft:turtle_egg": 4000,
     "minecraft:sniffer_egg": 4000,
     "minecraft:budding_amethyst": 4000,
@@ -31,6 +29,7 @@
     "minecraft:dragon_head": 10000,
     "minecraft:enchanted_golden_apple": 10000,
     "minecraft:trident": 10000,
+    "minecraft:wither_skeleton_skull": 20000,
     "minecraft:heavy_core": 30000,
     "minecraft:elytra": 30000,
     "minecraft:dragon_egg": 1000000,

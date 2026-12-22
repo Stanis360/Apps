@@ -57,6 +57,7 @@ class MirrorMathTest {
         assertEquals(1, MirrorMath.repairCost(1));
         assertEquals(32, MirrorMath.repairCost(1561));
         assertEquals(2000, MirrorMath.copyCost(4, 1));
+        assertEquals(7500, MirrorMath.copyCost(1, 5));
         assertEquals(80, MirrorMath.energyPerWork(5), 1e-9);
     }
 }

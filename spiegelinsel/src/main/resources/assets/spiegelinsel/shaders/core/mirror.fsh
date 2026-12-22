@@ -41,12 +41,16 @@ void main() {
     opposite = mix(vec3(dot(opposite, LUMA)), opposite, 1.6);
     vec3 violet = luma * vec3(0.86, 0.78, 1.65) + vec3(0.02, 0.01, 0.06);
     color = mix(opposite, violet, 0.38) * 1.42;
+    // Nah an der Fläche rosig, in der Tiefe kühl. So bekommt auch eine eintönige Insel einen Verlauf.
+    color *= mix(vec3(1.16, 0.96, 1.04), vec3(0.88, 1.02, 1.08), smoothstep(2.0, 34.0, depth));
     // Unter der echten Insel ist es dunkel, das Spiegelbild leuchtet darum von selbst, Lampen leuchten kräftig.
     vec3 lit = max(light * 1.08, vec3(0.74, 0.7, 0.9));
     color *= lit;
     color += smoothstep(0.86, 1.0, lamp) * luma * vec3(0.05, 0.55, 0.6);
     // Wellen laufen langsam über die Insel.
     float wave = sin(depth * 0.55 - Time * 0.05 + sin(local.x * 0.2 + Time * 0.02) + sin(local.z * 0.23)) * 0.5 + 0.5;
+    // Die Spiegelfläche wirft ihr Licht auf das, was gleich darunter hängt.
+    color += exp(-max(depth, 0.0) * 0.28) * (0.35 + luma) * vec3(0.12, 0.26, 0.3);
     color += pow(wave, 12.0) * vec3(0.05, 0.13, 0.16);
     color = mix(vec3(0.6, 1.0, 1.0), color, clamp(edge * 0.6, 0.0, 1.0));
     fragColor = linear_fog(vec4(clamp(color, 0.0, 1.0), 1.0) * ColorModulator, vertexDistance, FogStart, FogEnd, FogColor);

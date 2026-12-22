@@ -86,8 +86,8 @@ public final class MirrorMath {
         return Math.ceil(damage / (double) DURABILITY_PER_SHIMMER);
     }
 
-    /** Preis für die Abschrift einer Verzauberung. */
+    /** Preis für die Abschrift einer Verzauberung. Jede weitere Stufe kostet mehr, denn mit anderen Mods gehen sie weit über V hinaus. */
     public static long copyCost(int anvilCost, int level) {
-        return 500L * Math.max(1, anvilCost) * level;
+        return 500L * Math.max(1, anvilCost) * level * (level + 1) / 2;
     }
 }

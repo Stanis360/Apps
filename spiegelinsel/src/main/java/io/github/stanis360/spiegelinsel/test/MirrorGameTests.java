@@ -142,6 +142,9 @@ public final class MirrorGameTests {
         for (Item item : List.of(Items.IRON_INGOT, Items.IRON_NUGGET, Items.GOLD_NUGGET, Items.COPPER_INGOT, Items.DIAMOND, Items.COAL, Items.REDSTONE, Items.NETHERITE_SCRAP)) {
             helper.assertTrue(find(helper, item, Kind.UNBURN) == null, item + " darf nicht entbrennbar sein");
         }
+        for (Item item : List.of(Items.HAY_BLOCK, Items.BONE_BLOCK, Items.DRIED_KELP_BLOCK)) {
+            helper.assertTrue(find(helper, item, Kind.TAKE_APART) == null, item + " geht an der Werkbank ohne Verlust auf");
+        }
         for (Item item : List.of(Items.GREEN_DYE, Items.BROWN_DYE, Items.WATER_BUCKET, Items.MILK_BUCKET)) {
             helper.assertTrue(find(helper, item, Kind.TAKE_APART) == null && find(helper, item, Kind.UNBURN) == null, item + " darf nicht umkehrbar sein");
         }

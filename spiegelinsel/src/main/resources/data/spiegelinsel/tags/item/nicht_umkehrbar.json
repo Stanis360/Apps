@@ -50,6 +50,10 @@
     {
       "id": "weltenbaum:fruit_dawn",
       "required": false
+    },
+    {
+      "id": "#himmelszucht:kronenfruechte",
+      "required": false
     }
   ]
 }

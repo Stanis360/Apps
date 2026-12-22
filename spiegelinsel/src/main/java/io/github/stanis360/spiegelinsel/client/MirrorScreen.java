@@ -35,9 +35,12 @@ import org.lwjgl.glfw.GLFW;
 
 public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
     private static final ResourceLocation PICTURE = Spiegelinsel.id("textures/gui/mirror.png");
-    private static final int BACKGROUND = 0xFF1C1930;
+    private static final int BACKGROUND_TOP = 0xFF272145;
+    private static final int BACKGROUND_BOTTOM = 0xFF151228;
+    private static final int FRAME_DARK = 0xFF120E20;
+    private static final int FRAME_TOP = 0xFFE8B648;
+    private static final int FRAME_BOTTOM = 0xFF9C7CF0;
     private static final int PANEL = 0xFF131124;
-    private static final int BORDER = 0xFF8FF5EA;
     private static final int SLOT = 0xFF0D0B1A;
     private static final int SLOT_EDGE = 0xFF4B4478;
     private static final int TEXT = 0xFFF1F4FF;
@@ -147,8 +150,7 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, BORDER);
-        g.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + imageHeight - 1, BACKGROUND);
+        window(g);
         picture(g, mouseX, mouseY);
         for (int i = 0; i < Kind.COUNT; i++) {
             kind(g, Kind.values()[i], mouseX, mouseY);
@@ -166,9 +168,36 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
         g.drawString(font, Component.translatable("gui.spiegelinsel.status." + status), leftPos + RIGHT_X, topPos + 144, fine ? GOOD : WARN, false);
     }
 
+    /** Der Rahmen ist oben golden wie der Kern und geht nach unten in die Gegenfarbe über. */
+    private void window(GuiGraphics g) {
+        int right = leftPos + imageWidth;
+        int bottom = topPos + imageHeight;
+        g.fill(leftPos - 3, topPos - 3, right + 3, bottom + 3, FRAME_DARK);
+        g.fillGradient(leftPos - 2, topPos - 2, right + 2, bottom + 2, FRAME_TOP, FRAME_BOTTOM);
+        g.fill(leftPos - 1, topPos - 2, right + 1, topPos - 1, 0xFFFFF0B8);
+        g.fill(leftPos, topPos, right, bottom, FRAME_DARK);
+        g.fillGradient(leftPos + 1, topPos + 1, right - 1, bottom - 1, BACKGROUND_TOP, BACKGROUND_BOTTOM);
+        for (int i = 0; i < 4; i++) {
+            gem(g, i % 2 == 0 ? leftPos - 1 : right, i < 2 ? topPos - 1 : bottom, i < 2 ? CYAN : SHIMMER_COLOR);
+        }
+    }
+
+    private static void gem(GuiGraphics g, int x, int y, int color) {
+        for (int row = -4; row <= 4; row++) {
+            int half = 4 - Math.abs(row);
+            g.fill(x - half, y + row, x + half + 1, y + row + 1, FRAME_DARK);
+        }
+        for (int row = -3; row <= 3; row++) {
+            int half = 3 - Math.abs(row);
+            g.fill(x - half, y + row, x + half + 1, y + row + 1, row < 0 ? 0xFFFFFFFF : color);
+        }
+        g.fill(x, y - 1, x + 3, y, color);
+    }
+
     private void picture(GuiGraphics g, int mouseX, int mouseY) {
         int x = leftPos + LEFT_X;
         int y = topPos + PICTURE_Y;
+        g.fill(x - 1, y - 1, x + LEFT_WIDTH + 1, y + PICTURE_HEIGHT + 1, SLOT_EDGE);
         g.blit(PICTURE, x, y, LEFT_WIDTH, PICTURE_HEIGHT, 0, (mirror.tier() - 1) * PICTURE_HEIGHT, LEFT_WIDTH, PICTURE_HEIGHT, LEFT_WIDTH, PICTURE_HEIGHT * MirrorMath.MAX_TIER);
         for (int i = 0; i < 2; i++) {
             int top = y + 2 + i * 12;

@@ -85,7 +85,9 @@ glass[:] = rgb("#5fcfe0")
 glass = glass * (1 - wave[..., None] * 0.6) + rgb("#ffffff") * wave[..., None] * 0.6
 png("block/glass", glass)
 png("block/glass_mirrored", opposite(glass * np.array([1.0, 0.75, 0.6])))
-half = np.where(yy[..., None] < 0, noise(["#efe6cf", "#fff6df", "#dcd0b4"]), opposite(noise(["#efe6cf", "#fff6df", "#dcd0b4"])))
+half = np.where(yy[..., None] < 0, noise(["#efe6cf", "#fff6df", "#dcd0b4"]), noise(["#cfc2f4", "#e2d9ff", "#b3a4e0"]))
+half *= np.array([1.06, 0.94] * 8)[None, :, None]
+half[7:9] = rgb("#8ff5ea")
 png("block/pillar", half)
 
 
@@ -107,9 +109,11 @@ elements = [
 for x in (2, 12):
     for z in (2, 12):
         elements.append(cuboid([x, 3, z], [x + 2, 13, z + 2], "pillar"))
+# Als Gegenstand steht der Kristall still, gesetzt dreht ihn der Renderer.
+crystal = []
 for low, high, inset in ((8.4, 10, 5), (10, 11.6, 6.2)):
-    elements.append(cuboid([inset, low, inset], [16 - inset, high, 16 - inset], "glass", True))
-    elements.append(cuboid([inset, 16 - high, inset], [16 - inset, 16 - low, 16 - inset], "glass_m", True))
+    crystal.append(cuboid([inset, low, inset], [16 - inset, high, 16 - inset], "glass", True))
+    crystal.append(cuboid([inset, 16 - high, inset], [16 - inset, 16 - low, 16 - inset], "glass_m", True))
 write(f"assets/{MOD}/models/block/mirror.json", {
     "parent": "minecraft:block/block",
     "textures": {"particle": f"{MOD}:block/glass", "top": f"{MOD}:block/plate_top", "side": f"{MOD}:block/plate_side",
@@ -117,7 +121,7 @@ write(f"assets/{MOD}/models/block/mirror.json", {
                  "glass": f"{MOD}:block/glass", "glass_m": f"{MOD}:block/glass_mirrored", "pillar": f"{MOD}:block/pillar"},
     "elements": elements})
 write(f"assets/{MOD}/blockstates/mirror.json", {"variants": {"": {"model": f"{MOD}:block/mirror"}}})
-write(f"assets/{MOD}/models/item/mirror.json", {"parent": f"{MOD}:block/mirror"})
+write(f"assets/{MOD}/models/item/mirror.json", {"parent": f"{MOD}:block/mirror", "elements": elements + crystal})
 
 
 # ---------------------------------------------------------------- Gegenstände
@@ -149,6 +153,7 @@ def frame(name, light, dark, gem, mirrored):
     if mirrored:
         lower = yy > 0
         art[lower] = opposite(art)[lower]
+        art[lower, :3] *= np.array([0.86, 0.76, 1.0])
     for y, x in ((1, 7), (1, 8), (2, 7), (2, 8), (13, 7), (13, 8), (14, 7), (14, 8), (7, 1), (8, 1), (7, 2), (8, 2), (7, 13), (8, 13), (7, 14), (8, 14)):
         art[y, x, :3] = rgb(gem)
         art[y, x, 3] = 255
@@ -158,7 +163,7 @@ def frame(name, light, dark, gem, mirrored):
 frame("frame_tier_2", "#e6b84e", "#8a5a1c", "#ff6a5a", False)
 frame("frame_tier_3", "#dfe9f2", "#7f91a8", "#5ae0ff", False)
 frame("frame_tier_4", "#8a7f96", "#3f3550", "#c78bff", True)
-frame("frame_tier_5", "#fff4d6", "#c9a0ff", "#ffffff", True)
+frame("frame_tier_5", "#ffe39a", "#c98a2e", "#ffffff", True)
 
 
 def lens(name, rows, main, shine):
@@ -295,7 +300,7 @@ write(f"data/{MOD}/tags/item/nicht_umkehrbar.json", {"values": [
     common(t) for t in ("storage_blocks", "ingots", "nuggets", "gems", "dusts", "dyes", "raw_materials", "ores", "rods/blaze")] + [mc("nether_star"), own("mirror")] +
     # Endziele der Schwestermods, die sollen immer Arbeit bleiben.
     [optional(i) for i in ("miniplanet:star_remnant", "miniplanet:star_cradle", "miniplanet:planet_capsule", "stadtimglas:clockwork_heart", "stadtimglas:masterpiece",
-                           "sternweber:star_prism", "himmelszucht:ewiger_funke", "himmelszucht:sternenlegierung", "schwarzesloch:dark_matter", "weltenbaum:fruit_dawn")]})
+                           "sternweber:star_prism", "himmelszucht:ewiger_funke", "himmelszucht:sternenlegierung", "schwarzesloch:dark_matter", "weltenbaum:fruit_dawn", "#himmelszucht:kronenfruechte")]})
 write(f"data/{MOD}/tags/item/kommt_nie_zurueck.json", {"values": [common("raw_materials"), common("ores"), common("dyes"), optional("#c:storage_blocks/raw_iron"),
     optional("#c:storage_blocks/raw_gold"), optional("#c:storage_blocks/raw_copper"), optional("#c:clumps"), optional("#c:shards"), optional("#c:crystals")]})
 write(f"data/{MOD}/tags/item/kostbar.json", {"values": [common("ingots"), common("gems"), common("storage_blocks"), common("nether_stars")]})
@@ -305,10 +310,12 @@ write(f"data/{MOD}/tags/item/nicht_reparierbar.json", {"values": []})
 # ---------------------------------------------------------------- Abschreiben: Dinge, die man auf einer Himmelsinsel kaum findet
 copies = {}
 for price, names in {
-    1_000: ["name_tag", "saddle", "goat_horn", "nautilus_shell", "experience_bottle", "disc_fragment_5", "iron_horse_armor", "wither_rose", "sponge", "cobweb"],
+    1_000: ["name_tag", "saddle", "nautilus_shell", "experience_bottle", "disc_fragment_5", "iron_horse_armor", "wither_rose", "sponge", "cobweb"],
     2_000: ["golden_horse_armor", "diamond_horse_armor", "echo_shard", "trial_key", "bell", "skeleton_skull", "zombie_head", "creeper_head", "piglin_head", "player_head"],
-    4_000: ["totem_of_undying", "ominous_trial_key", "breeze_rod", "wither_skeleton_skull", "turtle_egg", "sniffer_egg", "budding_amethyst"],
+    4_000: ["totem_of_undying", "ominous_trial_key", "breeze_rod", "turtle_egg", "sniffer_egg", "budding_amethyst"],
     10_000: ["heart_of_the_sea", "dragon_head", "enchanted_golden_apple", "trident"],
+    # Schädel sind die Aufgabe des Schwarzen Lochs, hier nur für den Notfall.
+    20_000: ["wither_skeleton_skull"],
     30_000: ["heavy_core", "elytra"],
     1_000_000: ["dragon_egg"],
 }.items():

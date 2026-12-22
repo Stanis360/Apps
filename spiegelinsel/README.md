@@ -65,6 +65,7 @@ Aus Zerlegen und neu Bauen kommt nie mehr heraus, als hineinging. Darum sind ges
 
 - Barren, Nuggets, Edelsteine, Staub, Farbstoffe, Erze und ihre Blöcke
 - alles, was beim Bauen nur geteilt wird, etwa Bretter und Stöcke
+- gepresste Blöcke, die sich von Hand wieder auspacken lassen, etwa Heuballen
 - alles, was es auch im Ofen, durch Verdoppeln oder in einer Maschine mit eigener Rezeptart gibt
 - Volles, zum Beispiel Rucksäcke mit Inhalt oder gefüllte Eimer
 

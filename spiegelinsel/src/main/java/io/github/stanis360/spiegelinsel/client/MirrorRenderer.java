@@ -26,17 +26,19 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.joml.Matrix4fStack;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** Zeichnet die Spiegelfläche und alles, was darunter hängt. Unten stehen keine echten Blöcke. */
 final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     private static final int VIEW_DISTANCE = 256;
     private static final int MAX_CREATURES = 24;
-    private static final int SEGMENTS = 72;
+    private static final int HALO_SEGMENTS = 12;
     private static final int KEEP_TICKS = 200;
     private static final int[] KIND_COLORS = {0xFFD48A, 0xC78BFF, 0x9FE0FF, 0xB8FFC9, 0xFF9A6B, 0xFFA8D8, 0x7FF6FF, 0xFFF3A8};
     private static final Map<MirrorBlockEntity, MirrorImage> IMAGES = new HashMap<>();
     private static final Set<MirrorBlockEntity> LATE = new LinkedHashSet<>();
+    private static final Set<MirrorBlockEntity> LATE_CORES = new LinkedHashSet<>();
     private static long ticks;
 
     static void clientTick() {
@@ -60,11 +62,19 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         IMAGES.values().forEach(MirrorImage::close);
         IMAGES.clear();
         LATE.clear();
+        LATE_CORES.clear();
     }
 
     @Override
     public void render(MirrorBlockEntity mirror, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = mirror.getLevel();
+        if (level != null && !ShaderPacks.drawingShadows()) {
+            if (ShaderPacks.active()) {
+                LATE_CORES.add(mirror);
+            } else {
+                crystals(pose, buffers.getBuffer(MirrorShader.VEIL), time(level, partialTick));
+            }
+        }
         if (level == null || mirror.plane() == MirrorBlockEntity.NO_PLANE || ShaderPacks.drawingShadows() || !MirrorConfig.SHOW_MIRROR.get()) {
             return;
         }
@@ -91,7 +101,7 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
 
     /** Mit Shaderpaket kommt das Spiegelbild erst ins fertige Bild, vorher würde das Paket es verschlucken. */
     static void afterLevel(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || LATE.isEmpty()) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || LATE_CORES.isEmpty()) {
             return;
         }
         float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
@@ -113,7 +123,17 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             image.draw(pose, partialTick, time);
             light(mirror, image, pose, buffers, partialTick, time);
         }
+        for (MirrorBlockEntity mirror : LATE_CORES) {
+            if (mirror.getLevel() != null) {
+                BlockPos core = mirror.getBlockPos();
+                PoseStack pose = new PoseStack();
+                pose.translate(core.getX() - eye.x, core.getY() - eye.y, core.getZ() - eye.z);
+                crystals(pose, buffers.getBuffer(MirrorShader.VEIL), time(mirror.getLevel(), partialTick));
+            }
+        }
         LATE.clear();
+        LATE_CORES.clear();
+        buffers.endBatch(MirrorShader.SURFACE);
         buffers.endBatch(MirrorShader.VEIL);
         buffers.endBatch(MirrorShader.GLOW);
         view.popMatrix();
@@ -125,9 +145,8 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         float surface = mirror.plane() - mirror.getBlockPos().getY();
         float open = Mth.clamp(image.reveal(partialTick) / 12, 0, 1);
         float width = (radius + 2.5f) * open;
+        surface(pose.last(), buffers.getBuffer(MirrorShader.SURFACE), surface, width, open);
         VertexConsumer veil = buffers.getBuffer(MirrorShader.VEIL);
-        disk(pose.last(), veil, surface, width, 0x9FEFFF, 34, 10);
-        rings(pose.last(), veil, surface, width, time);
         sparkles(pose.last(), veil, surface, width, time);
         VertexConsumer glow = buffers.getBuffer(MirrorShader.GLOW);
         machines(mirror, pose.last(), glow, time);
@@ -135,41 +154,27 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
 
     // ---------------------------------------------------------------- Spiegelfläche
 
-    private static void disk(PoseStack.Pose pose, VertexConsumer out, float y, float radius, int rgb, int inner, int outer) {
-        for (int i = 0; i < SEGMENTS; i++) {
-            float a = Mth.TWO_PI * i / SEGMENTS;
-            float b = Mth.TWO_PI * (i + 1) / SEGMENTS;
-            out.addVertex(pose, 0.5f, y, 0.5f).setColor(inner << 24 | rgb);
-            out.addVertex(pose, 0.5f, y, 0.5f).setColor(inner << 24 | rgb);
-            out.addVertex(pose, 0.5f + Mth.cos(b) * radius, y, 0.5f + Mth.sin(b) * radius).setColor(outer << 24 | rgb);
-            out.addVertex(pose, 0.5f + Mth.cos(a) * radius, y, 0.5f + Mth.sin(a) * radius).setColor(outer << 24 | rgb);
+    private static void surface(PoseStack.Pose pose, VertexConsumer out, float y, float radius, float open) {
+        int color = (int) (255 * open) << 24 | Math.round(radius * 2) << 16;
+        float reach = radius * 1.35f;
+        for (int corner = 0; corner < 4; corner++) {
+            float x = corner == 1 || corner == 2 ? reach : -reach;
+            float z = corner >= 2 ? reach : -reach;
+            out.addVertex(pose, 0.5f + x, y, 0.5f + z).setUv(x, z).setColor(color);
         }
     }
 
-    private static void rings(PoseStack.Pose pose, VertexConsumer out, float y, float radius, float time) {
-        ring(pose, out, y, radius, 0.22f, 0xF4FFFF, 235);
-        ring(pose, out, y, radius * 0.86f + 0.25f * Mth.sin(time * 0.03f), 0.12f, 0xE0FFFF, 190);
-        ring(pose, out, y, radius * 1.13f + 0.3f * Mth.sin(time * 0.022f + 2), 0.12f, 0xE0F4FF, 150);
-        // Wellen laufen vom Kern nach außen.
-        for (int i = 0; i < 3; i++) {
-            float f = Mth.frac(time / 160 + i / 3f);
-            ring(pose, out, y, radius * f, 0.08f + 0.1f * f, 0xC8FAFF, (int) (170 * Mth.sin(f * Mth.PI)));
-        }
-    }
-
-    private static void ring(PoseStack.Pose pose, VertexConsumer out, float y, float radius, float width, int rgb, int alpha) {
-        int color = alpha << 24 | rgb;
-        // Große Spiegel sieht man von weiter weg.
-        width *= 0.8f + radius / 25;
-        for (int i = 0; i < SEGMENTS; i++) {
-            float a = Mth.TWO_PI * i / SEGMENTS;
-            float b = Mth.TWO_PI * (i + 1) / SEGMENTS;
-            float in = Math.max(0, radius - width);
-            float outside = radius + width;
-            out.addVertex(pose, 0.5f + Mth.cos(a) * in, y + 0.01f, 0.5f + Mth.sin(a) * in).setColor(color);
-            out.addVertex(pose, 0.5f + Mth.cos(b) * in, y + 0.01f, 0.5f + Mth.sin(b) * in).setColor(color);
-            out.addVertex(pose, 0.5f + Mth.cos(b) * outside, y + 0.01f, 0.5f + Mth.sin(b) * outside).setColor(color);
-            out.addVertex(pose, 0.5f + Mth.cos(a) * outside, y + 0.01f, 0.5f + Mth.sin(a) * outside).setColor(color);
+    /** Im Kern drehen sich zwei Kristalle gegeneinander, oben Gold, unten sein Gegenteil. */
+    private static void crystals(PoseStack pose, VertexConsumer out, float time) {
+        float bob = 0.015f * Mth.sin(time * 0.06f);
+        crystal(pose.last(), out, 0.5f, 0.67f + bob, 0.5f, 0.13f, 0.12f, time * 0.04f, 0xFFD67A, 255);
+        crystal(pose.last(), out, 0.5f, 0.33f - bob, 0.5f, 0.13f, 0.12f, -time * 0.04f, 0xB48CFF, 255);
+        // Kleine Splitter kreisen um den Kern, oben andersherum als unten.
+        for (int i = 0; i < 6; i++) {
+            boolean top = i % 2 == 0;
+            float angle = (top ? time : -time) * 0.025f + Mth.TWO_PI * i / 6;
+            float y = (top ? 0.68f : 0.32f) + 0.07f * Mth.sin(time * 0.05f + i * 2);
+            crystal(pose.last(), out, 0.5f + 0.66f * Mth.cos(angle), y, 0.5f + 0.66f * Mth.sin(angle), 0.025f, 0.06f, time * 0.1f + i, top ? 0x8FF5EA : 0xC9A0FF, 230);
         }
     }
 
@@ -183,7 +188,8 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             float height = 6 - 12 * f;
             int alpha = (int) (230 * Mth.sin(f * Mth.PI));
             int rgb = i % 4 == 0 ? 0xFFFFFF : height > 0 ? 0xBFFBFF : 0xB79BFF;
-            cube(pose, out, 0.5f + Mth.cos(angle) * distance, y + height, 0.5f + Mth.sin(angle) * distance, 0.07f + 0.05f * (i % 3), alpha << 24 | rgb);
+            float size = 0.05f + 0.03f * (i % 3);
+            crystal(pose, out, 0.5f + Mth.cos(angle) * distance, y + height, 0.5f + Mth.sin(angle) * distance, size, size * 2.4f, time * 0.05f + i, rgb, alpha);
         }
     }
 
@@ -193,6 +199,9 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     private static void machines(MirrorBlockEntity mirror, PoseStack.Pose pose, VertexConsumer out, float time) {
         BlockPos core = mirror.getBlockPos();
         float surface = mirror.plane() - core.getY();
+        Quaternionf camera = Minecraft.getInstance().gameRenderer.getMainCamera().rotation();
+        Vector3f right = camera.transform(new Vector3f(1, 0, 0));
+        Vector3f up = camera.transform(new Vector3f(0, 1, 0));
         for (Kind kind : Kind.values()) {
             if (!mirror.active(kind)) {
                 continue;
@@ -205,13 +214,29 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
                 float z = pos.getZ() - core.getZ() + 0.5f;
                 float y = 2 * surface - (pos.getY() - core.getY()) - 0.5f;
                 float pulse = 0.5f + 0.5f * Mth.sin(time * 0.12f + i * 1.7f);
-                cube(pose, out, x, y, z, 0.56f + 0.05f * pulse, (int) (50 + 70 * pulse) << 24 | rgb);
+                halo(pose, out, x, y, z, right, up, 1.05f + 0.15f * pulse, rgb, 45 + (int) (40 * pulse));
                 // Hinter der Maschine nach unten ins Freie, dort ist der Faden gut zu sehen.
                 thread(pose, out, x, z, y - 0.5f, y - 3.5f, 0.05f + 0.04f * pulse, rgb);
                 float drop = Mth.frac(time * 0.02f + i * 0.31f);
-                cube(pose, out, x, y - 0.6f - drop * 3, z, 0.13f * (1 - drop) + 0.04f, (int) (220 * (1 - drop)) << 24 | rgb);
+                crystal(pose, out, x, y - 0.6f - drop * 3, z, 0.09f, 0.2f, time * 0.1f + i, rgb, (int) (240 * (1 - drop)));
             }
         }
+    }
+
+    /** Weicher Lichtfleck, der immer zur Kamera zeigt. */
+    private static void halo(PoseStack.Pose pose, VertexConsumer out, float x, float y, float z, Vector3f right, Vector3f up, float size, int rgb, int alpha) {
+        for (int i = 0; i < HALO_SEGMENTS; i++) {
+            float a = Mth.TWO_PI * i / HALO_SEGMENTS;
+            float b = Mth.TWO_PI * (i + 1) / HALO_SEGMENTS;
+            out.addVertex(pose, x, y, z).setColor(alpha << 24 | rgb);
+            out.addVertex(pose, x, y, z).setColor(alpha << 24 | rgb);
+            haloEdge(pose, out, x, y, z, right, up, Mth.cos(b) * size, Mth.sin(b) * size, rgb);
+            haloEdge(pose, out, x, y, z, right, up, Mth.cos(a) * size, Mth.sin(a) * size, rgb);
+        }
+    }
+
+    private static void haloEdge(PoseStack.Pose pose, VertexConsumer out, float x, float y, float z, Vector3f right, Vector3f up, float a, float b, int rgb) {
+        out.addVertex(pose, x + right.x * a + up.x * b, y + right.y * a + up.y * b, z + right.z * a + up.z * b).setColor(rgb);
     }
 
     private static void thread(PoseStack.Pose pose, VertexConsumer out, float x, float z, float from, float to, float width, int rgb) {
@@ -250,17 +275,31 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
         dispatcher.setRenderShadow(true);
     }
 
-    private static void cube(PoseStack.Pose pose, VertexConsumer out, float x, float y, float z, float half, int color) {
-        for (int axis = 0; axis < 3; axis++) {
-            for (int sign = -1; sign <= 1; sign += 2) {
-                for (int corner = 0; corner < 4; corner++) {
-                    float a = corner == 1 || corner == 2 ? half : -half;
-                    float b = corner >= 2 ? half : -half;
-                    float s = sign * half;
-                    out.addVertex(pose, x + (axis == 0 ? s : a), y + (axis == 1 ? s : axis == 0 ? a : b), z + (axis == 2 ? s : b)).setColor(color);
-                }
+    /** Doppelpyramide mit vier Kanten. Jede Seite ist verschieden hell, dadurch funkelt sie beim Drehen. */
+    private static void crystal(PoseStack.Pose pose, VertexConsumer out, float x, float y, float z, float width, float height, float turn, int rgb, int alpha) {
+        for (int side = 0; side < 4; side++) {
+            float a = turn + Mth.HALF_PI * side;
+            float b = a + Mth.HALF_PI;
+            float facing = 0.5f + 0.5f * Mth.sin(a + 0.8f);
+            for (int half = -1; half <= 1; half += 2) {
+                int color = alpha << 24 | shade(rgb, facing * 0.7f + (half > 0 ? 0.3f : 0));
+                out.addVertex(pose, x, y + half * height, z).setColor(color);
+                out.addVertex(pose, x, y + half * height, z).setColor(color);
+                out.addVertex(pose, x + Mth.cos(a) * width, y, z + Mth.sin(a) * width).setColor(color);
+                out.addVertex(pose, x + Mth.cos(b) * width, y, z + Mth.sin(b) * width).setColor(color);
             }
         }
+    }
+
+    /** Von abgedunkelt (0) bis fast weiß (1). */
+    private static int shade(int rgb, float light) {
+        int result = 0;
+        for (int shift = 0; shift <= 16; shift += 8) {
+            float value = rgb >> shift & 255;
+            value = light < 0.5f ? value * (0.6f + 0.8f * light) : value + (255 - value) * (light - 0.5f) * 1.5f;
+            result |= Mth.clamp((int) value, 0, 255) << shift;
+        }
+        return result;
     }
 
     // ---------------------------------------------------------------- Sichtbarkeit
