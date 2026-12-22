@@ -3,7 +3,7 @@
 Aufruf: python3 werkzeuge/erreichbar.py export_recipes.json mods-ordner
 
 Startet mit dem, was Insel, Tiere, Monster und Planet liefern, und wendet alle Rezepte so lange an, bis
-nichts Neues mehr dazukommt. Mengen, Strom, Flüssigkeiten und Gase werden nicht geprüft.
+nichts Neues mehr dazukommt, und zwar einmal für jede Kombination aus Rohstoff- und Strom-Weg. Mengen, Strom, Flüssigkeiten und Gase werden nicht geprüft.
 """
 import json
 import re
@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from questbuch import Kapitel, lade_kapitel  # noqa: E402
+from questbuch import lade_kapitel, lade_wege  # noqa: E402
 
 M = "minecraft:"
 INSEL = """oak_log oak_wood oak_leaves oak_sapling apple stick dirt grass_block coarse_dirt dirt_path clay clay_ball stone cobblestone
@@ -62,7 +62,7 @@ EIGENE = [
     ("schwarzesloch:ring_tier_4 wither_skeleton_skull ghast_tear", "nether_star"),
     ("schwarzesloch:ring_tier_5 nether_star shulker_shell", "dragon_breath"),
     # Kapitel 5
-    ("oak_sapling bone_block schwarzesloch:dark_matter miniplanet:moon_moss", "weltenbaum:root_heart"),
+    ("oak_sapling bone_block schwarzesloch:dark_matter moss_block", "weltenbaum:root_heart"),
     ("weltenbaum:root_heart", "weltenbaum:fruit_wild"),
     ("weltenbaum:root_heart", "weltenbaum:world_log"),
     ("weltenbaum:ring_4", "weltenbaum:fruit_lantern"),
@@ -82,17 +82,14 @@ EIGENE = [
     ("ars_nouveau:blue_archwood_sapling", "ars_nouveau:blue_archwood_log"),
     ("weltenbaum:fruit_gold ars_nouveau:source_gem amethyst_shard", "ars_nouveau:starbuncle_shards"),
     # Kapitel 6
-    ("miniplanet:nova_igniter miniplanet:core_tier_5", "miniplanet:star_remnant"),
-    ("ae2:dense_energy_cell lightning_rod sturmzucht:heart_tier_5", "himmelszucht:ewiger_funke"),
-    ("diamond lightning_rod sturmzucht:mast_mk2 stadtimglas:gearbox", "sturmzucht:mast_mk3"),
-    ("diamond amethyst_block glowstone miniplanet:laser_mk2 stadtimglas:lens", "miniplanet:laser_mk3"),
+    ("ae2:dense_energy_cell lightning_rod STROM", "himmelszucht:ewiger_funke"),
     ("schwarzesloch:dark_matter diamond_block ghast_tear schwarzesloch:ring_tier_3 stadtimglas:clockwork_heart",
      "schwarzesloch:ring_tier_4"),
     ("allthemodium:allthemodium_ingot allthemodium:vibranium_ingot allthemodium:unobtainium_ingot netherite_block "
      "advanced_ae:quantum_alloy_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
-    ("schwarzesloch:dark_matter miniplanet:star_remnant himmelszucht:ewiger_funke miniplanet:core_tier_5 "
+    ("schwarzesloch:dark_matter REST himmelszucht:ewiger_funke ROHSTOFF "
      "stadtimglas:masterpiece himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
-    ("industrialforegoing:plastic miniplanet:star_remnant iron_ore industrialforegoing:machine_frame_advanced "
+    ("industrialforegoing:plastic REST iron_ore industrialforegoing:machine_frame_advanced "
      "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]
 EIGENE += [("inselfang:harpoon", "inselfang:shard"), ("inselfang:drum_tier_6", "inselfang:sky_crystal"),
@@ -121,13 +118,14 @@ def voll(name):
     return name if ":" in name else M + name
 
 
-def planet(ordner, tags):
-    """Alle Erze je Kernstufe, samt dem, was beim Abbauen herausfällt."""
+def erze(weg, ordner, tags):
+    """Alle Erze je Stufe eines Rohstoff-Wegs, samt dem, was beim Abbauen herausfällt."""
+    mod, pfad = weg["erze"]
     dateien = [json.loads(p.read_text()) for p in
-               (Path(__file__).parent.parent / "overrides/kubejs/data").glob("*/planet_ores/*.json")]
-    for jar in Path(ordner).glob("miniplanet*.jar"):
+               (Path(__file__).parent.parent / "overrides/kubejs/data").glob(f"*/{pfad}/*.json")]
+    for jar in Path(ordner).glob(f"{mod}-*.jar"):
         with zipfile.ZipFile(jar) as z:
-            dateien += [json.loads(z.read(n)) for n in z.namelist() if re.search(r"/planet_ores/.*json$", n)]
+            dateien += [json.loads(z.read(n)) for n in z.namelist() if re.search(rf"^data/[^/]+/{pfad}/.*json$", n)]
     stufen = {}
     for datei in dateien:
         for erz in datei["ores"]:
@@ -233,39 +231,68 @@ def wachse(habe, rezepte):
             return
 
 
+def spiele(roh, strom, rezepte, stufen, laut):
+    """Geht das Questbuch mit einem Rohstoff- und einem Strom-Weg durch. Gibt die unerreichbaren Quests zurück."""
+    namen = {"STROM": strom["items"]["herz_5"], "ROHSTOFF": roh["items"]["kern_5"], "REST": roh["items"]["stern"]}
+    eigene = EIGENE + roh.get("rezepte", []) + strom.get("rezepte", [])
+    alle = rezepte + [([{voll(namen.get(x, x))} for x in e.split()], {voll(a)}) for e, a in eigene]
+    habe = set(map(voll, INSEL + MONSTER)) | {"minecraft:gravel"}
+    ergebnis = []
+    for kap in lade_kapitel():
+        kap_quests = [] if kap.weg and kap.weg["name"] not in (roh["name"], strom["name"]) else kap.quests
+        ergebnis.append((kap, list(kap_quests)))
+    fertig = set()
+    while True:
+        for stufe in range(1, 6):
+            if roh["items"][f"kern_{stufe}"] in habe:
+                habe |= stufen.get(stufe, set())
+        wachse(habe, alle)
+        neu = 0
+        for kap, offen in ergebnis:
+            for q in list(offen):
+                nach = [n in fertig for n in q["nach"]]
+                noetig = [a if isinstance(a, str) else a[0] for a in q["aufgaben"]]
+                wege = [w["meilensteine"].get(q["name"]) for w in (roh, strom)]
+                if q["art"] == "meilenstein" and not fertig & set(wege):
+                    continue
+                if (any(nach) if q["eine_reicht"] else all(nach)) and all(":" not in n or n in habe for n in noetig):
+                    offen.remove(q)
+                    fertig.add(q["name"])
+                    habe.update(voll(l if isinstance(l, str) else l[0]) for l in q["lohn"] if not isinstance(l, int) and l[0] != "stufe")
+                    neu += 1
+        if not neu:
+            break
+    fehlt = 0
+    for kap, offen in ergebnis:
+        offen = [q for q in offen if not q["name"].startswith("weg_")]
+        fehlt += len(offen)
+        if laut or offen:
+            print(f"  {kap.titel}: {len(offen)} von {len(kap.quests)} fehlen")
+        for q in offen:
+            noetig = [a if isinstance(a, str) else a[0] for a in q["aufgaben"]]
+            noetig = [n for n in noetig if ":" in n and n not in habe]
+            print(f"    FEHLT {q['name']}: {', '.join(noetig)} nach {[n for n in q['nach'] if n not in fertig]}")
+            for n in noetig:
+                for ein, aus in alle:
+                    if n in aus:
+                        print("       braucht", [sorted(e)[:3] for e in ein if not e & habe][:5])
+    return fehlt
+
+
 def main():
     daten = json.loads(Path(sys.argv[1]).read_text())
     tags = {t: v for t, v in daten["tags"].items()}
     ergaenze_tags(sys.argv[2], daten["recipes"].values(), tags)
     rezepte = [zerlege(json.loads(r), tags) for r in daten["recipes"].values()]
     rezepte = [(e, a) for e, a in rezepte if e and a]
-    rezepte += [([{voll(x)} for x in e.split()], {voll(a)}) for e, a in EIGENE]
-    stufen = planet(sys.argv[2], tags)
-    habe = set(map(voll, INSEL + MONSTER)) | stufen.get(1, set()) | set(map(voll, ["sand", "gravel", "netherrack"]))
-    wachse(habe, rezepte)
     fehlt = 0
-    for kap in lade_kapitel():
-        for runde in range(8):
-            for stufe in range(2, 6):
-                if f"miniplanet:core_tier_{stufe}" in habe:
-                    habe |= stufen.get(stufe, set())
-            offen = []
-            for q in kap.quests:
-                noetig = [a if isinstance(a, str) else a[0] for a in q["aufgaben"]]
-                noetig = [n for n in noetig if ":" in n and n not in habe]
-                if noetig:
-                    offen.append((q["titel"], noetig))
-                else:
-                    habe.update(l if isinstance(l, str) else l[0] for l in q["lohn"] if not isinstance(l, int))
-            wachse(habe, rezepte)
-        print(f"{kap.titel}: {len(kap.quests) - len(offen)} von {len(kap.quests)} erreichbar")
-        for titel, noetig in offen:
-            print(f"  FEHLT {titel}: {', '.join(noetig)}")
-            for n in noetig:
-                for ein, aus in rezepte:
-                    if n in aus:
-                        print("     braucht", [sorted(e)[:3] for e in ein if not e & habe][:5])
-        fehlt += len(offen)
+    for roh in [w for w in lade_wege() if w["art"] == "rohstoff"]:
+        stufen = erze(roh, sys.argv[2], tags)
+        for strom in [w for w in lade_wege() if w["art"] == "strom"]:
+            print(f"{roh['titel']} + {strom['titel']}")
+            zahl = spiele(roh, strom, rezepte, stufen, "-v" in sys.argv)
+            print(f"  {'alles erreichbar' if not zahl else f'{zahl} Quests unerreichbar'}")
+            fehlt += zahl
     return 1 if fehlt else 0
 
 

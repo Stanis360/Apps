@@ -8,7 +8,7 @@
 		id: "spiegelinsel:mirror"
 	}
 	id: "4DDD9065098243E5"
-	order_index: 7
+	order_index: 9
 	quest_links: [ ]
 	quests: [
 		{
@@ -567,7 +567,7 @@
 			]
 			dependencies: [
 				"332A02EE4A739A19"
-				"506B9751BE48942F"
+				"3A97F325EF1A5E47"
 			]
 		}
 		{

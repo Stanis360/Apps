@@ -10,7 +10,7 @@ def kapitel(Kapitel):
         """, "ende4", [("minecraft:bone_meal", 64), ("minecraft:water_bucket", 1), 100], "ziel")
     q("baum_steht", "Gießen und warten", 2, 0, [("haken", "Mein Weltenbaum steht")], """
         Ein Wassereimer auf das Herz, Kompost ins Menü. Nach gut einer halben Minute steht der kleine Baum.
-        Wasser in der Nähe gießt von allein, dein Sturmkessel auch.
+        Wasser in der Nähe gießt von allein, ein Sturmkessel auch.
         """, "wurzelherz", [("minecraft:bone_meal", 32), 40], "haupt", "weltenbaum:leaves_wild")
     q("wildfrucht", "Reif", 4, 0, [("weltenbaum:fruit_wild", 16)], """
         Reife Früchte leuchten. Pflück sie einzeln oder klick schleichend auf das Herz, dann fallen alle auf einmal.
@@ -63,9 +63,6 @@ def kapitel(Kapitel):
     q("sternfrucht", "Smaragd und Stern", 18, 2, [("weltenbaum:fruit_emerald", 8), ("weltenbaum:fruit_star", 4)], """
         Wild und Gold ergeben Smaragd, Ender und Smaragd ergeben Stern. Sternfrüchte reifen langsam, aber in ihnen stecken Nethersterne.
         """, "jahresring5", [("minecraft:emerald_block", 8), 150], "haupt")
-    q("planetfrucht", "Der Planet kostet", 20, 2, [("haken", "Der Planet hat eine Sternfrucht bekommen")], """
-        Klick mit einer Stern- oder Morgenrotfrucht auf den Planeten-Anker. Er bringt danach für immer 3 % mehr Erz, bis zu zehnmal.
-        """, "sternfrucht", [("weltenbaum:fruit_star", 1), 120], symbol="miniplanet:anchor")
     q("jahresring6", "So groß wie die Insel", 20, 4, ["weltenbaum:ring_6"], """
         28.000 Blöcke, zwölf Äste. Von der Krone aus siehst du alles, was du gebaut hast.
         """, "sternfrucht", [("weltenbaum:fruit_star", 4), 400], "probe")
@@ -130,7 +127,7 @@ def kapitel(Kapitel):
         """, "krone_regnet", [("minecraft:amethyst_block", 8), 200], "haupt")
     q("sanduhr", "Die Sanduhr", 20, -6, [("haken", "Eine Sanduhr dreht die Zeit schneller")], """
         Zwei Kreise, die sich einen Stern teilen. Goldene Sanduhren treiben Maschinen an, violette Monster-Spawner.
-        Planet, Sturm und Stadt lassen sich davon nicht hetzen.
+        Die Stadt und deine Strom- und Rohstoff-Wege lassen sich davon nicht hetzen.
         """, "krone_regnet", [("minecraft:clock", 4), 100], symbol="minecraft:clock")
     q("inselzauber", "Eine Insel aus dem Nichts", 18, -6, [("haken", "Mit dem Drachen eine Insel erschaffen")], """
         Ein Kreis mit einem Schweif. Ziel mit dem Stab ins Leere, und dort steht neues Land.
@@ -165,6 +162,6 @@ def kapitel(Kapitel):
         """, "zauberaltar", [("ars_nouveau:source_gem_block", 4), 120])
 
     q("ende5", "Bis zur Krone", 24, 0, [("weltenbaum:fruit_star", 8), ("minecraft:netherite_ingot", 8)], """
-        Unter dir die Insel, über dir der Planet. Von hier oben sieht er klein aus, fast wie etwas, das man anzünden könnte.
+        Unter dir die Insel, über dir nur noch Sterne. Von hier oben sehen sie nah aus, fast wie etwas, das man selbst anzünden könnte.
         """, ["kronenfrucht", "sternfrucht", "krone_regnet"], [("minecraft:tnt", 32), ("minecraft:netherite_block", 1), 800], "ziel")
     return k

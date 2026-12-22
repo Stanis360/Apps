@@ -1,5 +1,5 @@
 {
-	autofocus_id: "40263FF7E6DDDB61"
+	autofocus_id: "7653E210D0CF73F5"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "sterne"
@@ -12,24 +12,22 @@
 	quest_links: [ ]
 	quests: [
 		{
-			id: "40263FF7E6DDDB61"
-			shape: "hexagon"
-			size: 2.0d
+			id: "7653E210D0CF73F5"
+			shape: "pentagon"
+			size: 1.75d
 			x: 0.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "055E4F3A938F92A7"
-					item: {
-						count: 1
-						id: "miniplanet:core_tier_5"
-					}
-					type: "item"
+					id: "3D9C53F4C17D2FA3"
+					stage: "himmelszucht_roh5"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "0B8E6F9E16CFAE55"
+					id: "1F46F241D5321D33"
 					item: {
 						count: 1
 						id: "minecraft:diamond_block"
@@ -38,7 +36,7 @@
 					count: 2
 				}
 				{
-					id: "4EC7ED35D236498D"
+					id: "3A79E2B6A1305157"
 					type: "xp"
 					xp: 300
 				}
@@ -46,6 +44,46 @@
 			dependencies: [
 				"1CF3BD28C312E333"
 			]
+			icon: {
+				id: "minecraft:netherite_block"
+			}
+		}
+		{
+			id: "3220DD71D9BEDBE3"
+			shape: "pentagon"
+			size: 1.75d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7505DBFBDD640FDF"
+					stage: "himmelszucht_stern"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "021CAD81275279D7"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "6E1CC8EB242E9CB1"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"0DF45A37E7DA48B1"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
 		}
 		{
 			id: "0DF45A37E7DA48B1"
@@ -80,151 +118,7 @@
 				}
 			]
 			dependencies: [
-				"40263FF7E6DDDB61"
-			]
-		}
-		{
-			id: "69326B9353295D3F"
-			shape: "square"
-			size: 1.25d
-			x: 2.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "5BBEDBAAE8DE29A7"
-					item: {
-						count: 1
-						id: "miniplanet:laser_mk4"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "7BEDED48613AA53B"
-					item: {
-						count: 1
-						id: "miniplanet:fortune_lens"
-					}
-					type: "item"
-					count: 3
-				}
-				{
-					id: "6C4E293B2C860BCF"
-					type: "xp"
-					xp: 200
-				}
-			]
-			dependencies: [
-				"40263FF7E6DDDB61"
-			]
-		}
-		{
-			id: "217874FB0A963F5B"
-			shape: "square"
-			size: 1.25d
-			x: 4.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "0D140680D1AA2F91"
-					item: {
-						count: 1
-						id: "miniplanet:nova_igniter"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "22DF85C1DBA9BAA9"
-					item: {
-						count: 1
-						id: "minecraft:totem_of_undying"
-					}
-					type: "item"
-				}
-				{
-					id: "508C01019DBEC2D5"
-					type: "xp"
-					xp: 150
-				}
-			]
-			dependencies: [
-				"0DF45A37E7DA48B1"
-			]
-		}
-		{
-			id: "052D7A2E23EFD557"
-			shape: "hexagon"
-			size: 2.0d
-			x: 6.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "6C99E4FC3523BFAB"
-					item: {
-						count: 1
-						id: "miniplanet:star_remnant"
-					}
-					type: "item"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "60DE084F959ED5C9"
-					item: {
-						count: 1
-						id: "minecraft:firework_rocket"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "2F946777BAF6207D"
-					type: "xp"
-					xp: 1000
-				}
-			]
-			dependencies: [
-				"217874FB0A963F5B"
-			]
-		}
-		{
-			id: "281382652DFF94EF"
-			shape: "square"
-			size: 1.25d
-			x: 8.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "4F2F9E3FA3833533"
-					item: {
-						count: 1
-						id: "miniplanet:moon_crystal"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "6AE1EDD6CF194DDF"
-					item: {
-						count: 1
-						id: "minecraft:amethyst_block"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "1BFDF1480459CC3D"
-					type: "xp"
-					xp: 200
-				}
-			]
-			dependencies: [
-				"052D7A2E23EFD557"
+				"7653E210D0CF73F5"
 			]
 		}
 		{
@@ -268,81 +162,8 @@
 				}
 			]
 			dependencies: [
-				"281382652DFF94EF"
+				"3220DD71D9BEDBE3"
 			]
-		}
-		{
-			id: "1C539B38E443805F"
-			shape: "circle"
-			size: 1.0d
-			x: 8.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "1731FE1D95E2FD17"
-					type: "checkmark"
-				}
-			]
-			rewards: [
-				{
-					id: "79AC68F133EB09E1"
-					item: {
-						count: 1
-						id: "miniplanet:star_remnant"
-					}
-					type: "item"
-				}
-				{
-					id: "5C3CC7DD3D3EC219"
-					type: "xp"
-					xp: 400
-				}
-			]
-			dependencies: [
-				"052D7A2E23EFD557"
-			]
-			icon: {
-				id: "miniplanet:nova_igniter"
-			}
-			optional: true
-		}
-		{
-			id: "055EDEF54A8ABDFB"
-			shape: "diamond"
-			size: 1.25d
-			x: 10.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "555C81EB0A32A229"
-					item: {
-						count: 1
-						id: "miniplanet:star_plate"
-					}
-					type: "item"
-					count: 8L
-				}
-			]
-			rewards: [
-				{
-					id: "2AF1B7984E257017"
-					item: {
-						count: 1
-						id: "miniplanet:shell_cooler"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "1CC5090957F97C29"
-					type: "xp"
-					xp: 200
-				}
-			]
-			dependencies: [
-				"1C539B38E443805F"
-			]
-			optional: true
 		}
 		{
 			id: "298257D25297D977"
@@ -386,7 +207,7 @@
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"3220DD71D9BEDBE3"
 			]
 			optional: true
 		}
@@ -423,7 +244,7 @@
 				}
 			]
 			dependencies: [
-				"40263FF7E6DDDB61"
+				"7653E210D0CF73F5"
 			]
 		}
 		{
@@ -681,11 +502,7 @@
 			tasks: [
 				{
 					id: "73A98B1952AA7539"
-					item: {
-						count: 1
-						id: "miniplanet:star_remnant"
-					}
-					type: "item"
+					type: "checkmark"
 				}
 			]
 			rewards: [
@@ -696,8 +513,11 @@
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"3220DD71D9BEDBE3"
 			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
 			hide_dependency_lines: true
 		}
 		{
@@ -724,7 +544,7 @@
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"3220DD71D9BEDBE3"
 			]
 			hide_dependency_lines: true
 		}
@@ -852,7 +672,7 @@
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"3220DD71D9BEDBE3"
 			]
 			hide_dependency_lines: true
 		}
@@ -880,7 +700,7 @@
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"3220DD71D9BEDBE3"
 			]
 			hide_dependency_lines: true
 		}
@@ -1024,7 +844,7 @@
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"3220DD71D9BEDBE3"
 			]
 			hide_dependency_lines: true
 		}
@@ -1045,7 +865,7 @@
 					id: "317BC4DEEA3EF931"
 					item: {
 						count: 1
-						id: "miniplanet:star_remnant"
+						id: "minecraft:nether_star"
 					}
 					type: "item"
 					count: 4

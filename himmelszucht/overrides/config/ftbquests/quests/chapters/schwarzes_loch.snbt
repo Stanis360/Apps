@@ -1323,61 +1323,58 @@
 			optional: true
 		}
 		{
-			id: "2AFB227A64C3BE13"
-			shape: "hexagon"
-			size: 2.0d
+			id: "02B1D5D0B60E9ED1"
+			shape: "pentagon"
+			size: 1.75d
+			x: 24.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "3AAB46E7632DD46D"
+					stage: "himmelszucht_strom4"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "60B65DBAE3FFF51B"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "5AB0BF4FEBC0ABBB"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"71AF6702D2A4332D"
+			]
+			icon: {
+				id: "minecraft:diamond_block"
+			}
+		}
+		{
+			id: "2EA929CCBD2E5B81"
+			shape: "pentagon"
+			size: 1.75d
 			x: 24.0d
 			y: -2.0d
 			tasks: [
 				{
-					id: "390D78E335C7737D"
-					item: {
-						count: 1
-						id: "sturmzucht:heart_tier_5"
-					}
-					type: "item"
+					id: "5C77F0EA1C03A2F3"
+					stage: "himmelszucht_strom5"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "7CEEBADDD079804B"
-					item: {
-						count: 1
-						id: "minecraft:lightning_rod"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "575946A2F7060915"
-					type: "xp"
-					xp: 300
-				}
-			]
-			dependencies: [
-				"4CE2287965E612AB"
-			]
-		}
-		{
-			id: "6DA4FBE43DEC5179"
-			shape: "square"
-			size: 1.25d
-			x: 26.0d
-			y: -2.0d
-			tasks: [
-				{
-					id: "6910D87C5E3372CB"
-					item: {
-						count: 1
-						id: "sturmzucht:mast_mk4"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "742566B2E23C8027"
+					id: "6839C62FADC8D871"
 					item: {
 						count: 1
 						id: "minecraft:netherite_ingot"
@@ -1386,14 +1383,18 @@
 					count: 2
 				}
 				{
-					id: "264D83B89F1F09F5"
+					id: "08C41761A653AC05"
 					type: "xp"
-					xp: 150
+					xp: 300
 				}
 			]
 			dependencies: [
 				"4CE2287965E612AB"
+				"02B1D5D0B60E9ED1"
 			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
 		}
 		{
 			id: "60558A3D800D0D41"
@@ -1415,9 +1416,10 @@
 					id: "27E4DF7CB700ABFF"
 					item: {
 						count: 1
-						id: "miniplanet:moon_moss"
+						id: "minecraft:moss_block"
 					}
 					type: "item"
+					count: 16L
 				}
 			]
 			rewards: [
@@ -1446,7 +1448,7 @@
 				}
 			]
 			dependencies: [
-				"2AFB227A64C3BE13"
+				"2EA929CCBD2E5B81"
 				"4D7426706671337B"
 			]
 		}

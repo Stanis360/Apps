@@ -23,7 +23,7 @@ def kapitel(Kapitel):
         """, "auftrag", [("minecraft:glass", 32), ("minecraft:emerald", 4), 80], "haupt", "minecraft:glass")
     q("getriebe", "Winzgetriebe", 6, -1, [("stadtimglas:gearbox", 4)], """
         So feine Zahnräder schafft keine Maschine. Die Stadt baut sie unter &bAufträge&r aus Eisen, Kupfer, Gold und Redstone.
-        Ohne sie gibt es keinen Mast Mk3.
+        Ohne sie kommt deine Stromquelle nicht über die zweite Stufe hinaus.
         """, "kleinstadt", [("minecraft:copper_ingot", 32), 60], "haupt")
     q("park", "Ein bisschen Grün", 6, 2, [("haken", "Park neben Wohnhäusern")], """
         Zufriedene Leute arbeiten schneller. Ein Park wirkt auf Häuser bis zwei Plätze weiter.
@@ -45,7 +45,7 @@ def kapitel(Kapitel):
         80 Einwohner. Ab hier holt die Schmelzhütte die Hälfte mehr aus rohem Erz, und ein Fach fasst über 16.000 Stück.
         """, "kleinstadt", [("minecraft:diamond", 8), ("minecraft:gold_block", 2), 150], "ziel", "stadtimglas:city")
     q("linse", "Winzlinsen", 10, -1, [("stadtimglas:lens", 2)], """
-        Glas, Amethyst, Quarz und ein Diamant, geschliffen von sehr kleinen Händen. Eine davon steckt im nächsten Bohrlaser.
+        Glas, Amethyst, Quarz und ein Diamant, geschliffen von sehr kleinen Händen. Ohne sie wird dein Rohstoff-Weg nicht mehr schneller.
         """, "stadt3", [("minecraft:amethyst_shard", 16), 80], "haupt")
     q("grossstadt", "Großstadt", 10, 2, [("haken", "Zur Großstadt ausgebaut")], """
         250 Einwohner unter 9 x 9 Blöcken Glas. Nachts lohnt sich der Blick von oben.
@@ -54,10 +54,10 @@ def kapitel(Kapitel):
 
     # --- AE2 --------------------------------------------------------------
     q("certus", "Kristalle für den Speicher", 10, -4, [("ae2:certus_quartz_crystal", 32)], """
-        Certusquarz wächst als Block auf dem Planeten: Hitze 8, Druck 72, Kernstufe 2. Ein Block ergibt vier Kristalle.
+        Dein Rohstoff-Weg bringt Certusquarz ab der zweiten Stufe als ganze Blöcke. Ein Block ergibt vier Kristalle.
         """, "stadt", [("ae2:certus_quartz_crystal", 16), 30], "haupt")
     q("himmelsstein", "Stein aus dem Himmel", 10, -6, [("ae2:sky_stone_block", 16)], """
-        Normalerweise steckt er in Meteoriten. Bei dir wächst er: Hitze 4, Druck 90.
+        Normalerweise steckt er in Meteoriten. Bei dir liefert ihn dein Rohstoff-Weg.
         """, "certus", [("ae2:sky_stone_block", 8), 30])
     q("lader", "Unter Spannung", 12, -4, ["ae2:charger", ("ae2:charged_certus_quartz_crystal", 8)], """
         Der Lader nimmt Strom direkt vom Flux-Punkt. Ein Kristall hinein, kurz warten, geladen heraus.
@@ -125,7 +125,7 @@ def kapitel(Kapitel):
         Baut acht Muster gleichzeitig.
         """, "exmuster", [("ae2:speed_card", 2), 60])
     q("bruchsteinzelle", "Unendlich Bruchstein", 28, -6, ["extendedae:infinity_cobblestone_cell"], """
-        Eine Zelle, die nie leer wird. Mit einem Exportbus am Anker hat dein Planet nie wieder Hunger.
+        Eine Zelle, die nie leer wird. Mit einem Exportbus versorgt sie alles, was bei dir Stein frisst.
         """, "exgravur", [("extendedae:infinity_water_cell", 1), 150], "probe")
 
     # --- Industrial Foregoing ---------------------------------------------
@@ -145,38 +145,15 @@ def kapitel(Kapitel):
         Macht Bruchstein aus Wasser und Lava und mahlt ihn gleich weiter zu Kies und Sand.
         """, "auflösung", [("minecraft:glass", 32), 60])
 
-    # --- Planet und Sturm wachsen mit --------------------------------------
-    q("monde", "Ein Mond geht auf", 12, 0, ["miniplanet:orbit_station"], """
-        Ab Kernstufe 3 kannst du deinem Planeten Monde geben. Die Orbitstation kommt in die Nähe des Ankers, eine Kiste daneben.
-        """, ["stadt3", "kern3"], [("minecraft:amethyst_block", 2), 80], "haupt")
-    q("moosmond", "Der Moosmond", 14, 1, ["miniplanet:moon_moss"], """
-        Bringt Samen, Setzlinge, Ton und Schleim und füttert nebenbei den Planeten.
-        """, "monde", [("minecraft:slime_ball", 16), 60])
-    q("eismond", "Der Eismond", 14, 0, ["miniplanet:moon_ice"], """
-        Bringt Eis, Lapis, Diamanten und Schätze aus dem Meer. Deine Laser werden mit jeder Stufe schneller.
-        """, "monde", [("minecraft:prismarine_shard", 8), 60])
-    q("glutmond", "Der Glutmond", 14, -1, ["miniplanet:moon_ember"], """
-        Bringt Lohenstaub, Glowstone und Netherwarzen, ganz ohne Nether.
-        """, "monde", [("minecraft:blaze_rod", 4), 60])
-    q("schale", "Eine Schale um den Planeten", 16, 2, ["miniplanet:shell_controller", ("miniplanet:copper_plate", 32)], """
-        Die Schalensteuerung kommt direkt neben den Anker. Heiße Planeten geben viel mehr Strom als kalte.
-        Offen lässt sie die Laser durch, geschlossen bringt sie mehr. Ab 75 Grad überhitzt sie.
-        """, "monde", [("miniplanet:shell_cooler", 1), 80])
-    q("laser3", "Bohrlaser Mk3", 16, 0, ["miniplanet:laser_mk3"], """
-        Diamant, Amethyst, Glowstone und eine Winzlinse aus deiner Stadt.
-        """, ["monde", "linse"], [("minecraft:glowstone", 8), 60], "haupt")
-    q("superzelle", "Die Superzelle", 18, 1, [("sturmzucht:mast_mk3", 2)], """
-        Setz das dritte Sturmherz ein und stell Masten Mk3 dazu, in jedem steckt ein Winzgetriebe. Sie halten 20 Mio. FE pro Blitz aus.
-        Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick.
-        """, ["laser3", "ende2"], [("minecraft:quartz_block", 16), 120], "ziel")
-    q("kern4", "Kernstufe 4: Kristall", 20, 0, ["miniplanet:core_tier_4"], """
-        Noch mehr Fläche, noch seltenere Erze. Ab jetzt findest du auch antiken Schrott.
-        """, "laser3", [("minecraft:diamond_block", 1), 200], "ziel")
-    q("ring", "Ein Ring aus Stein", 22, 1, [("miniplanet:ring_segment", 8)], """
-        Bis zu 16 Segmente passen in die Orbitstation und liefern zufällige Erze.
-        """, "kern4", [("miniplanet:ring_segment", 4), 100])
+    # --- Rohstoffe und Strom wachsen mit -----------------------------------
+    k.meilenstein("strom3", "Strom im Überfluss", 14, 0, """
+        Dritte Stufe, rund 25.000 FE pro Tick. In der nächsten Ausbaustufe steckt ein Winzgetriebe aus deiner Stadt.
+        """, "getriebe", [("minecraft:quartz_block", 16), 120], "stadtimglas:gearbox")
+    k.meilenstein("roh4", "Was die Tiefe hergibt", 18, 0, """
+        Vierte Stufe. Ab jetzt findest du auch antiken Schrott.
+        """, ["linse", "strom3"], [("minecraft:diamond_block", 1), 200], "minecraft:ancient_debris")
     q("ende3", "Etwas zieht dich an", 26, -1, [("ae2:item_storage_cell_16k", 1), ("ae2:calculation_processor", 64)], """
-        Die Stadt baut, das Netz merkt sich alles, und über dir kreisen Monde. Nur Beute von Monstern sammelst du noch von Hand.
+        Die Stadt baut, das Netz merkt sich alles, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand.
         Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon.
-        """, ["stadt_im_netz", "kern4", "superzelle"], [("minecraft:ender_pearl", 16), ("minecraft:experience_bottle", 64), 400], "ziel")
+        """, ["stadt_im_netz", "roh4", "strom3"], [("minecraft:ender_pearl", 16), ("minecraft:experience_bottle", 64), 400], "ziel")
     return k

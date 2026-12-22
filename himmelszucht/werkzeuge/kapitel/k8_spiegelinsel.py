@@ -46,14 +46,14 @@ def kapitel(Kapitel):
         Ein &bLesepult&r kopiert Seltenes gegen Schimmer: verzauberte Bücher, Totems, Schmiedevorlagen. Das Original bleibt.
         """, ["entzaubern", "rahmen2"], [("minecraft:name_tag", 2), 150], symbol="minecraft:lectern")
     q("verdichten", "Blitze zu Schimmer", 8, -2, [("haken", "Strom zu Schimmer verdichtet")], """
-        &bBlitzableiter&r machen aus überschüssigem Strom Schimmer. Dein Sturm hat bestimmt etwas übrig.
+        &bBlitzableiter&r machen aus überschüssigem Strom Schimmer. Davon hast du bestimmt etwas übrig.
         """, "abschreiben", [("minecraft:lightning_rod", 4), 100], symbol="minecraft:lightning_rod")
     q("tiefenglas", "Tiefenglas", 10, 0, [("spiegelinsel:deep_glass", 4)], """
         Leg viel zum Zerlegen hinein und lass den Spiegel arbeiten. Alte Bohrlaser und Rohre sind dankbares Futter.
         """, "rahmen3", [("spiegelinsel:shard", 16), 200], "haupt")
     q("rahmen4", "Weltenspiegel", 12, 0, ["spiegelinsel:frame_tier_4"], """
         32 Blöcke weit und fast 7.000 Umkehrungen in der Minute. Jetzt passt auch deine ganze Werkhalle unter die Insel.
-        """, ["tiefenglas", "kern4"], [("minecraft:diamond_block", 1), 300], "ziel")
+        """, ["tiefenglas", "roh4"], [("minecraft:diamond_block", 1), 300], "ziel")
     q("zwillingsspiegel", "Zwei Spiegel, ein Bild", 12, -2, ["spiegelinsel:twin_mirror"], """
         Jeder Zwillingsspiegel macht alles noch einmal anderthalbmal so schnell. In jedem steckt ein Netherstern.
         """, ["rahmen4", "netherstern"], [("spiegelinsel:deep_glass", 2), 400])

@@ -1,22 +1,6 @@
 // Jede eigene Mod gehört zu einem Kapitel. Ihre Einstiegsblöcke brauchen deshalb etwas aus dem Kapitel davor.
+// Was von den gewählten Wegen kommt, steht hier nur als Tag, siehe werkzeuge/wege/.
 ServerEvents.recipes(event => {
-  // Kapitel 3: Mast und Laser der dritten Stufe brauchen Teile, die nur die Stadt bauen kann.
-  event.remove({ id: 'sturmzucht:mast_mk3' })
-  event.shaped('sturmzucht:mast_mk3', ['DRD', 'DMD', 'DGD'], {
-    D: '#c:gems/diamond',
-    R: 'minecraft:lightning_rod',
-    M: 'sturmzucht:mast_mk2',
-    G: 'stadtimglas:gearbox'
-  }).id('himmelszucht:mast_mk3')
-  event.remove({ id: 'miniplanet:laser_mk3' })
-  event.shaped('miniplanet:laser_mk3', ['DAD', 'GLG', 'DSD'], {
-    D: '#c:gems/diamond',
-    A: 'minecraft:amethyst_block',
-    G: 'minecraft:glowstone',
-    L: 'miniplanet:laser_mk2',
-    S: 'stadtimglas:lens'
-  }).id('himmelszucht:laser_mk3')
-
   // Kapitel 4: Das Loch braucht Materie, die ein ME-System zusammengepresst hat.
   event.remove({ id: 'schwarzesloch:hole' })
   event.shaped('schwarzesloch:hole', ['OPO', 'MGM', 'OOO'], {
@@ -35,13 +19,13 @@ ServerEvents.recipes(event => {
     H: 'stadtimglas:clockwork_heart'
   }).id('himmelszucht:haltering_4')
 
-  // Kapitel 5: Dunkle Materie aus dem Loch und Moos vom Mond wecken den Weltenbaum.
+  // Kapitel 5: Dunkle Materie aus dem Loch und Moos wecken den Weltenbaum.
   event.remove({ id: 'weltenbaum:root_heart' })
   event.shaped('weltenbaum:root_heart', ['SBS', 'DMD', 'SBS'], {
     S: '#minecraft:saplings',
     B: 'minecraft:bone_block',
     D: 'schwarzesloch:dark_matter',
-    M: 'miniplanet:moon_moss'
+    M: 'minecraft:moss_block'
   }).id('himmelszucht:wurzelherz')
 
   event.remove({ id: 'sternweber:star_loom' })
@@ -73,7 +57,7 @@ ServerEvents.recipes(event => {
   event.shaped('himmelszucht:ewiger_funke', ['EBE', 'BHB', 'EBE'], {
     E: 'ae2:dense_energy_cell',
     B: 'minecraft:lightning_rod',
-    H: 'sturmzucht:heart_tier_5'
+    H: '#himmelszucht:strom_stufe_5'
   }).id('himmelszucht:ewiger_funke')
 
   event.shaped('himmelszucht:sternenlegierung', ['APA', 'VQU', 'NAN'], {
@@ -85,10 +69,10 @@ ServerEvents.recipes(event => {
     P: 'sternweber:star_prism'
   }).id('himmelszucht:sternenlegierung')
 
-  // Der Erz-Bohrlaser kommt mit der ersten Supernova zurück.
+  // Der Erz-Bohrlaser kommt zurück, sobald ein Rohstoff-Weg ganz zu Ende gespielt ist.
   event.shaped('industrialforegoing:ore_laser_base', ['PSP', 'EME', 'GRG'], {
     P: '#c:plastics',
-    S: 'miniplanet:star_remnant',
+    S: '#himmelszucht:himmelsrest',
     E: '#c:ores/iron',
     M: '#industrialforegoing:machine_frame/advanced',
     G: '#c:gears/diamond',
@@ -98,9 +82,9 @@ ServerEvents.recipes(event => {
   event.remove({ id: 'miniplanet:star_cradle' })
   event.shaped('miniplanet:star_cradle', ['DSD', 'FKM', 'LCL'], {
     D: 'schwarzesloch:dark_matter',
-    S: 'miniplanet:star_remnant',
+    S: '#himmelszucht:himmelsrest',
     F: 'himmelszucht:ewiger_funke',
-    K: 'miniplanet:core_tier_5',
+    K: '#himmelszucht:rohstoff_stufe_5',
     M: 'stadtimglas:masterpiece',
     L: 'himmelszucht:sternenlegierung',
     C: '#himmelszucht:kronenfruechte'

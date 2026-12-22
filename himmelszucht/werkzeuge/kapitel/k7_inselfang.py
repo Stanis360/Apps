@@ -8,7 +8,7 @@ def kapitel(Kapitel):
 
     q("winde", "Da draußen treibt etwas", 0, 0, ["inselfang:winch"], """
         Eine Kettenwinde an den Rand der Insel, Blick nach draußen. Vor ihr brauchst du etwa 40 Blöcke freie Luft.
-        Stell sie nicht dorthin, wo dein Planet wächst oder der Sturm steht.
+        Stell sie nicht dorthin, wo über deiner Insel schon etwas anderes schwebt.
         """, "eisen", [("minecraft:chain", 4), 30], "ziel")
     q("harpune", "Zielwasser", 2, 0, ["inselfang:harpoon", ("fort", "inselfang:first_catch")], """
         Ziel mit der Harpune auf eine treibende Insel und klick rechts. Oder such dir im Menü der Winde unter &bHimmel&r eine aus.
@@ -55,8 +55,8 @@ def kapitel(Kapitel):
         Berühr das Herz einer Netherinsel. Lohenruten, Quarz und Netherwarzen kommen danach von selbst.
         """, "trommel4", [("minecraft:blaze_rod", 4), 150], symbol="minecraft:netherrack")
     q("trommel5", "Bis ans Ende", 12, -1, ["inselfang:drum_tier_5"], """
-        Antiker Schrott steckt ab Kernstufe 4 im Planeten. Endinseln bringen Enderperlen, Chorusfrüchte und Shulkerschalen.
-        """, ["trommel4", "kern4"], [("minecraft:ender_pearl", 16), 250], "haupt")
+        Antiker Schrott steckt ab Stufe 4 in jedem Rohstoff-Weg. Endinseln bringen Enderperlen, Chorusfrüchte und Shulkerschalen.
+        """, ["trommel4", "roh4"], [("minecraft:ender_pearl", 16), 250], "haupt")
     q("endherz", "Am Ende angekommen", 14, 0, [("fort", "inselfang:end")], """
         Auf den großen Endinseln liegt ein Schiff vor Anker.
         """, "trommel5", [("minecraft:chorus_fruit", 16), 250], symbol="minecraft:end_stone")

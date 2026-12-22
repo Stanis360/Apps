@@ -2,6 +2,9 @@
 
 Aufruf: python3 werkzeuge/questbuch.py [items.json]
 Mit einer Liste aller Item-Ids prüft das Skript auch, ob es jedes Item im Pack gibt.
+
+Rohstoffe und Strom kommen aus austauschbaren Wegen (werkzeuge/wege/). Jeder Weg bringt sein eigenes Kapitel mit
+und sagt, welche seiner Quests welchen Meilenstein im Hauptweg erfüllt. Wie man einen dazunimmt, steht im README.
 """
 import hashlib
 import importlib.util
@@ -18,7 +21,13 @@ FORMEN = {
     "neben": ("circle", 1.0),
     "info": ("gear", 1.0),
     "probe": ("diamond", 1.25),
+    "wahl": ("octagon", 1.75),
+    "meilenstein": ("pentagon", 1.75),
 }
+TAGS = HIER.parent / "overrides/kubejs/data/himmelszucht/tags/item"
+WEGLISTE = HIER.parent / "overrides/kubejs/startup_scripts/wege.js"
+# Welche Items eines Wegs in welchen Sammel-Tag gehören. Rezepte des Packs benutzen nur diese Tags.
+WEG_TAGS = {"kern_5": "rohstoff_stufe_5", "stern": "himmelsrest", "herz_5": "strom_stufe_5"}
 
 
 def kennung(*teile):
@@ -31,6 +40,28 @@ class Kapitel:
     def __init__(self, name, titel, untertitel, symbol, gruppe):
         self.name, self.titel, self.untertitel = name, titel, untertitel
         self.symbol, self.gruppe, self.quests = symbol, gruppe, []
+        self.weg = None
+
+    def wahl(self, art, titel, x, y, text, nach, lohn=10):
+        """Die Frage nach dem Weg. Daneben steht für jeden Weg dieser Art eine Quest zum Abhaken."""
+        self.quest(f"wahl_{art}", titel, x, y, [("haken", "Verstanden")], text, nach, [lohn], "info",
+                   "minecraft:compass")
+        wege = [w for w in lade_wege() if w["art"] == art]
+        for nr, weg in enumerate(wege):
+            self.quest(f"weg_{weg['name']}", weg["titel"], x + 2, y + nr - (len(wege) - 1) / 2,
+                       [("haken", "Diesen Weg gehe ich")], weg["text"], nach, weg.get("lohn", ()), "wahl",
+                       weg["symbol"], unter=weg["unter"])
+
+    def meilenstein(self, name, titel, x, y, text, nach, lohn, symbol):
+        """Erfüllt sich selbst, sobald irgendein Weg so weit ist.
+
+        Die passende Quest im Kapitel des Wegs vergibt dafür unsichtbar eine Stufe an das Team.
+        nach ist die Quest davor oder "rohstoff" bzw. "strom" für die Wahl selbst.
+        Eine Quest ganz ohne Aufgabe ginge nicht: FTB Quests hält sie sofort für erledigt.
+        """
+        wege = [f"weg_{w['name']}" for w in lade_wege() if w["art"] == nach] if nach in ("rohstoff", "strom") else nach
+        self.quest(name, titel, x, y, [("stufe", name)], text, wege, lohn, "meilenstein", symbol,
+                   eine_reicht=nach is not wege)
 
     def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
               eine_reicht=False, versteckt=False, ohne_linie=False):
@@ -73,6 +104,9 @@ def aufgabe(kap, quest, nr, roh, sprache):
         return {"advancement": roh[1], "criterion": "", "id": ident, "type": "advancement"}
     if roh[0] == "jagd":
         return {"entity": roh[1], "id": ident, "type": "kill", "value": Lang(roh[2])}
+    if roh[0] == "stufe":
+        sprache[f"task.{ident}.title"] = "Kommt aus dem Kapitel deines Wegs"
+        return {"id": ident, "stage": f"himmelszucht_{roh[1]}", "team_stage": True, "type": "gamestage"}
     if roh[0] == "welt":
         return {"dimension": roh[1], "id": ident, "type": "dimension"}
     daten = {"id": ident, "item": {"count": 1, "id": roh[0]}, "type": "item"}
@@ -92,6 +126,9 @@ def belohnung(kap, quest, nr, roh):
         return {"id": ident, "type": "xp", "xp": roh}
     if isinstance(roh, str):
         roh = (roh, 1)
+    if roh[0] == "stufe":
+        return {"auto": "invisible", "id": ident, "stage": f"himmelszucht_{roh[1]}", "team_reward": True,
+                "type": "gamestage"}
     daten = {"id": ident, "item": {"count": 1, "id": roh[0]}, "type": "item"}
     if roh[1] > 1:
         daten["count"] = roh[1]
@@ -105,7 +142,50 @@ def lade_kapitel():
         modul = importlib.util.module_from_spec(spez)
         spez.loader.exec_module(modul)
         alle.append(modul.kapitel(Kapitel))
-    return alle
+    # Reihenfolge im Buch: Hauptweg, die gewählten Wege, Freiwilliges
+    haupt = [k for k in alle if k.gruppe == "Himmelszucht"]
+    return haupt + [wegkapitel(w) for w in lade_wege()] + [k for k in alle if k not in haupt]
+
+
+WEGE = []
+
+
+def lade_wege():
+    """Alle Dateien in werkzeuge/wege/, in der Reihenfolge ihrer Namen."""
+    if not WEGE:
+        for datei in sorted((HIER / "wege").glob("*.py")):
+            spez = importlib.util.spec_from_file_location(datei.stem, datei)
+            modul = importlib.util.module_from_spec(spez)
+            spez.loader.exec_module(modul)
+            WEGE.append(modul.WEG | {"kapitel": modul.kapitel})
+    return WEGE
+
+
+def wegkapitel(weg):
+    kap = Kapitel(f"weg_{weg['name']}", weg["titel"], weg["unter"], weg["symbol"],
+                  {"rohstoff": "Dein Weg zu Rohstoffen", "strom": "Dein Weg zu Strom"}[weg["art"]])
+    kap.weg = weg
+    weg["kapitel"](kap.quest)
+    for stufe, name in weg["meilensteine"].items():
+        next(q for q in kap.quests if q["name"] == name)["lohn"].append(("stufe", stufe))
+    # Die erste Quest erscheint mit der Wahl, alle anderen hängen an ihr.
+    kap.quests[0]["nach"] = [f"weg_{weg['name']}"]
+    return kap
+
+
+def schreibe_tags():
+    shutil.rmtree(TAGS, ignore_errors=True)
+    TAGS.mkdir(parents=True)
+    for schluessel, tag in WEG_TAGS.items():
+        werte = [{"id": w["items"][schluessel], "required": False} for w in lade_wege() if schluessel in w["items"]]
+        (TAGS / f"{tag}.json").write_text(json.dumps({"values": werte}, indent=2) + "\n")
+
+
+def schreibe_wegliste():
+    """Für den Himmelswürfel (41_himmelswuerfel.js)."""
+    liste = [{"mod": w["symbol"].split(":")[0], "art": w["art"], "titel": w["titel"], "farbe": w["farbe"]} for w in lade_wege()]
+    WEGLISTE.write_text("// Geschrieben von werkzeuge/questbuch.py, nicht von Hand ändern.\n"
+                        f"global.himmelszuchtWege = {json.dumps(liste, ensure_ascii=False, indent=2)}\n")
 
 
 def pruefe(alle, items):
@@ -123,20 +203,27 @@ def pruefe(alle, items):
             ids = [a if isinstance(a, str) else a[0] for a in q["aufgaben"] + q["lohn"] if not isinstance(a, int)]
             ids += [q["symbol"]] if q["symbol"] else []
             for ident in ids:
-                if ident not in ("haken", "jagd", "welt") and items and ident not in items:
+                if ident not in ("haken", "jagd", "welt", "fort", "stufe") and items and ident not in items:
                     fehler.append(f"{q['name']}: Item fehlt: {ident}")
     for kap in alle:
         for q in kap.quests:
+            if kap.weg and q is not kap.quests[0] and not {p["name"] for p in kap.quests} & set(q["nach"]):
+                fehler.append(f"{q['name']}: wäre auch ohne Wahl des Wegs zu sehen")
+            if q["art"] == "meilenstein":
+                art = "strom" if q["name"].startswith("strom") else "rohstoff"
+                fehler += [f"{w['name']}: Meilenstein {q['name']} fehlt" for w in lade_wege()
+                           if w["art"] == art and q["name"] not in w["meilensteine"]]
             fehler += [f"{q['name']}: unbekannte Vorgängerin {n}" for n in q["nach"] if n not in bekannt]
     if fehler:
         raise SystemExit("\n".join(fehler))
-    return bekannt
 
 
 def main():
     items = set(json.loads(Path(sys.argv[1]).read_text())["items"]) if len(sys.argv) > 1 else set()
     alle = lade_kapitel()
-    bekannt = pruefe(alle, items)
+    pruefe(alle, items)
+    schreibe_tags()
+    schreibe_wegliste()
     shutil.rmtree(ZIEL, ignore_errors=True)
     (ZIEL / "chapters").mkdir(parents=True)
     (ZIEL / "lang").mkdir()
@@ -178,12 +265,14 @@ def main():
                 daten["dependency_requirement"] = "one_completed"
             if q["symbol"]:
                 daten["icon"] = {"id": q["symbol"]}
-            if q["art"] in ("neben", "probe", "info"):
+            if q["art"] in ("neben", "probe", "info", "wahl"):
                 daten["optional"] = True
             if q["ohne_linie"]:
                 daten["hide_dependency_lines"] = True
             if q["versteckt"]:
                 daten["hide_until_deps_visible"] = True
+            if kap.weg:
+                daten["hide_until_deps_complete" if q is kap.quests[0] else "hide_until_deps_visible"] = True
             quests.append(daten)
         (ZIEL / f"chapters/{kap.name}.snbt").write_text(snbt({
             "autofocus_id": kennung("quest", kap.quests[0]["name"]), "default_hide_dependency_lines": False, "default_quest_shape": "", "filename": kap.name,

@@ -1,142 +1,91 @@
 {
-	autofocus_id: "62305936A839FA21"
+	autofocus_id: "4E774F1F95B6AAC9"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "blitz_und_laser"
 	group: "12EA299E79B3C753"
 	icon: {
-		id: "sturmzucht:kettle"
+		id: "mekanism:metallurgic_infuser"
 	}
 	id: "15DC0D7E7A00C2C5"
 	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
-			id: "62305936A839FA21"
-			shape: "hexagon"
-			size: 2.0d
+			id: "4E774F1F95B6AAC9"
+			shape: "gear"
+			size: 1.0d
 			x: 0.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "0CC7ED540C181ABB"
-					item: {
-						count: 1
-						id: "sturmzucht:kettle"
-					}
-					type: "item"
+					id: "3E017ECBC1129C59"
+					type: "checkmark"
 				}
 			]
 			rewards: [
 				{
-					id: "2DC54CF5E5E3340B"
-					item: {
-						count: 1
-						id: "minecraft:copper_ingot"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "41500403321C674D"
+					id: "663184716EC0F231"
 					type: "xp"
-					xp: 40
+					xp: 2
 				}
 			]
 			dependencies: [
 				"7BAA88D576E93C5D"
 			]
-		}
-		{
-			id: "26EB45BC07A1823F"
-			shape: "circle"
-			size: 1.0d
-			x: 0.0d
-			y: -2.0d
-			tasks: [
-				{
-					id: "6C4E734F29151DBD"
-					item: {
-						count: 1
-						id: "minecraft:magma_block"
-					}
-					type: "item"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "65BA1324D38F787D"
-					item: {
-						count: 1
-						id: "minecraft:magma_block"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "2697EF997D440BB3"
-					type: "xp"
-					xp: 15
-				}
-			]
-			dependencies: [
-				"62305936A839FA21"
-			]
+			icon: {
+				id: "minecraft:compass"
+			}
 			optional: true
 		}
 		{
-			id: "6A97B03CEF6FE949"
-			shape: "square"
-			size: 1.25d
+			id: "22F6FAB6110116C7"
+			shape: "octagon"
+			size: 1.75d
 			x: 2.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "1F2FB2BECA6D0CBD"
-					item: {
-						count: 1
-						id: "sturmzucht:mast_mk1"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "7A45A7209F933235"
-					item: {
-						count: 1
-						id: "minecraft:lightning_rod"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "7A33A3F6F74AE8CD"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"62305936A839FA21"
-			]
-		}
-		{
-			id: "7589D80ED8161137"
-			shape: "square"
-			size: 1.25d
-			x: 4.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "072E1F5658FF057D"
+					id: "5CBCECFCD7CF8977"
 					type: "checkmark"
 				}
 			]
 			rewards: [
 				{
-					id: "38E71BDBB8145BA1"
+					id: "478BE8A0A5F41101"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 6
+				}
+			]
+			dependencies: [
+				"7BAA88D576E93C5D"
+			]
+			icon: {
+				id: "sturmzucht:kettle"
+			}
+			optional: true
+		}
+		{
+			id: "319F327C781CE7EB"
+			shape: "pentagon"
+			size: 1.75d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7C0959A36E656287"
+					stage: "himmelszucht_strom1"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "707DD7B3257CB6FD"
 					item: {
 						count: 1
 						id: "minecraft:redstone"
@@ -145,90 +94,92 @@
 					count: 16
 				}
 				{
-					id: "3B7B44884FB62689"
+					id: "3FB1CB76085DB479"
 					type: "xp"
 					xp: 30
 				}
 			]
 			dependencies: [
-				"6A97B03CEF6FE949"
+				"22F6FAB6110116C7"
 			]
+			dependency_requirement: "one_completed"
 			icon: {
 				id: "minecraft:lightning_rod"
 			}
 		}
 		{
-			id: "421E4526E605C585"
-			shape: "circle"
-			size: 1.0d
-			x: 4.0d
-			y: 2.0d
+			id: "268BAE55CD284083"
+			shape: "pentagon"
+			size: 1.75d
+			x: 6.0d
+			y: 0.0d
 			tasks: [
 				{
-					id: "4558D2020BB84CFB"
-					item: {
-						count: 1
-						id: "minecraft:redstone"
-					}
-					type: "item"
-					count: 64L
+					id: "4E07323619D89F83"
+					stage: "himmelszucht_auto"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "1B1C2D73A7FC6839"
+					id: "2D06589D26616C81"
 					item: {
 						count: 1
-						id: "minecraft:glowstone_dust"
+						id: "minecraft:raw_gold"
 					}
 					type: "item"
 					count: 16
 				}
 				{
-					id: "1E0821023B39B385"
+					id: "02C3723E60196869"
 					type: "xp"
-					xp: 20
+					xp: 50
 				}
 			]
 			dependencies: [
-				"7589D80ED8161137"
+				"319F327C781CE7EB"
 			]
-			optional: true
+			icon: {
+				id: "minecraft:hopper"
+			}
 		}
 		{
-			id: "2E4B86475DAB4F17"
-			shape: "gear"
-			size: 1.0d
-			x: 4.0d
-			y: -2.0d
+			id: "6E1D30B4EBE116B7"
+			shape: "pentagon"
+			size: 1.75d
+			x: 16.0d
+			y: 0.0d
 			tasks: [
 				{
-					id: "5A7CF881FF12C915"
-					type: "checkmark"
+					id: "2D3510B5197576D5"
+					stage: "himmelszucht_strom2"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "235F441C0CBA32C5"
+					id: "041B21E68D53AD5D"
 					item: {
 						count: 1
-						id: "minecraft:water_bucket"
+						id: "minecraft:gold_ingot"
 					}
 					type: "item"
+					count: 8
 				}
 				{
-					id: "3DF7F9A434C8DF11"
+					id: "667E3D7C5BE35F27"
 					type: "xp"
-					xp: 10
+					xp: 100
 				}
 			]
 			dependencies: [
-				"7589D80ED8161137"
+				"04F216D69346FCE1"
 			]
 			icon: {
-				id: "minecraft:water_bucket"
+				id: "minecraft:copper_block"
 			}
-			optional: true
 		}
 		{
 			id: "50C90253C3F1D8C3"
@@ -272,7 +223,7 @@
 				}
 			]
 			dependencies: [
-				"7589D80ED8161137"
+				"319F327C781CE7EB"
 			]
 			optional: true
 		}
@@ -412,7 +363,7 @@
 			]
 			dependencies: [
 				"0F83693569A750F5"
-				"7589D80ED8161137"
+				"319F327C781CE7EB"
 			]
 		}
 		{
@@ -490,200 +441,6 @@
 			optional: true
 		}
 		{
-			id: "7E2A9054939B07B1"
-			shape: "hexagon"
-			size: 2.0d
-			x: 6.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "5945171B8A4CBA71"
-					item: {
-						count: 1
-						id: "miniplanet:laser_mk1"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "286B47FD90C6A475"
-					item: {
-						count: 1
-						id: "minecraft:glass"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "2A6449F053B26B2D"
-					item: {
-						count: 1
-						id: "minecraft:redstone"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "73CD4F35D58FE66F"
-					type: "xp"
-					xp: 50
-				}
-			]
-			dependencies: [
-				"7589D80ED8161137"
-			]
-		}
-		{
-			id: "17B582834DB1E3C7"
-			shape: "circle"
-			size: 1.0d
-			x: 6.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "4F575DCB1BB56E4D"
-					item: {
-						count: 1
-						id: "miniplanet:laser_mk1"
-					}
-					type: "item"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "0EFB76DEE938FF7B"
-					item: {
-						count: 1
-						id: "minecraft:raw_iron"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "45FAF037AF96D6CF"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"7E2A9054939B07B1"
-			]
-			optional: true
-		}
-		{
-			id: "193F9EC140785D31"
-			shape: "square"
-			size: 1.25d
-			x: 8.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "2C09D1F55C336DE7"
-					item: {
-						count: 1
-						id: "miniplanet:laser_mk2"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "3517AAB448C4A73B"
-					item: {
-						count: 1
-						id: "minecraft:raw_gold"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "192873AEF54D1777"
-					type: "xp"
-					xp: 50
-				}
-			]
-			dependencies: [
-				"7E2A9054939B07B1"
-				"7BAA88D576E93C5D"
-			]
-		}
-		{
-			id: "68B524D7664FA5D9"
-			shape: "circle"
-			size: 1.0d
-			x: 8.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "425DDE0AA8C25BE9"
-					item: {
-						count: 1
-						id: "miniplanet:fortune_lens"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "5BB728A7A0E78A01"
-					item: {
-						count: 1
-						id: "minecraft:lapis_lazuli"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "7E96C7EF693BEBD5"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"193F9EC140785D31"
-			]
-			optional: true
-		}
-		{
-			id: "6EDA3753E0211297"
-			shape: "circle"
-			size: 1.0d
-			x: 10.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "042AA2D240CA1249"
-					item: {
-						count: 1
-						id: "miniplanet:melt_lens"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "59AFC031AA701F9F"
-					item: {
-						count: 1
-						id: "allthecompressed:cobblestone_2x"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "5D3B9F70B340CFD5"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"193F9EC140785D31"
-			]
-			optional: true
-		}
-		{
 			id: "10A48A58952599A7"
 			shape: "circle"
 			size: 1.0d
@@ -717,7 +474,7 @@
 				}
 			]
 			dependencies: [
-				"7E2A9054939B07B1"
+				"268BAE55CD284083"
 			]
 			optional: true
 		}
@@ -877,225 +634,6 @@
 			optional: true
 		}
 		{
-			id: "4C80CFBB435F029D"
-			shape: "square"
-			size: 1.25d
-			x: 14.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "2A45EE1F5BDC792B"
-					item: {
-						count: 1
-						id: "sturmzucht:heart_tier_2"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "367411E8AE76E053"
-					item: {
-						count: 1
-						id: "minecraft:copper_block"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "65D7FAE36ED33655"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"04F216D69346FCE1"
-			]
-		}
-		{
-			id: "4A570C10568AD025"
-			shape: "square"
-			size: 1.25d
-			x: 16.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "2BBF252686F4686F"
-					item: {
-						count: 1
-						id: "sturmzucht:mast_mk2"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "5838DB543D34CC99"
-					item: {
-						count: 1
-						id: "minecraft:gold_ingot"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "136E4AEB959BB09B"
-					type: "xp"
-					xp: 50
-				}
-			]
-			dependencies: [
-				"4C80CFBB435F029D"
-			]
-		}
-		{
-			id: "592226C47BAC099F"
-			shape: "hexagon"
-			size: 2.0d
-			x: 18.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "748390896770DD61"
-					type: "checkmark"
-				}
-			]
-			rewards: [
-				{
-					id: "04FE819503808429"
-					item: {
-						count: 1
-						id: "sturmzucht:mast_mk2"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "2E30CB6B31AD704D"
-					type: "xp"
-					xp: 120
-				}
-			]
-			dependencies: [
-				"4A570C10568AD025"
-			]
-			icon: {
-				id: "minecraft:trident"
-			}
-		}
-		{
-			id: "51BC61D6C8BBCD95"
-			shape: "circle"
-			size: 1.0d
-			x: 16.0d
-			y: -2.0d
-			tasks: [
-				{
-					id: "5EC0747E46E2BC19"
-					item: {
-						count: 1
-						id: "sturmzucht:power_upgrade"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "00929C740EF698CB"
-					item: {
-						count: 1
-						id: "minecraft:redstone_block"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "7D4B5E840A66F6A3"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"4C80CFBB435F029D"
-			]
-			optional: true
-		}
-		{
-			id: "5E2AE4584191CDBD"
-			shape: "circle"
-			size: 1.0d
-			x: 18.0d
-			y: -2.0d
-			tasks: [
-				{
-					id: "5B0B74354F0AC607"
-					item: {
-						count: 1
-						id: "sturmzucht:saving_upgrade"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "79CFAB8041FB83B7"
-					item: {
-						count: 1
-						id: "minecraft:redstone"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "3000C02DBFE5A91F"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"51BC61D6C8BBCD95"
-			]
-			optional: true
-		}
-		{
-			id: "3D539C15F5058599"
-			shape: "circle"
-			size: 1.0d
-			x: 20.0d
-			y: -2.0d
-			tasks: [
-				{
-					id: "10533AAC2657720D"
-					item: {
-						count: 1
-						id: "sturmzucht:heating_coil"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "2441C392D5C859A5"
-					item: {
-						count: 1
-						id: "minecraft:coal_block"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "44876DC4E085DFB3"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"5E2AE4584191CDBD"
-			]
-			optional: true
-		}
-		{
 			id: "73DFD4D50DF2938B"
 			shape: "square"
 			size: 1.25d
@@ -1129,7 +667,7 @@
 				}
 			]
 			dependencies: [
-				"193F9EC140785D31"
+				"268BAE55CD284083"
 			]
 		}
 		{
@@ -1558,7 +1096,7 @@
 				}
 			]
 			dependencies: [
-				"62305936A839FA21"
+				"7BAA88D576E93C5D"
 			]
 			optional: true
 		}
@@ -1775,28 +1313,26 @@
 				"4E74172DBF3E90F3"
 			]
 			icon: {
-				id: "miniplanet:laser_mk2"
+				id: "alltheores:iron_dust"
 			}
 		}
 		{
-			id: "43A42D86BB23A88D"
-			shape: "hexagon"
-			size: 2.0d
+			id: "270250E7774687AD"
+			shape: "pentagon"
+			size: 1.75d
 			x: 28.0d
 			y: -1.0d
 			tasks: [
 				{
-					id: "23FAEE62B9980665"
-					item: {
-						count: 1
-						id: "miniplanet:core_tier_3"
-					}
-					type: "item"
+					id: "10E2F7EBC61430BB"
+					stage: "himmelszucht_roh3"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "32F054CA15D5AA0F"
+					id: "5F891CD151587C5B"
 					item: {
 						count: 1
 						id: "minecraft:gold_block"
@@ -1805,15 +1341,18 @@
 					count: 2
 				}
 				{
-					id: "5E8D95219B40A34B"
+					id: "0FB9FE34BEB704C5"
 					type: "xp"
 					xp: 150
 				}
 			]
 			dependencies: [
-				"592226C47BAC099F"
+				"6E1D30B4EBE116B7"
 				"012F33D45E0FF8B7"
 			]
+			icon: {
+				id: "minecraft:end_stone"
+			}
 		}
 		{
 			id: "0C9C8C6F0FDB815B"
@@ -1824,11 +1363,7 @@
 			tasks: [
 				{
 					id: "24D3809AD68DAE97"
-					item: {
-						count: 1
-						id: "sturmzucht:heart_tier_3"
-					}
-					type: "item"
+					type: "checkmark"
 				}
 			]
 			rewards: [
@@ -1857,9 +1392,13 @@
 				}
 			]
 			dependencies: [
-				"592226C47BAC099F"
+				"6E1D30B4EBE116B7"
 				"012F33D45E0FF8B7"
+				"270250E7774687AD"
 			]
+			icon: {
+				id: "minecraft:bell"
+			}
 		}
 		{
 			id: "1A3DE265E2221471"
@@ -1996,7 +1535,7 @@
 				}
 			]
 			dependencies: [
-				"193F9EC140785D31"
+				"268BAE55CD284083"
 			]
 			optional: true
 		}

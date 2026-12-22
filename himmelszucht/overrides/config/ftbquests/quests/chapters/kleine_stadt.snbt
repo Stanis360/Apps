@@ -1762,255 +1762,22 @@
 			optional: true
 		}
 		{
-			id: "51BE4CC07D675EFD"
-			shape: "square"
-			size: 1.25d
-			x: 12.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "27B117E15D7DA413"
-					item: {
-						count: 1
-						id: "miniplanet:orbit_station"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "3B1B71308FBE30C5"
-					item: {
-						count: 1
-						id: "minecraft:amethyst_block"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "3EE4F667D28F7FD9"
-					type: "xp"
-					xp: 80
-				}
-			]
-			dependencies: [
-				"0255ED41E4A15D5B"
-				"43A42D86BB23A88D"
-			]
-		}
-		{
-			id: "344EBADBB91DF847"
-			shape: "circle"
-			size: 1.0d
-			x: 14.0d
-			y: 1.0d
-			tasks: [
-				{
-					id: "56D9E50557309283"
-					item: {
-						count: 1
-						id: "miniplanet:moon_moss"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "17396DA3C513ED11"
-					item: {
-						count: 1
-						id: "minecraft:slime_ball"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "56E8B2E838B95BBD"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"51BE4CC07D675EFD"
-			]
-			optional: true
-		}
-		{
-			id: "0EEE7C41EBFD1AAD"
-			shape: "circle"
-			size: 1.0d
+			id: "6EC2EF18718BC481"
+			shape: "pentagon"
+			size: 1.75d
 			x: 14.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "40AD14AEF19A6155"
-					item: {
-						count: 1
-						id: "miniplanet:moon_ice"
-					}
-					type: "item"
+					id: "46647C53F03A7E61"
+					stage: "himmelszucht_strom3"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "287D82BACF1C1999"
-					item: {
-						count: 1
-						id: "minecraft:prismarine_shard"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "796A6792C4637BCF"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"51BE4CC07D675EFD"
-			]
-			optional: true
-		}
-		{
-			id: "5BCECFC5C98CA881"
-			shape: "circle"
-			size: 1.0d
-			x: 14.0d
-			y: -1.0d
-			tasks: [
-				{
-					id: "61E2FD69A646E74D"
-					item: {
-						count: 1
-						id: "miniplanet:moon_ember"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "7D11366DA4C6B7C9"
-					item: {
-						count: 1
-						id: "minecraft:blaze_rod"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "0198915031ED7369"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"51BE4CC07D675EFD"
-			]
-			optional: true
-		}
-		{
-			id: "7D7CB5A9D628EF3B"
-			shape: "circle"
-			size: 1.0d
-			x: 16.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "2E8D341535EE6161"
-					item: {
-						count: 1
-						id: "miniplanet:shell_controller"
-					}
-					type: "item"
-				}
-				{
-					id: "3B60FFC2E8094B5F"
-					item: {
-						count: 1
-						id: "miniplanet:copper_plate"
-					}
-					type: "item"
-					count: 32L
-				}
-			]
-			rewards: [
-				{
-					id: "5FC7BA04BC77D067"
-					item: {
-						count: 1
-						id: "miniplanet:shell_cooler"
-					}
-					type: "item"
-				}
-				{
-					id: "73C607CAE617D3F1"
-					type: "xp"
-					xp: 80
-				}
-			]
-			dependencies: [
-				"51BE4CC07D675EFD"
-			]
-			optional: true
-		}
-		{
-			id: "360E100011474585"
-			shape: "square"
-			size: 1.25d
-			x: 16.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "2EEAF9B3D9AA09D3"
-					item: {
-						count: 1
-						id: "miniplanet:laser_mk3"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "6E763E0B065C9815"
-					item: {
-						count: 1
-						id: "minecraft:glowstone"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "043B5A86EC2E737B"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"51BE4CC07D675EFD"
-				"7821CC166878CEF3"
-			]
-		}
-		{
-			id: "54B27752BF772E19"
-			shape: "hexagon"
-			size: 2.0d
-			x: 18.0d
-			y: 1.0d
-			tasks: [
-				{
-					id: "6CC3AA5B07EDD7AD"
-					item: {
-						count: 1
-						id: "sturmzucht:mast_mk3"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "16EFA7A6CC56E669"
+					id: "30EA5848A22B949D"
 					item: {
 						count: 1
 						id: "minecraft:quartz_block"
@@ -2019,35 +1786,35 @@
 					count: 16
 				}
 				{
-					id: "4C52E8B4F81F6229"
+					id: "018DA12662496D55"
 					type: "xp"
 					xp: 120
 				}
 			]
 			dependencies: [
-				"360E100011474585"
-				"0C9C8C6F0FDB815B"
+				"75792E093BFD466F"
 			]
+			icon: {
+				id: "stadtimglas:gearbox"
+			}
 		}
 		{
-			id: "506B9751BE48942F"
-			shape: "hexagon"
-			size: 2.0d
-			x: 20.0d
+			id: "3A97F325EF1A5E47"
+			shape: "pentagon"
+			size: 1.75d
+			x: 18.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "75910E087520C143"
-					item: {
-						count: 1
-						id: "miniplanet:core_tier_4"
-					}
-					type: "item"
+					id: "0D93A8F21E37A8A7"
+					stage: "himmelszucht_roh4"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "67CEC8F63840EBB3"
+					id: "716F4B77F92E35C3"
 					item: {
 						count: 1
 						id: "minecraft:diamond_block"
@@ -2055,52 +1822,18 @@
 					type: "item"
 				}
 				{
-					id: "7B6774453DE2A9E9"
+					id: "089B5ECCDCA74BC5"
 					type: "xp"
 					xp: 200
 				}
 			]
 			dependencies: [
-				"360E100011474585"
+				"7821CC166878CEF3"
+				"6EC2EF18718BC481"
 			]
-		}
-		{
-			id: "7BD0488C3A41C3D1"
-			shape: "circle"
-			size: 1.0d
-			x: 22.0d
-			y: 1.0d
-			tasks: [
-				{
-					id: "0A7EB4D7CBE36EBD"
-					item: {
-						count: 1
-						id: "miniplanet:ring_segment"
-					}
-					type: "item"
-					count: 8L
-				}
-			]
-			rewards: [
-				{
-					id: "6466A4A24F6DB6F7"
-					item: {
-						count: 1
-						id: "miniplanet:ring_segment"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "59EB2E44DAD664F5"
-					type: "xp"
-					xp: 100
-				}
-			]
-			dependencies: [
-				"506B9751BE48942F"
-			]
-			optional: true
+			icon: {
+				id: "minecraft:ancient_debris"
+			}
 		}
 		{
 			id: "4BA806095CBE5031"
@@ -2154,8 +1887,8 @@
 			]
 			dependencies: [
 				"322027FB50527DA3"
-				"506B9751BE48942F"
-				"54B27752BF772E19"
+				"3A97F325EF1A5E47"
+				"6EC2EF18718BC481"
 			]
 		}
 	]

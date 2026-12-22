@@ -38,7 +38,7 @@ def kapitel(Kapitel):
         Was hier hineinfällt, ist weg. Ein Filter schützt vor teuren Unfällen. Ab Kapitel 4 frisst das Schwarze Loch deinen Überschuss.
         """, "flackerlicht", [("minecraft:hopper", 1), 20])
     q("aussicht", "Logenplatz", 8, -2, [("haken", "Ich habe eine Aussichtsplattform")], """
-        Bau dir einen Platz, von dem aus du den Planeten siehst. Er sieht je nach Hitze und Druck anders aus.
+        Bau dir einen Platz mit Blick auf alles, was über deiner Insel schwebt.
         """, "muelleimer", [("minecraft:spyglass", 1), 40], "probe", "minecraft:spyglass")
 
     # --- Küche ------------------------------------------------------------
@@ -50,7 +50,7 @@ def kapitel(Kapitel):
         """, "kochbuch", [("minecraft:terracotta", 16), 40])
     q("kuechenzeile", "Eine ganze Küchenzeile", 6, 2,
       [("cookingforblockheads:counter", 2), ("cookingforblockheads:cabinet", 2), "cookingforblockheads:sink"], """
-        Unterschränke, Hängeschränke und eine Spüle. Terrakotta wächst auf einem warmen Planeten an der Oberfläche.
+        Unterschränke, Hängeschränke und eine Spüle. Terrakotta entsteht aus Ton im Ofen.
         """, "kuechentisch", [("minecraft:bread", 16), 60])
     q("toast", "Frisch getoastet", 8, 2, ["cookingforblockheads:toaster"], """
         Er braucht einen Eimer Lava. Nimm nicht die aus der Bruchstein-Maschine, auch wenn sie nah ist.
@@ -68,7 +68,7 @@ def kapitel(Kapitel):
         Macaws Dächer, Fenster, Türen und Zäune gibt es aus jedem Holz. Sie verbinden sich von selbst.
         """, "rahmen", [("minecraft:glass_pane", 32), 40])
     q("bruecke", "Über den Abgrund", 8, 4, [("mcwbridges:oak_log_bridge_middle", 8)], """
-        Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zum Planeten hat ihre Zeit hinter sich.
+        Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zur Nachbarinsel hat ihre Zeit hinter sich.
         """, "dach", [("minecraft:lantern", 8), 40])
     q("moebel", "Setz dich doch", 10, 4, [("handcrafted:oak_chair", 4), "handcrafted:oak_table", "handcrafted:oak_couch"], """
         Auf Stühle und Sofas kannst du dich wirklich setzen. Kissen gibt es in allen Farben.

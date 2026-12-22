@@ -1,4 +1,4 @@
-// Der Sturm ist die Stromquelle und der Planet die Erzquelle. Was beides überflüssig machen würde, fällt weg.
+// Strom und Erz kommen aus den gewählten Wegen. Was beides überflüssig machen würde, fällt weg.
 ServerEvents.recipes(event => {
   const entfernt = [
     'justdirethings:generatort1',

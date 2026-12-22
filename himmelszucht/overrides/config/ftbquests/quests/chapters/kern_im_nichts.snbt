@@ -5,7 +5,7 @@
 	filename: "kern_im_nichts"
 	group: "12EA299E79B3C753"
 	icon: {
-		id: "miniplanet:anchor"
+		id: "minecraft:grass_block"
 	}
 	id: "273614A337D42AA9"
 	order_index: 0
@@ -176,56 +176,107 @@
 			]
 		}
 		{
-			id: "451506915460647B"
-			shape: "hexagon"
-			size: 2.0d
+			id: "4B5EE76E8E4F7343"
+			shape: "gear"
+			size: 1.0d
 			x: 8.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "28875BBACEB57AA5"
-					item: {
-						count: 1
-						id: "miniplanet:anchor"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "6D0489813C0E219B"
-					item: {
-						count: 1
-						id: "minecraft:scaffolding"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "074EE064DDDE8769"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"4F3466948D06DD1F"
-			]
-		}
-		{
-			id: "72306B02AE43CBB7"
-			shape: "square"
-			size: 1.25d
-			x: 10.0d
-			y: 0.0d
-			tasks: [
-				{
-					id: "49CE290B96FFBA27"
+					id: "06E71F3DAAA69017"
 					type: "checkmark"
 				}
 			]
 			rewards: [
 				{
-					id: "6542F81773CC96F3"
+					id: "0886F9F1AFF3E927"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"4F3466948D06DD1F"
+			]
+			icon: {
+				id: "minecraft:compass"
+			}
+			optional: true
+		}
+		{
+			id: "32000BC2BA511223"
+			shape: "octagon"
+			size: 1.75d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "364A13A14671833B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6B7CEDA27AC4BD65"
+					item: {
+						count: 1
+						id: "minecraft:scaffolding"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"4F3466948D06DD1F"
+			]
+			icon: {
+				id: "miniplanet:anchor"
+			}
+			optional: true
+		}
+		{
+			id: "2631753045CAF8AF"
+			shape: "gear"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2E742320E7BCD6FD"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "74E2E3A32E01DCC1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"4F3466948D06DD1F"
+			]
+			icon: {
+				id: "himmelszucht:himmelswuerfel"
+			}
+			optional: true
+		}
+		{
+			id: "4BF7D647B9C10D97"
+			shape: "pentagon"
+			size: 1.75d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "67251D0B6A5B922D"
+					stage: "himmelszucht_roh1"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "25F9E1A4F833653F"
 					item: {
 						count: 1
 						id: "minecraft:stone_pickaxe"
@@ -233,31 +284,37 @@
 					type: "item"
 				}
 				{
-					id: "68B83C542084443D"
+					id: "752BE5C973E72501"
 					item: {
 						count: 1
-						id: "minecraft:cobblestone"
+						id: "minecraft:torch"
 					}
 					type: "item"
-					count: 64
+					count: 16
+				}
+				{
+					id: "287FD369670DF16D"
+					type: "xp"
+					xp: 30
 				}
 			]
 			dependencies: [
-				"451506915460647B"
+				"32000BC2BA511223"
 			]
+			dependency_requirement: "one_completed"
 			icon: {
-				id: "minecraft:cobblestone"
+				id: "minecraft:raw_copper"
 			}
 		}
 		{
-			id: "23C5E5E0B11FE1DD"
+			id: "249739FADC813E35"
 			shape: "square"
 			size: 1.25d
-			x: 12.0d
+			x: 14.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "632CD644FA22F133"
+					id: "4922F83A4B3B7BAB"
 					item: {
 						count: 1
 						id: "minecraft:coal"
@@ -268,7 +325,7 @@
 			]
 			rewards: [
 				{
-					id: "288581F4B9B44207"
+					id: "357AF4CF73AE4FDD"
 					item: {
 						count: 1
 						id: "minecraft:ladder"
@@ -277,24 +334,24 @@
 					count: 16
 				}
 				{
-					id: "013378322634769D"
+					id: "515D52448035805B"
 					type: "xp"
 					xp: 20
 				}
 			]
 			dependencies: [
-				"72306B02AE43CBB7"
+				"4BF7D647B9C10D97"
 			]
 		}
 		{
-			id: "02DB1DE1622385AB"
+			id: "3D065731AEAABF31"
 			shape: "square"
 			size: 1.25d
-			x: 14.0d
+			x: 16.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "1781C2FE7D081753"
+					id: "03A68FE8BB43A269"
 					item: {
 						count: 1
 						id: "minecraft:raw_copper"
@@ -305,7 +362,7 @@
 			]
 			rewards: [
 				{
-					id: "4A6625B27A3B7557"
+					id: "39B943C8B8F79521"
 					item: {
 						count: 1
 						id: "minecraft:coal"
@@ -314,20 +371,20 @@
 					count: 16
 				}
 				{
-					id: "1367E7A642EE3249"
+					id: "7C1119F97B279713"
 					type: "xp"
 					xp: 20
 				}
 			]
 			dependencies: [
-				"23C5E5E0B11FE1DD"
+				"249739FADC813E35"
 			]
 		}
 		{
 			id: "6703FE821B8AA94D"
 			shape: "square"
 			size: 1.25d
-			x: 16.0d
+			x: 18.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -356,14 +413,14 @@
 				}
 			]
 			dependencies: [
-				"02DB1DE1622385AB"
+				"3D065731AEAABF31"
 			]
 		}
 		{
 			id: "0B17E1DB4B0B95B5"
 			shape: "square"
 			size: 1.25d
-			x: 18.0d
+			x: 20.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -407,7 +464,7 @@
 			id: "2E9EB975354D1C79"
 			shape: "square"
 			size: 1.25d
-			x: 20.0d
+			x: 22.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -441,24 +498,22 @@
 			]
 		}
 		{
-			id: "5C8C345DB1B9A82F"
-			shape: "hexagon"
-			size: 2.0d
-			x: 22.0d
+			id: "4D154854AAE805BD"
+			shape: "pentagon"
+			size: 1.75d
+			x: 24.0d
 			y: 0.0d
 			tasks: [
 				{
-					id: "451B6AB2277B552F"
-					item: {
-						count: 1
-						id: "miniplanet:core_tier_2"
-					}
-					type: "item"
+					id: "6B52D375BC6F6E51"
+					stage: "himmelszucht_roh2"
+					team_stage: true
+					type: "gamestage"
 				}
 			]
 			rewards: [
 				{
-					id: "05531EB86DF9FD99"
+					id: "5562D9D7BF4994E1"
 					item: {
 						count: 1
 						id: "sophisticatedbackpacks:backpack"
@@ -466,7 +521,7 @@
 					type: "item"
 				}
 				{
-					id: "2232EB14D9E24461"
+					id: "7A925A411F173DC1"
 					type: "xp"
 					xp: 60
 				}
@@ -474,12 +529,15 @@
 			dependencies: [
 				"2E9EB975354D1C79"
 			]
+			icon: {
+				id: "minecraft:diamond_ore"
+			}
 		}
 		{
 			id: "7BAA88D576E93C5D"
 			shape: "hexagon"
 			size: 2.0d
-			x: 24.0d
+			x: 26.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -517,7 +575,7 @@
 				}
 			]
 			dependencies: [
-				"5C8C345DB1B9A82F"
+				"4D154854AAE805BD"
 			]
 		}
 		{
@@ -1018,7 +1076,7 @@
 				}
 			]
 			dependencies: [
-				"72306B02AE43CBB7"
+				"4BF7D647B9C10D97"
 			]
 			optional: true
 		}
@@ -1094,7 +1152,7 @@
 				}
 			]
 			dependencies: [
-				"23C5E5E0B11FE1DD"
+				"249739FADC813E35"
 			]
 			optional: true
 		}
@@ -1141,7 +1199,7 @@
 				}
 			]
 			dependencies: [
-				"23C5E5E0B11FE1DD"
+				"249739FADC813E35"
 			]
 			optional: true
 		}
@@ -1149,7 +1207,7 @@
 			id: "490E729D5BFD5B1F"
 			shape: "circle"
 			size: 1.0d
-			x: 20.0d
+			x: 22.0d
 			y: -2.0d
 			tasks: [
 				{
@@ -1187,7 +1245,7 @@
 			id: "0932484D6E9944ED"
 			shape: "circle"
 			size: 1.0d
-			x: 18.0d
+			x: 20.0d
 			y: -2.0d
 			tasks: [
 				{
@@ -1225,7 +1283,7 @@
 			id: "47716797708AA6EB"
 			shape: "circle"
 			size: 1.0d
-			x: 20.0d
+			x: 22.0d
 			y: -3.0d
 			tasks: [
 				{
@@ -1272,7 +1330,7 @@
 			id: "2FA59DF438FAC713"
 			shape: "circle"
 			size: 1.0d
-			x: 16.0d
+			x: 18.0d
 			y: -2.0d
 			tasks: [
 				{
@@ -1310,7 +1368,7 @@
 			id: "0D58F879B8A442E9"
 			shape: "circle"
 			size: 1.0d
-			x: 16.0d
+			x: 18.0d
 			y: 2.0d
 			tasks: [
 				{
@@ -1347,7 +1405,7 @@
 			id: "25155F7EECE4E0AB"
 			shape: "circle"
 			size: 1.0d
-			x: 14.0d
+			x: 16.0d
 			y: 2.0d
 			tasks: [
 				{
@@ -1376,7 +1434,7 @@
 				}
 			]
 			dependencies: [
-				"23C5E5E0B11FE1DD"
+				"249739FADC813E35"
 			]
 			icon: {
 				id: "minecraft:barrel"
@@ -1387,7 +1445,7 @@
 			id: "1EDAC42E73E5B4A1"
 			shape: "circle"
 			size: 1.0d
-			x: 14.0d
+			x: 16.0d
 			y: 3.0d
 			tasks: [
 				{
@@ -1417,7 +1475,7 @@
 			]
 			dependencies: [
 				"25155F7EECE4E0AB"
-				"02DB1DE1622385AB"
+				"3D065731AEAABF31"
 			]
 			optional: true
 		}
@@ -1425,7 +1483,7 @@
 			id: "0670D8CE24A5299F"
 			shape: "circle"
 			size: 1.0d
-			x: 22.0d
+			x: 24.0d
 			y: 2.0d
 			tasks: [
 				{
@@ -1476,7 +1534,7 @@
 			id: "100163BE0C6EE77D"
 			shape: "circle"
 			size: 1.0d
-			x: 24.0d
+			x: 26.0d
 			y: 2.0d
 			tasks: [
 				{
@@ -1505,7 +1563,7 @@
 			]
 			dependencies: [
 				"0670D8CE24A5299F"
-				"5C8C345DB1B9A82F"
+				"4D154854AAE805BD"
 			]
 			optional: true
 		}
@@ -1513,7 +1571,7 @@
 			id: "77ACA06E669385A9"
 			shape: "circle"
 			size: 1.0d
-			x: 24.0d
+			x: 26.0d
 			y: 3.0d
 			tasks: [
 				{
@@ -1542,118 +1600,6 @@
 			]
 			dependencies: [
 				"100163BE0C6EE77D"
-			]
-			optional: true
-		}
-		{
-			id: "0163939E7DB9A683"
-			shape: "circle"
-			size: 1.0d
-			x: 22.0d
-			y: -2.0d
-			tasks: [
-				{
-					id: "0C8D302F6E5AFB71"
-					item: {
-						count: 1
-						id: "miniplanet:growth_upgrade"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "777FC05FF8E89C0B"
-					item: {
-						count: 1
-						id: "minecraft:coal_block"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "6F11C8A51835CE45"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"2E9EB975354D1C79"
-			]
-			optional: true
-		}
-		{
-			id: "2C1E2E10185C888D"
-			shape: "circle"
-			size: 1.0d
-			x: 22.0d
-			y: -3.0d
-			tasks: [
-				{
-					id: "793D1DA85E2B9011"
-					item: {
-						count: 1
-						id: "miniplanet:richness_upgrade"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "4554A394404A027B"
-					item: {
-						count: 1
-						id: "minecraft:raw_iron"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "79B208E808709319"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"0163939E7DB9A683"
-			]
-			optional: true
-		}
-		{
-			id: "415A7E875DAFF96D"
-			shape: "circle"
-			size: 1.0d
-			x: 12.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "1BD3D57F5A3A3599"
-					item: {
-						count: 1
-						id: "allthecompressed:cobblestone_1x"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "491597C2E9A062C3"
-					item: {
-						count: 1
-						id: "minecraft:cobblestone"
-					}
-					type: "item"
-					count: 64
-				}
-				{
-					id: "7135BDCEE21056B3"
-					type: "xp"
-					xp: 15
-				}
-			]
-			dependencies: [
-				"72306B02AE43CBB7"
 			]
 			optional: true
 		}
@@ -1698,7 +1644,7 @@
 			id: "5B81A1D984ABD4B3"
 			shape: "diamond"
 			size: 1.25d
-			x: 18.0d
+			x: 20.0d
 			y: 2.0d
 			tasks: [
 				{
@@ -1760,7 +1706,7 @@
 			id: "30D27E038CDE0455"
 			shape: "diamond"
 			size: 1.25d
-			x: 26.0d
+			x: 28.0d
 			y: -1.5d
 			tasks: [
 				{

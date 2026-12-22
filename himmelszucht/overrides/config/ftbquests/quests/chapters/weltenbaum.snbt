@@ -741,41 +741,6 @@
 			]
 		}
 		{
-			id: "7C61C3CD083CF28D"
-			shape: "circle"
-			size: 1.0d
-			x: 20.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "07367BA3F724D57F"
-					type: "checkmark"
-				}
-			]
-			rewards: [
-				{
-					id: "2ED2C2A4C656C139"
-					item: {
-						count: 1
-						id: "weltenbaum:fruit_star"
-					}
-					type: "item"
-				}
-				{
-					id: "7A3D33A0A458D74B"
-					type: "xp"
-					xp: 120
-				}
-			]
-			dependencies: [
-				"45F0ABD61DD4B341"
-			]
-			icon: {
-				id: "miniplanet:anchor"
-			}
-			optional: true
-		}
-		{
 			id: "357B8CB2AE92E8ED"
 			shape: "diamond"
 			size: 1.25d

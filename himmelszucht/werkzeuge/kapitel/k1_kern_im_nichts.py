@@ -1,6 +1,6 @@
 def kapitel(Kapitel):
-    k = Kapitel("kern_im_nichts", "Kapitel 1: Ein Kern im Nichts", "Vom ersten Baum zum ersten Diamanten",
-                "miniplanet:anchor", "Himmelszucht")
+    k = Kapitel("kern_im_nichts", "Kapitel 1: Allein im Nichts", "Vom ersten Baum zum ersten Diamanten",
+                "minecraft:grass_block", "Himmelszucht")
     q = k.quest
 
     # --- Hauptweg ---------------------------------------------------------
@@ -16,48 +16,46 @@ def kapitel(Kapitel):
         Bau immer nur den Stein in der Mitte ab. Die Lava ist die einzige auf der Insel.
         """, "werkzeug", [("minecraft:bread", 4), 10], "haupt")
     q("glut", "Glut", 6, 0, ["minecraft:furnace", ("minecraft:charcoal", 4)], """
-        Stämme im Ofen werden zu Holzkohle. Ein Stück davon kommt gleich in etwas viel Größeres.
+        Stämme im Ofen werden zu Holzkohle. Heb ein paar Stücke auf. Gleich entscheidest du, wofür du sie brauchst.
         """, "erster_stein", [("minecraft:torch", 16), 15], "haupt")
-    q("kern", "Ein Kern erwacht", 8, 0, ["miniplanet:anchor"], """
-        Der Planeten-Anker: vier Bruchstein in die Ecken, Stämme oben, links und rechts, Erde unten, Holzkohle in die Mitte.
-        Auf der kleinen Nachbarinsel steht ein alter Sockel, der wie dafür gemacht ist. Die Brücke dorthin hat allerdings ein Loch.
-        Der Planet wächst &b13 Blöcke über dem Anker&r. Dort muss Platz sein.
-        """, "glut", [("minecraft:scaffolding", 32), 30], "ziel")
-    q("futter", "Fütterungszeit", 10, 0, [("haken", "Der Planet wächst")], """
-        Öffne den Anker und lege &bBruchstein oder Erde&r in die Futterplätze links.
-        Block für Block wächst jetzt eine Kugel über dir. Baust du etwas ab, wächst es nach, solange Futter da ist.
-        Hitze und Druck stehen beide auf 10. Bis dahin kosten sie nichts.
-        """, "kern", ["minecraft:stone_pickaxe", ("minecraft:cobblestone", 64)], "haupt", "minecraft:cobblestone")
-    q("planetenkohle", "Der Planet trägt Früchte", 12, 0, [("minecraft:coal", 8)], """
-        Bau dir Gerüste oder eine Treppe nach oben und nimm die Spitzhacke mit.
-        Bei Hitze 10 und Druck 10 steckt vor allem Kohle in der Kruste.
-        """, "futter", [("minecraft:ladder", 16), 20], "haupt")
-    q("waerme", "Jetzt wird es warm", 14, 0, [("minecraft:raw_copper", 16)], """
-        Hitze und Druck bestimmen, &bwas&r wächst. Der Knopf &bKarte&r im Anker zeigt alle Erze. Ein Klick auf eines stellt beide Regler passend ein.
-        Für Kupfer: Hitze um 25, Druck um 14. Über 10 braucht der Anker Brennstoff, also Kohle in den Brennstoffplatz.
-        Schon gewachsene Blöcke ändern sich nicht. Bau sie ab, dann kommt Neues.
-        """, "planetenkohle", [("minecraft:coal", 16), 20], "haupt")
-    q("eisen", "Eisenzeit", 16, 0, [("minecraft:raw_iron", 12)], """
-        Hitze 35, Druck 26. Du brauchst eine Steinspitzhacke oder besser.
-        Zinn wächst fast an derselben Stelle.
-        """, "waerme", ["minecraft:bucket", 30], "haupt")
-    q("eisenwerkzeug", "Ein Eimer und eine Spitzhacke", 18, 0,
+    k.wahl("rohstoff", "Woher kommt das Erz?", 8, 0, """
+        Hier oben gibt es keine Höhlen. Du brauchst eine eigene Quelle für alles, was andere aus der Erde graben.
+        Nimm &beinen&r der Wege rechts. Jeder führt bis ans Ende, und jeder spielt sich anders.
+        Klick auf einen Weg und hake ihn ab, dann erscheint links im Buch sein eigenes Kapitel.
+        Entscheiden musst du dich nicht für immer. Ein zweiter Weg geht jederzeit.
+        """, "glut", 10)
+    q("himmelswurf", "Lass den Himmel entscheiden", 8, -2, [("haken", "Gewürfelt")], """
+        Du kannst dich nicht entscheiden, oder du spielst schon zum dritten Mal?
+        Nimm den &bHimmelswürfel&r in die Hand und klick rechts. Er lost dir einen Rohstoff-Weg und einen Strom-Weg aus.
+        Ob du auf ihn hörst, ist deine Sache.
+        """, "glut", [10], "info", "himmelszucht:himmelswuerfel")
+    k.meilenstein("roh1", "Der Himmel gibt etwas her", 12, 0, """
+        Dein Rohstoff-Weg läuft. Diese Quest erledigt sich von selbst, sobald du im Kapitel deines Wegs so weit bist.
+        """, "rohstoff", ["minecraft:stone_pickaxe", ("minecraft:torch", 16), 30], "minecraft:raw_copper")
+    q("kohle", "Schwarz und nützlich", 14, 0, [("minecraft:coal", 8)], """
+        Ab jetzt brennt dein Ofen ohne Holz.
+        """, "roh1", [("minecraft:ladder", 16), 20], "haupt")
+    q("kupfer", "Das erste Metall", 16, 0, [("minecraft:raw_copper", 16)], """
+        Ein ganzer Haufen davon geht später in Kabel, Masten und Kessel.
+        """, "kohle", [("minecraft:coal", 16), 20], "haupt")
+    q("eisen", "Eisenzeit", 18, 0, [("minecraft:raw_iron", 12)], """
+        Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke sind genau zwölf Eisen mit etwas Rest.
+        """, "kupfer", ["minecraft:bucket", 30], "haupt")
+    q("eisenwerkzeug", "Ein Eimer und eine Spitzhacke", 20, 0,
       ["minecraft:iron_pickaxe", "minecraft:water_bucket"], """
         Mit der Eisenspitzhacke kommst du an Redstone, Gold und Diamant heran.
         Mit zwei Eimern Wasser baust du dir überall eine endlose Quelle.
         """, "eisen", [("minecraft:iron_ingot", 6), 20], "haupt")
-    q("redstone", "Rotes Pulver", 20, 0, [("minecraft:redstone", 32)], """
-        Hitze 60, Druck 50. Das zieht viel mehr Brennstoff als vorher.
-        Ein Lavaeimer im Brennstoffplatz hält länger als Kohle. Kohleblöcke gehen auch.
+    q("redstone", "Rotes Pulver", 22, 0, [("minecraft:redstone", 32)], """
+        Redstone steckt in jeder Maschine, die nach diesem Kapitel kommt.
         """, "eisenwerkzeug", [("minecraft:coal_block", 2), 30], "haupt")
-    q("kern2", "Etwas mehr Druck", 22, 0, ["miniplanet:core_tier_2"], """
-        &bKernstufe 2: Gestein&r macht den Planeten größer und schneller. Und erst jetzt wachsen Diamant, Osmium, Uran und Certusquarz.
-        Leg sie im Anker in den Platz für die Kernstufe.
-        """, "redstone", ["sophisticatedbackpacks:backpack", 60], "ziel")
-    q("diamant", "Funkeln im Dunkeln", 24, 0, ["minecraft:diamond"], """
-        Hitze 52, Druck 92. Der Druck frisst Brennstoff, also vorher auffüllen.
-        Mit den Kohlevorräten kommst du an Grenzen. Zeit für eine Stromquelle, die zu einer Insel im Himmel passt.
-        """, "kern2", [("minecraft:copper_ingot", 16), ("minecraft:diamond", 2), 100], "ziel")
+    k.meilenstein("roh2", "Eine Stufe weiter", 24, 0, """
+        Dein Rohstoff-Weg hat die zweite Stufe erreicht. Jetzt kommen Diamant, Osmium, Uran und Certusquarz dazu.
+        """, "redstone", ["sophisticatedbackpacks:backpack", 60], "minecraft:diamond_ore")
+    q("diamant", "Funkeln im Dunkeln", 26, 0, ["minecraft:diamond"], """
+        Diamanten gibt es erst ab der zweiten Stufe deines Rohstoff-Wegs.
+        Alles bis hierher war Handarbeit. Zeit für eine Stromquelle, die zu einer Insel im Himmel passt.
+        """, "roh2", [("minecraft:copper_ingot", 16), ("minecraft:diamond", 2), 100], "ziel")
 
     # --- Insel und Garten -------------------------------------------------
     q("questbuch", "So liest du dieses Buch", 0, -2, [("haken", "Verstanden")], """
@@ -100,72 +98,63 @@ def kapitel(Kapitel):
         """, "kochtopf", ["minecraft:honey_bottle", ("minecraft:sweet_berries", 4), 40], "probe")
 
     # --- Rohstoffe --------------------------------------------------------
-    q("sand", "Sand vom Planeten", 10, -2, [("minecraft:sand", 16)], """
-        Hitze 50, fast kein Druck. Der Sand bleibt am Planeten hängen, bis du ihn abbaust.
-        Kies ist das Gegenteil: Hitze 4, Druck 40.
-        """, "futter", [("minecraft:sand", 32), 15])
+    q("sand", "Sand", 10, -2, [("minecraft:sand", 16)], """
+        Strand gibt es hier oben keinen. Sand kommt wie alles andere von deinem Rohstoff-Weg.
+        Kies machst du auch aus Bruchstein.
+        """, "roh1", [("minecraft:sand", 32), 15])
     q("glas", "Durchblick", 10, -3, [("minecraft:glass", 16)], """
-        Sand in den Ofen. Glas brauchst du später für jeden Bohrlaser.
+        Sand in den Ofen. Glas steckt später in fast jeder Maschine.
         """, "sand", [("minecraft:glass_pane", 16), 10])
     q("ton", "Weich und grau", 12, -2, [("minecraft:clay_ball", 16)], """
-        Ton wächst bei Hitze 8 und fast ohne Druck. Unter dem Teich liegt auch etwas davon.
-        """, "planetenkohle", [("minecraft:brick", 16), 10])
-    q("moos", "Grüner Planet", 12, -3, [("minecraft:moss_block", 8)], """
-        Knochenmehl auf Moos macht noch mehr Moos, dazu Azaleen. Moos zählt auch als Futter für den Planeten.
-        """, "planetenkohle", [("minecraft:glow_berries", 4), ("minecraft:big_dripleaf", 2), 10])
-    q("lapis", "Tiefes Blau", 20, -2, [("minecraft:lapis_lazuli", 16)], """
-        Kalt und schwer: Hitze 8, Druck 58.
+        Unter dem Teich liegt etwas davon, der Rest kommt von deinem Rohstoff-Weg.
+        """, "kohle", [("minecraft:brick", 16), 10])
+    q("moos", "Alles so schön grün", 12, -3, [("minecraft:moss_block", 8)], """
+        Knochenmehl auf Moos macht noch mehr Moos, dazu Azaleen. Ein einziger Block reicht für den Anfang.
+        """, "kohle", [("minecraft:glow_berries", 4), ("minecraft:big_dripleaf", 2), 10])
+    q("lapis", "Tiefes Blau", 22, -2, [("minecraft:lapis_lazuli", 16)], """
+        Zum Verzaubern, zum Färben und für die ersten Linsen.
         """, "eisenwerkzeug", [("minecraft:lapis_lazuli", 8), 20])
-    q("gold", "Glänzt schön", 18, -2, [("minecraft:raw_gold", 8)], """
-        Hitze 60, Druck 34. Ganz in der Nähe von Redstone, ein Mittelwert bringt beides.
+    q("gold", "Glänzt schön", 20, -2, [("minecraft:raw_gold", 8)], """
+        Weich, selten und für jede bessere Schaltung nötig.
         """, "eisenwerkzeug", [("minecraft:gold_ingot", 4), 20])
-    q("quarz", "Nether ohne Portal", 20, -3, [("minecraft:quartz", 16), ("minecraft:netherrack", 16)], """
-        Hitze 84, Druck 20. Ab Hitze 65 besteht der ganze Planet aus Netherrack. Pass auf deine Füße auf.
+    q("quarz", "Nether ohne Portal", 22, -3, [("minecraft:quartz", 16), ("minecraft:netherrack", 16)], """
+        Ein Netherportal brauchst du in diesem Pack nirgends. Alles von dort kommt zu dir.
         """, "redstone", [("minecraft:glowstone_dust", 16), 40])
-    q("zinn", "Zinn", 16, -2, [("alltheores:tin_ingot", 8)], """
-        Hitze 20, Druck 32. Ein bisschen Vorrat schadet nicht, mit Kupfer wird daraus später Bronze.
+    q("zinn", "Zinn", 18, -2, [("alltheores:tin_ingot", 8)], """
+        Ein bisschen Vorrat schadet nicht, mit Kupfer wird daraus später Bronze.
         """, "eisen", [("alltheores:tin_ingot", 8), 15])
-    q("steinsaege", "Saubere Schnitte", 16, 2, ["minecraft:stonecutter"], """
+    q("steinsaege", "Saubere Schnitte", 18, 2, ["minecraft:stonecutter"], """
         An der Steinsäge wird aus &beinem&r Bruchstein &bein&r Kies. An der Werkbank verlierst du die Hälfte.
         """, "eisen", [("minecraft:gravel", 16), 10])
 
     # --- Ordnung ----------------------------------------------------------
-    q("faesser", "Große Fässer", 14, 2, ["sophisticatedstorage:barrel"], """
+    q("faesser", "Große Fässer", 16, 2, ["sophisticatedstorage:barrel"], """
         Kisten und Fässer von Sophisticated Storage lassen sich später aufrüsten, ohne sie auszuräumen.
-        """, "planetenkohle", [("minecraft:chest", 2), 10], symbol="minecraft:barrel")
-    q("kupferfass", "Aufgerüstet", 14, 3, ["sophisticatedstorage:basic_to_copper_tier_upgrade"], """
+        """, "kohle", [("minecraft:chest", 2), 10], symbol="minecraft:barrel")
+    q("kupferfass", "Aufgerüstet", 16, 3, ["sophisticatedstorage:basic_to_copper_tier_upgrade"], """
         Aufwertung in die Hand, schleichen, auf das Fass klicken. Fertig ist ein Fass mit mehr Platz.
-        """, ["faesser", "waerme"], [("minecraft:copper_ingot", 8), 20])
-    q("leder", "Leder ohne Kuh", 22, 2, [("minecraft:leather", 6)], """
+        """, ["faesser", "kupfer"], [("minecraft:copper_ingot", 8), 20])
+    q("leder", "Leder ohne Kuh", 24, 2, [("minecraft:leather", 6)], """
         Nachts kommen Zombies. Ihr verrottetes Fleisch wird im &bRäucherofen&r oder über dem &bLagerfeuer&r zu Leder.
         """, "eisenwerkzeug", [("minecraft:cow_spawn_egg", 2), ("minecraft:sheep_spawn_egg", 2), ("minecraft:string", 8)])
-    q("rucksack", "Alles auf dem Rücken", 24, 2, ["sophisticatedbackpacks:upgrade_base"], """
-        Den ersten Rucksack gab es zur Kernstufe 2. Mit dieser Grundplatte baust du Erweiterungen dafür.
-        """, ["leder", "kern2"], ["sophisticatedbackpacks:pickup_upgrade", 30])
-    q("kupferrucksack", "Mehr Taschen", 24, 3, ["sophisticatedbackpacks:copper_backpack"], """
+    q("rucksack", "Alles auf dem Rücken", 26, 2, ["sophisticatedbackpacks:upgrade_base"], """
+        Den ersten Rucksack gab es zur zweiten Rohstoff-Stufe. Mit dieser Grundplatte baust du Erweiterungen dafür.
+        """, ["leder", "roh2"], ["sophisticatedbackpacks:pickup_upgrade", 30])
+    q("kupferrucksack", "Mehr Taschen", 26, 3, ["sophisticatedbackpacks:copper_backpack"], """
         Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin.
         """, "rucksack", ["sophisticatedbackpacks:crafting_upgrade", 40])
 
     # --- Planet ausbauen --------------------------------------------------
-    q("wachstum", "Es geht schneller", 22, -2, ["miniplanet:growth_upgrade"], """
-        Jedes Wachstums-Upgrade macht den Planeten 25 % schneller. Bis zu acht passen in den Anker.
-        """, "redstone", [("minecraft:coal_block", 4), 30])
-    q("erzader", "Mehr Erz, weniger Stein", 22, -3, ["miniplanet:richness_upgrade"], """
-        Jede Erzader bringt 2,5 Prozentpunkte mehr Erz. Auch hier gehen acht Stück.
-        """, "wachstum", [("minecraft:raw_iron", 16), 30])
-    q("verdichtet", "Kompaktes Futter", 12, 2, [("allthecompressed:cobblestone_1x", 2)], """
-        Neun Bruchstein zusammengepresst zählen auch neunfach. So passt viel mehr Futter in den Anker.
-        """, "futter", [("minecraft:cobblestone", 64), 15])
 
     # --- Herausforderungen ------------------------------------------------
     q("tausend", "Tausend Steine", 8, 2, [("minecraft:cobblestone", 1000)], """
-        Alles auf einmal im Gepäck. Danach hat dein Planet für eine Weile genug zu essen.
+        Alles auf einmal im Gepäck. Danach weißt du, warum du dir Maschinen baust.
         """, "erster_stein", [("minecraft:diamond", 1), 60], "probe")
-    q("nachtwache", "Nachtwache", 18, 2, [("jagd", "minecraft:zombie", 10), ("jagd", "minecraft:skeleton", 5)], """
+    q("nachtwache", "Nachtwache", 20, 2, [("jagd", "minecraft:zombie", 10), ("jagd", "minecraft:skeleton", 5)], """
         Eine dunkle Ecke, ein Schwert und ein Schild reichen. Mehr Kämpfe verlangt dieses Kapitel nicht.
         """, "eisen", [("minecraft:rotten_flesh", 16), ("minecraft:bone", 8), ("minecraft:slime_ball", 4), 60], "probe",
       symbol="minecraft:iron_sword")
-    q("acht_diamanten", "Schwer beladen", 26, -1.5, [("minecraft:diamond", 16)], """
-        Sechzehn Diamanten von Hand vom Planeten geholt. Ab Kapitel 2 machen das die Laser.
+    q("acht_diamanten", "Schwer beladen", 28, -1.5, [("minecraft:diamond", 16)], """
+        Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen.
         """, "diamant", [("minecraft:experience_bottle", 16), 150], "probe")
     return k

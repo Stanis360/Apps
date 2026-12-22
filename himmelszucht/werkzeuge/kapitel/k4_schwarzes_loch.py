@@ -51,7 +51,7 @@ def kapitel(Kapitel):
         Jeder Sog zieht 25 % mehr Mobs an, bis zu acht passen hinein.
         """, "haltering2", [("minecraft:gunpowder", 16), 50])
     q("lochsparen", "Weniger Hunger", 12, -4, [("schwarzesloch:saving_upgrade", 2)], """
-        Pro Stück 12 % weniger Strom und Masse. Wenn dein Sturm gerade klein ist, fang hiermit an.
+        Pro Stück 12 % weniger Strom und Masse. Wenn dein Strom gerade knapp ist, fang hiermit an.
         """, "sog", [("minecraft:leather", 16), 40])
     q("pluenderung", "Plünderung", 14, -2, [("schwarzesloch:looting_upgrade", 2)], """
         Wirkt wie die Verzauberung auf dem Schwert, nur ohne Schwert.
@@ -122,15 +122,15 @@ def kapitel(Kapitel):
         Für die Induktionszelle brauchst du Lithium, das kommt aus Wasser im Verdunstungsturm.
         """, "polonium", [("mekanism:module_base", 2), 150], "probe")
 
-    # --- Der Ewige Sturm --------------------------------------------------
-    q("herz5", "Der Ewige Sturm", 24, -2, ["sturmzucht:heart_tier_5"], """
-        Der Netherstern gehört ins letzte Sturmherz. Danach steht über deiner Insel ein Sturm, der nie mehr aufhört.
-        """, "netherstern", [("minecraft:lightning_rod", 16), 300], "ziel")
-    q("mast4", "Masten Mk4", 26, -2, [("sturmzucht:mast_mk4", 2)], """
-        Der Ewige Sturm schlägt härter zu als alles davor. Stell die neuen Masten hin, bevor du das Herz einsetzt.
-        """, "netherstern", [("minecraft:netherite_ingot", 2), 150], "haupt")
-    q("ende4", "Etwas will wachsen", 28, 0, [("schwarzesloch:dark_matter", 4), ("miniplanet:moon_moss", 1)], """
+    # --- Die Stromquelle wird fertig --------------------------------------
+    k.meilenstein("strom4", "Eine Viertelmillion", 24, -4, """
+        Vierte Stufe, bis zu 290.000 FE pro Tick. Ein großes Loch frisst einen guten Teil davon.
+        """, "loch", [("minecraft:diamond_block", 1), 200], "minecraft:diamond_block")
+    k.meilenstein("strom5", "Die letzte Stufe", 24, -2, """
+        Dein erster Netherstern steckt in der letzten Stufe deiner Stromquelle. Voll ausgebaut bringt sie 20 Millionen FE pro Tick.
+        """, ["netherstern", "strom4"], [("minecraft:netherite_ingot", 2), 300], "minecraft:nether_star")
+    q("ende4", "Etwas will wachsen", 28, 0, [("schwarzesloch:dark_matter", 4), ("minecraft:moss_block", 16)], """
         Beute, Strom und Erz kommen jetzt von allein. Nur auf der Insel selbst wächst immer noch bloß eine Eiche.
-        Ein bisschen Dunkle Materie und das Moos vom Mond könnten das ändern.
-        """, ["herz5", "zwilling"], [("minecraft:bone_block", 16), ("minecraft:oak_sapling", 16), 500], "ziel")
+        Ein bisschen Dunkle Materie und eine Handvoll Moos könnten das ändern.
+        """, ["strom5", "zwilling"], [("minecraft:bone_block", 16), ("minecraft:oak_sapling", 16), 500], "ziel")
     return k
