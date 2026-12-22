@@ -16,8 +16,8 @@ test('Ingenieur: 3 Geschütze, 25 % weniger Waffenschaden', () => {
   expect(s.fireRateMult).toBe(1);
 });
 
-test('es gibt Soldat, Ingenieur, Geologe, Tank und Käferzähmer', () => {
-  expect(CLASSES).toEqual(['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer']);
+test('es gibt Soldat, Ingenieur, Geologe, Tank, Käferzähmer und Brenner', () => {
+  expect(CLASSES).toEqual(['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer', 'brenner']);
 });
 
 test('Geologe: schneller abbauen, mehr Erz, Granaten, schwächere Waffe, keine Geschütze', () => {

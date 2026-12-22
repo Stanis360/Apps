@@ -24,6 +24,7 @@ export const BALANCE = {
     geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     tank: { fireRateMult: 1, damageMult: 0.9, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 180, speed: 175, armor: 0.3, mightPerHp: true, regen: 2 },
     zaehmer: { fireRateMult: 1, damageMult: 0.6, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 90, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
+    brenner: { fireRateMult: 1, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 110, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
   },
   /** Rüstung höchstens 75 %; Wucht: +1 % Schaden je 5 Leben über 100. */
   armor: { max: 0.75, lowHpThreshold: 0.3 },
@@ -55,6 +56,14 @@ export const BALANCE = {
     guardRange: 130, guardMax: 0.5, acidSec: 3, blastRadius: 70,
     call: { cooldownSec: 10, sec: 3, damage: 2, speed: 420 },
     brood: { hp: 600, dps: 80, speed: 150, radius: 26, returnSec: 20 },
+  },
+  /** Brenner. Flamme und Brand in Schaden pro Sekunde, Hitze in Sekunden bis voll bzw. leer. */
+  flame: {
+    range: 130, halfAngle: 0.4, dps: 20, tickMs: 150, turnSpeed: 9, touch: 14,
+    burnDps: 6, burnSec: 3, burnTickMs: 500, sparkStep: 45,
+    heatSec: 5, coolSec: 2, jamSec: 1.5,
+    vent: { minHeat: 0.3, damage: 60, radius: 150, stunSec: 1 },
+    floor: { dps: 30, sec: 4, radius: 150 },
   },
   grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },

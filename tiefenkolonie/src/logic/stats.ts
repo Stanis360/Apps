@@ -84,10 +84,29 @@ export interface PlayerStats {
   bloodBond: number;
   callCooldownMult: number;
   broodMother: boolean;
+  // Brenner:
+  /** Flammenwerfer statt Kugeln. */
+  flame: boolean;
+  flameRange: number;
+  flameWidth: number;
+  /** Mehr Schaden pro Sekunde durch Brand. */
+  burnBonus: number;
+  burnSec: number;
+  /** Brennende sind so viel langsamer. */
+  burnSlow: number;
+  /** Funkenflug-Stufe. */
+  sparks: number;
+  /** So viel langsamer wird der Werfer heiß. */
+  cooling: number;
+  jamSec: number;
+  ventBonus: number;
+  ventPush: boolean;
+  heatShield: number;
+  fireFloor: boolean;
 }
 
-export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank' | 'zaehmer';
-export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer'];
+export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank' | 'zaehmer' | 'brenner';
+export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer', 'brenner'];
 
 /** Startwerte je Klasse. */
 export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
@@ -131,6 +150,8 @@ export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
     stomp: 0, killHeal: 0, acidReflect: 0, crowdDamage: 0, ram: 0,
     bugs: classId === 'zaehmer' ? BALANCE.bugs.start : 0, bugSlots: 0, bugPower: 0, bugHpMult: 1, eggFaster: 0, twinEggs: false,
     bugAcid: 0, bugBlast: 0, bugGuard: 0, bloodBond: 0, callCooldownMult: 1, broodMother: false,
+    flame: classId === 'brenner', flameRange: 0, flameWidth: 1, burnBonus: 0, burnSec: BALANCE.flame.burnSec, burnSlow: 0, sparks: 0,
+    cooling: 0, jamSec: BALANCE.flame.jamSec, ventBonus: 0, ventPush: false, heatShield: 0, fireFloor: false,
   };
 }
 

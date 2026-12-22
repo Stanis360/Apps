@@ -15,6 +15,7 @@ import { Dash } from '../logic/dash';
 import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { BugPack } from './BugPack';
+import { Flamethrower } from './Flamethrower';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applySkills, isLayerUnlocked, startUpgrades } from '../logic/skills';
@@ -66,6 +67,8 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   /** Säurebiss: nimmt bis zu dieser Spielzeit mehr Schaden. */
   acidTaken = 0;
   acidUntil = 0;
+  /** Brennt bis zu dieser Spielzeit. */
+  burnUntil = 0;
 }
 
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
@@ -139,6 +142,8 @@ export class RunScene extends Phaser.Scene {
   dash!: Dash;
   /** Rudel des Käferzähmers, sonst null. */
   pack: BugPack | null = null;
+  /** Flammenwerfer des Brenners, sonst null. */
+  flame: Flamethrower | null = null;
 
   /** Aktuelle Schicht und Seed der Höhle. */
   layer: LayerId = 1;
@@ -148,6 +153,7 @@ export class RunScene extends Phaser.Scene {
     const cls = init?.classId ?? 'soldat';
     this.classId = isClassUnlocked(host().prestige, cls) ? cls : 'soldat';
     this.pack = null;
+    this.flame = null;
     const test = isTestMode(window.location.search);
     const forced = test && new URLSearchParams(window.location.search).get('schicht') === '2' ? 2 : null;
     const wanted = forced ?? init?.layer ?? 1;
@@ -230,7 +236,7 @@ export class RunScene extends Phaser.Scene {
 
     // Spieler
     const start = this.tileCenter(this.map.playerStart);
-    this.player = this.physics.add.sprite(start.x, start.y, this.classId === 'tank' || this.classId === 'zaehmer' ? this.classId : 'player').setDepth(10);
+    this.player = this.physics.add.sprite(start.x, start.y, ['tank', 'zaehmer', 'brenner'].includes(this.classId) ? this.classId : 'player').setDepth(10);
     this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
     this.syncCompanions();
     this.physics.add.collider(this.player, layer);
@@ -260,6 +266,7 @@ export class RunScene extends Phaser.Scene {
     });
 
     if (stats.bugs > 0) this.pack = new BugPack(this, layer);
+    if (stats.flame) this.flame = new Flamethrower(this);
 
     this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
     this.cameras.main.setBackgroundColor(0x2a1838);
@@ -267,8 +274,10 @@ export class RunScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
     kb.on('keydown-T', (e: KeyboardEvent) => {
-      if (!this.pack) this.placeTurret();
-      else if (!e.repeat && !this.ended && this.scene.isActive()) this.pack.call();
+      if (!this.pack && !this.flame) { this.placeTurret(); return; }
+      if (e.repeat || this.ended || !this.scene.isActive()) return;
+      this.pack?.call();
+      this.flame?.vent();
     });
     kb.on('keydown-SPACE', () => this.startDash());
     kb.on('keydown-ESC', () => this.pauseRun());
@@ -306,7 +315,9 @@ export class RunScene extends Phaser.Scene {
     this.updateQueen(deltaMs);
     this.moveEnemies(dt);
     if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
-    this.fireRifle(deltaMs);
+    if (this.flame) this.flame.update(dt);
+    else this.fireRifle(deltaMs);
+    if (this.ended) return;
     this.updateShots(dt);
     this.updateGems(dt);
     this.updateLasers(dt);
@@ -554,7 +565,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   /** Stößt einen Gegner von einem Punkt weg, nur so weit, wie Boden ist (nie in eine Wand). */
-  private push(e: Enemy, fromX: number, fromY: number) {
+  push(e: Enemy, fromX: number, fromY: number) {
     const a = Phaser.Math.Angle.Between(fromX, fromY, e.x, e.y);
     for (const d of [36, 24, 12]) {
       const nx = e.x + Math.cos(a) * d, ny = e.y + Math.sin(a) * d;
@@ -778,7 +789,7 @@ export class RunScene extends Phaser.Scene {
       const t = this.state.timeSec;
       if (e.stunUntil > t) { e.setVelocity(0, 0); continue; }
       if (e.slow > 0 && e.slowUntil <= t) { e.slow = 0; e.clearTint(); }
-      const pace = 1 - e.slow;
+      const pace = (1 - e.slow) * (this.flame?.pace(e) ?? 1);
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
       const body = isBossKind(e.kind) ? 30 : ENEMY_RADIUS[e.kind];
 
@@ -1131,6 +1142,7 @@ export class RunScene extends Phaser.Scene {
       if (e.kind === 'spucker') gem.setScale(1.4);
       this.gems.push(gem);
       this.pack?.onKill(e.x, e.y);
+      this.flame?.onKill(e);
     }
     if (e === this.boss) {
       this.boss = null;
@@ -1256,6 +1268,7 @@ export class RunScene extends Phaser.Scene {
       amount *= 1 - this.state.stats.turretShield;
     }
     if (this.pack) amount = this.pack.shieldPlayer(amount);
+    if (this.flame) amount *= this.flame.shield;
     const left = absorb(this.shield, amount);
     this.shield = left.shield;
     amount = left.hp;

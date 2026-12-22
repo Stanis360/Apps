@@ -13,7 +13,8 @@ export type UpgradeId =
   | 'frost' | 'schutzfeld' | 'drohnentuning' | 'selbstzerstoerung' | 'zwilling'
   | 'glutboden' | 'erzhunger' | 'steinhaut' | 'druckwelle' | 'aderbombe'
   | 'stampfer' | 'lebensraub' | 'saeurespiegel' | 'gedraenge' | 'rammbock'
-  | 'grossesRudel' | 'brutpflege' | 'schnelleBrut' | 'saeurebiss' | 'platzer' | 'leibwache' | 'kleineBrutmutter';
+  | 'grossesRudel' | 'brutpflege' | 'schnelleBrut' | 'saeurebiss' | 'platzer' | 'leibwache' | 'kleineBrutmutter'
+  | 'brandsatz' | 'druckventil' | 'langeDuese' | 'funkenflug' | 'kuehlrippen' | 'hitzeschild' | 'feuerwalze';
 
 export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   schaden: { maxStacks: 5 },
@@ -58,12 +59,19 @@ export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   saeurebiss: { maxStacks: 3 },
   platzer: { maxStacks: Infinity },
   leibwache: { maxStacks: 3 },
+  brandsatz: { maxStacks: Infinity },
+  druckventil: { maxStacks: Infinity },
+  langeDuese: { maxStacks: 3 },
+  funkenflug: { maxStacks: 3 },
+  kuehlrippen: { maxStacks: 3 },
+  hitzeschild: { maxStacks: 3 },
   // Meisterkarten: einmal je Einsatz
   kugelsturm: { maxStacks: 1 },
   zwilling: { maxStacks: 1 },
   aderbombe: { maxStacks: 1 },
   rammbock: { maxStacks: 1 },
   kleineBrutmutter: { maxStacks: 1 },
+  feuerwalze: { maxStacks: 1 },
 };
 
 /** Die zwei unbegrenzten Boni jeder Klasse. */
@@ -73,6 +81,7 @@ export const CLASS_BONUS: Record<ClassId, UpgradeId[]> = {
   geologe: ['splittergranate', 'sprengmeister'],
   tank: ['dornenpanzer', 'koloss'],
   zaehmer: ['grossesRudel', 'brutpflege'],
+  brenner: ['brandsatz', 'druckventil'],
 };
 
 /** Vier weitere Boni je Klasse. */
@@ -82,11 +91,12 @@ export const CLASS_EXTRA: Record<ClassId, UpgradeId[]> = {
   geologe: ['glutboden', 'erzhunger', 'steinhaut', 'druckwelle'],
   tank: ['stampfer', 'lebensraub', 'saeurespiegel', 'gedraenge'],
   zaehmer: ['schnelleBrut', 'saeurebiss', 'platzer', 'leibwache'],
+  brenner: ['langeDuese', 'funkenflug', 'kuehlrippen', 'hitzeschild'],
 };
 
 /** Die Meisterkarte jeder Klasse: ab MASTER_LEVEL, dort sicher dabei, einmal je Einsatz. */
 export const CLASS_MASTER: Record<ClassId, UpgradeId> = {
-  soldat: 'kugelsturm', ingenieur: 'zwilling', geologe: 'aderbombe', tank: 'rammbock', zaehmer: 'kleineBrutmutter',
+  soldat: 'kugelsturm', ingenieur: 'zwilling', geologe: 'aderbombe', tank: 'rammbock', zaehmer: 'kleineBrutmutter', brenner: 'feuerwalze',
 };
 export const MASTER_LEVEL = 8;
 const MASTERS = Object.values(CLASS_MASTER);
@@ -212,6 +222,13 @@ export function applyUpgrade(stats: PlayerStats, id: UpgradeId): PlayerStats {
     case 'platzer': s.bugBlast += 40; break;
     case 'leibwache': s.bugGuard += 0.02; break;
     case 'kleineBrutmutter': s.broodMother = true; break;
+    case 'brandsatz': s.burnBonus += 3; break;
+    case 'druckventil': s.ventBonus += 25; break;
+    case 'langeDuese': s.flameRange += 0.15; break;
+    case 'funkenflug': s.sparks += 1; break;
+    case 'kuehlrippen': s.cooling += 0.15; break;
+    case 'hitzeschild': s.heatShield += 0.08; break;
+    case 'feuerwalze': s.fireFloor = true; break;
     case 'dornenpanzer': s.thorns += 6; break;
     case 'koloss': s.maxHp += 25; s.armor = Math.min(LIMITS.armor, s.armor + 0.03); s.regen += 0.5; break;
   }
