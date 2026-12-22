@@ -1,9 +1,10 @@
 import { PLANETEN, ROHRE, postenName } from './daten';
 import type { Kosten, PlanetId, Posten } from './daten';
+import { MASTEN } from './fabrik';
 import type { Fabrik } from './fabrik';
 import { FESTE, festeErforscht } from './forschung';
 
-/** 20 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
+/** 24 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
 export interface Meilenstein {
   key: string;
   name(id: PlanetId): string;
@@ -16,6 +17,7 @@ export interface Meilenstein {
 const M = (key: string, name: string | ((id: PlanetId) => string), text: string | ((id: PlanetId) => string), stand: Meilenstein['stand'], paket: Kosten, zahl?: true): Meilenstein =>
   ({ key, name: typeof name === 'string' ? () => name : name, text: typeof text === 'string' ? () => text : text, stand, paket, zahl });
 const kerne = (f: Fabrik) => (f.kernZeit !== null ? 1 : 0) + f.anderer.kerne;
+const groesstesNetz = (f: Fabrik) => Math.max(0, ...f.gebaeude.filter((g) => MASTEN.has(g.typ)).map((g) => f.netzVon(g)!.masten.length));
 const ja = (b: boolean): [number, number] => [b ? 1 : 0, 1];
 const schicht = (n: number) => (id: PlanetId) => `${PLANETEN[id].schichten[n][0]} erreicht`;
 
@@ -33,6 +35,10 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('volleslager', 'Volles Lager', (id) => `5000 ${PLANETEN[id].waren.barren} im Lager haben`, (f) => [f.lager.barren, 5000], { motor: 40 }, true),
   M('ohnewind', 'Ohne Wind', 'Den Kern erreichen, ohne ein Windrad zu bauen', (f) => ja(f.kernZeit !== null && !f.windGebaut), { turbine: 20 }),
   M('schnellbohrer', 'Schnellbohrer', 'Den Kern in unter 40 Minuten erreichen', (f) => ja(f.kernZeit !== null && f.kernZeit < 2400), { krone: 30 }),
+  M('sternschnuppen', 'Sternschnuppen', 'Zehn Meteoriten einsammeln', (f) => [f.gesammelt, 10], { steuer: 10 }, true),
+  M('grossesnetz', 'Großes Netz', '15 Strommasten oder Umspannwerke in einem Netz verbinden', (f) => [groesstesNetz(f), 15], { spule: 60 }, true),
+  M('grossstadt', 'Großstadt', '150 Gebäude auf einem Planeten, Förderbänder zählen nicht mit', (f) => [f.gebaeude.reduce((n, g) => n + (g.typ === 'band' ? 0 : 1), 0), 150], { motor: 60, turbine: 20 }, true),
+  M('sturzbach', 'Sturzbach', '300 Barren in einer Minute liefern', (f) => [f.barrenJeMinute, 300], { motor: 80 }, true),
   M('zweiwelten', 'Zwei Welten', 'Auf zwei Planeten den Kern erreichen', (f) => [kerne(f), 2], { steuer: 20 }, true),
   M('vierwelten', 'Vier Welten', 'Auf vier Planeten den Kern erreichen', (f) => [kerne(f), 4], { kern: 60 }, true),
   M('legierung', 'Aus zwei Welten', '50 Formfedern, Kernrechner oder Großzellen im Lager haben', (f) => [Math.max(f.lager.formfeder, f.lager.kernrechner, f.lager.grosszelle), 50], { kern: 30 }, true),

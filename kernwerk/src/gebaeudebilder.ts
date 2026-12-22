@@ -103,6 +103,64 @@ export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
       x.beginPath(); x.ellipse(0.5, -0.58, 0.15 + q * 0.6, (0.15 + q * 0.6) * 0.45, 0, 0, TAU); x.stroke();
     },
   },
+  umspannwerk: {
+    hoehe: 1.5, lampen: [[1, -0.5, 1.3], [0.4, 0.9, 0.5], [1.6, 0.9, 0.5]],
+    male(x, t, _o, _p, g) {
+      block(x, 0.06, 0.2, 1.88, 1.72, 0.1, C.dark, C.darkS);
+      // Zwei Transformatoren mit Kühlrippen
+      for (const a of [0.14, 1.3]) {
+        block(x, a, 0.86, 0.56, 0.82, 0.34, C.ivory, C.ivoryS);
+        for (let k = 0; k < 4; k++) { x.fillStyle = C.ivoryS; x.fillRect(a + 0.08 + k * 0.12, 0.6, 0.05, 0.66); }
+        x.fillStyle = C.red; x.fillRect(a, 1.4, 0.56, 0.1);
+        for (const u of [0.16, 0.4]) { stroke(x, [[a + u, 0.56], [a + u, 0.34]], 0.09, C.steel); dot(x, a + u, 0.32, 0.08, C.gold); }
+      }
+      // Gittermast in der Mitte
+      stroke(x, [[0.72, 1.62], [0.94, -0.62]], 0.09, C.steel);
+      stroke(x, [[1.28, 1.62], [1.06, -0.62]], 0.09, C.steelS);
+      stroke(x, [[0.75, 1.3], [1.22, 1.0], [0.81, 0.7], [1.16, 0.4], [0.87, 0.1], [1.1, -0.2]], 0.06, C.steel);
+      for (const [b, r] of [[0.02, 0.62], [-0.3, 0.48], [-0.58, 0.34]] as const) {
+        x.strokeStyle = C.red; x.lineWidth = 0.11;
+        x.beginPath(); x.ellipse(1, b, r, r * 0.36, 0, 0, TAU); x.stroke();
+      }
+      dot(x, 1, -0.8, 0.18, !g || g.arbeitet ? C.gold : C.steelS); dot(x, 0.95, -0.85, 0.06, '#fff8');
+      if (!g?.arbeitet) return;
+      for (const v of [0, 0.5]) {
+        const q = (t * 0.5 + v) % 1, r = 0.2 + q * 1.1;
+        x.strokeStyle = `rgba(255,214,90,${0.8 * (1 - q)})`; x.lineWidth = 0.06;
+        x.beginPath(); x.ellipse(1, -0.8, r, r * 0.42, 0, 0, TAU); x.stroke();
+      }
+    },
+  },
+  taktgeber: {
+    hoehe: 0.7, lampen: [[0.5, 0.1, 0.8]],
+    male(x, t, _o, _p, g) {
+      const an = !g || g.arbeitet;
+      block(x, 0.05, 0.16, 0.9, 0.78, 0.1, C.dark, C.darkS);
+      for (const [a, b] of [[0.16, 0.26], [0.84, 0.26], [0.16, 0.8], [0.84, 0.8]]) { can(x, a, b, 0.1, 0.12, C.red, C.redS); }
+      can(x, 0.5, 0.62, 0.3, 0.3, C.ivory, C.ivoryS);
+      // Pendelnder Ring um einen leuchtenden Kern
+      const q = an ? (t * 1.6) % 1 : 0, b = 0.24;
+      dot(x, 0.5, b, 0.22, '#1c1118');
+      dot(x, 0.5, b, 0.13 + 0.05 * (1 - q), an ? '#8fe3f2' : C.steelS); dot(x, 0.5, b, 0.07, an ? '#fff' : C.steel);
+      x.strokeStyle = C.gold; x.lineWidth = 0.07;
+      for (const s of [0, Math.PI]) { x.beginPath(); x.arc(0.5, b, 0.27, t * 5 + s, t * 5 + s + 1.9); x.stroke(); }
+      if (!an) return;
+      x.strokeStyle = `rgba(143,227,242,${0.75 * (1 - q)})`; x.lineWidth = 0.05;
+      x.beginPath(); x.ellipse(0.5, 0.5, 0.3 + q * 0.55, 0.26 + q * 0.5, 0, 0, TAU); x.stroke();
+    },
+  },
+  laterne: {
+    hoehe: 1, lampen: [[0.5, -0.2, 2.6]],
+    male(x) {
+      can(x, 0.5, 0.76, 0.2, 0.08, C.dark, C.darkS);
+      stroke(x, [[0.5, 0.72], [0.5, -0.06]], 0.09, C.steelS);
+      x.fillStyle = '#ffe7a6'; rr(x, 0.34, -0.36, 0.32, 0.32, 0.08); x.fill();
+      dot(x, 0.5, -0.2, 0.1, '#fff');
+      x.strokeStyle = C.dark; x.lineWidth = 0.04; rr(x, 0.34, -0.36, 0.32, 0.32, 0.08); x.stroke();
+      x.fillStyle = C.pan; x.beginPath(); x.moveTo(0.22, -0.34); x.lineTo(0.36, -0.52); x.lineTo(0.64, -0.52); x.lineTo(0.78, -0.34); x.fill();
+      stroke(x, [[0.24, -0.35], [0.76, -0.35]], 0.05, C.ivory);
+    },
+  },
   tunnel: {
     hoehe: 0.25, lampen: [],
     male(x, _t, _o, _p, g) {

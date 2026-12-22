@@ -14,7 +14,7 @@ export type Zutat = Ware | Probe | Metall;
 export type Posten = 'barren' | 'stoff' | Probe | Metall | TeilId;
 export type Kosten = Partial<Record<Posten, number>>;
 export type Typ = 'band' | 'mine' | 'schmelze' | 'montage' | 'wind' | 'mast' | 'solar' | Eigenwerk | 'bohrer' | 'kraft' | 'kapsel'
-  | 'labor' | 'teilewerk' | 'frachter' | 'rampe' | Freischaltbar;
+  | 'labor' | 'teilewerk' | 'frachter' | 'rampe' | 'laterne' | 'umspannwerk' | 'taktgeber' | Freischaltbar;
 /** Das eigene Kraftwerk jedes Planeten. */
 export type Eigenwerk = 'zelle' | 'geo' | 'turm' | 'osmose';
 /** Gebäude, die erst erforscht werden. Die Forschung heißt wie das Gebäude. */
@@ -47,6 +47,9 @@ export const GEBAEUDE: Record<Typ, GebaeudeDaten> = {
   kapsel: { name: 'Landekapsel', groesse: 2, barren: 0, stoff: 0, bedarf: 0, text: 'Dein Lager. Nimmt Barren, {stoff} und Bauteile vom Band an. Daraus baust und forschst du.' },
   labor: { name: 'Labor', groesse: 2, barren: 40, stoff: 0, bedarf: 2, text: 'Forscht mit Material aus deinem Lager. Mehrere Labore forschen gemeinsam und damit schneller.' },
   teilewerk: { name: 'Teilewerk', groesse: 2, barren: 40, stoff: 0, bedarf: 1, text: 'Baut Bauteile. Zutaten kommen per Band, Proben und Barren anderer Planeten holt es selbst aus dem Lager.' },
+  laterne: { name: 'Laterne', groesse: 1, barren: 3, stoff: 0, bedarf: 0, text: 'Macht nachts Licht. Lädt sich am Tag selbst auf und braucht keinen Mast.' },
+  umspannwerk: { name: 'Umspannwerk', groesse: 2, barren: 150, stoff: 60, bedarf: 0, text: 'Ein Strommast mit doppelter Reichweite. Verbindet sich mit allen Masten, deren Kreis seinen berührt.' },
+  taktgeber: { name: 'Taktgeber', groesse: 1, barren: 200, stoff: 100, bedarf: 4, text: 'Alle Maschinen, die ihn direkt berühren, arbeiten 50 % schneller. Zwei Taktgeber an einer Maschine wirken doppelt, mehr bringen nichts.' },
   tunnel: { name: 'Tunnel', groesse: 1, barren: 5, stoff: 0, bedarf: 0, text: 'Das erste Stück ist der Eingang, das zweite in gleicher Richtung der Ausgang. Dazwischen passen bis zu fünf Felder.' },
   verteiler: { name: 'Verteiler', groesse: 1, barren: 5, stoff: 0, bedarf: 0, text: 'Teilt ein Band gleichmäßig auf alle Bänder auf, die von ihm wegführen, oder führt mehrere zusammen.' },
   filter: { name: 'Filter', groesse: 1, barren: 8, stoff: 0, bedarf: 0, text: 'Die gewählte Ware geht geradeaus, alles andere auf die Bänder an den Seiten.' },
@@ -97,6 +100,23 @@ export const TEMPO = {
 export const STROM = { wind: 0.5, solar: 1, zelle: 4, geo: 4, kraft: 6, methan: 8, fusion: 40, magma: 20, turm: 5, osmose: 4, solarteich: 10 };
 /** Umkreis eines Strommasts in Feldern. */
 export const MAST_WEITE = 7;
+/** So viel schneller macht ein Taktgeber seine Nachbarn, und so viele wirken höchstens auf eine Maschine. */
+export const TAKT_PLUS = 0.5;
+export const TAKT_MAX = 2;
+/** Diese Gebäude kommen ohne Forschung dazu, sobald ein Schacht so viele Rohre tief ist. */
+export const AB_TIEFE: Partial<Record<Typ, number>> = { umspannwerk: 13, taktgeber: 30 };
+/** Meteoriten: Abstand zweier Einschläge, Flugzeit und wie lange die Brocken liegen bleiben, in Sekunden. */
+export const METEOR = { alle: 200, flug: 3, liegt: 120 };
+
+/** Unwetter an jedem zweiten Nachmittag: Faktoren auf Solarstrom, Windräder und Erdwärme. */
+export interface WetterDaten { name: string; text: string; sonne: number; wind: number; geo: number }
+/** Für den Sandsturm der Wüste gelten die Werte aus dem Forschungsbaum. */
+export const WETTER: Record<PlanetId, WetterDaten> = {
+  eis: { name: 'Schneesturm', text: 'mehr Wind, weniger Sonne', sonne: 0.5, wind: 2, geo: 1 },
+  lava: { name: 'Ascheregen', text: 'mehr Erdwärme, weniger Sonne', sonne: 0.5, wind: 1, geo: 1.25 },
+  wueste: { name: 'Sandsturm', text: 'weniger Sonne, langsamere Bänder', sonne: 1, wind: 1, geo: 1 },
+  salz: { name: 'Salzwind', text: 'viel mehr Wind', sonne: 1, wind: 3, geo: 1 },
+};
 /** MW-Sekunden je Akku. */
 export const AKKU = 200;
 export const TUNNEL_WEITE = 5;

@@ -2,7 +2,7 @@
 
 Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du landest auf einem Planeten, baust eine Fabrik und bohrst einen Schacht bis zum Kern. Konzept: `docs/superpowers/specs/2026-12-22-kernwerk-design.md`.
 
-**Stand: spielbar mit vier Planeten, Sternenkarte und Sternentor.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Alle Planeten laufen gleichzeitig. Zwei Bäume (52 Forschungen je Planet, 39 davon gelten überall; 12 Maschinen mit je zehn Leistungsstufen), 10 Bauteile, 20 freiwillige Meilensteine, danach endlos durch neue Sonnensysteme. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern nach etwa 35 Minuten Spielzeit.
+**Stand: spielbar mit vier Planeten, Sternenkarte und Sternentor.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Alle Planeten laufen gleichzeitig. Zwei Bäume (52 Forschungen je Planet, 39 davon gelten überall; 12 Maschinen mit je zehn Leistungsstufen), 10 Bauteile, 24 freiwillige Meilensteine, danach endlos durch neue Sonnensysteme. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern nach etwa 35 Minuten Spielzeit.
 
 ## Steuerung
 
@@ -17,12 +17,20 @@ Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du land
 | R | Band, Tunnel oder Filter drehen |
 | Ziehen / WASD / Pfeiltasten | Karte verschieben |
 | Mausrad | Zoom |
+| C oder Mausrad-Klick | Gebäude unter der Maus noch einmal bauen, samt Einstellung |
+| Strg + Z | letzten Bau oder Abriss rückgängig machen |
+| G | Spieltempo 1×, 2×, 3× |
+| P | Statistik: Strom und Waren der letzten zehn Minuten |
+| T | Ton an oder aus |
+| H | alle Tasten anzeigen |
 | Leertaste | Pause |
 | Esc | Auswahl aufheben |
 
-Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom.
+Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom. Ab 13 Rohren Tiefe gibt es das Umspannwerk mit doppelter Reichweite, ab 30 Rohren den Taktgeber, der Nachbarmaschinen schneller macht.
 
-`?tempo=20` hinter der Adresse beschleunigt das Spiel zum Testen.
+Alle 200 Sekunden schlägt ein Meteorit ein. Ein Klick sammelt ihn ein. Jeder Planet hat an jedem zweiten Nachmittag sein Unwetter.
+
+`?tempo=20` hinter der Adresse beschleunigt das Spiel zum Testen. `?gl=1` erzwingt die Texturen auch ohne Grafikkarte.
 
 ## Aufbau
 
@@ -30,6 +38,8 @@ Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühre
 - `src/forschung.ts`, `src/meilensteine.ts`: beide Bäume, alle Kosten und Wirkungen, Meilensteine
 - `src/karte.ts`, `src/fabrik.ts` (ein Planet), `src/reise.ts` (alle Planeten, Flug, Fracht, Boni, Sternentor), `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
 - `src/figuren.ts`, `src/gebaeudebilder.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`, `src/ansicht.ts`: Zeichnung
+- `src/glsl.ts`, `src/gelaende.ts`, `src/erzbilder.ts`: Böden, Flüsse, Planetenkugeln (WebGL 2) und Erze. Ohne Grafikkarte malt `bilder.ts` den Boden einfacher
+- `src/statistik.ts`, `src/statistikblick.ts`, `src/ton.ts`: Statistik und Töne (ohne Klangdateien)
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
 - `src/sternenkarte.ts`: Vollbild mit Planeten und Sternentor
 - `src/main.ts`: Bedienung und Spielschleife

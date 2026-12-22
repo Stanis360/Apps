@@ -111,6 +111,24 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 #iwahl:empty{display:none}#iwahl{margin-top:8px}#iwahl .waren{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#info #iwahl button{position:static;width:40px;height:40px;border-radius:9px;background:#e6dac2;padding:4px}
 #info #iwahl .gruppe{background:#e6dac2}#info #iwahl .gruppe button{width:auto;flex:1;font-size:15px;line-height:1.2;padding:0 8px;background:none}#info #iwahl .gruppe [aria-pressed=true]{background:var(--ink);color:#fff}
 #iwahl .waren canvas{width:32px;height:32px;display:block}#info #iwahl .waren [aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--red)}#iwahl .zu canvas{opacity:.35}
+#knoepfe{position:fixed;left:calc(50% + 117px);top:16px;display:flex;gap:6px}
+#knoepfe button{background:var(--paper);border-radius:12px;box-shadow:0 3px 0 #0006;width:48px;height:48px;display:grid;place-items:center;font-weight:600;font-size:16px}
+#knoepfe button:hover{background:#fff8ea}#knoepfe [aria-pressed=true]{background:var(--ink)!important;color:#fff}#knoepfe svg{width:25px;height:25px}
+#ton.aus .wellen{display:none}#ton:not(.aus) .stumm{display:none}
+.tafel{left:50%;top:78px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;z-index:4;padding:18px 20px 20px}
+.tafel h2{font-size:21px}.tafel h3{font-size:16px;font-weight:600;margin:16px 0 6px}.tafel p{margin:8px 0 0}
+.tafel .zu{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:22px}
+#stbild{width:100%;display:block;touch-action:none}#stbild text{font:12px Rubik,sans-serif;fill:var(--mute)}#stbild path{fill:none;stroke-width:1}
+#stbild path.angebot,#stbild path.bedarf{stroke-width:2;stroke-linejoin:round}#stbild path.angebot{stroke:#c2620a}#stbild path.bedarf{stroke:#2a6fb0}
+#stbild circle{stroke:var(--paper);stroke-width:2}circle.angebot{fill:#c2620a}circle.bedarf{fill:#2a6fb0}
+.tafel i.angebot{background:#c2620a}.tafel i.bedarf{background:#2a6fb0}
+#stlegende{display:flex;gap:20px;align-items:center;margin-bottom:6px}#stlegende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}#stlegende b{font-variant-numeric:tabular-nums}#stlegende small{margin-left:auto;color:var(--mute);font-size:14px}
+#stinhalt table{width:100%;border-collapse:collapse}#stinhalt td,#stinhalt th{text-align:right;padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:500}
+#stinhalt th:first-child{text-align:left;white-space:nowrap}#stinhalt thead th{border:0;color:var(--mute);font-size:14px;font-weight:400}#stinhalt td:nth-child(n+3){width:92px}
+#stinhalt canvas{width:26px;height:26px;vertical-align:-8px;margin-right:8px}#stinhalt .b{padding-left:18px;width:45%}#stinhalt .b i{display:block;height:7px;border-radius:0 4px 4px 0;min-width:1px}#stinhalt .b i+i{margin-top:2px}
+#tasten dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:12px 0 0}#tasten dt{font-weight:600;white-space:nowrap}#tasten dd{margin:0}
+@media(max-width:1180px){#knoepfe{top:76px;left:50%;transform:translateX(-50%)}#meldung{top:134px}.tafel{top:134px;max-height:calc(100vh - 150px)}}
+body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
 [hidden]{display:none!important}
 #bar button.arm:not([aria-pressed=true]){opacity:.5}
 #bar small{display:block;font-size:13px;color:var(--mute);margin-top:2px}#bar button[aria-pressed=true] small{color:#fff}
@@ -159,6 +177,15 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 <div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><button class="sw" id="sw">Sternenkarte (M)</button></section>
 <section class="panel" id="info" hidden><button aria-label="Schließen" id="ix">×</button><h2 id="it"></h2><p class="z" id="iz"></p><p id="id"></p><div id="iwahl"></div><button class="weg" id="iw">Abreißen (Kosten zurück)</button></section></div>
 <button class="panel" id="labor"><span id="ltext">Forschung</span><kbd>F</kbd><em id="lbalken"></em></button>
+<div id="knoepfe"><button id="tempo" title="Spieltempo (G)" aria-label="Spieltempo ändern">1×</button>
+<button id="stat" title="Statistik (P)" aria-label="Statistik" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button>
+<button id="ton" title="Ton an oder aus (T)" aria-label="Ton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path class="wellen" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="stumm" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button id="hilfe" title="Alle Tasten (H)" aria-label="Alle Tasten" aria-pressed="false">?</button></div>
+<section class="panel tafel" id="statistik" hidden><button class="zu" aria-label="Schließen" id="stzu">×</button><h2>Statistik</h2><p id="stleer">Die ersten Zahlen kommen in ein paar Sekunden.</p>
+<div id="stinhalt" hidden><h3>Strom in MW</h3><div id="stlegende"></div><svg id="stbild" viewBox="0 0 560 170" role="img" aria-label="Erzeugter und gebrauchter Strom der letzten zehn Minuten"></svg>
+<h3>Waren je Minute</h3><table><thead><tr><th scope="col">Ware</th><th></th><th scope="col">Hergestellt</th><th scope="col">Verbraucht</th></tr></thead><tbody id="stwaren"></tbody></table></div></section>
+<section class="panel tafel" id="tasten" hidden><button class="zu" aria-label="Schließen" id="tzu">×</button><h2>Maus und Tasten</h2><dl>
+<dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>W, A, S, D</dt><dd>Karte verschieben, auch mit den Pfeiltasten oder durch Ziehen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
 <button id="port" aria-label="Querschnitt des Planeten groß ansehen"><canvas id="pc" width="400" height="400"></canvas><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#f4ecdc" stroke-width="9"/><circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#d9421f" stroke-width="9" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg></button>
 <div id="goal"><b id="gnum"></b><span id="gtext">Rohre bis zum Kern</span></div>
 <section class="panel" id="power"></section>

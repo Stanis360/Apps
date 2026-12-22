@@ -1,13 +1,13 @@
-import { GEBAEUDE, PLANETEN } from './daten';
+import { GEBAEUDE, METEOR, PLANETEN } from './daten';
 import type { Typ } from './daten';
 import { maleBoden, maleGlut, maleWege } from './bilder';
 import { maleErze } from './erzbilder';
 import { Gelaende } from './gelaende';
-import { FARBEN as C, TAU, aufBand, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
+import { FARBEN as C, TAU, aufBand, dampf, dot, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
 import { FIGUREN, maleDrohne } from './gebaeudebilder';
 import type { Stift } from './figuren';
-import { PUMPEN, felder } from './fabrik';
-import type { Fabrik, Gebaeude, Richtung } from './fabrik';
+import { MASTEN, PUMPEN, felder } from './fabrik';
+import type { Fabrik, Gebaeude, Mastort, Richtung } from './fabrik';
 import { BREITE, HOEHE } from './karte';
 
 export const FELD = 48;
@@ -39,14 +39,14 @@ export class Kamera {
 }
 
 /** Schlanke Gebäude werfen nur einen schmalen Schatten. */
-const SCHMAL: ReadonlySet<Typ> = new Set<Typ>(['wind', 'mast']);
+const SCHMAL: ReadonlySet<Typ> = new Set<Typ>(['wind', 'mast', 'laterne']);
 
 /** Weicher, warmer Lichtfleck. */
 function scheinbild(): HTMLCanvasElement {
   const c = document.createElement('canvas'), x = c.getContext('2d')!;
   c.width = c.height = 128;
   const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-  for (const [t, a] of [[0, 1], [0.25, 0.7], [0.5, 0.32], [0.75, 0.09], [1, 0]]) g.addColorStop(t, `rgba(255,205,135,${a})`);
+  for (const [t, a] of [[0, 1], [0.25, 0.7], [0.5, 0.32], [0.75, 0.09], [1, 0]]) g.addColorStop(t, `rgba(255,192,112,${a})`);
   x.fillStyle = g;
   x.fillRect(0, 0, 128, 128);
   return c;
@@ -57,7 +57,13 @@ export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; 
 export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
 export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; /** Umkreise aller Strommasten zeigen. */ netz: boolean; raster: boolean; uhr: number }
 
+/** Staub beim Bauen, Abreißen und Einschlagen. */
+interface Wolke { x: number; y: number; r: number; seit: number; farbe?: string }
+
 export class Ansicht {
+  private wolken: Wolke[] = [];
+  /** Frisch gebaute Gebäude wachsen kurz aus dem Boden. */
+  private readonly jung = new Map<Gebaeude, number>();
   private gelaende: Gelaende | null;
   /** Nur ohne WebGL 2: der fertig gemalte, unbewegte Boden. */
   private boden: HTMLCanvasElement | null = null;
@@ -72,6 +78,63 @@ export class Ansicht {
     this.gelaende = Gelaende.lade(f.karte);
     this.erze = maleErze(f.karte);
     this.glut = maleGlut(f.karte);
+  }
+
+  /** Zeigt, dass hier gerade gebaut oder abgerissen wurde. */
+  staube(x: number, y: number, groesse: number, neu?: Gebaeude) {
+    if (this.ruhig) return;
+    const jetzt = performance.now();
+    this.wolken.push({ x: x + groesse / 2, y: y + groesse / 2, r: groesse * 0.6, seit: jetzt });
+    if (neu) this.jung.set(neu, jetzt);
+  }
+
+  private haus(x: Stift, g: Gebaeude) {
+    const seit = this.jung.get(g), figur = FIGUREN[g.typ as keyof typeof FIGUREN], s = GEBAEUDE[g.typ].groesse;
+    x.save();
+    x.translate(g.x, g.y);
+    if (seit !== undefined) {
+      const q = (performance.now() - seit) / 260;
+      if (q >= 1) this.jung.delete(g);
+      else { const z = 1 + 0.35 * Math.sin(q * Math.PI) * (1 - q) - 0.5 * (1 - q) ** 2; x.translate(s / 2, s); x.scale(2 - z, z); x.translate(-s / 2, -s); }
+    }
+    figur.male(x, g.uhr, g.x * 1.7 + g.y, this.f.id, g);
+    x.restore();
+  }
+
+  private staubwolken(x: Stift) {
+    const jetzt = performance.now();
+    this.wolken = this.wolken.filter((w) => jetzt - w.seit < 700);
+    for (const w of this.wolken) {
+      const q = (jetzt - w.seit) / 700;
+      for (let k = 0; k < 7; k++) { const a = (k / 7) * TAU + w.x, d = w.r * (0.75 + q * 0.9); dampf(x, w.x + Math.cos(a) * d, w.y + Math.sin(a) * d * 0.7 + w.r * 0.2, w.r * (0.3 + q * 0.3), 0.8 * (1 - q)); }
+    }
+  }
+
+  private eingeschlagen: object | null = null;
+  /** Der Meteorit: erst ein Feuerschweif am Himmel, dann ein Krater mit glühenden Brocken. */
+  private meteorit(x: Stift, uhr: number) {
+    const m = this.f.meteor;
+    if (!m) return;
+    const a = m.x + 0.5, b = m.y + 0.5, vor = METEOR.flug - m.t;
+    if (vor > 0) {
+      const h = vor * 9;
+      x.fillStyle = `rgba(20,8,30,${0.4 * (1 - vor / METEOR.flug)})`; x.beginPath(); x.ellipse(a, b, 0.7, 0.4, 0, 0, TAU); x.fill();
+      for (let k = 14; k >= 0; k--) dot(x, a + h * 0.7 + k * 0.17, b - h - k * 0.25, 0.42 - k * 0.022, k > 8 ? '#d9421f55' : k > 3 ? '#ff8a34aa' : '#ffd873');
+      dot(x, a + h * 0.7, b - h, 0.3, '#fff3cf');
+      return;
+    }
+    if (this.eingeschlagen !== m) {
+      this.eingeschlagen = m;
+      if (-vor < 1) for (const r of [0.6, 1.2]) this.wolken.push({ x: a, y: b, r, seit: performance.now() });
+    }
+    const heiss = klemme(1 + vor / 40), puls = 0.5 + 0.5 * Math.sin(uhr * 4);
+    x.fillStyle = 'rgba(24,10,30,.55)'; x.beginPath(); x.ellipse(a, b + 0.05, 0.95, 0.68, 0, 0, TAU); x.fill();
+    x.fillStyle = 'rgba(12,4,18,.6)'; x.beginPath(); x.ellipse(a, b + 0.1, 0.68, 0.46, 0, 0, TAU); x.fill();
+    for (const [u, v, r] of [[-0.3, 0.12, 0.2], [0.32, 0.16, 0.17], [0.02, -0.02, 0.3], [0.12, 0.3, 0.13]]) {
+      dot(x, a + u, b + v + 0.05, r, '#2a1c30'); dot(x, a + u, b + v, r, '#6b5a72'); dot(x, a + u - r * 0.25, b + v - r * 0.3, r * 0.5, '#9a86a3');
+      dot(x, a + u + r * 0.2, b + v + r * 0.15, r * 0.45, `rgba(255,150,60,${0.35 + 0.6 * heiss})`);
+    }
+    x.strokeStyle = `rgba(255,214,90,${0.45 + 0.5 * puls})`; x.lineWidth = 0.07; x.beginPath(); x.ellipse(a, b + 0.05, 1.05 + 0.1 * puls, 0.78 + 0.08 * puls, 0, 0, TAU); x.stroke();
   }
 
   male(x: Stift, dpr: number, b: Bild) {
@@ -98,18 +161,23 @@ export class Ansicht {
       }
     if (f.w.ponton || f.anzahl('magma')) this.pontons(x, haeuser);
     this.schatten(x, haeuser);
-    for (const g of haeuser) this.amOrt(x, g.x, g.y, () => FIGUREN[g.typ as keyof typeof FIGUREN].male(x, g.uhr, g.x * 1.7 + g.y, f.id, g));
+    const flug = f.meteor && f.meteor.t < METEOR.flug;
+    if (!flug) this.meteorit(x, b.uhr);
+    for (const g of haeuser) this.haus(x, g);
+    this.staubwolken(x);
     this.drohnen(x, b.uhr);
     this.licht(x, haeuser);
+    if (flug) this.meteorit(x, b.uhr);
     this.marken(x, haeuser, b.uhr);
-    if (b.netz) this.umkreise(x, b.vorschau.filter((v) => v.typ === 'mast'));
+    if (b.netz) this.umkreise(x, b.vorschau.filter((v) => MASTEN.has(v.typ)));
     if (b.gewaehlt) this.rahmen(x, b.gewaehlt, '#fff');
     if (b.abriss) this.rahmen(x, b.abriss, '#ff4a35');
     for (const v of b.vorschau) this.geist(x, v);
     if (b.auswahl) { x.strokeStyle = '#fff'; x.lineWidth = 0.08; x.setLineDash([0.3, 0.2]); x.strokeRect(...b.auswahl); x.setLineDash([]); }
 
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (f.sturm > 0) this.sandsturm(x, f.sturm, this.ruhig ? 0 : b.uhr);
+    if (f.unwetter > 0) this.unwetter(x, f.unwetter, this.ruhig ? 0 : b.uhr);
+    if (f.id === 'eis' && f.licht < 0.4) this.polarlicht(x, 1 - f.licht * 2.5, this.ruhig ? 0 : b.uhr);
     if (!this.ruhig) this.wetter(x, b.uhr);
   }
 
@@ -149,14 +217,19 @@ export class Ansicht {
 
   private static feinheit = 1;
   private static takte = 0;
+  private static summe = 0;
   private static zuletzt = 0;
   /** Schafft der Rechner keine 45 Bilder je Sekunde, wird der Boden gröber gemalt. */
   private guete(): number {
     const A = Ansicht, jetzt = performance.now();
-    if (++A.takte >= 90) {
-      if ((jetzt - A.zuletzt) / A.takte > 22 && (jetzt - A.zuletzt) / A.takte < 200) A.feinheit = Math.max(0.4, A.feinheit * 0.75);
-      A.takte = 0;
-      A.zuletzt = jetzt;
+    // Lange Lücken stammen von einem Tab im Hintergrund oder einem anderen Fenster im Spiel, nicht vom Zeichnen.
+    if (jetzt - A.zuletzt < 500) { A.summe += jetzt - A.zuletzt; A.takte++; }
+    A.zuletzt = jetzt;
+    if (A.takte >= 60) {
+      const schnitt = A.summe / A.takte;
+      if (schnitt > 60 && A.feinheit < 0.6) { Gelaende.gibAuf(); this.gelaende = null; }
+      else if (schnitt > 22) A.feinheit = Math.max(0.4, A.feinheit * (schnitt > 60 ? 0.5 : 0.75));
+      A.takte = A.summe = 0;
     }
     return A.feinheit;
   }
@@ -221,7 +294,7 @@ export class Ansicht {
       if (lava) { y.globalAlpha = dunkel * glut; y.drawImage(this.glut, 0, 0, BREITE, HOEHE); }
       for (const g of lampen) for (const [u, v, r] of FIGUREN[g.typ as keyof typeof FIGUREN].lampen) {
         const R = r * 1.9 + 0.9;
-        y.globalAlpha = dunkel * 0.85;
+        y.globalAlpha = dunkel * 0.72;
         y.drawImage(this.schein, g.x + u - R, g.y + v + 0.25 - R, R * 2, R * 2);
       }
       x.globalCompositeOperation = 'multiply';
@@ -258,16 +331,17 @@ export class Ansicht {
 
   /** Kreise aller Masten als eine Fläche, dazu Linien zwischen verbundenen Masten. */
   private umkreise(x: Stift, neu: Vorschau[]) {
-    const { f } = this, r = f.mastWeite + 0.5, alle = [...f.gebaeude.filter((g) => g.typ === 'mast'), ...neu];
-    const kreis = (m: { x: number; y: number }) => { x.moveTo(m.x + 0.5 + r, m.y + 0.5); x.arc(m.x + 0.5, m.y + 0.5, r, 0, TAU); };
+    const { f } = this, alle: Mastort[] = [...f.gebaeude.filter((g) => MASTEN.has(g.typ)), ...neu];
+    const halb = (m: Mastort) => (m.typ === 'umspannwerk' ? 1 : 0.5);
+    const kreis = (m: Mastort) => { const r = f.weite(m.typ) + 0.5, h = halb(m); x.moveTo(m.x + h + r, m.y + h); x.arc(m.x + h, m.y + h, r, 0, TAU); };
     x.beginPath();
     alle.forEach(kreis);
-    x.fillStyle = 'rgba(255,205,70,.2)';
+    x.fillStyle = 'rgba(255,205,70,.12)';
     x.fill();
     x.strokeStyle = '#fff3c4'; x.lineWidth = 0.07;
     x.stroke();
     x.beginPath();
-    alle.forEach((a, i) => alle.slice(i + 1).forEach((b) => { if (f.verbunden(a, b)) { x.moveTo(a.x + 0.5, a.y); x.lineTo(b.x + 0.5, b.y); } }));
+    alle.forEach((a, i) => alle.slice(i + 1).forEach((b) => { if (f.verbunden(a, b)) { x.moveTo(a.x + halb(a), a.y); x.lineTo(b.x + halb(b), b.y); } }));
     x.setLineDash([0.25, 0.2]); x.strokeStyle = C.gold; x.lineWidth = 0.09; x.stroke(); x.setLineDash([]);
   }
 
@@ -284,6 +358,39 @@ export class Ansicht {
     if (v.typ === 'band') maleBand(x, v.richtung, [((v.richtung + 2) % 4) as Richtung], 0);
     else FIGUREN[v.typ].male(x, 0, 0, this.f.id, { richtung: v.richtung, wahl: v.wahl, rolle: v.rolle ?? (v.typ === 'tunnel' ? this.f.tunnelRolle(v.x, v.y, v.richtung) : undefined) });
     x.restore();
+  }
+
+  /** Grüne und violette Schleier, die nachts über den Eisplaneten wandern. */
+  private polarlicht(x: Stift, staerke: number, uhr: number) {
+    x.globalCompositeOperation = 'lighter';
+    for (const [k, c] of ['90,255,190', '120,140,255', '80,240,220'].entries()) {
+      const a = innerWidth * (0.2 + k * 0.3 + 0.08 * Math.sin(uhr * 0.11 + k * 2)), breit = innerWidth * (0.16 + 0.04 * Math.sin(uhr * 0.17 + k));
+      const g = x.createLinearGradient(a - breit, 0, a + breit, innerHeight * 0.25);
+      g.addColorStop(0, `rgba(${c},0)`); g.addColorStop(0.5, `rgba(${c},${staerke * (0.12 + 0.05 * Math.sin(uhr * 0.4 + k * 3))})`); g.addColorStop(1, `rgba(${c},0)`);
+      x.fillStyle = g;
+      x.fillRect(0, 0, innerWidth, innerHeight);
+    }
+    x.globalCompositeOperation = 'source-over';
+  }
+
+  private unwetter(x: Stift, staerke: number, uhr: number) {
+    const { id } = this.f;
+    if (id === 'wueste') { this.sandsturm(x, staerke, uhr); return; }
+    x.fillStyle = { eis: `rgba(214,232,246,${0.34 * staerke})`, lava: `rgba(46,34,42,${0.4 * staerke})`, salz: `rgba(255,236,240,${0.26 * staerke})` }[id];
+    x.fillRect(0, 0, innerWidth, innerHeight);
+    const rest = (n: number) => ((n % 1) + 1) % 1, [vx, vy] = { eis: [0.5, 0.42], lava: [0.05, 0.16], salz: [0.8, 0.03] }[id];
+    x.lineCap = 'round';
+    for (let lage = 0; lage < 3; lage++) for (const [u, v, s] of this.flocken) {
+      const a = (rest(u + lage * 0.37 + uhr * vx * s) * 1.2 - 0.1) * innerWidth, b = (rest(v + lage * 0.61 + uhr * vy * s) * 1.2 - 0.1) * innerHeight;
+      if (id === 'lava') {
+        x.fillStyle = `rgba(${lage ? '158,142,150' : '255,140,60'},${(lage ? 0.75 : 0.6) * staerke})`;
+        x.beginPath(); x.ellipse(a + Math.sin(uhr * 2 + u * 30) * 8, b, 3.2 * s, 1.9 * s, u * 6 + uhr, 0, TAU); x.fill();
+      } else {
+        const l = id === 'eis' ? 16 : 70;
+        x.strokeStyle = `rgba(255,255,255,${(id === 'eis' ? 0.8 : 0.5) * staerke})`; x.lineWidth = (id === 'eis' ? 2.6 : 1.4) * s;
+        x.beginPath(); x.moveTo(a, b); x.lineTo(a - l * vx * s * 2, b - l * vy * s * 2); x.stroke();
+      }
+    }
   }
 
   /** Gelber Schleier mit treibenden Sandstreifen. */

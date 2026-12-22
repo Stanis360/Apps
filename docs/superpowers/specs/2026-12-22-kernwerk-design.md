@@ -61,3 +61,17 @@ Von Stanis am 22.12.2026 gewünscht, ersetzt den gemeinsamen Stromtopf je Planet
 - **Außerhalb:** Kraftwerke liefern und verbrennen nichts, Maschinen arbeiten mit 40 %, der Kernbohrer steht. Ein Blitz blinkt über diesen Gebäuden.
 - **Strom ohne Gebäude** (Wärmerohre, Funkstrom) geht in das Netz an der Landekapsel, sonst in das älteste.
 - **Alte Spielstände** bekommen beim ersten Laden kostenlos so viele Masten, dass alles in einem Netz hängt.
+
+## Nachtrag: Grafik und Erweiterungen (2026-12-22, freie Hand von Stanis)
+
+Entschieden von Claude, Stanis kann alles ändern:
+
+- **Grafik:** Böden, Flüsse, Lava, Wolkenschatten und Planetenkugeln entstehen in WebGL 2. Gebäude haben Lichtkanten, Schatten nach Sonnenstand und beleuchten nachts ihre Umgebung. Ohne Grafikkarte, oder wenn der Rechner dauerhaft zu langsam ist, malt das Spiel den Boden einfacher.
+- **Umspannwerk** (2 × 2 Felder, 150 Barren, 60 Folie): Mast mit 14 statt 7 Feldern Umkreis, ab 13 Rohren Tiefe.
+- **Taktgeber** (200 Barren, 100 Folie, 4 MW): berührende Maschinen arbeiten 50 % schneller, höchstens zwei wirken auf eine Maschine. Ab 30 Rohren Tiefe.
+- **Laterne** (3 Barren): Licht bei Nacht, ohne Strom.
+- Beide neuen Werke brauchen keine Forschung, damit die Zahl von 52 Forschungen bleibt. Wer schon einen Kern hat, darf sie auf jedem Planeten sofort bauen.
+- **Unwetter** je Planet an jedem zweiten Nachmittag: Schneesturm (Wind ×2, Sonne halb), Ascheregen (Erdwärme ×1,25, Sonne halb), Salzwind (Wind ×3). Der Sandsturm bleibt wie bisher.
+- **Meteoriten** alle 200 Sekunden, liegen 120 Sekunden. Nach dem ersten fremden Kern bringen sie auch Metalle anderer Planeten.
+- **Bedienung:** Töne, Statistik, Tempo bis 3×, Pipette, Rückgängig, Tastenübersicht.
+- Vier neue Meilensteine, zusammen 24.

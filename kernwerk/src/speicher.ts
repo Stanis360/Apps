@@ -11,7 +11,7 @@ const VERSION = 1;
 export function packe(f: Fabrik): string {
   return JSON.stringify({
     version: VERSION, masten: true, id: f.id, system: f.system, lager: f.lager, tiefe: f.tiefe, schaechte: f.schaechte, zeit: f.zeit, kernZeit: f.kernZeit, gebaut: f.gebaut, geliefert: f.geliefert,
-    forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss,
+    forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss, gesammelt: f.gesammelt,
     gebaeude: f.gebaeude.filter((g) => g.typ !== 'kapsel').map((g) => ({
       typ: g.typ, x: g.x, y: g.y, richtung: g.richtung, waren: g.waren, eingang: g.eingang, ausgang: g.ausgang, fortschritt: g.fortschritt, laeuft: g.laeuft, arbeitet: g.typ === 'frachter' && g.arbeitet ? true : undefined,
       wahl: g.wahl, rolle: g.rolle, menge: g.menge, schacht: g.schacht, ladung: g.ladung, flug: g.flug, ziel: g.ziel,
@@ -47,6 +47,7 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
     f.glut = d.glut === true && f.w.gluthalten;
     f.nachtGeschafft = d.nachtGeschafft === true;
     f.ueberschuss = istZahl(d.ueberschuss) ? d.ueberschuss : 0;
+    f.gesammelt = istZahl(d.gesammelt) ? d.gesammelt : 0;
     f.zeit = d.zeit;
     for (const k of ['barren', 'stoff', 'rohr'] as const) f.gebaut[k] = istZahl(d.gebaut?.[k]) ? d.gebaut[k] : 0;
     for (const k of ['barren', 'stoff'] as const) f.geliefert[k] = istZahl(d.geliefert?.[k]) ? d.geliefert[k] : 0;

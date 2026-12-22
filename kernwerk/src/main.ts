@@ -1,10 +1,10 @@
 import { Ansicht, Kamera } from './ansicht';
 import type { Planteil, Vorschau } from './ansicht';
 import { maleKern, malePlanet } from './bilder';
-import { GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
+import { AB_TIEFE, GEBAEUDE, METALLE, METEOR, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, WETTER, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
 import type { Posten, TeilId, Typ, Ware, Zutat } from './daten';
-import { DREHBAR, Fabrik, RICHTUNGEN } from './fabrik';
-import type { Gebaeude, Richtung, Rolle } from './fabrik';
+import { DREHBAR, Fabrik, MASTEN, RICHTUNGEN } from './fabrik';
+import type { Gebaeude, Meteor, Richtung, Rolle } from './fabrik';
 import { finde, klar } from './forschung';
 import { Forschungsblick, malePosten } from './forschungsblick';
 import { maleBand } from './figuren';
@@ -14,6 +14,8 @@ import { dreheFeld } from './karte';
 import { Reise, liesOrt } from './reise';
 import { lade, loescheAlles, speichere } from './speicher';
 import { Sternenkarte } from './sternenkarte';
+import { Statistikblick } from './statistikblick';
+import { Ton } from './ton';
 import { naechstesZiel } from './ziele';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -27,8 +29,8 @@ type Werkzeug = Typ | 'abriss' | 'bauplan';
 /** Bauleiste in Gruppen. Was noch nicht erforscht ist, fehlt. */
 const GRUPPEN: [string, (Typ | 'bauplan')[]][] = [
   ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse']],
-  ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk']],
-  ['Strom', ['wind', 'mast', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
+  ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk', 'taktgeber', 'laterne']],
+  ['Strom', ['wind', 'mast', 'umspannwerk', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
   ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'rampe', 'bauplan']],
 ];
 const istTyp = (w: Werkzeug | null): w is Typ => !!w && w !== 'abriss' && w !== 'bauplan';
@@ -52,6 +54,9 @@ const sterne = new Sternenkarte(() => reise, (neu, gelandet) => {
   if (neu !== f) betrete(neu);
   if (gelandet) melde(`Gelandet: ${neu.name}`, `Deine Ladung liegt im Lager. Die Forschung in Fabrik, Strom und Bohren gilt auch hier.`);
 }, () => sichere(), ruhig);
+const statistik = new Statistikblick(() => f), ton = new Ton();
+/** Vom Spieler gewähltes Tempo: 1, 2 oder 3. */
+let schnell = 1;
 let kernOffen = false, pause = false, uhr = 0, dpr = 1;
 let hinweisBis = 0, speichernIn = 10, tafelIn = 0, bullaugeIn = 0;
 
@@ -79,6 +84,7 @@ function betrete(neu: Fabrik) {
   $('extra').innerHTML = [...PROBEN_IDS, ...METALLE, ...TEIL_IDS].map((w) => `<li data-w="${w}" title="${postenName(w, neu.id)}"><canvas></canvas><b></b></li>`).join('');
   for (const li of $('extra').querySelectorAll('li')) malePosten(li.querySelector('canvas')!, li.dataset.w as Zutat, f.id);
   gruppe = 0;
+  getan.length = 0;
   werkzeug = plan = null;
   leistenStand = '';
   kamera.zoom = Math.min(1.5, innerWidth / 30 / 48);
@@ -98,7 +104,7 @@ function betrete(neu: Fabrik) {
 
 /** Baut die Leiste neu, sobald sich Gruppe, Forschung oder Preise ändern. */
 function baueLeiste(f: Fabrik) {
-  const stand = `${f.id} ${gruppe} ${Object.keys(f.forschung).length} ${f.w.kosten}`;
+  const stand = `${f.id} ${gruppe} ${Object.keys(f.forschung).length} ${f.w.kosten} ${GRUPPEN[gruppe][1].filter((w) => w !== 'bauplan' && f.verfuegbar(w)).length}`;
   if (stand === leistenStand) return;
   leistenStand = stand;
   $('gruppen').replaceChildren(...GRUPPEN.map(([name], i) => {
@@ -121,9 +127,9 @@ function baueLeiste(f: Fabrik) {
     }
     const d = GEBAEUDE[w], k = f.kosten(w);
     knopf.title = `${beschreibung(w, f.id)} Kosten: ${kostenText(k, f.id)}`;
-    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="116" height="104"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
-    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'bohrer' || w === 'frachter' || w === 'rampe' || w === 'turm', z = w === 'wind' || w === 'mast' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
-    x.translate(58 - (z * d.groesse) / 2, w === 'wind' ? 54 : w === 'mast' ? 58 : hoch ? 32 : w === 'band' || w === 'tunnel' ? 26 : d.groesse === 2 ? 22 : 34);
+    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="116" height="104"></canvas><span>${d.name.replace(/(Umspann|Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
+    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'umspannwerk' || w === 'bohrer' || w === 'frachter' || w === 'rampe' || w === 'turm', z = w === 'wind' || w === 'mast' || w === 'laterne' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
+    x.translate(58 - (z * d.groesse) / 2, w === 'wind' ? 54 : w === 'mast' ? 58 : w === 'laterne' ? 44 : hoch ? 32 : w === 'band' || w === 'tunnel' ? 26 : d.groesse === 2 ? 22 : 34);
     x.scale(z, z);
     if (w === 'band') maleBand(x, 1, [3], 0.1);
     else FIGUREN[w].male(x, 0.6, 0, f.id);
@@ -146,7 +152,8 @@ function hinweis(text?: string) {
     : werkzeug === 'abriss' ? 'Klick auf ein Gebäude reißt es ab. Esc beendet.'
     : werkzeug === 'bauplan' ? (plan ? `Klick setzt ${plan.length} Gebäude (${kostenText(planKosten(plan), f!.id)}). Rechtsklick wählt neu aus.` : 'Zieh mit gedrückter Maus einen Rahmen um den Teil, den du kopieren willst.')
     : werkzeug === 'tunnel' ? `Setzt den ${maus && f!.tunnelRolle(...feldBei(maus), richtung) === 'aus' ? 'Ausgang' : 'Eingang'}. R dreht, Rechtsklick reißt ab, Esc beendet.`
-    : werkzeug === 'mast' ? 'Der Kreis zeigt, wie weit der Mast Strom aufnimmt und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
+    : istTyp(werkzeug) && MASTEN.has(werkzeug) ? 'Im Kreis wird Strom aufgenommen und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
+    : werkzeug === 'taktgeber' ? 'Setz ihn direkt neben Maschinen. Zwei an derselben Maschine verdoppeln ihr Tempo.'
     : werkzeug === 'filter' ? 'Die gewählte Ware geht in Pfeilrichtung. R dreht, Klick danach stellt die Ware ein.'
     : werkzeug === 'band' ? 'Mit gedrückter Maus ziehen. R dreht, Rechtsklick reißt ab, Esc beendet.'
     : werkzeug ? `${GEBAEUDE[werkzeug].name}: Linksklick baut, Rechtsklick reißt ab, Esc beendet.`
@@ -155,7 +162,7 @@ function hinweis(text?: string) {
 
 function waehle(w: Werkzeug | null) {
   werkzeug = werkzeug === w ? null : w;
-  zug = plan = ecke = null;
+  zug = plan = ecke = vorlage = null;
   if (werkzeug) zeigeInfo(null);
   flaeche.classList.toggle('build', !!werkzeug);
   zeigeWerkzeug();
@@ -203,6 +210,7 @@ function zeigeForschung(offen: boolean) {
   if (offen && sterne.offen) sterne.zeige(false);
   if (offen && kernOffen) zeigeKern(false);
   if (offen && werkzeug) waehle(werkzeug);
+  if (offen) schliesseTafeln();
   blick.zeige(offen);
 }
 
@@ -210,8 +218,33 @@ function zeigeSterne(offen: boolean) {
   if (offen) { zeigeForschung(false); if (kernOffen) zeigeKern(false); if (werkzeug) waehle(werkzeug); }
   delete $('neu').dataset.sicher;
   $('neu').textContent = 'Ganz neu anfangen';
+  if (offen) schliesseTafeln();
   sterne.zeige(offen);
 }
+
+function zeigeStatistik(offen: boolean) {
+  if (offen) { schliesseTafeln(); if (kernOffen) zeigeKern(false); }
+  statistik.zeige(offen);
+  $('stat').setAttribute('aria-pressed', String(offen));
+}
+function zeigeTasten(offen: boolean) {
+  if (offen) { schliesseTafeln(); if (kernOffen) zeigeKern(false); }
+  $('tasten').hidden = !offen;
+  $('hilfe').setAttribute('aria-pressed', String(offen));
+}
+/** Schließt Statistik und Tastenübersicht. Liefert, ob etwas offen war. */
+function schliesseTafeln(): boolean {
+  const offen = statistik.offen || !$('tasten').hidden;
+  if (statistik.offen) zeigeStatistik(false);
+  if (!$('tasten').hidden) zeigeTasten(false);
+  return offen;
+}
+function schalteTempo() {
+  schnell = (schnell % 3) + 1;
+  $('tempo').textContent = `${schnell}×`;
+  $('tempo').setAttribute('aria-pressed', String(schnell > 1));
+}
+function schalteTon() { ton.schalte(); $('ton').classList.toggle('aus', !ton.an); }
 
 let meldungBis = 0;
 const meldungen: [string, string][] = [];
@@ -229,8 +262,8 @@ function zeigeMeldung() {
 
 function zeigeKern(offen: boolean) {
   kernOffen = offen;
-  if (offen) { werkzeug = null; waehle(null); zeigeInfo(null); }
-  for (const id of ['store', 'port', 'goal', 'power', 'leiste', 'ziel', 'labor']) $(id).hidden = offen;
+  if (offen) { werkzeug = null; waehle(null); zeigeInfo(null); schliesseTafeln(); }
+  for (const id of ['store', 'port', 'goal', 'power', 'leiste', 'ziel', 'labor', 'knoepfe']) $(id).hidden = offen;
   $('kern').hidden = $('back').hidden = !offen;
   hinweis();
 }
@@ -255,13 +288,14 @@ function tafeln(f: Fabrik) {
   $('lbalken').style.width = `${(f.forscht?.t ?? 0) * 100}%`;
   blick.takt();
   sterne.takt();
+  statistik.takt();
   $('zieltext').textContent = naechstesZiel(f);
   werkzeuge.forEach((w, i) => {
     if (istTyp(w)) $('bar').children[i].classList.toggle('arm', !f.reicht(f.kosten(w)));
   });
   const s = f.strom, p = PLANETEN[f.id], ohne = f.ohneNetz.length;
   const zeilen: [string, number | undefined][] = [['Windräder', s.je.wind], ['Solarfelder', s.je.solar], [p.eigenName, s.je[p.eigen]], ['Tiefenkraftwerke', s.je.kraft], ['Methankraftwerke', s.je.methan], ['Fusionsreaktoren', s.je.fusion], ['Magmakraftwerke', s.je.magma], ['Solarteiche', s.je.solarteich], ['Wärmerohre', s.je.waermerohr], ['Andere Planeten', s.je.funk]];
-  $('power').innerHTML = `<h2>Strom</h2>${f.sturm > 0 ? '<div class="knapp">Sandsturm: weniger Sonne</div>' : ''}${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
+  $('power').innerHTML = `<h2>Strom</h2>${f.unwetter > 0 ? `<div>${WETTER[f.id].name}: ${WETTER[f.id].text}</div>` : ''}${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
     <div class="sum">Erzeugt <b>${zahl(s.angebot)} MW</b></div><div class="${s.bedarf && s.anteil < 0.995 ? 'knapp' : ''}">Gebraucht <b>${zahl(s.bedarf)} MW</b></div>${f.ladungMax ? `<div>Akkus <b>${Math.round((f.ladung / f.ladungMax) * 100)} %</b></div>` : ''}${ohne ? `<div class="knapp">Ohne Strommast <b>${ohne}</b></div>` : ''}`;
   // Ist links kein Platz für beides, geht die gewählte Maschine vor.
   $('power').style.visibility = gewaehlt && $('info').getBoundingClientRect().bottom > $('power').getBoundingClientRect().top - 8 ? 'hidden' : '';
@@ -289,15 +323,70 @@ const bauFeld = (p: Ort): Ort => {
 
 function baue(typ: Typ, [x, y]: Ort) {
   const grund = f!.hindernis(typ, x, y);
-  if (grund) hinweis(grund);
-  else f!.baue(typ, x, y, richtung);
-  return !grund;
+  if (grund) { hinweis(grund); ton.spiele('fehler'); return false; }
+  const vorher = f!.gesammelt, m = f!.meteor, g = f!.baue(typ, x, y, richtung)!;
+  if (f!.gesammelt > vorher && m) meldeFund(m);
+  if (vorlage?.typ === typ) stelleEin(g, vorlage);
+  gebaut([g]);
+  return true;
+}
+const stelleEin = (g: Gebaeude, t: Pick<Gebaeude, 'wahl' | 'rolle' | 'ziel'>) => { if (t.wahl) g.wahl = t.wahl; if (t.rolle && g.typ !== 'tunnel') g.rolle = t.rolle; if (t.ziel) g.ziel = t.ziel; };
+function gebaut(neu: Gebaeude[]) {
+  for (const g of neu) ansicht.staube(g.x, g.y, GEBAEUDE[g.typ].groesse, g.typ === 'band' ? undefined : g);
+  ton.spiele(neu.every((g) => g.typ === 'band') ? 'band' : 'bau');
+  // Ein in einem Zug gezogenes Band ist ein einziger Schritt.
+  if (zug && getan.length && zugNeu.size) getan[getan.length - 1].teile.push(...neu);
+  else merke({ bau: true, teile: neu });
+}
+function meldeFund(m: Meteor) { melde('Meteorit eingesammelt', `In deinem Lager liegt jetzt: ${m.menge} ${postenName(m.posten, f!.id, m.menge)}.`); ton.spiele('fund'); }
+
+// ---------- Rückgängig und Pipette ----------
+interface Schritt { bau: boolean; teile: Gebaeude[] }
+/** Die letzten Bau- und Abrissschritte auf diesem Planeten. */
+const getan: Schritt[] = [];
+function merke(s: Schritt) { getan.push(s); if (getan.length > 60) getan.shift(); }
+function macheRueckgaengig() {
+  const s = getan.pop();
+  if (!s || !f) { hinweis('Es gibt nichts rückgängig zu machen.'); return; }
+  if (s.bau) {
+    for (const g of s.teile) if (f.reisseAb(g)) { ansicht.staube(g.x, g.y, GEBAEUDE[g.typ].groesse); if (g === gewaehlt) zeigeInfo(null); }
+    ton.spiele('abriss');
+    return;
+  }
+  for (const alt of s.teile) {
+    const grund = f.hindernis(alt.typ, alt.x, alt.y);
+    if (grund) { hinweis(grund); ton.spiele('fehler'); continue; }
+    const g = f.baue(alt.typ, alt.x, alt.y, alt.richtung)!;
+    stelleEin(g, alt);
+    if (alt.typ === 'tunnel') g.rolle = alt.rolle;
+    // Ein älterer Schritt kann noch auf das abgerissene Gebäude zeigen.
+    for (const t of getan) t.teile = t.teile.map((q) => (q === alt ? g : q));
+    ansicht.staube(g.x, g.y, GEBAEUDE[g.typ].groesse, g);
+  }
+  ton.spiele('bau');
+}
+/** Einstellungen, die das nächste Gebäude desselben Typs übernimmt. */
+let vorlage: Gebaeude | null = null;
+function nimmAuf(g: Gebaeude | undefined) {
+  if (!g || !f || !f.verfuegbar(g.typ)) return;
+  const i = GRUPPEN.findIndex(([, w], k) => k === gruppe && w.includes(g.typ));
+  if (i < 0) waehleGruppe(GRUPPEN.findIndex(([, w]) => w.includes(g.typ)));
+  if (werkzeug !== g.typ) waehle(g.typ);
+  vorlage = g;
+  richtung = g.richtung;
+  ton.spiele('klick');
 }
 
 function reisseAb(g: Gebaeude | undefined) {
   if (!g || !f) return;
   if (g.typ === 'kapsel') hinweis('Die Landekapsel bleibt stehen.');
-  else { f.reisseAb(g); if (g === gewaehlt) zeigeInfo(null); }
+  else {
+    f.reisseAb(g);
+    ansicht.staube(g.x, g.y, GEBAEUDE[g.typ].groesse);
+    ton.spiele('abriss');
+    merke({ bau: false, teile: [g] });
+    if (g === gewaehlt) zeigeInfo(null);
+  }
 }
 
 // ---------- Baupläne ----------
@@ -314,11 +403,13 @@ const planKosten = (teile: Planteil[]) => teile.reduce((k, t) => { const e = f!.
 function setzePlan(f: Fabrik, teile: Planteil[], [x, y]: Ort) {
   const fehlend = f.fehlendes(planKosten(teile));
   const grund = fehlend ? `${fehlend}.` : teile.map((t) => f.hindernis(t.typ, x + t.x, y + t.y)).find(Boolean);
-  if (grund) { hinweis(grund); return; }
+  if (grund) { hinweis(grund); ton.spiele('fehler'); return; }
+  const neu: Gebaeude[] = [];
   for (const t of teile) {
     const g = f.baue(t.typ, x + t.x, y + t.y, t.richtung);
-    if (g) { g.wahl = t.wahl; g.rolle = t.rolle; g.ziel = t.ziel; }
+    if (g) { g.wahl = t.wahl; g.rolle = t.rolle; g.ziel = t.ziel; neu.push(g); }
   }
+  gebaut(neu);
 }
 
 /** Zieht das Band Feld für Feld weiter. Bestehende Bänder am Weg bleiben, wie sie sind. */
@@ -384,8 +475,13 @@ flaeche.addEventListener('pointerup', (e) => {
     return;
   }
   if (d.knopf === 2) { if (werkzeug) reisseAb(hier); }
+  else if (d.knopf === 1) nimmAuf(hier);
   else if (d.knopf !== 0) return;
-  else if (!werkzeug) zeigeInfo(hier ?? null);
+  else if (!werkzeug) {
+    const fund = hier ? null : f.sammle(...feldBei([e.clientX, e.clientY]));
+    if (fund) meldeFund(fund);
+    zeigeInfo(hier ?? null);
+  }
   else if (werkzeug === 'abriss') reisseAb(hier);
   else if (werkzeug !== 'band' && istTyp(werkzeug)) baue(werkzeug, bauFeld([e.clientX, e.clientY]));
 });
@@ -397,6 +493,8 @@ flaeche.addEventListener('wheel', (e) => { e.preventDefault(); kamera.zoomeUm(Ma
 // ---------- Tastatur ----------
 const tasten = new Set<string>();
 addEventListener('keydown', (e) => {
+  ton.wecke();
+  if (f && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !kernOffen && !blick.offen && !sterne.offen) { e.preventDefault(); macheRueckgaengig(); return; }
   if (!f || e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.key.toLowerCase();
   tasten.add(t);
@@ -407,13 +505,19 @@ addEventListener('keydown', (e) => {
     $('pause').hidden = !pause;
   } else if (t === 'f') zeigeForschung(!blick.offen);
   else if (t === 'm') zeigeSterne(!sterne.offen);
+  else if (t === 'g') schalteTempo();
+  else if (t === 't') schalteTon();
   else if (t === 'escape') {
+    if (schliesseTafeln()) return;
     if (blick.offen) { zeigeForschung(false); return; }
     if (sterne.offen) { zeigeSterne(false); return; }
     if (kernOffen) zeigeKern(false);
     else if (werkzeug) waehle(werkzeug);
     zeigeInfo(null);
   } else if (kernOffen || blick.offen || sterne.offen) return;
+  else if (t === 'p') zeigeStatistik(!statistik.offen);
+  else if (t === 'h') zeigeTasten(!!$('tasten').hidden);
+  else if (t === 'c') nimmAuf(maus ? f.bei(...feldBei(maus)) : undefined);
   else if (t === 'q' || t === 'e') waehleGruppe(gruppe + (t === 'e' ? 1 : -1));
   else if (t === 'x') waehle('abriss');
   else if (t >= '1' && t <= '9') { const w = werkzeuge[Number(t) - 1]; if (w && w !== 'abriss') waehle(w); }
@@ -426,9 +530,21 @@ addEventListener('keydown', (e) => {
 addEventListener('keyup', (e) => tasten.delete(e.key.toLowerCase()));
 addEventListener('blur', () => tasten.clear());
 // Knöpfe behalten sonst den Fokus, und die Leertaste würde sie noch einmal drücken.
-addEventListener('click', (e) => { if (f && e.detail) (e.target as HTMLElement).closest('button')?.blur(); });
+addEventListener('click', (e) => {
+  const knopf = (e.target as HTMLElement).closest('button');
+  if (knopf) ton.spiele('klick');
+  if (f && e.detail) knopf?.blur();
+});
+addEventListener('pointerdown', () => ton.wecke(), true);
 
 $('labor').onclick = () => zeigeForschung(true);
+$('tempo').onclick = schalteTempo;
+$('ton').onclick = schalteTon;
+$('ton').classList.toggle('aus', !ton.an);
+$('stat').onclick = () => zeigeStatistik(!statistik.offen);
+$('stzu').onclick = () => zeigeStatistik(false);
+$('hilfe').onclick = () => zeigeTasten(!!$('tasten').hidden);
+$('tzu').onclick = () => zeigeTasten(false);
 $('fzu').onclick = () => zeigeForschung(false);
 $('port').onclick = () => zeigeKern(true);
 $('back').onclick = () => zeigeKern(false);
@@ -484,13 +600,13 @@ function zeichne(f: Fabrik, dt: number) {
   const vorschau: Vorschau[] = [];
   if (maus && !druck && istTyp(werkzeug)) {
     const [x, y] = bauFeld(maus);
-    vorschau.push({ typ: werkzeug, x, y, richtung, frei: f.kannBauen(werkzeug, x, y) });
+    vorschau.push({ typ: werkzeug, x, y, richtung, wahl: vorlage?.wahl, frei: f.kannBauen(werkzeug, x, y) });
   } else if (maus && !druck && plan) {
     const [x, y] = feldBei(maus);
     for (const t of plan) vorschau.push({ ...t, x: x + t.x, y: y + t.y, frei: f.kannBauen(t.typ, x + t.x, y + t.y) });
   }
   ansicht.male(stift(flaeche), dpr, {
-    uhr, gewaehlt, netz: istTyp(werkzeug) ? werkzeug === 'mast' || f.brauchtNetz(werkzeug) : gewaehlt?.typ === 'mast' || !!plan, raster: !!werkzeug && werkzeug !== 'abriss',
+    uhr, gewaehlt, netz: istTyp(werkzeug) ? MASTEN.has(werkzeug) || f.brauchtNetz(werkzeug) : (!!gewaehlt && MASTEN.has(gewaehlt.typ)) || !!plan, raster: !!werkzeug && werkzeug !== 'abriss',
     abriss: (maus && werkzeug === 'abriss' && f.bei(...feldBei(maus))) || null,
     vorschau, auswahl: ecke && maus ? rahmen(ecke, feldBei(maus)) : null,
   });
@@ -503,15 +619,20 @@ function zeichne(f: Fabrik, dt: number) {
 }
 
 /** Meldet, was auf einem Planeten seit dem letzten Bild fertig wurde. */
-function berichte(p: Fabrik, hatteKern: boolean, forschte?: string) {
+function berichte(p: Fabrik, hatteKern: boolean, forschte: string | undefined, tiefe: number) {
   const hier = p === f, wo = hier ? '' : `${p.name}: `;
   const v = forschte && !p.forscht && p.forschung[forschte] ? finde(p.id, forschte)?.f : null;
   if (v) {
     melde(`${wo}Erforscht: ${klar(v.name)}`, v.text.replace('{stoff}', PLANETEN[p.id].waren.stoff));
+    ton.spiele('fertig');
     if (hier && gewaehlt) zeigeInfo(gewaehlt);
   }
-  for (const m of pruefeMeilensteine(p)) melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`);
+  if (!p.anderer.kerne) for (const [typ, ab] of Object.entries(AB_TIEFE) as [Typ, number][]) if (tiefe < ab && p.tiefe >= ab) melde(`${wo}Neu: ${GEBAEUDE[typ].name}`, beschreibung(typ, p.id));
+  const geschafft = pruefeMeilensteine(p);
+  if (geschafft.length) ton.spiele('meilenstein');
+  for (const m of geschafft) melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`);
   if (hatteKern || p.kernZeit === null) return;
+  ton.spiele('kern');
   const bonus = PLANETEN[p.id].bonus;
   if (!hier) { melde(`${wo}Am Kern!`, `Neuer Bonus: ${bonus}.`); return; }
   $('siegtext').textContent = `Dein Schacht reicht bis in den Kern des ${planetName(p.id, p.system, 'en')}. Gebraucht hast du ${Math.round(p.kernZeit / 60)} Minuten. Ab jetzt gilt auf allen Planeten: ${bonus}.${p.anderer.orte.length < 3 ? ' Mit einer Startrampe, unter Transport, fliegst du zum nächsten Planeten.' : ''}`;
@@ -521,6 +642,7 @@ function berichte(p: Fabrik, hatteKern: boolean, forschte?: string) {
   sichere();
 }
 
+const laufende = (p: Fabrik) => p.gebaeude.reduce((n, g) => n + (g.arbeitet && g.typ !== 'laterne' && g.typ !== 'mast' ? 1 : 0), 0);
 let vorher = performance.now(), rest = 0;
 function schleife(jetzt: number) {
   // Nach einer Pause im Hintergrund springt die Zeit nicht.
@@ -530,12 +652,16 @@ function schleife(jetzt: number) {
     schwenke(dt);
     if (!pause) {
       uhr += dt;
-      const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key }));
-      for (rest += dt * TEMPO; rest >= TAKT; rest -= TAKT) reise!.schritt(TAKT);
-      for (const v of stand) berichte(v.p, v.kern, v.forscht);
+      const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key, tiefe: p.tiefe })), meteor = f.meteor?.t ?? 0;
+      for (rest += dt * TEMPO * schnell; rest >= TAKT; rest -= TAKT) reise!.schritt(TAKT);
+      for (const v of stand) berichte(v.p, v.kern, v.forscht, v.tiefe);
+      if (f.meteor && f.meteor.t >= METEOR.flug && meteor < METEOR.flug && f.meteor.t < METEOR.flug + 1) {
+        ton.spiele('einschlag');
+        if (!f.gesammelt) melde('Ein Meteorit!', 'Er ist in deiner Nähe eingeschlagen. Klick ihn an, bevor er zerfällt.');
+      }
       if ((speichernIn -= dt) < 0) { speichernIn = 10; sichere(); }
     }
-    if ((tafelIn -= dt) < 0) { tafelIn = 0.15; tafeln(f); zeigeMeldung(); }
+    if ((tafelIn -= dt) < 0) { tafelIn = 0.15; tafeln(f); zeigeMeldung(); ton.umgebung(f.id, laufende(f), f.unwetter, pause || document.hidden); }
     sterne.male(uhr, dt);
     if (f && !blick.offen && !sterne.offen) zeichne(f, dt);
   }

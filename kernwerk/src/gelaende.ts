@@ -22,6 +22,9 @@ class Schattierer {
   constructor(durchsichtig: boolean) {
     const gl = this.c.getContext('webgl2', { alpha: durchsichtig, premultipliedAlpha: true, antialias: false, depth: false, failIfMajorPerformanceCaveat: !ERZWUNGEN });
     if (!gl) throw new Error('kein WebGL 2');
+    // Manche Browser rechnen WebGL auf dem Prozessor, ohne es zu melden.
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    if (!ERZWUNGEN && info && /swiftshader|llvmpipe|basic render|software/i.test(String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)))) throw new Error('WebGL ohne Grafikkarte');
     this.gl = gl;
     this.c.addEventListener('webglcontextlost', () => { this.verloren = true; });
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -106,6 +109,8 @@ export class Gelaende {
   private static s: Schattierer | null | undefined;
   private static geladen: { karte: Karte; texturen: WebGLTexture[] } | null = null;
 
+  /** Für diese Sitzung zurück zum einfach gemalten Boden, weil der Rechner nicht mitkommt. */
+  static gibAuf() { if (!ERZWUNGEN) { Gelaende.s = null; Gelaende.geladen = null; } }
   /** null, wenn der Browser kein WebGL 2 kann. Dann malt bilder.ts den Boden einfacher. */
   static lade(k: Karte): Gelaende | null {
     if (Gelaende.s === undefined || Gelaende.s?.verloren) {

@@ -264,11 +264,12 @@ describe('Meilensteine', () => {
     expect(pruefeMeilensteine(f)).toEqual([]);
     for (const v of baum('eis').slice(0, ENDLOS).flat()) f.forschung[v.key] = 1;
     expect(festeErforscht('eis', f.forschung)).toBe(FESTE);
-    f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 300; f.nachtGeschafft = true; f.anderer.kerne = 3; f.anderer.tor = 12; f.lager.formfeder = 50; f.lager.barren = 5000;
-    (f as unknown as { minute: number[] }).minute[0] = 60;
+    f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 300; f.nachtGeschafft = true; f.anderer.kerne = 3; f.anderer.tor = 12; f.lager.formfeder = 50; f.lager.barren = 5000; f.gesammelt = 10;
+    for (let i = 0; i < 160; i++) f.setze(i < 15 ? 'mast' : 'laterne', i % 40, Math.floor(i / 40));
+    (f as unknown as { minute: number[] }).minute[0] = 300;
     pruefeMeilensteine(f);
     expect(Object.keys(f.meilen).length).toBe(MEILENSTEINE.length);
-    expect(MEILENSTEINE.length).toBe(20);
+    expect(MEILENSTEINE.length).toBe(24);
   });
   it('eine Nacht mit genug Strom zählt, eine mit Strommangel nicht', () => {
     for (const mw of [100, 0.1]) {
