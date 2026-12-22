@@ -42,6 +42,7 @@
     },
     {
       "items": [
+        "#c:dusts/sulfur",
         "#c:gems/sulfur"
       ],
       "chance": 0.4,

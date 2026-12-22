@@ -104,6 +104,8 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
     /** Größe, nach deren Bauplan die Blöcke gerade in der Welt stehen. */
     private int builtStage = 1;
     private int pruneCursor;
+    @Nullable
+    private TreeShape lastShape;
     /** Bis hierher ist der Bauplan beim ersten Durchgang abgearbeitet. */
     private int built;
     private int scanCursor;
@@ -377,9 +379,19 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
 
     private TreeShape shape(int stage) {
         ensureSeed();
-        synchronized (SHAPES) {
-            return SHAPES.computeIfAbsent(seed * 8 + stage, k -> TreeShape.build(stage, seed));
+        // Der eigene Bauplan bleibt am Baum hängen. Der gemeinsame Speicher allein wäre bei vielen Bäumen ständig zu klein.
+        TreeShape mine = lastShape;
+        if (mine != null && mine.stage == stage && mine.seed == seed) {
+            return mine;
         }
+        TreeShape found;
+        synchronized (SHAPES) {
+            found = SHAPES.computeIfAbsent(seed * 8 + stage, k -> TreeShape.build(stage, seed));
+        }
+        if (stage == builtStage) {
+            lastShape = found;
+        }
+        return found;
     }
 
     private BlockPos posOf(Cell cell) {

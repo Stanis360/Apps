@@ -9,6 +9,7 @@ import io.github.stanis360.weltenbaum.data.FruitLoot;
 import io.github.stanis360.weltenbaum.data.Power;
 import io.github.stanis360.weltenbaum.data.Powers;
 import io.github.stanis360.weltenbaum.item.ScionItem;
+import io.github.stanis360.weltenbaum.item.UpgradeType;
 import io.github.stanis360.weltenbaum.logic.Sort;
 import io.github.stanis360.weltenbaum.logic.TreeMath;
 import java.util.ArrayList;
@@ -27,6 +28,7 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -145,6 +147,25 @@ public final class TreeGameTests {
         heart.graft(player, ScionItem.of(Sort.FROST, 1), 1, 1);
         helper.assertTrue(heart.crossings(1).equals(List.of(Sort.IRON)), "Kupfer und Frost: " + heart.crossings(1));
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void basketEmptiesIntoChestBelow(GameTestHelper helper) {
+        grownTree(helper, 1);
+        BlockPos pos = HEART.offset(6, 1, 6);
+        helper.setBlock(pos.below(), Blocks.CHEST);
+        helper.setBlock(pos, ModContent.BASKET.get());
+        BasketBlockEntity basket = helper.getBlockEntity(pos);
+        basket.items().setStackInSlot(BasketBlockEntity.OUTPUT_SLOTS, ModContent.FIREFLIES.toStack(8));
+        helper.runAfterDelay(200, () -> {
+            ChestBlockEntity chest = helper.getBlockEntity(pos.below());
+            helper.assertTrue(chest.countItem(ModContent.FRUIT_ITEMS.get(Sort.WILD).get()) == 6, "Früchte fehlen in der Kiste");
+            for (int i = 0; i < BasketBlockEntity.OUTPUT_SLOTS; i++) {
+                helper.assertTrue(basket.items().getStackInSlot(i).isEmpty(), "Im Korb liegt noch etwas");
+            }
+            helper.assertTrue(basket.upgrade(UpgradeType.FIREFLIES) == 8, "Upgrades dürfen nicht mit hinaus");
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 500)

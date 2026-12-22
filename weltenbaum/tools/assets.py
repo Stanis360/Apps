@@ -45,12 +45,16 @@ SORTS = {
     'gold': ('#b07a10', '#eeb51e', '#ffe264', '#fff6c0', '#ffc928', '#fffbd8', 'leaf', 'orb', 'Goldzweig', 'Gold'),
     'amethyst': ('#5a2c9a', '#9150d8', '#c890ff', '#f4c8ff', '#c07cff', '#ffe8ff', 'blossom', 'crystal', 'Kristallzweig', 'Amethyst'),
     'soot': ('#1c1e28', '#373b48', '#5c6274', '#ff8a3c', '#3c404c', '#ffa050', 'needle', 'orb', 'Rußzweig', 'Soot'),
+    'crag': ('#47564a', '#7d8a78', '#b4c0a4', '#e8e4c8', '#9aa49c', '#f0f4e4', 'needle', 'orb', 'Felszweig', 'Crag'),
     'iron': ('#5c6c7a', '#93a5b3', '#d0dce6', '#f0d8c0', '#d8c4b4', '#ffffff', 'needle', 'orb', 'Eisenzweig', 'Iron'),
+    'bloom': ('#a83a8c', '#f07ccc', '#ffc4ec', '#fff27a', '#ff6ac0', '#fff0a8', 'blossom', 'orb', 'Blütenzweig', 'Bloom'),
     'spark': ('#8e1408', '#e23418', '#ff7a44', '#ffe070', '#ff2814', '#ffd070', 'blossom', 'lantern', 'Funkenzweig', 'Spark'),
     'blaze': ('#b04c06', '#f28c14', '#ffd24a', '#fff8b0', '#ffb420', '#ffffd0', 'needle', 'lantern', 'Lohenzweig', 'Blaze'),
     'emerald': ('#0c6a48', '#18a870', '#5ce8a4', '#d0ffd8', '#20e088', '#e0fff0', 'leaf', 'crystal', 'Smaragdzweig', 'Emerald'),
+    'tide': ('#12418c', '#2a7fd4', '#74c4ff', '#e4fbff', '#3aa0f0', '#d8f8ff', 'leaf', 'lantern', 'Gezeitenzweig', 'Tide'),
     'diamond': ('#1c8a94', '#3ccccc', '#a0fcf0', '#ffffff', '#58f0ec', '#ffffff', 'blossom', 'crystal', 'Diamantzweig', 'Diamond'),
     'ender': ('#0a3440', '#17626a', '#2f9c94', '#d070ff', '#1c8c7c', '#b0ffe0', 'leaf', 'orb', 'Enderzweig', 'Ender'),
+    'spell': ('#2c2488', '#5c4ce0', '#9c94ff', '#70fff0', '#7060ff', '#a0fff8', 'blossom', 'star', 'Zauberzweig', 'Spell'),
     'ancient': ('#33201e', '#64403a', '#98685a', '#ffb878', '#7c5048', '#ffc890', 'needle', 'lantern', 'Urzweig', 'Ancient'),
     'star': ('#d8a8d8', '#fbe0f4', '#ffffff', '#ffe88a', '#fff4c8', '#ffffff', 'blossom', 'star', 'Sternzweig', 'Star'),
     'dawn': ('#c43c84', '#ff78b0', '#ffc0c8', '#ffe27a', '#ff9c5c', '#fff4b0', 'blossom', 'star', 'Morgenrotzweig', 'Dawn'),
@@ -60,7 +64,7 @@ FRUIT_NAMES = {
     'ember': ('Glutfrucht', 'Ember Fruit'), 'gold': ('Goldfrucht', 'Golden Fruit'), 'amethyst': ('Kristallfrucht', 'Amethyst Fruit'),
     'soot': ('Rußfrucht', 'Soot Fruit'), 'iron': ('Eisenfrucht', 'Iron Fruit'), 'spark': ('Funkenfrucht', 'Spark Fruit'),
     'blaze': ('Lohenfrucht', 'Blaze Fruit'), 'emerald': ('Smaragdfrucht', 'Emerald Fruit'), 'diamond': ('Diamantfrucht', 'Diamond Fruit'),
-    'ender': ('Enderfrucht', 'Ender Fruit'), 'ancient': ('Urfrucht', 'Ancient Fruit'), 'star': ('Sternfrucht', 'Star Fruit'),
+    'ender': ('Enderfrucht', 'Ender Fruit'), 'ancient': ('Urfrucht', 'Ancient Fruit'), 'crag': ('Felsfrucht', 'Crag Fruit'), 'bloom': ('Blütenfrucht', 'Bloom Fruit'), 'tide': ('Gezeitenfrucht', 'Tide Fruit'), 'spell': ('Zauberfrucht', 'Spell Fruit'), 'star': ('Sternfrucht', 'Star Fruit'),
     'dawn': ('Morgenrotfrucht', 'Dawn Fruit'),
 }
 
@@ -655,6 +659,8 @@ for s in SORTS:
 # ------------------------------------------------------------------ Tags und Kompost
 WOODEN = [f'{M}:{b}' for b in ('root_heart', 'world_wood', 'glow_wood', 'world_planks', 'world_log', 'world_stairs', 'world_slab', 'tree_step', 'harvest_basket')]
 write('data/minecraft/tags/block/mineable/axe.json', {'values': WOODEN})
+# Als Tag, weil fremde Packs Sägerezepte aus Bretterrezepten mit genau einer Zutat ableiten.
+write(f'data/{M}/tags/item/world_logs.json', {'values': [f'{M}:world_log', f'{M}:world_wood']})
 write('data/minecraft/tags/block/mineable/hoe.json', {'values': [f'{M}:leaves_{s}' for s in SORTS]})
 for kind in ('block', 'item'):
     # Gewachsenes Holz steht absichtlich nicht im Tag "logs", sonst fällen Baumfäller-Mods den ganzen Baum.
@@ -679,10 +685,17 @@ FRUITS = {
              D(f'{M}:scion_copper', .025), D(f'{M}:scion_frost', .025), D(f'{M}:scion_ember', .012), D(f'{M}:scion_gold', .008), D(f'{M}:scion_amethyst', .012)],
     'copper': [D(mc('raw_copper'), 1, 1, 3), D(raw('tin'), .6, 1, 2), D(raw('zinc'), .4, 1, 2)],
     'frost': [D(mc('snowball'), 1, 1, 4), D(mc('lapis_lazuli'), .7, 1, 3), D(mc('ice'), .5), D(raw('silver'), .3), D(raw('osmium'), .3)],
-    'ember': [D(mc('quartz'), 1, 1, 3), D(mc('glowstone_dust'), .6, 1, 3), D(mc('netherrack'), .7, 1, 3), D(mc('soul_sand'), .25), D(mc('nether_wart'), .2), D('#c:gems/sulfur', .4)],
+    'ember': [D(mc('quartz'), 1, 1, 3), D(mc('glowstone_dust'), .6, 1, 3), D(mc('netherrack'), .7, 1, 3), D(mc('soul_sand'), .25), D(mc('nether_wart'), .2), D(['#c:dusts/sulfur', '#c:gems/sulfur'], .4)],
     'gold': [D(mc('raw_gold'), 1, 1, 2), D(mc('honeycomb'), .15), D(mc('golden_apple'), .01)],
-    'amethyst': [D(mc('amethyst_shard'), 1, 1, 3), D('#c:gems/certus_quartz', .5, 1, 2), D('#c:gems/fluorite', .4, 1, 2)],
+    'amethyst': [D(mc('amethyst_shard'), 1, 1, 3), D('#c:gems/certus_quartz', .5, 1, 2), D('#c:gems/fluorite', .4, 1, 2)]
+                + [D(f'ae2:{p}_press', .01) for p in ('silicon', 'logic_processor', 'calculation_processor', 'engineering_processor')],
     'soot': [D(mc('coal'), 1, 2, 4), D(mc('flint'), .4), D(mc('obsidian'), .3), D(raw('uranium'), .15)],
+    'crag': [D(mc('andesite'), .7, 1, 3), D(mc('diorite'), .5, 1, 3), D(mc('granite'), .5, 1, 3), D(mc('cobbled_deepslate'), .6, 1, 3), D(mc('tuff'), .4, 1, 3), D(mc('calcite'), .3, 1, 2), D(mc('basalt'), .4, 1, 2),
+             D(mc('blackstone'), .3, 1, 2), D(mc('dripstone_block'), .2), D(mc('red_sand'), .3, 1, 2), D(mc('mud'), .2)],
+    'bloom': [D(mc(f'{d}_dye'), .35, 1, 2) for d in ('red', 'yellow', 'blue', 'green', 'white', 'black', 'brown')] + [D(mc('sugar_cane'), .3), D(mc('bamboo'), .3, 1, 2), D(mc('moss_block'), .2), D(mc('oak_sapling'), .3), D(mc('wheat_seeds'), .3)],
+    'tide': [D(mc('prismarine_shard'), 1, 1, 3), D(mc('prismarine_crystals'), .6, 1, 2), D('#c:dusts/salt', .5, 1, 2), D(mc('kelp'), .4), D(mc('ink_sac'), .3), D(mc('glow_ink_sac'), .15), D(mc('nautilus_shell'), .06), D(mc('sponge'), .05),
+             D(mc('turtle_scute'), .05), D(mc('heart_of_the_sea'), .01)],
+    'spell': [D('#c:gems/source', 1, 1, 2), D(mc('experience_bottle'), .5, 1, 2), D('#c:gems/fluix', .4, 1, 2), D('#c:gems/entro', .15), D('fluxnetworks:flux_dust', .4, 1, 2), D(mc('lapis_lazuli'), .5, 1, 3), D(mc('glow_berries'), .2)],
     'iron': [D(mc('raw_iron'), 1, 1, 3), D(raw('aluminum'), .4), D(raw('lead'), .4), D(raw('nickel'), .3)],
     'spark': [D(mc('redstone'), 1, 3, 7), D(mc('gunpowder'), .4, 1, 2), D('#c:gems/cinnabar', .3)],
     'blaze': [D(mc('blaze_rod'), 1), D(mc('magma_cream'), .35), D(mc('ghast_tear'), .06)],
@@ -725,7 +738,7 @@ shaped('glow_wood', [' G ', 'GWG', ' G '], dict(G=c('dusts/glowstone'), W=own('w
 shaped('world_stairs', ['P  ', 'PP ', 'PPP'], dict(P=own('world_planks')), 4, 'building')
 shaped('world_slab', ['PPP'], dict(P=own('world_planks')), 6, 'building')
 shaped('fruit_lantern', ['N', 'F', 'P'], dict(N=c('nuggets/iron'), F=own('fruit_wild'), P=own('world_planks')), 2, 'building')
-write(f'data/{M}/recipe/world_planks.json', {'type': 'minecraft:crafting_shapeless', 'category': 'building', 'ingredients': [[ING(own('world_log')), ING(own('world_wood'))]], 'result': {'id': own('world_planks'), 'count': 4}})
+write(f'data/{M}/recipe/world_planks.json', {'type': 'minecraft:crafting_shapeless', 'category': 'building', 'ingredients': [ING('#' + own('world_logs'))], 'result': {'id': own('world_planks'), 'count': 4}})
 
 # ------------------------------------------------------------------ Fortschritte als kleiner Wegweiser
 STEPS = [('root', None, 'root_heart', 'Ein Baum für alles', 'Stell ein Wurzelherz her und pflanze es', 'One Tree for All', 'Craft a root heart and plant it'),
@@ -758,7 +771,7 @@ for k, de, en in (('root_heart', 'Wurzelherz', 'Root Heart'), ('harvest_basket',
                   ('world_slab', 'Weltenholz-Stufe', 'World Tree Slab'), ('tree_step', 'Wendeltreppe', 'Spiral Step'), ('fruit_lantern', 'Fruchtlaterne', 'Fruit Lantern'), ('fruit_cord', 'Fruchtstiel', 'Fruit Stem'), ('crown_bud', 'Kronenblüte', 'Crown Blossom')):
     t(b + k, de, en)
 t(b + 'root_heart.hint', 'Daraus wächst der Weltenbaum. Braucht Platz nach oben, etwas Wasser und Kompost.', 'Grows into the world tree. Needs room above, some water and compost.')
-t(b + 'harvest_basket.hint', 'Glühwürmchen holen reife Früchte vom nächsten Weltenbaum im Umkreis von 32 Blöcken.', 'Fireflies fetch ripe fruit from the nearest world tree within 32 blocks.')
+t(b + 'harvest_basket.hint', 'Glühwürmchen holen reife Früchte vom nächsten Weltenbaum im Umkreis von 32 Blöcken. Auf einer Kiste oder ME-Schnittstelle räumt er sich selbst leer.', 'Fireflies fetch ripe fruit from the nearest world tree within 32 blocks. On top of a chest or ME interface it empties itself.')
 for s, v in SORTS.items():
     de, en = v[8], v[9]
     t(f'sort.{M}.{s}', de, en + ' Branch')

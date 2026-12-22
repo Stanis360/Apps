@@ -31,14 +31,18 @@ Die Grundsorten kannst du bauen: Setzling in die Mitte, vier Stück vom passende
 | Frost | bauen mit Lapis | 1 | Lapis, Eis, Osmium, Silber |
 | Glut | bauen mit Netherquarz | 2 | Quarz, Glowstone, Netherrack, Netherwarzen, Schwefel |
 | Gold | bauen mit Goldbarren | 2 | Gold, Honigwaben, selten ein Goldapfel |
-| Kristall | bauen mit Amethyst | 2 | Amethyst, Certusquarz, Fluorit |
+| Kristall | bauen mit Amethyst | 2 | Amethyst, Certusquarz, Fluorit, sehr selten die vier Pressen von AE2 |
+| Fels | Wild + Kupfer | 1 | Andesit, Diorit, Granit, Tiefenschiefer, Tuff, Basalt, roter Sand |
 | Eisen | Kupfer + Frost | 1 | Eisen, Blei, Aluminium, Nickel |
 | Ruß | Wild + Glut | 2 | Kohle, Feuerstein, Obsidian, Uran |
+| Blüten | Wild + Kristall | 2 | Farbstoffe, Zuckerrohr, Bambus, Moos, Setzlinge |
 | Funken | Kupfer + Glut | 2 | Redstone, Schwarzpulver, Zinnober |
 | Lohen | Gold + Glut | 3 | Lohenruten, Magmacreme, Ghasttränen |
 | Smaragd | Wild + Gold | 3 | Smaragde, Schleimbälle, Peridot |
+| Gezeiten | Frost + Smaragd | 3 | Prismarin, Salz, Tintenbeutel, selten Schwamm und Herz des Meeres |
 | Diamant | Frost + Kristall | 3 | Diamanten, Saphire, Rubine |
 | Ender | Kristall + Glut | 3 | Enderperlen, Endstein, Himmelsstein, selten Shulkerschalen |
+| Zauber | Kristall + Smaragd | 4 | Quellkristalle, Fluixkristalle, Entrokristalle, Flux-Staub, Erfahrung |
 | Ur | Lohen + Diamant | 4 | Antiker Schrott, Sculk, Echoscherben |
 | Stern | Ender + Smaragd | 5 | Nethersterne, Platin, Iridium, Erfahrung |
 | Morgenrot | Stern + Ur | 6 | Allthemodium (ohne die Mod: Nethersterne), Netheritschrott, Totems |
@@ -68,7 +72,8 @@ Ein **Jahresring** im Menü rechts lässt den Baum weiterwachsen. Jeder Ring wir
 
 ## Automatisch ernten
 
-- Der **Erntekorb** (Holzstöcke, Bretter, Wildfrucht) schickt Glühwürmchen los, die reife Früchte aus bis zu 32 Blöcken holen. Trichter, Leitungen und ME-Systeme ziehen sie heraus.
+- Der **Erntekorb** (Holzstöcke, Bretter, Wildfrucht) schickt Glühwürmchen los, die reife Früchte aus bis zu 32 Blöcken holen. Trichter und Leitungen ziehen sie heraus.
+- Steht der Korb **auf einer Kiste oder einer ME-Schnittstelle**, räumt er sich selbst dort hinein. Das ist der schnellste Weg ins AE2-Netz. Kompost bringt ein Exportbus zurück in den Korb.
 - Mit der **Fruchtpresse** öffnet er die Früchte gleich selbst.
 - Kompost und Wasser, die du in den Korb leitest, gibt er an den Baum weiter.
 
@@ -81,6 +86,8 @@ Ein **Jahresring** im Menü rechts lässt den Baum weiterwachsen. Jeder Ring wir
 
 Zum Einordnen: Ein frischer Baum gibt etwa 6 Wildfrüchte pro Minute, ein voller Größe 6 mit allen Upgrades und Güte 6 rechnerisch knapp 5.000. Seltene Sorten reifen bis zu zehnmal langsamer.
 
+Viele Bäume sind kein Problem: 16 ausgewachsene mit 32 Körben brauchten im Test zusammen etwa eine von 50 Millisekunden pro Tick.
+
 ## Zusammen mit den anderen Mods
 
 - **Sturmzucht:** Ein Sturmkessel in der Nähe gießt den Baum.
@@ -89,6 +96,8 @@ Zum Einordnen: Ein frischer Baum gibt etwa 6 Wildfrüchte pro Minute, ein voller
 ## Einstellen
 
 In `config/weltenbaum-server.toml` stehen Wachstum, Reife, Ertrag, Verbrauch, Chance auf Pfropfreiser und Reichweite des Korbs. Der Inhalt der Früchte liegt als Datenpaket in `data/weltenbaum/weltenbaum/fruits/`.
+
+`/weltenbaum inhalt` listet, was jede Frucht im geladenen Modpack liefert (nur mit Cheats).
 
 Zum Ausprobieren lässt der Befehl `/weltenbaum fertig` den nächsten Baum sofort auswachsen (nur mit Cheats). Mit einem Jahresring 6 im Herz siehst du so gleich die größte Form.
 

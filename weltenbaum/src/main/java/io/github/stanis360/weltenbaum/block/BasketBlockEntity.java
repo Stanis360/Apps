@@ -13,6 +13,7 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -28,10 +29,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.EmptyFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
@@ -43,9 +47,12 @@ public final class BasketBlockEntity extends BlockEntity implements MenuProvider
 
     private static final int SEARCH_INTERVAL = 60;
     private static final int PICKS_PER_TICK = 8;
+    private static final int PUSH_INTERVAL = 4;
 
     @Nullable
     private HeartBlockEntity tree;
+    @Nullable
+    private BlockCapabilityCache<IItemHandler, Direction> below;
     private double credit;
     private int next;
     /** Was nicht mehr hineinpasste. Solange hier etwas liegt, wird nicht weiter geerntet. */
@@ -162,6 +169,9 @@ public final class BasketBlockEntity extends BlockEntity implements MenuProvider
             tree = server.getGameTime() % 10 == 0 || tree != null
                     ? TreeIndex.nearest(server, worldPosition, TreeConfig.BASKET_RANGE.get()) : null;
         }
+        if (server.getGameTime() % PUSH_INTERVAL == 0) {
+            pushDown(server);
+        }
         while (!overflow.isEmpty()) {
             ItemStack rest = store(overflow.peek());
             if (!rest.isEmpty()) {
@@ -198,6 +208,23 @@ public final class BasketBlockEntity extends BlockEntity implements MenuProvider
                         new FruitFlightPayload(pick.pos(), worldPosition, pick.sort().ordinal()));
             }
             setChanged();
+        }
+    }
+
+    /** Steht der Korb auf einer Kiste, einem Trichter oder einer ME-Schnittstelle, räumt er alles dort hinein. */
+    private void pushDown(ServerLevel server) {
+        if (below == null) {
+            below = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, server, worldPosition.below(), Direction.UP);
+        }
+        IItemHandler target = below.getCapability();
+        for (int slot = 0; target != null && slot < OUTPUT_SLOTS; slot++) {
+            ItemStack stack = items.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                ItemStack rest = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
+                if (rest.getCount() != stack.getCount()) {
+                    items.setStackInSlot(slot, rest);
+                }
+            }
         }
     }
 

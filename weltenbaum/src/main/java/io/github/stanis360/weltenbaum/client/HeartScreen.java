@@ -400,8 +400,8 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
             y = wrapped(g, Component.translatable(bookSort == Sort.WILD ? "gui.weltenbaum.book.wild" : "gui.weltenbaum.book.basic"), y);
         }
         List<FruitDataPayload.Content> contents = FruitDataPayload.contents(bookSort);
-        g.drawString(font, Component.translatable("gui.weltenbaum.book.contents"), INFO_X, 90, Palette.GOLD, false);
-        for (int i = 0; i < Math.min(contents.size(), 12); i++) {
+        g.drawString(font, Component.translatable("gui.weltenbaum.book.contents"), INFO_X, contentY(0) - 9, Palette.GOLD, false);
+        for (int i = 0; i < Math.min(contents.size(), 18); i++) {
             g.renderItem(new ItemStack(contents.get(i).item()), contentX(i), contentY(i));
         }
     }
@@ -418,16 +418,17 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
         return INFO_X + i % 6 * 18;
     }
 
-    private static int contentY(int i) {
-        return 99 + i / 6 * 16;
+    /** Volle Früchte wie die Wildfrucht brauchen eine dritte Zeile, die beginnt weiter oben. */
+    private int contentY(int i) {
+        return (FruitDataPayload.contents(bookSort).size() > 12 ? 83 : 99) + i / 6 * 16;
     }
 
     private static int bookX(Sort sort) {
-        return TREE_X + 9 + sort.ordinal() % 4 * 26;
+        return TREE_X + 6 + sort.ordinal() % 5 * 21;
     }
 
     private static int bookY(Sort sort) {
-        return TREE_Y + 7 + sort.ordinal() / 4 * 26;
+        return TREE_Y + 7 + sort.ordinal() / 5 * 26;
     }
 
     @Nullable
@@ -492,7 +493,7 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
             return List.of(ScionItem.sortName(sort));
         }
         List<FruitDataPayload.Content> contents = FruitDataPayload.contents(bookSort);
-        for (int i = 0; i < Math.min(contents.size(), 12); i++) {
+        for (int i = 0; i < Math.min(contents.size(), 18); i++) {
             if (inside(mouseX, mouseY, contentX(i), contentY(i), 16, 16)) {
                 return List.of(new ItemStack(contents.get(i).item()).getHoverName(),
                         Component.translatable("gui.weltenbaum.book.average", decimal(contents.get(i).average())).withColor(Palette.MUTED & 0xFFFFFF));

@@ -1,0 +1,135 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "weltenbaum:block/leaves_tide",
+    "leaves": "weltenbaum:block/leaves_tide",
+    "fluff": "weltenbaum:block/leaves_tide_fluff"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaves",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#leaves",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#leaves",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#leaves",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#leaves",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#leaves",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        -9,
+        -5,
+        8.0
+      ],
+      "to": [
+        25,
+        21,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        8.0,
+        -5,
+        -9
+      ],
+      "to": [
+        8.0,
+        21,
+        25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      },
+      "shade": false
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped"
+}
