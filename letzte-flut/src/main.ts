@@ -1,0 +1,234 @@
+import { BUILDS, type BuildId } from './logic/balance';
+import { craft, demolish, eat, interact, place, placeProblem } from './logic/actions';
+import { clockAt } from './logic/clock';
+import { tileHeight } from './logic/island';
+import { swingTarget, update, type Input } from './logic/sim';
+import { clearGame, loadGame, loadProfile, saveGame, saveProfile } from './logic/save';
+import { newGame, type Game, type GameEvent, type World } from './logic/state';
+import { Renderer } from './render/renderer';
+import { Sound } from './audio';
+import { $, Hud, SLOTS, type Slot } from './ui/hud';
+import { hidePanel, showEnd, showMenu, showPause } from './ui/panel';
+import { BUILD, TEXT } from './texts/de';
+
+const store = (() => { try { return window.localStorage; } catch { return null; } })();
+const params = new URLSearchParams(location.search);
+const profile = loadProfile(store);
+const canvas = $<HTMLCanvasElement>('bild');
+const renderer = new Renderer(canvas);
+const sound = new Sound(profile.muted);
+const hud = new Hud(chooseSlot);
+
+let game: Game, world: World;
+let mode: 'menu' | 'play' | 'pause' | 'end' = 'menu';
+let building: BuildId | null = null;
+let savedAt = 0;
+const keys = new Set<string>();
+const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
+
+function use(g: Game, w: World) {
+  game = g;
+  world = w;
+  building = null;
+  renderer.load(w, g);
+  hud.load(w);
+}
+const freshSeed = () => Number(params.get('seed')) || Math.floor(Math.random() * 1e9);
+
+function play() {
+  mode = 'play';
+  savedAt = game.time;
+  mouse.down = false;
+  keys.clear();
+  $('hud').hidden = false;
+  hidePanel();
+  (document.activeElement as HTMLElement | null)?.blur();
+  window.focus();
+  sound.start();
+  sound.setQuiet(false);
+}
+function startNew() {
+  const n = newGame(0, freshSeed(), profile.plans);
+  use(n.game, n.world);
+  play();
+}
+function menu() {
+  mode = 'menu';
+  $('hud').hidden = true;
+  const saved = loadGame(store);
+  if (saved) use(saved.game, saved.world);
+  else { const n = newGame(0, freshSeed(), profile.plans); use(n.game, n.world); }
+  showMenu(profile, saved ? play : null, startNew);
+}
+function pause() {
+  if (mode !== 'play') return;
+  mode = 'pause';
+  building = null;
+  saveGame(store, game);
+  sound.setQuiet(true);
+  showPause(play, menu);
+}
+function finish() {
+  mode = 'end';
+  clearGame(store);
+  if (game.phase === 'won') {
+    profile.escapes++;
+    profile.bestSeconds = Math.min(profile.bestSeconds ?? Infinity, game.time);
+  }
+  saveProfile(store, profile);
+  $('hud').hidden = true;
+  showEnd(game, profile, startNew, menu);
+}
+
+function handle(events: GameEvent[]) {
+  if (!events.length) return;
+  renderer.react(events);
+  sound.play(events);
+  for (const e of events) {
+    switch (e.type) {
+      case 'night': hud.toast(TEXT.nightToast[Math.min(e.index, 2)], true); sound.setSea(1); break;
+      case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); break;
+      case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
+      case 'plan':
+        hud.toast(e.known ? TEXT.planKnown : TEXT.plan(BUILD[e.plan].name));
+        profile.plans = game.plans.filter((p) => p === 'wall' || p === 'trap');
+        saveProfile(store, profile);
+        break;
+      case 'supplies': hud.toast(TEXT.supplies); break;
+      case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
+      case 'boatDamaged': hud.toast(TEXT.leak, true); break;
+      case 'fireOut': hud.toast(TEXT.fireOut, true); break;
+      case 'end': finish(); break;
+    }
+  }
+}
+
+function chooseSlot(s: Slot) {
+  if (mode !== 'play') return;
+  if (s.tool) { building = null; handle(craft(game, s.tool)); return; }
+  building = building === s.build ? null : s.build!;
+}
+/** Feld unter der Maus. Größere Bauteile sitzen mittig darauf. */
+function ghost() {
+  if (!building) return null;
+  const at = renderer.toWorld(mouse.x, mouse.y), d = BUILDS[building];
+  return { kind: building, tx: Math.floor(at.x - (d.w - 1) / 2), ty: Math.floor(at.y - (d.h - 1) / 2) };
+}
+function build() {
+  const spot = ghost()!;
+  const events = place(game, world, spot.kind, spot.tx, spot.ty);
+  handle(events);
+  if (!events.length) return;
+  if (spot.kind === 'boat') {
+    building = null;
+    const def = world.island.def, h = tileHeight(world.island.heights, spot.tx + 1, spot.ty + 1);
+    const night = def.seaLevels.findIndex((l, i) => i > clockAt(def, game.time).day && l > h);
+    if (night > 0 && night < def.waves.length) hud.toast(TEXT.boatLow(night), true);
+  }
+}
+
+addEventListener('resize', () => renderer.resize());
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.code === 'KeyM' && !e.repeat) { toggleSound(); return; }
+  if (e.code === 'Escape' && !e.repeat) {
+    if (mode === 'pause') play();
+    else if (building) building = null;
+    else pause();
+    return;
+  }
+  if (mode !== 'play') return;
+  if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab') e.preventDefault();
+  keys.add(e.code);
+  if (e.repeat) return;
+  const slot = /^(Digit|Numpad)([1-9])$/.exec(e.code);
+  if (slot) chooseSlot(SLOTS[Number(slot[2]) - 1]);
+  else if (e.code === 'KeyE') handle(interact(game, world));
+  else if (e.code === 'KeyF') handle(eat(game));
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => { keys.clear(); mouse.down = false; pause(); });
+document.addEventListener('visibilitychange', () => document.hidden && pause());
+addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+canvas.addEventListener('mousedown', (e) => {
+  if (mode !== 'play') return;
+  if (e.button === 0) { mouse.down = true; if (building) build(); }
+  if (e.button === 2) {
+    if (building) building = null;
+    else { const at = renderer.toWorld(e.clientX, e.clientY); handle(demolish(game, world, Math.floor(at.x), Math.floor(at.y))); }
+  }
+});
+addEventListener('mouseup', () => (mouse.down = false));
+addEventListener('contextmenu', (e) => e.preventDefault());
+
+function toggleSound() {
+  profile.muted = !profile.muted;
+  sound.setMuted(profile.muted);
+  saveProfile(store, profile);
+  $('ton').textContent = profile.muted ? 'Ton an' : 'Ton aus';
+}
+$('ton').textContent = profile.muted ? 'Ton an' : 'Ton aus';
+$('ton').onclick = () => { toggleSound(); $('ton').blur(); };
+$('pause-knopf').onclick = pause;
+$('essen').onclick = () => { if (mode === 'play') handle(eat(game)); $('essen').blur(); };
+
+function input(): Input {
+  const on = (...codes: string[]) => (codes.some((c) => keys.has(c)) ? 1 : 0);
+  const i: Input = {
+    dx: on('KeyD', 'ArrowRight') - on('KeyA', 'ArrowLeft'), dy: on('KeyS', 'ArrowDown') - on('KeyW', 'ArrowUp'),
+    swing: false, aim: null,
+  };
+  const p = game.player;
+  if (mouse.down && !building) {
+    const at = renderer.toWorld(mouse.x, mouse.y);
+    i.swing = true;
+    i.aim = Math.atan2(at.y - p.y, at.x - p.x);
+  } else if (on('Space')) {
+    // Ohne Maus zielt der Schlag selbst auf das Nächstliegende.
+    i.swing = true;
+    const facing = p.facing;
+    let best = Infinity;
+    for (let a = 0; a < 8; a++) {
+      p.facing = facing + (a * Math.PI) / 4;
+      const t = swingTarget(game);
+      const spots = t.crabs.length ? t.crabs : t.object ? [{ x: t.object.tx + 0.5, y: t.object.ty + 0.5 }] : [];
+      for (const s of spots) {
+        const d = Math.hypot(s.x - p.x, s.y - p.y) + (t.crabs.length ? 0 : 5);
+        if (d < best) { best = d; i.aim = Math.atan2(s.y - p.y, s.x - p.x); }
+      }
+    }
+    p.facing = facing;
+  }
+  return i;
+}
+
+const STEP = 1 / 60;
+let before = performance.now(), rest = 0;
+function frame(now: number) {
+  const dt = Math.min(0.1, (now - before) / 1000);
+  before = now;
+  if (mode === 'play') {
+    rest += dt;
+    while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
+    if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
+  }
+  const g = mode === 'play' ? ghost() : null;
+  renderer.render(game, world, dt, g);
+  if (mode === 'play') hud.update(game, world, building, g ? placeProblem(game, world, g.kind, g.tx, g.ty) : null);
+  requestAnimationFrame(frame);
+}
+
+renderer.resize();
+menu();
+requestAnimationFrame(frame);
+
+// Nur für den automatischen Durchlauf im Browser.
+if (params.has('test')) {
+  Object.assign(window, {
+    spiel: {
+      get game() { return game; }, get world() { return world; }, get mode() { return mode; },
+      skip(seconds: number) { for (let t = 0; t < seconds && mode === 'play'; t += STEP) handle(update(game, world, { dx: 0, dy: 0, swing: false, aim: null }, STEP)); },
+      screen(x: number, y: number) { const o = renderer.toWorld(0, 0), k = innerWidth / canvas.width * renderer.unit; return { x: (x - o.x) * k, y: (y - o.y) * k }; },
+    },
+  });
+}

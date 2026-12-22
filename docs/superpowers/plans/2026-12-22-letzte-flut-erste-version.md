@@ -19,11 +19,11 @@
 - Defekter oder alter Spielstand: neues Spiel statt Absturz (save.test).
 
 ## Tasks
-- [ ] 1 Insel: `makeIsland(def, seed)` mit Höhen, Objekten, Kisten, Startplatz.
-- [ ] 2 Zustand und Regeln: `newGame`, `update`, `seaLevel`, Hunger, Sammeln, Kampf.
-- [ ] 3 Bauen: `canPlace`, `place`, `craft`, `interact`, `demolish`.
-- [ ] 4 Krabben: `flowField` mit Mauern als teurem Weg, Angriff, Rückzug am Morgen.
-- [ ] 5 Automatischer Spieler schafft die Insel auf mehreren Seeds (`bot.test`).
-- [ ] 6 Darstellung: Gelände, Wasser, Figuren, Nachtlicht.
-- [ ] 7 Anzeigen, Eingabe, Ton, Menü, Pause, Ende.
-- [ ] 8 Browser-Durchlauf, README, Veröffentlichung als privater Link.
+- [x] 1 Insel: `makeIsland(def, seed)` mit Höhen, Objekten, Kisten, Startplatz.
+- [x] 2 Zustand und Regeln: `newGame`, `update`, `seaLevel`, Hunger, Sammeln, Kampf.
+- [x] 3 Bauen: `canPlace`, `place`, `craft`, `interact`, `demolish`.
+- [x] 4 Krabben: `flowField` mit Mauern als teurem Weg, Angriff, Rückzug am Morgen.
+- [x] 5 Automatischer Spieler schafft die Insel auf mehreren Seeds (`bot.test`).
+- [x] 6 Darstellung: Gelände, Wasser, Figuren, Nachtlicht.
+- [x] 7 Anzeigen, Eingabe, Ton, Menü, Pause, Ende.
+- [x] 8 Browser-Durchlauf, README, Veröffentlichung als privater Link.

@@ -1,0 +1,90 @@
+import type { GameEvent } from './logic/state';
+
+/** Alle Töne werden im Browser erzeugt, es gibt keine Klangdateien. */
+export class Sound {
+  private ctx: AudioContext | null = null;
+  private out!: GainNode;
+  private sea!: GainNode;
+  private noise!: AudioBuffer;
+  private last = new Map<string, number>();
+  constructor(public muted: boolean) {}
+
+  /** Erst nach einem Klick erlaubt. */
+  start() {
+    if (this.ctx) { void this.ctx.resume(); return; }
+    try {
+      const a = (this.ctx = new AudioContext());
+      this.out = a.createGain();
+      this.out.gain.value = this.muted ? 0 : 0.5;
+      this.out.connect(a.destination);
+      this.noise = a.createBuffer(1, a.sampleRate * 4, a.sampleRate);
+      const d = this.noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      const src = a.createBufferSource(), low = a.createBiquadFilter(), swell = a.createOscillator(), depth = a.createGain();
+      src.buffer = this.noise; src.loop = true;
+      low.type = 'lowpass'; low.frequency.value = 520;
+      this.sea = a.createGain(); this.sea.gain.value = 0.07;
+      swell.frequency.value = 0.13; depth.gain.value = 0.035;
+      swell.connect(depth).connect(this.sea.gain);
+      src.connect(low).connect(this.sea).connect(this.out);
+      src.start(); swell.start();
+    } catch { this.ctx = null; }
+  }
+
+  setMuted(m: boolean) { this.muted = m; if (this.ctx) this.out.gain.setTargetAtTime(m ? 0 : 0.5, this.ctx.currentTime, 0.03); }
+  setQuiet(q: boolean) { if (this.ctx) void (q ? this.ctx.suspend() : this.ctx.resume()); }
+  setSea(strength: number) { if (this.ctx) this.sea.gain.setTargetAtTime(0.06 + strength * 0.12, this.ctx.currentTime, 1.5); }
+
+  private tone(freq: number, to: number, len: number, type: OscillatorType, vol: number, delay = 0) {
+    const a = this.ctx!, t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    o.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g).connect(this.out);
+    o.start(t);
+    o.stop(t + len + 0.02);
+  }
+  private puff(freq: number, len: number, vol: number, q = 1) {
+    const a = this.ctx!, t = a.currentTime, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    s.buffer = this.noise;
+    f.type = 'bandpass'; f.frequency.value = freq * (0.9 + Math.random() * 0.2); f.Q.value = q;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    s.connect(f).connect(g).connect(this.out);
+    s.start(t, Math.random() * 3, len + 0.02);
+  }
+
+  play(events: GameEvent[]) {
+    if (!this.ctx || this.muted) return;
+    for (const e of events) {
+      const key = e.type === 'hit' ? e.what : e.type, now = this.ctx.currentTime;
+      if (now - (this.last.get(key) ?? -1) < 0.06) continue;
+      this.last.set(key, now);
+      switch (e.type) {
+        case 'swing': this.puff(1500, 0.08, 0.07); break;
+        case 'hit':
+          if (e.what === 'wood') { this.puff(700, 0.09, 0.5, 2); this.tone(170, 90, 0.1, 'triangle', 0.35); }
+          else if (e.what === 'stone') { this.puff(2600, 0.07, 0.35, 4); this.tone(520, 310, 0.06, 'square', 0.07); }
+          else if (e.what === 'plant') this.puff(3200, 0.12, 0.22);
+          else { this.puff(1100, 0.1, 0.45, 3); this.tone(260, 120, 0.12, 'sawtooth', 0.1); }
+          break;
+        case 'gain': this.tone(520, 780, 0.09, 'triangle', 0.13); break;
+        case 'felled': this.puff(300, 0.5, 0.6); this.tone(110, 45, 0.4, 'triangle', 0.4); break;
+        case 'broken': this.puff(420, 0.35, 0.7); break;
+        case 'built': this.tone(210, 140, 0.09, 'triangle', 0.4); this.tone(240, 150, 0.09, 'triangle', 0.35, 0.11); break;
+        case 'crafted': case 'supplies': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;
+        case 'plan': case 'boatStage': [392, 494, 587, 784].forEach((f, i) => this.tone(f, f, 0.24, 'triangle', 0.22, i * 0.1)); break;
+        case 'hurt': this.tone(190, 80, 0.2, 'sawtooth', 0.22); break;
+        case 'eat': this.puff(1800, 0.06, 0.2); this.tone(330, 440, 0.12, 'sine', 0.2, 0.06); break;
+        case 'crabDead': this.puff(900, 0.16, 0.5, 2); this.tone(420, 110, 0.22, 'square', 0.08); break;
+        case 'boatDamaged': this.tone(140, 50, 0.6, 'sawtooth', 0.35); this.puff(300, 0.5, 0.6); break;
+        case 'night': [220, 208, 165].forEach((f, i) => this.tone(f, f * 0.98, 0.7, 'triangle', 0.24, i * 0.3)); break;
+        case 'day': [330, 415, 494, 659].forEach((f, i) => this.tone(f, f, 0.4, 'sine', 0.2, i * 0.14)); break;
+        case 'fireOut': this.puff(4200, 0.7, 0.35); break;
+      }
+    }
+  }
+}

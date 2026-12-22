@@ -1,0 +1,108 @@
+:root { color-scheme: dark; --tinte: #10303a; --sand: #fff3d6; --matt: #a9c5c3; --koralle: #ff6b4a; --sonne: #ffd66e; --meer: #2fa7a4; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c5870; color: var(--sand); font: 500 16px/1.4 Figtree, system-ui, sans-serif; user-select: none; }
+canvas#bild { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; background: none; }
+button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud section, #hud nav { position: absolute; }
+#hud button { pointer-events: auto; }
+#uhr, #ziel, #koerper, #vorrat { background: rgba(16, 48, 58, .86); border-radius: 12px; }
+
+#uhr { top: 16px; left: 50%; translate: -50% 0; width: 230px; padding: 8px 16px 12px; text-align: center; }
+#uhr strong { display: block; font: 900 28px/1 "Londrina Solid", Figtree, sans-serif; }
+#uhr span { font-variant-numeric: tabular-nums; font-weight: 700; }
+#uhr i, .wert i { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+#uhr i { margin-top: 6px; }
+#uhr b, .wert b { display: block; height: 100%; width: 0; background: var(--sonne); border-radius: 4px; }
+#uhr.nacht { background: rgba(26, 28, 82, .9); }
+#uhr.nacht b { background: #a9b8ff; }
+#uhr.eilig span { color: #ffab93; }
+
+#pegel { left: 20px; top: 20px; width: 170px; height: min(300px, 42vh); }
+#pegel-stab { position: relative; width: 26px; height: 100%; border-radius: 6px; overflow: hidden; background: repeating-linear-gradient(#fff3d6 0 14px, #e4573d 14px 28px); box-shadow: 0 0 0 4px rgba(16, 48, 58, .86); }
+#pegel-wasser { position: absolute; inset: auto 0 0; background: rgba(23, 134, 150, .88); border-top: 3px solid #eafcf4; }
+#pegel p { position: absolute; left: 38px; margin: 0; translate: 0 -50%; padding: 2px 9px; border-radius: 7px; font-size: 14px; font-weight: 700; white-space: nowrap; background: rgba(16, 48, 58, .86); transition: top .3s; }
+#pegel p.du { background: var(--sonne); color: #3b2a08; z-index: 1; }
+#pegel p.naechste { background: var(--koralle); color: #2c0d05; }
+#pegel p::before { content: ""; position: absolute; right: 100%; top: 50%; width: 8px; height: 3px; margin-top: -1.5px; background: inherit; }
+
+#ziel { top: 16px; right: 16px; width: 316px; padding: 12px 16px; }
+#ziel p { margin: 0; font-weight: 700; }
+#boot { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+#boot:empty { display: none; }
+#boot li { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 15px; color: var(--matt); }
+#boot li > b { flex: 0 0 52px; color: var(--sand); }
+#boot li.fertig > b { color: #9be08a; }
+#boot span { display: inline-flex; align-items: center; gap: 3px; font-variant-numeric: tabular-nums; }
+#boot span.da { color: #9be08a; }
+#boot canvas { width: 20px; height: 20px; }
+#knoepfe { right: 16px; bottom: 16px; display: flex; gap: 8px; }
+#knoepfe button { padding: 9px 14px; border-radius: 10px; background: rgba(16, 48, 58, .86); font-weight: 700; font-size: 15px; }
+#knoepfe button:hover, .platz:hover { background: #1b4a57; }
+
+#koerper { left: 16px; bottom: 16px; width: 230px; padding: 12px 14px; display: grid; gap: 8px; }
+.wert { display: grid; grid-template-columns: 62px 1fr; align-items: center; font-weight: 700; font-size: 15px; }
+.wert i { height: 12px; border-radius: 6px; }
+.leben b { background: var(--koralle); }
+.hunger b { background: #f2b64a; }
+.wert.knapp span { color: #ffab93; }
+#essen { padding: 7px 10px; border-radius: 8px; background: #1f5361; font-weight: 700; font-size: 15px; text-align: left; }
+#essen:disabled { opacity: .5; cursor: default; }
+
+#leiste { bottom: 16px; left: 50%; translate: -50% 0; display: flex; gap: 6px; align-items: end; }
+.platz { position: relative; width: 66px; padding: 4px 4px 6px; border-radius: 10px; background: rgba(16, 48, 58, .86); text-align: center; }
+.platz canvas { width: 40px; height: 40px; display: block; margin: 4px auto 2px; }
+.platz kbd { position: absolute; left: 7px; top: 4px; font: 800 14px/1 Figtree, sans-serif; color: var(--sonne); }
+.platz small { display: flex; justify-content: center; gap: 5px; font-size: 13px; font-weight: 700; line-height: 1.2; min-height: 16px; }
+.platz small span { display: inline-flex; align-items: center; }
+.platz small canvas { width: 14px; height: 14px; margin: 0; }
+.platz small .fehlt { color: #ff9d85; }
+.platz.arm > canvas { opacity: .45; }
+.platz.zu > canvas { filter: grayscale(1); opacity: .3; }
+.platz.zu small span { display: none; }
+.platz.zu small::after { content: "Bauplan?"; color: var(--matt); font-size: 13px; }
+.platz.hat { background: rgba(38, 92, 72, .92); }
+.platz.gewaehlt { background: var(--sonne); color: #3b2a08; }
+.platz.gewaehlt kbd, .platz.gewaehlt .fehlt { color: #3b2a08; }
+.platz + .platz.bau-anfang { margin-left: 14px; }
+.platz em { display: none; position: absolute; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; width: 210px; padding: 10px 12px; border-radius: 10px; background: var(--tinte); color: var(--sand); font-style: normal; font-size: 14px; text-align: left; z-index: 3; }
+.platz em b { display: block; font-size: 16px; }
+.platz:hover em { display: block; }
+#vorrat { bottom: 126px; left: 50%; translate: -50% 0; display: flex; gap: 16px; padding: 5px 16px; font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
+#vorrat span { display: inline-flex; align-items: center; gap: 5px; }
+#vorrat canvas { width: 26px; height: 26px; }
+
+#hinweis { position: absolute; left: 50%; bottom: 184px; translate: -50% 0; margin: 0; padding: 8px 16px; border-radius: 10px; background: var(--sand); color: #26343a; font-weight: 700; white-space: nowrap; }
+#hinweis kbd { font: 800 15px/1 Figtree, sans-serif; background: #26343a; color: var(--sand); padding: 3px 8px; border-radius: 6px; margin-right: 8px; }
+#hinweis.schlecht { background: #ffb8a4; }
+#meldungen { position: absolute; top: 112px; left: 50%; translate: -50% 0; width: min(520px, 44vw); display: grid; gap: 8px; justify-items: center; }
+#meldungen p { margin: 0; padding: 10px 18px; border-radius: 10px; background: var(--sand); color: #26343a; font-weight: 700; text-align: center; animation: rein .25s ease-out; }
+#meldungen p.gefahr { background: var(--koralle); color: #2c0d05; }
+@keyframes rein { from { opacity: 0; transform: translateY(-10px); } }
+
+#tafel { position: fixed; inset: 0; display: grid; align-items: center; overflow: auto; }
+#tafel:empty { display: none; }
+#tafel > div { width: min(560px, 100%); padding: 32px clamp(20px, 6vw, 90px); min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: linear-gradient(90deg, rgba(10, 48, 60, .94) 70%, rgba(10, 48, 60, 0)); width: min(720px, 100%); }
+#tafel h1 { margin: 0; font: 900 clamp(64px, 11vh, 112px)/.86 "Londrina Solid", Figtree, sans-serif; color: var(--sand); }
+#tafel h2 { margin: 0; font: 900 clamp(48px, 8vh, 76px)/.95 "Londrina Solid", Figtree, sans-serif; }
+#tafel p { margin: 0; max-width: 460px; font-size: 18px; }
+#tafel .reihe { display: flex; flex-wrap: wrap; gap: 12px; }
+#tafel button { padding: 13px 24px; border-radius: 12px; font-weight: 800; font-size: 19px; background: #1f5361; }
+#tafel button:hover { background: #2a6a7a; }
+#tafel button.haupt { background: var(--koralle); color: #2c0d05; }
+#tafel button.haupt:hover { background: #ff8265; }
+#tafel dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 7px 18px; max-width: 470px; }
+#tafel dt { font-weight: 800; color: var(--sonne); }
+#tafel dd { margin: 0; }
+#tafel .klein { font-size: 15px; color: var(--matt); }
+
+@media (max-width: 1180px) {
+  #vorrat { bottom: 124px; }
+  .platz { width: 54px; } .platz canvas { width: 32px; height: 32px; } .platz small { font-size: 12px; gap: 3px; } .platz small canvas { width: 12px; height: 12px; }
+  #koerper { bottom: 124px; width: 190px; } #knoepfe { bottom: 124px; flex-direction: column; } #ziel { width: 262px; font-size: 14px; } #boot li { font-size: 14px; gap: 2px 7px; }
+}
+@media (max-width: 760px) { #ziel { top: 112px; } #meldungen { top: 230px; width: 80vw; } #pegel { height: 180px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

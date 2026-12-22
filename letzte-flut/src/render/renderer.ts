@@ -1,0 +1,309 @@
+import { BUILDS, CRAB, MAP, OBJECTS, PLAYER, type BuildId, type Item } from '../logic/balance';
+import { boatOf, centerOf, placeProblem } from '../logic/actions';
+import { clockAt, seaLevel } from '../logic/clock';
+import { depthAt } from '../logic/sim';
+import type { Game, GameEvent, World } from '../logic/state';
+import { ITEM } from '../texts/de';
+import { drawCrab, drawFlame, drawPlayer } from './figures';
+import { buildingSprite, draw, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { makeTerrain, type Terrain } from './terrain';
+import { Water } from './water';
+
+interface Bit { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; color: string; size: number }
+interface Label { x: number; y: number; text: string; life: number; color: string }
+export interface Ghost { kind: BuildId; tx: number; ty: number }
+
+const CHIPS = { wood: ['#c69355', '#8a5a34'], stone: ['#b7b8b1', '#7d8286'], plant: ['#8fa044', '#5b9f59'], crab: ['#ff8a66', '#ffd9c2'] };
+
+export class Renderer {
+  private c: CanvasRenderingContext2D;
+  private dark = document.createElement('canvas');
+  private water = new Water();
+  private terrain!: Terrain;
+  private bits: Bit[] = [];
+  private labels: Label[] = [];
+  private shake = 0;
+  private hurtFlash = 0;
+  private wobble = new Map<string, number>();
+  private smokeAt = 0;
+  cam = { x: MAP / 2, y: MAP / 2 };
+  unit = 48;
+  calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  constructor(private canvas: HTMLCanvasElement) {
+    this.c = canvas.getContext('2d', { alpha: false })!;
+  }
+
+  load(world: World, game: Game) {
+    this.terrain = makeTerrain(world.island);
+    this.bits = [];
+    this.labels = [];
+    this.cam = { x: game.player.x, y: game.player.y };
+  }
+
+  resize() {
+    const ratio = Math.min(2, devicePixelRatio || 1);
+    this.canvas.width = Math.round(innerWidth * ratio);
+    this.canvas.height = Math.round(innerHeight * ratio);
+    this.unit = Math.max(34, Math.min(62, Math.max(innerHeight / 16, innerWidth / 30))) * ratio;
+  }
+
+  toWorld(clientX: number, clientY: number) {
+    const k = this.canvas.width / innerWidth;
+    return { x: (clientX * k - this.canvas.width / 2) / this.unit + this.cam.x, y: (clientY * k - this.canvas.height / 2) / this.unit + this.cam.y };
+  }
+
+  private burst(x: number, y: number, colors: string[], n: number, power = 1) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, v = (0.6 + Math.random() * 1.8) * power, life = 0.35 + Math.random() * 0.4;
+      this.bits.push({ x, y, z: 0.4, vx: Math.cos(a) * v, vy: Math.sin(a) * v * 0.6, vz: 1.5 + Math.random() * 2.4, life, max: life, color: colors[i % colors.length], size: 0.05 + Math.random() * 0.07 });
+    }
+  }
+
+  react(events: GameEvent[]) {
+    for (const e of events) {
+      if (e.type === 'hit') {
+        this.burst(e.x, e.y, CHIPS[e.what], e.what === 'plant' ? 4 : 6);
+        this.wobble.set(`${Math.floor(e.x)},${Math.floor(e.y)}`, 0.25);
+      } else if (e.type === 'gain') {
+        let n = 0;
+        for (const [i, count] of Object.entries(e.items) as [Item, number][]) if (count > 0) this.labels.push({ x: e.x, y: e.y - 0.7 - n++ * 0.4, text: `+${count} ${ITEM[i]}`, life: 1.3, color: '#fff8e4' });
+      } else if (e.type === 'felled') this.burst(e.x, e.y - 0.6, ['#4f9a50', '#7dbb58', '#c69355'], 18, 1.7);
+      else if (e.type === 'broken') { this.burst(e.x, e.y, ['#c69355', '#8a5a34', '#b7b8b1'], 16, 1.4); this.shake = 0.25; }
+      else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
+      else if (e.type === 'crabDead') this.burst(e.x, e.y, ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
+      else if (e.type === 'boatDamaged') this.shake = 0.5;
+    }
+  }
+
+  render(g: Game, w: World, dt: number, ghost: Ghost | null) {
+    const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, p = g.player, time = g.time;
+    const follow = 1 - Math.exp(-dt * 7);
+    this.cam.x += (p.x - this.cam.x) * follow;
+    this.cam.y += (p.y - 0.4 - this.cam.y) * follow;
+    this.shake = Math.max(0, this.shake - dt);
+    this.hurtFlash = Math.max(0, this.hurtFlash - dt);
+    const jolt = this.calm ? 0 : this.shake * u * 0.35;
+    const ox = Math.round(W / 2 - this.cam.x * u + (Math.random() - 0.5) * jolt), oy = Math.round(H / 2 - this.cam.y * u + (Math.random() - 0.5) * jolt);
+    const X = (x: number) => ox + x * u, Y = (y: number) => oy + y * u;
+    const view = { x0: -ox / u, y0: -oy / u, x1: (W - ox) / u, y1: (H - oy) / u };
+    const def = w.island.def, clock = clockAt(def, time), sea = seaLevel(def, time);
+
+    c.fillStyle = '#567a70';
+    c.fillRect(0, 0, W, H);
+    c.drawImage(this.terrain.image, X(0), Y(0), MAP * u, MAP * u);
+    this.water.draw(c, this.terrain.fine, sea, clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99, this.calm ? 0 : time, view, X, Y, u);
+
+    const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
+    const list: [number, () => void][] = [];
+    for (const [k, v] of this.wobble) { if (v - dt <= 0) this.wobble.delete(k); else this.wobble.set(k, v - dt); }
+
+    for (const o of g.objects) {
+      const x = o.tx + 0.5, y = o.ty + 0.5;
+      if (!seen(x, y)) continue;
+      const jx = Math.sin((this.wobble.get(`${o.tx},${o.ty}`) ?? 0) * 70) * 0.05;
+      const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time);
+      const big = (o.kind === 'palm' || o.kind === 'tree') && Math.abs(p.x - x) < 0.95 && p.y < y && p.y > y - 1.7;
+      list.push([y, () => {
+        c.globalAlpha = big ? 0.55 : 1;
+        draw(c, s, X(x + jx), Y(y + 0.2), u * (o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05), o.look * 10 % 1 > 0.5);
+        c.globalAlpha = 1;
+      }]);
+    }
+    for (const b of g.buildings) {
+      const { x, y } = centerOf(b);
+      if (!seen(x, y)) continue;
+      const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / BUILDS[b.kind].hp;
+      const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
+      const float = depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
+      list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + BUILDS[b.kind].h - 0.3, () => {
+        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0), X(x + jx), Y(y + float), u);
+        if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time);
+        if (b.leak) { c.fillStyle = '#10242c'; c.beginPath(); c.ellipse(X(x - 0.5), Y(y + 0.35), u * 0.16, u * 0.12, 0.4, 0, 7); c.fill(); }
+        if (whole < 1 && b.kind !== 'trap') this.bar(X(x), Y(b.ty - (b.kind === 'boat' ? 0.3 : 0.45)), u * (b.kind === 'boat' ? 2.2 : 0.8), whole);
+      }]);
+    }
+    for (const d of g.drops) {
+      if (!seen(d.x, d.y)) continue;
+      const hop = Math.sin(time * 3 + d.id) * 0.05;
+      list.push([d.y, () => {
+        if (d.item === 'wreck') {
+          const ring = (time * 0.7 + d.id * 0.3) % 1;
+          c.strokeStyle = `rgba(255,240,170,${0.9 - ring * 0.9})`; c.lineWidth = u * 0.05;
+          c.beginPath(); c.ellipse(X(d.x), Y(d.y + 0.1), u * (0.3 + ring * 0.6), u * (0.18 + ring * 0.36), 0, 0, 7); c.stroke();
+          draw(c, wreckSprite(), X(d.x), Y(d.y + hop), u);
+        } else draw(c, itemSprite(d.item), X(d.x), Y(d.y + hop), u * 0.72);
+      }]);
+    }
+    for (const k of g.crabs) {
+      if (!seen(k.x, k.y)) continue;
+      list.push([k.y, () => drawCrab(c, X(k.x), Y(k.y + 0.1), u, {
+        angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
+        depth: depthAt(g, w, k.x, k.y), health: k.hp / CRAB.hp, id: k.id,
+      })]);
+    }
+    const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
+    const tool = g.tools.includes('spear') && (target || !g.tools.includes('axe')) ? 'spear' : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
+    list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
+      facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
+      tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
+    })]);
+    list.sort((a, b) => a[0] - b[0]);
+    for (const [, paint] of list) paint();
+
+    if (ghost) this.drawGhost(g, w, ghost, X, Y);
+    this.drawBits(dt, X, Y);
+    this.drawNight(g, clock.night, clock.progress, X, Y);
+    this.drawGlow(g, X, Y, time);
+    this.drawLabels(dt, X, Y);
+    this.drawPointers(g, X, Y);
+    if (this.hurtFlash > 0) {
+      const v = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85);
+      v.addColorStop(0, 'rgba(228,60,50,0)');
+      v.addColorStop(1, `rgba(228,60,50,${this.hurtFlash * 1.1})`);
+      c.fillStyle = v;
+      c.fillRect(0, 0, W, H);
+    }
+    if (time > this.smokeAt || time < this.smokeAt - 1) {
+      this.smokeAt = time + 0.22;
+      for (const b of g.buildings) if (b.kind === 'fire' && !b.out && seen(b.tx, b.ty)) {
+        this.bits.push({ x: b.tx + 0.5 + (Math.random() - 0.5) * 0.2, y: b.ty + 0.5, z: 0.7, vx: 0.15, vy: 0, vz: 1.1, life: 1.3, max: 1.3, color: Math.random() < 0.4 ? '#ffb45c' : 'rgba(120,116,120,.5)', size: 0.08 });
+      }
+    }
+  }
+
+  private heightOf = (x: number, y: number) => this.terrain.fine[Math.floor(y * 8) * MAP * 8 + Math.floor(x * 8)];
+
+  private facesRock(g: Game) {
+    const p = g.player;
+    const near = g.objects.filter((o) => o.kind !== 'chest' && Math.hypot(o.tx + 0.5 - p.x - Math.cos(p.facing), o.ty + 0.5 - p.y - Math.sin(p.facing)) < 1);
+    return near.length > 0 && near.every((o) => o.kind === 'rock');
+  }
+
+  private bar(x: number, y: number, w: number, v: number) {
+    const c = this.c, h = this.unit * 0.1;
+    c.fillStyle = 'rgba(16,36,44,.75)';
+    c.fillRect(x - w / 2 - 2, y - 2, w + 4, h + 4);
+    c.fillStyle = v > 0.4 ? '#ffd66e' : '#ff7a55';
+    c.fillRect(x - w / 2, y, w * Math.max(0, v), h);
+  }
+
+  private drawGhost(g: Game, w: World, ghost: Ghost, X: (x: number) => number, Y: (y: number) => number) {
+    const c = this.c, d = BUILDS[ghost.kind], ok = !placeProblem(g, w, ghost.kind, ghost.tx, ghost.ty);
+    c.fillStyle = ok ? 'rgba(200,255,190,.35)' : 'rgba(255,110,80,.4)';
+    c.strokeStyle = ok ? '#e9ffdf' : '#ff8d6e';
+    c.lineWidth = this.unit * 0.05;
+    c.beginPath();
+    c.roundRect(X(ghost.tx) + 2, Y(ghost.ty) + 2, d.w * this.unit - 4, d.h * this.unit - 4, this.unit * 0.12);
+    c.fill();
+    c.stroke();
+    c.globalAlpha = ok ? 0.75 : 0.4;
+    draw(c, buildingSprite(ghost.kind, 1), X(ghost.tx + d.w / 2), Y(ghost.ty + d.h / 2), this.unit);
+    c.globalAlpha = 1;
+  }
+
+  private drawBits(dt: number, X: (x: number) => number, Y: (y: number) => number) {
+    const c = this.c;
+    this.bits = this.bits.filter((b) => (b.life -= dt) > 0);
+    for (const b of this.bits) {
+      b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
+      if (b.max < 1) { b.vz -= 9 * dt; if (b.z < 0) { b.z = 0; b.vz *= -0.4; } }
+      c.globalAlpha = Math.min(1, (b.life / b.max) * 1.6);
+      c.fillStyle = b.color;
+      const s = b.size * this.unit * (b.max > 1 ? 2 - b.life / b.max : 1);
+      c.beginPath();
+      c.arc(X(b.x), Y(b.y - b.z), s, 0, 7);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  /** Dunkelheit als halbtransparente Schicht, in die Feuer und Spieler Löcher leuchten. */
+  private drawNight(g: Game, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number) {
+    const c = this.c, W = this.canvas.width, H = this.canvas.height;
+    const dusk = night ? Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 9 + 0.15) : 0;
+    const warm = night ? 0 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
+    if (warm > 0) { c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgba(255,150,90,${warm})`; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
+    if (dusk <= 0) return;
+    const k = 0.25, dw = Math.ceil(W * k), dh = Math.ceil(H * k);
+    if (this.dark.width !== dw || this.dark.height !== dh) { this.dark.width = dw; this.dark.height = dh; }
+    const d = this.dark.getContext('2d')!;
+    d.globalCompositeOperation = 'source-over';
+    d.clearRect(0, 0, dw, dh);
+    d.fillStyle = `rgba(14,22,66,${0.74 * dusk})`;
+    d.fillRect(0, 0, dw, dh);
+    d.globalCompositeOperation = 'destination-out';
+    const hole = (x: number, y: number, r: number, power: number) => {
+      const gx = X(x) * k, gy = Y(y) * k, gr = r * this.unit * k;
+      const grad = d.createRadialGradient(gx, gy, 0, gx, gy, gr);
+      grad.addColorStop(0, `rgba(0,0,0,${power})`);
+      grad.addColorStop(0.45, `rgba(0,0,0,${power * 0.7})`);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      d.fillStyle = grad;
+      d.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
+    };
+    hole(g.player.x, g.player.y, 4.2, 0.55);
+    for (const b of g.buildings) if (b.kind === 'fire' && !b.out) hole(b.tx + 0.5, b.ty + 0.4, 6.4, 0.95);
+    c.drawImage(this.dark, 0, 0, W, H);
+    // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
+    c.fillStyle = `rgba(255,214,110,${dusk * 0.9})`;
+    for (const q of g.crabs) for (const s of [-1, 1]) {
+      c.beginPath();
+      c.arc(X(q.x + s * 0.125 + Math.cos(q.angle) * 0.1), Y(q.y - 0.37 + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);
+      c.fill();
+    }
+  }
+
+  private drawGlow(g: Game, X: (x: number) => number, Y: (y: number) => number, time: number) {
+    const c = this.c;
+    c.globalCompositeOperation = 'lighter';
+    for (const b of g.buildings) {
+      if (b.kind !== 'fire' || b.out) continue;
+      const r = this.unit * (3 + Math.sin(time * 9 + b.id) * 0.12), x = X(b.tx + 0.5), y = Y(b.ty + 0.4);
+      const grad = c.createRadialGradient(x, y, 0, x, y, r);
+      grad.addColorStop(0, 'rgba(255,140,50,.28)');
+      grad.addColorStop(1, 'rgba(255,110,30,0)');
+      c.fillStyle = grad;
+      c.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  private drawLabels(dt: number, X: (x: number) => number, Y: (y: number) => number) {
+    const c = this.c;
+    c.font = `800 ${Math.round(this.unit * 0.32)}px Figtree, system-ui, sans-serif`;
+    c.textAlign = 'center';
+    this.labels = this.labels.filter((l) => (l.life -= dt) > 0);
+    for (const l of this.labels) {
+      l.y -= dt * 0.55;
+      c.globalAlpha = Math.min(1, l.life * 2.5);
+      c.lineWidth = this.unit * 0.08;
+      c.lineJoin = 'round';
+      c.strokeStyle = 'rgba(16,48,56,.85)';
+      c.strokeText(l.text, X(l.x), Y(l.y));
+      c.fillStyle = l.color;
+      c.fillText(l.text, X(l.x), Y(l.y));
+    }
+    c.globalAlpha = 1;
+  }
+
+  /** Pfeile am Bildrand zum Boot und zu Wrackteilen, wenn sie nicht zu sehen sind. */
+  private drawPointers(g: Game, X: (x: number) => number, Y: (y: number) => number) {
+    const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, boat = boatOf(g);
+    const point = (x: number, y: number, boatMark: boolean) => {
+      const sx = X(x), sy = Y(y);
+      if (sx > 0 && sy > 0 && sx < W && sy < H) return;
+      const dx = sx - W / 2, dy = sy - H / 2, k = Math.min((W / 2 - u * 2.6) / Math.abs(dx || 1), (H / 2 - u * 3.7) / Math.abs(dy || 1));
+      const px = W / 2 + dx * k, py = H / 2 + dy * k, a = Math.atan2(dy, dx), r = u * 0.48;
+      c.fillStyle = boatMark ? (boat!.leak ? '#ff7a55' : '#fff3d6') : '#ffd66e';
+      c.beginPath(); c.arc(px, py, r, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(px + Math.cos(a) * r * 1.6, py + Math.sin(a) * r * 1.6);
+      c.lineTo(px + Math.cos(a + 0.6) * r, py + Math.sin(a + 0.6) * r); c.lineTo(px + Math.cos(a - 0.6) * r, py + Math.sin(a - 0.6) * r); c.fill();
+      if (boatMark) draw(c, buildingSprite('boat', 1, 3), px, py + r * 0.35, u * 0.24);
+      else draw(c, wreckSprite(), px, py, u * 0.6);
+    };
+    if (boat) { const m = centerOf(boat); point(m.x, m.y, true); }
+    for (const d of g.drops) if (d.item === 'wreck') point(d.x, d.y, false);
+  }
+}

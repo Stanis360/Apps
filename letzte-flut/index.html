@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Letzte Flut</title>
+  <meta name="claude:search" content="Ein 2D-Survival-Spiel für den PC im Browser. Man strandet auf einer kleinen Insel, sammelt Holz, Stein und Fasern, baut Mauern, Feuer und ein Boot und wehrt nachts Krabben ab, während das Meer jede Nacht höher steigt. Bunte Insel von schräg oben, Tag und Nacht, ähnlich wie kleine Don't-Starve-artige Überlebensspiele." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Londrina+Solid:wght@400;900&display=swap" />
+  <link rel="stylesheet" href="./src/ui/style.css" />
+</head>
+<body>
+  <canvas id="bild" aria-label="Spielfeld"></canvas>
+
+  <div id="hud" hidden>
+    <section id="uhr"><strong id="uhr-tag"></strong><span id="uhr-rest"></span><i><b id="uhr-balken"></b></i></section>
+    <section id="pegel" aria-label="Pegel"><div id="pegel-stab"><div id="pegel-wasser"></div></div></section>
+    <section id="ziel"><p id="ziel-text"></p><ul id="boot"></ul></section>
+    <nav id="knoepfe"><button id="ton" title="Ton (M)"></button><button id="pause-knopf" title="Pause (Esc)">Pause</button></nav>
+    <section id="koerper">
+      <div class="wert leben"><span>Leben</span><i><b id="leben"></b></i></div>
+      <div class="wert hunger"><span>Hunger</span><i><b id="hunger"></b></i></div>
+      <button id="essen"></button>
+    </section>
+    <section id="vorrat"></section>
+    <section id="leiste"></section>
+    <p id="hinweis" hidden></p>
+    <div id="meldungen" aria-live="polite"></div>
+  </div>
+
+  <main id="tafel"></main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
