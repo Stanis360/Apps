@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CLC",
+    "LKL",
+    "CDC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "K": {
+      "tag": "minecraft:coals"
+    },
+    "D": {
+      "tag": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "id": "miniplanet:anchor",
+    "count": 1
+  }
+}
