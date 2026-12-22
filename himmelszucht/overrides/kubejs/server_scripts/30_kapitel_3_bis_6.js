@@ -109,4 +109,11 @@ ServerEvents.recipes(event => {
 
 ServerEvents.tags('item', event => {
   event.add('himmelszucht:kronenfruechte', /^weltenbaum:crown_fruit_/)
+  // Teile fürs Endziel lassen sich in der Spiegelinsel nicht zerlegen.
+  event.add('spiegelinsel:nicht_umkehrbar', ['#himmelszucht:kronenfruechte', /^himmelszucht:/, 'inselfang:sky_crystal'])
+})
+
+// Der Spiegelkern bringt seine eigenen Tempo-Upgrades mit.
+ServerEvents.tags('block', event => {
+  event.add('sternweber:not_accelerated', 'spiegelinsel:mirror')
 })

@@ -23,6 +23,10 @@
 		"Komfort, Küche und Dekoration, alles freiwillig"
 	]
 	"chapter.2F79AD730CB3E28D.title": "Schöner wohnen im Nichts"
+	"chapter.4DDD9065098243E5.chapter_subtitle": [
+		"Zerlegen, entzaubern und erneuern, alles freiwillig"
+	]
+	"chapter.4DDD9065098243E5.title": "Die Insel unter der Insel"
 	"chapter.67921D0F3D74B24B.chapter_subtitle": [
 		"Schatten statt Mobfarmen, und der erste Netherstern"
 	]
@@ -134,6 +138,10 @@
 		"Lass den Kristallmond wachsen, jede Stufe verdoppelt die Ausbeute. Für die Legierung reicht je ein Barren."
 	]
 	"quest.08D225781C53B71D.title": "Vibranium und Unobtainium"
+	"quest.0919BB3709488069.quest_desc": [
+		"Hundert Schimmer ergeben einen Spiegelsplitter. Er steckt in fast allem, was den Spiegel besser macht."
+	]
+	"quest.0919BB3709488069.title": "Schimmer zum Anfassen"
 	"quest.0932484D6E9944ED.quest_desc": [
 		"Hitze 60, Druck 34. Ganz in der Nähe von Redstone, ein Mittelwert bringt beides."
 	]
@@ -298,6 +306,10 @@
 		"Die Erfahrung sammelt sich im Sockel. Jeder Klick auf XP gibt dir bis zu zehn Level."
 	]
 	"quest.163732675499C8ED.title": "Level zum Mitnehmen"
+	"quest.16607D6D3874E509.quest_desc": [
+		"Jeder Zwillingsspiegel macht alles noch einmal anderthalbmal so schnell. In jedem steckt ein Netherstern."
+	]
+	"quest.16607D6D3874E509.title": "Zwei Spiegel, ein Bild"
 	"quest.16624158705A1A9B.quest_desc": [
 		"Stämme brauchst du noch lange. Ein paar Bäume am Rand reichen."
 		"Hältst du beim Abbauen die Ultimine-Taste, fällt ein ganzer Baum auf einmal."
@@ -348,6 +360,10 @@
 		"Deutlich schneller. Ersetze die alten Laser nach und nach, sie stecken im Rezept."
 	]
 	"quest.193F9EC140785D31.title": "Bohrlaser Mk2"
+	"quest.19EED401216D2003.quest_desc": [
+		"Schneller, mehr Schimmer, weniger Strom. Mit einem Punkt von Flux Networks am Kern läuft alles viermal so schnell."
+	]
+	"quest.19EED401216D2003.title": "Tempo, Glanz und Sparsamkeit"
 	"quest.1A162992B32A8E51.quest_desc": [
 		"Eine Insel, ein Baum, ein Teich und eine alte Kiste. Sonst nur Himmel."
 		"Fang mit dem Baum an. Warte danach, bis die Blätter verschwinden: Du brauchst ihre Setzlinge."
@@ -377,6 +393,15 @@
 		"Unter dir die Insel, über dir der Planet. Von hier oben sieht er klein aus, fast wie etwas, das man anzünden könnte."
 	]
 	"quest.1CF3BD28C312E333.title": "Bis zur Krone"
+	"quest.1D282F10C63CE561.quest_desc": [
+		"Mehr Reichweite, mehr Maschinen und achtmal so schnell. Leg den Rahmen in den Kern."
+	]
+	"quest.1D282F10C63CE561.title": "Klarer Spiegel"
+	"quest.1D28574F5B6956B3.quest_desc": [
+		"Stell eine &bWerkbank&r höchstens acht Blöcke neben den Kern. Unten zerlegt sie dann, was du in den Kern legst."
+		"Sechs von zehn Zutaten kommen zurück, der Rest wird zu Schimmer."
+	]
+	"quest.1D28574F5B6956B3.title": "Rückwärts gebaut"
 	"quest.1D5BD5059DA9BFCF.quest_desc": [
 		"Der Kern steht unten, der Apparat darauf, acht Sockel ringsum. Hier entstehen Amulette, Helfer und vieles mehr."
 	]
@@ -385,6 +410,11 @@
 		"Der Magnet zieht herumliegende Sachen zu dir. Ein Rechtsklick schaltet ihn an und aus."
 	]
 	"quest.1D7D616533EF26E9.title": "Komm her"
+	"quest.1E34FB3B473BBA4F.quest_desc": [
+		"Setz den Kern auf deine Insel. Nach ein paar Sekunden hängt sie noch einmal darunter, auf dem Kopf und in Gegenfarben."
+		"Fällst du hinunter, wirft dich der Spiegel zurück. Mit Schleichen fällst du durch."
+	]
+	"quest.1E34FB3B473BBA4F.title": "Kopfüber"
 	"quest.1E47888CF47ACF51.quest_desc": [
 		"Ein Kreis mit einem Schweif. Ziel mit dem Stab ins Leere, und dort steht neues Land."
 	]
@@ -428,6 +458,10 @@
 		"Höllenregale heben die Verzauberungen weit über das, was normale Regale schaffen."
 	]
 	"quest.2192B9F51C639DC3.title": "Heiße Bücher"
+	"quest.219D37FB56D682E5.quest_desc": [
+		"Unter einem &bOfen&r läuft das Feuer rückwärts: Aus Stein wird Bruchstein, aus Glas wieder Sand."
+	]
+	"quest.219D37FB56D682E5.title": "Glas zu Sand"
 	"quest.21BCFD913AD4718F.quest_desc": [
 		"Was du an Kompost und Wasser in den Korb leitest, gibt er an den Baum weiter. Laub vom Moosmond hast du genug."
 	]
@@ -481,6 +515,10 @@
 		"Am Amboss kommen Bücher auf Werkzeuge. Erfahrung in Flaschen bringt auch das Schwarze Loch."
 	]
 	"quest.26C55DD1EBF52ACF.title": "Verzauberte Bücher sammeln"
+	"quest.26C6274E9E530A2D.quest_desc": [
+		"&bBlitzableiter&r machen aus überschüssigem Strom Schimmer. Dein Sturm hat bestimmt etwas übrig."
+	]
+	"quest.26C6274E9E530A2D.title": "Blitze zu Schimmer"
 	"quest.26EB45BC07A1823F.quest_desc": [
 		"Ein Magmablock, ein Lagerfeuer oder Lava direkt unter dem Kessel heizt kostenlos."
 		"Magmablöcke wachsen auf dem Planeten bei Hitze 88 und Druck 12. Zwei davon brauchst du später für Linsen und Heizspulen."
@@ -576,6 +614,10 @@
 		"Weltenholz lässt sich verbauen wie jedes andere. Die Stadt nimmt es auch."
 	]
 	"quest.32F4A3CD53684BA5.title": "Holz mit Muster"
+	"quest.332A02EE4A739A19.quest_desc": [
+		"Leg viel zum Zerlegen hinein und lass den Spiegel arbeiten. Alte Bohrlaser und Rohre sind dankbares Futter."
+	]
+	"quest.332A02EE4A739A19.title": "Tiefenglas"
 	"quest.332D8817E9DFF555.quest_desc": [
 		"Rechtsklick auf eine Beutesorte im Menü, und das Loch verschlingt sie sofort wieder. So füttert verrottetes Fleisch den nächsten Zombie."
 	]
@@ -719,6 +761,10 @@
 		"Drei gleich große Inseln derselben Art verschmelzen zur nächsten Größe. Was du darauf gebaut hast, bleibt stehen."
 	]
 	"quest.4195DF8F749967E3.title": "Aus drei wird eins"
+	"quest.41B4B4B50998B955.quest_desc": [
+		"Ein &bLesepult&r kopiert Seltenes gegen Schimmer: verzauberte Bücher, Totems, Schmiedevorlagen. Das Original bleibt."
+	]
+	"quest.41B4B4B50998B955.title": "Abschrift"
 	"quest.420E7B0C5F3AE127.quest_desc": [
 		"Neben dem Teich steht eine Truhe mit Notgepäck. Weizensamen und Zuckerrohr darin gibt es nur einmal, also pflanz sie ein."
 	]
@@ -732,6 +778,10 @@
 		"Knochenmehl auf Gras bringt Blumen und Samen."
 	]
 	"quest.42E1418EB63F7409.title": "Dünger aus Resten"
+	"quest.43623ABE1F4DBB31.quest_desc": [
+		"Zwei Spiegel, die sich ansehen. Irgendwo ganz hinten winkst du dir selbst zu."
+	]
+	"quest.43623ABE1F4DBB31.title": "Endloser Spiegel"
 	"quest.436FDCFC4D3AA8A7.quest_desc": [
 		"Die Einflusskammer macht aus Amethyst oder Lapis Quellkristalle, langsam aus der Luft, schnell aus einem Quellglas."
 	]
@@ -786,6 +836,10 @@
 		"Hitze 84, Druck 20. Ab Hitze 65 besteht der ganze Planet aus Netherrack. Pass auf deine Füße auf."
 	]
 	"quest.47716797708AA6EB.title": "Nether ohne Portal"
+	"quest.477A945E0B1EB69D.quest_desc": [
+		"Jede Politur bringt fünf Prozentpunkte mehr zurück. Alles kommt nie zurück, das wäre geschummelt."
+	]
+	"quest.477A945E0B1EB69D.title": "Weniger geht verloren"
 	"quest.48A738174F0BB8F9.quest_desc": [
 		"Fast 14.000 Blöcke. Auf der Plattform ganz oben beginnt etwas zu blühen."
 	]
@@ -917,6 +971,10 @@
 		"Ab jetzt reicht ein Klick im Terminal."
 	]
 	"quest.531BA92981D1E0FF.title": "Muster und Befehle"
+	"quest.5334E5E52F727825.quest_desc": [
+		"Unter einem &bAmboss&r wird Abgenutztes wieder ganz. Das kostet nur ein wenig Schimmer."
+	]
+	"quest.5334E5E52F727825.title": "Wie neu"
 	"quest.54B27752BF772E19.quest_desc": [
 		"Setz das dritte Sturmherz ein und stell Masten Mk3 dazu, in jedem steckt ein Winzgetriebe. Sie halten 20 Mio. FE pro Blitz aus."
 		"Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick."
@@ -994,6 +1052,10 @@
 		"Mit der Frucht in der Hand öffnest du sie per Rechtsklick."
 	]
 	"quest.5D35BCA23D90138B.title": "Reif"
+	"quest.5D496ED4383042B7.quest_desc": [
+		"32 Blöcke weit und fast 7.000 Umkehrungen in der Minute. Jetzt passt auch deine ganze Werkhalle unter die Insel."
+	]
+	"quest.5D496ED4383042B7.title": "Weltenspiegel"
 	"quest.5E2AE4584191CDBD.quest_desc": [
 		"Weniger Wasser, weniger Wärme, weniger Staub."
 	]
@@ -1058,6 +1120,10 @@
 		"Mehr Früchte, weniger Durst, flinkere Glühwürmchen."
 	]
 	"quest.666CF0BD2DFA20BD.title": "Süßer und sparsamer"
+	"quest.667F127C8A67977B.quest_desc": [
+		"Einmal auf den Kern klicken, danach bringt dich der Handspiegel von überall nach Hause."
+	]
+	"quest.667F127C8A67977B.title": "Heim in einem Blick"
 	"quest.6703FE821B8AA94D.quest_desc": [
 		"Hitze 35, Druck 26. Du brauchst eine Steinspitzhacke oder besser."
 		"Zinn wächst fast an derselben Stelle."
@@ -1224,6 +1290,10 @@
 		"Der Strom ist an jedem Mast und am Kessel derselbe."
 	]
 	"quest.7589D80ED8161137.title": "Das Wölkchen"
+	"quest.75B29C6739D3F8F5.quest_desc": [
+		"Unter einem &bZaubertisch&r löst sich jede Verzauberung in ein eigenes Buch. Der Gegenstand bleibt dir."
+	]
+	"quest.75B29C6739D3F8F5.title": "Zauber ab, Helm bleibt"
 	"quest.761CA1D18B572A0B.quest_desc": [
 		"Hier entstehen bessere Maschinenrahmen und Tempoerweiterungen."
 	]
@@ -1317,6 +1387,10 @@
 		"Zufriedene Leute arbeiten schneller. Ein Park wirkt auf Häuser bis zwei Plätze weiter."
 	]
 	"quest.7DA1650D506F7D3F.title": "Ein bisschen Grün"
+	"quest.7DC52224F509575B.quest_desc": [
+		"Ab dieser Stufe entsteht nebenbei Tiefenglas, ein Stück für je 10.000 Schimmer."
+	]
+	"quest.7DC52224F509575B.title": "Tiefer Spiegel"
 	"quest.7E2A9054939B07B1.quest_desc": [
 		"Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben."
 		"Den Strom holt er sich aus dem Anker."
@@ -1331,16 +1405,20 @@
 	]
 	"quest.7EDF77A88C517E69.title": "Stein aus dem Himmel"
 	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
+	"task.007734DF9780E42D.title": "Etwas entbrannt"
 	"task.04D6FC593B38E087.title": "Drei Sterne im Kreis verbunden"
 	"task.072E1F5658FF057D.title": "Mein erster Blitz ist im Mast"
 	"task.07367BA3F724D57F.title": "Der Planet hat eine Sternfrucht bekommen"
 	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
 	"task.09797A17F763D25D.title": "Meine Stadt ist eine Metropole"
 	"task.0F3F03E85EBD57EB.title": "Mein Haus ist fertig"
+	"task.12419751189C9643.title": "Etwas aufgefrischt"
 	"task.1731FE1D95E2FD17.title": "Zwei Supernovas gezündet"
+	"task.17AFBBE9F4438957.title": "Etwas zerlegt"
 	"task.19F792B7D8054F0D.title": "Erfahrung aus dem Sockel geholt"
 	"task.1B6D40F575843871.title": "Mein Weltenbaum steht"
 	"task.21BDB66AC3C41849.title": "Ich wohne im Baum"
+	"task.2C2B0B0756C93F59.title": "Etwas entzaubert"
 	"task.2D318502BA3DDCD5.title": "Einen Wunsch erfüllt"
 	"task.2D8CCC2DD7CD34BB.title": "Schmelzhütte gebaut"
 	"task.2E7D723062A29E9B.title": "Verstanden"
@@ -1363,10 +1441,12 @@
 	"task.64083742D40AB53B.title": "Die Stadt hat Strom"
 	"task.648A6231DED4D2FB.title": "Ein Schatten kreist um mein Loch"
 	"task.667B5D20B867F215.title": "Mit dem Drachen eine Insel erschaffen"
+	"task.68E92BAD0CD1E0BB.title": "Strom zu Schimmer verdichtet"
 	"task.6C8A656785836715.title": "Ich fliege"
 	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
 	"task.748390896770DD61.title": "Gewitter ausgewachsen, 100 % gefangen"
 	"task.749C0329AB365B77.title": "Eine Insel mit Köder angelockt"
+	"task.75D854C1C35F6431.title": "Etwas abgeschrieben"
 	"task.7D8BFE9CF855EBB9.title": "Zur Großstadt ausgebaut"
 	"task.7DF3789CBD025CF1.title": "Über meiner Insel brennt eine Sonne"
 }

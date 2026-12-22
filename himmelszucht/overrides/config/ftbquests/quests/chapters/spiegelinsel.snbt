@@ -1,0 +1,650 @@
+{
+	autofocus_id: "1E34FB3B473BBA4F"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "spiegelinsel"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "spiegelinsel:mirror"
+	}
+	id: "4DDD9065098243E5"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			id: "1E34FB3B473BBA4F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7DB5507BF3FF38DB"
+					item: {
+						count: 1
+						id: "spiegelinsel:mirror"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4C985E793CE6049D"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5C618D9E5E9C26C7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"7BAA88D576E93C5D"
+			]
+		}
+		{
+			id: "1D28574F5B6956B3"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "17AFBBE9F4438957"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2A6D4889EC646BDF"
+					item: {
+						count: 1
+						id: "minecraft:iron_chestplate"
+					}
+					type: "item"
+				}
+				{
+					id: "23D811DCFDBCB52D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"1E34FB3B473BBA4F"
+			]
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+		}
+		{
+			id: "0919BB3709488069"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "10B170D70CFEA579"
+					item: {
+						count: 1
+						id: "spiegelinsel:shard"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "5B8A91A745609905"
+					item: {
+						count: 1
+						id: "spiegelinsel:shard"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "50F024618BA1CE7D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"1D28574F5B6956B3"
+			]
+		}
+		{
+			id: "667F127C8A67977B"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "0F5F6C2DAEE7EDAF"
+					item: {
+						count: 1
+						id: "spiegelinsel:hand_mirror"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0386656980269269"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "01D6AAC484BF9E4D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"0919BB3709488069"
+			]
+			optional: true
+		}
+		{
+			id: "219D37FB56D682E5"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "007734DF9780E42D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4DAF64C1E8D0356B"
+					item: {
+						count: 1
+						id: "minecraft:sand"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "70C5BF45E94EA773"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"1D28574F5B6956B3"
+			]
+			icon: {
+				id: "minecraft:furnace"
+			}
+			optional: true
+		}
+		{
+			id: "5334E5E52F727825"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "12419751189C9643"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "26219E51FF560DB9"
+					item: {
+						count: 1
+						id: "minecraft:iron_block"
+					}
+					type: "item"
+				}
+				{
+					id: "27A290FC790EDB2B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"1D28574F5B6956B3"
+			]
+			icon: {
+				id: "minecraft:anvil"
+			}
+			optional: true
+		}
+		{
+			id: "1D282F10C63CE561"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "07A21F14C84690EB"
+					item: {
+						count: 1
+						id: "spiegelinsel:frame_tier_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2CF94BE5BDF74515"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1D6782F2452C7B8D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"0919BB3709488069"
+			]
+		}
+		{
+			id: "75B29C6739D3F8F5"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2C2B0B0756C93F59"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "68CBF6A327E4C219"
+					item: {
+						count: 1
+						id: "minecraft:book"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0240165D3ED40227"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"5334E5E52F727825"
+			]
+			icon: {
+				id: "minecraft:enchanting_table"
+			}
+			optional: true
+		}
+		{
+			id: "477A945E0B1EB69D"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "3EEF2E8344D47F27"
+					item: {
+						count: 1
+						id: "spiegelinsel:polish_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5A7D0586F75F8B57"
+					item: {
+						count: 1
+						id: "spiegelinsel:shard"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "449D774304977B05"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"1D282F10C63CE561"
+			]
+			optional: true
+		}
+		{
+			id: "19EED401216D2003"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "17E90AEF3D7DFC53"
+					item: {
+						count: 1
+						id: "spiegelinsel:tempo_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "2A53C6DA3E22E7DD"
+					item: {
+						count: 1
+						id: "spiegelinsel:gleam_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "2F8644BE73617CAB"
+					item: {
+						count: 1
+						id: "spiegelinsel:saving_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2AFA80C841A0016F"
+					item: {
+						count: 1
+						id: "spiegelinsel:shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6D7EF25A79B60DB1"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"477A945E0B1EB69D"
+			]
+			optional: true
+		}
+		{
+			id: "7DC52224F509575B"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "253DE2F1A63FE9D7"
+					item: {
+						count: 1
+						id: "spiegelinsel:frame_tier_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "726804124EDC1FCB"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "15E6BCB40BC6B6F9"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"1D282F10C63CE561"
+			]
+		}
+		{
+			id: "41B4B4B50998B955"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "75D854C1C35F6431"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "026C38E73A22AB21"
+					item: {
+						count: 1
+						id: "minecraft:name_tag"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "571CEB85FE942589"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"75B29C6739D3F8F5"
+				"1D282F10C63CE561"
+			]
+			icon: {
+				id: "minecraft:lectern"
+			}
+			optional: true
+		}
+		{
+			id: "26C6274E9E530A2D"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "68E92BAD0CD1E0BB"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "67A64E21F1D19B8F"
+					item: {
+						count: 1
+						id: "minecraft:lightning_rod"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "79F9383564559597"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"41B4B4B50998B955"
+			]
+			icon: {
+				id: "minecraft:lightning_rod"
+			}
+			optional: true
+		}
+		{
+			id: "332A02EE4A739A19"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "79985C3BBDE3D665"
+					item: {
+						count: 1
+						id: "spiegelinsel:deep_glass"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "391B1E976793EEAF"
+					item: {
+						count: 1
+						id: "spiegelinsel:shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "49D8AE7C32846A05"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"7DC52224F509575B"
+			]
+		}
+		{
+			id: "5D496ED4383042B7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "29CB59975E403259"
+					item: {
+						count: 1
+						id: "spiegelinsel:frame_tier_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "49E3883794692225"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "10290C9E14C1ADBD"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"332A02EE4A739A19"
+				"506B9751BE48942F"
+			]
+		}
+		{
+			id: "16607D6D3874E509"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "64F07548D73DABCB"
+					item: {
+						count: 1
+						id: "spiegelinsel:twin_mirror"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1D38C0E98358643D"
+					item: {
+						count: 1
+						id: "spiegelinsel:deep_glass"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "0D541E3EE2F00C55"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"5D496ED4383042B7"
+				"4CE2287965E612AB"
+			]
+			optional: true
+		}
+		{
+			id: "43623ABE1F4DBB31"
+			shape: "diamond"
+			size: 1.25d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "51FA0BF5739EC87B"
+					item: {
+						count: 1
+						id: "spiegelinsel:frame_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "255C2C35972DCBA5"
+					item: {
+						count: 1
+						id: "spiegelinsel:deep_glass"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4629ED1F2CCC9A31"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"5D496ED4383042B7"
+				"4CE2287965E612AB"
+			]
+			optional: true
+		}
+	]
+}

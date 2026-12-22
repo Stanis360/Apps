@@ -96,7 +96,8 @@ EIGENE = [
      "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]
 EIGENE += [("inselfang:harpoon", "inselfang:shard"), ("inselfang:drum_tier_6", "inselfang:sky_crystal"),
-           ("inselfang:drum_tier_3", "prismarine_shard"), ("inselfang:drum_tier_5", "shulker_shell")]
+           ("inselfang:drum_tier_3", "prismarine_shard"), ("inselfang:drum_tier_5", "shulker_shell"),
+           ("spiegelinsel:mirror", "spiegelinsel:shard"), ("spiegelinsel:frame_tier_3", "spiegelinsel:deep_glass")]
 ZWEIGE = {  # Frucht: Eltern und nötiger Jahresring
     "iron": "copper frost", "soot": "wild ember ring_2", "spark": "copper ember ring_2", "blaze": "gold ember ring_3",
     "emerald": "wild gold ring_3", "diamond": "frost amethyst ring_3", "ender": "amethyst ember ring_3",
