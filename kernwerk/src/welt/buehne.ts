@@ -53,7 +53,8 @@ void main(){
   if (uStil == 0) c += texture2D(tSchein, vUv).rgb * uSchein;
   c = film(c * uHell);
   c = pow(c, vec3(1. / 2.2));
-  if (uStil == 0) { float l = dot(c, vec3(.3, .59, .11)); c = mix(vec3(l), c, 1.12); }
+  if (uStil == 0) { float l = dot(c, vec3(.3, .59, .11)); // Etwas mehr Tiefe: dunkler im Dunklen, kühle Schatten, warme Lichter.
+    c = mix(c, c * c * (3. - 2. * c), .3 * smoothstep(.04, .3, l)); c = mix(vec3(l), c, 1.14); c *= mix(vec3(.965, .985, 1.045), vec3(1.02, 1.004, .975), smoothstep(.1, .8, l)); }
   if (uStil == 1) {
     c += texture2D(tSchein, vUv).rgb * uSchein * .5;
     float l = max(c.r, max(c.g, c.b)), st = floor(l * 5. + .5) / 5.; c *= mix(1., st / max(l, .001), .75); float g = dot(c, vec3(.3, .59, .11)); c = clamp(mix(vec3(g), c, 1.45), 0., 1.);
@@ -136,7 +137,7 @@ export class Buehne {
     let von = bild;
     this.schein.forEach((z, i) => {
       const u = this.mRunter.uniforms;
-      u.tBild.value = von.texture; u.uPixel.value.set(0.5 / z.width, 0.5 / z.height); u.uSchwelle.value = i ? 0 : 1.05;
+      u.tBild.value = von.texture; u.uPixel.value.set(0.5 / z.width, 0.5 / z.height); u.uSchwelle.value = i ? 0 : 1.55; // Schnee in der Sonne soll nicht milchig strahlen, nur Glut und Lampen.
       this.mal(this.mRunter, z);
       von = z;
     });

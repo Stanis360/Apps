@@ -45,6 +45,8 @@ const TON: Record<Quelle[0], [Color, number, boolean]> = {
 };
 /** Wie dunkel Wolkenschatten sind. */
 const WOLKIG: Record<Fabrik['id'], number> = { eis: 0.5, lava: 0.35, wueste: 0.4, salz: 0.45, pilz: 0.6, kristall: 0.4, sturm: 0.55, ruinen: 0.5 };
+/** Restlicht in der Nacht: Auf dunklem Boden braucht es mehr, damit man noch bauen kann. */
+const NACHTHELL: Partial<Record<Fabrik['id'], number>> = { lava: 1.5, sturm: 1.6, ruinen: 1.1, pilz: 1.1, wueste: 0.8 };
 const WARM = new Color('#ffdcae');
 const SEKTOREN = 30, REIHEN = 3, WEISSBLAU = new Color('#dff2ff'), SCHWEIF = new Color('#6ab4ff');
 const MASTHOEHE = (g: Gebaeude) => (g.typ === 'grossmast' ? 2.3 : g.typ === 'umspannwerk' ? 1.9 : 1.42);
@@ -589,7 +591,7 @@ export class Ansicht {
     sonne.target.updateMatrixWorld();
     const c = sonne.shadow.camera;
     if (Math.abs(c.right - weit) > 0.4) { c.left = c.bottom = -weit; c.right = c.top = weit; c.near = 5; c.far = 190; c.updateProjectionMatrix(); }
-    this.mond.intensity = (1 - tag) * 0.62; this.mond.target.position.copy(k.mitte); this.mond.position.copy(k.mitte).addScaledVector(k.auf, 40).addScaledVector(k.ost, -26).addScaledVector(k.sued, 22); this.mond.target.updateMatrixWorld();
+    this.mond.intensity = (1 - tag) * 1.5; this.mond.target.position.copy(k.mitte); this.mond.position.copy(k.mitte).addScaledVector(k.auf, 40).addScaledVector(k.ost, -26).addScaledVector(k.sued, 22); this.mond.target.updateMatrixWorld();
     this.streu.position.copy(k.auf); this.streu.color.set(LUFT[f.id].tag).lerp(new Color('#fff'), 0.5); this.streu.groundColor.set(PLANETEN[f.id].boden); this.streu.intensity = mix(0.62, 0.35, fern) * (1 - gold * 0.35);
     this.szene.environmentIntensity = mix(0.55, 0.25, fern) * (1 - sturm * 0.4) * (1 - gold * 0.3);
     this.szene.environmentRotation.setFromRotationMatrix(M.makeBasis(k.ost, k.auf, k.sued));
@@ -603,7 +605,7 @@ export class Ansicht {
     if (welle > 0.02 && w.u.uWelle.value <= 0.02) this.klang('welle', k.x, k.y);
     w.u.uWelle.value = welle;
     const u = w.u;
-    u.uWolk.value = WOLKIG[f.id] * (1 - fern * 0.4) * (this.ruhig ? 0.6 : 1) * (1 - gold * 0.6); u.uNachtlicht.value = mix(f.id === 'lava' ? 0.75 : 0.4, 0.6, fern); u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
+    u.uWolk.value = WOLKIG[f.id] * (1 - fern * 0.4) * (this.ruhig ? 0.6 : 1) * (1 - gold * 0.6); u.uNachtlicht.value = mix(NACHTHELL[f.id] ?? 0.5, 0.6, fern); u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
     u.uRaster.value += ((b.raster ? 1 : 0) - u.uRaster.value) * Math.min(1, dt * 9); u.uNetz.value += ((b.netz ? 1 : 0) - u.uNetz.value) * Math.min(1, dt * 9);
     if ((this.lichtIn -= dt) < 0) { this.lichtIn = 0.5; this.leuchte(); this.ohneNetz = new Set(f.ohneNetz); }
   }
