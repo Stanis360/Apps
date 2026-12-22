@@ -114,10 +114,6 @@ public final class ModContent {
 
     /** Masse eines einzelnen Stücks. */
     public static long mass(ItemStack stack) {
-        Integer listed = stack.getItemHolder().getData(MASS);
-        if (listed != null) {
-            return listed;
-        }
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (id.getNamespace().equals("allthecompressed")) {
             Matcher matcher = COMPRESSED.matcher(id.getPath());
@@ -125,7 +121,8 @@ public final class ModContent {
                 return (long) Math.pow(9, Integer.parseInt(matcher.group(1)));
             }
         }
-        return 1;
+        Integer listed = stack.getItemHolder().getData(MASS);
+        return listed == null ? 1 : listed;
     }
 
     public static void register(IEventBus bus) {

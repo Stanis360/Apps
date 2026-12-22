@@ -18,6 +18,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -80,9 +81,12 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
     /** Angefangene Mobs je Umlaufbahn. */
     private final double[] pending = new double[HoleMath.MAX_ORBITS];
     private final LivingEntity[] mobs = new LivingEntity[HoleMath.MAX_ORBITS];
+    /** Wessen angefangene Mobs in {@link #pending} stehen. */
+    private final ResourceLocation[] pendingMob = new ResourceLocation[HoleMath.MAX_ORBITS];
     /** Bei dieser Umlaufbahn hat zuletzt nichts mehr ins Lager gepasst. */
     private final boolean[] blocked = new boolean[HoleMath.MAX_ORBITS];
     private int activeOrbits;
+    private boolean pushing;
 
     private long lastFed = Long.MIN_VALUE / 2;
     private boolean feeding;
@@ -125,16 +129,53 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
         }
     };
 
-    /** Platz 0 ist der Schlund, dahinter kommt die Beute. */
-    private final IItemHandler automation = new IItemHandler() {
+    /**
+     * Oben ist der Schlund und frisst alles. Er ist von der Beute getrennt, sonst würde ein ME-Speicherbus
+     * Gegenstände aus dem Netz im Loch einlagern wollen, und sie wären weg.
+     */
+    private final IItemHandler mouth = new IItemHandler() {
         @Override
         public int getSlots() {
-            return 1 + LootStore.MAX_TYPES;
+            return 1;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            // Während die eigene Beute hinausgeht, darf sie nicht im Kreis zurückkommen.
+            return pushing ? stack : feed(stack, simulate);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 64;
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return ModContent.mass(stack) > 0;
+        }
+    };
+
+    /** Alle anderen Seiten geben nur Beute heraus. */
+    private final IItemHandler lootOutput = new IItemHandler() {
+        @Override
+        public int getSlots() {
+            return LootStore.SLOTS;
         }
 
         @Nullable
         private LootStore.Entry entry(int slot) {
-            return slot >= 1 && slot <= loot.entries().size() ? loot.entries().get(slot - 1) : null;
+            return slot >= 0 && slot < loot.entries().size() ? loot.entries().get(slot) : null;
         }
 
         @Override
@@ -145,7 +186,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-            return slot == 0 ? feed(stack, simulate) : stack;
+            return stack;
         }
 
         @Override
@@ -156,12 +197,12 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public int getSlotLimit(int slot) {
-            return slot == 0 ? 64 : (int) Math.min(Integer.MAX_VALUE, HoleMath.lootLimit(ringTier()));
+            return (int) Math.min(Integer.MAX_VALUE, HoleMath.lootLimit(ringTier()));
         }
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return slot == 0;
+            return false;
         }
     };
 
@@ -185,7 +226,8 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
         public int getEnergyStored() {
             // Bei großen Speichern anteilig, damit andere Mods nicht glauben, es sei schon voll.
             long capacity = energyCapacity();
-            return capacity <= Integer.MAX_VALUE ? (int) energy : (int) ((double) energy / capacity * Integer.MAX_VALUE);
+            long stored = Math.min(energy, capacity);
+            return capacity <= Integer.MAX_VALUE ? (int) stored : (int) ((double) stored / capacity * Integer.MAX_VALUE);
         }
 
         @Override
@@ -222,7 +264,12 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
         orbit(server, time, stage);
         useLens(server, stage);
         if (autoOutput && time % PUSH_INTERVAL == 0) {
-            pushLoot(server);
+            pushing = true;
+            try {
+                pushLoot(server);
+            } finally {
+                pushing = false;
+            }
         }
         if (time % SYNC_INTERVAL == 0) {
             syncIfNeeded(server);
@@ -245,6 +292,11 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
             if (mob == null) {
                 pending[i] = 0;
                 continue;
+            }
+            if (!shadow.mob().equals(pendingMob[i])) {
+                // Sonst ließe sich mit einem billigen Mob vorarbeiten und kurz vor der Beute ein Boss einsetzen.
+                pending[i] = pendingMob[i] == null ? pending[i] : 0;
+                pendingMob[i] = shadow.mob();
             }
             anyShadow = true;
             double health = ShadowItem.maxHealth(mob.getType());
@@ -351,6 +403,9 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
     private void pushLoot(ServerLevel server) {
         for (Direction side : Direction.values()) {
+            if (side == Direction.UP) {
+                continue;
+            }
             int index = side.ordinal();
             if (neighbours[index] == null) {
                 neighbours[index] = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, server, worldPosition.relative(side), side.getOpposite());
@@ -360,7 +415,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
                 continue;
             }
             int budget = PUSH_STACKS;
-            for (LootStore.Entry entry : loot.entries()) {
+            for (LootStore.Entry entry : List.copyOf(loot.entries())) {
                 while (budget > 0 && entry.count() > 0) {
                     ItemStack offered = loot.take(entry, Long.MAX_VALUE, true);
                     int moved = offered.getCount() - ItemHandlerHelper.insertItemStacked(target, offered, false).getCount();
@@ -410,7 +465,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
             long made = darkMatterProgress / HoleMath.MASS_PER_DARK_MATTER;
             if (made > 0) {
                 darkMatterProgress %= HoleMath.MASS_PER_DARK_MATTER;
-                loot.add(ModContent.DARK_MATTER.toStack(), made, HoleMath.lootLimit(ringTier()));
+                loot.addReserved(ModContent.DARK_MATTER.toStack(), made, HoleMath.lootLimit(ringTier()));
             }
         }
         // Ohne Haltering kann mehr da sein, als hineinpasst. Das bleibt erhalten, damit ein Ringtausch nichts kostet.
@@ -662,8 +717,8 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
         return loot;
     }
 
-    public IItemHandler automationItems() {
-        return automation;
+    public IItemHandler automationItems(@Nullable Direction side) {
+        return side == Direction.UP ? mouth : lootOutput;
     }
 
     public IEnergyStorage energyInput() {
@@ -695,6 +750,12 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         sync();
         return new HoleMenu(id, inventory, this);
+    }
+
+    /** Das Menü auf der Spielerseite muss wissen, zu welchem Sockel es gehört. */
+    @Override
+    public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(worldPosition);
     }
 
     private void syncIfNeeded(ServerLevel server) {

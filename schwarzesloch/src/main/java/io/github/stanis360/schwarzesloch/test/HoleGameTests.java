@@ -13,6 +13,7 @@ import io.github.stanis360.schwarzesloch.menu.HoleMenu;
 import io.github.stanis360.schwarzesloch.net.LootClickPayload;
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -73,7 +74,7 @@ public final class HoleGameTests {
     public static void cobbleGrowsAHoleAndPipesFeedIt(GameTestHelper helper) {
         helper.setBlock(HOLE, ModContent.HOLE.get());
         HoleBlockEntity hole = helper.getBlockEntity(HOLE);
-        IItemHandler pipe = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(HOLE), null);
+        IItemHandler pipe = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(HOLE), Direction.UP);
         helper.assertTrue(pipe != null && hole.stage() == 0, "Neuer Sockel ist nicht leer");
         helper.assertTrue(pipe.insertItem(0, new ItemStack(Items.COBBLESTONE, 64), true).isEmpty() && hole.mass() == 0, "Simulieren darf nichts fressen");
         pipe.insertItem(0, new ItemStack(Items.COBBLESTONE, 64), false);
@@ -197,13 +198,13 @@ public final class HoleGameTests {
         HoleBlockEntity hole = place(helper, 1);
         shadow(hole, 0, EntityType.WITHER_SKELETON, 1);
         hole.toggleAutoOutput();
-        IItemHandler pipe = hole.automationItems();
+        IItemHandler pipe = hole.automationItems(Direction.NORTH);
         hole.fillForTest(new ItemStack(Items.BONE));
         hole.fillForTest(new ItemStack(Items.COAL));
         hole.fillForTest(new ItemStack(Items.WITHER_SKELETON_SKULL));
         helper.succeedWhen(() -> {
             helper.assertTrue(hole.status() == HoleBlockEntity.Status.FULL, "Status: " + hole.status());
-            helper.assertTrue(pipe.extractItem(1, 64, false).getCount() == 64, "Rohr bekommt keine Beute");
+            helper.assertTrue(pipe.extractItem(0, 64, false).getCount() == 64, "Rohr bekommt keine Beute");
         });
     }
 
@@ -303,6 +304,36 @@ public final class HoleGameTests {
         helper.assertTrue(hole.feed(new ItemStack(Items.NETHER_STAR), false).isEmpty(), "Großes Loch muss immer fressen");
         helper.assertTrue(count(hole, ModContent.DARK_MATTER.get()) == 4, "Dunkle Materie: " + count(hole, ModContent.DARK_MATTER.get()));
         helper.succeed();
+    }
+
+    /** Ein ME-Speicherbus an der Seite sieht die Beute, darf aber nichts hineinlegen. */
+    @GameTest(template = "empty")
+    public static void sidesOnlyGiveLoot(GameTestHelper helper) {
+        HoleBlockEntity hole = place(helper, 3);
+        hole.fillForTest(new ItemStack(Items.ENDER_PEARL));
+        for (Direction side : Direction.values()) {
+            IItemHandler items = hole.automationItems(side);
+            boolean eats = items.insertItem(0, new ItemStack(Items.ENDER_PEARL), true).isEmpty();
+            helper.assertTrue(eats == (side == Direction.UP), side + " frisst: " + eats);
+            helper.assertTrue(items.getStackInSlot(0).isEmpty() == (side == Direction.UP), side + " zeigt falsche Beute");
+        }
+        helper.succeed();
+    }
+
+    /** Mit einem billigen Mob vorarbeiten und dann einen Boss einsetzen darf nichts bringen. */
+    @GameTest(template = "empty", timeoutTicks = 700)
+    public static void swappingShadowsStartsOver(GameTestHelper helper) {
+        HoleBlockEntity hole = place(helper, 5);
+        shadow(hole, 0, EntityType.ZOMBIE, 1);
+        // Erst nach einer Ankunft gibt es sicher eine fast volle Runde Vorlauf.
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(ShadowItem.data(hole.items().getStackInSlot(0)).kills() > 0, "wartet"))
+                .thenIdle(ROUND - 20)
+                .thenExecute(() -> shadow(hole, 0, EntityType.WITHER, 1))
+                .thenIdle(25)
+                .thenExecute(() -> {
+                    long kills = ShadowItem.data(hole.items().getStackInSlot(0)).kills();
+                    helper.assertTrue(kills > 0 && kills < 150, "Wither bekam " + kills + " Mobs");
+                }).thenSucceed();
     }
 
     /** Beim Tauschen liegt kurz gar kein Ring im Sockel, davon darf nichts verloren gehen. */

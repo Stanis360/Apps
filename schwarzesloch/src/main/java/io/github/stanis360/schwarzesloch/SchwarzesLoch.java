@@ -32,7 +32,7 @@ public final class SchwarzesLoch {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModContent.HOLE_ENTITY.get(), (hole, side) -> hole.automationItems());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModContent.HOLE_ENTITY.get(), (hole, side) -> hole.automationItems(side));
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModContent.HOLE_ENTITY.get(), (hole, side) -> hole.energyInput());
     }
 }

@@ -12,6 +12,8 @@ import org.jetbrains.annotations.Nullable;
 /** Beutelager mit großen Zahlen pro Sorte. Merkt sich auch, welche Sorten das Loch gleich wieder fressen soll. */
 public final class LootStore {
     public static final int MAX_TYPES = 63;
+    /** Ein Platz mehr, damit Dunkle Materie immer unterkommt. */
+    public static final int SLOTS = MAX_TYPES + 1;
 
     public static final class Entry {
         /** Ein einzelnes Stück als Muster, nie verändern. */
@@ -66,9 +68,18 @@ public final class LootStore {
 
     /** Lagert ein, so viel passt, und gibt den Rest zurück. */
     long add(ItemStack stack, long amount, long limit) {
+        return add(stack, amount, limit, MAX_TYPES);
+    }
+
+    /** Darf auch den Platz benutzen, der für gewöhnliche Beute gesperrt ist. */
+    void addReserved(ItemStack stack, long amount, long limit) {
+        add(stack, amount, limit, SLOTS);
+    }
+
+    private long add(ItemStack stack, long amount, long limit, int types) {
         Entry entry = find(stack);
         if (entry == null) {
-            entry = newEntry(stack);
+            entry = newEntry(stack, types);
         }
         if (entry == null || entry.eaten) {
             return amount;
@@ -82,8 +93,8 @@ public final class LootStore {
     }
 
     @Nullable
-    private Entry newEntry(ItemStack stack) {
-        if (entries.size() >= MAX_TYPES && !entries.removeIf(e -> e.count == 0 && !e.eaten)) {
+    private Entry newEntry(ItemStack stack, int types) {
+        if (entries.size() >= types && !entries.removeIf(e -> e.count == 0 && !e.eaten)) {
             return null;
         }
         Entry entry = new Entry(stack);

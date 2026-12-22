@@ -83,7 +83,7 @@ public final class HoleBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof HoleBlockEntity hole) {
-            player.openMenu(hole, pos);
+            player.openMenu(hole);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

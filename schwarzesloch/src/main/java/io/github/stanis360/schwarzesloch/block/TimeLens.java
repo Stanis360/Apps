@@ -53,7 +53,7 @@ final class TimeLens {
     }
 
     private static boolean tick(ServerLevel level, BlockPos pos) {
-        BlockEntity machine = level.isLoaded(pos) ? level.getBlockEntity(pos) : null;
+        BlockEntity machine = level.shouldTickBlocksAt(pos) ? level.getBlockEntity(pos) : null;
         return machine != null && !machine.isRemoved() && tick(level, pos, machine, machine.getBlockState());
     }
 

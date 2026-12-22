@@ -79,7 +79,9 @@ public final class MobLoot {
         FakePlayer killer = FakePlayerFactory.get(level, KILLER);
         ItemStack sword = new ItemStack(Items.DIAMOND_SWORD);
         if (looting > 0) {
-            sword.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), looting);
+            // Glück drückt auch die Zufallszahl des Plünderungsbonus, im Schnitt von 1/2 auf 1/(Hochzahl + 1). Mehr Stufen gleichen das aus.
+            int boosted = (int) Math.round(looting * (HoleMath.luckExponent(luck) + 1) / 2);
+            sword.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING), boosted);
         }
         killer.setItemSlot(EquipmentSlot.MAINHAND, sword);
         mob.setPos(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5);
@@ -119,8 +121,8 @@ public final class MobLoot {
     }
 
     /**
-     * Beutetabellen prüfen ihre Chance mit {@code nextFloat() < chance}. Kleinere Zahlen lassen seltene Beute darum öfter fallen,
-     * während die Mengen der normalen Beute über {@code nextInt} laufen und gleich bleiben.
+     * Beutetabellen prüfen ihre Chance mit {@code nextFloat() < chance}. Kleinere Zahlen lassen seltene Beute darum öfter fallen.
+     * Die Mengen der normalen Beute laufen über {@code nextInt} und bleiben gleich, nur der Plünderungsbonus braucht einen Ausgleich.
      */
     private record LuckyRandom(RandomSource inner, double exponent) implements RandomSource {
         @Override

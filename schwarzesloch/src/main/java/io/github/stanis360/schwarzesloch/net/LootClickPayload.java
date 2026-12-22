@@ -28,7 +28,8 @@ public record LootClickPayload(int containerId, ItemStack item, int action) impl
     }
 
     public static void handle(LootClickPayload payload, IPayloadContext context) {
-        if (context.player().containerMenu instanceof HoleMenu menu && menu.containerId == payload.containerId && menu.stillValid(context.player())) {
+        if (context.player().containerMenu instanceof HoleMenu menu && menu.containerId == payload.containerId && menu.stillValid(context.player())
+                && !context.player().isSpectator()) {
             menu.clickLoot(context.player(), payload.item, payload.action);
         }
     }
