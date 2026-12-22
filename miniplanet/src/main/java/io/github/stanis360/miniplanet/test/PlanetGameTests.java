@@ -255,9 +255,16 @@ public final class PlanetGameTests {
         ShellBlockEntity shell = helper.getBlockEntity(pos);
         shell.items().setStackInSlot(3, ModContent.PLATES.get(3).toStack(96));
         shell.setSlider(50);
+        helper.runAfterDelay(200, () -> {
+            int before = shell.energy();
+            for (int i = 0; i < 50; i++) {
+                shell.serverTick();
+            }
+            helper.assertTrue(shell.energy() - before <= 1_000_000, "Zeitbeschleuniger vervielfacht den Strom");
+        });
         helper.runAfterDelay(400, () -> {
             helper.assertTrue(shell.status() == ShellBlockEntity.Status.RUNNING, "Status: " + shell.status());
-            helper.assertTrue(shell.perTick() == 240_000, "Leistung: " + shell.perTick());
+            helper.assertTrue(shell.perTick() == 1_000_000, "Leistung: " + shell.perTick());
             helper.assertTrue(Math.abs(anchor.laserFactor() - 0.5) < 0.01, "Laser: " + anchor.laserFactor());
             helper.assertTrue(anchor.energy() > anchor.energyCapacity() * 0.9, "Schale muss den Anker versorgen");
             helper.assertTrue(shell.energyOutput().extractEnergy(1_000_000, false) == 1_000_000, "Strom lässt sich nicht abzapfen");

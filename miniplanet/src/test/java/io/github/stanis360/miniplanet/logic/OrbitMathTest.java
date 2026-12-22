@@ -10,9 +10,9 @@ class OrbitMathTest {
 
     @Test
     void fullStarShellAtMaximum() {
-        assertEquals(480_000, OrbitMath.shellPower(STARS, 100, 100, 5, 0, false), 1);
-        assertEquals(2_400_000, OrbitMath.shellPower(STARS, 100, 100, 5, 8, false), 1);
-        assertEquals(1_200_000, OrbitMath.shellPower(STARS, 100, 100, 5, 8, true), 1);
+        assertEquals(2_000_000, OrbitMath.shellPower(STARS, 100, 100, 5, 0, false), 1);
+        assertEquals(10_000_000, OrbitMath.shellPower(STARS, 100, 100, 5, 8, false), 1);
+        assertEquals(5_000_000, OrbitMath.shellPower(STARS, 100, 100, 5, 8, true), 1);
     }
 
     @Test

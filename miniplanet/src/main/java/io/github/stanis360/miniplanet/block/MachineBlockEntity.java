@@ -38,6 +38,7 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
     @Nullable
     private BlockPos anchorPos;
     private int lastSyncHash;
+    private long lastTick = -1;
     private long syncedStore;
 
     protected MachineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state, int slots, long capacity) {
@@ -89,6 +90,11 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
             return;
         }
         long time = server.getGameTime();
+        // Strom und Erz entstehen hier fast umsonst. Zeitbeschleuniger dürfen sie deshalb nicht vervielfachen.
+        if (time == lastTick) {
+            return;
+        }
+        lastTick = time;
         store.tick(server, worldPosition);
         work(server, time);
         if (time % SYNC_INTERVAL == 0) {

@@ -87,7 +87,7 @@
   "item.miniplanet.diamond_plate": "Diamantplatte",
   "item.miniplanet.diamond_plate.hint": "Für die Planetenschale. 25 mal so stark wie Kupfer.",
   "item.miniplanet.star_plate": "Sternenplatte",
-  "item.miniplanet.star_plate.hint": "Für die Planetenschale. 120 mal so stark wie Kupfer.",
+  "item.miniplanet.star_plate.hint": "Für die Planetenschale. 500 mal so stark wie Kupfer.",
   "item.miniplanet.shell_cooler": "Schalenkühler",
   "item.miniplanet.shell_cooler.hint": "Senkt die Temperatur der Planetenschale um 12 Grad, höchstens 4.",
   "tooltip.miniplanet.anchor_power": "Supernovas: %s | Früchte: %s",

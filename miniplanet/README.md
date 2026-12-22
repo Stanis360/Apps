@@ -62,12 +62,13 @@ Danach liegt im Anker Beute aus 20.000 Erzblöcken (jede weitere Supernova 10.00
 
 ## Planetenschale: Strom aus dem Planeten
 
-**Schalensteuerung** neben den Anker stellen und bis zu 96 Platten einlegen. Gold ist 5-mal, Diamant 25-mal und Stern 120-mal so stark wie Kupfer. Heiße Planeten liefern bis zu 20-mal so viel wie kalte. Es zählt die Hitze, mit der die Blöcke gewachsen sind, nicht die aktuelle Reglerstellung.
+**Schalensteuerung** neben den Anker stellen und bis zu 96 Platten einlegen. Gold ist 5-mal, Diamant 25-mal und Stern 500-mal so stark wie Kupfer. Heiße Planeten liefern bis zu 20-mal so viel wie kalte. Es zählt die Hitze, mit der die Blöcke gewachsen sind, nicht die aktuelle Reglerstellung.
 
 - **Geschlossen** gibt mehr Strom, versperrt aber den Bohrlasern den Weg. **Offen** ist es umgekehrt.
 - Ab 75 Grad überhitzt die Schale und liefert nur noch die Hälfte. Bis zu 4 **Schalenkühler** helfen.
 - Der Anker wird automatisch versorgt, der Rest geht über Kabel oder Flux Networks weiter.
-- Voll mit Sternenplatten: 480.000 FE/t, nach acht Supernovas 2,4 Mio. FE/t.
+- Zeitbeschleuniger aus anderen Mods wirken auf Schale, Orbitstation und Sonnenwiege nicht.
+- Voll mit Sternenplatten: 2 Mio. FE/t, nach acht Supernovas 10 Mio. FE/t.
 
 ## Dein eigenes Sonnensystem
 

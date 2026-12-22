@@ -16,7 +16,7 @@ public final class OrbitMath {
     public static final int STAR_IGNITION_MASS = 100_000;
     public static final int STAR_PLANETS = 6;
 
-    private static final double[] PLATE_POWER = {1, 5, 25, 120};
+    private static final double[] PLATE_POWER = {1, 5, 25, 500};
     private static final int BASE_SHELL_POWER = 800;
 
     private OrbitMath() {}

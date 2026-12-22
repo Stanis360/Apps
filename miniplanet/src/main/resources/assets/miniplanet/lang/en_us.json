@@ -87,7 +87,7 @@
   "item.miniplanet.diamond_plate": "Diamond Shell Plate",
   "item.miniplanet.diamond_plate.hint": "For the planet shell. 25 times as strong as copper.",
   "item.miniplanet.star_plate": "Star Shell Plate",
-  "item.miniplanet.star_plate.hint": "For the planet shell. 120 times as strong as copper.",
+  "item.miniplanet.star_plate.hint": "For the planet shell. 500 times as strong as copper.",
   "item.miniplanet.shell_cooler": "Shell Cooler",
   "item.miniplanet.shell_cooler.hint": "Lowers the temperature of the planet shell by 12 degrees, up to 4.",
   "tooltip.miniplanet.anchor_power": "Supernovas: %s | Fruits: %s",
