@@ -1,0 +1,636 @@
+{
+	"chapter.15DC0D7E7A00C2C5.chapter_subtitle": [
+		"Ein eigenes Gewitter und Maschinen, die für dich bohren"
+	]
+	"chapter.15DC0D7E7A00C2C5.title": "Kapitel 2: Blitz und Laser"
+	"chapter.273614A337D42AA9.chapter_subtitle": [
+		"Vom ersten Baum zum ersten Diamanten"
+	]
+	"chapter.273614A337D42AA9.title": "Kapitel 1: Ein Kern im Nichts"
+	"chapter.2BDCBDB66263307B.chapter_subtitle": [
+		"Winzlinge, Aufträge und ein digitales Lager"
+	]
+	"chapter.2BDCBDB66263307B.title": "Kapitel 3: Die kleine Stadt"
+	"chapter_group.12EA299E79B3C753.title": "Himmelszucht"
+	"file.0000000000000001.title": "Himmelszucht"
+	"quest.00998CE11CFDBF13.quest_desc": [
+		"Koche alles einmal. Rezepte findest du, wenn du im Topf auf den Pfeil klickst."
+	]
+	"quest.00998CE11CFDBF13.title": "Drei warme Mahlzeiten"
+	"quest.012F33D45E0FF8B7.quest_desc": [
+		"Laser, Kiste, Anreicherung, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet."
+	]
+	"quest.012F33D45E0FF8B7.title": "Die Erzstraße"
+	"quest.0163939E7DB9A683.quest_desc": [
+		"Jedes Wachstums-Upgrade macht den Planeten 25 % schneller. Bis zu acht passen in den Anker."
+	]
+	"quest.0163939E7DB9A683.title": "Es geht schneller"
+	"quest.021EEE1F9AEF8D9B.quest_desc": [
+		"Mit einem Kraftwerk arbeiten die Leute viermal so schnell. Ein Flux-Punkt an der Kuppel reicht als Anschluss."
+	]
+	"quest.021EEE1F9AEF8D9B.title": "Licht in jedem Fenster"
+	"quest.0255ED41E4A15D5B.quest_desc": [
+		"80 Einwohner. Ab hier holt die Schmelzhütte die Hälfte mehr aus rohem Erz, und ein Fach fasst über 16.000 Stück."
+	]
+	"quest.0255ED41E4A15D5B.title": "Eine richtige Stadt"
+	"quest.02DB1DE1622385AB.quest_desc": [
+		"Hitze und Druck bestimmen, &bwas&r wächst. Der Knopf &bKarte&r im Anker zeigt alle Erze. Ein Klick auf eines stellt beide Regler passend ein."
+		"Für Kupfer: Hitze um 25, Druck um 14. Über 10 braucht der Anker Brennstoff, also Kohle in den Brennstoffplatz."
+		"Schon gewachsene Blöcke ändern sich nicht. Bau sie ab, dann kommt Neues."
+	]
+	"quest.02DB1DE1622385AB.title": "Jetzt wird es warm"
+	"quest.04F216D69346FCE1.quest_desc": [
+		"Der &bStecker&r kommt an einen Blitzmast, der &bPunkt&r an die Maschine. Klick einen davon an und lege ein Netz an, dann wähle es im anderen aus."
+		"Die Entfernung ist egal. So kommt auch der Anker auf der Nachbarinsel an Strom statt Kohle."
+	]
+	"quest.04F216D69346FCE1.title": "Strom ohne Kabel"
+	"quest.05F7EE0BB26C07DF.quest_desc": [
+		"Lade das Terminal im Lader auf und verbinde es im Zugangspunkt. Dann hast du dein Lager immer dabei."
+	]
+	"quest.05F7EE0BB26C07DF.title": "Lager für unterwegs"
+	"quest.06153A4AD65FDDE7.quest_desc": [
+		"Leg Stämme, Bruchstein, Eisen und Redstone ins Lager und bestell unter &bAufträge&r Kolben."
+		"Bretter, Stöcke und alles dazwischen bauen die Leute von selbst."
+	]
+	"quest.06153A4AD65FDDE7.title": "Der erste Auftrag"
+	"quest.0670D8CE24A5299F.quest_desc": [
+		"Nachts kommen Zombies. Ihr verrottetes Fleisch wird im &bRäucherofen&r oder über dem &bLagerfeuer&r zu Leder."
+	]
+	"quest.0670D8CE24A5299F.title": "Leder ohne Kuh"
+	"quest.0932484D6E9944ED.quest_desc": [
+		"Hitze 60, Druck 34. Ganz in der Nähe von Redstone, ein Mittelwert bringt beides."
+	]
+	"quest.0932484D6E9944ED.title": "Glänzt schön"
+	"quest.09417CA7CFC2998B.quest_desc": [
+		"Eine Karte auf &bEntnehmen&r in den Knoten an der Kiste, eine auf &bEinlagern&r in den anderen. Schon wandert das Erz."
+	]
+	"quest.09417CA7CFC2998B.title": "Was wohin"
+	"quest.0A15FDE6455FDD2F.quest_desc": [
+		"In der Kristallmontage entsteht aus Enderaugen, Entro und einer Siliziumpresse die Presse für den Parallelprozessor."
+		"Alle Geräte von Extended AE brauchen ihn."
+	]
+	"quest.0A15FDE6455FDD2F.title": "Die nächste Presse"
+	"quest.0B17E1DB4B0B95B5.quest_desc": [
+		"Mit der Eisenspitzhacke kommst du an Redstone, Gold und Diamant heran."
+		"Mit zwei Eimern Wasser baust du dir überall eine endlose Quelle."
+	]
+	"quest.0B17E1DB4B0B95B5.title": "Ein Eimer und eine Spitzhacke"
+	"quest.0B4826037E06DF83.quest_desc": [
+		"Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht."
+	]
+	"quest.0B4826037E06DF83.title": "Für schlechte Zeiten"
+	"quest.0C9C8C6F0FDB815B.quest_desc": [
+		"Mit dem dritten Sturmherz wird aus dem Gewitter eine Superzelle."
+		"Strom und Erz hast du im Griff. Was fehlt, sind Leute, die etwas damit anfangen können."
+		"In Kapitel 3 zieht eine kleine Stadt ein."
+	]
+	"quest.0C9C8C6F0FDB815B.title": "Ein Dorf passt noch in den Himmel"
+	"quest.0D58F879B8A442E9.quest_desc": [
+		"An der Steinsäge wird aus &beinem&r Bruchstein &bein&r Kies. An der Werkbank verlierst du die Hälfte."
+	]
+	"quest.0D58F879B8A442E9.title": "Saubere Schnitte"
+	"quest.0EEE7C41EBFD1AAD.quest_desc": [
+		"Bringt Eis, Lapis, Diamanten und Schätze aus dem Meer. Deine Laser werden mit jeder Stufe schneller."
+	]
+	"quest.0EEE7C41EBFD1AAD.title": "Der Eismond"
+	"quest.0F83693569A750F5.quest_desc": [
+		"Dafür brauchst du Enderaugen. Zwei hast du gerade bekommen, zusammen reichen sie für acht Kerne."
+	]
+	"quest.0F83693569A750F5.title": "Der Kern des Netzes"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"Ohne Meteoriten baust du die Pressen selbst: Himmelsstein in die Mitte, Eisen in die Ecken, dazu Silizium, Gold, Diamant oder Certusquarz."
+	]
+	"quest.0FE77A12AE184AF1.title": "Vier Pressen"
+	"quest.100163BE0C6EE77D.quest_desc": [
+		"Den ersten Rucksack gab es zur Kernstufe 2. Mit dieser Grundplatte baust du Erweiterungen dafür."
+	]
+	"quest.100163BE0C6EE77D.title": "Alles auf dem Rücken"
+	"quest.100D39FD2FE57425.quest_desc": [
+		"Certusquarz wächst als Block auf dem Planeten: Hitze 8, Druck 72, Kernstufe 2. Ein Block ergibt vier Kristalle."
+	]
+	"quest.100D39FD2FE57425.title": "Kristalle für den Speicher"
+	"quest.1057F0F94FD7E2D9.quest_desc": [
+		"Oben Glas, in der Mitte ein Bett, unten ein Stahlgehäuse zwischen zwei Schaltkreisen."
+		"Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin."
+	]
+	"quest.1057F0F94FD7E2D9.title": "Stadt im Glas"
+	"quest.10A48A58952599A7.quest_desc": [
+		"LaserIO bewegt Gegenstände, Flüssigkeiten und Strom durch Laserstrahlen. Fast alles beginnt mit diesem Chip."
+		"Quarz und Gold bringt der Planet."
+	]
+	"quest.10A48A58952599A7.title": "Kleine graue Zellen"
+	"quest.11F36718DA637857.quest_desc": [
+		"Presse oben hinein, Material in die Mitte. Aus gedrucktem Kern, Redstone und gedrucktem Silizium wird ein Prozessor."
+	]
+	"quest.11F36718DA637857.title": "Gravieren"
+	"quest.126344B9A7D76427.quest_desc": [
+		"250 Einwohner unter 9 x 9 Blöcken Glas. Nachts lohnt sich der Blick von oben."
+	]
+	"quest.126344B9A7D76427.title": "Großstadt"
+	"quest.12B1AAD262EC47C3.quest_desc": [
+		"Die erste Maschine von Mekanism. Mit Kohle macht sie aus Eisen Stahl, mit Redstone Legierung."
+	]
+	"quest.12B1AAD262EC47C3.title": "Metallinfusor"
+	"quest.13A3AF1E3CCA6837.quest_desc": [
+		"&bEckige&r Quests sind der Hauptweg, &brunde&r sind freiwillig, &bRauten&r sind Herausforderungen."
+		"Belohnungen holst du dir hier im Buch ab. Keine davon ersetzt eine Maschine, sie sparen dir nur Lauferei."
+		"Fällst du von der Insel, landest du wieder oben. Das kostet drei Herzen, aber nie das Leben."
+	]
+	"quest.13A3AF1E3CCA6837.title": "So liest du dieses Buch"
+	"quest.16624158705A1A9B.quest_desc": [
+		"Stämme brauchst du noch lange. Ein paar Bäume am Rand reichen."
+		"Hältst du beim Abbauen die Ultimine-Taste, fällt ein ganzer Baum auf einmal."
+	]
+	"quest.16624158705A1A9B.title": "Ein kleiner Wald"
+	"quest.17497100D06E1F85.quest_desc": [
+		"Sie schmilzt ohne Brennstoff, macht aber Ruß. Bau sie weit weg von den Wohnhäusern."
+	]
+	"quest.17497100D06E1F85.title": "Rauchende Schlote"
+	"quest.17B582834DB1E3C7.quest_desc": [
+		"Mehrere Laser teilen sich den Planeten auf. Achte darauf, dass das Futter hinterherkommt."
+	]
+	"quest.17B582834DB1E3C7.title": "Viermal so viel Licht"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"Wirf einen geladenen Certuskristall, Redstone und Netherquarz zusammen ins Wasser."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluix"
+	"quest.18BAE78FD43E22D1.quest_desc": [
+		"65.536 Bytes. Für wenige Sorten in großen Mengen ideal, für alles andere nimm mehrere kleine Zellen."
+	]
+	"quest.18BAE78FD43E22D1.title": "Platz ohne Ende"
+	"quest.193F9EC140785D31.quest_desc": [
+		"Deutlich schneller. Ersetze die alten Laser nach und nach, sie stecken im Rezept."
+	]
+	"quest.193F9EC140785D31.title": "Bohrlaser Mk2"
+	"quest.1A162992B32A8E51.quest_desc": [
+		"Eine Insel, ein Baum, ein Teich und eine alte Kiste. Sonst nur Himmel."
+		"Fang mit dem Baum an. Warte danach, bis die Blätter verschwinden: Du brauchst ihre Setzlinge."
+	]
+	"quest.1A162992B32A8E51.title": "Allein im Nichts"
+	"quest.1A3DE265E2221471.quest_desc": [
+		"Ein ganzer Stapel Diamanten, und du hast keinen einzigen davon selbst geschlagen."
+	]
+	"quest.1A3DE265E2221471.title": "Viel Erz, wenig Arbeit"
+	"quest.1AD7C318B1A0A7D3.quest_desc": [
+		"Ton wächst bei Hitze 8 und fast ohne Druck. Unter dem Teich liegt auch etwas davon."
+	]
+	"quest.1AD7C318B1A0A7D3.title": "Weich und grau"
+	"quest.1EDAC42E73E5B4A1.quest_desc": [
+		"Aufwertung in die Hand, schleichen, auf das Fass klicken. Fertig ist ein Fass mit mehr Platz."
+	]
+	"quest.1EDAC42E73E5B4A1.title": "Aufgerüstet"
+	"quest.1F9851DC799647EF.quest_desc": [
+		"Aus diesem Gehäuse entstehen alle größeren Maschinen."
+	]
+	"quest.1F9851DC799647EF.title": "Stahlgehäuse"
+	"quest.2033204DD6FEE5FB.quest_desc": [
+		"Eine Zelle, die nie leer wird. Mit einem Exportbus am Anker hat dein Planet nie wieder Hunger."
+	]
+	"quest.2033204DD6FEE5FB.title": "Unendlich Bruchstein"
+	"quest.20C1D7D230D1FAE3.quest_desc": [
+		"Extended AE macht die Bausteine größer. Dieser Verteiler fasst viermal so viele Muster wie der normale."
+	]
+	"quest.20C1D7D230D1FAE3.title": "36 Muster auf einmal"
+	"quest.226CA36A11303733.quest_desc": [
+		"Speichert Strom und nimmt den Inhalt mit, wenn du ihn abbaust."
+	]
+	"quest.226CA36A11303733.title": "Energiewürfel"
+	"quest.22B1500891E4A13D.quest_desc": [
+		"Einer setzt Blöcke, einer baut sie ab. Der Brecher holt dir auch den Bruchstein aus der Wasser-Lava-Maschine, als Futter für den Planeten."
+	]
+	"quest.22B1500891E4A13D.title": "Setzen und Brechen"
+	"quest.23C5E5E0B11FE1DD.quest_desc": [
+		"Bau dir Gerüste oder eine Treppe nach oben und nimm die Spitzhacke mit."
+		"Bei Hitze 10 und Druck 10 steckt vor allem Kohle in der Kruste."
+	]
+	"quest.23C5E5E0B11FE1DD.title": "Der Planet trägt Früchte"
+	"quest.23DCB00AE1C2A3B5.quest_desc": [
+		"Leg Eisenblöcke an den Glibber. Mit der Zeit werden sie zu Ferricore-Erz."
+	]
+	"quest.23DCB00AE1C2A3B5.title": "Eisen, aber anders"
+	"quest.2494560D81287BD9.quest_desc": [
+		"Er verwandelt Blöcke, die direkt neben ihm liegen. Am Anfang schläft er: Weck ihn mit einem Rechtsklick und etwas Futter auf, JEI zeigt dir, was er mag."
+	]
+	"quest.2494560D81287BD9.title": "Lebendiger Glibber"
+	"quest.24C51BF1007E4731.quest_desc": [
+		"Ein Markt bringt Smaragde ein. Haben zwei Städte einen Markt, tauschen sie fehlendes Material untereinander."
+	]
+	"quest.24C51BF1007E4731.title": "Markttag"
+	"quest.25155F7EECE4E0AB.quest_desc": [
+		"Kisten und Fässer von Sophisticated Storage lassen sich später aufrüsten, ohne sie auszuräumen."
+	]
+	"quest.25155F7EECE4E0AB.title": "Große Fässer"
+	"quest.26EB45BC07A1823F.quest_desc": [
+		"Ein Magmablock, ein Lagerfeuer oder Lava direkt unter dem Kessel heizt kostenlos."
+		"Magmablöcke wachsen auf dem Planeten bei Hitze 88 und Druck 12. Zwei davon brauchst du später für Linsen und Heizspulen."
+	]
+	"quest.26EB45BC07A1823F.title": "Etwas Warmes darunter"
+	"quest.2BAD28F5DD699D69.quest_desc": [
+		"Neben dem Weg fließen Wasser und Lava zusammen. Dazwischen entsteht Bruchstein, immer wieder neu."
+		"Bau immer nur den Stein in der Mitte ab. Die Lava ist die einzige auf der Insel."
+	]
+	"quest.2BAD28F5DD699D69.title": "Der erste Stein"
+	"quest.2C1E2E10185C888D.quest_desc": [
+		"Jede Erzader bringt 2,5 Prozentpunkte mehr Erz. Auch hier gehen acht Stück."
+	]
+	"quest.2C1E2E10185C888D.title": "Mehr Erz, weniger Stein"
+	"quest.2E4B86475DAB4F17.quest_desc": [
+		"Mehr Wasser gibt wenige starke Blitze, mehr Wärme viele schwache. Zusammen bestimmen sie die Größe."
+		"Mast Mk1 fängt 20.000 FE pro Blitz und einen Blitz alle zwei Sekunden. Was darüber liegt, ist verloren."
+	]
+	"quest.2E4B86475DAB4F17.title": "Wasser gegen Wärme"
+	"quest.2E9EB975354D1C79.quest_desc": [
+		"Hitze 60, Druck 50. Das zieht viel mehr Brennstoff als vorher."
+		"Ein Lavaeimer im Brennstoffplatz hält länger als Kohle. Kohleblöcke gehen auch."
+	]
+	"quest.2E9EB975354D1C79.title": "Rotes Pulver"
+	"quest.2FA59DF438FAC713.quest_desc": [
+		"Hitze 20, Druck 32. Ein bisschen Vorrat schadet nicht, mit Kupfer wird daraus später Bronze."
+	]
+	"quest.2FA59DF438FAC713.title": "Zinn"
+	"quest.30D27E038CDE0455.quest_desc": [
+		"Sechzehn Diamanten von Hand vom Planeten geholt. Ab Kapitel 2 machen das die Laser."
+	]
+	"quest.30D27E038CDE0455.title": "Schwer beladen"
+	"quest.322027FB50527DA3.quest_desc": [
+		"Exportbus an die Kuppel: Er bringt Material. Importbus daneben: Er holt fertige Aufträge ab."
+		"Heraus kommt nur, was du bestellt hast. So arbeitet die Stadt dem Netz zu."
+	]
+	"quest.322027FB50527DA3.title": "Die Stadt am Draht"
+	"quest.3403D37ECB57ADD9.quest_desc": [
+		"Sand in den Ofen. Glas brauchst du später für jeden Bohrlaser."
+	]
+	"quest.3403D37ECB57ADD9.title": "Durchblick"
+	"quest.344EBADBB91DF847.quest_desc": [
+		"Bringt Samen, Setzlinge, Ton und Schleim und füttert nebenbei den Planeten."
+	]
+	"quest.344EBADBB91DF847.title": "Der Moosmond"
+	"quest.35F39B780A2737E5.quest_desc": [
+		"Im Reiter &bLager&r Essen hineinlegen, am schnellsten mit Umschalt-Klick. Wo es Essen und Betten gibt, ziehen Leute ein."
+	]
+	"quest.35F39B780A2737E5.title": "Die Ersten ziehen ein"
+	"quest.360E100011474585.quest_desc": [
+		"Diamant, Amethyst und Glowstone. Alles davon hast du inzwischen in Kisten."
+	]
+	"quest.360E100011474585.title": "Bohrlaser Mk3"
+	"quest.3743AEB2D5AB8F57.quest_desc": [
+		"Stromannahme mit Flux-Punkt, Laufwerk mit Speicherzelle, Terminal davor. Fluixkabel verbindet alles."
+	]
+	"quest.3743AEB2D5AB8F57.title": "Dein erstes ME-Netz"
+	"quest.37F14005B90A59C5.quest_desc": [
+		"Mit einer Steuerung im Netz lädt sich dein Werkzeug auf, egal wo du bist."
+	]
+	"quest.37F14005B90A59C5.title": "Strom in der Tasche"
+	"quest.3874034B466EF041.quest_desc": [
+		"16 Einwohner, 32 Glas, 64 Bretter und 16 Eisen. Danach braucht die Kuppel 5 x 5 Blöcke, also mach vorher Platz."
+	]
+	"quest.3874034B466EF041.title": "Kleinstadt"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"Eisen mit Kohle ergibt angereichertes Eisen. Dasselbe noch einmal, und nach dem Ofen hast du Stahl."
+	]
+	"quest.38B03FFC94829FC3.title": "Stahl"
+	"quest.394DD6DB1AAB49A7.quest_desc": [
+		"Von allen dreien brauchst du später Hunderte. Vier Graviermaschinen und ein paar Laserknoten machen das ohne dich."
+	]
+	"quest.394DD6DB1AAB49A7.title": "Drei Prozessoren"
+	"quest.3962F9FAA4C90C6D.quest_desc": [
+		"Der Kochtopf steht auf einem Lagerfeuer oder Herd. Warmes Essen hält viel länger satt als Brot."
+	]
+	"quest.3962F9FAA4C90C6D.title": "Es duftet"
+	"quest.3A88FF9A0FD43209.quest_desc": [
+		"Zutat aufs Brett legen, mit dem Messer darauf klicken. Mit einer Axt schält das Brett auch Stämme und gibt dir die Rinde."
+	]
+	"quest.3A88FF9A0FD43209.title": "Klein gehackt"
+	"quest.3D539C15F5058599.quest_desc": [
+		"Fehlt der Brennstoff, heizt der Kessel mit seinem eigenen Strom weiter."
+	]
+	"quest.3D539C15F5058599.title": "Heizt sich selbst"
+	"quest.3E5C158A1100EF21.quest_desc": [
+		"Kein Brennstoff, kein Nachlegen. Stell ihn neben die Anreicherungskammer."
+	]
+	"quest.3E5C158A1100EF21.title": "Schmelzen mit Strom"
+	"quest.415A7E875DAFF96D.quest_desc": [
+		"Neun Bruchstein zusammengepresst zählen auch neunfach. So passt viel mehr Futter in den Anker."
+	]
+	"quest.415A7E875DAFF96D.title": "Kompaktes Futter"
+	"quest.420E7B0C5F3AE127.quest_desc": [
+		"Neben dem Teich steht eine Truhe mit Notgepäck. Weizensamen und Zuckerrohr darin gibt es nur einmal, also pflanz sie ein."
+	]
+	"quest.420E7B0C5F3AE127.title": "Die alte Kiste"
+	"quest.421E4526E605C585.quest_desc": [
+		"Staub im Kessel macht jeden Blitz stärker: Sand doppelt, &bRedstone sechsfach&r, Quarz sechzehnfach, verglichen mit einer Wolke ohne Staub."
+	]
+	"quest.421E4526E605C585.title": "Staub in der Wolke"
+	"quest.42E1418EB63F7409.quest_desc": [
+		"Setzlinge, Samen und Gras in den Komposter, Knochenmehl heraus."
+		"Knochenmehl auf Gras bringt Blumen und Samen."
+	]
+	"quest.42E1418EB63F7409.title": "Dünger aus Resten"
+	"quest.439DA954904555A9.quest_desc": [
+		"Acht von jeder Sorte passen in eine Maschine. Tempo kostet Strom, das zweite gleicht es aus."
+	]
+	"quest.439DA954904555A9.title": "Schneller und sparsamer"
+	"quest.43A42D86BB23A88D.quest_desc": [
+		"Der Planet wird noch einmal größer. Platin, Iridium und Endstein werden möglich."
+	]
+	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
+	"quest.43FB74F87E54FC23.quest_desc": [
+		"Beide zusammen machen aus einem Feld eine Fabrik. Die Ernte kommt direkt in die Speisekammer der Stadt."
+	]
+	"quest.43FB74F87E54FC23.title": "Säen und ernten"
+	"quest.44B22EC22E09AB07.quest_desc": [
+		"Ohne Controller verträgt ein Netz acht Geräte. Mit ihm sind es 32 auf jeder freien Seite."
+	]
+	"quest.44B22EC22E09AB07.title": "Mehr Kanäle"
+	"quest.451506915460647B.quest_desc": [
+		"Der Planeten-Anker: vier Bruchstein in die Ecken, Stämme oben, links und rechts, Erde unten, Holzkohle in die Mitte."
+		"Auf der kleinen Nachbarinsel steht ein alter Sockel, der wie dafür gemacht ist. Die Brücke dorthin hat allerdings ein Loch."
+		"Der Planet wächst &b13 Blöcke über dem Anker&r. Dort muss Platz sein."
+	]
+	"quest.451506915460647B.title": "Ein Kern erwacht"
+	"quest.464F121FF140EA4D.quest_desc": [
+		"Bis zu fünf verschiedene Speisen machen die Stadt glücklicher. Diese fünf wachsen alle auf deinem Feld."
+	]
+	"quest.464F121FF140EA4D.title": "Fünf Gerichte"
+	"quest.475B98776D3791F5.quest_desc": [
+		"Hell und dunkel nebeneinander sieht jede Insel gleich besser aus."
+	]
+	"quest.475B98776D3791F5.title": "Fremdes Holz"
+	"quest.47716797708AA6EB.quest_desc": [
+		"Hitze 84, Druck 20. Ab Hitze 65 besteht der ganze Planet aus Netherrack. Pass auf deine Füße auf."
+	]
+	"quest.47716797708AA6EB.title": "Nether ohne Portal"
+	"quest.4905C569B83195C3.quest_desc": [
+		"Die Anreicherungskammer macht aus einem Roherz mehr Staub, als du im Ofen Barren bekommen hättest."
+	]
+	"quest.4905C569B83195C3.title": "Mehr aus jedem Erz"
+	"quest.490E729D5BFD5B1F.quest_desc": [
+		"Kalt und schwer: Hitze 8, Druck 58."
+	]
+	"quest.490E729D5BFD5B1F.title": "Tiefes Blau"
+	"quest.4A570C10568AD025.quest_desc": [
+		"Mast Mk2 hält 500.000 FE pro Blitz aus. Zwei davon und dein Gewitter verpufft nicht mehr."
+	]
+	"quest.4A570C10568AD025.title": "Stärkere Masten"
+	"quest.4BA806095CBE5031.quest_desc": [
+		"Die Stadt baut, das Netz merkt sich alles, und über dir kreisen Monde. Nur Beute von Monstern sammelst du noch von Hand."
+		"Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon."
+	]
+	"quest.4BA806095CBE5031.title": "Etwas zieht dich an"
+	"quest.4C45220A41779E7F.quest_desc": [
+		"Der Extraktor zapft Stämme an, die Verarbeitung macht aus Latex Gummi. Im Ofen wird daraus Plastik."
+	]
+	"quest.4C45220A41779E7F.title": "Milch vom Baum"
+	"quest.4C80CFBB435F029D.quest_desc": [
+		"Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter."
+	]
+	"quest.4C80CFBB435F029D.title": "Das Herz des Gewitters"
+	"quest.4E74172DBF3E90F3.quest_desc": [
+		"Die Steuerung verbindet alle Fässer und Kisten, die sie berühren, zu einem Lager."
+		"Leg hinein, was du willst. Es landet dort, wo schon etwas Gleiches liegt."
+	]
+	"quest.4E74172DBF3E90F3.title": "Ein großes Lager"
+	"quest.4F3466948D06DD1F.quest_desc": [
+		"Stämme im Ofen werden zu Holzkohle. Ein Stück davon kommt gleich in etwas viel Größeres."
+	]
+	"quest.4F3466948D06DD1F.title": "Glut"
+	"quest.506B9751BE48942F.quest_desc": [
+		"Noch mehr Fläche, noch seltenere Erze. Ab jetzt findest du auch antiken Schrott."
+	]
+	"quest.506B9751BE48942F.title": "Kernstufe 4: Kristall"
+	"quest.50C90253C3F1D8C3.quest_desc": [
+		"Wasser auf eine Lavaquelle. Auf dem Planeten wächst Obsidian bei Hitze 96 und Druck 58, ab Kernstufe 2."
+		"Nimm lieber nicht die Lava aus deiner Bruchstein-Maschine."
+	]
+	"quest.50C90253C3F1D8C3.title": "Kaltes Feuer"
+	"quest.514FC3080C59CCF1.quest_desc": [
+		"Hacke, Wasser in der Nähe, Licht. Mehr will Weizen nicht."
+	]
+	"quest.514FC3080C59CCF1.title": "Ein Feld im Himmel"
+	"quest.51BC61D6C8BBCD95.quest_desc": [
+		"25 % mehr Strom pro Blitz. Acht passen in den Kessel. Die Masten müssen es aushalten."
+	]
+	"quest.51BC61D6C8BBCD95.title": "Mehr Spannung"
+	"quest.51BE4CC07D675EFD.quest_desc": [
+		"Ab Kernstufe 3 kannst du deinem Planeten Monde geben. Die Orbitstation kommt in die Nähe des Ankers, eine Kiste daneben."
+	]
+	"quest.51BE4CC07D675EFD.title": "Ein Mond geht auf"
+	"quest.531BA92981D1E0FF.quest_desc": [
+		"Rezept auf ein leeres Muster schreiben, in den Musterverteiler legen, Montagekammer daneben. Dazu ein Handwerksspeicher als Gehirn."
+		"Ab jetzt reicht ein Klick im Terminal."
+	]
+	"quest.531BA92981D1E0FF.title": "Muster und Befehle"
+	"quest.54B27752BF772E19.quest_desc": [
+		"Setz das dritte Sturmherz ein und stell Masten Mk3 dazu. Sie halten 20 Mio. FE pro Blitz aus."
+		"Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick."
+	]
+	"quest.54B27752BF772E19.title": "Die Superzelle"
+	"quest.576D08034BF04525.quest_desc": [
+		"Dieses Werkzeug kann Fähigkeiten lernen. Du setzt sie am Schmiedetisch ein."
+	]
+	"quest.576D08034BF04525.title": "Eine kluge Spitzhacke"
+	"quest.592226C47BAC099F.quest_desc": [
+		"Im Kessel steht unter der Wolke, wie viel Prozent gefangen werden. Bring das Gewitter auf volle Größe und halte die 100."
+		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
+	]
+	"quest.592226C47BAC099F.title": "Kein Blitz geht daneben"
+	"quest.5B2187B0F7394023.quest_desc": [
+		"Setz je einen Knoten an die Kiste und an das Ziel. Verbinde beide mit dem Schraubenschlüssel."
+	]
+	"quest.5B2187B0F7394023.title": "Knoten im Netz"
+	"quest.5B81A1D984ABD4B3.quest_desc": [
+		"Eine dunkle Ecke, ein Schwert und ein Schild reichen. Mehr Kämpfe verlangt dieses Kapitel nicht."
+	]
+	"quest.5B81A1D984ABD4B3.title": "Nachtwache"
+	"quest.5BCECFC5C98CA881.quest_desc": [
+		"Bringt Lohenstaub, Glowstone und Netherwarzen, ganz ohne Nether."
+	]
+	"quest.5BCECFC5C98CA881.title": "Der Glutmond"
+	"quest.5C8C345DB1B9A82F.quest_desc": [
+		"&bKernstufe 2: Gestein&r macht den Planeten größer und schneller. Und erst jetzt wachsen Diamant, Osmium, Uran und Certusquarz."
+		"Leg sie im Anker in den Platz für die Kernstufe."
+	]
+	"quest.5C8C345DB1B9A82F.title": "Etwas mehr Druck"
+	"quest.5E2AE4584191CDBD.quest_desc": [
+		"Weniger Wasser, weniger Wärme, weniger Staub."
+	]
+	"quest.5E2AE4584191CDBD.title": "Sparsames Wetter"
+	"quest.5E971DD342C0E767.quest_desc": [
+		"Fast jede Maschine von Industrial Foregoing braucht davon ein paar Stück."
+	]
+	"quest.5E971DD342C0E767.title": "Plastik"
+	"quest.6036EE57EF61B185.quest_desc": [
+		"Macht Bruchstein aus Wasser und Lava und mahlt ihn gleich weiter zu Kies und Sand."
+	]
+	"quest.6036EE57EF61B185.title": "Steinfabrik"
+	"quest.62305936A839FA21.quest_desc": [
+		"Kohle ist keine Lösung auf Dauer. Hier oben gibt es etwas Besseres: Wetter."
+		"Der Sturmkessel lässt über sich eine Wolke wachsen. Er braucht &bWasser&r und &bWärme&r."
+	]
+	"quest.62305936A839FA21.title": "Der Sturmkessel"
+	"quest.63ADA8C0F5466B2B.quest_desc": [
+		"Feuerstein steckt in Kies. &bVier Bruchstein&r an der Werkbank ergeben zwei Kies."
+		"Mit dem Messer bekommst du aus Gras Stroh."
+	]
+	"quest.63ADA8C0F5466B2B.title": "Scharf und praktisch"
+	"quest.646619AF29BA95E7.quest_desc": [
+		"Knochenmehl auf Moos macht noch mehr Moos, dazu Azaleen. Moos zählt auch als Futter für den Planeten."
+	]
+	"quest.646619AF29BA95E7.title": "Grüner Planet"
+	"quest.6601430C8132F561.quest_desc": [
+		"Acht Redstone um einen Obsidian herum. Das andere Rezept mit Grundgestein gibt es hier oben nicht."
+	]
+	"quest.6601430C8132F561.title": "Roter Staub"
+	"quest.6703FE821B8AA94D.quest_desc": [
+		"Hitze 35, Druck 26. Du brauchst eine Steinspitzhacke oder besser."
+		"Zinn wächst fast an derselben Stelle."
+	]
+	"quest.6703FE821B8AA94D.title": "Eisenzeit"
+	"quest.676195040736AFC3.quest_desc": [
+		"Baut acht Muster gleichzeitig."
+	]
+	"quest.676195040736AFC3.title": "Acht Hände"
+	"quest.685CC81BDCF8A3D7.quest_desc": [
+		"Bruchstein wird zu Kies, Kies zu Sand. Aus Pflanzen macht er Biotreibstoff."
+	]
+	"quest.685CC81BDCF8A3D7.title": "Der Brecher"
+	"quest.688AD095E53C308F.quest_desc": [
+		"Vier Graviermaschinen in einem Block. Deine Prozessoren danken es dir."
+	]
+	"quest.688AD095E53C308F.title": "Vierfach gravieren"
+	"quest.68B524D7664FA5D9.quest_desc": [
+		"Rechtsklick auf den Laser setzt die Linse ein. Drei passen hinein, jede wirkt wie eine Stufe Glück."
+	]
+	"quest.68B524D7664FA5D9.title": "Glück im Strahl"
+	"quest.6A97B03CEF6FE949.quest_desc": [
+		"Ein Rezept ergibt zwei Blitzmasten. Stell sie im Umkreis von 16 Blöcken um den Kessel auf."
+		"Ohne Masten schlagen die Blitze auf der Insel ein. Das tut weh, Blöcke gehen dabei aber nicht kaputt."
+	]
+	"quest.6A97B03CEF6FE949.title": "Fang den Blitz"
+	"quest.6C65397AFEE8FFC5.quest_desc": [
+		"Ein Terminal mit Werkbank. Mit dem Plus in JEI legst du jedes Rezept direkt hinein."
+	]
+	"quest.6C65397AFEE8FFC5.title": "Bauen aus dem Vollen"
+	"quest.6C9FDB7E7CDE1347.quest_desc": [
+		"Von jedem eins. Die Karte im Anker zeigt dir, wo jedes Erz wächst."
+	]
+	"quest.6C9FDB7E7CDE1347.title": "Metallsammlung"
+	"quest.6CCB380DBFEE6C25.quest_desc": [
+		"Ein Lagerbus an der Lagersteuerung, und alle Fässer aus Kapitel 2 erscheinen im Terminal."
+	]
+	"quest.6CCB380DBFEE6C25.title": "Alte Kisten, neues Netz"
+	"quest.6DEBD745CCAF6F89.quest_desc": [
+		"Ab und zu wünschen sich die Leute etwas. Dafür bekommst du ein Geschenk, und alle feiern 20 Minuten lang."
+	]
+	"quest.6DEBD745CCAF6F89.title": "Ein Wunsch wird wahr"
+	"quest.6EA2E6501A02A3B3.quest_desc": [
+		"Ein Fass mit dieser Erweiterung vernichtet, was nicht mehr hineinpasst. Praktisch gegen Berge von Bruchstein."
+	]
+	"quest.6EA2E6501A02A3B3.title": "Weg damit"
+	"quest.6ECD8AE29165A399.quest_desc": [
+		"Klickt immer wieder dieselbe Stelle an, links oder rechts, mit jedem Gegenstand."
+	]
+	"quest.6ECD8AE29165A399.title": "Klickt für dich"
+	"quest.6EDA3753E0211297.quest_desc": [
+		"Mit der Schmelzlinse geht taubes Gestein zurück in den Anker. Der Planet füttert sich dann zum Teil selbst."
+	]
+	"quest.6EDA3753E0211297.title": "Aus Stein wird Futter"
+	"quest.71214513CF27204D.quest_desc": [
+		"Auf knospendem Quarz wachsen neue Kristalle, solange er steht. Ein Quarzblock und ein geladener Kristall im Wasser machen den Anfang."
+	]
+	"quest.71214513CF27204D.title": "Kristalle züchten"
+	"quest.72306B02AE43CBB7.quest_desc": [
+		"Öffne den Anker und lege &bBruchstein oder Erde&r in die Futterplätze links."
+		"Block für Block wächst jetzt eine Kugel über dir. Baust du etwas ab, wächst es nach, solange Futter da ist."
+		"Hitze und Druck stehen beide auf 10. Bis dahin kosten sie nichts."
+	]
+	"quest.72306B02AE43CBB7.title": "Fütterungszeit"
+	"quest.73DFD4D50DF2938B.quest_desc": [
+		"Hitze 36, Druck 70, Kernstufe 2. Mit einem Bohrlaser geht das nebenbei."
+	]
+	"quest.73DFD4D50DF2938B.title": "Helles Metall"
+	"quest.73F95564F7E82033.quest_desc": [
+		"Der Lader nimmt Strom direkt vom Flux-Punkt. Ein Kristall hinein, kurz warten, geladen heraus."
+	]
+	"quest.73F95564F7E82033.title": "Unter Spannung"
+	"quest.7589D80ED8161137.quest_desc": [
+		"Wassereimer in den Kessel, warten, zusehen. Nach gut drei Minuten ist das Wölkchen ausgewachsen."
+		"Der Strom ist an jedem Mast und am Kessel derselbe."
+	]
+	"quest.7589D80ED8161137.title": "Das Wölkchen"
+	"quest.761CA1D18B572A0B.quest_desc": [
+		"Hier entstehen bessere Maschinenrahmen und Tempoerweiterungen."
+	]
+	"quest.761CA1D18B572A0B.title": "Die Auflösungskammer"
+	"quest.77ACA06E669385A9.quest_desc": [
+		"Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin."
+	]
+	"quest.77ACA06E669385A9.title": "Mehr Taschen"
+	"quest.78D186789554DE9B.quest_desc": [
+		"Setz einen Entro-Samen auf einen Fluixblock. Auf dem Block wachsen dann Entro-Kristalle, die du abbauen kannst."
+	]
+	"quest.78D186789554DE9B.title": "Entro"
+	"quest.79820BDC9C75CD4F.quest_desc": [
+		"Hitze 50, fast kein Druck. Der Sand bleibt am Planeten hängen, bis du ihn abbaust."
+		"Kies ist das Gegenteil: Hitze 4, Druck 40."
+	]
+	"quest.79820BDC9C75CD4F.title": "Sand vom Planeten"
+	"quest.7ACC2E8EBEDD78E5.quest_desc": [
+		"Alles auf einmal im Gepäck. Danach hat dein Planet für eine Weile genug zu essen."
+	]
+	"quest.7ACC2E8EBEDD78E5.title": "Tausend Steine"
+	"quest.7B593D865CF56D3F.quest_desc": [
+		"Mehr als eine Holzspitzhacke brauchst du nicht, um von hier wegzukommen."
+	]
+	"quest.7B593D865CF56D3F.title": "Werkzeug aus Holz"
+	"quest.7BAA88D576E93C5D.quest_desc": [
+		"Hitze 52, Druck 92. Der Druck frisst Brennstoff, also vorher auffüllen."
+		"Mit den Kohlevorräten kommst du an Grenzen. Zeit für eine Stromquelle, die zu einer Insel im Himmel passt."
+	]
+	"quest.7BAA88D576E93C5D.title": "Funkeln im Dunkeln"
+	"quest.7BD0488C3A41C3D1.quest_desc": [
+		"Bis zu 16 Segmente passen in die Orbitstation und liefern zufällige Erze."
+	]
+	"quest.7BD0488C3A41C3D1.title": "Ein Ring aus Stein"
+	"quest.7C70355CBC240951.quest_desc": [
+		"Eine Fabrik ist eine Maschine mit mehreren Plätzen. Der Bausatz lässt sich auch direkt auf die stehende Maschine setzen."
+	]
+	"quest.7C70355CBC240951.title": "Drei auf einmal"
+	"quest.7D7CB5A9D628EF3B.quest_desc": [
+		"Die Schalensteuerung kommt direkt neben den Anker. Heiße Planeten geben viel mehr Strom als kalte."
+		"Offen lässt sie die Laser durch, geschlossen bringt sie mehr. Ab 75 Grad überhitzt sie."
+	]
+	"quest.7D7CB5A9D628EF3B.title": "Eine Schale um den Planeten"
+	"quest.7DA1650D506F7D3F.quest_desc": [
+		"Zufriedene Leute arbeiten schneller. Ein Park wirkt auf Häuser bis zwei Plätze weiter."
+	]
+	"quest.7DA1650D506F7D3F.title": "Ein bisschen Grün"
+	"quest.7E2A9054939B07B1.quest_desc": [
+		"Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben."
+		"Den Strom holt er sich aus dem Anker."
+	]
+	"quest.7E2A9054939B07B1.title": "Bohrlaser"
+	"quest.7E3249D036100F51.quest_desc": [
+		"Osmium und Redstone in den Infusor. Davon brauchst du viele."
+	]
+	"quest.7E3249D036100F51.title": "Einfacher Schaltkreis"
+	"quest.7EDF77A88C517E69.quest_desc": [
+		"Normalerweise steckt er in Meteoriten. Bei dir wächst er: Hitze 4, Druck 90."
+	]
+	"quest.7EDF77A88C517E69.title": "Stein aus dem Himmel"
+	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
+	"task.072E1F5658FF057D.title": "Mein erster Blitz ist im Mast"
+	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
+	"task.2D318502BA3DDCD5.title": "Einen Wunsch erfüllt"
+	"task.2D8CCC2DD7CD34BB.title": "Schmelzhütte gebaut"
+	"task.2E7D723062A29E9B.title": "Verstanden"
+	"task.324FD8A8FBE0412D.title": "Park neben Wohnhäusern"
+	"task.354E8D2A969BA909.title": "In meiner Stadt wohnt jemand"
+	"task.49CE290B96FFBA27.title": "Der Planet wächst"
+	"task.5A7CF881FF12C915.title": "Ausprobiert"
+	"task.5F9C1487A21AAD75.title": "Zur Stadt ausgebaut"
+	"task.64083742D40AB53B.title": "Die Stadt hat Strom"
+	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
+	"task.748390896770DD61.title": "Gewitter ausgewachsen, 100 % gefangen"
+	"task.7D8BFE9CF855EBB9.title": "Zur Großstadt ausgebaut"
+}

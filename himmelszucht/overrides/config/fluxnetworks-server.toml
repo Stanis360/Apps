@@ -1,0 +1,10 @@
+[general]
+	#Flux-Staub gibt es im Pack über die Werkbank, siehe kubejs/server_scripts/10_rohstoffe.js
+	enableFluxRecipe = false
+
+[energy]
+	#Der Ewige Sturm liefert bis zu 20 Mio. FE/t, der Standard von 800.000 würde ihn ausbremsen.
+	defaultLimit = 50000000
+	basicTransfer = 200000
+	herculeanTransfer = 2000000
+	gargantuanTransfer = 50000000
