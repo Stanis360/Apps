@@ -1,0 +1,70 @@
+package io.github.stanis360.stadtimglas.craft;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
+/** Ein Auftrag: von diesem Gegenstand soll immer so viel im Lager liegen. */
+public final class Order {
+    public enum State { WAITING, WORKING, DONE, MISSING, NO_RECIPE, NO_SMELTER, NO_WORKSHOP, FULL }
+
+    public final ItemStack target;
+    public int amount;
+    /** Null heißt, die Stadt sucht selbst aus. */
+    @Nullable
+    public ResourceLocation recipe;
+    public State state = State.WAITING;
+    public ItemStack missing = ItemStack.EMPTY;
+
+    /** Nur auf dem Server. */
+    @Nullable
+    public Planner.Plan plan;
+    public int plannedVersion = -1;
+    public long nextTry;
+    public int pause = 20;
+
+    public Order(ItemStack target, int amount) {
+        this.target = target.copyWithCount(1);
+        this.amount = amount;
+    }
+
+    public void replan() {
+        plan = null;
+        plannedVersion = -1;
+        nextTry = 0;
+        pause = 20;
+        state = State.WAITING;
+        missing = ItemStack.EMPTY;
+    }
+
+    public CompoundTag save(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.put("item", target.save(registries));
+        tag.putInt("amount", amount);
+        if (recipe != null) {
+            tag.putString("recipe", recipe.toString());
+        }
+        tag.putByte("state", (byte) state.ordinal());
+        if (!missing.isEmpty()) {
+            tag.put("missing", missing.save(registries));
+        }
+        return tag;
+    }
+
+    @Nullable
+    public static Order load(CompoundTag tag, HolderLookup.Provider registries) {
+        ItemStack target = ItemStack.parseOptional(registries, tag.getCompound("item"));
+        if (target.isEmpty()) {
+            return null;
+        }
+        Order order = new Order(target, Math.max(1, tag.getInt("amount")));
+        if (tag.contains("recipe")) {
+            order.recipe = ResourceLocation.tryParse(tag.getString("recipe"));
+        }
+        order.state = State.values()[Math.clamp(tag.getByte("state"), 0, State.values().length - 1)];
+        order.missing = ItemStack.parseOptional(registries, tag.getCompound("missing"));
+        return order;
+    }
+}
