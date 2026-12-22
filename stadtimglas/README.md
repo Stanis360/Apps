@@ -18,6 +18,10 @@ Vorher am besten eine Sicherung der Welt machen.
 4. Material dazulegen, zum Beispiel Holzstämme.
 5. Reiter **Aufträge**, „Neuer Auftrag“: Truhe suchen und anklicken. Mit + und − stellst du ein, wie viele immer auf Lager sein sollen.
 
+Grün hinterlegt ist, wofür das Material wohl schon da ist.
+
+Mit **JEI** geht es noch schneller: Bei offenem Reiter „Aufträge“ den Gegenstand aus JEI auf ein Auftragsfeld ziehen. Oder das Rezept ansehen und dort auf **+** drücken, dann baut die Stadt genau nach diesem Rezept.
+
 Zwischenschritte erledigen die Leute selbst. Für einen Kolben reichen Stämme, Bruchstein, Eisen und Redstone.
 
 ## Die Stadt ausbauen

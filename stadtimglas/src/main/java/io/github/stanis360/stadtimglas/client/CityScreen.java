@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
 import io.github.stanis360.stadtimglas.craft.Cost;
 import io.github.stanis360.stadtimglas.craft.Order;
+import io.github.stanis360.stadtimglas.craft.Planner;
 import io.github.stanis360.stadtimglas.craft.RecipeIndex;
 import io.github.stanis360.stadtimglas.craft.Stock;
 import io.github.stanis360.stadtimglas.logic.BuildingType;
@@ -16,13 +17,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
-import java.util.stream.StreamSupport;
+import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.locale.Language;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.sounds.SoundEvents;
@@ -61,6 +63,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     private static final int WISH_X = 178;
     private static final int PICK_COLUMNS = 13;
     private static final int PICK_ROWS = 4;
+    private static final int POSSIBLE = 0x604FA045;
     private static final int DEMOLISH = BuildingType.values().length;
 
     private static final int[] COLORS = {0xFFC8553D, 0xFFB98A4F, 0xFF6A5A60, 0xFFD9B23F, 0xFF4FA045, 0xFF9A62C8, 0xFF3FA8C8};
@@ -72,7 +75,11 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     private static int selected;
 
     private final CityBlockEntity city;
-    private final List<ItemStack> choices = new ArrayList<>();
+    /** Ein Gegenstand zur Auswahl. Was sich aus dem Lager bauen lässt, steht vorn. */
+    private record Choice(ItemStack stack, String name, boolean possible) {}
+
+    private final List<Choice> allChoices = new ArrayList<>();
+    private final List<Choice> choices = new ArrayList<>();
     private EditBox search;
     /** Der Auftrag, für den gerade ausgesucht wird, oder -1. */
     private int picking = -1;
@@ -111,6 +118,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         search.setFocused(slot >= 0);
         if (slot >= 0) {
             setFocused(search);
+            collectChoices();
             search.setValue("");
             filter();
         } else {
@@ -118,16 +126,44 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         }
     }
 
+    /** In großen Modpacks sind das zehntausende, darum nur einmal beim Öffnen und nicht bei jedem Buchstaben. */
+    private void collectChoices() {
+        Planner planner = new Planner(city.getLevel(), city.stats().count(BuildingType.SMELTER) > 0, List.of(city.stock()), kind -> 0);
+        allChoices.clear();
+        for (Item item : RecipeIndex.get(city.getLevel()).results()) {
+            ItemStack stack = new ItemStack(item);
+            allChoices.add(new Choice(stack, stack.getHoverName().getString().toLowerCase(Locale.ROOT), planner.seemsPossible(item)));
+        }
+        allChoices.sort(Comparator.comparing((Choice choice) -> !choice.possible()).thenComparing(Choice::name));
+    }
+
     private void filter() {
         String text = search.getValue().toLowerCase(Locale.ROOT).trim();
         choices.clear();
-        StreamSupport.stream(RecipeIndex.get(city.getLevel()).results().spliterator(), false)
-                .map(ItemStack::new)
-                .filter(stack -> text.isEmpty() || stack.getHoverName().getString().toLowerCase(Locale.ROOT).contains(text))
-                .sorted(Comparator.comparing((ItemStack stack) -> !stack.getHoverName().getString().toLowerCase(Locale.ROOT).startsWith(text))
-                        .thenComparing(stack -> stack.getHoverName().getString()))
-                .forEach(choices::add);
+        if (text.isEmpty()) {
+            choices.addAll(allChoices);
+        } else {
+            // Erst was so heißt, dann was so anfängt, dann der Rest. Innerhalb davon bleibt die Reihenfolge.
+            allChoices.stream().filter(choice -> choice.name().contains(text))
+                    .sorted(Comparator.comparingInt(choice -> choice.name().equals(text) ? 0 : choice.name().startsWith(text) ? 1 : 2))
+                    .forEach(choices::add);
+        }
         scroll = 0;
+    }
+
+    /** Für JEI: die Felder, auf die man einen Gegenstand ziehen kann, um ihn in Auftrag zu geben. */
+    public List<Rect2i> orderAreas() {
+        List<Rect2i> areas = new ArrayList<>();
+        if (tab == Tab.ORDERS && picking < 0) {
+            for (int i = 0; i < Math.min(CityMath.orderSlots(city.tier()), city.orders().size() + 1); i++) {
+                areas.add(new Rect2i(leftPos + orderX(i), topPos + orderY(i), ORDER_WIDTH, ORDER_HEIGHT - 2));
+            }
+        }
+        return areas;
+    }
+
+    public void orderFromJei(int slot, ItemStack target) {
+        order(slot, target);
     }
 
     // ---------------------------------------------------------------- Zeichnen
@@ -415,7 +451,11 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             slot(g, x, y);
             int index = scroll * PICK_COLUMNS + i;
             if (index < choices.size()) {
-                g.renderItem(choices.get(index), x, y);
+                Choice choice = choices.get(index);
+                if (choice.possible()) {
+                    g.fill(x, y, x + 16, y + 16, POSSIBLE);
+                }
+                g.renderItem(choice.stack(), x, y);
                 if (inside(mx, my, x, y, 16, 16)) {
                     g.fill(x, y, x + 16, y + 16, HOVER);
                 }
@@ -584,7 +624,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     }
 
     private void order(int slot, ItemStack target) {
-        PacketDistributor.sendToServer(new OrderPayload(menu.containerId, slot, target.copyWithCount(1)));
+        PacketDistributor.sendToServer(new OrderPayload(menu.containerId, slot, target.copyWithCount(1), Optional.empty()));
     }
 
     private boolean clickPicker(double mx, double my) {
@@ -594,7 +634,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         }
         int choice = choiceAt(mx, my);
         if (choice >= 0) {
-            order(picking, choices.get(choice));
+            order(picking, choices.get(choice).stack());
             pick(-1);
             return click();
         }
@@ -752,7 +792,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         }
         return switch (tab) {
             case CITY -> cityTooltip(lines, mx, my);
-            case ORDERS -> picking >= 0 ? choiceAt(mx, my) >= 0 ? choices.get(choiceAt(mx, my)) : null : orderTooltip(lines, mx, my);
+            case ORDERS -> picking >= 0 ? choiceAt(mx, my) >= 0 ? choices.get(choiceAt(mx, my)).stack() : null : orderTooltip(lines, mx, my);
             case STOCK -> stockTooltip(lines, mx, my);
         };
     }

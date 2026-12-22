@@ -607,7 +607,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         order.nextTry = time + order.pause;
         if (RecipeIndex.get(level).of(order.target.getItem()).isEmpty()) {
             order.state = Order.State.NO_RECIPE;
-        } else if (!smelter && (planner.onlySmelted(order.target)
+        } else if (!smelter && (planner.usuallySmelted(order.target, order.recipe)
                 || new Planner(level, true, List.of(stock), kind -> reserved(order, kind)).plan(order.target, order.recipe) != null)) {
             order.state = Order.State.NO_SMELTER;
             order.missing = ItemStack.EMPTY;
@@ -710,6 +710,11 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public void setOrder(int slot, ItemStack wanted) {
+        setOrder(slot, wanted, null);
+    }
+
+    /** Mit Rezept gilt nur dieses. Gibt es schon einen Auftrag für denselben Gegenstand, bekommt er das neue Rezept. */
+    public void setOrder(int slot, ItemStack wanted, @Nullable ResourceLocation recipe) {
         ItemStack target = wanted;
         List<RecipeIndex.Source> sources = level == null ? List.of() : RecipeIndex.get(level).of(wanted.getItem());
         if (!sources.isEmpty() && sources.stream().noneMatch(source -> ItemStack.isSameItemSameComponents(source.result(), wanted))) {
@@ -720,6 +725,25 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
             if (slot >= 0 && slot < orders.size()) {
                 orders.remove(slot);
             }
+        } else if (recipe != null) {
+            if (sources.stream().noneMatch(source -> source.holder().id().equals(recipe))) {
+                return;
+            }
+            Order order = null;
+            for (Order other : orders) {
+                if (ItemStack.isSameItemSameComponents(other.target, target)) {
+                    order = other;
+                }
+            }
+            if (order == null) {
+                if (orders.size() >= CityMath.orderSlots(tier)) {
+                    return;
+                }
+                order = new Order(target, 16);
+                orders.add(order);
+            }
+            order.recipe = recipe;
+            order.replan();
         } else if (slot >= 0 && slot < orders.size()) {
             orders.set(slot, new Order(target, orders.get(slot).amount));
         } else if (orders.size() < CityMath.orderSlots(tier)) {

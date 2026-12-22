@@ -1,15 +1,18 @@
 package io.github.stanis360.stadtimglas.craft;
 
+import com.mojang.logging.LogUtils;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -32,11 +35,12 @@ public final class RecipeIndex {
     private final Map<Item, List<Source>> byResult = new HashMap<>();
 
     private RecipeIndex(Level level) {
+        long start = System.nanoTime();
         manager = level.getRecipeManager();
         size = manager.getRecipes().size();
         for (RecipeHolder<CraftingRecipe> holder : manager.getAllRecipesFor(RecipeType.CRAFTING)) {
             CraftingRecipe recipe = holder.value();
-            NonNullList<Ingredient> ingredients = recipe.getIngredients();
+            List<Ingredient> ingredients = ingredients(recipe);
             if (recipe.isSpecial() || ingredients.isEmpty() || ingredients.size() > 9 || ingredients.stream().allMatch(Ingredient::isEmpty)) {
                 continue;
             }
@@ -53,10 +57,29 @@ public final class RecipeIndex {
             }
         }
         manager.getAllRecipesFor(RecipeType.SMELTING).forEach(holder -> {
-            if (!holder.value().getIngredients().isEmpty()) {
-                add(level, holder, holder.value().getIngredients().subList(0, 1), 1, 1);
+            List<Ingredient> ingredients = ingredients(holder.value());
+            if (!ingredients.isEmpty()) {
+                add(level, holder, ingredients.subList(0, 1), 1, 1);
             }
         });
+        // Das Rezept der Mod, aus der ein Gegenstand kommt, ist fast immer das naheliegende.
+        byResult.forEach((item, sources) -> sources.sort(Comparator
+                .comparing((Source source) -> !isAtHome(source, item))
+                .thenComparing(source -> source.holder().id())));
+        LogUtils.getLogger().info("Rezeptbuch der Stadt: {} Gegenstände in {} ms", byResult.size(), (System.nanoTime() - start) / 1_000_000);
+    }
+
+    private static boolean isAtHome(Source source, Item item) {
+        return source.holder().id().getNamespace().equals(BuiltInRegistries.ITEM.getKey(item).getNamespace());
+    }
+
+    private static List<Ingredient> ingredients(Recipe<?> recipe) {
+        try {
+            return recipe.getIngredients();
+        } catch (RuntimeException e) {
+            // Ein fehlerhaftes Rezept einer fremden Mod überspringen wir lieber, als dass die Stadt stehen bleibt.
+            return List.of();
+        }
     }
 
     private void add(Level level, RecipeHolder<?> holder, List<Ingredient> grid, int width, int height) {

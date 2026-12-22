@@ -140,7 +140,8 @@ for k, de, en in (('settlers', 'Leg Essen ins Lager, dann ziehen Leute ein', 'Pu
                   ('no_orders', 'Alle warten auf einen Auftrag', 'Everyone is waiting for an order'), ('fine', 'Alle sind satt und fleißig', 'Everyone is fed and busy')):
     t(G + 'hint.' + k, de, en)
 t(G + 'new_order', 'Neuer Auftrag', 'New order')
-t(G + 'new_order.hint', 'Klicken und aussuchen. Oder mit einem Gegenstand an der Maus hierher klicken.', 'Click and choose. Or click here while holding an item.')
+t(G + 'new_order.hint', 'Klicken und aussuchen. Oder mit einem Gegenstand an der Maus hierher klicken. Aus JEI kannst du ihn auch hierher ziehen.', 'Click and choose. Or click here while holding an item. You can also drag one here from JEI.')
+t(G + 'orders_full', 'Alle Auftragsplätze der Stadt sind belegt', 'All order slots of the city are taken')
 t(G + 'search', 'Suchen', 'Search')
 t(G + 'back', 'Zurück', 'Back')
 for k, de, en, hde, hen in (

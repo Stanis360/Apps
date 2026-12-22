@@ -13,9 +13,12 @@ import io.github.stanis360.stadtimglas.craft.Stock;
 import io.github.stanis360.stadtimglas.data.WishList;
 import io.github.stanis360.stadtimglas.logic.BuildingType;
 import io.github.stanis360.stadtimglas.logic.CityGrid;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,6 +27,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -137,12 +141,25 @@ public final class CityGameTests {
         city.setOrder(2, new ItemStack(Items.BEDROCK));
         helper.runAfterDelay(60, () -> {
             Order order = city.orders().getFirst();
-            helper.assertTrue(order.state == Order.State.MISSING && order.missing.is(Items.IRON_INGOT), order.state + " " + order.missing);
-            helper.assertTrue(city.orders().get(1).state == Order.State.NO_SMELTER, "" + city.orders().get(1).state);
+            helper.assertTrue(order.state == Order.State.MISSING && order.missing.is(Items.IRON_INGOT), "Kolben: " + order.state + " " + order.missing);
+            helper.assertTrue(city.orders().get(1).state == Order.State.NO_SMELTER, "Glas: " + city.orders().get(1).state);
             helper.assertTrue(city.orders().get(2).state == Order.State.NO_RECIPE, "" + city.orders().get(2).state);
             helper.assertTrue(count(city, Items.OAK_LOG) == 8, "Material wurde angebrochen, obwohl etwas fehlt");
             helper.succeed();
         });
+    }
+
+    /** Ein Auftrag aus JEI bringt sein Rezept mit und ersetzt das alte, statt ein zweites Mal aufzutauchen. */
+    @GameTest(template = "empty")
+    public static void orderWithRecipe(GameTestHelper helper) {
+        CityBlockEntity city = newCity(helper, CORE);
+        ResourceLocation fromBlock = ResourceLocation.withDefaultNamespace("iron_ingot_from_iron_block");
+        city.setOrder(0, new ItemStack(Items.IRON_INGOT));
+        city.setOrder(-1, new ItemStack(Items.IRON_INGOT), fromBlock);
+        helper.assertTrue(city.orders().size() == 1 && fromBlock.equals(city.orders().getFirst().recipe), "Rezept fehlt");
+        city.setOrder(-1, new ItemStack(Items.STICK), fromBlock);
+        helper.assertTrue(city.orders().size() == 1, "Ein Rezept für etwas anderes wurde angenommen");
+        helper.succeed();
     }
 
     /** Barren und Blöcke lassen sich ineinander umwandeln. Das darf nicht endlos hin und her gehen. */
@@ -331,27 +348,33 @@ public final class CityGameTests {
                 Items.LAPIS_LAZULI, Items.BONE, Items.LEATHER, Items.SUGAR_CANE, Items.WHEAT, Items.CLAY_BALL, Items.QUARTZ}) {
             stock.insert(new ItemStack(item), 1000, false);
         }
+        // Ein volles Lager mit vielen Sorten, wie es in einem großen Modpack üblich ist.
+        BuiltInRegistries.ITEM.stream().filter(item -> BuiltInRegistries.ITEM.getId(item) % 40 == 0 && item != Items.AIR)
+                .forEach(item -> stock.insert(new ItemStack(item), 50, false));
         RecipeIndex index = RecipeIndex.get(helper.getLevel());
-        long worst = 0;
-        Item slowest = Items.AIR;
+        // Je Gegenstand zählt der schnellste von drei Versuchen, damit eine Pause der Speicherverwaltung nicht stört.
+        Map<Item, Long> times = new HashMap<>();
         int found = 0;
-        for (int round = 0; round < 2; round++) {
-            worst = 0;
+        for (int round = 0; round < 3; round++) {
             found = 0;
             for (Item item : index.results()) {
                 long start = System.nanoTime();
                 Planner planner = new Planner(helper.getLevel(), true, List.of(stock), kind -> 0);
-                found += planner.plan(new ItemStack(item), null) != null ? 1 : 0;
-                long spent = System.nanoTime() - start;
-                if (spent > worst) {
-                    worst = spent;
-                    slowest = item;
+                if (planner.plan(new ItemStack(item), null) != null) {
+                    found++;
+                } else {
+                    planner.missing(new ItemStack(item), null);
                 }
+                times.merge(item, System.nanoTime() - start, Math::min);
             }
         }
-        LogUtils.getLogger().info("Planer: {} Pläne gefunden, langsamste Suche {} ms bei {}", found, worst / 1e6, slowest);
+        List<Map.Entry<Item, Long>> slow = times.entrySet().stream().sorted(Map.Entry.<Item, Long>comparingByValue().reversed()).limit(8).toList();
+        long worst = slow.getFirst().getValue();
+        LogUtils.getLogger().info("Planer: {} von {} Plänen gefunden, im Schnitt {} ms, am langsamsten {}", found, times.size(),
+                times.values().stream().mapToLong(t -> t).average().orElse(0) / 1e6,
+                slow.stream().map(e -> e.getKey() + " " + e.getValue() / 1e6).toList());
         helper.assertTrue(found > 200, "Nur " + found + " Pläne gefunden");
-        helper.assertTrue(worst < 50_000_000, "Suche dauert " + worst / 1e6 + " ms bei " + slowest);
+        helper.assertTrue(worst < 50_000_000, "Suche dauert " + worst / 1e6 + " ms bei " + slow.getFirst().getKey());
         helper.succeed();
     }
 

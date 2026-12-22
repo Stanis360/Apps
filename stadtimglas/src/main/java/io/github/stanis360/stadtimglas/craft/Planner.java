@@ -46,27 +46,50 @@ public final class Planner {
     /** Was ein Durchgang verbraucht und ergibt. Der Bonus gilt je Stück rohem Erz, das dabei geschmolzen wird. */
     public record Plan(List<Amount> uses, List<Amount> makes, int output, int craftWork, int smeltWork, List<Amount> oreBonus) {}
 
+    /**
+     * Der Zwischenstand der Suche. Statt ihn für jeden Versuch zu kopieren, merkt er sich jede Änderung und nimmt sie
+     * bei einem Fehlschlag zurück. Bei vollem Lager ist das um ein Vielfaches schneller.
+     */
     private static final class State {
+        private record Change(Map<Key, Integer> map, Key key, @Nullable Integer before) {}
+
         final Map<Key, Integer> have;
-        final Map<Key, Integer> bonus;
+        final Map<Key, Integer> bonus = new HashMap<>();
+        private final List<Change> changes = new ArrayList<>();
         int crafts;
         int smelts;
 
-        State(Map<Key, Integer> have, Map<Key, Integer> bonus) {
-            this.have = have;
-            this.bonus = bonus;
+        State(Map<Key, Integer> stock) {
+            have = new HashMap<>(stock);
         }
 
-        State copy() {
-            State copy = new State(new HashMap<>(have), new HashMap<>(bonus));
-            copy.crafts = crafts;
-            copy.smelts = smelts;
-            return copy;
+        void add(Map<Key, Integer> map, Key key, int count) {
+            changes.add(new Change(map, key, map.get(key)));
+            map.merge(key, count, Integer::sum);
         }
 
-        void add(ItemStack stack, int count) {
-            have.merge(new Key(stack.copyWithCount(1)), count, Integer::sum);
+        int mark() {
+            return changes.size();
         }
+
+        void undo(int mark, int craftsBefore, int smeltsBefore) {
+            while (changes.size() > mark) {
+                Change change = changes.removeLast();
+                if (change.before == null) {
+                    change.map.remove(change.key);
+                } else {
+                    change.map.put(change.key, change.before);
+                }
+            }
+            crafts = craftsBefore;
+            smelts = smeltsBefore;
+        }
+    }
+
+    /** Welche der bekannten Gegenstände zu einer Zutat passen. Jeder wird je Zutat nur einmal geprüft. */
+    private static final class Matches {
+        final List<Key> keys = new ArrayList<>();
+        int checked;
     }
 
     private final Level level;
@@ -76,6 +99,10 @@ public final class Planner {
     /** Gemerkte Antworten von {@link #reachable}, je Zahl der erlaubten Zwischenschritte. */
     private final List<Map<Item, Boolean>> reachable = new ArrayList<>();
     private final List<Map<Ingredient, Boolean>> reachableIngredients = new ArrayList<>();
+    private final Map<Ingredient, Matches> matches = new IdentityHashMap<>();
+    /** Alles, was im Lager liegt oder bei der Suche entstanden ist. Wird nur länger. */
+    private final List<Key> known = new ArrayList<>();
+    private final Set<Key> knownSet = new HashSet<>();
     private int steps;
 
     /** Reserviert ist, was andere Aufträge behalten wollen. Das sieht der Planer gar nicht erst. */
@@ -95,6 +122,25 @@ public final class Planner {
             reachableIngredients.add(new IdentityHashMap<>());
         }
         stock.replaceAll((key, count) -> Math.max(0, count - reserved.applyAsInt(key.stack)));
+        stock.values().removeIf(count -> count == 0);
+        stock.keySet().forEach(this::learn);
+    }
+
+    private void learn(Key key) {
+        if (knownSet.add(key)) {
+            known.add(key);
+        }
+    }
+
+    private List<Key> matching(Ingredient ingredient) {
+        Matches found = matches.computeIfAbsent(ingredient, i -> new Matches());
+        for (; found.checked < known.size(); found.checked++) {
+            Key key = known.get(found.checked);
+            if (ingredient.test(key.stack)) {
+                found.keys.add(key);
+            }
+        }
+        return found.keys;
     }
 
     /**
@@ -102,33 +148,47 @@ public final class Planner {
      * Ohne sie würde die Suche in großen Modpacks tausende aussichtslose Rezepte durchprobieren.
      */
     private boolean reachable(Item item, int depth) {
-        Boolean known = reachable.get(depth).get(item);
-        if (known == null) {
-            // Erst einmal nein, damit Kreise wie Barren und Block enden.
-            reachable.get(depth).put(item, false);
-            known = index.of(item).stream().anyMatch(source -> reachable(source, depth));
-            reachable.get(depth).put(item, known);
-        }
-        return known;
-    }
-
-    private boolean reachable(RecipeIndex.Source source, int depth) {
-        return (smelter || !source.smelting()) && source.grid().stream().allMatch(in -> in.isEmpty() || reachable(in, depth));
-    }
-
-    private boolean reachable(Ingredient ingredient, int depth) {
-        Boolean known = reachableIngredients.get(depth).get(ingredient);
-        if (known == null) {
-            known = stock.entrySet().stream().anyMatch(entry -> entry.getValue() > 0 && ingredient.test(entry.getKey().stack));
-            for (ItemStack candidate : known || depth == 0 ? new ItemStack[0] : ingredient.getItems()) {
-                if (reachable(candidate.getItem(), depth - 1)) {
-                    known = true;
+        Boolean answer = reachable.get(depth).get(item);
+        if (answer == null) {
+            answer = false;
+            for (RecipeIndex.Source source : index.of(item)) {
+                if (reachable(source, depth)) {
+                    answer = true;
                     break;
                 }
             }
-            reachableIngredients.get(depth).put(ingredient, known);
+            reachable.get(depth).put(item, answer);
         }
-        return known;
+        return answer;
+    }
+
+    private boolean reachable(RecipeIndex.Source source, int depth) {
+        if (!smelter && source.smelting()) {
+            return false;
+        }
+        for (Ingredient ingredient : source.grid()) {
+            if (!ingredient.isEmpty() && !reachable(ingredient, depth)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean reachable(Ingredient ingredient, int depth) {
+        Boolean answer = reachableIngredients.get(depth).get(ingredient);
+        if (answer == null) {
+            answer = !matching(ingredient).isEmpty();
+            if (!answer && depth > 0) {
+                for (ItemStack candidate : ingredient.getItems()) {
+                    if (reachable(candidate.getItem(), depth - 1)) {
+                        answer = true;
+                        break;
+                    }
+                }
+            }
+            reachableIngredients.get(depth).put(ingredient, answer);
+        }
+        return answer;
     }
 
     /** Sucht erst ohne, dann mit immer mehr Zwischenschritten. Damit gewinnt der kürzeste Weg. */
@@ -136,19 +196,19 @@ public final class Planner {
     public Plan plan(ItemStack target, @Nullable ResourceLocation chosen) {
         for (int depth = 0; depth <= MAX_DEPTH; depth++) {
             steps = 0;
-            State start = new State(new HashMap<>(stock), new HashMap<>());
+            State state = new State(stock);
             Set<Item> path = new HashSet<>();
             path.add(target.getItem());
             for (RecipeIndex.Source source : index.of(target.getItem())) {
                 if (chosen != null && !source.holder().id().equals(chosen)) {
                     continue;
                 }
-                State done = make(source, target, true, start, depth, path);
-                if (done != null) {
-                    Plan plan = toPlan(target, done);
+                if (make(source, target, true, state, depth, path)) {
+                    Plan plan = toPlan(target, state);
                     if (plan.output > 0) {
                         return plan;
                     }
+                    state.undo(0, 0, 0);
                 }
             }
         }
@@ -176,34 +236,49 @@ public final class Planner {
         return new Plan(uses, makes, uses.isEmpty() ? 0 : output, done.crafts, done.smelts, bonus);
     }
 
-    @Nullable
-    private State make(RecipeIndex.Source source, ItemStack target, boolean exact, State before, int depth, Set<Item> path) {
-        if (++steps > MAX_STEPS || !reachable(source, depth)) {
-            return null;
+    /** Baut einmal nach diesem Rezept. Klappt es nicht, ist der Zwischenstand danach wieder der alte. */
+    private boolean make(RecipeIndex.Source source, ItemStack target, boolean exact, State state, int depth, Set<Item> path) {
+        if (steps > MAX_STEPS || !reachable(source, depth)) {
+            return false;
         }
-        State state = before.copy();
-        List<ItemStack> inputs = new ArrayList<>();
+        steps++;
+        int mark = state.mark();
+        int crafts = state.crafts;
+        int smelts = state.smelts;
+        List<ItemStack> inputs = new ArrayList<>(source.grid().size());
         for (Ingredient ingredient : source.grid()) {
             if (ingredient.isEmpty()) {
                 inputs.add(ItemStack.EMPTY);
                 continue;
             }
             ItemStack taken = take(ingredient, state);
-            if (taken == null && depth > 0) {
-                State helped = help(ingredient, state, depth - 1, path);
-                if (helped != null) {
-                    state = helped;
-                    taken = take(ingredient, state);
-                }
+            if (taken == null && depth > 0 && help(ingredient, state, depth - 1, path)) {
+                taken = take(ingredient, state);
             }
             if (taken == null) {
-                return null;
+                state.undo(mark, crafts, smelts);
+                return false;
             }
             inputs.add(taken);
         }
-        ItemStack result = assemble(source, inputs, state);
-        boolean right = exact ? ItemStack.isSameItemSameComponents(result, target) : result.is(target.getItem());
-        return result.isEmpty() || !right ? null : state;
+        ItemStack result;
+        try {
+            result = assemble(source, inputs, state);
+        } catch (RuntimeException e) {
+            // Ein fremdes Rezept, das nur an seiner eigenen Werkbank funktioniert, darf die Stadt nicht mitreißen.
+            result = ItemStack.EMPTY;
+        }
+        if (result.isEmpty() || !(exact ? ItemStack.isSameItemSameComponents(result, target) : result.is(target.getItem()))) {
+            state.undo(mark, crafts, smelts);
+            return false;
+        }
+        return true;
+    }
+
+    private void put(State state, ItemStack stack) {
+        Key key = new Key(stack.copyWithCount(1));
+        learn(key);
+        state.add(state.have, key, stack.getCount());
     }
 
     private ItemStack assemble(RecipeIndex.Source source, List<ItemStack> inputs, State state) {
@@ -216,7 +291,7 @@ public final class Planner {
             result = cooking.assemble(input, level.registryAccess());
             state.smelts++;
             if (!result.isEmpty() && (inputs.getFirst().is(Tags.Items.RAW_MATERIALS) || inputs.getFirst().is(Tags.Items.ORES))) {
-                state.bonus.merge(new Key(result.copyWithCount(1)), result.getCount(), Integer::sum);
+                state.add(state.bonus, new Key(result.copyWithCount(1)), result.getCount());
             }
         } else {
             CraftingRecipe recipe = (CraftingRecipe) source.holder().value();
@@ -228,84 +303,106 @@ public final class Planner {
             NonNullList<ItemStack> rest = recipe.getRemainingItems(input);
             for (ItemStack stack : rest) {
                 if (!stack.isEmpty()) {
-                    state.add(stack, stack.getCount());
+                    put(state, stack);
                 }
             }
             state.crafts++;
         }
         if (!result.isEmpty()) {
-            state.add(result, result.getCount());
+            put(state, result);
         }
         return result;
     }
 
     /** Nimmt das Passende, von dem am meisten da ist. */
     @Nullable
-    private static ItemStack take(Ingredient ingredient, State state) {
+    private ItemStack take(Ingredient ingredient, State state) {
         Key best = null;
         int most = 0;
-        for (Map.Entry<Key, Integer> entry : state.have.entrySet()) {
-            if (entry.getValue() > most && ingredient.test(entry.getKey().stack)) {
-                best = entry.getKey();
-                most = entry.getValue();
+        for (Key key : matching(ingredient)) {
+            int count = state.have.getOrDefault(key, 0);
+            if (count > most) {
+                best = key;
+                most = count;
             }
         }
         if (best == null) {
             return null;
         }
-        state.have.put(best, most - 1);
+        state.add(state.have, best, -1);
         return best.stack.copy();
     }
 
-    @Nullable
-    private State help(Ingredient ingredient, State state, int depth, Set<Item> path) {
+    private boolean help(Ingredient ingredient, State state, int depth, Set<Item> path) {
         for (ItemStack candidate : ingredient.getItems()) {
-            if (!path.add(candidate.getItem())) {
+            if (!reachable(candidate.getItem(), depth) || !path.add(candidate.getItem())) {
                 continue;
             }
             try {
                 for (RecipeIndex.Source source : index.of(candidate.getItem())) {
-                    State made = make(source, candidate, false, state, depth, path);
-                    if (made != null) {
-                        return made;
+                    if (make(source, candidate, false, state, depth, path)) {
+                        return true;
                     }
                 }
             } finally {
                 path.remove(candidate.getItem());
             }
         }
-        return null;
+        return false;
     }
 
-    /** Die erste Zutat, die weder da ist noch gebaut werden kann, als Beispiel zum Anzeigen. */
+    /**
+     * Was für das Rezept fehlt, dem am wenigsten fehlt, als Beispiel zum Anzeigen. Es gibt in großen Modpacks oft
+     * viele Rezepte, und das naheliegende soll gewinnen.
+     */
     public ItemStack missing(ItemStack target, @Nullable ResourceLocation chosen) {
+        ItemStack best = ItemStack.EMPTY;
+        double fewest = Double.MAX_VALUE;
+        steps = 0;
         for (RecipeIndex.Source source : index.of(target.getItem())) {
             if (chosen != null && !source.holder().id().equals(chosen) || source.smelting() && !smelter) {
                 continue;
             }
-            State state = new State(new HashMap<>(stock), new HashMap<>());
+            State state = new State(stock);
             Set<Item> path = new HashSet<>();
             path.add(target.getItem());
+            ItemStack first = ItemStack.EMPTY;
+            int needed = 0;
+            int lacking = 0;
             for (Ingredient ingredient : source.grid()) {
-                if (ingredient.isEmpty() || take(ingredient, state) != null) {
+                if (ingredient.isEmpty()) {
                     continue;
                 }
-                steps = 0;
-                State helped = help(ingredient, state, 2, path);
-                if (helped == null) {
-                    ItemStack[] options = ingredient.getItems();
-                    return options.length == 0 ? ItemStack.EMPTY : options[0].copyWithCount(1);
+                needed++;
+                if (take(ingredient, state) != null || help(ingredient, state, 2, path) && take(ingredient, state) != null) {
+                    continue;
                 }
-                state = helped;
-                take(ingredient, state);
+                lacking++;
+                ItemStack[] options = ingredient.getItems();
+                if (first.isEmpty() && options.length > 0) {
+                    first = options[0].copyWithCount(1);
+                }
+            }
+            if (!first.isEmpty() && (double) lacking / needed < fewest) {
+                fewest = (double) lacking / needed;
+                best = first;
             }
         }
-        return ItemStack.EMPTY;
+        return best;
     }
 
-    /** Ob dieser Gegenstand nur aus dem Ofen kommt. */
-    public boolean onlySmelted(ItemStack target) {
-        List<RecipeIndex.Source> sources = index.of(target.getItem());
-        return !sources.isEmpty() && sources.stream().allMatch(RecipeIndex.Source::smelting);
+    /** Ob das Material für diesen Gegenstand wohl da ist, höchstens über einen Zwischenschritt wie Bretter. Zählt keine Mengen. */
+    public boolean seemsPossible(Item item) {
+        return reachable(item, 1);
+    }
+
+    /** Ob dieser Gegenstand normalerweise aus dem Ofen kommt. */
+    public boolean usuallySmelted(ItemStack target, @Nullable ResourceLocation chosen) {
+        for (RecipeIndex.Source source : index.of(target.getItem())) {
+            if (chosen == null || source.holder().id().equals(chosen)) {
+                return source.smelting();
+            }
+        }
+        return false;
     }
 }
