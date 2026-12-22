@@ -1,9 +1,10 @@
 import { generateCave, fallbackCave, checkCave, parseSeed, type CaveGenParams } from '../src/logic/caveGen';
 import { allFloorConnected, floorDistance, isFloor, parseCave, type CaveMap } from '../src/logic/cave';
 
-// bis Task 2 lokal; danach LAYERS[n].cave
-const L1: CaveGenParams = { width: 64, height: 44, fill: 0.45, smoothSteps: 5, pillars: 0, veins: 6 };
-const L2: CaveGenParams = { width: 84, height: 56, fill: 0.45, smoothSteps: 5, pillars: 10, veins: 8 };
+import { LAYERS } from '../src/logic/layers';
+
+const L1: CaveGenParams = LAYERS[1].cave;
+const L2: CaveGenParams = LAYERS[2].cave;
 
 test('500 Seeds Schicht 1 und 2 erfüllen alle Regeln', () => {
   for (const p of [L1, L2]) {

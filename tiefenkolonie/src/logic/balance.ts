@@ -11,6 +11,13 @@ export const BALANCE = {
     hp: 3000, speed: 70, contactDps: 25, burstIntervalMs: 3000,
     burstCount: 12, shotDamage: 12, shotSpeed: 220, oreDrop: 25,
   },
+  panzerkaefer: { hp: 120, speed: 50, contactDps: 12, xp: 4 },
+  splitterflieger: { hp: 8, speed: 170, contactDps: 6, xp: 1, swarmMin: 5, swarmMax: 8, swarmEveryMs: 20000, swarmEveryLateMs: 12000, warnMs: 1000 },
+  koenigin: {
+    hp: 6000, speed: 55, contactDps: 30, xp: 0, oreDrop: 40, glowDrop: 15,
+    pillarIntervalMs: 8000, pillarMin: 3, pillarMax: 4, pillarWarnMs: 1000, pillarLifeMs: 10000,
+    beamIntervalMs: 5000, beamAimMs: 1000, beamDamage: 35, beamHalfWidth: 18, beamLen: 900,
+  },
   classes: {
     soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false },
     ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false },
@@ -29,7 +36,7 @@ export const BALANCE = {
   drone: { intervalMs: 800, range: 300, damage: 6 },
   ore: { mineSeconds: 2, orePerVein: 5, xpPerVein: 6, mineRange: 48, respawnSeconds: 40, maxVeins: 6, respawnMinDistance: 200 },
   elevator: { extractSeconds: 3 },
-  spawner: { maxAlive: 300, minSpawnDistance: 400 },
+  spawner: { minSpawnDistance: 400 },
   loot: { deathKeepRatio: 0.5 },
 } as const;
 
