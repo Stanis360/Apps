@@ -10,7 +10,7 @@ import { ZONES, type ZoneId } from '../logic/baseMap';
 const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
 const LATER: StockItem[] = ['stahl'];
-const CARD_W = 150, CARD_H = 84, CARD_GAP = 8;
+const CARD_W = 118, CARD_H = 84, CARD_GAP = 6;
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
 export class BaseHudScene extends Phaser.Scene {
@@ -20,6 +20,7 @@ export class BaseHudScene extends Phaser.Scene {
   private stockIcons = new Map<StockItem, Phaser.GameObjects.Image>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
   private buttons = new Map<string, Phaser.GameObjects.Text>();
+  private powerText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
   private hintTween?: Phaser.Tweens.Tween;
   private hoverText!: Phaser.GameObjects.Text;
@@ -69,18 +70,22 @@ export class BaseHudScene extends Phaser.Scene {
       const x = w / 2 - total / 2 + CARD_W / 2 + i * (CARD_W + CARD_GAP);
       const c = this.add.container(x, h - CARD_H / 2 - 10);
       const g = this.add.graphics();
-      const icon = this.add.image(-CARD_W / 2 + 32, 4, `b-${kind}`).setScale(BUILD[kind].size === 2 ? 0.66 : 1.2);
-      const key = this.add.text(-CARD_W / 2 + 8, -CARD_H / 2 + 4, `${i + 1}`, textStyle(16, '#ffe14d'));
-      const two = T.base.cardNames[kind];
-      const cu = BUILD[kind].cost.kupferbarren ?? 0;
-      const name = this.add.text(-CARD_W / 2 + 58, two ? -17 : cu ? -14 : -10, two ?? T.base.names[kind], { ...textStyle(15), lineSpacing: -2 }).setOrigin(0, 0.5);
-      const cost = this.add.text(-CARD_W / 2 + 58, cu ? (two ? 21 : 14) : 16, T.base.cost(BUILD[kind].cost.eisenbarren ?? 0, cu), { ...textStyle(12, '#d6c8ff'), lineSpacing: -3 }).setOrigin(0, 0.5);
-      c.add([g, icon, key, name, cost]);
+      const icon = this.add.image(-10, -12, `b-${kind}`).setScale(BUILD[kind].size === 2 ? 0.66 : 1.2);
+      const key = this.add.text(-CARD_W / 2 + 7, -CARD_H / 2 + 4, `${(i + 1) % 10}`, textStyle(16, '#ffe14d'));
+      const name = this.add.text(0, 27, T.base.names[kind], textStyle(12)).setOrigin(0.5);
+      c.add([g, icon, key, name]);
+      // Kosten rechts neben dem Bild: Symbol und Zahl je Sorte
+      const cost = Object.entries(BUILD[kind].cost) as [StockItem, number][];
+      cost.forEach(([item, n], k) => {
+        const y = -12 + (k - (cost.length - 1) / 2) * 20;
+        c.add([this.add.image(24, y, `i-${item}`).setScale(0.9), this.add.text(34, y, `${n}`, textStyle(13, '#d6c8ff')).setOrigin(0, 0.5)]);
+      });
       c.setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true });
       c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.base.toggleSelect(kind); });
       this.cards.push({ kind, g, c });
     });
 
+    this.powerText = this.add.text(14, HUD_TOP + 10, '', { ...textStyle(18, '#ffe14d'), backgroundColor: '#1b1230e6', padding: { x: 10, y: 6 }, strokeThickness: 0 }).setVisible(false);
     this.hintText = this.add.text(w / 2, h - HUD_BOTTOM - 40, '', textStyle(24)).setOrigin(0.5).setAlpha(0);
     this.hoverText = this.add.text(0, 0, '', { ...textStyle(16), backgroundColor: '#1b1230e6', padding: { x: 10, y: 8 }, lineSpacing: 4, strokeThickness: 0, wordWrap: { width: 480 } })
       .setVisible(false).setDepth(10);
@@ -157,6 +162,8 @@ export class BaseHudScene extends Phaser.Scene {
       this.gearText.setText(gear).setX(x);
       if (x + this.gearText.width <= limit) break;
     }
+    // Strom: verfügbar / gebraucht, rot bei Mangel
+    this.powerText.setVisible(f.hasPowerPlant()).setText(T.base.power.hud(f.powerCap, f.powerNeed)).setColor(f.powerCap < f.powerNeed ? '#ff6b6b' : '#ffe14d');
     left?.setText(T.stars.button(pendingStars(host().prestige)));
     this.drawCards();
   }
@@ -183,6 +190,11 @@ export class BaseHudScene extends Phaser.Scene {
   stockLabel(item: StockItem) {
     const t = this.stockTexts.get(item);
     return t ? { text: t.text, color: t.style.color } : null;
+  }
+
+  /** Text und Farbe der Strom-Anzeige, falls sichtbar (für den Rauchtest). */
+  powerLabel() {
+    return this.powerText.visible ? { text: this.powerText.text, color: this.powerText.style.color } : null;
   }
 
   /** Text der Info beim Darüberfahren, falls sichtbar (für den Rauchtest). */
