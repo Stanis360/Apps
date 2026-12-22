@@ -45,24 +45,22 @@
     },
     {
       "items": [
-        "minecraft:diamond_block"
+        "minecraft:amethyst_block"
       ],
-      "weight": 0.05,
-      "level": 4
+      "weight": 1
     },
     {
       "items": [
-        "minecraft:nether_star"
+        "minecraft:white_wool"
       ],
-      "weight": 0.01,
-      "level": 5
+      "weight": 2
     },
     {
       "items": [
-        "#c:raw_materials/allthemodium"
+        "minecraft:experience_bottle"
       ],
-      "weight": 0.03,
-      "level": 5
+      "weight": 0.6,
+      "level": 3
     }
   ]
 }

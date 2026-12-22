@@ -5,13 +5,30 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.EmptyBlockGetter;
+import net.minecraft.world.level.block.AzaleaBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DeadBushBlock;
+import net.minecraft.world.level.block.DoublePlantBlock;
+import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.PinkPetalsBlock;
+import net.minecraft.world.level.block.RootsBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.SnowLayerBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TallGrassBlock;
+import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /**
  * Baut Inseln aus Art, Größe und Startzahl. Gelände und Pflanzen hängen nur von der Stelle ab, nicht von der Größe.
@@ -56,13 +73,13 @@ final class IslandBuilder {
             double[] s = SLOTS[i];
             // Auch Plätze, die noch nicht dran sind, verbrauchen Zufall. Sonst ändern sich beim Wachsen die alten.
             int small = random.nextInt(2);
-            boolean big = i == 2 || i > 2 && random.nextFloat() < 0.45f;
+            boolean big = i == 2 || i == 4;
             double angle = Math.toRadians(s[1]);
             int x = (int) Math.round(Math.sin(angle) * s[0]);
             int z = (int) Math.round(Math.cos(angle) * s[0]);
             if (s[3] <= island.size()) {
                 int y = kind == IslandKind.OCEAN ? OCEAN_FLOOR : (int) Math.round(hills(x, z));
-                slots.add(new Slot(x, y, z, s[2], big ? 2 : i == 1 ? 1 - slots.getFirst().landmark : small));
+                slots.add(new Slot(x, y, z, s[2], big ? 2 : i % 2 == 1 && i < 4 ? 1 - slots.getFirst().landmark : small));
             }
         }
         terrain();
@@ -79,6 +96,7 @@ final class IslandBuilder {
         plants();
         BlockPos anchor = anchor();
         seal();
+        while (settle()) { }
         c.connect();
         animals();
         return new IslandTemplate(c.blocks, List.copyOf(c.chests), List.copyOf(spawns),
@@ -115,6 +133,73 @@ final class IslandBuilder {
                 }
             }
         }
+    }
+
+    /** Räumt weg, was im Spiel bei der ersten Berührung abfallen würde. Meldet, ob sich etwas geändert hat. */
+    private boolean settle() {
+        boolean changed = false;
+        for (long key : c.blocks.keySet().toLongArray()) {
+            BlockState state = c.blocks.get(key);
+            int x = BlockPos.getX(key);
+            int y = BlockPos.getY(key);
+            int z = BlockPos.getZ(key);
+            if (state == null) {
+                continue;
+            }
+            BlockState below = c.get(x, y - 1, z);
+            BlockState above = c.get(x, y + 1, z);
+            if (state.is(Blocks.FARMLAND) || state.is(Blocks.DIRT_PATH)) {
+                if (above.isSolid()) {
+                    c.set(x, y, z, Blocks.DIRT);
+                    changed = true;
+                }
+                continue;
+            }
+            if (state.getBlock() instanceof LanternBlock && state.getValue(LanternBlock.HANGING) && above.getBlock() instanceof SlabBlock
+                    && above.getValue(SlabBlock.TYPE) == SlabType.TOP) {
+                c.set(x, y + 1, z, above.setValue(SlabBlock.TYPE, SlabType.DOUBLE));
+                continue;
+            }
+            if (!holds(state, below, above, x, y, z)) {
+                c.set(x, y, z, Canvas.AIR);
+                changed = true;
+            }
+        }
+        return changed;
+    }
+
+    private boolean holds(BlockState state, BlockState below, BlockState above, int x, int y, int z) {
+        Block block = state.getBlock();
+        if (block instanceof LanternBlock) {
+            return state.getValue(LanternBlock.HANGING) ? !above.isAir() : !below.isAir() && !below.is(Blocks.SCULK_VEIN);
+        }
+        if (block instanceof SnowLayerBlock) {
+            return below.canOcclude() && !below.is(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON) && !(below.getBlock() instanceof StairBlock)
+                    || below.getBlock() instanceof LeavesBlock;
+        }
+        if (state.is(Blocks.BAMBOO)) {
+            return below.is(Blocks.BAMBOO) || below.is(BlockTags.BAMBOO_PLANTABLE_ON);
+        }
+        if (block instanceof VineBlock) {
+            BlockState up = above.getBlock() instanceof VineBlock ? above : Canvas.AIR;
+            return Direction.Plane.HORIZONTAL.stream().filter(d -> state.getValue(VineBlock.getPropertyForFace(d))).allMatch(d -> {
+                BlockState wall = c.get(x + d.getStepX(), y, z + d.getStepZ());
+                return wall.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) || !up.isAir() && up.getValue(VineBlock.getPropertyForFace(d));
+            });
+        }
+        boolean upper = state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER;
+        if (block instanceof DoublePlantBlock && upper) {
+            return below.is(block);
+        }
+        boolean plant = block instanceof TallGrassBlock || block instanceof FlowerBlock || block instanceof DoublePlantBlock || block instanceof PinkPetalsBlock
+                || block instanceof RootsBlock || block instanceof AzaleaBlock || block instanceof DeadBushBlock;
+        if (!plant || !state.getFluidState().isEmpty()) {
+            return true;
+        }
+        return below.is(BlockTags.DIRT) || below.is(Blocks.FARMLAND)
+                || block instanceof RootsBlock && (below.is(BlockTags.NYLIUM) || below.is(Blocks.SOUL_SOIL))
+                || block instanceof AzaleaBlock && below.is(Blocks.CLAY)
+                || block instanceof DeadBushBlock && below.is(BlockTags.DEAD_BUSH_MAY_PLACE_ON);
     }
 
     // ---------------------------------------------------------------- Zufall je Stelle
@@ -240,7 +325,7 @@ final class IslandBuilder {
                     : ore < 0.03 ? Blocks.COAL_ORE.defaultBlockState() : ore < 0.05 ? Blocks.COPPER_ORE.defaultBlockState()
                     : pick(x, mix, 9, Blocks.STONE, Blocks.STONE, Blocks.STONE, Blocks.ANDESITE, Blocks.COBBLESTONE);
             case DESERT -> depth < 2 && total >= 3 ? Blocks.SAND.defaultBlockState() : depth < total * 0.55 || total < 3 ? Blocks.SANDSTONE.defaultBlockState()
-                    : ore < 0.04 ? Blocks.GOLD_ORE.defaultBlockState() : pick(x, mix, 9, Blocks.SANDSTONE, Blocks.STONE, Blocks.STONE, Blocks.GRANITE);
+                    : ore < 0.015 ? Blocks.GOLD_ORE.defaultBlockState() : pick(x, mix, 9, Blocks.SANDSTONE, Blocks.STONE, Blocks.STONE, Blocks.GRANITE);
             case SNOW -> depth == 0 ? Blocks.SNOW_BLOCK.defaultBlockState() : depth < 3 ? pick(x, mix, 9, Blocks.SNOW_BLOCK, Blocks.DIRT)
                     : ore < 0.04 ? Blocks.LAPIS_ORE.defaultBlockState() : pick(x, mix, 9, Blocks.STONE, Blocks.STONE, Blocks.PACKED_ICE, Blocks.DIORITE);
             case JUNGLE -> depth == 0 ? noise(x / 4.0, z / 4.0, 10) > 0.68 ? Blocks.PODZOL.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState()
@@ -248,7 +333,7 @@ final class IslandBuilder {
             case MUSHROOM -> depth == 0 ? Blocks.MYCELIUM.defaultBlockState() : depth < 3 ? Blocks.DIRT.defaultBlockState()
                     : ore < 0.03 ? Blocks.REDSTONE_ORE.defaultBlockState() : pick(x, mix, 9, Blocks.STONE, Blocks.STONE, Blocks.GRANITE, Blocks.TUFF);
             case CHERRY -> depth == 0 ? Blocks.GRASS_BLOCK.defaultBlockState() : depth < 3 ? Blocks.DIRT.defaultBlockState()
-                    : ore < 0.02 ? Blocks.EMERALD_ORE.defaultBlockState() : pick(x, mix, 9, Blocks.STONE, Blocks.STONE, Blocks.CALCITE, Blocks.DIORITE);
+                    : ore < 0.008 ? Blocks.EMERALD_ORE.defaultBlockState() : pick(x, mix, 9, Blocks.STONE, Blocks.STONE, Blocks.CALCITE, Blocks.DIORITE);
             case CAVE -> depth == 0 ? Blocks.MOSS_BLOCK.defaultBlockState() : depth < 2 ? pick(x, mix, 9, Blocks.CLAY, Blocks.MOSS_BLOCK)
                     : ore < 0.05 ? Blocks.AMETHYST_BLOCK.defaultBlockState() : pick(x, mix, 9, Blocks.DRIPSTONE_BLOCK, Blocks.TUFF, Blocks.DEEPSLATE, Blocks.CALCITE);
             case NETHER -> {
@@ -258,10 +343,10 @@ final class IslandBuilder {
                         : depth > total * 0.6 ? pick(x, mix, 9, Blocks.BLACKSTONE, Blocks.NETHERRACK, Blocks.BASALT, Blocks.MAGMA_BLOCK) : Blocks.NETHERRACK.defaultBlockState();
             }
             case MESA -> depth == 0 ? total >= 3 ? Blocks.RED_SAND.defaultBlockState() : Blocks.RED_SANDSTONE.defaultBlockState()
-                    : ore < 0.03 ? Blocks.GOLD_ORE.defaultBlockState() : band(y);
+                    : ore < 0.015 ? Blocks.GOLD_ORE.defaultBlockState() : band(y);
             case END -> dice(x, mix, 9) < 0.015 && depth > 2 ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.END_STONE.defaultBlockState();
             case DEEP -> depth == 0 && noise(x / 3.5, z / 3.5, 12) > 0.45 ? Blocks.SCULK.defaultBlockState()
-                    : ore < 0.03 ? Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState() : ore < 0.06 ? Blocks.DEEPSLATE_REDSTONE_ORE.defaultBlockState()
+                    : ore < 0.002 ? Blocks.DEEPSLATE_DIAMOND_ORE.defaultBlockState() : ore < 0.03 ? Blocks.DEEPSLATE_REDSTONE_ORE.defaultBlockState()
                     : pick(x, mix, 9, Blocks.DEEPSLATE, Blocks.DEEPSLATE, Blocks.COBBLED_DEEPSLATE, Blocks.TUFF);
             case SKY -> depth == 0 ? ModContent.SKY_GRASS.get().defaultBlockState()
                     : depth > total * 0.55 || in < 0.12 ? ModContent.CLOUD.get().defaultBlockState()

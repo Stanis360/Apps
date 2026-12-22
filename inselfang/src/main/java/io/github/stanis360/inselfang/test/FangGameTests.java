@@ -20,6 +20,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -32,10 +33,14 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.EmptyBlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -293,8 +298,8 @@ public final class FangGameTests {
                     if (openLiquid(t)) {
                         problems.add(name + "Flüssigkeit am Rand");
                     }
-                    if (!reachable(t)) {
-                        problems.add(name + "Herz liegt eingemauert");
+                    if (!walkable(t)) {
+                        problems.add(name + "kein Weg vom Anker zum Herzen in " + kind.landmarks.get(t.sites.get(island.heartSlot()).landmark()).id());
                     }
                 }
             }
@@ -319,26 +324,75 @@ public final class FangGameTests {
         });
     }
 
-    /** Vom Himmel aus durch begehbare Blöcke bis neben das Herz. */
-    private static boolean reachable(IslandTemplate t) {
-        List<BlockPos> open = new ArrayList<>(List.of(t.heart));
+    private static boolean passable(IslandTemplate t, BlockPos pos) {
+        BlockState state = t.blocks.get(pos.asLong());
+        return state == null || climbable(t, pos) || state.getBlock() instanceof DoorBlock || state.getBlock() instanceof TrapDoorBlock
+                || state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).max(Direction.Axis.Y) < 0.6;
+    }
+
+    private static boolean climbable(IslandTemplate t, BlockPos pos) {
+        BlockState state = t.blocks.get(pos.asLong());
+        return state != null && (state.is(Blocks.LADDER) || state.is(Blocks.SCAFFOLDING) || !state.getFluidState().isEmpty());
+    }
+
+    /** Zu Fuß vom Anker in Reichweite des Herzens: Stufen, Leitern, Schwimmen und kleine Sprünge nach unten. */
+    private static boolean walkable(IslandTemplate t) {
+        List<BlockPos> open = new ArrayList<>(List.of(t.anchor.above()));
         Set<BlockPos> seen = new HashSet<>(open);
-        for (int i = 0; i < open.size() && i < 60000; i++) {
+        for (int i = 0; i < open.size(); i++) {
             BlockPos pos = open.get(i);
-            if (pos.getY() > t.maxY || Math.abs(pos.getX()) > 26 || Math.abs(pos.getZ()) > 26) {
+            if (pos.closerThan(t.heart, 3)) {
                 return true;
             }
-            for (Direction direction : Direction.values()) {
-                BlockPos next = pos.relative(direction);
-                BlockState state = t.blocks.get(next.asLong());
-                boolean passable = state == null || !state.isSolid() || state.getBlock() instanceof LiquidBlock
-                        || state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock || state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock;
-                if (passable && seen.add(next)) {
-                    open.add(next);
+            List<BlockPos> next = new ArrayList<>();
+            boolean holds = !passable(t, pos.below()) || climbable(t, pos) || climbable(t, pos.below());
+            if (!holds) {
+                next.add(pos.below());
+            } else {
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    next.add(pos.relative(side));
+                    if (passable(t, pos.above(2))) {
+                        next.add(pos.relative(side).above());
+                    }
+                }
+                if (climbable(t, pos)) {
+                    next.add(pos.above());
+                }
+                next.add(pos.below());
+            }
+            for (BlockPos to : next) {
+                if (to.getY() >= t.minY && passable(t, to) && passable(t, to.above()) && seen.add(to)) {
+                    open.add(to);
                 }
             }
         }
         return false;
+    }
+
+    /** Nichts darf abfallen, sobald jemand daneben einen Block ändert. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void everythingHasSupport(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        BlockPos center = place(helper, 8, 1).berth();
+        Set<String> problems = new TreeSet<>();
+        for (IslandKind kind : IslandKind.values()) {
+            for (int seed = 0; seed < 4; seed++) {
+                IslandTemplate t = IslandTemplate.of(new Island(kind, 5, Rarity.COMMON, seed * 7919L), 0, Direction.NORTH);
+                t.buildOrder().forEach(c -> level.setBlock(center.offset(c.pos()), c.state(), Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS));
+                for (IslandTemplate.Cell cell : t.buildOrder()) {
+                    BlockPos pos = center.offset(cell.pos());
+                    boolean falls = cell.state().getBlock() instanceof FallingBlock && FallingBlock.isFree(level.getBlockState(pos.below()));
+                    if (falls || !cell.state().canSurvive(level, pos)) {
+                        problems.add(kind.id() + ": " + BuiltInRegistries.BLOCK.getKey(cell.state().getBlock()).getPath() + " auf "
+                                + BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos.below()).getBlock()).getPath());
+                    }
+                }
+                t.buildOrder().forEach(c -> level.setBlock(center.offset(c.pos()), Blocks.AIR.defaultBlockState(), Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS));
+            }
+        }
+        problems.forEach(p -> LogUtils.getLogger().error("Bauplan {}", p));
+        helper.assertTrue(problems.isEmpty(), problems.size() + " Probleme");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

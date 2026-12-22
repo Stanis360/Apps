@@ -28,7 +28,8 @@
       "items": [
         "minecraft:diamond"
       ],
-      "weight": 0.5
+      "weight": 0.05,
+      "level": 3
     },
     {
       "items": [
@@ -50,13 +51,6 @@
       ],
       "weight": 0.1,
       "level": 4
-    },
-    {
-      "items": [
-        "minecraft:netherite_scrap"
-      ],
-      "weight": 0.05,
-      "level": 5
     }
   ]
 }

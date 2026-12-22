@@ -32,24 +32,27 @@
     },
     {
       "items": [
-        "#c:raw_materials/osmium"
+        "minecraft:white_terracotta"
       ],
-      "weight": 2,
-      "level": 2
+      "weight": 2
     },
     {
       "items": [
-        "#c:raw_materials/tin"
+        "minecraft:orange_terracotta"
       ],
-      "weight": 2,
-      "level": 2
+      "weight": 2
     },
     {
       "items": [
-        "#c:raw_materials/lead"
+        "minecraft:red_sandstone"
       ],
-      "weight": 1.5,
-      "level": 3
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:acacia_log"
+      ],
+      "weight": 3
     },
     {
       "items": [
@@ -60,16 +63,9 @@
     },
     {
       "items": [
-        "#c:raw_materials/uranium"
-      ],
-      "weight": 1,
-      "level": 4
-    },
-    {
-      "items": [
         "minecraft:gold_block"
       ],
-      "weight": 0.1,
+      "weight": 0.05,
       "level": 5
     }
   ]

@@ -273,11 +273,11 @@ YIELDS = {
     'ocean': [('kelp', 5), ('prismarine_shard', 5), ('prismarine_crystals', 3), ('ink_sac', 3), ('cod', 2), ('salmon', 2), ('sea_pickle', 1), ('tube_coral_block', .7), ('brain_coral_block', .7), ('bubble_coral_block', .7), ('fire_coral_block', .7), ('horn_coral_block', .7), ('sponge', .5, 3), ('turtle_scute', .3, 3), ('nautilus_shell', .15, 4), ('heart_of_the_sea', .01, 6)],
     'cave': [('amethyst_shard', 5), ('dripstone_block', 3), ('pointed_dripstone', 2), ('moss_block', 3), ('clay_ball', 6), ('glow_berries', 2), ('glow_ink_sac', 1), ('calcite', 2), ('tuff', 2), ('#c:gems/certus_quartz', 2, 2), ('ae2:sky_stone_block', 2, 2), ('#c:gems/fluorite', 1, 3), ('spore_blossom', .1, 4)],
     'village': [('bread', 3), ('emerald', 1.5), ('paper', 3), ('book', 1), ('bricks', 3), ('stone_bricks', 4), ('glass', 2), ('iron_nugget', 4), ('experience_bottle', .4, 3), ('ender_pearl', .3, 3), ('name_tag', .1, 4), ('emerald_block', .2, 5)],
-    'nether': [('netherrack', 6), ('quartz', 6), ('glowstone_dust', 4), ('nether_wart', 3), ('soul_sand', 3), ('magma_cream', 1), ('crimson_stem', 2), ('warped_stem', 2), ('basalt', 2), ('blackstone', 2), ('blaze_rod', 1, 2), ('ghast_tear', .2, 4), ('ancient_debris', .04, 5), ('wither_skeleton_skull', .02, 6)],
-    'mesa': [('terracotta', 7), ('red_sand', 6), ('raw_gold', 2), ('raw_copper', 2), ('coal', 3), ('#c:raw_materials/osmium', 2, 2), ('#c:raw_materials/tin', 2, 2), ('#c:raw_materials/lead', 1.5, 3), ('armadillo_scute', .3, 3), ('#c:raw_materials/uranium', 1, 4), ('gold_block', .1, 5)],
+    'nether': [('netherrack', 6), ('quartz', 6), ('glowstone_dust', 4), ('nether_wart', 3), ('soul_sand', 3), ('magma_cream', 1), ('crimson_stem', 2), ('warped_stem', 2), ('basalt', 2), ('blackstone', 2), ('blaze_rod', 1, 2), ('ghast_tear', .05, 4), ('ancient_debris', .01, 5)],
+    'mesa': [('terracotta', 7), ('red_sand', 6), ('raw_gold', 2), ('raw_copper', 2), ('coal', 3), ('white_terracotta', 2), ('orange_terracotta', 2), ('red_sandstone', 2), ('acacia_log', 3), ('armadillo_scute', .3, 3), ('gold_block', .05, 5)],
     'end': [('end_stone', 7), ('ender_pearl', 3), ('chorus_fruit', 3), ('obsidian', 3), ('purpur_block', 2), ('end_rod', .7), ('shulker_shell', .3, 2), ('dragon_breath', .4, 3), ('ender_eye', .5, 3), ('elytra', .004, 6)],
-    'deep': [('sculk', 4), ('cobbled_deepslate', 6), ('redstone', 4), ('experience_bottle', 1), ('diamond', .5), ('echo_shard', .15, 2), ('sculk_catalyst', .15, 3), ('sculk_shrieker', .1, 4), ('netherite_scrap', .05, 5)],
-    'sky': [(f'{MOD}:sky_crystal', 4), (f'{MOD}:cloud', 5), ('phantom_membrane', 1), ('feather', 3), (f'{MOD}:shard', .8), ('wind_charge', 1.5), ('breeze_rod', .4, 2), ('diamond_block', .05, 4), ('nether_star', .01, 5), ('#c:raw_materials/allthemodium', .03, 5)],
+    'deep': [('sculk', 4), ('cobbled_deepslate', 6), ('redstone', 4), ('experience_bottle', 1), ('diamond', .05, 3), ('echo_shard', .15, 2), ('sculk_catalyst', .15, 3), ('sculk_shrieker', .1, 4)],
+    'sky': [(f'{MOD}:sky_crystal', 4), (f'{MOD}:cloud', 5), ('phantom_membrane', 1), ('feather', 3), (f'{MOD}:shard', .8), ('wind_charge', 1.5), ('breeze_rod', .4, 2), ('amethyst_block', 1), ('white_wool', 2), ('experience_bottle', .6, 3)],
 }
 FLUIDS = {'ocean': 'minecraft:water', 'nether': 'minecraft:lava'}
 full = lambda i: i if ':' in i else 'minecraft:' + i
@@ -298,11 +298,11 @@ LOOT = {
     'ocean': ('shipwreck_supply', 'buried_treasure', ['nautilus_shell', 'prismarine_crystals', 'sponge', 'tropical_fish_bucket'], ['trident', 'heart_of_the_sea', 'turtle_egg']),
     'cave': ('abandoned_mineshaft', 'simple_dungeon', ['amethyst_shard', 'glow_berries', 'spore_blossom', 'raw_iron_block', 'big_dripleaf'], ['axolotl_bucket', 'music_disc_5', 'diamond']),
     'village': ('village/village_weaponsmith', 'woodland_mansion', ['emerald', 'book', 'bell', 'bread', 'saddle'], ['villager_spawn_egg', 'totem_of_undying', 'emerald_block']),
-    'nether': ('nether_bridge', 'bastion_treasure', ['gold_block', 'blaze_rod', 'nether_wart', 'crying_obsidian', 'quartz_block'], ['netherite_upgrade_smithing_template', 'ancient_debris', 'wither_skeleton_skull']),
+    'nether': ('nether_bridge', 'bastion_treasure', ['gold_block', 'blaze_rod', 'nether_wart', 'crying_obsidian', 'quartz_block'], ['netherite_upgrade_smithing_template', 'piglin_head', 'music_disc_pigstep']),
     'mesa': ('abandoned_mineshaft', 'trial_chambers/reward', ['raw_gold_block', 'powered_rail', 'acacia_sapling', 'diamond'], ['heavy_core', 'trial_key', 'armadillo_spawn_egg']),
     'end': ('end_city_treasure', 'end_city_treasure', ['ender_pearl', 'chorus_flower', 'shulker_shell', 'dragon_breath'], ['elytra', 'dragon_head', 'end_crystal']),
     'deep': ('ancient_city', 'ancient_city', ['echo_shard', 'sculk_catalyst', 'experience_bottle', 'soul_lantern'], ['recovery_compass', 'music_disc_5', 'ward_armor_trim_smithing_template']),
-    'sky': ('trial_chambers/reward_rare', 'trial_chambers/reward_ominous', [f'{MOD}:sky_crystal', 'breeze_rod', 'phantom_membrane', 'wind_charge'], ['nether_star', 'allay_spawn_egg', 'heavy_core']),
+    'sky': ('trial_chambers/reward_rare', 'trial_chambers/reward_ominous', [f'{MOD}:sky_crystal', 'breeze_rod', 'phantom_membrane', 'wind_charge'], ['allay_spawn_egg', 'heavy_core', 'music_disc_creator']),
 }
 uniform = lambda lo, hi: {'type': 'minecraft:uniform', 'min': lo, 'max': hi}
 

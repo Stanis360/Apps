@@ -130,12 +130,12 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ancient_debris",
+          "name": "minecraft:piglin_head",
           "weight": 3
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:wither_skeleton_skull",
+          "name": "minecraft:music_disc_pigstep",
           "weight": 2
         }
       ]

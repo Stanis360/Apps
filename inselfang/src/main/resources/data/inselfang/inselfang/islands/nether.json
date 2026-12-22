@@ -71,22 +71,15 @@
       "items": [
         "minecraft:ghast_tear"
       ],
-      "weight": 0.2,
+      "weight": 0.05,
       "level": 4
     },
     {
       "items": [
         "minecraft:ancient_debris"
       ],
-      "weight": 0.04,
+      "weight": 0.01,
       "level": 5
-    },
-    {
-      "items": [
-        "minecraft:wither_skeleton_skull"
-      ],
-      "weight": 0.02,
-      "level": 6
     }
   ],
   "fluid": "minecraft:lava"

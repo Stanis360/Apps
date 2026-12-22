@@ -82,10 +82,14 @@ final class MoreLandmarks {
         for (int i = 1; i <= height; i++) {
             c.soft(x, y + i, z, Blocks.CHORUS_PLANT.defaultBlockState());
         }
-        c.soft(x, y + height + 1, z, Blocks.CHORUS_FLOWER.defaultBlockState().setValue(BlockStateProperties.AGE_5, 5));
+        // Zweige gibt es nur an der Spitze, sonst bricht die Pflanze bei der nächsten Berührung zusammen.
+        int sides = r.nextInt(16);
+        if (sides == 0) {
+            c.soft(x, y + height + 1, z, Blocks.CHORUS_FLOWER.defaultBlockState().setValue(BlockStateProperties.AGE_5, 5));
+        }
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (r.nextBoolean()) {
-                int at = 2 + r.nextInt(height - 1);
+            if ((sides >> side.get2DDataValue() & 1) == 1) {
+                int at = height;
                 int bx = x + side.getStepX();
                 int bz = z + side.getStepZ();
                 c.soft(bx, y + at, bz, Blocks.CHORUS_PLANT.defaultBlockState());
@@ -584,7 +588,7 @@ final class MoreLandmarks {
     static void chorusGrove(Canvas c, int x, int y, int z, RandomSource r) {
         c.foundation(x - 3, y, z - 3, x + 3, z + 3, Blocks.END_STONE);
         c.fill(x - 1, y, z - 1, x + 1, y, z + 1, Blocks.PURPUR_BLOCK);
-        for (int[] p : new int[][] {{-3, -2}, {3, -1}, {-2, 3}, {3, 3}, {0, 3}}) {
+        for (int[] p : new int[][] {{-3, -2}, {3, -1}, {-2, 3}, {3, 3}}) {
             chorus(c, x + p[0], y, z + p[1], r);
         }
         c.posts(x - 1, y + 1, z - 1, x + 1, y + 1, z + 1, Blocks.PURPUR_PILLAR);
