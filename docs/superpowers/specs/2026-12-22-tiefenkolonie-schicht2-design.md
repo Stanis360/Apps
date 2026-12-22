@@ -87,7 +87,7 @@ Die bisherige gezeichnete Höhle (`CAVE_1`) wird im Spiel nicht mehr benutzt. Si
   - Treffer von vorne machen nur 50 % Schaden. „Vorne“ heißt: innerhalb von ±60° seiner Laufrichtung. Von der Seite oder von hinten trifft voll.
   - Durchschlag ignoriert den Panzer **nicht**. Er macht den Käfer nur zu einem Ziel von mehreren in einer Reihe.
   - Dornen und Schulterstoß treffen voll.
-  - *Entscheidung des Bauenden:* Der Panzer gilt für alle Geschosse: Gewehr, Drohnen und Geschütze. „Vorne“ wird dabei an der Flugrichtung des Geschosses gemessen. Granaten, Kreisel-Laser, Dornen und Schulterstoß treffen immer voll. So sind Geologe und Tank die natürliche Antwort auf Käfer.
+  - *Von Thomas bestätigt:* Der Panzer gilt für alle Geschosse: Gewehr, Drohnen und Geschütze. „Vorne“ wird dabei an der Flugrichtung des Geschosses gemessen. Granaten, Kreisel-Laser, Dornen und Schulterstoß treffen immer voll. So sind Geologe und Tank die natürliche Antwort auf Käfer.
   - Gut zu erkennen: ein breiter Rücken mit hellem Schild vorne.
   - Wird nach etwa 20 % der Einsatzzeit häufiger.
 - **Splitterflieger:**
@@ -131,6 +131,7 @@ Die bisherige gezeichnete Höhle (`CAVE_1`) wird im Spiel nicht mehr benutzt. Si
   - Sie wird mit dem Fortschritt gespeichert.
   - „Spielstand zurücksetzen“ löscht sie.
 - Ein Sieg über die Brutmutter trägt Schicht 1 ein. Damit ist Schicht 2 frei.
+- Die Regel gilt für alle gleich: Auch bestehende Spielstände müssen die Brutmutter erst besiegen (von Thomas so entschieden).
 - **Klassenwahl:**
   - Unter den Klassenkarten steht die Schicht mit Namen: „Schicht 1 · Die Höhlen“ oder „Schicht 2 · Die Kristallgrotten“.
   - Taste S oder ein Klick wechselt die Schicht.
