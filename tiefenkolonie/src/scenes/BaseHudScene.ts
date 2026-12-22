@@ -7,11 +7,16 @@ import { isTouch } from '../logic/touch';
 import { host } from './host';
 import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
-import { DRILL_KINDS, isDrillUnlocked, type DrillKind } from '../logic/drills';
+import { DRILL_KINDS, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
+import { GLUTOFEN, isGlutofenUnlocked } from '../logic/glutofen';
 
 const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
 const LATER: StockItem[] = ['stahl', 'glutstein'];
+/** Gebäude, die ein Boss freischaltet und die es nur einmal gibt: Knöpfe rechts oben statt in der Bauleiste. */
+export type BossKind = DrillKind | 'glutofen';
+const BOSS_KINDS: BossKind[] = ['glutofen', ...DRILL_KINDS];
+const isUnlocked = (kind: BossKind) => (kind === 'glutofen' ? isGlutofenUnlocked(host().progress) : isDrillUnlocked(host().progress, kind));
 const DRILL_W = 380, DRILL_H = 56;
 /** Werkzeug-Knöpfe am Handy, links über der Bauleiste. */
 const TOOL_W = 150, TOOL_H = 68;
@@ -24,7 +29,7 @@ export class BaseHudScene extends Phaser.Scene {
   private stockTexts = new Map<StockItem, Phaser.GameObjects.Text>();
   private stockIcons = new Map<StockItem, Phaser.GameObjects.Image>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
-  private drills: { kind: DrillKind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
+  private drills: { kind: BossKind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
   private tools: { name: 'done' | 'remove' | 'rotate'; g: Phaser.GameObjects.Graphics; t: Phaser.GameObjects.Text; c: Phaser.GameObjects.Container }[] = [];
   private buttons = new Map<string, Phaser.GameObjects.Text>();
   private powerText!: Phaser.GameObjects.Text;
@@ -96,18 +101,18 @@ export class BaseHudScene extends Phaser.Scene {
       this.cards.push({ kind, g, c });
     });
 
-    // Bohrer für alte Schichten: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
-    for (const kind of DRILL_KINDS) {
+    // Glutofen und Bohrer: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
+    for (const kind of BOSS_KINDS) {
       const c = this.add.container(w - 14 - DRILL_W / 2, 0).setVisible(false);
       const g = this.add.graphics();
       const cost = Object.entries(BUILD[kind].cost).map(([k, n]) => `${n} ${T.base.items[k as StockItem]}`).join(', ');
       c.add([
         g, this.add.image(-DRILL_W / 2 + 30, 0, `b-${kind}`).setScale(0.6),
         this.add.text(-DRILL_W / 2 + 60, -12, T.base.drill.build(T.base.names[kind]), textStyle(16)).setOrigin(0, 0.5),
-        this.add.text(-DRILL_W / 2 + 60, 11, T.base.drill.cost(cost), textStyle(12, '#d6c8ff')).setOrigin(0, 0.5),
+        this.add.text(-DRILL_W / 2 + 60, 11, isDrill(kind) ? `${cost} · ${T.base.drill.onlyEast}` : cost, textStyle(12, '#d6c8ff')).setOrigin(0, 0.5),
       ]);
       c.setSize(DRILL_W, DRILL_H).setInteractive({ useHandCursor: true });
-      c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0 && !this.base.inputLocked) this.base.pickDrill(kind); });
+      c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0 && !this.base.inputLocked) isDrill(kind) ? this.base.pickDrill(kind) : this.base.toggleSelect(kind); });
       this.drills.push({ kind, g, c });
     }
 
@@ -151,6 +156,11 @@ export class BaseHudScene extends Phaser.Scene {
       this.ask(c.ask(lvl, c.into[b.kind], coreCost(b.core)!.n, T.base.items[coreCost(b.core)!.item], effect), c.yes, '#2e8b57', () => this.base.addCore(x, y));
     };
     ev.on('askCore', onAskCore);
+    const onAskFuel = (x: number, y: number) => {
+      const f = this.base.factory, b = f.at(x, y);
+      if (b) this.ask(T.base.oven.ask(GLUTOFEN.load, f.stock.glutstein, b.fuel, GLUTOFEN.max), T.base.oven.yes, '#2e8b57', () => this.base.addFuel(x, y));
+    };
+    ev.on('askFuel', onAskFuel);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
@@ -159,6 +169,7 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('askZone', onAskZone);
       ev.off('askStorage', onAskStorage);
       ev.off('askCore', onAskCore);
+      ev.off('askFuel', onAskFuel);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -260,7 +271,7 @@ export class BaseHudScene extends Phaser.Scene {
     const f = this.base.factory;
     const areas: Phaser.Geom.Rectangle[] = [];
     for (const { kind, g, c } of this.drills) {
-      const shown = isDrillUnlocked(host().progress, kind) && !f.has(kind);
+      const shown = isUnlocked(kind) && !f.has(kind);
       c.setVisible(shown);
       if (!shown) continue;
       const y = HUD_TOP + 12 + DRILL_H / 2 + areas.length * (DRILL_H + 10), on = this.base.selected === kind;
@@ -274,8 +285,8 @@ export class BaseHudScene extends Phaser.Scene {
     this.base.hudAreas = areas;
   }
 
-  /** Mitte eines sichtbaren Bohrer-Knopfs in Seitenkoordinaten, sonst null (für den Rauchtest). */
-  drillPos(kind: DrillKind) {
+  /** Mitte eines sichtbaren Knopfs für Glutofen oder Bohrer in Seitenkoordinaten, sonst null (für den Rauchtest). */
+  drillPos(kind: BossKind) {
     const c = this.drills.find((d) => d.kind === kind)!.c;
     if (!c.visible) return null;
     const r = this.game.canvas.getBoundingClientRect();

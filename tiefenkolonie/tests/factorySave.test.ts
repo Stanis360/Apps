@@ -113,8 +113,8 @@ describe('Spielstand Version 2', () => {
     const f = chain();
     f.stock.leuchterz = 6;
     const data = JSON.parse(JSON.stringify(serialize(f)));
-    expect(data.v).toBe(9);
-    expect(SAVE_VERSION).toBe(9);
+    expect(data.v).toBe(10);
+    expect(SAVE_VERSION).toBe(10);
     expect(deserialize(createBaseMap(), data)!.stock.leuchterz).toBe(6);
     const { leuchterz: _l, ...stock2 } = data.stock;
     const v2 = { ...data, v: 2, stock: stock2 };

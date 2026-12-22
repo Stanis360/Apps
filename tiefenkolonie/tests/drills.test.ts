@@ -91,7 +91,7 @@ describe('Bohrer: Ertrag', () => {
     expect(g.stock.kristallerz).toBe(100);
     g.tick();
     expect(g.stock.kristallerz).toBe(101);
-    expect(serialize(g).v).toBe(9);
+    expect(serialize(g).v).toBe(10);
   });
 
   it('zwei gleiche Bohrer im Spielstand sind ungültig', () => {
