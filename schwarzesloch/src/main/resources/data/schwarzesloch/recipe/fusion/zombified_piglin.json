@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:zombie",
+  "second": "minecraft:pig",
+  "result": "minecraft:zombified_piglin",
+  "level": 2,
+  "stage": 1,
+  "energy": 50000
+}

@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:evoker",
+  "second": "minecraft:elder_guardian",
+  "result": "minecraft:warden",
+  "level": 7,
+  "stage": 5,
+  "energy": 4000000000
+}

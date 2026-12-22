@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MUM"
+  ],
+  "key": {
+    "M": {
+      "item": "schwarzesloch:dark_matter"
+    },
+    "U": {
+      "tag": "c:ingots/uranium"
+    }
+  },
+  "result": {
+    "id": "mekanism:pellet_plutonium",
+    "count": 1
+  }
+}

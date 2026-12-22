@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:creeper",
+  "second": "minecraft:chicken",
+  "result": "minecraft:ghast",
+  "level": 3,
+  "stage": 2,
+  "energy": 400000
+}

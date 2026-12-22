@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:skeleton",
+  "second": "minecraft:creeper",
+  "result": "minecraft:blaze",
+  "level": 3,
+  "stage": 2,
+  "energy": 400000
+}

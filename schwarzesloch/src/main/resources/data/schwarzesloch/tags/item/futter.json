@@ -1,0 +1,501 @@
+{
+  "values": [
+    "#c:cobblestones",
+    "#c:stones",
+    "#c:gravels",
+    "#c:netherracks",
+    "#c:sands",
+    "#c:end_stones",
+    "#minecraft:dirt",
+    "#minecraft:leaves",
+    "minecraft:sandstone",
+    "minecraft:red_sandstone",
+    "minecraft:rotten_flesh",
+    "minecraft:basalt",
+    "minecraft:smooth_basalt",
+    "minecraft:blackstone",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:magma_block",
+    {
+      "id": "allthecompressed:cobblestone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobblestone_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_9x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_2x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_3x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_4x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_5x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_6x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_7x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_8x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_9x",
+      "required": false
+    },
+    {
+      "id": "exdeorum:dust",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_netherrack",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_end_stone",
+      "required": false
+    }
+  ]
+}

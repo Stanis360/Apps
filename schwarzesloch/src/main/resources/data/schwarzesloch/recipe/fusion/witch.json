@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:zombie",
+  "second": "minecraft:spider",
+  "result": "minecraft:witch",
+  "level": 3,
+  "stage": 2,
+  "energy": 200000
+}

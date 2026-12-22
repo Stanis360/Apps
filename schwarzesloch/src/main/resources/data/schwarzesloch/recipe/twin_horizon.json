@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MXM",
+    "XSX",
+    "MXM"
+  ],
+  "key": {
+    "M": {
+      "item": "schwarzesloch:dark_matter"
+    },
+    "X": {
+      "item": "minecraft:shulker_shell"
+    },
+    "S": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "result": {
+    "id": "schwarzesloch:twin_horizon",
+    "count": 1
+  }
+}

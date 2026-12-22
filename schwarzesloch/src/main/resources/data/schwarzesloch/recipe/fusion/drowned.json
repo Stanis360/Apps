@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:zombie",
+  "second": "minecraft:squid",
+  "result": "minecraft:drowned",
+  "level": 2,
+  "stage": 1,
+  "energy": 50000
+}

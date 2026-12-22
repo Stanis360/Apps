@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:zombie",
+  "second": "minecraft:chicken",
+  "result": "minecraft:phantom",
+  "level": 3,
+  "stage": 2,
+  "energy": 200000
+}

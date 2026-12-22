@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MDM",
+    "THT",
+    "MDM"
+  ],
+  "key": {
+    "M": {
+      "item": "schwarzesloch:dark_matter"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "T": {
+      "item": "minecraft:ghast_tear"
+    },
+    "H": {
+      "item": "schwarzesloch:ring_tier_3"
+    }
+  },
+  "result": {
+    "id": "schwarzesloch:ring_tier_4",
+    "count": 1
+  }
+}

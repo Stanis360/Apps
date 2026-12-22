@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:witch",
+  "second": "minecraft:wither_skeleton",
+  "result": "minecraft:evoker",
+  "level": 5,
+  "stage": 3,
+  "energy": 15000000
+}
