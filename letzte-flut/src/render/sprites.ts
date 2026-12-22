@@ -1,29 +1,89 @@
 import type { Look } from '../logic/achievements';
+import { makeRng } from '../logic/rng';
 import type { BuildId, Item, ObjectKind, ToolId } from '../logic/balance';
 
 type Ctx = CanvasRenderingContext2D;
-export interface Sprite { image: HTMLCanvasElement; w: number; h: number; ax: number; ay: number }
+export interface Sprite { image: HTMLCanvasElement; w: number; h: number; ax: number; ay: number; /** Schwarzer Umriss für den Schlagschatten. */ cast?: HTMLCanvasElement }
 
 /** Ein Feld ist in den Zeichnungen 32 Einheiten groß. */
 export const U = 32;
-const SCALE = 3;
+const SCALE = 4;
 const cache = new Map<string, Sprite>();
+/** Bodenschatten der gerade gezeichneten Figur. Sie kommen erst nach Kontur und Licht darunter. */
+let shadows: [number, number, number, number][] = [];
 
-function sprite(key: string, w: number, h: number, ax: number, ay: number, draw: (c: Ctx) => void): Sprite {
+function layer(w: number, h: number, scale = 1): [HTMLCanvasElement, Ctx] {
+  const image = document.createElement('canvas');
+  image.width = Math.ceil(w * scale);
+  image.height = Math.ceil(h * scale);
+  return [image, image.getContext('2d')!];
+}
+
+/** Zeichnet einmal und merkt sich das Bild. Alle bekommen dieselbe dunkle Kontur und dasselbe Licht von links oben. */
+function sprite(key: string, w: number, h: number, ax: number, ay: number, draw: (c: Ctx) => void, casts = false): Sprite {
   let s = cache.get(key);
   if (!s) {
-    const image = document.createElement('canvas');
-    image.width = w * SCALE;
-    image.height = h * SCALE;
-    const c = image.getContext('2d')!;
+    const [body, c] = layer(w, h, SCALE);
     c.scale(SCALE, SCALE);
     c.translate(ax, ay);
     c.lineJoin = c.lineCap = 'round';
+    shadows = [];
     draw(c);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = 'source-atop';
+    const light = c.createLinearGradient(body.width * 0.22, body.height * 0.1, body.width * 0.8, body.height * 0.95);
+    light.addColorStop(0, 'rgba(255,246,206,.24)');
+    light.addColorStop(0.45, 'rgba(255,240,200,0)');
+    light.addColorStop(1, 'rgba(22,24,62,.3)');
+    c.fillStyle = light;
+    c.fillRect(0, 0, body.width, body.height);
+
+    const [edge, e] = layer(body.width, body.height);
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283; e.drawImage(body, Math.cos(a) * SCALE * 0.75, Math.sin(a) * SCALE * 0.75); }
+    e.globalCompositeOperation = 'source-in';
+    e.fillStyle = '#1d2630';
+    e.fillRect(0, 0, edge.width, edge.height);
+
+    const [image, o] = layer(w, h, SCALE);
+    o.save();
+    o.scale(SCALE, SCALE);
+    o.translate(ax, ay);
+    for (const [x, y, rx, ry] of shadows) {
+      const g = o.createRadialGradient(0, 0, 0, 0, 0, 1);
+      g.addColorStop(0, 'rgba(14,26,40,.46)'); g.addColorStop(0.55, 'rgba(14,26,40,.3)'); g.addColorStop(1, 'rgba(14,26,40,0)');
+      o.save(); o.translate(x, y); o.scale(rx * 1.15, ry * 1.2); o.fillStyle = g; o.beginPath(); o.arc(0, 0, 1, 0, 7); o.fill(); o.restore();
+    }
+    o.restore();
+    o.globalAlpha = 0.72;
+    o.drawImage(edge, 0, 0);
+    o.globalAlpha = 1;
+    o.drawImage(body, 0, 0);
     s = { image, w, h, ax, ay };
+    if (casts) {
+      const [cast, k] = layer(w, h);
+      k.drawImage(edge, 0, 0, w, h);
+      s.cast = cast;
+    }
     cache.set(key, s);
   }
   return s;
+}
+
+/** Kleiner fester Zufall, damit jede Zeichnung bei jedem Start gleich aussieht. */
+const dice = (seed: number) => makeRng(seed * 7919 + 13);
+
+/**
+ * Laub aus vielen kleinen Blättern: unten dunkel, oben links hell.
+ * tones geht von dunkel nach hell.
+ */
+function foliage(c: Ctx, x: number, y: number, rx: number, ry: number, tones: string[], count: number, seed: number, size = 3.2) {
+  const rng = dice(seed), leaves: { x: number; y: number; t: number; a: number; s: number }[] = [];
+  for (let i = 0; i < count; i++) {
+    const a = rng() * 6.283, r = Math.sqrt(rng()), px = Math.cos(a) * r, py = Math.sin(a) * r;
+    leaves.push({ x: x + px * rx, y: y + py * ry, t: 0.46 - px * 0.24 - py * 0.4 + (rng() - 0.5) * 0.34, a: a + (rng() - 0.5) * 1.6, s: size * (0.7 + rng() * 0.6) });
+  }
+  leaves.sort((p, q) => p.t - q.t);
+  for (const l of leaves) oval(c, l.x, l.y, l.s, l.s * 0.56, tones[Math.max(0, Math.min(tones.length - 1, Math.floor(l.t * tones.length)))], l.a);
 }
 
 export function poly(c: Ctx, points: number[], fill: string) {
@@ -46,102 +106,105 @@ function line(c: Ctx, points: number[], color: string, width: number) {
   c.lineWidth = width;
   c.stroke();
 }
-const shadow = (c: Ctx, x: number, y: number, rx: number, ry: number) => oval(c, x, y, rx, ry, 'rgba(18,40,48,.28)');
+const shadow = (_c: Ctx, x: number, y: number, rx: number, ry: number) => { shadows.push([x, y, rx, ry]); };
+
+/** Rinde: Grundform, helle linke Kante und ein paar Risse. */
+function trunk(c: Ctx, p: number[], base: string, light: string, dark: string, seed: number) {
+  poly(c, p, base);
+  c.save();
+  c.beginPath();
+  for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+  c.clip();
+  const xs = p.filter((_, i) => i % 2 === 0), ys = p.filter((_, i) => i % 2), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), rng = dice(seed);
+  for (let i = 0; i < (x1 - x0) * 1.6; i++) {
+    const x = x0 + rng() * (x1 - x0), y = y0 + rng() * (y1 - y0), l = 4 + rng() * 9;
+    line(c, [x, y, x + (rng() - 0.5) * 1.6, y + l], (x - x0) / (x1 - x0) < 0.42 ? light : dark, 0.7 + rng() * 0.7);
+  }
+  c.restore();
+}
 
 function palm(c: Ctx, v: number) {
   const lean = [-7, 5, 10][v];
-  shadow(c, 6, 1, 17, 6);
-  for (let i = 0; i < 9; i++) {
-    const t = i / 9, x = lean * t * t, y = -t * 44;
-    poly(c, [x - 4 + t, y, x + 4 - t, y, x + 4.6 - t + lean * 0.05, y - 5.4, x - 4.6 + t + lean * 0.05, y - 5.4], i % 2 ? '#a06c3c' : '#8a5830');
-    poly(c, [x + 1, y, x + 4 - t, y, x + 4.6 - t, y - 5.4, x + 1.4, y - 5.4], 'rgba(60,30,20,.25)');
+  shadow(c, 4, 1, 15, 6);
+  for (let i = 0; i < 12; i++) {
+    const t = i / 12, x = lean * t * t, y = 2 - t * 47, w = 4.6 - t * 1.7;
+    poly(c, [x - w, y, x + w, y, x + w + 0.9 + lean * 0.04, y - 4.6, x - w - 0.9 + lean * 0.04, y - 4.6], i % 2 ? '#b07c48' : '#9a6a3c');
+    poly(c, [x - w, y, x - w + 1.8, y, x - w + 1.2, y - 4.4, x - w - 0.9, y - 4.6], '#d2a068');
+    line(c, [x - w - 0.4, y - 4.3, x + w + 0.6, y - 4.3], '#6b4526', 0.8);
   }
-  const leaf = (a: number, len: number, col: string, mid: string) => {
-    c.save();
-    c.translate(lean, -45);
-    c.rotate(a);
-    c.beginPath();
-    c.moveTo(0, 0);
-    c.quadraticCurveTo(len * 0.5, -11, len, 5);
-    c.lineTo(len * 0.86, 4); c.lineTo(len * 0.82, 8); c.lineTo(len * 0.68, 3.5); c.lineTo(len * 0.62, 7.5);
-    c.lineTo(len * 0.48, 2.6); c.lineTo(len * 0.4, 6); c.lineTo(len * 0.26, 2);
-    c.closePath();
-    c.fillStyle = col;
-    c.fill();
-    line(c, [0, 0, len * 0.45, -4, len * 0.9, 3], mid, 1);
-    c.restore();
+  // Ein Wedel steigt erst in Richtung a und hängt dann nach unten durch, mit einzelnen Fiedern.
+  const leaf = (a: number, len: number, tone: string, tip: string, mid: string) => {
+    const at = (t: number) => [lean + Math.cos(a) * len * t, -47 + Math.sin(a) * len * 0.72 * t - 5 * Math.sin(t * 2.6) + 15 * t * t];
+    for (let i = 1; i <= 15; i++) {
+      const t = i / 15, [x, y] = at(t), [x2, y2] = at(t + 0.03), d = Math.atan2(y2 - y, x2 - x), l = 3 + 9 * Math.sin(Math.min(1, t * 1.25) * 2.6) * (1 - t * 0.35);
+      for (const s of [-1, 1]) {
+        const ex = x + Math.cos(d + s * 0.85) * l, ey = y + Math.sin(d + s * 0.85) * l + 2.2, nx = Math.cos(d) * 1.5, ny = Math.sin(d) * 1.5;
+        poly(c, [x - nx, y - ny, (x + ex) / 2 + nx * 0.6, (y + ey) / 2 - 0.7, ex, ey, x + nx, y + ny], Math.sin(d + s * 0.85) < 0.25 ? tip : tone);
+      }
+    }
+    line(c, [0, 0.3, 0.6, 1].flatMap(at), mid, 1.1);
   };
-  for (const a of [2.7, 0.45, 1.5]) leaf(a, 25, '#2b6b3f', '#1f5433');
-  for (const a of [3.4, -0.25, 2.1, 1.0]) leaf(a, 27, '#3f8d47', '#2f7440');
-  for (const a of [4.1, 5.3, 4.7]) leaf(a, 23, '#6bb04c', '#4b9145');
-  oval(c, lean - 3, -42, 3, 3, '#6b4020');
-  oval(c, lean + 3, -41, 3, 3, '#7d4c26');
+  for (const a of [-1.2, -2.1, -1.65]) leaf(a, 21, '#1f5a3a', '#27693f', '#173f2c');
+  for (const a of [2.55, 0.6, 1.62]) leaf(a, 23, '#23653c', '#2f7a42', '#173f2c');
+  for (const a of [3.3, -0.16]) leaf(a, 27, '#2f8045', '#4ca24c', '#1f5a34');
+  for (const a of [3.85, -0.7]) leaf(a, 25, '#4a9a47', '#7cc056', '#2f743b');
+  leaf(-2.4, 17, '#62ad4d', '#a0d563', '#3b8240');
+  for (const [x, y] of [[-3.4, -43], [3.2, -42], [0, -40.6]]) { oval(c, lean + x, y, 3.2, 3.2, '#6b4020'); oval(c, lean + x - 1, y - 1.1, 1.1, 1, '#b98050'); }
 }
 
 function tree(c: Ctx, v: number) {
-  shadow(c, 5, 1, 19, 7);
-  poly(c, [-5, 2, -3.5, -18, 4, -18, 6, 2, 9, 4, -8, 4], '#6f4a2d');
-  poly(c, [1, 3, 1, -18, 4, -18, 6, 2, 9, 4], '#573822');
-  const blob = (x: number, y: number, r: number, col: string) => {
-    c.beginPath();
-    for (let i = 0; i < 9; i++) {
-      const a = (i / 9) * 6.283 + v;
-      c.arc(x + Math.cos(a) * r * 0.72, y + Math.sin(a) * r * 0.6, r * 0.42, 0, 7);
-      c.closePath();
-    }
-    c.rect(x - r * 0.6, y - r * 0.5, r * 1.2, r);
-    c.fillStyle = col;
-    c.fill();
-  };
-  const w = [0, 2, -2][v];
-  blob(w, -28, 21, '#235c3c');
-  blob(w - 3, -34, 19, '#33794a');
-  blob(w - 6, -40, 14, '#4f9a50');
-  blob(w - 8, -44, 7, '#7dbb58');
-  for (const [x, y] of [[8, -30], [-14, -26], [2, -20]]) oval(c, x, y, 2.2, 1.5, '#4f9a50');
+  shadow(c, 3, 1, 18, 7);
+  trunk(c, [-6.5, 3.5, -4, -2, -3.4, -22, 4, -22, 5, -2, 8.5, 3.5, 3, 2.2, 0.5, 4, -2, 2.2], '#77502f', '#a5764a', '#4b301d', v + 1);
+  const w = [0, 2, -2][v], tones = [['#1c4d36', '#26633d', '#357d44', '#4f9a4a', '#79b850', '#a8d264'], ['#23523a', '#2f6b3c', '#448542', '#66a048', '#93bb50', '#c2d668'], ['#174a3c', '#1f6146', '#2e7a4c', '#46964f', '#6bb158', '#9acb68']][v];
+  for (const [x, y, rx, ry] of [[w, -28, 20, 13], [w - 9, -31, 12, 11], [w + 9, -32, 12, 11], [w - 1, -40, 16, 13]]) oval(c, x, y, rx, ry, tones[0]);
+  foliage(c, w + 1, -26, 19, 11, tones.slice(0, 4), 120, v + 11);
+  foliage(c, w - 9, -32, 12, 10, tones.slice(0, 5), 90, v + 12);
+  foliage(c, w + 9, -34, 12, 10, tones.slice(0, 5), 90, v + 13);
+  foliage(c, w - 2, -42, 15, 12, tones, 150, v + 14);
 }
 
 function giant(c: Ctx, v: number) {
-  shadow(c, 8, 2, 34, 11);
-  for (const [x, y] of [[-24, 5], [-13, 9], [14, 9], [25, 4]]) poly(c, [x * 0.2, -26, x * 0.5, -6, x, y, x * 0.72, y + 1, x * 0.1, 2], '#54382a');
-  poly(c, [-9, 6, -7, -62, 8, -62, 11, 6], '#6e4a34');
-  poly(c, [2, 6, 2, -62, 8, -62, 11, 6], '#51352a');
-  for (const x of [-4, 0, 5]) line(c, [x, -2, x * 0.8, -26, x, -52], 'rgba(40,24,20,.35)', 1.2);
-  const crown = (x: number, y: number, rx: number, ry: number, col: string) => {
-    c.beginPath();
-    for (let i = 0; i < 11; i++) {
-      const a = (i / 11) * 6.283 + v * 0.7;
-      c.moveTo(x + Math.cos(a) * rx * 0.75 + rx * 0.33, y + Math.sin(a) * ry * 0.7);
-      c.arc(x + Math.cos(a) * rx * 0.75, y + Math.sin(a) * ry * 0.7, rx * 0.33, 0, 7);
-    }
-    c.ellipse(x, y, rx * 0.8, ry * 0.8, 0, 0, 7);
-    c.fillStyle = col;
-    c.fill();
-  };
-  crown(0, -66, 41, 20, '#12463c');
-  crown(-3, -74, 36, 18, '#1c6148');
-  crown(-8, -82, 27, 13, '#2f8152');
-  crown(-13, -88, 14, 7, '#62aa57');
-  for (const [x, y, l] of [[-29, -58, 24], [-18, -52, 15], [21, -55, 28], [32, -60, 16]]) {
+  shadow(c, 5, 3, 32, 11);
+  for (const [x, y] of [[-25, 6], [-13, 10], [14, 10], [26, 5]]) trunk(c, [x * 0.15, -26, x * 0.5, -6, x, y, x * 0.72, y + 1.6, x * 0.1, 3], '#5b3e2e', '#8a6248', '#38241b', Math.abs(x));
+  trunk(c, [-10, 7, -8, -10, -7, -62, 8, -62, 9, -10, 12, 7, 1, 9], '#6f4b36', '#a07353', '#412a20', v + 31);
+  oval(c, -2, -30, 2.6, 4, '#38241b'); oval(c, -2.4, -30, 1.4, 2.6, '#1f1512');
+  // Schlingpflanze um den Stamm.
+  c.beginPath(); c.moveTo(-9, 2); c.bezierCurveTo(14, -10, -16, -24, 8, -36); c.bezierCurveTo(12, -44, -8, -50, -4, -60); c.strokeStyle = '#3f8a4a'; c.lineWidth = 1.8; c.stroke();
+  const tones = ['#0f3b36', '#17524a', '#1f6a4d', '#2f8552', '#4fa257', '#7dbd5c'];
+  for (const [x, y, rx, ry] of [[0, -66, 39, 17], [-22, -70, 18, 14], [22, -71, 18, 14], [-3, -80, 30, 16]]) oval(c, x, y, rx, ry, tones[0]);
+  foliage(c, 0, -64, 40, 15, tones.slice(0, 4), 260, v + 21, 3.8);
+  foliage(c, -21, -73, 18, 13, tones.slice(0, 5), 130, v + 22, 3.8);
+  foliage(c, 21, -74, 18, 13, tones.slice(0, 5), 130, v + 23, 3.8);
+  foliage(c, -4, -84, 27, 14, tones, 230, v + 24, 3.8);
+  for (const [x, y, l] of [[-29, -56, 24], [-18, -51, 15], [21, -53, 28], [32, -58, 16]]) {
     c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 3, y + l * 0.5, x - 1, y + l);
-    c.strokeStyle = '#2f8152'; c.lineWidth = 1.8; c.stroke();
-    oval(c, x - 1, y + l, 2.2, 3, v % 2 ? '#f07fa0' : '#f2b64a');
+    c.strokeStyle = '#2f8152'; c.lineWidth = 1.6; c.stroke();
+    for (let i = 1; i < 4; i++) oval(c, x + 1.6, y + (l * i) / 4, 1.9, 1, '#5cab58', i % 2 ? 0.6 : -0.6);
+    const petal = v % 2 ? '#f07fa0' : '#f2b64a';
+    for (let i = 0; i < 5; i++) oval(c, x - 1 + Math.cos(i * 1.257) * 1.7, y + l + Math.sin(i * 1.257) * 1.7, 1.5, 1.5, petal);
+    oval(c, x - 1, y + l, 1, 1, '#fff3c9');
   }
 }
 
 function thicket(c: Ctx, v: number) {
-  shadow(c, 2, 5, 18, 6);
-  const frond = (a: number, len: number, col: string, rib: string) => {
-    c.save(); c.translate(0, 2); c.rotate(a);
-    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-7, -len * 0.55, 0, -len); c.quadraticCurveTo(7, -len * 0.55, 0, 0);
-    c.fillStyle = col; c.fill();
-    line(c, [0, -2, 0, -len * 0.86], rib, 1);
+  shadow(c, 1, 5, 18, 6);
+  const frond = (a: number, len: number, dark: string, light: string, rib: string) => {
+    c.save(); c.translate(0, 3); c.rotate(a);
+    for (const [s, col] of [[-1, light], [1, dark]] as const) {
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(s * 7.5, -len * 0.5, 0, -len); c.closePath();
+      c.fillStyle = col; c.fill();
+    }
+    for (let i = 1; i < 6; i++) for (const s of [-1, 1]) line(c, [0, -len * (0.12 + i * 0.13), s * 3.1 * (1 - i * 0.11), -len * (0.22 + i * 0.13)], rib, 0.55);
+    line(c, [0, -1, 0, -len * 0.92], rib, 0.9);
     c.restore();
   };
-  for (const a of [-1.35, 1.35, -0.45, 0.5]) frond(a, 24, '#175244', '#0f3d35');
-  for (const a of [-0.95, 0.9, 0.05]) frond(a, 25 + v * 2, '#24764f', '#175244');
-  for (const a of [-0.6, 0.35]) frond(a, 20, '#58a653', '#2f8152');
-  if (v === 1) for (const [x, y] of [[-6, -13], [8, -9]]) { oval(c, x, y, 3.4, 3, '#f07fa0'); oval(c, x, y, 1.2, 1.1, '#ffe58a'); }
+  for (const a of [-1.4, 1.38, -0.5, 0.55]) frond(a, 25, '#124439', '#1c5a48', '#0c332c');
+  for (const a of [-1, 0.95, 0.05]) frond(a, 26 + v * 2, '#1d6647', '#2f8455', '#124a38');
+  for (const a of [-0.62, 0.36]) frond(a, 21, '#469a4e', '#7cc05c', '#2b7a4a');
+  if (v === 1) for (const [x, y] of [[-6, -13], [8, -9]]) {
+    for (let i = 0; i < 6; i++) oval(c, x + Math.cos(i * 1.047) * 2.8, y + Math.sin(i * 1.047) * 2.4, 2.2, 1.7, i % 2 ? '#f07fa0' : '#ff9db8', i * 1.047);
+    oval(c, x, y, 1.5, 1.4, '#ffe58a');
+  }
 }
 
 /** Verkohlter Baum auf der Vulkaninsel, manche mit glimmenden Rissen. */
@@ -175,41 +238,61 @@ function obsidian(c: Ctx, v: number, damage: number) {
 }
 
 function rock(c: Ctx, v: number, damage: number) {
-  shadow(c, 4, 3, 17, 6);
+  shadow(c, 3, 3, 18, 6.5);
   const p = [
     [-15, 3, -13, -9, -4, -17, 8, -14, 15, -4, 14, 4, 0, 6],
     [-14, 4, -15, -5, -8, -14, 3, -12, 10, -18, 15, -7, 15, 3, 2, 6],
     [-16, 3, -10, -13, 1, -19, 11, -10, 15, 3, 1, 6],
-  ][v];
-  poly(c, p, '#7d8286');
-  poly(c, [p[2], p[3], p[4], p[5], p[6], p[7], 2, -7, -6, -4], '#b7b8b1');
-  poly(c, [2, -7, p[6], p[7], p[8], p[9], p[10], p[11], 3, 5], '#5d6570');
-  line(c, [2, -7, 3, 4], '#4f5761', 1);
-  oval(c, -8, 3, 5, 2, '#6c9450');
-  if (damage > 0) line(c, [-6, -13, -2, -8, -5, -3, 0, 1], '#3b424c', 1.6);
-  if (damage > 0.5) line(c, [8, -11, 5, -6, 9, -1], '#3b424c', 1.6);
+  ][v], rng = dice(v + 51);
+  poly(c, p, '#858a8a');
+  poly(c, [p[0], p[1], p[2], p[3], -5, -4, -3, 5.4], '#9a9d98');
+  poly(c, [p[2], p[3], p[4], p[5], p[6], p[7], 2, -7, -5, -4], '#cfcdc0');
+  poly(c, [p[4], p[5], p[6], p[7], 2, -7], '#e2dfcf');
+  poly(c, [2, -7, p[6], p[7], p[8], p[9], p[10], p[11], 3, 5.6], '#636b75');
+  poly(c, [p[8], p[9], p[10], p[11], 7, 5, 8, -3], '#4f5763');
+  c.save();
+  c.beginPath();
+  for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]);
+  c.clip();
+  for (let i = 0; i < 46; i++) oval(c, -15 + rng() * 30, -18 + rng() * 24, 0.4 + rng() * 0.8, 0.4 + rng() * 0.6, rng() < 0.5 ? 'rgba(40,46,56,.3)' : 'rgba(255,255,240,.28)');
+  // Moos wächst von unten herauf.
+  foliage(c, -8, 5, 9, 3.4, ['#3f6b3a', '#56873f', '#7fa84c'], 34, v + 52, 1.7);
+  foliage(c, 9, 6, 6, 2.2, ['#3f6b3a', '#56873f'], 14, v + 53, 1.6);
+  c.restore();
+  line(c, [2, -7, 3, 4], '#454d58', 0.9);
+  if (damage > 0) line(c, [-6, -13, -2, -8, -5, -3, 0, 1], '#2d333c', 1.6);
+  if (damage > 0.5) line(c, [8, -11, 5, -6, 9, -1], '#2d333c', 1.6);
 }
 
 function fiber(c: Ctx, v: number) {
-  shadow(c, 2, 2, 11, 4);
-  for (let i = 0; i < 11; i++) {
-    const t = i / 10 - 0.5, h = 15 + ((i * 7 + v * 3) % 5) * 2;
+  shadow(c, 1, 2, 11, 4);
+  const rng = dice(v + 61);
+  for (let i = 0; i < 22; i++) {
+    const t = rng() - 0.5, h = 12 + rng() * 11, x = t * 11, tip = t * 27 + (rng() - 0.5) * 5;
     c.beginPath();
-    c.moveTo(t * 10 - 1.6, 3);
-    c.quadraticCurveTo(t * 14, -h * 0.6, t * 28, -h);
-    c.quadraticCurveTo(t * 14 + 2.4, -h * 0.5, t * 10 + 1.6, 3);
-    c.fillStyle = ['#b9b04c', '#8fa044', '#d6c765'][i % 3];
+    c.moveTo(x - 1.2, 3 - Math.abs(t) * 2);
+    c.quadraticCurveTo(t * 13, -h * 0.6, tip, -h);
+    c.quadraticCurveTo(t * 13 + 1.8, -h * 0.5, x + 1.2, 3 - Math.abs(t) * 2);
+    c.fillStyle = ['#8c8d3c', '#a8a346', '#c9bb58', '#e2d578', '#7d9440'][Math.floor(rng() * 5)];
     c.fill();
   }
-  for (const [x, y] of [[-7, -19], [1, -23], [8, -18]]) oval(c, x, y, 1.8, 4, '#f0e2a0', x / 20);
+  for (const [x, y] of [[-8, -19], [0, -23], [8, -18], [4, -14]]) {
+    line(c, [x * 0.4, -2, x, y + 3], '#b9a850', 0.9);
+    oval(c, x, y, 2, 4.4, '#e9cf86', x / 20);
+    oval(c, x - 0.6, y - 0.8, 0.9, 3, '#fff0bc', x / 20);
+  }
 }
 
 function berry(c: Ctx, full: boolean) {
-  shadow(c, 3, 3, 15, 5);
-  for (const [x, y, r, col] of [[-6, -4, 9, '#2f6b45'], [6, -4, 10, '#2a6040'], [0, -10, 10, '#3f8450'], [-3, -13, 6, '#5b9f59']] as const) oval(c, x, y, r, r * 0.85, col);
-  if (full) for (const [x, y] of [[-9, -5], [-3, -3], [4, -7], [10, -4], [1, -13], [-5, -12], [7, -12]]) {
-    oval(c, x, y, 2.6, 2.6, '#c22f5b');
-    oval(c, x - 0.8, y - 0.9, 0.8, 0.8, '#ffc2d2');
+  shadow(c, 2, 3, 15, 5);
+  const tones = ['#1f5138', '#2a6640', '#3b8048', '#589b52', '#83b75a'];
+  for (const [x, y, r] of [[-6, -4, 9], [6, -4, 10], [0, -10, 10]]) oval(c, x, y, r, r * 0.85, tones[0]);
+  foliage(c, 0, -4, 15, 7, tones.slice(0, 4), 110, 71, 2.6);
+  foliage(c, -1, -11, 10, 7, tones, 80, 72, 2.6);
+  if (full) for (const [x, y] of [[-9, -5], [-3, -2], [4, -7], [10, -4], [1, -13], [-5, -11], [7, -12]]) {
+    oval(c, x, y + 0.5, 2.9, 2.9, '#7c1638');
+    oval(c, x, y, 2.6, 2.6, '#d2335f');
+    oval(c, x - 0.8, y - 0.9, 0.9, 0.8, '#ffd7e2');
   }
 }
 
@@ -340,24 +423,24 @@ const third = (look: number) => Math.min(2, Math.floor(look * 3));
 
 export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, volcano = false): Sprite {
   const v = third(look);
-  if (volcano && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v));
+  if (volcano && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v), true);
   switch (kind) {
-    case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v));
-    case 'tree': return sprite(`tree${v}`, 64, 72, 32, 62, (c) => tree(c, v));
-    case 'giant': return sprite(`giant${v}`, 100, 122, 50, 106, (c) => giant(c, v));
-    case 'obsidian': return sprite(`obsidian${v}${damage > 0}`, 48, 44, 24, 30, (c) => obsidian(c, v, damage));
-    case 'thicket': return sprite(`thicket${v}`, 60, 46, 30, 34, (c) => thicket(c, v));
-    case 'rock': { const d = damage > 0.5 ? 0.6 : damage > 0 ? 0.3 : 0; return sprite(`rock${v}${d}`, 44, 36, 22, 24, (c) => rock(c, v, d)); }
-    case 'fiber': return sprite(`fiber${v}`, 36, 36, 18, 28, (c) => fiber(c, v));
-    case 'berry': return sprite(`berry${full}`, 40, 36, 20, 26, (c) => berry(c, full));
-    case 'chest': return sprite('chest', 40, 34, 20, 22, chest);
+    case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v), true);
+    case 'tree': return sprite(`tree${v}`, 64, 72, 32, 62, (c) => tree(c, v), true);
+    case 'giant': return sprite(`giant${v}`, 100, 122, 50, 106, (c) => giant(c, v), true);
+    case 'obsidian': return sprite(`obsidian${v}${damage > 0}`, 48, 44, 24, 30, (c) => obsidian(c, v, damage), true);
+    case 'thicket': return sprite(`thicket${v}`, 60, 46, 30, 34, (c) => thicket(c, v), true);
+    case 'rock': { const d = damage > 0.5 ? 0.6 : damage > 0 ? 0.3 : 0; return sprite(`rock${v}${d}`, 44, 36, 22, 24, (c) => rock(c, v, d), true); }
+    case 'fiber': return sprite(`fiber${v}`, 36, 36, 18, 28, (c) => fiber(c, v), true);
+    case 'berry': return sprite(`berry${full}`, 40, 36, 20, 26, (c) => berry(c, full), true);
+    case 'chest': return sprite('chest', 40, 34, 20, 22, chest, true);
   }
 }
 
 export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain'): Sprite {
   const worn = whole > 0.66 ? 0 : whole > 0.33 ? 0.5 : 1;
-  if (kind === 'boat') return sprite(`boat${extra}${sail}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra, sail));
-  return sprite(`${kind}${worn}${extra}`, 44, 56, 21, 36, (c) => building(c, kind, worn, extra));
+  if (kind === 'boat') return sprite(`boat${extra}${sail}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra, sail), true);
+  return sprite(`${kind}${worn}${extra}`, 44, 56, 21, 36, (c) => building(c, kind, worn, extra), kind !== 'trap' && kind !== 'fire');
 }
 
 export function wreckSprite(): Sprite {
@@ -425,6 +508,116 @@ export function itemSprite(item: Item): Sprite {
       poly(c, [-9, 4, -14, 8, -10, 9], '#c23c2a');
     }
   });
+}
+
+export type DecorKind = 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones';
+/** Kleinkram für den Boden, siehe decor.ts. */
+export function decorSprite(kind: DecorKind, v: number): Sprite {
+  return sprite(`decor-${kind}${v}`, 28, 24, 14, 16, (c) => {
+    const rng = dice(v + 101);
+    const blades = (tones: string[], n: number, tall: number) => {
+      for (let i = 0; i < n; i++) {
+        const t = rng() - 0.5, h = tall * (0.6 + rng() * 0.5), x = t * 7;
+        c.beginPath(); c.moveTo(x - 0.9, 2); c.quadraticCurveTo(x, -h * 0.6, x + t * 8, -h); c.quadraticCurveTo(x + 1.2, -h * 0.5, x + 0.9, 2);
+        c.fillStyle = tones[i % tones.length]; c.fill();
+      }
+    };
+    const flowers = (petal: string, eye: string, n: number) => {
+      blades(['#4c8a3e', '#6aa548'], 5, 7);
+      for (let f = 0; f < n; f++) {
+        const x = -5 + f * 5 + rng() * 2, y = -4 - rng() * 6;
+        line(c, [x * 0.5, 2, x, y], '#4c8a3e', 0.9);
+        for (let i = 0; i < 5; i++) oval(c, x + Math.cos(i * 1.257) * 1.7, y + Math.sin(i * 1.257) * 1.5, 1.4, 1.2, petal);
+        oval(c, x, y, 1, 0.9, eye);
+      }
+    };
+    switch (kind) {
+      case 'shell':
+        c.beginPath(); c.arc(0, 1, 5, Math.PI, 0); c.quadraticCurveTo(0, 6, -5, 1); c.fillStyle = ['#f7d9c8', '#f4c4b0', '#fbf0dc'][v]; c.fill();
+        for (let i = -2; i <= 2; i++) line(c, [0, 3, i * 1.9, -3.2 + Math.abs(i) * 0.8], '#c98d78', 0.6);
+        break;
+      case 'star':
+        for (let i = 0; i < 5; i++) { const a = i * 1.257 - 1.57 + v; line(c, [0, 0, Math.cos(a) * 5.4, Math.sin(a) * 4.4], '#e8743f', 3); line(c, [0, -0.4, Math.cos(a) * 4.4, Math.sin(a) * 3.6 - 0.4], '#ffab6b', 0.9); }
+        break;
+      case 'pebbles':
+        for (let i = 0; i < 4; i++) { const x = -6 + rng() * 12, y = -1 + rng() * 5, r = 1.2 + rng() * 1.7; oval(c, x, y, r * 1.3, r, ['#8b8c88', '#a3a196', '#767b80'][i % 3]); oval(c, x - r * 0.3, y - r * 0.35, r * 0.6, r * 0.35, '#cfccbd'); }
+        break;
+      case 'driftwood':
+        line(c, [-9, 2, -2, 0, 8, -3], '#a48a68', 3.4); line(c, [-1, 0, 3, -6], '#a48a68', 2); line(c, [-8, 1.2, -2, -0.8, 7, -3.8], '#d2bd98', 1);
+        break;
+      case 'tuft': blades(['#5c9440', '#7fb24c', '#a3c95a', '#4c8240'], 9, 10); break;
+      case 'drytuft': blades(['#8d7a48', '#b09a58', '#6b5e40'], 8, 9); break;
+      case 'daisy': flowers('#fffaf0', '#ffce4a', 3); break;
+      case 'poppy': flowers(['#ff8a6a', '#f2688c', '#ffc34d'][v], '#fff3c9', 3); break;
+      case 'orchid': flowers(['#d98ae6', '#ff9db8', '#8fb4ff'][v], '#fff3c9', 2); break;
+      case 'fern':
+        for (let k = 0; k < 5; k++) {
+          const a = -2.7 + k * 0.56, l = 8 + rng() * 3;
+          for (let i = 1; i < 7; i++) { const t = i / 7, x = Math.cos(a) * l * t, y = Math.sin(a) * l * t * 0.9 + 3 * t * t; for (const s of [-1, 1]) line(c, [x, y, x + Math.cos(a + s) * 2.6 * (1.1 - t), y + Math.sin(a + s) * 2.6 * (1.1 - t)], k % 2 ? '#3f8a4c' : '#5aa653', 1.1); }
+        }
+        break;
+      case 'mushroom':
+        for (const [x, y, r] of [[-3, 0, 3.4], [3, 2, 2.6]]) { line(c, [x, y + 1.5, x, y - 2], '#f3e6cb', r * 0.6); c.beginPath(); c.ellipse(x, y - 2, r, r * 0.9, 0, Math.PI, 0); c.fillStyle = ['#e4573d', '#d08a3c', '#8f6fc0'][v]; c.fill(); oval(c, x - 1, y - 3.4, 0.7, 0.5, '#fff3dc'); }
+        break;
+      case 'leaves':
+        for (let i = 0; i < 4; i++) oval(c, -7 + rng() * 14, -2 + rng() * 6, 2.3, 1.1, ['#b5803c', '#8f9a3c', '#c9a14a'][i % 3], rng() * 3);
+        break;
+      case 'bones':
+        line(c, [-6, 2, 5, -2], '#e6dcc4', 1.7); for (const [x, y] of [[-6.4, 1], [-5.8, 3], [4.8, -3], [5.6, -1.2]]) oval(c, x, y, 1.3, 1.3, '#f3ead2');
+        break;
+    }
+  });
+}
+
+/** Zeichnet mit Wiegen im Wind: sway verschiebt die Spitze waagerecht, in Feldern. */
+export function drawSwaying(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip: boolean, sway: number) {
+  const k = unit / U;
+  c.save();
+  c.transform(flip ? -1 : 1, 0, (-sway * U) / s.ay, 1, x, y);
+  c.drawImage(s.image, -s.ax * k, -s.ay * k, s.w * k, s.h * k);
+  c.restore();
+}
+
+/** Schlagschatten: der Umriss, vom Fußpunkt aus auf den Boden gelegt. */
+export function drawCast(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip: boolean, lean: number, length: number) {
+  if (!s.cast) return;
+  const k = unit / U;
+  c.save();
+  c.transform(flip ? -1 : 1, 0, -lean, length, x, y);
+  c.drawImage(s.cast, -s.ax * k, -s.ay * k, s.w * k, s.h * k);
+  c.restore();
+}
+
+let ink: [HTMLCanvasElement, Ctx, HTMLCanvasElement, Ctx] | null = null;
+/**
+ * Bewegte Figuren bekommen dieselbe Kontur und dasselbe Licht wie die gemerkten Bilder.
+ * paint zeichnet mit dem Fußpunkt bei 0, 0 in Feldgröße unit.
+ */
+export function inked(c: Ctx, x: number, y: number, unit: number, reach: number, paint: (c: Ctx) => void) {
+  const size = Math.ceil(unit * reach * 2), w = unit * 0.028;
+  ink ??= [...layer(8, 8), ...layer(8, 8)] as [HTMLCanvasElement, Ctx, HTMLCanvasElement, Ctx];
+  const [a, ac, b, bc] = ink;
+  if (a.width < size) for (const q of [a, b]) q.width = q.height = size;
+  for (const q of [ac, bc]) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, size, size); }
+  ac.save();
+  ac.translate(size / 2, size * 0.72);
+  paint(ac);
+  ac.restore();
+  ac.globalCompositeOperation = 'source-atop';
+  const light = ac.createLinearGradient(size * 0.36, size * 0.3, size * 0.66, size * 0.76);
+  light.addColorStop(0, 'rgba(255,246,206,.26)'); light.addColorStop(0.5, 'rgba(255,240,200,0)'); light.addColorStop(1, 'rgba(22,24,62,.3)');
+  ac.fillStyle = light;
+  ac.fillRect(0, 0, size, size);
+  for (let i = 0; i < 8; i++) bc.drawImage(a, 0, 0, size, size, Math.cos(i * 0.785) * w, Math.sin(i * 0.785) * w, size, size);
+  bc.globalCompositeOperation = 'source-in';
+  bc.fillStyle = '#1d2630';
+  bc.fillRect(0, 0, size, size);
+  const px = Math.round(x - size / 2), py = Math.round(y - size * 0.72);
+  c.save();
+  c.globalAlpha *= 0.75;
+  c.drawImage(b, 0, 0, size, size, px, py, size, size);
+  c.restore();
+  c.drawImage(a, 0, 0, size, size, px, py, size, size);
 }
 
 export function draw(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip = false) {

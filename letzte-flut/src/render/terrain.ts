@@ -26,11 +26,15 @@ function colorAt(BANDS: [number, RGB][], h: number): RGB {
   return BANDS[BANDS.length - 1][1];
 }
 
-export interface Terrain { fine: Float32Array; image: HTMLCanvasElement }
-
-export function makeTerrain(island: Island): Terrain {
+export type FineHeights = Float32Array<ArrayBuffer>;
+export function fineHeights(island: Island): FineHeights {
   const fine = new Float32Array(FN * FN);
   for (let y = 0; y < FN; y++) for (let x = 0; x < FN; x++) fine[y * FN + x] = heightAt(island.heights, (x + 0.5) / FINE, (y + 0.5) / FINE);
+  return fine;
+}
+
+/** Einfacher gemalter Boden für Rechner ohne WebGL. Sonst zeichnet ground.ts. */
+export function paintTerrain(island: Island, fine: FineHeights): HTMLCanvasElement {
 
   const small = document.createElement('canvas');
   small.width = small.height = FN;
@@ -109,5 +113,5 @@ export function makeTerrain(island: Island): Terrain {
       c.fill();
     }
   }
-  return { fine, image };
+  return image;
 }

@@ -1,4 +1,4 @@
-import { oval, poly, toolSprite, U } from './sprites';
+import { inked, oval, poly, toolSprite, U } from './sprites';
 import type { Look } from '../logic/achievements';
 import type { ToolId } from '../logic/balance';
 
@@ -42,13 +42,40 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
 
 /** Figur mit Strohhut. swing läuft beim Schlag von 0 bis 1, sonst -1. */
 export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: PlayerPose) {
+  const k = unit / U;
+  if (p.depth < 0.35) blob(c, x + 2 * k, y + 2 * k, 11 * k, 5 * k);
+  inked(c, x, y, unit, 1.9, (q) => paintPlayer(q, unit, p));
+  if (p.depth > 0.08) ripple(c, x, y + k, 12 * k, p.walk, p.moving);
+}
+
+/** Weicher Schatten unter einer Figur. */
+function blob(c: Ctx, x: number, y: number, rx: number, ry: number) {
+  c.fillStyle = 'rgba(14,26,40,.16)';
+  for (const s of [1.12, 0.92, 0.7]) { c.beginPath(); c.ellipse(x, y, rx * s, ry * s, 0, 0, 7); c.fill(); }
+}
+
+/** Ringe im Wasser um alles, was darin watet. */
+function ripple(c: Ctx, x: number, y: number, r: number, time: number, moving: boolean) {
+  for (const o of moving ? [0, 0.5] : [0]) {
+    const t = (time * 0.9 + o) % 1, s = moving ? 1 + t * 0.9 : 1;
+    c.strokeStyle = `rgba(234,252,244,${moving ? 0.75 * (1 - t) : 0.6})`;
+    c.lineWidth = r * 0.12;
+    c.beginPath(); c.ellipse(x, y, r * s, r * 0.38 * s, 0, 0, 7); c.stroke();
+  }
+}
+
+function healthBar(c: Ctx, x: number, y: number, k: number, v: number) {
+  if (v >= 1) return;
+  c.fillStyle = 'rgba(16,32,40,.8)'; c.beginPath(); c.roundRect(x - 11 * k, y, 22 * k, 3.8 * k, 1.9 * k); c.fill();
+  c.fillStyle = v > 0.4 ? '#ffd66e' : '#ff7a55'; c.beginPath(); c.roundRect(x - 10.2 * k, y + 0.8 * k, 20.4 * k * Math.max(0.08, v), 2.2 * k, 1.1 * k); c.fill();
+}
+
+function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
   const k = unit / U, fx = Math.cos(p.facing), fy = Math.sin(p.facing);
   const step = p.moving ? Math.sin(p.walk * 13) : 0, bob = p.moving ? Math.abs(Math.cos(p.walk * 13)) * 1.6 : 0;
   const sunk = Math.min(1, Math.max(0, p.depth)) * 13;
   c.save();
-  c.translate(x, y);
   c.scale(k, k);
-  oval(c, 2, 2, 10, 4.5, 'rgba(18,40,48,.3)');
   c.beginPath();
   c.rect(-40, -70, 80, 72 + (sunk > 1 ? 1 : 12));
   c.clip();
@@ -95,9 +122,15 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
     poly(c, [-8, -11, 8, -11, 8.4, -2.5, 0.7, -2.5, 0, -5, -0.7, -2.5, -8.4, -2.5], '#ffd66e');
     for (const [sx, sy] of [[-5, -8], [0.5, -8.4], [5.4, -7.4], [-4, -4.6], [4, -4.4]]) oval(c, sx, sy, 1.2, 1.2, '#e4573d');
   }
+  oval(c, fx * 1.6, -19.6 + fy * 0.4, 4.4, 2.6, '#b97a50');
   oval(c, fx * 1.6, -26 + fy, 7.2, 7, skin);
   if (!back) {
-    for (const s of [-2.8, 2.8]) oval(c, fx * 4.2 + s * (1 - Math.abs(fx) * 0.4), -25 + fy, 1.1, 1.5, '#2a2230');
+    for (const s of [-2.8, 2.8]) {
+      const ex = fx * 4.2 + s * (1 - Math.abs(fx) * 0.4);
+      oval(c, ex, -25 + fy, 1.2, 1.7, '#2a2230'); oval(c, ex - 0.4, -25.6 + fy, 0.45, 0.5, '#ffffff');
+      oval(c, ex + Math.sign(s) * 1.1, -22.4 + fy, 1.3, 0.8, 'rgba(226,96,72,.4)');
+    }
+    c.beginPath(); c.arc(fx * 4.4, -22.6 + fy, 1.5, 0.3, 2.84); c.strokeStyle = '#7d4a30'; c.lineWidth = 0.8; c.stroke();
   } else oval(c, 0, -25, 7, 6.4, '#6a3f24');
   drawHat(c, fx * 1.2, fx, back, p.hat ?? 'straw', p.stripes);
   if (p.wave) {
@@ -107,22 +140,23 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
     oval(c, hx, -32, 2.8, 2.8, skin);
   } else if (!back) tool();
   c.restore();
-  if (sunk > 1) {
-    c.save(); c.translate(x, y); c.scale(k, k);
-    c.strokeStyle = 'rgba(234,252,244,.75)'; c.lineWidth = 1.4;
-    c.beginPath(); c.ellipse(0, 1, 11 + step, 4, 0, 0, 7); c.stroke();
-    c.restore();
-  }
 }
 
-export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: { angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number; brute?: boolean }) {
+interface CrabPose { angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number; brute?: boolean }
+export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: CrabPose) {
+  const k = (unit / U) * (o.brute ? 1.65 : 1);
+  if (o.depth < 0.35) blob(c, x + k, y + 4 * k, 16 * k, 6.5 * k);
+  inked(c, x, y, unit, o.brute ? 1.9 : 1.2, (q) => paintCrab(q, unit, o));
+  if (o.depth >= 0.35) ripple(c, x, y + k, 15 * k, o.time + o.id * 0.3, true);
+  healthBar(c, x, y - 25 * k, k, o.health);
+}
+
+function paintCrab(c: Ctx, unit: number, o: CrabPose) {
   const k = unit / U, t = o.time * 16 + o.id;
   c.save();
-  c.translate(x, y);
   // Die Panzerkrabbe ist dieselbe Figur in groß, mit dunklem Panzer und glühenden Rissen.
   const size = o.brute ? 1.65 : 1;
   c.scale(k * size, k * size);
-  if (o.depth < 0.35) oval(c, 1, 4, 15, 6, 'rgba(18,40,48,.32)');
   const col = o.hurt ? '#fff3ea' : o.brute ? '#4b4050' : '#e4573d', dark = o.hurt ? '#ffd9c2' : o.brute ? '#2b232f' : '#a92f2b';
   c.lineCap = 'round';
   if (o.depth < 0.35) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
@@ -157,10 +191,6 @@ export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: { angle:
     oval(c, s * 4 + fx * 1.25, -15 + fy * 1.2, 1.2, 1.5, '#241b2b');
   }
   if (fy >= 0) claws();
-  if (o.health < 1) {
-    c.fillStyle = 'rgba(16,32,40,.7)'; c.fillRect(-11, -25, 22, 3.6);
-    c.fillStyle = '#ffd66e'; c.fillRect(-10.4, -24.4, 20.8 * o.health, 2.4);
-  }
   c.restore();
 }
 
@@ -191,14 +221,20 @@ export function drawFlame(c: Ctx, x: number, y: number, unit: number, time: numb
 }
 
 /** puff läuft vor dem Spucken von 0 bis 1: Die Kehle bläht sich auf. air ist die Sprunghöhe. */
-export function drawFrog(c: Ctx, x: number, y: number, unit: number, o: { angle: number; hurt: boolean; puff: number; air: number; depth: number; health: number }) {
+export function drawFrog(c: Ctx, x: number, y: number, unit: number, o: FrogPose) {
+  const k = unit / U;
+  if (o.depth < 0.35) blob(c, x + k, y + 4 * k, (14 - o.air * 0.25) * k, (5.5 - o.air * 0.1) * k);
+  inked(c, x, y - o.air * k, unit, 1.2, (q) => paintFrog(q, unit, o));
+  if (o.depth >= 0.35 && o.air < 2) ripple(c, x, y + k, 13 * k, 0, false);
+  healthBar(c, x, y - (25 + o.air) * k, k, o.health);
+}
+
+interface FrogPose { angle: number; hurt: boolean; puff: number; air: number; depth: number; health: number }
+function paintFrog(c: Ctx, unit: number, o: FrogPose) {
   const k = unit / U, fx = Math.cos(o.angle), fy = Math.sin(o.angle);
   const col = o.hurt ? '#fffbe0' : '#a9c934', dark = o.hurt ? '#efe7b0' : '#5b7a1f', spot = o.hurt ? '#fff' : '#6a3a86';
   c.save();
-  c.translate(x, y);
   c.scale(k, k);
-  if (o.depth < 0.35) oval(c, 1, 4, 13 - o.air * 0.25, 5 - o.air * 0.1, 'rgba(18,40,48,.32)');
-  c.translate(0, -o.air);
   for (const s of [-1, 1]) {
     oval(c, s * 10, 1 + o.air * 0.3, 5, 4, dark, s * 0.5);
     poly(c, [s * 9, 3 + o.air * 0.3, s * 16, 5 + o.air * 0.5, s * 8, 6 + o.air * 0.5], dark);
@@ -215,10 +251,6 @@ export function drawFrog(c: Ctx, x: number, y: number, unit: number, o: { angle:
     oval(c, s * 6 + fx * 2, -12 + fy, 4, 4, dark);
     oval(c, s * 6 + fx * 2.6, -12.4 + fy, 3, 3, '#fff8e4');
     oval(c, s * 6 + fx * 3.6, -12.2 + fy * 1.8, 1.7, 1.3, '#241b2b');
-  }
-  if (o.health < 1) {
-    c.fillStyle = 'rgba(16,32,40,.7)'; c.fillRect(-11, -25, 22, 3.6);
-    c.fillStyle = '#ffd66e'; c.fillRect(-10.4, -24.4, 20.8 * o.health, 2.4);
   }
   c.restore();
 }

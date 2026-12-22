@@ -6,8 +6,10 @@ import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawCrab, drawFlame, FLAME, drawFrog, drawPlayer } from './figures';
-import { buildingSprite, draw, itemSprite, objectSprite, wreckSprite } from './sprites';
-import { makeTerrain, type Terrain } from './terrain';
+import { makeDecor, type Decor } from './decor';
+import { buildingSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { Ground } from './ground';
+import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
 
 interface Bit { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; color: string; size: number }
@@ -20,7 +22,13 @@ export class Renderer {
   private c: CanvasRenderingContext2D;
   private dark = document.createElement('canvas');
   private water = new Water();
-  private terrain!: Terrain;
+  private fine!: FineHeights;
+  private ground = Ground.create(new URLSearchParams(location.search).get('boden') === 'shader');
+  /** Nur ohne WebGL. */
+  private painted: HTMLCanvasElement | null = null;
+  private decor: Decor[][] = [];
+  private shade = document.createElement('canvas');
+  private vignette: CanvasGradient | null = null;
   private bits: Bit[] = [];
   private labels: Label[] = [];
   private scorch: { x: number; y: number; life: number }[] = [];
@@ -40,7 +48,10 @@ export class Renderer {
   }
 
   load(world: World, game: Game) {
-    this.terrain = makeTerrain(world.island);
+    this.fine = fineHeights(world.island);
+    this.ground?.load(world.island, this.fine);
+    this.painted = this.ground ? null : paintTerrain(world.island, this.fine);
+    this.decor = makeDecor(world.island);
     this.bits = [];
     this.labels = [];
     this.scorch = [];
@@ -54,7 +65,7 @@ export class Renderer {
     const lava = w.island.def.lava;
     if (lava === undefined) return null;
     let n = 0, x = 0, y = 0;
-    this.terrain.fine.forEach((h, i) => { if (h > lava) { n++; x += i % (MAP * 8); y += Math.floor(i / (MAP * 8)); } });
+    this.fine.forEach((h, i) => { if (h > lava) { n++; x += i % (MAP * 8); y += Math.floor(i / (MAP * 8)); } });
     return n ? { x: x / n / 8, y: y / n / 8, r: Math.sqrt(n / Math.PI) / 8 } : null;
   }
 
@@ -62,6 +73,7 @@ export class Renderer {
     const ratio = Math.min(2, devicePixelRatio || 1);
     this.canvas.width = Math.round(innerWidth * ratio);
     this.canvas.height = Math.round(innerHeight * ratio);
+    this.vignette = null;
     this.unit = Math.max(34, Math.min(62, Math.max(innerHeight / 16, innerWidth / 30))) * ratio;
   }
 
@@ -115,8 +127,20 @@ export class Renderer {
 
     c.fillStyle = '#567a70';
     c.fillRect(0, 0, W, H);
-    c.drawImage(this.terrain.image, X(0), Y(0), MAP * u, MAP * u);
-    this.water.draw(c, this.terrain.fine, sea, clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99, this.calm ? 0 : time, view, X, Y, u, def.look, def.lava ?? Infinity);
+    const nextSea = clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99;
+    // Die Sonne wandert: morgens Licht von links, abends von rechts.
+    const noon = clock.night ? 0.5 : clock.progress;
+    if (this.ground?.tooSlow) { this.ground = null; this.painted = paintTerrain(w.island, this.fine); }
+    if (this.ground) this.ground.draw(c, view, { sea, nextSea, time: performance.now() / 1000, sun: [0.75 - noon * 1.1, 0.7], calm: this.calm, dt });
+    else if (this.painted) {
+      c.drawImage(this.painted, X(0), Y(0), MAP * u, MAP * u);
+      this.water.draw(c, this.fine, sea, nextSea, this.calm ? 0 : time, view, X, Y, u, def.look, def.lava ?? Infinity);
+    }
+
+    // Kleinkram am Boden. Was die Flut erreicht hat, ist weg.
+    for (let row = Math.max(0, Math.floor(view.y0)); row < Math.min(MAP, view.y1 + 1); row++) for (const d of this.decor[row]) {
+      if (d.h > sea + 0.12 && d.x > view.x0 - 1 && d.x < view.x1 + 1) draw(c, decorSprite(d.kind, d.v), X(d.x), Y(d.y), u * d.size, d.flip);
+    }
 
     this.scorch = this.scorch.filter((s) => (s.life -= dt) > 0);
     for (const s of this.scorch) {
@@ -133,7 +157,10 @@ export class Renderer {
     }
 
     const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
-    const list: [number, () => void][] = [];
+    const list: [number, () => void][] = [], casts: ((q: CanvasRenderingContext2D, k: number) => void)[] = [];
+    // Schatten fallen morgens nach rechts, abends nach links und sind mittags kurz.
+    const lean = clock.night ? 0.5 : 0.95 - noon * 1.9, long = 0.3 + Math.abs(lean) * 0.12;
+    const wind = (x: number, y: number) => this.calm ? 0 : (Math.sin(performance.now() / 900 + x * 0.35 + y * 0.2) + Math.sin(performance.now() / 370 + x) * 0.3) * 0.045 + 0.02;
     for (const [k, v] of this.wobble) { if (v - dt <= 0) this.wobble.delete(k); else this.wobble.set(k, v - dt); }
 
     for (const o of g.objects) {
@@ -145,9 +172,12 @@ export class Renderer {
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
       const big = (giant || o.kind === 'palm' || o.kind === 'tree') && (behind(p) || g.crabs.some(behind));
+      const size = o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest';
+      casts.push((q, k) => drawCast(q, s, X(x) * k, Y(y + 0.2) * k, u * size * k, flip, lean, long));
       list.push([y, () => {
         c.globalAlpha = big ? 0.55 : 1;
-        draw(c, s, X(x + jx), Y(y + 0.2), u * (o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05), o.look * 10 % 1 > 0.5);
+        if (stiff) draw(c, s, X(x + jx), Y(y + 0.2), u * size, flip);
+        else drawSwaying(c, s, X(x + jx), Y(y + 0.2), u * size, flip, wind(x, y) * (giant ? 1.4 : s.h > 60 ? 1.2 : 0.6) * u / 32);
         c.globalAlpha = 1;
       }]);
     }
@@ -157,6 +187,7 @@ export class Renderer {
       const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / BUILDS[b.kind].hp;
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
       const float = depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
+      casts.push((q, k) => drawCast(q, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x) * k, Y(y + BUILDS[b.kind].h * 0.35 + float) * k, u * k, false, lean, long));
       list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + BUILDS[b.kind].h - 0.3, () => {
         draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x + jx), Y(y + float), u);
         if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time, this.look.fire);
@@ -207,6 +238,7 @@ export class Renderer {
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
       facing: Math.PI / 2, walk: time + i * 1.7, moving: false, swing: -1, tool: null, hurt: false, wave: true, stripes: q.stripes, depth: sea - this.heightOf(q.x, q.y),
     })]));
+    this.drawShadows(casts, clock.night ? 0.14 : 0.3);
     list.sort((a, b) => a[0] - b[0]);
     for (const [, paint] of list) paint();
 
@@ -222,12 +254,21 @@ export class Renderer {
       c.fillStyle = '#ff8a3c'; c.beginPath(); c.arc(x + u * 0.07, y + u * 0.08, u * 0.17, 0, 7); c.fill();
     }
     if (def.look === 'volcano' && !this.calm) this.drawAsh(performance.now() / 1000, W, H, ox, oy);
+    this.drawLife(def.look, clock.night, sea, view, X, Y);
     if (ghost) this.drawGhost(g, w, ghost, X, Y);
     this.drawBits(dt, X, Y);
     this.drawNight(g, clock.night, clock.progress, X, Y);
+    this.drawFireflies(def.look, clock.night ? Math.min(1, clock.progress * 5, (1 - clock.progress) * 6) : 0, sea, view, X, Y);
     this.drawGlow(g, X, Y, time);
     this.drawLabels(dt, X, Y);
     this.drawPointers(g, X, Y);
+    if (!this.vignette) {
+      this.vignette = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.hypot(W, H) * 0.56);
+      this.vignette.addColorStop(0, 'rgba(8,16,40,0)');
+      this.vignette.addColorStop(1, 'rgba(8,16,40,.42)');
+    }
+    c.fillStyle = this.vignette;
+    c.fillRect(0, 0, W, H);
     if (this.hurtFlash > 0) {
       const v = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85);
       v.addColorStop(0, 'rgba(228,60,50,0)');
@@ -243,7 +284,64 @@ export class Renderer {
     }
   }
 
-  private heightOf = (x: number, y: number) => this.terrain.fine[Math.floor(y * 8) * MAP * 8 + Math.floor(x * 8)];
+  /** Alle Schlagschatten in einer Schicht, damit sie sich nicht gegenseitig verdunkeln. */
+  private drawShadows(casts: ((q: CanvasRenderingContext2D, k: number) => void)[], strength: number) {
+    const k = 0.5, w = Math.ceil(this.canvas.width * k), h = Math.ceil(this.canvas.height * k);
+    if (this.shade.width !== w || this.shade.height !== h) { this.shade.width = w; this.shade.height = h; }
+    const q = this.shade.getContext('2d')!;
+    q.clearRect(0, 0, w, h);
+    for (const cast of casts) cast(q, k);
+    this.c.globalAlpha = strength;
+    this.c.drawImage(this.shade, 0, 0, w / k, h / k);
+    this.c.globalAlpha = 1;
+  }
+
+  /** Kleine Tiere: tags Möwen und Schmetterlinge, nachts Glühwürmchen. Reine Zierde. */
+  private drawLife(look: string, night: boolean, sea: number, view: { x0: number; y0: number; x1: number; y1: number }, X: (x: number) => number, Y: (y: number) => number) {
+    if (this.calm || look === 'volcano') return;
+    const c = this.c, u = this.unit, t = performance.now() / 1000;
+    const inView = (x: number, y: number) => x > view.x0 - 2 && x < view.x1 + 2 && y > view.y0 - 6 && y < view.y1 + 2;
+    if (!night) {
+      if (look === 'beach') for (let i = 0; i < 4; i++) {
+        const a = t * (0.11 + i * 0.017) + i * 1.9, r = 15 + i * 5, x = MAP / 2 + Math.cos(a) * r, y = MAP / 2 + Math.sin(a) * r * 0.85, flap = Math.sin(t * 5 + i * 2) * (Math.sin(t * 0.6 + i) > 0 ? 1 : 0.15), dir = -Math.sin(a) > 0 ? 1 : -1;
+        if (!inView(x, y)) continue;
+        c.fillStyle = 'rgba(14,26,40,.2)'; c.beginPath(); c.ellipse(X(x), Y(y), u * 0.42, u * 0.1, 0, 0, 7); c.fill();
+        const px = X(x), py = Y(y - 3.4);
+        c.lineCap = 'round'; c.lineJoin = 'round';
+        for (const [col, lw] of [['rgba(29,38,48,.75)', 0.17], ['#fbfaf4', 0.11]] as const) {
+          c.strokeStyle = c.fillStyle = col; c.lineWidth = u * lw;
+          c.beginPath(); c.moveTo(px - u * 0.62, py - flap * u * 0.3); c.quadraticCurveTo(px - u * 0.28, py - u * 0.2, px, py); c.quadraticCurveTo(px + u * 0.28, py - u * 0.2, px + u * 0.62, py - flap * u * 0.3); c.stroke();
+          c.beginPath(); c.ellipse(px, py + u * 0.02, u * (0.16 + lw * 0.5), u * (0.03 + lw * 0.5), 0, 0, 7); c.fill();
+        }
+        c.fillStyle = '#ffb03c'; c.beginPath(); c.arc(px + dir * u * 0.25, py + u * 0.02, u * 0.045, 0, 7); c.fill();
+      }
+      const wings = ['#ffd66e', '#ff9db8', '#9fd0ff', '#ffb37a'];
+      for (let i = 0; i < 26; i++) {
+        const x = 14 + (i * 17.3) % 52 + Math.sin(t * 0.7 + i) * 1.3, y = 14 + (i * 29.7) % 52 + Math.cos(t * 0.53 + i * 2) * 1.1;
+        if (!inView(x, y) || this.heightOf(x, y) < Math.max(2.4, sea + 0.4)) continue;
+        const w = u * 0.11 * (0.25 + Math.abs(Math.sin(t * 9 + i))), px = X(x), py = Y(y - 0.8 - Math.sin(t * 2.3 + i) * 0.2);
+        c.fillStyle = wings[i % 4];
+        for (const s of [-1, 1]) { c.beginPath(); c.ellipse(px + s * w, py, w, u * 0.1, s * 0.5, 0, 7); c.fill(); }
+        c.fillStyle = '#3b2a2a'; c.fillRect(px - u * 0.015, py - u * 0.07, u * 0.03, u * 0.15);
+      }
+    }
+  }
+
+  private drawFireflies(look: string, dusk: number, sea: number, view: { x0: number; y0: number; x1: number; y1: number }, X: (x: number) => number, Y: (y: number) => number) {
+    if (this.calm || look === 'volcano' || dusk <= 0) return;
+    const c = this.c, u = this.unit, t = performance.now() / 1000;
+    c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < (look === 'jungle' ? 150 : 60); i++) {
+      const x = 12 + (i * 13.7) % 56 + Math.sin(t * 0.5 + i) * 0.9, y = 12 + (i * 31.3) % 56 + Math.cos(t * 0.4 + i * 1.7) * 0.8, on = Math.max(0, Math.sin(t * 1.4 + i * 2.4)) * dusk;
+      if (on < 0.05 || x < view.x0 || x > view.x1 || y < view.y0 || y > view.y1 || this.heightOf(x, y) < Math.max(2.2, sea + 0.3)) continue;
+      const px = X(x), py = Y(y - 0.7);
+      c.fillStyle = `rgba(190,255,110,${on * 0.16})`; c.beginPath(); c.arc(px, py, u * 0.2, 0, 7); c.fill();
+      c.fillStyle = `rgba(235,255,170,${on * 0.9})`; c.beginPath(); c.arc(px, py, u * 0.04, 0, 7); c.fill();
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  private heightOf = (x: number, y: number) => this.fine[Math.floor(y * 8) * MAP * 8 + Math.floor(x * 8)];
 
   private facesRock(g: Game) {
     const p = g.player;
