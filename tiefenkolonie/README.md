@@ -16,6 +16,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 | T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
 | 1 / 2 / 3 | Verbesserung beim Level-up wählen |
 | Esc | Pause |
+| M | Ton an / aus (überall) |
 
 - **Erz abbauen:** still neben einer blauen Erzader stehen.
 - **Flüchten:** 3 Sekunden auf dem Aufzug stehen, dann behältst du die ganze Beute. Wer stirbt, verliert die Hälfte.
@@ -23,6 +24,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Klassen-Boni:** Jede Klasse hat zwei Boni ohne Obergrenze (z. B. Kugelhagel, Schwarm, Splittergranate, Dornenpanzer). Gedeckelt sind nur Kugeln pro Schuss (15), Drohnen (12) und Granaten pro Wurf (12).
 - **Tank:** 180 Leben, 30 % Rüstung, langsamer. Heilt immer 2 Leben pro Sekunde (Level-up Koloss +0,5 je Stufe). Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
 - **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
+- **Töne und Musik:** werden im Browser erzeugt (`src/audio.ts`), ohne Dateien. Drei Musikstücke: Basis, Einsatz, Boss. Lautstärke von Musik und Tönen im Menü oben links; die Einstellung bleibt gespeichert. Gleiche Töne kurz hintereinander werden gebündelt.
 - **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
 
 ## Schichten

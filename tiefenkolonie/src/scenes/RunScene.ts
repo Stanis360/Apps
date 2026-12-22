@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { audio } from '../audio';
 import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
 import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { generateCave, parseSeed } from '../logic/caveGen';
@@ -227,6 +228,7 @@ export class RunScene extends Phaser.Scene {
     });
 
     this.scene.launch('hud');
+    audio.music('einsatz');
   }
 
   tileCenter(t: TilePos) {
@@ -312,6 +314,7 @@ export class RunScene extends Phaser.Scene {
       this.miningVein = near.tile;
     }
     if (this.mining.update(dt, this.moving, !!near) && near) {
+      audio.play('erzFertig');
       const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
       this.state.ore += gain;
       this.state.glow += LAYERS[this.layer].glowPerVein;
@@ -328,11 +331,12 @@ export class RunScene extends Phaser.Scene {
       this.mining.reset();
       this.miningVein = null;
     } else if (near && this.mining.ratio() > 0) {
+      audio.play('abbau');
       this.drawRing(g, px, py, this.mining.ratio(), 0x4da6ff);
     }
     // Aufzug
     const onElevator = Phaser.Math.Distance.Between(px, py, this.elevatorPos.x, this.elevatorPos.y) < 28;
-    if (this.extract.update(dt, onElevator)) { this.endRun('flucht'); return; }
+    if (this.extract.update(dt, onElevator)) { audio.play('aufzug'); this.endRun('flucht'); return; }
     if (onElevator) this.drawRing(g, px, py, this.extract.ratio(), 0xffe14d);
   }
 
@@ -342,6 +346,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   private openLevelUp() {
+    audio.play('levelup');
     this.player.setVelocity(0, 0);
     this.scene.pause();
     this.scene.launch('levelup');
@@ -568,6 +573,8 @@ export class RunScene extends Phaser.Scene {
       e.setPushable(false);
       e.setCircle(30, e.width / 2 - 30, e.height / 2 - 30);
       this.events.emit('hint', kind === 'koenigin' ? T.hud.queenArrives : T.hud.bossArrives, '#ff4d6d');
+      audio.play('bossWarnung');
+      audio.music('boss');
       this.cameras.main.shake(400, 0.006);
     }
     e.setScale(0.2);
@@ -779,6 +786,7 @@ export class RunScene extends Phaser.Scene {
     const sign = this.add.image(w / 2 + Math.cos(a) * k, h / 2 + Math.sin(a) * k, 'warnung').setScrollFactor(0).setDepth(30);
     this.tweens.add({ targets: sign, alpha: 0.2, yoyo: true, repeat: -1, duration: 120 });
     this.warnings++;
+    audio.play('schwarm');
     this.time.delayedCall(BALANCE.splitterflieger.warnMs, () => {
       sign.destroy();
       if (this.ended) return;
@@ -841,6 +849,7 @@ export class RunScene extends Phaser.Scene {
     const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
     if (!target) { this.fireMs = interval; return; }
     this.fireMs = 0;
+    audio.play('schuss');
     const st = this.state.stats;
     const dmg = BALANCE.rifle.damage * weaponDamageMult(st) * this.gearDamage;
     const n = shotsPerVolley(st);
@@ -879,10 +888,12 @@ export class RunScene extends Phaser.Scene {
     e.setTint(armored ? 0xc8cdd8 : 0xff7777);
     this.time.delayedCall(60, () => e.active && e.clearTint());
     if (e.hp <= 0) this.killEnemy(e);
+    else audio.play('treffer');
   }
 
   protected killEnemy(e: Enemy) {
     this.state.kills++;
+    audio.play('platzt');
     const burst = this.add.particles(e.x, e.y, 'spark', {
       speed: { min: 60, max: 180 }, lifespan: 300, scale: { start: 0.8, end: 0 }, quantity: 8, emitting: false,
       tint: KILL_TINT[e.kind],
@@ -916,6 +927,7 @@ export class RunScene extends Phaser.Scene {
       const d = Phaser.Math.Distance.Between(g.x, g.y, this.player.x, this.player.y);
       if (d < 18) {
         gained += this.state.xp.add(g.getData('xp') as number);
+        audio.play('kristall');
         g.destroy();
         return false;
       }
@@ -999,6 +1011,7 @@ export class RunScene extends Phaser.Scene {
     const vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
     if (!this.dash.tryStart(vx, vy)) return;
     this.dashHit.clear();
+    audio.play('dash');
     if (this.state.stats.adrenaline > 0) this.adrenalineUntil = this.state.timeSec + BALANCE.adrenalineSec;
     this.player.setAlpha(0.55);
     this.time.delayedCall(BALANCE.dash.durationMs, () => this.player.setAlpha(1));
@@ -1008,6 +1021,7 @@ export class RunScene extends Phaser.Scene {
     if (this.invincible || this.dash.active) return;
     amount = damageTaken(this.state.stats, amount, this.state.hp / this.state.stats.maxHp);
     this.state.hp = Math.max(0, this.state.hp - amount);
+    if (amount > 0) audio.play('schaden');
     this.player.setTint(0xff8080);
     this.time.delayedCall(80, () => this.player.clearTint());
   }

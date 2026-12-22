@@ -5,6 +5,7 @@ import type { BaseHudScene } from './scenes/BaseHudScene';
 import type { Dir, Kind } from './logic/factory';
 import { clearSave, safeStorage } from './logic/factorySave';
 import { host } from './scenes/host';
+import { audio } from './audio';
 import { allFloorConnected, isFloor, nearestFloor, TILE } from './logic/cave';
 import type { EnemyKind } from './logic/layers';
 import type { Item, StockItem } from './logic/factory';
@@ -124,6 +125,10 @@ export function installTestHook(game: Phaser.Game) {
     /** Text der Erz-Anzeige im HUD. */
     hudOreText() {
       return (game.scene.getScene('hud') as unknown as { oreText: { text: string } }).oreText.text;
+    },
+    /** Töne: was gespielt wurde, welche Musik läuft, Lautstärken. */
+    audio() {
+      return audio.debug();
     },
     /** Säure genau auf den Spieler legen, Dash starten, Berührung prüfen: bleibt die Säure? */
     acidDashTest() {

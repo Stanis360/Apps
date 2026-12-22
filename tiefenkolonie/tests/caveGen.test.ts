@@ -16,7 +16,7 @@ test('500 Seeds Schicht 1 und 2 erfüllen alle Regeln', () => {
       if (bad) throw new Error(`Seed ${s} (${p.width}×${p.height}) verletzt '${bad}'`);
     }
   }
-});
+}, 30000); // 1000 Höhlen brauchen auf langsamen Rechnern mehr als die üblichen 5 s
 
 test('gleicher Seed, gleiche Höhle', () => {
   expect(JSON.stringify(generateCave(L2, 123))).toBe(JSON.stringify(generateCave(L2, 123)));

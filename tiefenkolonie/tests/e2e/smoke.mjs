@@ -53,6 +53,10 @@ try {
   check(s.timeSec >= 3, `Zeit läuft (${s.timeSec.toFixed(1)} s)`);
   check(s.enemies > 0, `Gegner sind da (${s.enemies})`);
   await page.screenshot({ path: path.join(shots, 'smoke-run.png') });
+  const au = () => page.evaluate(() => window.__tk.audio());
+  let a = await au();
+  check(a.track === 'einsatz', `Einsatz-Musik läuft (${a.track})`);
+  check(a.running === 'running', `Ton ist nach der ersten Taste wach (${a.running})`);
 
   // 2) Level-ups: mehrere auf einmal, keins geht verloren
   await page.evaluate(() => window.__tk.grantXp(40));
@@ -149,6 +153,10 @@ try {
     await pickIfLevelUp();
   }
   check((await state()).bossHp > 0, 'Boss ist da');
+  a = await au();
+  check(a.track === 'boss' && (a.played.bossWarnung ?? 0) >= 1, `Boss-Warnung und Boss-Musik (${a.track}, ${a.played.bossWarnung})`);
+  check((a.played.schuss ?? 0) > 0 && (a.played.treffer ?? 0) + (a.played.platzt ?? 0) > 0, `Schuss- und Treffertöne (${a.played.schuss} Schüsse, ${a.played.treffer} Treffer, ${a.played.platzt} geplatzt)`);
+  { const t = (await state()).timeSec; check((a.played.schuss ?? 0) <= t * 1000 / 70 + 5, `gleiche Töne werden gebündelt (${a.played.schuss} Schusstöne in ${t.toFixed(0)} s)`); }
   check(true, 'Boss erscheint');
   for (let i = 0; i < 5; i++) { await sleep(500); await pickIfLevelUp(); }
   await page.screenshot({ path: path.join(shots, 'smoke-boss.png') });
@@ -158,6 +166,8 @@ try {
   await page.evaluate((v) => window.__tk.teleport(v.x, v.y), info.elevator);
   for (let i = 0; i < 24 && (await state()).scene !== 'result'; i++) { await pickIfLevelUp(); await sleep(250); }
   check((await state()).scene === 'result', 'Aufzug bringt zum Ergebnis');
+  a = await au();
+  check((a.played.aufzug ?? 0) >= 1 && a.track === 'basis', `Aufzug-Ton, danach ruhige Musik (${a.played.aufzug}, ${a.track})`);
   await sleep(500);
   await page.screenshot({ path: path.join(shots, 'smoke-result.png') });
 
@@ -205,6 +215,7 @@ try {
   await sleep(3000);
   b = await baseState();
   check(b.tick - tick0 >= 15, `Fabrik-Takt läuft (${b.tick - tick0} Takte in 3 s)`);
+  check((await au()).track === 'basis', 'Basis-Musik läuft');
   await page.screenshot({ path: path.join(shots, 'smoke-base.png') });
   const placed = await page.evaluate(() => window.__tk.base.place('mine', 22, 9, 0));
   check(placed.ok, 'Bohrmine über den Testzugang gesetzt');
@@ -212,6 +223,23 @@ try {
   await openBase();
   b = await baseState();
   check(b.buildings === 3 && b.stock.eisenbarren === 52, `Spielstand nach Neuladen erhalten (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
+
+  // 10b) Ton: Taste M und die Regler im Menü, Einstellung bleibt nach Neuladen
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 5000 });
+  await page.keyboard.press('m');
+  check((await au()).muted === true, 'Taste M schaltet den Ton aus');
+  await page.screenshot({ path: path.join(shots, 'smoke-menu-ton.png') });
+  await page.keyboard.press('m');
+  check((await au()).muted === false, 'Taste M schaltet den Ton wieder an');
+  await page.mouse.click(92 + 30, 84); // Musik-Regler bei 20 %
+  await page.mouse.click(92 + 150, 118); // Töne-Regler ganz rechts
+  a = await au();
+  check(Math.abs(a.music - 0.2) < 0.01 && a.sfx === 1, `Regler setzen Musik und Töne (${a.music}, ${a.sfx})`);
+  await openBase();
+  a = await au();
+  check(Math.abs(a.music - 0.2) < 0.01 && a.sfx === 1, `Ton-Einstellung bleibt nach Neuladen (${a.music}, ${a.sfx})`);
+  await page.evaluate(() => localStorage.removeItem('tiefenkolonie-ton'));
 
   // 11) Bauen, Abreißen und Zurücksetzen mit echter Maus und Tastatur
   await page.evaluate(() => window.__tk.base.clear());
@@ -229,6 +257,7 @@ try {
   await page.keyboard.press('2'); await clickTile(22, 9);
   b = await baseState();
   check((await kindAt(22, 9)) === 'mine' && b.stock.eisenbarren === 52, `Bohrmine per Maus gesetzt (${b.stock.eisenbarren} Eisenbarren)`);
+  check(((await au()).played.bauen ?? 0) >= 1, 'Bau-Ton');
   await page.keyboard.press('1'); await dragTiles(24, 9, 28, 9);
   b = await baseState();
   check(b.belts === 5, `5 Bänder per Ziehen gelegt (${b.belts})`);
@@ -247,6 +276,7 @@ try {
   await clickTile(29, 9, 'right');
   b = await baseState();
   check((await kindAt(29, 9)) === null && b.stock.eisenbarren >= beforeRemove + 10, `Schmelze per Rechtsklick abgerissen (${beforeRemove} → ${b.stock.eisenbarren})`);
+  check(((await au()).played.abreissen ?? 0) >= 1, 'Abriss-Ton');
   const countBefore = b.buildings;
   await page.keyboard.press('2'); await clickTile(14, 15);
   b = await baseState();

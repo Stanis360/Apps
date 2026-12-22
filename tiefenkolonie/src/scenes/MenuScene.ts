@@ -1,10 +1,12 @@
 import Phaser from 'phaser';
+import { audio } from '../audio';
 import { T } from '../texts/de';
 import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
 import { freePoints, isLayerUnlocked } from '../logic/skills';
 import { LAYER_IDS, type LayerId } from '../logic/layers';
 import { host } from './host';
+import { addVolumeSliders } from './volume';
 
 const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank' };
 
@@ -18,6 +20,7 @@ export class MenuScene extends Phaser.Scene {
   constructor() { super('menu'); }
 
   create() {
+    audio.music('basis');
     const { width: w, height: h } = this.scale;
     this.selected = (this.registry.get('lastClass') as ClassId | undefined) ?? 'soldat';
     this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
@@ -68,6 +71,7 @@ export class MenuScene extends Phaser.Scene {
 
     const skillBtn = this.add.text(16, 14, T.menu.skills, { ...textStyle(20, '#1b1230'), backgroundColor: '#ffe14d', padding: { x: 14, y: 6 }, strokeThickness: 0 })
       .setOrigin(0, 0).setInteractive({ useHandCursor: true });
+    addVolumeSliders(this, 18, 84);
 
     let started = false;
     const toSkills = () => {

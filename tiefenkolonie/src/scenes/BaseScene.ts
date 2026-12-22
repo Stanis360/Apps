@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { audio } from '../audio';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
 import { BELT_TICKS, BUILD, DX, DY, FORGES, storageCap, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, workbenchJammed, workbenchMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
@@ -53,6 +54,7 @@ export class BaseScene extends Phaser.Scene {
   constructor() { super('base'); }
 
   create() {
+    audio.music('basis');
     this.images = new Map();
     this.lastKey = '';
     this.itemPool = [];
@@ -167,6 +169,8 @@ export class BaseScene extends Phaser.Scene {
     const f = this.factory;
     const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}`;
     if (key !== this.lastKey) {
+      const tiers = `${f.tiers.waffe},${f.tiers.ruestung}`;
+      if (this.lastKey && tiers !== this.lastKey.split('|')[1]) audio.play('schmiede');
       this.lastKey = key;
       this.events.emit('stock', f.stock);
       this.warnFull();
@@ -245,6 +249,7 @@ export class BaseScene extends Phaser.Scene {
   private placeLine({ tiles, dir }: { tiles: Tile[]; dir: Dir }) {
     this.rotation = dir;
     const r = placeBeltLine(this.factory, tiles, dir);
+    if (r.placed > 0) audio.play('bauen');
     if (r.hint) this.events.emit('hint', T.base.reasons[r.hint]);
   }
 
@@ -261,6 +266,7 @@ export class BaseScene extends Phaser.Scene {
     const f = this.factory;
     const r = f.upgradeStorage();
     if (r.ok) {
+      audio.play('kaufen');
       this.fullBefore = CAPPED.filter((i) => f.isFull(i));
       this.events.emit('hint', T.base.store.done(f.storageTier, f.capacity()));
     } else this.events.emit('hint', this.storageProblem() ?? '');
@@ -335,6 +341,7 @@ export class BaseScene extends Phaser.Scene {
       this.events.emit('hint', this.zoneProblem(z) ?? '');
       return;
     }
+    audio.play('kaufen');
     const { x, y, w, h } = z.rect;
     const flash = this.add.rectangle(x * TILE, y * TILE, w * TILE, h * TILE, 0xffffff, 0.45).setOrigin(0).setDepth(6);
     this.tweens.add({ targets: flash, alpha: 0, duration: 600, onComplete: () => flash.destroy() });
@@ -404,6 +411,7 @@ export class BaseScene extends Phaser.Scene {
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
     const r = this.factory.place(kind, x, y, dir);
     if (!r.ok) this.events.emit('hint', T.base.reasons[r.reason]);
+    else audio.play('bauen');
   }
 
   private removeAt(sx: number, sy: number) {
@@ -411,7 +419,7 @@ export class BaseScene extends Phaser.Scene {
     const b = this.factory.at(t.x, t.y);
     if (!b) return;
     if (b.kind === 'aufzug') this.events.emit('hint', T.base.noRemove);
-    else this.factory.remove(t.x, t.y);
+    else if (this.factory.remove(t.x, t.y)) audio.play('abreissen');
   }
 
   private updateGhosts() {

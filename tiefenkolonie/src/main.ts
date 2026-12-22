@@ -12,6 +12,7 @@ import { BaseHudScene } from './scenes/BaseHudScene';
 import { SkillTreeScene } from './scenes/SkillTreeScene';
 import { installTestHook } from './debug';
 import { host } from './scenes/host';
+import { audio } from './audio';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -22,6 +23,8 @@ const game = new Phaser.Game({
   pixelArt: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug: false } },
+  // Töne macht das Spiel selbst (audio.ts)
+  audio: { noAudio: true },
   scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene, SkillTreeScene],
 });
 
@@ -29,4 +32,5 @@ const game = new Phaser.Game({
 game.events.on('step', (_time: number, delta: number) => host().update(delta));
 window.addEventListener('pagehide', () => host().save());
 
+audio.install();
 if (isTestMode(window.location.search)) installTestHook(game);

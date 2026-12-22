@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { audio } from '../audio';
 import { T, formatTime } from '../texts/de';
 import { COLORS, textStyle } from './style';
 import { host } from './host';
@@ -25,6 +26,7 @@ export class ResultScene extends Phaser.Scene {
   last: RunResult | null = null;
 
   create(data: RunResult) {
+    audio.music('basis');
     this.last = data;
     const { width: w } = this.scale;
     this.add.rectangle(0, 0, w, this.scale.height, COLORS.ink).setOrigin(0);
