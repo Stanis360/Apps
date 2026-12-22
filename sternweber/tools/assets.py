@@ -362,7 +362,7 @@ for k, de, en in (
     ('new_sky.gain', 'Gibt %s Urlicht: für immer +%s %% Kraft und Licht', 'Gives %s origin light: +%s%% power and light forever'), ('new_sky.locked', 'Gesammeltes Licht: %s von %s', 'Gathered light: %s of %s'),
     ('new_sky.hint', 'Sterne, Licht und Kräfte beginnen von vorn. Das Urlicht bleibt für immer und färbt deinen Himmel.', 'Stars, light and powers start over. Origin light stays forever and colors your sky.'),
     ('store.bait', 'Köder', 'Bait'), ('store.input', 'Für Ringe', 'For rings'), ('store.output', 'Ausgabe', 'Output'),
-    ('store.bait_none', 'Köder: Redstone, Gold, Setzling, Lapis, Amethyst oder Quarz. Seltenes wie Lohenruten oder Enderperlen lockt größere Sterne an.', 'Bait: redstone, gold, sapling, lapis, amethyst or quartz. Rare things like blaze rods or ender pearls attract larger stars.'),
+    ('store.bait_none', 'Köder: Redstone, Gold, Setzling, Lapis, Amethyst, Quarz. Seltenes wie Enderperlen lockt größere Sterne an.', 'Bait: redstone, gold, sapling, lapis, amethyst or quartz. Rare things like blaze rods or ender pearls attract larger stars.'),
     ('store.bait_active', 'Lockt gerade Sterne in dieser Farbe an: %s', 'Attracting stars of this color: %s'),
     ('store.pipes', 'Rohre füllen Köder und Zutaten nach. Kisten daneben bekommen die Ausgabe.', 'Pipes refill bait and ingredients. Chests next to it receive the output.'),
     ('recipes.open', 'Klicken für alle Verwandlungen', 'Click for all transformations'), ('recipes.back', 'Klicken: zurück. S = ab Stufe', 'Click: back. S = from level'), ('recipes.level', 'Ab Stufe %s', 'From level %s'), ('recipes.effort', 'Dauert so lange wie %s einfache', 'Takes as long as %s simple ones')):

@@ -184,7 +184,7 @@
   "gui.sternweber.store.bait": "Köder",
   "gui.sternweber.store.input": "Für Ringe",
   "gui.sternweber.store.output": "Ausgabe",
-  "gui.sternweber.store.bait_none": "Köder: Redstone, Gold, Setzling, Lapis, Amethyst oder Quarz. Seltenes wie Lohenruten oder Enderperlen lockt größere Sterne an.",
+  "gui.sternweber.store.bait_none": "Köder: Redstone, Gold, Setzling, Lapis, Amethyst, Quarz. Seltenes wie Enderperlen lockt größere Sterne an.",
   "gui.sternweber.store.bait_active": "Lockt gerade Sterne in dieser Farbe an: %s",
   "gui.sternweber.store.pipes": "Rohre füllen Köder und Zutaten nach. Kisten daneben bekommen die Ausgabe.",
   "gui.sternweber.recipes.open": "Klicken für alle Verwandlungen",

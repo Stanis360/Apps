@@ -18,6 +18,8 @@ import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
@@ -71,6 +73,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
     private int scroll;
     private long confirmUntil;
     private final List<Component> tooltip = new ArrayList<>();
+    private final List<AbstractWidget> hiddenWidgets = new ArrayList<>();
 
     public LoomScreen(LoomMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -82,7 +85,23 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
     @Override
     protected void init() {
         super.init();
+        hiddenWidgets.clear();
         show(tab);
+    }
+
+    /** Knöpfe anderer Mods, etwa zum Sortieren, gehören zu den Plätzen und sind deshalb nur im Vorrat zu sehen. */
+    private void updateForeignWidgets() {
+        if (tab == Tab.STORE) {
+            hiddenWidgets.forEach(widget -> widget.visible = true);
+            hiddenWidgets.clear();
+            return;
+        }
+        for (GuiEventListener child : children()) {
+            if (child instanceof AbstractWidget widget && widget.visible) {
+                widget.visible = false;
+                hiddenWidgets.add(widget);
+            }
+        }
     }
 
     private void show(Tab newTab) {
@@ -540,7 +559,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         StarColor bait = LoomBlockEntity.baitColor(loom.items().getStackInSlot(LoomBlockEntity.BAIT_SLOT));
         Component hint = bait == null ? text("store.bait_none") : text("store.bait_active", text("color." + bait.id()));
         g.drawWordWrap(font, hint, MAP_X + 4, 94, 296, bait == null ? Ui.MUTED : Draw.argb(Draw.mix(bait.rgb, Draw.WHITE, 0.3f), 1));
-        g.drawWordWrap(font, text("store.pipes"), MAP_X + 4, 114, 296, Ui.MUTED);
+        g.drawWordWrap(font, text("store.pipes"), MAP_X + 4, 94 + font.wordWrapHeight(hint, 296) + 4, 296, Ui.MUTED);
     }
 
     private int bookRow(double x, double y) {
@@ -635,6 +654,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        updateForeignWidgets();
         super.render(g, mouseX, mouseY, partialTick);
         if (!tooltip.isEmpty()) {
             List<FormattedCharSequence> lines = new ArrayList<>();
