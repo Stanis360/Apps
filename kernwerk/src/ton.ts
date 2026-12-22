@@ -6,8 +6,12 @@ const KLANG: Record<PlanetId, { grund: number; leiter: number[]; wind: number; l
   lava: { grund: 110, leiter: [0, 3, 5, 7, 10, 12, 15], wind: 150, laut: 0.09 },
   wueste: { grund: 130.8, leiter: [0, 1, 5, 7, 8, 12, 13], wind: 380, laut: 0.06 },
   salz: { grund: 164.8, leiter: [0, 2, 6, 7, 11, 12, 14], wind: 640, laut: 0.04 },
+  pilz: { grund: 138.6, leiter: [0, 2, 3, 7, 9, 12, 14], wind: 300, laut: 0.04 },
+  kristall: { grund: 185, leiter: [0, 4, 6, 7, 11, 12, 16], wind: 900, laut: 0.03 },
+  sturm: { grund: 98, leiter: [0, 2, 3, 7, 8, 12, 14], wind: 240, laut: 0.12 },
+  ruinen: { grund: 123.5, leiter: [0, 3, 5, 6, 10, 12, 15], wind: 340, laut: 0.06 },
 };
-export type Geraeusch = 'bau' | 'gross' | 'band' | 'abriss' | 'fehler' | 'klick' | 'forschung' | 'meilenstein' | 'graben' | 'beton' | 'fund' | 'meteor' | 'einschlag' | 'landung' | 'kern' | 'start';
+export type Geraeusch = 'bau' | 'gross' | 'band' | 'abriss' | 'fehler' | 'klick' | 'forschung' | 'meilenstein' | 'graben' | 'beton' | 'fund' | 'meteor' | 'einschlag' | 'landung' | 'kern' | 'start' | 'donner' | 'schuss' | 'welle';
 
 /** Alle Töne entstehen im Browser, es gibt keine Klangdateien. */
 export class Ton {
@@ -128,6 +132,9 @@ export class Ton {
     else if (art === 'fund') [7, 12, 19].forEach((n, i) => this.ton('sine', 392 * 2 ** (n / 12), 392 * 2 ** (n / 12), 0.55, 0.11, i * 0.07));
     else if (art === 'meteor') { this.zisch(300, 2400, 1.6, 0.3 * v, 0, 'bandpass', 1.2); this.ton('sine', 900, 160, 1.6, 0.05 * v); }
     else if (art === 'einschlag') { this.zisch(900, 40, 1.5, 0.95 * v); this.ton('sine', 82, 26, 1.2, 0.7 * v); }
+    else if (art === 'donner') { this.zisch(5200, 300, 0.16, 0.5 * v); this.zisch(420, 46, 2.6, 0.85 * v, 0.12 + weg * 0.8); this.ton('sine', 64, 27, 1.8, 0.4 * v, 0.14 + weg * 0.8); }
+    else if (art === 'schuss') { this.ton('sawtooth', 90, 1500, 0.22, 0.07 * v); this.zisch(400, 5200, 0.5, 0.3 * v, 0.16, 'bandpass'); this.ton('sine', 120, 38, 0.6, 0.5 * v, 0.18); }
+    else if (art === 'welle') [0, 7, 12, 19].forEach((n, i) => this.ton('sine', 185 * 2 ** (n / 12), 187 * 2 ** (n / 12), 3.4, 0.06 * v, i * 0.22));
     else if (art === 'landung') { this.zisch(1400, 60, 1.3, 0.7); this.ton('sine', 70, 34, 0.6, 0.6); }
     else if (art === 'start') this.zisch(160, 900, 3.6, 0.5, 0, 'lowpass', 0.8);
     else if (art === 'kern') { this.ton('sine', 55, 28, 2.6, 0.7); this.zisch(200, 60, 2.4, 0.5); [0, 4, 7, 12, 16, 19, 24].forEach((n, i) => this.ton('triangle', 262 * 2 ** (n / 12), 262 * 2 ** (n / 12), 1.6, 0.08, 0.3 + i * 0.11)); }

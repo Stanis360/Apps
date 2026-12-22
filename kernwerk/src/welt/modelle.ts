@@ -3,69 +3,12 @@ import { PLANETEN } from '../daten';
 import type { PlanetId, Typ } from '../daten';
 import type { Gebaeude } from '../fabrik';
 import { Former } from './former';
-import type { Gelenk, LackName, Teil } from './former';
+import type { Teil } from './former';
+import { E4, HEISS, KALT, S, TAU, WARM, drehe, fenster, gelaender, klemme, pumpe, reaktor, schlot, sockel } from './bauteile';
+import type { Bau, Modell } from './bauteile';
+import { NEUBAU } from './neubau';
 
-/** Lampe am Boden: x, z, Reichweite, Farbe. */
-export type Lampe = [number, number, number, string];
-/** Quelle für Rauch, Dampf oder Funken: Art, x, y, z, Größe. */
-export type Quelle = ['rauch' | 'dampf' | 'funken' | 'staub' | 'glut', number, number, number, number];
-export interface Modell { hoehe: number; lampen: Lampe[]; quellen: Quelle[]; fein: Teil[]; grob: Teil[] }
-type Bau = { hoehe: number; lampen?: Lampe[]; quellen?: Quelle[]; form: (b: Former, p: PlanetId) => void };
-
-const TAU = Math.PI * 2, klemme = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-const WARM = '#ffb45e', HEISS = '#ff6a24', KALT = '#7fd8ff';
-const E4 = [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const;
-const S = new Matrix4();
-/** Dreht um die Hochachse am Ort (x, y, z). */
-const drehe = (x: number, y: number, z: number, tempo: number): Gelenk => (m, t) => m.makeRotationY(t * tempo).setPosition(x, y, z);
-const sockel = (b: Former, s: number, h = 0.08) => {
-  const w = s - 0.08;
-  b.kasten(0, -0.05, 0, w, h + 0.05, w, 'dunkel', { k: 0.03 });
-  if (b.fein) for (const [i, j] of E4) b.zyl(i * (w / 2 - 0.09), h, j * (w / 2 - 0.09), 0.03, 0.03, 0.025, 'stahlS', { ecken: 6 });
-};
-/** Fensterband, das nachts leuchtet. */
-const fenster = (b: Former, x: number, y: number, z: number, br: number, n: number, f: LackName = 'fenster') => {
-  for (let i = 0; i < n; i++) b.kasten(x + (i - (n - 1) / 2) * (br / n), y, z, (br / n) * 0.68, 0.1, 0.03, f, { k: 0.008 });
-};
-const gelaender = (b: Former, x0: number, z0: number, x1: number, z1: number, y: number) => {
-  if (!b.fein) return;
-  const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 0.28));
-  for (let i = 0; i <= n; i++) b.stab([x0 + ((x1 - x0) * i) / n, y, z0 + ((z1 - z0) * i) / n], [x0 + ((x1 - x0) * i) / n, y + 0.16, z0 + ((z1 - z0) * i) / n], 0.009, 'gold', 0.009, 5);
-  b.stab([x0, y + 0.16, z0], [x1, y + 0.16, z1], 0.012, 'gold', 0.012, 5);
-};
-const schlot = (b: Former, x: number, y: number, z: number, r: number, h: number) => b.zyl(x, y, z, r * 1.25, r, h, 'stahlS').ring(x, y + h * 0.94, z, r * 1.05, r * 0.16, 'rot').zyl(x, y + h - 0.004, z, r * 0.7, r * 0.7, 0.012, 'loch', { k: 0 });
-
-const pumpe = (stoffe: LackName): Bau => ({
-  hoehe: 0.9, lampen: [[0, 0.3, 1.6, WARM]], quellen: [['dampf', 0.3, 0.7, 0, 0.5]],
-  form(b) {
-    for (const [i, j] of E4) b.stab([i * 0.36, -0.9, j * 0.36], [i * 0.36, 0.12, j * 0.36], 0.045, 'stahlS');
-    b.kasten(0, 0.06, 0, 0.92, 0.09, 0.92, 'dunkel').zyl(-0.12, 0.15, 0, 0.26, 0.24, 0.42, 'hell').ring(-0.12, 0.24, 0, 0.26, 0.03, 'rot').ring(-0.12, 0.5, 0, 0.245, 0.02, 'gold').kuppel(-0.12, 0.56, 0, 0.23, 'hell', 0.5);
-    b.rohr([[0.05, 0.42, 0.1], [0.3, 0.42, 0.12], [0.34, 0.3, 0.12], [0.34, -0.7, 0.12]], 0.065, 'rot').rohr([[-0.12, 0.3, 0.22], [-0.12, 0.26, 0.4], [0.2, 0.24, 0.42]], 0.045, 'stahl');
-    b.zyl(0.3, 0.15, -0.26, 0.13, 0.13, 0.34, stoffe).zyl(0.3, 0.49, -0.26, 0.14, 0.12, 0.05, 'stahl').kasten(-0.12, 0.3, 0.255, 0.16, 0.1, 0.03, 'lampe');
-    gelaender(b, -0.42, -0.42, 0.42, -0.42, 0.15);
-    b.fertig();
-    b.zyl(0, 0, 0, 0.07, 0.07, 0.1, 'stahl');
-    for (let k = 0; k < 4; k++) b.kasten(Math.cos((k * TAU) / 4) * 0.13, 0.05, Math.sin((k * TAU) / 4) * 0.13, 0.2, 0.025, 0.07, 'gold', { ry: (-k * TAU) / 4, rx: 0.3 });
-    b.fertig(drehe(-0.12, 0.68, 0, 5));
-  },
-});
-
-const reaktor = (glanz: LackName, mitte: LackName, licht: string, heiss: boolean): Bau => ({
-  hoehe: 1.5, lampen: [[0, 0, 4.2, licht], [0, 0.9, 2, WARM]], quellen: [[heiss ? 'rauch' : 'dampf', 0.72, 1.05, -0.72, 0.8]],
-  form(b) {
-    sockel(b, 2);
-    b.dreh(0, 0.08, 0, [[0.86, 0], [0.86, 0.12], [0.78, 0.18], [0.78, 0.5], [0.7, 0.6], [0.5, 0.62], [0.44, 0.54], [0, 0.5]], 'hell');
-    b.ring(0, 0.34, 0, 0.79, 0.05, 'rot').ring(0, 0.72, 0, 0.6, 0.11, 'stahlS');
-    for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8 + 0.2; b.kasten(Math.cos(a) * 0.6, 0.56, Math.sin(a) * 0.6, 0.1, 0.32, 0.3, 'dunkel', { ry: -a }).stab([Math.cos(a) * 0.86, 0.16, Math.sin(a) * 0.86], [Math.cos(a) * 0.74, 0.62, Math.sin(a) * 0.74], 0.035, 'gold'); }
-    for (const [i, j] of [[-1, -1], [1, -1]] as const) b.zyl(i * 0.74, 0.08, j * 0.74, 0.17, 0.17, 0.8, 'stahl').kuppel(i * 0.74, 0.88, j * 0.74, 0.17, 'rot', 0.7).rohr([[i * 0.74, 0.5, j * 0.74], [i * 0.66, 0.66, j * 0.5], [i * 0.5, 0.7, j * 0.3]], 0.04, 'stahl');
-    b.kasten(0, 0.08, 0.86, 0.7, 0.34, 0.2, 'hellS'); fenster(b, 0, 0.24, 0.965, 0.6, 4);
-    b.fertig();
-    b.kugel(0, 0, 0, 0.23, mitte).fertig((m, t) => { const s = 1 + 0.07 * Math.sin(t * 5); m.makeScale(s, s, s).setPosition(0, 0.86, 0); });
-    for (let k = 0; k < 3; k++) b.nimm(new Former(b.fein).ring(0, 0, 0, 0.42, 0.028, glanz, { bogen: 1.5 }).fertig().teile[0].geo.rotateY((k * TAU) / 3), glanz);
-    b.fertig((m, t) => m.makeRotationY(t * 3).multiply(S.makeRotationX(0.25)).setPosition(0, 0.86, 0));
-    b.ring(0, 0, 0, 0.33, 0.02, mitte).fertig((m, t) => m.makeRotationZ(t * 2.1).multiply(S.makeRotationX(t * 1.3)).setPosition(0, 0.86, 0));
-  },
-});
+export type { Lampe, Modell, Quelle } from './bauteile';
 
 /** Rakete, Boden bei y = 0. */
 export const rakete = (b: Former, h = 2.1, r = 0.4) => {
@@ -474,6 +417,7 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
   },
   pumpe: pumpe('blau'), lavapumpe: pumpe('glut'), sandpumpe: pumpe('gold'), solepumpe: pumpe('lila'),
   fusion: reaktor('blau', 'blauH', KALT, false), magma: reaktor('glut', 'glutH', HEISS, true),
+  ...NEUBAU,
 };
 
 const fertig = new Map<string, Modell>();

@@ -4,7 +4,7 @@ import type { Fabrik } from './fabrik';
 import { FESTE, festeErforscht } from './forschung';
 import { dX, weite } from './karte';
 
-/** 25 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
+/** Freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
 export interface Meilenstein {
   key: string;
   name(id: PlanetId): string;
@@ -46,6 +46,15 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('sternenstaub', 'Sternenstaub', 'Fünf Meteoriten einsammeln', (f) => [f.gesammelt, 5], { gestein: 100, probe1: 20 }, true),
   M('fernefabrik', 'Hinter dem Horizont', 'Mehr als 40 Felder von der Kapsel entfernt eine Bohrmine bauen', (f) => ja(f.gebaeude.some((g) => (g.typ === 'mine' || g.typ === 'grossmine') && weite(g.x, g.y, ...f.karte.kapsel) > 40)), { barren: 200, motor: 10 }),
   M('immertag', 'Immer irgendwo Tag', 'Solarfelder auf beiden Seiten des Planeten betreiben', (f) => { const s = f.gebaeude.filter((g) => g.typ === 'solar' && f.netzVon(g)); return ja(s.some((a) => s.some((b) => Math.abs(dX(a.x, b.x)) > 110))); }, { spule: 60, kern: 5 }),
+  // Hinter dem Sternentor
+  M('neuesonne', 'Eine neue Sonne', 'Hinter dem Sternentor auf einem neuen Planeten landen', (f) => ja(f.anderer.system > 1 && f.anderer.gelandet > 0), { barren: 200, stoff: 100, motor: 20 }),
+  M('sechswelten', 'Sechs Welten', 'Auf sechs Planeten den Kern erreichen', (f) => [kerne(f), 6], { kern: 80, turbine: 30 }, true),
+  M('achtwelten', 'Acht Welten', 'Auf acht Planeten den Kern erreichen', (f) => [kerne(f), 8], { kern: 120, lichtsegel: 20, blitzkern: 20, quantenkern: 20 }, true),
+  M('ersterschuss', 'Erster Schuss', 'Den ersten Abschnitt einer Sternenhülle fertig schießen', (f) => [f.anderer.huelle, 1], { lichtsegel: 20 }),
+  M('halbehuelle', 'Halb verhüllt', 'Neun Abschnitte einer Sternenhülle fertig schießen', (f) => [f.anderer.huelle, 9], { blitzkern: 40 }, true),
+  M('sternenhuelle', 'Sternenhülle', 'Alle 18 Abschnitte einer Sternenhülle fertig schießen', (f) => [f.anderer.huelle, 18], { lichtsegel: 60, blitzkern: 60, quantenkern: 60 }, true),
+  M('sternenstrom', 'Strom vom Stern', '100 MW aus Sternenempfängern gewinnen', (f) => [Math.floor(f.strom.je.empfaenger ?? 0), 100], { quantenkern: 20 }, true),
+  M('gigawatt', 'Ein Gigawatt', '1000 MW auf einem Planeten erzeugen', (f) => [Math.floor(f.strom.angebot), 1000], { kern: 100, turbine: 60 }, true),
 ];
 
 export const paketText = (k: Kosten, id: PlanetId) => (Object.entries(k) as [Posten, number][]).map(([p, n]) => `${n} ${postenName(p, id, n)}`).join(', ');

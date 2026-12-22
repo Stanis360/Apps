@@ -3,7 +3,9 @@ import type { Kosten, PlanetId, TeilId, Typ } from './daten';
 
 /** Beide Bäume: Forschung (Labor, Material aus dem Lager) und Leistung (Bauteile). */
 export interface Forschung { key: string; name: string; text: string; auch?: [number, number] }
-export const AESTE = ['Fabrik', 'Strom', 'Bohren', 'Planet'];
+export const AESTE = ['Fabrik', 'Strom', 'Bohren', 'Planet', 'Sterne'];
+/** Der fünfte Ast öffnet sich erst hinter dem ersten Sternentor. */
+export const STERNAST = 4;
 /** Reihen je Schicht. */
 export const REIHEN = [3, 4, 4, 2];
 /** Ab dieser Reihe hat jede Forschung beliebig viele Stufen. */
@@ -25,6 +27,23 @@ const GEMEINSAM: Forschung[][] = [
   [F('station', 'Liefer\u00addrohnen', 'Neues Gebäude: Drohnen bringen Waren ohne Band von Station zu Station.'), F('funkstrom', 'Funk\u00adstrom', 'Akkus und Kraftwerke aller Planeten teilen sich ihren Strom.', [10, 3]), F('schacht12', 'Zwölf Schächte', 'Du darfst zwölf Kernbohrer bauen, bis der ganze Planet ausgebaut ist.')],
   [F('tempo', 'Tempo', 'Alle Maschinen arbeiten je Stufe 10 % schneller.'), F('ertrag', 'Ertrag', 'Alle Kraftwerke liefern je Stufe 10 % mehr Strom.'), F('bohrkraft', 'Bohrkraft', 'Alle Kernbohrer arbeiten je Stufe 10 % schneller.')],
   [F('geist', 'Forscher\u00adgeist', 'Labore arbeiten je Stufe 10 % schneller.'), F('sparsamkeit', 'Spar\u00adsamkeit', 'Alle Maschinen brauchen je Stufe 5 % weniger Strom als zuvor.'), F('ernte', 'Proben\u00adernte', 'Jedes Rohr bringt je Stufe 10 % mehr Proben.')],
+];
+
+/** Der fünfte Ast: Technik aus den Welten hinter dem Sternentor. Er gilt überall. */
+const STERNE: Forschung[] = [
+  F('grossmast', 'Großmast', 'Neues Gebäude: ein Strommast, der 18 Felder weit reicht.'),
+  F('rohrfabrik', 'Rohr\u00adfabrik', 'Neues Gebäude: 3 x 3 Felder, ersetzt sechs Montagewerke.'),
+  F('speicherkristall', 'Speicher\u00adkristall', 'Akkus speichern dreimal so viel.'),
+  F('katapult', 'Sonnen\u00adkatapult', 'Neues Gebäude: schießt Bauteile zur Sonne. Daraus entsteht die Sternenhülle.'),
+  F('empfaenger', 'Sternen\u00adempfänger', 'Neues Gebäude: liefert 3 MW für jeden fertigen Abschnitt der Sternenhülle.'),
+  F('schmiede', 'Sternen\u00adschmiede', 'Neues Gebäude: 3 x 3 Felder, ersetzt fünf Teilewerke.'),
+  F('zielsteuerung', 'Ziel\u00adsteuerung', 'Sonnenkatapulte schießen doppelt so schnell.'),
+  F('warpantrieb', 'Warp\u00adantrieb', 'Raumfrachter fliegen viermal so schnell.'),
+  F('quantenbohrer', 'Quanten\u00adbohrer', 'Kernbohrer arbeiten noch einmal doppelt so schnell.'),
+  F('spiegelschliff', 'Spiegel\u00adschliff', 'Sternenempfänger liefern 50 % mehr.'),
+  F('antimaterie', 'Anti\u00admaterie', 'Neues Gebäude: ein Reaktor mit 150 MW, der Kernlegierungen verbraucht.'),
+  F('sternenlicht', 'Sternen\u00adlicht', 'Sternenempfänger liefern je Stufe 10 % mehr.'),
+  F('wurfkraft', 'Wurf\u00adkraft', 'Sonnenkatapulte schießen je Stufe 10 % schneller.'),
 ];
 
 /** Den Raumfrachter selbst gibt es ab dem ersten Kern ohne Forschung. */
@@ -91,11 +110,67 @@ const EIGEN: Record<PlanetId, Forschung[]> = {
     FRACHTRAUM,
     ...ENDE,
   ],
+  pilz: [
+    F('naehrloesung', 'Nähr\u00adlösung', 'Bioreaktoren liefern die Hälfte mehr, bei gleich vielen Sporen.'),
+    F('myzelfraesen', 'Myzel\u00adfräsen', 'Bohrminen auf Harz und Sporen arbeiten 50 % schneller.'),
+    F('nachtleuchten', 'Nacht\u00adleuchten', 'Die Pilze leuchten hell genug: Solarfelder liefern nachts halb so viel wie am Tag.'),
+    F('ponton', 'Wurzel\u00adstege', 'Du kannst auf dem Moor bauen.'),
+    F('moorpumpe', 'Moor\u00adpumpe', 'Neues Gebäude: siebt Kobalterz direkt aus dem Moor.'),
+    F('brutkammer', 'Brut\u00adkammer', 'Neues Gebäude: doppelt so schnell wie eine Schmelze, mit mehr Biofaser aus jedem Harz.'),
+    F('dickefolie', 'Lange Fasern', 'Eine Schmelze macht aus 1 Harz 2 Biofasern.'),
+    F('pilzfarm', 'Leucht\u00adpilzfarm', 'Neues Gebäude: liefert nachts 16 MW und am Tag 4 MW.'),
+    F('trockenlegung', 'Trocken\u00adlegung', 'Das Moor hört auf zu wachsen und zieht sich zurück.'),
+    F('symbiose', 'Symbiose', 'Pilze schmieren jedes Lager: Alle Maschinen arbeiten hier 20 % schneller.'),
+    FRACHTRAUM,
+    ...ENDE,
+  ],
+  kristall: [
+    F('feinstimmung', 'Fein\u00adstimmung', 'Resonatoren liefern 50 % mehr.'),
+    F('kristallsaege', 'Kristall\u00adsäge', 'Bohrminen auf Leuchtquarz arbeiten 50 % schneller.'),
+    F('lichtleiter', 'Licht\u00adleiter', 'Kristalle leiten fast ohne Verlust: Alle Maschinen brauchen hier 15 % weniger Strom.'),
+    F('ponton', 'Glas\u00adbrücken', 'Du kannst über den Klüften bauen.'),
+    F('kluftbagger', 'Kluft\u00adbagger', 'Neues Gebäude: holt Kristallerz direkt aus einer Kluft.'),
+    F('prismenschmelze', 'Prismen\u00adschmelze', 'Neues Gebäude: schmilzt dreimal so schnell wie eine Schmelze.'),
+    F('dickefolie', 'Feine Fäden', 'Eine Schmelze macht aus 1 Leuchtquarz 2 Glasfasern.'),
+    F('prismenturm', 'Prismen\u00adturm', 'Neues Gebäude: liefert am Tag 25 MW und nachts 10 MW.'),
+    F('verstaerker', 'Wellen\u00adverstärker', 'Resonanzwellen treiben Maschinen doppelt so stark an.'),
+    F('kristallakku', 'Kristall\u00adakku', 'Akkus speichern hier viermal so viel.'),
+    FRACHTRAUM,
+    ...ENDE,
+  ],
+  sturm: [
+    F('fangspitzen', 'Fang\u00adspitzen', 'Blitzfänger liefern 50 % mehr.'),
+    F('graphitfraesen', 'Graphit\u00adfräsen', 'Bohrminen auf Graphit arbeiten 50 % schneller.'),
+    F('abdeckung', 'Windschutz', 'Gewitter bremsen deine Förderbänder nicht mehr.'),
+    F('ponton', 'Magnet\u00adplatten', 'Du kannst auf Quecksilber bauen.'),
+    F('quecksilberpumpe', 'Quecksilber\u00adpumpe', 'Neues Gebäude: filtert Wolframerz direkt aus dem Quecksilber.'),
+    F('lichtbogen', 'Licht\u00adbogenofen', 'Neues Gebäude: schmilzt viermal so schnell wie eine Schmelze, braucht viel Strom.'),
+    F('dickefolie', 'Gewebte Fasern', 'Eine Schmelze macht aus 1 Graphit 2 Kohlefasern.'),
+    F('sturmturbine', 'Sturm\u00adturbine', 'Neues Gebäude: liefert 12 MW, im Gewitter das Dreifache.'),
+    F('sturmrufer', 'Sturm\u00adrufer', 'Das Gewitter kommt jede Nacht statt nur jede zweite.'),
+    F('blitzspeicher', 'Blitz\u00adspeicher', 'Akkus speichern hier viermal so viel.'),
+    FRACHTRAUM,
+    ...ENDE,
+  ],
+  ruinen: [
+    F('eindaemmung', 'Eindäm\u00admung', 'Plasmawerke liefern 9 statt 6 MW, bei gleich vielen Plasmazellen.'),
+    F('nanofraesen', 'Nano\u00adfräsen', 'Bohrminen auf Nanostaub und Plasmazellen arbeiten 50 % schneller.'),
+    F('altekarten', 'Alte Karten', 'Du weißt, wo du suchen musst: Wracks bringen hier dreimal so viel.'),
+    F('ponton', 'Kraft\u00adfelder', 'Du kannst auf Nanoschlamm bauen.'),
+    F('nanopumpe', 'Nano\u00adpumpe', 'Neues Gebäude: holt Altmetall direkt aus dem Nanoschlamm.'),
+    F('archiv', 'Altes Archiv', 'Labore forschen hier 50 % schneller.'),
+    F('dickefolie', 'Selbst\u00adwebend', 'Eine Schmelze macht aus 1 Nanostaub 2 Nanofasern.'),
+    F('replikator', 'Repli\u00adkator', 'Neues Gebäude: macht aus 1 Altmetall 3 Sternstahl, braucht sehr viel Strom.'),
+    F('leichtbau', 'Nano\u00adbau', 'Alle Gebäude kosten hier 25 % weniger.'),
+    F('nullpunkt', 'Nullpunkt\u00adreaktor', 'Neues Gebäude: liefert 60 MW, ganz ohne Brennstoff.'),
+    FRACHTRAUM,
+    ...ENDE,
+  ],
 };
-const BAEUME = Object.fromEntries(PLANET_IDS.map((id) => [id, GEMEINSAM.map((r, i) => [...r, EIGEN[id][i]])])) as Record<PlanetId, Forschung[][]>;
+const BAEUME = Object.fromEntries(PLANET_IDS.map((id) => [id, GEMEINSAM.map((r, i) => [...r, EIGEN[id][i], STERNE[i]])])) as Record<PlanetId, Forschung[][]>;
 export const baum = (id: PlanetId): Forschung[][] => BAEUME[id];
-/** Die ersten drei Äste gelten auf allen Planeten, der vierte nur auf seinem. */
-const UEBERALL = new Set(GEMEINSAM.flat().map((f) => f.key));
+/** Die ersten drei Äste und der Sternenast gelten auf allen Planeten, der vierte nur auf seinem. */
+const UEBERALL = new Set([...GEMEINSAM.flat(), ...STERNE].map((f) => f.key));
 export const giltUeberall = (key: string) => UEBERALL.has(key);
 export const klar = (n: string) => n.replace(/\u00ad/g, '');
 export const schichtVon = (r: number) => (r < 3 ? 0 : r < 7 ? 1 : r < 11 ? 2 : 3);
@@ -116,11 +191,14 @@ export function fehlt(id: PlanetId, stand: Stand, r: number, a: number): Forschu
 export function forschungsKosten(id: PlanetId, stand: Stand, r: number, a: number): Kosten {
   const s = schichtVon(r), f = r >= ENDLOS ? 1.5 ** (stand[baum(id)[r][a].key] ?? 0) : 1;
   const n = (z: number) => Math.round(z * f);
-  const barren = [30, 50, 80, 100, 130, 160, 200, 250, 320, 400, 500, 300, 300][r];
-  return { barren: n(barren), stoff: n(barren / 2), ...(s ? { [`probe${s}`]: n([0, 10, 18, 20][s]) } : {}) };
+  const grund = [30, 50, 80, 100, 130, 160, 200, 250, 320, 400, 500, 300, 300][r], barren = a === STERNAST ? grund * 2 : grund;
+  // Ab dem Sonnenkatapult kosten Sterne die Teile, aus denen auch die Hülle besteht.
+  const teil: Kosten = a !== STERNAST || r < 5 ? {} : r < 8 ? { lichtsegel: 10 * (r - 4) } : r < 10 ? { blitzkern: 10 * (r - 6) } : { quantenkern: n(r === 10 ? 40 : 20) };
+  return { ...teil, barren: n(barren), stoff: n(barren / 2), ...(s ? { [`probe${s}`]: n([0, 10, 18, 20][s]) } : {}) };
 }
-export const FESTE = ENDLOS * AESTE.length;
-export const festeErforscht = (id: PlanetId, stand: Stand) => baum(id).slice(0, ENDLOS).flat().filter((f) => stand[f.key]).length;
+/** Der Sternenast zählt extra. */
+export const FESTE = ENDLOS * STERNAST;
+export const festeErforscht = (id: PlanetId, stand: Stand) => baum(id).slice(0, ENDLOS).flatMap((r) => r.slice(0, STERNAST)).filter((f) => stand[f.key]).length;
 
 // ---------- Leistung ----------
 export type Maschine = 'band' | 'mine' | 'schmelze' | 'montage' | 'teilewerk' | 'labor' | 'wind' | 'solar' | 'eigen' | 'akku' | 'bohrer' | 'kraft';
@@ -170,20 +248,24 @@ export function berechneWerte(id: PlanetId, fo: Stand, le: Stand, boni: Boni = {
   const hat = (k: string) => (fo[k] ?? 0) > 0, n = (k: string) => fo[k] ?? 0;
   const wenn = (k: string, mal: number) => (hat(k) ? mal : 1);
   const L = (m: Maschine) => 1 + (le[m] ? PROZENT[le[m] - 1] / 100 : 0);
-  const alle = 1 + 0.1 * n('tempo'), ertrag = (1 + 0.1 * n('ertrag')) * (1 + 0.15 * B('salz')), bohren = L('bohrer') * (1 + 0.1 * n('bohrkraft'));
-  const mine = L('mine') * (1 + 0.1 * n('adern'));
-  const strom = wenn('supraleiter', 0.75) * wenn('kalteleitung', 0.9) * 0.95 ** n('sparsamkeit') * 0.9 ** B('eis');
+  const alle = (1 + 0.1 * n('tempo')) * wenn('symbiose', 1.2), ertrag = (1 + 0.1 * n('ertrag')) * (1 + 0.15 * B('salz')), eigen = L('eigen') * ertrag, bohren = L('bohrer') * (1 + 0.1 * n('bohrkraft'));
+  const mine = L('mine') * (1 + 0.1 * n('adern')) * (1 + 0.2 * B('kristall')), ansporn = (...k: string[]) => (k.some(hat) ? 1.5 : 1);
+  const strom = wenn('supraleiter', 0.75) * wenn('kalteleitung', 0.9) * wenn('lichtleiter', 0.85) * 0.95 ** n('sparsamkeit') * 0.9 ** B('eis');
   const schmelzStrom = strom * wenn('sparmotoren', 0.5) * wenn('heisserboden', 0);
   return {
     /** Tempo der Maschinen, 1 = Grundtempo. */
-    band: wenn('baender', 1.5) * L('band'),
+    band: wenn('baender', 1.5) * L('band') * (1 + 0.2 * B('sturm')),
     alle,
-    mine: { erz: mine, roh: mine * (hat('eisfraesen') || hat('basaltbrecher') || hat('siebe') || hat('salzfraesen') ? 1.5 : 1), eigen: mine * wenn('eisfraesen', 1.5) * wenn('salzfraesen', 1.5) },
+    mine: { erz: mine, roh: mine * ansporn('eisfraesen', 'basaltbrecher', 'siebe', 'salzfraesen', 'myzelfraesen', 'kristallsaege', 'graphitfraesen', 'nanofraesen'), eigen: mine * ansporn('eisfraesen', 'salzfraesen', 'myzelfraesen', 'nanofraesen') },
     schmelze: wenn('oefen', 1.5) * L('schmelze') * (1 + 0.2 * B('lava')),
-    montage: wenn('montageplus', 1.5) * L('montage'),
-    teilewerk: L('teilewerk'),
-    labor: L('labor') * (1 + 0.1 * n('geist')) * (1 + 0.2 * B('wueste')),
-    bohrer: wenn('bohrkoepfe', 1.2) * wenn('laser', 2) * bohren,
+    montage: wenn('montageplus', 1.5) * L('montage') * (1 + 0.2 * B('pilz')),
+    teilewerk: L('teilewerk') * (1 + 0.2 * B('pilz')),
+    labor: L('labor') * (1 + 0.1 * n('geist')) * (1 + 0.2 * B('wueste')) * wenn('archiv', 1.5),
+    bohrer: wenn('bohrkoepfe', 1.2) * wenn('laser', 2) * wenn('quantenbohrer', 2) * bohren,
+    katapult: wenn('zielsteuerung', 2) * (1 + 0.1 * n('wurfkraft')),
+    /** Zusätzliches Tempo auf dem Höhepunkt einer Resonanzwelle. */
+    resonanz: hat('verstaerker') ? 1 : 0.5,
+    frachter: wenn('warpantrieb', 4),
     /** Leistung der Kraftwerke in MW. */
     strom: {
       wind: STROM.wind * wenn('rotoren', 1.6) * L('wind') * ertrag,
@@ -195,22 +277,31 @@ export function berechneWerte(id: PlanetId, fo: Stand, le: Stand, boni: Boni = {
       turmNacht: hat('salzspeicher') ? 1 : 0.3,
       osmose: STROM.osmose * wenn('membranen', 1.5) * L('eigen') * ertrag,
       solarteich: STROM.solarteich * ertrag,
+      solarNacht: hat('nachtleuchten') ? 0.5 : 0,
+      bio: STROM.bio * wenn('naehrloesung', 1.5) * eigen,
+      resonator: STROM.resonator * wenn('feinstimmung', 1.5) * eigen,
+      blitz: STROM.blitz * wenn('fangspitzen', 1.5) * eigen,
+      plasma: STROM.plasma * wenn('eindaemmung', 1.5) * eigen,
+      pilzfarm: STROM.pilzfarm * ertrag, prismenturm: STROM.prismenturm * ertrag, sturmturbine: STROM.sturmturbine * ertrag, nullpunkt: STROM.nullpunkt * ertrag, antimaterie: STROM.antimaterie * ertrag,
+      empfaenger: STROM.empfaenger * wenn('spiegelschliff', 1.5) * (1 + 0.1 * n('sternenlicht')) * ertrag,
       kraft: STROM.kraft * wenn('turbinen', 10 / 6) * L('kraft') * ertrag,
       kraftMin: hat('abwaerme') ? 3 * L('kraft') * ertrag : 0,
       methan: STROM.methan * ertrag, fusion: STROM.fusion * ertrag, magma: STROM.magma * ertrag,
       waermerohr: hat('waermerohre') ? 5 * ertrag : 0,
     },
     /** Was im Sandsturm übrig bleibt. */
-    sturm: { sonne: hat('wischer') ? 0.8 : 0.3, band: hat('abdeckung') ? 1 : 0.7, wind: wenn('sturmkraft', 4) },
+    sturm: { sonne: hat('wischer') ? 0.8 : 0.3, band: hat('abdeckung') ? 1 : 0.7, wind: id === 'sturm' ? 2 : wenn('sturmkraft', 4) },
+    sturmrufer: hat('sturmrufer'),
     geoVerlust: hat('sonden') ? 0.1 : 0.7,
-    akku: AKKU * wenn('grossakku', 4) * wenn('salzakku', 3) * L('akku'),
+    akku: AKKU * wenn('grossakku', 4) * wenn('salzakku', 3) * wenn('kristallakku', 4) * wenn('blitzspeicher', 4) * wenn('speicherkristall', 3) * L('akku'),
     /** Faktor auf den Strombedarf. */
     bedarf: (typ: Typ) => (typ === 'bohrer' ? strom * wenn('kuehlung', 0.7)
       : typ === 'mine' || typ === 'grossmine' ? strom * wenn('sparmotoren', 0.5)
-      : typ === 'schmelze' || typ === 'grossschmelze' || typ === 'lavaschmelze' || typ === 'elektrolyse' ? schmelzStrom : strom),
+      : typ === 'schmelze' || typ === 'grossschmelze' || typ === 'lavaschmelze' || typ === 'elektrolyse' || typ === 'brutkammer' || typ === 'prismenschmelze' || typ === 'lichtbogen' ? schmelzStrom : strom),
     schmelzeOhneStrom: hat('heisserboden'),
     ueberladung: hat('ueberladung'),
-    kosten: wenn('leichtbau', 0.75) * 0.95 ** n('baukunst'),
+    kosten: wenn('leichtbau', 0.75) * 0.95 ** n('baukunst') * 0.85 ** B('ruinen'),
+    wrack: wenn('altekarten', 3),
     rohrStoff: hat('leichterohre') ? 1 : 2,
     stoffJeRoh: hat('dickefolie') ? 2 : 1,
     rohrVorrat: hat('rohrvorrat') ? 12 : 3,
@@ -219,7 +310,7 @@ export function berechneWerte(id: PlanetId, fo: Stand, le: Stand, boni: Boni = {
     schaechte: hat('schacht12') ? 12 : hat('schacht5') ? 5 : hat('schacht2') ? 2 : 1,
     fracht: hat('frachter') ? 200 : 50,
     verdunstung: hat('verdunstung') ? 2 : 1,
-    ponton: hat('ponton'), tiefsee: hat('tiefsee'), eisschild: hat('eisschild'), gluthalten: hat('gluthalten'), funkstrom: hat('funkstrom'), bauplan: hat('bauplan'),
+    ponton: hat('ponton'), tiefsee: hat('tiefsee'), eisschild: hat('eisschild') || hat('trockenlegung'), gluthalten: hat('gluthalten'), funkstrom: hat('funkstrom'), bauplan: hat('bauplan'),
   };
 }
 export type Werte = ReturnType<typeof berechneWerte>;

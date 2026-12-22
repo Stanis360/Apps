@@ -81,7 +81,7 @@ export class Zeichen {
   dispose(): void { this.netz.removeFromParent(); this.g.dispose(); const m = this.netz.material as ShaderMaterial; m.uniforms.t.value.dispose(); m.dispose(); }
 }
 
-/** Schnee, Funkenflug, Staub oder glitzerndes Salz rund um den Blickpunkt. */
+/** Schnee, Funkenflug, Staub, Sporen, Regen oder glitzerndes Salz rund um den Blickpunkt. */
 export class Wetter {
   readonly netz: Points;
   readonly u: Record<string, { value: unknown }>;
@@ -90,7 +90,10 @@ export class Wetter {
     for (let i = 0; i < N * 3; i++) p[i] = wuerfel(i, 77, 3);
     const g = new BufferGeometry();
     g.setAttribute('position', new BufferAttribute(p, 3));
-    const [ton, hell, vx, vy, vh, groesse] = ({ eis: ['#ffffff', 1, 0.7, 0.4, -1.1, 0.075], lava: ['#ff8a34', 3.4, 0.3, 0.1, 0.7, 0.05], wueste: ['#f7d79c', 0.9, 3.2, 0.5, 0.1, 0.045], salz: ['#ffffff', 1.6, 0.35, 0.1, 0.12, 0.05] } as const)[id];
+    const [ton, hell, vx, vy, vh, groesse] = ({
+      pilz: ['#8dffc8', 2.4, 0.3, 0.12, 0.2, 0.06], kristall: ['#ecc9ff', 2.2, 0.25, 0.1, 0.16, 0.05], sturm: ['#b9cbd9', 0.8, 2.4, 0.6, -11, 0.36], ruinen: ['#e0bd92', 0.9, 1.1, 0.3, 0.12, 0.045],
+      eis: ['#ffffff', 1, 0.7, 0.4, -1.1, 0.075], lava: ['#ff8a34', 3.4, 0.3, 0.1, 0.7, 0.05], wueste: ['#f7d79c', 0.9, 3.2, 0.5, 0.1, 0.045], salz: ['#ffffff', 1.6, 0.35, 0.1, 0.12, 0.05] } as const)[id];
+    const regen = id === 'sturm', glueht = id === 'lava' || id === 'pilz';
     this.u = { uUhr: uhr, uMitte: { value: new Vector3() }, uOst: { value: new Vector3() }, uAuf: { value: new Vector3() }, uSued: { value: new Vector3() }, uWeg: { value: [0, 0] }, uWeite: { value: 20 }, uTon: { value: farbe.set(ton).multiplyScalar(hell).clone() }, uTempo: { value: new Vector3(vx, vh, vy) }, uGroesse: { value: groesse }, uSicht: { value: 1 }, uSturm: { value: 0 }, uTag: { value: 1 }, uHoch: { value: 1000 } };
     this.netz = new Points(g, new ShaderMaterial({
       transparent: true, depthWrite: false, uniforms: this.u,
@@ -98,9 +101,9 @@ export class Wetter {
         void main(){ vec3 q = position, v = uTempo * (1. + uSturm * 5.); vec3 b = vec3(uWeite, uWeite * .55, uWeite);
           vec3 s = fract(q + (v * uUhr * (.6 + q.yzx * .8) + vec3(sin(uUhr + q.y * 40.) * .3, 0., cos(uUhr * .8 + q.x * 40.) * .3) - vec3(uWeg.x, 0., uWeg.y)) / b);
           vec3 r = (s - vec3(.5, .02, .5)) * b; vec3 w = uMitte + uOst * r.x + uAuf * (r.y - (r.x * r.x + r.z * r.z) / 95.) + uSued * r.z;
-          vec4 p = viewMatrix * vec4(w, 1.); gl_Position = projectionMatrix * p; gl_PointSize = clamp(uGroesse * (.6 + q.x) * (1. + uSturm) * uHoch / -p.z, 1., 14.);
-          vec3 e = smoothstep(0., .12, s) * smoothstep(1., .88, s); vA = e.x * e.y * e.z * uSicht * (${id === 'salz' ? '.25 + .75 * abs(sin(uUhr * 2. + q.y * 60.))' : id === 'lava' ? '.5 + .5 * sin(uUhr * 5. + q.y * 60.)' : '.85'}); }`,
-      fragmentShader: `uniform vec3 uTon; uniform float uTag; varying float vA; void main(){ float r = length(gl_PointCoord - .5); gl_FragColor = vec4(uTon * ${id === 'lava' ? '1.' : '(.42 + .58 * uTag)'}, vA * smoothstep(.5, .15, r)); }`,
+          vec4 p = viewMatrix * vec4(w, 1.); gl_Position = projectionMatrix * p; gl_PointSize = clamp(uGroesse * (.6 + q.x) * (1. + uSturm) * uHoch / -p.z, 1., ${regen ? '46.' : '14.'});
+          vec3 e = smoothstep(0., .12, s) * smoothstep(1., .88, s); vA = e.x * e.y * e.z * uSicht * (${id === 'salz' || id === 'kristall' ? '.25 + .75 * abs(sin(uUhr * 2. + q.y * 60.))' : glueht ? '.5 + .5 * sin(uUhr * 5. + q.y * 60.)' : '.85'}); }`,
+      fragmentShader: `uniform vec3 uTon; uniform float uTag; varying float vA; void main(){ float r = length(gl_PointCoord - .5); gl_FragColor = vec4(uTon * ${id === 'lava' ? '1.' : glueht ? '(1. - .75 * uTag)' : '(.42 + .58 * uTag)'}, vA * ${regen ? 'smoothstep(.035, .0, abs(gl_PointCoord.x - .5 - (gl_PointCoord.y - .5) * -.16)) * smoothstep(.5, .1, abs(gl_PointCoord.y - .5)) * .55' : 'smoothstep(.5, .15, r)'}); }`,
     }));
     this.netz.frustumCulled = false; this.netz.renderOrder = 5;
     eltern.add(this.netz);

@@ -1,7 +1,7 @@
-import { FLUG, PLANET_IDS, ROHRE } from '../src/daten';
+import { FLUG, HUELLWELTEN, ROHRE, TORWELTEN } from '../src/daten';
 import type { PlanetId } from '../src/daten';
 import { Fabrik, POSTEN } from '../src/fabrik';
-import { Reise } from '../src/reise';
+import { HUELL_ABSCHNITTE, Reise } from '../src/reise';
 import { entpacke, lade, loescheAlles, packe, speichere } from '../src/speicher';
 import { laufe, mast } from './hilfe';
 
@@ -172,14 +172,82 @@ describe('Sternentor', () => {
     r.gleicheAb();
     while (r.baueTor());
     expect([r.tor, r.durchsTor(), r.system, r.tor, r.angekommen]).toEqual([12, true, 2, 0, true]);
-    const n = r.fliege('salz')!;
-    expect([n.ort, n.name, n.haerte, n.lager.barren]).toEqual(['salz2', 'Salzplanet 2', 1.5, 1100]);
-    expect(r.flugHindernis('eis')).toMatch(/Salzplaneten 2/);
+    expect([r.ziel, r.planeten()]).toEqual(['huelle', HUELLWELTEN]);
+    expect(r.flugHindernis('salz')).toMatch(/anderen Sonnensystem/);
+    const n = r.fliege('sturm')!;
+    expect([n.ort, n.name, n.haerte, n.lager.barren]).toEqual(['sturm2', 'Sturmplanet', 1.5, 1100]);
+    expect(r.flugHindernis('pilz')).toMatch(/Kern vom Sturmplaneten/);
     expect(n.boni).toEqual({ eis: 1, lava: 1, wueste: 1, salz: 1 });
+    expect(r.torHindernis()).toMatch(/Sternenhülle/);
     kern(n);
     r.gleicheAb();
-    expect(n.boni.salz).toBe(2);
+    expect(n.boni.sturm).toBe(1);
+  });
+  it('ein alter Stand mit den ersten Planeten hinter dem Tor behält sie, danach kommen die neuen', () => {
+    const r = reiseMit(...TORWELTEN), alt = new Fabrik('eis', 2);
+    r.system = 2; r.fabriken.push(alt); kern(alt);
+    expect([r.ziel, r.planeten(), alt.name]).toEqual(['tor', TORWELTEN, 'Eisplanet 2']);
+    r.gleicheAb();
     expect(r.torPreis).toMatchObject({ menge: 100, mw: 200 });
+    r.tor = 12;
+    expect([r.durchsTor(), r.system, r.ziel]).toEqual([true, 3, 'huelle']);
+    expect(r.fliege('pilz')!.name).toBe('Pilzplanet 3');
+  });
+});
+
+describe('Sternenhülle', () => {
+  /** Zweites Sonnensystem, alle vier neuen Planeten am Kern. */
+  const imZweiten = () => {
+    const r = reiseMit('eis');
+    r.system = 2;
+    for (const id of HUELLWELTEN) { const f = new Fabrik(id, 2); kern(f); r.fabriken.push(f); }
+    r.gleicheAb();
+    return r;
+  };
+  const katapult = (f: Fabrik) => {
+    f.forschung.katapult = f.forschung.empfaenger = f.forschung.funkstrom = 1; f.neueWerte();
+    Object.assign(f.lager, { barren: 5000, stoff: 5000 }); mast(f); f.anderer.funk = 500;
+    return f.baue('katapult', 20, 10) ?? expect.fail(f.hindernis('katapult', 20, 10)!);
+  };
+  it('das Katapult schießt das gesuchte Teil aus dem Lager, bis der Abschnitt steht', () => {
+    const r = imZweiten(), f = r.auf('pilz')!, g = katapult(f);
+    r.aktiv = f;
+    expect(r.huellPreis).toEqual({ teil: 'lichtsegel', aus: ['pilz', 'kristall'], menge: 20 });
+    f.lager.lichtsegel = 25;
+    laufeReise(r, 21);
+    expect(g.schuesse).toBeGreaterThan(3);
+    laufeReise(r, 140);
+    expect([r.tor, r.geladen, f.lager.lichtsegel, f.anderer.huelle]).toEqual([1, 5, 0, 1]);
+    expect(f.zustand(g)).toMatch(/Wartet auf Lichtsegel/);
+    // Jeder Abschnitt gibt Strom.
+    f.baue('empfaenger', 24, 10) ?? expect.fail(f.hindernis('empfaenger', 24, 10)!);
+    laufeReise(r, 1);
+    expect(f.strom.je.empfaenger).toBeCloseTo(3);
+  });
+  it('achtzehn Abschnitte aus drei Teilen, dann geht es zum nächsten Stern', () => {
+    const r = imZweiten(), f = r.auf('ruinen')!, teile: string[] = [];
+    expect(r.durchsTor()).toBe(false);
+    for (let i = 0; i < HUELL_ABSCHNITTE; i++) { teile.push(r.huellPreis.teil); f.geschossen = r.huellPreis.menge; r.gleicheAb(); expect(r.tor).toBe(i + 1); }
+    expect([...new Set(teile)]).toEqual(['lichtsegel', 'blitzkern', 'quantenkern']);
+    expect(f.anderer.bedarf).toBeNull();
+    expect([r.durchsTor(), r.system, r.ziel, r.tor]).toEqual([true, 3, 'tor', 0]);
+    expect(r.fliege('eis')!.name).toBe('Eisplanet 3');
+    expect(f.anderer).toMatchObject({ tor: 12, huelle: 18 });
+  });
+  it('überzählige Teile zählen weiter oder kommen zurück ins Lager', () => {
+    const r = imZweiten(), f = r.auf('pilz')!;
+    f.geschossen = 25; r.gleicheAb();
+    expect([r.tor, r.geladen]).toEqual([1, 5]);
+    r.tor = 5; r.geladen = 0;
+    f.geschossen = r.huellPreis.menge + 3; r.gleicheAb();
+    expect([r.tor, r.geladen, f.lager.lichtsegel]).toEqual([6, 0, 3]);
+  });
+  it('nimmt nichts an, bevor die Kerne der Metallplaneten erreicht sind', () => {
+    const r = reiseMit('eis'); r.system = 2;
+    const f = new Fabrik('pilz', 2); kern(f); r.fabriken.push(f); r.gleicheAb();
+    const g = katapult(f); f.lager.lichtsegel = 5;
+    laufeReise(r, 5);
+    expect([f.lager.lichtsegel, f.zustand(g)]).toEqual([5, 'Erreiche zuerst den Kern vom Kristallplaneten.']);
   });
 });
 
@@ -194,18 +262,18 @@ describe('Speichern', () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it('ganze Reise samt Tor, Zielen und zweitem Sonnensystem', () => {
-    const r = reiseMit(...PLANET_IDS);
+    const r = reiseMit(...TORWELTEN);
     r.fabriken[0].lager.barren = r.fabriken[0].lager.stoff = 1000;
     r.fabriken[0].baue('frachter', 20, 11)!.ziel = 'salz';
     r.fabriken[1].lager.nickel = 44;
-    r.system = 2; r.tor = 3;
+    r.system = 2; r.tor = 3; r.geladen = 7;
     speichere(r);
     // Noch auf keinem Planeten hinter dem Tor gelandet: Die Reise steht trotzdem in Sonnensystem 2.
     expect([lade()!.system, lade()!.angekommen]).toEqual([2, true]);
-    r.fliege('wueste');
+    r.fliege('pilz');
     speichere(r);
     const n = lade()!;
-    expect([n.system, n.tor, n.aktiv.ort, n.fabriken.length]).toEqual([2, 3, 'wueste2', 5]);
+    expect([n.system, n.tor, n.geladen, n.aktiv.ort, n.fabriken.length]).toEqual([2, 3, 7, 'pilz2', 5]);
     expect(n.suche('eis')!.gebaeude[1].ziel).toBe('salz');
     expect(n.suche('lava')!.lager.nickel).toBe(44);
     expect(n.fabriken.map(packe).sort()).toEqual(r.fabriken.map(packe).sort());

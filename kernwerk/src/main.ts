@@ -1,7 +1,7 @@
 import { maleKern } from './bilder';
-import { GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
+import { GEBAEUDE, METALLE, STERNTEILE, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
 import type { PlanetId, Posten, TeilId, Typ, Ware, Zutat } from './daten';
-import { DREHBAR, Fabrik, RICHTUNGEN } from './fabrik';
+import { DREHBAR, Fabrik, RICHTUNGEN, bautTeile, istMast } from './fabrik';
 import type { Gebaeude, Richtung, Rolle } from './fabrik';
 import { ladeEinstellungen, merkeEinstellungen } from './einstellungen';
 import { finde, klar } from './forschung';
@@ -38,11 +38,12 @@ type Zeichen = 'abriss' | 'bauplan' | 'graben' | 'beton';
 type Werkzeug = Typ | Zeichen;
 /** Bauleiste in Gruppen. Was noch nicht erforscht ist, fehlt. */
 const GRUPPEN: [string, Exclude<Werkzeug, 'abriss'>[]][] = [
-  ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse']],
+  ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse', 'moorpumpe', 'brutkammer', 'kluftbagger', 'prismenschmelze', 'quecksilberpumpe', 'lichtbogen', 'nanopumpe', 'replikator']],
   ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk']],
-  ['Strom', ['wind', 'mast', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
+  ['Strom', ['wind', 'mast', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'bio', 'resonator', 'blitz', 'plasma', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich', 'pilzfarm', 'prismenturm', 'sturmturbine', 'nullpunkt']],
   ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'rampe', 'bauplan']],
   ['Gelände', ['graben', 'beton']],
+  ['Sterne', ['grossmast', 'rohrfabrik', 'schmiede', 'katapult', 'empfaenger', 'antimaterie']],
 ];
 const istTyp = (w: Werkzeug | null): w is Typ => !!w && !(w in ZEICHEN);
 const istPinsel = (w: Werkzeug | null): w is 'graben' | 'beton' => w === 'graben' || w === 'beton';
@@ -140,12 +141,13 @@ function baueLeiste(f: Fabrik) {
   const stand = `${f.id} ${gruppe} ${Object.keys(f.forschung).length} ${f.w.kosten}`;
   if (stand === leistenStand) return;
   leistenStand = stand;
-  $('gruppen').replaceChildren(...GRUPPEN.map(([name], i) => {
+  $('gruppen').replaceChildren(...GRUPPEN.flatMap(([name], i) => {
+    if (!gruppeDa(f, i)) return [];
     const k = document.createElement('button');
     k.textContent = name;
     k.setAttribute('aria-pressed', String(i === gruppe));
     k.onclick = () => waehleGruppe(i);
-    return k;
+    return [k];
   }));
   werkzeuge = [...GRUPPEN[gruppe][1].filter((w) => (w === 'bauplan' ? f.w.bauplan : istPinsel(w) || f.verfuegbar(w))), 'abriss'];
   $('bar').replaceChildren(...werkzeuge.map((w, i) => {
@@ -160,15 +162,19 @@ function baueLeiste(f: Fabrik) {
     }
     const d = GEBAEUDE[w], k = f.kosten(w);
     knopf.title = `${beschreibung(w, f.id)} Kosten: ${kostenText(k, f.id)}`;
-    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="152" height="136"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
+    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="152" height="136"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose|Resona|Moor|Brut|Leuchtpilz|Kluft|Prismen|Quecksilber|Lichtbogen|Sturm|Plasma|Nano|Repli|Nullpunkt|Rohr|Sternen|Sonnen|Antimaterie|Bio|Blitz)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
     stift(knopf.querySelector('canvas')!).drawImage(gebaeudebild(w, f.id), 8, 0, 136, 136);
     return knopf;
   }));
   zeigeWerkzeug();
 }
+/** Eine Gruppe erscheint, sobald es etwas darin zu bauen gibt. */
+const gruppeDa = (f: Fabrik, i: number) => GRUPPEN[i][1].some((w) => !istTyp(w) || f.verfuegbar(w));
 function waehleGruppe(i: number) {
   if (!f) return;
+  const schritt = i < gruppe ? -1 : 1;
   gruppe = (i + GRUPPEN.length) % GRUPPEN.length;
+  while (!gruppeDa(f, gruppe)) gruppe = (gruppe + schritt + GRUPPEN.length) % GRUPPEN.length;
   if (werkzeug) waehle(werkzeug);
   tafeln(f);
 }
@@ -185,7 +191,7 @@ function hinweis(text?: string) {
     : werkzeug === 'graben' ? 'Zieh über einen Berg, um ihn abzutragen. Jedes Feld bringt 1 Gestein.'
     : werkzeug === 'beton' ? `Zieh über ${PLANETEN[f!.id].weg}, um festen Boden zu schaffen. Jedes Feld kostet 1 Gestein.`
     : werkzeug === 'tunnel' ? `Setzt den ${maus && f!.tunnelRolle(...(feldBei(maus) ?? [0, 0]), richtung) === 'aus' ? 'Ausgang' : 'Eingang'}. R dreht, Rechtsklick reißt ab, Esc beendet.`
-    : werkzeug === 'mast' ? 'Der Kreis zeigt, wie weit der Mast Strom aufnimmt und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
+    : istTyp(werkzeug) && istMast({ typ: werkzeug }) ? 'Der Kreis zeigt, wie weit der Mast Strom aufnimmt und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
     : werkzeug === 'filter' ? 'Die gewählte Ware geht in Pfeilrichtung. R dreht, Klick danach stellt die Ware ein.'
     : werkzeug === 'band' ? 'Mit gedrückter Maus ziehen. R dreht, Rechtsklick reißt ab, Esc beendet.'
     : werkzeug ? `${GEBAEUDE[werkzeug].name}: Linksklick baut, Rechtsklick reißt ab, Esc beendet.`
@@ -214,15 +220,17 @@ function zeigeInfo(g: Gebaeude | null) {
 
 /** Einstellungen der gewählten Maschine: Bauteil, Ware, Richtung der Station oder Probenschicht. */
 function zeigeWahl(g: Gebaeude, f: Fabrik) {
-  const waren: Ware[] = [...(Object.keys(PLANETEN[f.id].waren) as Ware[]), ...TEIL_IDS];
-  const auswahl: Zutat[] = g.typ === 'teilewerk' ? TEIL_IDS : g.typ === 'filter' || (g.typ === 'station' && g.rolle === 'aus') ? waren : g.typ === 'bohrer' && f.schaechte[g.schacht!] >= ROHRE ? PROBEN_IDS : [];
+  // Die Teile der Sternenhülle tauchen erst hinter dem Sternentor auf.
+  const teile = f.hinterDemTor ? TEIL_IDS : TEIL_IDS.filter((t) => !STERNTEILE.includes(t));
+  const waren: Ware[] = [...(Object.keys(PLANETEN[f.id].waren) as Ware[]), ...teile];
+  const auswahl: Zutat[] = bautTeile(g.typ) ? teile : g.typ === 'filter' || (g.typ === 'station' && g.rolle === 'aus') ? waren : g.typ === 'bohrer' && f.schaechte[g.schacht!] >= ROHRE ? PROBEN_IDS : [];
   const jetzt = g.wahl ?? (g.typ === 'bohrer' ? 'probe3' : undefined);
   const rollen: [string, string, boolean][] = g.typ === 'station' ? [['ein', 'Verschickt', g.rolle === 'ein'], ['aus', 'Empfängt', g.rolle === 'aus']]
     : g.typ === 'kapsel' && f.w.gluthalten ? [['fest', 'Lava erstarrt', !f.glut], ['glut', 'Lava bleibt flüssig', f.glut]] : [];
-  const titel = g.typ === 'teilewerk' ? `Stellt her: ${TEILE[g.wahl as TeilId].name}` : auswahl.length ? `${g.typ === 'filter' ? 'Lässt durch' : g.typ === 'station' ? 'Empfängt' : 'Holt'}: ${postenName(jetzt!, f.id)}` : '';
+  const titel = bautTeile(g.typ) ? `Stellt her: ${TEILE[g.wahl as TeilId].name}` : auswahl.length ? `${g.typ === 'filter' ? 'Lässt durch' : g.typ === 'station' ? 'Empfängt' : 'Holt'}: ${postenName(jetzt!, f.id)}` : '';
   $('iwahl').innerHTML = (rollen.length ? `<div class="gruppe">${rollen.map(([w, n, an]) => `<button data-rolle="${w}" aria-pressed="${an}">${n}</button>`).join('')}</div>` : '')
-    + (titel ? `<p class="z">${titel}</p><div class="waren">${auswahl.map((w) => `<button data-ware="${w}" aria-pressed="${w === jetzt}" title="${postenName(w, f.id, 1)}" aria-label="${postenName(w, f.id, 1)}" class="${g.typ === 'teilewerk' && !f.teilFrei(w as TeilId) ? 'zu' : ''}"><canvas></canvas></button>`).join('')}</div>` : '')
-    + (g.typ === 'teilewerk' ? `<p class="c">Je Stück: ${rezept(g.wahl as TeilId, f.id).map(([w, n]) => `${n} ${postenName(w, f.id, n)}`).join(', ')}</p>` : '');
+    + (titel ? `<p class="z">${titel}</p><div class="waren">${auswahl.map((w) => `<button data-ware="${w}" aria-pressed="${w === jetzt}" title="${postenName(w, f.id, 1)}" aria-label="${postenName(w, f.id, 1)}" class="${bautTeile(g.typ) && !f.teilFrei(w as TeilId) ? 'zu' : ''}"><canvas></canvas></button>`).join('')}</div>` : '')
+    + (bautTeile(g.typ) ? `<p class="c">Je Stück: ${rezept(g.wahl as TeilId, f.id).map(([w, n]) => `${n} ${postenName(w, f.id, n)}`).join(', ')}</p>` : '');
   if (g.typ === 'frachter' && f.anderer.orte.length > 1) $('iwahl').innerHTML = `<p class="z">Fliegt zum</p><div class="ziele">${f.anderer.orte.map((o) => `<button data-ziel="${o}" aria-pressed="${o === f.frachtZiel(g)}">${planetName(...liesOrt(o)!)}</button>`).join('')}</div>`;
   if (g.typ === 'rampe') $('iwahl').innerHTML = '<button class="laden">Aus dem Lager beladen</button>';
   $('iwahl').querySelector<HTMLButtonElement>('.laden')?.addEventListener('click', () => { f.belade(g); zeigeInfo(g); tafeln(f); });
@@ -305,8 +313,8 @@ function tafeln(f: Fabrik) {
     if (istTyp(w)) $('bar').children[i].classList.toggle('arm', !f.reicht(f.kosten(w)));
   });
   const s = f.strom, p = PLANETEN[f.id], ohne = f.ohneNetz.length;
-  const zeilen: [string, number | undefined][] = [['Windräder', s.je.wind], ['Solarfelder', s.je.solar], [p.eigenName, s.je[p.eigen]], ['Tiefenkraftwerke', s.je.kraft], ['Methankraftwerke', s.je.methan], ['Fusionsreaktoren', s.je.fusion], ['Magmakraftwerke', s.je.magma], ['Solarteiche', s.je.solarteich], ['Wärmerohre', s.je.waermerohr], ['Andere Planeten', s.je.funk]];
-  $('power').innerHTML = `<h2>Strom</h2>${f.sturm > 0 ? '<div class="knapp">Sandsturm: weniger Sonne</div>' : ''}${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
+  const zeilen: [string, number | undefined][] = [['Windräder', s.je.wind], ['Solarfelder', s.je.solar], [p.eigenName, s.je[p.eigen]], ['Tiefenkraftwerke', s.je.kraft], ['Methankraftwerke', s.je.methan], ['Fusionsreaktoren', s.je.fusion], ['Magmakraftwerke', s.je.magma], ['Solarteiche', s.je.solarteich], ['Leuchtpilzfarmen', s.je.pilzfarm], ['Prismentürme', s.je.prismenturm], ['Sturmturbinen', s.je.sturmturbine], ['Nullpunktreaktoren', s.je.nullpunkt], ['Sternenempfänger', s.je.empfaenger], ['Antimateriereaktoren', s.je.antimaterie], ['Wärmerohre', s.je.waermerohr], ['Andere Planeten', s.je.funk]];
+  $('power').innerHTML = `<h2>Strom</h2>${f.sturm > 0 ? (f.id === 'sturm' ? '<div class="gut">Gewitter: Blitze liefern Strom</div>' : '<div class="knapp">Sandsturm: weniger Sonne</div>') : ''}${f.resonanz > 0.5 ? '<div class="gut">Resonanzwelle: alles läuft schneller</div>' : ''}${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
     <div class="sum">Erzeugt <b>${zahl(s.angebot)} MW</b></div><div class="${s.bedarf && s.anteil < 0.995 ? 'knapp' : ''}">Gebraucht <b>${zahl(s.bedarf)} MW</b></div>${f.ladungMax ? `<div>Akkus <b>${Math.round((f.ladung / f.ladungMax) * 100)} %</b></div>` : ''}${ohne ? `<div class="knapp">Ohne Strommast <b>${ohne}</b></div>` : ''}`;
   // Ist links kein Platz für beides, geht die gewählte Maschine vor.
   $('power').style.visibility = gewaehlt && $('info').getBoundingClientRect().bottom > $('power').getBoundingClientRect().top - 8 ? 'hidden' : '';
@@ -330,7 +338,7 @@ const feldBei = (p: Ort, dach = false): Ort | null => { const w = kamera.welt(..
 const beiMaus = (p: Ort): Gebaeude | undefined => { const o = feldBei(p, true); return o ? f!.bei(...o) : undefined; };
 /** Große Gebäude sitzen mittig unter der Maus. */
 const bauFeld = (p: Ort): Ort | null => {
-  const w = kamera.welt(...p), s = istTyp(werkzeug) && GEBAEUDE[werkzeug].groesse === 2 ? 0.5 : 0;
+  const w = kamera.welt(...p), s = istTyp(werkzeug) ? (GEBAEUDE[werkzeug].groesse - 1) / 2 : 0;
   return w && [um(Math.floor(w[0] - s)), Math.floor(w[1] - s)];
 };
 
@@ -643,7 +651,7 @@ function zeichne(f: Fabrik, dt: number) {
   }
   const ziel = maus && feldBei(maus);
   ansicht!.male(dt, {
-    uhr, gewaehlt, netz: istTyp(werkzeug) ? werkzeug === 'mast' || f.brauchtNetz(werkzeug) : gewaehlt?.typ === 'mast' || !!plan, raster: !!werkzeug && werkzeug !== 'abriss',
+    uhr, gewaehlt, netz: istTyp(werkzeug) ? istMast({ typ: werkzeug }) || f.brauchtNetz(werkzeug) : (gewaehlt && istMast(gewaehlt)) || !!plan, raster: !!werkzeug && werkzeug !== 'abriss',
     abriss: (maus && werkzeug === 'abriss' && beiMaus(maus)) || null,
     vorschau, auswahl: ecke && ziel ? rahmen(ecke, ziel) : null,
     pinsel: istPinsel(werkzeug) && ziel ? { x: ziel[0], y: ziel[1], frei: [-1, 0, 1].some((i) => [-1, 0, 1].some((j) => !f.umbauHindernis(werkzeug as 'graben' | 'beton', ziel[0] + i, ziel[1] + j))) } : null,
@@ -672,7 +680,7 @@ function berichte(p: Fabrik, hatteKern: boolean, forschte?: string) {
   if (hier) kamera.bebe(1.2);
   const bonus = PLANETEN[p.id].bonus;
   if (!hier) { melde(`${wo}Am Kern!`, `Neuer Bonus: ${bonus}.`); return; }
-  $('siegtext').textContent = `Dein Schacht reicht bis in den Kern des ${planetName(p.id, p.system, 'en')}. Gebraucht hast du ${Math.round(p.kernZeit / 60)} Minuten. Ab jetzt gilt auf allen Planeten: ${bonus}.${p.anderer.orte.length < 3 ? ' Mit einer Startrampe, unter Transport, fliegst du zum nächsten Planeten.' : ''}`;
+  $('siegtext').textContent = `Dein Schacht reicht bis in den Kern des ${planetName(p.id, p.system, 'en')}. Gebraucht hast du ${Math.round(p.kernZeit / 60)} Minuten. Ab jetzt gilt auf allen Planeten: ${bonus}.${p.anderer.gelandet < 4 ? ' Mit einer Startrampe, unter Transport, fliegst du zum nächsten Planeten.' : ''}`;
   $('sieg').hidden = false;
   zeigeForschung(false);
   if (sterne.offen) zeigeSterne(false);

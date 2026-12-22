@@ -1,8 +1,8 @@
 import { BufferGeometry, Color, DirectionalLight, Fog, Frustum, HemisphereLight, Matrix4, Mesh, PMREMGenerator, Scene, SphereGeometry, Sphere, Vector3, CatmullRomCurve3, TubeGeometry, ShaderMaterial, BackSide } from 'three';
 import type { Texture } from 'three';
-import { GEBAEUDE, PLANETEN } from '../daten';
+import { GEBAEUDE, PLANETEN, istMetall } from '../daten';
 import type { Typ, Ware } from '../daten';
-import { BETON, PUMPEN, RICHTUNGEN } from '../fabrik';
+import { BETON, PUMPEN, RICHTUNGEN, bautTeile, istMast } from '../fabrik';
 import type { Fabrik, Gebaeude, Meteor, Richtung } from '../fabrik';
 import { BREITE, HOEHE, MITTE_X, MITTE_Y, NORD, RADIUS, SUED, dX, feld, um } from '../karte';
 import { fbm, wuerfel } from '../rauschen';
@@ -41,7 +41,8 @@ const M = new Matrix4(), N = new Matrix4(), S = new Matrix4(), G = new Matrix4()
 const TON: Record<Quelle[0], [Color, number, boolean]> = {
   rauch: [new Color('#8d8590'), 0.42, false], dampf: [new Color('#f4f6fa'), 0.4, false], staub: [new Color('#b7a99c'), 0.3, false], funken: [new Color('#ffb24a'), 1, true], glut: [new Color('#ff6a1c'), 0.6, true],
 };
-const SEKTOREN = 30;
+const SEKTOREN = 30, WEISSBLAU = new Color('#dff2ff'), SCHWEIF = new Color('#6ab4ff');
+const MASTHOEHE = (g: Gebaeude) => (g.typ === 'grossmast' ? 2.3 : 1.42);
 const DREHBAR: ReadonlySet<Typ> = new Set<Typ>(['band', 'filter', 'tunnel']);
 
 /** Der Planet, auf dem man gerade baut, komplett in 3D. */
@@ -223,6 +224,8 @@ export class Ansicht {
       this.stosse(x + 1, y + 1, 0.1, 60, 'staub', 3.4, 2.4); this.bebe(1); this.klang('landung', x, y);
     }
     this.legeFunde();
+    this.legeBlitze();
+    this.fliegen();
     this.geister(b);
     this.lebe();
     for (const s of this.scharen.values()) s.schliesse();
@@ -241,17 +244,17 @@ export class Ansicht {
     for (const g of f.gebaeude) if (!this.merker.has(g)) {
       const m = this.merke(g, this.zeit), s = GEBAEUDE[g.typ].groesse;
       this.stosse(m.x, m.y, 0.05, g.typ === 'band' ? 3 : 7 * s * s, 'staub', s * 1.1);
-      this.klang(g.typ === 'band' ? 'band' : s === 2 ? 'gross' : 'bau', m.x, m.y);
+      this.klang(g.typ === 'band' ? 'band' : s > 1 ? 'gross' : 'bau', m.x, m.y);
     }
     // Karten für Boden und Licht
-    const erz = w4(this.w.u.tErz.value), zellen = w4(this.w.u.tZellen.value), masten = f.gebaeude.filter((g) => g.typ === 'mast'), r = f.mastWeite + 0.5;
+    const erz = w4(this.w.u.tErz.value), zellen = w4(this.w.u.tZellen.value), masten = f.gebaeude.filter(istMast);
     for (let y = NORD; y < SUED; y++) for (let x = 0; x < BREITE; x++) {
       const n = feld(x, y), i = n * 4, e = f.karte.erz(x, y), bett = f.seebett(x, y);
       erz[i] = e === 'erz' || bett ? 255 : 0; erz[i + 1] = e === 'roh' ? 255 : 0; erz[i + 2] = e === 'eigen' ? 255 : 0; erz[i + 3] = 0;
       zellen[i] = f.gesperrt(x, y) || f.berg(x, y) ? 255 : 0; zellen[i + 1] = f.umbau[n] * 80;
     }
     this.mastVorschau = '';
-    for (const m of masten) this.umkreis(m, r, erz);
+    for (const m of masten) this.umkreis(m, f.weiteVon(m) + 0.5, erz);
     this.w.u.tErz.value.needsUpdate = this.w.u.tZellen.value.needsUpdate = true;
     this.spanneKabel(masten);
     this.lichtIn = 0;
@@ -279,8 +282,8 @@ export class Ansicht {
       for (const o of offen) for (const g of fertig) { const d = Math.hypot(dX(o.x, g.x), o.y - g.y); if (this.f.verbunden(o, g) && (!beste || d < beste[0])) beste = [d, o, g]; }
       if (!beste) { fertig.push(offen.shift()!); continue; }
       const [d, o, g] = beste, n = Math.max(4, Math.round(d)), x0 = g.x, dx = dX(o.x, g.x);
-      if (d < 40) for (const s of [-1, 1]) {
-        const p = Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return punkt(x0 + 0.5 + dx * t + (s * 0.3 * -(o.y - g.y)) / (d || 1), g.y + 0.5 + (o.y - g.y) * t + (s * 0.3 * dx) / (d || 1), 1.42 - Math.sin(t * Math.PI) * Math.min(0.75, d * 0.05), new Vector3()); });
+      if (d < 60) for (const s of [-1, 1]) {
+        const p = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, hoch = MASTHOEHE(g) + (MASTHOEHE(o) - MASTHOEHE(g)) * t; return punkt(x0 + 0.5 + dx * t + (s * 0.3 * -(o.y - g.y)) / (d || 1), g.y + 0.5 + (o.y - g.y) * t + (s * 0.3 * dx) / (d || 1), hoch - Math.sin(t * Math.PI) * Math.min(0.75, d * 0.05), new Vector3()); });
         b.nimm(new TubeGeometry(new CatmullRomCurve3(p), n * 2, 0.016, 4), 'tief');
       }
       strecken++;
@@ -323,13 +326,14 @@ export class Ansicht {
     }
     if (g === b.abriss) blitz = 0.25 + 0.15 * Math.sin(this.zeit * 9);
     if (g.typ === 'band') { this.stelleBand(g, m, dt, fein, blitz); return; }
-    const mo = modell(g.typ as Exclude<Typ, 'band'>, f.id), teile = fein ? mo.fein : mo.grob, an = g.arbeitet || g.typ === 'kapsel' || g.typ === 'mast' && !!f.netzVon(g) || g.typ === 'solar' || g.typ === 'puffer' || g.typ === 'verteiler' || g.typ === 'filter' || g.typ === 'station' ? 1 : 0;
+    const mo = modell(g.typ as Exclude<Typ, 'band'>, f.id), teile = fein ? mo.fein : mo.grob, an = g.arbeitet || g.typ === 'kapsel' || istMast(g) && !!f.netzVon(g) || g.typ === 'solar' || g.typ === 'puffer' || g.typ === 'verteiler' || g.typ === 'filter' || g.typ === 'station' ? 1 : 0;
     const uhr = g.uhr + m.x * 1.7 + m.y;
     this.setze(g.typ, teile, fein, uhr, g.typ === 'solar' ? Object.assign(Object.create(g), { neigung: this.sonnenneigung(m.x) }) : g, an, blitz);
     if (g.typ === 'tunnel') this.legeWaren(g, m, fein);
     if (g.typ === 'filter' && g.wahl) this.wareAuf(g.wahl as Ware, m, 0.42 - 0.02, 1.05, fein);
     if (g.typ === 'station' && g.rolle === 'aus' && g.wahl) this.wareAuf(g.wahl as Ware, m, 0.36, 2.2, fein);
-    if (g.typ === 'teilewerk' && g.wahl) this.wareAuf((['nickel', 'titan', 'silizium', 'lithium'].includes(g.wahl) ? 'barren' : g.wahl) as Ware, m, 0.58, 1.1, fein, 0.62, 0.55);
+    if (bautTeile(g.typ) && g.wahl) { const w = (istMetall(g.wahl) ? 'barren' : g.wahl) as Ware; if (g.typ === 'schmiede') this.wareAuf(w, m, 2.2, 1.7, fein, 0, 0.1); else this.wareAuf(w, m, 0.58, 1.1, fein, 0.62, 0.55); }
+    if (g.typ === 'katapult') this.schiesse(g, m, uhr);
     if (!PUMPEN.has(g.typ) && g.typ !== 'solarteich' && g.typ !== 'lavaschmelze' && (f.w.ponton || g.typ === 'magma')) this.ponton(g);
 
     // Rauch und Funken, nur wenn die Maschine läuft
@@ -400,6 +404,59 @@ export class Ansicht {
     if (h < 7) this.bebe(0.1);
   }
 
+  // ---------- Gewitter ----------
+  private blitzlicht = 0;
+  private blitzIn = 1;
+  private readonly blitze: { m: Matrix4; form: number; seit: number }[] = [];
+  /** Lässt Blitze einschlagen, am liebsten in Blitzfänger. */
+  private gewittere(dt: number, sturm: number): void {
+    this.blitzlicht *= Math.exp(-dt * 7);
+    if (this.f.id !== 'sturm' || sturm < 0.3 || this.ruhig || (this.blitzIn -= dt) > 0) return;
+    this.blitzIn = 0.5 + Math.random() * 2.6;
+    const k = this.kamera, nah = this.f.gebaeude.filter((g) => g.typ === 'blitz' && Math.abs(dX(g.x, k.x)) < 40), g = Math.random() < 0.7 ? nah[Math.floor(Math.random() * nah.length)] : undefined;
+    const x = g ? g.x + 1 : k.x + (Math.random() - 0.5) * k.d * 1.6, y = g ? g.y + 1 : klemme(k.y - Math.random() * k.d * 0.9 + 4, NORD + 1, SUED - 1), h = g ? 3.2 : Math.max(0, this.gelaende.hoehe(x, y));
+    this.blitze.push({ m: stelle(x, y, h, new Matrix4()).multiply(S.makeRotationY(Math.random() * TAU)), form: Math.floor(Math.random() * 3), seit: this.zeit });
+    this.blitzlicht = 1;
+    this.stosse(x, y, h, 14, 'funken', 1.2, 1.4);
+    this.klang('donner', x, y);
+  }
+  private legeBlitze(): void {
+    for (let i = this.blitze.length - 1; i >= 0; i--) {
+      const z = this.blitze[i], a = this.zeit - z.seit;
+      if (a > 0.32) { this.blitze.splice(i, 1); continue; }
+      if (a > 0.08 && a < 0.13) continue; // Blitze zucken zweimal
+      this.schar(`blitz-${z.form}`, () => blitzform(z.form)).lege(z.m, 0, 1 - a * 2);
+    }
+  }
+
+  // ---------- Sonnenkatapult ----------
+  private readonly schuesse = new WeakMap<Gebaeude, number>();
+  private readonly geschosse: { x: number; y: number; w: number; seit: number }[] = [];
+  private schiesse(g: Gebaeude, m: Merker, uhr: number): void {
+    const n = g.schuesse ?? 0, alt = this.schuesse.get(g);
+    this.schuesse.set(g, n);
+    if (alt === undefined || alt === n) return;
+    this.geschosse.push({ x: m.x, y: m.y, w: uhr * 0.05, seit: this.zeit });
+    this.klang('schuss', m.x, m.y);
+    this.bebe(0.18);
+  }
+  /** Leuchtende Kugeln, die mit Schweif zur Sonne steigen. */
+  private fliegen(): void {
+    for (let i = this.geschosse.length - 1; i >= 0; i--) {
+      const s = this.geschosse[i], a = this.zeit - s.seit;
+      if (a > 2.4) { this.geschosse.splice(i, 1); continue; }
+      const c = Math.cos(s.w), d = -Math.sin(s.w);
+      for (let k = 0; k < 22; k++) {
+        const t = a - k * 0.013;
+        if (t < 0) break;
+        const l = 3 + t * 34 + t * t * 14, q = -0.72 + 0.58 * l;
+        punkt(s.x + c * q, s.y + d * q, 1.04 + 0.81 * l, v);
+        this.dunst.lege(v, (0.42 - k * 0.013) * (1 + a), k < 3 ? WEISSBLAU : SCHWEIF, (1 - k / 22) * (1 - a / 2.4) * 1.5, true, k / 22);
+      }
+      if (a < 0.35) for (let k = 0; k < 6; k++) { const l = 2.9 + k * 0.1, q = -0.72 + 0.58 * l; punkt(s.x + c * q, s.y + d * q, 1.04 + 0.81 * l, v); this.dunst.lege(v, 0.7 * (0.4 + a * 3), WEISSBLAU, (0.35 - a) * 2.4, true, k / 6); }
+    }
+  }
+
   private fliegeDrohne(g: Gebaeude, m: Merker): void {
     const fl = g.flug!, q = klemme(fl.t / fl.dauer) * 2, t = q > 1 ? 2 - q : q, h = 0.45 + Math.min(1, t * 6, (1 - t) * 6 + (q > 1 ? 0.2 : 0)) * 1.7, dx = dX(fl.x + 1, m.x), dy = fl.y + 1 - m.y, a = Math.atan2(dy, dx) + (q > 1 ? Math.PI : 0);
     stelle(m.x + dx * t, m.y + dy * t, h + Math.sin(this.zeit * 3 + m.x) * 0.04, N).multiply(S.makeRotationY(-a)).multiply(S.makeRotationZ(-0.16)).multiply(S.makeScale(1.35, 1.35, 1.35));
@@ -465,8 +522,8 @@ export class Ansicht {
       const mo = modell(g.typ, f.id);
       this.setze(g.typ, mo.fein, true, this.zeit * 0.4, { ...g, rolle, wahl: g.wahl } as unknown as Gebaeude, 1, 0, true, g.frei);
     }
-    const neu = b.vorschau.filter((g) => g.typ === 'mast'), schluessel = neu.map((m) => `${um(m.x)},${m.y}`).join();
-    if (schluessel !== this.mastVorschau) { this.mastVorschau = schluessel; const e = w4(this.w.u.tErz.value); for (let i = 3; i < e.length; i += 4) e[i] = 0; for (const m of [...f.gebaeude.filter((g) => g.typ === 'mast'), ...neu]) this.umkreis(m, f.mastWeite + 0.5, e); this.w.u.tErz.value.needsUpdate = true; }
+    const neu = b.vorschau.filter(istMast), schluessel = neu.map((m) => `${m.typ} ${um(m.x)},${m.y}`).join();
+    if (schluessel !== this.mastVorschau) { this.mastVorschau = schluessel; const e = w4(this.w.u.tErz.value); for (let i = 3; i < e.length; i += 4) e[i] = 0; for (const m of [...f.gebaeude.filter(istMast), ...neu]) this.umkreis(m, f.weiteVon(m) + 0.5, e); this.w.u.tErz.value.needsUpdate = true; }
   }
   private mastVorschau = '';
   private ohneNetz: ReadonlySet<Gebaeude> = new Set();
@@ -491,9 +548,14 @@ export class Ansicht {
     this.szene.environmentIntensity = mix(0.55, 0.25, fern) * (1 - sturm * 0.4);
     this.szene.environmentRotation.setFromRotationMatrix(M.makeBasis(k.ost, k.auf, k.sued));
     const nebel = this.szene.fog as Fog;
-    nebel.color.set(LUFT[f.id].tag).lerp(new Color(LUFT[f.id].abend), klemme(1 - Math.abs(s.dot(k.auf) - 0.05) * 3.4) * 0.6).multiplyScalar(0.02 + 0.98 * tag).lerp(new Color('#9a6430').multiplyScalar(0.1 + tag), sturm * 0.8);
+    nebel.color.set(LUFT[f.id].tag).lerp(new Color(LUFT[f.id].abend), klemme(1 - Math.abs(s.dot(k.auf) - 0.05) * 3.4) * 0.6).multiplyScalar(0.02 + 0.98 * tag).lerp(new Color(LUFT[f.id].sturm).multiplyScalar((0.1 + tag) * 0.55), sturm * 0.8);
+    this.gewittere(dt, sturm);
+    if (this.blitzlicht > 0.01) { nebel.color.lerp(new Color('#a9b8e8'), this.blitzlicht * 0.4); this.mond.intensity += this.blitzlicht * 3.2; this.streu.intensity += this.blitzlicht * 1.2; }
     nebel.near = mix(k.d * 0.9 + 14, 900, weich2(fern)) * (1 - sturm * 0.75); nebel.far = mix(k.d + 95, 1600, weich2(fern)) * (1 - sturm * 0.45);
-    this.himmel.stelleEin(fern, sturm);
+    this.himmel.stelleEin(fern, sturm, this.blitzlicht);
+    const welle = f.resonanz;
+    if (welle > 0.02 && w.u.uWelle.value <= 0.02) this.klang('welle', k.x, k.y);
+    w.u.uWelle.value = welle;
     const u = w.u;
     u.uNachtlicht.value = mix(0.24, 0.6, fern); u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
     u.uRaster.value += ((b.raster ? 1 : 0) - u.uRaster.value) * Math.min(1, dt * 9); u.uNetz.value += ((b.netz ? 1 : 0) - u.uNetz.value) * Math.min(1, dt * 9);
@@ -536,6 +598,19 @@ export class Ansicht {
   }
 }
 
+/** Verästelter Blitz vom Boden bis in die Wolken. */
+function blitzform(nr: number): BufferGeometry {
+  const b = new Former(false), ton = ['#cfe4ff', 0.3, 0, 7] as const, ast = (x: number, y: number, z: number, hoch: number, n: number, d: number, start: number) => {
+    for (let i = 0; i < n; i++) {
+      const X = x + (wuerfel(i, start, nr) - 0.5) * hoch * 1.1, Y = y + hoch, Z = z + (wuerfel(i, start + 7, nr) - 0.5) * hoch * 1.1;
+      b.stab([x, y, z], [X, Y, Z], d, ton, d * 0.9, 4);
+      if (d > 0.03 && i > 2 && wuerfel(i, start + 3, nr) > 0.62) ast(X, Y, Z, -hoch * 0.6, 4, d * 0.45, start + i * 11);
+      x = X; y = Y; z = Z;
+    }
+  };
+  ast(0, 0, 0, 1.3, 15, 0.055, 5);
+  return b.fertig().teile[0].geo;
+}
 const weich2 = (t: number) => t * t * (3 - 2 * t);
 const w4 = (t: { image: { data: unknown } }) => t.image.data as Uint8Array;
 /** Ort und Drehung einer Ware auf dem Band, in der Kurve auf einem Bogen. Feldmitte ist 0. */

@@ -22,6 +22,8 @@ export class Umwelt {
     /** Rot gesperrt, Grün Umbau. */
     tZellen: { value: leer('hart') }, uRaster: { value: 0 }, uNetz: { value: 0 },
     uSturm: { value: 0 },
+    /** Stärke der Resonanzwelle auf dem Kristallplaneten. */
+    uWelle: { value: 0 },
     /** Drehung des Planeten im Raum. Im Spiel steht er still, auf der Sternenkarte nicht. */
     uLage: { value: new Matrix3() },
   };

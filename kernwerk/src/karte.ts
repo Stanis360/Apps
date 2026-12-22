@@ -92,6 +92,20 @@ function bergform(id: PlanetId, s: number): (cx: number, cy: number, cz: number)
     const n = Math.max(0, lage(a, b, c, 5.6, 0) - 0.51) * 25, stufe = 1.5, k = Math.floor(n / stufe), r = n / stufe - k;
     return (k + weich(0.05, 0.42, r)) * stufe * (0.94 + lage(a, b, c, 30, 7) * 0.12);
   };
+  // Weiche, bewachsene Kuppen
+  if (id === 'pilz') return (a, b, c) => { const n = Math.max(0, lage(a, b, c, 6.4, 0) - 0.5) * 24; return Math.min(n, 1.6 + n * 0.35) * (0.8 + fbm(a * 14, b * 14, c * 14 + s) * 0.45); };
+  // Schräge Platten, wie zerbrochenes Glas
+  if (id === 'kristall') return (a, b, c) => {
+    const n = Math.max(0, lage(a, b, c, 5.2, 0) - 0.51) * 26, k = 17, u = a * k + b * 6 + s, v = c * k - b * 9, i = Math.floor(u), j = Math.floor(v);
+    return n * (0.45 + wuerfel(i, j, 11) * 0.75 + (u - i) * (wuerfel(i, j, 12) - 0.5) * 0.8 + (v - j) * (wuerfel(i, j, 13) - 0.5) * 0.8);
+  };
+  // Scharfe, vom Wind geschliffene Grate
+  if (id === 'sturm') return (a, b, c) => Math.max(0, lage(a, b, c, 4.8, 0) - 0.5) * 24 * (0.3 + grate(a * 9 + b * 5 + s, b * 22, c * 22) ** 1.4 * 1.7);
+  // Terrassen versunkener Städte
+  if (id === 'ruinen') return (a, b, c) => {
+    const n = Math.max(0, lage(a, b, c, 5.4, 0) - 0.505) * 24, k = 26, i = Math.floor(a * k), j = Math.floor(c * k), block = wuerfel(i, j, Math.floor(b * k));
+    return Math.floor(n / 0.9 + weich(0.7, 1, n / 0.9 % 1)) * 0.9 * (0.75 + (block > 0.55 ? block * 0.6 : 0.1));
+  };
   return (a, b, c) => Math.max(0, lage(a, b, c, 5.2, 0) - 0.51) * 19 * (0.7 + fbm(a * 16, b * 16, c * 16 + s) * 0.6);
 }
 
@@ -125,7 +139,7 @@ export function ladeKarte(id: PlanetId, system = 1): Karte {
 }
 
 function baueKarte(id: PlanetId, system: number): Karte {
-  const nr = PLANET_IDS.indexOf(id), rnd = zufall([11, 29, 47, 83][nr] + (system - 1) * 101), s = nr * 17.3 + system * 5.1;
+  const nr = PLANET_IDS.indexOf(id), rnd = zufall([11, 29, 47, 83, 131, 173, 211, 257][nr] + (system - 1) * 101), s = nr * 17.3 + system * 5.1;
   const wege = WEGE.map((w) => {
     const punkte: Punkt[] = [];
     for (let i = 0; i < w.length - 1; i++)
@@ -220,9 +234,10 @@ function baueKarte(id: PlanetId, system: number): Karte {
     }
   }
   const wracks: Punkt[] = [];
-  for (let v = 0; v < 2000 && wracks.length < 10; v++) {
+  const zahl = id === 'ruinen' ? 20 : 10, abstandWracks = id === 'ruinen' ? 15 : 22;
+  for (let v = 0; v < 3000 && wracks.length < zahl; v++) {
     const x = Math.floor(wuerfel(v, 21, nr + system * 9) * BREITE), y = NORD + 3 + Math.floor(wuerfel(v, 25, nr + system * 9) * (HOEHE - 8));
-    if (ausserhalb(x, y) < 6 || !frei(x, y, 2, 2) || roh(x + 1, y + 1) > 3 || wracks.some(([a, b]) => weite(a, b, x, y) < 22)) continue;
+    if (ausserhalb(x, y) < 6 || !frei(x, y, 2, 2) || roh(x + 1, y + 1) > 3 || wracks.some(([a, b]) => weite(a, b, x, y) < abstandWracks)) continue;
     wracks.push([x, y]);
     eben.push([x + 1, y + 1, 1.8]);
   }

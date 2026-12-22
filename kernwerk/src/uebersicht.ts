@@ -3,7 +3,7 @@ import type { Fabrik } from './fabrik';
 import { BETON, PLANIERT } from './fabrik';
 import { BREITE, HOEHE, NORD, feld } from './karte';
 
-const NASS = { eis: [38, 108, 148], lava: [255, 122, 30], wueste: [148, 92, 44], salz: [198, 84, 128] }, BERG = { eis: [120, 128, 142], lava: [92, 66, 70], wueste: [150, 88, 50], salz: [160, 122, 132] };
+const NASS = { eis: [38, 108, 148], lava: [255, 122, 30], wueste: [148, 92, 44], salz: [198, 84, 128], pilz: [30, 52, 38], kristall: [38, 14, 70], sturm: [196, 206, 214], ruinen: [30, 118, 112] }, BERG = { eis: [120, 128, 142], lava: [92, 66, 70], wueste: [150, 88, 50], salz: [160, 122, 132], pilz: [66, 96, 60], kristall: [168, 140, 224], sturm: [50, 60, 68], ruinen: [104, 92, 78] };
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
 /** Kleine Karte des ganzen Planeten: Gelände, Vorkommen, Gebäude, Funde, Nacht und der eigene Blick. */
@@ -29,7 +29,7 @@ export class Uebersicht {
     for (const o of [-BREITE, 0, BREITE]) x.strokeRect(mx - b / 2 + o, blick.y - NORD - h / 2, b, h);
   }
   private maleGrund(f: Fabrik): void {
-    const x = this.grund.getContext('2d')!, d = x.createImageData(BREITE, HOEHE), p = PLANETEN[f.id], boden = { eis: [196, 220, 232], lava: [66, 48, 54], wueste: [217, 162, 88], salz: [234, 216, 220] }[f.id], erz = (['erz', 'roh', 'eigen'] as const).map((k) => rgb(p.farben[k][0]));
+    const x = this.grund.getContext('2d')!, d = x.createImageData(BREITE, HOEHE), p = PLANETEN[f.id], boden = { eis: [196, 220, 232], lava: [66, 48, 54], wueste: [217, 162, 88], salz: [234, 216, 220], pilz: [92, 138, 80], kristall: [122, 100, 180], sturm: [92, 106, 116], ruinen: [150, 134, 112] }[f.id], erz = (['erz', 'roh', 'eigen'] as const).map((k) => rgb(p.farben[k][0]));
     for (let y = NORD; y < NORD + HOEHE; y++) for (let a = 0; a < BREITE; a++) {
       const n = feld(a, y), u = f.umbau[n], e = f.karte.erz(a, y);
       const c = u === BETON ? [176, 172, 164] : u === PLANIERT ? [150, 140, 134] : f.berg(a, y) ? BERG[f.id] : f.gesperrt(a, y) ? NASS[f.id] : e ? erz[['erz', 'roh', 'eigen'].indexOf(e)] : boden;

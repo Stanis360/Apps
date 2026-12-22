@@ -1,3 +1,4 @@
+import { Matrix4, TorusGeometry } from 'three';
 import type { BufferGeometry } from 'three';
 import { PLANETEN, TEIL_IDS } from '../daten';
 import type { PlanetId, Rohstoff, Ware } from '../daten';
@@ -7,7 +8,7 @@ const TAU = Math.PI * 2;
 const bau = (fein: boolean, f: (b: Former) => void): BufferGeometry => { const b = new Former(fein); f(b); return b.fertig().teile[0].geo; };
 
 /** Welche Vorkommen als Kristalle wachsen; die anderen liegen als Brocken da. */
-const KRISTALL: Record<PlanetId, Rohstoff[]> = { eis: ['roh', 'eigen'], lava: [], wueste: ['erz'], salz: ['erz', 'roh', 'eigen'] };
+const KRISTALL: Record<PlanetId, Rohstoff[]> = { eis: ['roh', 'eigen'], lava: [], wueste: ['erz'], salz: ['erz', 'roh', 'eigen'], pilz: [], kristall: ['erz', 'roh', 'eigen'], sturm: [], ruinen: ['eigen'] };
 export const istKristall = (p: PlanetId, r: Rohstoff): boolean => KRISTALL[p].includes(r);
 
 /** Eine Ware auf dem Band, Unterkante bei 0. */
@@ -33,6 +34,9 @@ export function warenform(w: Ware, p: PlanetId, fein: boolean): BufferGeometry {
     else if (w === 'kern') b.kasten(0, 0, 0, 0.32, 0.14, 0.18, ['#ff8a34', 0.3, 0.6, 0.9], { k: 0.03 }).kasten(0, 0.13, 0, 0.22, 0.02, 0.08, 'glutH', { k: 0 });
     else if (w === 'formfeder') { b.zyl(0, 0, 0, 0.13, 0.13, 0.025, 'rot').zyl(0, 0.22, 0, 0.13, 0.13, 0.025, 'rot').rohr(Array.from({ length: 21 }, (_, i) => [Math.cos(i * 0.31 * 4) * 0.09, 0.03 + i * 0.0095, Math.sin(i * 0.31 * 4) * 0.09]), 0.017, 'stahl'); }
     else if (w === 'kernrechner') b.kasten(0, 0, 0, 0.27, 0.08, 0.27, 'dunkel').kasten(0, 0.08, 0, 0.18, 0.03, 0.18, 'gold').zyl(0, 0.1, 0, 0.06, 0.06, 0.025, 'glutH', { k: 0 });
+    else if (w === 'lichtsegel') { b.zyl(0, 0, 0, 0.05, 0.05, 0.05, 'dunkel').stab([0, 0, 0], [0, 0.3, 0], 0.014, 'gold'); for (let k = 0; k < 4; k++) b.dreh(0, 0, 0, [[0.01, 0.06], [0.2, 0.16], [0.01, 0.29]], [k % 2 ? '#b9e08a' : '#e6f7c8', 0.12, 0.7, 0.25], { ecken: 4, start: (k * TAU) / 16, m: new Matrix4().makeRotationY((k * TAU) / 8).multiply(new Matrix4().makeScale(1, 1, 0.08)) }); }
+    else if (w === 'blitzkern') { b.zyl(0, 0, 0, 0.13, 0.13, 0.04, 'stahlS').zyl(0, 0.24, 0, 0.13, 0.13, 0.04, 'stahlS').zyl(0, 0.04, 0, 0.055, 0.055, 0.2, ['#8fd0ff', 0.2, 0, 2.4]); for (let k = 0; k < 4; k++) b.stab([Math.cos(k * 1.57) * 0.11, 0.04, Math.sin(k * 1.57) * 0.11], [Math.cos(k * 1.57) * 0.11, 0.24, Math.sin(k * 1.57) * 0.11], 0.016, 'kupfer'); }
+    else if (w === 'quantenkern') b.kugel(0, 0.15, 0, 0.085, ['#5ff5e0', 0.15, 0.1, 2.2]).ring(0, 0.15, 0, 0.14, 0.013, 'gold', { rx: 0.5 }).ring(0, 0.15, 0, 0.14, 0.013, 'stahl', { rz: 1.2 }).ring(0, 0.15, 0, 0.14, 0.013, 'dunkel', { rx: -0.9, rz: 0.6 }).zyl(0, 0, 0, 0.09, 0.05, 0.03, 'dunkel');
     else b.zyl(0, 0, 0, 0.12, 0.12, 0.23, 'hell').zyl(0, 0.05, 0, 0.123, 0.123, 0.05, 'rot').zyl(0, 0.23, 0, 0.05, 0.05, 0.035, 'gold').ring(0, 0.18, 0, 0.12, 0.012, 'gruenL');
   });
 }
@@ -66,6 +70,33 @@ export const ZIERDE: Record<PlanetId, [(b: Former) => void, number][]> = {
     [(b) => { for (let k = 0; k < 4; k++) { const x = (k - 1.5) * 0.22, h = 0.4 + ((k * 5) % 4) * 0.2; b.dreh(x, -0.05, Math.sin(k * 3) * 0.16, [[0.17, 0], [0.11, h * 0.3], [0.13, h * 0.5], [0.075, h * 0.8], [0.02, h], [0, h]], ['#fbf1ee', 0.6, 0], { rund: true, ecken: 9 }); } }, 3],
     [(b) => { for (let k = 0; k < 6; k++) { const a = k * 1.05; b.kristall([Math.cos(a) * 0.08, -0.05, Math.sin(a) * 0.08], [Math.cos(a) * 0.42, 0.55 - (k % 3) * 0.13, Math.sin(a) * 0.42], 0.09, [k % 2 ? '#f3a9bd' : '#fbdbe2', 0.1, 0.1, 0.12]); } }, 2],
     [(b) => { for (let k = 0; k < 5; k++) b.kasten(Math.sin(k * 4) * 0.24, 0, Math.cos(k * 3) * 0.24, 0.18 + (k % 2) * 0.1, 0.12 + (k % 3) * 0.1, 0.18, ['#fdf6f3', 0.45, 0], { ry: k, k: 0.01 }); }, 4],
+  ],
+  pilz: [
+    [(b) => {
+      const pilz = (x: number, z: number, h: number, r: number, hut: string, neig: number) => {
+        const X = x + neig * h, k: [number, number][] = [[r * 0.3, 0], [r * 0.92, -r * 0.1], [r, 0], [r * 0.86, r * 0.32], [r * 0.5, r * 0.56], [0, r * 0.64]];
+        b.rohr([[x, -0.1, z], [x + neig * h * 0.3, h * 0.4, z], [X, h, z]], r * 0.17, ['#e9dcc4', 0.7, 0]).dreh(X, h, z, k, [hut, 0.42, 0], { rund: true, ecken: 11 }).dreh(X, h - 0.01, z, [[r * 0.94, -r * 0.09], [r * 0.2, -r * 0.02]], ['#8dffcf', 0.5, 0, 1.5, 2], { ecken: 11 });
+        for (let i = 0; i < 5; i++) { const a = i * 1.26 + h * 5; b.kugel(X + Math.cos(a) * r * 0.62, h + r * 0.44, z + Math.sin(a) * r * 0.62, r * 0.1, ['#fff0d8', 0.5, 0, 0.5, 2], 0.6); }
+      };
+      pilz(0, 0, 1.7, 0.72, '#c4452f', 0.07); pilz(0.46, 0.3, 0.86, 0.34, '#d8653f', 0.2); pilz(-0.42, 0.26, 0.6, 0.25, '#b83a3a', -0.25);
+    }, 2.2],
+    [(b) => { for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.1 + k * 0.055, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.95 - k * 0.1; b.stab([x * 0.6, -0.05, z * 0.6], [x, h, z], 0.03, ['#cfe6d8', 0.6, 0, 0.12, 2], 0.02).dreh(x, h - 0.02, z, [[0.13, 0], [0.09, 0.09], [0, 0.17]], [k % 2 ? '#3fd6c0' : '#6a8cff', 0.35, 0, 1.3, 2], { rund: true, ecken: 8 }); } }, 2.6],
+    [(b) => { for (let k = 0; k < 9; k++) { const a = k * 0.7 + (k % 2) * 0.2, l = 0.36 + (k % 3) * 0.12; b.rohr([[0, 0, 0], [Math.cos(a) * l * 0.5, l * 0.95, Math.sin(a) * l * 0.5], [Math.cos(a) * l * 1.15, l * 0.55, Math.sin(a) * l * 1.15]], 0.035, [k % 2 ? '#5f9a4e' : '#7fb85c', 0.7, 0]); } b.kugel(0, 0.1, 0, 0.13, ['#e05fb4', 0.4, 0, 0.7, 2]); }, 4],
+  ],
+  kristall: [
+    [(b) => { for (let k = 0; k < 6; k++) { const a = k * 1.25, r = 0.13 * k; b.kristall([Math.cos(a) * r * 0.5, -0.15, Math.sin(a) * r * 0.5], [Math.cos(a) * r * 1.15, 1.9 - k * 0.27, Math.sin(a) * r * 1.15], 0.25 - k * 0.025, [['#c08cff', '#e6c6ff', '#8f6ae8'][k % 3], 0.06, 0.15, 0.14]); } }, 2.4],
+    [(b) => { for (let k = 0; k < 7; k++) { const a = k * 0.92; b.kristall([Math.cos(a) * 0.1, -0.05, Math.sin(a) * 0.1], [Math.cos(a) * 0.5, 0.78 - (k % 3) * 0.17, Math.sin(a) * 0.5], 0.1, [k % 2 ? '#5fe0ee' : '#c8f8ff', 0.06, 0.1, 0.3]); } }, 2],
+    [(b) => { for (let k = 0; k < 6; k++) b.kasten(Math.sin(k * 4) * 0.3, -0.04, Math.cos(k * 3) * 0.3, 0.05, 0.3 + (k % 3) * 0.16, 0.26, [k % 2 ? '#d9b8ff' : '#a98be8', 0.08, 0.2, 0.08], { ry: k * 1.3, rz: 0.5 - (k % 3) * 0.4, k: 0 }); }, 3.6],
+  ],
+  sturm: [
+    [(b) => { for (let k = 0; k < 5; k++) { const h = 1.5 - k * 0.24, x = -0.3 + k * 0.17; b.dreh(0, 0, 0, [[0.34 - k * 0.03, -0.1], [0.3 - k * 0.03, h * 0.45], [0.13, h * 0.85], [0, h]], [k % 2 ? '#5c6a75' : '#46525c', 0.38, 0.1], { ecken: 5, start: k, m: new Matrix4().makeTranslation(x, 0, Math.sin(k * 2.3) * 0.22).multiply(new Matrix4().makeRotationZ(-0.42)).multiply(new Matrix4().makeScale(1, 1, 0.42)) }); } }, 2.4],
+    [(b) => { b.stein(0, 0.13, 0, 0.36, ['#4a5660', 0.32, 0.05], 14, 0.62, 0.2, 1).stein(0.36, 0.06, 0.12, 0.2, ['#5f6d78', 0.32, 0.05], 6, 0.7).stein(-0.28, 0.05, 0.24, 0.15, ['#39444d', 0.32, 0.05], 9, 0.7); }, 4],
+    [(b) => { for (let k = 0; k < 6; k++) { const a = k * 1.3, h = 0.95 - (k % 4) * 0.2; b.stab([Math.cos(a) * 0.16, -0.05, Math.sin(a) * 0.16], [Math.cos(a) * 0.2 + h * 0.3, h, Math.sin(a) * 0.2], 0.055, ['#a9b6c0', 0.22, 0.95], 0.006, 5); } b.stein(0, 0.02, 0, 0.26, ['#7a4a38', 0.7, 0.3], 3, 0.4); }, 2],
+  ],
+  ruinen: [
+    [(b) => { b.kasten(0, -0.08, 0, 0.62, 0.22, 0.62, ['#a39480', 0.85, 0], { ry: 0.2 }).dreh(0, 0.12, 0, [[0.24, 0], [0.2, 0.08], [0.185, 1.2], [0.2, 1.24], [0.12, 1.42], [0, 1.3]], ['#c3b39a', 0.8, 0], { ecken: 8 }).ring(0, 0.52, 0, 0.195, 0.025, ['#4fe6d2', 0.3, 0.1, 1.5, 2]).ring(0, 0.95, 0, 0.19, 0.02, ['#8a5a3a', 0.6, 0.6]).stab([0.5, 0.08, -0.3], [0.86, 0.1, 0.42], 0.17, ['#b5a58c', 0.85, 0], 0.17, 8).stab([0.05, 1.2, 0.03], [0.12, 1.75, 0.08], 0.016, ['#8a4f33', 0.7, 0.6]); }, 2.2],
+    [(b) => { for (const x of [-0.62, 0.62]) b.kasten(x, -0.1, 0, 0.26, x < 0 ? 1.0 : 0.72, 0.34, ['#a8987f', 0.85, 0]); b.nimm(new TorusGeometry(0.62, 0.13, 5, 9, 2.1).rotateZ(1.05).translate(0, 0.86, 0), ['#b9a88d', 0.85, 0]).kasten(-0.62, 0.5, 0.175, 0.1, 0.24, 0.02, ['#4fe6d2', 0.3, 0.1, 1.4, 2]).stein(0.5, 0.06, 0.42, 0.2, ['#93846f', 0.9, 0], 4).stein(0.2, 0.03, -0.36, 0.14, ['#a8977d', 0.9, 0], 8); }, 1.2],
+    [(b) => { b.kasten(0, 0, 0, 0.5, 0.09, 0.4, ['#9a8b76', 0.85, 0], { ry: 0.5, rz: 0.28 }).kasten(-0.24, 0, 0.22, 0.34, 0.22, 0.28, ['#b5a48a', 0.85, 0], { ry: 1.2, rx: 0.2 }).kasten(0.3, 0, -0.2, 0.2, 0.3, 0.2, ['#8a6248', 0.6, 0.5], { ry: 0.7, rz: -0.3 }).rohr([[-0.1, 0.02, -0.2], [0.05, 0.36, -0.28], [0.3, 0.42, -0.1]], 0.018, ['#8a4f33', 0.7, 0.6]).rohr([[-0.2, 0.02, 0], [-0.18, 0.42, 0.06], [0, 0.55, 0.16]], 0.014, ['#8a4f33', 0.7, 0.6]); }, 4.4],
   ],
 };
 

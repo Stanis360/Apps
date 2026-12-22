@@ -49,7 +49,7 @@ describe('Runder Planet', () => {
     expect(berge).toBeGreaterThan(1200);
     expect(seen).toBeGreaterThan(1500);
     expect(reiche).toBeGreaterThan(200);
-    expect(k.wracks.length).toBe(10);
+    expect(k.wracks.length).toBe(id === 'ruinen' ? 20 : 10);
   });
 });
 

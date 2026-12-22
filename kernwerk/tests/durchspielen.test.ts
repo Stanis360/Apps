@@ -1,7 +1,7 @@
 import { PLANETEN, PLANET_IDS, GEBAEUDE, ROHRE } from '../src/daten';
 import type { PlanetId, Typ } from '../src/daten';
 import { Fabrik } from '../src/fabrik';
-import { FESTE, baum, festeErforscht, forschungsKosten } from '../src/forschung';
+import { STERNAST, FESTE, baum, festeErforscht, forschungsKosten } from '../src/forschung';
 import { pruefeMeilensteine } from '../src/meilensteine';
 import { naechstesZiel } from '../src/ziele';
 import { bauer } from './hilfe';
@@ -28,7 +28,7 @@ const plan = (id: PlanetId): Bau[] => [
 /** Wie ein Spieler, der nach dem Bauplan nur noch forscht: immer die billigste mögliche Forschung, Proben nach Bedarf. */
 function forsche(f: Fabrik) {
   if (f.forscht || !f.anzahl('labor')) return;
-  const frei = baum(f.id).slice(0, 11).flatMap((reihe, r) => reihe.map((v, a) => ({ v, r, a }))).filter(({ v, r, a }) => !f.forschung[v.key] && !f.forschungsHindernis(r, a)?.startsWith('Braucht'));
+  const frei = baum(f.id).slice(0, 11).flatMap((reihe, r) => reihe.slice(0, STERNAST).map((v, a) => ({ v, r, a }))).filter(({ v, r, a }) => !f.forschung[v.key] && !f.forschungsHindernis(r, a)?.startsWith('Braucht'));
   if (frei.length && !f.erforsche(frei[0].r, frei[0].a)) {
     const k = forschungsKosten(f.id, f.forschung, frei[0].r, frei[0].a), d = f.gebaeude.find((g) => g.typ === 'bohrer');
     for (const p of ['probe1', 'probe2'] as const) if (d && (k[p] ?? 0) > f.lager[p]) f.stelleUm(d, p);

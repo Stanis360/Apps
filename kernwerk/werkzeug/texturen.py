@@ -220,13 +220,111 @@ def lava():
     speichere('lava', c, 1 - riss * 0.9 + f * 0.12, 4)
 
 
+def moos():
+    """Polster aus Moos: viele kleine Kissen, dazwischen dunkle Erde."""
+    d, n, z = zellen(201, 324, 0.10); d2, n2, z2 = zellen(204, 2500, 0.05); g = rausch(202, 2, 60, 0.9); f = rausch(203, 60, 512, -0.1)
+    kissen = 1 - kontrast(d[..., 0], 0.1, 0.72); bueschel = 1 - kontrast(d2[..., 0], 0.08, 0.6); t = je_zelle(n, z, 205); t2 = je_zelle(n2, z2, 206)
+    h = kissen * 0.55 + bueschel * 0.22 + g * 0.35 + f * 0.1
+    c = farbe(norm(kissen * 0.45 + bueschel * 0.35 + t * 0.3 + g * 0.5), (0, '#1c2f28'), (0.35, '#355a40'), (0.65, '#5a8a52'), (0.85, '#86b062'), (1, '#b7d183'))
+    c = misch(c, farbe(t2, (0, '#4fae94'), (1, '#8fe0c0')), kontrast(t2, 0.93, 0.95) * bueschel * 0.8)
+    speichere('moos', licht(c, h, 0.8) + (f[..., None] - 0.5) * 22, h, 5)
+
+
+def myzel():
+    """Waldboden mit hellen Pilzfäden."""
+    g = rausch(211, 3, 80, 0.9); f = rausch(212, 60, 512, -0.1); d, _, _ = zellen(213, 49, 0.3); d2, _, _ = zellen(216, 256, 0.22)
+    faden = np.clip((1 - kontrast(d[..., 1] - d[..., 0], 0.0, 0.09)) + 0.7 * (1 - kontrast(d2[..., 1] - d2[..., 0], 0.0, 0.1)) * kontrast(g, 0.4, 0.7), 0, 1)
+    h = g * 0.5 + faden * 0.3 + f * 0.12
+    c = farbe(norm(g + f * 0.3), (0, '#241c2c'), (0.4, '#3f3140'), (0.7, '#5b4550'), (1, '#7d6060'))
+    c = misch(c, farbe(f, (0, '#a9b8a0'), (1, '#e8efd2')), faden * 0.75)
+    speichere('myzel', licht(c, h, 0.8), h, 4.5)
+
+
+def amethyst():
+    """Boden aus gebrochenem, violettem Glas: jede Scherbe liegt etwas anders."""
+    h = np.zeros((N, N), np.float32); ton = np.zeros((N, N), np.float32); kante = np.ones((N, N), np.float32)
+    for k, (anzahl, wucht) in enumerate([(49, 0.6), (225, 0.35)]):
+        d, n, z = zellen(221 + k, anzahl, 0.02); s = int(round(anzahl ** 0.5)); r = np.random.default_rng(231 + k)
+        a, b = (r.random(z) - 0.5).astype(np.float32)[n], (r.random(z) - 0.5).astype(np.float32)[n]
+        # Neigung nur innerhalb der Scherbe, damit die Kachel nahtlos bleibt.
+        u, v = np.sin(X * 2 * np.pi * s / 2) * 0.5, np.sin(Y * 2 * np.pi * s / 2) * 0.5
+        h += (a * u + b * v + je_zelle(n, z, 241 + k) * 0.5) * wucht; ton += je_zelle(n, z, 251 + k) * wucht
+        kante *= kontrast(d[..., 1] - d[..., 0], 0.0, 0.05)
+    g = rausch(228, 2, 60, 0.9); f = rausch(229, 60, 512, 0.0)
+    c = farbe(norm(ton + g * 0.5), (0, '#4a3a78'), (0.35, '#6f5aa6'), (0.7, '#9d86cf'), (1, '#d2c2f2'))
+    c = misch(farbe(g * 0 + 1, (0, '#efe2ff'), (1, '#e2d2ff')), c, 1 - (1 - kante) * 0.75)
+    speichere('amethyst', licht(c, h, 0.6) + (f[..., None] - 0.5) * 12, h + f * 0.02, 5)
+
+
+def geode():
+    """Dichter Rasen aus kleinen, leuchtend hellen Kristallspitzen."""
+    d, n, z = zellen(261, 400, 0.03); g = rausch(262, 2, 40, 0.9); t = je_zelle(n, z, 263); w = je_zelle(n, z, 264) * 2 * np.pi
+    spitze = 1 - np.clip(d[..., 0] * 1.35, 0, 1); h = spitze * (0.5 + t * 0.6) + g * 0.2
+    seite = norm(np.sin(np.round((np.arctan2(np.roll(h, 3, 0) - np.roll(h, -3, 0), np.roll(h, 3, 1) - np.roll(h, -3, 1)) + w) / (np.pi / 3)) * 1.7))
+    c = farbe(np.clip(seite * 0.45 + spitze * 0.35 + g * 0.3, 0, 1), (0, '#2f3f78'), (0.35, '#4d78b8'), (0.65, '#8fbce0'), (1, '#e6f4ff'))
+    speichere('geode', licht(c, h, 0.7), h, 5)
+
+
+def schiefer():
+    """Dünne, schräg geschichtete Platten."""
+    w = rausch(271, 2, 16, 1.0); f = rausch(272, 40, 512, 0.1); lage = Y * 14 + X * 4 + (w - 0.5) * 2.4; r = lage - np.floor(lage)
+    d, n, z = zellen(273, 81, 0.18); bruch = 1 - kontrast(d[..., 1] - d[..., 0], 0.0, 0.06)
+    stufe = r * 0.6 + je_zelle(n, z, 275) * 0.45; h = stufe - bruch * 0.3 + f * 0.1
+    c = farbe(norm(stufe + f * 0.35 + w * 0.5), (0, '#2b333b'), (0.4, '#48545e'), (0.75, '#6d7b86'), (1, '#9babb5'))
+    c = c * (1 - 0.35 * bruch)[..., None]
+    speichere('schiefer', licht(c, h, 0.8) + (f[..., None] - 0.5) * 22, h, 5)
+
+
+def nasskies():
+    """Nasser, dunkler Grund mit rund gewaschenen Steinen und Rostspuren."""
+    g = rausch(281, 3, 60, 0.9); f = rausch(282, 80, 512, 0.0); c = farbe(g, (0, '#22292e'), (1, '#3d484f')); h = g * 0.3
+    for k, (anzahl, hoch, schwelle) in enumerate([(1225, 0.35, 0.25), (256, 0.7, 0.55)]):
+        d, n, z = zellen(283 + k, anzahl, 0.05); r = 0.32 + je_zelle(n, z, 290 + k) * 0.18
+        s = np.sqrt(np.clip(1 - (d[..., 0] / r) ** 2, 0, 1)) * (je_zelle(n, z, 293 + k) > schwelle)
+        c = misch(c, farbe(je_zelle(n, z, 296 + k), (0, '#3a464d'), (0.5, '#5d6b73'), (0.8, '#85959d'), (1, '#8a6a52')), kontrast(s, 0.05, 0.4)); h = np.maximum(h, s * hoch)
+    speichere('nasskies', licht(c, h, 0.9) + (f[..., None] - 0.5) * 12, h, 5)
+
+
+def platten():
+    """Straßen und Dächer einer versunkenen Stadt: Platten mit Leitungen, vieles gerissen, manches verschüttet."""
+    r = np.random.default_rng(301); g = rausch(302, 2, 80, 0.8); f = rausch(303, 60, 512, 0.0); q = 8; e = N // q
+    nr = np.zeros((N, N), np.int32); fuge = np.zeros((N, N), np.float32); frei = np.ones((q, q), bool); zahl = 0
+    for j in range(q):
+        for i in range(q):
+            if not frei[j, i]: continue
+            b = 2 if i + 1 < q and frei[j, i + 1] and r.random() < 0.45 else 1; t = 2 if j + 1 < q and frei[j:j + 2, i:i + b].all() and r.random() < 0.4 else 1
+            frei[j:j + t, i:i + b] = False; zahl += 1; y0, y1, x0, x1 = j * e, (j + t) * e, i * e, (i + b) * e
+            nr[y0:y1, x0:x1] = zahl
+            fuge[y0:y1, x0:x0 + 5] = 1; fuge[y0:y1, x1 - 5:x1] = 1; fuge[y0:y0 + 5, x0:x1] = 1; fuge[y1 - 5:y1, x0:x1] = 1
+            if r.random() < 0.5:
+                for s in range(20, min(y1 - y0, x1 - x0) - 20, 26): fuge[y0 + s:y0 + s + 3, x0 + 18:x1 - 18] = 0.6
+    fuge = gaussian_filter(fuge, 1.4, mode='wrap'); t = r.random(zahl + 1).astype(np.float32)[nr]; d, _, _ = zellen(304, 36, 0.35)
+    riss = (1 - kontrast(d[..., 1] - d[..., 0], 0.0, 0.035)) * kontrast(g, 0.35, 0.6); schutt = kontrast(rausch(305, 3, 40, 0.9), 0.52, 0.68)
+    h = 0.5 + t * 0.25 - fuge * 0.4 - riss * 0.4; h = h * (1 - schutt) + (0.65 + f * 0.3) * schutt
+    c = farbe(norm(t * 0.8 + g * 0.6), (0, '#5b5148'), (0.4, '#7c6f61'), (0.75, '#9c8d7a'), (1, '#c2b299')) * (1 - 0.55 * fuge - 0.5 * riss)[..., None]
+    c = misch(c, farbe(f, (0, '#6d5c48'), (1, '#a8926f')), schutt)
+    c = misch(c, farbe(g, (0, '#7a3f26'), (1, '#b56a3c')), kontrast(rausch(306, 3, 60, 0.7), 0.6, 0.75) * (1 - schutt) * 0.6)
+    speichere('platten', licht(c, h, 0.7) + (f[..., None] - 0.5) * 16, h, 4)
+
+
+def truemmer():
+    """Schutt: eckige Brocken, Splitter und Staub."""
+    g = rausch(311, 3, 60, 0.9); f = rausch(312, 80, 512, -0.1); c = farbe(g, (0, '#5e5040'), (1, '#8c7a60')); h = g * 0.25
+    for k, (anzahl, hoch, schwelle) in enumerate([(1600, 0.3, 0.35), (324, 0.6, 0.5), (100, 0.9, 0.72)]):
+        d, n, z = zellen(313 + k, anzahl, 0.0); w = je_zelle(n, z, 320 + k); innen = d[..., 1] - d[..., 0]
+        s = kontrast(innen, 0.12, 0.3) * (je_zelle(n, z, 330 + k) > schwelle)
+        c = misch(c, farbe(w, (0, '#6b5f54'), (0.4, '#94877a'), (0.7, '#b8aa97'), (0.85, '#8a4f33'), (1, '#4f7f7a')), kontrast(s, 0.1, 0.5)); h = np.maximum(h, s * hoch * (0.7 + w * 0.4))
+    speichere('truemmer', licht(c, h, 1.0) + (f[..., None] - 0.5) * 20, h, 5)
+
+
 def rauschbild():
     """Drei Lagen Rauschen für Wolken, Rauch und große Farbflecken."""
     a = np.stack([rausch(181, 2, 200, 0.8), rausch(182, 4, 120, 0.7), rausch(183, 2, 14, 0.6)], -1)
     Image.fromarray((a * 255).astype(np.uint8)).resize((512, 512)).save(ZIEL / 'rauschen.webp', quality=88, method=5)
 
 
-STOFFE = [wellen, lava, rauschbild, schnee, eis, basalt, asche, sand, geroell, salz, rosa, fels, sandstein, kies, beton, metall]
+STOFFE = [wellen, lava, rauschbild, schnee, eis, basalt, asche, sand, geroell, salz, rosa, fels, sandstein, kies, beton, metall,
+          moos, myzel, amethyst, geode, schiefer, nasskies, platten, truemmer]
 if __name__ == '__main__':
     for s in STOFFE:
         if len(sys.argv) < 2 or s.__name__ in sys.argv[1:]:

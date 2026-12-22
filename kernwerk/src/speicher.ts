@@ -1,10 +1,10 @@
 import { GEBAEUDE, PLANETEN, ROHRE, TEILE, istProbe } from './daten';
 import type { PlanetId, Ware } from './daten';
-import { BETON, Fabrik, PLANIERT, POSTEN, felder } from './fabrik';
+import { BETON, Fabrik, PLANIERT, POSTEN, bautTeile, felder } from './fabrik';
 import type { Gebaeude, Richtung } from './fabrik';
 import { ENDLOS, MASCHINEN_IDS, STUFEN, finde } from './forschung';
 import { BREITE, HOEHE, drin } from './karte';
-import { Reise, TOR_ABSCHNITTE, liesOrt } from './reise';
+import { Reise, liesOrt } from './reise';
 
 const VERSION = 1;
 
@@ -72,7 +72,7 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
       g.fortschritt = istZahl(e.fortschritt) ? e.fortschritt : 0;
       g.laeuft = istWare(e.laeuft) ? e.laeuft : undefined;
       if (e.typ === 'frachter') g.arbeitet = e.arbeitet === true;
-      if (e.typ === 'teilewerk' ? typeof e.wahl === 'string' && Object.hasOwn(TEILE, e.wahl) : e.typ === 'bohrer' ? typeof e.wahl === 'string' && istProbe(e.wahl) : istWare(e.wahl)) g.wahl = e.wahl;
+      if (bautTeile(e.typ) ? typeof e.wahl === 'string' && Object.hasOwn(TEILE, e.wahl) : e.typ === 'bohrer' ? typeof e.wahl === 'string' && istProbe(e.wahl) : istWare(e.wahl)) g.wahl = e.wahl;
       if (e.rolle === 'ein' || e.rolle === 'aus') g.rolle = e.rolle;
       if (typeof e.ziel === 'string') g.ziel = e.ziel;
       if (istZahl(e.menge)) g.menge = e.menge;
@@ -100,7 +100,7 @@ const REISE = 'kernwerk.reise';
 export function speichere(r: Reise): boolean {
   try {
     for (const f of r.fabriken) localStorage.setItem(`kernwerk.${f.ort}`, packe(f));
-    localStorage.setItem(REISE, JSON.stringify({ version: VERSION, system: r.system, tor: r.tor, aktiv: r.aktiv.ort, orte: r.fabriken.map((f) => f.ort) }));
+    localStorage.setItem(REISE, JSON.stringify({ version: VERSION, system: r.system, tor: r.tor, geladen: r.geladen, aktiv: r.aktiv.ort, orte: r.fabriken.map((f) => f.ort) }));
     return true;
   } catch { return false; }
 }
@@ -116,7 +116,8 @@ export function lade(): Reise | null {
     const aktiv = fabriken.find((f) => f.ort === d?.aktiv) ?? fabriken.reduce((a, b) => (b.zeit > a.zeit ? b : a));
     const r = new Reise(aktiv, fabriken.filter((f) => f !== aktiv));
     r.system = Math.max(...fabriken.map((f) => f.system), Number.isInteger(d?.system) ? d.system : 1);
-    r.tor = Number.isInteger(d?.tor) ? Math.min(TOR_ABSCHNITTE, Math.max(0, d.tor)) : 0;
+    r.tor = Number.isInteger(d?.tor) ? Math.min(r.abschnitte, Math.max(0, d.tor)) : 0;
+    r.geladen = istZahl(d?.geladen) ? Math.min(d.geladen, r.huellPreis.menge - 1) : 0;
     r.gleicheAb();
     return r;
   } catch { return null; }

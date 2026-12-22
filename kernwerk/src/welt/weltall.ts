@@ -10,6 +10,7 @@ import { Gelaende } from './gelaende';
 import { LUFT, spiegelwelt } from './himmel';
 import { rakete } from './modelle';
 import { Umwelt } from './stoff';
+import { Sternenhuelle } from './sternenhuelle';
 import { textur } from './texturen';
 
 const TAU = Math.PI * 2, SONNE = new Vector3(-0.62, 0.5, 0.75).normalize();
@@ -21,6 +22,10 @@ const SCHICHTBILD: Record<PlanetId, [string, string, number, number][]> = {
   lava: [['basalt', '#d8b4b0', 0.9, 0], ['lava', '#ffffff', 0.8, 1.5], ['fels', '#c0584a', 0.9, 0.06]],
   wueste: [['sand', '#ffffff', 0.9, 0], ['sandstein', '#e8b088', 0.9, 0], ['fels', '#a86a5a', 0.9, 0]],
   salz: [['salz', '#ffffff', 0.7, 0], ['rosa', '#e79ac0', 0.25, 0.08], ['fels', '#a67ba8', 0.9, 0]],
+  pilz: [['moos', '#ffffff', 0.95, 0], ['myzel', '#8fd0b8', 0.8, 0.25], ['fels', '#8d6fa0', 0.9, 0]],
+  kristall: [['amethyst', '#ffffff', 0.25, 0.05], ['geode', '#c9a8ff', 0.2, 0.3], ['amethyst', '#6a55a0', 0.3, 0.05]],
+  sturm: [['schiefer', '#ffffff', 0.5, 0], ['wellen', '#a9b6c0', 0.12, 0.05], ['fels', '#8f6a62', 0.8, 0]],
+  ruinen: [['truemmer', '#ffffff', 0.9, 0], ['platten', '#7fb0ac', 0.6, 0.1], ['fels', '#80768c', 0.7, 0]],
 };
 const RAND = 'varying vec3 vN, vW; void main(){ vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }';
 const uhr = { value: 0 };
@@ -86,7 +91,7 @@ class Globus {
     g.gruppe.scale.setScalar(1 / RADIUS);
     g.gruppe.traverse((o) => { o.frustumCulled = false; });
     this.wolken = new Mesh(new SphereGeometry(1.075, 64, 48), new ShaderMaterial({
-      transparent: true, depthWrite: false, clipping: true, uniforms: { tR: { value: textur('rauschen') }, uUhr: uhr, uSonne: { value: SONNE }, uTon: { value: new Color(LUFT[id].tag) }, uDichte: { value: { eis: 0.95, lava: 0.7, wueste: 0.45, salz: 0.7 }[id] } },
+      transparent: true, depthWrite: false, clipping: true, uniforms: { tR: { value: textur('rauschen') }, uUhr: uhr, uSonne: { value: SONNE }, uTon: { value: new Color(LUFT[id].tag) }, uDichte: { value: { eis: 0.95, lava: 0.7, wueste: 0.45, salz: 0.7, pilz: 0.6, kristall: 0.4, sturm: 1.25, ruinen: 0.5 }[id] } },
       vertexShader: `#include <clipping_planes_pars_vertex>\nvarying vec3 vP, vN, vW; void main(){ vP = position; vN = normalize(mat3(modelMatrix) * normal); vec4 mvPosition = modelViewMatrix * vec4(position, 1.); vW = (modelMatrix * vec4(position, 1.)).xyz; gl_Position = projectionMatrix * mvPosition;\n#include <clipping_planes_vertex>\n}`,
       fragmentShader: `#include <clipping_planes_pars_fragment>\nvarying vec3 vP, vN, vW; uniform sampler2D tR; uniform float uUhr, uDichte; uniform vec3 uSonne, uTon;
         void main(){
@@ -262,6 +267,7 @@ export class Weltall {
     uhr.value = zeit;
     for (const g of this.globen.values()) g.gruppe.visible = false;
     this.tor.visible = false;
+    if (this.huelle) this.huelle.gruppe.visible = false;
     for (const m of [...this.schiffe, ...this.ringe]) m.visible = false;
     for (const s of this.schaechte) s.gruppe.visible = false;
     this.zahlLichter = this.zahlSchiffe = this.zahlRinge = 0;
@@ -320,6 +326,12 @@ export class Weltall {
     this.segmente.forEach((m, k) => { m.material = k < n ? this.lack : this.matt; });
     this.wirbel.visible = n > 0;
     this.wirbel.material.uniforms.uAnteil.value = n >= 12 ? 1 : (n / 12) * 0.28;
+  }
+  private huelle: Sternenhuelle | null = null;
+  /** Sonne mit Hülle. n: fertige Abschnitte, teil: Anteil des laufenden. */
+  sternenhuelle(x: number, y: number, r: number, n: number, teil: number): void {
+    if (!this.huelle) this.szene.add((this.huelle = new Sternenhuelle(uhr)).gruppe);
+    this.huelle.stelle(this.ort(x, y), r, n, teil);
   }
   /** Rakete, die in Bildrichtung (dx, dy) fliegt. */
   schiff(x: number, y: number, z: number, dx: number, dy: number, groesse: number, feuer = true): void {

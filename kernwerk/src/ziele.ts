@@ -1,17 +1,28 @@
-import { PLANETEN, ROHRE } from './daten';
+import { PLANETEN, ROHRE, TORWELTEN, postenName } from './daten';
 import type { Fabrik } from './fabrik';
 
 /** Ab dem Kern geht es zu den Sternen. */
 function nachDemKern(f: Fabrik): string {
-  const { orte, kerne } = f.anderer;
+  const { orte, kerne, gelandet, system } = f.anderer;
   if (kerne < orte.length) return 'Der Kern liefert Strom. Dein neuester Planet ist noch nicht so weit: Wechsle mit M auf der Sternenkarte dorthin.';
-  if (orte.length < 3) {
+  if (!gelandet) return 'Eine neue Sonne, neue Planeten: Öffne mit M die Sternenkarte und such dir aus, wo du landest.';
+  if (gelandet < 4) {
     const rampen = f.gebaeude.filter((g) => g.typ === 'rampe');
     if (rampen.some((g) => f.startbereit(g))) return 'Dein Schiff ist beladen. Öffne mit M die Sternenkarte und such dir den nächsten Planeten aus.';
     if (orte.length && !f.anzahl('frachter')) return 'Der Kern liefert Strom. Mit einem Raumfrachter schickst du Barren zu einem anderen Planeten. Daraus entstehen neue Teile.';
-    return `Der Kern liefert Strom. ${rampen.length ? 'Belade die Startrampe' : 'Bau eine Startrampe, unter Transport,'} für den Flug zum nächsten Planeten.`;
+    if (gelandet < 3 || system > 1) return `Der Kern liefert Strom. ${rampen.length ? 'Belade die Startrampe' : 'Bau eine Startrampe, unter Transport,'} für den Flug zum nächsten Planeten.`;
   }
-  return 'Alle Kerne liefern Strom. Bau aus den Metallen von zwei Planeten neue Teile und damit das Sternentor. Mit M siehst du den Preis.';
+  return TORWELTEN.includes(f.id) && (system === 1 || f.system === system) ? 'Alle Kerne liefern Strom. Bau aus den Metallen von zwei Planeten neue Teile und damit das Sternentor. Mit M siehst du den Preis.' : zurHuelle(f);
+}
+/** Im zweiten Sonnensystem entsteht eine Hülle um die Sonne. */
+function zurHuelle(f: Fabrik): string {
+  const { bedarf, stand, huelle } = f.anderer;
+  if (f.system !== f.anderer.system) return 'Alle Kerne liefern Strom. Im neuesten Sonnensystem wartet das nächste große Ziel. Mit M kommst du hin.';
+  if (stand >= 18) return 'Die Sternenhülle ist fertig! Öffne mit M die Sternenkarte und flieg zum nächsten Stern.';
+  if (!f.forschung.katapult) return 'Erforsche im Ast „Sterne“ das Sonnenkatapult. Damit baust du eine Hülle um die ganze Sonne.';
+  if (!f.anzahl('katapult')) return 'Bau ein Sonnenkatapult, unter Sterne. Es schießt Bauteile zur Sonne und braucht 12 MW.';
+  if (huelle && f.forschung.empfaenger && !f.anzahl('empfaenger')) return 'Bau einen Sternenempfänger, unter Sterne. Jeder fertige Abschnitt der Hülle schickt ihm Strom.';
+  return bedarf ? `Die Sternenhülle braucht ${postenName(bedarf, f.id)}: ${stand} von 18 Abschnitten sind fertig. Bau sie in einem Teilewerk und schieß sie zur Sonne.` : f.anderer.grund;
 }
 
 /** Der nächste sinnvolle Schritt. Schon Erledigtes wird übersprungen. */
@@ -36,6 +47,7 @@ export function naechstesZiel(f: Fabrik): string {
   if (!f.forscht && !Object.keys(f.forschung).length) return 'Öffne mit F den Forschungsbaum und starte deine erste Forschung.';
   if (!f.anzahl(p.eigen)) return `Tiefer unten braucht der Bohrer mehr Strom. ${{
     zelle: 'Bau eine Brennstoffzelle und bring ihr Wassereis.', geo: 'Bau ein Erdwärmewerk auf eine heiße Spalte.', turm: 'Bau einen Solarturm auf harten Fels.', osmose: 'Bau ein Osmosekraftwerk und bring ihm Sole.',
+    bio: 'Bau einen Bioreaktor und bring ihm Sporen.', resonator: 'Bau einen Resonator auf ein goldenes Resonanzfeld.', blitz: 'Bau einen Blitzfänger auf blauen Metallfels.', plasma: 'Bau ein Plasmawerk und bring ihm Plasmazellen.',
   }[p.eigen]}`;
   if (!f.anzahl('kraft')) return 'Bau ein Tiefenkraftwerk. Es macht Strom aus der Hitze im Schacht.';
   if (!f.anzahl('teilewerk') && f.tiefe >= 13) return 'Bau ein Teilewerk, unter Werke. Mit Bauteilen verbesserst du deine Maschinen im Leistungsbaum.';
