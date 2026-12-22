@@ -1,9 +1,14 @@
+import { isTouch } from '../logic/touch';
 import type { SkillId } from '../logic/skills';
 import type { StarColumn, StarId } from '../logic/prestige';
+import type { ClassId } from '../logic/stats';
 import type { UpgradeId } from '../logic/upgrades';
 
 /** 1,3 statt 1.3333 */
 const sec = (s: number) => s.toLocaleString('de-DE', { maximumFractionDigits: 1 });
+
+/** Text für Tastatur und Maus oder für den Finger. Als Getter benutzt, weil der Modus wechseln kann. */
+const say = (keys: string, touch: string) => (isTouch() ? touch : keys);
 
 /** Alle sichtbaren Texte des Spiels (Deutsch). */
 export const T = {
@@ -11,25 +16,25 @@ export const T = {
   layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' }, 3: { name: 'Schicht 3 · Die Glutkammern' } },
   classes: {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
-    ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
+    ingenieur: { name: 'Ingenieur', get desc() { return say('3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.', '3 Geschütze zum Aufstellen. Waffe macht 25 % weniger Schaden.'); } },
     geologe: { name: 'Geologe', desc: 'Wirft Granaten. Baut schneller und mehr Erz ab. Schwächere Waffe.' },
     tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung, heilt sich langsam. Mehr Leben = mehr Schaden.' },
-    zaehmer: { name: 'Käferzähmer', desc: 'Zahme Käfer kämpfen für dich. Schwache Waffe. Ruf: Taste T.' },
-    brenner: { name: 'Brenner', desc: 'Flammenwerfer: trifft alle vor dir, nur nah. Überhitzt! Hitzestoß: Taste T.' },
-    blitzwerfer: { name: 'Blitzwerfer', desc: 'Blitze springen von Gegner zu Gegner. Allein schwach. Blitzableiter: Taste T.' },
+    zaehmer: { name: 'Käferzähmer', get desc() { return say('Zahme Käfer kämpfen für dich. Schwache Waffe. Ruf: Taste T.', 'Zahme Käfer kämpfen für dich. Schwache Waffe. Knopf: Ruf.'); } },
+    brenner: { name: 'Brenner', get desc() { return say('Flammenwerfer: trifft alle vor dir, nur nah. Überhitzt! Hitzestoß: Taste T.', 'Flammenwerfer: trifft alle vor dir, nur nah. Überhitzt! Knopf: Hitzestoß.'); } },
+    blitzwerfer: { name: 'Blitzwerfer', get desc() { return say('Blitze springen von Gegner zu Gegner. Allein schwach. Blitzableiter: Taste T.', 'Blitze springen von Gegner zu Gegner. Allein schwach. Knopf: Blitzableiter.'); } },
   },
-  sound: { music: 'Musik', sfx: 'Töne', muted: 'Ton aus · M drücken' },
+  sound: { music: 'Musik', sfx: 'Töne', get muted() { return say('Ton aus · M drücken', 'Ton aus · hier tippen'); }, get on() { return say('Ton an · M', 'Ton an'); } },
   menu: {
-    pickClass: 'Klasse wählen: 1 – 7, Pfeiltasten oder klicken   ·   Schicht wechseln: S',
+    get pickClass() { return say('Klasse wählen: 1 – 7, Pfeiltasten oder klicken   ·   Schicht wechseln: S', 'Klasse antippen   ·   Schicht wechseln: oben auf den Namen tippen'); },
     classLocked: (n: number) => `Frei ab der ${n}. neuen Kolonie`,
     /** Nach Zahl der freien Schichten. */
     layerLocked: { 1: 'Schicht 2: besiege zuerst die Brutmutter', 2: 'Schicht 3: besiege zuerst die Kristallkönigin' } as Record<number, string>,
     start: 'Einsatz starten',
-    startHint: 'Enter drücken oder klicken',
-    controls: 'Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Klassen-Taste: T   ·   Pause: Esc   ·   Ton: M',
+    get startHint() { return say('Enter drücken oder klicken', ''); },
+    get controls() { return say('Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Klassen-Taste: T   ·   Pause: Esc   ·   Ton: M', 'Links der Stick zum Laufen, rechts Dash und die Fähigkeit deiner Klasse. Geschossen wird von selbst.'); },
     goal: 'Überlebe, bis der Boss kommt, baue Erz ab – oder flüchte mit dem Aufzug.',
-    base: 'Zurück zur Basis · Esc',
-    skills: 'Skillbaum · K',
+    get base() { return say('Zurück zur Basis · Esc', 'Zurück zur Basis'); },
+    get skills() { return say('Skillbaum · K', 'Skillbaum'); },
     freePoints: (n: number) => (n > 0 ? `${n} Skillpunkt${n === 1 ? '' : 'e'} frei` : ''),
   },
   base: {
@@ -42,20 +47,20 @@ export const T = {
       zuTeuer: 'Nicht genug Material im Lager',
       nurOst: 'Der Bohrer muss ins Gebiet Ost',
       schonDa: 'Davon steht schon eins, mehr geht nicht',
-      gesperrt: 'Gebiet gesperrt · ohne Bauauswahl anklicken zum Freikaufen',
+      get gesperrt() { return say('Gebiet gesperrt · ohne Bauauswahl anklicken zum Freikaufen', 'Gebiet gesperrt · erst „Fertig“, dann antippen zum Freikaufen'); },
     },
     noRemove: 'Der Aufzug bleibt stehen',
     store: {
       title: (t: number) => `Lager Stufe ${t}`,
       cap: (n: number) => `Fasst je Sorte ${n}`,
       line: (item: string, have: number, cap: number) => `${item} ${have} / ${cap}${have >= cap ? ' (voll)' : ''}`,
-      upgrade: (next: number, cost: number, steel: number) => `Klicken: auf Stufe ${next} verbessern (${cost} Kristallerz${steel ? ` + ${steel} Stahl` : ''})`,
+      upgrade: (next: number, cost: number, steel: number) => `${say('Klicken', 'Nochmal tippen')}: auf Stufe ${next} verbessern (${cost} Kristallerz${steel ? ` + ${steel} Stahl` : ''})`,
       short: (crystal: number, steel: number) => `Es fehlen ${[crystal > 0 ? `${crystal} Kristallerz` : '', steel > 0 ? `${steel} Stahl` : ''].filter(Boolean).join(' und ')} für die nächste Stufe`,
       max: 'Höchste Stufe erreicht',
       ask: (next: number, cost: number, steel: number) => `Lager auf Stufe ${next} verbessern für ${cost} Kristallerz${steel ? ` und ${steel} Stahl` : ''}?`,
       yes: 'Ja, verbessern',
       done: (t: number, cap: number) => `Lager Stufe ${t}: fasst jetzt ${cap} je Sorte`,
-      full: (items: string) => `Lager voll: ${items} · Lager anklicken zum Verbessern`,
+      full: (items: string) => `Lager voll: ${items} · Lager ${say('anklicken', 'antippen')} zum Verbessern`,
       jam: 'Staut: Lager voll',
     },
     zone: {
@@ -64,7 +69,7 @@ export const T = {
       price: (n: number, item: string, have: number) => `Preis: ${n} ${item} (im Lager: ${have})`,
       content: { eisen: 'Darin: Eisenfeld', kupfer: 'Darin: Kupferfeld', kohle: 'Darin: Kohlefeld (für Stahl und Strom)', spaeter: 'Platz für Bohrer in alte Schichten (ab Schicht 3)', leer: 'Freie Baufläche' },
       label: { eisen: '+ Eisenfeld', kupfer: '+ Kupferfeld', kohle: '+ Kohlefeld', spaeter: 'Platz für Bohrer', leer: '' },
-      click: 'Klicken zum Freikaufen',
+      get click() { return say('Klicken zum Freikaufen', 'Nochmal tippen zum Freikaufen'); },
       short: (n: number, item: string) => `Es fehlen ${n} ${item}`,
       needs: (a: string, b: string) => `Erst ${a} oder ${b} freikaufen`,
       ask: (name: string, n: number, item: string) => `Gebiet ${name} für ${n} ${item} freikaufen?`,
@@ -93,13 +98,13 @@ export const T = {
       fuel: (n: number, max: number) => `Glutstein im Ofen: ${n} / ${max}`,
       left: (min: number) => `Reicht bei der jetzigen Last noch etwa ${min} Minuten`,
       idle: 'Gerade arbeitet keine Maschine, er verbrennt nichts',
-      offer: (n: number, have: number) => `Anklicken: ${n} Glutstein einlegen (im Lager: ${have})`,
+      offer: (n: number, have: number) => `${say('Anklicken', 'Nochmal tippen')}: ${n} Glutstein einlegen (im Lager: ${have})`,
       ask: (n: number, have: number, fuel: number, max: number) => `${n} Glutstein in den Glutofen legen? Im Ofen: ${fuel} von ${max}, im Lager: ${have}.`,
       yes: 'Ja, einlegen',
       done: (n: number, max: number) => `Im Glutofen: ${n} von ${max} Glutstein`,
       full: (n: number) => `Der Glutofen ist voll genug (${n} Glutstein)`,
       short: (n: number) => `Es fehlen ${n} Glutstein (gibt es in Schicht 3)`,
-      built: 'Der Glutofen steht. Klick ihn an und leg Glutstein ein.',
+      get built() { return say('Der Glutofen steht. Klick ihn an und leg Glutstein ein.', 'Der Glutofen steht. Tipp ihn zweimal an und leg Glutstein ein.'); },
     },
     drill: {
       rate: (n: number, item: string, layer: number) => `Holt ${n} ${item} pro Minute aus Schicht ${layer}`,
@@ -128,17 +133,17 @@ export const T = {
     output: (list: string) => `Ausgang: ${list}`,
     carries: (item: string) => `Trägt: ${item}`,
     empty: 'leer',
-    elevator: 'Führt hinab in die Mine · Klick oder Enter',
+    get elevator() { return say('Führt hinab in die Mine · Klick oder Enter', 'Führt hinab in die Mine · antippen'); },
     waitsFor: (items: string) => `Wartet auf ${items}`,
     jammed: (a: string, b: string) => `Steckt fest: eine Zutat ist voll, die andere kommt nicht an. ${a} und ${b} auf getrennten Bändern zuführen.`,
-    glowInStorage: (n: number) => `${n} Leuchterz im Lager (für Leuchtkerne: Maschine anklicken)`,
+    glowInStorage: (n: number) => `${n} Leuchterz im Lager (für Leuchtkerne: Maschine ${say('anklicken', 'antippen')})`,
     glutInStorage: (n: number) => `${n} Glutstein im Lager (für Stufe 6 und 7, Glutkerne und Glutofen)`,
     core: {
       /** Name des Kerns je Stufe. */
       roman: ['', 'Leuchtkern I', 'Leuchtkern II', 'Glutkern'],
       title: (name: string, lvl: string) => `${name} · ${lvl}`,
       effect: ['', '50 % schneller', 'doppelt so schnell', '2,5-mal so schnell'],
-      offer: (lvl: string, cost: number, item: string, effect: string) => `Klicken: ${lvl} für ${cost} ${item} (${effect})`,
+      offer: (lvl: string, cost: number, item: string, effect: string) => `${say('Klicken', 'Nochmal tippen')}: ${lvl} für ${cost} ${item} (${effect})`,
       into: { mine: 'die Bohrmine', schmelze: 'die Schmelze', werkbank: 'die Werkbank', hochofen: 'den Hochofen' } as Record<string, string>,
       ask: (lvl: string, into: string, cost: number, item: string, effect: string) => `${lvl} in ${into} einsetzen für ${cost} ${item}? Danach: ${effect}.`,
       yes: 'Ja, einsetzen',
@@ -146,24 +151,35 @@ export const T = {
       short: (n: number, item: string, layer: number) => `Es fehlen ${n} ${item} für den nächsten Kern (${item} gibt es in Schicht ${layer})`,
       max: 'Der Glutkern ist schon drin (höchste Stufe)',
     },
-    controls: 'Aufzug anklicken oder Enter: Einsatz · Rechte Maus ziehen / WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen',
+    /** Knöpfe und Hinweise, die es nur am Handy gibt. */
+    tools: {
+      rotate: 'Drehen',
+      remove: 'Abreißen',
+      done: 'Fertig',
+      place: (name: string) => `${name}: aufs Feld tippen`,
+      line: (name: string) => `${name}: über die Felder ziehen`,
+      removing: 'Antippen, was weg soll. Kosten kommen voll zurück',
+    },
+    get controls() { return say('Aufzug anklicken oder Enter: Einsatz · Rechte Maus ziehen / WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen', 'Aufzug antippen: Einsatz · Ziehen: Kamera · Zwei Finger: Zoom · Zum Bauen unten etwas wählen'); },
   },
   hud: {
     level: (n: number) => `Level ${n}`,
     ore: (n: number) => `Erz ${n}`,
     oreAndGlow: (ore: number, glow: number, item: string) => `Erz ${ore}  ·  ${item} ${glow}`,
     turrets: (placed: number, max: number) => `Geschütze ${placed}/${max}`,
-    bugs: (n: number, max: number, callIn: number) => `Käfer ${n}/${max} · ${callIn > 0 ? `Ruf in ${callIn} s` : 'Ruf bereit (T)'}`,
-    heat: (pct: number, ready: boolean) => `Hitze ${pct} %${ready ? ' · Hitzestoß (T)' : ''}`,
+    bugs: (n: number, max: number, callIn: number) => `Käfer ${n}/${max} · ${callIn > 0 ? `Ruf in ${callIn} s` : say('Ruf bereit (T)', 'Ruf bereit')}`,
+    heat: (pct: number, ready: boolean) => `Hitze ${pct} %${ready ? say(' · Hitzestoß (T)', ' · Hitzestoß bereit') : ''}`,
     jammed: 'Überhitzt',
     overheated: 'Überhitzt! Der Werfer fällt kurz aus',
     tooCold: 'Hitzestoß erst ab 30 % Hitze',
-    rod: (left: number, wait: number) => (left > 0 ? `Ableiter steht noch ${left} s` : wait > 0 ? `Ableiter in ${wait} s` : 'Ableiter bereit (T)'),
+    rod: (left: number, wait: number) => (left > 0 ? `Ableiter steht noch ${left} s` : wait > 0 ? `Ableiter in ${wait} s` : say('Ableiter bereit (T)', 'Ableiter bereit')),
     rodWait: (s: number) => `Der Blitzableiter ist in ${s} s wieder bereit`,
     callWait: (s: number) => `Der Ruf ist in ${s} s wieder bereit`,
     bossIn: (t: string) => `Boss in ${t}`,
     shield: (n: number) => `  +${n} Schild`,
     bosses: { boss: 'Brutmutter', koenigin: 'Kristallkönigin', glutwurm: 'Glutwurm' },
+    /** Knöpfe am Handy. */
+    touch: { dash: 'Dash', pause: 'Pause', turn: 'Dreh das Handy quer, dann ist das Bild größer', ability: { ingenieur: 'Turm', zaehmer: 'Ruf', brenner: 'Hitze', blitzwerfer: 'Ableiter' } as Partial<Record<ClassId, string>> },
     mining: 'Abbauen …',
     extracting: 'Aufzug fährt hoch …',
     turretWall: 'Hier kann kein Geschütz stehen',
@@ -182,7 +198,7 @@ export const T = {
   },
   levelUp: {
     title: 'Level aufgestiegen!',
-    pick: (n: number) => `Wähle eine Verbesserung (1–${n} oder klicken)`,
+    pick: (n: number) => say(`Wähle eine Verbesserung (1–${n} oder klicken)`, 'Tippe eine Verbesserung an'),
     master: 'Meisterkarte',
     once: 'Einmal je Einsatz',
     everyone: 'Für alle Klassen',
@@ -190,7 +206,7 @@ export const T = {
   },
   pause: {
     title: 'Pause',
-    hint: 'Esc zum Weiterspielen',
+    get hint() { return say('Esc zum Weiterspielen', 'Tippen zum Weiterspielen'); },
   },
   result: {
     flucht: 'Geflüchtet',
@@ -204,7 +220,7 @@ export const T = {
     credited: (n: number) => `+${n} Kristallerz ins Lager`,
     glow: (n: number, item: string) => `+${n} ${item}`,
     classXp: (xp: number, cls: string, free: number) => `+${xp} Klassen-Erfahrung (${cls})${free > 0 ? ` · ${free} Skillpunkt${free === 1 ? '' : 'e'} frei` : ''}`,
-    againHint: 'Enter drücken oder klicken',
+    get againHint() { return say('Enter drücken oder klicken', ''); },
   },
   upgrades: {
     schaden: { name: 'Hochdruck-Bohrer', desc: '+20 % Waffenschaden' },
@@ -277,13 +293,13 @@ export const T = {
     down: 'Tiefer fahren',
     downDesc: (n: number, hp: string, dmg: string, two: boolean) => `Tiefe ${n}, neue Höhle\nGegner: ${hp}-faches Leben,\n${dmg}-facher Schaden${two ? '\nZwei Bosse am Ende' : ''}`,
     risk: 'Wer stirbt, verliert die Hälfte der ganzen Beute. Fliehen geht jederzeit am Aufzug.',
-    keys: '1 oder 2 drücken oder klicken',
+    get keys() { return say('1 oder 2 drücken oder klicken', 'Tippe eine Karte an'); },
     result: (n: number, record: boolean) => `Tiefe ${n} geschafft${record ? ' · Neuer Rekord!' : ''}`,
     record: (n: number) => (n > 0 ? `Rekord: Tiefe ${n}` : ''),
   },
   danger: {
     name: (n: number) => `Gefahr ${n}`,
-    menu: (n: number, hp: number, dmg: number, ore: number) => (n === 0 ? 'Gefahr 0 · normale Gegner · G' : `Gefahr ${n} · Gegner +${hp} % Leben, +${dmg} % Schaden · +${ore} % Kristallerz · G`),
+    menu: (n: number, hp: number, dmg: number, ore: number) => (n === 0 ? `Gefahr 0 · normale Gegner${say(' · G', '')}` : `Gefahr ${n} · Gegner +${hp} % Leben, +${dmg} % Schaden · +${ore} % Kristallerz${say(' · G', '')}`),
   },
   stars: {
     button: (n: number) => `Neue Kolonie · ${n} ★`,
@@ -308,7 +324,7 @@ export const T = {
     yes: 'Ja, neu gründen',
     no: 'Abbrechen',
     founded: (n: number, danger: number, cls?: string) => `Neue Kolonie! +${n} ★ · Gefahr ${danger}${cls ? ` und ${cls} sind` : ' ist'} frei`,
-    back: 'Zurück · Esc',
+    get back() { return say('Zurück · Esc', 'Zurück'); },
     items: {
       startkapital: { name: 'Startkapital', desc: 'Start mit 100 Eisenbarren und 60 Kupferbarren' },
       schnelleBaender: { name: 'Schnelle Bänder', desc: 'Förderbänder laufen doppelt so schnell' },
@@ -331,7 +347,7 @@ export const T = {
     tooExpensive: 'Zu wenig Punkte',
     buy: (n: number) => `Kaufen · ${n} Punkt${n === 1 ? '' : 'e'}`,
     refund: 'Punkte zurückholen',
-    back: 'Zurück · Esc',
+    get back() { return say('Zurück · Esc', 'Zurück'); },
     help: 'Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte). Je 5 Erfahrung 1 Skillpunkt.',
     bought: (name: string) => `${name} gekauft`,
     refunded: 'Alle Punkte zurückgeholt',

@@ -5,6 +5,7 @@ import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneI
 import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL_GENERATORS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, drillTicks, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, TICK_MS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { DRILLS, DRILL_ZONE, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { GLUTOFEN } from '../logic/glutofen';
+import { isTouch, readPinch, type Vec } from '../logic/touch';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -18,6 +19,8 @@ const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT
 export const HUD_TOP = 56;
 export const HUD_BOTTOM = 124;
 const CLICK_SLOP = 6;
+/** Ein Finger wackelt mehr als eine Maus. */
+const TAP_SLOP = 14;
 
 type Tile = { x: number; y: number };
 /** Sorten mit Lager-Grenze. */
@@ -60,6 +63,15 @@ export class BaseScene extends Phaser.Scene {
   private ghosts: Phaser.GameObjects.Image[] = [];
   private dragStart: Tile | null = null;
   private rightDown: { x: number; y: number; moved: number } | null = null;
+  /** Finger auf der Karte mit ihrer letzten Stelle. */
+  private fingers = new Map<Phaser.Input.Pointer, Vec>();
+  /** Weitester Weg des ersten Fingers; ab zwei Fingern unendlich, dann zählt Loslassen nicht als Tippen. */
+  private fingerMoved = 0;
+  private fingerStart: Vec = { x: 0, y: 0 };
+  /** Am Handy: Abreißen gewählt. */
+  removing = false;
+  /** Am Handy: angetipptes Feld, dessen Info gezeigt wird. Nochmal tippen löst aus. */
+  private tapped: Tile | null = null;
   /** Sorten, die beim letzten Blick voll waren (für den Hinweis). */
   private fullBefore: Item[] = [];
   /** Bilder der noch gesperrten Gebiete. */
@@ -83,6 +95,9 @@ export class BaseScene extends Phaser.Scene {
     this.drillSeen = new Map();
     this.dragStart = null;
     this.rightDown = null;
+    this.fingers = new Map();
+    this.removing = false;
+    this.tapped = null;
     this.zoneViews = new Map();
     this.fullBefore = CAPPED.filter((i) => this.factory.isFull(i));
     const map = createBaseMap();
@@ -121,6 +136,7 @@ export class BaseScene extends Phaser.Scene {
 
     this.input.mouse?.disableContextMenu();
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (p.wasTouch) { this.fingerMove(p); return; }
       if (p.rightButtonDown() || p.middleButtonDown()) {
         cam.scrollX -= (p.x - p.prevPosition.x) / cam.zoom;
         cam.scrollY -= (p.y - p.prevPosition.y) / cam.zoom;
@@ -128,6 +144,7 @@ export class BaseScene extends Phaser.Scene {
       }
     });
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (p.wasTouch) { this.fingerDown(p); return; }
       if (p.rightButtonDown() || p.middleButtonDown()) {
         this.rightDown = p.rightButtonDown() ? { x: p.x, y: p.y, moved: 0 } : null;
         return;
@@ -142,21 +159,14 @@ export class BaseScene extends Phaser.Scene {
       else this.tryPlace(this.selected, t.x, t.y, this.rotation);
     });
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (p.wasTouch) { this.fingerUp(p); return; }
       if (p.button === 2) {
         const r = this.rightDown;
         this.rightDown = null;
         if (r && r.moved < CLICK_SLOP && !this.blocked(p.x, p.y)) this.removeAt(p.x, p.y);
         return;
       }
-      if (p.button === 0 && this.dragStart) {
-        if (this.blocked(p.x, p.y)) {
-          this.dragStart = null; // über einer Leiste losgelassen: nichts Verstecktes bauen
-          return;
-        }
-        const tiles = this.lineTo(this.dragStart, this.anchorTile(p.x, p.y, 'band'));
-        this.dragStart = null;
-        this.placeLine(tiles);
-      }
+      if (p.button === 0 && this.dragStart) this.endBelt(p);
     });
     this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
       this.zoomAt(p.x, p.y, dy > 0 ? 1 / 1.1 : 1.1);
@@ -164,7 +174,7 @@ export class BaseScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys('W,A,S,D') as BaseScene['keys'];
     KEY_NAMES.forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
-    kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
+    kb.on('keydown-R', () => this.rotate());
     kb.on('keydown-ESC', () => this.setSelected(null));
     kb.on('keydown-P', (e: KeyboardEvent) => { if (!this.inputLocked && !e.repeat) this.goStars(); });
     kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!this.inputLocked && !e.repeat) this.goMission(); });
@@ -186,6 +196,9 @@ export class BaseScene extends Phaser.Scene {
     if (this.keys.W.isDown) cam.scrollY -= step;
     if (this.keys.S.isDown) cam.scrollY += step;
 
+    // verpasstes Loslassen (z. B. über einem Knopf): Finger vergessen
+    for (const p of this.fingers.keys()) if (!p.isDown) this.fingers.delete(p);
+
     if (this.dirty) {
       this.syncBuildings();
       this.syncZones();
@@ -205,6 +218,91 @@ export class BaseScene extends Phaser.Scene {
       this.events.emit('stock', f.stock);
       this.warnFull();
     }
+  }
+
+  rotate() {
+    this.rotation = ((this.rotation + 1) % 4) as Dir;
+  }
+
+  /** Band bis zum Zeiger legen; über einer Leiste losgelassen wird nichts Verstecktes gebaut. */
+  private endBelt(p: Phaser.Input.Pointer) {
+    const from = this.dragStart!;
+    this.dragStart = null;
+    if (!this.blocked(p.x, p.y)) this.placeLine(this.lineTo(from, this.anchorTile(p.x, p.y, 'band')));
+  }
+
+  // ---- Finger: tippen, ziehen (Karte oder Band), zwei Finger für Zoom ----
+
+  private fingerDown(p: Phaser.Input.Pointer) {
+    if (this.blocked(p.x, p.y)) return;
+    this.fingers.set(p, { x: p.x, y: p.y });
+    if (this.fingers.size > 1) {
+      this.fingerMoved = Infinity;
+      this.dragStart = null;
+      return;
+    }
+    this.fingerMoved = 0;
+    this.fingerStart = { x: p.x, y: p.y };
+    if (this.selected === 'band') this.dragStart = this.anchorTile(p.x, p.y, 'band');
+  }
+
+  private fingerMove(p: Phaser.Input.Pointer) {
+    const last = this.fingers.get(p);
+    if (!last) return;
+    const now = { x: p.x, y: p.y };
+    const cam = this.cameras.main;
+    if (this.fingers.size === 2) {
+      const other = [...this.fingers].find(([q]) => q !== p)![1];
+      const m = readPinch(last, other, now, other);
+      cam.scrollX -= m.dx / cam.zoom;
+      cam.scrollY -= m.dy / cam.zoom;
+      this.zoomAt(m.mid.x, m.mid.y, m.zoom);
+      this.tapped = null;
+    } else if (this.fingers.size === 1) {
+      this.fingerMoved = Math.max(this.fingerMoved, Math.hypot(now.x - this.fingerStart.x, now.y - this.fingerStart.y));
+      // kleines Wackeln beim Tippen verschiebt die Karte nicht
+      if (this.fingerMoved < TAP_SLOP) return;
+      if (!this.selected) {
+        cam.scrollX -= (now.x - last.x) / cam.zoom;
+        cam.scrollY -= (now.y - last.y) / cam.zoom;
+        this.tapped = null;
+      }
+    }
+    this.fingers.set(p, now);
+  }
+
+  private fingerUp(p: Phaser.Input.Pointer) {
+    if (!this.fingers.delete(p) || this.fingerMoved === Infinity) return;
+    if (this.dragStart) {
+      this.endBelt(p);
+      return;
+    }
+    if (this.blocked(p.x, p.y)) return;
+    if (this.selected) {
+      // Gebäude folgen dem Finger und stehen erst beim Loslassen
+      const t = this.anchorTile(p.x, p.y, this.selected);
+      this.tryPlace(this.selected, t.x, t.y, this.rotation);
+    } else if (this.fingerMoved < TAP_SLOP) {
+      if (this.removing) this.removeAt(p.x, p.y);
+      else this.tap(p.x, p.y);
+    }
+  }
+
+  /** Erstes Tippen zeigt die Info, das zweite auf dasselbe Ziel löst aus. Der Aufzug fährt sofort. */
+  private tap(sx: number, sy: number) {
+    const t = this.tileAt(sx, sy);
+    const key = (q: Tile) => this.factory.at(q.x, q.y)?.id ?? this.lockedZoneAt(q.x, q.y)?.id ?? null;
+    const target = key(t);
+    if (target === null) this.tapped = null;
+    else if (this.factory.at(t.x, t.y)?.kind === 'aufzug' || (this.tapped && key(this.tapped) === target)) this.clickBuilding(sx, sy);
+    else this.tapped = t;
+  }
+
+  /** Am Handy: Abreißen an oder aus. */
+  setRemoving(on: boolean) {
+    this.setSelected(null);
+    this.removing = on;
+    this.events.emit('select', null);
   }
 
   /** Die Fabrik gehört dem Taktgeber, nicht der Szene. */
@@ -246,6 +344,8 @@ export class BaseScene extends Phaser.Scene {
 
   setSelected(kind: Kind | null) {
     this.selected = kind;
+    this.removing = false;
+    this.tapped = null;
     this.drillArea.setVisible(kind !== null && isDrill(kind));
     this.dragStart = null;
     this.events.emit('select', kind);
@@ -567,7 +667,9 @@ export class BaseScene extends Phaser.Scene {
   private updateGhosts() {
     const p = this.input.activePointer;
     let used = 0;
-    if (this.selected && !this.blocked(p.x, p.y)) {
+    // am Handy nur, solange genau ein Finger auf der Karte liegt
+    const aiming = !isTouch() || (this.fingers.size === 1 && this.fingerMoved < Infinity);
+    if (this.selected && aiming && !this.blocked(p.x, p.y)) {
       const kind = this.selected;
       const here = this.anchorTile(p.x, p.y, kind);
       const { tiles, dir } = this.dragStart ? this.lineTo(this.dragStart, here) : { tiles: [here], dir: this.rotation };
@@ -587,6 +689,14 @@ export class BaseScene extends Phaser.Scene {
   }
 
   private updateHover() {
+    if (isTouch()) {
+      const q = this.inputLocked ? null : this.tapped;
+      const at = q && this.factory.at(q.x, q.y), zone = q && !at ? this.lockedZoneAt(q.x, q.y) : null;
+      const cam = this.cameras.main;
+      const pos = (v: number, scroll: number, size: number) => ((v + 0.5) * TILE - scroll - size / 2) * cam.zoom + size / 2;
+      this.events.emit('hover', at ? this.describe(at) : zone ? this.describeZone(zone) : null, q ? pos(q.x, cam.scrollX, cam.width) : 0, q ? pos(q.y, cam.scrollY, cam.height) : 0);
+      return;
+    }
     const p = this.input.activePointer;
     if (this.selected || this.blocked(p.x, p.y)) {
       this.events.emit('hover', null);

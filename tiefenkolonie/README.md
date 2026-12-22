@@ -21,6 +21,14 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 | Esc | Pause |
 | M | Ton an / aus (überall) |
 
+### Am Handy
+
+Läuft ohne Tastatur, am besten quer. Das Spiel merkt selbst, ob mit dem Finger oder mit Tastatur und Maus gespielt wird, und wechselt Knöpfe und Texte (`src/logic/touch.ts`).
+
+- **Einsatz:** links der Stick (er springt unter den Daumen), rechts Dash mit Abklingring, der Knopf für die Klassen-Fähigkeit (Turm, Ruf, Hitze, Ableiter) und Pause. Die Knöpfe liegen als Seiten-Elemente über dem Spiel (`src/touchControls.ts`).
+- **Basis:** ziehen verschiebt die Karte, zwei Finger zoomen (auch beim Bauen). Unten ein Gebäude wählen und aufs Feld tippen, Bänder ziehen. Links unten: Abreißen, Drehen, Fertig. Der erste Tipp auf eine Maschine oder ein Gebiet zeigt die Info, der zweite kauft oder verbessert. Der Aufzug fährt sofort.
+- **Neue Texte mit Tasten** in `de.ts` immer mit `say(Tastatur, Finger)` schreiben; ein Test prüft das.
+
 - **Erz abbauen:** still neben einer blauen Erzader stehen.
 - **Flüchten:** 3 Sekunden auf dem Aufzug stehen, dann behältst du die ganze Beute. Wer stirbt, verliert die Hälfte.
 - **Erz** wächst etwa alle 40 Sekunden nach.
@@ -114,6 +122,7 @@ npm run smoke:brenner   # kurzer Durchlauf nur für den Brenner
 npm run smoke:glut      # Durchlauf nur für Schicht 3
 npm run smoke:blitz     # kurzer Durchlauf nur für den Blitzwerfer
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
+npm run smoke:touch     # Durchlauf nur für die Handy-Steuerung
 npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer
 npm run smoke:ofen      # kurzer Durchlauf nur für den Glutofen
 npm run build    # fertige Fassung in dist/
