@@ -8,7 +8,7 @@ export const DY = [0, 1, 0, -1] as const;
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
 export type StockItem = Item | 'kristallerz' | 'leuchterz';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen';
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator';
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 5;
 
@@ -21,22 +21,32 @@ export const WORKBENCH_TICKS = 30;
 /** Rezept der Werkbank: 2 Eisenbarren + 1 Kupferbarren → 1 Waffenteil. */
 export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
 export const HOCHOFEN_TICKS = 40;
-/** Fortschritt zählt in halben Takten, damit Leuchtkern I (×1,5) genau aufgeht. */
-export const PROGRESS_SCALE = 2;
+/** Fortschritt zählt in 1/200 Takten: Leuchtkerne, Sternenbaum und voller Strom gehen genau auf, Strommangel wird gerundet. */
+export const PROGRESS_SCALE = 200;
 /** Fortschritt je Takt ohne Kern, mit Kern I und mit Kern II. */
-const CORE_STEP = [2, 3, 4] as const;
+const CORE_STEP = [200, 300, 400] as const;
+/** Voller Strom bringt so viel vom Grundtempo dazu. */
+export const POWER_BONUS = 0.5;
+/** Leistung eines Dampfgenerators in Megawatt; jede arbeitende Maschine braucht 1 MW. */
+export const GENERATOR_MW = 6;
+/** So viele Dampfgeneratoren versorgt ein Heizkessel. */
+export const KESSEL_GENERATORS = 2;
+/** Brenndauer einer Kohle im voll ausgelasteten Heizkessel. */
+export const KESSEL_TICKS = 20;
+/** Über so viele Takte wird der angezeigte Bedarf gehalten, damit die Zahl nicht flackert. */
+const NEED_WINDOW = 20;
 /** Wie viel schneller eine Maschine mit Kern arbeitet. */
 export const CORE_SPEED = CORE_STEP.map((s) => s / CORE_STEP[0]);
-/** Sekunden je Teil, mit Leuchtkern entsprechend weniger. */
-export function machineSeconds(ticks: number, core: number, boost = 1): number {
-  return (ticks * TICK_MS) / 1000 / (CORE_SPEED[core] ?? 1) / boost;
+/** Sekunden je Teil, mit Leuchtkern und Strom (power: 0 … POWER_BONUS) entsprechend weniger. */
+export function machineSeconds(ticks: number, core: number, boost = 1, power = 0): number {
+  return (ticks * TICK_MS) / 1000 / ((CORE_SPEED[core] ?? 1) + power) / boost;
 }
 export const MAX_CORE = 2;
 /** Leuchterz für den nächsten Leuchtkern; null ab Kern II. */
 export function coreCost(core: number): number | null {
   return core === 0 ? 10 : core === 1 ? 25 : null;
 }
-/** Maschinen, die einen Leuchtkern aufnehmen. */
+/** Maschinen, die einen Leuchtkern aufnehmen; genau diese laufen mit Strom schneller. */
 export const CORE_KINDS: readonly Kind[] = ['mine', 'schmelze', 'werkbank', 'hochofen'];
 /** Rezept des Hochofens: 1 Eisenbarren + 1 Kohle → 1 Stahl. */
 export const HOCHOFEN_RECIPE = { eisenbarren: 1, kohle: 1 } as const;
@@ -50,6 +60,8 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   waffenschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
   ruestungsschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
   hochofen: { size: 2, cost: { eisenbarren: 30, kupferbarren: 10 } },
+  kessel: { size: 2, cost: { eisenbarren: 15, kupferbarren: 5 } },
+  generator: { size: 2, cost: { eisenbarren: 15, kupferbarren: 10 } },
 };
 
 /** Welche Schmiede gehört zu welcher Ausrüstung, und was sammelt sie? */
@@ -157,6 +169,17 @@ export class Factory {
   /** Takte je Bandfeld und Tempo der Maschinen; der Sternenbaum macht beides schneller. */
   beltTicks = BELT_TICKS;
   machineBoost = 1;
+  /** Verfügbare Leistung in MW. */
+  powerCap = 0;
+  /** Gebrauchte Leistung in MW zum Anzeigen: Spitze der letzten Takte. */
+  powerNeed = 0;
+  /** Tempo-Bonus durch Strom in diesem Takt, 0 … POWER_BONUS. */
+  powerBonus = 0;
+  /** Dampfgeneratoren, die gerade Dampf haben, und der Heizkessel dazu. */
+  steam = new Map<Building, Building>();
+  /** Maschinen, die in diesem Takt gearbeitet haben. */
+  private working = 0;
+  private needPeak = 0;
   onChange?: () => void;
   protected grid: Int32Array;
   protected byId = new Map<number, Building>();
@@ -327,6 +350,7 @@ export class Factory {
 
   tick(): void {
     this.tickCount++;
+    this.runPower();
     const belts: Building[] = [];
     for (const b of this.byId.values()) {
       if (b.kind === 'band') belts.push(b);
@@ -360,11 +384,76 @@ export class Factory {
     }
   }
 
+  /** Kraftwerk: Dampf verteilen, Tempo-Bonus aus Angebot und Bedarf bestimmen, Kohle verbrennen. */
+  private runPower() {
+    // Bedarf aus dem letzten Takt: wer gearbeitet hat, braucht 1 MW
+    const need = this.working;
+    this.working = 0;
+    this.needPeak = Math.max(this.needPeak, need);
+    this.powerNeed = Math.max(this.powerNeed, need);
+    if (this.tickCount % NEED_WINDOW === 0) {
+      this.powerNeed = this.needPeak;
+      this.needPeak = 0;
+    }
+    this.steam = this.steamSupply((k) => k.inBuf.length > 0);
+    this.powerCap = this.steam.size * GENERATOR_MW;
+    this.powerBonus = this.powerCap === 0 ? 0 : POWER_BONUS * Math.min(1, this.powerCap / Math.max(1, need));
+    if (need === 0 || this.powerCap === 0) return;
+    // Verbrannt wird nur, was gebraucht wird, auf alle Dampfgeneratoren gleich verteilt
+    const share = Math.round((PROGRESS_SCALE / KESSEL_GENERATORS) * Math.min(1, need / this.powerCap));
+    for (const k of this.steam.values()) k.progress += share;
+    for (const k of new Set(this.steam.values())) {
+      if (k.progress < KESSEL_TICKS * PROGRESS_SCALE) continue;
+      k.progress -= KESSEL_TICKS * PROGRESS_SCALE;
+      k.inBuf.shift();
+    }
+  }
+
+  /** Teilt Dampfgeneratoren den angrenzenden Heizkesseln zu, so dass möglichst viele Dampf haben. */
+  private steamSupply(fired: (kessel: Building) => boolean): Map<Building, Building> {
+    const of = new Map<Building, Building>();
+    const load = new Map<Building, Building[]>();
+    // Ist ein Kessel voll, darf ein anderer Generator auf einen freien Kessel ausweichen
+    const assign = (g: Building, seen: Set<Building>): boolean => {
+      for (const k of this.neighbors(g)) {
+        if (k.kind !== 'kessel' || seen.has(k) || !fired(k)) continue;
+        seen.add(k);
+        const list = load.get(k) ?? [];
+        load.set(k, list);
+        const free = list.length < KESSEL_GENERATORS ? list.length : list.findIndex((o) => assign(o, seen));
+        if (free < 0) continue;
+        list[free] = g;
+        of.set(g, k);
+        return true;
+      }
+      return false;
+    };
+    for (const b of this.byId.values()) if (b.kind === 'generator') assign(b, new Set());
+    return of;
+  }
+
+  /** Gebäude, die mit einer Kante anliegen (nicht nur über Eck). */
+  neighbors(b: Building): Building[] {
+    const res = new Set<Building>();
+    for (let k = 0; k < b.size; k++) {
+      for (const [x, y] of [[b.x + b.size, b.y + k], [b.x + k, b.y + b.size], [b.x - 1, b.y + k], [b.x + k, b.y - 1]]) {
+        const o = this.at(x, y);
+        if (o) res.add(o);
+      }
+    }
+    return [...res];
+  }
+
+  /** Steht ein Kraftwerksteil? Dann zeigt die Basis den Strom an. */
+  hasPowerPlant(): boolean {
+    for (const b of this.byId.values()) if (b.kind === 'kessel' || b.kind === 'generator') return true;
+    return false;
+  }
+
   /** Ein Arbeitstakt; true, wenn ein Teil fertig ist (Überschuss zählt fürs nächste). */
   private work(b: Building, ticks: number): boolean {
-    // über die Takte verteilt gerundet: der Fortschritt bleibt ganzzahlig, im Schnitt stimmt das Tempo genau
-    const step = (CORE_STEP[b.core] ?? CORE_STEP[0]) * this.machineBoost;
-    b.progress += Math.floor(step * (this.tickCount + 1)) - Math.floor(step * this.tickCount);
+    this.working++;
+    b.progress += Math.round(((CORE_STEP[b.core] ?? CORE_STEP[0]) + this.powerBonus * PROGRESS_SCALE) * this.machineBoost);
     if (b.progress < ticks * PROGRESS_SCALE) return false;
     b.progress -= ticks * PROGRESS_SCALE;
     return true;
@@ -521,10 +610,10 @@ export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir
   return { placed, hint };
 }
 
-/** Maschinen mit zwei Zutaten. */
-const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE };
+/** Zutaten je Maschine, die mehr als Erz annimmt. */
+const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE, kessel: { kohle: 1 } };
 
-/** Zutaten, die Werkbank oder Hochofen fürs nächste Teil noch fehlen. */
+/** Zutaten, die Werkbank, Hochofen oder Heizkessel noch fehlen. */
 export function recipeMissing(b: Building): Item[] {
   const r = RECIPES[b.kind] ?? {};
   return (Object.keys(r) as Item[]).filter((i) => count(b.inBuf, i) < r[i]!);

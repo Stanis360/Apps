@@ -10,6 +10,7 @@
     "test": "vitest run",
     "smoke": "node tests/e2e/smoke.mjs",
     "smoke:prestige": "node tests/e2e/prestige.mjs",
+    "smoke:strom": "node tests/e2e/strom.mjs",
     "build:artifact": "vite build -c vite.artifact.config.ts"
   },
   "dependencies": {

@@ -237,6 +237,10 @@ export function installTestHook(game: Phaser.Game) {
       zones() {
         return { unlocked: [...host().factory.unlocked], views: base().lockedViews() };
       },
+      power() {
+        const f = host().factory;
+        return { cap: f.powerCap, need: f.powerNeed, bonus: f.powerBonus, label: (sm.getScene('basehud') as BaseHudScene).powerLabel(), views: base().poweredViews() };
+      },
       coreViews() {
         return base().coreViews();
       },

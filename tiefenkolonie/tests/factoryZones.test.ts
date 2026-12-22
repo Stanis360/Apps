@@ -42,7 +42,7 @@ describe('Gebiete freikaufen', () => {
     f.buyZone('nord');
     f.place('band', 5, -3, 0);
     const save = serialize(f);
-    expect(save.v).toBe(7);
+    expect(save.v).toBe(8);
     expect(save.unlocked).toEqual(['nord']);
     const g = deserialize(createBaseMap(), JSON.parse(JSON.stringify(save)))!;
     expect(g.isUnlocked('nord')).toBe(true);
