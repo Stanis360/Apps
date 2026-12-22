@@ -577,8 +577,10 @@ export class Ansicht {
     const { f, kamera: k, w, sonne } = this, a = (0.5 - f.tageszeit) * TAU, fern = k.fern, sturm = f.sturm * (1 - fern);
     // Die Sonne steht etwas südlich, damit Gebäude auch mittags Schatten werfen und von vorn beleuchtet sind.
     const s = w.u.uSonne.value.set(Math.sin(a), Math.cos(a), 0.5).normalize(), tag = klemme((s.dot(k.auf) + 0.12) / 0.34);
-    sonne.color.set(LUFT[f.id].sonne).lerp(new Color(LUFT[f.id].abend), klemme(1 - Math.abs(s.dot(k.auf) - 0.08) * 4) * 0.75);
-    sonne.intensity = 4.4 * (fern > 0.4 ? 1 : klemme((s.dot(k.auf) + 0.1) * 5)) * (1 - sturm * 0.6);
+    // Goldene Stunde: tiefe Sonne, kräftige Farbe, lange Schatten.
+    const gold = klemme(1.15 - Math.abs(s.dot(k.auf) - 0.15) * 3.2) * (1 - fern);
+    sonne.color.set(LUFT[f.id].sonne).lerp(new Color(LUFT[f.id].abend), gold * 0.8);
+    sonne.intensity = 4.4 * (fern > 0.4 ? 1 : klemme((s.dot(k.auf) + 0.1) * 5)) * (1 - sturm * 0.6) * (1 + gold * 0.75);
     const weit = Math.min(k.d * 0.92 + 5, 62), ziel = sonne.target.position.copy(k.mitte).addScaledVector(k.auf, fern * RADIUS * 0.4);
     // Auf ganze Schattenpunkte runden, sonst flimmern die Kanten beim Verschieben.
     const punkte = (weit * 2) / sonne.shadow.mapSize.x * 4;
@@ -588,8 +590,8 @@ export class Ansicht {
     const c = sonne.shadow.camera;
     if (Math.abs(c.right - weit) > 0.4) { c.left = c.bottom = -weit; c.right = c.top = weit; c.near = 5; c.far = 190; c.updateProjectionMatrix(); }
     this.mond.intensity = (1 - tag) * 0.62; this.mond.target.position.copy(k.mitte); this.mond.position.copy(k.mitte).addScaledVector(k.auf, 40).addScaledVector(k.ost, -26).addScaledVector(k.sued, 22); this.mond.target.updateMatrixWorld();
-    this.streu.position.copy(k.auf); this.streu.color.set(LUFT[f.id].tag).lerp(new Color('#fff'), 0.5); this.streu.groundColor.set(PLANETEN[f.id].boden); this.streu.intensity = mix(0.62, 0.35, fern);
-    this.szene.environmentIntensity = mix(0.55, 0.25, fern) * (1 - sturm * 0.4);
+    this.streu.position.copy(k.auf); this.streu.color.set(LUFT[f.id].tag).lerp(new Color('#fff'), 0.5); this.streu.groundColor.set(PLANETEN[f.id].boden); this.streu.intensity = mix(0.62, 0.35, fern) * (1 - gold * 0.35);
+    this.szene.environmentIntensity = mix(0.55, 0.25, fern) * (1 - sturm * 0.4) * (1 - gold * 0.3);
     this.szene.environmentRotation.setFromRotationMatrix(M.makeBasis(k.ost, k.auf, k.sued));
     const nebel = this.szene.fog as Fog;
     nebel.color.set(LUFT[f.id].tag).lerp(new Color(LUFT[f.id].abend), klemme(1 - Math.abs(s.dot(k.auf) - 0.05) * 3.4) * 0.6).multiplyScalar(0.02 + 0.98 * tag).lerp(new Color(LUFT[f.id].sturm).multiplyScalar((0.1 + tag) * 0.55), sturm * 0.8);
@@ -601,7 +603,7 @@ export class Ansicht {
     if (welle > 0.02 && w.u.uWelle.value <= 0.02) this.klang('welle', k.x, k.y);
     w.u.uWelle.value = welle;
     const u = w.u;
-    u.uWolk.value = WOLKIG[f.id] * (1 - fern * 0.4) * (this.ruhig ? 0.6 : 1); u.uNachtlicht.value = mix(f.id === 'lava' ? 0.75 : 0.4, 0.6, fern); u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
+    u.uWolk.value = WOLKIG[f.id] * (1 - fern * 0.4) * (this.ruhig ? 0.6 : 1) * (1 - gold * 0.6); u.uNachtlicht.value = mix(f.id === 'lava' ? 0.75 : 0.4, 0.6, fern); u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
     u.uRaster.value += ((b.raster ? 1 : 0) - u.uRaster.value) * Math.min(1, dt * 9); u.uNetz.value += ((b.netz ? 1 : 0) - u.uNetz.value) * Math.min(1, dt * 9);
     if ((this.lichtIn -= dt) < 0) { this.lichtIn = 0.5; this.leuchte(); this.ohneNetz = new Set(f.ohneNetz); }
   }
@@ -637,10 +639,12 @@ export class Ansicht {
   }
   private lampen?: Float32Array;
 
+  private wetterZeit = 0;
   private wettern(): void {
     const k = this.kamera, u = this.wetter.u, weite = klemme(k.d * 1.1, 12, 34);
     this.wetter.netz.visible = !this.ruhig && k.d < 90;
     (u.uMitte.value as Vector3).copy(k.mitte); (u.uOst.value as Vector3).copy(k.ost); (u.uAuf.value as Vector3).copy(k.auf); (u.uSued.value as Vector3).copy(k.sued);
+    u.uLauf.value = (u.uLauf.value as number) + (this.zeit - this.wetterZeit) * (1 + this.f.sturm * 5); this.wetterZeit = this.zeit;
     u.uWeg.value = [k.x, k.y]; u.uWeite.value = weite; u.uSicht.value = klemme((90 - k.d) / 40); u.uSturm.value = this.f.sturm; u.uTag.value = this.f.lichtBei(k.x); u.uHoch.value = this.buehne.maler.domElement.height * 1.4;
   }
 

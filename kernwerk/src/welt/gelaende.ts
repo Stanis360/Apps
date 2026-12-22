@@ -15,7 +15,7 @@ const LOOK: Record<PlanetId, { a: string; b: string; fels: string; ton: string; 
   eis: { a: 'schnee', b: 'eis', fels: 'fels', ton: '#a9bccb', kuppe: '#f4fafd', kuppeAb: 1.6, ufer: '#7fb4c9' },
   lava: { a: 'asche', b: 'basalt', fels: 'fels', ton: '#8a6a68', kuppe: '#2a1d22', kuppeAb: 9, ufer: '#20141a' },
   wueste: { a: 'sand', b: 'geroell', fels: 'sandstein', ton: '#ffffff', kuppe: '#f0c684', kuppeAb: 9, ufer: '#a8703a' },
-  salz: { a: 'salz', b: 'rosa', fels: 'fels', ton: '#efc6c6', kuppe: '#fffaf7', kuppeAb: 1.4, ufer: '#fffdfb' },
+  salz: { a: 'salz', b: 'rosa', fels: 'fels', ton: '#e2aeb4', kuppe: '#f3e4e0', kuppeAb: 1.8, ufer: '#fbeeea' },
   pilz: { a: 'moos', b: 'myzel', fels: 'fels', ton: '#7d8a78', kuppe: '#7fa85a', kuppeAb: 2.2, ufer: '#2c2a30' },
   kristall: { a: 'amethyst', b: 'geode', fels: 'amethyst', ton: '#e6dcff', kuppe: '#efe4ff', kuppeAb: 3.4, ufer: '#dcc0ff' },
   sturm: { a: 'schiefer', b: 'nasskies', fels: 'schiefer', ton: '#b3c0c9', kuppe: '#3d4a53', kuppeAb: 9, ufer: '#c3d0d8' },
@@ -93,6 +93,7 @@ export class Gelaende {
         vec3 bodenN, felsN; float felsig, rauh, glimm;
         #define GLANZ ${GLANZ[karte.id]}
         #define FUNKEL ${{ eis: '1.', salz: '.8', kristall: '1.', wueste: '.35', sturm: '0.', lava: '0.', pilz: '0.', ruinen: '0.' }[karte.id]}
+        #define ABTON ${karte.id === 'salz' ? 'vec3(.76, .66, .69)' : karte.id === 'eis' ? 'vec3(.9, .93, .96)' : 'vec3(1.)'}
         float weit;`,
       farbe: BODENFARBE,
       rauheit: 'roughnessFactor = rauh;',
@@ -276,6 +277,7 @@ const BODENFARBE = `{
   // Aus der Ferne wird die Textur ruhiger, sonst fällt auf, dass sie sich wiederholt.
   weit = smoothstep(.018, .11, max(fwidth(k.x), fwidth(k.y)));
   if (weit > .01 && pol < .99) { a = mix(a, texture2D(tA, k / 5., 4.5).rgb, weit * .6 * (1. - pol)); b = mix(b, texture2D(tB, k / 6., 4.5).rgb, weit * .5 * (1. - pol)); }
+  a *= ABTON; b *= mix(vec3(1.), ABTON, .5);
   float mb = smoothstep(-.09, .09, vArt.x - .52 + (gross.g - .5) * .22 + (bn.b - an.b) * .13);
   vec3 c = mix(a, b, mb); bodenN = vec3(mix(an.rg, bn.rg, mb) * 2. - 1., 0.) * .8 * (1. - weit * .65); 
   // Eis glänzt, Schnee nicht. Glas und nasser Schiefer glänzen überall.
@@ -319,7 +321,11 @@ const BODENFARBE = `{
     c = mix(c, vec3(1., .92, .6), (smoothstep(.38, .5, e.a) - smoothstep(.5, .62, e.a)) * uNetz * .9);
     c = mix(c, lum > .45 ? c * .45 : c * 1.7 + .08, linie * uRaster * .55);
   }
-  c = mix(c, uSturmton * 1.5, uSturm * .45);
+  c = mix(c, uSturmton * 1.5, uSturm * .38);
+  if (uSturm > .02) { // Schleier aus Schnee, Sand oder Sporen fegen dicht über den Boden.
+    float zug = texture2D(tR, vKarte * vec2(.022, .15) - vec2(uUhr * .11, uUhr * .02)).r * .65 + texture2D(tR, vKarte * vec2(.05, .42) - vec2(uUhr * .21, uUhr * .015)).g * .45;
+    c = mix(c, uSturmton * 2., smoothstep(.52, .72, zug) * uSturm * .7);
+  }
   diffuseColor.rgb = c;
 }`;
 
@@ -330,7 +336,7 @@ vec3 waben(vec2 p){ const vec2 s = vec2(1., 1.7320508); vec4 c = floor(vec4(p, p
   return vec3(.5 - max(dot(q, s * .5), q.x), fract(sin(dot(b.zw, vec2(127.1, 311.7))) * 43758.5), length(b.xy)); }`;
 /** Wasser, Lava, Treibsand, Sole, Moor, Klüfte, Quecksilber und Nanoschlamm: eine Schale, deren Farbe von der Tiefe darunter abhängt. */
 function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { value: number }, dicht: number): MeshStandardMaterial {
-  const [flach, tief, saum] = ({ eis: ['#4fbcd2', '#0f4a6e', '#e9f7fc'], lava: ['#ff6a14', '#3a0f08', '#ffd35e'], wueste: ['#c98d49', '#8d5a28', '#e9bd7c'], salz: ['#f3a3b8', '#b8527c', '#fff6f4'],
+  const [flach, tief, saum] = ({ eis: ['#4fbcd2', '#0f4a6e', '#e9f7fc'], lava: ['#ff6a14', '#3a0f08', '#ffd35e'], wueste: ['#c98d49', '#8d5a28', '#e9bd7c'], salz: ['#f0a0b4', '#8a3566', '#ffeeea'],
     pilz: ['#4b6b38', '#10201c', '#9ec46e'], kristall: ['#6a3cc0', '#07030f', '#e6c4ff'], sturm: ['#c9d2da', '#8d99a4', '#f2f7fa'], ruinen: ['#1f6b66', '#06191c', '#7dffe6'] } as const)[id].map((c) => new Color(c));
   const spiegelt = !['lava', 'wueste', 'kristall'].includes(id);
   const lava = id === 'lava', sand = id === 'wueste', kluft = id === 'kristall', nano = id === 'ruinen', metall = id === 'sturm', moor = id === 'pilz', hell = lava || kluft || nano || moor, dicht2 = lava || sand || kluft || nano || metall;
@@ -344,7 +350,9 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
       if (tiefe < -.03) discard;
       float r = texture2D(tR, k * .05 + vec2(uUhr * .004, 0.)).g, t = clamp(tiefe / .75, 0., 1.);
       ${lava ? `vec2 q = k / 10. + (texture2D(tR, k * .02 + uUhr * .0025).rg - .5) * .22; vec3 g = texture2D(tG, q + vec2(uUhr * .006, uUhr * .003)).rgb, g2 = texture2D(tG, q * 1.7 + vec2(-uUhr * .004, uUhr * .007) + .4).rgb;
-        leucht = max(g, g2 * .8) * (1. + .3 * sin(uUhr * 1.3 + r * 14.)) + vec3(1., .3, .04) * (1. - smoothstep(0., .22, tiefe)) * .9;
+        // Große dunkle Schollen treiben auf der Glut, am Ufer bleibt sie offen.
+        float kruste = smoothstep(.46, .56, texture2D(tR, k * .045 + vec2(uUhr * .0022, -uUhr * .0016)).r * .75 + texture2D(tR, k * .16 + uUhr * .002).g * .3) * smoothstep(.12, .5, tiefe);
+        leucht = max(g, g2 * .8) * (1. + .3 * sin(uUhr * 1.3 + r * 14.)) * (1. - kruste * .82) + vec3(1., .3, .04) * (1. - smoothstep(0., .22, tiefe)) * .9;
         leucht *= uGlut; diffuseColor.rgb = mix(vec3(.05, .03, .035), vec3(.12, .07, .07), r);`
     : sand ? `vec2 q = k / 6. + (texture2D(tR, k * .03 + uUhr * .003).rg - .5) * .5; diffuseColor.rgb = mix(uFlach, uTief, t * .8 + r * .2) * (.55 + texture2D(tG, q).g * .85);
         diffuseColor.rgb = mix(diffuseColor.rgb, uSaum, (1. - smoothstep(.0, .12, tiefe)) * .5);`
@@ -367,6 +375,7 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
         float eisig = ${id === 'eis' ? 'smoothstep(.6, .66, texture2D(tR, k * .034 + .2).r + (1. - t) * .12)' : id === 'salz' ? 'smoothstep(.6, .65, texture2D(tR, k * .05 + .6).r * .8 + texture2D(tR, k * .21).g * .25 + (1. - t) * .1)' : '0.'}; scholle = eisig;
         // Lichtnetz am Grund, wo es flach ist
         { vec2 w1 = texture2D(tW, k * .11 + uUhr * .006).rg, w2 = texture2D(tW, k * .13 - uUhr * .007 + .5).rg; float netz = pow(clamp(1. - abs(w1.x - w2.y) * 5.5, 0., 1.), 5.); diffuseColor.rgb += uFlach * netz * (1. - t) * ${moor ? '.15' : '.7'}; }
+        ${id === 'salz' ? '// Terrassen aus Salz, wo der See früher höher stand\n        { float ring = smoothstep(.55, 1., sin(tiefe * 34. + r * 7.)) * (1. - smoothstep(.1, .62, tiefe)); diffuseColor.rgb = mix(diffuseColor.rgb, uSaum * .92, ring * .55); }' : ''}
         diffuseColor.rgb = mix(diffuseColor.rgb, uSaum, max(schaum * .9, eisig * .8));
         ${moor ? `float blase = smoothstep(.8, .9, texture2D(tR, k * .3 + vec2(0., uUhr * .01)).r); leucht = vec3(.35, 1., .5) * (blase * .5 + schaum * .12);` : ''}
         diffuseColor.a = clamp(max(${moor ? '.86 + t * .13' : '.62 + t * .36'}, max(schaum, eisig)), 0., 1.) * smoothstep(-.03, .02, tiefe);`}

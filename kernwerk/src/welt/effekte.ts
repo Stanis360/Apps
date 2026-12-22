@@ -101,16 +101,19 @@ export class Wetter {
       pilz: ['#8dffc8', 2.4, 0.3, 0.12, 0.2, 0.06], kristall: ['#ecc9ff', 2.2, 0.25, 0.1, 0.16, 0.05], sturm: ['#b9cbd9', 0.8, 2.4, 0.6, -11, 0.36], ruinen: ['#e0bd92', 0.9, 1.1, 0.3, 0.12, 0.045],
       eis: ['#ffffff', 1, 0.7, 0.4, -1.1, 0.075], lava: ['#ff8a34', 3.4, 0.3, 0.1, 0.7, 0.05], wueste: ['#f7d79c', 0.9, 3.2, 0.5, 0.1, 0.045], salz: ['#ffffff', 1.6, 0.35, 0.1, 0.12, 0.05] } as const)[id];
     const regen = id === 'sturm', glueht = id === 'lava' || id === 'pilz';
-    this.u = { uUhr: uhr, uMitte: { value: new Vector3() }, uOst: { value: new Vector3() }, uAuf: { value: new Vector3() }, uSued: { value: new Vector3() }, uWeg: { value: [0, 0] }, uWeite: { value: 20 }, uTon: { value: farbe.set(ton).multiplyScalar(hell).clone() }, uTempo: { value: new Vector3(vx, vh, vy) }, uGroesse: { value: groesse }, uSicht: { value: 1 }, uSturm: { value: 0 }, uTag: { value: 1 }, uHoch: { value: 1000 } };
+    this.u = { uUhr: uhr, uMitte: { value: new Vector3() }, uOst: { value: new Vector3() }, uAuf: { value: new Vector3() }, uSued: { value: new Vector3() }, uWeg: { value: [0, 0] }, uWeite: { value: 20 }, uTon: { value: farbe.set(ton).multiplyScalar(hell).clone() }, uTempo: { value: new Vector3(vx, vh, vy) }, uGroesse: { value: groesse }, uSicht: { value: 1 }, uSturm: { value: 0 }, /** Zurückgelegte Zeit des Windes: läuft im Unwetter schneller. */ uLauf: { value: 0 }, uTag: { value: 1 }, uHoch: { value: 1000 } };
     this.netz = new Points(g, new ShaderMaterial({
       transparent: true, depthWrite: false, uniforms: this.u,
-      vertexShader: `uniform float uUhr, uWeite, uGroesse, uSicht, uSturm, uHoch; uniform vec3 uMitte, uOst, uAuf, uSued, uTempo; uniform vec2 uWeg; varying float vA;
-        void main(){ vec3 q = position, v = uTempo * (1. + uSturm * 5.); vec3 b = vec3(uWeite, uWeite * .55, uWeite);
-          vec3 s = fract(q + (v * uUhr * (.6 + q.yzx * .8) + vec3(sin(uUhr + q.y * 40.) * .3, 0., cos(uUhr * .8 + q.x * 40.) * .3) - vec3(uWeg.x, 0., uWeg.y)) / b);
+      vertexShader: `uniform float uUhr, uLauf, uWeite, uGroesse, uSicht, uSturm, uHoch; uniform vec3 uMitte, uOst, uAuf, uSued, uTempo; uniform vec2 uWeg; varying float vA; varying vec3 vZug;
+        void main(){ vec3 q = position, v = uTempo; vec3 b = vec3(uWeite, uWeite * .55, uWeite);
+          vec3 s = fract(q + (v * uLauf * (.6 + q.yzx * .8) + vec3(sin(uUhr + q.y * 40.) * .3, 0., cos(uUhr * .8 + q.x * 40.) * .3) - vec3(uWeg.x, 0., uWeg.y)) / b);
           vec3 r = (s - vec3(.5, .02, .5)) * b; vec3 w = uMitte + uOst * r.x + uAuf * (r.y - (r.x * r.x + r.z * r.z) / 95.) + uSued * r.z;
           vec4 p = viewMatrix * vec4(w, 1.); gl_Position = projectionMatrix * p; gl_PointSize = clamp(uGroesse * (.6 + q.x) * (1. + uSturm) * uHoch / -p.z, 1., ${regen ? '46.' : '10.'});
+          ${regen ? 'vZug = vec3(1., 0., 0.);' : `// Im Sturm ziehen sich die Flocken in Windrichtung lang.
+          vec4 p2 = projectionMatrix * viewMatrix * vec4(w + normalize(uOst * (uTempo.x + .6) + uSued * uTempo.z + uAuf * uTempo.y * .3) * .2, 1.); vec2 zug = (p2.xy / p2.w - gl_Position.xy / gl_Position.w) * vec2(projectionMatrix[1][1] / projectionMatrix[0][0], 1.);
+          float lang = uSturm * step(.35, q.z) * (2. + q.x * 5.); vZug = vec3(normalize(zug + 1e-6), 1. + lang); gl_PointSize = min(gl_PointSize * .8 * (1. + lang), 90.);`}
           vec3 e = smoothstep(0., .12, s) * smoothstep(1., .88, s); vA = e.x * e.y * e.z * uSicht * (${id === 'salz' || id === 'kristall' ? '.25 + .75 * abs(sin(uUhr * 2. + q.y * 60.))' : glueht ? '.5 + .5 * sin(uUhr * 5. + q.y * 60.)' : '.85'}); }`,
-      fragmentShader: `uniform vec3 uTon; uniform float uTag; varying float vA; void main(){ float r = length(gl_PointCoord - .5); gl_FragColor = vec4(uTon * ${id === 'lava' ? '1.' : glueht ? '(1. - .75 * uTag)' : '(.42 + .58 * uTag)'}, vA * ${regen ? 'smoothstep(.035, .0, abs(gl_PointCoord.x - .5 - (gl_PointCoord.y - .5) * -.16)) * smoothstep(.5, .1, abs(gl_PointCoord.y - .5)) * .55' : 'smoothstep(.5, .15, r)'}); }`,
+      fragmentShader: `uniform vec3 uTon; uniform float uTag; varying float vA; varying vec3 vZug; void main(){ vec2 c = vec2(gl_PointCoord.x - .5, .5 - gl_PointCoord.y); c = vec2(dot(c, vZug.xy), dot(c, vec2(-vZug.y, vZug.x)) * (vZug.z > 1. ? vZug.z * 1.9 : 1.)); float r = length(c); gl_FragColor = vec4(uTon * ${id === 'lava' ? '1.' : glueht ? '(1. - .75 * uTag)' : '(.42 + .58 * uTag)'}, vA * ${regen ? 'smoothstep(.035, .0, abs(gl_PointCoord.x - .5 - (gl_PointCoord.y - .5) * -.16)) * smoothstep(.5, .1, abs(gl_PointCoord.y - .5)) * .55' : 'smoothstep(.5, .15, r)'}); }`,
     }));
     this.netz.frustumCulled = false; this.netz.renderOrder = 5;
     eltern.add(this.netz);
