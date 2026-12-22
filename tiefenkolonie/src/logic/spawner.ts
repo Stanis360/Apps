@@ -19,14 +19,23 @@ export class Spawner {
   private bossSpawned = false;
   private swarmMs = 0;
 
-  constructor(private rng: Rng, private runSec: number, private layer: LayerId = 1) {}
+  /** from: Stelle des Einsatzes (0 … 1), bei der die Wellen beginnen; bosses: kommen gemeinsam am Ende. */
+  constructor(
+    private rng: Rng, private runSec: number, private layer: LayerId = 1,
+    private from = 0, private bosses: EnemyKind[] = [LAYERS[layer].boss],
+  ) {}
 
-  /** Gibt die Gegner zurück, die jetzt erscheinen sollen. Der Boss zählt nicht gegen das Limit. */
+  /** Fortschritt der Wellen, ab 1 kommt der Boss. */
+  private progress(tSec: number): number {
+    return this.from + (1 - this.from) * (tSec / this.runSec);
+  }
+
+  /** Gibt die Gegner zurück, die jetzt erscheinen sollen. Bosse zählen nicht gegen das Limit. */
   update(dtMs: number, tSec: number, aliveCount: number): EnemyKind[] {
     const out: EnemyKind[] = [];
-    const wave = waveAt(tSec, this.runSec);
+    const p = this.progress(tSec);
+    const wave = waveAt(p, 1);
     const L = LAYERS[this.layer];
-    const p = tSec / this.runSec;
     let room = L.maxAlive - aliveCount;
     this.acc += dtMs;
     while (this.acc >= wave.intervalMs) {
@@ -38,7 +47,7 @@ export class Spawner {
     }
     if (!this.bossSpawned && tSec >= this.runSec) {
       this.bossSpawned = true;
-      out.push(L.boss);
+      out.push(...this.bosses);
     }
     return out;
   }
@@ -47,7 +56,7 @@ export class Spawner {
   swarmDue(dtMs: number, tSec: number, aliveCount = 0): number {
     if (!LAYERS[this.layer].swarms) return 0;
     const F = BALANCE.splitterflieger;
-    const p = Math.min(1, Math.max(0, tSec / this.runSec));
+    const p = Math.min(1, Math.max(0, this.progress(tSec)));
     this.swarmMs += dtMs;
     if (this.swarmMs < F.swarmEveryMs + (F.swarmEveryLateMs - F.swarmEveryMs) * p) return 0;
     if (aliveCount >= LAYERS[this.layer].maxAlive) return 0;

@@ -6,6 +6,7 @@ import { COLORS, textStyle } from './style';
 import { freePoints, isLayerUnlocked } from '../logic/skills';
 import { LAYER_IDS, type LayerId } from '../logic/layers';
 import { CLASS_FOUNDED, dangerMult, isClassUnlocked } from '../logic/prestige';
+import { isEndlessUnlocked } from '../logic/endless';
 import { host } from './host';
 import { addVolumeSliders } from './volume';
 
@@ -19,6 +20,7 @@ export class MenuScene extends Phaser.Scene {
   private layerText!: Phaser.GameObjects.Text;
   private layerHint!: Phaser.GameObjects.Text;
   private dangerText!: Phaser.GameObjects.Text;
+  private recordTexts: Phaser.GameObjects.Text[] = [];
   private cards: { g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
 
   constructor() { super('menu'); }
@@ -50,6 +52,7 @@ export class MenuScene extends Phaser.Scene {
 
     // Klassenkarten
     this.cards = [];
+    this.recordTexts = [];
     const cw = CARD_W, ch = CARD_H, gap = CARD_GAP;
     CLASSES.forEach((id, i) => {
       const row = Math.floor(i / CARD_COLS), inRow = Math.min(CARD_COLS, CLASSES.length - row * CARD_COLS);
@@ -62,11 +65,15 @@ export class MenuScene extends Phaser.Scene {
       const name = this.add.text(-cw / 2 + 72, -38, T.classes[id].name, textStyle(22)).setOrigin(0, 0.5);
       const desc = this.add.text(-cw / 2 + 72, -26, T.classes[id].desc, { ...textStyle(14, '#d6c8ff'), lineSpacing: -3, wordWrap: { width: cw - 82 } }).setOrigin(0, 0);
       const pts = this.add.text(cw / 2 - 12, ch / 2 - 3, open ? T.menu.freePoints(freePoints(host().progress, id)) : T.menu.classLocked(CLASS_FOUNDED[id]!), textStyle(14, open ? '#5fd068' : '#ffe14d')).setOrigin(1, 1);
-      c.add([g, icon, key, name, desc, pts]);
+      // unten links, gegenüber den Skillpunkten
+      const rec = this.add.text(-cw / 2 + 72, ch / 2 - 4, '', textStyle(13, '#ff8a3d')).setOrigin(0, 1);
+      this.recordTexts.push(rec);
+      c.add([g, icon, key, name, desc, pts, rec]);
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on('pointerdown', () => { this.select(id); });
       this.cards.push({ g, c });
     });
+    this.drawRecords();
     this.add.text(w / 2, 482, T.menu.pickClass, textStyle(18, '#9a8fb8')).setOrigin(0.5);
     this.select(this.selected);
 
@@ -149,6 +156,13 @@ export class MenuScene extends Phaser.Scene {
     this.layer = free[(free.indexOf(this.layer) + 1) % free.length];
     this.registry.set('lastLayer', this.layer);
     this.drawLayer();
+    this.drawRecords();
+  }
+
+  /** Tiefster Lauf je Klasse in der gewählten Schicht. */
+  private drawRecords() {
+    const open = isEndlessUnlocked(host().progress);
+    this.recordTexts.forEach((t, i) => t.setText(open ? T.endless.record(host().records[CLASSES[i]][this.layer]) : ''));
   }
 
   private drawLayer() {

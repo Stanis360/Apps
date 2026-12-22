@@ -33,11 +33,11 @@ export class BugPack {
   private rageUntil = 0;
   private broodAt = 0;
 
-  constructor(private run: RunScene, wall: Phaser.Tilemaps.TilemapLayer) {
+  constructor(private run: RunScene, wall: Phaser.Tilemaps.TilemapLayer, start: number) {
     this.group = run.physics.add.group();
     run.physics.add.collider(this.group, wall);
     this.bars = run.add.graphics().setDepth(7);
-    for (let i = 0; i < run.state.stats.bugs; i++) this.hatch(run.player.x, run.player.y);
+    for (let i = 0; i < start; i++) this.hatch(run.player.x, run.player.y);
   }
 
   private get now() { return this.run.state.timeSec; }

@@ -5,8 +5,9 @@ import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos 
 import { generateCave, parseSeed } from '../logic/caveGen';
 import { enemyStats, frontArmorFactor, isBossKind, LAYERS, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
-import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
+import { BOSS_PATH_RADIUS, distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { bonusOre, dangerMult, isClassUnlocked, powerMult } from '../logic/prestige';
+import { depthBosses, depthLengthSec, depthMult, ENDLESS, isEndlessUnlocked, rageLevel, rageMult } from '../logic/endless';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
@@ -68,6 +69,10 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   /** Säurebiss: nimmt bis zu dieser Spielzeit mehr Schaden. */
   acidTaken = 0;
   acidUntil = 0;
+  /** Boss: Spielzeit beim Erscheinen, Wutstufe und ihr Schadensfaktor. */
+  bornAt = 0;
+  rage = 0;
+  rageDmg = 1;
   /** Brennt bis zu dieser Spielzeit. */
   burnUntil = 0;
 }
@@ -81,6 +86,20 @@ let shotSeq = 0;
 interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; maxHp: number; cooldown: number; since: number }
 interface Drone { img: Phaser.GameObjects.Image; cooldown: number }
 
+/** Was beim Tieferfahren in die nächste Höhle mitkommt. */
+interface Carry {
+  state: RunState;
+  depth: number;
+  danger: number;
+  runId: number;
+  secondChance: boolean;
+  shield: number;
+  veinsMined: number;
+  newRecord: boolean;
+  /** Größe des Käferrudels. */
+  bugs: number;
+}
+
 export class RunScene extends Phaser.Scene {
   state!: RunState;
   map!: CaveMap;
@@ -90,7 +109,14 @@ export class RunScene extends Phaser.Scene {
   bullets!: Phaser.Physics.Arcade.Group;
   acid!: Phaser.Physics.Arcade.Group;
   gems: Phaser.GameObjects.Image[] = [];
-  boss: Enemy | null = null;
+  /** Lebende Bosse; ab Tiefe 5 sind es zwei. */
+  bosses: Enemy[] = [];
+  /** 0 = normaler Einsatz, danach die Tiefe im Endlosmodus. */
+  depth = 0;
+  /** Alle Bosse besiegt: nichts trifft mehr, gleich kommt „hoch oder tiefer“. */
+  private depthDone = false;
+  private depthStart = 0;
+  private newRecord = false;
   rng!: Rng;
   private spawner!: Spawner;
   private keys!: Record<'up' | 'down' | 'left' | 'right' | 'w' | 'a' | 's' | 'd', Phaser.Input.Keyboard.Key>;
@@ -152,7 +178,8 @@ export class RunScene extends Phaser.Scene {
   layer: LayerId = 1;
   seed = 0;
 
-  create(init?: { classId?: ClassId; layer?: LayerId }) {
+  create(init?: { classId?: ClassId; layer?: LayerId; carry?: Carry }) {
+    const carry = init?.carry;
     const cls = init?.classId ?? 'soldat';
     this.classId = isClassUnlocked(host().prestige, cls) ? cls : 'soldat';
     this.pack = null;
@@ -164,7 +191,11 @@ export class RunScene extends Phaser.Scene {
     this.layer = forced || isLayerUnlocked(host().progress, wanted) ? wanted : 1;
     this.ended = false;
     this.gems = [];
-    this.boss = null;
+    this.bosses = [];
+    this.depth = carry?.depth ?? 0;
+    this.depthDone = false;
+    this.depthStart = carry?.state.timeSec ?? 0;
+    this.newRecord = carry?.newRecord ?? false;
     this.fireMs = 0;
     this.fieldTile = { x: -1, y: -1 };
     this.pendingLevels = 0;
@@ -178,8 +209,8 @@ export class RunScene extends Phaser.Scene {
     this.thornHits = 0;
     this.adrenalineUntil = 0;
     this.dashHit = new Set();
-    this.shield = 0;
-    this.veinsMined = 0;
+    this.shield = carry?.shield ?? 0;
+    this.veinsMined = carry?.veinsMined ?? 0;
     this.near = 0;
     this.rushUntil = 0;
     this.stompMs = 0;
@@ -198,27 +229,29 @@ export class RunScene extends Phaser.Scene {
     this.pillarMs = 0;
     this.beamMs = 0;
     this.aimLine = null;
-    this.runSec = runLengthSec(isFastMode(window.location.search));
-    this.seed = (test ? parseSeed(window.location.search) : null) ?? (Date.now() & 0x7fffffff);
+    const fast = isFastMode(window.location.search);
+    this.runSec = this.depth > 0 ? depthLengthSec(fast) : runLengthSec(fast);
+    const fixedSeed = test ? parseSeed(window.location.search) : null;
+    this.seed = fixedSeed !== null ? fixedSeed + this.depth : Date.now() & 0x7fffffff;
     this.rng = createRng(this.seed ^ 0x5eed);
-    this.spawner = new Spawner(this.rng, this.runSec, this.layer);
+    this.spawner = new Spawner(this.rng, this.runSec, this.layer, this.depth > 0 ? ENDLESS.waveFrom : 0, depthBosses(this.layer, this.depth));
     this.map = generateCave(LAYERS[this.layer].cave, this.seed);
-    const stats = applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
+    const stats = carry?.state.stats ?? applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
     const gear = gearBonus(host().factory.tiers);
-    stats.maxHp += gear.hpBonus;
+    if (!carry) stats.maxHp += gear.hpBonus;
     const pr = host().prestige;
-    this.danger = pr.danger;
+    this.danger = carry?.danger ?? pr.danger;
     this.starPower = powerMult(pr);
-    this.secondChance = pr.bought.includes('zweiteChance');
+    this.secondChance = carry?.secondChance ?? pr.bought.includes('zweiteChance');
     this.safeUntil = 0;
-    stats.maxHp = Math.round(stats.maxHp * this.starPower);
+    if (!carry) stats.maxHp = Math.round(stats.maxHp * this.starPower);
     this.gearDamage = gear.damageMult;
-    this.runId = host().nextRunId();
+    this.runId = carry?.runId ?? host().nextRunId();
     host().save();
     this.dash = new Dash(BALANCE.dash.cooldownMs * stats.dashCooldownMult, BALANCE.dash.durationMs);
     this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
     const owned = startUpgrades(this.classId, host().progress.bought[this.classId]);
-    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned, timeSec: 0, kills: 0 };
+    this.state = carry?.state ?? { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned, timeSec: 0, kills: 0 };
 
     // Karte
     const data = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : this.rng() < 0.18 ? 1 : 0)));
@@ -248,8 +281,8 @@ export class RunScene extends Phaser.Scene {
     this.enemies = this.physics.add.group();
     this.bullets = this.physics.add.group();
     this.acid = this.physics.add.group();
-    // Splitterflieger fliegen über Wände
-    this.physics.add.collider(this.enemies, layer, undefined, (e) => (e as Enemy).kind !== 'splitterflieger');
+    // Splitterflieger fliegen über Wände; Bosse folgen dem Wegfeld und bleiben so von selbst auf Boden
+    this.physics.add.collider(this.enemies, layer, undefined, (e) => (e as Enemy).kind !== 'splitterflieger' && !isBossKind((e as Enemy).kind));
     this.physics.add.collider(this.bullets, layer, (b) => (b as Shot).destroy());
     this.physics.add.collider(this.acid, layer, (b) => (b as Shot).destroy());
     this.physics.add.overlap(this.bullets, this.enemies, (b, e) => {
@@ -269,7 +302,7 @@ export class RunScene extends Phaser.Scene {
       }
     });
 
-    if (stats.bugs > 0) this.pack = new BugPack(this, layer);
+    if (stats.bugs > 0) this.pack = new BugPack(this, layer, Math.max(stats.bugs, carry?.bugs ?? 0));
     if (stats.flame) this.flame = new Flamethrower(this);
     if (stats.lightning) this.lightning = new LightningGun(this);
 
@@ -310,14 +343,21 @@ export class RunScene extends Phaser.Scene {
 
   update(_time: number, deltaMs: number) {
     if (this.ended) return;
+    if (this.depthDone) {
+      // erst die offenen Level-ups, dann die Frage
+      if (this.pendingLevels > 0) this.openLevelUp();
+      else this.openDescend();
+      return;
+    }
     const dt = Math.min(deltaMs, 50) / 1000;
     this.state.timeSec += dt;
 
     this.movePlayer();
     this.updateField();
     this.spawn(deltaMs);
-    const swarm = this.spawner.swarmDue(deltaMs, this.state.timeSec, this.enemies.countActive(true));
+    const swarm = this.spawner.swarmDue(deltaMs, this.depthTime, this.enemies.countActive(true));
     if (swarm > 0) this.warnSwarm(swarm);
+    this.updateRage();
     this.updateQueen(deltaMs);
     this.moveEnemies(dt);
     if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
@@ -342,6 +382,7 @@ export class RunScene extends Phaser.Scene {
     if (this.ended) return;
 
     this.events.emit('hud', this.state);
+    if (this.depthDone) return;
     if (this.state.hp <= 0 && !this.revive()) { this.endRun('tod'); return; }
     if (this.pendingLevels > 0) this.openLevelUp();
   }
@@ -364,9 +405,14 @@ export class RunScene extends Phaser.Scene {
     return true;
   }
 
-  /** Schadensfaktor der Gegner aus Schicht und Gefahr. */
+  /** Sekunden in der aktuellen Höhle (timeSec zählt über alle Tiefen). */
+  get depthTime(): number {
+    return this.state.timeSec - this.depthStart;
+  }
+
+  /** Schadensfaktor der Gegner aus Schicht, Gefahr und Tiefe. */
   private get enemyDmg(): number {
-    return LAYERS[this.layer].dmgMult * dangerMult(this.danger).dmg;
+    return LAYERS[this.layer].dmgMult * dangerMult(this.danger).dmg * depthMult(this.depth).dmg;
   }
 
   pauseRun() {
@@ -739,11 +785,12 @@ export class RunScene extends Phaser.Scene {
   }
 
   private spawn(deltaMs: number) {
-    const kinds = this.spawner.update(deltaMs, this.state.timeSec, this.enemies.countActive(true) - (this.boss ? 1 : 0));
+    const kinds = this.spawner.update(deltaMs, this.depthTime, this.enemies.countActive(true) - this.bosses.length);
     for (const kind of kinds) {
       const tile = pickSpawnTile(this.map, this.rng, this.player, BALANCE.spawner.minSpawnDistance);
-      if (!tile) continue;
-      this.spawnEnemy(kind, tile);
+      // ein Boss darf nie ausfallen, sonst endet die Höhle nicht
+      if (tile) this.spawnEnemy(kind, tile);
+      else if (isBossKind(kind)) this.spawnEnemy(kind, this.map.elevator);
     }
   }
 
@@ -760,7 +807,7 @@ export class RunScene extends Phaser.Scene {
     const r = ENEMY_RADIUS[kind];
     e.setCircle(r, e.width / 2 - r, e.height / 2 - r);
     e.kind = kind;
-    const es = enemyStats(kind, this.layer, this.danger);
+    const es = enemyStats(kind, this.layer, this.danger, this.depth);
     e.maxHp = e.hp = es.hp;
     e.speed = es.speed;
     e.contactDps = es.contactDps;
@@ -773,10 +820,11 @@ export class RunScene extends Phaser.Scene {
     const isBoss = isBossKind(kind);
     e.setDepth(isBoss ? 9 : 5);
     if (isBoss) {
-      this.boss = e;
+      this.bosses.push(e);
+      e.bornAt = this.state.timeSec;
       e.setPushable(false);
       e.setCircle(30, e.width / 2 - 30, e.height / 2 - 30);
-      this.events.emit('hint', kind === 'koenigin' ? T.hud.queenArrives : T.hud.bossArrives, '#ff4d6d');
+      this.events.emit('hint', this.bosses.length > 1 ? T.hud.bothArrive : kind === 'koenigin' ? T.hud.queenArrives : T.hud.bossArrives, '#ff4d6d');
       audio.play('bossWarnung');
       audio.music('boss');
       this.cameras.main.shake(400, 0.006);
@@ -784,6 +832,22 @@ export class RunScene extends Phaser.Scene {
     e.setScale(0.2);
     this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
     return e;
+  }
+
+  /** In den Tiefen werden Bosse mit der Zeit wütender, damit niemand ewig stehen bleibt. */
+  private updateRage() {
+    for (const b of this.bosses) {
+      const level = rageLevel(this.state.timeSec - b.bornAt, this.depth);
+      if (level === b.rage) continue;
+      b.rage = level;
+      const m = rageMult(level), es = enemyStats(b.kind, this.layer, this.danger, this.depth);
+      b.rageDmg = m.dmg;
+      b.contactDps = es.contactDps * m.dmg;
+      b.speed = es.speed * m.speed;
+      if (level === 1) this.events.emit('hint', T.hud.rages(b.kind === 'koenigin' ? T.hud.queen : T.hud.boss), '#ff4d6d');
+      audio.play('bossWarnung');
+      this.tweens.add({ targets: b, scale: 1.25, yoyo: true, duration: 180 });
+    }
   }
 
   private moveEnemies(dt: number) {
@@ -798,7 +862,7 @@ export class RunScene extends Phaser.Scene {
       if (e.slow > 0 && e.slowUntil <= t) { e.slow = 0; e.clearTint(); }
       const pace = (1 - e.slow) * (this.flame?.pace(e) ?? 1);
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
-      const body = isBossKind(e.kind) ? 30 : ENEMY_RADIUS[e.kind];
+      const body = isBossKind(e.kind) ? BOSS_PATH_RADIUS : ENEMY_RADIUS[e.kind];
 
       if (e.kind === 'splitterflieger') {
         // fliegt geradewegs auf den Spieler zu, über Wände hinweg
@@ -808,7 +872,8 @@ export class RunScene extends Phaser.Scene {
         continue;
       }
       // Lenkziel: direkt zum Spieler, wenn frei und nah; sonst den Weg entlang (alle ~150 ms neu)
-      if (now >= e.steerAt) {
+      // Bosse jedes Bild neu: ohne Wand-Kollision dürfen sie nicht über das Ziel hinausschießen
+      if (now >= e.steerAt || isBossKind(e.kind)) {
         e.steerAt = now + 120 + this.rng() * 60;
         if (dist < TILE * 4 && segmentClear(this.map, e, this.player, body)) e.steer = null;
         else e.steer = steerTarget(this.map, this.field, e, body);
@@ -840,7 +905,7 @@ export class RunScene extends Phaser.Scene {
           e.shotMs = 0;
           const n = BALANCE.boss.burstCount;
           const off = this.rng() * Math.PI;
-          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg, e);
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg * e.rageDmg, e);
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
@@ -873,8 +938,8 @@ export class RunScene extends Phaser.Scene {
 
   /** Königin: Säulen um den Spieler und Strahl mit Ziellinie. */
   private updateQueen(deltaMs: number) {
-    const q = this.boss;
-    if (!q || !q.active || q.kind !== 'koenigin') return;
+    const q = this.bosses.find((b) => b.active && b.kind === 'koenigin');
+    if (!q) return;
     const K = BALANCE.koenigin;
     this.pillarMs += deltaMs;
     if (this.pillarMs >= K.pillarIntervalMs) {
@@ -905,7 +970,7 @@ export class RunScene extends Phaser.Scene {
     });
   }
 
-  private fireBeam(from: { x: number; y: number }, angle: number) {
+  private fireBeam(from: Enemy, angle: number) {
     const K = BALANCE.koenigin;
     const end = beamEnd(this.map, from, angle, K.beamLen);
     const g = this.add.graphics().setDepth(12);
@@ -915,7 +980,7 @@ export class RunScene extends Phaser.Scene {
     this.beams++;
     // Körper des Spielers (13 px) zählt mit
     if (beamHits(this.map, from, angle, this.player, K.beamHalfWidth + 13, K.beamLen)) {
-      this.hurtPlayer(K.beamDamage * this.enemyDmg);
+      this.hurtPlayer(K.beamDamage * this.enemyDmg * from.rageDmg);
     }
   }
 
@@ -1151,12 +1216,13 @@ export class RunScene extends Phaser.Scene {
       this.pack?.onKill(e.x, e.y);
       this.flame?.onKill(e);
     }
-    if (e === this.boss) {
-      this.boss = null;
+    if (this.bosses.includes(e)) {
+      this.bosses = this.bosses.filter((b) => b !== e);
+      const kind = e.kind;
       e.destroy();
       this.cameras.main.shake(500, 0.01);
-      if (e.kind === 'koenigin') this.endRun('sieg', BALANCE.koenigin.oreDrop, BALANCE.koenigin.glowDrop);
-      else this.endRun('sieg', BALANCE.boss.oreDrop);
+      host().beatBoss(kind === 'koenigin' ? 2 : 1);
+      if (this.bosses.length === 0) this.finishDepth();
       return;
     }
     e.destroy();
@@ -1269,7 +1335,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   hurtPlayer(amount: number) {
-    if (this.invincible || this.dash.active || this.state.timeSec < this.safeUntil) return;
+    if (this.depthDone || this.invincible || this.dash.active || this.state.timeSec < this.safeUntil) return;
     amount = damageTaken(this.state.stats, amount, this.state.hp / this.state.stats.maxHp);
     if (this.state.stats.turretShield > 0 && this.turrets.some((t) => Phaser.Math.Distance.Between(t.base.x, t.base.y, this.player.x, this.player.y) <= BALANCE.turretShieldRange)) {
       amount *= 1 - this.state.stats.turretShield;
@@ -1285,13 +1351,50 @@ export class RunScene extends Phaser.Scene {
     this.time.delayedCall(80, () => this.player.clearTint());
   }
 
-  endRun(outcome: RunResult['outcome'], extraOre = 0, extraGlow = 0) {
+  /** Alle Bosse besiegt: Beute und Rekord zählen, dann hoch oder tiefer (falls schon frei). */
+  private finishDepth() {
+    if (LAYERS[this.layer].boss === 'koenigin') {
+      this.state.ore += BALANCE.koenigin.oreDrop;
+      this.state.glow += BALANCE.koenigin.glowDrop;
+    } else this.state.ore += BALANCE.boss.oreDrop;
+    if (this.depth > 0 && host().recordDepth(this.classId, this.layer, this.depth)) this.newRecord = true;
+    if (!isEndlessUnlocked(host().progress)) { this.endRun('sieg'); return; }
+    this.depthDone = true;
+    this.state.hp = Math.max(1, this.state.hp);
+  }
+
+  private openDescend() {
+    this.player.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch('descend');
+  }
+
+  /** Beute, die beim Hochfahren jetzt sicher wäre. */
+  get securedOre(): number {
+    return bonusOre(this.state.ore, this.danger, host().prestige.bought);
+  }
+
+  /** Mit allem, was man hat, in die nächste Höhle. */
+  descend() {
+    if (this.ended || !this.depthDone) return;
+    this.ended = true;
+    audio.play('aufzug');
+    this.scene.stop('hud');
+    const carry: Carry = {
+      state: this.state, depth: this.depth + 1, danger: this.danger, runId: this.runId, secondChance: this.secondChance,
+      shield: this.shield, veinsMined: this.veinsMined, newRecord: this.newRecord,
+      bugs: this.pack?.count ?? 0,
+    };
+    this.scene.restart({ classId: this.classId, layer: this.layer, carry });
+  }
+
+  endRun(outcome: RunResult['outcome']) {
     if (this.ended) return;
     this.ended = true;
-    const base = this.state.ore + extraOre;
-    const ore = bonusOre(base, this.danger, host().prestige.bought);
+    const base = this.state.ore;
+    const ore = this.securedOre;
     const keep = (n: number) => (outcome === 'tod' ? lootAfterDeath(n) : n);
-    const glow = this.state.glow + extraGlow;
+    const glow = this.state.glow;
     const result: RunResult = {
       outcome,
       ore: keep(ore),
@@ -1303,10 +1406,12 @@ export class RunScene extends Phaser.Scene {
       classId: this.classId,
       layer: this.layer,
       glow: keep(glow),
-      bossBeaten: outcome === 'sieg',
+      depth: outcome === 'sieg' ? this.depth : Math.max(0, this.depth - 1),
+      newRecord: this.newRecord,
     };
     this.scene.stop('hud');
     this.scene.stop('levelup');
+    this.scene.stop('descend');
     this.scene.stop('pause');
     this.scene.start('result', result);
   }
@@ -1340,7 +1445,9 @@ export class RunScene extends Phaser.Scene {
       enemies: this.enemies?.countActive(true) ?? 0,
       timeSec: this.state?.timeSec ?? 0,
       ore: this.state?.ore ?? 0,
-      bossHp: this.boss?.active ? this.boss.hp : 0,
+      bossHp: this.bosses.reduce((a, b) => a + (b.active ? b.hp : 0), 0),
+      depth: this.depth,
+      secondChance: this.secondChance,
       veins: this.veins?.length ?? 0,
       turretMax: this.state?.stats.turretMax ?? 0,
       grenades: this.grenadesThrown ?? 0,

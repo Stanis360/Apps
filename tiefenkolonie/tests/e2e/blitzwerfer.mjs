@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const PORT = 4179;
+const PORT = 4180;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const errors = [];
 let failed = false;
@@ -52,6 +52,11 @@ try {
   check(await selected() === 'geologe', 'Pfeil hoch führt zurück');
   await page.keyboard.press('7');
   check(await fits(), 'Texte passen auf alle sieben Karten (frei)');
+  let ok = await run(() => {
+    const m = window.__game.scene.getScene('menu');
+    return m.cards.every(({ c }, i) => { const pts = c.list[5], rec = m.recordTexts[i]; pts.setText('10 Punkte frei'); rec.setText('Rekord: Tiefe 12'); return rec.x + rec.width <= pts.x - pts.width && c.list[4].y + c.list[4].height <= rec.y - rec.height + 4; });
+  });
+  check(ok, 'Rekord und Skillpunkte stehen nebeneinander');
   await sleep(200);
   await shot('blitz-menu');
 
@@ -100,7 +105,7 @@ try {
   check(r, 'Zweiter Ableiter in der Wartezeit geht nicht');
   await run(() => { R.state.stats.rodBlast = 80; window.h0 = lost(q); });
   check(await until(() => !L.rod), 'Ableiter verschwindet nach 6 s');
-  r = await run(() => { const d = lost(q) - h0; R.state.stats.rodBlast = 0; R.boss = null; clearAll(); return d; });
+  r = await run(() => { const d = lost(q) - h0; R.state.stats.rodBlast = 0; R.bosses = []; clearAll(); return d; });
   check(Math.abs(r - 80) < 0.1, `Letzter Knall: 80 Schaden (${r})`);
 
   // ---- Karten ----
@@ -123,8 +128,14 @@ try {
   r = await run(() => { R.state.stats.doubleBolt = true; const e = put('schwaermer', 60, 0); L.shots = 3; L.wait = 0; L.update(0.001); const o = lost(e); R.state.stats.doubleBolt = false; clearAll(); return o; });
   check(r === 24, `Doppelblitz: der 4. schlägt zweimal ein (${r})`);
 
+  // ---- Endlosmodus: die Waffe kommt mit in die Tiefe ----
+  await run(() => { window.old = L; up('ueberspringen'); R.depthDone = true; R.descend(); });
+  ok = await until(() => R.lightning && R.lightning !== old && R.scene.isActive() && R.depth === 1);
+  r = await run(() => { window.L = R.lightning; R.invincible = true; R.spawner.update = () => []; R.openLevelUp = () => {}; clearAll(); const e = put('schwaermer', 60, 0); const z = zap(); const o = [z, lost(e), R.state.stats.jumps, L.rodIn]; clearAll(); return o; });
+  check(ok && r[0] && r[1] === 12 && r[2] === 1 && r[3] === 0, `Tiefe 1: Blitz und Karten sind dabei, Ableiter bereit (${r})`);
+
   // ---- Last: 200 Gegner, lange Ketten ----
-  await run(() => { up('ueberspringen', 9); up('feuerrate', 5); up('gewitter'); L.wait = 0; L.readyAt = 0; L.placeRod(); window.__tk.spawn('schwaermer', 200); for (const e of R.activeEnemies()) e.hp = 1e6; });
+  await run(() => { up('ueberspringen', 8); up('feuerrate', 5); up('gewitter'); L.wait = 0; L.readyAt = 0; L.placeRod(); window.__tk.spawn('schwaermer', 200); for (const e of R.activeEnemies()) e.hp = 1e6; });
   await sleep(5000);
   const fps = await run(() => window.__tk.fps());
   await shot('blitz-last');
