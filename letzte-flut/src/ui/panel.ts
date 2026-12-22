@@ -1,7 +1,8 @@
 import type { Game } from '../logic/state';
+import { tripSums } from '../logic/endless';
 import type { Ending, Profile } from '../logic/save';
 import { ISLANDS } from '../logic/islands';
-import { ENDINGS, LETTERS, STORY, type Letter } from '../texts/briefe';
+import { ENDINGS, LETTERS, MOTTO, STORY, TRIP, type Letter } from '../texts/briefe';
 import { CAUSE, EXCUSE, ISLAND, TOOL } from '../texts/de';
 import { $, clockText, letterParts } from './hud';
 
@@ -62,18 +63,51 @@ function showLetters(p: Profile, back: () => void) {
 
 export const hidePanel = () => $('tafel').replaceChildren();
 
-export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void) {
-  const again = () => showMenu(p, resume, start, finale);
+export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void, endless: () => void) {
+  const again = () => showMenu(p, resume, start, finale, endless);
   const islands = ISLANDS.slice(0, p.reached + 1).map((d, i): [string, () => void] => [p.reached ? ISLAND[d.id].again : resume ? 'Neue Insel' : 'Spiel starten', () => start(i)]).reverse();
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   show(
     el('h1', 'Letzte Flut'),
     el('p', STORY.intro),
-    row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...islands),
-    quiet(lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : [])),
-    keys(),
-    el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}${p.finished ? ` ${STORY.seen(p.endings.length)}` : ''}`
+    row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...(p.finished ? [[TRIP.name, endless] as [string, () => void]] : []), ...islands),
+    quiet(lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
+      ...(p.reached ? [['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]] : [])),
+    ...(p.reached ? [] : [keys()]),
+    el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}${p.finished ? ` ${STORY.seen(p.endings.length)}` : ` ${TRIP.locked}`}`
       : 'Drei Inseln bis zum Festland: Strand, Dschungel und Vulkan.', 'klein'),
+  );
+}
+
+/** Vorraum des Endlos-Urlaubs: Regeln, Rekord, weiterspielen oder neu anfangen. */
+export function showTrip(p: Profile, saved: Game | null, resume: () => void, fresh: () => void, back: () => void) {
+  show(
+    el('h2', TRIP.name),
+    el('p', TRIP.intro),
+    el('p', `${TRIP.goal} ${p.best ? TRIP.best(p.best.nights, p.best.islands) : TRIP.noBest}`),
+    row(...(saved ? [[TRIP.resume(saved.trip!.level + 1), resume] as [string, () => void]] : []), [TRIP.fresh, fresh], ['Zurück', back]),
+  );
+}
+
+/** Nach jeder Endlos-Insel: next ist die schon gewürfelte nächste Insel, nach dem Untergang null. */
+export function showTripEnd(g: Game, p: Profile, record: boolean, next: Game | null, go: () => void, menu: () => void) {
+  const s = tripSums(g), best = record ? TRIP.record : p.best ? TRIP.best(p.best.nights, p.best.islands) : '';
+  const tools = g.tools.map((t) => TOOL[t].name).join(', ');
+  if (next) {
+    show(
+      el('h2', TRIP.extended),
+      el('p', TRIP.sums(s.nights, s.level) + (record && s.level > 1 ? ` ${TRIP.record}` : '')),
+      el('p', `${TRIP.next(ISLAND[next.trip!.def.id].name, MOTTO[next.trip!.motto].name)}${tools ? ` Du nimmst mit: ${tools}.` : ''}`),
+      row(['Zur nächsten Insel', go], ['Zum Menü', menu]),
+    );
+    return;
+  }
+  show(
+    el('h2', TRIP.over),
+    el('p', `${CAUSE[g.cause ?? 'flood']} ${TRIP.total(s.nights, s.level, clockText(s.seconds), s.kills)}`),
+    ...(best ? [el('p', best, record ? 'rekord' : '')] : []),
+    el('p', `Ebbe & Flott Reisen dazu: ${EXCUSE[g.cause ?? 'flood']}`, 'klein'),
+    row([TRIP.fresh, go], ['Zum Menü', menu]),
   );
 }
 

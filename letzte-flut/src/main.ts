@@ -3,13 +3,14 @@ import { craft, demolish, eat, interact, place, placeProblem } from './logic/act
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { swingTarget, update, type Input } from './logic/sim';
-import { clearGame, loadGame, loadProfile, recordEscape, saveGame, saveProfile, takeLetter, toolsFor, type Ending } from './logic/save';
+import { clearGame, loadGame, loadProfile, recordEscape, recordTrip, saveGame, saveProfile, takeLetter, toolsFor, type Ending } from './logic/save';
+import { nextTrip, startTrip } from './logic/endless';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
 import { Renderer } from './render/renderer';
 import { Sound } from './audio';
 import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
-import { hidePanel, showChoice, showEnd, showEnding, showMenu, showPause } from './ui/panel';
-import { LETTERS } from './texts/briefe';
+import { hidePanel, showChoice, showEnd, showEnding, showMenu, showPause, showTrip, showTripEnd } from './ui/panel';
+import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
 import { BUILD, TEXT } from './texts/de';
 
@@ -62,8 +63,25 @@ function startNew(island: number) {
   if (TEXT.arrive[island]) hud.toast(TEXT.arrive[island]);
   if (profile.letters[island] === 0) post();
 }
+/** Endlos-Insel betreten. Der Brief zur Ankunft nennt ihr Motto. */
+function enterTrip(n: { game: Game; world: World }) {
+  axeHintAt = -9;
+  use(n.game, n.world);
+  saveGame(store, game);
+  play();
+  const hint = TEXT.arrive[game.islandIndex];
+  if (hint) hud.toast(hint);
+  hud.letter(MOTTO[game.trip!.motto].letter, game.time);
+  sound.letter();
+}
+const newTrip = () => enterTrip(startTrip(freshSeed(), profile.plans));
+function tripMenu() {
+  const saved = loadGame(store, true);
+  showTrip(profile, saved?.game ?? null, () => { use(saved!.game, saved!.world); play(); }, newTrip, menu);
+}
 /** Bringt den nächsten Brief dieser Insel, falls noch einer fehlt. */
 function post() {
+  if (game.trip) return;
   const l = takeLetter(profile, game.islandIndex, LETTERS[game.islandIndex]);
   if (!l) return;
   saveProfile(store, profile);
@@ -71,7 +89,7 @@ function post() {
   sound.letter();
 }
 function toggleLetter() {
-  const last = LETTERS[game.islandIndex][profile.letters[game.islandIndex] - 1];
+  const last = game.trip ? MOTTO[game.trip.motto].letter : LETTERS[game.islandIndex][profile.letters[game.islandIndex] - 1];
   if (!hud.dropLetter() && last) hud.letter(last, game.time);
 }
 function menu() {
@@ -80,7 +98,7 @@ function menu() {
   const saved = loadGame(store);
   if (saved) use(saved.game, saved.world);
   else { const n = fresh(profile.reached); use(n.game, n.world); }
-  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending));
+  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending), tripMenu);
 }
 function pause() {
   if (mode !== 'play') return;
@@ -92,11 +110,21 @@ function pause() {
 }
 function finish() {
   mode = 'end';
-  clearGame(store);
+  clearGame(store, !!game.trip);
+  if (game.trip) { finishTrip(); return; }
   if (game.phase === 'won') recordEscape(profile, game);
   saveProfile(store, profile);
   $('hud').hidden = true;
   showEnd(game, profile, startNew, menu, ending);
+}
+function finishTrip() {
+  const record = recordTrip(profile, game);
+  saveProfile(store, profile);
+  $('hud').hidden = true;
+  const next = game.phase === 'won' ? nextTrip(game, freshSeed()) : null;
+  // Gleich speichern: Wer hier den Tab schließt, macht später auf der nächsten Insel weiter.
+  if (next) saveGame(store, next.game);
+  showTripEnd(game, profile, record, next?.game ?? null, next ? () => enterTrip(next) : newTrip, menu);
 }
 function ending(e: Ending) {
   mode = 'end';

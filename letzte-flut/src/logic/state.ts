@@ -1,6 +1,7 @@
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
-import { ISLANDS } from './islands';
+import type { Trip } from './endless';
+import { ISLANDS, type IslandDef } from './islands';
 
 export interface Building {
   id: number; kind: BuildId; tx: number; ty: number; hp: number;
@@ -24,6 +25,8 @@ export type Phase = 'playing' | 'won' | 'lost';
 export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava';
 
 export interface Game {
+  /** Nur im Endlos-Urlaub. islandIndex nennt dann die Landschaft. */
+  trip?: Trip;
   islandIndex: number;
   seed: number;
   rng: number;
@@ -75,12 +78,15 @@ export type GameEvent =
   | { type: 'night'; index: number } | { type: 'day'; index: number }
   | { type: 'fireOut' } | { type: 'end' };
 
-export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = []): { game: Game; world: World } {
-  const { island, objects, start } = makeIsland(ISLANDS[islandIndex], seed);
+/** Zahlen der aktuellen Insel, aus der Story oder gewürfelt. */
+export const defOf = (g: Pick<Game, 'islandIndex' | 'trip'>): IslandDef => g.trip?.def ?? ISLANDS[g.islandIndex];
+
+export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = [], trip?: Trip): { game: Game; world: World } {
+  const { island, objects, start } = makeIsland(defOf({ islandIndex, trip }), seed);
   return {
     world: { island },
     game: {
-      islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, phase: 'playing',
+      ...(trip && { trip }), islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, phase: 'playing',
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
       items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
       tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],
@@ -89,4 +95,4 @@ export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []
   };
 }
 
-export const boatStages = (g: Game): Cost[] => ISLANDS[g.islandIndex].boat;
+export const boatStages = (g: Game): Cost[] => defOf(g).boat;

@@ -1,3 +1,4 @@
+import type { Motto } from '../logic/endless';
 import type { Ending } from '../logic/save';
 
 /** Absender bestimmt das Papier: Reisebüro, Zettel eines Gastes, Tagebuch des Chefs, Kassenbeleg. */
@@ -55,4 +56,39 @@ export const ENDINGS: Record<Ending, { button: string; title: string; text: stri
     text: 'Du schreibst: „Meerblick stimmt. Er ist inzwischen überall.“ Der Stöpsel steht jetzt schön im Regal. Nur der Keller ist seit gestern etwas feucht.',
     letter: { from: 'buero', title: 'Danke für Ihre fünf Sterne!', text: 'Wir haben aufgerundet. Als Dank verlängern wir Ihren nächsten Urlaub kostenlos. Er hat kein Ende.', sign: TEAM },
   },
+};
+
+/** Endlos-Urlaub: Jede Insel hat ein Motto, der Brief zur Ankunft kündigt es an. */
+export const MOTTO: Record<Motto, { name: string; letter: Letter }> = {
+  start: { name: 'Anreise', letter: { from: 'buero', title: 'Ihr Urlaub ohne Ende', text: 'Schön, dass Sie wieder da sind! Sie bleiben diesmal für immer. Ihr Werkzeug hat leider der Zoll behalten.', sign: TEAM } },
+  group: { name: 'Reisegruppe', letter: { from: 'buero', title: 'Heute mit Reisegruppe', text: 'Es kommen viel mehr Krabben als sonst. Als Entschuldigung haben wir zwei Kisten extra aufgestellt.', sign: TEAM } },
+  wellness: { name: 'Wellnesswoche', letter: { from: 'buero', title: 'Wellnesswoche!', text: 'Mehr als die Hälfte Ihrer Besucher sind Spuckfrösche. Wer keine Gesichtsmaske möchte, stellt sich bitte hinter eine Mauer.', sign: TEAM } },
+  guards: { name: 'Sicherheitswoche', letter: { from: 'buero', title: 'Mehr Sicherheit für Sie', text: 'Es kommen weniger Gäste, dafür mehr Panzerkrabben. Holzzäune halten sie leider für Knäckebrot.', sign: TEAM } },
+  seaview: { name: 'Meerblick Plus', letter: { from: 'buero', title: 'Upgrade: Meerblick Plus', text: 'Das Meer kommt hier höher als sonst. Bauen Sie Ihr Boot weit oben, oder nennen Sie es Hausboot.', sign: TEAM } },
+  short: { name: 'Kurztrip', letter: { from: 'buero', title: 'Nur ein Kurztrip', text: 'Aus Kostengründen haben wir die Tage gekürzt. Ihr Boot braucht dafür weniger Material. Beeilen Sie sich gemütlich.', sign: TEAM } },
+  bare: { name: 'Naturbelassen', letter: { from: 'buero', title: 'Naturbelassene Insel', text: 'Hier wächst weniger als sonst. Andere nennen es kahl, wir nennen es Aussicht. Dafür gibt es zwei Kisten extra.', sign: TEAM } },
+  quiet: { name: 'Nachtruhe', letter: { from: 'buero', title: 'Bitte Nachtruhe einhalten', text: 'Heute kommen weniger Besucher. Die anderen haben sich über Ihren Lärm beim Bäumefällen beschwert.', sign: TEAM } },
+  stones: { name: 'Hot-Stone-Angebot', letter: { from: 'buero', title: 'Hot Stone zum halben Preis', text: 'Der Vulkan wirft heute fast doppelt so oft. Dafür liegt viel mehr Obsidian herum. Trinkgeld bitte an den Krater.', sign: TEAM } },
+};
+
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+export const nightsText = (n: number) => plural(n, 'Nacht', 'Nächte');
+const islandsText = (n: number) => plural(n, 'Insel', 'Inseln');
+export const TRIP = {
+  name: 'Endlos-Urlaub',
+  locked: 'Nach dem Ende der Geschichte wird der Endlos-Urlaub freigeschaltet.',
+  intro: 'Immer neue Inseln, jede etwas schwerer als die davor. Dein Werkzeug kommt mit, das Material nicht. Du startest mit leeren Händen, und wenn du untergehst, ist der Urlaub vorbei.',
+  goal: 'Es zählt, wie viele Nächte du überstehst.',
+  best: (n: number, i: number) => `Dein Rekord: ${nightsText(n)}, dabei ${islandsText(i)} geschafft.`,
+  noBest: 'Noch kein Rekord.',
+  resume: (n: number) => `Weiter auf Insel ${n}`,
+  fresh: 'Neuer Endlos-Urlaub',
+  hud: (level: number, nights: number) => `Insel ${level + 1} · ${nightsText(nights)}`,
+  hudTitle: (motto: string) => `Motto: ${motto}`,
+  extended: 'Urlaub verlängert!',
+  sums: (n: number, i: number) => `Bisher hast du ${nightsText(n)} überstanden und ${islandsText(i)} geschafft.`,
+  next: (island: string, motto: string) => `Als Nächstes: ${island}, Motto „${motto}“.`,
+  over: 'Urlaub vorbei',
+  total: (n: number, i: number, time: string, kills: number) => `Du hast ${nightsText(n)} überstanden und ${islandsText(i)} geschafft, in ${time} und mit ${kills} besiegten Angreifern.`,
+  record: 'Neuer Rekord!',
 };

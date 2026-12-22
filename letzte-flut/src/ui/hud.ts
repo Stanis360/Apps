@@ -5,7 +5,8 @@ import { heightAt } from '../logic/island';
 import { boatStages, type Game, type World } from '../logic/state';
 import { buildingSprite, itemSprite, toolSprite, type Sprite } from '../render/sprites';
 import { drawFlame } from '../render/figures';
-import type { Letter } from '../texts/briefe';
+import { tripSums } from '../logic/endless';
+import { MOTTO, TRIP, type Letter } from '../texts/briefe';
 import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, STAGES, TEXT, TOOL } from '../texts/de';
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -161,6 +162,14 @@ export class Hud {
     $('uhr-rest').textContent = c.night ? (lastNight ? TEXT.sinking(t) : TEXT.nightLeft(t)) : lastNight ? TEXT.lastFloodIn(t) : TEXT.floodIn(t);
     $('uhr-balken').style.width = `${(1 - c.progress) * 100}%`;
     $('uhr').className = (c.night ? 'nacht' : '') + (!c.night && c.secondsLeft < 30 ? ' eilig' : '');
+
+    const trip = $('uhr-reise');
+    trip.hidden = !g.trip;
+    if (g.trip) {
+      const text = TRIP.hud(g.trip.level, tripSums(g).nights);
+      if (trip.textContent !== text) trip.textContent = text;
+      trip.title = TRIP.hudTitle(MOTTO[g.trip.motto].name);
+    }
 
     const at = (h: number) => 100 - Math.max(0, Math.min(1, h / this.top)) * 100;
     const sea = seaLevel(def, g.time);

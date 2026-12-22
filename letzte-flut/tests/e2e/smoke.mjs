@@ -201,6 +201,38 @@ try {
   await page.click('text=Zum Menü');
   check(await page.isVisible('text=Enden gesehen: 2 von 2'), 'Beide Enden sind gemerkt');
   await shot('17-menue');
+  // Endlos-Urlaub: starten, entkommen, neu laden, untergehen.
+  await page.click('text=Endlos-Urlaub');
+  check(await page.isVisible('text=Noch kein Rekord.'), 'Endlos-Urlaub ist nach dem Ende frei');
+  await shot('18-endlos');
+  await page.click('text=Neuer Endlos-Urlaub');
+  await page.waitForTimeout(600);
+  check(await S(() => window.spiel.game.trip.level === 0 && window.spiel.game.tools.length === 0), 'Der Endlos-Urlaub beginnt mit leeren Händen');
+  check((await page.textContent('#uhr-reise')) === 'Insel 1 · 0 Nächte' && await page.isVisible('#brief >> text=Ihr Urlaub ohne Ende'), 'Anzeige und Brief im Endlos-Urlaub');
+  await shot('19-endlos-insel');
+  await S(() => {
+    const { game: g, world: w } = window.spiel;
+    g.objects = []; g.crabs = []; w.tiles = undefined; g.tools = ['axe', 'pick']; g.time = 280; g.spawned = 99;
+    g.player.x = 40.5; g.player.y = 40.5;
+    g.buildings = [{ id: 7, kind: 'boat', tx: 39, ty: 38, hp: 220, stage: 3, stock: {} }];
+  });
+  await page.waitForTimeout(200);
+  await page.keyboard.press('e');
+  check(await page.isVisible('text=Urlaub verlängert!') && await page.isVisible('text=Bisher hast du 1 Nacht überstanden und 1 Insel geschafft.'), 'Nach der Flucht geht der Urlaub weiter');
+  await shot('20-verlaengert');
+  await page.reload();
+  await page.click('text=Endlos-Urlaub');
+  await page.click('text=Weiter auf Insel 2');
+  await page.waitForTimeout(600);
+  check(await S(() => window.spiel.game.trip.level === 1 && window.spiel.game.tools.join() === 'axe,pick'), 'Nach dem Neuladen weiter auf der zweiten Insel');
+  await page.keyboard.press('l');
+  await page.waitForTimeout(300);
+  await shot('21-zweite-insel');
+  await S(() => { const g = window.spiel.game; g.time = g.trip.def.daySeconds + g.trip.def.nightSeconds + 1; g.crabs = []; g.player.health = 0.5; g.player.hunger = 0; });
+  await page.waitForTimeout(1200);
+  check(await page.isVisible('text=Urlaub vorbei') && await page.isVisible('text=Neuer Rekord!'), 'Der Untergang beendet den Urlaub mit Rekord');
+  await shot('22-urlaub-vorbei');
+  await page.click('text=Zum Menü');
   await page.click('text=Das Ende noch einmal');
   check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende lässt sich noch einmal ansehen');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);

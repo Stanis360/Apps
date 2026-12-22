@@ -33,6 +33,15 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Geschichte:** Bei der Ankunft und in jeder Kiste kommt ein kurzer Brief vom Reiseveranstalter. Er liegt am Rand und hält das Spiel nicht an. L legt ihn weg oder zeigt ihn wieder, alle gelesenen stehen unter „Post“ in Menü und Pause.
 - **Ende:** Wer vom Vulkan entkommt, erreicht das Festland und wählt eines von zwei Enden. Danach lässt sich das Ende im Menü noch einmal ansehen.
 
+## Endlos-Urlaub
+
+Wird nach dem Ende der Geschichte im Menü freigeschaltet und hat einen eigenen Spielstand.
+
+- Man startet mit leeren Händen auf einer zufälligen Strand- oder Dschungelinsel. Nach jeder Flucht folgt eine andere Landschaft, eine Stufe schwerer: mehr Angreifer, kürzere Tage, teureres Boot. Eine Insel dauert zwei bis vier Nächte.
+- Ab der zweiten Insel hat jede ein Motto (etwa „Reisegruppe“ oder „Meerblick Plus“), das ihre Zahlen verändert. Der Brief zur Ankunft kündigt es an.
+- Werkzeug und Baupläne kommen mit. Wer untergeht, beendet den Urlaub. Der Rekord zählt zuerst Nächte, dann Inseln.
+- Regeln dazu: `src/logic/endless.ts`.
+
 ## Entwickeln
 
 ```bash

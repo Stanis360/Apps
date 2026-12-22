@@ -49,6 +49,12 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - 15 kurze Briefe: einer bei jeder Ankunft, einer je Kiste, immer in der richtigen Reihenfolge. Sie halten das Spiel nicht an. Das Ende ist auch ohne die Briefe verständlich.
 - Zwei Enden zur Wahl: Stöpsel zurückstecken oder heimfahren und einen Stern geben. Beide führen zum Endlos-Modus („Ihr nächster Urlaub hat kein Ende“).
 
+## Endlos-Urlaub (Auftrag von Stanis am 2026-12-22, Einzelheiten sind Vorschläge von Claude)
+- Nach der Story freigeschaltet. Immer neue zufällige Inseln, gezählt werden die überstandenen Nächte.
+- Start mit leeren Händen, Werkzeug und Baupläne kommen mit, Untergang beendet den Lauf.
+- Jede Insel hat ein Motto, das nur Zahlen ändert. Jede Insel bleibt schaffbar (Test über alle Mottos).
+- Ein Lauf darf lang werden, deshalb eigener Spielstand neben der Story.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

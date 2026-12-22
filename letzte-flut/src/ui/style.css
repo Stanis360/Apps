@@ -17,6 +17,8 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #uhr i, .wert i { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
 #uhr i { margin-top: 6px; }
 #uhr b, .wert b { display: block; height: 100%; width: 0; background: var(--sonne); border-radius: 4px; }
+#uhr small { display: block; margin-top: 7px; font-size: 15px; font-weight: 700; color: var(--sonne); }
+#uhr:has(small:not([hidden])) ~ #meldungen { top: 140px; }
 #uhr.nacht { background: rgba(26, 28, 82, .9); }
 #uhr.nacht b { background: #a9b8ff; }
 #uhr.eilig span { color: #ffab93; }
@@ -120,3 +122,4 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #tafel > div > .brief { max-width: 460px; }
 @media (max-width: 1180px) { #brief { width: 262px; bottom: 224px; padding: 10px 14px; } #brief p { font-size: 15px; } }
 .stoepsel svg { width: 190px; display: block; }
+#tafel .rekord { font: 900 34px/1 "Londrina Solid", Figtree, sans-serif; color: var(--sonne); }

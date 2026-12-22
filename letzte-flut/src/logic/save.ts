@@ -2,9 +2,10 @@ import type { BuildId, ToolId } from './balance';
 import { TOOLS } from './balance';
 import { makeHeights } from './island';
 import { ISLANDS } from './islands';
-import type { Game, World } from './state';
+import { tripSums } from './endless';
+import { defOf, type Game, type World } from './state';
 
-const GAME_KEY = 'letzte-flut/spiel/1', PROFILE_KEY = 'letzte-flut/profil/1';
+const GAME_KEY = 'letzte-flut/spiel/1', TRIP_KEY = 'letzte-flut/endlos/1', PROFILE_KEY = 'letzte-flut/profil/1';
 
 /** Die beiden Enden: Stöpsel zurückstecken oder heimfahren und bewerten. */
 export type Ending = 'plug' | 'review';
@@ -15,7 +16,10 @@ export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: numbe
   /** Wie oft das Festland erreicht wurde. Schaltet später den Endlos-Modus frei. */
   finished: number; tools: ToolId[];
   /** Wie viele Briefe je Insel schon gelesen sind, und welche Enden man kennt. */
-  letters: number[]; endings: Ending[] }
+  letters: number[]; endings: Ending[];
+  /** Rekord im Endlos-Urlaub. */
+  best: TripScore | null }
+export interface TripScore { nights: number; islands: number; seconds: number }
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 const read = (s: Store | null, key: string): unknown => {
@@ -38,18 +42,21 @@ export function loadProfile(s: Store | null): Profile {
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
     letters: ISLANDS.map((_, i) => Math.max(0, Math.floor(Number(Array.isArray(p.letters) ? p.letters[i] : 0)) || 0)),
     endings: (['plug', 'review'] as const).filter((e) => Array.isArray(p.endings) && p.endings.includes(e)),
+    best: p.best && [p.best.nights, p.best.islands, p.best.seconds].every(Number.isFinite) ? p.best : null,
   };
 }
 export const saveProfile = (s: Store | null, p: Profile) => write(s, PROFILE_KEY, p);
 
-export const saveGame = (s: Store | null, g: Game) => write(s, GAME_KEY, g);
-export const clearGame = (s: Store | null) => { try { s?.removeItem(GAME_KEY); } catch { /* egal */ } };
+/** Story und Endlos-Urlaub haben getrennte Spielstände. */
+export const saveGame = (s: Store | null, g: Game) => write(s, g.trip ? TRIP_KEY : GAME_KEY, g);
+export const clearGame = (s: Store | null, trip = false) => { try { s?.removeItem(trip ? TRIP_KEY : GAME_KEY); } catch { /* egal */ } };
 
-export function loadGame(s: Store | null): { game: Game; world: World } | null {
-  const g = read(s, GAME_KEY) as Game | null;
+export function loadGame(s: Store | null, trip = false): { game: Game; world: World } | null {
+  const g = read(s, trip ? TRIP_KEY : GAME_KEY) as Game | null;
   const ok = g && g.phase === 'playing' && ISLANDS[g.islandIndex] && Number.isFinite(g.seed) && Number.isFinite(g.time)
     && Number.isFinite(g.player?.x) && Number.isFinite(g.player?.health)
-    && [g.objects, g.buildings, g.crabs, g.drops, g.tools, g.plans].every(Array.isArray) && g.items;
+    && [g.objects, g.buildings, g.crabs, g.drops, g.tools, g.plans].every(Array.isArray) && g.items
+    && trip === !!g.trip && (!g.trip || (Number.isFinite(g.trip.level) && Array.isArray(g.trip.def?.waves)));
   if (!ok) return null;
   // Stände aus der ersten Version kennen weder Frösche noch Geschosse oder Hartholz.
   g.shots ??= [];
@@ -59,7 +66,7 @@ export function loadGame(s: Store | null): { game: Game; world: World } | null {
   g.items.hardwood ??= 0;
   g.items.obsidian ??= 0;
   for (const c of g.crabs) c.kind ??= 'crab';
-  const def = ISLANDS[g.islandIndex];
+  const def = defOf(g);
   return { game: g, world: { island: { def, seed: g.seed, heights: makeHeights(def, g.seed) } } };
 }
 
@@ -71,6 +78,14 @@ export function recordEscape(p: Profile, g: Game) {
   if (g.islandIndex === ISLANDS.length - 1) p.finished++;
   p.reached = Math.min(ISLANDS.length - 1, Math.max(p.reached, g.islandIndex + 1));
   for (const t of g.tools) if (!p.tools.includes(t)) p.tools.push(t);
+}
+
+/** Wertet den Endlos-Urlaub nach jeder Insel. Erst zählen die Nächte, dann die Inseln. true bei neuem Rekord. */
+export function recordTrip(p: Profile, g: Game): boolean {
+  const { nights, level: islands, seconds } = tripSums(g), b = p.best;
+  if (nights === 0 || (b && (nights < b.nights || (nights === b.nights && islands <= b.islands)))) return false;
+  p.best = { nights, islands, seconds };
+  return true;
 }
 
 /** Nächster ungelesener Brief der Insel. So stimmt die Reihenfolge, egal welche Kiste man zuerst öffnet. */
