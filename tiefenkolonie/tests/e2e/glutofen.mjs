@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PORT = 4187;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -64,6 +64,26 @@ try {
   await page.reload();
   await scene('base');
   check((await kind(24, 21)) === 'glutofen' && (await base('oven', 24, 21)).fuel === 5, 'Ofen und Glutstein bleiben nach dem Laden');
+
+  // 4) Am Handy: erster Tipp zeigt die Info, der zweite fragt nach Glutstein
+  await base('save');
+  const store = await page.evaluate(() => ({ ...localStorage }));
+  const ctx = await browser.newContext({ ...devices['Pixel 7 landscape'] });
+  await ctx.addInitScript((d) => { for (const k in d) localStorage.setItem(k, d[k]); }, store);
+  const phone = await ctx.newPage();
+  phone.on('pageerror', (e) => errors.push(String(e)));
+  await phone.goto(`http://localhost:${PORT}/?test=1&seed=4242`);
+  await phone.waitForFunction(() => window.__tk && window.__tk.state().scene === 'base');
+  await sleep(400);
+  const tap = async (fn, a) => { const q = await phone.evaluate(fn, a); await phone.touchscreen.tap(q.x, q.y); await sleep(300); };
+  const oven = () => window.__tk.base.tileToScreen(24, 21);
+  await tap(oven);
+  const said = await phone.evaluate(() => window.__tk.base.hoverText());
+  check(said?.includes('Nochmal tippen: 5 Glutstein'), 'Handy: erster Tipp zeigt die Info');
+  await phone.screenshot({ path: path.join(root, 'tests/e2e/smoke-glutofen-handy.png') });
+  await tap(oven);
+  await tap(() => window.__tk.base.button('yes'));
+  check((await phone.evaluate(() => window.__tk.base.oven(24, 21))).fuel === 10, 'Handy: zweiter Tipp und Ja legen 5 Glutstein ein');
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;
