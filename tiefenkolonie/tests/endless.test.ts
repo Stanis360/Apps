@@ -1,4 +1,4 @@
-import { depthBosses, depthMult, emptyRecords, ENDLESS_KEY, isEndlessUnlocked, loadRecords, recordDepth, writeRecords } from '../src/logic/endless';
+import { depthBosses, depthMult, emptyRecords, ENDLESS_KEY, isEndlessUnlocked, loadRecords, rageLevel, rageMult, recordDepth, writeRecords } from '../src/logic/endless';
 import { enemyStats } from '../src/logic/layers';
 import { createRng } from '../src/logic/rng';
 import { emptyProgress } from '../src/logic/skills';
@@ -28,6 +28,14 @@ test('ab Tiefe 5 zwei Bosse, der eigene zuerst', () => {
   expect(depthBosses(1, 4)).toEqual(['boss']);
   expect(depthBosses(1, 5)).toEqual(['boss', 'koenigin']);
   expect(depthBosses(2, 9)).toEqual(['koenigin', 'boss']);
+});
+
+test('Boss wird ab 1 Minute alle 20 s wütender, aber nie im normalen Einsatz', () => {
+  expect([59.9, 60, 79.9, 80, 180].map((s) => rageLevel(s, 1))).toEqual([0, 1, 1, 2, 7]);
+  expect(rageLevel(600, 0)).toBe(0);
+  expect(rageMult(0)).toEqual({ dmg: 1, speed: 1 });
+  expect(rageMult(2).dmg).toBeCloseTo(1.96);
+  expect(rageMult(20).speed).toBe(1.6);
 });
 
 test('frei erst nach der Kristallkönigin', () => {

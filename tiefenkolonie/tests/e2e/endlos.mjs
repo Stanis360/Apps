@@ -100,6 +100,13 @@ try {
   await run((r) => { r.depthStart = r.state.timeSec - r.runSec + 0.5; });
   for (let i = 0; i < 40 && !(await state()).kinds.boss; i++) { if ((await state()).scene === 'levelup') await page.keyboard.press('1'); await sleep(150); }
   check((await state()).kinds.boss === 1, 'Am Ende der Tiefe kommt der Boss');
+  const calm = await run((r) => ({ dps: r.bosses[0].contactDps, rage: r.bosses[0].rage }));
+  await run((r) => { r.bosses[0].bornAt = r.state.timeSec - 81; });
+  for (let i = 0; i < 20 && (await run((r) => r.bosses[0].rage)) < 2; i++) { if ((await state()).scene === 'levelup') await page.keyboard.press('1'); await sleep(150); }
+  const mad = await run((r) => ({ dps: r.bosses[0].contactDps, rage: r.bosses[0].rage }));
+  check(calm.rage === 0 && mad.rage === 2 && Math.abs(mad.dps / calm.dps - 1.96) < 0.01, `Boss wird mit der Zeit wütender (Stufe ${mad.rage}, Schaden ×${(mad.dps / calm.dps).toFixed(2)})`);
+  await sleep(300);
+  await shot('endlos-wut');
   await tk(() => window.__tk.killBoss());
   await until('descend');
   check((await tk(() => window.__tk.records())).soldat[1] === 1, 'Rekord Tiefe 1 ist gespeichert');

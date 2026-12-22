@@ -15,7 +15,20 @@ export const ENDLESS = {
   /** Wellen starten so stark wie an dieser Stelle eines normalen Einsatzes. */
   waveFrom: 0.5,
   twoBossesFrom: 5,
+  /** Boss in den Tiefen: ab afterSec alle everySec eine Stufe wütender, ohne Obergrenze beim Schaden. */
+  rage: { afterSec: 60, everySec: 20, dmg: 1.4, speed: 0.1, speedMax: 1.6 },
 };
+
+/** Wutstufe eines Bosses nach so vielen Sekunden, 0 = ruhig. Im normalen Einsatz (Tiefe 0) wird er nie wütend. */
+export function rageLevel(aliveSec: number, depth: number): number {
+  const R = ENDLESS.rage;
+  return depth > 0 && aliveSec >= R.afterSec ? Math.floor((aliveSec - R.afterSec) / R.everySec) + 1 : 0;
+}
+
+export const rageMult = (level: number) => ({
+  dmg: ENDLESS.rage.dmg ** level,
+  speed: Math.min(ENDLESS.rage.speedMax, 1 + ENDLESS.rage.speed * level),
+});
 
 export const depthMult = (depth: number) => ({ hp: ENDLESS.hpGrowth ** depth, dmg: ENDLESS.dmgGrowth ** depth });
 export const depthLengthSec = (fast: boolean) => (fast ? ENDLESS.fastDepthSec : ENDLESS.depthSec);

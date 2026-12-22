@@ -143,6 +143,8 @@ export const T = {
     secondChance: 'Zweite Chance! Du stehst wieder auf',
     bossArrives: 'Die Brutmutter kommt!',
     queenArrives: 'Die Kristallkönigin erwacht!',
+    rages: (name: string) => `Die ${name} wird wütend!`,
+    rage: (n: number) => `Wut ${n}`,
     bothArrive: 'Brutmutter und Kristallkönigin kommen!',
     oreGained: (n: number) => `+${n} Erz`,
     oreAndGlowGained: (ore: number, glow: number) => `+${ore} Erz  ·  +${glow} Leuchterz`,

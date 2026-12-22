@@ -5,9 +5,9 @@ import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos 
 import { generateCave, parseSeed } from '../logic/caveGen';
 import { enemyStats, frontArmorFactor, isBossKind, LAYERS, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
-import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
+import { BOSS_PATH_RADIUS, distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { bonusOre, dangerMult, isClassUnlocked, powerMult } from '../logic/prestige';
-import { depthBosses, depthLengthSec, depthMult, ENDLESS, isEndlessUnlocked } from '../logic/endless';
+import { depthBosses, depthLengthSec, depthMult, ENDLESS, isEndlessUnlocked, rageLevel, rageMult } from '../logic/endless';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
@@ -68,6 +68,10 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   /** Säurebiss: nimmt bis zu dieser Spielzeit mehr Schaden. */
   acidTaken = 0;
   acidUntil = 0;
+  /** Boss: Spielzeit beim Erscheinen, Wutstufe und ihr Schadensfaktor. */
+  bornAt = 0;
+  rage = 0;
+  rageDmg = 1;
   /** Brennt bis zu dieser Spielzeit. */
   burnUntil = 0;
 }
@@ -273,8 +277,8 @@ export class RunScene extends Phaser.Scene {
     this.enemies = this.physics.add.group();
     this.bullets = this.physics.add.group();
     this.acid = this.physics.add.group();
-    // Splitterflieger fliegen über Wände
-    this.physics.add.collider(this.enemies, layer, undefined, (e) => (e as Enemy).kind !== 'splitterflieger');
+    // Splitterflieger fliegen über Wände; Bosse folgen dem Wegfeld und bleiben so von selbst auf Boden
+    this.physics.add.collider(this.enemies, layer, undefined, (e) => (e as Enemy).kind !== 'splitterflieger' && !isBossKind((e as Enemy).kind));
     this.physics.add.collider(this.bullets, layer, (b) => (b as Shot).destroy());
     this.physics.add.collider(this.acid, layer, (b) => (b as Shot).destroy());
     this.physics.add.overlap(this.bullets, this.enemies, (b, e) => {
@@ -347,6 +351,7 @@ export class RunScene extends Phaser.Scene {
     this.spawn(deltaMs);
     const swarm = this.spawner.swarmDue(deltaMs, this.depthTime, this.enemies.countActive(true));
     if (swarm > 0) this.warnSwarm(swarm);
+    this.updateRage();
     this.updateQueen(deltaMs);
     this.moveEnemies(dt);
     if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
@@ -809,6 +814,7 @@ export class RunScene extends Phaser.Scene {
     e.setDepth(isBoss ? 9 : 5);
     if (isBoss) {
       this.bosses.push(e);
+      e.bornAt = this.state.timeSec;
       e.setPushable(false);
       e.setCircle(30, e.width / 2 - 30, e.height / 2 - 30);
       this.events.emit('hint', this.bosses.length > 1 ? T.hud.bothArrive : kind === 'koenigin' ? T.hud.queenArrives : T.hud.bossArrives, '#ff4d6d');
@@ -819,6 +825,22 @@ export class RunScene extends Phaser.Scene {
     e.setScale(0.2);
     this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
     return e;
+  }
+
+  /** In den Tiefen werden Bosse mit der Zeit wütender, damit niemand ewig stehen bleibt. */
+  private updateRage() {
+    for (const b of this.bosses) {
+      const level = rageLevel(this.state.timeSec - b.bornAt, this.depth);
+      if (level === b.rage) continue;
+      b.rage = level;
+      const m = rageMult(level), es = enemyStats(b.kind, this.layer, this.danger, this.depth);
+      b.rageDmg = m.dmg;
+      b.contactDps = es.contactDps * m.dmg;
+      b.speed = es.speed * m.speed;
+      if (level === 1) this.events.emit('hint', T.hud.rages(b.kind === 'koenigin' ? T.hud.queen : T.hud.boss), '#ff4d6d');
+      audio.play('bossWarnung');
+      this.tweens.add({ targets: b, scale: 1.25, yoyo: true, duration: 180 });
+    }
   }
 
   private moveEnemies(dt: number) {
@@ -833,7 +855,7 @@ export class RunScene extends Phaser.Scene {
       if (e.slow > 0 && e.slowUntil <= t) { e.slow = 0; e.clearTint(); }
       const pace = (1 - e.slow) * (this.flame?.pace(e) ?? 1);
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
-      const body = isBossKind(e.kind) ? 30 : ENEMY_RADIUS[e.kind];
+      const body = isBossKind(e.kind) ? BOSS_PATH_RADIUS : ENEMY_RADIUS[e.kind];
 
       if (e.kind === 'splitterflieger') {
         // fliegt geradewegs auf den Spieler zu, über Wände hinweg
@@ -843,7 +865,8 @@ export class RunScene extends Phaser.Scene {
         continue;
       }
       // Lenkziel: direkt zum Spieler, wenn frei und nah; sonst den Weg entlang (alle ~150 ms neu)
-      if (now >= e.steerAt) {
+      // Bosse jedes Bild neu: ohne Wand-Kollision dürfen sie nicht über das Ziel hinausschießen
+      if (now >= e.steerAt || isBossKind(e.kind)) {
         e.steerAt = now + 120 + this.rng() * 60;
         if (dist < TILE * 4 && segmentClear(this.map, e, this.player, body)) e.steer = null;
         else e.steer = steerTarget(this.map, this.field, e, body);
@@ -875,7 +898,7 @@ export class RunScene extends Phaser.Scene {
           e.shotMs = 0;
           const n = BALANCE.boss.burstCount;
           const off = this.rng() * Math.PI;
-          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg, e);
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg * e.rageDmg, e);
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
@@ -940,7 +963,7 @@ export class RunScene extends Phaser.Scene {
     });
   }
 
-  private fireBeam(from: { x: number; y: number }, angle: number) {
+  private fireBeam(from: Enemy, angle: number) {
     const K = BALANCE.koenigin;
     const end = beamEnd(this.map, from, angle, K.beamLen);
     const g = this.add.graphics().setDepth(12);
@@ -950,7 +973,7 @@ export class RunScene extends Phaser.Scene {
     this.beams++;
     // Körper des Spielers (13 px) zählt mit
     if (beamHits(this.map, from, angle, this.player, K.beamHalfWidth + 13, K.beamLen)) {
-      this.hurtPlayer(K.beamDamage * this.enemyDmg);
+      this.hurtPlayer(K.beamDamage * this.enemyDmg * from.rageDmg);
     }
   }
 

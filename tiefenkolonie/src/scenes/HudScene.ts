@@ -82,7 +82,7 @@ export class HudScene extends Phaser.Scene {
       t.setVisible(!!boss);
       if (!boss) return;
       const cx = w / 2 + (bosses.length > 1 ? (i - 0.5) * (bw + 16) : 0);
-      t.setText(boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss).setX(cx);
+      t.setText((boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss) + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
       g.fillStyle(COLORS.ink).fillRoundedRect(cx - bw / 2, 40, bw, 34, 10);
       g.fillStyle(COLORS.boss).fillRoundedRect(cx - bw / 2 + 4, 44, (bw - 8) * Math.max(0, boss.hp / boss.maxHp), 26, 8);
     });

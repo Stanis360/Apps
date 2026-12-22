@@ -85,7 +85,7 @@ Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-prestige-design.md`.
 Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-endlos-design.md`. Regeln in `src/logic/endless.ts`.
 
 - **Frei**, sobald die Kristallkönigin einmal besiegt ist. Dann kommt nach jedem Boss die Frage: Beute sichern oder tiefer fahren.
-- **Je Tiefe:** neue Höhle, 3 Minuten, dann der Boss. Gegner haben je Tiefe 1,5-faches Leben und 1,2-fachen Schaden, malgenommen und zusätzlich zur Gefahrenstufe. Ab Tiefe 5 kommen beide Bosse.
+- **Je Tiefe:** neue Höhle, 3 Minuten, dann der Boss. Gegner haben je Tiefe 1,5-faches Leben und 1,2-fachen Schaden, malgenommen und zusätzlich zur Gefahrenstufe. Ab Tiefe 5 kommen beide Bosse. Lebt ein Boss dort länger als 1 Minute, wird er alle 20 Sekunden wütender (Schaden × 1,4, etwas schneller).
 - Level, Karten, Leben, Beute, Schild und Käferrudel kommen mit, Geschütze nicht. Wer stirbt, verliert die Hälfte der ganzen Beute.
 - Besiegte Bosse und Rekorde (je Klasse und Schicht, im Menü auf der Klassenkarte) zählen sofort. Gespeichert unter `tiefenkolonie.endlos`.
 
