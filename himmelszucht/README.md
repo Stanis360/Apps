@@ -22,6 +22,7 @@ Auf einem eigenen Server muss in `server.properties` die Zeile `allow-flight=tru
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern, Ewiger Sturm | 37 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau | 48 |
 | 6. Sterne zünden | Supernova, Advanced AE, Sonnensystem | 32 |
+| Schöner wohnen im Nichts | freiwillig: Wegsteine, Magnet, Küche, Möbel, Verzauberungen | 24 |
 
 Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem Kapitel eines.
 

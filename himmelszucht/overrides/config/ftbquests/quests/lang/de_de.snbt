@@ -15,6 +15,10 @@
 		"Supernova, Quanten und ein eigenes Sonnensystem"
 	]
 	"chapter.2D0345FEFE0263B7.title": "Kapitel 6: Sterne zünden"
+	"chapter.2F79AD730CB3E28D.chapter_subtitle": [
+		"Komfort, Küche und Dekoration, alles freiwillig"
+	]
+	"chapter.2F79AD730CB3E28D.title": "Schöner wohnen im Nichts"
 	"chapter.67921D0F3D74B24B.chapter_subtitle": [
 		"Schatten statt Mobfarmen, und der erste Netherstern"
 	]
@@ -24,7 +28,12 @@
 	]
 	"chapter.6E6602CB8DB1AB69.title": "Kapitel 5: Der Weltenbaum"
 	"chapter_group.12EA299E79B3C753.title": "Himmelszucht"
+	"chapter_group.41B925FF36B8108D.title": "Nebenbei"
 	"file.0000000000000001.title": "Himmelszucht"
+	"quest.008938E3250195A7.quest_desc": [
+		"Ins Glas passen Kekse, Flüssigkeiten oder ein Fisch. Die Wanduhr geht richtig."
+	]
+	"quest.008938E3250195A7.title": "Kram im Regal"
 	"quest.00998CE11CFDBF13.quest_desc": [
 		"Koche alles einmal. Rezepte findest du, wenn du im Topf auf den Pfeil klickst."
 	]
@@ -116,6 +125,10 @@
 		"Ab Größe 4 ist der Baum innen hohl. Eine Wendeltreppe führt hinauf, an jedem Ast wartet ein Balkon."
 	]
 	"quest.0A8DE16E9BCDCAA9.title": "Der Stamm geht auf"
+	"quest.0AB95E2F1487C82B.quest_desc": [
+		"Er braucht einen Eimer Lava. Nimm nicht die aus der Bruchstein-Maschine, auch wenn sie nah ist."
+	]
+	"quest.0AB95E2F1487C82B.title": "Frisch getoastet"
 	"quest.0AD44C5ABCC872C3.quest_desc": [
 		"Applied Mekanistics legt Sauerstoff, Chlor und alles andere aus Mekanism in dein ME-Netz. Schluss mit Tankreihen."
 	]
@@ -160,6 +173,11 @@
 		"Es trägt Sachen von Kiste zu Kiste und freut sich dabei."
 	]
 	"quest.0E9F180EAFCF58F3.title": "Ein kleiner Helfer"
+	"quest.0EB034E2A5B870BD.quest_desc": [
+		"Setz einen Rahmenblock und klick mit einem anderen Block darauf: Er sieht dann so aus."
+		"Das geht auch mit Treppen, Schrägen und vielen anderen Formen."
+	]
+	"quest.0EB034E2A5B870BD.title": "Verkleidete Blöcke"
 	"quest.0EEE7C41EBFD1AAD.quest_desc": [
 		"Bringt Eis, Lapis, Diamanten und Schätze aus dem Meer. Deine Laser werden mit jeder Stufe schneller."
 	]
@@ -220,6 +238,10 @@
 		"Die erste Maschine von Mekanism. Mit Kohle macht sie aus Eisen Stahl, mit Redstone Legierung."
 	]
 	"quest.12B1AAD262EC47C3.title": "Metallinfusor"
+	"quest.1308CA272BD1C6CB.quest_desc": [
+		"Der Tisch zeigt drei Werte: Eterna, Quanta und Arcana. Die Regale ringsum bestimmen sie."
+	]
+	"quest.1308CA272BD1C6CB.title": "Ein Tisch für Zauber"
 	"quest.1319466B08A8FEBF.quest_desc": [
 		"Neun Rahmen bilden ein Tor, der Teleporter kommt dazu, zwei Tore mit gleichem Namen finden sich."
 	]
@@ -230,6 +252,10 @@
 		"Fällst du von der Insel, landest du wieder oben. Das kostet drei Herzen, aber nie das Leben."
 	]
 	"quest.13A3AF1E3CCA6837.title": "So liest du dieses Buch"
+	"quest.14CDA19FBE8CE271.quest_desc": [
+		"Platten sind Wegsteine zum Drauftreten. Der Splitter, der zu einer Platte gehört, gibt der anderen das Ziel."
+	]
+	"quest.14CDA19FBE8CE271.title": "Draufstellen und weg"
 	"quest.14FEA51FDA236BAB.quest_desc": [
 		"Das Loch liefert mehr, als eine 64k-Zelle fasst. MEGA Cells macht dort weiter, wo AE2 aufhört."
 	]
@@ -297,6 +323,10 @@
 		"Ton wächst bei Hitze 8 und fast ohne Druck. Unter dem Teich liegt auch etwas davon."
 	]
 	"quest.1AD7C318B1A0A7D3.title": "Weich und grau"
+	"quest.1ADD0A4C1E4815D3.quest_desc": [
+		"Enderperlen, Amethyst und ein Smaragd. Der Stein bringt dich zu jedem Wegstein, den du schon besucht hast."
+	]
+	"quest.1ADD0A4C1E4815D3.title": "Ein Stein mit Fernweh"
 	"quest.1BD62F128C4C965F.quest_desc": [
 		"Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut."
 	]
@@ -313,6 +343,10 @@
 		"Der Kern steht unten, der Apparat darauf, acht Sockel ringsum. Hier entstehen Amulette, Helfer und vieles mehr."
 	]
 	"quest.1D5BD5059DA9BFCF.title": "Der Verzauberungsapparat"
+	"quest.1D7D616533EF26E9.quest_desc": [
+		"Der Magnet zieht herumliegende Sachen zu dir. Ein Rechtsklick schaltet ihn an und aus."
+	]
+	"quest.1D7D616533EF26E9.title": "Komm her"
 	"quest.1E47888CF47ACF51.quest_desc": [
 		"Ein Kreis mit einem Schweif. Ziel mit dem Stab ins Leere, und dort steht neues Land."
 	]
@@ -351,6 +385,11 @@
 		"Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei."
 	]
 	"quest.2187CA0D5AA91A8F.title": "Teil 5: Kronenfrucht"
+	"quest.2192B9F51C639DC3.quest_desc": [
+		"Für den Trank der Regeneration brauchst du eine Ghastträne. Die liefert das Schwarze Loch aus Kapitel 4."
+		"Höllenregale heben die Verzauberungen weit über das, was normale Regale schaffen."
+	]
+	"quest.2192B9F51C639DC3.title": "Heiße Bücher"
 	"quest.21BCFD913AD4718F.quest_desc": [
 		"Was du an Kompost und Wasser in den Korb leitest, gibt er an den Baum weiter. Laub vom Moosmond hast du genug."
 	]
@@ -396,6 +435,10 @@
 		"Ein zweites Sturmherz der Stufe 5, vier Blitzableiter und vier dichte Energiezellen. Darin schläft ein ganzer Sturm."
 	]
 	"quest.257F1B990C017823.title": "Teil 2: Ewiger Funke"
+	"quest.26C55DD1EBF52ACF.quest_desc": [
+		"Am Amboss kommen Bücher auf Werkzeuge. Erfahrung in Flaschen bringt auch das Schwarze Loch."
+	]
+	"quest.26C55DD1EBF52ACF.title": "Verzauberte Bücher sammeln"
 	"quest.26EB45BC07A1823F.quest_desc": [
 		"Ein Magmablock, ein Lagerfeuer oder Lava direkt unter dem Kessel heizt kostenlos."
 		"Magmablöcke wachsen auf dem Planeten bei Hitze 88 und Druck 12. Zwei davon brauchst du später für Linsen und Heizspulen."
@@ -414,6 +457,10 @@
 		"Bis hierher war er gesperrt, weil er deinen Planeten arbeitslos gemacht hätte. Jetzt darf er mitspielen."
 	]
 	"quest.298257D25297D977.title": "Der verbotene Laser"
+	"quest.29A5070B721F4293.quest_desc": [
+		"Was hier hineinfällt, ist weg. Ein Filter schützt vor teuren Unfällen. Ab Kapitel 4 frisst das Schwarze Loch deinen Überschuss."
+	]
+	"quest.29A5070B721F4293.title": "Tschüss, Kies"
 	"quest.29E8C22A7A5E06FB.quest_desc": [
 		"Atomlegierung statt Diamant. Der Legierung hilft raffinierter Obsidian im Infusor."
 	]
@@ -449,6 +496,10 @@
 		"Ein Lavaeimer im Brennstoffplatz hält länger als Kohle. Kohleblöcke gehen auch."
 	]
 	"quest.2E9EB975354D1C79.title": "Rotes Pulver"
+	"quest.2EB40FEB4E1ADE47.quest_desc": [
+		"Ein Buch im Ofen wird zum Kochbuch. Es zeigt dir, was du mit deinem Vorrat kochen kannst."
+	]
+	"quest.2EB40FEB4E1ADE47.title": "Was koche ich heute?"
 	"quest.2F532F3C16B26BD7.quest_desc": [
 		"Schaufel, Axt, Spitzhacke und mehr in einem. Module baust du an der Umbaustation ein."
 		"Für die Induktionszelle brauchst du Lithium, das kommt aus Wasser im Verdunstungsturm."
@@ -554,6 +605,10 @@
 		"Der Kochtopf steht auf einem Lagerfeuer oder Herd. Warmes Essen hält viel länger satt als Brot."
 	]
 	"quest.3962F9FAA4C90C6D.title": "Es duftet"
+	"quest.39954A64CE7CDF43.quest_desc": [
+		"Bau dir einen Platz, von dem aus du den Planeten siehst. Er sieht je nach Hitze und Druck anders aus."
+	]
+	"quest.39954A64CE7CDF43.title": "Logenplatz"
 	"quest.39B3BFCE51C2C25B.quest_desc": [
 		"Eine für Eisen, eine für Diamanten, eine nur zum Anschauen. Such dir aus, welche."
 	]
@@ -651,6 +706,10 @@
 		"Bis zu fünf verschiedene Speisen machen die Stadt glücklicher. Diese fünf wachsen alle auf deinem Feld."
 	]
 	"quest.464F121FF140EA4D.title": "Fünf Gerichte"
+	"quest.46DCDD7257478279.quest_desc": [
+		"Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zum Planeten hat ihre Zeit hinter sich."
+	]
+	"quest.46DCDD7257478279.title": "Über den Abgrund"
 	"quest.475B98776D3791F5.quest_desc": [
 		"Hell und dunkel nebeneinander sieht jede Insel gleich besser aus."
 	]
@@ -663,6 +722,10 @@
 		"Fast 14.000 Blöcke. Auf der Plattform ganz oben beginnt etwas zu blühen."
 	]
 	"quest.48A738174F0BB8F9.title": "Jahresring 5"
+	"quest.48C5E759739897B3.quest_desc": [
+		"Chipped macht aus jedem Block viele Varianten. Block hineinlegen, Muster aussuchen, fertig."
+	]
+	"quest.48C5E759739897B3.title": "Hundert Sorten Stein"
 	"quest.4905C569B83195C3.quest_desc": [
 		"Die Anreicherungskammer macht aus einem Roherz mehr Staub, als du im Ofen Barren bekommen hättest."
 	]
@@ -731,6 +794,14 @@
 		"Stämme im Ofen werden zu Holzkohle. Ein Stück davon kommt gleich in etwas viel Größeres."
 	]
 	"quest.4F3466948D06DD1F.title": "Glut"
+	"quest.4F5948F287A4285B.quest_desc": [
+		"Das Herz der Küche. Schränke, die ihn berühren, gehören zur Küche, und er kocht direkt aus ihnen."
+	]
+	"quest.4F5948F287A4285B.title": "Der Küchentisch"
+	"quest.4FB8AA2469BF0917.quest_desc": [
+		"Vier Wände, ein Dach und ein Bett. Der Rest ist Geschmackssache."
+	]
+	"quest.4FB8AA2469BF0917.title": "Endlich ein Haus"
 	"quest.506B9751BE48942F.quest_desc": [
 		"Noch mehr Fläche, noch seltenere Erze. Ab jetzt findest du auch antiken Schrott."
 	]
@@ -799,6 +870,10 @@
 		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
 	]
 	"quest.592226C47BAC099F.title": "Kein Blitz geht daneben"
+	"quest.5A1E5FC4740909B5.quest_desc": [
+		"Auf Stühle und Sofas kannst du dich wirklich setzen. Kissen gibt es in allen Farben."
+	]
+	"quest.5A1E5FC4740909B5.title": "Setz dich doch"
 	"quest.5A26B54743B4DC53.quest_desc": [
 		"Die Presse entsteht aus der Logik- und der Technikpresse mit einem Splitter dazwischen. Beide gehen dabei drauf, mach vorher Kopien."
 	]
@@ -846,6 +921,10 @@
 		"Fast jede Maschine von Industrial Foregoing braucht davon ein paar Stück."
 	]
 	"quest.5E971DD342C0E767.title": "Plastik"
+	"quest.601B6EC34753417B.quest_desc": [
+		"Eine einzige Fackel hält die ganze Insel frei von Monstern. Willst du nachts noch Fleisch sammeln, bau sie erst später."
+	]
+	"quest.601B6EC34753417B.title": "Keine Monster mehr"
 	"quest.601F9B54F17E39AB.quest_desc": [
 		"Zombie und Spinne ergeben eine Hexe. Sie lässt Redstone, Glowstone, Zucker und Glasflaschen fallen."
 	]
@@ -907,10 +986,18 @@
 		"Ein Buch und vier Werkzeuge aus Eisen. Zauber setzt du aus Glyphen zusammen, Form zuerst, Wirkung danach."
 	]
 	"quest.67ADC1718FCF65E1.title": "Das Buch der Lehrlinge"
+	"quest.6841D05F4545AD4D.quest_desc": [
+		"Die Laterne verteilt unsichtbare Lichter um sich herum. Dunkle Ecken gibt es danach nicht mehr."
+	]
+	"quest.6841D05F4545AD4D.title": "Licht bis in die Ecken"
 	"quest.685CC81BDCF8A3D7.quest_desc": [
 		"Bruchstein wird zu Kies, Kies zu Sand. Aus Pflanzen macht er Biotreibstoff."
 	]
 	"quest.685CC81BDCF8A3D7.title": "Der Brecher"
+	"quest.686E9EC5DAE407FB.quest_desc": [
+		"Macaws Dächer, Fenster, Türen und Zäune gibt es aus jedem Holz. Sie verbinden sich von selbst."
+	]
+	"quest.686E9EC5DAE407FB.title": "Ein Dach über dem Kopf"
 	"quest.688AD095E53C308F.quest_desc": [
 		"Vier Graviermaschinen in einem Block. Deine Prozessoren danken es dir."
 	]
@@ -932,11 +1019,19 @@
 		"Unter &bSorten&r stehen alle Kreuzungen."
 	]
 	"quest.6A0503EC4BE03E97.title": "Gekreuzt"
+	"quest.6A7ED208B562DBA9.quest_desc": [
+		"Hier drängt dich nichts. Such dir aus, was dir gefällt, die Reihen sind unabhängig voneinander."
+	]
+	"quest.6A7ED208B562DBA9.title": "Mehr als ein Fels"
 	"quest.6A97B03CEF6FE949.quest_desc": [
 		"Ein Rezept ergibt zwei Blitzmasten. Stell sie im Umkreis von 16 Blöcken um den Kessel auf."
 		"Ohne Masten schlagen die Blitze auf der Insel ein. Das tut weh, Blöcke gehen dabei aber nicht kaputt."
 	]
 	"quest.6A97B03CEF6FE949.title": "Fang den Blitz"
+	"quest.6B61F27487DFFAA7.quest_desc": [
+		"Größere Reichweite und ein Filter für das, was liegen bleiben soll."
+	]
+	"quest.6B61F27487DFFAA7.title": "Kommt alle her"
 	"quest.6B79DE8A9287398D.quest_desc": [
 		"Er schickt jede Zutat an die richtige Seite der Maschine. Damit entfällt die Hälfte deiner Rohre."
 	]
@@ -1009,6 +1104,10 @@
 		"Hitze und Druck stehen beide auf 10. Bis dahin kosten sie nichts."
 	]
 	"quest.72306B02AE43CBB7.title": "Fütterungszeit"
+	"quest.729748C3547A14F5.quest_desc": [
+		"Unterschränke, Hängeschränke und eine Spüle. Terrakotta wächst auf einem warmen Planeten an der Oberfläche."
+	]
+	"quest.729748C3547A14F5.title": "Eine ganze Küchenzeile"
 	"quest.72C27DFE1AA7EBC5.quest_desc": [
 		"Nahe am Loch läuft die Zeit schneller, und die Linse lenkt das auf deine Maschinen."
 		"Jeder zusätzliche Tick kostet Strom, behalte also deinen Speicher im Blick."
@@ -1044,6 +1143,10 @@
 		"Hier entstehen bessere Maschinenrahmen und Tempoerweiterungen."
 	]
 	"quest.761CA1D18B572A0B.title": "Die Auflösungskammer"
+	"quest.76472F6292DA596B.quest_desc": [
+		"Stell einen zu Hause auf und einen dort, wo du oft hinmusst. Einmal anklicken, dann kennst du ihn."
+	]
+	"quest.76472F6292DA596B.title": "Zwei Enden eines Weges"
 	"quest.77ACA06E669385A9.quest_desc": [
 		"Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin."
 	]
@@ -1139,6 +1242,7 @@
 	"task.07367BA3F724D57F.title": "Der Planet hat eine Sternfrucht bekommen"
 	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
 	"task.09797A17F763D25D.title": "Meine Stadt ist eine Metropole"
+	"task.0F3F03E85EBD57EB.title": "Mein Haus ist fertig"
 	"task.1731FE1D95E2FD17.title": "Zwei Supernovas gezündet"
 	"task.19F792B7D8054F0D.title": "Erfahrung aus dem Sockel geholt"
 	"task.1B6D40F575843871.title": "Mein Weltenbaum steht"
@@ -1146,12 +1250,14 @@
 	"task.2D318502BA3DDCD5.title": "Einen Wunsch erfüllt"
 	"task.2D8CCC2DD7CD34BB.title": "Schmelzhütte gebaut"
 	"task.2E7D723062A29E9B.title": "Verstanden"
+	"task.31BF164BC10B4FC5.title": "Ich habe eine Aussichtsplattform"
 	"task.324FD8A8FBE0412D.title": "Park neben Wohnhäusern"
 	"task.32CB95B52F5FF0B3.title": "Den Himmel neu begonnen"
 	"task.34B1C589B34B0347.title": "Eine Sanduhr dreht die Zeit schneller"
 	"task.354D5BD742D53189.title": "Sechs Planeten kreisen um meine Sonne"
 	"task.354E8D2A969BA909.title": "In meiner Stadt wohnt jemand"
 	"task.360B8757AB6F9C69.title": "Das Loch frisst eigene Beute"
+	"task.4471344E6288449F.title": "Ich richte mich ein"
 	"task.45106923AAF02CB3.title": "Über dem Sockel schwebt ein Mikroloch"
 	"task.49CE290B96FFBA27.title": "Der Planet wächst"
 	"task.52EDA7686C782B17.title": "Ich habe mir den Himmel angesehen"
