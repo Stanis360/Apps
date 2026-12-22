@@ -45,24 +45,36 @@ export function isFloor(map: CaveMap, x: number, y: number): boolean {
   return map.tiles[y][x] === 'floor';
 }
 
-/** Alle Bodenfelder hängen zusammen (4er-Nachbarschaft). */
-export function allFloorConnected(map: CaveMap): boolean {
-  let total = 0;
-  for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) if (isFloor(map, x, y)) total++;
-  const seen = new Set<number>();
-  const stack: TilePos[] = [map.playerStart];
-  seen.add(map.playerStart.y * map.width + map.playerStart.x);
-  while (stack.length) {
-    const { x, y } = stack.pop()!;
+/** Laufweg in Feldern ab `from` (4er-Nachbarschaft, Breitensuche); −1 = unerreichbar. Index y * width + x. */
+export function floorDistance(map: CaveMap, from: TilePos): Int32Array {
+  const w = map.width;
+  const dist = new Int32Array(w * map.height).fill(-1);
+  if (!isFloor(map, from.x, from.y)) return dist;
+  const queue = new Int32Array(w * map.height);
+  let head = 0, tail = 0;
+  dist[from.y * w + from.x] = 0;
+  queue[tail++] = from.y * w + from.x;
+  while (head < tail) {
+    const k = queue[head++];
+    const x = k % w, y = (k - x) / w;
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx, ny = y + dy, k = ny * map.width + nx;
-      if (isFloor(map, nx, ny) && !seen.has(k)) {
-        seen.add(k);
-        stack.push({ x: nx, y: ny });
+      const nx = x + dx, ny = y + dy, nk = ny * w + nx;
+      if (isFloor(map, nx, ny) && dist[nk] < 0) {
+        dist[nk] = dist[k] + 1;
+        queue[tail++] = nk;
       }
     }
   }
-  return seen.size === total;
+  return dist;
+}
+
+/** Alle Bodenfelder hängen zusammen (4er-Nachbarschaft), gesehen von `from`. */
+export function allFloorConnected(map: CaveMap, from: TilePos = map.playerStart): boolean {
+  const dist = floorDistance(map, from);
+  for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) {
+    if (isFloor(map, x, y) && dist[y * map.width + x] < 0) return false;
+  }
+  return true;
 }
 
 /** Zufälliges Bodenfeld, dessen Mittelpunkt mindestens minDistPx von avoidPx entfernt ist. */
