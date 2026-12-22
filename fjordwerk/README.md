@@ -1,6 +1,6 @@
 # Fjordwerk
 
-Ruhiges Aufbau- und Fabrikspiel in 3D. Du baust an einem nordischen Fjord Förderbänder, Maschinen, Häuser und Kraftwerke, erforschst rund 40 Themen, treibst Handel und errichtest am Ende das Nordlichtwerk. Es gibt keine Gegner und man kann nicht verlieren. Läuft im Browser auf Handy und PC.
+Ruhiges Aufbau- und Fabrikspiel in 3D. Du baust an einem nordischen Fjord Förderbänder, Maschinen, Häuser und Kraftwerke, erforschst fast 90 Themen, schickst Schiffe auf Entdeckungsfahrt, gründest Außenposten und errichtest vier große Bauwerke, vom Leuchtturm bis zum Polarstern. Es gibt keine Gegner und man kann nicht verlieren. Läuft im Browser auf Handy und PC.
 
 ## Starten
 
@@ -25,7 +25,8 @@ Gespeichert wird von selbst im Browser. Im Menü gibt es drei weitere Plätze un
 | `src/data.js` | Waren, Rezepte, Gebäude, Forschung, Aufgaben. Hier wird ausbalanciert. |
 | `src/world.js` | Karte aus einer Startzahl |
 | `src/sim.js` | Spielregeln ohne Darstellung, 20 Takte je Sekunde |
-| `src/view.js`, `src/models.js` | 3D-Darstellung mit three.js, alle Modelle aus Code |
+| `src/view.js`, `src/models.js`, `src/models2.js` | 3D-Darstellung mit three.js, alle Modelle aus Code |
+| `src/look.js` | Oberflächen (Holz, Stein, Ziegel, Metall, Gras) und Wasser, beim Start erzeugt |
 | `src/input.js`, `src/ui.js`, `src/audio.js`, `src/main.js` | Eingabe, Menüs, Ton, Speichern |
 | `vendor/`, `fonts/` | three.js und Schrift mit ihren Lizenzen |
 
@@ -33,5 +34,5 @@ Gespeichert wird von selbst im Browser. Im Menü gibt es drei weitere Plätze un
 
 ```
 npm test                    # Regeln
-node tests/bot.mjs 3 5      # Computer spielt Karte 3 bis zu 5 Spielstunden
+node tests/bot.mjs 3 20     # Computer spielt Karte 3 bis zu 20 Spielstunden
 ```

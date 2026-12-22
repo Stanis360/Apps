@@ -138,7 +138,7 @@ export function play(seed = 1, hours = 12, log = () => {}) {
     if (!can(type)) return false;
     let best = null, bs = -1e9;
     for (const [x, y] of spots(rmin, rmax)) {
-      if (g.blocked(type, x, y) || !oreFree(x, y, BUILDINGS[type].s)) continue;
+      if (g.blocked(type, x, y) || (!(BUILDINGS[type].store && g.techs.nordlicht) && !oreFree(x, y, BUILDINGS[type].s))) continue;
       // Platz um Lager frei halten
       let ok = true;
       for (const L of g.ents.values()) if (L.def.store && !BUILDINGS[type].store && x + BUILDINGS[type].s > L.x - 5 && x < L.x + 8 && y + BUILDINGS[type].s > L.y - 5 && y < L.y + 8) { ok = false; break; }
@@ -153,7 +153,7 @@ export function play(seed = 1, hours = 12, log = () => {}) {
   }
   const n = (t, rec) => { let c = 0; for (const e of g.ents.values()) if (e.type === t && (!rec || e.rec === rec || e.ore === rec)) c++; return c; };
   const kontorDist = (x, y, near) => near ? Math.hypot(x - near.x, y - near.y) : 0;
-  const store = () => simple(can('grosslager') ? 'grosslager' : 'lager', 7, 40, (x, y) => { let m = 1e9; for (const L of g.ents.values()) if (L.def.store) m = Math.min(m, Math.hypot(L.x - x, L.y - y)); let occ = 0; for (let j = -4; j < 7; j++) for (let i = -4; i < 7; i++) if (g.at(x + i, y + j) || g.blocked('band', x + i, y + j)) occ++; return m < 9 ? -1e8 : -occ - m * 0.3; });
+  const store = () => simple(can('grosslager') ? 'grosslager' : 'lager', 7, 48, (x, y) => { let m = 1e9; for (const L of g.ents.values()) if (L.def.store) m = Math.min(m, Math.hypot(L.x - x, L.y - y)); let occ = 0; for (let j = -4; j < 7; j++) for (let i = -4; i < 7; i++) if (g.at(x + i, y + j) || g.blocked('band', x + i, y + j)) occ++; return m < 9 ? -1e8 : -occ - m * 0.3; });
   let lastStore = -99;
   const full = (r) => { if (r === 'full') { if (g.time - lastStore < 30 || g.stock.bretter < 40) return false; lastStore = g.time; if (store() === 'full' || !g.has(BUILDINGS.lager.cost)) want('land'); return false; } return r; };
   let landWish = 0; const want = () => { landWish++; };
@@ -257,7 +257,7 @@ export function play(seed = 1, hours = 12, log = () => {}) {
   // Baustellen brauchen große Vorräte, sonst reichen 200 Stück
   const big = new Set(); for (const id in PROJECTS) for (const q of PROJECTS[id].stages) for (const k in q.c) big.add(k); for (const b of ['luftwerft', 'sternwarte', 'universitaet']) for (const k in BUILDINGS[b].cost) big.add(k);
   const keep = (k) => (big.has(k) && g.techs.nordlicht ? g.capVal * 0.95 : 200);
-  const lvlUp = (f) => { let b = null; for (const e of g.machines) if (f(e)) { const i = g.levelInfo(e); if (i.ok && (!b || (e.lvl || 0) < (b.lvl || 0))) b = e; } return b ? g.levelUp(b).ok : false; };
+  const lvlUp = (f) => { let b = null;  for (const e of g.machines) if (!e.paused && f(e)) { const i = g.levelInfo(e); if (i.ok && (g.stock.stahl > 150 || !i.c.stahl || (e.rec && /stahl|eisen/.test(e.rec)) || e.ore === 'eisenerz') && (!b || (e.lvl || 0) < (b.lvl || 0))) b = e; } return b ? g.levelUp(b).ok : false; };
   const lackT = {}, tryT = {};
   let lastT = 0, lastN = 0;
   for (let step = 0; step < (hours * 3600) / 5; step++) {
@@ -271,35 +271,44 @@ export function play(seed = 1, hours = 12, log = () => {}) {
     if (g.workF < 0.97 && !(wait.HAUS > g.time) && n('haus') < (g.techs.nordlicht ? 70 : 45)) next = ['HAUS', 99];
     if (g.jobs + 12 > g.workers && n('markt') && n('haus') > 5) for (const h of homes()) if (g.upgradeInfo(h).ok) { g.upgrade(h); break; }
     if (!next || g.workF > 0.8) for (const p of plan()) if (num(p[0]) < p[1] && !(wait[p[0]] > g.time)) { next = p; break; }
+    // Was reichlich da ist, macht Pause und gibt seine Leute frei
+    if (step % 12 === 0) for (const m of g.machines) {
+      const L = m.def.extract ? [m.def.extract === 'erz' ? m.ore : m.def.extract === 'wald' ? 'holz' : m.def.extract] : Object.keys(RECIPES[m.rec]?.out || {}); if (!L.length) continue;
+      const lim = (k) => (maker[k] ? Math.max(500, keep(k)) : keep(k) + 60); if (L.some((k) => g.stock[k] > Math.min(g.capVal * 0.97, lim(k)))) m.paused = true; else if (m.paused && L.every((k) => g.stock[k] < lim(k) * 0.7)) m.paused = false;
+    }
     for (const c of g.cranes || []) {
       const t = g.at(c.x + DX[c.d], c.y + DY[c.d]), r = RECIPES[t?.rec];
       if (r) c.paused = Object.keys(r.out).some((k) => g.stock[k] > keep(k)) || (t.rec === 'skizze' && g.stock.bretter < 45);
     }
     if (step % 60 === 0) for (const e of g.machines) if (e.st === 'nopole') { power(e); break; }
     // Engpässe: fehlt eine Ware dauerhaft, kommt ein weiterer Betrieb dazu
-    if ((!next || step % 3 === 0) && g.workF > 0.9 && step % 6 === 0) {
+    if ((!next || step % 3 === 0) && step % 6 === 0) {
       const lack = {};
       for (const c of g.cranes || []) if (c.st === 'noinput' && !c.paused) lack[c.miss] = (lack[c.miss] || 0) + 1;
       if (g.labState === 'noinput') lack[g.labMiss] = 9;
       if (g.stock.bretter < 30) { lack.bretter = 5; if (g.stock.holz < 8) lack.holz = 12; }
       if (g.stock.kohle < 8) lack.kohle = 11;
       for (const k in g.need) if (g.stock[k] < 5) lack[k] = 6;
+      // Fehlt etwas für den nächsten Bau, wird davon mehr hergestellt
+      if (next) { const c = BUILDINGS[typeOf(next[0])]?.cost || {}; for (const k in c) if (k !== 'taler' && g.stock[k] < c[k]) lack[k] = 10; }
+      if (g.techs.ausbau1 && g.stock.stahl < 60) lack.stahl = (lack.stahl || 0) + 5;
       for (const k of Object.keys(lack)) { const r = Object.values(RECIPES).find((r) => r.out[k] && !r.tech?.x); if (r && !maker[k]) for (const i in r.in) if (g.stock[i] < 8 && lack[k]) { lack[i] = lack[k] + 1; delete lack[k]; } }
       for (const id in PROJECTS) if (g.monE[id] && !g.projDone(id)) for (const q of [PROJECTS[id].stages[g.proj[id].s]]) for (const k in q.c) if ((g.proj[id].h[k] || 0) < q.c[k] && g.stock[k] < 60) lack[k] = (lack[k] || 0) + 4;
+      const knapp = g.workF < 0.9; if (knapp) for (const k in lack) if (!(k === 'kohle' && g.stock.kohle < 50) && !(g.need[k] && g.stock[k] < 5) && !(['getreide', 'mehl', 'eisen', 'eisenerz', 'wolle', 'fisch', 'draht', 'kupfer', 'schaltkreis', 'glas'].includes(k) && lack[k] > 6)) delete lack[k];
       for (const k in lack) if (POST[k]) { if (g.exp.posts[POST[k]]) g.postUp(POST[k]); delete lack[k]; }
       for (const k in lack) if (lvlUp((e) => (maker[k] ? e.type === maker[k][0] && (!maker[k][1] || e.ore === maker[k][1]) : e.rec && RECIPES[e.rec].out[k]))) { lackT[k] = g.time; delete lack[k]; }
       const k = Object.keys(lack).sort((a, b) => lack[b] - lack[a])[0];
-      if (k && cnt(k) >= 1 && cnt(k) < 12 && (lackT[k] || -999) < g.time - 150) { if (g.time - (tryT[k] || -999) > 20) { tryT[k] = g.time; next = [k, 9]; }  }
+      if (k && cnt(k) >= 1 && cnt(k) < (k === 'eisen' || k === 'eisenerz' ? 20 : ['linse', 'probe', 'prototyp', 'rezeptur', 'kern'].includes(k) ? 5 : 12) && (lackT[k] || -999) < g.time - 90) { if (g.time - (tryT[k] || -999) > 20) { tryT[k] = g.time; next = [k, 9]; }  }
     }
     if (next) {
       const r = act[next[0]] ? act[next[0]]() : build(next[0]);
       g.lastWish = next[0]; if (process.env.V && step % 60 === 0) log(T(), '  bau', next[0], r, 'Lager', n('lager'));
-      if (r !== true && can(typeOf(next[0]), 1.3)) wait[next[0]] = g.time + 240; // bezahlbar, aber kein Platz: später noch einmal
+      if (r !== true && can(typeOf(next[0]), 1.3)) wait[next[0]] = g.time + 120; // bezahlbar, aber kein Platz: später noch einmal
       if (r === true && next[1] === 9) lackT[next[0]] = g.time;
       if (r === 'full') want();
     }
     if (step % 12 === 0 && g.hasHarbor()) for (const x in EXPEDITIONS) if (x !== 'grotte' && g.expInfo(x).st === 'frei' && g.sail(x).ok) break;
-    if (step % 24 === 0 && g.techs.nordlicht && g.powerMade > g.powerCap * 0.85 && !next) next = null, act[g.techs.sternreaktor && n('sternreaktor') < 2 ? 'STERNREAKTOR' : g.techs.gasturbine ? 'GASTURBINE' : 'KRAFTWERK']();
+    if (step % 24 === 0 && g.techs.nordlicht && g.powerMade > g.powerCap * 0.85) { const k = g.techs.sternreaktor && n('sternreaktor') < 2 && g.stock.supraleiter > 200 ? 'STERNREAKTOR' : g.techs.gasturbine ? 'GASTURBINE' : 'KRAFTWERK'; if (n(k.toLowerCase()) < 8 && g.stock[BUILDINGS[k.toLowerCase()].fuel] > 100) act[k](); }
     if (step % 6 === 0) for (const h of homes()) if (g.upgradeInfo(h).ok && g.taler > 400) { g.upgrade(h); break; }
     for (const o of [...g.orders]) if (g.stock[o.k] > o.n + 30) g.deliver(o.id);
     for (const k of ['zahnrad', 'stoff', 'brot', 'glas', 'quader', 'bretter', 'eisen']) g.sell[k] = 250;
@@ -312,7 +321,7 @@ export function play(seed = 1, hours = 12, log = () => {}) {
     if (g.projDone('sternwarte')) { win = g.time; break; }
   }
   function hasOre(p, o) { const x0 = (p % 6) * 16, y0 = ((p / 6) | 0) * 16; let c = 0; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (g.world.ore[idx(x0 + x, y0 + y)] === o) c++; return c > 6; }
-  return { g, win };
+  return { g, win, module, store, simple, wait };
 }
 if (process.argv[1]?.endsWith('bot.mjs')) {
   const t = Date.now(), { g, win } = play(+process.argv[2] || 1, +process.argv[3] || 12, console.log);

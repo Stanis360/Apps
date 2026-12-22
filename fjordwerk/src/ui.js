@@ -73,7 +73,7 @@ export class UI {
   }
   win(id) {
     play('win'); const v = this.app.view, e = this.g.monE?.[id], P = PROJECTS[id]; v.td = id === 'leuchtturm' ? 40 : 70; if (e) { v.tx = e.x + e.def.s / 2; v.tz = e.y + e.def.s / 2; } if (v.dayOn) v.clock = v.dayLen * 0.76; const T = this.g.time;
-    setTimeout(() => this.dialog(P.done, [h('p', {}, `Fertig nach ${this.dur(T)}. ${N(this.g.pop)} Menschen schauen heute Nacht nach oben.`), h('p', {}, P.text)], [['Weiterbauen', () => {}, 1]]), 5000);
+    setTimeout(() => this.dialog(P.done, [h('p', {}, `Spielzeit bis hierher: ${this.dur(T)} ${N(this.g.pop)} Menschen schauen heute Nacht nach oben.`), h('p', {}, P.text)], [['Weiterbauen', () => {}, 1]]), 5000);
   }
   dur(s) { const H = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return H ? `${H} Std. ${m} Min.` : `${m} Min.`; }
   dialog(title, body, acts) { this.closePanel(); this.closeBuild(); this.panel = 'dialog'; const p = h('div.panel.plate', { style: 'max-width:460px;height:fit-content;min-height:0;max-height:calc(100% - 16px)', role: 'dialog' }, h('div.head', {}, h('div', {}, h('h2', {}, title))), h('div.body', {}, body, h('div.row', {}, acts.map(([n, f, pri]) => h('button.act' + (pri ? '.pri' : ''), { onclick: () => { this.closePanel(); f(); } }, n))))); this.over.append(h('div.shade'), p); }

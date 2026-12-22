@@ -17,3 +17,15 @@
 - Ein volles Lager hält ein sortenreines Band an. Auf gemischten Bändern weicht der Überschuss, damit nichts verstopft. Dasselbe gilt vor einer Maschine, der eine andere Zutat fehlt.
 - Offline arbeitet die Stadt bis zu 8 Stunden mit halber Kraft.
 - Beim Laden werden Spielstände geprüft. `localStorage`-Schlüssel beginnen mit `fjordwerk.` und müssen kompatibel bleiben.
+
+## Erweiterung: rund 50 Stunden und neue Grafik
+
+Stanis wünschte etwa 50 Stunden Spielzeit mit mehr Forschung und Inhalt sowie eine etwas realistischere Grafik.
+
+- **Vier Kapitel.** Das Nordlichtwerk ist nicht mehr das Ende, sondern öffnet Erdöl und Kunststoff. Die Luftschiffwerft öffnet den Weg zu den Sternen, das letzte Bauwerk ist der Polarstern (`PROJECTS`).
+- **Betriebsausbau statt Fläche.** Die Karte bleibt gleich groß, weil alte Spielstände Bäume und Gebiete über Feldnummern speichern. Platz entsteht durch Ausbaustufen bis zum dreifachen Tempo (`LEVELS`).
+- **Außenposten ohne zweite Karte.** Expeditionen kosten Ladung und Zeit, Außenposten liefern gegen laufende Versorgung (`EXPEDITIONS`).
+- **Extrawünsche** (`lux`) bringen mehr Steuern, ihr Fehlen schadet nicht. So bleiben alte Siedlungen nach dem Laden zufrieden.
+- **Spielstände** bleiben gültig: neue Waren stehen immer am Ende von `ITEMS`, alte Aufgabennummern werden beim Laden umgerechnet (`qv`).
+- **Oberflächen** hängen an einer Materialnummer je Ecke, abgeleitet aus der Farbe (`look.js`). Ein einziger Texturstapel reicht für alle Modelle. „Sparsam“ schaltet Texturen, Relief, Glanz, Schatten und feine Einzelheiten ab.
+- **Spielzeit** misst der Computerspieler in `tests/bot.mjs`. Er baut ohne Pause und ist deutlich schneller als ein Mensch.

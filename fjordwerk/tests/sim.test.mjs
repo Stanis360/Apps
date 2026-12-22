@@ -339,3 +339,8 @@ test('Alter Spielstand behält seine Aufgabe', () => {
   const g = new Game(1), s = g.save(); delete s.qv; delete s.proj; delete s.exp; const alt = QUESTS.filter((q) => !q.neu);
   for (const n of [0, 18, 19, 22, 28]) assert.equal(QUESTS[Game.load({ ...s, quest: n }).quest - (n === 0 ? 0 : 0)].neu ? 'neu' : QUESTS[Game.load({ ...s, quest: n }).quest].n, QUESTS[Game.load({ ...s, quest: n }).quest].neu ? 'neu' : alt[n].n);
 });
+
+test('Verlauf alter Spielstände bekommt Werte für neue Waren', () => {
+  const g = new Game(1), s = g.save(); s.series = [{ t: 1, s: [5, 6], taler: 1, pop: 1 }];
+  assert.equal(Game.load(s).series[0].s.every(Number.isFinite), true); assert.equal(Game.load(s).series[0].s.length, Object.keys(ITEMS).length);
+});

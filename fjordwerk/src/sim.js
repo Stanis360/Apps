@@ -1068,6 +1068,7 @@ export class Game {
     g.techs = Object.fromEntries(Object.entries(g.techs).filter(([k, v]) => TECHS[k] && num(v, 0) > 0));
     g.queue = g.queue.filter((k) => TECHS[k]);
     g.series = g.series.filter((o) => Array.isArray(o?.s));
+    for (const o of g.series) while (o.s.length < ITEM_IDS.length) o.s.push(0); // Waren, die es damals noch nicht gab
     g.orders = g.orders.filter((o) => o && ITEMS[o.k] && num(o.n, 0) > 0 && num(o.taler, -1) >= 0);
     for (const o of ['sell', 'needF', 'stageHave', 'wishF']) g[o] = items(g[o]);
     g.stage = Math.max(0, Math.min(STAGES.length, g.stage | 0)); g.quest = Math.max(0, g.quest | 0);
