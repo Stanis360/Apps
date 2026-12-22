@@ -259,6 +259,7 @@ export class RunScene extends Phaser.Scene {
     this.dashKnock();
     this.dash.update(dt * 1000);
     this.contactDamage(dt);
+    if (!this.ended) this.regenerate(dt);
     this.updateMiningAndElevator(dt);
     if (this.ended) return;
 
@@ -949,6 +950,12 @@ export class RunScene extends Phaser.Scene {
     }
     this.acidContact();
     if (dps > 0) this.hurtPlayer(dps * dt);
+  }
+
+  /** Tank: Leben kommen langsam von selbst zurück, auch im Kampf. */
+  private regenerate(dt: number) {
+    const s = this.state;
+    if (s.stats.regen > 0 && s.hp > 0 && s.hp < s.stats.maxHp) s.hp = Math.min(s.stats.maxHp, s.hp + s.stats.regen * dt);
   }
 
   /** Säure, die den Spieler berührt, trifft und verschwindet; beim Dash fliegt sie durch. */

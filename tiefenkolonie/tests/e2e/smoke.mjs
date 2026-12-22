@@ -92,6 +92,8 @@ try {
     await sleep(100);
     await page.keyboard.press('t');
     await sleep(150);
+    // Gegner dürfen die Test-Geschütze nicht zerstören, sonst stimmt die Zählung nicht
+    await page.evaluate(() => { for (const t of window.__game.scene.getScene('run').turrets) t.hp = 1e9; });
   }
   s = await state();
   check(s.turrets === maxT, `ein Geschütz über dem Limit ersetzt das älteste (${s.turrets}/${maxT})`);
@@ -385,6 +387,17 @@ try {
   const rTier = await page.evaluate(() => window.__tk.base.state().tiers.ruestung);
   check(s.maxHp === 180 + 20 * (rTier - 1), `Tank startet mit 180 Leben + Rüstung (${s.maxHp}, Stufe ${rTier})`);
   await page.evaluate(() => window.__tk.setInvincible(true));
+  // Heilung: 2 Leben pro Sekunde, nie über das Maximum
+  // an der Spielzeit gemessen: bei wenigen Bildern pro Sekunde läuft das Spiel langsamer als die Uhr
+  const t0 = await page.evaluate(() => { const r = window.__game.scene.getScene('run'); r.state.hp = 100; return r.state.timeSec; });
+  await sleep(1500);
+  const h1 = await page.evaluate(() => { const r = window.__game.scene.getScene('run'); return { hp: r.state.hp, t: r.state.timeSec }; });
+  const rate = (h1.hp - 100) / (h1.t - t0);
+  check(rate > 1.7 && rate < 2.3, `Tank heilt von selbst (${rate.toFixed(2)} Leben pro Spielsekunde)`);
+  await page.evaluate(() => { const r = window.__game.scene.getScene('run'); r.state.hp = r.state.stats.maxHp - 0.5; });
+  await sleep(600);
+  s = await state();
+  check(s.hp === s.maxHp, `Heilung bleibt beim Maximum stehen (${s.hp} / ${s.maxHp})`);
   await sleep(400);
   const p0 = await state();
   await page.keyboard.press('Space');

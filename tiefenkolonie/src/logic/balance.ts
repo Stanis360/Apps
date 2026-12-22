@@ -19,10 +19,10 @@ export const BALANCE = {
     beamIntervalMs: 5000, beamAimMs: 1000, beamDamage: 35, beamHalfWidth: 18, beamLen: 900,
   },
   classes: {
-    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false },
-    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false },
-    geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true, hp: 100, speed: 200, armor: 0, mightPerHp: false },
-    tank: { fireRateMult: 1, damageMult: 0.9, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 180, speed: 175, armor: 0.3, mightPerHp: true },
+    soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
+    ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
+    geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
+    tank: { fireRateMult: 1, damageMult: 0.9, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 180, speed: 175, armor: 0.3, mightPerHp: true, regen: 2 },
   },
   /** Rüstung höchstens 75 %; Wucht: +1 % Schaden je 5 Leben über 100. */
   armor: { max: 0.75, lowHpThreshold: 0.3 },

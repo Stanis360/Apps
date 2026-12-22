@@ -112,7 +112,7 @@ export function applyUpgrade(stats: PlayerStats, id: UpgradeId): PlayerStats {
     case 'splittergranate': s.grenadeCount += 1; break;
     case 'sprengmeister': s.grenadeRadiusMult += 0.15; break;
     case 'dornenpanzer': s.thorns += 6; break;
-    case 'koloss': s.maxHp += 25; s.armor = Math.min(LIMITS.armor, s.armor + 0.03); break;
+    case 'koloss': s.maxHp += 25; s.armor = Math.min(LIMITS.armor, s.armor + 0.03); s.regen += 0.5; break;
   }
   return s;
 }

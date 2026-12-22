@@ -135,3 +135,12 @@ test('ausgereizte Klassen-Boni werden nicht mehr angeboten', () => {
     expect(c).not.toContain('sprengmeister');
   }
 });
+
+import { baseStats as baseStatsRegen } from '../src/logic/stats';
+import { applyUpgrade as applyUpgradeRegen } from '../src/logic/upgrades';
+
+test('Tank heilt von Anfang an 2 Leben pro Sekunde, Koloss +0,5 je Stufe; andere Klassen heilen nicht', () => {
+  expect(baseStatsRegen('tank').regen).toBe(2);
+  expect(['soldat', 'ingenieur', 'geologe'].map((c) => baseStatsRegen(c as 'soldat').regen)).toEqual([0, 0, 0]);
+  expect(applyUpgradeRegen(applyUpgradeRegen(baseStatsRegen('tank'), 'koloss'), 'koloss').regen).toBe(3);
+});

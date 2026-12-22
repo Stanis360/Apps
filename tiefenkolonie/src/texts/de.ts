@@ -9,7 +9,7 @@ export const T = {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
     geologe: { name: 'Geologe', desc: 'Wirft Granaten. Baut schneller und mehr Erz ab. Schwächere Waffe.' },
-    tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung. Mehr Leben = mehr Schaden. Langsamer.' },
+    tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung, heilt sich langsam. Mehr Leben = mehr Schaden.' },
   },
   menu: {
     pickClass: 'Klasse wählen: 1 – 4, Pfeiltasten oder klicken   ·   Schicht wechseln: S',
@@ -151,7 +151,7 @@ export const T = {
     splittergranate: { name: 'Splittergranate', desc: '+1 Granate pro Wurf' },
     sprengmeister: { name: 'Sprengmeister', desc: 'Granatenradius +15 %' },
     dornenpanzer: { name: 'Dornenpanzer', desc: '+6 Dornenschaden an Gegnern, die dich berühren' },
-    koloss: { name: 'Koloss', desc: '+25 maximales Leben und +3 % Rüstung' },
+    koloss: { name: 'Koloss', desc: '+25 maximales Leben, +3 % Rüstung und +0,5 Heilung pro Sekunde' },
   } satisfies Record<UpgradeId, { name: string; desc: string }>,
   skillTree: {
     title: (cls: string) => `Skillbaum · ${cls}`,

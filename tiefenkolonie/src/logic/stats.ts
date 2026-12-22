@@ -29,6 +29,8 @@ export interface PlayerStats {
   turretFireRateMult: number;
   turretHpMult: number;
   turretRegen: number;
+  /** Leben pro Sekunde, die von selbst zurückkommen (Tank). */
+  regen: number;
   dashCooldownMult: number;
   dashKnock: number;
   adrenaline: number;
@@ -69,6 +71,7 @@ export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
     turretFireRateMult: 1,
     turretHpMult: 1,
     turretRegen: 0,
+    regen: c.regen,
     dashCooldownMult: 1,
     dashKnock: 0,
     adrenaline: 0,

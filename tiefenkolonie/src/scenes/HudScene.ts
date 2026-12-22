@@ -52,6 +52,10 @@ export class HudScene extends Phaser.Scene {
     // Leben
     g.fillStyle(COLORS.ink).fillRoundedRect(20, 64, 240, 26, 8);
     g.fillStyle(COLORS.hp).fillRoundedRect(23, 67, 234 * Math.max(0, s.hp / s.stats.maxHp), 20, 6);
+    // beim Heilen schimmert die Leiste grün
+    if (s.stats.regen > 0 && s.hp > 0 && s.hp < s.stats.maxHp) {
+      g.fillStyle(0x6dff9d, 0.3 + 0.2 * Math.sin(this.time.now / 180)).fillRoundedRect(23, 67, 234 * (s.hp / s.stats.maxHp), 9, 5);
+    }
     this.levelText.setText(T.hud.level(s.xp.level));
     this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
     // Leuchterz nur in Schichten, die es geben
