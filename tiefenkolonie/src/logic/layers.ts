@@ -3,13 +3,12 @@ import type { CaveGenParams } from './caveGen';
 import { depthMult } from './endless';
 import { dangerMult } from './prestige';
 
-export type EnemyKind = 'schwaermer' | 'spucker' | 'boss' | 'panzerkaefer' | 'splitterflieger' | 'koenigin' | 'glutkaefer' | 'springer' | 'glutwurm' | 'rollassel' | 'kugelfaenger' | 'eisenkoloss'
-  | 'brutnest' | 'teiler' | 'teilerling' | 'amme' | 'urmutter';
-export type BossKind = 'boss' | 'koenigin' | 'glutwurm' | 'eisenkoloss' | 'urmutter';
-export type LayerId = 1 | 2 | 3 | 4 | 5;
+export type EnemyKind = 'schwaermer' | 'spucker' | 'boss' | 'panzerkaefer' | 'splitterflieger' | 'koenigin' | 'glutkaefer' | 'springer' | 'glutwurm' | 'rollassel' | 'kugelfaenger' | 'eisenkoloss';
+export type BossKind = 'boss' | 'koenigin' | 'glutwurm' | 'eisenkoloss';
+export type LayerId = 1 | 2 | 3 | 4;
 /** Rohstoff, den es nur in einer bestimmten Schicht gibt. */
-export type RareItem = 'leuchterz' | 'glutstein' | 'magneterz' | 'bernstein';
-export const LAYER_IDS: LayerId[] = [1, 2, 3, 4, 5];
+export type RareItem = 'leuchterz' | 'glutstein' | 'magneterz';
+export const LAYER_IDS: LayerId[] = [1, 2, 3, 4];
 
 export interface LayerDef {
   cave: CaveGenParams;
@@ -58,19 +57,12 @@ export const LAYERS: Record<LayerId, LayerDef> = {
     extra: [{ kind: 'rollassel', from: 0.08, share: 0.1 }, { kind: 'kugelfaenger', from: 0.2, share: 0.07 }],
     boss: 'eisenkoloss', rare: 'magneterz', glowPerVein: 2,
   },
-  5: {
-    cave: { width: 112, height: 76, fill: 0.45, smoothSteps: 5, pillars: 0, veins: 11, nests: 6 },
-    hpMult: 3, dmgMult: 3, xpMult: 1.8, maxAlive: 450, spawnMult: 2.4,
-    panzerFrom: 1, panzerShare: 0, swarms: false,
-    extra: [{ kind: 'teiler', from: 0.08, share: 0.1 }, { kind: 'amme', from: 0.2, share: 0.04 }],
-    boss: 'urmutter', rare: 'bernstein', glowPerVein: 2,
-  },
 };
 
 /** Zu welcher Schicht ein Boss gehört. */
-export const BOSS_LAYER: Record<BossKind, LayerId> = { boss: 1, koenigin: 2, glutwurm: 3, eisenkoloss: 4, urmutter: 5 };
+export const BOSS_LAYER: Record<BossKind, LayerId> = { boss: 1, koenigin: 2, glutwurm: 3, eisenkoloss: 4 };
 
-/** Bosse: Brutmutter, Kristallkönigin, Glutwurm, Eisenkoloss und Urmutter. */
+/** Bosse: Brutmutter, Kristallkönigin, Glutwurm und Eisenkoloss. */
 export function isBossKind(kind: EnemyKind): kind is BossKind {
   return kind in BOSS_LAYER;
 }

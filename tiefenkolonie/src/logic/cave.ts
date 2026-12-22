@@ -18,8 +18,6 @@ export interface CaveMap {
   geysers?: TilePos[];
   /** Nur Schicht 4: Magnetfelsen, jeder steht als Wand auf einem Feld. */
   magnets?: TilePos[];
-  /** Nur Schicht 5: Brutnester, sie stehen auf Boden. */
-  nests?: TilePos[];
 }
 
 /** Zeichen: # Wand, . Boden, @ Start, A Aufzug, E Erzader (alles außer # ist Boden). */

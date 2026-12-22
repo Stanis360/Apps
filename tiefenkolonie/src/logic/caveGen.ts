@@ -16,8 +16,6 @@ export interface CaveGenParams {
   geysers?: number;
   /** Schicht 4: Magnetfelsen. */
   magnets?: number;
-  /** Schicht 5: Brutnester, jedes muss Platz finden. */
-  nests?: number;
 }
 
 const MAX_TRIES = 20;
@@ -28,8 +26,6 @@ const GEYSER_GAP = 7, GEYSER_START = 6, GEYSER_ELEVATOR = 5, GEYSER_VEIN = 4;
 const MAGNET_GAP = 10, MAGNET_FREE = 6;
 /** Mindestens dieser Anteil der gewünschten Magnetfelsen muss Platz finden. */
 const MAGNET_MIN = 0.75;
-/** Nester: weit verteilt, Schleim (3 Felder) nie an Start, Aufzug oder Ader. */
-const NEST_GAP = 18, NEST_START = 14, NEST_FREE = 6;
 const FLOOR_MIN = 0.4, FLOOR_MAX = 0.6;
 const ELEVATOR_DIST = 0.4;
 
@@ -69,7 +65,6 @@ function tryCave(p: CaveGenParams, seed: number): CaveMap | null {
   placeVeins(m, rng, p.veins);
   if (p.geysers) placeGeysers(m, rng, p.geysers);
   if (p.magnets) placeMagnets(m, rng, p.magnets);
-  if (p.nests) placeNests(m, rng, p.nests);
   return m;
 }
 
@@ -195,17 +190,6 @@ function placeMagnets(m: CaveMap, rng: Rng, count: number) {
   }
 }
 
-/** Brutnester stehen frei auf Boden und versperren keinen Weg. */
-function placeNests(m: CaveMap, rng: Rng, count: number) {
-  const out: TilePos[] = m.nests = [];
-  const far = (a: TilePos, b: TilePos, d: number) => Math.hypot(a.x - b.x, a.y - b.y) >= d;
-  for (let tries = 0; out.length < count && tries < 6000; tries++) {
-    const t = { x: 3 + Math.floor(rng() * (m.width - 6)), y: 3 + Math.floor(rng() * (m.height - 6)) };
-    if (!areaFloor(m, t.x - 2, t.y - 2, t.x + 2, t.y + 2) || !far(t, m.playerStart, NEST_START)) continue;
-    if (out.every((o) => far(t, o, NEST_GAP)) && [m.elevator, ...m.oreVeins].every((q) => far(t, q, NEST_FREE))) out.push(t);
-  }
-}
-
 function placeStartAndElevator(m: CaveMap, rng: Rng): boolean {
   const starts: TilePos[] = [];
   for (let y = 3; y < m.height - 3; y++) for (let x = 3; x < m.width - 3; x++) if (areaFloor(m, x - 2, y - 2, x + 2, y + 2)) starts.push({ x, y });
@@ -281,7 +265,6 @@ export function checkCave(m: CaveMap, p: CaveGenParams): string | null {
   if (p.lava && open - floor < p.lava * 4) return 'lava';
   if (p.geysers && (m.geysers?.length ?? 0) < p.geysers) return 'geysire';
   if (p.magnets && (m.magnets?.length ?? 0) < p.magnets * MAGNET_MIN) return 'magnete';
-  if (p.nests && (m.nests?.length ?? 0) < p.nests) return 'nester';
   if (m.oreVeins.length !== p.veins) return 'adern';
   for (const [i, v] of m.oreVeins.entries()) {
     if (!isFloor(m, v.x, v.y) || Math.hypot(v.x - s.x, v.y - s.y) < VEIN_GAP) return 'adern';

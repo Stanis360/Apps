@@ -13,7 +13,7 @@ const say = (keys: string, touch: string) => (isTouch() ? touch : keys);
 /** Alle sichtbaren Texte des Spiels (Deutsch). */
 export const T = {
   title: 'Tiefenkolonie',
-  layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' }, 3: { name: 'Schicht 3 · Die Glutkammern' }, 4: { name: 'Schicht 4 · Die Magnethallen' }, 5: { name: 'Schicht 5 · Das Urnest' } },
+  layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' }, 3: { name: 'Schicht 3 · Die Glutkammern' }, 4: { name: 'Schicht 4 · Die Magnethallen' } },
   classes: {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', get desc() { return say('3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.', '3 Geschütze zum Aufstellen. Waffe macht 25 % weniger Schaden.'); } },
@@ -28,7 +28,7 @@ export const T = {
     get pickClass() { return say('Klasse wählen: 1 – 7, Pfeiltasten oder klicken   ·   Schicht wechseln: S', 'Klasse antippen   ·   Schicht wechseln: oben auf den Namen tippen'); },
     classLocked: (n: number) => `Frei ab der ${n}. neuen Kolonie`,
     /** Nach Zahl der freien Schichten. */
-    layerLocked: { 1: 'Schicht 2: besiege zuerst die Brutmutter', 2: 'Schicht 3: besiege zuerst die Kristallkönigin', 3: 'Schicht 4: besiege zuerst den Glutwurm', 4: 'Schicht 5: besiege zuerst den Eisenkoloss' } as Record<number, string>,
+    layerLocked: { 1: 'Schicht 2: besiege zuerst die Brutmutter', 2: 'Schicht 3: besiege zuerst die Kristallkönigin', 3: 'Schicht 4: besiege zuerst den Glutwurm' } as Record<number, string>,
     start: 'Einsatz starten',
     get startHint() { return say('Enter drücken oder klicken', ''); },
     get controls() { return say('Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Klassen-Taste: T   ·   Pause: Esc   ·   Ton: M', 'Links der Stick zum Laufen, rechts Dash und die Fähigkeit deiner Klasse. Geschossen wird von selbst.'); },
@@ -38,8 +38,8 @@ export const T = {
     freePoints: (n: number) => (n > 0 ? `${n} Skillpunkt${n === 1 ? '' : 'e'} frei` : ''),
   },
   base: {
-    names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', hochofen: 'Hochofen', kessel: 'Heizkessel', generator: 'Dampfgenerator', glutofen: 'Glutofen', montagewerk: 'Montagewerk', bohrer1: 'Bohrer Schicht 1', roboterwerk: 'Roboterwerk', bohrer2: 'Bohrer Schicht 2', bohrer3: 'Bohrer Schicht 3', aufzug: 'Aufzug' },
-    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile', leuchterz: 'Leuchterz', glutstein: 'Glutstein', magneterz: 'Magneterz', bauteil: 'Bauteile', bernstein: 'Bernstein', kohle: 'Kohle', stahl: 'Stahl' },
+    names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', hochofen: 'Hochofen', kessel: 'Heizkessel', generator: 'Dampfgenerator', glutofen: 'Glutofen', montagewerk: 'Montagewerk', bohrer1: 'Bohrer Schicht 1', bohrer2: 'Bohrer Schicht 2', aufzug: 'Aufzug' },
+    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile', leuchterz: 'Leuchterz', glutstein: 'Glutstein', magneterz: 'Magneterz', bauteil: 'Bauteile', kohle: 'Kohle', stahl: 'Stahl' },
     reasons: {
       rand: 'Außerhalb des Baugeländes',
       belegt: 'Hier ist schon etwas gebaut',
@@ -123,22 +123,7 @@ export const T = {
       yes: 'Ja, bauen',
       done: (n: number) => `Stiefel Stufe ${n}: Dash ${n} s früher bereit`,
     },
-    robot: {
-      /** Was die Stufe bringt. */
-      skill: ['', 'gräbt Adern in deiner Nähe ab', 'schießt mit einem Viertel deines Schadens', 'schützt dich einmal je Einsatz 5 s lang'],
-      what: 'Baut deinen Grubenroboter. Er kommt in jeden Einsatz mit.',
-      have: (n: number) => (n > 0 ? `Grubenroboter Stufe ${n}` : 'Noch kein Grubenroboter'),
-      stock: (parts: number, amber: number) => `Im Lager: ${parts} Bauteile, ${amber} Bernstein`,
-      offer: (n: number, parts: number, amber: number, skill: string) => `${say('Klicken', 'Nochmal tippen')}: Stufe ${n} für ${parts} Bauteile und ${amber} Bernstein (${skill})`,
-      short: (n: number, parts: number, amber: number, skill: string) => `Es fehlen ${[parts > 0 ? `${parts} Bauteile` : '', amber > 0 ? `${amber} Bernstein` : ''].filter(Boolean).join(' und ')} für Stufe ${n} (${skill})`,
-      max: 'Grubenroboter: höchste Stufe erreicht',
-      ask: (n: number, parts: number, amber: number, skill: string) => `Grubenroboter Stufe ${n} für ${parts} Bauteile und ${amber} Bernstein bauen? Er ${skill}.`,
-      yes: 'Ja, bauen',
-      done: (n: number, skill: string) => `Grubenroboter Stufe ${n}: ${skill}`,
-      get built() { return say('Das Roboterwerk steht. Klick es an und bau deinen Grubenroboter.', 'Das Roboterwerk steht. Tipp es zweimal an und bau deinen Grubenroboter.'); },
-    },
     drill: {
-      fuels: 'Füllt zuerst den Glutofen nach, der Rest geht ins Lager',
       rate: (n: number, item: string, layer: number) => `Holt ${n} ${item} pro Minute aus Schicht ${layer}`,
       next: (s: number) => `Nächster Fund in ${s} s`,
       note: 'Geht direkt ins Lager. Zählt nicht für Sterne.',
@@ -179,8 +164,7 @@ export const T = {
     glowInStorage: (n: number) => `${n} Leuchterz im Lager (für Leuchtkerne: Maschine ${say('anklicken', 'antippen')})`,
     glutInStorage: (n: number) => `${n} Glutstein im Lager (für Stufe 6 und 7, Glutkerne und Glutofen)`,
     magnetInStorage: (n: number) => `${n} Magneterz im Lager (für das Montagewerk und Bohrer Schicht 2)`,
-    amberInStorage: (n: number) => `${n} Bernstein im Lager (für das Roboterwerk und Bohrer Schicht 3)`,
-    partsInStorage: (n: number) => `${n} Bauteile im Lager (für Stufe 8 und 9, Stiefel und Grubenroboter)`,
+    partsInStorage: (n: number) => `${n} Bauteile im Lager (für Stufe 8 und 9 und Stiefel)`,
     core: {
       /** Name des Kerns je Stufe. */
       roman: ['', 'Leuchtkern I', 'Leuchtkern II', 'Glutkern'],
@@ -220,14 +204,7 @@ export const T = {
     callWait: (s: number) => `Der Ruf ist in ${s} s wieder bereit`,
     bossIn: (t: string) => `Boss in ${t}`,
     shield: (n: number) => `  +${n} Schild`,
-    bosses: { boss: 'Brutmutter', koenigin: 'Kristallkönigin', glutwurm: 'Glutwurm', eisenkoloss: 'Eisenkoloss', urmutter: 'Urmutter' },
-    nests: (n: number, all: number) => `Nester ${n}/${all}`,
-    slime: 'Schleim bremst',
-    nestGone: (amber: number, left: number) => `Nest zerstört: +${amber} Bernstein, weniger Gegner${left > 0 ? ` · noch ${left}` : ''}`,
-    mutter: (mode: 'kampf' | 'trinkt' | 'benommen', stage: number) => (mode === 'trinkt' ? 'unverwundbar: Nest zerstören!' : mode === 'benommen' ? 'benommen, doppelter Schaden' : `Abschnitt ${stage} von 3`),
-    mutterDrinks: 'Sie trinkt am Nest und heilt sich. Zerstöre das Nest!',
-    mutterDazed: 'Urmutter benommen: doppelter Schaden!',
-    rescue: (s: number) => `Der Grubenroboter schützt dich ${s} Sekunden`,
+    bosses: { boss: 'Brutmutter', koenigin: 'Kristallkönigin', glutwurm: 'Glutwurm', eisenkoloss: 'Eisenkoloss' },
     /** Knöpfe am Handy. */
     touch: { dash: 'Dash', pause: 'Pause', turn: 'Dreh das Handy quer, dann ist das Bild größer', ability: { ingenieur: 'Turm', zaehmer: 'Ruf', brenner: 'Hitze', blitzwerfer: 'Ableiter' } as Partial<Record<ClassId, string>> },
     mining: 'Abbauen …',
@@ -238,12 +215,12 @@ export const T = {
     turretNone: 'Nur der Ingenieur kann Geschütze bauen',
     turretMoved: 'Ältestes Geschütz versetzt',
     secondChance: 'Zweite Chance! Du stehst wieder auf',
-      arrives: { boss: 'Die Brutmutter kommt!', koenigin: 'Die Kristallkönigin erwacht!', glutwurm: 'Der Glutwurm gräbt sich heran! Locke ihn an einen Geysir', eisenkoloss: 'Der Eisenkoloss stapft heran! Locke ihn an einen Magnetfelsen', urmutter: 'Die Urmutter kommt! Trinkt sie, zerstöre ihr Nest' },
+      arrives: { boss: 'Die Brutmutter kommt!', koenigin: 'Die Kristallkönigin erwacht!', glutwurm: 'Der Glutwurm gräbt sich heran! Locke ihn an einen Geysir', eisenkoloss: 'Der Eisenkoloss stapft heran! Locke ihn an einen Magnetfelsen' },
       platesOn: 'Platten halten 70 % ab',
       platesGone: 'voller Schaden',
       platesOff: 'Platten abgerissen: 8 Sekunden voller Schaden!',
       wormDazed: 'Glutwurm benommen: doppelter Schaden!',
-      rages: { boss: 'Die Brutmutter wird wütend!', koenigin: 'Die Kristallkönigin wird wütend!', glutwurm: 'Der Glutwurm wird wütend!', eisenkoloss: 'Der Eisenkoloss wird wütend!', urmutter: 'Die Urmutter wird wütend!' },
+      rages: { boss: 'Die Brutmutter wird wütend!', koenigin: 'Die Kristallkönigin wird wütend!', glutwurm: 'Der Glutwurm wird wütend!', eisenkoloss: 'Der Eisenkoloss wird wütend!' },
       rage: (n: number) => `Wut ${n}`,
       bothArrive: (a: string, b: string) => `${a} und ${b} kommen!`,
     oreGained: (n: number) => `+${n} Erz`,

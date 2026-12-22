@@ -2,7 +2,6 @@ import { type BaseMap, type OreKind, type ZoneId, ZONES, inMap, isBuildable, ore
 import { DRILLS, DRILL_ZONE, isDrill, type DrillKind } from './drills';
 import { GLUTOFEN } from './glutofen';
 import { MONTAGEWERK, bootsCost } from './montagewerk';
-import { ROBOTERWERK, robotCost } from './roboterwerk';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
@@ -10,9 +9,9 @@ export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
-export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein' | 'magneterz' | 'bauteil' | 'bernstein';
+export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein' | 'magneterz' | 'bauteil';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | 'roboterwerk' | DrillKind;
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 9;
 /** Ab dieser Stufe kostet die nächste Bauteile und wird an der Schmiede gekauft statt von selbst geschmiedet. */
@@ -73,12 +72,10 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   montagewerk: { size: 2, cost: MONTAGEWERK.cost },
   bohrer1: { size: 2, cost: DRILLS.bohrer1.cost },
   bohrer2: { size: 2, cost: DRILLS.bohrer2.cost },
-  bohrer3: { size: 2, cost: DRILLS.bohrer3.cost },
-  roboterwerk: { size: 2, cost: ROBOTERWERK.cost },
 };
 
 /** Davon steht höchstens eins (Bohrer: je Art eins). */
-export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || kind === 'roboterwerk' || isDrill(kind);
+export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || isDrill(kind);
 
 /** Takte je Stück bei so vielen Stück pro Minute. */
 export const drillTicks = (perMin: number) => Math.round(60000 / TICK_MS / perMin);
@@ -116,12 +113,12 @@ export function storageSteelCost(tier: number): number {
   return tier >= 3 && tier < MAX_STORAGE_TIER ? 20 * 2 ** (tier - 3) : 0;
 }
 /** Was nur aus Einsätzen kommt, ist nicht begrenzt. */
-export const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil', 'bernstein'];
+export const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil'];
 
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, kohle: 0, stahl: 0 });
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, kohle: 0, stahl: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 
@@ -188,8 +185,6 @@ export class Factory {
   pots: Record<GearKind, number> = { waffe: 0, ruestung: 0 };
   /** Stufe der Stiefel, 0 = keine. */
   boots = 0;
-  /** Stufe des Grubenroboters, 0 = keiner. */
-  robot = 0;
   /** Lager-Stufe, gilt für alle Lager zusammen. */
   storageTier = 1;
   /** Freigekaufte Gebiete. */
@@ -436,25 +431,6 @@ export class Factory {
     return c;
   }
 
-  /** Kann das Roboterwerk jetzt die nächste Stufe des Grubenroboters bauen? */
-  robotStatus(): PartCheck {
-    const cost = robotCost(this.robot);
-    if (!cost) return { ok: false, reason: 'maxStufe' };
-    if (!this.has('roboterwerk')) return { ok: false, reason: 'keinWerk' };
-    return this.stock.bauteil < cost.bauteil || this.stock.bernstein < cost.bernstein ? { ok: false, reason: 'zuTeuer' } : { ok: true };
-  }
-
-  buyRobot(): PartCheck {
-    const c = this.robotStatus();
-    if (!c.ok) return c;
-    const cost = robotCost(this.robot)!;
-    this.stock.bauteil -= cost.bauteil;
-    this.stock.bernstein -= cost.bernstein;
-    this.robot++;
-    this.onChange?.();
-    return c;
-  }
-
   /** Legt ein Teil auf ein leeres Band. */
   putOnBelt(x: number, y: number, item: Item, from: Dir | null = null): boolean {
     const b = this.at(x, y);
@@ -632,10 +608,7 @@ export class Factory {
     const { item, perMin } = DRILLS[kind];
     if (++b.progress < drillTicks(perMin)) return;
     b.progress = 0;
-    // Glutstein geht zuerst in den Glutofen, solange dort Platz ist
-    const oven = item === 'glutstein' ? this.all().find((o) => o.kind === 'glutofen' && o.fuel < GLUTOFEN.max) : undefined;
-    if (oven) oven.fuel++;
-    else this.stock[item]++;
+    this.stock[item]++;
   }
 
   private runMachine(b: Building) {

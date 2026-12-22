@@ -309,85 +309,6 @@ export class BootScene extends Phaser.Scene {
     }
     tex('platte', 38, 38, (g) => poly(g, 19, 19, 0xc3d3dc, [-15, -9, 0, -15, 15, -9, 15, 9, 0, 15, -15, 9]));
 
-    // Schicht 5: 0 Boden, 1 Boden mit Flecken, 2 Wand
-    tex('tilesUrnest', TILE * 3, TILE, (g) => {
-      g.fillStyle(0x5f2c4e).fillRect(0, 0, TILE * 3, TILE);
-      g.fillStyle(0x6f3860).fillEllipse(TILE + 10, 11, 13, 8).fillEllipse(TILE + 23, 23, 9, 6);
-      g.fillStyle(0x4e2340).fillEllipse(TILE + 24, 8, 8, 5);
-      g.fillStyle(0x2a0f26).fillRect(TILE * 2, 0, TILE, TILE);
-      g.fillStyle(0x47203f).fillRect(TILE * 2 + 3, 3, TILE - 6, 10);
-    });
-    tex('schleim', 220, 220, (g) => {
-      const blob = (r: number) => Array.from({ length: 49 }, (_, i) => {
-        const a = (i / 48) * Math.PI * 2, k = r * (1 + 0.06 * Math.sin(a * 4 + 1) + 0.04 * Math.sin(a * 7));
-        return new Phaser.Math.Vector2(110 + Math.cos(a) * k, 110 + Math.sin(a) * k);
-      });
-      g.fillStyle(0xb4469a, 0.6).fillPoints(blob(95), true).lineStyle(4, 0xff96dc, 0.6).strokePoints(blob(95), true, true);
-      for (let i = 0; i < 9; i++) g.fillStyle(0xffaae1, 0.45).fillCircle(110 + Math.cos(i * 2.4) * (42 + i * 5), 110 + Math.sin(i * 2.4) * (42 + i * 5), 4 + (i % 3) * 2);
-    });
-    const ball = (g: Phaser.GameObjects.Graphics, x: number, y: number, r: number, c: number, line = 3) => g.fillStyle(ink).fillCircle(x, y, r + line).fillStyle(c).fillCircle(x, y, r);
-    const oval = (g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, c: number) => g.fillStyle(ink).fillEllipse(x, y, w + 7, h + 7).fillStyle(c).fillEllipse(x, y, w, h);
-    tex('brutnest', 88, 80, (g) => {
-      ball(g, 24, 50, 19, 0x8c2f6f);
-      ball(g, 64, 51, 18, 0x8c2f6f);
-      ball(g, 44, 36, 26, 0xb3448d);
-      for (const [x, y, r] of [[44, 34, 11], [23, 50, 8], [65, 51, 8], [33, 60, 6], [56, 17, 6]]) {
-        ball(g, x, y, r, 0xffb52e, 2);
-        g.fillStyle(0xfff0c2).fillCircle(x - r * 0.3, y - r * 0.35, r * 0.3);
-      }
-    });
-    // Teiler, Amme und Urmutter schauen nach rechts
-    const legs = (g: Phaser.GameObjects.Graphics, xs: number[], cy: number, r: number) => {
-      g.lineStyle(4, ink);
-      for (const x of xs) g.lineBetween(x - 3, cy - r, x, cy).lineBetween(x, cy, x - 3, cy + r);
-    };
-    tex('teiler', 56, 52, (g) => {
-      legs(g, [18, 27, 36], 26, 23);
-      ball(g, 19, 26, 14, 0xd46a9f);
-      ball(g, 36, 18, 11, 0xe98abb);
-      ball(g, 36, 34, 11, 0xe98abb);
-      g.fillStyle(ink).fillCircle(42, 18, 2.6).fillCircle(42, 34, 2.6);
-    });
-    tex('teilerling', 26, 26, (g) => {
-      legs(g, [9, 14, 19], 13, 11);
-      ball(g, 13, 13, 7, 0xf3a3cb);
-      g.fillStyle(ink).fillCircle(17, 10, 1.7).fillCircle(17, 16, 1.7);
-    });
-    tex('amme', 52, 44, (g) => {
-      legs(g, [18, 25, 31], 22, 19);
-      oval(g, 19, 22, 30, 24, 0x8be0a4);
-      ball(g, 36, 22, 8, 0xe8fff0);
-      g.fillStyle(ink).fillCircle(39, 18.5, 2).fillCircle(39, 25.5, 2);
-      g.fillStyle(0x1f7a46).fillRect(12, 19.5, 13, 5).fillRect(16, 15.5, 5, 13);
-    });
-    tex('urmutter', 180, 130, (g) => {
-      const cx = 98, cy = 65;
-      for (const s of [-1, 1]) for (const x of [-6, 12, 26]) for (const [w, c] of [[9, ink], [4, 0x6f2458]] as const) {
-        g.lineStyle(w, c).lineBetween(cx + x, cy + s * 16, cx + x + 8, cy + s * 42).lineBetween(cx + x + 8, cy + s * 42, cx + x + 18, cy + s * 55);
-      }
-      oval(g, cx - 46, cy, 76, 68, 0xc9408f);
-      for (const [x, y, r] of [[-60, -12, 8], [-42, -19, 9], [-34, 1, 10], [-56, 9, 9], [-40, 18, 7]]) ball(g, cx + x, cy + y, r, 0xffb52e, 2);
-      oval(g, cx + 2, cy, 50, 46, 0x8c2f6f);
-      oval(g, cx + 31, cy, 38, 40, 0xe275b5);
-      for (const s of [-1, 1]) {
-        poly(g, cx, cy, 0xffd98a, [18, s * 12, 2, s * 40, 30, s * 19]);
-        poly(g, cx, cy, 0xffd98a, [26, s * 4, 8, s * 14, 30, s * 12]);
-        poly(g, cx, cy, 0xfff0c2, [44, s * 7, 64, s * 15, 58, s]);
-        g.fillStyle(COLORS.white).fillCircle(cx + 38, cy + s * 9, 4.5).fillStyle(ink).fillCircle(cx + 40, cy + s * 9, 2);
-      }
-    });
-    // Grubenroboter: Kiste mit Bildschirm und Bohrer vorn
-    const robot = (g: Phaser.GameObjects.Graphics, cx: number, cy: number) => {
-      for (const s of [-1, 1]) poly(g, cx, cy, 0x4a5560, [s * 5, 9, s * 15, 9, s * 15, 16, s * 5, 16]);
-      poly(g, cx, cy, 0xffb52e, [-14, -10, 14, -10, 16, 9, -16, 9]);
-      g.fillStyle(ink).fillRect(cx - 11, cy - 7, 21, 11).fillStyle(0xdfeaf0).fillRect(cx - 9, cy - 5, 17, 7);
-      g.fillStyle(0x2f7fd1).fillCircle(cx - 4, cy - 1.5, 2).fillCircle(cx + 4, cy - 1.5, 2);
-      g.lineStyle(3, ink).lineBetween(cx, cy - 11, cx, cy - 17);
-      ball(g, cx, cy - 18, 2.5, 0xff5a4a, 2);
-      poly(g, cx, cy, 0xe8f2f7, [16, -6, 28, 0, 16, 6]);
-    };
-    tex('roboter', 64, 46, (g) => robot(g, 29, 26));
-
     tex('warnung', 44, 40, (g) => {
       g.fillStyle(ink).fillTriangle(22, 0, 44, 40, 0, 40);
       g.fillStyle(COLORS.warning).fillTriangle(22, 6, 39, 36, 5, 36);
@@ -613,14 +534,8 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(ink).fillCircle(14, 17, 8).fillStyle(0xe8443a).fillCircle(14, 17, 5);
       cog(g, 40, 36, 11, 0xdfeaf0);
     });
-    // Roboterwerk: der Grubenroboter auf seiner Rampe
-    machine('b-roboterwerk', 0x8a5a86, (g) => {
-      g.fillStyle(ink).fillRoundedRect(8, 8, 48, 48, 6).fillStyle(0x3a1c38).fillRoundedRect(11, 11, 42, 42, 4);
-      g.fillStyle(0xffb52e).fillRect(13, 48, 38, 3);
-      robot(g, 28, 33);
-    });
     // Bohrer für alte Schichten: dunkler Schacht, Bohrkopf mit Rillen, Kristall in der Farbe des Fundes
-    for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow], ['b-bohrer3', 0xff5a2b]] as const) {
+    for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow]] as const) {
       machine(key, COLORS.drill, (g) => {
         g.fillStyle(ink).fillCircle(32, 34, 23);
         g.fillStyle(0x3a2a55).fillCircle(32, 34, 19);
@@ -673,12 +588,6 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xdfeaf0).fillRect(2, 12, 4, 4).fillRect(12, 12, 4, 4);
     });
     item('i-bauteil', (g) => cog(g, 9, 9, 8, 0x6fd6ff));
-    // Bernsteintropfen
-    item('i-bernstein', (g) => {
-      g.fillStyle(ink).fillTriangle(9, 0, 2, 10, 16, 10).fillCircle(9, 11, 7);
-      g.fillStyle(0xffb52e).fillTriangle(9, 4, 5, 10, 13, 10).fillCircle(9, 11, 4.8);
-      g.fillStyle(0xfff0c2).fillCircle(7, 10, 1.6);
-    });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
 
     this.scene.start('base');
