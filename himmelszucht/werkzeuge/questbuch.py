@@ -33,11 +33,12 @@ class Kapitel:
         self.symbol, self.gruppe, self.quests = symbol, gruppe, []
 
     def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
-              eine_reicht=False, versteckt=False):
+              eine_reicht=False, versteckt=False, ohne_linie=False):
         """aufgaben: "id", ("id", anzahl), ("haken", text), ("jagd", wesen, anzahl), ("welt", dimension)."""
         self.quests.append(dict(name=name, titel=titel, x=x, y=y, aufgaben=aufgaben, text=text,
                                 nach=[nach] if isinstance(nach, str) else list(nach), lohn=list(lohn), art=art,
-                                symbol=symbol, unter=unter, eine_reicht=eine_reicht, versteckt=versteckt))
+                                symbol=symbol, unter=unter, eine_reicht=eine_reicht, versteckt=versteckt,
+                                ohne_linie=ohne_linie))
 
 
 def snbt(wert, tiefe=0):
@@ -177,6 +178,8 @@ def main():
                 daten["icon"] = {"id": q["symbol"]}
             if q["art"] in ("neben", "probe", "info"):
                 daten["optional"] = True
+            if q["ohne_linie"]:
+                daten["hide_dependency_lines"] = True
             if q["versteckt"]:
                 daten["hide_until_deps_visible"] = True
             quests.append(daten)

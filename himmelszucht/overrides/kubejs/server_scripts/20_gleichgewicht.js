@@ -6,7 +6,7 @@ ServerEvents.recipes(event => {
     'industrialforegoing:pitiful_generator',
     'industrialforegoing:biofuel_generator',
     'industrialforegoing:dissolution_chamber/mycelial_reactor',
-    // Der Erz-Bohrlaser kommt erst mit der Supernova in Kapitel 6 zurück.
+    // Der Erz-Bohrlaser bekommt in 30_kapitel_4_bis_6.js ein Rezept mit Sternenrest.
     'industrialforegoing:ore_laser_base'
   ]
   entfernt.forEach(id => event.remove({ id: id }))

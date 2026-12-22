@@ -46,12 +46,64 @@ EIGENE = [
     ("justdirethings:raw_ferricore_ore", "justdirethings:raw_ferricore"),
     ("extendedae:entro_seed ae2:fluix_block", "extendedae:entro_crystal"),
     ("industrialforegoing:fluid_extractor industrialforegoing:latex_processing_unit", "industrialforegoing:dryrubber"),
+    ("mekanism:thermal_evaporation_controller mekanism:thermal_evaporation_block mekanism:chemical_crystallizer",
+     "mekanism:dust_lithium"),
+    # Kapitel 4: Kondensator und Schatten im Loch, die Zahl am Haltering ist die nötige Lochstufe
+    ("ae2:condenser ae2:cell_component_1k", "ae2:matter_ball"),
+    ("ae2:condenser ae2:cell_component_256k", "ae2:singularity"),
+    ("obsidian ender_pearl ae2:matter_ball mekanism:steel_casing", "schwarzesloch:hole"),
+    ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "blaze_rod"),
+    ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "ghast_tear"),
+    ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "glowstone_dust"),
+    ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "sugar"),
+    ("schwarzesloch:ring_tier_3 schwarzesloch:shadow_glass", "schwarzesloch:dark_matter"),
+    ("schwarzesloch:ring_tier_3 schwarzesloch:shadow_glass", "wither_skeleton_skull"),
+    ("schwarzesloch:ring_tier_3 schwarzesloch:shadow_glass", "shulker_shell"),
+    ("schwarzesloch:ring_tier_4 wither_skeleton_skull ghast_tear", "nether_star"),
+    ("schwarzesloch:ring_tier_5 nether_star shulker_shell", "dragon_breath"),
+    # Kapitel 5
+    ("oak_sapling bone_block schwarzesloch:dark_matter miniplanet:moon_moss", "weltenbaum:root_heart"),
+    ("weltenbaum:root_heart", "weltenbaum:fruit_wild"),
+    ("weltenbaum:root_heart", "weltenbaum:world_log"),
+    ("weltenbaum:ring_4", "weltenbaum:fruit_lantern"),
+    ("weltenbaum:ring_5", "weltenbaum:crown_fruit_heart"),
+    ("weltenbaum:ring_5", "weltenbaum:crown_fruit_sky"),
+    ("gold_ingot weltenbaum:fruit_amethyst string loom weltenbaum:world_planks", "sternweber:star_loom"),
+    ("sternweber:star_loom cobblestone", "end_stone"),
+    ("oak_sapling weltenbaum:fruit_ember amethyst_shard", "ars_nouveau:red_archwood_sapling"),
+    ("oak_sapling weltenbaum:fruit_frost amethyst_shard", "ars_nouveau:blue_archwood_sapling"),
+    ("ars_nouveau:red_archwood_sapling", "ars_nouveau:red_archwood_log"),
+    ("ars_nouveau:blue_archwood_sapling", "ars_nouveau:blue_archwood_log"),
+    ("weltenbaum:fruit_gold ars_nouveau:source_gem amethyst_shard", "ars_nouveau:starbuncle_shards"),
+    # Kapitel 6
+    ("miniplanet:nova_igniter miniplanet:core_tier_5", "miniplanet:star_remnant"),
+    ("ae2:dense_energy_cell lightning_rod sturmzucht:heart_tier_5", "himmelszucht:ewiger_funke"),
+    ("clock comparator mekanism:elite_control_circuit ae2:engineering_processor", "himmelszucht:feinmechanik"),
+    ("tinted_glass lantern ae2:quartz_vibrant_glass beacon", "himmelszucht:glaskunst"),
+    ("weltenbaum:world_planks bookshelf lectern", "himmelszucht:schreinerei"),
+    ("himmelszucht:feinmechanik himmelszucht:glaskunst himmelszucht:schreinerei emerald_block", "himmelszucht:meisterwerk"),
+    ("allthemodium:allthemodium_ingot allthemodium:vibranium_ingot allthemodium:unobtainium_ingot netherite_block "
+     "advanced_ae:quantum_alloy_block", "himmelszucht:sternenlegierung"),
+    ("schwarzesloch:dark_matter miniplanet:star_remnant himmelszucht:ewiger_funke miniplanet:core_tier_5 "
+     "himmelszucht:meisterwerk himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
+    ("industrialforegoing:plastic miniplanet:star_remnant iron_ore industrialforegoing:machine_frame_advanced "
+     "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]
+ZWEIGE = {  # Frucht: Eltern und nötiger Jahresring
+    "iron": "copper frost", "soot": "wild ember ring_2", "spark": "copper ember ring_2", "blaze": "gold ember ring_3",
+    "emerald": "wild gold ring_3", "diamond": "frost amethyst ring_3", "ender": "amethyst ember ring_3",
+    "ancient": "blaze diamond ring_4", "star": "ender emerald ring_5", "dawn": "star ancient ring_6",
+}
+for frucht, bedingung in ZWEIGE.items():
+    teile = " ".join("weltenbaum:" + (t if t.startswith("ring") else "fruit_" + t) for t in bedingung.split())
+    EIGENE.append((teile, "weltenbaum:fruit_" + frucht))
+for zweig, ring in dict(copper="root_heart", frost="root_heart", ember="ring_2", gold="ring_2", amethyst="ring_2").items():
+    EIGENE.append((f"weltenbaum:scion_{zweig} weltenbaum:{ring}", "weltenbaum:fruit_" + zweig))
 MONDE = {
     "moon_ice": "ice packed_ice blue_ice lapis_lazuli diamond prismarine_shard prismarine_crystals",
     "moon_ember": "blaze_powder blaze_rod glowstone_dust quartz nether_wart magma_cream",
     "moon_moss": "slime_ball clay_ball sugar_cane cocoa_beans bamboo",
-    "moon_crystal": "amethyst_shard ender_pearl emerald",
+    "moon_crystal": "amethyst_shard ender_pearl emerald allthemodium:raw_vibranium allthemodium:raw_unobtainium",
 }
 
 
@@ -84,6 +136,30 @@ def planet(ordner, tags):
     return stufen
 
 
+def ergaenze_tags(ordner, rezepte, tags):
+    """Der Export lässt einzelne Item-Tags aus. Die werden aus den Mod-Dateien nachgelesen."""
+    fehlend = {t for r in rezepte for t in re.findall(r'"tag": ?"([^"]+)"', r)} - {t for t, v in tags.items() if v}
+    roh = {}
+    for jar in Path(ordner).glob("*.jar"):
+        with zipfile.ZipFile(jar) as z:
+            for name in z.namelist():
+                treffer = re.fullmatch(r"data/([^/]+)/tags/item/(.+)\.json", name)
+                if treffer:
+                    werte = json.loads(z.read(name)).get("values", [])
+                    roh.setdefault(":".join(treffer.groups()), []).extend(
+                        w if isinstance(w, str) else w["id"] for w in werte)
+
+    def loese(tag, tiefe=0):
+        if tags.get(tag) or tiefe > 8:
+            return set(tags.get(tag, []))
+        return {i for w in roh.get(tag, []) for i in (loese(w[1:], tiefe + 1) if w[0] == "#" else {w})}
+
+    for tag in fehlend:
+        if tag.startswith("minecraft:"):  # Die Dateien von Minecraft selbst liegen hier nicht vor.
+            continue
+        tags[tag] = sorted(loese(tag))
+
+
 def bedarf(knoten, tags):
     """Liste von Alternativmengen, die alle erfüllt sein müssen."""
     if isinstance(knoten, str):
@@ -98,6 +174,8 @@ def bedarf(knoten, tags):
         return [set(tags.get(knoten["tag"], [])) or {"#" + knoten["tag"]}] if knoten["tag"] in tags else []
     if "ingredient" in knoten and isinstance(knoten["ingredient"], dict):
         return bedarf(knoten["ingredient"], tags)
+    if {"top", "middle", "bottom"} & set(knoten):  # Graviermaschine
+        return [m for k in knoten.values() for m in bedarf(k, tags)]
     return []
 
 
@@ -148,6 +226,7 @@ def wachse(habe, rezepte):
 def main():
     daten = json.loads(Path(sys.argv[1]).read_text())
     tags = {t: v for t, v in daten["tags"].items()}
+    ergaenze_tags(sys.argv[2], daten["recipes"].values(), tags)
     rezepte = [zerlege(json.loads(r), tags) for r in daten["recipes"].values()]
     rezepte = [(e, a) for e, a in rezepte if e and a]
     rezepte += [([{voll(x)} for x in e.split()], {voll(a)}) for e, a in EIGENE]

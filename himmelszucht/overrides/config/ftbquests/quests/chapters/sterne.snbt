@@ -1,0 +1,1260 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sterne"
+	group: "12EA299E79B3C753"
+	icon: {
+		id: "miniplanet:star_cradle"
+	}
+	id: "2D0345FEFE0263B7"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "40263FF7E6DDDB61"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "055E4F3A938F92A7"
+					item: {
+						count: 1
+						id: "miniplanet:core_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0B8E6F9E16CFAE55"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "4EC7ED35D236498D"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"1CF3BD28C312E333"
+			]
+		}
+		{
+			id: "0DF45A37E7DA48B1"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2C49EE00445D28E1"
+					item: {
+						count: 1
+						id: "allthemodium:allthemodium_ingot"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2F7EFD2F9729EDA3"
+					item: {
+						count: 1
+						id: "allthemodium:allthemodium_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "306DEFDD24AC1729"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"40263FF7E6DDDB61"
+			]
+		}
+		{
+			id: "69326B9353295D3F"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "5BBEDBAAE8DE29A7"
+					item: {
+						count: 1
+						id: "miniplanet:laser_mk4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7BEDED48613AA53B"
+					item: {
+						count: 1
+						id: "miniplanet:fortune_lens"
+					}
+					type: "item"
+					count: 3
+				}
+				{
+					id: "6C4E293B2C860BCF"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"40263FF7E6DDDB61"
+			]
+		}
+		{
+			id: "217874FB0A963F5B"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0D140680D1AA2F91"
+					item: {
+						count: 1
+						id: "miniplanet:nova_igniter"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "22DF85C1DBA9BAA9"
+					item: {
+						count: 1
+						id: "minecraft:totem_of_undying"
+					}
+					type: "item"
+				}
+				{
+					id: "508C01019DBEC2D5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"0DF45A37E7DA48B1"
+			]
+		}
+		{
+			id: "052D7A2E23EFD557"
+			shape: "hexagon"
+			size: 2.0d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6C99E4FC3523BFAB"
+					item: {
+						count: 1
+						id: "miniplanet:star_remnant"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "60DE084F959ED5C9"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "2F946777BAF6207D"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"217874FB0A963F5B"
+			]
+		}
+		{
+			id: "281382652DFF94EF"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4F2F9E3FA3833533"
+					item: {
+						count: 1
+						id: "miniplanet:moon_crystal"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6AE1EDD6CF194DDF"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1BFDF1480459CC3D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+		}
+		{
+			id: "08D225781C53B71D"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "04CB34171936FBF3"
+					item: {
+						count: 1
+						id: "allthemodium:vibranium_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "784FDA3093C1B569"
+					item: {
+						count: 1
+						id: "allthemodium:unobtainium_ingot"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "12BEB43F5975E5E9"
+					item: {
+						count: 1
+						id: "allthemodium:allthemodium_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "76A153D5200D9243"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"281382652DFF94EF"
+			]
+		}
+		{
+			id: "1C539B38E443805F"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "1731FE1D95E2FD17"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "79AC68F133EB09E1"
+					item: {
+						count: 1
+						id: "miniplanet:star_remnant"
+					}
+					type: "item"
+				}
+				{
+					id: "5C3CC7DD3D3EC219"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			icon: {
+				id: "miniplanet:nova_igniter"
+			}
+			optional: true
+		}
+		{
+			id: "055EDEF54A8ABDFB"
+			shape: "diamond"
+			size: 1.25d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "555C81EB0A32A229"
+					item: {
+						count: 1
+						id: "miniplanet:star_plate"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "2AF1B7984E257017"
+					item: {
+						count: 1
+						id: "miniplanet:shell_cooler"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "1CC5090957F97C29"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"1C539B38E443805F"
+			]
+			optional: true
+		}
+		{
+			id: "298257D25297D977"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "015663FDE3659F7D"
+					item: {
+						count: 1
+						id: "industrialforegoing:ore_laser_base"
+					}
+					type: "item"
+				}
+				{
+					id: "13CFF95A56509721"
+					item: {
+						count: 1
+						id: "industrialforegoing:laser_drill"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6754D6645CB44DB3"
+					item: {
+						count: 1
+						id: "industrialforegoing:plastic"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "0F4F64C62EF13B5D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			optional: true
+		}
+		{
+			id: "5207040FC04595D5"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "665AF8DAF3D003D3"
+					item: {
+						count: 1
+						id: "advanced_ae:reaction_chamber"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "56B300AD4C3958C5"
+					item: {
+						count: 1
+						id: "ae2:fluix_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0F04321F5A9C04A1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"40263FF7E6DDDB61"
+			]
+		}
+		{
+			id: "0B358CB0E38F8711"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "3BE306CBC8F45A67"
+					item: {
+						count: 1
+						id: "ae2:singularity"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "39D38AEF74F6764B"
+					item: {
+						count: 1
+						id: "ae2:matter_ball"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "05109522A4DC0BB7"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"5207040FC04595D5"
+			]
+		}
+		{
+			id: "51CFCBA8973E5249"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "06B29C7B16A962DD"
+					item: {
+						count: 1
+						id: "advanced_ae:shattered_singularity"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "62862F6ACD715F2B"
+					item: {
+						count: 1
+						id: "ae2:sky_dust"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0331BEF54D25FAD5"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"0B358CB0E38F8711"
+			]
+		}
+		{
+			id: "346DFA2D79BFB875"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "422D7283238F6989"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_alloy"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7EDF393CCAEF418F"
+					item: {
+						count: 1
+						id: "ae2:singularity"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4D6EFAAC36D5B44B"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"51CFCBA8973E5249"
+			]
+		}
+		{
+			id: "5A26B54743B4DC53"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -6.0d
+			tasks: [
+				{
+					id: "62130CFA41A6D9F9"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_processor_press"
+					}
+					type: "item"
+				}
+				{
+					id: "1090B2A48F4BA08F"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_processor"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "1D89299EDD077E8B"
+					item: {
+						count: 1
+						id: "ae2:printed_silicon"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "44D4AB6B8EB242CF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"346DFA2D79BFB875"
+			]
+			optional: true
+		}
+		{
+			id: "6B79DE8A9287398D"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -6.0d
+			tasks: [
+				{
+					id: "75123C1720234A03"
+					item: {
+						count: 1
+						id: "advanced_ae:adv_pattern_provider"
+					}
+					type: "item"
+				}
+				{
+					id: "28ED7DAAA871CD51"
+					item: {
+						count: 1
+						id: "advanced_ae:adv_pattern_encoder"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "301DEA377B9A2131"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "3122593BC7D1B2D7"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"5207040FC04595D5"
+			]
+			optional: true
+		}
+		{
+			id: "79D9B1DF4FA616B3"
+			shape: "diamond"
+			size: 1.25d
+			x: 8.0d
+			y: -6.0d
+			tasks: [
+				{
+					id: "5A9AB0111F178951"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_core"
+					}
+					type: "item"
+				}
+				{
+					id: "4D9B42742A87A9A7"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_structure"
+					}
+					type: "item"
+					count: 26L
+				}
+			]
+			rewards: [
+				{
+					id: "3339E7A4DC9214D1"
+					item: {
+						count: 1
+						id: "advanced_ae:quantum_unit"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "27EEAEA0BD05AED5"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"5A26B54743B4DC53"
+			]
+			optional: true
+		}
+		{
+			id: "588B02E72C31A4CD"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "73A98B1952AA7539"
+					item: {
+						count: 1
+						id: "miniplanet:star_remnant"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3C3B5C0360DCAEC9"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "257F1B990C017823"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "04D43341B9EAA2D3"
+					item: {
+						count: 1
+						id: "himmelszucht:ewiger_funke"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "497749C9B068EA0B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "07E7C5082A27EEFB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "13EA3805044A9FE3"
+					item: {
+						count: 1
+						id: "himmelszucht:feinmechanik"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2F972600633B968F"
+					item: {
+						count: 1
+						id: "minecraft:redstone_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "31A2070E80FFAD51"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			optional: true
+		}
+		{
+			id: "7CB288F6126CBD1B"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "06CC14D7E0CCE9C5"
+					item: {
+						count: 1
+						id: "himmelszucht:glaskunst"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1697E05035C01337"
+					item: {
+						count: 1
+						id: "minecraft:tinted_glass"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "100868120F2AD52B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			optional: true
+		}
+		{
+			id: "56E542A1C9F0EBB9"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "73F5CE54E6FAAE01"
+					item: {
+						count: 1
+						id: "himmelszucht:schreinerei"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4CFC7E4621101FDB"
+					item: {
+						count: 1
+						id: "minecraft:bookshelf"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "51DC1DDB885D75BB"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			optional: true
+		}
+		{
+			id: "1BD62F128C4C965F"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "6EF9F2D57091ED8B"
+					item: {
+						count: 1
+						id: "himmelszucht:meisterwerk"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "317E5885BD96BE1F"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"07E7C5082A27EEFB"
+				"7CB288F6126CBD1B"
+				"56E542A1C9F0EBB9"
+			]
+		}
+		{
+			id: "5ABA5F4C35EB4A55"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "405C31B3CBFB3209"
+					item: {
+						count: 1
+						id: "schwarzesloch:dark_matter"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "22F03D6F0FF3863F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "2187CA0D5AA91A8F"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "2C19EE95FEDDD1D7"
+					item: {
+						count: 1
+						id: "weltenbaum:crown_fruit_sky"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "467ECC3BB7943D15"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "18EBDA0B5E67D1CB"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "3CFC9FA5CE7E3B0B"
+					item: {
+						count: 1
+						id: "himmelszucht:sternenlegierung"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "7239BB5CF87F3CF7"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"08D225781C53B71D"
+				"346DFA2D79BFB875"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "4BFB1C2612EDF90B"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "5D66647BDD7C7637"
+					item: {
+						count: 1
+						id: "miniplanet:star_cradle"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "589EA00F4A78F581"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "64F8A22CFFFC4B47"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			dependencies: [
+				"588B02E72C31A4CD"
+				"257F1B990C017823"
+				"1BD62F128C4C965F"
+				"5ABA5F4C35EB4A55"
+				"2187CA0D5AA91A8F"
+				"18EBDA0B5E67D1CB"
+			]
+		}
+		{
+			id: "2CF6C7FFD0414605"
+			shape: "square"
+			size: 1.25d
+			x: 21.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "7DF3789CBD025CF1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2BA4D861AAEAB77F"
+					item: {
+						count: 1
+						id: "minecraft:glowstone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "39B155288E79E865"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"4BFB1C2612EDF90B"
+			]
+			icon: {
+				id: "minecraft:glowstone"
+			}
+		}
+		{
+			id: "3F5591004CE4D3AF"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6C883C92C83BA3C1"
+					item: {
+						count: 1
+						id: "miniplanet:planet_capsule"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2C0078EFDD9DED21"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "292EEF98BC0AF02D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "6EF56606B59F5635"
+			shape: "hexagon"
+			size: 2.0d
+			x: 23.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6232D3892809D693"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "317BC4DEEA3EF931"
+					item: {
+						count: 1
+						id: "miniplanet:star_remnant"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "5F11149A119B3127"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"2CF6C7FFD0414605"
+				"3F5591004CE4D3AF"
+			]
+			icon: {
+				id: "miniplanet:planet_capsule"
+			}
+		}
+		{
+			id: "783CD59AD813B593"
+			shape: "diamond"
+			size: 1.25d
+			x: 23.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "012B166642080A75"
+					item: {
+						count: 1
+						id: "allthemodium:vibranium_ingot"
+					}
+					type: "item"
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "258B93A9566B6669"
+					item: {
+						count: 1
+						id: "allthemodium:unobtainium_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "22A64517F151015D"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			optional: true
+		}
+		{
+			id: "39B3BFCE51C2C25B"
+			shape: "diamond"
+			size: 1.25d
+			x: 25.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "354D5BD742D53189"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "356465F7E51039EB"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6AF039EDA600B799"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			icon: {
+				id: "miniplanet:star_cradle"
+			}
+			optional: true
+		}
+		{
+			id: "207096AC0915F783"
+			shape: "diamond"
+			size: 1.25d
+			x: 23.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "09797A17F763D25D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "447DAEBEC7739FAD"
+					item: {
+						count: 1
+						id: "minecraft:cake"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3A069705F626373F"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			icon: {
+				id: "stadtimglas:city"
+			}
+			optional: true
+		}
+		{
+			id: "5C819AAB24ADF43B"
+			shape: "hexagon"
+			size: 2.0d
+			x: 25.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "52EDA7686C782B17"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "31B48DF1F3072091"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "52D0047D51606B97"
+					item: {
+						count: 1
+						id: "minecraft:dragon_egg"
+					}
+					type: "item"
+				}
+				{
+					id: "546EEE2F2F22941D"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+		}
+	]
+}
