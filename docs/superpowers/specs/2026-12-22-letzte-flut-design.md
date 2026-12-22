@@ -1,0 +1,31 @@
+# Letzte Flut – Konzept (Arbeitstitel)
+
+Stand: 2026-12-22 · Idee und Runden-Aufbau von Stanis zugesagt. Punkte mit (Vorschlag) hat Claude ergänzt.
+
+## Worum es geht
+Kleines Survival-Spiel für den PC mit Sammeln und Bauen. Du strandest auf einer Insel, das Meer steigt
+jede Nacht. Tagsüber sammeln und bauen, nachts angespülte Kreaturen abwehren. Mit dem fertigen Boot
+geht es zur nächsten, schwereren Insel.
+
+**Großes Ziel:** Insel für Insel (Strand, Dschungel, Vulkan) herausfinden, warum das Meer steigt, und das Festland erreichen.
+Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle Insel neu und behält die Baupläne.
+
+## Erste Version
+- Eine zufällige Insel, drei Nächte, drei Rohstoffe (Holz, Stein, Fasern), dazu Nahrung.
+- Tag 180 s, Nacht 90 s, also höchstens 13,5 Minuten (Vorschlag). Die geplanten 30–45 Minuten kommen mit mehr Inhalt.
+- Meer: Pegel 1,0 → 2,6 → 4,6 → über den Gipfel. Die nächste Flutlinie ist am Boden sichtbar (Vorschlag).
+- Bauteile: Palisade, Tor, Lagerfeuer, Bootsgerüst; per gefundenem Bauplan Steinmauer und Stachelfalle.
+- Werkzeuge: Steinaxt, Spitzhacke, Speer.
+- Boot in drei Teilen: Rumpf, Mast, Segel. Krabben greifen Spieler und Boot an, deshalb lohnen sich Mauern.
+- Eine Kreatur: Flutkrabbe. Gibt Fleisch, das man am Feuer brät.
+- Spielstand und Baupläne bleiben im Browser gespeichert.
+
+**Nicht dabei:** Mehrspieler, Geschichte, zweite Insel, Handy-Steuerung.
+**Darf nicht passieren:** unfaire Insel ohne genug Rohstoffe; festsitzen, weil das Wasser einen einschließt.
+
+## Wege, es zu bauen
+1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
+2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.
+3. Godot/Unity: besser für 3D und große Teams, aber nicht sofort per Link testbar.
+
+Neue Inseln kommen als Eintrag in `src/logic/islands.ts` dazu. Spielregeln laufen ohne Browser und sind getestet.
