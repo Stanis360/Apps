@@ -1,0 +1,537 @@
+import { type BaseMap, type OreKind, type ZoneId, ZONES, inMap, isBuildable, oreAt, tileIndex, zoneAt } from './baseMap';
+
+/** 0 rechts, 1 unten, 2 links, 3 oben */
+export type Dir = 0 | 1 | 2 | 3;
+export const DX = [1, 0, -1, 0] as const;
+export const DY = [0, 1, 0, -1] as const;
+
+export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
+export type StockItem = Item | 'kristallerz' | 'leuchterz';
+export type Stock = Record<StockItem, number>;
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen';
+export type GearKind = 'waffe' | 'ruestung';
+export const MAX_TIER = 5;
+
+export const TICK_MS = 100;
+export const BELT_TICKS = 4;
+export const MINE_TICKS = 20;
+export const SMELT_TICKS = 20;
+export const BUFFER_MAX = 10;
+export const WORKBENCH_TICKS = 30;
+/** Rezept der Werkbank: 2 Eisenbarren + 1 Kupferbarren → 1 Waffenteil. */
+export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
+export const HOCHOFEN_TICKS = 40;
+/** Fortschritt zählt in halben Takten, damit Leuchtkern I (×1,5) genau aufgeht. */
+export const PROGRESS_SCALE = 2;
+/** Fortschritt je Takt ohne Kern, mit Kern I und mit Kern II. */
+const CORE_STEP = [2, 3, 4] as const;
+/** Wie viel schneller eine Maschine mit Kern arbeitet. */
+export const CORE_SPEED = CORE_STEP.map((s) => s / CORE_STEP[0]);
+/** Sekunden je Teil, mit Leuchtkern entsprechend weniger. */
+export function machineSeconds(ticks: number, core: number): number {
+  return (ticks * TICK_MS) / 1000 / (CORE_SPEED[core] ?? 1);
+}
+export const MAX_CORE = 2;
+/** Leuchterz für den nächsten Leuchtkern; null ab Kern II. */
+export function coreCost(core: number): number | null {
+  return core === 0 ? 10 : core === 1 ? 25 : null;
+}
+/** Maschinen, die einen Leuchtkern aufnehmen. */
+export const CORE_KINDS: readonly Kind[] = ['mine', 'schmelze', 'werkbank', 'hochofen'];
+/** Rezept des Hochofens: 1 Eisenbarren + 1 Kohle → 1 Stahl. */
+export const HOCHOFEN_RECIPE = { eisenbarren: 1, kohle: 1 } as const;
+
+export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
+  band: { size: 1, cost: { eisenbarren: 1 } },
+  mine: { size: 2, cost: { eisenbarren: 8 } },
+  schmelze: { size: 2, cost: { eisenbarren: 10 } },
+  lager: { size: 2, cost: { eisenbarren: 10 } },
+  werkbank: { size: 2, cost: { eisenbarren: 10, kupferbarren: 5 } },
+  waffenschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
+  ruestungsschmiede: { size: 2, cost: { eisenbarren: 20, kupferbarren: 10 } },
+  hochofen: { size: 2, cost: { eisenbarren: 30, kupferbarren: 10 } },
+};
+
+/** Welche Schmiede gehört zu welcher Ausrüstung, und was sammelt sie? */
+export const FORGES: Record<GearKind, { kind: Kind; item: Item; base: number }> = {
+  waffe: { kind: 'waffenschmiede', item: 'waffenteil', base: 10 },
+  ruestung: { kind: 'ruestungsschmiede', item: 'eisenbarren', base: 15 },
+};
+
+/** Kosten von Stufe tier auf tier + 1; null ab der Höchststufe. */
+export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number; steel: number } | null {
+  if (tier >= MAX_TIER) return null;
+  const f = 1.6 ** (tier - 1);
+  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f), steel: tier >= 3 ? 15 * 2 ** (tier - 3) : 0 };
+}
+
+/** Wirkung der Ausrüstung im Einsatz. */
+export function gearBonus(tiers: Record<GearKind, number>): { damageMult: number; hpBonus: number } {
+  return { damageMult: 1 + 0.2 * (tiers.waffe - 1), hpBonus: 20 * (tiers.ruestung - 1) };
+}
+
+export const MAX_STORAGE_TIER = 5;
+/** Platz je Sorte (Erz, Barren, Waffenteile) auf einer Lager-Stufe: 100, 200, 400, 800, 1600. */
+export function storageCap(tier: number): number {
+  return 100 * 2 ** (tier - 1);
+}
+/** Kristallerz für die nächste Lager-Stufe; null ab der Höchststufe. */
+export function storageUpgradeCost(tier: number): number | null {
+  return tier >= MAX_STORAGE_TIER ? null : 20 * 2 ** (tier - 1);
+}
+/** Stahl für die nächste Lager-Stufe: erst Stufe 4 und 5 brauchen welchen. */
+export function storageSteelCost(tier: number): number {
+  return tier >= 3 && tier < MAX_STORAGE_TIER ? 20 * 2 ** (tier - 3) : 0;
+}
+/** Kristallerz und Leuchterz kommen nur aus Einsätzen und sind nicht begrenzt. */
+const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz'];
+
+const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
+  kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
+
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, kohle: 0, stahl: 0 });
+
+export interface BeltSlot { item: Item; age: number; from: Dir | null }
+
+export interface Building {
+  id: number;
+  kind: Kind | 'aufzug';
+  x: number;
+  y: number;
+  dir: Dir;
+  size: 1 | 2;
+  slot: BeltSlot | null;
+  inBuf: Item[];
+  outBuf: Item[];
+  progress: number;
+  rr: number;
+  lastSide: 0 | 1;
+  /** Leuchtkern: 0 keiner, 1 oder 2. */
+  core: number;
+}
+
+function count(items: Item[], item: Item): number {
+  let n = 0;
+  for (const i of items) if (i === item) n++;
+  return n;
+}
+
+/** Nimmt n Stück einer Sorte aus der Liste (die ersten zuerst). */
+function take(items: Item[], item: Item, n: number) {
+  for (let i = 0; i < items.length && n > 0; ) {
+    if (items[i] === item) { items.splice(i, 1); n--; } else i++;
+  }
+}
+
+const SMELT: Partial<Record<Item, Item>> = { eisenerz: 'eisenbarren', kupfererz: 'kupferbarren' };
+
+/** Welches Erz fördert die Mine? Mehrheit der Erzfelder darunter, bei Gleichstand Eisen, dann Kupfer. */
+export function mineOre(f: Factory, b: Building): OreKind {
+  const n: Record<OreKind, number> = { eisen: 0, kupfer: 0, kohle: 0 };
+  for (let dy = 0; dy < b.size; dy++) {
+    for (let dx = 0; dx < b.size; dx++) {
+      const o = oreAt(f.map, b.x + dx, b.y + dy);
+      if (o) n[o]++;
+    }
+  }
+  return (['eisen', 'kupfer', 'kohle'] as OreKind[]).reduce((best, k) => (n[k] > n[best] ? k : best), 'eisen');
+}
+/** Was die Mine aus dem Erzfeld holt. */
+export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfererz', kohle: 'kohle' };
+
+export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' };
+export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
+export type CoreCheck = { ok: true } | { ok: false; reason: 'keineMaschine' | 'maxStufe' | 'zuTeuer' };
+export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
+
+export class Factory {
+  readonly map: BaseMap;
+  stock: Stock;
+  tickCount = 0;
+  tiers: Record<GearKind, number> = { waffe: 1, ruestung: 1 };
+  pots: Record<GearKind, number> = { waffe: 0, ruestung: 0 };
+  /** Lager-Stufe, gilt für alle Lager zusammen. */
+  storageTier = 1;
+  /** Freigekaufte Gebiete. */
+  unlocked = new Set<ZoneId>();
+  onChange?: () => void;
+  protected grid: Int32Array;
+  protected byId = new Map<number, Building>();
+  private nextId = 1;
+
+  constructor(map: BaseMap, stock: Stock = START_STOCK, withStart = true) {
+    this.map = map;
+    this.stock = { ...stock };
+    this.grid = new Int32Array(map.w * map.h);
+    if (withStart) {
+      const e = map.elevator;
+      this.addBuilding('aufzug', e.x, e.y, 0);
+      this.addBuilding('lager', map.startLager.x, map.startLager.y, 0);
+    }
+  }
+
+  at(x: number, y: number): Building | undefined {
+    if (!inMap(this.map, x, y)) return undefined;
+    const id = this.grid[tileIndex(this.map, x, y)];
+    return id ? this.byId.get(id) : undefined;
+  }
+
+  all(): Building[] {
+    return [...this.byId.values()];
+  }
+
+  check(kind: Kind, x: number, y: number, _dir: Dir): PlaceCheck {
+    const s = BUILD[kind].size;
+    let ore = false;
+    for (let dy = 0; dy < s; dy++) {
+      for (let dx = 0; dx < s; dx++) if (!isBuildable(this.map, x + dx, y + dy)) return { ok: false, reason: 'rand' };
+    }
+    for (let dy = 0; dy < s; dy++) {
+      for (let dx = 0; dx < s; dx++) {
+        if (!this.isOpen(x + dx, y + dy)) return { ok: false, reason: 'gesperrt' };
+        if (this.at(x + dx, y + dy)) return { ok: false, reason: 'belegt' };
+        if (oreAt(this.map, x + dx, y + dy)) ore = true;
+      }
+    }
+    if (kind === 'mine' && !ore) return { ok: false, reason: 'keinErz' };
+    for (const [k, n] of Object.entries(BUILD[kind].cost) as [StockItem, number][]) {
+      if (this.stock[k] < n) return { ok: false, reason: 'zuTeuer' };
+    }
+    return { ok: true };
+  }
+
+  /** Platz je Sorte auf der aktuellen Lager-Stufe. */
+  capacity(): number {
+    return storageCap(this.storageTier);
+  }
+
+  /** Nimmt das Lager von dieser Sorte nichts mehr an? */
+  isFull(item: StockItem): boolean {
+    return !UNCAPPED.includes(item) && this.stock[item] >= this.capacity();
+  }
+
+  storageStatus(): StorageCheck {
+    const cost = storageUpgradeCost(this.storageTier);
+    if (cost === null) return { ok: false, reason: 'maxStufe' };
+    if (this.stock.kristallerz < cost || this.stock.stahl < storageSteelCost(this.storageTier)) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Lager eine Stufe höher: doppelt so viel Platz je Sorte. */
+  upgradeStorage(): StorageCheck {
+    const c = this.storageStatus();
+    if (!c.ok) return c;
+    this.stock.kristallerz -= storageUpgradeCost(this.storageTier)!;
+    this.stock.stahl -= storageSteelCost(this.storageTier);
+    this.storageTier++;
+    this.onChange?.();
+    return c;
+  }
+
+  isUnlocked(id: ZoneId): boolean {
+    return this.unlocked.has(id);
+  }
+
+  /** Bebaubar und nicht in einem gesperrten Gebiet. */
+  isOpen(x: number, y: number): boolean {
+    if (!isBuildable(this.map, x, y)) return false;
+    const z = zoneAt(this.map, x, y);
+    return !z || this.unlocked.has(z.id);
+  }
+
+  /** Kann das Gebiet jetzt gekauft werden? */
+  zoneStatus(id: ZoneId): ZoneCheck {
+    const z = ZONES.find((q) => q.id === id)!;
+    if (this.unlocked.has(id)) return { ok: false, reason: 'schonFrei' };
+    if (z.needs.length && !z.needs.some((n) => this.unlocked.has(n))) return { ok: false, reason: 'erstNachbar' };
+    if (this.stock[z.cost.item] < z.cost.n) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Kauft ein Gebiet mit Erz aus dem Lager frei. */
+  buyZone(id: ZoneId): ZoneCheck {
+    const c = this.zoneStatus(id);
+    if (!c.ok) return c;
+    const z = ZONES.find((q) => q.id === id)!;
+    this.stock[z.cost.item] -= z.cost.n;
+    this.unlocked.add(id);
+    this.onChange?.();
+    return c;
+  }
+
+  place(kind: Kind, x: number, y: number, dir: Dir): PlaceCheck & { id?: number } {
+    const c = this.check(kind, x, y, dir);
+    if (!c.ok) return c;
+    for (const [k, n] of Object.entries(BUILD[kind].cost) as [StockItem, number][]) this.stock[k] -= n;
+    const b = this.addBuilding(kind, x, y, dir);
+    this.onChange?.();
+    return { ok: true, id: b.id };
+  }
+
+  remove(x: number, y: number): boolean {
+    const b = this.at(x, y);
+    if (!b || b.kind === 'aufzug') return false;
+    for (const [k, n] of Object.entries(BUILD[b.kind].cost) as [StockItem, number][]) this.stock[k] += n;
+    if (b.slot) this.stock[b.slot.item]++;
+    for (const it of b.inBuf) this.stock[it]++;
+    for (const it of b.outBuf) this.stock[it]++;
+    for (let c = 0; c < b.core; c++) this.stock.leuchterz += coreCost(c)!;
+    this.forEachTile(b, (i) => { this.grid[i] = 0; });
+    this.byId.delete(b.id);
+    const g = forgeOf(b.kind);
+    if (g && !this.all().some((o) => o.kind === b.kind)) {
+      this.stock[FORGES[g].item] += this.pots[g];
+      this.pots[g] = 0;
+    }
+    this.onChange?.();
+    return true;
+  }
+
+  /** Kann in die Maschine auf diesem Feld jetzt ein (weiterer) Leuchtkern? */
+  coreStatus(x: number, y: number): CoreCheck {
+    const b = this.at(x, y);
+    if (!b || !CORE_KINDS.includes(b.kind as Kind)) return { ok: false, reason: 'keineMaschine' };
+    const cost = coreCost(b.core);
+    if (cost === null) return { ok: false, reason: 'maxStufe' };
+    if (this.stock.leuchterz < cost) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Setzt einen Leuchtkern ein (Stufe I, dann II); kostet Leuchterz. */
+  addCore(x: number, y: number): CoreCheck {
+    const c = this.coreStatus(x, y);
+    if (!c.ok) return c;
+    const b = this.at(x, y)!;
+    this.stock.leuchterz -= coreCost(b.core)!;
+    b.core++;
+    this.onChange?.();
+    return c;
+  }
+
+  /** Legt ein Teil auf ein leeres Band. */
+  putOnBelt(x: number, y: number, item: Item, from: Dir | null = null): boolean {
+    const b = this.at(x, y);
+    if (!b || b.kind !== 'band' || b.slot) return false;
+    b.slot = { item, age: 0, from };
+    return true;
+  }
+
+  beltItems(): number {
+    let n = 0;
+    for (const b of this.byId.values()) if (b.slot) n++;
+    return n;
+  }
+
+  tick(): void {
+    this.tickCount++;
+    const belts: Building[] = [];
+    for (const b of this.byId.values()) {
+      if (b.kind === 'band') belts.push(b);
+      else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank' || b.kind === 'hochofen') this.runMachine(b);
+    }
+    for (const b of belts) if (b.slot) b.slot.age++;
+    // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
+    const state = new Map<number, number>();
+    for (const b of belts) if (b.slot && !state.has(b.id)) this.moveBelt(b, state);
+    this.forgeUpgrades();
+  }
+
+  /** Volle Töpfe mit Kristallerz aus dem Lager zur nächsten Stufe schmieden. */
+  private forgeUpgrades() {
+    // Waffenteile, die im Lager liegen, holt sich die Waffenschmiede selbst (Eisenbarren nicht: die sind Baumaterial)
+    const wc = forgeCost('waffe', this.tiers.waffe);
+    if (wc && this.stock.waffenteil > 0 && this.all().some((b) => b.kind === FORGES.waffe.kind)) {
+      const take = Math.min(this.stock.waffenteil, Math.max(0, wc.parts - this.pots.waffe));
+      this.stock.waffenteil -= take;
+      this.pots.waffe += take;
+    }
+    for (const g of ['waffe', 'ruestung'] as GearKind[]) {
+      const cost = forgeCost(g, this.tiers[g]);
+      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel) continue;
+      if (!this.all().some((b) => b.kind === FORGES[g].kind)) continue;
+      this.pots[g] -= cost.parts;
+      this.stock.kristallerz -= cost.crystal;
+      this.stock.stahl -= cost.steel;
+      this.tiers[g]++;
+      this.onChange?.();
+    }
+  }
+
+  /** Ein Arbeitstakt; true, wenn ein Teil fertig ist (Überschuss zählt fürs nächste). */
+  private work(b: Building, ticks: number): boolean {
+    b.progress += CORE_STEP[b.core] ?? CORE_STEP[0];
+    if (b.progress < ticks * PROGRESS_SCALE) return false;
+    b.progress -= ticks * PROGRESS_SCALE;
+    return true;
+  }
+
+  private runMachine(b: Building) {
+    if (b.outBuf.length < BUFFER_MAX) {
+      if (b.kind === 'mine') {
+        if (this.work(b, MINE_TICKS)) b.outBuf.push(MINED[mineOre(this, b)]);
+      } else if (b.kind === 'werkbank') {
+        if (workbenchMissing(b).length === 0 && this.work(b, WORKBENCH_TICKS)) {
+          take(b.inBuf, 'eisenbarren', WORKBENCH_RECIPE.eisenbarren);
+          take(b.inBuf, 'kupferbarren', WORKBENCH_RECIPE.kupferbarren);
+          b.outBuf.push('waffenteil');
+        }
+      } else if (b.kind === 'hochofen') {
+        if (recipeMissing(b).length === 0 && this.work(b, HOCHOFEN_TICKS)) {
+          take(b.inBuf, 'eisenbarren', HOCHOFEN_RECIPE.eisenbarren);
+          take(b.inBuf, 'kohle', HOCHOFEN_RECIPE.kohle);
+          b.outBuf.push('stahl');
+        }
+      } else if (b.inBuf.length > 0) {
+        if (this.work(b, SMELT_TICKS)) b.outBuf.push(SMELT[b.inBuf.shift()!]!);
+      }
+    }
+    if (b.outBuf.length > 0) {
+      const outs = this.outputBelts(b);
+      for (let i = 0; i < outs.length; i++) {
+        const k = (b.rr + i) % outs.length;
+        const t = outs[k];
+        if (!t.slot) {
+          t.slot = { item: b.outBuf.shift()!, age: 0, from: t.dir };
+          b.rr = (k + 1) % outs.length;
+          break;
+        }
+      }
+    }
+  }
+
+  /** Angrenzende Bänder, die von der Maschine weg zeigen. */
+  outputBelts(b: Building): Building[] {
+    const res: Building[] = [];
+    for (let d = 0; d < 4; d++) {
+      for (let k = 0; k < b.size; k++) {
+        const x = d === 0 ? b.x + b.size : d === 2 ? b.x - 1 : b.x + k;
+        const y = d === 1 ? b.y + b.size : d === 3 ? b.y - 1 : b.y + k;
+        const t = this.at(x, y);
+        if (t && t.kind === 'band' && t.dir === d) res.push(t);
+      }
+    }
+    return res;
+  }
+
+  /** Nimmt die Maschine (kein Band) das Teil an? Legt es dann hinein. */
+  protected accept(target: Building, item: Item): boolean {
+    if (target.kind === 'lager') {
+      if (this.isFull(item)) return false; // voll: Band staut
+      this.stock[item]++;
+      return true;
+    }
+    const r = RECIPES[target.kind];
+    if ((target.kind === 'schmelze' && SMELT[item]) || (r && item in r)) {
+      if (count(target.inBuf, item) >= BUFFER_MAX) return false;
+      target.inBuf.push(item);
+      return true;
+    }
+    const g = forgeOf(target.kind);
+    if (g && FORGES[g].item === item) {
+      const cost = forgeCost(g, this.tiers[g]);
+      if (!cost || this.pots[g] >= cost.parts) return false;
+      this.pots[g]++;
+      return true;
+    }
+    return false;
+  }
+
+  private ready(b: Building | undefined, state: Map<number, number>): b is Building {
+    return !!b && b.kind === 'band' && !!b.slot && b.slot.age >= BELT_TICKS && state.get(b.id) !== 2;
+  }
+
+  private moveBelt(b: Building, state: Map<number, number>) {
+    if (!b.slot || b.slot.age < BELT_TICKS) return;
+    state.set(b.id, 1);
+    const tx = b.x + DX[b.dir], ty = b.y + DY[b.dir];
+    const t = this.at(tx, ty);
+    if (t && t.kind === 'band') {
+      if ((t.dir + 2) % 4 !== b.dir) {
+        if (t.slot && !state.has(t.id)) this.moveBelt(t, state);
+        if (!t.slot && this.winner(t, state) === b) {
+          const side = b.dir === t.dir ? -1 : this.sideIndex(t, b);
+          t.slot = { item: b.slot.item, age: 0, from: b.dir };
+          b.slot = null;
+          if (side >= 0) t.lastSide = (1 - side) as 0 | 1;
+        }
+      }
+    } else if (t && this.accept(t, b.slot.item)) {
+      b.slot = null;
+    }
+    state.set(b.id, 2);
+  }
+
+  /** Seite 0: im Uhrzeigersinn neben der Bandrichtung, Seite 1: gegen den Uhrzeigersinn. */
+  private sideIndex(t: Building, src: Building): number {
+    const d0 = (t.dir + 1) % 4;
+    return src.x === t.x + DX[d0] && src.y === t.y + DY[d0] ? 0 : 1;
+  }
+
+  /** Wer darf als Nächstes auf das Band t? Zuerst hinten, dann die Seiten abwechselnd. */
+  private winner(t: Building, state: Map<number, number>): Building | undefined {
+    const feeds = (dir: number): Building | undefined => {
+      const s = this.at(t.x + DX[dir], t.y + DY[dir]);
+      if (!this.ready(s, state)) return undefined;
+      return s.x + DX[s.dir] === t.x && s.y + DY[s.dir] === t.y ? s : undefined;
+    };
+    const back = feeds((t.dir + 2) % 4);
+    if (back) return back;
+    const sides = [feeds((t.dir + 1) % 4), feeds((t.dir + 3) % 4)];
+    return sides[t.lastSide] ?? sides[1 - t.lastSide];
+  }
+
+  /** Setzt ein Gebäude ohne Prüfung und ohne Kosten (Start, Laden). */
+  addBuilding(kind: Kind | 'aufzug', x: number, y: number, dir: Dir): Building {
+    const size = kind === 'band' ? 1 : 2;
+    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0 };
+    this.byId.set(b.id, b);
+    this.forEachTile(b, (i) => { this.grid[i] = b.id; });
+    return b;
+  }
+
+  protected forEachTile(b: Building, fn: (index: number) => void) {
+    for (let dy = 0; dy < b.size; dy++) {
+      for (let dx = 0; dx < b.size; dx++) fn(tileIndex(this.map, b.x + dx, b.y + dy));
+    }
+  }
+}
+
+type RefuseReason = Extract<PlaceCheck, { ok: false }>['reason'];
+
+/**
+ * Legt Bänder auf alle freien, bezahlbaren Felder einer gezogenen Linie.
+ * Hinweis: der erste Grund außer „belegt“ (Geld aus, Rand, …); „belegt“ nur, wenn gar nichts gelegt wurde.
+ */
+export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir: Dir): { placed: number; hint: RefuseReason | null } {
+  let placed = 0;
+  let hint: RefuseReason | null = null;
+  let occupied = false;
+  for (const t of tiles) {
+    const r = f.place('band', t.x, t.y, dir);
+    if (r.ok) placed++;
+    else if (r.reason === 'belegt') occupied = true;
+    else hint ??= r.reason;
+  }
+  if (!hint && placed === 0 && occupied) hint = 'belegt';
+  return { placed, hint };
+}
+
+/** Maschinen mit zwei Zutaten. */
+const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE };
+
+/** Zutaten, die Werkbank oder Hochofen fürs nächste Teil noch fehlen. */
+export function recipeMissing(b: Building): Item[] {
+  const r = RECIPES[b.kind] ?? {};
+  return (Object.keys(r) as Item[]).filter((i) => count(b.inBuf, i) < r[i]!);
+}
+
+/** Steckt die Maschine fest? Eine Zutat ist voll, die andere fehlt – auf einem gemischten Band kommt sie nie an. */
+export function recipeJammed(b: Building): boolean {
+  const missing = recipeMissing(b);
+  const other = Object.keys(RECIPES[b.kind] ?? {}).find((i) => i !== missing[0]) as Item | undefined;
+  return missing.length === 1 && !!other && count(b.inBuf, other) >= BUFFER_MAX;
+}
+
+/** Zutaten, die der Werkbank fürs nächste Waffenteil noch fehlen. */
+export const workbenchMissing = (b: Building) => recipeMissing(b) as ('eisenbarren' | 'kupferbarren')[];
+export const workbenchJammed = recipeJammed;

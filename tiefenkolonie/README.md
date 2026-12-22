@@ -1,0 +1,79 @@
+# Tiefenkolonie
+
+Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
+
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Vier Klassen (Soldat, Ingenieur, Geologe, Tank) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
+
+## Steuerung
+
+| Taste | Aktion |
+|---|---|
+| WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
+| 1 – 4 im Menü | Klasse wählen |
+| K im Menü | Skillbaum der gewählten Klasse |
+| S im Menü | Schicht wechseln (sobald Schicht 2 frei ist) |
+| Leertaste | Dash: kurzer Sprung, dabei unverwundbar (alle 6 Sekunden) |
+| T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
+| 1 / 2 / 3 | Verbesserung beim Level-up wählen |
+| Esc | Pause |
+| M | Ton an / aus (überall) |
+
+- **Erz abbauen:** still neben einer blauen Erzader stehen.
+- **Flüchten:** 3 Sekunden auf dem Aufzug stehen, dann behältst du die ganze Beute. Wer stirbt, verliert die Hälfte.
+- **Erz** wächst etwa alle 40 Sekunden nach.
+- **Klassen-Boni:** Jede Klasse hat zwei Boni ohne Obergrenze (z. B. Kugelhagel, Schwarm, Splittergranate, Dornenpanzer). Gedeckelt sind nur Kugeln pro Schuss (15), Drohnen (12) und Granaten pro Wurf (12).
+- **Tank:** 180 Leben, 30 % Rüstung, langsamer. Heilt immer 2 Leben pro Sekunde (Level-up Koloss +0,5 je Stufe). Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
+- **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
+- **Töne und Musik:** werden im Browser erzeugt (`src/audio.ts`), ohne Dateien. Drei Musikstücke: Basis, Einsatz, Boss. Lautstärke von Musik und Tönen im Menü oben links; die Einstellung bleibt gespeichert. Gleiche Töne kurz hintereinander werden gebündelt.
+- **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
+
+## Schichten
+
+Jeder Einsatz bekommt eine neue, zufällige Höhle. Regeln: alles verbunden, freier Platz an Start und Aufzug, der Aufzug liegt weit genug weg, keine Gänge mit nur einem Feld Breite. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-schicht2-design.md`.
+
+- **Schicht 1 · Die Höhlen:** Schwärmer, Säure-Spucker, Boss Brutmutter.
+- **Schicht 2 · Die Kristallgrotten:** wird frei, sobald die Brutmutter einmal besiegt ist (gilt für alle Klassen). Größere Höhle mit Kristallsäulen, Gegner mit 1,5-fachem Leben, Schaden und Erfahrung, doppelt so viele.
+  - **Panzerkäfer:** langsam und zäh. Schüsse von vorne (Gewehr, Drohnen, Geschütze) machen nur halben Schaden, also von der Seite oder von hinten treffen. Granaten, Laser, Dornen und Schulterstoß wirken voll.
+  - **Splitterflieger:** Schwärme aus 5–8, fliegen über Wände. Ein blinkendes Warnzeichen am Bildrand zeigt 1 Sekunde vorher, woher sie kommen.
+  - **Boss Kristallkönigin:** lässt alle 8 Sekunden Säulen um dich wachsen (Risse im Boden warnen 1 Sekunde vorher, nach 10 Sekunden zerfallen sie). Alle 5 Sekunden zielt sie mit einer roten Linie und schießt dann einen breiten Strahl: seitlich ausweichen oder dashen.
+  - **Leuchterz:** 2 je abgebauter Ader, 15 von der Königin. Kommt ins Lager und wird später für Module gebraucht.
+
+## Basis und Fabrik
+
+Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-fabrik-design.md`.
+
+| Taste / Maus | Aktion |
+|---|---|
+| 1 – 7 | Förderband, Bohrmine, Schmelze, Lager, Werkbank, Waffenschmiede, Rüstungsschmiede wählen |
+| Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen; ohne Auswahl auf eine Schmiede: zeigt, was fehlt |
+| Aufzug anklicken / Enter | in den Einsatz (Klassenwahl; Esc führt zurück) |
+| R | Drehen |
+| Rechtsklick | abreißen (Kosten kommen voll zurück) |
+| Rechte Maus ziehen / WASD | Kamera verschieben |
+| Mausrad | Zoom |
+| Esc | Auswahl aufheben |
+
+- **Kette:** Bohrmine → Schmelze → Barren. Werkbank: 2 Eisenbarren + 1 Kupferbarren → Waffenteil. Eisen und Kupfer am besten auf **getrennten Bändern** zuführen: Auf einem gemischten Band kann die Werkbank festlaufen (die Info beim Darüberfahren sagt es dann).
+- **Schmieden:** Die Waffenschmiede sammelt Waffenteile (vom Band und aus dem Lager), die Rüstungsschmiede Eisenbarren (nur vom Band). Ist genug da und liegt genug **Kristallerz** im Lager, steigt die Stufe (bis 5): Waffe +20 % Schaden der Hauptwaffe, Rüstung +20 Leben je Stufe.
+- **Lager-Grenze:** Erz, Barren und Waffenteile haben je Sorte eine Grenze. Ist eine Sorte voll, staut das Band vor dem Lager. Kristallerz und Leuchterz sind unbegrenzt. Lager-Stufen (ohne Bauauswahl aufs Lager klicken): 100 / 200 / 400 / 800 / 1600 je Sorte für 20 / 40 / 80 / 160 Kristallerz. Die Stufe gilt für alle Lager zusammen. Was schon über der Grenze liegt, bleibt erhalten.
+- **Kohle und Stahl:** Im Gebiet West liegt ein Kohlefeld (6 × 6). Der Hochofen (Taste 8, 30 Eisenbarren + 10 Kupferbarren) macht aus 1 Eisenbarren + 1 Kohle in 4 s einen Stahl. Stahl brauchen Waffe und Rüstung ab Stufe 4 (15, dann 30) und das Lager für Stufe 4 und 5 (20 und 40). Spielstand Version 6, ältere Stände laden mit 0 Kohle und Stahl.
+- **Leuchtkerne:** Ohne Bauauswahl auf Bohrmine, Schmelze, Werkbank oder Hochofen klicken und bestätigen. Kern I kostet 10 Leuchterz (50 % schneller), Kern II weitere 25 (doppelt so schnell). Die Maschine glüht türkis, je Stufe ein Kristall. Abriss gibt das Leuchterz zurück. Spielstand Version 7.
+- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist Platz für einen späteren Rohstoff.
+- **Kristallerz** gibt es nur aus Einsätzen: Die Erz-Beute kommt als Kristallerz ins Lager (bei Tod die Hälfte).
+- Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
+- Der Spielstand (Fabrik, Klassen-Erfahrung, Skillbäume) wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).
+
+## Entwickeln
+
+```bash
+npm install
+npm run dev      # Spiel lokal starten
+npm test         # Spielregeln testen
+npm run smoke    # automatischer Durchlauf im Browser
+npm run build    # fertige Fassung in dist/
+npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
+```
+
+Test-Parameter (nur zusammen mit `?test=1`): `&seed=123` erzeugt eine feste Höhle, `&schicht=2` startet direkt in Schicht 2.
+
+Spielregeln liegen ohne Phaser in `src/logic/` (getestet), die Darstellung in `src/scenes/`, alle Texte in `src/texts/de.ts`.

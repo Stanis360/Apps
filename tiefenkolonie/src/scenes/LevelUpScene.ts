@@ -1,0 +1,81 @@
+import Phaser from 'phaser';
+import { T } from '../texts/de';
+import { rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
+import type { RunScene } from './RunScene';
+import { COLORS, textStyle } from './style';
+
+/** Auswahl nach einem Level-up. Arbeitet alle offenen Level nacheinander ab. */
+export class LevelUpScene extends Phaser.Scene {
+  private cards: Phaser.GameObjects.Container[] = [];
+  private choices: UpgradeId[] = [];
+  private busy = false;
+
+  constructor() { super('levelup'); }
+
+  create() {
+    const { width: w, height: h } = this.scale;
+    this.add.rectangle(0, 0, w, h, COLORS.ink, 0.72).setOrigin(0);
+    this.add.text(w / 2, 130, T.levelUp.title, textStyle(52, '#ffe14d')).setOrigin(0.5);
+    this.add.text(w / 2, 190, T.levelUp.pick, textStyle(22, '#d6c8ff')).setOrigin(0.5);
+    const kb = this.input.keyboard!;
+    // gehaltene Tasten (Wiederholung) zählen nicht als neue Wahl
+    const onKey = (i: number) => (ev: KeyboardEvent) => { if (!ev.repeat) this.choose(i); };
+    ['ONE', 'TWO', 'THREE'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
+    ['NUMPAD_ONE', 'NUMPAD_TWO', 'NUMPAD_THREE'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
+    this.showChoices();
+  }
+
+  private run() {
+    return this.scene.get('run') as RunScene;
+  }
+
+  private showChoices() {
+    this.cards.forEach((c) => c.destroy());
+    this.cards = [];
+    const run = this.run();
+    this.choices = rollChoices(run.rng, run.state.owned, 3, run.classId, run.state.stats);
+    if (this.choices.length === 0) { this.finish(); return; }
+    const w = this.scale.width;
+    const cw = 320, gap = 40;
+    const x0 = w / 2 - ((this.choices.length - 1) * (cw + gap)) / 2;
+    this.choices.forEach((id, i) => {
+      const have = run.state.owned[id] ?? 0;
+      const c = this.add.container(x0 + i * (cw + gap), 400);
+      const bg = this.add.graphics();
+      bg.fillStyle(COLORS.ink).fillRoundedRect(-cw / 2 - 4, -154, cw + 8, 308, 22);
+      bg.fillStyle(0x3d2552).fillRoundedRect(-cw / 2, -150, cw, 300, 18);
+      const key = this.add.text(0, -120, `${i + 1}`, textStyle(34, '#ffe14d')).setOrigin(0.5);
+      const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
+      const desc = this.add.text(0, 20, T.upgrades[id].desc, { ...textStyle(20, '#d6c8ff'), align: 'center', wordWrap: { width: cw - 40 } }).setOrigin(0.5);
+      const stack = this.add.text(0, 110, T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
+      c.add([bg, key, name, desc, stack]);
+      c.setSize(cw, 300).setInteractive({ useHandCursor: true });
+      c.on('pointerover', () => c.setScale(1.04));
+      c.on('pointerout', () => c.setScale(1));
+      c.on('pointerdown', () => this.choose(i));
+      c.setScale(0.6).setAlpha(0);
+      this.tweens.add({ targets: c, scale: 1, alpha: 1, duration: 180, delay: i * 60, ease: 'Back.easeOut' });
+      this.cards.push(c);
+    });
+    // kurze Sperre, damit ein Doppelklick nicht gleich die nächste, ungesehene Auswahl trifft
+    this.busy = true;
+    this.time.delayedCall(300, () => { this.busy = false; });
+  }
+
+  private choose(i: number) {
+    if (this.busy || i >= this.choices.length) return;
+    this.busy = true;
+    const run = this.run();
+    run.applyChoice(this.choices[i]);
+    run.pendingLevels--;
+    if (run.pendingLevels > 0) this.showChoices();
+    else this.finish();
+  }
+
+  private finish() {
+    const run = this.run();
+    run.pendingLevels = 0;
+    this.scene.resume('run');
+    this.scene.stop();
+  }
+}

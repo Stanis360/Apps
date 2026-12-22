@@ -1,0 +1,136 @@
+import Phaser from 'phaser';
+import { audio } from '../audio';
+import { T } from '../texts/de';
+import { CLASSES, type ClassId } from '../logic/stats';
+import { COLORS, textStyle } from './style';
+import { freePoints, isLayerUnlocked } from '../logic/skills';
+import { LAYER_IDS, type LayerId } from '../logic/layers';
+import { host } from './host';
+import { addVolumeSliders } from './volume';
+
+const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank' };
+
+export class MenuScene extends Phaser.Scene {
+  private selected: ClassId = 'soldat';
+  layer: LayerId = 1;
+  private layerText!: Phaser.GameObjects.Text;
+  private layerHint!: Phaser.GameObjects.Text;
+  private cards: { g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
+
+  constructor() { super('menu'); }
+
+  create() {
+    audio.music('basis');
+    const { width: w, height: h } = this.scale;
+    this.selected = (this.registry.get('lastClass') as ClassId | undefined) ?? 'soldat';
+    this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
+    for (let i = 0; i < 26; i++) {
+      this.add.image(Phaser.Math.Between(40, w - 40), Phaser.Math.Between(40, h - 40), i % 3 ? 'gem' : 'ore')
+        .setAlpha(0.25).setScale(Phaser.Math.FloatBetween(0.8, 1.6)).setAngle(Phaser.Math.Between(-20, 20));
+    }
+    this.add.text(w / 2, 100, T.title, textStyle(76, '#ffe14d')).setOrigin(0.5);
+    // Schicht: gesperrte gemerkte Wahl fällt auf Schicht 1 zurück
+    const remembered = (this.registry.get('lastLayer') as LayerId | undefined) ?? 1;
+    this.layer = isLayerUnlocked(host().progress, remembered) ? remembered : 1;
+    this.registry.set('lastLayer', this.layer);
+    this.layerText = this.add.text(w / 2, 166, '', textStyle(26, '#3ce8d8')).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    this.layerHint = this.add.text(w / 2, 200, '', textStyle(16, '#9a8fb8')).setOrigin(0.5);
+    this.layerText.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.switchLayer(); });
+    this.drawLayer();
+
+    // Klassenkarten
+    this.cards = [];
+    const cw = 290, ch = 190, gap = 16;
+    CLASSES.forEach((id, i) => {
+      const x = w / 2 + (i - (CLASSES.length - 1) / 2) * (cw + gap);
+      const c = this.add.container(x, 330);
+      const g = this.add.graphics();
+      const icon = this.add.image(-cw / 2 + 48, 0, CLASS_TEX[id]).setScale(1.8);
+      if (id === 'soldat') icon.setScale(2.2);
+      const key = this.add.text(-cw / 2 + 22, -ch / 2 + 14, `${i + 1}`, textStyle(22, '#ffe14d'));
+      const name = this.add.text(-cw / 2 + 92, -48, T.classes[id].name, textStyle(28)).setOrigin(0, 0.5);
+      const desc = this.add.text(-cw / 2 + 92, 20, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 3, wordWrap: { width: cw - 104 } }).setOrigin(0, 0.5);
+      const pts = this.add.text(cw / 2 - 16, ch / 2 - 14, T.menu.freePoints(freePoints(host().progress, id)), textStyle(15, '#5fd068')).setOrigin(1, 1);
+      c.add([g, icon, key, name, desc, pts]);
+      c.setSize(cw, ch).setInteractive({ useHandCursor: true });
+      c.on('pointerdown', () => { this.select(id); });
+      this.cards.push({ g, c });
+    });
+    this.add.text(w / 2, 448, T.menu.pickClass, textStyle(18, '#9a8fb8')).setOrigin(0.5);
+    this.select(this.selected);
+
+    const btn = this.add.text(w / 2, 530, T.menu.start, { ...textStyle(40, '#1b1230'), backgroundColor: '#5fd068', padding: { x: 28, y: 12 }, strokeThickness: 0 })
+      .setOrigin(0.5).setInteractive({ useHandCursor: true });
+    this.tweens.add({ targets: btn, scale: 1.05, yoyo: true, repeat: -1, duration: 700, ease: 'Sine.easeInOut' });
+    this.add.text(w / 2, 585, T.menu.startHint, textStyle(18, '#9a8fb8')).setOrigin(0.5);
+    this.add.text(w / 2, 640, T.menu.goal, textStyle(20, '#d6c8ff')).setOrigin(0.5);
+    this.add.text(w / 2, 680, T.menu.controls, textStyle(18, '#9a8fb8')).setOrigin(0.5);
+
+    const baseBtn = this.add.text(w - 16, 14, T.menu.base, { ...textStyle(20, '#1b1230'), backgroundColor: '#3ce8d8', padding: { x: 14, y: 6 }, strokeThickness: 0 })
+      .setOrigin(1, 0).setInteractive({ useHandCursor: true });
+
+    const skillBtn = this.add.text(16, 14, T.menu.skills, { ...textStyle(20, '#1b1230'), backgroundColor: '#ffe14d', padding: { x: 14, y: 6 }, strokeThickness: 0 })
+      .setOrigin(0, 0).setInteractive({ useHandCursor: true });
+    addVolumeSliders(this, 18, 84);
+
+    let started = false;
+    const toSkills = () => {
+      if (started) return;
+      started = true;
+      this.registry.set('lastClass', this.selected);
+      this.scene.start('skills', { classId: this.selected });
+    };
+    skillBtn.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) toSkills(); });
+    const toBase = () => {
+      if (started) return;
+      started = true;
+      this.scene.start('base');
+    };
+    this.input.keyboard!.on('keydown-ESC', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
+    baseBtn.on('pointerdown', toBase);
+    const start = () => {
+      if (started) return;
+      started = true;
+      this.registry.set('lastClass', this.selected);
+      this.scene.start('run', { classId: this.selected, layer: this.layer });
+    };
+    btn.on('pointerdown', start);
+    const kb = this.input.keyboard!;
+    // gehaltene Enter-Taste (Wiederholung) startet keinen Einsatz
+    kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!e.repeat) start(); });
+    kb.on('keydown-K', (e: KeyboardEvent) => { if (!e.repeat) toSkills(); });
+    kb.on('keydown-S', (e: KeyboardEvent) => { if (!e.repeat) this.switchLayer(); });
+    kb.on('keydown-B', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
+    const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
+    kb.on('keydown-LEFT', () => step(-1));
+    kb.on('keydown-RIGHT', () => step(1));
+  }
+
+  /** Wechselt zur nächsten freien Schicht. */
+  private switchLayer() {
+    const free = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l));
+    this.layer = free[(free.indexOf(this.layer) + 1) % free.length];
+    this.registry.set('lastLayer', this.layer);
+    this.drawLayer();
+  }
+
+  private drawLayer() {
+    const multi = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l)).length > 1;
+    this.layerText.setText(multi ? `◀  ${T.layers[this.layer].name}  ▶` : T.layers[this.layer].name);
+    this.layerHint.setText(multi ? '' : T.menu.layerLocked);
+  }
+
+  private select(id: ClassId) {
+    this.selected = id;
+    const cw = 290, ch = 190;
+    CLASSES.forEach((cid, i) => {
+      const { g, c } = this.cards[i];
+      const on = cid === id;
+      g.clear();
+      g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-cw / 2 - 5, -ch / 2 - 5, cw + 10, ch + 10, 24);
+      g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 20);
+      c.setAlpha(on ? 1 : 0.65).setScale(on ? 1.03 : 1);
+    });
+  }
+}

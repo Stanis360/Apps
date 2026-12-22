@@ -1,0 +1,1091 @@
+import Phaser from 'phaser';
+import { audio } from '../audio';
+import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
+import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
+import { generateCave, parseSeed } from '../logic/caveGen';
+import { enemyStats, frontArmorFactor, isBossKind, LAYERS, type LayerId } from '../logic/layers';
+import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
+import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
+import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
+import { createRng, type Rng } from '../logic/rng';
+import { Spawner, type EnemyKind } from '../logic/spawner';
+import { baseStats, damageTaken, weaponDamageMult, type ClassId, type PlayerStats } from '../logic/stats';
+import { Dash } from '../logic/dash';
+import { gearBonus } from '../logic/factory';
+import { host } from './host';
+import { nearest, withinRadius } from '../logic/targeting';
+import { planTurret } from '../logic/turrets';
+import { applySkills, isLayerUnlocked, startUpgrades } from '../logic/skills';
+import { droneSlot } from '../logic/droneOrbit';
+import { applyUpgrade, volleyOffsets, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
+import { T } from '../texts/de';
+import { COLORS } from './style';
+import { XpTracker } from '../logic/xp';
+import type { RunResult } from './ResultScene';
+
+export interface RunState {
+  stats: PlayerStats;
+  hp: number;
+  xp: XpTracker;
+  ore: number;
+  /** Leuchterz (nur Schicht 2). */
+  glow: number;
+  owned: Partial<Record<UpgradeId, number>>;
+  timeSec: number;
+  kills: number;
+}
+
+const KILL_TINT: Record<EnemyKind, number> = {
+  schwaermer: 0xff8a3d, spucker: 0xb45cff, boss: 0xff8a3d, panzerkaefer: 0x7f8cff, splitterflieger: 0x7ff0ff, koenigin: 0x7ff0ff,
+};
+
+const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44 };
+
+export class Enemy extends Phaser.Physics.Arcade.Sprite {
+  kind!: EnemyKind;
+  hp = 0;
+  maxHp = 0;
+  shotMs = 0;
+  laserHitAt = 0;
+  steer: { x: number; y: number } | null = null;
+  steerAt = 0;
+  strafeDir = 1;
+  strafeAt = 0;
+  /** Werte nach Schicht-Faktoren. */
+  speed = 0;
+  contactDps = 0;
+  xpValue = 0;
+  /** Laufrichtung (Bogenmaß), für den Panzer der Käfer. */
+  facing = 0;
+}
+
+/** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
+type Shot = Phaser.Physics.Arcade.Image & { damage: number; age: number; life: number; sid: number; pierce: number; hit?: Set<Enemy> };
+let shotSeq = 0;
+
+interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; maxHp: number; cooldown: number }
+interface Drone { img: Phaser.GameObjects.Image; cooldown: number }
+
+export class RunScene extends Phaser.Scene {
+  state!: RunState;
+  map!: CaveMap;
+  runSec = 600;
+  player!: Phaser.Physics.Arcade.Sprite;
+  enemies!: Phaser.Physics.Arcade.Group;
+  bullets!: Phaser.Physics.Arcade.Group;
+  acid!: Phaser.Physics.Arcade.Group;
+  gems: Phaser.GameObjects.Image[] = [];
+  boss: Enemy | null = null;
+  rng!: Rng;
+  private spawner!: Spawner;
+  private keys!: Record<'up' | 'down' | 'left' | 'right' | 'w' | 'a' | 's' | 'd', Phaser.Input.Keyboard.Key>;
+  private field!: Int32Array;
+  private fieldTile: TilePos = { x: -1, y: -1 };
+  private fireMs = 0;
+  private ended = false;
+  moving = false;
+  pendingLevels = 0;
+  private turrets: Turret[] = [];
+  private lasers: Phaser.GameObjects.Image[] = [];
+  private laserAngle = 0;
+  private drones: Drone[] = [];
+  private veins: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
+  private mining = new MiningProgress();
+  private grenadeMs = 0;
+  private thornsMs = 0;
+  private adrenalineUntil = 0;
+  private dashHit = new Set<Enemy>();
+  thornHits = 0;
+  grenadesThrown = 0;
+  private oreRespawn = new OreRespawner();
+  private miningVein: TilePos | null = null;
+  private extract = new ExtractProgress();
+  private elevatorPos = { x: 0, y: 0 };
+  private ring!: Phaser.GameObjects.Graphics;
+  invincible = false;
+
+  constructor() { super('run'); }
+
+  classId: ClassId = 'soldat';
+  /** Schadensfaktor der Hauptwaffe aus der Waffen-Stufe der Fabrik. */
+  gearDamage = 1;
+  runId = 0;
+  dash!: Dash;
+
+  /** Aktuelle Schicht und Seed der Höhle. */
+  layer: LayerId = 1;
+  seed = 0;
+
+  create(init?: { classId?: ClassId; layer?: LayerId }) {
+    this.classId = init?.classId ?? 'soldat';
+    const test = isTestMode(window.location.search);
+    const forced = test && new URLSearchParams(window.location.search).get('schicht') === '2' ? 2 : null;
+    const wanted = forced ?? init?.layer ?? 1;
+    this.layer = forced || isLayerUnlocked(host().progress, wanted) ? wanted : 1;
+    this.ended = false;
+    this.gems = [];
+    this.boss = null;
+    this.fireMs = 0;
+    this.fieldTile = { x: -1, y: -1 };
+    this.pendingLevels = 0;
+    this.turrets = [];
+    this.lasers = [];
+    this.drones = [];
+    this.veins = [];
+    this.grenadeMs = 0;
+    this.grenadesThrown = 0;
+    this.thornsMs = 0;
+    this.thornHits = 0;
+    this.adrenalineUntil = 0;
+    this.dashHit = new Set();
+    this.oreRespawn = new OreRespawner();
+    this.miningVein = null;
+    this.extract = new ExtractProgress();
+    this.invincible = false;
+    this.warnings = 0;
+    this.swarmFliers = 0;
+    this.pillars = [];
+    this.pillarsGone = 0;
+    this.beams = 0;
+    this.pillarMs = 0;
+    this.beamMs = 0;
+    this.aimLine = null;
+    this.runSec = runLengthSec(isFastMode(window.location.search));
+    this.seed = (test ? parseSeed(window.location.search) : null) ?? (Date.now() & 0x7fffffff);
+    this.rng = createRng(this.seed ^ 0x5eed);
+    this.spawner = new Spawner(this.rng, this.runSec, this.layer);
+    this.map = generateCave(LAYERS[this.layer].cave, this.seed);
+    const stats = applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
+    const gear = gearBonus(host().factory.tiers);
+    stats.maxHp += gear.hpBonus;
+    this.gearDamage = gear.damageMult;
+    this.runId = host().nextRunId();
+    host().save();
+    this.dash = new Dash(BALANCE.dash.cooldownMs * stats.dashCooldownMult, BALANCE.dash.durationMs);
+    this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
+    const owned = startUpgrades(this.classId, host().progress.bought[this.classId]);
+    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned, timeSec: 0, kills: 0 };
+
+    // Karte
+    const data = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : this.rng() < 0.18 ? 1 : 0)));
+    const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
+    const tileset = tm.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
+    const layer = tm.createLayer(0, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
+    layer.setCollision(2);
+    this.wallLayer = layer;
+    const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
+    this.physics.world.setBounds(0, 0, worldW, worldH);
+    // Dash (~19 px je Schritt) darf nicht durch Wände rutschen; Phaser erkennt sonst nur 16 px Überlappung
+    this.physics.world.TILE_BIAS = TILE;
+
+    // Aufzug und Erzadern
+    this.elevatorPos = this.tileCenter(this.map.elevator);
+    this.add.image(this.elevatorPos.x, this.elevatorPos.y, 'elevator').setDepth(2);
+    for (const v of this.map.oreVeins) this.addVein(v);
+    this.ring = this.add.graphics().setDepth(20);
+
+    // Spieler
+    const start = this.tileCenter(this.map.playerStart);
+    this.player = this.physics.add.sprite(start.x, start.y, this.classId === 'tank' ? 'tank' : 'player').setDepth(10);
+    this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
+    this.syncCompanions();
+    this.physics.add.collider(this.player, layer);
+
+    this.enemies = this.physics.add.group();
+    this.bullets = this.physics.add.group();
+    this.acid = this.physics.add.group();
+    // Splitterflieger fliegen über Wände
+    this.physics.add.collider(this.enemies, layer, undefined, (e) => (e as Enemy).kind !== 'splitterflieger');
+    this.physics.add.collider(this.bullets, layer, (b) => (b as Shot).destroy());
+    this.physics.add.collider(this.acid, layer, (b) => (b as Shot).destroy());
+    this.physics.add.overlap(this.bullets, this.enemies, (b, e) => {
+      const shot = b as Shot;
+      const enemy = e as Enemy;
+      if (!shot.active || shot.hit?.has(enemy)) return;
+      const v = shot.body!.velocity;
+      this.shotHit(enemy, shot.damage, v.x, v.y);
+      if (shot.pierce > 0) {
+        shot.pierce--;
+        (shot.hit ??= new Set()).add(enemy);
+      } else shot.destroy();
+    });
+
+    this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
+    this.cameras.main.setBackgroundColor(0x2a1838);
+
+    const kb = this.input.keyboard!;
+    this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
+    kb.on('keydown-T', () => this.placeTurret());
+    kb.on('keydown-SPACE', () => this.startDash());
+    kb.on('keydown-ESC', () => this.pauseRun());
+    const onHidden = () => { if (document.hidden) this.pauseRun(); };
+    const onBlur = () => this.pauseRun();
+    document.addEventListener('visibilitychange', onHidden);
+    window.addEventListener('blur', onBlur);
+    this.events.once('shutdown', () => {
+      document.removeEventListener('visibilitychange', onHidden);
+      window.removeEventListener('blur', onBlur);
+    });
+
+    this.scene.launch('hud');
+    audio.music('einsatz');
+  }
+
+  tileCenter(t: TilePos) {
+    return { x: t.x * TILE + TILE / 2, y: t.y * TILE + TILE / 2 };
+  }
+
+  tileOf(x: number, y: number): TilePos {
+    return { x: Math.floor(x / TILE), y: Math.floor(y / TILE) };
+  }
+
+  update(_time: number, deltaMs: number) {
+    if (this.ended) return;
+    const dt = Math.min(deltaMs, 50) / 1000;
+    this.state.timeSec += dt;
+
+    this.movePlayer();
+    this.updateField();
+    this.spawn(deltaMs);
+    const swarm = this.spawner.swarmDue(deltaMs, this.state.timeSec, this.enemies.countActive(true));
+    if (swarm > 0) this.warnSwarm(swarm);
+    this.updateQueen(deltaMs);
+    this.moveEnemies(dt);
+    this.fireRifle(deltaMs);
+    this.updateShots(dt);
+    this.updateGems(dt);
+    this.updateLasers(dt);
+    this.updateDrones(deltaMs);
+    this.updateGrenades(deltaMs);
+    this.updateTurrets(dt, deltaMs);
+    this.dashKnock();
+    this.dash.update(dt * 1000);
+    this.contactDamage(dt);
+    if (!this.ended) this.regenerate(dt);
+    this.updateMiningAndElevator(dt);
+    if (this.ended) return;
+
+    this.events.emit('hud', this.state);
+    if (this.state.hp <= 0) { this.endRun('tod'); return; }
+    if (this.pendingLevels > 0) this.openLevelUp();
+  }
+
+  pauseRun() {
+    if (this.ended || !this.scene.isActive()) return;
+    this.player.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch('pause');
+  }
+
+  private addVein(v: TilePos) {
+    const c = this.tileCenter(v);
+    const img = this.add.image(c.x, c.y, 'ore').setDepth(3).setScale(0);
+    this.tweens.add({ targets: img, scale: 1.3, duration: 400, ease: 'Back.easeOut', onComplete: () => {
+      if (img.active) this.tweens.add({ targets: img, scale: 1.4, yoyo: true, repeat: -1, duration: 900 + this.rng() * 400, ease: 'Sine.easeInOut' });
+    } });
+    this.veins.push({ tile: v, img });
+  }
+
+  /** Neue Erzader auf freiem Boden, nicht zu nah am Spieler, nicht auf Aufzug, Ader oder Geschütz. */
+  private respawnVein() {
+    const taken = [this.map.elevator, ...this.veins.map((v) => v.tile), ...this.turrets.map((t) => t.tile)];
+    for (let i = 0; i < 20; i++) {
+      const t = pickSpawnTile(this.map, this.rng, this.player, BALANCE.ore.respawnMinDistance);
+      if (!t) return;
+      if (taken.some((o) => Math.abs(o.x - t.x) <= 1 && Math.abs(o.y - t.y) <= 1)) continue;
+      this.addVein(t);
+      return;
+    }
+  }
+
+  private updateMiningAndElevator(dt: number) {
+    if (this.oreRespawn.update(dt, this.veins.length)) this.respawnVein();
+    const g = this.ring.clear();
+    const px = this.player.x, py = this.player.y;
+    // Erzader in Reichweite?
+    let near: { tile: TilePos; img: Phaser.GameObjects.Image } | null = null;
+    let best: number = BALANCE.ore.mineRange;
+    for (const v of this.veins) {
+      const d = Phaser.Math.Distance.Between(px, py, v.img.x, v.img.y);
+      if (d <= best) { best = d; near = v; }
+    }
+    if (near && (!this.miningVein || this.miningVein.x !== near.tile.x || this.miningVein.y !== near.tile.y)) {
+      this.mining.reset();
+      this.miningVein = near.tile;
+    }
+    if (this.mining.update(dt, this.moving, !!near) && near) {
+      audio.play('erzFertig');
+      const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
+      this.state.ore += gain;
+      this.state.glow += LAYERS[this.layer].glowPerVein;
+      const glowGain = LAYERS[this.layer].glowPerVein;
+      this.events.emit('hint', glowGain > 0 ? T.hud.oreAndGlowGained(gain, glowGain) : T.hud.oreGained(gain), '#4da6ff');
+      if (this.state.stats.oreXp) {
+        const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
+        if (lv > 0) { this.pendingLevels += lv; this.events.emit('levelup', lv); }
+      }
+      const img = near.img;
+      this.tweens.killTweensOf(img);
+      this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
+      this.veins = this.veins.filter((v) => v !== near);
+      this.mining.reset();
+      this.miningVein = null;
+    } else if (near && this.mining.ratio() > 0) {
+      audio.play('abbau');
+      this.drawRing(g, px, py, this.mining.ratio(), 0x4da6ff);
+    }
+    // Aufzug
+    const onElevator = Phaser.Math.Distance.Between(px, py, this.elevatorPos.x, this.elevatorPos.y) < 28;
+    if (this.extract.update(dt, onElevator)) { audio.play('aufzug'); this.endRun('flucht'); return; }
+    if (onElevator) this.drawRing(g, px, py, this.extract.ratio(), 0xffe14d);
+  }
+
+  private drawRing(g: Phaser.GameObjects.Graphics, x: number, y: number, ratio: number, color: number) {
+    g.lineStyle(8, 0x1b1230).beginPath().arc(x, y, 28, 0, Math.PI * 2).strokePath();
+    g.lineStyle(5, color).beginPath().arc(x, y, 28, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio).strokePath();
+  }
+
+  private openLevelUp() {
+    audio.play('levelup');
+    this.player.setVelocity(0, 0);
+    this.scene.pause();
+    this.scene.launch('levelup');
+  }
+
+  /** Nur für den Rauchtest. */
+  grantXp(n: number) {
+    this.pendingLevels += this.state.xp.add(n);
+  }
+
+  applyChoice(id: UpgradeId) {
+    const before = this.state.stats;
+    this.state.stats = applyUpgrade(before, id);
+    this.state.owned[id] = (this.state.owned[id] ?? 0) + 1;
+    // mehr maximale Leben (Panzerplatte, Koloss) heilen den Zuwachs
+    this.state.hp += Math.max(0, this.state.stats.maxHp - before.maxHp);
+    this.syncCompanions();
+  }
+
+  /** Kreisel-Laser und Drohnen an die Werte anpassen. */
+  syncCompanions() {
+    while (this.lasers.length < this.state.stats.orbitLasers) this.lasers.push(this.add.image(this.player.x, this.player.y, 'laser').setDepth(11));
+    while (this.drones.length < droneCount(this.state.stats)) {
+      this.drones.push({ img: this.add.image(this.player.x, this.player.y, 'drone').setDepth(12), cooldown: 0 });
+    }
+  }
+
+  private updateLasers(dt: number) {
+    if (!this.lasers.length) return;
+    const L = BALANCE.orbitLaser;
+    this.laserAngle += L.speedRadPerSec * dt;
+    const now = this.time.now;
+    const enemies = this.activeEnemies();
+    this.lasers.forEach((img, i) => {
+      const a = this.laserAngle + (i / this.lasers.length) * Math.PI * 2;
+      img.setPosition(this.player.x + Math.cos(a) * L.radius, this.player.y + Math.sin(a) * L.radius);
+      for (const e of enemies) {
+        if (now - e.laserHitAt < L.hitCooldownMs) continue;
+        if (Phaser.Math.Distance.Between(img.x, img.y, e.x, e.y) < ENEMY_RADIUS[e.kind] + 10) {
+          e.laserHitAt = now;
+          this.damageEnemy(e, L.damage * this.state.stats.damageMult);
+        }
+      }
+    });
+  }
+
+  private updateDrones(deltaMs: number) {
+    const D = BALANCE.drone;
+    this.drones.forEach((d, i) => {
+      const slot = droneSlot(i, this.drones.length, this.time.now);
+      const tx = this.player.x + slot.x, ty = this.player.y + slot.y;
+      d.img.x += (tx - d.img.x) * 0.12;
+      d.img.y += (ty - d.img.y) * 0.12;
+      d.cooldown -= deltaMs;
+      if (d.cooldown > 0) return;
+      const target = nearest(d.img, this.activeEnemies(), D.range);
+      if (!target) return;
+      d.cooldown = D.intervalMs;
+      this.fireBullet(d.img.x, d.img.y, target, D.damage * this.state.stats.damageMult, 'bullet', 0, this.state.stats.pierce);
+    });
+  }
+
+  private updateGrenades(deltaMs: number) {
+    const st = this.state.stats;
+    if (!st.grenades) return;
+    const G = BALANCE.grenade;
+    this.grenadeMs += deltaMs;
+    if (this.grenadeMs < G.intervalMs / st.grenadeRateMult) return;
+    const target = nearest(this.player, this.activeEnemies(), G.range * st.grenadeRangeMult);
+    if (!target) return;
+    this.grenadeMs = 0;
+    const n = grenadesPerThrow(st);
+    const radius = grenadeRadius(st, G.radius);
+    for (let i = 0; i < n; i++) {
+      this.grenadesThrown++;
+      // erste Granate aufs Ziel, weitere verstreut um den Zielpunkt
+      const a = this.rng() * Math.PI * 2, d = i === 0 ? 0 : 40 + this.rng() * 60;
+      const tx = target.x + Math.cos(a) * d, ty = target.y + Math.sin(a) * d;
+      const g = this.add.image(this.player.x, this.player.y, 'grenade').setDepth(13);
+      this.tweens.add({ targets: g, x: tx, y: ty, angle: 540, duration: G.flightMs, ease: 'Quad.easeOut' });
+      this.tweens.add({ targets: g, scale: 1.6, yoyo: true, duration: G.flightMs / 2, ease: 'Sine.easeOut',
+        onComplete: () => { g.destroy(); this.explode(tx, ty, radius, G.damage * st.grenadeDamageMult); } });
+    }
+  }
+
+  private explode(x: number, y: number, radius: number, damage: number) {
+    if (this.ended) return;
+    const ring = this.add.circle(x, y, radius, 0xffb020, 0.45).setDepth(12).setScale(0.3);
+    this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 260, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+    const burst = this.add.particles(x, y, 'spark', { speed: { min: 100, max: 260 }, lifespan: 350, scale: { start: 1.2, end: 0 }, emitting: false, tint: [0xffe14d, 0xff8a3d] });
+    burst.explode(16);
+    this.time.delayedCall(450, () => burst.destroy());
+    this.cameras.main.shake(90, 0.003);
+    const hits = withinRadius({ x, y }, this.activeEnemies().map((e) => ({ x: e.x, y: e.y, r: ENEMY_RADIUS[e.kind], e })), radius);
+    for (const h of hits) this.damageEnemy(h.e, damage);
+  }
+
+  turretCount(): number {
+    return this.turrets.length;
+  }
+
+  turretsLeft(): number {
+    return Math.max(0, this.state.stats.turretMax - this.turrets.length);
+  }
+
+  private placeTurret() {
+    if (this.ended || !this.scene.isActive()) return;
+    const tile = this.tileOf(this.player.x, this.player.y);
+    const plan = planTurret(this.map, tile, this.turrets.map((t) => t.tile), this.state.stats.turretMax);
+    if (plan.action === 'ablehnen') {
+      const msg = plan.reason === 'wand' ? T.hud.turretWall : plan.reason === 'keine' ? T.hud.turretNone : T.hud.turretTaken;
+      this.events.emit('hint', msg, '#ffb020');
+      return;
+    }
+    if (plan.action === 'ersetzen') {
+      const old = this.turrets.splice(plan.index, 1)[0];
+      this.removeTurret(old, false);
+      this.events.emit('hint', T.hud.turretMoved, '#ffb020');
+    }
+    const c = this.tileCenter(tile);
+    const base = this.add.image(c.x, c.y, 'turret').setDepth(6);
+    const gun = this.add.image(c.x, c.y, 'turretGun').setOrigin(0.15, 0.5).setDepth(7);
+    base.setScale(0.2);
+    this.tweens.add({ targets: base, scale: 1, duration: 200, ease: 'Back.easeOut' });
+    const thp = BALANCE.turret.hp * this.state.stats.turretHpMult;
+    this.turrets.push({ tile, base, gun, hp: thp, maxHp: thp, cooldown: 0 });
+  }
+
+  private removeTurret(t: Turret, destroyed: boolean) {
+    const burst = this.add.particles(t.base.x, t.base.y, 'spark', {
+      speed: { min: 80, max: destroyed ? 220 : 120 }, lifespan: 400, scale: { start: 1, end: 0 }, emitting: false, tint: 0xffb020,
+    });
+    burst.explode(destroyed ? 14 : 6);
+    this.time.delayedCall(500, () => burst.destroy());
+    t.base.destroy();
+    t.gun.destroy();
+  }
+
+  private updateTurrets(dt: number, deltaMs: number) {
+    const TU = BALANCE.turret;
+    const enemies = this.activeEnemies();
+    this.turrets = this.turrets.filter((t) => {
+      t.cooldown -= deltaMs;
+      const target = nearest(t.base, enemies, TU.range);
+      if (target) {
+        t.gun.setRotation(Phaser.Math.Angle.Between(t.base.x, t.base.y, target.x, target.y));
+        if (t.cooldown <= 0) {
+          t.cooldown = TU.intervalMs / this.state.stats.turretFireRateMult;
+          this.fireBullet(t.base.x, t.base.y, target, TU.damage * this.state.stats.turretDamageMult);
+        }
+      }
+      for (const e of enemies) {
+        if (Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= e.contactDps * dt;
+      }
+      if (t.hp > 0) t.hp = Math.min(t.maxHp, t.hp + this.state.stats.turretRegen * dt);
+      t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / t.maxHp));
+      if (t.hp > 0) return true;
+      this.removeTurret(t, true);
+      return false;
+    });
+  }
+
+  private movePlayer() {
+    const k = this.keys;
+    let vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
+    let vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    const len = Math.hypot(vx, vy);
+    this.moving = len > 0;
+    if (len) { vx /= len; vy /= len; }
+    this.dash.remember(vx, vy);
+    if (this.dash.active) {
+      const v = (BALANCE.dash.distance / BALANCE.dash.durationMs) * 1000;
+      this.player.setVelocity(this.dash.dir.x * v, this.dash.dir.y * v);
+      return;
+    }
+    this.player.setVelocity(vx * this.state.stats.speed, vy * this.state.stats.speed);
+    if (vx) this.player.setFlipX(vx < 0);
+  }
+
+  private updateField() {
+    const t = this.tileOf(this.player.x, this.player.y);
+    if (t.x !== this.fieldTile.x || t.y !== this.fieldTile.y) {
+      this.fieldTile = t;
+      this.field = distanceField(this.map, t);
+    }
+  }
+
+  private spawn(deltaMs: number) {
+    const kinds = this.spawner.update(deltaMs, this.state.timeSec, this.enemies.countActive(true) - (this.boss ? 1 : 0));
+    for (const kind of kinds) {
+      const tile = pickSpawnTile(this.map, this.rng, this.player, BALANCE.spawner.minSpawnDistance);
+      if (!tile) continue;
+      this.spawnEnemy(kind, tile);
+    }
+  }
+
+  spawnEnemy(kind: EnemyKind, tile: TilePos): Enemy {
+    const p = this.tileCenter(tile);
+    return this.spawnEnemyAt(kind, p.x, p.y);
+  }
+
+  spawnEnemyAt(kind: EnemyKind, x: number, y: number): Enemy {
+    const p = { x, y };
+    const e = new Enemy(this, p.x, p.y, kind);
+    this.add.existing(e);
+    this.enemies.add(e);
+    const r = ENEMY_RADIUS[kind];
+    e.setCircle(r, e.width / 2 - r, e.height / 2 - r);
+    e.kind = kind;
+    const es = enemyStats(kind, this.layer);
+    e.maxHp = e.hp = es.hp;
+    e.speed = es.speed;
+    e.contactDps = es.contactDps;
+    e.xpValue = es.xp;
+    e.shotMs = 0;
+    e.steer = null;
+    e.steerAt = 0;
+    e.strafeDir = this.rng() < 0.5 ? 1 : -1;
+    e.strafeAt = 0;
+    const isBoss = isBossKind(kind);
+    e.setDepth(isBoss ? 9 : 5);
+    if (isBoss) {
+      this.boss = e;
+      e.setPushable(false);
+      e.setCircle(30, e.width / 2 - 30, e.height / 2 - 30);
+      this.events.emit('hint', kind === 'koenigin' ? T.hud.queenArrives : T.hud.bossArrives, '#ff4d6d');
+      audio.play('bossWarnung');
+      audio.music('boss');
+      this.cameras.main.shake(400, 0.006);
+    }
+    e.setScale(0.2);
+    this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
+    return e;
+  }
+
+  private moveEnemies(dt: number) {
+    const px = this.player.x, py = this.player.y;
+    const now = this.time.now;
+    const SP = BALANCE.spucker;
+    for (const obj of this.enemies.getChildren()) {
+      const e = obj as Enemy;
+      if (!e.active) continue;
+      const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
+      const body = isBossKind(e.kind) ? 30 : ENEMY_RADIUS[e.kind];
+
+      if (e.kind === 'splitterflieger') {
+        // fliegt geradewegs auf den Spieler zu, über Wände hinweg
+        const a = Phaser.Math.Angle.Between(e.x, e.y, px, py);
+        e.setVelocity(Math.cos(a) * e.speed, Math.sin(a) * e.speed);
+        e.setRotation(a);
+        continue;
+      }
+      // Lenkziel: direkt zum Spieler, wenn frei und nah; sonst den Weg entlang (alle ~150 ms neu)
+      if (now >= e.steerAt) {
+        e.steerAt = now + 120 + this.rng() * 60;
+        if (dist < TILE * 4 && segmentClear(this.map, e, this.player, body)) e.steer = null;
+        else e.steer = steerTarget(this.map, this.field, e, body);
+      }
+      let tx = e.steer?.x ?? px, ty = e.steer?.y ?? py;
+      let speed: number = e.speed;
+
+      if (e.kind === 'spucker') {
+        // schießen und dabei in Bewegung bleiben: Abstand halten, seitlich kreisen, bei Nähe zurückweichen
+        const inBand = dist < SP.keepDistance + 60;
+        if (inBand && segmentClear(this.map, e, this.player, 6)) {
+          const away = Phaser.Math.Angle.Between(px, py, e.x, e.y);
+          const blocked = !e.body!.blocked.none;
+          if (blocked || now >= e.strafeAt) { e.strafeDir *= -1; e.strafeAt = now + 1500 + this.rng() * 2000; }
+          const a = dist < SP.keepDistance - 40 ? away : away + (Math.PI / 2) * e.strafeDir;
+          tx = e.x + Math.cos(a) * 40;
+          ty = e.y + Math.sin(a) * 40;
+          speed = e.speed * 0.85;
+        }
+        e.shotMs += dt * 1000;
+        if (dist < SP.keepDistance + 120 && e.shotMs >= SP.shotIntervalMs) {
+          e.shotMs = 0;
+          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * LAYERS[this.layer].dmgMult);
+        }
+      }
+      if (e.kind === 'boss') {
+        e.shotMs += dt * 1000;
+        if (e.shotMs >= BALANCE.boss.burstIntervalMs) {
+          e.shotMs = 0;
+          const n = BALANCE.boss.burstCount;
+          const off = this.rng() * Math.PI;
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * LAYERS[this.layer].dmgMult);
+          this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
+        }
+      }
+      const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
+      // Königin bleibt beim Zielen stehen
+      if (e.kind === 'koenigin' && this.aimLine) speed = 0;
+      e.setVelocity(Math.cos(a) * speed, Math.sin(a) * speed);
+      if (e.kind === 'panzerkaefer') {
+        e.facing = a;
+        e.setRotation(a);
+      } else e.setFlipX(px < e.x);
+    }
+  }
+
+  /** Zähler der gezeigten Schwarm-Warnungen (Rauchtest). */
+  warnings = 0;
+  /** Zähler der erzeugten Schwarm-Flieger (Rauchtest). */
+  swarmFliers = 0;
+  private wallLayer!: Phaser.Tilemaps.TilemapLayer;
+  /** Königin: aktive Säulen, Zähler für den Rauchtest, Zeitgeber. */
+  pillars: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
+  pillarsGone = 0;
+  beams = 0;
+  private pillarMs = 0;
+  private beamMs = 0;
+  private aimLine: Phaser.GameObjects.Graphics | null = null;
+
+  /** Königin: Säulen um den Spieler und Strahl mit Ziellinie. */
+  private updateQueen(deltaMs: number) {
+    const q = this.boss;
+    if (!q || !q.active || q.kind !== 'koenigin') return;
+    const K = BALANCE.koenigin;
+    this.pillarMs += deltaMs;
+    if (this.pillarMs >= K.pillarIntervalMs) {
+      this.pillarMs = 0;
+      this.warnPillars(K.pillarMin + Math.floor(this.rng() * (K.pillarMax - K.pillarMin + 1)));
+    }
+    if (this.aimLine) return;
+    this.beamMs += deltaMs;
+    if (this.beamMs < K.beamIntervalMs) return;
+    this.beamMs = 0;
+    // Richtung beim Zielen festlegen: Seitschritt oder Dash weicht aus
+    const angle = Phaser.Math.Angle.Between(q.x, q.y, this.player.x, this.player.y);
+    const line = this.add.graphics().setDepth(12);
+    this.aimLine = line;
+    const draw = () => {
+      if (!q.active) return;
+      const end = beamEnd(this.map, q, angle, K.beamLen);
+      line.clear().lineStyle(3, 0xff4d6d, 0.9).lineBetween(q.x, q.y, end.x, end.y);
+    };
+    draw();
+    const aim = this.time.addEvent({ delay: 50, loop: true, callback: draw });
+    this.time.delayedCall(K.beamAimMs, () => {
+      aim.remove();
+      line.destroy();
+      this.aimLine = null;
+      if (!q.active || this.ended) return;
+      this.fireBeam(q, angle);
+    });
+  }
+
+  private fireBeam(from: { x: number; y: number }, angle: number) {
+    const K = BALANCE.koenigin;
+    const end = beamEnd(this.map, from, angle, K.beamLen);
+    const g = this.add.graphics().setDepth(12);
+    g.lineStyle(K.beamHalfWidth * 2, 0x7ff0ff, 0.85).lineBetween(from.x, from.y, end.x, end.y);
+    g.lineStyle(K.beamHalfWidth, COLORS.white, 0.9).lineBetween(from.x, from.y, end.x, end.y);
+    this.tweens.add({ targets: g, alpha: 0, duration: 200, onComplete: () => g.destroy() });
+    this.beams++;
+    // Körper des Spielers (13 px) zählt mit
+    if (beamHits(this.map, from, angle, this.player, K.beamHalfWidth + 13, K.beamLen)) {
+      this.hurtPlayer(K.beamDamage * LAYERS[this.layer].dmgMult);
+    }
+  }
+
+  /** 1 s Risse auf dem Boden, dann wachsen die Säulen (wenn sie dann noch niemanden einsperren). */
+  private warnPillars(count: number) {
+    const player = this.playerTile();
+    const avoid = this.pillarAvoid();
+    const spawnCheck = [this.map.elevator];
+    const tiles = pickPillarTiles(this.map, this.rng, player, avoid, count, spawnCheck);
+    const cracks = tiles.map((t) => {
+      const c = this.tileCenter(t);
+      const img = this.add.image(c.x, c.y, 'riss').setDepth(3).setAlpha(0.4);
+      this.tweens.add({ targets: img, alpha: 1, duration: 250, yoyo: true, repeat: 1 });
+      return img;
+    });
+    this.time.delayedCall(BALANCE.koenigin.pillarWarnMs, () => {
+      cracks.forEach((c) => c.destroy());
+      if (this.ended) return;
+      let grown = false;
+      for (const t of tiles) {
+        // Sperrfelder neu: inzwischen gestellte Geschütze oder nachgewachsene Adern
+        if (!canGrowPillar(this.map, t, this.playerTile(), spawnCheck, this.pillarAvoid())) continue;
+        this.growPillar(t);
+        grown = true;
+      }
+      if (grown) this.fieldTile = { x: -1, y: -1 }; // Wegfindung neu berechnen
+    });
+  }
+
+  private growPillar(t: TilePos) {
+    this.map.tiles[t.y][t.x] = 'wall';
+    this.wallLayer.putTileAt(2, t.x, t.y);
+    const c = this.tileCenter(t);
+    const img = this.add.image(c.x, c.y + 4, 'saeule').setDepth(6).setScale(0.3, 0.1);
+    this.tweens.add({ targets: img, scaleX: 1, scaleY: 1, duration: 180, ease: 'Back.easeOut' });
+    // Gegner auf dem Feld zur Seite schieben
+    for (const e of this.activeEnemies()) {
+      if (e.kind === 'splitterflieger' || Math.floor(e.x / TILE) !== t.x || Math.floor(e.y / TILE) !== t.y) continue;
+      const p = nearestFloor(this.map, e.x, e.y);
+      e.setPosition(p.x, p.y);
+      e.body!.reset(p.x, p.y);
+    }
+    const pillar = { tile: t, img };
+    this.pillars.push(pillar);
+    this.time.delayedCall(BALANCE.koenigin.pillarLifeMs, () => {
+      if (!this.pillars.includes(pillar)) return;
+      this.pillars = this.pillars.filter((p) => p !== pillar);
+      this.map.tiles[t.y][t.x] = 'floor';
+      this.wallLayer.putTileAt(0, t.x, t.y);
+      this.tweens.add({ targets: img, alpha: 0, scaleY: 0.2, duration: 200, onComplete: () => img.destroy() });
+      this.pillarsGone++;
+      this.fieldTile = { x: -1, y: -1 };
+    });
+  }
+
+  /** Felder, auf denen keine Säule wachsen darf: Aufzug (3×3), Erzadern, Geschütze, bestehende Säulen. */
+  pillarAvoid(): TilePos[] {
+    const turretTiles = this.turrets.map((t) => ({ x: Math.floor(t.base.x / TILE), y: Math.floor(t.base.y / TILE) }));
+    return [...this.elevatorArea(), ...this.veins.map((v) => v.tile), ...turretTiles, ...this.pillars.map((p) => p.tile)];
+  }
+
+  private playerTile(): TilePos {
+    return { x: Math.floor(this.player.x / TILE), y: Math.floor(this.player.y / TILE) };
+  }
+
+  private elevatorArea(): TilePos[] {
+    const out: TilePos[] = [];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) out.push({ x: this.map.elevator.x + dx, y: this.map.elevator.y + dy });
+    return out;
+  }
+
+  /** Schwarm ankündigen: 1 s Warnzeichen am Bildrand, dann kommen die Flieger von dort. */
+  warnSwarm(n: number) {
+    const a = this.rng() * Math.PI * 2;
+    const cam = this.cameras.main;
+    const w = cam.width, h = cam.height;
+    // Punkt am Bildrand in Richtung a
+    const k = Math.min((w / 2 - 40) / Math.abs(Math.cos(a) || 1e-6), (h / 2 - 40) / Math.abs(Math.sin(a) || 1e-6));
+    const sign = this.add.image(w / 2 + Math.cos(a) * k, h / 2 + Math.sin(a) * k, 'warnung').setScrollFactor(0).setDepth(30);
+    this.tweens.add({ targets: sign, alpha: 0.2, yoyo: true, repeat: -1, duration: 120 });
+    this.warnings++;
+    audio.play('schwarm');
+    this.time.delayedCall(BALANCE.splitterflieger.warnMs, () => {
+      sign.destroy();
+      if (this.ended) return;
+      const room = LAYERS[this.layer].maxAlive - this.enemies.countActive(true);
+      const v = cam.worldView;
+      const d = Math.hypot(v.width, v.height) / 2 + 40;
+      const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
+      for (let i = 0; i < Math.min(n, room); i++) {
+        const x = Phaser.Math.Clamp(v.centerX + Math.cos(a) * d + (this.rng() - 0.5) * 90, 8, worldW - 8);
+        const y = Phaser.Math.Clamp(v.centerY + Math.sin(a) * d + (this.rng() - 0.5) * 90, 8, worldH - 8);
+        this.spawnEnemyAt('splitterflieger', x, y);
+        this.swarmFliers++;
+      }
+    });
+  }
+
+  fireAcid(x: number, y: number, angle: number, speed: number, damage: number) {
+    const s = this.physics.add.image(x, y, 'acid') as Shot;
+    this.acid.add(s);
+    s.setCircle(5, 3, 3).setDepth(8);
+    s.damage = damage;
+    s.age = 0;
+    s.life = 4000;
+    s.sid = ++shotSeq;
+    s.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
+  }
+
+  fireBullet(x: number, y: number, target: { x: number; y: number }, damage: number, texture = 'bullet', angleOffset = 0, pierce = 0) {
+    const a = Phaser.Math.Angle.Between(x, y, target.x, target.y) + angleOffset;
+    const s = this.physics.add.image(x, y, texture) as Shot;
+    this.bullets.add(s);
+    s.setCircle(4, 2, 2).setDepth(8);
+    s.damage = damage;
+    s.age = 0;
+    s.life = (BALANCE.rifle.range / BALANCE.rifle.projectileSpeed) * 1000 + 150;
+    s.sid = ++shotSeq;
+    s.pierce = pierce;
+    s.setVelocity(Math.cos(a) * BALANCE.rifle.projectileSpeed, Math.sin(a) * BALANCE.rifle.projectileSpeed);
+  }
+
+  /** Nur für den Rauchtest. */
+  veinTiles(): TilePos[] {
+    return this.veins.map((v) => v.tile);
+  }
+
+  /** Nur für den Rauchtest. */
+  gemPositions() {
+    return this.gems.map((g) => ({ x: g.x, y: g.y }));
+  }
+
+  activeEnemies(): Enemy[] {
+    return (this.enemies.getChildren() as Enemy[]).filter((e) => e.active);
+  }
+
+  private fireRifle(deltaMs: number) {
+    this.fireMs += deltaMs;
+    const adren = this.state.timeSec < this.adrenalineUntil ? 1 + this.state.stats.adrenaline : 1;
+    const interval = BALANCE.rifle.intervalMs / (this.state.stats.fireRateMult * adren);
+    if (this.fireMs < interval) return;
+    const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
+    if (!target) { this.fireMs = interval; return; }
+    this.fireMs = 0;
+    audio.play('schuss');
+    const st = this.state.stats;
+    const dmg = BALANCE.rifle.damage * weaponDamageMult(st) * this.gearDamage;
+    const n = shotsPerVolley(st);
+    // Fächer: erste Kugel genau aufs Ziel mit vollem Schaden, jede weitere 70 %; höchstens ~70° breit
+    const step = n > 1 ? Math.min(BALANCE.rifle.spreadRad, 0.6 / Math.ceil((n - 1) / 2)) : 0;
+    volleyOffsets(n, step).forEach((off, i) => {
+      this.fireBullet(this.player.x, this.player.y, target, i === 0 ? dmg : dmg * BALANCE.rifle.extraShotDamage, 'bullet', off, st.pierce);
+    });
+  }
+
+  private updateShots(dt: number) {
+    for (const g of [this.bullets, this.acid]) {
+      for (const obj of [...g.getChildren()]) {
+        const s = obj as Shot;
+        if (!s.active) continue;
+        s.age += dt * 1000;
+        if (s.age > s.life) s.destroy();
+      }
+    }
+  }
+
+  /** Treffer durch ein Geschoss (Gewehr, Drohne, Geschütz): der Panzer der Käfer halbiert Schüsse von vorne. Gibt den Schaden zurück. */
+  shotHit(e: Enemy, damage: number, vx: number, vy: number): number {
+    const f = e.kind === 'panzerkaefer' ? frontArmorFactor(e.facing, Math.atan2(vy, vx)) : 1;
+    this.damageEnemy(e, damage * f, f < 1);
+    return damage * f;
+  }
+
+  damageEnemy(e: Enemy, amount: number, armored = false) {
+    if (!e.active) return;
+    e.hp -= amount;
+    if (armored) {
+      const spark = this.add.image(e.x + Math.cos(e.facing) * 14, e.y + Math.sin(e.facing) * 14, 'spark').setTint(0xc8cdd8).setDepth(9);
+      this.tweens.add({ targets: spark, scale: 1.8, alpha: 0, duration: 160, onComplete: () => spark.destroy() });
+    }
+    e.setTint(armored ? 0xc8cdd8 : 0xff7777);
+    this.time.delayedCall(60, () => e.active && e.clearTint());
+    if (e.hp <= 0) this.killEnemy(e);
+    else audio.play('treffer');
+  }
+
+  protected killEnemy(e: Enemy) {
+    this.state.kills++;
+    audio.play('platzt');
+    const burst = this.add.particles(e.x, e.y, 'spark', {
+      speed: { min: 60, max: 180 }, lifespan: 300, scale: { start: 0.8, end: 0 }, quantity: 8, emitting: false,
+      tint: KILL_TINT[e.kind],
+    });
+    burst.explode(8);
+    this.time.delayedCall(400, () => burst.destroy());
+    if (!isBossKind(e.kind)) {
+      // Flieger sterben auch über Wänden: Kristall auf den nächsten Boden legen
+      const onFloor = isFloor(this.map, Math.floor(e.x / TILE), Math.floor(e.y / TILE));
+      const at = onFloor ? { x: e.x, y: e.y } : nearestFloor(this.map, e.x, e.y);
+      const gem = this.add.image(at.x, at.y, 'gem').setDepth(4);
+      gem.setData('xp', e.xpValue);
+      if (e.kind === 'spucker') gem.setScale(1.4);
+      this.gems.push(gem);
+    }
+    if (e === this.boss) {
+      this.boss = null;
+      e.destroy();
+      this.cameras.main.shake(500, 0.01);
+      if (e.kind === 'koenigin') this.endRun('sieg', BALANCE.koenigin.oreDrop, BALANCE.koenigin.glowDrop);
+      else this.endRun('sieg', BALANCE.boss.oreDrop);
+      return;
+    }
+    e.destroy();
+  }
+
+  private updateGems(dt: number) {
+    const r = this.state.stats.pickupRadius;
+    let gained = 0;
+    this.gems = this.gems.filter((g) => {
+      const d = Phaser.Math.Distance.Between(g.x, g.y, this.player.x, this.player.y);
+      if (d < 18) {
+        gained += this.state.xp.add(g.getData('xp') as number);
+        audio.play('kristall');
+        g.destroy();
+        return false;
+      }
+      if (d < r) {
+        const a = Phaser.Math.Angle.Between(g.x, g.y, this.player.x, this.player.y);
+        const v = 420 * dt;
+        g.x += Math.cos(a) * v;
+        g.y += Math.sin(a) * v;
+      }
+      return true;
+    });
+    if (gained > 0) {
+      this.pendingLevels += gained;
+      this.events.emit('levelup', gained);
+    }
+  }
+
+  private contactDamage(dt: number) {
+    let dps = 0;
+    const st = this.state.stats;
+    this.thornsMs += dt * 1000;
+    const thornsNow = st.thorns > 0 && this.thornsMs >= BALANCE.thorns.intervalMs;
+    if (thornsNow) this.thornsMs = 0;
+    for (const e of this.activeEnemies()) {
+      if (Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y) < ENEMY_RADIUS[e.kind] + 13) {
+        dps += e.contactDps;
+        if (thornsNow) {
+          this.thornHits++;
+          this.damageEnemy(e, st.thorns * st.thornsMult * weaponDamageMult(st));
+        }
+      }
+    }
+    this.acidContact();
+    if (dps > 0) this.hurtPlayer(dps * dt);
+  }
+
+  /** Tank: Leben kommen langsam von selbst zurück, auch im Kampf. */
+  private regenerate(dt: number) {
+    const s = this.state;
+    if (s.stats.regen > 0 && s.hp > 0 && s.hp < s.stats.maxHp) s.hp = Math.min(s.stats.maxHp, s.hp + s.stats.regen * dt);
+  }
+
+  /** Säure, die den Spieler berührt, trifft und verschwindet; beim Dash fliegt sie durch. */
+  acidContact() {
+    if (this.dash.active) return;
+    for (const obj of [...this.acid.getChildren()]) {
+      const s = obj as Shot;
+      if (s.active && Phaser.Math.Distance.Between(s.x, s.y, this.player.x, this.player.y) < 18) {
+        this.hurtPlayer(s.damage);
+        s.destroy();
+      }
+    }
+  }
+
+  /** Schulterstoß (Tank): Dash stößt Gegner weg und macht Schaden, je Gegner einmal pro Dash. */
+  private dashKnock() {
+    const st = this.state.stats;
+    if (!st.dashKnock || !this.dash.active) return;
+    for (const e of this.activeEnemies()) {
+      if (this.dashHit.has(e)) continue;
+      const d = Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y);
+      if (d > ENEMY_RADIUS[e.kind] + 20) continue;
+      this.dashHit.add(e);
+      const a = Phaser.Math.Angle.Between(this.player.x, this.player.y, e.x, e.y);
+      if (!isBossKind(e.kind)) {
+        // nur so weit schieben, wie Boden ist (nie in eine Wand)
+        for (const push of [36, 24, 12]) {
+          const nx = e.x + Math.cos(a) * push, ny = e.y + Math.sin(a) * push;
+          if (isFloor(this.map, Math.floor(nx / TILE), Math.floor(ny / TILE))) { e.setPosition(nx, ny); break; }
+        }
+      }
+      this.damageEnemy(e, st.dashKnock * weaponDamageMult(st));
+    }
+  }
+
+  /** Ausweichsprung (Leertaste); während des Sprungs unverwundbar. */
+  private startDash() {
+    if (this.ended || this.scene.isPaused()) return;
+    const k = this.keys;
+    const vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
+    const vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    if (!this.dash.tryStart(vx, vy)) return;
+    this.dashHit.clear();
+    audio.play('dash');
+    if (this.state.stats.adrenaline > 0) this.adrenalineUntil = this.state.timeSec + BALANCE.adrenalineSec;
+    this.player.setAlpha(0.55);
+    this.time.delayedCall(BALANCE.dash.durationMs, () => this.player.setAlpha(1));
+  }
+
+  hurtPlayer(amount: number) {
+    if (this.invincible || this.dash.active) return;
+    amount = damageTaken(this.state.stats, amount, this.state.hp / this.state.stats.maxHp);
+    this.state.hp = Math.max(0, this.state.hp - amount);
+    if (amount > 0) audio.play('schaden');
+    this.player.setTint(0xff8080);
+    this.time.delayedCall(80, () => this.player.clearTint());
+  }
+
+  endRun(outcome: RunResult['outcome'], extraOre = 0, extraGlow = 0) {
+    if (this.ended) return;
+    this.ended = true;
+    const ore = this.state.ore + extraOre;
+    const glow = this.state.glow + extraGlow;
+    const result: RunResult = {
+      outcome,
+      ore: outcome === 'tod' ? lootAfterDeath(ore) : ore,
+      timeSec: this.state.timeSec,
+      kills: this.state.kills,
+      level: this.state.xp.level,
+      runId: this.runId,
+      classId: this.classId,
+      layer: this.layer,
+      glow: outcome === 'tod' ? lootAfterDeath(glow) : glow,
+      bossBeaten: outcome === 'sieg',
+    };
+    this.scene.stop('hud');
+    this.scene.stop('levelup');
+    this.scene.stop('pause');
+    this.scene.start('result', result);
+  }
+
+  /** Nur für den Rauchtest. */
+  teleport(tx: number, ty: number) {
+    const c = this.tileCenter({ x: tx, y: ty });
+    this.player.setPosition(c.x, c.y);
+    this.player.body!.reset(c.x, c.y);
+  }
+
+  /** Nur für den Rauchtest: Alter jedes Geschosses in ms, nach id. */
+  shotAges(): Record<number, number> {
+    const out: Record<number, number> = {};
+    for (const g of [this.bullets, this.acid]) {
+      for (const o of g.getChildren()) { const s = o as Shot; if (s.active) out[s.sid] = s.age; }
+    }
+    return out;
+  }
+
+  snapshot() {
+    return {
+      hp: this.state?.hp ?? 0,
+      maxHp: this.state?.stats.maxHp ?? 0,
+      px: this.player?.x ?? 0,
+      py: this.player?.y ?? 0,
+      dashReady: this.dash?.ready ?? false,
+      armor: this.state?.stats.armor ?? 0,
+      gearDamage: this.gearDamage,
+      level: this.state?.xp.level ?? 0,
+      enemies: this.enemies?.countActive(true) ?? 0,
+      timeSec: this.state?.timeSec ?? 0,
+      ore: this.state?.ore ?? 0,
+      bossHp: this.boss?.active ? this.boss.hp : 0,
+      veins: this.veins?.length ?? 0,
+      turretMax: this.state?.stats.turretMax ?? 0,
+      grenades: this.grenadesThrown ?? 0,
+      drones: this.drones?.length ?? 0,
+      thornHits: this.thornHits ?? 0,
+      owned: { ...(this.state?.owned ?? {}) },
+      shots: (this.bullets?.countActive(true) ?? 0) + (this.acid?.countActive(true) ?? 0),
+    };
+  }
+}

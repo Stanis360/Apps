@@ -1,0 +1,621 @@
+import Phaser from 'phaser';
+import { audio } from '../audio';
+import { TILE } from '../logic/cave';
+import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
+import { BELT_TICKS, BUILD, CORE_KINDS, DX, DY, FORGES, HOCHOFEN_TICKS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { T } from '../texts/de';
+import { host } from './host';
+import { textStyle } from './style';
+
+const PAN_SPEED = 700;
+export const ZOOM_MIN = 0.5;
+export const ZOOM_MAX = 1.5;
+export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen'];
+const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'];
+/** Höhe der Leisten oben und unten; dort wird nicht gebaut. */
+export const HUD_TOP = 56;
+export const HUD_BOTTOM = 124;
+const CLICK_SLOP = 6;
+
+type Tile = { x: number; y: number };
+/** Sorten mit Lager-Grenze. */
+const CAPPED: Item[] = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
+
+const gearOf = (b: Building): GearKind | null =>
+  b.kind === 'waffenschmiede' ? 'waffe' : b.kind === 'ruestungsschmiede' ? 'ruestung' : null;
+
+/** „3 Eisenerz, 1 Kupfererz“ oder „leer“. */
+function listItems(items: Item[]): string {
+  if (items.length === 0) return T.base.empty;
+  const counts = new Map<Item, number>();
+  for (const i of items) counts.set(i, (counts.get(i) ?? 0) + 1);
+  return [...counts].map(([i, n]) => `${n} ${T.base.items[i]}`).join(', ');
+}
+
+/** Die Basis an der Oberfläche: Karte, Gebäude, Teile auf Bändern, Kamera und Fabrik-Takt. */
+export class BaseScene extends Phaser.Scene {
+  private images = new Map<number, Phaser.GameObjects.Image>();
+  private itemPool: Phaser.GameObjects.Image[] = [];
+  private dirty = true;
+  private lastKey = '';
+  /** Leuchtkern-Bilder je Gebäude: Glühen und 1–2 Kristalle. */
+  private cores = new Map<number, Phaser.GameObjects.Image[]>();
+  private keys!: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
+  selected: Kind | null = null;
+  rotation: Dir = 0;
+  /** Gesperrt, solange im HUD eine Abfrage offen ist. */
+  inputLocked = false;
+  private ghosts: Phaser.GameObjects.Image[] = [];
+  private dragStart: Tile | null = null;
+  private rightDown: { x: number; y: number; moved: number } | null = null;
+  /** Sorten, die beim letzten Blick voll waren (für den Hinweis). */
+  private fullBefore: Item[] = [];
+  /** Bilder der noch gesperrten Gebiete. */
+  private zoneViews = new Map<ZoneId, Phaser.GameObjects.GameObject[]>();
+
+  constructor() { super('base'); }
+
+  create() {
+    audio.music('basis');
+    this.images = new Map();
+    this.cores = new Map();
+    this.lastKey = '';
+    this.itemPool = [];
+    this.ghosts = [];
+    this.selected = null;
+    this.rotation = 0;
+    this.inputLocked = false;
+    this.dragStart = null;
+    this.rightDown = null;
+    this.zoneViews = new Map();
+    this.fullBefore = CAPPED.filter((i) => this.factory.isFull(i));
+    const map = createBaseMap();
+    this.hookFactory();
+    host().onReset = () => {
+      for (const img of this.images.values()) img.destroy();
+      for (const v of this.cores.values()) v.forEach((o) => o.destroy());
+      this.cores.clear();
+      this.images.clear();
+      this.hookFactory();
+      this.setSelected(null);
+    };
+
+    const data: number[][] = [];
+    for (let y = map.y0; y < map.y0 + map.h; y++) {
+      const row: number[] = [];
+      for (let x = map.x0; x < map.x0 + map.w; x++) {
+        const o = oreAt(map, x, y);
+        row.push(!isBuildable(map, x, y) ? 1 : o === 'eisen' ? 2 : o === 'kupfer' ? 3 : o === 'kohle' ? 4 : 0);
+      }
+      data.push(row);
+    }
+    const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
+    const tileset = tm.addTilesetImage('basetiles', 'basetiles', TILE, TILE, 0, 0)!;
+    tm.createLayer(0, tileset, map.x0 * TILE, map.y0 * TILE);
+
+    const cam = this.cameras.main;
+    cam.setBounds(map.x0 * TILE, map.y0 * TILE, map.w * TILE, map.h * TILE).setZoom(1).setBackgroundColor(0x1e1030);
+    cam.centerOn((map.elevator.x + 1) * TILE, (map.elevator.y + 1) * TILE);
+
+    this.input.mouse?.disableContextMenu();
+    this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      if (p.rightButtonDown() || p.middleButtonDown()) {
+        cam.scrollX -= (p.x - p.prevPosition.x) / cam.zoom;
+        cam.scrollY -= (p.y - p.prevPosition.y) / cam.zoom;
+        if (this.rightDown) this.rightDown.moved = Math.max(this.rightDown.moved, Math.hypot(p.x - this.rightDown.x, p.y - this.rightDown.y));
+      }
+    });
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (p.rightButtonDown() || p.middleButtonDown()) {
+        this.rightDown = p.rightButtonDown() ? { x: p.x, y: p.y, moved: 0 } : null;
+        return;
+      }
+      if (this.blocked(p.x, p.y)) return;
+      if (!this.selected) {
+        this.clickBuilding(p.x, p.y);
+        return;
+      }
+      const t = this.anchorTile(p.x, p.y, this.selected);
+      if (this.selected === 'band') this.dragStart = t;
+      else this.tryPlace(this.selected, t.x, t.y, this.rotation);
+    });
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (p.button === 2) {
+        const r = this.rightDown;
+        this.rightDown = null;
+        if (r && r.moved < CLICK_SLOP && !this.blocked(p.x, p.y)) this.removeAt(p.x, p.y);
+        return;
+      }
+      if (p.button === 0 && this.dragStart) {
+        if (this.blocked(p.x, p.y)) {
+          this.dragStart = null; // über einer Leiste losgelassen: nichts Verstecktes bauen
+          return;
+        }
+        const tiles = this.lineTo(this.dragStart, this.anchorTile(p.x, p.y, 'band'));
+        this.dragStart = null;
+        this.placeLine(tiles);
+      }
+    });
+    this.input.on('wheel', (p: Phaser.Input.Pointer, _o: unknown, _dx: number, dy: number) => {
+      this.zoomAt(p.x, p.y, dy > 0 ? 1 / 1.1 : 1.1);
+    });
+    const kb = this.input.keyboard!;
+    this.keys = kb.addKeys('W,A,S,D') as BaseScene['keys'];
+    KEY_NAMES.forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
+    kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
+    kb.on('keydown-ESC', () => this.setSelected(null));
+    kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!this.inputLocked && !e.repeat) this.goMission(); });
+
+    this.events.once('shutdown', () => {
+      host().onReset = undefined;
+      this.factory.onChange = undefined;
+      host().save();
+      this.scene.stop('basehud');
+    });
+    this.scene.launch('basehud');
+  }
+
+  update(_time: number, delta: number) {
+    const cam = this.cameras.main;
+    const step = (PAN_SPEED * delta) / 1000 / cam.zoom;
+    if (this.keys.A.isDown) cam.scrollX -= step;
+    if (this.keys.D.isDown) cam.scrollX += step;
+    if (this.keys.W.isDown) cam.scrollY -= step;
+    if (this.keys.S.isDown) cam.scrollY += step;
+
+    if (this.dirty) {
+      this.syncBuildings();
+      this.syncZones();
+    }
+    this.drawItems();
+    if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
+    this.updateGhosts();
+    this.updateHover();
+    const f = this.factory;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}`;
+    if (key !== this.lastKey) {
+      const tiers = `${f.tiers.waffe},${f.tiers.ruestung}`;
+      if (this.lastKey && tiers !== this.lastKey.split('|')[1]) audio.play('schmiede');
+      this.lastKey = key;
+      this.events.emit('stock', f.stock);
+      this.warnFull();
+    }
+  }
+
+  /** Die Fabrik gehört dem Taktgeber, nicht der Szene. */
+  get factory(): Factory {
+    return host().factory;
+  }
+
+  /** Zoomt so, dass der Weltpunkt unter (sx, sy) stehen bleibt. */
+  zoomAt(sx: number, sy: number, factor: number) {
+    const cam = this.cameras.main;
+    const z1 = cam.zoom;
+    const z2 = Phaser.Math.Clamp(z1 * factor, ZOOM_MIN, ZOOM_MAX);
+    if (z2 === z1) return;
+    cam.scrollX += (sx - cam.width / 2) * (1 / z1 - 1 / z2);
+    cam.scrollY += (sy - cam.height / 2) * (1 / z1 - 1 / z2);
+    cam.setZoom(z2);
+  }
+
+  /** Feld unter einem Punkt in Spielkoordinaten (nicht Seitenkoordinaten). */
+  tileAt(sx: number, sy: number) {
+    const cam = this.cameras.main;
+    const wx = cam.scrollX + cam.width / 2 + (sx - cam.width / 2) / cam.zoom;
+    const wy = cam.scrollY + cam.height / 2 + (sy - cam.height / 2) / cam.zoom;
+    return { x: Math.floor(wx / TILE), y: Math.floor(wy / TILE) };
+  }
+
+  /** Mitte eines Feldes in Seitenkoordinaten (für den Rauchtest). */
+  tileToScreen(x: number, y: number) {
+    const cam = this.cameras.main;
+    const gx = ((x + 0.5) * TILE - cam.scrollX - cam.width / 2) * cam.zoom + cam.width / 2;
+    const gy = ((y + 0.5) * TILE - cam.scrollY - cam.height / 2) * cam.zoom + cam.height / 2;
+    const r = this.game.canvas.getBoundingClientRect();
+    return { x: r.left + (gx * r.width) / this.scale.width, y: r.top + (gy * r.height) / this.scale.height };
+  }
+
+  toggleSelect(kind: Kind) {
+    this.setSelected(this.selected === kind ? null : kind);
+  }
+
+  setSelected(kind: Kind | null) {
+    this.selected = kind;
+    this.dragStart = null;
+    this.events.emit('select', kind);
+  }
+
+  private blocked(sx: number, sy: number) {
+    return this.inputLocked || sy < HUD_TOP || sy > this.scale.height - HUD_BOTTOM;
+  }
+
+  /** Linkes oberes Feld eines Gebäudes unter dem Zeiger; 2 × 2 sitzt mittig um den Zeiger. */
+  private anchorTile(sx: number, sy: number, kind: Kind): Tile {
+    const cam = this.cameras.main;
+    const wx = cam.scrollX + cam.width / 2 + (sx - cam.width / 2) / cam.zoom;
+    const wy = cam.scrollY + cam.height / 2 + (sy - cam.height / 2) / cam.zoom;
+    const off = BUILD[kind].size === 2 ? 0.5 : 0;
+    return { x: Math.floor(wx / TILE - off), y: Math.floor(wy / TILE - off) };
+  }
+
+  /** Gerade Linie in Zugrichtung (längere Achse); setzt dabei die Drehung. */
+  private lineTo(a: Tile, b: Tile): { tiles: Tile[]; dir: Dir } {
+    const dx = b.x - a.x, dy = b.y - a.y;
+    if (dx === 0 && dy === 0) return { tiles: [a], dir: this.rotation };
+    const horizontal = Math.abs(dx) >= Math.abs(dy);
+    const n = horizontal ? Math.abs(dx) : Math.abs(dy);
+    const sx = horizontal ? Math.sign(dx) : 0, sy = horizontal ? 0 : Math.sign(dy);
+    const dir: Dir = horizontal ? (dx > 0 ? 0 : 2) : (dy > 0 ? 1 : 3);
+    const tiles: Tile[] = [];
+    for (let i = 0; i <= n; i++) tiles.push({ x: a.x + sx * i, y: a.y + sy * i });
+    return { tiles, dir };
+  }
+
+  private placeLine({ tiles, dir }: { tiles: Tile[]; dir: Dir }) {
+    this.rotation = dir;
+    const r = placeBeltLine(this.factory, tiles, dir);
+    if (r.placed > 0) audio.play('bauen');
+    if (r.hint) this.events.emit('hint', T.base.reasons[r.hint]);
+  }
+
+  /** Hinweis, sobald eine Sorte neu voll wird. */
+  private warnFull() {
+    const full = CAPPED.filter((i) => this.factory.isFull(i));
+    const fresh = full.filter((i) => !this.fullBefore.includes(i));
+    this.fullBefore = full;
+    if (fresh.length) this.events.emit('hint', T.base.store.full(fresh.map((i) => T.base.items[i]).join(', ')));
+  }
+
+  /** Nach der Abfrage: Lager eine Stufe höher. */
+  upgradeStorage() {
+    const f = this.factory;
+    const r = f.upgradeStorage();
+    if (r.ok) {
+      audio.play('kaufen');
+      this.fullBefore = CAPPED.filter((i) => f.isFull(i));
+      this.events.emit('hint', T.base.store.done(f.storageTier, f.capacity()));
+    } else this.events.emit('hint', this.storageProblem() ?? '');
+  }
+
+  /** Warum das Lager gerade nicht verbessert werden kann; null, wenn es geht. */
+  private storageProblem(): string | null {
+    const f = this.factory;
+    const st = f.storageStatus();
+    if (st.ok) return null;
+    if (st.reason === 'maxStufe') return T.base.store.max;
+    return T.base.store.short(Math.max(0, storageUpgradeCost(f.storageTier)! - f.stock.kristallerz), Math.max(0, storageSteelCost(f.storageTier) - f.stock.stahl));
+  }
+
+  /** Klick ohne Bauauswahl: Schmieden sagen, was bis zur nächsten Stufe fehlt; gesperrte Gebiete fragen nach dem Kauf. */
+  private clickBuilding(sx: number, sy: number) {
+    const t = this.tileAt(sx, sy);
+    const b = this.factory.at(t.x, t.y);
+    const z = b ? null : this.lockedZoneAt(t.x, t.y);
+    if (z) {
+      const st = this.factory.zoneStatus(z.id);
+      if (st.ok) this.events.emit('askZone', z.id);
+      else this.events.emit('hint', this.zoneProblem(z));
+      return;
+    }
+    if (b?.kind === 'aufzug') {
+      this.goMission();
+      return;
+    }
+    if (b?.kind === 'lager') {
+      const p = this.storageProblem();
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askStorage');
+      return;
+    }
+    if (b && CORE_KINDS.includes(b.kind as Kind)) {
+      const p = this.coreProblem(b);
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askCore', b.x, b.y);
+      return;
+    }
+    const g = b ? gearOf(b) : null;
+    if (g) this.events.emit('hint', this.forgeStatus(g));
+  }
+
+  /** Warum gerade kein Leuchtkern in die Maschine kann; null, wenn es geht. */
+  private coreProblem(b: Building): string | null {
+    const st = this.factory.coreStatus(b.x, b.y);
+    if (st.ok) return null;
+    if (st.reason === 'maxStufe') return T.base.core.max;
+    return T.base.core.short((coreCost(b.core) ?? 0) - this.factory.stock.leuchterz);
+  }
+
+  /** Nach der Abfrage: Leuchtkern einsetzen. */
+  addCore(x: number, y: number) {
+    const b = this.factory.at(x, y);
+    if (!b) return;
+    const r = this.factory.addCore(x, y);
+    if (!r.ok) {
+      this.events.emit('hint', this.coreProblem(b) ?? '');
+      return;
+    }
+    audio.play('kaufen');
+    this.events.emit('hint', T.base.core.done(T.base.names[b.kind], T.base.core.roman[b.core]));
+  }
+
+  private lockedZoneAt(x: number, y: number): Zone | null {
+    const z = zoneAt(this.factory.map, x, y);
+    return z && !this.factory.isUnlocked(z.id) ? z : null;
+  }
+
+  /** Warum ein Gebiet gerade nicht gekauft werden kann; null, wenn es geht. */
+  private zoneProblem(z: Zone): string | null {
+    const st = this.factory.zoneStatus(z.id);
+    if (st.ok) return null;
+    const names = T.base.zone.names;
+    if (st.reason === 'erstNachbar') return T.base.zone.needs(names[z.needs[0]], names[z.needs[1]]);
+    if (st.reason === 'zuTeuer') return T.base.zone.short(z.cost.n - this.factory.stock[z.cost.item], T.base.items[z.cost.item]);
+    return null;
+  }
+
+  /** Info zu einem gesperrten Gebiet beim Darüberfahren. */
+  describeZone(z: Zone): string {
+    const f = this.factory;
+    const lines = [
+      T.base.zone.title(T.base.zone.names[z.id]),
+      T.base.zone.price(z.cost.n, T.base.items[z.cost.item], f.stock[z.cost.item]),
+      T.base.zone.content[z.content ?? 'leer'],
+      this.zoneProblem(z) ?? T.base.zone.click,
+    ];
+    return lines.join('\n');
+  }
+
+  /** Nach der Abfrage: Gebiet kaufen, kurz aufhellen. */
+  buyZone(id: ZoneId) {
+    const r = this.factory.buyZone(id);
+    const z = ZONES.find((q) => q.id === id)!;
+    if (!r.ok) {
+      this.events.emit('hint', this.zoneProblem(z) ?? '');
+      return;
+    }
+    audio.play('kaufen');
+    const { x, y, w, h } = z.rect;
+    const flash = this.add.rectangle(x * TILE, y * TILE, w * TILE, h * TILE, 0xffffff, 0.45).setOrigin(0).setDepth(6);
+    this.tweens.add({ targets: flash, alpha: 0, duration: 600, onComplete: () => flash.destroy() });
+    this.events.emit('hint', T.base.zone.bought(T.base.zone.names[id]));
+  }
+
+  /** Zeigt gesperrte Gebiete abgedunkelt mit Schloss, Name und Preis. */
+  private syncZones() {
+    for (const z of ZONES) {
+      const locked = !this.factory.isUnlocked(z.id);
+      const view = this.zoneViews.get(z.id);
+      if (locked && !view) this.zoneViews.set(z.id, this.makeZoneView(z));
+      if (!locked && view) {
+        for (const o of view) o.destroy();
+        this.zoneViews.delete(z.id);
+      }
+    }
+  }
+
+  private makeZoneView(z: Zone): Phaser.GameObjects.GameObject[] {
+    const { x, y, w, h } = z.rect;
+    const px = x * TILE, py = y * TILE, pw = w * TILE, ph = h * TILE;
+    const shade = this.add.tileSprite(px, py, pw, ph, 'sperre').setOrigin(0).setDepth(4);
+    const g = this.add.graphics().setDepth(4);
+    g.lineStyle(4, 0xffe14d, 0.55);
+    const dash = (x1: number, y1: number, x2: number, y2: number) => {
+      const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      for (let d = 0; d < len; d += 32) {
+        const e = Math.min(d + 20, len);
+        g.lineBetween(x1 + ux * d, y1 + uy * d, x1 + ux * e, y1 + uy * e);
+      }
+    };
+    dash(px + 2, py + 2, px + pw - 2, py + 2);
+    dash(px + 2, py + ph - 2, px + pw - 2, py + ph - 2);
+    dash(px + 2, py + 2, px + 2, py + ph - 2);
+    dash(px + pw - 2, py + 2, px + pw - 2, py + ph - 2);
+    const cx = px + pw / 2, cy = py + ph / 2;
+    const lock = this.add.image(cx, cy - 44, 'schloss').setDepth(4);
+    const name = this.add.text(cx, cy + 4, T.base.zone.names[z.id], textStyle(26)).setOrigin(0.5).setDepth(4);
+    const price = this.add.text(cx, cy + 36, `${z.cost.n} ${T.base.items[z.cost.item]}`, textStyle(20, z.cost.item === 'leuchterz' ? '#7ff0ff' : '#4da6ff')).setOrigin(0.5).setDepth(4);
+    const extra = this.add.text(cx, cy + 64, T.base.zone.label[z.content ?? 'leer'], textStyle(17, '#d6c8ff')).setOrigin(0.5).setDepth(4);
+    return [shade, g, lock, name, price, extra];
+  }
+
+  /** Angezeigte Leuchtkern-Kristalle (für den Rauchtest). */
+  coreViews(): number {
+    let n = 0;
+    for (const objs of this.cores.values()) n += objs.length - 1;
+    return n;
+  }
+
+  /** Anzahl der angezeigten Sperren (für den Rauchtest). */
+  lockedViews(): number {
+    return this.zoneViews.size;
+  }
+
+  /** Aufzug: hinab zur Klassenwahl und in den Einsatz. */
+  goMission() {
+    host().save();
+    this.scene.start('menu');
+  }
+
+  /** „Noch 6 Waffenteile und 10 Kristallerz bis Stufe 2“ und Ähnliches. */
+  forgeStatus(g: GearKind): string {
+    const f = this.factory;
+    const cost = forgeCost(g, f.tiers[g]);
+    if (!cost) return T.base.maxTier;
+    const parts = Math.max(0, cost.parts - f.pots[g]);
+    const crystal = Math.max(0, cost.crystal - f.stock.kristallerz);
+    const steel = Math.max(0, cost.steel - f.stock.stahl);
+    if (parts === 0 && crystal === 0 && steel === 0) return T.base.ready(f.tiers[g] + 1);
+    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1, steel);
+  }
+
+  private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
+    const r = this.factory.place(kind, x, y, dir);
+    if (!r.ok) this.events.emit('hint', T.base.reasons[r.reason]);
+    else audio.play('bauen');
+  }
+
+  private removeAt(sx: number, sy: number) {
+    const t = this.tileAt(sx, sy);
+    const b = this.factory.at(t.x, t.y);
+    if (!b) return;
+    if (b.kind === 'aufzug') this.events.emit('hint', T.base.noRemove);
+    else if (this.factory.remove(t.x, t.y)) audio.play('abreissen');
+  }
+
+  private updateGhosts() {
+    const p = this.input.activePointer;
+    let used = 0;
+    if (this.selected && !this.blocked(p.x, p.y)) {
+      const kind = this.selected;
+      const here = this.anchorTile(p.x, p.y, kind);
+      const { tiles, dir } = this.dragStart ? this.lineTo(this.dragStart, here) : { tiles: [here], dir: this.rotation };
+      const size = BUILD[kind].size;
+      let budget = this.factory.stock.eisenbarren;
+      const price = BUILD[kind].cost.eisenbarren ?? 0;
+      for (const t of tiles) {
+        const g = this.ghosts[used] ?? (this.ghosts[used] = this.add.image(0, 0, 'b-band').setDepth(5).setAlpha(0.6));
+        used++;
+        const ok = this.factory.check(kind, t.x, t.y, dir).ok && budget >= price;
+        if (ok) budget -= price;
+        g.setTexture(`b-${kind}`).setPosition((t.x + size / 2) * TILE, (t.y + size / 2) * TILE)
+          .setAngle(kind === 'band' ? dir * 90 : 0).setTint(ok ? 0x9dff9d : 0xff7777).setVisible(true);
+      }
+    }
+    for (let i = used; i < this.ghosts.length; i++) this.ghosts[i].setVisible(false);
+  }
+
+  private updateHover() {
+    const p = this.input.activePointer;
+    if (this.selected || this.blocked(p.x, p.y)) {
+      this.events.emit('hover', null);
+      return;
+    }
+    const t = this.tileAt(p.x, p.y);
+    const b = this.factory.at(t.x, t.y);
+    const z = b ? null : this.lockedZoneAt(t.x, t.y);
+    this.events.emit('hover', b ? this.describe(b) : z ? this.describeZone(z) : null, p.x, p.y);
+  }
+
+  /** Text für die Info beim Darüberfahren. */
+  describe(b: Building): string {
+    const lines: string[] = [b.core ? T.base.core.title(T.base.names[b.kind], T.base.core.roman[b.core]) : T.base.names[b.kind]];
+    const pct = (ticks: number) => T.base.progress(Math.round((b.progress / (ticks * PROGRESS_SCALE)) * 100));
+    if (b.kind === 'band') {
+      lines.push(b.slot ? T.base.carries(T.base.items[b.slot.item]) : T.base.empty);
+      if (b.slot && this.factory.at(b.x + DX[b.dir], b.y + DY[b.dir])?.kind === 'lager' && this.factory.isFull(b.slot.item)) lines.push(T.base.store.jam);
+    }
+    else if (b.kind === 'mine') {
+      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], machineSeconds(MINE_TICKS, b.core)));
+      lines.push(T.base.output(listItems(b.outBuf)));
+    } else if (b.kind === 'schmelze') {
+      lines.push(T.base.recipe(machineSeconds(SMELT_TICKS, b.core)), pct(SMELT_TICKS));
+      lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
+    } else if (b.kind === 'werkbank' || b.kind === 'hochofen') {
+      const wb = b.kind === 'werkbank';
+      const ticks = wb ? WORKBENCH_TICKS : HOCHOFEN_TICKS;
+      lines.push((wb ? T.base.recipeWorkbench : T.base.recipeFurnace)(machineSeconds(ticks, b.core)), pct(ticks));
+      const missing = recipeMissing(b);
+      if (recipeJammed(b)) lines.push(wb ? T.base.jammed('Eisen', 'Kupfer') : T.base.jammed('Eisenbarren', 'Kohle'));
+      else if (missing.length) lines.push(T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')));
+      lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
+    } else if (gearOf(b)) {
+      const g = gearOf(b)!;
+      const f = this.factory;
+      const cost = forgeCost(g, f.tiers[g]);
+      lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
+      if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
+      if (cost?.steel) lines.push(T.base.steelNeed(cost.steel, f.stock.stahl));
+      else lines.push(T.base.maxTier);
+    } else if (b.kind === 'lager') {
+      const f = this.factory, cap = f.capacity(), it = T.base.items, line = (i: Item) => T.base.store.line(it[i], f.stock[i], cap);
+      lines[0] = T.base.store.title(f.storageTier);
+      lines.push(T.base.store.cap(cap));
+      lines.push(`${line('eisenbarren')} · ${line('kupferbarren')}`, `${line('eisenerz')} · ${line('kupfererz')}`, `${line('waffenteil')} · ${line('kohle')} · ${line('stahl')}`);
+      if (f.stock.leuchterz > 0) lines.push(T.base.glowInStorage(f.stock.leuchterz));
+      const cost = storageUpgradeCost(f.storageTier);
+      lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
+    }
+    else lines.push(T.base.elevator);
+    const next = CORE_KINDS.includes(b.kind as Kind) ? coreCost(b.core) : null;
+    if (next !== null) lines.push(T.base.core.offer(T.base.core.roman[b.core + 1], next, T.base.core.effect[b.core + 1]));
+    return lines.join('\n');
+  }
+
+  saveNow() {
+    host().save();
+  }
+
+  /** Löscht den Spielstand und baut die Startbasis neu. */
+  resetGame() {
+    host().reset();
+  }
+
+  private hookFactory() {
+    this.dirty = true;
+    this.factory.onChange = () => {
+      this.dirty = true;
+      this.events.emit('stock', this.factory.stock);
+    };
+    this.events.emit('stock', this.factory.stock);
+  }
+
+  private syncBuildings() {
+    this.dirty = false;
+    const alive = new Set<number>();
+    for (const b of this.factory.all()) {
+      alive.add(b.id);
+      if (this.images.has(b.id)) continue;
+      const img = this.add.image((b.x + b.size / 2) * TILE, (b.y + b.size / 2) * TILE, `b-${b.kind}`).setDepth(b.kind === 'band' ? 1 : 3);
+      if (b.kind === 'band') img.setAngle(b.dir * 90);
+      this.images.set(b.id, img);
+    }
+    // Leuchtkerne: türkises Glühen unter der Maschine, je Stufe ein Kristall oben rechts
+    for (const b of this.factory.all()) {
+      const have = this.cores.get(b.id);
+      if ((have ? have.length - 1 : 0) === b.core) continue;
+      have?.forEach((o) => o.destroy());
+      this.cores.delete(b.id);
+      if (!b.core) continue;
+      const cx = (b.x + 1) * TILE, cy = (b.y + 1) * TILE;
+      const glow = this.add.image(cx, cy, 'kernglow').setDepth(2.5).setAlpha(0.85);
+      this.tweens.add({ targets: glow, alpha: 0.5, scale: 1.08, yoyo: true, repeat: -1, duration: 900, ease: 'Sine.easeInOut' });
+      const objs: Phaser.GameObjects.Image[] = [glow];
+      for (let i = 0; i < b.core; i++) objs.push(this.add.image(cx + 26 - i * 13, cy - 27, 'kern').setDepth(4));
+      this.cores.set(b.id, objs);
+    }
+    for (const [id, objs] of this.cores) {
+      if (!alive.has(id)) {
+        objs.forEach((o) => o.destroy());
+        this.cores.delete(id);
+      }
+    }
+    for (const [id, img] of this.images) {
+      if (!alive.has(id)) {
+        img.destroy();
+        this.images.delete(id);
+      }
+    }
+  }
+
+  private drawItems() {
+    const frac = host().frac;
+    let i = 0;
+    for (const b of this.factory.all()) {
+      if (!b.slot) continue;
+      const img = this.itemPool[i] ?? (this.itemPool[i] = this.add.image(0, 0, 'i-eisenerz').setDepth(2));
+      i++;
+      const [x, y] = this.itemPos(b, frac);
+      img.setTexture(`i-${b.slot.item}`).setPosition(x, y).setVisible(true);
+    }
+    for (; i < this.itemPool.length; i++) this.itemPool[i].setVisible(false);
+  }
+
+  private itemPos(b: Building, frac: number): [number, number] {
+    const cx = (b.x + 0.5) * TILE, cy = (b.y + 0.5) * TILE;
+    const s = b.slot!;
+    if (s.from === null) return [cx, cy];
+    const t = Math.min((s.age + frac) / BELT_TICKS, 1);
+    const back = (1 - t) * TILE;
+    return [cx - DX[s.from] * back, cy - DY[s.from] * back];
+  }
+}

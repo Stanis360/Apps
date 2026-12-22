@@ -1,0 +1,36 @@
+import Phaser from 'phaser';
+import { isTestMode } from './logic/balance';
+import { BootScene } from './scenes/BootScene';
+import { MenuScene } from './scenes/MenuScene';
+import { RunScene } from './scenes/RunScene';
+import { ResultScene } from './scenes/ResultScene';
+import { HudScene } from './scenes/HudScene';
+import { LevelUpScene } from './scenes/LevelUpScene';
+import { PauseScene } from './scenes/PauseScene';
+import { BaseScene } from './scenes/BaseScene';
+import { BaseHudScene } from './scenes/BaseHudScene';
+import { SkillTreeScene } from './scenes/SkillTreeScene';
+import { installTestHook } from './debug';
+import { host } from './scenes/host';
+import { audio } from './audio';
+
+const game = new Phaser.Game({
+  type: Phaser.AUTO,
+  parent: 'spiel',
+  width: 1280,
+  height: 720,
+  backgroundColor: '#1b1230',
+  pixelArt: false,
+  scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  physics: { default: 'arcade', arcade: { debug: false } },
+  // Töne macht das Spiel selbst (audio.ts)
+  audio: { noAudio: true },
+  scene: [BootScene, MenuScene, RunScene, HudScene, LevelUpScene, PauseScene, ResultScene, BaseScene, BaseHudScene, SkillTreeScene],
+});
+
+// Die Fabrik läuft in jeder Szene weiter, solange das Spiel sichtbar ist.
+game.events.on('step', (_time: number, delta: number) => host().update(delta));
+window.addEventListener('pagehide', () => host().save());
+
+audio.install();
+if (isTestMode(window.location.search)) installTestHook(game);

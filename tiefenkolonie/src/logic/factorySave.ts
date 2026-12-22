@@ -1,0 +1,154 @@
+import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
+import { BUFFER_MAX, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
+
+export const SAVE_VERSION = 7;
+export const SAVE_KEY = 'tiefenkolonie.spielstand';
+
+export interface SavedBuilding {
+  kind: Kind | 'aufzug';
+  x: number;
+  y: number;
+  dir: Dir;
+  inBuf: Item[];
+  outBuf: Item[];
+  progress: number;
+  slot: BeltSlot | null;
+  rr: number;
+  lastSide: 0 | 1;
+  core: number;
+}
+export interface SaveV7 { v: 7; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
+
+const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'aufzug'];
+const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
+const STOCK_KEYS = [...ITEMS, 'kristallerz', 'leuchterz'];
+/** Was im Eingang und Ausgang je Gebäude liegen darf. */
+const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
+  mine: { in: [], out: ['eisenerz', 'kupfererz', 'kohle'] },
+  schmelze: { in: ['eisenerz', 'kupfererz'], out: ['eisenbarren', 'kupferbarren'] },
+  werkbank: { in: ['eisenbarren', 'kupferbarren'], out: ['waffenteil'] },
+  hochofen: { in: ['eisenbarren', 'kohle'], out: ['stahl'] },
+};
+
+export function serialize(f: Factory): SaveV7 {
+  return {
+    v: 7,
+    storageTier: f.storageTier,
+    unlocked: [...f.unlocked],
+    tiers: { ...f.tiers },
+    pots: { ...f.pots },
+    tick: f.tickCount,
+    stock: { ...f.stock },
+    buildings: f.all().map((b) => ({
+      kind: b.kind, x: b.x, y: b.y, dir: b.dir, inBuf: [...b.inBuf], outBuf: [...b.outBuf],
+      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide, core: b.core,
+    })),
+  };
+}
+
+const isInt = (v: unknown, min: number = 0, max = Number.MAX_SAFE_INTEGER): v is number =>
+  typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
+const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100 && v.every((i) => ITEMS.includes(i as string));
+
+/** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
+export function deserialize(map: BaseMap, data: unknown): Factory | null {
+  if (!data || typeof data !== 'object') return null;
+  const d = data as Partial<Omit<SaveV7, 'v'>> & { v?: number };
+  if (!isInt(d.v, 1, SAVE_VERSION) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
+  const stock = {} as Stock;
+  for (const k of STOCK_KEYS) {
+    let n = (d.stock as Record<string, unknown>)[k];
+    if (d.v === 1 && k === 'waffenteil' && n === undefined) n = 0;
+    if (d.v < 3 && k === 'leuchterz' && n === undefined) n = 0;
+    if (d.v < 6 && (k === 'kohle' || k === 'stahl') && n === undefined) n = 0;
+    if (!isInt(n)) return null;
+    stock[k as keyof Stock] = n;
+  }
+  const f = new Factory(map, stock, false);
+  f.tickCount = d.tick;
+  if (d.v >= 2) {
+    const t = d.tiers as Record<string, unknown> | undefined, p = d.pots as Record<string, unknown> | undefined;
+    if (!t || !p || typeof t !== 'object' || typeof p !== 'object') return null;
+    for (const g of ['waffe', 'ruestung'] as GearKind[]) {
+      // ein Topf füllt sich nie über die Kosten der aktuellen Stufe
+      if (!isInt(t[g], 1, MAX_TIER) || !isInt(p[g], 0, forgeCost(g, t[g] as number)?.parts ?? 0)) return null;
+      f.tiers[g] = t[g] as number;
+      f.pots[g] = p[g] as number;
+    }
+  }
+  if (d.v >= 5) {
+    if (!isInt(d.storageTier, 1, MAX_STORAGE_TIER)) return null;
+    f.storageTier = d.storageTier;
+  }
+  if (d.v >= 4) {
+    // Gebiete zuerst, damit die Gebäude darin gültig sind
+    const u = d.unlocked as unknown;
+    if (!Array.isArray(u) || !u.every((z) => ZONE_IDS.includes(z)) || new Set(u).size !== u.length) return null;
+    for (const z of u as ZoneId[]) f.unlocked.add(z);
+  }
+  let elevators = 0;
+  for (const raw of d.buildings as unknown[]) {
+    if (!raw || typeof raw !== 'object') return null;
+    const s = raw as SavedBuilding;
+    if (!KINDS.includes(s.kind) || !isInt(s.x, map.x0) || !isInt(s.y, map.y0) || !isInt(s.dir, 0, 3)) return null;
+    if (!isItems(s.inBuf) || !isItems(s.outBuf) || !isInt(s.progress) || !isInt(s.rr) || (s.lastSide !== 0 && s.lastSide !== 1)) return null;
+    if (s.outBuf.length > BUFFER_MAX || ITEMS.some((it) => s.inBuf.filter((i) => i === it).length > BUFFER_MAX)) return null;
+    const ok = BUF_OK[s.kind] ?? { in: [], out: [] };
+    if (!s.inBuf.every((i) => ok.in.includes(i)) || !s.outBuf.every((i) => ok.out.includes(i))) return null;
+    // Leuchtkerne gibt es ab Version 7, nur in Maschinen
+    const core = d.v >= 7 ? s.core : 0;
+    if (!isInt(core, 0, CORE_KINDS.includes(s.kind as Kind) ? MAX_CORE : 0)) return null;
+    const size = s.kind === 'band' ? 1 : 2;
+    for (let dy = 0; dy < size; dy++) {
+      for (let dx = 0; dx < size; dx++) {
+        if (!f.isOpen(s.x + dx, s.y + dy) || f.at(s.x + dx, s.y + dy)) return null;
+      }
+    }
+    let slot: BeltSlot | null = null;
+    if (s.slot) {
+      if (s.kind !== 'band' || !ITEMS.includes(s.slot.item) || !isInt(s.slot.age) || (s.slot.from !== null && !isInt(s.slot.from, 0, 3))) return null;
+      slot = { item: s.slot.item, age: s.slot.age, from: s.slot.from };
+    }
+    if (s.kind === 'aufzug') {
+      if (s.x !== map.elevator.x || s.y !== map.elevator.y) return null;
+      elevators++;
+    }
+    const b = f.addBuilding(s.kind, s.x, s.y, s.dir as Dir);
+    // bis Version 6 zählte der Fortschritt in ganzen Takten
+    const progress = d.v >= 7 ? s.progress : s.progress * PROGRESS_SCALE;
+    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress, slot, rr: s.rr, lastSide: s.lastSide, core });
+  }
+  return elevators === 1 ? f : null;
+}
+
+/** localStorage, falls vorhanden und benutzbar. */
+export function safeStorage(): Storage | null {
+  try {
+    const s = globalThis.localStorage;
+    if (!s) return null;
+    s.getItem(SAVE_KEY);
+    return s;
+  } catch {
+    return null;
+  }
+}
+
+export function loadSave(s: Storage | null): unknown {
+  if (!s) return null;
+  try {
+    const raw = s.getItem(SAVE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSave(s: Storage | null, f: Factory): void {
+  if (!s) return;
+  try { s.setItem(SAVE_KEY, JSON.stringify(serialize(f))); } catch { /* Speicher voll oder gesperrt */ }
+}
+
+export function clearSave(s: Storage | null): void {
+  if (!s) return;
+  try { s.removeItem(SAVE_KEY); } catch { /* egal */ }
+}
