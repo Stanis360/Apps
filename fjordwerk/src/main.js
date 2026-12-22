@@ -21,7 +21,7 @@ class App {
   opt(k, v) { this.opts[k] = v; store.set('opts', JSON.stringify(this.opts)); }
   boot() {
     this.view = new View(this.canvas, this.opts.quality); this.view.dayOn = this.opts.day; this.ui = new UI(this);
-    const keys = [...ITEM_IDS.map((k) => ['item', k]), ...Object.keys(BUILDINGS).map((k) => ['b', k]), ['b', 'haus1'], ['b', 'haus2'], ['b', 'haus3']]; this.ui.atlas(keys, this.view.renderIcons(keys));
+    const keys = [...ITEM_IDS.map((k) => ['item', k]), ...Object.keys(BUILDINGS).map((k) => ['b', k]), ...[1, 2, 3, 4, 5, 6].map((i) => ['b', 'haus' + i])]; this.ui.atlas(keys, this.view.renderIcons(keys));
     const raw = store.get('auto'), hot = window.claude?.hot?.data?.save, s = hot || parse(raw); let g = null; if (s) { try { g = Game.load(s); this.saved = s; } catch (e) { console.warn(e); } } if (!g && raw) { store.set('kaputt', raw); this.broken = true; }
     this.setGame(g || new Game(1 + ((Math.random() * 1e6) | 0))); this.input = new Input(this); setVolumes(this.opts.sfx, this.opts.music);
     addEventListener('resize', () => this.view.resize()); new ResizeObserver(() => this.view.resize()).observe(this.canvas);

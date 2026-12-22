@@ -1,7 +1,7 @@
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Tests).
 import {
   TICK, MAP, PARCEL, DX, DY, BELT_SPACING, BELT_SPEED, TREE_RADIUS, ITEMS, ITEM_IDS, PACKS, ORES,
-  RECIPES, BUILDINGS, TIERS, TECHS, STAGES, QUESTS, FEATS,
+  RECIPES, BUILDINGS, TIERS, TECHS, STAGES, PROJECTS, LEVELS, EXPEDITIONS, QUESTS, FEATS,
 } from './data.js';
 import { makeWorld, goodSeed, rng, idx, inMap, parcelOf, WATER, GRASS, ROCK } from './world.js';
 
@@ -33,11 +33,12 @@ export class Game {
     this.pop = 0; this.jobs = 0; this.happy = 1; this.workF = 1; this.taxRate = 0;
     this.powerMade = 0; this.powerUse = 0; this.wind = 0.7; this.nets = [];
     this.trades = 0; this.fame = 0; this.orders = []; this.nextOrder = 1; this.ship = 0; this.sell = {}; this.shipLog = null;
-    this.stage = 0; this.stageHave = {}; this.monumentPaused = false;
+    this.proj = {}; for (const p in PROJECTS) this.proj[p] = { s: 0, h: {}, p: false }; // Abschnitt, geliefert, angehalten
+    this.exp = { ships: [], done: {}, posts: {} };
     this.flow = { t: 0, in: zero(), out: zero(), taler: 0, hist: [] };
     this.rates = { in: zero(), out: zero(), taler: 0 };
     this.series = [];
-    this.needF = {};
+    this.needF = {}; this.wishF = {};
     this.listeners = new Set();
     this.topoDirty = true; this.netDirty = true; this.homeDirty = true;
     this.belts = []; this.machines = []; this.houses = [];
@@ -49,15 +50,23 @@ export class Game {
   on(f) { this.listeners.add(f); return () => this.listeners.delete(f); }
   emit(type, data) { for (const f of this.listeners) f(type, data); }
 
+  // Kurzformen für das Nordlichtwerk, so heißen die Felder auch in alten Spielständen
+  get stage() { return this.proj.nordlicht.s; } set stage(v) { this.proj.nordlicht.s = v; }
+  get stageHave() { return this.proj.nordlicht.h; } set stageHave(v) { this.proj.nordlicht.h = v; }
+  get monumentPaused() { return this.proj.nordlicht.p; } set monumentPaused(v) { this.proj.nordlicht.p = v; }
+  projDone(p) { return this.proj[p].s >= PROJECTS[p].stages.length; }
+
   // ---------- Abfragen ----------
   at(x, y) { return inMap(x, y) ? this.ents.get(this.grid[idx(x, y)]) : undefined; }
   owned(x, y) { return inMap(x, y) && this.land[parcelOf(x, y)] === 1; }
   hasTech(t) { return !t || (this.techs[t] || 0) > 0; }
-  unlocked(type) { return this.hasTech(BUILDINGS[type].tech); }
+  unlocked(type) { const b = BUILDINGS[type]; return b.techs ? b.techs.some((t) => this.hasTech(t)) : this.hasTech(b.tech); }
   recipesFor(type) { return (BUILDINGS[type].recipes || []).filter((r) => this.hasTech(RECIPES[r].tech)); }
   bonus(k) {
     let s = 0;
     for (const t in this.techs) if (TECHS[t]?.e?.[k]) s += TECHS[t].e[k] * this.techs[t];
+    for (const p in PROJECTS) if (PROJECTS[p].e?.[k] && this.projDone(p)) s += PROJECTS[p].e[k];
+    for (const x in this.exp.done) if (EXPEDITIONS[x]?.e?.[k]) s += EXPEDITIONS[x].e[k];
     return s;
   }
   cap() { return this.capVal; }
@@ -97,6 +106,7 @@ export class Game {
         if (!swap) return 'Hier steht schon etwas';
       }
       if (g[q] === ROCK) return 'Zu felsig';
+      if (b.water) { if (g[q] !== WATER) return 'Muss ganz im Wasser stehen'; continue; }
       if (g[q] === WATER) { if (!b.belt && !b.node) return 'Das ist Wasser'; }
       if (b.field && (g[q] !== GRASS || this.world.ore[q])) return 'Braucht freie Wiese';
       ores[this.world.ore[q]] = (ores[this.world.ore[q]] || 0) + 1;
@@ -155,6 +165,7 @@ export class Game {
     if (def.recipes || def.extract || def.fuel || def.lab || def.kw || def.w) { e.prog = 0; e.st = 'ok'; e.eff = 0; e.pf = 1; }
     if (def.house) { e.tier = cfg.tier || 0; e.pop = cfg.pop || 0; e.sat = 0.5; }
     if (type === 'kran') { e.cool = 0; }
+    if (def.recipes || def.extract) e.lvl = cfg.lvl || 0;
     if (cfg.paused) e.paused = true;
     this.ents.set(e.id, e);
     for (let j = 0; j < def.s; j++) for (let i = 0; i < def.s; i++) {
@@ -180,11 +191,34 @@ export class Game {
     this.topoDirty = this.netDirty = this.homeDirty = true;
     this.structure++;
   }
+  // Baukosten samt aller Aufwertungen
+  fullCost(type, x, y, { tier = 0, lvl = 0 } = {}) {
+    const c = { ...this.costAt(type, x, y) }, add = (o) => { for (const k in o) c[k] = (c[k] || 0) + o[k]; };
+    for (let t = 1; t <= tier; t++) add(TIERS[t].cost);
+    for (let l = 1; l <= lvl; l++) add(this.levelCost(type, l));
+    return c;
+  }
+  // ---------- Ausbau der Betriebe ----------
+  levelCost(type, l) { const n = BUILDINGS[type].s, c = {}; for (const k in LEVELS[l].c) c[k] = LEVELS[l].c[k] * n; return c; }
+  levelInfo(e) {
+    const l = (e.lvl || 0) + 1;
+    if (e.lvl === undefined || l >= LEVELS.length) return { max: true };
+    if (!this.hasTech(LEVELS[l].tech)) return { why: `Erforsche zuerst „${TECHS[LEVELS[l].tech].n}“`, l };
+    const c = this.levelCost(e.type, l);
+    return this.has(c) ? { ok: true, l, c } : { why: 'cost', missing: this.missing(c), l, c };
+  }
+  levelUp(e) {
+    const i = this.levelInfo(e);
+    if (!i.ok) return i;
+    this.pay(i.c); e.lvl = i.l; this.structure++; this.emit('upgraded', e);
+    return i;
+  }
+  workersOf(e) { return Math.ceil((e.def.w || 0) * LEVELS[e.lvl || 0].w); }
+  kwOf(e) { return e.def.kw > 0 ? e.def.kw * LEVELS[e.lvl || 0].kw : e.def.kw || 0; }
   // Zutaten, die gerade verarbeitet werden
   inWork(e) { return !e.busy ? null : e.def.fuel ? null : RECIPES[e.rec]?.in || null; }
   refund(e) {
-    const c = { ...this.costAt(e.type, e.x, e.y) };
-    if (e.def.house) for (let t = 1; t <= e.tier; t++) for (const k in TIERS[t].cost) c[k] = (c[k] || 0) + TIERS[t].cost[k];
+    const c = this.fullCost(e.type, e.x, e.y, e);
     for (const k in c) if (k === 'taler') this.taler += c[k]; else this.stock[k] += c[k];
   }
   // rec: Aktion für Rückgängig sammeln
@@ -223,6 +257,7 @@ export class Game {
     if (e.item) c.item = e.item;
     if (e.rec) c.rec = e.rec;
     if (e.tier) c.tier = e.tier;
+    if (e.lvl) c.lvl = e.lvl;
     if (e.pop) c.pop = e.pop;
     if (e.paused) c.paused = true;
     return c;
@@ -230,10 +265,10 @@ export class Game {
   demolish(x, y, rec = null) {
     const e = this.at(x, y);
     if (!e || e.def.fixed) return false;
-    if (e.def.monument && this.stage > 0) return false;
+    if (e.def.monument && this.proj[e.def.monument].s > 0) return false;
     rec?.push({ op: 'del', type: e.type, x: e.x, y: e.y, d: e.d, cfg: this.cfgOf(e) });
     this.refund(e); this._remove(e);
-    if (e.def.monument) { for (const k in this.stageHave) this.stock[k] += this.stageHave[k]; this.stageHave = {}; }
+    if (e.def.monument) { const P = this.proj[e.def.monument]; for (const k in P.h) this.stock[k] += P.h[k]; P.h = {}; }
     // Kräne ohne Lager bleiben stehen und melden sich
     return true;
   }
@@ -242,11 +277,7 @@ export class Game {
   doUndo() {
     const rec = this.undo[this.undo.length - 1];
     if (!rec) return false;
-    const full = (a) => {
-      const c = { ...this.costAt(a.type, a.x, a.y) };
-      for (let t = 1; t <= (a.cfg.tier || 0); t++) for (const k in TIERS[t].cost) c[k] = (c[k] || 0) + TIERS[t].cost[k];
-      return c;
-    };
+    const full = (a) => this.fullCost(a.type, a.x, a.y, a.cfg);
     const dels = rec.filter((a) => a.op === 'del').reverse(), need = {};
     for (const a of dels) { const c = full(a); for (const k in c) need[k] = (need[k] || 0) + c[k]; }
     for (const a of rec) if (a.op === 'add') { const e = this.at(a.x, a.y); if (e) { const c = this.costAt(e.type, e.x, e.y); for (const k in c) if (need[k]) need[k] -= c[k]; } }
@@ -517,7 +548,7 @@ export class Game {
   inMax(e, k) {
     if (e.def.fuel) return k === e.def.fuel ? 10 : 0;
     const r = e.rec && RECIPES[e.rec];
-    return r && r.in[k] ? Math.max(4, r.in[k] * 3) : 0;
+    return r && r.in[k] ? Math.max(4, r.in[k] * (e.lvl > 1 ? 5 : 3)) : 0;
   }
 
   tick() {
@@ -603,7 +634,7 @@ export class Game {
         if (m.out[k] < 1) { delete m.out[k]; continue; }
         for (let i = 0; i < m.front.length; i++) {
           const f = m.front[(i + (m.rr || 0)) % m.front.length], t = this.at(f[0], f[1]);
-          if (t && t !== m && this.canTake(t, m.d) && this.give(t, k, m.d)) { m.out[k]--; m.oc = 0.12; m.rr = (m.rr || 0) + i; break; }
+          if (t && t !== m && this.canTake(t, m.d) && this.give(t, k, m.d)) { m.out[k]--; m.oc = 0.12 / LEVELS[m.lvl || 0].f; m.rr = (m.rr || 0) + i; break; }
         }
         break;
       }
@@ -612,14 +643,15 @@ export class Game {
     let sp = this.workF;
     if (def.kw > 0) { if (!m.net) { m.st = 'nopole'; m.eff = 0; return; } sp *= m.net.f; if (m.net.f < 0.02) { m.st = 'nopower'; m.eff = 0; return; } }
     if (this.stage >= STAGES.length) sp *= 1.25;
+    const lf = LEVELS[m.lvl || 0].f;
     if (def.extract) {
       const kind = def.extract === 'erz' ? m.ore : def.extract === 'wald' ? 'holz' : def.extract;
       if (!kind || !m.f) { m.st = 'noinput'; m.miss = 'baum'; m.eff = 0; return; }
       const held = m.out[kind] || 0;
-      if (held >= 5) { m.st = 'blocked'; m.eff = 0; return; }
+      if (held >= 5 + 3 * (m.lvl || 0)) { m.st = 'blocked'; m.eff = 0; return; }
       const b = def.extract === 'erz' || def.extract === 'wald' ? this.mineB : this.farmB;
       m.eff = sp * m.f; m.st = sp < 0.5 ? (this.workF < 0.5 ? 'noworkers' : 'lowpower') : 'ok';
-      m.prog += (dt * sp * m.f * (1 + b)) / def.t;
+      m.prog += (dt * sp * lf * m.f * (1 + b)) / def.t;
       if (m.prog >= 1) { m.prog -= 1; m.out[kind] = held + 1; this.note(kind, 1); m.count = (m.count || 0) + 1; }
       return;
     }
@@ -642,17 +674,16 @@ export class Game {
       m.busy = true;
     }
     m.eff = sp; m.st = sp < 0.5 ? (this.workF < 0.5 ? 'noworkers' : 'lowpower') : 'ok';
-    m.prog += (dt * sp * (1 + this.craftB)) / r.t;
+    m.prog += (dt * sp * lf * (1 + this.craftB)) / r.t;
     if (m.prog >= 1) {
-      m.prog -= 1; m.busy = false;
-      if (m.prog > 0.5) m.prog = 0;
+      m.prog = Math.min(m.prog - 1, 0.5); m.busy = false;
       for (const k in r.out) { m.out[k] = (m.out[k] || 0) + r.out[k]; this.note(k, r.out[k]); this.madeTotal += r.out[k]; }
       m.count = (m.count || 0) + 1;
     }
   }
 
   get mineB() { return this._b.mine; } get farmB() { return this._b.farm; } get craftB() { return this._b.craft; } get kranB() { return this._b.kran; }
-  get _b() { return this.__b || (this.__b = { mine: this.bonus('mine'), farm: this.bonus('farm'), craft: this.bonus('craft'), kran: this.bonus('kran'), taler: this.bonus('taler') }); }
+  get _b() { return this.__b || (this.__b = { mine: this.bonus('mine'), farm: this.bonus('farm'), craft: this.bonus('craft'), kran: this.bonus('kran'), taler: this.bonus('taler'), lab: this.bonus('lab'), post: this.bonus('post'), ship: this.bonus('ship') }); }
 
   second() {
     this.wind = 0.62 + 0.25 * Math.sin(this.time / 47) + 0.13 * Math.sin(this.time / 19 + 2);
@@ -667,7 +698,7 @@ export class Game {
         if (g.def.fuel) { g.now = g.busy || (g.inp[g.def.fuel] || 0) > 0 ? kw * Math.min(1, 0.4 + this.workF) : 0; burn += g.now; }
         else { g.now = kw * (g.def.wind ? this.wind : 1); made += g.now; g.eff = g.def.wind ? this.wind : 1; g.st = 'ok'; }
       }
-      for (const u of n.use) if (!u.paused && (u.def.service || u.st !== 'norecipe')) need += u.def.kw * (u.def.service || u.st === 'ok' || u.st === 'lowpower' || u.st === 'nopower' || u.st === 'noworkers' || u.busy ? 1 : 0.1);
+      for (const u of n.use) if (!u.paused && (u.def.service || u.st !== 'norecipe')) need += this.kwOf(u) * (u.def.service || u.st === 'ok' || u.st === 'lowpower' || u.st === 'nopower' || u.st === 'noworkers' || u.busy ? 1 : 0.1);
       if (aurora) made += 5000;
       const load = burn ? Math.max(0, Math.min(1, (need - made) / burn)) : 0;
       for (const g of n.gen) if (g.def.fuel) g.load = load;
@@ -676,7 +707,7 @@ export class Game {
     }
     // Arbeitskräfte
     let jobs = 0;
-    for (const e of this.ents.values()) if (e.def.w && !e.paused && !(e.def.recipes && !e.rec)) jobs += e.def.w;
+    for (const e of this.ents.values()) if (e.def.w && !e.paused && !(e.def.recipes && !e.rec)) jobs += this.workersOf(e);
     this.jobs = jobs;
     // Die ersten 25 Kräfte stellt das Kontor.
     this.workers = 25 + Math.floor(this.pop);
@@ -684,17 +715,19 @@ export class Game {
     this.settle();
     this.lab();
     this.harbor();
+    this.voyages();
     this.monument();
     this.goals();
     this.stats();
   }
   spend(k, n) { const u = Math.min(this.stock[k], n); this.stock[k] -= u; this.flow.out[k] += u; return u; }
   settle() {
-    const need = {}, tierPop = [0, 0, 0, 0];
+    const need = {}, tierPop = TIERS.map(() => 0), wish = {};
     this.pop = 0;
     for (const h of this.houses) {
       tierPop[h.tier] += h.pop; this.pop += h.pop;
       if (h.sv?.markt) for (const k in TIERS[h.tier].needs) need[k] = (need[k] || 0) + (TIERS[h.tier].needs[k] * h.pop) / 60;
+      if (h.sv?.markt) for (const k in TIERS[h.tier].lux) wish[k] = (wish[k] || 0) + (TIERS[h.tier].lux[k] * h.pop) / 60;
     }
     this.tierPop = tierPop;
     this.need = need;
@@ -708,6 +741,14 @@ export class Game {
       const f = this.needF[k] ?? 0.5;
       this.needF[k] = f + ((ok ? 1 : 0) - f) * 0.06;
     }
+    // Extrawünsche nehmen nur, was über dem Bedarf da ist
+    this.wish = wish; this.wishF = this.wishF || {}; this.wishDebt = this.wishDebt || {};
+    for (const k in wish) {
+      this.wishDebt[k] = Math.min(3, (this.wishDebt[k] || 0) + wish[k]);
+      const whole = Math.floor(this.wishDebt[k]), have = this.stock[k] > 20;
+      if (whole) { if (have) this.spend(k, whole); this.wishDebt[k] -= whole; }
+      this.wishF[k] = (this.wishF[k] || 0) + ((have ? 1 : 0) - (this.wishF[k] || 0)) * 0.06;
+    }
     let tax = 0, sum = 0, w = 0;
     for (const h of this.houses) {
       const T = TIERS[h.tier];
@@ -718,7 +759,8 @@ export class Game {
       h.sat += (target - h.sat) * 0.1;
       const goal = T.cap * Math.min(1, 0.35 + 0.75 * h.sat);
       h.pop += Math.max(-0.1, Math.min(0.25, goal - h.pop));
-      tax += (h.pop * T.tax * (0.4 + 0.6 * h.sat)) / 60;
+      let lx = 1; if (h.sv?.markt) for (const k in T.lux) lx += 0.1 * (this.wishF[k] || 0);
+      h.lx = lx; tax += (h.pop * T.tax * lx * (0.4 + 0.6 * h.sat)) / 60;
       sum += h.sat * h.pop; w += h.pop;
     }
     this.happy = w ? sum / w : 1;
@@ -732,8 +774,9 @@ export class Game {
   // ---------- Forschung ----------
   techCost(t) { const f = TECHS[t].inf ? 1 + (this.techs[t] || 0) * 0.5 : 1; const c = {}; for (const k in TECHS[t].c) c[k] = Math.round(TECHS[t].c[k] * f); return c; }
   techUnits(t) { return Math.max(...Object.values(this.techCost(t))); }
-  techOpen(t) { return (TECHS[t].inf || !this.techs[t]) && (TECHS[t].r || []).every((r) => this.techs[r]); }
+  techOpen(t) { return (TECHS[t].inf || !this.techs[t]) && (!TECHS[t].proj || this.projDone(TECHS[t].proj)) && (TECHS[t].r || []).every((r) => this.techs[r]); }
   startResearch(t) {
+    if (this.techGate(t)) return false;
     if (!this.techOpen(t)) {
       // Voraussetzungen mit einreihen
       const add = (x) => { if (this.techs[x] || this.queue.includes(x) || this.research === x) return; (TECHS[x].r || []).forEach(add); this.queue.push(x); };
@@ -742,6 +785,8 @@ export class Game {
     else this.queue.push(t);
     if (!this.research) this.nextResearch();
   }
+  // Fehlt für t oder eine Vorstufe noch ein großes Bauwerk? Liefert dessen Kennung.
+  techGate(t) { if (this.techs[t] && !TECHS[t].inf) return null; const T = TECHS[t]; if (T.proj && !this.projDone(T.proj)) return T.proj; for (const r of T.r || []) { const p = this.techGate(r); if (p) return p; } return null; }
   cancelResearch(t) {
     if (this.research === t) { this.resSaved = { ...(this.resSaved || {}), [t]: this.resProg }; this.research = null; this.nextResearch(); } else this.queue = this.queue.filter((q) => q !== t);
     // Was auf dem Abgebrochenen aufbaut, fällt mit heraus
@@ -758,11 +803,12 @@ export class Game {
   }
   lab() {
     let labs = 0;
-    for (const l of this.labs) { l.st = l.paused ? 'paused' : 'ok'; l.eff = 0; if (!l.paused) labs++; }
+    for (const l of this.labs) { l.st = l.paused ? 'paused' : 'ok'; l.eff = 0; if (!l.paused) labs += l.def.lab * (l.def.kw ? l.net?.f || 0 : 1); if (l.def.kw && !l.net && !l.paused) l.st = 'nopole'; }
+    this.labN = labs;
     this.labState = !labs ? 'none' : !this.research ? 'idle' : 'ok';
     if (!labs || !this.research) return;
     const t = this.research, c = this.techCost(t), U = this.techUnits(t);
-    this.labAcc = (this.labAcc || 0) + (labs * this.workF * (this.stage >= STAGES.length ? 1.25 : 1)) / LAB_T;
+    this.labAcc = (this.labAcc || 0) + (labs * this.workF * (1 + this._b.lab) * (this.stage >= STAGES.length ? 1.25 : 1)) / LAB_T;
     while (this.labAcc >= 1 && this.research === t) {
       const u = this.resProg, use = {};
       for (const k in c) { const n = Math.floor(((u + 1) * c[k]) / U) - Math.floor((u * c[k]) / U); if (n) use[k] = n; }
@@ -779,7 +825,7 @@ export class Game {
     }
     for (const l of this.labs) if (!l.paused) l.eff = this.workF;
   }
-  labSpeed() { return (this.labs?.filter((l) => !l.paused).length || 0) * this.workF / LAB_T; }
+  labSpeed() { return ((this.labN || 0) * this.workF * (1 + this._b.lab) * (this.stage >= STAGES.length ? 1.25 : 1)) / LAB_T; }
 
   // ---------- Handel ----------
   hasHarbor() { let h = null; for (const e of this.ents.values()) if (e.def.harbor) { if (!e.paused) return e; h = h || e; } return h; }
@@ -795,6 +841,65 @@ export class Game {
     const packs = PACKS.filter((p) => this.made[p] > 0);
     if (this.rand() < 0.35 && packs.length) { const p = packs[packs.length - 1]; o.extra = { [p]: Math.max(2, Math.round((o.taler * 0.35) / ITEMS[p].p)) }; }
     return o;
+  }
+  shipRoom() { return 40 + this.fameLevel() * 10 + this._b.ship; }
+
+  // ---------- Expeditionen und Außenposten ----------
+  expSlots() { return 1 + this.bonus('exp'); }
+  expInfo(x) {
+    const X = EXPEDITIONS[x], s = this.exp.ships.find((q) => q.id === x);
+    if (s) return { st: 'fahrt', left: X.min * 60 - s.t, f: s.t / (X.min * 60) };
+    if (this.exp.done[x]) return { st: 'da' };
+    if (!this.hasTech(X.tech)) return { st: 'zu', why: `Erforsche zuerst „${TECHS[X.tech].n}“` };
+    if (X.need && !this.exp.done[X.need]) return { st: 'zu', why: `Zuerst: ${EXPEDITIONS[X.need].n}` };
+    return { st: 'frei' };
+  }
+  sail(x) {
+    if (this.expInfo(x).st !== 'frei' || !this.hasHarbor()) return { ok: false, why: 'Gerade nicht möglich' };
+    if (this.exp.ships.length >= this.expSlots()) return { ok: false, why: 'Alle Expeditionsschiffe sind unterwegs' };
+    const c = EXPEDITIONS[x].c;
+    if (!this.has(c)) return { ok: false, why: 'cost', missing: this.missing(c) };
+    this.pay(c); this.exp.ships.push({ id: x, t: 0 });
+    return { ok: true };
+  }
+  postCost(x) { const l = this.exp.posts[x] || 1, c = EXPEDITIONS[x].c, o = {}; for (const k in c) o[k] = Math.round(c[k] * (0.6 + 0.4 * l)); return o; }
+  postUp(x) {
+    const l = this.exp.posts[x];
+    if (!l || l >= 10) return { ok: false, why: 'Größer geht es nicht' };
+    const c = this.postCost(x);
+    if (!this.has(c)) return { ok: false, why: 'cost', missing: this.missing(c) };
+    this.pay(c); this.exp.posts[x]++;
+    return { ok: true };
+  }
+  postRate(x) { return EXPEDITIONS[x].post.rate * (this.exp.posts[x] || 0) * (1 + this._b.post); }
+  voyages() {
+    for (const s of [...this.exp.ships]) {
+      const X = EXPEDITIONS[s.id];
+      if (++s.t < X.min * 60) continue;
+      this.exp.ships.splice(this.exp.ships.indexOf(s), 1);
+      this.exp.done[s.id] = 1; this.__b = null; this.topoDirty = true;
+      if (X.post) this.exp.posts[s.id] = 1;
+      for (const k in X.r) if (k === 'taler') this.taler += X.r[k]; else this.stock[k] += X.r[k];
+      this.emit('exp', s.id);
+    }
+    // Außenposten liefern über den Hafen. Ohne Versorgung kommt nur ein Viertel.
+    this.postAcc = this.postAcc || {}; this.postF = this.postF || {};
+    const open = this.harborE && !this.harborE.paused;
+    for (const x in this.exp.posts) {
+      const P = EXPEDITIONS[x].post, l = this.exp.posts[x], A = this.postAcc[x] = this.postAcc[x] || {};
+      if (!open || this.stock[P.k] >= this.capVal) { this.postF[x] = 0; continue; }
+      let ok = 1;
+      for (const k in P.up) {
+        A[k] = Math.min(20, (A[k] || 0) + (P.up[k] * l) / 60);
+        const n = Math.floor(A[k]);
+        if (n) { const u = this.spend(k, Math.min(n, Math.floor(this.stock[k]))); A[k] -= u; }
+        if (A[k] >= 1) { ok = 0.25; this.postMiss = { ...this.postMiss, [x]: k }; }
+      }
+      this.postF[x] = ok;
+      A.out = (A.out || 0) + (this.postRate(x) * ok) / 60;
+      const n = Math.min(Math.floor(A.out), Math.ceil(this.capVal - this.stock[P.k]));
+      if (n > 0) { A.out -= n; this.stock[P.k] += n; this.note(P.k, n); }
+    }
   }
   deliver(id) {
     const i = this.orders.findIndex((o) => o.id === id), o = this.orders[i];
@@ -826,7 +931,7 @@ export class Game {
     this.ship = (this.ship + 1) % 60;
     if (this.ship === 30) {
       let sum = 0; const log = {};
-      let room = 40 + this.fameLevel() * 10;
+      let room = this.shipRoom();
       for (const k in this.sell) {
         const n = Math.min(room, Math.floor(this.stock[k] - this.sell[k]));
         if (n > 0) { this.spend(k, n); const v = n * ITEMS[k].p * (1 + this._b.taler); sum += v; log[k] = n; room -= n; }
@@ -835,19 +940,22 @@ export class Game {
     }
   }
   monument() {
-    let m = null;
-    for (const e of this.ents.values()) if (e.def.monument) m = e;
-    this.monumentE = m;
-    if (!m) return;
-    m.st = 'ok'; m.eff = 1;
-    if (this.stage >= STAGES.length || this.monumentPaused) return;
-    const c = STAGES[this.stage].c;
-    let done = true;
-    for (const k in c) {
-      const h = this.stageHave[k] || 0;
-      if (h < c[k]) { const u = this.spend(k, Math.min(3, c[k] - h, Math.floor(this.stock[k]))); this.stageHave[k] = h + u; if (h + u < c[k]) done = false; }
+    this.monumentE = null; this.monE = {};
+    for (const e of this.ents.values()) {
+      const id = e.def.monument;
+      if (!id) continue;
+      const P = this.proj[id], S = PROJECTS[id].stages;
+      this.monE[id] = e; if (id === 'nordlicht') this.monumentE = e;
+      e.st = 'ok'; e.eff = 1;
+      if (P.s >= S.length || P.p) continue;
+      const c = S[P.s].c;
+      let done = true;
+      for (const k in c) {
+        const h = P.h[k] || 0;
+        if (h < c[k]) { const u = this.spend(k, Math.min(Math.max(3, Math.ceil(c[k] / 150)), c[k] - h, Math.floor(this.stock[k]))); P.h[k] = h + u; if (h + u < c[k]) done = false; }
+      }
+      if (done) { P.s++; P.h = {}; this.__b = null; this.topoDirty = true; this.structure++; this.emit('stage', { id, s: P.s }); }
     }
-    if (done) { this.stage++; this.stageHave = {}; this.structure++; this.emit('stage', this.stage); }
   }
 
   // ---------- Ziele ----------
@@ -860,7 +968,10 @@ export class Game {
     if (q.t === 'tier') return [this.houses.filter((h) => h.tier >= q.k).length, q.v];
     if (q.t === 'power') return [Math.floor(this.powerMade), q.v];
     if (q.t === 'trade') return [this.trades, q.v];
-    if (q.t === 'stage') return [this.stage, q.v];
+    if (q.t === 'stage') return [this.proj[q.p].s, q.v];
+    if (q.t === 'level') return [this.machines.filter((e) => e.lvl >= q.k).length, q.v];
+    if (q.t === 'exp') return [Object.keys(this.exp.done).length, q.v];
+    if (q.t === 'post') return [this.exp.posts[q.k] || 0, q.v];
     return [0, 1];
   }
   goals() {
@@ -898,7 +1009,7 @@ export class Game {
       if (!e || seen.has(e.id) || e.def.fixed || e.def.unique) continue;
       seen.add(e.id);
       if (e.x < L || e.y < T || e.x + e.def.s - 1 > R || e.y + e.def.s - 1 > B) continue;
-      const c = this.cfgOf(e); delete c.tier; delete c.pop;
+      const c = this.cfgOf(e); delete c.tier; delete c.pop; delete c.lvl;
       list.push({ type: e.type, x: e.x - L, y: e.y - T, d: e.d, cfg: c });
     }
     return { w: R - L + 1, h: B - T + 1, list };
@@ -930,7 +1041,7 @@ export class Game {
       if (e.d) o.d = e.d;
       if (e.items?.length) o.i = e.items.map((i) => [ITEM_IDS.indexOf(i.k), +i.p.toFixed(2), i.f]);
       if (e.q?.length) o.q = e.q.map((i) => [ITEM_IDS.indexOf(i.k), i.f]);
-      for (const k of ['item', 'rec', 'tier', 'paused', 'busy', 'count']) if (e[k]) o[k] = e[k];
+      for (const k of ['item', 'rec', 'lvl', 'tier', 'paused', 'busy', 'count']) if (e[k]) o[k] = e[k];
       if (e.pop) o.pop = +e.pop.toFixed(1);
       if (e.def.house) o.sat = +e.sat.toFixed(2);
       if (e.prog) o.p = +e.prog.toFixed(2);
@@ -938,7 +1049,7 @@ export class Game {
       if (e.out && Object.keys(e.out).length) o.out = e.out;
       ents.push(o);
     }
-    const s = { v: SAVE_VERSION, at: Date.now(), seed: this.seed, cut, ents, land: [...this.land] };
+    const s = { v: SAVE_VERSION, qv: 2, at: Date.now(), seed: this.seed, cut, ents, land: [...this.land] };
     for (const k of PLAIN) s[k] = this[k];
     s.stock = nonzero(this.stock); s.made = nonzero(this.made);
     s.rates = { net: Object.fromEntries(ITEM_IDS.map((k) => [k, +(this.rates.in[k] - this.rates.out[k]).toFixed(2)]).filter((a) => a[1])), taler: this.taxRate * 60 };
@@ -959,15 +1070,20 @@ export class Game {
     g.queue = g.queue.filter((k) => TECHS[k]);
     g.series = g.series.filter((o) => Array.isArray(o?.s));
     g.orders = g.orders.filter((o) => o && ITEMS[o.k] && num(o.n, 0) > 0 && num(o.taler, -1) >= 0);
-    for (const o of ['sell', 'needF', 'stageHave']) g[o] = items(g[o]);
+    for (const o of ['sell', 'needF', 'stageHave', 'wishF']) g[o] = items(g[o]);
     g.stage = Math.max(0, Math.min(STAGES.length, g.stage | 0)); g.quest = Math.max(0, g.quest | 0);
+    // Vor dem großen Ausbau gab es weniger Aufgaben: weiter bei derselben, nicht bei derselben Nummer
+    if (s.qv !== 2) { let n = g.quest; g.quest = 0; while (g.quest < QUESTS.length && n > 0) { if (!QUESTS[g.quest].neu) n--; g.quest++; } }
+    for (const p in PROJECTS) { const q = g.proj[p] || {}; g.proj[p] = { s: Math.max(0, Math.min(PROJECTS[p].stages.length, q.s | 0)), h: items(q.h), p: !!q.p }; }
+    const X = s.exp || {}, own = (o) => Object.fromEntries(Object.entries(kind(o) === 'object' ? o : {}).filter(([k, v]) => EXPEDITIONS[k] && num(v, 0) > 0));
+    g.exp = { ships: (Array.isArray(X.ships) ? X.ships : []).filter((q) => EXPEDITIONS[q?.id]).map((q) => ({ id: q.id, t: num(q.t, 0) })), done: own(X.done), posts: Object.fromEntries(Object.entries(own(X.posts)).filter(([k]) => EXPEDITIONS[k].post).map(([k, v]) => [k, Math.min(10, v | 0)])) };
     g.stock = { ...zero(), ...items(s.stock) }; g.made = { ...zero(), ...items(s.made) };
     for (const o of s.ents) {
       const B = o && BUILDINGS[o.t];
       if (!B || !inMap(o.x, o.y) || !inMap(o.x + B.s - 1, o.y + B.s - 1) || g.overlaps(o.x | 0, o.y | 0, B.s)) continue;
       o.tier = Math.max(0, Math.min(TIERS.length - 1, o.tier | 0)); o.pop = num(o.pop, 0); o.d = (o.d | 0) & 3;
       if (!ITEMS[o.item]) o.item = null;
-      const e = g._add(o.t, o.x, o.y, o.d || 0, { item: o.item, rec: o.rec, tier: o.tier, pop: o.pop, paused: o.paused });
+      const e = g._add(o.t, o.x, o.y, o.d || 0, { item: o.item, rec: o.rec, tier: o.tier, lvl: Math.max(0, Math.min(LEVELS.length - 1, o.lvl | 0)), pop: o.pop, paused: o.paused });
       if (o.i && e.items) e.items = o.i.filter((i) => ITEM_IDS[i[0]]).map((i) => ({ k: ITEM_IDS[i[0]], p: i[1], q: i[1], f: i[2] }));
       if (o.q && e.q) e.q = o.q.filter((i) => ITEM_IDS[i[0]]).map((i) => ({ k: ITEM_IDS[i[0]], f: i[1], t: 0 }));
       if (o.sat !== undefined) e.sat = num(o.sat, 0.5);
@@ -1007,7 +1123,7 @@ export class Game {
     return { min: Math.round(min), taler: t, got };
   }
 }
-const PLAIN = ['time', 'taler', 'madeTotal', 'landBought', 'techs', 'research', 'queue', 'resProg', 'resSaved', 'quest', 'feats', 'trades', 'fame', 'orders', 'nextOrder', 'ship', 'sell', 'stage', 'stageHave', 'monumentPaused', 'series', 'needF'];
+const PLAIN = ['proj', 'exp', 'wishF', 'time', 'taler', 'madeTotal', 'landBought', 'techs', 'research', 'queue', 'resProg', 'resSaved', 'quest', 'feats', 'trades', 'fame', 'orders', 'nextOrder', 'ship', 'sell', 'stage', 'stageHave', 'monumentPaused', 'series', 'needF'];
 const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
 const kind = (v) => (v === null || v === undefined ? 'leer' : Array.isArray(v) ? 'liste' : typeof v === 'number' && !Number.isFinite(v) ? 'leer' : typeof v);
 const items = (o) => Object.fromEntries(Object.entries(kind(o) === 'object' ? o : {}).filter(([k, v]) => ITEMS[k] && num(v, -1) >= 0));

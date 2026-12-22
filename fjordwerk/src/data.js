@@ -7,7 +7,7 @@ export const PARCEL = 16;
 export const DX = [1, 0, -1, 0]; // 0 rechts, 1 unten, 2 links, 3 oben
 export const DY = [0, 1, 0, -1];
 export const BELT_SPACING = 0.4;
-export const BELT_SPEED = { band: 1, band2: 2, band3: 3.5 };
+export const BELT_SPEED = { band: 1, band2: 2, band3: 3.5, band4: 6 };
 export const TREE_RADIUS = 5;
 
 // g = Gruppe in den Listen, p = Grundpreis in Talern
@@ -47,9 +47,38 @@ export const ITEMS = {
   messgeraet: { n: 'Messgeräte', g: 'Wissen', c: 0xc9a13b, p: 26 },
   prototyp: { n: 'Prototypen', g: 'Wissen', c: 0x4f86b8, p: 110 },
   probe: { n: 'Lichtproben', g: 'Wissen', c: 0x8b6fc9, p: 150 },
+  // Neues immer hinten anfügen: Spielstände merken sich Waren auf Bändern nach ihrer Nummer
+  oel: { n: 'Erdöl', g: 'Rohstoffe', c: 0x2b2438, p: 4 },
+  eis: { n: 'Gletschereis', g: 'Rohstoffe', c: 0xd6f1f7, p: 5 },
+  silber: { n: 'Silber', g: 'Rohstoffe', c: 0xd5dbe2, p: 8 },
+  titanerz: { n: 'Titanerz', g: 'Rohstoffe', c: 0x6d6a86, p: 8 },
+  milch: { n: 'Milch', g: 'Versorgung', c: 0xf7f5ee, p: 3 },
+  beeren: { n: 'Beeren', g: 'Versorgung', c: 0x7c3a78, p: 3 },
+  kaffee: { n: 'Kaffee', g: 'Versorgung', c: 0x5a3a26, p: 12 },
+  kaese: { n: 'Käse', g: 'Versorgung', c: 0xf0c64e, p: 9 },
+  marmelade: { n: 'Marmelade', g: 'Versorgung', c: 0xa8325a, p: 11 },
+  moebel: { n: 'Möbel', g: 'Versorgung', c: 0xb27a48, p: 34 },
+  fahrrad: { n: 'Fahrräder', g: 'Versorgung', c: 0x3f8f7a, p: 70 },
+  telefon: { n: 'Telefone', g: 'Versorgung', c: 0xb03a34, p: 75 },
+  computer: { n: 'Rechner', g: 'Versorgung', c: 0xcfc8b4, p: 260 },
+  kunststoff: { n: 'Kunststoff', g: 'Baustoffe', c: 0xe7e2d0, p: 10 },
+  titan: { n: 'Titan', g: 'Baustoffe', c: 0x9fa6bd, p: 26 },
+  gummi: { n: 'Gummi', g: 'Bauteile', c: 0x3a3b40, p: 10 },
+  treibstoff: { n: 'Treibstoff', g: 'Bauteile', c: 0xc8542e, p: 9 },
+  silizium: { n: 'Silizium', g: 'Bauteile', c: 0x59606e, p: 14 },
+  prozessor: { n: 'Prozessoren', g: 'Bauteile', c: 0x2f6f63, p: 60 },
+  solarzelle: { n: 'Solarzellen', g: 'Bauteile', c: 0x27457f, p: 55 },
+  turbine: { n: 'Turbinen', g: 'Bauteile', c: 0xb9c3cc, p: 190 },
+  rumpf: { n: 'Rumpfteile', g: 'Bauteile', c: 0xdedccf, p: 130 },
+  laser: { n: 'Laser', g: 'Bauteile', c: 0xd8485a, p: 170 },
+  supraleiter: { n: 'Supraleiter', g: 'Bauteile', c: 0x6fb6e6, p: 60 },
+  sternkern: { n: 'Sternkerne', g: 'Bauteile', c: 0xffe9a0, p: 1100 },
+  rezeptur: { n: 'Rezepturen', g: 'Wissen', c: 0x4fa88e, p: 50 },
+  flugbuch: { n: 'Flugbücher', g: 'Wissen', c: 0x3d6fa8, p: 330 },
+  sternkarte: { n: 'Sternkarten', g: 'Wissen', c: 0x2c2f6b, p: 430 },
 };
 export const ITEM_IDS = Object.keys(ITEMS);
-export const PACKS = ['skizze', 'messgeraet', 'prototyp', 'probe'];
+export const PACKS = ['skizze', 'messgeraet', 'prototyp', 'probe', 'rezeptur', 'flugbuch', 'sternkarte'];
 
 // Bodenschätze auf der Karte
 export const ORES = ['', 'stein', 'eisenerz', 'kupfererz', 'kohle', 'sand', 'kristall', 'quelle'];
@@ -84,6 +113,28 @@ export const RECIPES = {
   linse: { in: { glas: 2, kristall: 2 }, out: { linse: 1 }, t: 6, tech: 'optik' },
   probe: { in: { linse: 1, akku: 1 }, out: { probe: 1 }, t: 8, tech: 'optik' },
   kern: { in: { linse: 2, akku: 2, motor: 1 }, out: { kern: 1 }, t: 12, tech: 'nordlicht' },
+  kaese: { in: { milch: 3 }, out: { kaese: 2 }, t: 4, tech: 'viehzucht' },
+  marmelade: { in: { beeren: 2, glas: 1 }, out: { marmelade: 2 }, t: 4, tech: 'beeren' },
+  moebel: { in: { bretter: 4, stoff: 1, eisen: 1 }, out: { moebel: 1 }, t: 6 },
+  treibstoff: { in: { oel: 3 }, out: { treibstoff: 2 }, t: 3 },
+  kunststoff: { in: { oel: 2, kohle: 1 }, out: { kunststoff: 2 }, t: 4, tech: 'kunststoff' },
+  gummi: { in: { oel: 2, holz: 1 }, out: { gummi: 2 }, t: 4, tech: 'gummi' },
+  rezeptur: { in: { kunststoff: 2, gummi: 1, glas: 1 }, out: { rezeptur: 1 }, t: 8, tech: 'chemie' },
+  fahrrad: { in: { stahl: 1, zahnrad: 1, gummi: 2 }, out: { fahrrad: 1 }, t: 6, tech: 'fahrrad' },
+  telefon: { in: { kunststoff: 2, schaltkreis: 1, draht: 2 }, out: { telefon: 1 }, t: 6, tech: 'telefon' },
+  titan: { in: { titanerz: 2, kohle: 1 }, out: { titan: 1 }, t: 3 },
+  l_stahl: { in: { eisen: 4, kohle: 1 }, out: { stahl: 4 }, t: 4 },
+  silizium: { in: { sand: 3, kohle: 1 }, out: { silizium: 1 }, t: 3 },
+  prozessor: { in: { silizium: 2, silber: 1, kunststoff: 1 }, out: { prozessor: 1 }, t: 8, tech: 'prozessor' },
+  solarzelle: { in: { silizium: 2, glas: 1, silber: 1 }, out: { solarzelle: 1 }, t: 6, tech: 'solar' },
+  supraleiter: { in: { silber: 2, eis: 3, kupfer: 2 }, out: { supraleiter: 1 }, t: 6, tech: 'supraleiter' },
+  laser: { in: { linse: 1, prozessor: 1, kristall: 1 }, out: { laser: 1 }, t: 8, tech: 'laser' },
+  turbine: { in: { stahl: 4, motor: 1, titan: 2 }, out: { turbine: 1 }, t: 10, tech: 'turbine' },
+  rumpf: { in: { titan: 3, kunststoff: 2, stoff: 1 }, out: { rumpf: 1 }, t: 8, tech: 'rumpf' },
+  computer: { in: { prozessor: 2, kunststoff: 2, lampe: 1 }, out: { computer: 1 }, t: 8, tech: 'computer' },
+  flugbuch: { in: { turbine: 1, telefon: 1, treibstoff: 2 }, out: { flugbuch: 1 }, t: 10, tech: 'flugschule' },
+  sternkarte: { in: { laser: 1, supraleiter: 1, solarzelle: 1 }, out: { sternkarte: 1 }, t: 12, tech: 'sternkarte' },
+  sternkern: { in: { kern: 1, laser: 2, supraleiter: 4, turbine: 1 }, out: { sternkern: 1 }, t: 20, tech: 'sternkern' },
 };
 
 export const CATS = [
@@ -102,10 +153,12 @@ export const BUILDINGS = {
   band: { n: 'Förderband', cat: 'transport', s: 1, belt: true, cost: { taler: 1 }, d: 'Bewegt Waren. Ziehen baut eine ganze Strecke, Kreuzungen entstehen von selbst.' },
   band2: { n: 'Schnellband', cat: 'transport', s: 1, belt: true, tech: 'schnellband', cost: { taler: 2, zahnrad: 1 }, d: 'Doppelt so schnell. Über alte Bänder ziehen, um sie zu ersetzen.' },
   band3: { n: 'Expressband', cat: 'transport', s: 1, belt: true, tech: 'expressband', cost: { taler: 4, zahnrad: 1, stahl: 1 }, d: 'Fast dreimal so schnell wie das erste Band.' },
+  band4: { n: 'Magnetband', cat: 'transport', s: 1, belt: true, tech: 'magnetband', cost: { taler: 12, titan: 1 }, d: 'Schwebt fast. Rund fünfmal so schnell wie das erste Band.' },
   kreuz: { n: 'Kreuzung', cat: 'transport', s: 1, node: true, cost: { taler: 5 }, d: 'Zwei Bänder kreuzen sich, ohne sich zu mischen.' },
   verteiler: { n: 'Verteiler', cat: 'transport', s: 1, node: true, dir: true, tech: 'verteiler', cost: { taler: 10, bretter: 2 }, d: 'Teilt ein Band gleichmäßig auf bis zu drei Richtungen auf.' },
   sortierer: { n: 'Sortierer', cat: 'transport', s: 1, node: true, dir: true, filter: true, tech: 'verteiler', cost: { taler: 15, bretter: 2, eisen: 1 }, d: 'Die gewählte Ware fährt geradeaus, alles andere zur Seite.' },
   lager: { n: 'Lagerhaus', cat: 'transport', s: 3, store: 150, cost: { taler: 120, bretter: 25, quader: 15 }, d: 'Weitere Annahmestelle für das gemeinsame Lager. Erhöht den Platz je Ware um 150.' },
+  grosslager: { n: 'Speicherhalle', cat: 'transport', s: 4, store: 500, tech: 'grosslager', cost: { taler: 1500, beton: 60, stahl: 25 }, d: 'Annahmestelle mit viel mehr Platz. Erhöht das Lager je Ware um 500.' },
   kran: { n: 'Verladekran', cat: 'transport', s: 1, dir: true, filter: true, cost: { taler: 20, bretter: 4 }, d: 'Steht direkt am Kontor oder Lagerhaus. Vor einer Maschine lädt er von selbst, was sie braucht. Vor einem Band wählst du die Ware.' },
 
   holzfaeller: { n: 'Holzfäller', cat: 'rohstoff', s: 2, dir: true, w: 3, extract: 'wald', t: 2.5, cost: { taler: 30 }, d: 'Fällt und pflanzt Bäume im Umkreis von 5 Feldern. Je mehr Bäume, desto schneller.' },
@@ -113,7 +166,10 @@ export const BUILDINGS = {
   mine: { n: 'Mine', cat: 'rohstoff', s: 2, dir: true, w: 4, extract: 'erz', t: 2, cost: { taler: 45, bretter: 8 }, d: 'Fördert den Bodenschatz darunter. Volles Tempo, wenn alle vier Felder darauf liegen.' },
   farm: { n: 'Getreidefarm', cat: 'rohstoff', s: 3, dir: true, w: 4, extract: 'getreide', field: true, t: 2.5, tech: 'landwirtschaft', cost: { taler: 60, bretter: 12 }, d: 'Baut Getreide an. Braucht freie Wiese.' },
   schaeferei: { n: 'Schäferei', cat: 'rohstoff', s: 3, dir: true, w: 3, extract: 'wolle', field: true, t: 4, tech: 'schafzucht', cost: { taler: 60, bretter: 14 }, d: 'Schafe liefern Wolle. Braucht freie Wiese.' },
+  kuhweide: { n: 'Kuhweide', cat: 'rohstoff', s: 3, dir: true, w: 4, extract: 'milch', field: true, t: 2.5, tech: 'viehzucht', cost: { taler: 120, bretter: 20 }, d: 'Kühe geben Milch. Braucht freie Wiese.' },
+  beerengarten: { n: 'Beerengarten', cat: 'rohstoff', s: 3, dir: true, w: 4, extract: 'beeren', field: true, t: 2.5, tech: 'beeren', cost: { taler: 120, bretter: 16 }, d: 'Blaubeeren und Moltebeeren. Braucht freie Wiese.' },
   tiefbohrer: { n: 'Tiefbohrer', cat: 'rohstoff', s: 3, dir: true, w: 8, kw: 80, extract: 'erz', deep: true, t: 0.8, tech: 'tiefbau', cost: { taler: 400, stahl: 20, getriebe: 6, beton: 15 }, d: 'Fördert mehr als doppelt so viel wie eine Mine und erreicht als Einziger Polarkristall.' },
+  bohrinsel: { n: 'Bohrinsel', cat: 'rohstoff', s: 3, dir: true, w: 10, kw: 120, extract: 'oel', water: true, t: 1, tech: 'oel', cost: { taler: 2500, stahl: 60, beton: 40, motor: 6 }, d: 'Fördert Erdöl. Muss ganz im Wasser stehen. Bänder dürfen auch über Wasser laufen.' },
 
   saegewerk: { n: 'Sägewerk', cat: 'fertigung', s: 2, dir: true, w: 3, recipes: ['bretter'], cost: { taler: 40, bretter: 4 }, d: 'Sägt Stämme zu Brettern.' },
   steinmetz: { n: 'Steinmetz', cat: 'fertigung', s: 2, dir: true, w: 3, recipes: ['quader'], cost: { taler: 40, bretter: 8 }, d: 'Behaut Stein zu Quadern.' },
@@ -122,23 +178,39 @@ export const BUILDINGS = {
   muehle: { n: 'Mühle', cat: 'fertigung', s: 2, dir: true, w: 2, recipes: ['mehl'], tech: 'landwirtschaft', cost: { taler: 60, bretter: 12, quader: 6 }, d: 'Mahlt Getreide zu Mehl.' },
   baeckerei: { n: 'Bäckerei', cat: 'fertigung', s: 2, dir: true, w: 4, recipes: ['brot'], tech: 'landwirtschaft', cost: { taler: 70, bretter: 8, quader: 12 }, d: 'Bäckt Brot aus Mehl und Kohle.' },
   weberei: { n: 'Weberei', cat: 'fertigung', s: 2, dir: true, w: 4, recipes: ['stoff'], tech: 'schafzucht', cost: { taler: 70, bretter: 14 }, d: 'Webt Wolle zu Stoff.' },
+  feinkost: { n: 'Feinkosterei', cat: 'fertigung', s: 2, dir: true, w: 4, recipes: ['kaese', 'marmelade'], techs: ['viehzucht', 'beeren'], cost: { taler: 150, bretter: 14, quader: 14 }, d: 'Macht Käse aus Milch und Marmelade aus Beeren.' },
+  tischlerei: { n: 'Tischlerei', cat: 'fertigung', s: 2, dir: true, w: 5, recipes: ['moebel'], tech: 'tischlerei', cost: { taler: 180, bretter: 25, zahnrad: 4 }, d: 'Baut Möbel aus Brettern, Stoff und Eisen.' },
   fabrik: { n: 'Fabrik', cat: 'fertigung', s: 3, dir: true, w: 10, kw: 60, recipes: ['getriebe', 'konserve', 'beton', 'motor', 'schaltkreis', 'prototyp', 'radio', 'akku', 'linse', 'probe', 'kern'], tech: 'fabrik', cost: { taler: 250, quader: 30, eisen: 20, zahnrad: 8 }, d: 'Fertigt anspruchsvolle Waren. Braucht Strom.' },
   elektroofen: { n: 'Elektroofen', cat: 'fertigung', s: 2, dir: true, w: 4, kw: 50, recipes: ['e_eisen', 'e_kupfer', 'e_glas', 'e_stahl'], tech: 'elektroofen', cost: { taler: 300, stahl: 12, schaltkreis: 6, quader: 20 }, d: 'Schmilzt doppelt so schnell und spart die Heizkohle.' },
+  raffinerie: { n: 'Raffinerie', cat: 'fertigung', s: 3, dir: true, w: 12, kw: 250, recipes: ['treibstoff', 'kunststoff', 'gummi', 'rezeptur'], tech: 'oel', cost: { taler: 3000, stahl: 60, beton: 60, getriebe: 12 }, d: 'Macht aus Erdöl Treibstoff, Kunststoff, Gummi und chemische Rezepturen.' },
+  lichtbogen: { n: 'Lichtbogenofen', cat: 'fertigung', s: 3, dir: true, w: 10, kw: 500, recipes: ['titan', 'l_stahl'], tech: 'titan', cost: { taler: 6000, stahl: 80, beton: 60, schaltkreis: 20 }, d: 'Schmilzt Titan und kocht viermal so viel Stahl wie der alte Ofen.' },
+  reinraum: { n: 'Reinraum', cat: 'fertigung', s: 3, dir: true, w: 14, kw: 600, recipes: ['silizium', 'prozessor', 'solarzelle', 'supraleiter', 'laser'], tech: 'silizium', cost: { taler: 9000, titan: 20, kunststoff: 60, glas: 80, motor: 10 }, d: 'Staubfreie Fertigung für feinste Bauteile.' },
+  montage: { n: 'Montagehalle', cat: 'fertigung', s: 4, dir: true, w: 24, kw: 400, recipes: ['fahrrad', 'telefon', 'computer', 'turbine', 'rumpf', 'flugbuch', 'sternkarte', 'sternkern'], techs: ['fahrrad', 'telefon', 'turbine'], cost: { taler: 5000, stahl: 80, beton: 80, kunststoff: 30, motor: 8 }, d: 'Setzt große und feine Dinge zusammen, vom Fahrrad bis zum Sternkern.' },
 
-  haus: { n: 'Wohnhaus', cat: 'siedlung', s: 2, dir: true, house: true, cost: { taler: 40, bretter: 6 }, d: 'Bewohner zahlen Steuern und arbeiten in deinen Betrieben. Lässt sich dreimal aufwerten.' },
+  haus: { n: 'Wohnhaus', cat: 'siedlung', s: 2, dir: true, house: true, cost: { taler: 40, bretter: 6 }, d: 'Bewohner zahlen Steuern und arbeiten in deinen Betrieben. Lässt sich sechsmal aufwerten.' },
   markt: { n: 'Marktplatz', cat: 'siedlung', s: 2, service: 'markt', r: 10, w: 2, cost: { taler: 60, bretter: 10, quader: 5 }, d: 'Versorgt Häuser im Umkreis von 10 Feldern mit Waren aus dem Lager.' },
   schule: { n: 'Schule', cat: 'siedlung', s: 3, service: 'schule', r: 12, w: 6, tech: 'handwerker', cost: { taler: 200, bretter: 30, quader: 25 }, d: 'Handwerker wollen, dass ihre Kinder lernen.' },
   bad: { n: 'Badehaus', cat: 'siedlung', s: 3, service: 'bad', r: 12, w: 6, kw: 20, tech: 'ingenieure', cost: { taler: 500, quader: 50, glas: 25, stahl: 10 }, d: 'Heißes Wasser für Ingenieure. Braucht Strom.' },
   theater: { n: 'Theater', cat: 'siedlung', s: 3, service: 'theater', r: 14, w: 12, kw: 40, tech: 'visionaere', cost: { taler: 1500, beton: 50, stahl: 30, lampe: 25, stoff: 25 }, d: 'Abendprogramm für Visionäre. Braucht Strom.' },
-  akademie: { n: 'Akademie', cat: 'siedlung', s: 3, lab: true, w: 6, cost: { taler: 120, bretter: 20, quader: 15 }, d: 'Forscht mit Skizzen und anderem Wissen aus dem Lager. Mehrere Akademien forschen gemeinsam.' },
+  klinik: { n: 'Klinik', cat: 'siedlung', s: 3, service: 'klinik', r: 14, w: 14, kw: 80, tech: 'forscher', cost: { taler: 5000, beton: 80, glas: 60, kunststoff: 40 }, d: 'Forscher ziehen nur dorthin, wo jemand auf sie aufpasst. Braucht Strom.' },
+  bibliothek: { n: 'Bibliothek', cat: 'siedlung', s: 3, service: 'bibliothek', r: 15, w: 12, kw: 60, tech: 'luftfahrer', cost: { taler: 12000, beton: 100, moebel: 40, titan: 20 }, d: 'Karten, Reiseberichte und ein warmer Lesesaal für Luftfahrer. Braucht Strom.' },
+  planetarium: { n: 'Planetarium', cat: 'siedlung', s: 4, service: 'planetarium', r: 16, w: 20, kw: 200, tech: 'sternkundige', cost: { taler: 30000, titan: 60, laser: 6, prozessor: 20, beton: 150 }, d: 'Der Himmel für alle, auch bei Wolken. Braucht Strom.' },
+  akademie: { n: 'Akademie', cat: 'siedlung', s: 3, lab: 1, w: 6, cost: { taler: 120, bretter: 20, quader: 15 }, d: 'Forscht mit Skizzen und anderem Wissen aus dem Lager. Mehrere Akademien forschen gemeinsam.' },
+  universitaet: { n: 'Universität', cat: 'siedlung', s: 4, lab: 4, w: 24, kw: 150, tech: 'universitaet', cost: { taler: 9000, beton: 120, moebel: 30, kunststoff: 50 }, d: 'Forscht so viel wie vier Akademien. Braucht Strom.' },
   hafen: { n: 'Hafen', cat: 'siedlung', s: 3, dir: true, harbor: true, shore: true, w: 6, tech: 'handel', cost: { taler: 250, bretter: 40, quader: 20 }, d: 'Handelsschiffe bringen Aufträge, kaufen Überschuss und verkaufen Rohstoffe. Muss am Ufer stehen.' },
-  nordlicht: { n: 'Nordlichtwerk', cat: 'siedlung', s: 5, monument: true, w: 20, tech: 'nordlicht', unique: true, cost: { taler: 5000, beton: 100, stahl: 50 }, d: 'Das große Ziel: ein Turm, der das Nordlicht einfängt.' },
+  nordlicht: { n: 'Nordlichtwerk', cat: 'siedlung', s: 5, monument: 'nordlicht', w: 20, tech: 'nordlicht', unique: true, cost: { taler: 5000, beton: 100, stahl: 50 }, d: 'Das große Ziel: ein Turm, der das Nordlicht einfängt.' },
+  leuchtturm: { n: 'Leuchtturm', cat: 'siedlung', s: 2, monument: 'leuchtturm', shore: true, w: 4, tech: 'leuchtturm', unique: true, cost: { taler: 400, quader: 60, bretter: 40 }, d: 'Großes Bauwerk in drei Abschnitten. Danach laufen größere Schiffe den Hafen an.' },
+  luftwerft: { n: 'Luftschiffwerft', cat: 'siedlung', s: 5, monument: 'luftwerft', w: 40, tech: 'luftwerft', unique: true, cost: { taler: 40000, beton: 300, titan: 60 }, d: 'Hier entsteht das Luftschiff Nordwind. Fünf Bauabschnitte.' },
+  sternwarte: { n: 'Polarstern', cat: 'siedlung', s: 5, monument: 'sternwarte', w: 60, tech: 'sternwarte', unique: true, cost: { taler: 150000, beton: 500, titan: 200, prozessor: 40 }, d: 'Das letzte große Werk: eine Sternwarte mit eigenem kleinen Stern. Sechs Bauabschnitte.' },
 
   mast: { n: 'Strommast', cat: 'energie', s: 1, pole: true, tech: 'wasserkraft', cost: { taler: 5, bretter: 2, kupfer: 1 }, d: 'Versorgt 4 Felder rundum und verbindet sich mit Masten bis 9 Felder Abstand.' },
   wasserrad: { n: 'Wasserrad', cat: 'energie', s: 2, dir: true, kw: -50, w: 1, shore: true, tech: 'wasserkraft', cost: { taler: 80, bretter: 20, zahnrad: 4 }, d: 'Liefert gleichmäßig 50 kW. Muss am Ufer stehen.' },
   windrad: { n: 'Windrad', cat: 'energie', s: 2, kw: -110, w: 1, wind: true, tech: 'windkraft', cost: { taler: 160, stahl: 6, zahnrad: 6, stoff: 4 }, d: 'Bis 110 kW, je nach Wind.' },
   kraftwerk: { n: 'Dampfkraftwerk', cat: 'energie', s: 3, dir: true, kw: -400, w: 8, fuel: 'kohle', t: 2.5, tech: 'dampfkraft', cost: { taler: 450, quader: 40, stahl: 20, zahnrad: 15 }, d: 'Bis 400 kW. Verheizt Kohle, je nach Last.' },
   geothermie: { n: 'Erdwärmewerk', cat: 'energie', s: 2, kw: -650, w: 4, vent: true, tech: 'geothermie', cost: { taler: 1200, beton: 40, stahl: 30, motor: 4 }, d: '650 kW ohne Brennstoff. Muss auf einer heißen Quelle stehen.' },
+  gasturbine: { n: 'Turbinenkraftwerk', cat: 'energie', s: 3, dir: true, kw: -3000, w: 10, fuel: 'treibstoff', t: 1.5, tech: 'gasturbine', cost: { taler: 8000, stahl: 80, beton: 60, motor: 12 }, d: 'Bis 3.000 kW. Verbrennt Treibstoff, je nach Last.' },
+  solarpark: { n: 'Solarpark', cat: 'energie', s: 3, kw: -700, w: 1, tech: 'solar', cost: { taler: 5000, solarzelle: 12, titan: 6 }, d: '700 kW ohne Brennstoff und fast ohne Personal. Auch unter der Mitternachtssonne.' },
+  sternreaktor: { n: 'Sternreaktor', cat: 'energie', s: 4, dir: true, kw: -20000, w: 20, fuel: 'supraleiter', t: 20, tech: 'sternreaktor', cost: { taler: 60000, titan: 120, laser: 12, supraleiter: 60, beton: 200 }, d: 'Bis 20.000 kW aus einem Funken Sternenlicht. Verbraucht Supraleiter.' },
 
   weg: { n: 'Weg', cat: 'zier', s: 1, deco: 0.3, flat: true, cost: { taler: 1 }, d: 'Gepflasterter Weg. Lässt sich ziehen.' },
   blumen: { n: 'Blumenbeet', cat: 'zier', s: 1, deco: 1, cost: { taler: 6 }, d: 'Macht Häuser im Umkreis von 5 Feldern zufriedener.' },
@@ -147,18 +219,26 @@ export const BUILDINGS = {
   laterne: { n: 'Laterne', cat: 'zier', s: 1, deco: 1.5, tech: 'zierde', cost: { taler: 10, eisen: 1 }, d: 'Leuchtet nachts.' },
   brunnen: { n: 'Brunnen', cat: 'zier', s: 2, deco: 5, tech: 'zierde', cost: { taler: 60, quader: 15 }, d: 'Plätschert auf dem Dorfplatz.' },
   maibaum: { n: 'Maibaum', cat: 'zier', s: 1, deco: 4, tech: 'zierde', cost: { taler: 50, bretter: 6, stoff: 2 }, d: 'Geschmückt mit bunten Bändern.' },
+  pavillon: { n: 'Pavillon', cat: 'zier', s: 2, deco: 7, tech: 'tischlerei', cost: { taler: 250, moebel: 3, bretter: 20 }, d: 'Sonntags spielt hier die Kapelle.' },
+  statue: { n: 'Seefahrerin', cat: 'zier', s: 2, deco: 10, tech: 'aussenposten', cost: { taler: 1500, silber: 20, quader: 60 }, d: 'Eine silberne Statue mit Blick aufs Meer.' },
 };
 
-// Bedarf je Bewohner und Minute
+// needs = Bedarf je Bewohner und Minute, lux = Extrawünsche: fehlen sie, stört es niemanden, sind sie da, zahlen alle mehr
 export const TIERS = [
   { n: 'Siedler', cap: 8, tax: 1.3, needs: { fisch: 0.12 }, services: ['markt'] },
-  { n: 'Handwerker', cap: 14, tax: 2, needs: { fisch: 0.1, brot: 0.1, stoff: 0.04 }, services: ['markt', 'schule'], tech: 'handwerker', cost: { taler: 60, bretter: 10, quader: 10 } },
-  { n: 'Ingenieure', cap: 22, tax: 3.2, needs: { brot: 0.12, stoff: 0.05, konserve: 0.08, lampe: 0.04 }, services: ['markt', 'schule', 'bad'], tech: 'ingenieure', cost: { taler: 180, quader: 20, glas: 10, stahl: 4 } },
-  { n: 'Visionäre', cap: 32, tax: 5, needs: { brot: 0.12, konserve: 0.1, lampe: 0.05, radio: 0.025 }, services: ['markt', 'schule', 'bad', 'theater'], tech: 'visionaere', cost: { taler: 450, beton: 25, stahl: 12, lampe: 5 } },
+  { n: 'Handwerker', cap: 14, tax: 2, needs: { fisch: 0.1, brot: 0.1, stoff: 0.04 }, lux: { marmelade: 0.04 }, services: ['markt', 'schule'], tech: 'handwerker', cost: { taler: 60, bretter: 10, quader: 10 } },
+  { n: 'Ingenieure', cap: 22, tax: 3.2, needs: { brot: 0.12, stoff: 0.05, konserve: 0.08, lampe: 0.04 }, lux: { kaese: 0.05, moebel: 0.008 }, services: ['markt', 'schule', 'bad'], tech: 'ingenieure', cost: { taler: 180, quader: 20, glas: 10, stahl: 4 } },
+  { n: 'Visionäre', cap: 32, tax: 5, needs: { brot: 0.12, konserve: 0.1, lampe: 0.05, radio: 0.025 }, lux: { kaese: 0.05, moebel: 0.01, fahrrad: 0.006 }, services: ['markt', 'schule', 'bad', 'theater'], tech: 'visionaere', cost: { taler: 450, beton: 25, stahl: 12, lampe: 5 } },
+  { n: 'Forscher', cap: 44, tax: 7.5, needs: { brot: 0.1, konserve: 0.08, radio: 0.02, kaese: 0.08, moebel: 0.015 }, lux: { fahrrad: 0.01, telefon: 0.008 }, services: ['markt', 'schule', 'bad', 'theater', 'klinik'], tech: 'forscher', cost: { taler: 1200, beton: 30, kunststoff: 12, moebel: 4 } },
+  { n: 'Luftfahrer', cap: 58, tax: 11, needs: { kaese: 0.1, marmelade: 0.08, kaffee: 0.06, fahrrad: 0.012, telefon: 0.012 }, lux: { computer: 0.003 }, services: ['markt', 'schule', 'bad', 'theater', 'klinik', 'bibliothek'], tech: 'luftfahrer', cost: { taler: 3000, beton: 40, kunststoff: 25, titan: 8 } },
+  { n: 'Sternkundige', cap: 76, tax: 16, needs: { marmelade: 0.1, kaffee: 0.08, moebel: 0.015, telefon: 0.012, computer: 0.008 }, lux: { silber: 0.02 }, services: ['markt', 'schule', 'bad', 'theater', 'klinik', 'bibliothek', 'planetarium'], tech: 'sternkundige', cost: { taler: 8000, titan: 20, prozessor: 4, solarzelle: 6 } },
 ];
-export const SERVICE_NAMES = { markt: 'Marktplatz', schule: 'Schule', bad: 'Badehaus', theater: 'Theater' };
+export const SERVICE_NAMES = { markt: 'Marktplatz', schule: 'Schule', bad: 'Badehaus', theater: 'Theater', klinik: 'Klinik', bibliothek: 'Bibliothek', planetarium: 'Planetarium' };
+export const HOUSE_NAMES = ['Wohnhaus', 'Handwerkerhaus', 'Ingenieurhaus', 'Stadthaus', 'Forscherhaus', 'Turmhaus', 'Sternenhaus'];
 
 // x,y = Platz im Forschungsbaum; c = Kosten; e = dauerhafte Wirkung
+// proj = dieses große Bauwerk muss vorher fertig sein
+const K = (...n) => Object.fromEntries(n.map((v, i) => [PACKS[i], v]).filter((a) => a[1]));
 export const TECHS = {
   verteiler: { n: 'Verteiler', a: 0, y: 0, c: { skizze: 8 }, d: 'Verteiler und Sortierer für Bänder.' },
   landwirtschaft: { n: 'Landwirtschaft', a: 0, y: 1, c: { skizze: 15 }, d: 'Getreidefarm, Mühle und Bäckerei.' },
@@ -203,6 +283,64 @@ export const TECHS = {
   inf_mine: { n: 'Fördertechnik', a: 10, y: 1, inf: true, c: { skizze: 60, messgeraet: 60, prototyp: 60, probe: 30 }, r: ['optik'], e: { mine: 0.1, farm: 0.1 }, d: 'Alle Rohstoffe 10 % schneller. Beliebig oft.' },
   inf_craft: { n: 'Fertigungstechnik', a: 10, y: 2.2, inf: true, c: { skizze: 60, messgeraet: 60, prototyp: 60, probe: 30 }, r: ['optik'], e: { craft: 0.1 }, d: 'Alle Fertigung 10 % schneller. Beliebig oft.' },
   inf_taler: { n: 'Handelskunst', a: 10, y: 5, inf: true, c: { skizze: 60, messgeraet: 60, prototyp: 60, probe: 30 }, r: ['optik'], e: { taler: 0.1 }, d: '10 % mehr Taler aus Steuern und Handel. Beliebig oft.' },
+
+  // Seitenzweige der ersten Hälfte
+  viehzucht: { n: 'Viehzucht', a: 3, y: 6, c: K(30, 30), r: ['messtechnik'], d: 'Kuhweide und Feinkosterei. Käse ist ein Extrawunsch der Ingenieure.' },
+  beeren: { n: 'Beerengarten', a: 3, y: 7, c: K(30, 30), r: ['messtechnik'], d: 'Marmelade, ein Extrawunsch der Handwerker.' },
+  tischlerei: { n: 'Tischlerei', a: 4, y: 6, c: K(40, 40), r: ['stahl'], d: 'Möbel und Pavillon.' },
+  leuchtturm: { n: 'Leuchtturm', a: 4, y: 7, c: K(50, 50), r: ['handel', 'messtechnik'], d: 'Das erste große Bauwerk.' },
+  ausbau1: { n: 'Betriebsausbau', a: 5, y: 6, c: K(80, 80), r: ['fabrik'], d: 'Betriebe lassen sich auf Stufe 2 ausbauen: 50 % mehr Leistung auf gleicher Fläche.' },
+  seefahrt: { n: 'Expeditionen', a: 5, y: 7, c: K(70, 70), r: ['leuchtturm', 'fabrik'], d: 'Schicke vom Hafen aus Schiffe auf Entdeckungsfahrt.' },
+  grosslager: { n: 'Speicherhallen', a: 6, y: 6, c: K(80, 80), r: ['beton', 'lagerkunde'], d: 'Lager für 500 Stück je Ware.' },
+  verladung: { n: 'Schwerlastkräne', a: 6, y: 7, c: K(90, 90), r: ['ausbau1'], e: { kran: 1 }, d: 'Kräne laden schneller.' },
+  lesesaal: { n: 'Lesesaal', a: 7, y: 6, c: K(80, 80, 60), r: ['prototypen'], e: { lab: 0.25 }, d: 'Alle Akademien forschen 25 % schneller.' },
+  dampfhammer: { n: 'Dampfhämmer', a: 7, y: 7, c: K(80, 80, 60), r: ['prototypen'], e: { mine: 0.25 }, d: 'Minen, Holzfäller und Bohrer arbeiten 25 % schneller.' },
+  ausbau2: { n: 'Großbetriebe', a: 8, y: 6, c: K(120, 120, 120), r: ['ausbau1', 'fliessband'], d: 'Betriebe lassen sich auf Stufe 3 ausbauen: doppelte Leistung.' },
+  gewaechshaus: { n: 'Gewächshäuser', a: 8, y: 7, c: K(100, 100, 80), r: ['duenger', 'prototypen'], e: { farm: 0.3 }, d: 'Farmen, Weiden und Fischereien liefern 30 % mehr.' },
+
+  // Kapitel 2: Öl und Kunststoff
+  oel: { n: 'Erdöl', a: 11, y: 2, c: K(150, 150, 150, 100), r: ['nordlicht'], proj: 'nordlicht', d: 'Bohrinsel und Raffinerie. Der Anfang von allem, was nun kommt.' },
+  kunststoff: { n: 'Kunststoff', a: 12, y: 1, c: K(180, 180, 180, 120), r: ['oel'], d: 'Raffinerien machen Kunststoff.' },
+  gummi: { n: 'Gummi', a: 12, y: 3, c: K(180, 180, 180, 120), r: ['oel'], d: 'Raffinerien machen Gummi.' },
+  gasturbine: { n: 'Turbinenkraft', a: 12, y: 5, c: K(220, 220, 220, 140), r: ['oel'], d: 'Kraftwerk für Treibstoff mit 3.000 kW.' },
+  bohrtechnik: { n: 'Schrägbohrung', a: 12, y: 6, c: K(200, 200, 200, 130), r: ['oel'], e: { mine: 0.3 }, d: 'Alle Förderung 30 % schneller.' },
+  chemie: { n: 'Chemielabor', a: 13, y: 2, c: K(240, 240, 240, 160), r: ['kunststoff', 'gummi'], d: 'Rezepturen für die fünfte Forschungsstufe.' },
+  fahrrad: { n: 'Fahrradbau', a: 13, y: 4, c: K(240, 240, 240, 160), r: ['gummi'], d: 'Montagehalle und Fahrräder.' },
+  telefon: { n: 'Telefon', a: 14, y: 1, c: K(200, 200, 200, 140, 120), r: ['chemie'], d: 'Montagehallen bauen Telefone.' },
+  forscher: { n: 'Forscherviertel', a: 14, y: 0, c: K(240, 240, 240, 160, 150), r: ['chemie', 'visionaere', 'viehzucht', 'tischlerei'], d: 'Klinik. Stadthäuser lassen sich aufwerten.' },
+  aussenposten: { n: 'Außenposten', a: 14, y: 3, c: K(240, 240, 240, 160, 150), r: ['chemie', 'seefahrt'], d: 'Siedle an fernen Küsten. Zuerst in der Silberbucht.' },
+  universitaet: { n: 'Universität', a: 14, y: 5, c: K(260, 260, 260, 180, 160), r: ['chemie', 'tischlerei', 'lesesaal'], d: 'Forscht wie vier Akademien.' },
+  chemie2: { n: 'Katalysatoren', a: 14, y: 6, c: K(260, 260, 260, 180, 160), r: ['chemie'], e: { craft: 0.25 }, d: 'Alle Fertigung läuft 25 % schneller.' },
+  kaffee: { n: 'Südroute', a: 15, y: 1, c: K(260, 260, 260, 180, 180), r: ['aussenposten'], d: 'Ein Handelsposten im Süden liefert Kaffee.' },
+  titan: { n: 'Titan', a: 15, y: 3, c: K(300, 300, 300, 200, 220), r: ['aussenposten'], d: 'Titankap und Lichtbogenofen.' },
+  ausbau3: { n: 'Automatisierung', a: 15, y: 6, c: K(340, 340, 340, 220, 260), r: ['ausbau2', 'chemie2'], d: 'Betriebe lassen sich auf Stufe 4 ausbauen: dreifache Leistung.' },
+
+  // Kapitel 3: In die Luft
+  silizium: { n: 'Silizium', a: 16, y: 4, c: K(320, 320, 320, 220, 240), r: ['titan'], d: 'Reinraum für feinste Bauteile.' },
+  turbine: { n: 'Strahlturbinen', a: 16, y: 2, c: K(320, 320, 320, 220, 240), r: ['titan'], d: 'Montagehallen bauen Turbinen.' },
+  prozessor: { n: 'Prozessoren', a: 17, y: 4, c: K(360, 360, 360, 240, 280), r: ['silizium'], d: 'Kleine Rechenwerke aus Silizium und Silber.' },
+  solar: { n: 'Solarzellen', a: 17, y: 5, c: K(360, 360, 360, 240, 280), r: ['silizium'], d: 'Solarpark: Strom fast ohne Personal.' },
+  rumpf: { n: 'Leichtbau', a: 17, y: 2, c: K(360, 360, 360, 240, 280), r: ['turbine'], d: 'Rumpfteile aus Titan und Kunststoff.' },
+  flugschule: { n: 'Flugschule', a: 18, y: 1, c: K(400, 400, 400, 260, 320), r: ['turbine', 'telefon', 'rumpf'], d: 'Flugbücher für die sechste Forschungsstufe.' },
+  computer: { n: 'Rechner', a: 18, y: 4, c: K(400, 400, 400, 260, 320), r: ['prozessor'], d: 'Montagehallen bauen Rechner.' },
+  luftwerft: { n: 'Luftschiffwerft', a: 19, y: 2, c: K(450, 450, 450, 300, 360, 200), r: ['flugschule'], d: 'Das dritte große Bauwerk.' },
+  luftfahrer: { n: 'Luftfahrerviertel', a: 19, y: 0, c: K(420, 420, 420, 280, 340, 160), r: ['flugschule', 'forscher', 'kaffee', 'fahrrad', 'beeren'], d: 'Bibliothek. Forscherhäuser lassen sich aufwerten.' },
+  magnetband: { n: 'Magnetband', a: 19, y: 4, c: K(420, 420, 420, 280, 340, 160), r: ['flugschule', 'expressband'], e: { kran: 2 }, d: 'Das schnellste Band und schnellere Kräne.' },
+  luftpost: { n: 'Luftpost', a: 19, y: 6, c: K(420, 420, 420, 280, 340, 160), r: ['flugschule'], e: { post: 0.5 }, d: 'Alle Außenposten liefern 50 % mehr.' },
+
+  // Kapitel 4: Zu den Sternen
+  supraleiter: { n: 'Supraleiter', a: 20, y: 3, c: K(500, 500, 500, 320, 400, 260), r: ['luftwerft', 'prozessor'], proj: 'luftwerft', d: 'Gletscherstation und Supraleiter.' },
+  laser: { n: 'Laser', a: 20, y: 1, c: K(500, 500, 500, 320, 400, 260), r: ['luftwerft', 'prozessor'], proj: 'luftwerft', d: 'Gebündeltes Licht aus Linsen und Prozessoren.' },
+  autopilot: { n: 'Autopilot', a: 20, y: 6, c: K(500, 500, 500, 320, 400, 260), r: ['luftwerft', 'ausbau3'], proj: 'luftwerft', e: { craft: 0.5 }, d: 'Alle Fertigung läuft 50 % schneller.' },
+  sternkarte: { n: 'Himmelsvermessung', a: 21, y: 2, c: K(550, 550, 550, 360, 440, 300), r: ['supraleiter', 'laser', 'solar'], d: 'Sternkarten für die siebte Forschungsstufe.' },
+  sternkundige: { n: 'Sternenviertel', a: 22, y: 0, c: K(600, 600, 600, 400, 480, 340, 160), r: ['sternkarte', 'luftfahrer', 'computer'], d: 'Planetarium. Turmhäuser lassen sich aufwerten.' },
+  sternreaktor: { n: 'Sternreaktor', a: 22, y: 4, c: K(600, 600, 600, 400, 480, 340, 180), r: ['sternkarte'], d: '20.000 kW aus Sternenlicht.' },
+  tiefenbohrung: { n: 'Mantelbohrung', a: 22, y: 6, c: K(600, 600, 600, 400, 480, 340, 160), r: ['sternkarte'], e: { mine: 0.5, farm: 0.5 }, d: 'Alle Rohstoffe 50 % schneller.' },
+  sternkern: { n: 'Sternkern', a: 23, y: 2, c: K(700, 700, 700, 460, 560, 400, 260), r: ['sternreaktor'], d: 'Ein winziger Stern in einer Hülle aus Licht.' },
+  sternwarte: { n: 'Polarstern', a: 24, y: 2, c: K(900, 900, 900, 600, 700, 500, 400), r: ['sternkern'], d: 'Das letzte große Bauwerk.' },
+  inf_lab: { n: 'Gelehrsamkeit', a: 24, y: 4, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte'], e: { lab: 0.15 }, d: 'Forschung 15 % schneller. Beliebig oft.' },
+  inf_post: { n: 'Große Flotte', a: 24, y: 5, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte'], e: { post: 0.15 }, d: 'Außenposten liefern 15 % mehr. Beliebig oft.' },
+  inf_cap: { n: 'Lagerwesen', a: 24, y: 6, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte'], e: { cap: 100 }, d: 'Jedes Lager fasst 100 mehr je Ware. Beliebig oft.' },
 };
 
 export const STAGES = [
@@ -212,6 +350,47 @@ export const STAGES = [
   { n: 'Linsenkranz', c: { linse: 50, akku: 50, kristall: 80 } },
   { n: 'Zündung', c: { kern: 20, lampe: 80 } },
 ];
+
+// Große Bauwerke. e = dauerhafte Wirkung, wenn sie fertig sind.
+export const PROJECTS = {
+  leuchtturm: { n: 'Leuchtturm', e: { ship: 60, exp: 1, taler: 0.05 }, done: 'Der Leuchtturm brennt', text: 'Handelsschiffe nehmen 60 Stück mehr mit, eine zweite Expedition kann gleichzeitig fahren, und es kommen 5 % mehr Taler herein.', stages: [
+    { n: 'Sockel', c: { quader: 200, bretter: 120 } }, { n: 'Turm', c: { quader: 250, eisen: 100, glas: 60 } }, { n: 'Leuchtfeuer', c: { glas: 100, messgeraet: 30, stahl: 30 } },
+  ] },
+  nordlicht: { n: 'Nordlichtwerk', done: 'Das Nordlicht leuchtet', text: 'Es versorgt jedes Stromnetz mit 5.000 kW, und alle Betriebe laufen 25 % schneller. Auf dem Meer wartet nun das Erdöl: ein neues Kapitel der Forschung ist offen.', stages: STAGES },
+  luftwerft: { n: 'Luftschiffwerft', e: { post: 0.5, exp: 1, kran: 1 }, done: 'Die Nordwind hebt ab', text: 'Das Luftschiff versorgt deine Außenposten. Sie liefern 50 % mehr, eine weitere Expedition kann gleichzeitig fahren, und der Weg zu den Sternen ist offen.', stages: [
+    { n: 'Halle', c: { beton: 1200, stahl: 800, glas: 600 } }, { n: 'Gerippe', c: { titan: 500, rumpf: 80, moebel: 100 } }, { n: 'Hülle', c: { stoff: 800, gummi: 800, kunststoff: 800 } },
+    { n: 'Antrieb', c: { turbine: 60, treibstoff: 1000, akku: 250 } }, { n: 'Jungfernflug', c: { rumpf: 120, turbine: 60, prozessor: 150, kaffee: 200 } },
+  ] },
+  sternwarte: { n: 'Polarstern', e: { craft: 0.5, lab: 0.5, taler: 0.5 }, done: 'Der Polarstern strahlt', text: 'Ein eigener kleiner Stern steht über deinem Fjord. Fertigung und Forschung laufen 50 % schneller, und es kommen 50 % mehr Taler herein. Du hast alles erreicht und kannst endlos weiterbauen.', stages: [
+    { n: 'Fels und Fundament', c: { beton: 3000, stahl: 2500, titan: 800 } }, { n: 'Säulenhalle', c: { quader: 3000, glas: 2500, moebel: 300, silber: 1000 } }, { n: 'Rechenwerk', c: { prozessor: 500, computer: 80, schaltkreis: 1200 } },
+    { n: 'Lichtkuppel', c: { laser: 200, linse: 500, solarzelle: 400 } }, { n: 'Kältering', c: { supraleiter: 1000, eis: 3000, turbine: 120 } }, { n: 'Der Stern erwacht', c: { sternkern: 40, sternkarte: 200, kern: 60 } },
+  ] },
+};
+
+// Ausbaustufen der Betriebe: f = Tempo, w = Arbeitskräfte, kw = Strom, c = Kosten je Kantenlänge
+export const LEVELS = [
+  { f: 1, w: 1, kw: 1 },
+  { f: 1.5, w: 1.2, kw: 1.4, tech: 'ausbau1', c: { taler: 200, stahl: 6, zahnrad: 6 } },
+  { f: 2, w: 1.4, kw: 1.8, tech: 'ausbau2', c: { taler: 800, beton: 12, motor: 3, schaltkreis: 4 } },
+  { f: 3, w: 1.7, kw: 2.5, tech: 'ausbau3', c: { taler: 3500, kunststoff: 15, titan: 8, akku: 4 } },
+];
+
+// Fahrten vom Hafen aus. min = Dauer in Minuten, c = Ladung.
+// post = daraus wird ein Außenposten: Ware k, rate je Minute und Stufe, up = Versorgung je Minute und Stufe
+export const EXPEDITIONS = {
+  schaeren: { n: 'Die äußeren Schären', tech: 'seefahrt', min: 8, c: { konserve: 40, stoff: 20 }, r: { taler: 2500, glas: 100 }, d: 'Fischer erzählen von einem gestrandeten Frachter.' },
+  walbucht: { n: 'Bucht der Wale', tech: 'seefahrt', need: 'schaeren', min: 15, c: { konserve: 80, kohle: 100, lampe: 20 }, e: { farm: 0.1 }, d: 'Wer den Walen folgt, findet die besten Fischgründe. Farmen und Fischereien liefern dauerhaft 10 % mehr.' },
+  werft: { n: 'Die alte Werft', tech: 'seefahrt', need: 'walbucht', min: 20, c: { konserve: 120, stahl: 60, bretter: 200 }, e: { kran: 0.5 }, d: 'In den verlassenen Hallen liegen Pläne für bessere Kräne.' },
+  observatorium: { n: 'Das verlassene Observatorium', tech: 'seefahrt', need: 'werft', min: 30, c: { konserve: 160, lampe: 60, messgeraet: 60 }, e: { lab: 0.15 }, d: 'Die Tagebücher dort oben beschleunigen deine Forschung dauerhaft um 15 %.' },
+  silber: { n: 'Silberbucht', tech: 'aussenposten', min: 15, c: { konserve: 150, stahl: 100, bretter: 200, taler: 5000 }, post: { k: 'silber', rate: 30, up: { konserve: 3, kohle: 5 } }, d: 'Silberadern direkt am Strand.' },
+  titankap: { n: 'Titankap', tech: 'titan', min: 20, c: { konserve: 200, stahl: 150, beton: 150, taler: 8000 }, post: { k: 'titanerz', rate: 60, up: { konserve: 4, treibstoff: 5 } }, d: 'Dunkle Klippen voller Titanerz.' },
+  suedhafen: { n: 'Südhafen', tech: 'kaffee', min: 25, c: { stoff: 150, fahrrad: 10, lampe: 80, taler: 8000 }, post: { k: 'kaffee', rate: 24, up: { stoff: 2, konserve: 3 } }, d: 'Freundliche Händler tauschen Kaffee gegen Stoff.' },
+  gletscher: { n: 'Gletscherstation', tech: 'supraleiter', min: 30, c: { konserve: 300, kunststoff: 200, treibstoff: 200, taler: 20000 }, post: { k: 'eis', rate: 60, up: { konserve: 4, treibstoff: 6, kaffee: 1 } }, d: 'Tausend Jahre altes Eis, klar wie Glas.' },
+  grotte: { n: 'Kristallgrotte', tech: 'laser', min: 30, c: { konserve: 300, laser: 5, treibstoff: 150, taler: 20000 }, post: { k: 'kristall', rate: 60, up: { konserve: 4, lampe: 2 } }, d: 'Polarkristall, so weit das Licht reicht.' },
+  wrack: { n: 'Das Wrack im Packeis', tech: 'aussenposten', need: 'observatorium', min: 40, c: { konserve: 250, treibstoff: 150, gummi: 60 }, e: { post: 0.1 }, d: 'Eine Kapitänin hat die sichersten Routen notiert. Außenposten liefern dauerhaft 10 % mehr.' },
+  tempel: { n: 'Die Halle der Schmiede', tech: 'titan', need: 'wrack', min: 50, c: { konserve: 300, titan: 40, telefon: 20 }, e: { craft: 0.1 }, d: 'Uralte Schmiedekunst. Alle Fertigung läuft dauerhaft 10 % schneller.' },
+  pol: { n: 'Zum Pol', tech: 'supraleiter', need: 'tempel', min: 90, c: { konserve: 500, turbine: 10, fahrrad: 40, kaffee: 200 }, e: { taler: 0.15 }, d: 'Die ganze Welt schaut zu. Dauerhaft 15 % mehr Taler.' },
+};
 
 // Aufgaben führen durch das Spiel. Typen: build, made (hergestellt), tech, pop, tier, land, stage, power, trade
 export const QUESTS = [
@@ -234,8 +413,12 @@ export const QUESTS = [
   { n: 'Klares Glas', t: 'made', k: 'glas', v: 20, d: 'Sand liegt oft in Ufernähe. Vielleicht musst du dafür Land erschließen.', r: { taler: 200 } },
   { n: 'Genau gemessen', t: 'made', k: 'messgeraet', v: 10, d: 'Zahnrad, Glas und Draht ergeben ein Messgerät.', r: { taler: 300 } },
   { n: 'Schiff in Sicht', t: 'trade', v: 1, d: 'Baue einen Hafen und erfülle einen Auftrag.', r: { taler: 400 } },
+  { neu: 1, n: 'Licht an der Küste', t: 'stage', p: 'leuchtturm', v: 3, d: 'Erforsche den Leuchtturm und beliefere seine drei Bauabschnitte. Du kannst nebenbei weiterforschen.', r: { taler: 1200 } },
   { n: 'Harter Stahl', t: 'made', k: 'stahl', v: 20, d: 'Eisenbarren und Kohle werden im Schmelzofen zu Stahl.', r: { taler: 400 } },
   { n: 'Die Fabrikhalle', t: 'build', k: 'fabrik', v: 1, d: 'Fabriken brauchen Strom. Setze einen Mast in die Nähe.', r: { taler: 500 } },
+  { neu: 1, n: 'Eine Nummer größer', t: 'level', k: 1, v: 3, d: 'Erforsche den Betriebsausbau. Tippe 3 Betriebe an und baue sie auf Stufe 2 aus.', r: { taler: 800 } },
+  { neu: 1, n: 'Leinen los', t: 'exp', v: 1, d: 'Erforsche Expeditionen und schicke unter „Handel“ ein Schiff zu den äußeren Schären.', r: { taler: 800 } },
+  { neu: 1, n: 'Frühstück bei Ingenieuren', t: 'made', k: 'kaese', v: 30, d: 'Milch wird in der Feinkosterei zu Käse. Extrawünsche bringen mehr Steuern.', r: { taler: 700 } },
   { n: 'Eine kleine Stadt', t: 'pop', v: 250, d: '250 Bewohner. Aufwerten spart Platz.', r: { taler: 600 } },
   { n: 'Ingenieure gesucht', t: 'tier', k: 2, v: 3, d: 'Konserven, Lampen und ein Badehaus locken Ingenieure an.', r: { taler: 800 } },
   { n: 'Prototypen', t: 'made', k: 'prototyp', v: 10, d: 'Motor und Schaltkreis zusammen ergeben einen Prototyp.', r: { taler: 1000 } },
@@ -243,7 +426,32 @@ export const QUESTS = [
   { n: 'Funkstille gibt es nicht', t: 'made', k: 'radio', v: 10, d: 'Baue Radios für die Visionäre.', r: { taler: 1500 } },
   { n: 'Licht in der Probe', t: 'made', k: 'probe', v: 10, d: 'Linse und Akku ergeben eine Lichtprobe.', r: { taler: 2000 } },
   { n: 'Der große Turm', t: 'build', k: 'nordlicht', v: 1, d: 'Erforsche das Nordlichtwerk und lege den Grundstein.', r: { taler: 3000 } },
-  { n: 'Das Nordlicht', t: 'stage', v: 5, d: 'Beliefere alle fünf Bauabschnitte aus dem Lager.', r: { taler: 10000 } },
+  { n: 'Das Nordlicht', t: 'stage', p: 'nordlicht', v: 5, d: 'Beliefere alle fünf Bauabschnitte aus dem Lager.', r: { taler: 10000 } },
+  { neu: 1, n: 'Schwarzes Gold', t: 'made', k: 'oel', v: 50, d: 'Erforsche Erdöl und stelle eine Bohrinsel ganz ins Wasser. Sie braucht Strom.', r: { taler: 5000 } },
+  { neu: 1, n: 'Leicht und bunt', t: 'made', k: 'kunststoff', v: 50, d: 'Eine Raffinerie macht aus Erdöl und Kohle Kunststoff.', r: { taler: 5000 } },
+  { neu: 1, n: 'Chemie macht Schule', t: 'made', k: 'rezeptur', v: 30, d: 'Kunststoff, Gummi und Glas ergeben eine Rezeptur.', r: { taler: 6000 } },
+  { neu: 1, n: 'Auf zwei Rädern', t: 'made', k: 'fahrrad', v: 20, d: 'Die Montagehalle baut Fahrräder.', r: { taler: 6000 } },
+  { neu: 1, n: 'Silberbucht', t: 'post', k: 'silber', v: 1, d: 'Erforsche Außenposten und gründe unter „Handel“ einen in der Silberbucht.', r: { taler: 8000 } },
+  { neu: 1, n: 'Ferngespräch', t: 'made', k: 'telefon', v: 20, d: 'Kunststoff, Schaltkreis und Draht ergeben ein Telefon.', r: { taler: 8000 } },
+  { neu: 1, n: 'Kluge Köpfe', t: 'tier', k: 4, v: 3, d: 'Baue eine Klinik und werte 3 Stadthäuser zu Forscherhäusern auf.', r: { taler: 10000 } },
+  { neu: 1, n: 'Alma Mater', t: 'build', k: 'universitaet', v: 1, d: 'Eine Universität forscht so viel wie vier Akademien.', r: { taler: 8000 } },
+  { neu: 1, n: 'Großstadt', t: 'pop', v: 800, d: '800 Bewohner am Fjord.', r: { taler: 10000 } },
+  { neu: 1, n: 'Leichter als Stahl', t: 'made', k: 'titan', v: 50, d: 'Gründe das Titankap und schmilz Titan im Lichtbogenofen.', r: { taler: 12000 } },
+  { neu: 1, n: 'Staubfrei', t: 'made', k: 'prozessor', v: 20, d: 'Im Reinraum entstehen Silizium und Prozessoren.', r: { taler: 12000 } },
+  { neu: 1, n: 'Kraft der Sonne', t: 'build', k: 'solarpark', v: 3, d: 'Baue 3 Solarparks.', r: { taler: 12000 } },
+  { neu: 1, n: 'Volle Leistung', t: 'level', k: 3, v: 5, d: 'Baue 5 Betriebe auf die höchste Stufe aus.', r: { taler: 15000 } },
+  { neu: 1, n: 'Donner im Prüfstand', t: 'made', k: 'turbine', v: 20, d: 'Stahl, Motor und Titan ergeben eine Turbine.', r: { taler: 15000 } },
+  { neu: 1, n: 'Fliegen lernen', t: 'made', k: 'flugbuch', v: 30, d: 'Turbine, Telefon und Treibstoff füllen ein Flugbuch.', r: { taler: 20000 } },
+  { neu: 1, n: 'Über den Dächern', t: 'tier', k: 5, v: 3, d: 'Kaffee, Marmelade und eine Bibliothek locken Luftfahrer an.', r: { taler: 25000 } },
+  { neu: 1, n: 'Die Nordwind', t: 'stage', p: 'luftwerft', v: 5, d: 'Baue das Luftschiff in fünf Abschnitten.', r: { taler: 60000 } },
+  { neu: 1, n: 'Ewiges Eis', t: 'post', k: 'gletscher', v: 1, d: 'Gründe die Gletscherstation.', r: { taler: 30000 } },
+  { neu: 1, n: 'Ohne Widerstand', t: 'made', k: 'supraleiter', v: 50, d: 'Silber, Eis und Kupfer werden zu Supraleitern.', r: { taler: 30000 } },
+  { neu: 1, n: 'Gebündeltes Licht', t: 'made', k: 'laser', v: 30, d: 'Linse, Prozessor und Kristall ergeben einen Laser.', r: { taler: 30000 } },
+  { neu: 1, n: 'Den Himmel vermessen', t: 'made', k: 'sternkarte', v: 30, d: 'Laser, Supraleiter und Solarzelle ergeben eine Sternkarte.', r: { taler: 40000 } },
+  { neu: 1, n: 'Metropole der Sterne', t: 'pop', v: 2000, d: '2.000 Bewohner.', r: { taler: 50000 } },
+  { neu: 1, n: 'Blick nach oben', t: 'tier', k: 6, v: 3, d: 'Baue ein Planetarium und werte 3 Turmhäuser auf.', r: { taler: 60000 } },
+  { neu: 1, n: 'Ein Funke Stern', t: 'made', k: 'sternkern', v: 5, d: 'Fertige die ersten Sternkerne.', r: { taler: 80000 } },
+  { neu: 1, n: 'Der Polarstern', t: 'stage', p: 'sternwarte', v: 6, d: 'Vollende das letzte große Werk.', r: { taler: 250000 } },
 ];
 
 export const FEATS = [
@@ -259,4 +467,14 @@ export const FEATS = [
   { id: 'trade10', n: 'Ehrbarer Kaufmann', d: '10 Aufträge erfüllt', f: (g) => g.trades >= 10, v: 1000 },
   { id: 'deco50', n: 'Grüner Daumen', d: '50-mal Zierde gebaut', f: (g) => g.countDeco() >= 50, v: 500 },
   { id: 'made10k', n: 'Fließbandarbeit', d: '10.000 Waren gefertigt', f: (g) => g.madeTotal >= 10000, v: 1500 },
+  { id: 'pop2500', n: 'Weltstadt', d: '2.500 Bewohner', f: (g) => g.pop >= 2500, v: 25000 },
+  { id: 'belt2000', n: 'Netz aus Bändern', d: '2.000 Bänder verlegt', f: (g) => g.countBelts() >= 2000, v: 5000 },
+  { id: 'power20', n: 'Lichtermeer', d: '20.000 kW Leistung', f: (g) => g.powerMade >= 20000, v: 20000 },
+  { id: 'trade50', n: 'Handelshaus', d: '50 Aufträge erfüllt', f: (g) => g.trades >= 50, v: 10000 },
+  { id: 'made100k', n: 'Werkbank der Welt', d: '100.000 Waren gefertigt', f: (g) => g.madeTotal >= 100000, v: 20000 },
+  { id: 'exp6', n: 'Entdeckergeist', d: '6 Expeditionen abgeschlossen', f: (g) => Object.keys(g.exp.done).length >= 6, v: 6000 },
+  { id: 'expall', n: 'Keine weißen Flecken', d: 'Alle Expeditionen abgeschlossen', f: (g) => Object.keys(g.exp.done).length >= Object.keys(EXPEDITIONS).length, v: 60000 },
+  { id: 'post10', n: 'Fernes Netz', d: '10 Ausbaustufen bei Außenposten', f: (g) => Object.values(g.exp.posts).reduce((a, b) => a + b, 0) >= 10, v: 20000 },
+  { id: 'lvl20', n: 'Meisterbetriebe', d: '20 Betriebe auf Stufe 4', f: (g) => g.machines.filter((e) => e.lvl === 3).length >= 20, v: 25000 },
+  { id: 'rich2', n: 'Schatzkammer', d: '500.000 Taler besitzen', f: (g) => g.taler >= 500000, v: 50000 },
 ];

@@ -3,7 +3,7 @@ import { MAP, BUILDINGS, TREE_RADIUS, DX, DY } from './data.js';
 import { Game } from './sim.js';
 import { idx, inMap, parcelOf } from './world.js';
 
-const DRAG = new Set(['band', 'band2', 'band3', 'weg', 'blumen', 'baum']);
+const DRAG = new Set(['band', 'band2', 'band3', 'band4', 'weg', 'blumen', 'baum']);
 
 export class Input {
   constructor(app) {
@@ -177,8 +177,8 @@ export class Input {
     else if (k === 'KeyB') this.setTool({ k: 'build', type: this.bestBelt() }); else if (k === 'KeyF') this.pipette(); else if (k === 'KeyT') ui.open('forschung'); else if (k === 'KeyL') ui.open('lager');
     else if (k === 'Space') { e.preventDefault(); this.app.setSpeed(this.app.speed ? 0 : 1); } else if (k === 'Enter' && e.target === document.body) this.commit(); else if (/^Digit[1-6]$/.test(k)) ui.openBuild(+k[5] - 1);
   }
-  bestBelt() { return ['band3', 'band2', 'band'].find((b) => this.g.unlocked(b)); }
-  pipette() { const e = this.app.sel || (this.lastXY && this.g.at(...(this.tile(this.lastXY) || [-1, -1]))); if (e && e.def.cat) { const cfg = this.g.cfgOf(e); delete cfg.tier; delete cfg.pop; this.dir = e.d; this.setTool({ k: 'build', type: e.type, cfg }); } }
+  bestBelt() { return ['band4', 'band3', 'band2', 'band'].find((b) => this.g.unlocked(b)); }
+  pipette() { const e = this.app.sel || (this.lastXY && this.g.at(...(this.tile(this.lastXY) || [-1, -1]))); if (e && e.def.cat) { const cfg = this.g.cfgOf(e); delete cfg.tier; delete cfg.pop; delete cfg.lvl; this.dir = e.d; this.setTool({ k: 'build', type: e.type, cfg }); } }
   tick(dt) {
     const v = this.v, K = this.keys, s = v.dist * 0.9 * dt; let x = 0, y = 0; if (K.has('KeyW') || K.has('ArrowUp')) y--; if (K.has('KeyS') || K.has('ArrowDown')) y++; if (K.has('KeyA') || K.has('ArrowLeft')) x--; if (K.has('KeyD') || K.has('ArrowRight')) x++;
     if (this.mode === 'draw' || this.mode === 'rect' || this.mode === 'ghost') { const q = [...this.p.values()][0], m = 46; if (q?.moved) { if (q.x < m) x -= 0.6; if (q.x > v.w - m) x += 0.6; if (q.y < m + 40) y -= 0.6; if (q.y > v.h - m - 70) y += 0.6; if (x || y) { const T = this.tile(q); if (T) { if (this.mode === 'draw') this.drawTo(T); else if (this.mode === 'rect') { this.rect[2] = T[0]; this.rect[3] = T[1]; this.redraw(); } } } } }

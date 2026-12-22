@@ -101,7 +101,7 @@ svg.g{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stro
 
 /* Forschungsbaum */
 #tree{overflow:auto;flex:1;overscroll-behavior:contain;position:relative;margin:0 6px 6px;scrollbar-color:var(--blue3) transparent}
-#tree .in{position:relative}#tree svg{position:absolute;inset:0;pointer-events:none}
+#tree .in{position:relative}.chap{position:absolute;top:6px;color:var(--gold);white-space:nowrap}#tree svg{position:absolute;inset:0;pointer-events:none}
 .tech{position:absolute;width:176px;height:76px;background:var(--blue2);border-radius:9px;padding:7px 9px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;border:2px solid transparent;line-height:1.12;overflow:hidden}
 .tech b{font-size:.96rem;display:block}.tech .cost{justify-content:flex-start;font-size:.84rem}
 .tech.lock{opacity:.6}.tech.done{background:#2d6450}.tech.open{border-color:var(--line);background:var(--blue3)}.tech.sel{border-color:var(--gold)}

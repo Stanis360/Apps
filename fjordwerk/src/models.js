@@ -1,6 +1,8 @@
 // Alle 3D-Modelle, aus einfachen Körpern zusammengesetzt. Vorderseite (Ausgabe) zeigt nach +x.
 import * as THREE from '../vendor/three.module.min.js';
-import { ITEMS } from './data.js';
+import { ITEMS, BUILDINGS } from './data.js';
+import { matOf, MAT } from './look.js';
+import { addModels, upgrade, SHAPES2, SHAPE2 } from './models2.js';
 
 const RED = 0xa63d2d, OCHRE = 0xdba53f, WHITE = 0xf4efe3, SLATE = 0x4a5863, TIMBER = 0xa8764a, DARK = 0x5d4232,
   STONE = 0xa3abac, STONE2 = 0x858f92, SOD = 0x77994b, PATINA = 0x5fa695, IRON = 0x5a646c, STEEL = 0x8fa3b1, BRASS = 0xc99a3c, BLUE = 0x2f6c8c, CREAM = 0xe9dcc0, COAL = 0x2c2f36, BLACK = 0x33393f;
@@ -8,25 +10,30 @@ const RED = 0xa63d2d, OCHRE = 0xdba53f, WHITE = 0xf4efe3, SLATE = 0x4a5863, TIMB
 const col = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), EU = new THREE.Euler(), V = new THREE.Vector3(), S1 = new THREE.Vector3(1, 1, 1);
 
 class Geo {
-  constructor() { this.p = []; this.c = []; }
+  constructor() { this.p = []; this.c = []; this.m = []; }
   add(g, x, y, z, c, r = {}) {
     if (g.index) g = g.toNonIndexed();
     const a = g.attributes.position;
     M.compose(V.set(x, y, z), Q.setFromEuler(EU.set(r.rx || 0, r.ry || 0, r.rz || 0)), S1);
     col.set(c);
-    const v = new THREE.Vector3();
-    for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(M); this.p.push(v.x, v.y, v.z); this.c.push(col.r, col.g, col.b); }
+    const v = new THREE.Vector3(), mt = r.mt ?? matOf(c);
+    for (let i = 0; i < a.count; i++) { this.m.push(mt); v.fromBufferAttribute(a, i).applyMatrix4(M); this.p.push(v.x, v.y, v.z); this.c.push(col.r, col.g, col.b); }
     return this;
   }
   build(ao = true) {
     const g = new THREE.BufferGeometry();
     if (ao) for (let i = 0; i < this.p.length; i += 3) { const k = 0.74 + 0.26 * Math.min(1, Math.max(0, this.p[i + 1]) / 0.55); this.c[i] *= k; this.c[i + 1] *= k; this.c[i + 2] *= k; }
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3));
-    g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('mt', new THREE.Float32BufferAttribute(this.m, 1));
     g.computeVertexNormals();
     return g;
   }
 }
+
+let cache = {};
+// Feine Einzelheiten (Sprossen, Dachkanten) nur, wenn die Grafikstufe es hergibt
+let fine = true;
+export function setFine(on) { if (fine !== on) { fine = on; cache = {}; } }
 
 class Model {
   constructor() { this.main = new Geo(); this.glow = new Geo(); this.parts = []; this.smoke = null; }
@@ -48,7 +55,11 @@ class Model {
       P.push(...f(D, up(D), up(C), C), ...f(A, up(A), up(D), D), ...f(C, up(C), up(B), B));
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
-    this.main.add(g, x, y, z, c, { ry: axis === 'x' ? 0 : Math.PI / 2 });
+    const ry = axis === 'x' ? 0 : Math.PI / 2; this.main.add(g, x, y, z, c, { ry, mt: c === SOD ? MAT.gras : c === PATINA ? MAT.metall : MAT.schindel });
+    if (fine) {
+      this.main.add(new THREE.BoxGeometry(2 * L + 0.02, 0.05, 0.11), x, y + h + t, z, c === SOD ? 0x5d4232 : 0x3d4850, { ry, mt: MAT.metall });
+      if (gable && W > 0.3) for (const e of [1, -1]) for (const s of [1, -1]) { const len = Math.hypot(W, h + drop), a = Math.atan2(h + drop, W), px = e * (L + 0.012), py = (h - drop) / 2 + t * 0.4, pz = (s * W) / 2, b = new THREE.BoxGeometry(0.035, 0.1, len); b.rotateX(s * a); this.main.add(b, x + (ry ? pz : px), y + py, z + (ry ? -px : pz), WHITE, { ry }); }
+    }
     if (gable) {
       const G = [], l = L - over, w2 = W - over;
       G.push(l, 0, w2, l, 0, -w2, l, h, 0, -l, 0, -w2, -l, 0, w2, -l, h, 0);
@@ -58,10 +69,15 @@ class Model {
     return this;
   }
   // Fenster: side 'x+','x-','z+','z-', Rahmen weiß, Glas leuchtet nachts
-  win(side, x, y, z, w = 0.2, h = 0.24, frame = WHITE) {
+  win(side, x, y, z, w = 0.2, h = 0.24, frame = WHITE, lite = false) {
     const sx = side[0] === 'x', s = side[1] === '+' ? 1 : -1;
     this.main.add(new THREE.BoxGeometry(sx ? 0.03 : w + 0.07, h + 0.07, sx ? w + 0.07 : 0.03), x, y, z, frame);
     this.glow.add(new THREE.BoxGeometry(sx ? 0.03 : w, h, sx ? w : 0.03), x + (sx ? s * 0.014 : 0), y, z + (sx ? 0 : s * 0.014), 0xffffff);
+    if (fine && !lite) { // Sprossen und Fensterbank
+      const X = x + (sx ? s * 0.03 : 0), Z = z + (sx ? 0 : s * 0.03); this.main.add(new THREE.BoxGeometry(sx ? 0.02 : 0.022, h, sx ? 0.022 : 0.02), X, y, Z, frame);
+      if (h > 0.2) this.main.add(new THREE.BoxGeometry(sx ? 0.02 : w, 0.022, sx ? w : 0.02), X, y + h * 0.14, Z, frame);
+      this.main.add(new THREE.BoxGeometry(sx ? 0.09 : w + 0.12, 0.03, sx ? w + 0.12 : 0.09), X, y - h / 2 - 0.045, Z, frame);
+    }
     return this;
   }
   light(r, x, y, z) { this.glow.add(new THREE.IcosahedronGeometry(r, 1), x, y, z, 0xffffff); return this; }
@@ -387,9 +403,11 @@ for (let st = 0; st <= 5; st++) H['nordlicht' + st] = () => {
   return g;
 };
 
+addModels(H, { m, gear, crates });
+
 // Bänder: Kasten (Rahmen) und Lauffläche mit Laufrichtung in der Textur
 export function beltGeo(kind, tier) {
-  const rail = [0x6b5640, 0x4d7f94, 0x9c3a2c][tier], g = new Geo(), W = 0.36, H0 = 0.2;
+  const rail = [0x6b5640, 0x4d7f94, 0x9c3a2c, 0xc99a3c][tier], g = new Geo(), W = 0.36, H0 = 0.2;
   const pos = [], uv = [];
   if (kind === 'I') {
     for (const s of [-1, 1]) g.add(new THREE.BoxGeometry(1, 0.13, 0.08), 0, H0 - 0.02, s * (W + 0.03), rail);
@@ -448,19 +466,26 @@ const I = {
 };
 const SHAPE = { holz: 'log', stein: 'lump', eisenerz: 'lump', kupfererz: 'lump', kohle: 'lump', sand: 'sack', kristall: 'crystal', fisch: 'fish', getreide: 'wheat', wolle: 'puff', mehl: 'sack', brot: 'loaf', stoff: 'roll', konserve: 'can', lampe: 'lamp', radio: 'radio', bretter: 'plank', quader: 'block', glas: 'pane', beton: 'block', stahl: 'ingot', eisen: 'ingot', kupfer: 'ingot', zahnrad: 'gear', draht: 'coil', getriebe: 'gearbox', motor: 'motor', schaltkreis: 'chip', akku: 'battery', linse: 'lens', kern: 'core', skizze: 'paper', messgeraet: 'gauge', prototyp: 'proto', probe: 'vial' };
 
-const cache = {};
+Object.assign(I, SHAPES2); Object.assign(SHAPE, SHAPE2);
+
 export function itemGeo(k) { if (!cache['i' + k]) { const g = new Geo(); I[SHAPE[k]](g, ITEMS[k].c); cache['i' + k] = g.build(false); } return cache['i' + k]; }
-export const modelKey = (type, e, stage) => (type === 'haus' ? 'haus' + (e?.tier || 0) : type === 'nordlicht' ? 'nordlicht' + (stage ?? 5) : type);
-export function model(key) { return cache[key] || (cache[key] = H[key]().done()); }
+// Schlüssel: Haus mit Stufe, Bauwerk mit Abschnitt, Betrieb mit Ausbaustufe ("mine^2")
+export const modelKey = (type, e, stage) => (type === 'haus' ? 'haus' + (e?.tier || 0) : BUILDINGS[type]?.monument ? type + (stage ?? PROJ_MAX[type]) : e?.lvl ? type + '^' + e.lvl : type);
+const PROJ_MAX = { nordlicht: 5, leuchtturm: 3, luftwerft: 5, sternwarte: 6 };
+export function model(key) { if (!cache[key]) { const [t, n] = key.split('^'), g = H[t](); if (n) upgrade(g, BUILDINGS[t].s, +n); cache[key] = g.done(); } return cache[key]; }
 export const modelKeys = Object.keys(H);
 
 // Natur
 export function treeGeo(kind, geo, x, z, s, tint, rnd) {
-  const c = (h) => col.set(h).lerp(tint.c, tint.f).getHex();
-  if (kind === 3) { geo.add(new THREE.CylinderGeometry(0.035 * s, 0.05 * s, 0.7 * s, 4), x, 0.35 * s, z, c(0xe9e5da)); geo.add(new THREE.IcosahedronGeometry(0.34 * s, 0), x, 0.95 * s, z, c(0x93b04f), { ry: rnd * 6 }).add(new THREE.IcosahedronGeometry(0.24 * s, 0), x + 0.12 * s, 1.25 * s, z, c(0xa7c05f), { ry: rnd * 3 }); return; }
-  const g1 = kind === 1 ? 0x3f6b4a : 0x4d7a45, g2 = kind === 1 ? 0x4c7d55 : 0x5e8c50;
-  geo.add(new THREE.CylinderGeometry(0.05 * s, 0.07 * s, 0.3 * s, 4), x, 0.15 * s, z, c(0x6d4d34));
-  geo.add(new THREE.ConeGeometry(0.42 * s, 0.75 * s, 6), x, 0.6 * s, z, c(g1), { ry: rnd * 6 }).add(new THREE.ConeGeometry(0.31 * s, 0.65 * s, 6), x, 1.02 * s, z, c(g2), { ry: rnd * 4 }).add(new THREE.ConeGeometry(0.19 * s, 0.5 * s, 6), x, 1.42 * s, z, c(g2), { ry: rnd * 2 });
+  const c = (h) => col.set(h).lerp(tint.c, tint.f).getHex(), L = { mt: MAT.laub }, W = { mt: MAT.holz }, sh = 0.9 + ((rnd * 7.3) % 1) * 0.2, k = (h) => c(col.set(h).multiplyScalar(sh).getHex());
+  if (kind === 3) { // Birke
+    geo.add(new THREE.CylinderGeometry(0.03 * s, 0.05 * s, 0.9 * s, 5, 1, true), x, 0.45 * s, z, c(0xe4e0d4), { mt: 0 });
+    for (const [r, dx, y, dz, h] of [[0.33, 0, 0.92, 0, 0x86a648], [0.25, 0.17, 1.12, 0.08, 0x9ab955], [0.22, -0.16, 1.18, -0.08, 0x92b250], [0.2, 0.02, 1.42, 0.02, 0xa7c362]]) { const g = new THREE.IcosahedronGeometry(r * s, 0); g.scale(1, 0.86, 1); geo.add(g, x + dx * s, y * s, z + dz * s, k(h), { ry: rnd * 9 + y * 5, mt: MAT.laub }); }
+    return;
+  }
+  const g1 = kind === 1 ? 0x345c42 : 0x426d3d, g2 = kind === 1 ? 0x4f8058 : 0x64934f, N = fine ? 5 : 3, H = (kind === 1 ? 1.9 : 1.65) * s;
+  geo.add(new THREE.CylinderGeometry(0.045 * s, 0.07 * s, 0.32 * s, 5, 1, true), x, 0.16 * s, z, c(0x6d4d34), W);
+  for (let i = 0; i < N; i++) { const t = i / N, r = 0.46 * s * (1 - t * 0.78), h = (H * 1.55) / (N + 1), g = new THREE.ConeGeometry(r, h, 7, 1, true), p = g.attributes.position; for (let j = 8; j < p.count; j++) { const q = 0.84 + (((j * 13 + i * 7 + ((rnd * 97) | 0)) % 7) / 7) * 0.32; p.setXYZ(j, p.getX(j) * q, p.getY(j) - (q - 1) * 0.16 * s, p.getZ(j) * q); } p.setXYZ(p.count - 1, p.getX(8), p.getY(8), p.getZ(8)); geo.add(g, x, 0.26 * s + h / 2 + t * (H - h * 0.75), z, k(col.set(g1).lerp(new THREE.Color(g2), t).getHex()), { ry: rnd * 6 + i * 1.3, ...L }); }
 }
 export { Geo };
 

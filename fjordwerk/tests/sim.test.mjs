@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../src/sim.js';
-import { BUILDINGS, RECIPES, TECHS, ITEMS, QUESTS, TIERS, STAGES, MAP } from '../src/data.js';
+import { BUILDINGS, RECIPES, TECHS, ITEMS, QUESTS, TIERS, STAGES, PROJECTS, LEVELS, EXPEDITIONS, MAP } from '../src/data.js';
 import { idx } from '../src/world.js';
 
 const run = (g, s) => { for (let i = 0; i < s * 20; i++) g.tick(); };
@@ -29,8 +29,10 @@ test('Daten sind in sich stimmig', () => {
   }
   for (const t of Object.values(TECHS)) for (const r of t.r || []) assert.ok(TECHS[r] && TECHS[r].a < t.a, t.n);
   for (const q of QUESTS) if (q.t === 'build') assert.ok(BUILDINGS[q.k]); else if (q.t === 'made') assert.ok(ITEMS[q.k]);
-  for (const s of STAGES) for (const k in s.c) assert.ok(ITEMS[k]);
-  for (const t of TIERS) for (const k in t.needs) assert.ok(ITEMS[k]);
+  for (const P of Object.values(PROJECTS)) for (const s of P.stages) for (const k in s.c) assert.ok(ITEMS[k], k);
+  for (const L of LEVELS) for (const k in L.c || {}) assert.ok(k === 'taler' || ITEMS[k], k);
+  for (const X of Object.values(EXPEDITIONS)) { assert.ok(TECHS[X.tech]); assert.ok(!X.need || EXPEDITIONS[X.need]); for (const c of [X.c, X.r, X.post?.up]) for (const k in c || {}) assert.ok(k === 'taler' || ITEMS[k], k); }
+  for (const t of TIERS) for (const k in { ...t.needs, ...t.lux }) assert.ok(ITEMS[k]);
 });
 
 test('Jede Forschung ist nur mit bereits herstellbarem Wissen und Material bezahlbar', () => {
@@ -38,7 +40,7 @@ test('Jede Forschung ist nur mit bereits herstellbarem Wissen und Material bezah
   const have = new Set(), done = new Set();
   const step = () => {
     let ch = false;
-    const ok = (b) => (!b.tech || done.has(b.tech)) && Object.keys(b.cost).every((k) => k === 'taler' || have.has(k) || ['bretter', 'quader', 'eisen'].includes(k));
+    const ok = (b) => (b.techs ? b.techs.some((t) => done.has(t)) : !b.tech || done.has(b.tech)) && Object.keys(b.cost).every((k) => k === 'taler' || have.has(k) || ['bretter', 'quader', 'eisen'].includes(k));
     for (const b of Object.values(BUILDINGS)) {
       if (!ok(b)) continue;
       const out = [];
@@ -47,7 +49,9 @@ test('Jede Forschung ist nur mit bereits herstellbarem Wissen und Material bezah
       for (const r of b.recipes || []) if ((!RECIPES[r].tech || done.has(RECIPES[r].tech)) && Object.keys(RECIPES[r].in).every((k) => have.has(k))) out.push(...Object.keys(RECIPES[r].out));
       for (const k of out) if (!have.has(k)) { have.add(k); ch = true; }
     }
-    for (const [id, t] of Object.entries(TECHS)) if (!done.has(id) && (t.r || []).every((r) => done.has(r)) && Object.keys(t.c).every((k) => have.has(k))) { done.add(id); ch = true; }
+    const all = (c) => Object.keys(c).every((k) => k === 'taler' || have.has(k)), built = (p) => ok(BUILDINGS[p]) && PROJECTS[p].stages.every((q) => all(q.c));
+    for (const X of Object.values(EXPEDITIONS)) if (X.post && done.has(X.tech) && all(X.c) && all(X.post.up) && !have.has(X.post.k)) { have.add(X.post.k); ch = true; }
+    for (const [id, t] of Object.entries(TECHS)) if (!done.has(id) && (!t.proj || built(t.proj)) && (t.r || []).every((r) => done.has(r)) && Object.keys(t.c).every((k) => have.has(k))) { done.add(id); ch = true; }
     return ch;
   };
   while (step());
@@ -294,4 +298,44 @@ test('Kaputte Spielstände laden sauber oder gar nicht', () => {
 test('Kurze Sitzung löscht die Vorräte für die nächste Pause nicht', () => {
   const g = new Game(1); const s = g.save(); s.rates.net = { stein: 30 };
   const n = Game.load(s); run(n, 11); assert.ok(n.save().rates.net.stein > 20);
+});
+
+test('Bewohner jeder Stufe wohnen am Ende zufrieden', () => {
+  // Bedarf einer Stufe muss herstellbar sein, bevor sie freigeschaltet wird
+  const before = (t, S = new Set()) => { if (!S.has(t)) { S.add(t); for (const r of TECHS[t].r || []) before(r, S); } return S; };
+  for (const T of TIERS) for (const k in T.needs) {
+    if (!T.tech) continue; const S = before(T.tech), R = Object.values(RECIPES).filter((r) => r.out[k]), P = Object.values(EXPEDITIONS).filter((x) => x.post?.k === k);
+    assert.ok(k === 'fisch' || R.some((r) => !r.tech || S.has(r.tech)) || P.some((x) => S.has(x.tech)), `${T.n}: ${k}`);
+  }
+});
+
+test('Betriebsausbau: Tempo, Kosten, Rückgabe', () => {
+  const g = flat(); rich(g, 5000); const m = g.place('saegewerk', 12, 5, 0).e, t = g.taler, s = { ...g.stock };
+  assert.ok(!g.levelInfo(m).ok || g.techs.ausbau1); g.techs.ausbau1 = 1; assert.ok(g.levelUp(m).ok); assert.equal(m.lvl, 1);
+  const o = Game.load(JSON.parse(JSON.stringify(g.save()))); assert.equal(o.at(12, 5).lvl, 1);
+  const rec = []; g.demolish(12, 5, rec); g.pushUndo(rec); assert.equal(g.taler, t + BUILDINGS.saegewerk.cost.taler);
+  assert.equal(g.doUndo(), true); assert.equal(g.at(12, 5).lvl, 1);
+  const a = g.at(12, 5), b = g.place('saegewerk', 20, 5, 0).e; for (let i = 0; i < 1200; i++) { for (const q of [a, b]) { q.inp.holz = 4; q.out = {}; } g.tick(); }
+  assert.ok(Math.abs(a.count / b.count - 1.5) < 0.1, `${a.count} ${b.count}`); void s;
+});
+
+test('Expedition gründet Außenposten, der versorgt liefert', () => {
+  const g = flat(); rich(g, 5000); g.capVal = 5000; for (const t in TECHS) if (!TECHS[t].inf) g.techs[t] = 1; g.__b = null;
+  g.world.ground.fill(0, 0, MAP * 4); let P; for (let x = 5; x < 80 && !P; x++) if (!g.blocked('hafen', x, 4)) P = g.place('hafen', x, 4, 0);
+  assert.ok(P.ok); assert.ok(g.sail('silber').ok); assert.equal(g.sail('titankap').ok, false);
+  run(g, EXPEDITIONS.silber.min * 60 + 2); assert.equal(g.exp.posts.silber, 1); assert.ok(g.postUp('silber').ok);
+  g.stock.silber = 0; g.stock.konserve = g.stock.kohle = 150; run(g, 120); const n = g.stock.silber; assert.ok(n > 50, `${n}`);
+  g.stock.silber = 0; g.stock.konserve = 0; run(g, 240); assert.ok(g.stock.silber < n, `${g.stock.silber}`);
+  const o = Game.load(JSON.parse(JSON.stringify(g.save()))); assert.equal(o.exp.posts.silber, 2);
+});
+
+test('Neues Kapitel öffnet sich erst mit dem fertigen Bauwerk', () => {
+  const g = flat(); for (const t in TECHS) if (TECHS[t].a <= 10 && !TECHS[t].inf) g.techs[t] = 1; for (const t in TECHS) if (TECHS[t].a > 10) delete g.techs[t];
+  assert.equal(g.techOpen('oel'), false); assert.equal(g.techGate('chemie'), 'nordlicht'); g.startResearch('chemie'); assert.equal(g.research, null);
+  g.stage = STAGES.length; assert.equal(g.techOpen('oel'), true); g.startResearch('chemie'); assert.equal(g.research, 'oel');
+});
+
+test('Alter Spielstand behält seine Aufgabe', () => {
+  const g = new Game(1), s = g.save(); delete s.qv; delete s.proj; delete s.exp; const alt = QUESTS.filter((q) => !q.neu);
+  for (const n of [0, 18, 19, 22, 28]) assert.equal(QUESTS[Game.load({ ...s, quest: n }).quest - (n === 0 ? 0 : 0)].neu ? 'neu' : QUESTS[Game.load({ ...s, quest: n }).quest].n, QUESTS[Game.load({ ...s, quest: n }).quest].neu ? 'neu' : alt[n].n);
 });
