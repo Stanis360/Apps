@@ -257,21 +257,37 @@ export class View {
   }
   syncBuildings() {
     const g = this.g, by = new Map(), belts = new Map(), O = this._o || (this._o = new THREE.Object3D());
-    this.structure = g.structure; this.smokers = []; this.status = []; this.homes = [];
+    this.structure = g.structure; this.status = []; this.homes = [];
     for (const e of g.ents.values()) {
       if (e.def.belt) { e.bd = this.bend(e); const k = BT[e.type] + e.bd; (belts.get(k) || belts.set(k, []).get(k)).push(e); continue; }
       const k = modelKey(e.type, e, e.def.monument && g.proj[e.def.monument].s); (by.get(k) || by.set(k, []).get(k)).push(e);
       if (e.st !== undefined) this.status.push(e);
       if (e.def.house) this.homes.push(e);
     }
+    this._by = by; this._belts = belts; this.fill(); if (g.netDirty) g.rebuildNets();
+    this.syncWires();
+  }
+  // Weitester sichtbarer Bodenpunkt, gemessen an den vier Bildschirmecken
+  reach() {
+    this.cam.updateMatrixWorld(); const v = this._rv || (this._rv = new THREE.Vector3()), P = this.cam.position; let far = 0;
+    for (const x of [-1, 1]) for (const y of [-1, 1]) {
+      v.set(x, y, 0.5).unproject(this.cam).sub(P); const t = v.y < -1e-4 ? -P.y / v.y : 1e9;
+      far = Math.max(far, Math.min(140, Math.hypot(P.x + v.x * t - this.cx, P.z + v.z * t - this.cz)));
+    }
+    return far;
+  }
+  // Nur was in Sichtweite steht, geht an die Grafikkarte. Läuft neu, wenn sich die Karte merklich bewegt hat.
+  fill() {
+    const by = this._by, belts = this._belts, O = this._o; if (!by) return; this.smokers = []; const R = this.reach() + 9, R2 = R * R, X = this.fx0 = this.cx, Z = this.fz0 = this.cz; this.fd0 = this.dist; this.fa0 = this.w / this.h;
+    const see = (e) => { const a = e.x - X, b = e.y - Z; return a * a + b * b < R2; };
     for (const [k, G] of this.groups) if (G.belt ? !belts.has(k.slice(4)) : !by.has(k)) { G.main.count = 0; if (G.glow) G.glow.count = 0; G.parts?.forEach((p) => (p.count = 0)); G.list = []; }
-    for (const [k, L] of belts) {
-      const G = this.beltGroup(+k[0], k[1], L.length);
+    for (const [k, A] of belts) {
+      const G = this.beltGroup(+k[0], k[1], A.length), L = A.filter(see);
       L.forEach((e, i) => { O.position.set(e.x + 0.5, 0, e.y + 0.5); const f = e.bd === 'R' ? (e.d + 3) & 3 : e.bd === 'L' ? (e.d + 1) & 3 : e.d; O.rotation.set(0, (-f * Math.PI) / 2, 0); O.scale.set(1, 1, 1); O.updateMatrix(); G.main.setMatrixAt(i, O.matrix); G.glow.setMatrixAt(i, O.matrix); });
       G.main.count = G.glow.count = L.length; G.main.instanceMatrix.needsUpdate = G.glow.instanceMatrix.needsUpdate = true;
     }
-    for (const [k, L] of by) {
-      const G = this.group(k, L.length); G.list = L;
+    for (const [k, A] of by) {
+      const G = this.group(k, A.length), L = A.filter(see); G.list = L;
       L.forEach((e, i) => {
         const s = e.def.s, pop = e.born && this.t - e.born < 0.4 ? this.t - e.born : 1;
         O.position.set(e.x + s / 2, 0, e.y + s / 2); O.rotation.set(0, (-(e.def.dir || e.def.house || e.def.pole ? (e.def.pole ? this.poleDir(e) : e.d) : 0) * Math.PI) / 2, 0); O.scale.set(1, 1, 1); O.updateMatrix();
@@ -282,11 +298,10 @@ export class View {
       });
       for (const m of [G.main, G.glow, ...G.parts]) if (m) { m.count = L.length; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
     }
-    this.syncFeet(by); if (g.netDirty) g.rebuildNets();
-    this.syncWires();
+    this.syncFeet(by, see);
   }
-  syncFeet(by) {
-    let n = 0; const F = this.feet, O = this._o; for (const L of by.values()) for (const e of L) { if (e.type === 'weg' || e.def.water || n >= 4000) continue; const s = e.def.s, k = s + (e.def.deco || s === 1 ? 0.35 : 0.9); O.position.set(e.x + s / 2, 0.03, e.y + s / 2); O.rotation.set(0, 0, 0); O.scale.set(k, 1, k); O.updateMatrix(); F.setMatrixAt(n++, O.matrix); }
+  syncFeet(by, see) {
+    let n = 0; const F = this.feet, O = this._o; for (const L of by.values()) for (const e of L) { if (!see(e) || e.type === 'weg' || e.def.water || n >= 4000) continue; const s = e.def.s, k = s + (e.def.deco || s === 1 ? 0.35 : 0.9); O.position.set(e.x + s / 2, 0.03, e.y + s / 2); O.rotation.set(0, 0, 0); O.scale.set(k, 1, k); O.updateMatrix(); F.setMatrixAt(n++, O.matrix); }
     F.count = n; F.instanceMatrix.needsUpdate = true;
   }
   poleDir(e) { const w = (this.g.wires || []).find((q) => q[0] === e || q[1] === e); if (!w) return 0; return Math.abs(w[0].x - w[1].x) > Math.abs(w[0].y - w[1].y) ? 0 : 1; }
@@ -526,6 +541,7 @@ export class View {
     if (g.topoDirty) g.rebuild(); if (g.netDirty) g.rebuildNets();
     if (g.treeDirty) { g.treeDirty = false; const hit = new Set(); for (let i = 0; i < g.tree.length; i++) if (g.tree[i] !== this.treeSnap[i]) { hit.add(parcelOf(i % MAP, (i / MAP) | 0)); this.treeSnap[i] = g.tree[i]; } hit.forEach((p) => this.buildNature(p)); }
     if (this.structure !== g.structure) this.syncBuildings();
+    else if (Math.hypot(this.cx - this.fx0, this.cz - this.fz0) > 3 || this.dist > this.fd0 * 1.06 || this.dist < this.fd0 * 0.8 || this.w / this.h !== this.fa0) this.fill();
     this.updateCam(dt); this.light(dt);
     [1, 2, 3.5].forEach((v, i) => { this.beltTex[i].offset.x = -((this.t2 = (this.t2 || 0) + (i ? 0 : dt * speed)) * v) % 1; });
     if (this.dist < 70 && speed) for (const G of this.groups.values()) if (G.parts?.length && G.list.length) { G.list.forEach((e, i) => { e.a = (e.a || 0) + dt * speed * this.runOf(e); G.parts.forEach((p, j) => p.setMatrixAt(i, this.partM(e, G.md.parts[j], dt * speed))); }); G.parts.forEach((p) => { p.instanceMatrix.needsUpdate = true; }); }
