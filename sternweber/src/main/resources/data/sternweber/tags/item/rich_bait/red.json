@@ -3,6 +3,7 @@
     "minecraft:blaze_rod",
     "minecraft:netherite_scrap",
     "#c:storage_blocks/redstone",
+    "sternweber:star_dust_red",
     {
       "id": "weltenbaum:fruit_blaze",
       "required": false

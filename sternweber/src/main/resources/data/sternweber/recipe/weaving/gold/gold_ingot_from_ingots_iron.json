@@ -9,5 +9,6 @@
     "id": "minecraft:gold_ingot",
     "count": 1
   },
-  "level": 2
+  "level": 2,
+  "effort": 2
 }

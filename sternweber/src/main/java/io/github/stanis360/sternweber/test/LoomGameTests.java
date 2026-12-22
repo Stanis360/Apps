@@ -164,6 +164,20 @@ public final class LoomGameTests {
         });
     }
 
+    @GameTest(batch = "16", template = "empty", timeoutTicks = 400)
+    public static void preciousItemsTakeLonger(GameTestHelper helper) {
+        LoomBlockEntity loom = placeLoom(helper);
+        draw(loom, Shape.RING, StarColor.GOLD, 8);
+        loom.items().setStackInSlot(LoomBlockEntity.FIRST_INPUT, new ItemStack(Items.COAL, 64));
+        helper.runAfterDelay(20, () -> helper.assertTrue(loom.items().getStackInSlot(LoomBlockEntity.FIRST_OUTPUT).isEmpty(), "Diamanten kommen zu schnell"));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(loom.items().getStackInSlot(LoomBlockEntity.FIRST_INPUT).isEmpty(), "Kohle ist noch da");
+            helper.assertTrue(loom.items().getStackInSlot(LoomBlockEntity.FIRST_OUTPUT).is(Items.DIAMOND)
+                    && loom.items().getStackInSlot(LoomBlockEntity.FIRST_OUTPUT).getCount() == 2, "2 Diamanten erwartet");
+            helper.setBlock(LOOM, Blocks.AIR);
+        });
+    }
+
     @GameTest(batch = "5", template = "empty")
     public static void redSmeltsAndWhiteEnchants(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -300,6 +314,7 @@ public final class LoomGameTests {
         loom.addLight(StarMath.lightForOrigin(2) + 1);
         loom.buy(Upgrade.GLOW);
         helper.assertTrue(loom.newSky() && loom.origin() == 2, "Urlicht: " + loom.origin());
+        helper.assertTrue(loom.addPrism() && Math.abs(loom.bonus() - 1.5) < 1e-9, "Prisma und Urlicht zusammen: " + loom.bonus());
         helper.assertTrue(loom.sky().stars().isEmpty() && loom.light() == 0 && loom.upgrade(Upgrade.GLOW) == 0, "Nicht zurückgesetzt");
         finish(helper);
     }

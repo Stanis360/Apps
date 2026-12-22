@@ -5,6 +5,7 @@
     "#c:storage_blocks/lapis",
     "minecraft:blue_ice",
     "#c:gems/diamond",
+    "sternweber:star_dust_blue",
     {
       "id": "weltenbaum:fruit_diamond",
       "required": false

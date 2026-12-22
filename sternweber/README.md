@@ -29,23 +29,31 @@ Es zählt nur, wie die Sterne verbunden sind. Wo sie stehen, ist egal.
 |---|---|---|---|
 | Dreieck | 3 Sterne im Kreis | Segen für Spieler in Reichweite | Segen für 5 Minuten, überall |
 | Ring | 4 oder mehr im Kreis | verwandelt Gegenstände im Vorrat | verwandelt, was am Boden liegt |
-| Krone | 1 in der Mitte, 3 oder mehr außen | lässt Gegenstände regnen | Meteorschauer mit Beute |
+| Krone | 1 in der Mitte, 3 oder mehr außen | lässt Sternenstaub und Baustoffe regnen | Meteorschauer mit Beute |
 | Sanduhr | 2 Kreise teilen sich 1 Stern | lässt die Zeit schneller laufen | 10 Sekunden Zeitraffer an einer Stelle |
 | Kette | 3 oder mehr in einer Linie | trifft Monster in Reichweite | Blitz, der weiterspringt |
-| Drachen | ein Kreis mit einem Schweif | nichts | erschafft eine neue Insel |
+| Drachen | ein Kreis mit einem Schweif | nichts | erschafft Bauland, eine kleine Insel ohne Beute |
 
 ## Farben
 
 | Farbe | Köder | Dreieck | Ring | Krone | Sanduhr | Kette |
 |---|---|---|---|---|---|---|
-| Rot | Redstone, Kohle | Stärke, Feuerschutz | schmilzt alles | Redstone, Lohenruten, Netherit | Öfen | Feuer |
-| Gold | Gold, Leuchtsteinstaub | schneller abbauen | veredelt Metalle | Gold, Erfahrung | Maschinen | Erfahrung, seltene Beute |
-| Grün | Setzlinge, Knochenmehl | Heilung, kein Hunger | Erde, Holz, Leder | Schleim, Smaragde | Pflanzen | Gift |
-| Blau | Lapis, Eis, Fisch | Tempo, Wasseratmung | Kies, Sand, Ton | Lapis, Diamanten | Tiere | Einfrieren |
-| Violett | Amethyst, Obsidian | Fliegen | Endstein, Enderperlen | Enderperlen, Shulkerschalen | Monster-Spawner | Beute in den Webstuhl |
-| Weiß | Quarz, Eisen, Wolle | Nachtsicht, Schutz | verzaubert | Quarz, Ghasttränen, Nethersterne | Kristalle | hart gegen Untote |
+| Rot | Redstone, Kohle | Stärke, Feuerschutz | schmilzt alles | Netherstein, Schwarzstein, Pilzlicht | Öfen | Feuer |
+| Gold | Gold, Leuchtsteinstaub | schneller abbauen | veredelt Metalle | Sand, Erfahrung, goldene Äpfel | Maschinen | Erfahrung, seltene Beute |
+| Grün | Setzlinge, Knochenmehl | Heilung, kein Hunger | Erde, Holz, Leder | Erde, Moos, Azaleen | Pflanzen | Gift |
+| Blau | Lapis, Eis, Fisch | Tempo, Wasseratmung | Kies, Sand, Ton | Eis, Ton, Seelaternen | Tiere | Einfrieren |
+| Violett | Amethyst, Obsidian | Fliegen | Endstein, Enderperlen | Endstein, Obsidian, Purpur | Monster-Spawner | Beute in den Webstuhl |
+| Weiß | Quarz, Eisen, Wolle | Nachtsicht, Schutz | verzaubert | Calcit, Glas, Quarzblöcke | Kristalle | hart gegen Untote |
 
 Seltene Köder wie Lohenruten, Enderperlen oder Goldblöcke locken Sterne an, die zwei Größen größer sind. Auch Früchte vom Weltenbaum sind Köder, etwa Enderfrüchte für große violette Sterne. Alle Verwandlungen stehen im Buch: Ring wählen und auf eine Farbe klicken. Bessere Beute der Kronen gibt es ab Stufe 4 und 8.
+
+## Sternenstaub
+
+Jede Krone bringt Sternenstaub in ihrer Farbe. Erze, Mob-Beute und Ernte bringt sie nicht, dafür sind andere Mods da. Aus dem Staub wird:
+
+- **Sternenprisma:** je 1 Staub aller sechs Farben, 2 Amethystblöcke und 1 Diamantblock. Rechtsklick auf den Webstuhl gibt für immer 10 % mehr Licht und Kraft, bis zu 20 Mal. Es bleibt auch bei einem neuen Himmel.
+- **Sternlaternen:** 4 Staub einer Farbe um einen Glasblock ergeben 4 Laternen.
+- **Köder:** Staub lockt Sterne an, die zwei Größen größer sind.
 
 ## Ausbauen
 
@@ -61,16 +69,18 @@ Beim Abbauen nimmt der Webstuhl seinen Himmel, das Licht und den Vorrat mit.
 
 Werte ohne gekaufte Zauberkraft, mit der kleinsten Form.
 
-| Stufe | Krone, Würfe pro Minute | Ring, Verwandlungen pro Minute | Kette, Schaden |
+| Stufe | Krone, Würfe pro Minute | Ring, Schritte pro Minute | Kette, Schaden |
 |---|---|---|---|
 | 1 | 8 | 15 | 4 |
-| 3 | 34 | 63 | 8 |
-| 5 | 143 | 268 | 18 |
-| 8 | 1.246 | 2.336 | 54 |
-| 10 | 5.270 | 9.882 | 113 |
-| 15 | 193.996 | 363.742 | 726 |
+| 3 | 26 | 63 | 8 |
+| 5 | 82 | 268 | 18 |
+| 8 | 469 | 2.336 | 54 |
+| 10 | 1.501 | 9.882 | 113 |
+| 15 | 27.488 | 363.742 | 726 |
 
-Der erste neue Himmel dauert in der Simulation etwa 1 Stunde und 15 Minuten, wenn man ständig optimal kauft, im Spiel eher länger. Sehr hohe Kronen begrenzt am Ende, wie schnell Rohre und Kisten die Ausgabe abnehmen. Eine Sanduhr gibt einer Maschine höchstens 10 zusätzliche Ticks pro Tick und nimmt sich nur wenig Rechenzeit, bei sehr vielen Maschinen wird sie deshalb schwächer. Planet, Sturmkessel, Weltenbaum, Stadt im Glas und Schwarzes Loch beschleunigt sie nicht, sie haben ihr eigenes Tempo.
+Einfache Verwandlungen kosten einen Schritt. Wertvolles kostet mehr, damit es den Planeten nicht ersetzt: Smaragde 16, Diamanten 64, Netheritschrott 128, Nethersterne 200. Das Buch zeigt den Aufwand beim Darüberfahren.
+
+Der erste neue Himmel dauert in der Simulation etwa 1 Stunde und 15 Minuten, wenn man ständig optimal kauft, im Spiel eher länger. Eine Sanduhr gibt einer Maschine höchstens 10 zusätzliche Ticks pro Tick und nimmt sich nur wenig Rechenzeit, bei sehr vielen Maschinen wird sie deshalb schwächer. Stehen mehrere Webstühle dicht beieinander, ist nur der Himmel des nächsten zu sehen, wirken tun alle. Planet, Sturmkessel, Weltenbaum, Stadt im Glas und Schwarzes Loch beschleunigt sie nicht, sie haben ihr eigenes Tempo.
 
 Licht, Tempo, Mengen und Grenzen stehen in `config/sternweber-server.toml`, die Anzeige in `config/sternweber-client.toml`. Für ein Modpack lassen sich per Datenpaket ändern: Köder (`tags/item/bait` und `rich_bait`), Beute (`loot_table/rain`), Verwandlungen (Rezepte vom Typ `sternweber:weaving`) und was die Sanduhr nicht beschleunigt (`tags/block/not_accelerated`).
 

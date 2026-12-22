@@ -28,6 +28,30 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
     private static final Map<LoomBlockEntity, Cloth> CLOTHS = new WeakHashMap<>();
     /** Eckpunkte des Tuchs je Himmelsrichtung, sie ändern sich nie. */
     private static final float[][] CORNERS = new float[4][];
+    private static final double CROWDED = 12;
+    private static final long REMEMBER_NANOS = 1_000_000_000L;
+    /** Wann ein Webstuhl zuletzt gezeichnet werden sollte. */
+    private static final Map<LoomBlockEntity, Long> SEEN = new WeakHashMap<>();
+
+    /** Dicht nebeneinander überstrahlen sich die Himmel nur, dann ist allein der des nächsten Webstuhls zu sehen. */
+    private static boolean isOutshone(LoomBlockEntity loom) {
+        long now = System.nanoTime();
+        SEEN.put(loom, now);
+        Vec3 eye = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        double distance = loom.getBlockPos().distToCenterSqr(eye);
+        for (Map.Entry<LoomBlockEntity, Long> entry : SEEN.entrySet()) {
+            LoomBlockEntity other = entry.getKey();
+            if (other == loom || other.isRemoved() || other.getLevel() != loom.getLevel() || now - entry.getValue() > REMEMBER_NANOS
+                    || other.facing() != loom.facing() || !other.getBlockPos().closerThan(loom.getBlockPos(), CROWDED)) {
+                continue;
+            }
+            double otherDistance = other.getBlockPos().distToCenterSqr(eye);
+            if (otherDistance < distance || otherDistance == distance && other.getBlockPos().compareTo(loom.getBlockPos()) < 0) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     static Cloth cloth(LoomBlockEntity loom) {
         Cloth cloth = CLOTHS.computeIfAbsent(loom, l -> new Cloth());
@@ -42,7 +66,7 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
 
     @Override
     public void render(LoomBlockEntity loom, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (loom.getLevel() == null || loom.sky().stars().isEmpty() || !Config.SHOW_SKY.get()) {
+        if (loom.getLevel() == null || loom.sky().stars().isEmpty() || !Config.SHOW_SKY.get() || isOutshone(loom)) {
             return;
         }
         float time = loom.getLevel().getGameTime() % 24000 + partialTick;

@@ -485,8 +485,8 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
 
     private void drawPowers(GuiGraphics g, int x, int y) {
         g.drawString(font, text("light", Ui.number(loom.light()), Ui.number(loom.lightPerTick() * 20)), MAP_X, 25, Ui.GOLD, false);
-        if (loom.origin() > 0) {
-            right(g, text("origin", loom.origin(), loom.origin() * 20), imageWidth - 8, 25, 0xFFBFD8FF);
+        if (loom.bonus() > 1) {
+            right(g, text("bonus", loom.origin(), loom.prisms(), Math.round((loom.bonus() - 1) * 100)), imageWidth - 8, 25, 0xFFBFD8FF);
         }
         for (Upgrade upgrade : Upgrade.values()) {
             int top = powerY(upgrade);
@@ -601,9 +601,9 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
                 continue;
             }
             ItemStack input = options[(int) (System.currentTimeMillis() / 1200 % options.length)].copyWithCount(recipe.count());
-            item(g, input, left + 1, top + 1, x, y, recipe.level());
+            item(g, input, left + 1, top + 1, x, y, recipe);
             g.drawString(font, "\u203a", left + 23, top + 5, Ui.GOLD, false);
-            item(g, recipe.result(), left + 32, top + 1, x, y, recipe.level());
+            item(g, recipe.result(), left + 32, top + 1, x, y, recipe);
             if (recipe.level() > 1) {
                 g.drawString(font, "S" + recipe.level(), left + 51, top + 6, loomHasLevel(color, recipe.level()) ? Ui.GOOD : Ui.MUTED, false);
             }
@@ -614,13 +614,16 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         return loom.sky().constellations().stream().anyMatch(c -> c.shape() == Shape.RING && c.color() == color && loom.level(c) >= level);
     }
 
-    private void item(GuiGraphics g, ItemStack stack, int left, int top, int x, int y, int level) {
+    private void item(GuiGraphics g, ItemStack stack, int left, int top, int x, int y, WeavingRecipe recipe) {
         g.renderItem(stack, left, top);
         g.renderItemDecorations(font, stack, left, top);
         if (inside(x, y, left, top, 16, 16)) {
             tooltip.add(stack.getHoverName());
-            if (level > 1) {
-                tooltip.add(text("recipes.level", level).withStyle(ChatFormatting.GRAY));
+            if (recipe.level() > 1) {
+                tooltip.add(text("recipes.level", recipe.level()).withStyle(ChatFormatting.GRAY));
+            }
+            if (recipe.effort() > 1) {
+                tooltip.add(text("recipes.effort", recipe.effort()).withStyle(ChatFormatting.GRAY));
             }
         }
     }

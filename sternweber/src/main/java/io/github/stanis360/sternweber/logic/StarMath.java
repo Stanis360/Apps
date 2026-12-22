@@ -6,6 +6,7 @@ public final class StarMath {
     /** So viele gleiche Sterne verschmelzen zu einem größeren. */
     public static final int MERGE = 3;
     public static final int START_PLACES = 6;
+    public static final int MAX_PRISMS = 20;
 
     private static final double SIZE_FACTOR = 3.2;
     private static final double NEW_SKY_LIGHT = 5e7;
@@ -17,13 +18,18 @@ public final class StarMath {
         return Math.pow(SIZE_FACTOR, size - 1);
     }
 
-    public static double lightPerTick(double starPower, int glow, int origin, boolean night) {
-        return starPower * 0.05 * Math.pow(1.12, glow) * (1 + 0.2 * origin) * (night ? 2 : 1);
+    /** Dauerhafter Faktor auf Licht und Kraft aus Urlicht und Prismen. */
+    public static double bonus(int origin, int prisms) {
+        return 1 + 0.2 * origin + 0.1 * prisms;
+    }
+
+    public static double lightPerTick(double starPower, int glow, double bonus, boolean night) {
+        return starPower * 0.05 * Math.pow(1.12, glow) * bonus * (night ? 2 : 1);
     }
 
     /** Große Sternbilder bekommen einen Bonus, damit sich Zeichnen lohnt. */
-    public static double constellationPower(double starPower, int stars, int powerUpgrades, int origin) {
-        return starPower * (1 + 0.1 * (stars - 3)) * (1 + 0.25 * powerUpgrades) * (1 + 0.2 * origin);
+    public static double constellationPower(double starPower, int stars, int powerUpgrades, double bonus) {
+        return starPower * (1 + 0.1 * (stars - 3)) * (1 + 0.25 * powerUpgrades) * bonus;
     }
 
     /** Stufe des Zaubers. Drei Sterne der Größe n ergeben ohne Bonus Stufe n. */
@@ -37,7 +43,7 @@ public final class StarMath {
     }
 
     public static double itemsPerTick(double power) {
-        return 8 * Math.pow(power / 3, 0.62) / 1200;
+        return 8 * Math.sqrt(power / 3) / 1200;
     }
 
     public static double weavesPerTick(double power) {

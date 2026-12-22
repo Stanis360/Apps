@@ -9,5 +9,6 @@
     "id": "minecraft:nether_star",
     "count": 1
   },
-  "level": 7
+  "level": 7,
+  "effort": 200
 }

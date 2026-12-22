@@ -21,7 +21,7 @@ public final class Config {
         ITEMS = b.comment("Multiplikator auf Kronen und Ringe, also auf alles, was Gegenstände liefert").defineInRange("items", 1.0, 0, 1000);
         MAX_EXTRA_TICKS = b.comment("So viele zusätzliche Ticks pro Tick gibt eine Sanduhr einer Maschine höchstens (0 = aus)")
                 .defineInRange("max_extra_ticks", 10, 0, 100);
-        MAX_ISLET_RADIUS = b.comment("Größter Radius der Inseln, die ein Drachen erschafft").defineInRange("max_islet_radius", 11, 3, 24);
+        MAX_ISLET_RADIUS = b.comment("Größter Radius der Inseln, die ein Drachen erschafft").defineInRange("max_islet_radius", 8, 3, 24);
         SERVER = b.build();
 
         ModConfigSpec.Builder c = new ModConfigSpec.Builder();

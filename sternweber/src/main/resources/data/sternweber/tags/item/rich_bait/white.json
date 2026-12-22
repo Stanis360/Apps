@@ -4,6 +4,7 @@
     "minecraft:phantom_membrane",
     "minecraft:nether_star",
     "minecraft:quartz_block",
+    "sternweber:star_dust_white",
     {
       "id": "weltenbaum:fruit_star",
       "required": false

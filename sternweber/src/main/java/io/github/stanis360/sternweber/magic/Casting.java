@@ -83,12 +83,12 @@ public final class Casting {
         boolean any = false;
         for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, new AABB(at, at).inflate(4))) {
             Weaving.Result result = Weaving.find(level, entity.getItem(), color, spellLevel);
-            int times = result == null ? 0 : Math.min(left, entity.getItem().getCount() / result.count());
-            if (times == 0) {
+            int times = result == null ? 0 : Math.min(Math.max(1, left / result.effort()), entity.getItem().getCount() / result.count());
+            if (times == 0 || left <= 0) {
                 continue;
             }
             any = true;
-            left -= times;
+            left -= times * result.effort();
             entity.setItem(entity.getItem().copyWithCount(entity.getItem().getCount() - times * result.count()));
             drop(level, entity.position(), result.stack(), times * result.stack().getCount());
         }

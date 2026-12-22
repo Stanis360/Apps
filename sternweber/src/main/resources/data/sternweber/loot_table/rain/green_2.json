@@ -6,32 +6,22 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:emerald",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:moss_block",
-          "weight": 2,
+          "name": "sternweber:star_dust_green",
+          "weight": 8,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 2
+                "max": 3
               }
             }
           ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:honey_bottle",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:leather",
+          "name": "minecraft:azalea",
           "weight": 3,
           "functions": [
             {
@@ -46,15 +36,20 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:glow_berries",
-          "weight": 2,
+          "name": "minecraft:spore_blossom",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:glow_lichen",
+          "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 2
+                "max": 3
               }
             }
           ]

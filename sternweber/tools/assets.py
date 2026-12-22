@@ -159,10 +159,11 @@ write('pack.mcmeta', {'pack': {'description': 'Sternweber', 'pack_format': 34}})
 opt = lambda i: {'id': i, 'required': False}
 tag = lambda path, values: write(f'data/{path}.json', {'values': values})
 m = lambda s: 'minecraft:' + s
+tag(f'{MOD}/tags/item/star_dusts', [f'{MOD}:star_dust_{c}' for c in ('red', 'gold', 'green', 'blue', 'violet', 'white')])
 tag('minecraft/tags/block/mineable/axe', [f'{MOD}:star_loom'])
 tag(f'{MOD}/tags/block/not_accelerated', [m('spawner'), m('trial_spawner'), m('moving_piston'), opt(f'{MOD}:star_loom'),
     # Die anderen eigenen Mods haben ein eigenes Tempo, das sonst um ein Vielfaches zu hoch wäre.
-    opt('miniplanet:planet_core'), opt('sturmzucht:kettle'), *(opt(f'miniplanet:laser_mk{i}') for i in range(1, 5)),
+    *(opt(f'miniplanet:{i}') for i in ('anchor', 'orbit_station', 'shell_controller', 'star_cradle')), opt('sturmzucht:kettle'), *(opt(f'miniplanet:laser_mk{i}') for i in range(1, 5)),
     opt('weltenbaum:root_heart'), opt('stadtimglas:city'), opt('schwarzesloch:hole')])
 tag(f'{MOD}/tags/block/grows', ['#minecraft:crops', '#minecraft:saplings', '#minecraft:cave_vines', *map(m, (
     'sugar_cane', 'cactus', 'bamboo', 'bamboo_sapling', 'nether_wart', 'cocoa', 'sweet_berry_bush', 'melon_stem', 'pumpkin_stem', 'kelp',
@@ -182,6 +183,8 @@ BAIT = dict(
 # Früchte vom Weltenbaum, falls die Mod da ist
 FRUIT = dict(red=(['ember', 'soot', 'copper', 'spark'], ['blaze', 'ancient']), gold=(['gold'], ['dawn']), green=(['wild'], ['emerald']),
              blue=(['frost'], ['diamond']), violet=(['amethyst'], ['ender']), white=(['iron'], ['star']))
+for color in BAIT:
+    BAIT[color][1].append(f'{MOD}:star_dust_{color}')
 for color, kinds in FRUIT.items():
     for values, names in zip(BAIT[color], kinds):
         values += [opt(f'weltenbaum:fruit_{n}') for n in names]
@@ -190,44 +193,44 @@ for color, (normal, rich) in BAIT.items():
     tag(f'{MOD}/tags/item/rich_bait/{color}', rich)
 
 # ---- Beute der Kronen: (Gegenstand, Gewicht, höchstens so viele)
+# Erze, Mob-Beute und Ernte kommen aus Planet, Schwarzem Loch und Weltenbaum. Die Kronen liefern Sternenstaub und Baustoffe.
 RAIN = dict(
-    red=([('redstone', 5, 3), ('coal', 4, 2), ('netherrack', 4, 4), ('blaze_powder', 2, 1), ('raw_copper', 4, 2)],
-         [('blaze_rod', 4, 1), ('magma_cream', 3, 2), ('gunpowder', 4, 2), ('nether_wart', 2, 2)], [('netherite_scrap', 1, 1), ('ancient_debris', 1, 1), ('blaze_rod', 4, 4)]),
-    gold=([('glowstone_dust', 5, 3), ('raw_gold', 3, 1), ('honeycomb', 2, 2), ('wheat', 3, 3), ('sand', 4, 4)],
-          [('experience_bottle', 4, 2), ('gold_ingot', 4, 3), ('golden_carrot', 2, 2)], [('golden_apple', 4, 1), ('experience_bottle', 5, 8), ('enchanted_golden_apple', 1, 1), ('totem_of_undying', 1, 1)]),
-    green=([('bone_meal', 4, 3), ('slime_ball', 4, 2), ('oak_sapling', 2, 1), ('dirt', 4, 3), ('clay_ball', 4, 4), ('sugar_cane', 2, 1)],
-           [('emerald', 4, 1), ('moss_block', 2, 2), ('honey_bottle', 2, 1), ('leather', 3, 2), ('glow_berries', 2, 2)], [('emerald', 6, 6), ('sniffer_egg', 1, 1), ('emerald_block', 2, 1)]),
-    blue=([('lapis_lazuli', 5, 3), ('prismarine_shard', 4, 3), ('ice', 3, 2), ('kelp', 3, 2), ('ink_sac', 3, 1), ('cod', 2, 1)],
-          [('prismarine_crystals', 4, 3), ('nautilus_shell', 2, 1), ('sponge', 1, 1), ('diamond', 2, 1)], [('diamond', 6, 3), ('heart_of_the_sea', 1, 1), ('nautilus_shell', 3, 4)]),
-    violet=([('amethyst_shard', 5, 3), ('obsidian', 3, 1), ('chorus_fruit', 4, 2), ('end_stone', 4, 4)],
-            [('ender_pearl', 5, 2), ('crying_obsidian', 3, 2), ('popped_chorus_fruit', 2, 4)], [('shulker_shell', 4, 2), ('echo_shard', 2, 1), ('dragon_breath', 2, 2), ('ender_pearl', 4, 8)]),
-    white=([('quartz', 5, 3), ('bone', 4, 2), ('string', 4, 2), ('feather', 3, 2), ('calcite', 3, 2), ('raw_iron', 4, 1)],
-           [('ghast_tear', 2, 1), ('phantom_membrane', 3, 1), ('iron_ingot', 5, 4), ('end_rod', 2, 2)], [('nether_star', 1, 1), ('ghast_tear', 8, 4), ('quartz_block', 8, 6)]))
+    red=([('netherrack', 3, 6), ('blackstone', 3, 4), ('magma_block', 2, 2)], [('shroomlight', 2, 2), ('crimson_stem', 3, 4), ('nether_bricks', 3, 6)], [('lava_bucket', 1, 1), ('gilded_blackstone', 3, 4)]),
+    gold=([('sand', 3, 6), ('sandstone', 3, 4), ('honeycomb', 2, 2)], [('experience_bottle', 4, 2), ('terracotta', 3, 6), ('sunflower', 2, 2)], [('experience_bottle', 5, 8), ('golden_apple', 2, 1), ('enchanted_golden_apple', 1, 1)]),
+    green=([('dirt', 3, 6), ('moss_block', 3, 3), ('bone_meal', 2, 3)], [('azalea', 3, 2), ('spore_blossom', 2, 1), ('glow_lichen', 3, 3)], [('sniffer_egg', 1, 1), ('flowering_azalea', 3, 4)]),
+    blue=([('ice', 3, 4), ('clay_ball', 3, 6), ('kelp', 2, 3)], [('sea_lantern', 3, 2), ('sponge', 1, 1), ('tube_coral_block', 2, 2)], [('heart_of_the_sea', 1, 1), ('blue_ice', 3, 4)]),
+    violet=([('end_stone', 3, 6), ('obsidian', 3, 2), ('chorus_fruit', 2, 2)], [('purpur_block', 3, 6), ('crying_obsidian', 3, 2), ('end_rod', 2, 2)], [('echo_shard', 2, 1), ('dragon_breath', 3, 4)]),
+    white=([('snow_block', 3, 4), ('calcite', 3, 4), ('white_wool', 2, 3)], [('glass', 3, 6), ('smooth_quartz', 2, 4), ('candle', 2, 3)], [('end_crystal', 1, 1), ('smooth_quartz', 3, 12)]))
+DUST = ((6, 1), (8, 3), (8, 8))
 for color, tiers in RAIN.items():
     for tier, entries in enumerate(tiers, 1):
+        entries = [(f'{MOD}:star_dust_{color}', *DUST[tier - 1]), *entries]
         write(f'data/{MOD}/loot_table/rain/{color}_{tier}.json', {'type': 'minecraft:empty', 'pools': [{'rolls': 1, 'entries': [
-            {'type': 'minecraft:item', 'name': m(i), 'weight': w, **({'functions': [{'function': 'minecraft:set_count', 'count': {
+            {'type': 'minecraft:item', 'name': i if ':' in i else m(i), 'weight': w, **({'functions': [{'function': 'minecraft:set_count', 'count': {
                 'type': 'minecraft:uniform', 'min': 1, 'max': n}}]} if n > 1 else {})} for i, w, n in entries]}]})
 
 # ---- Verwandlungen: (Zutat, Menge, Ergebnis, Menge, ab Stufe)
 WEAVE = dict(
-    red=[('#c:cobblestones/normal', 1, 'netherrack', 1, 1), ('#c:dusts/glowstone', 1, 'blaze_powder', 1, 2), ('obsidian', 1, 'magma_block', 1, 1), ('#minecraft:logs', 1, 'charcoal', 3, 3)],
-    gold=[('#c:ingots/copper', 4, 'iron_ingot', 1, 1), ('#c:ingots/iron', 4, 'gold_ingot', 1, 2), ('#c:dusts/redstone', 4, 'glowstone_dust', 1, 1), ('#minecraft:coals', 32, 'diamond', 1, 4),
+    red=[('#c:cobblestones/normal', 1, 'netherrack', 1, 1), ('#c:dusts/glowstone', 1, 'blaze_powder', 1, 2), ('obsidian', 1, 'magma_block', 1, 1), ('#minecraft:logs', 1, 'charcoal', 2, 3)],
+    gold=[('#c:ingots/copper', 4, 'iron_ingot', 1, 1), ('#c:ingots/iron', 4, 'gold_ingot', 1, 2), ('#c:dusts/redstone', 4, 'glowstone_dust', 1, 1), ('#minecraft:coals', 32, 'diamond', 1, 5),
           ('#c:ingots/gold', 32, 'netherite_scrap', 1, 6), ('apple', 1, 'golden_apple', 1, 5), ('carrot', 1, 'golden_carrot', 1, 3), ('sand', 1, 'red_sand', 1, 1)],
     green=[('#c:cobblestones/normal', 1, 'mossy_cobblestone', 1, 1), ('mossy_cobblestone', 1, 'dirt', 1, 1), ('dirt', 1, 'grass_block', 1, 1), ('grass_block', 1, 'moss_block', 1, 2),
-           ('oak_sapling', 1, 'oak_log', 8, 1), ('#c:seeds/wheat', 1, 'wheat', 1, 1), ('rotten_flesh', 2, 'leather', 1, 2), ('#c:gems/diamond', 1, 'emerald', 2, 4), ('#minecraft:leaves', 4, 'slime_ball', 1, 2)],
+           ('oak_sapling', 1, 'oak_log', 4, 1), ('#c:seeds/wheat', 1, 'wheat', 1, 1), ('rotten_flesh', 2, 'leather', 1, 2), ('#c:gems/diamond', 1, 'emerald', 2, 4), ('#minecraft:leaves', 4, 'slime_ball', 1, 2)],
     blue=[('#c:cobblestones/normal', 1, 'gravel', 1, 1), ('gravel', 1, 'sand', 1, 1), ('sand', 1, 'clay_ball', 2, 1), ('clay_ball', 4, 'prismarine_shard', 1, 2), ('snow_block', 1, 'ice', 1, 1),
           ('ice', 4, 'packed_ice', 1, 1), ('packed_ice', 4, 'blue_ice', 1, 2), ('magma_block', 1, 'obsidian', 1, 1), ('#c:gems/quartz', 1, 'lapis_lazuli', 2, 2), ('nautilus_shell', 8, 'heart_of_the_sea', 1, 6)],
     violet=[('#c:cobblestones/normal', 2, 'end_stone', 1, 1), ('obsidian', 1, 'crying_obsidian', 1, 2), ('netherrack', 1, 'soul_sand', 1, 1), ('soul_sand', 1, 'soul_soil', 1, 1), ('#c:gems/quartz', 1, 'amethyst_shard', 1, 1),
             ('slime_ball', 4, 'ender_pearl', 1, 3), ('amethyst_block', 4, 'budding_amethyst', 1, 5), ('ender_pearl', 16, 'shulker_shell', 1, 6), ('glass_bottle', 1, 'dragon_breath', 1, 5)],
     white=[('#c:cobblestones/normal', 1, 'diorite', 1, 1), ('diorite', 1, 'calcite', 1, 1), ('soul_sand', 1, 'quartz', 2, 2), ('glass_bottle', 1, 'experience_bottle', 1, 3), ('#c:bones', 2, 'bone_block', 1, 1),
            ('wither_skeleton_skull', 2, 'nether_star', 1, 7), ('#c:gems/amethyst', 1, 'quartz', 1, 1)])
+# Wertvolles kostet mehrere Arbeitsschritte, sonst käme es bei hohem Tempo schneller als aus dem Planeten.
+EFFORT = dict(diamond=64, netherite_scrap=128, nether_star=200, heart_of_the_sea=100, shulker_shell=32, budding_amethyst=64, golden_apple=16,
+              emerald=16, dragon_breath=8, golden_carrot=4, experience_bottle=4, ender_pearl=4, gold_ingot=2)
 for color, recipes in WEAVE.items():
     for ingredient, count, result, amount, level in recipes:
         name = ingredient.split(':')[-1].replace('/', '_')
         write(f'data/{MOD}/recipe/weaving/{color}/{result}_from_{name}.json', {
             'type': f'{MOD}:weaving', 'color': color, 'ingredient': {'tag': ingredient[1:]} if ingredient[0] == '#' else {'item': m(ingredient)},
-            'count': count, 'result': {'id': m(result), 'count': amount}, 'level': level})
+            'count': count, 'result': {'id': m(result), 'count': amount}, 'level': level, **({'effort': EFFORT[result]} if result in EFFORT else {})})
 
 
 def shaped(name, pattern, key):
@@ -237,6 +240,38 @@ def shaped(name, pattern, key):
 
 shaped('star_loom', ['CGC', 'SLS', 'PPP'], dict(C='#c:ingots/copper', G='#c:glass_blocks', S='#c:strings', L=m('loom'), P='#minecraft:planks'))
 shaped('star_wand', [' GA', ' SG', 'S  '], dict(G='#c:ingots/gold', A='#c:gems/lapis', S='#c:rods/wooden'))
+
+COLOR_HEX = dict(red='#ff5a48', gold='#ffc83c', green='#5ce070', blue='#48a8ff', violet='#b868ff', white='#dcebff')
+NAMES = list(COLOR_HEX)
+write(f'data/{MOD}/recipe/star_prism.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['RAG', 'VDL', 'BAW'],
+    'key': {k: {'item': v} for k, v in dict(R=f'{MOD}:star_dust_red', G=f'{MOD}:star_dust_gold', V=f'{MOD}:star_dust_violet', L=f'{MOD}:star_dust_green',
+            B=f'{MOD}:star_dust_blue', W=f'{MOD}:star_dust_white', A=m('amethyst_block'), D=m('diamond_block')).items()}, 'result': {'id': f'{MOD}:star_prism', 'count': 1}})
+for color, hexa in COLOR_HEX.items():
+    lantern = f'star_lantern_{color}'
+    write(f'data/{MOD}/recipe/{lantern}.json', {'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': [' S ', 'SGS', ' S '],
+        'key': {'S': {'item': f'{MOD}:star_dust_{color}'}, 'G': {'tag': 'c:glass_blocks'}}, 'result': {'id': f'{MOD}:{lantern}', 'count': 4}})
+    write(f'data/{MOD}/loot_table/blocks/{lantern}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:{lantern}'}],
+        'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+    write(f'assets/{MOD}/blockstates/{lantern}.json', {'variants': {'': {'model': f'{MOD}:block/{lantern}'}}})
+    write(f'assets/{MOD}/models/item/{lantern}.json', {'parent': f'{MOD}:block/{lantern}'})
+    base, light = rgb(hexa), rgb(hexa) * 0.35 + 255 * 0.65
+    png(f'block/glow_{color}', np.array([base, base * 0.92, base * 0.6 + light * 0.4])[rng.randint(0, 3, (16, 16))])
+    png(f'block/core_{color}', np.array([light, light, [255] * 3])[rng.randint(0, 3, (16, 16))])
+    frame = [box([x, 0, z], [x + 2, 16, z + 2], 'wood') for x in (0, 14) for z in (0, 14)]
+    for y in (0, 14):
+        frame += [box([2, y, z], [14, y + 2, z + 2], 'wood') for z in (0, 14)] + [box([x, y, 2], [x + 2, y + 2, 14], 'wood') for x in (0, 14)]
+    write(f'assets/{MOD}/models/block/{lantern}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': f'{MOD}:block/glow_{color}',
+        'wood': f'{MOD}:block/loom_wood', 'glow': f'{MOD}:block/glow_{color}', 'core': f'{MOD}:block/core_{color}'}, 'elements': frame + [
+        box([6, 6, 6], [10, 10, 10], 'core', True), box([3, 6.8, 6.8], [13, 9.2, 9.2], 'glow', True), box([6.8, 2, 6.8], [9.2, 14, 9.2], 'glow', True),
+        box([6.8, 6.8, 3], [9.2, 9.2, 13], 'glow', True)]})
+    dark = '#%02x%02x%02x' % tuple(int(v * 0.6) for v in base)
+    bright = '#%02x%02x%02x' % tuple(int(v) for v in light)
+    item(f'star_dust_{color}', ['', '         w', '    w   waw', '         w', '     a', '   w   aba    w', '      abwba  ', '     abbwwba', '    aabwwwbba', '   aabbbwbbbaa',
+        '  aabbaabbbabbaa', '  dabbbbbbabbbad', '   ddaabbbbaadd', '     dddddddd', '', ''], dict(a=hexa, b=bright, w='#ffffff', d=dark))
+    write(f'assets/{MOD}/models/item/star_dust_{color}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/star_dust_{color}'}})
+item('star_prism', ['       kk', '      kwwk', '     kwrrwk', '     krrook', '    kwrooyyk', '    kvwooyyk', '   kvvwwyyggk', '   kvvvwwgggk', '  kvvvbwwwgggk', '  kvvbbbwwwggk', '   kbbbbbwwck',
+    '    kbbbcccck', '     kbbccck', '      kbcck', '       kkk', ''], dict(k='#1a1430', w='#ffffff', r='#ff5a48', o='#ff9a48', y='#ffc83c', g='#5ce070', c='#8fe8ff', b='#48a8ff', v='#b868ff'))
+write(f'assets/{MOD}/models/item/star_prism.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/star_prism'}})
 
 # ---- Texte
 T = {}
@@ -249,13 +284,13 @@ SHAPES = dict(
               'Connect 3 stars in a loop. Blesses all players in range. The wand blesses you for 5 minutes anywhere.'),
     ring=('Ring', 'Ring', 'Mindestens 4 Sterne im Kreis. Verwandelt, was im Vorrat liegt. Der Stab verwandelt, was am Boden liegt.',
           'At least 4 stars in a loop. Transforms items in the store. The wand transforms items on the ground.'),
-    crown=('Krone', 'Crown', '1 Stern in der Mitte, 3 oder mehr außen. Lässt Gegenstände regnen. Der Stab ruft einen Meteorschauer.',
+    crown=('Krone', 'Crown', '1 Stern in der Mitte, 3 oder mehr außen. Lässt Sternenstaub und Baustoffe regnen. Der Stab ruft einen Meteorschauer.',
            '1 star in the middle, 3 or more around it. Rains items. The wand calls a meteor shower.'),
     hourglass=('Sanduhr', 'Hourglass', '2 Kreise teilen sich 1 Stern. Lässt die Zeit schneller laufen. Der Stab hilft 10 Sekunden an einer Stelle.',
                '2 loops share 1 star. Speeds up time. The wand does it for 10 seconds in one spot.'),
     chain=('Kette', 'Chain', '3 oder mehr Sterne in einer Linie. Trifft Monster in Reichweite. Der Stab wirft Blitze, die weiterspringen.',
            '3 or more stars in a line. Strikes monsters in range. The wand throws bolts that jump on.'),
-    kite=('Drachen', 'Kite', 'Ein Kreis mit einem Schweif. Wirkt nur aus dem Stab und erschafft eine Insel, wo du hinschaust.',
+    kite=('Drachen', 'Kite', 'Ein Kreis mit einem Schweif. Wirkt nur aus dem Stab und erschafft Bauland, wo du hinschaust.',
           'A loop with one tail. Works only from the wand and raises an islet where you look.'))
 EFFECTS = dict(
     triangle=dict(red=('Stärke und Schutz vor Feuer', 'Strength and fire resistance'), gold=('Schneller abbauen und Glück', 'Haste and luck'),
@@ -264,9 +299,9 @@ EFFECTS = dict(
     ring=dict(red=('Schmilzt alles ohne Brennstoff', 'Smelts anything without fuel'), gold=('Veredelt Metalle, macht aus Kohle Diamant', 'Refines metals, turns coal into diamond'),
               green=('Belebt: Erde, Holz, Leder', 'Brings to life: dirt, wood, leather'), blue=('Spült: Kies, Sand, Ton, Eis', 'Washes: gravel, sand, clay, ice'),
               violet=('Aus dem Ende: Endstein, Enderperlen', 'From the End: end stone, ender pearls'), white=('Reinigt und verzaubert Werkzeug, Rüstung und Bücher', 'Purifies and enchants tools, armor and books')),
-    crown=dict(red=('Redstone, Kohle, Kupfer, später Lohenruten und Netherit', 'Redstone, coal, copper, later blaze rods and netherite'), gold=('Leuchtstein, Gold, später Erfahrung und goldene Äpfel', 'Glowstone, gold, later experience and golden apples'),
-               green=('Schleim, Erde, Ton, später Smaragde', 'Slime, dirt, clay, later emeralds'), blue=('Lapis, Prismarin, Eis, später Diamanten', 'Lapis, prismarine, ice, later diamonds'),
-               violet=('Amethyst, Obsidian, später Enderperlen und Shulkerschalen', 'Amethyst, obsidian, later ender pearls and shulker shells'), white=('Quarz, Eisen, Fäden, später Ghasttränen und Nethersterne', 'Quartz, iron, string, later ghast tears and nether stars')),
+    crown=dict(red=('Glutstaub, Schwarzstein, später Pilzlicht', 'Ember dust, blackstone, later shroomlights'), gold=('Sonnenstaub, Sand, später Erfahrung und goldene Äpfel', 'Sun dust, sand, later experience and golden apples'),
+               green=('Waldstaub, Erde, Moos, später seltene Pflanzen', 'Forest dust, dirt, moss, later rare plants'), blue=('Meeresstaub, Eis, Ton, später Seelaternen und Schwämme', 'Sea dust, ice, clay, later sea lanterns and sponges'),
+               violet=('Nachtstaub, Endstein, Obsidian, später Echoscherben', 'Night dust, end stone, obsidian, later echo shards'), white=('Mondstaub, Schnee, Kalzit, später Glas und Quarz', 'Moon dust, snow, calcite, later glass and quartz')),
     hourglass=dict(red=('Öfen arbeiten schneller', 'Furnaces work faster'), gold=('Maschinen arbeiten schneller', 'Machines work faster'), green=('Pflanzen wachsen schneller', 'Plants grow faster'),
                    blue=('Tiere wachsen und vermehren sich schneller', 'Animals grow and breed faster'), violet=('Monster-Spawner arbeiten schneller', 'Monster spawners work faster'),
                    white=('Kristalle wachsen schneller, Kupfer altert', 'Crystals grow faster, copper ages')),
@@ -279,6 +314,10 @@ for c, (de, en, de_prefix, en_prefix) in COLORS.items():
     for s, (shape_de, shape_en, _, _) in SHAPES.items():
         t(f'constellation.{MOD}.{s}.{c}', de_prefix + shape_de.lower(), en_prefix + ' ' + shape_en)
         t(f'effect.{MOD}.{s}.{c}', *EFFECTS[s][c])
+    t(f'item.{MOD}.star_dust_{c}', de_prefix + 'staub', en_prefix + ' Dust')
+    t(f'block.{MOD}.star_lantern_{c}', de_prefix + 'laterne', en_prefix + ' Lantern')
+t(f'item.{MOD}.star_prism', 'Sternenprisma', 'Star Prism')
+t(f'item.{MOD}.star_prism.hint', 'Rechtsklick auf einen Sternwebstuhl: für immer 10 %% mehr Licht und Kraft, bis zu %s Mal', 'Right-click a star loom: 10%% more light and power forever, up to %s times')
 for s, (de, en, hint_de, hint_en) in SHAPES.items():
     t(g + 'shape.' + s, de, en)
     t(g + 'shape.' + s + '.hint', hint_de, hint_en)
@@ -291,7 +330,7 @@ t(f'item.{MOD}.star_wand.bind', 'Rechtsklick auf einen Sternwebstuhl verbindet i
 t(f'item.{MOD}.star_wand.use', 'Rechtsklick wirkt das gewählte Sternbild', 'Right-click casts the selected constellation')
 t(f'item.{MOD}.star_wand.cycle', 'Schleichen und Mausrad wechselt den Zauber', 'Sneak and scroll to switch spells')
 t(f'effect.{MOD}.star_flight', 'Sternenflug', 'Star Flight')
-for k, de, en in (('bound', 'Stab verbunden', 'Wand bound'), ('unbound', 'Klicke zuerst auf einen Sternwebstuhl', 'Click a star loom first'),
+for k, de, en in (('prism', 'Prisma eingewebt (%s von %s)', 'Prism woven in (%s of %s)'), ('prism_full', 'Dieser Webstuhl hat schon alle Prismen', 'This loom already has all prisms'), ('bound', 'Stab verbunden', 'Wand bound'), ('unbound', 'Klicke zuerst auf einen Sternwebstuhl', 'Click a star loom first'),
                   ('no_spell', 'Am Himmel ist noch kein Sternbild', 'There is no constellation in the sky yet'), ('no_light', 'Zu wenig Sternenlicht im Webstuhl', 'Not enough starlight in the loom'),
                   ('loom_gone', 'Der Webstuhl steht nicht mehr dort', 'The loom is no longer there'), ('no_target', 'Schau auf einen Block', 'Look at a block'),
                   ('no_items', 'Hier liegt nichts, was sich verwandeln lässt', 'Nothing here can be transformed'), ('nothing_to_speed_up', 'Hier gibt es nichts zu beschleunigen', 'Nothing here to speed up')):
@@ -306,7 +345,7 @@ for k, de, en in (
     ('no_constellations', 'Verbinde Sterne, indem du von einem zum anderen ziehst. Die Formen stehen im Buch.', 'Link stars by dragging from one to another. The shapes are in the book.'),
     ('unknown', 'Unbekannt', 'Unknown'), ('unknown.short', 'leuchtet nur', 'only glows'), ('unknown.hint', 'Diese Form kennt niemand. Die Sterne geben trotzdem Licht. Im Buch stehen alle Formen.', 'Nobody knows this shape. The stars still give light. The book lists all shapes.'),
     ('level', 'Stufe %s', 'Level %s'), ('off', 'aus', 'off'), ('click_off', 'Klicken zum Ausschalten', 'Click to turn off'), ('click_on', 'Klicken zum Einschalten', 'Click to turn on'),
-    ('rate.crown', '%s Mal pro Minute', '%s times per minute'), ('rate.ring', '%s Verwandlungen pro Minute', '%s transformations per minute'), ('rate.chain', '%s Schaden, %s Ziele pro Sekunde', '%s damage, %s targets per second'),
+    ('rate.crown', '%s Mal pro Minute', '%s times per minute'), ('rate.ring', '%s Schritte pro Minute', '%s steps per minute'), ('rate.chain', '%s Schaden, %s Ziele pro Sekunde', '%s damage, %s targets per second'),
     ('range', 'Reichweite: %s Blöcke', 'Range: %s blocks'), ('auto', 'Aufwerten', 'Improve'), ('auto.hint', 'Tauscht Sterne am Himmel von selbst gegen größere derselben Farbe', 'Swaps stars in the sky for larger ones of the same color by itself'),
     ('status.waiting', 'Ohne Köder', 'No bait'), ('status.waiting.hint', 'Farbe zufällig. Ein Köder im Vorrat lockt eine bestimmte Farbe an und doppelt so viele Sterne.', 'Random colors. Bait in the store attracts one color and twice as many stars.'),
     ('status.bait', 'Köder wirkt', 'Bait active'), ('status.bait.hint', 'Es fallen nur Sterne in der Farbe des Köders', 'Only stars in the bait color fall'),
@@ -319,14 +358,14 @@ for k, de, en in (
     ('power.glow', 'Leuchtkraft', 'Glow'), ('power.glow.hint', '+%s %% Licht, danach +%s %%', '+%s%% light, then +%s%%'),
     ('power.power', 'Zauberkraft', 'Spell Power'), ('power.power.hint', '+%s %% Kraft, danach +%s %%', '+%s%% power, then +%s%%'),
     ('power.range', 'Reichweite', 'Range'), ('power.range.hint', '%s Blöcke, danach %s', '%s blocks, then %s'),
-    ('origin', 'Urlicht: %s (+%s %%)', 'Origin light: %s (+%s%%)'), ('new_sky', 'Neuer Himmel', 'New Sky'), ('new_sky.confirm', 'Noch einmal klicken: Alle Sterne verglühen!', 'Click again: all stars will burn out!'),
+    ('bonus', 'Urlicht %s, Prismen %s: +%s %%', 'Origin light %s, prisms %s: +%s%%'), ('new_sky', 'Neuer Himmel', 'New Sky'), ('new_sky.confirm', 'Noch einmal klicken: Alle Sterne verglühen!', 'Click again: all stars will burn out!'),
     ('new_sky.gain', 'Gibt %s Urlicht: für immer +%s %% Kraft und Licht', 'Gives %s origin light: +%s%% power and light forever'), ('new_sky.locked', 'Gesammeltes Licht: %s von %s', 'Gathered light: %s of %s'),
     ('new_sky.hint', 'Sterne, Licht und Kräfte beginnen von vorn. Das Urlicht bleibt für immer und färbt deinen Himmel.', 'Stars, light and powers start over. Origin light stays forever and colors your sky.'),
     ('store.bait', 'Köder', 'Bait'), ('store.input', 'Für Ringe', 'For rings'), ('store.output', 'Ausgabe', 'Output'),
     ('store.bait_none', 'Köder: Redstone, Gold, Setzling, Lapis, Amethyst oder Quarz. Seltenes wie Lohenruten oder Enderperlen lockt größere Sterne an.', 'Bait: redstone, gold, sapling, lapis, amethyst or quartz. Rare things like blaze rods or ender pearls attract larger stars.'),
     ('store.bait_active', 'Lockt gerade Sterne in dieser Farbe an: %s', 'Attracting stars of this color: %s'),
     ('store.pipes', 'Rohre füllen Köder und Zutaten nach. Kisten daneben bekommen die Ausgabe.', 'Pipes refill bait and ingredients. Chests next to it receive the output.'),
-    ('recipes.open', 'Klicken für alle Verwandlungen', 'Click for all transformations'), ('recipes.back', 'Klicken: zurück. S = ab Stufe', 'Click: back. S = from level'), ('recipes.level', 'Ab Stufe %s', 'From level %s')):
+    ('recipes.open', 'Klicken für alle Verwandlungen', 'Click for all transformations'), ('recipes.back', 'Klicken: zurück. S = ab Stufe', 'Click: back. S = from level'), ('recipes.level', 'Ab Stufe %s', 'From level %s'), ('recipes.effort', 'Dauert so lange wie %s einfache', 'Takes as long as %s simple ones')):
     t(g + k, de, en)
 for k, de, en in (('light', 'Sternenlicht', 'Starlight'), ('fall_speed', 'Tempo der Sternschnuppen', 'Shooting star speed'), ('items', 'Menge der Gegenstände', 'Item amount'), ('max_extra_ticks', 'Höchste Beschleunigung', 'Highest acceleration'),
                   ('max_islet_radius', 'Größter Inselradius', 'Largest islet radius'), ('show_sky', 'Sterne zeichnen', 'Show stars'), ('show_cloth', 'Nachthimmel zeichnen', 'Show night sky')):

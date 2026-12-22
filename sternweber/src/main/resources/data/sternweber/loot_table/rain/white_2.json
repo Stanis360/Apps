@@ -6,18 +6,38 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:ghast_tear",
-          "weight": 2
+          "name": "sternweber:star_dust_white",
+          "weight": 8,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 3
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:phantom_membrane",
-          "weight": 3
+          "name": "minecraft:glass",
+          "weight": 3,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 6
+              }
+            }
+          ]
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:iron_ingot",
-          "weight": 5,
+          "name": "minecraft:smooth_quartz",
+          "weight": 2,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -31,7 +51,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:end_rod",
+          "name": "minecraft:candle",
           "weight": 2,
           "functions": [
             {
@@ -39,7 +59,7 @@
               "count": {
                 "type": "minecraft:uniform",
                 "min": 1,
-                "max": 2
+                "max": 3
               }
             }
           ]

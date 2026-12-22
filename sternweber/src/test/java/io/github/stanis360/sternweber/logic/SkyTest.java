@@ -24,7 +24,7 @@ class SkyTest {
         for (int size = 1; size <= StarMath.MAX_SIZE; size++) {
             Constellation c = triangle(StarColor.RED, StarColor.RED, StarColor.RED, size).constellations().getFirst();
             assertEquals(Shape.TRIANGLE, c.shape());
-            assertEquals(size, StarMath.level(c.power(0, 0)));
+            assertEquals(size, StarMath.level(c.power(0, 1)));
         }
     }
 
@@ -107,7 +107,7 @@ class SkyTest {
                     }
                 }
             }
-            double gain = StarMath.lightPerTick(sky.starPower(), levels[Upgrade.GLOW.ordinal()], 0, t % 24000 > 13000);
+            double gain = StarMath.lightPerTick(sky.starPower(), levels[Upgrade.GLOW.ordinal()], 1, t % 24000 > 13000);
             light += gain;
             total += gain;
             Upgrade cheapest = null;

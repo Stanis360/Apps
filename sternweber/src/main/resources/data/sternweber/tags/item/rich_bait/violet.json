@@ -4,6 +4,7 @@
     "minecraft:ender_eye",
     "minecraft:shulker_shell",
     "minecraft:echo_shard",
+    "sternweber:star_dust_violet",
     {
       "id": "weltenbaum:fruit_ender",
       "required": false

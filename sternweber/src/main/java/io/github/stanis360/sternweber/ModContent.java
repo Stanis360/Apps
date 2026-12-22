@@ -2,10 +2,14 @@ package io.github.stanis360.sternweber;
 
 import io.github.stanis360.sternweber.block.LoomBlock;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
+import io.github.stanis360.sternweber.item.PrismItem;
 import io.github.stanis360.sternweber.item.WandData;
 import io.github.stanis360.sternweber.item.WandItem;
+import io.github.stanis360.sternweber.logic.StarColor;
 import io.github.stanis360.sternweber.magic.WeavingRecipe;
 import io.github.stanis360.sternweber.menu.LoomMenu;
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.function.Supplier;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -53,6 +57,20 @@ public final class ModContent {
             ITEMS.registerItem("star_loom", p -> new LoomBlock.Item(LOOM.get(), p), new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
     public static final DeferredItem<WandItem> WAND =
             ITEMS.registerItem("star_wand", WandItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+
+    public static final DeferredItem<PrismItem> PRISM =
+            ITEMS.registerItem("star_prism", PrismItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.RARE));
+    public static final Map<StarColor, DeferredItem<Item>> DUSTS = new EnumMap<>(StarColor.class);
+
+    static {
+        for (StarColor color : StarColor.values()) {
+            DUSTS.put(color, ITEMS.registerSimpleItem("star_dust_" + color.id()));
+        }
+        for (StarColor color : StarColor.values()) {
+            ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock("star_lantern_" + color.id(), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE).strength(1).sound(SoundType.GLASS).lightLevel(s -> 15).noOcclusion()));
+        }
+    }
 
     public static final Supplier<DataComponentType<WandData>> WAND_DATA = COMPONENTS.registerComponentType("wand",
             b -> b.persistent(WandData.CODEC).networkSynchronized(WandData.STREAM_CODEC));

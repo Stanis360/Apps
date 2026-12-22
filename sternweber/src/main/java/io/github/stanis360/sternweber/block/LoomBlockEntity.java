@@ -84,6 +84,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     /** Alles Licht seit dem letzten neuen Himmel, danach richtet sich das Urlicht. */
     private double gathered;
     private int origin;
+    private int prisms;
     private boolean auto = true;
     private int fallTimer = 100;
     private boolean outputBlocked;
@@ -188,6 +189,23 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         return origin;
     }
 
+    public int prisms() {
+        return prisms;
+    }
+
+    public double bonus() {
+        return StarMath.bonus(origin, prisms);
+    }
+
+    public boolean addPrism() {
+        if (prisms >= StarMath.MAX_PRISMS) {
+            return false;
+        }
+        prisms++;
+        changed();
+        return true;
+    }
+
     public boolean auto() {
         return auto;
     }
@@ -205,7 +223,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public double power(Constellation constellation) {
-        return constellation.power(upgrade(Upgrade.POWER), origin);
+        return constellation.power(upgrade(Upgrade.POWER), bonus());
     }
 
     public int level(Constellation constellation) {
@@ -214,7 +232,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
 
     public double lightPerTick() {
         double config = level == null || level.isClientSide ? 1 : Config.LIGHT.get();
-        return StarMath.lightPerTick(sky.starPower(), upgrade(Upgrade.GLOW), origin, isNight()) * config;
+        return StarMath.lightPerTick(sky.starPower(), upgrade(Upgrade.GLOW), bonus(), isNight()) * config;
     }
 
     public int fallInterval() {
@@ -242,7 +260,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public boolean isUntouched() {
-        return sky.stars().isEmpty() && gathered == 0;
+        return sky.stars().isEmpty() && gathered == 0 && origin == 0 && prisms == 0;
     }
 
     /** Wo ein Stern in der Welt steht. */
@@ -465,23 +483,27 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         if (!any) {
             return;
         }
-        int left = advance(index, StarMath.weavesPerTick(power(c)));
-        for (int slot = FIRST_INPUT; slot < FIRST_OUTPUT && left > 0; slot++) {
+        double steps = Math.min(100_000, progress.getOrDefault(index, 0.0) + StarMath.weavesPerTick(power(c)) * PULSE * Config.ITEMS.get());
+        boolean saving = false;
+        for (int slot = FIRST_INPUT; slot < FIRST_OUTPUT && !saving; slot++) {
             ItemStack input = items.getStackInSlot(slot);
             Weaving.Result result = Weaving.find(server, input, c.color(), level);
             if (result == null) {
                 continue;
             }
-            int times = Math.min(left, input.getCount() / result.count());
+            int wanted = input.getCount() / result.count();
             int fits = space(result.stack()) / result.stack().getCount();
-            outputBlocked = fits < times;
-            times = Math.min(times, fits);
+            int times = Math.min(Math.min(wanted, fits), (int) (steps / result.effort()));
+            outputBlocked = fits < wanted;
+            // Reichen die Schritte noch nicht, wird für diesen Gegenstand angespart.
+            saving = times < Math.min(wanted, fits);
             if (times > 0) {
                 items.extractItem(slot, times * result.count(), false);
                 store(result.stack(), result.stack().getCount() * times);
-                left -= times;
+                steps -= times * result.effort();
             }
         }
+        progress.put(index, saving ? steps : steps % 1);
     }
 
     private void accelerate(ServerLevel server, Constellation c, int index) {
@@ -629,6 +651,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         tag.putDouble("light", light);
         tag.putDouble("gathered", gathered);
         tag.putInt("origin", origin);
+        tag.putInt("prisms", prisms);
         tag.putBoolean("auto", auto);
         tag.putBoolean("blocked", outputBlocked);
     }
@@ -650,6 +673,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         light = tag.getDouble("light");
         gathered = tag.getDouble("gathered");
         origin = tag.getInt("origin");
+        prisms = tag.getInt("prisms");
         auto = !tag.contains("auto") || tag.getBoolean("auto");
         outputBlocked = tag.getBoolean("blocked");
         if (tag.contains("items", Tag.TAG_COMPOUND)) {

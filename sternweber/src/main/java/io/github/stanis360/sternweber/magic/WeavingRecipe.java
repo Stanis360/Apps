@@ -21,8 +21,12 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 
-/** Eine Verwandlung im Ring der passenden Farbe. */
-public record WeavingRecipe(StarColor color, Ingredient ingredient, int count, ItemStack result, int level)
+/**
+ * Eine Verwandlung im Ring der passenden Farbe.
+ *
+ * @param effort so viele Arbeitsschritte kostet einmal Verwandeln, damit Wertvolles auch bei hohem Tempo langsam entsteht
+ */
+public record WeavingRecipe(StarColor color, Ingredient ingredient, int count, ItemStack result, int level, int effort)
         implements Recipe<WeavingRecipe.Input> {
     public record Input(ItemStack stack, StarColor color, int level) implements RecipeInput {
         @Override
@@ -87,13 +91,15 @@ public record WeavingRecipe(StarColor color, Ingredient ingredient, int count, I
                 Ingredient.CODEC_NONEMPTY.fieldOf("ingredient").forGetter(WeavingRecipe::ingredient),
                 ExtraCodecs.intRange(1, 64).optionalFieldOf("count", 1).forGetter(WeavingRecipe::count),
                 ItemStack.STRICT_CODEC.fieldOf("result").forGetter(WeavingRecipe::result),
-                ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(WeavingRecipe::level)).apply(i, WeavingRecipe::new));
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("level", 1).forGetter(WeavingRecipe::level),
+                ExtraCodecs.POSITIVE_INT.optionalFieldOf("effort", 1).forGetter(WeavingRecipe::effort)).apply(i, WeavingRecipe::new));
         private static final StreamCodec<RegistryFriendlyByteBuf, WeavingRecipe> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT.map(StarColor::byIndex, StarColor::ordinal), WeavingRecipe::color,
                 Ingredient.CONTENTS_STREAM_CODEC, WeavingRecipe::ingredient,
                 ByteBufCodecs.VAR_INT, WeavingRecipe::count,
                 ItemStack.STREAM_CODEC, WeavingRecipe::result,
                 ByteBufCodecs.VAR_INT, WeavingRecipe::level,
+                ByteBufCodecs.VAR_INT, WeavingRecipe::effort,
                 WeavingRecipe::new);
 
         @Override

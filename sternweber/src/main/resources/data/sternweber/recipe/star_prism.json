@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RAG",
+    "VDL",
+    "BAW"
+  ],
+  "key": {
+    "R": {
+      "item": "sternweber:star_dust_red"
+    },
+    "G": {
+      "item": "sternweber:star_dust_gold"
+    },
+    "V": {
+      "item": "sternweber:star_dust_violet"
+    },
+    "L": {
+      "item": "sternweber:star_dust_green"
+    },
+    "B": {
+      "item": "sternweber:star_dust_blue"
+    },
+    "W": {
+      "item": "sternweber:star_dust_white"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "sternweber:star_prism",
+    "count": 1
+  }
+}

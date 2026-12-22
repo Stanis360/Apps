@@ -9,5 +9,6 @@
     "id": "minecraft:emerald",
     "count": 2
   },
-  "level": 4
+  "level": 4,
+  "effort": 16
 }

@@ -9,5 +9,6 @@
     "id": "minecraft:shulker_shell",
     "count": 1
   },
-  "level": 6
+  "level": 6,
+  "effort": 32
 }

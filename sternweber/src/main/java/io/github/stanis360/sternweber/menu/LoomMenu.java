@@ -2,12 +2,14 @@ package io.github.stanis360.sternweber.menu;
 
 import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
@@ -28,7 +30,17 @@ public final class LoomMenu extends AbstractContainerMenu {
     private final boolean server;
 
     public LoomMenu(int id, Inventory inventory, RegistryFriendlyByteBuf data) {
-        this(id, inventory, (LoomBlockEntity) inventory.player.level().getBlockEntity(data.readBlockPos()));
+        this(id, inventory, clientLoom(inventory.player.level(), data.readBlockPos()));
+    }
+
+    /** Ist der Chunk beim Spieler noch nicht da, öffnet sich ein leeres Menü statt eines Fehlers, der ihn vom Server wirft. */
+    private static LoomBlockEntity clientLoom(Level level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof LoomBlockEntity loom) {
+            return loom;
+        }
+        LoomBlockEntity empty = new LoomBlockEntity(pos, ModContent.LOOM.get().defaultBlockState());
+        empty.setLevel(level);
+        return empty;
     }
 
     public LoomMenu(int id, Inventory inventory, LoomBlockEntity loom) {

@@ -9,5 +9,6 @@
     "id": "minecraft:ender_pearl",
     "count": 1
   },
-  "level": 3
+  "level": 3,
+  "effort": 4
 }

@@ -13,8 +13,13 @@ import org.jetbrains.annotations.Nullable;
 
 /** Was ein Ring aus einem Gegenstand macht. */
 public final class Weaving {
-    /** @param count so viele Gegenstände werden für einmal Verwandeln verbraucht */
-    public record Result(int count, ItemStack stack) {}
+    private static final int ENCHANT_EFFORT = 8;
+
+    /**
+     * @param count so viele Gegenstände werden für einmal Verwandeln verbraucht
+     * @param effort so viele Arbeitsschritte kostet das
+     */
+    public record Result(int count, ItemStack stack, int effort) {}
 
     private Weaving() {}
 
@@ -25,13 +30,13 @@ public final class Weaving {
         }
         var recipe = level.getRecipeManager().getRecipeFor(ModContent.WEAVING.get(), new WeavingRecipe.Input(input, color, spellLevel), level);
         if (recipe.isPresent()) {
-            return new Result(recipe.get().value().count(), recipe.get().value().result().copy());
+            return new Result(recipe.get().value().count(), recipe.get().value().result().copy(), recipe.get().value().effort());
         }
         return switch (color) {
             case RED -> level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SingleRecipeInput(input), level)
                     .map(smelting -> smelting.value().assemble(new SingleRecipeInput(input), level.registryAccess()))
-                    .filter(stack -> !stack.isEmpty()).map(stack -> new Result(1, stack)).orElse(null);
-            case WHITE -> input.isEnchantable() ? new Result(1, enchant(level, input, spellLevel)) : null;
+                    .filter(stack -> !stack.isEmpty()).map(stack -> new Result(1, stack, 1)).orElse(null);
+            case WHITE -> input.isEnchantable() ? new Result(1, enchant(level, input, spellLevel), ENCHANT_EFFORT) : null;
             default -> null;
         };
     }
