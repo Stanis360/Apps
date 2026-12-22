@@ -1,5 +1,5 @@
 [sorting]
-	# Kein Sortier-Knopf in den Menüs unserer eigenen Mods, dort liegt er mitten im Bild.
+	# In unseren Maschinen soll das Sortieren keine Upgrades und Vorräte umräumen.
 	[[sorting.containerOverrides]]
 		containerClass = "io.github.stanis360.*"
 		sortRange = ""

@@ -68,18 +68,15 @@ def kapitel(Kapitel):
     q("teil_funke", "Teil 2: Ewiger Funke", 16, -4, ["himmelszucht:ewiger_funke"], """
         Ein zweites Sturmherz der Stufe 5, vier Blitzableiter und vier dichte Energiezellen. Darin schläft ein ganzer Sturm.
         """, "supernova", [200], "haupt", ohne_linie=True)
-    q("feinmechanik", "Feinmechanik", 10, 4, ["himmelszucht:feinmechanik"], """
-        Uhren, Komparatoren und Elite-Schaltkreise. Bestell sie in der Stadt, dafür ist sie da.
-        """, "supernova", [("minecraft:redstone_block", 16), 80])
-    q("glaskunst", "Glaskunst", 12, 4, ["himmelszucht:glaskunst"], """
-        Getöntes Glas, leuchtendes Quarzglas und in der Mitte ein Leuchtfeuer.
-        """, "supernova", [("minecraft:tinted_glass", 16), 80])
-    q("schreinerei", "Schreinerarbeit", 14, 4, ["himmelszucht:schreinerei"], """
-        Bretter vom Weltenbaum, Bücherregale und ein Lesepult.
-        """, "supernova", [("minecraft:bookshelf", 8), 80])
-    q("teil_meisterwerk", "Teil 3: Meisterwerk der Stadt", 14, 0.5, ["himmelszucht:meisterwerk"], """
-        Zwei von jeder Handwerkskunst und drei Smaragdblöcke. Leg Stoff ins Lager und schau zu, wie eine ganze Stadt daran baut.
-        """, ["feinmechanik", "glaskunst", "schreinerei"], [300], "haupt")
+    q("metropole", "Metropole", 11, 3, [("haken", "Meine Stadt ist eine Metropole")], """
+        Die letzte Ausbaustufe der Stadt im Glas. Stell sie dorthin, wo du nachts am liebsten sitzt.
+        """, "grossstadt", [("minecraft:cake", 8), 500], "haupt", "stadtimglas:city")
+    q("herzen", "Sechzehn Herzen", 13, 3, [("stadtimglas:clockwork_heart", 16)], """
+        Häng einen Musterverteiler an die Kuppel, dann bestellst du sie im ME-Netz und die Stadt arbeitet durch.
+        """, "metropole", [("stadtimglas:lens", 8), 200], "haupt")
+    q("teil_meisterwerk", "Teil 3: Meisterwerk der Stadt", 14, 0.5, ["stadtimglas:masterpiece"], """
+        Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut.
+        """, "herzen", [500], "haupt")
     q("teil_dunkel", "Teil 4: Dunkle Materie", 16, 2, [("schwarzesloch:dark_matter", 16)], """
         Zwei Stück kommen in die Wiege. Mit dem Rest fütterst du deine Halteringe.
         """, "supernova", [200], "haupt", ohne_linie=True)
@@ -111,9 +108,6 @@ def kapitel(Kapitel):
     q("sechs_welten", "Sechs Welten", 25, 1, [("haken", "Sechs Planeten kreisen um meine Sonne")], """
         Eine für Eisen, eine für Diamanten, eine nur zum Anschauen. Such dir aus, welche.
         """, "erster_umlauf", [("minecraft:nether_star", 8), 2000], "probe", "miniplanet:star_cradle")
-    q("metropole", "Metropole", 23, -3, [("haken", "Meine Stadt ist eine Metropole")], """
-        Die letzte Ausbaustufe der Stadt im Glas. Stell sie dorthin, wo du nachts am liebsten sitzt.
-        """, "erster_umlauf", [("minecraft:cake", 8), 1000], "probe", "stadtimglas:city")
     q("ende6", "Himmelszüchter", 25, -1, [("haken", "Ich habe mir den Himmel angesehen")], """
         Am Anfang war da ein bisschen Erde und ein Kern aus Bruchstein. Jetzt kreist über deiner Insel ein Sonnensystem.
         Danke fürs Spielen. Der Baum trägt weiter, der Sturm hört nicht auf, und Platz für mehr Planeten ist immer.

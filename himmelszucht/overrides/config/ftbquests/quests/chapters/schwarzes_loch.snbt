@@ -1,4 +1,5 @@
 {
+	autofocus_id: "011F758F6984249F"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "schwarzes_loch"
@@ -777,6 +778,42 @@
 			]
 		}
 		{
+			id: "44CB069A6DC784F5"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "503C4C0A346FD183"
+					item: {
+						count: 1
+						id: "stadtimglas:clockwork_heart"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "244A2B8478F064BD"
+					item: {
+						count: 1
+						id: "stadtimglas:gearbox"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "43585163B15BC0DF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"126344B9A7D76427"
+			]
+		}
+		{
 			id: "11DD10E44E027935"
 			shape: "square"
 			size: 1.25d
@@ -810,6 +847,7 @@
 			dependencies: [
 				"69C309A425B92F5F"
 				"74EEFCD162413B21"
+				"44CB069A6DC784F5"
 			]
 		}
 		{

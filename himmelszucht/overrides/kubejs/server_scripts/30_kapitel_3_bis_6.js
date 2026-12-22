@@ -1,5 +1,22 @@
 // Jede eigene Mod gehört zu einem Kapitel. Ihre Einstiegsblöcke brauchen deshalb etwas aus dem Kapitel davor.
 ServerEvents.recipes(event => {
+  // Kapitel 3: Mast und Laser der dritten Stufe brauchen Teile, die nur die Stadt bauen kann.
+  event.remove({ id: 'sturmzucht:mast_mk3' })
+  event.shaped('sturmzucht:mast_mk3', ['DRD', 'DMD', 'DGD'], {
+    D: '#c:gems/diamond',
+    R: 'minecraft:lightning_rod',
+    M: 'sturmzucht:mast_mk2',
+    G: 'stadtimglas:gearbox'
+  }).id('himmelszucht:mast_mk3')
+  event.remove({ id: 'miniplanet:laser_mk3' })
+  event.shaped('miniplanet:laser_mk3', ['DAD', 'GLG', 'DSD'], {
+    D: '#c:gems/diamond',
+    A: 'minecraft:amethyst_block',
+    G: 'minecraft:glowstone',
+    L: 'miniplanet:laser_mk2',
+    S: 'stadtimglas:lens'
+  }).id('himmelszucht:laser_mk3')
+
   // Kapitel 4: Das Loch braucht Materie, die ein ME-System zusammengepresst hat.
   event.remove({ id: 'schwarzesloch:hole' })
   event.shaped('schwarzesloch:hole', ['OPO', 'MGM', 'OOO'], {
@@ -8,6 +25,15 @@ ServerEvents.recipes(event => {
     M: 'ae2:matter_ball',
     G: 'mekanism:steel_casing'
   }).id('himmelszucht:loch_sockel')
+
+  event.remove({ id: 'schwarzesloch:ring_tier_4' })
+  event.shaped('schwarzesloch:ring_tier_4', ['MDM', 'TRT', 'MHM'], {
+    M: 'schwarzesloch:dark_matter',
+    D: '#c:storage_blocks/diamond',
+    T: 'minecraft:ghast_tear',
+    R: 'schwarzesloch:ring_tier_3',
+    H: 'stadtimglas:clockwork_heart'
+  }).id('himmelszucht:haltering_4')
 
   // Kapitel 5: Dunkle Materie aus dem Loch und Moos vom Mond wecken den Weltenbaum.
   event.remove({ id: 'weltenbaum:root_heart' })
@@ -50,31 +76,6 @@ ServerEvents.recipes(event => {
     H: 'sturmzucht:heart_tier_5'
   }).id('himmelszucht:ewiger_funke')
 
-  // Drei Gewerke, die eine Stadt mit vollem Lager von allein baut.
-  event.shaped('himmelszucht:feinmechanik', ['UKU', 'CPC', 'UKU'], {
-    U: 'minecraft:clock',
-    K: 'minecraft:comparator',
-    C: 'mekanism:elite_control_circuit',
-    P: 'ae2:engineering_processor'
-  }).id('himmelszucht:feinmechanik')
-  event.shaped('himmelszucht:glaskunst', ['TLT', 'QBQ', 'TLT'], {
-    T: 'minecraft:tinted_glass',
-    L: 'minecraft:lantern',
-    Q: 'ae2:quartz_vibrant_glass',
-    B: 'minecraft:beacon'
-  }).id('himmelszucht:glaskunst')
-  event.shaped('himmelszucht:schreinerei', ['WRW', 'RLR', 'WRW'], {
-    W: 'weltenbaum:world_planks',
-    R: 'minecraft:bookshelf',
-    L: 'minecraft:lectern'
-  }).id('himmelszucht:schreinerei')
-  event.shaped('himmelszucht:meisterwerk', ['FGS', 'EEE', 'SGF'], {
-    F: 'himmelszucht:feinmechanik',
-    G: 'himmelszucht:glaskunst',
-    S: 'himmelszucht:schreinerei',
-    E: '#c:storage_blocks/emerald'
-  }).id('himmelszucht:meisterwerk')
-
   event.shaped('himmelszucht:sternenlegierung', ['APA', 'VQU', 'NAN'], {
     A: '#c:ingots/allthemodium',
     V: '#c:ingots/vibranium',
@@ -100,7 +101,7 @@ ServerEvents.recipes(event => {
     S: 'miniplanet:star_remnant',
     F: 'himmelszucht:ewiger_funke',
     K: 'miniplanet:core_tier_5',
-    M: 'himmelszucht:meisterwerk',
+    M: 'stadtimglas:masterpiece',
     L: 'himmelszucht:sternenlegierung',
     C: '#himmelszucht:kronenfruechte'
   }).id('himmelszucht:sonnenwiege')

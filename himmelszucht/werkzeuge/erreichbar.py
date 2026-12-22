@@ -84,14 +84,14 @@ EIGENE = [
     # Kapitel 6
     ("miniplanet:nova_igniter miniplanet:core_tier_5", "miniplanet:star_remnant"),
     ("ae2:dense_energy_cell lightning_rod sturmzucht:heart_tier_5", "himmelszucht:ewiger_funke"),
-    ("clock comparator mekanism:elite_control_circuit ae2:engineering_processor", "himmelszucht:feinmechanik"),
-    ("tinted_glass lantern ae2:quartz_vibrant_glass beacon", "himmelszucht:glaskunst"),
-    ("weltenbaum:world_planks bookshelf lectern", "himmelszucht:schreinerei"),
-    ("himmelszucht:feinmechanik himmelszucht:glaskunst himmelszucht:schreinerei emerald_block", "himmelszucht:meisterwerk"),
+    ("diamond lightning_rod sturmzucht:mast_mk2 stadtimglas:gearbox", "sturmzucht:mast_mk3"),
+    ("diamond amethyst_block glowstone miniplanet:laser_mk2 stadtimglas:lens", "miniplanet:laser_mk3"),
+    ("schwarzesloch:dark_matter diamond_block ghast_tear schwarzesloch:ring_tier_3 stadtimglas:clockwork_heart",
+     "schwarzesloch:ring_tier_4"),
     ("allthemodium:allthemodium_ingot allthemodium:vibranium_ingot allthemodium:unobtainium_ingot netherite_block "
      "advanced_ae:quantum_alloy_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
     ("schwarzesloch:dark_matter miniplanet:star_remnant himmelszucht:ewiger_funke miniplanet:core_tier_5 "
-     "himmelszucht:meisterwerk himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
+     "stadtimglas:masterpiece himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
     ("industrialforegoing:plastic miniplanet:star_remnant iron_ore industrialforegoing:machine_frame_advanced "
      "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]

@@ -1,4 +1,5 @@
 {
+	autofocus_id: "40263FF7E6DDDB61"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "sterne"
@@ -728,115 +729,76 @@
 			hide_dependency_lines: true
 		}
 		{
-			id: "07E7C5082A27EEFB"
-			shape: "circle"
-			size: 1.0d
-			x: 10.0d
-			y: 4.0d
+			id: "207096AC0915F783"
+			shape: "square"
+			size: 1.25d
+			x: 11.0d
+			y: 3.0d
 			tasks: [
 				{
-					id: "13EA3805044A9FE3"
-					item: {
-						count: 1
-						id: "himmelszucht:feinmechanik"
-					}
-					type: "item"
+					id: "09797A17F763D25D"
+					type: "checkmark"
 				}
 			]
 			rewards: [
 				{
-					id: "2F972600633B968F"
+					id: "447DAEBEC7739FAD"
 					item: {
 						count: 1
-						id: "minecraft:redstone_block"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "31A2070E80FFAD51"
-					type: "xp"
-					xp: 80
-				}
-			]
-			dependencies: [
-				"052D7A2E23EFD557"
-			]
-			optional: true
-		}
-		{
-			id: "7CB288F6126CBD1B"
-			shape: "circle"
-			size: 1.0d
-			x: 12.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "06CC14D7E0CCE9C5"
-					item: {
-						count: 1
-						id: "himmelszucht:glaskunst"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "1697E05035C01337"
-					item: {
-						count: 1
-						id: "minecraft:tinted_glass"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "100868120F2AD52B"
-					type: "xp"
-					xp: 80
-				}
-			]
-			dependencies: [
-				"052D7A2E23EFD557"
-			]
-			optional: true
-		}
-		{
-			id: "56E542A1C9F0EBB9"
-			shape: "circle"
-			size: 1.0d
-			x: 14.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "73F5CE54E6FAAE01"
-					item: {
-						count: 1
-						id: "himmelszucht:schreinerei"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "4CFC7E4621101FDB"
-					item: {
-						count: 1
-						id: "minecraft:bookshelf"
+						id: "minecraft:cake"
 					}
 					type: "item"
 					count: 8
 				}
 				{
-					id: "51DC1DDB885D75BB"
+					id: "3A069705F626373F"
 					type: "xp"
-					xp: 80
+					xp: 500
 				}
 			]
 			dependencies: [
-				"052D7A2E23EFD557"
+				"126344B9A7D76427"
 			]
-			optional: true
+			icon: {
+				id: "stadtimglas:city"
+			}
+		}
+		{
+			id: "588D6E34EDD5E48F"
+			shape: "square"
+			size: 1.25d
+			x: 13.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "0961F3E22D9A2833"
+					item: {
+						count: 1
+						id: "stadtimglas:clockwork_heart"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "4CBD090DD663B9B9"
+					item: {
+						count: 1
+						id: "stadtimglas:lens"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "39912EDB33D24A65"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"207096AC0915F783"
+			]
 		}
 		{
 			id: "1BD62F128C4C965F"
@@ -849,7 +811,7 @@
 					id: "6EF9F2D57091ED8B"
 					item: {
 						count: 1
-						id: "himmelszucht:meisterwerk"
+						id: "stadtimglas:masterpiece"
 					}
 					type: "item"
 				}
@@ -858,13 +820,11 @@
 				{
 					id: "317E5885BD96BE1F"
 					type: "xp"
-					xp: 300
+					xp: 500
 				}
 			]
 			dependencies: [
-				"07E7C5082A27EEFB"
-				"7CB288F6126CBD1B"
-				"56E542A1C9F0EBB9"
+				"588D6E34EDD5E48F"
 			]
 		}
 		{
@@ -1175,42 +1135,6 @@
 			]
 			icon: {
 				id: "miniplanet:star_cradle"
-			}
-			optional: true
-		}
-		{
-			id: "207096AC0915F783"
-			shape: "diamond"
-			size: 1.25d
-			x: 23.0d
-			y: -3.0d
-			tasks: [
-				{
-					id: "09797A17F763D25D"
-					type: "checkmark"
-				}
-			]
-			rewards: [
-				{
-					id: "447DAEBEC7739FAD"
-					item: {
-						count: 1
-						id: "minecraft:cake"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "3A069705F626373F"
-					type: "xp"
-					xp: 1000
-				}
-			]
-			dependencies: [
-				"6EF56606B59F5635"
-			]
-			icon: {
-				id: "stadtimglas:city"
 			}
 			optional: true
 		}

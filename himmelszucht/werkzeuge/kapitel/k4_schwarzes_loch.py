@@ -75,9 +75,12 @@ def kapitel(Kapitel):
     q("witherskelett", "Drei Schädel", 18, 2, [("minecraft:wither_skeleton_skull", 3)], """
         Skelett und Lohe ergeben ein Witherskelett, dafür braucht es ein Stellares Loch.
         """, "haltering3", [("minecraft:soul_sand", 4), 120], "haupt")
+    q("uhrwerk", "Ein Herz aus Zahnrädern", 20, -2, ["stadtimglas:clockwork_heart"], """
+        Vier Getriebe, zwei Linsen, Gold, Redstone, Smaragde und eine Uhr. Daran baut deine Großstadt eine ganze Weile.
+        """, "grossstadt", [("stadtimglas:gearbox", 4), 150], "haupt")
     q("haltering4", "Riesenloch", 20, 0, ["schwarzesloch:ring_tier_4"], """
-        Dunkle Materie, Diamantblöcke und zwei Ghasttränen. Danach 120.000 Masse, das geht am besten mit Metallblöcken.
-        """, ["dunkle_materie", "ghast"], [("minecraft:diamond_block", 1), 200], "haupt")
+        Dunkle Materie, ein Diamantblock, zwei Ghasttränen und das Uhrwerksherz. Danach 120.000 Masse, das geht am besten mit Metallblöcken.
+        """, ["dunkle_materie", "ghast", "uhrwerk"], [("minecraft:diamond_block", 1), 200], "haupt")
     q("netherstern", "Der Netherstern", 22, 0, ["minecraft:nether_star"], """
         Zwei Wege führen dahin. Du kannst den Wither einmal bekämpfen, am besten weit weg von der Insel.
         Oder du lässt im Riesenloch Witherskelett und Ghast zusammenstoßen, das kostet 250 Mio. FE und keinen Kratzer.

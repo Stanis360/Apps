@@ -21,6 +21,10 @@ def kapitel(Kapitel):
     q("kleinstadt", "Kleinstadt", 6, 0, [("haken", "Zur Kleinstadt ausgebaut")], """
         16 Einwohner, 32 Glas, 64 Bretter und 16 Eisen. Danach braucht die Kuppel 5 x 5 Blöcke, also mach vorher Platz.
         """, "auftrag", [("minecraft:glass", 32), ("minecraft:emerald", 4), 80], "haupt", "minecraft:glass")
+    q("getriebe", "Winzgetriebe", 6, -1, [("stadtimglas:gearbox", 4)], """
+        So feine Zahnräder schafft keine Maschine. Die Stadt baut sie unter &bAufträge&r aus Eisen, Kupfer, Gold und Redstone.
+        Ohne sie gibt es keinen Mast Mk3.
+        """, "kleinstadt", [("minecraft:copper_ingot", 32), 60], "haupt")
     q("park", "Ein bisschen Grün", 6, 2, [("haken", "Park neben Wohnhäusern")], """
         Zufriedene Leute arbeiten schneller. Ein Park wirkt auf Häuser bis zwei Plätze weiter.
         """, "kleinstadt", [("minecraft:flowering_azalea", 2), 30], symbol="minecraft:oak_sapling")
@@ -40,9 +44,13 @@ def kapitel(Kapitel):
     q("stadt3", "Eine richtige Stadt", 8, 0, [("haken", "Zur Stadt ausgebaut")], """
         80 Einwohner. Ab hier holt die Schmelzhütte die Hälfte mehr aus rohem Erz, und ein Fach fasst über 16.000 Stück.
         """, "kleinstadt", [("minecraft:diamond", 8), ("minecraft:gold_block", 2), 150], "ziel", "stadtimglas:city")
+    q("linse", "Winzlinsen", 10, -1, [("stadtimglas:lens", 2)], """
+        Glas, Amethyst, Quarz und ein Diamant, geschliffen von sehr kleinen Händen. Eine davon steckt im nächsten Bohrlaser.
+        """, "stadt3", [("minecraft:amethyst_shard", 16), 80], "haupt")
     q("grossstadt", "Großstadt", 10, 2, [("haken", "Zur Großstadt ausgebaut")], """
         250 Einwohner unter 9 x 9 Blöcken Glas. Nachts lohnt sich der Blick von oben.
-        """, "stadt3", [("minecraft:netherite_scrap", 4), 300], "probe", "minecraft:lantern")
+        Nur eine Großstadt kann später das Uhrwerksherz bauen, das dein Schwarzes Loch bändigt.
+        """, "stadt3", [("minecraft:netherite_scrap", 4), 300], "haupt", "minecraft:lantern")
 
     # --- AE2 --------------------------------------------------------------
     q("certus", "Kristalle für den Speicher", 10, -4, [("ae2:certus_quartz_crystal", 32)], """
@@ -92,8 +100,8 @@ def kapitel(Kapitel):
         Ab jetzt reicht ein Klick im Terminal.
         """, "controller", [("ae2:blank_pattern", 16), 100], "haupt")
     q("stadt_im_netz", "Die Stadt am Draht", 24, -2, ["ae2:interface", "ae2:import_bus", "ae2:export_bus"], """
-        Exportbus an die Kuppel: Er bringt Material. Importbus daneben: Er holt fertige Aufträge ab.
-        Heraus kommt nur, was du bestellt hast. So arbeitet die Stadt dem Netz zu.
+        Ein Musterverteiler direkt an der Kuppel genügt: Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen.
+        Für Daueraufträge bringt ein Exportbus Material und ein Importbus holt Fertiges ab.
         """, ["muster", "stadt3"], [("ae2:speed_card", 2), ("ae2:capacity_card", 2), 120], "ziel", "ae2:interface")
     q("drahtlos", "Lager für unterwegs", 24, -6, ["ae2:wireless_terminal", "ae2:wireless_access_point"], """
         Lade das Terminal im Lader auf und verbinde es im Zugangspunkt. Dann hast du dein Lager immer dabei.
@@ -155,10 +163,10 @@ def kapitel(Kapitel):
         Offen lässt sie die Laser durch, geschlossen bringt sie mehr. Ab 75 Grad überhitzt sie.
         """, "monde", [("miniplanet:shell_cooler", 1), 80])
     q("laser3", "Bohrlaser Mk3", 16, 0, ["miniplanet:laser_mk3"], """
-        Diamant, Amethyst und Glowstone. Alles davon hast du inzwischen in Kisten.
-        """, "monde", [("minecraft:glowstone", 8), 60], "haupt")
+        Diamant, Amethyst, Glowstone und eine Winzlinse aus deiner Stadt.
+        """, ["monde", "linse"], [("minecraft:glowstone", 8), 60], "haupt")
     q("superzelle", "Die Superzelle", 18, 1, [("sturmzucht:mast_mk3", 2)], """
-        Setz das dritte Sturmherz ein und stell Masten Mk3 dazu. Sie halten 20 Mio. FE pro Blitz aus.
+        Setz das dritte Sturmherz ein und stell Masten Mk3 dazu, in jedem steckt ein Winzgetriebe. Sie halten 20 Mio. FE pro Blitz aus.
         Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick.
         """, ["laser3", "ende2"], [("minecraft:quartz_block", 16), 120], "ziel")
     q("kern4", "Kernstufe 4: Kristall", 20, 0, ["miniplanet:core_tier_4"], """

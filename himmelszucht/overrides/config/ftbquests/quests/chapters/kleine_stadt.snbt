@@ -1,4 +1,5 @@
 {
+	autofocus_id: "1057F0F94FD7E2D9"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "kleine_stadt"
@@ -206,6 +207,43 @@
 			icon: {
 				id: "minecraft:glass"
 			}
+		}
+		{
+			id: "75792E093BFD466F"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "3AB8DFD77CC47EF3"
+					item: {
+						count: 1
+						id: "stadtimglas:gearbox"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "35853E8138DE4ACD"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "2303522222F67123"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"3874034B466EF041"
+			]
 		}
 		{
 			id: "7DA1650D506F7D3F"
@@ -476,8 +514,45 @@
 			}
 		}
 		{
+			id: "7821CC166878CEF3"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "50ABE91D62A526B9"
+					item: {
+						count: 1
+						id: "stadtimglas:lens"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "015918011A1F0485"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "55D92140863F9FEB"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"0255ED41E4A15D5B"
+			]
+		}
+		{
 			id: "126344B9A7D76427"
-			shape: "diamond"
+			shape: "square"
 			size: 1.25d
 			x: 10.0d
 			y: 2.0d
@@ -509,7 +584,6 @@
 			icon: {
 				id: "minecraft:lantern"
 			}
-			optional: true
 		}
 		{
 			id: "100D39FD2FE57425"
@@ -1914,6 +1988,7 @@
 			]
 			dependencies: [
 				"51BE4CC07D675EFD"
+				"7821CC166878CEF3"
 			]
 		}
 		{

@@ -184,7 +184,7 @@ def main():
                 daten["hide_until_deps_visible"] = True
             quests.append(daten)
         (ZIEL / f"chapters/{kap.name}.snbt").write_text(snbt({
-            "default_hide_dependency_lines": False, "default_quest_shape": "", "filename": kap.name,
+            "autofocus_id": kennung("quest", kap.quests[0]["name"]), "default_hide_dependency_lines": False, "default_quest_shape": "", "filename": kap.name,
             "group": kennung("gruppe", kap.gruppe), "icon": {"id": kap.symbol}, "id": kid, "order_index": nr,
             "quest_links": [], "quests": quests}) + "\n")
         print(f"{kap.titel}: {len(kap.quests)} Quests")

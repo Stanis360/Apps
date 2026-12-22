@@ -95,10 +95,6 @@
 		"Nachts kommen Zombies. Ihr verrottetes Fleisch wird im &bRäucherofen&r oder über dem &bLagerfeuer&r zu Leder."
 	]
 	"quest.0670D8CE24A5299F.title": "Leder ohne Kuh"
-	"quest.07E7C5082A27EEFB.quest_desc": [
-		"Uhren, Komparatoren und Elite-Schaltkreise. Bestell sie in der Stadt, dafür ist sie da."
-	]
-	"quest.07E7C5082A27EEFB.title": "Feinmechanik"
 	"quest.08D225781C53B71D.quest_desc": [
 		"Lass den Kristallmond wachsen, jede Stufe verdoppelt die Ausbeute. Für die Legierung reicht je ein Barren."
 	]
@@ -208,7 +204,7 @@
 	]
 	"quest.10A48A58952599A7.title": "Kleine graue Zellen"
 	"quest.11DD10E44E027935.quest_desc": [
-		"Dunkle Materie, Diamantblöcke und zwei Ghasttränen. Danach 120.000 Masse, das geht am besten mit Metallblöcken."
+		"Dunkle Materie, ein Diamantblock, zwei Ghasttränen und das Uhrwerksherz. Danach 120.000 Masse, das geht am besten mit Metallblöcken."
 	]
 	"quest.11DD10E44E027935.title": "Riesenloch"
 	"quest.11F36718DA637857.quest_desc": [
@@ -217,6 +213,7 @@
 	"quest.11F36718DA637857.title": "Gravieren"
 	"quest.126344B9A7D76427.quest_desc": [
 		"250 Einwohner unter 9 x 9 Blöcken Glas. Nachts lohnt sich der Blick von oben."
+		"Nur eine Großstadt kann später das Uhrwerksherz bauen, das dein Schwarzes Loch bändigt."
 	]
 	"quest.126344B9A7D76427.title": "Großstadt"
 	"quest.12B1AAD262EC47C3.quest_desc": [
@@ -301,7 +298,7 @@
 	]
 	"quest.1AD7C318B1A0A7D3.title": "Weich und grau"
 	"quest.1BD62F128C4C965F.quest_desc": [
-		"Zwei von jeder Handwerkskunst und drei Smaragdblöcke. Leg Stoff ins Lager und schau zu, wie eine ganze Stadt daran baut."
+		"Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut."
 	]
 	"quest.1BD62F128C4C965F.title": "Teil 3: Meisterwerk der Stadt"
 	"quest.1C539B38E443805F.quest_desc": [
@@ -470,8 +467,8 @@
 	]
 	"quest.31AD64C55D638D59.title": "Es regnet Sternenstaub"
 	"quest.322027FB50527DA3.quest_desc": [
-		"Exportbus an die Kuppel: Er bringt Material. Importbus daneben: Er holt fertige Aufträge ab."
-		"Heraus kommt nur, was du bestellt hast. So arbeitet die Stadt dem Netz zu."
+		"Ein Musterverteiler direkt an der Kuppel genügt: Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen."
+		"Für Daueraufträge bringt ein Exportbus Material und ein Importbus holt Fertiges ab."
 	]
 	"quest.322027FB50527DA3.title": "Die Stadt am Draht"
 	"quest.32F4A3CD53684BA5.quest_desc": [
@@ -517,7 +514,7 @@
 	]
 	"quest.35F39B780A2737E5.title": "Die Ersten ziehen ein"
 	"quest.360E100011474585.quest_desc": [
-		"Diamant, Amethyst und Glowstone. Alles davon hast du inzwischen in Kisten."
+		"Diamant, Amethyst, Glowstone und eine Winzlinse aus deiner Stadt."
 	]
 	"quest.360E100011474585.title": "Bohrlaser Mk3"
 	"quest.3624B5C26A2C871B.quest_desc": [
@@ -632,6 +629,10 @@
 		"Ohne Controller verträgt ein Netz acht Geräte. Mit ihm sind es 32 auf jeder freien Seite."
 	]
 	"quest.44B22EC22E09AB07.title": "Mehr Kanäle"
+	"quest.44CB069A6DC784F5.quest_desc": [
+		"Vier Getriebe, zwei Linsen, Gold, Redstone, Smaragde und eine Uhr. Daran baut deine Großstadt eine ganze Weile."
+	]
+	"quest.44CB069A6DC784F5.title": "Ein Herz aus Zahnrädern"
 	"quest.451506915460647B.quest_desc": [
 		"Der Planeten-Anker: vier Bruchstein in die Ecken, Stämme oben, links und rechts, Erde unten, Holzkohle in die Mitte."
 		"Auf der kleinen Nachbarinsel steht ein alter Sockel, der wie dafür gemacht ist. Die Brücke dorthin hat allerdings ein Loch."
@@ -773,7 +774,7 @@
 	]
 	"quest.531BA92981D1E0FF.title": "Muster und Befehle"
 	"quest.54B27752BF772E19.quest_desc": [
-		"Setz das dritte Sturmherz ein und stell Masten Mk3 dazu. Sie halten 20 Mio. FE pro Blitz aus."
+		"Setz das dritte Sturmherz ein und stell Masten Mk3 dazu, in jedem steckt ein Winzgetriebe. Sie halten 20 Mio. FE pro Blitz aus."
 		"Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick."
 	]
 	"quest.54B27752BF772E19.title": "Die Superzelle"
@@ -781,10 +782,6 @@
 		"Ein Setzling, ein Amethystsplitter und eine Frucht. Frostfrüchte geben blaues Zauberholz, Glutfrüchte rotes."
 	]
 	"quest.550FBDC77D44120B.title": "Setzlinge mit Eigenleben"
-	"quest.56E542A1C9F0EBB9.quest_desc": [
-		"Bretter vom Weltenbaum, Bücherregale und ein Lesepult."
-	]
-	"quest.56E542A1C9F0EBB9.title": "Schreinerarbeit"
 	"quest.576D08034BF04525.quest_desc": [
 		"Dieses Werkzeug kann Fähigkeiten lernen. Du setzt sie am Schmiedetisch ein."
 	]
@@ -793,6 +790,10 @@
 		"Die Sonnenwiege braucht aus jedem Kapitel das Beste. Vom Planeten den Rest eines Sterns."
 	]
 	"quest.588B02E72C31A4CD.title": "Teil 1: Sternenrest"
+	"quest.588D6E34EDD5E48F.quest_desc": [
+		"Häng einen Musterverteiler an die Kuppel, dann bestellst du sie im ME-Netz und die Stadt arbeitet durch."
+	]
+	"quest.588D6E34EDD5E48F.title": "Sechzehn Herzen"
 	"quest.592226C47BAC099F.quest_desc": [
 		"Im Kessel steht unter der Wolke, wie viel Prozent gefangen werden. Bring das Gewitter auf volle Größe und halte die 100."
 		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
@@ -1029,6 +1030,11 @@
 		"Creeper und Huhn ergeben einen Ghast. Frag nicht, wie."
 	]
 	"quest.74EEFCD162413B21.title": "Tränen ohne Tränen"
+	"quest.75792E093BFD466F.quest_desc": [
+		"So feine Zahnräder schafft keine Maschine. Die Stadt baut sie unter &bAufträge&r aus Eisen, Kupfer, Gold und Redstone."
+		"Ohne sie gibt es keinen Mast Mk3."
+	]
+	"quest.75792E093BFD466F.title": "Winzgetriebe"
 	"quest.7589D80ED8161137.quest_desc": [
 		"Wassereimer in den Kessel, warten, zusehen. Nach gut drei Minuten ist das Wölkchen ausgewachsen."
 		"Der Strom ist an jedem Mast und am Kessel derselbe."
@@ -1042,6 +1048,10 @@
 		"Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin."
 	]
 	"quest.77ACA06E669385A9.title": "Mehr Taschen"
+	"quest.7821CC166878CEF3.quest_desc": [
+		"Glas, Amethyst, Quarz und ein Diamant, geschliffen von sehr kleinen Händen. Eine davon steckt im nächsten Bohrlaser."
+	]
+	"quest.7821CC166878CEF3.title": "Winzlinsen"
 	"quest.783CD59AD813B593.quest_desc": [
 		"Hitze 100, Druck 88. Nur im Sonnensystem wächst Vibranium als Erz, bei 88 und 100 ist es Unobtainium."
 	]
@@ -1097,10 +1107,6 @@
 		"Eine Fabrik ist eine Maschine mit mehreren Plätzen. Der Bausatz lässt sich auch direkt auf die stehende Maschine setzen."
 	]
 	"quest.7C70355CBC240951.title": "Drei auf einmal"
-	"quest.7CB288F6126CBD1B.quest_desc": [
-		"Getöntes Glas, leuchtendes Quarzglas und in der Mitte ein Leuchtfeuer."
-	]
-	"quest.7CB288F6126CBD1B.title": "Glaskunst"
 	"quest.7D3103B8B8972E1B.quest_desc": [
 		"Drei violette Sterne im Kreis, und in Reichweite des Webstuhls trägt dich der Himmel."
 	]
