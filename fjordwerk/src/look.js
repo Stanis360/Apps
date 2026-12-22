@@ -63,7 +63,7 @@ export function surface(opt = {}) {
 }
 export function setRich(m, on) {
   if (on && !tex) tex = paint();
-  m.defines = m.defines || {}; if (on) m.defines.TEX = 1; else delete m.defines.TEX; m.specular.set(on ? 0x9aa4aa : 0); m.needsUpdate = true;
+  m.dispose(); m.defines = m.defines || {}; if (on) m.defines.TEX = 1; else delete m.defines.TEX; m.specular.set(on ? 0x9aa4aa : 0); m.needsUpdate = true;
 }
 // Weicher Schatten rund um den Fuß eines Gebäudes
 export function footTexture() {

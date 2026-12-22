@@ -1,8 +1,7 @@
 // Spielregeln ohne Darstellung. Läuft im Browser und in Node (Tests).
 import {
   TICK, MAP, PARCEL, DX, DY, BELT_SPACING, BELT_SPEED, TREE_RADIUS, ITEMS, ITEM_IDS, PACKS, ORES,
-  RECIPES, BUILDINGS, TIERS, TECHS, STAGES, PROJECTS, LEVELS, EXPEDITIONS, QUESTS, FEATS,
-} from './data.js';
+  RECIPES, BUILDINGS, TIERS, TECHS, STAGES, PROJECTS, LEVELS, EXPEDITIONS, QUESTS, FEATS, SERVICE_NAMES } from './data.js';
 import { makeWorld, goodSeed, rng, idx, inMap, parcelOf, WATER, GRASS, ROCK } from './world.js';
 
 export const SAVE_VERSION = 1;
@@ -304,7 +303,7 @@ export class Game {
     if (t >= TIERS.length) return { max: true };
     const T = TIERS[t];
     if (!this.hasTech(T.tech)) return { why: `Erforsche zuerst „${TECHS[T.tech].n}“`, t };
-    for (const s of T.services) if (!e.sv?.[s]) return { why: `${{ markt: 'Marktplatz', schule: 'Schule', bad: 'Badehaus', theater: 'Theater' }[s]} in der Nähe fehlt`, t };
+    for (const s of T.services) if (!e.sv?.[s]) return { why: `${SERVICE_NAMES[s]} in der Nähe fehlt`, t };
     if (e.pop < TIERS[e.tier].cap - 0.5) return { why: 'Das Haus ist noch nicht voll bewohnt', t };
     if (!this.has(T.cost)) return { why: 'cost', missing: this.missing(T.cost), t };
     return { ok: true, t };
