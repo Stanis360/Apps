@@ -29,6 +29,7 @@ export class HudScene extends Phaser.Scene {
     this.turretText = this.add.text(w - 20, 66, '', textStyle(20, '#ffb020')).setOrigin(1, 0);
     this.hintText = this.add.text(w / 2, this.scale.height - 70, '', textStyle(26)).setOrigin(0.5).setAlpha(0);
     this.bossText = this.add.text(w / 2, 84, T.hud.boss, textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false);
+    this.add.text(w - 24, 84, T.layers[run.layer].name, textStyle(16, '#9a8fb8')).setOrigin(1, 0);
 
     const onHud = (s: RunState) => this.draw(s, run);
     const onHint = (text: string, color?: string) => this.hint(text, color);

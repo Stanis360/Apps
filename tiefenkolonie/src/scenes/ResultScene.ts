@@ -3,6 +3,7 @@ import { T, formatTime } from '../texts/de';
 import { COLORS, textStyle } from './style';
 import { host } from './host';
 import type { ClassId } from '../logic/stats';
+import type { LayerId } from '../logic/layers';
 import { freePoints, runClassXp } from '../logic/skills';
 
 export interface RunResult {
@@ -13,6 +14,9 @@ export interface RunResult {
   level: number;
   runId: number;
   classId: ClassId;
+  layer: LayerId;
+  glow: number;
+  bossBeaten: boolean;
 }
 
 export class ResultScene extends Phaser.Scene {
@@ -24,10 +28,12 @@ export class ResultScene extends Phaser.Scene {
     const color = data.outcome === 'tod' ? '#ff4d6d' : data.outcome === 'sieg' ? '#ffe14d' : '#5fd068';
     this.add.text(w / 2, 150, T.result[data.outcome], textStyle(data.outcome === 'tod' ? 40 : 64, color)).setOrigin(0.5);
     const classXp = runClassXp(data.level, data.outcome);
-    host().creditRun(data.runId, data.ore, { classId: data.classId, xp: classXp }); // genau einmal je Einsatz
+    // genau einmal je Einsatz
+    host().creditRun(data.runId, data.ore, { classId: data.classId, xp: classXp }, { glow: data.glow, bossBeaten: data.bossBeaten ? data.layer : undefined });
     const lines = [T.result.ore(data.ore), T.result.time(formatTime(data.timeSec)), T.result.kills(data.kills), T.result.level(data.level)];
     lines.forEach((l, i) => this.add.text(w / 2, 250 + i * 46, l, textStyle(30)).setOrigin(0.5));
-    this.add.text(w / 2, 432, T.result.credited(data.ore), textStyle(24, '#4da6ff')).setOrigin(0.5);
+    const credited = data.glow > 0 ? `${T.result.credited(data.ore)} · ${T.result.glow(data.glow)}` : T.result.credited(data.ore);
+    this.add.text(w / 2, 432, credited, textStyle(24, '#4da6ff')).setOrigin(0.5);
     const p = host().progress;
     this.add.text(w / 2, 470, T.result.classXp(classXp, T.classes[data.classId].name, freePoints(p, data.classId)), textStyle(22, '#ffe14d')).setOrigin(0.5);
 

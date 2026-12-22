@@ -2,13 +2,17 @@ import Phaser from 'phaser';
 import { T } from '../texts/de';
 import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
-import { freePoints } from '../logic/skills';
+import { freePoints, isLayerUnlocked } from '../logic/skills';
+import { LAYER_IDS, type LayerId } from '../logic/layers';
 import { host } from './host';
 
 const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank' };
 
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';
+  layer: LayerId = 1;
+  private layerText!: Phaser.GameObjects.Text;
+  private layerHint!: Phaser.GameObjects.Text;
   private cards: { g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
 
   constructor() { super('menu'); }
@@ -22,7 +26,14 @@ export class MenuScene extends Phaser.Scene {
         .setAlpha(0.25).setScale(Phaser.Math.FloatBetween(0.8, 1.6)).setAngle(Phaser.Math.Between(-20, 20));
     }
     this.add.text(w / 2, 100, T.title, textStyle(76, '#ffe14d')).setOrigin(0.5);
-    this.add.text(w / 2, 168, T.subtitle, textStyle(26, '#3ce8d8')).setOrigin(0.5);
+    // Schicht: gesperrte gemerkte Wahl fällt auf Schicht 1 zurück
+    const remembered = (this.registry.get('lastLayer') as LayerId | undefined) ?? 1;
+    this.layer = isLayerUnlocked(host().progress, remembered) ? remembered : 1;
+    this.registry.set('lastLayer', this.layer);
+    this.layerText = this.add.text(w / 2, 166, '', textStyle(26, '#3ce8d8')).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    this.layerHint = this.add.text(w / 2, 200, '', textStyle(16, '#9a8fb8')).setOrigin(0.5);
+    this.layerText.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.switchLayer(); });
+    this.drawLayer();
 
     // Klassenkarten
     this.cards = [];
@@ -77,18 +88,33 @@ export class MenuScene extends Phaser.Scene {
       if (started) return;
       started = true;
       this.registry.set('lastClass', this.selected);
-      this.scene.start('run', { classId: this.selected });
+      this.scene.start('run', { classId: this.selected, layer: this.layer });
     };
     btn.on('pointerdown', start);
     const kb = this.input.keyboard!;
     // gehaltene Enter-Taste (Wiederholung) startet keinen Einsatz
     kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!e.repeat) start(); });
     kb.on('keydown-K', (e: KeyboardEvent) => { if (!e.repeat) toSkills(); });
+    kb.on('keydown-S', (e: KeyboardEvent) => { if (!e.repeat) this.switchLayer(); });
     kb.on('keydown-B', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
     ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
     kb.on('keydown-LEFT', () => step(-1));
     kb.on('keydown-RIGHT', () => step(1));
+  }
+
+  /** Wechselt zur nächsten freien Schicht. */
+  private switchLayer() {
+    const free = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l));
+    this.layer = free[(free.indexOf(this.layer) + 1) % free.length];
+    this.registry.set('lastLayer', this.layer);
+    this.drawLayer();
+  }
+
+  private drawLayer() {
+    const multi = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l)).length > 1;
+    this.layerText.setText(multi ? `◀  ${T.layers[this.layer].name}  ▶` : T.layers[this.layer].name);
+    this.layerHint.setText(multi ? '' : T.menu.layerLocked);
   }
 
   private select(id: ClassId) {

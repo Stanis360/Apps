@@ -8,6 +8,9 @@ import { host } from './scenes/host';
 import { isFloor, TILE } from './logic/cave';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
+import { checkCave } from './logic/caveGen';
+import { nearest } from './logic/targeting';
+import { LAYERS, type LayerId } from './logic/layers';
 import type { SkillId } from './logic/skills';
 import type { ClassId } from './logic/stats';
 import type { SkillTreeScene } from './scenes/SkillTreeScene';
@@ -29,7 +32,10 @@ export function installTestHook(game: Phaser.Game) {
       const r = run();
       const inRun = scene === 'run' || scene === 'levelup';
       const snap = inRun ? r.snapshot() : { hp: 0, level: 0, enemies: 0, timeSec: 0, ore: 0, bossHp: 0, shots: 0, veins: 0, turretMax: 0, grenades: 0 };
-      return { scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup') };
+      return {
+        scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup'),
+        layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
+      };
     },
     shotAges() {
       return run().shotAges();
@@ -41,6 +47,28 @@ export function installTestHook(game: Phaser.Game) {
       state: () => JSON.parse(JSON.stringify(host().progress)),
       give: (c: ClassId, xp: number) => { host().progress.xp[c] += xp; host().save(); },
       cardPos: (id: SkillId) => (sm.getScene('skills') as SkillTreeScene).cardPos(id),
+    },
+    /** Spieler neben den nächsten Gegner setzen, damit Nahkampf-Prüfungen nicht vom Höhlenweg abhängen. */
+    goToEnemy() {
+      const r = run();
+      const e = nearest({ x: r.player.x, y: r.player.y }, r.activeEnemies(), 1e6);
+      if (!e) return false;
+      const t = { x: Math.floor(e.x / TILE), y: Math.floor(e.y / TILE) };
+      if (!isFloor(r.map, t.x, t.y)) return false;
+      r.teleport(t.x, t.y);
+      return true;
+    },
+    setRegistry(key: string, value: unknown) {
+      game.registry.set(key, value);
+    },
+    /** Schicht als freigeschaltet eintragen (Boss der Schicht davor besiegt). */
+    unlockLayer(n: LayerId) {
+      if (n > 1 && !host().progress.bossesBeaten.includes((n - 1) as LayerId)) host().progress.bossesBeaten.push((n - 1) as LayerId);
+      host().save();
+    },
+    caveInfo() {
+      const r = run();
+      return { width: r.map.width, height: r.map.height, seed: r.seed, layer: r.layer, check: checkCave(r.map, LAYERS[r.layer].cave) };
     },
     /** Upgrade n-mal geben, wie beim Levelaufstieg. */
     upgrade(id: UpgradeId, n = 1) {
@@ -114,6 +142,7 @@ export function installTestHook(game: Phaser.Game) {
       return { elevator: m.elevator, oreVeins: m.oreVeins, playerStart: m.playerStart };
     },
   };
-  (window as unknown as { __tk: typeof hook }).__tk = hook;
+  (window as unknown as { __tk: typeof hook; __game: Phaser.Game }).__tk = hook;
+  (window as unknown as { __game: Phaser.Game }).__game = game;
   return hook;
 }

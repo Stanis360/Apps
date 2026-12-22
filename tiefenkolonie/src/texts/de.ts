@@ -4,7 +4,7 @@ import type { UpgradeId } from '../logic/upgrades';
 /** Alle sichtbaren Texte des Spiels (Deutsch). */
 export const T = {
   title: 'Tiefenkolonie',
-  subtitle: 'Schicht 1 · Die Höhlen',
+  layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' } },
   classes: {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', desc: '3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.' },
@@ -12,7 +12,8 @@ export const T = {
     tank: { name: 'Tank', desc: '180 Leben, 30 % Rüstung. Mehr Leben = mehr Schaden. Langsamer.' },
   },
   menu: {
-    pickClass: 'Klasse wählen: 1 – 4, Pfeiltasten oder klicken',
+    pickClass: 'Klasse wählen: 1 – 4, Pfeiltasten oder klicken   ·   Schicht wechseln: S',
+    layerLocked: 'Schicht 2: besiege zuerst die Brutmutter',
     start: 'Einsatz starten',
     startHint: 'Enter drücken oder klicken',
     controls: 'Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Geschütz (Ingenieur): T   ·   Pause: Esc',
@@ -98,6 +99,7 @@ export const T = {
     level: (n: number) => `Level: ${n}`,
     again: 'Zur Basis',
     credited: (n: number) => `+${n} Kristallerz ins Lager`,
+    glow: (n: number) => `+${n} Leuchterz`,
     classXp: (xp: number, cls: string, free: number) => `+${xp} Klassen-Erfahrung (${cls})${free > 0 ? ` · ${free} Skillpunkt${free === 1 ? '' : 'e'} frei` : ''}`,
     againHint: 'Enter drücken oder klicken',
   },

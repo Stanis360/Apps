@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
-import { BALANCE, isFastMode, runLengthSec } from '../logic/balance';
-import { isFloor, parseCave, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
-import { CAVE_1 } from '../logic/caveLayout';
+import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
+import { isFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
+import { generateCave, parseSeed } from '../logic/caveGen';
+import { enemyStats, LAYERS, type LayerId } from '../logic/layers';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
@@ -12,7 +13,7 @@ import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
-import { applySkills } from '../logic/skills';
+import { applySkills, isLayerUnlocked } from '../logic/skills';
 import { applyUpgrade, volleyOffsets, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
 import { XpTracker } from '../logic/xp';
@@ -23,6 +24,8 @@ export interface RunState {
   hp: number;
   xp: XpTracker;
   ore: number;
+  /** Leuchterz (nur Schicht 2). */
+  glow: number;
   owned: Partial<Record<UpgradeId, number>>;
   timeSec: number;
   kills: number;
@@ -40,6 +43,10 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   steerAt = 0;
   strafeDir = 1;
   strafeAt = 0;
+  /** Werte nach Schicht-Faktoren. */
+  speed = 0;
+  contactDps = 0;
+  xpValue = 0;
 }
 
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
@@ -95,8 +102,16 @@ export class RunScene extends Phaser.Scene {
   runId = 0;
   dash!: Dash;
 
-  create(init?: { classId?: ClassId }) {
+  /** Aktuelle Schicht und Seed der Höhle. */
+  layer: LayerId = 1;
+  seed = 0;
+
+  create(init?: { classId?: ClassId; layer?: LayerId }) {
     this.classId = init?.classId ?? 'soldat';
+    const test = isTestMode(window.location.search);
+    const forced = test && new URLSearchParams(window.location.search).get('schicht') === '2' ? 2 : null;
+    const wanted = forced ?? init?.layer ?? 1;
+    this.layer = forced || isLayerUnlocked(host().progress, wanted) ? wanted : 1;
     this.ended = false;
     this.gems = [];
     this.boss = null;
@@ -118,9 +133,10 @@ export class RunScene extends Phaser.Scene {
     this.extract = new ExtractProgress();
     this.invincible = false;
     this.runSec = runLengthSec(isFastMode(window.location.search));
-    this.rng = createRng(Date.now() & 0xffffffff);
-    this.spawner = new Spawner(this.rng, this.runSec);
-    this.map = parseCave(CAVE_1);
+    this.seed = (test ? parseSeed(window.location.search) : null) ?? (Date.now() & 0x7fffffff);
+    this.rng = createRng(this.seed ^ 0x5eed);
+    this.spawner = new Spawner(this.rng, this.runSec, this.layer);
+    this.map = generateCave(LAYERS[this.layer].cave, this.seed);
     const stats = applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
     const gear = gearBonus(host().factory.tiers);
     stats.maxHp += gear.hpBonus;
@@ -129,7 +145,7 @@ export class RunScene extends Phaser.Scene {
     host().save();
     this.dash = new Dash(BALANCE.dash.cooldownMs * stats.dashCooldownMult, BALANCE.dash.durationMs);
     this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
-    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, owned: {}, timeSec: 0, kills: 0 };
+    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned: {}, timeSec: 0, kills: 0 };
 
     // Karte
     const data = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : this.rng() < 0.18 ? 1 : 0)));
@@ -139,6 +155,8 @@ export class RunScene extends Phaser.Scene {
     layer.setCollision(2);
     const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
     this.physics.world.setBounds(0, 0, worldW, worldH);
+    // Dash (~19 px je Schritt) darf nicht durch Wände rutschen; Phaser erkennt sonst nur 16 px Überlappung
+    this.physics.world.TILE_BIAS = TILE;
 
     // Aufzug und Erzadern
     this.elevatorPos = this.tileCenter(this.map.elevator);
@@ -271,6 +289,7 @@ export class RunScene extends Phaser.Scene {
     if (this.mining.update(dt, this.moving, !!near) && near) {
       const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
       this.state.ore += gain;
+      this.state.glow += LAYERS[this.layer].glowPerVein;
       this.events.emit('hint', T.hud.oreGained(gain), '#4da6ff');
       if (this.state.stats.oreXp) {
         const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
@@ -449,7 +468,7 @@ export class RunScene extends Phaser.Scene {
         }
       }
       for (const e of enemies) {
-        if (Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= BALANCE[e.kind].contactDps * dt;
+        if (Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= e.contactDps * dt;
       }
       if (t.hp > 0) t.hp = Math.min(t.maxHp, t.hp + this.state.stats.turretRegen * dt);
       t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / t.maxHp));
@@ -501,7 +520,11 @@ export class RunScene extends Phaser.Scene {
     const r = ENEMY_RADIUS[kind];
     e.setCircle(r, e.width / 2 - r, e.height / 2 - r);
     e.kind = kind;
-    e.maxHp = e.hp = BALANCE[kind].hp;
+    const es = enemyStats(kind, this.layer);
+    e.maxHp = e.hp = es.hp;
+    e.speed = es.speed;
+    e.contactDps = es.contactDps;
+    e.xpValue = es.xp;
     e.shotMs = 0;
     e.steer = null;
     e.steerAt = 0;
@@ -527,7 +550,6 @@ export class RunScene extends Phaser.Scene {
     for (const obj of this.enemies.getChildren()) {
       const e = obj as Enemy;
       if (!e.active) continue;
-      const spec = BALANCE[e.kind];
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
       const body = e.kind === 'boss' ? 30 : ENEMY_RADIUS[e.kind];
 
@@ -538,7 +560,7 @@ export class RunScene extends Phaser.Scene {
         else e.steer = steerTarget(this.map, this.field, e, body);
       }
       let tx = e.steer?.x ?? px, ty = e.steer?.y ?? py;
-      let speed: number = spec.speed;
+      let speed: number = e.speed;
 
       if (e.kind === 'spucker') {
         // schießen und dabei in Bewegung bleiben: Abstand halten, seitlich kreisen, bei Nähe zurückweichen
@@ -550,12 +572,12 @@ export class RunScene extends Phaser.Scene {
           const a = dist < SP.keepDistance - 40 ? away : away + (Math.PI / 2) * e.strafeDir;
           tx = e.x + Math.cos(a) * 40;
           ty = e.y + Math.sin(a) * 40;
-          speed = spec.speed * 0.85;
+          speed = e.speed * 0.85;
         }
         e.shotMs += dt * 1000;
         if (dist < SP.keepDistance + 120 && e.shotMs >= SP.shotIntervalMs) {
           e.shotMs = 0;
-          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage);
+          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * LAYERS[this.layer].dmgMult);
         }
       }
       if (e.kind === 'boss') {
@@ -564,7 +586,7 @@ export class RunScene extends Phaser.Scene {
           e.shotMs = 0;
           const n = BALANCE.boss.burstCount;
           const off = this.rng() * Math.PI;
-          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage);
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * LAYERS[this.layer].dmgMult);
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
@@ -649,7 +671,7 @@ export class RunScene extends Phaser.Scene {
     this.time.delayedCall(400, () => burst.destroy());
     if (e.kind !== 'boss') {
       const gem = this.add.image(e.x, e.y, 'gem').setDepth(4);
-      gem.setData('xp', BALANCE[e.kind].xp);
+      gem.setData('xp', e.xpValue);
       if (e.kind === 'spucker') gem.setScale(1.4);
       this.gems.push(gem);
     }
@@ -695,7 +717,7 @@ export class RunScene extends Phaser.Scene {
     if (thornsNow) this.thornsMs = 0;
     for (const e of this.activeEnemies()) {
       if (Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y) < ENEMY_RADIUS[e.kind] + 13) {
-        dps += BALANCE[e.kind].contactDps;
+        dps += e.contactDps;
         if (thornsNow) {
           this.thornHits++;
           this.damageEnemy(e, st.thorns * st.thornsMult * weaponDamageMult(st));
@@ -754,10 +776,11 @@ export class RunScene extends Phaser.Scene {
     this.time.delayedCall(80, () => this.player.clearTint());
   }
 
-  endRun(outcome: RunResult['outcome'], extraOre = 0) {
+  endRun(outcome: RunResult['outcome'], extraOre = 0, extraGlow = 0) {
     if (this.ended) return;
     this.ended = true;
     const ore = this.state.ore + extraOre;
+    const glow = this.state.glow + extraGlow;
     const result: RunResult = {
       outcome,
       ore: outcome === 'tod' ? lootAfterDeath(ore) : ore,
@@ -766,6 +789,9 @@ export class RunScene extends Phaser.Scene {
       level: this.state.xp.level,
       runId: this.runId,
       classId: this.classId,
+      layer: this.layer,
+      glow: outcome === 'tod' ? lootAfterDeath(glow) : glow,
+      bossBeaten: outcome === 'sieg',
     };
     this.scene.stop('hud');
     this.scene.stop('levelup');

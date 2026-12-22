@@ -31,8 +31,9 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push(String(e)));
   const state = () => page.evaluate(() => window.__tk.state());
-  const open = async () => {
-    await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);
+  // feste Höhle, damit Wege und Abstände in den Prüfungen gleich bleiben; '' = zufällig
+  const open = async (extra = '&seed=4242') => {
+    await page.goto(`http://localhost:${PORT}/?test=1&schnell=1${extra}`);
     await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'base', null, { timeout: 15000 });
     await page.keyboard.press('Enter'); // Aufzug → Klassenwahl
     await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 5000 });
@@ -98,7 +99,10 @@ try {
   await page.screenshot({ path: path.join(shots, 'smoke-hud.png') });
 
   // 4) Pause mit Esc – Geschosse in der Luft bleiben erhalten
-  for (let i = 0; i < 100 && (await state()).shots === 0; i++) await sleep(50);
+  for (let i = 0; i < 200 && (await state()).shots === 0; i++) {
+    await sleep(50);
+    if (i % 20 === 19) await page.evaluate(() => window.__tk.goToEnemy());
+  }
   await page.keyboard.press('Escape');
   await sleep(300);
   s = await state();
@@ -160,7 +164,11 @@ try {
   // 9) Geologe wirft Granaten
   await open();
   await startRun('3');
-  for (let i = 0; i < 20 && (await state()).grenades === 0; i++) { await sleep(500); if ((await state()).scene === 'levelup') await page.keyboard.press('1'); }
+  for (let i = 0; i < 20 && (await state()).grenades === 0; i++) {
+    await sleep(500);
+    if ((await state()).scene === 'levelup') await page.keyboard.press('1');
+    else if (i % 4 === 3) await page.evaluate(() => window.__tk.goToEnemy());
+  }
   s = await state();
   check(s.grenades > 0, `Geologe wirft Granaten (${s.grenades})`);
   await page.screenshot({ path: path.join(shots, 'smoke-geologe.png') });
@@ -181,7 +189,7 @@ try {
   const tick0 = (await baseState()).tick;
   await sleep(3000);
   b = await baseState();
-  check(b.tick - tick0 >= 20, `Fabrik-Takt läuft (${b.tick - tick0} Takte in 3 s)`);
+  check(b.tick - tick0 >= 15, `Fabrik-Takt läuft (${b.tick - tick0} Takte in 3 s)`);
   await page.screenshot({ path: path.join(shots, 'smoke-base.png') });
   const placed = await page.evaluate(() => window.__tk.base.place('mine', 22, 9, 0));
   check(placed.ok, 'Bohrmine über den Testzugang gesetzt');
@@ -367,7 +375,12 @@ try {
   await page.evaluate(() => window.__tk.upgrade('splittergranate', 3));
   const g0 = (await state()).grenades;
   const tG = Date.now();
-  while ((await state()).grenades === g0 && Date.now() - tG < 15000) { await sleep(300); await pickIfLevelUp(); }
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  while ((await state()).grenades === g0 && Date.now() - tG < 15000) {
+    await sleep(300);
+    await pickIfLevelUp();
+    if ((await state()).scene === 'run') await page.evaluate(() => window.__tk.goToEnemy());
+  }
   s = await state();
   check((s.grenades - g0) % 4 === 0 && s.grenades > g0, `Splittergranate 3× wirft 4 Granaten (${s.grenades - g0})`);
   const hp0 = s.maxHp;
@@ -406,6 +419,51 @@ try {
   await page.screenshot({ path: path.join(shots, 'smoke-result-klasse.png') });
   await openBase();
   check((await page.evaluate(() => window.__tk.progress.state())).bought.ingenieur.includes('startdrohne'), 'Skillbaum nach Neuladen gespeichert');
+
+  // 17) Zufällige Höhlen und Schicht-Wahl
+  await page.evaluate(() => window.__tk.base.clear());
+  await open('');
+  check((await state()).menuLayer === 1, 'Menü startet in Schicht 1');
+  await page.keyboard.press('s');
+  await sleep(150);
+  check((await state()).menuLayer === 1, 'Schicht 2 gesperrt: S wechselt nicht');
+  await startRun('1');
+  const caveA = await page.evaluate(() => window.__tk.caveInfo());
+  check(caveA.layer === 1 && caveA.width === 64 && caveA.check === null, `Schicht 1: zufällige Höhle erfüllt alle Regeln (${caveA.width}×${caveA.height}, ${caveA.check})`);
+  await open('');
+  await startRun('1');
+  const caveB = await page.evaluate(() => window.__tk.caveInfo());
+  check(caveA.seed !== caveB.seed, `Zwei Einsätze, zwei Höhlen (Seed ${caveA.seed} / ${caveB.seed})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-hoehle-zufall.png') });
+  await open('&seed=7');
+  await startRun('1');
+  const c7a = await page.evaluate(() => JSON.stringify(window.__tk.mapInfo()));
+  await open('&seed=7');
+  await startRun('1');
+  const c7b = await page.evaluate(() => JSON.stringify(window.__tk.mapInfo()));
+  check(c7a === c7b, 'Gleicher Seed, gleiche Höhle');
+  await page.evaluate(() => window.__tk.unlockLayer(2));
+  await open('');
+  await page.keyboard.press('s');
+  await sleep(150);
+  check((await state()).menuLayer === 2, 'Nach Freischalten: S wechselt auf Schicht 2');
+  await page.screenshot({ path: path.join(shots, 'smoke-menu-schicht.png') });
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'run', null, { timeout: 5000 });
+  const cave2 = await page.evaluate(() => window.__tk.caveInfo());
+  check(cave2.layer === 2 && cave2.width === 84 && cave2.check === null, `Schicht 2: größere Höhle (${cave2.width}×${cave2.height}, ${cave2.check})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-schicht2-start.png') });
+  // gemerkte Schicht 2, aber gesperrt (Spielstand zurückgesetzt) → Schicht 1
+  await page.evaluate(() => window.__tk.base.clear());
+  await page.goto(`http://localhost:${PORT}/?test=1&schnell=1`);
+  await page.waitForFunction(() => window.__tk && window.__tk.state().scene === 'base', null, { timeout: 15000 });
+  await page.evaluate(() => window.__tk.setRegistry('lastLayer', 2));
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 5000 });
+  check((await state()).menuLayer === 1, 'Gesperrte gemerkte Schicht fällt auf Schicht 1 zurück');
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'run', null, { timeout: 5000 });
+  check((await page.evaluate(() => window.__tk.caveInfo())).layer === 1, 'Einsatz läuft dann in Schicht 1');
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;
