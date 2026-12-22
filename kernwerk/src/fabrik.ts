@@ -1,5 +1,7 @@
-import { GEBAEUDE, PLANETEN, ROHRE, SCHICHTEN, START_BARREN, STROM, TAG_SEKUNDEN, TEMPO } from './daten';
-import type { PlanetId, Typ, Ware } from './daten';
+import { GEBAEUDE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, istProbe, postenName } from './daten';
+import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware } from './daten';
+import { baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
+import type { Maschine, Stand, Werte } from './forschung';
 import { drin, feld, ladeKarte } from './karte';
 import type { Karte } from './karte';
 
@@ -8,13 +10,17 @@ export type Richtung = 0 | 1 | 2 | 3;
 export const RICHTUNGEN = [[0, -1], [1, 0], [0, 1], [-1, 0]] as const;
 
 export interface BandWare { ware: Ware; pos: number; von: Richtung }
+/** Eine Drohne unterwegs zu einer anderen Station und zurück. */
+export interface Flug { x: number; y: number; ware: Ware; menge: number; t: number; dauer: number; da: boolean }
+/** Tunnel: Eingang oder Ausgang. Drohnenstation: verschickt (ein) oder empfängt (aus). */
+export type Rolle = 'ein' | 'aus';
 
 export interface Gebaeude {
   typ: Typ;
   x: number;
   y: number;
   richtung: Richtung;
-  /** Waren auf dem Band, die vorderste zuerst. */
+  /** Waren auf dem Band oder im Tunnel, die vorderste zuerst. */
   waren: BandWare[];
   eingang: Partial<Record<Ware, number>>;
   ausgang: Ware[];
@@ -25,16 +31,35 @@ export interface Gebaeude {
   /** Läuft nur mit, während die Maschine arbeitet; treibt die Animation. */
   uhr: number;
   naechstesBand: number;
+  /** Was die Maschine herstellt, durchlässt, empfängt oder welche Proben sie holt. */
+  wahl?: Ware | Probe;
+  rolle?: Rolle;
+  /** Rohre im laufenden Arbeitsgang des Kernbohrers. */
+  menge?: number;
+  /** Nummer des Schachts, an dem der Kernbohrer arbeitet. */
+  schacht?: number;
+  flug?: Flug;
 }
 
 const AUSGANG_MAX = 3;
+const PUFFER_MAX = 200;
+const STATION_MAX = 40;
+const FRACHT = 50;
 const EINGANG_MAX: Partial<Record<Typ, Partial<Record<Ware, number>>>> = {
   schmelze: { erz: 4, roh: 4 },
+  lavaschmelze: { erz: 4, roh: 4 },
+  grossschmelze: { erz: 12, roh: 12 },
   montage: { stoff: 6, barren: 4 },
   zelle: { eis: 5 },
-  bohrer: { rohr: 3 },
+  methan: { roh: 5 },
+  fusion: { eis: 8 },
+  frachter: { barren: FRACHT, stoff: FRACHT },
 };
-const ERZEUGER: ReadonlySet<Typ> = new Set<Typ>(['wind', 'solar', 'zelle', 'geo', 'kraft']);
+const ERZEUGER: ReadonlySet<Typ> = new Set<Typ>(['wind', 'solar', 'zelle', 'geo', 'kraft', 'methan', 'fusion', 'magma']);
+export const DREHBAR: ReadonlySet<Typ> = new Set<Typ>(['band', 'filter']);
+const NUR_AUF: Partial<Record<Typ, PlanetId>> = { zelle: 'eis', geo: 'lava' };
+export const POSTEN: Posten[] = ['barren', 'stoff', ...PROBEN_IDS, ...TEIL_IDS];
+const istPosten = (w: string): w is Posten => (POSTEN as string[]).includes(w);
 
 export const schichtBei = (tiefe: number): number => {
   const i = SCHICHTEN.findIndex((s) => tiefe < s.bis);
@@ -45,20 +70,51 @@ export class Fabrik {
   readonly karte: Karte;
   readonly gebaeude: Gebaeude[] = [];
   private readonly belegt = new Map<number, Gebaeude>();
-  lager = { barren: START_BARREN, stoff: 0 };
-  /** Verbaute Rohre, 0 bis 60. */
-  tiefe = 0;
+  lager = { ...Object.fromEntries(POSTEN.map((p) => [p, 0])), barren: START_BARREN } as Record<Posten, number>;
+  /** Verbaute Rohre je Schacht, 0 bis 60. */
+  schaechte: number[] = [0];
   zeit = 0;
-  /** Spielzeit, zu der der Kern erreicht wurde. */
+  /** Spielzeit, zu der der erste Schacht den Kern erreicht hat. */
   kernZeit: number | null = null;
   gebaut = { barren: 0, stoff: 0, rohr: 0 };
   geliefert = { barren: 0, stoff: 0 };
-  strom = { angebot: 0, bedarf: 0, anteil: 1, je: {} as Partial<Record<Typ, number>> };
+  strom = { angebot: 0, bedarf: 0, anteil: 1, je: {} as Partial<Record<Typ | 'waermerohr' | 'funk', number>> };
+  /** Strom in allen Akkus zusammen, in MW-Sekunden. */
+  ladung = 0;
+
+  forschung: Stand = {};
+  leistung: Stand = {};
+  /** Laufende Forschung und ihr Fortschritt von 0 bis 1. */
+  forscht: { key: string; t: number } | null = null;
+  w: Werte;
+  /** Erreichte Meilensteine. */
+  meilen: Record<string, true> = {};
+  windGebaut = false;
+  /** Lavaflüsse bleiben flüssig (Forschung „Glut halten“). */
+  glut = false;
+  /** Laufende Nacht: true, solange der Strom gereicht hat. */
+  nacht: boolean | null = null;
+  nachtGeschafft = false;
+  /** Gelieferte Barren je Sekunde der letzten Minute. */
+  private minute = new Array<number>(60).fill(0);
+  /** Geglätteter Überschuss an Strom, den der andere Planet per Funkstrom bekommt. */
+  ueberschuss = 0;
+  /** Vom Raumfrachter abgeschickt, aber noch nicht übergeben. */
+  versandt = { barren: 0, stoff: 0 };
+  /** Stand des anderen Planeten beim Start. */
+  anderer = { kern: false, ueberschuss: 0 };
 
   constructor(readonly id: PlanetId) {
     this.karte = ladeKarte(id);
+    this.w = berechneWerte(id, this.forschung, this.leistung);
     this.setze('kapsel', ...this.karte.kapsel);
   }
+
+  /** Tiefe des tiefsten Schachts. */
+  get tiefe(): number { return Math.max(0, ...this.schaechte); }
+  set tiefe(n: number) { this.schaechte[0] = n; }
+  get fertigeSchaechte(): number { return this.schaechte.filter((t) => t >= ROHRE).length; }
+  get barrenJeMinute(): number { return this.minute.reduce((a, b) => a + b, 0); }
 
   /** 0 = Mitternacht, 0,5 = Mittag. Das Spiel beginnt am Vormittag. */
   get tageszeit(): number { return (this.zeit / TAG_SEKUNDEN + 0.35) % 1; }
@@ -66,47 +122,120 @@ export class Fabrik {
   get anteilTiefe(): number { return this.tiefe / ROHRE; }
 
   /** Halbe Breite der Gletscherspalten (wächst) oder Lavaflüsse (schrumpft). */
-  get wegBreite(): number { return this.id === 'lava' ? 1.15 * (1 - this.anteilTiefe) : 1.15 + 1.6 * this.anteilTiefe; }
+  get wegBreite(): number {
+    if (this.id === 'lava') return 1.15 * (this.glut ? 1 : 1 - this.anteilTiefe);
+    return 1.15 + (this.w.eisschild ? 0 : 1.6 * this.anteilTiefe);
+  }
   gesperrt(x: number, y: number): boolean { return this.karte.abstand(x, y) < this.wegBreite; }
 
   bei(x: number, y: number): Gebaeude | undefined { return drin(x, y) ? this.belegt.get(feld(x, y)) : undefined; }
   anzahl(typ: Typ): number { return this.gebaeude.reduce((n, g) => n + (g.typ === typ ? 1 : 0), 0); }
 
+  // ---------- Forschung und Leistung ----------
+  neueWerte(): void { this.w = berechneWerte(this.id, this.forschung, this.leistung); }
+  reicht(k: Kosten): boolean { return Object.entries(k).every(([p, n]) => this.lager[p as Posten] >= n!); }
+  private zahle(k: Kosten): void { for (const [p, n] of Object.entries(k)) this.lager[p as Posten] -= n!; }
+
+  /** Grund, warum diese Forschung nicht starten kann, oder null. */
+  forschungsHindernis(r: number, a: number): string | null {
+    const f = baum(this.id)[r][a], vorher = fehlt(this.id, this.forschung, r, a);
+    if (vorher.length) return `Braucht zuerst: ${vorher.map((v) => klar(v.name)).join(' und ')}`;
+    if (this.forscht) return this.forscht.key === f.key ? 'Wird erforscht' : 'Das Labor ist beschäftigt';
+    if (!this.anzahl('labor')) return 'Bau zuerst ein Labor';
+    const k = forschungsKosten(this.id, this.forschung, r, a);
+    return this.fehlendes(k);
+  }
+  fehlendes(k: Kosten): string | null {
+    const e = Object.entries(k).find(([p, n]) => this.lager[p as Posten] < n!);
+    if (!e) return null;
+    const n = e[1]! - this.lager[e[0] as Posten];
+    return `Dir fehlen ${n} ${postenName(e[0] as Posten, this.id, n)}`;
+  }
+  erforsche(r: number, a: number): boolean {
+    if (this.forschungsHindernis(r, a)) return false;
+    this.zahle(forschungsKosten(this.id, this.forschung, r, a));
+    this.forscht = { key: baum(this.id)[r][a].key, t: 0 };
+    return true;
+  }
+  /** Baut die nächste Leistungsstufe ein, sofort und ohne Labor. */
+  verbessere(m: Maschine): boolean {
+    const stufe = this.leistung[m] ?? 0, k = Object.fromEntries(leistungsPreis(m, stufe)) as Kosten;
+    if (stufe >= 5 || !this.reicht(k)) return false;
+    this.zahle(k);
+    this.leistung[m] = stufe + 1;
+    this.neueWerte();
+    return true;
+  }
+  /** Gibt es das Gebäude auf diesem Planeten, und ist es erforscht? */
+  verfuegbar(typ: Typ): boolean {
+    if (typ === 'kapsel' || (NUR_AUF[typ] ?? this.id) !== this.id) return false;
+    return !brauchtForschung(typ) || !!this.forschung[typ];
+  }
+  teilFrei(t: TeilId): boolean { return this.tiefe >= TEILE[t].tiefe; }
+
+  // ---------- Bauen ----------
+  kosten(typ: Typ): { barren: number; stoff: number } {
+    const d = GEBAEUDE[typ], k = (n: number) => (n ? Math.max(1, Math.round(n * this.w.kosten)) : 0);
+    return { barren: k(d.barren), stoff: k(d.stoff) };
+  }
+
+  /** Rohstoff unter einer Mine. Die Großmine braucht vier gleiche Felder oder das offene Meer. */
+  sorte(typ: Typ, x: number, y: number): Rohstoff | undefined {
+    const alle = felder(typ, x, y), e = this.karte.erz(x, y);
+    if (typ === 'grossmine' && this.w.tiefsee && alle.every(([a, b]) => this.gesperrt(a, b))) return 'erz';
+    if (!e || (e === 'eigen' && this.id === 'lava')) return undefined;
+    return alle.every(([a, b]) => this.karte.erz(a, b) === e) ? e : undefined;
+  }
+
   /** Liefert den Grund, warum hier nicht gebaut werden kann, oder null. */
   hindernis(typ: Typ, x: number, y: number): string | null {
-    const d = GEBAEUDE[typ];
-    if (typ === 'kapsel' || ((typ === 'zelle' || typ === 'geo') && PLANETEN[this.id].eigen !== typ)) return 'Das gibt es hier nicht.';
-    for (const [a, b] of felder(typ, x, y)) {
+    if (typ === 'kapsel' || (NUR_AUF[typ] ?? this.id) !== this.id || (brauchtForschung(typ) && !finde(this.id, typ))) return 'Das gibt es hier nicht.';
+    if (!this.verfuegbar(typ)) return 'Das musst du erst erforschen.';
+    const imFluss = typ === 'pumpe' || typ === 'lavapumpe', alle = felder(typ, x, y);
+    for (const [a, b] of alle) {
       if (!drin(a, b)) return 'Hier endet die Karte.';
       if (this.belegt.has(feld(a, b))) return 'Hier steht schon etwas.';
-      if (this.gesperrt(a, b)) return this.id === 'lava' ? 'Auf Lava kannst du nicht bauen.' : 'Auf Wasser kannst du nicht bauen.';
+      if (imFluss && !this.gesperrt(a, b)) return typ === 'pumpe' ? 'Die Ozeanpumpe steht nur auf Wasser.' : 'Die Lavapumpe steht nur auf Lava.';
+      if (!this.w.ponton && !imFluss && typ !== 'magma' && this.gesperrt(a, b)) return this.id === 'lava' ? 'Auf Lava kannst du nicht bauen.' : 'Auf Wasser kannst du nicht bauen.';
       if (typ === 'geo' && this.karte.erz(a, b) !== 'eigen') return 'Das Erdwärmewerk braucht eine heiße Spalte unter sich.';
     }
-    if (typ === 'mine') {
-      const e = this.karte.erz(x, y);
-      if (!e || (e === 'eigen' && this.id === 'lava')) return 'Bohrminen brauchen Erz, Eis oder Gestein unter sich.';
-    }
-    if (typ === 'bohrer' && this.anzahl('bohrer')) return 'Es gibt nur einen Kernbohrer je Planet.';
-    if (this.lager.barren < d.barren) return `Dir fehlen ${d.barren - this.lager.barren} Barren.`;
-    if (this.lager.stoff < d.stoff) return `Dir fehlen ${d.stoff - this.lager.stoff} ${PLANETEN[this.id].waren.stoff}.`;
-    return null;
+    if (typ === 'mine' && !this.sorte(typ, x, y)) return 'Bohrminen brauchen Erz, Eis oder Gestein unter sich.';
+    if (typ === 'grossmine' && !this.sorte(typ, x, y)) return this.w.tiefsee ? 'Die Großmine braucht vier gleiche Erzfelder oder ganz Wasser unter sich.' : 'Die Großmine braucht vier Felder mit demselben Rohstoff.';
+    if (typ === 'magma' && !alle.some(([a, b]) => this.gesperrt(a, b))) return 'Das Magmakraftwerk muss in der Lava stehen.';
+    if (typ === 'lavaschmelze' && ![[0, 0], ...RICHTUNGEN].some(([a, b]) => drin(x + a, y + b) && this.gesperrt(x + a, y + b))) return 'Die Lavaschmelze muss an der Lava stehen.';
+    if (typ === 'bohrer' && this.anzahl('bohrer') >= this.w.schaechte) return this.w.schaechte === 1 ? 'Noch darfst du nur einen Kernbohrer bauen.' : `Mehr als ${this.w.schaechte} Kernbohrer darfst du noch nicht bauen.`;
+    const fehlend = this.fehlendes(this.kosten(typ));
+    return fehlend && `${fehlend.replace(PLANETEN[this.id].waren.barren, 'Barren')}.`;
   }
 
   kannBauen(typ: Typ, x: number, y: number): boolean { return this.hindernis(typ, x, y) === null; }
 
   baue(typ: Typ, x: number, y: number, richtung: Richtung = 1): Gebaeude | null {
     if (!this.kannBauen(typ, x, y)) return null;
-    this.lager.barren -= GEBAEUDE[typ].barren;
-    this.lager.stoff -= GEBAEUDE[typ].stoff;
+    this.zahle(this.kosten(typ));
+    if (typ === 'wind') this.windGebaut = true;
     return this.setze(typ, x, y, richtung);
   }
 
   /** Stellt ein Gebäude ohne Prüfung und ohne Kosten auf (Kapsel, Laden). */
   setze(typ: Typ, x: number, y: number, richtung: Richtung = 1): Gebaeude {
     const g: Gebaeude = { typ, x, y, richtung, waren: [], eingang: {}, ausgang: [], fortschritt: 0, arbeitet: false, uhr: 0, naechstesBand: 0 };
+    if (typ === 'teilewerk') g.wahl = 'zahnrad';
+    if (typ === 'filter') g.wahl = 'barren';
+    if (typ === 'station') { g.wahl = 'barren'; g.rolle = 'ein'; }
+    if (typ === 'tunnel') g.rolle = this.tunnelRolle(x, y, richtung);
+    if (typ === 'bohrer') g.schacht = this.freierSchacht();
     for (const [a, b] of felder(typ, x, y)) this.belegt.set(feld(a, b), g);
     this.gebaeude.push(g);
     return g;
+  }
+
+  /** Der tiefste Schacht ohne Bohrer, sonst ein neuer. */
+  private freierSchacht(): number {
+    const benutzt = new Set(this.gebaeude.map((g) => g.schacht));
+    let bester = -1;
+    this.schaechte.forEach((t, i) => { if (!benutzt.has(i) && (bester < 0 || t > this.schaechte[bester])) bester = i; });
+    return bester >= 0 ? bester : this.schaechte.push(0) - 1;
   }
 
   /** Reißt ab und gibt die Kosten voll zurück. Waren darin gehen verloren. */
@@ -115,11 +244,22 @@ export class Fabrik {
     if (g.typ === 'kapsel' || i < 0) return false;
     this.gebaeude.splice(i, 1);
     for (const [a, b] of felder(g.typ, g.x, g.y)) this.belegt.delete(feld(a, b));
-    this.lager.barren += GEBAEUDE[g.typ].barren;
-    this.lager.stoff += GEBAEUDE[g.typ].stoff;
+    const k = this.kosten(g.typ);
+    this.lager.barren += k.barren;
+    this.lager.stoff += k.stoff;
     return true;
   }
 
+  /** Stellt um, was eine Maschine tut. Zutaten, die sie nicht mehr braucht, gehen ins Lager. */
+  stelleUm(g: Gebaeude, wahl: Ware | Probe | undefined, rolle = g.rolle): void {
+    g.wahl = wahl;
+    g.rolle = rolle;
+    if (g.typ !== 'teilewerk') return;
+    for (const [w, n] of Object.entries(g.eingang) as [Ware, number][])
+      if (!(w in TEILE[wahl as TeilId].aus)) { if (istPosten(w)) this.lager[w] += n; delete g.eingang[w]; }
+  }
+
+  // ---------- Bänder und Tunnel ----------
   vor(band: Gebaeude): Gebaeude | undefined {
     const [dx, dy] = RICHTUNGEN[band.richtung];
     return this.bei(band.x + dx, band.y + dy);
@@ -129,88 +269,196 @@ export class Fabrik {
   zulauf(band: Gebaeude): Richtung[] {
     const seiten = ([0, 1, 2, 3] as Richtung[]).filter((s) => {
       const n = this.bei(band.x + RICHTUNGEN[s][0], band.y + RICHTUNGEN[s][1]);
-      return s !== band.richtung && n?.typ === 'band' && this.vor(n) === band;
+      return s !== band.richtung && (n?.typ === 'band' || (n?.typ === 'tunnel' && n.rolle === 'aus')) && this.vor(n) === band;
     });
     return seiten.length ? seiten : [((band.richtung + 2) % 4) as Richtung];
   }
 
-  schritt(dt: number): void {
-    this.zeit += dt;
-    this.rechneStrom(dt);
-    const tempo = TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * this.strom.anteil;
-    for (const g of this.gebaeude) {
-      if (g.typ === 'band') this.schrittBand(g, dt);
-      else if (g.typ === 'mine') this.schrittMine(g, dt * tempo);
-      else if (g.typ === 'schmelze') this.schrittSchmelze(g, dt * tempo);
-      else if (g.typ === 'montage') this.schrittMontage(g, dt * tempo);
-      else if (g.typ === 'bohrer') this.schrittBohrer(g, dt * this.strom.anteil);
-      if (g.arbeitet) g.uhr += ERZEUGER.has(g.typ) ? dt : dt * (g.typ === 'bohrer' ? this.strom.anteil : tempo);
-      if (g.ausgang.length) this.legeAb(g);
+  /** Der Ausgang zu einem Tunneleingang und sein Abstand. */
+  tunnelZiel(g: Gebaeude): { ziel: Gebaeude; weite: number } | null {
+    const [dx, dy] = RICHTUNGEN[g.richtung];
+    for (let i = 1; i <= TUNNEL_WEITE + 1; i++) {
+      const n = this.bei(g.x + dx * i, g.y + dy * i);
+      if (n?.typ === 'tunnel' && n.richtung === g.richtung) return n.rolle === 'aus' ? { ziel: n, weite: i } : null;
     }
+    return null;
+  }
+
+  /** Hinter einem offenen Eingang entsteht ein Ausgang, sonst ein neuer Eingang. */
+  tunnelRolle(x: number, y: number, richtung: Richtung): Rolle {
+    const [dx, dy] = RICHTUNGEN[richtung];
+    for (let i = 1; i <= TUNNEL_WEITE + 1; i++) {
+      const n = this.bei(x - dx * i, y - dy * i);
+      if (n?.typ === 'tunnel' && n.richtung === richtung) return n.rolle === 'ein' && !this.tunnelZiel(n) ? 'aus' : 'ein';
+    }
+    return 'ein';
+  }
+
+  // ---------- Ablauf ----------
+  schritt(dt: number): void {
+    const sekunde = Math.floor(this.zeit);
+    this.zeit += dt;
+    if (Math.floor(this.zeit) !== sekunde) this.minute[Math.floor(this.zeit) % 60] = 0;
+    this.rechneStrom(dt);
+    this.pruefeNacht();
+    let labore = 0;
+    for (const g of this.gebaeude) {
+      const tempo = this.tempoVon(g), d = dt * tempo;
+      switch (g.typ) {
+        case 'band': case 'tunnel': this.schrittBand(g, dt); break;
+        case 'mine': case 'grossmine': case 'pumpe': case 'lavapumpe': this.schrittMine(g, d); break;
+        case 'schmelze': case 'grossschmelze': case 'lavaschmelze': this.schrittSchmelze(g, d); break;
+        case 'montage': this.schrittMontage(g, d); break;
+        case 'teilewerk': this.schrittTeilewerk(g, d); break;
+        case 'labor': g.arbeitet = !!this.forscht; if (g.arbeitet) labore += d * this.w.labor; break;
+        case 'bohrer': this.schrittBohrer(g, d); break;
+        case 'station': this.schrittStation(g, d); break;
+        case 'frachter': this.schrittFrachter(g, dt); break;
+        case 'filter': this.schrittFilter(g); break;
+        case 'akku': g.arbeitet = this.ladung > 0; break;
+      }
+      if (g.arbeitet) g.uhr += ERZEUGER.has(g.typ) ? dt : d;
+      if (g.ausgang.length && g.typ !== 'filter' && !(g.typ === 'station' && g.rolle === 'ein')) this.legeAb(g);
+    }
+    if (labore) this.schrittForschung(labore);
+  }
+
+  /** Tempo einer Maschine aus Strom, Überladung und der endlosen Forschung „Tempo“. */
+  tempoVon(g: Gebaeude): number {
+    if (this.w.schmelzeOhneStrom && (g.typ === 'schmelze' || g.typ === 'grossschmelze' || g.typ === 'lavaschmelze')) return this.schub * this.w.alle;
+    const a = this.strom.anteil;
+    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub * this.w.alle;
+  }
+  private get schub(): number {
+    const { angebot, bedarf } = this.strom;
+    return this.w.ueberladung && bedarf > 0 && angebot > bedarf ? 1 + Math.min(0.5, (angebot / bedarf - 1) / 2) : 1;
   }
 
   private rechneStrom(dt: number): void {
-    const je: Partial<Record<Typ, number>> = {};
-    let bedarf = 0;
+    const je: typeof this.strom.je = {}, w = this.w.strom, t = this.anteilTiefe;
+    const kraft = this.anzahl('bohrer') && t ? Math.max(w.kraft * t, w.kraftMin) : 0;
+    let bedarf = 0, akkus = 0;
     for (const g of this.gebaeude) {
       let p = 0;
-      if (g.typ === 'wind') p = STROM.wind;
-      else if (g.typ === 'solar') p = STROM.solar * PLANETEN[this.id].sonne * this.licht;
-      else if (g.typ === 'geo') p = STROM.geo * (1 - 0.7 * this.anteilTiefe);
-      else if (g.typ === 'kraft') p = this.anzahl('bohrer') ? STROM.kraft * this.anteilTiefe : 0;
-      else if (g.typ === 'zelle') p = this.verbrenne(g, dt) ? STROM.zelle : 0;
-      else if (g.arbeitet) bedarf += g.typ === 'bohrer' ? SCHICHTEN[schichtBei(this.tiefe)].mw : GEBAEUDE[g.typ].bedarf;
+      if (g.typ === 'wind') p = w.wind * (this.licht < 0.5 ? w.nachtwind : 1);
+      else if (g.typ === 'solar') p = w.solar * this.licht;
+      else if (g.typ === 'geo') p = w.geo * (1 - this.w.geoVerlust * t);
+      else if (g.typ === 'kraft') p = kraft;
+      else if (g.typ === 'zelle') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.zelle : 0;
+      else if (g.typ === 'methan') p = this.verbrenne(g, 'roh', TEMPO.methan, dt) ? w.methan : 0;
+      else if (g.typ === 'fusion') p = this.verbrenne(g, 'eis', TEMPO.fusion, dt) ? w.fusion : 0;
+      else if (g.typ === 'magma') p = w.magma;
+      else if (g.typ === 'akku') akkus++;
+      else if (g.arbeitet) bedarf += (g.typ === 'bohrer' ? SCHICHTEN[schichtBei(this.schaechte[g.schacht!])].mw : GEBAEUDE[g.typ].bedarf) * this.w.bedarf(g.typ);
       if (ERZEUGER.has(g.typ)) {
         g.arbeitet = p > 0;
         je[g.typ] = (je[g.typ] ?? 0) + p;
       }
     }
-    const angebot = Object.values(je).reduce((a, b) => a + b, 0);
-    this.strom = { angebot, bedarf, anteil: bedarf > 0 ? Math.min(1, angebot / bedarf) : Math.min(1, angebot), je };
+    if (w.waermerohr && this.fertigeSchaechte) je.waermerohr = w.waermerohr * this.fertigeSchaechte;
+    const eigen = Object.values(je).reduce((a, b) => a + b, 0);
+    if (this.w.funkstrom && this.anderer.ueberschuss > 0) je.funk = this.anderer.ueberschuss;
+    const angebot = eigen + (je.funk ?? 0);
+    this.ueberschuss += (Math.max(0, eigen - bedarf) - this.ueberschuss) * Math.min(1, dt / TAG_SEKUNDEN);
+    // Akkus nehmen auf, was übrig ist, und füllen auf, was fehlt.
+    this.ladung = Math.min(this.ladung, akkus * this.w.akku);
+    const hilfe = angebot < bedarf ? Math.min(this.ladung, (bedarf - angebot) * dt) : 0;
+    this.ladung = Math.min(akkus * this.w.akku, this.ladung - hilfe + Math.max(0, angebot - bedarf) * dt);
+    const anteil = bedarf > 0 ? Math.min(1, (angebot + hilfe / dt) / bedarf) : Math.min(1, angebot + this.ladung);
+    this.strom = { angebot, bedarf, anteil, je };
   }
 
-  private verbrenne(g: Gebaeude, dt: number): boolean {
+  /** Größte Ladung aller Akkus zusammen. */
+  get ladungMax(): number { return this.anzahl('akku') * this.w.akku; }
+
+  private pruefeNacht(): void {
+    if (this.licht > 0) {
+      if (this.nacht) this.nachtGeschafft = true;
+      this.nacht = null;
+    } else if (this.nacht === null) this.nacht = this.strom.bedarf > 0 && this.strom.anteil > 0.995;
+    else if (!(this.strom.bedarf > 0) || this.strom.anteil < 0.995) this.nacht = false;
+  }
+
+  private schrittForschung(sekunden: number): void {
+    const wo = this.forscht && finde(this.id, this.forscht.key);
+    if (!wo) { this.forscht = null; return; }
+    this.forscht!.t += sekunden / (minuten(wo.r) * 60);
+    if (this.forscht!.t < 1) return;
+    this.forschung[wo.f.key] = (this.forschung[wo.f.key] ?? 0) + 1;
+    this.forscht = null;
+    this.neueWerte();
+  }
+
+  private verbrenne(g: Gebaeude, ware: Ware, sekunden: number, dt: number): boolean {
     if (g.fortschritt <= 0) {
-      if (!g.eingang.eis) return false;
-      g.eingang.eis--;
+      if (!g.eingang[ware]) return false;
+      g.eingang[ware]!--;
       g.fortschritt = 1;
     }
-    g.fortschritt -= dt / TEMPO.zelle;
+    g.fortschritt -= dt / sekunden;
     return true;
   }
 
   private schrittBand(g: Gebaeude, dt: number): void {
+    if (!g.waren.length) return;
+    // Im Tunnel liegen alle Waren im Eingang und laufen bis zum Ausgang durch.
+    const unten = g.typ === 'tunnel' && g.rolle === 'ein' ? this.tunnelZiel(g) : null;
+    const offen = g.typ === 'band' || g.rolle === 'aus' || !!unten, ende = unten?.weite ?? 1, weg = dt * TEMPO.band * this.w.band;
     // Erst die vorderste Ware bewegen und übergeben, dann rücken die anderen nach.
     let grenze = Infinity;
     const erste = g.waren[0];
-    if (erste && erste.pos + dt * TEMPO.band >= 1) {
-      const ziel = this.vor(g);
-      const rest = erste.pos + dt * TEMPO.band - 1;
-      if (ziel && this.nimm(ziel, erste.ware, ((g.richtung + 2) % 4) as Richtung, rest)) g.waren.shift();
-      else grenze = 1;
+    if (erste.pos + weg >= ende) {
+      const ziel = unten?.ziel ?? (offen ? this.vor(g) : undefined);
+      const rest = erste.pos + weg - ende, von = ((g.richtung + 2) % 4) as Richtung;
+      if (ziel && (unten ? this.legeAuf(ziel, erste.ware, von, rest) : this.nimm(ziel, erste.ware, von, rest))) g.waren.shift();
+      else grenze = ende;
     }
     for (const w of g.waren) {
-      w.pos = Math.max(w.pos, Math.min(w.pos + dt * TEMPO.band, grenze));
+      w.pos = Math.max(w.pos, Math.min(w.pos + weg, grenze));
       grenze = w.pos - TEMPO.bandAbstand;
     }
   }
 
+  private legeAuf(band: Gebaeude, ware: Ware, von: Richtung, pos: number): boolean {
+    if (von === band.richtung) return false;
+    const letzte = band.waren[band.waren.length - 1];
+    if (letzte && letzte.pos < TEMPO.bandAbstand) return false;
+    band.waren.push({ ware, von, pos: Math.max(0, Math.min(pos, 1, letzte ? letzte.pos - TEMPO.bandAbstand : 1)) });
+    return true;
+  }
+
+  /** So viel nimmt eine Maschine von einer Ware an. */
+  private eingangMax(ziel: Gebaeude, ware: Ware): number {
+    if (ziel.typ === 'teilewerk') return 2 * (TEILE[ziel.wahl as TeilId].aus[ware] ?? 0);
+    if (ziel.typ === 'bohrer') return ware === 'rohr' ? this.w.rohrVorrat : 0;
+    return EINGANG_MAX[ziel.typ]?.[ware] ?? 0;
+  }
+
   /** Versucht, eine Ware an ein Gebäude zu übergeben. */
   private nimm(ziel: Gebaeude, ware: Ware, von: Richtung, pos = 0): boolean {
-    if (ziel.typ === 'band') {
-      if (von === ziel.richtung) return false;
-      const letzte = ziel.waren[ziel.waren.length - 1];
-      if (letzte && letzte.pos < TEMPO.bandAbstand) return false;
-      ziel.waren.push({ ware, von, pos: letzte ? Math.min(pos, letzte.pos - TEMPO.bandAbstand) : pos });
-      return true;
+    switch (ziel.typ) {
+      case 'band': return this.legeAuf(ziel, ware, von, pos);
+      case 'tunnel': return ziel.rolle === 'ein' && this.legeAuf(ziel, ware, von, pos);
+      case 'kapsel':
+        if (!istPosten(ware)) return false;
+        this.lager[ware]++;
+        if (ware === 'barren' || ware === 'stoff') this.geliefert[ware]++;
+        if (ware === 'barren') this.minute[Math.floor(this.zeit) % 60]++;
+        return true;
+      case 'verteiler': case 'filter':
+        if (ziel.ausgang.length >= 2) return false;
+        ziel.ausgang.push(ware);
+        return true;
+      case 'puffer':
+        if (ziel.ausgang.length >= PUFFER_MAX) return false;
+        ziel.ausgang.push(ware);
+        return true;
+      case 'station':
+        if (ziel.rolle !== 'ein' || ziel.ausgang.length >= STATION_MAX || !this.gebaeude.some((g) => g.typ === 'station' && g.rolle === 'aus' && g.wahl === ware)) return false;
+        ziel.ausgang.push(ware);
+        return true;
     }
-    if (ziel.typ === 'kapsel') {
-      if (ware !== 'barren' && ware !== 'stoff') return false;
-      this.lager[ware]++;
-      this.geliefert[ware]++;
-      return true;
-    }
-    if ((ziel.eingang[ware] ?? 0) >= (EINGANG_MAX[ziel.typ]?.[ware] ?? 0)) return false;
+    if ((ziel.eingang[ware] ?? 0) >= this.eingangMax(ziel, ware)) return false;
     ziel.eingang[ware] = (ziel.eingang[ware] ?? 0) + 1;
     return true;
   }
@@ -224,19 +472,35 @@ export class Fabrik {
       const j = (g.naechstesBand + k) % plaetze.length;
       const [x, y, von] = plaetze[j];
       const band = this.bei(x, y);
-      if (band?.typ !== 'band' || this.vor(band) === g || !this.nimm(band, g.ausgang[0], von)) continue;
+      if (!band || !(band.typ === 'band' || (band.typ === 'tunnel' && band.rolle === 'ein')) || this.vor(band) === g || !this.legeAuf(band, g.ausgang[0], von, 0)) continue;
       g.ausgang.shift();
       g.naechstesBand = j + 1;
       return;
     }
   }
 
+  private schrittFilter(g: Gebaeude): void {
+    const ware = g.ausgang[0];
+    if (!ware) return;
+    const seiten = ware === g.wahl ? [g.richtung] : [(g.richtung + 1 + 2 * (g.naechstesBand % 2)) % 4, (g.richtung + 3 + 2 * (g.naechstesBand % 2)) % 4];
+    for (const s of seiten as Richtung[]) {
+      const ziel = this.bei(g.x + RICHTUNGEN[s][0], g.y + RICHTUNGEN[s][1]);
+      if (!ziel || !this.nimm(ziel, ware, ((s + 2) % 4) as Richtung)) continue;
+      g.ausgang.shift();
+      g.naechstesBand++;
+      return;
+    }
+  }
+
   private schrittMine(g: Gebaeude, dt: number): void {
-    g.arbeitet = g.ausgang.length < AUSGANG_MAX;
-    if (!g.arbeitet || (g.fortschritt += dt / TEMPO.mine) < 1) return;
-    g.fortschritt -= 1;
-    const e = this.karte.erz(g.x, g.y);
-    g.ausgang.push(e === 'eigen' ? 'eis' : e!);
+    const pumpe = g.typ === 'pumpe' || g.typ === 'lavapumpe';
+    const e = pumpe ? undefined : (this.sorte(g.typ, g.x, g.y) ?? (g.typ === 'grossmine' ? 'erz' : undefined));
+    g.arbeitet = (pumpe || !!e) && g.ausgang.length < AUSGANG_MAX;
+    if (!g.arbeitet) return;
+    g.fortschritt += pumpe ? (dt * this.w.mine.erz) / TEMPO.pumpe : (dt * this.w.mine[e!] * (g.typ === 'grossmine' ? 6 : 1)) / TEMPO.mine;
+    if (g.fortschritt < 1) return;
+    g.fortschritt = Math.min(0.99, g.fortschritt - 1);
+    g.ausgang.push(g.typ === 'pumpe' || e === 'eigen' ? 'eis' : g.typ === 'lavapumpe' ? 'erz' : e!);
   }
 
   private schrittSchmelze(g: Gebaeude, dt: number): void {
@@ -245,56 +509,153 @@ export class Fabrik {
       if (ware) { g.eingang[ware]!--; g.laeuft = ware; }
     }
     g.arbeitet = !!g.laeuft;
-    if (!g.laeuft || (g.fortschritt += dt / TEMPO.schmelze) < 1) return;
-    this.fertig(g, g.laeuft === 'erz' ? 'barren' : 'stoff');
+    const mal = this.w.schmelze * (g.typ === 'grossschmelze' ? 6 : g.typ === 'lavaschmelze' ? 2 : 1);
+    if (!g.laeuft || (g.fortschritt += (dt * mal) / TEMPO.schmelze) < 1) return;
+    this.fertig(g, g.laeuft === 'erz' ? 'barren' : 'stoff', g.laeuft === 'erz' ? 1 : this.w.stoffJeRoh);
   }
 
   private schrittMontage(g: Gebaeude, dt: number): void {
-    if (!g.laeuft && g.ausgang.length < AUSGANG_MAX && (g.eingang.stoff ?? 0) >= 2 && g.eingang.barren) {
-      g.eingang.stoff! -= 2;
+    if (!g.laeuft && g.ausgang.length < AUSGANG_MAX && (g.eingang.stoff ?? 0) >= this.w.rohrStoff && g.eingang.barren) {
+      g.eingang.stoff! -= this.w.rohrStoff;
       g.eingang.barren--;
       g.laeuft = 'rohr';
     }
     g.arbeitet = !!g.laeuft;
-    if (g.laeuft && (g.fortschritt += dt / TEMPO.montage) >= 1) this.fertig(g, 'rohr');
+    if (g.laeuft && (g.fortschritt += (dt * this.w.montage) / TEMPO.montage) >= 1) this.fertig(g, 'rohr');
   }
 
-  private fertig(g: Gebaeude, ware: 'barren' | 'stoff' | 'rohr'): void {
+  private fertig(g: Gebaeude, ware: 'barren' | 'stoff' | 'rohr', menge = 1): void {
     g.fortschritt = 0;
     g.laeuft = undefined;
-    g.ausgang.push(ware);
-    this.gebaut[ware]++;
+    for (let i = 0; i < menge; i++) g.ausgang.push(ware);
+    this.gebaut[ware] += menge;
+  }
+
+  /** Zutaten, die dem Teilewerk für das nächste Stück fehlen. */
+  private teilFehlt(g: Gebaeude): (Ware | Probe)[] {
+    return (Object.entries(TEILE[g.wahl as TeilId].aus) as [Ware | Probe, number][])
+      .filter(([w, n]) => (istProbe(w) ? this.lager[w] : (g.eingang[w] ?? 0)) < n).map(([w]) => w);
+  }
+
+  private schrittTeilewerk(g: Gebaeude, dt: number): void {
+    if (!g.laeuft && g.ausgang.length < AUSGANG_MAX && this.teilFrei(g.wahl as TeilId) && !this.teilFehlt(g).length) {
+      for (const [w, n] of Object.entries(TEILE[g.wahl as TeilId].aus) as [Ware | Probe, number][]) {
+        if (istProbe(w)) this.lager[w] -= n;
+        else g.eingang[w]! -= n;
+      }
+      g.laeuft = g.wahl as TeilId;
+    }
+    g.arbeitet = !!g.laeuft;
+    if (!g.laeuft || (g.fortschritt += (dt * this.w.teilewerk) / TEILE[g.laeuft as TeilId].sekunden) < 1) return;
+    g.ausgang.push(g.laeuft);
+    g.fortschritt = 0;
+    g.laeuft = undefined;
   }
 
   private schrittBohrer(g: Gebaeude, dt: number): void {
-    if (!g.laeuft && this.tiefe < ROHRE && g.eingang.rohr) { g.eingang.rohr--; g.laeuft = 'rohr'; }
+    const i = g.schacht!, da = this.schaechte[i], amKern = da >= ROHRE;
+    if (!g.laeuft && g.eingang.rohr) {
+      g.menge = Math.min(this.w.rohreAufEinmal, g.eingang.rohr, amKern ? 2 : ROHRE - da);
+      g.eingang.rohr -= g.menge;
+      g.laeuft = 'rohr';
+    }
     g.arbeitet = !!g.laeuft;
-    if (!g.laeuft || (g.fortschritt += dt / SCHICHTEN[schichtBei(this.tiefe)].sekunden) < 1) return;
+    if (!g.laeuft || (g.fortschritt += (dt * this.w.bohrer) / SCHICHTEN[schichtBei(da)].sekunden) < 1) return;
+    const menge = g.menge ?? 1;
     g.fortschritt = 0;
     g.laeuft = undefined;
-    if (++this.tiefe === ROHRE) this.kernZeit = this.zeit;
+    if (amKern) { this.lager[istProbe(g.wahl ?? '') ? (g.wahl as Probe) : 'probe3'] += menge * this.w.proben; return; }
+    const schicht = schichtBei(da);
+    if (schicht) this.lager[PROBEN_IDS[schicht - 1]] += menge * this.w.proben;
+    this.schaechte[i] = da + menge;
+    if (this.schaechte[i] >= ROHRE) this.kernZeit ??= this.zeit;
+  }
+
+  private schrittStation(g: Gebaeude, dt: number): void {
+    g.arbeitet = !!g.flug;
+    if (g.flug) {
+      const fl = g.flug;
+      fl.t += dt;
+      if (!fl.da && fl.t >= fl.dauer / 2) {
+        fl.da = true;
+        const ziel = this.bei(fl.x, fl.y);
+        const lager = ziel?.typ === 'station' && ziel.rolle === 'aus' && ziel.wahl === fl.ware ? ziel : g;
+        for (; fl.menge > 0; fl.menge--) lager.ausgang.push(fl.ware);
+      }
+      if (fl.t >= fl.dauer) g.flug = undefined;
+      return;
+    }
+    if (g.rolle !== 'ein' || !g.ausgang.length) return;
+    const ziele = this.gebaeude.filter((z) => z.typ === 'station' && z.rolle === 'aus');
+    for (let k = 0; k < ziele.length; k++) {
+      const z = ziele[(g.naechstesBand + k) % ziele.length], ware = z.wahl as Ware;
+      const unterwegs = this.gebaeude.reduce((n, a) => n + (a.flug && !a.flug.da && a.flug.x === z.x && a.flug.y === z.y ? a.flug.menge : 0), 0);
+      const menge = Math.min(10, g.ausgang.filter((w) => w === ware).length, STATION_MAX - z.ausgang.length - unterwegs);
+      if (menge <= 0) continue;
+      for (let i = 0; i < menge; i++) g.ausgang.splice(g.ausgang.indexOf(ware), 1);
+      g.flug = { x: z.x, y: z.y, ware, menge, t: 0, dauer: (2 * Math.hypot(z.x - g.x, z.y - g.y)) / TEMPO.drohne + 1, da: false };
+      g.naechstesBand = (g.naechstesBand + k + 1) % ziele.length;
+      return;
+    }
+  }
+
+  private schrittFrachter(g: Gebaeude, dt: number): void {
+    if (g.arbeitet) {
+      if ((g.fortschritt += dt / TEMPO.frachter) >= 1) { g.fortschritt = 0; g.arbeitet = false; }
+      return;
+    }
+    if ((g.eingang.barren ?? 0) < FRACHT && (g.eingang.stoff ?? 0) < FRACHT) return;
+    this.versandt.barren += g.eingang.barren ?? 0;
+    this.versandt.stoff += g.eingang.stoff ?? 0;
+    g.eingang = {};
+    g.fortschritt = 0;
+    g.arbeitet = true;
   }
 
   /** Was die Maschine gerade tut, für die Infotafel. */
   zustand(g: Gebaeude): string {
     const w = PLANETEN[this.id].waren;
-    if (g.typ === 'band') return (g.waren[0]?.pos ?? 0) >= 1 ? 'Staut: Das nächste Feld nimmt nichts an.' : 'Läuft.';
-    if (g.typ === 'kapsel') return `Im Lager: ${this.lager.barren} Barren, ${this.lager.stoff} ${w.stoff}.`;
+    switch (g.typ) {
+      case 'band': return (g.waren[0]?.pos ?? 0) >= 1 ? 'Staut: Das nächste Feld nimmt nichts an.' : 'Läuft.';
+      case 'tunnel': return g.rolle === 'aus' ? 'Ausgang.' : this.tunnelZiel(g) ? 'Eingang, verbunden.' : 'Eingang ohne Ausgang: Setz ein zweites Stück in gleicher Richtung.';
+      case 'kapsel': return `Im Lager: ${this.lager.barren} Barren, ${this.lager.stoff} ${w.stoff}.`;
+      case 'verteiler': return g.ausgang.length >= 2 ? 'Staut: Kein Band nimmt etwas an.' : 'Läuft.';
+      case 'filter': return g.ausgang.length >= 2 ? `Staut: ${postenName(g.ausgang[0], this.id)} kommt nicht weiter.` : `Lässt geradeaus nur ${postenName(g.wahl!, this.id)} durch.`;
+      case 'puffer': return `${g.ausgang.length} von ${PUFFER_MAX} Waren im Lager.`;
+      case 'akku': return `Alle Akkus zusammen: ${this.ladungMax ? Math.round((this.ladung / this.ladungMax) * 100) : 0} % voll.`;
+      case 'labor': return !this.forscht ? 'Wartet auf eine Forschung. Öffne den Baum mit F.' : this.tempoText(g) ?? 'Forscht mit vollem Tempo.';
+      case 'station':
+        if (g.rolle === 'aus') return `Empfängt ${postenName(g.wahl!, this.id)}: ${g.ausgang.length} von ${STATION_MAX} da.`;
+        if (g.flug) return `Fliegt ${postenName(g.flug.ware, this.id)} aus.`;
+        return this.gebaeude.some((z) => z.typ === 'station' && z.rolle === 'aus') ? 'Wartet auf Waren, die eine Station empfangen will.' : 'Wartet: Stell eine zweite Station auf „Empfängt“.';
+      case 'frachter': return g.arbeitet ? 'Ist unterwegs.' : `Lädt: ${g.eingang.barren ?? 0} Barren, ${g.eingang.stoff ?? 0} ${w.stoff}. Startet bei 50.`;
+    }
     if (ERZEUGER.has(g.typ)) {
       if (g.arbeitet) return 'Liefert Strom.';
-      return g.typ === 'zelle' ? 'Wartet auf Wassereis.' : g.typ === 'solar' ? 'Wartet auf den Tag.' : 'Wartet auf einen Schacht vom Kernbohrer.';
+      if (g.typ === 'zelle' || g.typ === 'fusion') return 'Wartet auf Wassereis.';
+      return g.typ === 'methan' ? 'Wartet auf Methaneis.' : g.typ === 'solar' ? 'Wartet auf den Tag.' : 'Wartet auf einen Schacht vom Kernbohrer.';
     }
     if (g.ausgang.length >= AUSGANG_MAX && !g.laeuft) return 'Voll: Kein freies Band daneben.';
-    if (g.typ === 'bohrer' && this.tiefe >= ROHRE) return 'Am Kern angekommen.';
-    if (g.arbeitet) {
-      if (this.strom.anteil >= 1) return 'Arbeitet mit vollem Tempo.';
-      const tempo = g.typ === 'bohrer' ? this.strom.anteil : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * this.strom.anteil;
-      return tempo < 0.01 ? 'Steht still: kein Strom.' : `Zu wenig Strom: arbeitet mit ${Math.round(tempo * 100)} %.`;
+    if (g.arbeitet) return this.tempoText(g) ?? (g.typ === 'bohrer' ? this.bohrText(g) : 'Arbeitet mit vollem Tempo.');
+    if (g.typ === 'schmelze' || g.typ === 'grossschmelze' || g.typ === 'lavaschmelze') return `Wartet auf ${w.erz} oder ${w.roh}.`;
+    if (g.typ === 'bohrer') return this.schaechte[g.schacht!] >= ROHRE ? 'Am Kern angekommen. Mit weiteren Rohren holt er Proben.' : 'Wartet auf Bohrrohre.';
+    if (g.typ === 'teilewerk') {
+      const t = g.wahl as TeilId;
+      return this.teilFrei(t) ? `Wartet auf ${this.teilFehlt(g).map((x) => postenName(x, this.id)).join(' und ')}.` : `${TEILE[t].mehr} gibt es erst ab ${TEILE[t].tiefe} Rohren Tiefe.`;
     }
-    if (g.typ === 'schmelze') return `Wartet auf ${w.erz} oder ${w.roh}.`;
-    if (g.typ === 'bohrer') return 'Wartet auf Bohrrohre.';
-    const fehlt = [(g.eingang.stoff ?? 0) < 2 && w.stoff, !g.eingang.barren && 'Barren'].filter(Boolean);
-    return `Wartet auf ${fehlt.join(' und ')}.`;
+    const fehlend = [(g.eingang.stoff ?? 0) < this.w.rohrStoff && w.stoff, !g.eingang.barren && 'Barren'].filter(Boolean);
+    return `Wartet auf ${fehlend.join(' und ')}.`;
+  }
+
+  private bohrText(g: Gebaeude): string {
+    const t = this.schaechte[g.schacht!];
+    return t >= ROHRE ? `Holt ${postenName(g.wahl ?? 'probe3', this.id)}.` : `Arbeitet mit vollem Tempo. ${t} von ${ROHRE} Rohren.`;
+  }
+  /** Nur bei Strommangel ein Text. */
+  private tempoText(g: Gebaeude): string | null {
+    const tempo = this.tempoVon(g) / this.w.alle;
+    if (tempo >= 0.999) return null;
+    return tempo < 0.01 ? 'Steht still: kein Strom.' : `Zu wenig Strom: arbeitet mit ${Math.round(tempo * 100)} %.`;
   }
 }
 

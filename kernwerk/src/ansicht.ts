@@ -2,8 +2,10 @@ import { GEBAEUDE, PLANETEN } from './daten';
 import type { Typ } from './daten';
 import { maleBoden, maleWege } from './bilder';
 import type { Boden } from './bilder';
-import { FIGUREN, TAU, aufBand, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
+import { TAU, aufBand, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
+import { FIGUREN, maleDrohne } from './gebaeudebilder';
 import type { Stift } from './figuren';
+import { felder } from './fabrik';
 import type { Fabrik, Gebaeude, Richtung } from './fabrik';
 import { BREITE, HOEHE } from './karte';
 
@@ -35,8 +37,10 @@ export class Kamera {
   }
 }
 
-export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean }
-export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau | null; raster: boolean; uhr: number }
+/** Teil eines Bauplans, relativ zur Ecke oben links. */
+export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
+export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
+export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; raster: boolean; uhr: number }
 
 export class Ansicht {
   private readonly boden: Boden;
@@ -56,25 +60,53 @@ export class Ansicht {
 
     const [ax, ay] = k.welt(-60, -60), [bx, by] = k.welt(innerWidth + 60, innerHeight + 110);
     const sicht = f.gebaeude.filter((g) => g.x + 2 > ax && g.x < bx && g.y + 2 > ay && g.y - 1 < by);
-    const baender = sicht.filter((g) => g.typ === 'band');
-    const haeuser = sicht.filter((g) => g.typ !== 'band').sort((p, q) => p.y + GEBAEUDE[p.typ].groesse - q.y - GEBAEUDE[q.typ].groesse);
+    const flach = (g: Gebaeude) => g.typ === 'band' || g.typ === 'tunnel';
+    const baender = sicht.filter((g) => g.typ === 'band'), tunnel = sicht.filter((g) => g.typ === 'tunnel');
+    const haeuser = sicht.filter((g) => !flach(g)).sort((p, q) => p.y + GEBAEUDE[p.typ].groesse - q.y - GEBAEUDE[q.typ].groesse);
 
     for (const g of baender) this.amOrt(x, g.x, g.y, () => maleBand(x, g.richtung, f.zulauf(g), (g.waren[0]?.pos ?? 0) >= 1 ? 0 : b.uhr));
-    for (const g of baender)
+    for (const g of tunnel) this.amOrt(x, g.x, g.y, () => FIGUREN.tunnel.male(x, 0, 0, f.id, g));
+    for (const g of [...baender, ...tunnel])
       for (const w of g.waren) {
+        // Im Tunnel sieht man nur das Stück vor dem Eingang und hinter dem Ausgang.
+        if (g.typ === 'tunnel' && (g.rolle === 'ein' ? w.pos > 0.45 : w.pos < 0.55)) continue;
         const [u, v] = aufBand(w.von, g.richtung, w.pos);
         zeichneWare(x, w.ware, g.x + u, g.y + v, g.x + g.y, f.id, w.ware === 'rohr' ? 0.62 : 1);
       }
+    if (f.w.ponton || f.anzahl('magma')) this.pontons(x, haeuser);
     this.schatten(x, haeuser);
-    for (const g of haeuser) this.amOrt(x, g.x, g.y, () => FIGUREN[g.typ as keyof typeof FIGUREN].male(x, g.uhr, g.x * 1.7 + g.y, f.id));
+    for (const g of haeuser) this.amOrt(x, g.x, g.y, () => FIGUREN[g.typ as keyof typeof FIGUREN].male(x, g.uhr, g.x * 1.7 + g.y, f.id, g));
+    this.drohnen(x, b.uhr);
     this.licht(x, haeuser, ax, ay, bx - ax, by - ay);
     this.marken(x, haeuser, b.uhr);
     if (b.gewaehlt) this.rahmen(x, b.gewaehlt, '#fff');
     if (b.abriss) this.rahmen(x, b.abriss, '#ff4a35');
-    if (b.vorschau) this.geist(x, b.vorschau);
+    for (const v of b.vorschau) this.geist(x, v);
+    if (b.auswahl) { x.strokeStyle = '#fff'; x.lineWidth = 0.08; x.setLineDash([0.3, 0.2]); x.strokeRect(...b.auswahl); x.setLineDash([]); }
 
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!this.ruhig) this.wetter(x, lava, b.uhr);
+  }
+
+  /** Stahlplatten unter allem, was auf Wasser oder Lava steht. */
+  private pontons(x: Stift, haeuser: Gebaeude[]) {
+    for (const g of haeuser) {
+      const s = GEBAEUDE[g.typ].groesse;
+      if (g.typ === 'pumpe' || g.typ === 'lavapumpe' || !felder(g.typ, g.x, g.y).some(([a, b]) => this.f.gesperrt(a, b))) continue;
+      x.fillStyle = '#4b4452'; rr(x, g.x - 0.06, g.y + 0.02, s + 0.12, s + 0.1, 0.1); x.fill();
+      x.fillStyle = '#8d8697'; rr(x, g.x - 0.06, g.y - 0.06, s + 0.12, s + 0.1, 0.1); x.fill();
+    }
+  }
+
+  private drohnen(x: Stift, uhr: number) {
+    for (const g of this.f.gebaeude) {
+      if (!g.flug) continue;
+      const fl = g.flug, q = klemme(fl.t / fl.dauer) * 2, t = q > 1 ? 2 - q : q;
+      const a = mix(g.x, fl.x, t) + 1, b = mix(g.y, fl.y, t) + 0.86, hoch = Math.min(1, t * 6, (1 - t) * 6 + (q > 1 ? 0.2 : 0)) * 0.9;
+      x.fillStyle = '#0003'; x.beginPath(); x.ellipse(a + 0.3, b + 0.3, 0.35, 0.2, 0, 0, TAU); x.fill();
+      maleDrohne(x, a, b - hoch, uhr + 1);
+      if (!fl.da) zeichneWare(x, fl.ware, a, b - hoch + 0.3, 0, this.f.id);
+    }
   }
 
   private amOrt(x: Stift, a: number, b: number, male: () => void) { x.save(); x.translate(a, b); male(); x.restore(); }
@@ -113,7 +145,7 @@ export class Ansicht {
     if (daemmerung > 0) { x.fillStyle = `rgba(255,170,110,${daemmerung * 0.35})`; x.fillRect(ax, ay, w, h); }
     x.globalCompositeOperation = 'lighter';
     if (f.id === 'lava') {
-      x.globalAlpha = (0.12 + dunkel * 0.75) * (1 - 0.85 * f.anteilTiefe);
+      x.globalAlpha = (0.12 + dunkel * 0.75) * (f.glut ? 1 : 1 - 0.85 * f.anteilTiefe);
       x.drawImage(this.boden.glut, 0, 0, BREITE, HOEHE);
       x.globalAlpha = 1;
     }
@@ -154,7 +186,7 @@ export class Ansicht {
     x.fillRect(v.x, v.y, s, s);
     x.save(); x.globalAlpha = 0.75; x.translate(v.x, v.y);
     if (v.typ === 'band') maleBand(x, v.richtung, [((v.richtung + 2) % 4) as Richtung], 0);
-    else FIGUREN[v.typ].male(x, 0, 0, this.f.id);
+    else FIGUREN[v.typ].male(x, 0, 0, this.f.id, { richtung: v.richtung, wahl: v.wahl, rolle: v.rolle ?? (v.typ === 'tunnel' ? this.f.tunnelRolle(v.x, v.y, v.richtung) : undefined) });
     x.restore();
   }
 

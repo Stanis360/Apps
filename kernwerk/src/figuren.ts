@@ -1,6 +1,7 @@
 import { PLANETEN } from './daten';
-import type { PlanetId, Typ, Ware } from './daten';
-import type { Richtung } from './fabrik';
+import type { PlanetId, TeilId, Typ, Ware } from './daten';
+import type { Gebaeude, Richtung } from './fabrik';
+import { TEILBILDER } from './teilebilder';
 
 /** Alle Figuren in Feldmaßen: ein Feld ist 1 breit, der Aufrufer skaliert. */
 export type Stift = CanvasRenderingContext2D;
@@ -29,7 +30,7 @@ export function rr(x: Stift, a: number, b: number, w: number, h: number, r: numb
   x.roundRect(a, b, w, h, r);
 }
 /** Quader von schräg oben: Dach und Vorderseite. */
-function block(x: Stift, a: number, b: number, w: number, d: number, h: number, top: string, side: string, r = 0.06) {
+export function block(x: Stift, a: number, b: number, w: number, d: number, h: number, top: string, side: string, r = 0.06) {
   x.fillStyle = side;
   rr(x, a, b - h, w, d + h, r);
   x.fill();
@@ -37,7 +38,7 @@ function block(x: Stift, a: number, b: number, w: number, d: number, h: number, 
   rr(x, a, b - h, w, d, r);
   x.fill();
 }
-function can(x: Stift, a: number, b: number, r: number, h: number, top: string, side: string) {
+export function can(x: Stift, a: number, b: number, r: number, h: number, top: string, side: string) {
   x.fillStyle = side;
   x.beginPath();
   x.arc(a, b, r, 0, Math.PI);
@@ -72,16 +73,17 @@ export function hex(x: Stift, a: number, b: number, r: number, c: string, q = 0)
   x.fill();
 }
 
-interface Figur {
+export interface Figur {
   /** Höhe für den Schatten. */
   hoehe: number;
   /** Lichtflecken bei Nacht: x, y, Radius. */
   lampen: [number, number, number][];
-  /** t: Uhr der Maschine, o: fester Versatz, p: Planet. */
-  male(x: Stift, t: number, o: number, p: PlanetId): void;
+  /** t: Uhr der Maschine, o: fester Versatz, p: Planet. g fehlt in Bauleiste und Zeichen. */
+  male(x: Stift, t: number, o: number, p: PlanetId, g?: Partial<Gebaeude>): void;
 }
 
-export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
+/** Die Gebäude der ersten Stunde. Alle zusammen stehen in gebaeudebilder.ts. */
+export const GRUNDFIGUREN = {
   mine: {
     hoehe: 0.7,
     lampen: [[0.5, 0.12, 0.5]],
@@ -465,7 +467,7 @@ export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
       dot(x, 1, 0.92, 0.17, '#ffdf94');
     },
   },
-};
+} satisfies Partial<Record<Typ, Figur>>;
 
 const SEITE: [number, number][] = [
   [0.5, 0],
@@ -542,8 +544,14 @@ export function zeichneWare(x: Stift, ware: Ware, a: number, b: number, q: numbe
     dot(x, 0, 0, 0.17, p.stoffFarbe);
     dot(x, 0, 0, 0.1, '#fff6');
     dot(x, 0, 0, 0.05, C.dark);
+  } else if (ware in TEILBILDER) {
+    dot(x, 0.02, 0.05, 0.22, '#0005');
+    dot(x, 0, 0, 0.22, C.ivory);
+    x.scale(0.2, 0.2);
+    x.translate(-1, -1);
+    TEILBILDER[ware as TeilId](x);
   } else {
-    const f = p.farben[ware === 'eis' ? 'eigen' : ware];
+    const f = p.farben[ware === 'eis' ? 'eigen' : (ware as 'erz' | 'roh')];
     hex(x, 0.02, 0.06, 0.17, '#0005', q);
     hex(x, 0, 0, 0.17, f[0], q);
     hex(x, -0.03, -0.04, 0.08, f[1], q);

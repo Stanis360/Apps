@@ -28,8 +28,11 @@ for (const id of ['eis', 'lava']) {
   await zieh([12.5, 19.5], [18.5, 19.5]); // von der Mine in die Schmelze
   await zieh([18.5, 19.5], [23.5, 19.5]); // von der Schmelze in die Kapsel
   assert.equal(await lies(() => kernwerk.fabrik.anzahl('band')), 9, 'neun Bänder gezogen');
-  await klick('5', 20.5, 15.5);
-  await klick('5', 21.5, 15.5);
+  const gruppe = (n) => seite.click(`#gruppen button:nth-child(${n})`);
+  await gruppe(3);
+  await klick('1', 20.5, 15.5);
+  await klick('1', 21.5, 15.5);
+  await gruppe(1);
   await seite.waitForTimeout(2500);
   assert.ok(await lies(() => kernwerk.fabrik.geliefert.barren) > 3, 'Barren kommen an');
   // Abriss gibt Geld zurück
@@ -55,9 +58,59 @@ for (const id of ['eis', 'lava']) {
   assert.ok(await lies(() => kernwerk.fabrik.geliefert.barren) >= stand.b);
   await seite.click('#sw');
 }
+// Forschung, Leistung und Einstellungen mit der Maus
+await seite.click('[data-planet=eis]');
+await lies(() => { const f = kernwerk.fabrik; for (const p in f.lager) f.lager[p] = 9000; f.tiefe = 20; f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.ueberschuss = 500; f.baue('labor', 20, 11); f.baue('teilewerk', 24, 11); });
+await lies(() => { kernwerk.kamera.x = 22; kernwerk.kamera.y = 10; });
+await seite.keyboard.press('f');
+await seite.click('[data-key=tunnel]');
+assert.match(await seite.textContent('#bk'), /30 Nickelbarren/);
+await seite.click('#los');
+await seite.waitForFunction(() => kernwerk.fabrik.forschung.tunnel === 1, null, { timeout: 15000 });
+await seite.waitForSelector('[data-key=tunnel].fertig');
+await lies(() => { for (const k of ['verteiler', 'baender', 'filter', 'bohrkoepfe', 'rotoren', 'akku', 'solarplus', 'drucktanks', 'puffer', 'grossmine', 'station', 'bauplan', 'ponton', 'pumpe', 'frachter', 'fusion', 'methan', 'grossschmelze']) kernwerk.fabrik.forschung[k] = 1; kernwerk.fabrik.neueWerte(); });
+await seite.waitForTimeout(300);
+await seite.screenshot({ path: hier('forschung.png') });
+await seite.click('[data-w=leistung]');
+await seite.click('.s[data-m=mine][data-s="0"]');
+await seite.click('#los');
+assert.equal(await lies(() => kernwerk.fabrik.leistung.mine), 1);
+await seite.waitForTimeout(300);
+await seite.screenshot({ path: hier('leistung.png') });
+await seite.click('[data-w=ziele]');
+await seite.waitForTimeout(300);
+assert.ok(await seite.locator('#ziele .ja').count() >= 3, 'Meilensteine sind abgehakt');
+await seite.screenshot({ path: hier('meilensteine.png') });
+await seite.keyboard.press('Escape');
+await seite.mouse.click(...(await pixel('eis', 25, 12)));
+await seite.click('#iwahl [data-ware=motor]');
+assert.equal(await lies(() => kernwerk.fabrik.bei(24, 11).wahl), 'motor');
+// Bauplan: Rahmen ziehen und den Teil daneben noch einmal bauen
+await seite.keyboard.press('q');
+await seite.click('#bar [data-typ=bauplan]');
+await seite.mouse.move(...(await pixel('eis', 19.5, 10.5)));
+await seite.mouse.down();
+await seite.mouse.move(...(await pixel('eis', 26.5, 13.5)), { steps: 5 });
+await seite.waitForTimeout(100);
+await seite.mouse.up();
+await seite.mouse.click(...(await pixel('eis', 19.5, 7.5)));
+assert.equal(await lies(() => kernwerk.fabrik.bei(24, 8)?.wahl), 'motor', 'Bauplan übernimmt die Einstellung');
+await seite.keyboard.press('Escape');
+await lies(() => {
+  const f = kernwerk.fabrik, a = (t, x, y, r) => { const g = f.baue(t, x, y, r); if (!g) throw new Error(t + ' ' + f.hindernis(t, x, y)); return g; };
+  a('band', 12, 11, 1); a('tunnel', 13, 11, 1); a('tunnel', 17, 11, 1); a('band', 18, 11, 1); a('filter', 12, 13, 1); a('verteiler', 14, 13); a('puffer', 16, 13); a('akku', 18, 13);
+  const s = a('station', 12, 7), z = a('station', 28, 9); f.stelleUm(z, 'motor', 'aus'); s.ausgang = Array(30).fill('motor');
+  a('frachter', 30, 11).eingang = { barren: 30 }; a('fusion', 28, 6).eingang.eis = 8; a('methan', 31, 6).eingang.roh = 5; a('grossschmelze', 15, 7).eingang.erz = 12; a('grossmine', 5, 5); a('bohrer', 33, 9);
+  f.forschung.tiefsee = 1; f.neueWerte(); f.zeit = 240 * 0.15; f.bei(12, 11).waren.push({ ware: 'zahnrad', pos: 0.3, von: 3 }, { ware: 'spule', pos: 0, von: 3 });
+  kernwerk.kamera.x = 22; kernwerk.kamera.y = 11;
+});
+await seite.mouse.click(...(await pixel('eis', 29, 10)));
+await seite.waitForTimeout(250);
+await seite.screenshot({ path: hier('neubauten.png') });
+await seite.click('#sw');
 // Siegmeldung und Querschnitt
 await seite.click('[data-planet=lava]');
-await lies(() => { const f = kernwerk.fabrik; f.lager = { barren: 9999, stoff: 9999 }; f.tiefe = 59; f.baue('bohrer', 20, 14).eingang.rohr = 2; for (let i = 0; i < 24; i++) f.baue('wind', 14 + (i % 12), 16 + 2 * (i / 12 | 0)); });
+await lies(() => { const f = kernwerk.fabrik; f.lager.barren = f.lager.stoff = 9999; f.tiefe = 59; f.baue('bohrer', 20, 14).eingang.rohr = 2; for (let i = 0; i < 24; i++) f.baue('wind', 14 + (i % 12), 16 + 2 * (i / 12 | 0)); });
 await seite.waitForSelector('#sieg:not([hidden])', { timeout: 15000 });
 await seite.screenshot({ path: hier('sieg.png') });
 await seite.click('#weiter');

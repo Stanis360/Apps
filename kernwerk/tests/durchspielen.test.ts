@@ -1,6 +1,8 @@
 import { PLANETEN, GEBAEUDE, ROHRE } from '../src/daten';
 import type { PlanetId, Typ } from '../src/daten';
 import { Fabrik } from '../src/fabrik';
+import { FESTE, baum, festeErforscht, forschungsKosten } from '../src/forschung';
+import { pruefeMeilensteine } from '../src/meilensteine';
 import { naechstesZiel } from '../src/ziele';
 import { bauer } from './hilfe';
 
@@ -22,6 +24,16 @@ const plan = (id: PlanetId): Bau[] => [
     : ([['geo', 25, 15], ['geo', 29, 13]] as Bau[])),
   ['kraft', 27, 8], ['kraft', 27, 10], ['kraft', 30, 8],
 ];
+
+/** Wie ein Spieler, der nach dem Bauplan nur noch forscht: immer die billigste mögliche Forschung, Proben nach Bedarf. */
+function forsche(f: Fabrik) {
+  if (f.forscht || !f.anzahl('labor')) return;
+  const frei = baum(f.id).slice(0, 11).flatMap((reihe, r) => reihe.map((v, a) => ({ v, r, a }))).filter(({ v, r, a }) => !f.forschung[v.key] && !f.forschungsHindernis(r, a)?.startsWith('Braucht'));
+  if (frei.length && !f.erforsche(frei[0].r, frei[0].a)) {
+    const k = forschungsKosten(f.id, f.forschung, frei[0].r, frei[0].a), d = f.gebaeude.find((g) => g.typ === 'bohrer');
+    for (const p of ['probe1', 'probe2'] as const) if (d && (k[p] ?? 0) > f.lager[p]) f.stelleUm(d, p);
+  }
+}
 
 it.each(['eis', 'lava'] as const)('%s lässt sich bis zum Kern durchspielen', (id) => {
   const f = new Fabrik(id);
@@ -49,4 +61,10 @@ it.each(['eis', 'lava'] as const)('%s lässt sich bis zum Kern durchspielen', (i
   expect(f.zeit / 60).toBeGreaterThan(25);
   expect(f.zeit / 60).toBeLessThan(75);
   expect(naechstesZiel(f)).toMatch(/Kern liefert/);
+  // Danach reicht dieselbe kleine Fabrik samt einem Labor, um alle festen Forschungen abzuschließen.
+  for (let t = 0; f.anzahl('labor') < 1 && t < 600; t += dt) { f.schritt(dt); if (f.kannBauen('labor', 20, 1)) f.baue('labor', 20, 1); }
+  const kern = f.zeit;
+  while (festeErforscht(id, f.forschung) < FESTE && f.zeit < kern + 6 * 3600) { f.schritt(dt); forsche(f); pruefeMeilensteine(f); }
+  console.log(PLANETEN[id].name, 'alle Forschungen nach weiteren', ((f.zeit - kern) / 60).toFixed(0), 'min');
+  expect(festeErforscht(id, f.forschung)).toBe(FESTE);
 }, 60000);

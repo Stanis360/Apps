@@ -28,3 +28,14 @@ Alle Zahlen stehen in `kernwerk/src/daten.ts`.
 ## Nicht dabei
 
 Weitere Schächte, Forschung, weitere Planeten, Handel, Ton.
+
+## Nachtrag: Forschung, Leistung und Meilensteine
+
+Von Stanis am 22.12.2026 am Entwurf freigegeben.
+
+- **Forschung:** 52 je Planet in vier Ästen, 44 fest und 8 endlos. Material kommt aus dem Lager der Landekapsel, die Zeit läuft in Laboren (mehrere Labore addieren sich). Abweichung vom Konzept: Das Material geht nicht per Band ins Labor, damit es dieselbe Quelle hat wie das Bauen.
+- **Leistung:** 12 Maschinen, je fünf Stufen (+10, 25, 45, 70, 100 %), bezahlt mit Bauteilen aus dem Teilewerk, sofort und ohne Labor. Boni aus beiden Bäumen multiplizieren sich.
+- **Proben:** 10 je Rohr ab der zweiten Schicht, direkt ins Lager. Ein fertiger Schacht holt mit weiteren Rohren Proben aus einer wählbaren Schicht, damit nie eine Sorte ausgeht.
+- **Schächte:** bis zu zwölf, jeder mit eigener Tiefe. Ein neuer Kernbohrer setzt den tiefsten freien Schacht fort.
+- **Zwei Planeten:** Raumfrachter und Funkstrom arbeiten über den gespeicherten Stand des anderen Planeten; es läuft immer nur ein Planet.
+- **Alte Spielstände** der ersten Version laden weiter.

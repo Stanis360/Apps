@@ -2,7 +2,8 @@ import { PLANETEN } from './daten';
 import type { PlanetId, Rohstoff } from './daten';
 import { BREITE, HOEHE, zufall } from './karte';
 import type { Karte, Punkt } from './karte';
-import { FARBEN as C, FIGUREN, TAU, dot, hex, klemme, mix, rr, stroke } from './figuren';
+import { FARBEN as C, TAU, dot, hex, klemme, mix, rr, stroke } from './figuren';
+import { FIGUREN } from './gebaeudebilder';
 import type { Stift } from './figuren';
 
 export interface Boden {
@@ -208,8 +209,10 @@ export function maleWege(x: Stift, k: Karte, breite: number) {
   }
 }
 
-/** Querschnitt des Planeten. tiefe: 0 bis 1, 1 ist der Kern. */
-export function maleKern(x: Stift, id: PlanetId, cx: number, cy: number, r: number, tiefe: number, time: number, gross = false) {
+/** Reihenfolge der zwölf Schächte rund um den Planeten, als Uhrzeiten. */
+const UHRZEITEN = [0, 6, 3, 9, 1, 7, 4, 10, 2, 8, 5, 11];
+/** Querschnitt des Planeten. tiefen: je Schacht 0 bis 1, 1 ist der Kern. */
+export function maleKern(x: Stift, id: PlanetId, cx: number, cy: number, r: number, tiefen: number[], time: number, gross = false) {
   const rnd = zufall(id === 'eis' ? 5 : 9);
   const Ls = PLANETEN[id].schichten,
     kr = Ls[3][2] * r,
@@ -247,9 +250,9 @@ export function maleKern(x: Stift, id: PlanetId, cx: number, cy: number, r: numb
   g.addColorStop(0.6, '#ffe08a');
   g.addColorStop(1, Ls[3][1]);
   dot(x, cx, cy, kr * pul, g);
-  if (tiefe > 0) {
-    const d = tiefe,
-      a = -TAU / 4;
+  for (const [i, d] of tiefen.entries()) {
+    if (d <= 0) continue;
+    const a = (UHRZEITEN[i % 12] * TAU) / 12 - TAU / 4;
     x.save();
     x.translate(cx, cy);
     x.rotate(a);

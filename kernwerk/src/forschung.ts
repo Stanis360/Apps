@@ -1,0 +1,173 @@
+import { AKKU, FREISCHALTBAR, PLANETEN, PROBEN, STROM } from './daten';
+import type { Kosten, PlanetId, TeilId, Typ } from './daten';
+
+/** Beide Bäume: Forschung (Labor, Material aus dem Lager) und Leistung (Bauteile). */
+export interface Forschung { key: string; name: string; text: string; auch?: [number, number] }
+export const AESTE = ['Fabrik', 'Strom', 'Bohren', 'Planet'];
+/** Reihen je Schicht. */
+export const REIHEN = [3, 4, 4, 2];
+/** Ab dieser Reihe hat jede Forschung beliebig viele Stufen. */
+export const ENDLOS = 11;
+const F = (key: string, name: string, text: string, auch?: [number, number]): Forschung => ({ key, name, text, auch });
+
+/** Die ersten drei Äste sind auf allen Planeten gleich. */
+const GEMEINSAM: Forschung[][] = [
+  [F('tunnel', 'Tunnel', 'Neues Gebäude: Ein Band läuft unter anderen Bändern und Maschinen durch.'), F('rotoren', 'Große Rotoren', 'Windräder liefern 0,8 statt 0,5 MW.'), F('bohrkoepfe', 'Harte Bohr\u00adköpfe', 'Der Kernbohrer arbeitet 20 % schneller.')],
+  [F('verteiler', 'Verteiler', 'Neues Gebäude: teilt ein Band gleichmäßig auf zwei auf oder führt zwei zusammen.'), F('solarplus', 'Bessere Zellen', 'Solarfelder liefern 50 % mehr.'), F('rohrvorrat', 'Rohr\u00advorrat', 'Der Kernbohrer hält 12 statt 3 Bohrrohre auf Vorrat.')],
+  [F('baender', 'Schnelle Bänder', 'Förderbänder laufen 50 % schneller.'), F('akku', 'Akku', 'Neues Gebäude: speichert Strom vom Tag für die Nacht.'), F('leichterohre', 'Leichte Rohre', 'Ein Bohrrohr braucht nur noch 1 statt 2 {stoff}.')],
+  [F('filter', 'Filter', 'Neues Gebäude: lässt nur eine gewählte Ware auf ein Band.'), F('sparmotoren', 'Spar\u00admotoren', 'Bohrminen und Schmelzen brauchen halb so viel Strom.'), F('probenkammer', 'Proben\u00adkammer', 'Jedes Rohr bringt 15 statt 10 Gesteinsproben.')],
+  [F('puffer', 'Zwischen\u00adlager', 'Neues Gebäude: puffert bis zu 200 Waren zwischen zwei Bändern.'), F('nachtwind', 'Nacht\u00adwind', 'Windräder liefern nachts das Doppelte.'), F('kuehlung', 'Kühlung', 'Der Kernbohrer braucht 30 % weniger Strom.')],
+  [F('oefen', 'Heiße Öfen', 'Schmelzen arbeiten 50 % schneller.'), F('grossakku', 'Großer Akku', 'Akkus speichern viermal so viel.'), F('schacht2', 'Zweiter Schacht', 'Du darfst einen zweiten Kernbohrer bauen.', [4, 0])],
+  [F('grossmine', 'Großmine', 'Neues Gebäude: 2 x 2 Felder, fördert so viel wie sechs Bohrminen.'), F('abwaerme', 'Abwärme', 'Tiefenkraftwerke liefern ab dem ersten Rohr mindestens 3 MW.'), F('doppelgreifer', 'Doppel\u00adgreifer', 'Der Kernbohrer setzt zwei Rohre auf einmal ein.')],
+  [F('montageplus', 'Schnelle Montage', 'Montagewerke arbeiten 50 % schneller.'), F('turbinen', 'Dampf\u00adturbinen', 'Tiefenkraftwerke liefern bis zu 10 statt 6 MW.'), F('schacht5', 'Fünf Schächte', 'Du darfst bis zu fünf Kernbohrer bauen.')],
+  [F('grossschmelze', 'Groß\u00adschmelze', 'Neues Gebäude: 2 x 2 Felder, ersetzt sechs Schmelzen.', [6, 0]), F('supraleiter', 'Supra\u00adleiter', 'Alle Maschinen brauchen 25 % weniger Strom.'), F('laser', 'Laser\u00adbohrer', 'Kernbohrer arbeiten doppelt so schnell.')],
+  [F('bauplan', 'Baupläne', 'Du kannst Teile deiner Fabrik kopieren und als Ganzes wieder aufbauen.'), F('ueberladung', 'Über\u00adladung', 'Überschüssiger Strom macht alle Maschinen bis zu 50 % schneller.'), F('waermerohre', 'Wärme\u00adrohre', 'Jeder fertige Schacht liefert von allein 5 MW.')],
+  [F('station', 'Liefer\u00addrohnen', 'Neues Gebäude: Drohnen bringen Waren ohne Band von Station zu Station.'), F('funkstrom', 'Funk\u00adstrom', 'Akkus und Kraftwerke aller Planeten teilen sich ihren Strom.', [10, 3]), F('schacht12', 'Zwölf Schächte', 'Du darfst zwölf Kernbohrer bauen, bis der ganze Planet ausgebaut ist.')],
+  [F('tempo', 'Tempo', 'Alle Maschinen arbeiten je Stufe 10 % schneller.'), F('ertrag', 'Ertrag', 'Alle Kraftwerke liefern je Stufe 10 % mehr Strom.'), F('bohrkraft', 'Bohrkraft', 'Alle Kernbohrer arbeiten je Stufe 10 % schneller.')],
+  [F('geist', 'Forscher\u00adgeist', 'Labore arbeiten je Stufe 10 % schneller.'), F('sparsamkeit', 'Spar\u00adsamkeit', 'Alle Maschinen brauchen je Stufe 5 % weniger Strom als zuvor.'), F('ernte', 'Proben\u00adernte', 'Jedes Rohr bringt je Stufe 10 % mehr Proben.')],
+];
+
+/** Der vierte Ast gehört dem Planeten. */
+const EIGEN: Record<PlanetId, Forschung[]> = {
+  eis: [
+    F('drucktanks', 'Druck\u00adtanks', 'Brennstoffzellen liefern 6 statt 4 MW, bei gleich viel Wassereis.'),
+    F('eisfraesen', 'Eis\u00adfräsen', 'Bohrminen auf Methaneis und Wassereis arbeiten 50 % schneller.'),
+    F('kalteleitung', 'Kalte Leitungen', 'Die Kälte hilft: Alle Maschinen brauchen 10 % weniger Strom.'),
+    F('ponton', 'Pontons', 'Du kannst auf Wasser bauen. Das Tauwetter nimmt dir keinen Platz mehr.'),
+    F('pumpe', 'Ozean\u00adpumpe', 'Neues Gebäude: holt Wasser direkt aus dem Ozean, ganz ohne Bohrmine.'),
+    F('methan', 'Methan\u00adkraftwerk', 'Neues Gebäude: verbrennt Methaneis und liefert 8 MW.'),
+    F('dickefolie', 'Dicke Folie', 'Eine Schmelze macht aus 1 Methaneis 2 Folien.'),
+    F('tiefsee', 'Tiefsee\u00adbergbau', 'Großminen auf Pontons holen Nickelerz vom Meeresgrund, überall.', [6, 0]),
+    F('eisschild', 'Eisschild', 'Das Eis hört auf zu tauen. Neues Wasser friert wieder zu.'),
+    F('fusion', 'Fusions\u00adreaktor', 'Neues Gebäude: gewinnt Deuterium aus Ozeanwasser und liefert 40 MW.'),
+    F('frachter', 'Raum\u00adfrachter', 'Schickt Nickelbarren und Folie zu deinem anderen Planeten.'),
+    F('adern', 'Reiche Adern', 'Bohrminen fördern je Stufe 10 % mehr.'),
+    F('baukunst', 'Baukunst', 'Gebäude kosten je Stufe 5 % weniger als zuvor.'),
+  ],
+  lava: [
+    F('sonden', 'Tiefe Sonden', 'Erdwärmewerke werden kaum noch schwächer, wenn der Planet abkühlt.'),
+    F('basaltbrecher', 'Basalt\u00adbrecher', 'Bohrminen auf Basalt arbeiten 50 % schneller.'),
+    F('heisserboden', 'Heißer Boden', 'Die Hitze hilft: Schmelzen brauchen keinen Strom mehr.'),
+    F('ponton', 'Hitze\u00adschild', 'Du kannst auf Lavaflüssen bauen, auch bevor sie erstarren.'),
+    F('lavapumpe', 'Lava\u00adpumpe', 'Neues Gebäude: holt Titanerz direkt aus einem Lavafluss.'),
+    F('lavaschmelze', 'Lava\u00adschmelze', 'Neues Gebäude: steht an der Lava und arbeitet doppelt so schnell wie eine Schmelze.'),
+    F('dickefolie', 'Feine Faser', 'Eine Schmelze macht aus 1 Basalt 2 Basaltfasern.'),
+    F('magma', 'Magma\u00adkraftwerk', 'Neues Gebäude: steht in der Lava und liefert 20 MW.'),
+    F('gluthalten', 'Glut halten', 'Lavaflüsse erstarren nur noch, wo du es willst.'),
+    F('leichtbau', 'Titan\u00adleichtbau', 'Alle Gebäude kosten 25 % weniger.'),
+    F('frachter', 'Raum\u00adfrachter', 'Schickt Titanbarren und Basaltfaser zu deinem anderen Planeten.'),
+    F('adern', 'Reiche Adern', 'Bohrminen fördern je Stufe 10 % mehr.'),
+    F('baukunst', 'Baukunst', 'Gebäude kosten je Stufe 5 % weniger als zuvor.'),
+  ],
+};
+const BAEUME = Object.fromEntries((['eis', 'lava'] as PlanetId[]).map((id) => [id, GEMEINSAM.map((r, i) => [...r, EIGEN[id][i]])])) as Record<PlanetId, Forschung[][]>;
+export const baum = (id: PlanetId): Forschung[][] => BAEUME[id];
+export const klar = (n: string) => n.replace(/\u00ad/g, '');
+export const schichtVon = (r: number) => (r < 3 ? 0 : r < 7 ? 1 : r < 11 ? 2 : 3);
+export const minuten = (r: number) => (r < 3 ? 1 + r * 0.5 : r < 7 ? r : r < 11 ? r - 1 : 10);
+export type Stand = Record<string, number>;
+
+export function finde(id: PlanetId, key: string): { r: number; a: number; f: Forschung } | null {
+  for (const [r, reihe] of baum(id).entries()) for (const [a, f] of reihe.entries()) if (f.key === key) return { r, a, f };
+  return null;
+}
+
+/** Was noch erforscht werden muss, bevor diese Forschung möglich ist. */
+export function fehlt(id: PlanetId, stand: Stand, r: number, a: number): Forschung[] {
+  const b = baum(id), f = b[r][a];
+  return [r ? b[r - 1][a] : null, f.auch ? b[f.auch[0]][f.auch[1]] : null].filter((v): v is Forschung => !!v && !stand[v.key]);
+}
+
+export function forschungsKosten(id: PlanetId, stand: Stand, r: number, a: number): Kosten {
+  const s = schichtVon(r), f = r >= ENDLOS ? 1.5 ** (stand[baum(id)[r][a].key] ?? 0) : 1;
+  const n = (z: number) => Math.round(z * f);
+  const barren = [30, 50, 80, 100, 130, 160, 200, 250, 320, 400, 500, 300, 300][r];
+  return { barren: n(barren), stoff: n(barren / 2), ...(s ? { [`probe${s}`]: n([0, 10, 18, 20][s]) } : {}) };
+}
+export const FESTE = ENDLOS * AESTE.length;
+export const festeErforscht = (id: PlanetId, stand: Stand) => baum(id).slice(0, ENDLOS).flat().filter((f) => stand[f.key]).length;
+
+// ---------- Leistung ----------
+export type Maschine = 'band' | 'mine' | 'schmelze' | 'montage' | 'teilewerk' | 'labor' | 'wind' | 'solar' | 'eigen' | 'akku' | 'bohrer' | 'kraft';
+export type Art = 'fabrik' | 'strom' | 'bohren';
+export const PROZENT = [10, 25, 45, 70, 100];
+export const ROEMISCH = ['I', 'II', 'III', 'IV', 'V'];
+export const RUBRIK: Record<Art, string> = { fabrik: 'Fabrik', strom: 'Strom', bohren: 'Tiefe' };
+const PREIS: Record<Art, [TeilId, number][][]> = {
+  fabrik: [[['zahnrad', 20]], [['zahnrad', 50], ['spule', 20]], [['motor', 40]], [['motor', 80], ['steuer', 20]], [['steuer', 60], ['kern', 20]]],
+  strom: [[['spule', 20]], [['spule', 50], ['zahnrad', 20]], [['turbine', 25]], [['turbine', 60], ['steuer', 20]], [['steuer', 60], ['kern', 20]]],
+  bohren: [[['zahnrad', 30]], [['motor', 20], ['spule', 30]], [['motor', 20], ['krone', 30]], [['krone', 80], ['steuer', 20]], [['krone', 100], ['kern', 30]]],
+};
+export const MASCHINEN: Record<Maschine, { name: string; wirkung: string; art: Art }> = {
+  band: { name: 'Förderband', wirkung: 'Alle Förderbänder laufen {p} % schneller.', art: 'fabrik' },
+  mine: { name: 'Bohrmine', wirkung: 'Alle Bohrminen fördern {p} % mehr.', art: 'fabrik' },
+  schmelze: { name: 'Schmelze', wirkung: 'Alle Schmelzen arbeiten {p} % schneller.', art: 'fabrik' },
+  montage: { name: 'Montagewerk', wirkung: 'Alle Montagewerke arbeiten {p} % schneller.', art: 'fabrik' },
+  teilewerk: { name: 'Teilewerk', wirkung: 'Alle Teilewerke arbeiten {p} % schneller.', art: 'fabrik' },
+  labor: { name: 'Labor', wirkung: 'Alle Labore forschen {p} % schneller.', art: 'fabrik' },
+  wind: { name: 'Windrad', wirkung: 'Alle Windräder liefern {p} % mehr Strom.', art: 'strom' },
+  solar: { name: 'Solarfeld', wirkung: 'Alle Solarfelder liefern {p} % mehr Strom.', art: 'strom' },
+  eigen: { name: '', wirkung: '', art: 'strom' },
+  akku: { name: 'Akku', wirkung: 'Alle Akkus speichern {p} % mehr.', art: 'strom' },
+  bohrer: { name: 'Kernbohrer', wirkung: 'Alle Kernbohrer arbeiten {p} % schneller.', art: 'bohren' },
+  kraft: { name: 'Tiefenkraftwerk', wirkung: 'Alle Tiefenkraftwerke liefern {p} % mehr Strom.', art: 'bohren' },
+};
+export const MASCHINEN_IDS = Object.keys(MASCHINEN) as Maschine[];
+export const maschinenName = (m: Maschine, id: PlanetId) => (m !== 'eigen' ? MASCHINEN[m].name : id === 'eis' ? 'Brennstoffzelle' : 'Erdwärmewerk');
+export const maschinenWirkung = (m: Maschine, id: PlanetId, stufe: number) =>
+  (m !== 'eigen' ? MASCHINEN[m].wirkung : `Alle ${id === 'eis' ? 'Brennstoffzellen' : 'Erdwärmewerke'} liefern {p} % mehr Strom.`).replace('{p}', String(PROZENT[stufe]));
+export const leistungsPreis = (m: Maschine, stufe: number): [TeilId, number][] => PREIS[MASCHINEN[m].art][stufe] ?? [];
+
+// ---------- Wirkung ----------
+/** Alle Werte, die von beiden Bäumen abhängen. Neu berechnet nach jeder Forschung und jeder Stufe. */
+export function berechneWerte(id: PlanetId, fo: Stand, le: Stand) {
+  const hat = (k: string) => (fo[k] ?? 0) > 0, n = (k: string) => fo[k] ?? 0;
+  const wenn = (k: string, mal: number) => (hat(k) ? mal : 1);
+  const L = (m: Maschine) => 1 + (le[m] ? PROZENT[le[m] - 1] / 100 : 0);
+  const alle = 1 + 0.1 * n('tempo'), ertrag = 1 + 0.1 * n('ertrag'), bohren = L('bohrer') * (1 + 0.1 * n('bohrkraft'));
+  const mine = L('mine') * (1 + 0.1 * n('adern'));
+  const strom = wenn('supraleiter', 0.75) * wenn('kalteleitung', 0.9) * 0.95 ** n('sparsamkeit');
+  const schmelzStrom = strom * wenn('sparmotoren', 0.5) * wenn('heisserboden', 0);
+  return {
+    /** Tempo der Maschinen, 1 = Grundtempo. */
+    band: wenn('baender', 1.5) * L('band'),
+    alle,
+    mine: { erz: mine, roh: mine * wenn('eisfraesen', 1.5) * wenn('basaltbrecher', 1.5), eigen: mine * wenn('eisfraesen', 1.5) },
+    schmelze: wenn('oefen', 1.5) * L('schmelze'),
+    montage: wenn('montageplus', 1.5) * L('montage'),
+    teilewerk: L('teilewerk'),
+    labor: L('labor') * (1 + 0.1 * n('geist')),
+    bohrer: wenn('bohrkoepfe', 1.2) * wenn('laser', 2) * bohren,
+    /** Leistung der Kraftwerke in MW. */
+    strom: {
+      wind: STROM.wind * wenn('rotoren', 1.6) * L('wind') * ertrag,
+      nachtwind: wenn('nachtwind', 2),
+      solar: STROM.solar * PLANETEN[id].sonne * wenn('solarplus', 1.5) * L('solar') * ertrag,
+      zelle: STROM.zelle * wenn('drucktanks', 1.5) * L('eigen') * ertrag,
+      geo: STROM.geo * L('eigen') * ertrag,
+      kraft: STROM.kraft * wenn('turbinen', 10 / 6) * L('kraft') * ertrag,
+      kraftMin: hat('abwaerme') ? 3 * L('kraft') * ertrag : 0,
+      methan: STROM.methan * ertrag, fusion: STROM.fusion * ertrag, magma: STROM.magma * ertrag,
+      waermerohr: hat('waermerohre') ? 5 * ertrag : 0,
+    },
+    geoVerlust: hat('sonden') ? 0.1 : 0.7,
+    akku: AKKU * wenn('grossakku', 4) * L('akku'),
+    /** Faktor auf den Strombedarf. */
+    bedarf: (typ: Typ) => (typ === 'bohrer' ? strom * wenn('kuehlung', 0.7)
+      : typ === 'mine' || typ === 'grossmine' ? strom * wenn('sparmotoren', 0.5)
+      : typ === 'schmelze' || typ === 'grossschmelze' || typ === 'lavaschmelze' ? schmelzStrom : strom),
+    schmelzeOhneStrom: hat('heisserboden'),
+    ueberladung: hat('ueberladung'),
+    kosten: wenn('leichtbau', 0.75) * 0.95 ** n('baukunst'),
+    rohrStoff: hat('leichterohre') ? 1 : 2,
+    stoffJeRoh: hat('dickefolie') ? 2 : 1,
+    rohrVorrat: hat('rohrvorrat') ? 12 : 3,
+    rohreAufEinmal: hat('doppelgreifer') ? 2 : 1,
+    proben: Math.round((hat('probenkammer') ? 15 : PROBEN) * (1 + 0.1 * n('ernte'))),
+    schaechte: hat('schacht12') ? 12 : hat('schacht5') ? 5 : hat('schacht2') ? 2 : 1,
+    ponton: hat('ponton'), tiefsee: hat('tiefsee'), eisschild: hat('eisschild'), gluthalten: hat('gluthalten'), funkstrom: hat('funkstrom'), bauplan: hat('bauplan'),
+  };
+}
+export type Werte = ReturnType<typeof berechneWerte>;
+
+export const brauchtForschung = (typ: Typ): boolean => (FREISCHALTBAR as readonly string[]).includes(typ);
