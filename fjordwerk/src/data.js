@@ -144,6 +144,7 @@ export const CATS = [
   { id: 'rohstoff', n: 'Rohstoffe' },
   { id: 'fertigung', n: 'Fertigung' },
   { id: 'siedlung', n: 'Siedlung' },
+  { id: 'gaeste', n: 'Gäste' },
   { id: 'energie', n: 'Energie' },
   { id: 'zier', n: 'Zierde' },
 ];
@@ -204,6 +205,22 @@ export const BUILDINGS = {
   leuchtturm: { n: 'Leuchtturm', cat: 'siedlung', s: 2, monument: 'leuchtturm', shore: true, w: 4, tech: 'leuchtturm', unique: true, cost: { taler: 400, quader: 60, bretter: 40 }, d: 'Großes Bauwerk in drei Abschnitten. Danach laufen größere Schiffe den Hafen an.' },
   luftwerft: { n: 'Luftschiffwerft', cat: 'siedlung', s: 5, monument: 'luftwerft', w: 40, tech: 'luftwerft', unique: true, cost: { taler: 120000, beton: 300, titan: 60 }, d: 'Hier entsteht das Luftschiff Nordwind. Fünf Bauabschnitte.' },
   sternwarte: { n: 'Polarstern', cat: 'siedlung', s: 5, monument: 'sternwarte', w: 60, tech: 'sternwarte', unique: true, cost: { taler: 800000, beton: 500, titan: 200, prozessor: 40 }, d: 'Das letzte große Werk: eine Sternwarte mit eigenem kleinen Stern. Sechs Bauabschnitte.' },
+
+  rathaus: { n: 'Rathaus', cat: 'siedlung', s: 3, hall: true, w: 6, tech: 'rathaus', unique: true, cost: { taler: 400, quader: 60, bretter: 40, glas: 10 }, d: 'Hier beschließt der Rat die Stadtordnung und vergibt Aufträge. Dafür gibt es Siegel für neue Stadtrechte.' },
+
+  gasthof: { n: 'Gasthof', cat: 'gaeste', s: 2, beds: 10, price: 3, w: 3, tech: 'gasthaus', cost: { taler: 200, bretter: 30, quader: 15 }, d: 'Zehn Betten für Reisende. Gäste kommen, wenn es etwas zu sehen gibt.' },
+  hotel: { n: 'Fjordhotel', cat: 'gaeste', s: 3, beds: 35, price: 6, w: 9, kw: 40, tech: 'fjordhotel', cost: { taler: 3000, beton: 40, glas: 30, lampe: 12 }, d: '35 Betten mit Balkon. Gäste geben hier doppelt so viel aus wie im Gasthof.' },
+  grandhotel: { n: 'Grandhotel', cat: 'gaeste', s: 4, beds: 120, price: 13, w: 24, kw: 220, tech: 'grandhotel', cost: { taler: 80000, beton: 200, moebel: 80, kunststoff: 100 }, d: '120 Betten für Leute mit großem Gepäck und großem Geldbeutel.' },
+  aussicht: { n: 'Aussichtsturm', cat: 'gaeste', s: 2, sight: 12, w: 1, tech: 'gasthaus', cost: { taler: 150, bretter: 35, quader: 10 }, d: 'Weiter Blick über den Fjord. Zieht die ersten Gäste an.' },
+  badesteg: { n: 'Badesteg', cat: 'gaeste', s: 2, sight: 14, dir: true, shore: true, w: 1, tech: 'gasthaus', cost: { taler: 150, bretter: 40 }, d: 'Bunte Badehäuschen am Wasser. Muss am Ufer stehen.' },
+  stabkirche: { n: 'Stabkirche', cat: 'gaeste', s: 3, sight: 26, w: 2, unique: true, tech: 'gasthaus', cost: { taler: 900, bretter: 180, quader: 40 }, d: 'Ganz aus Holz, mit Drachenköpfen am First. Davon gibt es nur eine.' },
+  cafe: { n: 'Café', cat: 'gaeste', s: 2, sight: 18, w: 4, tech: 'fjordhotel', cost: { taler: 800, bretter: 30, glas: 12, moebel: 4 }, d: 'Zimtschnecken unter roten Schirmen.' },
+  museum: { n: 'Museum', cat: 'gaeste', s: 3, sight: 34, w: 8, tech: 'fjordhotel', cost: { taler: 2500, quader: 90, glas: 30, stahl: 12 }, d: 'Ein altes Langschiff und viele Geschichten.' },
+  botanik: { n: 'Botanischer Garten', cat: 'gaeste', s: 4, sight: 48, w: 8, kw: 30, tech: 'gartenkunst', cost: { taler: 9000, glas: 120, stahl: 40, beton: 40 }, d: 'Palmen unter Glas, mitten im Norden.' },
+  therme: { n: 'Therme', cat: 'gaeste', s: 3, sight: 55, w: 10, kw: 90, tech: 'therme', cost: { taler: 12000, beton: 70, glas: 60, motor: 6 }, d: 'Dampfende Becken unter freiem Himmel.' },
+  riesenrad: { n: 'Riesenrad', cat: 'gaeste', s: 3, sight: 70, w: 8, kw: 120, tech: 'riesenrad', cost: { taler: 22000, stahl: 120, motor: 15, lampe: 60 }, d: 'Dreht sich langsam über den Dächern und leuchtet nachts.' },
+  aquarium: { n: 'Meereshaus', cat: 'gaeste', s: 4, sight: 95, w: 16, kw: 300, shore: true, tech: 'grandhotel', cost: { taler: 150000, glas: 300, kunststoff: 150, titan: 40 }, d: 'Orcas, Heringe und ein gläserner Tunnel. Muss am Ufer stehen.' },
+  oper: { n: 'Fjordoper', cat: 'gaeste', s: 5, sight: 220, monument: 'oper', w: 30, shore: true, tech: 'oper', unique: true, cost: { taler: 60000, beton: 300, glas: 200 }, d: 'Großes Bauwerk in vier Abschnitten. Weißer Marmor, der wie Eis aus dem Wasser steigt.' },
 
   mast: { n: 'Strommast', cat: 'energie', s: 1, pole: true, tech: 'wasserkraft', cost: { taler: 5, bretter: 2, kupfer: 1 }, d: 'Versorgt 4 Felder rundum und verbindet sich mit Masten bis 9 Felder Abstand.' },
   wasserrad: { n: 'Wasserrad', cat: 'energie', s: 2, dir: true, kw: -50, w: 1, shore: true, tech: 'wasserkraft', cost: { taler: 80, bretter: 20, zahnrad: 4 }, d: 'Liefert gleichmäßig 50 kW. Muss am Ufer stehen.' },
@@ -301,6 +318,18 @@ export const TECHS = {
   ausbau2: { n: 'Großbetriebe', a: 8, y: 6, c: K(120, 120, 120), r: ['ausbau1', 'fliessband'], d: 'Betriebe lassen sich auf Stufe 3 ausbauen: doppelte Leistung.' },
   gewaechshaus: { n: 'Gewächshäuser', a: 8, y: 7, c: K(100, 100, 80), r: ['duenger', 'prototypen'], e: { farm: 0.3 }, d: 'Farmen, Weiden und Fischereien liefern 30 % mehr.' },
 
+  // Gäste und Rathaus
+  gasthaus: { n: 'Gastlichkeit', a: 2, y: 7, c: K(30), r: ['handel'], d: 'Gasthof, Aussichtsturm, Badesteg und Stabkirche. Gäste bringen Taler ganz ohne Fabrik.' },
+  rathaus: { n: 'Stadtrecht', a: 4, y: 8, c: K(35, 35), r: ['handwerker', 'messtechnik'], d: 'Rathaus mit Stadtordnung, Ratsaufträgen und Siegeln.' },
+  fjordhotel: { n: 'Sommerfrische', a: 6, y: 8, c: K(70, 70), r: ['gasthaus', 'beton', 'lampen'], d: 'Fjordhotel, Museum und Café.' },
+  gartenkunst: { n: 'Gartenkunst', a: 7, y: 8, c: K(80, 80, 50), r: ['fjordhotel', 'prototypen'], e: { lure: 0.1 }, d: 'Botanischer Garten. Alles zieht 10 % mehr Gäste an.' },
+  therme: { n: 'Badekultur', a: 8, y: 8, c: K(100, 100, 80), r: ['gartenkunst', 'ingenieure'], d: 'Therme mit heißen Becken.' },
+  riesenrad: { n: 'Jahrmarkt', a: 9, y: 8, c: K(110, 110, 100), r: ['therme'], d: 'Das Riesenrad.' },
+  grandhotel: { n: 'Weltbad', a: 13, y: 8, c: K(240, 240, 240, 160), r: ['riesenrad', 'kunststoff'], d: 'Grandhotel und Meereshaus.' },
+  reisebuero: { n: 'Reisebüros', a: 14, y: 8, c: K(260, 260, 260, 180, 160), r: ['grandhotel', 'chemie'], e: { lure: 0.2, gast: 0.1 }, d: '20 % mehr Gäste, und jeder gibt 10 % mehr aus.' },
+  oper: { n: 'Fjordoper', a: 15, y: 8, c: K(320, 320, 320, 220, 240), r: ['reisebuero', 'aussenposten'], d: 'Ein großes Bauwerk für die Kunst. Halte dafür 5 mal 5 Felder am Ufer frei.' },
+  inf_gast: { n: 'Gastfreundschaft', a: 24, y: 7, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte', 'reisebuero'], e: { lure: 0.1, gast: 0.1 }, d: '10 % mehr Gäste und Ausgaben. Beliebig oft.' },
+
   // Kapitel 2: Öl und Kunststoff
   oel: { n: 'Erdöl', a: 11, y: 2, c: K(150, 150, 150, 100), r: ['nordlicht'], proj: 'nordlicht', d: 'Bohrinsel und Raffinerie. Der Anfang von allem, was nun kommt.' },
   kunststoff: { n: 'Kunststoff', a: 12, y: 1, c: K(180, 180, 180, 120), r: ['oel'], d: 'Raffinerien machen Kunststoff.' },
@@ -363,6 +392,9 @@ export const PROJECTS = {
   luftwerft: { n: 'Luftschiffwerft', e: { post: 0.5, exp: 1, kran: 1 }, done: 'Die Nordwind hebt ab', text: 'Das Luftschiff versorgt deine Außenposten. Sie liefern 50 % mehr, eine weitere Expedition kann gleichzeitig fahren, und der Weg zu den Sternen ist offen.', stages: [
     { n: 'Halle', c: { beton: 2600, stahl: 1800, glas: 1300 } }, { n: 'Gerippe', c: { titan: 1100, rumpf: 180, moebel: 220 } }, { n: 'Hülle', c: { stoff: 1800, gummi: 1800, kunststoff: 1800 } },
     { n: 'Antrieb', c: { turbine: 130, treibstoff: 2200, akku: 600 } }, { n: 'Jungfernflug', c: { rumpf: 260, turbine: 130, prozessor: 300, kaffee: 400 } },
+  ] },
+  oper: { n: 'Fjordoper', e: { sat: 0.05, gast: 0.25 }, done: 'Der Vorhang hebt sich', text: 'Aus aller Welt kommen Gäste zur Fjordoper. Jeder Gast gibt 25 % mehr aus, und die ganze Stadt ist zufriedener.', stages: [
+    { n: 'Fundament im Fjord', c: { beton: 900, stahl: 600 } }, { n: 'Weiße Rampen', c: { quader: 2000, kunststoff: 500 } }, { n: 'Gläsernes Foyer', c: { glas: 1500, titan: 250, lampe: 300 } }, { n: 'Der große Saal', c: { moebel: 350, stoff: 900, silber: 400, schaltkreis: 300 } },
   ] },
   sternwarte: { n: 'Polarstern', e: { craft: 0.5, lab: 0.5, taler: 0.5 }, done: 'Der Polarstern strahlt', text: 'Ein eigener kleiner Stern steht über deinem Fjord. Fertigung und Forschung laufen 50 % schneller, und es kommen 50 % mehr Taler herein. Du hast alles erreicht und kannst endlos weiterbauen.', stages: [
     { n: 'Fels und Fundament', c: { beton: 7500, stahl: 6200, titan: 2000 } }, { n: 'Säulenhalle', c: { quader: 7500, glas: 6200, moebel: 800, silber: 2500 } }, { n: 'Rechenwerk', c: { prozessor: 1200, computer: 200, schaltkreis: 3000 } },
@@ -480,4 +512,11 @@ export const FEATS = [
   { id: 'post10', n: 'Fernes Netz', d: '10 Ausbaustufen bei Außenposten', f: (g) => Object.values(g.exp.posts).reduce((a, b) => a + b, 0) >= 10, v: 20000 },
   { id: 'lvl20', n: 'Meisterbetriebe', d: '20 Betriebe auf Stufe 4', f: (g) => g.machines.filter((e) => e.lvl === 3).length >= 20, v: 25000 },
   { id: 'rich2', n: 'Schatzkammer', d: '500.000 Taler besitzen', f: (g) => g.taler >= 500000, v: 50000 },
+  { id: 'gast50', n: 'Geheimtipp', d: '50 Gäste zugleich', f: (g) => g.guests >= 50, v: 2000 },
+  { id: 'gast300', n: 'Reiseziel', d: '300 Gäste zugleich', f: (g) => g.guests >= 300, v: 15000 },
+  { id: 'gast1000', n: 'Weltbad am Fjord', d: '1.000 Gäste zugleich', f: (g) => g.guests >= 1000, v: 60000 },
+  { id: 'stern5', n: 'Fünf Sterne', d: 'Fünf Sterne im Reiseführer', f: (g) => g.stars() >= 5, v: 50000 },
+  { id: 'rat10', n: 'Fleißiger Rat', d: '10 Ratsaufträge erfüllt', f: (g) => g.tasksDone >= 10, v: 3000 },
+  { id: 'rat50', n: 'Stadt mit Siegel', d: '50 Ratsaufträge erfüllt', f: (g) => g.tasksDone >= 50, v: 25000 },
+  { id: 'jahr', n: 'Einmal rundherum', d: 'Ein ganzes Jahr erlebt', f: (g) => g.year >= 6480, v: 2000 },
 ];

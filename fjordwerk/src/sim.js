@@ -2,6 +2,7 @@
 import {
   TICK, MAP, CORE, OFF, PARCEL, DX, DY, BELT_SPACING, BELT_SPEED, TREE_RADIUS, ITEMS, ITEM_IDS, PACKS, ORES,
   RECIPES, BUILDINGS, TIERS, TECHS, STAGES, PROJECTS, LEVELS, EXPEDITIONS, QUESTS, FEATS, SERVICE_NAMES } from './data.js';
+import { City, CITY_SAVE } from './city.js';
 import { makeWorld, goodSeed, rng, idx, inMap, parcelOf, WATER, GRASS, ROCK } from './world.js';
 
 export const SAVE_VERSION = 1;
@@ -41,7 +42,7 @@ export class Game {
     this.listeners = new Set();
     this.topoDirty = true; this.netDirty = true; this.homeDirty = true;
     this.belts = []; this.machines = []; this.houses = [];
-    this.undo = [];
+    this.undo = []; this.initCity();
     const k = this._add('kontor', this.world.start.x - 1, this.world.start.y - 1, 0);
     this.kontor = k.id;
   }
@@ -66,7 +67,7 @@ export class Game {
     for (const t in this.techs) if (TECHS[t]?.e?.[k]) s += TECHS[t].e[k] * this.techs[t];
     for (const p in PROJECTS) if (PROJECTS[p].e?.[k] && this.projDone(p)) s += PROJECTS[p].e[k];
     for (const x in this.exp.done) if (EXPEDITIONS[x]?.e?.[k]) s += EXPEDITIONS[x].e[k];
-    return s;
+    return s + this.cityBonus(k);
   }
   cap() { return this.capVal; }
   has(cost, times = 1) {
@@ -219,7 +220,7 @@ export class Game {
     return i;
   }
   workersOf(e) { return Math.ceil((e.def.w || 0) * LEVELS[e.lvl || 0].w); }
-  kwOf(e) { return e.def.kw > 0 ? e.def.kw * LEVELS[e.lvl || 0].kw : e.def.kw || 0; }
+  kwOf(e) { return e.def.kw > 0 ? e.def.kw * LEVELS[e.lvl || 0].kw * (1 + this._b.kw) : e.def.kw || 0; }
   // Zutaten, die gerade verarbeitet werden
   inWork(e) { return !e.busy ? null : e.def.fuel ? null : RECIPES[e.rec]?.in || null; }
   refund(e) {
@@ -654,7 +655,7 @@ export class Game {
       if (!kind || !m.f) { m.st = 'noinput'; m.miss = 'baum'; m.eff = 0; return; }
       const held = m.out[kind] || 0;
       if (held >= 5 + 3 * (m.lvl || 0)) { m.st = 'blocked'; m.eff = 0; return; }
-      const b = def.extract === 'erz' || def.extract === 'wald' ? this.mineB : this.farmB;
+      const b = def.extract === 'erz' || def.extract === 'wald' ? this.mineB + (def.extract === 'wald' ? this._b.holz : 0) : this.farmB;
       m.eff = sp * m.f; m.st = sp < 0.5 ? (this.workF < 0.5 ? 'noworkers' : 'lowpower') : 'ok';
       m.prog += (dt * sp * lf * m.f * (1 + b)) / def.t;
       if (m.prog >= 1) { m.prog -= 1; m.out[kind] = held + 1; this.note(kind, 1); m.count = (m.count || 0) + 1; }
@@ -688,7 +689,7 @@ export class Game {
   }
 
   get mineB() { return this._b.mine; } get farmB() { return this._b.farm; } get craftB() { return this._b.craft; } get kranB() { return this._b.kran; }
-  get _b() { return this.__b || (this.__b = { mine: this.bonus('mine'), farm: this.bonus('farm'), craft: this.bonus('craft'), kran: this.bonus('kran'), taler: this.bonus('taler'), lab: this.bonus('lab'), post: this.bonus('post'), ship: this.bonus('ship') }); }
+  get _b() { return this.__b || (this.__b = { mine: this.bonus('mine'), farm: this.bonus('farm'), craft: this.bonus('craft'), kran: this.bonus('kran'), taler: this.bonus('taler'), lab: this.bonus('lab'), post: this.bonus('post'), ship: this.bonus('ship'), holz: this.bonus('holz'), sale: this.bonus('sale'), sat: this.bonus('sat'), need: Math.max(-0.6, this.bonus('need')), kw: Math.max(-0.6, this.bonus('kw')), lure: this.bonus('lure'), gast: this.bonus('gast') }); }
 
   second() {
     this.wind = 0.62 + 0.25 * Math.sin(this.time / 47) + 0.13 * Math.sin(this.time / 19 + 2);
@@ -722,6 +723,7 @@ export class Game {
     this.harbor();
     this.voyages();
     this.monument();
+    this.citySecond();
     this.goals();
     this.stats();
   }
@@ -731,7 +733,7 @@ export class Game {
     this.pop = 0;
     for (const h of this.houses) {
       tierPop[h.tier] += h.pop; this.pop += h.pop;
-      if (h.sv?.markt) for (const k in TIERS[h.tier].needs) need[k] = (need[k] || 0) + (TIERS[h.tier].needs[k] * h.pop) / 60;
+      if (h.sv?.markt) for (const k in TIERS[h.tier].needs) need[k] = (need[k] || 0) + (TIERS[h.tier].needs[k] * h.pop * (1 + this._b.need)) / 60;
       if (h.sv?.markt) for (const k in TIERS[h.tier].lux) wish[k] = (wish[k] || 0) + (TIERS[h.tier].lux[k] * h.pop) / 60;
     }
     this.tierPop = tierPop;
@@ -760,7 +762,7 @@ export class Game {
       let s = 0, n = 0;
       for (const k in T.needs) { n++; if (h.sv?.markt) s += this.needF[k] ?? 0; }
       for (const v of T.services) { n++; const l = h.sv?.[v]; if (l) s += Math.max(...l.map((q) => (q.paused ? 0 : q.def.kw ? (q.net ? q.net.f : 0) : 1))); }
-      const target = Math.min(1, (s / n) * 0.9 + (h.deco || 0) * 0.15);
+      const target = Math.max(0, Math.min(1, (s / n) * 0.9 + (h.deco || 0) * 0.15 + this._b.sat));
       h.sat += (target - h.sat) * 0.1;
       const goal = T.cap * Math.min(1, 0.35 + 0.75 * h.sat);
       h.pop += Math.max(-0.1, Math.min(0.25, goal - h.pop));
@@ -939,7 +941,7 @@ export class Game {
       let room = this.shipRoom();
       for (const k in this.sell) {
         const n = Math.min(room, Math.floor(this.stock[k] - this.sell[k]));
-        if (n > 0) { this.spend(k, n); const v = n * ITEMS[k].p * (1 + this._b.taler); sum += v; log[k] = n; room -= n; }
+        if (n > 0) { this.spend(k, n); const v = n * ITEMS[k].p * (1 + this._b.taler + this._b.sale); sum += v; log[k] = n; room -= n; }
       }
       if (sum) { this.earn(sum); this.shipLog = { t: this.time, sum, log }; this.emit('sold', this.shipLog); }
     }
@@ -1057,7 +1059,7 @@ export class Game {
     const s = { v: SAVE_VERSION, map: MAP, gen: this.world.gen, qv: 2, at: Date.now(), seed: this.seed, cut, ents, land: [...this.land] };
     for (const k of PLAIN) s[k] = this[k];
     s.stock = nonzero(this.stock); s.made = nonzero(this.made);
-    s.rates = { net: Object.fromEntries(ITEM_IDS.map((k) => [k, +(this.rates.in[k] - this.rates.out[k]).toFixed(2)]).filter((a) => a[1])), taler: this.taxRate * 60 };
+    s.rates = { net: Object.fromEntries(ITEM_IDS.map((k) => [k, +(this.rates.in[k] - this.rates.out[k]).toFixed(2)]).filter((a) => a[1])), taler: (this.taxRate + this.guestRate) * 60 };
     return s;
   }
   static load(s) {
@@ -1107,6 +1109,7 @@ export class Game {
     g.pop = g.houses.reduce((n, h) => n + h.pop, 0);
     g.workers = 25 + Math.floor(g.pop);
     if (g.pop) g.happy = g.houses.reduce((n, h) => n + h.sat * h.pop, 0) / g.pop;
+    g.loadCity();
     if (s.rates) {
       g.taxRate = num(s.rates.taler, 0) / 60;
       g.rates0 = { in: zero(), out: zero() };
@@ -1130,7 +1133,8 @@ export class Game {
     return { min: Math.round(min), taler: t, got };
   }
 }
-const PLAIN = ['proj', 'exp', 'wishF', 'time', 'taler', 'madeTotal', 'landBought', 'techs', 'research', 'queue', 'resProg', 'resSaved', 'quest', 'feats', 'trades', 'fame', 'orders', 'nextOrder', 'ship', 'sell', 'stage', 'stageHave', 'monumentPaused', 'series', 'needF'];
+Object.assign(Game.prototype, City);
+const PLAIN = [...CITY_SAVE, 'proj', 'exp', 'wishF', 'time', 'taler', 'madeTotal', 'landBought', 'techs', 'research', 'queue', 'resProg', 'resSaved', 'quest', 'feats', 'trades', 'fame', 'orders', 'nextOrder', 'ship', 'sell', 'stage', 'stageHave', 'monumentPaused', 'series', 'needF'];
 const num = (v, d) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
 const kind = (v) => (v === null || v === undefined ? 'leer' : Array.isArray(v) ? 'liste' : typeof v === 'number' && !Number.isFinite(v) ? 'leer' : typeof v);
 const items = (o) => Object.fromEntries(Object.entries(kind(o) === 'object' ? o : {}).filter(([k, v]) => ITEMS[k] && num(v, -1) >= 0));

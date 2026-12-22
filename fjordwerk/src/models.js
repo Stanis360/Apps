@@ -2,6 +2,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { ITEMS, BUILDINGS } from './data.js';
 import { matOf, MAT } from './look.js';
+import { addGuestModels } from './models3.js';
 import { addModels, upgrade, SHAPES2, SHAPE2 } from './models2.js';
 
 const RED = 0xa63d2d, OCHRE = 0xdba53f, WHITE = 0xf4efe3, SLATE = 0x4a5863, TIMBER = 0xa8764a, DARK = 0x5d4232,
@@ -405,7 +406,7 @@ for (let st = 0; st <= 5; st++) H['nordlicht' + st] = () => {
   return g;
 };
 
-addModels(H, { m, gear, crates });
+addModels(H, { m, gear, crates }); addGuestModels(H, { m });
 
 // Bänder: Kasten (Rahmen) und Lauffläche mit Laufrichtung in der Textur
 export function beltGeo(kind, tier) {
@@ -473,7 +474,7 @@ Object.assign(I, SHAPES2); Object.assign(SHAPE, SHAPE2);
 export function itemGeo(k) { if (!cache['i' + k]) { const g = new Geo(); I[SHAPE[k]](g, ITEMS[k].c); cache['i' + k] = g.build(false); } return cache['i' + k]; }
 // Schlüssel: Haus mit Stufe, Bauwerk mit Abschnitt, Betrieb mit Ausbaustufe ("mine^2")
 export const modelKey = (type, e, stage) => (type === 'haus' ? 'haus' + (e?.tier || 0) : BUILDINGS[type]?.monument ? type + (stage ?? PROJ_MAX[type]) : e?.lvl ? type + '^' + e.lvl : type);
-const PROJ_MAX = { nordlicht: 5, leuchtturm: 3, luftwerft: 5, sternwarte: 6 };
+const PROJ_MAX = { nordlicht: 5, leuchtturm: 3, luftwerft: 5, sternwarte: 6, oper: 4 };
 export function model(key) { if (!cache[key]) { const [t, n] = key.split('^'), g = H[t](); if (n) upgrade(g, BUILDINGS[t].s, +n); cache[key] = g.done(); } return cache[key]; }
 export const modelKeys = Object.keys(H);
 
