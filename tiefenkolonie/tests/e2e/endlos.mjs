@@ -6,7 +6,7 @@ import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const PORT = 4178;
+const PORT = 4179;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const errors = [];
 let failed = false;
@@ -52,7 +52,8 @@ try {
   };
   const beatBoss = async (kind = 'boss') => { await tk((k) => { window.__tk.spawn(k, 1); window.__tk.killBoss(); }, kind); };
   const deeper = async (depth) => {
-    await page.keyboard.press('2');
+    // die Karten nehmen erst nach einer kurzen Sperre (Spielzeit) Tasten an
+    for (let i = 0; i < 20 && (await state()).scene === 'descend'; i++) { await page.keyboard.press('2'); await sleep(250); }
     await page.waitForFunction((d) => window.__tk.state().scene === 'run' && window.__tk.state().depth === d, depth, { timeout: 15000 });
     await sleep(500);
     await tk(() => window.__tk.setInvincible(true));
@@ -173,9 +174,25 @@ try {
   await deeper(1);
   check((await state()).bugs === pack && pack >= 4, `Käferrudel kommt mit (${pack})`);
 
+  // 8c) Brenner: Flammenwerfer läuft in der nächsten Höhle weiter
+  await open();
+  await tk(() => window.__tk.prestige.set({ founded: 9 }));
+  await start('6');
+  await beatBoss();
+  await until('descend');
+  await deeper(1);
+  check(await run((r) => r.classId === 'brenner' && !!r.flame && r.depth === 1), 'Brenner behält den Flammenwerfer');
+
   // 9) Rekord steht nach dem Neuladen im Menü
   await open();
   check((await tk(() => window.__tk.records())).soldat[1] === 5, 'Rekord übersteht das Neuladen');
+  await page.keyboard.press('Enter');
+  await scene('menu');
+  await sleep(400);
+  await tk(() => window.__tk.progress.give('soldat', 60));
+  await page.keyboard.press('Escape');
+  await scene('base');
+  await sleep(500);
   await page.keyboard.press('Enter');
   await scene('menu');
   await sleep(400);

@@ -10,9 +10,9 @@ import { isEndlessUnlocked } from '../logic/endless';
 import { host } from './host';
 import { addVolumeSliders } from './volume';
 
-const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank', zaehmer: 'zaehmer' };
-/** Fünf Klassenkarten nebeneinander. */
-const CARD_W = 238, CARD_H = 196, CARD_GAP = 12;
+const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank', zaehmer: 'zaehmer', brenner: 'brenner' };
+/** Sechs Klassenkarten nebeneinander. */
+const CARD_W = 200, CARD_H = 196, CARD_GAP = 10;
 
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';
@@ -59,12 +59,13 @@ export class MenuScene extends Phaser.Scene {
       const c = this.add.container(x, 330);
       const g = this.add.graphics();
       const open = isClassUnlocked(host().prestige, id);
-      const icon = this.add.image(-cw / 2 + 40, -46, open ? CLASS_TEX[id] : 'schloss').setScale(open ? 1.5 : 0.9);
-      const key = this.add.text(cw / 2 - 14, -ch / 2 + 10, `${i + 1}`, textStyle(20, '#ffe14d')).setOrigin(1, 0);
-      const name = this.add.text(-cw / 2 + 74, -46, T.classes[id].name, textStyle(id === 'zaehmer' ? 22 : 25)).setOrigin(0, 0.5);
-      const desc = this.add.text(-cw / 2 + 16, -10, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 2, wordWrap: { width: cw - 30 } }).setOrigin(0, 0);
-      const pts = this.add.text(cw / 2 - 14, ch / 2 - 10, open ? T.menu.freePoints(freePoints(host().progress, id)) : T.menu.classLocked(CLASS_FOUNDED[id]!), textStyle(15, open ? '#5fd068' : '#ffe14d')).setOrigin(1, 1);
-      const rec = this.add.text(-cw / 2 + 74, -22, '', textStyle(14, '#ff8a3d')).setOrigin(0, 0.5);
+      const icon = this.add.image(-cw / 2 + 34, -58, open ? CLASS_TEX[id] : 'schloss').setScale(open ? 1.3 : 0.8);
+      const key = this.add.text(cw / 2 - 10, -ch / 2 + 6, `${i + 1}`, textStyle(17, '#ffe14d')).setOrigin(1, 0);
+      const name = this.add.text(-cw / 2 + 62, -58, T.classes[id].name, textStyle(id === 'zaehmer' ? 19 : 22)).setOrigin(0, 0.5);
+      const desc = this.add.text(-cw / 2 + 14, -30, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 1, wordWrap: { width: cw - 24 } }).setOrigin(0, 0);
+      const pts = this.add.text(cw / 2 - 14, ch / 2 - 10, open ? T.menu.freePoints(freePoints(host().progress, id)) : T.menu.classLocked(CLASS_FOUNDED[id]!), textStyle(open ? 15 : 13, open ? '#5fd068' : '#ffe14d')).setOrigin(1, 1);
+      // über dem Namen: neben den Skillpunkten ist auf der schmalen Karte kein Platz
+      const rec = this.add.text(-cw / 2 + 62, -ch / 2 + 7, '', textStyle(13, '#ff8a3d')).setOrigin(0, 0);
       this.recordTexts.push(rec);
       c.add([g, icon, key, name, desc, pts, rec]);
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
@@ -118,7 +119,7 @@ export class MenuScene extends Phaser.Scene {
     kb.on('keydown-S', (e: KeyboardEvent) => { if (!e.repeat) this.switchLayer(); });
     kb.on('keydown-G', (e: KeyboardEvent) => { if (!e.repeat) this.switchDanger(1); });
     kb.on('keydown-B', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
-    ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
+    ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
     const step = (d: number) => {
       const open = CLASSES.filter((c) => isClassUnlocked(host().prestige, c));
       this.select(open[(open.indexOf(this.selected) + d + open.length) % open.length]);

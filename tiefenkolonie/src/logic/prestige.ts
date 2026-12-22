@@ -74,7 +74,7 @@ export const pendingStars = (p: Prestige) => Math.floor(p.earned / CRYSTAL_PER_S
 export const canFound = (p: Prestige) => p.queenBeaten && pendingStars(p) > 0;
 
 /** Ab der wievielten Neugründung eine Klasse frei ist; ohne Eintrag von Anfang an. */
-export const CLASS_FOUNDED: Partial<Record<ClassId, number>> = { zaehmer: 1 };
+export const CLASS_FOUNDED: Partial<Record<ClassId, number>> = { zaehmer: 1, brenner: 2 };
 export const isClassUnlocked = (p: Prestige, c: ClassId) => p.founded >= (CLASS_FOUNDED[c] ?? 0);
 /** Klasse, die genau die n-te Neugründung freischaltet. */
 export const classUnlockedBy = (founded: number) => CLASSES.find((c) => CLASS_FOUNDED[c] === founded);

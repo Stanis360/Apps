@@ -1,7 +1,7 @@
 /** Alle Töne des Spiels. */
 export type SfxId =
   | 'schuss' | 'treffer' | 'platzt' | 'kristall' | 'levelup' | 'dash' | 'abbau' | 'erzFertig' | 'schaden'
-  | 'aufzug' | 'bossWarnung' | 'schwarm' | 'bauen' | 'abreissen' | 'kaufen' | 'schmiede' | 'ruf';
+  | 'aufzug' | 'bossWarnung' | 'schwarm' | 'bauen' | 'abreissen' | 'kaufen' | 'schmiede' | 'ruf' | 'flamme' | 'hitzestoss';
 export type TrackId = 'basis' | 'einsatz' | 'boss';
 
 export interface SoundSettings { music: number; sfx: number; muted: boolean }
@@ -26,7 +26,7 @@ export function parseSoundSettings(raw: string | null): SoundSettings {
 /** Mindestabstand in ms, bevor derselbe Ton wieder klingt (bei Hunderten Gegnern knattert es sonst). */
 const GAP_MS: Record<SfxId, number> = {
   schuss: 70, treffer: 45, platzt: 50, kristall: 40, levelup: 300, dash: 100, abbau: 330, erzFertig: 200,
-  schaden: 160, aufzug: 1000, bossWarnung: 1500, schwarm: 600, bauen: 40, abreissen: 40, kaufen: 200, schmiede: 400, ruf: 300,
+  schaden: 160, aufzug: 1000, bossWarnung: 1500, schwarm: 600, bauen: 40, abreissen: 40, kaufen: 200, schmiede: 400, ruf: 300, flamme: 130, hitzestoss: 200,
 };
 
 export class SoundGate {

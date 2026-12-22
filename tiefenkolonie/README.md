@@ -2,14 +2,14 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Einsatz und Fabrik spielbar und verbunden.** Fünf Klassen (Soldat, Ingenieur, Geologe, Tank und ab der ersten neuen Kolonie der Käferzähmer) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Sechs Klassen (Soldat, Ingenieur, Geologe, Tank, ab der ersten neuen Kolonie der Käferzähmer, ab der zweiten der Brenner) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
 
 ## Steuerung
 
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
-| 1 – 5 im Menü | Klasse wählen |
+| 1 – 6 im Menü | Klasse wählen |
 | K im Menü | Skillbaum der gewählten Klasse |
 | S im Menü | Schicht wechseln (sobald Schicht 2 frei ist) |
 | G im Menü | Gefahrenstufe wechseln (ab der zweiten Kolonie) |
@@ -28,6 +28,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Klassen-Boni:** Jede Klasse hat zwei Boni ohne Obergrenze (z. B. Kugelhagel, Schwarm, Splittergranate, Dornenpanzer). Gedeckelt sind nur Kugeln pro Schuss (15), Drohnen (12) und Granaten pro Wurf (12).
 - **Tank:** 180 Leben, 30 % Rüstung, langsamer. Heilt immer 2 Leben pro Sekunde (Level-up Koloss +0,5 je Stufe). Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
 - **Käferzähmer:** wird mit der ersten Neugründung gratis frei. Schwache Waffe, dafür zahme Käfer: Start mit 2, Platz für 5 (höchstens 15). Jeder 5. besiegte Gegner lässt ein Ei liegen, das nach 1 s schlüpft, wenn Platz ist. **Ruf (T):** alle Käfer rennen her und machen 3 s doppelten Schaden, alle 10 s. Regeln in `src/logic/bugs.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-kaeferzaehmer-design.md`.
+- **Brenner:** wird mit der zweiten Neugründung gratis frei. Flammenwerfer statt Kugeln: trifft alle in einem kurzen Kegel und setzt sie in Brand. Nach 5 s Dauerfeuer überhitzt er und fällt 1,5 s aus. **Hitzestoß (T):** lässt ab 30 % Hitze alles als Feuerring ab, je heißer, desto stärker. Regeln in `src/logic/flame.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-brenner-design.md`.
 - **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
 - **Töne und Musik:** werden im Browser erzeugt (`src/audio.ts`), ohne Dateien. Drei Musikstücke: Basis, Einsatz, Boss. Lautstärke von Musik und Tönen im Menü oben links; die Einstellung bleibt gespeichert. Gleiche Töne kurz hintereinander werden gebündelt.
 - **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
@@ -99,6 +100,7 @@ npm run smoke:prestige  # kurzer Durchlauf nur für Prestige
 npm run smoke:boni  # Durchlauf nur für die Klassen-Boni
 npm run smoke:zaehmer   # kurzer Durchlauf nur für den Käferzähmer
 npm run smoke:endlos    # Durchlauf nur für den Endlosmodus
+npm run smoke:brenner   # kurzer Durchlauf nur für den Brenner
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/

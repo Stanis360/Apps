@@ -35,7 +35,7 @@ Automatischer Testspieler (weicht aus, sammelt Kristalle, unverwundbar), Schicht
 | Geologe | 5,5 | 1,5 | 3,7 | 11 | 4,8 |
 | Tank | 0,7 | 0 | 0,1 | 0 | 0,1 |
 
-Der Testspieler spielt schlechter als ein Mensch, und Einzelläufe streuen stark. Offen: Der Tank stirbt mit viel Koloss kaum, schafft ab Tiefe 5 aber den Boss nicht mehr. Wenn sich das beim Spielen bestätigt, wäre ein Boss, der mit der Zeit wütender wird, der einfachste Ausgleich. Der Käferzähmer wurde nicht gemessen.
+Der Testspieler spielt schlechter als ein Mensch, und Einzelläufe streuen stark. Offen: Der Tank stirbt mit viel Koloss kaum, schafft ab Tiefe 5 aber den Boss nicht mehr. Wenn sich das beim Spielen bestätigt, wäre ein Boss, der mit der Zeit wütender wird, der einfachste Ausgleich. Käferzähmer und Brenner wurden nicht gemessen.
 
 ## Wege, die geprüft wurden
 
