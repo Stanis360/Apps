@@ -259,6 +259,9 @@ export function installTestHook(game: Phaser.Game) {
       drillPos(kind: DrillKind) {
         return (sm.getScene('basehud') as BaseHudScene).drillPos(kind);
       },
+      toolPos(name: string) {
+        return (sm.getScene('basehud') as BaseHudScene).toolPos(name);
+      },
       coreViews() {
         return base().coreViews();
       },

@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { stick } from '../touchControls';
 import { audio } from '../audio';
 import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
 import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
@@ -324,11 +325,7 @@ export class RunScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
     kb.on('keydown-T', (e: KeyboardEvent) => {
-      if (!this.pack && !this.flame && !this.lightning) { this.placeTurret(); return; }
-      if (e.repeat || this.ended || !this.scene.isActive()) return;
-      this.pack?.call();
-      this.flame?.vent();
-      this.lightning?.placeRod();
+      if (!e.repeat || this.classId === 'ingenieur') this.useAbility();
     });
     kb.on('keydown-SPACE', () => this.startDash());
     kb.on('keydown-ESC', () => this.pauseRun());
@@ -774,12 +771,8 @@ export class RunScene extends Phaser.Scene {
   }
 
   private movePlayer() {
-    const k = this.keys;
-    let vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
-    let vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
-    const len = Math.hypot(vx, vy);
-    this.moving = len > 0;
-    if (len) { vx /= len; vy /= len; }
+    const { x: vx, y: vy } = this.wish();
+    this.moving = vx !== 0 || vy !== 0;
     this.dash.remember(vx, vy);
     if (this.dash.active) {
       const v = (BALANCE.dash.distance / BALANCE.dash.durationMs) * 1000;
@@ -1342,12 +1335,36 @@ export class RunScene extends Phaser.Scene {
     }
   }
 
-  /** Ausweichsprung (Leertaste); während des Sprungs unverwundbar. */
-  private startDash() {
-    if (this.ended || this.scene.isPaused()) return;
+  /** Fähigkeit der Klasse (Taste T oder Knopf): Geschütz, Ruf, Hitzestoß oder Blitzableiter. */
+  useAbility() {
+    if (!this.pack && !this.flame && !this.lightning) { this.placeTurret(); return; }
+    if (this.ended || !this.scene.isActive()) return;
+    this.pack?.call();
+    this.flame?.vent();
+    this.lightning?.placeRod();
+  }
+
+  /** Würde die Fähigkeit jetzt etwas tun? (für den Knopf am Handy) */
+  get abilityReady(): boolean {
+    if (this.pack) return this.pack.callIn <= 0;
+    if (this.flame) return this.flame.heat.canVent;
+    if (this.lightning) return this.lightning.rodIn <= 0;
+    return this.state.stats.turretMax > 0;
+  }
+
+  /** Laufrichtung aus Tastatur oder Stick (Länge 1 oder 0). */
+  private wish(): { x: number; y: number } {
     const k = this.keys;
-    const vx = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
-    const vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    const x = (k.right.isDown || k.d.isDown ? 1 : 0) - (k.left.isDown || k.a.isDown ? 1 : 0);
+    const y = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
+    const len = Math.hypot(x, y);
+    return len ? { x: x / len, y: y / len } : stick;
+  }
+
+  /** Ausweichsprung (Leertaste oder Knopf); während des Sprungs unverwundbar. */
+  startDash() {
+    if (this.ended || this.scene.isPaused()) return;
+    const { x: vx, y: vy } = this.wish();
     if (!this.dash.tryStart(vx, vy)) return;
     this.dashHit.clear();
     this.ramSavedMs = 0;
