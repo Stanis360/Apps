@@ -44,6 +44,7 @@ export function installTestHook(game: Phaser.Game) {
         layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
         kinds: inRun ? kindCount(r) : {},
         warnings: inRun ? r.warnings : 0,
+        swarmFliers: inRun ? r.swarmFliers : 0,
         pillars: inRun ? r.pillars.length : 0,
         pillarsGone: inRun ? r.pillarsGone : 0,
         beams: inRun ? r.beams : 0,
@@ -113,6 +114,11 @@ export function installTestHook(game: Phaser.Game) {
     unlockLayer(n: LayerId) {
       if (n > 1 && !host().progress.bossesBeaten.includes((n - 1) as LayerId)) host().progress.bossesBeaten.push((n - 1) as LayerId);
       host().save();
+    },
+    /** Säulen-Sperrfelder und lebende Erzadern (Rauchtest). */
+    pillarAvoid() {
+      const r = run();
+      return { avoid: r.pillarAvoid(), veins: r.veinTiles() };
     },
     caveConnected() {
       const r = run();

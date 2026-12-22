@@ -33,3 +33,31 @@ test('steerTarget schaut auf geraden Strecken voraus', () => {
   const t = steerTarget(m, field, pos, 11)!;
   expect(t.x).toBeGreaterThan(3 * TILE);
 });
+
+test('Breite Gegner (Radius 16) bleiben nicht an einer Wand unter ihnen kleben', () => {
+  // 2 Felder breiter Gang, Ziel rechts; Gegner in der unteren Spur (Wand direkt darunter)
+  const g = parseCave([
+    '##########',
+    '#@.......#',
+    '#.......A#',
+    '##########',
+  ]);
+  const field = distanceField(g, { x: 8, y: 2 });
+  for (const lane of [1, 2]) {
+    const pos = { x: 2.5 * TILE, y: (lane + 0.5) * TILE };
+    const t = steerTarget(g, field, pos, 16);
+    expect(t).not.toBeNull();
+    expect(t!.x).toBeGreaterThan(pos.x);
+  }
+  // Radius 30 (Bosse) in einem 3 Felder breiten Gang, mittlere Spur
+  const h = parseCave([
+    '##########',
+    '#@.......#',
+    '#........#',
+    '#.......A#',
+    '##########',
+  ]);
+  const f2 = distanceField(h, { x: 8, y: 2 });
+  const p2 = { x: 2.5 * TILE, y: 2.5 * TILE };
+  expect(steerTarget(h, f2, p2, 30)!.x).toBeGreaterThan(p2.x);
+});

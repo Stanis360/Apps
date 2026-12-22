@@ -141,6 +141,7 @@ export class RunScene extends Phaser.Scene {
     this.extract = new ExtractProgress();
     this.invincible = false;
     this.warnings = 0;
+    this.swarmFliers = 0;
     this.pillars = [];
     this.pillarsGone = 0;
     this.beams = 0;
@@ -637,6 +638,8 @@ export class RunScene extends Phaser.Scene {
 
   /** Zähler der gezeigten Schwarm-Warnungen (Rauchtest). */
   warnings = 0;
+  /** Zähler der erzeugten Schwarm-Flieger (Rauchtest). */
+  swarmFliers = 0;
   private wallLayer!: Phaser.Tilemaps.TilemapLayer;
   /** Königin: aktive Säulen, Zähler für den Rauchtest, Zeitgeber. */
   pillars: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
@@ -699,8 +702,7 @@ export class RunScene extends Phaser.Scene {
   /** 1 s Risse auf dem Boden, dann wachsen die Säulen (wenn sie dann noch niemanden einsperren). */
   private warnPillars(count: number) {
     const player = this.playerTile();
-    const turretTiles = this.turrets.map((t) => ({ x: Math.floor(t.base.x / TILE), y: Math.floor(t.base.y / TILE) }));
-    const avoid = [...this.elevatorArea(), ...this.map.oreVeins, ...turretTiles, ...this.pillars.map((p) => p.tile)];
+    const avoid = this.pillarAvoid();
     const spawnCheck = [this.map.elevator];
     const tiles = pickPillarTiles(this.map, this.rng, player, avoid, count, spawnCheck);
     const cracks = tiles.map((t) => {
@@ -748,6 +750,12 @@ export class RunScene extends Phaser.Scene {
     });
   }
 
+  /** Felder, auf denen keine Säule wachsen darf: Aufzug (3×3), Erzadern, Geschütze, bestehende Säulen. */
+  pillarAvoid(): TilePos[] {
+    const turretTiles = this.turrets.map((t) => ({ x: Math.floor(t.base.x / TILE), y: Math.floor(t.base.y / TILE) }));
+    return [...this.elevatorArea(), ...this.veins.map((v) => v.tile), ...turretTiles, ...this.pillars.map((p) => p.tile)];
+  }
+
   private playerTile(): TilePos {
     return { x: Math.floor(this.player.x / TILE), y: Math.floor(this.player.y / TILE) };
   }
@@ -779,6 +787,7 @@ export class RunScene extends Phaser.Scene {
         const x = Phaser.Math.Clamp(v.centerX + Math.cos(a) * d + (this.rng() - 0.5) * 90, 8, worldW - 8);
         const y = Phaser.Math.Clamp(v.centerY + Math.sin(a) * d + (this.rng() - 0.5) * 90, 8, worldH - 8);
         this.spawnEnemyAt('splitterflieger', x, y);
+        this.swarmFliers++;
       }
     });
   }
@@ -805,6 +814,11 @@ export class RunScene extends Phaser.Scene {
     s.sid = ++shotSeq;
     s.pierce = pierce;
     s.setVelocity(Math.cos(a) * BALANCE.rifle.projectileSpeed, Math.sin(a) * BALANCE.rifle.projectileSpeed);
+  }
+
+  /** Nur für den Rauchtest. */
+  veinTiles(): TilePos[] {
+    return this.veins.map((v) => v.tile);
   }
 
   /** Nur für den Rauchtest. */

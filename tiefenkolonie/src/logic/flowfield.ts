@@ -49,7 +49,9 @@ export function segmentClear(map: CaveMap, a: Px, b: Px, radius: number): boolea
   const steps = Math.max(1, Math.ceil(len / 6));
   for (let i = 0; i <= steps; i++) {
     const px = a.x + (dx * i) / steps, py = a.y + (dy * i) / steps;
-    for (const o of [0, radius, -radius]) {
+    // knapp innerhalb des Körpers prüfen: ein Rand genau auf der Kachelkante zählt nicht als Wand
+    const r = Math.max(0, radius - 0.5);
+    for (const o of [0, r, -r]) {
       const x = px + nx * o, y = py + ny * o;
       if (!isFloor(map, Math.floor(x / TILE), Math.floor(y / TILE))) return false;
     }

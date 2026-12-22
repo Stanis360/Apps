@@ -125,6 +125,11 @@ try {
   await sleep(2800);
   s = await state();
   check(s.ore >= 5, `Erz abgebaut (${s.ore})`);
+  // Säulen der Königin meiden die lebenden Adern, nicht die schon abgebauten Startplätze
+  const pa = await page.evaluate(() => window.__tk.pillarAvoid());
+  const has = (list, t) => list.some((a) => a.x === t.x && a.y === t.y);
+  check(pa.veins.every((v) => has(pa.avoid, v)) && !has(pa.veins, info.oreVeins[0]) && !has(pa.avoid, info.oreVeins[0]),
+    'Säulen-Sperrfelder folgen den lebenden Erzadern');
 
   // 6) Boss erscheint nach 60 s (schnell-Modus)
   // echte Level-ups unterwegs einfach mit Taste 1 wählen
@@ -256,6 +261,7 @@ try {
   await btn('yes');
   b = await baseState();
   check(b.buildings === 2 && b.stock.eisenbarren === 60, `Zurücksetzen baut die Startbasis neu (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
+  await sleep(300); // Abfrage-Fenster schließt sich, bevor Tasten wieder zählen
 
   // 12) Werkbank und Waffenschmiede: Waffenteile heben die Waffen-Stufe
   await page.keyboard.press('5'); await clickTile(16, 14);
@@ -479,9 +485,11 @@ try {
   while ((await state()).warnings < 1 && Date.now() - tW < 30000) { await sleep(500); await pickIfLevelUp(); }
   check((await state()).warnings >= 1, `Schwarm-Warnung erscheint (${(await state()).warnings})`);
   await page.screenshot({ path: path.join(shots, 'smoke-schicht2-warnung.png') });
-  await sleep(1300);
+  // Spielzeit steht während der Level-up-Auswahl; Flieger sterben schnell, daher den Zähler prüfen
+  const tS = Date.now();
+  while ((await state()).swarmFliers === 0 && Date.now() - tS < 8000) { await sleep(250); await pickIfLevelUp(); }
   s = await state();
-  check(s.kinds.splitterflieger > 0, `Nach der Warnung kommt der Schwarm (${s.kinds.splitterflieger} Flieger)`);
+  check(s.swarmFliers >= 5, `Nach der Warnung kommt der Schwarm (${s.swarmFliers} Flieger)`);
   await page.evaluate(() => window.__tk.spawn('panzerkaefer', 3));
   await sleep(600);
   await page.screenshot({ path: path.join(shots, 'smoke-schicht2.png') });
