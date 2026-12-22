@@ -37,6 +37,13 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - **Mitnehmen:** alle Werkzeuge und Baupläne. Material bleibt zurück. Nach dem Tod beginnt die Insel mit dem mitgebrachten Werkzeug neu.
 - Danach: dritte Insel Vulkan.
 
+## Dritte Insel: Vulkan (Auftrag von Stanis am 2026-12-22, Einzelheiten sind Vorschläge von Claude)
+- Fünf Nächte, höchstens 22,5 Minuten.
+- Lava im Krater, dazu Ausbrüche: Lavabrocken mit gelbem Warnkreis treffen Spieler, Boot und Bauten.
+- Neuer Rohstoff Obsidian (nur mit Spitzhacke), neues Werkzeug Obsidianspeer, neue Kreatur Panzerkrabbe.
+- Wer entkommt, erreicht das Festland. Damit ist der Story-Modus einmal ganz spielbar.
+- **Offen:** Warum das Meer steigt, erklärt das Spiel noch nicht.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

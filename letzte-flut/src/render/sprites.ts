@@ -143,6 +143,36 @@ function thicket(c: Ctx, v: number) {
   if (v === 1) for (const [x, y] of [[-6, -13], [8, -9]]) { oval(c, x, y, 3.4, 3, '#f07fa0'); oval(c, x, y, 1.2, 1.1, '#ffe58a'); }
 }
 
+/** Verkohlter Baum auf der Vulkaninsel, manche mit glimmenden Rissen. */
+function charred(c: Ctx, v: number) {
+  shadow(c, 6, 1, 14, 5);
+  const bark = '#3b3036', light = '#5a4a4c';
+  poly(c, [-6, 3, -3.5, -30, 3, -31, 6, 3], bark);
+  poly(c, [-6, 3, -3.5, -30, -1, -30, -2, 3], light);
+  const arms = [[[-2, -24, -13, -37, -12, -47], [2, -28, 12, -42, 20, -46], [0, -30, 2, -52], [9, -38, 9, -50]],
+    [[1, -20, 13, -31, 15, -44], [-1, -28, -8, -45, -5, -56], [-6, -40, -16, -44], [10, -29, 20, -31]],
+    [[-1, -26, -14, -34, -21, -33], [1, -28, 8, -48, 6, -58], [6, -42, 15, -50], [-10, -32, -13, -45]]][v];
+  for (const a of arms) line(c, a, bark, 3.6);
+  for (const a of arms) line(c, a.map((n) => n - 0.7), light, 1.1);
+  line(c, [0, 0, 2, -9, -1, -16], '#ff8a3c', 1.6);
+  if (v !== 1) line(c, [2, -9, 4, -14], '#ffc75a', 1.1);
+  for (const a of arms.slice(0, 2)) oval(c, a[a.length - 2], a[a.length - 1], 1.5, 1.5, '#ff8a3c');
+}
+
+function obsidian(c: Ctx, v: number, damage: number) {
+  shadow(c, 4, 4, 17, 6);
+  const shard = (x: number, y: number, w: number, h: number, lean: number) => {
+    poly(c, [x - w, y, x - w * 0.7 + lean, y - h * 0.7, x + lean, y - h, x + w * 0.8 + lean, y - h * 0.6, x + w, y], '#2b2140');
+    poly(c, [x - w, y, x - w * 0.7 + lean, y - h * 0.7, x + lean, y - h, x - w * 0.1, y], '#6b57a0');
+    poly(c, [x + lean, y - h, x + w * 0.8 + lean, y - h * 0.6, x + w * 0.35, y - h * 0.35], '#453566');
+    line(c, [x - w * 0.6 + lean, y - h * 0.66, x + lean, y - h], '#cbb8ff', 1.2);
+  };
+  shard(-8, 5, 6, 17 + v * 2, -4);
+  shard(9, 5, 6, 15 + (v % 2) * 5, 4);
+  shard(0, 7, 8, 27 - v * 2, v - 1);
+  if (damage > 0) line(c, [-3, -10, 1, -5, -1, 1], '#f1eaff', 1.4);
+}
+
 function rock(c: Ctx, v: number, damage: number) {
   shadow(c, 4, 3, 17, 6);
   const p = [
@@ -281,12 +311,14 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number) {
 
 const third = (look: number) => Math.min(2, Math.floor(look * 3));
 
-export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean): Sprite {
+export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, volcano = false): Sprite {
   const v = third(look);
+  if (volcano && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v));
   switch (kind) {
     case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v));
     case 'tree': return sprite(`tree${v}`, 64, 72, 32, 62, (c) => tree(c, v));
     case 'giant': return sprite(`giant${v}`, 100, 122, 50, 106, (c) => giant(c, v));
+    case 'obsidian': return sprite(`obsidian${v}${damage > 0}`, 48, 44, 24, 30, (c) => obsidian(c, v, damage));
     case 'thicket': return sprite(`thicket${v}`, 60, 46, 30, 34, (c) => thicket(c, v));
     case 'rock': { const d = damage > 0.5 ? 0.6 : damage > 0 ? 0.3 : 0; return sprite(`rock${v}${d}`, 44, 36, 22, 24, (c) => rock(c, v, d)); }
     case 'fiber': return sprite(`fiber${v}`, 36, 36, 18, 28, (c) => fiber(c, v));
@@ -315,9 +347,10 @@ export function wreckSprite(): Sprite {
 function handle(c: Ctx) { line(c, [-9, 10, 7, -7], '#8a5a34', 3.6); }
 export function toolSprite(tool: ToolId): Sprite {
   return sprite(`tool-${tool}`, 32, 32, 16, 16, (c) => {
-    if (tool === 'spear') {
+    if (tool === 'spear' || tool === 'glass') {
       line(c, [-12, 12, 6, -6], '#8a5a34', 3);
-      poly(c, [3, -7, 13, -13, 7, -3], '#c7cbca');
+      if (tool === 'glass') { poly(c, [1, -8, 8, -14, 15, -15, 14, -8, 8, -1], '#3a2c58'); poly(c, [1, -8, 8, -14, 15, -15, 6, -6], '#a08be0'); }
+      else poly(c, [3, -7, 13, -13, 7, -3], '#c7cbca');
       line(c, [3, -7, 7, -3], '#e8d48a', 3);
       return;
     }
@@ -350,6 +383,8 @@ export function itemSprite(item: Item): Sprite {
       poly(c, [-11, -7, 9, -7, 9, 7, -11, 7], '#6d2f2a'); poly(c, [-11, -7, 9, -7, 9, -3, -11, -3], '#8f4437');
       oval(c, 9, 0, 4, 7, '#e09a72'); oval(c, 9, 0, 2.4, 4.4, '#b9643f'); oval(c, 9, 0, 1, 1.8, '#e09a72');
       c.restore();
+    } else if (item === 'obsidian') {
+      poly(c, [-8, 10, -11, -1, -2, -12, 7, -7, 10, 7, 3, 11], '#2b2140'); poly(c, [-11, -1, -2, -12, 0, 2, -8, 10], '#6b57a0'); poly(c, [-2, -12, 7, -7, 0, 2], '#9a86d8');
     } else if (item === 'stone') {
       poly(c, [-11, 7, -9, -4, 0, -9, 9, -4, 11, 6, 0, 10], '#7d8286'); poly(c, [-9, -4, 0, -9, 9, -4, 1, 0], '#c2c4bd'); poly(c, [1, 0, 9, -4, 11, 6, 0, 10], '#5d6570');
     } else if (item === 'fiber') {

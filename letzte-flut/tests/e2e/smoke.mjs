@@ -135,6 +135,46 @@ try {
   await page.click('text=Zum Menü');
   check(await page.isVisible('text=Neue Strandinsel') && await page.isVisible('text=Neue Dschungelinsel'), 'Im Menü sind beide Inseln wählbar');
   await shot('8-menue');
+
+  // Vulkan: aus dem Dschungel hinüberfahren.
+  await page.click('text=Neue Dschungelinsel');
+  await S(() => {
+    const { game: g, world: w } = window.spiel;
+    g.buildings.push({ id: 6, kind: 'boat', tx: Math.floor(g.player.x) - 1, ty: Math.floor(g.player.y) - 3, hp: 220, stage: 3, stock: {} });
+    g.objects = []; w.tiles = undefined;
+    g.player.y = Math.floor(g.player.y) + 0.0;
+  });
+  await page.keyboard.press('e');
+  await page.click('text=Zur nächsten Insel');
+  check(await S(() => window.spiel.game.islandIndex === 2 && window.spiel.game.tools.includes('spear')), 'Weiter zur Vulkaninsel');
+  await page.waitForTimeout(600);
+  await shot('9-vulkan');
+  await S(() => { Object.assign(window.spiel.game.items, { wood: 60, stone: 40, fiber: 60, obsidian: 14 }); });
+  await page.keyboard.press('3');
+  check(await S(() => window.spiel.game.tools.includes('glass')), 'Obsidianspeer mit Taste 3');
+  await S(() => {
+    const { game: g, world: w } = window.spiel;
+    let y = 40;
+    while (w.island.heights[Math.round(y) * 81 + 40] >= 8.7) y++;
+    g.player.x = 40.5; g.player.y = y + 3.5;
+    g.objects = g.objects.filter((o) => Math.abs(o.tx - 40) > 3 || Math.abs(o.ty - y - 3) > 3);
+    g.objects.push({ id: 901, kind: 'obsidian', tx: 37, ty: y + 2, hits: 0, readyAt: 0, look: 0.1 }, { id: 902, kind: 'obsidian', tx: 38, ty: y + 5, hits: 0, readyAt: 0, look: 0.9 });
+    w.tiles = undefined; w.field = undefined;
+    g.nextBombAt = 1e9;
+    g.bombs = [{ id: 1, x: 42.5, y: y + 5.4, at: g.time + 1.9 }, { id: 2, x: 37.6, y: y + 3.6, at: g.time + 1.35 }];
+  });
+  await page.waitForTimeout(950);
+  await shot('10-ausbruch');
+  await page.waitForTimeout(1300);
+  check(await S(() => window.spiel.game.bombs.length === 0 && window.spiel.game.player.health === 100), 'Lavabrocken landen daneben und verletzen nicht');
+  await S(() => { const g = window.spiel.game; g.time = 495; g.spawned = 99; g.nextBombAt = 1e9; g.crabs = [['brute', 2.6, 0.4], ['frog', 4, -1.5], ['crab', 1.5, 2]].map(([kind, x, y], i) => ({ id: 80 + i, kind, x: g.player.x + x, y: g.player.y + y, hp: kind === 'brute' ? 90 : 26, biteAt: 0, angle: 3, hurtAt: -9, leaving: false })); });
+  await page.waitForTimeout(700);
+  await shot('11-panzerkrabbe');
+  await S(() => { const { game: g, world: w } = window.spiel; g.crabs = []; g.shots = []; g.time = 600; g.buildings = [{ id: 7, kind: 'boat', tx: 39, ty: Math.floor(g.player.y) - 2, hp: 220, stage: 3, stock: {} }]; g.player.y = Math.floor(g.player.y) + 0.5; w.tiles = undefined; });
+  await page.waitForTimeout(200);
+  await page.keyboard.press('e');
+  check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende am Festland');
+  await shot('12-festland');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

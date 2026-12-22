@@ -38,8 +38,8 @@ export function showMenu(p: Profile, resume: (() => void) | null, start: (island
     el('p', 'Du bist auf einer Insel gestrandet, und jede Nacht steigt das Meer. Bau ein Boot, bevor nichts mehr übrig ist.'),
     row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...islands),
     keys(),
-    el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` In den Dschungel nimmst du mit: ${tools}.` : ''}`
-      : 'Zwei Inseln: erst der Strand mit drei Nächten, dann der Dschungel mit vier.', 'klein'),
+    el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}`
+      : 'Drei Inseln bis zum Festland: Strand, Dschungel und Vulkan.', 'klein'),
   );
 }
 
@@ -51,13 +51,13 @@ export function showEnd(g: Game, p: Profile, start: (island: number) => void, me
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   let outlook: string;
   if (won && more) outlook = `Am Horizont liegt die ${ISLAND[ISLANDS[next].id].name}. ${tools ? `Du nimmst mit: ${tools}. ` : ''}Das Material bleibt zurück.`;
-  else if (won) outlook = 'Der Vulkan, die dritte Insel, wird noch gebaut. Bis dahin wartet jedes Mal ein neuer Dschungel auf dich.';
-  else if (g.islandIndex > 0) outlook = 'Du beginnst den Dschungel neu, mit dem mitgebrachten Werkzeug und deinen Bauplänen.';
+  else if (won) outlook = 'Hinter dir versinkt der Vulkan, vor dir liegt festes Land. Du hast alle drei Inseln geschafft!';
+  else if (g.islandIndex > 0) outlook = 'Du beginnst diese Insel neu, mit dem mitgebrachten Werkzeug und deinen Bauplänen.';
   else outlook = p.plans.length ? 'Deine gefundenen Baupläne behältst du.' : 'Tipp: In den Kisten auf der Insel liegen Baupläne, die du für immer behältst.';
   show(
-    el('h2', won ? 'Du bist entkommen!' : 'Untergegangen'),
+    el('h2', won ? (more ? 'Du bist entkommen!' : 'Festland in Sicht!') : 'Untergegangen'),
     el('p', won ? `Dein Boot trägt dich hinaus aufs Meer. Du hast ${score}.` : `${CAUSE[g.cause ?? 'flood']} Du hast ${score}.`),
     el('p', outlook),
-    row([won && more ? 'Zur nächsten Insel' : 'Noch einmal', () => start(won && more ? next : g.islandIndex)], ['Zum Menü', menu]),
+    row([won && more ? 'Zur nächsten Insel' : won ? 'Neue Vulkaninsel' : 'Noch einmal', () => start(won && more ? next : g.islandIndex)], ['Zum Menü', menu]),
   );
 }

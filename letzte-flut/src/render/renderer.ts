@@ -1,7 +1,7 @@
-import { BUILDS, CRAB, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item } from '../logic/balance';
+import { BOMB, BUILDS, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item } from '../logic/balance';
 import { boatOf, centerOf, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
-import { depthAt, hop } from '../logic/sim';
+import { depthAt, hop, statsOf } from '../logic/sim';
 import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { drawCrab, drawFlame, drawFrog, drawPlayer } from './figures';
@@ -22,6 +22,7 @@ export class Renderer {
   private terrain!: Terrain;
   private bits: Bit[] = [];
   private labels: Label[] = [];
+  private scorch: { x: number; y: number; life: number }[] = [];
   private shake = 0;
   private hurtFlash = 0;
   private wobble = new Map<string, number>();
@@ -38,7 +39,18 @@ export class Renderer {
     this.terrain = makeTerrain(world.island);
     this.bits = [];
     this.labels = [];
+    this.scorch = [];
+    this.crater = this.findCrater(world);
     this.cam = { x: game.player.x, y: game.player.y };
+  }
+
+  private crater: { x: number; y: number; r: number } | null = null;
+  private findCrater(w: World) {
+    const lava = w.island.def.lava;
+    if (lava === undefined) return null;
+    let n = 0, x = 0, y = 0;
+    this.terrain.fine.forEach((h, i) => { if (h > lava) { n++; x += i % (MAP * 8); y += Math.floor(i / (MAP * 8)); } });
+    return n ? { x: x / n / 8, y: y / n / 8, r: Math.sqrt(n / Math.PI) / 8 } : null;
   }
 
   resize() {
@@ -71,8 +83,13 @@ export class Renderer {
       } else if (e.type === 'felled') this.burst(e.x, e.y - 0.6, ['#4f9a50', '#7dbb58', '#c69355'], 18, 1.7);
       else if (e.type === 'broken') { this.burst(e.x, e.y, ['#c69355', '#8a5a34', '#b7b8b1'], 16, 1.4); this.shake = 0.25; }
       else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
-      else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
-      else if (e.type === 'splat') this.burst(e.x, e.y, ['#d66ad0', '#8d3f9c'], 9, 0.9);
+      else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      else if (e.type === 'rumble') this.shake = Math.max(this.shake, 0.3);
+      else if (e.type === 'impact') {
+        this.burst(e.x, e.y, e.wet ? ['#eafcf4', '#9fd8d2'] : ['#ff8a3c', '#ffc75a', '#3b3036', '#5a4a4c'], 22, 2.1);
+        if (!e.wet) this.scorch.push({ x: e.x, y: e.y, life: 6 });
+        if (Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < 7) this.shake = 0.35;
+      } else if (e.type === 'splat') this.burst(e.x, e.y, ['#d66ad0', '#8d3f9c'], 9, 0.9);
       else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
       else if (e.type === 'boatDamaged') this.shake = 0.5;
     }
@@ -94,7 +111,21 @@ export class Renderer {
     c.fillStyle = '#567a70';
     c.fillRect(0, 0, W, H);
     c.drawImage(this.terrain.image, X(0), Y(0), MAP * u, MAP * u);
-    this.water.draw(c, this.terrain.fine, sea, clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99, this.calm ? 0 : time, view, X, Y, u, def.look === 'jungle');
+    this.water.draw(c, this.terrain.fine, sea, clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99, this.calm ? 0 : time, view, X, Y, u, def.look, def.lava ?? Infinity);
+
+    this.scorch = this.scorch.filter((s) => (s.life -= dt) > 0);
+    for (const s of this.scorch) {
+      const k = Math.min(1, s.life / 3);
+      c.fillStyle = `rgba(30,18,24,${0.6 * k})`; c.beginPath(); c.ellipse(X(s.x), Y(s.y), u * 0.8, u * 0.5, 0, 0, 7); c.fill();
+      c.fillStyle = `rgba(255,120,50,${Math.max(0, s.life - 3) * 0.25})`; c.beginPath(); c.ellipse(X(s.x), Y(s.y), u * 0.4, u * 0.24, 0, 0, 7); c.fill();
+    }
+    for (const b of g.bombs) {
+      // Warnkreis: Der Rand zeigt den Umkreis, die Füllung die verbleibende Zeit.
+      const t = Math.max(0, Math.min(1, 1 - (b.at - time) / BOMB.warnSeconds)), rx = u * BOMB.radius;
+      c.fillStyle = 'rgba(255,90,40,.22)'; c.beginPath(); c.ellipse(X(b.x), Y(b.y), rx, rx * 0.8, 0, 0, 7); c.fill();
+      c.strokeStyle = '#ffd66e'; c.lineWidth = u * 0.055; c.stroke();
+      c.fillStyle = 'rgba(40,14,20,.6)'; c.beginPath(); c.ellipse(X(b.x), Y(b.y), rx * t, rx * 0.8 * t, 0, 0, 7); c.fill();
+    }
 
     const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
     const list: [number, () => void][] = [];
@@ -104,7 +135,7 @@ export class Renderer {
       const x = o.tx + 0.5, y = o.ty + 0.5;
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${o.tx},${o.ty}`) ?? 0) * 70) * 0.05;
-      const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time);
+      const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look === 'volcano');
       const giant = o.kind === 'giant';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
@@ -152,7 +183,7 @@ export class Renderer {
       }
       list.push([k.y, () => drawCrab(c, X(k.x), Y(k.y + 0.1), u, {
         angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
-        depth: depthAt(g, w, k.x, k.y), health: k.hp / CRAB.hp, id: k.id,
+        depth: depthAt(g, w, k.x, k.y), health: k.hp / statsOf(k.kind).hp, id: k.id, brute: k.kind === 'brute',
       })]);
     }
     for (const s of g.shots) if (seen(s.x, s.y)) list.push([s.y, () => {
@@ -162,7 +193,8 @@ export class Renderer {
       c.fillStyle = own ? '#c2c4bd' : '#e58ae0'; c.beginPath(); c.arc(x - u * 0.03, y - u * 0.04, u * (own ? 0.06 : 0.09), 0, 7); c.fill();
     }]);
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
-    const tool = time - g.slungAt < 0.35 ? 'sling' : g.tools.includes('spear') && (target || !g.tools.includes('axe')) ? 'spear' : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
+    const best = g.tools.includes('glass') ? 'glass' : g.tools.includes('spear') ? 'spear' : null;
+    const tool = time - g.slungAt < 0.35 ? 'sling' : best && (target || !g.tools.includes('axe')) ? best : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
     list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
       facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
@@ -170,6 +202,18 @@ export class Renderer {
     list.sort((a, b) => a[0] - b[0]);
     for (const [, paint] of list) paint();
 
+    for (const b of g.bombs) {
+      const left = b.at - time;
+      if (left > 0.75) continue;
+      const x = X(b.x + left * 3), y = Y(b.y - left * 14);
+      const tail = c.createLinearGradient(x, y, x + left * u, y - u * 2.2);
+      tail.addColorStop(0, 'rgba(255,170,70,.9)'); tail.addColorStop(1, 'rgba(255,90,40,0)');
+      c.strokeStyle = tail; c.lineWidth = u * 0.42; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + u * 0.45, y - u * 2.2); c.stroke();
+      c.fillStyle = '#3b2530'; c.beginPath(); c.arc(x, y, u * 0.34, 0, 7); c.fill();
+      c.fillStyle = '#ff8a3c'; c.beginPath(); c.arc(x + u * 0.07, y + u * 0.08, u * 0.17, 0, 7); c.fill();
+    }
+    if (def.look === 'volcano' && !this.calm) this.drawAsh(performance.now() / 1000, W, H, ox, oy);
     if (ghost) this.drawGhost(g, w, ghost, X, Y);
     this.drawBits(dt, X, Y);
     this.drawNight(g, clock.night, clock.progress, X, Y);
@@ -196,7 +240,7 @@ export class Renderer {
   private facesRock(g: Game) {
     const p = g.player;
     const near = g.objects.filter((o) => o.kind !== 'chest' && Math.hypot(o.tx + 0.5 - p.x - Math.cos(p.facing), o.ty + 0.5 - p.y - Math.sin(p.facing)) < 1);
-    return near.length > 0 && near.every((o) => o.kind === 'rock');
+    return near.length > 0 && near.every((o) => o.kind === 'rock' || o.kind === 'obsidian');
   }
 
   private bar(x: number, y: number, w: number, v: number) {
@@ -263,15 +307,26 @@ export class Renderer {
     };
     hole(g.player.x, g.player.y, 4.2, 0.55);
     for (const b of g.buildings) if (b.kind === 'fire' && !b.out) hole(b.tx + 0.5, b.ty + 0.4, 6.4, 0.95);
+    if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
     c.drawImage(this.dark, 0, 0, W, H);
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
-    const eyes = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})` };
+    const eyes = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})` };
     for (const q of g.crabs) for (const s of [-1, 1]) {
-      const wide = q.kind === 'frog' ? 0.19 : 0.125;
+      const wide = q.kind === 'frog' ? 0.19 : q.kind === 'brute' ? 0.206 : 0.125, up = q.kind === 'brute' ? 0.67 : 0.37;
       c.fillStyle = eyes[q.kind];
       c.beginPath();
-      c.arc(X(q.x + s * wide + Math.cos(q.angle) * 0.1), Y(q.y - 0.37 + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);
+      c.arc(X(q.x + s * wide + Math.cos(q.angle) * 0.1), Y(q.y - up + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);
       c.fill();
+    }
+  }
+
+  /** Ascheflocken, dazwischen ein paar Funken. */
+  private drawAsh(t: number, W: number, H: number, ox: number, oy: number) {
+    const c = this.c, u = this.unit, wrap = (v: number, m: number) => ((v % m) + m) % m;
+    for (let i = 0; i < 70; i++) {
+      const x = wrap(i * 397 + t * u * (0.25 + (i % 5) * 0.06) + ox * 0.9, W), y = wrap(i * 211 + t * u * (0.5 + (i % 7) * 0.09) + oy * 0.9, H);
+      c.fillStyle = i % 9 === 0 ? 'rgba(255,150,70,.85)' : 'rgba(196,186,190,.38)';
+      c.fillRect(x + Math.sin(t * 1.3 + i) * u * 0.15, y, u * (0.04 + (i % 3) * 0.018), u * 0.045);
     }
   }
 

@@ -25,14 +25,14 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   }
   const tool = () => {
     const wide = p.swing >= 0 ? (p.swing < 0.35 ? -1.3 + p.swing * 6 : 0.8 - (p.swing - 0.35) * 1.2) : 0.5;
-    const a = p.facing + ((p.tool === 'spear' || p.tool === 'sling') ? 0 : wide * (fx < 0 ? -1 : 1));
-    const reach = p.tool === 'spear' ? 9 + (p.swing >= 0 ? Math.sin(p.swing * Math.PI) * 13 : 0) : 11;
+    const a = p.facing + ((p.tool === 'spear' || p.tool === 'glass' || p.tool === 'sling') ? 0 : wide * (fx < 0 ? -1 : 1));
+    const reach = p.tool === 'spear' || p.tool === 'glass' ? 9 + (p.swing >= 0 ? Math.sin(p.swing * Math.PI) * 13 : 0) : 11;
     const hx = Math.cos(a) * reach, hy = Math.sin(a) * reach * 0.75 - 13;
     c.strokeStyle = skin; c.lineWidth = 4; c.lineCap = 'round';
     c.beginPath(); c.moveTo(fx * 4, -15); c.lineTo(hx, hy); c.stroke();
     if (p.tool) {
       const s = toolSprite(p.tool);
-      c.save(); c.translate(hx, hy); c.rotate(a + Math.PI / 4 + (p.tool === 'spear' ? 0 : -0.2));
+      c.save(); c.translate(hx, hy); c.rotate(a + Math.PI / 4 + (p.tool === 'spear' || p.tool === 'glass' ? 0 : -0.2));
       c.drawImage(s.image, -s.ax + 5, -s.ay - 5, s.w, s.h);
       c.restore();
     }
@@ -62,13 +62,15 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   }
 }
 
-export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: { angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number }) {
+export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: { angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number; brute?: boolean }) {
   const k = unit / U, t = o.time * 16 + o.id;
   c.save();
   c.translate(x, y);
-  c.scale(k, k);
+  // Die Panzerkrabbe ist dieselbe Figur in groß, mit dunklem Panzer und glühenden Rissen.
+  const size = o.brute ? 1.65 : 1;
+  c.scale(k * size, k * size);
   if (o.depth < 0.35) oval(c, 1, 4, 15, 6, 'rgba(18,40,48,.32)');
-  const col = o.hurt ? '#fff3ea' : '#e4573d', dark = o.hurt ? '#ffd9c2' : '#a92f2b';
+  const col = o.hurt ? '#fff3ea' : o.brute ? '#4b4050' : '#e4573d', dark = o.hurt ? '#ffd9c2' : o.brute ? '#2b232f' : '#a92f2b';
   c.lineCap = 'round';
   if (o.depth < 0.35) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
     const lift = Math.sin(t + i * 2.1 + (s > 0 ? 1.5 : 0)) * 2.4;
@@ -88,7 +90,12 @@ export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: { angle:
   if (fy < 0) claws();
   oval(c, 0, -3, 12, 8.6, dark);
   oval(c, 0, -5, 12, 8, col);
-  oval(c, -3, -8, 6, 2.8, o.hurt ? '#fff' : '#ff8a66');
+  oval(c, -3, -8, 6, 2.8, o.hurt ? '#fff' : o.brute ? '#6d5f72' : '#ff8a66');
+  if (o.brute) {
+    c.strokeStyle = '#ff8a3c'; c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(-9, -4); c.lineTo(-4, -6); c.lineTo(-1, -2); c.lineTo(4, -5); c.lineTo(9, -3); c.moveTo(-1, -2); c.lineTo(0, 2); c.stroke();
+    for (const s of [-7, 0, 7]) poly(c, [s - 2.4, -10, s, -15 - (s === 0 ? 1 : 0), s + 2.4, -10], '#2b232f');
+  }
   for (const [dx, dy] of [[-6, -3], [5, -2], [1, -5], [7, -6]]) oval(c, dx, dy, 1.1, 0.9, dark);
   for (const s of [-1, 1]) {
     c.strokeStyle = dark; c.lineWidth = 1.8;

@@ -2,10 +2,11 @@ import type { BuildId, Item, ToolId } from '../logic/balance';
 import type { PlaceProblem } from '../logic/actions';
 import type { LossCause } from '../logic/state';
 
-export const ITEM: Record<Item, string> = { wood: 'Holz', stone: 'Stein', fiber: 'Fasern', berry: 'Beeren', meat: 'Fleisch', wreck: 'Wrackteile', hardwood: 'Hartholz' };
+export const ITEM: Record<Item, string> = { wood: 'Holz', stone: 'Stein', fiber: 'Fasern', berry: 'Beeren', meat: 'Fleisch', wreck: 'Wrackteile', hardwood: 'Hartholz', obsidian: 'Obsidian' };
 export const TOOL: Record<ToolId, { name: string; info: string }> = {
   axe: { name: 'Steinaxt', info: 'Bäume fallen doppelt so schnell.' },
   pick: { name: 'Spitzhacke', info: 'Felsen brechen doppelt so schnell.' },
+  glass: { name: 'Obsidianspeer', info: 'Fast doppelt so viel Schaden wie der Speer. Gut gegen Panzerkrabben.' },
   sling: { name: 'Schleuder', info: 'Q schießt einen Stein zur Maus. Trifft Frösche auf Abstand.' },
   spear: { name: 'Speer', info: 'Mehr Schaden und mehr Reichweite gegen Krabben.' },
 };
@@ -30,6 +31,7 @@ export const CAUSE: Record<LossCause, string> = {
   flood: 'Die letzte Flut hat die Insel verschluckt.',
   swim: 'Die Strömung hat dich mitgerissen.',
   crab: 'Die Kreaturen aus dem Meer waren stärker.',
+  lava: 'Ein Lavabrocken hat dich erwischt.',
   hunger: 'Du bist verhungert.',
 };
 export const TEXT = {
@@ -39,13 +41,14 @@ export const TEXT = {
   lastFloodIn: (t: string) => `Letzte Flut in ${t}`,
   nightLeft: (t: string) => `Morgen in ${t}`,
   sinking: (t: string) => `Untergang in ${t}`,
-  nightToast: (n: number, last: boolean, frogs: boolean) =>
+  nightToast: (n: number, last: boolean, frogs: boolean, brutes: boolean) =>
     last ? 'Die letzte Flut. Diesmal geht die ganze Insel unter!'
+      : brutes && n === 1 ? 'Jetzt kommen Panzerkrabben. Sie reißen Mauern ein, und Feuer bremst sie nicht.'
       : n > 0 ? 'Die nächste Flut kommt höher, mit mehr Angreifern.'
         : frogs ? 'Das Meer steigt. Achtung, Spuckfrösche! Mauern fangen ihre Spucke ab.' : 'Das Meer steigt. Flutkrabben kommen an Land.',
   dayToast: 'Geschafft, die Angreifer ziehen ab. Das Wasser bleibt.',
-  arrive: 'Ein Riff hat dein Boot zerschlagen. Für das neue brauchst du Hartholz von den Urwaldriesen.',
-  needAxe: 'Für den Urwaldriesen brauchst du eine Steinaxt.',
+  arrive: ['', 'Ein Riff hat dein Boot zerschlagen. Für das neue brauchst du Hartholz von den Urwaldriesen.', 'Der Vulkan hat dein Boot in Brand gesetzt. Weich den Lavabrocken aus: Ein gelber Kreis warnt dich.'],
+  needTool: (tool: string) => (tool === 'pick' ? 'Für Obsidian brauchst du eine Spitzhacke.' : 'Für den Urwaldriesen brauchst du eine Steinaxt.'),
   wreck: (n: number) => `${n} Wrackteile sind am Ufer angespült. Du brauchst sie fürs Boot.`,
   plan: (name: string) => `Bauplan gefunden: ${name}. Den behältst du für immer.`,
   planKnown: 'Diesen Bauplan kennst du schon. In der Kiste lag Material.',
@@ -62,12 +65,15 @@ export const PROMPT = {
 export const ISLAND: Record<string, { name: string; again: string }> = {
   strand: { name: 'Strandinsel', again: 'Neue Strandinsel' },
   dschungel: { name: 'Dschungelinsel', again: 'Neue Dschungelinsel' },
+  vulkan: { name: 'Vulkaninsel', again: 'Neue Vulkaninsel' },
 };
 export const GOAL = {
   wood: 'Schlag einen Baum: Linksklick gedrückt halten.',
   tool: 'Sammle 3 Holz und 2 Steine und mach eine Steinaxt (Taste 1).',
   boat: 'Bau ein Bootsgerüst weit oben (Taste 7).',
   hullHard: 'Fäll Urwaldriesen für Hartholz und bring es mit Holz zum Boot.',
+  hullGlass: 'Hol Obsidian vom Krater und bring es mit Holz zum Boot.',
+  pick: 'Mach eine Spitzhacke (Taste 2). Ohne sie bekommst du kein Obsidian.',
   axe: 'Mach eine Steinaxt (Taste 1). Ohne sie fällst du keinen Urwaldriesen.',
   hull: 'Bring Holz und Stein zum Boot und drück E.',
   protect: 'Schütze das Boot mit Palisaden und Feuer. Morgen früh liegen Wrackteile am Ufer.',

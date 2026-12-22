@@ -7,7 +7,7 @@ import { clearGame, loadGame, loadProfile, recordEscape, saveGame, saveProfile, 
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
 import { Renderer } from './render/renderer';
 import { Sound } from './audio';
-import { $, Hud, SLOTS, type Slot } from './ui/hud';
+import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
 import { hidePanel, showEnd, showMenu, showPause } from './ui/panel';
 import { BUILD, TEXT } from './texts/de';
 
@@ -53,7 +53,7 @@ function startNew(island: number) {
   axeHintAt = -9;
   use(n.game, n.world);
   play();
-  if (island === 1) hud.toast(TEXT.arrive);
+  if (TEXT.arrive[island]) hud.toast(TEXT.arrive[island]);
 }
 function menu() {
   mode = 'menu';
@@ -86,7 +86,7 @@ function handle(events: GameEvent[]) {
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
-      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1, world.island.def.frogs[e.index] > 0), true); sound.setSea(1); break;
+      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1, world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
@@ -94,7 +94,7 @@ function handle(events: GameEvent[]) {
         profile.plans = game.plans.filter((p) => p === 'wall' || p === 'trap');
         saveProfile(store, profile);
         break;
-      case 'needAxe': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needAxe); } break;
+      case 'needTool': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needTool(e.tool)); } break;
       case 'supplies': hud.toast(TEXT.supplies); break;
       case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
       case 'boatDamaged': hud.toast(TEXT.leak, true); break;
@@ -104,9 +104,8 @@ function handle(events: GameEvent[]) {
   }
 }
 
-function chooseSlot(s: Slot) {
-  if (mode !== 'play') return;
-  if (s.tool === 'sling' && game.islandIndex === 0) return;
+function chooseSlot(s: Slot | undefined) {
+  if (mode !== 'play' || !s) return;
   if (s.tool) { building = null; handle(craft(game, s.tool)); return; }
   building = building === s.build ? null : s.build!;
 }
@@ -144,7 +143,7 @@ addEventListener('keydown', (e) => {
   keys.add(e.code);
   if (e.repeat) return;
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
-  if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]))!);
+  if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
   else if (e.code === 'KeyE') handle(interact(game, world));
   else if (e.code === 'KeyF') handle(eat(game));
 });

@@ -18,14 +18,24 @@ function icon(s: Sprite, size = 80): HTMLCanvasElement {
   return c;
 }
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
-const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'wreck', 'berry', 'meat'];
+const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'berry', 'meat'];
 
 export type Slot = { key: number; tool: ToolId; build?: undefined } | { key: number; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
   ...TOOL_ORDER.map((tool, i) => ({ key: i + 1, tool })),
   ...BUILD_ORDER.map((build, i) => ({ key: i + 1 + TOOL_ORDER.length, build })),
   { key: 0, tool: 'sling' },
+  // Liegt auf derselben Taste wie der Speer und löst ihn ab, siehe slotShown.
+  { key: 3, tool: 'glass' },
 ];
+
+/** Welche Plätze es auf dieser Insel gibt. */
+export function slotShown(g: Game, s: Slot): boolean {
+  const glass = g.tools.includes('glass') || (g.tools.includes('spear') && g.islandIndex >= 2);
+  if (s.tool === 'sling') return g.islandIndex > 0 || g.tools.includes('sling');
+  if (s.tool === 'glass') return glass;
+  return s.tool !== 'spear' || !glass;
+}
 
 export class Hud {
   private slots: { slot: Slot; el: HTMLElement; costs: [Item, number, HTMLElement][] }[] = [];
@@ -59,7 +69,8 @@ export class Hud {
       el.append(key, picture, costs, tip);
       el.onmousedown = (e) => e.preventDefault();
       el.onclick = () => onSlot(slot);
-      $('leiste').append(el);
+      if (slot.tool === 'glass') $('leiste').children[TOOL_ORDER.length - 1].after(el);
+      else $('leiste').append(el);
       this.slots.push({ slot, el, costs: marks });
     }
     for (const i of ITEMS) {
@@ -107,10 +118,11 @@ export class Hud {
     if (boat && boat.stage! >= boatStages(g).length) return GOAL.sail;
     if (night) return GOAL.night;
     if (!g.tools.length && !boat) return g.items.wood < 3 ? GOAL.wood : GOAL.tool;
-    const jungle = g.islandIndex === 1;
+    const jungle = g.islandIndex === 1, volcano = g.islandIndex === 2;
+    if (volcano && !g.tools.includes('pick')) return GOAL.pick;
     if (jungle && !g.tools.includes('axe')) return GOAL.axe;
     if (!boat) return GOAL.boat;
-    if (boat.stage === 0) return jungle ? GOAL.hullHard : GOAL.hull;
+    if (boat.stage === 0) return jungle ? GOAL.hullHard : volcano ? GOAL.hullGlass : GOAL.hull;
     const parts = missing(g, boat).wreck ?? 0;
     if (parts > g.items.wreck) return g.drops.some((d) => d.item === 'wreck') ? GOAL.wreck : GOAL.protect;
     return GOAL.finish;
@@ -148,11 +160,12 @@ export class Hud {
       if (s.value.data !== v) s.value.data = v;
     }
     this.stock.get('wreck')!.box.hidden = g.items.wreck === 0;
-    this.stock.get('hardwood')!.box.hidden = g.items.hardwood === 0 && g.islandIndex === 0;
+    this.stock.get('hardwood')!.box.hidden = g.items.hardwood === 0 && g.islandIndex !== 1;
+    this.stock.get('obsidian')!.box.hidden = g.items.obsidian === 0 && g.islandIndex !== 2;
     this.stock.get('meat')!.box.hidden = g.items.meat === 0;
 
     for (const { slot, el, costs } of this.slots) {
-      if (slot.tool === 'sling') el.hidden = g.islandIndex === 0 && !g.tools.includes('sling');
+      el.hidden = !slotShown(g, slot);
       const have = slot.tool ? g.tools.includes(slot.tool) : slot.build === 'boat' && !!boatOf(g);
       const locked = !!slot.build && !known(g, slot.build);
       const poor = !have && costs.some(([i, n]) => g.items[i] < n);

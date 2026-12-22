@@ -85,8 +85,10 @@ export class Sound {
         case 'day': [330, 415, 494, 659].forEach((f, i) => this.tone(f, f, 0.4, 'sine', 0.2, i * 0.14)); break;
         case 'sling': this.puff(2200, 0.1, 0.25); this.tone(300, 620, 0.08, 'triangle', 0.18); break;
         case 'spit': this.tone(150, 330, 0.16, 'sine', 0.35); this.puff(800, 0.1, 0.2); break;
+        case 'rumble': this.tone(62, 38, 1.4, 'triangle', 0.5); this.puff(90, 1.3, 0.9); break;
+        case 'impact': this.puff(e.wet ? 1600 : 240, 0.45, 0.8); this.tone(95, 35, 0.4, 'triangle', 0.5); break;
         case 'splat': this.puff(600, 0.14, 0.35, 2); break;
-        case 'needAxe': this.tone(150, 130, 0.12, 'square', 0.08); break;
+        case 'needTool': this.tone(150, 130, 0.12, 'square', 0.08); break;
         case 'fireOut': this.puff(4200, 0.7, 0.35); break;
       }
     }
