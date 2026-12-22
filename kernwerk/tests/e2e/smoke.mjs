@@ -133,6 +133,38 @@ await seite.keyboard.press('Escape');
 assert.equal(await seite.isVisible('#store'), true);
 assert.deepEqual(fehler, []);
 }
+// Startrampe beladen, Sternenkarte öffnen und zu einem Planeten fliegen
+const voll = () => lies(() => { const f = kernwerk.fabrik; for (const p in f.lager) f.lager[p] = 9000; f.kernZeit ??= 1; f.tiefe = 60; });
+const fliege = async (ziel) => {
+  await voll();
+  await seite.waitForTimeout(400);
+  await lies(() => { const f = kernwerk.fabrik; let g; for (let y = 1; y < 26 && !g; y++) for (let x = 14; x < 30 && !g; x++) g = f.baue('rampe', x, y); window.rampe = g; kernwerk.ansicht.landung = 0; kernwerk.kamera.springe({ x: g.x + 1, y: g.y + 1, d: 25, gier: 0, neig: 1.5 }); });
+  await seite.waitForTimeout(350);
+  const [x, y] = await lies(() => kernwerk.kamera.pixel(window.rampe.x + 1, window.rampe.y + 1));
+  await seite.mouse.click(x, y);
+  await seite.click('#iwahl .laden');
+  assert.match(await seite.textContent('#iz'), /Startbereit/);
+  await seite.keyboard.press('m');
+  await seite.click(`[data-ort=${ziel}]`);
+  await seite.waitForTimeout(400);
+  await knips(`karte-${ziel}.png`);
+  await seite.click('#slos');
+  await seite.waitForFunction((z) => kernwerk.fabrik.id === z, ziel, { timeout: 10000 });
+  await seite.waitForTimeout(200);
+  assert.equal(await seite.isVisible('#sterne'), false);
+  assert.ok(await lies(() => kernwerk.fabrik.lager.motor) >= 20);
+};
+/** Stellt die eigenen Gebäude des Planeten auf das erste passende Feld. */
+const eigene = async (typen) => {
+  await voll();
+  const fehlt = await lies((typen) => {
+    const f = kernwerk.fabrik;
+    for (const t of [...typen, 'ponton']) f.forschung[t] = 1;
+    f.neueWerte();
+    return typen.filter((t) => { for (let y = 1; y < 26; y++) for (let x = 1; x < 42; x++) { const g = f.baue(t, x, y); if (g) { g.eingang = { erz: 4, eis: 4 }; return false; } } return true; });
+  }, typen);
+  assert.deepEqual(fehlt, []);
+};
 if (teil === 'reise') {
 await seite.click('[data-planet=eis]');
 // Forschung, Leistung und Einstellungen mit der Maus
@@ -183,39 +215,7 @@ await blick(22, 11);
 await seite.mouse.click(...(await pixel('eis', 29, 10)));
 await seite.waitForTimeout(250);
 await knips('neubauten.png');
-// Startrampe beladen, Sternenkarte öffnen und zu jedem Planeten fliegen
 await seite.keyboard.press('Escape');
-const voll = () => lies(() => { const f = kernwerk.fabrik; for (const p in f.lager) f.lager[p] = 9000; f.kernZeit ??= 1; f.tiefe = 60; });
-const fliege = async (ziel) => {
-  await voll();
-  await seite.waitForTimeout(400);
-  await lies(() => { const f = kernwerk.fabrik; let g; for (let y = 1; y < 26 && !g; y++) for (let x = 14; x < 30 && !g; x++) g = f.baue('rampe', x, y); window.rampe = g; kernwerk.ansicht.landung = 0; kernwerk.kamera.springe({ x: g.x + 1, y: g.y + 1, d: 25, gier: 0, neig: 1.5 }); });
-  await seite.waitForTimeout(350);
-  const [x, y] = await lies(() => kernwerk.kamera.pixel(window.rampe.x + 1, window.rampe.y + 1));
-  await seite.mouse.click(x, y);
-  await seite.click('#iwahl .laden');
-  assert.match(await seite.textContent('#iz'), /Startbereit/);
-  await seite.keyboard.press('m');
-  await seite.click(`[data-ort=${ziel}]`);
-  await seite.waitForTimeout(400);
-  await knips(`karte-${ziel}.png`);
-  await seite.click('#slos');
-  await seite.waitForFunction((z) => kernwerk.fabrik.id === z, ziel, { timeout: 10000 });
-  await seite.waitForTimeout(200);
-  assert.equal(await seite.isVisible('#sterne'), false);
-  assert.equal(await lies(() => kernwerk.fabrik.lager.motor), 20);
-};
-/** Stellt die eigenen Gebäude des Planeten auf das erste passende Feld. */
-const eigene = async (typen) => {
-  await voll();
-  const fehlt = await lies((typen) => {
-    const f = kernwerk.fabrik;
-    for (const t of [...typen, 'ponton']) f.forschung[t] = 1;
-    f.neueWerte();
-    return typen.filter((t) => { for (let y = 1; y < 26; y++) for (let x = 1; x < 42; x++) { const g = f.baue(t, x, y); if (g) { g.eingang = { erz: 4, eis: 4 }; return false; } } return true; });
-  }, typen);
-  assert.deepEqual(fehlt, []);
-};
 await fliege('wueste');
 await knips('wueste.png');
 await eigene(['turm', 'sandpumpe', 'sonnenofen']);
@@ -252,13 +252,13 @@ for (let i = 0; i < 11; i++) { await seite.waitForFunction(() => !document.query
 await seite.waitForTimeout(300);
 await knips('tor-fertig.png');
 await seite.click('#slos');
-await seite.click('[data-ort=salz]');
+await seite.click('[data-ort=pilz]');
 await seite.click('#slos');
-await seite.waitForFunction(() => kernwerk.fabrik.ort === 'salz2', null, { timeout: 10000 });
+await seite.waitForFunction(() => kernwerk.fabrik.ort === 'pilz2', null, { timeout: 10000 });
 // Neu laden: alle fünf Planeten sind noch da, und man landet wieder dort, wo man war
 await seite.reload();
 await bereit();
-assert.deepEqual(await lies(() => [kernwerk.fabrik.ort, kernwerk.reise.fabriken.length, kernwerk.reise.system]), ['salz2', 5, 2]);
+assert.deepEqual(await lies(() => [kernwerk.fabrik.ort, kernwerk.reise.fabriken.length, kernwerk.reise.system]), ['pilz2', 5, 2]);
 await seite.keyboard.press('m');
 await seite.click('#systeme button:nth-child(1)');
 await seite.click('[data-ort=eis]');
@@ -282,10 +282,86 @@ await seite.waitForTimeout(300);
 await knips('masten-geschenkt.png');
 assert.deepEqual(fehler, []);
 }
+if (teil === 'huelle') {
+// Vier Kerne und ein fertiges Tor, damit das zweite Sonnensystem offen ist
+await seite.click('[data-planet=eis]');
+await lies(() => { const r = kernwerk.reise; for (const id of ['lava', 'wueste', 'salz']) r.fabriken.push(new kernwerk.Fabrik(id, 1)); for (const f of r.fabriken) f.kernZeit = 1; r.tor = 12; });
+await seite.keyboard.press('m');
+await seite.click('[data-ort=tor]');
+await seite.click('#slos');
+await seite.click('[data-ort=pilz]');
+await seite.click('#slos');
+await seite.waitForFunction(() => kernwerk.fabrik.ort === 'pilz2', null, { timeout: 10000 });
+await eigene(['bio', 'moorpumpe', 'brutkammer', 'pilzfarm', 'grossmast', 'rohrfabrik', 'schmiede', 'empfaenger', 'antimaterie']);
+await seite.keyboard.press('f');
+assert.equal(await seite.locator('.aeste').first().locator('> *').count(), 5, 'der Ast Sterne ist da');
+await seite.waitForTimeout(300);
+await knips('forschung-sterne.png');
+await seite.keyboard.press('Escape');
+for (const [id, typen] of [['kristall', ['resonator', 'kluftbagger', 'prismenschmelze', 'prismenturm']], ['sturm', ['blitz', 'quecksilberpumpe', 'lichtbogen', 'sturmturbine']], ['ruinen', ['plasma', 'nanopumpe', 'replikator', 'nullpunkt']]]) {
+  await fliege(id);
+  await eigene(typen);
+  await blick(20, 14, 30);
+  await seite.waitForTimeout(300);
+  await knips(`${id}.png`);
+}
+// Das Sonnenkatapult schießt Bauteile zur Hülle
+await voll();
+await lies(() => { const r = kernwerk.reise, f = kernwerk.fabrik; for (const g of r.fabriken) g.kernZeit ??= 1; Object.defineProperty(f, 'kernStrom', { get: () => 900 }); f.forschung.katapult = 1; f.neueWerte(); let g; for (let y = 1; y < 26 && !g; y++) for (let x = 6; x < 40 && !g; x++) g = f.baue('katapult', x, y); if (!g) throw new Error('kein Platz'); g.eingang[f.anderer.bedarf ?? 'lichtsegel'] = 20; f.baue('mast', g.x - 1, g.y - 1) ?? f.baue('mast', g.x + 3, g.y); f.baue('kraft', g.x, g.y + 4) ?? f.baue('kraft', g.x, g.y - 3); r.geladen = 0; window.k = g; });
+await seite.waitForFunction(() => { const f = kernwerk.fabrik; if (f.anderer.bedarf) window.k.eingang[f.anderer.bedarf] = 20; return kernwerk.reise.geladen > 0; }, null, { timeout: 15000 });
+await seite.keyboard.press('m');
+await seite.click('[data-ort=tor]');
+assert.equal(await seite.textContent('#slos'), 'Die Katapulte schießen von selbst');
+await seite.waitForTimeout(300);
+await knips('huelle.png');
+await lies(() => { kernwerk.reise.tor = 18; });
+await seite.waitForFunction(() => document.querySelector('#slos').textContent === 'Zum nächsten Stern fliegen');
+await seite.click('#slos');
+await seite.click('[data-ort=lava]');
+await seite.click('#slos');
+await seite.waitForFunction(() => kernwerk.fabrik.ort === 'lava3', null, { timeout: 10000 });
+await seite.reload();
+await bereit();
+assert.deepEqual(await lies(() => [kernwerk.fabrik.ort, kernwerk.reise.fabriken.length, kernwerk.reise.system]), ['lava3', 9, 3]);
+assert.deepEqual(fehler, []);
+}
+if (teil === 'probe') {
+// Probeflug vom Startbildschirm aus und wieder zurück zur Auswahl
+await seite.click('#probestart');
+assert.equal(await lies(() => kernwerk.fabrik.ort), 'pilz2');
+await lies(() => { kernwerk.ansicht.landung = 0; });
+await seite.waitForTimeout(1500);
+await knips('probe.png');
+assert.equal(await lies(() => Object.keys(localStorage).filter((k) => k.startsWith('kernwerk.')).length), 0, 'der Probeflug wird nicht gespeichert');
+await seite.keyboard.press('m');
+await seite.click('[data-ort=sturm]');
+await seite.click('#slos');
+assert.equal(await lies(() => kernwerk.fabrik.ort), 'sturm2');
+await seite.keyboard.press('o');
+await seite.waitForTimeout(200);
+await knips('probe-einstellungen.png');
+await seite.click('#probe');
+assert.equal(await seite.isVisible('#pick'), true);
+// Aus dem eigenen Spiel heraus: Danach ist es noch genau so da
+await seite.click('[data-planet=eis]');
+await lies(() => { kernwerk.fabrik.lager.motor = 777; });
+await seite.keyboard.press('o');
+await seite.click('#probe');
+await seite.waitForTimeout(800);
+await seite.keyboard.press('o');
+await seite.click('#probe');
+assert.deepEqual(await lies(() => [kernwerk.fabrik.ort, kernwerk.reise.system, kernwerk.fabrik.lager.motor]), ['eis', 1, 777]);
+await seite.keyboard.press('o');
+await seite.click('#probe');
+await seite.reload();
+await bereit();
+assert.deepEqual(await lies(() => [kernwerk.fabrik.ort, kernwerk.fabrik.lager.motor]), ['eis', 777]);
+assert.deepEqual(fehler, []);
+}
 assert.deepEqual(fehler, []);
 console.log(`${teil}: bestanden`);
 }
-const teile = process.argv.length > 2 ? process.argv.slice(2) : ['eis', 'lava', 'gelaende', 'reise'];
+const teile = process.argv.length > 2 ? process.argv.slice(2) : ['eis', 'lava', 'gelaende', 'reise', 'huelle', 'probe'];
 const ergebnis = await Promise.allSettled(teile.map(spiele));
 await browser.close();
 server.close();

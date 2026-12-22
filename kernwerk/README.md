@@ -2,7 +2,9 @@
 
 Fabrikspiel in 3D für den PC-Browser, in Richtung Dyson Sphere Program. Du landest auf einem runden Planeten, baust rundherum eine Fabrik und bohrst einen Schacht bis zum Kern. Konzept: `docs/superpowers/specs/2026-12-22-kernwerk-design.md`, Umbau auf 3D: `docs/superpowers/specs/2026-12-22-kernwerk-3d-design.md`.
 
-**Stand: spielbar mit vier Planeten, Sternenkarte und Sternentor.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Alle Planeten laufen gleichzeitig. Zwei Bäume (52 Forschungen je Planet, 39 davon gelten überall; 12 Maschinen mit je zehn Leistungsstufen), 10 Bauteile, 25 freiwillige Meilensteine, danach endlos durch neue Sonnensysteme. Jeder Planet hat 300 × 68 Felder. Berge lassen sich abtragen (bringt Gestein), Wasser, Lava und Treibsand mit Beton schließen (kostet Gestein). Zehn Wracks liegen verstreut, ab und zu schlägt ein Meteorit ein. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern nach etwa 35 Minuten Spielzeit.
+**Stand: spielbar mit acht Planeten, Sternentor und Sternenhülle.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Hinter dem Sternentor liegen Pilz-, Kristall-, Sturm- und Ruinenplanet mit eigenen Erzen, Maschinen und Kraftwerken. Dort schießen Sonnenkatapulte Bauteile zu einer Hülle aus 18 Segeln um die Sonne. Danach wechseln sich Systeme mit Tor und mit Hülle endlos ab. Alle Planeten laufen gleichzeitig. Zwei Bäume (65 Forschungen je Planet; der Ast „Sterne“ erscheint hinter dem Tor), 13 Bauteile, 33 freiwillige Meilensteine. Jeder Planet hat 300 × 68 Felder. Berge lassen sich abtragen (bringt Gestein), Wasser, Lava und Treibsand mit Beton schließen (kostet Gestein). Zehn Wracks liegen verstreut, ab und zu schlägt ein Meteorit ein. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern.
+
+Der **Probeflug** (Startbildschirm oder Einstellungen) zeigt die vier Planeten hinter dem Tor sofort, mit allem erforscht. Er wird nie gespeichert und lässt das eigene Spiel unverändert.
 
 ## Steuerung
 
@@ -11,7 +13,7 @@ Fabrikspiel in 3D für den PC-Browser, in Richtung Dyson Sphere Program. Du land
 | 1 – 9 | Gebäude der gewählten Gruppe wählen |
 | Q / E | Gruppe der Bauleiste wechseln |
 | F | Forschung, Leistung und Meilensteine |
-| M | Sternenkarte: Planet wechseln, weiterfliegen, Sternentor bauen |
+| M | Sternenkarte: Planet wechseln, weiterfliegen, Sternentor und Sternenhülle |
 | Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen, auch direkt von einer Maschine aus |
 | Rechtsklick (mit Auswahl) oder X | abreißen, Kosten kommen voll zurück |
 | R | Band, Tunnel oder Filter drehen |
@@ -34,19 +36,19 @@ Beim ersten Start steht die Qualität auf Automatisch: Ruckelt das Bild, geht si
 
 - `src/daten.ts`: alle Zahlen und Texte
 - `src/forschung.ts`, `src/meilensteine.ts`: beide Bäume, alle Kosten und Wirkungen, Meilensteine
-- `src/karte.ts`, `src/fabrik.ts` (ein Planet), `src/reise.ts` (alle Planeten, Flug, Fracht, Boni, Sternentor), `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
+- `src/karte.ts`, `src/fabrik.ts` (ein Planet), `src/reise.ts` (alle Planeten, Flug, Fracht, Boni, Sternentor, Sternenhülle), `src/probe.ts` (Probeflug), `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
 - `src/welt/`: alles in 3D mit three.js
   - `buehne.ts`: Bild, Umgebungsschatten, Leuchten, die drei Stile; `kamera.ts`: Blick rund um den Planeten
   - `gelaende.ts`, `stoff.ts`, `himmel.ts`, `texturen.ts`: Boden, Wasser, Licht nach Ort auf der Kugel, Luft
-  - `former.ts`, `modelle.ts`, `natur.ts`: Gebäude, Waren und Zierde, aus Grundkörpern gebaut, mit Animation
-  - `ansicht.ts`, `schar.ts`, `effekte.ts`: Bild eines Planeten samt Fabrik; `weltall.ts`: Startbildschirm, Sternenkarte, Kernansicht; `fotos.ts`: Bilder für Bauleiste und Forschung
+  - `former.ts`, `bauteile.ts`, `modelle.ts`, `neubau.ts`, `natur.ts`: Gebäude, Waren und Zierde, aus Grundkörpern gebaut, mit Animation
+  - `ansicht.ts`, `schar.ts`, `effekte.ts`: Bild eines Planeten samt Fabrik; `weltall.ts`: Startbildschirm, Sternenkarte, Kernansicht; `sternenhuelle.ts`: Sonne mit Hülle; `fotos.ts`: Bilder für Bauleiste und Forschung
 - `src/texturen/`: Kacheln, erzeugt von `werkzeug/texturen.py` (braucht numpy, scipy, pillow)
 - `src/ton.ts`: Geräusche und Musik, im Browser erzeugt; `src/uebersicht.ts`: kleine Karte; `src/einstellungen.ts`
 - `src/figuren.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`: gezeichnete Symbole und das Bullauge
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
-- `src/sternenkarte.ts`: Vollbild mit Planeten und Sternentor
+- `src/sternenkarte.ts`: Vollbild mit Planeten, Sternentor und Sternenhülle
 - `src/main.ts`: Bedienung und Spielschleife
 
 ## Befehle
 
-`npm run dev` startet lokal, `npm test` prüft die Regeln. `npm run build:artifact` baut die Fassung für den Link, danach spielt `npm run smoke` sie mit echter Maus im Browser an, in vier Teilen zugleich (einzeln: `npm run smoke -- eis`).
+`npm run dev` startet lokal, `npm test` prüft die Regeln. `npm run build:artifact` baut die Fassung für den Link, danach spielt `npm run smoke` sie mit echter Maus im Browser an, in sechs Teilen zugleich (einzeln: `npm run smoke -- eis`).

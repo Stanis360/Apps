@@ -225,7 +225,7 @@ def moos():
     d, n, z = zellen(201, 324, 0.10); d2, n2, z2 = zellen(204, 2500, 0.05); g = rausch(202, 2, 60, 0.9); f = rausch(203, 60, 512, -0.1)
     kissen = 1 - kontrast(d[..., 0], 0.1, 0.72); bueschel = 1 - kontrast(d2[..., 0], 0.08, 0.6); t = je_zelle(n, z, 205); t2 = je_zelle(n2, z2, 206)
     h = kissen * 0.55 + bueschel * 0.22 + g * 0.35 + f * 0.1
-    c = farbe(norm(kissen * 0.45 + bueschel * 0.35 + t * 0.3 + g * 0.5), (0, '#1c2f28'), (0.35, '#355a40'), (0.65, '#5a8a52'), (0.85, '#86b062'), (1, '#b7d183'))
+    c = farbe(norm(kissen * 0.45 + bueschel * 0.35 + t * 0.3 + g * 0.5), (0, '#232f2b'), (0.35, '#455c44'), (0.65, '#6f8656'), (0.85, '#9aab6a'), (1, '#cbd295'))
     c = misch(c, farbe(t2, (0, '#4fae94'), (1, '#8fe0c0')), kontrast(t2, 0.93, 0.95) * bueschel * 0.8)
     speichere('moos', licht(c, h, 0.8) + (f[..., None] - 0.5) * 22, h, 5)
 

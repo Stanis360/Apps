@@ -52,6 +52,7 @@ body.foto>:not(#c){visibility:hidden}body.foto>#links *{visibility:hidden}
 #cards{flex:1;display:grid;grid-template-columns:1fr 1fr;max-width:1240px;width:100%;margin:0 auto;gap:24px;padding:8px 24px 0}
 #cards .globus{width:min(100%,50vh,460px);aspect-ratio:1}
 #cards h2{font-size:28px;margin-top:4px}#cards p{margin:6px 0 14px;max-width:25em;font-size:16px;color:#e4d9e2}
+#probestart{align-self:center;flex:none;border:1px solid #ffffff40;background:#1b1524d0;color:#fff;border-radius:10px;padding:0 18px;height:44px;margin-bottom:20px;font-weight:500}#probestart:hover{background:#3a2d47}#wahl p{margin:0;font-size:15px;line-height:1.4}#probe{margin-top:10px;height:42px;padding:0 16px;border-radius:9px;background:var(--red);color:#fff;font-weight:500}
 #pick footer{text-align:center;padding:12px 16px 20px;color:#c3b5c2;font-size:14px}
 #forschung{position:fixed;inset:0;z-index:5;background:var(--space);color:#fff;overflow:auto;font-size:16px;line-height:1.45;--night:var(--space)}
 #forschung p,#forschung h3{margin:0}#forschung h1,#forschung h2,#forschung h3{font-weight:600;line-height:1.1}
@@ -117,6 +118,7 @@ body.foto>:not(#c){visibility:hidden}body.foto>#links *{visibility:hidden}
 #iwahl .waren canvas{width:32px;height:32px;display:block}#info #iwahl .waren [aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--red)}#iwahl .zu canvas{opacity:.35}
 [hidden]{display:none!important}
 body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor,#port,#karte,#goal,#power,#ziel,#leiste,#hint,#back){visibility:hidden}
+body:has(#back:not([hidden])) #hint{bottom:20px}
 #bar button.arm:not([aria-pressed=true]){opacity:.5}
 #bar small{display:block;font-size:13px;color:var(--mute);margin-top:2px}#bar button[aria-pressed=true] small{color:#fff}
 #bar .zeichen{width:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
@@ -137,7 +139,7 @@ body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor
 #sterne{position:fixed;inset:0;z-index:5;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 390px;font-size:16px;line-height:1.45}
 #sterne h1{font-size:32px}#sterne h2,#sterne h3{font-weight:600;line-height:1.15;margin:0}#sterne p{margin:0}
 #himmel{position:relative;height:100vh;overflow:hidden}
-#skopf{position:absolute;left:24px;top:18px;z-index:2;display:grid;gap:12px;justify-items:start;pointer-events:none}#skopf .gruppe{pointer-events:auto}
+#skopf{position:absolute;left:24px;right:24px;top:18px;z-index:2;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;pointer-events:none}#skopf .gruppe{pointer-events:auto}
 #himmel>button{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
 #himmel>button span{position:absolute;top:100%;left:50%;transform:translate(-50%,7px);line-height:1.25;text-shadow:0 0 6px var(--space),0 0 3px var(--space);font-weight:500;white-space:nowrap;text-align:center}
 #himmel small{display:block;font-size:14px;color:#dccfda;font-weight:400}#himmel .kern small{color:#ffd06a}
@@ -188,7 +190,7 @@ body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor
 <div id="ohne3d" hidden><p>Dein Browser zeigt gerade keine 3D-Grafik an. Schalte in den Einstellungen des Browsers die Hardwarebeschleunigung ein oder nimm eine aktuelle Version von Chrome, Edge oder Firefox.</p></div>
 <div id="pause" hidden>Pause</div>
 <div id="sieg" hidden><div><h2>Du bist am Kern!</h2><p id="siegtext"></p><button id="zusternen">Zur Sternenkarte</button><button id="weiter" class="leise">Weiterbauen</button></div></div>
-<main id="pick" hidden><header><h1>Wo landest du?</h1><p>Dein Startplanet bestimmt, womit du baust. Dein Ziel liegt tief unten: die Energie im Kern.</p></header><div id="cards"></div><footer id="fuss">Für den PC mit Maus und Tastatur. Dein Spielstand bleibt in diesem Browser. Weitere Planeten erreichst du später mit dem Schiff.</footer></main>
+<main id="pick" hidden><header><h1>Wo landest du?</h1><p>Dein Startplanet bestimmt, womit du baust. Dein Ziel liegt tief unten: die Energie im Kern.</p></header><div id="cards"></div><footer id="fuss">Für den PC mit Maus und Tastatur. Dein Spielstand bleibt in diesem Browser. Weitere Planeten erreichst du später mit dem Schiff.</footer><button id="probestart">Probeflug: Sieh dir die Welten hinter dem Sternentor an</button></main>
 <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

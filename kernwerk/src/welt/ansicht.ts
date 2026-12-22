@@ -446,12 +446,12 @@ export class Ansicht {
       const s = this.geschosse[i], a = this.zeit - s.seit;
       if (a > 2.4) { this.geschosse.splice(i, 1); continue; }
       const c = Math.cos(s.w), d = -Math.sin(s.w);
-      for (let k = 0; k < 22; k++) {
-        const t = a - k * 0.013;
+      for (let k = 0; k < 44; k++) {
+        const t = a - k * 0.0055;
         if (t < 0) break;
         const l = 3 + t * 34 + t * t * 14, q = -0.72 + 0.58 * l;
         punkt(s.x + c * q, s.y + d * q, 1.04 + 0.81 * l, v);
-        this.dunst.lege(v, (0.42 - k * 0.013) * (1 + a), k < 3 ? WEISSBLAU : SCHWEIF, (1 - k / 22) * (1 - a / 2.4) * 1.5, true, k / 22);
+        this.dunst.lege(v, (0.28 - k * 0.0045) * (1 + a), k < 5 ? WEISSBLAU : SCHWEIF, (1 - k / 44) * (1 - a / 2.4) * 0.8, true, k / 44);
       }
       if (a < 0.35) for (let k = 0; k < 6; k++) { const l = 2.9 + k * 0.1, q = -0.72 + 0.58 * l; punkt(s.x + c * q, s.y + d * q, 1.04 + 0.81 * l, v); this.dunst.lege(v, 0.7 * (0.4 + a * 3), WEISSBLAU, (0.35 - a) * 2.4, true, k / 6); }
     }

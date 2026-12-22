@@ -17,6 +17,7 @@ import { FERN, Kamera } from './welt/kamera';
 import { gebaeudebild, setzeFotostudio } from './welt/fotos';
 import { texturenDa } from './welt/texturen';
 import { Weltall } from './welt/weltall';
+import { probeflug } from './probe';
 import { lade, loescheAlles, speichere } from './speicher';
 import { Sternenkarte } from './sternenkarte';
 import { Ton } from './ton';
@@ -84,6 +85,25 @@ let kernOffen = false, pause = false, uhr = 0;
 let hinweisBis = 0, speichernIn = 10, tafelIn = 0, bullaugeIn = 0;
 
 // ---------- Start und Planetenwechsel ----------
+/** Läuft gerade ein Probeflug? Das eigene Spiel wartet so lange unverändert. */
+let probe = false, eigene: Reise | null = null;
+function starteProbe() {
+  sichere();
+  zeigeEinstellungen(false);
+  eigene = reise;
+  probe = true;
+  reise = probeflug();
+  betrete(reise.aktiv, true);
+  melde('Probeflug hinter das Sternentor', 'Alles ist erforscht, die Lager sind voll. Mit M wechselst du den Planeten. Zurück zu deinem Spiel geht es in den Einstellungen.');
+}
+function beendeProbe() {
+  probe = false;
+  zeigeEinstellungen(false);
+  reise = eigene;
+  eigene = null;
+  all.raeume();
+  if (reise) betrete(reise.aktiv); else zeigeAuswahl();
+}
 /** Beginn einer neuen Reise: Auswahl des ersten Planeten. */
 function zeigeAuswahl() {
   f = reise = null;
@@ -256,7 +276,7 @@ function zeigeForschung(offen: boolean) {
 function zeigeSterne(offen: boolean) {
   if (offen) { zeigeForschung(false); if (kernOffen) zeigeKern(false); if (werkzeug) waehle(werkzeug); }
   delete $('neu').dataset.sicher;
-  $('neu').textContent = 'Ganz neu anfangen';
+  $('neu').textContent = probe ? 'Probeflug beenden' : 'Ganz neu anfangen';
   sterne.zeige(offen);
 }
 
@@ -324,7 +344,8 @@ function tafeln(f: Fabrik) {
 }
 
 function sichere() {
-  if (reise && !speichere(reise)) $('fuss').textContent = 'Dieser Browser erlaubt kein Speichern. Dein Stand geht beim Schließen verloren.';
+  // Der Probeflug wird nie gespeichert, sonst überschriebe er das eigene Spiel.
+  if (reise && !probe && !speichere(reise)) $('fuss').textContent = 'Dieser Browser erlaubt kein Speichern. Dein Stand geht beim Schließen verloren.';
 }
 
 // ---------- Maus ----------
@@ -543,8 +564,10 @@ function zeigeEinstellungen(offen: boolean) {
   $('wahl').hidden = !offen;
   if (!offen) return;
   const reihe = (name: string, feld: keyof typeof wunsch, werte: [string, string][]) => `<h3>${name}</h3><div class="gruppe">${werte.map(([w, n]) => `<button data-feld="${feld}" data-wert="${w}" aria-pressed="${String(wunsch[feld]) === w}">${n}</button>`).join('')}</div>`;
-  $('wahlinhalt').innerHTML = reihe('Stil', 'stil', STILE) + reihe('Qualität', 'guete', [['auto', 'Automatisch'], ...GUETEN]) + reihe('Geräusche', 'ton', [['true', 'An'], ['false', 'Aus']]) + reihe('Musik', 'musik', [['true', 'An'], ['false', 'Aus']]);
-  for (const k of $('wahlinhalt').querySelectorAll<HTMLButtonElement>('button')) k.onclick = () => {
+  $('wahlinhalt').innerHTML = reihe('Stil', 'stil', STILE) + reihe('Qualität', 'guete', [['auto', 'Automatisch'], ...GUETEN]) + reihe('Geräusche', 'ton', [['true', 'An'], ['false', 'Aus']]) + reihe('Musik', 'musik', [['true', 'An'], ['false', 'Aus']])
+    + `<h3>Probeflug</h3><p>${probe ? 'Du schaust dich gerade um. Dein eigenes Spiel ist unverändert.' : 'Sieh dir die vier Planeten hinter dem Sternentor sofort an, mit allem erforscht. Dein eigenes Spiel bleibt unverändert.'}</p><button id="probe">${probe ? 'Zurück zu meinem Spiel' : 'Probeflug starten'}</button>`;
+  $('probe').onclick = () => { if (probe) beendeProbe(); else starteProbe(); };
+  for (const k of $('wahlinhalt').querySelectorAll<HTMLButtonElement>('[data-feld]')) k.onclick = () => {
     const w = k.dataset.wert!;
     Object.assign(wunsch, { [k.dataset.feld!]: w === 'true' ? true : w === 'false' ? false : w });
     if (k.dataset.feld === 'guete') { autoGuete = 'hoch'; traege = -2; }
@@ -571,6 +594,7 @@ function passeGueteAn(s: number) {
 }
 addEventListener('pointerdown', () => ton.wecke());
 addEventListener('keydown', () => ton.wecke());
+$('probestart').onclick = starteProbe;
 $('ko').onclick = () => zeigeEinstellungen(!!$('wahl').hidden);
 $('kn').onclick = () => zeigePlanet();
 $('ku').onclick = () => zeigeFoto(true);
@@ -592,6 +616,7 @@ $('iw').onclick = () => { if (gewaehlt) reisseAb(gewaehlt); };
 $('sw').onclick = () => zeigeSterne(true);
 $('szu').onclick = () => zeigeSterne(false);
 $('neu').onclick = () => {
+  if (probe) { zeigeSterne(false); beendeProbe(); return; }
   const k = $('neu');
   if (!k.dataset.sicher) { k.dataset.sicher = '1'; k.textContent = 'Wirklich? Alle Planeten werden gelöscht.'; return; }
   zeigeSterne(false);

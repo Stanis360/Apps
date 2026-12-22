@@ -348,7 +348,10 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
         float kante = 1. - smoothstep(.02, .09, w.x), rand = 1. - smoothstep(.0, .14, tiefe);
         diffuseColor.rgb = mix(uFlach, uTief, clamp(t + .25 - w.z * .2, 0., 1.)) * (.75 + .35 * step(0., takt));
         leucht = uSaum * (kante * (.1 + .28 * smoothstep(.2, 1., takt)) + rand * .3 + smoothstep(.93, 1., takt) * .22);`
-    : metall ? `float rand = 1. - smoothstep(.0, .1, tiefe); diffuseColor.rgb = mix(mix(uFlach, uTief, r * .7), uSaum, rand * .6);`
+    : metall ? `// Flüssiges Metall: helle und dunkle Schlieren, die langsam umeinander fließen wie ein verzerrtes Spiegelbild.
+        float rand = 1. - smoothstep(.0, .1, tiefe); vec2 q = k * .055 + (texture2D(tR, k * .035 + vec2(uUhr * .006, -uUhr * .004)).rg - .5) * .42;
+        float s = texture2D(tR, q * vec2(1., 1.9) + uUhr * .003).r * .75 + texture2D(tR, q * 2.6 - uUhr * .005).g * .4, hell = smoothstep(.5, .62, s) * (1. - smoothstep(.68, .8, s));
+        diffuseColor.rgb = mix(mix(uTief * .42, uTief * .85, smoothstep(.35, .55, s)), uSaum, max(hell * .9, rand * .5));`
       : `diffuseColor.rgb = mix(uFlach, uTief, smoothstep(0., 1., t + (r - .5) * .25));
         float schaum = 1. - smoothstep(.03, .1 + .06 * r, tiefe + .03 * sin(uUhr * .9 + r * 22.));
         float eisig = ${id === 'eis' ? 'smoothstep(.6, .66, texture2D(tR, k * .034 + .2).r + (1. - t) * .12)' : '0.'};
@@ -356,8 +359,8 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
         ${moor ? `float blase = smoothstep(.8, .9, texture2D(tR, k * .3 + vec2(0., uUhr * .01)).r); leucht = vec3(.35, 1., .5) * (blase * .5 + schaum * .12);` : ''}
         diffuseColor.a = clamp(max(${moor ? '.86 + t * .13' : '.62 + t * .36'}, max(schaum, eisig)), 0., 1.) * smoothstep(-.03, .02, tiefe);`}
     }`,
-    rauheit: lava ? 'roughnessFactor = .8;' : sand ? 'roughnessFactor = .75;' : nano ? 'roughnessFactor = .32;' : kluft ? 'roughnessFactor = .6;' : moor ? 'roughnessFactor = .16;' : 'roughnessFactor = .07;',
-    metall: metall ? 'metalnessFactor = 1.;' : '',
+    rauheit: lava ? 'roughnessFactor = .8;' : sand ? 'roughnessFactor = .75;' : nano ? 'roughnessFactor = .32;' : kluft ? 'roughnessFactor = .6;' : moor ? 'roughnessFactor = .16;' : metall ? 'roughnessFactor = .13;' : 'roughnessFactor = .07;',
+    metall: metall ? 'metalnessFactor = .7;' : '',
     neigung: `{ vec3 o = normalize(vPlanet), ost = normalize(vec3(o.y, -o.x, 0.)), sued = cross(ost, o);
       vec2 a = texture2D(tW, vKarte / 6. + vec2(uUhr * .012, uUhr * .007)).rg + texture2D(tW, vKarte / 10. - vec2(uUhr * .008, -uUhr * .011)).rg - 1.;
       normal = normalize((viewMatrix * vec4(uLage * normalize(o + (ost * a.x + sued * a.y) * ${lava ? '.9' : sand ? '.35' : kluft ? '0.' : metall ? '.16 * (1. + uSturm * 2.)' : '.3'}), 0.)).xyz); }`,
