@@ -1,5 +1,3 @@
-import { Ansicht, Kamera } from './ansicht';
-import type { Planteil, Vorschau } from './ansicht';
 import { maleKern, malePlanet } from './bilder';
 import { GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
 import type { Posten, TeilId, Typ, Ware, Zutat } from './daten';
@@ -10,8 +8,13 @@ import { Forschungsblick, malePosten } from './forschungsblick';
 import { maleBand } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
 import { paketText, pruefeMeilensteine } from './meilensteine';
-import { dreheFeld } from './karte';
+import { MITTE_X, dX, dreheFeld, um } from './karte';
 import { Reise, liesOrt } from './reise';
+import { Ansicht } from './welt/ansicht';
+import type { Planteil, Vorschau } from './welt/ansicht';
+import { Buehne } from './welt/buehne';
+import { FERN, Kamera } from './welt/kamera';
+import { texturenDa } from './welt/texturen';
 import { lade, loescheAlles, speichere } from './speicher';
 import { Sternenkarte } from './sternenkarte';
 import { naechstesZiel } from './ziele';
@@ -22,22 +25,35 @@ const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
 /** ?tempo=20 beschleunigt das Spiel zum Testen. */
 const TEMPO = Math.min(100, Math.max(1, Number(new URLSearchParams(location.search).get('tempo')) || 1));
 const TAKT = 1 / 60;
+/** ?halt hält die Schleife an. Prüfungen zeichnen dann Bild für Bild mit kernwerk.schritt(ms). */
+const HALT = new URLSearchParams(location.search).has('halt');
 
-type Werkzeug = Typ | 'abriss' | 'bauplan';
+/** Werkzeuge, die kein Gebäude bauen. */
+type Zeichen = 'abriss' | 'bauplan' | 'graben' | 'beton';
+type Werkzeug = Typ | Zeichen;
 /** Bauleiste in Gruppen. Was noch nicht erforscht ist, fehlt. */
-const GRUPPEN: [string, (Typ | 'bauplan')[]][] = [
+const GRUPPEN: [string, Exclude<Werkzeug, 'abriss'>[]][] = [
   ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse']],
   ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk']],
   ['Strom', ['wind', 'mast', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
   ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'rampe', 'bauplan']],
+  ['Gelände', ['graben', 'beton']],
 ];
-const istTyp = (w: Werkzeug | null): w is Typ => !!w && w !== 'abriss' && w !== 'bauplan';
+const istTyp = (w: Werkzeug | null): w is Typ => !!w && !(w in ZEICHEN);
+const istPinsel = (w: Werkzeug | null): w is 'graben' | 'beton' => w === 'graben' || w === 'beton';
+/** Name, Preis und Bild der Werkzeuge ohne Gebäude. */
+const ZEICHEN: Record<Zeichen, [string, string, string]> = {
+  abriss: ['Abreißen', 'gratis', 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'],
+  bauplan: ['Kopieren', 'gratis', 'M8 8V4h12v12h-4M4 8h12v12H4zM8 12h4M8 16h4'],
+  graben: ['Berg abtragen', '+1 Gestein', 'M3 20h18M5 16l5-8 3 4 2-3 4 7M14 3l4 4M12.5 6.5c2-3 5-4 8-2.5M18 7l-5.5 5.5'],
+  beton: ['Beton legen', '1 Gestein', 'M3 8h18v8H3zM9 8v8M15 8v8M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0'],
+};
 const flaeche = $<HTMLCanvasElement>('c'), kernbild = $<HTMLCanvasElement>('kern'), bullauge = stift($<HTMLCanvasElement>('pc'));
-const kamera = new Kamera();
+const buehne = new Buehne(flaeche), kamera = new Kamera(buehne.kamera);
 let reise: Reise | null = null;
 /** Der Planet, der gerade zu sehen ist. */
 let f: Fabrik | null = null;
-let ansicht: Ansicht;
+let ansicht: Ansicht | null = null;
 let werkzeuge: Werkzeug[] = [];
 let gruppe = 0, leistenStand = '';
 /** Kopierter Fabrikteil und die Ecke, an der die Auswahl begann. */
@@ -69,23 +85,25 @@ function zeigeAuswahl() {
   }));
 }
 
+/** Blickpunkt zu Beginn, dorthin führt auch Taste H. */
+let heim: Ort = [MITTE_X, 14];
 /** Zeigt einen Planeten der Reise. Die anderen laufen im Hintergrund weiter. */
 function betrete(neu: Fabrik) {
   reise!.aktiv = f = neu;
   const p = PLANETEN[f.id];
-  ansicht = new Ansicht(f, kamera, ruhig);
+  ansicht?.dispose();
+  ansicht = new Ansicht(f, kamera, buehne, ruhig);
   $('pname').textContent = f.name;
   $('inv').innerHTML = [[p.waren.barren, p.barrenFarbe], [p.waren.stoff, p.stoffFarbe]].map(([n, c]) => `<li><i class="s" style="background:${c}"></i>${n}<b></b></li>`).join('');
-  $('extra').innerHTML = [...PROBEN_IDS, ...METALLE, ...TEIL_IDS].map((w) => `<li data-w="${w}" title="${postenName(w, neu.id)}"><canvas></canvas><b></b></li>`).join('');
+  $('extra').innerHTML = ['gestein' as const, ...PROBEN_IDS, ...METALLE, ...TEIL_IDS].map((w) => `<li data-w="${w}" title="${postenName(w, neu.id)}"><canvas></canvas><b></b></li>`).join('');
   for (const li of $('extra').querySelectorAll('li')) malePosten(li.querySelector('canvas')!, li.dataset.w as Zutat, f.id);
   gruppe = 0;
   werkzeug = plan = null;
   leistenStand = '';
-  kamera.zoom = Math.min(1.5, innerWidth / 30 / 48);
   // Der Anfang der Fabrik liegt vom Lager aus auf der Seite mit dem nächsten Erz.
   const [ex] = dreheFeld(f.id, 12, 17, 6, f.system);
-  [kamera.x, kamera.y] = [f.karte.kapsel[0] + (ex < f.karte.kapsel[0] ? -3 : 4), f.karte.kapsel[1] + 2];
-  kamera.begrenze();
+  heim = [f.karte.kapsel[0] + (ex < f.karte.kapsel[0] ? -2.5 : 4), f.karte.kapsel[1] + 1.5];
+  kamera.springe({ x: heim[0], y: heim[1], d: 24, gier: 0.32, neig: 0.92 });
   pause = false;
   $('pause').hidden = true;
   waehle(null);
@@ -108,15 +126,15 @@ function baueLeiste(f: Fabrik) {
     k.onclick = () => waehleGruppe(i);
     return k;
   }));
-  werkzeuge = [...GRUPPEN[gruppe][1].filter((w) => (w === 'bauplan' ? f.w.bauplan : f.verfuegbar(w))), 'abriss'];
+  werkzeuge = [...GRUPPEN[gruppe][1].filter((w) => (w === 'bauplan' ? f.w.bauplan : istPinsel(w) || f.verfuegbar(w))), 'abriss'];
   $('bar').replaceChildren(...werkzeuge.map((w, i) => {
     const knopf = document.createElement('button');
     knopf.onclick = () => waehle(w);
     knopf.dataset.typ = w;
     if (!istTyp(w)) {
-      const bild = w === 'abriss' ? 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5' : 'M8 8V4h12v12h-4M4 8h12v12H4zM8 12h4M8 16h4';
+      const [name, preis, bild] = ZEICHEN[w];
       knopf.className = 'zeichen';
-      knopf.innerHTML = `<kbd>${w === 'abriss' ? 'X' : i + 1}</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${bild}"/></svg><span>${w === 'abriss' ? 'Abreißen' : 'Kopieren'}</span><small>gratis</small>`;
+      knopf.innerHTML = `<kbd>${w === 'abriss' ? 'X' : i + 1}</kbd><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${bild}"/></svg><span>${name}</span><small>${preis}</small>`;
       return knopf;
     }
     const d = GEBAEUDE[w], k = f.kosten(w);
@@ -145,12 +163,14 @@ function hinweis(text?: string) {
   $('hint').textContent = text ?? (kernOffen ? `Ein Schacht bis zum Kern braucht ${ROHRE} Bohrrohre. Je tiefer, desto mehr Strom liefert das Tiefenkraftwerk.`
     : werkzeug === 'abriss' ? 'Klick auf ein Gebäude reißt es ab. Esc beendet.'
     : werkzeug === 'bauplan' ? (plan ? `Klick setzt ${plan.length} Gebäude (${kostenText(planKosten(plan), f!.id)}). Rechtsklick wählt neu aus.` : 'Zieh mit gedrückter Maus einen Rahmen um den Teil, den du kopieren willst.')
-    : werkzeug === 'tunnel' ? `Setzt den ${maus && f!.tunnelRolle(...feldBei(maus), richtung) === 'aus' ? 'Ausgang' : 'Eingang'}. R dreht, Rechtsklick reißt ab, Esc beendet.`
+    : werkzeug === 'graben' ? 'Zieh über einen Berg, um ihn abzutragen. Jedes Feld bringt 1 Gestein.'
+    : werkzeug === 'beton' ? `Zieh über ${PLANETEN[f!.id].weg}, um festen Boden zu schaffen. Jedes Feld kostet 1 Gestein.`
+    : werkzeug === 'tunnel' ? `Setzt den ${maus && f!.tunnelRolle(...(feldBei(maus) ?? [0, 0]), richtung) === 'aus' ? 'Ausgang' : 'Eingang'}. R dreht, Rechtsklick reißt ab, Esc beendet.`
     : werkzeug === 'mast' ? 'Der Kreis zeigt, wie weit der Mast Strom aufnimmt und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
     : werkzeug === 'filter' ? 'Die gewählte Ware geht in Pfeilrichtung. R dreht, Klick danach stellt die Ware ein.'
     : werkzeug === 'band' ? 'Mit gedrückter Maus ziehen. R dreht, Rechtsklick reißt ab, Esc beendet.'
     : werkzeug ? `${GEBAEUDE[werkzeug].name}: Linksklick baut, Rechtsklick reißt ab, Esc beendet.`
-    : 'Ziehen verschiebt die Karte, Mausrad zoomt, Leertaste macht Pause. Klick auf ein Gebäude zeigt, was es tut.');
+    : 'Ziehen verschiebt, rechte Maustaste dreht, Mausrad zoomt bis zum ganzen Planeten. Klick auf ein Gebäude zeigt, was es tut.');
 }
 
 function waehle(w: Werkzeug | null) {
@@ -280,11 +300,13 @@ let druck: { x: number; y: number; knopf: number; weg: number } | null = null;
 /** Letztes Feld und selbst gezogene Felder, solange ein Band gezogen wird. */
 let zug: Ort | null = null;
 
-const feldBei = (p: Ort): Ort => { const [x, y] = kamera.welt(...p); return [Math.floor(x), Math.floor(y)]; };
+/** Feld unter der Maus oder null, wenn sie ins All zeigt. dach: Auch ein getroffenes Dach zählt zum Haus. */
+const feldBei = (p: Ort, dach = false): Ort | null => { const w = kamera.welt(...p, dach); return w && [um(Math.floor(w[0])), Math.floor(w[1])]; };
+const beiMaus = (p: Ort): Gebaeude | undefined => { const o = feldBei(p, true); return o ? f!.bei(...o) : undefined; };
 /** Große Gebäude sitzen mittig unter der Maus. */
-const bauFeld = (p: Ort): Ort => {
-  const [x, y] = kamera.welt(...p), s = istTyp(werkzeug) && GEBAEUDE[werkzeug].groesse === 2 ? 0.5 : 0;
-  return [Math.floor(x - s), Math.floor(y - s)];
+const bauFeld = (p: Ort): Ort | null => {
+  const w = kamera.welt(...p), s = istTyp(werkzeug) && GEBAEUDE[werkzeug].groesse === 2 ? 0.5 : 0;
+  return w && [um(Math.floor(w[0] - s)), Math.floor(w[1] - s)];
 };
 
 function baue(typ: Typ, [x, y]: Ort) {
@@ -301,13 +323,13 @@ function reisseAb(g: Gebaeude | undefined) {
 }
 
 // ---------- Baupläne ----------
-const rahmen = ([a, b]: Ort, [c, d]: Ort): [number, number, number, number] => [Math.min(a, c), Math.min(b, d), Math.abs(a - c) + 1, Math.abs(b - d) + 1];
+const rahmen = ([a, b]: Ort, [c, d]: Ort): [number, number, number, number] => { const w = dX(c, a); return [um(Math.min(a, a + w)), Math.min(b, d), Math.abs(w) + 1, Math.abs(b - d) + 1]; };
 /** Kopiert alles, was ganz im Rahmen steht. Kapsel und Kernbohrer bleiben, wo sie sind. */
 function kopiere(f: Fabrik, [x, y, b, h]: [number, number, number, number]): Planteil[] {
   return f.gebaeude.filter((g) => {
     const s = GEBAEUDE[g.typ].groesse;
-    return g.typ !== 'kapsel' && g.typ !== 'bohrer' && g.x >= x && g.y >= y && g.x + s <= x + b && g.y + s <= y + h;
-  }).map((g) => ({ typ: g.typ, x: g.x - x, y: g.y - y, richtung: g.richtung, wahl: g.wahl, rolle: g.rolle, ziel: g.ziel }));
+    return g.typ !== 'kapsel' && g.typ !== 'bohrer' && um(g.x - x) + s <= b && g.y >= y && g.y + s <= y + h;
+  }).map((g) => ({ typ: g.typ, x: um(g.x - x), y: g.y - y, richtung: g.richtung, wahl: g.wahl, rolle: g.rolle, ziel: g.ziel }));
 }
 const planKosten = (teile: Planteil[]) => teile.reduce((k, t) => { const e = f!.kosten(t.typ); return { barren: k.barren + e.barren, stoff: k.stoff + e.stoff }; }, { barren: 0, stoff: 0 });
 /** Stellt den kopierten Teil ganz auf oder gar nicht. */
@@ -322,15 +344,16 @@ function setzePlan(f: Fabrik, teile: Planteil[], [x, y]: Ort) {
 }
 
 /** Zieht das Band Feld für Feld weiter. Bestehende Bänder am Weg bleiben, wie sie sind. */
-function zieheBand(ziel: Ort) {
+function zieheBand(ziel: Ort | null) {
+  if (!ziel) return;
   let anfang = true;
   while (zug && (zug[0] !== ziel[0] || zug[1] !== ziel[1])) {
-    const dx = ziel[0] - zug[0], dy = ziel[1] - zug[1];
+    const dx = dX(ziel[0], zug[0]), dy = ziel[1] - zug[1];
     richtung = Math.abs(dx) >= Math.abs(dy) ? (dx > 0 ? 1 : 3) : dy > 0 ? 2 : 0;
     const hier = f!.bei(...zug);
     if (hier?.typ === 'band' && (zugNeu.has(hier) || (anfang && zugNeu.size === 0 && !f!.vor(hier)))) hier.richtung = richtung;
     anfang = false;
-    const n: Ort = [zug[0] + RICHTUNGEN[richtung][0], zug[1] + RICHTUNGEN[richtung][1]];
+    const n: Ort = [um(zug[0] + RICHTUNGEN[richtung][0]), zug[1] + RICHTUNGEN[richtung][1]];
     const dort = f!.bei(...n);
     if (dort && dort === hier) { zug = n; continue; } // noch auf der Maschine, von der das Band startet
     if (dort) { zug = null; return; } // angekommen: Band oder Maschine
@@ -341,55 +364,95 @@ function zieheBand(ziel: Ort) {
 }
 let zugNeu = new Set<Gebaeude>();
 
+/** Trägt ab oder betoniert unter der Maus, 3 x 3 Felder auf einmal. */
+function pinsle(p: Ort) {
+  const o = feldBei(p);
+  if (!o || !f || !istPinsel(werkzeug)) return;
+  const { felder, grund } = f.baueUm(werkzeug, ...o);
+  if (felder.length) { ansicht!.umgebaut(felder); tafelIn = 0; }
+  else if (grund && druck && druck.weg < 2) hinweis(grund);
+}
+/** Klick ohne Werkzeug: erst Funde, dann Gebäude. */
+function schaueAn(p: Ort) {
+  const o = feldBei(p);
+  if (!o || !f) { zeigeInfo(null); return; }
+  const nah = (a: number, b: number, r: number) => Math.hypot(dX(o[0] + 0.5, a), o[1] + 0.5 - b) < r;
+  const m = f.meteore.find((m) => nah(m.x + 0.5, m.y + 0.5, 1.3)), nr = f.karte.wracks.findIndex(([a, b], i) => !f!.geborgen.includes(i) && nah(a + 1, b + 1, 1.9));
+  const fund = beiMaus(p) ? null : m ? f.sammleMeteor(m) : nr >= 0 ? f.birgWrack(nr) : null;
+  if (!fund) { zeigeInfo(beiMaus(p) ?? null); return; }
+  const [x, y] = m ? [m.x + 0.5, m.y + 0.5] : [f.karte.wracks[nr][0] + 1, f.karte.wracks[nr][1] + 1];
+  ansicht!.gefunden(x, y);
+  melde(m ? 'Meteorit eingesammelt' : `Wrack geborgen: ${f.geborgen.length} von ${f.karte.wracks.length}`, `In deinem Lager liegt jetzt: ${paketText(fund, f.id)}.`);
+  tafelIn = 0;
+}
+
+/** Finger auf dem Bildschirm: Zwei zoomen, drehen und neigen. */
+const finger = new Map<number, Ort>();
+let zwei: { d: number; w: number; y: number } | null = null;
 flaeche.addEventListener('pointerdown', (e) => {
   if (!f) return;
   flaeche.setPointerCapture(e.pointerId);
+  finger.set(e.pointerId, [e.clientX, e.clientY]);
+  if (finger.size > 1) { druck = zug = ecke = zwei = null; return; }
   maus = [e.clientX, e.clientY];
   druck = { x: e.clientX, y: e.clientY, knopf: e.button, weg: 0 };
-  if (werkzeug === 'bauplan' && !plan && e.button === 0) ecke = feldBei(maus);
-  if (werkzeug === 'band' && e.button === 0) {
-    const ort = feldBei(maus), da = f.bei(...ort);
+  if (e.button !== 0) return;
+  if (istPinsel(werkzeug)) pinsle(maus);
+  if (werkzeug === 'bauplan' && !plan) ecke = feldBei(maus);
+  if (werkzeug === 'band') {
+    const ort = feldBei(maus);
     zugNeu = new Set();
+    if (!ort) return;
     // Auf einer Maschine angefangen, beginnt das Band direkt neben ihr.
-    if (!da && baue('band', ort)) zugNeu.add(f.bei(...ort)!);
+    if (!f.bei(...ort) && baue('band', ort)) zugNeu.add(f.bei(...ort)!);
     zug = f.bei(...ort) ? ort : null;
   }
 });
 flaeche.addEventListener('pointermove', (e) => {
+  if (finger.has(e.pointerId)) finger.set(e.pointerId, [e.clientX, e.clientY]);
+  if (finger.size === 2) {
+    const [p, q] = [...finger.values()], n = { d: Math.hypot(p[0] - q[0], p[1] - q[1]), w: Math.atan2(q[1] - p[1], q[0] - p[0]), y: (p[1] + q[1]) / 2 };
+    if (zwei) { kamera.ziel.d *= zwei.d / n.d; kamera.drehe(Math.atan2(Math.sin(n.w - zwei.w), Math.cos(n.w - zwei.w)), (n.y - zwei.y) * 0.004); }
+    zwei = n;
+    return;
+  }
   maus = [e.clientX, e.clientY];
   if (!druck || !f) return;
   const dx = e.clientX - druck.x, dy = e.clientY - druck.y;
   druck.x = e.clientX; druck.y = e.clientY; druck.weg += Math.abs(dx) + Math.abs(dy);
-  if (werkzeug === 'band' && druck.knopf === 0) { if (zug) zieheBand(feldBei(maus)); return; }
-  if (ecke) return;
-  kamera.x -= dx / 48 / kamera.zoom;
-  kamera.y -= dy / 48 / kamera.zoom;
-  kamera.begrenze();
+  if (druck.knopf !== 0) { if (druck.weg > 6) kamera.drehe(-dx * 0.006, dy * 0.005); return; }
+  if (werkzeug === 'band') { if (zug) zieheBand(feldBei(maus)); return; }
+  if (istPinsel(werkzeug)) { pinsle(maus); return; }
+  if (!ecke) kamera.schiebe(dx, dy);
 });
 flaeche.addEventListener('pointerup', (e) => {
-  const d = druck;
-  druck = zug = null;
+  const d = druck, hierher: Ort = [e.clientX, e.clientY];
+  finger.delete(e.pointerId);
+  druck = zug = zwei = null;
+  if (e.pointerType === 'touch') maus = null;
   if (ecke && f) {
-    const teile = kopiere(f, rahmen(ecke, feldBei([e.clientX, e.clientY])));
+    const ende = feldBei(hierher), teile = ende ? kopiere(f, rahmen(ecke, ende)) : [];
     ecke = null;
     if (teile.length) plan = teile;
     hinweis(teile.length ? undefined : 'In diesem Rahmen steht nichts zum Kopieren.');
     return;
   }
   if (!d || !f || d.weg > 6) return;
-  const hier = f.bei(...feldBei([e.clientX, e.clientY]));
+  const ort = feldBei(hierher);
   if (werkzeug === 'bauplan') {
     if (d.knopf === 2) { plan = null; hinweis(); }
-    else if (d.knopf === 0 && plan) setzePlan(f, plan, feldBei([e.clientX, e.clientY]));
+    else if (d.knopf === 0 && plan && ort) setzePlan(f, plan, ort);
     return;
   }
-  if (d.knopf === 2) { if (werkzeug) reisseAb(hier); }
-  else if (d.knopf !== 0) return;
-  else if (!werkzeug) zeigeInfo(hier ?? null);
-  else if (werkzeug === 'abriss') reisseAb(hier);
-  else if (werkzeug !== 'band' && istTyp(werkzeug)) baue(werkzeug, bauFeld([e.clientX, e.clientY]));
+  if (d.knopf === 2) {
+    if (werkzeug === 'beton' && ort) { if (f.brichBetonAuf(...ort)) ansicht!.umgebaut([ort]); }
+    else if (werkzeug) reisseAb(beiMaus(hierher));
+  } else if (d.knopf !== 0) return;
+  else if (!werkzeug) schaueAn(hierher);
+  else if (werkzeug === 'abriss') { const g = beiMaus(hierher); if (g) reisseAb(g); else if (ort && f.brichBetonAuf(...ort)) ansicht!.umgebaut([ort]); }
+  else if (werkzeug !== 'band' && istTyp(werkzeug)) { const b = bauFeld(hierher); if (b) baue(werkzeug, b); }
 });
-flaeche.addEventListener('pointercancel', () => { druck = zug = ecke = null; });
+flaeche.addEventListener('pointercancel', (e) => { finger.delete(e.pointerId); druck = zug = ecke = zwei = null; });
 flaeche.addEventListener('pointerleave', () => { maus = null; });
 flaeche.addEventListener('contextmenu', (e) => e.preventDefault());
 flaeche.addEventListener('wheel', (e) => { e.preventDefault(); kamera.zoomeUm(Math.exp(-e.deltaY * 0.0012), e.clientX, e.clientY); }, { passive: false });
@@ -418,11 +481,14 @@ addEventListener('keydown', (e) => {
   else if (t === 'x') waehle('abriss');
   else if (t >= '1' && t <= '9') { const w = werkzeuge[Number(t) - 1]; if (w && w !== 'abriss') waehle(w); }
   else if (t === 'r') {
-    const g = maus && f.bei(...feldBei(maus));
+    const g = maus && beiMaus(maus);
     if (g && DREHBAR.has(g.typ)) g.richtung = ((g.richtung + 1) % 4) as Richtung;
     else richtung = ((richtung + 1) % 4) as Richtung;
-  }
+  } else if (t === 'h') kamera.fliege(...heim, 24);
+  else if (t === 'n') zeigePlanet();
 });
+/** Wechselt zwischen dem ganzen Planeten und der Fabrik. */
+function zeigePlanet() { if (kamera.ziel.d > 100) kamera.fliege(kamera.ziel.x, Math.min(40, Math.max(-12, kamera.ziel.y)), 26); else kamera.ziel.d = FERN; }
 addEventListener('keyup', (e) => tasten.delete(e.key.toLowerCase()));
 addEventListener('blur', () => tasten.clear());
 // Knöpfe behalten sonst den Fokus, und die Leertaste würde sie noch einmal drücken.
@@ -450,8 +516,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) siche
 
 function groesse() {
   dpr = Math.min(devicePixelRatio || 1, 2);
-  for (const c of [flaeche, kernbild]) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; }
-  kamera.begrenze();
+  kernbild.width = innerWidth * dpr; kernbild.height = innerHeight * dpr;
+  buehne.groesse();
   sterne.groesse();
 }
 addEventListener('resize', groesse);
@@ -462,9 +528,7 @@ function schwenke(dt: number) {
   const an = (...t: string[]) => t.some((k) => tasten.has(k));
   const x = +an('d', 'arrowright') - +an('a', 'arrowleft'), y = +an('s', 'arrowdown') - +an('w', 'arrowup');
   if (!x && !y) return;
-  kamera.x += (x * dt * 13) / kamera.zoom;
-  kamera.y += (y * dt * 13) / kamera.zoom;
-  kamera.begrenze();
+  kamera.schiebe(-x * dt * 640, -y * dt * 640);
 }
 
 function zeichne(f: Fabrik, dt: number) {
@@ -483,17 +547,20 @@ function zeichne(f: Fabrik, dt: number) {
   }
   const vorschau: Vorschau[] = [];
   if (maus && !druck && istTyp(werkzeug)) {
-    const [x, y] = bauFeld(maus);
-    vorschau.push({ typ: werkzeug, x, y, richtung, frei: f.kannBauen(werkzeug, x, y) });
+    const o = bauFeld(maus);
+    if (o) vorschau.push({ typ: werkzeug, x: o[0], y: o[1], richtung, frei: f.kannBauen(werkzeug, ...o) });
   } else if (maus && !druck && plan) {
-    const [x, y] = feldBei(maus);
-    for (const t of plan) vorschau.push({ ...t, x: x + t.x, y: y + t.y, frei: f.kannBauen(t.typ, x + t.x, y + t.y) });
+    const o = feldBei(maus);
+    if (o) for (const t of plan) vorschau.push({ ...t, x: o[0] + t.x, y: o[1] + t.y, frei: f.kannBauen(t.typ, o[0] + t.x, o[1] + t.y) });
   }
-  ansicht.male(stift(flaeche), dpr, {
+  const ziel = maus && feldBei(maus);
+  ansicht!.male(dt, {
     uhr, gewaehlt, netz: istTyp(werkzeug) ? werkzeug === 'mast' || f.brauchtNetz(werkzeug) : gewaehlt?.typ === 'mast' || !!plan, raster: !!werkzeug && werkzeug !== 'abriss',
-    abriss: (maus && werkzeug === 'abriss' && f.bei(...feldBei(maus))) || null,
-    vorschau, auswahl: ecke && maus ? rahmen(ecke, feldBei(maus)) : null,
+    abriss: (maus && werkzeug === 'abriss' && beiMaus(maus)) || null,
+    vorschau, auswahl: ecke && ziel ? rahmen(ecke, ziel) : null,
+    pinsel: istPinsel(werkzeug) && ziel ? { x: ziel[0], y: ziel[1], frei: [-1, 0, 1].some((i) => [-1, 0, 1].some((j) => !f.umbauHindernis(werkzeug as 'graben' | 'beton', ziel[0] + i, ziel[1] + j))) } : null,
   });
+  buehne.male(ansicht!.szene, uhr);
   if ((bullaugeIn -= dt) < 0) {
     bullaugeIn = 0.1;
     bullauge.fillStyle = '#1b1524';
@@ -528,6 +595,7 @@ function schleife(jetzt: number) {
   vorher = jetzt;
   if (f) {
     schwenke(dt);
+    kamera.schritt(dt);
     if (!pause) {
       uhr += dt;
       const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key }));
@@ -539,13 +607,15 @@ function schleife(jetzt: number) {
     sterne.male(uhr, dt);
     if (f && !blick.offen && !sterne.offen) zeichne(f, dt);
   }
-  requestAnimationFrame(schleife);
+  if (!HALT) requestAnimationFrame(schleife);
 }
 
 groesse();
 reise = lade();
-if (reise) betrete(reise.aktiv);
-else zeigeAuswahl();
-requestAnimationFrame(schleife);
+void texturenDa().then(() => {
+  if (reise) betrete(reise.aktiv);
+  else zeigeAuswahl();
+  if (!HALT) requestAnimationFrame(schleife);
+});
 /** Zugriff für die Prüfungen im Browser. */
-Object.assign(window, { kernwerk: { get fabrik() { return f; }, get reise() { return reise; }, kamera } });
+Object.assign(window, { kernwerk: { get fabrik() { return f; }, get reise() { return reise; }, get ansicht() { return ansicht; }, buehne, kamera, betrete, schritt: (ms: number) => schleife(vorher + ms) } });
