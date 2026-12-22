@@ -20,6 +20,9 @@ import { BugPack } from './BugPack';
 import { Flamethrower } from './Flamethrower';
 import { GlutCave } from './GlutCave';
 import { MagnetCave } from './MagnetCave';
+import { Urnest } from './Urnest';
+import { MineBot } from './MineBot';
+import { rescues } from '../logic/roboterwerk';
 import { LightningGun } from './LightningGun';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
@@ -36,7 +39,7 @@ export interface RunState {
   hp: number;
   xp: XpTracker;
   ore: number;
-  /** Seltener Rohstoff der Schicht: Leuchterz, Glutstein oder Magneterz. */
+  /** Seltener Rohstoff der Schicht: Leuchterz, Glutstein, Magneterz oder Bernstein. */
   glow: number;
   owned: Partial<Record<UpgradeId, number>>;
   timeSec: number;
@@ -47,14 +50,15 @@ const KILL_TINT: Record<EnemyKind, number> = {
   schwaermer: 0xff8a3d, spucker: 0xb45cff, boss: 0xff8a3d, panzerkaefer: 0x7f8cff, splitterflieger: 0x7ff0ff, koenigin: 0x7ff0ff,
   glutkaefer: 0xff7a2b, springer: 0xff5a2b, glutwurm: 0xffb03a,
   rollassel: 0xa3b1c0, kugelfaenger: 0x5f86d0, eisenkoloss: 0xc56a4a,
+  brutnest: 0xffb52e, teiler: 0xe98abb, teilerling: 0xf3a3cb, amme: 0x8be0a4, urmutter: 0xe275b5,
 };
 
-export const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44, glutkaefer: 17, springer: 14, glutwurm: 42, rollassel: 17, kugelfaenger: 16, eisenkoloss: 42 };
+export const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44, glutkaefer: 17, springer: 14, glutwurm: 42, rollassel: 17, kugelfaenger: 16, eisenkoloss: 42, brutnest: 30, teiler: 18, teilerling: 8, amme: 14, urmutter: 42 };
 
 /** Diese Gegner lassen sich von zahmen Käfern aufhalten. */
-const LURED: EnemyKind[] = ['schwaermer', 'panzerkaefer', 'glutkaefer', 'rollassel', 'kugelfaenger'];
+const LURED: EnemyKind[] = ['schwaermer', 'panzerkaefer', 'glutkaefer', 'rollassel', 'kugelfaenger', 'teiler', 'teilerling'];
 /** Diese Bilder schauen nach rechts und drehen sich in die Laufrichtung. */
-const TURNS: EnemyKind[] = ['panzerkaefer', 'glutkaefer', 'springer', 'rollassel', 'kugelfaenger', 'eisenkoloss'];
+const TURNS: EnemyKind[] = ['panzerkaefer', 'glutkaefer', 'springer', 'rollassel', 'kugelfaenger', 'eisenkoloss', 'teiler', 'teilerling', 'amme', 'urmutter'];
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
   kind!: EnemyKind;
@@ -110,6 +114,8 @@ interface Carry {
   newRecord: boolean;
   /** Größe des Käferrudels. */
   bugs: number;
+  /** Hat der Grubenroboter in diesem Einsatz schon gerettet? */
+  rescued: boolean;
 }
 
 export class RunScene extends Phaser.Scene {
@@ -142,7 +148,7 @@ export class RunScene extends Phaser.Scene {
   private lasers: Phaser.GameObjects.Image[] = [];
   private laserAngle = 0;
   private drones: Drone[] = [];
-  private veins: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
+  veins: { tile: TilePos; img: Phaser.GameObjects.Image }[] = [];
   private mining = new MiningProgress();
   private grenadeMs = 0;
   private thornsMs = 0;
@@ -187,6 +193,12 @@ export class RunScene extends Phaser.Scene {
   glut: GlutCave | null = null;
   /** Magnetfelsen, Rollasseln und Eisenkoloss, nur in Schicht 4. */
   magnet: MagnetCave | null = null;
+  /** Brutnester und Urmutter, nur in Schicht 5. */
+  urnest: Urnest | null = null;
+  /** Grubenroboter aus dem Roboterwerk, sonst null. */
+  bot: MineBot | null = null;
+  private rescued = false;
+  private rescueUntil = 0;
   /** Kettenblitz des Blitzwerfers, sonst null. */
   lightning: LightningGun | null = null;
 
@@ -202,6 +214,10 @@ export class RunScene extends Phaser.Scene {
     this.flame = null;
     this.glut = null;
     this.magnet = null;
+    this.urnest = null;
+    this.bot = null;
+    this.rescued = carry?.rescued ?? false;
+    this.rescueUntil = 0;
     this.lightning = null;
     const test = isTestMode(window.location.search);
     const asked = Number(new URLSearchParams(window.location.search).get('schicht'));
@@ -277,7 +293,7 @@ export class RunScene extends Phaser.Scene {
     // 4 = Boden unter einem Magnetfelsen: sieht aus wie Boden, hält aber auf wie eine Wand
     for (const t of this.map.magnets ?? []) data[t.y][t.x] = 4;
     const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tiles = this.layer === 3 ? 'tilesGlut' : this.layer === 4 ? 'tilesMagnet' : 'tiles';
+    const tiles = this.layer === 3 ? 'tilesGlut' : this.layer === 4 ? 'tilesMagnet' : this.layer === 5 ? 'tilesUrnest' : 'tiles';
     const tileset = tm.addTilesetImage(tiles, tiles, TILE, TILE, 0, 0)!;
     const layer = tm.createLayer(0, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
     // 3 = Lava: hält nur Gegner und Käfer auf
@@ -330,10 +346,13 @@ export class RunScene extends Phaser.Scene {
     if (stats.flame) this.flame = new Flamethrower(this);
     if (this.layer === 3) this.glut = new GlutCave(this);
     if (this.layer === 4) this.magnet = new MagnetCave(this);
+    if (this.layer === 5) this.urnest = new Urnest(this);
+    const robot = host().factory.robot;
+    if (robot > 0) this.bot = new MineBot(this, robot);
     if (stats.lightning) this.lightning = new LightningGun(this);
 
     this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
-    this.cameras.main.setBackgroundColor(this.layer === 3 ? 0x24161a : this.layer === 4 ? 0x101a20 : 0x2a1838);
+    this.cameras.main.setBackgroundColor(this.layer === 3 ? 0x24161a : this.layer === 4 ? 0x101a20 : this.layer === 5 ? 0x2a0f26 : 0x2a1838);
 
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
@@ -384,6 +403,7 @@ export class RunScene extends Phaser.Scene {
     this.moveEnemies(dt);
     this.glut?.update(dt);
     this.magnet?.update(dt);
+    this.urnest?.update(dt);
     if (this.ended) return;
     if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
     if (this.flame) this.flame.update(dt);
@@ -399,6 +419,7 @@ export class RunScene extends Phaser.Scene {
     this.updateEmbers(dt);
     this.updateStomp(dt);
     if (!this.ended) this.pack?.update(dt);
+    if (!this.ended) this.bot?.update(dt);
     this.dashKnock();
     this.dash.update(dt * 1000);
     this.contactDamage(dt);
@@ -458,7 +479,7 @@ export class RunScene extends Phaser.Scene {
 
   /** Neue Erzader auf freiem Boden, nicht zu nah am Spieler, nicht auf Aufzug, Ader oder Geschütz. */
   private respawnVein() {
-    const taken = [this.map.elevator, ...this.veins.map((v) => v.tile), ...this.turrets.map((t) => t.tile)];
+    const taken = [this.map.elevator, ...(this.map.nests ?? []), ...this.veins.map((v) => v.tile), ...this.turrets.map((t) => t.tile)];
     for (let i = 0; i < 20; i++) {
       const t = pickSpawnTile(this.map, this.rng, this.player, BALANCE.ore.respawnMinDistance);
       if (!t) return;
@@ -484,29 +505,10 @@ export class RunScene extends Phaser.Scene {
       this.miningVein = near.tile;
     }
     if (this.mining.update(dt, this.moving, !!near) && near) {
-      audio.play('erzFertig');
-      const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
-      this.state.ore += gain;
-      this.state.glow += LAYERS[this.layer].glowPerVein;
-      const glowGain = LAYERS[this.layer].glowPerVein;
-      this.events.emit('hint', glowGain > 0 ? T.hud.oreAndGlowGained(gain, glowGain, T.base.items[LAYERS[this.layer].rare!]) : T.hud.oreGained(gain), '#4da6ff');
-      if (this.state.stats.oreXp) {
-        const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
-        if (lv > 0) { this.pendingLevels += lv; this.events.emit('levelup', lv); }
-      }
-      this.veinsMined++;
-      this.shield += this.state.stats.oreShield;
-      const img = near.img;
-      this.tweens.killTweensOf(img);
-      this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
-      this.veins = this.veins.filter((v) => v !== near);
+      this.harvest(near);
       this.mining.reset();
       this.miningVein = null;
-      if (this.state.stats.veinBlast) {
-        const V = BALANCE.veinBlast, G = BALANCE.grenade;
-        this.explode(img.x, img.y, grenadeRadius(this.state.stats, G.radius) * V.radius, G.damage * this.state.stats.grenadeDamageMult * V.damage, true);
-        if (this.ended) return;
-      }
+      if (this.ended) return;
     } else if (near && this.mining.ratio() > 0) {
       audio.play('abbau');
       this.drawRing(g, px, py, this.mining.ratio(), 0x4da6ff);
@@ -519,6 +521,30 @@ export class RunScene extends Phaser.Scene {
     const onElevator = Phaser.Math.Distance.Between(px, py, this.elevatorPos.x, this.elevatorPos.y) < 28;
     if (this.extract.update(dt, onElevator)) { audio.play('aufzug'); this.endRun('flucht'); return; }
     if (onElevator) this.drawRing(g, px, py, this.extract.ratio(), 0xffe14d);
+  }
+
+  /** Baut eine Erzader fertig ab, für den Spieler oder den Grubenroboter. */
+  harvest(vein: { tile: TilePos; img: Phaser.GameObjects.Image }) {
+    audio.play('erzFertig');
+    const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
+    this.state.ore += gain;
+    this.state.glow += LAYERS[this.layer].glowPerVein;
+    const glowGain = LAYERS[this.layer].glowPerVein;
+    this.events.emit('hint', glowGain > 0 ? T.hud.oreAndGlowGained(gain, glowGain, T.base.items[LAYERS[this.layer].rare!]) : T.hud.oreGained(gain), '#4da6ff');
+    if (this.state.stats.oreXp) {
+      const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
+      if (lv > 0) { this.pendingLevels += lv; this.events.emit('levelup', lv); }
+    }
+    this.veinsMined++;
+    this.shield += this.state.stats.oreShield;
+    const img = vein.img;
+    this.tweens.killTweensOf(img);
+    this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
+    this.veins = this.veins.filter((v) => v !== vein);
+    if (this.state.stats.veinBlast) {
+      const V = BALANCE.veinBlast, G = BALANCE.grenade;
+      this.explode(img.x, img.y, grenadeRadius(this.state.stats, G.radius) * V.radius, G.damage * this.state.stats.grenadeDamageMult * V.damage, true);
+    }
   }
 
   private drawRing(g: Phaser.GameObjects.Graphics, x: number, y: number, ratio: number, color: number) {
@@ -584,7 +610,7 @@ export class RunScene extends Phaser.Scene {
       d.img.y += (ty - d.img.y) * 0.12;
       d.cooldown -= deltaMs;
       if (d.cooldown > 0) return;
-      const target = nearest(d.img, this.activeEnemies(), D.range);
+      const target = nearest(d.img, this.targets(), D.range);
       if (!target) return;
       d.cooldown = D.intervalMs;
       this.fireBullet(d.img.x, d.img.y, target, D.damage * this.state.stats.damageMult * this.state.stats.droneDamageMult, { pierce: this.state.stats.pierce, bounces: this.state.stats.ricochet });
@@ -644,6 +670,7 @@ export class RunScene extends Phaser.Scene {
 
   /** Stößt einen Gegner von einem Punkt weg, nur so weit, wie Boden ist (nie in eine Wand). */
   push(e: Enemy, fromX: number, fromY: number) {
+    if (e.kind === 'brutnest') return; // festgewachsen
     const a = Phaser.Math.Angle.Between(fromX, fromY, e.x, e.y);
     for (const d of [36, 24, 12]) {
       const nx = e.x + Math.cos(a) * d, ny = e.y + Math.sin(a) * d;
@@ -758,7 +785,7 @@ export class RunScene extends Phaser.Scene {
 
   private updateTurrets(dt: number, deltaMs: number) {
     const TU = BALANCE.turret;
-    const enemies = this.activeEnemies();
+    const enemies = this.targets();
     this.turrets = this.turrets.filter((t) => {
       t.cooldown -= deltaMs;
       const target = nearest(t.base, enemies, TU.range);
@@ -859,6 +886,7 @@ export class RunScene extends Phaser.Scene {
     this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
     if (kind === 'glutwurm') this.glut?.addWorm(e);
     if (kind === 'eisenkoloss') this.magnet?.addKoloss(e);
+    if (kind === 'urmutter') this.urnest?.addMutter(e);
     return e;
   }
 
@@ -887,7 +915,7 @@ export class RunScene extends Phaser.Scene {
       const e = obj as Enemy;
       if (!e.active) continue;
       const t = this.state.timeSec;
-      if (this.glut?.moves(e, dt) || this.magnet?.moves(e, dt)) continue;
+      if (this.glut?.moves(e, dt) || this.magnet?.moves(e, dt) || this.urnest?.moves(e)) continue;
       if (e.stunUntil > t) { e.setVelocity(0, 0); continue; }
       if (e.slow > 0 && e.slowUntil <= t) { e.slow = 0; e.clearTint(); }
       const pace = (1 - e.slow) * (this.flame?.pace(e) ?? 1);
@@ -911,20 +939,21 @@ export class RunScene extends Phaser.Scene {
       let tx = e.steer?.x ?? px, ty = e.steer?.y ?? py;
       let speed: number = e.speed;
 
-      if (e.kind === 'spucker') {
-        // schießen und dabei in Bewegung bleiben: Abstand halten, seitlich kreisen, bei Nähe zurückweichen
-        const inBand = dist < SP.keepDistance + 60;
+      if (e.kind === 'spucker' || e.kind === 'amme') {
+        const keep = e.kind === 'amme' ? BALANCE.amme.keepDistance : SP.keepDistance;
+        // Spucker schießen und dabei in Bewegung bleiben: Abstand halten, seitlich kreisen, bei Nähe zurückweichen
+        const inBand = dist < keep + 60;
         if (inBand && shotClear(this.map, e, this.player, 6)) {
           const away = Phaser.Math.Angle.Between(px, py, e.x, e.y);
           const blocked = !e.body!.blocked.none;
           if (blocked || now >= e.strafeAt) { e.strafeDir *= -1; e.strafeAt = now + 1500 + this.rng() * 2000; }
-          const a = dist < SP.keepDistance - 40 ? away : away + (Math.PI / 2) * e.strafeDir;
+          const a = dist < keep - 40 ? away : away + (Math.PI / 2) * e.strafeDir;
           tx = e.x + Math.cos(a) * 40;
           ty = e.y + Math.sin(a) * 40;
           speed = e.speed * 0.85;
         }
         e.shotMs += dt * 1000;
-        if (dist < SP.keepDistance + 120 && e.shotMs >= SP.shotIntervalMs) {
+        if (e.kind === 'spucker' && dist < keep + 120 && e.shotMs >= SP.shotIntervalMs) {
           e.shotMs = 0;
           this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * this.enemyDmg, e);
         }
@@ -1069,7 +1098,7 @@ export class RunScene extends Phaser.Scene {
   /** Felder, auf denen keine Säule wachsen darf: Aufzug (3×3), Erzadern, Geschütze, bestehende Säulen. */
   pillarAvoid(): TilePos[] {
     const turretTiles = this.turrets.map((t) => ({ x: Math.floor(t.base.x / TILE), y: Math.floor(t.base.y / TILE) }));
-    return [...this.elevatorArea(), ...this.veins.map((v) => v.tile), ...turretTiles, ...this.pillars.map((p) => p.tile)];
+    return [...this.elevatorArea(), ...this.veins.map((v) => v.tile), ...(this.map.nests ?? []), ...turretTiles, ...this.pillars.map((p) => p.tile)];
   }
 
   private playerTile(): TilePos {
@@ -1152,12 +1181,23 @@ export class RunScene extends Phaser.Scene {
     return (this.enemies.getChildren() as Enemy[]).filter((e) => e.active && !e.hidden);
   }
 
+  /** Gegner, auf die sich Schießen lohnt: Nester stehen still und zählen nur, wenn der Spieler sie sehen kann. */
+  targets(): Enemy[] {
+    const all = this.activeEnemies();
+    return this.urnest ? all.filter((e) => e.kind !== 'brutnest' || shotClear(this.map, this.player, e, 4)) : all;
+  }
+
+  /** Faktor auf die Wellen (Nester im Urnest). */
+  setWaves(f: number) {
+    this.spawner.waves = f;
+  }
+
   private fireRifle(deltaMs: number) {
     this.fireMs += deltaMs;
     const adren = this.state.timeSec < this.adrenalineUntil ? 1 + this.state.stats.adrenaline : 1;
     const interval = BALANCE.rifle.intervalMs / (this.state.stats.fireRateMult * adren * (this.state.timeSec < this.rushUntil ? 1 + this.state.stats.killRush : 1));
     if (this.fireMs < interval) return;
-    const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
+    const target = this.urnest?.aim(BALANCE.rifle.range) ?? nearest(this.player, this.targets(), BALANCE.rifle.range);
     if (!target) { this.fireMs = interval; return; }
     this.fireMs = 0;
     audio.play('schuss');
@@ -1171,7 +1211,7 @@ export class RunScene extends Phaser.Scene {
     });
   }
 
-  private rifleDamage(): number {
+  rifleDamage(): number {
     return BALANCE.rifle.damage * weaponDamageMult(this.state.stats) * this.gearDamage;
   }
 
@@ -1214,7 +1254,7 @@ export class RunScene extends Phaser.Scene {
     const big = isBossKind(e.kind) || e.kind === 'panzerkaefer' ? 1 + st.bigGame : 1;
     const acid = e.acidUntil > this.state.timeSec ? 1 + e.acidTaken : 1;
     const dazed = e.kind === 'glutwurm' && e.stunUntil > this.state.timeSec ? BALANCE.glutwurm.dazeDamage : 1;
-    const taken = this.magnet?.taken(e) ?? 1;
+    const taken = (this.magnet?.taken(e) ?? 1) * (this.urnest?.taken(e) ?? 1);
     if (taken < 1) armored = true;
     e.hp -= amount * dazed * taken * this.starPower * big * acid * situationMult(st, this.veinsMined, this.near);
     if (armored) {
@@ -1223,6 +1263,7 @@ export class RunScene extends Phaser.Scene {
     }
     e.setTint(armored ? 0xc8cdd8 : 0xff7777);
     this.time.delayedCall(60, () => e.active && this.baseTint(e));
+    this.urnest?.afterHit(e);
     if (e.hp <= 0) this.killEnemy(e);
     else audio.play('treffer');
   }
@@ -1239,7 +1280,8 @@ export class RunScene extends Phaser.Scene {
     });
     burst.explode(8);
     this.time.delayedCall(400, () => burst.destroy());
-    if (!isBossKind(e.kind)) {
+    if (e.kind === 'brutnest') this.urnest?.onKill(e);
+    else if (!isBossKind(e.kind)) {
       // Flieger sterben auch über Wänden: Kristall auf den nächsten Boden legen
       const onFloor = isFloor(this.map, Math.floor(e.x / TILE), Math.floor(e.y / TILE));
       const at = onFloor ? { x: e.x, y: e.y } : nearestFloor(this.map, e.x, e.y);
@@ -1251,6 +1293,7 @@ export class RunScene extends Phaser.Scene {
       this.flame?.onKill(e);
       this.glut?.onKill(e);
       this.magnet?.onKill(e);
+      this.urnest?.onKill(e);
     }
     if (this.bosses.includes(e)) {
       this.bosses = this.bosses.filter((b) => b !== e);
@@ -1406,10 +1449,21 @@ export class RunScene extends Phaser.Scene {
     this.shield = left.shield;
     amount = left.hp;
     this.state.hp = Math.max(0, this.state.hp - amount);
+    const R = BALANCE.roboter;
+    if (rescues(this.bot?.level ?? 0, this.rescued, this.state.hp / this.state.stats.maxHp, R.rescueBelow)) {
+      this.rescued = true;
+      this.state.hp = Math.max(1, this.state.hp);
+      this.safeUntil = this.rescueUntil = this.state.timeSec + R.rescueSec;
+      this.events.emit('hint', T.hud.rescue(R.rescueSec), '#ffcf5e');
+      audio.play('levelup');
+    }
     if (amount > 0) audio.play('schaden');
     this.player.setTint(0xff8080);
     this.time.delayedCall(80, () => this.player.clearTint());
   }
+
+  /** Sekunden, die der Schutz des Grubenroboters noch hält. */
+  get rescueLeft() { return Math.max(0, this.rescueUntil - this.state.timeSec); }
 
   /** Alle Bosse besiegt: Beute und Rekord zählen, dann hoch oder tiefer (falls schon frei). */
   private finishDepth() {
@@ -1442,7 +1496,7 @@ export class RunScene extends Phaser.Scene {
     const carry: Carry = {
       state: this.state, depth: this.depth + 1, danger: this.danger, runId: this.runId, secondChance: this.secondChance,
       shield: this.shield, veinsMined: this.veinsMined, newRecord: this.newRecord,
-      bugs: this.pack?.count ?? 0,
+      bugs: this.pack?.count ?? 0, rescued: this.rescued,
     };
     this.scene.restart({ classId: this.classId, layer: this.layer, carry });
   }

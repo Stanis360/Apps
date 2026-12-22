@@ -6,6 +6,7 @@ import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL
 import { DRILLS, DRILL_ZONE, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { GLUTOFEN } from '../logic/glutofen';
 import { bootsCost, MONTAGEWERK } from '../logic/montagewerk';
+import { robotCost } from '../logic/roboterwerk';
 import { isTouch, readPinch, type Vec } from '../logic/touch';
 import { T } from '../texts/de';
 import { host } from './host';
@@ -211,7 +212,7 @@ export class BaseScene extends Phaser.Scene {
     this.updateGhosts();
     this.updateHover();
     const f = this.factory;
-    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}|${f.boots}`;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}|${f.boots}|${f.robot}`;
     if (key !== this.lastKey) {
       const tiers = `${f.tiers.waffe},${f.tiers.ruestung}`;
       if (this.lastKey && tiers !== this.lastKey.split('|')[1]) audio.play('schmiede');
@@ -479,6 +480,12 @@ export class BaseScene extends Phaser.Scene {
       else this.events.emit('askBoots');
       return;
     }
+    if (b?.kind === 'roboterwerk') {
+      const p = this.robotProblem();
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askRobot');
+      return;
+    }
     if (b && isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       this.events.emit('hint', T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
@@ -542,6 +549,20 @@ export class BaseScene extends Phaser.Scene {
     const ok = this.factory.buyBoots().ok;
     if (ok) audio.play('kaufen');
     this.events.emit('hint', ok ? T.base.boots.done(this.factory.boots) : this.bootsProblem() ?? '');
+  }
+
+  /** Warum gerade kein Grubenroboter gebaut werden kann; null, wenn es geht. */
+  private robotProblem(): string | null {
+    const f = this.factory, c = robotCost(f.robot);
+    if (!c) return T.base.robot.max;
+    return f.robotStatus().ok ? null : T.base.robot.short(f.robot + 1, Math.max(0, c.bauteil - f.stock.bauteil), Math.max(0, c.bernstein - f.stock.bernstein), T.base.robot.skill[f.robot + 1]);
+  }
+
+  /** Nach der Abfrage: nächste Stufe des Grubenroboters. */
+  buyRobot() {
+    const ok = this.factory.buyRobot().ok, n = this.factory.robot;
+    if (ok) audio.play('kaufen');
+    this.events.emit('hint', ok ? T.base.robot.done(n, T.base.robot.skill[n]) : this.robotProblem() ?? '');
   }
 
   /** Nach der Abfrage: Stufe 8 oder 9 mit Bauteilen. Der Ton kommt mit der neuen Stufe von selbst. */
@@ -686,6 +707,10 @@ export class BaseScene extends Phaser.Scene {
         this.setSelected(null);
         this.events.emit('hint', T.base.assembly.built);
       }
+      if (kind === 'roboterwerk') {
+        this.setSelected(null);
+        this.events.emit('hint', T.base.robot.built);
+      }
       if (isDrill(kind)) {
         this.setSelected(null);
         this.events.emit('hint', T.base.drill.built(DRILLS[kind].perMin, T.base.items[DRILLS[kind].item]));
@@ -798,10 +823,16 @@ export class BaseScene extends Phaser.Scene {
       lines.push(missing.length ? T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')) : A.power(mw, MONTAGEWERK.mw));
       lines.push(missing.length ? A.steel : T.base.input(listItems(b.inBuf)), A.stock(f.stock.bauteil, f.stock.magneterz), T.base.boots.have(f.boots));
       lines.push(this.bootsProblem() ?? T.base.boots.offer(f.boots + 1, bootsCost(f.boots)!));
+    } else if (b.kind === 'roboterwerk') {
+      const f = this.factory, R = T.base.robot, c = robotCost(f.robot);
+      lines.push(R.what, R.have(f.robot));
+      for (let i = 1; i <= f.robot; i++) lines.push(`· ${R.skill[i]}`);
+      if (c) lines.push(R.stock(f.stock.bauteil, f.stock.bernstein));
+      lines.push(this.robotProblem() ?? R.offer(f.robot + 1, c!.bauteil, c!.bernstein, R.skill[f.robot + 1]));
     } else if (isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       lines.push(T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
-      lines.push(T.base.drill.next(Math.ceil(((drillTicks(d.perMin) - b.progress) * TICK_MS) / 1000)), T.base.drill.note);
+      lines.push(T.base.drill.next(Math.ceil(((drillTicks(d.perMin) - b.progress) * TICK_MS) / 1000)), d.item === 'glutstein' && this.factory.has('glutofen') ? T.base.drill.fuels : T.base.drill.note);
     } else if (b.kind === 'lager') {
       const f = this.factory, cap = f.capacity(), it = T.base.items, line = (i: Item) => T.base.store.line(it[i], f.stock[i], cap);
       lines[0] = T.base.store.title(f.storageTier);
@@ -811,6 +842,7 @@ export class BaseScene extends Phaser.Scene {
       if (f.stock.glutstein > 0) lines.push(T.base.glutInStorage(f.stock.glutstein));
       if (f.stock.magneterz > 0) lines.push(T.base.magnetInStorage(f.stock.magneterz));
       if (f.stock.bauteil > 0) lines.push(T.base.partsInStorage(f.stock.bauteil));
+      if (f.stock.bernstein > 0) lines.push(T.base.amberInStorage(f.stock.bernstein));
       const cost = storageUpgradeCost(f.storageTier);
       lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
     }
