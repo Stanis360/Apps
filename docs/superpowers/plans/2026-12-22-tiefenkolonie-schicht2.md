@@ -214,7 +214,7 @@
   - Debug:
     - `__tk.unlockLayer(n)`
     - `__tk.caveInfo()` → `{ width, height, seed, layer, check }` mit `check = checkCave(...)`
-    - `__tk.state().layer`
+    - `__tk.state().layer` und `__tk.state().menuLayer` (Registry `lastLayer`, im Menü)
   - Texte:
     - `T.layers = { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' } }`
     - `T.menu.layerPick: 'Schicht wechseln: S'`
@@ -280,7 +280,8 @@
   - Erfahrungs-Kristalle von Gegnern fallen auf `nearestFloor(...)`.
   - Debug:
     - `__tk.spawn(kind, n)` erzeugt Gegner in 300 px Abstand.
-    - `__tk.state()` liefert zusätzlich `kinds: Record<EnemyKind, number>` und `warnings: number` (Zähler der gezeigten Warnungen).
+    - `__tk.state()` liefert zusätzlich `kinds: Record<EnemyKind, number>` `warnings: number` (Zähler der gezeigten Warnungen) und `fliersOverWall: number` (Flieger, deren Mittelpunkt gerade auf einem Wandfeld liegt).
+    - `__tk.fps()` gibt `game.loop.actualFps` zurück.
     - `__tk.armorTest()` erzeugt einen Käfer, der nach rechts läuft, schießt eine Kugel von vorne und eine von hinten mit je 10 Schaden und gibt `[schadenVorne, schadenHinten]` zurück.
 
 - [ ] **Step 1: Tests schreiben**
@@ -329,7 +330,9 @@
     - Steht ein Gegner beim Wachsen auf dem Feld, wird er zu `nearestFloor` geschoben.
   - Strahl: 1 s rote Ziellinie (Graphics), dann 200 ms breiter Strahl; `hurtPlayer(35 × dmgMult)` bei Treffer. Ein Dash schützt wie überall.
   - Sieg über die Königin: `endRun('sieg', BALANCE.koenigin.oreDrop)` plus `BALANCE.koenigin.glowDrop` Leuchterz.
-  - Debug: `__tk.state()` liefert zusätzlich `pillars: number` (aktive Säulen) und `beams: number` (abgefeuerte Strahlen).
+  - Debug:
+    - `__tk.state()` liefert zusätzlich `pillars: number` (aktive Säulen) und `beams: number` (abgefeuerte Strahlen).
+    - `__tk.killBoss()` setzt das Leben des aktiven Bosses über `damageEnemy` auf 0; Task 7 nutzt es auch für die Brutmutter.
 
 - [ ] **Step 1: Tests schreiben**
   - `pickPillarTiles` über 200 Seeds auf generierten Schicht-2-Höhlen, jeweils mit zufälligem Spielerfeld auf Boden:
