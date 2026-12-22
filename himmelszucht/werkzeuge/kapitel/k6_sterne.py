@@ -87,8 +87,8 @@ def kapitel(Kapitel):
         Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei.
         """, "supernova", [200], "haupt", ohne_linie=True)
     q("teil_legierung", "Teil 6: Sternenlegierung", 18, -2.5, [("himmelszucht:sternenlegierung", 2)], """
-        Allthemodium, Vibranium, Unobtainium, Netheritblöcke und ein Block Quantenlegierung.
-        """, ["sternmetalle", "quantenlegierung"], [400], "haupt", ohne_linie=True)
+        Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Block Quantenlegierung und ein Sternenprisma aus deinem Webstuhl.
+        """, ["sternmetalle", "quantenlegierung", "sternenprisma"], [400], "haupt", ohne_linie=True)
 
     # --- Das Sonnensystem -------------------------------------------------
     q("sonnenwiege", "Die Sonnenwiege", 16, -1, ["miniplanet:star_cradle"], """

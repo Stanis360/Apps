@@ -70,6 +70,12 @@ EIGENE = [
     ("weltenbaum:ring_5", "weltenbaum:crown_fruit_sky"),
     ("gold_ingot weltenbaum:fruit_amethyst string loom weltenbaum:world_planks", "sternweber:star_loom"),
     ("sternweber:star_loom cobblestone", "end_stone"),
+    ("sternweber:star_loom", "sternweber:star_dust_red"),
+    ("sternweber:star_loom", "sternweber:star_dust_gold"),
+    ("sternweber:star_loom", "sternweber:star_dust_green"),
+    ("sternweber:star_loom", "sternweber:star_dust_blue"),
+    ("sternweber:star_loom", "sternweber:star_dust_violet"),
+    ("sternweber:star_loom", "sternweber:star_dust_white"),
     ("oak_sapling weltenbaum:fruit_ember amethyst_shard", "ars_nouveau:red_archwood_sapling"),
     ("oak_sapling weltenbaum:fruit_frost amethyst_shard", "ars_nouveau:blue_archwood_sapling"),
     ("ars_nouveau:red_archwood_sapling", "ars_nouveau:red_archwood_log"),
@@ -83,7 +89,7 @@ EIGENE = [
     ("weltenbaum:world_planks bookshelf lectern", "himmelszucht:schreinerei"),
     ("himmelszucht:feinmechanik himmelszucht:glaskunst himmelszucht:schreinerei emerald_block", "himmelszucht:meisterwerk"),
     ("allthemodium:allthemodium_ingot allthemodium:vibranium_ingot allthemodium:unobtainium_ingot netherite_block "
-     "advanced_ae:quantum_alloy_block", "himmelszucht:sternenlegierung"),
+     "advanced_ae:quantum_alloy_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
     ("schwarzesloch:dark_matter miniplanet:star_remnant himmelszucht:ewiger_funke miniplanet:core_tier_5 "
      "himmelszucht:meisterwerk himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
     ("industrialforegoing:plastic miniplanet:star_remnant iron_ore industrialforegoing:machine_frame_advanced "
@@ -92,7 +98,8 @@ EIGENE = [
 ZWEIGE = {  # Frucht: Eltern und nötiger Jahresring
     "iron": "copper frost", "soot": "wild ember ring_2", "spark": "copper ember ring_2", "blaze": "gold ember ring_3",
     "emerald": "wild gold ring_3", "diamond": "frost amethyst ring_3", "ender": "amethyst ember ring_3",
-    "ancient": "blaze diamond ring_4", "star": "ender emerald ring_5", "dawn": "star ancient ring_6",
+    "crag": "wild copper", "bloom": "wild amethyst ring_2", "tide": "frost emerald ring_3",
+    "spell": "amethyst emerald ring_4", "ancient": "blaze diamond ring_4", "star": "ender emerald ring_5", "dawn": "star ancient ring_6",
 }
 for frucht, bedingung in ZWEIGE.items():
     teile = " ".join("weltenbaum:" + (t if t.startswith("ring") else "fruit_" + t) for t in bedingung.split())

@@ -849,6 +849,129 @@
 			optional: true
 		}
 		{
+			id: "513F0E8466EE90EB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "46DE25CF795439FF"
+					item: {
+						count: 1
+						id: "weltenbaum:fruit_crag"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "24CDAB6E40F45839"
+					item: {
+						count: 1
+						id: "weltenbaum:fruit_bloom"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6F84CCF9BF2DA987"
+					item: {
+						count: 1
+						id: "minecraft:flowering_azalea"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "52FEA223DB46729F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5A5841CE83D4B375"
+			]
+			optional: true
+		}
+		{
+			id: "5295AA7CD1FAB915"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "3B501613A24DCB4D"
+					item: {
+						count: 1
+						id: "weltenbaum:fruit_tide"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "796CC7A5B9DFBAD1"
+					item: {
+						count: 1
+						id: "minecraft:sea_lantern"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3F0C9532831F5BC9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"231B7B05A8118C5B"
+			]
+			optional: true
+		}
+		{
+			id: "3624B5C26A2C871B"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "0C4D2EAD4DD28E39"
+					item: {
+						count: 1
+						id: "weltenbaum:fruit_spell"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6D6661A00D3C9A0D"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "73A33F3C609B49BB"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"5295AA7CD1FAB915"
+			]
+			optional: true
+		}
+		{
 			id: "0F0494AAED178A6D"
 			shape: "circle"
 			size: 1.0d
@@ -1241,7 +1364,12 @@
 			tasks: [
 				{
 					id: "6A1CCB301EFF9B11"
-					type: "checkmark"
+					item: {
+						count: 1
+						id: "sternweber:star_dust_gold"
+					}
+					type: "item"
+					count: 16L
 				}
 			]
 			rewards: [
@@ -1263,9 +1391,80 @@
 			dependencies: [
 				"35F38A5FEB6ED5A5"
 			]
-			icon: {
-				id: "minecraft:gold_ingot"
-			}
+		}
+		{
+			id: "70BA397802F4B2ED"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "6C311F236BA26AD3"
+					item: {
+						count: 1
+						id: "sternweber:star_lantern_gold"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6EF46C4C830742F5"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "08B0B8FC4BEB4B5F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"31AD64C55D638D59"
+			]
+			optional: true
+		}
+		{
+			id: "0F6CD09748D81867"
+			shape: "square"
+			size: 1.25d
+			x: 24.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "681D8491EB6871D1"
+					item: {
+						count: 1
+						id: "sternweber:star_prism"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "559D577A65B70321"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "558C7E565551D3A5"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"31AD64C55D638D59"
+			]
 		}
 		{
 			id: "35E5FB421E17F7C7"

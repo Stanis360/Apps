@@ -1,0 +1,5 @@
+[sorting]
+	# Kein Sortier-Knopf in den Menüs unserer eigenen Mods, dort liegt er mitten im Bild.
+	[[sorting.containerOverrides]]
+		containerClass = "io.github.stanis360.*"
+		sortRange = ""

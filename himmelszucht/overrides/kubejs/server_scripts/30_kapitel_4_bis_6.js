@@ -75,12 +75,13 @@ ServerEvents.recipes(event => {
     E: '#c:storage_blocks/emerald'
   }).id('himmelszucht:meisterwerk')
 
-  event.shaped('himmelszucht:sternenlegierung', ['AVA', 'NQN', 'AUA'], {
+  event.shaped('himmelszucht:sternenlegierung', ['APA', 'VQU', 'NAN'], {
     A: '#c:ingots/allthemodium',
     V: '#c:ingots/vibranium',
     U: '#c:ingots/unobtainium',
     N: '#c:storage_blocks/netherite',
-    Q: 'advanced_ae:quantum_alloy_block'
+    Q: 'advanced_ae:quantum_alloy_block',
+    P: 'sternweber:star_prism'
   }).id('himmelszucht:sternenlegierung')
 
   // Der Erz-Bohrlaser kommt mit der ersten Supernova zurück.

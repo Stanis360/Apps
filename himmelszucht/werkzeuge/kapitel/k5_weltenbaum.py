@@ -1,5 +1,5 @@
 def kapitel(Kapitel):
-    k = Kapitel("weltenbaum", "Kapitel 5: Der Weltenbaum", "Ein Baum, sechzehn Sorten Früchte und ein Himmel voller Magie",
+    k = Kapitel("weltenbaum", "Kapitel 5: Der Weltenbaum", "Ein Baum, zwanzig Sorten Früchte und ein Himmel voller Magie",
                 "weltenbaum:root_heart", "Himmelszucht")
     q = k.quest
 
@@ -73,6 +73,16 @@ def kapitel(Kapitel):
         Stern und Ur, die letzte Kreuzung. In den Früchten steckt Allthemodium.
         """, "jahresring6", [("minecraft:totem_of_undying", 1), 400], "probe")
 
+    q("felsblueten", "Steine und Blumen", 10, 4, [("weltenbaum:fruit_crag", 4), ("weltenbaum:fruit_bloom", 4)], """
+        Wild und Kupfer ergeben Fels, Wild und Kristall ergeben Blüten. Darin stecken Bausteine und alle Farbstoffe.
+        """, "grundsorten", [("minecraft:flowering_azalea", 4), 60])
+    q("gezeiten", "Das Meer am Ast", 14, 4, [("weltenbaum:fruit_tide", 4)], """
+        Frost und Smaragd ergeben Gezeiten. Prismarin, Salz und manchmal ein Schwamm, ganz ohne Meer.
+        """, "lohendiamant", [("minecraft:sea_lantern", 8), 80])
+    q("zauberfrucht", "Zauberzweig", 16, 4, [("weltenbaum:fruit_spell", 4)], """
+        Kristall und Smaragd ab Baumgröße 4. In den Früchten stecken Quellkristalle, Fluix, Entro und Flux-Staub.
+        """, "gezeiten", [("ars_nouveau:source_gem", 16), 100])
+
     # --- Ausbau des Baums -------------------------------------------------
     q("duenger", "Schneller wachsen", 6, 2, [("weltenbaum:fertilizer_upgrade", 2)], """
         Ein Viertel schneller wachsen, ein Fünftel schneller reifen. Acht Stück passen hinein.
@@ -108,9 +118,16 @@ def kapitel(Kapitel):
     q("sternenring", "Der Ring verwandelt", 18, -4, [("minecraft:end_stone", 16)], """
         Vier Sterne im Kreis verwandeln, was im Vorrat liegt. Violett macht aus Bruchstein Endstein.
         """, "sternenstab", [("minecraft:chorus_fruit", 8), 80], "haupt")
-    q("krone_regnet", "Es regnet Gold", 20, -4, [("haken", "Eine Krone lässt etwas regnen")], """
-        Ein Stern in der Mitte, drei außen herum. Mit goldenen Sternen fällt Gold vom Himmel.
-        """, "sternenring", [("minecraft:gold_block", 4), 120], "haupt", "minecraft:gold_ingot")
+    q("krone_regnet", "Es regnet Sternenstaub", 20, -4, [("sternweber:star_dust_gold", 16)], """
+        Ein Stern in der Mitte, drei außen herum. Mit goldenen Sternen fallen goldener Staub, Sand und Erfahrung vom Himmel.
+        """, "sternenring", [("minecraft:gold_block", 4), 120], "haupt")
+    q("sternlaterne", "Laternen aus Licht", 22, -4, [("sternweber:star_lantern_gold", 4)], """
+        Vier Staub um ein Stück Glas. Es gibt sie in allen sechs Farben, und deine Insel sieht nachts sofort besser aus.
+        """, "krone_regnet", [("minecraft:glass", 32), 60])
+    q("sternenprisma", "Sechs Farben in einem Stein", 24, -4, ["sternweber:star_prism"], """
+        Staub in allen sechs Farben, Amethyst und ein Diamantblock. Ein Klick auf den Webstuhl macht deinen Himmel für immer 10 % stärker.
+        Eins davon brauchst du ganz am Ende noch einmal.
+        """, "krone_regnet", [("minecraft:amethyst_block", 8), 200], "haupt")
     q("sanduhr", "Die Sanduhr", 20, -6, [("haken", "Eine Sanduhr dreht die Zeit schneller")], """
         Zwei Kreise, die sich einen Stern teilen. Goldene Sanduhren treiben Maschinen an, violette Monster-Spawner.
         Planet, Sturm und Stadt lassen sich davon nicht hetzen.

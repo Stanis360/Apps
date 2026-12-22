@@ -20,7 +20,7 @@
 	]
 	"chapter.67921D0F3D74B24B.title": "Kapitel 4: Das Schwarze Loch"
 	"chapter.6E6602CB8DB1AB69.chapter_subtitle": [
-		"Ein Baum, sechzehn Sorten Früchte und ein Himmel voller Magie"
+		"Ein Baum, zwanzig Sorten Früchte und ein Himmel voller Magie"
 	]
 	"chapter.6E6602CB8DB1AB69.title": "Kapitel 5: Der Weltenbaum"
 	"chapter_group.12EA299E79B3C753.title": "Himmelszucht"
@@ -172,6 +172,11 @@
 		"Ein Viertel schneller wachsen, ein Fünftel schneller reifen. Acht Stück passen hinein."
 	]
 	"quest.0F0494AAED178A6D.title": "Schneller wachsen"
+	"quest.0F6CD09748D81867.quest_desc": [
+		"Staub in allen sechs Farben, Amethyst und ein Diamantblock. Ein Klick auf den Webstuhl macht deinen Himmel für immer 10 % stärker."
+		"Eins davon brauchst du ganz am Ende noch einmal."
+	]
+	"quest.0F6CD09748D81867.title": "Sechs Farben in einem Stein"
 	"quest.0F8262EB625CFE3B.quest_desc": [
 		"Stern und Ur, die letzte Kreuzung. In den Früchten steckt Allthemodium."
 	]
@@ -271,7 +276,7 @@
 	]
 	"quest.18BAE78FD43E22D1.title": "Platz ohne Ende"
 	"quest.18EBDA0B5E67D1CB.quest_desc": [
-		"Allthemodium, Vibranium, Unobtainium, Netheritblöcke und ein Block Quantenlegierung."
+		"Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Block Quantenlegierung und ein Sternenprisma aus deinem Webstuhl."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Teil 6: Sternenlegierung"
 	"quest.1919B9EEE8F943ED.quest_desc": [
@@ -461,9 +466,9 @@
 	]
 	"quest.30D27E038CDE0455.title": "Schwer beladen"
 	"quest.31AD64C55D638D59.quest_desc": [
-		"Ein Stern in der Mitte, drei außen herum. Mit goldenen Sternen fällt Gold vom Himmel."
+		"Ein Stern in der Mitte, drei außen herum. Mit goldenen Sternen fallen goldener Staub, Sand und Erfahrung vom Himmel."
 	]
-	"quest.31AD64C55D638D59.title": "Es regnet Gold"
+	"quest.31AD64C55D638D59.title": "Es regnet Sternenstaub"
 	"quest.322027FB50527DA3.quest_desc": [
 		"Exportbus an die Kuppel: Er bringt Material. Importbus daneben: Er holt fertige Aufträge ab."
 		"Heraus kommt nur, was du bestellt hast. So arbeitet die Stadt dem Netz zu."
@@ -515,6 +520,10 @@
 		"Diamant, Amethyst und Glowstone. Alles davon hast du inzwischen in Kisten."
 	]
 	"quest.360E100011474585.title": "Bohrlaser Mk3"
+	"quest.3624B5C26A2C871B.quest_desc": [
+		"Kristall und Smaragd ab Baumgröße 4. In den Früchten stecken Quellkristalle, Fluix, Entro und Flux-Staub."
+	]
+	"quest.3624B5C26A2C871B.title": "Zauberzweig"
 	"quest.3689A2F26F313DF5.quest_desc": [
 		"Vier Glas um ein Stück Kohle. Damit klickst du auf einen Mob und nimmst nur seinen Schatten mit. Der Mob lebt weiter."
 	]
@@ -730,6 +739,10 @@
 		"Nimm lieber nicht die Lava aus deiner Bruchstein-Maschine."
 	]
 	"quest.50C90253C3F1D8C3.title": "Kaltes Feuer"
+	"quest.513F0E8466EE90EB.quest_desc": [
+		"Wild und Kupfer ergeben Fels, Wild und Kristall ergeben Blüten. Darin stecken Bausteine und alle Farbstoffe."
+	]
+	"quest.513F0E8466EE90EB.title": "Steine und Blumen"
 	"quest.514FC3080C59CCF1.quest_desc": [
 		"Hacke, Wasser in der Nähe, Licht. Mehr will Weizen nicht."
 	]
@@ -750,6 +763,10 @@
 		"Der Anfang von Advanced AE. Sie braucht viel Strom und je nach Rezept Wasser oder Lava."
 	]
 	"quest.5207040FC04595D5.title": "Die Reaktionskammer"
+	"quest.5295AA7CD1FAB915.quest_desc": [
+		"Frost und Smaragd ergeben Gezeiten. Prismarin, Salz und manchmal ein Schwamm, ganz ohne Meer."
+	]
+	"quest.5295AA7CD1FAB915.title": "Das Meer am Ast"
 	"quest.531BA92981D1E0FF.quest_desc": [
 		"Rezept auf ein leeres Muster schreiben, in den Musterverteiler legen, Montagekammer daneben. Dazu ein Handwerksspeicher als Gehirn."
 		"Ab jetzt reicht ein Klick im Terminal."
@@ -972,6 +989,10 @@
 		"Mit dem zweiten Haltering darf das Loch auf 1.500 Masse wachsen. Es wird siebenmal so schnell und hält zwei Schatten."
 	]
 	"quest.6FC8785C5E9EAF0D.title": "Ein Ring hält es fest"
+	"quest.70BA397802F4B2ED.quest_desc": [
+		"Vier Staub um ein Stück Glas. Es gibt sie in allen sechs Farben, und deine Insel sieht nachts sofort besser aus."
+	]
+	"quest.70BA397802F4B2ED.title": "Laternen aus Licht"
 	"quest.71214513CF27204D.quest_desc": [
 		"Auf knospendem Quarz wachsen neue Kristalle, solange er steht. Ein Quarzblock und ein geladener Kristall im Wasser machen den Anfang."
 	]
@@ -1136,7 +1157,6 @@
 	"task.64083742D40AB53B.title": "Die Stadt hat Strom"
 	"task.648A6231DED4D2FB.title": "Ein Schatten kreist um mein Loch"
 	"task.667B5D20B867F215.title": "Mit dem Drachen eine Insel erschaffen"
-	"task.6A1CCB301EFF9B11.title": "Eine Krone lässt etwas regnen"
 	"task.6C8A656785836715.title": "Ich fliege"
 	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
 	"task.748390896770DD61.title": "Gewitter ausgewachsen, 100 % gefangen"
