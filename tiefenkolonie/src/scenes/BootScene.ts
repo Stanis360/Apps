@@ -63,6 +63,20 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(ink).fillRoundedRect(9, 11, 18, 9, 4);
       g.fillStyle(COLORS.visor).fillRoundedRect(11, 13, 14, 5, 2);
     });
+    // Brenner: oranger Anzug, Gastank auf dem Rücken
+    tex('brenner', 36, 36, (g) => {
+      g.fillStyle(ink).fillRoundedRect(0, 8, 14, 22, 6).fillCircle(19, 18, 16);
+      g.fillStyle(0xe8432e).fillRoundedRect(3, 11, 9, 16, 4);
+      g.fillStyle(0xff7a2e).fillCircle(19, 18, 13);
+      g.fillStyle(ink).fillRoundedRect(10, 10, 18, 9, 4);
+      g.fillStyle(COLORS.visor).fillRoundedRect(12, 12, 14, 5, 2);
+    });
+    tex('duese', 32, 14, (g) => {
+      g.fillStyle(ink).fillRect(0, 1, 32, 12);
+      g.fillStyle(0xb9b3c9).fillRect(3, 4, 22, 6);
+      g.fillStyle(0xffb02e).fillRect(25, 4, 4, 6);
+    });
+
     // Zahme Käfer schauen nach rechts (Drehung = Laufrichtung); weiß eingefärbt = grün, beim Ruf gelblich
     const bug = (key: string, s: number) => tex(key, 32 * s, 30 * s, (g) => {
       g.lineStyle(3 * s, ink);

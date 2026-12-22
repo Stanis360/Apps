@@ -8,7 +8,8 @@ export type SkillId =
   | 'startdrohne' | 'feinmechanik' | 'vierterTurm' | 'robusteTuerme' | 'schwarmlogik' | 'selbstreparatur'
   | 'erzspuerer' | 'sprengkopf' | 'schnellbohrer' | 'weitwurf' | 'kettenreaktion' | 'erzrausch'
   | 'dornen' | 'dickeHaut' | 'bollwerk' | 'schulterstoss' | 'unbeugsam' | 'dornenkoenig'
-  | 'handaufzucht' | 'zaeheBrut' | 'lauterRuf' | 'groesseresNest' | 'zwillingsei' | 'blutsband';
+  | 'handaufzucht' | 'zaeheBrut' | 'lauterRuf' | 'groesseresNest' | 'zwillingsei' | 'blutsband'
+  | 'schutzanzug' | 'zunder' | 'schnellkuehlung' | 'breiteDuese' | 'rueckstoss' | 'verbrannteErde';
 
 export interface Skill { id: SkillId; row: 1 | 2 | 3; cost: number }
 
@@ -22,6 +23,7 @@ export const SKILLS: Record<ClassId, Skill[]> = {
   geologe: tree(['erzspuerer', 'sprengkopf', 'schnellbohrer', 'weitwurf', 'kettenreaktion', 'erzrausch']),
   tank: tree(['dornen', 'dickeHaut', 'bollwerk', 'schulterstoss', 'unbeugsam', 'dornenkoenig']),
   zaehmer: tree(['handaufzucht', 'zaeheBrut', 'lauterRuf', 'groesseresNest', 'zwillingsei', 'blutsband']),
+  brenner: tree(['schutzanzug', 'zunder', 'schnellkuehlung', 'breiteDuese', 'rueckstoss', 'verbrannteErde']),
 };
 
 export const XP_PER_POINT = 5;
@@ -30,8 +32,8 @@ export interface ClassProgress { xp: Record<ClassId, number>; bought: Record<Cla
 
 export function emptyProgress(): ClassProgress {
   return {
-    xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0, zaehmer: 0 },
-    bought: { soldat: [], ingenieur: [], geologe: [], tank: [], zaehmer: [] },
+    xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0, zaehmer: 0, brenner: 0 },
+    bought: { soldat: [], ingenieur: [], geologe: [], tank: [], zaehmer: [], brenner: [] },
     bossesBeaten: [],
   };
 }
@@ -116,6 +118,12 @@ export function applySkills(stats: PlayerStats, c: ClassId, bought: SkillId[]): 
       case 'schulterstoss': s.dashKnock += 20; break;
       case 'unbeugsam': s.lowHpArmor += 0.2; break;
       case 'dornenkoenig': s.thornsMult *= 2; break;
+      case 'schutzanzug': s.maxHp += 20; break;
+      case 'zunder': s.burnSec += 1.5; break;
+      case 'schnellkuehlung': s.jamSec = 0.8; break;
+      case 'breiteDuese': s.flameWidth += 1 / 3; break;
+      case 'rueckstoss': s.ventPush = true; break;
+      case 'verbrannteErde': s.burnSlow += 0.15; break;
       case 'handaufzucht': s.bugs += 2; break;
       case 'zaeheBrut': s.bugHpMult += 0.2; break;
       case 'lauterRuf': s.callCooldownMult -= 0.3; break; // 10 s → 7 s
