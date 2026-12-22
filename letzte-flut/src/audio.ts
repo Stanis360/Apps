@@ -57,6 +57,15 @@ export class Sound {
     s.start(t, Math.random() * 3, len + 0.02);
   }
 
+  /** Papier raschelt. */
+  letter() { if (this.ctx && !this.muted) { this.puff(3800, 0.12, 0.2); this.puff(2600, 0.3, 0.12); } }
+  /** Der Stöpsel sitzt, das Meer gluckert ab. */
+  plop() {
+    if (!this.ctx || this.muted) return;
+    this.tone(130, 620, 0.12, 'sine', 0.6);
+    for (let i = 0; i < 9; i++) this.tone(190 - i * 9, 300 - i * 14, 0.13, 'sine', 0.25, 0.7 + i * 0.32);
+  }
+
   play(events: GameEvent[]) {
     if (!this.ctx || this.muted) return;
     for (const e of events) {

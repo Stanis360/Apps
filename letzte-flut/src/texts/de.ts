@@ -34,6 +34,14 @@ export const CAUSE: Record<LossCause, string> = {
   lava: 'Ein Lavabrocken hat dich erwischt.',
   hunger: 'Du bist verhungert.',
 };
+/** Was der Reiseveranstalter dazu sagt. */
+export const EXCUSE: Record<LossCause, string> = {
+  flood: '„Der Pool ist jetzt überall. Ohne Aufpreis!“',
+  swim: '„Schwimmen ist im Preis enthalten. Zurückschwimmen nicht.“',
+  crab: '„Unser Animationsteam meint es manchmal zu gut.“',
+  lava: '„Die Hot-Stone-Massage ist vom Umtausch ausgeschlossen.“',
+  hunger: '„Sie hatten ohne Frühstück gebucht.“',
+};
 export const TEXT = {
   day: (n: number) => `Tag ${n}`,
   night: (n: number) => `Nacht ${n}`,

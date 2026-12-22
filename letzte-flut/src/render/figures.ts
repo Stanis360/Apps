@@ -3,7 +3,9 @@ import type { ToolId } from '../logic/balance';
 
 type Ctx = CanvasRenderingContext2D;
 
-export interface PlayerPose { facing: number; walk: number; moving: boolean; swing: number; tool: ToolId | null; hurt: boolean; depth: number }
+export interface PlayerPose { facing: number; walk: number; moving: boolean; swing: number; tool: ToolId | null; hurt: boolean; depth: number;
+  /** Andere Urlauber: Farbe der Streifen und ein winkender Arm. */
+  stripes?: string; wave?: boolean }
 
 /** Figur mit Strohhut. swing läuft beim Schlag von 0 bis 1, sonst -1. */
 export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: PlayerPose) {
@@ -41,7 +43,7 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   if (back) tool();
   c.beginPath(); c.roundRect(-8, -21, 16, 15, 5); c.fillStyle = shirt; c.fill();
   c.save(); c.clip();
-  for (const sy of [-18, -12.5]) { c.fillStyle = p.hurt ? '#fff' : '#e4573d'; c.fillRect(-9, sy, 18, 2.6); }
+  for (const sy of [-18, -12.5]) { c.fillStyle = p.hurt ? '#fff' : p.stripes ?? '#e4573d'; c.fillRect(-9, sy, 18, 2.6); }
   c.fillStyle = 'rgba(30,40,70,.16)'; c.fillRect(3, -22, 6, 20);
   c.restore();
   oval(c, fx * 1.6, -26 + fy, 7.2, 7, skin);
@@ -51,8 +53,13 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   oval(c, fx * 1.2, -30, 12, 4.6, '#c99a3f');
   oval(c, fx * 1.2, -30.8, 11.4, 4, '#eec767');
   c.beginPath(); c.ellipse(fx * 1.2, -31, 6.8, 8, 0, Math.PI, 0); c.fillStyle = '#f5d98a'; c.fill();
-  c.beginPath(); c.ellipse(fx * 1.2, -31.2, 6.8, 2.4, 0, 0, Math.PI); c.lineTo(fx * 1.2 - 6.8, -33.4); c.lineTo(fx * 1.2 + 6.8, -33.4); c.fillStyle = '#e4573d'; c.fill();
-  if (!back) tool();
+  c.beginPath(); c.ellipse(fx * 1.2, -31.2, 6.8, 2.4, 0, 0, Math.PI); c.lineTo(fx * 1.2 - 6.8, -33.4); c.lineTo(fx * 1.2 + 6.8, -33.4); c.fillStyle = p.stripes ?? '#e4573d'; c.fill();
+  if (p.wave) {
+    const hx = 13 + Math.sin(p.walk * 7) * 4;
+    c.strokeStyle = skin; c.lineWidth = 4; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(7, -17); c.lineTo(hx, -31); c.stroke();
+    oval(c, hx, -32, 2.8, 2.8, skin);
+  } else if (!back) tool();
   c.restore();
   if (sunk > 1) {
     c.save(); c.translate(x, y); c.scale(k, k);

@@ -3,12 +3,14 @@ import { craft, demolish, eat, interact, place, placeProblem } from './logic/act
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { swingTarget, update, type Input } from './logic/sim';
-import { clearGame, loadGame, loadProfile, recordEscape, saveGame, saveProfile, toolsFor } from './logic/save';
+import { clearGame, loadGame, loadProfile, recordEscape, saveGame, saveProfile, takeLetter, toolsFor, type Ending } from './logic/save';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
 import { Renderer } from './render/renderer';
 import { Sound } from './audio';
 import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
-import { hidePanel, showEnd, showMenu, showPause } from './ui/panel';
+import { hidePanel, showChoice, showEnd, showEnding, showMenu, showPause } from './ui/panel';
+import { LETTERS } from './texts/briefe';
+import { endScene, type EndScene } from './ui/ending';
 import { BUILD, TEXT } from './texts/de';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -26,7 +28,11 @@ let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
 
+/** Schlussbild: das Meer sinkt oder steigt hinter dem Text. */
+let scene: EndScene | null = null;
+
 function use(g: Game, w: World) {
+  scene = null;
   game = g;
   world = w;
   building = null;
@@ -54,6 +60,19 @@ function startNew(island: number) {
   use(n.game, n.world);
   play();
   if (TEXT.arrive[island]) hud.toast(TEXT.arrive[island]);
+  if (profile.letters[island] === 0) post();
+}
+/** Bringt den nächsten Brief dieser Insel, falls noch einer fehlt. */
+function post() {
+  const l = takeLetter(profile, game.islandIndex, LETTERS[game.islandIndex]);
+  if (!l) return;
+  saveProfile(store, profile);
+  hud.letter(l, game.time);
+  sound.letter();
+}
+function toggleLetter() {
+  const last = LETTERS[game.islandIndex][profile.letters[game.islandIndex] - 1];
+  if (!hud.dropLetter() && last) hud.letter(last, game.time);
 }
 function menu() {
   mode = 'menu';
@@ -61,7 +80,7 @@ function menu() {
   const saved = loadGame(store);
   if (saved) use(saved.game, saved.world);
   else { const n = fresh(profile.reached); use(n.game, n.world); }
-  showMenu(profile, saved ? play : null, startNew);
+  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending));
 }
 function pause() {
   if (mode !== 'play') return;
@@ -69,7 +88,7 @@ function pause() {
   building = null;
   saveGame(store, game);
   sound.setQuiet(true);
-  showPause(play, menu);
+  showPause(profile, play, menu);
 }
 function finish() {
   mode = 'end';
@@ -77,7 +96,21 @@ function finish() {
   if (game.phase === 'won') recordEscape(profile, game);
   saveProfile(store, profile);
   $('hud').hidden = true;
-  showEnd(game, profile, startNew, menu);
+  showEnd(game, profile, startNew, menu, ending);
+}
+function ending(e: Ending) {
+  mode = 'end';
+  if (!profile.endings.includes(e)) profile.endings.push(e);
+  saveProfile(store, profile);
+  const next = endScene(e);
+  use(next.game, next.world);
+  renderer.guests = next.guests;
+  scene = next;
+  sound.start();
+  sound.setQuiet(false);
+  sound.setSea(0);
+  if (e === 'plug') sound.plop();
+  showEnding(e, ending, menu);
 }
 
 function handle(events: GameEvent[]) {
@@ -93,9 +126,10 @@ function handle(events: GameEvent[]) {
         hud.toast(e.known ? TEXT.planKnown : TEXT.plan(BUILD[e.plan].name));
         profile.plans = game.plans.filter((p) => p === 'wall' || p === 'trap');
         saveProfile(store, profile);
+        post();
         break;
       case 'needTool': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needTool(e.tool)); } break;
-      case 'supplies': hud.toast(TEXT.supplies); break;
+      case 'supplies': hud.toast(TEXT.supplies); post(); break;
       case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
       case 'boatDamaged': hud.toast(TEXT.leak, true); break;
       case 'fireOut': hud.toast(TEXT.fireOut, true); break;
@@ -145,6 +179,7 @@ addEventListener('keydown', (e) => {
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
   else if (e.code === 'KeyE') handle(interact(game, world));
+  else if (e.code === 'KeyL') toggleLetter();
   else if (e.code === 'KeyF') handle(eat(game));
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
@@ -218,6 +253,7 @@ function frame(now: number) {
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
+  scene?.step(dt);
   const g = mode === 'play' ? ghost() : null;
   renderer.render(game, world, dt, g);
   if (mode === 'play') hud.update(game, world, building, g ? placeProblem(game, world, g.kind, g.tx, g.ty) : null);

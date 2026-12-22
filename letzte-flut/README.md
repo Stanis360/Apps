@@ -15,6 +15,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, Boot beladen, reparieren, ablegen |
 | F | essen (Fleisch nur am Feuer) |
+| L | letzten Brief zeigen oder weglegen |
 | Rechtsklick | Bauen abbrechen oder abreißen (halbe Kosten zurück) |
 | Esc / M | Pause / Ton |
 
@@ -29,7 +30,8 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Spuckfrösche** halten Abstand und spucken auf dich und das Boot. Die lila Kehle warnt vorher. Mauern und Bäume fangen die Spucke ab.
 - **Vulkan:** Lava im Krater verbrennt dich. Der Vulkan wirft Brocken: Ein gelber Kreis zeigt vorher, wo sie landen, und sie beschädigen auch Boot und Bauten. Obsidian (nur mit Spitzhacke) braucht man fürs Boot und den Obsidianspeer.
 - **Panzerkrabben** halten viel mehr aus und beißen härter zu als andere Krabben.
-- **Ende:** Wer vom Vulkan entkommt, erreicht das Festland.
+- **Geschichte:** Bei der Ankunft und in jeder Kiste kommt ein kurzer Brief vom Reiseveranstalter. Er liegt am Rand und hält das Spiel nicht an. L legt ihn weg oder zeigt ihn wieder, alle gelesenen stehen unter „Post“ in Menü und Pause.
+- **Ende:** Wer vom Vulkan entkommt, erreicht das Festland und wählt eines von zwei Enden. Danach lässt sich das Ende im Menü noch einmal ansehen.
 
 ## Entwickeln
 
@@ -41,5 +43,5 @@ npm run build && npm run smoke   # Durchlauf im echten Browser (braucht Playwrig
 npm run build:artifact  # alles in einer Datei: dist-artifact/index.html
 ```
 
-Regeln ohne Browser: `src/logic/` (alle Zahlen in `balance.ts`, Inseln in `islands.ts`). Darstellung: `src/render/`. Anzeigen: `src/ui/`. Texte: `src/texts/de.ts`.
+Regeln ohne Browser: `src/logic/` (alle Zahlen in `balance.ts`, Inseln in `islands.ts`). Darstellung: `src/render/`. Anzeigen: `src/ui/`. Texte: `src/texts/de.ts`, Briefe und Enden: `src/texts/briefe.ts`.
 Nach einem Umbau des Spielstands die Nummer am Ende von `GAME_KEY` in `save.ts` erhöhen.

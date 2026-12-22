@@ -106,3 +106,17 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 }
 @media (max-width: 760px) { #ziel { top: 112px; } #meldungen { top: 230px; width: 80vw; } #pegel { height: 180px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.brief { position: relative; padding: 14px 18px 12px; border-radius: 4px; background: #fbf1da; color: #2b3238; box-shadow: 0 6px 18px rgba(8, 28, 36, .35); border-top: 7px solid #e4573d; }
+.brief h3 { margin: 0 0 5px; font: 900 23px/1.05 "Londrina Solid", Figtree, sans-serif; }
+.brief p, #tafel .brief p { margin: 0; font-size: 16px; line-height: 1.42; max-width: none; }
+.brief small { display: block; margin-top: 8px; font-size: 14px; font-weight: 700; color: #7a4a35; }
+.brief i { display: block; margin-top: 8px; font-style: normal; font-size: 14px; font-weight: 700; color: #5d6a70; }
+.brief.gast { background: repeating-linear-gradient(#fffbe9 0 22px, #cfdde0 22px 23px); border-top: 0; }
+.brief.chef { background: #ecdfe9; border-top-color: #6b4470; }
+.brief.beleg { background: #fff; border-top: 3px dashed #a7adb0; }
+#brief { position: absolute; right: 16px; bottom: 76px; width: 316px; animation: rein .3s ease-out; }
+#tafel .post { display: grid; gap: 14px; max-width: 460px; }
+#tafel > div > .brief { max-width: 460px; }
+@media (max-width: 1180px) { #brief { width: 262px; bottom: 224px; padding: 10px 14px; } #brief p { font-size: 15px; } }
+.stoepsel svg { width: 190px; display: block; }

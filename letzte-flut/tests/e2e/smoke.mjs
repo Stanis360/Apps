@@ -20,6 +20,15 @@ try {
   await page.click('text=Spiel starten');
   await page.waitForTimeout(300);
   await shot('1-start');
+  check(await page.isVisible('#brief >> text=Willkommen im Paradies!'), 'Der erste Brief kommt bei der Ankunft');
+  check((await S(() => window.spiel.mode)) === 'play', 'Der Brief hält das Spiel nicht an');
+  await page.keyboard.press('l');
+  check(!(await page.isVisible('#brief')), 'L legt den Brief weg');
+  await S(() => { const g = window.spiel.game, o = g.objects.find((q) => q.kind === 'chest'); window.home = [g.player.x, g.player.y]; g.player.x = o.tx + 0.5; g.player.y = o.ty + 1.5; });
+  await page.keyboard.press('e');
+  check(await page.isVisible('#brief >> text=Unser Animationsteam'), 'In der Kiste liegt der nächste Brief');
+  await S(() => { const g = window.spiel.game; [g.player.x, g.player.y] = window.home; Object.assign(g.items, { wood: 0, stone: 0, fiber: 0 }); });
+  await page.waitForTimeout(700);
 
   const x0 = await S(() => window.spiel.game.player.x);
   await page.keyboard.down('a'); await page.waitForTimeout(500); await page.keyboard.up('a');
@@ -75,6 +84,10 @@ try {
 
   await page.keyboard.press('Escape');
   check((await S(() => window.spiel.mode)) === 'pause', 'Pause mit Esc');
+  await page.click('text=Post (2 von 15)');
+  check((await page.locator('#tafel .brief').count()) === 2, 'Gelesene Briefe stehen in der Post');
+  await shot('13-post');
+  await page.click('text=Zurück');
   const time = await S(() => window.spiel.game.time);
   await page.waitForTimeout(300);
   check((await S(() => window.spiel.game.time)) === time, 'In der Pause steht die Zeit');
@@ -175,6 +188,21 @@ try {
   await page.keyboard.press('e');
   check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende am Festland');
   await shot('12-festland');
+  await page.click('text=Stöpsel zurückstecken');
+  check(await page.isVisible('text=Plopp!'), 'Ende mit dem Stöpsel');
+  await page.waitForTimeout(1200);
+  await shot('14-stoepsel-anfang');
+  await page.waitForTimeout(8500);
+  await shot('15-stoepsel-ende');
+  await page.click('text=Das andere Ende ansehen');
+  check(await page.isVisible('text=Ein Stern!'), 'Ende mit der Bewertung');
+  await page.waitForTimeout(4500);
+  await shot('16-bewertung');
+  await page.click('text=Zum Menü');
+  check(await page.isVisible('text=Enden gesehen: 2 von 2'), 'Beide Enden sind gemerkt');
+  await shot('17-menue');
+  await page.click('text=Das Ende noch einmal');
+  check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende lässt sich noch einmal ansehen');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

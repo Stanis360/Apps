@@ -42,7 +42,12 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - Lava im Krater, dazu Ausbrüche: Lavabrocken mit gelbem Warnkreis treffen Spieler, Boot und Bauten.
 - Neuer Rohstoff Obsidian (nur mit Spitzhacke), neues Werkzeug Obsidianspeer, neue Kreatur Panzerkrabbe.
 - Wer entkommt, erreicht das Festland. Damit ist der Story-Modus einmal ganz spielbar.
-- **Offen:** Warum das Meer steigt, erklärt das Spiel noch nicht.
+
+## Geschichte: Der verlorene Stöpsel (von Stanis am 2026-12-22 gewählt, Wortlaut von Claude)
+- Lustig statt ernst: Der Billig-Veranstalter „Ebbe & Flott Reisen“ tut in Briefen so, als gehöre alles zum Urlaub.
+- Der Chef hat für mehr Privatstrand den Stöpsel des Meeres gezogen. Darunter ist noch ein Meer, das jetzt hochkommt. Den Stöpsel hat er aus Versehen dem Spieler als Souvenir verkauft.
+- 15 kurze Briefe: einer bei jeder Ankunft, einer je Kiste, immer in der richtigen Reihenfolge. Sie halten das Spiel nicht an. Das Ende ist auch ohne die Briefe verständlich.
+- Zwei Enden zur Wahl: Stöpsel zurückstecken oder heimfahren und einen Stern geben. Beide führen zum Endlos-Modus („Ihr nächster Urlaub hat kein Ende“).
 
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.

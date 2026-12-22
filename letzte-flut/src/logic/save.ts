@@ -6,11 +6,16 @@ import type { Game, World } from './state';
 
 const GAME_KEY = 'letzte-flut/spiel/1', PROFILE_KEY = 'letzte-flut/profil/1';
 
+/** Die beiden Enden: Stöpsel zurückstecken oder heimfahren und bewerten. */
+export type Ending = 'plug' | 'review';
+
 export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean;
   /** Höchste erreichte Insel und das Werkzeug, das man dorthin mitnimmt. */
   reached: number;
   /** Wie oft das Festland erreicht wurde. Schaltet später den Endlos-Modus frei. */
-  finished: number; tools: ToolId[] }
+  finished: number; tools: ToolId[];
+  /** Wie viele Briefe je Insel schon gelesen sind, und welche Enden man kennt. */
+  letters: number[]; endings: Ending[] }
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 const read = (s: Store | null, key: string): unknown => {
@@ -31,6 +36,8 @@ export function loadProfile(s: Store | null): Profile {
     reached: Math.max(0, Math.min(ISLANDS.length - 1, Math.floor(Number(p.reached ?? (p.escapes ? 1 : 0)) || 0))),
     finished: Number(p.finished) || 0,
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
+    letters: ISLANDS.map((_, i) => Math.max(0, Math.floor(Number(Array.isArray(p.letters) ? p.letters[i] : 0)) || 0)),
+    endings: (['plug', 'review'] as const).filter((e) => Array.isArray(p.endings) && p.endings.includes(e)),
   };
 }
 export const saveProfile = (s: Store | null, p: Profile) => write(s, PROFILE_KEY, p);
@@ -64,6 +71,14 @@ export function recordEscape(p: Profile, g: Game) {
   if (g.islandIndex === ISLANDS.length - 1) p.finished++;
   p.reached = Math.min(ISLANDS.length - 1, Math.max(p.reached, g.islandIndex + 1));
   for (const t of g.tools) if (!p.tools.includes(t)) p.tools.push(t);
+}
+
+/** Nächster ungelesener Brief der Insel. So stimmt die Reihenfolge, egal welche Kiste man zuerst öffnet. */
+export function takeLetter<T>(p: Profile, islandIndex: number, letters: T[]): T | null {
+  const n = p.letters[islandIndex];
+  if (n >= letters.length) return null;
+  p.letters[islandIndex] = n + 1;
+  return letters[n];
 }
 
 /** Auf der ersten Insel fängt man mit leeren Händen an, später mit dem mitgebrachten Werkzeug. */

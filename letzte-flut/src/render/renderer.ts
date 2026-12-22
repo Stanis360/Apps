@@ -29,6 +29,8 @@ export class Renderer {
   private smokeAt = 0;
   cam = { x: MAP / 2, y: MAP / 2 };
   unit = 48;
+  /** Winkende Urlauber in der Schlussszene. */
+  guests: { x: number; y: number; stripes: string }[] = [];
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   constructor(private canvas: HTMLCanvasElement) {
@@ -40,6 +42,7 @@ export class Renderer {
     this.bits = [];
     this.labels = [];
     this.scorch = [];
+    this.guests = [];
     this.crater = this.findCrater(world);
     this.cam = { x: game.player.x, y: game.player.y };
   }
@@ -199,6 +202,9 @@ export class Renderer {
       facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
+    this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
+      facing: Math.PI / 2, walk: time + i * 1.7, moving: false, swing: -1, tool: null, hurt: false, wave: true, stripes: q.stripes, depth: sea - this.heightOf(q.x, q.y),
+    })]));
     list.sort((a, b) => a[0] - b[0]);
     for (const [, paint] of list) paint();
 

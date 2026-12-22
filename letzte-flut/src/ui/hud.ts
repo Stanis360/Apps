@@ -5,6 +5,7 @@ import { heightAt } from '../logic/island';
 import { boatStages, type Game, type World } from '../logic/state';
 import { buildingSprite, itemSprite, toolSprite, type Sprite } from '../render/sprites';
 import { drawFlame } from '../render/figures';
+import type { Letter } from '../texts/briefe';
 import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, STAGES, TEXT, TOOL } from '../texts/de';
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -16,6 +17,14 @@ function icon(s: Sprite, size = 80): HTMLCanvasElement {
   const k = Math.min(size / s.w, size / s.h);
   c.getContext('2d')!.drawImage(s.image, (size - s.w * k) / 2, (size - s.h * k) / 2, s.w * k, s.h * k);
   return c;
+}
+/** Ein Brief als Papier, im Spiel und in der Sammlung gleich. */
+export function letterParts(l: Letter): HTMLElement[] {
+  return ([['h3', l.title], ['p', l.text], ['small', l.sign]] as const).map(([tag, text]) => {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    return e;
+  });
 }
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
 const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'berry', 'meat'];
@@ -44,6 +53,7 @@ export class Hud {
   private you = document.createElement('p');
   private boatKey = '';
   private top = 1;
+  private letterUntil = 0;
 
   constructor(onSlot: (s: Slot) => void) {
     for (const slot of SLOTS) {
@@ -100,6 +110,7 @@ export class Hud {
     this.marks.push({ el: last, level: def.peak + 0.4, night: def.waves.length - 1 });
     this.boatKey = 'neu';
     $('meldungen').textContent = '';
+    $('brief').hidden = true;
   }
 
   toast(text: string, danger = false) {
@@ -110,6 +121,22 @@ export class Hud {
     while (box.children.length > 2) box.firstElementChild!.remove();
     box.append(p);
     setTimeout(() => p.remove(), 5500);
+  }
+
+  /** Zeigt den Brief am Rand, ohne das Spiel anzuhalten. Er verschwindet nach der Lesezeit von selbst. */
+  letter(l: Letter, time: number) {
+    const el = $('brief'), key = document.createElement('i');
+    key.textContent = 'L: weglegen';
+    el.className = `brief ${l.from}`;
+    el.replaceChildren(...letterParts(l), key);
+    el.hidden = false;
+    this.letterUntil = time + 8 + l.text.split(' ').length * 0.4;
+  }
+  /** Legt den offenen Brief weg. false, wenn keiner offen war. */
+  dropLetter(): boolean {
+    const open = !$('brief').hidden;
+    $('brief').hidden = true;
+    return open;
   }
 
   private goal(g: Game, night: boolean): string {
@@ -177,6 +204,7 @@ export class Hud {
       (el.querySelector('small') as HTMLElement).style.visibility = have ? 'hidden' : '';
     }
 
+    if (g.time > this.letterUntil) $('brief').hidden = true;
     const goal = this.goal(g, c.night);
     if ($('ziel-text').textContent !== goal) $('ziel-text').textContent = goal;
     this.boat(g);
