@@ -1,0 +1,30 @@
+# Kernwerk – erste spielbare Version
+
+**Status:** freigegeben am 2026-12-22 (Stanis: „Ja, so bauen“). Konzept: https://claude.ai/artifact/YUNLWoPDtmASLXzFTHwF9H · Entwurf zum Antippen: https://claude.ai/artifact/GhLL2m1sif9DLCh1p9W3ki
+
+## Ziel
+
+Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program, aber mit eigenem Ziel: ein Schacht bis zum Planetenkern, 60 Bohrrohre tief. Etwa eine Stunde je Planet. Kein Kampf, keine Spielfigur, keine Handy-Steuerung.
+
+## Regeln
+
+- Zwei Startplaneten: Eis (Nickelerz, Methaneis, Wassereis) und Lava (Titanerz, Basalt, heiße Spalten). Je Planet ein eigener Spielstand, der sich selbst speichert.
+- Kette: Bohrmine → Schmelze (1:1) → Montagewerk (2 Folie/Faser + 1 Barren → 1 Bohrrohr) → Kernbohrer.
+- Maschinen legen Fertiges auf jedes angrenzende Band, das nicht in sie hineinführt. Nur Bänder haben eine Richtung.
+- Die Landekapsel nimmt Barren und Folie/Faser an. Daraus wird gebaut. Start: 100 Barren. Abriss gibt die Kosten voll zurück, also kann man sich nicht festfahren.
+- Strom verteilt sich ohne Kabel. Minen, Schmelzen und Montagewerke laufen ohne Strom mit 40 %, voll versorgt mit 100 %. Der Kernbohrer braucht Strom, je Schicht mehr. Solarfelder arbeiten nur am Tag.
+- Nur ein Kernbohrer je Planet. Das Tiefenkraftwerk liefert mehr, je tiefer der Schacht ist.
+- Der Planet verändert sich mit der Tiefe: Lavaflüsse werden schmaler (Bauland), Erdwärmewerke bis 70 % schwächer. Auf dem Eis werden die Spalten breiter; stehende Gebäude bleiben.
+- Ein Hinweis zeigt immer den nächsten Schritt. Am Kern gibt es eine Siegmeldung, danach geht es weiter.
+
+Alle Zahlen stehen in `kernwerk/src/daten.ts`.
+
+## Wege
+
+- **2D im Browser, Zeichnung direkt auf Canvas (gewählt):** Grafik aus dem freigegebenen Entwurf bleibt gleich. Vite, TypeScript und Vitest wie bei Tiefenkolonie, aber ohne Phaser, weil das Spiel weder Physik noch Szenen braucht.
+- Phaser: gleiche Technik wie Tiefenkolonie, aber die Grafik müsste neu gebaut werden.
+- 3D-Kugelplanet: näher an der Vorlage, von Stanis zugunsten von 2D verworfen.
+
+## Nicht dabei
+
+Weitere Schächte, Forschung, weitere Planeten, Handel, Ton.

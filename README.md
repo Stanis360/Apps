@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Kernwerk** (`kernwerk/`): Fabrikspiel, bei dem man bis zum Planetenkern bohrt, läuft im PC-Browser.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 
