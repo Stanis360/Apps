@@ -1,6 +1,7 @@
 import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
 import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
+import { canRush } from '../logic/sim';
 import { heightAt } from '../logic/island';
 import { boatStages, type Game, type World } from '../logic/state';
 import { buildingSprite, itemSprite, toolSprite, type Sprite } from '../render/sprites';
@@ -215,7 +216,12 @@ export class Hud {
     }
 
     if (g.time > this.letterUntil) $('brief').hidden = true;
-    const goal = this.goal(g, c.night);
+    const goal = this.goal(g, c.night), flut = $('flut');
+    flut.hidden = !canRush(g, w);
+    const label = g.rush ? TEXT.rushStop : TEXT.rush;
+    if (flut.textContent !== label) flut.textContent = label;
+    // Leuchtet, wenn bis zur Nacht nichts Nötiges mehr zu tun ist.
+    flut.className = goal === GOAL.protect ? 'bereit' : '';
     if ($('ziel-text').textContent !== goal) $('ziel-text').textContent = goal;
     this.boat(g);
     this.prompt(g, w, building, problem);

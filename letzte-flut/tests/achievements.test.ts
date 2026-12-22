@@ -33,7 +33,7 @@ test('Zähler: Ohne-Erfolge gibt es nur, wenn wirklich nichts passiert ist', () 
   expect(ids(won(1))).toEqual(expect.arrayContaining(['noleak', 'untouched']));
   expect(ids(won(1, (g) => { g.log.leaks = 1; g.log.hits = 1; }))).toEqual([]);
   expect(ids(won(0, (g) => { g.kills = 1; g.log.crafted = 1; }))).toEqual([]);
-  expect(ids(won(0, (g) => { g.time = 560; g.kills = 1; }))).toEqual(['express', 'barehands']);
+  expect(ids(won(0, (g) => { g.time = 290; g.kills = 1; }))).toEqual(['express', 'barehands']);
   expect(ids(won(2, (g) => { g.log.walls = 1; }))).toEqual([]);
   // Verloren oder noch unterwegs zählt nicht.
   expect(ids(won(1, (g) => { g.phase = 'lost'; }))).toEqual([]);
@@ -83,7 +83,7 @@ test('Aussehen wird gespeichert, aber nur, wenn es verdient ist', () => {
 describe('auch die schweren Erfolge sind schaffbar', () => {
   const ALL: ToolId[] = ['axe', 'pick', 'spear'];
   test.each<[string, number, ToolId[], Style]>([
-    ['express', 0, [], {}], ['noleak', 1, ALL, {}], ['nowalls', 2, ALL, {}],
+    ['express', 0, [], { hasty: true }], ['noleak', 1, ALL, {}], ['nowalls', 2, ALL, {}],
     ['barehands', 0, [], { bare: true }], ['peace', 0, [], { peace: true }], ['untouched', 1, ALL, { shell: true }],
   ])('%s', (id, island, tools, style) => {
     let done = false;

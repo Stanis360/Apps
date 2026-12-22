@@ -2,7 +2,7 @@ import { BUILDS, type BuildId } from './logic/balance';
 import { craft, demolish, eat, interact, place, placeProblem } from './logic/actions';
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
-import { swingTarget, update, type Input } from './logic/sim';
+import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
 import { clearGame, loadGame, loadProfile, recordEscape, recordTrip, saveGame, saveProfile, takeLetter, toolsFor, type Ending } from './logic/save';
 import { nextTrip, startTrip } from './logic/endless';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
@@ -157,6 +157,7 @@ function handle(events: GameEvent[]) {
   for (const e of events) {
     switch (e.type) {
       case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1, world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); break;
+      case 'cleared': hud.toast(TEXT.allBeaten); break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
@@ -222,6 +223,7 @@ addEventListener('keydown', (e) => {
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
   else if (e.code === 'KeyE') handle(interact(game, world));
+  else if (e.code === 'KeyN') callFlood();
   else if (e.code === 'KeyL') toggleLetter();
   else if (e.code === 'KeyF') handle(eat(game));
 });
@@ -249,6 +251,10 @@ function toggleSound() {
 $('ton').textContent = profile.muted ? 'Ton an' : 'Ton aus';
 $('ton').onclick = () => { toggleSound(); $('ton').blur(); };
 $('pause-knopf').onclick = pause;
+$('flut').onclick = () => { callFlood(); $('flut').blur(); };
+function callFlood() {
+  if (mode === 'play' && canRush(game, world) && toggleRush(game, world)) hud.toast(TEXT.rushOn);
+}
 $('essen').onclick = () => { if (mode === 'play') handle(eat(game)); $('essen').blur(); };
 
 function input(): Input {

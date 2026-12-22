@@ -1,6 +1,6 @@
 import { tripSums } from './endless';
 import type { Profile } from './save';
-import { defOf, type Game, type Log } from './state';
+import { defOf, playedSeconds, type Game, type Log } from './state';
 
 export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
 export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
@@ -27,7 +27,7 @@ interface Moment {
 }
 export interface Achievement { id: string; tier: Tier; skin?: { [S in Slot]: [S, Look[S]] }[Slot]; done: (m: Moment) => boolean }
 
-export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, express: 570, nights: 8, noFireNights: 5, manyNights: 15 };
+export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
 
 /** Reihenfolge ist die Reihenfolge der Anzeige. */
 export const ACHIEVEMENTS: Achievement[] = [
@@ -39,7 +39,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'sling', tier: 'mittel', skin: ['hat', 'frog'], done: ({ g }) => g.log.sling >= GOALS.sling },
   { id: 'traps', tier: 'mittel', skin: ['fire', 'green'], done: ({ g }) => g.log.traps >= GOALS.traps },
   { id: 'bombs', tier: 'mittel', done: ({ g }) => g.log.bombs >= GOALS.bombs },
-  { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && g.time <= GOALS.express },
+  { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && playedSeconds(g) <= GOALS.express },
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },
   { id: 'noleak', tier: 'schwer', skin: ['sail', 'pirate'], done: ({ g, fled }) => fled(1) && g.log.leaks === 0 },
   { id: 'nowalls', tier: 'schwer', skin: ['wear', 'vest'], done: ({ g, fled }) => fled(2) && g.log.walls === 0 },

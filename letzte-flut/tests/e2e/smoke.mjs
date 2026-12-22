@@ -95,10 +95,15 @@ try {
   await page.click('text=Weiterspielen');
   check((await S(() => window.spiel.game.buildings.length)) === 6, 'Weiterspielen nach dem Neuladen');
 
-  await S(() => { window.spiel.game.time = 178; window.spiel.skip(6); });
+  check(await page.isVisible('text=N: Flut jetzt rufen'), 'Der Knopf für die Flut');
+  await page.keyboard.press('n');
+  check(await page.isVisible('text=N: Doch noch warten'), 'N ruft die Flut');
+  await page.waitForTimeout(500);
+  await shot('27-flut-gerufen');
+  await page.waitForFunction(() => window.spiel.game.time > 131, null, { timeout: 15000 });
   await page.waitForTimeout(700);
   check((await page.textContent('#uhr-tag')) === 'Nacht 1', 'Die Nacht beginnt');
-  await S(() => { window.spiel.game.time = 268; window.spiel.game.items.wreck = 0; window.spiel.skip(3); });
+  await S(() => { window.spiel.game.time = 188; window.spiel.game.spawned = 99; window.spiel.game.items.wreck = 0; window.spiel.skip(3); });
   check((await S(() => window.spiel.game.drops.filter((d) => d.item === 'wreck').length)) === 4, 'Morgens liegen Wrackteile am Ufer');
   await S(() => { const p = window.spiel.game.drops.find((d) => d.item === 'wreck'); window.spiel.game.player.x = p.x + 1.4; window.spiel.game.player.y = p.y; });
   await page.waitForTimeout(1200);
@@ -128,7 +133,7 @@ try {
     w.tiles = undefined; w.field = undefined;
     g.player.x = o.tx + 3.5; g.player.y = o.ty + 0.5;
     g.buildings.push({ id: 5, kind: 'fire', tx: o.tx + 2, ty: o.ty + 1, hp: 60 }, { id: 6, kind: 'boat', tx: o.tx + 3, ty: o.ty - 3, hp: 220, stage: 1, stock: {} });
-    g.time = 215; g.spawned = 99;
+    g.time = 175; g.spawned = 99;
     g.crabs = [0, 1, 2].map((i) => ({ id: 70 + i, kind: i === 1 ? 'crab' : 'frog', x: g.player.x + 4 + i * 0.4, y: g.player.y - 1 + i, hp: 26, biteAt: 0, angle: 3, hurtAt: -9, leaving: false }));
   });
   await page.waitForTimeout(1050);
@@ -181,7 +186,7 @@ try {
   await shot('10-ausbruch');
   await page.waitForTimeout(1300);
   check(await S(() => window.spiel.game.bombs.length === 0 && window.spiel.game.player.health === 100), 'Lavabrocken landen daneben und verletzen nicht');
-  await S(() => { const g = window.spiel.game; g.time = 495; g.spawned = 99; g.nextBombAt = 1e9; g.crabs = [['brute', 2.6, 0.4], ['frog', 4, -1.5], ['crab', 1.5, 2]].map(([kind, x, y], i) => ({ id: 80 + i, kind, x: g.player.x + x, y: g.player.y + y, hp: kind === 'brute' ? 90 : 26, biteAt: 0, angle: 3, hurtAt: -9, leaving: false })); });
+  await S(() => { const g = window.spiel.game; g.time = 415; g.spawned = 99; g.nextBombAt = 1e9; g.crabs = [['brute', 2.6, 0.4], ['frog', 4, -1.5], ['crab', 1.5, 2]].map(([kind, x, y], i) => ({ id: 80 + i, kind, x: g.player.x + x, y: g.player.y + y, hp: kind === 'brute' ? 90 : 26, biteAt: 0, angle: 3, hurtAt: -9, leaving: false })); });
   await page.waitForTimeout(700);
   await shot('11-panzerkrabbe');
   await S(() => { const { game: g, world: w } = window.spiel; g.crabs = []; g.shots = []; g.time = 600; g.buildings = [{ id: 7, kind: 'boat', tx: 39, ty: Math.floor(g.player.y) - 2, hp: 220, stage: 3, stock: {} }]; g.player.y = Math.floor(g.player.y) + 0.5; w.tiles = undefined; });
@@ -213,7 +218,7 @@ try {
   await shot('19-endlos-insel');
   await S(() => {
     const { game: g, world: w } = window.spiel;
-    g.objects = []; g.crabs = []; w.tiles = undefined; g.tools = ['axe', 'pick']; g.time = 280; g.spawned = 99;
+    g.objects = []; g.crabs = []; w.tiles = undefined; g.tools = ['axe', 'pick']; g.time = 215; g.spawned = 99;
     g.player.x = 40.5; g.player.y = 40.5;
     g.buildings = [{ id: 7, kind: 'boat', tx: 39, ty: 38, hp: 220, stage: 3, stock: {} }];
   });
@@ -260,7 +265,7 @@ try {
   await page.click('text=Neue Strandinsel');
   await S(() => {
     const { game: g, world: w } = window.spiel;
-    g.objects = []; w.tiles = undefined; g.player.x = 42.5; g.player.y = 42.5; g.player.facing = 1.5; g.time = 215; g.spawned = 99;
+    g.objects = []; w.tiles = undefined; g.player.x = 42.5; g.player.y = 42.5; g.player.facing = 1.5; g.time = 150; g.spawned = 0;
     g.buildings = [{ id: 7, kind: 'boat', tx: 44, ty: 40, hp: 220, stage: 3, stock: {} }, { id: 8, kind: 'fire', tx: 40, ty: 42, hp: 60 }];
     g.items.meat = 5; g.log.meat = 4; g.player.hunger = 20;
   });

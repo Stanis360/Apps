@@ -59,6 +59,10 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - 17 Erfolge in vier Stufen von leicht bis sehr schwer, die sehr schweren sind nachweislich schaffbar.
 - Neues Aussehen für Hut, Kleidung, Segel und Feuer als Belohnung, die seltensten Sachen für die sehr schweren Erfolge. Nur Optik.
 
+## Nach dem ersten Test von Stanis (2026-12-22)
+- Rückmeldung zur Strandinsel: Man wartet viel zu lange, bis man fertig werden kann. Entweder mehr Gegner oder schneller fertig.
+- Umgesetzt wurde beides: Flut selbst rufen (N), Nacht endet mit dem letzten Angreifer, alle Tage und Nächte kürzer, Angreifer kommen dichter, am Strand 12/24/36 statt 8/15/24. Die Zeiten weiter oben sind damit überholt.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

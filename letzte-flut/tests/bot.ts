@@ -3,7 +3,7 @@ import { boatOf, centerOf, craft, demolish, distanceTo, eat, interact, missing, 
 import { clockAt } from '../src/logic/clock';
 import { heightAt, tileHeight } from '../src/logic/island';
 import { tilesOf } from '../src/logic/path';
-import { depthAt, update, type Input } from '../src/logic/sim';
+import { canRush, depthAt, toggleRush, update, type Input } from '../src/logic/sim';
 import { boatStages, type Game, type World } from '../src/logic/state';
 
 /** Besondere Spielweisen, die zeigen, dass die schweren Erfolge schaffbar sind. */
@@ -14,6 +14,8 @@ export interface Style {
   peace?: boolean;
   /** Nachts in einem Ring aus Palisaden stehen, von innen flicken und durch ihn hindurch kämpfen. */
   shell?: boolean;
+  /** Die Flut rufen, sobald nur noch Wrackteile fehlen und es ihm gut geht. */
+  hasty?: boolean;
   /** Nie Feuer machen, also nur Beeren essen. */
   nofire?: boolean;
 }
@@ -139,6 +141,8 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
         if (tileHeight(w.island.heights, tx, ty) > safe - 0.1 && !placeProblem(g, w, 'boat', tx, ty)) { place(g, w, 'boat', tx, ty); break; }
       }
     }
+    if (style.hasty && boat && boat.stage! > 0 && !boat.leak && p.health > 70 && !g.rush && canRush(g, w) && g.drops.every((d) => d.item !== 'wreck')
+      && (Object.entries(missing(g, boat)) as [Item, number][]).every(([i, n]) => i === 'wreck' || g.items[i] >= n)) toggleRush(g, w);
     const crab = g.crabs.map((c) => ({ c, d: Math.hypot(c.x - p.x, c.y - p.y) })).sort((a, b) => a.d - b.d)[0];
     if (g.time >= thinkAt) {
       thinkAt = g.time + 0.5;

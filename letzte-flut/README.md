@@ -2,7 +2,7 @@
 
 Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel, das Meer steigt jede Nacht. Bau ein Boot, bevor nach der letzten Nacht alles unter Wasser steht. Konzept: `docs/superpowers/specs/2026-12-22-letzte-flut-design.md`.
 
-**Stand: drei Inseln bis zum Festland.** Strand (drei Nächte, höchstens 13,5 Minuten), Dschungel (vier Nächte, höchstens 18 Minuten) und Vulkan (fünf Nächte, höchstens 22,5 Minuten). Jede Insel ist zufällig.
+**Stand: drei Inseln bis zum Festland.** Strand (drei Nächte, höchstens 9,5 Minuten), Dschungel (vier Nächte, höchstens 14,5 Minuten) und Vulkan (fünf Nächte, höchstens 19 Minuten). Jede Insel ist zufällig.
 
 ## Steuerung
 
@@ -14,6 +14,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, Boot beladen, reparieren, ablegen |
+| N | Flut sofort rufen, noch einmal N hält sie auf |
 | F | essen (Fleisch nur am Feuer) |
 | L | letzten Brief zeigen oder weglegen |
 | Rechtsklick | Bauen abbrechen oder abreißen (halbe Kosten zurück) |
@@ -22,6 +23,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 ## Regeln
 
 - **Flut:** Die helle gestrichelte Linie am Boden zeigt, wie weit das Wasser in der nächsten Nacht kommt. Links am Pegel siehst du, wie hoch du stehst.
+- **Kein Leerlauf:** Mit N läuft der Rest des Tages im Zeitraffer. Sind nachts alle Angreifer besiegt, kommt der Morgen von selbst früher. Vorgespulte Zeit zählt nicht als Spielzeit.
 - **Boot:** Rumpf, Mast, Segel. Für Mast und Segel braucht man Wrackteile, die nach jeder Nacht am Ufer liegen. Deshalb gelingt die Flucht frühestens am letzten Tag.
 - **Krabben** greifen dich und das Boot an. Ein zerbissenes Boot hat ein Leck und muss mit 10 Holz geflickt werden.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.

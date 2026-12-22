@@ -1,6 +1,6 @@
 import { BERRY_REGROW, BOMB, BRUTE, CRAB, DAMAGE, DEEP, FROG, MAP, OBJECTS, PLAYER, REACH, SLING, TRAP, type Cost } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, nearFire } from './actions';
-import { clockAt, seaLevel, totalSeconds } from './clock';
+import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, tileHeight } from './island';
 import { flowField, tilesOf } from './path';
 import { nextRandom } from './rng';
@@ -217,7 +217,7 @@ function spawnCrabs(g: Game, w: World) {
     g.spawned = 0;
     return;
   }
-  const wanted = Math.min(def.waves[c.day], Math.ceil((c.progress / 0.7) * def.waves[c.day]));
+  const wanted = Math.min(def.waves[c.day], Math.ceil((c.progress / 0.5) * def.waves[c.day]));
   if (g.spawned >= wanted) return;
   const boat = boatOf(g);
   const target = boat && random(g) < 0.5 ? centerOf(boat) : g.player;
@@ -433,15 +433,44 @@ function wreckage(g: Game, w: World, out: GameEvent[]) {
   }
 }
 
+/** Kann der Spieler gerade die Flut rufen? Am letzten Tag nicht, die wäre das Ende. */
+export const canRush = (g: Game, w: World) => {
+  const c = clockAt(w.island.def, g.time);
+  return g.phase === 'playing' && !c.night && c.day < w.island.def.waves.length - 1;
+};
+/** Ruft die Flut oder nimmt den Ruf zurück. */
+export function toggleRush(g: Game, w: World): boolean {
+  g.rush = canRush(g, w) && !g.rush;
+  return g.rush;
+}
+/** Zeitraffer gegen Leerlauf: am Tag auf Wunsch, nachts von selbst, sobald alle Angreifer besiegt sind. */
+function hurry(g: Game, c: Clock, waves: number[], dt: number, out: GameEvent[]) {
+  const last = c.day === waves.length - 1;
+  if (last || (c.night ? g.spawned < waves[c.day] || g.crabs.length > 0 : !g.rush)) return;
+  if (c.night && !g.rush) {
+    g.rush = true;
+    out.push({ type: 'cleared' });
+  }
+  const extra = Math.max(0, Math.min(dt * (c.night ? 14 : 24), c.secondsLeft - dt));
+  g.time += extra;
+  g.skipped += extra;
+  g.nextBombAt += extra;
+}
+
 /** Ein Zeitschritt. Verändert den Zustand und meldet, was passiert ist. */
 export function update(g: Game, w: World, input: Input, dt: number): GameEvent[] {
   const out: GameEvent[] = [];
   if (g.phase !== 'playing') return out;
   const def = w.island.def, before = clockAt(def, g.time);
   g.time += dt;
+  hurry(g, before, def.waves, dt, out);
   const now = clockAt(def, g.time);
-  if (now.night && !before.night) out.push({ type: 'night', index: now.day });
+  if (now.night && !before.night) {
+    g.rush = false;
+    out.push({ type: 'night', index: now.day });
+  }
   if (!now.night && before.night) {
+    g.rush = false;
     out.push({ type: 'day', index: now.day });
     washAshore(g, w, out);
   }

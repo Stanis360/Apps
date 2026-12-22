@@ -3,9 +3,10 @@ import { BOMB, BUILDS, PLAYER } from '../src/logic/balance';
 import { boatOf, demolish, eat, interact, interaction, place, placeProblem } from '../src/logic/actions';
 import { clockAt, seaLevel } from '../src/logic/clock';
 import { isLava, tileHeight } from '../src/logic/island';
-import { IDLE, update } from '../src/logic/sim';
+import { ISLANDS } from '../src/logic/islands';
+import { canRush, IDLE, toggleRush, update } from '../src/logic/sim';
 import { loadGame, loadProfile, recordEscape, saveGame, toolsFor } from '../src/logic/save';
-import { mapChanged, newGame, type Crab, type Game, type World } from '../src/logic/state';
+import { mapChanged, newGame, playedSeconds, type Crab, type Game, type World } from '../src/logic/state';
 
 let g: Game, w: World;
 const run = (seconds: number, input = IDLE) => {
@@ -17,12 +18,13 @@ const run = (seconds: number, input = IDLE) => {
 const calm = (seconds: number) => {
   for (let t = 0; t < seconds; t += 0.05) {
     g.crabs = []; g.player.hunger = 100;
-    if (g.phase === 'playing' && g.time < 805) g.player.health = 100;
+    if (g.phase === 'playing' && g.time < 3 * CYCLE - 5) g.player.health = 100;
     update(g, w, IDLE, 0.05);
   }
 };
 const crab = (x: number, y: number): Crab => ({ id: g.nextId++, kind: 'crab', x, y, hp: 32, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
-const NIGHT = 181;
+const DAY = ISLANDS[0].daySeconds, CYCLE = DAY + ISLANDS[0].nightSeconds;
+const NIGHT = DAY + 1;
 
 beforeEach(() => {
   ({ game: g, world: w } = newGame(0, 42));
@@ -34,11 +36,11 @@ beforeEach(() => {
 
 test('das Meer steigt nur nachts und bis über den Gipfel', () => {
   const def = w.island.def;
-  expect(seaLevel(def, 179)).toBe(1);
-  expect(seaLevel(def, 225)).toBeCloseTo(1.8);
-  expect(seaLevel(def, 271)).toBe(2.6);
-  expect(seaLevel(def, 810)).toBe(11);
-  expect(clockAt(def, 185)).toMatchObject({ day: 0, night: true });
+  expect(seaLevel(def, DAY - 1)).toBe(1);
+  expect(seaLevel(def, DAY + 30)).toBeCloseTo(1.8);
+  expect(seaLevel(def, CYCLE + 1)).toBe(2.6);
+  expect(seaLevel(def, 3 * CYCLE)).toBe(11);
+  expect(clockAt(def, DAY + 5)).toMatchObject({ day: 0, night: true });
 });
 
 test('Axt fällt Bäume schneller', () => {
@@ -112,10 +114,10 @@ test('zerbissenes Boot bekommt ein Leck, behält aber alle Teile und lässt sich
 
 test('nach jeder Nacht liegen genug Wrackteile am Ufer, auch wenn welche verloren gingen', () => {
   g.items.wreck = 0;
-  g.time = 269;
+  g.time = CYCLE - 1;
   calm(2);
   expect(g.drops.filter((d) => d.item === 'wreck')).toHaveLength(4);
-  g.time = 539;
+  g.time = 2 * CYCLE - 1;
   calm(2);
   expect(g.drops.filter((d) => d.item === 'wreck')).toHaveLength(9);
   const sea = seaLevel(w.island.def, g.time);
@@ -136,22 +138,22 @@ test('Feuer geht unter Wasser aus; Fleisch isst man nur am Feuer', () => {
   expect(eat(g)).toEqual([]);
   place(g, w, 'fire', 42, 40);
   expect(eat(g)).toEqual([{ type: 'eat' }]);
-  g.time = 175 + 540;
-  while (!g.buildings[0].out && g.time < 803) calm(1);
+  g.time = 2 * CYCLE + DAY - 5;
+  while (!g.buildings[0].out && g.time < 3 * CYCLE - 7) calm(1);
   expect(g.buildings[0].out).toBe(true);
   expect(seaLevel(w.island.def, g.time)).toBeGreaterThan(tileHeight(w.island.heights, 42, 40));
 });
 
 test('ohne Boot geht man in der dritten Nacht unter', () => {
-  g.time = 700;
+  g.time = 2 * CYCLE + DAY - 5;
   calm(115);
   expect(g).toMatchObject({ phase: 'lost', cause: 'flood' });
 });
 
 test('am Morgen verschwinden die Krabben', () => {
   const heal = (s: number) => { for (let i = 0; i < s; i++) { g.player.health = 100; run(1); } };
-  g.time = 200;
-  heal(60);
+  g.time = DAY + 20;
+  heal(30);
   expect(g.kills + g.crabs.length).toBeGreaterThan(0);
   heal(60);
   expect(g.crabs).toHaveLength(0);
@@ -297,7 +299,7 @@ describe('Vulkan', () => {
   });
 
   test('Panzerkrabbe reißt Palisaden ein und braucht mit dem Obsidianspeer drei Treffer', () => {
-    g.nextBombAt = 1e9; g.time = NIGHT; g.spawned = 99;
+    g.nextBombAt = 1e9; g.time = ISLANDS[2].daySeconds + 1; g.spawned = 99;
     g.player.x = 40.5;
     g.tools = ['glass'];
     g.crabs = [{ ...crab(42.2, 58.5), kind: 'brute', hp: 95 }];
@@ -310,5 +312,50 @@ describe('Vulkan', () => {
     const p = loadProfile(null);
     recordEscape(p, g);
     expect(p).toMatchObject({ reached: 2, finished: 1 });
+  });
+});
+
+describe('kein Leerlauf', () => {
+  test('N ruft die Flut: Der Tag läuft im Zeitraffer, zählt aber nicht als Spielzeit; noch einmal N hält an', () => {
+    g.time = 10;
+    expect(toggleRush(g, w)).toBe(true);
+    run(1);
+    const reached = g.time;
+    expect(reached).toBeGreaterThan(30);
+    expect(playedSeconds(g)).toBeCloseTo(11, 0);
+    expect(toggleRush(g, w)).toBe(false);
+    run(1);
+    expect(g.time).toBeCloseTo(reached + 1, 1);
+    toggleRush(g, w);
+    const events = run(6);
+    expect(events.filter((e) => e.type === 'night')).toHaveLength(1);
+    expect(g.rush).toBe(false);
+    expect(g.time).toBeLessThan(DAY + 6);
+    expect(canRush(g, w)).toBe(false);
+  });
+
+  test('am letzten Tag lässt sich die Flut nicht rufen', () => {
+    g.time = 2 * CYCLE + 5;
+    expect(toggleRush(g, w)).toBe(false);
+  });
+
+  test('sind alle Angreifer besiegt, kommt der Morgen früher; solange einer lebt, nicht', () => {
+    g.time = NIGHT + 32; g.spawned = 99; g.items.wreck = 0;
+    g.crabs = [crab(70, 40)];
+    run(1);
+    expect(g.time).toBeCloseTo(NIGHT + 33, 0);
+    g.crabs = [];
+    const events = run(3);
+    expect(events.map((e) => e.type)).toEqual(expect.arrayContaining(['cleared', 'day', 'wreck']));
+    expect(events.filter((e) => e.type === 'cleared')).toHaveLength(1);
+    expect(g.rush).toBe(false);
+    expect(seaLevel(w.island.def, g.time)).toBe(2.6);
+  });
+
+  test('alte Spielstände landen an der gleichen Stelle des kürzeren Ablaufs', () => {
+    const { skipped: _s, ...old } = JSON.parse(JSON.stringify(g));
+    const load = (time: number) => clockAt(w.island.def, loadGame({ getItem: () => JSON.stringify({ ...old, time }), setItem: () => {}, removeItem: () => {} })!.game.time);
+    expect(load(90)).toMatchObject({ day: 0, night: false, progress: 0.5 });
+    expect(load(270 + 180 + 45)).toMatchObject({ day: 1, night: true, progress: 0.5 });
   });
 });

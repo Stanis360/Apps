@@ -41,6 +41,10 @@ export interface Game {
   seed: number;
   rng: number;
   time: number;
+  /** Vorgespulte Sekunden. time enthält sie, die gezeigte Spielzeit nicht. */
+  skipped: number;
+  /** Zeitraffer: Der Spieler hat die Flut gerufen, oder nachts sind alle Angreifer besiegt. */
+  rush?: boolean;
   phase: Phase;
   cause?: LossCause;
   player: { x: number; y: number; facing: number; health: number; hunger: number; swingAt: number; hurtAt: number; moving: boolean };
@@ -87,7 +91,7 @@ export type GameEvent =
   | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' }
   | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
   | { type: 'night'; index: number } | { type: 'day'; index: number }
-  | { type: 'fireOut' } | { type: 'end' };
+  | { type: 'cleared' } | { type: 'fireOut' } | { type: 'end' };
 
 /** Zahlen der aktuellen Insel, aus der Story oder gewürfelt. */
 export const defOf = (g: Pick<Game, 'islandIndex' | 'trip'>): IslandDef => g.trip?.def ?? ISLANDS[g.islandIndex];
@@ -97,7 +101,7 @@ export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []
   return {
     world: { island },
     game: {
-      ...(trip && { trip }), islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, phase: 'playing',
+      ...(trip && { trip }), islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, skipped: 0, phase: 'playing',
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
       items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
       tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],
@@ -105,5 +109,7 @@ export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []
     },
   };
 }
+
+export const playedSeconds = (g: Game) => g.time - g.skipped;
 
 export const boatStages = (g: Game): Cost[] => defOf(g).boat;

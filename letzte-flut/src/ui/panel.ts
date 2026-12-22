@@ -1,5 +1,5 @@
 import { ACHIEVEMENTS, owns, SKINS, SLOTS_LOOK, unlockedBy, type Achievement, type Look, type Slot, type Tier } from '../logic/achievements';
-import type { Game } from '../logic/state';
+import { playedSeconds, type Game } from '../logic/state';
 import { drawFlame, drawPlayer } from '../render/figures';
 import { buildingSprite, draw } from '../render/sprites';
 import { ACHIEVEMENT, AWARD, SKIN, SLOT, TIER } from '../texts/erfolge';
@@ -42,7 +42,7 @@ function keys() {
   const dl = el('dl');
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen'],
-    ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
+    ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
   ]) dl.append(el('dt', k), el('dd', v));
   return dl;
 }
@@ -175,7 +175,7 @@ export const showPause = (p: Profile, resume: () => void, menu: () => void): voi
 
 export function showEnd(g: Game, p: Profile, start: (island: number) => void, menu: () => void, end: (e: Ending) => void) {
   const won = g.phase === 'won', next = g.islandIndex + 1, more = next < ISLANDS.length;
-  const score = `${clockText(g.time)} ${won ? 'gebraucht' : 'durchgehalten'} und ${g.kills} Angreifer besiegt`;
+  const score = `${clockText(playedSeconds(g))} ${won ? 'gebraucht' : 'durchgehalten'} und ${g.kills} Angreifer besiegt`;
   if (won && !more) { showChoice(end, `Hinter dir versinkt der Vulkan, vor dir liegt festes Land. Du hast ${score}.`); return; }
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   let outlook: string;

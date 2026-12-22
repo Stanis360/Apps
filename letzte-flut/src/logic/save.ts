@@ -2,9 +2,10 @@ import type { BuildId, ToolId } from './balance';
 import { TOOLS } from './balance';
 import { makeHeights } from './island';
 import { ISLANDS } from './islands';
+import { clockAt } from './clock';
 import { tripSums } from './endless';
 import { DEFAULT_LOOK, owns, SKINS, SLOTS_LOOK, type Look } from './achievements';
-import { defOf, newLog, type Game, type World } from './state';
+import { defOf, newLog, playedSeconds, type Game, type World } from './state';
 
 const GAME_KEY = 'letzte-flut/spiel/1', TRIP_KEY = 'letzte-flut/endlos/1', PROFILE_KEY = 'letzte-flut/profil/1';
 
@@ -79,6 +80,14 @@ export function loadGame(s: Store | null, trip = false): { game: Game; world: Wo
   if (g.trip) g.trip.log ??= { ...newLog(), partial: true };
   for (const c of g.crabs) c.kind ??= 'crab';
   const def = defOf(g);
+  if (g.skipped === undefined) {
+    g.skipped = 0;
+    if (!g.trip) {
+      // Damals hatten Tage 180 und Nächte 90 Sekunden: gleiche Stelle im neuen, kürzeren Ablauf.
+      const old = clockAt({ ...def, daySeconds: 180, nightSeconds: 90 }, g.time);
+      g.time = old.day * (def.daySeconds + def.nightSeconds) + (old.night ? def.daySeconds + old.progress * def.nightSeconds : old.progress * def.daySeconds);
+    }
+  }
   return { game: g, world: { island: { def, seed: g.seed, heights: makeHeights(def, g.seed) } } };
 }
 
@@ -86,7 +95,7 @@ export function loadGame(s: Store | null, trip = false): { game: Game; world: Wo
 export function recordEscape(p: Profile, g: Game) {
   p.escapes++;
   // Die Bestzeit gilt für die Strandinsel, damit sie vergleichbar bleibt.
-  if (g.islandIndex === 0) p.bestSeconds = Math.min(p.bestSeconds ?? Infinity, g.time);
+  if (g.islandIndex === 0) p.bestSeconds = Math.min(p.bestSeconds ?? Infinity, playedSeconds(g));
   if (g.islandIndex === ISLANDS.length - 1) p.finished++;
   p.reached = Math.min(ISLANDS.length - 1, Math.max(p.reached, g.islandIndex + 1));
   for (const t of g.tools) if (!p.tools.includes(t)) p.tools.push(t);

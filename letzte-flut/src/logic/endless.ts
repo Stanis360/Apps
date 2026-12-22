@@ -2,7 +2,7 @@ import type { BuildId, Cost, Item, ToolId } from './balance';
 import { clockAt } from './clock';
 import { ISLANDS, type IslandDef } from './islands';
 import { makeRng } from './rng';
-import { defOf, newGame, newLog, type Game, type Log, type World } from './state';
+import { defOf, newGame, newLog, playedSeconds, type Game, type Log, type World } from './state';
 
 /** Motto einer Endlos-Insel: verändert nur die Zahlen der Insel, keine Regeln. */
 export type Motto = 'start' | 'group' | 'wellness' | 'guards' | 'seaview' | 'short' | 'bare' | 'quiet' | 'stones';
@@ -48,8 +48,8 @@ export function endlessDef(island: number, seed: number, level: number, motto: M
     frogs: waves.map((n) => Math.round(n * frogShare)),
     brutes: waves.map((n, i) => Math.round(n * bruteShare * (i ? 1 : 0.5))),
     ...(base.eruptions && { eruptions: each(nights, (i) => Math.max(6, (24 - level - i * 3) * (motto === 'stones' ? 0.6 : 1))) }),
-    daySeconds: Math.max(110, (motto === 'short' ? 145 : 180) - level * 4),
-    nightSeconds: 90,
+    daySeconds: Math.max(95, (motto === 'short' ? 115 : 145) - level * 4),
+    nightSeconds: 65,
     counts: Object.fromEntries(Object.entries(base.counts).map(([k, n]) => [k, Math.round(n * (k === 'berry' || k === 'fiber' ? area : k === 'obsidian' && motto === 'stones' ? 1.8 : plenty))])) as IslandDef['counts'],
     chests: motto === 'bare' || motto === 'group' ? [...base.chests, [1.5, 3, 'supplies'], [3, top + 1, 'supplies']] : base.chests,
     boat,
@@ -82,5 +82,5 @@ function sumLogs(g: Game): Log {
 /** Stand des ganzen Urlaubs einschließlich der laufenden Insel. level zählt die geschafften Inseln. */
 export function tripSums(g: Game) {
   const t = g.trip!;
-  return { level: t.level + (g.phase === 'won' ? 1 : 0), nights: t.nights + clockAt(defOf(g), g.time).day, seconds: t.seconds + g.time, kills: t.kills + g.kills };
+  return { level: t.level + (g.phase === 'won' ? 1 : 0), nights: t.nights + clockAt(defOf(g), g.time).day, seconds: t.seconds + playedSeconds(g), kills: t.kills + g.kills };
 }
