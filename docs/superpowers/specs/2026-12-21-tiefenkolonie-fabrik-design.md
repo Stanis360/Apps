@@ -82,8 +82,8 @@ schon ein Lager neben dem Aufzug.
 
 ### Schmieden und Ausrüstung
 - Die Waffenschmiede sammelt Waffenteile über Bänder. Sind genug für die nächste Stufe da und
-  liegt genug **Kristallerz im Lager**, wird es automatisch aus dem Lager abgebucht, und die Stufe
-  steigt.
+  liegt genug **Kristallerz im Lager**, kann man die nächste Stufe schmieden. Seit 22.12.2026 passiert
+  das nie von selbst (Wunsch von Stanis): Man klickt die Schmiede an oder nimmt „Kristallerz verteilen“.
 - Kosten je Stufe (von Stufe n auf n+1, n = 1 … 4, höchstens Stufe 5):
   - Waffe: `10 × 1,6^(n−1)` Waffenteile (gerundet) und `10 × 1,6^(n−1)` Kristallerz
   - Rüstung: `15 × 1,6^(n−1)` Eisenbarren (gerundet) und `10 × 1,6^(n−1)` Kristallerz

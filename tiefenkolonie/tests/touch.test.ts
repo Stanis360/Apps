@@ -52,7 +52,7 @@ describe('Eingabe-Modus', () => {
       else if (o && typeof o === 'object') Object.values(o).forEach(walk);
     };
     walk(T);
-    texts.push(T.hud.bugs(1, 5, 0), T.hud.heat(50, true), T.hud.rod(0, 0), T.levelUp.pick(3), T.danger.menu(0, 0, 0, 0), T.danger.menu(1, 1, 1, 1), T.base.store.upgrade(2, 1, 0), T.base.core.offer('a', 1, 'b', 'c'), T.base.store.full('x'), T.base.glowInStorage(1), T.base.oven.offer(5, 9), T.base.oven.ask(5, 9, 0, 20));
+    texts.push(T.hud.bugs(1, 5, 0), T.hud.heat(50, true), T.hud.rod(0, 0), T.levelUp.pick(3), T.danger.menu(0, 0, 0, 0), T.danger.menu(1, 1, 1, 1), T.base.store.upgrade(2, 1, 0), T.base.core.offer('a', 1, 'b', 'c'), T.base.store.full('x'), T.base.spend.button(1), T.base.buyTier.offer(2), T.base.glowInStorage(1), T.base.oven.offer(5, 9), T.base.oven.ask(5, 9, 0, 20));
     expect(texts.filter((t) => /Taste|Esc\b|Enter|WASD|Maus|klick|\(T\)|· [A-Z]$|\bM drücken/i.test(t))).toEqual([]);
   });
 });
