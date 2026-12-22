@@ -1,4 +1,4 @@
-import { PLANETEN, GEBAEUDE, ROHRE } from '../src/daten';
+import { PLANETEN, PLANET_IDS, GEBAEUDE, ROHRE } from '../src/daten';
 import type { PlanetId, Typ } from '../src/daten';
 import { Fabrik } from '../src/fabrik';
 import { FESTE, baum, festeErforscht, forschungsKosten } from '../src/forschung';
@@ -19,9 +19,9 @@ const plan = (id: PlanetId): Bau[] => [
   ['mine', 3, 13], ['weg', [4, 13], [9, 13]], ['schmelze', 9, 13], ['weg', [10, 13], [17, 13], [17, 9]], ['mine', 4, 12], ['mine', 5, 12], ['mine', 5, 14],
   ['montage', 17, 8], ['weg', [19, 8], [24, 8]],
   ['wind', 11, 3], ['wind', 12, 3], ['wind', 13, 3], ['wind', 14, 3], ['bohrer', 24, 8],
-  ...(id === 'eis'
-    ? ([['mine', 31, 15], ['weg', [30, 15], [27, 15]], ['zelle', 25, 15], ['mine', 29, 14]] as Bau[])
-    : ([['geo', 25, 15], ['geo', 29, 13]] as Bau[])),
+  ...(PLANETEN[id].eigenIst === 'ware'
+    ? ([['mine', 31, 15], ['weg', [30, 15], [27, 15]], [PLANETEN[id].eigen, 25, 15], ['mine', 29, 14]] as Bau[])
+    : ([[PLANETEN[id].eigen, 25, 15], [PLANETEN[id].eigen, 29, 13]] as Bau[])),
   ['kraft', 27, 8], ['kraft', 27, 10], ['kraft', 30, 8],
 ];
 
@@ -35,7 +35,7 @@ function forsche(f: Fabrik) {
   }
 }
 
-it.each(['eis', 'lava'] as const)('%s lässt sich bis zum Kern durchspielen', (id) => {
+it.each(PLANET_IDS)('%s lässt sich bis zum Kern durchspielen', (id) => {
   const f = new Fabrik(id);
   const b = bauer(f);
   const offen = plan(id);

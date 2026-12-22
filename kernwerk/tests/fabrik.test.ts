@@ -1,10 +1,10 @@
-import { ROHRE, START_BARREN, TEMPO } from '../src/daten';
+import { PLANET_IDS, ROHRE, START_BARREN, TEMPO } from '../src/daten';
 import { Fabrik } from '../src/fabrik';
 import { ladeKarte } from '../src/karte';
 import { bauer, laufe, reich } from './hilfe';
 
 describe('Karte', () => {
-  it.each(['eis', 'lava'] as const)('%s hat alle Rohstoffe und eine freie Kapsel', (id) => {
+  it.each(PLANET_IDS)('%s hat alle Rohstoffe und eine freie Kapsel', (id) => {
     const k = ladeKarte(id);
     const arten = new Set<string>();
     for (let x = 0; x < 44; x++) for (let y = 0; y < 28; y++) if (k.erz(x, y)) arten.add(k.erz(x, y)!);

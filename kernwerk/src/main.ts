@@ -1,8 +1,8 @@
 import { Ansicht, Kamera } from './ansicht';
 import type { Planteil, Vorschau } from './ansicht';
 import { maleKern, malePlanet } from './bilder';
-import { GEBAEUDE, PLANETEN, PROBEN_IDS, ROHRE, TEILE, TEIL_IDS, beschreibung, kostenText, postenName, zahl } from './daten';
-import type { PlanetId, Posten, Probe, TeilId, Typ, Ware } from './daten';
+import { GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
+import type { Posten, TeilId, Typ, Ware, Zutat } from './daten';
 import { DREHBAR, Fabrik, RICHTUNGEN } from './fabrik';
 import type { Gebaeude, Richtung, Rolle } from './fabrik';
 import { finde, klar } from './forschung';
@@ -10,7 +10,10 @@ import { Forschungsblick, malePosten } from './forschungsblick';
 import { maleBand } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
 import { paketText, pruefeMeilensteine } from './meilensteine';
-import { empfange, lade, loesche, speichere, verschicke } from './speicher';
+import { dreheFeld } from './karte';
+import { Reise, liesOrt } from './reise';
+import { lade, loescheAlles, speichere } from './speicher';
+import { Sternenkarte } from './sternenkarte';
 import { naechstesZiel } from './ziele';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -23,14 +26,16 @@ const TAKT = 1 / 60;
 type Werkzeug = Typ | 'abriss' | 'bauplan';
 /** Bauleiste in Gruppen. Was noch nicht erforscht ist, fehlt. */
 const GRUPPEN: [string, (Typ | 'bauplan')[]][] = [
-  ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze']],
+  ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse']],
   ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk']],
-  ['Strom', ['wind', 'solar', 'zelle', 'geo', 'kraft', 'akku', 'methan', 'fusion', 'magma']],
-  ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'bauplan']],
+  ['Strom', ['wind', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
+  ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'rampe', 'bauplan']],
 ];
 const istTyp = (w: Werkzeug | null): w is Typ => !!w && w !== 'abriss' && w !== 'bauplan';
 const flaeche = $<HTMLCanvasElement>('c'), kernbild = $<HTMLCanvasElement>('kern'), bullauge = stift($<HTMLCanvasElement>('pc'));
 const kamera = new Kamera();
+let reise: Reise | null = null;
+/** Der Planet, der gerade zu sehen ist. */
 let f: Fabrik | null = null;
 let ansicht: Ansicht;
 let werkzeuge: Werkzeug[] = [];
@@ -42,64 +47,54 @@ let richtung: Richtung = 1;
 let gewaehlt: Gebaeude | null = null;
 let maus: [number, number] | null = null;
 const blick = new Forschungsblick(() => f, () => tafeln(f!));
+const sterne = new Sternenkarte(() => reise, (neu, gelandet) => {
+  sterne.zeige(false);
+  if (neu !== f) betrete(neu);
+  if (gelandet) melde(`Gelandet: ${neu.name}`, `Deine Ladung liegt im Lager. Die Forschung in Fabrik, Strom und Bohren gilt auch hier.`);
+}, () => sichere(), ruhig);
 let kernOffen = false, pause = false, uhr = 0, dpr = 1;
 let hinweisBis = 0, speichernIn = 10, tafelIn = 0, bullaugeIn = 0;
 
-// ---------- Start und Planetenwahl ----------
+// ---------- Start und Planetenwechsel ----------
+/** Beginn einer neuen Reise: Auswahl des ersten Planeten. */
 function zeigeAuswahl() {
-  if (f) sichere();
-  zeigeForschung(false);
-  f = null;
+  f = reise = null;
   $('pick').hidden = false;
-  $('cards').replaceChildren(...(Object.keys(PLANETEN) as PlanetId[]).map((id) => {
-    const p = PLANETEN[id], stand = lade(id);
-    const karte = document.createElement('article');
-    karte.innerHTML = `<canvas width="840" height="840" aria-hidden="true"></canvas><h2>${p.name}</h2><p>${p.text}</p><button class="los" data-planet="${id}"></button>`;
+  $('cards').replaceChildren(...STARTPLANETEN.map((id) => {
+    const p = PLANETEN[id], karte = document.createElement('article');
+    karte.innerHTML = `<canvas width="840" height="840" aria-hidden="true"></canvas><h2>${p.name}</h2><p>${p.text}</p><button class="los" data-planet="${id}">Hier landen</button>`;
     malePlanet(karte.querySelector('canvas')!, id);
-    const los = karte.querySelector('button')!;
-    los.textContent = stand ? `Weiterspielen (${stand.tiefe} von ${ROHRE} Rohren)` : 'Hier landen';
-    los.onclick = () => starte(stand ?? new Fabrik(id));
-    if (stand) {
-      const neu = document.createElement('button');
-      neu.className = 'neu';
-      neu.textContent = 'Neu anfangen';
-      neu.onclick = () => {
-        if (neu.dataset.sicher) { loesche(id); starte(new Fabrik(id)); return; }
-        neu.dataset.sicher = '1';
-        neu.textContent = 'Wirklich? Der alte Stand wird gelöscht.';
-      };
-      karte.append(neu);
-    }
+    karte.querySelector('button')!.onclick = () => { reise = new Reise(new Fabrik(id)); betrete(reise.aktiv); };
     return karte;
   }));
 }
 
-function starte(neu: Fabrik) {
-  f = neu;
+/** Zeigt einen Planeten der Reise. Die anderen laufen im Hintergrund weiter. */
+function betrete(neu: Fabrik) {
+  reise!.aktiv = f = neu;
   const p = PLANETEN[f.id];
   ansicht = new Ansicht(f, kamera, ruhig);
-  $('pname').textContent = p.name;
+  $('pname').textContent = f.name;
   $('inv').innerHTML = [[p.waren.barren, p.barrenFarbe], [p.waren.stoff, p.stoffFarbe]].map(([n, c]) => `<li><i class="s" style="background:${c}"></i>${n}<b></b></li>`).join('');
-  $('extra').innerHTML = [...PROBEN_IDS, ...TEIL_IDS].map((w) => `<li data-w="${w}" title="${postenName(w, neu.id)}"><canvas></canvas><b></b></li>`).join('');
-  for (const li of $('extra').querySelectorAll('li')) malePosten(li.querySelector('canvas')!, li.dataset.w as Ware, f.id);
-  const anderer = lade(anderePlanet(f.id));
-  f.anderer = { kern: !!anderer && anderer.kernZeit !== null, ueberschuss: anderer?.ueberschuss ?? 0 };
+  $('extra').innerHTML = [...PROBEN_IDS, ...METALLE, ...TEIL_IDS].map((w) => `<li data-w="${w}" title="${postenName(w, neu.id)}"><canvas></canvas><b></b></li>`).join('');
+  for (const li of $('extra').querySelectorAll('li')) malePosten(li.querySelector('canvas')!, li.dataset.w as Zutat, f.id);
   gruppe = 0;
   werkzeug = plan = null;
   leistenStand = '';
   kamera.zoom = Math.min(1.5, innerWidth / 30 / 48);
-  [kamera.x, kamera.y] = [f.karte.kapsel[0] + (f.id === 'eis' ? -3 : 4), f.karte.kapsel[1] + 2];
+  // Der Anfang der Fabrik liegt vom Lager aus auf der Seite mit dem nächsten Erz.
+  const [ex] = dreheFeld(f.id, 12, 17, 6, f.system);
+  [kamera.x, kamera.y] = [f.karte.kapsel[0] + (ex < f.karte.kapsel[0] ? -3 : 4), f.karte.kapsel[1] + 2];
   kamera.begrenze();
   pause = false;
   $('pause').hidden = true;
   waehle(null);
+  zeigeInfo(null);
   zeigeKern(false);
   $('pick').hidden = true;
   tafeln(f);
-  const fracht = empfange(f);
-  if (fracht.barren || fracht.stoff) melde('Fracht ist da', `Dein ${PLANETEN[anderePlanet(f.id)].name} schickt ${fracht.barren} Barren und ${fracht.stoff} ${PLANETEN[anderePlanet(f.id)].waren.stoff}.`);
+  sichere();
 }
-const anderePlanet = (id: PlanetId): PlanetId => (id === 'eis' ? 'lava' : 'eis');
 
 /** Baut die Leiste neu, sobald sich Gruppe, Forschung oder Preise ändern. */
 function baueLeiste(f: Fabrik) {
@@ -126,8 +121,8 @@ function baueLeiste(f: Fabrik) {
     }
     const d = GEBAEUDE[w], k = f.kosten(w);
     knopf.title = `${beschreibung(w, f.id)} Kosten: ${kostenText(k, f.id)}`;
-    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="116" height="104"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava)(?=[a-zß]{5})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
-    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'bohrer' || w === 'frachter', z = w === 'wind' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
+    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="116" height="104"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
+    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'bohrer' || w === 'frachter' || w === 'rampe' || w === 'turm', z = w === 'wind' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
     x.translate(58 - (z * d.groesse) / 2, w === 'wind' ? 54 : hoch ? 32 : w === 'band' || w === 'tunnel' ? 26 : d.groesse === 2 ? 22 : 34);
     x.scale(z, z);
     if (w === 'band') maleBand(x, 1, [3], 0.1);
@@ -180,14 +175,18 @@ function zeigeInfo(g: Gebaeude | null) {
 /** Einstellungen der gewählten Maschine: Bauteil, Ware, Richtung der Station oder Probenschicht. */
 function zeigeWahl(g: Gebaeude, f: Fabrik) {
   const waren: Ware[] = [...(Object.keys(PLANETEN[f.id].waren) as Ware[]), ...TEIL_IDS];
-  const auswahl: (Ware | Probe)[] = g.typ === 'teilewerk' ? TEIL_IDS : g.typ === 'filter' || (g.typ === 'station' && g.rolle === 'aus') ? waren : g.typ === 'bohrer' && f.schaechte[g.schacht!] >= ROHRE ? PROBEN_IDS : [];
+  const auswahl: Zutat[] = g.typ === 'teilewerk' ? TEIL_IDS : g.typ === 'filter' || (g.typ === 'station' && g.rolle === 'aus') ? waren : g.typ === 'bohrer' && f.schaechte[g.schacht!] >= ROHRE ? PROBEN_IDS : [];
   const jetzt = g.wahl ?? (g.typ === 'bohrer' ? 'probe3' : undefined);
   const rollen: [string, string, boolean][] = g.typ === 'station' ? [['ein', 'Verschickt', g.rolle === 'ein'], ['aus', 'Empfängt', g.rolle === 'aus']]
     : g.typ === 'kapsel' && f.w.gluthalten ? [['fest', 'Lava erstarrt', !f.glut], ['glut', 'Lava bleibt flüssig', f.glut]] : [];
   const titel = g.typ === 'teilewerk' ? `Stellt her: ${TEILE[g.wahl as TeilId].name}` : auswahl.length ? `${g.typ === 'filter' ? 'Lässt durch' : g.typ === 'station' ? 'Empfängt' : 'Holt'}: ${postenName(jetzt!, f.id)}` : '';
   $('iwahl').innerHTML = (rollen.length ? `<div class="gruppe">${rollen.map(([w, n, an]) => `<button data-rolle="${w}" aria-pressed="${an}">${n}</button>`).join('')}</div>` : '')
     + (titel ? `<p class="z">${titel}</p><div class="waren">${auswahl.map((w) => `<button data-ware="${w}" aria-pressed="${w === jetzt}" title="${postenName(w, f.id, 1)}" aria-label="${postenName(w, f.id, 1)}" class="${g.typ === 'teilewerk' && !f.teilFrei(w as TeilId) ? 'zu' : ''}"><canvas></canvas></button>`).join('')}</div>` : '')
-    + (g.typ === 'teilewerk' ? `<p class="c">Je Stück: ${Object.entries(TEILE[g.wahl as TeilId].aus).map(([w, n]) => `${n} ${postenName(w as Ware, f.id, n)}`).join(', ')}</p>` : '');
+    + (g.typ === 'teilewerk' ? `<p class="c">Je Stück: ${rezept(g.wahl as TeilId, f.id).map(([w, n]) => `${n} ${postenName(w, f.id, n)}`).join(', ')}</p>` : '');
+  if (g.typ === 'frachter' && f.anderer.orte.length > 1) $('iwahl').innerHTML = `<p class="z">Fliegt zum</p><div class="ziele">${f.anderer.orte.map((o) => `<button data-ziel="${o}" aria-pressed="${o === f.frachtZiel(g)}">${planetName(...liesOrt(o)!)}</button>`).join('')}</div>`;
+  if (g.typ === 'rampe') $('iwahl').innerHTML = '<button class="laden">Aus dem Lager beladen</button>';
+  $('iwahl').querySelector<HTMLButtonElement>('.laden')?.addEventListener('click', () => { f.belade(g); zeigeInfo(g); tafeln(f); });
+  for (const b of $('iwahl').querySelectorAll<HTMLButtonElement>('[data-ziel]')) b.onclick = () => { g.ziel = b.dataset.ziel; zeigeInfo(g); };
   for (const b of $('iwahl').querySelectorAll<HTMLButtonElement>('[data-ware]')) {
     malePosten(b.querySelector('canvas')!, b.dataset.ware as Ware, f.id);
     b.onclick = () => { f.stelleUm(g, b.dataset.ware as Ware); zeigeInfo(g); };
@@ -200,9 +199,17 @@ function zeigeWahl(g: Gebaeude, f: Fabrik) {
 }
 
 function zeigeForschung(offen: boolean) {
+  if (offen && sterne.offen) sterne.zeige(false);
   if (offen && kernOffen) zeigeKern(false);
   if (offen && werkzeug) waehle(werkzeug);
   blick.zeige(offen);
+}
+
+function zeigeSterne(offen: boolean) {
+  if (offen) { zeigeForschung(false); if (kernOffen) zeigeKern(false); if (werkzeug) waehle(werkzeug); }
+  delete $('neu').dataset.sicher;
+  $('neu').textContent = 'Ganz neu anfangen';
+  sterne.zeige(offen);
 }
 
 let meldungBis = 0;
@@ -246,14 +253,15 @@ function tafeln(f: Fabrik) {
   $('ltext').textContent = lauf ? `${klar(lauf.f.name)}: ${Math.floor(f.forscht!.t * 100)} %` : 'Forschung';
   $('lbalken').style.width = `${(f.forscht?.t ?? 0) * 100}%`;
   blick.takt();
+  sterne.takt();
   $('zieltext').textContent = naechstesZiel(f);
   werkzeuge.forEach((w, i) => {
     if (istTyp(w)) $('bar').children[i].classList.toggle('arm', !f.reicht(f.kosten(w)));
   });
   const s = f.strom, p = PLANETEN[f.id];
-  const zeilen: [string, number | undefined][] = [['Windräder', s.je.wind], ['Solarfelder', s.je.solar], [p.eigenName, s.je[p.eigen]], ['Tiefenkraftwerke', s.je.kraft], ['Methankraftwerke', s.je.methan], ['Fusionsreaktoren', s.je.fusion], ['Magmakraftwerke', s.je.magma], ['Wärmerohre', s.je.waermerohr], [`Vom ${PLANETEN[anderePlanet(f.id)].name}en`, s.je.funk]];
-  $('power').innerHTML = `<h2>Strom</h2>${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
-    <div class="sum">Erzeugt <b>${zahl(s.angebot)} MW</b></div><div class="${s.anteil < 0.995 ? 'knapp' : ''}">Gebraucht <b>${zahl(s.bedarf)} MW</b></div>${f.ladungMax ? `<div>Akkus <b>${Math.round((f.ladung / f.ladungMax) * 100)} %</b></div>` : ''}`;
+  const zeilen: [string, number | undefined][] = [['Windräder', s.je.wind], ['Solarfelder', s.je.solar], [p.eigenName, s.je[p.eigen]], ['Tiefenkraftwerke', s.je.kraft], ['Methankraftwerke', s.je.methan], ['Fusionsreaktoren', s.je.fusion], ['Magmakraftwerke', s.je.magma], ['Solarteiche', s.je.solarteich], ['Wärmerohre', s.je.waermerohr], ['Andere Planeten', s.je.funk]];
+  $('power').innerHTML = `<h2>Strom</h2>${f.sturm > 0 ? '<div class="knapp">Sandsturm: weniger Sonne</div>' : ''}${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
+    <div class="sum">Erzeugt <b>${zahl(s.angebot)} MW</b></div><div class="${s.bedarf && s.anteil < 0.995 ? 'knapp' : ''}">Gebraucht <b>${zahl(s.bedarf)} MW</b></div>${f.ladungMax ? `<div>Akkus <b>${Math.round((f.ladung / f.ladungMax) * 100)} %</b></div>` : ''}`;
   // Ist links kein Platz für beides, geht die gewählte Maschine vor.
   $('power').style.visibility = gewaehlt && $('info').getBoundingClientRect().bottom > $('power').getBoundingClientRect().top - 8 ? 'hidden' : '';
   if (gewaehlt) $('iz').textContent = f.zustand(gewaehlt);
@@ -262,7 +270,7 @@ function tafeln(f: Fabrik) {
 }
 
 function sichere() {
-  if (f && !speichere(f)) $('fuss').textContent = 'Dieser Browser erlaubt kein Speichern. Dein Stand geht beim Schließen verloren.';
+  if (reise && !speichere(reise)) $('fuss').textContent = 'Dieser Browser erlaubt kein Speichern. Dein Stand geht beim Schließen verloren.';
 }
 
 // ---------- Maus ----------
@@ -298,7 +306,7 @@ function kopiere(f: Fabrik, [x, y, b, h]: [number, number, number, number]): Pla
   return f.gebaeude.filter((g) => {
     const s = GEBAEUDE[g.typ].groesse;
     return g.typ !== 'kapsel' && g.typ !== 'bohrer' && g.x >= x && g.y >= y && g.x + s <= x + b && g.y + s <= y + h;
-  }).map((g) => ({ typ: g.typ, x: g.x - x, y: g.y - y, richtung: g.richtung, wahl: g.wahl, rolle: g.rolle }));
+  }).map((g) => ({ typ: g.typ, x: g.x - x, y: g.y - y, richtung: g.richtung, wahl: g.wahl, rolle: g.rolle, ziel: g.ziel }));
 }
 const planKosten = (teile: Planteil[]) => teile.reduce((k, t) => { const e = f!.kosten(t.typ); return { barren: k.barren + e.barren, stoff: k.stoff + e.stoff }; }, { barren: 0, stoff: 0 });
 /** Stellt den kopierten Teil ganz auf oder gar nicht. */
@@ -308,7 +316,7 @@ function setzePlan(f: Fabrik, teile: Planteil[], [x, y]: Ort) {
   if (grund) { hinweis(grund); return; }
   for (const t of teile) {
     const g = f.baue(t.typ, x + t.x, y + t.y, t.richtung);
-    if (g) { g.wahl = t.wahl; g.rolle = t.rolle; }
+    if (g) { g.wahl = t.wahl; g.rolle = t.rolle; g.ziel = t.ziel; }
   }
 }
 
@@ -397,12 +405,14 @@ addEventListener('keydown', (e) => {
     pause = !pause;
     $('pause').hidden = !pause;
   } else if (t === 'f') zeigeForschung(!blick.offen);
+  else if (t === 'm') zeigeSterne(!sterne.offen);
   else if (t === 'escape') {
     if (blick.offen) { zeigeForschung(false); return; }
+    if (sterne.offen) { zeigeSterne(false); return; }
     if (kernOffen) zeigeKern(false);
     else if (werkzeug) waehle(werkzeug);
     zeigeInfo(null);
-  } else if (kernOffen || blick.offen) return;
+  } else if (kernOffen || blick.offen || sterne.offen) return;
   else if (t === 'q' || t === 'e') waehleGruppe(gruppe + (t === 'e' ? 1 : -1));
   else if (t === 'x') waehle('abriss');
   else if (t >= '1' && t <= '9') { const w = werkzeuge[Number(t) - 1]; if (w && w !== 'abriss') waehle(w); }
@@ -423,7 +433,16 @@ $('port').onclick = () => zeigeKern(true);
 $('back').onclick = () => zeigeKern(false);
 $('ix').onclick = () => zeigeInfo(null);
 $('iw').onclick = () => { if (gewaehlt) reisseAb(gewaehlt); };
-$('sw').onclick = zeigeAuswahl;
+$('sw').onclick = () => zeigeSterne(true);
+$('szu').onclick = () => zeigeSterne(false);
+$('neu').onclick = () => {
+  const k = $('neu');
+  if (!k.dataset.sicher) { k.dataset.sicher = '1'; k.textContent = 'Wirklich? Alle Planeten werden gelöscht.'; return; }
+  zeigeSterne(false);
+  loescheAlles();
+  zeigeAuswahl();
+};
+$('zusternen').onclick = () => { $('sieg').hidden = true; zeigeSterne(true); };
 $('weiter').onclick = () => { $('sieg').hidden = true; };
 addEventListener('pagehide', sichere);
 document.addEventListener('visibilitychange', () => { if (document.hidden) sichere(); });
@@ -432,12 +451,13 @@ function groesse() {
   dpr = Math.min(devicePixelRatio || 1, 2);
   for (const c of [flaeche, kernbild]) { c.width = innerWidth * dpr; c.height = innerHeight * dpr; }
   kamera.begrenze();
+  sterne.groesse();
 }
 addEventListener('resize', groesse);
 
 // ---------- Schleife ----------
 function schwenke(dt: number) {
-  if (blick.offen) return;
+  if (blick.offen || sterne.offen) return;
   const an = (...t: string[]) => t.some((k) => tasten.has(k));
   const x = +an('d', 'arrowright') - +an('a', 'arrowleft'), y = +an('s', 'arrowdown') - +an('w', 'arrowup');
   if (!x && !y) return;
@@ -481,6 +501,25 @@ vorschau, auswahl: ecke && maus ? rahmen(ecke, feldBei(maus)) : null,
   }
 }
 
+/** Meldet, was auf einem Planeten seit dem letzten Bild fertig wurde. */
+function berichte(p: Fabrik, hatteKern: boolean, forschte?: string) {
+  const hier = p === f, wo = hier ? '' : `${p.name}: `;
+  const v = forschte && !p.forscht && p.forschung[forschte] ? finde(p.id, forschte)?.f : null;
+  if (v) {
+    melde(`${wo}Erforscht: ${klar(v.name)}`, v.text.replace('{stoff}', PLANETEN[p.id].waren.stoff));
+    if (hier && gewaehlt) zeigeInfo(gewaehlt);
+  }
+  for (const m of pruefeMeilensteine(p)) melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`);
+  if (hatteKern || p.kernZeit === null) return;
+  const bonus = PLANETEN[p.id].bonus;
+  if (!hier) { melde(`${wo}Am Kern!`, `Neuer Bonus: ${bonus}.`); return; }
+  $('siegtext').textContent = `Dein Schacht reicht bis in den Kern des ${planetName(p.id, p.system, 'en')}. Gebraucht hast du ${Math.round(p.kernZeit / 60)} Minuten. Ab jetzt gilt auf allen Planeten: ${bonus}.${p.anderer.orte.length < 3 ? ' Mit einer Startrampe, unter Transport, fliegst du zum nächsten Planeten.' : ''}`;
+  $('sieg').hidden = false;
+  zeigeForschung(false);
+  if (sterne.offen) zeigeSterne(false);
+  sichere();
+}
+
 let vorher = performance.now(), rest = 0;
 function schleife(jetzt: number) {
   // Nach einer Pause im Hintergrund springt die Zeit nicht.
@@ -490,32 +529,22 @@ function schleife(jetzt: number) {
     schwenke(dt);
     if (!pause) {
       uhr += dt;
-      const warSchonDa = f.kernZeit !== null;
-      const forschte = f.forscht?.key;
-      for (rest += dt * TEMPO; rest >= TAKT; rest -= TAKT) f.schritt(TAKT);
-      if (forschte && !f.forscht) {
-        const v = finde(f.id, forschte)!.f;
-        melde(`Erforscht: ${klar(v.name)}`, v.text.replace('{stoff}', PLANETEN[f.id].waren.stoff));
-        if (gewaehlt) zeigeInfo(gewaehlt);
-      }
-      for (const m of pruefeMeilensteine(f)) melde(`Meilenstein: ${m.name(f.id)}`, `In deinem Lager liegt jetzt: ${paketText(m.paket, f.id)}.`);
-      verschicke(f, anderePlanet(f.id));
-      if (!warSchonDa && f.kernZeit !== null) {
-        $('siegtext').textContent = `Dein Schacht reicht bis in den Kern des ${PLANETEN[f.id].name}en. Gebraucht hast du ${Math.round(f.kernZeit / 60)} Minuten. Jedes Tiefenkraftwerk liefert jetzt ${zahl(f.w.strom.kraft)} MW. Mit weiteren Rohren holt der Bohrer Kernproben für die endlosen Forschungen.`;
-        $('sieg').hidden = false;
-        zeigeForschung(false);
-        sichere();
-      }
+      const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key }));
+      for (rest += dt * TEMPO; rest >= TAKT; rest -= TAKT) reise!.schritt(TAKT);
+      for (const v of stand) berichte(v.p, v.kern, v.forscht);
       if ((speichernIn -= dt) < 0) { speichernIn = 10; sichere(); }
     }
     if ((tafelIn -= dt) < 0) { tafelIn = 0.15; tafeln(f); zeigeMeldung(); }
-    if (!blick.offen) zeichne(f, dt);
+    sterne.male(uhr, dt);
+    if (f && !blick.offen && !sterne.offen) zeichne(f, dt);
   }
   requestAnimationFrame(schleife);
 }
 
 groesse();
-zeigeAuswahl();
+reise = lade();
+if (reise) betrete(reise.aktiv);
+else zeigeAuswahl();
 requestAnimationFrame(schleife);
 /** Zugriff für die Prüfungen im Browser. */
-Object.assign(window, { kernwerk: { get fabrik() { return f; }, kamera } });
+Object.assign(window, { kernwerk: { get fabrik() { return f; }, get reise() { return reise; }, kamera } });

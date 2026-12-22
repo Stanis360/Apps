@@ -39,3 +39,16 @@ Von Stanis am 22.12.2026 am Entwurf freigegeben.
 - **Schächte:** bis zu zwölf, jeder mit eigener Tiefe. Ein neuer Kernbohrer setzt den tiefsten freien Schacht fort.
 - **Zwei Planeten:** Raumfrachter und Funkstrom arbeiten über den gespeicherten Stand des anderen Planeten; es läuft immer nur ein Planet.
 - **Alte Spielstände** der ersten Version laden weiter.
+
+## Nachtrag: Sternenkarte, vier Planeten und Sternentor
+
+Von Stanis am 22.12.2026 am Entwurf freigegeben („gleich alle vier Planeten“).
+
+- **Reise:** Alle Planeten eines Spielstands laufen gleichzeitig, der sichtbare mit 60 Schritten je Sekunde, die anderen mit 30. Das ersetzt den Nachtrag oben, nach dem immer nur ein Planet lief.
+- **Flug:** Start auf Eis oder Lava. Weiter geht es, wenn alle Planeten des Sonnensystems ihren Kern erreicht haben und eine Startrampe mit 500 Barren, 200 Folie (oder dem Gegenstück) und 20 Motoren beladen ist. Die Ladung liegt nach der Landung im Lager.
+- **Fracht:** Raumfrachter gibt es ab dem ersten Kern ohne Forschung. Die alte Forschung „Raumfrachter“ vergrößert jetzt den Frachtraum. Barren kommen als fremdes Metall an, das nur Teilewerke verwenden.
+- **Teile:** Formfeder, Kernrechner und Großzelle für die Leistungsstufen VI bis X und das Sternentor.
+- **Geteiltes Wissen (Ergänzung beim Bauen):** Die Äste Fabrik, Strom und Bohren sowie alle Leistungsstufen gelten auf allen Planeten, der vierte Ast nur auf seinem.
+- **Boni:** je Kern dauerhaft für alle Planeten, doppelt bei zwölf fertigen Schächten.
+- **Sternentor:** Abschnitt n kostet 50·n Teile aus allen Lagern und setzt 100·n MW Kernenergie voraus (wird nicht verbraucht). Dahinter liegt ein neues Sonnensystem: Kernbohrer brauchen je System 50 % mehr Strom und Zeit, Flug und Tor kosten entsprechend mehr.
+- **Alte Spielstände** einzelner Planeten werden beim Laden zu einer Reise zusammengefasst.

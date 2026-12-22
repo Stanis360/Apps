@@ -1,11 +1,24 @@
 import { PLANETEN, ROHRE } from './daten';
 import type { Fabrik } from './fabrik';
 
+/** Ab dem Kern geht es zu den Sternen. */
+function nachDemKern(f: Fabrik): string {
+  const { orte, kerne } = f.anderer;
+  if (kerne < orte.length) return 'Der Kern liefert Strom. Dein neuester Planet ist noch nicht so weit: Wechsle mit M auf der Sternenkarte dorthin.';
+  if (orte.length < 3) {
+    const rampen = f.gebaeude.filter((g) => g.typ === 'rampe');
+    if (rampen.some((g) => f.startbereit(g))) return 'Dein Schiff ist beladen. Öffne mit M die Sternenkarte und such dir den nächsten Planeten aus.';
+    if (orte.length && !f.anzahl('frachter')) return 'Der Kern liefert Strom. Mit einem Raumfrachter schickst du Barren zu einem anderen Planeten. Daraus entstehen neue Teile.';
+    return `Der Kern liefert Strom. ${rampen.length ? 'Belade die Startrampe' : 'Bau eine Startrampe, unter Transport,'} für den Flug zum nächsten Planeten.`;
+  }
+  return 'Alle Kerne liefern Strom. Bau aus den Metallen von zwei Planeten neue Teile und damit das Sternentor. Mit M siehst du den Preis.';
+}
+
 /** Der nächste sinnvolle Schritt. Schon Erledigtes wird übersprungen. */
 export function naechstesZiel(f: Fabrik): string {
   const p = PLANETEN[f.id], w = p.waren;
   const mineAuf = (art: string) => f.gebaeude.some((g) => g.typ === 'mine' && f.karte.erz(g.x, g.y) === art);
-  if (f.tiefe >= ROHRE) return 'Der Kern liefert Strom. Mit weiteren Rohren holt der Bohrer Proben für die Forschung. Unter F stehen Meilensteine.';
+  if (f.tiefe >= ROHRE) return nachDemKern(f);
   if (!f.geliefert.barren) {
     if (!mineAuf('erz')) return `Setz eine Bohrmine auf das ${w.erz} neben der Landekapsel.`;
     if (!f.anzahl('schmelze')) return 'Stell eine Schmelze zwischen Bohrmine und Landekapsel. Lass Platz für Förderbänder.';
@@ -19,7 +32,9 @@ export function naechstesZiel(f: Fabrik): string {
   if (!f.tiefe) return f.strom.angebot < 3 ? 'Der Kernbohrer braucht 3 MW. Bau mehr Strom.' : 'Führ ein Band mit Bohrrohren vom Montagewerk in den Kernbohrer.';
   if (!f.anzahl('labor')) return 'Bau ein Labor, unter Werke. Damit erforschst du neue Gebäude und bessere Maschinen.';
   if (!f.forscht && !Object.keys(f.forschung).length) return 'Öffne mit F den Forschungsbaum und starte deine erste Forschung.';
-  if (!f.anzahl(p.eigen)) return p.eigen === 'geo' ? 'Tiefer unten braucht der Bohrer mehr Strom. Bau ein Erdwärmewerk auf eine heiße Spalte.' : 'Tiefer unten braucht der Bohrer mehr Strom. Bau eine Brennstoffzelle und bring ihr Wassereis.';
+  if (!f.anzahl(p.eigen)) return `Tiefer unten braucht der Bohrer mehr Strom. ${{
+    zelle: 'Bau eine Brennstoffzelle und bring ihr Wassereis.', geo: 'Bau ein Erdwärmewerk auf eine heiße Spalte.', turm: 'Bau einen Solarturm auf harten Fels.', osmose: 'Bau ein Osmosekraftwerk und bring ihm Sole.',
+  }[p.eigen]}`;
   if (!f.anzahl('kraft')) return 'Bau ein Tiefenkraftwerk. Es macht Strom aus der Hitze im Schacht.';
   if (!f.anzahl('teilewerk') && f.tiefe >= 13) return 'Bau ein Teilewerk, unter Werke. Mit Bauteilen verbesserst du deine Maschinen im Leistungsbaum.';
   if (f.strom.anteil < 0.95) return 'Der Strom reicht nicht. Bau weitere Kraftwerke.';

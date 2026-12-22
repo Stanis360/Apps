@@ -17,8 +17,10 @@ const verteiler: Bild = (x) => { bandstueck(x, 0.06, 0.69, 1); bandstueck(x, 1.3
 const akku: Bild = (x) => { for (const [a, voll] of [[0.36, 1], [0.84, 1], [1.32, 0.5]] as const) { kasten(x, a, 0.62, 0.38, 0.95, 0.16, C.ivory, C.ivoryS); kasten(x, a + 0.11, 0.46, 0.16, 0.1, 0.06, C.gold, C.goldS); x.fillStyle = C.dark; x.fillRect(a + 0.08, 0.66, 0.22, 0.75); x.fillStyle = '#7fd06a'; x.fillRect(a + 0.08, 0.66 + 0.75 * (1 - voll), 0.22, 0.75 * voll); } };
 const kuehlung: Bild = (x) => { stroke(x, [[0.35, 0.5], [1.6, 0.5], [1.6, 0.85], [0.4, 0.85], [0.4, 1.2], [1.6, 1.2], [1.6, 1.55], [0.35, 1.55]], 0.2, '#2f6d86'); stroke(x, [[0.35, 0.5], [1.6, 0.5], [1.6, 0.85], [0.4, 0.85], [0.4, 1.2], [1.6, 1.2], [1.6, 1.55], [0.35, 1.55]], 0.1, '#8fe3f2'); };
 const schaechte: Bild = (x) => { dot(x, 1, 1, 0.72, '#8f2f22'); dot(x, 1, 1, 0.52, '#e2501b'); for (let k = 0; k < 6; k++) { const a = (k * Math.PI) / 3 - Math.PI / 2; stroke(x, [[1 + Math.cos(a) * 0.2, 1 + Math.sin(a) * 0.2], [1 + Math.cos(a) * 0.8, 1 + Math.sin(a) * 0.8]], 0.12, C.dark); stroke(x, [[1 + Math.cos(a) * 0.2, 1 + Math.sin(a) * 0.2], [1 + Math.cos(a) * 0.8, 1 + Math.sin(a) * 0.8]], 0.05, C.gold); } dot(x, 1, 1, 0.24, '#ffe08a'); };
-const ponton: Bild = (x, id) => { x.fillStyle = id === 'eis' ? '#3b86ab' : '#e2501b'; x.fillRect(0, 0, 2, 2); for (const y of [0.35, 1.5, 1.75]) stroke(x, [[0.2, y], [0.7, y - 0.07], [1.2, y], [1.8, y - 0.07]], 0.07, id === 'eis' ? '#8fc9e2' : '#ffd35e'); kasten(x, 0.35, 0.75, 1.3, 0.62, 0.16, C.steel, C.steelS); for (const a of [0.52, 0.92, 1.32]) { x.fillStyle = id === 'eis' ? C.gold : C.dark; x.fillRect(a, 0.64, 0.16, 0.54); } };
-const pumpe: Bild = (x) => { x.fillStyle = '#3b86ab'; x.fillRect(0, 1.15, 2, 0.85); stroke(x, [[0.2, 1.4], [0.8, 1.33], [1.8, 1.42]], 0.07, '#8fc9e2'); stroke(x, [[0.7, 0.7], [0.7, 1.75]], 0.2, C.steelS); stroke(x, [[0.7, 0.7], [1.55, 0.7]], 0.2, C.steel); kasten(x, 0.4, 0.62, 0.6, 0.4, 0.24, C.red, C.redS); hex(x, 1.62, 1.0, 0.16, '#8fe3f2'); };
+/** Farbe des gesperrten Geländes und seiner Wellen. */
+const GELAENDE: Record<PlanetId, [string, string]> = { eis: ['#3b86ab', '#8fc9e2'], lava: ['#e2501b', '#ffd35e'], wueste: ['#b9762f', '#f3cb86'], salz: ['#c65f86', '#ffd3df'] };
+const ponton: Bild = (x, id) => { x.fillStyle = GELAENDE[id][0]; x.fillRect(0, 0, 2, 2); for (const y of [0.35, 1.5, 1.75]) stroke(x, [[0.2, y], [0.7, y - 0.07], [1.2, y], [1.8, y - 0.07]], 0.07, GELAENDE[id][1]); kasten(x, 0.35, 0.75, 1.3, 0.62, 0.16, C.steel, C.steelS); for (const a of [0.52, 0.92, 1.32]) { x.fillStyle = id === 'lava' ? C.dark : C.gold; x.fillRect(a, 0.64, 0.16, 0.54); } };
+const pumpe: Bild = (x, id) => { x.fillStyle = GELAENDE[id][0]; x.fillRect(0, 1.15, 2, 0.85); stroke(x, [[0.2, 1.4], [0.8, 1.33], [1.8, 1.42]], 0.07, GELAENDE[id][1]); stroke(x, [[0.7, 0.7], [0.7, 1.75]], 0.2, C.steelS); stroke(x, [[0.7, 0.7], [1.55, 0.7]], 0.2, C.steel); kasten(x, 0.4, 0.62, 0.6, 0.4, 0.24, C.red, C.redS); hex(x, 1.62, 1.0, 0.16, id === 'eis' ? '#8fe3f2' : PLANETEN[id].farben[id === 'wueste' ? 'erz' : 'eigen'][0]); };
 const lavaschmelze: Bild = (x, id) => { x.fillStyle = '#e2501b'; x.fillRect(0, 1.35, 2, 0.65); stroke(x, [[0.2, 1.65], [0.9, 1.58], [1.8, 1.66]], 0.09, '#ffd35e'); figur('schmelze', false, -0.12)(x, id); };
 
 const um = (b: Bild, dreh: (x: Stift) => void): Bild => (x, id) => { x.save(); dreh(x); b(x, id); x.restore(); };
@@ -44,6 +46,8 @@ const labor: Bild = (x) => { kasten(x, 0.3, 1.45, 1.4, 0.24, 0.08, C.dark, C.dar
 
 const mineB = figur('mine', false), schmelzeB = figur('schmelze', false, 0.08), montageB = figur('montage', true), solarB = figur('solar', false), kraftB = figur('kraft', true), bohrerB = figur('bohrer', true, 0.18), zelleB = figur('zelle', true), geoB = figur('geo', true);
 const windB: Bild = (x, id) => { x.save(); x.translate(0.62, 1.1); x.scale(0.78, 0.78); FIGUREN.wind.male(x, 0.6, 0, id); x.restore(); };
+const turmB: Bild = (x, id) => { x.save(); x.translate(0.36, 0.72); x.scale(0.62, 0.62); FIGUREN.turm.male(x, 0.6, 0, id); x.restore(); };
+const sturm: Bild = (x) => { for (const [y, a, b] of [[0.35, 0.2, 1.3], [0.75, 0.6, 1.8], [1.62, 0.3, 1.5]]) stroke(x, [[a, y], [(a + b) / 2, y - 0.08], [b, y]], 0.13, '#c27f3a'); };
 const gebogen: Bild = (x) => { for (const y of [0.1, 0.69, 1.28]) for (let k = 0; k < 4; k++) bandstueck(x, -0.2 + k * 0.62, y, 1); };
 
 
@@ -108,4 +112,20 @@ export const BAUMBILDER: Record<string, Bild> = {
   magma: reaktor('#ff7a1f', '#ffd25a'),
   gluthalten: schild(lavaschmelze),
   leichtbau: minus(haufen('barren')),
+  spiegelplus: plus(turmB),
+  siebe: haufen('roh'),
+  abdeckung: viel(gebogen, sturm),
+  sandpumpe: pumpe,
+  wischer: viel(solarB, sturm),
+  sonnenofen: figur('sonnenofen', false, 0.1),
+  sturmkraft: viel(sturm, windB),
+  salzspeicher: mond(turmB),
+  membranen: plus(figur('osmose', true)),
+  salzfraesen: haufen('eis'),
+  klareluft: viel((x) => { dot(x, 1.5, 0.48, 0.32, C.gold); }, solarB),
+  solepumpe: pumpe,
+  elektrolyse: figur('elektrolyse', false, 0.12),
+  solarteich: figur('solarteich', true),
+  verdunstung: (x, id) => { x.fillStyle = PLANETEN[id].boden; x.fillRect(0, 0, 2, 2); for (const [r, c] of [[0.78, '#fff'], [0.62, '#e58aa4'], [0.4, '#c65f86']] as const) { x.fillStyle = c; x.beginPath(); x.ellipse(1, 1.35, r, r * 0.5, 0, 0, Math.PI * 2); x.fill(); } for (const a of [0.6, 1, 1.4]) stroke(x, [[a, 0.85], [a + 0.1, 0.65], [a - 0.05, 0.45], [a + 0.05, 0.25]], 0.09, C.red); },
+  salzakku: plus(akku),
 };

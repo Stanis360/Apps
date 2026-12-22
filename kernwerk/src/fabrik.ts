@@ -1,7 +1,7 @@
-import { GEBAEUDE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, istProbe, postenName } from './daten';
-import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware } from './daten';
-import { baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
-import type { Maschine, Stand, Werte } from './forschung';
+import { FLUG, GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, ausLager, istProbe, planetName, postenName, rezept } from './daten';
+import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware, Zutat } from './daten';
+import { STUFEN, baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
+import type { Boni, Maschine, Stand, Werte } from './forschung';
 import { drin, feld, ladeKarte } from './karte';
 import type { Karte } from './karte';
 
@@ -12,6 +12,8 @@ export const RICHTUNGEN = [[0, -1], [1, 0], [0, 1], [-1, 0]] as const;
 export interface BandWare { ware: Ware; pos: number; von: Richtung }
 /** Eine Drohne unterwegs zu einer anderen Station und zurück. */
 export interface Flug { x: number; y: number; ware: Ware; menge: number; t: number; dauer: number; da: boolean }
+/** Ladung eines Raumfrachters, die bei einem anderen Planeten ankommen soll. */
+export interface Sendung { ziel: string; ladung: Partial<Record<Ware, number>> }
 /** Tunnel: Eingang oder Ausgang. Drohnenstation: verschickt (ein) oder empfängt (aus). */
 export type Rolle = 'ein' | 'aus';
 
@@ -32,19 +34,20 @@ export interface Gebaeude {
   uhr: number;
   naechstesBand: number;
   /** Was die Maschine herstellt, durchlässt, empfängt oder welche Proben sie holt. */
-  wahl?: Ware | Probe;
+  wahl?: Zutat;
   rolle?: Rolle;
   /** Rohre im laufenden Arbeitsgang des Kernbohrers. */
   menge?: number;
   /** Nummer des Schachts, an dem der Kernbohrer arbeitet. */
   schacht?: number;
   flug?: Flug;
+  /** Zielplanet des Raumfrachters, sonst fliegt er zum ersten anderen Planeten. */
+  ziel?: string;
 }
 
 const AUSGANG_MAX = 3;
 const PUFFER_MAX = 200;
 const STATION_MAX = 40;
-const FRACHT = 50;
 const EINGANG_MAX: Partial<Record<Typ, Partial<Record<Ware, number>>>> = {
   schmelze: { erz: 4, roh: 4 },
   lavaschmelze: { erz: 4, roh: 4 },
@@ -53,12 +56,17 @@ const EINGANG_MAX: Partial<Record<Typ, Partial<Record<Ware, number>>>> = {
   zelle: { eis: 5 },
   methan: { roh: 5 },
   fusion: { eis: 8 },
-  frachter: { barren: FRACHT, stoff: FRACHT },
+  sonnenofen: { erz: 6, roh: 6 },
+  elektrolyse: { erz: 4 },
+  osmose: { eis: 5 },
 };
-const ERZEUGER: ReadonlySet<Typ> = new Set<Typ>(['wind', 'solar', 'zelle', 'geo', 'kraft', 'methan', 'fusion', 'magma']);
+const ERZEUGER: ReadonlySet<Typ> = new Set<Typ>(['wind', 'solar', 'zelle', 'geo', 'kraft', 'methan', 'fusion', 'magma', 'turm', 'osmose', 'solarteich']);
+/** Stehen direkt auf dem gesperrten Gelände, auch ohne Pontons. */
+export const PUMPEN: ReadonlySet<Typ> = new Set<Typ>(['pumpe', 'lavapumpe', 'sandpumpe', 'solepumpe']);
+const SCHMELZEN: ReadonlySet<Typ> = new Set<Typ>(['schmelze', 'grossschmelze', 'lavaschmelze', 'sonnenofen', 'elektrolyse']);
 export const DREHBAR: ReadonlySet<Typ> = new Set<Typ>(['band', 'filter']);
-const NUR_AUF: Partial<Record<Typ, PlanetId>> = { zelle: 'eis', geo: 'lava' };
-export const POSTEN: Posten[] = ['barren', 'stoff', ...PROBEN_IDS, ...TEIL_IDS];
+const NUR_AUF: Partial<Record<Typ, PlanetId>> = { zelle: 'eis', geo: 'lava', turm: 'wueste', osmose: 'salz' };
+export const POSTEN: Posten[] = ['barren', 'stoff', ...PROBEN_IDS, ...METALLE, ...TEIL_IDS];
 const istPosten = (w: string): w is Posten => (POSTEN as string[]).includes(w);
 
 export const schichtBei = (tiefe: number): number => {
@@ -79,6 +87,10 @@ export class Fabrik {
   gebaut = { barren: 0, stoff: 0, rohr: 0 };
   geliefert = { barren: 0, stoff: 0 };
   strom = { angebot: 0, bedarf: 0, anteil: 1, je: {} as Partial<Record<Typ | 'waermerohr' | 'funk', number>> };
+  /** Boni aller erreichten Kerne, auch der anderen Planeten. */
+  boni: Boni = {};
+  /** Forschung oder Leistung hat sich geändert und muss auf die anderen Planeten übertragen werden. */
+  neu = false;
   /** Strom in allen Akkus zusammen, in MW-Sekunden. */
   ladung = 0;
 
@@ -97,18 +109,26 @@ export class Fabrik {
   nachtGeschafft = false;
   /** Gelieferte Barren je Sekunde der letzten Minute. */
   private minute = new Array<number>(60).fill(0);
-  /** Geglätteter Überschuss an Strom, den der andere Planet per Funkstrom bekommt. */
+  /** Geglätteter Überschuss an Strom, den die anderen Planeten per Funkstrom bekommen. */
   ueberschuss = 0;
   /** Vom Raumfrachter abgeschickt, aber noch nicht übergeben. */
-  versandt = { barren: 0, stoff: 0 };
-  /** Stand des anderen Planeten beim Start. */
-  anderer = { kern: false, ueberschuss: 0 };
+  versandt: Sendung[] = [];
+  /** Was die Reise über die anderen Planeten weiß: ihre Schlüssel, erreichte Kerne, Funkstrom in MW und fertige Torabschnitte. */
+  anderer = { orte: [] as string[], kerne: 0, funk: 0, tor: 0 };
 
-  constructor(readonly id: PlanetId) {
-    this.karte = ladeKarte(id);
+  constructor(readonly id: PlanetId, readonly system = 1) {
+    this.karte = ladeKarte(id, system);
     this.w = berechneWerte(id, this.forschung, this.leistung);
     this.setze('kapsel', ...this.karte.kapsel);
   }
+
+  /** Eindeutiger Name für Spielstand und Ziele: „eis“, im zweiten Sonnensystem „eis2“. */
+  get ort(): string { return this.system > 1 ? `${this.id}${this.system}` : this.id; }
+  get name(): string { return planetName(this.id, this.system); }
+  /** Hinter jedem Sternentor braucht der Kernbohrer um die Hälfte mehr Strom und Zeit. */
+  get haerte(): number { return 1 + (this.system - 1) * 0.5; }
+  /** Strom aus dem Kern in MW. Er zählt für das Sternentor. */
+  get kernStrom(): number { return (this.strom.je.kraft ?? 0) + (this.strom.je.waermerohr ?? 0); }
 
   /** Tiefe des tiefsten Schachts. */
   get tiefe(): number { return Math.max(0, ...this.schaechte); }
@@ -119,20 +139,29 @@ export class Fabrik {
   /** 0 = Mitternacht, 0,5 = Mittag. Das Spiel beginnt am Vormittag. */
   get tageszeit(): number { return (this.zeit / TAG_SEKUNDEN + 0.35) % 1; }
   get licht(): number { return Math.min(1, Math.max(0, (Math.sin((this.tageszeit - 0.25) * Math.PI * 2) + 0.18) / 0.5)); }
+  /** Sandsturm auf dem Wüstenplaneten, 0 bis 1: jeden zweiten Nachmittag, gut 40 Sekunden lang. */
+  get sturm(): number {
+    if (this.id !== 'wueste' || Math.floor(this.zeit / TAG_SEKUNDEN + 0.35) % 2 === 0) return 0;
+    return Math.max(0, Math.min(1, (this.tageszeit - 0.58) * 40, (0.76 - this.tageszeit) * 40));
+  }
   get anteilTiefe(): number { return this.tiefe / ROHRE; }
 
-  /** Halbe Breite der Gletscherspalten (wächst) oder Lavaflüsse (schrumpft). */
+  /** Halbe Breite der Gletscherspalten (wächst), Lavaflüsse und Salzseen (schrumpfen) oder des Treibsands (bleibt). */
   get wegBreite(): number {
     if (this.id === 'lava') return 1.15 * (this.glut ? 1 : 1 - this.anteilTiefe);
+    if (this.id === 'wueste') return 1.15;
+    if (this.id === 'salz') return 1.15 * (1 - 0.5 * Math.min(1, this.anteilTiefe * this.w.verdunstung));
     return 1.15 + (this.w.eisschild ? 0 : 1.6 * this.anteilTiefe);
   }
+  /** Trockengefallener Boden eines Salzsees. Er ist reines Lithiumsalz. */
+  seebett(x: number, y: number): boolean { return this.id === 'salz' && this.karte.abstand(x, y) < 1.15 && !this.gesperrt(x, y); }
   gesperrt(x: number, y: number): boolean { return this.karte.abstand(x, y) < this.wegBreite; }
 
   bei(x: number, y: number): Gebaeude | undefined { return drin(x, y) ? this.belegt.get(feld(x, y)) : undefined; }
   anzahl(typ: Typ): number { return this.gebaeude.reduce((n, g) => n + (g.typ === typ ? 1 : 0), 0); }
 
   // ---------- Forschung und Leistung ----------
-  neueWerte(): void { this.w = berechneWerte(this.id, this.forschung, this.leistung); }
+  neueWerte(): void { this.w = berechneWerte(this.id, this.forschung, this.leistung, this.boni); }
   reicht(k: Kosten): boolean { return Object.entries(k).every(([p, n]) => this.lager[p as Posten] >= n!); }
   private zahle(k: Kosten): void { for (const [p, n] of Object.entries(k)) this.lager[p as Posten] -= n!; }
 
@@ -160,15 +189,20 @@ export class Fabrik {
   /** Baut die nächste Leistungsstufe ein, sofort und ohne Labor. */
   verbessere(m: Maschine): boolean {
     const stufe = this.leistung[m] ?? 0, k = Object.fromEntries(leistungsPreis(m, stufe)) as Kosten;
-    if (stufe >= 5 || !this.reicht(k)) return false;
+    if (stufe >= STUFEN || !this.reicht(k)) return false;
     this.zahle(k);
     this.leistung[m] = stufe + 1;
+    this.neu = true;
     this.neueWerte();
     return true;
   }
+  /** Ab dem ersten Kern gibt es Startrampe und Raumfrachter. */
+  get raumfahrt(): boolean { return this.kernZeit !== null || this.anderer.orte.length > 0; }
+  gibtEs(typ: Typ): boolean { return (NUR_AUF[typ] ?? this.id) === this.id && (!brauchtForschung(typ) || !!finde(this.id, typ)); }
   /** Gibt es das Gebäude auf diesem Planeten, und ist es erforscht? */
   verfuegbar(typ: Typ): boolean {
-    if (typ === 'kapsel' || (NUR_AUF[typ] ?? this.id) !== this.id) return false;
+    if (typ === 'kapsel' || !this.gibtEs(typ)) return false;
+    if (typ === 'rampe' || typ === 'frachter') return this.raumfahrt;
     return !brauchtForschung(typ) || !!this.forschung[typ];
   }
   teilFrei(t: TeilId): boolean { return this.tiefe >= TEILE[t].tiefe; }
@@ -181,23 +215,26 @@ export class Fabrik {
 
   /** Rohstoff unter einer Mine. Die Großmine braucht vier gleiche Felder oder das offene Meer. */
   sorte(typ: Typ, x: number, y: number): Rohstoff | undefined {
-    const alle = felder(typ, x, y), e = this.karte.erz(x, y);
+    const bei = (a: number, b: number) => this.karte.erz(a, b) ?? (this.seebett(a, b) ? 'erz' : undefined);
+    const alle = felder(typ, x, y), e = bei(x, y);
     if (typ === 'grossmine' && this.w.tiefsee && alle.every(([a, b]) => this.gesperrt(a, b))) return 'erz';
-    if (!e || (e === 'eigen' && this.id === 'lava')) return undefined;
-    return alle.every(([a, b]) => this.karte.erz(a, b) === e) ? e : undefined;
+    if (!e || (e === 'eigen' && PLANETEN[this.id].eigenIst === 'bauplatz')) return undefined;
+    return alle.every(([a, b]) => bei(a, b) === e) ? e : undefined;
   }
 
   /** Liefert den Grund, warum hier nicht gebaut werden kann, oder null. */
   hindernis(typ: Typ, x: number, y: number): string | null {
-    if (typ === 'kapsel' || (NUR_AUF[typ] ?? this.id) !== this.id || (brauchtForschung(typ) && !finde(this.id, typ))) return 'Das gibt es hier nicht.';
-    if (!this.verfuegbar(typ)) return 'Das musst du erst erforschen.';
-    const imFluss = typ === 'pumpe' || typ === 'lavapumpe', alle = felder(typ, x, y);
+    if (typ === 'kapsel' || !this.gibtEs(typ)) return 'Das gibt es hier nicht.';
+    if (!this.verfuegbar(typ)) return typ === 'rampe' || typ === 'frachter' ? 'Dafür musst du erst einen Kern erreichen.' : 'Das musst du erst erforschen.';
+    const imFluss = PUMPEN.has(typ), weg = PLANETEN[this.id].weg, alle = felder(typ, x, y);
     for (const [a, b] of alle) {
       if (!drin(a, b)) return 'Hier endet die Karte.';
       if (this.belegt.has(feld(a, b))) return 'Hier steht schon etwas.';
-      if (imFluss && !this.gesperrt(a, b)) return typ === 'pumpe' ? 'Die Ozeanpumpe steht nur auf Wasser.' : 'Die Lavapumpe steht nur auf Lava.';
-      if (!this.w.ponton && !imFluss && typ !== 'magma' && this.gesperrt(a, b)) return this.id === 'lava' ? 'Auf Lava kannst du nicht bauen.' : 'Auf Wasser kannst du nicht bauen.';
+      if (imFluss && !this.gesperrt(a, b)) return `Das geht nur auf ${weg}.`;
+      if (!this.w.ponton && !imFluss && typ !== 'magma' && typ !== 'solarteich' && this.gesperrt(a, b)) return `Auf ${weg} kannst du nicht bauen.`;
+      if (typ === 'solarteich' && this.karte.abstand(a, b) >= 1.15) return 'Der Solarteich braucht vier Felder im Salzsee oder in seinem trockenen Bett.';
       if (typ === 'geo' && this.karte.erz(a, b) !== 'eigen') return 'Das Erdwärmewerk braucht eine heiße Spalte unter sich.';
+      if (typ === 'turm' && this.karte.erz(a, b) !== 'eigen') return 'Der Solarturm braucht harten Fels unter sich.';
     }
     if (typ === 'mine' && !this.sorte(typ, x, y)) return 'Bohrminen brauchen Erz, Eis oder Gestein unter sich.';
     if (typ === 'grossmine' && !this.sorte(typ, x, y)) return this.w.tiefsee ? 'Die Großmine braucht vier gleiche Erzfelder oder ganz Wasser unter sich.' : 'Die Großmine braucht vier Felder mit demselben Rohstoff.';
@@ -247,16 +284,17 @@ export class Fabrik {
     const k = this.kosten(g.typ);
     this.lager.barren += k.barren;
     this.lager.stoff += k.stoff;
+    if (g.typ === 'rampe') for (const [w, n] of Object.entries(g.eingang)) this.lager[w as Posten] += n;
     return true;
   }
 
   /** Stellt um, was eine Maschine tut. Zutaten, die sie nicht mehr braucht, gehen ins Lager. */
-  stelleUm(g: Gebaeude, wahl: Ware | Probe | undefined, rolle = g.rolle): void {
+  stelleUm(g: Gebaeude, wahl: Zutat | undefined, rolle = g.rolle): void {
     g.wahl = wahl;
     g.rolle = rolle;
     if (g.typ !== 'teilewerk') return;
     for (const [w, n] of Object.entries(g.eingang) as [Ware, number][])
-      if (!(w in TEILE[wahl as TeilId].aus)) { if (istPosten(w)) this.lager[w] += n; delete g.eingang[w]; }
+      if (!rezept(wahl as TeilId, this.id).some(([z]) => z === w)) { if (istPosten(w)) this.lager[w] += n; delete g.eingang[w]; }
   }
 
   // ---------- Bänder und Tunnel ----------
@@ -306,8 +344,8 @@ export class Fabrik {
       const tempo = this.tempoVon(g), d = dt * tempo;
       switch (g.typ) {
         case 'band': case 'tunnel': this.schrittBand(g, dt); break;
-        case 'mine': case 'grossmine': case 'pumpe': case 'lavapumpe': this.schrittMine(g, d); break;
-        case 'schmelze': case 'grossschmelze': case 'lavaschmelze': this.schrittSchmelze(g, d); break;
+        case 'mine': case 'grossmine': case 'pumpe': case 'lavapumpe': case 'sandpumpe': case 'solepumpe': this.schrittMine(g, d); break;
+        case 'schmelze': case 'grossschmelze': case 'lavaschmelze': case 'sonnenofen': case 'elektrolyse': this.schrittSchmelze(g, d); break;
         case 'montage': this.schrittMontage(g, d); break;
         case 'teilewerk': this.schrittTeilewerk(g, d); break;
         case 'labor': g.arbeitet = !!this.forscht; if (g.arbeitet) labore += d * this.w.labor; break;
@@ -325,10 +363,12 @@ export class Fabrik {
 
   /** Tempo einer Maschine aus Strom, Überladung und der endlosen Forschung „Tempo“. */
   tempoVon(g: Gebaeude): number {
-    if (this.w.schmelzeOhneStrom && (g.typ === 'schmelze' || g.typ === 'grossschmelze' || g.typ === 'lavaschmelze')) return this.schub * this.w.alle;
+    if (g.typ === 'sonnenofen') return this.licht * this.sonneImSturm * this.w.alle;
+    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub * this.w.alle;
     const a = this.strom.anteil;
     return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub * this.w.alle;
   }
+  private get sonneImSturm(): number { return 1 - (1 - this.w.sturm.sonne) * this.sturm; }
   private get schub(): number {
     const { angebot, bedarf } = this.strom;
     return this.w.ueberladung && bedarf > 0 && angebot > bedarf ? 1 + Math.min(0.5, (angebot / bedarf - 1) / 2) : 1;
@@ -337,11 +377,15 @@ export class Fabrik {
   private rechneStrom(dt: number): void {
     const je: typeof this.strom.je = {}, w = this.w.strom, t = this.anteilTiefe;
     const kraft = this.anzahl('bohrer') && t ? Math.max(w.kraft * t, w.kraftMin) : 0;
+    const sonne = this.sonneImSturm, bohrStrom = this.haerte;
     let bedarf = 0, akkus = 0;
     for (const g of this.gebaeude) {
       let p = 0;
-      if (g.typ === 'wind') p = w.wind * (this.licht < 0.5 ? w.nachtwind : 1);
-      else if (g.typ === 'solar') p = w.solar * this.licht;
+      if (g.typ === 'wind') p = w.wind * (this.licht < 0.5 ? w.nachtwind : 1) * (1 + (this.w.sturm.wind - 1) * this.sturm);
+      else if (g.typ === 'solar') p = w.solar * this.licht * sonne;
+      else if (g.typ === 'turm') p = w.turm * Math.max(this.licht * sonne, w.turmNacht);
+      else if (g.typ === 'osmose') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.osmose : 0;
+      else if (g.typ === 'solarteich') p = w.solarteich;
       else if (g.typ === 'geo') p = w.geo * (1 - this.w.geoVerlust * t);
       else if (g.typ === 'kraft') p = kraft;
       else if (g.typ === 'zelle') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.zelle : 0;
@@ -349,7 +393,7 @@ export class Fabrik {
       else if (g.typ === 'fusion') p = this.verbrenne(g, 'eis', TEMPO.fusion, dt) ? w.fusion : 0;
       else if (g.typ === 'magma') p = w.magma;
       else if (g.typ === 'akku') akkus++;
-      else if (g.arbeitet) bedarf += (g.typ === 'bohrer' ? SCHICHTEN[schichtBei(this.schaechte[g.schacht!])].mw : GEBAEUDE[g.typ].bedarf) * this.w.bedarf(g.typ);
+      else if (g.arbeitet) bedarf += (g.typ === 'bohrer' ? SCHICHTEN[schichtBei(this.schaechte[g.schacht!])].mw * bohrStrom : GEBAEUDE[g.typ].bedarf) * this.w.bedarf(g.typ);
       if (ERZEUGER.has(g.typ)) {
         g.arbeitet = p > 0;
         je[g.typ] = (je[g.typ] ?? 0) + p;
@@ -357,7 +401,7 @@ export class Fabrik {
     }
     if (w.waermerohr && this.fertigeSchaechte) je.waermerohr = w.waermerohr * this.fertigeSchaechte;
     const eigen = Object.values(je).reduce((a, b) => a + b, 0);
-    if (this.w.funkstrom && this.anderer.ueberschuss > 0) je.funk = this.anderer.ueberschuss;
+    if (this.w.funkstrom && this.anderer.funk > 0) je.funk = this.anderer.funk;
     const angebot = eigen + (je.funk ?? 0);
     this.ueberschuss += (Math.max(0, eigen - bedarf) - this.ueberschuss) * Math.min(1, dt / TAG_SEKUNDEN);
     // Akkus nehmen auf, was übrig ist, und füllen auf, was fehlt.
@@ -386,6 +430,7 @@ export class Fabrik {
     if (this.forscht!.t < 1) return;
     this.forschung[wo.f.key] = (this.forschung[wo.f.key] ?? 0) + 1;
     this.forscht = null;
+    this.neu = true;
     this.neueWerte();
   }
 
@@ -403,7 +448,7 @@ export class Fabrik {
     if (!g.waren.length) return;
     // Im Tunnel liegen alle Waren im Eingang und laufen bis zum Ausgang durch.
     const unten = g.typ === 'tunnel' && g.rolle === 'ein' ? this.tunnelZiel(g) : null;
-    const offen = g.typ === 'band' || g.rolle === 'aus' || !!unten, ende = unten?.weite ?? 1, weg = dt * TEMPO.band * this.w.band;
+    const offen = g.typ === 'band' || g.rolle === 'aus' || !!unten, ende = unten?.weite ?? 1, weg = dt * TEMPO.band * this.w.band * (g.typ === 'band' ? 1 - (1 - this.w.sturm.band) * this.sturm : 1);
     // Erst die vorderste Ware bewegen und übergeben, dann rücken die anderen nach.
     let grenze = Infinity;
     const erste = g.waren[0];
@@ -429,7 +474,9 @@ export class Fabrik {
 
   /** So viel nimmt eine Maschine von einer Ware an. */
   private eingangMax(ziel: Gebaeude, ware: Ware): number {
-    if (ziel.typ === 'teilewerk') return 2 * (TEILE[ziel.wahl as TeilId].aus[ware] ?? 0);
+    if (ziel.typ === 'teilewerk') return 2 * (rezept(ziel.wahl as TeilId, this.id).find(([w]) => w === ware)?.[1] ?? 0);
+    if (ziel.typ === 'frachter') return ware === 'barren' || ware === 'stoff' || ware in TEILE ? this.w.fracht : 0;
+    if (ziel.typ === 'rampe') return this.flugLadung[ware] ?? 0;
     if (ziel.typ === 'bohrer') return ware === 'rohr' ? this.w.rohrVorrat : 0;
     return EINGANG_MAX[ziel.typ]?.[ware] ?? 0;
   }
@@ -493,14 +540,14 @@ export class Fabrik {
   }
 
   private schrittMine(g: Gebaeude, dt: number): void {
-    const pumpe = g.typ === 'pumpe' || g.typ === 'lavapumpe';
+    const pumpe = PUMPEN.has(g.typ);
     const e = pumpe ? undefined : (this.sorte(g.typ, g.x, g.y) ?? (g.typ === 'grossmine' ? 'erz' : undefined));
     g.arbeitet = (pumpe || !!e) && g.ausgang.length < AUSGANG_MAX;
     if (!g.arbeitet) return;
     g.fortschritt += pumpe ? (dt * this.w.mine.erz) / TEMPO.pumpe : (dt * this.w.mine[e!] * (g.typ === 'grossmine' ? 6 : 1)) / TEMPO.mine;
     if (g.fortschritt < 1) return;
     g.fortschritt = Math.min(0.99, g.fortschritt - 1);
-    g.ausgang.push(g.typ === 'pumpe' || e === 'eigen' ? 'eis' : g.typ === 'lavapumpe' ? 'erz' : e!);
+    g.ausgang.push(g.typ === 'pumpe' || g.typ === 'solepumpe' || e === 'eigen' ? 'eis' : pumpe ? 'erz' : e!);
   }
 
   private schrittSchmelze(g: Gebaeude, dt: number): void {
@@ -509,9 +556,9 @@ export class Fabrik {
       if (ware) { g.eingang[ware]!--; g.laeuft = ware; }
     }
     g.arbeitet = !!g.laeuft;
-    const mal = this.w.schmelze * (g.typ === 'grossschmelze' ? 6 : g.typ === 'lavaschmelze' ? 2 : 1);
+    const mal = this.w.schmelze * (g.typ === 'grossschmelze' ? 6 : g.typ === 'lavaschmelze' ? 2 : g.typ === 'sonnenofen' ? 3 : 1);
     if (!g.laeuft || (g.fortschritt += (dt * mal) / TEMPO.schmelze) < 1) return;
-    this.fertig(g, g.laeuft === 'erz' ? 'barren' : 'stoff', g.laeuft === 'erz' ? 1 : this.w.stoffJeRoh);
+    this.fertig(g, g.laeuft === 'erz' ? 'barren' : 'stoff', g.laeuft === 'roh' ? this.w.stoffJeRoh : g.typ === 'elektrolyse' ? 2 : 1);
   }
 
   private schrittMontage(g: Gebaeude, dt: number): void {
@@ -532,15 +579,15 @@ export class Fabrik {
   }
 
   /** Zutaten, die dem Teilewerk für das nächste Stück fehlen. */
-  private teilFehlt(g: Gebaeude): (Ware | Probe)[] {
-    return (Object.entries(TEILE[g.wahl as TeilId].aus) as [Ware | Probe, number][])
-      .filter(([w, n]) => (istProbe(w) ? this.lager[w] : (g.eingang[w] ?? 0)) < n).map(([w]) => w);
+  private teilFehlt(g: Gebaeude): Zutat[] {
+    return rezept(g.wahl as TeilId, this.id)
+      .filter(([w, n]) => (ausLager(w) ? this.lager[w] : (g.eingang[w] ?? 0)) < n).map(([w]) => w);
   }
 
   private schrittTeilewerk(g: Gebaeude, dt: number): void {
     if (!g.laeuft && g.ausgang.length < AUSGANG_MAX && this.teilFrei(g.wahl as TeilId) && !this.teilFehlt(g).length) {
-      for (const [w, n] of Object.entries(TEILE[g.wahl as TeilId].aus) as [Ware | Probe, number][]) {
-        if (istProbe(w)) this.lager[w] -= n;
+      for (const [w, n] of rezept(g.wahl as TeilId, this.id)) {
+        if (ausLager(w)) this.lager[w] -= n;
         else g.eingang[w]! -= n;
       }
       g.laeuft = g.wahl as TeilId;
@@ -560,7 +607,7 @@ export class Fabrik {
       g.laeuft = 'rohr';
     }
     g.arbeitet = !!g.laeuft;
-    if (!g.laeuft || (g.fortschritt += (dt * this.w.bohrer) / SCHICHTEN[schichtBei(da)].sekunden) < 1) return;
+    if (!g.laeuft || (g.fortschritt += (dt * this.w.bohrer) / (SCHICHTEN[schichtBei(da)].sekunden * this.haerte)) < 1) return;
     const menge = g.menge ?? 1;
     g.fortschritt = 0;
     g.laeuft = undefined;
@@ -599,14 +646,30 @@ export class Fabrik {
     }
   }
 
+  /** Wohin dieser Raumfrachter fliegt. */
+  frachtZiel(g: Gebaeude): string | undefined { return this.anderer.orte.includes(g.ziel ?? '') ? g.ziel : this.anderer.orte[0]; }
+
+  // ---------- Startrampe ----------
+  /** Ladung für einen Flug. Hinter dem Sternentor wird sie größer. */
+  get flugLadung(): Partial<Record<Ware, number>> { return Object.fromEntries(Object.entries(FLUG).map(([w, n]) => [w, n * this.system])); }
+  startbereit(g: Gebaeude): boolean { return g.typ === 'rampe' && Object.entries(this.flugLadung).every(([w, n]) => (g.eingang[w as Ware] ?? 0) >= n); }
+  /** Füllt die Rampe aus dem Lager, so weit es reicht. */
+  belade(g: Gebaeude): void {
+    for (const [w, n] of Object.entries(this.flugLadung) as ['barren' | 'stoff' | 'motor', number][]) {
+      const menge = Math.min(this.lager[w], n - (g.eingang[w] ?? 0));
+      this.lager[w] -= menge;
+      g.eingang[w] = (g.eingang[w] ?? 0) + menge;
+    }
+  }
+
   private schrittFrachter(g: Gebaeude, dt: number): void {
     if (g.arbeitet) {
       if ((g.fortschritt += dt / TEMPO.frachter) >= 1) { g.fortschritt = 0; g.arbeitet = false; }
       return;
     }
-    if ((g.eingang.barren ?? 0) < FRACHT && (g.eingang.stoff ?? 0) < FRACHT) return;
-    this.versandt.barren += g.eingang.barren ?? 0;
-    this.versandt.stoff += g.eingang.stoff ?? 0;
+    const ziel = this.frachtZiel(g);
+    if (!ziel || !Object.values(g.eingang).some((n) => n >= this.w.fracht)) return;
+    this.versandt.push({ ziel, ladung: g.eingang });
     g.eingang = {};
     g.fortschritt = 0;
     g.arbeitet = true;
@@ -628,16 +691,26 @@ export class Fabrik {
         if (g.rolle === 'aus') return `Empfängt ${postenName(g.wahl!, this.id)}: ${g.ausgang.length} von ${STATION_MAX} da.`;
         if (g.flug) return `Fliegt ${postenName(g.flug.ware, this.id)} aus.`;
         return this.gebaeude.some((z) => z.typ === 'station' && z.rolle === 'aus') ? 'Wartet auf Waren, die eine Station empfangen will.' : 'Wartet: Stell eine zweite Station auf „Empfängt“.';
-      case 'frachter': return g.arbeitet ? 'Ist unterwegs.' : `Lädt: ${g.eingang.barren ?? 0} Barren, ${g.eingang.stoff ?? 0} ${w.stoff}. Startet bei 50.`;
+      case 'frachter': {
+        if (g.arbeitet) return 'Ist unterwegs.';
+        if (!this.frachtZiel(g)) return 'Wartet: Du bist noch auf keinem anderen Planeten gelandet.';
+        const da = (Object.entries(g.eingang) as [Ware, number][]).map(([x, n]) => `${n} ${postenName(x, this.id, n)}`).join(', ');
+        return `${da ? `Geladen: ${da}` : 'Wartet auf Ladung'}. Startet bei ${this.w.fracht} Stück einer Ware.`;
+      }
+      case 'rampe': return this.startbereit(g) ? 'Startbereit. Öffne die Sternenkarte mit M.'
+        : `Geladen: ${(Object.entries(this.flugLadung) as [Ware, number][]).map(([x, n]) => `${g.eingang[x] ?? 0} von ${n} ${postenName(x, this.id)}`).join(', ')}.`;
     }
     if (ERZEUGER.has(g.typ)) {
       if (g.arbeitet) return 'Liefert Strom.';
       if (g.typ === 'zelle' || g.typ === 'fusion') return 'Wartet auf Wassereis.';
+      if (g.typ === 'osmose') return 'Wartet auf Sole.';
       return g.typ === 'methan' ? 'Wartet auf Methaneis.' : g.typ === 'solar' ? 'Wartet auf den Tag.' : 'Wartet auf einen Schacht vom Kernbohrer.';
     }
     if (g.ausgang.length >= AUSGANG_MAX && !g.laeuft) return 'Voll: Kein freies Band daneben.';
+    if (g.typ === 'sonnenofen' && this.licht < 0.05) return 'Wartet auf den Tag.';
     if (g.arbeitet) return this.tempoText(g) ?? (g.typ === 'bohrer' ? this.bohrText(g) : 'Arbeitet mit vollem Tempo.');
-    if (g.typ === 'schmelze' || g.typ === 'grossschmelze' || g.typ === 'lavaschmelze') return `Wartet auf ${w.erz} oder ${w.roh}.`;
+    if (g.typ === 'elektrolyse') return `Wartet auf ${w.erz}.`;
+    if (SCHMELZEN.has(g.typ)) return `Wartet auf ${w.erz} oder ${w.roh}.`;
     if (g.typ === 'bohrer') return this.schaechte[g.schacht!] >= ROHRE ? 'Am Kern angekommen. Mit weiteren Rohren holt er Proben.' : 'Wartet auf Bohrrohre.';
     if (g.typ === 'teilewerk') {
       const t = g.wahl as TeilId;
@@ -655,6 +728,7 @@ export class Fabrik {
   private tempoText(g: Gebaeude): string | null {
     const tempo = this.tempoVon(g) / this.w.alle;
     if (tempo >= 0.999) return null;
+    if (g.typ === 'sonnenofen') return `Zu wenig Sonne: arbeitet mit ${Math.round(tempo * 100)} %.`;
     return tempo < 0.01 ? 'Steht still: kein Strom.' : `Zu wenig Strom: arbeitet mit ${Math.round(tempo * 100)} %.`;
   }
 }

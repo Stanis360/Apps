@@ -1,5 +1,5 @@
-import { GEBAEUDE, ROHRE, TEILE, TEIL_IDS } from '../src/daten';
-import type { PlanetId, Posten, Typ } from '../src/daten';
+import { GEBAEUDE, PLANET_IDS, ROHRE, TEILE, TEIL_IDS, ausLager, rezept } from '../src/daten';
+import type { PlanetId, Typ } from '../src/daten';
 import { Fabrik, POSTEN } from '../src/fabrik';
 import { ENDLOS, FESTE, MASCHINEN_IDS, baum, brauchtForschung, festeErforscht, finde, forschungsKosten, leistungsPreis } from '../src/forschung';
 import { MEILENSTEINE, pruefeMeilensteine } from '../src/meilensteine';
@@ -14,7 +14,7 @@ const voll = (id: PlanetId, ...keys: string[]) => {
   return f;
 };
 /** Genug Strom, ohne ihn zu bauen. */
-const strom = (f: Fabrik, mw = 1000) => { f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.ueberschuss = mw; return f; };
+const strom = (f: Fabrik, mw = 1000) => { f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.funk = mw; return f; };
 const fluss = (f: Fabrik, breit = 1): [number, number] => {
   for (let y = 1; y < 26; y++) for (let x = 1; x < 42; x++) {
     let ok = true;
@@ -25,13 +25,13 @@ const fluss = (f: Fabrik, breit = 1): [number, number] => {
 };
 
 describe('Forschungsbaum', () => {
-  it.each(['eis', 'lava'] as const)('%s: 52 verschiedene Forschungen, jede Voraussetzung liegt davor', (id) => {
+  it.each(PLANET_IDS)('%s: 52 verschiedene Forschungen, jede Voraussetzung liegt davor', (id) => {
     const alle = baum(id).flat();
     expect(alle.length).toBe(52);
     expect(new Set(alle.map((f) => f.key)).size).toBe(52);
     baum(id).forEach((reihe, r) => reihe.forEach((f) => { if (f.auch) expect(f.auch[0]).toBeLessThanOrEqual(r); }));
   });
-  it.each(['eis', 'lava'] as const)('%s: jede Forschung ändert die Werte oder schaltet ein Gebäude frei', (id) => {
+  it.each(PLANET_IDS)('%s: jede Forschung ändert die Werte oder schaltet ein Gebäude frei', (id) => {
     for (const f of baum(id).flat()) {
       const a = new Fabrik(id), b = new Fabrik(id);
       b.forschung[f.key] = 1;
@@ -116,14 +116,16 @@ describe('Neue Gebäude', () => {
     expect(a.ausgang).toEqual(['erz']);
   });
   it('Raumfrachter schickt Barren ab 50 Stück los', () => {
-    const f = voll('lava', 'frachter');
+    const f = voll('lava');
+    expect(f.hindernis('frachter', 20, 12)).toMatch(/Kern/);
+    f.anderer.orte = ['eis'];
     const g = f.baue('frachter', 20, 12)!;
     g.eingang = { barren: 49 };
     laufe(f, 1);
-    expect(f.versandt.barren).toBe(0);
+    expect(f.versandt).toEqual([]);
     g.eingang.barren = 50;
     laufe(f, 1);
-    expect(f.versandt.barren).toBe(50);
+    expect(f.versandt).toEqual([{ ziel: 'eis', ladung: { barren: 50 } }]);
     laufe(f, 25);
     expect(g.arbeitet).toBe(false);
   });
@@ -154,7 +156,7 @@ describe('Neue Gebäude', () => {
     const g = f.baue('grossmine', ...fluss(f, 2))!;
     laufe(f, 5);
     expect(g.ausgang[0]).toBe('erz');
-    f.anderer.ueberschuss = 0;
+    f.anderer.funk = 0;
     f.baue('fusion', 20, 12)!.eingang.eis = 5; f.baue('methan', 23, 12)!.eingang.roh = 5;
     laufe(f, 0.5);
     expect(f.strom.je).toMatchObject({ fusion: 40, methan: 8 });
@@ -216,11 +218,13 @@ describe('Teilewerk und Leistung', () => {
     for (const t of TEIL_IDS) {
       f.stelleUm(g, t);
       const vorher = { ...f.lager };
-      for (const [w, n] of Object.entries(TEILE[t].aus)) if (!w.startsWith('probe')) g.eingang[w as 'barren'] = n;
+      for (const [w, n] of rezept(t, 'eis')) if (!ausLager(w)) g.eingang[w as 'barren'] = n;
       laufe(f, TEILE[t].sekunden + 1);
       expect(g.ausgang, t).toEqual([t]);
-      for (const [w, n] of Object.entries(TEILE[t].aus)) if (w.startsWith('probe')) expect(f.lager[w as Posten]).toBe(vorher[w as Posten] - n!);
-      g.ausgang = [];
+      // Liegen alle Zutaten im Lager, hat das nächste Stück schon begonnen.
+      const laeufe = g.laeuft ? 2 : 1;
+      for (const [w, n] of rezept(t, 'eis')) if (ausLager(w)) expect(f.lager[w]).toBe(vorher[w] - n * laeufe);
+      Object.assign(g, { ausgang: [], laeuft: undefined, fortschritt: 0 });
     }
   });
   it('Teile aus tieferen Schichten warten auf den Schacht', () => {
@@ -232,7 +236,7 @@ describe('Teilewerk und Leistung', () => {
     expect(g.ausgang).toEqual([]);
     expect(f.zustand(g)).toMatch(/ab 30 Rohren/);
   });
-  it('alle zwölf Maschinen lassen sich fünfmal verbessern, bezahlt mit Teilen', () => {
+  it('alle zwölf Maschinen lassen sich zehnmal verbessern, bezahlt mit Teilen', () => {
     const f = new Fabrik('eis');
     expect(f.verbessere('mine')).toBe(false);
     f.lager.zahnrad = 25;
@@ -241,9 +245,11 @@ describe('Teilewerk und Leistung', () => {
     expect(f.w.mine.erz).toBeCloseTo(1.1);
     for (const p of POSTEN) f.lager[p] = 1e5;
     for (const m of MASCHINEN_IDS) while (f.verbessere(m));
-    expect(MASCHINEN_IDS.map((m) => f.leistung[m])).toEqual(new Array(12).fill(5));
-    expect(leistungsPreis('mine', 5)).toEqual([]);
-    expect([f.w.mine.erz, f.w.band, f.w.bohrer, f.w.strom.wind, f.w.akku]).toEqual([2, 2, 2, 1, 400]);
+    expect(MASCHINEN_IDS.map((m) => f.leistung[m])).toEqual(new Array(12).fill(10));
+    expect(leistungsPreis('mine', 5)).toEqual([['formfeder', 20]]);
+    expect(leistungsPreis('labor', 9)).toEqual([['kern', 60], ['kernrechner', 160]]);
+    expect(leistungsPreis('mine', 10)).toEqual([]);
+    expect([f.w.mine.erz, f.w.band, f.w.bohrer, f.w.strom.wind, f.w.akku]).toEqual([4, 4, 4, 2, 800]);
   });
 });
 
@@ -258,11 +264,11 @@ describe('Meilensteine', () => {
     expect(pruefeMeilensteine(f)).toEqual([]);
     for (const v of baum('eis').slice(0, ENDLOS).flat()) f.forschung[v.key] = 1;
     expect(festeErforscht('eis', f.forschung)).toBe(FESTE);
-    f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 300; f.nachtGeschafft = true; f.anderer.kern = true; f.lager.barren = 5000;
+    f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 300; f.nachtGeschafft = true; f.anderer.kerne = 3; f.anderer.tor = 12; f.lager.formfeder = 50; f.lager.barren = 5000;
     (f as unknown as { minute: number[] }).minute[0] = 60;
     pruefeMeilensteine(f);
     expect(Object.keys(f.meilen).length).toBe(MEILENSTEINE.length);
-    expect(MEILENSTEINE.length).toBe(16);
+    expect(MEILENSTEINE.length).toBe(20);
   });
   it('eine Nacht mit genug Strom zählt, eine mit Strommangel nicht', () => {
     for (const mw of [100, 0.1]) {

@@ -2,7 +2,7 @@
 
 Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du landest auf einem Planeten, baust eine Fabrik und bohrst einen Schacht bis zum Kern. Konzept: `docs/superpowers/specs/2026-12-22-kernwerk-design.md`.
 
-**Stand: spielbar mit Forschung.** Zwei Bäume (52 Forschungen je Planet, 12 Maschinen mit je fünf Leistungsstufen), 27 Gebäude, 7 Bauteile, 16 freiwillige Meilensteine, danach endlos. Eisplanet und Lavaplanet, je ein Spielstand im Browser. Der feste Bauplan im Test erreicht den Kern nach etwa 35 Minuten Spielzeit. Mit derselben kleinen Fabrik und einem Labor dauern alle 44 festen Forschungen danach gut drei Stunden.
+**Stand: spielbar mit vier Planeten, Sternenkarte und Sternentor.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Alle Planeten laufen gleichzeitig. Zwei Bäume (52 Forschungen je Planet, 39 davon gelten überall; 12 Maschinen mit je zehn Leistungsstufen), 10 Bauteile, 20 freiwillige Meilensteine, danach endlos durch neue Sonnensysteme. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern nach etwa 35 Minuten Spielzeit.
 
 ## Steuerung
 
@@ -11,6 +11,7 @@ Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du land
 | 1 – 9 | Gebäude der gewählten Gruppe wählen |
 | Q / E | Gruppe der Bauleiste wechseln |
 | F | Forschung, Leistung und Meilensteine |
+| M | Sternenkarte: Planet wechseln, weiterfliegen, Sternentor bauen |
 | Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen, auch direkt von einer Maschine aus |
 | Rechtsklick (mit Auswahl) oder X | abreißen, Kosten kommen voll zurück |
 | R | Band, Tunnel oder Filter drehen |
@@ -25,9 +26,10 @@ Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du land
 
 - `src/daten.ts`: alle Zahlen und Texte
 - `src/forschung.ts`, `src/meilensteine.ts`: beide Bäume, alle Kosten und Wirkungen, Meilensteine
-- `src/karte.ts`, `src/fabrik.ts`, `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
+- `src/karte.ts`, `src/fabrik.ts` (ein Planet), `src/reise.ts` (alle Planeten, Flug, Fracht, Boni, Sternentor), `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
 - `src/figuren.ts`, `src/gebaeudebilder.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`, `src/ansicht.ts`: Zeichnung
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
+- `src/sternenkarte.ts`: Vollbild mit Planeten und Sternentor
 - `src/main.ts`: Bedienung und Spielschleife
 
 ## Befehle

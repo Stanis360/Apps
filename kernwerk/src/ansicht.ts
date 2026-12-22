@@ -5,7 +5,7 @@ import type { Boden } from './bilder';
 import { TAU, aufBand, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
 import { FIGUREN, maleDrohne } from './gebaeudebilder';
 import type { Stift } from './figuren';
-import { felder } from './fabrik';
+import { PUMPEN, felder } from './fabrik';
 import type { Fabrik, Gebaeude, Richtung } from './fabrik';
 import { BREITE, HOEHE } from './karte';
 
@@ -38,7 +38,7 @@ export class Kamera {
 }
 
 /** Teil eines Bauplans, relativ zur Ecke oben links. */
-export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
+export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle']; ziel?: string }
 export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
 export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; raster: boolean; uhr: number }
 
@@ -52,11 +52,11 @@ export class Ansicht {
 
   male(x: Stift, dpr: number, b: Bild) {
     const { f, kamera: k } = this;
-    const lava = f.id === 'lava', z = FELD * k.zoom * dpr;
+    const z = FELD * k.zoom * dpr;
     x.setTransform(z, 0, 0, z, (innerWidth / 2) * dpr - k.x * z, (innerHeight / 2) * dpr - k.y * z);
     x.drawImage(this.boden.bild, 0, 0, BREITE, HOEHE);
     maleWege(x, f.karte, f.wegBreite);
-    if (b.raster) this.raster(x, lava);
+    if (b.raster) this.raster(x, f.id === 'lava');
 
     const [ax, ay] = k.welt(-60, -60), [bx, by] = k.welt(innerWidth + 60, innerHeight + 110);
     const sicht = f.gebaeude.filter((g) => g.x + 2 > ax && g.x < bx && g.y + 2 > ay && g.y - 1 < by);
@@ -85,14 +85,15 @@ export class Ansicht {
     if (b.auswahl) { x.strokeStyle = '#fff'; x.lineWidth = 0.08; x.setLineDash([0.3, 0.2]); x.strokeRect(...b.auswahl); x.setLineDash([]); }
 
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!this.ruhig) this.wetter(x, lava, b.uhr);
+    if (f.sturm > 0) this.sandsturm(x, f.sturm, this.ruhig ? 0 : b.uhr);
+    if (!this.ruhig) this.wetter(x, b.uhr);
   }
 
   /** Stahlplatten unter allem, was auf Wasser oder Lava steht. */
   private pontons(x: Stift, haeuser: Gebaeude[]) {
     for (const g of haeuser) {
       const s = GEBAEUDE[g.typ].groesse;
-      if (g.typ === 'pumpe' || g.typ === 'lavapumpe' || !felder(g.typ, g.x, g.y).some(([a, b]) => this.f.gesperrt(a, b))) continue;
+      if (PUMPEN.has(g.typ) || g.typ === 'solarteich' || !felder(g.typ, g.x, g.y).some(([a, b]) => this.f.gesperrt(a, b))) continue;
       x.fillStyle = '#4b4452'; rr(x, g.x - 0.06, g.y + 0.02, s + 0.12, s + 0.1, 0.1); x.fill();
       x.fillStyle = '#8d8697'; rr(x, g.x - 0.06, g.y - 0.06, s + 0.12, s + 0.1, 0.1); x.fill();
     }
@@ -190,13 +191,38 @@ export class Ansicht {
     x.restore();
   }
 
-  private wetter(x: Stift, lava: boolean, uhr: number) {
+  /** Gelber Schleier mit treibenden Sandstreifen. */
+  private sandsturm(x: Stift, staerke: number, uhr: number) {
+    x.fillStyle = `rgba(150,92,40,${0.42 * staerke})`;
+    x.fillRect(0, 0, innerWidth, innerHeight);
+    x.lineCap = 'round';
+    for (const [u, v, s] of this.flocken) {
+      const a = ((u + uhr * 0.55 * s) % 1.3) * innerWidth - innerWidth * 0.15, b = (v + Math.sin(uhr * 0.7 + u * 9) * 0.02) * innerHeight, l = 90 + 150 * s;
+      x.strokeStyle = `rgba(255,226,170,${0.6 * staerke})`;
+      x.lineWidth = 2 * s;
+      x.beginPath(); x.moveTo(a - l, b); x.quadraticCurveTo(a - l / 2, b - 9 * s, a, b + 4); x.stroke();
+    }
+  }
+
+  private wetter(x: Stift, uhr: number) {
+    const lava = this.f.id === 'lava';
+    if (this.f.id === 'wueste' || this.f.id === 'salz') { this.staub(x, uhr); return; }
     const rest = (n: number) => ((n % 1) + 1) % 1;
     for (const [u, v, s] of this.flocken) {
       const a = rest(u + uhr * 0.012 * s * (lava ? 1 : 2.2) - this.kamera.x * 0.02 * s) * innerWidth;
       const b = rest(v + (lava ? -1 : 1) * uhr * 0.03 * s - this.kamera.y * 0.03 * s) * innerHeight;
       x.fillStyle = lava ? `rgba(255,150,60,${0.5 + 0.4 * Math.sin(uhr * 4 + u * 40)})` : 'rgba(255,255,255,.75)';
       x.beginPath(); x.arc(a, b, (lava ? 1.3 : 1.9) * s, 0, TAU); x.fill();
+    }
+  }
+
+  /** Feiner Sand oder glitzerndes Salz, das waagerecht vorbeizieht. */
+  private staub(x: Stift, uhr: number) {
+    const salz = this.f.id === 'salz', rest = (n: number) => ((n % 1) + 1) % 1;
+    for (const [u, v, s] of this.flocken) {
+      const a = rest(u + uhr * (salz ? 0.008 : 0.03) * s - this.kamera.x * 0.02 * s) * innerWidth, b = rest(v + Math.sin(uhr * 0.3 + u * 20) * 0.02 - this.kamera.y * 0.03 * s) * innerHeight;
+      x.fillStyle = salz ? `rgba(255,255,255,${0.35 + 0.6 * Math.abs(Math.sin(uhr * 1.6 + u * 40))})` : 'rgba(255,238,200,.6)';
+      x.beginPath(); x.arc(a, b, (salz ? 1.5 : 1.2) * s, 0, TAU); x.fill();
     }
   }
 }

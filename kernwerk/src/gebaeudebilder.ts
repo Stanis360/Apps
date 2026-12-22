@@ -1,3 +1,4 @@
+import { ausLager } from './daten';
 import type { PlanetId, Typ, Ware } from './daten';
 import { FARBEN as C, GRUNDFIGUREN, TAU, block, can, dot, hex, klemme, mix, rr, stroke, zeichneWare } from './figuren';
 import type { Figur, Stift } from './figuren';
@@ -20,7 +21,7 @@ const gedreht = (x: Stift, r: number, male: () => void) => {
 };
 const pfeil = (x: Stift, a: number, b: number, c: string, z = 1) => stroke(x, [[a - 0.09 * z, b - 0.16 * z], [a + 0.09 * z, b], [a - 0.09 * z, b + 0.16 * z]], 0.1 * z, c);
 const wellen = (x: Stift, p: PlanetId) => {
-  const c = p === 'lava' ? '#ffd35e' : '#c9ecf8';
+  const c = { eis: '#c9ecf8', lava: '#ffd35e', wueste: '#fff0cf', salz: '#fbe3ec' }[p];
   stroke(x, [[0.06, 0.93], [0.3, 0.87], [0.62, 0.95], [0.94, 0.88]], 0.05, c);
 };
 const pumpe = (ware: Ware): Figur => ({
@@ -81,7 +82,7 @@ export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
       for (const [a, b, r, s] of [[0.72, 0.52, 0.3, 1], [1.2, 0.82, 0.24, -1.25]] as const) {
         x.save(); x.translate(a, b); x.rotate(t * s * 1.6); maleZahnrad(x, 0, 0, r, s > 0 ? C.steel : C.gold); x.restore();
       }
-      zeichneWare(x, g?.wahl && !g.wahl.startsWith('probe') ? (g.wahl as Ware) : 'zahnrad', 1.42, 0.38, 0, p, 1.1);
+      zeichneWare(x, g?.wahl && !ausLager(g.wahl) ? (g.wahl as Ware) : 'zahnrad', 1.42, 0.38, 0, p, 1.1);
     },
   },
   tunnel: {
@@ -201,6 +202,84 @@ export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
   },
   pumpe: pumpe('eis'),
   lavapumpe: pumpe('erz'),
+  sandpumpe: pumpe('erz'),
+  solepumpe: pumpe('eis'),
+  rampe: {
+    hoehe: 1.6, lampen: [[1, 1.4, 1.5], [1.75, -0.7, 0.4]],
+    male(x, _t, _o, _p, g) {
+      block(x, 0.04, 0.2, 1.92, 1.74, 0.1, C.dark, C.darkS);
+      dot(x, 0.86, 1.2, 0.66, C.steelS); dot(x, 0.86, 1.2, 0.52, '#1c1118');
+      // Startturm mit Streben
+      x.fillStyle = C.redS; x.fillRect(1.56, -0.7, 0.1, 2.1); x.fillStyle = C.red; x.fillRect(1.74, -0.7, 0.1, 2.1);
+      for (let k = 0; k < 5; k++) stroke(x, [[1.61, -0.6 + k * 0.4], [1.79, -0.2 + k * 0.4]], 0.06, C.red);
+      dot(x, 1.7, -0.74, 0.08, C.gold);
+      const n = Object.values(g?.eingang ?? {}).reduce((a, b) => a + b, 0), voll = g?.eingang ? klemme(n / 720) : 1;
+      // Das Schiff wächst mit der Ladung aus dem Gerüst.
+      if (voll > 0) {
+        x.save(); x.beginPath(); x.rect(-0.2, mix(1.62, -1.2, voll), 2, 3); x.clip();
+        x.fillStyle = C.redS; x.beginPath(); x.moveTo(0.22, 1.62); x.lineTo(0.56, 0.8); x.lineTo(1.16, 0.8); x.lineTo(1.5, 1.62); x.fill();
+        x.fillStyle = C.ivoryS; x.beginPath(); x.moveTo(0.86, -1.1); x.quadraticCurveTo(1.42, -0.2, 1.24, 1.5); x.lineTo(0.48, 1.5); x.quadraticCurveTo(0.3, -0.2, 0.86, -1.1); x.fill();
+        x.fillStyle = C.ivory; x.beginPath(); x.moveTo(0.86, -1.1); x.quadraticCurveTo(0.3, -0.2, 0.48, 1.5); x.lineTo(0.94, 1.5); x.quadraticCurveTo(1.06, -0.2, 0.86, -1.1); x.fill();
+        x.fillStyle = C.red; x.fillRect(0.42, 1, 0.88, 0.16); dot(x, 0.86, 0.1, 0.2, C.steelS); dot(x, 0.86, 0.1, 0.14, '#8fe3f2'); x.restore();
+      }
+      stroke(x, [[1.24, 0.5], [1.6, 0.5]], 0.09, C.gold);
+    },
+  },
+  turm: {
+    hoehe: 1.5, lampen: [[1, -0.6, 1]],
+    male(x, t) {
+      block(x, 0.06, 0.2, 1.88, 1.72, 0.06, '#8a5c42', '#54301f');
+      const spiegel = (a: number, b: number) => { stroke(x, [[a, b + 0.16], [a, b]], 0.06, C.dark); x.save(); x.translate(a, b); x.rotate(Math.atan2(1 - b - 1.2, 1 - a) * 0.3); x.fillStyle = '#cfe6f2'; rr(x, -0.19, -0.12, 0.38, 0.22, 0.04); x.fill(); x.fillStyle = '#fff'; x.fillRect(-0.14, -0.08, 0.12, 0.05); x.restore(); };
+      for (const [a, b] of [[0.32, 0.5], [1.68, 0.5], [0.26, 1], [1.74, 1]]) spiegel(a, b);
+      can(x, 1, 1.14, 0.3, 0.1, C.dark, C.darkS);
+      x.fillStyle = C.ivoryS; x.beginPath(); x.moveTo(0.8, 1.08); x.lineTo(0.9, -0.5); x.lineTo(1.1, -0.5); x.lineTo(1.2, 1.08); x.fill();
+      x.fillStyle = C.ivory; x.beginPath(); x.moveTo(0.8, 1.08); x.lineTo(0.9, -0.5); x.lineTo(1, -0.5); x.lineTo(1, 1.08); x.fill();
+      can(x, 1, -0.44, 0.2, 0.24, C.red, C.redS);
+      dot(x, 1, -0.56, 0.15 + 0.02 * Math.sin(t * 4), '#ffd873'); dot(x, 1, -0.56, 0.08, '#fff');
+      for (const [a, b] of [[0.42, 1.52], [1, 1.66], [1.58, 1.52]]) spiegel(a, b);
+    },
+  },
+  osmose: {
+    hoehe: 0.6, lampen: [[1, 1, 1.2]],
+    male(x, t) {
+      block(x, 0.06, 0.2, 1.88, 1.72, 0.1, C.dark, C.darkS);
+      block(x, 0.18, 0.5, 0.72, 1.16, 0.36, C.ivory, C.ivoryS); block(x, 1.1, 0.5, 0.72, 1.16, 0.36, C.ivory, C.ivoryS);
+      x.fillStyle = '#23766f'; rr(x, 0.27, 0.24, 0.54, 0.94, 0.08); x.fill(); x.fillStyle = '#2f6d86'; rr(x, 1.19, 0.24, 0.54, 0.94, 0.08); x.fill();
+      for (let k = 0; k < 5; k++) { const q = (t * 0.4 + k / 5) % 1; dot(x, 0.38 + (k % 3) * 0.16, 1.1 - q * 0.8, 0.05, `rgba(181,240,230,${1 - q})`); dot(x, 1.3 + (k % 3) * 0.16, 1.1 - q * 0.8, 0.05, `rgba(143,227,242,${1 - q})`); }
+      x.fillStyle = C.gold; x.fillRect(0.93, 0.16, 0.14, 1.5); for (let k = 0; k < 5; k++) { x.fillStyle = C.goldS; x.fillRect(0.93, 0.28 + k * 0.28, 0.14, 0.06); }
+      stroke(x, [[0.54, 1.5], [0.54, 1.72], [1.46, 1.72], [1.46, 1.5]], 0.11, C.red);
+    },
+  },
+  sonnenofen: {
+    hoehe: 0.7, lampen: [],
+    male(x, t, _o, _p, g) {
+      block(x, 0.04, 0.2, 0.92, 0.74, 0.08, C.dark, C.darkS);
+      can(x, 0.6, 0.66, 0.24, 0.26, C.ivory, C.ivoryS); dot(x, 0.6, 0.4, 0.16, '#2c1a1c');
+      if (!g || g.arbeitet) { x.fillStyle = '#fff0a066'; x.beginPath(); x.moveTo(0.2, -0.02); x.lineTo(0.32, 0.42); x.lineTo(0.6, 0.42); x.fill(); dot(x, 0.6, 0.4, 0.12 + 0.015 * Math.sin(t * 7), '#ffd873'); dot(x, 0.6, 0.4, 0.06, '#fff'); }
+      x.save(); x.translate(0.24, 0.2); x.rotate(-0.55); x.fillStyle = C.steelS; x.beginPath(); x.ellipse(-0.04, 0.03, 0.16, 0.36, 0, 0, TAU); x.fill(); x.fillStyle = '#cfe6f2'; x.beginPath(); x.ellipse(0, 0, 0.13, 0.32, 0, 0, TAU); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.ellipse(0.02, -0.12, 0.05, 0.12, 0, 0, TAU); x.fill(); x.restore();
+      x.fillStyle = C.red; x.fillRect(0.38, 0.72, 0.44, 0.07);
+    },
+  },
+  elektrolyse: {
+    hoehe: 0.6, lampen: [[0.5, 0.4, 0.9]],
+    male(x, t) {
+      block(x, 0.04, 0.16, 0.92, 0.78, 0.26, C.ivory, C.ivoryS);
+      x.fillStyle = '#6b2f5c'; rr(x, 0.14, 0, 0.72, 0.5, 0.08); x.fill(); x.fillStyle = '#ff9fb8'; rr(x, 0.18, 0.12, 0.64, 0.34, 0.06); x.fill();
+      for (const [a, c] of [[0.3, C.dark], [0.5, C.red], [0.7, C.dark]] as const) { x.fillStyle = c; x.fillRect(a - 0.045, -0.22, 0.09, 0.52); }
+      stroke(x, [[0.22, -0.2], [0.78, -0.2]], 0.08, C.gold);
+      for (let k = 0; k < 3; k++) { const q = (t * 0.8 + k / 3) % 1; dot(x, 0.4 + k * 0.1, 0.36 - q * 0.3, 0.035, `rgba(255,255,255,${1 - q})`); }
+      x.fillStyle = C.red; x.fillRect(0.04, 0.78, 0.92, 0.08);
+    },
+  },
+  solarteich: {
+    hoehe: 0.2, lampen: [[1, 1, 1.1]],
+    male(x, t) {
+      block(x, 0.02, 0.12, 1.96, 1.82, 0.1, C.ivory, C.ivoryS, 0.3);
+      for (const [r, c] of [[0, '#c65f86'], [0.16, '#e58aa4'], [0.34, '#ffb27a'], [0.52, '#ffd873']] as const) { x.fillStyle = c; rr(x, 0.16 + r, 0.16 + r * 0.9, 1.68 - 2 * r, 1.52 - 1.8 * r, 0.26); x.fill(); }
+      for (let k = 0; k < 3; k++) stroke(x, [[0.4 + k * 0.14, 0.5 + k * 0.34 + Math.sin(t + k) * 0.03], [0.8 + k * 0.2, 0.46 + k * 0.34]], 0.05, '#fff9');
+      block(x, 1.44, 1.38, 0.44, 0.38, 0.2, C.red, C.redS); dot(x, 1.66, 1.37, 0.08, C.gold);
+    },
+  },
   methan: {
     hoehe: 0.9, lampen: [[1, 1.4, 1.5]],
     male(x, t) {

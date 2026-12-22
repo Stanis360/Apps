@@ -1,9 +1,9 @@
 import { BAUMBILDER } from './baumbilder';
 import type { Bild } from './baumbilder';
-import { PLANETEN, TEILE, TEIL_IDS, istProbe, postenName } from './daten';
-import type { PlanetId, Posten, Probe, TeilId, Ware } from './daten';
+import { PLANETEN, TEILE, TEIL_IDS, heimat, istMetall, istProbe, postenName, rezept } from './daten';
+import type { PlanetId, Posten, TeilId, Ware, Zutat } from './daten';
 import type { Fabrik } from './fabrik';
-import { AESTE, ENDLOS, MASCHINEN, MASCHINEN_IDS, PROZENT, REIHEN, ROEMISCH, RUBRIK, baum, fehlt, finde, forschungsKosten, klar, leistungsPreis, maschinenName, maschinenWirkung, minuten } from './forschung';
+import { AESTE, ENDLOS, MASCHINEN, MASCHINEN_IDS, PROZENT, REIHEN, ROEMISCH, RUBRIK, STUFEN, baum, fehlt, finde, forschungsKosten, klar, leistungsPreis, maschinenName, maschinenWirkung, minuten } from './forschung';
 import type { Art, Maschine } from './forschung';
 import { FARBEN as C, hex, maleBand, stroke, zeichneWare } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
@@ -12,31 +12,32 @@ import { TEILBILDER } from './teilebilder';
 
 type Reiter = 'baum' | 'leistung' | 'ziele';
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const TON = { eis: ['#5f93ad', '#1f5f80', '#5a4a56', '#c4581c'], lava: ['#5d464d', '#b43c14', '#7a281d', '#c4781a'] };
+const TON = { eis: ['#5f93ad', '#1f5f80', '#5a4a56', '#c4581c'], lava: ['#5d464d', '#b43c14', '#7a281d', '#c4781a'], wueste: ['#9c6428', '#7a4527', '#55342f', '#b5561c'], salz: ['#8d5f74', '#6f4a78', '#4a3750', '#b0601f'] };
 const KOPF: Record<Reiter, [string, string]> = {
-  baum: ['Forschung', 'Neue Gebäude und Fähigkeiten aus dem Labor. Der Baum wächst nach unten wie dein Schacht.'],
-  leistung: ['Leistung', 'Mehr Tempo und mehr Strom für deine Maschinen. Bezahlt wird mit Bauteilen, die du extra herstellst.'],
+  baum: ['Forschung', 'Neue Gebäude und Fähigkeiten aus dem Labor. Fabrik, Strom und Bohren gelten auf allen deinen Planeten, der vierte Ast nur hier.'],
+  leistung: ['Leistung', 'Mehr Tempo und mehr Strom für deine Maschinen. Bezahlt wird mit Bauteilen, die du extra herstellst. Jede Stufe gilt auf allen deinen Planeten.'],
   ziele: ['Meilensteine', 'Alle freiwillig, ohne Reihenfolge. Jeder bringt einmalig ein Materialpaket für dein Lager.'],
 };
 
 /** Zeichnet eine Ware, Probe oder ein Bauteil auf eine quadratische Leinwand. */
-export function malePosten(c: HTMLCanvasElement, w: Ware | Probe, id: PlanetId) {
+export function malePosten(c: HTMLCanvasElement, w: Zutat, id: PlanetId) {
   c.width = c.height = 80;
   const x = c.getContext('2d')!;
   x.scale(40, 40);
   if (istProbe(w)) {
     hex(x, 1, 1.1, 0.72, C.dark, 0.3);
     hex(x, 1, 1, 0.68, PLANETEN[id].schichten[Number(w[5])][1], 0.3);
-  } else if (w in TEILBILDER) TEILBILDER[w as TeilId](x);
+  } else if (istMetall(w)) zeichneWare(x, 'barren', 1, 1, 0.4, heimat(w), 4);
+  else if (w in TEILBILDER) TEILBILDER[w as TeilId](x);
   else zeichneWare(x, w, 1, 1, 0.4, id, w === 'rohr' ? 2.8 : 4);
 }
-const postenBild = (w: Ware | Probe) => `<canvas data-posten="${w}"></canvas>`;
+const postenBild = (w: Zutat) => `<canvas data-posten="${w}"></canvas>`;
 
 const haus = (typ: keyof typeof FIGUREN): Bild => (x, id) => {
   x.save();
   if (typ === 'wind') { x.translate(0.6, 1.1); x.scale(0.8, 0.8); }
   else if (['mine', 'schmelze', 'solar', 'akku'].includes(typ)) { x.translate(0.35, 0.45); x.scale(1.3, 1.3); }
-  else { x.translate(0.12, typ === 'bohrer' ? 0.35 : 0.18); x.scale(0.88, 0.88); }
+  else { x.translate(0.12, typ === 'bohrer' ? 0.35 : typ === 'turm' ? 0.6 : 0.18); x.scale(0.88, 0.88); }
   FIGUREN[typ].male(x, 0.6, 0, id);
   x.restore();
 };
@@ -65,7 +66,7 @@ export class Forschungsblick {
       const f = this.hole();
       if (!f) return;
       if (this.reiter === 'baum') f.erforsche(...this.wahl);
-      else if (f.verbessere(this.stufe[0])) this.stufe = [this.stufe[0], Math.min(4, f.leistung[this.stufe[0]])];
+      else if (f.verbessere(this.stufe[0])) this.stufe = [this.stufe[0], Math.min(STUFEN - 1, f.leistung[this.stufe[0]])];
       this.geaendert();
       this.takt();
     };
@@ -140,12 +141,13 @@ export class Forschungsblick {
     const id = f.id;
     $('leistung').innerHTML = (['fabrik', 'strom', 'bohren'] as Art[]).map((art) => `<section class="feld ${art}"><div class="mitte"><h2>${RUBRIK[art]}</h2>${MASCHINEN_IDS.filter((m) => MASCHINEN[m].art === art).map((m) => {
       const n = f.leistung[m] ?? 0;
-      return `<div class="zeile"><h3><canvas data-m="${m}" width="112" height="112"></canvas>${maschinenName(m, id)}<b>${n ? `+${PROZENT[n - 1]} %` : ''}</b></h3><div class="stufen">${ROEMISCH.map((r, s) => {
+      return `<div class="zeile"><h3><canvas data-m="${m}" width="112" height="112"></canvas>${maschinenName(m, id)}<b>${n ? `+${PROZENT[n - 1]} %` : ''}</b></h3>${[0, 5].map((ab) => `<div class="stufen">${ROEMISCH.slice(ab, ab + 5).map((r, i) => {
+        const s = ab + i;
         const k = s < n ? 'fertig' : s === n ? 'offen' : 'zu', p = leistungsPreis(m, s);
         return `<button class="s ${k}${this.stufe[0] === m && this.stufe[1] === s ? ' aktiv' : ''}" data-m="${m}" data-s="${s}" aria-label="${maschinenName(m, id)} Stufe ${r}"><i>${postenBild(p[p.length - 1][0])}</i><span>${k === 'fertig' ? '✓' : r}</span></button>`;
-      }).join('')}</div></div>`;
-    }).join('')}</div></section>`).join('') + `<section class="teile"><div class="mitte"><h2>Bauteile</h2><p>Du baust sie im Teilewerk. Klick es an, um einzustellen, welches Teil es herstellt, und bring die Teile per Band in die Kapsel.</p><ul>${TEIL_IDS.map((t) =>
-      `<li>${postenBild(t)}<div><h3>${TEILE[t].name}</h3><p>${TEILE[t].ab}</p></div><div class="rezept">${(Object.entries(TEILE[t].aus) as [Ware | Probe, number][]).map(([w, n]) => `<span>${postenBild(w)}${n} ${postenName(w, id, n)}</span>`).join('')}</div></li>`).join('')}</ul></div></section>`;
+      }).join('')}</div>`).join('')}</div>`;
+    }).join('')}</div></section>`).join('') + `<section class="teile"><div class="mitte"><h2>Bauteile</h2><p>Du baust sie im Teilewerk. Klick es an, um einzustellen, welches Teil es herstellt, und bring die Teile per Band in die Kapsel. Barren anderer Planeten holt es selbst aus dem Lager.</p><ul>${TEIL_IDS.map((t) =>
+      `<li>${postenBild(t)}<div><h3>${TEILE[t].name}</h3><p>${TEILE[t].ab}</p></div><div class="rezept">${rezept(t, id).map(([w, n]) => `<span>${postenBild(w)}${n} ${postenName(w, id, n)}</span>`).join('')}</div></li>`).join('')}</ul></div></section>`;
     for (const c of $('leistung').querySelectorAll<HTMLCanvasElement>('canvas[data-m]')) { const x = c.getContext('2d')!; x.scale(56, 56); maschinenBild(c.dataset.m as Maschine, id)(x, id); }
     for (const b of $('leistung').querySelectorAll<HTMLButtonElement>('.s')) b.onclick = () => { this.stufe = [b.dataset.m as Maschine, +b.dataset.s!]; this.markiere('.s', b); };
     this.male($('leistung'), id);

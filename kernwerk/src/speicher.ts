@@ -2,19 +2,19 @@ import { GEBAEUDE, PLANETEN, ROHRE, TEILE, istProbe } from './daten';
 import type { PlanetId, Ware } from './daten';
 import { Fabrik, POSTEN, felder } from './fabrik';
 import type { Gebaeude, Richtung } from './fabrik';
-import { ENDLOS, MASCHINEN_IDS, brauchtForschung, finde } from './forschung';
+import { ENDLOS, MASCHINEN_IDS, STUFEN, finde } from './forschung';
 import { drin } from './karte';
+import { Reise, TOR_ABSCHNITTE, liesOrt } from './reise';
 
 const VERSION = 1;
-const schluessel = (id: PlanetId) => `kernwerk.${id}`;
 
 export function packe(f: Fabrik): string {
   return JSON.stringify({
-    version: VERSION, id: f.id, lager: f.lager, tiefe: f.tiefe, schaechte: f.schaechte, zeit: f.zeit, kernZeit: f.kernZeit, gebaut: f.gebaut, geliefert: f.geliefert,
-    forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss, versandt: f.versandt,
+    version: VERSION, id: f.id, system: f.system, lager: f.lager, tiefe: f.tiefe, schaechte: f.schaechte, zeit: f.zeit, kernZeit: f.kernZeit, gebaut: f.gebaut, geliefert: f.geliefert,
+    forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss,
     gebaeude: f.gebaeude.filter((g) => g.typ !== 'kapsel').map((g) => ({
       typ: g.typ, x: g.x, y: g.y, richtung: g.richtung, waren: g.waren, eingang: g.eingang, ausgang: g.ausgang, fortschritt: g.fortschritt, laeuft: g.laeuft, arbeitet: g.typ === 'frachter' && g.arbeitet ? true : undefined,
-      wahl: g.wahl, rolle: g.rolle, menge: g.menge, schacht: g.schacht, flug: g.flug,
+      wahl: g.wahl, rolle: g.rolle, menge: g.menge, schacht: g.schacht, flug: g.flug, ziel: g.ziel,
     })),
   });
 }
@@ -23,13 +23,13 @@ const istZahl = (n: unknown): n is number => typeof n === 'number' && Number.isF
 const istRichtung = (n: unknown): n is Richtung => n === 0 || n === 1 || n === 2 || n === 3;
 
 /** Liest einen Spielstand. Kaputte oder fremde Daten ergeben null. */
-export function entpacke(text: string | null, id: PlanetId): Fabrik | null {
+export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik | null {
   if (!text) return null;
   try {
     const d = JSON.parse(text);
-    if (d.version !== VERSION || d.id !== id) return null;
+    if (d.version !== VERSION || d.id !== id || (d.system ?? 1) !== system) return null;
     if (![d.lager.barren, d.lager.stoff, d.tiefe, d.zeit].every(istZahl) || d.tiefe > ROHRE) return null;
-    const f = new Fabrik(id);
+    const f = new Fabrik(id, system);
     const waren = PLANETEN[id].waren;
     const istWare = (w: unknown): w is Ware => typeof w === 'string' && (Object.hasOwn(waren, w) || Object.hasOwn(TEILE, w));
     // Stände aus der ersten Version kennen nur Barren, Folie und einen Schacht.
@@ -39,7 +39,8 @@ export function entpacke(text: string | null, id: PlanetId): Fabrik | null {
       const wo = finde(id, k);
       if (wo && istZahl(n) && n > 0) f.forschung[k] = wo.r < ENDLOS ? 1 : Math.floor(n);
     }
-    for (const m of MASCHINEN_IDS) if (istZahl(d.leistung?.[m])) f.leistung[m] = Math.min(5, Math.floor(d.leistung[m]));
+    for (const m of MASCHINEN_IDS) if (istZahl(d.leistung?.[m])) f.leistung[m] = Math.min(STUFEN, Math.floor(d.leistung[m]));
+    f.kernZeit = istZahl(d.kernZeit) ? d.kernZeit : null;
     f.neueWerte();
     if (d.forscht && finde(id, d.forscht.key) && istZahl(d.forscht.t)) f.forscht = { key: d.forscht.key, t: d.forscht.t };
     for (const k of Object.keys(d.meilen ?? {})) f.meilen[k] = true;
@@ -47,16 +48,14 @@ export function entpacke(text: string | null, id: PlanetId): Fabrik | null {
     f.glut = d.glut === true && f.w.gluthalten;
     f.nachtGeschafft = d.nachtGeschafft === true;
     f.ueberschuss = istZahl(d.ueberschuss) ? d.ueberschuss : 0;
-    for (const k of ['barren', 'stoff'] as const) f.versandt[k] = istZahl(d.versandt?.[k]) ? d.versandt[k] : 0;
     f.zeit = d.zeit;
-    f.kernZeit = istZahl(d.kernZeit) ? d.kernZeit : null;
     for (const k of ['barren', 'stoff', 'rohr'] as const) f.gebaut[k] = istZahl(d.gebaut?.[k]) ? d.gebaut[k] : 0;
     for (const k of ['barren', 'stoff'] as const) f.geliefert[k] = istZahl(d.geliefert?.[k]) ? d.geliefert[k] : 0;
     for (const e of d.gebaeude as Partial<Gebaeude>[]) {
       if (!e.typ || !Object.hasOwn(GEBAEUDE, e.typ) || e.typ === 'kapsel' || !Number.isInteger(e.x) || !Number.isInteger(e.y) || !istRichtung(e.richtung)) return null;
       if (!felder(e.typ, e.x!, e.y!).every(([a, b]) => drin(a, b) && !f.bei(a, b))) return null;
-      if (e.typ === 'mine' && !f.karte.erz(e.x!, e.y!)) return null;
-      if (brauchtForschung(e.typ) && !finde(id, e.typ)) return null;
+      if (e.typ === 'mine' && !f.sorte('mine', e.x!, e.y!)) return null;
+      if (!f.gibtEs(e.typ)) return null;
       const g = f.setze(e.typ, e.x!, e.y!, e.richtung);
       g.waren = (e.waren ?? []).filter((w) => istWare(w.ware) && istZahl(w.pos) && istRichtung(w.von));
       g.ausgang = (e.ausgang ?? []).filter(istWare);
@@ -66,6 +65,7 @@ export function entpacke(text: string | null, id: PlanetId): Fabrik | null {
       if (e.typ === 'frachter') g.arbeitet = e.arbeitet === true;
       if (e.typ === 'teilewerk' ? typeof e.wahl === 'string' && Object.hasOwn(TEILE, e.wahl) : e.typ === 'bohrer' ? typeof e.wahl === 'string' && istProbe(e.wahl) : istWare(e.wahl)) g.wahl = e.wahl;
       if (e.rolle === 'ein' || e.rolle === 'aus') g.rolle = e.rolle;
+      if (typeof e.ziel === 'string') g.ziel = e.ziel;
       if (istZahl(e.menge)) g.menge = e.menge;
       if (e.typ === 'bohrer' && istZahl(e.schacht) && e.schacht < f.schaechte.length && !f.gebaeude.some((o) => o !== g && o.schacht === e.schacht)) g.schacht = e.schacht;
       const fl = e.flug;
@@ -78,41 +78,44 @@ export function entpacke(text: string | null, id: PlanetId): Fabrik | null {
   }
 }
 
+/** Liegt neben den Planeten: welche es gibt, welcher zu sehen ist und wie weit das Sternentor ist. */
+const REISE = 'kernwerk.reise';
+
 /** Der Browser kann das Speichern verbieten; dann läuft das Spiel ohne. */
-export function speichere(f: Fabrik): boolean {
-  try { localStorage.setItem(schluessel(f.id), packe(f)); return true; } catch { return false; }
-}
-export function lade(id: PlanetId): Fabrik | null {
-  try { return entpacke(localStorage.getItem(schluessel(id)), id); } catch { return null; }
-}
-export function loesche(id: PlanetId): void {
-  try { localStorage.removeItem(schluessel(id)); } catch { /* nichts gespeichert */ }
+export function speichere(r: Reise): boolean {
+  try {
+    for (const f of r.fabriken) localStorage.setItem(`kernwerk.${f.ort}`, packe(f));
+    localStorage.setItem(REISE, JSON.stringify({ version: VERSION, system: r.system, tor: r.tor, aktiv: r.aktiv.ort, orte: r.fabriken.map((f) => f.ort) }));
+    return true;
+  } catch { return false; }
 }
 
-/** Fracht an einen Planeten wartet, bis dort weitergespielt wird. */
-const postfach = (id: PlanetId) => `kernwerk.fracht.${id}`;
-type Fracht = { barren: number; stoff: number };
-function liesFracht(id: PlanetId): Fracht {
+export function lade(): Reise | null {
   try {
-    const d = JSON.parse(localStorage.getItem(postfach(id)) ?? 'null');
-    return { barren: istZahl(d?.barren) ? d.barren : 0, stoff: istZahl(d?.stoff) ? d.stoff : 0 };
-  } catch { return { barren: 0, stoff: 0 }; }
+    const d = JSON.parse(localStorage.getItem(REISE) ?? 'null');
+    // Ohne Reise stammt der Stand aus einer Zeit, in der jeder Planet für sich lief.
+    const orte = (Array.isArray(d?.orte) ? d.orte : ['eis', 'lava']).map(liesOrt).filter((o: ReturnType<typeof liesOrt>) => !!o) as [PlanetId, number][];
+    const fabriken = orte.map(([id, system]) => entpacke(localStorage.getItem(`kernwerk.${id}${system > 1 ? system : ''}`), id, system)).filter((f) => !!f);
+    if (!fabriken.length) return null;
+    for (const f of fabriken) alteFracht(f);
+    const aktiv = fabriken.find((f) => f.ort === d?.aktiv) ?? fabriken.reduce((a, b) => (b.zeit > a.zeit ? b : a));
+    const r = new Reise(aktiv, fabriken.filter((f) => f !== aktiv));
+    r.system = Math.max(...fabriken.map((f) => f.system), Number.isInteger(d?.system) ? d.system : 1);
+    r.tor = Number.isInteger(d?.tor) ? Math.min(TOR_ABSCHNITTE, Math.max(0, d.tor)) : 0;
+    r.gleicheAb();
+    return r;
+  } catch { return null; }
 }
-/** Übergibt alles, was die Raumfrachter abgeschickt haben, und speichert gleich, damit nichts doppelt ankommt. */
-export function verschicke(f: Fabrik, ziel: PlanetId): void {
-  const { barren, stoff } = f.versandt;
-  if (!barren && !stoff) return;
-  const da = liesFracht(ziel);
-  try { localStorage.setItem(postfach(ziel), JSON.stringify({ barren: da.barren + barren, stoff: da.stoff + stoff })); } catch { return; }
-  f.versandt = { barren: 0, stoff: 0 };
-  speichere(f);
+
+/** Fracht aus der Zeit vor der Sternenkarte wartete in einem Postfach. */
+function alteFracht(f: Fabrik): void {
+  const fach = `kernwerk.fracht.${f.ort}`, d = JSON.parse(localStorage.getItem(fach) ?? 'null');
+  if (!d) return;
+  localStorage.removeItem(fach);
+  if (istZahl(d.barren)) f.lager[f.id === 'eis' ? 'titan' : 'nickel'] += d.barren;
+  if (istZahl(d.stoff)) f.lager.stoff += d.stoff;
 }
-export function empfange(f: Fabrik): Fracht {
-  const da = liesFracht(f.id);
-  if (!da.barren && !da.stoff) return da;
-  try { localStorage.removeItem(postfach(f.id)); } catch { return { barren: 0, stoff: 0 }; }
-  f.lager.barren += da.barren;
-  f.lager.stoff += da.stoff;
-  speichere(f);
-  return da;
+
+export function loescheAlles(): void {
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('kernwerk.')) localStorage.removeItem(k); } catch { /* nichts gespeichert */ }
 }

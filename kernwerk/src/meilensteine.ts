@@ -3,7 +3,7 @@ import type { Kosten, PlanetId, Posten } from './daten';
 import type { Fabrik } from './fabrik';
 import { FESTE, festeErforscht } from './forschung';
 
-/** 16 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
+/** 20 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
 export interface Meilenstein {
   key: string;
   name(id: PlanetId): string;
@@ -15,6 +15,7 @@ export interface Meilenstein {
 }
 const M = (key: string, name: string | ((id: PlanetId) => string), text: string | ((id: PlanetId) => string), stand: Meilenstein['stand'], paket: Kosten, zahl?: true): Meilenstein =>
   ({ key, name: typeof name === 'string' ? () => name : name, text: typeof text === 'string' ? () => text : text, stand, paket, zahl });
+const kerne = (f: Fabrik) => (f.kernZeit !== null ? 1 : 0) + f.anderer.kerne;
 const ja = (b: boolean): [number, number] => [b ? 1 : 0, 1];
 const schicht = (n: number) => (id: PlanetId) => `${PLANETEN[id].schichten[n][0]} erreicht`;
 
@@ -32,7 +33,11 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('volleslager', 'Volles Lager', (id) => `5000 ${PLANETEN[id].waren.barren} im Lager haben`, (f) => [f.lager.barren, 5000], { motor: 40 }, true),
   M('ohnewind', 'Ohne Wind', 'Den Kern erreichen, ohne ein Windrad zu bauen', (f) => ja(f.kernZeit !== null && !f.windGebaut), { turbine: 20 }),
   M('schnellbohrer', 'Schnellbohrer', 'Den Kern in unter 40 Minuten erreichen', (f) => ja(f.kernZeit !== null && f.kernZeit < 2400), { krone: 30 }),
-  M('zweiwelten', 'Zwei Welten', 'Auf beiden Planeten den Kern erreichen', (f) => [(f.kernZeit !== null ? 1 : 0) + (f.anderer.kern ? 1 : 0), 2], { steuer: 20 }, true),
+  M('zweiwelten', 'Zwei Welten', 'Auf zwei Planeten den Kern erreichen', (f) => [kerne(f), 2], { steuer: 20 }, true),
+  M('vierwelten', 'Vier Welten', 'Auf vier Planeten den Kern erreichen', (f) => [kerne(f), 4], { kern: 60 }, true),
+  M('legierung', 'Aus zwei Welten', '50 Formfedern, Kernrechner oder Großzellen im Lager haben', (f) => [Math.max(f.lager.formfeder, f.lager.kernrechner, f.lager.grosszelle), 50], { kern: 30 }, true),
+  M('grundstein', 'Grundstein', 'Den ersten Abschnitt des Sternentors bauen', (f) => [f.anderer.tor, 1], { formfeder: 50 }),
+  M('sternentor', 'Sternentor', 'Alle zwölf Abschnitte des Sternentors bauen', (f) => [f.anderer.tor, 12], { formfeder: 100, kernrechner: 100, grosszelle: 100 }, true),
   M('ausgelernt', 'Ausgelernt', `Alle ${FESTE} festen Forschungen eines Planeten abschließen`, (f) => [festeErforscht(f.id, f.forschung), FESTE], { steuer: 40, kern: 20 }, true),
   M('ausgebaut', 'Ausgebaut', 'Alle zwölf Schächte bis zum Kern bohren', (f) => [f.fertigeSchaechte, 12], { barren: 5000, stoff: 2500, kern: 50 }, true),
 ];
