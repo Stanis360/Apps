@@ -284,6 +284,30 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xffe14d).fillTriangle(25, 48, 32, 32, 39, 48);
     });
 
+    machine('b-kessel', COLORS.boiler, (g) => {
+      g.fillStyle(ink).fillRoundedRect(12, 12, 40, 42, 12);
+      g.fillStyle(0xd9d9e8).fillRoundedRect(16, 16, 32, 14, 7);
+      g.fillStyle(0xff8a3d).fillTriangle(18, 50, 25, 34, 33, 50).fillTriangle(28, 50, 38, 32, 46, 50);
+      g.fillStyle(COLORS.visor).fillTriangle(26, 50, 32, 39, 38, 50);
+    });
+    const bolt = (g: Phaser.GameObjects.Graphics, x: number, y: number, s: number) =>
+      g.fillTriangle(x + 9 * s, y, x, y + 14 * s, x + 9 * s, y + 14 * s).fillTriangle(x + 6 * s, y + 10 * s, x + 15 * s, y + 10 * s, x + 6 * s, y + 24 * s);
+    machine('b-generator', COLORS.generator, (g) => {
+      g.fillStyle(ink).fillCircle(32, 32, 23);
+      g.fillStyle(0x4a2f66).fillCircle(32, 32, 19);
+      g.fillStyle(COLORS.visor);
+      bolt(g, 22, 16, 1.3);
+    });
+    // Strom: gelbes Glühen unter der Maschine und kleiner Blitz
+    tex('stromglow', 120, 120, (g) => {
+      for (let r = 60; r > 28; r -= 4) g.fillStyle(COLORS.visor, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);
+    });
+    tex('blitz', 20, 24, (g) => {
+      g.fillStyle(ink).fillCircle(10, 12, 10);
+      g.fillStyle(COLORS.visor);
+      bolt(g, 5, 4, 0.68);
+    });
+
     // Leuchtkern: weiches Glühen und kleiner Kristall
     tex('kernglow', 120, 120, (g) => {
       for (let r = 60; r > 28; r -= 4) g.fillStyle(0x7ff0ff, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);

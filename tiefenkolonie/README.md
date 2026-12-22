@@ -47,7 +47,7 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 
 | Taste / Maus | Aktion |
 |---|---|
-| 1 – 7 | Förderband, Bohrmine, Schmelze, Lager, Werkbank, Waffenschmiede, Rüstungsschmiede wählen |
+| 1 – 9, 0 | Förderband, Bohrmine, Schmelze, Lager, Werkbank, Waffenschmiede, Rüstungsschmiede, Hochofen, Heizkessel, Dampfgenerator wählen |
 | Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen; ohne Auswahl auf eine Schmiede: zeigt, was fehlt |
 | Aufzug anklicken / Enter | in den Einsatz (Klassenwahl; Esc führt zurück) |
 | R | Drehen |
@@ -61,6 +61,7 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 - **Lager-Grenze:** Erz, Barren und Waffenteile haben je Sorte eine Grenze. Ist eine Sorte voll, staut das Band vor dem Lager. Kristallerz und Leuchterz sind unbegrenzt. Lager-Stufen (ohne Bauauswahl aufs Lager klicken): 100 / 200 / 400 / 800 / 1600 je Sorte für 20 / 40 / 80 / 160 Kristallerz. Die Stufe gilt für alle Lager zusammen. Was schon über der Grenze liegt, bleibt erhalten.
 - **Kohle und Stahl:** Im Gebiet West liegt ein Kohlefeld (6 × 6). Der Hochofen (Taste 8, 30 Eisenbarren + 10 Kupferbarren) macht aus 1 Eisenbarren + 1 Kohle in 4 s einen Stahl. Stahl brauchen Waffe und Rüstung ab Stufe 4 (15, dann 30) und das Lager für Stufe 4 und 5 (20 und 40). Spielstand Version 6, ältere Stände laden mit 0 Kohle und Stahl.
 - **Leuchtkerne:** Ohne Bauauswahl auf Bohrmine, Schmelze, Werkbank oder Hochofen klicken und bestätigen. Kern I kostet 10 Leuchterz (50 % schneller), Kern II weitere 25 (doppelt so schnell). Die Maschine glüht türkis, je Stufe ein Kristall. Abriss gibt das Leuchterz zurück. Spielstand Version 7.
+- **Strom:** Kohlemine → Heizkessel (Taste 9) → Dampfgeneratoren (Taste 0). Ein Heizkessel macht Dampf für 2 Dampfgeneratoren, die mit einer Kante an ihm stehen müssen. Jeder liefert 6 MW, jede arbeitende Bohrmine, Schmelze, Werkbank und jeder Hochofen braucht 1 MW. Der Strom verteilt sich ohne Kabel. Voll versorgt laufen Maschinen 50 % (vom Grundtempo) schneller, bei Mangel anteilig weniger, ohne Strom normal. Ein voll ausgelasteter Kessel verbrennt 1 Kohle in 2 s, sonst nur nach Bedarf. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-strom-design.md`. Spielstand Version 8.
 - **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist Platz für einen späteren Rohstoff.
 - **Kristallerz** gibt es nur aus Einsätzen: Die Erz-Beute kommt als Kristallerz ins Lager (bei Tod die Hälfte).
 - Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
@@ -85,6 +86,7 @@ npm test         # Spielregeln testen
 npm run smoke    # automatischer Durchlauf im Browser
 npm run smoke:prestige  # kurzer Durchlauf nur für Prestige
 npm run smoke:boni  # Durchlauf nur für die Klassen-Boni
+npm run smoke:strom     # kurzer Durchlauf nur für Strom
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```

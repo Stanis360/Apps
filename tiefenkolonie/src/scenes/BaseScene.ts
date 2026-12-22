@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
-import { BUILD, CORE_KINDS, DX, DY, FORGES, HOCHOFEN_TICKS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL_GENERATORS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -10,8 +10,8 @@ import { textStyle } from './style';
 const PAN_SPEED = 700;
 export const ZOOM_MIN = 0.5;
 export const ZOOM_MAX = 1.5;
-export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen'];
-const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT'];
+export const KINDS: Kind[] = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator'];
+const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'ZERO'];
 /** Höhe der Leisten oben und unten; dort wird nicht gebaut. */
 export const HUD_TOP = 56;
 export const HUD_BOTTOM = 124;
@@ -40,6 +40,8 @@ export class BaseScene extends Phaser.Scene {
   private lastKey = '';
   /** Leuchtkern-Bilder je Gebäude: Glühen und 1–2 Kristalle. */
   private cores = new Map<number, Phaser.GameObjects.Image[]>();
+  /** Glühen und Blitz je Maschine mit Strom. */
+  private powered = new Map<number, Phaser.GameObjects.Image[]>();
   private keys!: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
   selected: Kind | null = null;
   rotation: Dir = 0;
@@ -59,6 +61,7 @@ export class BaseScene extends Phaser.Scene {
     audio.music('basis');
     this.images = new Map();
     this.cores = new Map();
+    this.powered = new Map();
     this.lastKey = '';
     this.itemPool = [];
     this.ghosts = [];
@@ -75,6 +78,8 @@ export class BaseScene extends Phaser.Scene {
       for (const img of this.images.values()) img.destroy();
       for (const v of this.cores.values()) v.forEach((o) => o.destroy());
       this.cores.clear();
+      for (const v of this.powered.values()) v.forEach((o) => o.destroy());
+      this.powered.clear();
       this.images.clear();
       this.hookFactory();
       this.setSelected(null);
@@ -169,11 +174,12 @@ export class BaseScene extends Phaser.Scene {
       this.syncZones();
     }
     this.drawItems();
+    this.drawPower();
     if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
     this.updateGhosts();
     this.updateHover();
     const f = this.factory;
-    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}`;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}`;
     if (key !== this.lastKey) {
       const tiers = `${f.tiers.waffe},${f.tiers.ruestung}`;
       if (this.lastKey && tiers !== this.lastKey.split('|')[1]) audio.play('schmiede');
@@ -458,7 +464,11 @@ export class BaseScene extends Phaser.Scene {
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
     const r = this.factory.place(kind, x, y, dir);
     if (!r.ok) this.events.emit('hint', T.base.reasons[r.reason]);
-    else audio.play('bauen');
+    else {
+      audio.play('bauen');
+      const b = this.factory.at(x, y)!;
+      if (kind === 'generator' && !this.factory.neighbors(b).some((o) => o.kind === 'kessel')) this.events.emit('hint', T.base.power.noKessel);
+    }
   }
 
   private removeAt(sx: number, sy: number) {
@@ -505,6 +515,7 @@ export class BaseScene extends Phaser.Scene {
 
   /** Text für die Info beim Darüberfahren. */
   describe(b: Building): string {
+    const seconds = (ticks: number) => machineSeconds(ticks, b.core, this.factory.machineBoost, this.factory.powerBonus);
     const lines: string[] = [b.core ? T.base.core.title(T.base.names[b.kind], T.base.core.roman[b.core]) : T.base.names[b.kind]];
     const pct = (ticks: number) => T.base.progress(Math.round((b.progress / (ticks * PROGRESS_SCALE)) * 100));
     if (b.kind === 'band') {
@@ -512,15 +523,15 @@ export class BaseScene extends Phaser.Scene {
       if (b.slot && this.factory.at(b.x + DX[b.dir], b.y + DY[b.dir])?.kind === 'lager' && this.factory.isFull(b.slot.item)) lines.push(T.base.store.jam);
     }
     else if (b.kind === 'mine') {
-      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], machineSeconds(MINE_TICKS, b.core, this.factory.machineBoost)));
+      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], seconds(MINE_TICKS)));
       lines.push(T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'schmelze') {
-      lines.push(T.base.recipe(machineSeconds(SMELT_TICKS, b.core, this.factory.machineBoost)), pct(SMELT_TICKS));
+      lines.push(T.base.recipe(seconds(SMELT_TICKS)), pct(SMELT_TICKS));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'werkbank' || b.kind === 'hochofen') {
       const wb = b.kind === 'werkbank';
       const ticks = wb ? WORKBENCH_TICKS : HOCHOFEN_TICKS;
-      lines.push((wb ? T.base.recipeWorkbench : T.base.recipeFurnace)(machineSeconds(ticks, b.core, this.factory.machineBoost)), pct(ticks));
+      lines.push((wb ? T.base.recipeWorkbench : T.base.recipeFurnace)(seconds(ticks)), pct(ticks));
       const missing = recipeMissing(b);
       if (recipeJammed(b)) lines.push(wb ? T.base.jammed('Eisen', 'Kupfer') : T.base.jammed('Eisenbarren', 'Kohle'));
       else if (missing.length) lines.push(T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')));
@@ -532,7 +543,13 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
       if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
       if (cost?.steel) lines.push(T.base.steelNeed(cost.steel, f.stock.stahl));
-      else lines.push(T.base.maxTier);
+      if (!cost) lines.push(T.base.maxTier);
+    } else if (b.kind === 'kessel') {
+      lines.push(T.base.power.kessel([...this.factory.steam.values()].filter((k) => k === b).length, KESSEL_GENERATORS));
+      if (b.inBuf.length === 0) lines.push(T.base.waitsFor(T.base.items.kohle));
+      lines.push(T.base.input(listItems(b.inBuf)));
+    } else if (b.kind === 'generator') {
+      lines.push(this.steamProblem(b) ?? T.base.power.gives(GENERATOR_MW));
     } else if (b.kind === 'lager') {
       const f = this.factory, cap = f.capacity(), it = T.base.items, line = (i: Item) => T.base.store.line(it[i], f.stock[i], cap);
       lines[0] = T.base.store.title(f.storageTier);
@@ -543,9 +560,18 @@ export class BaseScene extends Phaser.Scene {
       lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
     }
     else lines.push(T.base.elevator);
+    if (CORE_KINDS.includes(b.kind as Kind) && this.factory.powerBonus > 0) lines.push(T.base.power.machine(this.factory.powerBonus));
     const next = CORE_KINDS.includes(b.kind as Kind) ? coreCost(b.core) : null;
     if (next !== null) lines.push(T.base.core.offer(T.base.core.roman[b.core + 1], next, T.base.core.effect[b.core + 1]));
     return lines.join('\n');
+  }
+
+  /** Warum ein Dampfgenerator gerade keinen Dampf hat; null, wenn er läuft. */
+  private steamProblem(b: Building): string | null {
+    if (this.factory.steam.has(b)) return null;
+    const boilers = this.factory.neighbors(b).filter((o) => o.kind === 'kessel');
+    if (boilers.length === 0) return T.base.power.noKessel;
+    return boilers.some((k) => k.inBuf.length > 0) ? T.base.power.busy(KESSEL_GENERATORS) : T.base.power.noCoal;
   }
 
   saveNow() {
@@ -602,6 +628,31 @@ export class BaseScene extends Phaser.Scene {
         this.images.delete(id);
       }
     }
+  }
+
+  /** Maschinen mit Strom leuchten gelb; ein kaltes Kraftwerk wird grau. */
+  private drawPower() {
+    const f = this.factory;
+    const on = f.powerBonus > 0;
+    for (const b of f.all()) {
+      if (b.kind === 'kessel' || b.kind === 'generator') {
+        const hot = b.kind === 'kessel' ? b.inBuf.length > 0 : f.steam.has(b);
+        this.images.get(b.id)?.setTint(hot ? 0xffffff : 0x8a8a9a);
+      } else if (on && CORE_KINDS.includes(b.kind as Kind) && !this.powered.has(b.id)) {
+        const cx = (b.x + 1) * TILE, cy = (b.y + 1) * TILE;
+        this.powered.set(b.id, [this.add.image(cx, cy, 'stromglow').setDepth(2.4).setAlpha(0.6), this.add.image(cx - 25, cy + 24, 'blitz').setDepth(4)]);
+      }
+    }
+    for (const [id, objs] of this.powered) {
+      if (on && this.images.has(id)) continue;
+      objs.forEach((o) => o.destroy());
+      this.powered.delete(id);
+    }
+  }
+
+  /** Maschinen, die gerade mit Strom leuchten (für den Rauchtest). */
+  poweredViews(): number {
+    return this.powered.size;
   }
 
   private drawItems() {
