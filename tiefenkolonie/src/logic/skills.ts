@@ -9,7 +9,8 @@ export type SkillId =
   | 'erzspuerer' | 'sprengkopf' | 'schnellbohrer' | 'weitwurf' | 'kettenreaktion' | 'erzrausch'
   | 'dornen' | 'dickeHaut' | 'bollwerk' | 'schulterstoss' | 'unbeugsam' | 'dornenkoenig'
   | 'handaufzucht' | 'zaeheBrut' | 'lauterRuf' | 'groesseresNest' | 'zwillingsei' | 'blutsband'
-  | 'schutzanzug' | 'zunder' | 'schnellkuehlung' | 'breiteDuese' | 'rueckstoss' | 'verbrannteErde';
+  | 'schutzanzug' | 'zunder' | 'schnellkuehlung' | 'breiteDuese' | 'rueckstoss' | 'verbrannteErde'
+  | 'gummistiefel' | 'langerArm' | 'festerStand' | 'schnelllader' | 'doppelblitz' | 'letzterKnall';
 
 export interface Skill { id: SkillId; row: 1 | 2 | 3; cost: number }
 
@@ -24,6 +25,7 @@ export const SKILLS: Record<ClassId, Skill[]> = {
   tank: tree(['dornen', 'dickeHaut', 'bollwerk', 'schulterstoss', 'unbeugsam', 'dornenkoenig']),
   zaehmer: tree(['handaufzucht', 'zaeheBrut', 'lauterRuf', 'groesseresNest', 'zwillingsei', 'blutsband']),
   brenner: tree(['schutzanzug', 'zunder', 'schnellkuehlung', 'breiteDuese', 'rueckstoss', 'verbrannteErde']),
+  blitzwerfer: tree(['gummistiefel', 'langerArm', 'festerStand', 'schnelllader', 'doppelblitz', 'letzterKnall']),
 };
 
 export const XP_PER_POINT = 5;
@@ -32,8 +34,8 @@ export interface ClassProgress { xp: Record<ClassId, number>; bought: Record<Cla
 
 export function emptyProgress(): ClassProgress {
   return {
-    xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0, zaehmer: 0, brenner: 0 },
-    bought: { soldat: [], ingenieur: [], geologe: [], tank: [], zaehmer: [], brenner: [] },
+    xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0, zaehmer: 0, brenner: 0, blitzwerfer: 0 },
+    bought: { soldat: [], ingenieur: [], geologe: [], tank: [], zaehmer: [], brenner: [], blitzwerfer: [] },
     bossesBeaten: [],
   };
 }
@@ -118,6 +120,12 @@ export function applySkills(stats: PlayerStats, c: ClassId, bought: SkillId[]): 
       case 'schulterstoss': s.dashKnock += 20; break;
       case 'unbeugsam': s.lowHpArmor += 0.2; break;
       case 'dornenkoenig': s.thornsMult *= 2; break;
+      case 'gummistiefel': s.acidResist += 0.25; break;
+      case 'langerArm': s.boltRange += 50; break;
+      case 'festerStand': s.rodSec += 3; break;
+      case 'schnelllader': s.fireRateMult += 0.1; break;
+      case 'doppelblitz': s.doubleBolt = true; break;
+      case 'letzterKnall': s.rodBlast += 80; break;
       case 'schutzanzug': s.maxHp += 20; break;
       case 'zunder': s.burnSec += 1.5; break;
       case 'schnellkuehlung': s.jamSec = 0.8; break;

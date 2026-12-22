@@ -16,6 +16,7 @@ import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { BugPack } from './BugPack';
 import { Flamethrower } from './Flamethrower';
+import { LightningGun } from './LightningGun';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applySkills, isLayerUnlocked, startUpgrades } from '../logic/skills';
@@ -144,6 +145,8 @@ export class RunScene extends Phaser.Scene {
   pack: BugPack | null = null;
   /** Flammenwerfer des Brenners, sonst null. */
   flame: Flamethrower | null = null;
+  /** Kettenblitz des Blitzwerfers, sonst null. */
+  lightning: LightningGun | null = null;
 
   /** Aktuelle Schicht und Seed der Höhle. */
   layer: LayerId = 1;
@@ -154,6 +157,7 @@ export class RunScene extends Phaser.Scene {
     this.classId = isClassUnlocked(host().prestige, cls) ? cls : 'soldat';
     this.pack = null;
     this.flame = null;
+    this.lightning = null;
     const test = isTestMode(window.location.search);
     const forced = test && new URLSearchParams(window.location.search).get('schicht') === '2' ? 2 : null;
     const wanted = forced ?? init?.layer ?? 1;
@@ -236,7 +240,7 @@ export class RunScene extends Phaser.Scene {
 
     // Spieler
     const start = this.tileCenter(this.map.playerStart);
-    this.player = this.physics.add.sprite(start.x, start.y, ['tank', 'zaehmer', 'brenner'].includes(this.classId) ? this.classId : 'player').setDepth(10);
+    this.player = this.physics.add.sprite(start.x, start.y, ['tank', 'zaehmer', 'brenner', 'blitzwerfer'].includes(this.classId) ? this.classId : 'player').setDepth(10);
     this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
     this.syncCompanions();
     this.physics.add.collider(this.player, layer);
@@ -267,6 +271,7 @@ export class RunScene extends Phaser.Scene {
 
     if (stats.bugs > 0) this.pack = new BugPack(this, layer);
     if (stats.flame) this.flame = new Flamethrower(this);
+    if (stats.lightning) this.lightning = new LightningGun(this);
 
     this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
     this.cameras.main.setBackgroundColor(0x2a1838);
@@ -274,10 +279,11 @@ export class RunScene extends Phaser.Scene {
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
     kb.on('keydown-T', (e: KeyboardEvent) => {
-      if (!this.pack && !this.flame) { this.placeTurret(); return; }
+      if (!this.pack && !this.flame && !this.lightning) { this.placeTurret(); return; }
       if (e.repeat || this.ended || !this.scene.isActive()) return;
       this.pack?.call();
       this.flame?.vent();
+      this.lightning?.placeRod();
     });
     kb.on('keydown-SPACE', () => this.startDash());
     kb.on('keydown-ESC', () => this.pauseRun());
@@ -316,6 +322,7 @@ export class RunScene extends Phaser.Scene {
     this.moveEnemies(dt);
     if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
     if (this.flame) this.flame.update(dt);
+    else if (this.lightning) this.lightning.update(dt);
     else this.fireRifle(deltaMs);
     if (this.ended) return;
     this.updateShots(dt);
@@ -1213,7 +1220,7 @@ export class RunScene extends Phaser.Scene {
       if (s.active && Phaser.Math.Distance.Between(s.x, s.y, this.player.x, this.player.y) < 18) {
         const chance = this.state.stats.acidReflect;
         if (chance > 0 && this.rng() < chance) this.reflect(s);
-        else this.hurtPlayer(s.damage);
+        else this.hurtPlayer(s.damage * (1 - this.state.stats.acidResist));
         s.destroy();
       }
     }

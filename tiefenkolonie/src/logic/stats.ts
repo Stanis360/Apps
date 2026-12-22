@@ -103,10 +103,30 @@ export interface PlayerStats {
   ventPush: boolean;
   heatShield: number;
   fireFloor: boolean;
+  // Blitzwerfer:
+  /** Kettenblitz statt Kugeln. */
+  lightning: boolean;
+  jumps: number;
+  /** Mehr Schaden je Sprung, zusätzlich zum Grundwert. */
+  jumpGain: number;
+  hopRange: number;
+  boltRange: number;
+  /** Lähmung in Sekunden. */
+  shock: number;
+  /** Elektrozaun: Schaden je Schlag. */
+  fence: number;
+  /** Stufe von Volle Ladung. */
+  surge: number;
+  storm: boolean;
+  /** Weniger Schaden durch Säure. */
+  acidResist: number;
+  rodSec: number;
+  rodBlast: number;
+  doubleBolt: boolean;
 }
 
-export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank' | 'zaehmer' | 'brenner';
-export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer', 'brenner'];
+export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank' | 'zaehmer' | 'brenner' | 'blitzwerfer';
+export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer', 'brenner', 'blitzwerfer'];
 
 /** Startwerte je Klasse. */
 export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
@@ -152,6 +172,8 @@ export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
     bugAcid: 0, bugBlast: 0, bugGuard: 0, bloodBond: 0, callCooldownMult: 1, broodMother: false,
     flame: classId === 'brenner', flameRange: 0, flameWidth: 1, burnBonus: 0, burnSec: BALANCE.flame.burnSec, burnSlow: 0, sparks: 0,
     cooling: 0, jamSec: BALANCE.flame.jamSec, ventBonus: 0, ventPush: false, heatShield: 0, fireFloor: false,
+    lightning: classId === 'blitzwerfer', jumps: 0, jumpGain: 0, hopRange: 0, boltRange: 0, shock: 0, fence: 0, surge: 0, storm: false,
+    acidResist: 0, rodSec: BALANCE.lightning.rod.sec, rodBlast: 0, doubleBolt: false,
   };
 }
 
