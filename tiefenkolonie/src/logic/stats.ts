@@ -36,6 +36,36 @@ export interface PlayerStats {
   adrenaline: number;
   lowHpArmor: number;
   oreXp: boolean;
+  // Klassen-Boni. Soldat:
+  critChance: number;
+  /** So oft springt eine Kugel nach dem Treffer weiter. */
+  ricochet: number;
+  /** Mehr Feuerrate kurz nach einem besiegten Gegner. */
+  killRush: number;
+  /** Mehr Schaden an Bossen und Panzerkäfern. */
+  bigGame: number;
+  dashVolley: boolean;
+  // Ingenieur:
+  turretSlow: number;
+  turretShield: number;
+  droneDamageMult: number;
+  turretBlast: number;
+  turretTwin: boolean;
+  // Geologe:
+  emberDps: number;
+  /** Mehr Schaden je abgebauter Ader. */
+  oreDamage: number;
+  oreShield: number;
+  /** Sekunden Betäubung durch Explosionen; über 0 stoßen sie auch weg. */
+  blastStun: number;
+  veinBlast: boolean;
+  // Tank:
+  stomp: number;
+  killHeal: number;
+  acidReflect: number;
+  /** Mehr Schaden je Gegner in der Nähe. */
+  crowdDamage: number;
+  ram: number;
 }
 
 export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank';
@@ -77,6 +107,10 @@ export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
     adrenaline: 0,
     lowHpArmor: 0,
     oreXp: false,
+    critChance: 0, ricochet: 0, killRush: 0, bigGame: 0, dashVolley: false,
+    turretSlow: 0, turretShield: 0, droneDamageMult: 1, turretBlast: 0, turretTwin: false,
+    emberDps: 0, oreDamage: 0, oreShield: 0, blastStun: 0, veinBlast: false,
+    stomp: 0, killHeal: 0, acidReflect: 0, crowdDamage: 0, ram: 0,
   };
 }
 
@@ -92,4 +126,15 @@ export function damageTaken(s: PlayerStats, raw: number, hpFrac: number): number
   let armor = s.armor + (hpFrac < BALANCE.armor.lowHpThreshold ? s.lowHpArmor : 0);
   armor = Math.min(BALANCE.armor.max, Math.max(0, armor));
   return raw * (1 - armor);
+}
+
+/** Schadensfaktor aus Erzhunger (abgebaute Adern) und Gedränge (Gegner in der Nähe). */
+export function situationMult(s: PlayerStats, veinsMined: number, near: number): number {
+  return (1 + s.oreDamage * veinsMined) * (1 + s.crowdDamage * Math.min(BALANCE.crowd.max, near));
+}
+
+/** Schild fängt Schaden vor dem Leben ab. */
+export function absorb(shield: number, amount: number): { shield: number; hp: number } {
+  const used = Math.min(shield, amount);
+  return { shield: shield - used, hp: amount - used };
 }

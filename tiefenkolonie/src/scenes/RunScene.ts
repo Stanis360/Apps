@@ -10,7 +10,7 @@ import { bonusOre, dangerMult, powerMult } from '../logic/prestige';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
-import { baseStats, damageTaken, weaponDamageMult, type ClassId, type PlayerStats } from '../logic/stats';
+import { absorb, baseStats, damageTaken, situationMult, weaponDamageMult, type ClassId, type PlayerStats } from '../logic/stats';
 import { Dash } from '../logic/dash';
 import { gearBonus } from '../logic/factory';
 import { host } from './host';
@@ -58,13 +58,19 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   xpValue = 0;
   /** Laufrichtung (Bogenmaß), für den Panzer der Käfer. */
   facing = 0;
+  /** Frostmunition und Druckwelle: Bremsung und Betäubung bis zu dieser Spielzeit. */
+  slow = 0;
+  slowUntil = 0;
+  stunUntil = 0;
 }
 
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
-type Shot = Phaser.Physics.Arcade.Image & { damage: number; age: number; life: number; sid: number; pierce: number; hit?: Set<Enemy> };
+type Shot = Phaser.Physics.Arcade.Image & { damage: number; age: number; life: number; sid: number; pierce: number; hit?: Set<Enemy>; bounces: number; slow: number; from?: Enemy };
+/** Glut am Boden (Glutboden). */
+interface Ember { x: number; y: number; radius: number; until: number; img: Phaser.GameObjects.Arc }
 let shotSeq = 0;
 
-interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; maxHp: number; cooldown: number }
+interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; maxHp: number; cooldown: number; since: number }
 interface Drone { img: Phaser.GameObjects.Image; cooldown: number }
 
 export class RunScene extends Phaser.Scene {
@@ -98,6 +104,15 @@ export class RunScene extends Phaser.Scene {
   private dashHit = new Set<Enemy>();
   thornHits = 0;
   grenadesThrown = 0;
+  /** Klassen-Boni: Laufzeitwerte dieses Einsatzes. */
+  shield = 0;
+  veinsMined = 0;
+  private near = 0;
+  private rushUntil = 0;
+  private stompMs = 0;
+  private emberMs = 0;
+  private embers: Ember[] = [];
+  private ramSavedMs = 0;
   private oreRespawn = new OreRespawner();
   private miningVein: TilePos | null = null;
   private extract = new ExtractProgress();
@@ -145,6 +160,14 @@ export class RunScene extends Phaser.Scene {
     this.thornHits = 0;
     this.adrenalineUntil = 0;
     this.dashHit = new Set();
+    this.shield = 0;
+    this.veinsMined = 0;
+    this.near = 0;
+    this.rushUntil = 0;
+    this.stompMs = 0;
+    this.emberMs = 0;
+    this.embers = [];
+    this.ramSavedMs = 0;
     this.oreRespawn = new OreRespawner();
     this.miningVein = null;
     this.extract = new ExtractProgress();
@@ -216,11 +239,16 @@ export class RunScene extends Phaser.Scene {
       const enemy = e as Enemy;
       if (!shot.active || shot.hit?.has(enemy)) return;
       const v = shot.body!.velocity;
+      const { x, y } = enemy;
       this.shotHit(enemy, shot.damage, v.x, v.y);
+      if (shot.slow > 0 && enemy.active) this.chill(enemy, shot.slow);
       if (shot.pierce > 0) {
         shot.pierce--;
         (shot.hit ??= new Set()).add(enemy);
-      } else shot.destroy();
+      } else {
+        if (shot.bounces > 0 && !this.ended) this.bounce(shot, enemy, x, y);
+        shot.destroy();
+      }
     });
 
     this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
@@ -264,6 +292,7 @@ export class RunScene extends Phaser.Scene {
     if (swarm > 0) this.warnSwarm(swarm);
     this.updateQueen(deltaMs);
     this.moveEnemies(dt);
+    if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
     this.fireRifle(deltaMs);
     this.updateShots(dt);
     this.updateGems(dt);
@@ -271,6 +300,8 @@ export class RunScene extends Phaser.Scene {
     this.updateDrones(deltaMs);
     this.updateGrenades(deltaMs);
     this.updateTurrets(dt, deltaMs);
+    this.updateEmbers(dt);
+    this.updateStomp(dt);
     this.dashKnock();
     this.dash.update(dt * 1000);
     this.contactDamage(dt);
@@ -355,15 +386,26 @@ export class RunScene extends Phaser.Scene {
         const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
         if (lv > 0) { this.pendingLevels += lv; this.events.emit('levelup', lv); }
       }
+      this.veinsMined++;
+      this.shield += this.state.stats.oreShield;
       const img = near.img;
       this.tweens.killTweensOf(img);
       this.tweens.add({ targets: img, scale: 0, alpha: 0, duration: 250, onComplete: () => img.destroy() });
       this.veins = this.veins.filter((v) => v !== near);
       this.mining.reset();
       this.miningVein = null;
+      if (this.state.stats.veinBlast) {
+        const V = BALANCE.veinBlast, G = BALANCE.grenade;
+        this.explode(img.x, img.y, grenadeRadius(this.state.stats, G.radius) * V.radius, G.damage * this.state.stats.grenadeDamageMult * V.damage, true);
+        if (this.ended) return;
+      }
     } else if (near && this.mining.ratio() > 0) {
       audio.play('abbau');
       this.drawRing(g, px, py, this.mining.ratio(), 0x4da6ff);
+    }
+    if (this.shield > 0) g.lineStyle(3, 0xbfe3ff, 0.8).strokeCircle(px, py, 21);
+    if (this.state.stats.turretShield > 0) {
+      for (const t of this.turrets) g.lineStyle(2, 0x3ce8d8, 0.35).strokeCircle(t.base.x, t.base.y, BALANCE.turretShieldRange);
     }
     // Aufzug
     const onElevator = Phaser.Math.Distance.Between(px, py, this.elevatorPos.x, this.elevatorPos.y) < 28;
@@ -436,7 +478,7 @@ export class RunScene extends Phaser.Scene {
       const target = nearest(d.img, this.activeEnemies(), D.range);
       if (!target) return;
       d.cooldown = D.intervalMs;
-      this.fireBullet(d.img.x, d.img.y, target, D.damage * this.state.stats.damageMult, 'bullet', 0, this.state.stats.pierce);
+      this.fireBullet(d.img.x, d.img.y, target, D.damage * this.state.stats.damageMult * this.state.stats.droneDamageMult, { pierce: this.state.stats.pierce, bounces: this.state.stats.ricochet });
     });
   }
 
@@ -459,11 +501,12 @@ export class RunScene extends Phaser.Scene {
       const g = this.add.image(this.player.x, this.player.y, 'grenade').setDepth(13);
       this.tweens.add({ targets: g, x: tx, y: ty, angle: 540, duration: G.flightMs, ease: 'Quad.easeOut' });
       this.tweens.add({ targets: g, scale: 1.6, yoyo: true, duration: G.flightMs / 2, ease: 'Sine.easeOut',
-        onComplete: () => { g.destroy(); this.explode(tx, ty, radius, G.damage * st.grenadeDamageMult); } });
+        onComplete: () => { g.destroy(); this.explode(tx, ty, radius, G.damage * st.grenadeDamageMult, true); } });
     }
   }
 
-  private explode(x: number, y: number, radius: number, damage: number) {
+  /** mining = Granate oder Aderbombe: dafür gelten Glutboden und Druckwelle. */
+  private explode(x: number, y: number, radius: number, damage: number, mining = false) {
     if (this.ended) return;
     const ring = this.add.circle(x, y, radius, 0xffb020, 0.45).setDepth(12).setScale(0.3);
     this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 260, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
@@ -471,8 +514,93 @@ export class RunScene extends Phaser.Scene {
     burst.explode(16);
     this.time.delayedCall(450, () => burst.destroy());
     this.cameras.main.shake(90, 0.003);
-    const hits = withinRadius({ x, y }, this.activeEnemies().map((e) => ({ x: e.x, y: e.y, r: ENEMY_RADIUS[e.kind], e })), radius);
-    for (const h of hits) this.damageEnemy(h.e, damage);
+    const st = this.state.stats;
+    for (const { e } of withinRadius({ x, y }, this.bodies(), radius)) {
+      this.damageEnemy(e, damage);
+      if (this.ended) return;
+      if (!mining || st.blastStun <= 0 || !e.active || isBossKind(e.kind)) continue;
+      e.stunUntil = this.state.timeSec + st.blastStun;
+      this.push(e, x, y);
+    }
+    if (mining && st.emberDps > 0) {
+      const img = this.add.circle(x, y, radius, 0xff6b3d, 0.3).setDepth(1);
+      this.embers.push({ x, y, radius, until: this.state.timeSec + BALANCE.ember.sec, img });
+    }
+  }
+
+  /** Gegner mit Körperradius, für Flächentreffer. */
+  private bodies() {
+    return this.activeEnemies().map((e) => ({ x: e.x, y: e.y, r: ENEMY_RADIUS[e.kind], e }));
+  }
+
+  /** Stößt einen Gegner von einem Punkt weg, nur so weit, wie Boden ist (nie in eine Wand). */
+  private push(e: Enemy, fromX: number, fromY: number) {
+    const a = Phaser.Math.Angle.Between(fromX, fromY, e.x, e.y);
+    for (const d of [36, 24, 12]) {
+      const nx = e.x + Math.cos(a) * d, ny = e.y + Math.sin(a) * d;
+      if (isFloor(this.map, Math.floor(nx / TILE), Math.floor(ny / TILE))) { e.setPosition(nx, ny); return; }
+    }
+  }
+
+  private chill(e: Enemy, slow: number) {
+    e.slow = isBossKind(e.kind) ? slow * BALANCE.slow.bossFactor : slow;
+    e.slowUntil = this.state.timeSec + BALANCE.slow.sec;
+  }
+
+  /** Grundfarbe nach einem Treffer: gebremste Gegner bleiben bläulich. */
+  private baseTint(e: Enemy) {
+    if (e.slowUntil > this.state.timeSec) e.setTint(0x9fdcff);
+    else e.clearTint();
+  }
+
+  /** Querschläger: neue Kugel vom getroffenen Gegner zum nächsten sichtbaren. */
+  private bounce(shot: Shot, enemy: Enemy, x: number, y: number) {
+    const hit = new Set(shot.hit).add(enemy);
+    const R = BALANCE.ricochet;
+    const list = withinRadius({ x, y }, this.bodies(), R.range).map((b) => b.e).filter((e) => !hit.has(e) && segmentClear(this.map, { x, y }, e, 4));
+    const next = nearest({ x, y }, list, Infinity);
+    if (next) this.fireBullet(x, y, next, shot.damage * R.damage, { bounces: shot.bounces - 1, hit });
+  }
+
+  /** Glut brennt alle 0,5 s; mehrere Flächen übereinander zählen nur einmal. */
+  private updateEmbers(dt: number) {
+    if (!this.embers.length) return;
+    const E = BALANCE.ember, now = this.state.timeSec;
+    // viele Flächen übereinander blasser zeichnen, damit man Gegner und Boden noch sieht
+    const thin = Math.min(1, 3 / this.embers.length);
+    this.embers = this.embers.filter((m) => {
+      if (m.until > now) { m.img.setAlpha(thin * (0.35 + 0.65 * ((m.until - now) / E.sec))); return true; }
+      m.img.destroy();
+      return false;
+    });
+    this.emberMs += dt * 1000;
+    if (this.emberMs < E.tickMs) return;
+    this.emberMs -= E.tickMs;
+    const dmg = (this.state.stats.emberDps * E.tickMs) / 1000;
+    for (const b of this.bodies()) {
+      if (b.e.kind === 'splitterflieger') continue; // fliegt drüber
+      if (!this.embers.some((m) => Math.hypot(m.x - b.x, m.y - b.y) <= m.radius + b.r)) continue;
+      this.damageEnemy(b.e, dmg);
+      if (this.ended) return;
+    }
+  }
+
+  /** Stampfer (Tank): wartet geladen, bis ein Gegner nah genug ist. */
+  private updateStomp(dt: number) {
+    const st = this.state.stats, S = BALANCE.stomp;
+    if (st.stomp <= 0 || this.ended) return;
+    this.stompMs += dt * 1000;
+    if (this.stompMs < S.intervalMs) return;
+    const hits = withinRadius(this.player, this.bodies(), S.radius);
+    if (!hits.length) return;
+    this.stompMs = 0;
+    const ring = this.add.circle(this.player.x, this.player.y, S.radius).setStrokeStyle(6, 0xffe14d, 0.9).setDepth(4).setScale(0.2);
+    this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 300, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+    const dmg = st.stomp * weaponDamageMult(st);
+    for (const { e } of hits) {
+      this.damageEnemy(e, dmg);
+      if (this.ended) return;
+    }
   }
 
   turretCount(): number {
@@ -503,7 +631,7 @@ export class RunScene extends Phaser.Scene {
     base.setScale(0.2);
     this.tweens.add({ targets: base, scale: 1, duration: 200, ease: 'Back.easeOut' });
     const thp = BALANCE.turret.hp * this.state.stats.turretHpMult;
-    this.turrets.push({ tile, base, gun, hp: thp, maxHp: thp, cooldown: 0 });
+    this.turrets.push({ tile, base, gun, hp: thp, maxHp: thp, cooldown: 0, since: this.state.timeSec });
   }
 
   private removeTurret(t: Turret, destroyed: boolean) {
@@ -512,8 +640,11 @@ export class RunScene extends Phaser.Scene {
     });
     burst.explode(destroyed ? 14 : 6);
     this.time.delayedCall(500, () => burst.destroy());
+    const { x, y } = t.base;
     t.base.destroy();
     t.gun.destroy();
+    const B = BALANCE.turretBlast, blast = this.state.stats.turretBlast;
+    if (blast > 0 && (destroyed || this.state.timeSec - t.since >= B.minStandSec)) this.explode(x, y, B.radius, blast);
   }
 
   private updateTurrets(dt: number, deltaMs: number) {
@@ -526,11 +657,15 @@ export class RunScene extends Phaser.Scene {
         t.gun.setRotation(Phaser.Math.Angle.Between(t.base.x, t.base.y, target.x, target.y));
         if (t.cooldown <= 0) {
           t.cooldown = TU.intervalMs / this.state.stats.turretFireRateMult;
-          this.fireBullet(t.base.x, t.base.y, target, TU.damage * this.state.stats.turretDamageMult);
+          const st = this.state.stats;
+          const second = st.turretTwin ? nearest(t.base, enemies.filter((e) => e !== target && e.active), TU.range) : null;
+          for (const e of second ? [target, second] : [target]) {
+            this.fireBullet(t.base.x, t.base.y, e, TU.damage * st.turretDamageMult, { slow: st.turretSlow });
+          }
         }
       }
       for (const e of enemies) {
-        if (Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= e.contactDps * dt;
+        if (e.active && e.stunUntil <= this.state.timeSec && Phaser.Math.Distance.Between(e.x, e.y, t.base.x, t.base.y) < ENEMY_RADIUS[e.kind] + 15) t.hp -= e.contactDps * dt;
       }
       if (t.hp > 0) t.hp = Math.min(t.maxHp, t.hp + this.state.stats.turretRegen * dt);
       t.base.setAlpha(0.5 + 0.5 * Math.max(0, t.hp / t.maxHp));
@@ -620,13 +755,17 @@ export class RunScene extends Phaser.Scene {
     for (const obj of this.enemies.getChildren()) {
       const e = obj as Enemy;
       if (!e.active) continue;
+      const t = this.state.timeSec;
+      if (e.stunUntil > t) { e.setVelocity(0, 0); continue; }
+      if (e.slow > 0 && e.slowUntil <= t) { e.slow = 0; e.clearTint(); }
+      const pace = 1 - e.slow;
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
       const body = isBossKind(e.kind) ? 30 : ENEMY_RADIUS[e.kind];
 
       if (e.kind === 'splitterflieger') {
         // fliegt geradewegs auf den Spieler zu, über Wände hinweg
         const a = Phaser.Math.Angle.Between(e.x, e.y, px, py);
-        e.setVelocity(Math.cos(a) * e.speed, Math.sin(a) * e.speed);
+        e.setVelocity(Math.cos(a) * e.speed * pace, Math.sin(a) * e.speed * pace);
         e.setRotation(a);
         continue;
       }
@@ -654,7 +793,7 @@ export class RunScene extends Phaser.Scene {
         e.shotMs += dt * 1000;
         if (dist < SP.keepDistance + 120 && e.shotMs >= SP.shotIntervalMs) {
           e.shotMs = 0;
-          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * this.enemyDmg);
+          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * this.enemyDmg, e);
         }
       }
       if (e.kind === 'boss') {
@@ -663,14 +802,14 @@ export class RunScene extends Phaser.Scene {
           e.shotMs = 0;
           const n = BALANCE.boss.burstCount;
           const off = this.rng() * Math.PI;
-          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg);
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg, e);
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
       const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
       // Königin bleibt beim Zielen stehen
       if (e.kind === 'koenigin' && this.aimLine) speed = 0;
-      e.setVelocity(Math.cos(a) * speed, Math.sin(a) * speed);
+      e.setVelocity(Math.cos(a) * speed * pace, Math.sin(a) * speed * pace);
       if (e.kind === 'panzerkaefer') {
         e.facing = a;
         e.setRotation(a);
@@ -834,27 +973,32 @@ export class RunScene extends Phaser.Scene {
     });
   }
 
-  fireAcid(x: number, y: number, angle: number, speed: number, damage: number) {
+  fireAcid(x: number, y: number, angle: number, speed: number, damage: number, from?: Enemy) {
     const s = this.physics.add.image(x, y, 'acid') as Shot;
     this.acid.add(s);
     s.setCircle(5, 3, 3).setDepth(8);
     s.damage = damage;
     s.age = 0;
     s.life = 4000;
+    s.from = from;
     s.sid = ++shotSeq;
     s.setVelocity(Math.cos(angle) * speed, Math.sin(angle) * speed);
   }
 
-  fireBullet(x: number, y: number, target: { x: number; y: number }, damage: number, texture = 'bullet', angleOffset = 0, pierce = 0) {
-    const a = Phaser.Math.Angle.Between(x, y, target.x, target.y) + angleOffset;
-    const s = this.physics.add.image(x, y, texture) as Shot;
+  fireBullet(x: number, y: number, target: { x: number; y: number }, damage: number, o: { texture?: string; angleOffset?: number; pierce?: number; bounces?: number; slow?: number; hit?: Set<Enemy> } = {}) {
+    const a = Phaser.Math.Angle.Between(x, y, target.x, target.y) + (o.angleOffset ?? 0);
+    const s = this.physics.add.image(x, y, o.texture ?? 'bullet') as Shot;
     this.bullets.add(s);
     s.setCircle(4, 2, 2).setDepth(8);
     s.damage = damage;
     s.age = 0;
     s.life = (BALANCE.rifle.range / BALANCE.rifle.projectileSpeed) * 1000 + 150;
     s.sid = ++shotSeq;
-    s.pierce = pierce;
+    s.pierce = o.pierce ?? 0;
+    s.bounces = o.bounces ?? 0;
+    s.slow = o.slow ?? 0;
+    if (o.hit) s.hit = o.hit;
+    if (s.slow > 0) s.setTint(0x7ff0ff);
     s.setVelocity(Math.cos(a) * BALANCE.rifle.projectileSpeed, Math.sin(a) * BALANCE.rifle.projectileSpeed);
   }
 
@@ -875,20 +1019,32 @@ export class RunScene extends Phaser.Scene {
   private fireRifle(deltaMs: number) {
     this.fireMs += deltaMs;
     const adren = this.state.timeSec < this.adrenalineUntil ? 1 + this.state.stats.adrenaline : 1;
-    const interval = BALANCE.rifle.intervalMs / (this.state.stats.fireRateMult * adren);
+    const interval = BALANCE.rifle.intervalMs / (this.state.stats.fireRateMult * adren * (this.state.timeSec < this.rushUntil ? 1 + this.state.stats.killRush : 1));
     if (this.fireMs < interval) return;
     const target = nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
     if (!target) { this.fireMs = interval; return; }
     this.fireMs = 0;
     audio.play('schuss');
     const st = this.state.stats;
-    const dmg = BALANCE.rifle.damage * weaponDamageMult(st) * this.gearDamage;
+    const dmg = this.rifleDamage();
     const n = shotsPerVolley(st);
     // Fächer: erste Kugel genau aufs Ziel mit vollem Schaden, jede weitere 70 %; höchstens ~70° breit
     const step = n > 1 ? Math.min(BALANCE.rifle.spreadRad, 0.6 / Math.ceil((n - 1) / 2)) : 0;
     volleyOffsets(n, step).forEach((off, i) => {
-      this.fireBullet(this.player.x, this.player.y, target, i === 0 ? dmg : dmg * BALANCE.rifle.extraShotDamage, 'bullet', off, st.pierce);
+      this.fireBullet(this.player.x, this.player.y, target, i === 0 ? dmg : dmg * BALANCE.rifle.extraShotDamage, { angleOffset: off, pierce: st.pierce, bounces: st.ricochet });
     });
+  }
+
+  private rifleDamage(): number {
+    return BALANCE.rifle.damage * weaponDamageMult(this.state.stats) * this.gearDamage;
+  }
+
+  /** Kugelsturm (Soldat): Kugeln rundum. */
+  private fireRing() {
+    const st = this.state.stats, n = BALANCE.dashVolley.shots, { x, y } = this.player;
+    for (let i = 0; i < n; i++) {
+      this.fireBullet(x, y, { x: x + 1, y }, this.rifleDamage(), { angleOffset: (i / n) * Math.PI * 2, pierce: st.pierce, bounces: st.ricochet });
+    }
   }
 
   private updateShots(dt: number) {
@@ -905,25 +1061,36 @@ export class RunScene extends Phaser.Scene {
   /** Treffer durch ein Geschoss (Gewehr, Drohne, Geschütz): der Panzer der Käfer halbiert Schüsse von vorne. Gibt den Schaden zurück. */
   shotHit(e: Enemy, damage: number, vx: number, vy: number): number {
     const f = e.kind === 'panzerkaefer' ? frontArmorFactor(e.facing, Math.atan2(vy, vx)) : 1;
-    this.damageEnemy(e, damage * f, f < 1);
-    return damage * f;
+    const crit = this.state.stats.critChance > 0 && this.rng() < this.state.stats.critChance;
+    const dealt = damage * f * (crit ? BALANCE.crit.mult : 1);
+    if (crit) {
+      const mark = this.add.image(e.x, e.y, 'spark').setTint(0xffe14d).setDepth(9).setScale(1.5);
+      this.tweens.add({ targets: mark, scale: 4, alpha: 0, duration: 180, onComplete: () => mark.destroy() });
+    }
+    this.damageEnemy(e, dealt, f < 1);
+    return dealt;
   }
 
   damageEnemy(e: Enemy, amount: number, armored = false) {
     if (!e.active) return;
-    e.hp -= amount * this.starPower;
+    const st = this.state.stats;
+    const big = isBossKind(e.kind) || e.kind === 'panzerkaefer' ? 1 + st.bigGame : 1;
+    e.hp -= amount * this.starPower * big * situationMult(st, this.veinsMined, this.near);
     if (armored) {
       const spark = this.add.image(e.x + Math.cos(e.facing) * 14, e.y + Math.sin(e.facing) * 14, 'spark').setTint(0xc8cdd8).setDepth(9);
       this.tweens.add({ targets: spark, scale: 1.8, alpha: 0, duration: 160, onComplete: () => spark.destroy() });
     }
     e.setTint(armored ? 0xc8cdd8 : 0xff7777);
-    this.time.delayedCall(60, () => e.active && e.clearTint());
+    this.time.delayedCall(60, () => e.active && this.baseTint(e));
     if (e.hp <= 0) this.killEnemy(e);
     else audio.play('treffer');
   }
 
   protected killEnemy(e: Enemy) {
     this.state.kills++;
+    this.rushUntil = this.state.timeSec + BALANCE.killRushSec;
+    const heal = this.state.stats.killHeal;
+    if (heal > 0 && this.state.hp > 0) this.state.hp = Math.min(this.state.stats.maxHp, this.state.hp + heal);
     audio.play('platzt');
     const burst = this.add.particles(e.x, e.y, 'spark', {
       speed: { min: 60, max: 180 }, lifespan: 300, scale: { start: 0.8, end: 0 }, quantity: 8, emitting: false,
@@ -984,7 +1151,7 @@ export class RunScene extends Phaser.Scene {
     if (thornsNow) this.thornsMs = 0;
     for (const e of this.activeEnemies()) {
       if (Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y) < ENEMY_RADIUS[e.kind] + 13) {
-        dps += e.contactDps;
+        if (e.stunUntil <= this.state.timeSec) dps += e.contactDps;
         if (thornsNow) {
           this.thornHits++;
           this.damageEnemy(e, st.thorns * st.thornsMult * weaponDamageMult(st));
@@ -1007,30 +1174,37 @@ export class RunScene extends Phaser.Scene {
     for (const obj of [...this.acid.getChildren()]) {
       const s = obj as Shot;
       if (s.active && Phaser.Math.Distance.Between(s.x, s.y, this.player.x, this.player.y) < 18) {
-        this.hurtPlayer(s.damage);
+        const chance = this.state.stats.acidReflect;
+        if (chance > 0 && this.rng() < chance) this.reflect(s);
+        else this.hurtPlayer(s.damage);
         s.destroy();
       }
     }
   }
 
-  /** Schulterstoß (Tank): Dash stößt Gegner weg und macht Schaden, je Gegner einmal pro Dash. */
+  /** Säurespiegel (Tank): zurück zum Schützen, sonst zum nächsten Gegner. */
+  private reflect(s: Shot) {
+    const target = s.from?.active ? s.from : nearest(this.player, this.activeEnemies(), BALANCE.rifle.range);
+    if (target) this.fireBullet(this.player.x, this.player.y, target, s.damage * BALANCE.acidReflect.damage * weaponDamageMult(this.state.stats), { texture: 'acid' });
+  }
+
+  /** Schulterstoß und Rammbock (Tank): Dash stößt Gegner weg und macht Schaden, je Gegner einmal pro Dash. */
   private dashKnock() {
     const st = this.state.stats;
-    if (!st.dashKnock || !this.dash.active) return;
+    const dmg = st.dashKnock + st.ram;
+    if (!dmg || !this.dash.active) return;
     for (const e of this.activeEnemies()) {
       if (this.dashHit.has(e)) continue;
       const d = Phaser.Math.Distance.Between(e.x, e.y, this.player.x, this.player.y);
       if (d > ENEMY_RADIUS[e.kind] + 20) continue;
       this.dashHit.add(e);
-      const a = Phaser.Math.Angle.Between(this.player.x, this.player.y, e.x, e.y);
-      if (!isBossKind(e.kind)) {
-        // nur so weit schieben, wie Boden ist (nie in eine Wand)
-        for (const push of [36, 24, 12]) {
-          const nx = e.x + Math.cos(a) * push, ny = e.y + Math.sin(a) * push;
-          if (isFloor(this.map, Math.floor(nx / TILE), Math.floor(ny / TILE))) { e.setPosition(nx, ny); break; }
-        }
+      if (!isBossKind(e.kind)) this.push(e, this.player.x, this.player.y);
+      if (st.ram > 0 && this.ramSavedMs < BALANCE.ram.maxPerDashMs) {
+        this.ramSavedMs += BALANCE.ram.cooldownMs;
+        this.dash.reduce(BALANCE.ram.cooldownMs);
       }
-      this.damageEnemy(e, st.dashKnock * weaponDamageMult(st));
+      this.damageEnemy(e, dmg * weaponDamageMult(st));
+      if (this.ended) return;
     }
   }
 
@@ -1042,6 +1216,8 @@ export class RunScene extends Phaser.Scene {
     const vy = (k.down.isDown || k.s.isDown ? 1 : 0) - (k.up.isDown || k.w.isDown ? 1 : 0);
     if (!this.dash.tryStart(vx, vy)) return;
     this.dashHit.clear();
+    this.ramSavedMs = 0;
+    if (this.state.stats.dashVolley) this.fireRing();
     audio.play('dash');
     if (this.state.stats.adrenaline > 0) this.adrenalineUntil = this.state.timeSec + BALANCE.adrenalineSec;
     this.player.setAlpha(0.55);
@@ -1051,6 +1227,12 @@ export class RunScene extends Phaser.Scene {
   hurtPlayer(amount: number) {
     if (this.invincible || this.dash.active || this.state.timeSec < this.safeUntil) return;
     amount = damageTaken(this.state.stats, amount, this.state.hp / this.state.stats.maxHp);
+    if (this.state.stats.turretShield > 0 && this.turrets.some((t) => Phaser.Math.Distance.Between(t.base.x, t.base.y, this.player.x, this.player.y) <= BALANCE.turretShieldRange)) {
+      amount *= 1 - this.state.stats.turretShield;
+    }
+    const left = absorb(this.shield, amount);
+    this.shield = left.shield;
+    amount = left.hp;
     this.state.hp = Math.max(0, this.state.hp - amount);
     if (amount > 0) audio.play('schaden');
     this.player.setTint(0xff8080);
@@ -1118,6 +1300,9 @@ export class RunScene extends Phaser.Scene {
       grenades: this.grenadesThrown ?? 0,
       drones: this.drones?.length ?? 0,
       thornHits: this.thornHits ?? 0,
+      shield: this.shield,
+      veinsMined: this.veinsMined,
+      embers: this.embers.length,
       owned: { ...(this.state?.owned ?? {}) },
       shots: (this.bullets?.countActive(true) ?? 0) + (this.acid?.countActive(true) ?? 0),
     };

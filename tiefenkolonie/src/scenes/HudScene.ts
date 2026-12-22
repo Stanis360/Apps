@@ -57,8 +57,10 @@ export class HudScene extends Phaser.Scene {
     if (s.stats.regen > 0 && s.hp > 0 && s.hp < s.stats.maxHp) {
       g.fillStyle(0x6dff9d, 0.3 + 0.2 * Math.sin(this.time.now / 180)).fillRoundedRect(23, 67, 234 * (s.hp / s.stats.maxHp), 9, 5);
     }
+    // Schild (Steinhaut) als blauer Streifen unter der Leiste
+    if (run.shield > 0) g.fillStyle(0xbfe3ff).fillRoundedRect(23, 92, 234 * Math.min(1, run.shield / s.stats.maxHp), 5, 2);
     this.levelText.setText(T.hud.level(s.xp.level));
-    this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
+    this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}${run.shield > 0 ? T.hud.shield(Math.ceil(run.shield)) : ''}`).setPosition(30, 66);
     // Leuchterz nur in Schichten, die es geben
     this.oreText.setText(LAYERS[run.layer].glowPerVein > 0 ? T.hud.oreAndGlow(s.ore, s.glow) : T.hud.ore(s.ore));
     // Dash-Ring: füllt sich während der Abklingzeit
