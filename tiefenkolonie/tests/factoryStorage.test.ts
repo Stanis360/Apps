@@ -57,7 +57,7 @@ describe('Lager-Grenze und Lager-Stufen', () => {
     const f = new Factory(createBaseMap(), { ...START_STOCK, kristallerz: 20 });
     f.upgradeStorage();
     const save = JSON.parse(JSON.stringify(serialize(f)));
-    expect(save.v).toBe(8);
+    expect(save.v).toBe(9);
     expect(deserialize(createBaseMap(), save)!.storageTier).toBe(2);
     expect(deserialize(createBaseMap(), { ...save, storageTier: 6 })).toBeNull();
     expect(deserialize(createBaseMap(), { ...save, storageTier: 0 })).toBeNull();

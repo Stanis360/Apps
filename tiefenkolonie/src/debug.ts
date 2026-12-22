@@ -105,7 +105,7 @@ export function installTestHook(game: Phaser.Game) {
     /** Leben aller aktiven Bosse auf 0. */
     killBoss() {
       const r = run();
-      for (const b of [...r.bosses]) if (b.active) r.damageEnemy(b, b.hp);
+      for (const b of [...r.bosses]) if (b.active) { b.hidden = false; r.damageEnemy(b, b.hp); }
     },
     fps() {
       return game.loop.actualFps;

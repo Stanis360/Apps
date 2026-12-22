@@ -7,11 +7,11 @@ export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
-export type StockItem = Item | 'kristallerz' | 'leuchterz';
+export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein';
 export type Stock = Record<StockItem, number>;
 export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
-export const MAX_TIER = 5;
+export const MAX_TIER = 7;
 
 export const TICK_MS = 100;
 export const BELT_TICKS = 4;
@@ -24,8 +24,8 @@ export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
 export const HOCHOFEN_TICKS = 40;
 /** Fortschritt zählt in 1/200 Takten: Leuchtkerne, Sternenbaum und voller Strom gehen genau auf, Strommangel wird gerundet. */
 export const PROGRESS_SCALE = 200;
-/** Fortschritt je Takt ohne Kern, mit Kern I und mit Kern II. */
-const CORE_STEP = [200, 300, 400] as const;
+/** Fortschritt je Takt ohne Kern, mit Leuchtkern I, II und mit Glutkern. */
+const CORE_STEP = [200, 300, 400, 500] as const;
 /** Voller Strom bringt so viel vom Grundtempo dazu. */
 export const POWER_BONUS = 0.5;
 /** Leistung eines Dampfgenerators in Megawatt; jede arbeitende Maschine braucht 1 MW. */
@@ -42,10 +42,11 @@ export const CORE_SPEED = CORE_STEP.map((s) => s / CORE_STEP[0]);
 export function machineSeconds(ticks: number, core: number, boost = 1, power = 0): number {
   return (ticks * TICK_MS) / 1000 / ((CORE_SPEED[core] ?? 1) + power) / boost;
 }
-export const MAX_CORE = 2;
-/** Leuchterz für den nächsten Leuchtkern; null ab Kern II. */
-export function coreCost(core: number): number | null {
-  return core === 0 ? 10 : core === 1 ? 25 : null;
+export const MAX_CORE = 3;
+/** Preis des nächsten Kerns: zwei Leuchtkerne, dann der Glutkern; null ab der Höchststufe. */
+const CORE_COST: { item: 'leuchterz' | 'glutstein'; n: number }[] = [{ item: 'leuchterz', n: 10 }, { item: 'leuchterz', n: 25 }, { item: 'glutstein', n: 15 }];
+export function coreCost(core: number): { item: 'leuchterz' | 'glutstein'; n: number } | null {
+  return CORE_COST[core] ?? null;
 }
 /** Maschinen, die einen Leuchtkern aufnehmen; genau diese laufen mit Strom schneller. */
 export const CORE_KINDS: readonly Kind[] = ['mine', 'schmelze', 'werkbank', 'hochofen'];
@@ -77,10 +78,10 @@ export const FORGES: Record<GearKind, { kind: Kind; item: Item; base: number }> 
 };
 
 /** Kosten von Stufe tier auf tier + 1; null ab der Höchststufe. */
-export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number; steel: number } | null {
+export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number; steel: number; glut: number } | null {
   if (tier >= MAX_TIER) return null;
   const f = 1.6 ** (tier - 1);
-  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f), steel: tier >= 3 ? 15 * 2 ** (tier - 3) : 0 };
+  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f), steel: tier >= 3 ? 15 * 2 ** (tier - 3) : 0, glut: tier >= 5 ? 40 * 2 ** (tier - 5) : 0 };
 }
 
 /** Wirkung der Ausrüstung im Einsatz. */
@@ -101,13 +102,13 @@ export function storageUpgradeCost(tier: number): number | null {
 export function storageSteelCost(tier: number): number {
   return tier >= 3 && tier < MAX_STORAGE_TIER ? 20 * 2 ** (tier - 3) : 0;
 }
-/** Kristallerz und Leuchterz kommen nur aus Einsätzen und sind nicht begrenzt. */
-const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz'];
+/** Was nur aus Einsätzen kommt, ist nicht begrenzt. */
+export const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz', 'glutstein'];
 
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, kohle: 0, stahl: 0 });
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, kohle: 0, stahl: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 
@@ -124,7 +125,7 @@ export interface Building {
   progress: number;
   rr: number;
   lastSide: 0 | 1;
-  /** Leuchtkern: 0 keiner, 1 oder 2. */
+  /** Kern: 0 keiner, 1 und 2 Leuchtkern, 3 Glutkern. */
   core: number;
 }
 
@@ -319,7 +320,7 @@ export class Factory {
     if (b.slot) this.stock[b.slot.item]++;
     for (const it of b.inBuf) this.stock[it]++;
     for (const it of b.outBuf) this.stock[it]++;
-    for (let c = 0; c < b.core; c++) this.stock.leuchterz += coreCost(c)!;
+    for (let c = 0; c < b.core; c++) this.stock[coreCost(c)!.item] += coreCost(c)!.n;
     this.forEachTile(b, (i) => { this.grid[i] = 0; });
     this.byId.delete(b.id);
     const g = forgeOf(b.kind);
@@ -331,22 +332,22 @@ export class Factory {
     return true;
   }
 
-  /** Kann in die Maschine auf diesem Feld jetzt ein (weiterer) Leuchtkern? */
+  /** Kann in die Maschine auf diesem Feld jetzt ein (weiterer) Kern? */
   coreStatus(x: number, y: number): CoreCheck {
     const b = this.at(x, y);
     if (!b || !CORE_KINDS.includes(b.kind as Kind)) return { ok: false, reason: 'keineMaschine' };
     const cost = coreCost(b.core);
     if (cost === null) return { ok: false, reason: 'maxStufe' };
-    if (this.stock.leuchterz < cost) return { ok: false, reason: 'zuTeuer' };
+    if (this.stock[cost.item] < cost.n) return { ok: false, reason: 'zuTeuer' };
     return { ok: true };
   }
 
-  /** Setzt einen Leuchtkern ein (Stufe I, dann II); kostet Leuchterz. */
+  /** Setzt den nächsten Kern ein. */
   addCore(x: number, y: number): CoreCheck {
     const c = this.coreStatus(x, y);
     if (!c.ok) return c;
-    const b = this.at(x, y)!;
-    this.stock.leuchterz -= coreCost(b.core)!;
+    const b = this.at(x, y)!, cost = coreCost(b.core)!;
+    this.stock[cost.item] -= cost.n;
     b.core++;
     this.onChange?.();
     return c;
@@ -393,11 +394,12 @@ export class Factory {
     }
     for (const g of ['waffe', 'ruestung'] as GearKind[]) {
       const cost = forgeCost(g, this.tiers[g]);
-      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel) continue;
+      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel || this.stock.glutstein < cost.glut) continue;
       if (!this.all().some((b) => b.kind === FORGES[g].kind)) continue;
       this.pots[g] -= cost.parts;
       this.stock.kristallerz -= cost.crystal;
       this.stock.stahl -= cost.steel;
+      this.stock.glutstein -= cost.glut;
       this.tiers[g]++;
       this.onChange?.();
     }

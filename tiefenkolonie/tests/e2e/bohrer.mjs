@@ -35,7 +35,7 @@ try {
   check((await pos('bohrer1')) === null && (await pos('bohrer2')) === null, 'Ohne Boss 3 kein Bohrer-Knopf');
 
   // 2) Frei, aber Gebiet Ost noch gesperrt: Kamera fährt hin, nichts gewählt
-  await tk(() => { window.__tk.base.give('eisenbarren', 200); window.__tk.base.give('stahl', 60); window.__tk.base.unlockDrills(); });
+  await tk(() => { window.__tk.base.give('eisenbarren', 200); window.__tk.base.give('stahl', 60); window.__tk.base.give('glutstein', 30); window.__tk.base.unlockDrills(); });
   await sleep(150);
   check((await pos('bohrer1')) !== null && (await pos('bohrer2')) !== null, 'Nach Boss 3 und 4 sind beide Knöpfe da');
   await shot('bohrer-knoepfe');

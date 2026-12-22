@@ -6,7 +6,7 @@ import { FactoryHost } from '../src/logic/factoryHost';
 import { deserialize, serialize } from '../src/logic/factorySave';
 import { emptyProgress } from '../src/logic/skills';
 
-const RICH: Stock = { ...START_STOCK, eisenbarren: 1000, stahl: 1000, kristallerz: 100 };
+const RICH: Stock = { ...START_STOCK, eisenbarren: 1000, stahl: 1000, glutstein: 100, kristallerz: 100 };
 const MINUTE = 600;
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 const fresh = () => {
@@ -20,11 +20,11 @@ describe('Bohrer: Freischaltung', () => {
     for (const k of DRILL_KINDS) expect(DRILLS[k].unlockBoss).toBe(DRILLS[k].layer + 2);
   });
 
-  it('bleibt mit den heutigen zwei Bossen gesperrt', () => {
+  it('Bohrer 1 kommt mit dem Glutwurm, Bohrer 2 noch nicht', () => {
     const p = emptyProgress();
     p.bossesBeaten = [1, 2];
     expect(DRILL_KINDS.some((k) => isDrillUnlocked(p, k))).toBe(false);
-    (p.bossesBeaten as number[]).push(3);
+    p.bossesBeaten.push(3);
     expect(isDrillUnlocked(p, 'bohrer1')).toBe(true);
     expect(isDrillUnlocked(p, 'bohrer2')).toBe(false);
   });
@@ -91,7 +91,7 @@ describe('Bohrer: Ertrag', () => {
     expect(g.stock.kristallerz).toBe(100);
     g.tick();
     expect(g.stock.kristallerz).toBe(101);
-    expect(serialize(g).v).toBe(8);
+    expect(serialize(g).v).toBe(9);
   });
 
   it('zwei gleiche Bohrer im Spielstand sind ungültig', () => {

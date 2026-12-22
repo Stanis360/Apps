@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { T } from '../texts/de';
 import { depthMult, ENDLESS } from '../logic/endless';
+import { LAYERS } from '../logic/layers';
 import type { RunScene } from './RunScene';
 import { COLORS, textStyle } from './style';
 
@@ -22,7 +23,7 @@ export class DescendScene extends Phaser.Scene {
     this.add.text(w / 2, 186, T.endless.ask, textStyle(28)).setOrigin(0.5);
     const next = run.depth + 1, m = depthMult(next);
     const num = (x: number) => x.toLocaleString('de-DE', { maximumFractionDigits: 1 });
-    this.card('up', 1, COLORS.player, T.endless.up, T.endless.upDesc(run.securedOre, run.state.glow), () => run.endRun('sieg'));
+    this.card('up', 1, COLORS.player, T.endless.up, T.endless.upDesc(run.securedOre, run.state.glow, T.base.items[LAYERS[run.layer].rare ?? 'leuchterz']), () => run.endRun('sieg'));
     this.card('down', 2, 0xff8a3d, T.endless.down, T.endless.downDesc(next, num(m.hp), num(m.dmg), next >= ENDLESS.twoBossesFrom), () => run.descend());
     this.add.text(w / 2, 545, T.endless.risk, textStyle(20, '#d6c8ff')).setOrigin(0.5);
     this.add.text(w / 2, 585, T.endless.keys, textStyle(18, '#9a8fb8')).setOrigin(0.5);

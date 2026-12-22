@@ -4,7 +4,7 @@ import { T, formatTime } from '../texts/de';
 import { COLORS, textStyle } from './style';
 import { host } from './host';
 import type { ClassId } from '../logic/stats';
-import type { LayerId } from '../logic/layers';
+import { LAYERS, type LayerId } from '../logic/layers';
 import { canFound, pendingStars } from '../logic/prestige';
 import { freePoints, runClassXp } from '../logic/skills';
 
@@ -39,11 +39,11 @@ export class ResultScene extends Phaser.Scene {
     this.add.text(w / 2, 150, T.result[data.outcome], textStyle(data.outcome === 'tod' ? 40 : 64, color)).setOrigin(0.5);
     const classXp = runClassXp(data.level, data.outcome);
     // genau einmal je Einsatz
-    host().creditRun(data.runId, data.ore, { classId: data.classId, xp: classXp }, { glow: data.glow });
+    host().creditRun(data.runId, data.ore, { classId: data.classId, xp: classXp }, { glow: data.glow, rare: LAYERS[data.layer].rare });
     if (data.depth > 0) this.add.text(w / 2, 205, T.endless.result(data.depth, data.newRecord), textStyle(26, '#ff8a3d')).setOrigin(0.5);
     const lines = [T.result.ore(data.ore, data.bonusOre), T.result.time(formatTime(data.timeSec)), T.result.kills(data.kills), T.result.level(data.level)];
     lines.forEach((l, i) => this.add.text(w / 2, 250 + i * 46, l, textStyle(30)).setOrigin(0.5));
-    const credited = data.glow > 0 ? `${T.result.credited(data.ore)} · ${T.result.glow(data.glow)}` : T.result.credited(data.ore);
+    const credited = data.glow > 0 ? `${T.result.credited(data.ore)} · ${T.result.glow(data.glow, T.base.items[LAYERS[data.layer].rare!])}` : T.result.credited(data.ore);
     this.add.text(w / 2, 432, credited, textStyle(24, '#4da6ff')).setOrigin(0.5);
     const p = host().progress;
     this.add.text(w / 2, 470, T.result.classXp(classXp, T.classes[data.classId].name, freePoints(p, data.classId)), textStyle(22, '#ffe14d')).setOrigin(0.5);

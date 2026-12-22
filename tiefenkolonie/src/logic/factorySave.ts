@@ -2,7 +2,7 @@ import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
 import { DRILL_KINDS, isDrill } from './drills';
 import { BUFFER_MAX, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
 
 export interface SavedBuilding {
@@ -18,11 +18,11 @@ export interface SavedBuilding {
   lastSide: 0 | 1;
   core: number;
 }
-export interface SaveV8 { v: 8; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
+export interface SaveV9 { v: 9; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
 
 const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator', ...DRILL_KINDS, 'aufzug'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
-const STOCK_KEYS = [...ITEMS, 'kristallerz', 'leuchterz'];
+const STOCK_KEYS = [...ITEMS, 'kristallerz', 'leuchterz', 'glutstein'];
 /** Was im Eingang und Ausgang je Gebäude liegen darf. */
 const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   mine: { in: [], out: ['eisenerz', 'kupfererz', 'kohle'] },
@@ -32,9 +32,9 @@ const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   kessel: { in: ['kohle'], out: [] },
 };
 
-export function serialize(f: Factory): SaveV8 {
+export function serialize(f: Factory): SaveV9 {
   return {
-    v: 8,
+    v: 9,
     storageTier: f.storageTier,
     unlocked: [...f.unlocked],
     tiers: { ...f.tiers },
@@ -55,7 +55,7 @@ const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100
 /** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
 export function deserialize(map: BaseMap, data: unknown): Factory | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as Partial<Omit<SaveV8, 'v'>> & { v?: number };
+  const d = data as Partial<Omit<SaveV9, 'v'>> & { v?: number };
   if (!isInt(d.v, 1, SAVE_VERSION) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
   const stock = {} as Stock;
   for (const k of STOCK_KEYS) {
@@ -63,6 +63,7 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     if (d.v === 1 && k === 'waffenteil' && n === undefined) n = 0;
     if (d.v < 3 && k === 'leuchterz' && n === undefined) n = 0;
     if (d.v < 6 && (k === 'kohle' || k === 'stahl') && n === undefined) n = 0;
+    if (d.v < 9 && k === 'glutstein' && n === undefined) n = 0;
     if (!isInt(n)) return null;
     stock[k as keyof Stock] = n;
   }

@@ -165,6 +165,68 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.splitterflieger).fillTriangle(11, 11, 18, 6, 22, 11).fillTriangle(11, 11, 18, 16, 22, 11);
     });
 
+    // Schicht 3: 0 Boden, 1 Boden mit Flecken, 2 Wand, 3 unter der Lava
+    tex('tilesGlut', TILE * 4, TILE, (g) => {
+      g.fillStyle(0x57393a).fillRect(0, 0, TILE * 4, TILE);
+      g.fillStyle(0x674541).fillEllipse(TILE + 9, 10, 11, 7).fillEllipse(TILE + 22, 23, 9, 6);
+      g.fillStyle(0x452b2f).fillEllipse(TILE + 24, 8, 7, 4);
+      g.fillStyle(0x1a0d10).fillRect(TILE * 2, 0, TILE, TILE);
+      g.fillStyle(0x3a2024).fillRect(TILE * 2 + 3, 3, TILE - 6, 10);
+    });
+    tex('geysir', 52, 52, (g) => {
+      g.fillStyle(ink).fillCircle(26, 26, 24);
+      g.fillStyle(0x7d5a52).fillCircle(26, 26, 21);
+      g.fillStyle(0x94706a).fillEllipse(20, 15, 14, 7);
+      g.fillStyle(ink).fillCircle(26, 26, 14);
+      g.fillStyle(0xd93a10).fillCircle(26, 26, 11);
+      g.fillStyle(0xffb03a).fillCircle(27, 27, 5);
+    });
+    // Glutkäfer, Springer und Wurm schauen nach rechts
+    tex('glutkaefer', 48, 44, (g) => {
+      g.lineStyle(4, ink);
+      for (const x of [13, 21, 29]) g.lineBetween(x - 4, 2, x + 2, 42).lineBetween(x + 2, 2, x - 4, 42);
+      g.fillStyle(ink).fillCircle(35, 22, 12).fillEllipse(20, 22, 38, 34);
+      g.fillStyle(0x7a3a2a).fillCircle(35, 22, 9);
+      g.fillStyle(0x4a2a2c).fillEllipse(20, 22, 31, 27);
+      g.lineStyle(3, 0xff8a2b).lineBetween(6, 22, 32, 22);
+      for (const x of [13, 24]) g.lineBetween(x, 22, x - 6, 12).lineBetween(x, 22, x - 6, 32);
+      g.fillStyle(0xffd24a).fillCircle(39, 17, 3).fillCircle(39, 27, 3);
+    });
+    tex('springer', 48, 52, (g) => {
+      g.lineStyle(5, ink);
+      for (const s of [-1, 1]) g.lineBetween(20, 26 + s * 6, 8, 26 + s * 20).lineBetween(8, 26 + s * 20, 31, 26 + s * 23).lineBetween(28, 26 + s * 6, 39, 26 + s * 15);
+      g.fillStyle(ink).fillEllipse(24, 26, 36, 24);
+      g.fillStyle(0xe8431f).fillEllipse(24, 26, 30, 18);
+      g.fillStyle(0xffb03a).fillEllipse(18, 26, 14, 7);
+      g.fillStyle(ink).fillCircle(33, 20, 6).fillCircle(33, 32, 6);
+      g.fillStyle(0xffe9a8).fillCircle(33, 20, 3.5).fillCircle(33, 32, 3.5);
+    });
+    tex('wurmloch', 124, 116, (g) => {
+      for (let i = 0; i < 11; i++) {
+        const a = (i / 11) * Math.PI * 2, x = 62 + Math.cos(a) * 48, y = 58 + Math.sin(a) * 43, r = 9 + (i % 3) * 2;
+        g.fillStyle(ink).fillCircle(x, y, r + 3).fillStyle(0x7d5a52).fillCircle(x, y, r);
+      }
+      g.fillStyle(ink).fillEllipse(62, 58, 92, 84);
+      g.fillStyle(0xd93a10, 0.35).fillEllipse(62, 62, 70, 60);
+    });
+    tex('glutwurm', 124, 124, (g) => {
+      for (let i = 4; i >= 0; i--) {
+        const r = 26 + (4 - i) * 1.8, x = 62 - i * 9;
+        g.fillStyle(ink).fillCircle(x, 62, r + 3).fillStyle(i % 2 ? 0xff7a2b : 0xb8330f).fillCircle(x, 62, r);
+      }
+      for (const s of [-1, 1]) g.fillStyle(ink).fillTriangle(80, 62 + s * 34, 120, 62 + s * 20, 92, 62 + s * 12);
+      g.fillStyle(ink).fillCircle(74, 62, 37).fillStyle(0xd8451a).fillCircle(74, 62, 33);
+      g.fillStyle(0xff7a2b).fillEllipse(60, 46, 16, 9);
+      g.fillStyle(ink).fillCircle(83, 62, 23).fillStyle(0x3a0f10).fillCircle(83, 62, 20);
+      g.fillStyle(0xffe9c8);
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2, p = (r: number, d: number) => [83 + Math.cos(a + d) * r, 62 + Math.sin(a + d) * r] as const;
+        g.fillTriangle(...p(20, -0.27), ...p(20, 0.27), ...p(10, 0));
+      }
+      g.fillStyle(0xffb03a).fillCircle(83, 62, 6);
+      for (const s of [-1, 1]) g.fillStyle(ink).fillCircle(58, 62 + s * 21, 8).fillStyle(0xffd24a).fillCircle(58, 62 + s * 21, 5);
+    });
+
     tex('warnung', 44, 40, (g) => {
       g.fillStyle(ink).fillTriangle(22, 0, 44, 40, 0, 40);
       g.fillStyle(COLORS.warning).fillTriangle(22, 6, 39, 36, 5, 36);
@@ -389,6 +451,12 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xffffff).fillRect(6, 7, 2, 3);
     });
 
+    tex('glutkern', 18, 20, (g) => {
+      g.fillStyle(ink).fillTriangle(9, 0, 0, 10, 18, 10).fillTriangle(0, 10, 18, 10, 9, 20);
+      g.fillStyle(0xff7a2b).fillTriangle(9, 3, 3, 10, 15, 10).fillTriangle(3, 10, 15, 10, 9, 17);
+      g.fillStyle(0xffe14d).fillRect(7, 7, 3, 4);
+    });
+
     const item = (key: string, draw: (g: Phaser.GameObjects.Graphics) => void) => tex(key, 18, 18, draw);
     item('i-kohle', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(COLORS.coal).fillCircle(9, 9, 6.5); g.fillStyle(0x8a8aa0).fillCircle(7, 7, 1.5); });
     item('i-stahl', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(COLORS.steel).fillRoundedRect(3, 6, 12, 6, 2); g.fillStyle(0xffffff).fillRect(4, 7, 6, 1.5); });
@@ -398,6 +466,7 @@ export class BootScene extends Phaser.Scene {
     item('i-kupferbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xff9a4d).fillRoundedRect(3, 6, 12, 6, 2); });
     item('i-waffenteil', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(0xd9d9e8).fillCircle(9, 9, 6.5); g.fillStyle(ink).fillCircle(9, 9, 2.5); g.fillRect(8, 0, 2, 5).fillRect(8, 13, 2, 5).fillRect(0, 8, 5, 2).fillRect(13, 8, 5, 2); });
     item('i-leuchterz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(0x7ff0ff).fillTriangle(9, 3, 4, 11, 14, 11).fillTriangle(4, 10, 14, 10, 9, 15); });
+    item('i-glutstein', (g) => { g.fillStyle(ink).fillCircle(9, 9, 9); g.fillStyle(0xd93a10).fillCircle(9, 9, 6.5); g.fillStyle(0xffb03a).fillTriangle(5, 12, 10, 4, 13, 12); });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
 
     this.scene.start('base');

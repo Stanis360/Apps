@@ -42,7 +42,7 @@ export class Spawner {
       this.acc -= wave.intervalMs;
       for (let i = 0; i < wave.perSpawn * L.spawnMult && room > 0; i++, room--) {
         if (p >= L.panzerFrom && this.rng() < L.panzerShare) out.push('panzerkaefer');
-        else out.push(this.rng() < wave.spuckerChance ? 'spucker' : 'schwaermer');
+        else out.push(this.extra(p) ?? (this.rng() < wave.spuckerChance ? 'spucker' : 'schwaermer'));
       }
     }
     if (!this.bossSpawned && tSec >= this.runSec) {
@@ -50,6 +50,15 @@ export class Spawner {
       out.push(...this.bosses);
     }
     return out;
+  }
+
+  /** Besondere Gegner der Schicht, sonst null. */
+  private extra(p: number): EnemyKind | null {
+    const list = LAYERS[this.layer].extra.filter((x) => p >= x.from);
+    if (!list.length) return null;
+    let r = this.rng();
+    for (const x of list) if ((r -= x.share) < 0) return x.kind;
+    return null;
   }
 
   /** 0 oder die Größe eines Splitterflieger-Schwarms, der jetzt fällig ist. Bei vollem Limit wartet der Schwarm. */

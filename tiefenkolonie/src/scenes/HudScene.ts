@@ -62,7 +62,7 @@ export class HudScene extends Phaser.Scene {
     this.levelText.setText(T.hud.level(s.xp.level));
     this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}${run.shield > 0 ? T.hud.shield(Math.ceil(run.shield)) : ''}`).setPosition(30, 66);
     // Leuchterz nur in Schichten, die es geben
-    this.oreText.setText(LAYERS[run.layer].glowPerVein > 0 ? T.hud.oreAndGlow(s.ore, s.glow) : T.hud.ore(s.ore));
+    this.oreText.setText(LAYERS[run.layer].glowPerVein > 0 ? T.hud.oreAndGlow(s.ore, s.glow, T.base.items[LAYERS[run.layer].rare!]) : T.hud.ore(s.ore));
     // Dash-Ring: füllt sich während der Abklingzeit
     const fr = run.dash.readyFrac;
     g.fillStyle(COLORS.ink).fillCircle(282, 77, 15);
@@ -83,7 +83,7 @@ export class HudScene extends Phaser.Scene {
       t.setVisible(!!boss);
       if (!boss) return;
       const cx = w / 2 + (bosses.length > 1 ? (i - 0.5) * (bw + 16) : 0);
-      t.setText((boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss) + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
+      t.setText(T.hud.bosses[boss.kind as keyof typeof T.hud.bosses] + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
       g.fillStyle(COLORS.ink).fillRoundedRect(cx - bw / 2, 40, bw, 34, 10);
       g.fillStyle(COLORS.boss).fillRoundedRect(cx - bw / 2 + 4, 44, (bw - 8) * Math.max(0, boss.hp / boss.maxHp), 26, 8);
     });

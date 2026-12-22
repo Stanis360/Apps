@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createBaseMap, tileIndex } from '../src/logic/baseMap';
 import { Factory, mineOre, type Dir, type Stock } from '../src/logic/factory';
 
-const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, kohle: 0, stahl: 0 };
+const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, kohle: 0, stahl: 0 };
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 const line = (f: Factory, x0: number, x1: number, y: number, dir: Dir = 0) => {
   for (let x = x0; x <= x1; x++) expect(f.place('band', x, y, dir).ok).toBe(true);

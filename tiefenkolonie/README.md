@@ -2,7 +2,7 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Einsatz und Fabrik spielbar und verbunden.** Sieben Klassen (Soldat, Ingenieur, Geologe, Tank, ab der ersten neuen Kolonie der Käferzähmer, ab der zweiten der Brenner, ab der dritten der Blitzwerfer) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Sieben Klassen (Soldat, Ingenieur, Geologe, Tank, ab der ersten neuen Kolonie der Käferzähmer, ab der zweiten der Brenner, ab der dritten der Blitzwerfer) mit eigenen Boni und Skillbäumen, drei Schichten mit zufälligen Höhlen, sieben Gegnerarten und drei Bosse (Brutmutter, Kristallkönigin, Glutwurm).
 
 ## Steuerung
 
@@ -11,7 +11,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
 | 1 – 7 im Menü | Klasse wählen |
 | K im Menü | Skillbaum der gewählten Klasse |
-| S im Menü | Schicht wechseln (sobald Schicht 2 frei ist) |
+| S im Menü | Schicht wechseln (sobald eine weitere frei ist) |
 | G im Menü | Gefahrenstufe wechseln (ab der zweiten Kolonie) |
 | P in der Basis | Sternenbaum und neue Kolonie |
 | Leertaste | Dash: kurzer Sprung, dabei unverwundbar (alle 6 Sekunden) |
@@ -43,7 +43,14 @@ Jeder Einsatz bekommt eine neue, zufällige Höhle. Regeln: alles verbunden, fre
   - **Panzerkäfer:** langsam und zäh. Schüsse von vorne (Gewehr, Drohnen, Geschütze) machen nur halben Schaden, also von der Seite oder von hinten treffen. Granaten, Laser, Dornen und Schulterstoß wirken voll.
   - **Splitterflieger:** Schwärme aus 5–8, fliegen über Wände. Ein blinkendes Warnzeichen am Bildrand zeigt 1 Sekunde vorher, woher sie kommen.
   - **Boss Kristallkönigin:** lässt alle 8 Sekunden Säulen um dich wachsen (Risse im Boden warnen 1 Sekunde vorher, nach 10 Sekunden zerfallen sie). Alle 5 Sekunden zielt sie mit einer roten Linie und schießt dann einen breiten Strahl: seitlich ausweichen oder dashen.
-  - **Leuchterz:** 2 je abgebauter Ader, 15 von der Königin. Kommt ins Lager und wird später für Module gebraucht.
+  - **Leuchterz:** 2 je abgebauter Ader, 15 von der Königin. Kommt ins Lager und wird für Leuchtkerne und Eck-Gebiete gebraucht.
+- **Schicht 3 · Die Glutkammern:** wird frei, sobald die Kristallkönigin einmal besiegt ist. Größte Höhle (96 × 64). Gegner mit doppeltem Leben, 2,2-fachem Schaden und 1,6-facher Erfahrung. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-schicht3-design.md`, Regeln in `src/logic/glut.ts`, Darstellung in `src/scenes/GlutCave.ts`.
+  - **Lavaseen:** 15 Schaden pro Sekunde für dich. Gegner laufen außen herum, Schüsse fliegen darüber.
+  - **Geysire:** brechen alle 7 Sekunden aus (1 Sekunde Warnung). 25 Schaden für dich, 120 für Gegner.
+  - **Glutkäfer:** zäh, hinterlässt beim Sterben 4 Sekunden lang eine Lavapfütze, die auch Gegner verbrennt.
+  - **Magmaspringer:** springt dorthin, wo du beim Absprung stehst. In der Luft trifft ihn nichts.
+  - **Boss Glutwurm:** gräbt sich unter dir durch und bricht nach 1 Sekunde Warnung aus. Taucht er neben einem Geysir auf, ist er 3 Sekunden benommen und nimmt doppelten Schaden.
+  - **Glutstein:** 2 je abgebauter Ader, 15 vom Wurm. Für Waffe und Rüstung ab Stufe 6 und für Glutkerne.
 
 ## Basis und Fabrik
 
@@ -61,14 +68,14 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 | Esc | Auswahl aufheben |
 
 - **Kette:** Bohrmine → Schmelze → Barren. Werkbank: 2 Eisenbarren + 1 Kupferbarren → Waffenteil. Eisen und Kupfer am besten auf **getrennten Bändern** zuführen: Auf einem gemischten Band kann die Werkbank festlaufen (die Info beim Darüberfahren sagt es dann).
-- **Schmieden:** Die Waffenschmiede sammelt Waffenteile (vom Band und aus dem Lager), die Rüstungsschmiede Eisenbarren (nur vom Band). Ist genug da und liegt genug **Kristallerz** im Lager, steigt die Stufe (bis 5): Waffe +20 % Schaden der Hauptwaffe, Rüstung +20 Leben je Stufe.
-- **Lager-Grenze:** Erz, Barren und Waffenteile haben je Sorte eine Grenze. Ist eine Sorte voll, staut das Band vor dem Lager. Kristallerz und Leuchterz sind unbegrenzt. Lager-Stufen (ohne Bauauswahl aufs Lager klicken): 100 / 200 / 400 / 800 / 1600 je Sorte für 20 / 40 / 80 / 160 Kristallerz. Die Stufe gilt für alle Lager zusammen. Was schon über der Grenze liegt, bleibt erhalten.
+- **Schmieden:** Die Waffenschmiede sammelt Waffenteile (vom Band und aus dem Lager), die Rüstungsschmiede Eisenbarren (nur vom Band). Ist genug da und liegt genug **Kristallerz** im Lager, steigt die Stufe (bis 7; Stufe 6 und 7 kosten dazu 40 und 80 Glutstein): Waffe +20 % Schaden der Hauptwaffe, Rüstung +20 Leben je Stufe.
+- **Lager-Grenze:** Erz, Barren und Waffenteile haben je Sorte eine Grenze. Ist eine Sorte voll, staut das Band vor dem Lager. Kristallerz, Leuchterz und Glutstein sind unbegrenzt. Lager-Stufen (ohne Bauauswahl aufs Lager klicken): 100 / 200 / 400 / 800 / 1600 je Sorte für 20 / 40 / 80 / 160 Kristallerz. Die Stufe gilt für alle Lager zusammen. Was schon über der Grenze liegt, bleibt erhalten.
 - **Kohle und Stahl:** Im Gebiet West liegt ein Kohlefeld (6 × 6). Der Hochofen (Taste 8, 30 Eisenbarren + 10 Kupferbarren) macht aus 1 Eisenbarren + 1 Kohle in 4 s einen Stahl. Stahl brauchen Waffe und Rüstung ab Stufe 4 (15, dann 30) und das Lager für Stufe 4 und 5 (20 und 40). Spielstand Version 6, ältere Stände laden mit 0 Kohle und Stahl.
-- **Leuchtkerne:** Ohne Bauauswahl auf Bohrmine, Schmelze, Werkbank oder Hochofen klicken und bestätigen. Kern I kostet 10 Leuchterz (50 % schneller), Kern II weitere 25 (doppelt so schnell). Die Maschine glüht türkis, je Stufe ein Kristall. Abriss gibt das Leuchterz zurück. Spielstand Version 7.
+- **Leuchtkerne:** Ohne Bauauswahl auf Bohrmine, Schmelze, Werkbank oder Hochofen klicken und bestätigen. Kern I kostet 10 Leuchterz (50 % schneller), Kern II weitere 25 (doppelt so schnell). Die Maschine glüht türkis, je Stufe ein Kristall. Kern III (Glutkern) kostet weitere 15 Glutstein (2,5-mal so schnell). Abriss gibt alles zurück. Spielstand Version 7, mit Glutstein Version 9.
 - **Strom:** Kohlemine → Heizkessel (Taste 9) → Dampfgeneratoren (Taste 0). Ein Heizkessel macht Dampf für 2 Dampfgeneratoren, die mit einer Kante an ihm stehen müssen. Jeder liefert 6 MW, jede arbeitende Bohrmine, Schmelze, Werkbank und jeder Hochofen braucht 1 MW. Der Strom verteilt sich ohne Kabel. Voll versorgt laufen Maschinen 50 % (vom Grundtempo) schneller, bei Mangel anteilig weniger, ohne Strom normal. Ein voll ausgelasteter Kessel verbrennt 1 Kohle in 2 s, sonst nur nach Bedarf. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-strom-design.md`. Spielstand Version 8.
 - **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist der Platz für die Bohrer.
 - **Kristallerz** kommt aus Einsätzen: Die Erz-Beute landet als Kristallerz im Lager (bei Tod die Hälfte). Später holen es auch Bohrer.
-- **Bohrer für alte Schichten:** Boss 3 gibt den Bohrer für Schicht 1 frei (2 Kristallerz pro Minute, 40 Eisenbarren + 20 Stahl), Boss 4 den für Schicht 2 (1 Leuchterz pro Minute, 80 Eisenbarren + 40 Stahl). Schicht 3 und 4 gibt es noch nicht, die Bohrer sind also noch gesperrt. Je Schicht ein Bohrer, nur im Gebiet Ost, ohne Band und Strom. Zählt nicht für Sterne. Regeln in `src/logic/drills.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-bohrer-design.md`.
+- **Bohrer für alte Schichten:** Boss 3 gibt den Bohrer für Schicht 1 frei (2 Kristallerz pro Minute, 40 Eisenbarren + 20 Stahl + 30 Glutstein), Boss 4 den für Schicht 2 (1 Leuchterz pro Minute, 80 Eisenbarren + 40 Stahl). Boss 3 ist der Glutwurm. Schicht 4 gibt es noch nicht, der zweite Bohrer ist also noch gesperrt. Je Schicht ein Bohrer, nur im Gebiet Ost, ohne Band und Strom. Zählt nicht für Sterne. Regeln in `src/logic/drills.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-bohrer-design.md`.
 - Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
 - Der Spielstand (Fabrik, Klassen-Erfahrung, Skillbäume) wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).
 
@@ -77,7 +84,7 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-prestige-design.md`.
 
 - **Neu gründen:** Knopf „Neue Kolonie“ in der Basis. Geht, sobald in dieser Kolonie die Kristallkönigin besiegt ist. Bringt 1 Stern je 100 Kristallerz, das in dieser Kolonie aus Einsätzen kam.
-- **Weg:** Gebäude, Leuchtkerne, Lager, alle Stufen, Gebiete. **Bleibt:** Sterne und Boni, Klassen-Erfahrung, Skillbäume, Schicht 2.
+- **Weg:** Gebäude, Leuchtkerne, Lager, alle Stufen, Gebiete. **Bleibt:** Sterne und Boni, Klassen-Erfahrung, Skillbäume, freie Schichten.
 - **Sternenbaum:** 9 dauerhafte Boni in drei Spalten (1, 2 und 3 Sterne), dazu Sternenkraft ohne Obergrenze (3 Sterne: +5 % Schaden und Startleben). Start-Boni wirken beim Kauf sofort.
 - **Gefahrenstufen:** Jede Gründung macht eine Stufe frei. Je Stufe haben Gegner +25 % Leben und +15 % Schaden, dafür gibt es +25 % Kristallerz. Leuchterz bleibt gleich.
 - Alte Spielstände: Das bisher verdiente Kristallerz wird aus Lager, Stufen und Gebieten zurückgerechnet. Gespeichert unter `tiefenkolonie.prestige`.
@@ -87,7 +94,7 @@ Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-prestige-design.md`.
 Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-endlos-design.md`. Regeln in `src/logic/endless.ts`.
 
 - **Frei**, sobald die Kristallkönigin einmal besiegt ist. Dann kommt nach jedem Boss die Frage: Beute sichern oder tiefer fahren.
-- **Je Tiefe:** neue Höhle, 3 Minuten, dann der Boss. Gegner haben je Tiefe 1,5-faches Leben und 1,2-fachen Schaden, malgenommen und zusätzlich zur Gefahrenstufe. Ab Tiefe 5 kommen beide Bosse. Lebt ein Boss dort länger als 1 Minute, wird er alle 20 Sekunden wütender (Schaden × 1,4, etwas schneller).
+- **Je Tiefe:** neue Höhle, 3 Minuten, dann der Boss. Gegner haben je Tiefe 1,5-faches Leben und 1,2-fachen Schaden, malgenommen und zusätzlich zur Gefahrenstufe. Ab Tiefe 5 kommen zwei Bosse: der eigene und die Kristallkönigin (in Schicht 2 die Brutmutter). Lebt ein Boss dort länger als 1 Minute, wird er alle 20 Sekunden wütender (Schaden × 1,4, etwas schneller).
 - Level, Karten, Leben, Beute, Schild und Käferrudel kommen mit, Geschütze nicht. Wer stirbt, verliert die Hälfte der ganzen Beute.
 - Besiegte Bosse und Rekorde (je Klasse und Schicht, im Menü auf der Klassenkarte) zählen sofort. Gespeichert unter `tiefenkolonie.endlos`.
 
@@ -103,6 +110,7 @@ npm run smoke:boni  # Durchlauf nur für die Klassen-Boni
 npm run smoke:zaehmer   # kurzer Durchlauf nur für den Käferzähmer
 npm run smoke:endlos    # Durchlauf nur für den Endlosmodus
 npm run smoke:brenner   # kurzer Durchlauf nur für den Brenner
+npm run smoke:glut      # Durchlauf nur für Schicht 3
 npm run smoke:blitz     # kurzer Durchlauf nur für den Blitzwerfer
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
 npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer
@@ -110,6 +118,6 @@ npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```
 
-Test-Parameter (nur zusammen mit `?test=1`): `&seed=123` erzeugt eine feste Höhle, `&schicht=2` startet direkt in Schicht 2.
+Test-Parameter (nur zusammen mit `?test=1`): `&seed=123` erzeugt eine feste Höhle, `&schicht=2` oder `&schicht=3` startet direkt in dieser Schicht.
 
 Spielregeln liegen ohne Phaser in `src/logic/` (getestet), die Darstellung in `src/scenes/`, alle Texte in `src/texts/de.ts`.

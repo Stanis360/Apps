@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { BALANCE } from '../logic/balance';
 import { boltDamage, boltInterval, hopRange, isSurge, jumpCount, strikesTwice, traceChain, type Point } from '../logic/lightning';
-import { segmentClear } from '../logic/flowfield';
+import { shotClear } from '../logic/flowfield';
 import { isBossKind } from '../logic/layers';
 import { weaponDamageMult } from '../logic/stats';
 import { T } from '../texts/de';
@@ -37,7 +37,7 @@ export class LightningGun {
   /** Sekunden, die der Ableiter noch steht. */
   get rodLeft() { return this.rod ? Math.max(0, this.rod.until - this.now) : 0; }
 
-  private sees = (a: Point, b: Point) => segmentClear(this.run.map, a, b, 2);
+  private sees = (a: Point, b: Point) => shotClear(this.run.map, a, b, 2);
 
   /** Blitzableiter (Taste T) an der eigenen Stelle aufstellen. */
   placeRod() {

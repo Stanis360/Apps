@@ -16,7 +16,7 @@ export interface DrillDef {
 
 /** Bohrer für tiefere Schichten sind weitere Einträge. Ihr Ertrag zählt nicht für Sterne. */
 export const DRILLS: Record<DrillKind, DrillDef> = {
-  bohrer1: { layer: 1, unlockBoss: 3, item: 'kristallerz', perMin: 2, cost: { eisenbarren: 40, stahl: 20 } },
+  bohrer1: { layer: 1, unlockBoss: 3, item: 'kristallerz', perMin: 2, cost: { eisenbarren: 40, stahl: 20, glutstein: 30 } },
   bohrer2: { layer: 2, unlockBoss: 4, item: 'leuchterz', perMin: 1, cost: { eisenbarren: 80, stahl: 40 } },
 };
 export const DRILL_KINDS = Object.keys(DRILLS) as DrillKind[];

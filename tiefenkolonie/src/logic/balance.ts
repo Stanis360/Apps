@@ -18,6 +18,18 @@ export const BALANCE = {
     pillarIntervalMs: 8000, pillarMin: 3, pillarMax: 4, pillarWarnMs: 1000, pillarLifeMs: 10000,
     beamIntervalMs: 5000, beamAimMs: 1000, beamDamage: 35, beamHalfWidth: 18, beamLen: 900,
   },
+  /** Schicht 3. Lava und Geysire: Schaden am Spieler je Sekunde bzw. Ausbruch; Schaden an Gegnern wächst mit Gefahr und Tiefe mit. */
+  lava: { dps: 15 },
+  geysir: { everySec: 7, warnSec: 1, radius: 80, playerDamage: 25, enemyDamage: 120 },
+  pfuetze: { sec: 4, radius: 46, playerDps: 10, enemyDps: 30, tickMs: 500, max: 60 },
+  glutkaefer: { hp: 60, speed: 55, contactDps: 10, xp: 3 },
+  springer: { hp: 30, speed: 80, contactDps: 6, xp: 3, range: 270, everySec: 3, crouchSec: 0.3, flightSec: 0.5, radius: 45, damage: 14 },
+  glutwurm: {
+    hp: 8750, speed: 230, contactDps: 25, xp: 0, oreDrop: 50, glowDrop: 15,
+    digMinSec: 2.4, digMaxSec: 6, warnSec: 1, upSec: 4, burstRadius: 75, burstDamage: 30,
+    geyserRange: 115, dazeSec: 3, dazeDamage: 2,
+    spitEverySec: 1.5, spitCount: 3, spitFlightSec: 0.9, spitRadius: 40, spitDamage: 12, spitSpread: 110,
+  },
   classes: {
     soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },

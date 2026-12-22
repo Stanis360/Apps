@@ -6,7 +6,7 @@
 
 1. Frei, sobald die Kristallkönigin einmal besiegt ist. Das bleibt nach einer Neugründung so.
 2. Nach jedem Boss, in beiden Schichten: „Beute sichern“ oder „Tiefer fahren“.
-3. Je Tiefe eine neue Zufallshöhle mit vollen Adern, 3 Minuten, dann der Boss der Schicht. Ab Tiefe 5 kommen Brutmutter und Kristallkönigin zusammen; erst wenn beide besiegt sind, geht es weiter.
+3. Je Tiefe eine neue Zufallshöhle mit vollen Adern, 3 Minuten, dann der Boss der Schicht. Ab Tiefe 5 kommen Brutmutter und Kristallkönigin zusammen (in Schicht 3 Glutwurm und Kristallkönigin); erst wenn beide besiegt sind, geht es weiter.
 4. Fliehen geht jederzeit am Aufzug.
 
 ## Werte

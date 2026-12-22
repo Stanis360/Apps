@@ -11,7 +11,7 @@
 
 | Bohrer | frei nach | Kosten | Ertrag |
 |---|---|---|---|
-| Schicht 1 | Boss 3 | 40 Eisenbarren, 20 Stahl | 2 Kristallerz pro Minute |
+| Schicht 1 | Boss 3 (Glutwurm) | 40 Eisenbarren, 20 Stahl, 30 Glutstein | 2 Kristallerz pro Minute |
 | Schicht 2 | Boss 4 | 80 Eisenbarren, 40 Stahl | 1 Leuchterz pro Minute |
 
 - Je Schicht ein Bohrer, 2 × 2 Felder, nur im Gebiet Ost. Der Knopf rechts oben erscheint, wenn ein Bohrer frei und noch nicht gebaut ist. Er fährt die Kamera nach Ost.
@@ -27,6 +27,6 @@
 ## Technik
 
 - `src/logic/drills.ts`: eine Tabelle, weitere Bohrer sind neue Einträge.
-- Die Freischaltung liest `bossesBeaten` (3, 4). Bis es Schicht 3 gibt, bleibt alles gesperrt.
-- Spielstand bleibt Version 8. Code ohne Bohrer kann aber keinen Stand laden, in dem einer steht.
-- Mit Schicht 3 kommen laut deren Entwurf 30 Glutstein zu den Kosten von Bohrer 1 dazu.
+- Die Freischaltung liest `bossesBeaten` (3, 4). Bis es Schicht 4 gibt, bleibt Bohrer 2 gesperrt.
+- Kein eigener Schritt in der Spielstand-Version (seit Schicht 3 ist es Version 9). Code ohne Bohrer kann aber keinen Stand laden, in dem einer steht.
+- Die 30 Glutstein kamen mit Schicht 3 dazu.
