@@ -1,8 +1,8 @@
 # Kernwerk
 
-Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du landest auf einem Planeten, baust eine Fabrik und bohrst einen Schacht bis zum Kern. Konzept: `docs/superpowers/specs/2026-12-22-kernwerk-design.md`.
+Fabrikspiel in 3D für den PC-Browser, in Richtung Dyson Sphere Program. Du landest auf einem runden Planeten, baust rundherum eine Fabrik und bohrst einen Schacht bis zum Kern. Konzept: `docs/superpowers/specs/2026-12-22-kernwerk-design.md`, Umbau auf 3D: `docs/superpowers/specs/2026-12-22-kernwerk-3d-design.md`.
 
-**Stand: spielbar mit vier Planeten, Sternenkarte und Sternentor.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Alle Planeten laufen gleichzeitig. Zwei Bäume (52 Forschungen je Planet, 39 davon gelten überall; 12 Maschinen mit je zehn Leistungsstufen), 10 Bauteile, 20 freiwillige Meilensteine, danach endlos durch neue Sonnensysteme. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern nach etwa 35 Minuten Spielzeit.
+**Stand: spielbar mit vier Planeten, Sternenkarte und Sternentor.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Alle Planeten laufen gleichzeitig. Zwei Bäume (52 Forschungen je Planet, 39 davon gelten überall; 12 Maschinen mit je zehn Leistungsstufen), 10 Bauteile, 25 freiwillige Meilensteine, danach endlos durch neue Sonnensysteme. Jeder Planet hat 300 × 68 Felder. Berge lassen sich abtragen (bringt Gestein), Wasser, Lava und Treibsand mit Beton schließen (kostet Gestein). Zehn Wracks liegen verstreut, ab und zu schlägt ein Meteorit ein. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern nach etwa 35 Minuten Spielzeit.
 
 ## Steuerung
 
@@ -15,25 +15,38 @@ Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du land
 | Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen, auch direkt von einer Maschine aus |
 | Rechtsklick (mit Auswahl) oder X | abreißen, Kosten kommen voll zurück |
 | R | Band, Tunnel oder Filter drehen |
-| Ziehen / WASD / Pfeiltasten | Karte verschieben |
-| Mausrad | Zoom |
+| Ziehen / WASD / Pfeiltasten | Planet drehen |
+| Rechte Maustaste ziehen | Blick drehen und neigen |
+| Mausrad | Zoom, von ganz nah bis zum ganzen Planeten |
+| N / H | ganzer Planet / zurück zur Landekapsel |
+| O | Einstellungen: Stil, Qualität, Geräusche, Musik |
+| U | Fotomodus ohne Tafeln |
 | Leertaste | Pause |
 | Esc | Auswahl aufheben |
 
 Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom.
 
-`?tempo=20` hinter der Adresse beschleunigt das Spiel zum Testen.
+Beim ersten Start steht die Qualität auf Automatisch: Ruckelt das Bild, geht sie eine Stufe hinunter. Ohne WebGL 2 zeigt die Seite einen Hinweis.
+
+`?tempo=20` hinter der Adresse beschleunigt das Spiel zum Testen, `?halt` hält die Schleife an (dann zeichnet `kernwerk.schritt(ms)` ein Bild).
 
 ## Aufbau
 
 - `src/daten.ts`: alle Zahlen und Texte
 - `src/forschung.ts`, `src/meilensteine.ts`: beide Bäume, alle Kosten und Wirkungen, Meilensteine
 - `src/karte.ts`, `src/fabrik.ts` (ein Planet), `src/reise.ts` (alle Planeten, Flug, Fracht, Boni, Sternentor), `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
-- `src/figuren.ts`, `src/gebaeudebilder.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`, `src/ansicht.ts`: Zeichnung
+- `src/welt/`: alles in 3D mit three.js
+  - `buehne.ts`: Bild, Umgebungsschatten, Leuchten, die drei Stile; `kamera.ts`: Blick rund um den Planeten
+  - `gelaende.ts`, `stoff.ts`, `himmel.ts`, `texturen.ts`: Boden, Wasser, Licht nach Ort auf der Kugel, Luft
+  - `former.ts`, `modelle.ts`, `natur.ts`: Gebäude, Waren und Zierde, aus Grundkörpern gebaut, mit Animation
+  - `ansicht.ts`, `schar.ts`, `effekte.ts`: Bild eines Planeten samt Fabrik; `weltall.ts`: Startbildschirm, Sternenkarte, Kernansicht; `fotos.ts`: Bilder für Bauleiste und Forschung
+- `src/texturen/`: Kacheln, erzeugt von `werkzeug/texturen.py` (braucht numpy, scipy, pillow)
+- `src/ton.ts`: Geräusche und Musik, im Browser erzeugt; `src/uebersicht.ts`: kleine Karte; `src/einstellungen.ts`
+- `src/figuren.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`: gezeichnete Symbole und das Bullauge
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
 - `src/sternenkarte.ts`: Vollbild mit Planeten und Sternentor
 - `src/main.ts`: Bedienung und Spielschleife
 
 ## Befehle
 
-`npm run dev` startet lokal, `npm test` prüft die Regeln. `npm run build:artifact` baut die Fassung für den Link, danach spielt `npm run smoke` sie mit echter Maus im Browser an.
+`npm run dev` startet lokal, `npm test` prüft die Regeln. `npm run build:artifact` baut die Fassung für den Link, danach spielt `npm run smoke` sie mit echter Maus im Browser an, in vier Teilen zugleich (einzeln: `npm run smoke -- eis`).

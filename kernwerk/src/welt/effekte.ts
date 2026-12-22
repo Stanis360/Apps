@@ -100,7 +100,7 @@ export class Wetter {
           vec3 r = (s - vec3(.5, .02, .5)) * b; vec3 w = uMitte + uOst * r.x + uAuf * (r.y - (r.x * r.x + r.z * r.z) / 95.) + uSued * r.z;
           vec4 p = viewMatrix * vec4(w, 1.); gl_Position = projectionMatrix * p; gl_PointSize = clamp(uGroesse * (.6 + q.x) * (1. + uSturm) * uHoch / -p.z, 1., 14.);
           vec3 e = smoothstep(0., .12, s) * smoothstep(1., .88, s); vA = e.x * e.y * e.z * uSicht * (${id === 'salz' ? '.25 + .75 * abs(sin(uUhr * 2. + q.y * 60.))' : id === 'lava' ? '.5 + .5 * sin(uUhr * 5. + q.y * 60.)' : '.85'}); }`,
-      fragmentShader: `uniform vec3 uTon; uniform float uTag; varying float vA; void main(){ float r = length(gl_PointCoord - .5); gl_FragColor = vec4(uTon * ${id === 'lava' ? '1.' : '(.15 + .85 * uTag)'}, vA * smoothstep(.5, .15, r)); }`,
+      fragmentShader: `uniform vec3 uTon; uniform float uTag; varying float vA; void main(){ float r = length(gl_PointCoord - .5); gl_FragColor = vec4(uTon * ${id === 'lava' ? '1.' : '(.42 + .58 * uTag)'}, vA * smoothstep(.5, .15, r)); }`,
     }));
     this.netz.frustumCulled = false; this.netz.renderOrder = 5;
     eltern.add(this.netz);

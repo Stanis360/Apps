@@ -158,10 +158,12 @@ function baueKarte(id: PlanetId, system: number): Karte {
   /** Jeder Fluss des Startgebiets mündet außerhalb in einen See. */
   const muendungen = wege.flatMap((w) => [w[0], w[w.length - 1]]).map(([x, y]): Punkt => [x < 0 ? x - 3.8 : x > START_BREITE ? x + 3.8 : x, y < 0 ? y - 3.8 : y > START_HOEHE ? y + 3.8 : y]);
   const see = seeAbstand((x, y) => {
-    if (ausserhalb(x, y) < 0.6) return false;
+    // Zum Startgebiet hin werden die Seen schmaler, sonst endeten sie an einer geraden Kante.
+    const aus = ausserhalb(x, y);
+    if (aus < 0.6) return false;
     const [a, b, c] = richtungZu(x, y), n = fbm(a * 5.6 + s * 2, b * 5.6 - s, c * 5.6 + s, 4);
-    for (const [u, v] of muendungen) if (weite(x, y, u, v) < 3.2 + n * 3) return true;
-    return ausserhalb(x, y) > 5 && n < 0.385;
+    for (const [u, v] of muendungen) if (weite(x, y, u, v) + Math.max(0, 2.6 - aus) * 1.5 < 3.2 + n * 3) return true;
+    return aus > 4 && n < 0.385 - Math.max(0, 10 - aus) * 0.016;
   });
   const seeBei = (x: number, y: number) => {
     const u = um(x) * RASTER, v = Math.min(RH - 1.001, Math.max(0, (y - NORD) * RASTER)), i = Math.floor(u), j = Math.floor(v), p = u - i, q = v - j, o = (i + 1) % RB;

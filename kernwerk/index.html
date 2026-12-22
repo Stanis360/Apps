@@ -33,7 +33,7 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 #bar button{width:82px;border-radius:9px;padding:4px 2px 7px;font-size:13px;line-height:1.15;text-align:center;position:relative}
 #bar button:hover{background:#e9dec8}
 #bar button[aria-pressed=true]{background:var(--red);color:#fff}
-#bar canvas{display:block;width:76px;height:68px;margin:0 auto -4px;object-fit:contain}
+#bar canvas{display:block;width:76px;height:68px;margin:0 auto -2px;object-fit:contain}
 #bar kbd{position:absolute;left:6px;top:3px;font:500 13px Rubik,sans-serif;opacity:.65}
 #info{width:272px}
 #info p{margin:6px 0 0}#info .c{color:var(--mute);font-size:14px}
@@ -131,7 +131,7 @@ body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor
 #sieg div{background:var(--paper);border-radius:18px;padding:28px 32px;max-width:430px;text-align:center}#sieg h2{font-size:32px}#sieg p{font-size:17px}
 #sieg button{background:var(--red);color:#fff;padding:12px 26px;border-radius:12px;font-weight:600;min-height:44px}
 #pause{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--paper);padding:12px 26px;border-radius:12px;font-size:20px;font-weight:600;pointer-events:none}
-@media(max-width:1340px){#power,#ziel{bottom:210px}}
+@media(max-width:1340px){#power,#ziel{bottom:210px}#hint{max-width:calc(100vw - 580px)}}
 @media(max-height:640px){#bar canvas{height:44px}#hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #sterne{position:fixed;inset:0;z-index:5;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 390px;font-size:16px;line-height:1.45}

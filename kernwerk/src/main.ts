@@ -177,6 +177,8 @@ const zeigeWerkzeug = () => [...$('bar').children].forEach((k, i) => k.setAttrib
 // ---------- Hinweise und Tafeln ----------
 function hinweis(text?: string) {
   if (text) { hinweisBis = performance.now() + 3500; ton.spiele('fehler'); }
+  // Wer schon baut, braucht den Hinweis zur Steuerung nicht mehr.
+  $('hint').hidden = !text && !werkzeug && !kernOffen && (f?.gebaeude.length ?? 0) > 14;
   $('hint').textContent = text ?? (kernOffen ? `Ein Schacht bis zum Kern braucht ${ROHRE} Bohrrohre. Je tiefer, desto mehr Strom liefert das Tiefenkraftwerk.`
     : werkzeug === 'abriss' ? 'Klick auf ein Gebäude reißt es ab. Esc beendet.'
     : werkzeug === 'bauplan' ? (plan ? `Klick setzt ${plan.length} Gebäude (${kostenText(planKosten(plan), f!.id)}). Rechtsklick wählt neu aus.` : 'Zieh mit gedrückter Maus einen Rahmen um den Teil, den du kopieren willst.')
@@ -273,14 +275,17 @@ function zeigeKern(offen: boolean) {
   hinweis();
 }
 
+/** Große Mengen kurz: 12.300 wird zu 12,3 Tsd. */
+const menge = (n: number) => (n < 1e4 ? String(n) : n < 1e6 ? `${zahl(Math.floor(n / 100) / 10)} Tsd` : `${zahl(Math.floor(n / 1e5) / 10)} Mio`);
+
 function tafeln(f: Fabrik) {
   const [barren, stoff] = $('inv').querySelectorAll('b');
-  barren.textContent = String(f.lager.barren);
-  stoff.textContent = String(f.lager.stoff);
+  barren.textContent = menge(f.lager.barren);
+  stoff.textContent = menge(f.lager.stoff);
   for (const li of $('extra').querySelectorAll<HTMLElement>('li')) {
     const n = f.lager[li.dataset.w as Posten];
     li.hidden = !n;
-    li.querySelector('b')!.textContent = String(n);
+    li.querySelector('b')!.textContent = menge(n);
   }
   const amKern = f.fertigeSchaechte, offen = Math.max(0, ...f.schaechte.filter((t) => t < ROHRE));
   const mehrere = amKern > 0 && f.w.schaechte > 1;
@@ -707,4 +712,4 @@ void texturenDa().then(() => {
   if (!HALT) requestAnimationFrame(schleife);
 });
 /** Zugriff für die Prüfungen im Browser. */
-Object.assign(window, { kernwerk: { get fabrik() { return f; }, get reise() { return reise; }, get ansicht() { return ansicht; }, buehne, kamera, betrete, schritt: (ms: number) => schleife(vorher + ms) } });
+Object.assign(window, { kernwerk: { get fabrik() { return f; }, get reise() { return reise; }, get ansicht() { return ansicht; }, buehne, kamera, betrete, Fabrik, schritt: (ms: number) => schleife(vorher + ms) } });

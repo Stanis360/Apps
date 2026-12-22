@@ -495,7 +495,7 @@ export class Ansicht {
     nebel.near = mix(k.d * 0.9 + 14, 900, weich2(fern)) * (1 - sturm * 0.75); nebel.far = mix(k.d + 95, 1600, weich2(fern)) * (1 - sturm * 0.45);
     this.himmel.stelleEin(fern, sturm);
     const u = w.u;
-    u.uNachtlicht.value = 0.24; u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
+    u.uNachtlicht.value = mix(0.24, 0.6, fern); u.uSturm.value += (f.sturm * 0.8 - u.uSturm.value) * Math.min(1, dt);
     u.uRaster.value += ((b.raster ? 1 : 0) - u.uRaster.value) * Math.min(1, dt * 9); u.uNetz.value += ((b.netz ? 1 : 0) - u.uNetz.value) * Math.min(1, dt * 9);
     if ((this.lichtIn -= dt) < 0) { this.lichtIn = 0.5; this.leuchte(); this.ohneNetz = new Set(f.ohneNetz); }
   }

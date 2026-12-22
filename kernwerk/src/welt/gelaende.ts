@@ -247,14 +247,17 @@ const BODENFARBE = `{
   vec4 gross = texture2D(tR, k / 50.);
   vec4 an = texture2D(tAn, k / 5.), bn = texture2D(tBn, k / 6.);
   vec3 a = mix(texture2D(tA, k / 5.).rgb, texture2D(tA, k.yx / 17. + .37).rgb, .22), b = texture2D(tB, k / 6.).rgb;
-  float mb = smoothstep(-.09, .09, vArt.x - .52 + (gross.g - .5) * .22 + (bn.b - an.b) * .13);
   // Zu den Polen hin laufen die Felder zusammen. Dort liegt die Textur von oben auf.
   float pol = smoothstep(.7, .8, abs(o.z));
   if (pol > .01) {
     vec2 q = vPlanet.xy; an = mix(an, texture2D(tAn, q / 5.), pol); bn = mix(bn, texture2D(tBn, q / 6.), pol);
     a = mix(a, mix(texture2D(tA, q / 5.).rgb, texture2D(tA, q.yx / 17. + .37).rgb, .22), pol); b = mix(b, texture2D(tB, q / 6.).rgb, pol); gross = mix(gross, texture2D(tR, q / 50.), pol);
   }
-  vec3 c = mix(a, b, mb); bodenN = vec3(mix(an.rg, bn.rg, mb) * 2. - 1., 0.) * .8; rauh = mix(.93, .8, mb);
+  // Aus der Ferne wird die Textur ruhiger, sonst fällt auf, dass sie sich wiederholt.
+  float weit = smoothstep(.018, .11, max(fwidth(k.x), fwidth(k.y)));
+  if (weit > .01 && pol < .99) { a = mix(a, texture2D(tA, k / 5., 4.5).rgb, weit * .6 * (1. - pol)); b = mix(b, texture2D(tB, k / 6., 4.5).rgb, weit * .5 * (1. - pol)); }
+  float mb = smoothstep(-.09, .09, vArt.x - .52 + (gross.g - .5) * .22 + (bn.b - an.b) * .13);
+  vec3 c = mix(a, b, mb); bodenN = vec3(mix(an.rg, bn.rg, mb) * 2. - 1., 0.) * .8 * (1. - weit * .65); rauh = mix(.93, .8, mb);
   // Eis glänzt, Schnee nicht.
   #ifdef EISIG
     rauh = mix(.9, .28, mb);
