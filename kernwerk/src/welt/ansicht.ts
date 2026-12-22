@@ -313,7 +313,7 @@ export class Ansicht {
   private stelleGebaeude(g: Gebaeude, m: Merker, dt: number, fein: boolean, b: Bild): void {
     const f = this.f, alter = this.zeit - m.neu;
     M.copy(m.m);
-    if (g.typ === 'kapsel' && this.landung > 0) M.multiply(S.makeTranslation(0, this.landung ** 2 * 2.6, 0));
+    if (g.typ === 'kapsel' && this.landung > 0) M.multiply(S.makeTranslation(0, this.landung ** 2 * 1.7, 0));
     if (DREHBAR.has(g.typ)) M.multiply(S.makeRotationY(-(g.richtung - 1) * Math.PI / 2 + (g.typ === 'tunnel' && g.rolle === 'aus' ? Math.PI : 0)));
     let blitz = 0;
     if (alter < 0.5) { // Neue Gebäude federn aus dem Boden.
@@ -335,7 +335,7 @@ export class Ansicht {
     // Rauch und Funken, nur wenn die Maschine läuft
     if (g.arbeitet && this.kamera.d < 85 && !this.ruhig) for (const q of mo.quellen) this.qualme(q, m, uhr);
     if (g.typ === 'frachter' && g.arbeitet) this.feuer(m, flughoehe(g) + 0.2, dt);
-    if (g.typ === 'kapsel' && this.landung > 0) this.feuer(m, this.landung ** 2 * 2.6 + 0.2, dt);
+    if (g.typ === 'kapsel' && this.landung > 0) this.feuer(m, this.landung ** 2 * 1.7 + 0.2, dt);
     // Zeichen über Maschinen, die Hilfe brauchen
     if (this.zeit > m.geprueft) { m.geprueft = this.zeit + 0.4 + Math.random() * 0.2; const z = f.zustand(g); m.zustand = this.ohneNetz.has(g) ? 0 : z.startsWith('Voll') || z.startsWith('Steht') ? 1 : -1; }
     if (m.zustand >= 0 && this.kamera.d < 70 && this.zeit % 1.6 < 1.15) this.zeichen.lege(punkt(m.x, m.y, Math.min(2.6, mo.hoehe) + 0.45, v), m.zustand);

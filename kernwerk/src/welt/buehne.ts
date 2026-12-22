@@ -57,7 +57,7 @@ void main(){
   if (uStil == 1) {
     c += texture2D(tSchein, vUv).rgb * uSchein * .5;
     float l = max(c.r, max(c.g, c.b)), st = floor(l * 5. + .5) / 5.; c *= mix(1., st / max(l, .001), .75); float g = dot(c, vec3(.3, .59, .11)); c = clamp(mix(vec3(g), c, 1.45), 0., 1.);
-    c = mix(c, vec3(.09, .06, .11), kante(vUv, 1.6) * .92);
+    c = mix(c, vec3(.09, .06, .11), kante(vUv, 1.05) * .8);
   }
   if (uStil == 2) {
     float l = dot(c, vec3(.3, .59, .11)), k = max(kante(vUv, 1.2), kante(vUv, .6) * .5); vec2 r = gl_FragCoord.xy / 28.; float papier = max(step(.965, fract(r.x)), step(.965, fract(r.y))) * .045;

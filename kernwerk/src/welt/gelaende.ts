@@ -130,7 +130,7 @@ export class Gelaende {
       else if (beton) h = -0.04;
     } else {
       const j1 = y < NORD ? this.j0 : this.j0 + HOEHE * this.dicht, t = weich(0, 9, y < NORD ? NORD - y : y - SUED);
-      h = this.hin[j1 * this.nx + i] * (1 - t) + h * t * 0.5;
+      h = this.hin[j1 * this.nx + i] * (1 - t) + h * t * 0.5 * weich(0, 0.42, Math.PI / 2 - Math.abs(y - MITTE_Y) / RADIUS);
     }
     this.hin[n] = h;
     this.art.setZ(n, kies);

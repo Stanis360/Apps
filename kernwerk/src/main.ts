@@ -121,7 +121,7 @@ function betrete(neu: Fabrik, landung = false) {
   if (landung && !ruhig) {
     // Aus der Umlaufbahn hinunter, während die Kapsel aufsetzt.
     ansicht.landung = 4.6;
-    kamera.springe({ x: heim[0] - 16, y: heim[1] + 6, d: 105, gier: -0.7, neig: 0.75 });
+    kamera.springe({ x: heim[0] - 16, y: heim[1] + 6, d: 88, gier: -0.9, neig: 0.34 });
     Object.assign(kamera.ziel, { x: heim[0], y: heim[1], d: 24, gier: 0.32, neig: 0.92 });
     ton.spiele('start');
   }
