@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Letzte Flut** (`letzte-flut/`): kleines Survival-Spiel für den PC, läuft im Browser.
+- **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 

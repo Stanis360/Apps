@@ -1,0 +1,310 @@
+import Phaser from 'phaser';
+import { COLORS } from './style';
+import { TILE } from '../logic/cave';
+
+/** Erzeugt alle Platzhalter-Grafiken als bunte Formen mit dunklem Comic-Rand. */
+export class BootScene extends Phaser.Scene {
+  constructor() { super('boot'); }
+
+  create() {
+    const ink = COLORS.ink;
+    const tex = (key: string, w: number, h: number, draw: (g: Phaser.GameObjects.Graphics) => void) => {
+      const g = this.make.graphics({ x: 0, y: 0 }, false);
+      draw(g);
+      g.generateTexture(key, w, h);
+      g.destroy();
+    };
+
+    // Gesperrtes Gebiet der Basis: abgedunkelt, schräg gestreift (kachelbar)
+    tex('sperre', 64, 64, (g) => {
+      g.fillStyle(0x140a22, 0.68).fillRect(0, 0, 64, 64);
+      g.fillStyle(0xffe14d, 0.1);
+      for (let c = 0; c <= 128; c += 32) {
+        g.fillTriangle(c, 0, c + 12, 0, c - 64, 64).fillTriangle(c + 12, 0, c + 12 - 64, 64, c - 64, 64);
+      }
+    });
+    tex('schloss', 44, 50, (g) => {
+      g.lineStyle(10, ink).beginPath().arc(22, 20, 11, Math.PI, 0).strokePath();
+      g.lineStyle(5, 0xffe14d).beginPath().arc(22, 20, 11, Math.PI, 0).strokePath();
+      g.fillStyle(ink).fillRoundedRect(3, 18, 38, 30, 7);
+      g.fillStyle(0xffe14d).fillRoundedRect(6, 21, 32, 24, 5);
+      g.fillStyle(ink).fillCircle(22, 31, 4).fillRect(20, 31, 4, 8);
+    });
+
+    // Kacheln: 0 Boden, 1 Boden mit Flecken, 2 Wand
+    tex('tiles', TILE * 3, TILE, (g) => {
+      g.fillStyle(COLORS.floor).fillRect(0, 0, TILE, TILE);
+      g.fillStyle(COLORS.floor).fillRect(TILE, 0, TILE, TILE);
+      g.fillStyle(COLORS.floorSpot).fillCircle(TILE + 9, 10, 4).fillCircle(TILE + 22, 22, 3).fillCircle(TILE + 24, 7, 2);
+      g.fillStyle(COLORS.wall).fillRect(TILE * 2, 0, TILE, TILE);
+      g.fillStyle(COLORS.wallTop).fillRect(TILE * 2 + 3, 3, TILE - 6, 10);
+    });
+
+    tex('player', 36, 36, (g) => {
+      g.fillStyle(ink).fillCircle(18, 18, 17);
+      g.fillStyle(COLORS.player).fillCircle(18, 18, 14);
+      g.fillStyle(ink).fillRoundedRect(9, 9, 18, 9, 4);
+      g.fillStyle(COLORS.visor).fillRoundedRect(11, 11, 14, 5, 2);
+    });
+
+    tex('tank', 36, 36, (g) => {
+      g.fillStyle(ink).fillRoundedRect(1, 1, 34, 34, 10);
+      g.fillStyle(COLORS.tank).fillRoundedRect(4, 4, 28, 28, 8);
+      g.fillStyle(ink).fillRoundedRect(8, 9, 20, 9, 4);
+      g.fillStyle(COLORS.visor).fillRoundedRect(10, 11, 16, 5, 2);
+      g.fillStyle(0xd9d9e8).fillRect(4, 22, 28, 4);
+    });
+
+    tex('schwaermer', 32, 30, (g) => {
+      // Beinchen
+      g.lineStyle(3, ink);
+      for (const y of [12, 18, 24]) g.lineBetween(4, y - 3, 28, y + 3).lineBetween(28, y - 3, 4, y + 3);
+      g.fillStyle(ink).fillEllipse(16, 16, 24, 26);
+      g.fillStyle(COLORS.schwaermer).fillEllipse(16, 16, 18, 20);
+      g.fillStyle(0xffc27a).fillEllipse(16, 21, 10, 8);
+      g.fillStyle(COLORS.white).fillCircle(12, 11, 3.5).fillCircle(20, 11, 3.5);
+      g.fillStyle(ink).fillCircle(12, 11, 1.8).fillCircle(20, 11, 1.8);
+    });
+
+    tex('spucker', 34, 34, (g) => {
+      g.fillStyle(ink).fillCircle(17, 17, 16);
+      g.fillStyle(COLORS.spucker).fillCircle(17, 17, 13);
+      g.fillStyle(COLORS.white).fillCircle(17, 15, 7);
+      g.fillStyle(ink).fillCircle(18, 15, 3.5);
+      g.fillStyle(COLORS.acid).fillCircle(17, 26, 3);
+    });
+
+    tex('boss', 112, 112, (g) => {
+      g.fillStyle(ink);
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        g.fillTriangle(56 + Math.cos(a - 0.2) * 44, 56 + Math.sin(a - 0.2) * 44, 56 + Math.cos(a + 0.2) * 44, 56 + Math.sin(a + 0.2) * 44, 56 + Math.cos(a) * 56, 56 + Math.sin(a) * 56);
+      }
+      g.fillCircle(56, 56, 46);
+      g.fillStyle(COLORS.boss).fillCircle(56, 56, 42);
+      g.fillStyle(0xd93356).fillCircle(40, 70, 8).fillCircle(74, 74, 6).fillCircle(70, 38, 5);
+      g.fillStyle(COLORS.white).fillCircle(44, 46, 10).fillCircle(70, 46, 10);
+      g.fillStyle(ink).fillCircle(46, 48, 5).fillCircle(68, 48, 5);
+    });
+
+    // Panzerkäfer schaut nach rechts (Drehung = Laufrichtung), Panzerplatte vorne
+    tex('panzerkaefer', 40, 36, (g) => {
+      g.lineStyle(3, ink);
+      for (const x of [12, 19, 26]) g.lineBetween(x - 3, 3, x + 3, 33);
+      g.fillStyle(ink).fillEllipse(19, 18, 34, 30);
+      g.fillStyle(COLORS.panzerkaefer).fillEllipse(18, 18, 28, 24);
+      g.lineStyle(2, ink).lineBetween(6, 18, 26, 18);
+      g.fillStyle(ink).fillEllipse(31, 18, 16, 28);
+      g.fillStyle(COLORS.panzerPlate).fillEllipse(31, 18, 11, 23);
+      g.fillStyle(COLORS.white).fillCircle(36, 12, 2.5).fillCircle(36, 24, 2.5);
+    });
+
+    tex('splitterflieger', 26, 22, (g) => {
+      g.fillStyle(ink).fillTriangle(2, 2, 14, 11, 2, 20);
+      g.fillStyle(0xd8fbff).fillTriangle(4, 5, 12, 11, 4, 17);
+      g.fillStyle(ink).fillTriangle(8, 11, 18, 3, 25, 11).fillTriangle(8, 11, 18, 19, 25, 11);
+      g.fillStyle(COLORS.splitterflieger).fillTriangle(11, 11, 18, 6, 22, 11).fillTriangle(11, 11, 18, 16, 22, 11);
+    });
+
+    tex('warnung', 44, 40, (g) => {
+      g.fillStyle(ink).fillTriangle(22, 0, 44, 40, 0, 40);
+      g.fillStyle(COLORS.warning).fillTriangle(22, 6, 39, 36, 5, 36);
+      g.fillStyle(ink).fillRect(20, 14, 4, 12).fillCircle(22, 31, 2.5);
+    });
+
+    tex('koenigin', 120, 120, (g) => {
+      // Krone aus Kristallzacken
+      g.fillStyle(ink);
+      for (let i = 0; i < 7; i++) {
+        const x = 24 + i * 12;
+        g.fillTriangle(x - 8, 40, x + 8, 40, x, 6 + (i % 2) * 10);
+      }
+      g.fillStyle(0xd8fbff);
+      for (let i = 0; i < 7; i++) {
+        const x = 24 + i * 12;
+        g.fillTriangle(x - 5, 38, x + 5, 38, x, 12 + (i % 2) * 10);
+      }
+      g.fillStyle(ink).fillEllipse(60, 72, 100, 86);
+      g.fillStyle(COLORS.splitterflieger).fillEllipse(60, 72, 92, 78);
+      g.fillStyle(0x4fc4d6).fillTriangle(30, 100, 46, 80, 52, 108).fillTriangle(90, 100, 74, 80, 68, 108);
+      g.fillStyle(COLORS.white).fillCircle(44, 64, 11).fillCircle(76, 64, 11);
+      g.fillStyle(0xff4d6d).fillCircle(46, 66, 5.5).fillCircle(74, 66, 5.5);
+      g.fillStyle(ink).fillRoundedRect(48, 86, 24, 6, 3);
+    });
+
+    tex('saeule', 32, 40, (g) => {
+      g.fillStyle(ink).fillTriangle(2, 40, 16, 0, 30, 40);
+      g.fillStyle(COLORS.splitterflieger).fillTriangle(6, 38, 16, 5, 26, 38);
+      g.fillStyle(0xd8fbff).fillTriangle(11, 36, 16, 12, 19, 36);
+    });
+
+    tex('riss', 32, 32, (g) => {
+      g.lineStyle(3, COLORS.splitterflieger);
+      g.lineBetween(4, 16, 12, 12).lineBetween(12, 12, 18, 20).lineBetween(18, 20, 28, 14);
+      g.lineBetween(12, 12, 14, 4).lineBetween(18, 20, 16, 28);
+    });
+
+    tex('bullet', 12, 12, (g) => {
+      g.fillStyle(ink).fillCircle(6, 6, 6);
+      g.fillStyle(COLORS.bullet).fillCircle(6, 6, 4);
+    });
+
+    tex('acid', 16, 16, (g) => {
+      g.fillStyle(ink).fillCircle(8, 8, 8);
+      g.fillStyle(COLORS.acid).fillCircle(8, 8, 5.5);
+      g.fillStyle(COLORS.white).fillCircle(6, 6, 1.5);
+    });
+
+    tex('gem', 14, 18, (g) => {
+      g.fillStyle(ink).fillTriangle(7, 0, 14, 9, 0, 9).fillTriangle(0, 9, 14, 9, 7, 18);
+      g.fillStyle(COLORS.gem).fillTriangle(7, 3, 11, 9, 3, 9).fillTriangle(3, 9, 11, 9, 7, 15);
+    });
+
+    tex('ore', TILE, TILE, (g) => {
+      g.fillStyle(ink).fillTriangle(4, 30, 12, 4, 20, 30).fillTriangle(14, 30, 22, 10, 30, 30);
+      g.fillStyle(COLORS.ore).fillTriangle(7, 28, 12, 9, 17, 28).fillTriangle(17, 28, 22, 14, 27, 28);
+      g.fillStyle(COLORS.white).fillTriangle(10, 22, 12, 12, 13, 22);
+    });
+
+    tex('elevator', TILE * 2, TILE * 2, (g) => {
+      g.fillStyle(ink).fillRoundedRect(0, 0, 64, 64, 10);
+      g.fillStyle(COLORS.elevator).fillRoundedRect(4, 4, 56, 56, 8);
+      g.fillStyle(ink).fillTriangle(32, 12, 50, 32, 14, 32).fillRect(25, 30, 14, 20);
+      g.fillStyle(COLORS.visor).fillTriangle(32, 16, 45, 30, 19, 30).fillRect(28, 30, 8, 17);
+    });
+
+    tex('turret', 34, 34, (g) => {
+      g.fillStyle(ink).fillRoundedRect(3, 3, 28, 28, 8);
+      g.fillStyle(COLORS.turret).fillRoundedRect(6, 6, 22, 22, 6);
+      g.fillStyle(ink).fillCircle(17, 17, 7);
+    });
+    tex('turretGun', 34, 12, (g) => {
+      g.fillStyle(ink).fillRoundedRect(14, 0, 20, 12, 4);
+      g.fillStyle(0xd9d9e8).fillRoundedRect(16, 3, 16, 6, 2);
+    });
+
+    tex('drone', 24, 24, (g) => {
+      g.fillStyle(ink).fillCircle(12, 12, 9).fillCircle(4, 4, 4).fillCircle(20, 4, 4).fillCircle(4, 20, 4).fillCircle(20, 20, 4);
+      g.fillStyle(COLORS.drone).fillCircle(12, 12, 6.5);
+      g.fillStyle(COLORS.white).fillCircle(4, 4, 2).fillCircle(20, 4, 2).fillCircle(4, 20, 2).fillCircle(20, 20, 2);
+    });
+
+    tex('laser', 24, 24, (g) => {
+      g.fillStyle(COLORS.laser, 0.35).fillCircle(12, 12, 12);
+      g.fillStyle(ink).fillCircle(12, 12, 8);
+      g.fillStyle(COLORS.laser).fillCircle(12, 12, 6);
+      g.fillStyle(COLORS.white).fillCircle(10, 10, 2);
+    });
+
+    tex('grenade', 18, 18, (g) => {
+      g.fillStyle(ink).fillCircle(9, 9, 9);
+      g.fillStyle(0x4f7d3a).fillCircle(9, 9, 6.5);
+      g.fillStyle(COLORS.visor).fillRect(3, 8, 12, 3);
+      g.fillStyle(ink).fillRect(7, 0, 4, 4);
+    });
+
+    tex('spark', 8, 8, (g) => { g.fillStyle(COLORS.white).fillCircle(4, 4, 4); });
+
+    // ---- Basis an der Oberfläche ----
+    // Kacheln: 0 Boden, 1 Fels, 2 Eisenerz, 3 Kupfererz, 4 Kohle
+    tex('basetiles', TILE * 5, TILE, (g) => {
+      g.fillStyle(COLORS.ground).fillRect(0, 0, TILE, TILE);
+      g.fillStyle(COLORS.groundSpot).fillCircle(8, 9, 2).fillCircle(23, 20, 2.5).fillCircle(14, 26, 1.5);
+      g.fillStyle(COLORS.wall).fillRect(TILE, 0, TILE, TILE);
+      g.fillStyle(COLORS.wallTop).fillRect(TILE + 3, 3, TILE - 6, 10);
+      for (const [o, c, hi] of [[2, COLORS.ironOre, 0xd8d0e6], [3, COLORS.copperOre, 0x9cf0c0], [4, COLORS.coal, 0x8a8aa0]] as const) {
+        const x0 = TILE * o;
+        g.fillStyle(COLORS.ground).fillRect(x0, 0, TILE, TILE);
+        g.fillStyle(ink).fillCircle(x0 + 10, 11, 7).fillCircle(x0 + 23, 21, 6).fillCircle(x0 + 9, 25, 4);
+        g.fillStyle(c).fillCircle(x0 + 10, 11, 5).fillCircle(x0 + 23, 21, 4).fillCircle(x0 + 9, 25, 2.5);
+        g.fillStyle(hi).fillCircle(x0 + 8, 9, 1.5).fillCircle(x0 + 22, 19, 1.2);
+      }
+    });
+
+    tex('b-band', TILE, TILE, (g) => {
+      g.fillStyle(ink).fillRect(0, 2, TILE, TILE - 4);
+      g.fillStyle(COLORS.belt).fillRect(0, 5, TILE, TILE - 10);
+      g.fillStyle(COLORS.beltArrow).fillTriangle(10, 10, 10, 22, 22, 16);
+    });
+
+    const machine = (key: string, body: number, draw: (g: Phaser.GameObjects.Graphics) => void) =>
+      tex(key, TILE * 2, TILE * 2, (g) => {
+        g.fillStyle(ink).fillRoundedRect(1, 1, TILE * 2 - 2, TILE * 2 - 2, 10);
+        g.fillStyle(body).fillRoundedRect(4, 4, TILE * 2 - 8, TILE * 2 - 8, 8);
+        draw(g);
+      });
+    machine('b-mine', COLORS.mine, (g) => {
+      g.fillStyle(ink).fillCircle(32, 32, 17);
+      g.fillStyle(0xd9d9e8).fillCircle(32, 32, 13);
+      g.fillStyle(ink).fillTriangle(32, 20, 26, 40, 38, 40);
+    });
+    machine('b-schmelze', COLORS.smelter, (g) => {
+      g.fillStyle(ink).fillRoundedRect(14, 18, 36, 30, 6);
+      g.fillStyle(0xffb020).fillRoundedRect(18, 30, 28, 14, 4);
+      g.fillStyle(0xfff0a0).fillRect(22, 34, 20, 4);
+      g.fillStyle(ink).fillRect(40, 6, 8, 14);
+    });
+    machine('b-lager', COLORS.storage, (g) => {
+      g.fillStyle(ink).fillRoundedRect(12, 14, 40, 36, 4);
+      g.fillStyle(0xc98d4f).fillRoundedRect(15, 17, 34, 30, 3);
+      g.lineStyle(3, ink).lineBetween(15, 32, 49, 32).lineBetween(32, 17, 32, 47);
+    });
+    machine('b-aufzug', COLORS.elevator, (g) => {
+      g.fillStyle(ink).fillRect(14, 10, 36, 44);
+      g.fillStyle(0x3a2a55).fillRect(18, 14, 28, 36);
+      g.fillStyle(COLORS.visor).fillTriangle(32, 18, 24, 30, 40, 30).fillTriangle(32, 46, 24, 34, 40, 34);
+    });
+
+    machine('b-werkbank', COLORS.workbench, (g) => {
+      g.fillStyle(ink).fillRoundedRect(10, 26, 44, 12, 3);
+      g.fillStyle(0xc98d4f).fillRoundedRect(12, 28, 40, 8, 2);
+      g.fillStyle(ink).fillRect(16, 38, 6, 14).fillRect(42, 38, 6, 14);
+      g.fillStyle(0xd9d9e8).fillCircle(24, 18, 6);
+      g.fillStyle(ink).fillCircle(24, 18, 2.5);
+      g.lineStyle(4, ink).lineBetween(36, 10, 46, 22);
+    });
+    machine('b-waffenschmiede', COLORS.weaponForge, (g) => {
+      g.fillStyle(ink).fillTriangle(10, 34, 54, 34, 32, 50);
+      g.fillStyle(ink).fillRoundedRect(14, 24, 36, 12, 3);
+      g.fillStyle(0xd9d9e8).fillRoundedRect(16, 26, 32, 8, 2);
+      g.lineStyle(4, ink).lineBetween(22, 8, 40, 26);
+      g.fillStyle(COLORS.visor).fillCircle(22, 8, 5);
+    });
+    machine('b-ruestungsschmiede', COLORS.armorForge, (g) => {
+      g.fillStyle(ink).fillRoundedRect(16, 10, 32, 40, 12);
+      g.fillStyle(0xd9d9e8).fillRoundedRect(20, 14, 24, 32, 9);
+      g.fillStyle(ink).fillRect(30, 16, 4, 28);
+    });
+
+    machine('b-hochofen', COLORS.furnace, (g) => {
+      g.fillStyle(ink).fillRect(40, 4, 12, 18);
+      g.fillStyle(0x5a5370).fillRect(43, 7, 6, 14);
+      g.fillStyle(ink).fillRoundedRect(14, 22, 36, 30, 6);
+      g.fillStyle(0xff8a3d).fillRoundedRect(18, 28, 28, 20, 5);
+      g.fillStyle(0xffe14d).fillTriangle(25, 48, 32, 32, 39, 48);
+    });
+
+    // Leuchtkern: weiches Glühen und kleiner Kristall
+    tex('kernglow', 120, 120, (g) => {
+      for (let r = 60; r > 28; r -= 4) g.fillStyle(0x7ff0ff, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);
+    });
+    tex('kern', 16, 20, (g) => {
+      g.fillStyle(ink).fillTriangle(8, 0, 0, 10, 16, 10).fillTriangle(0, 10, 16, 10, 8, 20);
+      g.fillStyle(0x7ff0ff).fillTriangle(8, 3, 3, 10, 13, 10).fillTriangle(3, 10, 13, 10, 8, 17);
+      g.fillStyle(0xffffff).fillRect(6, 7, 2, 3);
+    });
+
+    const item = (key: string, draw: (g: Phaser.GameObjects.Graphics) => void) => tex(key, 18, 18, draw);
+    item('i-kohle', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(COLORS.coal).fillCircle(9, 9, 6.5); g.fillStyle(0x8a8aa0).fillCircle(7, 7, 1.5); });
+    item('i-stahl', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(COLORS.steel).fillRoundedRect(3, 6, 12, 6, 2); g.fillStyle(0xffffff).fillRect(4, 7, 6, 1.5); });
+    item('i-eisenerz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.ironOre).fillCircle(9, 9, 6); });
+    item('i-kupfererz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.copperOre).fillCircle(9, 9, 6); });
+    item('i-eisenbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xd8d0e6).fillRoundedRect(3, 6, 12, 6, 2); });
+    item('i-kupferbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xff9a4d).fillRoundedRect(3, 6, 12, 6, 2); });
+    item('i-waffenteil', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(0xd9d9e8).fillCircle(9, 9, 6.5); g.fillStyle(ink).fillCircle(9, 9, 2.5); g.fillRect(8, 0, 2, 5).fillRect(8, 13, 2, 5).fillRect(0, 8, 5, 2).fillRect(13, 8, 5, 2); });
+    item('i-leuchterz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(0x7ff0ff).fillTriangle(9, 3, 4, 11, 14, 11).fillTriangle(4, 10, 14, 10, 9, 15); });
+    item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
+
+    this.scene.start('base');
+  }
+}

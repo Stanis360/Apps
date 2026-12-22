@@ -1,0 +1,88 @@
+import Phaser from 'phaser';
+import { T, formatTime } from '../texts/de';
+import { xpForLevel } from '../logic/xp';
+import type { RunScene, RunState } from './RunScene';
+import { LAYERS } from '../logic/layers';
+import { COLORS, textStyle } from './style';
+
+/** Anzeige über dem Lauf: Leben, Erfahrung, Zeit, Erz, Geschütze, Hinweise, Boss-Leben. */
+export class HudScene extends Phaser.Scene {
+  private bars!: Phaser.GameObjects.Graphics;
+  private levelText!: Phaser.GameObjects.Text;
+  private hpText!: Phaser.GameObjects.Text;
+  private timeText!: Phaser.GameObjects.Text;
+  oreText!: Phaser.GameObjects.Text;
+  private turretText!: Phaser.GameObjects.Text;
+  private hintText!: Phaser.GameObjects.Text;
+  private bossText!: Phaser.GameObjects.Text;
+  private hintTween?: Phaser.Tweens.Tween;
+
+  constructor() { super('hud'); }
+
+  create() {
+    const w = this.scale.width;
+    const run = this.scene.get('run') as RunScene;
+    this.bars = this.add.graphics();
+    this.levelText = this.add.text(20, 34, '', textStyle(22, '#3ce8d8'));
+    this.hpText = this.add.text(30, 66, '', textStyle(18));
+    this.timeText = this.add.text(w / 2, 40, '', textStyle(28, '#ffe14d')).setOrigin(0.5, 0);
+    this.oreText = this.add.text(w - 20, 34, '', textStyle(24, '#4da6ff')).setOrigin(1, 0);
+    this.turretText = this.add.text(w - 20, 66, '', textStyle(20, '#ffb020')).setOrigin(1, 0);
+    this.hintText = this.add.text(w / 2, this.scale.height - 70, '', textStyle(26)).setOrigin(0.5).setAlpha(0);
+    this.bossText = this.add.text(w / 2, 84, T.hud.boss, textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false);
+    // unter der Geschütz-Zeile (y 66, ~26 px hoch), damit sich beim Ingenieur nichts überlappt
+    this.add.text(w - 20, 98, T.layers[run.layer].name, textStyle(16, '#9a8fb8')).setOrigin(1, 0);
+
+    const onHud = (s: RunState) => this.draw(s, run);
+    const onHint = (text: string, color?: string) => this.hint(text, color);
+    run.events.on('hud', onHud);
+    run.events.on('hint', onHint);
+    this.events.once('shutdown', () => {
+      run.events.off('hud', onHud);
+      run.events.off('hint', onHint);
+    });
+  }
+
+  private draw(s: RunState, run: RunScene) {
+    const w = this.scale.width;
+    const g = this.bars.clear();
+    // Erfahrung ganz oben über die volle Breite
+    g.fillStyle(COLORS.ink).fillRect(0, 0, w, 24);
+    g.fillStyle(COLORS.xp).fillRect(3, 3, (w - 6) * Math.min(1, s.xp.xp / xpForLevel(s.xp.level)), 18);
+    // Leben
+    g.fillStyle(COLORS.ink).fillRoundedRect(20, 64, 240, 26, 8);
+    g.fillStyle(COLORS.hp).fillRoundedRect(23, 67, 234 * Math.max(0, s.hp / s.stats.maxHp), 20, 6);
+    // beim Heilen schimmert die Leiste grün
+    if (s.stats.regen > 0 && s.hp > 0 && s.hp < s.stats.maxHp) {
+      g.fillStyle(0x6dff9d, 0.3 + 0.2 * Math.sin(this.time.now / 180)).fillRoundedRect(23, 67, 234 * (s.hp / s.stats.maxHp), 9, 5);
+    }
+    this.levelText.setText(T.hud.level(s.xp.level));
+    this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
+    // Leuchterz nur in Schichten, die es geben
+    this.oreText.setText(LAYERS[run.layer].glowPerVein > 0 ? T.hud.oreAndGlow(s.ore, s.glow) : T.hud.ore(s.ore));
+    // Dash-Ring: füllt sich während der Abklingzeit
+    const fr = run.dash.readyFrac;
+    g.fillStyle(COLORS.ink).fillCircle(282, 77, 15);
+    g.fillStyle(fr >= 1 ? COLORS.visor : 0x6b5a8a);
+    g.slice(282, 77, 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * fr, false).fillPath();
+    this.turretText.setText(T.hud.turrets(run.turretCount(), s.stats.turretMax)).setVisible(s.stats.turretMax > 0);
+
+    const boss = run.boss;
+    if (boss?.active) {
+      this.timeText.setText('');
+      this.bossText.setText(boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss).setVisible(true);
+      g.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 250, 40, 500, 34, 10);
+      g.fillStyle(COLORS.boss).fillRoundedRect(w / 2 - 246, 44, 492 * Math.max(0, boss.hp / boss.maxHp), 26, 8);
+    } else {
+      this.bossText.setVisible(false);
+      const left = run.runSec - s.timeSec;
+      this.timeText.setText(left > 0 ? T.hud.bossIn(formatTime(left)) : formatTime(s.timeSec));
+    }
+  }
+
+  private hint(text: string, color = '#ffffff') {
+    this.hintTween?.stop();
+    this.hintText.setText(text).setColor(color).setAlpha(1);
+    this.hintTween = this.tweens.add({ targets: this.hintText, alpha: 0, delay: 1200, duration: 500 });
+  }
+}
