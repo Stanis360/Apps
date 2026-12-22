@@ -6,7 +6,7 @@ import { generateCave, parseSeed } from '../logic/caveGen';
 import { enemyStats, frontArmorFactor, isBossKind, LAYERS, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
-import { bonusOre, dangerMult, powerMult } from '../logic/prestige';
+import { bonusOre, dangerMult, isClassUnlocked, powerMult } from '../logic/prestige';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
@@ -14,6 +14,7 @@ import { absorb, baseStats, damageTaken, situationMult, weaponDamageMult, type C
 import { Dash } from '../logic/dash';
 import { gearBonus } from '../logic/factory';
 import { host } from './host';
+import { BugPack } from './BugPack';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applySkills, isLayerUnlocked, startUpgrades } from '../logic/skills';
@@ -40,7 +41,7 @@ const KILL_TINT: Record<EnemyKind, number> = {
   schwaermer: 0xff8a3d, spucker: 0xb45cff, boss: 0xff8a3d, panzerkaefer: 0x7f8cff, splitterflieger: 0x7ff0ff, koenigin: 0x7ff0ff,
 };
 
-const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44 };
+export const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44 };
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
   kind!: EnemyKind;
@@ -62,6 +63,9 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   slow = 0;
   slowUntil = 0;
   stunUntil = 0;
+  /** Säurebiss: nimmt bis zu dieser Spielzeit mehr Schaden. */
+  acidTaken = 0;
+  acidUntil = 0;
 }
 
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
@@ -133,13 +137,17 @@ export class RunScene extends Phaser.Scene {
   private secondChance = false;
   private safeUntil = 0;
   dash!: Dash;
+  /** Rudel des Käferzähmers, sonst null. */
+  pack: BugPack | null = null;
 
   /** Aktuelle Schicht und Seed der Höhle. */
   layer: LayerId = 1;
   seed = 0;
 
   create(init?: { classId?: ClassId; layer?: LayerId }) {
-    this.classId = init?.classId ?? 'soldat';
+    const cls = init?.classId ?? 'soldat';
+    this.classId = isClassUnlocked(host().prestige, cls) ? cls : 'soldat';
+    this.pack = null;
     const test = isTestMode(window.location.search);
     const forced = test && new URLSearchParams(window.location.search).get('schicht') === '2' ? 2 : null;
     const wanted = forced ?? init?.layer ?? 1;
@@ -222,7 +230,7 @@ export class RunScene extends Phaser.Scene {
 
     // Spieler
     const start = this.tileCenter(this.map.playerStart);
-    this.player = this.physics.add.sprite(start.x, start.y, this.classId === 'tank' ? 'tank' : 'player').setDepth(10);
+    this.player = this.physics.add.sprite(start.x, start.y, this.classId === 'tank' || this.classId === 'zaehmer' ? this.classId : 'player').setDepth(10);
     this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
     this.syncCompanions();
     this.physics.add.collider(this.player, layer);
@@ -251,12 +259,17 @@ export class RunScene extends Phaser.Scene {
       }
     });
 
+    if (stats.bugs > 0) this.pack = new BugPack(this, layer);
+
     this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
     this.cameras.main.setBackgroundColor(0x2a1838);
 
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
-    kb.on('keydown-T', () => this.placeTurret());
+    kb.on('keydown-T', (e: KeyboardEvent) => {
+      if (!this.pack) this.placeTurret();
+      else if (!e.repeat && !this.ended && this.scene.isActive()) this.pack.call();
+    });
     kb.on('keydown-SPACE', () => this.startDash());
     kb.on('keydown-ESC', () => this.pauseRun());
     const onHidden = () => { if (document.hidden) this.pauseRun(); };
@@ -302,6 +315,7 @@ export class RunScene extends Phaser.Scene {
     this.updateTurrets(dt, deltaMs);
     this.updateEmbers(dt);
     this.updateStomp(dt);
+    if (!this.ended) this.pack?.update(dt);
     this.dashKnock();
     this.dash.update(dt * 1000);
     this.contactDamage(dt);
@@ -313,6 +327,11 @@ export class RunScene extends Phaser.Scene {
     if (this.state.hp <= 0 && !this.revive()) { this.endRun('tod'); return; }
     if (this.pendingLevels > 0) this.openLevelUp();
   }
+
+  /** Einsatz vorbei? (für das Rudel) */
+  get over() { return this.ended; }
+  /** Wegfeld zum Spieler (für das Rudel). */
+  get fieldToPlayer() { return this.field; }
 
   /** Zweite Chance: einmal je Einsatz mit halbem Leben und 2 Sekunden Schutz weiter. */
   private revive(): boolean {
@@ -437,6 +456,7 @@ export class RunScene extends Phaser.Scene {
     // mehr maximale Leben (Panzerplatte, Koloss) heilen den Zuwachs
     this.state.hp += Math.max(0, this.state.stats.maxHp - before.maxHp);
     this.syncCompanions();
+    this.pack?.sync();
   }
 
   /** Kreisel-Laser und Drohnen an die Werte anpassen. */
@@ -506,7 +526,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   /** mining = Granate oder Aderbombe: dafür gelten Glutboden und Druckwelle. */
-  private explode(x: number, y: number, radius: number, damage: number, mining = false) {
+  explode(x: number, y: number, radius: number, damage: number, mining = false) {
     if (this.ended) return;
     const ring = this.add.circle(x, y, radius, 0xffb020, 0.45).setDepth(12).setScale(0.3);
     this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 260, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
@@ -806,6 +826,9 @@ export class RunScene extends Phaser.Scene {
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
+      // zahme Käfer halten Schwärmer und Panzerkäfer auf
+      const decoy = this.pack && (e.kind === 'schwaermer' || e.kind === 'panzerkaefer') ? this.pack.decoy(e) : null;
+      if (decoy) { tx = decoy.x; ty = decoy.y; if (Math.hypot(tx - e.x, ty - e.y) < 14) speed = 0; }
       const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
       // Königin bleibt beim Zielen stehen
       if (e.kind === 'koenigin' && this.aimLine) speed = 0;
@@ -1075,7 +1098,8 @@ export class RunScene extends Phaser.Scene {
     if (!e.active) return;
     const st = this.state.stats;
     const big = isBossKind(e.kind) || e.kind === 'panzerkaefer' ? 1 + st.bigGame : 1;
-    e.hp -= amount * this.starPower * big * situationMult(st, this.veinsMined, this.near);
+    const acid = e.acidUntil > this.state.timeSec ? 1 + e.acidTaken : 1;
+    e.hp -= amount * this.starPower * big * acid * situationMult(st, this.veinsMined, this.near);
     if (armored) {
       const spark = this.add.image(e.x + Math.cos(e.facing) * 14, e.y + Math.sin(e.facing) * 14, 'spark').setTint(0xc8cdd8).setDepth(9);
       this.tweens.add({ targets: spark, scale: 1.8, alpha: 0, duration: 160, onComplete: () => spark.destroy() });
@@ -1106,6 +1130,7 @@ export class RunScene extends Phaser.Scene {
       gem.setData('xp', e.xpValue);
       if (e.kind === 'spucker') gem.setScale(1.4);
       this.gems.push(gem);
+      this.pack?.onKill(e.x, e.y);
     }
     if (e === this.boss) {
       this.boss = null;
@@ -1230,6 +1255,7 @@ export class RunScene extends Phaser.Scene {
     if (this.state.stats.turretShield > 0 && this.turrets.some((t) => Phaser.Math.Distance.Between(t.base.x, t.base.y, this.player.x, this.player.y) <= BALANCE.turretShieldRange)) {
       amount *= 1 - this.state.stats.turretShield;
     }
+    if (this.pack) amount = this.pack.shieldPlayer(amount);
     const left = absorb(this.shield, amount);
     this.shield = left.shield;
     amount = left.hp;
@@ -1303,6 +1329,7 @@ export class RunScene extends Phaser.Scene {
       shield: this.shield,
       veinsMined: this.veinsMined,
       embers: this.embers.length,
+      bugs: this.pack?.count ?? 0,
       owned: { ...(this.state?.owned ?? {}) },
       shots: (this.bullets?.countActive(true) ?? 0) + (this.acid?.countActive(true) ?? 0),
     };

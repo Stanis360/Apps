@@ -1,4 +1,6 @@
 import type { Rng } from './rng';
+import { bugCap } from './bugs';
+import { BALANCE } from './balance';
 import type { ClassId, PlayerStats } from './stats';
 
 export type UpgradeId =
@@ -10,7 +12,8 @@ export type UpgradeId =
   | 'schwachstelle' | 'querschlaeger' | 'blutrausch' | 'grosswild' | 'kugelsturm'
   | 'frost' | 'schutzfeld' | 'drohnentuning' | 'selbstzerstoerung' | 'zwilling'
   | 'glutboden' | 'erzhunger' | 'steinhaut' | 'druckwelle' | 'aderbombe'
-  | 'stampfer' | 'lebensraub' | 'saeurespiegel' | 'gedraenge' | 'rammbock';
+  | 'stampfer' | 'lebensraub' | 'saeurespiegel' | 'gedraenge' | 'rammbock'
+  | 'grossesRudel' | 'brutpflege' | 'schnelleBrut' | 'saeurebiss' | 'platzer' | 'leibwache' | 'kleineBrutmutter';
 
 export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   schaden: { maxStacks: 5 },
@@ -49,11 +52,18 @@ export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   lebensraub: { maxStacks: 3 },
   saeurespiegel: { maxStacks: 4 },
   gedraenge: { maxStacks: Infinity },
+  grossesRudel: { maxStacks: Infinity },
+  brutpflege: { maxStacks: Infinity },
+  schnelleBrut: { maxStacks: 3 },
+  saeurebiss: { maxStacks: 3 },
+  platzer: { maxStacks: Infinity },
+  leibwache: { maxStacks: 3 },
   // Meisterkarten: einmal je Einsatz
   kugelsturm: { maxStacks: 1 },
   zwilling: { maxStacks: 1 },
   aderbombe: { maxStacks: 1 },
   rammbock: { maxStacks: 1 },
+  kleineBrutmutter: { maxStacks: 1 },
 };
 
 /** Die zwei unbegrenzten Boni jeder Klasse. */
@@ -62,6 +72,7 @@ export const CLASS_BONUS: Record<ClassId, UpgradeId[]> = {
   ingenieur: ['schwarm', 'ueberladung'],
   geologe: ['splittergranate', 'sprengmeister'],
   tank: ['dornenpanzer', 'koloss'],
+  zaehmer: ['grossesRudel', 'brutpflege'],
 };
 
 /** Vier weitere Boni je Klasse. */
@@ -70,11 +81,12 @@ export const CLASS_EXTRA: Record<ClassId, UpgradeId[]> = {
   ingenieur: ['frost', 'schutzfeld', 'drohnentuning', 'selbstzerstoerung'],
   geologe: ['glutboden', 'erzhunger', 'steinhaut', 'druckwelle'],
   tank: ['stampfer', 'lebensraub', 'saeurespiegel', 'gedraenge'],
+  zaehmer: ['schnelleBrut', 'saeurebiss', 'platzer', 'leibwache'],
 };
 
 /** Die Meisterkarte jeder Klasse: ab MASTER_LEVEL, dort sicher dabei, einmal je Einsatz. */
 export const CLASS_MASTER: Record<ClassId, UpgradeId> = {
-  soldat: 'kugelsturm', ingenieur: 'zwilling', geologe: 'aderbombe', tank: 'rammbock',
+  soldat: 'kugelsturm', ingenieur: 'zwilling', geologe: 'aderbombe', tank: 'rammbock', zaehmer: 'kleineBrutmutter',
 };
 export const MASTER_LEVEL = 8;
 const MASTERS = Object.values(CLASS_MASTER);
@@ -100,6 +112,7 @@ export function isCapped(id: UpgradeId, s: PlayerStats): boolean {
     case 'schwarm': case 'drohne': return droneCount(s) >= LIMITS.drones;
     case 'splittergranate': return grenadesPerThrow(s) >= LIMITS.grenades;
     case 'sprengmeister': return s.grenadeRadiusMult >= LIMITS.grenadeRadiusMult;
+    case 'grossesRudel': return bugCap(s) >= BALANCE.bugs.maxCap;
     default: return false;
   }
 }
@@ -192,6 +205,13 @@ export function applyUpgrade(stats: PlayerStats, id: UpgradeId): PlayerStats {
     case 'saeurespiegel': s.acidReflect += 0.25; break;
     case 'gedraenge': s.crowdDamage += 0.02; break;
     case 'rammbock': s.ram += 60; break;
+    case 'grossesRudel': s.bugSlots += 1; break;
+    case 'brutpflege': s.bugPower += 0.25; break;
+    case 'schnelleBrut': s.eggFaster += 1; break;
+    case 'saeurebiss': s.bugAcid += 0.1; break;
+    case 'platzer': s.bugBlast += 40; break;
+    case 'leibwache': s.bugGuard += 0.02; break;
+    case 'kleineBrutmutter': s.broodMother = true; break;
     case 'dornenpanzer': s.thorns += 6; break;
     case 'koloss': s.maxHp += 25; s.armor = Math.min(LIMITS.armor, s.armor + 0.03); s.regen += 0.5; break;
   }

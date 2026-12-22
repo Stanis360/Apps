@@ -3,3 +3,4 @@ dist
 tests/e2e/*.png
 dist-artifact
 dist-boni
+dist-zaehmer

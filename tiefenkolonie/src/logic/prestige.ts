@@ -1,6 +1,8 @@
 import { ZONES } from './baseMap';
 import { MAX_TIER, START_STOCK, forgeCost, storageUpgradeCost, type Factory, type GearKind } from './factory';
 
+import { CLASSES, type ClassId } from './stats';
+
 export const PRESTIGE_KEY = 'tiefenkolonie.prestige';
 export const CRYSTAL_PER_STAR = 100;
 export const POWER_COST = 3;
@@ -70,6 +72,12 @@ export function buyPower(p: Prestige): boolean {
 /** Sterne, die eine Neugründung jetzt bringt. */
 export const pendingStars = (p: Prestige) => Math.floor(p.earned / CRYSTAL_PER_STAR);
 export const canFound = (p: Prestige) => p.queenBeaten && pendingStars(p) > 0;
+
+/** Ab der wievielten Neugründung eine Klasse frei ist; ohne Eintrag von Anfang an. */
+export const CLASS_FOUNDED: Partial<Record<ClassId, number>> = { zaehmer: 1 };
+export const isClassUnlocked = (p: Prestige, c: ClassId) => p.founded >= (CLASS_FOUNDED[c] ?? 0);
+/** Klasse, die genau die n-te Neugründung freischaltet. */
+export const classUnlockedBy = (founded: number) => CLASSES.find((c) => CLASS_FOUNDED[c] === founded);
 
 /** Faktoren einer Gefahrenstufe. */
 export function dangerMult(danger: number): { hp: number; dmg: number; ore: number } {
