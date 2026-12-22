@@ -26,6 +26,7 @@ public final class SpiegelinselClient {
         modBus.addListener(MirrorShader::register);
         modBus.addListener((ModelEvent.BakingCompleted event) -> MirrorRenderer.forgetAll());
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> MirrorRenderer.clientTick());
+        NeoForge.EVENT_BUS.addListener(MirrorRenderer::afterLevel);
         NeoForge.EVENT_BUS.addListener((RecipesUpdatedEvent event) -> ReverseIndex.forget());
     }
 }

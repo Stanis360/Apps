@@ -1,5 +1,6 @@
 package io.github.stanis360.spiegelinsel.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -8,8 +9,10 @@ import io.github.stanis360.spiegelinsel.block.MirrorBlockEntity;
 import io.github.stanis360.spiegelinsel.logic.MirrorMath;
 import io.github.stanis360.spiegelinsel.reverse.Kind;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -21,6 +24,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import org.joml.Matrix4fStack;
 import org.joml.Vector3f;
 
 /** Zeichnet die Spiegelfläche und alles, was darunter hängt. Unten stehen keine echten Blöcke. */
@@ -31,6 +36,7 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     private static final int KEEP_TICKS = 200;
     private static final int[] KIND_COLORS = {0xFFD48A, 0xC78BFF, 0x9FE0FF, 0xB8FFC9, 0xFF9A6B, 0xFFA8D8, 0x7FF6FF, 0xFFF3A8};
     private static final Map<MirrorBlockEntity, MirrorImage> IMAGES = new HashMap<>();
+    private static final Set<MirrorBlockEntity> LATE = new LinkedHashSet<>();
     private static long ticks;
 
     static void clientTick() {
@@ -53,25 +59,70 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     static void forgetAll() {
         IMAGES.values().forEach(MirrorImage::close);
         IMAGES.clear();
+        LATE.clear();
     }
 
     @Override
     public void render(MirrorBlockEntity mirror, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Level level = mirror.getLevel();
-        if (level == null || mirror.plane() == MirrorBlockEntity.NO_PLANE || !MirrorConfig.SHOW_MIRROR.get()) {
+        if (level == null || mirror.plane() == MirrorBlockEntity.NO_PLANE || ShaderPacks.drawingShadows() || !MirrorConfig.SHOW_MIRROR.get()) {
             return;
         }
         MirrorImage image = IMAGES.computeIfAbsent(mirror, MirrorImage::new);
         image.lastUsed = ticks;
-        // Nach einem Tag springt die Zeit für Kommazahlen sonst sichtbar.
-        float time = level.getGameTime() % 24000 + partialTick;
-        image.draw(pose, partialTick, time);
-        BlockPos core = mirror.getBlockPos();
-        float radius = MirrorMath.radius(mirror.tier());
-        float surface = mirror.plane() - core.getY();
-        if (MirrorConfig.SHOW_REFLECTIONS.get()) {
-            creatures(mirror, level, radius, pose, buffers, partialTick);
+        boolean late = ShaderPacks.active();
+        if (late) {
+            LATE.add(mirror);
+        } else {
+            image.draw(pose, partialTick, time(level, partialTick));
         }
+        if (MirrorConfig.SHOW_REFLECTIONS.get()) {
+            creatures(mirror, level, MirrorMath.radius(mirror.tier()), pose, buffers, partialTick);
+        }
+        if (!late) {
+            light(mirror, image, pose, buffers, partialTick, time(level, partialTick));
+        }
+    }
+
+    /** Nach einem Tag springt die Zeit für Kommazahlen sonst sichtbar. */
+    private static float time(Level level, float partialTick) {
+        return level.getGameTime() % 24000 + partialTick;
+    }
+
+    /** Mit Shaderpaket kommt das Spiegelbild erst ins fertige Bild, vorher würde das Paket es verschlucken. */
+    static void afterLevel(RenderLevelStageEvent event) {
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL || LATE.isEmpty()) {
+            return;
+        }
+        float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(true);
+        Vec3 eye = event.getCamera().getPosition();
+        MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+        Matrix4fStack view = RenderSystem.getModelViewStack();
+        view.pushMatrix().mul(event.getModelViewMatrix());
+        RenderSystem.applyModelViewMatrix();
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(false);
+        for (MirrorBlockEntity mirror : LATE) {
+            MirrorImage image = IMAGES.get(mirror);
+            if (image == null || mirror.getLevel() == null || mirror.plane() == MirrorBlockEntity.NO_PLANE) {
+                continue;
+            }
+            BlockPos core = mirror.getBlockPos();
+            float time = time(mirror.getLevel(), partialTick);
+            PoseStack pose = new PoseStack();
+            pose.translate(core.getX() - eye.x, core.getY() - eye.y, core.getZ() - eye.z);
+            image.draw(pose, partialTick, time);
+            light(mirror, image, pose, buffers, partialTick, time);
+        }
+        LATE.clear();
+        buffers.endBatch(MirrorShader.VEIL);
+        buffers.endBatch(MirrorShader.GLOW);
+        view.popMatrix();
+        RenderSystem.applyModelViewMatrix();
+    }
+
+    private static void light(MirrorBlockEntity mirror, MirrorImage image, PoseStack pose, MultiBufferSource buffers, float partialTick, float time) {
+        float radius = MirrorMath.radius(mirror.tier());
+        float surface = mirror.plane() - mirror.getBlockPos().getY();
         float open = Mth.clamp(image.reveal(partialTick) / 12, 0, 1);
         float width = (radius + 2.5f) * open;
         VertexConsumer veil = buffers.getBuffer(MirrorShader.VEIL);
@@ -108,6 +159,8 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
 
     private static void ring(PoseStack.Pose pose, VertexConsumer out, float y, float radius, float width, int rgb, int alpha) {
         int color = alpha << 24 | rgb;
+        // Große Spiegel sieht man von weiter weg.
+        width *= 0.8f + radius / 25;
         for (int i = 0; i < SEGMENTS; i++) {
             float a = Mth.TWO_PI * i / SEGMENTS;
             float b = Mth.TWO_PI * (i + 1) / SEGMENTS;
@@ -154,15 +207,15 @@ final class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
                 float pulse = 0.5f + 0.5f * Mth.sin(time * 0.12f + i * 1.7f);
                 cube(pose, out, x, y, z, 0.56f + 0.05f * pulse, (int) (50 + 70 * pulse) << 24 | rgb);
                 // Hinter der Maschine nach unten ins Freie, dort ist der Faden gut zu sehen.
-                thread(pose, out, x, z, y - 0.5f, y - 5.5f, 0.07f + 0.04f * pulse, rgb);
+                thread(pose, out, x, z, y - 0.5f, y - 3.5f, 0.05f + 0.04f * pulse, rgb);
                 float drop = Mth.frac(time * 0.02f + i * 0.31f);
-                cube(pose, out, x, y - 0.6f - drop * 4.5f, z, 0.13f * (1 - drop) + 0.04f, (int) (220 * (1 - drop)) << 24 | rgb);
+                cube(pose, out, x, y - 0.6f - drop * 3, z, 0.13f * (1 - drop) + 0.04f, (int) (220 * (1 - drop)) << 24 | rgb);
             }
         }
     }
 
     private static void thread(PoseStack.Pose pose, VertexConsumer out, float x, float z, float from, float to, float width, int rgb) {
-        int near = 150 << 24 | rgb;
+        int near = 120 << 24 | rgb;
         out.addVertex(pose, x - width, from, z).setColor(near);
         out.addVertex(pose, x + width, from, z).setColor(near);
         out.addVertex(pose, x + width, to, z).setColor(rgb);

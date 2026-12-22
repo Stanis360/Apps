@@ -1,6 +1,10 @@
 package io.github.stanis360.spiegelinsel.reverse;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.JsonOps;
 import io.github.stanis360.spiegelinsel.ModContent;
 import io.github.stanis360.spiegelinsel.logic.MirrorMath;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
@@ -11,20 +15,26 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.stream.Collectors;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.MilkBucketItem;
 import net.minecraft.world.item.armortrim.ArmorTrim;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -37,6 +47,7 @@ import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -50,7 +61,10 @@ import org.slf4j.Logger;
  * <li>Hat ein Gegenstand mehrere Rezepte, egal aus welcher Mod, zählt von jeder Zutat nur die kleinste Menge.
  * <li>Was beim Bauen nur geteilt wird, lässt sich nicht umkehren. Maschinen teilen oft ergiebiger als die Werkbank,
  *     zum Beispiel Lohenruten in Lohenstaub.
- * <li>Rohes Erz kommt nie zurück, weil Maschinen es vervielfachen.
+ * <li>Rohes Erz und Farbstoff kommen nie zurück, weil Maschinen sie vervielfachen.
+ * <li>Entsteht ein Gegenstand auch im Ofen, in einer Maschine mit eigener Rezeptart oder durch Verdoppeln, bleibt er
+ *     gesperrt. Was dieser zweite Weg wirklich kostet, lässt sich nicht sicher lesen.
+ * <li>Werkzeug als Zutat und gefüllte Eimer kommen nie zurück, sie sind im Rezept nicht verbraucht oder in der Welt umsonst.
  * </ul>
  */
 public final class ReverseIndex {
@@ -62,6 +76,11 @@ public final class ReverseIndex {
     private final Map<Item, Item> unburnt = new HashMap<>();
     private final Map<Item, Forging> forged = new HashMap<>();
     private final Map<Item, LifeRecipe> life = new HashMap<>();
+    /** Gegenstände, die es auch auf einem Weg gibt, dessen Kosten niemand sicher kennt. */
+    private final Set<Item> locked = new HashSet<>();
+    /** Was sich aus einem einzelnen Gegenstand mehrfach schneiden oder mahlen lässt. */
+    private final Map<Item, Set<Item>> pieces = new HashMap<>();
+    private final DynamicOps<JsonElement> json;
 
     private record Forging(Item base, List<Reversal.Part> parts) {}
 
@@ -91,6 +110,7 @@ public final class ReverseIndex {
 
     private ReverseIndex(RecipeManager manager, HolderLookup.Provider registries) {
         this.registries = registries;
+        this.json = registries.createSerializationContext(JsonOps.INSTANCE);
         long start = System.nanoTime();
         Map<Item, List<Source>> sources = new HashMap<>();
         Map<Item, Set<Item>> smelted = new HashMap<>();
@@ -101,18 +121,22 @@ public final class ReverseIndex {
                 LOG.debug("Rezept {} lässt sich nicht umkehren", holder.id(), e);
             }
         }
+        sources.forEach((item, list) -> list.stream().filter(Source::splits)
+                .forEach(source -> source.inputs.keySet().forEach(set -> set.forEach(whole -> pieces.computeIfAbsent(whole, i -> new HashSet<>()).add(item)))));
         sources.forEach((item, list) -> {
             List<Reversal.Part> parts = commonParts(item, list);
-            if (!parts.isEmpty()) {
+            if (!parts.isEmpty() && !locked.contains(item) && !smelted.containsKey(item) && !forged.containsKey(item)) {
                 apart.put(item, parts);
             }
         });
+        dropDearChoices(sources);
         smelted.forEach((item, raw) -> {
             // Kommt derselbe Gegenstand auch anders zustande, könnte der andere Weg billiger sein.
-            if (raw.size() == 1 && !raw.contains(Items.AIR) && !sources.containsKey(item)) {
+            if (raw.size() == 1 && !raw.contains(Items.AIR) && !locked.contains(item) && !forged.containsKey(item) && !sources.containsKey(item)) {
                 unburnt.put(item, raw.iterator().next());
             }
         });
+        forged.keySet().removeIf(item -> locked.contains(item) || sources.containsKey(item) || smelted.containsKey(item));
         LOG.info("Spiegelinsel: {} Gegenstände zerlegbar, {} entbrennbar, {} abschmiedbar, {} Tiere in {} ms", apart.size(), unburnt.size(),
                 forged.size(), life.size(), (System.nanoTime() - start) / 1_000_000);
     }
@@ -125,6 +149,11 @@ public final class ReverseIndex {
             return;
         }
         ItemStack result = recipe.getResultItem(registries);
+        boolean machine = !BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()).getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE);
+        if (machine && (result == null || result.isEmpty() || recipe.getIngredients().stream().allMatch(Ingredient::isEmpty))) {
+            Recipe.CODEC.encodeStart(json, recipe).ifSuccess(this::lockResults);
+            return;
+        }
         if (result == null || result.isEmpty() || new ItemStack(result.getItem()).is(ModContent.NOT_REVERSIBLE)) {
             return;
         }
@@ -144,23 +173,48 @@ public final class ReverseIndex {
         }
         // Verdoppeln, Reparieren und Umfüllen sagt nichts darüber, woraus etwas besteht.
         if (inputs.isEmpty() || inputs.keySet().stream().anyMatch(set -> set.contains(result.getItem()))) {
+            if (result.getCount() > 1) {
+                locked.add(result.getItem());
+            }
             return;
         }
-        if (recipe.getType() == RecipeType.SMELTING) {
+        if (recipe instanceof AbstractCookingRecipe) {
             Item raw = rawForm(inputs.keySet().iterator().next());
             smelted.computeIfAbsent(result.getItem(), i -> new HashSet<>()).add(raw);
-            return;
-        }
-        if (recipe.getType() == RecipeType.BLASTING || recipe.getType() == RecipeType.SMOKING || recipe.getType() == RecipeType.CAMPFIRE_COOKING) {
             return;
         }
         boolean crafting = recipe.getType() == RecipeType.CRAFTING && result.isComponentsPatchEmpty();
         sources.computeIfAbsent(result.getItem(), i -> new ArrayList<>()).add(new Source(crafting, inputs, result.getCount()));
     }
 
+    /** Mods mit eigener Rezeptart verraten ihr Ergebnis nur in der Rezeptdatei. */
+    private void lockResults(JsonElement recipe) {
+        recipe.getAsJsonObject().entrySet().forEach(entry -> {
+            String key = entry.getKey().toLowerCase(Locale.ROOT);
+            if (key.contains("result") || key.contains("output") || key.contains("drop")) {
+                lockAll(entry.getValue());
+            }
+        });
+    }
+
+    private void lockAll(JsonElement element) {
+        if (element.isJsonArray()) {
+            element.getAsJsonArray().forEach(this::lockAll);
+        } else if (element instanceof JsonObject object) {
+            object.entrySet().forEach(entry -> lockAll(entry.getValue()));
+        } else if (element.isJsonPrimitive() && element.getAsJsonPrimitive().isString()) {
+            ResourceLocation id = ResourceLocation.tryParse(element.getAsString());
+            if (id != null) {
+                BuiltInRegistries.ITEM.getOptional(id).ifPresent(locked::add);
+            }
+        }
+    }
+
     private void readSmithing(SmithingTransformRecipe recipe, Item result) {
-        Item base = cheapest(itemsOf(recipe.base));
-        if (base == null || base == result || forged.containsKey(result)) {
+        Set<Item> bases = itemsOf(recipe.base);
+        Item base = cheapest(bases);
+        // Passen mehrere Grundlagen, käme sonst nach einer billigen eine teure zurück.
+        if (bases.size() != 1 || base == result || forged.containsKey(result)) {
             return;
         }
         List<Reversal.Part> parts = new ArrayList<>();
@@ -184,15 +238,15 @@ public final class ReverseIndex {
     /** Rohform eines Ofenrezepts. Luft steht für „kommt nie zurück“ und macht den Weg mehrdeutig. */
     private static Item rawForm(Set<Item> inputs) {
         Item raw = cheapest(inputs);
-        return raw == null || !returnable(raw) || new ItemStack(raw).isDamageableItem() ? Items.AIR : raw;
+        return raw == null || !returnable(raw) ? Items.AIR : raw;
     }
 
     // ---------------------------------------------------------------- Zutaten bestimmen
 
     /** Von jeder Zutat die kleinste Menge, die alle bekannten Rezepte gemeinsam haben. */
-    private static List<Reversal.Part> commonParts(Item item, List<Source> all) {
+    private List<Reversal.Part> commonParts(Item item, List<Source> all) {
         List<Source> list = all;
-        if (list.stream().noneMatch(Source::crafting) || list.stream().anyMatch(Source::splits)) {
+        if (filled(item) || list.stream().noneMatch(Source::crafting) || list.stream().anyMatch(Source::splits)) {
             return List.of();
         }
         // Umfärben ist keine eigene Herstellung.
@@ -203,7 +257,7 @@ public final class ReverseIndex {
         for (Source source : list) {
             Map<Item, Double> amounts = new LinkedHashMap<>();
             source.inputs.forEach((set, count) -> {
-                Item part = cheapest(set);
+                Item part = smallest(set);
                 if (part != null) {
                     amounts.merge(part, count / (double) source.made, Double::sum);
                 }
@@ -225,10 +279,43 @@ public final class ReverseIndex {
         return parts;
     }
 
+    /** Passen ein ganzer Kohlkopf und ein Blatt davon, kommt nur das Blatt zurück. */
+    @Nullable
+    private Item smallest(Set<Item> items) {
+        Item best = cheapest(items);
+        Set<Item> tried = new HashSet<>();
+        while (best != null && tried.add(best)) {
+            Set<Item> cut = new HashSet<>(pieces.getOrDefault(best, Set.of()));
+            cut.retainAll(items);
+            cut.removeAll(tried);
+            if (cut.isEmpty()) {
+                break;
+            }
+            best = cheapest(cut);
+        }
+        return best;
+    }
+
+    /** Stand eine Auswahl aus Mods zur Wahl und ist das Ausgewählte selbst zerlegbar, könnte es wertvoller sein als das Eingebaute. */
+    private void dropDearChoices(Map<Item, List<Source>> sources) {
+        Set<Item> crafted = Set.copyOf(apart.keySet());
+        apart.replaceAll((item, parts) -> parts.stream().filter(part -> {
+            Item back = part.item().getItem();
+            boolean vanilla = BuiltInRegistries.ITEM.getKey(back).getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE);
+            return vanilla || !crafted.contains(back)
+                    || sources.get(item).stream().flatMap(source -> source.inputs.keySet().stream()).noneMatch(set -> set.size() > 1 && set.contains(back));
+        }).toList());
+        apart.values().removeIf(List::isEmpty);
+    }
+
+    private static boolean filled(Item item) {
+        return item instanceof MilkBucketItem || item instanceof BucketItem bucket && bucket.content != Fluids.EMPTY;
+    }
+
     private static boolean returnable(Item item) {
         ItemStack stack = new ItemStack(item);
         // Ein Milcheimer bleibt beim Backen als Eimer übrig. Käme er zurück, gäbe es Eimer umsonst.
-        return !stack.is(ModContent.NEVER_RETURNED) && !stack.hasCraftingRemainingItem();
+        return !stack.is(ModContent.NEVER_RETURNED) && !stack.hasCraftingRemainingItem() && !stack.isDamageableItem();
     }
 
     /** Passen mehrere Gegenstände in ein Rezept, kommt immer derselbe gewöhnliche zurück, am liebsten einer aus Minecraft. */
@@ -238,6 +325,9 @@ public final class ReverseIndex {
         int bestRank = Integer.MAX_VALUE;
         for (Item item : items) {
             int rank = BuiltInRegistries.ITEM.getId(item);
+            if (new ItemStack(item).is(ModContent.ORDINARY)) {
+                rank -= 1 << 28;
+            }
             if (new ItemStack(item).is(ModContent.PRECIOUS)) {
                 rank += 1 << 28;
             }
@@ -384,6 +474,7 @@ public final class ReverseIndex {
             case UNFORGE -> forged.keySet();
             case UNBURN -> unburnt.keySet();
             case BIRTH -> life.keySet();
+            case COPY -> BuiltInRegistries.ITEM.getDataMap(ModContent.COPY_COST).keySet().stream().map(BuiltInRegistries.ITEM::get).collect(Collectors.toSet());
             default -> Set.of();
         };
     }

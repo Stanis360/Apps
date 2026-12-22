@@ -38,11 +38,11 @@ void main() {
     float luma = dot(color, LUMA);
     // Jede Farbe wird zu ihrem Gegenteil, die Helligkeit bleibt.
     vec3 opposite = clamp(2.0 * luma - color, 0.0, 1.0);
-    opposite = mix(vec3(dot(opposite, LUMA)), opposite, 1.5);
+    opposite = mix(vec3(dot(opposite, LUMA)), opposite, 1.6);
     vec3 violet = luma * vec3(0.86, 0.78, 1.65) + vec3(0.02, 0.01, 0.06);
-    color = mix(opposite, violet, 0.42) * 1.28;
-    // Das Spiegelbild leuchtet nachts ein wenig von selbst, Lampen leuchten kräftig.
-    vec3 lit = max(light, vec3(0.46, 0.42, 0.62));
+    color = mix(opposite, violet, 0.38) * 1.42;
+    // Unter der echten Insel ist es dunkel, das Spiegelbild leuchtet darum von selbst, Lampen leuchten kräftig.
+    vec3 lit = max(light * 1.08, vec3(0.74, 0.7, 0.9));
     color *= lit;
     color += smoothstep(0.86, 1.0, lamp) * luma * vec3(0.05, 0.55, 0.6);
     // Wellen laufen langsam über die Insel.

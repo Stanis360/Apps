@@ -36,10 +36,10 @@ def opposite(pixels):
     luma = luma[..., None]
     turned = np.clip(2 * luma - c, 0, 1)
     grey = (turned @ np.array([0.299, 0.587, 0.114]))[..., None]
-    turned = grey + (turned - grey) * 1.5
+    turned = grey + (turned - grey) * 1.6
     violet = luma * np.array([0.86, 0.78, 1.65]) + np.array([0.02, 0.01, 0.06])
     out = pixels.copy()
-    out[..., :3] = np.clip((turned * 0.58 + violet * 0.42) * 1.28, 0, 1) * 255
+    out[..., :3] = np.clip((turned * 0.62 + violet * 0.38) * 1.42, 0, 1) * 255
     return out
 
 
@@ -292,10 +292,14 @@ MACHINES = {
 for name, blocks in MACHINES.items():
     write(f"data/{MOD}/tags/block/spiegelt/{name}.json", {"values": blocks})
 write(f"data/{MOD}/tags/item/nicht_umkehrbar.json", {"values": [
-    common(t) for t in ("storage_blocks", "ingots", "nuggets", "gems", "dusts", "raw_materials", "ores", "rods/blaze")] + [mc("nether_star"), own("mirror")]})
-write(f"data/{MOD}/tags/item/kommt_nie_zurueck.json", {"values": [common("raw_materials"), common("ores"), optional("#c:storage_blocks/raw_iron"),
+    common(t) for t in ("storage_blocks", "ingots", "nuggets", "gems", "dusts", "dyes", "raw_materials", "ores", "rods/blaze")] + [mc("nether_star"), own("mirror")] +
+    # Endziele der Schwestermods, die sollen immer Arbeit bleiben.
+    [optional(i) for i in ("miniplanet:star_remnant", "miniplanet:star_cradle", "miniplanet:planet_capsule", "stadtimglas:clockwork_heart", "stadtimglas:masterpiece",
+                           "sternweber:star_prism", "himmelszucht:ewiger_funke", "himmelszucht:sternenlegierung", "schwarzesloch:dark_matter", "weltenbaum:fruit_dawn")]})
+write(f"data/{MOD}/tags/item/kommt_nie_zurueck.json", {"values": [common("raw_materials"), common("ores"), common("dyes"), optional("#c:storage_blocks/raw_iron"),
     optional("#c:storage_blocks/raw_gold"), optional("#c:storage_blocks/raw_copper"), optional("#c:clumps"), optional("#c:shards"), optional("#c:crystals")]})
 write(f"data/{MOD}/tags/item/kostbar.json", {"values": [common("ingots"), common("gems"), common("storage_blocks"), common("nether_stars")]})
+write(f"data/{MOD}/tags/item/gewoehnlich.json", {"values": [mc("cobblestone"), mc("oak_planks"), mc("oak_log")]})
 write(f"data/{MOD}/tags/item/nicht_reparierbar.json", {"values": []})
 
 # ---------------------------------------------------------------- Abschreiben: Dinge, die man auf einer Himmelsinsel kaum findet
@@ -402,13 +406,13 @@ for kind, german, english, german_hint, english_hint in (
 text(gui + "kind.missing", "Stell dafür oben auf die Insel: %s", "Place this on your island: %s")
 text(gui + "kind.on", "An für alles aus Rohren. Klick schaltet aus.", "On for everything from pipes. Click to turn off.")
 text(gui + "kind.off", "Aus für alles aus Rohren. Klick schaltet ein.", "Off for everything from pipes. Click to turn on.")
-text(gui + "kind.copy", "Geht nur mit einem Gegenstand vor dem Spiegel.", "Only works with an item in front of the mirror.")
+text(gui + "kind.hand_only", "Geht nur mit einem Gegenstand vor dem Spiegel.", "Only works with an item in front of the mirror.")
 text(gui + "action.start", "Klick: anfangen", "Click to start")
 text(gui + "action.stop", "Klick: anhalten", "Click to stop")
 text(gui + "return", "Rückgabe: %s %%", "Returns: %s%%")
 text(gui + "return.hint", "Rechts bekommst du mehr Zutaten zurück, links mehr Schimmer.", "Right returns more ingredients, left more shimmer.")
-text(gui + "shimmer", "Schimmer: %s / %s", "Shimmer: %s / %s")
-text(gui + "energy", "Strom: %s / %s", "Power: %s / %s")
+text(gui + "shimmer", "Schimmer: %s/%s", "Shimmer: %s/%s")
+text(gui + "energy", "Strom: %s/%s", "Power: %s/%s")
 text(gui + "rate", "%s Umkehrungen/min", "%s reversals/min")
 text(gui + "waiting", "Im Eingang: %s", "Waiting: %s")
 text(gui + "shards", "Splitter holen", "Take shards")
@@ -440,6 +444,7 @@ text(f"message.{MOD}.unbound", "Klick zuerst auf einen Spiegelkern", "Click a mi
 text(f"message.{MOD}.gone", "Dort steht kein Spiegelkern mehr", "There is no mirror core there anymore")
 text(f"message.{MOD}.blocked", "Am Spiegelkern ist kein Platz zum Stehen", "There is no room to stand at the mirror core")
 text(f"jei.{MOD}.title", "Umkehren", "Reversing")
-text(f"jei.{MOD}.share", "%s %% zurück", "%s%% back")
+text(f"jei.{MOD}.share", "Enthält im Schnitt %s, davon kommen bis zu 95 %% zurück", "Contains %s on average, up to 95%% of that comes back")
+text(f"jei.{MOD}.cost", "Kostet %s Schimmer", "Costs %s shimmer")
 for index, language in enumerate(("de_de", "en_us")):
     write(f"assets/{MOD}/lang/{language}.json", {key: value[index] for key, value in TEXT.items()})

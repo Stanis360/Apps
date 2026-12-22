@@ -142,6 +142,13 @@ public final class MirrorGameTests {
         for (Item item : List.of(Items.IRON_INGOT, Items.IRON_NUGGET, Items.GOLD_NUGGET, Items.COPPER_INGOT, Items.DIAMOND, Items.COAL, Items.REDSTONE, Items.NETHERITE_SCRAP)) {
             helper.assertTrue(find(helper, item, Kind.UNBURN) == null, item + " darf nicht entbrennbar sein");
         }
+        for (Item item : List.of(Items.GREEN_DYE, Items.BROWN_DYE, Items.WATER_BUCKET, Items.MILK_BUCKET)) {
+            helper.assertTrue(find(helper, item, Kind.TAKE_APART) == null && find(helper, item, Kind.UNBURN) == null, item + " darf nicht umkehrbar sein");
+        }
+        // Ein weißes Bett färbt drei Wolle mit einem Farbstoff, eine Säge holt die Wolle wieder heraus.
+        helper.assertTrue(part(find(helper, Items.RED_WOOL, Kind.TAKE_APART), Items.RED_DYE) == 0, "Farbstoff darf nicht zurückkommen");
+        helper.assertTrue(part(find(helper, Items.DISPENSER, Kind.TAKE_APART), Items.BOW) == 0, "Ein abgenutzter Bogen käme neu zurück");
+        helper.assertTrue(part(find(helper, Items.FURNACE, Kind.TAKE_APART), Items.COBBLESTONE) == 8, "Ein Ofen besteht aus 8 Bruchstein");
         helper.assertTrue(part(find(helper, Items.CAKE, Kind.TAKE_APART), Items.MILK_BUCKET) == 0, "Ein Kuchen darf keine Eimer erzeugen");
         helper.assertTrue(part(find(helper, Items.CAKE, Kind.TAKE_APART), Items.WHEAT) == 3, "Ein Kuchen besteht aus 3 Weizen");
         // An der Steinsäge kostet eine Treppe nur einen Stein, an der Werkbank anderthalb.

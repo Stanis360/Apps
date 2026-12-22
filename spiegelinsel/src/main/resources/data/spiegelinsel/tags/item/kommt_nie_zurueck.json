@@ -2,6 +2,7 @@
   "values": [
     "#c:raw_materials",
     "#c:ores",
+    "#c:dyes",
     {
       "id": "#c:storage_blocks/raw_iron",
       "required": false

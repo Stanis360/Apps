@@ -2,9 +2,12 @@ package io.github.stanis360.spiegelinsel.client;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-/** Stellt Blockflächen auf den Kopf. Danach zeigen sie nach innen, darum gehen die vier Ecken in umgekehrter Reihenfolge weiter. */
+/** Stellt Blockflächen auf den Kopf und tauscht dabei Licht und Schatten von oben und unten. Danach zeigen sie nach innen, darum gehen die vier Ecken in umgekehrter Reihenfolge weiter. */
 final class FlippingConsumer implements VertexConsumer {
     private static final int CORNERS = 4;
+    /** Minecraft malt Unterseiten halb so hell wie Oberseiten. Im Spiegel ist es umgekehrt. */
+    private static final float NOW_TOP = 2;
+    private static final float NOW_BOTTOM = 0.75f;
 
     private final VertexConsumer target;
     /** Oberkante des Blockstapels, an der gespiegelt wird, doppelt gezählt. */
@@ -37,14 +40,19 @@ final class FlippingConsumer implements VertexConsumer {
     void flush() {
         if (corner == CORNERS - 1) {
             for (int i = CORNERS - 1; i >= 0; i--) {
+                float shade = normal[i][1] > 0.9f ? NOW_TOP : normal[i][1] < -0.9f ? NOW_BOTTOM : 1;
                 target.addVertex(position[i][0], position[i][1], position[i][2])
-                        .setColor(color[i][0], color[i][1], color[i][2], color[i][3])
+                        .setColor(brighten(color[i][0], shade), brighten(color[i][1], shade), brighten(color[i][2], shade), color[i][3])
                         .setUv(uv[i][0], uv[i][1])
                         .setUv2(light[i][0], light[i][1])
                         .setNormal(normal[i][0], normal[i][1], normal[i][2]);
             }
         }
         corner = -1;
+    }
+
+    private static int brighten(int value, float factor) {
+        return Math.min(255, (int) (value * factor));
     }
 
     @Override

@@ -54,6 +54,8 @@ public final class ModContent {
     public static final TagKey<Item> NEVER_RETURNED = ItemTags.create(Spiegelinsel.id("kommt_nie_zurueck"));
     /** Steht in einem Rezept auch etwas Billigeres zur Wahl, kommt das Billigere zurück. */
     public static final TagKey<Item> PRECIOUS = ItemTags.create(Spiegelinsel.id("kostbar"));
+    /** Passt in ein Rezept vieles, kommt das hier Genannte zuerst zurück. */
+    public static final TagKey<Item> ORDINARY = ItemTags.create(Spiegelinsel.id("gewoehnlich"));
     public static final TagKey<Item> NOT_REPAIRABLE = ItemTags.create(Spiegelinsel.id("nicht_reparierbar"));
     /** Preis einer Abschrift in Schimmer. Was hier fehlt, lässt sich nicht abschreiben, außer verzauberten Büchern. */
     public static final DataMapType<Item, Integer> COPY_COST =

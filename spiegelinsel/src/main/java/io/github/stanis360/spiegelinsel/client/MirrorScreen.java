@@ -59,6 +59,8 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
     private static final int KIND_STEP = 19;
     private static final int SLIDER_Y = 184;
     private static final int BUTTON_Y = 201;
+    private static final int SHARDS_WIDTH = 74;
+    private static final int AUTO_WIDTH = 50;
     private static final int RIGHT_X = MirrorMenu.RIGHT_X;
     private static final int RIGHT_WIDTH = 162;
     private static final int ACTION_X = RIGHT_X + 23;
@@ -154,8 +156,8 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
         for (Slot slot : menu.slots) {
             slot(g, slot);
         }
-        button(g, LEFT_X, 82, Component.translatable("gui.spiegelinsel.shards"), CYAN, false, mouseX, mouseY);
-        button(g, LEFT_X + 86, 40, Component.translatable("gui.spiegelinsel.auto." + (mirror.autoOutput() ? "on" : "off")), TEXT, mirror.autoOutput(), mouseX, mouseY);
+        button(g, LEFT_X, SHARDS_WIDTH, Component.translatable("gui.spiegelinsel.shards"), CYAN, false, mouseX, mouseY);
+        button(g, LEFT_X + LEFT_WIDTH - AUTO_WIDTH, AUTO_WIDTH, Component.translatable("gui.spiegelinsel.auto." + (mirror.autoOutput() ? "on" : "off")), TEXT, mirror.autoOutput(), mouseX, mouseY);
         bars(g);
         actions(g, mouseX, mouseY);
         grid(g, mouseX, mouseY);
@@ -365,7 +367,7 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
             g.fill(x, y, x + 16, y + 16, 0xB00D0B1A);
         }
         if (row.count() > 0) {
-            String text = row.count() < 10_000 ? Long.toString(row.count()) : number(row.count()).replace(" ", "");
+            String text = row.count() < 10_000 ? Long.toString(row.count()) : number(row.count());
             float scale = 0.6f;
             g.pose().translate(x + 16.5f - font.width(text) * scale, y + 11, 0);
             g.pose().scale(scale, scale, 1);
@@ -418,10 +420,10 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
     private int hoveredButton(double mouseX, double mouseY) {
         int y = topPos + BUTTON_Y;
         int arrow = leftPos + LEFT_X + LEFT_WIDTH - 13;
-        if (inside(mouseX, mouseY, leftPos + LEFT_X, y, 82, 16)) {
+        if (inside(mouseX, mouseY, leftPos + LEFT_X, y, SHARDS_WIDTH, 16)) {
             return MirrorMenu.BUTTON_SHARDS;
         }
-        if (inside(mouseX, mouseY, leftPos + LEFT_X + 86, y, 40, 16)) {
+        if (inside(mouseX, mouseY, leftPos + LEFT_X + LEFT_WIDTH - AUTO_WIDTH, y, AUTO_WIDTH, 16)) {
             return MirrorMenu.BUTTON_AUTO;
         }
         if (inside(mouseX, mouseY, arrow, topPos + PICTURE_Y + 2, 11, 11)) {
@@ -527,7 +529,7 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
         if (mirror.machineCount(kind) == 0) {
             lines.addAll(font.split(Component.translatable("gui.spiegelinsel.kind.missing", kind.icon().getHoverName()).withStyle(ChatFormatting.GOLD), 190));
         } else if (overview) {
-            String state = kind == Kind.COPY ? "copy" : mirror.enabled(kind) ? "on" : "off";
+            String state = kind == Kind.COPY ? "hand_only" : mirror.enabled(kind) ? "on" : "off";
             lines.addAll(font.split(Component.translatable("gui.spiegelinsel.kind." + state).withStyle(ChatFormatting.WHITE), 190));
         } else if (canAct(kind)) {
             lines.add(Component.translatable(mirror.action() == kind ? "gui.spiegelinsel.action.stop" : "gui.spiegelinsel.action.start").withStyle(ChatFormatting.WHITE).getVisualOrderText());
@@ -542,7 +544,7 @@ public final class MirrorScreen extends AbstractContainerScreen<MirrorMenu> {
     // ---------------------------------------------------------------- Zahlen
 
     private static String number(double value) {
-        String[] units = {"", " k", " M", " G", " T"};
+        String[] units = {"", "k", "M", "G", "T"};
         int unit = 0;
         while (value >= 1000 && unit < units.length - 1) {
             value /= 1000;
