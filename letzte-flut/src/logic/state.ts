@@ -24,7 +24,7 @@ export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp
   max?: number; castAt?: number; castEnd?: number }
 
 /** Lavabrocken im Flug, landet zur Zeit at. */
-export interface Bomb { id: number; x: number; y: number; at: number }
+export interface Bomb { id: number; x: number; y: number; at: number; /** Blitz statt Lavabrocken. */ bolt?: boolean }
 export interface Shot { id: number; from: 'player' | 'frog' | 'turret'; x: number; y: number; vx: number; vy: number; left: number }
 
 /** Zähler für die Erfolge, je Insel. */
@@ -38,7 +38,7 @@ export interface Log {
 export const newLog = (): Log => ({ hits: 0, fires: 0, walls: 0, leaks: 0, chests: 0, meat: 0, crafted: 0, sling: 0, traps: 0, bombs: 0 });
 
 export type Phase = 'playing' | 'won' | 'lost';
-export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'tower' | 'truce' | 'luggage' | 'time';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time';
 
 export interface Game {
   /** Nur im Endlos-Urlaub. islandIndex nennt dann die Landschaft. */
@@ -104,7 +104,7 @@ export type GameEvent =
   | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'crafted' }
   | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
   | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needTool'; tool: ToolId }
-  | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean }
+  | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean; bolt?: boolean }
   | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' } | { type: 'luggage'; found: number }
   | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
   | { type: 'night'; index: number } | { type: 'day'; index: number }

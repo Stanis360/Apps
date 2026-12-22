@@ -16,6 +16,7 @@ import { award } from './logic/achievements';
 import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showOffer, showPause, showTrip, showTripEnd } from './ui/panel';
 import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
+import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { BUILD, TEXT } from './texts/de';
@@ -199,15 +200,20 @@ function ending(e: Ending) {
   addAwards(won);
 }
 
+function weatherToast() {
+  const text = TEXT.weatherToast[weatherNow(game)];
+  if (text) hud.toast(text);
+}
+
 function handle(events: GameEvent[]) {
   if (!events.length) return;
   renderer.react(events, game);
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
-      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); break;
+      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); weatherToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
-      case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); break;
+      case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); weatherToast(); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
         hud.toast(e.known ? TEXT.planKnown : TEXT.plan(BUILD[e.plan].name));
@@ -364,6 +370,8 @@ function frame(now: number) {
     const hold = renderer.calm ? 0 : Math.min(dt, renderer.freeze);
     renderer.freeze -= hold;
     rest += dt - hold;
+    const sky = weatherNow(game);
+    sound.setRain(sky === 'rain' ? weatherStrength(game) * 0.7 : sky === 'storm' ? weatherStrength(game) : 0);
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }

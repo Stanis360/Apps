@@ -34,6 +34,7 @@ export const CAUSE: Record<LossCause, string> = {
   flood: 'Die letzte Flut hat die Insel verschluckt.',
   swim: 'Die Strömung hat dich mitgerissen.',
   crab: 'Die Kreaturen aus dem Meer waren stärker.',
+  bolt: 'Der Blitz hat dich getroffen.',
   lava: 'Ein Lavabrocken hat dich erwischt.',
   hunger: 'Du bist verhungert.',
   tower: 'Der Leuchtturm ist eingestürzt.',
@@ -46,6 +47,7 @@ export const EXCUSE: Record<LossCause, string> = {
   flood: '„Der Pool ist jetzt überall. Ohne Aufpreis!“',
   swim: '„Schwimmen ist im Preis enthalten. Zurückschwimmen nicht.“',
   crab: '„Unser Animationsteam meint es manchmal zu gut.“',
+  bolt: '„Für Wetter haften wir nur bei Sonnenschein.“',
   lava: '„Die Hot-Stone-Massage ist vom Umtausch ausgeschlossen.“',
   hunger: '„Sie hatten ohne Frühstück gebucht.“',
   tower: '„Wir nennen es jetzt Leuchtruine. Eintritt: 6 Euro.“',
@@ -65,6 +67,14 @@ export const TEXT = {
       : brutes && n === 1 ? 'Jetzt kommen Panzerkrabben. Sie reißen Mauern ein, und Feuer bremst sie nicht.'
       : n > 0 ? 'Die nächste Flut kommt höher, mit mehr Angreifern.'
         : frogs ? 'Das Meer steigt. Achtung, Spuckfrösche! Mauern fangen ihre Spucke ab.' : 'Das Meer steigt. Flutkrabben kommen an Land.',
+  weather: { clear: '', rain: 'Regen', fog: 'Nebel', storm: 'Gewitter', ash: 'Ascheregen' },
+  forecast: (name: string) => `Nachts: ${name}`,
+  weatherToast: {
+    clear: '', rain: 'Es regnet. Beeren wachsen schneller nach, aber Feuer hält Angreifer schlechter fern.',
+    fog: 'Nebel zieht auf. Du siehst weniger, dafür kommen die Angreifer langsamer voran.',
+    storm: 'Gewitter! Blaue Kreise zeigen, wo der Blitz einschlägt. Er trifft auch Angreifer.',
+    ash: 'Ascheregen. Du siehst weniger, dafür kommen die Angreifer langsamer voran.',
+  },
   dayToast: 'Geschafft, die Angreifer ziehen ab. Das Wasser bleibt.',
   arrive: ['', 'Ein Riff hat dein Boot zerschlagen. Für das neue brauchst du Hartholz von den Urwaldriesen.', 'Der Vulkan hat dein Boot in Brand gesetzt. Weich den Lavabrocken aus: Ein gelber Kreis warnt dich.'],
   needTool: (tool: string) => (tool === 'pick' ? 'Für Obsidian brauchst du eine Spitzhacke.' : 'Für den Urwaldriesen brauchst du eine Steinaxt.'),

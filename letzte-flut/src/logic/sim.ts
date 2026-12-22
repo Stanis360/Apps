@@ -3,6 +3,7 @@ import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from '.
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
+import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { bossNight, sinks, type IslandDef } from './islands';
 import { judge } from './missions';
 import { flowField, tilesOf } from './path';
@@ -159,13 +160,14 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   mapChanged(w);
 }
 
-function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sling' | 'traps' | 'bombs', quiet = false) {
+function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sling' | 'traps' | 'bombs' | 'bolt', quiet = false) {
   if (c.hp <= 0) return;
   c.hp -= amount;
   if (!quiet) c.hurtAt = g.time;
   if (c.hp > 0) return;
-  g.kills++;
-  if (by) g.log[by]++;
+  // Was der Blitz trifft, geht nicht auf das Konto des Spielers.
+  if (by !== 'bolt') g.kills++;
+  if (by && by !== 'bolt') g.log[by]++;
   out.push({ type: 'crabDead', x: c.x, y: c.y, kind: c.kind });
   if (c.kind === 'boss') {
     // Beute: Fleisch, ein zusätzliches Souvenir und beim ersten Mal der Bauplan der Kokoskanone.
@@ -354,6 +356,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
   const { solid, barrier } = tilesOf(g, w);
   const fires = g.buildings.filter((b) => b.kind === 'fire' && !b.out);
   const traps = g.buildings.filter((b) => b.kind === 'trap');
+  const sky = weatherNow(g), fireRange = CRAB.fireRange * (sky === 'rain' || sky === 'storm' ? WEATHER.fireRange : 1), haste = sky === 'fog' || sky === 'ash' ? WEATHER.fogSpeed : 1;
   const p = g.player, prize = prizeOf(g), boat = prize?.leak ? undefined : prize;
   for (const c of g.crabs) {
     const m = bodyOf(c.kind);
@@ -408,10 +411,10 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
         ax = goal[0] + 0.5 - c.x; ay = goal[1] + 0.5 - c.y;
       }
     }
-    const len = Math.hypot(ax, ay), warm = fires.some((f) => distanceTo(f, c.x, c.y) < CRAB.fireRange);
+    const len = Math.hypot(ax, ay), warm = fires.some((f) => distanceTo(f, c.x, c.y) < fireRange);
     if (warm && !c.leaving && has(g, 'lighter')) damageCrab(g, c, PERK.burn * dt, out, undefined, true);
     if (len > 0) {
-      const slow = warm ? m.fireSlow : 1;
+      const slow = (warm ? m.fireSlow : 1) * haste;
       const v = ((c.kind === 'frog' ? FROG.speed * hop(g.time, c.id) : m.speed) * slow * (c.leaving ? 1.6 : 1) * dt) / len;
       slide(c, ax * v, ay * v, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
       c.angle = Math.atan2(ay, ax);
@@ -483,12 +486,25 @@ function moveShots(g: Game, w: World, dt: number, out: GameEvent[]) {
   });
 }
 
+/** Regen gießt die Beeren, im Gewitter schlagen Blitze ein. Der Kreis warnt vorher, und auch Angreifer werden getroffen. */
+function weather(g: Game, dt: number) {
+  const sky = weatherNow(g);
+  if (sky !== 'rain' && sky !== 'storm') return;
+  for (const o of g.objects) if (o.kind === 'berry' && o.readyAt > g.time) o.readyAt -= dt * (WEATHER.regrow - 1);
+  if (sky !== 'storm' || weatherStrength(g) < 1) return;
+  if (g.nextBombAt < g.time - 5) g.nextBombAt = g.time + 1;
+  if (g.time < g.nextBombAt) return;
+  g.nextBombAt = g.time + WEATHER.boltEvery * (0.7 + random(g) * 0.6);
+  for (let i = 0; i < 2; i++) {
+    const a = random(g) * Math.PI * 2, r = i === 0 ? random(g) * 1.6 : 2.5 + random(g) * 3.5;
+    g.bombs.push({ id: g.nextId++, x: g.player.x + Math.cos(a) * r, y: g.player.y + Math.sin(a) * r, at: g.time + WEATHER.boltWarn + i * 0.3, bolt: true });
+  }
+}
+
 /** Der Vulkan schleudert Brocken in die Nähe des Spielers. Wo sie landen, bleibt manchmal Obsidian liegen. */
 function erupt(g: Game, w: World, out: GameEvent[]) {
-  const def = w.island.def;
-  if (!def.eruptions) return;
-  const day = clockAt(def, g.time).day;
-  if (g.time >= g.nextBombAt) {
+  const def = w.island.def, day = clockAt(def, g.time).day;
+  if (def.eruptions && g.time >= g.nextBombAt) {
     g.nextBombAt = g.time + def.eruptions[day] * (0.8 + random(g) * 0.4);
     out.push({ type: 'rumble' });
     for (let i = 0; i < 2 + Math.floor(day / 2); i++) {
@@ -498,6 +514,13 @@ function erupt(g: Game, w: World, out: GameEvent[]) {
   }
   g.bombs = g.bombs.filter((b) => {
     if (g.time < b.at) return true;
+    if (b.bolt) {
+      const hit = (x: number, y: number) => Math.hypot(x - b.x, y - b.y) < WEATHER.boltRadius;
+      out.push({ type: 'impact', x: b.x, y: b.y, wet: false, bolt: true });
+      if (hit(g.player.x, g.player.y)) hitPlayer(g, WEATHER.boltPlayer, 'bolt', out);
+      for (const c of g.crabs) if (hit(c.x, c.y)) damageCrab(g, c, c.kind === 'boss' ? WEATHER.boltBoss : WEATHER.boltCreature, out, 'bolt');
+      return false;
+    }
     const wet = depthAt(g, w, b.x, b.y) > 0.1, near = (x: number, y: number) => Math.hypot(x - b.x, y - b.y) < BOMB.radius;
     out.push({ type: 'impact', x: b.x, y: b.y, wet });
     if (near(g.player.x, g.player.y)) hitPlayer(g, BOMB.player, 'lava', out);
@@ -589,6 +612,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   if (g.phase === 'playing') moveCrabs(g, w, dt, out);
   if (g.phase === 'playing') fireTurrets(g, out);
   if (g.phase === 'playing') moveShots(g, w, dt, out);
+  if (g.phase === 'playing') weather(g, dt);
   if (g.phase === 'playing') erupt(g, w, out);
   wreckage(g, w, out);
   judge(g, w, out);

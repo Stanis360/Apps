@@ -4,6 +4,7 @@ import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
 import { sinks } from '../logic/islands';
 import { progress } from '../logic/missions';
+import { weatherOf } from '../logic/weather';
 import { BOSS_TEXT, PERK_TEXT } from '../texts/souvenirs';
 import { MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { heightAt } from '../logic/island';
@@ -173,6 +174,10 @@ export class Hud {
     $('uhr-balken').style.width = `${(1 - c.progress) * 100}%`;
     $('uhr').className = (c.night ? 'nacht' : '') + (!c.night && c.secondsLeft < 30 ? ' eilig' : '');
 
+    const sky = weatherOf(g, c.day, true), here = c.night ? sky : weatherOf(g, c.day, false), text = c.night || here !== 'clear' ? TEXT.weather[here] : '';
+    const ahead = !c.night && sky !== 'clear' ? TEXT.forecast(TEXT.weather[sky]) : '';
+    $('uhr-wetter').textContent = [text, ahead].filter(Boolean).join(' · ');
+    $('uhr-wetter').hidden = !text && !ahead;
     const trip = $('uhr-reise');
     trip.hidden = !g.trip && !g.mission;
     if (g.mission) {

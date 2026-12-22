@@ -5,6 +5,7 @@ export class Sound {
   private ctx: AudioContext | null = null;
   private out!: GainNode;
   private sea!: GainNode;
+  private rain!: GainNode;
   private noise!: AudioBuffer;
   private last = new Map<string, number>();
   constructor(public muted: boolean) {}
@@ -27,6 +28,12 @@ export class Sound {
       swell.frequency.value = 0.13; depth.gain.value = 0.035;
       swell.connect(depth).connect(this.sea.gain);
       src.connect(low).connect(this.sea).connect(this.out);
+      const drops = a.createBufferSource(), high = a.createBiquadFilter();
+      drops.buffer = this.noise; drops.loop = true;
+      high.type = 'highpass'; high.frequency.value = 1400;
+      this.rain = a.createGain(); this.rain.gain.value = 0;
+      drops.connect(high).connect(this.rain).connect(this.out);
+      drops.start(0, 1.3);
       src.start(); swell.start();
     } catch { this.ctx = null; }
   }
@@ -34,6 +41,9 @@ export class Sound {
   setMuted(m: boolean) { this.muted = m; if (this.ctx) this.out.gain.setTargetAtTime(m ? 0 : 0.5, this.ctx.currentTime, 0.03); }
   setQuiet(q: boolean) { if (this.ctx) void (q ? this.ctx.suspend() : this.ctx.resume()); }
   setSea(strength: number) { if (this.ctx) this.sea.gain.setTargetAtTime(0.06 + strength * 0.12, this.ctx.currentTime, 1.5); }
+
+  /** Regen von 0 bis 1. */
+  setRain(strength: number) { if (this.ctx) this.rain.gain.setTargetAtTime(strength * 0.075, this.ctx.currentTime, 0.8); }
 
   private tone(freq: number, to: number, len: number, type: OscillatorType, vol: number, delay = 0) {
     const a = this.ctx!, t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
@@ -102,7 +112,8 @@ export class Sound {
         case 'sling': this.puff(2200, 0.1, 0.25); this.tone(300, 620, 0.08, 'triangle', 0.18); break;
         case 'spit': this.tone(150, 330, 0.16, 'sine', 0.35); this.puff(800, 0.1, 0.2); break;
         case 'rumble': this.tone(62, 38, 1.4, 'triangle', 0.5); this.puff(90, 1.3, 0.9); break;
-        case 'impact': this.puff(e.wet ? 1600 : 240, 0.45, 0.8); this.tone(95, 35, 0.4, 'triangle', 0.5); break;
+        case 'impact': if (e.bolt) { this.puff(3000, 0.14, 0.9); this.puff(260, 1.5, 1); this.tone(70, 28, 1.3, 'triangle', 0.7); break; }
+          this.puff(e.wet ? 1600 : 240, 0.45, 0.8); this.tone(95, 35, 0.4, 'triangle', 0.5); break;
         case 'splat': this.puff(600, 0.14, 0.35, 2); break;
         case 'needTool': this.tone(150, 130, 0.12, 'square', 0.08); break;
         case 'fireOut': this.puff(4200, 0.7, 0.35); break;

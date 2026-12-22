@@ -12,6 +12,8 @@ import { barrelSprite, buildingSprite, decorSprite, draw, drawCast, drawSwaying,
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
+import { cloudShadows, drawBolt, drawSky, rainRings } from './sky';
+import { WEATHER, weatherNow, weatherStrength } from '../logic/weather';
 
 interface Bit { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; color: string; size: number }
 interface Label { x: number; y: number; text: string; life: number; color: string; size?: number }
@@ -33,6 +35,8 @@ export class Renderer {
   private bits: Bit[] = [];
   private labels: Label[] = [];
   private scorch: { x: number; y: number; life: number }[] = [];
+  private bolts: { x: number; y: number; life: number; seed: number }[] = [];
+  private flash = 0;
   /** Druckwellen und Rollstaub: wachsen und verblassen. */
   private rings: { x: number; y: number; r: number; life: number; max: number; color: string }[] = [];
   /** Bogen des letzten Schlags. */
@@ -64,6 +68,8 @@ export class Renderer {
     this.bits = [];
     this.labels = [];
     this.scorch = [];
+    this.bolts = [];
+    this.flash = 0;
     this.rings = [];
     this.ghosts = [];
     this.slash = null;
@@ -123,7 +129,12 @@ export class Renderer {
       else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
       else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
       else if (e.type === 'rumble') this.shake = Math.max(this.shake, 0.3);
-      else if (e.type === 'impact') {
+      else if (e.type === 'impact' && e.bolt) {
+        this.bolts.push({ x: e.x, y: e.y, life: 0.34, seed: e.x * 7 + e.y });
+        this.burst(e.x, e.y, ['#ffffff', '#bcd4ff', '#ffe58a'], 20, 2.2);
+        this.scorch.push({ x: e.x, y: e.y, life: 3 });
+        if (Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < 9) { this.flash = 1; this.shake = Math.max(this.shake, 0.3); }
+      } else if (e.type === 'impact') {
         this.burst(e.x, e.y, e.wet ? ['#eafcf4', '#9fd8d2'] : ['#ff8a3c', '#ffc75a', '#3b3036', '#5a4a4c'], 22, 2.1);
         if (!e.wet) this.scorch.push({ x: e.x, y: e.y, life: 6 });
         if (Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < 7) this.shake = 0.35;
@@ -163,13 +174,23 @@ export class Renderer {
       if (d.h > sea + 0.12 && d.x > view.x0 - 1 && d.x < view.x1 + 1) draw(c, decorSprite(d.kind, d.v), X(d.x), Y(d.y), u * d.size, d.flip);
     }
 
+    const sky = weatherNow(g), force = weatherStrength(g), now = this.calm ? 0 : performance.now() / 1000, wet = sky === 'rain' || sky === 'storm';
+    if (sky === 'clear' && !clock.night && def.look !== 'volcano') cloudShadows(c, now, view, X, Y, u, Math.min(1, force * 2));
+    if (wet && !this.calm) rainRings(c, now, view, X, Y, u, force * (sky === 'storm' ? 1.4 : 1));
+
     this.scorch = this.scorch.filter((s) => (s.life -= dt) > 0);
     for (const s of this.scorch) {
       const k = Math.min(1, s.life / 3);
       c.fillStyle = `rgba(30,18,24,${0.6 * k})`; c.beginPath(); c.ellipse(X(s.x), Y(s.y), u * 0.8, u * 0.5, 0, 0, 7); c.fill();
       c.fillStyle = `rgba(255,120,50,${Math.max(0, s.life - 3) * 0.25})`; c.beginPath(); c.ellipse(X(s.x), Y(s.y), u * 0.4, u * 0.24, 0, 0, 7); c.fill();
     }
-    for (const b of g.bombs) {
+    for (const b of g.bombs) if (b.bolt) {
+      const t = Math.max(0, Math.min(1, 1 - (b.at - time) / WEATHER.boltWarn)), rx = u * WEATHER.boltRadius;
+      c.fillStyle = `rgba(150,190,255,${0.16 + t * 0.26})`; c.beginPath(); c.ellipse(X(b.x), Y(b.y), rx, rx * 0.8, 0, 0, 7); c.fill();
+      c.strokeStyle = '#cfe0ff'; c.lineWidth = u * 0.055; c.stroke();
+      c.lineWidth = u * 0.09; c.beginPath(); c.ellipse(X(b.x), Y(b.y), rx * (1 - t), rx * 0.8 * (1 - t), 0, 0, 7); c.stroke();
+    }
+    for (const b of g.bombs) if (!b.bolt) {
       // Warnkreis: Der Rand zeigt den Umkreis, die Füllung die verbleibende Zeit.
       const t = Math.max(0, Math.min(1, 1 - (b.at - time) / BOMB.warnSeconds)), rx = u * BOMB.radius;
       c.fillStyle = 'rgba(255,90,40,.22)'; c.beginPath(); c.ellipse(X(b.x), Y(b.y), rx, rx * 0.8, 0, 0, 7); c.fill();
@@ -299,7 +320,7 @@ export class Renderer {
     for (const [, paint] of list) paint();
 
     this.drawSlash(p, X, Y);
-    for (const b of g.bombs) {
+    for (const b of g.bombs) if (!b.bolt) {
       const left = b.at - time;
       if (left > 0.75) continue;
       const x = X(b.x + left * 3), y = Y(b.y - left * 14);
@@ -311,11 +332,16 @@ export class Renderer {
       c.fillStyle = '#ff8a3c'; c.beginPath(); c.arc(x + u * 0.07, y + u * 0.08, u * 0.17, 0, 7); c.fill();
     }
     if (def.look === 'volcano' && !this.calm) this.drawAsh(performance.now() / 1000, W, H, ox, oy);
-    this.drawLife(def.look, clock.night, sea, view, X, Y);
+    if (!wet) this.drawLife(def.look, clock.night, sea, view, X, Y);
     if (ghost) this.drawGhost(g, w, ghost, X, Y);
     this.drawBits(dt, X, Y);
-    this.drawNight(g, clock.night, clock.progress, X, Y);
-    this.drawFireflies(def.look, clock.night ? Math.min(1, clock.progress * 5, (1 - clock.progress) * 6) : 0, sea, view, X, Y);
+    this.drawNight(g, clock.night, clock.progress, X, Y, sky === 'fog' || sky === 'ash' ? force : 0);
+    drawSky(c, sky, force, clock.night, now, W, H, ox, oy, view, X, Y, u);
+    this.bolts = this.bolts.filter((q) => (q.life -= dt) > 0);
+    for (const q of this.bolts) drawBolt(c, X(q.x), Y(q.y), u, Math.min(1, q.life / 0.2), q.seed);
+    this.flash = Math.max(0, this.flash - dt * 4);
+    if (this.flash > 0 && !this.calm) { c.fillStyle = `rgba(214,226,255,${this.flash * 0.3})`; c.fillRect(0, 0, W, H); }
+    if (!wet) this.drawFireflies(def.look, clock.night ? Math.min(1, clock.progress * 5, (1 - clock.progress) * 6) : 0, sea, view, X, Y);
     this.drawGlow(g, X, Y, time);
     this.drawLabels(dt, X, Y);
     this.drawPointers(g, X, Y);
@@ -410,7 +436,7 @@ export class Renderer {
       const x = 12 + (i * 13.7) % 56 + Math.sin(t * 0.5 + i) * 0.9, y = 12 + (i * 31.3) % 56 + Math.cos(t * 0.4 + i * 1.7) * 0.8, on = Math.max(0, Math.sin(t * 1.4 + i * 2.4)) * dusk;
       if (on < 0.05 || x < view.x0 || x > view.x1 || y < view.y0 || y > view.y1 || this.heightOf(x, y) < Math.max(2.2, sea + 0.3)) continue;
       const px = X(x), py = Y(y - 0.7);
-      c.fillStyle = `rgba(190,255,110,${on * 0.16})`; c.beginPath(); c.arc(px, py, u * 0.2, 0, 7); c.fill();
+      for (const r of [0.24, 0.16, 0.09]) { c.fillStyle = `rgba(190,255,110,${on * 0.1})`; c.beginPath(); c.arc(px, py, u * r, 0, 7); c.fill(); }
       c.fillStyle = `rgba(235,255,170,${on * 0.9})`; c.beginPath(); c.arc(px, py, u * 0.04, 0, 7); c.fill();
     }
     c.globalCompositeOperation = 'source-over';
@@ -463,7 +489,7 @@ export class Renderer {
   }
 
   /** Dunkelheit als halbtransparente Schicht, in die Feuer und Spieler Löcher leuchten. */
-  private drawNight(g: Game, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number) {
+  private drawNight(g: Game, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number, fog: number) {
     const c = this.c, W = this.canvas.width, H = this.canvas.height;
     const dusk = night ? Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 9 + 0.15) : 0;
     const warm = night ? 0 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
@@ -474,11 +500,11 @@ export class Renderer {
     const d = this.dark.getContext('2d')!;
     d.globalCompositeOperation = 'source-over';
     d.clearRect(0, 0, dw, dh);
-    d.fillStyle = `rgba(14,22,66,${0.74 * dusk})`;
+    d.fillStyle = `rgba(14,22,66,${(0.74 + fog * 0.08) * dusk})`;
     d.fillRect(0, 0, dw, dh);
     d.globalCompositeOperation = 'destination-out';
     const hole = (x: number, y: number, r: number, power: number) => {
-      const gx = X(x) * k, gy = Y(y) * k, gr = r * this.unit * k;
+      const gx = X(x) * k, gy = Y(y) * k, gr = r * (1 - fog * 0.22) * this.unit * k;
       const grad = d.createRadialGradient(gx, gy, 0, gx, gy, gr);
       grad.addColorStop(0, `rgba(0,0,0,${power})`);
       grad.addColorStop(0.45, `rgba(0,0,0,${power * 0.7})`);

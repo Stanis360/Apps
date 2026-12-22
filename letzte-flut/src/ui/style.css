@@ -17,6 +17,8 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #uhr i, .wert i { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .16); overflow: hidden; }
 #uhr i { margin-top: 6px; }
 #uhr b, .wert b { display: block; height: 100%; width: 0; background: var(--sonne); border-radius: 4px; }
+#uhr em { display: block; margin-top: 6px; font-style: normal; font-size: 15px; font-weight: 700; color: #bfe3f2; }
+#uhr:has(em:not([hidden])) ~ #boss { top: 166px; }
 #uhr small { display: block; margin-top: 7px; font-size: 15px; font-weight: 700; color: var(--sonne); }
 #uhr:has(small:not([hidden])) ~ #meldungen { top: 140px; }
 #flut { width: 100%; margin-top: 9px; padding: 6px 8px; border-radius: 8px; background: #1f5361; font-weight: 700; font-size: 15px; }
@@ -24,6 +26,10 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #flut.bereit { background: var(--sonne); color: #3b2a08; }
 #uhr:has(button:not([hidden])) ~ #meldungen { top: 152px; }
 #uhr:has(small:not([hidden])):has(button:not([hidden])) ~ #meldungen { top: 180px; }
+#uhr:has(em:not([hidden])) ~ #meldungen { top: 132px; }
+#uhr:has(em:not([hidden])):has(small:not([hidden])) ~ #meldungen { top: 166px; }
+#uhr:has(em:not([hidden])):has(button:not([hidden])) ~ #meldungen { top: 180px; }
+#uhr:has(em:not([hidden])):has(small:not([hidden])):has(button:not([hidden])) ~ #meldungen { top: 208px; }
 #uhr.nacht { background: rgba(26, 28, 82, .9); }
 #uhr.nacht b { background: #a9b8ff; }
 #uhr.eilig span { color: #ffab93; }
@@ -176,7 +182,7 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #boss strong { font: 900 30px/1 "Londrina Solid", Figtree, sans-serif; text-shadow: 0 2px 0 #2c0d05, 0 0 12px rgba(20, 8, 20, .8); }
 #boss i { display: block; height: 16px; margin-top: 6px; padding: 3px; border-radius: 9px; background: rgba(30, 12, 20, .88); }
 #boss b { display: block; height: 100%; border-radius: 6px; background: var(--koralle); transition: width .12s; }
-#hud:has(#boss:not([hidden])) #meldungen { top: 212px !important; }
+#hud:has(#boss:not([hidden])) #meldungen { top: 236px !important; }
 #wahl { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background: rgba(8, 32, 42, .82); text-align: center; animation: rein .25s ease-out; }
 #wahl h2 { margin: 0; font: 900 clamp(44px, 8vh, 70px)/.95 "Londrina Solid", Figtree, sans-serif; }
 #wahl p { margin: 0 0 10px; font-size: 18px; }
