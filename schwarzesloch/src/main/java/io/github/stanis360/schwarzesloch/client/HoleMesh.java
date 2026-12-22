@@ -79,7 +79,7 @@ final class HoleMesh {
                 if (streak < -0.75 + f * f * 0.75) {
                     continue;
                 }
-                float heat = Mth.clamp(f * (HEAT.length - 1) - (float) streak * 0.9f, 0, HEAT.length - 1.001f);
+                float heat = Mth.clamp(f * f * (HEAT.length - 1.4f) + f * 0.6f - (float) streak * 0.9f, 0, HEAT.length - 1.001f);
                 int color = FastColor.ARGB32.lerp(heat % 1, HEAT[(int) heat], HEAT[(int) heat + 1]);
                 float size = cell * (0.75f + 0.4f * random.nextFloat());
                 float x = (float) Math.cos(angle) * radius - size / 2;

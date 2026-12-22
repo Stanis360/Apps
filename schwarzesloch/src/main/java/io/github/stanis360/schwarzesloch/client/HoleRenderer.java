@@ -27,10 +27,14 @@ final class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity> {
     /** Radius und Höhe des Lochs je Stufe, dazwischen wird überblendet. */
     private static final float[] RADIUS = {0, 0.36f, 0.8f, 1.5f, 2.8f, 4.6f, 5.4f};
     private static final float[] HEIGHT = {1.2f, 1.9f, 3.2f, 5.6f, 9.5f, 15f, 17f};
+    private static final Vec3 X = new Vec3(1, 0, 0);
+    private static final Vec3 Z = new Vec3(0, 0, 1);
     private static final float SOCKET_TOP = 0.9f;
-    private static final float TILT = 14;
+    private static final float TILT = 20;
     private static final int SEGMENTS = 64;
     private static final int FLASH_TICKS = 45;
+    private static final int TRAIL_STEPS = 14;
+    private static final float TRAIL_LENGTH = 0.16f;
     private static final int[] DEBRIS = {0xFF7F7F7F, 0xFF6A6A6A, 0xFF86603F, 0xFF9A9A9A, 0xFFFFB347, 0xFFFF7A2A};
 
     /** Nur ein Zugang zu den geschützten Bausteinen von Minecraft. */
@@ -91,11 +95,15 @@ final class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity> {
         pose.pushPose();
         pose.translate(center.x, center.y, center.z);
         halo(pose.last(), glow, camera, radius);
+        pose.pushPose();
+        tilt(pose, time);
+        diskGlow(pose.last(), glow, radius);
         if (stage == HoleMath.MAX_STAGE) {
-            pose.pushPose();
-            tilt(pose, time);
             jets(pose.last(), glow, radius, Mth.clamp((shown - 5) * 4 + 0.4f, 0, 1));
-            pose.popPose();
+        }
+        pose.popPose();
+        if (HoleConfig.SHOW_MOBS.get()) {
+            trails(hole, pose, glow, radius, time, partialTick);
         }
         float flash = (level.getGameTime() - hole.flashTime() + partialTick) / FLASH_TICKS;
         if (flash >= 0 && flash < 1) {
@@ -132,26 +140,42 @@ final class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity> {
         }
     }
 
-    private static void mobs(HoleBlockEntity hole, PoseStack pose, MultiBufferSource buffers, Vec3 center, float radius, float time, float partialTick) {
+    private static float phase(HoleBlockEntity hole, int orbit, float partialTick) {
         long gameTime = hole.getLevel() == null ? 0 : hole.getLevel().getGameTime();
-        float outer = radius * 3.1f + 0.5f;
-        float size = 0.3f + radius * 0.3f;
+        return ((gameTime + HoleBlockEntity.phaseOffset(orbit)) % HoleMath.CYCLE_TICKS + partialTick) / HoleMath.CYCLE_TICKS;
+    }
+
+    private static float orbitDistance(float phase, float radius) {
+        return Mth.lerp((float) Math.pow(phase, 2.2), radius * 3.1f + 0.5f, radius * 0.7f);
+    }
+
+    /** Dreht sich nach innen immer schneller. */
+    private static float orbitAngle(int orbit, float phase) {
+        return orbit * 2.4f - Mth.TWO_PI * (1.1f * phase + 1.6f * phase * phase * phase);
+    }
+
+    /** Jede Bahn liegt anders schräg, damit die Mobs nicht in der Scheibe verschwinden. */
+    private static void orbitPlane(PoseStack pose, int orbit, float time) {
+        pose.mulPose(Axis.YP.rotationDegrees(orbit * 137 + time * 0.1f));
+        pose.mulPose(Axis.ZP.rotationDegrees(orbit % 2 == 0 ? 28 + orbit * 3 : -20 - orbit * 3));
+    }
+
+    private static void mobs(HoleBlockEntity hole, PoseStack pose, MultiBufferSource buffers, Vec3 center, float radius, float time, float partialTick) {
+        float size = 0.35f + radius * 0.4f;
         for (int i = 0; i < HoleMath.MAX_ORBITS; i++) {
             ShadowData shadow = ShadowItem.data(hole.items().getStackInSlot(i));
             if (shadow == null || !hole.active(i)) {
                 continue;
             }
-            float p = ((gameTime + HoleBlockEntity.phaseOffset(i)) % HoleMath.CYCLE_TICKS + partialTick) / HoleMath.CYCLE_TICKS;
-            float distance = Mth.lerp((float) Math.pow(p, 2.2), outer, radius * 0.7f);
-            float angle = i * 2.4f - time * 0.01f - Mth.TWO_PI * (0.9f * p + 1.6f * p * p * p);
+            float p = phase(hole, i, partialTick);
             float stretch = 1 + 3 * Mth.square(Mth.clamp((p - 0.6f) / 0.4f, 0, 1));
             float grow = size * Mth.clamp(p * 12, 0, 1);
             pose.pushPose();
             pose.translate(center.x, center.y, center.z);
-            tilt(pose, time);
+            orbitPlane(pose, i, time);
             // Danach zeigt die x-Achse vom Loch weg, daran zieht die Gezeitenkraft den Mob in die Länge.
-            pose.mulPose(Axis.YP.rotation(-angle));
-            pose.translate(distance, 0, 0);
+            pose.mulPose(Axis.YP.rotation(-orbitAngle(i, p)));
+            pose.translate(orbitDistance(p, radius), 0, 0);
             pose.scale(grow * stretch, grow / Mth.sqrt(stretch), grow / Mth.sqrt(stretch));
             pose.mulPose(Axis.ZP.rotationDegrees(70 * Mth.clamp((p - 0.45f) * 3, 0, 1)));
             pose.mulPose(Axis.YP.rotationDegrees(180));
@@ -159,6 +183,50 @@ final class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity> {
             MobPreview.draw(shadow.mob(), pose, buffers, partialTick, LightTexture.FULL_BRIGHT);
             pose.popPose();
         }
+    }
+
+    /** Leuchtspur hinter jedem Mob. */
+    private static void trails(HoleBlockEntity hole, PoseStack pose, VertexConsumer out, float radius, float time, float partialTick) {
+        for (int i = 0; i < HoleMath.MAX_ORBITS; i++) {
+            if (!hole.active(i)) {
+                continue;
+            }
+            float p = phase(hole, i, partialTick);
+            float width = (0.05f + radius * 0.06f) * Mth.clamp(p * 6, 0, 1);
+            int rgb = i % 2 == 0 ? 0xFFA046 : 0xB070FF;
+            pose.pushPose();
+            orbitPlane(pose, i, time);
+            for (int step = 0; step < TRAIL_STEPS; step++) {
+                float from = p - step * TRAIL_LENGTH / TRAIL_STEPS;
+                float to = p - (step + 1) * TRAIL_LENGTH / TRAIL_STEPS;
+                if (to < 0) {
+                    break;
+                }
+                float fadeFrom = 1 - step / (float) TRAIL_STEPS;
+                float fadeTo = 1 - (step + 1f) / TRAIL_STEPS;
+                for (int plane = 0; plane < 2; plane++) {
+                    trailEdge(pose.last(), out, i, from, radius, width * fadeFrom, plane, color(rgb, 0.75f * fadeFrom), false);
+                    trailEdge(pose.last(), out, i, to, radius, width * fadeTo, plane, color(rgb, 0.75f * fadeTo), true);
+                }
+            }
+            pose.popPose();
+        }
+    }
+
+    private static void trailEdge(PoseStack.Pose pose, VertexConsumer out, int orbit, float phase, float radius, float width, int plane, int color, boolean flip) {
+        float angle = orbitAngle(orbit, phase);
+        float distance = orbitDistance(phase, radius);
+        for (int side = -1; side <= 1; side += 2) {
+            float offset = flip ? -side * width : side * width;
+            float reach = distance + (plane == 0 ? offset : 0);
+            out.addVertex(pose, Mth.cos(angle) * reach, plane == 0 ? 0 : offset, Mth.sin(angle) * reach).setColor(color);
+        }
+    }
+
+    /** Die Scheibe leuchtet über ihre Würfel hinaus. */
+    private static void diskGlow(PoseStack.Pose pose, VertexConsumer out, float radius) {
+        annulus(pose, out, X, Z, radius, radius * 1.7f, color(0xFFF0C0, 0.75f), color(0xFFB04A, 0.45f));
+        annulus(pose, out, X, Z, radius * 1.7f, radius * 3.3f, color(0xFFB04A, 0.45f), color(0xE0401E, 0));
     }
 
     // ---------------------------------------------------------------- Licht
@@ -202,14 +270,14 @@ final class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity> {
         annulus(pose, out, u, v, edge * 1.05f, edge * 3.4f, color(0xB0509A, 0.28f), color(0x5A2A9A, 0));
     }
 
-    private static final Vec3 X = new Vec3(1, 0, 0);
-    private static final Vec3 Z = new Vec3(0, 0, 1);
-
     /** Zwei Strahlen aus den Polen des Quasars. */
     private static void jets(PoseStack.Pose pose, VertexConsumer out, float radius, float strength) {
         for (int side = -1; side <= 1; side += 2) {
-            cone(pose, out, side, radius * 0.75f, radius * 4.6f, radius * 0.1f, radius * 0.42f, color(0xCFEBFF, 0.8f * strength), color(0x5A8CFF, 0));
-            cone(pose, out, side, radius * 0.75f, radius * 4.2f, radius * 0.22f, radius * 0.8f, color(0x6FA8FF, 0.4f * strength), color(0x5A5AFF, 0));
+            // Unten kürzer, damit der Strahl nicht durch die Insel sticht.
+            float length = side < 0 ? 0.68f : 1;
+            cone(pose, out, side, radius * 0.75f, radius * 4.8f * length, radius * 0.06f, radius * 0.22f, color(0xFFFFFF, 0.8f * strength), color(0x8FB8FF, 0));
+            cone(pose, out, side, radius * 0.75f, radius * 4.5f * length, radius * 0.14f, radius * 0.45f, color(0x9CCBFF, 0.45f * strength), color(0x5A8CFF, 0));
+            cone(pose, out, side, radius * 0.75f, radius * 4.0f * length, radius * 0.24f, radius * 0.75f, color(0x6F8CFF, 0.22f * strength), color(0x5A5AFF, 0));
         }
     }
 
@@ -229,7 +297,7 @@ final class HoleRenderer implements BlockEntityRenderer<HoleBlockEntity> {
         int count = 26;
         for (int i = 0; i < count; i++) {
             float f = Mth.frac(i / (float) count + time * 0.02f);
-            float y = radius * (0.9f + 3.4f * f) * (i % 2 == 0 ? 1 : -1);
+            float y = radius * (i % 2 == 0 ? 0.9f + 3.4f * f : -0.9f - 2 * f);
             float swing = radius * (0.08f + 0.3f * f);
             float angle = i * 2.4f + time * 0.15f;
             HoleMesh.cube(pose, out, Mth.cos(angle) * swing, y, Mth.sin(angle) * swing, radius * 0.11f * (1 - f), i % 3 == 0 ? 0xFFFFFFFF : 0xFF9CCBFF);

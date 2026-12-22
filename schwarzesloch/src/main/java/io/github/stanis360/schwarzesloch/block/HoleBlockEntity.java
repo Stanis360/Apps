@@ -215,9 +215,6 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         long time = server.getGameTime();
-        // Ein kleinerer Haltering fasst auch weniger.
-        mass = Math.min(mass, massCapacity());
-        energy = Math.min(energy, energyCapacity());
         if (time % 2 == 0) {
             suckItems(server);
         }
@@ -416,7 +413,8 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
                 loot.add(ModContent.DARK_MATTER.toStack(), made, HoleMath.lootLimit(ringTier()));
             }
         }
-        mass = Math.min(massCapacity(), mass + gained);
+        // Ohne Haltering kann mehr da sein, als hineinpasst. Das bleibt erhalten, damit ein Ringtausch nichts kostet.
+        mass = Math.max(mass, Math.min(massCapacity(), mass + gained));
         setChanged();
     }
 
@@ -438,16 +436,24 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
         }
     }
 
-    /** Darf der Gegenstand per Rechtsklick direkt hinein? */
+    private boolean isBetterRing(ItemStack stack) {
+        return stack.getItem() instanceof UpgradeItem upgrade && upgrade.type == UpgradeType.RING && upgrade.tier > ringTier();
+    }
+
+    /** Passt der Gegenstand per Rechtsklick direkt hinein? Sonst öffnet sich das Menü. */
     public boolean accepts(ItemStack stack) {
-        return stack.is(ModContent.FOOD) || stack.is(ModContent.SHADOW) || stack.getItem() instanceof UpgradeItem;
+        if (stack.is(ModContent.FOOD)) {
+            return feed(stack, true).getCount() < stack.getCount();
+        }
+        return isBetterRing(stack) || (stack.is(ModContent.SHADOW) || stack.getItem() instanceof UpgradeItem)
+                && ItemHandlerHelper.insertItem(items, stack, true).getCount() < stack.getCount();
     }
 
     public ItemStack insertByHand(ItemStack stack) {
         if (stack.is(ModContent.FOOD)) {
             return feed(stack, false);
         }
-        if (stack.getItem() instanceof UpgradeItem upgrade && upgrade.type == UpgradeType.RING && upgrade.tier > ringTier()) {
+        if (isBetterRing(stack)) {
             // Ein besserer Ring tauscht den alten direkt aus.
             ItemStack old = items.getStackInSlot(FIRST_UPGRADE_SLOT);
             items.setStackInSlot(FIRST_UPGRADE_SLOT, stack.copyWithCount(1));
@@ -587,6 +593,11 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
         setChanged();
     }
 
+    /** Füllstand der Masse für Komparatoren von 0 bis 15. */
+    int fillSignal() {
+        return (int) Math.min(15, 15 * mass / massCapacity());
+    }
+
     public long energy() {
         return energy;
     }
@@ -706,7 +717,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
             lastSyncHash = hash;
             sync();
         }
-        int signal = (int) (15 * mass / massCapacity());
+        int signal = fillSignal();
         if (signal != comparator) {
             comparator = signal;
             server.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());

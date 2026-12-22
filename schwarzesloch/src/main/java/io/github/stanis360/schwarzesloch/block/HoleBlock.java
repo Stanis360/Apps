@@ -118,6 +118,6 @@ public final class HoleBlock extends BaseEntityBlock {
     /** Komparator zeigt den Füllstand der Masse. */
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof HoleBlockEntity hole ? (int) (15 * hole.mass() / hole.massCapacity()) : 0;
+        return level.getBlockEntity(pos) instanceof HoleBlockEntity hole ? hole.fillSignal() : 0;
     }
 }

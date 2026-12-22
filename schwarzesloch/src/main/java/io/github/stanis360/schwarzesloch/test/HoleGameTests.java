@@ -305,6 +305,22 @@ public final class HoleGameTests {
         helper.succeed();
     }
 
+    /** Beim Tauschen liegt kurz gar kein Ring im Sockel, davon darf nichts verloren gehen. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void swappingTheRingKeepsMassAndEnergy(GameTestHelper helper) {
+        HoleBlockEntity hole = place(helper, 4);
+        long mass = hole.mass();
+        long energy = hole.energy();
+        upgrade(hole, UpgradeType.RING, ItemStack.EMPTY);
+        helper.runAfterDelay(10, () -> {
+            helper.assertTrue(hole.stage() == 1 && hole.mass() == mass && hole.energy() == energy, "Masse " + hole.mass() + ", Strom " + hole.energy());
+            helper.assertTrue(!hole.accepts(new ItemStack(Items.COBBLESTONE)), "Überfülltes Loch darf nichts annehmen");
+            ItemStack rest = hole.insertByHand(ModContent.RINGS.getLast().toStack(2));
+            helper.assertTrue(rest.getCount() == 1 && hole.ringTier() == 5 && hole.stage() == 4, "Stufe " + hole.stage());
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "empty")
     public static void menuTakesLootAndFeeds(GameTestHelper helper) {
         HoleBlockEntity hole = place(helper, 3);

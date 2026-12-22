@@ -102,6 +102,18 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         }
 
         @Override
+        public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            int x = getX();
+            int y = getY();
+            g.fill(x, y, x + width, y + height, isHoveredOrFocused() ? 0xFFFFD9A8 : SLOT_EDGE);
+            g.fill(x + 1, y + 1, x + width - 1, y + height - 1, PANEL);
+            g.fill(x + 1, y + 1, x + 1 + (int) ((width - 2) * value), y + height - 1, 0xFF7A3F1C);
+            int handle = x + 1 + (int) ((width - 6) * value);
+            g.fill(handle, y + 1, handle + 4, y + height - 1, ORANGE);
+            g.drawCenteredString(font, getMessage(), x + width / 2, y + 3, TEXT);
+        }
+
+        @Override
         protected void updateMessage() {
             setMessage(Component.translatable("gui.schwarzesloch.nearness", setting()));
         }
@@ -163,7 +175,7 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         boolean orbit = slot.index < HoleMath.MAX_ORBITS;
         boolean locked = orbit && slot.index >= HoleMath.orbits(hole.ringTier());
         g.fill(x - 1, y - 1, x + 17, y + 17, locked ? 0xFF3A2C42 : orbit ? hole.active(slot.index) ? ORANGE : 0xFF8A6A98 : SLOT_EDGE);
-        g.fill(x, y, x + 16, y + 16, SLOT);
+        g.fill(x, y, x + 16, y + 16, orbit && !locked ? 0xFF33273F : SLOT);
         if (locked) {
             g.fill(x + 5, y + 7, x + 11, y + 12, 0xFF6A5275);
             g.renderOutline(x + 6, y + 4, 4, 4, 0xFF6A5275);
@@ -226,6 +238,7 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         }
         scrollBar(g, topPos + GRID_Y, ROWS * 18, lootScroll, ROWS, (loot.size() + COLUMNS - 1) / COLUMNS);
         if (loot.isEmpty()) {
+            g.fill(x + 18, topPos + GRID_Y + 27, x + COLUMNS * 18 - 18, topPos + GRID_Y + 45, PANEL);
             g.drawCenteredString(font, Component.translatable("gui.schwarzesloch.no_loot"), x + COLUMNS * 9, topPos + GRID_Y + 32, MUTED);
         }
         String status = hole.status().name().toLowerCase(Locale.ROOT);

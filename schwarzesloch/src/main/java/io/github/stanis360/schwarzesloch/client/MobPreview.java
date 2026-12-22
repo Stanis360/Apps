@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
@@ -22,6 +23,9 @@ final class MobPreview {
     private static final Map<ResourceLocation, Entity> MOBS = new HashMap<>();
     /** Mobs aus fremden Mods, die sich so nicht zeichnen lassen. */
     private static final Set<ResourceLocation> BROKEN = new HashSet<>();
+    /** Bei diesen Mobs passt die Trefferbox nicht zum sichtbaren Körper. */
+    private static final Map<EntityType<?>, Float> SCALE = Map.of(EntityType.GHAST, 0.8f, EntityType.ENDER_DRAGON, 2f, EntityType.SQUID, 0.9f,
+            EntityType.GLOW_SQUID, 0.9f, EntityType.GUARDIAN, 0.8f, EntityType.ELDER_GUARDIAN, 0.8f, EntityType.PHANTOM, 0.6f);
     private static Level level;
 
     private MobPreview() {}
@@ -63,7 +67,7 @@ final class MobPreview {
         PoseStack own = new PoseStack();
         own.last().pose().set(pose.last().pose());
         own.last().normal().set(pose.last().normal());
-        float scale = 1 / Math.max(mob.getBbHeight(), mob.getBbWidth() * 1.1f);
+        float scale = SCALE.getOrDefault(mob.getType(), 1f) / Math.max(mob.getBbHeight(), mob.getBbWidth() * 1.45f);
         own.scale(scale, scale, scale);
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         dispatcher.setRenderShadow(false);
