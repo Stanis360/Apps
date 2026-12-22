@@ -1,4 +1,5 @@
 import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
+import { DRILL_KINDS, isDrill } from './drills';
 import { BUFFER_MAX, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
 export const SAVE_VERSION = 9;
@@ -19,7 +20,7 @@ export interface SavedBuilding {
 }
 export interface SaveV9 { v: 9; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
 
-const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator', 'aufzug'];
+const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator', ...DRILL_KINDS, 'aufzug'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl'];
 const STOCK_KEYS = [...ITEMS, 'kristallerz', 'leuchterz', 'glutstein'];
 /** Was im Eingang und Ausgang je Gebäude liegen darf. */
@@ -106,6 +107,7 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
         if (!f.isOpen(s.x + dx, s.y + dy) || f.at(s.x + dx, s.y + dy)) return null;
       }
     }
+    if (isDrill(s.kind) && f.has(s.kind)) return null;
     let slot: BeltSlot | null = null;
     if (s.slot) {
       if (s.kind !== 'band' || !ITEMS.includes(s.slot.item) || !isInt(s.slot.age) || (s.slot.from !== null && !isInt(s.slot.from, 0, 3))) return null;

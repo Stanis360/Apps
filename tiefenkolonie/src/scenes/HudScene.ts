@@ -73,6 +73,7 @@ export class HudScene extends Phaser.Scene {
 
     const flame = run.flame;
     if (flame) this.turretText.setText(flame.heat.jammed ? T.hud.jammed : T.hud.heat(Math.round(flame.heat.value * 100), flame.heat.canVent)).setColor('#ff9a2e').setVisible(true);
+    if (run.lightning) this.turretText.setText(T.hud.rod(Math.ceil(run.lightning.rodLeft), Math.ceil(run.lightning.rodIn))).setColor('#7cc7ff').setVisible(true);
 
     // ein Boss: ein breiter Balken, zwei Bosse: zwei halbe nebeneinander
     const bosses = run.bosses.filter((b) => b.active).slice(0, 2);

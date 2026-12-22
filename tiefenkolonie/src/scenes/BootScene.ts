@@ -77,6 +77,25 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xffb02e).fillRect(25, 4, 4, 6);
     });
 
+    // Blitzwerfer: blauer Anzug mit gelbem Blitz auf dem Helm
+    tex('blitzwerfer', 36, 38, (g) => {
+      g.fillStyle(ink).fillCircle(18, 21, 16).fillRect(14, 0, 8, 12);
+      g.fillStyle(0x3a86e0).fillCircle(18, 21, 13);
+      g.fillStyle(COLORS.visor).fillTriangle(16, 2, 21, 2, 17, 9);
+      g.fillStyle(ink).fillRoundedRect(9, 14, 18, 9, 4);
+      g.fillStyle(COLORS.visor).fillRoundedRect(11, 16, 14, 5, 2);
+    });
+    tex('blitzrohr', 32, 16, (g) => {
+      g.fillStyle(ink).fillRect(0, 2, 24, 12).fillCircle(25, 8, 7);
+      g.fillStyle(0xb9b3c9).fillRect(3, 5, 18, 6);
+      g.fillStyle(0x7cc7ff).fillCircle(25, 8, 4);
+    });
+    tex('ableiter', 32, 56, (g) => {
+      g.fillStyle(ink).fillRoundedRect(3, 42, 26, 13, 4).fillRect(11, 10, 10, 36).fillCircle(16, 10, 10);
+      g.fillStyle(0xb9b3c9).fillRect(6, 46, 20, 5).fillRect(14, 14, 4, 32);
+      g.fillStyle(COLORS.visor).fillCircle(16, 10, 6);
+    });
+
     // Zahme Käfer schauen nach rechts (Drehung = Laufrichtung); weiß eingefärbt = grün, beim Ruf gelblich
     const bug = (key: string, s: number) => tex(key, 32 * s, 30 * s, (g) => {
       g.lineStyle(3 * s, ink);
@@ -400,6 +419,18 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.visor);
       bolt(g, 22, 16, 1.3);
     });
+    // Bohrer für alte Schichten: dunkler Schacht, Bohrkopf mit Rillen, Kristall in der Farbe des Fundes
+    for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow]] as const) {
+      machine(key, COLORS.drill, (g) => {
+        g.fillStyle(ink).fillCircle(32, 34, 23);
+        g.fillStyle(0x3a2a55).fillCircle(32, 34, 19);
+        g.fillStyle(ink).fillRect(20, 8, 24, 13).fillTriangle(17, 20, 47, 20, 32, 53);
+        g.fillStyle(0xd9d9e8).fillRect(23, 11, 18, 8).fillTriangle(22, 23, 42, 23, 32, 46);
+        g.lineStyle(3, ink).lineBetween(24, 31, 41, 26).lineBetween(28, 38, 38, 34);
+        g.fillStyle(ink).fillTriangle(48, 36, 39, 48, 57, 48).fillTriangle(39, 47, 57, 47, 48, 58);
+        g.fillStyle(find).fillTriangle(48, 40, 43, 47, 53, 47).fillTriangle(43, 47, 53, 47, 48, 54);
+      });
+    }
     // Strom: gelbes Glühen unter der Maschine und kleiner Blitz
     tex('stromglow', 120, 120, (g) => {
       for (let r = 60; r > 28; r -= 4) g.fillStyle(COLORS.visor, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);

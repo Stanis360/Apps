@@ -2,7 +2,8 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
-import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL_GENERATORS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL_GENERATORS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, drillTicks, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, TICK_MS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { DRILLS, DRILL_ZONE, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -47,6 +48,12 @@ export class BaseScene extends Phaser.Scene {
   rotation: Dir = 0;
   /** Gesperrt, solange im HUD eine Abfrage offen ist. */
   inputLocked = false;
+  /** Knöpfe des HUD über der Karte (Spielkoordinaten); dort wird nicht gebaut. */
+  hudAreas: Phaser.Geom.Rectangle[] = [];
+  /** Fortschritt der Bohrer beim letzten Bild, um einen Fund zu zeigen. */
+  private drillSeen = new Map<number, number>();
+  /** Heller Rahmen um das Gebiet Ost, solange ein Bohrer gewählt ist. */
+  private drillArea!: Phaser.GameObjects.Rectangle;
   private ghosts: Phaser.GameObjects.Image[] = [];
   private dragStart: Tile | null = null;
   private rightDown: { x: number; y: number; moved: number } | null = null;
@@ -68,6 +75,8 @@ export class BaseScene extends Phaser.Scene {
     this.selected = null;
     this.rotation = 0;
     this.inputLocked = false;
+    this.hudAreas = [];
+    this.drillSeen = new Map();
     this.dragStart = null;
     this.rightDown = null;
     this.zoneViews = new Map();
@@ -101,6 +110,10 @@ export class BaseScene extends Phaser.Scene {
     const cam = this.cameras.main;
     cam.setBounds(map.x0 * TILE, map.y0 * TILE, map.w * TILE, map.h * TILE).setZoom(1).setBackgroundColor(0x1e1030);
     cam.centerOn((map.elevator.x + 1) * TILE, (map.elevator.y + 1) * TILE);
+
+    const ost = ZONES.find((z) => z.id === DRILL_ZONE)!.rect;
+    this.drillArea = this.add.rectangle(ost.x * TILE + 2, ost.y * TILE + 2, ost.w * TILE - 4, ost.h * TILE - 4, 0xffe14d, 0.12)
+      .setOrigin(0).setStrokeStyle(4, 0xffe14d, 0.9).setDepth(0.5).setVisible(false);
 
     this.input.mouse?.disableContextMenu();
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
@@ -175,6 +188,7 @@ export class BaseScene extends Phaser.Scene {
     }
     this.drawItems();
     this.drawPower();
+    this.drawDrills();
     if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
     this.updateGhosts();
     this.updateHover();
@@ -228,12 +242,39 @@ export class BaseScene extends Phaser.Scene {
 
   setSelected(kind: Kind | null) {
     this.selected = kind;
+    this.drillArea.setVisible(kind !== null && isDrill(kind));
     this.dragStart = null;
     this.events.emit('select', kind);
   }
 
+  /** Knopf im HUD: Bohrer wählen und die Kamera zum Gebiet Ost fahren. */
+  pickDrill(kind: DrillKind) {
+    if (!isDrillUnlocked(host().progress, kind)) return;
+    const { x, y, w, h } = ZONES.find((z) => z.id === DRILL_ZONE)!.rect;
+    this.cameras.main.pan((x + w / 2) * TILE, (y + h / 2) * TILE, 500, 'Sine.easeInOut');
+    if (this.factory.isUnlocked(DRILL_ZONE)) this.toggleSelect(kind);
+    else {
+      this.setSelected(null);
+      this.events.emit('hint', T.base.drill.needZone);
+    }
+  }
+
+  /** Fund eines Bohrers: Symbol und „+1“ steigen auf. */
+  private drawDrills() {
+    for (const b of this.factory.all()) {
+      if (!isDrill(b.kind)) continue;
+      const before = this.drillSeen.get(b.id) ?? 0;
+      this.drillSeen.set(b.id, b.progress);
+      if (b.progress >= before) continue;
+      const x = (b.x + 1) * TILE, y = b.y * TILE;
+      const objs = [this.add.image(x - 14, y, `i-${DRILLS[b.kind].item}`).setScale(1.3), this.add.text(x, y, '+1', textStyle(18)).setOrigin(0, 0.5)];
+      for (const o of objs) o.setDepth(6);
+      this.tweens.add({ targets: objs, y: y - 36, alpha: 0, duration: 1400, onComplete: () => objs.forEach((o) => o.destroy()) });
+    }
+  }
+
   private blocked(sx: number, sy: number) {
-    return this.inputLocked || sy < HUD_TOP || sy > this.scale.height - HUD_BOTTOM;
+    return this.inputLocked || sy < HUD_TOP || sy > this.scale.height - HUD_BOTTOM || this.hudAreas.some((r) => r.contains(sx, sy));
   }
 
   /** Linkes oberes Feld eines Gebäudes unter dem Zeiger; 2 × 2 sitzt mittig um den Zeiger. */
@@ -318,6 +359,11 @@ export class BaseScene extends Phaser.Scene {
       const p = this.coreProblem(b);
       if (p) this.events.emit('hint', p);
       else this.events.emit('askCore', b.x, b.y);
+      return;
+    }
+    if (b && isDrill(b.kind)) {
+      const d = DRILLS[b.kind];
+      this.events.emit('hint', T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
       return;
     }
     const g = b ? gearOf(b) : null;
@@ -470,6 +516,10 @@ export class BaseScene extends Phaser.Scene {
       audio.play('bauen');
       const b = this.factory.at(x, y)!;
       if (kind === 'generator' && !this.factory.neighbors(b).some((o) => o.kind === 'kessel')) this.events.emit('hint', T.base.power.noKessel);
+      if (isDrill(kind)) {
+        this.setSelected(null);
+        this.events.emit('hint', T.base.drill.built(DRILLS[kind].perMin, T.base.items[DRILLS[kind].item]));
+      }
     }
   }
 
@@ -553,6 +603,10 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.input(listItems(b.inBuf)));
     } else if (b.kind === 'generator') {
       lines.push(this.steamProblem(b) ?? T.base.power.gives(GENERATOR_MW));
+    } else if (isDrill(b.kind)) {
+      const d = DRILLS[b.kind];
+      lines.push(T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
+      lines.push(T.base.drill.next(Math.ceil(((drillTicks(d.perMin) - b.progress) * TICK_MS) / 1000)), T.base.drill.note);
     } else if (b.kind === 'lager') {
       const f = this.factory, cap = f.capacity(), it = T.base.items, line = (i: Item) => T.base.store.line(it[i], f.stock[i], cap);
       lines[0] = T.base.store.title(f.storageTier);

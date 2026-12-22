@@ -2,14 +2,14 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Einsatz und Fabrik spielbar und verbunden.** Sechs Klassen (Soldat, Ingenieur, Geologe, Tank, ab der ersten neuen Kolonie der Käferzähmer, ab der zweiten der Brenner) mit eigenen Boni und Skillbäumen, drei Schichten mit zufälligen Höhlen, sieben Gegnerarten und drei Bosse (Brutmutter, Kristallkönigin, Glutwurm).
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Sieben Klassen (Soldat, Ingenieur, Geologe, Tank, ab der ersten neuen Kolonie der Käferzähmer, ab der zweiten der Brenner, ab der dritten der Blitzwerfer) mit eigenen Boni und Skillbäumen, drei Schichten mit zufälligen Höhlen, sieben Gegnerarten und drei Bosse (Brutmutter, Kristallkönigin, Glutwurm).
 
 ## Steuerung
 
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
-| 1 – 6 im Menü | Klasse wählen |
+| 1 – 7 im Menü | Klasse wählen |
 | K im Menü | Skillbaum der gewählten Klasse |
 | S im Menü | Schicht wechseln (sobald eine weitere frei ist) |
 | G im Menü | Gefahrenstufe wechseln (ab der zweiten Kolonie) |
@@ -29,6 +29,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Tank:** 180 Leben, 30 % Rüstung, langsamer. Heilt immer 2 Leben pro Sekunde (Level-up Koloss +0,5 je Stufe). Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
 - **Käferzähmer:** wird mit der ersten Neugründung gratis frei. Schwache Waffe, dafür zahme Käfer: Start mit 2, Platz für 5 (höchstens 15). Jeder 5. besiegte Gegner lässt ein Ei liegen, das nach 1 s schlüpft, wenn Platz ist. **Ruf (T):** alle Käfer rennen her und machen 3 s doppelten Schaden, alle 10 s. Regeln in `src/logic/bugs.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-kaeferzaehmer-design.md`.
 - **Brenner:** wird mit der zweiten Neugründung gratis frei. Flammenwerfer statt Kugeln: trifft alle in einem kurzen Kegel und setzt sie in Brand. Nach 5 s Dauerfeuer überhitzt er und fällt 1,5 s aus. **Hitzestoß (T):** lässt ab 30 % Hitze alles als Feuerring ab, je heißer, desto stärker. Regeln in `src/logic/flame.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-brenner-design.md`.
+- **Blitzwerfer:** wird mit der dritten Neugründung gratis frei. Jede Sekunde ein Blitz, der auf bis zu 3 weitere Gegner springt und je Sprung 15 % stärker wird. **Blitzableiter (T):** steht 6 s, alle 12 s; über ihn springt der Blitz zurück und trifft denselben Gegner mehrmals, wichtig beim Boss. Regeln in `src/logic/lightning.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-blitzwerfer-design.md`.
 - **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
 - **Töne und Musik:** werden im Browser erzeugt (`src/audio.ts`), ohne Dateien. Drei Musikstücke: Basis, Einsatz, Boss. Lautstärke von Musik und Tönen im Menü oben links; die Einstellung bleibt gespeichert. Gleiche Töne kurz hintereinander werden gebündelt.
 - **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
@@ -72,8 +73,9 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 - **Kohle und Stahl:** Im Gebiet West liegt ein Kohlefeld (6 × 6). Der Hochofen (Taste 8, 30 Eisenbarren + 10 Kupferbarren) macht aus 1 Eisenbarren + 1 Kohle in 4 s einen Stahl. Stahl brauchen Waffe und Rüstung ab Stufe 4 (15, dann 30) und das Lager für Stufe 4 und 5 (20 und 40). Spielstand Version 6, ältere Stände laden mit 0 Kohle und Stahl.
 - **Leuchtkerne:** Ohne Bauauswahl auf Bohrmine, Schmelze, Werkbank oder Hochofen klicken und bestätigen. Kern I kostet 10 Leuchterz (50 % schneller), Kern II weitere 25 (doppelt so schnell). Die Maschine glüht türkis, je Stufe ein Kristall. Kern III (Glutkern) kostet weitere 15 Glutstein (2,5-mal so schnell). Abriss gibt alles zurück. Spielstand Version 7, mit Glutstein Version 9.
 - **Strom:** Kohlemine → Heizkessel (Taste 9) → Dampfgeneratoren (Taste 0). Ein Heizkessel macht Dampf für 2 Dampfgeneratoren, die mit einer Kante an ihm stehen müssen. Jeder liefert 6 MW, jede arbeitende Bohrmine, Schmelze, Werkbank und jeder Hochofen braucht 1 MW. Der Strom verteilt sich ohne Kabel. Voll versorgt laufen Maschinen 50 % (vom Grundtempo) schneller, bei Mangel anteilig weniger, ohne Strom normal. Ein voll ausgelasteter Kessel verbrennt 1 Kohle in 2 s, sonst nur nach Bedarf. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-strom-design.md`. Spielstand Version 8.
-- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist Platz für einen späteren Rohstoff.
-- **Kristallerz** gibt es nur aus Einsätzen: Die Erz-Beute kommt als Kristallerz ins Lager (bei Tod die Hälfte).
+- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist der Platz für die Bohrer.
+- **Kristallerz** kommt aus Einsätzen: Die Erz-Beute landet als Kristallerz im Lager (bei Tod die Hälfte). Später holen es auch Bohrer.
+- **Bohrer für alte Schichten:** Boss 3 gibt den Bohrer für Schicht 1 frei (2 Kristallerz pro Minute, 40 Eisenbarren + 20 Stahl + 30 Glutstein), Boss 4 den für Schicht 2 (1 Leuchterz pro Minute, 80 Eisenbarren + 40 Stahl). Boss 3 ist der Glutwurm. Schicht 4 gibt es noch nicht, der zweite Bohrer ist also noch gesperrt. Je Schicht ein Bohrer, nur im Gebiet Ost, ohne Band und Strom. Zählt nicht für Sterne. Regeln in `src/logic/drills.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-bohrer-design.md`.
 - Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
 - Der Spielstand (Fabrik, Klassen-Erfahrung, Skillbäume) wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).
 
@@ -109,7 +111,9 @@ npm run smoke:zaehmer   # kurzer Durchlauf nur für den Käferzähmer
 npm run smoke:endlos    # Durchlauf nur für den Endlosmodus
 npm run smoke:brenner   # kurzer Durchlauf nur für den Brenner
 npm run smoke:glut      # Durchlauf nur für Schicht 3
+npm run smoke:blitz     # kurzer Durchlauf nur für den Blitzwerfer
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
+npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```
