@@ -130,6 +130,16 @@ describe('Spielstand Version 2', () => {
     const { leuchterz: _l, ...noGlow } = data.stock;
     expect(deserialize(createBaseMap(), { ...data, stock: noGlow })).toBeNull();
   });
+  it('Topf über den Kosten oder überfüllte Puffer werden abgelehnt', () => {
+    const map = createBaseMap();
+    const good = serialize(chain());
+    expect(deserialize(map, { ...good, pots: { waffe: 11, ruestung: 0 } })).toBeNull(); // Stufe 1 braucht 10 Teile
+    expect(deserialize(map, { ...good, pots: { waffe: 10, ruestung: 15 } })).not.toBeNull();
+    const full = { ...good, buildings: good.buildings.map((b) => (b.kind === 'schmelze' ? { ...b, outBuf: Array(11).fill('eisenbarren') } : b)) };
+    expect(deserialize(map, full)).toBeNull();
+    const fullIn = { ...good, buildings: good.buildings.map((b) => (b.kind === 'schmelze' ? { ...b, inBuf: Array(11).fill('eisenerz') } : b)) };
+    expect(deserialize(map, fullIn)).toBeNull();
+  });
   it('ungültige Stufen oder Töpfe ergeben null', () => {
     const map = createBaseMap();
     const good = serialize(chain());

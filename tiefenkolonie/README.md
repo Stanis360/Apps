@@ -52,7 +52,7 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 | Esc | Auswahl aufheben |
 
 - **Kette:** Bohrmine → Schmelze → Barren. Werkbank: 2 Eisenbarren + 1 Kupferbarren → Waffenteil. Eisen und Kupfer am besten auf **getrennten Bändern** zuführen: Auf einem gemischten Band kann die Werkbank festlaufen (die Info beim Darüberfahren sagt es dann).
-- **Schmieden:** Die Waffenschmiede sammelt Waffenteile, die Rüstungsschmiede Eisenbarren. Ist genug da und liegt genug **Kristallerz** im Lager, steigt die Stufe (bis 5): Waffe +20 % Schaden der Hauptwaffe, Rüstung +20 Leben je Stufe.
+- **Schmieden:** Die Waffenschmiede sammelt Waffenteile (vom Band und aus dem Lager), die Rüstungsschmiede Eisenbarren (nur vom Band). Ist genug da und liegt genug **Kristallerz** im Lager, steigt die Stufe (bis 5): Waffe +20 % Schaden der Hauptwaffe, Rüstung +20 Leben je Stufe.
 - **Kristallerz** gibt es nur aus Einsätzen: Die Erz-Beute kommt als Kristallerz ins Lager (bei Tod die Hälfte).
 - Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
 - Der Spielstand (Fabrik, Klassen-Erfahrung, Skillbäume) wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).

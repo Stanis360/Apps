@@ -128,6 +128,27 @@ describe('Schmieden', () => {
     f.remove(10, 10);
     expect(f.stock.eisenbarren).toBe(before + 20 + 5);
   });
+  it('Waffenschmiede holt Waffenteile aus dem Lager, nur so viele wie nötig', () => {
+    const f = rich();
+    f.stock.waffenteil = 14;
+    run(f, 3);
+    expect(f.stock.waffenteil).toBe(14); // ohne Schmiede bleibt alles im Lager
+    f.place('waffenschmiede', 10, 10, 0);
+    run(f, 1);
+    expect(f.pots.waffe).toBe(10);
+    expect(f.stock.waffenteil).toBe(4);
+    f.stock.kristallerz = 10;
+    run(f, 2);
+    expect(f.tiers.waffe).toBe(2);
+    expect(f.pots.waffe).toBe(4);
+    expect(f.stock.waffenteil).toBe(0);
+  });
+  it('Rüstungsschmiede holt keine Eisenbarren aus dem Lager', () => {
+    const f = rich();
+    f.place('ruestungsschmiede', 10, 10, 0);
+    run(f, 3);
+    expect(f.pots.ruestung).toBe(0);
+  });
   it('bei Stufe 5 nimmt die Schmiede nichts mehr an', () => {
     const f = rich();
     f.place('band', 9, 10, 0);

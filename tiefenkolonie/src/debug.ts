@@ -10,6 +10,7 @@ import type { EnemyKind } from './logic/layers';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
 import { checkCave } from './logic/caveGen';
+import { Dash } from './logic/dash';
 import { nearest } from './logic/targeting';
 import { LAYERS, type LayerId } from './logic/layers';
 import type { SkillId } from './logic/skills';
@@ -123,6 +124,20 @@ export function installTestHook(game: Phaser.Game) {
     /** Text der Erz-Anzeige im HUD. */
     hudOreText() {
       return (game.scene.getScene('hud') as unknown as { oreText: { text: string } }).oreText.text;
+    },
+    /** Säure genau auf den Spieler legen, Dash starten, Berührung prüfen: bleibt die Säure? */
+    acidDashTest() {
+      const r = run();
+      // eigener Dash, damit die Abklingzeit des echten Dashs egal ist
+      const real = r.dash;
+      r.dash = new Dash(1, 150);
+      r.dash.tryStart(1, 0);
+      const hp = r.state.hp;
+      r.fireAcid(r.player.x, r.player.y, 0, 0, 5);
+      const before = r.acid.countActive(true);
+      r.acidContact();
+      r.dash = real;
+      return { kept: r.acid.countActive(true) === before, hpLost: hp - r.state.hp };
     },
     caveConnected() {
       const r = run();

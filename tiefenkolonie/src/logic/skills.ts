@@ -1,5 +1,6 @@
 import type { ClassId, PlayerStats } from './stats';
 import type { LayerId } from './layers';
+import type { UpgradeId } from './upgrades';
 import { BALANCE } from './balance';
 
 export type SkillId =
@@ -31,6 +32,17 @@ export function emptyProgress(): ClassProgress {
     bought: { soldat: [], ingenieur: [], geologe: [], tank: [] },
     bossesBeaten: [],
   };
+}
+
+/** Start-Skills als Stufen der passenden unbegrenzten Klassen-Boni, damit die Level-up-Karten richtig zählen. */
+export function startUpgrades(c: ClassId, bought: SkillId[]): Partial<Record<UpgradeId, number>> {
+  const map: Partial<Record<SkillId, UpgradeId>> = { dornen: 'dornenpanzer', startdrohne: 'schwarm', schwarmlogik: 'schwarm' };
+  const out: Partial<Record<UpgradeId, number>> = {};
+  for (const id of bought) {
+    const u = map[id];
+    if (u && skillOf(c, id)) out[u] = (out[u] ?? 0) + 1;
+  }
+  return out;
 }
 
 /** Schicht 1 ist immer frei; Schicht n nach dem Sieg über den Boss von Schicht n − 1. */

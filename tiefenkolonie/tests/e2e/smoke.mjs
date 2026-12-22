@@ -355,6 +355,10 @@ try {
   const p2 = await state();
   check(await page.evaluate((v) => window.__tk.floorAt(v.px, v.py), p2), `Dash gegen die Wand bleibt auf dem Boden (${Math.round(p2.px)}/${Math.round(p2.py)})`);
   await page.screenshot({ path: path.join(shots, 'smoke-tank.png') });
+  await page.evaluate(() => window.__tk.setInvincible(false));
+  const acid = await page.evaluate(() => window.__tk.acidDashTest());
+  check(acid.kept && acid.hpLost === 0, `Säure fliegt beim Dash durch (bleibt: ${acid.kept}, Schaden: ${acid.hpLost})`);
+  await page.evaluate(() => window.__tk.setInvincible(true));
   // Dornen: Gegner, die den Tank berühren, nehmen Schaden
   await page.evaluate(() => window.__tk.upgrade('dornenpanzer', 3));
   const thorn0 = (await state()).thornHits;

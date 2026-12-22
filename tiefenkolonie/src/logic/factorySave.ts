@@ -1,5 +1,5 @@
 import { type BaseMap, isBuildable } from './baseMap';
-import { Factory, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
+import { BUFFER_MAX, Factory, forgeCost, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
 export const SAVE_VERSION = 3;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
@@ -65,7 +65,8 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     const t = d.tiers as Record<string, unknown> | undefined, p = d.pots as Record<string, unknown> | undefined;
     if (!t || !p || typeof t !== 'object' || typeof p !== 'object') return null;
     for (const g of ['waffe', 'ruestung'] as GearKind[]) {
-      if (!isInt(t[g], 1, MAX_TIER) || !isInt(p[g])) return null;
+      // ein Topf füllt sich nie über die Kosten der aktuellen Stufe
+      if (!isInt(t[g], 1, MAX_TIER) || !isInt(p[g], 0, forgeCost(g, t[g] as number)?.parts ?? 0)) return null;
       f.tiers[g] = t[g] as number;
       f.pots[g] = p[g] as number;
     }
@@ -76,6 +77,7 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     const s = raw as SavedBuilding;
     if (!KINDS.includes(s.kind) || !isInt(s.x) || !isInt(s.y) || !isInt(s.dir, 0, 3)) return null;
     if (!isItems(s.inBuf) || !isItems(s.outBuf) || !isInt(s.progress) || !isInt(s.rr) || (s.lastSide !== 0 && s.lastSide !== 1)) return null;
+    if (s.outBuf.length > BUFFER_MAX || ITEMS.some((it) => s.inBuf.filter((i) => i === it).length > BUFFER_MAX)) return null;
     const ok = BUF_OK[s.kind] ?? { in: [], out: [] };
     if (!s.inBuf.every((i) => ok.in.includes(i)) || !s.outBuf.every((i) => ok.out.includes(i))) return null;
     const size = s.kind === 'band' ? 1 : 2;

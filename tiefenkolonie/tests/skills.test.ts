@@ -136,3 +136,12 @@ test('Kaputtes bossesBeaten verwirft nur dieses Feld, nicht Erfahrung und Skills
   expect(p.xp.tank).toBe(12);
   expect(p.bossesBeaten).toEqual([]);
 });
+
+import { startUpgrades } from '../src/logic/skills';
+
+test('Start-Skills zählen als Stufe der passenden Klassen-Boni', () => {
+  expect(startUpgrades('tank', ['dornen'])).toEqual({ dornenpanzer: 1 });
+  expect(startUpgrades('ingenieur', ['startdrohne', 'feinmechanik', 'schwarmlogik'])).toEqual({ schwarm: 2 });
+  expect(startUpgrades('soldat', ['ruhigeHand'])).toEqual({});
+  expect(startUpgrades('soldat', ['dornen'])).toEqual({}); // fremde Fähigkeit zählt nicht
+});

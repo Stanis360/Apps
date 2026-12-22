@@ -207,6 +207,13 @@ export class Factory {
 
   /** Volle Töpfe mit Kristallerz aus dem Lager zur nächsten Stufe schmieden. */
   private forgeUpgrades() {
+    // Waffenteile, die im Lager liegen, holt sich die Waffenschmiede selbst (Eisenbarren nicht: die sind Baumaterial)
+    const wc = forgeCost('waffe', this.tiers.waffe);
+    if (wc && this.stock.waffenteil > 0 && this.all().some((b) => b.kind === FORGES.waffe.kind)) {
+      const take = Math.min(this.stock.waffenteil, Math.max(0, wc.parts - this.pots.waffe));
+      this.stock.waffenteil -= take;
+      this.pots.waffe += take;
+    }
     for (const g of ['waffe', 'ruestung'] as GearKind[]) {
       const cost = forgeCost(g, this.tiers[g]);
       if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal) continue;

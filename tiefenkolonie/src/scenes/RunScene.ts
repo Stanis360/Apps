@@ -14,7 +14,7 @@ import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
-import { applySkills, isLayerUnlocked } from '../logic/skills';
+import { applySkills, isLayerUnlocked, startUpgrades } from '../logic/skills';
 import { applyUpgrade, volleyOffsets, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
 import { COLORS } from './style';
@@ -161,7 +161,8 @@ export class RunScene extends Phaser.Scene {
     host().save();
     this.dash = new Dash(BALANCE.dash.cooldownMs * stats.dashCooldownMult, BALANCE.dash.durationMs);
     this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
-    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned: {}, timeSec: 0, kills: 0 };
+    const owned = startUpgrades(this.classId, host().progress.bought[this.classId]);
+    this.state = { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned, timeSec: 0, kills: 0 };
 
     // Karte
     const data = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : this.rng() < 0.18 ? 1 : 0)));
@@ -945,6 +946,13 @@ export class RunScene extends Phaser.Scene {
         }
       }
     }
+    this.acidContact();
+    if (dps > 0) this.hurtPlayer(dps * dt);
+  }
+
+  /** Säure, die den Spieler berührt, trifft und verschwindet; beim Dash fliegt sie durch. */
+  acidContact() {
+    if (this.dash.active) return;
     for (const obj of [...this.acid.getChildren()]) {
       const s = obj as Shot;
       if (s.active && Phaser.Math.Distance.Between(s.x, s.y, this.player.x, this.player.y) < 18) {
@@ -952,7 +960,6 @@ export class RunScene extends Phaser.Scene {
         s.destroy();
       }
     }
-    if (dps > 0) this.hurtPlayer(dps * dt);
   }
 
   /** Schulterstoß (Tank): Dash stößt Gegner weg und macht Schaden, je Gegner einmal pro Dash. */
