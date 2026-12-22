@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TNT",
+    "SFS",
+    "TNT"
+  ],
+  "key": {
+    "T": {
+      "item": "spiegelinsel:deep_glass"
+    },
+    "N": {
+      "tag": "c:storage_blocks/netherite"
+    },
+    "S": {
+      "tag": "c:nether_stars"
+    },
+    "F": {
+      "item": "spiegelinsel:frame_tier_4"
+    }
+  },
+  "result": {
+    "id": "spiegelinsel:frame_tier_5",
+    "count": 1
+  }
+}

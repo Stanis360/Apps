@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:storage_blocks",
+    "#c:ingots",
+    "#c:nuggets",
+    "#c:gems",
+    "#c:dusts",
+    "#c:raw_materials",
+    "#c:ores",
+    "#c:rods/blaze",
+    "minecraft:nether_star",
+    "spiegelinsel:mirror"
+  ]
+}

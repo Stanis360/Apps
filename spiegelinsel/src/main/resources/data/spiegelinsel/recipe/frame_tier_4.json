@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TBT",
+    "NFN",
+    "TBT"
+  ],
+  "key": {
+    "T": {
+      "item": "spiegelinsel:deep_glass"
+    },
+    "B": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "F": {
+      "item": "spiegelinsel:frame_tier_3"
+    }
+  },
+  "result": {
+    "id": "spiegelinsel:frame_tier_4",
+    "count": 1
+  }
+}

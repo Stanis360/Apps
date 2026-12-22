@@ -1,0 +1,53 @@
+#version 150
+
+#moj_import <fog.glsl>
+
+uniform sampler2D Sampler0;
+
+uniform vec4 ColorModulator;
+uniform float FogStart;
+uniform float FogEnd;
+uniform vec4 FogColor;
+uniform float Reveal;
+uniform float Time;
+
+in float vertexDistance;
+in vec4 vertexColor;
+in vec3 light;
+in float lamp;
+in vec2 texCoord0;
+in vec3 local;
+in float depth;
+
+out vec4 fragColor;
+
+const vec3 LUMA = vec3(0.299, 0.587, 0.114);
+
+void main() {
+    vec4 texel = texture(Sampler0, texCoord0);
+    if (texel.a < 0.1) {
+        discard;
+    }
+    // Das Bild wächst von der Spiegelfläche nach unten, mit ausgefranstem Rand.
+    vec3 cell = floor(local * 2.0 + 0.01);
+    float edge = Reveal - depth - 2.0 * fract(sin(dot(cell, vec3(12.99, 78.23, 37.72))) * 43758.55);
+    if (edge < 0.0) {
+        discard;
+    }
+    vec3 color = texel.rgb * vertexColor.rgb;
+    float luma = dot(color, LUMA);
+    // Jede Farbe wird zu ihrem Gegenteil, die Helligkeit bleibt.
+    vec3 opposite = clamp(2.0 * luma - color, 0.0, 1.0);
+    opposite = mix(vec3(dot(opposite, LUMA)), opposite, 1.5);
+    vec3 violet = luma * vec3(0.86, 0.78, 1.65) + vec3(0.02, 0.01, 0.06);
+    color = mix(opposite, violet, 0.42) * 1.28;
+    // Das Spiegelbild leuchtet nachts ein wenig von selbst, Lampen leuchten kräftig.
+    vec3 lit = max(light, vec3(0.46, 0.42, 0.62));
+    color *= lit;
+    color += smoothstep(0.86, 1.0, lamp) * luma * vec3(0.05, 0.55, 0.6);
+    // Wellen laufen langsam über die Insel.
+    float wave = sin(depth * 0.55 - Time * 0.05 + sin(local.x * 0.2 + Time * 0.02) + sin(local.z * 0.23)) * 0.5 + 0.5;
+    color += pow(wave, 12.0) * vec3(0.05, 0.13, 0.16);
+    color = mix(vec3(0.6, 1.0, 1.0), color, clamp(edge * 0.6, 0.0, 1.0));
+    fragColor = linear_fog(vec4(clamp(color, 0.0, 1.0), 1.0) * ColorModulator, vertexDistance, FogStart, FogEnd, FogColor);
+}

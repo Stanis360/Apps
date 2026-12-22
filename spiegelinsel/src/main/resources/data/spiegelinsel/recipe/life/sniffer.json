@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:torchflower"
+  },
+  "count": 16,
+  "result": {
+    "id": "minecraft:sniffer_spawn_egg",
+    "count": 1
+  }
+}

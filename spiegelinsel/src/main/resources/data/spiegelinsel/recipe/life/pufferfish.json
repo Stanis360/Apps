@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:pufferfish"
+  },
+  "count": 8,
+  "result": {
+    "id": "minecraft:pufferfish_spawn_egg",
+    "count": 1
+  }
+}

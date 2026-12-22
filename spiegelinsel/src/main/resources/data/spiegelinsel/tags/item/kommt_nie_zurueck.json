@@ -1,0 +1,30 @@
+{
+  "values": [
+    "#c:raw_materials",
+    "#c:ores",
+    {
+      "id": "#c:storage_blocks/raw_iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_copper",
+      "required": false
+    },
+    {
+      "id": "#c:clumps",
+      "required": false
+    },
+    {
+      "id": "#c:shards",
+      "required": false
+    },
+    {
+      "id": "#c:crystals",
+      "required": false
+    }
+  ]
+}

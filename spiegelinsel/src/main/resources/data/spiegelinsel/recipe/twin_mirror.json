@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TST",
+    "SES",
+    "TST"
+  ],
+  "key": {
+    "T": {
+      "item": "spiegelinsel:deep_glass"
+    },
+    "S": {
+      "item": "spiegelinsel:shard"
+    },
+    "E": {
+      "tag": "c:nether_stars"
+    }
+  },
+  "result": {
+    "id": "spiegelinsel:twin_mirror",
+    "count": 1
+  }
+}
