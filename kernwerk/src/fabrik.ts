@@ -1,10 +1,11 @@
-import { FLUG, GEBAEUDE, GROSSMAST_WEITE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, START_GESTEIN, METEOR_SEKUNDEN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, TORWELTEN, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
+import { AB_TIEFE, FLUG, GEBAEUDE, GROSSMAST_WEITE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, START_GESTEIN, METEOR_SEKUNDEN, TAG_SEKUNDEN, TAKT_MAX, TAKT_PLUS, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, TORWELTEN, WETTER, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
 import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware, Zutat } from './daten';
 import { STERNAST, STUFEN, baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
 import type { Boni, Maschine, Stand, Werte } from './forschung';
 import { BREITE, HOEHE, MITTE_X, NORD, SUED, UFER, dX, drin, feld, ladeKarte, um, weite } from './karte';
 import type { Karte } from './karte';
 import { wuerfel } from './rauschen';
+import { Statistik } from './statistik';
 
 /** 0 oben, 1 rechts, 2 unten, 3 links. */
 export type Richtung = 0 | 1 | 2 | 3;
@@ -88,7 +89,11 @@ const SCHMELZEN: ReadonlySet<Typ> = new Set<Typ>(['schmelze', 'grossschmelze', '
 const SCHMELZTEMPO: Partial<Record<Typ, number>> = { grossschmelze: 6, lavaschmelze: 2, sonnenofen: 3, brutkammer: 2, prismenschmelze: 3, lichtbogen: 4, replikator: 2 };
 /** Barren je Stück Erz, sonst einer. */
 const AUSBEUTE: Partial<Record<Typ, number>> = { elektrolyse: 2, replikator: 3 };
-export const istMast = (g: { typ: Typ }): boolean => g.typ === 'mast' || g.typ === 'grossmast';
+export const istMast = (g: { typ: Typ }): boolean => g.typ === 'mast' || g.typ === 'umspannwerk' || g.typ === 'grossmast';
+/** Abstand der Gebäudemitte vom Feld links oben. */
+const mitte = (g: { typ?: Typ }): number => (g.typ ? (GEBAEUDE[g.typ].groesse - 1) / 2 : 0);
+/** Auf diese Maschinen wirkt ein Taktgeber. */
+const TAKTBAR: ReadonlySet<Typ> = new Set<Typ>([...PUMPEN, ...SCHMELZEN, 'mine', 'grossmine', 'montage', 'rohrfabrik', 'teilewerk', 'schmiede', 'labor', 'bohrer', 'katapult']);
 /** Bauen Bauteile nach Wahl. */
 export const bautTeile = (typ: Typ): boolean => typ === 'teilewerk' || typ === 'schmiede';
 /** Stehen nur auf dem Bauplatz ihres Planeten. */
@@ -127,6 +132,9 @@ export class Fabrik {
   mastWeite = MAST_WEITE;
   private netze: Netz[] = [];
   private readonly amNetz = new Map<Gebaeude, Netz>();
+  /** Welche Maschinen an welchem Taktgeber stehen und umgekehrt. */
+  private readonly amTakt = new Map<Gebaeude, Gebaeude[]>();
+  readonly statistik = new Statistik();
   /** Nach jedem Bau und Abriss werden die Netze neu bestimmt. */
   private netzeAlt = true;
 
@@ -200,10 +208,10 @@ export class Fabrik {
   tageszeitBei(x: number): number { return (this.zeit / TAG_SEKUNDEN + 1.35 + dX(x, MITTE_X) / BREITE) % 1; }
   /** Sonnenlicht an einem Ort, 0 bis 1. */
   lichtBei(x: number): number { return Math.min(1, Math.max(0, (Math.sin((this.tageszeitBei(x) - 0.25) * Math.PI * 2) + 0.18) / 0.5)); }
-  /** Wetter, 0 bis 1: Sandsturm auf dem Wüstenplaneten jeden zweiten Nachmittag, Gewitter auf dem Sturmplaneten jede zweite Nacht. */
+  /** Unwetter, 0 bis 1: jeden zweiten Nachmittag gut 40 Sekunden lang, auf dem Sturmplaneten als Gewitter jede zweite Nacht. */
   get sturm(): number {
     if (this.id === 'sturm') return !this.w.sturmrufer && Math.floor(this.zeit / TAG_SEKUNDEN + 0.35) % 2 === 1 ? 0 : Math.max(0, Math.min(1, (this.tageszeit - 0.72) * 40, (0.96 - this.tageszeit) * 40));
-    if (this.id !== 'wueste' || Math.floor(this.zeit / TAG_SEKUNDEN + 0.35) % 2 === 0) return 0;
+    if ((this.id !== 'wueste' && !WETTER[this.id]) || Math.floor(this.zeit / TAG_SEKUNDEN + 0.35) % 2 === 0) return 0;
     return Math.max(0, Math.min(1, (this.tageszeit - 0.58) * 40, (0.76 - this.tageszeit) * 40));
   }
   /** Resonanzwelle auf dem Kristallplaneten, 0 bis 1: alle zwei Minuten, eine halbe Minute lang. */
@@ -344,6 +352,7 @@ export class Fabrik {
   verfuegbar(typ: Typ): boolean {
     if (typ === 'kapsel' || !this.gibtEs(typ)) return false;
     if (typ === 'rampe' || typ === 'frachter') return this.raumfahrt;
+    if (AB_TIEFE[typ]) return this.tiefe >= AB_TIEFE[typ] || this.anderer.kerne > 0;
     return !brauchtForschung(typ) || !!this.forschung[typ];
   }
   teilFrei(t: TeilId): boolean { return this.tiefe >= TEILE[t].tiefe; }
@@ -366,7 +375,7 @@ export class Fabrik {
   /** Liefert den Grund, warum hier nicht gebaut werden kann, oder null. */
   hindernis(typ: Typ, x: number, y: number): string | null {
     if (typ === 'kapsel' || !this.gibtEs(typ)) return 'Das gibt es hier nicht.';
-    if (!this.verfuegbar(typ)) return typ === 'rampe' || typ === 'frachter' ? 'Dafür musst du erst einen Kern erreichen.' : 'Das musst du erst erforschen.';
+    if (!this.verfuegbar(typ)) return AB_TIEFE[typ] ? `Das gibt es erst ab ${AB_TIEFE[typ]} Rohren Tiefe.` : typ === 'rampe' || typ === 'frachter' ? 'Dafür musst du erst einen Kern erreichen.' : 'Das musst du erst erforschen.';
     const imFluss = PUMPEN.has(typ), weg = PLANETEN[this.id].weg, alle = felder(typ, x, y);
     for (const [a, b] of alle) {
       if (!drin(a, b)) return 'Hier endet die Karte: Auf den Polkappen kannst du nicht bauen.';
@@ -485,6 +494,7 @@ export class Fabrik {
     this.pruefeMeteor(vorher);
     if (Math.floor(this.zeit) !== sekunde) this.minute[Math.floor(this.zeit) % 60] = 0;
     this.rechneStrom(dt);
+    this.statistik.schritt(dt, this.strom.angebot, this.strom.bedarf);
     this.pruefeNacht();
     let labore = 0;
     for (const g of this.gebaeude) {
@@ -502,7 +512,9 @@ export class Fabrik {
         case 'filter': this.schrittFilter(g); break;
         case 'katapult': this.schrittKatapult(g, d); break;
         case 'akku': g.arbeitet = (g.ladung ?? 0) > 0; break;
-        case 'mast': case 'grossmast': g.arbeitet = this.netzVon(g)!.angebot > 0; break;
+        case 'mast': case 'umspannwerk': case 'grossmast': g.arbeitet = this.netzVon(g)!.angebot > 0; break;
+        case 'taktgeber': g.arbeitet = !!this.amTakt.get(g)?.some((n) => n.arbeitet); break;
+        case 'laterne': g.arbeitet = true; break;
       }
       if (g.arbeitet) g.uhr += ERZEUGER.has(g.typ) ? dt : d;
       if (g.ausgang.length && g.typ !== 'filter' && !(g.typ === 'station' && g.rolle === 'ein')) this.legeAb(g);
@@ -512,12 +524,21 @@ export class Fabrik {
 
   /** Tempo einer Maschine aus Strom, Überladung und der endlosen Forschung „Tempo“. */
   tempoVon(g: Gebaeude): number {
-    if (g.typ === 'sonnenofen') return this.lichtBei(g.x) * this.sonneImSturm * this.w.alle;
-    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub(g) * this.w.alle;
+    const takt = this.takt(g);
+    if (g.typ === 'sonnenofen') return this.lichtBei(g.x) * this.sonneImSturm * this.w.alle * takt;
+    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub(g) * this.w.alle * takt;
     const a = this.netzVon(g)?.anteil ?? 0;
-    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub(g) * this.w.alle;
+    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub(g) * this.w.alle * takt;
   }
-  private get sonneImSturm(): number { return 1 - (1 - this.w.sturm.sonne) * this.sturm; }
+  /** Faktor durch die Taktgeber neben dieser Maschine. Ohne vollen Strom wirken sie schwächer. */
+  takt(g: Gebaeude): number {
+    if (this.netzeAlt) this.bildeNetze();
+    const t = TAKTBAR.has(g.typ) && this.amTakt.get(g);
+    return t ? 1 + TAKT_PLUS * t.map((n) => this.netzVon(n)?.anteil ?? 0).sort((a, b) => b - a).slice(0, TAKT_MAX).reduce((a, b) => a + b, 0) : 1;
+  }
+  /** Faktor des Unwetters auf Sonne, Wind oder Erdwärme, gleitend mit seiner Stärke. */
+  private wetterFaktor(was: 'sonne' | 'wind' | 'geo'): number { return 1 + ((WETTER[this.id]?.[was] ?? (was === 'geo' ? 1 : this.w.sturm[was])) - 1) * this.sturm; }
+  private get sonneImSturm(): number { return this.wetterFaktor('sonne'); }
   private schub(g: Gebaeude): number {
     const { angebot, bedarf } = this.netzVon(g) ?? { angebot: 0, bedarf: 0 };
     return (this.w.ueberladung && bedarf > 0 && angebot > bedarf ? 1 + Math.min(0.5, (angebot / bedarf - 1) / 2) : 1) * (1 + this.w.resonanz * this.resonanz);
@@ -535,17 +556,20 @@ export class Fabrik {
     return this.gebaeude.some((g) => ERZEUGER.has(g.typ)) ? this.gebaeude.filter((g) => this.brauchtNetz(g.typ) && !this.netzVon(g)) : [];
   }
   /** Umkreis dieses Masts in Feldern. */
-  weiteVon(m: { typ?: Typ }): number { return m.typ === 'grossmast' ? Math.max(GROSSMAST_WEITE, this.mastWeite) : this.mastWeite; }
+  weiteVon(m: { typ?: Typ }): number { return m.typ === 'grossmast' ? Math.max(GROSSMAST_WEITE, this.mastWeite) : this.mastWeite * (m.typ === 'umspannwerk' ? 2 : 1); }
   private imUmkreis(m: { x: number; y: number; typ?: Typ }, g: Gebaeude): boolean {
-    return felder(g.typ, g.x, g.y).some(([a, b]) => weite(a, b, m.x, m.y) <= this.weiteVon(m));
+    return felder(g.typ, g.x, g.y).some(([a, b]) => weite(a, b, m.x + mitte(m), m.y + mitte(m)) <= this.weiteVon(m));
   }
   /** Zwei Masten teilen sich ihren Strom, sobald sich ihre Kreise berühren. */
-  verbunden(a: { x: number; y: number; typ?: Typ }, b: { x: number; y: number; typ?: Typ }): boolean { return weite(a.x, a.y, b.x, b.y) <= this.weiteVon(a) + this.weiteVon(b) + 1; }
+  verbunden(a: { x: number; y: number; typ?: Typ }, b: { x: number; y: number; typ?: Typ }): boolean { return weite(a.x + mitte(a), a.y + mitte(a), b.x + mitte(b), b.y + mitte(b)) <= this.weiteVon(a) + this.weiteVon(b) + 1; }
 
   private bildeNetze(): void {
     this.netzeAlt = false;
     this.netze = [];
     this.amNetz.clear();
+    this.amTakt.clear();
+    const merke = (a: Gebaeude, b: Gebaeude) => { const l = this.amTakt.get(a); if (l) l.push(b); else this.amTakt.set(a, [b]); };
+    for (const t of this.gebaeude) if (t.typ === 'taktgeber') for (const n of new Set(RICHTUNGEN.map(([a, b]) => this.bei(t.x + a, t.y + b)))) if (n && TAKTBAR.has(n.typ)) { merke(t, n); merke(n, t); }
     const masten = this.gebaeude.filter(istMast);
     for (const erster of masten) {
       if (this.amNetz.has(erster)) continue;
@@ -599,7 +623,7 @@ export class Fabrik {
     for (const n of this.netze) n.angebot = n.bedarf = 0;
     const je: typeof this.strom.je = {}, w = this.w.strom, t = this.anteilTiefe;
     const kraft = this.anzahl('bohrer') && t ? Math.max(w.kraft * t, w.kraftMin) : 0;
-    const sonne = this.sonneImSturm, bohrStrom = this.haerte;
+    const sonne = this.sonneImSturm, wind = this.wetterFaktor('wind'), geo = this.wetterFaktor('geo'), bohrStrom = this.haerte;
     /** Resonatoren je Stromnetz: Gemeinsam schwingen sie stärker. */
     const chor = new Map<Netz, number>();
     if (this.id === 'kristall') for (const g of this.gebaeude) { const n = g.typ === 'resonator' && this.amNetz.get(g); if (n) chor.set(n, (chor.get(n) ?? 0) + 1); }
@@ -608,12 +632,12 @@ export class Fabrik {
       const netz = this.amNetz.get(g);
       let p = 0;
       if (!netz && ERZEUGER.has(g.typ)) p = 0;
-      else if (g.typ === 'wind') p = w.wind * (this.lichtBei(g.x) < 0.5 ? w.nachtwind : 1) * (1 + (this.w.sturm.wind - 1) * this.sturm);
+      else if (g.typ === 'wind') p = w.wind * (this.lichtBei(g.x) < 0.5 ? w.nachtwind : 1) * wind;
       else if (g.typ === 'solar') p = w.solar * Math.max(this.lichtBei(g.x) * sonne, w.solarNacht);
       else if (g.typ === 'turm') p = w.turm * Math.max(this.lichtBei(g.x) * sonne, w.turmNacht);
       else if (g.typ === 'osmose') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.osmose : 0;
       else if (g.typ === 'solarteich') p = w.solarteich;
-      else if (g.typ === 'geo') p = w.geo * (1 - this.w.geoVerlust * t);
+      else if (g.typ === 'geo') p = w.geo * (1 - this.w.geoVerlust * t) * geo;
       else if (g.typ === 'kraft') p = kraft;
       else if (g.typ === 'zelle') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.zelle : 0;
       else if (g.typ === 'methan') p = this.verbrenne(g, 'roh', TEMPO.methan, dt) ? w.methan : 0;
@@ -699,6 +723,7 @@ export class Fabrik {
     if (g.fortschritt <= 0) {
       if (!g.eingang[ware]) return false;
       g.eingang[ware]!--;
+      this.statistik.verbrauche(ware);
       g.fortschritt = 1;
     }
     g.fortschritt -= dt / sekunden;
@@ -809,13 +834,15 @@ export class Fabrik {
     g.fortschritt += pumpe ? (dt * this.w.mine.erz) / TEMPO.pumpe : (dt * this.w.mine[e!] * (g.typ === 'grossmine' ? 6 : 1) * (this.karte.reich(g.x, g.y) ? 2 : 1)) / TEMPO.mine;
     if (g.fortschritt < 1) return;
     g.fortschritt = Math.min(0.99, g.fortschritt - 1);
-    g.ausgang.push(g.typ === 'pumpe' || g.typ === 'solepumpe' || e === 'eigen' ? 'eis' : pumpe ? 'erz' : e!);
+    const ware = g.typ === 'pumpe' || g.typ === 'solepumpe' || e === 'eigen' ? 'eis' : pumpe ? 'erz' : e!;
+    g.ausgang.push(ware);
+    this.statistik.erzeuge(ware);
   }
 
   private schrittSchmelze(g: Gebaeude, dt: number): void {
     if (!g.laeuft && g.ausgang.length < AUSGANG_MAX) {
       const ware = (['erz', 'roh'] as const).find((w) => g.eingang[w]);
-      if (ware) { g.eingang[ware]!--; g.laeuft = ware; }
+      if (ware) { g.eingang[ware]!--; g.laeuft = ware; this.statistik.verbrauche(ware); }
     }
     g.arbeitet = !!g.laeuft;
     const mal = this.w.schmelze * (SCHMELZTEMPO[g.typ] ?? 1);
@@ -827,6 +854,8 @@ export class Fabrik {
     if (!g.laeuft && g.ausgang.length < AUSGANG_MAX && (g.eingang.stoff ?? 0) >= this.w.rohrStoff && g.eingang.barren) {
       g.eingang.stoff! -= this.w.rohrStoff;
       g.eingang.barren--;
+      this.statistik.verbrauche('stoff', this.w.rohrStoff);
+      this.statistik.verbrauche('barren');
       g.laeuft = 'rohr';
     }
     g.arbeitet = !!g.laeuft;
@@ -838,6 +867,7 @@ export class Fabrik {
     g.laeuft = undefined;
     for (let i = 0; i < menge; i++) g.ausgang.push(ware);
     this.gebaut[ware] += menge;
+    this.statistik.erzeuge(ware, menge);
   }
 
   /** Zutaten, die dem Teilewerk für das nächste Stück fehlen. */
@@ -850,13 +880,14 @@ export class Fabrik {
     if (!g.laeuft && g.ausgang.length < AUSGANG_MAX && this.teilFrei(g.wahl as TeilId) && !this.teilFehlt(g).length) {
       for (const [w, n] of rezept(g.wahl as TeilId, this.id)) {
         if (ausLager(w)) this.lager[w] -= n;
-        else g.eingang[w]! -= n;
+        else { g.eingang[w]! -= n; this.statistik.verbrauche(w, n); }
       }
       g.laeuft = g.wahl as TeilId;
     }
     g.arbeitet = !!g.laeuft;
     if (!g.laeuft || (g.fortschritt += (dt * this.w.teilewerk * (g.typ === 'schmiede' ? 5 : 1)) / TEILE[g.laeuft as TeilId].sekunden) < 1) return;
     g.ausgang.push(g.laeuft);
+    this.statistik.erzeuge(g.laeuft);
     g.fortschritt = 0;
     g.laeuft = undefined;
   }
@@ -869,6 +900,7 @@ export class Fabrik {
     if (!g.laeuft && teil && (g.eingang[teil] || this.lager[teil] > 0)) {
       if (g.eingang[teil]) g.eingang[teil]!--; else this.lager[teil]--;
       g.laeuft = teil;
+      this.statistik.verbrauche(teil);
     }
     g.arbeitet = !!g.laeuft;
     if (!g.laeuft || (g.fortschritt += (dt * this.w.katapult) / TEMPO.katapult) < 1) return;
@@ -883,6 +915,7 @@ export class Fabrik {
     if (!g.laeuft && g.eingang.rohr) {
       g.menge = Math.min(this.w.rohreAufEinmal, g.eingang.rohr, amKern ? 2 : ROHRE - da);
       g.eingang.rohr -= g.menge;
+      this.statistik.verbrauche('rohr', g.menge);
       g.laeuft = 'rohr';
     }
     g.arbeitet = !!g.laeuft;
@@ -969,9 +1002,15 @@ export class Fabrik {
       case 'filter': return g.ausgang.length >= 2 ? `Staut: ${postenName(g.ausgang[0], this.id)} kommt nicht weiter.` : `Lässt geradeaus nur ${postenName(g.wahl!, this.id)} durch.`;
       case 'puffer': return `${g.ausgang.length} von ${PUFFER_MAX} Waren im Lager.`;
       case 'akku': return `${Math.round(((g.ladung ?? 0) / this.w.akku) * 100)} % voll.`;
-      case 'mast': case 'grossmast': {
+      case 'laterne': return this.lichtBei(g.x) > 0.5 ? 'Lädt sich für die Nacht auf.' : 'Leuchtet.';
+      case 'taktgeber': {
+        const n = this.amTakt.get(g)?.length ?? 0;
+        if (!n) return 'Wartet: Neben ihm steht keine Maschine.';
+        return `${n === 1 ? 'Eine Maschine' : `${n} Maschinen`} daneben ${n === 1 ? 'arbeitet' : 'arbeiten'} ${Math.round(TAKT_PLUS * (this.netzVon(g)?.anteil ?? 0) * 100)} % schneller.`;
+      }
+      case 'mast': case 'umspannwerk': case 'grossmast': {
         const n = this.netzVon(g)!, m = n.masten.length;
-        return `${m > 1 ? `Netz aus ${m} Masten` : 'Ein Mast für sich'}: ${zahl(n.angebot)} MW erzeugt, ${zahl(n.bedarf)} MW gebraucht.`;
+        return `${m > 1 ? `Netz aus ${m} Masten` : g.typ === 'umspannwerk' ? 'Ein Netz für sich' : 'Ein Mast für sich'}: ${zahl(n.angebot)} MW erzeugt, ${zahl(n.bedarf)} MW gebraucht.`;
       }
       case 'katapult':
         if (!this.anderer.bedarf) return this.anderer.grund;
@@ -1022,6 +1061,7 @@ export class Fabrik {
   /** Nur bei Strommangel ein Text. */
   private tempoText(g: Gebaeude): string | null {
     const tempo = this.tempoVon(g) / this.w.alle;
+    if (tempo > 1.001) return `Arbeitet mit ${Math.round(tempo * 100)} % Tempo.`;
     if (tempo >= 0.999) return null;
     if (g.typ === 'sonnenofen') return `Zu wenig Sonne: arbeitet mit ${Math.round(tempo * 100)} %.`;
     return tempo < 0.01 ? 'Steht still: kein Strom.' : `Zu wenig Strom: arbeitet mit ${Math.round(tempo * 100)} %.`;

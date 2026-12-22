@@ -142,6 +142,44 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
       b.ring(0, 0, 0, 0.2, 0.012, 'glutH').fertig((m, t, g) => { if (!g?.arbeitet) return false; const q = (t * 0.6) % 1, s = 0.5 + q * 2; m.makeScale(s, 1 - q, s).setPosition(0, 1.76 - q * 0.5, 0); });
     },
   },
+  laterne: {
+    hoehe: 1.5, lampen: [[0, 0, 4.4, WARM]], quellen: [],
+    form(b) {
+      b.zyl(0, -0.04, 0, 0.17, 0.13, 0.14, 'beton').zyl(0, 0.1, 0, 0.045, 0.032, 1.02, 'dunkel').ring(0, 0.34, 0, 0.05, 0.016, 'rot').ring(0, 1.02, 0, 0.05, 0.014, 'gold');
+      b.zyl(0, 1.12, 0, 0.1, 0.13, 0.03, 'dunkel').zyl(0, 1.15, 0, 0.085, 0.1, 0.2, 'lampe');
+      for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + 0.785; b.stab([Math.cos(a) * 0.115, 1.14, Math.sin(a) * 0.115], [Math.cos(a) * 0.135, 1.36, Math.sin(a) * 0.135], 0.011, 'dunkel'); }
+      b.zyl(0, 1.36, 0, 0.19, 0.03, 0.09, 'rot', { ecken: 4 }).kugel(0, 1.47, 0, 0.026, 'gold').fertig();
+    },
+  },
+  umspannwerk: {
+    hoehe: 2.9, lampen: [[0, 0, 3, WARM]], quellen: [],
+    form(b) {
+      sockel(b, 2, 0.08);
+      // Zwei Transformatoren mit Kühlrippen und Isolatoren
+      for (const s of [-1, 1]) {
+        b.kasten(s * 0.58, 0.1, 0.3, 0.5, 0.56, 0.84, 'hell', { k: 0.05 }).kasten(s * 0.58, 0.24, 0.3, 0.53, 0.09, 0.87, 'rot', { k: 0.01 });
+        for (let k = 0; k < 6; k++) b.kasten(s * 0.86, 0.18, -0.02 + k * 0.128, 0.09, 0.42, 0.04, 'stahl');
+        for (const z of [0.08, 0.52]) { for (let k = 0; k < 4; k++) b.zyl(s * 0.58, 0.66 + k * 0.06, z, 0.085 - k * 0.012, 0.065 - k * 0.012, 0.045, k % 2 ? 'hell' : 'rot', { k: 0 }); b.kugel(s * 0.58, 0.93, z, 0.04, 'gold').rohr([[s * 0.58, 0.93, z], [s * 0.34, 1.12, z * 0.5], [s * 0.1, 1.3, -0.3]], 0.014, 'kupfer'); }
+      }
+      b.kasten(0, 0.1, 0.62, 0.34, 0.42, 0.24, 'hellS', { k: 0.03 }).kasten(0, 0.3, 0.745, 0.2, 0.12, 0.02, 'lampe');
+      b.fachwerk(0.08, 2.2, 0.34, 0.08, 6, 0.032, 'stahl', 0, -0.32);
+      for (const [y, l] of [[1.72, 0.66], [2.06, 0.5]]) { b.stab([-l, y, -0.32], [l, y, -0.32], 0.028, 'rot'); for (const i of [-1, 1]) for (let k = 0; k < 4; k++) b.zyl(i * l, y - 0.06 - k * 0.05, -0.32, 0.055 - k * 0.007, 0.042 - k * 0.007, 0.035, k % 2 ? 'hell' : 'rot', { k: 0 }); }
+      b.zyl(0, 2.26, -0.32, 0.09, 0.06, 0.1, 'dunkel').fertig();
+      b.kugel(0, 0, 0, 0.15, 'lampe').fertig((m) => m.makeTranslation(0, 2.46, -0.32));
+      for (let k = 0; k < 2; k++) b.ring(0, 0, 0, 0.24, 0.013, 'glutH').fertig((m, t, g) => { if (!g?.arbeitet) return false; const q = (t * 0.5 + k / 2) % 1, s = 0.5 + q * 2.6; return m.makeScale(s, 1 - q, s).setPosition(0, 2.46 - q * 0.6, -0.32); });
+    },
+  },
+  taktgeber: {
+    hoehe: 1.3, lampen: [[0, 0, 1.9, '#ffb14a']], quellen: [],
+    form(b) {
+      // Ein großes Metronom: Das Pendel schlägt, und mit jedem Schlag läuft ein Ring nach außen.
+      sockel(b, 1, 0.08);
+      b.zyl(0, 0.08, 0, 0.4, 0.36, 0.12, 'hell').ring(0, 0.2, 0, 0.35, 0.022, 'rot').zyl(0, 0.2, 0, 0.25, 0.13, 0.62, 'hell', { ecken: 4, k: 0.02 }).zyl(0, 0.82, 0, 0.14, 0.05, 0.12, 'rot', { ecken: 4 });
+      b.kasten(0, 0.3, 0.19, 0.2, 0.06, 0.03, 'lampe').kugel(0, 0.97, 0, 0.045, 'gold').fertig();
+      b.stab([0, 0, 0], [0, 0.72, 0], 0.017, 'stahl').kasten(0, 0.44, 0, 0.13, 0.1, 0.06, 'gold', { k: 0.015 }).kugel(0, 0.74, 0, 0.04, 'glutH').fertig((m, t, g) => m.makeRotationZ(Math.sin(t * 5) * (g?.arbeitet === false ? 0 : 0.5)).setPosition(0, 0.3, 0.24));
+      b.ring(0, 0, 0, 0.36, 0.016, 'glutH').fertig((m, t, g) => { if (!g?.arbeitet) return false; const q = (t * 5 / Math.PI) % 1, s = 1 + q * 1.1; return m.makeScale(s, 1 - q, s).setPosition(0, 0.24, 0); });
+    },
+  },
   solar: {
     hoehe: 0.6, lampen: [], quellen: [],
     form(b) {

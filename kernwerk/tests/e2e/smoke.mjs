@@ -17,7 +17,7 @@ const adresse = `http://127.0.0.1:${server.address().port}/?tempo=20`;
 
 // Ohne Grafikkarte rechnet der Prozessor das Bild.
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-/** Jeder Teil spielt in einem eigenen Fenster mit eigenem Spielstand, alle zugleich. */
+/** Jeder Teil spielt in einem eigenen Fenster mit eigenem Spielstand. */
 async function spiele(teil) {
 const seite = await (await browser.newContext({ viewport: { width: 1440, height: 810 } })).newPage();
 seite.setDefaultTimeout(20000);
@@ -358,11 +358,62 @@ await bereit();
 assert.deepEqual(await lies(() => [kernwerk.fabrik.ort, kernwerk.fabrik.lager.motor]), ['eis', 777]);
 assert.deepEqual(fehler, []);
 }
+if (teil === 'komfort') {
+// Rückgängig, Pipette, Tempo, Statistik, Tasten und Ton
+await seite.click('[data-planet=eis]');
+await lies(() => { const f = kernwerk.fabrik; f.lager.barren = f.lager.stoff = 9000; f.tiefe = 30;
+  for (let y = 9; y < 20 && !window.frei; y++) for (let x = 14; x < 28 && !window.frei; x++) if ([0, 1, 2, 3].every((i) => f.kannBauen('laterne', x + i, y))) window.frei = [x, y]; });
+const [fx, fy] = await lies(() => window.frei), zaehle = () => lies(() => kernwerk.fabrik.gebaeude.length), anfang = await zaehle();
+await blick(fx + 1, fy);
+await seite.waitForTimeout(300);
+const da = (i) => pixel('eis', fx + i + 0.5, fy + 0.5);
+await seite.click('#gruppen button:nth-child(2)');
+await seite.click('#bar [data-typ=laterne]');
+await seite.mouse.click(...(await da(0)));
+assert.equal(await zaehle(), anfang + 1);
+await seite.keyboard.press('Escape');
+await seite.mouse.click(...(await da(0)), { button: 'middle' });
+await seite.mouse.click(...(await da(1)));
+assert.equal(await zaehle(), anfang + 2, 'die Pipette nimmt die Laterne auf');
+await seite.mouse.click(...(await da(0)), { button: 'right' });
+assert.equal(await zaehle(), anfang + 1);
+await seite.keyboard.press('Control+z');
+assert.equal(await lies(([x, y]) => kernwerk.fabrik.bei(x, y)?.typ, [fx, fy]), 'laterne');
+await seite.keyboard.press('Control+z'); await seite.keyboard.press('Control+z');
+assert.equal(await zaehle(), anfang);
+await seite.keyboard.press('Escape');
+// Ein ganzes gezogenes Band verschwindet mit einem Schritt
+await seite.click('#bar [data-typ=band]');
+await seite.mouse.move(...(await da(0))); await seite.mouse.down(); await seite.mouse.move(...(await da(3)), { steps: 8 }); await seite.mouse.up();
+assert.equal(await zaehle(), anfang + 4);
+await seite.keyboard.press('Control+z');
+assert.equal(await zaehle(), anfang);
+await seite.keyboard.press('Escape');
+await lies(() => { const f = kernwerk.fabrik, setz = (t) => { for (let r = 3; r < 14; r++) for (let y = 14 - r; y < 14 + r; y++) for (let x = 22 - r; x < 22 + r; x++) { const g = f.baue(t, x, y); if (g) return g; } throw new Error(t); }; setz('umspannwerk'); for (let i = 0; i < 8; i++) setz('wind'); const m = setz('schmelze'); m.eingang.erz = 4; f.baue('taktgeber', m.x + 1, m.y) ?? f.baue('taktgeber', m.x, m.y + 1) ?? f.baue('taktgeber', m.x - 1, m.y); });
+await seite.keyboard.press('g');
+assert.match(await seite.textContent('#kt'), /Tempo 2×/);
+await seite.keyboard.press('t');
+assert.match(await lies(() => localStorage['kernwerk-einstellungen']), /"ton":false/);
+await seite.waitForTimeout(1500);
+await seite.keyboard.press('p');
+await seite.waitForSelector('#stwaren tr, #stbild path.angebot', { state: 'attached' });
+await knips('statistik.png');
+await seite.keyboard.press('Escape');
+assert.equal(await seite.isVisible('#statistik'), false);
+await seite.keyboard.press('?');
+assert.equal(await seite.isVisible('#tasten'), true);
+await knips('tasten.png');
+await seite.keyboard.press('Escape');
+await knips('komfort.png');
+assert.deepEqual(fehler, []);
+}
 assert.deepEqual(fehler, []);
 console.log(`${teil}: bestanden`);
 }
-const teile = process.argv.length > 2 ? process.argv.slice(2) : ['eis', 'lava', 'gelaende', 'reise', 'huelle', 'probe'];
-const ergebnis = await Promise.allSettled(teile.map(spiele));
+const teile = process.argv.length > 2 ? process.argv.slice(2) : ['eis', 'lava', 'gelaende', 'reise', 'huelle', 'probe', 'komfort'];
+// Zwei zugleich: Mehr überlasten kleine Rechner, dann laufen Wartezeiten ab.
+const ergebnis = [], offen = teile.map((_, i) => i);
+await Promise.all([0, 1].map(async () => { for (let i; (i = offen.shift()) !== undefined;) [ergebnis[i]] = await Promise.allSettled([spiele(teile[i])]); }));
 await browser.close();
 server.close();
 ergebnis.forEach((e, i) => { if (e.status === 'rejected') console.error(`${teile[i]}:`, e.reason); });

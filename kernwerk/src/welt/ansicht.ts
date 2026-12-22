@@ -42,7 +42,8 @@ const TON: Record<Quelle[0], [Color, number, boolean]> = {
   rauch: [new Color('#8d8590'), 0.42, false], dampf: [new Color('#f4f6fa'), 0.4, false], staub: [new Color('#b7a99c'), 0.3, false], funken: [new Color('#ffb24a'), 1, true], glut: [new Color('#ff6a1c'), 0.6, true],
 };
 const SEKTOREN = 30, WEISSBLAU = new Color('#dff2ff'), SCHWEIF = new Color('#6ab4ff');
-const MASTHOEHE = (g: Gebaeude) => (g.typ === 'grossmast' ? 2.3 : 1.42);
+const MASTHOEHE = (g: Gebaeude) => (g.typ === 'grossmast' ? 2.3 : g.typ === 'umspannwerk' ? 1.9 : 1.42);
+const MASTMITTE = (g: { typ: Typ }) => GEBAEUDE[g.typ].groesse / 2;
 const DREHBAR: ReadonlySet<Typ> = new Set<Typ>(['band', 'filter', 'tunnel']);
 
 /** Der Planet, auf dem man gerade baut, komplett in 3D. */
@@ -259,12 +260,12 @@ export class Ansicht {
     this.spanneKabel(masten);
     this.lichtIn = 0;
   }
-  private umkreis(m: { x: number; y: number }, r: number, erz: Uint8Array): void {
-    const c = Math.min(Math.ceil(r), 60);
+  private umkreis(m: { x: number; y: number; typ: Typ }, r: number, erz: Uint8Array): void {
+    const c = Math.min(Math.ceil(r) + 1, 60), o = MASTMITTE(m) - 0.5;
     for (let j = -c; j <= c; j++) for (let i = -c; i <= c; i++) {
       const y = m.y + j;
       if (y < NORD || y >= SUED) continue;
-      const a = feld(m.x + i, y) * 4 + 3, d = Math.hypot(i, j);
+      const a = feld(m.x + i, y) * 4 + 3, d = Math.hypot(i - o, j - o);
       erz[a] = Math.max(erz[a], klemme((r - d) * 0.5 + 0.5) * 255);
     }
   }
@@ -281,9 +282,9 @@ export class Ansicht {
       let beste: [number, Gebaeude, Gebaeude] | null = null;
       for (const o of offen) for (const g of fertig) { const d = Math.hypot(dX(o.x, g.x), o.y - g.y); if (this.f.verbunden(o, g) && (!beste || d < beste[0])) beste = [d, o, g]; }
       if (!beste) { fertig.push(offen.shift()!); continue; }
-      const [d, o, g] = beste, n = Math.max(4, Math.round(d)), x0 = g.x, dx = dX(o.x, g.x);
+      const [d, o, g] = beste, n = Math.max(4, Math.round(d)), mg = MASTMITTE(g), x0 = g.x + mg, y0 = g.y + mg, dx = dX(o.x, g.x) + MASTMITTE(o) - mg, dy = o.y - g.y + MASTMITTE(o) - mg;
       if (d < 60) for (const s of [-1, 1]) {
-        const p = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, hoch = MASTHOEHE(g) + (MASTHOEHE(o) - MASTHOEHE(g)) * t; return punkt(x0 + 0.5 + dx * t + (s * 0.3 * -(o.y - g.y)) / (d || 1), g.y + 0.5 + (o.y - g.y) * t + (s * 0.3 * dx) / (d || 1), hoch - Math.sin(t * Math.PI) * Math.min(0.75, d * 0.05), new Vector3()); });
+        const p = Array.from({ length: n + 1 }, (_, i) => { const t = i / n, hoch = MASTHOEHE(g) + (MASTHOEHE(o) - MASTHOEHE(g)) * t; return punkt(x0 + dx * t + (s * 0.3 * -dy) / (d || 1), y0 + dy * t + (s * 0.3 * dx) / (d || 1), hoch - Math.sin(t * Math.PI) * Math.min(0.75, d * 0.05), new Vector3()); });
         b.nimm(new TubeGeometry(new CatmullRomCurve3(p), n * 2, 0.016, 4), 'tief');
       }
       strecken++;

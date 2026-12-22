@@ -36,7 +36,7 @@ export function naechstesZiel(f: Fabrik): string {
     if (!f.gebaut.barren) return 'Zieh ein Förderband von der Bohrmine in die Schmelze.';
     return 'Zieh ein Förderband von der Schmelze in die Landekapsel.';
   }
-  if (f.anzahl('wind') > 1 && !f.anzahl('mast')) return 'Stell einen Strommast, unter Strom, zwischen Windräder und Maschinen. Er verteilt den Strom kabellos in seinem Kreis.';
+  if (f.anzahl('wind') > 1 && !f.anzahl('mast') && !f.anzahl('umspannwerk') && !f.anzahl('grossmast')) return 'Stell einen Strommast, unter Strom, zwischen Windräder und Maschinen. Er verteilt den Strom kabellos in seinem Kreis.';
   if (f.strom.angebot < 1) return 'Bau zwei Windräder und einen Strommast, unter Strom. Mit Strom arbeiten Maschinen mehr als doppelt so schnell.';
   if (!f.geliefert.stoff && !f.gebaut.rohr) return `Bau eine zweite Kette: ${w.roh} fördern, in einer Schmelze zu ${w.stoff} machen und in die Kapsel bringen.`;
   if (!f.gebaut.rohr) return `Bau ein Montagewerk, unter Werke, und führ ${w.stoff} und Barren auf zwei eigenen Bändern hinein.`;

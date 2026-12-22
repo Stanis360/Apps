@@ -116,6 +116,22 @@ body.foto>:not(#c){visibility:hidden}body.foto>#links *{visibility:hidden}
 #iwahl:empty{display:none}#iwahl{margin-top:8px}#iwahl .waren{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#info #iwahl button{position:static;width:40px;height:40px;border-radius:9px;background:#e6dac2;padding:4px}
 #info #iwahl .gruppe{background:#e6dac2}#info #iwahl .gruppe button{width:auto;flex:1;font-size:15px;line-height:1.2;padding:0 8px;background:none}#info #iwahl .gruppe [aria-pressed=true]{background:var(--ink);color:#fff}
 #iwahl .waren canvas{width:32px;height:32px;display:block}#info #iwahl .waren [aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--red)}#iwahl .zu canvas{opacity:.35}
+#knoepfe [aria-pressed=true]{background:var(--ink)!important;color:#fff}
+.tafel{left:50%;top:78px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;z-index:7;padding:18px 20px 20px}
+.tafel h2{font-size:22px}.tafel h3{font-size:16px;font-weight:600;margin:16px 0 6px}.tafel p{margin:8px 0 0}
+.tafel .zu{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:22px}
+#stbild{width:100%;display:block;touch-action:none}#stbild text{font:12px Rubik,sans-serif;fill:var(--mute)}#stbild path{fill:none;stroke-width:1}
+#stbild path.angebot,#stbild path.bedarf{stroke-width:2;stroke-linejoin:round}#stbild path.angebot{stroke:#c2620a}#stbild path.bedarf{stroke:#2a6fb0}
+#stbild circle{stroke:var(--paper);stroke-width:2}circle.angebot{fill:#c2620a}circle.bedarf{fill:#2a6fb0}
+.tafel i.angebot{background:#c2620a}.tafel i.bedarf{background:#2a6fb0}
+#stlegende{display:flex;gap:20px;align-items:center;margin-bottom:6px}#stlegende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}#stlegende b{font-variant-numeric:tabular-nums}#stlegende small{margin-left:auto;color:var(--mute);font-size:14px}
+#stinhalt table{width:100%;border-collapse:collapse}#stinhalt td,#stinhalt th{text-align:right;padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:500}
+#stinhalt th:first-child{text-align:left;white-space:nowrap}#stinhalt thead th{border:0;color:var(--mute);font-size:14px;font-weight:400}#stinhalt td:nth-child(n+3){width:92px}
+#stinhalt canvas{width:26px;height:26px;vertical-align:-8px;margin-right:8px}#stinhalt .b{padding-left:18px;width:45%}#stinhalt .b i{display:block;height:7px;border-radius:0 4px 4px 0;min-width:1px}#stinhalt .b i+i{margin-top:2px}
+#tasten dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:12px 0 0}#tasten dt{font-weight:600;white-space:nowrap}#tasten dd{margin:0}
+#knoepfe [aria-pressed=true] kbd{color:inherit;opacity:.8}
+body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
+body:has(.tafel:not([hidden])) #hint{display:none}
 [hidden]{display:none!important}
 body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor,#port,#karte,#goal,#power,#ziel,#leiste,#hint,#back){visibility:hidden}
 body:has(#back:not([hidden])) #hint{bottom:20px}
@@ -163,7 +179,7 @@ body:has(#back:not([hidden])) #hint{bottom:20px}
 </head>
 <body>
 <canvas id="c" aria-label="Dein Planet mit der Fabrik in 3D"></canvas>
-<div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><div id="knoepfe"><button id="sw">Sternenkarte <kbd>M</kbd></button><button id="kn">Ganzer Planet <kbd>N</kbd></button><button id="ku">Foto <kbd>U</kbd></button><button id="ko">Einstellungen <kbd>O</kbd></button></div></section>
+<div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><div id="knoepfe"><button id="sw">Sternenkarte <kbd>M</kbd></button><button id="kn">Ganzer Planet <kbd>N</kbd></button><button id="kp">Statistik <kbd>P</kbd></button><button id="kt">Tempo 1× <kbd>G</kbd></button><button id="kr" title="Letzten Bau oder Abriss rückgängig machen (Strg und Z)">Rückgängig <kbd>Strg Z</kbd></button><button id="kh">Alle Tasten <kbd>?</kbd></button><button id="ku">Foto <kbd>U</kbd></button><button id="ko">Einstellungen <kbd>O</kbd></button></div></section>
 <section class="panel" id="info" hidden><button aria-label="Schließen" id="ix">×</button><h2 id="it"></h2><p class="z" id="iz"></p><p id="id"></p><div id="iwahl"></div><button class="weg" id="iw">Abreißen (Kosten zurück)</button></section></div>
 <button class="panel" id="labor"><span id="ltext">Forschung</span><kbd>F</kbd><em id="lbalken"></em></button>
 <button id="port" aria-label="Querschnitt des Planeten groß ansehen"><canvas id="pc" width="400" height="400"></canvas><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#f4ecdc" stroke-width="9"/><circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#d9421f" stroke-width="9" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg></button>
@@ -171,6 +187,11 @@ body:has(#back:not([hidden])) #hint{bottom:20px}
 <canvas id="karte" aria-label="Übersichtskarte, ein Klick fliegt dorthin"></canvas>
 <section class="panel" id="power"></section>
 <section class="panel" id="wahl" role="dialog" aria-label="Einstellungen" hidden><button id="wzu" aria-label="Schließen">×</button><h2>Einstellungen</h2><div id="wahlinhalt"></div></section>
+<section class="panel tafel" id="statistik" role="dialog" aria-label="Statistik" hidden><button class="zu" aria-label="Schließen" id="stzu">×</button><h2>Statistik</h2><p id="stleer">Die ersten Zahlen kommen in ein paar Sekunden.</p>
+<div id="stinhalt" hidden><h3>Strom in MW</h3><div id="stlegende"></div><svg id="stbild" viewBox="0 0 560 170" role="img" aria-label="Erzeugter und gebrauchter Strom der letzten zehn Minuten"></svg>
+<h3>Waren je Minute</h3><table><thead><tr><th scope="col">Ware</th><th></th><th scope="col">Hergestellt</th><th scope="col">Verbraucht</th></tr></thead><tbody id="stwaren"></tbody></table></div></section>
+<section class="panel tafel" id="tasten" role="dialog" aria-label="Maus und Tasten" hidden><button class="zu" aria-label="Schließen" id="tzu">×</button><h2>Maus und Tasten</h2><dl>
+<dt>Ziehen</dt><dd>Planet drehen, auch mit W, A, S, D oder den Pfeiltasten</dd><dt>Rechte Maustaste</dt><dd>Blick drehen und neigen</dd><dt>Mausrad</dt><dd>Zoom bis zum ganzen Planeten</dd><dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>N und H</dt><dd>Ganzer Planet und zurück zur Landekapsel</dd><dt>U und O</dt><dd>Fotomodus und Einstellungen</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
 <section class="panel" id="ziel"><h2>Nächster Schritt</h2><p id="zieltext"></p></section>
 <nav class="panel" id="leiste" aria-label="Bauen"><div id="gruppen"></div><div id="bar"></div></nav>
 <p id="hint"></p>

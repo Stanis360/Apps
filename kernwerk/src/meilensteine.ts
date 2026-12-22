@@ -1,5 +1,6 @@
 import { PLANETEN, ROHRE, postenName } from './daten';
 import type { Kosten, PlanetId, Posten } from './daten';
+import { istMast } from './fabrik';
 import type { Fabrik } from './fabrik';
 import { FESTE, festeErforscht } from './forschung';
 import { dX, weite } from './karte';
@@ -17,6 +18,7 @@ export interface Meilenstein {
 const M = (key: string, name: string | ((id: PlanetId) => string), text: string | ((id: PlanetId) => string), stand: Meilenstein['stand'], paket: Kosten, zahl?: true): Meilenstein =>
   ({ key, name: typeof name === 'string' ? () => name : name, text: typeof text === 'string' ? () => text : text, stand, paket, zahl });
 const kerne = (f: Fabrik) => (f.kernZeit !== null ? 1 : 0) + f.anderer.kerne;
+const groesstesNetz = (f: Fabrik) => Math.max(0, ...f.gebaeude.filter(istMast).map((g) => f.netzVon(g)!.masten.length));
 const ja = (b: boolean): [number, number] => [b ? 1 : 0, 1];
 const schicht = (n: number) => (id: PlanetId) => `${PLANETEN[id].schichten[n][0]} erreicht`;
 
@@ -41,6 +43,10 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('sternentor', 'Sternentor', 'Alle zwölf Abschnitte des Sternentors bauen', (f) => [f.anderer.tor, 12], { formfeder: 100, kernrechner: 100, grosszelle: 100 }, true),
   M('ausgelernt', 'Ausgelernt', `Alle ${FESTE} festen Forschungen eines Planeten abschließen`, (f) => [festeErforscht(f.id, f.forschung), FESTE], { steuer: 40, kern: 20 }, true),
   M('ausgebaut', 'Ausgebaut', 'Alle zwölf Schächte bis zum Kern bohren', (f) => [f.fertigeSchaechte, 12], { barren: 5000, stoff: 2500, kern: 50 }, true),
+  M('sternschnuppen', 'Sternschnuppen', 'Zehn Meteoriten einsammeln', (f) => [f.gesammelt, 10], { steuer: 10 }, true),
+  M('grossesnetz', 'Großes Netz', '15 Masten oder Umspannwerke in einem Netz verbinden', (f) => [groesstesNetz(f), 15], { spule: 60 }, true),
+  M('grossstadt', 'Großstadt', '150 Gebäude auf einem Planeten, Förderbänder zählen nicht mit', (f) => [f.gebaeude.reduce((n, g) => n + (g.typ === 'band' ? 0 : 1), 0), 150], { motor: 60, turbine: 20 }, true),
+  M('sturzbach', 'Sturzbach', '300 Barren in einer Minute liefern', (f) => [f.barrenJeMinute, 300], { motor: 80 }, true),
   M('landschaft', 'Landschaftsbau', '150 Felder abtragen oder betonieren', (f) => [f.umgebaut, 150], { gestein: 100, zahnrad: 20 }, true),
   M('schatzsuche', 'Schatzsuche', 'Alle Wracks früherer Expeditionen auf einem Planeten bergen', (f) => [f.geborgen.length, f.karte.wracks.length], { steuer: 15, turbine: 15 }, true),
   M('sternenstaub', 'Sternenstaub', 'Fünf Meteoriten einsammeln', (f) => [f.gesammelt, 5], { gestein: 100, probe1: 20 }, true),

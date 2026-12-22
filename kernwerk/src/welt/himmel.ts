@@ -9,10 +9,10 @@ import { textur } from './texturen';
 
 /** Farben der Luft: am Boden, weit oben, am Abend, dazu Sonnenlicht und Sturm. */
 export const LUFT: Record<PlanetId, { tag: string; hoch: string; abend: string; sonne: string; sturm: string }> = {
-  eis: { tag: '#a9d3ea', hoch: '#3d7fb4', abend: '#f0a27c', sonne: '#fff1dd', sturm: '#c49965' },
-  lava: { tag: '#c9583a', hoch: '#5a1f2c', abend: '#ff7a30', sonne: '#ffd9b0', sturm: '#c49965' },
+  eis: { tag: '#a9d3ea', hoch: '#3d7fb4', abend: '#f0a27c', sonne: '#fff1dd', sturm: '#c3d6e4' },
+  lava: { tag: '#c9583a', hoch: '#5a1f2c', abend: '#ff7a30', sonne: '#ffd9b0', sturm: '#5b3a38' },
   wueste: { tag: '#f0c088', hoch: '#7fa0b8', abend: '#f07a3c', sonne: '#fff0cf', sturm: '#c49965' },
-  salz: { tag: '#f2cbd6', hoch: '#8d7fc0', abend: '#f58ea0', sonne: '#fff2ee', sturm: '#c49965' },
+  salz: { tag: '#f2cbd6', hoch: '#8d7fc0', abend: '#f58ea0', sonne: '#fff2ee', sturm: '#f0d9df' },
   pilz: { tag: '#93c8b0', hoch: '#2b6470', abend: '#e68ac0', sonne: '#f6ffe4', sturm: '#5c8a78' },
   kristall: { tag: '#c8b2ee', hoch: '#5640a6', abend: '#ff9ad6', sonne: '#fff0ff', sturm: '#8d78c8' },
   sturm: { tag: '#8b9aa6', hoch: '#3f4d59', abend: '#c79a7a', sonne: '#e4edf5', sturm: '#3a4754' },

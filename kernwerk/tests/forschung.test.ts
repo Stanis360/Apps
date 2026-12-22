@@ -267,10 +267,12 @@ describe('Meilensteine', () => {
     f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 1000; f.strom.je.empfaenger = 100; f.nachtGeschafft = true; Object.assign(f.anderer, { kerne: 7, tor: 12, huelle: 18, system: 2, gelandet: 1 }); f.lager.formfeder = 50; f.lager.barren = 5000;
     f.umgebaut = 150; f.geborgen = f.karte.wracks.map((_, i) => i); f.gesammelt = 5;
     f.mastWeite = 999; f.setze('mast', 0, 0); f.setze('solar', 1, 0); f.setze('solar', 151, 0); f.setze('mine', 120, 5);
-    (f as unknown as { minute: number[] }).minute[0] = 60;
+    (f as unknown as { minute: number[] }).minute[0] = 300;
+    f.gesammelt = 10;
+    for (let i = 0; i < 160; i++) f.setze(i < 15 ? 'mast' : 'laterne', 60 + (i % 40), Math.floor(i / 40));
     pruefeMeilensteine(f);
     expect(Object.keys(f.meilen).length).toBe(MEILENSTEINE.length);
-    expect(MEILENSTEINE.length).toBe(33);
+    expect(MEILENSTEINE.length).toBe(37);
   });
   it('eine Nacht mit genug Strom zählt, eine mit Strommangel nicht', () => {
     for (const mw of [100, 0.1]) {

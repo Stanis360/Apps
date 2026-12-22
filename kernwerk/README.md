@@ -2,7 +2,7 @@
 
 Fabrikspiel in 3D für den PC-Browser, in Richtung Dyson Sphere Program. Du landest auf einem runden Planeten, baust rundherum eine Fabrik und bohrst einen Schacht bis zum Kern. Konzept: `docs/superpowers/specs/2026-12-22-kernwerk-design.md`, Umbau auf 3D: `docs/superpowers/specs/2026-12-22-kernwerk-3d-design.md`.
 
-**Stand: spielbar mit acht Planeten, Sternentor und Sternenhülle.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Hinter dem Sternentor liegen Pilz-, Kristall-, Sturm- und Ruinenplanet mit eigenen Erzen, Maschinen und Kraftwerken. Dort schießen Sonnenkatapulte Bauteile zu einer Hülle aus 18 Segeln um die Sonne. Danach wechseln sich Systeme mit Tor und mit Hülle endlos ab. Alle Planeten laufen gleichzeitig. Zwei Bäume (65 Forschungen je Planet; der Ast „Sterne“ erscheint hinter dem Tor), 13 Bauteile, 33 freiwillige Meilensteine. Jeder Planet hat 300 × 68 Felder. Berge lassen sich abtragen (bringt Gestein), Wasser, Lava und Treibsand mit Beton schließen (kostet Gestein). Zehn Wracks liegen verstreut, ab und zu schlägt ein Meteorit ein. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern.
+**Stand: spielbar mit acht Planeten, Sternentor und Sternenhülle.** Du beginnst auf Eis- oder Lavaplanet. Nach jedem Kern bringt dich eine beladene Startrampe weiter, auch zu Wüsten- und Salzplanet. Hinter dem Sternentor liegen Pilz-, Kristall-, Sturm- und Ruinenplanet mit eigenen Erzen, Maschinen und Kraftwerken. Dort schießen Sonnenkatapulte Bauteile zu einer Hülle aus 18 Segeln um die Sonne. Danach wechseln sich Systeme mit Tor und mit Hülle endlos ab. Alle Planeten laufen gleichzeitig. Zwei Bäume (65 Forschungen je Planet; der Ast „Sterne“ erscheint hinter dem Tor), 13 Bauteile, 37 freiwillige Meilensteine. Jeder Planet hat 300 × 68 Felder. Berge lassen sich abtragen (bringt Gestein), Wasser, Lava und Treibsand mit Beton schließen (kostet Gestein). Zehn Wracks liegen verstreut, ab und zu schlägt ein Meteorit ein. Der feste Bauplan im Test erreicht auf jedem Planeten den Kern.
 
 Der **Probeflug** (Startbildschirm oder Einstellungen) zeigt die vier Planeten hinter dem Tor sofort, mit allem erforscht. Er wird nie gespeichert und lässt das eigene Spiel unverändert.
 
@@ -23,10 +23,16 @@ Der **Probeflug** (Startbildschirm oder Einstellungen) zeigt die vier Planeten h
 | N / H | ganzer Planet / zurück zur Landekapsel |
 | O | Einstellungen: Stil, Qualität, Geräusche, Musik |
 | U | Fotomodus ohne Tafeln |
+| C oder Mausrad-Klick | Gebäude unter der Maus noch einmal bauen, samt Einstellung |
+| Strg + Z | Bauen oder Abreißen rückgängig machen |
+| G | Spieltempo einfach, doppelt, dreifach |
+| P | Statistik: Strom der letzten zehn Minuten, Waren je Minute |
+| T | Ton an oder aus |
+| ? | alle Tasten |
 | Leertaste | Pause |
 | Esc | Auswahl aufheben |
 
-Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom.
+Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom. Das **Umspannwerk** (ab 13 Rohren Tiefe) reicht doppelt so weit. Der **Taktgeber** (ab Rohr 30) beschleunigt Maschinen direkt daneben, zwei davon verdoppeln ihr Tempo. **Laternen** leuchten nachts. Fast jeder Planet hat sein Unwetter an jedem zweiten Nachmittag; auf Eis dreht der Schneesturm zum Beispiel die Windräder schneller.
 
 Beim ersten Start steht die Qualität auf Automatisch: Ruckelt das Bild, geht sie eine Stufe hinunter. Ohne WebGL 2 zeigt die Seite einen Hinweis.
 
@@ -46,9 +52,10 @@ Beim ersten Start steht die Qualität auf Automatisch: Ruckelt das Bild, geht si
 - `src/ton.ts`: Geräusche und Musik, im Browser erzeugt; `src/uebersicht.ts`: kleine Karte; `src/einstellungen.ts`
 - `src/figuren.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`: gezeichnete Symbole und das Bullauge
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
+- `src/statistik.ts`, `src/statistikblick.ts`: Zähler und Tafel der Statistik
 - `src/sternenkarte.ts`: Vollbild mit Planeten, Sternentor und Sternenhülle
 - `src/main.ts`: Bedienung und Spielschleife
 
 ## Befehle
 
-`npm run dev` startet lokal, `npm test` prüft die Regeln. `npm run build:artifact` baut die Fassung für den Link, danach spielt `npm run smoke` sie mit echter Maus im Browser an, in sechs Teilen zugleich (einzeln: `npm run smoke -- eis`).
+`npm run dev` startet lokal, `npm test` prüft die Regeln. `npm run build:artifact` baut die Fassung für den Link, danach spielt `npm run smoke` sie mit echter Maus im Browser an, in sieben Teilen, zwei zugleich (einzeln: `npm run smoke -- eis`).
