@@ -106,7 +106,7 @@ export function installTestHook(game: Phaser.Game) {
     /** Leben aller aktiven Bosse auf 0. */
     killBoss() {
       const r = run();
-      for (const b of [...r.bosses]) if (b.active) { b.hidden = false; r.damageEnemy(b, b.hp); }
+      for (const b of [...r.bosses]) if (b.active) { b.hidden = false; r.damageEnemy(b, b.hp * 10); } // auch durch Platten
     },
     fps() {
       return game.loop.actualFps;
@@ -248,7 +248,7 @@ export function installTestHook(game: Phaser.Game) {
         const f = host().factory;
         return { cap: f.powerCap, need: f.powerNeed, bonus: f.powerBonus, label: (sm.getScene('basehud') as BaseHudScene).powerLabel(), views: base().poweredViews() };
       },
-      /** Bosse 3 und 4 als besiegt eintragen, damit Glutofen und Bohrer frei sind (die Schichten gibt es noch nicht). */
+      /** Bosse 3 und 4 als besiegt eintragen, damit Glutofen, Montagewerk und Bohrer frei sind. */
       unlockDrills() {
         (host().progress.bossesBeaten as number[]).push(...DRILL_KINDS.map((k) => DRILLS[k].unlockBoss));
         host().factory.onChange?.();

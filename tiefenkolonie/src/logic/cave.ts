@@ -16,6 +16,8 @@ export interface CaveMap {
   oreVeins: TilePos[];
   /** Nur Schicht 3. */
   geysers?: TilePos[];
+  /** Nur Schicht 4: Magnetfelsen, jeder steht als Wand auf einem Feld. */
+  magnets?: TilePos[];
 }
 
 /** Zeichen: # Wand, . Boden, @ Start, A Aufzug, E Erzader (alles außer # ist Boden). */

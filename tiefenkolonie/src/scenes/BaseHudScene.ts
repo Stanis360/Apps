@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, UNCAPPED, coreCost, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { BUILD, UNCAPPED, coreCost, forgeCost, storageSteelCost, storageUpgradeCost, type GearKind, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, tappable, textStyle } from './style';
 import { isTouch } from '../logic/touch';
@@ -9,14 +9,18 @@ import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
 import { DRILL_KINDS, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { GLUTOFEN, isGlutofenUnlocked } from '../logic/glutofen';
+import { bootsCost, isMontagewerkUnlocked } from '../logic/montagewerk';
 
-const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein'];
+const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
-const LATER: StockItem[] = ['stahl', 'glutstein'];
+const LATER: StockItem[] = ['stahl', 'glutstein', 'magneterz', 'bauteil'];
 /** Gebäude, die ein Boss freischaltet und die es nur einmal gibt: Knöpfe rechts oben statt in der Bauleiste. */
-export type BossKind = DrillKind | 'glutofen';
-const BOSS_KINDS: BossKind[] = ['glutofen', ...DRILL_KINDS];
-const isUnlocked = (kind: BossKind) => (kind === 'glutofen' ? isGlutofenUnlocked(host().progress) : isDrillUnlocked(host().progress, kind));
+export type BossKind = DrillKind | 'glutofen' | 'montagewerk';
+const BOSS_KINDS: BossKind[] = ['glutofen', 'montagewerk', ...DRILL_KINDS];
+const isUnlocked = (kind: BossKind) => {
+  const p = host().progress;
+  return kind === 'glutofen' ? isGlutofenUnlocked(p) : kind === 'montagewerk' ? isMontagewerkUnlocked(p) : isDrillUnlocked(p, kind);
+};
 const DRILL_W = 380, DRILL_H = 56;
 /** Werkzeug-Knöpfe am Handy, links über der Bauleiste. */
 const TOOL_W = 150, TOOL_H = 68;
@@ -26,6 +30,8 @@ const CARD_W = 118, CARD_H = 84, CARD_GAP = 6;
 export class BaseHudScene extends Phaser.Scene {
   private base!: BaseScene;
   private gearText!: Phaser.GameObjects.Text;
+  /** Oben ist kein Platz mehr: die Ausrüstung steht unter der Leiste neben dem Strom. */
+  private gearBelow = false;
   private stockTexts = new Map<StockItem, Phaser.GameObjects.Text>();
   private stockIcons = new Map<StockItem, Phaser.GameObjects.Image>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
@@ -101,7 +107,7 @@ export class BaseHudScene extends Phaser.Scene {
       this.cards.push({ kind, g, c });
     });
 
-    // Glutofen und Bohrer: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
+    // Glutofen, Montagewerk und Bohrer: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
     for (const kind of BOSS_KINDS) {
       const c = this.add.container(w - 14 - DRILL_W / 2, 0).setVisible(false);
       const g = this.add.graphics();
@@ -161,6 +167,16 @@ export class BaseHudScene extends Phaser.Scene {
       if (b) this.ask(T.base.oven.ask(GLUTOFEN.load, f.stock.glutstein, b.fuel, GLUTOFEN.max), T.base.oven.yes, '#2e8b57', () => this.base.addFuel(x, y));
     };
     ev.on('askFuel', onAskFuel);
+    const onAskBoots = () => {
+      const n = this.base.factory.boots;
+      this.ask(T.base.boots.ask(n + 1, bootsCost(n)!), T.base.boots.yes, '#2e8b57', () => this.base.buyBoots());
+    };
+    ev.on('askBoots', onAskBoots);
+    const onAskTier = (g: GearKind) => {
+      const t = this.base.factory.tiers[g], c = forgeCost(g, t)!;
+      this.ask(T.base.buyTier.ask(T.base.gear[g], t + 1, c.bauteile, c.crystal), T.base.buyTier.yes, '#2e8b57', () => this.base.buyTier(g));
+    };
+    ev.on('askTier', onAskTier);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
@@ -170,6 +186,8 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('askStorage', onAskStorage);
       ev.off('askCore', onAskCore);
       ev.off('askFuel', onAskFuel);
+      ev.off('askBoots', onAskBoots);
+      ev.off('askTier', onAskTier);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -187,29 +205,39 @@ export class BaseHudScene extends Phaser.Scene {
     const tiers = f.tiers;
     const left = this.buttons.get('stars');
     const limit = left ? left.x - left.width - 12 : this.scale.width;
-    // erst lang, dann Ausrüstung kurz, zuletzt Bestand ohne Namen (die Symbole bleiben): nichts darf in die Knöpfe laufen
+    // erst lang, dann Ausrüstung kurz, dann Bestand ohne Namen (die Symbole bleiben), Ausrüstung unter die Leiste, zuletzt ohne Grenze: nichts darf in die Knöpfe laufen
     const gearLong = `${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`;
     const gearShort = `${T.base.gear.waffe} ${tiers.waffe} · ${T.base.gear.ruestung} ${tiers.ruestung}`;
-    for (const [names, gear] of [[true, gearLong], [true, gearShort], [false, gearShort]] as [boolean, string][]) {
+    const steps: { names?: boolean; gear: string; below?: boolean; short?: boolean }[] = [{ names: true, gear: gearLong }, { names: true, gear: gearShort }, { gear: gearShort }, { gear: gearLong, below: true }, { gear: gearLong, below: true, short: true }];
+    for (const { names, gear, below, short } of steps) {
       let x = 24;
       for (const item of STOCK_SHOWN) {
         const t = this.stockTexts.get(item)!;
-        // Glutstein erst zeigen, wenn es welchen gibt: der Platz oben ist knapp
+        // Seltenes erst zeigen, wenn es welches gibt: der Platz oben ist knapp
         const shown = !LATER.includes(item) || s[item] > 0 || (item === 'stahl' && f.isUnlocked('west'));
         t.setVisible(shown);
         this.stockIcons.get(item)!.setVisible(shown);
         if (!shown) continue;
         const capped = !UNCAPPED.includes(item);
-        const num = capped ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
+        const num = capped && !short ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
         this.stockIcons.get(item)!.setX(x);
         t.setText(names ? `${num} ${T.base.items[item]}` : num).setX(x + 18).setColor(capped && f.isFull(item) ? '#ff6b6b' : '#ffffff');
         x += 18 + t.width + 20;
       }
-      this.gearText.setText(gear).setX(x);
-      if (x + this.gearText.width <= limit) break;
+      this.gearText.setText(gear);
+      if (below) {
+        this.gearBelow = true;
+        if (x - 20 <= limit) break;
+      } else {
+        this.gearBelow = false;
+        this.gearText.setX(x);
+        if (x + this.gearText.width <= limit) break;
+      }
     }
     // Strom: verfügbar / gebraucht, rot bei Mangel
     this.powerText.setVisible(f.hasPowerPlant()).setText(T.base.power.hud(f.powerCap, f.powerNeed)).setColor(f.powerCap < f.powerNeed ? '#ff6b6b' : '#ffe14d');
+    this.gearText.setY(this.gearBelow ? HUD_TOP + 10 : HUD_TOP / 2).setOrigin(0, this.gearBelow ? 0 : 0.5).setBackgroundColor(this.gearBelow ? '#1b1230e6' : '').setPadding(this.gearBelow ? { x: 10, y: 6 } : { x: 0, y: 0 });
+    if (this.gearBelow) this.gearText.setX(this.powerText.visible ? this.powerText.x + this.powerText.width + 10 : 14);
     if (left) tappable(left.setText(T.stars.button(pendingStars(host().prestige))), HUD_TOP);
     this.drawCards();
   }
@@ -285,7 +313,7 @@ export class BaseHudScene extends Phaser.Scene {
     this.base.hudAreas = areas;
   }
 
-  /** Mitte eines sichtbaren Knopfs für Glutofen oder Bohrer in Seitenkoordinaten, sonst null (für den Rauchtest). */
+  /** Mitte eines sichtbaren Knopfs für Glutofen, Montagewerk oder Bohrer in Seitenkoordinaten, sonst null (für den Rauchtest). */
   drillPos(kind: BossKind) {
     const c = this.drills.find((d) => d.kind === kind)!.c;
     if (!c.visible) return null;

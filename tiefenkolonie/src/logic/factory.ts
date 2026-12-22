@@ -1,6 +1,7 @@
 import { type BaseMap, type OreKind, type ZoneId, ZONES, inMap, isBuildable, oreAt, tileIndex, zoneAt } from './baseMap';
 import { DRILLS, DRILL_ZONE, isDrill, type DrillKind } from './drills';
 import { GLUTOFEN } from './glutofen';
+import { MONTAGEWERK, bootsCost } from './montagewerk';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
@@ -8,11 +9,13 @@ export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
-export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein';
+export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein' | 'magneterz' | 'bauteil';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | DrillKind;
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
-export const MAX_TIER = 7;
+export const MAX_TIER = 9;
+/** Ab dieser Stufe kostet die nächste Bauteile und wird an der Schmiede gekauft statt von selbst geschmiedet. */
+export const PART_TIER = 7;
 
 export const TICK_MS = 100;
 export const BELT_TICKS = 4;
@@ -66,9 +69,13 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   kessel: { size: 2, cost: { eisenbarren: 15, kupferbarren: 5 } },
   generator: { size: 2, cost: { eisenbarren: 15, kupferbarren: 10 } },
   glutofen: { size: 2, cost: GLUTOFEN.cost },
+  montagewerk: { size: 2, cost: MONTAGEWERK.cost },
   bohrer1: { size: 2, cost: DRILLS.bohrer1.cost },
   bohrer2: { size: 2, cost: DRILLS.bohrer2.cost },
 };
+
+/** Davon steht höchstens eins (Bohrer: je Art eins). */
+export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || isDrill(kind);
 
 /** Takte je Stück bei so vielen Stück pro Minute. */
 export const drillTicks = (perMin: number) => Math.round(60000 / TICK_MS / perMin);
@@ -80,10 +87,11 @@ export const FORGES: Record<GearKind, { kind: Kind; item: Item; base: number }> 
 };
 
 /** Kosten von Stufe tier auf tier + 1; null ab der Höchststufe. */
-export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number; steel: number; glut: number } | null {
+export function forgeCost(g: GearKind, tier: number): { parts: number; crystal: number; steel: number; glut: number; bauteile: number } | null {
   if (tier >= MAX_TIER) return null;
   const f = 1.6 ** (tier - 1);
-  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f), steel: tier >= 3 ? 15 * 2 ** (tier - 3) : 0, glut: tier >= 5 ? 40 * 2 ** (tier - 5) : 0 };
+  if (tier >= PART_TIER) return { parts: 0, crystal: Math.round(10 * f), steel: 0, glut: 0, bauteile: 20 * 2 ** (tier - PART_TIER) };
+  return { parts: Math.round(FORGES[g].base * f), crystal: Math.round(10 * f), steel: tier >= 3 ? 15 * 2 ** (tier - 3) : 0, glut: tier >= 5 ? 40 * 2 ** (tier - 5) : 0, bauteile: 0 };
 }
 
 /** Wirkung der Ausrüstung im Einsatz. */
@@ -105,12 +113,12 @@ export function storageSteelCost(tier: number): number {
   return tier >= 3 && tier < MAX_STORAGE_TIER ? 20 * 2 ** (tier - 3) : 0;
 }
 /** Was nur aus Einsätzen kommt, ist nicht begrenzt. */
-export const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz', 'glutstein'];
+export const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil'];
 
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, kohle: 0, stahl: 0 });
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, kohle: 0, stahl: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 
@@ -166,6 +174,7 @@ export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt'
 export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
 export type CoreCheck = { ok: true } | { ok: false; reason: 'keineMaschine' | 'maxStufe' | 'zuTeuer' };
 export type FuelCheck = { ok: true } | { ok: false; reason: 'keinOfen' | 'voll' | 'zuTeuer' };
+export type PartCheck = { ok: true } | { ok: false; reason: 'keinWerk' | 'maxStufe' | 'zuTeuer' };
 export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
 
 export class Factory {
@@ -174,6 +183,8 @@ export class Factory {
   tickCount = 0;
   tiers: Record<GearKind, number> = { waffe: 1, ruestung: 1 };
   pots: Record<GearKind, number> = { waffe: 0, ruestung: 0 };
+  /** Stufe der Stiefel, 0 = keine. */
+  boots = 0;
   /** Lager-Stufe, gilt für alle Lager zusammen. */
   storageTier = 1;
   /** Freigekaufte Gebiete. */
@@ -185,6 +196,8 @@ export class Factory {
   powerCap = 0;
   /** Leistung in MW, die der Glutofen gerade liefert. */
   glutLoad = 0;
+  /** Leistung in MW, die das Montagewerk gerade bekommt; 0 = es steht. */
+  assembly = 0;
   /** Gebrauchte Leistung in MW zum Anzeigen: Spitze der letzten Takte. */
   powerNeed = 0;
   /** Tempo-Bonus durch Strom in diesem Takt, 0 … POWER_BONUS, mit Glutofen bis zum Doppelten. */
@@ -230,9 +243,8 @@ export class Factory {
       for (let dy = 0; dy < s; dy++) {
         for (let dx = 0; dx < s; dx++) if (zoneAt(this.map, x + dx, y + dy)?.id !== DRILL_ZONE) return { ok: false, reason: 'nurOst' };
       }
-      if (this.has(kind)) return { ok: false, reason: 'schonDa' };
     }
-    if (kind === 'glutofen' && this.has(kind)) return { ok: false, reason: 'schonDa' };
+    if (isUnique(kind) && this.has(kind)) return { ok: false, reason: 'schonDa' };
     for (let dy = 0; dy < s; dy++) {
       for (let dx = 0; dx < s; dx++) {
         if (!this.isOpen(x + dx, y + dy)) return { ok: false, reason: 'gesperrt' };
@@ -382,6 +394,43 @@ export class Factory {
     return c;
   }
 
+  /** Kann die nächste Stufe jetzt mit Bauteilen gekauft werden? (erst ab PART_TIER, vorher schmiedet sie sich selbst) */
+  tierStatus(g: GearKind): PartCheck {
+    const cost = forgeCost(g, this.tiers[g]);
+    if (!cost) return { ok: false, reason: 'maxStufe' };
+    if (!cost.bauteile || !this.has(FORGES[g].kind)) return { ok: false, reason: 'keinWerk' };
+    if (this.stock.bauteil < cost.bauteile || this.stock.kristallerz < cost.crystal) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  buyTier(g: GearKind): PartCheck {
+    const c = this.tierStatus(g);
+    if (!c.ok) return c;
+    const cost = forgeCost(g, this.tiers[g])!;
+    this.stock.bauteil -= cost.bauteile;
+    this.stock.kristallerz -= cost.crystal;
+    this.tiers[g]++;
+    this.onChange?.();
+    return c;
+  }
+
+  /** Kann das Montagewerk jetzt die nächste Stufe der Stiefel bauen? */
+  bootsStatus(): PartCheck {
+    const cost = bootsCost(this.boots);
+    if (cost === null) return { ok: false, reason: 'maxStufe' };
+    if (!this.has('montagewerk')) return { ok: false, reason: 'keinWerk' };
+    return this.stock.bauteil < cost ? { ok: false, reason: 'zuTeuer' } : { ok: true };
+  }
+
+  buyBoots(): PartCheck {
+    const c = this.bootsStatus();
+    if (!c.ok) return c;
+    this.stock.bauteil -= bootsCost(this.boots)!;
+    this.boots++;
+    this.onChange?.();
+    return c;
+  }
+
   /** Legt ein Teil auf ein leeres Band. */
   putOnBelt(x: number, y: number, item: Item, from: Dir | null = null): boolean {
     const b = this.at(x, y);
@@ -403,6 +452,7 @@ export class Factory {
     for (const b of this.byId.values()) {
       if (b.kind === 'band') belts.push(b);
       else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank' || b.kind === 'hochofen') this.runMachine(b);
+      else if (b.kind === 'montagewerk') this.runAssembly(b);
       else if (isDrill(b.kind)) this.runDrill(b, b.kind);
     }
     for (const b of belts) if (b.slot) b.slot.age++;
@@ -423,7 +473,7 @@ export class Factory {
     }
     for (const g of ['waffe', 'ruestung'] as GearKind[]) {
       const cost = forgeCost(g, this.tiers[g]);
-      if (!cost || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel || this.stock.glutstein < cost.glut) continue;
+      if (!cost || cost.bauteile || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel || this.stock.glutstein < cost.glut) continue;
       if (!this.all().some((b) => b.kind === FORGES[g].kind)) continue;
       this.pots[g] -= cost.parts;
       this.stock.kristallerz -= cost.crystal;
@@ -440,33 +490,45 @@ export class Factory {
     const need = this.working;
     this.working = 0;
     let oven: Building | null = null;
-    for (const b of this.byId.values()) if (b.kind === 'glutofen' && b.fuel > 0) oven = b;
+    let assembler = false;
+    for (const b of this.byId.values()) {
+      if (b.kind === 'glutofen' && b.fuel > 0) oven = b;
+      else if (b.kind === 'montagewerk') assembler = this.assemblyMissing(b).length === 0;
+    }
     // Brennt der Glutofen, darf jede Maschine mehr ziehen
     const limit = oven ? GLUTOFEN.machineMw : 1;
-    this.needPeak = Math.max(this.needPeak, need * limit);
-    this.powerNeed = Math.max(this.powerNeed, need * limit);
+    const wanted = need * limit + (assembler ? MONTAGEWERK.mw : 0);
+    this.needPeak = Math.max(this.needPeak, wanted);
+    this.powerNeed = Math.max(this.powerNeed, wanted);
     if (this.tickCount % NEED_WINDOW === 0) {
       this.powerNeed = this.needPeak;
       this.needPeak = 0;
     }
     this.steam = this.steamSupply((k) => k.inBuf.length > 0);
     const coalCap = this.steam.size * GENERATOR_MW;
-    this.powerCap = coalCap + (oven ? GLUTOFEN.mw : 0);
+    const glutCap = oven ? GLUTOFEN.mw : 0;
+    this.powerCap = coalCap + glutCap;
+    // Das Montagewerk kommt zuerst dran: erst Kohle, die keiner braucht, dann Glutofen, dann die Kohle der Maschinen
+    this.assembly = assembler ? Math.min(MONTAGEWERK.mw, this.powerCap) : 0;
+    const spare = Math.min(this.assembly, Math.max(0, coalCap - need));
+    const fromGlut = Math.min(this.assembly - spare, glutCap);
+    const fromCoal = this.assembly - fromGlut;
     // Kohle deckt höchstens das erste MW je Maschine, der Glutofen den Rest
-    const n = Math.max(1, need), coal = Math.min(coalCap, n);
-    const glut = oven ? Math.min(GLUTOFEN.mw, n * limit - coal) : 0;
+    const n = Math.max(1, need), coal = Math.min(coalCap - fromCoal, n);
+    const glut = Math.min(glutCap - fromGlut, n * limit - coal);
     this.powerBonus = (POWER_BONUS * (coal + glut)) / n;
-    this.glutLoad = need === 0 ? 0 : glut;
-    if (oven && need > 0) {
-      oven.progress += glut; // in MW-Takten
+    this.glutLoad = fromGlut + (need === 0 ? 0 : glut);
+    if (oven && this.glutLoad > 0) {
+      oven.progress += this.glutLoad; // in MW-Takten
       if (oven.progress >= GLUTOFEN.mw * GLUTOFEN.stoneTicks) {
         oven.progress -= GLUTOFEN.mw * GLUTOFEN.stoneTicks;
         oven.fuel--;
       }
     }
-    if (need === 0 || coalCap === 0) return;
+    const burnt = fromCoal + (need === 0 ? 0 : coal);
+    if (burnt === 0) return;
     // Verbrannt wird nur, was gebraucht wird, auf alle Dampfgeneratoren gleich verteilt
-    const share = Math.round((PROGRESS_SCALE / KESSEL_GENERATORS) * Math.min(1, need / coalCap));
+    const share = Math.round((PROGRESS_SCALE / KESSEL_GENERATORS) * (burnt / coalCap));
     for (const k of this.steam.values()) k.progress += share;
     for (const k of new Set(this.steam.values())) {
       if (k.progress < KESSEL_TICKS * PROGRESS_SCALE) continue;
@@ -512,7 +574,7 @@ export class Factory {
 
   /** Steht ein Kraftwerksteil? Dann zeigt die Basis den Strom an. */
   hasPowerPlant(): boolean {
-    for (const b of this.byId.values()) if (b.kind === 'kessel' || b.kind === 'generator' || b.kind === 'glutofen') return true;
+    for (const b of this.byId.values()) if (b.kind === 'kessel' || b.kind === 'generator' || b.kind === 'glutofen' || b.kind === 'montagewerk') return true;
     return false;
   }
 
@@ -523,6 +585,22 @@ export class Factory {
     if (b.progress < ticks * PROGRESS_SCALE) return false;
     b.progress -= ticks * PROGRESS_SCALE;
     return true;
+  }
+
+  /** Was dem Montagewerk fürs nächste Bauteil fehlt. */
+  assemblyMissing(b: Building): StockItem[] {
+    return [...recipeMissing(b), ...(this.stock.magneterz < MONTAGEWERK.magneterz ? ['magneterz' as const] : [])];
+  }
+
+  /** Montagewerk: so schnell, wie Strom da ist; fertige Bauteile gehen direkt ins Lager. */
+  private runAssembly(b: Building) {
+    if (this.assembly === 0 || this.assemblyMissing(b).length) return;
+    b.progress += Math.round((PROGRESS_SCALE * this.assembly * this.machineBoost) / MONTAGEWERK.mw);
+    if (b.progress < MONTAGEWERK.ticks * PROGRESS_SCALE) return;
+    b.progress -= MONTAGEWERK.ticks * PROGRESS_SCALE;
+    take(b.inBuf, 'stahl', MONTAGEWERK.recipe.stahl);
+    this.stock.magneterz -= MONTAGEWERK.magneterz;
+    this.stock.bauteil++;
   }
 
   /** Bohrer: festes Tempo, ohne Strom und Band; der Fund geht direkt ins Lager. */
@@ -685,9 +763,9 @@ export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir
 }
 
 /** Zutaten je Maschine, die mehr als Erz annimmt. */
-const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE, kessel: { kohle: 1 } };
+const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE, kessel: { kohle: 1 }, montagewerk: MONTAGEWERK.recipe };
 
-/** Zutaten, die Werkbank, Hochofen oder Heizkessel noch fehlen. */
+/** Zutaten, die Werkbank, Hochofen, Heizkessel oder Montagewerk noch fehlen. */
 export function recipeMissing(b: Building): Item[] {
   const r = RECIPES[b.kind] ?? {};
   return (Object.keys(r) as Item[]).filter((i) => count(b.inBuf, i) < r[i]!);

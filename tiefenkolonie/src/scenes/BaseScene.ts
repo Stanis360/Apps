@@ -5,6 +5,7 @@ import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneI
 import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL_GENERATORS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, drillTicks, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, TICK_MS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { DRILLS, DRILL_ZONE, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { GLUTOFEN } from '../logic/glutofen';
+import { bootsCost, MONTAGEWERK } from '../logic/montagewerk';
 import { isTouch, readPinch, type Vec } from '../logic/touch';
 import { T } from '../texts/de';
 import { host } from './host';
@@ -210,7 +211,7 @@ export class BaseScene extends Phaser.Scene {
     this.updateGhosts();
     this.updateHover();
     const f = this.factory;
-    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}`;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}|${f.boots}`;
     if (key !== this.lastKey) {
       const tiers = `${f.tiers.waffe},${f.tiers.ruestung}`;
       if (this.lastKey && tiers !== this.lastKey.split('|')[1]) audio.play('schmiede');
@@ -363,15 +364,16 @@ export class BaseScene extends Phaser.Scene {
     }
   }
 
-  /** Fund eines Bohrers: Symbol und „+1“ steigen auf. */
+  /** Fund eines Bohrers oder fertiger Bauteil: Symbol und „+1“ steigen auf. */
   private drawDrills() {
     for (const b of this.factory.all()) {
-      if (!isDrill(b.kind)) continue;
+      const item = isDrill(b.kind) ? DRILLS[b.kind].item : b.kind === 'montagewerk' ? 'bauteil' : null;
+      if (!item) continue;
       const before = this.drillSeen.get(b.id) ?? 0;
       this.drillSeen.set(b.id, b.progress);
       if (b.progress >= before) continue;
       const x = (b.x + 1) * TILE, y = b.y * TILE;
-      const objs = [this.add.image(x - 14, y, `i-${DRILLS[b.kind].item}`).setScale(1.3), this.add.text(x, y, '+1', textStyle(18)).setOrigin(0, 0.5)];
+      const objs = [this.add.image(x - 14, y, `i-${item}`).setScale(1.3), this.add.text(x, y, '+1', textStyle(18)).setOrigin(0, 0.5)];
       for (const o of objs) o.setDepth(6);
       this.tweens.add({ targets: objs, y: y - 36, alpha: 0, duration: 1400, onComplete: () => objs.forEach((o) => o.destroy()) });
     }
@@ -471,13 +473,20 @@ export class BaseScene extends Phaser.Scene {
       else this.events.emit('askFuel', b.x, b.y);
       return;
     }
+    if (b?.kind === 'montagewerk') {
+      const p = this.bootsProblem();
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askBoots');
+      return;
+    }
     if (b && isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       this.events.emit('hint', T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
       return;
     }
     const g = b ? gearOf(b) : null;
-    if (g) this.events.emit('hint', this.forgeStatus(g));
+    if (g && this.factory.tierStatus(g).ok) this.events.emit('askTier', g);
+    else if (g) this.events.emit('hint', this.forgeStatus(g));
   }
 
   /** Warum gerade kein Leuchtkern in die Maschine kann; null, wenn es geht. */
@@ -519,6 +528,26 @@ export class BaseScene extends Phaser.Scene {
     }
     audio.play('kaufen');
     this.events.emit('hint', T.base.oven.done(b.fuel, GLUTOFEN.max));
+  }
+
+  /** Warum gerade keine Stiefel gebaut werden können; null, wenn es geht. */
+  private bootsProblem(): string | null {
+    const f = this.factory, st = f.bootsStatus();
+    if (st.ok) return null;
+    return st.reason === 'maxStufe' ? T.base.boots.max : T.base.boots.short(f.boots + 1, bootsCost(f.boots)! - f.stock.bauteil);
+  }
+
+  /** Nach der Abfrage: nächste Stufe der Stiefel. */
+  buyBoots() {
+    const ok = this.factory.buyBoots().ok;
+    if (ok) audio.play('kaufen');
+    this.events.emit('hint', ok ? T.base.boots.done(this.factory.boots) : this.bootsProblem() ?? '');
+  }
+
+  /** Nach der Abfrage: Stufe 8 oder 9 mit Bauteilen. Der Ton kommt mit der neuen Stufe von selbst. */
+  buyTier(g: GearKind) {
+    const ok = this.factory.buyTier(g).ok;
+    this.events.emit('hint', ok ? T.base.buyTier.done(T.base.gear[g], this.factory.tiers[g]) : this.forgeStatus(g));
   }
 
   private lockedZoneAt(x: number, y: number): Zone | null {
@@ -632,6 +661,10 @@ export class BaseScene extends Phaser.Scene {
     if (!cost) return T.base.maxTier;
     const parts = Math.max(0, cost.parts - f.pots[g]);
     const crystal = Math.max(0, cost.crystal - f.stock.kristallerz);
+    if (cost.bauteile) {
+      const missing = Math.max(0, cost.bauteile - f.stock.bauteil);
+      return missing || crystal ? T.base.buyTier.short(missing, crystal, f.tiers[g] + 1) : T.base.buyTier.offer(f.tiers[g] + 1);
+    }
     const steel = Math.max(0, cost.steel - f.stock.stahl);
     const glut = Math.max(0, cost.glut - f.stock.glutstein);
     if (parts === 0 && crystal === 0 && steel === 0 && glut === 0) return T.base.ready(f.tiers[g] + 1);
@@ -648,6 +681,10 @@ export class BaseScene extends Phaser.Scene {
       if (kind === 'glutofen') {
         this.setSelected(null);
         this.events.emit('hint', T.base.oven.built);
+      }
+      if (kind === 'montagewerk') {
+        this.setSelected(null);
+        this.events.emit('hint', T.base.assembly.built);
       }
       if (isDrill(kind)) {
         this.setSelected(null);
@@ -736,9 +773,12 @@ export class BaseScene extends Phaser.Scene {
       const f = this.factory;
       const cost = forgeCost(g, f.tiers[g]);
       lines.push(T.base.tier(T.base.gear[g], f.tiers[g]), T.base.forgeEffect[g]);
-      if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
+      if (cost?.parts) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]));
+      if (cost?.bauteile) lines.push(T.base.partNeed(cost.bauteile, f.stock.bauteil));
+      if (cost) lines.push(T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
       if (cost?.steel) lines.push(T.base.steelNeed(cost.steel, f.stock.stahl));
       if (cost?.glut) lines.push(T.base.glutNeed(cost.glut, f.stock.glutstein));
+      if (cost?.bauteile && f.tierStatus(g).ok) lines.push(T.base.buyTier.offer(f.tiers[g] + 1));
       if (!cost) lines.push(T.base.maxTier);
     } else if (b.kind === 'kessel') {
       lines.push(T.base.power.kessel([...this.factory.steam.values()].filter((k) => k === b).length, KESSEL_GENERATORS));
@@ -751,6 +791,13 @@ export class BaseScene extends Phaser.Scene {
       lines.push(b.fuel > 0 ? T.base.oven.gives(GLUTOFEN.mw) : T.base.oven.off, T.base.oven.fuel(b.fuel, GLUTOFEN.max));
       if (b.fuel > 0) lines.push(load > 0 ? T.base.oven.left(Math.ceil(((b.fuel * GLUTOFEN.mw * GLUTOFEN.stoneTicks - b.progress) / load) * TICK_MS / 60000)) : T.base.oven.idle);
       lines.push(this.fuelProblem(b) ?? T.base.oven.offer(GLUTOFEN.load, this.factory.stock.glutstein));
+    } else if (b.kind === 'montagewerk') {
+      const f = this.factory, mw = f.assembly, missing = f.assemblyMissing(b), A = T.base.assembly;
+      const time = (part: number) => (MONTAGEWERK.ticks * TICK_MS) / 1000 / part / f.machineBoost;
+      lines.push(mw > 0 ? A.recipe(time(mw / MONTAGEWERK.mw)) : A.idle(time(1), MONTAGEWERK.mw), pct(MONTAGEWERK.ticks));
+      lines.push(missing.length ? T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')) : A.power(mw, MONTAGEWERK.mw));
+      lines.push(missing.length ? A.steel : T.base.input(listItems(b.inBuf)), A.stock(f.stock.bauteil, f.stock.magneterz), T.base.boots.have(f.boots));
+      lines.push(this.bootsProblem() ?? T.base.boots.offer(f.boots + 1, bootsCost(f.boots)!));
     } else if (isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       lines.push(T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
@@ -762,6 +809,8 @@ export class BaseScene extends Phaser.Scene {
       lines.push(`${line('eisenbarren')} · ${line('kupferbarren')}`, `${line('eisenerz')} · ${line('kupfererz')}`, `${line('waffenteil')} · ${line('kohle')} · ${line('stahl')}`);
       if (f.stock.leuchterz > 0) lines.push(T.base.glowInStorage(f.stock.leuchterz));
       if (f.stock.glutstein > 0) lines.push(T.base.glutInStorage(f.stock.glutstein));
+      if (f.stock.magneterz > 0) lines.push(T.base.magnetInStorage(f.stock.magneterz));
+      if (f.stock.bauteil > 0) lines.push(T.base.partsInStorage(f.stock.bauteil));
       const cost = storageUpgradeCost(f.storageTier);
       lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost, storageSteelCost(f.storageTier)));
     }
@@ -839,7 +888,9 @@ export class BaseScene extends Phaser.Scene {
   /** Maschinen mit Strom leuchten gelb, mit Glutofen orange; ein kaltes Kraftwerk wird grau. */
   private drawPower() {
     const f = this.factory;
-    const on = f.powerBonus > 0;
+    // Das Montagewerk leuchtet nur, wenn es selbst Strom bekommt
+    const lit = (b: Building) => (b.kind === 'montagewerk' ? f.assembly > 0 : f.powerBonus > 0 && CORE_KINDS.includes(b.kind as Kind));
+    const on = new Set<number>();
     let oven: Building | null = null;
     for (const b of f.all()) {
       if (b.kind === 'kessel' || b.kind === 'generator') {
@@ -848,13 +899,15 @@ export class BaseScene extends Phaser.Scene {
       } else if (b.kind === 'glutofen') {
         this.images.get(b.id)?.setTint(b.fuel > 0 ? 0xffffff : 0x8a8a9a);
         if (b.fuel > 0) oven = b;
-      } else if (on && CORE_KINDS.includes(b.kind as Kind) && !this.powered.has(b.id)) {
+      } else if (lit(b)) {
+        on.add(b.id);
+        if (this.powered.has(b.id)) continue;
         const cx = (b.x + 1) * TILE, cy = (b.y + 1) * TILE;
         this.powered.set(b.id, [this.add.image(cx, cy, 'stromglow').setDepth(2.4).setAlpha(0.6), this.add.image(cx - 25, cy + 24, 'blitz').setDepth(4)]);
       }
     }
     for (const [id, objs] of this.powered) {
-      if (on && this.images.has(id)) continue;
+      if (on.has(id)) continue;
       objs.forEach((o) => o.destroy());
       this.powered.delete(id);
     }
