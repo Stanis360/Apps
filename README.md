@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Fjordwerk** (`fjordwerk/`): ruhiges Aufbau- und Fabrikspiel in 3D mit Forschung, ohne Gegner, läuft im Browser.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 
