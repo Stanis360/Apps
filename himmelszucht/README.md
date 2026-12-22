@@ -10,6 +10,8 @@ Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265. Du züchtest einen
 4. In Minecraft die Sprache auf Deutsch stellen und eine neue Welt anlegen. Der Welttyp ist schon richtig eingestellt, du landest direkt auf der Insel.
 5. Das Questbuch liegt im Inventar. Kapitel 1 führt dich durch den Anfang.
 
+Auf einem eigenen Server muss in `server.properties` die Zeile `allow-flight=true` stehen, sonst wirft er dich beim Fliegen raus.
+
 ## Was drin ist
 
 | Kapitel | Inhalt | Quests |
