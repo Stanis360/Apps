@@ -31,6 +31,15 @@ final class Draw extends RenderType {
             face(0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1), face(1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0)};
     private static final float[] SHADE = {0.84f, 1, 0.96f, 0.96f, 0.9f, 0.9f};
 
+    private static final int DISC_PARTS = 16;
+    private static final float[][] CIRCLE = new float[DISC_PARTS][];
+
+    static {
+        for (int i = 0; i < DISC_PARTS; i++) {
+            CIRCLE[i] = new float[] {Mth.cos(Mth.TWO_PI * i / DISC_PARTS), Mth.sin(Mth.TWO_PI * i / DISC_PARTS)};
+        }
+    }
+
     private Draw() {
         super("sternweber", DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS, 0, false, false, () -> { }, () -> { });
     }
@@ -95,23 +104,75 @@ final class Draw extends RenderType {
         };
     }
 
-    /** Stufiger Lichtschein in Kreuzform, immer zur Kamera gedreht. */
+    /** Band aus Licht, das immer zur Kamera zeigt: in der Mitte hell, zu den Rändern hin weich. */
+    static void ribbon(PoseStack.Pose pose, VertexConsumer out, Vec3 a, Vec3 b, Vec3 eye, double widthA, double widthB, int rgb, float alphaA, float alphaB) {
+        Vec3 side = b.subtract(a).cross(eye.subtract(a));
+        if (side.lengthSqr() < 1e-10) {
+            return;
+        }
+        side = side.normalize();
+        int colorA = argb(rgb, alphaA);
+        int colorB = argb(rgb, alphaB);
+        int edge = argb(rgb, 0);
+        for (int sign = -1; sign <= 1; sign += 2) {
+            Vec3 outA = a.add(side.scale(widthA * sign));
+            Vec3 outB = b.add(side.scale(widthB * sign));
+            vertex(pose, out, a.x, a.y, a.z, colorA);
+            vertex(pose, out, b.x, b.y, b.z, colorB);
+            vertex(pose, out, outB.x, outB.y, outB.z, edge);
+            vertex(pose, out, outA.x, outA.y, outA.z, edge);
+        }
+    }
+
+    /** Weicher, runder Lichtschein mit vier feinen Strahlen, immer zur Kamera gedreht. */
     static void halo(PoseStack pose, VertexConsumer out, Quaternionf camera, float size, int rgb, float alpha) {
         pose.pushPose();
         pose.mulPose(camera);
         PoseStack.Pose last = pose.last();
-        flat(last, out, size, size, rgb, alpha * 0.16f);
-        flat(last, out, size * 0.66f, size * 0.66f, rgb, alpha * 0.22f);
-        flat(last, out, size * 1.45f, size * 0.3f, rgb, alpha * 0.2f);
-        flat(last, out, size * 0.3f, size * 1.45f, rgb, alpha * 0.2f);
+        disc(last, out, size * 1.25f, rgb, alpha * 0.45f);
+        disc(last, out, size * 0.6f, rgb, alpha * 0.5f);
+        ray(last, out, size * 2.1f, size * 0.09f, rgb, alpha * 0.7f);
+        ray(last, out, size * 0.09f, size * 2.1f, rgb, alpha * 0.7f);
         pose.popPose();
     }
 
-    private static void flat(PoseStack.Pose pose, VertexConsumer out, float w, float h, int rgb, float alpha) {
-        int color = argb(rgb, alpha);
-        vertex(pose, out, -w, -h, 0, color);
-        vertex(pose, out, w, -h, 0, color);
-        vertex(pose, out, w, h, 0, color);
-        vertex(pose, out, -w, h, 0, color);
+    /** Zwei Ringe statt einem, damit das Licht zum Rand hin immer langsamer abnimmt. */
+    private static void disc(PoseStack.Pose pose, VertexConsumer out, float radius, int rgb, float alpha) {
+        int center = argb(rgb, alpha);
+        int middle = argb(rgb, alpha * 0.3f);
+        int edge = argb(rgb, 0);
+        for (int i = 0; i < DISC_PARTS; i += 2) {
+            float[] a = CIRCLE[i];
+            float[] b = CIRCLE[i + 1];
+            float[] c = CIRCLE[(i + 2) % DISC_PARTS];
+            float inner = radius * 0.45f;
+            vertex(pose, out, 0, 0, 0, center);
+            vertex(pose, out, a[0] * inner, a[1] * inner, 0, middle);
+            vertex(pose, out, b[0] * inner, b[1] * inner, 0, middle);
+            vertex(pose, out, c[0] * inner, c[1] * inner, 0, middle);
+            band(pose, out, a, b, inner, radius, middle, edge);
+            band(pose, out, b, c, inner, radius, middle, edge);
+        }
+    }
+
+    private static void band(PoseStack.Pose pose, VertexConsumer out, float[] a, float[] b, float inner, float outer, int colorInner, int colorOuter) {
+        vertex(pose, out, a[0] * inner, a[1] * inner, 0, colorInner);
+        vertex(pose, out, a[0] * outer, a[1] * outer, 0, colorOuter);
+        vertex(pose, out, b[0] * outer, b[1] * outer, 0, colorOuter);
+        vertex(pose, out, b[0] * inner, b[1] * inner, 0, colorInner);
+    }
+
+    /** Raute, die nach außen spitz zuläuft und verblasst. */
+    private static void ray(PoseStack.Pose pose, VertexConsumer out, float w, float h, int rgb, float alpha) {
+        int center = argb(rgb, alpha);
+        int edge = argb(rgb, 0);
+        for (int x = -1; x <= 1; x += 2) {
+            for (int y = -1; y <= 1; y += 2) {
+                vertex(pose, out, 0, 0, 0, center);
+                vertex(pose, out, w * x, 0, 0, edge);
+                vertex(pose, out, 0, h * y, 0, edge);
+                vertex(pose, out, 0, 0, 0, center);
+            }
+        }
     }
 }

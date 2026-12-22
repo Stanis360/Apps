@@ -29,10 +29,11 @@ final class WandHud {
         if (data == null) {
             return;
         }
-        int x = Math.min(g.guiWidth() / 2 + 98, g.guiWidth() - WIDTH - 2);
-        int y = g.guiHeight() - HEIGHT - 3;
+        int x = Math.min(g.guiWidth() / 2 + 98, g.guiWidth() - WIDTH - 3);
+        int y = g.guiHeight() - HEIGHT - 4;
         WandData.Spell spell = data.current();
-        g.fill(x, y, x + WIDTH, y + HEIGHT, 0xC00C1022);
+        g.fill(x - 1, y - 1, x + WIDTH + 1, y + HEIGHT + 1, 0xC0C9A45C);
+        g.fill(x, y, x + WIDTH, y + HEIGHT, 0xF00C1022);
         if (spell == null) {
             g.drawWordWrap(mc.font, Component.translatable("message.sternweber.no_spell"), x + 4, y + 4, WIDTH - 8, Ui.MUTED);
             return;

@@ -1,6 +1,91 @@
 {
-  "parent": "minecraft:item/handheld",
-  "textures": {
-    "layer0": "sternweber:item/star_wand"
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "base": {
+    "parent": "minecraft:builtin/entity",
+    "display": {
+      "thirdperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          -10
+        ],
+        "translation": [
+          0,
+          5.5,
+          1
+        ],
+        "scale": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "thirdperson_righthand": {
+        "rotation": [
+          0,
+          90,
+          -10
+        ],
+        "translation": [
+          0,
+          5.5,
+          1
+        ],
+        "scale": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      },
+      "firstperson_lefthand": {
+        "rotation": [
+          0,
+          90,
+          12
+        ],
+        "translation": [
+          0.6,
+          2.2,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "firstperson_righthand": {
+        "rotation": [
+          0,
+          90,
+          12
+        ],
+        "translation": [
+          0.6,
+          2.2,
+          0
+        ],
+        "scale": [
+          0.5,
+          0.5,
+          0.5
+        ]
+      }
+    }
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "sternweber:item/star_wand_icon"
+    },
+    "ground": {
+      "parent": "sternweber:item/star_wand_icon"
+    },
+    "fixed": {
+      "parent": "sternweber:item/star_wand_icon"
+    },
+    "head": {
+      "parent": "sternweber:item/star_wand_icon"
+    }
   }
 }

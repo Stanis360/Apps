@@ -78,13 +78,25 @@ write(f'assets/{MOD}/textures/block/loom_cloth.png.mcmeta', {'animation': {'fram
 png('block/loom_star', np.array([rgb('#fff6d8'), rgb('#ffe39a'), rgb('#ffffff')])[rng.randint(0, 3, (16, 16))])
 
 
-def item(name, rows, palette):
+GLOWING = 'wyabrogcv'
+
+
+def item(name, rows, palette, only=None):
     a = np.zeros((16, 16, 4))
     for y, row in enumerate(rows):
         for x, ch in enumerate(row[:16]):
-            if ch in palette:
+            if ch in palette and (only is None or ch in only):
                 a[y, x] = [*rgb(palette[ch]), 255]
     png('item/' + name, a)
+    if only is None and not name.endswith('_glow'):
+        item(name + '_glow', rows, palette, GLOWING)
+
+
+def glowing(name, parent, texture=None):
+    """Die hellen Bildpunkte liegen ein zweites Mal darüber und leuchten auch im Dunkeln."""
+    texture = texture or name
+    write(f'assets/{MOD}/models/item/{name}.json', {'parent': parent, 'loader': 'neoforge:item_layers',
+        'textures': {'layer0': f'{MOD}:item/{texture}', 'layer1': f'{MOD}:item/{texture}_glow'}, 'neoforge_data': {'layers': {'1': {'block_light': 15, 'sky_light': 15}}}})
 
 
 item('star_wand', [
@@ -93,18 +105,18 @@ item('star_wand', [
     '         kywyk  ',
     '        kywwwyk ',
     '         kywyk  ',
-    '        gkyk    ',
-    '       gog k    ',
-    '      kgok      ',
+    '        Gkyk    ',
+    '       GOG k    ',
+    '      kGOk      ',
     '     kpdk       ',
     '    kpdk        ',
     '   kpdk         ',
     '  kpdk          ',
-    ' kgdk           ',
-    ' kok            ',
+    ' kGdk           ',
+    ' kOk            ',
     '  k             ',
     '                '],
-    dict(k='#1a1430', y='#ffd77a', w='#ffffff', g='#e9c069', o='#c08f3a', p='#6b5790', d='#46376a'))
+    dict(k='#1a1430', y='#ffd77a', w='#ffffff', G='#e9c069', O='#c08f3a', p='#6b5790', d='#46376a'))
 
 picture = np.zeros((18, 18, 4))
 picture[..., :3] = 255
@@ -116,6 +128,30 @@ for i in range(18):
         elif i in (13, 15) and 2 < j < 6 or i in (13, 15) and 12 < j < 16:
             picture[i, j] = [*rgb('#dcebff'), 255]
 png('mob_effect/star_flight', picture)
+
+# ---- Zeichen der Kräfte im Menü
+def icon(name, rows):
+    a = np.zeros((16, 16, 4))
+    palette = dict(w='#ffffff', y='#ffd77a', o='#c9a45c', b='#48a8ff', n='#33407c', l='#9bd0ff', v='#b868ff', r='#ff7a5a')
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch in palette:
+                a[y, x] = [*rgb(palette[ch]), 255]
+    png('gui/power_' + name, a)
+
+
+icon('places', ['nnn          nnn', 'n              n', 'n   y      l   n', '   yyy    lll   ', '    y      l    ', '     n    n     ', '      n  n      ', '       ww       ',
+                '       ww       ', '      n  n      ', '     n    n     ', '    v      y    ', '   vvv    yyy   ', 'n   v      y   n', 'n              n', 'nnn          nnn'])
+icon('speed', ['            n   ', '      n    n    ', '     n    b     ', '    b    b      ', '   b    l       ', '  l    lw       ', ' wlw   www      ', '  w     w       ',
+               '           n    ', '          n     ', '     n   b      ', '    n   b       ', '   b   l        ', '  l   wlw       ', ' www   w        ', '  w             '])
+icon('size', ['                ', ' y              ', 'yyy       y     ', ' y        y     ', '         yyy    ', '         ywy    ', '    y  yywwwyy  ', '   yyy  ywwwwwyy', '    y  yywwwyy  ', '         ywy    ',
+              '         yyy    ', '          y     ', ' y        y     ', 'yyy             ', ' y              ', '                '])
+icon('glow', ['       o        ', '   o   o   o    ', '    o     o     ', '      yyy       ', '     ywwwy      ', '  o ywwwwwy o   ', '    ywwwwwy     ', 'oo  ywwwwwy  oo ', '    ywwwwwy     ',
+              '  o  ywwwy  o   ', '      yyy       ', '    o     o     ', '   o   o   o    ', '       o        ', '                ', '                '])
+icon('power', ['                ', '         vv     ', '        vv      ', '       vwv      ', '      vwv       ', '     vwwv       ', '    vwwvvvv     ', '   vwwwwwv      ',
+               '   vvvvwwv      ', '      vwwv      ', '      vwv       ', '     vwv        ', '     vv         ', '    vv          ', '    v           ', '                '])
+icon('range', ['                ', '     llllll     ', '   ll      ll   ', '  l   nnnn   l  ', '  l  n    n  l  ', ' l  n      n  l ', ' l n   y    n l ', ' l n  ywy   n l ', ' l n   y    n l ', ' l  n      n  l ',
+               '  l  n    n  l  ', '  l   nnnn   l  ', '   ll      ll   ', '     llllll     ', '                ', '                '])
 
 # ---- Modell
 FACES = ['north', 'south', 'east', 'west', 'up', 'down']
@@ -135,7 +171,7 @@ def box(a, b, texture, glow=False, uv=None):
     return e
 
 
-write(f'assets/{MOD}/models/block/star_loom.json', {
+LOOM = {
     'parent': 'minecraft:block/block',
     'textures': {'particle': f'{MOD}:block/loom_wood', 'wood': f'{MOD}:block/loom_wood', 'gold': f'{MOD}:block/loom_gold',
                  'cloth': f'{MOD}:block/loom_cloth', 'star': f'{MOD}:block/loom_star'},
@@ -145,14 +181,26 @@ write(f'assets/{MOD}/models/block/star_loom.json', {
         box([0, 2, 5.5], [3, 3, 10.5], 'gold'), box([13, 2, 5.5], [16, 3, 10.5], 'gold'),
         box([1, 3, 6.5], [15, 4.5, 9.5], 'gold'), box([0, 13, 6.5], [16, 15, 9.5], 'gold'),
         box([2.5, 4.5, 7.6], [13.5, 13, 8.4], 'cloth', True, [0, 0, 16, 16]),
-        box([0, 16, 5.5], [3, 17, 10.5], 'gold'), box([13, 16, 5.5], [16, 17, 10.5], 'gold'),
-        box([7, 15.5, 7], [9, 17.5, 9], 'star', True), box([5.8, 16.1, 7.6], [10.2, 16.9, 8.4], 'star', True),
-        box([7.6, 14.6, 7.6], [8.4, 18.8, 8.4], 'star', True)]})
+        box([0, 16, 5.5], [3, 17, 10.5], 'gold'), box([13, 16, 5.5], [16, 17, 10.5], 'gold')]}
+write(f'assets/{MOD}/models/block/star_loom.json', LOOM)
+# In der Hand schwebt der Stern nicht, dort gehört er zum Modell.
+write(f'assets/{MOD}/models/item/star_loom.json', {**LOOM, 'elements': LOOM['elements'] + [
+    box([7, 18, 7], [9, 20, 9], 'star', True), box([5.8, 18.6, 7.6], [10.2, 19.4, 8.4], 'star', True), box([7.6, 16.8, 7.6], [8.4, 21.2, 8.4], 'star', True)],
+    'display': {'gui': {'rotation': [25, 205, 0], 'translation': [0, -1.6, 0], 'scale': [0.66] * 3}}})
 write(f'assets/{MOD}/blockstates/star_loom.json', {'variants': {
     f'facing={d}': {'model': f'{MOD}:block/star_loom', 'y': r} for d, r in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
-write(f'assets/{MOD}/models/item/star_loom.json', {'parent': f'{MOD}:block/star_loom', 'display': {
-    'gui': {'rotation': [25, 205, 0], 'translation': [0, -0.8, 0], 'scale': [0.72] * 3}}})
-write(f'assets/{MOD}/models/item/star_wand.json', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': f'{MOD}:item/star_wand'}})
+glowing('star_wand_icon', 'minecraft:item/generated', 'star_wand')
+hand = {'thirdperson': ([0, 90, -10], [0, 5.5, 1], 0.75), 'firstperson': ([0, 90, 12], [0.6, 2.2, 0], 0.5)}
+write(f'assets/{MOD}/models/item/star_wand.json', {'loader': 'neoforge:separate_transforms', 'gui_light': 'front',
+    'base': {'parent': 'minecraft:builtin/entity', 'display': {f'{view}_{side}hand': dict(rotation=r, translation=t, scale=[k] * 3)
+        for view, (r, t, k) in hand.items() for side in ('left', 'right')}},
+    'perspectives': {view: {'parent': f'{MOD}:item/star_wand_icon'} for view in ('gui', 'ground', 'fixed', 'head')}})
+write(f'assets/{MOD}/models/item/star_wand_staff.json', {'textures': {'particle': f'{MOD}:block/loom_wood', 'wood': f'{MOD}:block/loom_wood', 'gold': f'{MOD}:block/loom_gold'}, 'elements': [
+    box([7.3, -3, 7.3], [8.7, 13, 8.7], 'wood', uv=[0, 0, 2, 16]), box([7, -4, 7], [9, -2.5, 9], 'gold', uv=[0, 0, 2, 2]),
+    box([6.9, 3, 6.9], [9.1, 4, 9.1], 'gold', uv=[0, 0, 3, 1]), box([6.9, 11.5, 6.9], [9.1, 13.2, 9.1], 'gold', uv=[0, 0, 3, 2]),
+    # Vier goldene Zinken halten den Stern
+    *(box([8 + x * 1.9 - .5, 13.2, 8 + z * 1.9 - .5], [8 + x * 1.9 + .5, 16.6, 8 + z * 1.9 + .5], 'gold', uv=[0, 0, 1, 4]) for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1))),
+    box([5.6, 12.6, 7.5], [10.4, 13.6, 8.5], 'gold', uv=[0, 0, 5, 1]), box([7.5, 12.6, 5.6], [8.5, 13.6, 10.4], 'gold', uv=[0, 0, 1, 1])]})
 write('pack.mcmeta', {'pack': {'description': 'Sternweber', 'pack_format': 34}})
 
 # ---- Tags
@@ -255,23 +303,37 @@ for color, hexa in COLOR_HEX.items():
     write(f'assets/{MOD}/blockstates/{lantern}.json', {'variants': {'': {'model': f'{MOD}:block/{lantern}'}}})
     write(f'assets/{MOD}/models/item/{lantern}.json', {'parent': f'{MOD}:block/{lantern}'})
     base, light = rgb(hexa), rgb(hexa) * 0.35 + 255 * 0.65
-    png(f'block/glow_{color}', np.array([base, base * 0.92, base * 0.6 + light * 0.4])[rng.randint(0, 3, (16, 16))])
+    # Farbiges Glas mit einem vierzackigen Stern, zu den Rändern hin dichter
+    pane = np.zeros((16, 16, 4))
+    for y in range(16):
+        for x in range(16):
+            dx, dy = abs(x - 7.5), abs(y - 7.5)
+            edge = max(dx, dy) / 7.5
+            pane[y, x] = [*(base * (1.1 - 0.4 * edge)), 45 + 120 * edge ** 2.5]
+    for x, y in ((3, 3), (4, 3), (3, 4), (5, 3), (3, 5), (12, 11), (11, 12), (12, 12)):
+        pane[y, x] = [*light, 120]
+    png(f'block/pane_{color}', pane)
     png(f'block/core_{color}', np.array([light, light, [255] * 3])[rng.randint(0, 3, (16, 16))])
-    frame = [box([x, 0, z], [x + 2, 16, z + 2], 'wood') for x in (0, 14) for z in (0, 14)]
-    for y in (0, 14):
-        frame += [box([2, y, z], [14, y + 2, z + 2], 'wood') for z in (0, 14)] + [box([x, y, 2], [x + 2, y + 2, 14], 'wood') for x in (0, 14)]
-    write(f'assets/{MOD}/models/block/{lantern}.json', {'parent': 'minecraft:block/block', 'textures': {'particle': f'{MOD}:block/glow_{color}',
-        'wood': f'{MOD}:block/loom_wood', 'glow': f'{MOD}:block/glow_{color}', 'core': f'{MOD}:block/core_{color}'}, 'elements': frame + [
-        box([6, 6, 6], [10, 10, 10], 'core', True), box([3, 6.8, 6.8], [13, 9.2, 9.2], 'glow', True), box([6.8, 2, 6.8], [9.2, 14, 9.2], 'glow', True),
-        box([6.8, 6.8, 3], [9.2, 9.2, 13], 'glow', True)]})
+    frame = []
+    for p in (0, 14.5):
+        for q in (0, 14.5):
+            frame += [box([p, 2.5, q], [p + 1.5, 13.5, q + 1.5], 'wood'), box([2.5, p, q], [13.5, p + 1.5, q + 1.5], 'wood'), box([p, q, 2.5], [p + 1.5, q + 1.5, 13.5], 'wood')]
+    frame += [box([x, y, z], [x + 2.5, y + 2.5, z + 2.5], 'gold') for x in (0, 13.5) for y in (0, 13.5) for z in (0, 13.5)]
+    glass = box([0.6, 0.6, 0.6], [15.4, 15.4, 15.4], 'pane', True)
+    write(f'assets/{MOD}/models/block/{lantern}.json', {'parent': 'minecraft:block/block', 'render_type': 'minecraft:translucent', 'textures': {
+        'particle': f'{MOD}:block/core_{color}', 'wood': f'{MOD}:block/loom_wood', 'gold': f'{MOD}:block/loom_gold', 'pane': f'{MOD}:block/pane_{color}',
+        'core': f'{MOD}:block/core_{color}'}, 'elements': [
+        *(box([8 - a, 8 - b, 8 - c], [8 + a, 8 + b, 8 + c], 'core', True) for a, b, c in ((2, 2, 2), (3.4, 1.2, 1.2), (1.2, 3.4, 1.2), (1.2, 1.2, 3.4), (5.2, .5, .5), (.5, 6.4, .5), (.5, .5, 5.2))),
+        *frame, glass]})
     dark = '#%02x%02x%02x' % tuple(int(v * 0.6) for v in base)
     bright = '#%02x%02x%02x' % tuple(int(v) for v in light)
-    item(f'star_dust_{color}', ['', '         w', '    w   waw', '         w', '     a', '   w   aba    w', '      abwba  ', '     abbwwba', '    aabwwwbba', '   aabbbwbbbaa',
-        '  aabbaabbbabbaa', '  dabbbbbbabbbad', '   ddaabbbbaadd', '     dddddddd', '', ''], dict(a=hexa, b=bright, w='#ffffff', d=dark))
-    write(f'assets/{MOD}/models/item/star_dust_{color}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/star_dust_{color}'}})
+    item(f'star_dust_{color}', [
+        '', '           w', '    b     wbw', '           w', '       b', '  b   bwb    b', '       b', '      awa', '     abwbb', '    abwbbab',
+        '   aabbbabbaa', '  aababbbabbaad', ' daabbaabbaabad', '  ddaaabaaadddd', '    ddddddd', ''], dict(a=hexa, b=bright, w='#ffffff', d=dark))
+    glowing(f'star_dust_{color}', 'minecraft:item/generated')
 item('star_prism', ['       kk', '      kwwk', '     kwrrwk', '     krrook', '    kwrooyyk', '    kvwooyyk', '   kvvwwyyggk', '   kvvvwwgggk', '  kvvvbwwwgggk', '  kvvbbbwwwggk', '   kbbbbbwwck',
     '    kbbbcccck', '     kbbccck', '      kbcck', '       kkk', ''], dict(k='#1a1430', w='#ffffff', r='#ff5a48', o='#ff9a48', y='#ffc83c', g='#5ce070', c='#8fe8ff', b='#48a8ff', v='#b868ff'))
-write(f'assets/{MOD}/models/item/star_prism.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/star_prism'}})
+glowing('star_prism', 'minecraft:item/generated')
 
 # ---- Texte
 T = {}

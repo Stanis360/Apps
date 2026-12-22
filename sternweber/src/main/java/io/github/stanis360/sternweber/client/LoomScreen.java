@@ -1,6 +1,7 @@
 package io.github.stanis360.sternweber.client;
 
 import io.github.stanis360.sternweber.ModContent;
+import io.github.stanis360.sternweber.Sternweber;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.logic.Constellation;
 import io.github.stanis360.sternweber.logic.Shape;
@@ -315,7 +316,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         g.pose().translate(leftPos, topPos, 0);
         int x = mouseX - leftPos;
         int y = mouseY - topPos;
-        Ui.frame(g, 0, 0, imageWidth, imageHeight, Ui.BORDER, Ui.BACKGROUND);
+        Ui.window(g, imageWidth, imageHeight);
         for (Tab t : Tab.values()) {
             boolean active = t == tab;
             boolean hover = inside(x, y, tabX(t), 4, TAB_WIDTH, 14);
@@ -408,8 +409,8 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         for (Star star : sky.stars()) {
             int cx = nodeX(star.cell());
             int cy = nodeY(star.cell());
-            int glow = 3 + Math.min(4, star.size() / 2);
-            g.fill(cx - glow, cy - glow, cx + glow + 1, cy + glow + 1, Draw.argb(star.color().rgb, star.cell() == hovered ? 0.4f : 0.18f));
+            int glow = 5 + Math.min(5, star.size() / 2);
+            Ui.glow(g, cx, cy, glow, star.color().rgb, star.cell() == hovered ? 0.6f : 0.3f);
             Ui.star(g, cx, cy, star.color().rgb, star.size(), star.enabled() ? 1 : 0.6f);
         }
         if (hovered < 0 || dragFrom >= 0) {
@@ -519,8 +520,9 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
                 int width = (int) ((imageWidth - 16) * Math.min(1, loom.light() / cost));
                 g.fill(MAP_X, top + POWER_ROW - 3, MAP_X + width, top + POWER_ROW - 2, affordable ? Ui.GOOD : Ui.BORDER);
             }
-            g.drawString(font, text("power." + upgrade.id()), MAP_X + 5, top + 3, Ui.TEXT, false);
-            g.drawString(font, text("power." + upgrade.id() + ".hint", value(upgrade, level), value(upgrade, level + 1)), MAP_X + 5, top + 12, Ui.MUTED, false);
+            g.blit(Sternweber.id("textures/gui/power_" + upgrade.id() + ".png"), MAP_X + 4, top + 2, 0, 0, 16, 16, 16, 16);
+            g.drawString(font, text("power." + upgrade.id()), MAP_X + 25, top + 3, Ui.TEXT, false);
+            g.drawString(font, text("power." + upgrade.id() + ".hint", value(upgrade, level), value(upgrade, level + 1)), MAP_X + 25, top + 12, Ui.MUTED, false);
             right(g, text("power.level", level, upgrade.max), imageWidth - 13, top + 3, Ui.MUTED);
             right(g, full ? text("power.full") : text("cost", Ui.number(cost)), imageWidth - 13, top + 12, full || affordable ? Ui.GOOD : Ui.WARN);
         }

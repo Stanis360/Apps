@@ -16,6 +16,8 @@ final class Cloth {
     private static final int[] NEBULA = {0x2F6F8F, 0x7A3F86, 0x9A5B3C, 0x3F7F5F};
 
     final int[] pixels = new int[WIDTH * HEIGHT];
+    /** Farben an den Ecken der Bildpunkte, damit das Tuch in der Welt weich verläuft. */
+    final int[] corners = new int[(WIDTH + 1) * (HEIGHT + 1)];
     private int[] stars = {};
     private int[] links = {};
     private int origin = -1;
@@ -36,6 +38,28 @@ final class Cloth {
                 pixels[py * WIDTH + px] = pixel(sky, px, py, full);
             }
         }
+        for (int i = 0; i < corners.length; i++) {
+            corners[i] = corner(i % (WIDTH + 1), i / (WIDTH + 1));
+        }
+    }
+
+    /** Mittel der bis zu vier Bildpunkte um eine Ecke. Durchsichtige zählen bei der Farbe entsprechend weniger. */
+    private int corner(int x, int y) {
+        int alpha = 0;
+        int red = 0;
+        int green = 0;
+        int blue = 0;
+        for (int py = Math.max(0, y - 1); py <= Math.min(HEIGHT - 1, y); py++) {
+            for (int px = Math.max(0, x - 1); px <= Math.min(WIDTH - 1, x); px++) {
+                int pixel = pixels[py * WIDTH + px];
+                int a = pixel >>> 24;
+                alpha += a;
+                red += (pixel >> 16 & 255) * a;
+                green += (pixel >> 8 & 255) * a;
+                blue += (pixel & 255) * a;
+            }
+        }
+        return alpha == 0 ? 0 : alpha / 4 << 24 | red / alpha << 16 | green / alpha << 8 | blue / alpha;
     }
 
     static double gridX(double px) {
@@ -78,7 +102,8 @@ final class Cloth {
         int r = (int) Math.min(255, (base >> 16 & 255) + red);
         int g = (int) Math.min(255, (base >> 8 & 255) + green);
         int b = (int) Math.min(255, (base & 255) + blue);
-        int alpha = cover < 0.09 ? 120 : cover < 0.2 ? 190 : 238;
+        double soft = Math.min(1, cover / 0.3);
+        int alpha = (int) (240 * soft * soft * (3 - 2 * soft));
         return alpha << 24 | r << 16 | g << 8 | b;
     }
 

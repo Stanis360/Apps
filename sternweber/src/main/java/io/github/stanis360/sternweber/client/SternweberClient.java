@@ -12,10 +12,12 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -27,6 +29,8 @@ public final class SternweberClient {
         modBus.addListener((RegisterMenuScreensEvent event) -> event.register(ModContent.LOOM_MENU.get(), LoomScreen::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerBlockEntityRenderer(ModContent.LOOM_ENTITY.get(), context -> new SkyRenderer()));
+        modBus.addListener((ModelEvent.RegisterAdditional event) -> event.register(WandRenderer.STAFF));
+        modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new WandRenderer(), ModContent.WAND.get()));
         modBus.addListener((RegisterGuiLayersEvent event) ->
                 event.registerAbove(VanillaGuiLayers.HOTBAR, Sternweber.id("wand"), WandHud::render));
         NeoForge.EVENT_BUS.addListener(SkyFx::render);

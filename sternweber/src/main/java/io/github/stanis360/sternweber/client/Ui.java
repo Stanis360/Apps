@@ -8,7 +8,6 @@ import net.minecraft.network.chat.Component;
 
 /** Farben und kleine Zeichnungen, die Menü und Anzeige teilen. */
 final class Ui {
-    static final int BACKGROUND = 0xFF141A33;
     static final int PANEL = 0xFF0C1022;
     static final int PANEL_HOVER = 0xFF1D2548;
     static final int BORDER = 0xFFC9A45C;
@@ -40,6 +39,40 @@ final class Ui {
     static void frame(GuiGraphics g, int x, int y, int w, int h, int edge, int fill) {
         g.fill(x, y, x + w, y + h, edge);
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
+    }
+
+    /** Hintergrund des Menüs: Nachtblau mit kleinen Sternen, goldener Rand mit verzierten Ecken. */
+    static void window(GuiGraphics g, int w, int h) {
+        g.fill(0, 0, w, h, 0xFF6E5630);
+        g.fill(1, 0, w - 1, h - 1, BORDER);
+        g.fill(1, 1, w - 1, h - 1, 0xFF0A0E20);
+        g.fillGradient(2, 2, w - 2, h - 2, 0xFF1C2348, 0xFF10142B);
+        for (int i = 0; i < 70; i++) {
+            int hash = (i * 374761393 ^ i * 668265263 >>> 7) & 0x7FFFFFFF;
+            int x = 4 + hash % (w - 8);
+            int y = 4 + hash / 613 % (h - 8);
+            g.fill(x, y, x + 1, y + 1, Draw.argb(0xC8D4FF, 0.12f + hash % 5 * 0.06f));
+        }
+        for (int cx = 0; cx < w; cx += w - 1) {
+            for (int cy = 0; cy < h; cy += h - 1) {
+                g.fill(cx - 3, cy, cx + 4, cy + 1, BORDER);
+                g.fill(cx, cy - 3, cx + 1, cy + 4, BORDER);
+                g.fill(cx - 1, cy - 1, cx + 2, cy + 2, GOLD);
+                g.fill(cx, cy, cx + 1, cy + 1, 0xFFFFFFFF);
+            }
+        }
+    }
+
+    /** Runder Schein aus drei Stufen. */
+    static void glow(GuiGraphics g, int cx, int cy, int radius, int rgb, float alpha) {
+        for (int step = 0; step < 3; step++) {
+            int size = Math.max(1, radius - step * Math.max(1, radius / 3));
+            int cut = Math.max(1, size / 3);
+            int color = Draw.argb(rgb, alpha * 0.45f);
+            g.fill(cx - size + cut, cy - size, cx + size + 1 - cut, cy - size + cut, color);
+            g.fill(cx - size, cy - size + cut, cx + size + 1, cy + size + 1 - cut, color);
+            g.fill(cx - size + cut, cy + size + 1 - cut, cx + size + 1 - cut, cy + size + 1, color);
+        }
     }
 
     /** Ein Stern aus Bildpunkten, je größer desto mehr Zacken. */

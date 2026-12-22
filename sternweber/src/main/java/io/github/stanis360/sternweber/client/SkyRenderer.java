@@ -8,6 +8,7 @@ import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.logic.Constellation;
 import io.github.stanis360.sternweber.logic.SkyDome;
 import io.github.stanis360.sternweber.logic.Star;
+import io.github.stanis360.sternweber.logic.StarColor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -66,7 +67,11 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
 
     @Override
     public void render(LoomBlockEntity loom, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
-        if (loom.getLevel() == null || loom.sky().stars().isEmpty() || !Config.SHOW_SKY.get() || isOutshone(loom)) {
+        if (loom.getLevel() == null) {
+            return;
+        }
+        crest(loom, partialTick, pose, buffers);
+        if (loom.sky().stars().isEmpty() || !Config.SHOW_SKY.get() || isOutshone(loom)) {
             return;
         }
         float time = loom.getLevel().getGameTime() % 24000 + partialTick;
@@ -75,25 +80,26 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
         if (Config.SHOW_CLOTH.get()) {
             cloth(loom, pose.last(), buffers.getBuffer(Draw.CLOTH));
         }
+        Vec3 eye = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(Vec3.atCenterOf(loom.getBlockPos()));
         Quaternionf camera = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
         VertexConsumer glow = buffers.getBuffer(Draw.GLOW);
         if (Config.SHOW_CLOTH.get()) {
             glints(loom, pose.last(), glow, time);
         }
         for (Constellation c : loom.sky().constellations()) {
-            links(loom, c, pose.last(), glow, time, true);
+            links(loom, c, pose.last(), glow, eye, time, true);
         }
         for (Star star : loom.sky().stars()) {
             Vec3 p = point(loom, star.x(), star.y(), SkyDome.RADIUS);
             pose.pushPose();
             pose.translate(p.x, p.y, p.z);
             float pulse = 1 + 0.12f * (float) Math.sin(time * 0.08 + star.cell() * 1.7);
-            Draw.halo(pose, glow, camera, size(star) * 2.6f * pulse, star.color().rgb, star.enabled() ? 1.3f : 0.6f);
+            Draw.halo(pose, glow, camera, size(star) * 2.6f * pulse, glowColor(star.color()), star.enabled() ? 1.3f : 0.6f);
             pose.popPose();
         }
         VertexConsumer solid = buffers.getBuffer(Draw.SOLID);
         for (Constellation c : loom.sky().constellations()) {
-            links(loom, c, pose.last(), solid, time, false);
+            links(loom, c, pose.last(), solid, eye, time, false);
         }
         for (Star star : loom.sky().stars()) {
             Vec3 p = point(loom, star.x(), star.y(), SkyDome.RADIUS);
@@ -103,7 +109,6 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
             pose.popPose();
         }
         // Ein zweiter, kleiner Schein vor den Sternen lässt sie selbst leuchten.
-        Vec3 eye = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().subtract(Vec3.atCenterOf(loom.getBlockPos()));
         glow = buffers.getBuffer(Draw.GLOW);
         for (Star star : loom.sky().stars()) {
             Vec3 p = point(loom, star.x(), star.y(), SkyDome.RADIUS);
@@ -111,14 +116,37 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
             pose.translate(p.x, p.y, p.z);
             Vec3 toCamera = eye.subtract(p).normalize().scale(size(star) * 2);
             pose.translate(toCamera.x, toCamera.y, toCamera.z);
-            Draw.halo(pose, glow, camera, size(star) * 1.1f, Draw.mix(star.color().rgb, Draw.WHITE, 0.4f), star.enabled() ? 1.3f : 0.5f);
+            Draw.halo(pose, glow, camera, size(star) * 1.1f, Draw.mix(glowColor(star.color()), Draw.WHITE, 0.3f), star.enabled() ? 0.9f : 0.4f);
             pose.popPose();
         }
         pose.popPose();
     }
 
+    /** Reines Weiß überstrahlt alles, sein Schein ist deshalb mondblau. */
+    static int glowColor(StarColor color) {
+        return color == StarColor.WHITE ? 0x9DB8F0 : color.rgb;
+    }
+
     private static float size(Star star) {
         return 0.85f + 0.14f * star.size();
+    }
+
+    /** Der Stern über dem Webstuhl dreht sich und nimmt nacheinander die Farben am Himmel an. */
+    private static void crest(LoomBlockEntity loom, float partialTick, PoseStack pose, MultiBufferSource buffers) {
+        float time = loom.getLevel().getGameTime() % 24000 + partialTick;
+        List<Star> stars = loom.sky().stars().stream().filter(Star::enabled).toList();
+        int rgb = 0xFFD77A;
+        if (!stars.isEmpty()) {
+            float turn = time / 60;
+            int index = (int) turn;
+            float blend = Math.clamp((turn - index) * 3 - 2, 0, 1);
+            rgb = Draw.mix(glowColor(stars.get(index % stars.size()).color()), glowColor(stars.get((index + 1) % stars.size()).color()), blend);
+        }
+        pose.pushPose();
+        pose.translate(0.5, 1.32 + 0.04 * Math.sin(time * 0.07), 0.5);
+        Draw.halo(pose, buffers.getBuffer(Draw.GLOW), Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation(), 0.36f, rgb, 0.8f);
+        star(pose, buffers.getBuffer(Draw.SOLID), 0.13f, rgb, time * 1.5f);
+        pose.popPose();
     }
 
     /** Heller Kern mit sechs farbigen Zacken. */
@@ -136,7 +164,7 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
         Draw.box(last, out, size * 0.28f, size * 0.28f, size * 3, rgb, 1, true);
     }
 
-    private static void links(LoomBlockEntity loom, Constellation c, PoseStack.Pose pose, VertexConsumer out, float time, boolean glow) {
+    private static void links(LoomBlockEntity loom, Constellation c, PoseStack.Pose pose, VertexConsumer out, Vec3 eye, float time, boolean glow) {
         boolean active = c.shape() != null && c.enabled();
         int rgb = active ? c.color().rgb : DIM;
         for (int[] link : c.links()) {
@@ -152,17 +180,17 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
             }
             for (int i = 0; i < LINK_STEPS; i++) {
                 if (glow) {
-                    Draw.beam(pose, out, points.get(i), points.get(i + 1), 0.42, 0.42, rgb, active ? 0.45f : 0.12f, active ? 0.45f : 0.12f);
+                    Draw.ribbon(pose, out, points.get(i), points.get(i + 1), eye, 0.95, 0.95, rgb, active ? 0.6f : 0.15f, active ? 0.6f : 0.15f);
                 } else {
                     int core = active ? Draw.mix(rgb, Draw.WHITE, 0.6f) : 0x59618A;
-                    Draw.beam(pose, out, points.get(i), points.get(i + 1), 0.13, 0.13, core, 1, 1);
+                    Draw.beam(pose, out, points.get(i), points.get(i + 1), 0.09, 0.09, core, 1, 1);
                 }
             }
             if (active && glow) {
                 double t = (time * 0.02 + link[0] * 0.37) % 1;
                 Vec3 from = points.getFirst().lerp(points.getLast(), t);
                 Vec3 to = points.getFirst().lerp(points.getLast(), Math.min(1, t + 0.12));
-                Draw.beam(pose, out, from, to, 0, 0.6, Draw.WHITE, 0, 0.9f);
+                Draw.ribbon(pose, out, from, to, eye, 0.1, 0.55, Draw.WHITE, 0, 1);
             }
         }
     }
@@ -182,13 +210,14 @@ final class SkyRenderer implements BlockEntityRenderer<LoomBlockEntity> {
             CORNERS[facing.get2DDataValue()] = corners;
         }
         int[] pixels = cloth(loom).pixels;
+        int[] colors = cloth(loom).corners;
         for (int i = 0; i < pixels.length; i++) {
-            if (pixels[i] != 0) {
-                int corner = i / Cloth.WIDTH * stride + i % Cloth.WIDTH;
-                corner(pose, out, corners, corner, pixels[i]);
-                corner(pose, out, corners, corner + 1, pixels[i]);
-                corner(pose, out, corners, corner + stride + 1, pixels[i]);
-                corner(pose, out, corners, corner + stride, pixels[i]);
+            int first = i / Cloth.WIDTH * stride + i % Cloth.WIDTH;
+            if ((colors[first] | colors[first + 1] | colors[first + stride] | colors[first + stride + 1]) != 0) {
+                corner(pose, out, corners, first, colors[first]);
+                corner(pose, out, corners, first + 1, colors[first + 1]);
+                corner(pose, out, corners, first + stride + 1, colors[first + stride + 1]);
+                corner(pose, out, corners, first + stride, colors[first + stride]);
             }
         }
     }
