@@ -1,6 +1,6 @@
 # Tiefenkolonie – Schicht 2 und zufällige Höhlen (Projekt A)
 
-**Status:** Entwurf, wartet auf Freigabe durch Thomas.
+**Status:** freigegeben am 2026-12-22.
 **Danach:** Projekt B (Fabrik für Leuchterz: Raffinerie, Labor, Module). Nicht Teil dieses Konzepts.
 
 ## Warum
