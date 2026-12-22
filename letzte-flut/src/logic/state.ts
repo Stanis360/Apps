@@ -1,0 +1,77 @@
+import type { BuildId, Item, ToolId } from './balance';
+import { makeIsland, type Island, type MapObject } from './island';
+import { ISLANDS } from './islands';
+
+export interface Building {
+  id: number; kind: BuildId; tx: number; ty: number; hp: number;
+  /** Boot: fertige Teile und was für das nächste schon geliefert ist. */
+  stage?: number; stock?: Partial<Record<Item, number>>;
+  /** Boot: Krabben haben ein Leck geschlagen, es muss erst geflickt werden. */
+  leak?: boolean;
+  /** Falle: wieder scharf ab. Feuer: aus, wenn es nass wurde. */
+  readyAt?: number; out?: boolean;
+}
+
+export interface Crab { id: number; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean }
+
+export type Phase = 'playing' | 'won' | 'lost';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger';
+
+export interface Game {
+  islandIndex: number;
+  seed: number;
+  rng: number;
+  time: number;
+  phase: Phase;
+  cause?: LossCause;
+  player: { x: number; y: number; facing: number; health: number; hunger: number; swingAt: number; hurtAt: number; moving: boolean };
+  items: Record<Item, number>;
+  tools: ToolId[];
+  plans: BuildId[];
+  objects: MapObject[];
+  buildings: Building[];
+  crabs: Crab[];
+  drops: { id: number; x: number; y: number; item: Item }[];
+  spawned: number;
+  kills: number;
+  nextId: number;
+}
+
+/** Alles, was sich aus dem Spielstand neu berechnen lässt. Wird nicht gespeichert. */
+export interface World {
+  island: Island;
+  field?: { dist: Float32Array; at: number };
+  tiles?: { solid: Set<number>; barrier: Map<number, Building> };
+}
+
+/** Nach jeder Änderung an Objekten oder Bauwerken aufrufen. */
+export function mapChanged(w: World) {
+  w.field = undefined;
+  w.tiles = undefined;
+}
+
+export type GameEvent =
+  | { type: 'swing' }
+  | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab' }
+  | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
+  | { type: 'felled'; x: number; y: number }
+  | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'crafted' }
+  | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number }
+  | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' }
+  | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
+  | { type: 'night'; index: number } | { type: 'day'; index: number }
+  | { type: 'fireOut' } | { type: 'end' };
+
+export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []): { game: Game; world: World } {
+  const { island, objects, start } = makeIsland(ISLANDS[islandIndex], seed);
+  return {
+    world: { island },
+    game: {
+      islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, phase: 'playing',
+      player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
+      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0 },
+      tools: [], plans: [...plans], objects, buildings: [], crabs: [], drops: [],
+      spawned: 0, kills: 0, nextId: 10000,
+    },
+  };
+}

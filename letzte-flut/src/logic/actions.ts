@@ -1,0 +1,185 @@
+import { BOAT_LEAK, BOAT_STAGES, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { seaLevel } from './clock';
+import { tileHeight } from './island';
+import { mapChanged, type Building, type Game, type GameEvent, type World } from './state';
+
+const entries = (c: Cost) => Object.entries(c) as [Item, number][];
+export const canPay = (g: Game, cost: Cost) => entries(cost).every(([i, n]) => g.items[i] >= n);
+const pay = (g: Game, cost: Cost) => entries(cost).forEach(([i, n]) => (g.items[i] -= n));
+export const gain = (g: Game, cost: Cost) => entries(cost).forEach(([i, n]) => (g.items[i] += n));
+
+export const covers = (b: Building, tx: number, ty: number) =>
+  tx >= b.tx && ty >= b.ty && tx < b.tx + BUILDS[b.kind].w && ty < b.ty + BUILDS[b.kind].h;
+export const centerOf = (b: Building) => ({ x: b.tx + BUILDS[b.kind].w / 2, y: b.ty + BUILDS[b.kind].h / 2 });
+/** Abstand von einem Punkt zum Rand eines Bauwerks. */
+export function distanceTo(b: Building, x: number, y: number): number {
+  const { w, h } = BUILDS[b.kind];
+  return Math.hypot(Math.max(b.tx - x, 0, x - b.tx - w), Math.max(b.ty - y, 0, y - b.ty - h));
+}
+export const boatOf = (g: Game) => g.buildings.find((b) => b.kind === 'boat');
+export const known = (g: Game, kind: BuildId) => !BUILDS[kind].needsPlan || g.plans.includes(kind);
+
+export type PlaceProblem = 'plan' | 'cost' | 'far' | 'water' | 'blocked' | 'second' | null;
+
+export function placeProblem(g: Game, w: World, kind: BuildId, tx: number, ty: number): PlaceProblem {
+  const def = BUILDS[kind];
+  if (!known(g, kind)) return 'plan';
+  if (kind === 'boat' && boatOf(g)) return 'second';
+  if (!canPay(g, def.cost)) return 'cost';
+  if (Math.hypot(tx + def.w / 2 - g.player.x, ty + def.h / 2 - g.player.y) > 5) return 'far';
+  const sea = seaLevel(w.island.def, g.time);
+  for (let y = ty; y < ty + def.h; y++) {
+    for (let x = tx; x < tx + def.w; x++) {
+      if (x < 0 || y < 0 || x >= MAP || y >= MAP || tileHeight(w.island.heights, x, y) <= sea + 0.05) return 'water';
+      if (g.buildings.some((b) => covers(b, x, y)) || g.objects.some((o) => o.tx === x && o.ty === y)) return 'blocked';
+      const touches = (px: number, py: number, r: number) => px > x - r && px < x + 1 + r && py > y - r && py < y + 1 + r;
+      if (kind !== 'trap' && kind !== 'gate' && touches(g.player.x, g.player.y, PLAYER.radius)) return 'blocked';
+      if (g.crabs.some((c) => touches(c.x, c.y, 0.2))) return 'blocked';
+    }
+  }
+  return null;
+}
+
+export function place(g: Game, w: World, kind: BuildId, tx: number, ty: number): GameEvent[] {
+  if (g.phase !== 'playing' || placeProblem(g, w, kind, tx, ty)) return [];
+  pay(g, BUILDS[kind].cost);
+  const b: Building = { id: g.nextId++, kind, tx, ty, hp: BUILDS[kind].hp };
+  if (kind === 'boat') Object.assign(b, { stage: 0, stock: {} });
+  g.buildings.push(b);
+  mapChanged(w);
+  return [{ type: 'built', ...centerOf(b) }];
+}
+
+export function craft(g: Game, tool: ToolId): GameEvent[] {
+  if (g.phase !== 'playing' || g.tools.includes(tool) || !canPay(g, TOOLS[tool])) return [];
+  pay(g, TOOLS[tool]);
+  g.tools.push(tool);
+  return [{ type: 'crafted' }];
+}
+
+/** Abreißen gibt die Hälfte zurück. Das Boot lässt sich nicht abreißen. */
+export function demolish(g: Game, w: World, tx: number, ty: number): GameEvent[] {
+  const b = g.buildings.find((o) => covers(o, tx, ty));
+  if (g.phase !== 'playing' || !b || b.kind === 'boat' || distanceTo(b, g.player.x, g.player.y) > 5) return [];
+  g.buildings = g.buildings.filter((o) => o !== b);
+  const back: Cost = {};
+  const whole = b.hp / BUILDS[b.kind].hp;
+  for (const [i, n] of entries(BUILDS[b.kind].cost)) back[i] = Math.floor((n / 2) * whole);
+  gain(g, back);
+  mapChanged(w);
+  return [{ type: 'broken', ...centerOf(b) }, { type: 'gain', ...centerOf(b), items: back }];
+}
+
+export const nearFire = (g: Game) =>
+  g.buildings.some((b) => b.kind === 'fire' && !b.out && distanceTo(b, g.player.x, g.player.y) < FIRE.range);
+
+export function edible(g: Game): 'meat' | 'berry' | null {
+  if (g.items.meat > 0 && nearFire(g)) return 'meat';
+  return g.items.berry > 0 ? 'berry' : null;
+}
+
+export function eat(g: Game): GameEvent[] {
+  const food = edible(g);
+  if (g.phase !== 'playing' || !food || (g.player.hunger > 97 && g.player.health > 97)) return [];
+  g.items[food]--;
+  g.player.hunger = Math.min(100, g.player.hunger + FOOD[food].hunger);
+  g.player.health = Math.min(100, g.player.health + FOOD[food].health);
+  return [{ type: 'eat' }];
+}
+
+export type Interaction =
+  | { kind: 'chest'; id: number } | { kind: 'deliver'; ready: boolean } | { kind: 'sail' }
+  | { kind: 'leak'; id: number; cost: Cost; ready: boolean }
+  | { kind: 'relight'; id: number; cost: Cost; ready: boolean }
+  | { kind: 'repair'; id: number; cost: Cost; ready: boolean };
+
+export const missing = (b: Building): Cost => {
+  const need = BOAT_STAGES[b.stage ?? 0] ?? {};
+  const rest: Cost = {};
+  for (const [i, n] of entries(need)) if (n > (b.stock?.[i] ?? 0)) rest[i] = n - (b.stock?.[i] ?? 0);
+  return rest;
+};
+
+/** Was die Taste E gerade tun würde. */
+export function interaction(g: Game, w: World): Interaction | null {
+  const { x, y } = g.player;
+  const chest = g.objects.find((o) => o.kind === 'chest' && Math.hypot(o.tx + 0.5 - x, o.ty + 0.5 - y) < INTERACT_REACH);
+  if (chest) return { kind: 'chest', id: chest.id };
+  const near = g.buildings.filter((b) => distanceTo(b, x, y) < 1.3).sort((a, b) => distanceTo(a, x, y) - distanceTo(b, x, y));
+  const boat = near.find((b) => b.kind === 'boat');
+  if (boat) {
+    if (boat.leak) return { kind: 'leak', id: boat.id, cost: BOAT_LEAK, ready: canPay(g, BOAT_LEAK) };
+    if (boat.stage! >= BOAT_STAGES.length) return { kind: 'sail' };
+    if (entries(missing(boat)).some(([i]) => g.items[i] > 0)) return { kind: 'deliver', ready: true };
+  }
+  const cold = near.find((b) => b.kind === 'fire' && b.out);
+  if (cold && tileHeight(w.island.heights, cold.tx, cold.ty) > seaLevel(w.island.def, g.time)) {
+    return { kind: 'relight', id: cold.id, cost: { wood: 2 }, ready: canPay(g, { wood: 2 }) };
+  }
+  const damaged = near.find((b) => b.hp < BUILDS[b.kind].hp && b.kind !== 'trap');
+  if (damaged) {
+    const cost: Cost = damaged.kind === 'wall' ? { stone: 1 } : { wood: 1 };
+    return { kind: 'repair', id: damaged.id, cost, ready: canPay(g, cost) };
+  }
+  return boat ? { kind: 'deliver', ready: false } : null;
+}
+
+export function interact(g: Game, w: World): GameEvent[] {
+  const act = g.phase === 'playing' ? interaction(g, w) : null;
+  if (!act) return [];
+  if (act.kind === 'chest') {
+    const chest = g.objects.find((o) => o.id === act.id)!;
+    g.objects = g.objects.filter((o) => o !== chest);
+    mapChanged(w);
+    const spot = { x: chest.tx + 0.5, y: chest.ty + 0.5 };
+    if (chest.holds === 'wall' || chest.holds === 'trap') {
+      const plan = chest.holds;
+      const had = g.plans.includes(plan);
+      if (!had) g.plans.push(plan);
+      const items: Cost = had ? (plan === 'wall' ? { stone: 12 } : { wood: 8, fiber: 6 }) : (plan === 'wall' ? { stone: 4 } : { wood: 3, fiber: 2 });
+      gain(g, items);
+      return [{ type: 'plan', plan, known: had }, { type: 'gain', ...spot, items }];
+    }
+    const items: Cost = { wood: 8, stone: 6, fiber: 8, berry: 4 };
+    gain(g, items);
+    return [{ type: 'supplies' }, { type: 'gain', ...spot, items }];
+  }
+  const boat = boatOf(g);
+  if (act.kind === 'sail') {
+    g.phase = 'won';
+    return [{ type: 'end' }];
+  }
+  if (act.kind === 'deliver') {
+    if (!boat || !act.ready) return [];
+    for (const [i, n] of entries(missing(boat))) {
+      const give = Math.min(n, g.items[i]);
+      g.items[i] -= give;
+      boat.stock![i] = (boat.stock![i] ?? 0) + give;
+    }
+    if (entries(missing(boat)).length === 0) {
+      boat.stage!++;
+      boat.stock = {};
+      boat.hp = BUILDS.boat.hp;
+      return [{ type: 'boatStage', stage: boat.stage! }];
+    }
+    return [{ type: 'built', ...centerOf(boat) }];
+  }
+  if (!act.ready) return [];
+  const b = g.buildings.find((o) => o.id === act.id)!;
+  pay(g, act.cost);
+  if (act.kind === 'relight') b.out = false;
+  else if (act.kind === 'leak') {
+    b.leak = false;
+    b.hp = BUILDS.boat.hp;
+    mapChanged(w);
+  }
+  else b.hp = Math.min(BUILDS[b.kind].hp, b.hp + 40);
+  return [{ type: 'built', ...centerOf(b) }];
+}
+
+/** Felder mit Bäumen, Felsen und Kisten. */
+export function solidObjectTiles(g: Game): Set<number> {
+  const s = new Set<number>();
+  for (const o of g.objects) if (OBJECTS[o.kind].solid) s.add(o.ty * MAP + o.tx);
+  return s;
+}

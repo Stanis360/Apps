@@ -1,0 +1,171 @@
+import { beforeEach, expect, test } from 'vitest';
+import { BUILDS, PLAYER } from '../src/logic/balance';
+import { boatOf, demolish, eat, interact, interaction, place, placeProblem } from '../src/logic/actions';
+import { clockAt, seaLevel } from '../src/logic/clock';
+import { tileHeight } from '../src/logic/island';
+import { IDLE, update } from '../src/logic/sim';
+import { loadGame, saveGame } from '../src/logic/save';
+import { mapChanged, newGame, type Crab, type Game, type World } from '../src/logic/state';
+
+let g: Game, w: World;
+const run = (seconds: number, input = IDLE) => {
+  const events = [];
+  for (let t = 0; t < seconds; t += 0.05) events.push(...update(g, w, input, 0.05));
+  return events;
+};
+/** Ohne Krabben und immer gesund, für Tests rund ums Wasser. */
+const calm = (seconds: number) => {
+  for (let t = 0; t < seconds; t += 0.05) {
+    g.crabs = []; g.player.hunger = 100;
+    if (g.phase === 'playing' && g.time < 805) g.player.health = 100;
+    update(g, w, IDLE, 0.05);
+  }
+};
+const crab = (x: number, y: number): Crab => ({ id: g.nextId++, x, y, hp: 32, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
+const NIGHT = 181;
+
+beforeEach(() => {
+  ({ game: g, world: w } = newGame(0, 42));
+  g.objects = [];
+  mapChanged(w);
+  g.player.x = 40.5; g.player.y = 40.5;
+  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9 };
+});
+
+test('das Meer steigt nur nachts und bis über den Gipfel', () => {
+  const def = w.island.def;
+  expect(seaLevel(def, 179)).toBe(1);
+  expect(seaLevel(def, 225)).toBeCloseTo(1.8);
+  expect(seaLevel(def, 271)).toBe(2.6);
+  expect(seaLevel(def, 810)).toBe(11);
+  expect(clockAt(def, 185)).toMatchObject({ day: 0, night: true });
+});
+
+test('Axt fällt Bäume schneller', () => {
+  const tree = () => ({ id: 1, kind: 'tree' as const, tx: 41, ty: 40, hits: 0, readyAt: 0, look: 0 });
+  const swings = () => { g.objects = [tree()]; mapChanged(w); const t = g.time; while (g.objects.length) run(0.05, { dx: 0, dy: 0, swing: true, aim: 0 }); return g.time - t; };
+  const bare = swings();
+  g.tools.push('axe');
+  expect(swings()).toBeLessThan(bare * 0.65);
+  expect(g.items.wood).toBe(212);
+});
+
+test('im tiefen Wasser schwimmt man langsam und verliert Leben, bleibt aber beweglich', () => {
+  g.player.x = 3; g.player.y = 40;
+  run(2, { dx: 1, dy: 0, swing: false, aim: null });
+  expect(g.player.x).toBeCloseTo(3 + 2 * PLAYER.speed * PLAYER.swimFactor, 0);
+  expect(g.player.health).toBeLessThan(93);
+});
+
+test('nichts bauen auf sich selbst, auf Krabben, im Wasser oder ohne Bauplan; Tor geht', () => {
+  expect(placeProblem(g, w, 'palisade', 40, 40)).toBe('blocked');
+  expect(placeProblem(g, w, 'gate', 40, 40)).toBeNull();
+  g.crabs.push(crab(42.5, 40.5));
+  expect(placeProblem(g, w, 'palisade', 42, 40)).toBe('blocked');
+  expect(placeProblem(g, w, 'wall', 43, 40)).toBe('plan');
+  g.items.wood = 1;
+  expect(placeProblem(g, w, 'palisade', 43, 41)).toBe('cost');
+  g.items.wood = 50;
+  g.player.x = 2.5;
+  expect(placeProblem(g, w, 'palisade', 4, 40)).toBe('water');
+});
+
+test('Mauern halten den Spieler auf, das Tor lässt ihn durch', () => {
+  place(g, w, 'palisade', 42, 40);
+  run(2, { dx: 1, dy: 0, swing: false, aim: null });
+  expect(g.player.x).toBeLessThanOrEqual(42 - PLAYER.radius + 0.01);
+  demolish(g, w, 42, 40);
+  place(g, w, 'gate', 42, 40);
+  run(1, { dx: 1, dy: 0, swing: false, aim: null });
+  expect(g.player.x).toBeGreaterThan(43);
+});
+
+test('eingemauert: Krabben brechen durch und beißen', () => {
+  g.time = NIGHT;
+  g.spawned = 99;
+  for (const [x, y] of [[39, 39], [40, 39], [41, 39], [39, 40], [41, 40], [39, 41], [40, 41], [41, 41]]) place(g, w, 'palisade', x, y);
+  expect(g.buildings).toHaveLength(8);
+  g.crabs = [crab(45.5, 40.5), crab(46.5, 40.5)];
+  const events = run(15);
+  expect(g.buildings.length).toBeLessThan(8);
+  expect(events.some((e) => e.type === 'hurt')).toBe(true);
+});
+
+test('zerbissenes Boot bekommt ein Leck, behält aber alle Teile und lässt sich flicken', () => {
+  place(g, w, 'boat', 42, 40);
+  g.player.x = 41.6;
+  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1 };
+  expect(interact(g, w)).toEqual([{ type: 'boatStage', stage: 1 }]);
+  g.items.wood = 5;
+  interact(g, w);
+  expect(boatOf(g)!.stock).toEqual({ wood: 5, stone: 0, wreck: 1 });
+  g.player.x = 30; g.time = NIGHT; g.spawned = 99;
+  boatOf(g)!.hp = 5;
+  g.crabs = [crab(45.4, 41)];
+  const events = run(1);
+  expect(events.some((e) => e.type === 'boatDamaged')).toBe(true);
+  expect(boatOf(g)).toMatchObject({ stage: 1, stock: { wood: 5 }, leak: true });
+  g.player.x = 41.6; g.items.wood = 10;
+  interact(g, w);
+  expect(boatOf(g)).toMatchObject({ leak: false, hp: BUILDS.boat.hp });
+});
+
+test('nach jeder Nacht liegen genug Wrackteile am Ufer, auch wenn welche verloren gingen', () => {
+  g.items.wreck = 0;
+  g.time = 269;
+  calm(2);
+  expect(g.drops.filter((d) => d.item === 'wreck')).toHaveLength(4);
+  g.time = 539;
+  calm(2);
+  expect(g.drops.filter((d) => d.item === 'wreck')).toHaveLength(9);
+  const sea = seaLevel(w.island.def, g.time);
+  for (const d of g.drops) expect(tileHeight(w.island.heights, Math.floor(d.x), Math.floor(d.y))).toBeGreaterThan(sea);
+});
+
+test('fertiges Boot: E segelt los und gewinnt', () => {
+  place(g, w, 'boat', 42, 40);
+  g.player.x = 41.6;
+  interact(g, w); interact(g, w); interact(g, w);
+  expect(interaction(g, w)).toEqual({ kind: 'sail' });
+  interact(g, w);
+  expect(g.phase).toBe('won');
+});
+
+test('Feuer geht unter Wasser aus; Fleisch isst man nur am Feuer', () => {
+  g.items.berry = 0; g.items.meat = 1; g.player.hunger = 20;
+  expect(eat(g)).toEqual([]);
+  place(g, w, 'fire', 42, 40);
+  expect(eat(g)).toEqual([{ type: 'eat' }]);
+  g.time = 175 + 540;
+  while (!g.buildings[0].out && g.time < 803) calm(1);
+  expect(g.buildings[0].out).toBe(true);
+  expect(seaLevel(w.island.def, g.time)).toBeGreaterThan(tileHeight(w.island.heights, 42, 40));
+});
+
+test('ohne Boot geht man in der dritten Nacht unter', () => {
+  g.time = 700;
+  calm(115);
+  expect(g).toMatchObject({ phase: 'lost', cause: 'flood' });
+});
+
+test('am Morgen verschwinden die Krabben', () => {
+  const heal = (s: number) => { for (let i = 0; i < s; i++) { g.player.health = 100; run(1); } };
+  g.time = 200;
+  heal(60);
+  expect(g.kills + g.crabs.length).toBeGreaterThan(0);
+  heal(60);
+  expect(g.crabs).toHaveLength(0);
+});
+
+test('Spielstand übersteht Speichern; Defektes wird ignoriert', () => {
+  const data = new Map<string, string>();
+  const store = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v), removeItem: (k: string) => void data.delete(k) };
+  saveGame(store, g);
+  const back = loadGame(store)!;
+  expect(back.game).toEqual(g);
+  expect(back.world.island.heights).toEqual(w.island.heights);
+  data.set([...data.keys()][0], '{"phase":"playing","islandIndex":0}');
+  expect(loadGame(store)).toBeNull();
+  data.set([...data.keys()][0], 'kaputt');
+  expect(loadGame(store)).toBeNull();
+});
