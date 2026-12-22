@@ -12,7 +12,8 @@ import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
 import { checkCave } from './logic/caveGen';
 import type { ZoneId } from './logic/baseMap';
-import { DRILLS, DRILL_KINDS, type DrillKind } from './logic/drills';
+import { DRILLS, DRILL_KINDS } from './logic/drills';
+import type { BossKind } from './scenes/BaseHudScene';
 import { Dash } from './logic/dash';
 import { nearest } from './logic/targeting';
 import { LAYERS, type LayerId } from './logic/layers';
@@ -247,7 +248,7 @@ export function installTestHook(game: Phaser.Game) {
         const f = host().factory;
         return { cap: f.powerCap, need: f.powerNeed, bonus: f.powerBonus, label: (sm.getScene('basehud') as BaseHudScene).powerLabel(), views: base().poweredViews() };
       },
-      /** Bosse 3 und 4 als besiegt eintragen, damit die Bohrer frei sind (die Schichten gibt es noch nicht). */
+      /** Bosse 3 und 4 als besiegt eintragen, damit Glutofen und Bohrer frei sind (die Schichten gibt es noch nicht). */
       unlockDrills() {
         (host().progress.bossesBeaten as number[]).push(...DRILL_KINDS.map((k) => DRILLS[k].unlockBoss));
         host().factory.onChange?.();
@@ -256,8 +257,16 @@ export function installTestHook(game: Phaser.Game) {
         host().factory.unlocked.add(id);
         host().factory.onChange?.();
       },
-      drillPos(kind: DrillKind) {
+      /** Glutstein im Ofen auf diesem Feld und seine Leistung. */
+      oven(x: number, y: number) {
+        const f = host().factory;
+        return { fuel: f.at(x, y)?.fuel ?? 0, load: f.glutLoad };
+      },
+      drillPos(kind: BossKind) {
         return (sm.getScene('basehud') as BaseHudScene).drillPos(kind);
+      },
+      toolPos(name: string) {
+        return (sm.getScene('basehud') as BaseHudScene).toolPos(name);
       },
       coreViews() {
         return base().coreViews();

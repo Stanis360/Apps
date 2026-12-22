@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { T } from '../texts/de';
 import { POWER_COST, STAR_TREE, canBuyStar, canFound, classUnlockedBy, freeStars, isStarOpen, pendingStars, starCost, type StarColumn, type StarId } from '../logic/prestige';
-import { COLORS, textStyle } from './style';
+import { COLORS, tappable, textStyle } from './style';
 import { host } from './host';
 
 const CARD_W = 384, CARD_H = 100;
@@ -44,8 +44,8 @@ export class StarTreeScene extends Phaser.Scene {
   }
 
   private button(name: string, x: number, y: number, label: string, bg: string, onClick: () => void, color = '#1b1230') {
-    const t = this.add.text(x, y, label, { ...textStyle(20, color), backgroundColor: bg, padding: { x: 14, y: 8 }, strokeThickness: 0 })
-      .setOrigin(0.5).setInteractive({ useHandCursor: true });
+    const t = tappable(this.add.text(x, y, label, { ...textStyle(20, color), backgroundColor: bg, padding: { x: 14, y: 8 }, strokeThickness: 0 })
+      .setOrigin(0.5), 64);
     t.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) onClick(); });
     this.spots.set(name, { x, y });
     return t;

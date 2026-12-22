@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { T } from '../texts/de';
 import type { ClassId } from '../logic/stats';
 import { SKILLS, XP_PER_POINT, buy, canBuy, freePoints, refund, type SkillId } from '../logic/skills';
-import { COLORS, textStyle } from './style';
+import { COLORS, tappable, textStyle } from './style';
 import { host } from './host';
 
 const CARD_W = 360, CARD_H = 112;
@@ -49,8 +49,8 @@ export class SkillTreeScene extends Phaser.Scene {
   }
 
   private button(x: number, y: number, label: string, bg: string) {
-    return this.add.text(x, y, label, { ...textStyle(20, '#1b1230'), backgroundColor: bg, padding: { x: 14, y: 6 }, strokeThickness: 0 })
-      .setOrigin(0.5).setInteractive({ useHandCursor: true });
+    return tappable(this.add.text(x, y, label, { ...textStyle(20, '#1b1230'), backgroundColor: bg, padding: { x: 14, y: 6 }, strokeThickness: 0 })
+      .setOrigin(0.5), 64);
   }
 
   private flash(msg: string, color = '#5fd068') {

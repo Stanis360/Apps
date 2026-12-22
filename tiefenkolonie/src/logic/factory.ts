@@ -1,5 +1,6 @@
 import { type BaseMap, type OreKind, type ZoneId, ZONES, inMap, isBuildable, oreAt, tileIndex, zoneAt } from './baseMap';
 import { DRILLS, DRILL_ZONE, isDrill, type DrillKind } from './drills';
+import { GLUTOFEN } from './glutofen';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
@@ -9,7 +10,7 @@ export const DY = [0, 1, 0, -1] as const;
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
 export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | DrillKind;
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 7;
 
@@ -64,6 +65,7 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   hochofen: { size: 2, cost: { eisenbarren: 30, kupferbarren: 10 } },
   kessel: { size: 2, cost: { eisenbarren: 15, kupferbarren: 5 } },
   generator: { size: 2, cost: { eisenbarren: 15, kupferbarren: 10 } },
+  glutofen: { size: 2, cost: GLUTOFEN.cost },
   bohrer1: { size: 2, cost: DRILLS.bohrer1.cost },
   bohrer2: { size: 2, cost: DRILLS.bohrer2.cost },
 };
@@ -127,6 +129,8 @@ export interface Building {
   lastSide: 0 | 1;
   /** Kern: 0 keiner, 1 und 2 Leuchtkern, 3 Glutkern. */
   core: number;
+  /** Glutstein im Glutofen, sonst 0. */
+  fuel: number;
 }
 
 function count(items: Item[], item: Item): number {
@@ -161,6 +165,7 @@ export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfer
 export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' | 'nurOst' | 'schonDa' };
 export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
 export type CoreCheck = { ok: true } | { ok: false; reason: 'keineMaschine' | 'maxStufe' | 'zuTeuer' };
+export type FuelCheck = { ok: true } | { ok: false; reason: 'keinOfen' | 'voll' | 'zuTeuer' };
 export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
 
 export class Factory {
@@ -178,9 +183,11 @@ export class Factory {
   machineBoost = 1;
   /** Verfügbare Leistung in MW. */
   powerCap = 0;
+  /** Leistung in MW, die der Glutofen gerade liefert. */
+  glutLoad = 0;
   /** Gebrauchte Leistung in MW zum Anzeigen: Spitze der letzten Takte. */
   powerNeed = 0;
-  /** Tempo-Bonus durch Strom in diesem Takt, 0 … POWER_BONUS. */
+  /** Tempo-Bonus durch Strom in diesem Takt, 0 … POWER_BONUS, mit Glutofen bis zum Doppelten. */
   powerBonus = 0;
   /** Dampfgeneratoren, die gerade Dampf haben, und der Heizkessel dazu. */
   steam = new Map<Building, Building>();
@@ -225,6 +232,7 @@ export class Factory {
       }
       if (this.has(kind)) return { ok: false, reason: 'schonDa' };
     }
+    if (kind === 'glutofen' && this.has(kind)) return { ok: false, reason: 'schonDa' };
     for (let dy = 0; dy < s; dy++) {
       for (let dx = 0; dx < s; dx++) {
         if (!this.isOpen(x + dx, y + dy)) return { ok: false, reason: 'gesperrt' };
@@ -321,6 +329,8 @@ export class Factory {
     for (const it of b.inBuf) this.stock[it]++;
     for (const it of b.outBuf) this.stock[it]++;
     for (let c = 0; c < b.core; c++) this.stock[coreCost(c)!.item] += coreCost(c)!.n;
+    // Der angebrannte Glutstein ist verloren
+    this.stock.glutstein += Math.max(0, b.fuel - (b.progress > 0 ? 1 : 0));
     this.forEachTile(b, (i) => { this.grid[i] = 0; });
     this.byId.delete(b.id);
     const g = forgeOf(b.kind);
@@ -349,6 +359,25 @@ export class Factory {
     const b = this.at(x, y)!, cost = coreCost(b.core)!;
     this.stock[cost.item] -= cost.n;
     b.core++;
+    this.onChange?.();
+    return c;
+  }
+
+  /** Passt eine Ladung Glutstein in den Glutofen auf diesem Feld, und liegt sie im Lager? */
+  fuelStatus(x: number, y: number): FuelCheck {
+    const b = this.at(x, y);
+    if (b?.kind !== 'glutofen') return { ok: false, reason: 'keinOfen' };
+    if (b.fuel + GLUTOFEN.load > GLUTOFEN.max) return { ok: false, reason: 'voll' };
+    if (this.stock.glutstein < GLUTOFEN.load) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Legt eine Ladung Glutstein aus dem Lager in den Glutofen. */
+  addFuel(x: number, y: number): FuelCheck {
+    const c = this.fuelStatus(x, y);
+    if (!c.ok) return c;
+    this.stock.glutstein -= GLUTOFEN.load;
+    this.at(x, y)!.fuel += GLUTOFEN.load;
     this.onChange?.();
     return c;
   }
@@ -405,23 +434,39 @@ export class Factory {
     }
   }
 
-  /** Kraftwerk: Dampf verteilen, Tempo-Bonus aus Angebot und Bedarf bestimmen, Kohle verbrennen. */
+  /** Kraftwerk: Dampf verteilen, Tempo-Bonus aus Angebot und Bedarf bestimmen, Kohle und Glutstein verbrennen. */
   private runPower() {
     // Bedarf aus dem letzten Takt: wer gearbeitet hat, braucht 1 MW
     const need = this.working;
     this.working = 0;
-    this.needPeak = Math.max(this.needPeak, need);
-    this.powerNeed = Math.max(this.powerNeed, need);
+    let oven: Building | null = null;
+    for (const b of this.byId.values()) if (b.kind === 'glutofen' && b.fuel > 0) oven = b;
+    // Brennt der Glutofen, darf jede Maschine mehr ziehen
+    const limit = oven ? GLUTOFEN.machineMw : 1;
+    this.needPeak = Math.max(this.needPeak, need * limit);
+    this.powerNeed = Math.max(this.powerNeed, need * limit);
     if (this.tickCount % NEED_WINDOW === 0) {
       this.powerNeed = this.needPeak;
       this.needPeak = 0;
     }
     this.steam = this.steamSupply((k) => k.inBuf.length > 0);
-    this.powerCap = this.steam.size * GENERATOR_MW;
-    this.powerBonus = this.powerCap === 0 ? 0 : POWER_BONUS * Math.min(1, this.powerCap / Math.max(1, need));
-    if (need === 0 || this.powerCap === 0) return;
+    const coalCap = this.steam.size * GENERATOR_MW;
+    this.powerCap = coalCap + (oven ? GLUTOFEN.mw : 0);
+    // Kohle deckt höchstens das erste MW je Maschine, der Glutofen den Rest
+    const n = Math.max(1, need), coal = Math.min(coalCap, n);
+    const glut = oven ? Math.min(GLUTOFEN.mw, n * limit - coal) : 0;
+    this.powerBonus = (POWER_BONUS * (coal + glut)) / n;
+    this.glutLoad = need === 0 ? 0 : glut;
+    if (oven && need > 0) {
+      oven.progress += glut; // in MW-Takten
+      if (oven.progress >= GLUTOFEN.mw * GLUTOFEN.stoneTicks) {
+        oven.progress -= GLUTOFEN.mw * GLUTOFEN.stoneTicks;
+        oven.fuel--;
+      }
+    }
+    if (need === 0 || coalCap === 0) return;
     // Verbrannt wird nur, was gebraucht wird, auf alle Dampfgeneratoren gleich verteilt
-    const share = Math.round((PROGRESS_SCALE / KESSEL_GENERATORS) * Math.min(1, need / this.powerCap));
+    const share = Math.round((PROGRESS_SCALE / KESSEL_GENERATORS) * Math.min(1, need / coalCap));
     for (const k of this.steam.values()) k.progress += share;
     for (const k of new Set(this.steam.values())) {
       if (k.progress < KESSEL_TICKS * PROGRESS_SCALE) continue;
@@ -467,7 +512,7 @@ export class Factory {
 
   /** Steht ein Kraftwerksteil? Dann zeigt die Basis den Strom an. */
   hasPowerPlant(): boolean {
-    for (const b of this.byId.values()) if (b.kind === 'kessel' || b.kind === 'generator') return true;
+    for (const b of this.byId.values()) if (b.kind === 'kessel' || b.kind === 'generator' || b.kind === 'glutofen') return true;
     return false;
   }
 
@@ -606,7 +651,7 @@ export class Factory {
   /** Setzt ein Gebäude ohne Prüfung und ohne Kosten (Start, Laden). */
   addBuilding(kind: Kind | 'aufzug', x: number, y: number, dir: Dir): Building {
     const size = kind === 'band' ? 1 : 2;
-    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0 };
+    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0, fuel: 0 };
     this.byId.set(b.id, b);
     this.forEachTile(b, (i) => { this.grid[i] = b.id; });
     return b;

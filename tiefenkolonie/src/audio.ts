@@ -165,6 +165,8 @@ export const audio = {
   install() {
     const wake = () => { if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {}); else ac(); };
     window.addEventListener('pointerdown', wake);
+    // am Handy erlaubt der Browser Töne erst beim Loslassen
+    window.addEventListener('pointerup', wake);
     window.addEventListener('keydown', (e) => {
       wake();
       if ((e.key === 'm' || e.key === 'M') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) audio.toggleMute();
