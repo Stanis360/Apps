@@ -3,7 +3,7 @@ import { craft, demolish, eat, interact, place, placeProblem } from './logic/act
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { swingTarget, update, type Input } from './logic/sim';
-import { clearGame, loadGame, loadProfile, saveGame, saveProfile } from './logic/save';
+import { clearGame, loadGame, loadProfile, recordEscape, saveGame, saveProfile, toolsFor } from './logic/save';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
 import { Renderer } from './render/renderer';
 import { Sound } from './audio';
@@ -22,7 +22,7 @@ const hud = new Hud(chooseSlot);
 let game: Game, world: World;
 let mode: 'menu' | 'play' | 'pause' | 'end' = 'menu';
 let building: BuildId | null = null;
-let savedAt = 0;
+let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
 
@@ -47,17 +47,20 @@ function play() {
   sound.start();
   sound.setQuiet(false);
 }
-function startNew() {
-  const n = newGame(0, freshSeed(), profile.plans);
+const fresh = (island: number) => newGame(island, freshSeed(), profile.plans, toolsFor(profile, island));
+function startNew(island: number) {
+  const n = fresh(island);
+  axeHintAt = -9;
   use(n.game, n.world);
   play();
+  if (island === 1) hud.toast(TEXT.arrive);
 }
 function menu() {
   mode = 'menu';
   $('hud').hidden = true;
   const saved = loadGame(store);
   if (saved) use(saved.game, saved.world);
-  else { const n = newGame(0, freshSeed(), profile.plans); use(n.game, n.world); }
+  else { const n = fresh(profile.reached); use(n.game, n.world); }
   showMenu(profile, saved ? play : null, startNew);
 }
 function pause() {
@@ -71,10 +74,7 @@ function pause() {
 function finish() {
   mode = 'end';
   clearGame(store);
-  if (game.phase === 'won') {
-    profile.escapes++;
-    profile.bestSeconds = Math.min(profile.bestSeconds ?? Infinity, game.time);
-  }
+  if (game.phase === 'won') recordEscape(profile, game);
   saveProfile(store, profile);
   $('hud').hidden = true;
   showEnd(game, profile, startNew, menu);
@@ -86,7 +86,7 @@ function handle(events: GameEvent[]) {
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
-      case 'night': hud.toast(TEXT.nightToast[Math.min(e.index, 2)], true); sound.setSea(1); break;
+      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1, world.island.def.frogs[e.index] > 0), true); sound.setSea(1); break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
@@ -94,6 +94,7 @@ function handle(events: GameEvent[]) {
         profile.plans = game.plans.filter((p) => p === 'wall' || p === 'trap');
         saveProfile(store, profile);
         break;
+      case 'needAxe': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needAxe); } break;
       case 'supplies': hud.toast(TEXT.supplies); break;
       case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
       case 'boatDamaged': hud.toast(TEXT.leak, true); break;
@@ -105,6 +106,7 @@ function handle(events: GameEvent[]) {
 
 function chooseSlot(s: Slot) {
   if (mode !== 'play') return;
+  if (s.tool === 'sling' && game.islandIndex === 0) return;
   if (s.tool) { building = null; handle(craft(game, s.tool)); return; }
   building = building === s.build ? null : s.build!;
 }
@@ -141,8 +143,8 @@ addEventListener('keydown', (e) => {
   if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab') e.preventDefault();
   keys.add(e.code);
   if (e.repeat) return;
-  const slot = /^(Digit|Numpad)([1-9])$/.exec(e.code);
-  if (slot) chooseSlot(SLOTS[Number(slot[2]) - 1]);
+  const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
+  if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]))!);
   else if (e.code === 'KeyE') handle(interact(game, world));
   else if (e.code === 'KeyF') handle(eat(game));
 });
@@ -179,6 +181,11 @@ function input(): Input {
     swing: false, aim: null,
   };
   const p = game.player;
+  if (on('KeyQ')) {
+    const at = renderer.toWorld(mouse.x, mouse.y);
+    i.sling = Math.atan2(at.y - p.y, at.x - p.x);
+    i.aim = i.sling;
+  }
   if (mouse.down && !building) {
     const at = renderer.toWorld(mouse.x, mouse.y);
     i.swing = true;

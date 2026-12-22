@@ -4,7 +4,7 @@ import { boatOf, demolish, eat, interact, interaction, place, placeProblem } fro
 import { clockAt, seaLevel } from '../src/logic/clock';
 import { tileHeight } from '../src/logic/island';
 import { IDLE, update } from '../src/logic/sim';
-import { loadGame, saveGame } from '../src/logic/save';
+import { loadGame, loadProfile, recordEscape, saveGame, toolsFor } from '../src/logic/save';
 import { mapChanged, newGame, type Crab, type Game, type World } from '../src/logic/state';
 
 let g: Game, w: World;
@@ -21,7 +21,7 @@ const calm = (seconds: number) => {
     update(g, w, IDLE, 0.05);
   }
 };
-const crab = (x: number, y: number): Crab => ({ id: g.nextId++, x, y, hp: 32, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
+const crab = (x: number, y: number): Crab => ({ id: g.nextId++, kind: 'crab', x, y, hp: 32, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
 const NIGHT = 181;
 
 beforeEach(() => {
@@ -29,7 +29,7 @@ beforeEach(() => {
   g.objects = [];
   mapChanged(w);
   g.player.x = 40.5; g.player.y = 40.5;
-  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9 };
+  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9, hardwood: 9 };
 });
 
 test('das Meer steigt nur nachts und bis über den Gipfel', () => {
@@ -94,7 +94,7 @@ test('eingemauert: Krabben brechen durch und beißen', () => {
 test('zerbissenes Boot bekommt ein Leck, behält aber alle Teile und lässt sich flicken', () => {
   place(g, w, 'boat', 42, 40);
   g.player.x = 41.6;
-  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1 };
+  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1, hardwood: 0 };
   expect(interact(g, w)).toEqual([{ type: 'boatStage', stage: 1 }]);
   g.items.wood = 5;
   interact(g, w);
@@ -168,4 +168,78 @@ test('Spielstand übersteht Speichern; Defektes wird ignoriert', () => {
   expect(loadGame(store)).toBeNull();
   data.set([...data.keys()][0], 'kaputt');
   expect(loadGame(store)).toBeNull();
+});
+
+const shooter = (x: number, y: number): Crab => ({ ...crab(x, y), kind: 'frog', hp: 26 });
+
+test('Frosch warnt, spuckt und trifft; eine Palisade fängt die Spucke ab', () => {
+  g.time = NIGHT; g.spawned = 99;
+  g.crabs = [shooter(45, 40.5)];
+  expect(run(0.5).some((e) => e.type === 'spit')).toBe(false);
+  const events = run(1.6);
+  expect(events.filter((e) => e.type === 'spit')).toHaveLength(1);
+  expect(g.player.health).toBeLessThan(95);
+  const health = g.player.health;
+  place(g, w, 'palisade', 42, 40);
+  run(2.6);
+  expect(g.player.health).toBeGreaterThanOrEqual(health);
+  expect(g.buildings[0].hp).toBeLessThan(80);
+});
+
+test('Froschspucke kann ein Boot leckschlagen, ohne es zu zerstören', () => {
+  place(g, w, 'boat', 42, 40);
+  g.player.x = 30; g.time = NIGHT; g.spawned = 99;
+  boatOf(g)!.hp = 3;
+  g.crabs = [shooter(47, 41)];
+  run(2.5);
+  expect(boatOf(g)).toMatchObject({ leak: true, hp: 0 });
+});
+
+test('Schleuder kostet einen Stein, trifft auf Entfernung und fliegt über eigene Mauern', () => {
+  const shoot = { dx: 0, dy: 0, swing: false, aim: null, sling: 0 };
+  g.time = NIGHT; g.spawned = 99;
+  g.crabs = [crab(46.5, 40.5)];
+  place(g, w, 'palisade', 42, 40);
+  update(g, w, shoot, 0.05);
+  expect(g.shots).toHaveLength(0);
+  g.tools.push('sling');
+  update(g, w, shoot, 0.05);
+  run(0.8);
+  expect(g.items.stone).toBe(199);
+  expect(g.crabs[0].hp).toBe(14);
+});
+
+test('Urwaldriesen fallen nur mit Axt', () => {
+  g.items.hardwood = 0;
+  g.objects = [{ id: 1, kind: 'giant', tx: 41, ty: 40, hits: 0, readyAt: 0, look: 0 }];
+  mapChanged(w);
+  const chop = { dx: 0, dy: 0, swing: true, aim: 0 };
+  expect(run(4, chop).some((e) => e.type === 'needAxe')).toBe(true);
+  expect(g.objects).toHaveLength(1);
+  g.tools.push('axe');
+  run(4, chop);
+  expect(g.items.hardwood).toBe(4);
+});
+
+test('nach der Flucht kommt das Werkzeug mit, das Material nicht; der Strand beginnt wieder leer', () => {
+  const p = loadProfile(null);
+  g.tools = ['axe', 'spear']; g.time = 600;
+  recordEscape(p, g);
+  expect(p).toMatchObject({ reached: 1, escapes: 1, bestSeconds: 600, tools: ['axe', 'spear'] });
+  const next = newGame(1, 5, p.plans, toolsFor(p, 1)).game;
+  expect(next.tools).toEqual(['axe', 'spear']);
+  expect(next.items.wood).toBe(0);
+  next.tools.push('sling');
+  expect(p.tools).toEqual(['axe', 'spear']);
+  expect(toolsFor(p, 0)).toEqual([]);
+});
+
+test('Spielstände und Profile aus der ersten Version laden weiter', () => {
+  const old = JSON.parse(JSON.stringify({ ...g, crabs: [{ ...crab(45, 40), kind: undefined }] }));
+  delete old.shots; delete old.slungAt; delete old.items.hardwood;
+  const store = (value: unknown) => ({ getItem: () => JSON.stringify(value), setItem: () => {}, removeItem: () => {} });
+  const back = loadGame(store(old))!.game;
+  expect(back).toMatchObject({ shots: [], items: { hardwood: 0 } });
+  expect(back.crabs[0].kind).toBe('crab');
+  expect(loadProfile(store({ plans: ['wall'], escapes: 2, bestSeconds: 700, muted: false }))).toMatchObject({ reached: 1, tools: [] });
 });

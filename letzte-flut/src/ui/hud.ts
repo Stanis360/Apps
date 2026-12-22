@@ -1,8 +1,8 @@
-import { BOAT_LEAK, BOAT_STAGES, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
+import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
 import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { heightAt } from '../logic/island';
-import type { Game, World } from '../logic/state';
+import { boatStages, type Game, type World } from '../logic/state';
 import { buildingSprite, itemSprite, toolSprite, type Sprite } from '../render/sprites';
 import { drawFlame } from '../render/figures';
 import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, STAGES, TEXT, TOOL } from '../texts/de';
@@ -18,12 +18,13 @@ function icon(s: Sprite, size = 80): HTMLCanvasElement {
   return c;
 }
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
-const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'wreck', 'berry', 'meat'];
+const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'wreck', 'berry', 'meat'];
 
 export type Slot = { key: number; tool: ToolId; build?: undefined } | { key: number; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
   ...TOOL_ORDER.map((tool, i) => ({ key: i + 1, tool })),
   ...BUILD_ORDER.map((build, i) => ({ key: i + 1 + TOOL_ORDER.length, build })),
+  { key: 0, tool: 'sling' },
 ];
 
 export class Hud {
@@ -39,7 +40,7 @@ export class Hud {
       const el = document.createElement('button');
       const cost = slot.tool ? TOOLS[slot.tool] : BUILDS[slot.build!].cost;
       const text = slot.tool ? TOOL[slot.tool] : BUILD[slot.build!];
-      el.className = 'platz' + (slot.build === BUILD_ORDER[0] ? ' bau-anfang' : '');
+      el.className = 'platz' + (slot.build === BUILD_ORDER[0] ? ' bau-anfang' : slot.tool === 'sling' ? ' bau-anfang' : '');
       el.setAttribute('aria-label', text.name);
       const key = document.createElement('kbd');
       key.textContent = String(slot.key);
@@ -86,7 +87,7 @@ export class Hud {
     last.textContent = `Nacht ${def.waves.length}: alles`;
     $('pegel').append(last, this.you);
     this.marks.push({ el: last, level: def.peak + 0.4, night: def.waves.length - 1 });
-    this.boatKey = '';
+    this.boatKey = 'neu';
     $('meldungen').textContent = '';
   }
 
@@ -103,12 +104,14 @@ export class Hud {
   private goal(g: Game, night: boolean): string {
     const boat = boatOf(g);
     if (boat?.leak) return GOAL.leak;
-    if (boat && boat.stage! >= BOAT_STAGES.length) return GOAL.sail;
+    if (boat && boat.stage! >= boatStages(g).length) return GOAL.sail;
     if (night) return GOAL.night;
     if (!g.tools.length && !boat) return g.items.wood < 3 ? GOAL.wood : GOAL.tool;
+    const jungle = g.islandIndex === 1;
+    if (jungle && !g.tools.includes('axe')) return GOAL.axe;
     if (!boat) return GOAL.boat;
-    if (boat.stage === 0) return GOAL.hull;
-    const parts = missing(boat).wreck ?? 0;
+    if (boat.stage === 0) return jungle ? GOAL.hullHard : GOAL.hull;
+    const parts = missing(g, boat).wreck ?? 0;
     if (parts > g.items.wreck) return g.drops.some((d) => d.item === 'wreck') ? GOAL.wreck : GOAL.protect;
     return GOAL.finish;
   }
@@ -145,9 +148,11 @@ export class Hud {
       if (s.value.data !== v) s.value.data = v;
     }
     this.stock.get('wreck')!.box.hidden = g.items.wreck === 0;
+    this.stock.get('hardwood')!.box.hidden = g.items.hardwood === 0 && g.islandIndex === 0;
     this.stock.get('meat')!.box.hidden = g.items.meat === 0;
 
     for (const { slot, el, costs } of this.slots) {
+      if (slot.tool === 'sling') el.hidden = g.islandIndex === 0 && !g.tools.includes('sling');
       const have = slot.tool ? g.tools.includes(slot.tool) : slot.build === 'boat' && !!boatOf(g);
       const locked = !!slot.build && !known(g, slot.build);
       const poor = !have && costs.some(([i, n]) => g.items[i] < n);
@@ -175,7 +180,7 @@ export class Hud {
       b.textContent = name;
       li.append(b);
       if (n < boat!.stage!) { li.className = 'fertig'; li.append('fertig'); return li; }
-      for (const [i, need] of list(BOAT_STAGES[n])) {
+      for (const [i, need] of list(boatStages(g)[n])) {
         const s = document.createElement('span'), have = n === boat!.stage ? (boat!.stock![i] ?? 0) + g.items[i] : 0;
         s.append(icon(itemSprite(i), 44), n === boat!.stage ? `${Math.min(have, need)}/${need}` : String(need));
         if (have >= need) s.className = 'da';

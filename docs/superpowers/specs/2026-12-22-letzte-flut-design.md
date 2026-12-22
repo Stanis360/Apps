@@ -30,6 +30,13 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 **Nicht dabei:** Mehrspieler, Geschichte, zweite Insel, Handy-Steuerung.
 **Darf nicht passieren:** unfaire Insel ohne genug Rohstoffe; festsitzen, weil das Wasser einen einschließt.
 
+## Zweite Insel: Dschungel (Auftrag von Stanis am 2026-12-22, Einzelheiten sind Vorschläge von Claude)
+- Größer als der Strand, vier Nächte, 10 bis 30 Angreifer je Nacht.
+- Neuer Rohstoff Hartholz von Urwaldriesen, dazu Dickicht als Hindernis.
+- Neue Kreatur Spuckfrosch (Fernkampf mit Vorwarnung), neues Werkzeug Schleuder als Antwort darauf.
+- **Mitnehmen:** alle Werkzeuge und Baupläne. Material bleibt zurück. Nach dem Tod beginnt die Insel mit dem mitgebrachten Werkzeug neu.
+- Danach: dritte Insel Vulkan.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

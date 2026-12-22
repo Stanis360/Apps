@@ -1,7 +1,7 @@
-import { BOAT_LEAK, BOAT_STAGES, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { tileHeight } from './island';
-import { mapChanged, type Building, type Game, type GameEvent, type World } from './state';
+import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
 
 const entries = (c: Cost) => Object.entries(c) as [Item, number][];
 export const canPay = (g: Game, cost: Cost) => entries(cost).every(([i, n]) => g.items[i] >= n);
@@ -93,8 +93,8 @@ export type Interaction =
   | { kind: 'relight'; id: number; cost: Cost; ready: boolean }
   | { kind: 'repair'; id: number; cost: Cost; ready: boolean };
 
-export const missing = (b: Building): Cost => {
-  const need = BOAT_STAGES[b.stage ?? 0] ?? {};
+export const missing = (g: Game, b: Building): Cost => {
+  const need = boatStages(g)[b.stage ?? 0] ?? {};
   const rest: Cost = {};
   for (const [i, n] of entries(need)) if (n > (b.stock?.[i] ?? 0)) rest[i] = n - (b.stock?.[i] ?? 0);
   return rest;
@@ -109,8 +109,8 @@ export function interaction(g: Game, w: World): Interaction | null {
   const boat = near.find((b) => b.kind === 'boat');
   if (boat) {
     if (boat.leak) return { kind: 'leak', id: boat.id, cost: BOAT_LEAK, ready: canPay(g, BOAT_LEAK) };
-    if (boat.stage! >= BOAT_STAGES.length) return { kind: 'sail' };
-    if (entries(missing(boat)).some(([i]) => g.items[i] > 0)) return { kind: 'deliver', ready: true };
+    if (boat.stage! >= boatStages(g).length) return { kind: 'sail' };
+    if (entries(missing(g, boat)).some(([i]) => g.items[i] > 0)) return { kind: 'deliver', ready: true };
   }
   const cold = near.find((b) => b.kind === 'fire' && b.out);
   if (cold && tileHeight(w.island.heights, cold.tx, cold.ty) > seaLevel(w.island.def, g.time)) {
@@ -151,12 +151,12 @@ export function interact(g: Game, w: World): GameEvent[] {
   }
   if (act.kind === 'deliver') {
     if (!boat || !act.ready) return [];
-    for (const [i, n] of entries(missing(boat))) {
+    for (const [i, n] of entries(missing(g, boat))) {
       const give = Math.min(n, g.items[i]);
       g.items[i] -= give;
       boat.stock![i] = (boat.stock![i] ?? 0) + give;
     }
-    if (entries(missing(boat)).length === 0) {
+    if (entries(missing(g, boat)).length === 0) {
       boat.stage!++;
       boat.stock = {};
       boat.hp = BUILDS.boat.hp;

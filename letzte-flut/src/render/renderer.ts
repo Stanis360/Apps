@@ -1,10 +1,10 @@
-import { BUILDS, CRAB, MAP, OBJECTS, PLAYER, type BuildId, type Item } from '../logic/balance';
+import { BUILDS, CRAB, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item } from '../logic/balance';
 import { boatOf, centerOf, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
-import { depthAt } from '../logic/sim';
+import { depthAt, hop } from '../logic/sim';
 import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
-import { drawCrab, drawFlame, drawPlayer } from './figures';
+import { drawCrab, drawFlame, drawFrog, drawPlayer } from './figures';
 import { buildingSprite, draw, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { makeTerrain, type Terrain } from './terrain';
 import { Water } from './water';
@@ -71,7 +71,8 @@ export class Renderer {
       } else if (e.type === 'felled') this.burst(e.x, e.y - 0.6, ['#4f9a50', '#7dbb58', '#c69355'], 18, 1.7);
       else if (e.type === 'broken') { this.burst(e.x, e.y, ['#c69355', '#8a5a34', '#b7b8b1'], 16, 1.4); this.shake = 0.25; }
       else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
-      else if (e.type === 'crabDead') this.burst(e.x, e.y, ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      else if (e.type === 'splat') this.burst(e.x, e.y, ['#d66ad0', '#8d3f9c'], 9, 0.9);
       else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
       else if (e.type === 'boatDamaged') this.shake = 0.5;
     }
@@ -93,7 +94,7 @@ export class Renderer {
     c.fillStyle = '#567a70';
     c.fillRect(0, 0, W, H);
     c.drawImage(this.terrain.image, X(0), Y(0), MAP * u, MAP * u);
-    this.water.draw(c, this.terrain.fine, sea, clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99, this.calm ? 0 : time, view, X, Y, u);
+    this.water.draw(c, this.terrain.fine, sea, clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99, this.calm ? 0 : time, view, X, Y, u, def.look === 'jungle');
 
     const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
     const list: [number, () => void][] = [];
@@ -104,7 +105,10 @@ export class Renderer {
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${o.tx},${o.ty}`) ?? 0) * 70) * 0.05;
       const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time);
-      const big = (o.kind === 'palm' || o.kind === 'tree') && Math.abs(p.x - x) < 0.95 && p.y < y && p.y > y - 1.7;
+      const giant = o.kind === 'giant';
+      // Bäume werden durchsichtig, wenn jemand dahinter steht.
+      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
+      const big = (giant || o.kind === 'palm' || o.kind === 'tree') && (behind(p) || g.crabs.some(behind));
       list.push([y, () => {
         c.globalAlpha = big ? 0.55 : 1;
         draw(c, s, X(x + jx), Y(y + 0.2), u * (o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05), o.look * 10 % 1 > 0.5);
@@ -138,13 +142,27 @@ export class Renderer {
     }
     for (const k of g.crabs) {
       if (!seen(k.x, k.y)) continue;
+      if (k.kind === 'frog') {
+        const warn = k.biteAt - time, sits = warn > 0 && Math.hypot(p.x - k.x, p.y - k.y) < FROG.rangePlayer;
+        list.push([k.y, () => drawFrog(c, X(k.x), Y(k.y + 0.1), u, {
+          angle: k.angle, hurt: time - k.hurtAt < 0.12, puff: warn > 0 && warn < FROG.warnSeconds ? 1 - warn / FROG.warnSeconds : 0,
+          air: sits ? 0 : hop(time, k.id) * 2.4, depth: depthAt(g, w, k.x, k.y), health: k.hp / FROG.hp,
+        })]);
+        continue;
+      }
       list.push([k.y, () => drawCrab(c, X(k.x), Y(k.y + 0.1), u, {
         angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
         depth: depthAt(g, w, k.x, k.y), health: k.hp / CRAB.hp, id: k.id,
       })]);
     }
+    for (const s of g.shots) if (seen(s.x, s.y)) list.push([s.y, () => {
+      const own = s.from === 'player', x = X(s.x), y = Y(s.y - 0.4);
+      c.fillStyle = 'rgba(18,40,48,.3)'; c.beginPath(); c.ellipse(x, Y(s.y + 0.1), u * 0.12, u * 0.06, 0, 0, 7); c.fill();
+      c.fillStyle = own ? '#7d8286' : '#8d3f9c'; c.beginPath(); c.arc(x, y, u * (own ? 0.11 : 0.17), 0, 7); c.fill();
+      c.fillStyle = own ? '#c2c4bd' : '#e58ae0'; c.beginPath(); c.arc(x - u * 0.03, y - u * 0.04, u * (own ? 0.06 : 0.09), 0, 7); c.fill();
+    }]);
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
-    const tool = g.tools.includes('spear') && (target || !g.tools.includes('axe')) ? 'spear' : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
+    const tool = time - g.slungAt < 0.35 ? 'sling' : g.tools.includes('spear') && (target || !g.tools.includes('axe')) ? 'spear' : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
     list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
       facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
@@ -247,10 +265,12 @@ export class Renderer {
     for (const b of g.buildings) if (b.kind === 'fire' && !b.out) hole(b.tx + 0.5, b.ty + 0.4, 6.4, 0.95);
     c.drawImage(this.dark, 0, 0, W, H);
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
-    c.fillStyle = `rgba(255,214,110,${dusk * 0.9})`;
+    const eyes = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})` };
     for (const q of g.crabs) for (const s of [-1, 1]) {
+      const wide = q.kind === 'frog' ? 0.19 : 0.125;
+      c.fillStyle = eyes[q.kind];
       c.beginPath();
-      c.arc(X(q.x + s * 0.125 + Math.cos(q.angle) * 0.1), Y(q.y - 0.37 + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);
+      c.arc(X(q.x + s * wide + Math.cos(q.angle) * 0.1), Y(q.y - 0.37 + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);
       c.fill();
     }
   }

@@ -1,5 +1,5 @@
 import { MAP, OBJECTS, type ObjectKind } from './balance';
-import type { IslandDef } from './islands';
+import type { ChestContent, IslandDef } from './islands';
 import { makeRng } from './rng';
 
 export interface Island {
@@ -20,7 +20,7 @@ export interface MapObject {
   readyAt: number;
   /** Aussehen, 0 bis 1. */
   look: number;
-  holds?: 'wall' | 'trap' | 'supplies';
+  holds?: ChestContent;
 }
 
 const N = MAP + 1;
@@ -47,7 +47,7 @@ export function makeHeights(def: IslandDef, seed: number): Float32Array {
   for (let y = 0; y < N; y++) {
     for (let x = 0; x < N; x++) {
       const dx = x - MAP / 2, dy = y - MAP / 2;
-      const d = Math.hypot(dx, dy) / def.radius + coarse(x, y) * 0.17;
+      const d = Math.hypot(dx, dy) / def.radius + coarse(x, y) * def.rough;
       const base = d < 0 ? def.peak : def.peak * (1 - Math.pow(d, 1.25));
       const h = base + fine(x, y) * 0.55;
       heights[y * N + x] = Math.max(-6, Math.min(def.peak, h));
@@ -107,18 +107,20 @@ export function makeIsland(def: IslandDef, seed: number): { island: Island; obje
     }
   };
 
-  // Drei Kisten: eine tief unten (die erste Flut holt sie), eine in der Mitte, eine oben.
-  const bands: [number, number, 'wall' | 'trap' | 'supplies'][] = [[sea + 0.4, def.seaLevels[1], 'trap'], [3, 4.6, 'supplies'], [6, def.peak, 'wall']];
-  for (const [lo, hi, holds] of bands) {
+  // Eine Kiste liegt immer tief unten: Die erste Flut holt sie.
+  for (const [lo, hi, holds] of def.chests) {
     const options = land.filter((t) => t.h >= lo && t.h < hi && Math.hypot(t.tx - start.x, t.ty - start.y) > 9);
     const pool = options.length ? options : land;
-    const t = pool[Math.floor(rng() * pool.length)];
+    let t = pool[Math.floor(rng() * pool.length)];
+    while (used.has(t.ty * MAP + t.tx)) t = land[Math.floor(rng() * land.length)];
     put('chest', t.tx, t.ty).holds = holds;
   }
   const c = def.counts;
+  scatter(c.giant, (h) => (h < 3 ? 0.12 : 1), () => 'giant');
   scatter(c.tree, (h) => (h < 2.3 ? 0.4 : h < 6.5 ? 1 : 0.25), (h) => (h < 2.7 ? 'palm' : 'tree'));
   scatter(c.rock, (h) => (h < 2.5 ? 0.3 : h < 5.5 ? 0.35 : 1), () => 'rock');
   scatter(c.fiber, (h) => (h < 1.8 ? 0.2 : h < 6 ? 1 : 0.2), () => 'fiber');
   scatter(c.berry, (h) => (h < 2 ? 0.05 : h < 6 ? 1 : 0.3), () => 'berry');
+  scatter(c.thicket, (h) => (h < 2 ? 0.15 : 1), () => 'thicket');
   return { island: { def, seed, heights }, objects, start };
 }

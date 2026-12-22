@@ -99,7 +99,42 @@ try {
   check(await page.isVisible('text=Du bist entkommen!'), 'Ablegen und gewinnen');
   await shot('5-ende');
   await page.click('text=Zur nächsten Insel');
-  check((await S(() => window.spiel.mode)) === 'play', 'Nächste Runde startet');
+  check(await S(() => window.spiel.mode === 'play' && window.spiel.game.islandIndex === 1), 'Weiter zur Dschungelinsel');
+  check(await S(() => window.spiel.game.tools.join() === 'axe,pick,spear' && window.spiel.game.items.wood === 0), 'Werkzeug kommt mit, Material nicht');
+  await page.waitForTimeout(600);
+  check((await page.locator('#boot li').count()) === 0, 'Die Bootsliste der alten Insel ist weg');
+  await shot('6-dschungel');
+  await S(() => { Object.assign(window.spiel.game.items, { wood: 60, stone: 40, fiber: 60, hardwood: 14 }); });
+  await page.keyboard.press('0');
+  check(await S(() => window.spiel.game.tools.includes('sling')), 'Schleuder mit Taste 0');
+  // Lager auf dem Berg neben einem Urwaldriesen, nachts mit Fröschen.
+  await S(() => {
+    const { game: g, world: w } = window.spiel, o = g.objects.filter((q) => q.kind === 'giant').sort((a, b) => Math.hypot(a.tx - 40, a.ty - 40) - Math.hypot(b.tx - 40, b.ty - 40))[0];
+    g.objects = g.objects.filter((q) => q === o || Math.abs(q.tx - o.tx - 4) > 3 || Math.abs(q.ty - o.ty) > 2);
+    w.tiles = undefined; w.field = undefined;
+    g.player.x = o.tx + 3.5; g.player.y = o.ty + 0.5;
+    g.buildings.push({ id: 5, kind: 'fire', tx: o.tx + 2, ty: o.ty + 1, hp: 60 }, { id: 6, kind: 'boat', tx: o.tx + 3, ty: o.ty - 3, hp: 220, stage: 1, stock: {} });
+    g.time = 215; g.spawned = 99;
+    g.crabs = [0, 1, 2].map((i) => ({ id: 70 + i, kind: i === 1 ? 'crab' : 'frog', x: g.player.x + 4 + i * 0.4, y: g.player.y - 1 + i, hp: 26, biteAt: 0, angle: 3, hurtAt: -9, leaving: false }));
+  });
+  await page.waitForTimeout(1050);
+  await shot('7-froesche');
+  const frog = await S(() => { const c = window.spiel.game.crabs.find((q) => q.kind === 'frog'); return { x: c.x, y: c.y, n: window.spiel.game.kills }; });
+  for (let i = 0; i < 6 && (await S(() => window.spiel.game.kills)) === frog.n; i++) {
+    const c = await S(() => window.spiel.game.crabs.find((q) => q.kind === 'frog'));
+    if (!c) break;
+    await at(c.x, c.y); await page.keyboard.down('q'); await page.waitForTimeout(700); await page.keyboard.up('q');
+  }
+  check((await S(() => window.spiel.game.kills)) > frog.n, 'Mit Q einen Angreifer treffen und besiegen');
+  await S(() => { const g = window.spiel.game; g.crabs = []; g.shots = []; g.player.health = 1; g.player.hunger = 0; });
+  await page.waitForTimeout(1200);
+  check(await page.isVisible('text=Untergegangen'), 'Verlieren im Dschungel');
+  await page.click('text=Noch einmal');
+  check(await S(() => window.spiel.game.islandIndex === 1 && window.spiel.game.tools.join() === 'axe,pick,spear'), 'Neustart im Dschungel mit dem mitgebrachten Werkzeug');
+  await page.keyboard.press('Escape');
+  await page.click('text=Zum Menü');
+  check(await page.isVisible('text=Neue Strandinsel') && await page.isVisible('text=Neue Dschungelinsel'), 'Im Menü sind beide Inseln wählbar');
+  await shot('8-menue');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

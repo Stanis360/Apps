@@ -25,7 +25,7 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   }
   const tool = () => {
     const wide = p.swing >= 0 ? (p.swing < 0.35 ? -1.3 + p.swing * 6 : 0.8 - (p.swing - 0.35) * 1.2) : 0.5;
-    const a = p.facing + (p.tool === 'spear' ? 0 : wide * (fx < 0 ? -1 : 1));
+    const a = p.facing + ((p.tool === 'spear' || p.tool === 'sling') ? 0 : wide * (fx < 0 ? -1 : 1));
     const reach = p.tool === 'spear' ? 9 + (p.swing >= 0 ? Math.sin(p.swing * Math.PI) * 13 : 0) : 11;
     const hx = Math.cos(a) * reach, hy = Math.sin(a) * reach * 0.75 - 13;
     c.strokeStyle = skin; c.lineWidth = 4; c.lineCap = 'round';
@@ -118,6 +118,39 @@ export function drawFlame(c: Ctx, x: number, y: number, unit: number, time: numb
     c.quadraticCurveTo(0, 7, -w, 3);
     c.fillStyle = col;
     c.fill();
+  }
+  c.restore();
+}
+
+/** puff läuft vor dem Spucken von 0 bis 1: Die Kehle bläht sich auf. air ist die Sprunghöhe. */
+export function drawFrog(c: Ctx, x: number, y: number, unit: number, o: { angle: number; hurt: boolean; puff: number; air: number; depth: number; health: number }) {
+  const k = unit / U, fx = Math.cos(o.angle), fy = Math.sin(o.angle);
+  const col = o.hurt ? '#fffbe0' : '#a9c934', dark = o.hurt ? '#efe7b0' : '#5b7a1f', spot = o.hurt ? '#fff' : '#6a3a86';
+  c.save();
+  c.translate(x, y);
+  c.scale(k, k);
+  if (o.depth < 0.35) oval(c, 1, 4, 13 - o.air * 0.25, 5 - o.air * 0.1, 'rgba(18,40,48,.32)');
+  c.translate(0, -o.air);
+  for (const s of [-1, 1]) {
+    oval(c, s * 10, 1 + o.air * 0.3, 5, 4, dark, s * 0.5);
+    poly(c, [s * 9, 3 + o.air * 0.3, s * 16, 5 + o.air * 0.5, s * 8, 6 + o.air * 0.5], dark);
+  }
+  oval(c, 0, -3, 11.5, 8.5, dark);
+  oval(c, 0, -5, 11.5, 8, col);
+  for (const [dx, dy, r] of [[-6, -6, 2.2], [1, -9, 1.8], [7, -5, 2], [-1, -4, 1.4]]) oval(c, dx - fx * 2, dy - fy, r, r * 0.8, spot);
+  if (fy > -0.4) {
+    const r = 4 + o.puff * 4.5;
+    oval(c, fx * 5, -1 + fy * 2, r, r * 0.8, o.puff > 0 ? '#d66ad0' : '#e6e59a');
+    c.beginPath(); c.moveTo(fx * 5 - 5, -4 + fy * 2); c.quadraticCurveTo(fx * 5, -2 + fy * 2, fx * 5 + 5, -4 + fy * 2); c.strokeStyle = dark; c.lineWidth = 1.4; c.stroke();
+  }
+  for (const s of [-1, 1]) {
+    oval(c, s * 6 + fx * 2, -12 + fy, 4, 4, dark);
+    oval(c, s * 6 + fx * 2.6, -12.4 + fy, 3, 3, '#fff8e4');
+    oval(c, s * 6 + fx * 3.6, -12.2 + fy * 1.8, 1.7, 1.3, '#241b2b');
+  }
+  if (o.health < 1) {
+    c.fillStyle = 'rgba(16,32,40,.7)'; c.fillRect(-11, -25, 22, 3.6);
+    c.fillStyle = '#ffd66e'; c.fillRect(-10.4, -24.4, 20.8 * o.health, 2.4);
   }
   c.restore();
 }

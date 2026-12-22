@@ -1,4 +1,4 @@
-import type { BuildId, Item, ToolId } from './balance';
+import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
 import { ISLANDS } from './islands';
 
@@ -12,7 +12,11 @@ export interface Building {
   readyAt?: number; out?: boolean;
 }
 
-export interface Crab { id: number; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean }
+export type CreatureKind = 'crab' | 'frog';
+/** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
+export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean }
+
+export interface Shot { id: number; from: 'player' | 'frog'; x: number; y: number; vx: number; vy: number; left: number }
 
 export type Phase = 'playing' | 'won' | 'lost';
 export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger';
@@ -31,6 +35,9 @@ export interface Game {
   objects: MapObject[];
   buildings: Building[];
   crabs: Crab[];
+  shots: Shot[];
+  /** Zeitpunkt des letzten Steinwurfs. */
+  slungAt: number;
   drops: { id: number; x: number; y: number; item: Item }[];
   spawned: number;
   kills: number;
@@ -56,22 +63,25 @@ export type GameEvent =
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }
   | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'crafted' }
-  | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number }
+  | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
+  | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needAxe' }
   | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' }
   | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
   | { type: 'night'; index: number } | { type: 'day'; index: number }
   | { type: 'fireOut' } | { type: 'end' };
 
-export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []): { game: Game; world: World } {
+export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = []): { game: Game; world: World } {
   const { island, objects, start } = makeIsland(ISLANDS[islandIndex], seed);
   return {
     world: { island },
     game: {
       islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, phase: 'playing',
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
-      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0 },
-      tools: [], plans: [...plans], objects, buildings: [], crabs: [], drops: [],
+      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0 },
+      tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], slungAt: -9, drops: [],
       spawned: 0, kills: 0, nextId: 10000,
     },
   };
 }
+
+export const boatStages = (g: Game): Cost[] => ISLANDS[g.islandIndex].boat;

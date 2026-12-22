@@ -100,6 +100,49 @@ function tree(c: Ctx, v: number) {
   for (const [x, y] of [[8, -30], [-14, -26], [2, -20]]) oval(c, x, y, 2.2, 1.5, '#4f9a50');
 }
 
+function giant(c: Ctx, v: number) {
+  shadow(c, 8, 2, 34, 11);
+  for (const [x, y] of [[-24, 5], [-13, 9], [14, 9], [25, 4]]) poly(c, [x * 0.2, -26, x * 0.5, -6, x, y, x * 0.72, y + 1, x * 0.1, 2], '#54382a');
+  poly(c, [-9, 6, -7, -62, 8, -62, 11, 6], '#6e4a34');
+  poly(c, [2, 6, 2, -62, 8, -62, 11, 6], '#51352a');
+  for (const x of [-4, 0, 5]) line(c, [x, -2, x * 0.8, -26, x, -52], 'rgba(40,24,20,.35)', 1.2);
+  const crown = (x: number, y: number, rx: number, ry: number, col: string) => {
+    c.beginPath();
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * 6.283 + v * 0.7;
+      c.moveTo(x + Math.cos(a) * rx * 0.75 + rx * 0.33, y + Math.sin(a) * ry * 0.7);
+      c.arc(x + Math.cos(a) * rx * 0.75, y + Math.sin(a) * ry * 0.7, rx * 0.33, 0, 7);
+    }
+    c.ellipse(x, y, rx * 0.8, ry * 0.8, 0, 0, 7);
+    c.fillStyle = col;
+    c.fill();
+  };
+  crown(0, -66, 41, 20, '#12463c');
+  crown(-3, -74, 36, 18, '#1c6148');
+  crown(-8, -82, 27, 13, '#2f8152');
+  crown(-13, -88, 14, 7, '#62aa57');
+  for (const [x, y, l] of [[-29, -58, 24], [-18, -52, 15], [21, -55, 28], [32, -60, 16]]) {
+    c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 3, y + l * 0.5, x - 1, y + l);
+    c.strokeStyle = '#2f8152'; c.lineWidth = 1.8; c.stroke();
+    oval(c, x - 1, y + l, 2.2, 3, v % 2 ? '#f07fa0' : '#f2b64a');
+  }
+}
+
+function thicket(c: Ctx, v: number) {
+  shadow(c, 2, 5, 18, 6);
+  const frond = (a: number, len: number, col: string, rib: string) => {
+    c.save(); c.translate(0, 2); c.rotate(a);
+    c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-7, -len * 0.55, 0, -len); c.quadraticCurveTo(7, -len * 0.55, 0, 0);
+    c.fillStyle = col; c.fill();
+    line(c, [0, -2, 0, -len * 0.86], rib, 1);
+    c.restore();
+  };
+  for (const a of [-1.35, 1.35, -0.45, 0.5]) frond(a, 24, '#175244', '#0f3d35');
+  for (const a of [-0.95, 0.9, 0.05]) frond(a, 25 + v * 2, '#24764f', '#175244');
+  for (const a of [-0.6, 0.35]) frond(a, 20, '#58a653', '#2f8152');
+  if (v === 1) for (const [x, y] of [[-6, -13], [8, -9]]) { oval(c, x, y, 3.4, 3, '#f07fa0'); oval(c, x, y, 1.2, 1.1, '#ffe58a'); }
+}
+
 function rock(c: Ctx, v: number, damage: number) {
   shadow(c, 4, 3, 17, 6);
   const p = [
@@ -243,6 +286,8 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
   switch (kind) {
     case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v));
     case 'tree': return sprite(`tree${v}`, 64, 72, 32, 62, (c) => tree(c, v));
+    case 'giant': return sprite(`giant${v}`, 100, 122, 50, 106, (c) => giant(c, v));
+    case 'thicket': return sprite(`thicket${v}`, 60, 46, 30, 34, (c) => thicket(c, v));
     case 'rock': { const d = damage > 0.5 ? 0.6 : damage > 0 ? 0.3 : 0; return sprite(`rock${v}${d}`, 44, 36, 22, 24, (c) => rock(c, v, d)); }
     case 'fiber': return sprite(`fiber${v}`, 36, 36, 18, 28, (c) => fiber(c, v));
     case 'berry': return sprite(`berry${full}`, 40, 36, 20, 26, (c) => berry(c, full));
@@ -276,6 +321,14 @@ export function toolSprite(tool: ToolId): Sprite {
       line(c, [3, -7, 7, -3], '#e8d48a', 3);
       return;
     }
+    if (tool === 'sling') {
+      line(c, [0, 13, 0, 2], '#6b4528', 4.4);
+      line(c, [0, 3, -8, -9], '#8a5a34', 4);
+      line(c, [0, 3, 8, -9], '#8a5a34', 4);
+      c.beginPath(); c.moveTo(-8, -9); c.quadraticCurveTo(0, 3, 8, -9); c.strokeStyle = '#e8d48a'; c.lineWidth = 1.8; c.stroke();
+      oval(c, 0, -3.4, 3.4, 3, '#b7b8b1');
+      return;
+    }
     handle(c);
     if (tool === 'axe') { poly(c, [1, -9, 7, -14, 14, -5, 9, 0, 4, -3], '#9aa3a8'); poly(c, [7, -14, 14, -5, 12, -4, 5, -12], '#d5d9d6'); }
     else { c.beginPath(); c.moveTo(-6, -11); c.quadraticCurveTo(9, -14, 12, 6); c.quadraticCurveTo(5, -4, -6, -11); c.fillStyle = '#b3babc'; c.fill(); }
@@ -292,6 +345,11 @@ export function itemSprite(item: Item): Sprite {
         poly(c, [-9, -4, 9, -4, 9, 4, -9, 4], '#9b6a3c'); oval(c, 9, 0, 2.6, 4, '#e2b678'); oval(c, 9, 0, 1.2, 2, '#b98548'); oval(c, -9, 0, 2, 4, '#9b6a3c');
         c.restore();
       }
+    } else if (item === 'hardwood') {
+      c.save(); c.rotate(-0.35);
+      poly(c, [-11, -7, 9, -7, 9, 7, -11, 7], '#6d2f2a'); poly(c, [-11, -7, 9, -7, 9, -3, -11, -3], '#8f4437');
+      oval(c, 9, 0, 4, 7, '#e09a72'); oval(c, 9, 0, 2.4, 4.4, '#b9643f'); oval(c, 9, 0, 1, 1.8, '#e09a72');
+      c.restore();
     } else if (item === 'stone') {
       poly(c, [-11, 7, -9, -4, 0, -9, 9, -4, 11, 6, 0, 10], '#7d8286'); poly(c, [-9, -4, 0, -9, 9, -4, 1, 0], '#c2c4bd'); poly(c, [1, 0, 9, -4, 11, 6, 0, 10], '#5d6570');
     } else if (item === 'fiber') {

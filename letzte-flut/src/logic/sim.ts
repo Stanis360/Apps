@@ -1,12 +1,12 @@
-import { BERRY_REGROW, BOAT_STAGES, CRAB, DAMAGE, DEEP, MAP, OBJECTS, PLAYER, REACH, TRAP, WRECK_TOTAL, type Cost } from './balance';
+import { BERRY_REGROW, CRAB, DAMAGE, DEEP, FROG, MAP, OBJECTS, PLAYER, REACH, SLING, TRAP, type Cost } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, nearFire } from './actions';
 import { clockAt, seaLevel, totalSeconds } from './clock';
 import { heightAt, tileHeight } from './island';
 import { flowField, tilesOf } from './path';
 import { nextRandom } from './rng';
-import { mapChanged, type Crab, type Game, type GameEvent, type LossCause, type World } from './state';
+import { boatStages, mapChanged, type Building, type Crab, type Game, type GameEvent, type LossCause, type World } from './state';
 
-export interface Input { dx: number; dy: number; swing: boolean; aim: number | null }
+export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null }
 export const IDLE: Input = { dx: 0, dy: 0, swing: false, aim: null };
 
 const random = (g: Game) => {
@@ -103,6 +103,10 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   if (!object) return;
   const def = OBJECTS[object.kind];
   const x = object.tx + 0.5, y = object.ty + 0.5;
+  if (def.needsTool && !g.tools.includes(def.tool!)) {
+    out.push({ type: 'needAxe' }, { type: 'hit', x, y, what: 'wood' });
+    return;
+  }
   object.hits++;
   out.push({ type: 'hit', x, y, what: object.kind === 'rock' ? 'stone' : def.solid ? 'wood' : 'plant' });
   const need = def.tool && g.tools.includes(def.tool) ? def.toolHits! : def.hits;
@@ -114,7 +118,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     object.readyAt = g.time + BERRY_REGROW;
     return;
   }
-  if (object.kind === 'palm' || object.kind === 'tree') out.push({ type: 'felled', x, y });
+  if (object.kind === 'palm' || object.kind === 'tree' || object.kind === 'giant') out.push({ type: 'felled', x, y });
   g.objects = g.objects.filter((o) => o !== object);
   mapChanged(w);
 }
@@ -125,8 +129,8 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[]) {
   c.hurtAt = g.time;
   if (c.hp > 0) return;
   g.kills++;
-  out.push({ type: 'crabDead', x: c.x, y: c.y });
-  if (random(g) < CRAB.meatChance) g.drops.push({ id: g.nextId++, x: c.x, y: c.y, item: 'meat' });
+  out.push({ type: 'crabDead', x: c.x, y: c.y, kind: c.kind });
+  if (random(g) < (c.kind === 'frog' ? FROG : CRAB).meatChance) g.drops.push({ id: g.nextId++, x: c.x, y: c.y, item: 'meat' });
 }
 
 function needs(g: Game, dt: number, out: GameEvent[]) {
@@ -165,9 +169,9 @@ function flood(g: Game, w: World, out: GameEvent[]) {
 function washAshore(g: Game, w: World, out: GameEvent[]) {
   const def = w.island.def, c = clockAt(def, g.time);
   const boat = boatOf(g);
-  const used = boat ? BOAT_STAGES.slice(0, boat.stage).reduce((n, s) => n + (s.wreck ?? 0), boat.stock?.wreck ?? 0) : 0;
+  const used = boat ? boatStages(g).slice(0, boat.stage).reduce((n, s) => n + (s.wreck ?? 0), boat.stock?.wreck ?? 0) : 0;
   g.drops = g.drops.filter((d) => d.item !== 'wreck');
-  const count = (WRECK_TOTAL[c.day - 1] ?? 0) - used - g.items.wreck;
+  const count = (def.wreck[c.day - 1] ?? 0) - used - g.items.wreck;
   const sea = seaLevel(def, g.time), { solid, barrier } = tilesOf(g, w);
   const shore: number[] = [];
   for (let i = 0; i < MAP * MAP; i++) {
@@ -201,7 +205,9 @@ function spawnCrabs(g: Game, w: World) {
     const x = target.x + Math.cos(a) * r, y = target.y + Math.sin(a) * r;
     const d = depthAt(g, w, x, y);
     if (x < 1 || y < 1 || x > MAP - 1 || y > MAP - 1 || d < 0.3 || d > 2.2 || Math.hypot(x - g.player.x, y - g.player.y) < 8) continue;
-    g.crabs.push({ id: g.nextId++, x, y, hp: CRAB.hp, biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
+    const n = def.waves[c.day], f = def.frogs[c.day], i = g.spawned;
+    const kind = Math.floor(((i + 1) * f) / n) > Math.floor((i * f) / n) ? 'frog' : 'crab';
+    g.crabs.push({ id: g.nextId++, kind, x, y, hp: kind === 'frog' ? FROG.hp : CRAB.hp, biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
     g.spawned++;
     return;
   }
@@ -228,7 +234,8 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       ay = heightAt(h, c.x, c.y - 1) - heightAt(h, c.x, c.y + 1);
       if (Math.abs(ax) + Math.abs(ay) < 0.01) ax = 1;
     } else {
-      const canBite = toPlayer < PLAYER.radius + CRAB.radius + 0.25;
+      const spitAt = c.kind === 'frog' ? spitTarget(g, c, boat) : null;
+      const canBite = c.kind === 'crab' && toPlayer < PLAYER.radius + CRAB.radius + 0.25;
       const tx = Math.floor(c.x), ty = Math.floor(c.y);
       let best = field[ty * MAP + tx] ?? Infinity, goal: [number, number] | null = null;
       for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
@@ -240,7 +247,15 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       const wall = goal && barrier.get(goal[1] * MAP + goal[0]);
       const atBoat = boat && distanceTo(boat, c.x, c.y) < CRAB.radius + 0.25 ? boat : undefined;
       const victim = canBite ? null : (wall && !wall.leak && distanceTo(wall, c.x, c.y) < CRAB.radius + 0.25 ? wall : atBoat);
-      if (canBite || victim) {
+      if (spitAt) {
+        c.angle = Math.atan2(spitAt.y - c.y, spitAt.x - c.x);
+        if (c.biteAt < g.time - 1) c.biteAt = g.time + FROG.warnSeconds;
+        else if (g.time >= c.biteAt) {
+          c.biteAt = g.time + FROG.spitSeconds;
+          g.shots.push({ id: g.nextId++, from: 'frog', x: c.x, y: c.y, vx: Math.cos(c.angle) * FROG.spitSpeed, vy: Math.sin(c.angle) * FROG.spitSpeed, left: 1.3 });
+          out.push({ type: 'spit', x: c.x, y: c.y });
+        }
+      } else if (canBite || victim) {
         const t = victim ? centerOf(victim) : p;
         c.angle = Math.atan2(t.y - c.y, t.x - c.x);
         if (g.time >= c.biteAt) {
@@ -263,7 +278,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
     const len = Math.hypot(ax, ay);
     if (len > 0) {
       const slow = fires.some((f) => distanceTo(f, c.x, c.y) < CRAB.fireRange) ? CRAB.fireSlow : 1;
-      const v = (CRAB.speed * slow * (c.leaving ? 1.6 : 1) * dt) / len;
+      const v = ((c.kind === 'frog' ? FROG.speed * hop(g.time, c.id) : CRAB.speed) * slow * (c.leaving ? 1.6 : 1) * dt) / len;
       slide(c, ax * v, ay * v, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
       c.angle = Math.atan2(ay, ax);
     }
@@ -281,10 +296,65 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
     }
   }
   g.crabs = g.crabs.filter((c) => c.hp > 0 && !(c.leaving && depthAt(g, w, c.x, c.y) > 0.9));
+}
+
+/** Frösche springen: kurz sitzen, dann ein Satz. Im Mittel bleibt das Tempo gleich. */
+export const hop = (time: number, id: number) => Math.max(0, Math.sin(time * 7 + id)) * Math.PI;
+
+/** Wen ein Frosch von hier aus anspuckt: den Spieler zuerst, sonst das Boot. */
+function spitTarget(g: Game, c: Crab, boat?: Building): { x: number; y: number } | null {
+  if (Math.hypot(g.player.x - c.x, g.player.y - c.y) < FROG.rangePlayer) return g.player;
+  return boat && distanceTo(boat, c.x, c.y) < FROG.rangeBoat ? centerOf(boat) : null;
+}
+
+function sling(g: Game, angle: number, out: GameEvent[]) {
+  if (!g.tools.includes('sling') || g.items.stone < 1 || g.time - g.slungAt < SLING.seconds) return;
+  g.slungAt = g.time;
+  g.items.stone--;
+  g.shots.push({ id: g.nextId++, from: 'player', x: g.player.x, y: g.player.y, vx: Math.cos(angle) * SLING.speed, vy: Math.sin(angle) * SLING.speed, left: SLING.range / SLING.speed });
+  out.push({ type: 'sling' });
+}
+
+/** Eigene Steine fliegen über Bauwerke hinweg, Froschspucke bleibt an ihnen hängen. */
+function moveShots(g: Game, w: World, dt: number, out: GameEvent[]) {
+  if (!g.shots.length) return;
+  const { solid, barrier } = tilesOf(g, w);
+  g.shots = g.shots.filter((s) => {
+    s.left -= dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    const tile = Math.floor(s.y) * MAP + Math.floor(s.x);
+    if (s.from === 'player') {
+      const c = g.crabs.find((o) => o.hp > 0 && Math.hypot(o.x - s.x, o.y - s.y) < 0.55);
+      if (c) {
+        damageCrab(g, c, SLING.damage, out);
+        out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab' });
+        return false;
+      }
+      if (solid.has(tile)) out.push({ type: 'hit', x: s.x, y: s.y, what: 'stone' });
+      return s.left > 0 && !solid.has(tile);
+    }
+    const p = g.player, b = barrier.get(tile);
+    if (Math.hypot(p.x - s.x, p.y - s.y) < 0.45) {
+      p.hurtAt = g.time;
+      out.push({ type: 'hurt' }, { type: 'splat', x: s.x, y: s.y });
+      hurt(g, FROG.spitPlayer, 'crab', out);
+      return false;
+    }
+    if (b && !b.leak) b.hp -= FROG.spitBuild;
+    if (b || solid.has(tile) || s.left <= 0) {
+      out.push({ type: 'splat', x: s.x, y: s.y });
+      return false;
+    }
+    return true;
+  });
+}
+
+/** Zerstörtes wegräumen. Das Boot geht nie verloren, es muss nur geflickt werden. */
+function wreckage(g: Game, w: World, out: GameEvent[]) {
   for (const b of g.buildings) {
     if (b.hp > 0) continue;
     if (b.kind === 'boat') {
-      // Fair bleiben: Das Boot geht nie verloren, es muss nur geflickt werden.
       if (b.leak) continue;
       b.leak = true;
       b.hp = 0;
@@ -313,11 +383,14 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   }
   movePlayer(g, w, input, dt, out);
   if (input.swing) swing(g, w, out);
+  if (input.sling != null) sling(g, input.sling, out);
   g.crabs = g.crabs.filter((c) => c.hp > 0);
   needs(g, dt, out);
   flood(g, w, out);
   spawnCrabs(g, w);
   if (g.phase === 'playing') moveCrabs(g, w, dt, out);
+  if (g.phase === 'playing') moveShots(g, w, dt, out);
+  wreckage(g, w, out);
   if (g.phase === 'playing' && g.time >= totalSeconds(def)) hurt(g, 1000, 'flood', out);
   return out;
 }

@@ -1,10 +1,10 @@
-import { BOAT_STAGES, MAP, type Item } from '../src/logic/balance';
+import { MAP, type Item } from '../src/logic/balance';
 import { boatOf, centerOf, craft, distanceTo, eat, interact, missing, place, placeProblem } from '../src/logic/actions';
 import { clockAt } from '../src/logic/clock';
 import { tileHeight } from '../src/logic/island';
 import { tilesOf } from '../src/logic/path';
 import { depthAt, update, type Input } from '../src/logic/sim';
-import type { Game, World } from '../src/logic/state';
+import { boatStages, type Game, type World } from '../src/logic/state';
 
 /** Einfacher automatischer Spieler ohne Tricks: sammelt, baut das Boot, wehrt sich. */
 export function playBot(g: Game, w: World, limit = 900) {
@@ -44,7 +44,7 @@ export function playBot(g: Game, w: World, limit = 900) {
       while (p.hunger < 80 && eat(g).length) { /* satt essen */ }
     }
     const boat = boatOf(g);
-    if (!boat && g.tools.length === 3) {
+    if (!boat && g.tools.length >= 3) {
       const tx = Math.floor(p.x) + 1, ty = Math.floor(p.y) - 1;
       if (tileHeight(w.island.heights, tx, ty) > 4.9 && !placeProblem(g, w, 'boat', tx, ty)) place(g, w, 'boat', tx, ty);
     }
@@ -54,23 +54,27 @@ export function playBot(g: Game, w: World, limit = 900) {
       aim = null; swing = false; path = [];
       const want = (): Item[] => {
         if (g.items.berry < 3 && p.hunger < 70 && g.items.meat === 0 && g.objects.some((o) => o.kind === 'berry' && o.readyAt <= g.time)) return ['berry'];
+        if (p.hunger < 60 && g.items.berry === 0 && g.items.meat > 0) {
+          if (g.items.stone < 3) return ['stone'];
+          if (g.items.wood < 5) return ['wood'];
+        }
         if (!g.tools.includes('axe')) return g.items.wood < 3 ? ['wood'] : ['stone'];
         if (!g.tools.includes('pick')) return g.items.wood < 4 ? ['wood'] : ['stone'];
         if (!g.tools.includes('spear')) return g.items.wood < 5 ? ['wood'] : g.items.stone < 2 ? ['stone'] : ['fiber'];
         if (!boat) return g.items.wood < 10 ? ['wood'] : g.items.fiber < 4 ? ['fiber'] : [];
         if (boat.leak) return g.items.wood < 10 ? ['wood'] : [];
-        return (Object.entries(missing(boat)) as [Item, number][]).filter(([i, n]) => g.items[i] < n).map(([i]) => i);
+        return (Object.entries(missing(g, boat)) as [Item, number][]).filter(([i, n]) => g.items[i] < n).map(([i]) => i);
       };
-      const kinds: Record<Item, string[]> = { wood: ['palm', 'tree'], stone: ['rock'], fiber: ['fiber'], berry: ['berry'], meat: [], wreck: [] };
+      const kinds: Record<Item, string[]> = { wood: ['palm', 'tree'], stone: ['rock'], fiber: ['fiber', 'thicket'], berry: ['berry'], meat: [], wreck: [], hardwood: ['giant'] };
       const wanted = want();
-      const raider = boat && !boat.leak && g.crabs.filter((c) => !c.leaving && distanceTo(boat, c.x, c.y) < 7)
+      const raider = boat && !boat.leak && g.crabs.filter((c) => !c.leaving && (distanceTo(boat, c.x, c.y) < 7 || (c.kind === 'frog' && Math.hypot(c.x - p.x, c.y - p.y) < 6)))
         .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       if (raider) path = route(Math.floor(raider.x), Math.floor(raider.y));
       else if (!boat && wanted.length === 0) path = route(MAP / 2, MAP / 2);
-      else if (boat && (wanted.length === 0 || boat.stage! >= BOAT_STAGES.length)) {
+      else if (boat && (wanted.length === 0 || boat.stage! >= boatStages(g).length)) {
         if (distanceTo(boat, p.x, p.y) < 1.2) interact(g, w);
         else { const c = centerOf(boat); path = route(Math.floor(c.x), boat.ty + 2, 0); }
-      } else if (g.tools.length === 3 && clockAt(w.island.def, g.time).night && depthAt(g, w, p.x, p.y) > 0.3) {
+      } else if (g.tools.length >= 3 && clockAt(w.island.def, g.time).night && depthAt(g, w, p.x, p.y) > 0.3) {
         path = boat && !boat.leak ? route(boat.tx + 1, boat.ty + 2, 0) : route(MAP / 2, MAP / 2);
       } else {
         const part = wanted.includes('wreck') && g.drops.filter((d) => d.item === 'wreck').sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];

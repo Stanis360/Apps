@@ -1,8 +1,8 @@
-export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck';
+export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood';
 export type Cost = Partial<Record<Item, number>>;
-export type ToolId = 'axe' | 'pick' | 'spear';
+export type ToolId = 'axe' | 'pick' | 'spear' | 'sling';
 export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap';
-export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest';
+export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket';
 
 export const MAP = 80;
 
@@ -21,6 +21,7 @@ export const TOOLS: Record<ToolId, Cost> = {
   axe: { wood: 3, stone: 2 },
   pick: { wood: 4, stone: 3 },
   spear: { wood: 5, stone: 2, fiber: 3 },
+  sling: { hardwood: 2, fiber: 6 },
 };
 export const DAMAGE = { fist: 7, axe: 11, spear: 19, spearReach: 2.2 };
 
@@ -35,20 +36,17 @@ export const BUILDS: Record<BuildId, BuildDef> = {
 };
 export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap'];
 export const TOOL_ORDER: ToolId[] = ['axe', 'pick', 'spear'];
+/** Schleuder: verschießt Steine auf Entfernung. */
+export const SLING = { damage: 18, speed: 13, range: 9, seconds: 0.65 };
 
-export const BOAT_STAGES: Cost[] = [
-  { wood: 40, stone: 10 },
-  { wood: 30, stone: 12, wreck: 3 },
-  { fiber: 36, wreck: 4 },
-];
-/** Wrackteile, die nach jeder Nacht insgesamt angespült sein sollen. So dauert die Flucht bis Tag 3. */
-export const WRECK_TOTAL = [4, 9];
 export const BOAT_LEAK: Cost = { wood: 10 };
 
 /** Treffer bis zum Abbau ohne und mit Werkzeug, dazu der Ertrag. */
-export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits?: number; gives: Cost; solid: boolean }> = {
+export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits?: number; needsTool?: boolean; gives: Cost; solid: boolean }> = {
   palm: { hits: 5, tool: 'axe', toolHits: 2, gives: { wood: 4 }, solid: true },
   tree: { hits: 6, tool: 'axe', toolHits: 3, gives: { wood: 6 }, solid: true },
+  giant: { hits: 7, tool: 'axe', toolHits: 7, needsTool: true, gives: { hardwood: 4, wood: 3 }, solid: true },
+  thicket: { hits: 4, tool: 'axe', toolHits: 2, gives: { fiber: 3, wood: 1 }, solid: true },
   rock: { hits: 6, tool: 'pick', toolHits: 3, gives: { stone: 4 }, solid: true },
   fiber: { hits: 1, gives: { fiber: 2 }, solid: false },
   berry: { hits: 1, gives: { berry: 3 }, solid: false },
@@ -64,6 +62,11 @@ export const FOOD = {
 export const CRAB = {
   hp: 32, speed: 2.1, radius: 0.36, biteSeconds: 1, bitePlayer: 8, biteBuild: 7,
   fireRange: 3.2, fireSlow: 0.55, meatChance: 0.6,
+};
+/** Spuckfrosch: hält Abstand und spuckt. Mauern und Bäume fangen die Spucke ab. */
+export const FROG = {
+  hp: 26, speed: 2.5, rangePlayer: 5.4, rangeBoat: 4.6, spitSeconds: 2.4, warnSeconds: 0.7,
+  spitSpeed: 5.5, spitPlayer: 7, spitBuild: 8, meatChance: 0.35,
 };
 export const FIRE = { range: 3.4 };
 export const TRAP = { damage: 24, cooldown: 0.9 };

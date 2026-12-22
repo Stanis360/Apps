@@ -1,11 +1,14 @@
-import type { BuildId } from './balance';
+import type { BuildId, ToolId } from './balance';
+import { TOOLS } from './balance';
 import { makeHeights } from './island';
 import { ISLANDS } from './islands';
 import type { Game, World } from './state';
 
 const GAME_KEY = 'letzte-flut/spiel/1', PROFILE_KEY = 'letzte-flut/profil/1';
 
-export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean }
+export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean;
+  /** Höchste erreichte Insel und das Werkzeug, das man dorthin mitnimmt. */
+  reached: number; tools: ToolId[] }
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 const read = (s: Store | null, key: string): unknown => {
@@ -22,6 +25,9 @@ export function loadProfile(s: Store | null): Profile {
     escapes: Number(p.escapes) || 0,
     bestSeconds: typeof p.bestSeconds === 'number' ? p.bestSeconds : null,
     muted: p.muted === true,
+    // Wer schon vor der zweiten Insel entkommen ist, darf gleich weiter.
+    reached: Math.max(0, Math.min(ISLANDS.length - 1, Math.floor(Number(p.reached ?? (p.escapes ? 1 : 0)) || 0))),
+    tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
   };
 }
 export const saveProfile = (s: Store | null, p: Profile) => write(s, PROFILE_KEY, p);
@@ -35,6 +41,23 @@ export function loadGame(s: Store | null): { game: Game; world: World } | null {
     && Number.isFinite(g.player?.x) && Number.isFinite(g.player?.health)
     && [g.objects, g.buildings, g.crabs, g.drops, g.tools, g.plans].every(Array.isArray) && g.items;
   if (!ok) return null;
+  // Stände aus der ersten Version kennen weder Frösche noch Geschosse oder Hartholz.
+  g.shots ??= [];
+  g.slungAt ??= -9;
+  g.items.hardwood ??= 0;
+  for (const c of g.crabs) c.kind ??= 'crab';
   const def = ISLANDS[g.islandIndex];
   return { game: g, world: { island: { def, seed: g.seed, heights: makeHeights(def, g.seed) } } };
 }
+
+/** Nach einer Flucht: nächste Insel freischalten und das Werkzeug mitnehmen. Material bleibt zurück. */
+export function recordEscape(p: Profile, g: Game) {
+  p.escapes++;
+  // Die Bestzeit gilt für die Strandinsel, damit sie vergleichbar bleibt.
+  if (g.islandIndex === 0) p.bestSeconds = Math.min(p.bestSeconds ?? Infinity, g.time);
+  p.reached = Math.min(ISLANDS.length - 1, Math.max(p.reached, g.islandIndex + 1));
+  for (const t of g.tools) if (!p.tools.includes(t)) p.tools.push(t);
+}
+
+/** Auf der ersten Insel fängt man mit leeren Händen an, später mit dem mitgebrachten Werkzeug. */
+export const toolsFor = (p: Profile, islandIndex: number): ToolId[] => (islandIndex === 0 ? [] : p.tools);

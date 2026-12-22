@@ -7,7 +7,7 @@ export class Water {
   private data: ImageData | null = null;
 
   draw(target: CanvasRenderingContext2D, fine: Float32Array, sea: number, nextSea: number, time: number,
-    view: { x0: number; y0: number; x1: number; y1: number }, toX: (x: number) => number, toY: (y: number) => number, unit: number) {
+    view: { x0: number; y0: number; x1: number; y1: number }, toX: (x: number) => number, toY: (y: number) => number, unit: number, jungle: boolean) {
     const cx = Math.floor(view.x0 * FINE) - 1, cy = Math.floor(view.y0 * FINE) - 1;
     const w = Math.ceil(view.x1 * FINE) + 2 - cx, h = Math.ceil(view.y1 * FINE) + 2 - cy;
     if (!this.data || this.data.width !== w || this.data.height !== h) {
@@ -35,6 +35,8 @@ export class Water {
         }
         const t = Math.min(1, depth / 3.2), s = Math.sqrt(t);
         let r = 104 - 92 * s, g = 208 - 128 * s, b = 196 - 82 * s, a = 118 + 132 * Math.min(1, depth / 1.5);
+        // Um die Dschungelinsel ist das Meer grüner und trüber.
+        if (jungle) { r += 6 * (1 - s); g -= 14 - 20 * s; b -= 48 - 14 * s; }
         // Lange, weiche Wellenkämme, dazu Brandung, die aufs Ufer zuläuft.
         const crest = Math.sin(wy * 0.36 + Math.sin(wx * 0.09 + time * 0.5) * 1.8 - time * 0.9) * Math.sin(wx * 0.075 + wy * 0.045 + time * 0.35);
         const shine = Math.max(0, crest - 0.72) * 130;
