@@ -63,7 +63,7 @@ void main(){
     float l = dot(c, vec3(.3, .59, .11)), k = max(kante(vUv, 1.2), kante(vUv, .6) * .5); vec2 r = gl_FragCoord.xy / 28.; float papier = max(step(.965, fract(r.x)), step(.965, fract(r.y))) * .045;
     c = mix(vec3(.035, .13, .3), vec3(.13, .34, .6), l * .85) + papier; c = mix(c, vec3(.93, .97, 1.), k * .95 + himmel * step(.75, l) * .8);
   }
-  vec2 v = vUv - .5; c *= 1. - dot(v, v) * (uStil == 0 ? .5 : .22);
+  vec2 v = vUv - .5; c *= 1. - dot(v, v) * (uStil == 0 ? .3 : .22);
   c += (fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) - .5) / 255.;
   gl_FragColor = vec4(c, 1.);
 }`;

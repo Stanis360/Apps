@@ -91,14 +91,20 @@ export class Gelaende {
       fragmentKopf: `varying vec2 vKarte; varying vec4 vArt; varying vec3 vRichtung;
         uniform sampler2D tA, tAn, tB, tBn, tF, tFn, tK, tKn, tR, tErz, tZellen; uniform vec3 uTon, uKuppe, uUfer, uSturmton, uErz[3]; uniform float uWelle, uKuppeAb, uRaster, uNetz, uGlut;
         vec3 bodenN, felsN; float felsig, rauh, glimm;
-        #define GLANZ ${GLANZ[karte.id]}`,
+        #define GLANZ ${GLANZ[karte.id]}
+        #define FUNKEL ${{ eis: '1.', salz: '.8', kristall: '1.', wueste: '.35', sturm: '0.', lava: '0.', pilz: '0.', ruinen: '0.' }[karte.id]}
+        float weit;`,
       farbe: BODENFARBE,
       rauheit: 'roughnessFactor = rauh;',
       neigung: `{ vec3 o = normalize(vPlanet), n = normalize(vRichtung);
         vec3 ost = normalize(vec3(o.y, -o.x, 0.)), sued = cross(ost, o);
         vec3 eben = normalize(n + ost * bodenN.x + sued * bodenN.y);
         normal = normalize((viewMatrix * vec4(uLage * normalize(mix(eben, normalize(n + felsN), felsig)), 0.)).xyz); }`,
-      leuchten: karte.id === 'lava' ? `totalEmissiveRadiance += vec3(1., .28, .05) * uGlut * exp(-max(0., -vArt.w) * 2.1) * (.75 + .25 * texture2D(tR, vKarte * .03 + uUhr * .02).r) * smoothstep(-1.2, .1, -vArt.w + .2) * .9;` : BODENLICHT[karte.id] ?? '',
+      leuchten: karte.id === 'lava' ? `totalEmissiveRadiance += vec3(1., .28, .05) * uGlut * exp(-max(0., -vArt.w) * 2.1) * (.75 + .25 * texture2D(tR, vKarte * .03 + uUhr * .02).r) * smoothstep(-1.2, .1, -vArt.w + .2) * .9;` : `${BODENLICHT[karte.id] ?? ''}
+        // Schnee, Salz und Glasstaub glitzern, wenn sich der Blick bewegt.
+        if (FUNKEL > 0. && weit < .95 && tag > .02) { vec2 zz = vKarte * 9., zi = floor(zz); vec3 zufall = fract(sin(vec3(dot(zi, vec2(127.1, 311.7)), dot(zi, vec2(269.5, 183.3)), dot(zi, vec2(419.2, 371.9)))) * 43758.5);
+          float blick = dot(normalize(cameraPosition - vPlanet), normalize(zufall - .5)); float an = smoothstep(.93, 1., sin(blick * 60. + zufall.x * 40.)) * step(.55, zufall.y);
+          totalEmissiveRadiance += vec3(1., .98, .94) * an * smoothstep(.16, .0, length(fract(zz) - .5 - (zufall.xy - .5) * .6)) * 2.2 * FUNKEL * tag * (1. - weit) * (1. - felsig) * smoothstep(.25, .6, diffuseColor.g); }`,
     }, { roughness: 0.9 });
     this.nass = nassStoff(w, karte.id, this.hoehenbild, this.glut, dicht);
     this.baueNetze();
@@ -268,7 +274,7 @@ const BODENFARBE = `{
     a = mix(a, mix(texture2D(tA, q / 5.).rgb, texture2D(tA, q.yx / 17. + .37).rgb, .22), pol); b = mix(b, texture2D(tB, q / 6.).rgb, pol); gross = mix(gross, texture2D(tR, q / 50.), pol);
   }
   // Aus der Ferne wird die Textur ruhiger, sonst fällt auf, dass sie sich wiederholt.
-  float weit = smoothstep(.018, .11, max(fwidth(k.x), fwidth(k.y)));
+  weit = smoothstep(.018, .11, max(fwidth(k.x), fwidth(k.y)));
   if (weit > .01 && pol < .99) { a = mix(a, texture2D(tA, k / 5., 4.5).rgb, weit * .6 * (1. - pol)); b = mix(b, texture2D(tB, k / 6., 4.5).rgb, weit * .5 * (1. - pol)); }
   float mb = smoothstep(-.09, .09, vArt.x - .52 + (gross.g - .5) * .22 + (bn.b - an.b) * .13);
   vec3 c = mix(a, b, mb); bodenN = vec3(mix(an.rg, bn.rg, mb) * 2. - 1., 0.) * .8 * (1. - weit * .65); 
@@ -301,6 +307,9 @@ const BODENFARBE = `{
   // Ufer
   float u = vArt.w; c = mix(c, uUfer * (.7 + lum * .4), smoothstep(-.62, -.12, u + (gross.r - .5) * .35) * .85);
   rauh = mix(rauh, .35, smoothstep(-.5, 0., u) * .6);
+  // Rund um Gebautes ist der Boden festgetreten und schmutzig.
+  float tritt = smoothstep(.12, .5, texture2D(tLicht, z).a + (an.b - .5) * .4 + (gross.b - .5) * .25);
+  if (tritt > .01) { c = mix(c, (c * .55 + dot(c, vec3(.33)) * .12) * vec3(1., .95, .9), tritt * .85); bodenN *= 1. - tritt * .5; rauh = mix(rauh, .8, tritt); }
   // Raster und Umkreis der Masten beim Bauen
   if (uRaster > .01 || uNetz > .01) {
     vec4 q = texture2D(tZellen, z); vec2 r = abs(fract(k) - .5), fw = fwidth(k);
@@ -321,14 +330,15 @@ vec3 waben(vec2 p){ const vec2 s = vec2(1., 1.7320508); vec4 c = floor(vec4(p, p
   return vec3(.5 - max(dot(q, s * .5), q.x), fract(sin(dot(b.zw, vec2(127.1, 311.7))) * 43758.5), length(b.xy)); }`;
 /** Wasser, Lava, Treibsand, Sole, Moor, Klüfte, Quecksilber und Nanoschlamm: eine Schale, deren Farbe von der Tiefe darunter abhängt. */
 function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { value: number }, dicht: number): MeshStandardMaterial {
-  const [flach, tief, saum] = ({ eis: ['#3fa9c4', '#0c3f5e', '#e9f7fc'], lava: ['#ff6a14', '#3a0f08', '#ffd35e'], wueste: ['#c98d49', '#8d5a28', '#e9bd7c'], salz: ['#e88aa6', '#8f3f66', '#fff6f4'],
+  const [flach, tief, saum] = ({ eis: ['#4fbcd2', '#0f4a6e', '#e9f7fc'], lava: ['#ff6a14', '#3a0f08', '#ffd35e'], wueste: ['#c98d49', '#8d5a28', '#e9bd7c'], salz: ['#f3a3b8', '#b8527c', '#fff6f4'],
     pilz: ['#4b6b38', '#10201c', '#9ec46e'], kristall: ['#6a3cc0', '#07030f', '#e6c4ff'], sturm: ['#c9d2da', '#8d99a4', '#f2f7fa'], ruinen: ['#1f6b66', '#06191c', '#7dffe6'] } as const)[id].map((c) => new Color(c));
+  const spiegelt = !['lava', 'wueste', 'kristall'].includes(id);
   const lava = id === 'lava', sand = id === 'wueste', kluft = id === 'kristall', nano = id === 'ruinen', metall = id === 'sturm', moor = id === 'pilz', hell = lava || kluft || nano || moor, dicht2 = lava || sand || kluft || nano || metall;
   return stoff(w, {
     name: `nass-${id}-${dicht}`,
-    uniforms: { tH: { value: hoehenbild }, tW: { value: textur('wellen-n') }, tG: { value: textur(lava ? 'lava' : sand ? 'sand' : 'rauschen') }, tR: { value: textur('rauschen') }, uFlach: { value: flach }, uTief: { value: tief }, uSaum: { value: saum }, uGlut: glut },
+    uniforms: { tH: { value: hoehenbild }, tW: { value: textur('wellen-n') }, tG: { value: textur(lava ? 'lava' : sand ? 'sand' : 'rauschen') }, tR: { value: textur('rauschen') }, uFlach: { value: flach }, uTief: { value: tief }, uSaum: { value: saum }, uGlut: glut, uLuft: { value: new Color(LUFT[id].tag) }, uOben: { value: new Color(LUFT[id].hoch) } },
     vertexKopf: 'attribute vec2 aKarte; varying vec2 vKarte;', vertex: 'vKarte = aKarte;',
-    fragmentKopf: `const float REIHEN = ${dicht.toFixed(1)}; ` + 'varying vec2 vKarte; uniform sampler2D tH, tW, tG, tR; uniform vec3 uFlach, uTief, uSaum; uniform float uGlut, uWelle; float tiefe; vec3 leucht = vec3(0.);' + (nano ? WABEN : ''),
+    fragmentKopf: `const float REIHEN = ${dicht.toFixed(1)}; ` + 'varying vec2 vKarte; uniform sampler2D tH, tW, tG, tR; uniform vec3 uFlach, uTief, uSaum, uLuft, uOben; uniform float uGlut, uWelle; float tiefe, scholle = 0.; vec3 leucht = vec3(0.);' + (nano ? WABEN : ''),
     farbe: `{
       vec2 k = vKarte; tiefe = ${PEGEL.toFixed(2)} - texture2D(tH, vec2((k.x * REIHEN + .5) / (${BREITE}. * REIHEN), ((k.y - ${NORD}.) * REIHEN + .5) / (${HOEHE}. * REIHEN + 1.))).r - max(0., max(${NORD}. - k.y, k.y - ${SUED}.)) * .22;
       if (tiefe < -.03) discard;
@@ -354,16 +364,20 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
         diffuseColor.rgb = mix(mix(uTief * .42, uTief * .85, smoothstep(.35, .55, s)), uSaum, max(hell * .9, rand * .5));`
       : `diffuseColor.rgb = mix(uFlach, uTief, smoothstep(0., 1., t + (r - .5) * .25));
         float schaum = 1. - smoothstep(.03, .1 + .06 * r, tiefe + .03 * sin(uUhr * .9 + r * 22.));
-        float eisig = ${id === 'eis' ? 'smoothstep(.6, .66, texture2D(tR, k * .034 + .2).r + (1. - t) * .12)' : '0.'};
+        float eisig = ${id === 'eis' ? 'smoothstep(.6, .66, texture2D(tR, k * .034 + .2).r + (1. - t) * .12)' : id === 'salz' ? 'smoothstep(.6, .65, texture2D(tR, k * .05 + .6).r * .8 + texture2D(tR, k * .21).g * .25 + (1. - t) * .1)' : '0.'}; scholle = eisig;
+        // Lichtnetz am Grund, wo es flach ist
+        { vec2 w1 = texture2D(tW, k * .11 + uUhr * .006).rg, w2 = texture2D(tW, k * .13 - uUhr * .007 + .5).rg; float netz = pow(clamp(1. - abs(w1.x - w2.y) * 5.5, 0., 1.), 5.); diffuseColor.rgb += uFlach * netz * (1. - t) * ${moor ? '.15' : '.7'}; }
         diffuseColor.rgb = mix(diffuseColor.rgb, uSaum, max(schaum * .9, eisig * .8));
         ${moor ? `float blase = smoothstep(.8, .9, texture2D(tR, k * .3 + vec2(0., uUhr * .01)).r); leucht = vec3(.35, 1., .5) * (blase * .5 + schaum * .12);` : ''}
         diffuseColor.a = clamp(max(${moor ? '.86 + t * .13' : '.62 + t * .36'}, max(schaum, eisig)), 0., 1.) * smoothstep(-.03, .02, tiefe);`}
     }`,
-    rauheit: lava ? 'roughnessFactor = .8;' : sand ? 'roughnessFactor = .75;' : nano ? 'roughnessFactor = .32;' : kluft ? 'roughnessFactor = .6;' : moor ? 'roughnessFactor = .16;' : metall ? 'roughnessFactor = .13;' : 'roughnessFactor = .07;',
+    rauheit: lava ? 'roughnessFactor = .8;' : sand ? 'roughnessFactor = .75;' : nano ? 'roughnessFactor = .32;' : kluft ? 'roughnessFactor = .6;' : moor ? 'roughnessFactor = .16;' : metall ? 'roughnessFactor = .13;' : 'roughnessFactor = mix(.07, .8, scholle);',
     metall: metall ? 'metalnessFactor = .7;' : '',
     neigung: `{ vec3 o = normalize(vPlanet), ost = normalize(vec3(o.y, -o.x, 0.)), sued = cross(ost, o);
       vec2 a = texture2D(tW, vKarte / 6. + vec2(uUhr * .012, uUhr * .007)).rg + texture2D(tW, vKarte / 10. - vec2(uUhr * .008, -uUhr * .011)).rg - 1.;
-      normal = normalize((viewMatrix * vec4(uLage * normalize(o + (ost * a.x + sued * a.y) * ${lava ? '.9' : sand ? '.35' : kluft ? '0.' : metall ? '.16 * (1. + uSturm * 2.)' : '.3'}), 0.)).xyz); }`,
-    leuchten: lava ? 'totalEmissiveRadiance += leucht * 1.25;' : moor ? 'totalEmissiveRadiance += leucht * (1. - tag * .8);' : hell ? 'totalEmissiveRadiance += leucht * (1. - tag * .45);' : '',
+      normal = normalize((viewMatrix * vec4(uLage * normalize(o + (ost * a.x + sued * a.y) * ${lava ? '.9' : sand ? '.35' : kluft ? '0.' : metall ? '.16 * (1. + uSturm * 2.)' : '.5 * (1. - scholle * .7)'}), 0.)).xyz); }`,
+    leuchten: (spiegelt ? `{ // Himmel im Wasser und Sonnenglitzern
+        vec3 V = normalize(vViewPosition); float fr = (.05 + .95 * pow(1. - max(0., dot(V, normal)), 3.)) * (1. - scholle * .85); float wk = texture2D(tR, vKarte * .018 + normal.xy * .16 + uUhr * .0015).r * .7 + texture2D(tR, vKarte * .05 + normal.xy * .3).g * .3; vec3 H = normalize(V + normalize((viewMatrix * vec4(uSonne, 0.)).xyz));
+        totalEmissiveRadiance += ((mix(uOben, uLuft, fr) + smoothstep(.46, .62, wk) * uLuft * .9) * fr * .9 + (1. - scholle) * vec3(1., .95, .85) * pow(max(0., dot(H, normal)), 420.) * 5.) * tag * (1. - uSturm * .5); }\n` : '') + (lava ? 'totalEmissiveRadiance += leucht * leucht * vec3(1.1, .95, .8) + leucht * .22;' : moor ? 'totalEmissiveRadiance += leucht * (1. - tag * .8);' : hell ? 'totalEmissiveRadiance += leucht * (1. - tag * .45);' : ''),
   }, { transparent: !dicht2, roughness: 0.1, metalness: 0 });
 }

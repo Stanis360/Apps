@@ -20,7 +20,19 @@ export const sockel = (b: Former, s: number, h = 0.08) => {
   const w = s - 0.08;
   b.kasten(0, -0.05, 0, w, h + 0.05, w, 'dunkel', { k: 0.03 });
   if (b.fein) for (const [i, j] of E4) b.zyl(i * (w / 2 - 0.09), h, j * (w / 2 - 0.09), 0.03, 0.03, 0.025, 'stahlS', { ecken: 6 });
+  // Warnstreifen an zwei Kanten
+  if (b.fein && s > 1) for (let i = 0; i < 9; i++) { const q = (i - 4) * 0.075; b.kasten(q, h - 0.012, w / 2 - 0.035, 0.074, 0.016, 0.05, i % 2 ? 'gold' : 'tief', { k: 0 }).kasten(w / 2 - 0.035, h - 0.012, q, 0.05, 0.016, 0.074, i % 2 ? 'gold' : 'tief', { k: 0 }); }
 };
+// ---------- Kleinkram, der Gebäude bewohnt aussehen lässt ----------
+/** Lüftung mit Gitter, Oberkante der Fläche bei y. */
+export const klima = (b: Former, x: number, y: number, z: number, g = 0.24) => { b.kasten(x, y, z, g, g * 0.55, g * 0.8, 'hellS', { k: 0.015 }).zyl(x, y + g * 0.55, z, g * 0.32, g * 0.32, 0.014, 'dunkel', { k: 0 }).ring(x, y + g * 0.56, z, g * 0.32, 0.01, 'stahl'); for (let k = 0; k < 4; k++) b.kasten(x, y + g * 0.565, z, g * 0.56, 0.006, 0.02, 'stahlS', { ry: (k * Math.PI) / 4, k: 0 }).kasten(x + g / 2, y + g * 0.1 + k * g * 0.1, z, 0.012, g * 0.045, g * 0.6, 'dunkel', { k: 0 }); };
+export const antenne = (b: Former, x: number, y: number, z: number, h = 0.5) => { b.stab([x, y, z], [x, y + h, z], 0.012, 'stahl', 0.006, 5).kugel(x, y + h, z, 0.02, 'rotL'); for (let k = 0; k < 3; k++) b.stab([x - 0.07 + k * 0.015, y + h * (0.5 + k * 0.16), z], [x + 0.07 - k * 0.015, y + h * (0.5 + k * 0.16), z], 0.006, 'stahl', 0.006, 4); };
+/** Leiter an einer Wand. quer: läuft entlang x, sonst entlang z. */
+export const leiter = (b: Former, x: number, z: number, y0: number, y1: number, quer = true) => { const o = 0.055, p = (s: number, y: number) => (quer ? [x + s * o, y, z] : [x, y, z + s * o]); for (const s of [-1, 1]) b.stab(p(s, y0), p(s, y1), 0.009, 'gold', 0.009, 4); for (let y = y0 + 0.05; y < y1; y += 0.075) b.stab(p(-1, y), p(1, y), 0.007, 'gold', 0.007, 4); };
+export const kiste = (b: Former, x: number, y: number, z: number, g = 0.16, f: LackName = 'holzS', ry = 0.2) => { b.kasten(x, y, z, g, g * 0.8, g, f, { ry, k: 0.01 }).kasten(x, y + g * 0.3, z, g * 1.03, g * 0.12, g * 1.03, 'dunkel', { ry, k: 0 }); };
+export const fass = (b: Former, x: number, y: number, z: number, f: LackName = 'rot') => { b.zyl(x, y, z, 0.075, 0.075, 0.2, f, { ecken: 14, k: 0.01 }).ring(x, y + 0.06, z, 0.076, 0.007, 'stahlS').ring(x, y + 0.14, z, 0.076, 0.007, 'stahlS'); };
+/** Schaltschrank mit Lämpchen. */
+export const schrank = (b: Former, x: number, y: number, z: number, ry = 0) => { const c = Math.cos(ry), s = Math.sin(ry), v = (a: number, d: number) => [x + a * c + d * s, z - a * s + d * c] as const; b.kasten(x, y, z, 0.24, 0.34, 0.12, 'stahlS', { ry, k: 0.012 }); const [ax, az] = v(0, 0.062); b.kasten(ax, y + 0.2, az, 0.16, 0.09, 0.01, 'tief', { ry, k: 0 }); for (let k = 0; k < 3; k++) { const [lx, lz] = v(-0.05 + k * 0.05, 0.07); b.kasten(lx, y + 0.235, lz, 0.025, 0.02, 0.008, (['gruenL', 'glutH', 'blau'] as const)[k], { ry, k: 0 }); } };
 /** Fensterband, das nachts leuchtet. */
 export const fenster = (b: Former, x: number, y: number, z: number, br: number, n: number, f: LackName = 'fenster') => {
   for (let i = 0; i < n; i++) b.kasten(x + (i - (n - 1) / 2) * (br / n), y, z, (br / n) * 0.68, 0.1, 0.03, f, { k: 0.008 });

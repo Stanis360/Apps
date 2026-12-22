@@ -112,13 +112,15 @@ def asche():
 
 
 def sand():
-    w = rausch(41, 2, 14, 1.0)
-    phase = (Y * 22 + (w - 0.5) * 5 + np.sin(X * 2 * np.pi * 2 + w * 3) * 0.35) * 2 * np.pi
-    rippe = norm(np.sin(phase) + 0.35 * np.sin(phase * 2 + 0.8)); korn = rausch(42, 160, 512, -0.5); f = rausch(43, 5, 60, 0.9)
-    staerke = kontrast(f, 0.25, 0.7)
-    h = rippe * 0.5 * (0.35 + staerke) + w * 0.5 + korn * 0.06
-    c = farbe(norm(rippe * 0.35 * staerke + f * 0.5 + w * 0.3), (0, '#b87a3c'), (0.4, '#d39a55'), (0.75, '#e8b871'), (1, '#f7d79c'))
-    speichere('sand', licht(c, h, 0.55) + (korn[..., None] - 0.5) * 34, h, 5)
+    """Feiner Sand: Windrippen nur in Feldern, dazwischen glatte Wehen."""
+    w = rausch(41, 1, 5, 1.2); v = rausch(44, 2, 9, 1.3); f = rausch(43, 2, 9, 1.0); korn = rausch(42, 160, 512, -0.5); g = rausch(45, 8, 120, 0.6)
+    lage = Y * 34 + X * 3 + (w - 0.5) * 5 + (v - 0.5) * 2.4; r = lage - np.floor(lage)
+    # Flach ansteigend zum Wind, steil im Windschatten.
+    rippe = np.where(r < 0.68, r / 0.68, (1 - r) / 0.32); rippe = rippe * rippe * (3 - 2 * rippe)
+    da = kontrast(f, 0.25, 0.85)
+    h = rippe * 0.18 * da + w * 0.7 + v * 0.35 + g * 0.1 + korn * 0.03
+    c = farbe(norm(v * 0.6 + g * 0.35 + rippe * 0.22 * da), (0, '#c08a4c'), (0.4, '#d6a263'), (0.75, '#e6bb7c'), (1, '#f3d49b'))
+    speichere('sand', licht(c, h, 0.5) + (korn[..., None] - 0.5) * 22, h, 5)
 
 
 def geroell():
@@ -201,8 +203,8 @@ def metall():
     niete = np.clip(gaussian_filter(niete, 3.2, mode='wrap') * 70, 0, 1)
     nah = gaussian_filter(fugen, 7, mode='wrap')
     h = 0.5 + g * 0.05 - fugen * 0.35 + niete * 0.22 - kr * 0.06
-    c = 232 + (g - 0.5) * 34 + (f - 0.5) * 10 - schmutz * 34 - np.clip(nah * 2, 0, 1) * 44 - fugen * 70 + niete * 14 - kr * 40
-    c = np.stack([c, c - schmutz * 5, c - schmutz * 12], -1)
+    c = 236 + (g - 0.5) * 14 + (f - 0.5) * 5 - schmutz * 9 - np.clip(nah * 2, 0, 1) * 20 - fugen * 84 + niete * 12 - kr * 16
+    c = np.stack([c, c - schmutz * 2, c - schmutz * 5], -1)
     speichere('metall', c, gaussian_filter(h, 0.8, mode='wrap'), 3.2)
 
 
@@ -221,13 +223,13 @@ def lava():
 
 
 def moos():
-    """Polster aus Moos: viele kleine Kissen, dazwischen dunkle Erde."""
-    d, n, z = zellen(201, 324, 0.10); d2, n2, z2 = zellen(204, 2500, 0.05); g = rausch(202, 2, 60, 0.9); f = rausch(203, 60, 512, -0.1)
-    kissen = 1 - kontrast(d[..., 0], 0.1, 0.72); bueschel = 1 - kontrast(d2[..., 0], 0.08, 0.6); t = je_zelle(n, z, 205); t2 = je_zelle(n2, z2, 206)
-    h = kissen * 0.55 + bueschel * 0.22 + g * 0.35 + f * 0.1
-    c = farbe(norm(kissen * 0.45 + bueschel * 0.35 + t * 0.3 + g * 0.5), (0, '#232f2b'), (0.35, '#455c44'), (0.65, '#6f8656'), (0.85, '#9aab6a'), (1, '#cbd295'))
-    c = misch(c, farbe(t2, (0, '#4fae94'), (1, '#8fe0c0')), kontrast(t2, 0.93, 0.95) * bueschel * 0.8)
-    speichere('moos', licht(c, h, 0.8) + (f[..., None] - 0.5) * 22, h, 5)
+    """Weiche Moospolster mit einzelnen hellen Trieben."""
+    d, n, z = zellen(201, 121, 0.16); d2, n2, z2 = zellen(204, 3600, 0.05); g = rausch(202, 2, 40, 1.0); f = rausch(203, 60, 512, -0.1)
+    kissen = 1 - kontrast(d[..., 0], 0.0, 0.85); bueschel = 1 - kontrast(d2[..., 0], 0.05, 0.62); t = je_zelle(n, z, 205); t2 = je_zelle(n2, z2, 206)
+    h = kissen * 0.8 + bueschel * 0.1 + g * 0.5 + f * 0.05
+    c = farbe(norm(kissen * 0.5 + bueschel * 0.2 + t * 0.2 + g * 0.6), (0, '#36493a'), (0.35, '#4f6a48'), (0.65, '#6f8c57'), (0.85, '#8fa668'), (1, '#b3c283'))
+    c = misch(c, farbe(t2, (0, '#a8d8a0'), (1, '#d8f0b0')), kontrast(t2, 0.94, 0.96) * bueschel * 0.6)
+    speichere('moos', licht(c, h, 0.5) + (f[..., None] - 0.5) * 16, h, 3)
 
 
 def myzel():
@@ -257,22 +259,30 @@ def amethyst():
 
 
 def geode():
-    """Dichter Rasen aus kleinen, leuchtend hellen Kristallspitzen."""
-    d, n, z = zellen(261, 400, 0.03); g = rausch(262, 2, 40, 0.9); t = je_zelle(n, z, 263); w = je_zelle(n, z, 264) * 2 * np.pi
-    spitze = 1 - np.clip(d[..., 0] * 1.35, 0, 1); h = spitze * (0.5 + t * 0.6) + g * 0.2
-    seite = norm(np.sin(np.round((np.arctan2(np.roll(h, 3, 0) - np.roll(h, -3, 0), np.roll(h, 3, 1) - np.roll(h, -3, 1)) + w) / (np.pi / 3)) * 1.7))
-    c = farbe(np.clip(seite * 0.45 + spitze * 0.35 + g * 0.3, 0, 1), (0, '#2f3f78'), (0.35, '#4d78b8'), (0.65, '#8fbce0'), (1, '#e6f4ff'))
-    speichere('geode', licht(c, h, 0.7), h, 5)
+    """Heller Glasstaub mit einzelnen eingewachsenen Kristallspitzen."""
+    g = rausch(261, 2, 30, 1.1); f = rausch(262, 30, 400, 0.2); korn = rausch(263, 160, 512, -0.4); d, n, z = zellen(264, 196, 0.02); t = je_zelle(n, z, 265); w = je_zelle(n, z, 266) * 2 * np.pi
+    da = (t > 0.86) * (1 - kontrast(d[..., 0], 0.1, 0.2)); innen = np.clip(1 - d[..., 0] / 0.2, 0, 1) * (t > 0.86)
+    hx, hy = np.roll(innen, 3, 1) - np.roll(innen, -3, 1), np.roll(innen, 3, 0) - np.roll(innen, -3, 0)
+    seite = norm(np.sin(np.round((np.arctan2(hy, hx) + w) / (np.pi / 3)) * 1.7))
+    h = g * 0.7 + f * 0.12 + innen * 0.6
+    c = farbe(norm(g + f * 0.4), (0, '#7f78b4'), (0.4, '#a49cd0'), (0.75, '#c8c0e8'), (1, '#ebe4fb'))
+    c = misch(c, farbe(np.clip(seite * 0.7 + innen * 0.4, 0, 1), (0, '#5a78c0'), (0.5, '#93c4ea'), (1, '#ecfaff')), da)
+    speichere('geode', licht(c, h, 0.6) + (korn[..., None] - 0.5) * 20, h, 5)
 
 
 def schiefer():
-    """Dünne, schräg geschichtete Platten."""
-    w = rausch(271, 2, 16, 1.0); f = rausch(272, 40, 512, 0.1); lage = Y * 14 + X * 4 + (w - 0.5) * 2.4; r = lage - np.floor(lage)
-    d, n, z = zellen(273, 81, 0.18); bruch = 1 - kontrast(d[..., 1] - d[..., 0], 0.0, 0.06)
-    stufe = r * 0.6 + je_zelle(n, z, 275) * 0.45; h = stufe - bruch * 0.3 + f * 0.1
-    c = farbe(norm(stufe + f * 0.35 + w * 0.5), (0, '#2b333b'), (0.4, '#48545e'), (0.75, '#6d7b86'), (1, '#9babb5'))
-    c = c * (1 - 0.35 * bruch)[..., None]
-    speichere('schiefer', licht(c, h, 0.8) + (f[..., None] - 0.5) * 22, h, 5)
+    """Große, gebrochene Schieferplatten, jede leicht geneigt und fein gemasert."""
+    h = np.zeros((N, N), np.float32); ton = np.zeros((N, N), np.float32); bruch = np.zeros((N, N), np.float32); g = rausch(271, 2, 40, 0.9); f = rausch(272, 40, 512, 0.1)
+    for k, (anzahl, wucht) in enumerate([(25, 0.8), (144, 0.35)]):
+        d, n, z = zellen(273 + k, anzahl, 0.16); r = np.random.default_rng(276 + k); s = int(round(anzahl ** 0.5))
+        a, b = (r.random(z) - 0.5).astype(np.float32)[n], (r.random(z) - 0.5).astype(np.float32)[n]
+        h += (a * np.sin(X * np.pi * 2 * s / 2) + b * np.sin(Y * np.pi * 2 * s / 2) + je_zelle(n, z, 278 + k)) * 0.5 * wucht; ton += je_zelle(n, z, 280 + k) * wucht
+        bruch = np.maximum(bruch, (1 - kontrast(d[..., 1] - d[..., 0], 0.0, 0.05)) * (1 if k == 0 else 0.6))
+    maser = norm(rausch(284, 6, 200, 0.5, (0.18, 1)))
+    h = h - bruch * 0.3 + maser * 0.1 + g * 0.15 + f * 0.04
+    c = farbe(norm(ton * 0.8 + maser * 0.35 + g * 0.5), (0, '#38434c'), (0.4, '#515f6a'), (0.75, '#71808b'), (1, '#99a9b3'))
+    c = c * (1 - 0.45 * bruch)[..., None]
+    speichere('schiefer', licht(c, h, 0.6) + (f[..., None] - 0.5) * 14, h, 4)
 
 
 def nasskies():

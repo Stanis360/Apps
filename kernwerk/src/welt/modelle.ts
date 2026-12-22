@@ -4,6 +4,7 @@ import type { PlanetId, Typ } from '../daten';
 import type { Gebaeude } from '../fabrik';
 import { Former } from './former';
 import type { Teil } from './former';
+import { antenne, fass, kiste, klima, leiter, schrank } from './bauteile';
 import { E4, HEISS, KALT, S, TAU, WARM, drehe, fenster, gelaender, klemme, pumpe, reaktor, schlot, sockel } from './bauteile';
 import type { Bau, Modell } from './bauteile';
 import { NEUBAU } from './neubau';
@@ -458,12 +459,43 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
   ...NEUBAU,
 };
 
+/** Kleinkram je Gebäude, nur aus der Nähe zu sehen. */
+const BEIWERK: Partial<Record<Typ, (b: Former) => void>> = {
+  mine: (b) => { schrank(b, -0.33, 0.07, 0.33, 0.4); leiter(b, 0, -0.37, 0.1, 0.94); },
+  schmelze: (b) => { kiste(b, 0.34, 0.08, 0.32, 0.13, 'dunkel', 0.5); leiter(b, -0.1, -0.44, 0.08, 0.6); },
+  montage: (b) => { klima(b, 0.68, 0.58, 0.45, 0.2); klima(b, 0.68, 0.58, 0.2, 0.2); antenne(b, 0.72, 0.8, -0.72, 0.6); leiter(b, 0.5, 0.89, 0.08, 0.6); leiter(b, 0.9, -0.3, 0.08, 0.6, false); },
+  zelle: (b) => { klima(b, -0.66, 0.7, -0.62, 0.24); klima(b, 0.66, 0.7, -0.62, 0.24); schrank(b, 0.78, 0.08, 0.68, 0.5); fass(b, -0.8, 0.08, -0.22, 'gold'); fass(b, -0.8, 0.08, -0.02, 'rot'); leiter(b, 0.3, -0.36, 0.1, 0.72); },
+  geo: (b) => { leiter(b, 0.46, 0.0, 0.1, 0.6); antenne(b, 0.7, 0.58, -0.6, 0.5); klima(b, 0.7, 0.58, -0.2, 0.18); },
+  kraft: (b) => { klima(b, 0, 0.74, -0.2, 0.3); klima(b, 0, 0.74, -0.62, 0.24); leiter(b, 0.89, -0.5, 0.08, 0.76, false); schrank(b, 0.72, 0.08, 0.24, 0); fass(b, -0.84, 0.08, 0.84, 'gold'); antenne(b, 0.8, 0.74, -0.76, 0.55); },
+  labor: (b) => { antenne(b, 0.78, 0.76, -0.72, 0.7); klima(b, 0.72, 0.5, 0.74, 0.2); klima(b, -0.76, 0.5, -0.72, 0.18); leiter(b, -0.6, 0.89, 0.08, 0.5); b.rohr([[0.42, 0.62, -0.5], [0.3, 0.72, -0.62], [-0.1, 0.62, -0.72], [-0.2, 0.52, -0.56]], 0.03, 'kupfer'); },
+  teilewerk: (b) => { klima(b, 0.74, 1.04, 0.4, 0.18); klima(b, 0.74, 1.04, 0.1, 0.18); kiste(b, -0.72, 0.57, 0.36, 0.13); kiste(b, -0.7, 0.57, 0.5, 0.1, 'rotS', 0.7); leiter(b, 0.4, 0.89, 0.08, 0.56); schrank(b, 0.44, 0.57, -0.42, 0); },
+  grossmine: (b) => { klima(b, 0.34, 1.52, 0.34, 0.2); leiter(b, 0.2, 0.49, 0.9, 1.5); antenne(b, -0.44, 1.52, -0.36, 0.6); schrank(b, 0.86, 0.11, 0.6, 1.57); fass(b, -0.86, 0.11, 0.5, 'gold'); fass(b, -0.86, 0.11, 0.3, 'rot'); },
+  grossschmelze: (b) => { klima(b, 0, 0.76, -0.68, 0.24); leiter(b, 0.89, -0.4, 0.08, 0.8, false); leiter(b, -0.89, -0.4, 0.08, 0.8, false); schrank(b, -0.78, 0.08, 0.86, 0); fass(b, 0.82, 0.08, 0.84, 'gold'); },
+  station: (b) => { kiste(b, -0.36, 0.3, -0.76, 0.17); kiste(b, -0.16, 0.3, -0.78, 0.13, 'rotS', 0.6); kiste(b, -0.34, 0.43, -0.76, 0.12, 'gold', 0.5); schrank(b, 0.2, 0.3, -0.78, 0); antenne(b, -0.72, 0.6, 0.28, 0.6); },
+  frachter: (b) => { schrank(b, 0, 0.08, -0.86, 0); fass(b, 0.3, 0.08, 0.84, 'gold'); fass(b, 0.48, 0.08, 0.86, 'rot'); b.rohr([[-0.78, 0.2, 0.2], [-0.62, 0.16, 0.1], [-0.4, 0.3, 0]], 0.03, 'gummi'); },
+  rampe: (b) => { leiter(b, 0.92, -0.1, 0.1, 3.1, false); schrank(b, -0.36, 0.08, -0.84, 0); kiste(b, -0.8, 0.08, 0.76, 0.18); kiste(b, -0.6, 0.08, 0.82, 0.14, 'rotS', 0.6); fass(b, 0.3, 0.08, 0.84, 'gold'); },
+  methan: (b) => { klima(b, 0.42, 0.74, 0.44, 0.26); leiter(b, 0.88, 0.5, 0.08, 0.76, false); schrank(b, -0.2, 0.08, 0.8, 0); antenne(b, 0.76, 0.74, 0.1, 0.5); leiter(b, -0.42, 0.24, 0.1, 0.9); },
+  fusion: (b) => { schrank(b, 0.62, 0.08, 0.8, 0.5); schrank(b, -0.62, 0.08, 0.8, -0.5); leiter(b, 0, -0.86, 0.1, 0.66); },
+  magma: (b) => { schrank(b, 0.62, 0.08, 0.8, 0.5); fass(b, -0.66, 0.08, 0.76, 'gold'); fass(b, -0.8, 0.08, 0.64, 'rot'); leiter(b, 0, -0.86, 0.1, 0.66); },
+  puffer: (b) => { leiter(b, 0.3, 0.43, 0.08, 0.76); klima(b, -0.15, 0.8, 0, 0.2); },
+  akku: (b) => { schrank(b, 0.3, 0.08, 0.36, 0); },
+  osmose: (b) => { leiter(b, -0.92, 0.3, 0.08, 0.76, false); schrank(b, 0.7, 0.08, -0.82, 3.14); fass(b, -0.78, 0.08, -0.8, 'gold'); },
+  bio: (b) => { schrank(b, 0.74, 0.08, 0.82, 0.3); fass(b, -0.84, 0.08, 0.82, 'gruen'); },
+  plasma: (b) => { schrank(b, 0.8, 0.08, 0.8, 0.6); antenne(b, 0.84, 0.08, -0.84, 1.3); },
+  replikator: (b) => { schrank(b, 0.82, 0.08, 0.82, 0.6); schrank(b, -0.82, 0.08, 0.82, -0.6); },
+  nullpunkt: (b) => { schrank(b, 0.4, 0.1, 1.34, 0); schrank(b, 0.1, 0.1, 1.34, 0); kiste(b, -1.3, 0.1, 1.2, 0.2); fass(b, -1.3, 0.1, 0.9, 'gold'); },
+  rohrfabrik: (b) => { kiste(b, -1.34, 0.1, 1.3, 0.18); kiste(b, -1.32, 0.1, 1.06, 0.15, 'rotS', 0.6); fass(b, 1.34, 0.1, 1.34, 'gold'); fass(b, 1.18, 0.1, 1.36, 'rot'); schrank(b, 0.8, 0.1, 1.38, 0); },
+  schmiede: (b) => { kiste(b, 1.32, 0.1, 1.3, 0.2, 'dunkel'); schrank(b, -1.3, 0.1, 1.32, -0.5); fass(b, 1.36, 0.1, 1.0, 'gold'); },
+  antimaterie: (b) => { schrank(b, 1.3, 0.1, 1.3, 0.7); schrank(b, -1.3, 0.1, 1.3, -0.7); },
+  katapult: (b) => { kiste(b, 1.3, 0.1, 1.28, 0.2); kiste(b, 1.28, 0.26, 1.26, 0.15, 'rotS', 0.6); schrank(b, 0.9, 0.1, 1.36, 0); },
+};
+
 const fertig = new Map<string, Modell>();
 export function modell(typ: Exclude<Typ, 'band'>, p: PlanetId): Modell {
   const name = typ === 'mine' ? typ + p : typ;
   let m = fertig.get(name);
   if (!m) {
-    const d = BAU[typ], mach = (fein: boolean) => { const b = new Former(fein); d.form(b, p); return b.teile; };
+    const d = BAU[typ], mach = (fein: boolean) => { const b = new Former(fein); if (fein) BEIWERK[typ]?.(b); d.form(b, p); return b.teile; };
     fertig.set(name, (m = { hoehe: d.hoehe, lampen: d.lampen ?? [], quellen: d.quellen ?? [], fein: mach(true), grob: mach(false) }));
   }
   return m;

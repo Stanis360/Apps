@@ -1,4 +1,4 @@
-import { Matrix4, TorusGeometry } from 'three';
+import { Matrix4, Quaternion, TorusGeometry, Vector3 } from 'three';
 import type { BufferGeometry } from 'three';
 import { PLANETEN, TEIL_IDS } from '../daten';
 import type { PlanetId, Rohstoff, Ware } from '../daten';
@@ -49,6 +49,27 @@ export const erzform = (kristall: boolean): BufferGeometry => bau(false, (b) => 
   else b.stein(0, 0.06, 0, 0.17, WEISS, 4, 0.8, 0.25, 1).stein(0.17, 0.03, 0.08, 0.09, WEISS, 9).stein(-0.1, 0.02, 0.15, 0.07, WEISS, 13);
 });
 
+const buschel = (b: Former, n: number, hoch: number, weit: number, toene: string[], dick = 0.018, leucht = 0) => {
+  for (let k = 0; k < n; k++) { const a = k * 2.4, r = 0.02 + 0.09 * Math.sqrt(k / n) * weit * 2, h = hoch * (0.6 + ((k * 7) % 5) * 0.1), x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const halm = (p: number[], q: number[], d0: number, d1: number) => { const v = new Vector3(q[0] - p[0], q[1] - p[1], q[2] - p[2]), l = v.length(); b.dreh(0, 0, 0, [[d0, 0], [d1, l]], [toene[k % toene.length], 0.75, 0, leucht, 3], { ecken: 3, m: new Matrix4().compose(new Vector3(...p), new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), v.normalize()), new Vector3(1, 1, 1)) }); };
+    halm([x, -0.03, z], [x * 1.9, h * 0.62, z * 1.9], dick, dick * 0.75); halm([x * 1.9, h * 0.62, z * 1.9], [x * 3.2, h, z * 3.2], dick * 0.75, 0); }
+};
+const kiesel = (b: Former, n: number, toene: string[], rauh = 0.8) => { for (let k = 0; k < n; k++) { const a = k * 2.4, r = 0.13 * Math.sqrt(k); b.stein(Math.cos(a) * r, 0.01, Math.sin(a) * r, 0.045 + ((k * 5) % 4) * 0.016, [toene[k % toene.length], rauh, 0], k + 2, 0.65); } };
+const splitter = (b: Former, n: number, toene: string[], hoch: number, leucht = 0.12) => { for (let k = 0; k < n; k++) { const a = k * 2.2, r = 0.05 * k; b.kristall([Math.cos(a) * r * 0.6, -0.02, Math.sin(a) * r * 0.6], [Math.cos(a) * r * 1.4, hoch * (1 - (k % 3) * 0.24), Math.sin(a) * r * 1.4], 0.028 + (k % 2) * 0.01, [toene[k % toene.length], 0.08, 0.1, leucht]); } };
+/** Kleiner Bewuchs, der dicht in Flecken steht: zwei Formen je Planet und wie dicht. */
+export const BEWUCHS: Record<PlanetId, [(b: Former) => void, (b: Former) => void, number]> = {
+  eis: [(b) => splitter(b, 5, ['#cfeefa', '#9fd6ec'], 0.24, 0.06), (b) => kiesel(b, 5, ['#e8f3f8', '#b9cddb', '#8fa3b3']), 0.16],
+  lava: [(b) => kiesel(b, 6, ['#33262b', '#4d3b41', '#241a1e'], 0.55), (b) => { kiesel(b, 4, ['#3a2c31', '#54434a']); b.stein(0.02, 0.005, 0.1, 0.05, ['#ff6a1c', 0.7, 0, 1.4], 3, 0.4); }, 0.2],
+  wueste: [(b) => buschel(b, 13, 0.3, 0.6, ['#c9a45a', '#a8843e', '#dcc07c']), (b) => kiesel(b, 6, ['#b8743f', '#d49a63', '#8f5a36']), 0.17],
+  salz: [(b) => { for (let k = 0; k < 6; k++) b.kasten(Math.sin(k * 4) * 0.12, -0.01, Math.cos(k * 3) * 0.12, 0.05 + (k % 3) * 0.02, 0.05 + (k % 2) * 0.04, 0.06, ['#fff8f5', 0.4, 0], { ry: k, k: 0 }); }, (b) => buschel(b, 9, 0.2, 0.5, ['#d8667f', '#b8506e', '#f09aa8'], 0.026), 0.17],
+  pilz: [(b) => buschel(b, 15, 0.34, 0.7, ['#5f8f45', '#7fae58', '#4a7a3e']), (b) => { for (let k = 0; k < 5; k++) { const a = k * 2.3, r = 0.05 * k, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.17 - k * 0.018; b.stab([x, -0.02, z], [x, h, z], 0.014, ['#efe4cf', 0.7, 0], 0.011, 5).dreh(x, h - 0.01, z, [[0.055, 0], [0.05, 0.025], [0.028, 0.045], [0, 0.052]], [k % 2 ? '#d9a25a' : '#c9603f', 0.45, 0, 0.25, 2], { rund: true, ecken: 9 }); } }, 0.42],
+  kristall: [(b) => splitter(b, 6, ['#d9b8ff', '#a98be8', '#7fe0f0'], 0.3, 0.16), (b) => splitter(b, 4, ['#f0dcff', '#c08cff'], 0.17, 0.12), 0.24],
+  sturm: [(b) => buschel(b, 13, 0.3, 0.6, ['#5b6a5c', '#7a8872', '#46554c']), (b) => kiesel(b, 7, ['#6b7a85', '#4d5a64', '#8a98a2'], 0.3), 0.24],
+  ruinen: [(b) => buschel(b, 11, 0.3, 0.6, ['#7f8a4f', '#a09a58', '#5f7a55']), (b) => { kiesel(b, 4, ['#b5a58c', '#8f8068']); b.kasten(0.1, 0, 0.06, 0.16, 0.03, 0.05, ['#8a5038', 0.6, 0.6], { ry: 0.6, k: 0 }).kasten(-0.12, 0, -0.05, 0.1, 0.05, 0.09, ['#a5967e', 0.85, 0], { ry: 1.4, k: 0 }); }, 0.24],
+};
+/** Formen, deren Rundungen weich gezeichnet werden. */
+export const RUND: Partial<Record<PlanetId, number[]>> = { pilz: [0, 1, 2], salz: [0] };
+
 /** Zierde der Landschaft: je Planet drei Formen, ungefähr 1 hoch. Die zweite Zahl sagt, wie häufig sie ist. */
 export const ZIERDE: Record<PlanetId, [(b: Former) => void, number][]> = {
   eis: [
@@ -74,13 +95,13 @@ export const ZIERDE: Record<PlanetId, [(b: Former) => void, number][]> = {
   pilz: [
     [(b) => {
       const pilz = (x: number, z: number, h: number, r: number, hut: string, neig: number) => {
-        const X = x + neig * h, k: [number, number][] = [[r * 0.3, 0], [r * 0.92, -r * 0.1], [r, 0], [r * 0.86, r * 0.32], [r * 0.5, r * 0.56], [0, r * 0.64]];
-        b.rohr([[x, -0.1, z], [x + neig * h * 0.3, h * 0.4, z], [X, h, z]], r * 0.17, ['#e9dcc4', 0.7, 0]).dreh(X, h, z, k, [hut, 0.42, 0], { rund: true, ecken: 11 }).dreh(X, h - 0.01, z, [[r * 0.94, -r * 0.09], [r * 0.2, -r * 0.02]], ['#8dffcf', 0.5, 0, 1.5, 2], { ecken: 11 });
+        const X = x + neig * h, k: [number, number][] = [[r * 0.3, 0], [r * 0.92, -r * 0.1], [r, 0], [r * 0.96, r * 0.16], [r * 0.83, r * 0.33], [r * 0.6, r * 0.49], [r * 0.32, r * 0.59], [0, r * 0.63]];
+        b.rohr([[x, -0.1, z], [x + neig * h * 0.3, h * 0.4, z], [X, h, z]], r * 0.17, ['#e9dcc4', 0.7, 0]).dreh(X, h, z, k, [hut, 0.3, 0], { rund: true, ecken: 22 }).dreh(X, h - 0.01, z, [[r * 0.94, -r * 0.09], [r * 0.2, -r * 0.02]], ['#8dffcf', 0.5, 0, 1.5, 2], { ecken: 22 });
         for (let i = 0; i < 5; i++) { const a = i * 1.26 + h * 5; b.kugel(X + Math.cos(a) * r * 0.62, h + r * 0.44, z + Math.sin(a) * r * 0.62, r * 0.1, ['#fff0d8', 0.5, 0, 0.5, 2], 0.6); }
       };
       pilz(0, 0, 1.7, 0.72, '#c4452f', 0.07); pilz(0.46, 0.3, 0.86, 0.34, '#d8653f', 0.2); pilz(-0.42, 0.26, 0.6, 0.25, '#b83a3a', -0.25);
     }, 2.2],
-    [(b) => { for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.1 + k * 0.055, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.95 - k * 0.1; b.stab([x * 0.6, -0.05, z * 0.6], [x, h, z], 0.03, ['#cfe6d8', 0.6, 0, 0.12, 2], 0.02).dreh(x, h - 0.02, z, [[0.13, 0], [0.09, 0.09], [0, 0.17]], [k % 2 ? '#3fd6c0' : '#6a8cff', 0.35, 0, 1.3, 2], { rund: true, ecken: 8 }); } }, 2.6],
+    [(b) => { for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.1 + k * 0.055, x = Math.cos(a) * r, z = Math.sin(a) * r, h = 0.95 - k * 0.1; b.stab([x * 0.6, -0.05, z * 0.6], [x, h, z], 0.03, ['#cfe6d8', 0.6, 0, 0.12, 2], 0.02).dreh(x, h - 0.02, z, [[0.13, 0], [0.09, 0.09], [0, 0.17]], [k % 2 ? '#3fd6c0' : '#6a8cff', 0.35, 0, 1.3, 2], { rund: true, ecken: 12 }); } }, 2.6],
     [(b) => { for (let k = 0; k < 9; k++) { const a = k * 0.7 + (k % 2) * 0.2, l = 0.36 + (k % 3) * 0.12; b.rohr([[0, 0, 0], [Math.cos(a) * l * 0.5, l * 0.95, Math.sin(a) * l * 0.5], [Math.cos(a) * l * 1.15, l * 0.55, Math.sin(a) * l * 1.15]], 0.035, [k % 2 ? '#5f9a4e' : '#7fb85c', 0.7, 0]); } b.kugel(0, 0.1, 0, 0.13, ['#e05fb4', 0.4, 0, 0.7, 2]); }, 4],
   ],
   kristall: [

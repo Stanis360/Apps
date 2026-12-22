@@ -24,6 +24,8 @@ export class Umwelt {
     uSturm: { value: 0 },
     /** Stärke der Resonanzwelle auf dem Kristallplaneten. */
     uWelle: { value: 0 },
+    /** Schatten der Wolken, die über das Land ziehen. */
+    tWolk: { value: textur('rauschen') }, uWolk: { value: 0.5 },
     /** Drehung des Planeten im Raum. Im Spiel steht er still, auf der Sternenkarte nicht. */
     uLage: { value: new Matrix3() },
   };
@@ -35,7 +37,7 @@ const f = (n: number) => n.toFixed(5);
 export const KARTE_GLSL = `
 vec2 kartenort(vec3 p){ return vec2((atan(p.x, p.y) * ${f(RADIUS)} + ${f(MITTE_X)}) / ${f(BREITE)}, (asin(clamp(p.z / length(p), -1., 1.)) * ${f(RADIUS)} + ${f(MITTE_Y - NORD)}) / ${f(HOEHE)}); }`;
 const KOPF = `
-uniform float uUhr, uNachtlicht, uLampen, uSturm; uniform vec3 uSonne, uNachtfarbe; uniform mat3 uLage; uniform sampler2D tLicht;
+uniform float uUhr, uNachtlicht, uLampen, uSturm, uWolk; uniform sampler2D tWolk; uniform vec3 uSonne, uNachtfarbe; uniform mat3 uLage; uniform sampler2D tLicht;
 varying vec3 vPlanet;
 float tagBei(vec3 p){ return smoothstep(-.12, .22, dot(normalize(p), uSonne)); }
 ${KARTE_GLSL}`;
@@ -85,25 +87,31 @@ export function stoff(w: Umwelt, z: Zusatz, p: MeshStandardMaterialParameters = 
         ${z.leuchten ?? ''}`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         vec3 umgebung = mix(uNachtfarbe * uNachtlicht, vec3(1.), tag);
+        if (uWolk > .01) { vec2 wo = kartenort(vPlanet) * vec2(3., .68) + vec2(uUhr * .0016, uUhr * .0006); float wk = textureLod(tWolk, wo, 0.).r * .7 + textureLod(tWolk, wo * vec2(3., 3.1) + .4, 0.).g * .3;
+          wk = 1. - smoothstep(.47, .6, wk) * uWolk; reflectedLight.directDiffuse *= wk; reflectedLight.directSpecular *= wk; }
         reflectedLight.indirectDiffuse *= umgebung; reflectedLight.indirectSpecular *= umgebung;`);
   };
   m.customProgramCacheKey = () => z.name;
   return m;
 }
 
+/** Was sich auf Dächern absetzt: Farbe und Menge. */
+const BELAG: Record<PlanetId, [string, number]> = { eis: ['#f3f9ff', 0.95], lava: ['#33272a', 0.7], wueste: ['#dba968', 0.75], salz: ['#fff1ee', 0.6], pilz: ['#5f8a45', 0.62], kristall: ['#d9c8ff', 0.4], sturm: ['#3f4a52', 0.35], ruinen: ['#a58c68', 0.7] };
+
 /** Alle Gebäude und Waren: Farbe je Eckpunkt, dazu Rauheit, Metall, Leuchten und Art aus aMat, Blech aus der Textur. */
-export function teilestoff(w: Umwelt, geist = false): MeshStandardMaterial {
+export function teilestoff(w: Umwelt, geist = false, natur = false, glatt = false): MeshStandardMaterial {
   return stoff(w, {
-    name: geist ? 'geist' : 'teil',
-    uniforms: { tBlech: { value: textur('metall') }, tBlechN: { value: textur('metall-n') } },
+    name: geist ? 'geist' : natur ? (glatt ? 'rund' : 'natur') : 'teil',
+    uniforms: { tBlech: { value: textur(natur ? 'fels' : 'metall') }, tBlechN: { value: textur(natur ? 'fels-n' : 'metall-n') }, uBelag: { value: new Color(BELAG[w.id][0]) }, uBelegt: { value: BELAG[w.id][1] } },
     vertexKopf: 'attribute vec4 aMat; attribute vec4 iDaten; varying vec4 vMat; varying vec4 vDaten; varying vec3 vObj, vObjN; varying vec2 vBand; varying mat3 vDreh;',
     vertex: `vMat = aMat; vDaten = iDaten; vObj = position; vObjN = normal; vBand = uv;
+      ${natur ? '// Halme wiegen sich im Wind.\n#ifdef USE_INSTANCING\n if (aMat.w > 2.5) { vec3 wo = instanceMatrix[3].xyz; float hh = max(0., position.y); transformed.xz += vec2(sin(uUhr * 1.9 + wo.x * .9 + wo.z * .7), cos(uUhr * 1.4 + wo.y * .8)) * hh * hh * .55; }\n#endif' : ''}
       #ifdef USE_INSTANCING
         vDreh = normalMatrix * mat3(instanceMatrix);
       #else
         vDreh = normalMatrix;
       #endif`,
-    fragmentKopf: 'varying vec4 vMat, vDaten; varying vec3 vObj, vObjN; varying vec2 vBand; varying mat3 vDreh; uniform sampler2D tBlech, tBlechN; vec2 blechOrt; int blechAchse; float bandDunkel;',
+    fragmentKopf: 'varying vec4 vMat, vDaten; varying vec3 vObj, vObjN; varying vec2 vBand; varying mat3 vDreh; uniform sampler2D tBlech, tBlechN; uniform vec3 uBelag; uniform float uBelegt; float belag = 0.; vec2 blechOrt; int blechAchse; float bandDunkel;',
     farbe: `{
       vec3 b = abs(vObjN), dx = dFdx(vObj), dy = dFdy(vObj); vec2 gx, gy; const float Q = .62;
       blechAchse = b.y > b.x && b.y > b.z ? 1 : b.x > b.z ? 0 : 2;
@@ -115,15 +123,23 @@ export function teilestoff(w: Umwelt, geist = false): MeshStandardMaterial {
         diffuseColor.rgb *= .82 + .22 * smoothstep(.12, .3, fein);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.62, .55, .66), (1. - smoothstep(.07, .1, w)) * (1. - smoothstep(.27, .3, k)) * .75);
         bandDunkel = 1.;
-      } else if (vMat.z < .05) diffuseColor.rgb *= textureGrad(tBlech, blechOrt, gx, gy).rgb * 1.12;
+      } else if (vMat.z < .05) diffuseColor.rgb *= ${natur ? (glatt ? '.88 + textureGrad(tBlech, blechOrt * .5, gx * .5, gy * .5).g * .35' : '.66 + textureGrad(tBlech, blechOrt, gx, gy).g * 1.05') : 'textureGrad(tBlech, blechOrt, gx, gy).rgb * 1.08'};
+      ${geist || natur ? '' : `// Unten staubig, auf Dächern liegt, was vom Himmel fällt.
+        if (vMat.z < .05 && bandDunkel < .5) {
+          vec3 hoch = normalize(vPlanet); float auf = dot(normalize(vDreh * vObjN), normalize((viewMatrix * vec4(uLage * hoch, 0.)).xyz)), h0 = length(vPlanet) - ${f(RADIUS)};
+          vec2 q = vObj.xz + vec2(.37, .81); float n = textureLod(tWolk, q * .23, 0.).r * .6 + textureLod(tWolk, q * 1.1, 0.).g * .45;
+          diffuseColor.rgb *= mix(vec3(1.), mix(uBelag * .8, vec3(.62), .5), (1. - smoothstep(.02, .42, h0 + n * .16)) * .5);
+          belag = smoothstep(.55, .9, auf) * smoothstep(.74 - uBelegt * .3, .84 - uBelegt * .3, n) * step(.12, vMat.x) * uBelegt * smoothstep(.16, .3, h0);
+          diffuseColor.rgb = mix(diffuseColor.rgb, uBelag, belag * .85);
+        }`}
       ${geist ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vDaten.y > .5 ? vec3(.25, 1., .5) : vec3(1., .18, .1), .62); diffuseColor.a = .62;' : ''}
     }`,
-    rauheit: 'roughnessFactor = vMat.x;', metall: 'metalnessFactor = vMat.y;',
+    rauheit: 'roughnessFactor = mix(vMat.x, .92, belag);', metall: 'metalnessFactor = vMat.y * (1. - belag);',
     neigung: `if (vMat.z < .05 && bandDunkel < .5) {
-      vec2 n = texture2D(tBlechN, blechOrt).rg * 2. - 1.; n *= .55;
+      vec2 n = texture2D(tBlechN, blechOrt).rg * 2. - 1.; n *= ${glatt ? '.12' : '.55'};
       vec3 o = blechAchse == 1 ? vec3(n.x, 0., n.y) : blechAchse == 0 ? vec3(0., n.y, n.x) : vec3(n.x, n.y, 0.);
       normal = normalize(normal + vDreh * o); }`,
-    leuchten: `{ float an = vMat.w > 1.5 ? vDaten.y * mix(1., .35, tag) : max(vDaten.y, .12); totalEmissiveRadiance += vColor.rgb * vMat.z * an; ${geist ? 'totalEmissiveRadiance += diffuseColor.rgb * .35;' : 'totalEmissiveRadiance += vec3(1., .9, .75) * vDaten.z;'} }`,
+    leuchten: `{ float an = vMat.w > 1.5 ? vDaten.y * mix(1., .35, tag) : max(vDaten.y, .12); totalEmissiveRadiance += vColor.rgb * vMat.z * an; ${natur ? '// Kristalle: Licht fängt sich an den Kanten.\n if (vMat.x < .2) { float f = 1. - abs(dot(normalize(vViewPosition), normal)); totalEmissiveRadiance += diffuseColor.rgb * (f * f * .85 + .05) * (.18 + tag * .82); }' : ''} ${geist ? 'totalEmissiveRadiance += diffuseColor.rgb * .35;' : 'totalEmissiveRadiance += vec3(1., .9, .75) * vDaten.z;'} }`,
   }, { vertexColors: true, transparent: geist, depthWrite: !geist });
 }
 export const weg = (...m: Material[]): void => m.forEach((n) => n.dispose());

@@ -11,7 +11,7 @@ export const LACK = {
   band: ['#4c4152', 0.8, 0.05, 0, 1],
 } as const satisfies Record<string, Lack>;
 export type LackName = keyof typeof LACK;
-type Farbe = LackName | Lack;
+export type Farbe = LackName | Lack;
 
 /** Bewegt ein Teil. Liefert es false, ist das Teil gerade nicht da. t ist die Uhr der Maschine. */
 export type Gelenk = (m: Matrix4, t: number, g?: Partial<Gebaeude>) => unknown;
