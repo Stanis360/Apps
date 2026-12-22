@@ -10,6 +10,11 @@ geht es zur nächsten, schwereren Insel.
 **Großes Ziel:** Insel für Insel (Strand, Dschungel, Vulkan) herausfinden, warum das Meer steigt, und das Festland erreichen.
 Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle Insel neu und behält die Baupläne.
 
+## Langfristiger Plan (Stanis, 2026-12-22, noch nicht im Bau)
+1. **Story-Modus:** Insel für Insel bis zum Festland.
+2. **Endlos-Modus:** wird danach freigeschaltet, mit zufälligen Inseln.
+3. **Missionen:** später, unterschiedlich schwer. Inhalt und Schwierigkeitsgrade sind noch offen.
+
 ## Erste Version
 - Eine zufällige Insel, drei Nächte, drei Rohstoffe (Holz, Stein, Fasern), dazu Nahrung.
 - Tag 180 s, Nacht 90 s, also höchstens 13,5 Minuten (Vorschlag). Die geplanten 30–45 Minuten kommen mit mehr Inhalt.
