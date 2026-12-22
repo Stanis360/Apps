@@ -120,6 +120,10 @@ export function installTestHook(game: Phaser.Game) {
       const r = run();
       return { avoid: r.pillarAvoid(), veins: r.veinTiles() };
     },
+    /** Text der Erz-Anzeige im HUD. */
+    hudOreText() {
+      return (game.scene.getScene('hud') as unknown as { oreText: { text: string } }).oreText.text;
+    },
     caveConnected() {
       const r = run();
       return allFloorConnected(r.map, { x: Math.floor(r.player.x / TILE), y: Math.floor(r.player.y / TILE) });

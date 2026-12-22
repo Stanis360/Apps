@@ -67,6 +67,7 @@ export const T = {
   hud: {
     level: (n: number) => `Level ${n}`,
     ore: (n: number) => `Erz ${n}`,
+    oreAndGlow: (ore: number, glow: number) => `Erz ${ore}  ·  Leuchterz ${glow}`,
     turrets: (placed: number, max: number) => `Geschütze ${placed}/${max}`,
     bossIn: (t: string) => `Boss in ${t}`,
     boss: 'Brutmutter',
@@ -81,6 +82,7 @@ export const T = {
     bossArrives: 'Die Brutmutter kommt!',
     queenArrives: 'Die Kristallkönigin erwacht!',
     oreGained: (n: number) => `+${n} Erz`,
+    oreAndGlowGained: (ore: number, glow: number) => `+${ore} Erz  ·  +${glow} Leuchterz`,
   },
   levelUp: {
     title: 'Level aufgestiegen!',

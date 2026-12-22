@@ -312,7 +312,8 @@ export class RunScene extends Phaser.Scene {
       const gain = Math.round(BALANCE.ore.orePerVein * this.state.stats.oreYieldMult);
       this.state.ore += gain;
       this.state.glow += LAYERS[this.layer].glowPerVein;
-      this.events.emit('hint', T.hud.oreGained(gain), '#4da6ff');
+      const glowGain = LAYERS[this.layer].glowPerVein;
+      this.events.emit('hint', glowGain > 0 ? T.hud.oreAndGlowGained(gain, glowGain) : T.hud.oreGained(gain), '#4da6ff');
       if (this.state.stats.oreXp) {
         const lv = this.state.xp.add(BALANCE.ore.xpPerVein);
         if (lv > 0) { this.pendingLevels += lv; this.events.emit('levelup', lv); }

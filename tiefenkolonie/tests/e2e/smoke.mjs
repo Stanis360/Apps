@@ -125,6 +125,7 @@ try {
   await sleep(2800);
   s = await state();
   check(s.ore >= 5, `Erz abgebaut (${s.ore})`);
+  check(!(await page.evaluate(() => window.__tk.hudOreText())).includes('Leuchterz'), 'HUD zeigt in Schicht 1 kein Leuchterz');
   // Säulen der Königin meiden die lebenden Adern, nicht die schon abgebauten Startplätze
   const pa = await page.evaluate(() => window.__tk.pillarAvoid());
   const has = (list, t) => list.some((a) => a.x === t.x && a.y === t.y);
@@ -475,6 +476,9 @@ try {
   await open('&seed=4242&schicht=2');
   await startRun('1');
   await page.evaluate(() => window.__tk.setInvincible(true));
+  await sleep(300);
+  const hudOre = await page.evaluate(() => window.__tk.hudOreText());
+  check(hudOre.includes('Leuchterz'), `HUD zeigt Leuchterz in Schicht 2 (${hudOre})`);
   const armor = await page.evaluate(() => window.__tk.armorTest());
   check(armor[0] === 5 && armor[1] === 10, `Panzerkäfer: vorne halber Schaden, hinten voller (${armor.join('/')})`);
   await page.evaluate(() => window.__tk.spawn('splitterflieger', 6));

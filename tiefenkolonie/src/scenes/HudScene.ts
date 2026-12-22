@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { T, formatTime } from '../texts/de';
 import { xpForLevel } from '../logic/xp';
 import type { RunScene, RunState } from './RunScene';
+import { LAYERS } from '../logic/layers';
 import { COLORS, textStyle } from './style';
 
 /** Anzeige über dem Lauf: Leben, Erfahrung, Zeit, Erz, Geschütze, Hinweise, Boss-Leben. */
@@ -10,7 +11,7 @@ export class HudScene extends Phaser.Scene {
   private levelText!: Phaser.GameObjects.Text;
   private hpText!: Phaser.GameObjects.Text;
   private timeText!: Phaser.GameObjects.Text;
-  private oreText!: Phaser.GameObjects.Text;
+  oreText!: Phaser.GameObjects.Text;
   private turretText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
   private bossText!: Phaser.GameObjects.Text;
@@ -53,7 +54,8 @@ export class HudScene extends Phaser.Scene {
     g.fillStyle(COLORS.hp).fillRoundedRect(23, 67, 234 * Math.max(0, s.hp / s.stats.maxHp), 20, 6);
     this.levelText.setText(T.hud.level(s.xp.level));
     this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}`).setPosition(30, 66);
-    this.oreText.setText(T.hud.ore(s.ore));
+    // Leuchterz nur in Schichten, die es geben
+    this.oreText.setText(LAYERS[run.layer].glowPerVein > 0 ? T.hud.oreAndGlow(s.ore, s.glow) : T.hud.ore(s.ore));
     // Dash-Ring: füllt sich während der Abklingzeit
     const fr = run.dash.readyFrac;
     g.fillStyle(COLORS.ink).fillCircle(282, 77, 15);
