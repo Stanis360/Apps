@@ -16,6 +16,7 @@
     "smoke:brenner": "node tests/e2e/brenner.mjs",
     "smoke:blitz": "node tests/e2e/blitzwerfer.mjs",
     "smoke:strom": "node tests/e2e/strom.mjs",
+    "smoke:bohrer": "node tests/e2e/bohrer.mjs",
     "build:artifact": "vite build -c vite.artifact.config.ts"
   },
   "dependencies": {

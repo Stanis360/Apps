@@ -66,8 +66,9 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 - **Kohle und Stahl:** Im Gebiet West liegt ein Kohlefeld (6 × 6). Der Hochofen (Taste 8, 30 Eisenbarren + 10 Kupferbarren) macht aus 1 Eisenbarren + 1 Kohle in 4 s einen Stahl. Stahl brauchen Waffe und Rüstung ab Stufe 4 (15, dann 30) und das Lager für Stufe 4 und 5 (20 und 40). Spielstand Version 6, ältere Stände laden mit 0 Kohle und Stahl.
 - **Leuchtkerne:** Ohne Bauauswahl auf Bohrmine, Schmelze, Werkbank oder Hochofen klicken und bestätigen. Kern I kostet 10 Leuchterz (50 % schneller), Kern II weitere 25 (doppelt so schnell). Die Maschine glüht türkis, je Stufe ein Kristall. Abriss gibt das Leuchterz zurück. Spielstand Version 7.
 - **Strom:** Kohlemine → Heizkessel (Taste 9) → Dampfgeneratoren (Taste 0). Ein Heizkessel macht Dampf für 2 Dampfgeneratoren, die mit einer Kante an ihm stehen müssen. Jeder liefert 6 MW, jede arbeitende Bohrmine, Schmelze, Werkbank und jeder Hochofen braucht 1 MW. Der Strom verteilt sich ohne Kabel. Voll versorgt laufen Maschinen 50 % (vom Grundtempo) schneller, bei Mangel anteilig weniger, ohne Strom normal. Ein voll ausgelasteter Kessel verbrennt 1 Kohle in 2 s, sonst nur nach Bedarf. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-strom-design.md`. Spielstand Version 8.
-- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist Platz für einen späteren Rohstoff.
-- **Kristallerz** gibt es nur aus Einsätzen: Die Erz-Beute kommt als Kristallerz ins Lager (bei Tod die Hälfte).
+- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist der Platz für die Bohrer.
+- **Kristallerz** kommt aus Einsätzen: Die Erz-Beute landet als Kristallerz im Lager (bei Tod die Hälfte). Später holen es auch Bohrer.
+- **Bohrer für alte Schichten:** Boss 3 gibt den Bohrer für Schicht 1 frei (2 Kristallerz pro Minute, 40 Eisenbarren + 20 Stahl), Boss 4 den für Schicht 2 (1 Leuchterz pro Minute, 80 Eisenbarren + 40 Stahl). Schicht 3 und 4 gibt es noch nicht, die Bohrer sind also noch gesperrt. Je Schicht ein Bohrer, nur im Gebiet Ost, ohne Band und Strom. Zählt nicht für Sterne. Regeln in `src/logic/drills.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-bohrer-design.md`.
 - Die Fabrik läuft auch während des Einsatzes weiter, solange das Spiel offen und sichtbar ist.
 - Der Spielstand (Fabrik, Klassen-Erfahrung, Skillbäume) wird im Browser gespeichert (alle 10 Sekunden, beim Einsatz-Start, nach dem Ergebnis und beim Verlassen).
 
@@ -104,6 +105,7 @@ npm run smoke:endlos    # Durchlauf nur für den Endlosmodus
 npm run smoke:brenner   # kurzer Durchlauf nur für den Brenner
 npm run smoke:blitz     # kurzer Durchlauf nur für den Blitzwerfer
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
+npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```

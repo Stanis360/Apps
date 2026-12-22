@@ -6,10 +6,12 @@ import { COLORS, textStyle } from './style';
 import { host } from './host';
 import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
+import { DRILL_KINDS, isDrillUnlocked, type DrillKind } from '../logic/drills';
 
 const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
 const LATER: StockItem[] = ['stahl'];
+const DRILL_W = 300, DRILL_H = 56;
 const CARD_W = 118, CARD_H = 84, CARD_GAP = 6;
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
@@ -19,6 +21,7 @@ export class BaseHudScene extends Phaser.Scene {
   private stockTexts = new Map<StockItem, Phaser.GameObjects.Text>();
   private stockIcons = new Map<StockItem, Phaser.GameObjects.Image>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
+  private drills: { kind: DrillKind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
   private buttons = new Map<string, Phaser.GameObjects.Text>();
   private powerText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
@@ -37,6 +40,7 @@ export class BaseHudScene extends Phaser.Scene {
     this.stockTexts = new Map();
     this.stockIcons = new Map();
     this.cards = [];
+    this.drills = [];
     this.buttons = new Map();
 
     // Leiste oben: Bestand und Knöpfe
@@ -84,6 +88,21 @@ export class BaseHudScene extends Phaser.Scene {
       c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.base.toggleSelect(kind); });
       this.cards.push({ kind, g, c });
     });
+
+    // Bohrer für alte Schichten: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
+    for (const kind of DRILL_KINDS) {
+      const c = this.add.container(w - 14 - DRILL_W / 2, 0).setVisible(false);
+      const g = this.add.graphics();
+      const cost = Object.entries(BUILD[kind].cost).map(([k, n]) => `${n} ${T.base.items[k as StockItem]}`).join(', ');
+      c.add([
+        g, this.add.image(-DRILL_W / 2 + 30, 0, `b-${kind}`).setScale(0.6),
+        this.add.text(-DRILL_W / 2 + 60, -12, T.base.drill.build(T.base.names[kind]), textStyle(16)).setOrigin(0, 0.5),
+        this.add.text(-DRILL_W / 2 + 60, 11, T.base.drill.cost(cost), textStyle(12, '#d6c8ff')).setOrigin(0, 0.5),
+      ]);
+      c.setSize(DRILL_W, DRILL_H).setInteractive({ useHandCursor: true });
+      c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0 && !this.base.inputLocked) this.base.pickDrill(kind); });
+      this.drills.push({ kind, g, c });
+    }
 
     this.powerText = this.add.text(14, HUD_TOP + 10, '', { ...textStyle(18, '#ffe14d'), backgroundColor: '#1b1230e6', padding: { x: 10, y: 6 }, strokeThickness: 0 }).setVisible(false);
     this.hintText = this.add.text(w / 2, h - HUD_BOTTOM - 40, '', textStyle(24)).setOrigin(0.5).setAlpha(0);
@@ -178,6 +197,33 @@ export class BaseHudScene extends Phaser.Scene {
       g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 14);
       c.setAlpha(affordable ? 1 : 0.45);
     }
+    this.drawDrills();
+  }
+
+  private drawDrills() {
+    const f = this.base.factory;
+    const areas: Phaser.Geom.Rectangle[] = [];
+    for (const { kind, g, c } of this.drills) {
+      const shown = isDrillUnlocked(host().progress, kind) && !f.has(kind);
+      c.setVisible(shown);
+      if (!shown) continue;
+      const y = HUD_TOP + 12 + DRILL_H / 2 + areas.length * (DRILL_H + 10), on = this.base.selected === kind;
+      const affordable = Object.entries(BUILD[kind].cost).every(([k, n]) => f.stock[k as StockItem] >= (n ?? 0));
+      c.setY(y).setAlpha(affordable ? 1 : 0.6);
+      g.clear();
+      g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-DRILL_W / 2 - 3, -DRILL_H / 2 - 3, DRILL_W + 6, DRILL_H + 6, 16);
+      g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-DRILL_W / 2, -DRILL_H / 2, DRILL_W, DRILL_H, 14);
+      areas.push(new Phaser.Geom.Rectangle(c.x - DRILL_W / 2, y - DRILL_H / 2, DRILL_W, DRILL_H));
+    }
+    this.base.hudAreas = areas;
+  }
+
+  /** Mitte eines sichtbaren Bohrer-Knopfs in Seitenkoordinaten, sonst null (für den Rauchtest). */
+  drillPos(kind: DrillKind) {
+    const c = this.drills.find((d) => d.kind === kind)!.c;
+    if (!c.visible) return null;
+    const r = this.game.canvas.getBoundingClientRect();
+    return { x: r.left + (c.x * r.width) / this.scale.width, y: r.top + (c.y * r.height) / this.scale.height };
   }
 
   private hint(text: string) {

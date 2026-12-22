@@ -11,6 +11,8 @@ import type { EnemyKind } from './logic/layers';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
 import { checkCave } from './logic/caveGen';
+import type { ZoneId } from './logic/baseMap';
+import { DRILLS, DRILL_KINDS, type DrillKind } from './logic/drills';
 import { Dash } from './logic/dash';
 import { nearest } from './logic/targeting';
 import { LAYERS, type LayerId } from './logic/layers';
@@ -244,6 +246,18 @@ export function installTestHook(game: Phaser.Game) {
       power() {
         const f = host().factory;
         return { cap: f.powerCap, need: f.powerNeed, bonus: f.powerBonus, label: (sm.getScene('basehud') as BaseHudScene).powerLabel(), views: base().poweredViews() };
+      },
+      /** Bosse 3 und 4 als besiegt eintragen, damit die Bohrer frei sind (die Schichten gibt es noch nicht). */
+      unlockDrills() {
+        (host().progress.bossesBeaten as number[]).push(...DRILL_KINDS.map((k) => DRILLS[k].unlockBoss));
+        host().factory.onChange?.();
+      },
+      unlockZone(id: ZoneId) {
+        host().factory.unlocked.add(id);
+        host().factory.onChange?.();
+      },
+      drillPos(kind: DrillKind) {
+        return (sm.getScene('basehud') as BaseHudScene).drillPos(kind);
       },
       coreViews() {
         return base().coreViews();

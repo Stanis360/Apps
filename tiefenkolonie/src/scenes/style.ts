@@ -43,6 +43,8 @@ export const COLORS = {
   steel: 0xa9b8c9,
   boiler: 0xe0523a,
   generator: 0xb45cff,
+  drill: 0xffb020,
+  glow: 0x7ff0ff,
 } as const;
 
 export const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
