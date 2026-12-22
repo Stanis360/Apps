@@ -3,6 +3,8 @@ import { createBaseMap, oreAt, ZONES } from '../src/logic/baseMap';
 import { Factory, PRODUCERS, START_STOCK, storageCap, MAX_STORAGE_TIER, type Dir, type Stock, type StockItem } from '../src/logic/factory';
 import { deserialize, serialize } from '../src/logic/factorySave';
 import { applyModules, MAX_MODULE, MODULE_IDS, moduleCost, slotCost, startCards } from '../src/logic/modules';
+import { FAME_STEP, GOODS, isOrder, makeOrder, orderGain } from '../src/logic/orders';
+import { FactoryHost } from '../src/logic/factoryHost';
 import { baseStats, CLASSES } from '../src/logic/stats';
 
 const rich = (extra: Partial<Stock> = {}) => new Factory(createBaseMap(), { ...START_STOCK, eisenbarren: 5000, kupferbarren: 5000, stahl: 5000, titanbarren: 100, ...extra });
@@ -223,6 +225,127 @@ describe('Labor und Module', () => {
   });
 });
 
+describe('Ausgabe', () => {
+  const setup = () => {
+    const f = rich({ stahl: 60, glas: 33 });
+    f.place('ausgabe', 10, 10, 0);
+    line(f, 12, 14, 10);
+    f.place('legierungsofen', 15, 10, 0);
+    return f; // Ofen 15 und Ausgabe 10 Stahl
+  };
+  it('ist aus, bis man eine Ware wählt, und lässt 30 im Lager', () => {
+    const f = setup();
+    f.stock.stahl = 40;
+    run(f, 60);
+    expect([f.stock.stahl, f.beltItems()]).toEqual([40, 0]);
+    f.setPick(10, 10, 'stahl');
+    run(f, 300);
+    expect(f.stock.stahl).toBe(30);
+    expect(f.at(15, 10)!.inBuf.length).toBe(10);
+  });
+  it('ohne wegführendes Band bleibt alles im Lager; Wechsel und Abriss geben zurück', () => {
+    const f = rich({ stahl: 100 });
+    f.place('ausgabe', 10, 10, 0);
+    f.setPick(10, 10, 'stahl');
+    run(f, 50);
+    expect(f.stock.stahl).toBe(90);
+    line(f, 12, 12, 10);
+    run(f, 50); // Band voll, ein Teil wartet in der Ausgabe
+    expect(f.stock.stahl).toBe(88);
+    f.setPick(10, 10, null);
+    expect(f.stock.stahl).toBe(89);
+    f.remove(12, 10);
+    expect(f.stock.stahl).toBe(90);
+  });
+  it('liefert so schnell, wie ein Band trägt', () => {
+    const f = rich({ stahl: 1000 });
+    f.place('ausgabe', 10, 10, 0);
+    line(f, 12, 13, 10);
+    f.setPick(10, 10, 'stahl');
+    let n = 0;
+    for (let i = 0; i < 400; i++) { f.tick(); const b = f.at(13, 10)!; if (b.slot && b.slot.age >= f.beltTicks) { b.slot = null; n++; } }
+    expect(n).toBeGreaterThan(75); // das Leeren von Hand kostet einen Takt: höchstens 80
+  });
+  it('die Wahl übersteht Speichern, eine unmögliche ergibt null', () => {
+    const f = setup();
+    f.setPick(10, 10, 'glas');
+    run(f, 9);
+    const g = reload(f)!;
+    expect(g.at(10, 10)!.pick).toBe('glas');
+    const save = serialize(f);
+    expect(deserialize(createBaseMap(), { ...save, buildings: save.buildings.map((b) => (b.kind === 'ausgabe' ? { ...b, pick: 'waffenteil' } : b)) })).toBeNull();
+  });
+});
+
+describe('Handelsposten', () => {
+  const post = (extra: Partial<Stock> = {}) => { const f = rich(extra); f.place('handelsposten', 10, 10, 0); return f; };
+  it('ohne Handelsposten keine Aufträge, sonst drei verschiedene Waren', () => {
+    const f = rich();
+    f.refillOrders([]);
+    expect(f.orders).toEqual([]);
+    f.place('handelsposten', 10, 10, 0);
+    f.refillOrders([]);
+    expect(new Set(f.orders.map((o) => o.want)).size).toBe(3);
+  });
+  it('bestellt nur, was die Kolonie herstellen und lagern kann, und zahlt nur bekannte Beute', () => {
+    for (let no = 0; no < 300; no++) {
+      const start = makeOrder(rich(), no, [1], []);
+      expect(GOODS.find((g) => g.item === start.want)!.needs).toEqual([]);
+      expect(start.pay).toBe('kristallerz');
+      expect(start.n).toBeLessThanOrEqual(100);
+      const f = rich();
+      for (const z of ZONES) f.unlocked.add(z.id);
+      const late = makeOrder(f, no, [1, 2, 3], []);
+      expect(isOrder(late)).toBe(true);
+      expect(['kristallerz', 'leuchterz', 'glutstein']).toContain(late.pay);
+      expect(late.n).toBeLessThanOrEqual(100);
+    }
+  });
+  it('liefern tauscht Ware gegen Lohn, fehlt etwas, passiert nichts', () => {
+    const f = post({ glas: 30 });
+    f.orders = [{ want: 'glas', n: 30, pay: 'leuchterz', gain: 2 }, { want: 'schaltkreis', n: 5, pay: 'kristallerz', gain: 8 }];
+    expect(f.deliver(1)).toBe(false);
+    expect(f.deliver(0)).toBe(true);
+    expect([f.stock.glas, f.stock.leuchterz, f.delivered, f.orders.length]).toEqual([0, 2, 1, 1]);
+    run(f, 50);
+    expect(f.orders.length).toBe(1); // nichts geht von selbst weg
+    f.remove(10, 10);
+    f.stock.schaltkreis = 5;
+    expect(f.deliver(0)).toBe(false);
+  });
+  it('je fünf Lieferungen 10 % mehr Lohn, höchstens 50 %', () => {
+    const o = { want: 'glas', n: 5, pay: 'kristallerz', gain: 40 } as const;
+    expect([0, FAME_STEP - 1, FAME_STEP, 25, 500].map((n) => orderGain(o, n))).toEqual([40, 40, 44, 60, 60]);
+  });
+  it('nur ein langer Einsatz füllt freie Plätze, Lohn zählt nicht für Sterne', () => {
+    const h = new FactoryHost(createBaseMap(), null);
+    h.factory.place('handelsposten', 10, 10, 0);
+    h.creditRun(1, 0);
+    expect(h.factory.orders).toEqual([]);
+    h.creditRun(2, 0, undefined, { newOrders: true });
+    expect(h.factory.orders.length).toBe(3);
+    const kept = h.factory.orders[1];
+    h.factory.declineOrder(0);
+    h.creditRun(3, 0, undefined, { newOrders: true });
+    expect(h.factory.orders.length).toBe(3);
+    expect(h.factory.orders[0]).toBe(kept);
+    const o = h.factory.orders[0];
+    h.factory.stock[o.want] = 500;
+    h.factory.deliver(0);
+    expect(h.prestige.earned).toBe(0);
+  });
+  it('Aufträge überstehen Speichern, kaputte ergeben null', () => {
+    const f = post();
+    f.refillOrders([1, 2]);
+    f.delivered = 7;
+    const g = reload(f)!;
+    expect([g.orders, g.ordersMade, g.delivered]).toEqual([f.orders, 3, 7]);
+    const good = serialize(f);
+    expect(deserialize(createBaseMap(), { ...good, orders: [{ ...f.orders[0], gain: -1 }] })).toBeNull();
+    expect(deserialize(createBaseMap(), { ...good, orders: [{ ...f.orders[0], want: 'kristallerz' }] })).toBeNull();
+  });
+});
+
 describe('Spielstand Version 13', () => {
   it('Module, Steckplätze und Teile bleiben', () => {
     const f = rich({ schaltkreis: 500, titanstahl: 500, leuchterz: 30, quarz: 7 });
@@ -238,7 +361,7 @@ describe('Spielstand Version 13', () => {
     f.place('werkbank', 74, -10, 0);
     const save = JSON.parse(JSON.stringify(serialize(f)));
     save.v = 12;
-    for (const k of ['modules', 'slots', 'fitted']) delete save[k];
+    for (const k of ['modules', 'slots', 'fitted', 'orders', 'ordersMade', 'delivered']) delete save[k];
     for (const k of ['titanerz', 'quarz', 'titanbarren', 'glas', 'schaltkreis', 'titanstahl'] as StockItem[]) delete save.stock[k];
     const g = deserialize(createBaseMap(), save)!;
     expect(g.at(74, -10)?.kind).toBe('werkbank');

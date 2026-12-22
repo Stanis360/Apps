@@ -127,7 +127,7 @@ export class FactoryHost {
   }
 
   /** Schreibt Kristallerz und Klassen-Erfahrung eines Einsatzes einmal gut. */
-  creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }, extra?: { glow?: number; rare?: RareItem | null; bossBeaten?: LayerId }): boolean {
+  creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }, extra?: { glow?: number; rare?: RareItem | null; bossBeaten?: LayerId; newOrders?: boolean }): boolean {
     if (this.credited.has(runId)) return false;
     this.credited.add(runId);
     const got = Math.max(0, Math.floor(crystal));
@@ -136,6 +136,7 @@ export class FactoryHost {
     if (classXp) this.progress.xp[classXp.classId] += Math.max(0, Math.floor(classXp.xp));
     this.factory.stock[extra?.rare ?? 'leuchterz'] += Math.max(0, Math.floor(extra?.glow ?? 0));
     if (extra?.bossBeaten) this.beatBoss(extra.bossBeaten);
+    if (extra?.newOrders) this.factory.refillOrders(this.progress.bossesBeaten);
     this.factory.onChange?.();
     this.save();
     return true;

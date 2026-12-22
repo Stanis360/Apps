@@ -8,6 +8,8 @@ import { GLUTOFEN } from '../logic/glutofen';
 import { bootsCost, MONTAGEWERK } from '../logic/montagewerk';
 import { robotCost } from '../logic/roboterwerk';
 import type { ModuleId } from '../logic/modules';
+import { AUSGABE } from '../logic/dispenser';
+import { fame, orderGain } from '../logic/orders';
 import { isTouch, readPinch, type Vec } from '../logic/touch';
 import { T } from '../texts/de';
 import { host } from './host';
@@ -19,7 +21,7 @@ export const ZOOM_MAX = 1.5;
 /** Bauleiste in zwei Seiten; die Zifferntasten gelten für die gezeigte. */
 export const PAGES: Kind[][] = [
   ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator'],
-  ['teiler', 'kreuzung', 'elektronikwerk', 'legierungsofen', 'labor'],
+  ['teiler', 'kreuzung', 'ausgabe', 'elektronikwerk', 'legierungsofen', 'labor', 'handelsposten'],
 ];
 const KEY_NAMES = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE', 'ZERO'];
 /** Höhe der Leisten oben und unten; dort wird nicht gebaut. */
@@ -222,7 +224,7 @@ export class BaseScene extends Phaser.Scene {
     this.updateGhosts();
     this.updateHover();
     const f = this.factory;
-    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}|${f.boots}|${f.robot}|${Object.values(f.modules).join()},${f.slots},${f.fitted.join()}`;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}|${f.powerCap},${f.powerNeed}|${f.boots}|${f.robot}|${Object.values(f.modules).join()},${f.slots},${f.fitted.join()}|${f.ordersMade},${f.orders.length}`;
     if (key !== this.lastKey) {
       const tiers = `${f.tiers.waffe},${f.tiers.ruestung}`;
       if (this.lastKey && tiers !== this.lastKey.split('|')[1]) audio.play('schmiede');
@@ -506,6 +508,14 @@ export class BaseScene extends Phaser.Scene {
       this.events.emit('openLab');
       return;
     }
+    if (b?.kind === 'ausgabe') {
+      this.events.emit('openPick', b.x, b.y);
+      return;
+    }
+    if (b?.kind === 'handelsposten') {
+      this.events.emit('openTrade');
+      return;
+    }
     if (b && isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       this.events.emit('hint', T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
@@ -603,6 +613,16 @@ export class BaseScene extends Phaser.Scene {
   toggleModule(id: ModuleId) {
     if (this.factory.toggleModule(id)) audio.play('bauen');
     else this.events.emit('hint', T.base.lab.noSlot);
+  }
+
+  /** Auftrag am Handelsposten aus dem Lager liefern. */
+  deliver(i: number) {
+    const f = this.factory, o = f.orders[i];
+    if (!o) return;
+    const gain = orderGain(o, f.delivered);
+    if (!f.deliver(i)) return;
+    audio.play('kaufen');
+    this.events.emit('hint', T.base.trade.done(gain, T.base.items[o.pay]));
   }
 
   /** Nach der Abfrage: nächste Stufe schmieden. Der Ton kommt mit der neuen Stufe von selbst. */
@@ -756,6 +776,13 @@ export class BaseScene extends Phaser.Scene {
         this.setSelected(null);
         this.events.emit('hint', T.base.lab.built);
       }
+      if (kind === 'ausgabe') this.events.emit('hint', T.base.pick.built);
+      if (kind === 'handelsposten') {
+        this.setSelected(null);
+        // der erste Handelsposten einer Kolonie bringt gleich Aufträge mit
+        if (this.factory.ordersMade === 0) this.factory.refillOrders(host().progress.bossesBeaten);
+        this.events.emit('hint', T.base.trade.built);
+      }
       if (isDrill(kind)) {
         this.setSelected(null);
         this.events.emit('hint', T.base.drill.built(DRILLS[kind].perMin, T.base.items[DRILLS[kind].item]));
@@ -829,6 +856,14 @@ export class BaseScene extends Phaser.Scene {
     else if (b.kind === 'labor') {
       const f = this.factory, L = T.base.lab;
       lines.push(L.what, L.fitted(f.fitted.length, f.slots, f.fitted.map((id) => L.level(L.names[id], f.modules[id])).join(', ')), L.offer);
+    } else if (b.kind === 'ausgabe') {
+      const P = T.base.pick;
+      lines.push(P.what, P.now(b.pick && T.base.items[b.pick]));
+      if (b.pick && b.outBuf.length === 0 && this.factory.stock[b.pick] <= AUSGABE.keep) lines.push(P.low(AUSGABE.keep));
+      lines.push(P.offer);
+    } else if (b.kind === 'handelsposten') {
+      const f = this.factory, H = T.base.trade;
+      lines.push(H.what, H.open(f.orders.length), H.fame(f.delivered, fame(f.delivered)), H.offer);
     } else if (b.kind === 'mine') {
       lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], seconds(MINE_TICKS)));
       lines.push(T.base.output(listItems(b.outBuf)));

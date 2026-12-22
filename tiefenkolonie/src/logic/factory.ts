@@ -3,6 +3,8 @@ import { DRILLS, DRILL_ZONE, isDrill, type DrillKind } from './drills';
 import { GLUTOFEN } from './glutofen';
 import { MONTAGEWERK, bootsCost } from './montagewerk';
 import { ROBOTERWERK, robotCost } from './roboterwerk';
+import { AUSGABE } from './dispenser';
+import { HANDELSPOSTEN, ORDER_SLOTS, makeOrder, orderGain, type Order } from './orders';
 import { LABOR, emptyModules, moduleCost, slotCost, type ModuleId, type ModuleLevels } from './modules';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
@@ -13,7 +15,7 @@ export const DY = [0, 1, 0, -1] as const;
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl' | 'titanerz' | 'quarz' | 'titanbarren' | 'glas' | 'schaltkreis' | 'titanstahl';
 export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein' | 'magneterz' | 'bauteil' | 'bernstein';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | 'roboterwerk' | 'teiler' | 'kreuzung' | 'elektronikwerk' | 'legierungsofen' | 'labor' | DrillKind;
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | 'roboterwerk' | 'teiler' | 'kreuzung' | 'elektronikwerk' | 'legierungsofen' | 'labor' | 'handelsposten' | 'ausgabe' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 9;
 /** Ab dieser Stufe kostet die nächste Bauteile statt Teile aus dem Topf der Schmiede. */
@@ -93,10 +95,12 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   elektronikwerk: { size: 2, cost: { eisenbarren: 30, kupferbarren: 20 } },
   legierungsofen: { size: 2, cost: { eisenbarren: 40, stahl: 15 } },
   labor: { size: 2, cost: LABOR.cost },
+  handelsposten: { size: 2, cost: HANDELSPOSTEN.cost },
+  ausgabe: { size: 2, cost: AUSGABE.cost },
 };
 
 /** Davon steht höchstens eins (Bohrer: je Art eins). */
-export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || kind === 'roboterwerk' || kind === 'labor' || isDrill(kind);
+export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || kind === 'roboterwerk' || kind === 'labor' || kind === 'handelsposten' || isDrill(kind);
 
 /** Takte je Stück bei so vielen Stück pro Minute. */
 export const drillTicks = (perMin: number) => Math.round(60000 / TICK_MS / perMin);
@@ -161,6 +165,8 @@ export interface Building {
   core: number;
   /** Glutstein im Glutofen, sonst 0. */
   fuel: number;
+  /** Ware, die eine Ausgabe aus dem Lager holt; null = aus. */
+  pick: Item | null;
 }
 
 function count(items: Item[], item: Item): number {
@@ -214,6 +220,10 @@ export class Factory {
   /** Steckplätze für Module und was darin steckt. */
   slots = 1;
   fitted: ModuleId[] = [];
+  /** Offene Aufträge am Handelsposten, wie viele es schon gab und wie viele geliefert sind. */
+  orders: Order[] = [];
+  ordersMade = 0;
+  delivered = 0;
   /** Lager-Stufe, gilt für alle Lager zusammen. */
   storageTier = 1;
   /** Freigekaufte Gebiete. */
@@ -491,6 +501,31 @@ export class Factory {
     for (const [k, n] of Object.entries(cost) as [StockItem, number][]) this.stock[k] -= n;
   }
 
+  /** Füllt freie Plätze mit neuen Aufträgen; ohne Handelsposten passiert nichts. */
+  refillOrders(bosses: readonly number[]) {
+    if (!this.has('handelsposten')) return;
+    while (this.orders.length < ORDER_SLOTS) this.orders.push(makeOrder(this, this.ordersMade++, bosses, this.orders.map((o) => o.want)));
+    this.onChange?.();
+  }
+
+  /** Liefert einen Auftrag aus dem Lager; false, wenn Ware oder Handelsposten fehlt. */
+  deliver(i: number): boolean {
+    const o = this.orders[i];
+    if (!o || !this.has('handelsposten') || this.stock[o.want] < o.n) return false;
+    this.stock[o.want] -= o.n;
+    this.stock[o.pay] += orderGain(o, this.delivered);
+    this.delivered++;
+    this.orders.splice(i, 1);
+    this.onChange?.();
+    return true;
+  }
+
+  /** Lehnt einen Auftrag ab; der Platz füllt sich nach dem nächsten Einsatz. */
+  declineOrder(i: number) {
+    this.orders.splice(i, 1);
+    this.onChange?.();
+  }
+
   private labStatus(cost: Partial<Stock> | null): PartCheck {
     if (!cost) return { ok: false, reason: 'maxStufe' };
     if (!this.has('labor')) return { ok: false, reason: 'keinWerk' };
@@ -558,6 +593,7 @@ export class Factory {
         this.runSplitter(b);
         if (b.slot) b.slot.age++;
       } else if (b.kind === 'mine' || b.kind === 'schmelze' || isProducer(b.kind)) this.runMachine(b);
+      else if (b.kind === 'ausgabe') this.runDispenser(b);
       else if (b.kind === 'montagewerk') this.runAssembly(b);
       else if (isDrill(b.kind)) this.runDrill(b, b.kind);
     }
@@ -707,6 +743,27 @@ export class Factory {
     else this.stock[item]++;
   }
 
+  /** Stellt ein, was die Ausgabe holt; was noch darin liegt, geht zurück ins Lager. */
+  setPick(x: number, y: number, item: Item | null) {
+    const b = this.at(x, y);
+    if (b?.kind !== 'ausgabe') return;
+    for (const it of b.outBuf) this.stock[it]++;
+    b.outBuf = [];
+    b.pick = item;
+    this.onChange?.();
+  }
+
+  /** Ausgabe: je Bandtakt ein Teil, solange das Lager mehr als den Rest hat, der liegen bleibt. */
+  private runDispenser(b: Building) {
+    if (b.progress > 0) b.progress--;
+    if (b.pick && b.progress === 0 && b.outBuf.length === 0 && this.stock[b.pick] > AUSGABE.keep && this.outputBelts(b).length > 0) {
+      this.stock[b.pick]--;
+      b.outBuf.push(b.pick);
+      b.progress = this.beltTicks;
+    }
+    this.eject(b);
+  }
+
   private runMachine(b: Building) {
     if (b.outBuf.length < BUFFER_MAX) {
       if (b.kind === 'mine') {
@@ -721,6 +778,11 @@ export class Factory {
         if (this.work(b, SMELT_TICKS)) b.outBuf.push(SMELT[b.inBuf.shift()!]!);
       }
     }
+    this.eject(b);
+  }
+
+  /** Legt ein fertiges Teil auf das nächste freie Band ringsum. */
+  private eject(b: Building) {
     if (b.outBuf.length > 0) {
       const outs = this.outputBelts(b);
       for (let i = 0; i < outs.length; i++) {
@@ -859,7 +921,7 @@ export class Factory {
   /** Setzt ein Gebäude ohne Prüfung und ohne Kosten (Start, Laden). */
   addBuilding(kind: Kind | 'aufzug', x: number, y: number, dir: Dir): Building {
     const size = kind === 'aufzug' ? 2 : BUILD[kind].size;
-    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0, fuel: 0 };
+    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0, fuel: 0, pick: null };
     this.byId.set(b.id, b);
     this.forEachTile(b, (i) => { this.grid[i] = b.id; });
     return b;

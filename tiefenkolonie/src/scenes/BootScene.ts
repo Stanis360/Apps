@@ -661,6 +661,19 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xffffff).fillRect(28, 11, 8, 18).fillTriangle(32, 23, 15, 51, 49, 51);
       g.fillStyle(0xb45cff).fillTriangle(32, 33, 20, 51, 44, 51).fillCircle(32, 26, 2.5);
     });
+    // Handelsposten: Funkmast mit Wellen über einer Kiste
+    machine('b-handelsposten', 0x3f8fb0, (g) => {
+      g.fillStyle(ink).fillTriangle(32, 10, 20, 44, 44, 44).fillStyle(0xd9d9e8).fillTriangle(32, 18, 25, 41, 39, 41);
+      g.fillStyle(ink).fillCircle(32, 14, 6).fillStyle(COLORS.visor).fillCircle(32, 14, 3.5);
+      for (const [w, c] of [[6, ink], [3, 0xffffff]] as const) for (const r of [12, 19]) g.lineStyle(w, c).beginPath().arc(32, 14, r, -0.6, 0.6).strokePath().beginPath().arc(32, 14, r, Math.PI - 0.6, Math.PI + 0.6).strokePath();
+      g.fillStyle(ink).fillRoundedRect(14, 40, 36, 17, 3).fillStyle(0xc98d4f).fillRoundedRect(17, 43, 30, 11, 2);
+    });
+    // Ausgabe: Lagerkiste mit Pfeil nach draußen
+    machine('b-ausgabe', COLORS.storage, (g) => {
+      g.fillStyle(ink).fillRoundedRect(10, 12, 44, 26, 4).fillStyle(0xc98d4f).fillRoundedRect(13, 15, 38, 20, 3);
+      g.fillStyle(ink).fillRect(25, 26, 14, 18).fillTriangle(16, 40, 48, 40, 32, 59);
+      g.fillStyle(COLORS.visor).fillRect(28, 29, 8, 14).fillTriangle(22, 43, 42, 43, 32, 54);
+    });
     // Strom: gelbes Glühen unter der Maschine und kleiner Blitz
     tex('stromglow', 120, 120, (g) => {
       for (let r = 60; r > 28; r -= 4) g.fillStyle(COLORS.visor, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);

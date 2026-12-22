@@ -2,7 +2,9 @@ import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
 import { DRILL_KINDS } from './drills';
 import { GLUTOFEN } from './glutofen';
 import { MAX_BOOTS } from './montagewerk';
+import { PICKS } from './dispenser';
 import { MAX_ROBOT } from './roboterwerk';
+import { ORDER_SLOTS, isOrder, type Order } from './orders';
 import { MAX_MODULE, MAX_SLOTS, MODULE_IDS, type ModuleId, type ModuleLevels } from './modules';
 import { BUFFER_MAX, BUILD, CORE_KINDS, Factory, MAX_CORE, PROGRESS_SCALE, forgeCost, isUnique, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
@@ -22,10 +24,11 @@ export interface SavedBuilding {
   lastSide: 0 | 1;
   core: number;
   fuel: number;
+  pick: Item | null;
 }
-export interface SaveV13 { v: 13; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; boots: number; robot: number; modules: ModuleLevels; slots: number; fitted: ModuleId[]; unlocked: ZoneId[] }
+export interface SaveV13 { v: 13; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; boots: number; robot: number; modules: ModuleLevels; slots: number; fitted: ModuleId[]; orders: Order[]; ordersMade: number; delivered: number; unlocked: ZoneId[] }
 
-const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator', 'glutofen', 'montagewerk', 'roboterwerk', 'teiler', 'kreuzung', 'elektronikwerk', 'legierungsofen', 'labor', ...DRILL_KINDS, 'aufzug'];
+const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'hochofen', 'kessel', 'generator', 'glutofen', 'montagewerk', 'roboterwerk', 'teiler', 'kreuzung', 'elektronikwerk', 'legierungsofen', 'labor', 'handelsposten', 'ausgabe', ...DRILL_KINDS, 'aufzug'];
 /** Teile, die es erst ab Version 13 gibt. */
 const NEW_ITEMS = ['titanerz', 'quarz', 'titanbarren', 'glas', 'schaltkreis', 'titanstahl'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil', 'kohle', 'stahl', ...NEW_ITEMS];
@@ -36,6 +39,7 @@ const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   schmelze: { in: ['eisenerz', 'kupfererz', 'titanerz', 'quarz'], out: ['eisenbarren', 'kupferbarren', 'titanbarren', 'glas'] },
   werkbank: { in: ['eisenbarren', 'kupferbarren'], out: ['waffenteil'] },
   hochofen: { in: ['eisenbarren', 'kohle'], out: ['stahl'] },
+  ausgabe: { in: [], out: [...PICKS] },
   elektronikwerk: { in: ['kupferbarren', 'glas'], out: ['schaltkreis'] },
   legierungsofen: { in: ['titanbarren', 'stahl'], out: ['titanstahl'] },
   kessel: { in: ['kohle'], out: [] },
@@ -54,11 +58,14 @@ export function serialize(f: Factory): SaveV13 {
     modules: { ...f.modules },
     slots: f.slots,
     fitted: [...f.fitted],
+    orders: f.orders.map((o) => ({ ...o })),
+    ordersMade: f.ordersMade,
+    delivered: f.delivered,
     tick: f.tickCount,
     stock: { ...f.stock },
     buildings: f.all().map((b) => ({
       kind: b.kind, x: b.x, y: b.y, dir: b.dir, inBuf: [...b.inBuf], outBuf: [...b.outBuf],
-      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide, core: b.core, fuel: b.fuel,
+      progress: b.progress, slot: b.slot ? { ...b.slot } : null, rr: b.rr, lastSide: b.lastSide, core: b.core, fuel: b.fuel, pick: b.pick,
     })),
   };
 }
@@ -116,6 +123,11 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     if (fit.length > d.slots || new Set(fit).size !== fit.length || !fit.every((id) => MODULE_IDS.includes(id) && f.modules[id as ModuleId] > 0)) return null;
     f.slots = d.slots;
     f.fitted = [...fit];
+    const o = d.orders as unknown;
+    if (!Array.isArray(o) || o.length > ORDER_SLOTS || !o.every(isOrder) || !isInt(d.ordersMade) || !isInt(d.delivered)) return null;
+    f.orders = o.map(({ want, n, pay, gain }) => ({ want, n, pay, gain }));
+    f.ordersMade = d.ordersMade;
+    f.delivered = d.delivered;
   }
   if (d.v >= 5) {
     if (!isInt(d.storageTier, 1, MAX_STORAGE_TIER)) return null;
@@ -142,6 +154,8 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     // Glutstein im Glutofen gibt es ab Version 10
     const fuel = d.v >= 10 ? s.fuel : 0;
     if (!isInt(fuel, 0, s.kind === 'glutofen' ? GLUTOFEN.max : 0)) return null;
+    const pick = s.pick ?? null;
+    if (pick !== null && (s.kind !== 'ausgabe' || !(PICKS as readonly string[]).includes(pick))) return null;
     const size = s.kind === 'aufzug' ? 2 : BUILD[s.kind].size;
     for (let dy = 0; dy < size; dy++) {
       for (let dx = 0; dx < size; dx++) {
@@ -161,7 +175,7 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     const b = f.addBuilding(s.kind, s.x, s.y, s.dir as Dir);
     // bis Version 6 zählte der Fortschritt in ganzen, in Version 7 in halben Takten
     const progress = s.progress * (d.v >= 8 ? 1 : d.v === 7 ? PROGRESS_SCALE / 2 : PROGRESS_SCALE);
-    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress, slot, rr: s.rr, lastSide: s.lastSide, core, fuel });
+    Object.assign(b, { inBuf: [...s.inBuf], outBuf: [...s.outBuf], progress, slot, rr: s.rr, lastSide: s.lastSide, core, fuel, pick });
   }
   return elevators === 1 ? f : null;
 }

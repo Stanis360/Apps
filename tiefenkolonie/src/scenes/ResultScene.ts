@@ -6,6 +6,7 @@ import { host } from './host';
 import type { ClassId } from '../logic/stats';
 import { LAYERS, type LayerId } from '../logic/layers';
 import { canFound, pendingStars } from '../logic/prestige';
+import { ORDER_RUN_SEC } from '../logic/orders';
 import { freePoints, runClassXp } from '../logic/skills';
 
 export interface RunResult {
@@ -39,7 +40,7 @@ export class ResultScene extends Phaser.Scene {
     this.add.text(w / 2, 150, T.result[data.outcome], textStyle(data.outcome === 'tod' ? 40 : 64, color)).setOrigin(0.5);
     const classXp = runClassXp(data.level, data.outcome);
     // genau einmal je Einsatz
-    host().creditRun(data.runId, data.ore, { classId: data.classId, xp: classXp }, { glow: data.glow, rare: LAYERS[data.layer].rare });
+    host().creditRun(data.runId, data.ore, { classId: data.classId, xp: classXp }, { glow: data.glow, rare: LAYERS[data.layer].rare, newOrders: data.outcome === 'sieg' || data.timeSec >= ORDER_RUN_SEC });
     if (data.depth > 0) this.add.text(w / 2, 205, T.endless.result(data.depth, data.newRecord), textStyle(26, '#ff8a3d')).setOrigin(0.5);
     const lines = [T.result.ore(data.ore, data.bonusOre), T.result.time(formatTime(data.timeSec)), T.result.kills(data.kills), T.result.level(data.level)];
     lines.forEach((l, i) => this.add.text(w / 2, 250 + i * 46, l, textStyle(30)).setOrigin(0.5));

@@ -60,7 +60,7 @@ async function play(touch) {
   await press(await card('kreuzung'));
   await tile(28, 16);
   check((await base('kindAt', 28, 16)) === 'kreuzung', `${who}: Kreuzung gebaut`);
-  if (!touch) { await page.keyboard.press('Escape'); await page.keyboard.press('5'); await tile(24, 21); } else { await press(await card('kreuzung')); await press(await card('labor')); await tile(24, 21); }
+  if (!touch) { await page.keyboard.press('Escape'); await page.keyboard.press('6'); await tile(24, 21); } else { await press(await card('kreuzung')); await press(await card('labor')); await tile(24, 21); }
   check((await base('kindAt', 24, 21)) === 'labor', `${who}: Labor gebaut`);
 
   await base('unlockZone', 'nordost'); await base('unlockZone', 'suedwest');
@@ -96,10 +96,41 @@ async function play(touch) {
   await shot('labor');
   await button('labClose');
   check(await page.evaluate(() => !window.__game.scene.getScene('base').inputLocked), `${who}: Schließen gibt die Karte frei`);
+  // Ausgabe: Stahl aus dem Lager aufs Band
+  await press(await card('ausgabe'));
+  await tile(22, 17);
+  check((await base('kindAt', 22, 17)) === 'ausgabe', `${who}: Ausgabe gebaut`);
+  await press(await card('ausgabe')); // abwählen
+  for (let x = 24; x < 27; x++) await base('place', 'band', x, 17, 0);
+  await tile(22, 17); if (touch) await tile(22, 17);
+  await shot('ausgabe');
+  await button('pick-stahl');
+  const stahl = (await base('state')).stock.stahl;
+  await base('ticks', 40);
+  const s2 = await base('state');
+  check(stahl - s2.stock.stahl >= 3 && s2.items >= 3, `${who}: Ausgabe legt Stahl aufs Band (${stahl} → ${s2.stock.stahl})`);
+  // Handelsposten: drei Aufträge, einer wird geliefert, einer abgelehnt
+  await press(await card('handelsposten'));
+  await tile(27, 22);
+  check((await base('orders')).orders.length === 3, `${who}: Handelsposten bringt drei Aufträge`);
+  const post = async () => { await tile(27, 22); if (touch) await tile(27, 22); };
+  await post();
+  await shot('auftraege');
+  const { orders: [o] } = await base('orders');
+  await base('give', o.want, o.n);
+  await sleep(200);
+  const before = (await base('state')).stock;
+  await button('deliver-0');
+  const after = (await base('state')).stock;
+  check(after[o.want] === before[o.want] - o.n && after[o.pay] === before[o.pay] + o.gain, `${who}: Auftrag geliefert (${o.n} ${o.want} → ${o.gain} ${o.pay})`);
+  await button('decline-0'); await button('yes');
+  await shot('auftraege-danach');
+  check((await base('orders')).orders.length === 1, `${who}: Auftrag abgelehnt`);
+  await button('tradeClose');
   await base('save');
   await page.reload(); await scene('base');
   l = await base('lab');
-  check(l.modules.startpaket === 2 && l.fitted.length === 2, `${who}: Module überstehen Neuladen`);
+  check(l.modules.startpaket === 2 && l.fitted.length === 2 && (await base('orders')).orders.length === 1, `${who}: Module überstehen Neuladen`);
 
   // Einsatz: das Startpaket gibt zwei Karten, die Ader mehr Erz
   await page.evaluate(() => window.__game.scene.getScene('base').goMission());

@@ -5,6 +5,8 @@ import { HUD_BOTTOM, HUD_TOP, PAGES, type BaseScene } from './BaseScene';
 import { COLORS, tappable, textStyle } from './style';
 import { isTouch } from '../logic/touch';
 import { LabPanel } from './LabPanel';
+import { TradePanel } from './TradePanel';
+import { PickPanel } from './PickPanel';
 import { host } from './host';
 import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
@@ -57,6 +59,8 @@ export class BaseHudScene extends Phaser.Scene {
   private buttons = new Map<string, Phaser.GameObjects.Text>();
   private pageButton!: Phaser.GameObjects.Text;
   private lab!: LabPanel;
+  private trade!: TradePanel;
+  private pick!: PickPanel;
   private powerText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
   private hintTween?: Phaser.Tweens.Tween;
@@ -162,6 +166,8 @@ export class BaseHudScene extends Phaser.Scene {
     this.buttons.set('spend', this.spendButton);
     this.buildSpend(w, h);
     this.lab = new LabPanel(this, this.base, (name, t) => this.buttons.set(name, t), (text, onYes) => this.ask(text, T.base.lab.yes, '#2e8b57', onYes));
+    this.trade = new TradePanel(this, this.base, (name, t) => this.buttons.set(name, t), (text, onYes) => this.ask(text, T.base.trade.yes, '#c0392b', onYes));
+    this.pick = new PickPanel(this, this.base, (name, t) => this.buttons.set(name, t));
     this.buildConfirm(w, h);
 
     const onStock = (s: Stock) => this.drawStock(s);
@@ -217,6 +223,10 @@ export class BaseHudScene extends Phaser.Scene {
     ev.on('askTier', onAskTier);
     const onOpenLab = () => this.lab.show(true);
     ev.on('openLab', onOpenLab);
+    const onOpenTrade = () => this.trade.show(true);
+    ev.on('openTrade', onOpenTrade);
+    const onOpenPick = (x: number, y: number) => this.pick.open(x, y);
+    ev.on('openPick', onOpenPick);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
@@ -230,6 +240,8 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('askRobot', onAskRobot);
       ev.off('askTier', onAskTier);
       ev.off('openLab', onOpenLab);
+      ev.off('openTrade', onOpenTrade);
+      ev.off('openPick', onOpenPick);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -282,6 +294,8 @@ export class BaseHudScene extends Phaser.Scene {
     if (this.gearBelow) this.gearText.setX(this.powerText.visible ? this.powerText.x + this.powerText.width + 10 : 14);
     this.drawSpend();
     this.lab.draw();
+    this.trade.draw();
+    this.pick.draw();
     if (left) tappable(left.setText(T.stars.button(pendingStars(host().prestige))), HUD_TOP);
     this.drawCards();
   }
@@ -458,7 +472,7 @@ export class BaseHudScene extends Phaser.Scene {
       this.spend.add([name, info, use]);
       return { row, name, info, use };
     });
-    const esc = () => { if (this.confirm.visible) this.showConfirm(false); else if (this.lab.visible) this.lab.show(false); else if (this.spend.visible) this.showSpend(false); };
+    const esc = () => { if (this.confirm.visible) this.showConfirm(false); else if (this.lab.visible) this.lab.show(false); else if (this.trade.visible) this.trade.show(false); else if (this.pick.visible) this.pick.show(false); else if (this.spend.visible) this.showSpend(false); };
     this.input.keyboard?.on('keydown-ESC', esc);
   }
 
@@ -531,7 +545,7 @@ export class BaseHudScene extends Phaser.Scene {
 
   private showConfirm(on: boolean) {
     this.confirm.setVisible(on);
-    this.base.inputLocked = on || this.spend.visible || this.lab.visible;
+    this.base.inputLocked = on || this.spend.visible || this.lab.visible || this.trade.visible || this.pick.visible;
     if (on) this.base.setSelected(null);
   }
 }

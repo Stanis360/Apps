@@ -21,9 +21,11 @@ Die Preise der Gebiete bleiben (20 und 30 Leuchterz). Wer dort schon gebaut hat,
 |---|---|---|
 | Teiler (1 × 1) | 4 Eisenbarren | gibt Teile reihum an Bänder, Teiler und Maschinen ringsum weiter; volle Ausgänge überspringt er |
 | Kreuzung (1 × 1) | 4 Eisenbarren | zwei Bänder laufen übereinander, auch mehrere Kreuzungen hintereinander |
+| Ausgabe | 20 Eisenbarren, 10 Stahl | legt eine gewählte Ware aus dem Lager aufs Band; 30 Stück bleiben immer liegen |
 | Elektronikwerk | 30 Eisen-, 20 Kupferbarren | 2 Kupferbarren + 1 Glas → Schaltkreis in 5 s |
 | Legierungsofen | 40 Eisenbarren, 15 Stahl | 1 Titanbarren + 1 Stahl → Titanstahl in 6 s |
 | Labor (eins je Kolonie) | 40 Eisenbarren, 20 Stahl, 10 Titanbarren | baut Module und Steckplätze |
+| Handelsposten (einer je Kolonie) | 30 Eisen-, 15 Kupferbarren | Aufträge: Ware gegen Beute |
 
 Elektronikwerk und Legierungsofen nehmen Kerne auf und brauchen Strom wie die anderen Maschinen.
 
@@ -45,9 +47,21 @@ Stufe 1, 2, 3 kosten 20, 50, 120 Schaltkreise und 10, 30, 80 Titanstahl.
 - Tauschen ist kostenlos. Nichts wird von selbst verbraucht.
 - Module gelten ab dem nächsten Einsatz und gehen bei einer neuen Kolonie verloren, wie der Grubenroboter.
 
+## Ausgabe
+
+Titan, Quarz und Kohle liegen in drei verschiedenen Ecken. Ohne Ausgabe bräuchte jede Kette ein sehr langes Band. Sie gibt nur aus, was der Spieler wählt: Eisen-, Kupfer-, Titanbarren, Kohle, Stahl oder Glas.
+
+## Aufträge
+
+- Drei Plätze: klein, mittel, groß (Warenwert 60, 120, 240; Lohn 8, 18, 40 Kristallerz). Vier von zehn zahlen stattdessen 2, 4 oder 8 Stück seltene Beute aus einer Schicht, deren Boss besiegt ist.
+- Bestellt wird nur, was die Kolonie mit ihren Gebieten herstellen kann und was ins Lager passt.
+- Freie Plätze füllen sich nach einem Einsatz ab 2 Minuten oder nach einem Sieg. So bleibt der Einsatz die Hauptquelle, eine laufende Fabrik allein bringt keine Beute.
+- Je 5 Lieferungen gibt es 10 % mehr Lohn, höchstens 50 %. Der Lohn zählt nicht für Sterne.
+- Geliefert und abgelehnt wird nur auf Klick.
+
 ## Technik
 
-- `src/logic/modules.ts` (Werte, Wirkung), `PRODUCERS` in `factory.ts` (Rezepte; eine neue Maschine ist dort ein Eintrag), `src/scenes/LabPanel.ts` (Auswahl).
+- `src/logic/modules.ts` (Werte, Wirkung), `PRODUCERS` in `factory.ts` (Rezepte; eine neue Maschine ist dort ein Eintrag), `src/logic/orders.ts`, `src/logic/dispenser.ts`; die drei Fenster bauen auf `src/scenes/ListPanel.ts` auf.
 - Kreuzungen speichern nichts: `Factory.across` überspringt sie in Laufrichtung.
 - Der Teiler ist einen Takt früher dran als ein Band, damit der Durchsatz gleich bleibt. `dir` merkt sich beim Teiler den letzten Zulauf, damit zwei Zuläufe abwechseln.
-- Spielstand Version 13. Ältere Stände laden ohne Module und mit 0 neuen Teilen.
+- Spielstand Version 13. Ältere Stände laden ohne Module und Aufträge und mit 0 neuen Teilen.
