@@ -72,10 +72,9 @@ describe('Kohle und Stahl', () => {
     f.place('ruestungsschmiede', 4, 4, 0);
     f.tiers.ruestung = 3;
     f.pots.ruestung = forgeCost('ruestung', 3)!.parts;
-    run(f, 3);
-    expect(f.tiers.ruestung).toBe(3);
+    expect(f.buyTier('ruestung')).toEqual({ ok: false, reason: 'zuTeuer' });
     f.stock.stahl = 20;
-    run(f, 1);
+    expect(f.buyTier('ruestung').ok).toBe(true);
     expect(f.tiers.ruestung).toBe(4);
     expect(f.stock.stahl).toBe(5);
   });

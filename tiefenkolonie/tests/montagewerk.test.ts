@@ -155,10 +155,8 @@ describe('Bauteile: Stufe 8 und 9, Stiefel', () => {
     expect(f.buyTier('ruestung')).toEqual({ ok: false, reason: 'zuTeuer' });
   });
 
-  it('niedrige Stufen lassen sich nicht kaufen, ohne Schmiede geht nichts', () => {
+  it('ohne Schmiede geht nichts', () => {
     const f = ready(60);
-    f.tiers.waffe = 3;
-    expect(f.buyTier('waffe')).toEqual({ ok: false, reason: 'keinWerk' });
     f.remove(20, 10);
     expect(f.buyTier('ruestung')).toEqual({ ok: false, reason: 'keinWerk' });
   });

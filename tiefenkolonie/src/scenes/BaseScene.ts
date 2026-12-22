@@ -565,7 +565,7 @@ export class BaseScene extends Phaser.Scene {
     this.events.emit('hint', ok ? T.base.robot.done(n, T.base.robot.skill[n]) : this.robotProblem() ?? '');
   }
 
-  /** Nach der Abfrage: Stufe 8 oder 9 mit Bauteilen. Der Ton kommt mit der neuen Stufe von selbst. */
+  /** Nach der Abfrage: nächste Stufe schmieden. Der Ton kommt mit der neuen Stufe von selbst. */
   buyTier(g: GearKind) {
     const ok = this.factory.buyTier(g).ok;
     this.events.emit('hint', ok ? T.base.buyTier.done(T.base.gear[g], this.factory.tiers[g]) : this.forgeStatus(g));
@@ -675,21 +675,22 @@ export class BaseScene extends Phaser.Scene {
     this.scene.start('menu');
   }
 
-  /** „Noch 6 Waffenteile und 10 Kristallerz bis Stufe 2“ und Ähnliches. */
+  /** Was die nächste Stufe kostet und was davon noch fehlt; null ab der Höchststufe. */
+  forgePrice(g: GearKind): { cost: string; missing: string } | null {
+    const f = this.factory, s = f.stock, I = T.base.items;
+    const c = forgeCost(g, f.tiers[g]);
+    if (!c) return null;
+    const list: [number, number, string][] = [
+      [c.crystal, s.kristallerz, I.kristallerz], [c.parts, f.pots[g], I[FORGES[g].item]], [c.bauteile, s.bauteil, I.bauteil], [c.steel, s.stahl, I.stahl], [c.glut, s.glutstein, I.glutstein],
+    ];
+    return { cost: T.base.price(list.map(([n, , item]) => [n, item])), missing: T.base.price(list.map(([n, have, item]) => [Math.max(0, n - have), item === I.eisenbarren ? T.base.byBelt(item) : item])) };
+  }
+
+  /** „Es fehlen 10 Kristallerz und 6 Waffenteile für Stufe 2“ und Ähnliches. */
   forgeStatus(g: GearKind): string {
-    const f = this.factory;
-    const cost = forgeCost(g, f.tiers[g]);
-    if (!cost) return T.base.maxTier;
-    const parts = Math.max(0, cost.parts - f.pots[g]);
-    const crystal = Math.max(0, cost.crystal - f.stock.kristallerz);
-    if (cost.bauteile) {
-      const missing = Math.max(0, cost.bauteile - f.stock.bauteil);
-      return missing || crystal ? T.base.buyTier.short(missing, crystal, f.tiers[g] + 1) : T.base.buyTier.offer(f.tiers[g] + 1);
-    }
-    const steel = Math.max(0, cost.steel - f.stock.stahl);
-    const glut = Math.max(0, cost.glut - f.stock.glutstein);
-    if (parts === 0 && crystal === 0 && steel === 0 && glut === 0) return T.base.ready(f.tiers[g] + 1);
-    return T.base.missing(parts, T.base.items[FORGES[g].item], crystal, f.tiers[g] + 1, steel, glut);
+    const p = this.forgePrice(g), next = this.factory.tiers[g] + 1;
+    if (!p) return T.base.maxTier;
+    return p.missing ? T.base.missing(p.missing, next) : T.base.buyTier.offer(next);
   }
 
   private tryPlace(kind: Kind, x: number, y: number, dir: Dir) {
@@ -803,7 +804,7 @@ export class BaseScene extends Phaser.Scene {
       if (cost) lines.push(T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
       if (cost?.steel) lines.push(T.base.steelNeed(cost.steel, f.stock.stahl));
       if (cost?.glut) lines.push(T.base.glutNeed(cost.glut, f.stock.glutstein));
-      if (cost?.bauteile && f.tierStatus(g).ok) lines.push(T.base.buyTier.offer(f.tiers[g] + 1));
+      if (f.tierStatus(g).ok) lines.push(T.base.buyTier.offer(f.tiers[g] + 1));
       if (!cost) lines.push(T.base.maxTier);
     } else if (b.kind === 'kessel') {
       lines.push(T.base.power.kessel([...this.factory.steam.values()].filter((k) => k === b).length, KESSEL_GENERATORS));
