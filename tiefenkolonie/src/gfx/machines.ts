@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { css, dark, el, fill, glow, gloss, INK, light, limb, line, paintTex, plate, poly, rr, shard, vol, type C } from './paint';
+import type { OreKind } from '../logic/baseMap';
 import { miner } from './sprites';
 
 const TAU = Math.PI * 2;
@@ -167,6 +168,69 @@ const DRAW: Record<string, [number, (g: C, i: number) => void]> = {
     g.save(); g.translate(32, 33); g.scale(0.88, 0.88); miner(g, -4, -1 - (i === 1 ? 1 : 0), (i % 4) * 0.6); g.restore();
     if (i === 2) { glow(g, 49, 21, 9, 0x9fe8ff, 1); fill(g, el(49, 21, 1.8), 0xffffff); }
   }],
+  elektronikwerk: [0x2f8f7a, (g, i) => {
+    pit(g, rr(8.5, 8.5, 47, 46, 5), 0x0f3a34);
+    // Leiterbahnen, auf denen Strom läuft
+    const paths = [[12, 18, 22, 18, 26, 24], [12, 46, 20, 46, 25, 40], [52, 18, 43, 18, 38, 24], [52, 46, 44, 46, 39, 40], [32, 11, 32, 20], [32, 52, 32, 44]];
+    paths.forEach((q, k) => { line(g, 0xffc94a, 2.2, q, 0.9); fill(g, el(q[0], q[1], 2.6), 0xffc94a); fill(g, el(q[0], q[1], 1.1), INK); if ((k + i) % 3 === 0) { glow(g, q[2], q[3], 6, 0x9fffe0, 1); fill(g, el(q[2], q[3], 1.6), 0xffffff); } });
+    for (const k of [24, 30, 36]) for (const [x, y, w, h] of [[k, 17.5, 3.4, 29], [17.5, k, 29, 3.4]]) plate(g, x, y, w, h, 1, 0xe8d48a, 0.9);
+    plate(g, 20.5, 20.5, 23, 23, 3, 0x2a2c3c, 2);
+    plate(g, 26, 26, 12, 12, 2, 0x5fe8b8, 1.3);
+    glow(g, 32, 32, 13, 0x7dffc8, 0.35 + (i % 2) * 0.25);
+    gloss(g, 29, 28.6, 2, 1.1, 0.9);
+  }],
+  legierungsofen: [0x4a6fa5, (g, i) => {
+    stack(g, 46, 3, 10, 15, 0x59627a);
+    pit(g, rr(8.5, 20, 47, 34, 5), 0x1a2440);
+    glow(g, 26, 40, 24, 0xff8a2b, 0.45);
+    // Tiegel an der Achse, kippt und gießt
+    limb(g, 0x9aa4b4, 3.4, [10, 23, 44, 23]);
+    vol(g, poly(12, 17, 40, 17, 36.5, 37, 31, 41, 21, 41, 15.5, 37), 0x7a8498, 26, 28, 15, { line: 2 });
+    fill(g, el(26, 17.5, 13, 3.6), INK); fill(g, el(26, 17.6, 11, 2.5), 0xff9a3d); fill(g, el(23 + i, 17.3, 5, 1.2), 0xffe9a8); glow(g, 26, 16, 13, 0xff9a3d, 0.7);
+    line(g, INK, 5.4, [26, 40, 26, 48]); line(g, 0xffa040, 3.2, [26, 40, 26, 48]); line(g, 0xffe9a8, 1.3, [26, 40 + i, 26, 43 + i]);
+    plate(g, 12, 45.5, 28, 9, 2, 0x4a4658, 1.7); fill(g, rr(14.5, 47.3, 23, 4, 1.5), 0xff9a3d); fill(g, rr(16 + i * 4, 48.2, 6, 1.6, 0.8), 0xffe9a8);
+    ingot(g, 48, 49, 0x5a8fd0, 0.78); ingot(g, 48, 42, 0x5a8fd0, 0.78);
+  }],
+  labor: [0xb8aed0, (g, i) => {
+    pit(g, rr(8.5, 8.5, 47, 46, 5), 0x2a2040);
+    glow(g, 27, 40, 24, 0xb45cff, 0.6);
+    plate(g, 9.5, 49, 45, 5, 1.5, 0x8a80a4, 1.3);
+    // Kolben
+    const flask = new Path2D('M22.5 12 L31.5 12 L31.5 25 L43 45 Q44.5 49.5 39 49.5 L15 49.5 Q9.5 49.5 11 45 L22.5 25Z');
+    g.strokeStyle = css(INK); g.lineWidth = 3.6; g.stroke(flask);
+    fill(g, flask, 0xdceaf8, 0.4);
+    g.save(); g.clip(flask);
+    const s = Math.sin((i / FRAMES) * TAU);
+    fill(g, new Path2D(`M8 ${35 + s} Q18 ${33 - s} 27 ${35 + s} T46 ${35 - s} L46 52 L8 52Z`), 0xa04cf0); fill(g, new Path2D(`M8 ${35 + s} Q18 ${33 - s} 27 ${35 + s} T46 ${35 - s} L46 ${37 - s} Q27 ${38 + s} 8 ${37 + s}Z`), 0xe0b0ff);
+    for (const [x, y, r] of [[20, 45, 2.2], [31, 43, 2.8], [26, 47, 1.6]]) { const q = y - ((i * 2.4 + x) % 8); fill(g, el(x, q, r), 0xf0d8ff, 0.85); }
+    g.restore();
+    line(g, 0xffffff, 2, [24.8, 15, 24.8, 26, 17, 40], 0.75);
+    plate(g, 20.5, 9.5, 13, 4, 1.5, 0xc98d4f, 1.4);
+    // Reagenzgläser
+    for (const [x, c] of [[44, 0x5fe88a], [50.5, 0xffb52e]]) { plate(g, x - 2.4, 20, 4.8, 23, 2.4, 0xdceaf8, 1.3); fill(g, rr(x - 1.6, 30 + (x === 44 ? 0 : 3), 3.2, 12 - (x === 44 ? 0 : 3), 1.6), c); }
+    plate(g, 40.5, 26, 13.5, 3, 1, 0x8a5a30, 1.1);
+  }],
+  handelsposten: [0x3f8fb0, (g, i) => {
+    pit(g, rr(8.5, 8.5, 47, 46, 5), 0x12303f);
+    // Funkmast
+    for (const q of [[32, 14, 23, 41], [32, 14, 41, 41]]) limb(g, 0xc4ccd8, 2.4, q, 1.4);
+    for (const [y, w] of [[23, 3.2], [30, 5.4], [36, 7.4]]) line(g, 0xc4ccd8, 1.5, [32 - w, y, 32 + w, y - 3.5]);
+    for (let k = 0; k < 2; k++) { const r = 10 + k * 7, a = (i + 3 - k) % 4 < 2 ? 1 : 0.3; for (const m of [0, Math.PI]) { g.lineCap = 'round'; for (const [w, c] of [[4.4, INK], [2.2, 0x9fe8ff]] as const) { g.strokeStyle = css(c, a); g.lineWidth = w; g.beginPath(); g.arc(32, 15, r, m - 0.6, m + 0.6); g.stroke(); } } }
+    glow(g, 32, 14, 9, 0xff5a4a, i % 2 ? 0.9 : 0.4); vol(g, el(32, 14, 3.8), 0xff5a4a, 32, 14, 3.8, { line: 1.5 });
+    // Kisten mit Ware und Münzen
+    plate(g, 11, 38, 21, 15.5, 2, 0xc98d4f, 1.8); line(g, 0x6e4422, 1.7, [13, 40, 30, 51.5], 0.75); plate(g, 11, 38, 21, 4, 1.5, 0xe0a868, 0.8);
+    for (let k = 0; k < 3; k++) for (const x of k < 2 ? [40, 49] : [44.5]) { vol(g, el(x, 50.5 - k * 4, 5, 3), 0xffc930, x, 50.5 - k * 4, 5, { line: 1.3 }); fill(g, el(x, 49.8 - k * 4, 2.6, 1.2), 0xfff0a0, 0.9); }
+  }],
+  ausgabe: [0x8a6a42, (g) => {
+    pit(g, rr(8.5, 8.5, 47, 46, 5), 0x2c1e14);
+    plate(g, 11, 10.5, 42, 24, 2.5, 0xc98d4f, 2);
+    for (const y of [17, 23.5]) line(g, 0x7a4c26, 1.4, [13, y, 51, y], 0.7);
+    for (const x of [14.5, 45]) plate(g, x, 10.5, 4.5, 24, 1, 0x9aa4b4, 1.1);
+    pit(g, rr(21, 24, 22, 28, 3), 0x120c18);
+    // Pfeil nach draußen
+    glow(g, 32, 42, 17, 0xffe14d, 0.5);
+    vol(g, poly(27.5, 27, 36.5, 27, 36.5, 40, 43.5, 40, 32, 54, 20.5, 40, 27.5, 40), 0xffd23a, 32, 40, 13, { line: 2, rough: 0.1 });
+  }],
 };
 const drill = (find: number) => [0xd8962a, (g: C, i: number) => {
   pit(g, el(32, 35, 20.5), 0x1a1026);
@@ -203,6 +267,12 @@ const ITEMS: Record<string, (g: C) => void> = {
     for (const [w, c] of [[7.6, INK], [4.6, 0xe8443a], [1.2, 0xffb0a0]] as const) { g.strokeStyle = css(c); g.lineWidth = w; g.lineCap = 'butt'; g.beginPath(); g.moveTo(4.2, 15.6); g.lineTo(4.2, 8); g.arc(9, 8, 4.8, Math.PI, 0); g.lineTo(13.8, 15.6); g.stroke(); }
     for (const x of [1.8, 11.4]) { fill(g, rr(x - 0.8, 11.6, 6.4, 5.4, 0.8), INK); fill(g, rr(x + 0.2, 12.4, 4.4, 3.6, 0.5), 0xe8f2f7); }
   },
+  titanerz: (g) => lump(g, 0x3f8fb0, 0xd8f6ff),
+  quarz: (g) => { shard(g, 5, 15, 9, 2.8, -0.35, 0xf2d6ea, 1.2); shard(g, 13, 15, 8, 2.8, 0.35, 0xf2d6ea, 1.2); shard(g, 9, 16, 14, 3.6, 0, 0xffeef8, 1.3); },
+  titanbarren: (g) => { ingot(g, 9, 9.5, 0x7fd6f0); },
+  titanstahl: (g) => { ingot(g, 9, 9.5, 0x4a7fc0); line(g, 0xffffff, 1.4, [5.5, 11.2, 12.5, 11.2], 0.8); },
+  glas: (g) => { const p = rr(2.5, 2.5, 13, 13, 2); g.strokeStyle = css(INK); g.lineWidth = 2.6; g.stroke(p); fill(g, p, 0xbfeef8); fill(g, poly(4, 11, 11, 4, 14, 4, 4, 14), 0xffffff, 0.8); line(g, 0x5fa8c0, 1.2, [8, 14, 14, 8], 0.8); },
+  schaltkreis: (g) => { for (const k of [5, 9, 13]) { line(g, INK, 2.8, [k, 1.2, k, 16.8]); line(g, INK, 2.8, [1.2, k, 16.8, k]); } for (const k of [5, 9, 13]) { line(g, 0xffd23a, 1.4, [k, 1.4, k, 16.6]); line(g, 0xffd23a, 1.4, [1.4, k, 16.6, k]); } plate(g, 3.6, 3.6, 10.8, 10.8, 1.5, 0x2f9f7a, 1.3); fill(g, rr(6.5, 6.5, 5, 5, 1), 0x9fffd8); },
   bauteil: (g) => cog(g, 9, 9, 8, 0x6fd6ff, 0.2, 8, 1.4),
   bernstein: (g) => { glow(g, 9, 11, 8, 0xffb52e, 0.5); vol(g, new Path2D('M9 1.5 Q15.6 8 15 12 Q13.8 16.6 9 16.6 Q4.2 16.6 3 12 Q2.4 8 9 1.5Z'), 0xffb52e, 9, 11, 7, { line: 1.4, rough: 0.1 }); fill(g, el(10, 12, 2, 1.4, 0.6), 0x7a3010, 0.7); gloss(g, 6.4, 9.4, 1, 1.9, 0.9, 0.3); },
 };
@@ -222,6 +292,29 @@ export function paintMachines(tm: Phaser.Textures.TextureManager): void {
     for (const y of [2.6, 26.4]) { g.fillStyle = css(0x9a94ac); g.fillRect(0, y, 32, 3); g.fillStyle = css(0xffffff, 0.4); g.fillRect(0, y, 32, 1); }
     for (const x of [6, 26]) for (const y of [4.1, 27.9]) fill(g, el(x, y, 1), INK, 0.8);
   }, BELT_FRAMES);
+  const rail = (g: C) => {
+    fill(g, rr(0, 1.5, 32, 29, 0), INK);
+    const f = g.createLinearGradient(0, 5, 0, 27);
+    f.addColorStop(0, css(0x37324a)); f.addColorStop(0.5, css(0x5e5876)); f.addColorStop(1, css(0x37324a));
+    g.fillStyle = f; g.fillRect(0, 5.5, 32, 21);
+    for (const y of [2.6, 26.4]) { g.fillStyle = css(0x9a94ac); g.fillRect(0, y, 32, 3); g.fillStyle = css(0xffffff, 0.4); g.fillRect(0, y, 32, 1); }
+  };
+  const upright = (g: C, draw: (g: C) => void) => { g.save(); g.translate(16, 16); g.rotate(Math.PI / 2); g.translate(-16, -16); draw(g); g.restore(); };
+  // Teiler: Drehscheibe, von der ein Pfeil in jede Richtung zeigt
+  paintTex(tm, 'b-teiler', 32, 32, (g) => {
+    rail(g); upright(g, rail);
+    vol(g, el(16, 16, 13), 0x4a5a78, 16, 16, 13, { line: 1.8 });
+    for (let k = 0; k < 4; k++) { g.save(); g.translate(16, 16); g.rotate((k * TAU) / 4); const p = poly(5.2, -4.4, 11.4, 0, 5.2, 4.4); g.strokeStyle = css(INK); g.lineWidth = 2.4; g.stroke(p); fill(g, p, 0x6fd6ff); g.restore(); }
+    vol(g, el(16, 16, 3.4), 0xffd23a, 16, 16, 3.4, { line: 1.4 });
+  });
+  // Kreuzung: ein Band führt als Brücke über das andere
+  paintTex(tm, 'b-kreuzung', 32, 32, (g) => {
+    upright(g, rail);
+    fill(g, rr(0, 4, 32, 26, 0), 0x05020a, 0.45);
+    rail(g);
+    for (const x of [1.5, 28]) plate(g, x, 3, 2.6, 26, 1, 0xffd23a, 0.9);
+    for (const x of [9, 17]) line(g, 0xffd23a, 2.2, [x, 11.5, x + 4.5, 16, x, 20.5], 0.8);
+  });
   const halo = (key: string, c: number) => paintTex(tm, key, 120, 120, (g) => { const f = g.createRadialGradient(60, 60, 26, 60, 60, 60); f.addColorStop(0, css(c, 0.85)); f.addColorStop(0.5, css(c, 0.3)); f.addColorStop(1, css(c, 0)); g.fillStyle = f; g.fillRect(0, 0, 120, 120); });
   halo('stromglow', 0xffe14d);
   halo('kernglow', 0x7ff0ff);
@@ -230,9 +323,14 @@ export function paintMachines(tm: Phaser.Textures.TextureManager): void {
   paintTex(tm, 'glutkern', 18, 24, (g) => { glow(g, 9, 12, 9, 0xff7a2b, 0.7); shard(g, 9, 22, 19, 4.2, 0, 0xff7a2b, 1.4); });
 }
 
+/** Farbe und Glanz der Erze im Boden. */
+const ORES: Record<OreKind, [number, number]> = {
+  eisen: [0x8a80a4, 0xe6def4], kupfer: [0x3aa870, 0xffb070], kohle: [0x3a3a4a, 0x9c9cb8], titan: [0x4aa0c4, 0xe0faff], quarz: [0xdcb4d0, 0xffffff],
+};
+
 /** Erzbrocken im Boden der Basis; vier Formen je Sorte. */
-export function oreLump(g: C, x: number, y: number, kind: string, r: number[]) {
-  const [c, hi] = kind === 'eisen' ? [0x8a80a4, 0xe6def4] : kind === 'kupfer' ? [0x3aa870, 0xffb070] : [0x3a3a4a, 0x9c9cb8];
+export function oreLump(g: C, x: number, y: number, kind: OreKind, r: number[]) {
+  const [c, hi] = ORES[kind];
   [[-7, -5, 7], [7, 4, 6.4], [-6, 8, 4.6], [8, -8, 4]].forEach(([dx, dy, s], k) => {
     const px = x + dx + (r[k % r.length] - 0.5) * 5, py = y + dy + (r[(k + 1) % r.length] - 0.5) * 4, R = s * (0.85 + r[(k + 2) % r.length] * 0.35);
     const q = Array.from({ length: 7 }, (_, j) => { const a = (j / 7) * TAU + r[k % r.length] * 3, m = R * (0.82 + ((j * 7 + k * 3) % 5) * 0.07); return [px + Math.cos(a) * m, py + Math.sin(a) * m * 0.85]; }).flat();

@@ -9,7 +9,7 @@ import { contour, Terrain, THEMES } from '../gfx/terrain';
 
 /** Schornstein je Maschine: Stelle im Bild, von der Rauch aufsteigt. */
 const SMOKE: Record<string, [number, number, number]> = {
-  schmelze: [47, 4, 0xb8b0c4], hochofen: [48, 3, 0x9a94a8], kessel: [13, 4, 0xe8e8f0], glutofen: [32, 12, 0xffa060],
+  schmelze: [47, 4, 0xb8b0c4], hochofen: [48, 3, 0x9a94a8], kessel: [13, 4, 0xe8e8f0], glutofen: [32, 12, 0xffa060], legierungsofen: [51, 4, 0xa8b8d0],
 };
 /** So lange gilt eine Maschine nach dem letzten Fortschritt als laufend (ms). */
 const BUSY_MS = 700;
@@ -23,7 +23,7 @@ export class BaseLook {
   constructor(private scene: Phaser.Scene, map: BaseMap) {
     const { w, h, x0, y0 } = map;
     const grid = (kind: OreKind) => ({ w, h, x0, y0, solid: (x: number, y: number) => oreAt(map, x + x0, y + y0) === kind });
-    const fields = (['eisen', 'kupfer', 'kohle'] as const).map((kind) => ({ kind, path: contour(grid(kind), 5, true) }));
+    const fields = (['eisen', 'kupfer', 'kohle', 'titan', 'quarz'] as const).map((kind) => ({ kind, path: contour(grid(kind), 5, true) }));
     this.terrain = new Terrain(scene, { w, h, x0, y0, solid: (x, y) => !isBuildable(map, x + x0, y + y0) }, THEMES.basis, {
       seed: 11,
       density: 0.035,

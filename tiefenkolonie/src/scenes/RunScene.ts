@@ -24,6 +24,7 @@ import { Urnest } from './Urnest';
 import { MineBot } from './MineBot';
 import { rescues } from '../logic/roboterwerk';
 import { RunLook } from './RunLook';
+import { applyModules, startCards } from '../logic/modules';
 import { LightningGun } from './LightningGun';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
@@ -277,7 +278,12 @@ export class RunScene extends Phaser.Scene {
     this.map = generateCave(LAYERS[this.layer].cave, this.seed);
     const stats = carry?.state.stats ?? applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
     const gear = gearBonus(host().factory.tiers);
-    if (!carry) stats.maxHp += gear.hpBonus;
+    const { modules, fitted } = host().factory;
+    if (!carry) {
+      stats.maxHp += gear.hpBonus;
+      applyModules(stats, modules, fitted);
+      this.pendingLevels = startCards(modules, fitted);
+    }
     const pr = host().prestige;
     this.danger = carry?.danger ?? pr.danger;
     this.starPower = powerMult(pr);
@@ -297,8 +303,8 @@ export class RunScene extends Phaser.Scene {
     // 4 = Boden unter einem Magnetfelsen: sieht aus wie Boden, hält aber auf wie eine Wand
     for (const t of this.map.magnets ?? []) data[t.y][t.x] = 4;
     const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tiles = this.layer === 3 ? 'tilesGlut' : this.layer === 4 ? 'tilesMagnet' : this.layer === 5 ? 'tilesUrnest' : 'tiles';
-    const tileset = tm.addTilesetImage(tiles, tiles, TILE, TILE, 0, 0)!;
+    // nur für die Zusammenstöße, zu sehen ist das Gelände aus RunLook
+    const tileset = tm.addTilesetImage('tiles', 'tiles', TILE, TILE, 0, 0)!;
     const layer = tm.createLayer(0, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
     // 3 = Lava: hält nur Gegner und Käfer auf
     layer.setCollision([2, 3, 4]);
