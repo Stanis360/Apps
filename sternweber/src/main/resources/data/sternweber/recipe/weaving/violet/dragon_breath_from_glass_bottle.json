@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:dragon_breath",
+    "count": 1
+  },
+  "level": 5
+}

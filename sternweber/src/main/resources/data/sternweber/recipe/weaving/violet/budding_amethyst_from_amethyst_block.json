@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "item": "minecraft:amethyst_block"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:budding_amethyst",
+    "count": 1
+  },
+  "level": 5
+}

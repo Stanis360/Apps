@@ -1,0 +1,45 @@
+package io.github.stanis360.sternweber.client;
+
+import io.github.stanis360.sternweber.ModContent;
+import io.github.stanis360.sternweber.Sternweber;
+import io.github.stanis360.sternweber.item.WandItem;
+import io.github.stanis360.sternweber.net.CyclePayload;
+import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+@Mod(value = Sternweber.ID, dist = Dist.CLIENT)
+public final class SternweberClient {
+    public SternweberClient(IEventBus modBus, ModContainer container) {
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        modBus.addListener((RegisterMenuScreensEvent event) -> event.register(ModContent.LOOM_MENU.get(), LoomScreen::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
+                event.registerBlockEntityRenderer(ModContent.LOOM_ENTITY.get(), context -> new SkyRenderer()));
+        modBus.addListener((RegisterGuiLayersEvent event) ->
+                event.registerAbove(VanillaGuiLayers.HOTBAR, Sternweber.id("wand"), WandHud::render));
+        NeoForge.EVENT_BUS.addListener(SkyFx::render);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> SkyFx.clear());
+        NeoForge.EVENT_BUS.addListener(SternweberClient::scroll);
+    }
+
+    /** Schleichen und Mausrad wechselt den Zauber statt des Platzes in der Schnellleiste. */
+    private static void scroll(InputEvent.MouseScrollingEvent event) {
+        var player = Minecraft.getInstance().player;
+        if (player != null && player.isShiftKeyDown() && player.getMainHandItem().getItem() instanceof WandItem && event.getScrollDeltaY() != 0) {
+            PacketDistributor.sendToServer(new CyclePayload(event.getScrollDeltaY() < 0));
+            event.setCanceled(true);
+        }
+    }
+}

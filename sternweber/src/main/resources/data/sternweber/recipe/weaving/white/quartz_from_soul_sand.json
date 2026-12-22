@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "white",
+  "ingredient": {
+    "item": "minecraft:soul_sand"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:quartz",
+    "count": 2
+  },
+  "level": 2
+}

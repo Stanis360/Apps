@@ -1,0 +1,22 @@
+{
+  "parent": "sternweber:block/star_loom",
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        205,
+        0
+      ],
+      "translation": [
+        0,
+        -0.8,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

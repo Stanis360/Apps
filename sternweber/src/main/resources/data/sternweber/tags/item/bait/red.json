@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:dusts/redstone",
+    "minecraft:blaze_powder",
+    "minecraft:magma_cream",
+    "#minecraft:coals",
+    {
+      "id": "#c:ingots/copper",
+      "required": false
+    }
+  ]
+}

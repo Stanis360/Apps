@@ -1,0 +1,35 @@
+{
+  "values": [
+    "minecraft:spawner",
+    "minecraft:trial_spawner",
+    "minecraft:moving_piston",
+    {
+      "id": "sternweber:star_loom",
+      "required": false
+    },
+    {
+      "id": "miniplanet:planet_core",
+      "required": false
+    },
+    {
+      "id": "sturmzucht:kettle",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk1",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk2",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk3",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk4",
+      "required": false
+    }
+  ]
+}

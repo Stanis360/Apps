@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "item": "minecraft:netherrack"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:soul_sand",
+    "count": 1
+  },
+  "level": 1
+}

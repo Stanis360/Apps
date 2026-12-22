@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "item": "minecraft:slime_ball"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:ender_pearl",
+    "count": 1
+  },
+  "level": 3
+}

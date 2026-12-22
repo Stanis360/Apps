@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "red",
+  "ingredient": {
+    "tag": "minecraft:logs"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:charcoal",
+    "count": 3
+  },
+  "level": 3
+}

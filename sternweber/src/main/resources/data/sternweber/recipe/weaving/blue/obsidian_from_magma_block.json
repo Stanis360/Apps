@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "blue",
+  "ingredient": {
+    "item": "minecraft:magma_block"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 1
+  },
+  "level": 1
+}

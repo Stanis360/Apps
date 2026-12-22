@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "tag": "c:gems/diamond"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:emerald",
+    "count": 2
+  },
+  "level": 4
+}

@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "blue",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:sand",
+    "count": 1
+  },
+  "level": 1
+}

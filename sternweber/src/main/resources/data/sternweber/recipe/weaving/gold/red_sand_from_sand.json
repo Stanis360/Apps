@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:red_sand",
+    "count": 1
+  },
+  "level": 1
+}

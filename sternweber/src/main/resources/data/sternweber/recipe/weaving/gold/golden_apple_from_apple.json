@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "item": "minecraft:apple"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:golden_apple",
+    "count": 1
+  },
+  "level": 5
+}

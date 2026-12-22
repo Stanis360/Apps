@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "white",
+  "ingredient": {
+    "item": "minecraft:diorite"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:calcite",
+    "count": 1
+  },
+  "level": 1
+}
