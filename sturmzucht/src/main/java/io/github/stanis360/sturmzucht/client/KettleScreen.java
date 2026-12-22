@@ -162,11 +162,16 @@ public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
             }
         }
         if (stage == StormMath.MAX_TIER) {
-            for (int row = 0; row < 10; row++) {
-                int half = (int) Math.round(Math.sqrt(25 - Math.pow(row - 4.5, 2)));
-                pixels(g, x0, y0, 10 - half, row, half * 2, row % 3 == 0 ? 0xFFB5532F : row % 3 == 1 ? 0xFFE0B48A : 0xFF7A2F22);
+            // Drei Scheiben, oben am breitesten, dazwischen der leuchtende Kern.
+            pixels(g, x0, y0, 9, 0, 2, 0xFFF2FDFF);
+            for (int disc = 0; disc < 3; disc++) {
+                int half = 9 - disc * 2;
+                int row = 1 + disc * 3;
+                pixels(g, x0, y0, 10 - half, row, half * 2, 0xFF8D99AB);
+                pixels(g, x0, y0, 11 - half, row + 1, half * 2 - 2, 0xFF3A4157);
+                pixels(g, x0, y0, 10 - half + (int) ((time / 4 + disc * 5) % (half * 2 - 1)), row + 1, 2, 0xFF86DEFF);
+                pixels(g, x0, y0, 9, row + 2, 2, 0xFFF2FDFF);
             }
-            pixels(g, x0, y0, 8, 5, 3, 0xFFBFEFFF);
         } else {
             int half = (int) Math.round(1.5 + size / 80 * 7.5);
             int top = Math.max(1, 6 - stage);

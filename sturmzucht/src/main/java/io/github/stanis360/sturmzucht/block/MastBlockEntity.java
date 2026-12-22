@@ -3,6 +3,8 @@ package io.github.stanis360.sturmzucht.block;
 import io.github.stanis360.sturmzucht.ModContent;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -13,7 +15,6 @@ import org.jetbrains.annotations.Nullable;
 /** Fängt Blitze für den Kessel. Der Strom liegt im Kessel, lässt sich aber an jedem Mast abzapfen. */
 public final class MastBlockEntity extends BlockEntity {
     private final EnergyPusher pusher = new EnergyPusher();
-    /** Der Kessel meldet sich regelmäßig selbst, darum muss die Verbindung nicht gespeichert werden. */
     @Nullable
     private BlockPos kettlePos;
     private long readyAt;
@@ -34,13 +35,13 @@ public final class MastBlockEntity extends BlockEntity {
         @Override
         public int getEnergyStored() {
             KettleBlockEntity kettle = kettle();
-            return kettle == null ? 0 : kettle.energy();
+            return kettle == null ? 0 : kettle.energyOutput().getEnergyStored();
         }
 
         @Override
         public int getMaxEnergyStored() {
             KettleBlockEntity kettle = kettle();
-            return kettle == null ? 0 : kettle.energyCapacity();
+            return kettle == null ? 0 : kettle.energyOutput().getMaxEnergyStored();
         }
 
         @Override
@@ -71,20 +72,29 @@ public final class MastBlockEntity extends BlockEntity {
 
     @Nullable
     private KettleBlockEntity kettle() {
-        if (kettlePos == null || level == null || !level.isLoaded(kettlePos)) {
+        // Manche Mods versetzen Blöcke samt Daten, dann passt der gemerkte Ort nicht mehr.
+        if (kettlePos == null || level == null || !KettleBlockEntity.inRange(kettlePos, worldPosition) || !level.isLoaded(kettlePos)) {
             return null;
         }
         return level.getBlockEntity(kettlePos) instanceof KettleBlockEntity kettle ? kettle : null;
     }
 
-    /** Ein Mast gehört immer nur zu einem Kessel. */
+    /** Ein Mast gehört immer nur zu einem Kessel, und zwar zum nächsten. Bei gleichem Abstand bleibt er beim alten. */
     boolean claim(KettleBlockEntity kettle) {
         KettleBlockEntity current = kettle();
-        if (current != null && current != kettle) {
+        if (current != null && current != kettle
+                && current.getBlockPos().distSqr(worldPosition) <= kettle.getBlockPos().distSqr(worldPosition)) {
             return false;
         }
-        kettlePos = kettle.getBlockPos();
+        if (!kettle.getBlockPos().equals(kettlePos)) {
+            kettlePos = kettle.getBlockPos();
+            setChanged();
+        }
         return true;
+    }
+
+    boolean belongsTo(KettleBlockEntity kettle) {
+        return kettle.getBlockPos().equals(kettlePos);
     }
 
     boolean ready(long time) {
@@ -102,6 +112,20 @@ public final class MastBlockEntity extends BlockEntity {
 
     public IEnergyStorage energyOutput() {
         return energyOutput;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        if (kettlePos != null) {
+            tag.putLong("kettle", kettlePos.asLong());
+        }
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        kettlePos = tag.contains("kettle") ? BlockPos.of(tag.getLong("kettle")) : null;
     }
 
     public Component describe() {

@@ -15,7 +15,7 @@ final class EnergyPusher {
 
     void push(ServerLevel level, BlockPos from, KettleBlockEntity source) {
         for (Direction side : Direction.values()) {
-            if (source.energy() <= 0) {
+            if (source.availableEnergy() <= 0) {
                 return;
             }
             BlockCapabilityCache<IEnergyStorage, Direction> cache = caches[side.ordinal()];
@@ -25,7 +25,7 @@ final class EnergyPusher {
             }
             IEnergyStorage target = cache.getCapability();
             if (target != null && target.canReceive()) {
-                source.takeEnergy(target.receiveEnergy(source.energy(), false));
+                source.takeEnergy(target.receiveEnergy(source.availableEnergy(), false));
             }
         }
     }

@@ -27,6 +27,8 @@ Das Wölkchen ist nach gut 3 Minuten ausgewachsen.
 - **Zu wenig Masten:** Blitze gehen daneben. Der Strom ist verloren, und die Einschläge verletzen Spieler und Monster. Blöcke, Tiere und Dorfbewohner bleiben heil.
 - **Zu schwache Masten:** Sie fangen den Blitz, aber der Rest verpufft.
 - Fehlt Wasser oder Wärme, schrumpft der Sturm langsam. Baust du den Kessel ab, fängst du wieder bei null an.
+- **Zwei Kessel:** Jeder Mast gehört zum nächsten Kessel im Umkreis.
+- Zeitbeschleuniger wirken auf den Kessel nicht, sonst gäbe es beliebig viel Strom.
 
 | Staub | Faktor |
 |---|---|
@@ -47,8 +49,9 @@ Das Wölkchen ist nach gut 3 Minuten ausgewachsen.
 
 - **Sturmherzen 2 bis 5** lassen den Sturm wachsen: Gewitter, Superzelle, Hurrikan, Ewiger Sturm.
 - **Spannung** (bis 8): 25 % mehr Strom pro Blitz. **Blitze** (bis 8): 15 % mehr Blitze. **Sparen** (bis 5): 12 % weniger Verbrauch.
-- **Heizspule:** Der Kessel heizt mit seinem eigenen Strom, wenn der Brennstoff leer ist.
-- Rohre und Trichter können Wasser, Brennstoff und Staub nachfüllen. Regen füllt den Tank ebenfalls.
+- **Heizspule:** Der Kessel heizt mit seinem eigenen Strom, wenn der Brennstoff leer ist. Dafür behält er eine kleine Reserve zurück, auch wenn deine Leitungen alles abziehen.
+- **Herz aufrüsten:** Das nächste Sturmherz braucht das alte. Du kannst es herausnehmen, der Sturm wartet eine Minute, bevor er schrumpft, und der Strom bleibt erhalten.
+- Rohre und Trichter können Wasser, Brennstoff und Staub nachfüllen. Regen füllt den Tank ebenfalls. Leere Eimer bleiben im Platz liegen, bis ein Rohr oder ein Trichter darunter sie abzieht. Einfacher ist ein Flüssigkeitsrohr.
 
 ## Balance
 

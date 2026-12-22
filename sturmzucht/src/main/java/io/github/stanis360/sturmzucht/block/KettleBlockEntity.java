@@ -64,7 +64,13 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
     private static final double SHRINK_PER_TICK = 0.05;
     private static final double STARVE_PER_TICK = 0.01;
     private static final int COIL_FE_PER_WARMTH = 20;
+    /** So lange hält die Reserve der Heizspule. Zwischen zwei Blitzen eines kleinen Sturms vergehen bis zu 200 Ticks. */
+    private static final int COIL_RESERVE_TICKS = 400;
+    /** Zeit, um ein Sturmherz herauszunehmen und mit ihm das nächste zu bauen. */
+    private static final int HEART_SWAP_TICKS = 1200;
     private static final int MAST_SEARCH_INTERVAL = 40;
+    /** Nach dem Laden sind die Chunks der Masten oft noch nicht da, darum wird am Anfang öfter gesucht. */
+    private static final int EAGER_SEARCH_TICKS = 100;
     private static final int STATS_INTERVAL = 100;
     private static final int SYNC_INTERVAL = 10;
     /** Mehr Blitze pro Sekunde zeigen wir nicht, der Strom zählt trotzdem voll. */
@@ -86,11 +92,15 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
     private double dustLeft;
     private double strikeProgress;
     private Status status = Status.NO_WATER;
+    private int heartMissingTicks;
+    private long lastTick = -1;
+    private int age;
 
     private long madeEnergy;
     private int strikes;
     private int caughtStrikes;
     private boolean overload;
+    private boolean shownOverload;
     private int shownOutput;
     private int shownCaught = 100;
     private int mastCount;
@@ -102,6 +112,12 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
     private final List<Bolt> bolts = new ArrayList<>();
 
     private final FluidTank tank = new FluidTank(StormMath.waterCapacity(1), stack -> stack.is(FluidTags.WATER)) {
+        /** Ohne Sturmherz kann mehr Wasser im Tank sein, als hineinpasst. Das Original meldet dann negative Mengen. */
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return getSpace() <= 0 ? 0 : super.fill(resource, action);
+        }
+
         @Override
         protected void onContentsChanged() {
             setChanged();
@@ -163,8 +179,7 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
 
         @Override
         protected void onContentsChanged(int slot) {
-            tank.setCapacity(StormMath.waterCapacity(tier()));
-            setChanged();
+            itemsChanged();
         }
     };
 
@@ -209,7 +224,7 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
 
         @Override
         public int extractEnergy(int amount, boolean simulate) {
-            int taken = Math.max(0, Math.min(amount, energy));
+            int taken = Math.max(0, Math.min(amount, availableEnergy()));
             if (!simulate) {
                 takeEnergy(taken);
             }
@@ -218,12 +233,12 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
 
         @Override
         public int getEnergyStored() {
-            return energy;
+            return availableEnergy();
         }
 
         @Override
         public int getMaxEnergyStored() {
-            return energyCapacity();
+            return Math.max(energyCapacity(), energy);
         }
 
         @Override
@@ -248,7 +263,13 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
             return;
         }
         long time = server.getGameTime();
-        if ((time + (worldPosition.asLong() & 31)) % MAST_SEARCH_INTERVAL == 0 || masts.isEmpty() && time % 5 == 0) {
+        // Zeitbeschleuniger rufen den Kessel mehrmals pro Tick auf und würden den Strom vervielfachen.
+        if (time == lastTick) {
+            return;
+        }
+        lastTick = time;
+        age = Math.min(age + 1, EAGER_SEARCH_TICKS);
+        if ((time + (worldPosition.asLong() & 31)) % MAST_SEARCH_INTERVAL == 0 || masts.isEmpty() && age < EAGER_SEARCH_TICKS && time % 5 == 0) {
             findMasts(server);
         }
         takeWater(server);
@@ -305,6 +326,7 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
 
     private void grow(ServerLevel server) {
         double target = StormMath.targetSize(tier(), waterSetting, heatSetting);
+        heartMissingTicks = size > tier() * StormMath.SIZE_PER_STAGE ? heartMissingTicks + 1 : 0;
         if (target <= 0 && size <= 0) {
             status = Status.OFF;
             return;
@@ -318,10 +340,17 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
             waterDebt -= whole;
             tank.drain(whole, IFluidHandler.FluidAction.EXECUTE);
             double growth = GROWTH_PER_TICK * StormConfig.GROWTH_SPEED.get();
-            size = size < target ? Math.min(target, size + growth) : Math.max(target, size - SHRINK_PER_TICK);
+            if (size < target) {
+                size = Math.min(target, size + growth);
+            } else if (!waitsForHeart()) {
+                size = Math.max(target, size - SHRINK_PER_TICK);
+            }
             useDust();
         } else {
             size = Math.max(0, size - STARVE_PER_TICK);
+            if (size >= StormMath.MIN_STRIKE_SIZE) {
+                useDust();
+            }
         }
         setChanged();
         if (!hasWater) {
@@ -332,13 +361,19 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
             status = Status.NO_MAST;
         } else if (shownCaught < 95) {
             status = Status.STRAY;
-        } else if (overload) {
+        } else if (shownOverload) {
             status = Status.WEAK_MAST;
         } else if (energy >= energyCapacity()) {
             status = Status.FULL;
         } else {
             status = size < target ? Status.GROWING : Status.STABLE;
         }
+    }
+
+    /** Das nächste Sturmherz braucht das alte als Zutat. Solange es fehlt, wartet der Sturm eine Weile mit dem Schrumpfen. */
+    private boolean waitsForHeart() {
+        return heartMissingTicks > 0 && heartMissingTicks <= HEART_SWAP_TICKS
+                && size <= StormMath.targetSize(StormMath.MAX_TIER, waterSetting, heatSetting);
     }
 
     /** Erst die heiße Stelle unter dem Kessel, dann Brennstoff, dann mit Heizspule der eigene Strom. */
@@ -371,14 +406,15 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
     }
 
     private void useDust() {
-        if (dustLeft <= 0) {
-            ItemStack stack = items.getStackInSlot(DUST_SLOT);
-            dustTier = ModContent.dustTier(stack);
-            if (dustTier == 0) {
+        int offered = ModContent.dustTier(items.getStackInSlot(DUST_SLOT));
+        // Besserer Staub wirkt sofort, der Rest vom alten verfällt.
+        if (dustLeft <= 0 || offered > dustTier) {
+            dustTier = offered;
+            if (offered == 0) {
                 return;
             }
             items.extractItem(DUST_SLOT, 1, false);
-            dustLeft += 1;
+            dustLeft = Math.min(dustLeft, 0) + 1;
         }
         dustLeft -= StormMath.dustPerTick(size, upgrades(UpgradeType.SAVING)) * StormConfig.UPKEEP.get();
     }
@@ -404,7 +440,8 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
                 int caught = (int) Math.min(power, mast.tier().maxPerStrike);
                 overload |= caught < power * 0.99;
                 madeEnergy += caught;
-                energy = (int) Math.min(energyCapacity(), (long) energy + caught);
+                // Ohne Sturmherz kann mehr gespeichert sein, als hineinpasst. Das bleibt erhalten.
+                energy = (int) Math.max(energy, Math.min(energyCapacity(), (long) energy + caught));
                 if (visible) {
                     show(server, mast.getBlockPos(), true);
                 }
@@ -424,7 +461,8 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
     private MastBlockEntity pickMast(ServerLevel server, long time, double power) {
         MastBlockEntity best = null;
         for (BlockPos pos : masts) {
-            if (!server.isLoaded(pos) || !(server.getBlockEntity(pos) instanceof MastBlockEntity mast) || !mast.ready(time)) {
+            if (!server.isLoaded(pos) || !(server.getBlockEntity(pos) instanceof MastBlockEntity mast)
+                    || !mast.belongsTo(this) || !mast.ready(time)) {
                 continue;
             }
             if (best == null) {
@@ -476,7 +514,7 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
                     continue;
                 }
                 for (BlockEntity be : chunk.getBlockEntities().values()) {
-                    if (be instanceof MastBlockEntity mast && inRange(mast.getBlockPos()) && mast.claim(this)) {
+                    if (be instanceof MastBlockEntity mast && inRange(worldPosition, mast.getBlockPos()) && mast.claim(this)) {
                         masts.add(mast.getBlockPos());
                     }
                 }
@@ -485,9 +523,9 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
         mastCount = masts.size();
     }
 
-    private boolean inRange(BlockPos pos) {
-        return Math.abs(pos.getX() - worldPosition.getX()) <= RANGE && Math.abs(pos.getZ() - worldPosition.getZ()) <= RANGE
-                && Math.abs(pos.getY() - worldPosition.getY()) <= RANGE;
+    static boolean inRange(BlockPos kettle, BlockPos mast) {
+        return Math.abs(mast.getX() - kettle.getX()) <= RANGE && Math.abs(mast.getZ() - kettle.getZ()) <= RANGE
+                && Math.abs(mast.getY() - kettle.getY()) <= RANGE;
     }
 
     private void refreshStats() {
@@ -501,7 +539,11 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
         if (strikes > 0 && strikes == caughtStrikes && shownCaught >= 90) {
             shownCaught = 100;
         }
-        overload &= strikes > 0;
+        // Kleine Stürme blitzen seltener als einmal pro Messung, dann gilt die letzte weiter.
+        if (strikes > 0) {
+            shownOverload = overload;
+        }
+        overload = false;
         madeEnergy = 0;
         strikes = 0;
         caughtStrikes = 0;
@@ -530,7 +572,24 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
         waterSetting = Math.clamp(water, 0, StormMath.MAX_SETTING);
         heatSetting = Math.clamp(heat, 0, StormMath.MAX_SETTING);
         overload = false;
+        shownOverload = false;
         setChanged();
+    }
+
+    /** Auch das Menü meldet sich hier, weil es Stapel an der Kiste vorbei auffüllt. */
+    public void itemsChanged() {
+        tank.setCapacity(StormMath.waterCapacity(tier()));
+        setChanged();
+    }
+
+    /** Strom, der nach außen darf. Mit Heizspule bleibt eine kleine Reserve, sonst geht der Sturm an gierigen Leitungen ein. */
+    int availableEnergy() {
+        if (upgrades(UpgradeType.COIL) == 0) {
+            return energy;
+        }
+        double perTick = StormMath.upkeep(size, upgrades(UpgradeType.SAVING)) * StormConfig.UPKEEP.get() * COIL_FE_PER_WARMTH;
+        int reserve = (int) Math.min(energyCapacity() / 2.0, Math.ceil(perTick) * COIL_RESERVE_TICKS);
+        return Math.max(0, energy - reserve);
     }
 
     void takeEnergy(int amount) {
@@ -660,8 +719,9 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
         boolean watched = server.players().stream()
                 .anyMatch(p -> p.containerMenu instanceof KettleMenu menu && menu.kettle == this);
         int hash = watched
-                ? Objects.hash(size, tank.getFluidAmount(), (int) warmth, energy, status, shownOutput, shownCaught, mastCount, dustTier, tier())
-                : Objects.hash((int) (size * 4), tier());
+                ? Objects.hash(size, tank.getFluidAmount(), (int) warmth, energy, status, shownOutput, shownCaught, mastCount, dustTier, tier(),
+                        waterSetting, heatSetting)
+                : Objects.hash((int) (size * 4), tier(), waterSetting, heatSetting);
         if (hash != lastSyncHash) {
             lastSyncHash = hash;
             sync();
@@ -685,6 +745,7 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
         tag.putDouble("size", size);
         tag.putInt("dust_tier", dustTier);
         tag.putDouble("dust_left", dustLeft);
+        tag.putInt("heart_missing", heartMissingTicks);
         tag.putInt("output", shownOutput);
         tag.putInt("caught", shownCaught);
         tag.put("items", items.serializeNBT(registries));
@@ -700,6 +761,7 @@ public final class KettleBlockEntity extends BlockEntity implements MenuProvider
         size = tag.getDouble("size");
         dustTier = Math.clamp(tag.getInt("dust_tier"), 0, StormMath.maxDust());
         dustLeft = tag.getDouble("dust_left");
+        heartMissingTicks = tag.getInt("heart_missing");
         shownOutput = tag.getInt("output");
         shownCaught = tag.getInt("caught");
         items.deserializeNBT(registries, tag.getCompound("items"));

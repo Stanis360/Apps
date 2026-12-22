@@ -30,7 +30,12 @@ public final class KettleMenu extends AbstractContainerMenu {
         super(ModContent.KETTLE_MENU.get(), id);
         this.kettle = kettle;
         for (int i = 0; i < KettleBlockEntity.SLOTS; i++) {
-            addSlot(new SlotItemHandler(kettle.items(), i, slotX(i), MACHINE_Y));
+            addSlot(new SlotItemHandler(kettle.items(), i, slotX(i), MACHINE_Y) {
+                @Override
+                public void setChanged() {
+                    kettle.itemsChanged();
+                }
+            });
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {

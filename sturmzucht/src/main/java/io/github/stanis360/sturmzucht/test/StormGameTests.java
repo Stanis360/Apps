@@ -7,14 +7,18 @@ import io.github.stanis360.sturmzucht.block.MastBlockEntity;
 import io.github.stanis360.sturmzucht.block.MastTier;
 import io.github.stanis360.sturmzucht.item.UpgradeType;
 import io.github.stanis360.sturmzucht.logic.StormMath;
+import io.github.stanis360.sturmzucht.menu.KettleMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -180,19 +184,25 @@ public final class StormGameTests {
         finish(helper);
     }
 
-    @GameTest(batch = "8", template = "empty")
-    public static void mastBelongsToOneKettle(GameTestHelper helper) {
+    /** Jeder Kessel bekommt die Masten, die ihm am nächsten stehen, egal welcher zuerst da war. */
+    @GameTest(batch = "8", template = "empty", timeoutTicks = 200)
+    public static void mastsGoToTheNearestKettle(GameTestHelper helper) {
         KettleBlockEntity first = placeKettle(helper, 1);
-        BlockPos other = KETTLE.east(4);
-        placeMasts(helper, MastTier.MK1, 2);
+        BlockPos other = new BlockPos(14, 2, 8);
+        helper.setBlock(new BlockPos(5, 1, 8), ModContent.MASTS.get(MastTier.MK1).get());
+        helper.setBlock(new BlockPos(11, 1, 8), ModContent.MASTS.get(MastTier.MK1).get());
+        helper.setBlock(new BlockPos(16, 1, 8), ModContent.MASTS.get(MastTier.MK1).get());
         helper.runAfterDelay(20, () -> {
+            helper.assertTrue(first.mastCount() == 3, "Ein Kessel allein bekommt alle Masten: " + first.mastCount());
             helper.setBlock(other, ModContent.KETTLE.get());
-            helper.runAfterDelay(60, () -> {
+            helper.runAfterDelay(100, () -> {
                 KettleBlockEntity second = helper.getBlockEntity(other);
-                helper.assertTrue(first.mastCount() == 2 && second.mastCount() == 0,
+                helper.assertTrue(first.mastCount() == 2 && second.mastCount() == 1,
                         "Masten: " + first.mastCount() + " und " + second.mastCount());
-                MastBlockEntity mast = helper.getBlockEntity(new BlockPos(1, 1, 1));
+                MastBlockEntity mast = helper.getBlockEntity(new BlockPos(16, 1, 8));
                 helper.assertTrue(mast.caught() == 0, "Ohne Sturm darf es nicht blitzen");
+                long saved = mast.saveWithoutMetadata(helper.getLevel().registryAccess()).getLong("kettle");
+                helper.assertTrue(saved == helper.absolutePos(other).asLong(), "Der Mast merkt sich seinen Kessel nicht");
                 finish(helper);
             });
         });
@@ -210,6 +220,134 @@ public final class StormGameTests {
         assertDust(helper, new ItemStack(Items.NETHER_STAR), 5);
         assertDust(helper, new ItemStack(Items.STICK), 0);
         finish(helper);
+    }
+
+    /** Ein Abnehmer, der jeden Tick alles nimmt, darf der Heizspule nicht den Strom wegnehmen. */
+    @GameTest(batch = "10", template = "empty", timeoutTicks = 900)
+    public static void coilSurvivesAHungryConsumer(GameTestHelper helper) {
+        KettleBlockEntity kettle = placeKettle(helper, 2);
+        kettle.waterInput().fill(new FluidStack(Fluids.WATER, 16_000), IFluidHandler.FluidAction.EXECUTE);
+        kettle.items().setStackInSlot(KettleBlockEntity.FUEL_SLOT, new ItemStack(Items.STICK, 2));
+        kettle.items().setStackInSlot(KettleBlockEntity.FIRST_UPGRADE_SLOT + UpgradeType.COIL.ordinal(), ModContent.COIL.toStack());
+        kettle.setSettings(40, 40);
+        kettle.setSize(40);
+        placeMasts(helper, MastTier.MK1, 6);
+        long[] taken = {0};
+        helper.onEachTick(() -> taken[0] += kettle.energyOutput().extractEnergy(Integer.MAX_VALUE, false));
+        helper.runAfterDelay(800, () -> {
+            helper.assertTrue(kettle.items().getStackInSlot(KettleBlockEntity.FUEL_SLOT).isEmpty() && kettle.warmth() < 1,
+                    "Es ist noch Brennstoff da");
+            helper.assertTrue(kettle.size() == 40, "Der Sturm ist geschrumpft: " + kettle.size());
+            helper.assertTrue(taken[0] > 50_000, "Der Abnehmer bekam nur " + taken[0]);
+            finish(helper);
+        });
+    }
+
+    /** Das nächste Sturmherz braucht das alte als Zutat, darum muss man es gefahrlos herausnehmen können. */
+    @GameTest(batch = "11", template = "empty", timeoutTicks = 1700)
+    public static void swappingTheHeartKeepsStormAndPower(GameTestHelper helper) {
+        KettleBlockEntity kettle = placeKettle(helper, 5);
+        supply(kettle);
+        kettle.setSettings(100, 100);
+        kettle.setSize(100);
+        placeMasts(helper, MastTier.MK4, 6);
+        helper.runAfterDelay(100, () -> {
+            int stored = kettle.energy();
+            helper.assertTrue(stored > 1_000_000, "Zu wenig Strom für den Test: " + stored);
+            kettle.items().setStackInSlot(KettleBlockEntity.FIRST_UPGRADE_SLOT, ItemStack.EMPTY);
+            int water = kettle.water();
+            for (IFluidHandler.FluidAction action : IFluidHandler.FluidAction.values()) {
+                int filled = kettle.waterInput().fill(new FluidStack(Fluids.WATER, 1000), action);
+                helper.assertTrue(filled == 0 && kettle.water() == water, "Übervoller Tank: " + filled + ", " + kettle.water());
+            }
+            helper.runAfterDelay(1000, () -> {
+                helper.assertTrue(kettle.energy() >= stored, "Strom verloren: " + kettle.energy() + " statt " + stored);
+                helper.assertTrue(kettle.size() == 100, "Sturm geschrumpft: " + kettle.size());
+            });
+            helper.runAfterDelay(1400, () -> {
+                helper.assertTrue(kettle.size() < 95, "Ohne Herz muss der Sturm irgendwann schrumpfen: " + kettle.size());
+                finish(helper);
+            });
+        });
+    }
+
+    @GameTest(batch = "12", template = "empty", timeoutTicks = 200)
+    public static void tickAcceleratorsChangeNothing(GameTestHelper helper) {
+        KettleBlockEntity kettle = placeKettle(helper, 1);
+        supply(kettle);
+        kettle.setSize(10);
+        helper.onEachTick(() -> {
+            for (int i = 0; i < 20; i++) {
+                kettle.serverTick();
+            }
+        });
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(Math.abs(kettle.size() - 10.5) < 0.02, "Größe 10,5 erwartet, war " + kettle.size());
+            finish(helper);
+        });
+    }
+
+    @GameTest(batch = "13", template = "empty", timeoutTicks = 800)
+    public static void weakMastWarningGoesAway(GameTestHelper helper) {
+        KettleBlockEntity kettle = placeKettle(helper, 5);
+        supply(kettle);
+        kettle.setSettings(100, 100);
+        kettle.setSize(100);
+        placeMasts(helper, MastTier.MK1, 8);
+        helper.runAfterDelay(300, () -> {
+            helper.assertTrue(kettle.status() == KettleBlockEntity.Status.WEAK_MAST, "Status: " + kettle.status());
+            placeMasts(helper, MastTier.MK4, 8);
+            helper.runAfterDelay(300, () -> {
+                helper.assertTrue(kettle.status() == KettleBlockEntity.Status.STABLE, "Status: " + kettle.status());
+                finish(helper);
+            });
+        });
+    }
+
+    @GameTest(batch = "14", template = "empty", timeoutTicks = 400)
+    public static void dustIsUsedFairly(GameTestHelper helper) {
+        KettleBlockEntity kettle = placeKettle(helper, 1);
+        kettle.items().setStackInSlot(KettleBlockEntity.DUST_SLOT, new ItemStack(Items.SAND, 8));
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(dustCount(kettle) == 8, "Ohne Sturm darf kein Staub verschwinden");
+            // Ohne Wasser hungert der Sturm, blitzt aber noch und verbraucht darum Staub.
+            kettle.setSize(100);
+            helper.runAfterDelay(300, () -> {
+                helper.assertTrue(dustCount(kettle) < 7, "Ein hungernder Sturm muss Staub verbrauchen: " + dustCount(kettle));
+                kettle.items().setStackInSlot(KettleBlockEntity.DUST_SLOT, new ItemStack(Items.DIAMOND, 8));
+                helper.runAfterDelay(2, () -> {
+                    helper.assertTrue(kettle.dust() == 4, "Besserer Staub muss sofort wirken: " + kettle.dust());
+                    finish(helper);
+                });
+            });
+        });
+    }
+
+    private static int dustCount(KettleBlockEntity kettle) {
+        return kettle.items().getStackInSlot(KettleBlockEntity.DUST_SLOT).getCount();
+    }
+
+    @GameTest(batch = "15", template = "empty")
+    public static void menuMergesAndPipesTakeEmptyBuckets(GameTestHelper helper) {
+        KettleBlockEntity kettle = placeKettle(helper, 1);
+        int slot = KettleBlockEntity.FIRST_UPGRADE_SLOT + UpgradeType.POWER.ordinal();
+        kettle.items().setStackInSlot(slot, ModContent.POWER.toStack(2));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().setItem(9, ModContent.POWER.toStack(2));
+        KettleMenu menu = new KettleMenu(1, player.getInventory(), kettle);
+        LevelChunk chunk = helper.getLevel().getChunkAt(kettle.getBlockPos());
+        chunk.setUnsaved(false);
+        menu.quickMoveStack(player, KettleBlockEntity.SLOTS);
+        helper.assertTrue(kettle.items().getStackInSlot(slot).getCount() == 4, "Der Stapel wurde nicht aufgefüllt");
+        helper.assertTrue(chunk.isUnsaved(), "Der Kessel würde nicht gespeichert");
+
+        kettle.items().setStackInSlot(KettleBlockEntity.WATER_SLOT, new ItemStack(Items.WATER_BUCKET));
+        helper.assertTrue(kettle.automationItems().extractItem(KettleBlockEntity.WATER_SLOT, 1, true).isEmpty(), "Volle Eimer bleiben drin");
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(kettle.automationItems().extractItem(KettleBlockEntity.WATER_SLOT, 1, false).is(Items.BUCKET),
+                    "Der leere Eimer lässt sich nicht herausziehen");
+            finish(helper);
+        });
     }
 
     private static void assertDust(GameTestHelper helper, ItemStack stack, int tier) {
