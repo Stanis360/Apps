@@ -1,5 +1,5 @@
 import { BUILDS, MAP } from './balance';
-import { boatOf, solidObjectTiles } from './actions';
+import { boatOf, solidTiles } from './actions';
 import type { Building, Game, World } from './state';
 
 /** Bauwerk je Feld, das Krabben aufhält. Fallen und Feuer halten nichts auf. */
@@ -13,7 +13,7 @@ export function barrierTiles(g: Game): Map<number, Building> {
   return m;
 }
 
-export const tilesOf = (g: Game, w: World) => (w.tiles ??= { solid: solidObjectTiles(g), barrier: barrierTiles(g) });
+export const tilesOf = (g: Game, w: World) => (w.tiles ??= { solid: solidTiles(g, w), barrier: barrierTiles(g) });
 
 /**
  * Wegkosten zum nächsten Ziel (Spieler oder Boot) für jedes Feld. Mauern sind

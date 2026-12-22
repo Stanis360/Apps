@@ -1,6 +1,6 @@
 import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
-import { tileHeight } from './island';
+import { isLava, tileHeight } from './island';
 import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
 
 const entries = (c: Cost) => Object.entries(c) as [Item, number][];
@@ -31,7 +31,7 @@ export function placeProblem(g: Game, w: World, kind: BuildId, tx: number, ty: n
   for (let y = ty; y < ty + def.h; y++) {
     for (let x = tx; x < tx + def.w; x++) {
       if (x < 0 || y < 0 || x >= MAP || y >= MAP || tileHeight(w.island.heights, x, y) <= sea + 0.05) return 'water';
-      if (g.buildings.some((b) => covers(b, x, y)) || g.objects.some((o) => o.tx === x && o.ty === y)) return 'blocked';
+      if (isLava(w.island, x, y) || g.buildings.some((b) => covers(b, x, y)) || g.objects.some((o) => o.tx === x && o.ty === y)) return 'blocked';
       const touches = (px: number, py: number, r: number) => px > x - r && px < x + 1 + r && py > y - r && py < y + 1 + r;
       if (kind !== 'trap' && kind !== 'gate' && touches(g.player.x, g.player.y, PLAYER.radius)) return 'blocked';
       if (g.crabs.some((c) => touches(c.x, c.y, 0.2))) return 'blocked';
@@ -140,7 +140,7 @@ export function interact(g: Game, w: World): GameEvent[] {
       gain(g, items);
       return [{ type: 'plan', plan, known: had }, { type: 'gain', ...spot, items }];
     }
-    const items: Cost = { wood: 8, stone: 6, fiber: 8, berry: 4 };
+    const items: Cost = { wood: 8, stone: 6, fiber: 8, berry: 4, ...(g.islandIndex > 0 ? { hardwood: 2 } : {}) };
     gain(g, items);
     return [{ type: 'supplies' }, { type: 'gain', ...spot, items }];
   }
@@ -177,9 +177,10 @@ export function interact(g: Game, w: World): GameEvent[] {
   return [{ type: 'built', ...centerOf(b) }];
 }
 
-/** Felder mit Bäumen, Felsen und Kisten. */
-export function solidObjectTiles(g: Game): Set<number> {
+/** Felder mit Bäumen, Felsen und Kisten, dazu Lava. */
+export function solidTiles(g: Game, w: World): Set<number> {
   const s = new Set<number>();
   for (const o of g.objects) if (OBJECTS[o.kind].solid) s.add(o.ty * MAP + o.tx);
+  if (w.island.def.lava !== undefined) for (let i = 0; i < MAP * MAP; i++) if (isLava(w.island, i % MAP, Math.floor(i / MAP))) s.add(i);
   return s;
 }

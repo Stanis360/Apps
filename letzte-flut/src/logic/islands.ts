@@ -5,7 +5,7 @@ export type ChestContent = 'wall' | 'trap' | 'supplies';
 /** Jede Insel der Reise ist ein Eintrag hier. Neue Inseln hinten anhängen. */
 export interface IslandDef {
   id: string;
-  look: 'beach' | 'jungle';
+  look: 'beach' | 'jungle' | 'volcano';
   /** Landradius in Feldern. */
   radius: number;
   /** Wie zerklüftet die Küste ist. */
@@ -16,9 +16,14 @@ export interface IslandDef {
   /** Angreifer je Nacht und wie viele davon Spuckfrösche sind. */
   waves: number[];
   frogs: number[];
+  brutes: number[];
+  /** Ab dieser Höhe ist der Boden Lava und gesperrt. */
+  lava?: number;
+  /** Sekunden zwischen zwei Ausbrüchen, je Tag. */
+  eruptions?: number[];
   daySeconds: number;
   nightSeconds: number;
-  counts: { tree: number; rock: number; fiber: number; berry: number; giant: number; thicket: number };
+  counts: { tree: number; rock: number; fiber: number; berry: number; giant: number; thicket: number; obsidian: number };
   /** Kisten: Höhe von, Höhe bis, Inhalt. */
   chests: [number, number, ChestContent][];
   /** Was Rumpf, Mast und Segel kosten. */
@@ -37,9 +42,10 @@ export const ISLANDS: IslandDef[] = [
     seaLevels: [1, 2.6, 4.6, 11],
     waves: [8, 15, 24],
     frogs: [0, 0, 0],
+    brutes: [0, 0, 0],
     daySeconds: 180,
     nightSeconds: 90,
-    counts: { tree: 150, rock: 70, fiber: 90, berry: 34, giant: 0, thicket: 0 },
+    counts: { tree: 150, rock: 70, fiber: 90, berry: 34, giant: 0, thicket: 0, obsidian: 0 },
     chests: [[1.4, 2.6, 'trap'], [3, 4.6, 'supplies'], [6, 9.4, 'wall']],
     boat: [{ wood: 40, stone: 10 }, { wood: 30, stone: 12, wreck: 3 }, { fiber: 36, wreck: 4 }],
     wreck: [4, 9],
@@ -53,11 +59,31 @@ export const ISLANDS: IslandDef[] = [
     seaLevels: [1, 2.3, 3.9, 5.8, 11.5],
     waves: [10, 16, 22, 30],
     frogs: [2, 5, 8, 12],
+    brutes: [0, 0, 0, 0],
     daySeconds: 180,
     nightSeconds: 90,
-    counts: { tree: 150, rock: 75, fiber: 60, berry: 40, giant: 34, thicket: 110 },
+    counts: { tree: 150, rock: 75, fiber: 60, berry: 40, giant: 34, thicket: 110, obsidian: 0 },
     chests: [[1.4, 2.3, 'supplies'], [2.6, 3.9, 'trap'], [4.5, 5.8, 'supplies'], [6.5, 9.8, 'wall']],
     boat: [{ wood: 50, hardwood: 12 }, { hardwood: 16, stone: 18, wreck: 4 }, { fiber: 48, wreck: 6 }],
     wreck: [4, 8, 12],
+  },
+  {
+    id: 'vulkan',
+    look: 'volcano',
+    radius: 35,
+    rough: 0.1,
+    peak: 10,
+    seaLevels: [1, 2, 3.2, 4.6, 6.2, 12],
+    waves: [10, 15, 20, 26, 32],
+    frogs: [2, 4, 6, 8, 10],
+    brutes: [0, 1, 2, 3, 5],
+    lava: 9,
+    eruptions: [24, 21, 18, 15, 13],
+    daySeconds: 180,
+    nightSeconds: 90,
+    counts: { tree: 170, rock: 95, fiber: 95, berry: 40, giant: 0, thicket: 0, obsidian: 20 },
+    chests: [[1.4, 2, 'supplies'], [2.2, 3.2, 'trap'], [3.6, 4.6, 'supplies'], [5, 6.2, 'supplies'], [6.8, 8.6, 'wall']],
+    boat: [{ wood: 60, obsidian: 6 }, { wood: 36, stone: 24, wreck: 5 }, { fiber: 50, obsidian: 6, wreck: 6 }],
+    wreck: [3, 6, 9, 12],
   },
 ];

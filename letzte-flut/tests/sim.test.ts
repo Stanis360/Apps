@@ -1,8 +1,8 @@
-import { beforeEach, expect, test } from 'vitest';
-import { BUILDS, PLAYER } from '../src/logic/balance';
+import { beforeEach, describe, expect, test } from 'vitest';
+import { BOMB, BUILDS, PLAYER } from '../src/logic/balance';
 import { boatOf, demolish, eat, interact, interaction, place, placeProblem } from '../src/logic/actions';
 import { clockAt, seaLevel } from '../src/logic/clock';
-import { tileHeight } from '../src/logic/island';
+import { isLava, tileHeight } from '../src/logic/island';
 import { IDLE, update } from '../src/logic/sim';
 import { loadGame, loadProfile, recordEscape, saveGame, toolsFor } from '../src/logic/save';
 import { mapChanged, newGame, type Crab, type Game, type World } from '../src/logic/state';
@@ -29,7 +29,7 @@ beforeEach(() => {
   g.objects = [];
   mapChanged(w);
   g.player.x = 40.5; g.player.y = 40.5;
-  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9, hardwood: 9 };
+  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9, hardwood: 9, obsidian: 9 };
 });
 
 test('das Meer steigt nur nachts und bis über den Gipfel', () => {
@@ -94,7 +94,7 @@ test('eingemauert: Krabben brechen durch und beißen', () => {
 test('zerbissenes Boot bekommt ein Leck, behält aber alle Teile und lässt sich flicken', () => {
   place(g, w, 'boat', 42, 40);
   g.player.x = 41.6;
-  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1, hardwood: 0 };
+  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1, hardwood: 0, obsidian: 0 };
   expect(interact(g, w)).toEqual([{ type: 'boatStage', stage: 1 }]);
   g.items.wood = 5;
   interact(g, w);
@@ -214,7 +214,7 @@ test('Urwaldriesen fallen nur mit Axt', () => {
   g.objects = [{ id: 1, kind: 'giant', tx: 41, ty: 40, hits: 0, readyAt: 0, look: 0 }];
   mapChanged(w);
   const chop = { dx: 0, dy: 0, swing: true, aim: 0 };
-  expect(run(4, chop).some((e) => e.type === 'needAxe')).toBe(true);
+  expect(run(4, chop).some((e) => e.type === 'needTool' && e.tool === 'axe')).toBe(true);
   expect(g.objects).toHaveLength(1);
   g.tools.push('axe');
   run(4, chop);
@@ -236,10 +236,79 @@ test('nach der Flucht kommt das Werkzeug mit, das Material nicht; der Strand beg
 
 test('Spielstände und Profile aus der ersten Version laden weiter', () => {
   const old = JSON.parse(JSON.stringify({ ...g, crabs: [{ ...crab(45, 40), kind: undefined }] }));
-  delete old.shots; delete old.slungAt; delete old.items.hardwood;
+  delete old.shots; delete old.slungAt; delete old.items.hardwood; delete old.items.obsidian; delete old.bombs; delete old.nextBombAt;
   const store = (value: unknown) => ({ getItem: () => JSON.stringify(value), setItem: () => {}, removeItem: () => {} });
   const back = loadGame(store(old))!.game;
-  expect(back).toMatchObject({ shots: [], items: { hardwood: 0 } });
+  expect(back).toMatchObject({ shots: [], bombs: [], items: { hardwood: 0, obsidian: 0 } });
   expect(back.crabs[0].kind).toBe('crab');
   expect(loadProfile(store({ plans: ['wall'], escapes: 2, bestSeconds: 700, muted: false }))).toMatchObject({ reached: 1, tools: [] });
+});
+
+describe('Vulkan', () => {
+  beforeEach(() => {
+    ({ game: g, world: w } = newGame(2, 42));
+    g.objects = [];
+    mapChanged(w);
+    g.player.x = 40.5; g.player.y = 58.5;
+    g.items.wood = 50;
+  });
+
+  test('Lava ist gesperrt: man läuft nicht hinein und baut nicht darauf', () => {
+    expect(isLava(w.island, 40, 40)).toBe(true);
+    run(12, { dx: 0, dy: -1, swing: false, aim: null });
+    expect(isLava(w.island, Math.floor(g.player.x), Math.floor(g.player.y))).toBe(false);
+    let y = Math.floor(g.player.y);
+    while (!isLava(w.island, 40, y)) y--;
+    expect(placeProblem(g, w, 'palisade', 40, y)).toBe('blocked');
+  });
+
+  test('Lavabrocken warnt vorher, trifft nur im Umkreis und schadet Bauwerken', () => {
+    place(g, w, 'palisade', 42, 58);
+    g.nextBombAt = 1e9;
+    g.bombs = [{ id: 1, x: 41.4, y: 58.5, at: 1.9 }, { id: 2, x: 60, y: 60, at: 1.9 }];
+    run(1.8);
+    expect(g.player.health).toBe(100);
+    run(0.2);
+    expect(g.player.health).toBeLessThan(84);
+    expect(g.player.health).toBeGreaterThan(80);
+    expect(g.buildings[0].hp).toBe(80 - BOMB.build);
+    expect(g.bombs).toHaveLength(0);
+  });
+
+  test('Obsidian aus Brocken lässt ringsum Platz und mauert nie ein', () => {
+    for (let i = 0; i < 400; i++) {
+      g.nextBombAt = 1e9; g.player.health = 100;
+      g.bombs = [{ id: 1, x: 36 + (i * 7) % 10, y: 54 + (i * 3) % 9, at: 0 }];
+      update(g, w, IDLE, 0.01);
+    }
+    expect(g.objects.length).toBeGreaterThan(3);
+    for (const a of g.objects) for (const b of g.objects) if (a !== b) expect(Math.max(Math.abs(a.tx - b.tx), Math.abs(a.ty - b.ty))).toBeGreaterThan(1);
+  });
+
+  test('wer ausweicht, bleibt unverletzt', () => {
+    g.nextBombAt = 0.05;
+    update(g, w, IDLE, 0.05);
+    expect(g.bombs.length).toBeGreaterThanOrEqual(2);
+    g.bombs = g.bombs.slice(0, 1);
+    g.nextBombAt = 1e9;
+    run(1, { dx: 1, dy: 0, swing: false, aim: null });
+    run(1.5);
+    expect(g.player.health).toBe(100);
+  });
+
+  test('Panzerkrabbe reißt Palisaden ein und braucht mit dem Obsidianspeer drei Treffer', () => {
+    g.nextBombAt = 1e9; g.time = NIGHT; g.spawned = 99;
+    g.player.x = 40.5;
+    g.tools = ['glass'];
+    g.crabs = [{ ...crab(42.2, 58.5), kind: 'brute', hp: 95 }];
+    let hits = 0;
+    while (g.crabs.length && hits < 9) hits += run(0.05, { dx: 0, dy: 0, swing: true, aim: 0 }).filter((e) => e.type === 'hit').length;
+    expect(hits).toBe(3);
+  });
+
+  test('vom Vulkan aus erreicht man das Festland', () => {
+    const p = loadProfile(null);
+    recordEscape(p, g);
+    expect(p).toMatchObject({ reached: 2, finished: 1 });
+  });
 });

@@ -12,14 +12,16 @@ export interface Building {
   readyAt?: number; out?: boolean;
 }
 
-export type CreatureKind = 'crab' | 'frog';
+export type CreatureKind = 'crab' | 'frog' | 'brute';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean }
 
+/** Lavabrocken im Flug, landet zur Zeit at. */
+export interface Bomb { id: number; x: number; y: number; at: number }
 export interface Shot { id: number; from: 'player' | 'frog'; x: number; y: number; vx: number; vy: number; left: number }
 
 export type Phase = 'playing' | 'won' | 'lost';
-export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava';
 
 export interface Game {
   islandIndex: number;
@@ -36,6 +38,8 @@ export interface Game {
   buildings: Building[];
   crabs: Crab[];
   shots: Shot[];
+  bombs: Bomb[];
+  nextBombAt: number;
   /** Zeitpunkt des letzten Steinwurfs. */
   slungAt: number;
   drops: { id: number; x: number; y: number; item: Item }[];
@@ -64,7 +68,8 @@ export type GameEvent =
   | { type: 'felled'; x: number; y: number }
   | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'crafted' }
   | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
-  | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needAxe' }
+  | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needTool'; tool: ToolId }
+  | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean }
   | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' }
   | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
   | { type: 'night'; index: number } | { type: 'day'; index: number }
@@ -77,8 +82,8 @@ export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []
     game: {
       islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, phase: 'playing',
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
-      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0 },
-      tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], slungAt: -9, drops: [],
+      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
+      tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],
       spawned: 0, kills: 0, nextId: 10000,
     },
   };

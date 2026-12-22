@@ -1,8 +1,8 @@
-export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood';
+export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian';
 export type Cost = Partial<Record<Item, number>>;
-export type ToolId = 'axe' | 'pick' | 'spear' | 'sling';
+export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
 export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap';
-export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket';
+export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian';
 
 export const MAP = 80;
 
@@ -22,8 +22,9 @@ export const TOOLS: Record<ToolId, Cost> = {
   pick: { wood: 4, stone: 3 },
   spear: { wood: 5, stone: 2, fiber: 3 },
   sling: { hardwood: 2, fiber: 6 },
+  glass: { obsidian: 4, wood: 4, fiber: 4 },
 };
-export const DAMAGE = { fist: 7, axe: 11, spear: 19, spearReach: 2.2 };
+export const DAMAGE = { fist: 7, axe: 11, spear: 19, glass: 32, spearReach: 2.2 };
 
 export interface BuildDef { cost: Cost; hp: number; w: number; h: number; needsPlan?: boolean }
 export const BUILDS: Record<BuildId, BuildDef> = {
@@ -46,6 +47,7 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
   palm: { hits: 5, tool: 'axe', toolHits: 2, gives: { wood: 4 }, solid: true },
   tree: { hits: 6, tool: 'axe', toolHits: 3, gives: { wood: 6 }, solid: true },
   giant: { hits: 7, tool: 'axe', toolHits: 7, needsTool: true, gives: { hardwood: 4, wood: 3 }, solid: true },
+  obsidian: { hits: 5, tool: 'pick', toolHits: 5, needsTool: true, gives: { obsidian: 3 }, solid: true },
   thicket: { hits: 4, tool: 'axe', toolHits: 2, gives: { fiber: 3, wood: 1 }, solid: true },
   rock: { hits: 6, tool: 'pick', toolHits: 3, gives: { stone: 4 }, solid: true },
   fiber: { hits: 1, gives: { fiber: 2 }, solid: false },
@@ -63,6 +65,11 @@ export const CRAB = {
   hp: 32, speed: 2.1, radius: 0.36, biteSeconds: 1, bitePlayer: 8, biteBuild: 7,
   fireRange: 3.2, fireSlow: 0.55, meatChance: 0.6,
 };
+/** Panzerkrabbe: langsam und zäh, reißt Mauern ein und lässt sich vom Feuer nicht bremsen. */
+export const BRUTE = { ...CRAB, hp: 90, speed: 1.4, radius: 0.5, bitePlayer: 13, biteBuild: 22, fireSlow: 1, meatChance: 1 };
+/** Lavabrocken aus dem Vulkan. Der Schatten am Boden warnt warnSeconds vorher. */
+export const BOMB = { warnSeconds: 1.9, radius: 1.15, player: 18, creature: 45, build: 18, spread: 5, obsidianChance: 0.45 };
+
 /** Spuckfrosch: hält Abstand und spuckt. Mauern und Bäume fangen die Spucke ab. */
 export const FROG = {
   hp: 26, speed: 2.5, rangePlayer: 5.4, rangeBoat: 4.6, spitSeconds: 2.4, warnSeconds: 0.7,

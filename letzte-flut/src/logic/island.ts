@@ -66,6 +66,8 @@ export function heightAt(heights: Float32Array, x: number, y: number): number {
 
 export const tileHeight = (heights: Float32Array, tx: number, ty: number) => heightAt(heights, tx + 0.5, ty + 0.5);
 
+export const isLava = (island: Island, tx: number, ty: number) => island.def.lava !== undefined && tileHeight(island.heights, tx, ty) >= island.def.lava;
+
 export function makeIsland(def: IslandDef, seed: number): { island: Island; objects: MapObject[]; start: { x: number; y: number } } {
   const heights = makeHeights(def, seed);
   const rng = makeRng(seed ^ 0x51ed270b);
@@ -74,7 +76,7 @@ export function makeIsland(def: IslandDef, seed: number): { island: Island; obje
   for (let ty = 0; ty < MAP; ty++) {
     for (let tx = 0; tx < MAP; tx++) {
       const h = tileHeight(heights, tx, ty);
-      if (h > sea + 0.15) land.push({ tx, ty, h });
+      if (h > sea + 0.15 && h < (def.lava ?? Infinity) - 0.2) land.push({ tx, ty, h });
     }
   }
   // Start am Strand im Süden, dort schaut man auf die Insel hinauf.
@@ -117,6 +119,7 @@ export function makeIsland(def: IslandDef, seed: number): { island: Island; obje
   }
   const c = def.counts;
   scatter(c.giant, (h) => (h < 3 ? 0.12 : 1), () => 'giant');
+  scatter(c.obsidian, (h) => (h < 5 ? 0.08 : h < 7 ? 0.5 : 1), () => 'obsidian');
   scatter(c.tree, (h) => (h < 2.3 ? 0.4 : h < 6.5 ? 1 : 0.25), (h) => (h < 2.7 ? 'palm' : 'tree'));
   scatter(c.rock, (h) => (h < 2.5 ? 0.3 : h < 5.5 ? 0.35 : 1), () => 'rock');
   scatter(c.fiber, (h) => (h < 1.8 ? 0.2 : h < 6 ? 1 : 0.2), () => 'fiber');

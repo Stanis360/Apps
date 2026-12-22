@@ -8,7 +8,9 @@ const GAME_KEY = 'letzte-flut/spiel/1', PROFILE_KEY = 'letzte-flut/profil/1';
 
 export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean;
   /** Höchste erreichte Insel und das Werkzeug, das man dorthin mitnimmt. */
-  reached: number; tools: ToolId[] }
+  reached: number;
+  /** Wie oft das Festland erreicht wurde. Schaltet später den Endlos-Modus frei. */
+  finished: number; tools: ToolId[] }
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 const read = (s: Store | null, key: string): unknown => {
@@ -27,6 +29,7 @@ export function loadProfile(s: Store | null): Profile {
     muted: p.muted === true,
     // Wer schon vor der zweiten Insel entkommen ist, darf gleich weiter.
     reached: Math.max(0, Math.min(ISLANDS.length - 1, Math.floor(Number(p.reached ?? (p.escapes ? 1 : 0)) || 0))),
+    finished: Number(p.finished) || 0,
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
   };
 }
@@ -44,7 +47,10 @@ export function loadGame(s: Store | null): { game: Game; world: World } | null {
   // Stände aus der ersten Version kennen weder Frösche noch Geschosse oder Hartholz.
   g.shots ??= [];
   g.slungAt ??= -9;
+  g.bombs ??= [];
+  g.nextBombAt ??= 0;
   g.items.hardwood ??= 0;
+  g.items.obsidian ??= 0;
   for (const c of g.crabs) c.kind ??= 'crab';
   const def = ISLANDS[g.islandIndex];
   return { game: g, world: { island: { def, seed: g.seed, heights: makeHeights(def, g.seed) } } };
@@ -55,6 +61,7 @@ export function recordEscape(p: Profile, g: Game) {
   p.escapes++;
   // Die Bestzeit gilt für die Strandinsel, damit sie vergleichbar bleibt.
   if (g.islandIndex === 0) p.bestSeconds = Math.min(p.bestSeconds ?? Infinity, g.time);
+  if (g.islandIndex === ISLANDS.length - 1) p.finished++;
   p.reached = Math.min(ISLANDS.length - 1, Math.max(p.reached, g.islandIndex + 1));
   for (const t of g.tools) if (!p.tools.includes(t)) p.tools.push(t);
 }
