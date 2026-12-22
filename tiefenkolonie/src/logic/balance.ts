@@ -30,6 +30,22 @@ export const BALANCE = {
   dash: { cooldownMs: 6000, durationMs: 150, distance: 170 },
   thorns: { intervalMs: 500 },
   adrenalineSec: 3,
+  /** Klassen-Boni: feste Werte, die nicht mit den Stufen wachsen. */
+  crit: { mult: 2 },
+  ricochet: { range: 220, damage: 0.6 },
+  killRushSec: 3,
+  dashVolley: { shots: 16 },
+  /** Bosse werden nur halb so stark gebremst und nie betäubt oder gestoßen. */
+  slow: { sec: 1, bossFactor: 0.5 },
+  turretShieldRange: 120,
+  /** Versetzte Geschütze explodieren erst nach dieser Standzeit, sonst wäre T-Hämmern eine Waffe. */
+  turretBlast: { radius: 90, minStandSec: 3 },
+  ember: { sec: 3, tickMs: 500 },
+  veinBlast: { damage: 3, radius: 1.6 },
+  stomp: { intervalMs: 4000, radius: 130 },
+  acidReflect: { damage: 3 },
+  crowd: { radius: 150, max: 10 },
+  ram: { cooldownMs: 500, maxPerDashMs: 3000 },
   grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },
   orbitLaser: { radius: 90, damage: 15, hitCooldownMs: 300, speedRadPerSec: 3 },

@@ -23,6 +23,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Erz abbauen:** still neben einer blauen Erzader stehen.
 - **Flüchten:** 3 Sekunden auf dem Aufzug stehen, dann behältst du die ganze Beute. Wer stirbt, verliert die Hälfte.
 - **Erz** wächst etwa alle 40 Sekunden nach.
+- **Level-up-Karten:** Mindestens eine Karte gehört immer zur eigenen Klasse. Je Klasse gibt es vier weitere Boni und eine **Meisterkarte** (gelber Rand): auf Level 8 liegt sie sicher dabei, danach zufällig, und man kann sie einmal je Einsatz nehmen. Alle Karten und Zahlen: `docs/superpowers/specs/2026-12-22-tiefenkolonie-klassenboni-design.md`.
 - **Klassen-Boni:** Jede Klasse hat zwei Boni ohne Obergrenze (z. B. Kugelhagel, Schwarm, Splittergranate, Dornenpanzer). Gedeckelt sind nur Kugeln pro Schuss (15), Drohnen (12) und Granaten pro Wurf (12).
 - **Tank:** 180 Leben, 30 % Rüstung, langsamer. Heilt immer 2 Leben pro Sekunde (Level-up Koloss +0,5 je Stufe). Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
 - **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
@@ -83,6 +84,7 @@ npm run dev      # Spiel lokal starten
 npm test         # Spielregeln testen
 npm run smoke    # automatischer Durchlauf im Browser
 npm run smoke:prestige  # kurzer Durchlauf nur für Prestige
+npm run smoke:boni  # Durchlauf nur für die Klassen-Boni
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```

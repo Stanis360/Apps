@@ -26,6 +26,11 @@ export class Dash {
     return true;
   }
 
+  /** Verkürzt die laufende Abklingzeit. */
+  reduce(ms: number) {
+    this.cooldownLeft = Math.max(0, this.cooldownLeft - ms);
+  }
+
   update(dtMs: number) {
     this.activeMs = Math.max(0, this.activeMs - dtMs);
     this.cooldownLeft = Math.max(0, this.cooldownLeft - dtMs);

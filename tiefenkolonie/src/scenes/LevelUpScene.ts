@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
+import { isClassCard, isMaster, rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
 import { host } from './host';
 import type { RunScene } from './RunScene';
 import { COLORS, textStyle } from './style';
@@ -39,7 +39,7 @@ export class LevelUpScene extends Phaser.Scene {
     this.cards.forEach((c) => c.destroy());
     this.cards = [];
     const run = this.run();
-    this.choices = rollChoices(run.rng, run.state.owned, this.count(), run.classId, run.state.stats);
+    this.choices = rollChoices(run.rng, run.state.owned, this.count(), run.classId, run.state.stats, run.state.xp.level - run.pendingLevels + 1);
     if (this.choices.length === 0) { this.finish(); return; }
     const w = this.scale.width;
     const cw = this.count() > 3 ? 284 : 320, gap = this.count() > 3 ? 24 : 40;
@@ -48,13 +48,15 @@ export class LevelUpScene extends Phaser.Scene {
       const have = run.state.owned[id] ?? 0;
       const c = this.add.container(x0 + i * (cw + gap), 400);
       const bg = this.add.graphics();
-      bg.fillStyle(COLORS.ink).fillRoundedRect(-cw / 2 - 4, -154, cw + 8, 308, 22);
+      const master = isMaster(id);
+      bg.fillStyle(master ? COLORS.visor : COLORS.ink).fillRoundedRect(-cw / 2 - 4, -154, cw + 8, 308, 22);
       bg.fillStyle(0x3d2552).fillRoundedRect(-cw / 2, -150, cw, 300, 18);
       const key = this.add.text(0, -120, `${i + 1}`, textStyle(34, '#ffe14d')).setOrigin(0.5);
-      const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
+      const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28, master ? '#ffe14d' : '#ffffff'), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
       const desc = this.add.text(0, 20, T.upgrades[id].desc, { ...textStyle(20, '#d6c8ff'), align: 'center', wordWrap: { width: cw - 40 } }).setOrigin(0.5);
-      const stack = this.add.text(0, 110, T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
-      c.add([bg, key, name, desc, stack]);
+      const kind = this.add.text(0, 96, master ? T.levelUp.master : isClassCard(id) ? T.classes[run.classId].name : T.levelUp.everyone, textStyle(16, master ? '#ffe14d' : '#b3a8d0')).setOrigin(0.5);
+      const stack = this.add.text(0, 124, master ? T.levelUp.once : T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
+      c.add([bg, key, name, desc, kind, stack]);
       c.setSize(cw, 300).setInteractive({ useHandCursor: true });
       c.on('pointerover', () => c.setScale(1.04));
       c.on('pointerout', () => c.setScale(1));
