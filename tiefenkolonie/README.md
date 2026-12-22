@@ -78,7 +78,8 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
 
 | Taste / Maus | Aktion |
 |---|---|
-| 1 – 9, 0 | Förderband, Bohrmine, Schmelze, Lager, Werkbank, Waffenschmiede, Rüstungsschmiede, Hochofen, Heizkessel, Dampfgenerator wählen |
+| 1 – 9, 0 | Förderband, Bohrmine, Schmelze, Lager, Werkbank, Waffenschmiede, Rüstungsschmiede, Hochofen, Heizkessel, Dampfgenerator wählen; auf Seite 2: Teiler, Kreuzung, Elektronikwerk, Legierungsofen, Labor |
+| Tab / Knopf rechts unten | andere Seite der Bauleiste |
 | Linksklick | bauen; Förderbänder mit gedrückter Maus ziehen; ohne Auswahl auf eine Schmiede: zeigt, was fehlt |
 | Aufzug anklicken / Enter | in den Einsatz (Klassenwahl; Esc führt zurück) |
 | R | Drehen |
@@ -98,7 +99,10 @@ Das Spiel startet in der **Basis**. Konzept: `docs/superpowers/specs/2026-12-21-
   - **Waffe und Rüstung Stufe 8 und 9:** 20 und 40 Bauteile, dazu Kristallerz. Gekauft werden sie wie die Stufen davor.
   - **Stiefel:** Montagewerk anklicken und bestätigen. 3 Stufen für 10, 20 und 30 Bauteile, je Stufe ist der Dash 1 Sekunde früher bereit.
 - **Roboterwerk:** Frei nach der Urmutter (Boss 5), eins je Kolonie, Knopf rechts oben. Kostet 80 Eisenbarren, 40 Stahl und 10 Bernstein, braucht weder Strom noch Band. Anklicken und bestätigen baut den Grubenroboter, der in jeden Einsatz mitkommt. Stufe 1 (20 Bauteile, 20 Bernstein) gräbt Adern in deiner Nähe ab, Stufe 2 (30, 40) schießt mit einem Viertel deines Schadens, Stufe 3 (40, 60) rettet dich einmal je Einsatz unter 30 % Leben und schützt dich 5 Sekunden. Eine neue Kolonie beginnt ohne ihn. Regeln in `src/logic/roboterwerk.ts`, Darstellung in `src/scenes/MineBot.ts`. Spielstand Version 12.
-- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld; Ost ist der Platz für die Bohrer.
+- **Teiler und Kreuzung:** Der Teiler verteilt ein Band reihum auf alle Bänder und Maschinen ringsum und führt auch zwei Zuläufe zusammen. Über eine Kreuzung laufen zwei Bänder hinweg, ohne sich zu mischen.
+- **Titan und Quarz:** Titanerz liegt in Nordost, Quarz in Südwest. Die Schmelze macht daraus Titanbarren und Glas. Elektronikwerk: 2 Kupferbarren + 1 Glas → Schaltkreis in 5 s. Legierungsofen: 1 Titanbarren + 1 Stahl → Titanstahl in 6 s.
+- **Labor:** Eins je Kolonie (40 Eisenbarren, 20 Stahl, 10 Titanbarren). Anklicken öffnet die Auswahl: sieben Module mit je 3 Stufen aus Schaltkreisen und Titanstahl, höchstens drei gleichzeitig eingesetzt, Tauschen kostenlos. Regeln in `src/logic/modules.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-ausbau-design.md`. Spielstand Version 13.
+- **Gebiete freikaufen:** Die Karte ist 112 × 72 Felder groß. Frei ist nur die Mitte (64 × 40). Ringsum liegen 8 gesperrte Gebiete: Nord und Süd kosten je 60 Kristallerz, West und Ost je 100. Die Ecken kosten 20 bzw. 30 Leuchterz und brauchen erst eine angrenzende Seite. Zum Kaufen ohne Bauauswahl auf das Gebiet klicken und bestätigen. Nord, Süd, Nordwest und Südost enthalten neue Erzfelder, West ein Kohlefeld, Nordost Titan, Südwest Quarz; Ost ist der Platz für die Bohrer.
 - **Kristallerz verteilen:** Kristallerz wird nie von selbst verbraucht. Der Knopf links oben zeigt alles, wofür man es ausgeben kann (Waffe, Rüstung, Lager, Gebiete), mit Preis und was noch fehlt. Er ist gelb, sobald etwas bezahlbar ist.
 - **Kristallerz** kommt aus Einsätzen: Die Erz-Beute landet als Kristallerz im Lager (bei Tod die Hälfte). Später holen es auch Bohrer.
 - **Bohrer für alte Schichten:** Boss 3 gibt den Bohrer für Schicht 1 frei (2 Kristallerz pro Minute, 40 Eisenbarren + 20 Stahl + 30 Glutstein), Boss 4 den für Schicht 2 (1 Leuchterz pro Minute, 80 Eisenbarren + 40 Stahl + 30 Magneterz), Boss 5 den für Schicht 3 (1 Glutstein pro Minute, füllt zuerst den Glutofen, 120 Eisenbarren + 60 Stahl + 30 Bernstein). Boss 3 ist der Glutwurm, Boss 4 der Eisenkoloss, Boss 5 die Urmutter. Je Schicht ein Bohrer, nur im Gebiet Ost, ohne Band und Strom. Zählt nicht für Sterne. Regeln in `src/logic/drills.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-bohrer-design.md`.
@@ -145,6 +149,7 @@ npm run smoke:touch     # Durchlauf nur für die Handy-Steuerung
 npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer
 npm run smoke:ofen      # kurzer Durchlauf nur für den Glutofen
 npm run smoke:verteilen  # kurzer Durchlauf nur für „Kristallerz verteilen“ am Handy
+npm run smoke:ausbau    # Durchlauf nur für Teiler, Kreuzung, Titan, Quarz und Labor
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```

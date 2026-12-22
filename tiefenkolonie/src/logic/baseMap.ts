@@ -8,7 +8,7 @@ export const BASE_H = 72;
 const X0 = -24, Y0 = -16;
 export const CORE = { x: 0, y: 0, w: 64, h: 40 };
 
-export type OreKind = 'eisen' | 'kupfer' | 'kohle';
+export type OreKind = 'eisen' | 'kupfer' | 'kohle' | 'titan' | 'quarz';
 export interface Rect { x: number; y: number; w: number; h: number }
 export type ZoneId = 'nord' | 'sued' | 'west' | 'ost' | 'nordwest' | 'nordost' | 'suedwest' | 'suedost';
 export interface Zone {
@@ -38,8 +38,8 @@ export const ZONES: Zone[] = [
   { id: 'west', rect: { x: -23, y: 0, w: 23, h: 40 }, cost: { item: 'kristallerz', n: 100 }, needs: [], content: 'kohle' },
   { id: 'ost', rect: { x: 64, y: 0, w: 23, h: 40 }, cost: { item: 'kristallerz', n: 100 }, needs: [], content: 'spaeter' },
   { id: 'nordwest', rect: { x: -23, y: -15, w: 23, h: 15 }, cost: { item: 'leuchterz', n: 20 }, needs: ['nord', 'west'], content: 'kupfer' },
-  { id: 'nordost', rect: { x: 64, y: -15, w: 23, h: 15 }, cost: { item: 'leuchterz', n: 20 }, needs: ['nord', 'ost'], content: null },
-  { id: 'suedwest', rect: { x: -23, y: 40, w: 23, h: 15 }, cost: { item: 'leuchterz', n: 30 }, needs: ['sued', 'west'], content: null },
+  { id: 'nordost', rect: { x: 64, y: -15, w: 23, h: 15 }, cost: { item: 'leuchterz', n: 20 }, needs: ['nord', 'ost'], content: 'titan' },
+  { id: 'suedwest', rect: { x: -23, y: 40, w: 23, h: 15 }, cost: { item: 'leuchterz', n: 30 }, needs: ['sued', 'west'], content: 'quarz' },
   { id: 'suedost', rect: { x: 64, y: 40, w: 23, h: 15 }, cost: { item: 'leuchterz', n: 30 }, needs: ['sued', 'ost'], content: 'eisen' },
 ];
 export const ZONE_IDS = ZONES.map((z) => z.id);
@@ -53,6 +53,8 @@ const ORE_FIELDS: { kind: OreKind; rect: Rect }[] = [
   { kind: 'kupfer', rect: { x: -18, y: -11, w: 4, h: 4 } }, // Nordwest
   { kind: 'eisen', rect: { x: 76, y: 44, w: 4, h: 4 } }, // Südost
   { kind: 'kohle', rect: { x: -15, y: 17, w: 6, h: 6 } }, // West
+  { kind: 'titan', rect: { x: 73, y: -11, w: 6, h: 6 } }, // Nordost
+  { kind: 'quarz', rect: { x: -15, y: 45, w: 6, h: 6 } }, // Südwest
 ];
 
 export function createBaseMap(): BaseMap {

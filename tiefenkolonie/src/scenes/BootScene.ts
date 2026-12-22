@@ -488,13 +488,13 @@ export class BootScene extends Phaser.Scene {
     tex('spark', 8, 8, (g) => { g.fillStyle(COLORS.white).fillCircle(4, 4, 4); });
 
     // ---- Basis an der Oberfläche ----
-    // Kacheln: 0 Boden, 1 Fels, 2 Eisenerz, 3 Kupfererz, 4 Kohle
-    tex('basetiles', TILE * 5, TILE, (g) => {
+    // Kacheln: 0 Boden, 1 Fels, 2 Eisenerz, 3 Kupfererz, 4 Kohle, 5 Titanerz, 6 Quarz
+    tex('basetiles', TILE * 7, TILE, (g) => {
       g.fillStyle(COLORS.ground).fillRect(0, 0, TILE, TILE);
       g.fillStyle(COLORS.groundSpot).fillCircle(8, 9, 2).fillCircle(23, 20, 2.5).fillCircle(14, 26, 1.5);
       g.fillStyle(COLORS.wall).fillRect(TILE, 0, TILE, TILE);
       g.fillStyle(COLORS.wallTop).fillRect(TILE + 3, 3, TILE - 6, 10);
-      for (const [o, c, hi] of [[2, COLORS.ironOre, 0xd8d0e6], [3, COLORS.copperOre, 0x9cf0c0], [4, COLORS.coal, 0x8a8aa0]] as const) {
+      for (const [o, c, hi] of [[2, COLORS.ironOre, 0xd8d0e6], [3, COLORS.copperOre, 0x9cf0c0], [4, COLORS.coal, 0x8a8aa0], [5, COLORS.titanOre, 0xd8f6ff], [6, COLORS.quartz, 0xffffff]] as const) {
         const x0 = TILE * o;
         g.fillStyle(COLORS.ground).fillRect(x0, 0, TILE, TILE);
         g.fillStyle(ink).fillCircle(x0 + 10, 11, 7).fillCircle(x0 + 23, 21, 6).fillCircle(x0 + 9, 25, 4);
@@ -631,6 +631,36 @@ export class BootScene extends Phaser.Scene {
         g.fillStyle(find).fillTriangle(48, 40, 43, 47, 53, 47).fillTriangle(43, 47, 53, 47, 48, 54);
       });
     }
+    // Teiler: Raute mit drei Pfeilen. Kreuzung: zwei Bänder übereinander
+    tex('b-teiler', TILE, TILE, (g) => {
+      g.fillStyle(ink).fillRect(0, 2, TILE, TILE - 4).fillRect(2, 0, TILE - 4, TILE);
+      g.fillStyle(COLORS.belt).fillRect(0, 5, TILE, TILE - 10).fillRect(5, 0, TILE - 10, TILE);
+      g.fillStyle(0x6fd6ff).fillTriangle(24, 11, 24, 21, 30, 16).fillTriangle(11, 8, 21, 8, 16, 2).fillTriangle(11, 24, 21, 24, 16, 30).fillTriangle(8, 11, 8, 21, 2, 16);
+    });
+    tex('b-kreuzung', TILE, TILE, (g) => {
+      g.fillStyle(ink).fillRect(2, 0, TILE - 4, TILE).fillStyle(COLORS.belt).fillRect(5, 0, TILE - 10, TILE);
+      g.fillStyle(ink).fillRect(0, 3, TILE, TILE - 6).fillStyle(0x7a7096).fillRect(0, 7, TILE, TILE - 14);
+      g.fillStyle(COLORS.beltArrow).fillRect(6, 15, 20, 2).fillRect(15, 0, 2, 4).fillRect(15, 28, 2, 4);
+    });
+    // Elektronikwerk: Chip mit Beinchen
+    machine('b-elektronikwerk', 0x2f8f7a, (g) => {
+      g.fillStyle(0xffe14d);
+      for (const k of [20, 30, 40]) g.fillRect(k, 9, 4, 46).fillRect(9, k, 46, 4);
+      g.fillStyle(ink).fillRoundedRect(15, 15, 34, 34, 4);
+      g.fillStyle(0x7dffc8).fillRoundedRect(23, 23, 18, 18, 3);
+    });
+    // Legierungsofen: Tiegel gießt in eine Form
+    machine('b-legierungsofen', 0x4a6fa5, (g) => {
+      g.fillStyle(ink).fillTriangle(10, 12, 54, 12, 32, 48).fillRect(14, 8, 36, 10);
+      g.fillStyle(0xffb020).fillRect(17, 11, 30, 6).fillTriangle(18, 18, 46, 18, 32, 38).fillRect(30, 34, 4, 14);
+      g.fillStyle(ink).fillRoundedRect(12, 46, 40, 11, 3).fillStyle(0x9fdcf2).fillRoundedRect(15, 49, 34, 5, 2);
+    });
+    // Labor: Kolben mit Flüssigkeit
+    machine('b-labor', 0xe8e2f4, (g) => {
+      g.fillStyle(ink).fillRect(24, 8, 16, 20).fillTriangle(32, 14, 8, 55, 56, 55);
+      g.fillStyle(0xffffff).fillRect(28, 11, 8, 18).fillTriangle(32, 23, 15, 51, 49, 51);
+      g.fillStyle(0xb45cff).fillTriangle(32, 33, 20, 51, 44, 51).fillCircle(32, 26, 2.5);
+    });
     // Strom: gelbes Glühen unter der Maschine und kleiner Blitz
     tex('stromglow', 120, 120, (g) => {
       for (let r = 60; r > 28; r -= 4) g.fillStyle(COLORS.visor, 0.05 + (60 - r) * 0.006).fillCircle(60, 60, r);
@@ -680,6 +710,14 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xfff0c2).fillCircle(7, 10, 1.6);
     });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
+
+    const bar = (g: Phaser.GameObjects.Graphics, color: number) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(color).fillRoundedRect(3, 6, 12, 6, 2); };
+    item('i-titanerz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.titanOre).fillCircle(9, 9, 6); });
+    item('i-quarz', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8); g.fillStyle(COLORS.quartz).fillCircle(9, 9, 6); });
+    item('i-titanbarren', (g) => bar(g, 0x7fd6f0));
+    item('i-glas', (g) => { g.fillStyle(ink).fillRect(2, 2, 14, 14); g.fillStyle(0xd8fbff).fillRect(4, 4, 10, 10); g.lineStyle(1.5, 0x6fb8cc).lineBetween(5, 11, 11, 5); });
+    item('i-schaltkreis', (g) => { g.fillStyle(0xffe14d).fillRect(4, 0, 2, 18).fillRect(12, 0, 2, 18).fillRect(0, 4, 18, 2).fillRect(0, 12, 18, 2); g.fillStyle(ink).fillRect(2, 2, 14, 14); g.fillStyle(0x3fbf8f).fillRect(4, 4, 10, 10); });
+    item('i-titanstahl', (g) => { bar(g, 0x4a7fc0); g.fillStyle(0xffffff).fillRect(4, 7, 7, 1.5); });
 
     this.scene.start('base');
   }
