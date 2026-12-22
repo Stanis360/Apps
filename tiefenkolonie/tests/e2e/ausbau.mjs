@@ -114,6 +114,11 @@ async function play(touch) {
   await page.keyboard.press('1'); await scene('run');
   const y = await page.evaluate(() => { const r = window.__game.scene.getScene('run'); return [r.state.stats.oreYieldMult, r.pendingLevels, r.state.xp.level]; });
   check(y[0] === 1.2 && y[1] === 0 && y[2] === 1, `${who}: Scanner wirkt, Level bleibt 1 (${y})`);
+  // an der Ader stehen, bis sie abgebaut ist: 5 Erz + 20 %
+  await page.evaluate(() => { const t = window.__tk; t.setInvincible(true); const v = t.mapInfo().oreVeins[0]; t.teleport(v.x, v.y); });
+  await page.waitForFunction(() => window.__tk.state().ore > 0, null, { timeout: 15000 });
+  const mined = await page.evaluate(() => { const t = window.__tk, v = t.mapInfo().oreVeins[0], has = (l) => l.some((a) => a.x === v.x && a.y === v.y), pa = t.pillarAvoid(); return [t.state().ore, has(pa.veins), has(pa.avoid)]; });
+  check(mined[0] === 6 && !mined[1] && !mined[2], `${who}: Ader abgebaut, mit Scanner 6 Erz (${mined})`);
   await page.close();
 }
 
