@@ -1,7 +1,7 @@
-import { type BaseMap, isBuildable } from './baseMap';
+import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
 import { BUFFER_MAX, Factory, forgeCost, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
 
 export interface SavedBuilding {
@@ -16,7 +16,7 @@ export interface SavedBuilding {
   rr: number;
   lastSide: 0 | 1;
 }
-export interface SaveV3 { v: 3; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number> }
+export interface SaveV4 { v: 4; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
 
 const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'aufzug'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil'];
@@ -28,9 +28,10 @@ const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   werkbank: { in: ['eisenbarren', 'kupferbarren'], out: ['waffenteil'] },
 };
 
-export function serialize(f: Factory): SaveV3 {
+export function serialize(f: Factory): SaveV4 {
   return {
-    v: 3,
+    v: 4,
+    unlocked: [...f.unlocked],
     tiers: { ...f.tiers },
     pots: { ...f.pots },
     tick: f.tickCount,
@@ -42,15 +43,15 @@ export function serialize(f: Factory): SaveV3 {
   };
 }
 
-const isInt = (v: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): v is number =>
+const isInt = (v: unknown, min: number = 0, max = Number.MAX_SAFE_INTEGER): v is number =>
   typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max;
 const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100 && v.every((i) => ITEMS.includes(i as string));
 
 /** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
 export function deserialize(map: BaseMap, data: unknown): Factory | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as Partial<Omit<SaveV3, 'v'>> & { v?: number };
-  if ((d.v !== 1 && d.v !== 2 && d.v !== 3) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
+  const d = data as Partial<Omit<SaveV4, 'v'>> & { v?: number };
+  if ((d.v !== 1 && d.v !== 2 && d.v !== 3 && d.v !== 4) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
   const stock = {} as Stock;
   for (const k of STOCK_KEYS) {
     let n = (d.stock as Record<string, unknown>)[k];
@@ -71,11 +72,17 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
       f.pots[g] = p[g] as number;
     }
   }
+  if (d.v >= 4) {
+    // Gebiete zuerst, damit die Gebäude darin gültig sind
+    const u = d.unlocked as unknown;
+    if (!Array.isArray(u) || !u.every((z) => ZONE_IDS.includes(z)) || new Set(u).size !== u.length) return null;
+    for (const z of u as ZoneId[]) f.unlocked.add(z);
+  }
   let elevators = 0;
   for (const raw of d.buildings as unknown[]) {
     if (!raw || typeof raw !== 'object') return null;
     const s = raw as SavedBuilding;
-    if (!KINDS.includes(s.kind) || !isInt(s.x) || !isInt(s.y) || !isInt(s.dir, 0, 3)) return null;
+    if (!KINDS.includes(s.kind) || !isInt(s.x, map.x0) || !isInt(s.y, map.y0) || !isInt(s.dir, 0, 3)) return null;
     if (!isItems(s.inBuf) || !isItems(s.outBuf) || !isInt(s.progress) || !isInt(s.rr) || (s.lastSide !== 0 && s.lastSide !== 1)) return null;
     if (s.outBuf.length > BUFFER_MAX || ITEMS.some((it) => s.inBuf.filter((i) => i === it).length > BUFFER_MAX)) return null;
     const ok = BUF_OK[s.kind] ?? { in: [], out: [] };
@@ -83,7 +90,7 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
     const size = s.kind === 'band' ? 1 : 2;
     for (let dy = 0; dy < size; dy++) {
       for (let dx = 0; dx < size; dx++) {
-        if (!isBuildable(map, s.x + dx, s.y + dy) || f.at(s.x + dx, s.y + dy)) return null;
+        if (!f.isOpen(s.x + dx, s.y + dy) || f.at(s.x + dx, s.y + dy)) return null;
       }
     }
     let slot: BeltSlot | null = null;

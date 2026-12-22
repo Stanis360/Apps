@@ -1,9 +1,10 @@
 import Phaser from 'phaser';
 import { TILE } from '../logic/cave';
-import { createBaseMap, oreAt } from '../logic/baseMap';
+import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
 import { BELT_TICKS, BUILD, DX, DY, FORGES, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, workbenchJammed, workbenchMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
+import { textStyle } from './style';
 
 const PAN_SPEED = 700;
 export const ZOOM_MIN = 0.5;
@@ -42,6 +43,8 @@ export class BaseScene extends Phaser.Scene {
   private ghosts: Phaser.GameObjects.Image[] = [];
   private dragStart: Tile | null = null;
   private rightDown: { x: number; y: number; moved: number } | null = null;
+  /** Bilder der noch gesperrten Gebiete. */
+  private zoneViews = new Map<ZoneId, Phaser.GameObjects.GameObject[]>();
 
   constructor() { super('base'); }
 
@@ -55,6 +58,7 @@ export class BaseScene extends Phaser.Scene {
     this.inputLocked = false;
     this.dragStart = null;
     this.rightDown = null;
+    this.zoneViews = new Map();
     const map = createBaseMap();
     this.hookFactory();
     host().onReset = () => {
@@ -65,20 +69,20 @@ export class BaseScene extends Phaser.Scene {
     };
 
     const data: number[][] = [];
-    for (let y = 0; y < map.h; y++) {
+    for (let y = map.y0; y < map.y0 + map.h; y++) {
       const row: number[] = [];
-      for (let x = 0; x < map.w; x++) {
+      for (let x = map.x0; x < map.x0 + map.w; x++) {
         const o = oreAt(map, x, y);
-        row.push(x === 0 || y === 0 || x === map.w - 1 || y === map.h - 1 ? 1 : o === 'eisen' ? 2 : o === 'kupfer' ? 3 : 0);
+        row.push(!isBuildable(map, x, y) ? 1 : o === 'eisen' ? 2 : o === 'kupfer' ? 3 : 0);
       }
       data.push(row);
     }
     const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
     const tileset = tm.addTilesetImage('basetiles', 'basetiles', TILE, TILE, 0, 0)!;
-    tm.createLayer(0, tileset, 0, 0);
+    tm.createLayer(0, tileset, map.x0 * TILE, map.y0 * TILE);
 
     const cam = this.cameras.main;
-    cam.setBounds(0, 0, map.w * TILE, map.h * TILE).setZoom(1).setBackgroundColor(0x1e1030);
+    cam.setBounds(map.x0 * TILE, map.y0 * TILE, map.w * TILE, map.h * TILE).setZoom(1).setBackgroundColor(0x1e1030);
     cam.centerOn((map.elevator.x + 1) * TILE, (map.elevator.y + 1) * TILE);
 
     this.input.mouse?.disableContextMenu();
@@ -147,7 +151,10 @@ export class BaseScene extends Phaser.Scene {
     if (this.keys.W.isDown) cam.scrollY -= step;
     if (this.keys.S.isDown) cam.scrollY += step;
 
-    if (this.dirty) this.syncBuildings();
+    if (this.dirty) {
+      this.syncBuildings();
+      this.syncZones();
+    }
     this.drawItems();
     if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
     this.updateGhosts();
@@ -235,16 +242,107 @@ export class BaseScene extends Phaser.Scene {
     if (r.hint) this.events.emit('hint', T.base.reasons[r.hint]);
   }
 
-  /** Klick ohne Bauauswahl: Schmieden sagen, was bis zur nächsten Stufe fehlt. */
+  /** Klick ohne Bauauswahl: Schmieden sagen, was bis zur nächsten Stufe fehlt; gesperrte Gebiete fragen nach dem Kauf. */
   private clickBuilding(sx: number, sy: number) {
     const t = this.tileAt(sx, sy);
     const b = this.factory.at(t.x, t.y);
+    const z = b ? null : this.lockedZoneAt(t.x, t.y);
+    if (z) {
+      const st = this.factory.zoneStatus(z.id);
+      if (st.ok) this.events.emit('askZone', z.id);
+      else this.events.emit('hint', this.zoneProblem(z));
+      return;
+    }
     if (b?.kind === 'aufzug') {
       this.goMission();
       return;
     }
     const g = b ? gearOf(b) : null;
     if (g) this.events.emit('hint', this.forgeStatus(g));
+  }
+
+  private lockedZoneAt(x: number, y: number): Zone | null {
+    const z = zoneAt(this.factory.map, x, y);
+    return z && !this.factory.isUnlocked(z.id) ? z : null;
+  }
+
+  /** Warum ein Gebiet gerade nicht gekauft werden kann; null, wenn es geht. */
+  private zoneProblem(z: Zone): string | null {
+    const st = this.factory.zoneStatus(z.id);
+    if (st.ok) return null;
+    const names = T.base.zone.names;
+    if (st.reason === 'erstNachbar') return T.base.zone.needs(names[z.needs[0]], names[z.needs[1]]);
+    if (st.reason === 'zuTeuer') return T.base.zone.short(z.cost.n - this.factory.stock[z.cost.item], T.base.items[z.cost.item]);
+    return null;
+  }
+
+  /** Info zu einem gesperrten Gebiet beim Darüberfahren. */
+  describeZone(z: Zone): string {
+    const f = this.factory;
+    const lines = [
+      T.base.zone.title(T.base.zone.names[z.id]),
+      T.base.zone.price(z.cost.n, T.base.items[z.cost.item], f.stock[z.cost.item]),
+      T.base.zone.content[z.content ?? 'leer'],
+      this.zoneProblem(z) ?? T.base.zone.click,
+    ];
+    return lines.join('\n');
+  }
+
+  /** Nach der Abfrage: Gebiet kaufen, kurz aufhellen. */
+  buyZone(id: ZoneId) {
+    const r = this.factory.buyZone(id);
+    const z = ZONES.find((q) => q.id === id)!;
+    if (!r.ok) {
+      this.events.emit('hint', this.zoneProblem(z) ?? '');
+      return;
+    }
+    const { x, y, w, h } = z.rect;
+    const flash = this.add.rectangle(x * TILE, y * TILE, w * TILE, h * TILE, 0xffffff, 0.45).setOrigin(0).setDepth(6);
+    this.tweens.add({ targets: flash, alpha: 0, duration: 600, onComplete: () => flash.destroy() });
+    this.events.emit('hint', T.base.zone.bought(T.base.zone.names[id]));
+  }
+
+  /** Zeigt gesperrte Gebiete abgedunkelt mit Schloss, Name und Preis. */
+  private syncZones() {
+    for (const z of ZONES) {
+      const locked = !this.factory.isUnlocked(z.id);
+      const view = this.zoneViews.get(z.id);
+      if (locked && !view) this.zoneViews.set(z.id, this.makeZoneView(z));
+      if (!locked && view) {
+        for (const o of view) o.destroy();
+        this.zoneViews.delete(z.id);
+      }
+    }
+  }
+
+  private makeZoneView(z: Zone): Phaser.GameObjects.GameObject[] {
+    const { x, y, w, h } = z.rect;
+    const px = x * TILE, py = y * TILE, pw = w * TILE, ph = h * TILE;
+    const shade = this.add.tileSprite(px, py, pw, ph, 'sperre').setOrigin(0).setDepth(4);
+    const g = this.add.graphics().setDepth(4);
+    g.lineStyle(4, 0xffe14d, 0.55);
+    const dash = (x1: number, y1: number, x2: number, y2: number) => {
+      const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+      for (let d = 0; d < len; d += 32) {
+        const e = Math.min(d + 20, len);
+        g.lineBetween(x1 + ux * d, y1 + uy * d, x1 + ux * e, y1 + uy * e);
+      }
+    };
+    dash(px + 2, py + 2, px + pw - 2, py + 2);
+    dash(px + 2, py + ph - 2, px + pw - 2, py + ph - 2);
+    dash(px + 2, py + 2, px + 2, py + ph - 2);
+    dash(px + pw - 2, py + 2, px + pw - 2, py + ph - 2);
+    const cx = px + pw / 2, cy = py + ph / 2;
+    const lock = this.add.image(cx, cy - 44, 'schloss').setDepth(4);
+    const name = this.add.text(cx, cy + 4, T.base.zone.names[z.id], textStyle(26)).setOrigin(0.5).setDepth(4);
+    const price = this.add.text(cx, cy + 36, `${z.cost.n} ${T.base.items[z.cost.item]}`, textStyle(20, z.cost.item === 'leuchterz' ? '#7ff0ff' : '#4da6ff')).setOrigin(0.5).setDepth(4);
+    const extra = this.add.text(cx, cy + 64, T.base.zone.label[z.content ?? 'leer'], textStyle(17, '#d6c8ff')).setOrigin(0.5).setDepth(4);
+    return [shade, g, lock, name, price, extra];
+  }
+
+  /** Anzahl der angezeigten Sperren (für den Rauchtest). */
+  lockedViews(): number {
+    return this.zoneViews.size;
   }
 
   /** Aufzug: hinab zur Klassenwahl und in den Einsatz. */
@@ -307,7 +405,8 @@ export class BaseScene extends Phaser.Scene {
     }
     const t = this.tileAt(p.x, p.y);
     const b = this.factory.at(t.x, t.y);
-    this.events.emit('hover', b ? this.describe(b) : null, p.x, p.y);
+    const z = b ? null : this.lockedZoneAt(t.x, t.y);
+    this.events.emit('hover', b ? this.describe(b) : z ? this.describeZone(z) : null, p.x, p.y);
   }
 
   /** Text für die Info beim Darüberfahren. */

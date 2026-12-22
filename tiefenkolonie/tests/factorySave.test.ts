@@ -109,12 +109,12 @@ describe('Spielstand Version 2', () => {
     expect(g.stock.waffenteil).toBe(0);
     expect(g.all().length).toBe(chain().all().length);
   });
-  it('Version 3: Leuchterz wird gespeichert, alter v2-Stand lädt mit 0', () => {
+  it('Leuchterz wird gespeichert, alter v2-Stand lädt mit 0', () => {
     const f = chain();
     f.stock.leuchterz = 6;
     const data = JSON.parse(JSON.stringify(serialize(f)));
-    expect(data.v).toBe(3);
-    expect(SAVE_VERSION).toBe(3);
+    expect(data.v).toBe(4);
+    expect(SAVE_VERSION).toBe(4);
     expect(deserialize(createBaseMap(), data)!.stock.leuchterz).toBe(6);
     const { leuchterz: _l, ...stock2 } = data.stock;
     const v2 = { ...data, v: 2, stock: stock2 };

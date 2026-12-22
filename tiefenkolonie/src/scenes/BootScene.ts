@@ -15,6 +15,22 @@ export class BootScene extends Phaser.Scene {
       g.destroy();
     };
 
+    // Gesperrtes Gebiet der Basis: abgedunkelt, schräg gestreift (kachelbar)
+    tex('sperre', 64, 64, (g) => {
+      g.fillStyle(0x140a22, 0.68).fillRect(0, 0, 64, 64);
+      g.fillStyle(0xffe14d, 0.1);
+      for (let c = 0; c <= 128; c += 32) {
+        g.fillTriangle(c, 0, c + 12, 0, c - 64, 64).fillTriangle(c + 12, 0, c + 12 - 64, 64, c - 64, 64);
+      }
+    });
+    tex('schloss', 44, 50, (g) => {
+      g.lineStyle(10, ink).beginPath().arc(22, 20, 11, Math.PI, 0).strokePath();
+      g.lineStyle(5, 0xffe14d).beginPath().arc(22, 20, 11, Math.PI, 0).strokePath();
+      g.fillStyle(ink).fillRoundedRect(3, 18, 38, 30, 7);
+      g.fillStyle(0xffe14d).fillRoundedRect(6, 21, 32, 24, 5);
+      g.fillStyle(ink).fillCircle(22, 31, 4).fillRect(20, 31, 4, 8);
+    });
+
     // Kacheln: 0 Boden, 1 Boden mit Flecken, 2 Wand
     tex('tiles', TILE * 3, TILE, (g) => {
       g.fillStyle(COLORS.floor).fillRect(0, 0, TILE, TILE);
@@ -266,6 +282,7 @@ export class BootScene extends Phaser.Scene {
     item('i-eisenbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xd8d0e6).fillRoundedRect(3, 6, 12, 6, 2); });
     item('i-kupferbarren', (g) => { g.fillStyle(ink).fillRoundedRect(1, 4, 16, 10, 3); g.fillStyle(0xff9a4d).fillRoundedRect(3, 6, 12, 6, 2); });
     item('i-waffenteil', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(0xd9d9e8).fillCircle(9, 9, 6.5); g.fillStyle(ink).fillCircle(9, 9, 2.5); g.fillRect(8, 0, 2, 5).fillRect(8, 13, 2, 5).fillRect(0, 8, 5, 2).fillRect(13, 8, 5, 2); });
+    item('i-leuchterz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(0x7ff0ff).fillTriangle(9, 3, 4, 11, 14, 11).fillTriangle(4, 10, 14, 10, 9, 15); });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
 
     this.scene.start('base');

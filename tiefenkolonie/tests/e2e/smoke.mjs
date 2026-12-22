@@ -99,15 +99,22 @@ try {
   await page.screenshot({ path: path.join(shots, 'smoke-hud.png') });
 
   // 4) Pause mit Esc – Geschosse in der Luft bleiben erhalten
-  for (let i = 0; i < 200 && (await state()).shots === 0; i++) {
-    await sleep(50);
-    if (i % 20 === 19) await page.evaluate(() => window.__tk.goToEnemy());
+  // ein Geschoss kann genau vor dem Pausieren treffen: dann weiterspielen und erneut versuchen
+  let agesBefore = {};
+  for (let tries = 0; tries < 5; tries++) {
+    for (let i = 0; i < 200 && (await state()).shots === 0; i++) {
+      await sleep(50);
+      if (i % 20 === 19) await page.evaluate(() => window.__tk.goToEnemy());
+    }
+    await page.keyboard.press('Escape');
+    await sleep(300);
+    agesBefore = await page.evaluate(() => window.__tk.shotAges());
+    if (Object.keys(agesBefore).length > 0) break;
+    await page.keyboard.press('Escape');
+    await sleep(100);
   }
-  await page.keyboard.press('Escape');
-  await sleep(300);
   s = await state();
   check(s.paused === true, 'Esc pausiert');
-  const agesBefore = await page.evaluate(() => window.__tk.shotAges());
   await sleep(1500);
   const agesAfter = await page.evaluate(() => window.__tk.shotAges()); // noch in der Pause messen: nach dem Weiterspielen treffen Geschosse sofort
   await page.keyboard.press('Escape');
@@ -263,6 +270,35 @@ try {
   b = await baseState();
   check(b.buildings === 2 && b.stock.eisenbarren === 60, `Zurücksetzen baut die Startbasis neu (${b.buildings} Gebäude, ${b.stock.eisenbarren} Eisenbarren)`);
   await sleep(300); // Abfrage-Fenster schließt sich, bevor Tasten wieder zählen
+
+  // 11b) Gebiete freikaufen: Sperre, Info, Abfrage, Kauf, Bauen, Zurücksetzen sperrt wieder
+  const look = (x, y) => page.evaluate(([x, y]) => { const c = window.__game.scene.getScene('base').cameras.main; c.centerOn(x * 32, y * 32); }, [x, y]);
+  const camBefore = await page.evaluate(() => { const c = window.__game.scene.getScene('base').cameras.main; return { x: c.scrollX, y: c.scrollY }; });
+  await look(32, 2); await sleep(150);
+  let zs = await page.evaluate(() => window.__tk.base.zones());
+  check(zs.unlocked.length === 0 && zs.views === 8, `8 Gebiete gesperrt angezeigt (${zs.views})`);
+  { const p = await at(20, -3); await page.mouse.move(p.x, p.y); await sleep(150); }
+  const zoneHover = await page.evaluate(() => window.__tk.base.hoverText());
+  check(/Gebiet Nord/.test(zoneHover ?? '') && /Es fehlen 60 Kristallerz/.test(zoneHover ?? ''), `Info über gesperrtem Gebiet (${(zoneHover ?? '').split('\n')[0]})`);
+  await page.keyboard.press('1'); await clickTile(20, -3); await page.keyboard.press('Escape');
+  check((await kindAt(20, -3)) === null, 'im gesperrten Gebiet wird nicht gebaut');
+  await clickTile(20, -3);
+  zs = await page.evaluate(() => window.__tk.base.zones());
+  check(zs.unlocked.length === 0, 'ohne Kristallerz kein Kauf');
+  await page.evaluate(() => window.__tk.base.give('kristallerz', 70));
+  await clickTile(20, -3); await sleep(150);
+  await btn('yes'); await sleep(200);
+  zs = await page.evaluate(() => window.__tk.base.zones());
+  b = await baseState();
+  check(zs.unlocked.join() === 'nord' && zs.views === 7 && b.stock.kristallerz === 10, `Nord per Klick und Abfrage freigekauft (${zs.unlocked.join()}, ${b.stock.kristallerz} Kristallerz übrig)`);
+  await page.keyboard.press('1'); await clickTile(20, -3); await page.keyboard.press('Escape');
+  check((await kindAt(20, -3)) === 'band', 'im freien Gebiet wird gebaut');
+  await btn('reset'); await btn('yes'); await sleep(300);
+  zs = await page.evaluate(() => window.__tk.base.zones());
+  b = await baseState();
+  check(zs.unlocked.length === 0 && zs.views === 8 && b.buildings === 2, `Zurücksetzen sperrt die Gebiete wieder (${zs.views})`);
+  await page.evaluate(({ x, y }) => { const c = window.__game.scene.getScene('base').cameras.main; c.setScroll(x, y); }, camBefore);
+  await sleep(150);
 
   // 12) Werkbank und Waffenschmiede: Waffenteile heben die Waffen-Stufe
   await page.keyboard.press('5'); await clickTile(16, 14);

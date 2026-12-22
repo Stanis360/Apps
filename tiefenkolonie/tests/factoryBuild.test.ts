@@ -43,10 +43,10 @@ describe('Fabrik: Bauen und Abreißen', () => {
     expect(f.place('band', 31, 19, 0)).toEqual({ ok: false, reason: 'belegt' });
     expect(f.stock.eisenbarren).toBe(52);
   });
-  it('am Rand wird abgelehnt', () => {
+  it('am Kartenrand wird abgelehnt', () => {
     const f = fresh();
-    expect(f.place('band', 0, 5, 0)).toEqual({ ok: false, reason: 'rand' });
-    expect(f.place('schmelze', 62, 5, 0)).toEqual({ ok: false, reason: 'rand' });
+    expect(f.place('band', -24, 5, 0)).toEqual({ ok: false, reason: 'rand' });
+    expect(f.place('schmelze', 86, 5, 0)).toEqual({ ok: false, reason: 'rand' });
   });
   it('zu teuer wird abgelehnt, Bestand bleibt', () => {
     const f = new Factory(createBaseMap(), { eisenbarren: 0, kupferbarren: 0, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0 });
@@ -86,7 +86,7 @@ describe('Fabrik: Bauen und Abreißen', () => {
     let n = 0;
     f.onChange = () => n++;
     f.place('band', 5, 5, 0);
-    f.place('band', 0, 5, 0);
+    f.place('band', -24, 5, 0);
     f.remove(5, 5);
     expect(n).toBe(2);
   });
@@ -118,10 +118,10 @@ describe('Band-Linie legen', () => {
     f.place('band', 7, 5, 0);
     expect(placeBeltLine(f, tiles(7, 7, 5), 0)).toEqual({ placed: 0, hint: 'belegt' });
   });
-  it('bis in den Randfels gezogen: Hinweis rand', () => {
+  it('bis in ein gesperrtes Gebiet gezogen: Hinweis gesperrt', () => {
     const f = new Factory(createBaseMap());
-    const r = placeBeltLine(f, tiles(60, 63, 5), 0);
+    const r = placeBeltLine(f, tiles(61, 66, 5), 0);
     expect(r.placed).toBe(3);
-    expect(r.hint).toBe('rand');
+    expect(r.hint).toBe('gesperrt');
   });
 });

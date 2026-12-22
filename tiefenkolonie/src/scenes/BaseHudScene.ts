@@ -3,8 +3,9 @@ import { T } from '../texts/de';
 import { BUILD, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
+import { ZONES, type ZoneId } from '../logic/baseMap';
 
-const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'kristallerz'];
+const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'kristallerz', 'leuchterz'];
 const CARD_W = 168, CARD_H = 84, CARD_GAP = 8;
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
@@ -12,12 +13,16 @@ export class BaseHudScene extends Phaser.Scene {
   private base!: BaseScene;
   private gearText!: Phaser.GameObjects.Text;
   private stockTexts = new Map<StockItem, Phaser.GameObjects.Text>();
+  private stockIcons = new Map<StockItem, Phaser.GameObjects.Image>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
   private buttons = new Map<string, Phaser.GameObjects.Text>();
   private hintText!: Phaser.GameObjects.Text;
   private hintTween?: Phaser.Tweens.Tween;
   private hoverText!: Phaser.GameObjects.Text;
   private confirm!: Phaser.GameObjects.Container;
+  private confirmAsk!: Phaser.GameObjects.Text;
+  private confirmYes!: Phaser.GameObjects.Text;
+  private onYes: () => void = () => {};
 
   constructor() { super('basehud'); }
 
@@ -25,17 +30,17 @@ export class BaseHudScene extends Phaser.Scene {
     const { width: w, height: h } = this.scale;
     this.base = this.scene.get('base') as BaseScene;
     this.stockTexts = new Map();
+    this.stockIcons = new Map();
     this.cards = [];
     this.buttons = new Map();
 
     // Leiste oben: Bestand und Knöpfe
     this.add.rectangle(0, 0, w, HUD_TOP, COLORS.ink, 0.88).setOrigin(0);
-    STOCK_SHOWN.forEach((item, i) => {
-      const x = 24 + i * 190;
-      this.add.image(x, HUD_TOP / 2, `i-${item}`).setScale(1.5);
-      this.stockTexts.set(item, this.add.text(x + 20, HUD_TOP / 2, '', textStyle(20)).setOrigin(0, 0.5));
-    });
-    this.gearText = this.add.text(24 + STOCK_SHOWN.length * 190, HUD_TOP / 2, '', textStyle(19, '#ffe14d')).setOrigin(0, 0.5);
+    for (const item of STOCK_SHOWN) {
+      this.stockIcons.set(item, this.add.image(0, HUD_TOP / 2, `i-${item}`).setScale(1.5));
+      this.stockTexts.set(item, this.add.text(0, HUD_TOP / 2, '', textStyle(19)).setOrigin(0, 0.5));
+    }
+    this.gearText = this.add.text(0, HUD_TOP / 2, '', textStyle(18, '#ffe14d')).setOrigin(0, 0.5);
     const button = (name: string, label: string, x: number, bg: string, color: string, onClick: () => void) => {
       const t = this.add.text(x, HUD_TOP / 2, label, { ...textStyle(19, color), backgroundColor: bg, padding: { x: 12, y: 6 }, strokeThickness: 0 })
         .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
@@ -47,7 +52,8 @@ export class BaseHudScene extends Phaser.Scene {
       this.scene.stop('base');
       this.scene.start('menu');
     });
-    button('reset', T.base.reset, back.x - back.width - 12, '#6b2a45', '#ffd6e0', () => this.showConfirm(true));
+    button('reset', T.base.reset, back.x - back.width - 12, '#6b2a45', '#ffd6e0', () =>
+      this.ask(T.base.resetAsk, T.base.yes, '#c0392b', () => this.base.resetGame()));
 
     // Bauleiste unten
     this.add.rectangle(0, h - HUD_BOTTOM, w, HUD_BOTTOM, COLORS.ink, 0.88).setOrigin(0);
@@ -77,16 +83,22 @@ export class BaseHudScene extends Phaser.Scene {
     const onSelect = () => this.drawCards();
     const onHint = (text: string) => this.hint(text);
     const onHover = (text: string | null, x: number, y: number) => this.hover(text, x, y);
+    const onAskZone = (id: ZoneId) => {
+      const z = ZONES.find((q) => q.id === id)!;
+      this.ask(T.base.zone.ask(T.base.zone.names[id], z.cost.n, T.base.items[z.cost.item]), T.base.zone.yes, '#2e8b57', () => this.base.buyZone(id));
+    };
     const ev = this.base.events;
     ev.on('stock', onStock);
     ev.on('select', onSelect);
     ev.on('hint', onHint);
     ev.on('hover', onHover);
+    ev.on('askZone', onAskZone);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
       ev.off('hint', onHint);
       ev.off('hover', onHover);
+      ev.off('askZone', onAskZone);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -100,9 +112,19 @@ export class BaseHudScene extends Phaser.Scene {
   }
 
   private drawStock(s: Stock) {
-    for (const [item, t] of this.stockTexts) t.setText(`${s[item]} ${T.base.items[item]}`);
+    // nebeneinander nach Textbreite, damit lange Zahlen nichts überdecken
+    let x = 24;
+    for (const item of STOCK_SHOWN) {
+      const t = this.stockTexts.get(item)!;
+      this.stockIcons.get(item)!.setX(x);
+      t.setText(`${s[item]} ${T.base.items[item]}`).setX(x + 18);
+      x += 18 + t.width + 24;
+    }
     const tiers = this.base.factory.tiers;
-    this.gearText.setText(`${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`);
+    this.gearText.setText(`${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`).setX(x);
+    // wird es zu eng bis zu den Knöpfen: kurze Form „Waffe 3 · Rüstung 2“
+    const reset = this.buttons.get('reset');
+    if (reset && x + this.gearText.width > reset.x - reset.width - 12) this.gearText.setText(`${T.base.gear.waffe} ${tiers.waffe} · ${T.base.gear.ruestung} ${tiers.ruestung}`);
     this.drawCards();
   }
 
@@ -124,6 +146,11 @@ export class BaseHudScene extends Phaser.Scene {
     this.hintTween = this.tweens.add({ targets: this.hintText, alpha: 0, delay: 1400, duration: 500 });
   }
 
+  /** Text der Info beim Darüberfahren, falls sichtbar (für den Rauchtest). */
+  hoverShown(): string | null {
+    return this.hoverText.visible ? this.hoverText.text : null;
+  }
+
   private hover(text: string | null, x: number, y: number) {
     if (!text) {
       this.hoverText.setVisible(false);
@@ -139,22 +166,32 @@ export class BaseHudScene extends Phaser.Scene {
   private buildConfirm(w: number, h: number) {
     const shade = this.add.rectangle(0, 0, w, h, COLORS.ink, 0.6).setOrigin(0).setInteractive();
     const panel = this.add.graphics();
-    panel.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 245, h / 2 - 95, 490, 190, 22);
-    panel.fillStyle(0x4a2f66).fillRoundedRect(w / 2 - 240, h / 2 - 90, 480, 180, 18);
-    const ask = this.add.text(w / 2, h / 2 - 40, T.base.resetAsk, textStyle(28)).setOrigin(0.5);
+    panel.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 325, h / 2 - 95, 650, 190, 22);
+    panel.fillStyle(0x4a2f66).fillRoundedRect(w / 2 - 320, h / 2 - 90, 640, 180, 18);
+    const ask = this.add.text(w / 2, h / 2 - 40, '', { ...textStyle(26), align: 'center', wordWrap: { width: 600 } }).setOrigin(0.5);
     const yes = this.add.text(w / 2 - 20, h / 2 + 40, T.base.yes, { ...textStyle(22, '#ffffff'), backgroundColor: '#c0392b', padding: { x: 16, y: 8 }, strokeThickness: 0 })
       .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
     const no = this.add.text(w / 2 + 20, h / 2 + 40, T.base.no, { ...textStyle(22, '#1b1230'), backgroundColor: '#d6c8ff', padding: { x: 16, y: 8 }, strokeThickness: 0 })
       .setOrigin(0, 0.5).setInteractive({ useHandCursor: true });
     yes.on('pointerdown', (p: Phaser.Input.Pointer) => {
       if (p.button !== 0) return;
-      this.base.resetGame();
       this.showConfirm(false);
+      this.onYes();
     });
     no.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.showConfirm(false); });
     this.buttons.set('yes', yes);
     this.buttons.set('no', no);
     this.confirm = this.add.container(0, 0, [shade, panel, ask, yes, no]).setDepth(20).setVisible(false);
+    this.confirmAsk = ask;
+    this.confirmYes = yes;
+  }
+
+  /** Abfrage mit Ja und Abbrechen. */
+  private ask(text: string, yes: string, bg: string, onYes: () => void) {
+    this.confirmAsk.setText(text);
+    this.confirmYes.setText(yes).setBackgroundColor(bg);
+    this.onYes = onYes;
+    this.showConfirm(true);
   }
 
   private showConfirm(on: boolean) {

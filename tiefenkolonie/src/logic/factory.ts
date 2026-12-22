@@ -1,4 +1,4 @@
-import { type BaseMap, type OreKind, isBuildable, oreAt } from './baseMap';
+import { type BaseMap, type OreKind, type ZoneId, ZONES, inMap, isBuildable, oreAt, tileIndex, zoneAt } from './baseMap';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
@@ -99,7 +99,8 @@ export function mineOre(f: Factory, b: Building): OreKind {
   return kupfer > eisen ? 'kupfer' : 'eisen';
 }
 
-export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'belegt' | 'keinErz' | 'zuTeuer' };
+export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' };
+export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
 
 export class Factory {
   readonly map: BaseMap;
@@ -107,6 +108,8 @@ export class Factory {
   tickCount = 0;
   tiers: Record<GearKind, number> = { waffe: 1, ruestung: 1 };
   pots: Record<GearKind, number> = { waffe: 0, ruestung: 0 };
+  /** Freigekaufte Gebiete. */
+  unlocked = new Set<ZoneId>();
   onChange?: () => void;
   protected grid: Int32Array;
   protected byId = new Map<number, Building>();
@@ -124,8 +127,8 @@ export class Factory {
   }
 
   at(x: number, y: number): Building | undefined {
-    if (x < 0 || y < 0 || x >= this.map.w || y >= this.map.h) return undefined;
-    const id = this.grid[y * this.map.w + x];
+    if (!inMap(this.map, x, y)) return undefined;
+    const id = this.grid[tileIndex(this.map, x, y)];
     return id ? this.byId.get(id) : undefined;
   }
 
@@ -137,8 +140,11 @@ export class Factory {
     const s = BUILD[kind].size;
     let ore = false;
     for (let dy = 0; dy < s; dy++) {
+      for (let dx = 0; dx < s; dx++) if (!isBuildable(this.map, x + dx, y + dy)) return { ok: false, reason: 'rand' };
+    }
+    for (let dy = 0; dy < s; dy++) {
       for (let dx = 0; dx < s; dx++) {
-        if (!isBuildable(this.map, x + dx, y + dy)) return { ok: false, reason: 'rand' };
+        if (!this.isOpen(x + dx, y + dy)) return { ok: false, reason: 'gesperrt' };
         if (this.at(x + dx, y + dy)) return { ok: false, reason: 'belegt' };
         if (oreAt(this.map, x + dx, y + dy)) ore = true;
       }
@@ -148,6 +154,37 @@ export class Factory {
       if (this.stock[k] < n) return { ok: false, reason: 'zuTeuer' };
     }
     return { ok: true };
+  }
+
+  isUnlocked(id: ZoneId): boolean {
+    return this.unlocked.has(id);
+  }
+
+  /** Bebaubar und nicht in einem gesperrten Gebiet. */
+  isOpen(x: number, y: number): boolean {
+    if (!isBuildable(this.map, x, y)) return false;
+    const z = zoneAt(this.map, x, y);
+    return !z || this.unlocked.has(z.id);
+  }
+
+  /** Kann das Gebiet jetzt gekauft werden? */
+  zoneStatus(id: ZoneId): ZoneCheck {
+    const z = ZONES.find((q) => q.id === id)!;
+    if (this.unlocked.has(id)) return { ok: false, reason: 'schonFrei' };
+    if (z.needs.length && !z.needs.some((n) => this.unlocked.has(n))) return { ok: false, reason: 'erstNachbar' };
+    if (this.stock[z.cost.item] < z.cost.n) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Kauft ein Gebiet mit Erz aus dem Lager frei. */
+  buyZone(id: ZoneId): ZoneCheck {
+    const c = this.zoneStatus(id);
+    if (!c.ok) return c;
+    const z = ZONES.find((q) => q.id === id)!;
+    this.stock[z.cost.item] -= z.cost.n;
+    this.unlocked.add(id);
+    this.onChange?.();
+    return c;
   }
 
   place(kind: Kind, x: number, y: number, dir: Dir): PlaceCheck & { id?: number } {
@@ -350,7 +387,7 @@ export class Factory {
 
   protected forEachTile(b: Building, fn: (index: number) => void) {
     for (let dy = 0; dy < b.size; dy++) {
-      for (let dx = 0; dx < b.size; dx++) fn((b.y + dy) * this.map.w + b.x + dx);
+      for (let dx = 0; dx < b.size; dx++) fn(tileIndex(this.map, b.x + dx, b.y + dy));
     }
   }
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createBaseMap } from '../src/logic/baseMap';
+import { createBaseMap, tileIndex } from '../src/logic/baseMap';
 import { Factory, mineOre, type Dir, type Stock } from '../src/logic/factory';
 
 const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0 };
@@ -30,8 +30,8 @@ describe('Maschinen', () => {
     g.place('mine', 37, 9, 0); // steht zur Hälfte auf Kupfer (x 38), Rest ohne Erz
     expect(mineOre(g, g.at(37, 9)!)).toBe('kupfer');
     const map = createBaseMap();
-    map.ore[9 * map.w + 10] = 'eisen';
-    map.ore[9 * map.w + 11] = 'kupfer';
+    map.ore[tileIndex(map, 10, 9)] = 'eisen';
+    map.ore[tileIndex(map, 11, 9)] = 'kupfer';
     const h = new Factory(map, RICH);
     h.place('mine', 10, 9, 0);
     expect(mineOre(h, h.at(10, 9)!)).toBe('eisen');

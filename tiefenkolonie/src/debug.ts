@@ -213,6 +213,12 @@ export function installTestHook(game: Phaser.Game) {
       kindAt(x: number, y: number) {
         return host().factory.at(x, y)?.kind ?? null;
       },
+      zones() {
+        return { unlocked: [...host().factory.unlocked], views: base().lockedViews() };
+      },
+      hoverText() {
+        return (sm.getScene('basehud') as BaseHudScene).hoverShown();
+      },
     },
     mapInfo() {
       const m = run().map;

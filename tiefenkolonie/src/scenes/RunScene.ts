@@ -15,6 +15,7 @@ import { host } from './host';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
 import { applySkills, isLayerUnlocked, startUpgrades } from '../logic/skills';
+import { droneSlot } from '../logic/droneOrbit';
 import { applyUpgrade, volleyOffsets, droneCount, grenadeRadius, grenadesPerThrow, shotsPerVolley, type UpgradeId } from '../logic/upgrades';
 import { T } from '../texts/de';
 import { COLORS } from './style';
@@ -389,8 +390,8 @@ export class RunScene extends Phaser.Scene {
   private updateDrones(deltaMs: number) {
     const D = BALANCE.drone;
     this.drones.forEach((d, i) => {
-      const side = i % 2 ? 1 : -1;
-      const tx = this.player.x + side * 34, ty = this.player.y - 30 + Math.sin(this.time.now / 300 + i) * 4;
+      const slot = droneSlot(i, this.drones.length, this.time.now);
+      const tx = this.player.x + slot.x, ty = this.player.y + slot.y;
       d.img.x += (tx - d.img.x) * 0.12;
       d.img.y += (ty - d.img.y) * 0.12;
       d.cooldown -= deltaMs;
