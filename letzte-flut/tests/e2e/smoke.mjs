@@ -207,6 +207,42 @@ try {
   await page.click('text=Zum Menü');
   check(await page.isVisible('text=Enden gesehen: 2 von 2'), 'Beide Enden sind gemerkt');
   await shot('17-menue');
+  // Missionen: Auswahl, Leuchtturm bis zum Morgen halten, Koffer suchen, neu laden.
+  await page.click('text=/^Missionen/');
+  check(await page.isVisible('text=Nachtschicht im Leuchtturm') && (await page.locator('.missionen .stufen').count()) === 6, 'Sechs Missionen stehen zur Wahl');
+  await shot('28-missionen');
+  const mission = (name, level) => page.locator('.missionen section', { hasText: name }).locator('button').nth(level).click();
+  await mission('Nachtschicht im Leuchtturm', 0);
+  await page.waitForTimeout(500);
+  check(await S(() => window.spiel.game.mission.id === 'light' && window.spiel.game.buildings[0].kind === 'tower'), 'Mission am Leuchtturm startet');
+  check(!(await page.isVisible('.platz[aria-label="Bootsgerüst"]')), 'Am Leuchtturm gibt es kein Boot zu bauen');
+  await shot('29-leuchtturm');
+  await S(() => { const g = window.spiel.game, d = window.spiel.world.island.def; g.time = d.daySeconds + 25; g.spawned = 99; g.crabs = []; g.crabs.push({ id: 81, kind: 'crab', x: g.player.x + 4, y: g.player.y + 1, hp: 32, biteAt: 0, angle: 3, hurtAt: -9, leaving: false }); });
+  await page.waitForTimeout(500);
+  await shot('30-leuchtturm-nacht');
+  await S(() => { const g = window.spiel.game, d = window.spiel.world.island.def; g.time = d.waves.length * (d.daySeconds + d.nightSeconds) - 0.3; g.spawned = 99; g.crabs = []; });
+  await page.waitForSelector('text=Auftrag erledigt!');
+  check(await page.isVisible('text=Nebensaison geschafft!'), 'Leuchtturm gehalten');
+  check(await page.isVisible('text=/Aushilfskraft/'), 'Erste Mission gibt einen Erfolg');
+  await shot('31-mission-geschafft');
+  await page.click('text=Andere Mission');
+  await mission('Verlorenes Gepäck', 2);
+  await page.waitForTimeout(300);
+  await S(() => { const g = window.spiel.game, o = g.objects.find((q) => q.holds === 'luggage'); g.player.x = o.tx + 0.5; g.player.y = o.ty + 1.4; });
+  await page.waitForTimeout(300);
+  await shot('32-koffer');
+  await page.keyboard.press('e');
+  await page.waitForTimeout(200);
+  check(await page.isVisible('text=Koffer gefunden: 1 von 14'), 'Koffer zählt');
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.click('text=/^Missionen/');
+  await page.click('text=Weiter: Verlorenes Gepäck');
+  check(await S(() => window.spiel.game.mission.found === 1), 'Mission nach dem Neuladen fortgesetzt');
+  await S(() => { const g = window.spiel.game; g.objects = g.objects.filter((o) => o.holds !== 'luggage'); });
+  await page.waitForSelector('text=Auftrag gescheitert');
+  check(await page.isVisible('text=Das Meer hat zu viele Koffer geholt.'), 'Zu viele Koffer verloren');
+  await page.click('text=Zum Menü');
   // Endlos-Urlaub: starten, entkommen, neu laden, untergehen.
   await page.click('text=Endlos-Urlaub');
   check(await page.isVisible('text=Noch kein Rekord.'), 'Endlos-Urlaub ist nach dem Ende frei');
@@ -241,7 +277,7 @@ try {
   await page.click('text=Zum Menü');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 17 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 20 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');
@@ -278,6 +314,12 @@ try {
   await page.click('text=Zum Menü');
   await page.click('text=Das Ende noch einmal');
   check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende lässt sich noch einmal ansehen');
+  // Der Boden als Shader läuft auch ohne Grafikkarte, nur langsam. Hier zählt, dass er sich übersetzen lässt.
+  await page.setViewportSize({ width: 640, height: 360 });
+  await page.goto('http://localhost:4199/?test=1&seed=42&boden=shader');
+  await page.waitForTimeout(500);
+  check(await S(() => window.spiel.shader), 'Der Boden wird als Shader gezeichnet');
+  await shot('33-shader');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

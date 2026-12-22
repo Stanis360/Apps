@@ -638,8 +638,9 @@ export function inked(c: Ctx, x: number, y: number, unit: number, reach: number,
   const size = Math.ceil(unit * reach * 2), w = unit * 0.028;
   ink ??= [...layer(8, 8), ...layer(8, 8)] as [HTMLCanvasElement, Ctx, HTMLCanvasElement, Ctx];
   const [a, ac, b, bc] = ink;
-  if (a.width < size) for (const q of [a, b]) q.width = q.height = size;
-  for (const q of [ac, bc]) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, size, size); }
+  // Rand, damit die verschobene Kontur nicht aus dem Bild läuft.
+  if (a.width < size + 8) for (const q of [a, b]) q.width = q.height = size + 8;
+  for (const q of [ac, bc]) { q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, a.width, a.height); }
   ac.save();
   ac.translate(size / 2, size * 0.72);
   paint(ac);

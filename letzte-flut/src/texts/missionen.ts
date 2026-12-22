@@ -15,7 +15,7 @@ export const MISSION: Record<MissionId, { name: string; goal: (need: number, nig
   },
   rush: {
     name: 'Sofortabreise',
-    goal: () => 'Bau mit bloßen Händen ein Boot und leg ab, bevor die erste Flut alles verschluckt.',
+    goal: () => 'Fang mit nichts an, bau ein Boot und leg ab, bevor die erste Flut alles verschluckt.',
     hud: () => 'Bau das Boot und leg ab, bevor die Flut alles holt.',
     tip: 'Wrackteile brauchst du diesmal nicht. Eine Steinaxt lohnt sich zuerst.',
     won: 'Du bist weg, und die Insel auch. Das nennt man pünktlich.',
@@ -34,7 +34,7 @@ export const MISSION: Record<MissionId, { name: string; goal: (need: number, nig
     goal: (need) => `Finde ${need} von 14 Koffern, bevor das Meer sie holt.`,
     hud: (n, need) => `Koffer gefunden: ${n} von ${need}`,
     tip: 'Der Pfeil zeigt zum nächsten Koffer. Die am Ufer gehen zuerst unter.',
-    won: 'Alle Koffer sind da. In zwölf davon waren nur Handtücher zum Liegenreservieren.',
+    won: 'Alle Koffer sind da. In fast allen waren nur Handtücher zum Liegenreservieren.',
     letter: { from: 'buero', title: 'Ihr Gepäck ist angekommen', text: 'Nur nicht an einem Stück und nicht bei Ihnen. Es liegt im Umkreis von zwei Kilometern verteilt. Unsere Gepäckausgabe ist sehr naturnah.', sign: TEAM },
   },
   frogs: {

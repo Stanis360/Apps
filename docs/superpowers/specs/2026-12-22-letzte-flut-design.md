@@ -63,6 +63,12 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - Rückmeldung zur Strandinsel: Man wartet viel zu lange, bis man fertig werden kann. Entweder mehr Gegner oder schneller fertig.
 - Umgesetzt wurde beides: Flut selbst rufen (N), Nacht endet mit dem letzten Angreifer, alle Tage und Nächte kürzer, Angreifer kommen dichter, am Strand 12/24/36 statt 8/15/24. Die Zeiten weiter oben sind damit überholt.
 
+## Nachtschicht (Auftrag von Stanis am 2026-12-22: Grafik und Texturen schöner, Spiel nach eigenem Ermessen erweitern)
+- **Grafik:** Boden, Wasser und Lava als Shader, alle Zeichnungen mit Kontur, Laub, Licht und Schlagschatten, dazu Bodenschmuck, Wind, Möwen, Schmetterlinge und Glühwürmchen. Rückfall auf gemalten Boden, wenn der Rechner zu langsam ist.
+- **Missionen:** sechs Aufträge in drei Schwierigkeiten (Nebensaison, Hauptsaison, Schulferien), mit fester Ausgangslage und eigenem Ziel. Nachweislich alle schaffbar. Die drei am Strand sind sofort frei, die anderen mit ihrer Insel.
+- **Belohnung:** drei neue Erfolge mit Hoteluniform, Leuchtturmhut und Regenbogenfeuer.
+- Auswahl, Zahlen und Texte sind Vorschläge von Claude, noch ohne Rückmeldung.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

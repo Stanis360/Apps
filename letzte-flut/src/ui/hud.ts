@@ -276,7 +276,8 @@ export class Hud {
         else {
           key = 'E';
           const cost = act.kind === 'leak' ? BOAT_LEAK : 'cost' in act ? act.cost : null;
-          text = PROMPT[act.kind] + (cost ? ` (${list(cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})` : '');
+          const bag = act.kind === 'chest' && g.objects.some((o) => o.id === act.id && o.holds === 'luggage');
+          text = (bag ? PROMPT.luggage : PROMPT[act.kind]) + (cost ? ` (${list(cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})` : '');
           if (cost) bad = !canPay(g, cost);
         }
       }

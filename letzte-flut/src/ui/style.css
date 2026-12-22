@@ -166,3 +166,4 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 .stufen .fertig small { color: var(--sonne); font-weight: 700; }
 #ziel-tipp { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--matt); }
 #ziel-tipp:empty { display: none; }
+#tafel .brief h3 { margin: 0 0 5px; font-size: 23px; line-height: 1.05; color: inherit; }

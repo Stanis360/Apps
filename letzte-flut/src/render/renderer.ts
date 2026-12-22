@@ -37,6 +37,7 @@ export class Renderer {
   private hurtFlash = 0;
   private wobble = new Map<string, number>();
   private smokeAt = 0;
+  get shader() { return !!this.ground; }
   cam = { x: MAP / 2, y: MAP / 2 };
   unit = 48;
   look: Look = DEFAULT_LOOK;
@@ -420,13 +421,13 @@ export class Renderer {
     const tower = g.buildings.find((b) => b.kind === 'tower'), turn = performance.now() / 2600;
     if (tower) {
       hole(tower.tx + 1, tower.ty + 1, 6, 0.8);
-      this.beam(d, X(tower.tx + 1) * k, Y(tower.ty - 2.1) * k, this.unit * k, turn, 'rgba(0,0,0,.75)');
+      this.beam(d, X(tower.tx + 1) * k, Y(tower.ty - 2.1) * k, this.unit * k, turn, 'rgba(0,0,0,.3)');
     }
     if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
     c.drawImage(this.dark, 0, 0, W, H);
     if (tower) {
       c.globalCompositeOperation = 'lighter';
-      this.beam(c, X(tower.tx + 1), Y(tower.ty - 2.1), this.unit, turn, `rgba(255,232,160,${0.3 * dusk})`);
+      this.beam(c, X(tower.tx + 1), Y(tower.ty - 2.1), this.unit, turn, `rgba(255,232,160,${0.1 * dusk})`);
       c.globalCompositeOperation = 'source-over';
     }
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
@@ -449,7 +450,8 @@ export class Renderer {
       const grad = c.createRadialGradient(x, y, unit * 0.3, x, y, far);
       grad.addColorStop(0, color); grad.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'));
       c.fillStyle = grad;
-      c.beginPath(); c.moveTo(x, y - unit * 0.3); c.lineTo(...end(a - 0.13)); c.lineTo(...end(a + 0.13)); c.lineTo(x, y + unit * 0.3); c.fill();
+      // Mehrere Kegel übereinander geben weiche Ränder.
+      for (const w of [0.17, 0.12, 0.07]) { c.beginPath(); c.moveTo(x, y - unit * w * 2); c.lineTo(...end(a - w)); c.lineTo(...end(a + w)); c.lineTo(x, y + unit * w * 2); c.fill(); }
     }
   }
 

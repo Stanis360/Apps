@@ -57,7 +57,7 @@ vec3 ground(vec2 q, float h, vec2 slope, out vec3 glow) {
   float joint = N(bent * .085).a, small = N(bent * .23 + .4).a;
   vec3 rock = mix(rockA, rockB, big.b * .35 + mid.r * .65);
   rock *= .84 + band(.0, .22, joint) * .2 + (grain.b - .5) * .13 + (fine.r - .5) * .2;
-  rock *= 1. - .34 * (1. - band(.02, .09, joint)) - .14 * (1. - band(.02, .1, small));
+  rock *= 1. - mix(.22, .34, ember) * (1. - band(.02, .09, joint)) - .14 * (1. - band(.02, .1, small));
 
   float a = band(steps.x - .05, steps.x + .07, h + ragged * .62);
   float b = band(steps.y - .12, steps.y + .16, h + ragged * 1.1);

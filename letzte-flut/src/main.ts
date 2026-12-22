@@ -342,7 +342,7 @@ requestAnimationFrame(frame);
 if (params.has('test')) {
   Object.assign(window, {
     spiel: {
-      get game() { return game; }, get world() { return world; }, get mode() { return mode; },
+      get game() { return game; }, get world() { return world; }, get mode() { return mode; }, get shader() { return renderer.shader; },
       skip(seconds: number) { for (let t = 0; t < seconds && mode === 'play'; t += STEP) handle(update(game, world, { dx: 0, dy: 0, swing: false, aim: null }, STEP)); },
       screen(x: number, y: number) { const o = renderer.toWorld(0, 0), k = innerWidth / canvas.width * renderer.unit; return { x: (x - o.x) * k, y: (y - o.y) * k }; },
     },

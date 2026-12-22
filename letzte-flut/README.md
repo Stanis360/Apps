@@ -2,7 +2,7 @@
 
 Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel, das Meer steigt jede Nacht. Bau ein Boot, bevor nach der letzten Nacht alles unter Wasser steht. Konzept: `docs/superpowers/specs/2026-12-22-letzte-flut-design.md`.
 
-**Stand: drei Inseln bis zum Festland.** Strand (drei Nächte, höchstens 9,5 Minuten), Dschungel (vier Nächte, höchstens 14,5 Minuten) und Vulkan (fünf Nächte, höchstens 19 Minuten). Jede Insel ist zufällig.
+**Stand: drei Inseln bis zum Festland.** Strand (drei Nächte, höchstens 9,5 Minuten), Dschungel (vier Nächte, höchstens 14,5 Minuten) und Vulkan (fünf Nächte, höchstens 19 Minuten). Jede Insel ist zufällig. Dazu kommen Missionen und der Endlos-Urlaub.
 
 ## Steuerung
 
@@ -44,10 +44,31 @@ Wird nach dem Ende der Geschichte im Menü freigeschaltet und hat einen eigenen 
 - Werkzeug und Baupläne kommen mit. Wer untergeht, beendet den Urlaub. Der Rekord zählt zuerst Nächte, dann Inseln.
 - Regeln dazu: `src/logic/endless.ts`.
 
+## Missionen
+
+Sechs kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die drei am Strand also sofort.
+
+| Mission | Insel | Ziel |
+|---|---|---|
+| Nachtschicht im Leuchtturm | Strand | den Turm drei Nächte halten |
+| Sofortabreise | Strand | ein Boot bauen, bevor die erste Flut alles verschluckt |
+| Bitte nicht hauen | Strand | überleben, ohne einen Angreifer zu besiegen |
+| Verlorenes Gepäck | Dschungel | Koffer finden, bevor das Meer sie holt |
+| Froschkonzert | Dschungel | eine Zahl Angreifer besiegen |
+| Souvenirs vom Vulkan | Vulkan | Obsidian sammeln, während es Lava regnet |
+
+- Zahlen und Regeln: `src/logic/missions.ts`, Texte: `src/texts/missionen.ts`. Eigener Spielstand.
+- Ein Test lässt den automatischen Spieler jede Mission in jeder Schwierigkeit gewinnen.
+
+## Grafik
+
+- Boden, Wasser und Lava zeichnet ein Shader (`src/render/ground.ts`) aus der Höhenkarte. Ohne Grafikkarte oder auf zu langsamen Rechnern springt das Spiel von selbst auf den gemalten Boden (`terrain.ts`, `water.ts`) zurück. `?boden=shader` erzwingt den Shader.
+- Alles andere wird einmal gezeichnet und gemerkt (`sprites.ts`). Kontur, Licht und Schatten kommen für alle Bilder aus derselben Funktion. Zierde am Boden: `decor.ts`.
+
 ## Erfolge und Aussehen
 
-- 17 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
-- 13 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
+- 20 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 16 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.
 
@@ -62,4 +83,4 @@ npm run build:artifact  # alles in einer Datei: dist-artifact/index.html
 ```
 
 Regeln ohne Browser: `src/logic/` (alle Zahlen in `balance.ts`, Inseln in `islands.ts`). Darstellung: `src/render/`. Anzeigen: `src/ui/`. Texte: `src/texts/de.ts`, Briefe und Enden: `src/texts/briefe.ts`.
-Nach einem Umbau des Spielstands die Nummer am Ende von `GAME_KEY` in `save.ts` erhöhen.
+Nach einem Umbau des Spielstands die Nummer am Ende der Schlüssel in `KEYS` in `save.ts` erhöhen.

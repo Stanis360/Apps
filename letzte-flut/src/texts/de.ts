@@ -80,7 +80,7 @@ export const TEXT = {
   boatLow: (n: number) => `Achtung: Dieser Platz steht nach Nacht ${n} unter Wasser.`,
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', deliver: 'Material einbauen', sail: 'Ablegen', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {
