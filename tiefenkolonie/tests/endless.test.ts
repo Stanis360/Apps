@@ -60,7 +60,7 @@ test('Rekorde: nur tiefer zählt, je Klasse und Schicht getrennt', () => {
   expect(recordDepth(r, 'tank', 2, 3)).toBe(true);
   expect(recordDepth(r, 'tank', 2, 3)).toBe(false);
   expect(recordDepth(r, 'tank', 2, 2)).toBe(false);
-  expect(r.tank).toEqual({ 1: 0, 2: 3, 3: 0 });
+  expect(r.tank).toEqual({ 1: 0, 2: 3, 3: 0, 4: 0, 5: 0 });
   expect(r.soldat[2]).toBe(0);
 });
 
@@ -72,7 +72,7 @@ test('Rekorde laden, Kaputtes wird 0', () => {
   expect(loadRecords(s)).toEqual(r);
   expect(loadRecords(mem({ [ENDLESS_KEY]: '{kaputt' }))).toEqual(emptyRecords());
   expect(loadRecords(mem({ [ENDLESS_KEY]: '{"tank":{"1":-2,"2":"x"},"soldat":{"1":4}}' })).soldat[1]).toBe(4);
-  expect(loadRecords(mem({ [ENDLESS_KEY]: '{"tank":{"1":-2,"2":"x"}}' })).tank).toEqual({ 1: 0, 2: 0, 3: 0 });
+  expect(loadRecords(mem({ [ENDLESS_KEY]: '{"tank":{"1":-2,"2":"x"}}' })).tank).toEqual({ 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 });
   expect(loadRecords(null)).toEqual(emptyRecords());
 });
 

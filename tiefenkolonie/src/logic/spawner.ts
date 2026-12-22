@@ -18,6 +18,8 @@ export class Spawner {
   private acc = 0;
   private bossSpawned = false;
   private swarmMs = 0;
+  /** Faktor auf die Wellen: im Urnest kleiner, wenn Nester zerstört sind. */
+  waves = 1;
 
   /** from: Stelle des Einsatzes (0 … 1), bei der die Wellen beginnen; bosses: kommen gemeinsam am Ende. */
   constructor(
@@ -40,7 +42,7 @@ export class Spawner {
     this.acc += dtMs;
     while (this.acc >= wave.intervalMs) {
       this.acc -= wave.intervalMs;
-      for (let i = 0; i < wave.perSpawn * L.spawnMult && room > 0; i++, room--) {
+      for (let i = 0; i < wave.perSpawn * L.spawnMult * this.waves && room > 0; i++, room--) {
         if (p >= L.panzerFrom && this.rng() < L.panzerShare) out.push('panzerkaefer');
         else out.push(this.extra(p) ?? (this.rng() < wave.spuckerChance ? 'spucker' : 'schwaermer'));
       }

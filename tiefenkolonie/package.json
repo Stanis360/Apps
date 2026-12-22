@@ -15,11 +15,14 @@
     "smoke:zaehmer": "node tests/e2e/zaehmer.mjs",
     "smoke:brenner": "node tests/e2e/brenner.mjs",
     "smoke:glut": "node tests/e2e/glut.mjs",
+    "smoke:magnet": "node tests/e2e/magnet.mjs",
+    "smoke:urnest": "node tests/e2e/urnest.mjs",
     "smoke:blitz": "node tests/e2e/blitzwerfer.mjs",
     "smoke:strom": "node tests/e2e/strom.mjs",
     "smoke:touch": "node tests/e2e/touch.mjs",
     "smoke:bohrer": "node tests/e2e/bohrer.mjs",
     "smoke:ofen": "node tests/e2e/glutofen.mjs",
+    "smoke:verteilen": "node tests/e2e/verteilen.mjs",
     "build:artifact": "vite build -c vite.artifact.config.ts"
   },
   "dependencies": {

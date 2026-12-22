@@ -113,8 +113,8 @@ describe('Spielstand Version 2', () => {
     const f = chain();
     f.stock.leuchterz = 6;
     const data = JSON.parse(JSON.stringify(serialize(f)));
-    expect(data.v).toBe(10);
-    expect(SAVE_VERSION).toBe(10);
+    expect(data.v).toBe(12);
+    expect(SAVE_VERSION).toBe(12);
     expect(deserialize(createBaseMap(), data)!.stock.leuchterz).toBe(6);
     const { leuchterz: _l, ...stock2 } = data.stock;
     const v2 = { ...data, v: 2, stock: stock2 };
@@ -153,7 +153,7 @@ describe('Spielstand Version 2', () => {
     const map = createBaseMap();
     const good = serialize(chain());
     expect(deserialize(map, { ...good, tiers: { waffe: 0, ruestung: 1 } })).toBeNull();
-    expect(deserialize(map, { ...good, tiers: { waffe: 1, ruestung: 8 } })).toBeNull();
+    expect(deserialize(map, { ...good, tiers: { waffe: 1, ruestung: 10 } })).toBeNull();
     expect(deserialize(map, { ...good, pots: { waffe: -1, ruestung: 0 } })).toBeNull();
     expect(deserialize(map, { ...good, tiers: undefined })).toBeNull();
   });

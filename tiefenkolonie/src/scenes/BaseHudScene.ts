@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, UNCAPPED, coreCost, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { BUILD, UNCAPPED, coreCost, MAX_STORAGE_TIER, FORGES, storageCap, storageSteelCost, storageUpgradeCost, type GearKind, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, tappable, textStyle } from './style';
 import { isTouch } from '../logic/touch';
@@ -9,23 +9,45 @@ import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
 import { DRILL_KINDS, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { GLUTOFEN, isGlutofenUnlocked } from '../logic/glutofen';
+import { bootsCost, isMontagewerkUnlocked } from '../logic/montagewerk';
+import { isRoboterwerkUnlocked, robotCost } from '../logic/roboterwerk';
 
-const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein'];
+const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil', 'bernstein'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
-const LATER: StockItem[] = ['stahl', 'glutstein'];
+const LATER: StockItem[] = ['stahl', 'glutstein', 'magneterz', 'bauteil', 'bernstein'];
 /** Gebäude, die ein Boss freischaltet und die es nur einmal gibt: Knöpfe rechts oben statt in der Bauleiste. */
-export type BossKind = DrillKind | 'glutofen';
-const BOSS_KINDS: BossKind[] = ['glutofen', ...DRILL_KINDS];
-const isUnlocked = (kind: BossKind) => (kind === 'glutofen' ? isGlutofenUnlocked(host().progress) : isDrillUnlocked(host().progress, kind));
+export type BossKind = DrillKind | 'glutofen' | 'montagewerk' | 'roboterwerk';
+const BOSS_KINDS: BossKind[] = ['glutofen', 'montagewerk', 'roboterwerk', ...DRILL_KINDS];
+const isUnlocked = (kind: BossKind) => {
+  const p = host().progress;
+  return kind === 'glutofen' ? isGlutofenUnlocked(p) : kind === 'montagewerk' ? isMontagewerkUnlocked(p) : kind === 'roboterwerk' ? isRoboterwerkUnlocked(p) : isDrillUnlocked(p, kind);
+};
 const DRILL_W = 380, DRILL_H = 56;
 /** Werkzeug-Knöpfe am Handy, links über der Bauleiste. */
 const TOOL_W = 150, TOOL_H = 68;
+/** Auswahl „Kristallerz verteilen“. */
+const SPEND_W = 860, SPEND_ROW = 66, SPEND_HEAD = 104;
+const SPEND_ZONES = ZONES.filter((z) => z.cost.item === 'kristallerz');
 const CARD_W = 118, CARD_H = 84, CARD_GAP = 6;
+
+/** Eine Möglichkeit, Kristallerz auszugeben. */
+interface SpendRow {
+  id: string;
+  /** Gibt es gerade nichts zu kaufen, fällt die Zeile weg. */
+  shown: () => boolean;
+  name: () => string;
+  /** Was fehlt; leer, wenn es geht. */
+  problem: () => string;
+  cost: () => string;
+  ask: () => void;
+}
 
 /** Leisten über der Basis: Lagerbestand, Knöpfe, Bauleiste, Hinweise, Info und Abfrage. */
 export class BaseHudScene extends Phaser.Scene {
   private base!: BaseScene;
   private gearText!: Phaser.GameObjects.Text;
+  /** Oben ist kein Platz mehr: die Ausrüstung steht unter der Leiste neben dem Strom. */
+  private gearBelow = false;
   private stockTexts = new Map<StockItem, Phaser.GameObjects.Text>();
   private stockIcons = new Map<StockItem, Phaser.GameObjects.Image>();
   private cards: { kind: Kind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
@@ -40,6 +62,13 @@ export class BaseHudScene extends Phaser.Scene {
   private confirmAsk!: Phaser.GameObjects.Text;
   private confirmYes!: Phaser.GameObjects.Text;
   private onYes: () => void = () => {};
+  private spendButton!: Phaser.GameObjects.Text;
+  private spend!: Phaser.GameObjects.Container;
+  private spendBack!: Phaser.GameObjects.Graphics;
+  private spendTitle!: Phaser.GameObjects.Text;
+  private spendHave!: Phaser.GameObjects.Text;
+  private spendClose!: Phaser.GameObjects.Text;
+  private spendRows: { row: SpendRow; name: Phaser.GameObjects.Text; info: Phaser.GameObjects.Text; use: Phaser.GameObjects.Text }[] = [];
 
   constructor() { super('basehud'); }
 
@@ -101,7 +130,7 @@ export class BaseHudScene extends Phaser.Scene {
       this.cards.push({ kind, g, c });
     });
 
-    // Glutofen und Bohrer: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
+    // Glutofen, Montagewerk und Bohrer: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
     for (const kind of BOSS_KINDS) {
       const c = this.add.container(w - 14 - DRILL_W / 2, 0).setVisible(false);
       const g = this.add.graphics();
@@ -122,6 +151,10 @@ export class BaseHudScene extends Phaser.Scene {
     this.hintText = this.add.text(w / 2, h - HUD_BOTTOM - 40, '', textStyle(24)).setOrigin(0.5).setAlpha(0);
     this.hoverText = this.add.text(0, 0, '', { ...textStyle(isTouch() ? 20 : 16), backgroundColor: '#1b1230e6', padding: { x: 10, y: 8 }, lineSpacing: 4, strokeThickness: 0, wordWrap: { width: 480 } })
       .setVisible(false).setDepth(10);
+    this.spendButton = this.add.text(14, 0, '', { ...textStyle(18), backgroundColor: '#4a2f66', padding: { x: 12, y: 8 }, strokeThickness: 0 });
+    this.spendButton.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0 && !this.base.inputLocked) this.showSpend(true); });
+    this.buttons.set('spend', this.spendButton);
+    this.buildSpend(w, h);
     this.buildConfirm(w, h);
 
     const onStock = (s: Stock) => this.drawStock(s);
@@ -161,6 +194,20 @@ export class BaseHudScene extends Phaser.Scene {
       if (b) this.ask(T.base.oven.ask(GLUTOFEN.load, f.stock.glutstein, b.fuel, GLUTOFEN.max), T.base.oven.yes, '#2e8b57', () => this.base.addFuel(x, y));
     };
     ev.on('askFuel', onAskFuel);
+    const onAskBoots = () => {
+      const n = this.base.factory.boots;
+      this.ask(T.base.boots.ask(n + 1, bootsCost(n)!), T.base.boots.yes, '#2e8b57', () => this.base.buyBoots());
+    };
+    ev.on('askBoots', onAskBoots);
+    const onAskRobot = () => {
+      const n = this.base.factory.robot, c = robotCost(n)!;
+      this.ask(T.base.robot.ask(n + 1, c.bauteil, c.bernstein, T.base.robot.skill[n + 1]), T.base.robot.yes, '#2e8b57', () => this.base.buyRobot());
+    };
+    ev.on('askRobot', onAskRobot);
+    const onAskTier = (g: GearKind) => {
+      this.ask(T.base.buyTier.ask(T.base.gear[g], this.base.factory.tiers[g] + 1, this.base.forgePrice(g)!.cost), T.base.buyTier.yes, '#2e8b57', () => this.base.buyTier(g));
+    };
+    ev.on('askTier', onAskTier);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
@@ -170,6 +217,9 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('askStorage', onAskStorage);
       ev.off('askCore', onAskCore);
       ev.off('askFuel', onAskFuel);
+      ev.off('askBoots', onAskBoots);
+      ev.off('askRobot', onAskRobot);
+      ev.off('askTier', onAskTier);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -187,29 +237,40 @@ export class BaseHudScene extends Phaser.Scene {
     const tiers = f.tiers;
     const left = this.buttons.get('stars');
     const limit = left ? left.x - left.width - 12 : this.scale.width;
-    // erst lang, dann Ausrüstung kurz, zuletzt Bestand ohne Namen (die Symbole bleiben): nichts darf in die Knöpfe laufen
+    // erst lang, dann Ausrüstung kurz, dann Bestand ohne Namen (die Symbole bleiben), Ausrüstung unter die Leiste, zuletzt ohne Grenze: nichts darf in die Knöpfe laufen
     const gearLong = `${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`;
     const gearShort = `${T.base.gear.waffe} ${tiers.waffe} · ${T.base.gear.ruestung} ${tiers.ruestung}`;
-    for (const [names, gear] of [[true, gearLong], [true, gearShort], [false, gearShort]] as [boolean, string][]) {
+    const steps: { names?: boolean; gear: string; below?: boolean; short?: boolean }[] = [{ names: true, gear: gearLong }, { names: true, gear: gearShort }, { gear: gearShort }, { gear: gearLong, below: true }, { gear: gearLong, below: true, short: true }];
+    for (const { names, gear, below, short } of steps) {
       let x = 24;
       for (const item of STOCK_SHOWN) {
         const t = this.stockTexts.get(item)!;
-        // Glutstein erst zeigen, wenn es welchen gibt: der Platz oben ist knapp
+        // Seltenes erst zeigen, wenn es welches gibt: der Platz oben ist knapp
         const shown = !LATER.includes(item) || s[item] > 0 || (item === 'stahl' && f.isUnlocked('west'));
         t.setVisible(shown);
         this.stockIcons.get(item)!.setVisible(shown);
         if (!shown) continue;
         const capped = !UNCAPPED.includes(item);
-        const num = capped ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
+        const num = capped && !short ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
         this.stockIcons.get(item)!.setX(x);
         t.setText(names ? `${num} ${T.base.items[item]}` : num).setX(x + 18).setColor(capped && f.isFull(item) ? '#ff6b6b' : '#ffffff');
         x += 18 + t.width + 20;
       }
-      this.gearText.setText(gear).setX(x);
-      if (x + this.gearText.width <= limit) break;
+      this.gearText.setText(gear);
+      if (below) {
+        this.gearBelow = true;
+        if (x - 20 <= limit) break;
+      } else {
+        this.gearBelow = false;
+        this.gearText.setX(x);
+        if (x + this.gearText.width <= limit) break;
+      }
     }
     // Strom: verfügbar / gebraucht, rot bei Mangel
     this.powerText.setVisible(f.hasPowerPlant()).setText(T.base.power.hud(f.powerCap, f.powerNeed)).setColor(f.powerCap < f.powerNeed ? '#ff6b6b' : '#ffe14d');
+    this.gearText.setY(this.gearBelow ? HUD_TOP + 10 : HUD_TOP / 2).setOrigin(0, this.gearBelow ? 0 : 0.5).setBackgroundColor(this.gearBelow ? '#1b1230e6' : '').setPadding(this.gearBelow ? { x: 10, y: 6 } : { x: 0, y: 0 });
+    if (this.gearBelow) this.gearText.setX(this.powerText.visible ? this.powerText.x + this.powerText.width + 10 : 14);
+    this.drawSpend();
     if (left) tappable(left.setText(T.stars.button(pendingStars(host().prestige))), HUD_TOP);
     this.drawCards();
   }
@@ -226,6 +287,8 @@ export class BaseHudScene extends Phaser.Scene {
     }
     this.drawDrills();
     this.drawTools();
+    const b = this.spendButton;
+    this.base.hudAreas.push(new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height));
   }
 
   /** Abreißen, Drehen und Fertig für den Finger (sonst Rechtsklick, R und Esc). */
@@ -285,7 +348,7 @@ export class BaseHudScene extends Phaser.Scene {
     this.base.hudAreas = areas;
   }
 
-  /** Mitte eines sichtbaren Knopfs für Glutofen oder Bohrer in Seitenkoordinaten, sonst null (für den Rauchtest). */
+  /** Mitte eines sichtbaren Knopfs für Glutofen, Montagewerk oder Bohrer in Seitenkoordinaten, sonst null (für den Rauchtest). */
   drillPos(kind: BossKind) {
     const c = this.drills.find((d) => d.kind === kind)!.c;
     if (!c.visible) return null;
@@ -327,6 +390,98 @@ export class BaseHudScene extends Phaser.Scene {
     this.hoverText.setPosition(px, Math.max(HUD_TOP + 4, py));
   }
 
+  /** Alles, wofür man Kristallerz ausgeben kann. */
+  private spendList(): SpendRow[] {
+    const base = this.base, S = T.base.spend, ev = base.events, fac = () => base.factory;
+    const gear = (['waffe', 'ruestung'] as GearKind[]).map((g): SpendRow => ({
+      id: g,
+      shown: () => base.forgePrice(g) !== null,
+      name: () => `${S.next(T.base.gear[g], fac().tiers[g] + 1)} · ${T.base.gearStep[g]}`,
+      problem: () => (fac().has(FORGES[g].kind) ? (base.forgePrice(g)!.missing && S.short(base.forgePrice(g)!.missing)) : S.needForge(T.base.names[FORGES[g].kind])),
+      cost: () => base.forgePrice(g)!.cost,
+      ask: () => ev.emit('askTier', g),
+    }));
+    const store: SpendRow = {
+      id: 'lager',
+      shown: () => fac().storageTier < MAX_STORAGE_TIER,
+      name: () => `${S.next(T.base.names.lager, fac().storageTier + 1)} · ${S.storage(storageCap(fac().storageTier + 1))}`,
+      problem: () => {
+        const f = fac(), p = T.base.price([[storageUpgradeCost(f.storageTier)! - f.stock.kristallerz, T.base.items.kristallerz], [storageSteelCost(f.storageTier) - f.stock.stahl, T.base.items.stahl]]);
+        return p && S.short(p);
+      },
+      cost: () => T.base.price([[storageUpgradeCost(fac().storageTier)!, T.base.items.kristallerz], [storageSteelCost(fac().storageTier), T.base.items.stahl]]),
+      ask: () => ev.emit('askStorage'),
+    };
+    const zones = SPEND_ZONES.map((z): SpendRow => ({
+      id: z.id,
+      shown: () => !fac().isUnlocked(z.id),
+      name: () => `${S.zone(T.base.zone.names[z.id])} · ${T.base.zone.label[z.content ?? 'leer'].replace('+ ', '')}`,
+      problem: () => { const n = z.cost.n - fac().stock.kristallerz; return n > 0 ? S.short(T.base.price([[n, T.base.items.kristallerz]])) : ''; },
+      cost: () => T.base.price([[z.cost.n, T.base.items.kristallerz]]),
+      ask: () => ev.emit('askZone', z.id),
+    }));
+    return [...gear, store, ...zones];
+  }
+
+  private buildSpend(w: number, h: number) {
+    const shade = this.add.rectangle(0, 0, w, h, COLORS.ink, 0.6).setOrigin(0).setInteractive();
+    this.spendBack = this.add.graphics();
+    this.spendTitle = this.add.text(w / 2 - SPEND_W / 2 + 24, 0, T.base.spend.title, textStyle(26, '#ffe14d'));
+    this.spendHave = this.add.text(w / 2 - SPEND_W / 2 + 24, 0, '', textStyle(18));
+    this.spendClose = this.add.text(w / 2 + SPEND_W / 2 - 24, 0, T.base.spend.close, { ...textStyle(20, '#1b1230'), backgroundColor: '#d6c8ff', padding: { x: 14, y: 9 }, strokeThickness: 0 }).setOrigin(1, 0);
+    tappable(this.spendClose, 56);
+    this.spendClose.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.showSpend(false); });
+    this.buttons.set('spendClose', this.spendClose);
+    this.spend = this.add.container(0, 0, [shade, this.spendBack, this.spendTitle, this.spendHave, this.spendClose]).setDepth(15).setVisible(false);
+    this.spendRows = this.spendList().map((row) => {
+      const name = this.add.text(w / 2 - SPEND_W / 2 + 40, 0, '', textStyle(19)).setOrigin(0, 0.5);
+      const info = this.add.text(w / 2 - SPEND_W / 2 + 40, 0, '', textStyle(16)).setOrigin(0, 0.5);
+      const use = this.add.text(w / 2 + SPEND_W / 2 - 40, 0, T.base.spend.use, { ...textStyle(19), backgroundColor: '#2e8b57', padding: { x: 14, y: 9 }, strokeThickness: 0 }).setOrigin(1, 0.5);
+      tappable(use, SPEND_ROW - 6);
+      use.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) row.ask(); });
+      this.buttons.set(`spend-${row.id}`, use);
+      this.spend.add([name, info, use]);
+      return { row, name, info, use };
+    });
+    const esc = () => { if (this.confirm.visible) this.showConfirm(false); else if (this.spend.visible) this.showSpend(false); };
+    this.input.keyboard?.on('keydown-ESC', esc);
+  }
+
+  private showSpend(on: boolean) {
+    this.spend.setVisible(on);
+    this.base.inputLocked = on;
+    if (on) this.base.setSelected(null);
+    this.drawSpend();
+  }
+
+  /** Knopf links oben (gelb, sobald etwas bezahlbar ist) und die offene Auswahl. */
+  private drawSpend() {
+    const S = T.base.spend, n = this.base.factory.stock.kristallerz;
+    const rows = this.spendRows.filter(({ row }) => row.shown());
+    const ready = rows.some(({ row }) => !row.problem());
+    this.spendButton.setVisible(rows.length > 0).setText(S.button(n)).setColor(ready ? '#1b1230' : '#ffffff').setBackgroundColor(ready ? '#ffe14d' : '#4a2f66');
+    // eine Zeile tiefer, wenn dort schon Strom oder Ausrüstung steht
+    this.spendButton.setY(HUD_TOP + (this.powerText.visible || this.gearBelow ? 54 : 10));
+    tappable(this.spendButton, 56);
+    if (!this.spend.visible) return;
+    const { width: w, height: h } = this.scale;
+    const x = w / 2 - SPEND_W / 2, height = SPEND_HEAD + rows.length * SPEND_ROW + 14, top = (h - height) / 2;
+    this.spendBack.clear();
+    this.spendBack.fillStyle(COLORS.ink).fillRoundedRect(x - 5, top - 5, SPEND_W + 10, height + 10, 22);
+    this.spendBack.fillStyle(0x4a2f66).fillRoundedRect(x, top, SPEND_W, height, 18);
+    this.spendTitle.setY(top + 18);
+    this.spendHave.setText(S.have(n)).setY(top + 58);
+    this.spendClose.setY(top + 22);
+    for (const { name, info, use } of this.spendRows) for (const t of [name, info, use]) t.setVisible(false);
+    rows.forEach(({ row, name, info, use }, i) => {
+      const y = top + SPEND_HEAD + i * SPEND_ROW + SPEND_ROW / 2, problem = row.problem();
+      this.spendBack.fillStyle(0x2e1d42).fillRoundedRect(x + 20, y - SPEND_ROW / 2 + 3, SPEND_W - 40, SPEND_ROW - 6, 12);
+      name.setVisible(true).setText(row.name()).setY(y - 13);
+      info.setVisible(true).setText(problem || S.costs(row.cost())).setColor(problem ? '#ffb3a8' : '#8ff0b0').setY(y + 13);
+      use.setVisible(!problem).setY(y);
+    });
+  }
+
   private buildConfirm(w: number, h: number) {
     const shade = this.add.rectangle(0, 0, w, h, COLORS.ink, 0.6).setOrigin(0).setInteractive();
     const panel = this.add.graphics();
@@ -361,7 +516,7 @@ export class BaseHudScene extends Phaser.Scene {
 
   private showConfirm(on: boolean) {
     this.confirm.setVisible(on);
-    this.base.inputLocked = on;
+    this.base.inputLocked = on || this.spend.visible;
     if (on) this.base.setSelected(null);
   }
 }

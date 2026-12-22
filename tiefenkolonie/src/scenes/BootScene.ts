@@ -227,6 +227,167 @@ export class BootScene extends Phaser.Scene {
       for (const s of [-1, 1]) g.fillStyle(ink).fillCircle(58, 62 + s * 21, 8).fillStyle(0xffd24a).fillCircle(58, 62 + s * 21, 5);
     });
 
+    // Schicht 4: 0 Boden, 1 Boden mit Flecken, 2 Wand, 4 unter einem Magnetfelsen
+    tex('tilesMagnet', TILE * 5, TILE, (g) => {
+      g.fillStyle(0x3d5560).fillRect(0, 0, TILE * 5, TILE);
+      g.fillStyle(0x4a6672).fillEllipse(TILE + 9, 10, 11, 7).fillEllipse(TILE + 22, 23, 9, 6);
+      g.fillStyle(0x31454f).fillEllipse(TILE + 24, 8, 7, 4);
+      g.fillStyle(0x101a20).fillRect(TILE * 2, 0, TILE, TILE);
+      g.fillStyle(0x263a45).fillRect(TILE * 2 + 3, 3, TILE - 6, 10);
+    });
+    // Punkte x, y nacheinander, um die Mitte cx, cy
+    const poly = (g: Phaser.GameObjects.Graphics, cx: number, cy: number, fill: number, q: number[]) => {
+      const pts = Array.from({ length: q.length / 2 }, (_, i) => new Phaser.Math.Vector2(cx + q[i * 2], cy + q[i * 2 + 1]));
+      g.fillStyle(fill).fillPoints(pts, true).lineStyle(4, ink).strokePoints(pts, true, true);
+    };
+    // Magnetfelsen: roter und blauer Pol, beim Ziehen leuchtet der blaue
+    for (const [key, blue] of [['magnetfels', 0x3f86c9], ['magnetfelsAn', 0x6fd6ff]] as const) {
+      tex(key, 72, 72, (g) => {
+        g.fillStyle(0x0a1418, 0.45).fillEllipse(40, 58, 66, 26);
+        poly(g, 36, 38, 0xe8443a, [-28, 14, -22, -16, -6, -30, 0, -26, 0, 20, -14, 24]);
+        poly(g, 36, 38, blue, [28, 14, 24, -14, 10, -28, 0, -26, 0, 20, 16, 24]);
+        g.fillStyle(0xff8a7a).fillTriangle(19, 28, 28, 17, 28, 32);
+        g.fillStyle(0xc6efff).fillTriangle(44, 19, 53, 28, 44, 33);
+      });
+    }
+    // Rollassel, Kugelfänger und Koloss schauen nach rechts
+    tex('rollassel', 60, 48, (g) => {
+      g.lineStyle(4, ink);
+      for (const x of [20, 27, 34, 41]) g.lineBetween(x - 3, 4, x, 24).lineBetween(x, 24, x - 3, 44);
+      for (let i = 0; i < 4; i++) {
+        const h = 28 - Math.abs(i - 1.5) * 4;
+        g.fillStyle(ink).fillEllipse(14 + i * 9, 24, 21, h + 6).fillStyle(i % 2 ? 0xa3b1c0 : 0x7c8a9a).fillEllipse(14 + i * 9, 24, 15, h);
+      }
+      g.fillStyle(ink).fillCircle(49, 24, 9.5).fillStyle(0xc56a4a).fillCircle(49, 24, 6.5);
+      g.fillStyle(ink).fillCircle(52, 21, 1.8).fillCircle(52, 27, 1.8);
+    });
+    tex('rollasselKugel', 60, 48, (g) => {
+      g.fillStyle(ink).fillCircle(30, 24, 20).fillStyle(0x8593a3).fillCircle(30, 24, 17);
+      g.lineStyle(3, ink);
+      for (const x of [22, 30, 38]) g.lineBetween(x, 10, x, 38);
+      g.fillStyle(0xc6d2dc).fillEllipse(26, 14, 9, 4);
+    });
+    tex('rollasselRuecken', 60, 48, (g) => {
+      g.fillStyle(ink).fillEllipse(30, 24, 46, 38).fillStyle(0xd8c3a8).fillEllipse(30, 24, 40, 32);
+      g.lineStyle(3, ink);
+      for (const x of [18, 26, 34, 42]) g.lineBetween(x, 14, x - 4, 5).lineBetween(x, 34, x + 4, 43).lineBetween(x, 12, x, 36);
+    });
+    tex('kugelfaenger', 52, 44, (g) => {
+      g.lineStyle(4, ink);
+      for (const x of [18, 26, 33]) g.lineBetween(x - 3, 2, x, 22).lineBetween(x, 22, x - 3, 42);
+      g.fillStyle(ink).fillCircle(22, 22, 18).fillStyle(0x3f5a8c).fillCircle(22, 22, 15);
+      // Hufeisenmagnet auf dem Rücken, offen nach vorn
+      for (const [w, c] of [[13, ink], [8, 0xe8443a]] as const) {
+        g.lineStyle(w, c).beginPath().arc(30, 22, 10, Math.PI / 2, Math.PI * 1.5).strokePath().lineBetween(29, 12, 43, 12).lineBetween(29, 32, 43, 32);
+      }
+      g.fillStyle(ink).fillRect(37, 5, 10, 13).fillRect(37, 26, 10, 13);
+      g.fillStyle(COLORS.white).fillRect(39, 8, 6, 8).fillRect(39, 28, 6, 8);
+    });
+    // Eisenkoloss mit und ohne Platten
+    for (const plated of [true, false]) {
+      tex(plated ? 'eisenkoloss' : 'eisenkolossNackt', 140, 140, (g) => {
+        for (const s of [-1, 1]) for (const x of [-22, 2, 24]) {
+          for (const [w, c] of [[13, ink], [7, 0x6b4a3c]] as const) g.lineStyle(w, c).lineBetween(70 + x, 70 + s * 22, 76 + x, 70 + s * 50).lineBetween(76 + x, 70 + s * 50, 68 + x, 70 + s * 62);
+        }
+        g.fillStyle(ink).fillCircle(66, 70, 41).fillStyle(0xa5523a).fillCircle(66, 70, 37);
+        if (plated) {
+          for (let i = 0; i < 7; i++) {
+            const a = (i + 1) * Math.PI / 4, c = Math.cos(a), s = Math.sin(a);
+            const at = (x: number, y: number) => [x * c - y * s, x * s + y * c];
+            poly(g, 66, 70, i % 2 ? 0x9fb3bf : 0x7f95a2, [[24, -17], [45, -15], [49, 0], [45, 15], [24, 17], [19, 0]].flatMap(([x, y]) => at(x, y)));
+            for (const y of [-8, 8]) { const [px, py] = at(36, y); g.fillStyle(0xdfeaf0).fillCircle(66 + px, 70 + py, 2.5); }
+          }
+        } else {
+          g.lineStyle(4, 0xffb08c).lineBetween(42, 58, 58, 68).lineBetween(58, 68, 52, 84).lineBetween(72, 48, 78, 64);
+        }
+        g.fillStyle(ink).fillCircle(100, 70, 22).fillStyle(0xc56a4a).fillCircle(100, 70, 18);
+        for (const s of [-1, 1]) {
+          poly(g, 70, 70, 0xe8dcc8, [40, s * 8, 62, s * 16, 58, s * 2]);
+          g.fillStyle(ink).fillCircle(107, 70 + s * 8, 6).fillStyle(0xffe14d).fillCircle(107, 70 + s * 8, 3.5);
+        }
+      });
+    }
+    tex('platte', 38, 38, (g) => poly(g, 19, 19, 0xc3d3dc, [-15, -9, 0, -15, 15, -9, 15, 9, 0, 15, -15, 9]));
+
+    // Schicht 5: 0 Boden, 1 Boden mit Flecken, 2 Wand
+    tex('tilesUrnest', TILE * 3, TILE, (g) => {
+      g.fillStyle(0x5f2c4e).fillRect(0, 0, TILE * 3, TILE);
+      g.fillStyle(0x6f3860).fillEllipse(TILE + 10, 11, 13, 8).fillEllipse(TILE + 23, 23, 9, 6);
+      g.fillStyle(0x4e2340).fillEllipse(TILE + 24, 8, 8, 5);
+      g.fillStyle(0x2a0f26).fillRect(TILE * 2, 0, TILE, TILE);
+      g.fillStyle(0x47203f).fillRect(TILE * 2 + 3, 3, TILE - 6, 10);
+    });
+    tex('schleim', 220, 220, (g) => {
+      const blob = (r: number) => Array.from({ length: 49 }, (_, i) => {
+        const a = (i / 48) * Math.PI * 2, k = r * (1 + 0.06 * Math.sin(a * 4 + 1) + 0.04 * Math.sin(a * 7));
+        return new Phaser.Math.Vector2(110 + Math.cos(a) * k, 110 + Math.sin(a) * k);
+      });
+      g.fillStyle(0xb4469a, 0.6).fillPoints(blob(95), true).lineStyle(4, 0xff96dc, 0.6).strokePoints(blob(95), true, true);
+      for (let i = 0; i < 9; i++) g.fillStyle(0xffaae1, 0.45).fillCircle(110 + Math.cos(i * 2.4) * (42 + i * 5), 110 + Math.sin(i * 2.4) * (42 + i * 5), 4 + (i % 3) * 2);
+    });
+    const ball = (g: Phaser.GameObjects.Graphics, x: number, y: number, r: number, c: number, line = 3) => g.fillStyle(ink).fillCircle(x, y, r + line).fillStyle(c).fillCircle(x, y, r);
+    const oval = (g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, c: number) => g.fillStyle(ink).fillEllipse(x, y, w + 7, h + 7).fillStyle(c).fillEllipse(x, y, w, h);
+    tex('brutnest', 88, 80, (g) => {
+      ball(g, 24, 50, 19, 0x8c2f6f);
+      ball(g, 64, 51, 18, 0x8c2f6f);
+      ball(g, 44, 36, 26, 0xb3448d);
+      for (const [x, y, r] of [[44, 34, 11], [23, 50, 8], [65, 51, 8], [33, 60, 6], [56, 17, 6]]) {
+        ball(g, x, y, r, 0xffb52e, 2);
+        g.fillStyle(0xfff0c2).fillCircle(x - r * 0.3, y - r * 0.35, r * 0.3);
+      }
+    });
+    // Teiler, Amme und Urmutter schauen nach rechts
+    const legs = (g: Phaser.GameObjects.Graphics, xs: number[], cy: number, r: number) => {
+      g.lineStyle(4, ink);
+      for (const x of xs) g.lineBetween(x - 3, cy - r, x, cy).lineBetween(x, cy, x - 3, cy + r);
+    };
+    tex('teiler', 56, 52, (g) => {
+      legs(g, [18, 27, 36], 26, 23);
+      ball(g, 19, 26, 14, 0xd46a9f);
+      ball(g, 36, 18, 11, 0xe98abb);
+      ball(g, 36, 34, 11, 0xe98abb);
+      g.fillStyle(ink).fillCircle(42, 18, 2.6).fillCircle(42, 34, 2.6);
+    });
+    tex('teilerling', 26, 26, (g) => {
+      legs(g, [9, 14, 19], 13, 11);
+      ball(g, 13, 13, 7, 0xf3a3cb);
+      g.fillStyle(ink).fillCircle(17, 10, 1.7).fillCircle(17, 16, 1.7);
+    });
+    tex('amme', 52, 44, (g) => {
+      legs(g, [18, 25, 31], 22, 19);
+      oval(g, 19, 22, 30, 24, 0x8be0a4);
+      ball(g, 36, 22, 8, 0xe8fff0);
+      g.fillStyle(ink).fillCircle(39, 18.5, 2).fillCircle(39, 25.5, 2);
+      g.fillStyle(0x1f7a46).fillRect(12, 19.5, 13, 5).fillRect(16, 15.5, 5, 13);
+    });
+    tex('urmutter', 180, 130, (g) => {
+      const cx = 98, cy = 65;
+      for (const s of [-1, 1]) for (const x of [-6, 12, 26]) for (const [w, c] of [[9, ink], [4, 0x6f2458]] as const) {
+        g.lineStyle(w, c).lineBetween(cx + x, cy + s * 16, cx + x + 8, cy + s * 42).lineBetween(cx + x + 8, cy + s * 42, cx + x + 18, cy + s * 55);
+      }
+      oval(g, cx - 46, cy, 76, 68, 0xc9408f);
+      for (const [x, y, r] of [[-60, -12, 8], [-42, -19, 9], [-34, 1, 10], [-56, 9, 9], [-40, 18, 7]]) ball(g, cx + x, cy + y, r, 0xffb52e, 2);
+      oval(g, cx + 2, cy, 50, 46, 0x8c2f6f);
+      oval(g, cx + 31, cy, 38, 40, 0xe275b5);
+      for (const s of [-1, 1]) {
+        poly(g, cx, cy, 0xffd98a, [18, s * 12, 2, s * 40, 30, s * 19]);
+        poly(g, cx, cy, 0xffd98a, [26, s * 4, 8, s * 14, 30, s * 12]);
+        poly(g, cx, cy, 0xfff0c2, [44, s * 7, 64, s * 15, 58, s]);
+        g.fillStyle(COLORS.white).fillCircle(cx + 38, cy + s * 9, 4.5).fillStyle(ink).fillCircle(cx + 40, cy + s * 9, 2);
+      }
+    });
+    // Grubenroboter: Kiste mit Bildschirm und Bohrer vorn
+    const robot = (g: Phaser.GameObjects.Graphics, cx: number, cy: number) => {
+      for (const s of [-1, 1]) poly(g, cx, cy, 0x4a5560, [s * 5, 9, s * 15, 9, s * 15, 16, s * 5, 16]);
+      poly(g, cx, cy, 0xffb52e, [-14, -10, 14, -10, 16, 9, -16, 9]);
+      g.fillStyle(ink).fillRect(cx - 11, cy - 7, 21, 11).fillStyle(0xdfeaf0).fillRect(cx - 9, cy - 5, 17, 7);
+      g.fillStyle(0x2f7fd1).fillCircle(cx - 4, cy - 1.5, 2).fillCircle(cx + 4, cy - 1.5, 2);
+      g.lineStyle(3, ink).lineBetween(cx, cy - 11, cx, cy - 17);
+      ball(g, cx, cy - 18, 2.5, 0xff5a4a, 2);
+      poly(g, cx, cy, 0xe8f2f7, [16, -6, 28, 0, 16, 6]);
+    };
+    tex('roboter', 64, 46, (g) => robot(g, 29, 26));
+
     tex('warnung', 44, 40, (g) => {
       g.fillStyle(ink).fillTriangle(22, 0, 44, 40, 0, 40);
       g.fillStyle(COLORS.warning).fillTriangle(22, 6, 39, 36, 5, 36);
@@ -411,6 +572,17 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xff8a3d).fillTriangle(18, 50, 25, 34, 33, 50).fillTriangle(28, 50, 38, 32, 46, 50);
       g.fillStyle(COLORS.visor).fillTriangle(26, 50, 32, 39, 38, 50);
     });
+    const cog = (g: Phaser.GameObjects.Graphics, x: number, y: number, r: number, color: number) => {
+      for (const [c, o] of [[ink, 0], [color, 2.5]] as const) {
+        g.fillStyle(c).fillCircle(x, y, r * 0.8 - o + 1);
+        g.lineStyle(r * 0.5 - o * 0.6 + 1, c);
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 4, k = r - o + 1;
+          g.lineBetween(x - Math.cos(a) * k, y - Math.sin(a) * k, x + Math.cos(a) * k, y + Math.sin(a) * k);
+        }
+      }
+      g.fillStyle(ink).fillCircle(x, y, r * 0.3);
+    };
     const bolt = (g: Phaser.GameObjects.Graphics, x: number, y: number, s: number) =>
       g.fillTriangle(x + 9 * s, y, x, y + 14 * s, x + 9 * s, y + 14 * s).fillTriangle(x + 6 * s, y + 10 * s, x + 15 * s, y + 10 * s, x + 6 * s, y + 24 * s);
     machine('b-generator', COLORS.generator, (g) => {
@@ -432,8 +604,23 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.visor);
       bolt(g, 47, 5, 0.68);
     });
+    // Montagewerk: Greifarm setzt ein Zahnrad auf das Band
+    machine('b-montagewerk', 0x4f7f96, (g) => {
+      g.fillStyle(ink).fillRect(8, 44, 48, 12).fillStyle(0x263a45).fillRect(10, 46, 44, 8);
+      g.fillStyle(0x6fd6ff);
+      for (const x of [14, 26, 38]) g.fillTriangle(x, 47, x, 53, x + 6, 50);
+      g.lineStyle(11, ink).lineBetween(14, 16, 32, 13).lineBetween(32, 13, 40, 25).lineStyle(5, COLORS.visor).lineBetween(14, 16, 32, 13).lineBetween(32, 13, 40, 25);
+      g.fillStyle(ink).fillCircle(14, 17, 8).fillStyle(0xe8443a).fillCircle(14, 17, 5);
+      cog(g, 40, 36, 11, 0xdfeaf0);
+    });
+    // Roboterwerk: der Grubenroboter auf seiner Rampe
+    machine('b-roboterwerk', 0x8a5a86, (g) => {
+      g.fillStyle(ink).fillRoundedRect(8, 8, 48, 48, 6).fillStyle(0x3a1c38).fillRoundedRect(11, 11, 42, 42, 4);
+      g.fillStyle(0xffb52e).fillRect(13, 48, 38, 3);
+      robot(g, 28, 33);
+    });
     // Bohrer für alte Schichten: dunkler Schacht, Bohrkopf mit Rillen, Kristall in der Farbe des Fundes
-    for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow]] as const) {
+    for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow], ['b-bohrer3', 0xff5a2b]] as const) {
       machine(key, COLORS.drill, (g) => {
         g.fillStyle(ink).fillCircle(32, 34, 23);
         g.fillStyle(0x3a2a55).fillCircle(32, 34, 19);
@@ -480,6 +667,18 @@ export class BootScene extends Phaser.Scene {
     item('i-waffenteil', (g) => { g.fillStyle(ink).fillCircle(9, 9, 8.5); g.fillStyle(0xd9d9e8).fillCircle(9, 9, 6.5); g.fillStyle(ink).fillCircle(9, 9, 2.5); g.fillRect(8, 0, 2, 5).fillRect(8, 13, 2, 5).fillRect(0, 8, 5, 2).fillRect(13, 8, 5, 2); });
     item('i-leuchterz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(0x7ff0ff).fillTriangle(9, 3, 4, 11, 14, 11).fillTriangle(4, 10, 14, 10, 9, 15); });
     item('i-glutstein', (g) => { g.fillStyle(ink).fillCircle(9, 9, 9); g.fillStyle(0xd93a10).fillCircle(9, 9, 6.5); g.fillStyle(0xffb03a).fillTriangle(5, 12, 10, 4, 13, 12); });
+    // Hufeisenmagnet und Zahnrad
+    item('i-magneterz', (g) => {
+      for (const [w, c] of [[8, ink], [4, 0xe8443a]] as const) g.lineStyle(w, c).beginPath().arc(9, 8, 5, Math.PI, 0).strokePath().lineBetween(4, 7, 4, 15).lineBetween(14, 7, 14, 15);
+      g.fillStyle(0xdfeaf0).fillRect(2, 12, 4, 4).fillRect(12, 12, 4, 4);
+    });
+    item('i-bauteil', (g) => cog(g, 9, 9, 8, 0x6fd6ff));
+    // Bernsteintropfen
+    item('i-bernstein', (g) => {
+      g.fillStyle(ink).fillTriangle(9, 0, 2, 10, 16, 10).fillCircle(9, 11, 7);
+      g.fillStyle(0xffb52e).fillTriangle(9, 4, 5, 10, 13, 10).fillCircle(9, 11, 4.8);
+      g.fillStyle(0xfff0c2).fillCircle(7, 10, 1.6);
+    });
     item('i-kristallerz', (g) => { g.fillStyle(ink).fillTriangle(9, 0, 1, 12, 17, 12).fillTriangle(1, 10, 17, 10, 9, 18); g.fillStyle(COLORS.ore).fillTriangle(9, 3, 4, 11, 14, 11); });
 
     this.scene.start('base');

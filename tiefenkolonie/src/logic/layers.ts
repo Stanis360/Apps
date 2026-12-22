@@ -3,10 +3,13 @@ import type { CaveGenParams } from './caveGen';
 import { depthMult } from './endless';
 import { dangerMult } from './prestige';
 
-export type EnemyKind = 'schwaermer' | 'spucker' | 'boss' | 'panzerkaefer' | 'splitterflieger' | 'koenigin' | 'glutkaefer' | 'springer' | 'glutwurm';
-export type BossKind = 'boss' | 'koenigin' | 'glutwurm';
-export type LayerId = 1 | 2 | 3;
-export const LAYER_IDS: LayerId[] = [1, 2, 3];
+export type EnemyKind = 'schwaermer' | 'spucker' | 'boss' | 'panzerkaefer' | 'splitterflieger' | 'koenigin' | 'glutkaefer' | 'springer' | 'glutwurm' | 'rollassel' | 'kugelfaenger' | 'eisenkoloss'
+  | 'brutnest' | 'teiler' | 'teilerling' | 'amme' | 'urmutter';
+export type BossKind = 'boss' | 'koenigin' | 'glutwurm' | 'eisenkoloss' | 'urmutter';
+export type LayerId = 1 | 2 | 3 | 4 | 5;
+/** Rohstoff, den es nur in einer bestimmten Schicht gibt. */
+export type RareItem = 'leuchterz' | 'glutstein' | 'magneterz' | 'bernstein';
+export const LAYER_IDS: LayerId[] = [1, 2, 3, 4, 5];
 
 export interface LayerDef {
   cave: CaveGenParams;
@@ -25,7 +28,7 @@ export interface LayerDef {
   extra: { kind: EnemyKind; from: number; share: number }[];
   boss: BossKind;
   /** Seltener Rohstoff der Schicht und wie viel jede Ader davon gibt. */
-  rare: 'leuchterz' | 'glutstein' | null;
+  rare: RareItem | null;
   glowPerVein: number;
 }
 
@@ -48,12 +51,26 @@ export const LAYERS: Record<LayerId, LayerDef> = {
     extra: [{ kind: 'glutkaefer', from: 0.08, share: 0.12 }, { kind: 'springer', from: 0.2, share: 0.1 }],
     boss: 'glutwurm', rare: 'glutstein', glowPerVein: 2,
   },
+  4: {
+    cave: { width: 104, height: 70, fill: 0.45, smoothSteps: 5, pillars: 0, veins: 10, magnets: 16 },
+    hpMult: 2.5, dmgMult: 2.6, xpMult: 1.7, maxAlive: 450, spawnMult: 2.3,
+    panzerFrom: 1, panzerShare: 0, swarms: false,
+    extra: [{ kind: 'rollassel', from: 0.08, share: 0.1 }, { kind: 'kugelfaenger', from: 0.2, share: 0.07 }],
+    boss: 'eisenkoloss', rare: 'magneterz', glowPerVein: 2,
+  },
+  5: {
+    cave: { width: 112, height: 76, fill: 0.45, smoothSteps: 5, pillars: 0, veins: 11, nests: 6 },
+    hpMult: 3, dmgMult: 3, xpMult: 1.8, maxAlive: 450, spawnMult: 2.4,
+    panzerFrom: 1, panzerShare: 0, swarms: false,
+    extra: [{ kind: 'teiler', from: 0.08, share: 0.1 }, { kind: 'amme', from: 0.2, share: 0.04 }],
+    boss: 'urmutter', rare: 'bernstein', glowPerVein: 2,
+  },
 };
 
 /** Zu welcher Schicht ein Boss gehört. */
-export const BOSS_LAYER: Record<BossKind, LayerId> = { boss: 1, koenigin: 2, glutwurm: 3 };
+export const BOSS_LAYER: Record<BossKind, LayerId> = { boss: 1, koenigin: 2, glutwurm: 3, eisenkoloss: 4, urmutter: 5 };
 
-/** Bosse: Brutmutter, Kristallkönigin und Glutwurm. */
+/** Bosse: Brutmutter, Kristallkönigin, Glutwurm, Eisenkoloss und Urmutter. */
 export function isBossKind(kind: EnemyKind): kind is BossKind {
   return kind in BOSS_LAYER;
 }

@@ -6,7 +6,7 @@ import { FactoryHost } from '../src/logic/factoryHost';
 import { deserialize, serialize } from '../src/logic/factorySave';
 import { emptyProgress } from '../src/logic/skills';
 
-const RICH: Stock = { ...START_STOCK, eisenbarren: 1000, stahl: 1000, glutstein: 100, kristallerz: 100 };
+const RICH: Stock = { ...START_STOCK, eisenbarren: 1000, stahl: 1000, glutstein: 100, magneterz: 100, kristallerz: 100 };
 const MINUTE = 600;
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 const fresh = () => {
@@ -91,7 +91,7 @@ describe('Bohrer: Ertrag', () => {
     expect(g.stock.kristallerz).toBe(100);
     g.tick();
     expect(g.stock.kristallerz).toBe(101);
-    expect(serialize(g).v).toBe(10);
+    expect(serialize(g).v).toBe(12);
   });
 
   it('zwei gleiche Bohrer im Spielstand sind ungültig', () => {
