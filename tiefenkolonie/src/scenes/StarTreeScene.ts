@@ -2,7 +2,8 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { T } from '../texts/de';
 import { POWER_COST, STAR_TREE, canBuyStar, canFound, classUnlockedBy, freeStars, isStarOpen, pendingStars, starCost, type StarColumn, type StarId } from '../logic/prestige';
-import { COLORS, tappable, textStyle } from './style';
+import { COLORS, sheen, tappable, textStyle } from './style';
+import { Backdrop } from './Backdrop';
 import { host } from './host';
 
 const CARD_W = 384, CARD_H = 100;
@@ -25,7 +26,7 @@ export class StarTreeScene extends Phaser.Scene {
     this.dialog = undefined;
     this.view = undefined;
     this.spots = new Map();
-    this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
+    new Backdrop(this, 2, 0.74);
     this.add.text(w / 2, 40, T.stars.title, textStyle(44, '#ffe14d')).setOrigin(0.5);
     this.add.text(w / 2, 118, T.stars.help, textStyle(16, '#9a8fb8')).setOrigin(0.5);
     (Object.keys(STAR_TREE) as StarColumn[]).forEach((c, i) => this.add.text(COL_X[i], 150, T.stars.columns[c], textStyle(20, '#3ce8d8')).setOrigin(0.5));
@@ -61,6 +62,7 @@ export class StarTreeScene extends Phaser.Scene {
     const g = this.add.graphics();
     g.fillStyle(owned ? COLORS.visor : can ? 0x5fd068 : 0x3a2a52).fillRoundedRect(x - cw / 2 - 4, y - ch / 2 - 4, cw + 8, ch + 8, 18);
     g.fillStyle(owned ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(x - cw / 2, y - ch / 2, cw, ch, 14);
+    sheen(g, x - cw / 2, y - ch / 2, cw, ch, 14);
     const lx = x - cw / 2 + 16, top = y - ch / 2;
     const t = this.add.text(lx, top + 20, title, textStyle(22, owned ? '#ffe14d' : '#ffffff')).setOrigin(0, 0.5);
     const d = this.add.text(lx, top + 47, desc, textStyle(15, '#d6c8ff')).setOrigin(0, 0.5);

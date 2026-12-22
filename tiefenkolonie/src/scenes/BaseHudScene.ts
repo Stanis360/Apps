@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { T } from '../texts/de';
 import { BUILD, UNCAPPED, coreCost, MAX_STORAGE_TIER, FORGES, storageCap, storageSteelCost, storageUpgradeCost, type GearKind, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
-import { COLORS, tappable, textStyle } from './style';
+import { COLORS, sheen, tappable, textStyle } from './style';
 import { isTouch } from '../logic/touch';
 import { host } from './host';
 import { canFound, pendingStars } from '../logic/prestige';
@@ -148,7 +148,7 @@ export class BaseHudScene extends Phaser.Scene {
     if (isTouch()) this.buildTools(h);
 
     this.powerText = this.add.text(14, HUD_TOP + 10, '', { ...textStyle(18, '#ffe14d'), backgroundColor: '#1b1230e6', padding: { x: 10, y: 6 }, strokeThickness: 0 }).setVisible(false);
-    this.hintText = this.add.text(w / 2, h - HUD_BOTTOM - 40, '', textStyle(24)).setOrigin(0.5).setAlpha(0);
+    this.hintText = this.add.text(w / 2, h - HUD_BOTTOM - 22, '', { ...textStyle(24), align: 'center', wordWrap: { width: w - 320 } }).setOrigin(0.5, 1).setAlpha(0);
     this.hoverText = this.add.text(0, 0, '', { ...textStyle(isTouch() ? 20 : 16), backgroundColor: '#1b1230e6', padding: { x: 10, y: 8 }, lineSpacing: 4, strokeThickness: 0, wordWrap: { width: 480 } })
       .setVisible(false).setDepth(10);
     this.spendButton = this.add.text(14, 0, '', { ...textStyle(18), backgroundColor: '#4a2f66', padding: { x: 12, y: 8 }, strokeThickness: 0 });
@@ -283,6 +283,7 @@ export class BaseHudScene extends Phaser.Scene {
       g.clear();
       g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-CARD_W / 2 - 3, -CARD_H / 2 - 3, CARD_W + 6, CARD_H + 6, 16);
       g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 14);
+      sheen(g, -CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 14);
       c.setAlpha(affordable ? 1 : 0.45);
     }
     this.drawDrills();
@@ -318,6 +319,7 @@ export class BaseHudScene extends Phaser.Scene {
       g.clear();
       g.fillStyle(COLORS.ink).fillRoundedRect(-TOOL_W / 2 - 3, -TOOL_H / 2 - 3, TOOL_W + 6, TOOL_H + 6, 18);
       g.fillStyle(name === 'done' ? 0x2e8b57 : name === 'remove' ? 0x6b2a45 : 0x4a2f66).fillRoundedRect(-TOOL_W / 2, -TOOL_H / 2, TOOL_W, TOOL_H, 16);
+      sheen(g, -TOOL_W / 2, -TOOL_H / 2, TOOL_W, TOOL_H, 16);
       this.base.hudAreas.push(new Phaser.Geom.Rectangle(c.x - TOOL_W / 2, c.y - TOOL_H / 2, TOOL_W, TOOL_H));
     }
   }
@@ -343,6 +345,7 @@ export class BaseHudScene extends Phaser.Scene {
       g.clear();
       g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-DRILL_W / 2 - 3, -DRILL_H / 2 - 3, DRILL_W + 6, DRILL_H + 6, 16);
       g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-DRILL_W / 2, -DRILL_H / 2, DRILL_W, DRILL_H, 14);
+      sheen(g, -DRILL_W / 2, -DRILL_H / 2, DRILL_W, DRILL_H, 14);
       areas.push(new Phaser.Geom.Rectangle(c.x - DRILL_W / 2, y - DRILL_H / 2, DRILL_W, DRILL_H));
     }
     this.base.hudAreas = areas;
@@ -469,6 +472,7 @@ export class BaseHudScene extends Phaser.Scene {
     this.spendBack.clear();
     this.spendBack.fillStyle(COLORS.ink).fillRoundedRect(x - 5, top - 5, SPEND_W + 10, height + 10, 22);
     this.spendBack.fillStyle(0x4a2f66).fillRoundedRect(x, top, SPEND_W, height, 18);
+    sheen(this.spendBack, x, top, SPEND_W, height, 18);
     this.spendTitle.setY(top + 18);
     this.spendHave.setText(S.have(n)).setY(top + 58);
     this.spendClose.setY(top + 22);
@@ -487,6 +491,7 @@ export class BaseHudScene extends Phaser.Scene {
     const panel = this.add.graphics();
     panel.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 325, h / 2 - 95, 650, 190, 22);
     panel.fillStyle(0x4a2f66).fillRoundedRect(w / 2 - 320, h / 2 - 90, 640, 180, 18);
+    sheen(panel, w / 2 - 320, h / 2 - 90, 640, 180, 18);
     const ask = this.add.text(w / 2, h / 2 - 40, '', { ...textStyle(24), align: 'center', wordWrap: { width: 610 } }).setOrigin(0.5);
     const yes = this.add.text(w / 2 - 20, h / 2 + 40, T.base.yes, { ...textStyle(22, '#ffffff'), backgroundColor: '#c0392b', padding: { x: 16, y: 8 }, strokeThickness: 0 })
       .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });

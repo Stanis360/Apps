@@ -23,6 +23,7 @@ import { MagnetCave } from './MagnetCave';
 import { Urnest } from './Urnest';
 import { MineBot } from './MineBot';
 import { rescues } from '../logic/roboterwerk';
+import { RunLook } from './RunLook';
 import { LightningGun } from './LightningGun';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
@@ -58,7 +59,7 @@ export const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker
 /** Diese Gegner lassen sich von zahmen Käfern aufhalten. */
 const LURED: EnemyKind[] = ['schwaermer', 'panzerkaefer', 'glutkaefer', 'rollassel', 'kugelfaenger', 'teiler', 'teilerling'];
 /** Diese Bilder schauen nach rechts und drehen sich in die Laufrichtung. */
-const TURNS: EnemyKind[] = ['panzerkaefer', 'glutkaefer', 'springer', 'rollassel', 'kugelfaenger', 'eisenkoloss', 'teiler', 'teilerling', 'amme', 'urmutter'];
+const TURNS: EnemyKind[] = ['schwaermer', 'panzerkaefer', 'glutkaefer', 'springer', 'rollassel', 'kugelfaenger', 'eisenkoloss', 'teiler', 'teilerling', 'amme', 'urmutter'];
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
   kind!: EnemyKind;
@@ -76,6 +77,8 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   xpValue = 0;
   /** Laufrichtung (Bogenmaß), für den Panzer der Käfer. */
   facing = 0;
+  /** Laufbild (nur Darstellung). */
+  look = Math.random() * 4;
   /** Frostmunition und Druckwelle: Bremsung und Betäubung bis zu dieser Spielzeit. */
   slow = 0;
   slowUntil = 0;
@@ -96,7 +99,7 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
 type Shot = Phaser.Physics.Arcade.Image & { damage: number; age: number; life: number; sid: number; pierce: number; hit?: Set<Enemy>; bounces: number; slow: number; from?: Enemy };
 /** Glut am Boden (Glutboden). */
-interface Ember { x: number; y: number; radius: number; until: number; img: Phaser.GameObjects.Arc }
+interface Ember { x: number; y: number; radius: number; until: number; img: Phaser.GameObjects.Image }
 let shotSeq = 0;
 
 interface Turret { tile: TilePos; base: Phaser.GameObjects.Image; gun: Phaser.GameObjects.Image; hp: number; maxHp: number; cooldown: number; since: number }
@@ -185,6 +188,7 @@ export class RunScene extends Phaser.Scene {
   private secondChance = false;
   private safeUntil = 0;
   dash!: Dash;
+  look!: RunLook;
   /** Rudel des Käferzähmers, sonst null. */
   pack: BugPack | null = null;
   /** Flammenwerfer des Brenners, sonst null. */
@@ -300,6 +304,8 @@ export class RunScene extends Phaser.Scene {
     layer.setCollision([2, 3, 4]);
     const wallOnly = (_o: unknown, t: unknown) => (t as Phaser.Tilemaps.Tile).index !== 3;
     this.wallLayer = layer;
+    // die Felder gelten nur für die Regeln, das Bild malt RunLook
+    layer.setVisible(false);
     const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
     this.physics.world.setBounds(0, 0, worldW, worldH);
     // Dash (~19 px je Schritt) darf nicht durch Wände rutschen; Phaser erkennt sonst nur 16 px Überlappung
@@ -313,8 +319,8 @@ export class RunScene extends Phaser.Scene {
 
     // Spieler
     const start = this.tileCenter(this.map.playerStart);
-    this.player = this.physics.add.sprite(start.x, start.y, ['tank', 'zaehmer', 'brenner', 'blitzwerfer'].includes(this.classId) ? this.classId : 'player').setDepth(10);
-    this.player.setCircle(13, 5, 5).setCollideWorldBounds(true);
+    this.player = this.physics.add.sprite(start.x, start.y, `held-${this.classId}`).setDepth(10);
+    this.player.setCircle(13, this.player.width / 2 - 13, this.player.height / 2 - 13).setCollideWorldBounds(true);
     this.syncCompanions();
     this.physics.add.collider(this.player, layer, undefined, wallOnly);
 
@@ -370,6 +376,7 @@ export class RunScene extends Phaser.Scene {
       window.removeEventListener('blur', onBlur);
     });
 
+    this.look = new RunLook(this, ENEMY_RADIUS);
     this.scene.launch('hud');
     audio.music('einsatz');
   }
@@ -427,6 +434,7 @@ export class RunScene extends Phaser.Scene {
     this.updateMiningAndElevator(dt);
     if (this.ended) return;
 
+    this.look.update(dt);
     this.events.emit('hud', this.state);
     if (this.depthDone) return;
     if (this.state.hp <= 0 && !this.revive()) { this.endRun('tod'); return; }
@@ -582,6 +590,11 @@ export class RunScene extends Phaser.Scene {
     }
   }
 
+  /** Was um den Spieler fliegt (für die Schatten). */
+  companions() {
+    return this.bot ? [...this.drones.map((d) => d.img), this.bot.img] : this.drones.map((d) => d.img);
+  }
+
   private updateLasers(dt: number) {
     if (!this.lasers.length) return;
     const L = BALANCE.orbitLaser;
@@ -643,8 +656,13 @@ export class RunScene extends Phaser.Scene {
   /** mining = Granate oder Aderbombe: dafür gelten Glutboden und Druckwelle. */
   explode(x: number, y: number, radius: number, damage: number, mining = false) {
     if (this.ended) return;
-    const ring = this.add.circle(x, y, radius, 0xffb020, 0.45).setDepth(12).setScale(0.3);
-    this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 260, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+    const full = radius / 64;
+    const ring = this.add.image(x, y, 'knall').setDepth(12).setScale(full * 0.35).setRotation(x);
+    this.tweens.add({ targets: ring, scale: full * 1.08, alpha: 0, duration: 300, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + x, s = this.add.image(x, y, 'staub').setTint(0x5a4a5c).setDepth(11.9).setScale(0.5).setAlpha(0.6);
+      this.tweens.add({ targets: s, x: x + Math.cos(a) * radius * 0.6, y: y + Math.sin(a) * radius * 0.6 - 14, scale: radius / 34, alpha: 0, duration: 620, ease: 'Quad.easeOut', onComplete: () => s.destroy() });
+    }
     const burst = this.add.particles(x, y, 'spark', { speed: { min: 100, max: 260 }, lifespan: 350, scale: { start: 1.2, end: 0 }, emitting: false, tint: [0xffe14d, 0xff8a3d] });
     burst.explode(16);
     this.time.delayedCall(450, () => burst.destroy());
@@ -658,7 +676,7 @@ export class RunScene extends Phaser.Scene {
       this.push(e, x, y);
     }
     if (mining && st.emberDps > 0) {
-      const img = this.add.circle(x, y, radius, 0xff6b3d, 0.3).setDepth(1);
+      const img = this.add.image(x, y, 'glutfleck').setDisplaySize(radius * 2, radius * 2).setRotation(y).setDepth(1);
       this.embers.push({ x, y, radius, until: this.state.timeSec + BALANCE.ember.sec, img });
     }
   }
@@ -1141,7 +1159,7 @@ export class RunScene extends Phaser.Scene {
   fireAcid(x: number, y: number, angle: number, speed: number, damage: number, from?: Enemy) {
     const s = this.physics.add.image(x, y, 'acid') as Shot;
     this.acid.add(s);
-    s.setCircle(5, 3, 3).setDepth(8);
+    s.setCircle(5, s.width / 2 - 5, s.height / 2 - 5).setDepth(8).setRotation(angle);
     s.damage = damage;
     s.age = 0;
     s.life = 4000;
@@ -1154,7 +1172,7 @@ export class RunScene extends Phaser.Scene {
     const a = Phaser.Math.Angle.Between(x, y, target.x, target.y) + (o.angleOffset ?? 0);
     const s = this.physics.add.image(x, y, o.texture ?? 'bullet') as Shot;
     this.bullets.add(s);
-    s.setCircle(4, 2, 2).setDepth(8);
+    s.setCircle(4, s.width / 2 - 4, s.height / 2 - 4).setDepth(8).setRotation(a);
     s.damage = damage;
     s.age = 0;
     s.life = (BALANCE.rifle.range / BALANCE.rifle.projectileSpeed) * 1000 + 150;
@@ -1201,6 +1219,7 @@ export class RunScene extends Phaser.Scene {
     if (!target) { this.fireMs = interval; return; }
     this.fireMs = 0;
     audio.play('schuss');
+    this.look.shot(Phaser.Math.Angle.Between(this.player.x, this.player.y, target.x, target.y));
     const st = this.state.stats;
     const dmg = this.rifleDamage();
     const n = shotsPerVolley(st);
@@ -1230,7 +1249,10 @@ export class RunScene extends Phaser.Scene {
         if (!s.active) continue;
         s.age += dt * 1000;
         if (s.age > s.life) s.destroy();
-        else if (g === this.bullets) this.magnet?.bend(s);
+        else if (g === this.bullets && this.magnet) {
+          this.magnet.bend(s);
+          s.setRotation(Math.atan2(s.body!.velocity.y, s.body!.velocity.x));
+        }
       }
     }
   }

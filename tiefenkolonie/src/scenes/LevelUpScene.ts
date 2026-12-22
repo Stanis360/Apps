@@ -2,8 +2,9 @@ import Phaser from 'phaser';
 import { T } from '../texts/de';
 import { isClassCard, isMaster, rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
 import { host } from './host';
+import { UPGRADE_ART } from './upgradeArt';
 import type { RunScene } from './RunScene';
-import { COLORS, textStyle } from './style';
+import { COLORS, sheen, textStyle } from './style';
 
 /** Auswahl nach einem Level-up. Arbeitet alle offenen Level nacheinander ab. */
 export class LevelUpScene extends Phaser.Scene {
@@ -51,12 +52,19 @@ export class LevelUpScene extends Phaser.Scene {
       const master = isMaster(id);
       bg.fillStyle(master ? COLORS.visor : COLORS.ink).fillRoundedRect(-cw / 2 - 4, -154, cw + 8, 308, 22);
       bg.fillStyle(0x3d2552).fillRoundedRect(-cw / 2, -150, cw, 300, 18);
-      const key = this.add.text(0, -120, `${i + 1}`, textStyle(34, '#ffe14d')).setOrigin(0.5);
-      const name = this.add.text(0, -60, T.upgrades[id].name, { ...textStyle(28, master ? '#ffe14d' : '#ffffff'), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
-      const desc = this.add.text(0, 20, T.upgrades[id].desc, { ...textStyle(20, '#d6c8ff'), align: 'center', wordWrap: { width: cw - 40 } }).setOrigin(0.5);
+      sheen(bg, -cw / 2, -150, cw, 300, 18);
+      const [pic, badge] = UPGRADE_ART[id];
+      bg.fillStyle(COLORS.ink, 0.5).fillCircle(0, -112, 31).lineStyle(2, master ? COLORS.visor : 0x8a6fb0, 0.9).strokeCircle(0, -112, 31);
+      const icon = this.add.image(0, -112, pic);
+      icon.setScale(Math.min(46 / icon.width, 46 / icon.height, 1.6));
+      const extra = badge ? this.add.image(21, -92, badge) : null;
+      extra?.setScale(Math.min(26 / extra.width, 26 / extra.height));
+      const key = this.add.text(-cw / 2 + 26, -124, `${i + 1}`, textStyle(28, '#ffe14d')).setOrigin(0.5);
+      const name = this.add.text(0, -44, T.upgrades[id].name, { ...textStyle(28, master ? '#ffe14d' : '#ffffff'), align: 'center', wordWrap: { width: cw - 30 } }).setOrigin(0.5);
+      const desc = this.add.text(0, 30, T.upgrades[id].desc, { ...textStyle(20, '#d6c8ff'), align: 'center', wordWrap: { width: cw - 40 } }).setOrigin(0.5);
       const kind = this.add.text(0, 96, master ? T.levelUp.master : isClassCard(id) ? T.classes[run.classId].name : T.levelUp.everyone, textStyle(16, master ? '#ffe14d' : '#b3a8d0')).setOrigin(0.5);
       const stack = this.add.text(0, 124, master ? T.levelUp.once : T.levelUp.stack(have, UPGRADES[id].maxStacks), textStyle(18, '#3ce8d8')).setOrigin(0.5);
-      c.add([bg, key, name, desc, kind, stack]);
+      c.add([bg, icon, ...(extra ? [extra] : []), key, name, desc, kind, stack]);
       c.setSize(cw, 300).setInteractive({ useHandCursor: true });
       c.on('pointerover', () => c.setScale(1.04));
       c.on('pointerout', () => c.setScale(1));

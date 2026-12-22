@@ -68,3 +68,14 @@ export function tappable(t: Phaser.GameObjects.Text, minH = 76): Phaser.GameObje
   }
   return t.setInteractive({ hitArea: area, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 }
+
+/** Glanz oben und dunkle Kante unten auf eine Karte oder Tafel, nach dem Füllen aufrufen. */
+export function sheen(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, r: number): Phaser.GameObjects.Graphics {
+  // in feinen Stufen, damit hinter der Schrift keine Kante steht
+  for (let i = 1; i <= 8; i++) {
+    const up = (h * 0.6 * i) / 8, down = (h * 0.4 * i) / 8;
+    g.fillStyle(0xffffff, 0.013).fillRoundedRect(x, y, w, Math.max(up, r), { tl: r, tr: r, bl: 0, br: 0 });
+    g.fillStyle(0x000000, 0.03).fillRoundedRect(x, y + h - Math.max(down, r), w, Math.max(down, r), { tl: 0, tr: 0, bl: r, br: r });
+  }
+  return g.lineStyle(1.5, 0xffffff, 0.2).strokeRoundedRect(x + 1.5, y + 1.5, w - 3, h - 3, Math.max(2, r - 1));
+}

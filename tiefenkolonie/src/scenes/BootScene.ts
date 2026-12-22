@@ -1,14 +1,19 @@
 import Phaser from 'phaser';
 import { COLORS } from './style';
 import { TILE } from '../logic/cave';
+import { paintMachines } from '../gfx/machines';
+import { paintSprites } from '../gfx/sprites';
 
-/** Erzeugt alle Platzhalter-Grafiken als bunte Formen mit dunklem Comic-Rand. */
+/** Erzeugt alle Grafiken. Gemalt wird in src/gfx/; was dort (noch) fehlt, kommt hier als einfache Form mit dunklem Rand. */
 export class BootScene extends Phaser.Scene {
   constructor() { super('boot'); }
 
   create() {
     const ink = COLORS.ink;
+    paintSprites(this.textures);
+    paintMachines(this.textures);
     const tex = (key: string, w: number, h: number, draw: (g: Phaser.GameObjects.Graphics) => void) => {
+      if (this.textures.exists(key)) return;
       const g = this.make.graphics({ x: 0, y: 0 }, false);
       draw(g);
       g.generateTexture(key, w, h);

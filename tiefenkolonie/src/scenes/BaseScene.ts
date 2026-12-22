@@ -10,6 +10,7 @@ import { robotCost } from '../logic/roboterwerk';
 import { isTouch, readPinch, type Vec } from '../logic/touch';
 import { T } from '../texts/de';
 import { host } from './host';
+import { BaseLook } from './BaseLook';
 import { textStyle } from './style';
 
 const PAN_SPEED = 700;
@@ -41,6 +42,7 @@ function listItems(items: Item[]): string {
 
 /** Die Basis an der Oberfläche: Karte, Gebäude, Teile auf Bändern, Kamera und Fabrik-Takt. */
 export class BaseScene extends Phaser.Scene {
+  private look!: BaseLook;
   private images = new Map<number, Phaser.GameObjects.Image>();
   private itemPool: Phaser.GameObjects.Image[] = [];
   private dirty = true;
@@ -111,28 +113,17 @@ export class BaseScene extends Phaser.Scene {
       for (const v of this.powered.values()) v.forEach((o) => o.destroy());
       this.powered.clear();
       this.images.clear();
+      this.look.reset();
       this.hookFactory();
       this.setSelected(null);
     };
-
-    const data: number[][] = [];
-    for (let y = map.y0; y < map.y0 + map.h; y++) {
-      const row: number[] = [];
-      for (let x = map.x0; x < map.x0 + map.w; x++) {
-        const o = oreAt(map, x, y);
-        row.push(!isBuildable(map, x, y) ? 1 : o === 'eisen' ? 2 : o === 'kupfer' ? 3 : o === 'kohle' ? 4 : 0);
-      }
-      data.push(row);
-    }
-    const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tileset = tm.addTilesetImage('basetiles', 'basetiles', TILE, TILE, 0, 0)!;
-    tm.createLayer(0, tileset, map.x0 * TILE, map.y0 * TILE);
 
     const cam = this.cameras.main;
     cam.setBounds(map.x0 * TILE, map.y0 * TILE, map.w * TILE, map.h * TILE).setZoom(1).setBackgroundColor(0x1e1030);
     cam.centerOn((map.elevator.x + 1) * TILE, (map.elevator.y + 1) * TILE);
 
     const ost = ZONES.find((z) => z.id === DRILL_ZONE)!.rect;
+    this.look = new BaseLook(this, map);
     this.drillArea = this.add.rectangle(ost.x * TILE + 2, ost.y * TILE + 2, ost.w * TILE - 4, ost.h * TILE - 4, 0xffe14d, 0.12)
       .setOrigin(0).setStrokeStyle(4, 0xffe14d, 0.9).setDepth(0.5).setVisible(false);
 
@@ -206,6 +197,7 @@ export class BaseScene extends Phaser.Scene {
       this.syncZones();
     }
     this.drawItems();
+    this.look.update(delta, this.factory, this.images);
     this.drawPower();
     this.drawDrills();
     if (this.dragStart && !this.input.activePointer.leftButtonDown()) this.dragStart = null; // Loslassen verpasst
