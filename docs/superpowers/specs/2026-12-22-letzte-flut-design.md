@@ -13,7 +13,8 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 ## Langfristiger Plan (Stanis, 2026-12-22, noch nicht im Bau)
 1. **Story-Modus:** Insel für Insel bis zum Festland.
 2. **Endlos-Modus:** wird danach freigeschaltet, mit zufälligen Inseln.
-3. **Missionen:** später, unterschiedlich schwer. Inhalt und Schwierigkeitsgrade sind noch offen.
+3. **Missionen:** später, unterschiedlich schwer, mit fester Ausgangslage und eigenem Ziel. Beispiel (Vorschlag): „Halte den Leuchtturm drei Nächte lang, bis das Rettungsschiff kommt“. Schwierigkeitsgrade sind noch offen.
+4. **Erfolge:** getrennt von den Missionen, freiwillige Herausforderungen im normalen Spiel. Auch sehr schwere, aber jeder muss schaffbar sein. Beispiel (Vorschlag): „Überlebe fünf Nächte ohne Feuer“ (geht erst mit mehr als drei Nächten, etwa im Endlos-Modus).
 
 ## Erste Version
 - Eine zufällige Insel, drei Nächte, drei Rohstoffe (Holz, Stein, Fasern), dazu Nahrung.
