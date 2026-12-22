@@ -2,6 +2,9 @@ import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type C
 import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { canRush } from '../logic/sim';
+import { sinks } from '../logic/islands';
+import { progress } from '../logic/missions';
+import { MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { heightAt } from '../logic/island';
 import { boatStages, type Game, type World } from '../logic/state';
 import { buildingSprite, itemSprite, toolSprite, type Sprite } from '../render/sprites';
@@ -43,6 +46,7 @@ export const SLOTS: Slot[] = [
 /** Welche Plätze es auf dieser Insel gibt. */
 export function slotShown(g: Game, s: Slot): boolean {
   const glass = g.tools.includes('glass') || (g.tools.includes('spear') && g.islandIndex >= 2);
+  if (s.build === 'boat' && g.mission && g.mission.id !== 'rush') return false;
   if (s.tool === 'sling') return g.islandIndex > 0 || g.tools.includes('sling');
   if (s.tool === 'glass') return glass;
   return s.tool !== 'spear' || !glass;
@@ -100,7 +104,7 @@ export class Hud {
     const def = w.island.def;
     this.top = def.peak + 1;
     for (const m of this.marks) m.el.remove();
-    this.marks = def.seaLevels.slice(1, -1).map((level, i) => {
+    this.marks = def.seaLevels.slice(1, sinks(def) ? -1 : undefined).map((level, i) => {
       const el = document.createElement('p');
       el.textContent = `Nach Nacht ${i + 1}`;
       $('pegel').append(el);
@@ -108,8 +112,8 @@ export class Hud {
     });
     const last = document.createElement('p');
     last.textContent = `Nacht ${def.waves.length}: alles`;
-    $('pegel').append(last, this.you);
-    this.marks.push({ el: last, level: def.peak + 0.4, night: def.waves.length - 1 });
+    $('pegel').append(...(sinks(def) ? [last] : []), this.you);
+    if (sinks(def)) this.marks.push({ el: last, level: def.peak + 0.4, night: def.waves.length - 1 });
     this.boatKey = 'neu';
     $('meldungen').textContent = '';
     $('brief').hidden = true;
@@ -143,7 +147,8 @@ export class Hud {
   }
 
   private goal(g: Game, night: boolean): string {
-    const boat = boatOf(g);
+    const boat = boatOf(g), m = g.mission;
+    if (m && m.id !== 'rush') return MISSION[m.id].hud(progress(g), m.need);
     if (boat?.leak) return GOAL.leak;
     if (boat && boat.stage! >= boatStages(g).length) return GOAL.sail;
     if (night) return GOAL.night;
@@ -159,14 +164,19 @@ export class Hud {
   }
 
   update(g: Game, w: World, building: BuildId | null, problem: PlaceProblem) {
-    const def = w.island.def, c = clockAt(def, g.time), lastNight = c.day === def.waves.length - 1, t = clockText(c.secondsLeft);
+    const def = w.island.def, c = clockAt(def, g.time), last = c.day === def.waves.length - 1, lastNight = last && sinks(def), t = clockText(c.secondsLeft);
     $('uhr-tag').textContent = c.night ? TEXT.night(c.day + 1) : TEXT.day(c.day + 1);
-    $('uhr-rest').textContent = c.night ? (lastNight ? TEXT.sinking(t) : TEXT.nightLeft(t)) : lastNight ? TEXT.lastFloodIn(t) : TEXT.floodIn(t);
+    $('uhr-rest').textContent = c.night ? (lastNight ? TEXT.sinking(t) : last && !g.mission?.need ? MISSIONS_TEXT.rescue(t) : TEXT.nightLeft(t)) : lastNight ? TEXT.lastFloodIn(t) : TEXT.floodIn(t);
     $('uhr-balken').style.width = `${(1 - c.progress) * 100}%`;
     $('uhr').className = (c.night ? 'nacht' : '') + (!c.night && c.secondsLeft < 30 ? ' eilig' : '');
 
     const trip = $('uhr-reise');
-    trip.hidden = !g.trip;
+    trip.hidden = !g.trip && !g.mission;
+    if (g.mission) {
+      const text = MISSIONS_TEXT.hud(g.mission.level);
+      if (trip.textContent !== text) trip.textContent = text;
+      trip.title = MISSION[g.mission.id].name;
+    }
     if (g.trip) {
       const text = TRIP.hud(g.trip.level, tripSums(g).nights);
       if (trip.textContent !== text) trip.textContent = text;
@@ -222,6 +232,8 @@ export class Hud {
     if (flut.textContent !== label) flut.textContent = label;
     // Leuchtet, wenn bis zur Nacht nichts Nötiges mehr zu tun ist.
     flut.className = goal === GOAL.protect ? 'bereit' : '';
+    const tip = g.mission ? MISSION[g.mission.id].tip : '';
+    if ($('ziel-tipp').textContent !== tip) $('ziel-tipp').textContent = tip;
     if ($('ziel-text').textContent !== goal) $('ziel-text').textContent = goal;
     this.boat(g);
     this.prompt(g, w, building, problem);

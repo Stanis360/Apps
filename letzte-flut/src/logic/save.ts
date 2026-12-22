@@ -5,9 +5,14 @@ import { ISLANDS } from './islands';
 import { clockAt } from './clock';
 import { tripSums } from './endless';
 import { DEFAULT_LOOK, owns, SKINS, SLOTS_LOOK, type Look } from './achievements';
+import { LEVELS, MISSIONS, type Level, type MissionId } from './missions';
 import { defOf, newLog, playedSeconds, type Game, type World } from './state';
 
-const GAME_KEY = 'letzte-flut/spiel/1', TRIP_KEY = 'letzte-flut/endlos/1', PROFILE_KEY = 'letzte-flut/profil/1';
+/** Geschichte, Endlos-Urlaub und Missionen haben getrennte Spielstände. */
+export type SaveSlot = 'story' | 'trip' | 'mission';
+const KEYS: Record<SaveSlot, string> = { story: 'letzte-flut/spiel/1', trip: 'letzte-flut/endlos/1', mission: 'letzte-flut/mission/1' };
+const PROFILE_KEY = 'letzte-flut/profil/1';
+export const slotOf = (g: Game): SaveSlot => (g.trip ? 'trip' : g.mission ? 'mission' : 'story');
 
 /** Die beiden Enden: Stöpsel zurückstecken oder heimfahren und bewerten. */
 export type Ending = 'plug' | 'review';
@@ -22,7 +27,9 @@ export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: numbe
   /** Rekord im Endlos-Urlaub. */
   best: TripScore | null;
   /** Erreichte Erfolge und das gewählte Aussehen. */
-  achievements: string[]; look: Look }
+  achievements: string[]; look: Look;
+  /** Je Mission, wie viele Schwierigkeiten bis zur höchsten geschafft sind: 1 leicht, 2 mittel, 3 schwer. */
+  missions: Partial<Record<MissionId, number>> }
 export interface TripScore { nights: number; islands: number; seconds: number }
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -53,21 +60,22 @@ export function loadProfile(s: Store | null): Profile {
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
     letters: ISLANDS.map((_, i) => Math.max(0, Math.floor(Number(Array.isArray(p.letters) ? p.letters[i] : 0)) || 0)),
     endings: (['plug', 'review'] as const).filter((e) => Array.isArray(p.endings) && p.endings.includes(e)),
+    missions: Object.fromEntries(MISSIONS.map((m) => [m.id, Math.min(LEVELS.length, Math.max(0, Math.floor(Number(p.missions?.[m.id]) || 0)))]).filter(([, n]) => n)),
     best: p.best && [p.best.nights, p.best.islands, p.best.seconds].every(Number.isFinite) ? p.best : null,
   };
 }
 export const saveProfile = (s: Store | null, p: Profile) => write(s, PROFILE_KEY, p);
 
-/** Story und Endlos-Urlaub haben getrennte Spielstände. */
-export const saveGame = (s: Store | null, g: Game) => write(s, g.trip ? TRIP_KEY : GAME_KEY, g);
-export const clearGame = (s: Store | null, trip = false) => { try { s?.removeItem(trip ? TRIP_KEY : GAME_KEY); } catch { /* egal */ } };
+export const saveGame = (s: Store | null, g: Game) => write(s, KEYS[slotOf(g)], g);
+export const clearGame = (s: Store | null, slot: SaveSlot) => { try { s?.removeItem(KEYS[slot]); } catch { /* egal */ } };
 
-export function loadGame(s: Store | null, trip = false): { game: Game; world: World } | null {
-  const g = read(s, trip ? TRIP_KEY : GAME_KEY) as Game | null;
+export function loadGame(s: Store | null, slot: SaveSlot = 'story'): { game: Game; world: World } | null {
+  const g = read(s, KEYS[slot]) as Game | null;
   const ok = g && g.phase === 'playing' && ISLANDS[g.islandIndex] && Number.isFinite(g.seed) && Number.isFinite(g.time)
     && Number.isFinite(g.player?.x) && Number.isFinite(g.player?.health)
     && [g.objects, g.buildings, g.crabs, g.drops, g.tools, g.plans].every(Array.isArray) && g.items
-    && trip === !!g.trip && (!g.trip || (Number.isFinite(g.trip.level) && Array.isArray(g.trip.def?.waves)));
+    && slot === slotOf(g) && (!g.trip || (Number.isFinite(g.trip.level) && Array.isArray(g.trip.def?.waves)))
+    && (!g.mission || (MISSIONS.some((m) => m.id === g.mission!.id) && Array.isArray(g.mission.def?.waves)));
   if (!ok) return null;
   // Stände aus der ersten Version kennen weder Frösche noch Geschosse oder Hartholz.
   g.shots ??= [];
@@ -108,6 +116,15 @@ export function recordTrip(p: Profile, g: Game): boolean {
   p.best = { nights, islands, seconds };
   return true;
 }
+
+/** Merkt sich die höchste geschaffte Schwierigkeit. true, wenn sie neu ist. */
+export function recordMission(p: Profile, id: MissionId, level: Level): boolean {
+  const fresh = level + 1 > (p.missions[id] ?? 0);
+  if (fresh) p.missions[id] = level + 1;
+  return fresh;
+}
+/** Missionen auf einer Insel sind frei, sobald man sie in der Geschichte erreicht hat. */
+export const missionOpen = (p: Profile, island: number) => island <= p.reached;
 
 /** Nächster ungelesener Brief der Insel. So stimmt die Reihenfolge, egal welche Kiste man zuerst öffnet. */
 export function takeLetter<T>(p: Profile, islandIndex: number, letters: T[]): T | null {

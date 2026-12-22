@@ -1,7 +1,7 @@
 export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian';
 export type Cost = Partial<Record<Item, number>>;
 export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
-export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap';
+export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower';
 export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian';
 
 export const MAP = 80;
@@ -34,6 +34,8 @@ export const BUILDS: Record<BuildId, BuildDef> = {
   boat: { cost: { wood: 10, fiber: 4 }, hp: 220, w: 3, h: 2 },
   wall: { cost: { stone: 4 }, hp: 240, w: 1, h: 1, needsPlan: true },
   trap: { cost: { wood: 3, fiber: 2 }, hp: 8, w: 1, h: 1, needsPlan: true },
+  // Nur in der Mission am Leuchtturm, nicht baubar.
+  tower: { cost: {}, hp: 500, w: 2, h: 2, needsPlan: true },
 };
 export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap'];
 export const TOOL_ORDER: ToolId[] = ['axe', 'pick', 'spear'];

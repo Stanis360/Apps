@@ -149,3 +149,20 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 .sachen button:disabled canvas { filter: grayscale(1) brightness(.75); opacity: .6; }
 .sachen b, .sachen small { display: block; }
 .sachen small { margin-top: 3px; font-size: 13px; font-weight: 500; color: var(--matt); }
+
+.missionen { display: grid; gap: 12px; max-width: 560px; }
+.missionen section { padding: 14px 18px 16px; border-radius: 12px; background: rgba(31, 83, 97, .6); }
+#tafel .missionen h3 { margin: 0 0 4px; }
+#tafel .missionen p { max-width: none; font-size: 16px; }
+.missionen section.zu { background: rgba(31, 83, 97, .3); color: var(--matt); }
+#tafel .missionen .zu h3 { color: var(--matt); }
+.missionen section > small { display: block; margin-top: 6px; font-size: 14px; font-weight: 700; }
+.stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+#tafel .stufen button { padding: 9px 6px 10px; font-size: 16px; line-height: 1.2; }
+.stufen b, .stufen small { display: block; }
+.stufen small { margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--matt); }
+#tafel .stufen button.fertig { background: #2a6b4c; }
+#tafel .stufen button.fertig:hover { background: #33805b; }
+.stufen .fertig small { color: var(--sonne); font-weight: 700; }
+#ziel-tipp { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--matt); }
+#ziel-tipp:empty { display: none; }

@@ -1,6 +1,7 @@
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
 import type { Trip } from './endless';
+import type { Mission } from './missions';
 import { ISLANDS, type IslandDef } from './islands';
 
 export interface Building {
@@ -32,11 +33,13 @@ export interface Log {
 export const newLog = (): Log => ({ hits: 0, fires: 0, walls: 0, leaks: 0, chests: 0, meat: 0, crafted: 0, sling: 0, traps: 0, bombs: 0 });
 
 export type Phase = 'playing' | 'won' | 'lost';
-export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'tower' | 'truce' | 'luggage' | 'time';
 
 export interface Game {
   /** Nur im Endlos-Urlaub. islandIndex nennt dann die Landschaft. */
   trip?: Trip;
+  /** Nur in einer Mission. */
+  mission?: Mission;
   islandIndex: number;
   seed: number;
   rng: number;
@@ -88,20 +91,20 @@ export type GameEvent =
   | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
   | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needTool'; tool: ToolId }
   | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean }
-  | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' }
+  | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' } | { type: 'luggage'; found: number }
   | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
   | { type: 'night'; index: number } | { type: 'day'; index: number }
   | { type: 'cleared' } | { type: 'fireOut' } | { type: 'end' };
 
-/** Zahlen der aktuellen Insel, aus der Story oder gewürfelt. */
-export const defOf = (g: Pick<Game, 'islandIndex' | 'trip'>): IslandDef => g.trip?.def ?? ISLANDS[g.islandIndex];
+/** Zahlen der aktuellen Insel: aus der Story, gewürfelt oder aus der Mission. */
+export const defOf = (g: Pick<Game, 'islandIndex' | 'trip' | 'mission'>): IslandDef => g.trip?.def ?? g.mission?.def ?? ISLANDS[g.islandIndex];
 
-export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = [], trip?: Trip): { game: Game; world: World } {
-  const { island, objects, start } = makeIsland(defOf({ islandIndex, trip }), seed);
+export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = [], extra: Pick<Game, 'trip' | 'mission'> = {}): { game: Game; world: World } {
+  const { island, objects, start } = makeIsland(defOf({ islandIndex, ...extra }), seed);
   return {
     world: { island },
     game: {
-      ...(trip && { trip }), islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, skipped: 0, phase: 'playing',
+      ...extra, islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, skipped: 0, phase: 'playing',
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false },
       items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
       tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],

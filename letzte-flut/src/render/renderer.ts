@@ -2,6 +2,7 @@ import { BOMB, BUILDS, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item } fro
 import { boatOf, centerOf, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { depthAt, hop, statsOf } from '../logic/sim';
+import { sinks } from '../logic/islands';
 import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
@@ -127,7 +128,7 @@ export class Renderer {
 
     c.fillStyle = '#567a70';
     c.fillRect(0, 0, W, H);
-    const nextSea = clock.day < def.waves.length - 1 ? def.seaLevels[clock.day + 1] : -99;
+    const nextSea = clock.day < def.waves.length - 1 || !sinks(def) ? def.seaLevels[clock.day + 1] : -99;
     // Die Sonne wandert: morgens Licht von links, abends von rechts.
     const noon = clock.night ? 0.5 : clock.progress;
     if (this.ground?.tooSlow) { this.ground = null; this.painted = paintTerrain(w.island, this.fine); }
@@ -167,7 +168,7 @@ export class Renderer {
       const x = o.tx + 0.5, y = o.ty + 0.5;
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${o.tx},${o.ty}`) ?? 0) * 70) * 0.05;
-      const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look === 'volcano');
+      const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look === 'volcano', o.holds === 'luggage');
       const giant = o.kind === 'giant';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
@@ -188,11 +189,14 @@ export class Renderer {
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
       const float = depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
       casts.push((q, k) => drawCast(q, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x) * k, Y(y + BUILDS[b.kind].h * 0.35 + float) * k, u * k, false, lean, long));
+      const hides = b.kind === 'tower' && [p, ...g.crabs].some((q) => Math.abs(q.x - x) < 1.3 && q.y < y - 0.4 && q.y > y - 4.4);
       list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + BUILDS[b.kind].h - 0.3, () => {
+        c.globalAlpha = hides ? 0.6 : 1;
         draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x + jx), Y(y + float), u);
+        c.globalAlpha = 1;
         if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time, this.look.fire);
         if (b.leak) { c.fillStyle = '#10242c'; c.beginPath(); c.ellipse(X(x - 0.5), Y(y + 0.35), u * 0.16, u * 0.12, 0.4, 0, 7); c.fill(); }
-        if (whole < 1 && b.kind !== 'trap') this.bar(X(x), Y(b.ty - (b.kind === 'boat' ? 0.3 : 0.45)), u * (b.kind === 'boat' ? 2.2 : 0.8), whole);
+        if (whole < 1 && b.kind !== 'trap') this.bar(X(x), Y(b.ty - (b.kind === 'tower' ? 3.4 : b.kind === 'boat' ? 0.3 : 0.45)), u * (b.kind === 'boat' || b.kind === 'tower' ? 2.2 : 0.8), whole);
       }]);
     }
     for (const d of g.drops) {
@@ -413,8 +417,18 @@ export class Renderer {
     };
     hole(g.player.x, g.player.y, 4.2, 0.55);
     for (const b of g.buildings) if (b.kind === 'fire' && !b.out) hole(b.tx + 0.5, b.ty + 0.4, 6.4, 0.95);
+    const tower = g.buildings.find((b) => b.kind === 'tower'), turn = performance.now() / 2600;
+    if (tower) {
+      hole(tower.tx + 1, tower.ty + 1, 6, 0.8);
+      this.beam(d, X(tower.tx + 1) * k, Y(tower.ty - 2.1) * k, this.unit * k, turn, 'rgba(0,0,0,.75)');
+    }
     if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
     c.drawImage(this.dark, 0, 0, W, H);
+    if (tower) {
+      c.globalCompositeOperation = 'lighter';
+      this.beam(c, X(tower.tx + 1), Y(tower.ty - 2.1), this.unit, turn, `rgba(255,232,160,${0.3 * dusk})`);
+      c.globalCompositeOperation = 'source-over';
+    }
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
     const eyes = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})` };
     for (const q of g.crabs) for (const s of [-1, 1]) {
@@ -423,6 +437,19 @@ export class Renderer {
       c.beginPath();
       c.arc(X(q.x + s * wide + Math.cos(q.angle) * 0.1), Y(q.y - up + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);
       c.fill();
+    }
+  }
+
+  /** Zwei Lichtkegel des Leuchtturms, die sich im Kreis drehen. */
+  private beam(c: CanvasRenderingContext2D, x: number, y: number, unit: number, turn: number, color: string) {
+    const far = unit * 17;
+    for (const a of this.calm ? [0.35] : [turn, turn + Math.PI]) {
+      // Von schräg oben gesehen ist der Kreis flach.
+      const end = (b: number): [number, number] => [x + Math.cos(b) * far, y + unit * 3 * Math.max(0, Math.sin(b)) + Math.sin(b) * far * 0.6];
+      const grad = c.createRadialGradient(x, y, unit * 0.3, x, y, far);
+      grad.addColorStop(0, color); grad.addColorStop(1, color.replace(/[\d.]+\)$/, '0)'));
+      c.fillStyle = grad;
+      c.beginPath(); c.moveTo(x, y - unit * 0.3); c.lineTo(...end(a - 0.13)); c.lineTo(...end(a + 0.13)); c.lineTo(x, y + unit * 0.3); c.fill();
     }
   }
 
@@ -472,7 +499,7 @@ export class Renderer {
   /** Pfeile am Bildrand zum Boot und zu Wrackteilen, wenn sie nicht zu sehen sind. */
   private drawPointers(g: Game, X: (x: number) => number, Y: (y: number) => number) {
     const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, boat = boatOf(g);
-    const point = (x: number, y: number, boatMark: boolean) => {
+    const point = (x: number, y: number, boatMark: boolean, sprite = wreckSprite()) => {
       const sx = X(x), sy = Y(y);
       if (sx > 0 && sy > 0 && sx < W && sy < H) return;
       const dx = sx - W / 2, dy = sy - H / 2, k = Math.min((W / 2 - u * 2.6) / Math.abs(dx || 1), (H / 2 - u * 3.7) / Math.abs(dy || 1));
@@ -482,9 +509,14 @@ export class Renderer {
       c.beginPath(); c.moveTo(px + Math.cos(a) * r * 1.6, py + Math.sin(a) * r * 1.6);
       c.lineTo(px + Math.cos(a + 0.6) * r, py + Math.sin(a + 0.6) * r); c.lineTo(px + Math.cos(a - 0.6) * r, py + Math.sin(a - 0.6) * r); c.fill();
       if (boatMark) draw(c, buildingSprite('boat', 1, 3, this.look.sail), px, py + r * 0.35, u * 0.24);
-      else draw(c, wreckSprite(), px, py, u * 0.6);
+      else draw(c, sprite, px, py + (sprite.h > 100 ? r * 0.45 : 0), u * (sprite.h > 100 ? 0.17 : 0.6));
     };
     if (boat) { const m = centerOf(boat); point(m.x, m.y, true); }
     for (const d of g.drops) if (d.item === 'wreck') point(d.x, d.y, false);
+    const from = (o: { tx: number; ty: number }) => Math.hypot(o.tx - g.player.x, o.ty - g.player.y);
+    const bag = g.objects.filter((o) => o.holds === 'luggage').sort((a, b) => from(a) - from(b))[0];
+    if (bag) point(bag.tx + 0.5, bag.ty + 0.5, false, objectSprite('chest', bag.look, 0, true, false, true));
+    const tower = g.buildings.find((b) => b.kind === 'tower');
+    if (tower) point(tower.tx + 1, tower.ty + 1, false, buildingSprite('tower', 1));
   }
 }

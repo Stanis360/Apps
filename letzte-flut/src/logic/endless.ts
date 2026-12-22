@@ -63,7 +63,7 @@ function trip(seed: number, before: { island: number; motto: Motto } | null, sum
   // Der Urlaub beginnt nie auf dem Vulkan, und keine Insel gleicht der davor.
   const island = pick([0, 1, 2].filter((i) => (before ? i !== before.island : i < 2)));
   const motto = before ? pick([...MOTTOS, ...(island === 2 ? ['stones' as const] : [])].filter((m) => m !== before.motto)) : 'start';
-  return newGame(island, seed, plans, tools, { ...sums, motto, def: endlessDef(island, seed, sums.level, motto) });
+  return newGame(island, seed, plans, tools, { trip: { ...sums, motto, def: endlessDef(island, seed, sums.level, motto) } });
 }
 
 /** Neuer Endlos-Urlaub, mit leeren Händen. */

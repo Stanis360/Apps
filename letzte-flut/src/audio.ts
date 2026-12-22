@@ -85,7 +85,7 @@ export class Sound {
         case 'felled': this.puff(300, 0.5, 0.6); this.tone(110, 45, 0.4, 'triangle', 0.4); break;
         case 'broken': this.puff(420, 0.35, 0.7); break;
         case 'built': this.tone(210, 140, 0.09, 'triangle', 0.4); this.tone(240, 150, 0.09, 'triangle', 0.35, 0.11); break;
-        case 'crafted': case 'supplies': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;
+        case 'crafted': case 'supplies': case 'luggage': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;
         case 'plan': case 'boatStage': [392, 494, 587, 784].forEach((f, i) => this.tone(f, f, 0.24, 'triangle', 0.22, i * 0.1)); break;
         case 'hurt': this.tone(190, 80, 0.2, 'sawtooth', 0.22); break;
         case 'eat': this.puff(1800, 0.06, 0.2); this.tone(330, 440, 0.12, 'sine', 0.2, 0.06); break;

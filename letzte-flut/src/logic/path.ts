@@ -1,5 +1,5 @@
 import { BUILDS, MAP } from './balance';
-import { boatOf, solidTiles } from './actions';
+import { prizeOf, solidTiles } from './actions';
 import type { Building, Game, World } from './state';
 
 /** Bauwerk je Feld, das Krabben aufhält. Fallen und Feuer halten nichts auf. */
@@ -16,7 +16,7 @@ export function barrierTiles(g: Game): Map<number, Building> {
 export const tilesOf = (g: Game, w: World) => (w.tiles ??= { solid: solidTiles(g, w), barrier: barrierTiles(g) });
 
 /**
- * Wegkosten zum nächsten Ziel (Spieler oder Boot) für jedes Feld. Mauern sind
+ * Wegkosten zum nächsten Ziel (Spieler, Boot oder Leuchtturm) für jedes Feld. Mauern sind
  * teuer statt unpassierbar: Krabben laufen außen herum, wenn es sich lohnt, sonst brechen sie durch.
  */
 export function flowField(g: Game, w: World): Float32Array {
@@ -30,7 +30,7 @@ export function flowField(g: Game, w: World): Float32Array {
   };
   const at = (x: number, y: number) => Math.min(MAP - 1, Math.max(0, Math.floor(y))) * MAP + Math.min(MAP - 1, Math.max(0, Math.floor(x)));
   push(at(g.player.x, g.player.y), 0);
-  const boat = boatOf(g);
+  const boat = prizeOf(g);
   if (boat && !boat.leak) for (const [i, b] of barrier) if (b === boat) push(i, 3);
   for (let k = 0; k < buckets.length; k++) {
     const bucket = buckets[k];

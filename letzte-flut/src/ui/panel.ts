@@ -6,6 +6,9 @@ import { ACHIEVEMENT, AWARD, SKIN, SLOT, TIER } from '../texts/erfolge';
 import { tripSums } from '../logic/endless';
 import type { Ending, Profile } from '../logic/save';
 import { ISLANDS } from '../logic/islands';
+import { missionOpen } from '../logic/save';
+import { LEVELS, MISSIONS, planOf, type Level, type MissionId } from '../logic/missions';
+import { LEVEL, MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { ENDINGS, LETTERS, MOTTO, STORY, TRIP, type Letter } from '../texts/briefe';
 import { CAUSE, EXCUSE, ISLAND, TOOL } from '../texts/de';
 import { $, clockText, letterParts } from './hud';
@@ -24,6 +27,12 @@ const row = (...buttons: [string, () => void][]) => {
 const quiet = (...buttons: [string, () => void][]) => {
   const r = row(...buttons);
   r.classList.add('leise');
+  r.querySelectorAll('button').forEach((b) => (b.className = ''));
+  return r;
+};
+/** Reihe in voller Größe ohne hervorgehobenen Knopf. */
+const plain = (...buttons: [string, () => void][]) => {
+  const r = row(...buttons);
   r.querySelectorAll('button').forEach((b) => (b.className = ''));
   return r;
 };
@@ -122,20 +131,55 @@ function showLook(p: Profile, save: () => void, back: () => void) {
 
 export const hidePanel = () => $('tafel').replaceChildren();
 
-export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void, endless: () => void, save: () => void) {
-  const again = () => showMenu(p, resume, start, finale, endless, save);
+export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void, endless: () => void, missions: () => void, save: () => void) {
+  const again = () => showMenu(p, resume, start, finale, endless, missions, save);
   const islands = ISLANDS.slice(0, p.reached + 1).map((d, i): [string, () => void] => [p.reached ? ISLAND[d.id].again : resume ? 'Neue Insel' : 'Spiel starten', () => start(i)]).reverse();
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   show(
     el('h1', 'Letzte Flut'),
     el('p', STORY.intro),
     row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...(p.finished ? [[TRIP.name, endless] as [string, () => void]] : []), ...islands),
+    plain([MISSIONS_TEXT.button(starsOf(p), MISSIONS.length * LEVELS.length), missions]),
     quiet([AWARD.button(p.achievements.length, ACHIEVEMENTS.length), () => showAchievements(p, again)], [AWARD.look, () => showLook(p, save, again)],
       lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
       ...(p.reached ? [['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]] : [])),
     ...(p.reached ? [] : [keys()]),
     el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}${p.finished ? ` ${STORY.seen(p.endings.length)}` : ` ${TRIP.locked}`}`
       : 'Drei Inseln bis zum Festland: Strand, Dschungel und Vulkan.', 'klein'),
+  );
+}
+
+const starsOf = (p: Profile) => MISSIONS.reduce((n, m) => n + (p.missions[m.id] ?? 0), 0);
+
+/** Auswahl der Missionen: je Karte ein Ziel und drei Schwierigkeiten. */
+export function showMissions(p: Profile, saved: Game | null, resume: () => void, start: (id: MissionId, level: Level) => void, back: () => void) {
+  const cards = el('div', '', 'missionen');
+  for (const m of MISSIONS) {
+    const open = missionOpen(p, m.island), done = p.missions[m.id] ?? 0, card = el('section', '', open ? '' : 'zu');
+    card.append(el('h3', MISSION[m.id].name), el('p', MISSION[m.id].goal(m.need?.[0] ?? 0, m.def(0).waves!.length)));
+    if (!open) { card.append(el('small', MISSIONS_TEXT.locked(ISLAND[ISLANDS[m.island].id].name))); cards.append(card); continue; }
+    const levels = el('div', '', 'stufen');
+    for (const l of LEVELS) {
+      const b = el('button', '', l < done ? 'fertig' : '') as HTMLButtonElement;
+      b.append(el('b', LEVEL[l].name), el('small', l < done ? 'geschafft' : LEVEL[l].hard));
+      b.title = MISSION[m.id].goal(m.need?.[l] ?? 0, m.def(l).waves!.length);
+      b.onclick = () => start(m.id, l);
+      levels.append(b);
+    }
+    card.append(levels);
+    cards.append(card);
+  }
+  show(el('h2', MISSIONS_TEXT.name), row(...(saved ? [[MISSIONS_TEXT.resume(MISSION[saved.mission!.id].name), resume] as [string, () => void]] : []), ['Zurück', back]), el('p', MISSIONS_TEXT.intro), cards);
+}
+
+export function showMissionEnd(g: Game, fresh: boolean, start: (id: MissionId, level: Level) => void, other: () => void, menu: () => void) {
+  const { id, level } = g.mission!, won = g.phase === 'won', harder = won && level < 2 ? ((level + 1) as Level) : null, plan = planOf(id);
+  show(
+    el('h2', won ? MISSIONS_TEXT.won : MISSIONS_TEXT.lost),
+    el('p', `${won ? MISSION[id].won : CAUSE[g.cause ?? 'time']} ${MISSIONS_TEXT.score(clockText(playedSeconds(g)), g.kills)}`),
+    ...(won ? (fresh ? [el('p', MISSIONS_TEXT.first(level), 'rekord')] : []) : [el('p', `Ebbe & Flott Reisen dazu: ${EXCUSE[g.cause ?? 'time']}`, 'klein')]),
+    ...(harder ? [el('p', `${LEVEL[harder].name} (${LEVEL[harder].hard}): ${MISSION[id].goal(plan.need?.[harder] ?? 0, plan.def(harder).waves!.length)}`)] : []),
+    row(harder ? [MISSIONS_TEXT.harder(harder), () => start(id, harder)] : won ? [MISSIONS_TEXT.other, other] : [MISSIONS_TEXT.again, () => start(id, level)], ...(harder || !won ? [[MISSIONS_TEXT.other, other] as [string, () => void]] : []), ['Zum Menü', menu]),
   );
 }
 

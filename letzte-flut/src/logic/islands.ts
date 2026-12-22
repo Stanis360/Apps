@@ -1,6 +1,6 @@
 import type { Cost } from './balance';
 
-export type ChestContent = 'wall' | 'trap' | 'supplies';
+export type ChestContent = 'wall' | 'trap' | 'supplies' | 'luggage';
 
 /** Jede Insel der Reise ist ein Eintrag hier. Neue Inseln hinten anhängen. */
 export interface IslandDef {
@@ -31,6 +31,9 @@ export interface IslandDef {
   /** Wrackteile, die nach jeder Nacht insgesamt angespült sein sollen. Sie bestimmen, wann die Flucht frühestens gelingt. */
   wreck: number[];
 }
+
+/** Geht die Insel in der letzten Nacht unter? In manchen Missionen kommt vorher Rettung. */
+export const sinks = (def: IslandDef) => def.seaLevels.at(-1)! > def.peak;
 
 export const ISLANDS: IslandDef[] = [
   {

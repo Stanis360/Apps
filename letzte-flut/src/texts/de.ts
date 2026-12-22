@@ -17,6 +17,7 @@ export const BUILD: Record<BuildId, { name: string; info: string }> = {
   boat: { name: 'Bootsgerüst', info: 'Dein Weg von der Insel. Krabben greifen es an.' },
   wall: { name: 'Steinmauer', info: 'Hält dreimal so viel aus wie eine Palisade.' },
   trap: { name: 'Stachelfalle', info: 'Verletzt Krabben, die darüberlaufen. Hält 8 Treffer.' },
+  tower: { name: 'Leuchtturm', info: 'Halte ihn, bis das Rettungsschiff kommt.' },
 };
 export const PROBLEM: Record<Exclude<PlaceProblem, null>, string> = {
   plan: 'Dafür fehlt dir der Bauplan. Such die Kisten auf der Insel.',
@@ -33,6 +34,10 @@ export const CAUSE: Record<LossCause, string> = {
   crab: 'Die Kreaturen aus dem Meer waren stärker.',
   lava: 'Ein Lavabrocken hat dich erwischt.',
   hunger: 'Du bist verhungert.',
+  tower: 'Der Leuchtturm ist eingestürzt.',
+  truce: 'Du hast ein geschütztes Tier besiegt.',
+  luggage: 'Das Meer hat zu viele Koffer geholt.',
+  time: 'Die Zeit ist um, und es hat nicht gereicht.',
 };
 /** Was der Reiseveranstalter dazu sagt. */
 export const EXCUSE: Record<LossCause, string> = {
@@ -41,6 +46,10 @@ export const EXCUSE: Record<LossCause, string> = {
   crab: '„Unser Animationsteam meint es manchmal zu gut.“',
   lava: '„Die Hot-Stone-Massage ist vom Umtausch ausgeschlossen.“',
   hunger: '„Sie hatten ohne Frühstück gebucht.“',
+  tower: '„Wir nennen es jetzt Leuchtruine. Eintritt: 6 Euro.“',
+  truce: '„Die Krabbe hat eine Ein-Stern-Bewertung über Sie geschrieben.“',
+  luggage: '„Ihr Gepäck macht jetzt einen eigenen Urlaub.“',
+  time: '„Verlängerung ist möglich, gegen Aufpreis.“',
 };
 export const TEXT = {
   day: (n: number) => `Tag ${n}`,

@@ -1,14 +1,15 @@
 import { tripSums } from './endless';
 import type { Profile } from './save';
+import { LEVELS, MISSIONS } from './missions';
 import { defOf, playedSeconds, type Game, type Log } from './state';
 
 export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
 export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
 export const SKINS = {
-  hat: ['straw', 'captain', 'frog', 'plug'],
-  wear: ['stripes', 'hawaii', 'vest', 'trunks'],
+  hat: ['straw', 'captain', 'frog', 'plug', 'light'],
+  wear: ['stripes', 'hawaii', 'vest', 'trunks', 'page'],
   sail: ['plain', 'towel', 'star', 'pirate', 'gold'],
-  fire: ['warm', 'green', 'violet', 'blue'],
+  fire: ['warm', 'green', 'violet', 'blue', 'rainbow'],
 } as const;
 export type Look = { [S in Slot]: (typeof SKINS)[S][number] };
 export const SLOTS_LOOK = Object.keys(SKINS) as Slot[];
@@ -33,7 +34,8 @@ export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, express: 300, ni
 export const ACHIEVEMENTS: Achievement[] = [
   { id: 'escape', tier: 'leicht', skin: ['sail', 'towel'], done: ({ p }) => p.escapes > 0 },
   { id: 'meat', tier: 'leicht', done: ({ g }) => g.log.meat >= GOALS.meat },
-  { id: 'chests', tier: 'leicht', done: ({ g }) => g.log.chests >= defOf(g).chests.length },
+  { id: 'chests', tier: 'leicht', done: ({ g }) => !g.mission && g.log.chests >= defOf(g).chests.length },
+  { id: 'mission', tier: 'leicht', skin: ['wear', 'page'], done: ({ p }) => Object.values(p.missions).some((n) => n > 0) },
   { id: 'story', tier: 'mittel', skin: ['hat', 'captain'], done: ({ p }) => p.finished > 0 },
   { id: 'endings', tier: 'mittel', skin: ['sail', 'star'], done: ({ p }) => p.endings.length === 2 },
   { id: 'sling', tier: 'mittel', skin: ['hat', 'frog'], done: ({ g }) => g.log.sling >= GOALS.sling },
@@ -41,6 +43,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'bombs', tier: 'mittel', done: ({ g }) => g.log.bombs >= GOALS.bombs },
   { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && playedSeconds(g) <= GOALS.express },
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },
+  { id: 'allmissions', tier: 'mittel', skin: ['hat', 'light'], done: ({ p }) => MISSIONS.every((m) => (p.missions[m.id] ?? 0) > 0) },
   { id: 'noleak', tier: 'schwer', skin: ['sail', 'pirate'], done: ({ g, fled }) => fled(1) && g.log.leaks === 0 },
   { id: 'nowalls', tier: 'schwer', skin: ['wear', 'vest'], done: ({ g, fled }) => fled(2) && g.log.walls === 0 },
   { id: 'nofire', tier: 'schwer', skin: ['fire', 'violet'], done: ({ nights, total }) => nights >= GOALS.noFireNights && total('fires') + total('partial') === 0 },
@@ -48,6 +51,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'peace', tier: 'extrem', skin: ['wear', 'trunks'], done: ({ g, fled }) => fled(0) && g.kills === 0 },
   { id: 'untouched', tier: 'extrem', skin: ['hat', 'plug'], done: ({ g, fled }) => fled(1) && g.log.hits === 0 },
   { id: 'manynights', tier: 'extrem', skin: ['sail', 'gold'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.manyNights },
+  { id: 'hardmissions', tier: 'extrem', skin: ['fire', 'rainbow'], done: ({ p }) => MISSIONS.every((m) => p.missions[m.id] === LEVELS.length) },
 ];
 
 /** Trägt alles neu Erreichte ins Profil ein und gibt es zurück. */
@@ -55,7 +59,7 @@ export function award(p: Profile, g: Game): Achievement[] {
   const won = g.phase === 'won';
   const m: Moment = {
     p, g, won,
-    fled: (island) => won && !g.trip && !g.log.partial && g.islandIndex === island,
+    fled: (island) => won && !g.trip && !g.mission && !g.log.partial && g.islandIndex === island,
     nights: g.trip ? tripSums(g).nights : 0,
     total: (key) => Number(g.log[key] ?? 0) + Number(g.trip?.log[key] ?? 0),
   };

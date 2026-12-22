@@ -55,7 +55,7 @@ describe.each(Object.keys(MOTTO) as (keyof typeof MOTTO)[])('Motto %s', (motto) 
       const wreck = def.boat.reduce((s, c) => s + (c.wreck ?? 0), 0);
       expect(wreck).toBeLessThanOrEqual(def.wreck[n - 2]);
       expect(wreck).toBeGreaterThan(def.wreck[n - 3] ?? 0);
-      const { game, world } = newGame(island, seed, [], [], { level, nights: 0, seconds: 0, kills: 0, motto, def, log: newLog() });
+      const { game, world } = newGame(island, seed, [], [], { trip: { level, nights: 0, seconds: 0, kills: 0, motto, def, log: newLog() } });
       const need: Record<string, number> = {}, have: Record<string, number> = {};
       for (const c of [...def.boat, BUILDS.boat.cost, TOOLS.axe, TOOLS.pick, TOOLS.spear]) for (const [i, k] of Object.entries(c) as [Item, number][]) if (i !== 'wreck') need[i] = (need[i] ?? 0) + k;
       for (const o of game.objects) if (tileHeight(world.island.heights, o.tx, o.ty) > def.seaLevels[1]) for (const [i, k] of Object.entries(OBJECTS[o.kind].gives)) have[i] = (have[i] ?? 0) + k;
@@ -69,7 +69,7 @@ test('Story und Endlos-Urlaub haben getrennte Spielstände', () => {
   saveGame(store, story);
   saveGame(store, trip);
   expect(loadGame(store)!.game.trip).toBeUndefined();
-  const back = loadGame(store, true)!;
+  const back = loadGame(store, 'trip')!;
   expect(back.game.trip).toEqual(trip.trip);
   expect(back.world.island.def).toEqual(trip.trip!.def);
 });

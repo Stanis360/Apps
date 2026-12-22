@@ -1,5 +1,5 @@
 import { MAP, type Item } from '../src/logic/balance';
-import { boatOf, centerOf, craft, demolish, distanceTo, eat, interact, missing, place, placeProblem } from '../src/logic/actions';
+import { boatOf, centerOf, prizeOf, craft, demolish, distanceTo, eat, interact, missing, place, placeProblem } from '../src/logic/actions';
 import { clockAt } from '../src/logic/clock';
 import { heightAt, tileHeight } from '../src/logic/island';
 import { tilesOf } from '../src/logic/path';
@@ -55,7 +55,9 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
     return near ? [] : route(tx, ty, 1);
   };
 
-  const ready = () => style.bare || g.tools.length >= 3;
+  /** Missionen ohne Bootsbau. */
+  const task = g.mission && g.mission.id !== 'rush' ? g.mission.id : null;
+  const ready = () => style.bare || !!task || g.tools.length >= 3;
   let shell: number | null = null, mended = 0;
   /** Nächster Platz mit freiem Ring, der diese Nacht trocken bleibt. */
   const findShell = () => {
@@ -124,24 +126,24 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
       for (const b of [...g.buildings]) if (b.kind === 'palisade') demolish(g, w, b.tx, b.ty);
       shell = null;
     }
-    if (style.bare) { /* mit bloßen Händen */ }
+    if (style.bare || task) { /* mit bloßen Händen oder fester Ausrüstung */ }
     else if (!g.tools.includes('axe')) craft(g, 'axe');
     else if (!g.tools.includes('pick')) craft(g, 'pick');
     else if (!g.tools.includes('spear')) craft(g, 'spear');
-    if (g.tools.includes('spear')) craft(g, 'glass');
+    if (g.tools.includes('spear') && task !== 'gems') craft(g, 'glass');
     if (p.hunger < 60 || p.health < 60) eat(g);
     if (!style.nofire && (p.hunger < 50 || p.health < 50) && g.items.berry === 0 && g.items.meat > 0 && g.items.wood >= 5) {
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) place(g, w, 'fire', Math.floor(p.x) + dx, Math.floor(p.y) + dy);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (place(g, w, 'fire', Math.floor(p.x) + dx, Math.floor(p.y) + dy).length && task) break; // sonst mauert er sich ein
       while ((p.hunger < 80 || p.health < 75) && eat(g).length) { /* satt essen */ }
     }
-    const boat = boatOf(g);
-    if (!boat && ready()) {
+    const boat = task ? prizeOf(g) : boatOf(g);
+    if (!boat && !task && ready()) {
       for (const [dx, dy] of [[1, -1], [1, 0], [-3, -1], [-1, -2], [-1, 1], [-3, 0]]) {
         const tx = Math.floor(p.x) + dx, ty = Math.floor(p.y) + dy;
         if (tileHeight(w.island.heights, tx, ty) > safe - 0.1 && !placeProblem(g, w, 'boat', tx, ty)) { place(g, w, 'boat', tx, ty); break; }
       }
     }
-    if (style.hasty && boat && boat.stage! > 0 && !boat.leak && p.health > 70 && !g.rush && canRush(g, w) && g.drops.every((d) => d.item !== 'wreck')
+    if (style.hasty && !task && boat && boat.stage! > 0 && !boat.leak && p.health > 70 && !g.rush && canRush(g, w) && g.drops.every((d) => d.item !== 'wreck')
       && (Object.entries(missing(g, boat)) as [Item, number][]).every(([i, n]) => i === 'wreck' || g.items[i] >= n)) toggleRush(g, w);
     const crab = g.crabs.map((c) => ({ c, d: Math.hypot(c.x - p.x, c.y - p.y) })).sort((a, b) => a.d - b.d)[0];
     if (g.time >= thinkAt) {
@@ -152,6 +154,11 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
         if (!style.nofire && p.hunger < 60 && g.items.berry === 0 && g.items.meat > 0) {
           if (g.items.stone < 3) return ['stone'];
           if (g.items.wood < 5) return ['wood'];
+        }
+        if (task) {
+          if (task === 'gems') return ['obsidian'];
+          if (task === 'light' && !clock.night) return g.items.wood < 20 ? ['wood'] : g.items.stone < 10 ? ['stone'] : [];
+          return [];
         }
         if (style.shell && ready() && g.items.wood < (style.peace ? 170 : 70)) return ['wood'];
         if (style.bare) { /* kein Werkzeug nötig */ }
@@ -167,9 +174,14 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
       const wanted = want();
       const raider = !style.peace && boat && !boat.leak && g.crabs.filter((c) => !c.leaving && (distanceTo(boat, c.x, c.y) < 7 || (c.kind === 'frog' && Math.hypot(c.x - p.x, c.y - p.y) < 6)))
         .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
-      if (raider) path = route(Math.floor(raider.x), Math.floor(raider.y));
+      const bag = task === 'luggage' && g.objects.filter((o) => o.holds === 'luggage').sort((a, b) => Math.hypot(a.tx - p.x, a.ty - p.y) - Math.hypot(b.tx - p.x, b.ty - p.y))[0];
+      const prey = task === 'frogs' && g.crabs.filter((c) => !c.leaving).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      if (bag && Math.hypot(bag.tx + 0.5 - p.x, bag.ty + 0.5 - p.y) < 1.7) interact(g, w);
+      else if (bag) path = route(bag.tx, bag.ty);
+      else if (prey) path = route(Math.floor(prey.x), Math.floor(prey.y));
+      else if (raider) path = route(Math.floor(raider.x), Math.floor(raider.y));
       // Nachts beim Boot bleiben, wie es ein Mensch auch täte.
-      else if (boat && !boat.leak && boat.stage! < boatStages(g).length && clockAt(w.island.def, g.time).night && distanceTo(boat, p.x, p.y) > 5) path = route(boat.tx + 1, boat.ty + 2, 0);
+      else if (boat && !boat.leak && (task || boat.stage! < boatStages(g).length) && clockAt(w.island.def, g.time).night && distanceTo(boat, p.x, p.y) > 5) path = route(boat.tx + 1, boat.ty + 2, 0);
       else if (!boat && wanted.length === 0) path = route(camp % MAP, Math.floor(camp / MAP), 0);
       else if (boat && (wanted.length === 0 || boat.stage! >= boatStages(g).length)) {
         if (distanceTo(boat, p.x, p.y) < 1.2) interact(g, w);
@@ -217,6 +229,8 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
       if (Math.hypot(x - p.x, y - p.y) < 0.15) path.shift();
       else { input.dx = x - p.x; input.dy = y - p.y; }
     }
+    const far = task && task !== 'truce' && g.tools.includes('sling') && g.items.stone > 0 && g.crabs.filter((c) => !c.leaving && Math.hypot(c.x - p.x, c.y - p.y) < 7.5).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+    if (far) input.sling = Math.atan2(far.y - p.y, far.x - p.x);
     update(g, w, input, dt);
     log.minHealth = Math.min(log.minHealth, p.health);
     if (boat && boat.stage === 3 && !log.boatAt) log.boatAt = g.time;

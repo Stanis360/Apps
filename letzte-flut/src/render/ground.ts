@@ -1,5 +1,5 @@
 import { MAP } from '../logic/balance';
-import type { IslandDef } from '../logic/islands';
+import { sinks, type IslandDef } from '../logic/islands';
 import type { Island } from '../logic/island';
 import { FN, type FineHeights } from './terrain';
 
@@ -274,7 +274,7 @@ export class Ground {
     for (const k of ['sandA', 'sandB', 'grassA', 'grassB', 'forestA', 'forestB', 'rockA', 'rockB', 'cliff', 'shallow', 'deep'] as const) gl.uniform3f(this.at.get(k) ?? null, ...rgb(p[k]));
     gl.uniform3f(this.at.get('steps') ?? null, ...p.steps);
     gl.uniform1f(this.at.get('ember') ?? null, p.ember);
-    const ledges = island.def.seaLevels.slice(1, -1);
+    const ledges = island.def.seaLevels.slice(1, sinks(island.def) ? -1 : undefined);
     gl.uniform1fv(this.at.get('ledges') ?? null, Float32Array.from({ length: 5 }, (_, i) => ledges[i] ?? 99));
     this.lava = island.def.lava ?? 1e6;
   }

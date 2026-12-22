@@ -6,6 +6,9 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   escape: { name: 'Abgereist', text: 'Entkomme von einer Insel.' },
   meat: { name: 'Grillmeister', text: `Iss auf einer Insel ${GOALS.meat} Mal Fleisch am Feuer.` },
   chests: { name: 'Alles ausgepackt', text: 'Öffne alle Kisten einer Insel, bevor die Flut sie holt.' },
+  mission: { name: 'Aushilfskraft', text: 'Schaffe eine Mission.' },
+  allmissions: { name: 'Mitarbeiter des Monats', text: 'Schaffe jede Mission mindestens in der Nebensaison.' },
+  hardmissions: { name: 'Überstunden', text: 'Schaffe alle Missionen in den Schulferien.' },
   story: { name: 'Festland in Sicht', text: 'Entkomme vom Vulkan und erreiche das Festland.' },
   endings: { name: 'Kritiker und Klempner', text: 'Sieh dir beide Enden an.' },
   sling: { name: 'Steinschlag', text: `Besiege auf einer Insel ${GOALS.sling} Angreifer mit der Schleuder.` },
@@ -24,10 +27,10 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
 
 export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
 export const SKIN: Record<Slot, Record<string, string>> = {
-  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut' },
-  wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose' },
+  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut' },
+  wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform' },
   sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel' },
-  fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau' },
+  fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },
 };
 
 export const AWARD = {

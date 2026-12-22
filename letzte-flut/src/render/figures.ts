@@ -29,6 +29,11 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
       oval(c, x + s * 5, -38, 3.8, 3.8, '#7fb52e');
       if (!back) { oval(c, x + s * 5 + fx, -38, 2.5, 2.6, '#fff8e4'); oval(c, x + s * 5 + fx * 1.8, -37.7, 1.2, 1.5, '#2a2230'); }
     }
+  } else if (hat === 'light') {
+    for (const [y, w1, w2, h, col] of [[-29, 8, 7.2, 3.2, '#f7f7f2'], [-32.2, 7.2, 6.4, 3.2, '#e4573d'], [-35.4, 6.4, 5.8, 3, '#f7f7f2']] as const) poly(c, [x - w1, y, x + w1, y, x + w2, y - h, x - w2, y - h], col);
+    poly(c, [x - 7, -38, x + 7, -38, x + 7, -39.6, x - 7, -39.6], '#1e3553');
+    poly(c, [x - 4, -39.6, x + 4, -39.6, x + 4, -44, x - 4, -44], '#ffe58a'); oval(c, x, -41.8, 2.2, 1.8, '#fffbe0');
+    poly(c, [x - 5.6, -44, x + 5.6, -44, x, -48.5], '#c8432d');
   } else {
     // Der Stöpsel, falsch herum aufgesetzt.
     poly(c, [x - 7, -29, x + 7, -29, x + 9.5, -38, x - 9.5, -38], '#c8432d');
@@ -80,7 +85,7 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
   c.rect(-40, -70, 80, 72 + (sunk > 1 ? 1 : 12));
   c.clip();
   c.translate(0, sunk - bob);
-  const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c' }[wear], back = fy < -0.3;
+  const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c', page: '#b3263a' }[wear], back = fy < -0.3;
   if (sunk < 8) {
     poly(c, [-6, -8, -1, -8, -1.5, 1 + step * 2.4, -5.5, 1 + step * 2.4], wear === 'trunks' ? skin : '#2f5d73');
     poly(c, [1, -8, 6, -8, 5.5, 1 - step * 2.4, 1.5, 1 - step * 2.4], wear === 'trunks' ? '#c98a5e' : '#28506a');
@@ -115,6 +120,9 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
     c.fillStyle = '#ff7a2c'; c.fillRect(-9, -22, 18, 17);
     c.fillStyle = '#fff3d6'; c.fillRect(-9, -13.5, 18, 2.6);
     if (!back) { c.fillStyle = '#b84a12'; c.fillRect(-0.7, -22, 1.4, 17); c.fillStyle = '#2b3238'; c.fillRect(-2.4, -17.6, 4.8, 2.2); }
+  } else if (wear === 'page') {
+    if (!back) for (const s of [-1, 1]) for (const y of [-17.5, -14, -10.5]) oval(c, s * 3, y, 1.1, 1.1, '#ffd66e');
+    c.fillStyle = '#ffd66e'; c.fillRect(-9, -21.5, 18, 1.8); c.fillRect(-9, -7.6, 18, 1.4);
   } else if (!back) for (const s of [-1, 1]) oval(c, s * 3.6, -16, 0.8, 0.8, '#b06f48');
   c.fillStyle = 'rgba(30,40,70,.16)'; c.fillRect(3, -22, 6, 20);
   c.restore();
@@ -199,6 +207,7 @@ export const FLAME: Record<Look['fire'], { colors: [string, string, string]; glo
   warm: { colors: ['#e4573d', '#ff9a3c', '#ffe58a'], glow: '255,140,50' },
   green: { colors: ['#1f9e5a', '#5fd36a', '#e6ffb0'], glow: '80,220,110' },
   violet: { colors: ['#7a3fc0', '#b978ee', '#f3d9ff'], glow: '170,100,240' },
+  rainbow: { colors: ['#ff4f8b', '#ffd24a', '#8df5e6'], glow: '255,150,210' },
   blue: { colors: ['#2864d8', '#4fb0f5', '#dff6ff'], glow: '80,150,255' },
 };
 export function drawFlame(c: Ctx, x: number, y: number, unit: number, time: number, fire: Look['fire'] = 'warm') {

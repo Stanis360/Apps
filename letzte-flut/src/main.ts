@@ -3,14 +3,17 @@ import { craft, demolish, eat, interact, place, placeProblem } from './logic/act
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
-import { clearGame, loadGame, loadProfile, recordEscape, recordTrip, saveGame, saveProfile, takeLetter, toolsFor, type Ending } from './logic/save';
+import { clearGame, loadGame, loadProfile, recordEscape, recordMission, recordTrip, saveGame, saveProfile, slotOf, takeLetter, toolsFor, type Ending } from './logic/save';
 import { nextTrip, startTrip } from './logic/endless';
+import { sinks } from './logic/islands';
+import { startMission, type Level, type MissionId } from './logic/missions';
+import { MISSION, MISSIONS_TEXT } from './texts/missionen';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
 import { Renderer } from './render/renderer';
 import { Sound } from './audio';
 import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
 import { award } from './logic/achievements';
-import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showPause, showTrip, showTripEnd } from './ui/panel';
+import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showPause, showTrip, showTripEnd } from './ui/panel';
 import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
 import { BUILD, TEXT } from './texts/de';
@@ -78,12 +81,32 @@ function enterTrip(n: { game: Game; world: World }) {
 }
 const newTrip = () => enterTrip(startTrip(freshSeed(), profile.plans));
 function tripMenu() {
-  const saved = loadGame(store, true);
+  const saved = loadGame(store, 'trip');
   showTrip(profile, saved?.game ?? null, () => { use(saved!.game, saved!.world); play(); }, newTrip, menu);
+}
+function enterMission(id: MissionId, level: Level) {
+  const n = startMission(id, level);
+  axeHintAt = -9;
+  use(n.game, n.world);
+  saveGame(store, game);
+  play();
+  hud.letter(MISSION[id].letter, game.time);
+  sound.letter();
+}
+function missionMenu() {
+  const saved = loadGame(store, 'mission');
+  showMissions(profile, saved?.game ?? null, () => { use(saved!.game, saved!.world); play(); }, enterMission, menu);
+}
+function finishMission() {
+  const { id, level } = game.mission!, fresh = game.phase === 'won' && recordMission(profile, id, level), won = award(profile, game);
+  saveProfile(store, profile);
+  $('hud').hidden = true;
+  showMissionEnd(game, fresh, enterMission, missionMenu, menu);
+  addAwards(won);
 }
 /** Bringt den nächsten Brief dieser Insel, falls noch einer fehlt. */
 function post() {
-  if (game.trip) return;
+  if (game.trip || game.mission) return;
   const l = takeLetter(profile, game.islandIndex, LETTERS[game.islandIndex]);
   if (!l) return;
   saveProfile(store, profile);
@@ -91,7 +114,7 @@ function post() {
   sound.letter();
 }
 function toggleLetter() {
-  const last = game.trip ? MOTTO[game.trip.motto].letter : LETTERS[game.islandIndex][profile.letters[game.islandIndex] - 1];
+  const last = game.trip ? MOTTO[game.trip.motto].letter : game.mission ? MISSION[game.mission.id].letter : LETTERS[game.islandIndex][profile.letters[game.islandIndex] - 1];
   if (!hud.dropLetter() && last) hud.letter(last, game.time);
 }
 function menu() {
@@ -102,7 +125,7 @@ function menu() {
   else { const n = fresh(profile.reached); use(n.game, n.world); }
   // Auch ältere Fluchten und Enden zählen.
   if (award(profile, game).length) saveProfile(store, profile);
-  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending), tripMenu, () => saveProfile(store, profile));
+  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending), tripMenu, missionMenu, () => saveProfile(store, profile));
 }
 function pause() {
   if (mode !== 'play') return;
@@ -114,8 +137,9 @@ function pause() {
 }
 function finish() {
   mode = 'end';
-  clearGame(store, !!game.trip);
+  clearGame(store, slotOf(game));
   if (game.trip) { finishTrip(); return; }
+  if (game.mission) { finishMission(); return; }
   if (game.phase === 'won') recordEscape(profile, game);
   const won = award(profile, game);
   saveProfile(store, profile);
@@ -156,7 +180,7 @@ function handle(events: GameEvent[]) {
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
-      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1, world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); break;
+      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
@@ -168,6 +192,7 @@ function handle(events: GameEvent[]) {
         break;
       case 'needTool': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needTool(e.tool)); } break;
       case 'supplies': hud.toast(TEXT.supplies); post(); break;
+      case 'luggage': hud.toast(MISSIONS_TEXT.luggage(e.found, game.mission!.need)); break;
       case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
       case 'boatDamaged': hud.toast(TEXT.leak, true); break;
       case 'fireOut': hud.toast(TEXT.fireOut, true); break;

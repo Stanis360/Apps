@@ -306,6 +306,44 @@ function chest(c: Ctx) {
   oval(c, 0, -5, 1, 1.4, '#5c381d');
 }
 
+function suitcase(c: Ctx, v: number) {
+  const [col, dark, light] = [['#c8553d', '#8f3427', '#e8836a'], ['#3b7f94', '#235567', '#6fb4c6'], ['#d9a13b', '#9c6d1d', '#f5cd74']][v];
+  shadow(c, 2, 6, 15, 5);
+  c.beginPath(); c.moveTo(-5, -13); c.lineTo(-5, -18); c.lineTo(5, -18); c.lineTo(5, -13); c.strokeStyle = '#4a3324'; c.lineWidth = 2.4; c.stroke();
+  c.beginPath(); c.roundRect(-14, -13, 28, 20, 3.5); c.fillStyle = col; c.fill();
+  c.beginPath(); c.roundRect(-14, -13, 28, 6, 3); c.fillStyle = light; c.fill();
+  c.beginPath(); c.roundRect(-14, 2, 28, 5, 3); c.fillStyle = dark; c.fill();
+  for (const x of [-8.5, 8.5]) { line(c, [x, -13, x, 7], '#6b4526', 2.8); oval(c, x, -4, 1.7, 1.7, '#ffd66e'); }
+  // Aufkleber von früheren Reisen.
+  oval(c, -1.5, -3.4, 3.4, 3.2, '#fbf1da'); oval(c, -1.5, -3.4, 1.8, 1.7, '#2fa7a4'); poly(c, [2.6, -1, 6.4, -2, 6.8, 1.4, 3, 2.2], '#fbf1da');
+}
+
+/** Leuchtturm auf zwei mal zwei Feldern, Mittelpunkt bei 0, 0. */
+function lighthouse(c: Ctx, worn: number) {
+  shadow(c, 6, 22, 40, 14);
+  for (const [x, y, r] of [[-26, 22, 9], [-14, 28, 9], [0, 30, 10], [14, 28, 9], [26, 21, 9]]) { oval(c, x, y, r, r * 0.7, '#7d858d'); oval(c, x - 2, y - 2, r * 0.6, r * 0.32, '#c2c4bd'); }
+  const at = (y: number) => 25 - (25 - y) * 0.095, bottom = 26, top = -86;
+  for (let i = 0; i < 7; i++) {
+    const y0 = bottom - ((bottom - top) * i) / 7, y1 = bottom - ((bottom - top) * (i + 1)) / 7, a = at(y0), b = at(y1), red = i % 2 === 0;
+    c.beginPath(); c.moveTo(-a, y0); c.quadraticCurveTo(0, y0 + 7, a, y0); c.lineTo(b, y1); c.quadraticCurveTo(0, y1 + 7, -b, y1); c.closePath(); c.fillStyle = red ? '#df4f37' : '#fbf3e2'; c.fill();
+    c.beginPath(); c.moveTo(-a, y0); c.quadraticCurveTo(-a * 0.75, y0 + 3, -a * 0.5, y0 + 4.6); c.lineTo(-b * 0.5, y1 + 4.6); c.lineTo(-b, y1); c.closePath(); c.fillStyle = red ? '#f27a5e' : '#ffffff'; c.fill();
+    c.beginPath(); c.moveTo(a, y0); c.quadraticCurveTo(a * 0.75, y0 + 3, a * 0.45, y0 + 5); c.lineTo(b * 0.45, y1 + 5); c.lineTo(b, y1); c.closePath(); c.fillStyle = red ? '#ab3324' : '#d2c9b8'; c.fill();
+  }
+  c.beginPath(); c.moveTo(-6, 31); c.lineTo(-6, 15); c.arc(0, 15, 6, Math.PI, 0); c.lineTo(6, 31); c.closePath(); c.fillStyle = '#4a2f1c'; c.fill();
+  c.beginPath(); c.moveTo(-4.4, 30); c.lineTo(-4.4, 15.4); c.arc(0, 15.4, 4.4, Math.PI, 0); c.lineTo(4.4, 30); c.closePath(); c.fillStyle = '#8a5a34'; c.fill(); oval(c, 2.6, 22, 0.9, 0.9, '#ffd66e');
+  for (const [x, y] of [[-3, -14], [3, -48]]) { c.beginPath(); c.roundRect(x - 3.4, y - 5, 6.8, 10, 3); c.fillStyle = '#1e3553'; c.fill(); poly(c, [x - 2, y - 3, x, y - 3, x - 2, y + 2], '#8fc7dc'); }
+  oval(c, 0, -84, 19, 6, '#1e3553'); poly(c, [-19, -84, 19, -84, 19, -88, -19, -88], '#1e3553'); oval(c, 0, -88, 19, 5.4, '#35557c');
+  for (let i = -3; i <= 3; i++) line(c, [i * 5.8, -86 + Math.abs(i) * -0.6, i * 5.8, -97 - Math.abs(i) * 0.4], '#e6ecef', 1.2);
+  line(c, [-18, -98, 0, -96.4, 18, -98], '#e6ecef', 1.4);
+  poly(c, [-10, -90, 10, -90, 10, -110, -10, -110], '#ffe9a0'); poly(c, [-10, -90, -4, -90, -4, -110, -10, -110], '#fff8d6'); oval(c, 0, -100, 5, 6, '#ffffff');
+  for (const x of [-10, -3.4, 3.4, 10]) line(c, [x, -90, x, -110], '#1e3553', 1.5);
+  c.beginPath(); c.moveTo(-14, -110); c.quadraticCurveTo(-10, -123, 0, -125); c.quadraticCurveTo(10, -123, 14, -110); c.quadraticCurveTo(0, -105, -14, -110); c.fillStyle = '#c8432d'; c.fill();
+  c.beginPath(); c.moveTo(-12, -111); c.quadraticCurveTo(-8, -121, 0, -124); c.quadraticCurveTo(-4, -117, -5, -108.6); c.closePath(); c.fillStyle = '#f27a5e'; c.fill();
+  oval(c, 0, -126, 2.4, 2.4, '#ffd66e');
+  if (worn > 0) { line(c, [-14, 6, -7, -2, -12, -12, -5, -20], '#5c2018', 1.8); line(c, [10, -30, 5, -38, 9, -46], '#5c2018', 1.6); }
+  if (worn > 0.5) { line(c, [12, 12, 6, 2, 11, -8, 4, -16], '#5c2018', 2.2); line(c, [-9, -56, -4, -64, -8, -74], '#5c2018', 1.8); }
+}
+
 function stake(c: Ctx, x: number, y: number, h: number, col: string, side: string) {
   poly(c, [x - 4, y, x - 4, y - h, x, y - h - 6, x + 4, y - h, x + 4, y], col);
   poly(c, [x + 1, y, x + 1, y - h - 4.5, x + 4, y - h, x + 4, y], side);
@@ -354,6 +392,7 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       line(c, [8, 7, -7, 0], '#8a5a34', 4);
       if (extra) oval(c, 0, 4, 6, 3, '#3a3a3f');
       break;
+    case 'tower': lighthouse(c, worn); break;
     case 'boat': {
       // Mittelpunkt des 3 × 2 Felder großen Platzes. extra = fertige Teile.
       shadow(c, 3, 19, 48, 11);
@@ -421,8 +460,9 @@ function pattern(c: Ctx, sail: Look['sail']) {
 
 const third = (look: number) => Math.min(2, Math.floor(look * 3));
 
-export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, volcano = false): Sprite {
+export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, volcano = false, luggage = false): Sprite {
   const v = third(look);
+  if (luggage) return sprite(`suitcase${v}`, 40, 36, 20, 24, (c) => suitcase(c, v), true);
   if (volcano && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v), true);
   switch (kind) {
     case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v), true);
@@ -440,6 +480,7 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
 export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain'): Sprite {
   const worn = whole > 0.66 ? 0 : whole > 0.33 ? 0.5 : 1;
   if (kind === 'boat') return sprite(`boat${extra}${sail}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra, sail), true);
+  if (kind === 'tower') return sprite(`tower${worn}`, 92, 176, 44, 134, (c) => building(c, kind, worn, 0), true);
   return sprite(`${kind}${worn}${extra}`, 44, 56, 21, 36, (c) => building(c, kind, worn, extra), kind !== 'trap' && kind !== 'fire');
 }
 

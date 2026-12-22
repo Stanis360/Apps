@@ -1,7 +1,9 @@
 import { BERRY_REGROW, BOMB, BRUTE, CRAB, DAMAGE, DEEP, FROG, MAP, OBJECTS, PLAYER, REACH, SLING, TRAP, type Cost } from './balance';
-import { boatOf, centerOf, covers, distanceTo, gain, nearFire } from './actions';
+import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, tileHeight } from './island';
+import { sinks, type IslandDef } from './islands';
+import { judge } from './missions';
 import { flowField, tilesOf } from './path';
 import { nextRandom } from './rng';
 import { boatStages, mapChanged, type Building, type Crab, type CreatureKind, type Game, type GameEvent, type LossCause, type World } from './state';
@@ -64,7 +66,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     if (input.aim === null) p.facing = Math.atan2(input.dy, input.dx);
   }
   if (input.aim !== null) p.facing = input.aim;
-  if (depth > DEEP) hurt(g, PLAYER.swimDamage * dt, clockAt(w.island.def, g.time).day === w.island.def.waves.length - 1 ? 'flood' : 'swim', out);
+  if (depth > DEEP) hurt(g, PLAYER.swimDamage * dt, sinks(w.island.def) && clockAt(w.island.def, g.time).day === w.island.def.waves.length - 1 ? 'flood' : 'swim', out);
 }
 
 const angleGap = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
@@ -219,7 +221,7 @@ function spawnCrabs(g: Game, w: World) {
   }
   const wanted = Math.min(def.waves[c.day], Math.ceil((c.progress / 0.5) * def.waves[c.day]));
   if (g.spawned >= wanted) return;
-  const boat = boatOf(g);
+  const boat = prizeOf(g);
   const target = boat && random(g) < 0.5 ? centerOf(boat) : g.player;
   for (let tries = 0; tries < 60; tries++) {
     const a = random(g) * Math.PI * 2, r = 9 + random(g) * 22;
@@ -245,7 +247,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
   const { solid, barrier } = tilesOf(g, w);
   const fires = g.buildings.filter((b) => b.kind === 'fire' && !b.out);
   const traps = g.buildings.filter((b) => b.kind === 'trap');
-  const p = g.player, boat = g.buildings.find((b) => b.kind === 'boat' && !b.leak);
+  const p = g.player, prize = prizeOf(g), boat = prize?.leak ? undefined : prize;
   for (const c of g.crabs) {
     const m = c.kind === 'brute' ? BRUTE : CRAB;
     c.leaving = !c0.night;
@@ -433,10 +435,10 @@ function wreckage(g: Game, w: World, out: GameEvent[]) {
   }
 }
 
-/** Kann der Spieler gerade die Flut rufen? Am letzten Tag nicht, die wäre das Ende. */
+/** Kann der Spieler gerade die Flut rufen? Am letzten Tag nicht, wenn die das Ende wäre. */
 export const canRush = (g: Game, w: World) => {
   const c = clockAt(w.island.def, g.time);
-  return g.phase === 'playing' && !c.night && c.day < w.island.def.waves.length - 1;
+  return g.phase === 'playing' && !c.night && (c.day < w.island.def.waves.length - 1 || !sinks(w.island.def));
 };
 /** Ruft die Flut oder nimmt den Ruf zurück. */
 export function toggleRush(g: Game, w: World): boolean {
@@ -444,9 +446,9 @@ export function toggleRush(g: Game, w: World): boolean {
   return g.rush;
 }
 /** Zeitraffer gegen Leerlauf: am Tag auf Wunsch, nachts von selbst, sobald alle Angreifer besiegt sind. */
-function hurry(g: Game, c: Clock, waves: number[], dt: number, out: GameEvent[]) {
-  const last = c.day === waves.length - 1;
-  if (last || (c.night ? g.spawned < waves[c.day] || g.crabs.length > 0 : !g.rush)) return;
+function hurry(g: Game, c: Clock, def: IslandDef, dt: number, out: GameEvent[]) {
+  const last = c.day === def.waves.length - 1 && sinks(def);
+  if (last || (c.night ? g.spawned < def.waves[c.day] || g.crabs.length > 0 : !g.rush)) return;
   if (c.night && !g.rush) {
     g.rush = true;
     out.push({ type: 'cleared' });
@@ -463,7 +465,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   if (g.phase !== 'playing') return out;
   const def = w.island.def, before = clockAt(def, g.time);
   g.time += dt;
-  hurry(g, before, def.waves, dt, out);
+  hurry(g, before, def, dt, out);
   const now = clockAt(def, g.time);
   if (now.night && !before.night) {
     g.rush = false;
@@ -485,6 +487,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   if (g.phase === 'playing') moveShots(g, w, dt, out);
   if (g.phase === 'playing') erupt(g, w, out);
   wreckage(g, w, out);
+  judge(g, w, out);
   if (g.phase === 'playing' && g.time >= totalSeconds(def)) hurt(g, 1000, 'flood', out);
   return out;
 }

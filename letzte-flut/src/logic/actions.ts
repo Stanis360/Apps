@@ -17,6 +17,9 @@ export function distanceTo(b: Building, x: number, y: number): number {
   return Math.hypot(Math.max(b.tx - x, 0, x - b.tx - w), Math.max(b.ty - y, 0, y - b.ty - h));
 }
 export const boatOf = (g: Game) => g.buildings.find((b) => b.kind === 'boat');
+export const towerOf = (g: Game) => g.buildings.find((b) => b.kind === 'tower');
+/** Worauf es die Angreifer außer dem Spieler abgesehen haben. */
+export const prizeOf = (g: Game) => boatOf(g) ?? towerOf(g);
 export const known = (g: Game, kind: BuildId) => !BUILDS[kind].needsPlan || g.plans.includes(kind);
 
 export type PlaceProblem = 'plan' | 'cost' | 'far' | 'water' | 'blocked' | 'second' | null;
@@ -63,7 +66,7 @@ export function craft(g: Game, tool: ToolId): GameEvent[] {
 /** Abreißen gibt die Hälfte zurück. Das Boot lässt sich nicht abreißen. */
 export function demolish(g: Game, w: World, tx: number, ty: number): GameEvent[] {
   const b = g.buildings.find((o) => covers(o, tx, ty));
-  if (g.phase !== 'playing' || !b || b.kind === 'boat' || distanceTo(b, g.player.x, g.player.y) > 5) return [];
+  if (g.phase !== 'playing' || !b || b.kind === 'boat' || b.kind === 'tower' || distanceTo(b, g.player.x, g.player.y) > 5) return [];
   g.buildings = g.buildings.filter((o) => o !== b);
   const back: Cost = {};
   const whole = b.hp / BUILDS[b.kind].hp;
@@ -122,7 +125,7 @@ export function interaction(g: Game, w: World): Interaction | null {
   }
   const damaged = near.find((b) => b.hp < BUILDS[b.kind].hp && b.kind !== 'trap');
   if (damaged) {
-    const cost: Cost = damaged.kind === 'wall' ? { stone: 1 } : { wood: 1 };
+    const cost: Cost = damaged.kind === 'wall' ? { stone: 1 } : damaged.kind === 'tower' ? { wood: 2, stone: 1 } : { wood: 1 };
     return { kind: 'repair', id: damaged.id, cost, ready: canPay(g, cost) };
   }
   return boat ? { kind: 'deliver', ready: false } : null;
@@ -144,6 +147,10 @@ export function interact(g: Game, w: World): GameEvent[] {
       const items: Cost = had ? (plan === 'wall' ? { stone: 12 } : { wood: 8, fiber: 6 }) : (plan === 'wall' ? { stone: 4 } : { wood: 3, fiber: 2 });
       gain(g, items);
       return [{ type: 'plan', plan, known: had }, { type: 'gain', ...spot, items }];
+    }
+    if (chest.holds === 'luggage') {
+      const m = g.mission!;
+      return [{ type: 'luggage', found: ++m.found }];
     }
     const items: Cost = { wood: 8, stone: 6, fiber: 8, berry: 4, ...(g.islandIndex > 0 ? { hardwood: 2 } : {}) };
     gain(g, items);
