@@ -1,3 +1,6 @@
+import Phaser from 'phaser';
+import { isTouch } from '../logic/touch';
+
 /** Farben und Schrift für den bunten Comic-Look. */
 export const COLORS = {
   ink: 0x1b1230,
@@ -51,4 +54,17 @@ export const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';
 
 export function textStyle(size: number, color = '#ffffff'): Phaser.Types.GameObjects.Text.TextStyle {
   return { fontFamily: FONT, fontSize: `${size}px`, color, fontStyle: 'bold', stroke: '#1b1230', strokeThickness: Math.max(3, Math.round(size / 6)) };
+}
+
+/** Macht einen Text anklickbar; nach setText nochmal aufrufen. Am Handy ist die Fläche größer als der Text (mindestens minH hoch). */
+export function tappable(t: Phaser.GameObjects.Text, minH = 76): Phaser.GameObjects.Text {
+  if (!isTouch()) return t.input ? t : t.setInteractive({ useHandCursor: true });
+  const py = Math.max(0, (minH - t.height) / 2), px = 10;
+  const area = new Phaser.Geom.Rectangle(-px, -py, t.width + 2 * px, t.height + 2 * py);
+  if (t.input) {
+    t.input.hitArea = area;
+    t.input.customHitArea = true;
+    return t;
+  }
+  return t.setInteractive({ hitArea: area, hitAreaCallback: Phaser.Geom.Rectangle.Contains, useHandCursor: true });
 }
