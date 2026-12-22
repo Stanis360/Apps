@@ -292,12 +292,18 @@ export interface TerrainOpts {
   seed?: number;
   /** Anteil der Bodenfelder mit Schmuck. */
   density?: number;
-  /** Zusätzliches auf dem Boden, unter den Felsen (Erzfelder). */
-  ground?: (g: C) => void;
+  /** Zusätzliches auf dem Boden, unter den Felsen (Erzfelder). `box`: die Felder, die dieses Stück berührt. */
+  ground?: (g: C, box: { x0: number; y0: number; x1: number; y1: number }) => void;
 }
+
+/** Pause zwischen zwei Stücken, die noch niemand sieht. */
+const REST_MS = 450;
+/** Am Anfang ist genug anderes zu tun. */
+const FIRST_MS = 5000;
 
 /** Bild der ganzen Karte aus Stücken. Das sichtbare Stück kommt sofort, der Rest in den Bildern danach. */
 export class Terrain {
+  private nextAt: number;
   private todo: { x: number; y: number }[] = [];
   private keys: string[] = [];
   private wall: Path2D;
@@ -308,6 +314,7 @@ export class Terrain {
 
   constructor(private scene: Phaser.Scene, private grid: Grid, private theme: Theme, private o: TerrainOpts = {}) {
     const { w, h } = grid, x0 = grid.x0 ?? 0, y0 = grid.y0 ?? 0, art = themeArt(theme);
+    this.nextAt = scene.game.loop.time + FIRST_MS;
     this.wall = contour(grid);
     this.wall.rect((x0 - 3) * T, (y0 - 3) * T, (w + 6) * T, (h + 6) * T);
     // Tiefe im Fels: je weiter vom Boden weg, desto dunkler
@@ -338,13 +345,15 @@ export class Terrain {
     scene.events.once('shutdown', () => { for (const k of this.keys) scene.textures.remove(k); this.todo = []; });
   }
 
-  /** Malt alles im Blick sofort und danach höchstens ein weiteres Stück. */
+  /** Malt alles im Blick sofort, den Rest nach und nach: ein Stück kostet einige Millisekunden, jedes Bild eins würde ruckeln. */
   update(view: { x: number; y: number; right: number; bottom: number }, pad = 64) {
     if (!this.todo.length) return;
     const cx = (view.x + view.right) / 2 - CHUNK / 2, cy = (view.y + view.bottom) / 2 - CHUNK / 2;
     const near = (p: { x: number; y: number }) => p.x < view.right + pad && p.x + CHUNK > view.x - pad && p.y < view.bottom + pad && p.y + CHUNK > view.y - pad;
     this.todo.sort((a, b) => Math.hypot(b.x - cx, b.y - cy) - Math.hypot(a.x - cx, a.y - cy));
-    let extra = 1;
+    const now = this.scene.game.loop.time;
+    let extra = now >= this.nextAt ? 1 : 0;
+    if (extra) this.nextAt = now + REST_MS;
     while (this.todo.length && (near(this.todo[this.todo.length - 1]) || extra-- > 0)) this.bake(this.todo.pop()!);
   }
 
@@ -368,12 +377,18 @@ export class Terrain {
       g.fillStyle = f;
       g.fillRect(cx - r, cy - r, r * 2, r * 2);
     }
-    this.o.ground?.(g);
+    const box = { x0: Math.max(grid.x0 ?? 0, Math.floor(ox / T) - 2), y0: Math.max(grid.y0 ?? 0, Math.floor(oy / T) - 2), x1: Math.min((grid.x0 ?? 0) + grid.w, Math.ceil((ox + W) / T) + 2), y1: Math.min((grid.y0 ?? 0) + grid.h, Math.ceil((oy + H) / T) + 2) };
+    this.o.ground?.(g, box);
+    // am Kartenrand steht immer Fels
+    let rock = ox <= x0 || oy <= y0 || ox + CHUNK >= x0 + grid.w * T || oy + CHUNK >= y0 + grid.h * T;
+    for (let y = box.y0; y < box.y1 && !rock; y++) for (let x = box.x0; x < box.x1 && !rock; x++) rock = grid.solid(x - (grid.x0 ?? 0), y - (grid.y0 ?? 0));
     // Schatten der Felsen auf dem Boden, nach unten versetzt
-    g.save();
-    g.translate(2, 7);
-    for (const [w, a] of [[46, 0.09], [32, 0.11], [20, 0.14], [9, 0.2]]) { g.strokeStyle = css(0x07030c, a); g.lineWidth = w; g.stroke(this.wall); }
-    g.restore();
+    if (rock) {
+      g.save();
+      g.translate(2, 7);
+      for (const [w, a] of [[46, 0.09], [32, 0.11], [20, 0.14], [9, 0.2]]) { g.strokeStyle = css(0x07030c, a); g.lineWidth = w; g.stroke(this.wall); }
+      g.restore();
+    }
     for (const { x, y, d, flip } of this.things) {
       if (x < ox - 30 || x > ox + W + 30 || y < oy - 30 || y > oy + H + 30) continue;
       g.save();
@@ -382,6 +397,13 @@ export class Terrain {
       g.drawImage(d.c, -d.r, -d.r);
       g.restore();
     }
+    if (rock) this.rocks(g, art, x0, y0);
+    tex.refresh();
+    this.scene.add.image(ox, oy, key).setOrigin(0).setDepth(-1);
+  }
+
+  private rocks(g: C, art: ReturnType<typeof themeArt>, x0: number, y0: number) {
+    const { grid, theme: t } = this, paper = (c: HTMLCanvasElement) => g.createPattern(c, 'repeat')!;
     // Vorderseite der Felsen
     g.fillStyle = paper(art.rock);
     g.fill(this.wall, 'evenodd');
@@ -409,8 +431,6 @@ export class Terrain {
     g.lineWidth = 1.3;
     g.stroke(this.wall);
     g.restore();
-    tex.refresh();
-    this.scene.add.image(ox, oy, key).setOrigin(0).setDepth(-1);
   }
 }
 

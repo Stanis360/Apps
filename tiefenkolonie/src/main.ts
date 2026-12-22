@@ -27,6 +27,8 @@ const game = new Phaser.Game({
   backgroundColor: '#1b1230',
   pixelArt: false,
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+  // Sonst zählt Phaser nach Start und Tab-Wechsel 120 Bilder lang höchstens 17 ms je Bild: Zeitlupe auf langsamen Handys
+  fps: { panicMax: 0 },
   physics: { default: 'arcade', arcade: { debug: false } },
   // Töne macht das Spiel selbst (audio.ts)
   audio: { noAudio: true },

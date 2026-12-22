@@ -71,11 +71,11 @@ export function tappable(t: Phaser.GameObjects.Text, minH = 76): Phaser.GameObje
 
 /** Glanz oben und dunkle Kante unten auf eine Karte oder Tafel, nach dem Füllen aufrufen. */
 export function sheen(g: Phaser.GameObjects.Graphics, x: number, y: number, w: number, h: number, r: number): Phaser.GameObjects.Graphics {
-  // in feinen Stufen, damit hinter der Schrift keine Kante steht
-  for (let i = 1; i <= 8; i++) {
-    const up = (h * 0.6 * i) / 8, down = (h * 0.4 * i) / 8;
-    g.fillStyle(0xffffff, 0.013).fillRoundedRect(x, y, w, Math.max(up, r), { tl: r, tr: r, bl: 0, br: 0 });
-    g.fillStyle(0x000000, 0.03).fillRoundedRect(x, y + h - Math.max(down, r), w, Math.max(down, r), { tl: 0, tr: 0, bl: r, br: r });
-  }
+  // Verlauf statt Kante, damit hinter der Schrift kein Streifen steht; die runden Ecken bleiben einfarbig
+  const up = Math.max(0, h * 0.6 - r), down = Math.max(0, h * 0.4 - r);
+  g.fillStyle(0xffffff, 0.1).fillRoundedRect(x, y, w, r, { tl: r, tr: r, bl: 0, br: 0 });
+  g.fillGradientStyle(0xffffff, 0xffffff, 0xffffff, 0xffffff, 0.1, 0.1, 0, 0).fillRect(x, y + r, w, up);
+  g.fillGradientStyle(0, 0, 0, 0, 0, 0, 0.2, 0.2).fillRect(x, y + h - r - down, w, down);
+  g.fillStyle(0x000000, 0.2).fillRoundedRect(x, y + h - r, w, r, { tl: 0, tr: 0, bl: r, br: r });
   return g.lineStyle(1.5, 0xffffff, 0.2).strokeRoundedRect(x + 1.5, y + 1.5, w - 3, h - 3, Math.max(2, r - 1));
 }

@@ -28,16 +28,16 @@ export class BaseLook {
       seed: 11,
       density: 0.035,
       bare: (x, y) => { const X = x + x0, Y = y + y0; return oreAt(map, X, Y) !== null || (Math.abs(X - 32) < 4 && Math.abs(Y - 20) < 4); },
-      ground: (g) => {
+      ground: (g, box) => {
         // zarte Feldecken als Hilfe beim Bauen
         g.fillStyle = css(0xe8fff0, 0.13);
-        for (let y = y0; y <= y0 + h; y++) for (let x = x0; x <= x0 + w; x++) g.fillRect(x * TILE - 1, y * TILE - 1, 2, 2);
+        for (let y = box.y0; y <= box.y1; y++) for (let x = box.x0; x <= box.x1; x++) g.fillRect(x * TILE - 1, y * TILE - 1, 2, 2);
         for (const { path } of fields) {
           for (const [lw, a] of [[26, 0.12], [14, 0.2], [5, 0.3]]) { g.strokeStyle = css(0x2c2030, a); g.lineWidth = lw; g.stroke(path); }
           g.fillStyle = css(0x4a3a44, 0.88);
           g.fill(path);
         }
-        for (let y = y0; y < y0 + h; y++) for (let x = x0; x < x0 + w; x++) {
+        for (let y = box.y0; y < box.y1; y++) for (let x = box.x0; x < box.x1; x++) {
           const o = oreAt(map, x, y);
           if (o) oreLump(g, (x + 0.5) * TILE, (y + 0.5) * TILE, o, [0, 1, 2, 3, 4].map((k) => hash(x, y, k + 40)));
         }
