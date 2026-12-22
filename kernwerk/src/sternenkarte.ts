@@ -1,17 +1,17 @@
-import { malePlanet } from './bilder';
+import { Color } from 'three';
 import { PLANETEN, PLANET_IDS, ROHRE, TEILE, planetName, postenName, zahl } from './daten';
 import type { PlanetId, Ware } from './daten';
 import type { Fabrik } from './fabrik';
-import { FARBEN as C, TAU, dot, mix, rr } from './figuren';
-import type { Stift } from './figuren';
+import { mix } from './figuren';
 import { malePosten } from './forschungsblick';
-import { zufall } from './karte';
 import { TORTEILE, TOR_ABSCHNITTE } from './reise';
 import type { Reise } from './reise';
+import type { Weltall } from './welt/weltall';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const LAGE: Record<PlanetId, [number, number]> = { eis: [0.2, 0.25], lava: [0.8, 0.25], wueste: [0.2, 0.75], salz: [0.8, 0.75] };
 type Wahl = PlanetId | 'tor';
+const ENERGIE = new Color(3.4, 1.5, 0.35), SPUR = new Color(2.6, 1.2, 0.4), BAHN = new Color(0.35, 0.4, 0.55);
 
 /** Vollbild mit allen Planeten, dem Sternentor, den neuen Teilen und den Boni. */
 export class Sternenkarte {
@@ -22,15 +22,11 @@ export class Sternenkarte {
   private flug: { von: PlanetId | 'tor'; nach: PlanetId; t: number } | null = null;
   private bild = '';
   private readonly knoten = {} as Record<Wahl, HTMLButtonElement>;
-  private planeten?: Record<PlanetId, HTMLCanvasElement>;
-  private readonly sterne: [number, number, number][];
   private breite = 0;
   private hoehe = 0;
   private mass = 0;
 
-  constructor(private readonly hole: () => Reise | null, private readonly wechsle: (f: Fabrik, neu: boolean) => void, private readonly gebaut: () => void, private readonly ruhig: boolean) {
-    const rnd = zufall(7);
-    this.sterne = Array.from({ length: 170 }, () => [rnd(), rnd(), rnd()]);
+  constructor(private readonly hole: () => Reise | null, private readonly wechsle: (f: Fabrik, neu: boolean) => void, private readonly gebaut: () => void, private readonly ruhig: boolean, private readonly bildnis: (id: PlanetId) => HTMLCanvasElement) {
     for (const id of [...PLANET_IDS, 'tor'] as Wahl[]) {
       const b = document.createElement('button');
       b.dataset.ort = id;
@@ -48,12 +44,6 @@ export class Sternenkarte {
     $('sterne').hidden = !offen;
     this.bild = '';
     if (!offen || !r) return;
-    this.planeten ??= Object.fromEntries(PLANET_IDS.map((id) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 840;
-      malePlanet(c, id, false);
-      return [id, c];
-    })) as Record<PlanetId, HTMLCanvasElement>;
     this.system = r.angekommen ? r.system : r.aktiv.system;
     this.wahl = r.aktiv.system === this.system ? r.aktiv.id : 'eis';
     $('sseite').scrollTo(0, 0);
@@ -63,13 +53,9 @@ export class Sternenkarte {
 
   groesse() {
     if (!this.offen) return;
-    const c = $<HTMLCanvasElement>('himmelbild'), d = Math.min(2, devicePixelRatio || 1);
     this.breite = $('himmel').clientWidth;
     this.hoehe = $('himmel').clientHeight;
     this.mass = Math.min(this.breite * 0.32, this.hoehe * 0.36, 280);
-    c.width = this.breite * d;
-    c.height = this.hoehe * d;
-    c.getContext('2d')!.setTransform(d, 0, 0, d, 0, 0);
     for (const [id, b] of Object.entries(this.knoten)) {
       const [x, y] = this.ort(id as Wahl);
       Object.assign(b.style, { left: `${x}px`, top: `${y}px`, width: `${this.mass * 0.84}px`, height: `${this.mass * 0.84}px` });
@@ -122,7 +108,7 @@ export class Sternenkarte {
       const n = r.aktiv.boni[id] ?? 0;
       return `<li class="${n ? 'an' : ''}"><canvas width="120" height="120"></canvas><div><h3>${PLANETEN[id].bonus}</h3><p><b>${n ? `Aktiv${n > 1 ? `, ${n}-fach` : ''}` : `Kern vom ${PLANETEN[id].name}en`}</b></p></div></li>`;
     }).join('');
-    $('boni').querySelectorAll('canvas').forEach((c, i) => c.getContext('2d')!.drawImage(this.planeten![PLANET_IDS[i]], 60, 60, 720, 720, 4, 4, 112, 112));
+    $('boni').querySelectorAll('canvas').forEach((c, i) => c.getContext('2d')!.drawImage(this.bildnis(PLANET_IDS[i]), 0, 0, 120, 120));
   }
 
   /** Inhalt des Blatts rechts: Planet oder Tor. */
@@ -169,74 +155,49 @@ export class Sternenkarte {
   }
 
   // ---------- Bild ----------
-  male(t: number, dt: number) {
+  /** Zeichnet alles ins All. Eine Einheit ist ein Bildpunkt, so sitzen Planeten und Knöpfe übereinander. */
+  male(all: Weltall, t: number, dt: number) {
     const r = this.hole();
     if (!r || !this.offen) return;
-    const x = $<HTMLCanvasElement>('himmelbild').getContext('2d')!, { breite: B, hoehe: H, mass: D } = this;
-    if (this.ruhig) t = 0;
-    x.clearRect(0, 0, B, H);
-    for (const [a, b, c] of this.sterne) dot(x, a * B, b * H, 0.5 + c, `rgba(255,240,225,${0.3 + 0.5 * Math.abs(Math.sin(t * 0.6 + c * 30))})`);
+    const D = this.mass;
+    all.beginne(this.ruhig ? 0 : t);
     const [mx, my] = this.ort('tor'), hier = PLANET_IDS.map((id) => r.auf(id, this.system)).filter((f) => !!f);
     for (const f of hier) {
       if (f.kernZeit === null) continue;
+      // Energie fließt vom Kern zum Tor.
       const [a, b] = this.ort(f.id);
-      x.strokeStyle = '#ffb04a'; x.lineWidth = 3; x.setLineDash([3, 11]); x.lineCap = 'round'; x.lineDashOffset = -t * 22;
-      x.beginPath(); x.moveTo(a, b); x.lineTo(mx, my); x.stroke(); x.setLineDash([]);
+      for (let i = 0; i < 46; i++) { const q = (i / 46 + t * 0.09) % 1, w = Math.sin(q * 26 - t * 2) * 5 * Math.sin(q * Math.PI); all.licht(mix(a, mx, q), mix(b, my, q) + w, -20 + w, 1.4 + 1.6 * (i % 4 === 0 ? 1 : 0), ENERGIE); }
     }
-    this.frachter(x, r, hier, t);
-    this.tor(x, mx, my, D * 0.36, this.system === r.system ? r.tor : TOR_ABSCHNITTE, t);
+    this.frachter(all, r, hier, t);
+    all.sternentor(mx, my, D * 0.36, this.system === r.system ? r.tor : TOR_ABSCHNITTE);
     for (const id of PLANET_IDS) {
       const [a, b] = this.ort(id), f = r.auf(id, this.system);
-      x.globalAlpha = f ? 1 : 0.5;
-      x.drawImage(this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
-      x.globalAlpha = 1;
-      if (f?.kernZeit != null) { x.strokeStyle = C.gold; x.lineWidth = 4; x.beginPath(); x.arc(a, b, D * 0.445, 0, TAU); x.stroke(); }
+      all.globus(id, this.system, a, b, D * 0.4, { f, dunkel: !f });
+      if (f?.kernZeit != null) all.ring(a, b, D * 0.5);
     }
-    if (!this.flug) return;
-    this.flug.t += dt / 2.2;
-    const [a, b] = this.ort(this.flug.von), [c, d] = this.ort(this.flug.nach), q = Math.min(1, this.flug.t), s = q * q * (3 - 2 * q);
-    this.schiff(x, mix(a, c, s), mix(b, d, s) - Math.sin(q * Math.PI) * 30, Math.atan2(d - b, c - a));
-    if (q >= 1) this.lande();
+    if (this.flug) {
+      this.flug.t += dt / 3;
+      const [a, b] = this.ort(this.flug.von), [c, d] = this.ort(this.flug.nach), q = Math.min(1, this.flug.t), s = q * q * (3 - 2 * q), hoch = (u: number) => Math.sin(u * Math.PI) * D * 0.55;
+      for (let i = 1; i < 26; i++) { const u = s - i * 0.012; if (u > 0) all.licht(mix(a, c, u), mix(b, d, u), hoch(u), 2.4 * (1 - i / 26), SPUR); }
+      const e = Math.min(1, s + 0.01);
+      all.schiff(mix(a, c, s), mix(b, d, s), hoch(s), mix(a, c, e) - mix(a, c, e - 0.02), mix(b, d, e) - mix(b, d, e - 0.02), 15 * (0.35 + Math.sin(q * Math.PI) * 0.9));
+    }
+    all.male();
+    if (this.flug && this.flug.t >= 1) this.lande();
   }
 
   /** Kleine Frachtschiffe auf jeder Strecke, die ein Raumfrachter fliegt. */
-  private frachter(x: Stift, r: Reise, hier: Fabrik[], t: number) {
+  private frachter(all: Weltall, r: Reise, hier: Fabrik[], t: number) {
     hier.forEach((f, i) => {
       const ziele = new Set(f.gebaeude.filter((g) => g.typ === 'frachter').map((g) => r.suche(f.frachtZiel(g) ?? '')));
       for (const z of ziele) {
         if (!z || z.system !== this.system) continue;
         const [a, b] = this.ort(f.id), [c, d] = this.ort(z.id), cx = (a + c) / 2 + (d - b) * 0.12, cy = (b + d) / 2 - (c - a) * 0.14;
-        x.strokeStyle = '#fff5'; x.lineWidth = 2; x.setLineDash([7, 7]); x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(cx, cy, c, d); x.stroke(); x.setLineDash([]);
-        const s = (t * 0.12 + i * 0.3) % 1, u = 1 - s;
-        x.save(); x.translate(u * u * a + 2 * u * s * cx + s * s * c, u * u * b + 2 * u * s * cy + s * s * d);
-        x.fillStyle = C.ivory; rr(x, -8, -5, 16, 10, 3); x.fill(); x.fillStyle = C.red; x.fillRect(-3, -5, 6, 10); x.restore();
+        const auf = (s: number): [number, number] => { const u = 1 - s; return [u * u * a + 2 * u * s * cx + s * s * c, u * u * b + 2 * u * s * cy + s * s * d]; };
+        for (let k = 0; k < 34; k++) all.licht(...auf(k / 33), -30, 1.1, BAHN);
+        const s = (t * 0.09 + i * 0.3) % 1, [x, y] = auf(s), [u, v] = auf(Math.min(1, s + 0.01));
+        all.schiff(x, y, 20, u - x, v - y, 6.5);
       }
     });
-  }
-
-  private tor(x: Stift, mx: number, my: number, R: number, n: number, t: number) {
-    if (n) {
-      const g = x.createRadialGradient(mx, my, 0, mx, my, R * 1.7);
-      g.addColorStop(0, `rgba(255,190,90,${0.1 + n * 0.05})`);
-      g.addColorStop(1, '#ff8a3400');
-      x.fillStyle = g; x.fillRect(mx - R * 2, my - R * 2, R * 4, R * 4);
-    }
-    if (n >= TOR_ABSCHNITTE) for (let k = 5; k > 0; k--) dot(x, mx, my, R * 0.17 * k * (1 + 0.03 * Math.sin(t * 3 + k)), ['#fff7d8', '#ffe08a', '#ffb04a', '#e2501b', '#8f2a13'][k - 1]);
-    for (let k = 0; k < TOR_ABSCHNITTE; k++) {
-      const a = (k * TAU) / 12 - TAU / 4 + 0.04, e = a + TAU / 12 - 0.08, da = k < n;
-      x.lineCap = 'butt';
-      x.strokeStyle = da ? C.steelS : '#4a3d54'; x.lineWidth = R * 0.3; x.beginPath(); x.arc(mx, my, R, a, e); x.stroke();
-      if (!da) continue;
-      x.strokeStyle = C.ivory; x.lineWidth = R * 0.18; x.beginPath(); x.arc(mx, my, R * 1.03, a, e); x.stroke();
-      dot(x, mx + Math.cos((a + e) / 2) * R, my + Math.sin((a + e) / 2) * R, R * 0.065, C.red);
-    }
-  }
-
-  private schiff(x: Stift, a: number, b: number, w: number) {
-    x.save(); x.translate(a, b); x.rotate(w + Math.PI / 2); x.scale(20, 20);
-    x.fillStyle = C.hot; x.beginPath(); x.moveTo(-0.35, 1); x.lineTo(0, 2.1); x.lineTo(0.35, 1); x.fill();
-    x.fillStyle = C.red; x.beginPath(); x.moveTo(-0.95, 1.15); x.lineTo(-0.3, 0); x.lineTo(0.3, 0); x.lineTo(0.95, 1.15); x.fill();
-    x.fillStyle = C.ivory; x.beginPath(); x.moveTo(0, -1.5); x.quadraticCurveTo(0.75, -0.5, 0.45, 1.05); x.lineTo(-0.45, 1.05); x.quadraticCurveTo(-0.75, -0.5, 0, -1.5); x.fill();
-    dot(x, 0, -0.35, 0.24, '#2f6d86'); x.restore();
   }
 }

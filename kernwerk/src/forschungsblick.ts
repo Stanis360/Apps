@@ -1,12 +1,12 @@
 import { BAUMBILDER } from './baumbilder';
 import type { Bild } from './baumbilder';
 import { PLANETEN, TEILE, TEIL_IDS, heimat, istMetall, istProbe, postenName, rezept } from './daten';
-import type { PlanetId, Posten, TeilId, Ware, Zutat } from './daten';
+import type { PlanetId, Posten, TeilId, Ware, Zutat, Typ } from './daten';
 import type { Fabrik } from './fabrik';
 import { AESTE, ENDLOS, MASCHINEN, MASCHINEN_IDS, PROZENT, REIHEN, ROEMISCH, RUBRIK, STUFEN, baum, fehlt, finde, forschungsKosten, klar, leistungsPreis, maschinenName, maschinenWirkung, minuten } from './forschung';
 import type { Art, Maschine } from './forschung';
 import { FARBEN as C, hex, maleBand, stroke, zeichneWare } from './figuren';
-import { FIGUREN } from './gebaeudebilder';
+import { gebaeudebild } from './welt/fotos';
 import { MEILENSTEINE, paketText } from './meilensteine';
 import { TEILBILDER } from './teilebilder';
 
@@ -34,14 +34,7 @@ export function malePosten(c: HTMLCanvasElement, w: Zutat | 'gestein', id: Plane
 }
 const postenBild = (w: Posten | Zutat) => `<canvas data-posten="${w}"></canvas>`;
 
-const haus = (typ: keyof typeof FIGUREN): Bild => (x, id) => {
-  x.save();
-  if (typ === 'wind') { x.translate(0.6, 1.1); x.scale(0.8, 0.8); }
-  else if (['mine', 'schmelze', 'solar', 'akku'].includes(typ)) { x.translate(0.35, 0.45); x.scale(1.3, 1.3); }
-  else { x.translate(0.12, typ === 'bohrer' ? 0.35 : typ === 'turm' ? 0.6 : 0.18); x.scale(0.88, 0.88); }
-  FIGUREN[typ].male(x, 0.6, 0, id);
-  x.restore();
-};
+const haus = (typ: Exclude<Typ, 'band'>): Bild => (x, id) => { x.drawImage(gebaeudebild(typ, id), 0.08, 0.02, 1.84, 1.84); };
 const maschinenBild = (m: Maschine, id: PlanetId): Bild => {
   if (m === 'band') return (x) => { for (let k = 0; k < 2; k++) { x.save(); x.translate(k, 0.5); maleBand(x, 1, [3], 0.1); x.restore(); } };
   if (m === 'labor') return (x) => {

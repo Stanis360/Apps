@@ -1,22 +1,27 @@
-import { maleKern, malePlanet } from './bilder';
+import { maleKern } from './bilder';
 import { GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
-import type { Posten, TeilId, Typ, Ware, Zutat } from './daten';
+import type { PlanetId, Posten, TeilId, Typ, Ware, Zutat } from './daten';
 import { DREHBAR, Fabrik, RICHTUNGEN } from './fabrik';
 import type { Gebaeude, Richtung, Rolle } from './fabrik';
+import { ladeEinstellungen, merkeEinstellungen } from './einstellungen';
 import { finde, klar } from './forschung';
 import { Forschungsblick, malePosten } from './forschungsblick';
-import { maleBand } from './figuren';
-import { FIGUREN } from './gebaeudebilder';
 import { paketText, pruefeMeilensteine } from './meilensteine';
-import { MITTE_X, dX, dreheFeld, um } from './karte';
+import { BREITE, HOEHE, MITTE_X, NORD, dX, dreheFeld, um } from './karte';
 import { Reise, liesOrt } from './reise';
 import { Ansicht } from './welt/ansicht';
 import type { Planteil, Vorschau } from './welt/ansicht';
-import { Buehne } from './welt/buehne';
+import { Buehne, GUETEN, STILE } from './welt/buehne';
+import type { Guete } from './welt/buehne';
 import { FERN, Kamera } from './welt/kamera';
+import { gebaeudebild, setzeFotostudio } from './welt/fotos';
 import { texturenDa } from './welt/texturen';
+import { Weltall } from './welt/weltall';
 import { lade, loescheAlles, speichere } from './speicher';
 import { Sternenkarte } from './sternenkarte';
+import { Ton } from './ton';
+import type { Geraeusch } from './ton';
+import { Uebersicht } from './uebersicht';
 import { naechstesZiel } from './ziele';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -48,8 +53,13 @@ const ZEICHEN: Record<Zeichen, [string, string, string]> = {
   graben: ['Berg abtragen', '+1 Gestein', 'M3 20h18M5 16l5-8 3 4 2-3 4 7M14 3l4 4M12.5 6.5c2-3 5-4 8-2.5M18 7l-5.5 5.5'],
   beton: ['Beton legen', '1 Gestein', 'M3 8h18v8H3zM9 8v8M15 8v8M3 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0'],
 };
-const flaeche = $<HTMLCanvasElement>('c'), kernbild = $<HTMLCanvasElement>('kern'), bullauge = stift($<HTMLCanvasElement>('pc'));
-const buehne = new Buehne(flaeche), kamera = new Kamera(buehne.kamera);
+/** Ohne WebGL 2 gibt es kein Bild. Dann sagt die Seite, was zu tun ist. */
+if (!document.createElement('canvas').getContext('webgl2')) { $('ohne3d').hidden = false; throw new Error('WebGL 2 fehlt'); }
+const flaeche = $<HTMLCanvasElement>('c'), bullauge = stift($<HTMLCanvasElement>('pc'));
+const buehne = new Buehne(flaeche), kamera = new Kamera(buehne.kamera), all = new Weltall(buehne);
+setzeFotostudio(buehne);
+const bildnisse = new Map<PlanetId, HTMLCanvasElement>();
+const bildnis = (id: PlanetId) => { let c = bildnisse.get(id); if (!c) bildnisse.set(id, (c = all.bildnis(id))); return c; };
 let reise: Reise | null = null;
 /** Der Planet, der gerade zu sehen ist. */
 let f: Fabrik | null = null;
@@ -65,10 +75,11 @@ let maus: [number, number] | null = null;
 const blick = new Forschungsblick(() => f, () => tafeln(f!));
 const sterne = new Sternenkarte(() => reise, (neu, gelandet) => {
   sterne.zeige(false);
-  if (neu !== f) betrete(neu);
+  if (neu !== f) betrete(neu, gelandet);
   if (gelandet) melde(`Gelandet: ${neu.name}`, `Deine Ladung liegt im Lager. Die Forschung in Fabrik, Strom und Bohren gilt auch hier.`);
-}, () => sichere(), ruhig);
-let kernOffen = false, pause = false, uhr = 0, dpr = 1;
+}, () => sichere(), ruhig, bildnis);
+const wunsch = ladeEinstellungen(), ton = new Ton(), karte = new Uebersicht($<HTMLCanvasElement>('karte'));
+let kernOffen = false, pause = false, uhr = 0;
 let hinweisBis = 0, speichernIn = 10, tafelIn = 0, bullaugeIn = 0;
 
 // ---------- Start und Planetenwechsel ----------
@@ -78,9 +89,8 @@ function zeigeAuswahl() {
   $('pick').hidden = false;
   $('cards').replaceChildren(...STARTPLANETEN.map((id) => {
     const p = PLANETEN[id], karte = document.createElement('article');
-    karte.innerHTML = `<canvas width="840" height="840" aria-hidden="true"></canvas><h2>${p.name}</h2><p>${p.text}</p><button class="los" data-planet="${id}">Hier landen</button>`;
-    malePlanet(karte.querySelector('canvas')!, id);
-    karte.querySelector('button')!.onclick = () => { reise = new Reise(new Fabrik(id)); betrete(reise.aktiv); };
+    karte.innerHTML = `<div class="globus" data-globus="${id}"></div><h2>${p.name}</h2><p>${p.text}</p><button class="los" data-planet="${id}">Hier landen</button>`;
+    karte.querySelector('button')!.onclick = () => { reise = new Reise(new Fabrik(id)); betrete(reise.aktiv, true); };
     return karte;
   }));
 }
@@ -88,11 +98,15 @@ function zeigeAuswahl() {
 /** Blickpunkt zu Beginn, dorthin führt auch Taste H. */
 let heim: Ort = [MITTE_X, 14];
 /** Zeigt einen Planeten der Reise. Die anderen laufen im Hintergrund weiter. */
-function betrete(neu: Fabrik) {
+function betrete(neu: Fabrik, landung = false) {
   reise!.aktiv = f = neu;
   const p = PLANETEN[f.id];
   ansicht?.dispose();
   ansicht = new Ansicht(f, kamera, buehne, ruhig);
+  ansicht.bebe = (n) => { if (!ruhig) kamera.bebe(n); };
+  ansicht.klang = (n, x, y) => ton.spiele(n as Geraeusch, Math.min(1, Math.hypot(dX(x, kamera.x), y - kamera.y) / (kamera.d + 25)));
+  ton.betrete(f.id);
+  traege = -3;
   $('pname').textContent = f.name;
   $('inv').innerHTML = [[p.waren.barren, p.barrenFarbe], [p.waren.stoff, p.stoffFarbe]].map(([n, c]) => `<li><i class="s" style="background:${c}"></i>${n}<b></b></li>`).join('');
   $('extra').innerHTML = ['gestein' as const, ...PROBEN_IDS, ...METALLE, ...TEIL_IDS].map((w) => `<li data-w="${w}" title="${postenName(w, neu.id)}"><canvas></canvas><b></b></li>`).join('');
@@ -104,6 +118,13 @@ function betrete(neu: Fabrik) {
   const [ex] = dreheFeld(f.id, 12, 17, 6, f.system);
   heim = [f.karte.kapsel[0] + (ex < f.karte.kapsel[0] ? -2.5 : 4), f.karte.kapsel[1] + 1.5];
   kamera.springe({ x: heim[0], y: heim[1], d: 24, gier: 0.32, neig: 0.92 });
+  if (landung && !ruhig) {
+    // Aus der Umlaufbahn hinunter, während die Kapsel aufsetzt.
+    ansicht.landung = 4.6;
+    kamera.springe({ x: heim[0] - 16, y: heim[1] + 6, d: 105, gier: -0.7, neig: 0.75 });
+    Object.assign(kamera.ziel, { x: heim[0], y: heim[1], d: 24, gier: 0.32, neig: 0.92 });
+    ton.spiele('start');
+  }
   pause = false;
   $('pause').hidden = true;
   waehle(null);
@@ -139,12 +160,8 @@ function baueLeiste(f: Fabrik) {
     }
     const d = GEBAEUDE[w], k = f.kosten(w);
     knopf.title = `${beschreibung(w, f.id)} Kosten: ${kostenText(k, f.id)}`;
-    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="116" height="104"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
-    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'bohrer' || w === 'frachter' || w === 'rampe' || w === 'turm', z = w === 'wind' || w === 'mast' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
-    x.translate(58 - (z * d.groesse) / 2, w === 'wind' ? 54 : w === 'mast' ? 58 : hoch ? 32 : w === 'band' || w === 'tunnel' ? 26 : d.groesse === 2 ? 22 : 34);
-    x.scale(z, z);
-    if (w === 'band') maleBand(x, 1, [3], 0.1);
-    else FIGUREN[w].male(x, 0.6, 0, f.id);
+    knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="152" height="136"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
+    stift(knopf.querySelector('canvas')!).drawImage(gebaeudebild(w, f.id), 8, 0, 136, 136);
     return knopf;
   }));
   zeigeWerkzeug();
@@ -159,7 +176,7 @@ const zeigeWerkzeug = () => [...$('bar').children].forEach((k, i) => k.setAttrib
 
 // ---------- Hinweise und Tafeln ----------
 function hinweis(text?: string) {
-  if (text) hinweisBis = performance.now() + 3500;
+  if (text) { hinweisBis = performance.now() + 3500; ton.spiele('fehler'); }
   $('hint').textContent = text ?? (kernOffen ? `Ein Schacht bis zum Kern braucht ${ROHRE} Bohrrohre. Je tiefer, desto mehr Strom liefert das Tiefenkraftwerk.`
     : werkzeug === 'abriss' ? 'Klick auf ein Gebäude reißt es ab. Esc beendet.'
     : werkzeug === 'bauplan' ? (plan ? `Klick setzt ${plan.length} Gebäude (${kostenText(planKosten(plan), f!.id)}). Rechtsklick wählt neu aus.` : 'Zieh mit gedrückter Maus einen Rahmen um den Teil, den du kopieren willst.')
@@ -249,8 +266,9 @@ function zeigeMeldung() {
 
 function zeigeKern(offen: boolean) {
   kernOffen = offen;
+  if (offen && f) $('kern').innerHTML = PLANETEN[f.id].schichten.map(([n]) => `<span>${n}</span>`).join('');
   if (offen) { werkzeug = null; waehle(null); zeigeInfo(null); }
-  for (const id of ['store', 'port', 'goal', 'power', 'leiste', 'ziel', 'labor']) $(id).hidden = offen;
+  for (const id of ['store', 'port', 'goal', 'karte', 'power', 'leiste', 'ziel', 'labor']) $(id).hidden = offen;
   $('kern').hidden = $('back').hidden = !offen;
   hinweis();
 }
@@ -276,6 +294,8 @@ function tafeln(f: Fabrik) {
   blick.takt();
   sterne.takt();
   $('zieltext').textContent = naechstesZiel(f);
+  karte.male(f, kamera);
+  ton.takt(Math.min(1, f.gebaeude.length / 120), f.sturm);
   werkzeuge.forEach((w, i) => {
     if (istTyp(w)) $('bar').children[i].classList.toggle('arm', !f.reicht(f.kosten(w)));
   });
@@ -369,7 +389,7 @@ function pinsle(p: Ort) {
   const o = feldBei(p);
   if (!o || !f || !istPinsel(werkzeug)) return;
   const { felder, grund } = f.baueUm(werkzeug, ...o);
-  if (felder.length) { ansicht!.umgebaut(felder); tafelIn = 0; }
+  if (felder.length) { ansicht!.umgebaut(felder, werkzeug); tafelIn = 0; }
   else if (grund && druck && druck.weg < 2) hinweis(grund);
 }
 /** Klick ohne Werkzeug: erst Funde, dann Gebäude. */
@@ -470,7 +490,11 @@ addEventListener('keydown', (e) => {
     $('pause').hidden = !pause;
   } else if (t === 'f') zeigeForschung(!blick.offen);
   else if (t === 'm') zeigeSterne(!sterne.offen);
+  else if (t === 'o') zeigeEinstellungen(!!$('wahl').hidden);
+  else if (t === 'u' && !blick.offen && !sterne.offen) zeigeFoto(!document.body.classList.contains('foto'));
   else if (t === 'escape') {
+    if (document.body.classList.contains('foto')) { zeigeFoto(false); return; }
+    if (!$('wahl').hidden) { zeigeEinstellungen(false); return; }
     if (blick.offen) { zeigeForschung(false); return; }
     if (sterne.offen) { zeigeSterne(false); return; }
     if (kernOffen) zeigeKern(false);
@@ -494,6 +518,58 @@ addEventListener('blur', () => tasten.clear());
 // Knöpfe behalten sonst den Fokus, und die Leertaste würde sie noch einmal drücken.
 addEventListener('click', (e) => { if (f && e.detail) (e.target as HTMLElement).closest('button')?.blur(); });
 
+// ---------- Einstellungen, Ton und Foto ----------
+function wendeAn() {
+  buehne.stil = wunsch.stil;
+  const g = wunsch.guete === 'auto' ? autoGuete : wunsch.guete;
+  if (buehne.guete !== g) { buehne.guete = g; ansicht?.schatten(); }
+  ton.stelle(wunsch.ton, wunsch.musik);
+  merkeEinstellungen(wunsch);
+}
+function zeigeEinstellungen(offen: boolean) {
+  $('wahl').hidden = !offen;
+  if (!offen) return;
+  const reihe = (name: string, feld: keyof typeof wunsch, werte: [string, string][]) => `<h3>${name}</h3><div class="gruppe">${werte.map(([w, n]) => `<button data-feld="${feld}" data-wert="${w}" aria-pressed="${String(wunsch[feld]) === w}">${n}</button>`).join('')}</div>`;
+  $('wahlinhalt').innerHTML = reihe('Stil', 'stil', STILE) + reihe('Qualität', 'guete', [['auto', 'Automatisch'], ...GUETEN]) + reihe('Geräusche', 'ton', [['true', 'An'], ['false', 'Aus']]) + reihe('Musik', 'musik', [['true', 'An'], ['false', 'Aus']]);
+  for (const k of $('wahlinhalt').querySelectorAll<HTMLButtonElement>('button')) k.onclick = () => {
+    const w = k.dataset.wert!;
+    Object.assign(wunsch, { [k.dataset.feld!]: w === 'true' ? true : w === 'false' ? false : w });
+    if (k.dataset.feld === 'guete') { autoGuete = 'hoch'; traege = -2; }
+    wendeAn();
+    ton.spiele('klick');
+    zeigeEinstellungen(true);
+  };
+}
+/** Blendet alle Tafeln aus, für schöne Bilder. */
+function zeigeFoto(an: boolean) {
+  if (an) { if (werkzeug) waehle(werkzeug); zeigeInfo(null); zeigeEinstellungen(false); }
+  document.body.classList.toggle('foto', an);
+}
+/** Stufe, wenn die Qualität auf Automatisch steht. Ruckelt das Bild, geht es eine Stufe hinunter. */
+let autoGuete: Guete = 'hoch', traege = -3, bilder = 0;
+function passeGueteAn(s: number) {
+  if (wunsch.guete !== 'auto' || autoGuete === 'niedrig' || HALT || document.hidden || s > 1) return;
+  traege += s;
+  if (traege < 0) { bilder = 0; return; }
+  bilder++;
+  if (traege < 2.5) return;
+  if (bilder / traege < 34) { autoGuete = autoGuete === 'hoch' ? 'mittel' : 'niedrig'; wendeAn(); traege = -1.5; } else traege = 0;
+  bilder = 0;
+}
+addEventListener('pointerdown', () => ton.wecke());
+addEventListener('keydown', () => ton.wecke());
+$('ko').onclick = () => zeigeEinstellungen(!!$('wahl').hidden);
+$('kn').onclick = () => zeigePlanet();
+$('ku').onclick = () => zeigeFoto(true);
+$('wzu').onclick = () => zeigeEinstellungen(false);
+$('karte').onpointerdown = (e) => {
+  const reise = (e: PointerEvent) => { const r = $('karte').getBoundingClientRect(); kamera.fliege(((e.clientX - r.left) / r.width) * BREITE, NORD + ((e.clientY - r.top) / r.height) * HOEHE, Math.min(kamera.ziel.d, 60)); };
+  $('karte').setPointerCapture(e.pointerId);
+  reise(e);
+  $('karte').onpointermove = reise;
+  $('karte').onpointerup = () => { $('karte').onpointermove = null; };
+};
+
 $('labor').onclick = () => zeigeForschung(true);
 $('fzu').onclick = () => zeigeForschung(false);
 $('port').onclick = () => zeigeKern(true);
@@ -507,16 +583,15 @@ $('neu').onclick = () => {
   if (!k.dataset.sicher) { k.dataset.sicher = '1'; k.textContent = 'Wirklich? Alle Planeten werden gelöscht.'; return; }
   zeigeSterne(false);
   loescheAlles();
+  all.raeume();
   zeigeAuswahl();
 };
 $('zusternen').onclick = () => { $('sieg').hidden = true; zeigeSterne(true); };
 $('weiter').onclick = () => { $('sieg').hidden = true; };
 addEventListener('pagehide', sichere);
-document.addEventListener('visibilitychange', () => { if (document.hidden) sichere(); });
+document.addEventListener('visibilitychange', () => { ton.ruhe(document.hidden); if (document.hidden) sichere(); });
 
 function groesse() {
-  dpr = Math.min(devicePixelRatio || 1, 2);
-  kernbild.width = innerWidth * dpr; kernbild.height = innerHeight * dpr;
   buehne.groesse();
   sterne.groesse();
 }
@@ -531,6 +606,15 @@ function schwenke(dt: number) {
   kamera.schiebe(-x * dt * 640, -y * dt * 640);
 }
 
+/** Startbildschirm: Die Planeten schweben hinter der Seite, genau dort, wo die Karten Platz lassen. */
+function zeichneAuswahl(t: number) {
+  all.beginne(ruhig ? 4 : t);
+  for (const p of $('cards').querySelectorAll<HTMLElement>('[data-globus]')) {
+    const r = p.getBoundingClientRect();
+    all.globus(p.dataset.globus as PlanetId, 1, r.left + r.width / 2, r.top + r.height / 2, Math.min(r.width, r.height) * 0.41, { schnitt: 'keil' });
+  }
+  all.male();
+}
 function zeichne(f: Fabrik, dt: number) {
   // Der laufende Rohrabschnitt zählt anteilig mit, damit der Bohrer sichtbar vorankommt.
   const tiefen = f.schaechte.map((t, i) => {
@@ -538,11 +622,10 @@ function zeichne(f: Fabrik, dt: number) {
     return Math.min(1, (t + (b?.laeuft ? b.fortschritt * (b.menge ?? 1) : 0)) / ROHRE);
   });
   if (kernOffen) {
-    const x = stift(kernbild);
-    x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    x.fillStyle = '#1b1524';
-    x.fillRect(0, 0, innerWidth, innerHeight);
-    maleKern(x, f.id, innerWidth / 2, innerHeight * 0.47, Math.min(innerWidth * 0.42, innerHeight * 0.35), tiefen, uhr, true);
+    all.beginne(uhr);
+    const orte = all.kern(f, innerWidth / 2, innerHeight * 0.47, Math.min(innerWidth * 0.4, innerHeight * 0.36), tiefen);
+    all.male();
+    [...$('kern').children].forEach((n, i) => { (n as HTMLElement).style.transform = `translate(${orte[i][0].toFixed(1)}px, ${orte[i][1].toFixed(1)}px) translate(-50%, -50%)`; });
     return;
   }
   const vorschau: Vorschau[] = [];
@@ -574,11 +657,14 @@ function berichte(p: Fabrik, hatteKern: boolean, forschte?: string) {
   const hier = p === f, wo = hier ? '' : `${p.name}: `;
   const v = forschte && !p.forscht && p.forschung[forschte] ? finde(p.id, forschte)?.f : null;
   if (v) {
+    ton.spiele('forschung');
     melde(`${wo}Erforscht: ${klar(v.name)}`, v.text.replace('{stoff}', PLANETEN[p.id].waren.stoff));
     if (hier && gewaehlt) zeigeInfo(gewaehlt);
   }
-  for (const m of pruefeMeilensteine(p)) melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`);
+  for (const m of pruefeMeilensteine(p)) { ton.spiele('meilenstein'); melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`); }
   if (hatteKern || p.kernZeit === null) return;
+  ton.spiele('kern');
+  if (hier) kamera.bebe(1.2);
   const bonus = PLANETEN[p.id].bonus;
   if (!hier) { melde(`${wo}Am Kern!`, `Neuer Bonus: ${bonus}.`); return; }
   $('siegtext').textContent = `Dein Schacht reicht bis in den Kern des ${planetName(p.id, p.system, 'en')}. Gebraucht hast du ${Math.round(p.kernZeit / 60)} Minuten. Ab jetzt gilt auf allen Planeten: ${bonus}.${p.anderer.orte.length < 3 ? ' Mit einer Startrampe, unter Transport, fliegst du zum nächsten Planeten.' : ''}`;
@@ -592,10 +678,11 @@ let vorher = performance.now(), rest = 0;
 function schleife(jetzt: number) {
   // Nach einer Pause im Hintergrund springt die Zeit nicht.
   const dt = Math.min(0.1, (jetzt - vorher) / 1000);
+  passeGueteAn((jetzt - vorher) / 1000);
   vorher = jetzt;
   if (f) {
     schwenke(dt);
-    kamera.schritt(dt);
+    kamera.schritt(dt, ansicht!.landung > 0 ? 1.15 : 11);
     if (!pause) {
       uhr += dt;
       const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key }));
@@ -604,15 +691,17 @@ function schleife(jetzt: number) {
       if ((speichernIn -= dt) < 0) { speichernIn = 10; sichere(); }
     }
     if ((tafelIn -= dt) < 0) { tafelIn = 0.15; tafeln(f); zeigeMeldung(); }
-    sterne.male(uhr, dt);
-    if (f && !blick.offen && !sterne.offen) zeichne(f, dt);
-  }
+    if (sterne.offen) sterne.male(all, uhr, dt);
+    else if (!blick.offen) zeichne(f, dt);
+  } else if (!$('pick').hidden) zeichneAuswahl(jetzt / 1000);
   if (!HALT) requestAnimationFrame(schleife);
 }
 
 groesse();
 reise = lade();
 void texturenDa().then(() => {
+  $('laedt').hidden = true;
+  wendeAn();
   if (reise) betrete(reise.aktiv);
   else zeigeAuswahl();
   if (!HALT) requestAnimationFrame(schleife);

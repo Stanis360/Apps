@@ -71,7 +71,9 @@ export class Gelaende {
       const [a, b, c] = richtungZu(x, y);
       this.art.setX(n, fbm(a * 15 + 4, b * 15, c * 15 + 9, dicht > 1 ? 4 : 3));
     }
-    for (let j = 0; j < this.ny; j++) for (let i = 0; i < this.nx; i++) this.ziel(i, j);
+    // Erst das Baugebiet, dann die Polkappen: Die schließen an seinen Rand an.
+    const reihen = Array.from({ length: this.ny }, (_, j) => j), imGebiet = (j: number) => j >= this.j0 && j <= this.j0 + m;
+    for (const j of [...reihen.filter(imGebiet), ...reihen.filter((j) => !imGebiet(j))]) for (let i = 0; i < this.nx; i++) this.ziel(i, j);
     this.hoch.set(this.hin);
     this.alles();
 
@@ -90,7 +92,7 @@ export class Gelaende {
       neigung: `{ vec3 o = normalize(vPlanet), n = normalize(vRichtung);
         vec3 ost = normalize(vec3(o.y, -o.x, 0.)), sued = cross(ost, o);
         vec3 eben = normalize(n + ost * bodenN.x + sued * bodenN.y);
-        normal = normalize((viewMatrix * vec4(normalize(mix(eben, normalize(n + felsN), felsig)), 0.)).xyz); }`,
+        normal = normalize((viewMatrix * vec4(uLage * normalize(mix(eben, normalize(n + felsN), felsig)), 0.)).xyz); }`,
       leuchten: karte.id === 'lava' ? `totalEmissiveRadiance += vec3(1., .28, .05) * uGlut * exp(-max(0., -vArt.w) * 2.1) * (.75 + .25 * texture2D(tR, vKarte * .03 + uUhr * .02).r) * smoothstep(-1.2, .1, -vArt.w + .2) * .9;` : '',
     }, { roughness: 0.9 });
     this.nass = nassStoff(w, karte.id, this.hoehenbild, this.glut, dicht);
@@ -108,7 +110,7 @@ export class Gelaende {
   /** Zielhöhe und Aussehen eines Eckpunkts aus den Feldern, die ihn berühren. */
   private ziel(i: number, j: number): void {
     const n = j * this.nx + i, x = i / this.dicht, y = this.reihen[j];
-    let h = Math.max(0, this.roh[n] - 0.3), kies = 0;
+    let h = Math.max(0, this.roh[n] - 0.3) * (this.dicht < 2 ? 0.62 : 1), kies = 0;
     const ufer = this.breite - this.abstand[n];
     if (y >= NORD && y <= SUED) {
       let frei = false, beton = 0, planiert = 0, anzahl = 0, berge = 0;
@@ -126,6 +128,9 @@ export class Gelaende {
       kies = (planiert + beton * 0.6) / Math.max(1, anzahl);
       if (!beton && !planiert && !berge) h = -1.1 * weich(-0.35, 0.6, ufer);
       else if (beton) h = -0.04;
+    } else {
+      const j1 = y < NORD ? this.j0 : this.j0 + HOEHE * this.dicht, t = weich(0, 9, y < NORD ? NORD - y : y - SUED);
+      h = this.hin[j1 * this.nx + i] * (1 - t) + h * t * 0.5;
     }
     this.hin[n] = h;
     this.art.setZ(n, kies);
@@ -217,9 +222,9 @@ export class Gelaende {
       this.gruppe.add(m);
     }
     // Eine glatte Schale auf Pegelhöhe. Wo der Boden höher liegt, verdeckt er sie.
-    const g = new BufferGeometry(), S = this.dicht >= 2 ? 1 : 2, bx = BREITE / S, hy = HOEHE / S + 2, p = new Float32Array((bx + 1) * (hy + 1) * 3), k = new Float32Array((bx + 1) * (hy + 1) * 2), idx: number[] = [];
+    const g = new BufferGeometry(), S = this.dicht >= 2 ? 1 : 2, bx = BREITE / S, hy = HOEHE / S + 8 / S, p = new Float32Array((bx + 1) * (hy + 1) * 3), k = new Float32Array((bx + 1) * (hy + 1) * 2), idx: number[] = [];
     for (let j = 0; j <= hy; j++) for (let i = 0; i <= bx; i++) {
-      const n = j * (bx + 1) + i, x = i * S, y = NORD - S + j * S;
+      const n = j * (bx + 1) + i, x = i * S, y = NORD - 4 + j * S;
       // Die Sehne zwischen zwei Eckpunkten liegt etwas tiefer als der Kreis.
       punkt(x, y, PEGEL + (S * S) / RADIUS / 8, this.v).toArray(p, n * 3);
       k.set([x, y], n * 2);
@@ -241,8 +246,14 @@ const BODENFARBE = `{
   vec2 k = vKarte; vec3 o = normalize(vPlanet), n = normalize(vRichtung);
   vec4 gross = texture2D(tR, k / 50.);
   vec4 an = texture2D(tAn, k / 5.), bn = texture2D(tBn, k / 6.);
-  vec3 a = mix(texture2D(tA, k / 5.).rgb, texture2D(tA, k / 20. + .37).rgb, .4), b = texture2D(tB, k / 6.).rgb;
+  vec3 a = mix(texture2D(tA, k / 5.).rgb, texture2D(tA, k.yx / 17. + .37).rgb, .22), b = texture2D(tB, k / 6.).rgb;
   float mb = smoothstep(-.09, .09, vArt.x - .52 + (gross.g - .5) * .22 + (bn.b - an.b) * .13);
+  // Zu den Polen hin laufen die Felder zusammen. Dort liegt die Textur von oben auf.
+  float pol = smoothstep(.7, .8, abs(o.z));
+  if (pol > .01) {
+    vec2 q = vPlanet.xy; an = mix(an, texture2D(tAn, q / 5.), pol); bn = mix(bn, texture2D(tBn, q / 6.), pol);
+    a = mix(a, mix(texture2D(tA, q / 5.).rgb, texture2D(tA, q.yx / 17. + .37).rgb, .22), pol); b = mix(b, texture2D(tB, q / 6.).rgb, pol); gross = mix(gross, texture2D(tR, q / 50.), pol);
+  }
   vec3 c = mix(a, b, mb); bodenN = vec3(mix(an.rg, bn.rg, mb) * 2. - 1., 0.) * .8; rauh = mix(.93, .8, mb);
   // Eis glänzt, Schnee nicht.
   #ifdef EISIG
@@ -297,7 +308,7 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
     vertexKopf: 'attribute vec2 aKarte; varying vec2 vKarte;', vertex: 'vKarte = aKarte;',
     fragmentKopf: `const float REIHEN = ${dicht.toFixed(1)}; ` + 'varying vec2 vKarte; uniform sampler2D tH, tW, tG, tR; uniform vec3 uFlach, uTief, uSaum; uniform float uGlut; float tiefe; vec3 leucht;',
     farbe: `{
-      vec2 k = vKarte; tiefe = ${PEGEL.toFixed(2)} - texture2D(tH, vec2((k.x * REIHEN + .5) / (${BREITE}. * REIHEN), ((k.y - ${NORD}.) * REIHEN + .5) / (${HOEHE}. * REIHEN + 1.))).r;
+      vec2 k = vKarte; tiefe = ${PEGEL.toFixed(2)} - texture2D(tH, vec2((k.x * REIHEN + .5) / (${BREITE}. * REIHEN), ((k.y - ${NORD}.) * REIHEN + .5) / (${HOEHE}. * REIHEN + 1.))).r - max(0., max(${NORD}. - k.y, k.y - ${SUED}.)) * .22;
       if (tiefe < -.03) discard;
       float r = texture2D(tR, k * .05 + vec2(uUhr * .004, 0.)).g, t = clamp(tiefe / .75, 0., 1.);
       ${lava ? `vec2 q = k / 10. + (texture2D(tR, k * .02 + uUhr * .0025).rg - .5) * .22; vec3 g = texture2D(tG, q + vec2(uUhr * .006, uUhr * .003)).rgb, g2 = texture2D(tG, q * 1.7 + vec2(-uUhr * .004, uUhr * .007) + .4).rgb;
@@ -314,7 +325,7 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
     rauheit: lava ? 'roughnessFactor = .8;' : sand ? 'roughnessFactor = .75;' : 'roughnessFactor = .07;',
     neigung: `{ vec3 o = normalize(vPlanet), ost = normalize(vec3(o.y, -o.x, 0.)), sued = cross(ost, o);
       vec2 a = texture2D(tW, vKarte / 6. + vec2(uUhr * .012, uUhr * .007)).rg + texture2D(tW, vKarte / 10. - vec2(uUhr * .008, -uUhr * .011)).rg - 1.;
-      normal = normalize((viewMatrix * vec4(normalize(o + (ost * a.x + sued * a.y) * ${lava ? '.9' : sand ? '.35' : '.3'}), 0.)).xyz); }`,
-    leuchten: lava ? 'totalEmissiveRadiance += leucht * 2.1;' : '',
+      normal = normalize((viewMatrix * vec4(uLage * normalize(o + (ost * a.x + sued * a.y) * ${lava ? '.9' : sand ? '.35' : '.3'}), 0.)).xyz); }`,
+    leuchten: lava ? 'totalEmissiveRadiance += leucht * 1.25;' : '',
   }, { transparent: !lava && !sand, roughness: 0.1, metalness: 0 });
 }

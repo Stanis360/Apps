@@ -1,4 +1,4 @@
-import { Color, DataTexture, LinearFilter, MeshStandardMaterial, NearestFilter, RepeatWrapping, Vector3 } from 'three';
+import { Color, DataTexture, LinearFilter, Matrix3, MeshStandardMaterial, NearestFilter, RepeatWrapping, Vector3 } from 'three';
 import type { Material, MeshStandardMaterialParameters, WebGLProgramParametersWithUniforms } from 'three';
 import type { PlanetId } from '../daten';
 import { BREITE, HOEHE, MITTE_X, MITTE_Y, NORD, RADIUS } from '../karte';
@@ -22,6 +22,8 @@ export class Umwelt {
     /** Rot gesperrt, Grün Umbau. */
     tZellen: { value: leer('hart') }, uRaster: { value: 0 }, uNetz: { value: 0 },
     uSturm: { value: 0 },
+    /** Drehung des Planeten im Raum. Im Spiel steht er still, auf der Sternenkarte nicht. */
+    uLage: { value: new Matrix3() },
   };
   constructor(readonly id: PlanetId) {}
   dispose(): void { this.u.tLicht.value.dispose(); this.u.tErz.value.dispose(); this.u.tZellen.value.dispose(); }
@@ -31,7 +33,7 @@ const f = (n: number) => n.toFixed(5);
 export const KARTE_GLSL = `
 vec2 kartenort(vec3 p){ return vec2((atan(p.x, p.y) * ${f(RADIUS)} + ${f(MITTE_X)}) / ${f(BREITE)}, (asin(clamp(p.z / length(p), -1., 1.)) * ${f(RADIUS)} + ${f(MITTE_Y - NORD)}) / ${f(HOEHE)}); }`;
 const KOPF = `
-uniform float uUhr, uNachtlicht, uLampen, uSturm; uniform vec3 uSonne, uNachtfarbe; uniform sampler2D tLicht;
+uniform float uUhr, uNachtlicht, uLampen, uSturm; uniform vec3 uSonne, uNachtfarbe; uniform mat3 uLage; uniform sampler2D tLicht;
 varying vec3 vPlanet;
 float tagBei(vec3 p){ return smoothstep(-.12, .22, dot(normalize(p), uSonne)); }
 ${KARTE_GLSL}`;

@@ -2,14 +2,14 @@ import { PLANETEN } from './daten';
 import type { PlanetId, Typ, Ware } from './daten';
 import { FARBEN as C, dot, hex, maleBand, rr, stroke, zeichneWare } from './figuren';
 import type { Stift } from './figuren';
-import { FIGUREN } from './gebaeudebilder';
+import { gebaeudebild, maleGebaeude } from './welt/fotos';
 
 /** Zeichen der Forschungen, jeweils auf einer Fläche von 2 x 2 Feldern. */
 export type Bild = (x: Stift, id: PlanetId) => void;
 const kasten = (x: Stift, a: number, b: number, w: number, d: number, h: number, top: string, side: string) => {
   x.fillStyle = side; rr(x, a, b - h, w, d + h, 0.07); x.fill(); x.fillStyle = top; rr(x, a, b - h, w, d, 0.07); x.fill();
 };
-const figur = (typ: Exclude<Typ, 'band'>, gross: boolean, dy = 0): Bild => (x, id) => { x.save(); if (!gross) { x.translate(0.35, 0.45 + dy); x.scale(1.3, 1.3); } else { x.translate(0.14, 0.2 + dy); x.scale(0.86, 0.86); } FIGUREN[typ].male(x, 0.6, 0, id); x.restore(); };
+const figur = (typ: Exclude<Typ, 'band'>, _gross: boolean, dy = 0): Bild => (x, id) => { x.drawImage(gebaeudebild(typ, id), 0.08, 0.02 + dy, 1.84, 1.84); };
 const plus = (b: Bild): Bild => (x, id) => { b(x, id); stroke(x, [[1.5, 1.72], [1.5, 1.28]], 0.17, C.red); stroke(x, [[1.28, 1.5], [1.72, 1.5]], 0.17, C.red); };
 const bandstueck = (x: Stift, a: number, b: number, r: 0 | 1 | 2 | 3) => { x.save(); x.translate(a, b); x.scale(0.62, 0.62); maleBand(x, r, [((r + 2) % 4) as 0 | 1 | 2 | 3], 0.1); x.restore(); };
 const tunnel: Bild = (x) => { for (let i = 0; i < 4; i++) bandstueck(x, 0.69, -0.2 + i * 0.62, 2); bandstueck(x, 0.05, 0.7, 1); bandstueck(x, 1.33, 0.7, 1); kasten(x, 0.42, 0.72, 0.26, 0.66, 0.2, C.ivory, C.ivoryS); kasten(x, 1.32, 0.72, 0.26, 0.66, 0.2, C.ivory, C.ivoryS); stroke(x, [[0.42, 0.62], [0.42, 1.1]], 0.09, C.red); stroke(x, [[1.58, 0.62], [1.58, 1.1]], 0.09, C.red); };
@@ -32,8 +32,8 @@ const haufen = (w: Ware): Bild => viel(ware(w, 2.6, 0.62, 1.22), ware(w, 2.6, 1.
 const blitz: Bild = (x) => { x.fillStyle = C.gold; x.beginPath(); for (const [a, b] of [[1.15, 0.2], [0.5, 1.1], [0.95, 1.1], [0.8, 1.8], [1.5, 0.85], [1.05, 0.85]]) x.lineTo(a, b); x.closePath(); x.fill(); };
 const kiste: Bild = (x) => { kasten(x, 0.35, 0.6, 1.3, 0.95, 0.24, C.ivory, C.ivoryS); x.fillStyle = C.red; x.fillRect(0.35, 0.72, 1.3, 0.16); kasten(x, 0.85, 0.66, 0.3, 0.3, 0.05, C.gold, C.goldS); };
 const filter: Bild = (x, id) => { verteiler(x, id); ware('erz', 1.7, 1.62, 0.6)(x, id); ware('barren', 1.4, 1.62, 1.42)(x, id); };
-const viererMine = viel(...[[0.1, 0.2], [0.98, 0.2], [0.1, 1.0], [0.98, 1.0]].map(([a, b]): Bild => (x, id) => { x.save(); x.translate(a, b); x.scale(0.9, 0.9); FIGUREN.mine.male(x, 0.6, 0, id); x.restore(); }));
-const zweiSchmelzen = viel(...[0, 0.86].map((a): Bild => (x, id) => { x.save(); x.translate(0.08 + a, 0.55); x.scale(1, 1.1); FIGUREN.schmelze.male(x, 0.6, 0, id); x.restore(); }));
+const viererMine = viel(...[[0.1, 0.2], [0.98, 0.2], [0.1, 1.0], [0.98, 1.0]].map(([a, b]): Bild => (x, id) => { x.save(); x.translate(a, b); x.scale(0.9, 0.9); maleGebaeude(x, 'mine', id); x.restore(); }));
+const zweiSchmelzen = viel(...[0, 0.86].map((a): Bild => (x, id) => { x.save(); x.translate(0.08 + a, 0.55); x.scale(1, 1.1); maleGebaeude(x, 'schmelze', id); x.restore(); }));
 const drohne: Bild = (x, id) => { for (const [a, b] of [[0.4, 0.5], [1.6, 0.5], [0.4, 1.2], [1.6, 1.2]] as const) { stroke(x, [[1, 0.85], [a, b]], 0.12, C.dark); dot(x, a, b, 0.27, '#a9a2b199'); dot(x, a, b, 0.08, C.dark); } kasten(x, 0.7, 0.68, 0.6, 0.4, 0.1, C.red, C.redS); ware('barren', 1.8, 1, 1.45)(x, id); };
 const bauplan: Bild = (x) => { x.fillStyle = '#2f5690'; rr(x, 0.3, 0.3, 1.4, 1.4, 0.1); x.fill(); x.strokeStyle = '#cfe0f5'; x.lineWidth = 0.06; x.strokeRect(0.5, 0.52, 0.4, 0.4); x.strokeRect(1.1, 0.52, 0.4, 0.4); x.strokeRect(0.8, 1.12, 0.4, 0.36); stroke(x, [[0.7, 0.92], [0.7, 1.3], [0.8, 1.3]], 0.06, '#cfe0f5'); stroke(x, [[1.3, 0.92], [1.3, 1.3], [1.2, 1.3]], 0.06, '#cfe0f5'); };
 const laser: Bild = (x) => { kasten(x, 0.6, 0.35, 0.8, 0.45, 0.15, C.ivory, C.ivoryS); kasten(x, 0.82, 0.86, 0.36, 0.16, 0.05, C.steel, C.steelS); x.fillStyle = '#ff5a3a'; x.fillRect(0.93, 1, 0.14, 0.65); x.fillStyle = '#ffe0c0'; x.fillRect(0.97, 1, 0.06, 0.65); dot(x, 1, 1.68, 0.2, '#ffb04a'); };
@@ -45,8 +45,8 @@ const schild = (b: Bild): Bild => (x, id) => { x.fillStyle = C.steel; x.beginPat
 const labor: Bild = (x) => { kasten(x, 0.3, 1.45, 1.4, 0.24, 0.08, C.dark, C.darkS); x.fillStyle = '#d9f0f2'; x.beginPath(); x.moveTo(0.85, 0.4); x.lineTo(0.85, 0.8); x.lineTo(0.45, 1.4); x.lineTo(1.55, 1.4); x.lineTo(1.15, 0.8); x.lineTo(1.15, 0.4); x.fill(); x.fillStyle = C.red; x.beginPath(); x.moveTo(0.68, 1.05); x.lineTo(0.45, 1.4); x.lineTo(1.55, 1.4); x.lineTo(1.32, 1.05); x.fill(); stroke(x, [[0.78, 0.38], [1.22, 0.38]], 0.1, C.dark); };
 
 const mineB = figur('mine', false), schmelzeB = figur('schmelze', false, 0.08), montageB = figur('montage', true), solarB = figur('solar', false), kraftB = figur('kraft', true), bohrerB = figur('bohrer', true, 0.18), zelleB = figur('zelle', true), geoB = figur('geo', true);
-const windB: Bild = (x, id) => { x.save(); x.translate(0.62, 1.1); x.scale(0.78, 0.78); FIGUREN.wind.male(x, 0.6, 0, id); x.restore(); };
-const turmB: Bild = (x, id) => { x.save(); x.translate(0.36, 0.72); x.scale(0.62, 0.62); FIGUREN.turm.male(x, 0.6, 0, id); x.restore(); };
+const windB: Bild = (x, id) => { x.save(); x.translate(0.62, 1.1); x.scale(0.78, 0.78); maleGebaeude(x, 'wind', id); x.restore(); };
+const turmB: Bild = (x, id) => { x.save(); x.translate(0.36, 0.72); x.scale(0.62, 0.62); maleGebaeude(x, 'turm', id); x.restore(); };
 const sturm: Bild = (x) => { for (const [y, a, b] of [[0.35, 0.2, 1.3], [0.75, 0.6, 1.8], [1.62, 0.3, 1.5]]) stroke(x, [[a, y], [(a + b) / 2, y - 0.08], [b, y]], 0.13, '#c27f3a'); };
 const gebogen: Bild = (x) => { for (const y of [0.1, 0.69, 1.28]) for (let k = 0; k < 4; k++) bandstueck(x, -0.2 + k * 0.62, y, 1); };
 

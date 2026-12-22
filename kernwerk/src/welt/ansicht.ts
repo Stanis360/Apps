@@ -11,7 +11,7 @@ import { Dunst, Wetter, Zeichen } from './effekte';
 import { Former } from './former';
 import type { Teil } from './former';
 import { Gelaende, PEGEL } from './gelaende';
-import { Himmel, LUFT } from './himmel';
+import { Himmel, LUFT, spiegelwelt } from './himmel';
 import type { Kamera } from './kamera';
 import { punkt, stelle } from './kugel';
 import { bandmodell, drohne, flughoehe, modell, rotoren } from './modelle';
@@ -183,8 +183,8 @@ export class Ansicht {
       this.teilchen.push({ x: x + Math.cos(a) * r * weite * 0.5, y: y + Math.sin(a) * r * weite * 0.5, h, vx: Math.cos(a) * weite * (0.4 + r), vy: Math.sin(a) * weite * (0.4 + r), vh: hell ? 1.4 + Math.random() * 2.6 : 0.3 + Math.random() * 0.8, seit: this.zeit, leben: hell ? 0.4 + Math.random() * 0.5 : 0.7 + Math.random() * 0.9, groesse: (hell ? 0.05 : 0.22 + Math.random() * 0.2) * groesse, ton: farbe, hell, w: Math.random(), alpha: hell ? 1 : alpha * 1.5 });
     }
   }
-  umgebaut(felder: [number, number][]): void { for (const [x, y] of felder) this.stosse(x + 0.5, y + 0.5, 0.2, 5, 'staub', 0.8); this.bebe(0.12); }
-  gefunden(x: number, y: number): void { this.stosse(x, y, 0.4, 26, 'funken', 1.2, 1.6); this.stosse(x, y, 0.2, 10, 'staub', 1.4); }
+  umgebaut(felder: [number, number][], was: 'graben' | 'beton' = 'graben'): void { this.klang(was, ...felder[0]); for (const [x, y] of felder) this.stosse(x + 0.5, y + 0.5, 0.2, 5, 'staub', 0.8); this.bebe(0.12); }
+  gefunden(x: number, y: number): void { this.klang('fund', x, y); this.stosse(x, y, 0.4, 26, 'funken', 1.2, 1.6); this.stosse(x, y, 0.2, 10, 'staub', 1.4); }
   private zeit = 0;
 
   // ---------- Jedes Bild ----------
@@ -216,6 +216,11 @@ export class Ansicht {
       if (g.flug) this.fliegeDrohne(g, m);
       if (!sicht.intersectsSphere(kugel)) continue;
       this.stelleGebaeude(g, m, dt, fein, b);
+    }
+    if (this.landung > 0 && (this.landung -= dt) <= 0) {
+      this.landung = 0;
+      const [x, y] = f.karte.kapsel;
+      this.stosse(x + 1, y + 1, 0.1, 60, 'staub', 3.4, 2.4); this.bebe(1); this.klang('landung', x, y);
     }
     this.legeFunde();
     this.geister(b);
@@ -551,17 +556,4 @@ function betonstoff(w: Umwelt) {
     farbe: 'bOrt = abs(vObjN.y) > .6 ? vObj.xz : abs(vObjN.x) > .5 ? vObj.zy : vObj.xy; bOrt = bOrt * .245 + .125 + floor(kartenort(vPlanet) * vec2(300., 68.)) * .25; diffuseColor.rgb = texture2D(tB, bOrt).rgb * .92;',
     rauheit: 'roughnessFactor = .92;', neigung: 'if (vObjN.y > .6) { vec2 n = texture2D(tBn, bOrt).rg * 2. - 1.; normal = normalize(normal + vDreh * vec3(n.x, 0., n.y) * .7); }',
   });
-}
-
-/** Kleine Umgebung für Spiegelungen auf Metall und Wasser: Himmel oben, Boden unten, Sonne schräg. */
-function spiegelwelt(b: Buehne, id: Fabrik['id']): Texture {
-  const s = new Scene(), l = LUFT[id], m = new ShaderMaterial({
-    side: BackSide, uniforms: { a: { value: new Color(l.tag) }, h: { value: new Color(l.hoch) }, g: { value: new Color(PLANETEN[id].boden) } },
-    vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: 'varying vec3 v; uniform vec3 a, h, g; void main(){ vec3 d = normalize(v); vec3 c = d.y > 0. ? mix(a * 1.25, h * .9, pow(d.y, .6)) : g * .45; c += vec3(1., .95, .85) * (pow(max(0., dot(d, normalize(vec3(-.5, .6, .55)))), 60.) * 9. + smoothstep(.93, .97, dot(d, normalize(vec3(.7, .5, .2)))) * 1.4); gl_FragColor = vec4(c, 1.); }',
-  }), k = new Mesh(new SphereGeometry(10, 32, 16), m), p = new PMREMGenerator(b.maler);
-  s.add(k);
-  const t = p.fromScene(s, 0.02).texture;
-  p.dispose(); k.geometry.dispose(); m.dispose();
-  return t;
 }

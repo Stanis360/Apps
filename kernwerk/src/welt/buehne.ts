@@ -121,13 +121,13 @@ export class Buehne {
     this.maler.render(this.flach, this.ortho);
   }
 
-  male(szene: Scene, uhr: number, kamera = this.kamera): void {
+  male(szene: Scene, uhr: number, kamera = this.kamera, ecken = true): void {
     const { maler, bild } = this, { width: b, height: h } = bild;
     maler.info.reset();
     maler.setRenderTarget(bild);
     maler.clear();
     maler.render(szene, kamera);
-    const nf = [kamera.near, kamera.far] as const, tan = Math.tan((kamera.fov * Math.PI) / 360), eng = this.stufe !== 'niedrig';
+    const nf = [kamera.near, kamera.far] as const, tan = Math.tan((kamera.fov * Math.PI) / 360), eng = ecken && this.stufe !== 'niedrig';
     if (eng) {
       const u = this.mSchatten.uniforms;
       u.tTiefe.value = bild.depthTexture; u.uNahFern.value.set(...nf); u.uTan.value.set(tan * kamera.aspect, tan); u.uPixel.value.set(1 / b, 1 / h);

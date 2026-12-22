@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Kernwerk</title>
-<meta name="claude:search" content="Ein 2D-Fabrikspiel für den PC im Browser, in Richtung Dyson Sphere Program und Factorio. Man landet auf einem Eisplaneten oder Lavaplaneten, fliegt später weiter zu Wüstenplanet und Salzplanet, baut ein Sternentor, baut mit Maus und Tastatur Bohrminen, Schmelzen und Förderbänder, versorgt sie mit Strom, erforscht neue Gebäude, verbessert Maschinen mit Bauteilen und bohrt Schächte bis zum heißen Planetenkern. Der Spielstand bleibt im Browser gespeichert.">
+<meta name="claude:search" content="Ein 3D-Fabrikspiel für den PC im Browser, in Richtung Dyson Sphere Program und Factorio. Man landet auf einem Eisplaneten oder Lavaplaneten, fliegt später weiter zu Wüstenplanet und Salzplanet, baut ein Sternentor, baut mit Maus und Tastatur Bohrminen, Schmelzen und Förderbänder, versorgt sie mit Strom, erforscht neue Gebäude, verbessert Maschinen mit Bauteilen und bohrt Schächte bis zum heißen Planetenkern. Der Spielstand bleibt im Browser gespeichert.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,13 +40,17 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 #info button{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:22px;line-height:1}
 #hint{position:fixed;margin:0;left:50%;bottom:226px;transform:translateX(-50%);color:#fff;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none;width:max-content;max-width:90vw;background:#1b1524d0;border-radius:10px;padding:6px 14px}
 #back{left:50%;top:16px;transform:translateX(-50%);min-height:44px;padding:10px 18px;font-weight:500}
-#store .sw{margin-top:8px;color:var(--red);font-weight:500;min-height:32px;text-decoration:underline;text-underline-offset:3px}
-#kern{position:fixed;inset:0;width:100%;height:100%;display:block;background:#1b1524}
+#knoepfe{display:grid;grid-template-columns:auto auto;gap:4px;margin-top:10px;padding-top:8px;border-top:2px solid var(--line)}#knoepfe button{text-align:left;min-height:32px;padding:2px 8px;border-radius:8px;background:#e9dec8;font-size:14px;font-weight:500;display:flex;gap:8px;justify-content:space-between;align-items:center}#knoepfe button:hover{background:#fff8ea}#knoepfe kbd{font:500 13px Rubik,sans-serif;color:var(--mute)}
+#karte{position:fixed;right:16px;top:292px;width:200px;height:46px;border-radius:9px;border:3px solid var(--paper);background:var(--space);cursor:pointer;touch-action:none;image-rendering:auto}
+#wahl{left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));z-index:7;padding:18px 20px 22px}#wahl h2{font-size:22px}#wahl h3{font-size:15px;font-weight:500;margin:14px 0 6px;color:var(--mute)}#wahl .gruppe{background:#e6dac2}#wahl .gruppe button{flex:1;padding:0 8px}#wahl .gruppe button[aria-pressed=true]{background:var(--ink);color:#fff}#wzu{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:24px;line-height:1}
+#laedt,#ohne3d{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:var(--space);z-index:9;font-size:18px;padding:24px}#ohne3d p{max-width:34em}
+body.foto>:not(#c){visibility:hidden}body.foto>#links *{visibility:hidden}
+#kern{position:fixed;inset:0;pointer-events:none}#kern span{position:absolute;left:0;top:0;background:#1b1524d9;color:#fff;border-radius:8px;padding:3px 10px;font-weight:500;white-space:nowrap}
 #port canvas{width:100%;height:100%;border-radius:50%;display:block}
-#pick{position:fixed;inset:0;background:var(--space);color:#fff;overflow:auto;display:flex;flex-direction:column}
+#pick{position:fixed;inset:0;color:#fff;overflow:auto;display:flex;flex-direction:column}
 #pick header{padding:26px 24px 0;text-align:center}#pick h1{font-size:clamp(32px,5vw,52px)}#pick header p{margin:8px auto 0;font-size:17px;max-width:36em;color:#e4d9e2}
 #cards{flex:1;display:grid;grid-template-columns:1fr 1fr;max-width:1240px;width:100%;margin:0 auto;gap:24px;padding:8px 24px 0}
-#cards canvas{width:min(100%,46vh,420px);aspect-ratio:1;transition:transform .25s}
+#cards .globus{width:min(100%,50vh,460px);aspect-ratio:1}
 #cards h2{font-size:28px;margin-top:4px}#cards p{margin:6px 0 14px;max-width:25em;font-size:16px;color:#e4d9e2}
 #pick footer{text-align:center;padding:12px 16px 20px;color:#c3b5c2;font-size:14px}
 #forschung{position:fixed;inset:0;z-index:5;background:var(--space);color:#fff;overflow:auto;font-size:16px;line-height:1.45;--night:var(--space)}
@@ -112,6 +116,7 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 #info #iwahl .gruppe{background:#e6dac2}#info #iwahl .gruppe button{width:auto;flex:1;font-size:15px;line-height:1.2;padding:0 8px;background:none}#info #iwahl .gruppe [aria-pressed=true]{background:var(--ink);color:#fff}
 #iwahl .waren canvas{width:32px;height:32px;display:block}#info #iwahl .waren [aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--red)}#iwahl .zu canvas{opacity:.35}
 [hidden]{display:none!important}
+body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor,#port,#karte,#goal,#power,#ziel,#leiste,#hint,#back){visibility:hidden}
 #bar button.arm:not([aria-pressed=true]){opacity:.5}
 #bar small{display:block;font-size:13px;color:var(--mute);margin-top:2px}#bar button[aria-pressed=true] small{color:#fff}
 #bar .zeichen{width:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
@@ -129,9 +134,9 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 @media(max-width:1340px){#power,#ziel{bottom:210px}}
 @media(max-height:640px){#bar canvas{height:44px}#hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#sterne{position:fixed;inset:0;z-index:5;background:var(--space);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 390px;font-size:16px;line-height:1.45}
+#sterne{position:fixed;inset:0;z-index:5;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 390px;font-size:16px;line-height:1.45}
 #sterne h1{font-size:32px}#sterne h2,#sterne h3{font-weight:600;line-height:1.15;margin:0}#sterne p{margin:0}
-#himmel{position:relative;height:100vh;overflow:hidden}#himmelbild{position:absolute;inset:0;width:100%;height:100%}
+#himmel{position:relative;height:100vh;overflow:hidden}
 #skopf{position:absolute;left:24px;top:18px;z-index:2;display:grid;gap:12px;justify-items:start;pointer-events:none}#skopf .gruppe{pointer-events:auto}
 #himmel>button{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
 #himmel>button span{position:absolute;top:100%;left:50%;transform:translate(-50%,7px);line-height:1.25;text-shadow:0 0 6px var(--space),0 0 3px var(--space);font-weight:500;white-space:nowrap;text-align:center}
@@ -155,20 +160,22 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Fabrik von oben"></canvas>
-<div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><button class="sw" id="sw">Sternenkarte (M)</button></section>
+<canvas id="c" aria-label="Dein Planet mit der Fabrik in 3D"></canvas>
+<div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><div id="knoepfe"><button id="sw">Sternenkarte <kbd>M</kbd></button><button id="kn">Ganzer Planet <kbd>N</kbd></button><button id="ku">Foto <kbd>U</kbd></button><button id="ko">Einstellungen <kbd>O</kbd></button></div></section>
 <section class="panel" id="info" hidden><button aria-label="Schließen" id="ix">×</button><h2 id="it"></h2><p class="z" id="iz"></p><p id="id"></p><div id="iwahl"></div><button class="weg" id="iw">Abreißen (Kosten zurück)</button></section></div>
 <button class="panel" id="labor"><span id="ltext">Forschung</span><kbd>F</kbd><em id="lbalken"></em></button>
 <button id="port" aria-label="Querschnitt des Planeten groß ansehen"><canvas id="pc" width="400" height="400"></canvas><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#f4ecdc" stroke-width="9"/><circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#d9421f" stroke-width="9" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg></button>
 <div id="goal"><b id="gnum"></b><span id="gtext">Rohre bis zum Kern</span></div>
+<canvas id="karte" aria-label="Übersichtskarte, ein Klick fliegt dorthin"></canvas>
 <section class="panel" id="power"></section>
+<section class="panel" id="wahl" role="dialog" aria-label="Einstellungen" hidden><button id="wzu" aria-label="Schließen">×</button><h2>Einstellungen</h2><div id="wahlinhalt"></div></section>
 <section class="panel" id="ziel"><h2>Nächster Schritt</h2><p id="zieltext"></p></section>
 <nav class="panel" id="leiste" aria-label="Bauen"><div id="gruppen"></div><div id="bar"></div></nav>
 <p id="hint"></p>
-<canvas id="kern" hidden aria-label="Querschnitt des Planeten"></canvas>
+<div id="kern" hidden></div>
 <button class="panel" id="back" hidden>Zurück zur Fabrik</button>
 <section class="panel" id="meldung" role="status" hidden><h2 id="mt"></h2><p id="mx"></p></section>
-<div id="sterne" hidden><div id="himmel"><canvas id="himmelbild" aria-hidden="true"></canvas><div id="skopf"><h1>Sternenkarte</h1><div class="gruppe" id="systeme" hidden></div></div></div>
+<div id="sterne" hidden><div id="himmel"><div id="skopf"><h1>Sternenkarte</h1><div class="gruppe" id="systeme" hidden></div></div></div>
 <aside id="sseite"><section id="sblatt"><button id="szu">Schließen</button><h2 id="sn"></h2><p id="st"></p><dl id="sd"></dl><button id="slos"></button></section>
 <section class="mehr"><h2>Neue Teile aus zwei Welten</h2><p>Für die Leistungsstufen VI bis X und das Sternentor.</p><ul id="neueteile"></ul></section>
 <section class="mehr"><h2>Dauerhafte Boni</h2><p>Jeder erreichte Kern hilft allen Planeten. Zwölf fertige Schächte verdoppeln seinen Bonus.</p><ul id="boni"></ul></section>
@@ -177,9 +184,11 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 <div class="wahl"><div class="gruppe" id="tab"><button data-w="baum">Forschung</button><button data-w="leistung">Leistung</button><button data-w="ziele">Meilensteine</button></div></div></header>
 <div class="inhalt"><main id="baum"></main><main id="leistung" hidden></main><section id="ziele" class="mitte" hidden></section>
 <section id="blatt"><div class="mitte"><h2 id="bn"></h2><p id="bt"></p><div class="kosten" id="bk"></div><button id="los"><em></em><b></b></button></div></section></div></div>
+<div id="laedt">Kernwerk lädt …</div>
+<div id="ohne3d" hidden><p>Dein Browser zeigt gerade keine 3D-Grafik an. Schalte in den Einstellungen des Browsers die Hardwarebeschleunigung ein oder nimm eine aktuelle Version von Chrome, Edge oder Firefox.</p></div>
 <div id="pause" hidden>Pause</div>
 <div id="sieg" hidden><div><h2>Du bist am Kern!</h2><p id="siegtext"></p><button id="zusternen">Zur Sternenkarte</button><button id="weiter" class="leise">Weiterbauen</button></div></div>
-<main id="pick"><header><h1>Wo landest du?</h1><p>Dein Startplanet bestimmt, womit du baust. Dein Ziel liegt tief unten: die Energie im Kern.</p></header><div id="cards"></div><footer id="fuss">Für den PC mit Maus und Tastatur. Dein Spielstand bleibt in diesem Browser. Weitere Planeten erreichst du später mit dem Schiff.</footer></main>
+<main id="pick" hidden><header><h1>Wo landest du?</h1><p>Dein Startplanet bestimmt, womit du baust. Dein Ziel liegt tief unten: die Energie im Kern.</p></header><div id="cards"></div><footer id="fuss">Für den PC mit Maus und Tastatur. Dein Spielstand bleibt in diesem Browser. Weitere Planeten erreichst du später mit dem Schiff.</footer></main>
 <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

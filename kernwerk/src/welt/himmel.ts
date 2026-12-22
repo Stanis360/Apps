@@ -1,5 +1,8 @@
-import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, FrontSide, Mesh, Points, Scene, ShaderMaterial, SphereGeometry, Vector3 } from 'three';
+import { AdditiveBlending, BackSide, BufferAttribute, BufferGeometry, Color, FrontSide, Mesh, PMREMGenerator, Points, Scene, ShaderMaterial, SphereGeometry, Vector3 } from 'three';
+import type { Texture } from 'three';
+import { PLANETEN } from '../daten';
 import type { PlanetId } from '../daten';
+import type { Buehne } from './buehne';
 import { RADIUS } from '../karte';
 import { wuerfel } from '../rauschen';
 import { textur } from './texturen';
@@ -83,4 +86,18 @@ export class Himmel {
     this.wolken.visible = fern > 0.01;
   }
   dispose(): void { for (const m of [this.kuppel, this.sterne, this.wolken]) { m.geometry.dispose(); (m.material as ShaderMaterial).dispose(); m.removeFromParent(); } }
+}
+
+
+/** Kleine Umgebung für Spiegelungen auf Metall und Wasser: Himmel oben, Boden unten, Sonne schräg. */
+export function spiegelwelt(b: Buehne, id: PlanetId): Texture {
+  const s = new Scene(), l = LUFT[id], m = new ShaderMaterial({
+    side: BackSide, uniforms: { a: { value: new Color(l.tag) }, h: { value: new Color(l.hoch) }, g: { value: new Color(PLANETEN[id].boden) } },
+    vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+    fragmentShader: 'varying vec3 v; uniform vec3 a, h, g; void main(){ vec3 d = normalize(v); vec3 c = d.y > 0. ? mix(a * 1.25, h * .9, pow(d.y, .6)) : g * .45; c += vec3(1., .95, .85) * (pow(max(0., dot(d, normalize(vec3(-.5, .6, .55)))), 60.) * 9. + smoothstep(.93, .97, dot(d, normalize(vec3(.7, .5, .2)))) * 1.4); gl_FragColor = vec4(c, 1.); }',
+  }), k = new Mesh(new SphereGeometry(10, 32, 16), m), p = new PMREMGenerator(b.maler);
+  s.add(k);
+  const t = p.fromScene(s, 0.02).texture;
+  p.dispose(); k.geometry.dispose(); m.dispose();
+  return t;
 }
