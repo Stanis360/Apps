@@ -40,6 +40,20 @@ export const BALANCE = {
     throwRange: 340, throwCount: 3, throwSpread: 0.35, throwSpeed: 330, throwOutSec: 0.8, throwRadius: 13, throwDamage: 12,
     stompRange: 150, stompWarnSec: 1, stompRadius: 125, stompDamage: 26,
   },
+  /** Schicht 5. Nester stehen fest, spucken Schwärmer aus und bremsen mit Schleim; waveShare: so viel kleiner sind die Wellen ohne Nester. */
+  brutnest: { hp: 250, speed: 0, contactDps: 0, xp: 0, amber: 5, slimeRadius: 95, slow: 0.35, everySec: 5, brood: 3, broodStepSec: 75, waveShare: 0.4, aimRange: 200, crowdRange: 70 },
+  teiler: { hp: 40, speed: 48, contactDps: 12, xp: 3, pieces: 3 },
+  teilerling: { hp: 7, speed: 140, contactDps: 4, xp: 1 },
+  amme: { hp: 35, speed: 75, contactDps: 4, xp: 4, keepDistance: 225, healRadius: 110, healPerSec: 12, tickSec: 0.5 },
+  urmutter: {
+    hp: 12000, speed: 65, contactDps: 25, xp: 0, oreDrop: 80, glowDrop: 25,
+    ringEverySec: 2.6, ringShots: 12, ringSpeed: 200, ringDamage: 9,
+    beamEverySec: 2.4, beamAimSec: 1, beamLockSec: 0.4, beamHalfWidth: 18, beamLen: 900, beamDamage: 22,
+    digSpeed: 230, digMinSec: 2.4, digMaxSec: 6, warnSec: 1, upSec: 3.5, burstRadius: 80, burstDamage: 22,
+    nestHp: 600, nestDistance: 105, nestEverySec: 7, nestBrood: 2, healPerSec: 0.006, dazeSec: 4, dazeDamage: 2,
+  },
+  /** Grubenroboter aus dem Roboterwerk. */
+  roboter: { range: 300, speed: 240, mineSec: 2.5, shotRange: 300, shotEverySec: 0.45, shotDamage: 0.25, rescueBelow: 0.3, rescueSec: 5 },
   classes: {
     soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },

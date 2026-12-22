@@ -106,6 +106,7 @@ export function installTestHook(game: Phaser.Game) {
     /** Leben aller aktiven Bosse auf 0. */
     killBoss() {
       const r = run();
+      if (r.urnest?.mutter) Object.assign(r.urnest.mutter.cycle, { stage: 2, mode: 'kampf' }); // sonst trinkt sie
       for (const b of [...r.bosses]) if (b.active) { b.hidden = false; r.damageEnemy(b, b.hp * 10); } // auch durch Platten
     },
     fps() {
