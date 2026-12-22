@@ -1,7 +1,7 @@
 import { type BaseMap, type ZoneId, ZONE_IDS } from './baseMap';
-import { BUFFER_MAX, Factory, forgeCost, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
+import { BUFFER_MAX, Factory, forgeCost, MAX_STORAGE_TIER, MAX_TIER, type BeltSlot, type Dir, type GearKind, type Item, type Kind, type Stock } from './factory';
 
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 export const SAVE_KEY = 'tiefenkolonie.spielstand';
 
 export interface SavedBuilding {
@@ -16,7 +16,7 @@ export interface SavedBuilding {
   rr: number;
   lastSide: 0 | 1;
 }
-export interface SaveV4 { v: 4; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
+export interface SaveV5 { v: 5; storageTier: number; tick: number; stock: Stock; buildings: SavedBuilding[]; tiers: Record<GearKind, number>; pots: Record<GearKind, number>; unlocked: ZoneId[] }
 
 const KINDS = ['band', 'mine', 'schmelze', 'lager', 'werkbank', 'waffenschmiede', 'ruestungsschmiede', 'aufzug'];
 const ITEMS = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil'];
@@ -28,9 +28,10 @@ const BUF_OK: Record<string, { in: string[]; out: string[] }> = {
   werkbank: { in: ['eisenbarren', 'kupferbarren'], out: ['waffenteil'] },
 };
 
-export function serialize(f: Factory): SaveV4 {
+export function serialize(f: Factory): SaveV5 {
   return {
-    v: 4,
+    v: 5,
+    storageTier: f.storageTier,
     unlocked: [...f.unlocked],
     tiers: { ...f.tiers },
     pots: { ...f.pots },
@@ -50,8 +51,8 @@ const isItems = (v: unknown): v is Item[] => Array.isArray(v) && v.length <= 100
 /** Baut eine Fabrik aus gespeicherten Daten; null, wenn sie nicht passen. */
 export function deserialize(map: BaseMap, data: unknown): Factory | null {
   if (!data || typeof data !== 'object') return null;
-  const d = data as Partial<Omit<SaveV4, 'v'>> & { v?: number };
-  if ((d.v !== 1 && d.v !== 2 && d.v !== 3 && d.v !== 4) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
+  const d = data as Partial<Omit<SaveV5, 'v'>> & { v?: number };
+  if ((d.v !== 1 && d.v !== 2 && d.v !== 3 && d.v !== 4 && d.v !== 5) || !isInt(d.tick) || !d.stock || typeof d.stock !== 'object' || !Array.isArray(d.buildings)) return null;
   const stock = {} as Stock;
   for (const k of STOCK_KEYS) {
     let n = (d.stock as Record<string, unknown>)[k];
@@ -71,6 +72,10 @@ export function deserialize(map: BaseMap, data: unknown): Factory | null {
       f.tiers[g] = t[g] as number;
       f.pots[g] = p[g] as number;
     }
+  }
+  if (d.v >= 5) {
+    if (!isInt(d.storageTier, 1, MAX_STORAGE_TIER)) return null;
+    f.storageTier = d.storageTier;
   }
   if (d.v >= 4) {
     // Gebiete zuerst, damit die Gebäude darin gültig sind

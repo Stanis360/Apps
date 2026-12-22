@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, DX, DY, FORGES, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, workbenchJammed, workbenchMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BELT_TICKS, BUILD, DX, DY, FORGES, storageCap, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, workbenchJammed, workbenchMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -17,6 +17,8 @@ export const HUD_BOTTOM = 124;
 const CLICK_SLOP = 6;
 
 type Tile = { x: number; y: number };
+/** Sorten mit Lager-Grenze. */
+const CAPPED: Item[] = ['eisenerz', 'kupfererz', 'eisenbarren', 'kupferbarren', 'waffenteil'];
 
 const gearOf = (b: Building): GearKind | null =>
   b.kind === 'waffenschmiede' ? 'waffe' : b.kind === 'ruestungsschmiede' ? 'ruestung' : null;
@@ -43,6 +45,8 @@ export class BaseScene extends Phaser.Scene {
   private ghosts: Phaser.GameObjects.Image[] = [];
   private dragStart: Tile | null = null;
   private rightDown: { x: number; y: number; moved: number } | null = null;
+  /** Sorten, die beim letzten Blick voll waren (für den Hinweis). */
+  private fullBefore: Item[] = [];
   /** Bilder der noch gesperrten Gebiete. */
   private zoneViews = new Map<ZoneId, Phaser.GameObjects.GameObject[]>();
 
@@ -59,6 +63,7 @@ export class BaseScene extends Phaser.Scene {
     this.dragStart = null;
     this.rightDown = null;
     this.zoneViews = new Map();
+    this.fullBefore = CAPPED.filter((i) => this.factory.isFull(i));
     const map = createBaseMap();
     this.hookFactory();
     host().onReset = () => {
@@ -160,10 +165,11 @@ export class BaseScene extends Phaser.Scene {
     this.updateGhosts();
     this.updateHover();
     const f = this.factory;
-    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}`;
+    const key = `${Object.values(f.stock).join(',')}|${f.tiers.waffe},${f.tiers.ruestung}|${f.pots.waffe},${f.pots.ruestung}|${f.storageTier}`;
     if (key !== this.lastKey) {
       this.lastKey = key;
       this.events.emit('stock', f.stock);
+      this.warnFull();
     }
   }
 
@@ -242,6 +248,33 @@ export class BaseScene extends Phaser.Scene {
     if (r.hint) this.events.emit('hint', T.base.reasons[r.hint]);
   }
 
+  /** Hinweis, sobald eine Sorte neu voll wird. */
+  private warnFull() {
+    const full = CAPPED.filter((i) => this.factory.isFull(i));
+    const fresh = full.filter((i) => !this.fullBefore.includes(i));
+    this.fullBefore = full;
+    if (fresh.length) this.events.emit('hint', T.base.store.full(fresh.map((i) => T.base.items[i]).join(', ')));
+  }
+
+  /** Nach der Abfrage: Lager eine Stufe höher. */
+  upgradeStorage() {
+    const f = this.factory;
+    const r = f.upgradeStorage();
+    if (r.ok) {
+      this.fullBefore = CAPPED.filter((i) => f.isFull(i));
+      this.events.emit('hint', T.base.store.done(f.storageTier, f.capacity()));
+    } else this.events.emit('hint', this.storageProblem() ?? '');
+  }
+
+  /** Warum das Lager gerade nicht verbessert werden kann; null, wenn es geht. */
+  private storageProblem(): string | null {
+    const f = this.factory;
+    const st = f.storageStatus();
+    if (st.ok) return null;
+    if (st.reason === 'maxStufe') return T.base.store.max;
+    return T.base.store.short(storageUpgradeCost(f.storageTier)! - f.stock.kristallerz);
+  }
+
   /** Klick ohne Bauauswahl: Schmieden sagen, was bis zur nächsten Stufe fehlt; gesperrte Gebiete fragen nach dem Kauf. */
   private clickBuilding(sx: number, sy: number) {
     const t = this.tileAt(sx, sy);
@@ -255,6 +288,12 @@ export class BaseScene extends Phaser.Scene {
     }
     if (b?.kind === 'aufzug') {
       this.goMission();
+      return;
+    }
+    if (b?.kind === 'lager') {
+      const p = this.storageProblem();
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askStorage');
       return;
     }
     const g = b ? gearOf(b) : null;
@@ -412,7 +451,10 @@ export class BaseScene extends Phaser.Scene {
   /** Text für die Info beim Darüberfahren. */
   describe(b: Building): string {
     const lines: string[] = [T.base.names[b.kind]];
-    if (b.kind === 'band') lines.push(b.slot ? T.base.carries(T.base.items[b.slot.item]) : T.base.empty);
+    if (b.kind === 'band') {
+      lines.push(b.slot ? T.base.carries(T.base.items[b.slot.item]) : T.base.empty);
+      if (b.slot && this.factory.at(b.x + DX[b.dir], b.y + DY[b.dir])?.kind === 'lager' && this.factory.isFull(b.slot.item)) lines.push(T.base.store.jam);
+    }
     else if (b.kind === 'mine') {
       lines.push(T.base.mines(T.base.items[mineOre(this.factory, b) === 'kupfer' ? 'kupfererz' : 'eisenerz']));
       lines.push(T.base.output(listItems(b.outBuf)));
@@ -433,9 +475,13 @@ export class BaseScene extends Phaser.Scene {
       if (cost) lines.push(T.base.pot(f.pots[g], cost.parts, T.base.items[FORGES[g].item]), T.base.crystalNeed(cost.crystal, f.stock.kristallerz));
       else lines.push(T.base.maxTier);
     } else if (b.kind === 'lager') {
-      lines.push(T.base.storage);
-      if (this.factory.stock.waffenteil > 0) lines.push(T.base.partsInStorage(this.factory.stock.waffenteil));
-      if (this.factory.stock.leuchterz > 0) lines.push(T.base.glowInStorage(this.factory.stock.leuchterz));
+      const f = this.factory, cap = f.capacity(), it = T.base.items, line = (i: Item) => T.base.store.line(it[i], f.stock[i], cap);
+      lines[0] = T.base.store.title(f.storageTier);
+      lines.push(T.base.store.cap(cap));
+      lines.push(`${line('eisenbarren')} · ${line('kupferbarren')}`, `${line('eisenerz')} · ${line('kupfererz')}`, line('waffenteil'));
+      if (f.stock.leuchterz > 0) lines.push(T.base.glowInStorage(f.stock.leuchterz));
+      const cost = storageUpgradeCost(f.storageTier);
+      lines.push(cost === null ? T.base.store.max : this.storageProblem() ?? T.base.store.upgrade(f.storageTier + 1, cost));
     }
     else lines.push(T.base.elevator);
     return lines.join('\n');

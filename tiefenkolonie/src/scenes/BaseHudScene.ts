@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { BUILD, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
 import { ZONES, type ZoneId } from '../logic/baseMap';
@@ -38,7 +38,7 @@ export class BaseHudScene extends Phaser.Scene {
     this.add.rectangle(0, 0, w, HUD_TOP, COLORS.ink, 0.88).setOrigin(0);
     for (const item of STOCK_SHOWN) {
       this.stockIcons.set(item, this.add.image(0, HUD_TOP / 2, `i-${item}`).setScale(1.5));
-      this.stockTexts.set(item, this.add.text(0, HUD_TOP / 2, '', textStyle(19)).setOrigin(0, 0.5));
+      this.stockTexts.set(item, this.add.text(0, HUD_TOP / 2, '', textStyle(18)).setOrigin(0, 0.5));
     }
     this.gearText = this.add.text(0, HUD_TOP / 2, '', textStyle(18, '#ffe14d')).setOrigin(0, 0.5);
     const button = (name: string, label: string, x: number, bg: string, color: string, onClick: () => void) => {
@@ -93,12 +93,18 @@ export class BaseHudScene extends Phaser.Scene {
     ev.on('hint', onHint);
     ev.on('hover', onHover);
     ev.on('askZone', onAskZone);
+    const onAskStorage = () => {
+      const f = this.base.factory;
+      this.ask(T.base.store.ask(f.storageTier + 1, storageUpgradeCost(f.storageTier)!), T.base.store.yes, '#2e8b57', () => this.base.upgradeStorage());
+    };
+    ev.on('askStorage', onAskStorage);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
       ev.off('hint', onHint);
       ev.off('hover', onHover);
       ev.off('askZone', onAskZone);
+      ev.off('askStorage', onAskStorage);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -112,19 +118,26 @@ export class BaseHudScene extends Phaser.Scene {
   }
 
   private drawStock(s: Stock) {
-    // nebeneinander nach Textbreite, damit lange Zahlen nichts überdecken
-    let x = 24;
-    for (const item of STOCK_SHOWN) {
-      const t = this.stockTexts.get(item)!;
-      this.stockIcons.get(item)!.setX(x);
-      t.setText(`${s[item]} ${T.base.items[item]}`).setX(x + 18);
-      x += 18 + t.width + 24;
-    }
-    const tiers = this.base.factory.tiers;
-    this.gearText.setText(`${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`).setX(x);
-    // wird es zu eng bis zu den Knöpfen: kurze Form „Waffe 3 · Rüstung 2“
+    const f = this.base.factory;
+    const tiers = f.tiers;
     const reset = this.buttons.get('reset');
-    if (reset && x + this.gearText.width > reset.x - reset.width - 12) this.gearText.setText(`${T.base.gear.waffe} ${tiers.waffe} · ${T.base.gear.ruestung} ${tiers.ruestung}`);
+    const limit = reset ? reset.x - reset.width - 12 : this.scale.width;
+    // erst lang, dann Ausrüstung kurz, zuletzt Bestand ohne Namen (die Symbole bleiben): nichts darf in die Knöpfe laufen
+    const gearLong = `${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`;
+    const gearShort = `${T.base.gear.waffe} ${tiers.waffe} · ${T.base.gear.ruestung} ${tiers.ruestung}`;
+    for (const [names, gear] of [[true, gearLong], [true, gearShort], [false, gearShort]] as [boolean, string][]) {
+      let x = 24;
+      for (const item of STOCK_SHOWN) {
+        const t = this.stockTexts.get(item)!;
+        const capped = item !== 'kristallerz' && item !== 'leuchterz';
+        const num = capped ? `${s[item]} / ${f.capacity()}` : `${s[item]}`;
+        this.stockIcons.get(item)!.setX(x);
+        t.setText(names ? `${num} ${T.base.items[item]}` : num).setX(x + 18).setColor(capped && f.isFull(item) ? '#ff6b6b' : '#ffffff');
+        x += 18 + t.width + 20;
+      }
+      this.gearText.setText(gear).setX(x);
+      if (x + this.gearText.width <= limit) break;
+    }
     this.drawCards();
   }
 
@@ -144,6 +157,12 @@ export class BaseHudScene extends Phaser.Scene {
     this.hintTween?.stop();
     this.hintText.setText(text).setAlpha(1);
     this.hintTween = this.tweens.add({ targets: this.hintText, alpha: 0, delay: 1400, duration: 500 });
+  }
+
+  /** Text und Farbe eines Bestands in der Leiste oben (für den Rauchtest). */
+  stockLabel(item: StockItem) {
+    const t = this.stockTexts.get(item);
+    return t ? { text: t.text, color: t.style.color } : null;
   }
 
   /** Text der Info beim Darüberfahren, falls sichtbar (für den Rauchtest). */
@@ -168,7 +187,7 @@ export class BaseHudScene extends Phaser.Scene {
     const panel = this.add.graphics();
     panel.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 325, h / 2 - 95, 650, 190, 22);
     panel.fillStyle(0x4a2f66).fillRoundedRect(w / 2 - 320, h / 2 - 90, 640, 180, 18);
-    const ask = this.add.text(w / 2, h / 2 - 40, '', { ...textStyle(26), align: 'center', wordWrap: { width: 600 } }).setOrigin(0.5);
+    const ask = this.add.text(w / 2, h / 2 - 40, '', { ...textStyle(24), align: 'center', wordWrap: { width: 610 } }).setOrigin(0.5);
     const yes = this.add.text(w / 2 - 20, h / 2 + 40, T.base.yes, { ...textStyle(22, '#ffffff'), backgroundColor: '#c0392b', padding: { x: 16, y: 8 }, strokeThickness: 0 })
       .setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
     const no = this.add.text(w / 2 + 20, h / 2 + 40, T.base.no, { ...textStyle(22, '#1b1230'), backgroundColor: '#d6c8ff', padding: { x: 16, y: 8 }, strokeThickness: 0 })

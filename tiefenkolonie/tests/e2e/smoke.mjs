@@ -300,6 +300,24 @@ try {
   await page.evaluate(({ x, y }) => { const c = window.__game.scene.getScene('base').cameras.main; c.setScroll(x, y); }, camBefore);
   await sleep(150);
 
+  // 11c) Lager-Grenze und Lager-Stufe
+  await page.evaluate(() => window.__tk.base.give('kupferbarren', 80));
+  await sleep(150);
+  let st = await page.evaluate(() => window.__tk.base.storage());
+  check(st.tier === 1 && st.topText.text.startsWith('100 / 100') && st.topText.color === '#ff6b6b', `volle Sorte steht rot in der Leiste (${st.topText.text})`);
+  { const p = await at(28, 19); await page.mouse.move(p.x + 8, p.y + 8); await sleep(150); }
+  const storeHover = await page.evaluate(() => window.__tk.base.hoverText());
+  check(/Lager Stufe 1/.test(storeHover ?? '') && /Kupferbarren 100 \/ 100 \(voll\)/.test(storeHover ?? ''), 'Info am Lager zeigt Stufe und volle Sorte');
+  await page.evaluate(() => window.__tk.base.give('kristallerz', 25));
+  await clickTile(28, 19); await sleep(150);
+  await btn('yes'); await sleep(200);
+  st = await page.evaluate(() => window.__tk.base.storage());
+  b = await baseState();
+  check(st.tier === 2 && st.cap === 200 && b.stock.kristallerz === 5 && st.topText.color === '#ffffff', `Lager per Klick auf Stufe 2 verbessert (${st.cap} je Sorte, ${b.stock.kristallerz} Kristallerz übrig)`);
+  await btn('reset'); await btn('yes'); await sleep(300);
+  st = await page.evaluate(() => window.__tk.base.storage());
+  check(st.tier === 1, 'Zurücksetzen setzt die Lager-Stufe auf 1');
+
   // 12) Werkbank und Waffenschmiede: Waffenteile heben die Waffen-Stufe
   await page.keyboard.press('5'); await clickTile(16, 14);
   await page.keyboard.press('6'); await clickTile(20, 14);

@@ -49,6 +49,18 @@ export function gearBonus(tiers: Record<GearKind, number>): { damageMult: number
   return { damageMult: 1 + 0.2 * (tiers.waffe - 1), hpBonus: 20 * (tiers.ruestung - 1) };
 }
 
+export const MAX_STORAGE_TIER = 5;
+/** Platz je Sorte (Erz, Barren, Waffenteile) auf einer Lager-Stufe: 100, 200, 400, 800, 1600. */
+export function storageCap(tier: number): number {
+  return 100 * 2 ** (tier - 1);
+}
+/** Kristallerz für die nächste Lager-Stufe; null ab der Höchststufe. */
+export function storageUpgradeCost(tier: number): number | null {
+  return tier >= MAX_STORAGE_TIER ? null : 20 * 2 ** (tier - 1);
+}
+/** Kristallerz und Leuchterz kommen nur aus Einsätzen und sind nicht begrenzt. */
+const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz'];
+
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
@@ -100,6 +112,7 @@ export function mineOre(f: Factory, b: Building): OreKind {
 }
 
 export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' };
+export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
 export type ZoneCheck = { ok: true } | { ok: false; reason: 'schonFrei' | 'erstNachbar' | 'zuTeuer' };
 
 export class Factory {
@@ -108,6 +121,8 @@ export class Factory {
   tickCount = 0;
   tiers: Record<GearKind, number> = { waffe: 1, ruestung: 1 };
   pots: Record<GearKind, number> = { waffe: 0, ruestung: 0 };
+  /** Lager-Stufe, gilt für alle Lager zusammen. */
+  storageTier = 1;
   /** Freigekaufte Gebiete. */
   unlocked = new Set<ZoneId>();
   onChange?: () => void;
@@ -154,6 +169,33 @@ export class Factory {
       if (this.stock[k] < n) return { ok: false, reason: 'zuTeuer' };
     }
     return { ok: true };
+  }
+
+  /** Platz je Sorte auf der aktuellen Lager-Stufe. */
+  capacity(): number {
+    return storageCap(this.storageTier);
+  }
+
+  /** Nimmt das Lager von dieser Sorte nichts mehr an? */
+  isFull(item: StockItem): boolean {
+    return !UNCAPPED.includes(item) && this.stock[item] >= this.capacity();
+  }
+
+  storageStatus(): StorageCheck {
+    const cost = storageUpgradeCost(this.storageTier);
+    if (cost === null) return { ok: false, reason: 'maxStufe' };
+    if (this.stock.kristallerz < cost) return { ok: false, reason: 'zuTeuer' };
+    return { ok: true };
+  }
+
+  /** Lager eine Stufe höher: doppelt so viel Platz je Sorte. */
+  upgradeStorage(): StorageCheck {
+    const c = this.storageStatus();
+    if (!c.ok) return c;
+    this.stock.kristallerz -= storageUpgradeCost(this.storageTier)!;
+    this.storageTier++;
+    this.onChange?.();
+    return c;
   }
 
   isUnlocked(id: ZoneId): boolean {
@@ -314,6 +356,7 @@ export class Factory {
   /** Nimmt die Maschine (kein Band) das Teil an? Legt es dann hinein. */
   protected accept(target: Building, item: Item): boolean {
     if (target.kind === 'lager') {
+      if (this.isFull(item)) return false; // voll: Band staut
       this.stock[item]++;
       return true;
     }

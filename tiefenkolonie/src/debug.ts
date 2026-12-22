@@ -213,6 +213,10 @@ export function installTestHook(game: Phaser.Game) {
       kindAt(x: number, y: number) {
         return host().factory.at(x, y)?.kind ?? null;
       },
+      storage() {
+        const f = host().factory;
+        return { tier: f.storageTier, cap: f.capacity(), topText: (sm.getScene('basehud') as BaseHudScene).stockLabel('kupferbarren') };
+      },
       zones() {
         return { unlocked: [...host().factory.unlocked], views: base().lockedViews() };
       },
