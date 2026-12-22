@@ -65,3 +65,21 @@ Titan, Quarz und Kohle liegen in drei verschiedenen Ecken. Ohne Ausgabe bräucht
 - Kreuzungen speichern nichts: `Factory.across` überspringt sie in Laufrichtung.
 - Der Teiler ist einen Takt früher dran als ein Band, damit der Durchsatz gleich bleibt. `dir` merkt sich beim Teiler den letzten Zulauf, damit zwei Zuläufe abwechseln.
 - Spielstand Version 13. Ältere Stände laden ohne Module und Aufträge und mit 0 neuen Teilen.
+
+## Messung der Module (22.12.2026)
+
+Ein einfacher Testspieler (weicht aus, sammelt, baut ab, wählt Karten zufällig) spielte ohne Bild und im Zeitraffer. Module jeweils auf Stufe 3.
+
+| Einsatz | Ausrüstung | Module | Siege | mittlere Zeit |
+|---|---|---|---|---|
+| Höhle 1, Soldat | 2 | keine | 1 von 24 | 266 s |
+| Höhle 1, Soldat | 3 | keine | 0 von 24 | 275 s |
+| Höhle 1, Soldat | 2 | ein Modul (Feuerleit, Platten, Nanoweste, Servobeine oder Startpaket) | 0 bis 2 von 24 | 262 bis 299 s |
+| Höhle 1, Soldat | 2 | Feuerleit, Platten, Startpaket | 3 von 24 | 319 s |
+| Höhle 1, Soldat | 2 | Platten, Nanoweste, Servobeine | 4 von 24 | 294 s |
+| Höhle 3, Tank | 7 | keine | 6 von 12 | 297 s |
+| Höhle 3, Tank | 8 | keine | 6 von 12 | 295 s |
+| Höhle 3, Tank | 7 | Feuerleit, Platten, Startpaket | 9 von 12 | 391 s |
+| Höhle 3, Tank | 7 | Platten, Nanoweste, Servobeine | 8 von 12 | 324 s |
+
+Drei volle Module helfen, machen den Einsatz aber nicht zum Selbstläufer. Bei so wenigen Läufen ist das nur eine grobe Richtung, einzelne Module liegen im Rauschen. Die Werte bleiben deshalb. Nicht gemessen: Titanbohrer, Scanner, die übrigen Klassen und der Lohn der Aufträge. Höhle 5 schafft der Testspieler nicht (vor dem Boss tot).
