@@ -5,6 +5,7 @@ import { loadProgress, writeProgress } from './progressSave';
 import { emptyProgress, type ClassProgress } from './skills';
 import type { ClassId } from './stats';
 import type { LayerId } from './layers';
+import { emptyRecords, loadRecords, recordDepth, writeRecords, type DepthRecords } from './endless';
 import { applyFactoryBonus, buyPower, buyStar, canFound, emptyPrestige, grantStartBonus, loadPrestige, pendingStars, writePrestige, type Prestige, type StarId } from './prestige';
 
 const SAVE_EVERY_MS = 10000;
@@ -17,6 +18,8 @@ export class FactoryHost {
   progress: ClassProgress;
   /** Sterne, Sternenbaum und Gefahrenstufen. */
   prestige: Prestige;
+  /** Tiefste Läufe im Endlosmodus. */
+  records: DepthRecords;
   onReset?: () => void;
   private acc = 0;
   private saveTimer = 0;
@@ -26,6 +29,7 @@ export class FactoryHost {
   constructor(private readonly map: BaseMap, private readonly storage: Storage | null) {
     this.factory = deserialize(map, loadSave(storage)) ?? new Factory(map);
     this.progress = loadProgress(storage);
+    this.records = loadRecords(storage);
     this.prestige = loadPrestige(storage, this.factory, this.progress.bossesBeaten.includes(2));
     applyFactoryBonus(this.factory, this.prestige);
   }
@@ -55,11 +59,13 @@ export class FactoryHost {
     writeSave(this.storage, this.factory);
     writeProgress(this.storage, this.progress);
     writePrestige(this.storage, this.prestige);
+    writeRecords(this.storage, this.records);
   }
 
   reset() {
     this.progress = emptyProgress();
     this.prestige = emptyPrestige();
+    this.records = emptyRecords();
     this.freshFactory();
   }
 
@@ -102,6 +108,20 @@ export class FactoryHost {
     return true;
   }
 
+  /** Besiegter Boss: zählt sofort, auch wenn der Einsatz danach schiefgeht. */
+  beatBoss(layer: LayerId) {
+    if (layer === 2) this.prestige.queenBeaten = true;
+    if (!this.progress.bossesBeaten.includes(layer)) this.progress.bossesBeaten.push(layer);
+    this.save();
+  }
+
+  /** Geschaffte Tiefe eintragen; true = neuer Rekord. */
+  recordDepth(classId: ClassId, layer: LayerId, depth: number): boolean {
+    const best = recordDepth(this.records, classId, layer, depth);
+    if (best) this.save();
+    return best;
+  }
+
   nextRunId(): number {
     return ++this.runCounter;
   }
@@ -113,10 +133,9 @@ export class FactoryHost {
     const got = Math.max(0, Math.floor(crystal));
     this.factory.stock.kristallerz += got;
     this.prestige.earned += got;
-    if (extra?.bossBeaten === 2) this.prestige.queenBeaten = true;
     if (classXp) this.progress.xp[classXp.classId] += Math.max(0, Math.floor(classXp.xp));
     this.factory.stock.leuchterz += Math.max(0, Math.floor(extra?.glow ?? 0));
-    if (extra?.bossBeaten && !this.progress.bossesBeaten.includes(extra.bossBeaten)) this.progress.bossesBeaten.push(extra.bossBeaten);
+    if (extra?.bossBeaten) this.beatBoss(extra.bossBeaten);
     this.factory.onChange?.();
     this.save();
     return true;

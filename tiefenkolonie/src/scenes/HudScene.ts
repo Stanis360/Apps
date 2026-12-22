@@ -14,7 +14,7 @@ export class HudScene extends Phaser.Scene {
   oreText!: Phaser.GameObjects.Text;
   private turretText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
-  private bossText!: Phaser.GameObjects.Text;
+  private bossTexts: Phaser.GameObjects.Text[] = [];
   private hintTween?: Phaser.Tweens.Tween;
 
   constructor() { super('hud'); }
@@ -29,9 +29,9 @@ export class HudScene extends Phaser.Scene {
     this.oreText = this.add.text(w - 20, 34, '', textStyle(24, '#4da6ff')).setOrigin(1, 0);
     this.turretText = this.add.text(w - 20, 66, '', textStyle(20, '#ffb020')).setOrigin(1, 0);
     this.hintText = this.add.text(w / 2, this.scale.height - 70, '', textStyle(26)).setOrigin(0.5).setAlpha(0);
-    this.bossText = this.add.text(w / 2, 84, T.hud.boss, textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false);
+    this.bossTexts = [0, 1].map(() => this.add.text(w / 2, 84, '', textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false));
     // unter der Geschütz-Zeile (y 66, ~26 px hoch), damit sich beim Ingenieur nichts überlappt
-    this.add.text(w - 20, 98, T.layers[run.layer].name, textStyle(16, '#9a8fb8')).setOrigin(1, 0);
+    this.add.text(w - 20, 98, T.layers[run.layer].name + (run.depth > 0 ? ` · ${T.endless.depth(run.depth)}` : ''), textStyle(16, '#9a8fb8')).setOrigin(1, 0);
     if (run.danger > 0) this.add.text(w - 20, 122, T.danger.name(run.danger), textStyle(16, '#ff7d93')).setOrigin(1, 0);
 
     const onHud = (s: RunState) => this.draw(s, run);
@@ -74,15 +74,21 @@ export class HudScene extends Phaser.Scene {
     const flame = run.flame;
     if (flame) this.turretText.setText(flame.heat.jammed ? T.hud.jammed : T.hud.heat(Math.round(flame.heat.value * 100), flame.heat.canVent)).setColor('#ff9a2e').setVisible(true);
 
-    const boss = run.boss;
-    if (boss?.active) {
-      this.timeText.setText('');
-      this.bossText.setText(boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss).setVisible(true);
-      g.fillStyle(COLORS.ink).fillRoundedRect(w / 2 - 250, 40, 500, 34, 10);
-      g.fillStyle(COLORS.boss).fillRoundedRect(w / 2 - 246, 44, 492 * Math.max(0, boss.hp / boss.maxHp), 26, 8);
-    } else {
-      this.bossText.setVisible(false);
-      const left = run.runSec - s.timeSec;
+    // ein Boss: ein breiter Balken, zwei Bosse: zwei halbe nebeneinander
+    const bosses = run.bosses.filter((b) => b.active).slice(0, 2);
+    const bw = bosses.length > 1 ? 280 : 500;
+    this.bossTexts.forEach((t, i) => {
+      const boss = bosses[i];
+      t.setVisible(!!boss);
+      if (!boss) return;
+      const cx = w / 2 + (bosses.length > 1 ? (i - 0.5) * (bw + 16) : 0);
+      t.setText((boss.kind === 'koenigin' ? T.hud.queen : T.hud.boss) + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
+      g.fillStyle(COLORS.ink).fillRoundedRect(cx - bw / 2, 40, bw, 34, 10);
+      g.fillStyle(COLORS.boss).fillRoundedRect(cx - bw / 2 + 4, 44, (bw - 8) * Math.max(0, boss.hp / boss.maxHp), 26, 8);
+    });
+    if (bosses.length > 0) this.timeText.setText('');
+    else {
+      const left = run.runSec - run.depthTime;
       this.timeText.setText(left > 0 ? T.hud.bossIn(formatTime(left)) : formatTime(s.timeSec));
     }
   }

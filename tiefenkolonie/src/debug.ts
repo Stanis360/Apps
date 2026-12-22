@@ -17,6 +17,7 @@ import { LAYERS, type LayerId } from './logic/layers';
 import type { SkillId } from './logic/skills';
 import type { Prestige } from './logic/prestige';
 import type { ClassId } from './logic/stats';
+import type { DescendScene } from './scenes/DescendScene';
 import type { StarTreeScene } from './scenes/StarTreeScene';
 import type { SkillTreeScene } from './scenes/SkillTreeScene';
 
@@ -36,16 +37,17 @@ export function installTestHook(game: Phaser.Game) {
       let scene = 'boot';
       if (sm.isActive('result')) scene = 'result';
       else if (sm.isActive('levelup')) scene = 'levelup';
+      else if (sm.isActive('descend')) scene = 'descend';
       else if (sm.isActive('run') || sm.isPaused('run')) scene = 'run';
       else if (sm.isActive('base')) scene = 'base';
       else if (sm.isActive('menu')) scene = 'menu';
       else if (sm.isActive('skills')) scene = 'skills';
       else if (sm.isActive('stars')) scene = 'stars';
       const r = run();
-      const inRun = scene === 'run' || scene === 'levelup';
+      const inRun = scene === 'run' || scene === 'levelup' || scene === 'descend';
       const snap = inRun ? r.snapshot() : { hp: 0, level: 0, enemies: 0, timeSec: 0, ore: 0, bossHp: 0, shots: 0, veins: 0, turretMax: 0, grenades: 0 };
       return {
-        scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup'),
+        scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup') && !sm.isActive('descend'),
         layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
         kinds: inRun ? kindCount(r) : {},
         warnings: inRun ? r.warnings : 0,
@@ -68,6 +70,8 @@ export function installTestHook(game: Phaser.Game) {
       give: (c: ClassId, xp: number) => { host().progress.xp[c] += xp; host().save(); },
       cardPos: (id: SkillId) => (sm.getScene('skills') as SkillTreeScene).cardPos(id),
     },
+    records: () => JSON.parse(JSON.stringify(host().records)),
+    descendPos: (name: 'up' | 'down') => (sm.getScene('descend') as DescendScene).pos(name),
     prestige: {
       state: () => JSON.parse(JSON.stringify(host().prestige)),
       set: (o: Partial<Prestige>) => { Object.assign(host().prestige, o); host().save(); },
@@ -96,10 +100,10 @@ export function installTestHook(game: Phaser.Game) {
         r.spawnEnemyAt(kind, x, y);
       }
     },
-    /** Leben des aktiven Bosses (Brutmutter oder Königin) auf 0. */
+    /** Leben aller aktiven Bosse auf 0. */
     killBoss() {
       const r = run();
-      if (r.boss?.active) r.damageEnemy(r.boss, r.boss.hp);
+      for (const b of [...r.bosses]) if (b.active) r.damageEnemy(b, b.hp);
     },
     fps() {
       return game.loop.actualFps;

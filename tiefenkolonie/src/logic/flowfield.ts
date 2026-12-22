@@ -39,6 +39,12 @@ export function nextStep(map: CaveMap, field: Int32Array, from: TilePos): TilePo
   return best;
 }
 
+/**
+ * Bosse laufen mit schmalem Körper: mit ihrer vollen Breite passen sie nicht auf die Feldmitten
+ * neben einer Wand und blieben in zwei Felder breiten Gängen für immer hängen.
+ */
+export const BOSS_PATH_RADIUS = 13;
+
 type Px = { x: number; y: number };
 
 /** Ist die Strecke a→b für einen Körper mit Radius frei von Wänden? (Mitte und beide Ränder werden abgetastet) */
