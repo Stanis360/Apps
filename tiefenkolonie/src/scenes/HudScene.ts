@@ -14,6 +14,7 @@ export class HudScene extends Phaser.Scene {
   oreText!: Phaser.GameObjects.Text;
   private turretText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
+  private nestText!: Phaser.GameObjects.Text;
   private bossTexts: Phaser.GameObjects.Text[] = [];
   private hintTween?: Phaser.Tweens.Tween;
 
@@ -32,6 +33,7 @@ export class HudScene extends Phaser.Scene {
     this.bossTexts = [0, 1].map(() => this.add.text(w / 2, 84, '', textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false));
     // unter der Geschütz-Zeile (y 66, ~26 px hoch), damit sich beim Ingenieur nichts überlappt
     this.add.text(w - 20, 98, T.layers[run.layer].name + (run.depth > 0 ? ` · ${T.endless.depth(run.depth)}` : ''), textStyle(16, '#9a8fb8')).setOrigin(1, 0);
+    this.nestText = this.add.text(w - 20, run.danger > 0 ? 146 : 122, '', textStyle(16, '#ffcf5e')).setOrigin(1, 0);
     if (run.danger > 0) this.add.text(w - 20, 122, T.danger.name(run.danger), textStyle(16, '#ff7d93')).setOrigin(1, 0);
 
     const onHud = (s: RunState) => this.draw(s, run);
@@ -63,6 +65,7 @@ export class HudScene extends Phaser.Scene {
     this.hpText.setText(`${Math.ceil(s.hp)} / ${s.stats.maxHp}${run.shield > 0 ? T.hud.shield(Math.ceil(run.shield)) : ''}`).setPosition(30, 66);
     // Leuchterz nur in Schichten, die es geben
     this.oreText.setText(LAYERS[run.layer].glowPerVein > 0 ? T.hud.oreAndGlow(s.ore, s.glow, T.base.items[LAYERS[run.layer].rare!]) : T.hud.ore(s.ore));
+    if (run.urnest) this.nestText.setText(T.hud.nests(run.urnest.alive, run.urnest.total) + (run.urnest.slowed ? ` · ${T.hud.slime}` : ''));
     // Dash-Ring: füllt sich während der Abklingzeit
     const fr = run.dash.readyFrac;
     g.fillStyle(COLORS.ink).fillCircle(282, 77, 15);
@@ -83,10 +86,12 @@ export class HudScene extends Phaser.Scene {
       t.setVisible(!!boss);
       if (!boss) return;
       const plated = boss.kind === 'eisenkoloss' && !!run.magnet?.koloss?.cycle.plated;
+      const mutter = boss.kind === 'urmutter' ? run.urnest?.mutter?.cycle : undefined;
       const cx = w / 2 + (bosses.length > 1 ? (i - 0.5) * (bw + 16) : 0);
-      t.setText(T.hud.bosses[boss.kind as keyof typeof T.hud.bosses] + (boss.kind === 'eisenkoloss' ? ` · ${plated ? T.hud.platesOn : T.hud.platesGone}` : '') + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
+      t.setText(T.hud.bosses[boss.kind as keyof typeof T.hud.bosses] + (boss.kind === 'eisenkoloss' ? ` · ${plated ? T.hud.platesOn : T.hud.platesGone}` : '') + (mutter ? ` · ${T.hud.mutter(mutter.mode, mutter.stage + 1)}` : '') + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
       g.fillStyle(COLORS.ink).fillRoundedRect(cx - bw / 2, 40, bw, 34, 10);
       g.fillStyle(plated ? COLORS.steel : COLORS.boss).fillRoundedRect(cx - bw / 2 + 4, 44, (bw - 8) * Math.max(0, boss.hp / boss.maxHp), 26, 8);
+      if (mutter) for (const k of [1 / 3, 2 / 3]) g.fillStyle(COLORS.ink).fillRect(cx - bw / 2 + 4 + (bw - 8) * k - 2, 44, 4, 26);
     });
     if (bosses.length > 0) this.timeText.setText('');
     else {

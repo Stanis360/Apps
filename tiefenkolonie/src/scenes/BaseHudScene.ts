@@ -10,16 +10,17 @@ import { ZONES, type ZoneId } from '../logic/baseMap';
 import { DRILL_KINDS, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
 import { GLUTOFEN, isGlutofenUnlocked } from '../logic/glutofen';
 import { bootsCost, isMontagewerkUnlocked } from '../logic/montagewerk';
+import { isRoboterwerkUnlocked, robotCost } from '../logic/roboterwerk';
 
-const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil'];
+const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz', 'glutstein', 'magneterz', 'bauteil', 'bernstein'];
 /** Erst sichtbar, sobald es sie gibt (Gebiet West frei oder schon welche im Lager). */
-const LATER: StockItem[] = ['stahl', 'glutstein', 'magneterz', 'bauteil'];
+const LATER: StockItem[] = ['stahl', 'glutstein', 'magneterz', 'bauteil', 'bernstein'];
 /** Gebäude, die ein Boss freischaltet und die es nur einmal gibt: Knöpfe rechts oben statt in der Bauleiste. */
-export type BossKind = DrillKind | 'glutofen' | 'montagewerk';
-const BOSS_KINDS: BossKind[] = ['glutofen', 'montagewerk', ...DRILL_KINDS];
+export type BossKind = DrillKind | 'glutofen' | 'montagewerk' | 'roboterwerk';
+const BOSS_KINDS: BossKind[] = ['glutofen', 'montagewerk', 'roboterwerk', ...DRILL_KINDS];
 const isUnlocked = (kind: BossKind) => {
   const p = host().progress;
-  return kind === 'glutofen' ? isGlutofenUnlocked(p) : kind === 'montagewerk' ? isMontagewerkUnlocked(p) : isDrillUnlocked(p, kind);
+  return kind === 'glutofen' ? isGlutofenUnlocked(p) : kind === 'montagewerk' ? isMontagewerkUnlocked(p) : kind === 'roboterwerk' ? isRoboterwerkUnlocked(p) : isDrillUnlocked(p, kind);
 };
 const DRILL_W = 380, DRILL_H = 56;
 /** Werkzeug-Knöpfe am Handy, links über der Bauleiste. */
@@ -172,6 +173,11 @@ export class BaseHudScene extends Phaser.Scene {
       this.ask(T.base.boots.ask(n + 1, bootsCost(n)!), T.base.boots.yes, '#2e8b57', () => this.base.buyBoots());
     };
     ev.on('askBoots', onAskBoots);
+    const onAskRobot = () => {
+      const n = this.base.factory.robot, c = robotCost(n)!;
+      this.ask(T.base.robot.ask(n + 1, c.bauteil, c.bernstein, T.base.robot.skill[n + 1]), T.base.robot.yes, '#2e8b57', () => this.base.buyRobot());
+    };
+    ev.on('askRobot', onAskRobot);
     const onAskTier = (g: GearKind) => {
       const t = this.base.factory.tiers[g], c = forgeCost(g, t)!;
       this.ask(T.base.buyTier.ask(T.base.gear[g], t + 1, c.bauteile, c.crystal), T.base.buyTier.yes, '#2e8b57', () => this.base.buyTier(g));
@@ -187,6 +193,7 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('askCore', onAskCore);
       ev.off('askFuel', onAskFuel);
       ev.off('askBoots', onAskBoots);
+      ev.off('askRobot', onAskRobot);
       ev.off('askTier', onAskTier);
     });
     this.drawStock(this.base.factory.stock);
