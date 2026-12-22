@@ -13,7 +13,7 @@ const say = (keys: string, touch: string) => (isTouch() ? touch : keys);
 /** Alle sichtbaren Texte des Spiels (Deutsch). */
 export const T = {
   title: 'Tiefenkolonie',
-  layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' }, 3: { name: 'Schicht 3 · Die Glutkammern' } },
+  layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' }, 3: { name: 'Schicht 3 · Die Glutkammern' }, 4: { name: 'Schicht 4 · Die Magnethallen' } },
   classes: {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', get desc() { return say('3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.', '3 Geschütze zum Aufstellen. Waffe macht 25 % weniger Schaden.'); } },
@@ -28,7 +28,7 @@ export const T = {
     get pickClass() { return say('Klasse wählen: 1 – 7, Pfeiltasten oder klicken   ·   Schicht wechseln: S', 'Klasse antippen   ·   Schicht wechseln: oben auf den Namen tippen'); },
     classLocked: (n: number) => `Frei ab der ${n}. neuen Kolonie`,
     /** Nach Zahl der freien Schichten. */
-    layerLocked: { 1: 'Schicht 2: besiege zuerst die Brutmutter', 2: 'Schicht 3: besiege zuerst die Kristallkönigin' } as Record<number, string>,
+    layerLocked: { 1: 'Schicht 2: besiege zuerst die Brutmutter', 2: 'Schicht 3: besiege zuerst die Kristallkönigin', 3: 'Schicht 4: besiege zuerst den Glutwurm' } as Record<number, string>,
     start: 'Einsatz starten',
     get startHint() { return say('Enter drücken oder klicken', ''); },
     get controls() { return say('Bewegen: WASD / Pfeiltasten   ·   Dash: Leertaste   ·   Klassen-Taste: T   ·   Pause: Esc   ·   Ton: M', 'Links der Stick zum Laufen, rechts Dash und die Fähigkeit deiner Klasse. Geschossen wird von selbst.'); },
@@ -38,8 +38,8 @@ export const T = {
     freePoints: (n: number) => (n > 0 ? `${n} Skillpunkt${n === 1 ? '' : 'e'} frei` : ''),
   },
   base: {
-    names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', hochofen: 'Hochofen', kessel: 'Heizkessel', generator: 'Dampfgenerator', glutofen: 'Glutofen', bohrer1: 'Bohrer Schicht 1', bohrer2: 'Bohrer Schicht 2', aufzug: 'Aufzug' },
-    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile', leuchterz: 'Leuchterz', glutstein: 'Glutstein', kohle: 'Kohle', stahl: 'Stahl' },
+    names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', hochofen: 'Hochofen', kessel: 'Heizkessel', generator: 'Dampfgenerator', glutofen: 'Glutofen', montagewerk: 'Montagewerk', bohrer1: 'Bohrer Schicht 1', bohrer2: 'Bohrer Schicht 2', aufzug: 'Aufzug' },
+    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile', leuchterz: 'Leuchterz', glutstein: 'Glutstein', magneterz: 'Magneterz', bauteil: 'Bauteile', kohle: 'Kohle', stahl: 'Stahl' },
     reasons: {
       rand: 'Außerhalb des Baugeländes',
       belegt: 'Hier ist schon etwas gebaut',
@@ -106,6 +106,23 @@ export const T = {
       short: (n: number) => `Es fehlen ${n} Glutstein (gibt es in Schicht 3)`,
       get built() { return say('Der Glutofen steht. Klick ihn an und leg Glutstein ein.', 'Der Glutofen steht. Tipp ihn zweimal an und leg Glutstein ein.'); },
     },
+    assembly: {
+      recipe: (s: number) => `2 Stahl + 1 Magneterz → Bauteil in ${sec(s)} s`,
+      idle: (s: number, mw: number) => `2 Stahl + 1 Magneterz → Bauteil in ${sec(s)} s bei ${mw} MW`,
+      power: (have: number, need: number) => (have === 0 ? `Steht: braucht Strom (${need} MW)` : have < need ? `Bekommt nur ${sec(have)} von ${need} MW und läuft langsamer` : `Bekommt ${need} MW`),
+      steel: 'Stahl kommt übers Band, Magneterz aus dem Lager',
+      stock: (parts: number, ore: number) => `Im Lager: ${parts} Bauteile, ${ore} Magneterz`,
+      get built() { return say('Das Montagewerk steht. Führ Stahl zu und gib ihm Strom. Klick darauf baut Stiefel.', 'Das Montagewerk steht. Führ Stahl zu und gib ihm Strom. Zweimal tippen baut Stiefel.'); },
+    },
+    boots: {
+      have: (n: number) => (n > 0 ? `Stiefel Stufe ${n}: Dash ${n} s früher bereit` : 'Noch keine Stiefel'),
+      offer: (n: number, cost: number) => `${say('Klicken', 'Nochmal tippen')}: Stiefel Stufe ${n} für ${cost} Bauteile (Dash ${n} s früher bereit)`,
+      short: (n: number, missing: number) => `Es fehlen ${missing} Bauteile für Stiefel Stufe ${n}`,
+      max: 'Stiefel: höchste Stufe erreicht',
+      ask: (n: number, cost: number) => `Stiefel Stufe ${n} für ${cost} Bauteile bauen? Dein Dash ist dann ${n} s früher bereit.`,
+      yes: 'Ja, bauen',
+      done: (n: number) => `Stiefel Stufe ${n}: Dash ${n} s früher bereit`,
+    },
     drill: {
       rate: (n: number, item: string, layer: number) => `Holt ${n} ${item} pro Minute aus Schicht ${layer}`,
       next: (s: number) => `Nächster Fund in ${s} s`,
@@ -121,7 +138,15 @@ export const T = {
     crystalNeed: (need: number, have: number) => `Braucht ${need} Kristallerz (im Lager: ${have})`,
     steelNeed: (need: number, have: number) => `Braucht ${need} Stahl (im Lager: ${have})`,
     glutNeed: (need: number, have: number) => `Braucht ${need} Glutstein (im Lager: ${have})`,
+    partNeed: (need: number, have: number) => `Braucht ${need} Bauteile (im Lager: ${have})`,
     maxTier: 'Höchste Stufe erreicht',
+    buyTier: {
+      offer: (next: number) => `${say('Klicken', 'Nochmal tippen')}: Stufe ${next} schmieden`,
+      ask: (name: string, next: number, parts: number, crystal: number) => `${name} auf Stufe ${next} schmieden für ${parts} Bauteile und ${crystal} Kristallerz?`,
+      yes: 'Ja, schmieden',
+      done: (name: string, t: number) => `${name} ist jetzt Stufe ${t}`,
+      short: (parts: number, crystal: number, next: number) => `Es fehlen ${[parts > 0 ? `${parts} Bauteile (aus dem Montagewerk)` : '', crystal > 0 ? `${crystal} Kristallerz` : ''].filter(Boolean).join(' und ')} für Stufe ${next}`,
+    },
     missing: (parts: number, item: string, crystal: number, next: number, steel = 0, glut = 0) =>
       `Noch ${[parts > 0 ? `${parts} ${item}` : '', crystal > 0 ? `${crystal} Kristallerz` : '', steel > 0 ? `${steel} Stahl` : '', glut > 0 ? `${glut} Glutstein` : ''].filter(Boolean).join(', ')} bis Stufe ${next}`,
     ready: (next: number) => `Stufe ${next} wird gleich geschmiedet`,
@@ -138,6 +163,8 @@ export const T = {
     jammed: (a: string, b: string) => `Steckt fest: eine Zutat ist voll, die andere kommt nicht an. ${a} und ${b} auf getrennten Bändern zuführen.`,
     glowInStorage: (n: number) => `${n} Leuchterz im Lager (für Leuchtkerne: Maschine ${say('anklicken', 'antippen')})`,
     glutInStorage: (n: number) => `${n} Glutstein im Lager (für Stufe 6 und 7, Glutkerne und Glutofen)`,
+    magnetInStorage: (n: number) => `${n} Magneterz im Lager (für das Montagewerk und Bohrer Schicht 2)`,
+    partsInStorage: (n: number) => `${n} Bauteile im Lager (für Stufe 8 und 9 und Stiefel)`,
     core: {
       /** Name des Kerns je Stufe. */
       roman: ['', 'Leuchtkern I', 'Leuchtkern II', 'Glutkern'],
@@ -177,7 +204,7 @@ export const T = {
     callWait: (s: number) => `Der Ruf ist in ${s} s wieder bereit`,
     bossIn: (t: string) => `Boss in ${t}`,
     shield: (n: number) => `  +${n} Schild`,
-    bosses: { boss: 'Brutmutter', koenigin: 'Kristallkönigin', glutwurm: 'Glutwurm' },
+    bosses: { boss: 'Brutmutter', koenigin: 'Kristallkönigin', glutwurm: 'Glutwurm', eisenkoloss: 'Eisenkoloss' },
     /** Knöpfe am Handy. */
     touch: { dash: 'Dash', pause: 'Pause', turn: 'Dreh das Handy quer, dann ist das Bild größer', ability: { ingenieur: 'Turm', zaehmer: 'Ruf', brenner: 'Hitze', blitzwerfer: 'Ableiter' } as Partial<Record<ClassId, string>> },
     mining: 'Abbauen …',
@@ -188,9 +215,12 @@ export const T = {
     turretNone: 'Nur der Ingenieur kann Geschütze bauen',
     turretMoved: 'Ältestes Geschütz versetzt',
     secondChance: 'Zweite Chance! Du stehst wieder auf',
-      arrives: { boss: 'Die Brutmutter kommt!', koenigin: 'Die Kristallkönigin erwacht!', glutwurm: 'Der Glutwurm gräbt sich heran! Locke ihn an einen Geysir' },
+      arrives: { boss: 'Die Brutmutter kommt!', koenigin: 'Die Kristallkönigin erwacht!', glutwurm: 'Der Glutwurm gräbt sich heran! Locke ihn an einen Geysir', eisenkoloss: 'Der Eisenkoloss stapft heran! Locke ihn an einen Magnetfelsen' },
+      platesOn: 'Platten halten 70 % ab',
+      platesGone: 'voller Schaden',
+      platesOff: 'Platten abgerissen: 8 Sekunden voller Schaden!',
       wormDazed: 'Glutwurm benommen: doppelter Schaden!',
-      rages: { boss: 'Die Brutmutter wird wütend!', koenigin: 'Die Kristallkönigin wird wütend!', glutwurm: 'Der Glutwurm wird wütend!' },
+      rages: { boss: 'Die Brutmutter wird wütend!', koenigin: 'Die Kristallkönigin wird wütend!', glutwurm: 'Der Glutwurm wird wütend!', eisenkoloss: 'Der Eisenkoloss wird wütend!' },
       rage: (n: number) => `Wut ${n}`,
       bothArrive: (a: string, b: string) => `${a} und ${b} kommen!`,
     oreGained: (n: number) => `+${n} Erz`,

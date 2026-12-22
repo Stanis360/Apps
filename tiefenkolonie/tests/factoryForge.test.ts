@@ -2,18 +2,21 @@ import { describe, it, expect } from 'vitest';
 import { createBaseMap } from '../src/logic/baseMap';
 import { Factory, BUILD, forgeCost, gearBonus, MAX_TIER, START_STOCK, workbenchMissing, workbenchJammed, type Stock } from '../src/logic/factory';
 
-const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, kohle: 0, stahl: 0 };
+const RICH: Stock = { eisenbarren: 100000, kupferbarren: 100000, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, kohle: 0, stahl: 0 };
 const run = (f: Factory, n: number) => { for (let i = 0; i < n; i++) f.tick(); };
 const rich = () => new Factory(createBaseMap(), RICH);
 
 describe('Stufen-Kosten und Wirkung', () => {
   it('Kostentabelle laut Konzept', () => {
     expect([1, 2, 3, 4].map((n) => forgeCost('waffe', n))).toEqual([
-      { parts: 10, crystal: 10, steel: 0, glut: 0 }, { parts: 16, crystal: 16, steel: 0, glut: 0 }, { parts: 26, crystal: 26, steel: 15, glut: 0 }, { parts: 41, crystal: 41, steel: 30, glut: 0 },
+      { parts: 10, crystal: 10, steel: 0, glut: 0, bauteile: 0 }, { parts: 16, crystal: 16, steel: 0, glut: 0, bauteile: 0 }, { parts: 26, crystal: 26, steel: 15, glut: 0, bauteile: 0 }, { parts: 41, crystal: 41, steel: 30, glut: 0, bauteile: 0 },
     ]);
     expect([1, 2, 3, 4].map((n) => forgeCost('ruestung', n)!.parts)).toEqual([15, 24, 38, 61]);
     expect(forgeCost('waffe', MAX_TIER)).toBeNull();
-    expect(MAX_TIER).toBe(7);
+    expect(MAX_TIER).toBe(9);
+    expect([7, 8].map((n) => forgeCost('waffe', n))).toEqual([
+      { parts: 0, crystal: 168, steel: 0, glut: 0, bauteile: 20 }, { parts: 0, crystal: 268, steel: 0, glut: 0, bauteile: 40 },
+    ]);
     expect([4, 5, 6].map((n) => forgeCost('waffe', n)!.glut)).toEqual([0, 40, 80]);
   });
   it('Wirkung je Stufe über 1', () => {

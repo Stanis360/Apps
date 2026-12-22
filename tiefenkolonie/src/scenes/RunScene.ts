@@ -4,7 +4,7 @@ import { audio } from '../audio';
 import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
 import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { generateCave, parseSeed } from '../logic/caveGen';
-import { BOSS_LAYER, enemyStats, frontArmorFactor, isBossKind, LAYERS, type BossKind, type LayerId } from '../logic/layers';
+import { BOSS_LAYER, enemyStats, frontArmorFactor, isBossKind, LAYER_IDS, LAYERS, type BossKind, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
 import { BOSS_PATH_RADIUS, distanceField, segmentClear, shotClear, steerTarget } from '../logic/flowfield';
 import { bonusOre, dangerMult, isClassUnlocked, powerMult } from '../logic/prestige';
@@ -13,12 +13,13 @@ import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '.
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
 import { absorb, baseStats, damageTaken, situationMult, weaponDamageMult, type ClassId, type PlayerStats } from '../logic/stats';
-import { Dash } from '../logic/dash';
+import { Dash, dashCooldown } from '../logic/dash';
 import { gearBonus } from '../logic/factory';
 import { host } from './host';
 import { BugPack } from './BugPack';
 import { Flamethrower } from './Flamethrower';
 import { GlutCave } from './GlutCave';
+import { MagnetCave } from './MagnetCave';
 import { LightningGun } from './LightningGun';
 import { nearest, withinRadius } from '../logic/targeting';
 import { planTurret } from '../logic/turrets';
@@ -35,7 +36,7 @@ export interface RunState {
   hp: number;
   xp: XpTracker;
   ore: number;
-  /** Seltener Rohstoff der Schicht: Leuchterz oder Glutstein. */
+  /** Seltener Rohstoff der Schicht: Leuchterz, Glutstein oder Magneterz. */
   glow: number;
   owned: Partial<Record<UpgradeId, number>>;
   timeSec: number;
@@ -45,9 +46,15 @@ export interface RunState {
 const KILL_TINT: Record<EnemyKind, number> = {
   schwaermer: 0xff8a3d, spucker: 0xb45cff, boss: 0xff8a3d, panzerkaefer: 0x7f8cff, splitterflieger: 0x7ff0ff, koenigin: 0x7ff0ff,
   glutkaefer: 0xff7a2b, springer: 0xff5a2b, glutwurm: 0xffb03a,
+  rollassel: 0xa3b1c0, kugelfaenger: 0x5f86d0, eisenkoloss: 0xc56a4a,
 };
 
-export const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44, glutkaefer: 17, springer: 14, glutwurm: 42 };
+export const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44, glutkaefer: 17, springer: 14, glutwurm: 42, rollassel: 17, kugelfaenger: 16, eisenkoloss: 42 };
+
+/** Diese Gegner lassen sich von zahmen Käfern aufhalten. */
+const LURED: EnemyKind[] = ['schwaermer', 'panzerkaefer', 'glutkaefer', 'rollassel', 'kugelfaenger'];
+/** Diese Bilder schauen nach rechts und drehen sich in die Laufrichtung. */
+const TURNS: EnemyKind[] = ['panzerkaefer', 'glutkaefer', 'springer', 'rollassel', 'kugelfaenger', 'eisenkoloss'];
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
   kind!: EnemyKind;
@@ -178,6 +185,8 @@ export class RunScene extends Phaser.Scene {
   flame: Flamethrower | null = null;
   /** Lava, Geysire und Glutwurm, nur in Schicht 3. */
   glut: GlutCave | null = null;
+  /** Magnetfelsen, Rollasseln und Eisenkoloss, nur in Schicht 4. */
+  magnet: MagnetCave | null = null;
   /** Kettenblitz des Blitzwerfers, sonst null. */
   lightning: LightningGun | null = null;
 
@@ -192,10 +201,11 @@ export class RunScene extends Phaser.Scene {
     this.pack = null;
     this.flame = null;
     this.glut = null;
+    this.magnet = null;
     this.lightning = null;
     const test = isTestMode(window.location.search);
     const asked = Number(new URLSearchParams(window.location.search).get('schicht'));
-    const forced = test && (asked === 2 || asked === 3) ? asked : null;
+    const forced = test && asked !== 1 ? LAYER_IDS.find((l) => l === asked) ?? null : null;
     const wanted = forced ?? init?.layer ?? 1;
     this.layer = forced || isLayerUnlocked(host().progress, wanted) ? wanted : 1;
     this.ended = false;
@@ -257,19 +267,21 @@ export class RunScene extends Phaser.Scene {
     this.gearDamage = gear.damageMult;
     this.runId = carry?.runId ?? host().nextRunId();
     host().save();
-    this.dash = new Dash(BALANCE.dash.cooldownMs * stats.dashCooldownMult, BALANCE.dash.durationMs);
+    this.dash = new Dash(dashCooldown(stats.dashCooldownMult, host().factory.boots), BALANCE.dash.durationMs);
     this.mining = new MiningProgress(BALANCE.ore.mineSeconds / stats.mineSpeedMult);
     const owned = startUpgrades(this.classId, host().progress.bought[this.classId]);
     this.state = carry?.state ?? { stats, hp: stats.maxHp, xp: new XpTracker(), ore: 0, glow: 0, owned, timeSec: 0, kills: 0 };
 
     // Karte
-    const data = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : t === 'lava' ? 3 : this.rng() < 0.18 ? 1 : 0)));
+    const data: number[][] = this.map.tiles.map((row) => row.map((t) => (t === 'wall' ? 2 : t === 'lava' ? 3 : this.rng() < 0.18 ? 1 : 0)));
+    // 4 = Boden unter einem Magnetfelsen: sieht aus wie Boden, hält aber auf wie eine Wand
+    for (const t of this.map.magnets ?? []) data[t.y][t.x] = 4;
     const tm = this.make.tilemap({ data, tileWidth: TILE, tileHeight: TILE });
-    const tiles = this.layer === 3 ? 'tilesGlut' : 'tiles';
+    const tiles = this.layer === 3 ? 'tilesGlut' : this.layer === 4 ? 'tilesMagnet' : 'tiles';
     const tileset = tm.addTilesetImage(tiles, tiles, TILE, TILE, 0, 0)!;
     const layer = tm.createLayer(0, tileset, 0, 0) as Phaser.Tilemaps.TilemapLayer;
     // 3 = Lava: hält nur Gegner und Käfer auf
-    layer.setCollision([2, 3]);
+    layer.setCollision([2, 3, 4]);
     const wallOnly = (_o: unknown, t: unknown) => (t as Phaser.Tilemaps.Tile).index !== 3;
     this.wallLayer = layer;
     const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
@@ -317,10 +329,11 @@ export class RunScene extends Phaser.Scene {
     if (stats.bugs > 0) this.pack = new BugPack(this, layer, Math.max(stats.bugs, carry?.bugs ?? 0));
     if (stats.flame) this.flame = new Flamethrower(this);
     if (this.layer === 3) this.glut = new GlutCave(this);
+    if (this.layer === 4) this.magnet = new MagnetCave(this);
     if (stats.lightning) this.lightning = new LightningGun(this);
 
     this.cameras.main.setBounds(0, 0, worldW, worldH).startFollow(this.player, true, 0.15, 0.15);
-    this.cameras.main.setBackgroundColor(this.layer === 3 ? 0x24161a : 0x2a1838);
+    this.cameras.main.setBackgroundColor(this.layer === 3 ? 0x24161a : this.layer === 4 ? 0x101a20 : 0x2a1838);
 
     const kb = this.input.keyboard!;
     this.keys = kb.addKeys({ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT', w: 'W', a: 'A', s: 'S', d: 'D' }) as typeof this.keys;
@@ -370,6 +383,7 @@ export class RunScene extends Phaser.Scene {
     this.updateQueen(deltaMs);
     this.moveEnemies(dt);
     this.glut?.update(dt);
+    this.magnet?.update(dt);
     if (this.ended) return;
     if (this.state.stats.crowdDamage > 0) this.near = withinRadius(this.player, this.bodies(), BALANCE.crowd.radius).length;
     if (this.flame) this.flame.update(dt);
@@ -844,6 +858,7 @@ export class RunScene extends Phaser.Scene {
     e.setScale(0.2);
     this.tweens.add({ targets: e, scale: 1, duration: 250, ease: 'Back.easeOut' });
     if (kind === 'glutwurm') this.glut?.addWorm(e);
+    if (kind === 'eisenkoloss') this.magnet?.addKoloss(e);
     return e;
   }
 
@@ -872,7 +887,7 @@ export class RunScene extends Phaser.Scene {
       const e = obj as Enemy;
       if (!e.active) continue;
       const t = this.state.timeSec;
-      if (this.glut?.moves(e, dt)) continue;
+      if (this.glut?.moves(e, dt) || this.magnet?.moves(e, dt)) continue;
       if (e.stunUntil > t) { e.setVelocity(0, 0); continue; }
       if (e.slow > 0 && e.slowUntil <= t) { e.slow = 0; e.clearTint(); }
       const pace = (1 - e.slow) * (this.flame?.pace(e) ?? 1);
@@ -924,14 +939,14 @@ export class RunScene extends Phaser.Scene {
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
-      // zahme Käfer halten Schwärmer und Panzerkäfer auf
-      const decoy = this.pack && (e.kind === 'schwaermer' || e.kind === 'panzerkaefer' || e.kind === 'glutkaefer') ? this.pack.decoy(e) : null;
+      // zahme Käfer halten Läufer auf
+      const decoy = this.pack && LURED.includes(e.kind) ? this.pack.decoy(e) : null;
       if (decoy) { tx = decoy.x; ty = decoy.y; if (Math.hypot(tx - e.x, ty - e.y) < 14) speed = 0; }
       const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
       // Königin bleibt beim Zielen stehen
       if (e.kind === 'koenigin' && this.aimLine) speed = 0;
       e.setVelocity(Math.cos(a) * speed * pace, Math.sin(a) * speed * pace);
-      if (e.kind === 'panzerkaefer' || e.kind === 'glutkaefer' || e.kind === 'springer') {
+      if (TURNS.includes(e.kind)) {
         e.facing = a;
         e.setRotation(a);
       } else e.setFlipX(px < e.x);
@@ -1175,6 +1190,7 @@ export class RunScene extends Phaser.Scene {
         if (!s.active) continue;
         s.age += dt * 1000;
         if (s.age > s.life) s.destroy();
+        else if (g === this.bullets) this.magnet?.bend(s);
       }
     }
   }
@@ -1198,7 +1214,9 @@ export class RunScene extends Phaser.Scene {
     const big = isBossKind(e.kind) || e.kind === 'panzerkaefer' ? 1 + st.bigGame : 1;
     const acid = e.acidUntil > this.state.timeSec ? 1 + e.acidTaken : 1;
     const dazed = e.kind === 'glutwurm' && e.stunUntil > this.state.timeSec ? BALANCE.glutwurm.dazeDamage : 1;
-    e.hp -= amount * dazed * this.starPower * big * acid * situationMult(st, this.veinsMined, this.near);
+    const taken = this.magnet?.taken(e) ?? 1;
+    if (taken < 1) armored = true;
+    e.hp -= amount * dazed * taken * this.starPower * big * acid * situationMult(st, this.veinsMined, this.near);
     if (armored) {
       const spark = this.add.image(e.x + Math.cos(e.facing) * 14, e.y + Math.sin(e.facing) * 14, 'spark').setTint(0xc8cdd8).setDepth(9);
       this.tweens.add({ targets: spark, scale: 1.8, alpha: 0, duration: 160, onComplete: () => spark.destroy() });
@@ -1232,6 +1250,7 @@ export class RunScene extends Phaser.Scene {
       this.pack?.onKill(e.x, e.y);
       this.flame?.onKill(e);
       this.glut?.onKill(e);
+      this.magnet?.onKill(e);
     }
     if (this.bosses.includes(e)) {
       this.bosses = this.bosses.filter((b) => b !== e);

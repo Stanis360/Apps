@@ -30,6 +30,16 @@ export const BALANCE = {
     geyserRange: 115, dazeSec: 3, dazeDamage: 2,
     spitEverySec: 1.5, spitCount: 3, spitFlightSec: 0.9, spitRadius: 40, spitDamage: 12, spitSpread: 110,
   },
+  /** Schicht 4. Magnetfelsen ziehen erst alle heran und stoßen sie dann weg; pull in Pixeln pro Sekunde, core = Rand des Felsens. */
+  magnet: { restSec: 5, warnSec: 1, pullSec: 2, radius: 135, core: 36, playerPull: 120, enemyPull: 170, playerDamage: 25, enemyDamage: 150, push: 45 },
+  rollassel: { hp: 45, speed: 60, contactDps: 6, xp: 3, range: 330, aimSec: 0.8, rollSec: 1, rollSpeed: 430, rollWidth: 13, damage: 16, restSec: 2.5, dazeSec: 3, dazeDamage: 2 },
+  kugelfaenger: { hp: 55, speed: 50, contactDps: 8, xp: 4, catchRadius: 115 },
+  eisenkoloss: {
+    hp: 8000, speed: 80, contactDps: 25, xp: 0, oreDrop: 60, glowDrop: 15,
+    plateTaken: 0.3, bareSec: 8, dazeSec: 2, attackEverySec: 2.6,
+    throwRange: 340, throwCount: 3, throwSpread: 0.35, throwSpeed: 330, throwOutSec: 0.8, throwRadius: 13, throwDamage: 12,
+    stompRange: 150, stompWarnSec: 1, stompRadius: 125, stompDamage: 26,
+  },
   classes: {
     soldat: { fireRateMult: 1.25, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },

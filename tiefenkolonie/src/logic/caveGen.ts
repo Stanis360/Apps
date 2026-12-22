@@ -14,12 +14,18 @@ export interface CaveGenParams {
   /** Schicht 3: Lavaseen und Geysire, höchstens so viele wie Platz haben. */
   lava?: number;
   geysers?: number;
+  /** Schicht 4: Magnetfelsen. */
+  magnets?: number;
 }
 
 const MAX_TRIES = 20;
 const VEIN_GAP = 6;
 /** Geysire: Abstand untereinander, zum Start und zum Aufzug (hier wartet man 3 s), zu Adern (hier steht man still). */
 const GEYSER_GAP = 7, GEYSER_START = 6, GEYSER_ELEVATOR = 5, GEYSER_VEIN = 4;
+/** Magnetfelsen reichen gut 4 Felder weit: am Start, am Aufzug und an Adern darf keiner ziehen. */
+const MAGNET_GAP = 10, MAGNET_FREE = 6;
+/** Mindestens dieser Anteil der gewünschten Magnetfelsen muss Platz finden. */
+const MAGNET_MIN = 0.75;
 const FLOOR_MIN = 0.4, FLOOR_MAX = 0.6;
 const ELEVATOR_DIST = 0.4;
 
@@ -58,6 +64,7 @@ function tryCave(p: CaveGenParams, seed: number): CaveMap | null {
   if (!placeStartAndElevator(m, rng)) return null;
   placeVeins(m, rng, p.veins);
   if (p.geysers) placeGeysers(m, rng, p.geysers);
+  if (p.magnets) placeMagnets(m, rng, p.magnets);
   return m;
 }
 
@@ -169,6 +176,20 @@ function placeGeysers(m: CaveMap, rng: Rng, count: number) {
   }
 }
 
+/** Ein Wandfeld mit 2 Feldern Boden rundum, damit keine Engstelle entsteht. */
+function placeMagnets(m: CaveMap, rng: Rng, count: number) {
+  const out: TilePos[] = m.magnets = [];
+  const quiet = [m.playerStart, m.elevator, ...m.oreVeins];
+  const far = (a: TilePos, b: TilePos, d: number) => Math.hypot(a.x - b.x, a.y - b.y) >= d;
+  for (let tries = 0; out.length < count && tries < 6000; tries++) {
+    const t = { x: 3 + Math.floor(rng() * (m.width - 6)), y: 3 + Math.floor(rng() * (m.height - 6)) };
+    if (!areaFloor(m, t.x - 2, t.y - 2, t.x + 2, t.y + 2)) continue;
+    if (!out.every((o) => far(t, o, MAGNET_GAP)) || !quiet.every((q) => far(t, q, MAGNET_FREE))) continue;
+    m.tiles[t.y][t.x] = 'wall';
+    out.push(t);
+  }
+}
+
 function placeStartAndElevator(m: CaveMap, rng: Rng): boolean {
   const starts: TilePos[] = [];
   for (let y = 3; y < m.height - 3; y++) for (let x = 3; x < m.width - 3; x++) if (areaFloor(m, x - 2, y - 2, x + 2, y + 2)) starts.push({ x, y });
@@ -243,6 +264,7 @@ export function checkCave(m: CaveMap, p: CaveGenParams): string | null {
   if (ratio < FLOOR_MIN || ratio > FLOOR_MAX) return 'boden';
   if (p.lava && open - floor < p.lava * 4) return 'lava';
   if (p.geysers && (m.geysers?.length ?? 0) < p.geysers) return 'geysire';
+  if (p.magnets && (m.magnets?.length ?? 0) < p.magnets * MAGNET_MIN) return 'magnete';
   if (m.oreVeins.length !== p.veins) return 'adern';
   for (const [i, v] of m.oreVeins.entries()) {
     if (!isFloor(m, v.x, v.y) || Math.hypot(v.x - s.x, v.y - s.y) < VEIN_GAP) return 'adern';

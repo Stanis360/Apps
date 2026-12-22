@@ -4,7 +4,7 @@ import { deserialize, loadSave, writeSave } from './factorySave';
 import { loadProgress, writeProgress } from './progressSave';
 import { emptyProgress, type ClassProgress } from './skills';
 import type { ClassId } from './stats';
-import type { LayerId } from './layers';
+import type { LayerId, RareItem } from './layers';
 import { emptyRecords, loadRecords, recordDepth, writeRecords, type DepthRecords } from './endless';
 import { applyFactoryBonus, buyPower, buyStar, canFound, emptyPrestige, grantStartBonus, loadPrestige, pendingStars, writePrestige, type Prestige, type StarId } from './prestige';
 
@@ -127,7 +127,7 @@ export class FactoryHost {
   }
 
   /** Schreibt Kristallerz und Klassen-Erfahrung eines Einsatzes einmal gut. */
-  creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }, extra?: { glow?: number; rare?: 'leuchterz' | 'glutstein' | null; bossBeaten?: LayerId }): boolean {
+  creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }, extra?: { glow?: number; rare?: RareItem | null; bossBeaten?: LayerId }): boolean {
     if (this.credited.has(runId)) return false;
     this.credited.add(runId);
     const got = Math.max(0, Math.floor(crystal));
