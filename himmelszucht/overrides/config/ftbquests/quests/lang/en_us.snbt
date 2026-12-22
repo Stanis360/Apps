@@ -7,6 +7,10 @@
 		"Vom ersten Baum zum ersten Diamanten"
 	]
 	"chapter.273614A337D42AA9.title": "Kapitel 1: Ein Kern im Nichts"
+	"chapter.2B4C8F1E4335B917.chapter_subtitle": [
+		"Fremde Inseln fangen, erkunden und behalten, alles freiwillig"
+	]
+	"chapter.2B4C8F1E4335B917.title": "Inseln am Haken"
 	"chapter.2BDCBDB66263307B.chapter_subtitle": [
 		"Winzlinge, Aufträge und ein digitales Lager"
 	]
@@ -47,6 +51,10 @@
 		"Laser, Kiste, Anreicherung, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet."
 	]
 	"quest.012F33D45E0FF8B7.title": "Die Erzstraße"
+	"quest.0151DBE7E9CD882B.quest_desc": [
+		"Berühr das Herz einer Netherinsel. Lohenruten, Quarz und Netherwarzen kommen danach von selbst."
+	]
+	"quest.0151DBE7E9CD882B.title": "Ein warmes Herz"
 	"quest.0163939E7DB9A683.quest_desc": [
 		"Jedes Wachstums-Upgrade macht den Planeten 25 % schneller. Bis zu acht passen in den Anker."
 	]
@@ -55,6 +63,10 @@
 		"Der zweite Stern darf auch mal nur schön sein. Und Eile gibt es obendrauf."
 	]
 	"quest.019FCB7EEE88AE53.title": "Ein Licht für die Insel"
+	"quest.01CA4DBE06226D7D.quest_desc": [
+		"Der Steuermann fängt, verschmilzt und zerlegt von allein. Du musst nur noch vorbeischauen, wenn dir danach ist."
+	]
+	"quest.01CA4DBE06226D7D.title": "Er macht das schon"
 	"quest.021EEE1F9AEF8D9B.quest_desc": [
 		"Mit einem Kraftwerk arbeiten die Leute viermal so schnell. Ein Flux-Punkt an der Kuppel reicht als Anschluss."
 	]
@@ -73,11 +85,25 @@
 		"Kristall und Glut ergeben Ender, Lohen und Diamant ergeben Ur. In Urfrüchten steckt antiker Schrott."
 	]
 	"quest.02F782AB5880CF2B.title": "Ender und Ur"
+	"quest.0305BE1E03B04EA1.quest_desc": [
+		"Antiker Schrott steckt ab Kernstufe 4 im Planeten. Endinseln bringen Enderperlen, Chorusfrüchte und Shulkerschalen."
+	]
+	"quest.0305BE1E03B04EA1.title": "Bis ans Ende"
+	"quest.039E93CDFCA26F8D.quest_desc": [
+		"Ziel mit der Harpune auf eine treibende Insel und klick rechts. Oder such dir im Menü der Winde unter &bHimmel&r eine aus."
+		"Nach etwa 40 Sekunden legt sie an."
+	]
+	"quest.039E93CDFCA26F8D.title": "Zielwasser"
 	"quest.04F216D69346FCE1.quest_desc": [
 		"Der &bStecker&r kommt an einen Blitzmast, der &bPunkt&r an die Maschine. Klick einen davon an und lege ein Netz an, dann wähle es im anderen aus."
 		"Die Entfernung ist egal. So kommt auch der Anker auf der Nachbarinsel an Strom statt Kohle."
 	]
 	"quest.04F216D69346FCE1.title": "Strom ohne Kabel"
+	"quest.05190671D9CB71A7.quest_desc": [
+		"Neun Kerne sind ein Weltkern. Ab dieser Trommel kommen Tafelberge und Netherinseln, samt Lava."
+		"In den Ruinen stehen Wachen. Nimm ein Schwert mit und ein bisschen warmes Essen."
+	]
+	"quest.05190671D9CB71A7.title": "Heiße Ware"
 	"quest.052D7A2E23EFD557.quest_desc": [
 		"Dein Planet ist weg. Im Anker liegt die Beute aus 20.000 Erzen, dazu vier Sternenreste."
 		"Der Kern hat überlebt und wächst ab jetzt für immer 25 % schneller."
@@ -146,6 +172,10 @@
 		"Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht."
 	]
 	"quest.0B4826037E06DF83.title": "Für schlechte Zeiten"
+	"quest.0B71E3B0FF482457.quest_desc": [
+		"Himmelskristalle gibt es nur auf Himmelsinseln."
+	]
+	"quest.0B71E3B0FF482457.title": "Über den Wolken"
 	"quest.0C9C8C6F0FDB815B.quest_desc": [
 		"Mit dem dritten Sturmherz wird aus dem Gewitter eine Superzelle."
 		"Strom und Erz hast du im Griff. Was fehlt, sind Leute, die etwas damit anfangen können."
@@ -246,6 +276,10 @@
 		"Neun Rahmen bilden ein Tor, der Teleporter kommt dazu, zwei Tore mit gleichem Namen finden sich."
 	]
 	"quest.1319466B08A8FEBF.title": "Von Insel zu Insel"
+	"quest.1337E3783CB338BB.quest_desc": [
+		"Ganz unten die Tiefe, ganz oben die Wolken. Sprich auf den Tiefeninseln lieber leise."
+	]
+	"quest.1337E3783CB338BB.title": "Die längste Kette"
 	"quest.13A3AF1E3CCA6837.quest_desc": [
 		"&bEckige&r Quests sind der Hauptweg, &brunde&r sind freiwillig, &bRauten&r sind Herausforderungen."
 		"Belohnungen holst du dir hier im Buch ab. Keine davon ersetzt eine Maschine, sie sparen dir nur Lauferei."
@@ -290,6 +324,10 @@
 		"Mehrere Laser teilen sich den Planeten auf. Achte darauf, dass das Futter hinterherkommt."
 	]
 	"quest.17B582834DB1E3C7.title": "Viermal so viel Licht"
+	"quest.1816AFDD52A7A3AF.quest_desc": [
+		"Mehr Inseln am Himmel und öfter seltene. Über lila und goldenen Inseln steht ein Lichtstrahl, die liefern ein Vielfaches."
+	]
+	"quest.1816AFDD52A7A3AF.title": "Weitblick"
 	"quest.186ADF4F9369D7E5.quest_desc": [
 		"Wirf einen geladenen Certuskristall, Redstone und Netherquarz zusammen ins Wasser."
 	]
@@ -419,6 +457,10 @@
 		"Leg Eisenblöcke an den Glibber. Mit der Zeit werden sie zu Ferricore-Erz."
 	]
 	"quest.23DCB00AE1C2A3B5.title": "Eisen, aber anders"
+	"quest.23F3795A674526CD.quest_desc": [
+		"Jetzt treiben Ozeane, Kristallinseln und Dörfer vorbei. Eine Ozeaninsel liefert nebenbei endlos Wasser."
+	]
+	"quest.23F3795A674526CD.title": "Meer und Kristall"
 	"quest.2494560D81287BD9.quest_desc": [
 		"Er verwandelt Blöcke, die direkt neben ihm liegen. Am Anfang schläft er: Weck ihn mit einem Rechtsklick und etwas Futter auf, JEI zeigt dir, was er mag."
 	]
@@ -449,6 +491,10 @@
 		"Wasser in der Nähe gießt von allein, dein Sturmkessel auch."
 	]
 	"quest.26EC27CCE397FEF3.title": "Gießen und warten"
+	"quest.27E35471207E2079.quest_desc": [
+		"Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte verdoppelt den Ertrag."
+	]
+	"quest.27E35471207E2079.title": "Volle Ladung"
 	"quest.281382652DFF94EF.quest_desc": [
 		"Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten zwei Metalle, die es sonst nirgends gibt."
 	]
@@ -482,6 +528,10 @@
 		"100.000 Masse, dann zündet sie. Komprimierter Bruchstein zählt vielfach."
 	]
 	"quest.2CF6C7FFD0414605.title": "Es werde Licht"
+	"quest.2D564F1DA4D9CB2B.quest_desc": [
+		"Sculk, Echoscherben und viel Redstone. Berühr das Herz und geh wieder, bevor jemand aufwacht."
+	]
+	"quest.2D564F1DA4D9CB2B.title": "Leise, bitte"
 	"quest.2DD24ECC277CCA75.quest_desc": [
 		"Ein Setzling, außen herum vier Kupferbarren oder vier Lapis. Klick damit auf das Laub eines Astes, und die ganze Krone färbt sich um."
 	]
@@ -542,6 +592,10 @@
 		"Wirkt wie die Verzauberung auf dem Schwert, nur ohne Schwert."
 	]
 	"quest.3457338275D2C6B1.title": "Plünderung"
+	"quest.346A1BAC6E07384B.quest_desc": [
+		"Fünf verschiedene Inselarten im Umkreis von 128 Blöcken. Jede weitere Art bringt allen 15 % mehr."
+	]
+	"quest.346A1BAC6E07384B.title": "Archipel"
 	"quest.346DFA2D79BFB875.quest_desc": [
 		"Kupfer, vier Splitter und vier Singularitäten in Quanteninfusion. Die Flüssigkeit entsteht aus Staub von Splittern und Wasser."
 		"Neun davon brauchst du später für die Sternenlegierung, also lass das Muster im ME-System laufen."
@@ -593,6 +647,11 @@
 		"16 Einwohner, 32 Glas, 64 Bretter und 16 Eisen. Danach braucht die Kuppel 5 x 5 Blöcke, also mach vorher Platz."
 	]
 	"quest.3874034B466EF041.title": "Kleinstadt"
+	"quest.3897746A631C8381.quest_desc": [
+		"Eine Kettenwinde an den Rand der Insel, Blick nach draußen. Vor ihr brauchst du etwa 40 Blöcke freie Luft."
+		"Stell sie nicht dorthin, wo dein Planet wächst oder der Sturm steht."
+	]
+	"quest.3897746A631C8381.title": "Da draußen treibt etwas"
 	"quest.38B03FFC94829FC3.quest_desc": [
 		"Eisen mit Kohle ergibt angereichertes Eisen. Dasselbe noch einmal, und nach dem Ofen hast du Stahl."
 	]
@@ -605,6 +664,11 @@
 		"Der Kochtopf steht auf einem Lagerfeuer oder Herd. Warmes Essen hält viel länger satt als Brot."
 	]
 	"quest.3962F9FAA4C90C6D.title": "Es duftet"
+	"quest.398C205B4EEE46BF.quest_desc": [
+		"Neun Splitter sind ein Inselkern. Splitter gibt es aus jedem Fang, am meisten beim Zerlegen."
+		"Mit der zweiten Trommel kommen Dschungel, Pilze und Kirschblüten."
+	]
+	"quest.398C205B4EEE46BF.title": "Mehr Kette"
 	"quest.39954A64CE7CDF43.quest_desc": [
 		"Bau dir einen Platz, von dem aus du den Planeten siehst. Er sieht je nach Hitze und Druck anders aus."
 	]
@@ -651,6 +715,10 @@
 		"Von oben kommt Futter hinein, an den Seiten kommt Beute heraus. Ein ME-Speicherbus passt dort auch."
 	]
 	"quest.417E5FCCDC257A03.title": "Ernte ohne Schwert"
+	"quest.4195DF8F749967E3.quest_desc": [
+		"Drei gleich große Inseln derselben Art verschmelzen zur nächsten Größe. Was du darauf gebaut hast, bleibt stehen."
+	]
+	"quest.4195DF8F749967E3.title": "Aus drei wird eins"
 	"quest.420E7B0C5F3AE127.quest_desc": [
 		"Neben dem Teich steht eine Truhe mit Notgepäck. Weizensamen und Zuckerrohr darin gibt es nur einmal, also pflanz sie ein."
 	]
@@ -777,6 +845,11 @@
 		"Dunkle Materie, Shulkerschalen und ein Netherstern. Jeder verdoppelt die Zahl der Mobs, vier passen hinein."
 	]
 	"quest.4D7426706671337B.title": "Zwillingshorizont"
+	"quest.4D9938D6332B5397.quest_desc": [
+		"Der Platz unten links in der Winde ist für Köder. Sand lockt Wüsten an, Schnee die kalten Inseln."
+		"Es treiben Wiesen, Wüsten und Schneeinseln vorbei. Die übrigen Arten brauchen eine bessere Trommel."
+	]
+	"quest.4D9938D6332B5397.title": "Der richtige Köder"
 	"quest.4E74172DBF3E90F3.quest_desc": [
 		"Die Steuerung verbindet alle Fässer und Kisten, die sie berühren, zu einem Lager."
 		"Leg hinein, was du willst. Es landet dort, wo schon etwas Gleiches liegt."
@@ -853,6 +926,10 @@
 		"Ein Setzling, ein Amethystsplitter und eine Frucht. Frostfrüchte geben blaues Zauberholz, Glutfrüchte rotes."
 	]
 	"quest.550FBDC77D44120B.title": "Setzlinge mit Eigenleben"
+	"quest.56505BDBAAB2703D.quest_desc": [
+		"Auf den großen Endinseln liegt ein Schiff vor Anker."
+	]
+	"quest.56505BDBAAB2703D.title": "Am Ende angekommen"
 	"quest.576D08034BF04525.quest_desc": [
 		"Dieses Werkzeug kann Fähigkeiten lernen. Du setzt sie am Schmiedetisch ein."
 	]
@@ -898,6 +975,10 @@
 		"Bringt Lohenstaub, Glowstone und Netherwarzen, ganz ohne Nether."
 	]
 	"quest.5BCECFC5C98CA881.title": "Der Glutmond"
+	"quest.5BFFE3C04F65C71F.quest_desc": [
+		"Jede Inselart hat drei Fundorte. Das Logbuch zeigt dir, welche noch fehlen."
+	]
+	"quest.5BFFE3C04F65C71F.title": "Alle 42"
 	"quest.5C819AAB24ADF43B.quest_desc": [
 		"Am Anfang war da ein bisschen Erde und ein Kern aus Bruchstein. Jetzt kreist über deiner Insel ein Sonnensystem."
 		"Danke fürs Spielen. Der Baum trägt weiter, der Sturm hört nicht auf, und Platz für mehr Planeten ist immer."
@@ -943,6 +1024,10 @@
 		"Der Sturmkessel lässt über sich eine Wolke wachsen. Er braucht &bWasser&r und &bWärme&r."
 	]
 	"quest.62305936A839FA21.title": "Der Sturmkessel"
+	"quest.623108BDFB63DACB.quest_desc": [
+		"Mit Strom zieht die Winde dreimal so schnell. Ein Punkt von Flux Networks daneben reicht. Bis zu 16 Motoren passen hinein."
+	]
+	"quest.623108BDFB63DACB.title": "Rückenwind"
 	"quest.62F544F1C308989D.quest_desc": [
 		"Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und Mondmoos in die Mitte."
 		"Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß."
@@ -1147,10 +1232,19 @@
 		"Stell einen zu Hause auf und einen dort, wo du oft hinmusst. Einmal anklicken, dann kennst du ihn."
 	]
 	"quest.76472F6292DA596B.title": "Zwei Enden eines Weges"
+	"quest.77439F3BB00798C7.quest_desc": [
+		"Geduckt auf die Winde klicken, und du gleitest an der Kette hinüber. Der Lichtfaden führt zum Inselherz."
+		"Hast du es berührt, liefert die Insel von da an in das Lager der Winde."
+	]
+	"quest.77439F3BB00798C7.title": "Herzklopfen"
 	"quest.77ACA06E669385A9.quest_desc": [
 		"Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin."
 	]
 	"quest.77ACA06E669385A9.title": "Mehr Taschen"
+	"quest.78169B2968AF28F9.quest_desc": [
+		"Eine Insel auf Stufe 8. Darauf passt inzwischen ein ganzes Dorf."
+	]
+	"quest.78169B2968AF28F9.title": "Kontinent"
 	"quest.7821CC166878CEF3.quest_desc": [
 		"Glas, Amethyst, Quarz und ein Diamant, geschliffen von sehr kleinen Händen. Eine davon steckt im nächsten Bohrlaser."
 	]
@@ -1272,6 +1366,7 @@
 	"task.6C8A656785836715.title": "Ich fliege"
 	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
 	"task.748390896770DD61.title": "Gewitter ausgewachsen, 100 % gefangen"
+	"task.749C0329AB365B77.title": "Eine Insel mit Köder angelockt"
 	"task.7D8BFE9CF855EBB9.title": "Zur Großstadt ausgebaut"
 	"task.7DF3789CBD025CF1.title": "Über meiner Insel brennt eine Sonne"
 }

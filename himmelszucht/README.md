@@ -1,6 +1,6 @@
 # Himmelszucht
 
-Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265. Du züchtest einen Planeten für Erze und einen Sturm für Strom. Dazu kommen eine winzige Stadt, die für dich baut, ein Schwarzes Loch für Mob-Beute und ein Baum, der fast alles trägt. Technik kommt aus AE2, Mekanism und Industrial Foregoing.
+Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265. Du züchtest einen Planeten für Erze und einen Sturm für Strom. Dazu kommen eine winzige Stadt, die für dich baut, ein Schwarzes Loch für Mob-Beute und ein Baum, der fast alles trägt. Nebenbei fängst du fremde Inseln mit der Harpune. Technik kommt aus AE2, Mekanism und Industrial Foregoing.
 
 ## Spielen
 
@@ -22,6 +22,7 @@ Auf einem eigenen Server muss in `server.properties` die Zeile `allow-flight=tru
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern, Ewiger Sturm | 37 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau | 48 |
 | 6. Sterne zünden | Supernova, Advanced AE, Sonnensystem | 32 |
+| Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Schöner wohnen im Nichts | freiwillig: Wegsteine, Magnet, Küche, Möbel, Verzauberungen | 24 |
 
 Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem Kapitel eines.

@@ -34,7 +34,7 @@ class Kapitel:
 
     def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
               eine_reicht=False, versteckt=False, ohne_linie=False):
-        """aufgaben: "id", ("id", anzahl), ("haken", text), ("jagd", wesen, anzahl), ("welt", dimension)."""
+        """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt), ("jagd", wesen, anzahl), ("welt", dimension)."""
         self.quests.append(dict(name=name, titel=titel, x=x, y=y, aufgaben=aufgaben, text=text,
                                 nach=[nach] if isinstance(nach, str) else list(nach), lohn=list(lohn), art=art,
                                 symbol=symbol, unter=unter, eine_reicht=eine_reicht, versteckt=versteckt,
@@ -69,6 +69,8 @@ def aufgabe(kap, quest, nr, roh, sprache):
     if roh[0] == "haken":
         sprache[f"task.{ident}.title"] = roh[1]
         return {"id": ident, "type": "checkmark"}
+    if roh[0] == "fort":
+        return {"advancement": roh[1], "criterion": "", "id": ident, "type": "advancement"}
     if roh[0] == "jagd":
         return {"entity": roh[1], "id": ident, "type": "kill", "value": Lang(roh[2])}
     if roh[0] == "welt":

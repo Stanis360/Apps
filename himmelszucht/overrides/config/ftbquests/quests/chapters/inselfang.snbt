@@ -1,0 +1,826 @@
+{
+	autofocus_id: "3897746A631C8381"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "inselfang"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "inselfang:harpoon"
+	}
+	id: "2B4C8F1E4335B917"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "3897746A631C8381"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "74D2D85CAA342367"
+					item: {
+						count: 1
+						id: "inselfang:winch"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1C0D2CACEFF9D32F"
+					item: {
+						count: 1
+						id: "minecraft:chain"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2642437EF6498551"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"6703FE821B8AA94D"
+			]
+		}
+		{
+			id: "039E93CDFCA26F8D"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5D79C09C32AC2D55"
+					item: {
+						count: 1
+						id: "inselfang:harpoon"
+					}
+					type: "item"
+				}
+				{
+					advancement: "inselfang:first_catch"
+					criterion: ""
+					id: "4DB6A20E1AE583CD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "58A2E889A72ACAAF"
+					item: {
+						count: 1
+						id: "inselfang:shard"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "28BE28892F8F02E9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"3897746A631C8381"
+			]
+		}
+		{
+			id: "77439F3BB00798C7"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "inselfang:claimed"
+					criterion: ""
+					id: "4C46C5921AB72C01"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5650C7F3E681E5C7"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6DDC2133982308F7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"039E93CDFCA26F8D"
+			]
+			icon: {
+				id: "minecraft:heart_of_the_sea"
+			}
+		}
+		{
+			id: "4D9938D6332B5397"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "749C0329AB365B77"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2FC23895F6774EFB"
+					item: {
+						count: 1
+						id: "minecraft:sand"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5AC0ECDC75AE2227"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"77439F3BB00798C7"
+			]
+			icon: {
+				id: "minecraft:sand"
+			}
+			optional: true
+		}
+		{
+			id: "398C205B4EEE46BF"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "05E59B808787C28B"
+					item: {
+						count: 1
+						id: "inselfang:core"
+					}
+					type: "item"
+				}
+				{
+					id: "2D0E985CA88A17DB"
+					item: {
+						count: 1
+						id: "inselfang:drum_tier_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6B11DD879BEEE57D"
+					item: {
+						count: 1
+						id: "inselfang:shard"
+					}
+					type: "item"
+					count: 9
+				}
+				{
+					id: "4AAB6123F27DE851"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"77439F3BB00798C7"
+			]
+		}
+		{
+			id: "4195DF8F749967E3"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "inselfang:merged"
+					criterion: ""
+					id: "3E7ED5D94EE2813D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "68974B87D6909497"
+					item: {
+						count: 1
+						id: "inselfang:shard"
+					}
+					type: "item"
+					count: 9
+				}
+				{
+					id: "05CD66FA13895C49"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"398C205B4EEE46BF"
+			]
+			icon: {
+				id: "minecraft:grass_block"
+			}
+			optional: true
+		}
+		{
+			id: "623108BDFB63DACB"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7DD0E3972FF1387F"
+					item: {
+						count: 1
+						id: "inselfang:motor"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "79C8F6F063701CF9"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "562077127E637B75"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"398C205B4EEE46BF"
+			]
+			optional: true
+		}
+		{
+			id: "1816AFDD52A7A3AF"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6F340C59C5B1A6BD"
+					item: {
+						count: 1
+						id: "inselfang:lens"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "45F639A6BADE356D"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "021303A61F97ED99"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"623108BDFB63DACB"
+			]
+			optional: true
+		}
+		{
+			id: "23F3795A674526CD"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "37051D6E98064765"
+					item: {
+						count: 1
+						id: "inselfang:drum_tier_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "735D4CF4E22F0DB7"
+					item: {
+						count: 1
+						id: "minecraft:prismarine_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "03BE0F40978BD6F1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"398C205B4EEE46BF"
+			]
+		}
+		{
+			id: "27E35471207E2079"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "56E5A5EA9DDC2AED"
+					item: {
+						count: 1
+						id: "inselfang:hooks"
+					}
+					type: "item"
+				}
+				{
+					id: "49C62950068821A9"
+					item: {
+						count: 1
+						id: "inselfang:harvest"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6A28676C3510ED49"
+					item: {
+						count: 1
+						id: "inselfang:core"
+					}
+					type: "item"
+				}
+				{
+					id: "61D80B577FDC7F29"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"4195DF8F749967E3"
+			]
+			optional: true
+		}
+		{
+			id: "01CA4DBE06226D7D"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2A31CCAE143DCE8B"
+					item: {
+						count: 1
+						id: "inselfang:autopilot"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "408CDCAF07F9BAEB"
+					item: {
+						count: 1
+						id: "inselfang:core"
+					}
+					type: "item"
+				}
+				{
+					id: "3279943D70E0091D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"1816AFDD52A7A3AF"
+			]
+			optional: true
+		}
+		{
+			id: "346A1BAC6E07384B"
+			shape: "diamond"
+			size: 1.25d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "inselfang:archipelago"
+					criterion: ""
+					id: "41A905696B22C5CB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "57A25C3E2477A3F7"
+					item: {
+						count: 1
+						id: "inselfang:core"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "2B4A03D9ABD04AB7"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"27E35471207E2079"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			optional: true
+		}
+		{
+			id: "05190671D9CB71A7"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1420988D50BF39E7"
+					item: {
+						count: 1
+						id: "inselfang:world_core"
+					}
+					type: "item"
+				}
+				{
+					id: "30050C174A913119"
+					item: {
+						count: 1
+						id: "inselfang:drum_tier_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3EC43F54EE7BB403"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "18FBAD4E7800E569"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"23F3795A674526CD"
+				"7BAA88D576E93C5D"
+			]
+		}
+		{
+			id: "0151DBE7E9CD882B"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "inselfang:nether"
+					criterion: ""
+					id: "24CC46D80F1B9505"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4B1439A33499F291"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "097A177123B68823"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"05190671D9CB71A7"
+			]
+			icon: {
+				id: "minecraft:netherrack"
+			}
+			optional: true
+		}
+		{
+			id: "0305BE1E03B04EA1"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "3466C69E409AF1BB"
+					item: {
+						count: 1
+						id: "inselfang:drum_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6629C38328B329C9"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1107AB1B8FCCD67D"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"05190671D9CB71A7"
+				"506B9751BE48942F"
+			]
+		}
+		{
+			id: "56505BDBAAB2703D"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "inselfang:end"
+					criterion: ""
+					id: "6926BD24EC75C559"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "216200575415646F"
+					item: {
+						count: 1
+						id: "minecraft:chorus_fruit"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "74B527D5FD026ECB"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"0305BE1E03B04EA1"
+			]
+			icon: {
+				id: "minecraft:end_stone"
+			}
+			optional: true
+		}
+		{
+			id: "1337E3783CB338BB"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "3DC3FAC0AD37AFB9"
+					item: {
+						count: 1
+						id: "inselfang:drum_tier_6"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0DB97F94AB22FE11"
+					item: {
+						count: 1
+						id: "inselfang:world_core"
+					}
+					type: "item"
+				}
+				{
+					id: "36C2AACD587F33D1"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"0305BE1E03B04EA1"
+			]
+		}
+		{
+			id: "0B71E3B0FF482457"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2B8AC698C755E06F"
+					item: {
+						count: 1
+						id: "inselfang:sky_crystal"
+					}
+					type: "item"
+				}
+				{
+					advancement: "inselfang:sky"
+					criterion: ""
+					id: "78BE92F8F89E6193"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2DCBCFC7DA0EB2AF"
+					item: {
+						count: 1
+						id: "minecraft:wind_charge"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4CCA1D42234275C1"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"1337E3783CB338BB"
+			]
+			optional: true
+		}
+		{
+			id: "2D564F1DA4D9CB2B"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "inselfang:deep"
+					criterion: ""
+					id: "436FC2A8812CAFD7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7824E8F4F4D46199"
+					item: {
+						count: 1
+						id: "minecraft:echo_shard"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2E0E80D387FD6FA3"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"1337E3783CB338BB"
+			]
+			icon: {
+				id: "minecraft:sculk_shrieker"
+			}
+			optional: true
+		}
+		{
+			id: "78169B2968AF28F9"
+			shape: "diamond"
+			size: 1.25d
+			x: 18.0d
+			y: -1.0d
+			tasks: [
+				{
+					advancement: "inselfang:continent"
+					criterion: ""
+					id: "5628B58BDAE4556B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "58FDB80A85643017"
+					item: {
+						count: 1
+						id: "inselfang:world_core"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "0AD8283FCB89D3E3"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"1337E3783CB338BB"
+			]
+			icon: {
+				id: "minecraft:map"
+			}
+			optional: true
+		}
+		{
+			id: "5BFFE3C04F65C71F"
+			shape: "diamond"
+			size: 1.25d
+			x: 18.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "inselfang:explorer"
+					criterion: ""
+					id: "4AA3373F03963F95"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7F001B450C02C7EB"
+					item: {
+						count: 1
+						id: "minecraft:elytra"
+					}
+					type: "item"
+				}
+				{
+					id: "78A0C2059CB6F539"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"2D564F1DA4D9CB2B"
+			]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			optional: true
+		}
+	]
+}
