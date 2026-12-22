@@ -20,12 +20,21 @@ final class StormMesh {
     static final int DARK = 0x3A4157;
     static final int GLOW = 0x9A9EFF;
     static final int EYE = 0xBFEFFF;
-    private static final int RUST = 0xB5532F;
-    private static final int SAND = 0xE0B48A;
-    private static final int BROWN = 0x7A2F22;
+    /** Farben des Ewigen Sturms, die auf allen Seiten gleich hell leuchten. */
+    static final int CORE = 0xF2FDFF;
+    static final int CORE_BLUE = 0x86DEFF;
+    /** Halbe Breite der leuchtenden Adern unter den Scheiben in Blöcken. */
+    private static final double VEIN_WIDTH = 0.8;
 
-    private static final StormMesh[] STAGES = {cloud(3, 3, 1, false), cloud(7, 6, 5, true), spiral(13, 6, 2, 0.42, 0, 3),
-            spiral(19, 5, 3, 0.30, 4, 4), giant(9)};
+    private static final StormMesh[] STAGES = {cloud(3, 3, 1, false), cloud(7, 6, 5, true), spiral(13, 6, 2, 0.42, 0, 3, false),
+            spiral(19, 5, 3, 0.30, 4, 4, false), spiral(10, 3, 2, 0.45, 4, 5, true)};
+
+    /** Der Ewige Sturm trägt über seiner untersten Scheibe weitere. Jede dreht sich gegen die darunter. */
+    static final Layer[] ETERNAL = {new Layer(spiral(15, 3, 3, -0.32, 4, 6, true), 6.5f, 0.6f), new Layer(spiral(21, 4, 4, 0.24, 5, 7, true), 13.5f, -0.35f),
+            new Layer(core(), 0, 2.5f)};
+
+    /** Höhe über der untersten Scheibe in Blöcken und Drehung in Grad pro Tick. */
+    record Layer(StormMesh mesh, float y, float speed) {}
 
     private record Quad(int x, int y, int z, Direction side, int color, boolean glow) {}
 
@@ -43,13 +52,17 @@ final class StormMesh {
             int color = voxel.getValue();
             for (Direction side : Direction.values()) {
                 if (!voxels.containsKey(pos.relative(side))) {
-                    list.add(new Quad(pos.getX(), pos.getY(), pos.getZ(), side, color, color == GLOW || color == EYE));
+                    list.add(new Quad(pos.getX(), pos.getY(), pos.getZ(), side, color, color == GLOW || color == EYE || selfLit(color)));
                 }
             }
         }
         quads = list.toArray(Quad[]::new);
         bottom = -lowest;
         this.radius = radius;
+    }
+
+    private static boolean selfLit(int color) {
+        return color == CORE || color == CORE_BLUE;
     }
 
     static StormMesh stage(int stage) {
@@ -87,13 +100,14 @@ final class StormMesh {
     }
 
     private static void quad(PoseStack.Pose pose, VertexConsumer out, Direction side, int color, int light, float... p) {
+        Direction normal = selfLit(color) ? Direction.UP : side;
         for (int i = 0; i < 4; i++) {
             out.addVertex(pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2])
                     .setColor(0xFF000000 | color)
                     .setUv(i < 2 ? 0 : 1, i == 0 || i == 3 ? 0 : 1)
                     .setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(light)
-                    .setNormal(pose, side.getStepX(), side.getStepY(), side.getStepZ());
+                    .setNormal(pose, normal.getStepX(), normal.getStepY(), normal.getStepZ());
         }
     }
 
@@ -131,7 +145,7 @@ final class StormMesh {
         return new StormMesh(voxels, radius);
     }
 
-    private static StormMesh spiral(int radius, int height, int arms, double twist, int eye, int seed) {
+    private static StormMesh spiral(int radius, int height, int arms, double twist, int eye, int seed, boolean eternal) {
         Random random = new Random(seed);
         Map<BlockPos, Integer> voxels = new HashMap<>();
         for (int x = -radius; x <= radius; x++) {
@@ -144,7 +158,7 @@ final class StormMesh {
                 double arm = 0.5 + 0.5 * Math.cos(arms * Math.atan2(z, x) - q * twist);
                 double noise = 0.5 * Math.sin(x * 0.8 + 1.3 * Math.sin(z * 0.6)) + 0.5 * Math.cos(z * 0.9 + x * 0.3);
                 double thickness = Math.pow(1 - f, 0.7) * (0.45 + 0.75 * arm) + 0.13 * noise;
-                if (thickness < 0.1 || f > 0.45 && arm < 0.3 + 0.12 * noise) {
+                if (thickness < 0.1 || f > 0.45 && arm < (eternal ? 0.1 : 0.3) + 0.12 * noise) {
                     continue;
                 }
                 int up = (int) Math.round(height * thickness);
@@ -153,6 +167,9 @@ final class StormMesh {
                     int color = y >= up - 1 && up > 0 ? (y == up ? WHITE : GREY) : y > 0 ? SLATE : DARK;
                     if (y == -down && f < 0.6 && random.nextDouble() < 0.7 * (1 - f / 0.6)) {
                         color = GLOW;
+                    }
+                    if (eternal && y == -down && arm > 0.5 + 0.5 * Math.cos(arms * VEIN_WIDTH / q)) {
+                        color = CORE_BLUE;
                     }
                     if (eye > 0 && q < eye + 1.2 && y < up) {
                         color = random.nextInt(3) == 0 ? GREY : EYE;
@@ -164,36 +181,21 @@ final class StormMesh {
         return new StormMesh(voxels, radius);
     }
 
-    /** Der Ewige Sturm: eine gestreifte Kugel mit leuchtendem Auge und einem Ring aus Wolkenfetzen. */
-    private static StormMesh giant(int radius) {
-        Map<BlockPos, Integer> voxels = new HashMap<>();
-        int[] bands = {RUST, SAND, BROWN, SAND};
-        for (int x = -radius; x <= radius; x++) {
-            for (int y = -radius; y <= radius; y++) {
-                for (int z = -radius; z <= radius; z++) {
-                    double q = Math.sqrt(x * x + y * y + z * z);
-                    if (q > radius + 0.3 || q < radius - 2) {
-                        continue;
-                    }
-                    double wave = y + 1.2 * Math.sin(x * 0.45 + z * 0.3);
-                    int color = bands[Math.floorMod((int) Math.floor(wave / 2), bands.length)];
-                    double spot = Math.pow(x / 3.6, 2) + Math.pow((y + 1) / 2.3, 2);
-                    if (spot < 1) {
-                        color = spot > 0.6 ? BROWN : spot > 0.25 ? GLOW : EYE;
-                    }
-                    voxels.put(new BlockPos(x, y, z), color);
-                }
-            }
-        }
+    /** Leuchtende Säule durch die Augen aller Scheiben, oben mit einer Kugel. */
+    private static StormMesh core() {
         Random random = new Random(9);
-        for (int x = -radius - 6; x <= radius + 6; x++) {
-            for (int z = -radius - 6; z <= radius + 6; z++) {
-                double q = Math.sqrt(x * x + z * z);
-                if (q > radius + 3 && q < radius + 5.6 && random.nextInt(5) > 0) {
-                    voxels.put(new BlockPos(x, 0, z), random.nextInt(4) == 0 ? EYE : random.nextBoolean() ? WHITE : GREY);
+        Map<BlockPos, Integer> voxels = new HashMap<>();
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                for (int y = -1; y <= 22; y++) {
+                    boolean column = y < 16 && x * x + z * z < 6.5;
+                    boolean ball = x * x + (y - 17) * (y - 17) + z * z < 18;
+                    if (column || ball) {
+                        voxels.put(new BlockPos(x, y, z), random.nextInt(3) == 0 ? CORE_BLUE : CORE);
+                    }
                 }
             }
         }
-        return new StormMesh(voxels, radius);
+        return new StormMesh(voxels, 4);
     }
 }
