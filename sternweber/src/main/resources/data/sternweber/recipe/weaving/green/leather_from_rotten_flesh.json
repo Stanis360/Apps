@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "count": 2,
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  },
+  "level": 2
+}

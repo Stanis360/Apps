@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:gems/emerald",
+    "minecraft:slime_block",
+    "minecraft:sniffer_egg",
+    "sternweber:star_dust_green",
+    {
+      "id": "weltenbaum:fruit_emerald",
+      "required": false
+    }
+  ]
+}

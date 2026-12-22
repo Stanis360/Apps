@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "item": "minecraft:oak_sapling"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:oak_log",
+    "count": 4
+  },
+  "level": 1
+}

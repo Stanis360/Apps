@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "white",
+  "ingredient": {
+    "tag": "c:bones"
+  },
+  "count": 2,
+  "result": {
+    "id": "minecraft:bone_block",
+    "count": 1
+  },
+  "level": 1
+}

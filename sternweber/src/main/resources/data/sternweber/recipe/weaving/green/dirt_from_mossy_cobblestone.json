@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "item": "minecraft:mossy_cobblestone"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:dirt",
+    "count": 1
+  },
+  "level": 1
+}

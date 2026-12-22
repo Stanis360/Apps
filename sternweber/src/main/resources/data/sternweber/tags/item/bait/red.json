@@ -1,0 +1,28 @@
+{
+  "values": [
+    "#c:dusts/redstone",
+    "minecraft:blaze_powder",
+    "minecraft:magma_cream",
+    "#minecraft:coals",
+    {
+      "id": "#c:ingots/copper",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:fruit_ember",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:fruit_soot",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:fruit_copper",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:fruit_spark",
+      "required": false
+    }
+  ]
+}

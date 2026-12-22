@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "tag": "minecraft:leaves"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 1
+  },
+  "level": 2
+}

@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "tag": "c:seeds/wheat"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:wheat",
+    "count": 1
+  },
+  "level": 1
+}

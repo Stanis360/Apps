@@ -1,0 +1,14 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "tag": "c:ingots/iron"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  },
+  "level": 2,
+  "effort": 2
+}

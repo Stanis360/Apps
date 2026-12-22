@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "white",
+  "ingredient": {
+    "tag": "c:cobblestones/normal"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:diorite",
+    "count": 1
+  },
+  "level": 1
+}

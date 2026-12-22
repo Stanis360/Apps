@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "red",
+  "ingredient": {
+    "tag": "c:cobblestones/normal"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:netherrack",
+    "count": 1
+  },
+  "level": 1
+}

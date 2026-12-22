@@ -1,0 +1,59 @@
+{
+  "values": [
+    "minecraft:spawner",
+    "minecraft:trial_spawner",
+    "minecraft:moving_piston",
+    {
+      "id": "sternweber:star_loom",
+      "required": false
+    },
+    {
+      "id": "miniplanet:anchor",
+      "required": false
+    },
+    {
+      "id": "miniplanet:orbit_station",
+      "required": false
+    },
+    {
+      "id": "miniplanet:shell_controller",
+      "required": false
+    },
+    {
+      "id": "miniplanet:star_cradle",
+      "required": false
+    },
+    {
+      "id": "sturmzucht:kettle",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk1",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk2",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk3",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk4",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:root_heart",
+      "required": false
+    },
+    {
+      "id": "stadtimglas:city",
+      "required": false
+    },
+    {
+      "id": "schwarzesloch:hole",
+      "required": false
+    }
+  ]
+}

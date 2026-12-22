@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "blue",
+  "ingredient": {
+    "tag": "c:gems/quartz"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:lapis_lazuli",
+    "count": 2
+  },
+  "level": 2
+}
