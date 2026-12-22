@@ -52,7 +52,7 @@ export class Input {
         area = BUILDINGS[t.type].deco && this.hover ? this.area(t.type, this.hover[0], this.hover[1]) : [null];
       } else {
         const p = this.pos; if (p && t.type === 'kran' && !this.turned) this.faceAway(p); area = this.area(t.type, p?.[0], p?.[1]);
-        if (p) { const why = g.blocked(t.type, p[0], p[1], this.dir); this.info = { why, cost: BUILDINGS[t.type].cost, hint: why ? null : this.hint(t.type, p[0], p[1]) }; list = [{ type: t.type, x: p[0], y: p[1], d: this.dir, ok: !why && g.has(BUILDINGS[t.type].cost) }]; }
+        if (p) { const why = g.blocked(t.type, p[0], p[1], this.dir); this.info = { why, cost: g.costAt(t.type, p[0], p[1]), hint: why ? null : this.hint(t.type, p[0], p[1]) }; list = [{ type: t.type, x: p[0], y: p[1], d: this.dir, ok: !why && g.has(BUILDINGS[t.type].cost) }]; }
       }
     } else if (t?.k === 'paste' && this.pos) {
       const [x, y] = this.pos, store = t.plan.list.some((o) => BUILDINGS[o.type].store);

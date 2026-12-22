@@ -2,8 +2,8 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { MAP, PARCEL, DX, DY, BUILDINGS, ITEMS, ITEM_IDS, ORES, TICK } from './data.js';
 import { WATER, GRASS, SAND, ROCK, idx, inMap, parcelOf } from './world.js';
-import { surface, setRich, footTexture, WATER_GLSL, MAT } from './look.js';
-import { setFine, model, modelKey, itemGeo, beltGeo, treeGeo, Geo, shipGeo, manGeo, gullGeo } from './models.js';
+import { surface, setRich, footTexture, WATER_GLSL, MAT, SKY } from './look.js';
+import { setFine, model, modelKey, itemGeo, beltGeo, treeGeo, Geo, deckGeo, shipGeo, manGeo, gullGeo } from './models.js';
 
 const PAR = MAP / PARCEL, TAU = Math.PI * 2;
 const hash = (x, y, s = 0) => { let h = Math.imul(x * 374761393 + y * 668265263 + s * 982451653, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -71,7 +71,7 @@ export class View {
     const c = document.createElement('canvas'); c.width = 64; c.height = 64; const g = c.getContext('2d');
     g.fillStyle = ['#575350', '#4b5359', '#544646', '#3f4a4a'][i]; g.fillRect(0, 0, 64, 64);
     g.fillStyle = 'rgba(0,0,0,.16)'; for (let x = 0; x < 64; x += 16) g.fillRect(x, 0, 2, 64);
-    g.strokeStyle = ['#8d8578', '#8fc0d6', '#f0a08c', '#ffd878'][i]; g.lineWidth = 6; g.beginPath(); g.moveTo(22, 16); g.lineTo(38, 32); g.lineTo(22, 48); g.stroke();
+    g.strokeStyle = ['#7d766b', '#7396a6', '#ad7a6d', '#b09a68'][i]; g.lineWidth = 5; g.beginPath(); g.moveTo(22, 16); g.lineTo(38, 32); g.lineTo(22, 48); g.stroke();
     if (i > 1) { g.beginPath(); g.moveTo(36, 16); g.lineTo(52, 32); g.lineTo(36, 48); g.stroke(); }
     const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }
@@ -302,7 +302,13 @@ export class View {
   }
   syncFeet(by, see) {
     let n = 0; const F = this.feet, O = this._o; for (const L of by.values()) for (const e of L) { if (!see(e) || e.type === 'weg' || e.def.water || n >= 4000) continue; const s = e.def.s, k = s + (e.def.deco || s === 1 ? 0.35 : 0.9); O.position.set(e.x + s / 2, 0.03, e.y + s / 2); O.rotation.set(0, 0, 0); O.scale.set(k, 1, k); O.updateMatrix(); F.setMatrixAt(n++, O.matrix); }
-    F.count = n; F.instanceMatrix.needsUpdate = true;
+    F.count = n; F.instanceMatrix.needsUpdate = true; this.syncDecks(by, see);
+  }
+  // Pfahlbauten: unter jedem Feld im Wasser liegt ein Steg
+  syncDecks(by, see) {
+    const w = this.g.world.ground, O = this._o, P = []; for (const L of by.values()) for (const e of L) if (!e.def.water && !e.def.node && !e.def.belt && see(e)) for (let j = 0; j < e.def.s; j++) for (let i = 0; i < e.def.s; i++) if (inMap(e.x + i, e.y + j) && w[idx(e.x + i, e.y + j)] === WATER) P.push(e.x + i, e.y + j);
+    const n = P.length / 2; if (n > (this.decks?.cap || 0)) { if (this.decks) { this.build.remove(this.decks); this.decks.dispose(); } const cap = Math.ceil(n * 1.5) + 32; this.deckG = this.deckG || deckGeo(); this.decks = this.inst(this.deckG, this.matMain, cap); this.decks.cap = cap; this.build.add(this.decks); }
+    if (!this.decks) return; O.rotation.set(0, 0, 0); O.scale.set(1, 1, 1); for (let i = 0; i < n; i++) { O.position.set(P[i * 2] + 0.5, 0, P[i * 2 + 1] + 0.5); O.updateMatrix(); this.decks.setMatrixAt(i, O.matrix); } this.decks.count = n; this.decks.instanceMatrix.needsUpdate = true;
   }
   poleDir(e) { const w = (this.g.wires || []).find((q) => q[0] === e || q[1] === e); if (!w) return 0; return Math.abs(w[0].x - w[1].x) > Math.abs(w[0].y - w[1].y) ? 0 : 1; }
   runOf(e) { return e.st === undefined ? 1 : e.eff > 0 ? Math.max(0.3, e.eff) : e.def.lab ? 0.2 : 0; }
@@ -480,7 +486,7 @@ export class View {
     if (this.sun.castShadow) { const c = this.sun.shadow.camera; if (Math.abs((this._S || 0) - S) > 0.5) { this._S = S; c.left = c.bottom = -S; c.right = c.top = S; c.near = 1; c.far = S * 4; c.updateProjectionMatrix(); } }
     const fog = C(0xc3d8dc).lerp(C(0xf0c9a2), dusk * 0.55).lerp(C(0x1c2c44), n); this.scene.fog.color.copy(fog); this.r.setClearColor(fog, 1); this.scene.fog.near = this.dist * 1.35 + 14; this.scene.fog.far = this.dist * 3.4 + 95;
     this.matGlow.color.set(0x4d6877).lerp(C(0xffcf7a), Math.max(n, dusk * 0.6));
-    this.water.uniforms.sunD.value.copy(this.sun.position).sub(this.sun.target.position).normalize(); this.water.uniforms.sunC.value.copy(sc).multiplyScalar(mix(1, 0.5, n)); this.water.uniforms.sky.value.copy(fog);
+    this.water.uniforms.sunD.value.copy(this.sun.position).sub(this.sun.target.position).normalize(); this.water.uniforms.sunC.value.copy(sc).multiplyScalar(mix(1, 0.5, n)); this.water.uniforms.sky.value.copy(fog); SKY.value.copy(fog);
     this.water.uniforms.lit.value.set(0xffffff).lerp(C(0xffd9b8), dusk * 0.5).lerp(C(0x5b77a8), n); this.water.uniforms.t.value = this.t; this.deep.color.set(0x2c5663).lerp(C(0x14243a), n);
   }
 

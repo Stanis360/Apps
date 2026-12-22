@@ -407,7 +407,7 @@ addModels(H, { m, gear, crates });
 
 // Bänder: Kasten (Rahmen) und Lauffläche mit Laufrichtung in der Textur
 export function beltGeo(kind, tier) {
-  const rail = [0x6b5640, 0x4d7f94, 0x9c3a2c, 0xc99a3c][tier], g = new Geo(), W = 0.36, H0 = 0.2;
+  const rail = [0x6b5640, 0x4d7f94, 0x9c3a2c, 0x9a854f][tier], g = new Geo(), W = 0.36, H0 = 0.2;
   const pos = [], uv = [];
   if (kind === 'I') {
     for (const s of [-1, 1]) g.add(new THREE.BoxGeometry(1, 0.13, 0.08), 0, H0 - 0.02, s * (W + 0.03), rail);
@@ -489,6 +489,13 @@ export function treeGeo(kind, geo, x, z, s, tint, rnd) {
 }
 export { Geo };
 
+// Ein Feld Steg auf Pfählen, Oberkante auf Bodenhöhe
+export function deckGeo() {
+  const g = new Geo();
+  for (let i = 0; i < 4; i++) g.add(new THREE.BoxGeometry(1, 0.07, 0.235), 0, -0.025, -0.375 + i * 0.25, i % 2 ? 0x8a5a34 : 0x7f5a37);
+  for (const x of [-0.42, 0.42]) { g.add(new THREE.BoxGeometry(0.09, 0.1, 1), x, -0.1, 0, 0x5d4232); for (const z of [-0.38, 0.38]) g.add(new THREE.CylinderGeometry(0.06, 0.07, 1.1, 6), x, -0.65, z, 0x5d4232); }
+  return g.build(false);
+}
 export function shipGeo() {
   const g = m(), P = [];
   const L = [[-1.3, 0.42], [-1.1, 0.5], [0.5, 0.5], [1.5, 0]];

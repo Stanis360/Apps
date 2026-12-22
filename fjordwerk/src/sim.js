@@ -85,11 +85,14 @@ export class Game {
   countDeco() { let n = 0; for (const e of this.ents.values()) if (e.def.deco) n++; return n; }
   count(type) { let n = 0; for (const e of this.ents.values()) if (e.type === type) n++; return n; }
   costAt(type, x, y) {
-    const c = BUILDINGS[type].cost;
-    if (BUILDINGS[type].belt && inMap(x, y) && this.world.ground[idx(x, y)] === WATER) return { ...c, bretter: (c.bretter || 0) + 1 };
-    return c;
+    const b = BUILDINGS[type], c = b.cost, wet = b.water ? 0 : this.wetTiles(type, x, y);
+    if (!wet) return c;
+    if (b.belt || b.node) return b.belt ? { ...c, bretter: (c.bretter || 0) + 1 } : c;
+    return { ...c, bretter: (c.bretter || 0) + wet * 3, beton: (c.beton || 0) + wet };
   }
 
+  // Felder unter dem Gebäude, die im Wasser liegen: dort steht es auf Pfählen
+  wetTiles(type, x, y) { const s = BUILDINGS[type].s; let n = 0; for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) if (inMap(x + i, y + j) && this.world.ground[idx(x + i, y + j)] === WATER) n++; return n; }
   // Gibt null zurück, wenn der Platz passt, sonst den Grund.
   blocked(type, x, y, d = 0) {
     const b = BUILDINGS[type], g = this.world.ground;
@@ -106,7 +109,10 @@ export class Game {
       }
       if (g[q] === ROCK) return 'Zu felsig';
       if (b.water) { if (g[q] !== WATER) return 'Muss ganz im Wasser stehen'; continue; }
-      if (g[q] === WATER) { if (!b.belt && !b.node) return 'Das ist Wasser'; }
+      if (g[q] === WATER) { if (!b.belt && !b.node) {
+        if (b.shore || b.field || b.extract || b.vent) return 'Das ist Wasser';
+        if (!this.techs.pfahlbau) return TECHS.beton && this.techs.beton ? 'Das ist Wasser. Die Forschung „Pfahlbau“ hilft' : 'Das ist Wasser';
+      } }
       if (b.field && (g[q] !== GRASS || this.world.ore[q])) return 'Braucht freie Wiese';
       ores[this.world.ore[q]] = (ores[this.world.ore[q]] || 0) + 1;
     }

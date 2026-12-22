@@ -9,7 +9,7 @@ const by = {
   stein: [0xa3abac, 0x858f92, 0xc4b9a0, 0xb9ad93, 0x7c7468, 0x8b979b, 0xc6cbca, 0xe9dcc0, 0xc98f5a, 0xd5dcda, 0x8d3344, 0xd8d2c0, 0xb0a48b, 0xa79c86, 0xc9bfa9, 0xc9c6b8, 0xb7bec1, 0xc7ccca],
   ziegel: [0x9c4a3a, 0x8a4c3a, 0x9a5a45, 0xb5653f],
   schindel: [0x4a5863, 0x7d3b31, 0xa3503a, 0x7d5140],
-  metall: [0x5fa695, 0x5a646c, 0x8fa3b1, 0xc99a3c, 0x2c2f36, 0x33393f, 0xb9c4ca, 0x5c6b78, 0xe9edec, 0x3c4248, 0x4f7d78, 0x3f5468, 0x9c3a2c, 0x27457f],
+  metall: [0x5fa695, 0x5a646c, 0x8fa3b1, 0xc99a3c, 0x2c2f36, 0x33393f, 0xb9c4ca, 0x5c6b78, 0xe9edec, 0x3c4248, 0x4f7d78, 0x3f5468, 0x9c3a2c, 0x27457f, 0x9a854f],
   gras: [0x77994b, 0x8fae55, 0x84a64e, 0x7a5a38, 0x6d5236, 0x6d9a50],
   laub: [0x4f8a4a, 0x5b8f48, 0x4f8242, 0x5f8f45, 0x8db04c, 0x7da142, 0x9fc05a, 0xe0b23f, 0xd2a033],
 };
@@ -40,15 +40,17 @@ function paint() {
 }
 let tex = null;
 
+// Himmelsfarbe, die sich in Metall spiegelt. Die Ansicht setzt sie mit der Tageszeit.
+export const SKY = { value: new THREE.Color(0xbcd2d8) };
 // Hauptmaterial. rich: mit Textur, Relief und Glanz; sonst nur Farben wie bisher.
 export function surface(opt = {}) {
   const m = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 28, specular: 0x000000, ...opt });
   m.onBeforeCompile = (s) => {
     if (!m.defines?.TEX) return;
-    s.uniforms.fwT = { value: tex };
+    s.uniforms.fwT = { value: tex }; s.uniforms.fwSky = SKY;
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float mt; flat varying float vM; varying vec3 vP; varying vec3 vNo;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvM = mt; vP = position; vNo = normal;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-      precision highp sampler2DArray; uniform sampler2DArray fwT; flat varying float vM; varying vec3 vP; varying vec3 vNo; float fwH, fwS;`)
+      precision highp sampler2DArray; uniform sampler2DArray fwT; uniform vec3 fwSky; flat varying float vM; varying vec3 vP; varying vec3 vNo; float fwH, fwS;`)
       .replace('#include <color_fragment>', `#include <color_fragment>
       { vec3 a = abs(vNo); float f = length(vNo.xz); vec2 q = a.y > .93 || vM > 6.5 && vM < 8.5 ? vP.xz : vec2(a.x > a.z ? vP.z : vP.x, -vP.y / max(f, .3));
         float k = vM > 6.5 ? (vM > 9.5 ? 1.3 : .31) : 1.; vec4 t = texture(fwT, vec3(q * k, vM)); float c = t.r * 1.992;
@@ -56,9 +58,10 @@ export function surface(opt = {}) {
         diffuseColor.rgb *= c; fwH = t.g * (vM > 6.5 ? .085 : .03); fwS = t.b; }`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       { vec3 X = dFdx(-vViewPosition), Y = dFdy(-vViewPosition); vec3 r1 = cross(Y, normal), r2 = cross(normal, X); float d = dot(X, r1); vec3 g = sign(d) * (dFdx(fwH) * r1 + dFdy(fwH) * r2); normal = normalize(abs(d) * normal - g); }`)
-      .replace('#include <specularmap_fragment>', 'float specularStrength = fwS;');
+      .replace('#include <specularmap_fragment>', 'float specularStrength = fwS;')
+      .replace('#include <opaque_fragment>', '{ float e = 1. - abs(dot(normal, normalize(vViewPosition))); outgoingLight = mix(outgoingLight, fwSky, clamp(fwS * (.12 + .75 * e * e * e), 0., .5)); }\n#include <opaque_fragment>');
   };
-  m.customProgramCacheKey = () => (m.defines?.TEX ? 'fw1' : 'fw0');
+  m.customProgramCacheKey = () => (m.defines?.TEX ? 'fw2' : 'fw0');
   return m;
 }
 export function setRich(m, on) {

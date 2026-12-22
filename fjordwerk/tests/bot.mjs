@@ -243,7 +243,7 @@ export function play(seed = 1, hours = 12, log = () => {}) {
   // Kein freier Platz für ein großes Bauwerk: ein paar Häuser weichen
   function raum(type) {
     const S = BUILDINGS[type].s; let best = null, bs = 1e9; if (!can(type)) return false;
-    for (const [x, y] of spots(6, 46)) { const H = new Set(); let ok = true; for (let j = 0; j < S && ok; j++) for (let i = 0; i < S; i++) { const e = g.at(x + i, y + j); if (e) { if (e.def.house || e.def.pole) H.add(e); else { ok = false; break; } } else if (g.blocked('band', x + i, y + j) || g.world.ground[idx(x + i, y + j)] === 0) { ok = false; break; } } if (ok && H.size < bs) { bs = H.size; best = [x, y, H]; } }
+    for (const [x, y] of spots(6, 46)) { const H = new Set(); let ok = true; for (let j = 0; j < S && ok; j++) for (let i = 0; i < S; i++) { const e = g.at(x + i, y + j); if (e) { if (e.def.house || e.def.pole || e.def.service || e.def.deco) H.add(e); else { ok = false; break; } } else if (g.blocked('band', x + i, y + j) || g.world.ground[idx(x + i, y + j)] === 0) { ok = false; break; } } if (ok && H.size < bs) { bs = H.size; best = [x, y, H]; } }
     if (!best) return false; for (const e of best[2]) g.demolish(e.x, e.y); const r = g.place(type, best[0], best[1], 0); return r.ok;
   }
   const act = {

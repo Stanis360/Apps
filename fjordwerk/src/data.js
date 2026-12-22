@@ -200,8 +200,8 @@ export const BUILDINGS = {
   hafen: { n: 'Hafen', cat: 'siedlung', s: 3, dir: true, harbor: true, shore: true, w: 6, tech: 'handel', cost: { taler: 250, bretter: 40, quader: 20 }, d: 'Handelsschiffe bringen Aufträge, kaufen Überschuss und verkaufen Rohstoffe. Muss am Ufer stehen.' },
   nordlicht: { n: 'Nordlichtwerk', cat: 'siedlung', s: 5, monument: 'nordlicht', w: 20, tech: 'nordlicht', unique: true, cost: { taler: 5000, beton: 100, stahl: 50 }, d: 'Das große Ziel: ein Turm, der das Nordlicht einfängt.' },
   leuchtturm: { n: 'Leuchtturm', cat: 'siedlung', s: 2, monument: 'leuchtturm', shore: true, w: 4, tech: 'leuchtturm', unique: true, cost: { taler: 400, quader: 60, bretter: 40 }, d: 'Großes Bauwerk in drei Abschnitten. Danach laufen größere Schiffe den Hafen an.' },
-  luftwerft: { n: 'Luftschiffwerft', cat: 'siedlung', s: 5, monument: 'luftwerft', w: 40, tech: 'luftwerft', unique: true, cost: { taler: 250000, beton: 300, titan: 60 }, d: 'Hier entsteht das Luftschiff Nordwind. Fünf Bauabschnitte.' },
-  sternwarte: { n: 'Polarstern', cat: 'siedlung', s: 5, monument: 'sternwarte', w: 60, tech: 'sternwarte', unique: true, cost: { taler: 1500000, beton: 500, titan: 200, prozessor: 40 }, d: 'Das letzte große Werk: eine Sternwarte mit eigenem kleinen Stern. Sechs Bauabschnitte.' },
+  luftwerft: { n: 'Luftschiffwerft', cat: 'siedlung', s: 5, monument: 'luftwerft', w: 40, tech: 'luftwerft', unique: true, cost: { taler: 120000, beton: 300, titan: 60 }, d: 'Hier entsteht das Luftschiff Nordwind. Fünf Bauabschnitte.' },
+  sternwarte: { n: 'Polarstern', cat: 'siedlung', s: 5, monument: 'sternwarte', w: 60, tech: 'sternwarte', unique: true, cost: { taler: 800000, beton: 500, titan: 200, prozessor: 40 }, d: 'Das letzte große Werk: eine Sternwarte mit eigenem kleinen Stern. Sechs Bauabschnitte.' },
 
   mast: { n: 'Strommast', cat: 'energie', s: 1, pole: true, tech: 'wasserkraft', cost: { taler: 5, bretter: 2, kupfer: 1 }, d: 'Versorgt 4 Felder rundum und verbindet sich mit Masten bis 9 Felder Abstand.' },
   wasserrad: { n: 'Wasserrad', cat: 'energie', s: 2, dir: true, kw: -50, w: 1, shore: true, tech: 'wasserkraft', cost: { taler: 80, bretter: 20, zahnrad: 4 }, d: 'Liefert gleichmäßig 50 kW. Muss am Ufer stehen.' },
@@ -266,6 +266,7 @@ export const TECHS = {
   konserven: { n: 'Konserven', a: 5, y: 1, c: { skizze: 30, messgeraet: 30 }, r: ['fabrik'], d: 'Fabriken füllen Fisch in Dosen.' },
   ingenieure: { n: 'Ingenieurviertel', a: 6, y: 1.5, c: { skizze: 60, messgeraet: 60 }, r: ['konserven', 'lampen'], d: 'Badehaus. Handwerkerhäuser lassen sich aufwerten.' },
   beton: { n: 'Beton', a: 5, y: 2.5, c: { skizze: 30, messgeraet: 30 }, r: ['fabrik'], d: 'Fabriken mischen Beton.' },
+  pfahlbau: { n: 'Pfahlbau', a: 6, y: 2.8, c: { skizze: 60, messgeraet: 60 }, r: ['beton'], d: 'Häuser und Betriebe dürfen auf Pfählen im Wasser stehen. Je Wasserfeld kostet das 3 Bretter und 1 Beton.' },
   motoren: { n: 'Motoren', a: 5, y: 3.5, c: { skizze: 45, messgeraet: 45 }, r: ['fabrik'], d: 'Fabriken bauen Motoren.' },
   schaltkreise: { n: 'Schaltkreise', a: 5, y: 4.5, c: { skizze: 45, messgeraet: 45 }, r: ['fabrik', 'lampen'], d: 'Fabriken löten Schaltkreise.' },
   prototypen: { n: 'Prototypenbau', a: 6, y: 4, c: { skizze: 60, messgeraet: 60 }, r: ['motoren', 'schaltkreise'], d: 'Prototypen für die dritte Forschungsstufe.' },
@@ -323,7 +324,7 @@ export const TECHS = {
   rumpf: { n: 'Leichtbau', a: 17, y: 2, c: K(360, 360, 360, 240, 280), r: ['turbine'], d: 'Rumpfteile aus Titan und Kunststoff.' },
   flugschule: { n: 'Flugschule', a: 18, y: 1, c: K(400, 400, 400, 260, 320), r: ['turbine', 'telefon', 'rumpf'], d: 'Flugbücher für die sechste Forschungsstufe.' },
   computer: { n: 'Rechner', a: 18, y: 4, c: K(400, 400, 400, 260, 320), r: ['prozessor'], d: 'Montagehallen bauen Rechner.' },
-  luftwerft: { n: 'Luftschiffwerft', a: 19, y: 2, c: K(450, 450, 450, 300, 360, 200), r: ['flugschule'], d: 'Das dritte große Bauwerk.' },
+  luftwerft: { n: 'Luftschiffwerft', a: 19, y: 2, c: K(450, 450, 450, 300, 360, 200), r: ['flugschule'], d: 'Das dritte große Bauwerk. Halte dafür 5 mal 5 Felder frei.' },
   luftfahrer: { n: 'Luftfahrerviertel', a: 19, y: 0, c: K(420, 420, 420, 280, 340, 160), r: ['flugschule', 'forscher', 'kaffee', 'fahrrad', 'beeren'], d: 'Bibliothek. Forscherhäuser lassen sich aufwerten.' },
   magnetband: { n: 'Magnetband', a: 19, y: 4, c: K(420, 420, 420, 280, 340, 160), r: ['flugschule', 'expressband'], e: { kran: 2 }, d: 'Das schnellste Band und schnellere Kräne.' },
   luftpost: { n: 'Luftpost', a: 19, y: 6, c: K(420, 420, 420, 280, 340, 160), r: ['flugschule'], e: { post: 0.5 }, d: 'Alle Außenposten liefern 50 % mehr.' },
@@ -337,7 +338,7 @@ export const TECHS = {
   sternreaktor: { n: 'Sternreaktor', a: 22, y: 4, c: K(600, 600, 600, 400, 480, 340, 180), r: ['sternkarte'], d: '20.000 kW aus Sternenlicht.' },
   tiefenbohrung: { n: 'Mantelbohrung', a: 22, y: 6, c: K(600, 600, 600, 400, 480, 340, 160), r: ['sternkarte'], e: { mine: 0.5, farm: 0.5 }, d: 'Alle Rohstoffe 50 % schneller.' },
   sternkern: { n: 'Sternkern', a: 23, y: 2, c: K(700, 700, 700, 460, 560, 400, 260), r: ['sternreaktor'], d: 'Ein winziger Stern in einer Hülle aus Licht.' },
-  sternwarte: { n: 'Polarstern', a: 24, y: 2, c: K(900, 900, 900, 600, 700, 500, 400), r: ['sternkern'], d: 'Das letzte große Bauwerk.' },
+  sternwarte: { n: 'Polarstern', a: 24, y: 2, c: K(900, 900, 900, 600, 700, 500, 400), r: ['sternkern'], d: 'Das letzte große Bauwerk. Halte dafür 5 mal 5 Felder frei.' },
   inf_lab: { n: 'Gelehrsamkeit', a: 24, y: 4, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte'], e: { lab: 0.15 }, d: 'Forschung 15 % schneller. Beliebig oft.' },
   inf_post: { n: 'Große Flotte', a: 24, y: 5, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte'], e: { post: 0.15 }, d: 'Außenposten liefern 15 % mehr. Beliebig oft.' },
   inf_cap: { n: 'Lagerwesen', a: 24, y: 6, inf: true, c: K(400, 400, 400, 260, 320, 220, 140), r: ['sternkarte'], e: { cap: 100 }, d: 'Jedes Lager fasst 100 mehr je Ware. Beliebig oft.' },
@@ -358,12 +359,12 @@ export const PROJECTS = {
   ] },
   nordlicht: { n: 'Nordlichtwerk', done: 'Das Nordlicht leuchtet', text: 'Es versorgt jedes Stromnetz mit 5.000 kW, und alle Betriebe laufen 25 % schneller. Auf dem Meer wartet nun das Erdöl: ein neues Kapitel der Forschung ist offen.', stages: STAGES },
   luftwerft: { n: 'Luftschiffwerft', e: { post: 0.5, exp: 1, kran: 1 }, done: 'Die Nordwind hebt ab', text: 'Das Luftschiff versorgt deine Außenposten. Sie liefern 50 % mehr, eine weitere Expedition kann gleichzeitig fahren, und der Weg zu den Sternen ist offen.', stages: [
-    { n: 'Halle', c: { beton: 1200, stahl: 800, glas: 600 } }, { n: 'Gerippe', c: { titan: 500, rumpf: 80, moebel: 100 } }, { n: 'Hülle', c: { stoff: 800, gummi: 800, kunststoff: 800 } },
-    { n: 'Antrieb', c: { turbine: 60, treibstoff: 1000, akku: 250 } }, { n: 'Jungfernflug', c: { rumpf: 120, turbine: 60, prozessor: 150, kaffee: 200 } },
+    { n: 'Halle', c: { beton: 2600, stahl: 1800, glas: 1300 } }, { n: 'Gerippe', c: { titan: 1100, rumpf: 180, moebel: 220 } }, { n: 'Hülle', c: { stoff: 1800, gummi: 1800, kunststoff: 1800 } },
+    { n: 'Antrieb', c: { turbine: 130, treibstoff: 2200, akku: 600 } }, { n: 'Jungfernflug', c: { rumpf: 260, turbine: 130, prozessor: 300, kaffee: 400 } },
   ] },
   sternwarte: { n: 'Polarstern', e: { craft: 0.5, lab: 0.5, taler: 0.5 }, done: 'Der Polarstern strahlt', text: 'Ein eigener kleiner Stern steht über deinem Fjord. Fertigung und Forschung laufen 50 % schneller, und es kommen 50 % mehr Taler herein. Du hast alles erreicht und kannst endlos weiterbauen.', stages: [
-    { n: 'Fels und Fundament', c: { beton: 3000, stahl: 2500, titan: 800 } }, { n: 'Säulenhalle', c: { quader: 3000, glas: 2500, moebel: 300, silber: 1000 } }, { n: 'Rechenwerk', c: { prozessor: 500, computer: 80, schaltkreis: 1200 } },
-    { n: 'Lichtkuppel', c: { laser: 200, linse: 500, solarzelle: 400 } }, { n: 'Kältering', c: { supraleiter: 1000, eis: 3000, turbine: 120 } }, { n: 'Der Stern erwacht', c: { sternkern: 40, sternkarte: 200, kern: 60 } },
+    { n: 'Fels und Fundament', c: { beton: 7500, stahl: 6200, titan: 2000 } }, { n: 'Säulenhalle', c: { quader: 7500, glas: 6200, moebel: 800, silber: 2500 } }, { n: 'Rechenwerk', c: { prozessor: 1200, computer: 200, schaltkreis: 3000 } },
+    { n: 'Lichtkuppel', c: { laser: 500, linse: 1200, solarzelle: 1000 } }, { n: 'Kältering', c: { supraleiter: 2500, eis: 7500, turbine: 300 } }, { n: 'Der Stern erwacht', c: { sternkern: 100, sternkarte: 500, kern: 150 } },
   ] },
 };
 

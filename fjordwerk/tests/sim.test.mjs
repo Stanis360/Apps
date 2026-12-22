@@ -344,3 +344,15 @@ test('Verlauf alter Spielstände bekommt Werte für neue Waren', () => {
   const g = new Game(1), s = g.save(); s.series = [{ t: 1, s: [5, 6], taler: 1, pop: 1 }];
   assert.equal(Game.load(s).series[0].s.every(Number.isFinite), true); assert.equal(Game.load(s).series[0].s.length, Object.keys(ITEMS).length);
 });
+
+test('Pfahlbau: Gebäude stehen auf dem Wasser, kosten mehr und geben alles zurück', () => {
+  const g = flat(); rich(g, 100); for (let y = 20; y < 26; y++) for (let x = 20; x < 26; x++) g.world.ground[idx(x, y)] = 0;
+  delete g.techs.pfahlbau; assert.match(g.blocked('lager', 21, 21), /Pfahlbau/);
+  g.techs.pfahlbau = 1; const s = BUILDINGS.lager.s, bretter = g.stock.bretter, beton = g.stock.beton, taler = g.taler;
+  assert.equal(g.blocked('lager', 21, 21), null); assert.ok(g.place('lager', 21, 21).ok);
+  assert.equal(beton - g.stock.beton, s * s + (BUILDINGS.lager.cost.beton || 0));
+  assert.equal(bretter - g.stock.bretter, 3 * s * s + (BUILDINGS.lager.cost.bretter || 0));
+  assert.ok(Game.load(JSON.parse(JSON.stringify(g.save()))).ents.size >= 1);
+  assert.ok(g.demolish(21, 21)); assert.deepEqual([g.stock.bretter, g.stock.beton, g.taler], [bretter, beton, taler]);
+  assert.ok(g.blocked('farm', 21, 21)); assert.ok(g.blocked('mine', 21, 21));
+});

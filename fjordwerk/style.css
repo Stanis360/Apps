@@ -9,7 +9,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 h1,h2,h3,p{margin:0}h2{font-size:1.3rem;line-height:1.15;font-weight:700}h3{font-size:1rem;font-weight:700}
 svg.g{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.ic{display:inline-block;width:var(--s,32px);height:var(--s,32px);background-image:var(--atlas);background-size:calc(var(--s,32px)*var(--cols)) calc(var(--s,32px)*var(--rows));flex:none;vertical-align:middle}
+.ic{display:inline-block;width:var(--s,32px);height:var(--s,32px);background-size:calc(var(--s,32px)*var(--cols)) calc(var(--s,32px)*var(--rows));flex:none;vertical-align:middle}
 .num{font-variant-numeric:tabular-nums}
 .soft{color:var(--soft)}.bad{color:#ffb3a3}.good{color:#b5e3a2}
 
