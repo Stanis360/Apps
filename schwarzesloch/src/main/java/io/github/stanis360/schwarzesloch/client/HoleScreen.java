@@ -33,7 +33,6 @@ import org.lwjgl.glfw.GLFW;
 
 public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
     private static final ResourceLocation PICTURE = SchwarzesLoch.id("textures/gui/hole.png");
-    private static final int BACKGROUND = 0xFF1A1320;
     private static final int PANEL = 0xFF110C16;
     private static final int BORDER = 0xFFE07A2E;
     private static final int SLOT = 0xFF0C0810;
@@ -143,8 +142,7 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, BORDER);
-        g.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + imageHeight - 1, BACKGROUND);
+        frame(g);
         picture(g);
         for (Slot slot : menu.slots) {
             slot(g, slot);
@@ -159,9 +157,29 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         }
     }
 
+    /** Metallrahmen mit leuchtender Kante, Kopfleiste und Beschlägen an den Ecken. */
+    private void frame(GuiGraphics g) {
+        int right = leftPos + imageWidth;
+        int bottom = topPos + imageHeight;
+        g.fill(leftPos - 3, topPos - 2, right + 3, bottom + 2, 0xFF0A060E);
+        g.fill(leftPos - 2, topPos - 3, right + 2, bottom + 3, 0xFF0A060E);
+        g.fillGradient(leftPos - 2, topPos - 2, right + 2, bottom + 2, 0xFF6A5275, 0xFF372A42);
+        g.fillGradient(leftPos, topPos, right, bottom, BORDER, 0xFF8A3CB0);
+        g.fillGradient(leftPos + 1, topPos + 1, right - 1, bottom - 1, 0xFF241A2C, 0xFF140E1A);
+        g.fillGradient(leftPos + 1, topPos + 1, right - 1, topPos + 17, 0xFF43304F, 0xFF2A1E34);
+        g.fill(leftPos + 1, topPos + 17, right - 1, topPos + 18, 0xFF0C0810);
+        for (int i = 0; i < 4; i++) {
+            int x = i % 2 == 0 ? leftPos - 3 : right - 3;
+            int y = i < 2 ? topPos - 3 : bottom - 3;
+            g.fill(x, y, x + 6, y + 6, 0xFF0A060E);
+            g.fillGradient(x + 1, y + 1, x + 5, y + 5, 0xFFFFD9A8, BORDER);
+        }
+    }
+
     private void picture(GuiGraphics g) {
         int x = leftPos + PICTURE_X;
         int y = topPos + PICTURE_Y;
+        g.fill(x - 1, y - 1, x + PICTURE_WIDTH + 1, y + PICTURE_HEIGHT + 1, SLOT_EDGE);
         long time = hole.getLevel() == null ? 0 : hole.getLevel().getGameTime();
         int frame = (int) (time / 2 % PICTURE_FRAMES);
         int w = PICTURE_WIDTH / 2;
@@ -175,7 +193,13 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         boolean orbit = slot.index < HoleMath.MAX_ORBITS;
         boolean locked = orbit && slot.index >= HoleMath.orbits(hole.ringTier());
         g.fill(x - 1, y - 1, x + 17, y + 17, locked ? 0xFF3A2C42 : orbit ? hole.active(slot.index) ? ORANGE : 0xFF8A6A98 : SLOT_EDGE);
-        g.fill(x, y, x + 16, y + 16, orbit && !locked ? 0xFF33273F : SLOT);
+        g.fill(x, y, x + 16, y + 16, SLOT);
+        if (orbit && !locked) {
+            // Heller Grund, sonst verschwinden dunkle Mobs wie das Witherskelett.
+            g.fillGradient(x, y, x + 16, y + 16, 0xFF7A6690, 0xFF3A2A4A);
+        } else {
+            g.fill(x, y, x + 16, y + 1, 0xFF050308);
+        }
         if (locked) {
             g.fill(x + 5, y + 7, x + 11, y + 12, 0xFF6A5275);
             g.renderOutline(x + 6, y + 4, 4, 4, 0xFF6A5275);
@@ -200,7 +224,8 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         boolean hover = inside(mouseX, mouseY, x, y, BUTTON_WIDTH, BUTTON_HEIGHT);
         boolean on = index == 0 ? hole.autoOutput() : index == 2 && showFusions;
         g.fill(x, y, x + BUTTON_WIDTH, y + BUTTON_HEIGHT, hover ? 0xFFFFD9A8 : on ? BORDER : SLOT_EDGE);
-        g.fill(x + 1, y + 1, x + BUTTON_WIDTH - 1, y + BUTTON_HEIGHT - 1, on ? 0xFF4A2A18 : PANEL);
+        g.fillGradient(x + 1, y + 1, x + BUTTON_WIDTH - 1, y + BUTTON_HEIGHT - 1, on ? 0xFF7A4220 : 0xFF3A2C46, on ? 0xFF3E2012 : 0xFF1C1424);
+        g.fill(x + 1, y + 1, x + BUTTON_WIDTH - 1, y + 2, on ? 0x60FFD9A8 : 0x30FFFFFF);
         Component text = switch (index) {
             case 0 -> Component.translatable("gui.schwarzesloch.auto." + (hole.autoOutput() ? "on" : "off"));
             case 1 -> Component.translatable("gui.schwarzesloch.experience", number(hole.experience()));
@@ -231,6 +256,7 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
             int cellY = topPos + GRID_Y + i / COLUMNS * 18;
             g.fill(cellX, cellY, cellX + 18, cellY + 18, SLOT_EDGE);
             g.fill(cellX + 1, cellY + 1, cellX + 17, cellY + 17, SLOT);
+            g.fill(cellX + 1, cellY + 1, cellX + 17, cellY + 2, 0xFF050308);
             int index = i + lootScroll * COLUMNS;
             if (index < loot.size()) {
                 lootCell(g, loot.get(index), cellX + 1, cellY + 1, inside(mouseX, mouseY, cellX, cellY, 18, 18));
@@ -258,7 +284,7 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         }
         if (row.count() > 0) {
             String text = shortNumber(row.count());
-            float scale = 0.6f;
+            float scale = 0.55f;
             g.pose().translate(x + 16.5f - font.width(text) * scale, y + 11, 0);
             g.pose().scale(scale, scale, 1);
             g.drawString(font, text, 0, 0, 0xFFFFFFFF, true);
@@ -283,8 +309,11 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         int x = leftPos + RIGHT_X;
         g.drawString(font, label, x, topPos + y, TEXT, false);
         int top = topPos + y + 10;
+        int filled = x + (int) (RIGHT_WIDTH * Mth.clamp(fraction, 0, 1));
+        g.fill(x, top - 1, x + RIGHT_WIDTH, top + 4, SLOT_EDGE);
         g.fill(x, top, x + RIGHT_WIDTH, top + 3, SLOT);
-        g.fill(x, top, x + (int) (RIGHT_WIDTH * Mth.clamp(fraction, 0, 1)), top + 3, color);
+        g.fill(x, top, filled, top + 3, color);
+        g.fill(x, top, filled, top + 1, 0x70FFFFFF);
     }
 
     // ---------------------------------------------------------------- Kollisionen
@@ -299,6 +328,9 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
             boolean hover = inside(mouseX, mouseY, x, y, RIGHT_WIDTH - 8, LIST_ROW - 2);
             g.fill(x, y, x + RIGHT_WIDTH - 8, y + LIST_ROW - 2, ready ? hover ? 0xFFFFD9A8 : BORDER : SLOT_EDGE);
             g.fill(x + 1, y + 1, x + RIGHT_WIDTH - 9, y + LIST_ROW - 3, ready ? 0xFF4A2A18 : PANEL);
+            for (int k = 0; k < 3; k++) {
+                g.fillGradient(x + 3 + k * 29, y + 2, x + 21 + k * 29, y + 18, 0xFF5E4C70, 0xFF2E2238);
+            }
             mob(g, recipe.first(), x + 4, y + 2, hole.hasShadow(recipe.first(), recipe.level()));
             g.drawString(font, "+", x + 24, y + 6, TEXT, false);
             mob(g, recipe.second(), x + 33, y + 2, hole.hasShadow(recipe.second(), recipe.level()));
@@ -316,7 +348,7 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
         if (!ready) {
             g.pose().pushPose();
             g.pose().translate(0, 0, 200);
-            g.fill(x - 1, y, x + 17, y + 16, 0xA0110C16);
+            g.fill(x - 1, y, x + 17, y + 16, 0x90110C16);
             g.pose().popPose();
         }
     }
@@ -486,6 +518,6 @@ public final class HoleScreen extends AbstractContainerScreen<HoleMenu> {
     }
 
     private static String shortNumber(long value) {
-        return value < 10_000 ? Long.toString(value) : number(value).replace(" ", "");
+        return value < 10_000 ? Long.toString(value) : number(value).replaceAll(",.*? | ", "");
     }
 }

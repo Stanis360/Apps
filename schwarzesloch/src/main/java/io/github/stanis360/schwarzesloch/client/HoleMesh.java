@@ -18,8 +18,14 @@ final class HoleMesh {
     private static final int[] SPHERE_CELLS = {3, 4, 6, 8, 10};
     private static final float[] DISK_CELL = {0.32f, 0.25f, 0.2f, 0.165f, 0.14f};
     private static final int BLACK = 0xFF030205;
-    /** Von innen nach außen. */
-    private static final int[] HEAT = {0xFFFFFBEA, 0xFFFFE9A0, 0xFFFFC53D, 0xFFFF9326, 0xFFF0601E, 0xFFC23A1C, 0xFF7E2018};
+    /** Farben der Scheibe je Stufe, von innen nach außen. Vom violetten Glimmen bis zum blauweißen Quasar wird es immer heißer. */
+    private static final int[][] HEAT = {
+            {0xFFFFE6F4, 0xFFFFA6D0, 0xFFF0609A, 0xFFB8387E, 0xFF7E2670, 0xFF521C5C, 0xFF34143F},
+            {0xFFFFF0DC, 0xFFFFC48A, 0xFFFF8A4A, 0xFFE85A2C, 0xFFB83A24, 0xFF82281F, 0xFF541A1C},
+            {0xFFFFFBEA, 0xFFFFE9A0, 0xFFFFC53D, 0xFFFF9326, 0xFFF0601E, 0xFFC23A1C, 0xFF7E2018},
+            {0xFFFFFDF0, 0xFFFFF0A8, 0xFFFFD040, 0xFFFF9A30, 0xFFF0583C, 0xFFC03060, 0xFF6E1F5E},
+            {0xFFFFFFFF, 0xFFE4F4FF, 0xFFA8DCFF, 0xFFFFE6A0, 0xFFFFAE3C, 0xFFF0602A, 0xFF9A2450}};
+    private static final int[] ROCKS = {0xFF4A3F4C, 0xFF5E4A48, 0xFF3A3040, 0xFF7A5A48};
     private static final HoleMesh[] STAGES = new HoleMesh[HoleMath.MAX_STAGE];
 
     private record Face(float x, float y, float z, float size, Direction side, int color) {}
@@ -27,12 +33,15 @@ final class HoleMesh {
     /** Ein Ring der Scheibe, dreht sich als Ganzes. */
     private record Ring(List<Face> faces, float speed) {}
 
+    private final int[] heat;
     private final List<Face> sphere = new ArrayList<>();
     private final List<Ring> disk = new ArrayList<>();
 
     private HoleMesh(int stage) {
+        heat = HEAT[stage - 1];
         buildSphere(SPHERE_CELLS[stage - 1]);
         buildDisk(DISK_CELL[stage - 1], new Random(stage * 7L));
+        buildRocks(6 + stage * 9, DISK_CELL[stage - 1], new Random(stage * 11L));
     }
 
     static HoleMesh stage(int stage) {
@@ -40,6 +49,12 @@ final class HoleMesh {
             STAGES[stage - 1] = new HoleMesh(stage);
         }
         return STAGES[stage - 1];
+    }
+
+    /** Farbe der Scheibe: 0 ist innen am heißesten, 1 außen am kühlsten. */
+    int heat(float f) {
+        float at = Mth.clamp(f, 0, 1) * (heat.length - 1.001f);
+        return FastColor.ARGB32.lerp(at % 1, heat[(int) at], heat[(int) at + 1]);
     }
 
     private void buildSphere(int cells) {
@@ -79,8 +94,8 @@ final class HoleMesh {
                 if (streak < -0.75 + f * f * 0.75) {
                     continue;
                 }
-                float heat = Mth.clamp(f * f * (HEAT.length - 1.4f) + f * 0.6f - (float) streak * 0.9f, 0, HEAT.length - 1.001f);
-                int color = FastColor.ARGB32.lerp(heat % 1, HEAT[(int) heat], HEAT[(int) heat + 1]);
+                float cooling = Mth.clamp((f * f * 5.6f + f * 0.6f - (float) streak * 0.9f) / 6, 0, 1);
+                int color = heat(cooling);
                 float size = cell * (0.75f + 0.4f * random.nextFloat());
                 float x = (float) Math.cos(angle) * radius - size / 2;
                 float y = (random.nextFloat() - 0.5f) * cell * 0.7f - size / 2;
@@ -91,6 +106,24 @@ final class HoleMesh {
             }
             // Wie bei echten Umlaufbahnen: innen viel schneller als außen.
             disk.add(new Ring(faces, 2.6f / (float) Math.pow(radius, 1.5)));
+        }
+    }
+
+    /** Dunkle Brocken treiben außerhalb der Scheibe und warten, bis sie an der Reihe sind. */
+    private void buildRocks(int count, float cell, Random random) {
+        for (int belt = 0; belt < 3; belt++) {
+            List<Face> faces = new ArrayList<>();
+            float middle = DISK_OUTER + 0.25f + belt * 0.28f;
+            for (int i = 0; i < count / (belt + 1); i++) {
+                double angle = random.nextDouble() * Mth.TWO_PI;
+                double radius = middle + (random.nextDouble() - 0.5) * 0.3;
+                float size = cell * (0.25f + 0.5f * random.nextFloat());
+                int color = random.nextInt(6) == 0 ? heat(0.6f) : ROCKS[random.nextInt(ROCKS.length)];
+                for (Direction side : Direction.values()) {
+                    faces.add(new Face((float) (Math.cos(angle) * radius), (random.nextFloat() - 0.5f) * 0.22f, (float) (Math.sin(angle) * radius), size, side, color));
+                }
+            }
+            disk.add(new Ring(faces, 2.6f / (float) Math.pow(middle, 1.5)));
         }
     }
 

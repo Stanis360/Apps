@@ -24,8 +24,11 @@ final class MobPreview {
     /** Mobs aus fremden Mods, die sich so nicht zeichnen lassen. */
     private static final Set<ResourceLocation> BROKEN = new HashSet<>();
     /** Bei diesen Mobs passt die Trefferbox nicht zum sichtbaren Körper. */
-    private static final Map<EntityType<?>, Float> SCALE = Map.of(EntityType.GHAST, 0.8f, EntityType.ENDER_DRAGON, 2f, EntityType.SQUID, 0.9f,
-            EntityType.GLOW_SQUID, 0.9f, EntityType.GUARDIAN, 0.8f, EntityType.ELDER_GUARDIAN, 0.8f, EntityType.PHANTOM, 0.6f);
+    private static final Map<EntityType<?>, Float> SCALE = Map.of(EntityType.GHAST, 0.62f, EntityType.CHICKEN, 0.72f, EntityType.ENDER_DRAGON, 2f, EntityType.SQUID, 0.6f,
+            EntityType.GLOW_SQUID, 0.6f, EntityType.GUARDIAN, 0.8f, EntityType.ELDER_GUARDIAN, 0.8f, EntityType.PHANTOM, 0.6f);
+    /** Tentakel hängen unter den Füßen, so viel höher muss der Mob. */
+    private static final Map<EntityType<?>, Float> LIFT = Map.of(EntityType.GHAST, 0.34f, EntityType.SQUID, 0.55f, EntityType.GLOW_SQUID, 0.55f,
+            EntityType.PHANTOM, 0.35f, EntityType.ENDER_DRAGON, 0.3f);
     private static Level level;
 
     private MobPreview() {}
@@ -68,6 +71,7 @@ final class MobPreview {
         own.last().pose().set(pose.last().pose());
         own.last().normal().set(pose.last().normal());
         float scale = SCALE.getOrDefault(mob.getType(), 1f) / Math.max(mob.getBbHeight(), mob.getBbWidth() * 1.45f);
+        own.translate(0, LIFT.getOrDefault(mob.getType(), 0f), 0);
         own.scale(scale, scale, scale);
         EntityRenderDispatcher dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         dispatcher.setRenderShadow(false);
