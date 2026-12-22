@@ -11,14 +11,14 @@ type Bau = [Typ, number, number] | ['weg', ...[number, number][]];
 /** Fester Bauplan, wie ihn ein ruhiger Spieler bauen würde: Er baut immer das nächste Stück, sobald er es bezahlen kann. */
 const plan = (id: PlanetId): Bau[] => [
   ['mine', 12, 19], ['weg', [13, 19], [18, 19]], ['schmelze', 18, 19], ['weg', [19, 19], [23, 19]],
-  ['mine', 13, 18], ['wind', 19, 15], ['wind', 20, 15], ['mine', 15, 18], ['mine', 14, 20], ['mine', 16, 20], ['wind', 21, 15], ['wind', 22, 15],
+  ['mine', 13, 18], ['mast', 17, 16], ['wind', 19, 15], ['wind', 20, 15], ['mine', 15, 18], ['mine', 14, 20], ['mine', 16, 20], ['wind', 21, 15], ['wind', 22, 15],
   // Folie oder Faser in die Kapsel
-  ['weg', [34, 20], [30, 20]], ['mine', 35, 20], ['schmelze', 30, 20], ['weg', [29, 20], [24, 20]], ['mine', 33, 21], ['mine', 34, 21],
+  ['mast', 29, 18], ['weg', [34, 20], [30, 20]], ['mine', 35, 20], ['schmelze', 30, 20], ['weg', [29, 20], [24, 20]], ['mine', 33, 21], ['mine', 34, 21],
   // Rohrfabrik
-  ['mine', 3, 6], ['weg', [4, 6], [9, 6]], ['schmelze', 9, 6], ['weg', [10, 6], [17, 6], [17, 8]], ['mine', 4, 5],
+  ['mast', 14, 7], ['mast', 8, 9], ['mine', 3, 6], ['weg', [4, 6], [9, 6]], ['schmelze', 9, 6], ['weg', [10, 6], [17, 6], [17, 8]], ['mine', 4, 5],
   ['mine', 3, 13], ['weg', [4, 13], [9, 13]], ['schmelze', 9, 13], ['weg', [10, 13], [17, 13], [17, 9]], ['mine', 4, 12], ['mine', 5, 12], ['mine', 5, 14],
   ['montage', 17, 8], ['weg', [19, 8], [24, 8]],
-  ['wind', 11, 3], ['wind', 12, 3], ['wind', 13, 3], ['wind', 14, 3], ['bohrer', 24, 8],
+  ['wind', 11, 3], ['wind', 12, 3], ['wind', 13, 3], ['wind', 14, 3], ['mast', 26, 12], ['bohrer', 24, 8],
   ...(PLANETEN[id].eigenIst === 'ware'
     ? ([['mine', 31, 15], ['weg', [30, 15], [27, 15]], [PLANETEN[id].eigen, 25, 15], ['mine', 29, 14]] as Bau[])
     : ([[PLANETEN[id].eigen, 25, 15], [PLANETEN[id].eigen, 29, 13]] as Bau[])),
@@ -63,6 +63,8 @@ it.each(PLANET_IDS)('%s lässt sich bis zum Kern durchspielen', (id) => {
   expect(naechstesZiel(f)).toMatch(/Kern liefert/);
   // Danach reicht dieselbe kleine Fabrik samt einem Labor, um alle festen Forschungen abzuschließen.
   for (let t = 0; f.anzahl('labor') < 1 && t < 600; t += dt) { f.schritt(dt); if (f.kannBauen('labor', 20, 1)) f.baue('labor', 20, 1); }
+  f.setze('mast', 19, 4);
+  expect(f.ohneNetz).toEqual([]);
   const kern = f.zeit;
   while (festeErforscht(id, f.forschung) < FESTE && f.zeit < kern + 6 * 3600) { f.schritt(dt); forsche(f); pruefeMeilensteine(f); }
   console.log(PLANETEN[id].name, 'alle Forschungen nach weiteren', ((f.zeit - kern) / 60).toFixed(0), 'min');

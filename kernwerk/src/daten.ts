@@ -13,7 +13,7 @@ export type Metall = 'nickel' | 'titan' | 'silizium' | 'lithium';
 export type Zutat = Ware | Probe | Metall;
 export type Posten = 'barren' | 'stoff' | Probe | Metall | TeilId;
 export type Kosten = Partial<Record<Posten, number>>;
-export type Typ = 'band' | 'mine' | 'schmelze' | 'montage' | 'wind' | 'solar' | Eigenwerk | 'bohrer' | 'kraft' | 'kapsel'
+export type Typ = 'band' | 'mine' | 'schmelze' | 'montage' | 'wind' | 'mast' | 'solar' | Eigenwerk | 'bohrer' | 'kraft' | 'kapsel'
   | 'labor' | 'teilewerk' | 'frachter' | 'rampe' | Freischaltbar;
 /** Das eigene Kraftwerk jedes Planeten. */
 export type Eigenwerk = 'zelle' | 'geo' | 'turm' | 'osmose';
@@ -38,6 +38,7 @@ export const GEBAEUDE: Record<Typ, GebaeudeDaten> = {
   schmelze: { name: 'Schmelze', groesse: 1, barren: 15, stoff: 0, bedarf: 0.4, text: 'Macht Barren aus Erz und {stoff} aus {roh}.' },
   montage: { name: 'Montagewerk', groesse: 2, barren: 30, stoff: 0, bedarf: 1, text: 'Baut aus 2 {stoff} und 1 Barren ein Bohrrohr.' },
   wind: { name: 'Windrad', groesse: 1, barren: 8, stoff: 0, bedarf: 0, text: 'Liefert 0,5 MW, Tag und Nacht.' },
+  mast: { name: 'Strommast', groesse: 1, barren: 15, stoff: 0, bedarf: 0, text: 'Nimmt den Strom aller Kraftwerke in seinem Umkreis auf und verteilt ihn dort kabellos. Berühren sich zwei Kreise, teilen sich die Masten ihren Strom.' },
   solar: { name: 'Solarfeld', groesse: 1, barren: 5, stoff: 10, bedarf: 0, text: 'Liefert nur am Tag Strom, hier bis zu {sonne} MW.' },
   zelle: { name: 'Brennstoffzelle', groesse: 2, barren: 25, stoff: 0, bedarf: 0, text: 'Liefert 4 MW, solange Wassereis per Band ankommt.' },
   geo: { name: 'Erdwärmewerk', groesse: 2, barren: 25, stoff: 0, bedarf: 0, text: 'Liefert bis zu 4 MW, steht nur auf heißen Spalten. Wird schwächer, wenn der Planet abkühlt.' },
@@ -94,6 +95,8 @@ export const TEMPO = {
 };
 
 export const STROM = { wind: 0.5, solar: 1, zelle: 4, geo: 4, kraft: 6, methan: 8, fusion: 40, magma: 20, turm: 5, osmose: 4, solarteich: 10 };
+/** Umkreis eines Strommasts in Feldern. */
+export const MAST_WEITE = 7;
 /** MW-Sekunden je Akku. */
 export const AKKU = 200;
 export const TUNNEL_WEITE = 5;

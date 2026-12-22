@@ -4,7 +4,7 @@ import { Fabrik, POSTEN } from '../src/fabrik';
 import { ENDLOS, FESTE, MASCHINEN_IDS, baum, brauchtForschung, festeErforscht, finde, forschungsKosten, leistungsPreis } from '../src/forschung';
 import { MEILENSTEINE, pruefeMeilensteine } from '../src/meilensteine';
 import { entpacke, packe } from '../src/speicher';
-import { laufe } from './hilfe';
+import { laufe, mast } from './hilfe';
 
 const voll = (id: PlanetId, ...keys: string[]) => {
   const f = new Fabrik(id);
@@ -14,7 +14,7 @@ const voll = (id: PlanetId, ...keys: string[]) => {
   return f;
 };
 /** Genug Strom, ohne ihn zu bauen. */
-const strom = (f: Fabrik, mw = 1000) => { f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.funk = mw; return f; };
+const strom = (f: Fabrik, mw = 1000) => { f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.funk = mw; return mast(f); };
 const fluss = (f: Fabrik, breit = 1): [number, number] => {
   for (let y = 1; y < 26; y++) for (let x = 1; x < 42; x++) {
     let ok = true;
@@ -95,7 +95,7 @@ describe('Neue Gebäude', () => {
     expect(f.bei(25, 12)!.waren.map((w) => w.ware)).toEqual(['erz']);
   });
   it('Akku trägt den Strom in die Nacht', () => {
-    const f = voll('eis', 'akku');
+    const f = mast(voll('eis', 'akku'));
     const m = f.baue('montage', 20, 12)!;
     f.baue('akku', 23, 12);
     m.eingang = { stoff: 6, barren: 3 };

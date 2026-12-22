@@ -1,7 +1,7 @@
 import { PLANET_IDS, ROHRE, START_BARREN, TEMPO } from '../src/daten';
 import { Fabrik } from '../src/fabrik';
 import { ladeKarte } from '../src/karte';
-import { bauer, laufe, reich } from './hilfe';
+import { bauer, laufe, mast, reich } from './hilfe';
 
 describe('Karte', () => {
   it.each(PLANET_IDS)('%s hat alle Rohstoffe und eine freie Kapsel', (id) => {
@@ -86,7 +86,7 @@ describe('Maschinen', () => {
     // 100 s * 0,4 / 4 s = 10 Erze, abzüglich Weg
     expect(f.geliefert.barren).toBeGreaterThanOrEqual(7);
     expect(f.geliefert.barren).toBeLessThanOrEqual(10);
-    b.setz('wind', 20, 14); b.setz('wind', 21, 14);
+    b.setz('wind', 20, 14); b.setz('wind', 21, 14); b.setz('mast', 17, 15);
     const vorher = f.geliefert.barren;
     laufe(f, 100);
     expect(f.geliefert.barren - vorher).toBeGreaterThanOrEqual(23);
@@ -116,10 +116,13 @@ describe('Maschinen', () => {
     expect(f.zustand(d)).toMatch(/kein Strom/);
     for (let i = 0; i < 6; i++) f.baue('wind', 14 + i, 10);
     laufe(f, 31);
+    expect(f.tiefe).toBe(0);
+    f.baue('mast', 17, 12);
+    laufe(f, 31);
     expect(f.tiefe).toBe(3);
   });
   it('Brennstoffzelle liefert nur mit Eis, Solarfeld nur am Tag', () => {
-    const f = reich(new Fabrik('eis'));
+    const f = mast(reich(new Fabrik('eis')));
     const z = f.baue('zelle', 20, 12)!;
     laufe(f, 1);
     expect(f.strom.angebot).toBe(0);

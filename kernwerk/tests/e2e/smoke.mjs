@@ -32,6 +32,17 @@ for (const id of ['eis', 'lava']) {
   await gruppe(3);
   await klick('1', 20.5, 15.5);
   await klick('1', 21.5, 15.5);
+  await seite.waitForTimeout(100);
+  assert.equal(await lies(() => kernwerk.fabrik.strom.angebot), 0, 'ohne Mast kommt kein Strom an');
+  assert.match(await seite.textContent('#power'), /Ohne Strommast/);
+  await seite.keyboard.press('2');
+  await seite.mouse.move(...(await pixel(id, 17.5, 16.5)));
+  await seite.waitForTimeout(100);
+  await seite.screenshot({ path: hier(`mast-${id}.png`) });
+  await seite.mouse.click(...(await pixel(id, 17.5, 16.5)));
+  await seite.keyboard.press('Escape');
+  await seite.waitForTimeout(100);
+  assert.ok(await lies(() => kernwerk.fabrik.strom.angebot) >= 1, 'der Mast verteilt den Strom');
   await gruppe(1);
   await seite.waitForTimeout(2500);
   assert.ok(await lies(() => kernwerk.fabrik.geliefert.barren) > 3, 'Barren kommen an');
@@ -62,7 +73,7 @@ for (const id of ['eis', 'lava']) {
 }
 // Forschung, Leistung und Einstellungen mit der Maus
 await seite.click('[data-planet=eis]');
-await lies(() => { const f = kernwerk.fabrik; for (const p in f.lager) f.lager[p] = 9000; f.tiefe = 20; f.forschung.funkstrom = 1; f.neueWerte(); Object.defineProperty(f.anderer, 'funk', { get: () => 500, set() {}, configurable: true }); f.baue('labor', 20, 11); f.baue('teilewerk', 24, 11); });
+await lies(() => { const f = kernwerk.fabrik; for (const p in f.lager) f.lager[p] = 9000; f.tiefe = 20; f.forschung.funkstrom = 1; f.neueWerte(); Object.defineProperty(f.anderer, 'funk', { get: () => 500, set() {}, configurable: true }); f.baue('mast', 23, 10); f.baue('labor', 20, 11); f.baue('teilewerk', 24, 11); });
 await lies(() => { kernwerk.kamera.x = 22; kernwerk.kamera.y = 10; });
 await seite.keyboard.press('f');
 await seite.click('[data-key=tunnel]');
@@ -102,7 +113,7 @@ await lies(() => {
   const f = kernwerk.fabrik; f.kernZeit = 1; const a = (t, x, y, r) => { const g = f.baue(t, x, y, r); if (!g) throw new Error(t + ' ' + f.hindernis(t, x, y)); return g; };
   a('band', 12, 11, 1); a('tunnel', 13, 11, 1); a('tunnel', 17, 11, 1); a('band', 18, 11, 1); a('filter', 12, 13, 1); a('verteiler', 14, 13); a('puffer', 16, 13); a('akku', 18, 13);
   const s = a('station', 12, 7), z = a('station', 28, 9); f.stelleUm(z, 'motor', 'aus'); s.ausgang = Array(30).fill('motor');
-  a('frachter', 30, 11).eingang = { barren: 30 }; a('fusion', 28, 6).eingang.eis = 8; a('methan', 31, 6).eingang.roh = 5; a('grossschmelze', 15, 7).eingang.erz = 12; a('grossmine', 5, 5); a('bohrer', 33, 9);
+  a('frachter', 30, 11).eingang = { barren: 30 }; a('fusion', 28, 6).eingang.eis = 8; a('methan', 31, 6).eingang.roh = 5; a('grossschmelze', 15, 7).eingang.erz = 12; a('grossmine', 5, 5); a('bohrer', 33, 9); f.versorge();
   f.forschung.tiefsee = 1; f.neueWerte(); f.zeit = 240 * 0.15; f.bei(12, 11).waren.push({ ware: 'zahnrad', pos: 0.3, von: 3 }, { ware: 'spule', pos: 0, von: 3 });
   kernwerk.kamera.x = 22; kernwerk.kamera.y = 11;
 });
@@ -156,7 +167,7 @@ await seite.waitForTimeout(400);
 await seite.screenshot({ path: hier('salz-gebaeude.png') });
 assert.equal(await lies(() => kernwerk.reise.fabriken.length), 3);
 await fliege('lava');
-await lies(() => { const f = kernwerk.fabrik; f.lager.barren = f.lager.stoff = 9999; f.tiefe = 59; f.baue('bohrer', 20, 14).eingang.rohr = 2; for (let i = 0; i < 24; i++) f.baue('wind', 14 + (i % 12), 16 + 2 * (i / 12 | 0)); });
+await lies(() => { const f = kernwerk.fabrik; f.lager.barren = f.lager.stoff = 9999; f.tiefe = 59; f.baue('bohrer', 20, 14).eingang.rohr = 2; for (let i = 0; i < 24; i++) f.baue('wind', 14 + (i % 12), 16 + 2 * (i / 12 | 0)); f.versorge(); });
 await seite.waitForSelector('#sieg:not([hidden])', { timeout: 15000 });
 await seite.screenshot({ path: hier('sieg.png') });
 await seite.click('#weiter');
@@ -189,6 +200,21 @@ await seite.click('#systeme button:nth-child(1)');
 await seite.click('[data-ort=eis]');
 await seite.click('#slos');
 assert.equal(await lies(() => kernwerk.fabrik.ort), 'eis');
+assert.deepEqual(fehler, []);
+// Ein Spielstand aus der Zeit ohne Strommasten bekommt beim Laden welche geschenkt
+await lies(() => { const f = kernwerk.fabrik; for (const g of f.gebaeude.filter((g) => g.typ === 'mast')) f.reisseAb(g); });
+await seite.reload();
+await lies(() => { const d = JSON.parse(localStorage['kernwerk.eis']); delete d.masten; window.alt = JSON.stringify(d); });
+await seite.addInitScript((alt) => { if (!sessionStorage.alt) { sessionStorage.alt = 1; localStorage['kernwerk.eis'] = alt; } }, await lies(() => window.alt));
+await seite.reload();
+await seite.waitForTimeout(400);
+assert.equal(await lies(() => kernwerk.fabrik.ohneNetz.length), 0);
+assert.ok(await lies(() => kernwerk.fabrik.anzahl('mast')) > 1);
+await lies(() => { kernwerk.kamera.zoom = 0.7; kernwerk.kamera.x = 22; kernwerk.kamera.y = 12; kernwerk.kamera.begrenze(); });
+await seite.click('#gruppen button:nth-child(3)');
+await seite.click('#bar [data-typ=mast]');
+await seite.waitForTimeout(300);
+await seite.screenshot({ path: hier('masten-geschenkt.png') });
 assert.deepEqual(fehler, []);
 await browser.close();
 console.log('Smoke-Test bestanden');

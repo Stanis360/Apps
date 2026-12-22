@@ -25,10 +25,12 @@ export function naechstesZiel(f: Fabrik): string {
     if (!f.gebaut.barren) return 'Zieh ein Förderband von der Bohrmine in die Schmelze.';
     return 'Zieh ein Förderband von der Schmelze in die Landekapsel.';
   }
-  if (f.strom.angebot < 1) return 'Bau zwei Windräder, unter Strom. Mit Strom arbeiten Maschinen mehr als doppelt so schnell.';
+  if (f.anzahl('wind') > 1 && !f.anzahl('mast')) return 'Stell einen Strommast, unter Strom, zwischen Windräder und Maschinen. Er verteilt den Strom kabellos in seinem Kreis.';
+  if (f.strom.angebot < 1) return 'Bau zwei Windräder und einen Strommast, unter Strom. Mit Strom arbeiten Maschinen mehr als doppelt so schnell.';
   if (!f.geliefert.stoff && !f.gebaut.rohr) return `Bau eine zweite Kette: ${w.roh} fördern, in einer Schmelze zu ${w.stoff} machen und in die Kapsel bringen.`;
   if (!f.gebaut.rohr) return `Bau ein Montagewerk, unter Werke, und führ ${w.stoff} und Barren auf zwei eigenen Bändern hinein.`;
   if (!f.anzahl('bohrer')) return 'Bau den Kernbohrer, unter Werke, und führ ein Band mit Bohrrohren hinein.';
+  if (f.gebaeude.some((g) => g.typ === 'bohrer' && !f.netzVon(g))) return 'Der Kernbohrer steht außerhalb deiner Strommasten. Stell einen weiteren Mast in seine Nähe.';
   if (!f.tiefe) return f.strom.angebot < 3 ? 'Der Kernbohrer braucht 3 MW. Bau mehr Strom.' : 'Führ ein Band mit Bohrrohren vom Montagewerk in den Kernbohrer.';
   if (!f.anzahl('labor')) return 'Bau ein Labor, unter Werke. Damit erforschst du neue Gebäude und bessere Maschinen.';
   if (!f.forscht && !Object.keys(f.forschung).length) return 'Öffne mit F den Forschungsbaum und starte deine erste Forschung.';
@@ -37,6 +39,7 @@ export function naechstesZiel(f: Fabrik): string {
   }[p.eigen]}`;
   if (!f.anzahl('kraft')) return 'Bau ein Tiefenkraftwerk. Es macht Strom aus der Hitze im Schacht.';
   if (!f.anzahl('teilewerk') && f.tiefe >= 13) return 'Bau ein Teilewerk, unter Werke. Mit Bauteilen verbesserst du deine Maschinen im Leistungsbaum.';
+  if (f.ohneNetz.length) return 'Über manchen Gebäuden blinkt ein Blitz: Sie stehen außerhalb deiner Strommasten. Stell dort einen Mast auf.';
   if (f.strom.anteil < 0.95) return 'Der Strom reicht nicht. Bau weitere Kraftwerke.';
   return 'Bohr weiter bis zum Kern. Ein zweites Montagewerk bringt mehr Rohre.';
 }

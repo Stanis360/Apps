@@ -52,3 +52,12 @@ Von Stanis am 22.12.2026 am Entwurf freigegeben („gleich alle vier Planeten“
 - **Boni:** je Kern dauerhaft für alle Planeten, doppelt bei zwölf fertigen Schächten.
 - **Sternentor:** Abschnitt n kostet 50·n Teile aus allen Lagern und setzt 100·n MW Kernenergie voraus (wird nicht verbraucht). Dahinter liegt ein neues Sonnensystem: Kernbohrer brauchen je System 50 % mehr Strom und Zeit, Flug und Tor kosten entsprechend mehr.
 - **Alte Spielstände** einzelner Planeten werden beim Laden zu einer Reise zusammengefasst.
+
+## Nachtrag: Strommasten
+
+Von Stanis am 22.12.2026 gewünscht, ersetzt den gemeinsamen Stromtopf je Planet.
+
+- **Strommast:** 15 Barren, von Anfang an baubar. Er nimmt den Strom aller Kraftwerke im Umkreis von 7 Feldern auf und verteilt ihn dort kabellos. Berühren sich zwei Kreise, bilden die Masten ein Netz. Jedes Netz rechnet Erzeugung, Bedarf und Akkus für sich.
+- **Außerhalb:** Kraftwerke liefern und verbrennen nichts, Maschinen arbeiten mit 40 %, der Kernbohrer steht. Ein Blitz blinkt über diesen Gebäuden.
+- **Strom ohne Gebäude** (Wärmerohre, Funkstrom) geht in das Netz an der Landekapsel, sonst in das älteste.
+- **Alte Spielstände** bekommen beim ersten Laden kostenlos so viele Masten, dass alles in einem Netz hängt.

@@ -1,8 +1,8 @@
-import { FLUG, GEBAEUDE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, ausLager, istProbe, planetName, postenName, rezept } from './daten';
+import { FLUG, GEBAEUDE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
 import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware, Zutat } from './daten';
 import { STUFEN, baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
 import type { Boni, Maschine, Stand, Werte } from './forschung';
-import { drin, feld, ladeKarte } from './karte';
+import { BREITE, HOEHE, drin, feld, ladeKarte } from './karte';
 import type { Karte } from './karte';
 
 /** 0 oben, 1 rechts, 2 unten, 3 links. */
@@ -16,6 +16,9 @@ export interface Flug { x: number; y: number; ware: Ware; menge: number; t: numb
 export interface Sendung { ziel: string; ladung: Partial<Record<Ware, number>> }
 /** Tunnel: Eingang oder Ausgang. Drohnenstation: verschickt (ein) oder empfängt (aus). */
 export type Rolle = 'ein' | 'aus';
+
+/** Masten, deren Kreise sich berühren. Jedes Netz rechnet seinen Strom für sich. */
+export interface Netz { masten: Gebaeude[]; angebot: number; bedarf: number; anteil: number }
 
 export interface Gebaeude {
   typ: Typ;
@@ -41,6 +44,8 @@ export interface Gebaeude {
   /** Nummer des Schachts, an dem der Kernbohrer arbeitet. */
   schacht?: number;
   flug?: Flug;
+  /** Strom in diesem Akku, in MW-Sekunden. */
+  ladung?: number;
   /** Zielplanet des Raumfrachters, sonst fliegt er zum ersten anderen Planeten. */
   ziel?: string;
 }
@@ -91,8 +96,12 @@ export class Fabrik {
   boni: Boni = {};
   /** Forschung oder Leistung hat sich geändert und muss auf die anderen Planeten übertragen werden. */
   neu = false;
-  /** Strom in allen Akkus zusammen, in MW-Sekunden. */
-  ladung = 0;
+  /** Umkreis der Strommasten in Feldern. */
+  mastWeite = MAST_WEITE;
+  private netze: Netz[] = [];
+  private readonly amNetz = new Map<Gebaeude, Netz>();
+  /** Nach jedem Bau und Abriss werden die Netze neu bestimmt. */
+  private netzeAlt = true;
 
   forschung: Stand = {};
   leistung: Stand = {};
@@ -264,6 +273,7 @@ export class Fabrik {
     if (typ === 'bohrer') g.schacht = this.freierSchacht();
     for (const [a, b] of felder(typ, x, y)) this.belegt.set(feld(a, b), g);
     this.gebaeude.push(g);
+    this.netzeAlt = true;
     return g;
   }
 
@@ -280,6 +290,7 @@ export class Fabrik {
     const i = this.gebaeude.indexOf(g);
     if (g.typ === 'kapsel' || i < 0) return false;
     this.gebaeude.splice(i, 1);
+    this.netzeAlt = true;
     for (const [a, b] of felder(g.typ, g.x, g.y)) this.belegt.delete(feld(a, b));
     const k = this.kosten(g.typ);
     this.lager.barren += k.barren;
@@ -353,7 +364,8 @@ export class Fabrik {
         case 'station': this.schrittStation(g, d); break;
         case 'frachter': this.schrittFrachter(g, dt); break;
         case 'filter': this.schrittFilter(g); break;
-        case 'akku': g.arbeitet = this.ladung > 0; break;
+        case 'akku': g.arbeitet = (g.ladung ?? 0) > 0; break;
+        case 'mast': g.arbeitet = this.netzVon(g)!.angebot > 0; break;
       }
       if (g.arbeitet) g.uhr += ERZEUGER.has(g.typ) ? dt : d;
       if (g.ausgang.length && g.typ !== 'filter' && !(g.typ === 'station' && g.rolle === 'ein')) this.legeAb(g);
@@ -364,24 +376,95 @@ export class Fabrik {
   /** Tempo einer Maschine aus Strom, Überladung und der endlosen Forschung „Tempo“. */
   tempoVon(g: Gebaeude): number {
     if (g.typ === 'sonnenofen') return this.licht * this.sonneImSturm * this.w.alle;
-    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub * this.w.alle;
-    const a = this.strom.anteil;
-    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub * this.w.alle;
+    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub(g) * this.w.alle;
+    const a = this.netzVon(g)?.anteil ?? 0;
+    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub(g) * this.w.alle;
   }
   private get sonneImSturm(): number { return 1 - (1 - this.w.sturm.sonne) * this.sturm; }
-  private get schub(): number {
-    const { angebot, bedarf } = this.strom;
+  private schub(g: Gebaeude): number {
+    const { angebot, bedarf } = this.netzVon(g) ?? { angebot: 0, bedarf: 0 };
     return this.w.ueberladung && bedarf > 0 && angebot > bedarf ? 1 + Math.min(0.5, (angebot / bedarf - 1) / 2) : 1;
   }
 
+  // ---------- Stromnetze ----------
+  /** Muss im Umkreis eines Masts stehen, um Strom zu liefern, zu speichern oder zu bekommen. */
+  brauchtNetz(typ: Typ): boolean { return ERZEUGER.has(typ) || typ === 'akku' || GEBAEUDE[typ].bedarf * this.w.bedarf(typ) > 0; }
+  netzVon(g: Gebaeude): Netz | undefined {
+    if (this.netzeAlt) this.bildeNetze();
+    return this.amNetz.get(g);
+  }
+  /** Alles, was Strom bräuchte oder liefern könnte, aber außerhalb aller Masten steht. Vor dem ersten Kraftwerk zählt nichts. */
+  get ohneNetz(): Gebaeude[] {
+    return this.gebaeude.some((g) => ERZEUGER.has(g.typ)) ? this.gebaeude.filter((g) => this.brauchtNetz(g.typ) && !this.netzVon(g)) : [];
+  }
+  private imUmkreis(m: { x: number; y: number }, g: Gebaeude): boolean {
+    return felder(g.typ, g.x, g.y).some(([a, b]) => Math.hypot(a - m.x, b - m.y) <= this.mastWeite);
+  }
+  /** Zwei Masten teilen sich ihren Strom, sobald sich ihre Kreise berühren. */
+  verbunden(a: { x: number; y: number }, b: { x: number; y: number }): boolean { return Math.hypot(a.x - b.x, a.y - b.y) <= this.mastWeite * 2 + 1; }
+
+  private bildeNetze(): void {
+    this.netzeAlt = false;
+    this.netze = [];
+    this.amNetz.clear();
+    const masten = this.gebaeude.filter((g) => g.typ === 'mast');
+    for (const erster of masten) {
+      if (this.amNetz.has(erster)) continue;
+      const netz: Netz = { masten: [erster], angebot: 0, bedarf: 0, anteil: 0 };
+      this.amNetz.set(erster, netz);
+      for (const a of netz.masten) for (const b of masten) if (!this.amNetz.has(b) && this.verbunden(a, b)) { netz.masten.push(b); this.amNetz.set(b, netz); }
+      this.netze.push(netz);
+    }
+    for (const g of this.gebaeude) {
+      const m = g.typ !== 'mast' && masten.find((k) => this.imUmkreis(k, g));
+      if (m) this.amNetz.set(g, this.amNetz.get(m)!);
+    }
+  }
+
+  /** Stellt kostenlos so viele Masten auf, dass alles in einem Netz hängt. Für Spielstände aus der Zeit ohne Masten. */
+  versorge(): void {
+    const frei: [number, number, number][] = [];
+    for (let y = 0; y < HOEHE; y++) for (let x = 0; x < BREITE; x++) {
+      if (this.bei(x, y) || this.gesperrt(x, y)) continue;
+      // Lieber nicht auf Erz und nicht mitten in die Fabrik.
+      const eng = RICHTUNGEN.filter(([a, b]) => this.bei(x + a, y + b)).length;
+      frei.push([x, y, (this.karte.erz(x, y) ? 0.5 : 0) + eng * 0.1]);
+    }
+    const abstand = (x: number, y: number, g: Gebaeude) => Math.hypot(g.x - x, g.y - y);
+    for (let offen = this.ohneNetz; offen.length; offen = offen.filter((g) => !this.netzVon(g))) {
+      const masten = this.gebaeude.filter((g) => g.typ === 'mast'), ziel = offen[0];
+      let bester: [number, number] | null = null, wert = 0;
+      for (const [x, y, stoert] of frei) {
+        if (this.bei(x, y) || (masten.length && !masten.some((m) => this.verbunden(m, { x, y })))) continue;
+        const n = offen.filter((g) => this.imUmkreis({ x, y }, g)).length;
+        if (n && n - stoert > wert) { wert = n - stoert; bester = [x, y]; }
+      }
+      if (!bester) {
+        // Zu weit weg: ein Mast als Zwischenschritt in Richtung des nächsten Gebäudes.
+        let weite = Math.min(...masten.map((m) => abstand(m.x, m.y, ziel))) - 0.5;
+        for (const [x, y] of frei) {
+          if (this.bei(x, y) || !masten.some((m) => this.verbunden(m, { x, y })) || abstand(x, y, ziel) >= weite) continue;
+          weite = abstand(x, y, ziel);
+          bester = [x, y];
+        }
+      }
+      if (bester) this.setze('mast', ...bester);
+      else offen = offen.slice(1);
+    }
+  }
+
   private rechneStrom(dt: number): void {
+    if (this.netzeAlt) this.bildeNetze();
+    for (const n of this.netze) n.angebot = n.bedarf = 0;
     const je: typeof this.strom.je = {}, w = this.w.strom, t = this.anteilTiefe;
     const kraft = this.anzahl('bohrer') && t ? Math.max(w.kraft * t, w.kraftMin) : 0;
     const sonne = this.sonneImSturm, bohrStrom = this.haerte;
-    let bedarf = 0, akkus = 0;
+    let ohne = 0;
     for (const g of this.gebaeude) {
+      const netz = this.amNetz.get(g);
       let p = 0;
-      if (g.typ === 'wind') p = w.wind * (this.licht < 0.5 ? w.nachtwind : 1) * (1 + (this.w.sturm.wind - 1) * this.sturm);
+      if (!netz && ERZEUGER.has(g.typ)) p = 0;
+      else if (g.typ === 'wind') p = w.wind * (this.licht < 0.5 ? w.nachtwind : 1) * (1 + (this.w.sturm.wind - 1) * this.sturm);
       else if (g.typ === 'solar') p = w.solar * this.licht * sonne;
       else if (g.typ === 'turm') p = w.turm * Math.max(this.licht * sonne, w.turmNacht);
       else if (g.typ === 'osmose') p = this.verbrenne(g, 'eis', TEMPO.zelle, dt) ? w.osmose : 0;
@@ -392,26 +475,50 @@ export class Fabrik {
       else if (g.typ === 'methan') p = this.verbrenne(g, 'roh', TEMPO.methan, dt) ? w.methan : 0;
       else if (g.typ === 'fusion') p = this.verbrenne(g, 'eis', TEMPO.fusion, dt) ? w.fusion : 0;
       else if (g.typ === 'magma') p = w.magma;
-      else if (g.typ === 'akku') akkus++;
-      else if (g.arbeitet) bedarf += (g.typ === 'bohrer' ? SCHICHTEN[schichtBei(this.schaechte[g.schacht!])].mw * bohrStrom : GEBAEUDE[g.typ].bedarf) * this.w.bedarf(g.typ);
+      else if (g.arbeitet) {
+        const mw = (g.typ === 'bohrer' ? SCHICHTEN[schichtBei(this.schaechte[g.schacht!])].mw * bohrStrom : GEBAEUDE[g.typ].bedarf) * this.w.bedarf(g.typ);
+        if (netz) netz.bedarf += mw;
+        else ohne += mw;
+      }
       if (ERZEUGER.has(g.typ)) {
         g.arbeitet = p > 0;
         je[g.typ] = (je[g.typ] ?? 0) + p;
+        if (netz) netz.angebot += p;
       }
     }
-    if (w.waermerohr && this.fertigeSchaechte) je.waermerohr = w.waermerohr * this.fertigeSchaechte;
-    const eigen = Object.values(je).reduce((a, b) => a + b, 0);
-    if (this.w.funkstrom && this.anderer.funk > 0) je.funk = this.anderer.funk;
-    const angebot = eigen + (je.funk ?? 0);
-    this.ueberschuss += (Math.max(0, eigen - bedarf) - this.ueberschuss) * Math.min(1, dt / TAG_SEKUNDEN);
-    // Akkus nehmen auf, was übrig ist, und füllen auf, was fehlt.
-    this.ladung = Math.min(this.ladung, akkus * this.w.akku);
-    const hilfe = angebot < bedarf ? Math.min(this.ladung, (bedarf - angebot) * dt) : 0;
-    this.ladung = Math.min(akkus * this.w.akku, this.ladung - hilfe + Math.max(0, angebot - bedarf) * dt);
-    const anteil = bedarf > 0 ? Math.min(1, (angebot + hilfe / dt) / bedarf) : Math.min(1, angebot + this.ladung);
-    this.strom = { angebot, bedarf, anteil, je };
+    // Strom ohne eigenes Gebäude nimmt das Netz an der Landekapsel auf, sonst das älteste.
+    const haupt = this.amNetz.get(this.gebaeude[0]) ?? this.netze[0];
+    if (haupt && w.waermerohr && this.fertigeSchaechte) haupt.angebot += je.waermerohr = w.waermerohr * this.fertigeSchaechte;
+    const uebrig = this.netze.reduce((n, z) => n + Math.max(0, z.angebot - z.bedarf), 0);
+    this.ueberschuss += (uebrig - this.ueberschuss) * Math.min(1, dt / TAG_SEKUNDEN);
+    if (haupt && this.w.funkstrom && this.anderer.funk > 0) haupt.angebot += je.funk = this.anderer.funk;
+    let angebot = 0, bedarf = ohne, gedeckt = 0, bester = 0;
+    for (const n of this.netze) {
+      n.anteil = this.speichere(n, dt);
+      angebot += n.angebot;
+      bedarf += n.bedarf;
+      gedeckt += n.bedarf * n.anteil;
+      bester = Math.max(bester, n.anteil);
+    }
+    this.strom = { angebot, bedarf, anteil: bedarf > 0 ? gedeckt / bedarf : bester, je };
   }
 
+  /** Die Akkus eines Netzes nehmen auf, was übrig ist, und füllen auf, was fehlt. Liefert den gedeckten Anteil des Bedarfs. */
+  private speichere({ angebot, bedarf, masten }: Netz, dt: number): number {
+    const akkus = this.gebaeude.filter((g) => g.typ === 'akku' && this.amNetz.get(g)?.masten === masten);
+    const vorher = akkus.reduce((n, g) => n + Math.min(g.ladung ?? 0, this.w.akku), 0);
+    const hilfe = angebot < bedarf ? Math.min(vorher, (bedarf - angebot) * dt) : 0;
+    const ladung = Math.min(akkus.length * this.w.akku, vorher - hilfe + Math.max(0, angebot - bedarf) * dt);
+    for (const g of akkus) g.ladung = ladung / akkus.length;
+    return bedarf > 0 ? Math.min(1, (angebot + hilfe / dt) / bedarf) : Math.min(1, angebot + ladung);
+  }
+
+  /** Strom in allen Akkus zusammen, in MW-Sekunden. Beim Setzen verteilt er sich gleichmäßig. */
+  get ladung(): number { return this.gebaeude.reduce((n, g) => n + (g.ladung ?? 0), 0); }
+  set ladung(n: number) {
+    const akkus = this.gebaeude.filter((g) => g.typ === 'akku');
+    for (const g of akkus) g.ladung = Math.min(this.w.akku, n / akkus.length);
+  }
   /** Größte Ladung aller Akkus zusammen. */
   get ladungMax(): number { return this.anzahl('akku') * this.w.akku; }
 
@@ -678,6 +785,10 @@ export class Fabrik {
   /** Was die Maschine gerade tut, für die Infotafel. */
   zustand(g: Gebaeude): string {
     const w = PLANETEN[this.id].waren;
+    if (this.brauchtNetz(g.typ) && !this.netzVon(g)) {
+      if (ERZEUGER.has(g.typ) || g.typ === 'akku') return 'Kein Strommast in Reichweite: Der Strom kommt nirgends an.';
+      if (g.arbeitet) return g.typ === 'bohrer' ? 'Steht still: kein Strommast in Reichweite.' : `Kein Strommast in Reichweite: arbeitet mit ${Math.round((this.tempoVon(g) / this.w.alle) * 100)} %.`;
+    }
     switch (g.typ) {
       case 'band': return (g.waren[0]?.pos ?? 0) >= 1 ? 'Staut: Das nächste Feld nimmt nichts an.' : 'Läuft.';
       case 'tunnel': return g.rolle === 'aus' ? 'Ausgang.' : this.tunnelZiel(g) ? 'Eingang, verbunden.' : 'Eingang ohne Ausgang: Setz ein zweites Stück in gleicher Richtung.';
@@ -685,7 +796,11 @@ export class Fabrik {
       case 'verteiler': return g.ausgang.length >= 2 ? 'Staut: Kein Band nimmt etwas an.' : 'Läuft.';
       case 'filter': return g.ausgang.length >= 2 ? `Staut: ${postenName(g.ausgang[0], this.id)} kommt nicht weiter.` : `Lässt geradeaus nur ${postenName(g.wahl!, this.id)} durch.`;
       case 'puffer': return `${g.ausgang.length} von ${PUFFER_MAX} Waren im Lager.`;
-      case 'akku': return `Alle Akkus zusammen: ${this.ladungMax ? Math.round((this.ladung / this.ladungMax) * 100) : 0} % voll.`;
+      case 'akku': return `${Math.round(((g.ladung ?? 0) / this.w.akku) * 100)} % voll.`;
+      case 'mast': {
+        const n = this.netzVon(g)!, m = n.masten.length;
+        return `${m > 1 ? `Netz aus ${m} Masten` : 'Ein Mast für sich'}: ${zahl(n.angebot)} MW erzeugt, ${zahl(n.bedarf)} MW gebraucht.`;
+      }
       case 'labor': return !this.forscht ? 'Wartet auf eine Forschung. Öffne den Baum mit F.' : this.tempoText(g) ?? 'Forscht mit vollem Tempo.';
       case 'station':
         if (g.rolle === 'aus') return `Empfängt ${postenName(g.wahl!, this.id)}: ${g.ausgang.length} von ${STATION_MAX} da.`;

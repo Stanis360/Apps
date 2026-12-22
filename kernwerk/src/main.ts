@@ -28,7 +28,7 @@ type Werkzeug = Typ | 'abriss' | 'bauplan';
 const GRUPPEN: [string, (Typ | 'bauplan')[]][] = [
   ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse']],
   ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk']],
-  ['Strom', ['wind', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
+  ['Strom', ['wind', 'mast', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich']],
   ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'rampe', 'bauplan']],
 ];
 const istTyp = (w: Werkzeug | null): w is Typ => !!w && w !== 'abriss' && w !== 'bauplan';
@@ -122,8 +122,8 @@ function baueLeiste(f: Fabrik) {
     const d = GEBAEUDE[w], k = f.kosten(w);
     knopf.title = `${beschreibung(w, f.id)} Kosten: ${kostenText(k, f.id)}`;
     knopf.innerHTML = `<kbd>${i + 1}</kbd><canvas width="116" height="104"></canvas><span>${d.name.replace(/(Brennstoff|Erdwärme|Tiefen|Drohnen|Raum|Zwischen|Methan|Fusions|Magma|Groß|Lava|Elektrolyse|Osmose)(?=[a-zß]{4})/, '$1\u00ad')}</span><small>${k.stoff ? `${k.barren} + ${k.stoff}` : k.barren}</small>`;
-    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'bohrer' || w === 'frachter' || w === 'rampe' || w === 'turm', z = w === 'wind' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
-    x.translate(58 - (z * d.groesse) / 2, w === 'wind' ? 54 : hoch ? 32 : w === 'band' || w === 'tunnel' ? 26 : d.groesse === 2 ? 22 : 34);
+    const x = stift(knopf.querySelector('canvas')!), hoch = w === 'bohrer' || w === 'frachter' || w === 'rampe' || w === 'turm', z = w === 'wind' || w === 'mast' ? 42 : hoch ? 34 : d.groesse === 2 ? 38 : 58;
+    x.translate(58 - (z * d.groesse) / 2, w === 'wind' ? 54 : w === 'mast' ? 58 : hoch ? 32 : w === 'band' || w === 'tunnel' ? 26 : d.groesse === 2 ? 22 : 34);
     x.scale(z, z);
     if (w === 'band') maleBand(x, 1, [3], 0.1);
     else FIGUREN[w].male(x, 0.6, 0, f.id);
@@ -146,6 +146,7 @@ function hinweis(text?: string) {
     : werkzeug === 'abriss' ? 'Klick auf ein Gebäude reißt es ab. Esc beendet.'
     : werkzeug === 'bauplan' ? (plan ? `Klick setzt ${plan.length} Gebäude (${kostenText(planKosten(plan), f!.id)}). Rechtsklick wählt neu aus.` : 'Zieh mit gedrückter Maus einen Rahmen um den Teil, den du kopieren willst.')
     : werkzeug === 'tunnel' ? `Setzt den ${maus && f!.tunnelRolle(...feldBei(maus), richtung) === 'aus' ? 'Ausgang' : 'Eingang'}. R dreht, Rechtsklick reißt ab, Esc beendet.`
+    : werkzeug === 'mast' ? 'Der Kreis zeigt, wie weit der Mast Strom aufnimmt und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
     : werkzeug === 'filter' ? 'Die gewählte Ware geht in Pfeilrichtung. R dreht, Klick danach stellt die Ware ein.'
     : werkzeug === 'band' ? 'Mit gedrückter Maus ziehen. R dreht, Rechtsklick reißt ab, Esc beendet.'
     : werkzeug ? `${GEBAEUDE[werkzeug].name}: Linksklick baut, Rechtsklick reißt ab, Esc beendet.`
@@ -258,10 +259,10 @@ function tafeln(f: Fabrik) {
   werkzeuge.forEach((w, i) => {
     if (istTyp(w)) $('bar').children[i].classList.toggle('arm', !f.reicht(f.kosten(w)));
   });
-  const s = f.strom, p = PLANETEN[f.id];
+  const s = f.strom, p = PLANETEN[f.id], ohne = f.ohneNetz.length;
   const zeilen: [string, number | undefined][] = [['Windräder', s.je.wind], ['Solarfelder', s.je.solar], [p.eigenName, s.je[p.eigen]], ['Tiefenkraftwerke', s.je.kraft], ['Methankraftwerke', s.je.methan], ['Fusionsreaktoren', s.je.fusion], ['Magmakraftwerke', s.je.magma], ['Solarteiche', s.je.solarteich], ['Wärmerohre', s.je.waermerohr], ['Andere Planeten', s.je.funk]];
   $('power').innerHTML = `<h2>Strom</h2>${f.sturm > 0 ? '<div class="knapp">Sandsturm: weniger Sonne</div>' : ''}${zeilen.filter(([, n]) => n !== undefined).map(([n, w]) => `<div>${n} <b>${zahl(w!)} MW</b></div>`).join('')}
-    <div class="sum">Erzeugt <b>${zahl(s.angebot)} MW</b></div><div class="${s.bedarf && s.anteil < 0.995 ? 'knapp' : ''}">Gebraucht <b>${zahl(s.bedarf)} MW</b></div>${f.ladungMax ? `<div>Akkus <b>${Math.round((f.ladung / f.ladungMax) * 100)} %</b></div>` : ''}`;
+    <div class="sum">Erzeugt <b>${zahl(s.angebot)} MW</b></div><div class="${s.bedarf && s.anteil < 0.995 ? 'knapp' : ''}">Gebraucht <b>${zahl(s.bedarf)} MW</b></div>${f.ladungMax ? `<div>Akkus <b>${Math.round((f.ladung / f.ladungMax) * 100)} %</b></div>` : ''}${ohne ? `<div class="knapp">Ohne Strommast <b>${ohne}</b></div>` : ''}`;
   // Ist links kein Platz für beides, geht die gewählte Maschine vor.
   $('power').style.visibility = gewaehlt && $('info').getBoundingClientRect().bottom > $('power').getBoundingClientRect().top - 8 ? 'hidden' : '';
   if (gewaehlt) $('iz').textContent = f.zustand(gewaehlt);
@@ -489,9 +490,9 @@ function zeichne(f: Fabrik, dt: number) {
     for (const t of plan) vorschau.push({ ...t, x: x + t.x, y: y + t.y, frei: f.kannBauen(t.typ, x + t.x, y + t.y) });
   }
   ansicht.male(stift(flaeche), dpr, {
-    uhr, gewaehlt, raster: !!werkzeug && werkzeug !== 'abriss',
+    uhr, gewaehlt, netz: istTyp(werkzeug) ? werkzeug === 'mast' || f.brauchtNetz(werkzeug) : gewaehlt?.typ === 'mast' || !!plan, raster: !!werkzeug && werkzeug !== 'abriss',
     abriss: (maus && werkzeug === 'abriss' && f.bei(...feldBei(maus))) || null,
-vorschau, auswahl: ecke && maus ? rahmen(ecke, feldBei(maus)) : null,
+    vorschau, auswahl: ecke && maus ? rahmen(ecke, feldBei(maus)) : null,
   });
   if ((bullaugeIn -= dt) < 0) {
     bullaugeIn = 0.1;

@@ -20,6 +20,8 @@ Fabrikspiel in 2D für den PC-Browser, in Richtung Dyson Sphere Program. Du land
 | Leertaste | Pause |
 | Esc | Auswahl aufheben |
 
+Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom.
+
 `?tempo=20` hinter der Adresse beschleunigt das Spiel zum Testen.
 
 ## Aufbau

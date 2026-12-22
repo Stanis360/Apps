@@ -7,6 +7,9 @@ import { GEBAEUDE } from '../src/daten';
 export const laufe = (f: Fabrik, sekunden: number, dt = 1 / 30) => { for (let t = 0; t < sekunden; t += dt) f.schritt(dt); };
 export const reich = (f: Fabrik) => { f.lager.barren = 5000; f.lager.stoff = 5000; return f; };
 
+/** Ein einziger Mast in der Ecke, der die ganze Karte versorgt. Für Tests, in denen es nicht um Masten geht. */
+export const mast = (f: Fabrik) => { f.mastWeite = 99; f.setze('mast', 0, 0); return f; };
+
 /** Baut in den Koordinaten des Eisplaneten; auf den anderen Planeten liegt der Grundriss gedreht oder gespiegelt. */
 export function bauer(f: Fabrik) {
   return {

@@ -85,6 +85,24 @@ export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
       zeichneWare(x, g?.wahl && !ausLager(g.wahl) ? (g.wahl as Ware) : 'zahnrad', 1.42, 0.38, 0, p, 1.1);
     },
   },
+  mast: {
+    hoehe: 1.3, lampen: [[0.5, -0.5, 0.8]],
+    male(x, t, _o, _p, g) {
+      block(x, 0.2, 0.56, 0.6, 0.38, 0.08, C.dark, C.darkS);
+      stroke(x, [[0.3, 0.66], [0.46, -0.4]], 0.07, C.steel);
+      stroke(x, [[0.7, 0.66], [0.54, -0.4]], 0.07, C.steelS);
+      stroke(x, [[0.33, 0.45], [0.64, 0.24], [0.39, 0.03], [0.59, -0.16]], 0.05, C.steel);
+      for (const [b, r] of [[-0.2, 0.3], [-0.42, 0.22]] as const) {
+        x.strokeStyle = C.red; x.lineWidth = 0.09;
+        x.beginPath(); x.ellipse(0.5, b, r, r * 0.38, 0, 0, TAU); x.stroke();
+      }
+      dot(x, 0.5, -0.58, 0.13, !g || g.arbeitet ? C.gold : C.steelS);
+      if (!g?.arbeitet) return;
+      const q = (t * 0.6) % 1;
+      x.strokeStyle = `rgba(255,214,90,${0.9 * (1 - q)})`; x.lineWidth = 0.05;
+      x.beginPath(); x.ellipse(0.5, -0.58, 0.15 + q * 0.6, (0.15 + q * 0.6) * 0.45, 0, 0, TAU); x.stroke();
+    },
+  },
   tunnel: {
     hoehe: 0.25, lampen: [],
     male(x, _t, _o, _p, g) {

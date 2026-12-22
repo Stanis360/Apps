@@ -3,7 +3,7 @@ import type { PlanetId } from '../src/daten';
 import { Fabrik, POSTEN } from '../src/fabrik';
 import { Reise } from '../src/reise';
 import { entpacke, lade, loescheAlles, packe, speichere } from '../src/speicher';
-import { laufe } from './hilfe';
+import { laufe, mast } from './hilfe';
 
 const kern = (f: Fabrik, schaechte = 1) => { f.schaechte = new Array(schaechte).fill(ROHRE); f.kernZeit = 1; };
 const laufeReise = (r: Reise, sekunden: number, dt = 1 / 30) => { for (let t = 0; t < sekunden; t += dt) r.schritt(dt); };
@@ -69,7 +69,7 @@ describe('Mehrere Planeten', () => {
   it('Formfedern entstehen aus eigenem und fremdem Metall', () => {
     const f = new Fabrik('lava');
     for (const p of POSTEN) f.lager[p] = 1000;
-    f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.funk = 100;
+    f.forschung.funkstrom = 1; f.neueWerte(); f.anderer.funk = 100; mast(f);
     const g = f.baue('teilewerk', 20, 11)!;
     f.stelleUm(g, 'formfeder');
     g.eingang.barren = 2;
@@ -112,7 +112,7 @@ describe('Wüste und Salz', () => {
   it('Sandsturm drosselt die Sonne, die Forschung hilft', () => {
     const f = new Fabrik('wueste');
     f.lager.barren = f.lager.stoff = 1000;
-    f.baue('solar', 20, 11);
+    mast(f).baue('solar', 20, 11);
     const bei = (zeit: number) => { f.zeit = zeit; f.schritt(0.001); return f.strom.je.solar! / f.licht; };
     const klar = bei(240 * 0.3), sturm = 240 * 1.32;
     expect(bei(sturm) / klar).toBeCloseTo(0.3);
@@ -121,7 +121,7 @@ describe('Wüste und Salz', () => {
     expect(new Fabrik('eis').sturm).toBe(0);
   });
   it('Solarturm steht nur auf Fels und liefert auch nachts', () => {
-    const f = new Fabrik('wueste');
+    const f = mast(new Fabrik('wueste'));
     f.lager.barren = 1000;
     expect(f.hindernis('turm', 20, 11)).toMatch(/Fels/);
     let gebaut = false;

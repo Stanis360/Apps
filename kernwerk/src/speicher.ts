@@ -10,11 +10,11 @@ const VERSION = 1;
 
 export function packe(f: Fabrik): string {
   return JSON.stringify({
-    version: VERSION, id: f.id, system: f.system, lager: f.lager, tiefe: f.tiefe, schaechte: f.schaechte, zeit: f.zeit, kernZeit: f.kernZeit, gebaut: f.gebaut, geliefert: f.geliefert,
+    version: VERSION, masten: true, id: f.id, system: f.system, lager: f.lager, tiefe: f.tiefe, schaechte: f.schaechte, zeit: f.zeit, kernZeit: f.kernZeit, gebaut: f.gebaut, geliefert: f.geliefert,
     forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss,
     gebaeude: f.gebaeude.filter((g) => g.typ !== 'kapsel').map((g) => ({
       typ: g.typ, x: g.x, y: g.y, richtung: g.richtung, waren: g.waren, eingang: g.eingang, ausgang: g.ausgang, fortschritt: g.fortschritt, laeuft: g.laeuft, arbeitet: g.typ === 'frachter' && g.arbeitet ? true : undefined,
-      wahl: g.wahl, rolle: g.rolle, menge: g.menge, schacht: g.schacht, flug: g.flug, ziel: g.ziel,
+      wahl: g.wahl, rolle: g.rolle, menge: g.menge, schacht: g.schacht, ladung: g.ladung, flug: g.flug, ziel: g.ziel,
     })),
   });
 }
@@ -44,7 +44,6 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
     f.neueWerte();
     if (d.forscht && finde(id, d.forscht.key) && istZahl(d.forscht.t)) f.forscht = { key: d.forscht.key, t: d.forscht.t };
     for (const k of Object.keys(d.meilen ?? {})) f.meilen[k] = true;
-    f.ladung = istZahl(d.ladung) ? d.ladung : 0;
     f.glut = d.glut === true && f.w.gluthalten;
     f.nachtGeschafft = d.nachtGeschafft === true;
     f.ueberschuss = istZahl(d.ueberschuss) ? d.ueberschuss : 0;
@@ -67,11 +66,17 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
       if (e.rolle === 'ein' || e.rolle === 'aus') g.rolle = e.rolle;
       if (typeof e.ziel === 'string') g.ziel = e.ziel;
       if (istZahl(e.menge)) g.menge = e.menge;
+      if (e.typ === 'akku' && istZahl(e.ladung)) g.ladung = e.ladung;
       if (e.typ === 'bohrer' && istZahl(e.schacht) && e.schacht < f.schaechte.length && !f.gebaeude.some((o) => o !== g && o.schacht === e.schacht)) g.schacht = e.schacht;
       const fl = e.flug;
       if (e.typ === 'station' && fl && istWare(fl.ware) && [fl.x, fl.y, fl.menge, fl.t, fl.dauer].every(istZahl)) g.flug = { ...fl, da: fl.da === true };
     }
     f.windGebaut = d.windGebaut === true || f.anzahl('wind') > 0;
+    // Früher lag aller Strom in einem Topf. Solche Fabriken bekommen ihre Masten geschenkt.
+    if (d.masten !== true) {
+      if (istZahl(d.ladung)) f.ladung = d.ladung;
+      f.versorge();
+    }
     return f;
   } catch {
     return null;

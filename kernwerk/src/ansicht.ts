@@ -2,7 +2,7 @@ import { GEBAEUDE, PLANETEN } from './daten';
 import type { Typ } from './daten';
 import { maleBoden, maleWege } from './bilder';
 import type { Boden } from './bilder';
-import { TAU, aufBand, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
+import { FARBEN as C, TAU, aufBand, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
 import { FIGUREN, maleDrohne } from './gebaeudebilder';
 import type { Stift } from './figuren';
 import { PUMPEN, felder } from './fabrik';
@@ -40,7 +40,7 @@ export class Kamera {
 /** Teil eines Bauplans, relativ zur Ecke oben links. */
 export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle']; ziel?: string }
 export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
-export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; raster: boolean; uhr: number }
+export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; /** Umkreise aller Strommasten zeigen. */ netz: boolean; raster: boolean; uhr: number }
 
 export class Ansicht {
   private readonly boden: Boden;
@@ -79,6 +79,7 @@ export class Ansicht {
     this.drohnen(x, b.uhr);
     this.licht(x, haeuser, ax, ay, bx - ax, by - ay);
     this.marken(x, haeuser, b.uhr);
+    if (b.netz) this.umkreise(x, b.vorschau.filter((v) => v.typ === 'mast'));
     if (b.gewaehlt) this.rahmen(x, b.gewaehlt, '#fff');
     if (b.abriss) this.rahmen(x, b.abriss, '#ff4a35');
     for (const v of b.vorschau) this.geist(x, v);
@@ -127,7 +128,7 @@ export class Ansicht {
     x.fillStyle = `rgba(25,12,40,${0.12 + 0.24 * this.f.licht})`;
     x.beginPath();
     for (const g of haeuser) {
-      const h = FIGUREN[g.typ as keyof typeof FIGUREN].hoehe, s = GEBAEUDE[g.typ].groesse, schmal = g.typ === 'wind';
+      const h = FIGUREN[g.typ as keyof typeof FIGUREN].hoehe, s = GEBAEUDE[g.typ].groesse, schmal = g.typ === 'wind' || g.typ === 'mast';
       const a = g.x + (schmal ? 0.42 : 0.1), c = g.y + (schmal ? 0.6 : 0.3), w = schmal ? 0.16 : s - 0.2, d = schmal ? 0.12 : s - 0.36, ox = h * sx, oy = h * 0.38;
       const p = ox > 0
         ? [[a, c], [a + w, c], [a + w + ox, c + oy], [a + w + ox, c + d + oy], [a + ox, c + d + oy], [a, c + d]]
@@ -167,6 +168,13 @@ export class Ansicht {
   /** Blinkendes Zeichen über Maschinen, denen Strom ganz fehlt oder deren Ausgang voll ist. */
   private marken(x: Stift, haeuser: Gebaeude[], uhr: number) {
     if (uhr % 1.4 > 0.9) return;
+    for (const g of this.f.ohneNetz) {
+      const a = g.x + 0.14, b = g.y + 0.08;
+      x.fillStyle = C.dark; x.beginPath(); x.arc(a, b, 0.24, 0, TAU); x.fill();
+      x.fillStyle = C.gold; x.beginPath();
+      for (const [u, v] of [[0.05, -0.18], [-0.11, 0.03], [-0.01, 0.03], [-0.05, 0.18], [0.11, -0.04], [0.01, -0.04]]) x.lineTo(a + u, b + v);
+      x.fill();
+    }
     for (const g of haeuser) {
       const z = this.f.zustand(g);
       if (!z.startsWith('Voll') && !z.startsWith('Steht')) continue;
@@ -174,6 +182,21 @@ export class Ansicht {
       x.fillStyle = '#d9421f'; x.beginPath(); x.arc(a, b, 0.2, 0, TAU); x.fill();
       x.fillStyle = '#fff'; rr(x, a - 0.03, b - 0.12, 0.06, 0.14, 0.02); x.fill(); x.fillRect(a - 0.03, b + 0.05, 0.06, 0.06);
     }
+  }
+
+  /** Kreise aller Masten als eine Fläche, dazu Linien zwischen verbundenen Masten. */
+  private umkreise(x: Stift, neu: Vorschau[]) {
+    const { f } = this, r = f.mastWeite + 0.5, alle = [...f.gebaeude.filter((g) => g.typ === 'mast'), ...neu];
+    const kreis = (m: { x: number; y: number }) => { x.moveTo(m.x + 0.5 + r, m.y + 0.5); x.arc(m.x + 0.5, m.y + 0.5, r, 0, TAU); };
+    x.beginPath();
+    alle.forEach(kreis);
+    x.fillStyle = 'rgba(255,205,70,.2)';
+    x.fill();
+    x.strokeStyle = '#fff3c4'; x.lineWidth = 0.07;
+    x.stroke();
+    x.beginPath();
+    alle.forEach((a, i) => alle.slice(i + 1).forEach((b) => { if (f.verbunden(a, b)) { x.moveTo(a.x + 0.5, a.y); x.lineTo(b.x + 0.5, b.y); } }));
+    x.setLineDash([0.25, 0.2]); x.strokeStyle = C.gold; x.lineWidth = 0.09; x.stroke(); x.setLineDash([]);
   }
 
   private rahmen(x: Stift, g: Gebaeude, farbe: string) {
