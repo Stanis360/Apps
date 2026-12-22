@@ -55,6 +55,32 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(0xd9d9e8).fillRect(4, 22, 28, 4);
     });
 
+    // Käferzähmer mit Fühlern am Helm
+    tex('zaehmer', 36, 36, (g) => {
+      g.lineStyle(3, ink).lineBetween(12, 8, 6, 1).lineBetween(24, 8, 30, 1);
+      g.fillStyle(ink).fillCircle(6, 3, 3).fillCircle(30, 3, 3).fillCircle(18, 19, 16);
+      g.fillStyle(0x2fae8c).fillCircle(18, 19, 13);
+      g.fillStyle(ink).fillRoundedRect(9, 11, 18, 9, 4);
+      g.fillStyle(COLORS.visor).fillRoundedRect(11, 13, 14, 5, 2);
+    });
+    // Zahme Käfer schauen nach rechts (Drehung = Laufrichtung); weiß eingefärbt = grün, beim Ruf gelblich
+    const bug = (key: string, s: number) => tex(key, 32 * s, 30 * s, (g) => {
+      g.lineStyle(3 * s, ink);
+      for (const x of [9, 15, 21]) g.lineBetween((x - 2) * s, 2 * s, (x + 2) * s, 28 * s);
+      g.fillStyle(ink).fillEllipse(15 * s, 15 * s, 28 * s, 23 * s);
+      g.fillStyle(0x8dff6a).fillEllipse(14 * s, 15 * s, 22 * s, 17 * s);
+      g.lineStyle(2 * s, ink).lineBetween(4 * s, 15 * s, 18 * s, 15 * s);
+      g.fillStyle(COLORS.white).fillCircle(23 * s, 11 * s, 3 * s).fillCircle(23 * s, 19 * s, 3 * s);
+      g.fillStyle(ink).fillCircle(24 * s, 11 * s, 1.5 * s).fillCircle(24 * s, 19 * s, 1.5 * s);
+    });
+    bug('zahm', 1);
+    bug('zahmGross', 2);
+    tex('ei', 24, 28, (g) => {
+      g.fillStyle(ink).fillEllipse(12, 14, 22, 27);
+      g.fillStyle(0xd9ffc9).fillEllipse(12, 14, 16, 21);
+      g.fillStyle(0x5fbf45).fillCircle(9, 17, 2.5).fillCircle(15, 10, 2).fillCircle(15, 19, 1.5);
+    });
+
     tex('schwaermer', 32, 30, (g) => {
       // Beinchen
       g.lineStyle(3, ink);

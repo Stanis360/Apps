@@ -2,14 +2,14 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Einsatz und Fabrik spielbar und verbunden.** Vier Klassen (Soldat, Ingenieur, Geologe, Tank) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Fünf Klassen (Soldat, Ingenieur, Geologe, Tank und ab der ersten neuen Kolonie der Käferzähmer) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
 
 ## Steuerung
 
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
-| 1 – 4 im Menü | Klasse wählen |
+| 1 – 5 im Menü | Klasse wählen |
 | K im Menü | Skillbaum der gewählten Klasse |
 | S im Menü | Schicht wechseln (sobald Schicht 2 frei ist) |
 | G im Menü | Gefahrenstufe wechseln (ab der zweiten Kolonie) |
@@ -26,6 +26,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Level-up-Karten:** Mindestens eine Karte gehört immer zur eigenen Klasse. Je Klasse gibt es vier weitere Boni und eine **Meisterkarte** (gelber Rand): auf Level 8 liegt sie sicher dabei, danach zufällig, und man kann sie einmal je Einsatz nehmen. Alle Karten und Zahlen: `docs/superpowers/specs/2026-12-22-tiefenkolonie-klassenboni-design.md`.
 - **Klassen-Boni:** Jede Klasse hat zwei Boni ohne Obergrenze (z. B. Kugelhagel, Schwarm, Splittergranate, Dornenpanzer). Gedeckelt sind nur Kugeln pro Schuss (15), Drohnen (12) und Granaten pro Wurf (12).
 - **Tank:** 180 Leben, 30 % Rüstung, langsamer. Heilt immer 2 Leben pro Sekunde (Level-up Koloss +0,5 je Stufe). Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
+- **Käferzähmer:** wird mit der ersten Neugründung gratis frei. Schwache Waffe, dafür zahme Käfer: Start mit 2, Platz für 5 (höchstens 15). Jeder 5. besiegte Gegner lässt ein Ei liegen, das nach 1 s schlüpft, wenn Platz ist. **Ruf (T):** alle Käfer rennen her und machen 3 s doppelten Schaden, alle 10 s. Regeln in `src/logic/bugs.ts`, Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-kaeferzaehmer-design.md`.
 - **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
 - **Töne und Musik:** werden im Browser erzeugt (`src/audio.ts`), ohne Dateien. Drei Musikstücke: Basis, Einsatz, Boss. Lautstärke von Musik und Tönen im Menü oben links; die Einstellung bleibt gespeichert. Gleiche Töne kurz hintereinander werden gebündelt.
 - **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
@@ -86,6 +87,7 @@ npm test         # Spielregeln testen
 npm run smoke    # automatischer Durchlauf im Browser
 npm run smoke:prestige  # kurzer Durchlauf nur für Prestige
 npm run smoke:boni  # Durchlauf nur für die Klassen-Boni
+npm run smoke:zaehmer   # kurzer Durchlauf nur für den Käferzähmer
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/

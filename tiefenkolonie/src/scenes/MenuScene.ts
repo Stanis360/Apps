@@ -5,11 +5,13 @@ import { CLASSES, type ClassId } from '../logic/stats';
 import { COLORS, textStyle } from './style';
 import { freePoints, isLayerUnlocked } from '../logic/skills';
 import { LAYER_IDS, type LayerId } from '../logic/layers';
-import { dangerMult } from '../logic/prestige';
+import { CLASS_FOUNDED, dangerMult, isClassUnlocked } from '../logic/prestige';
 import { host } from './host';
 import { addVolumeSliders } from './volume';
 
-const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank' };
+const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank', zaehmer: 'zaehmer' };
+/** Fünf Klassenkarten nebeneinander. */
+const CARD_W = 238, CARD_H = 196, CARD_GAP = 12;
 
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';
@@ -24,7 +26,9 @@ export class MenuScene extends Phaser.Scene {
   create() {
     audio.music('basis');
     const { width: w, height: h } = this.scale;
-    this.selected = (this.registry.get('lastClass') as ClassId | undefined) ?? 'soldat';
+    // gesperrte gemerkte Klasse (nach Zurücksetzen) fällt auf Soldat zurück
+    const last = (this.registry.get('lastClass') as ClassId | undefined) ?? 'soldat';
+    this.selected = isClassUnlocked(host().prestige, last) ? last : 'soldat';
     this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
     for (let i = 0; i < 26; i++) {
       this.add.image(Phaser.Math.Between(40, w - 40), Phaser.Math.Between(40, h - 40), i % 3 ? 'gem' : 'ore')
@@ -46,17 +50,17 @@ export class MenuScene extends Phaser.Scene {
 
     // Klassenkarten
     this.cards = [];
-    const cw = 290, ch = 190, gap = 16;
+    const cw = CARD_W, ch = CARD_H, gap = CARD_GAP;
     CLASSES.forEach((id, i) => {
       const x = w / 2 + (i - (CLASSES.length - 1) / 2) * (cw + gap);
       const c = this.add.container(x, 330);
       const g = this.add.graphics();
-      const icon = this.add.image(-cw / 2 + 48, 0, CLASS_TEX[id]).setScale(1.8);
-      if (id === 'soldat') icon.setScale(2.2);
-      const key = this.add.text(-cw / 2 + 22, -ch / 2 + 14, `${i + 1}`, textStyle(22, '#ffe14d'));
-      const name = this.add.text(-cw / 2 + 92, -48, T.classes[id].name, textStyle(28)).setOrigin(0, 0.5);
-      const desc = this.add.text(-cw / 2 + 92, 20, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 3, wordWrap: { width: cw - 104 } }).setOrigin(0, 0.5);
-      const pts = this.add.text(cw / 2 - 16, ch / 2 - 14, T.menu.freePoints(freePoints(host().progress, id)), textStyle(15, '#5fd068')).setOrigin(1, 1);
+      const open = isClassUnlocked(host().prestige, id);
+      const icon = this.add.image(-cw / 2 + 40, -46, open ? CLASS_TEX[id] : 'schloss').setScale(open ? 1.5 : 0.9);
+      const key = this.add.text(cw / 2 - 14, -ch / 2 + 10, `${i + 1}`, textStyle(20, '#ffe14d')).setOrigin(1, 0);
+      const name = this.add.text(-cw / 2 + 74, -46, T.classes[id].name, textStyle(id === 'zaehmer' ? 22 : 25)).setOrigin(0, 0.5);
+      const desc = this.add.text(-cw / 2 + 16, -10, T.classes[id].desc, { ...textStyle(15, '#d6c8ff'), lineSpacing: 2, wordWrap: { width: cw - 30 } }).setOrigin(0, 0);
+      const pts = this.add.text(cw / 2 - 14, ch / 2 - 10, open ? T.menu.freePoints(freePoints(host().progress, id)) : T.menu.classLocked(CLASS_FOUNDED[id]!), textStyle(15, open ? '#5fd068' : '#ffe14d')).setOrigin(1, 1);
       c.add([g, icon, key, name, desc, pts]);
       c.setSize(cw, ch).setInteractive({ useHandCursor: true });
       c.on('pointerdown', () => { this.select(id); });
@@ -108,8 +112,11 @@ export class MenuScene extends Phaser.Scene {
     kb.on('keydown-S', (e: KeyboardEvent) => { if (!e.repeat) this.switchLayer(); });
     kb.on('keydown-G', (e: KeyboardEvent) => { if (!e.repeat) this.switchDanger(1); });
     kb.on('keydown-B', (e: KeyboardEvent) => { if (!e.repeat) toBase(); });
-    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
-    const step = (d: number) => this.select(CLASSES[(CLASSES.indexOf(this.selected) + d + CLASSES.length) % CLASSES.length]);
+    ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE'].forEach((k, i) => kb.on(`keydown-${k}`, () => this.select(CLASSES[i])));
+    const step = (d: number) => {
+      const open = CLASSES.filter((c) => isClassUnlocked(host().prestige, c));
+      this.select(open[(open.indexOf(this.selected) + d + open.length) % open.length]);
+    };
     kb.on('keydown-LEFT', () => step(-1));
     kb.on('keydown-RIGHT', () => step(1));
   }
@@ -142,8 +149,9 @@ export class MenuScene extends Phaser.Scene {
   }
 
   private select(id: ClassId) {
+    if (!isClassUnlocked(host().prestige, id)) return;
     this.selected = id;
-    const cw = 290, ch = 190;
+    const cw = CARD_W, ch = CARD_H;
     CLASSES.forEach((cid, i) => {
       const { g, c } = this.cards[i];
       const on = cid === id;

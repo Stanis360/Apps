@@ -66,10 +66,28 @@ export interface PlayerStats {
   /** Mehr Schaden je Gegner in der Nähe. */
   crowdDamage: number;
   ram: number;
+  // Käferzähmer:
+  /** Käfer zu Beginn; über 0 nur beim Käferzähmer. */
+  bugs: number;
+  bugSlots: number;
+  /** Mehr Leben und Schaden der Käfer. */
+  bugPower: number;
+  bugHpMult: number;
+  eggFaster: number;
+  twinEggs: boolean;
+  /** Gebissene nehmen so viel mehr Schaden. */
+  bugAcid: number;
+  bugBlast: number;
+  /** Weniger Schaden am Spieler je Käfer in der Nähe. */
+  bugGuard: number;
+  /** Anteil des Schadens, den nahe Käfer abfangen. */
+  bloodBond: number;
+  callCooldownMult: number;
+  broodMother: boolean;
 }
 
-export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank';
-export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe', 'tank'];
+export type ClassId = 'soldat' | 'ingenieur' | 'geologe' | 'tank' | 'zaehmer';
+export const CLASSES: ClassId[] = ['soldat', 'ingenieur', 'geologe', 'tank', 'zaehmer'];
 
 /** Startwerte je Klasse. */
 export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
@@ -111,6 +129,8 @@ export function baseStats(classId: ClassId = 'soldat'): PlayerStats {
     turretSlow: 0, turretShield: 0, droneDamageMult: 1, turretBlast: 0, turretTwin: false,
     emberDps: 0, oreDamage: 0, oreShield: 0, blastStun: 0, veinBlast: false,
     stomp: 0, killHeal: 0, acidReflect: 0, crowdDamage: 0, ram: 0,
+    bugs: classId === 'zaehmer' ? BALANCE.bugs.start : 0, bugSlots: 0, bugPower: 0, bugHpMult: 1, eggFaster: 0, twinEggs: false,
+    bugAcid: 0, bugBlast: 0, bugGuard: 0, bloodBond: 0, callCooldownMult: 1, broodMother: false,
   };
 }
 

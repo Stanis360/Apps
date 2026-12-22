@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../audio';
 import { T } from '../texts/de';
-import { POWER_COST, STAR_TREE, canBuyStar, canFound, freeStars, isStarOpen, pendingStars, starCost, type StarColumn, type StarId } from '../logic/prestige';
+import { POWER_COST, STAR_TREE, canBuyStar, canFound, classUnlockedBy, freeStars, isStarOpen, pendingStars, starCost, type StarColumn, type StarId } from '../logic/prestige';
 import { COLORS, textStyle } from './style';
 import { host } from './host';
 
@@ -115,6 +115,12 @@ export class StarTreeScene extends Phaser.Scene {
     this.dialog = undefined;
   }
 
+  /** Name der Klasse, die die n-te Neugründung freischaltet. */
+  private newClass(n: number) {
+    const c = classUnlockedBy(n);
+    return c && T.classes[c].name;
+  }
+
   private askFound() {
     const p = host().prestige;
     if (this.dialog || !canFound(p)) return;
@@ -123,14 +129,14 @@ export class StarTreeScene extends Phaser.Scene {
     const g = this.add.graphics();
     g.fillStyle(COLORS.visor).fillRoundedRect(w / 2 - 345, h / 2 - 135, 690, 270, 22);
     g.fillStyle(0x2e1d42).fillRoundedRect(w / 2 - 340, h / 2 - 130, 680, 260, 18);
-    const text = this.add.text(w / 2, h / 2 - 40, T.stars.ask(pendingStars(p), p.founded + 1), { ...textStyle(22), align: 'center', lineSpacing: 6, wordWrap: { width: 630 } }).setOrigin(0.5);
+    const text = this.add.text(w / 2, h / 2 - 40, T.stars.ask(pendingStars(p), p.founded + 1, this.newClass(p.founded + 1)), { ...textStyle(22), align: 'center', lineSpacing: 6, wordWrap: { width: 630 } }).setOrigin(0.5);
     const yes = this.button('yes', w / 2 - 120, h / 2 + 85, T.stars.yes, '#5fd068', () => {
       this.closeDialog();
       const n = host().found();
       if (!n) return;
       audio.play('levelup');
       this.render();
-      this.flash(T.stars.founded(n, host().prestige.founded));
+      this.flash(T.stars.founded(n, host().prestige.founded, this.newClass(host().prestige.founded)));
     });
     const no = this.button('no', w / 2 + 130, h / 2 + 85, T.stars.no, '#d6c8ff', () => this.closeDialog());
     this.dialog = this.add.container(0, 0, [shade, g, text, yes, no]).setDepth(20);

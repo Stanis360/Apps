@@ -23,6 +23,7 @@ export const BALANCE = {
     ingenieur: { fireRateMult: 1, damageMult: 0.75, turretMax: 3, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     geologe: { fireRateMult: 1, damageMult: 0.8, turretMax: 0, mineSpeedMult: 2, oreYieldMult: 1.6, grenades: true, hp: 100, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     tank: { fireRateMult: 1, damageMult: 0.9, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 180, speed: 175, armor: 0.3, mightPerHp: true, regen: 2 },
+    zaehmer: { fireRateMult: 1, damageMult: 0.6, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 90, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
   },
   /** Rüstung höchstens 75 %; Wucht: +1 % Schaden je 5 Leben über 100. */
   armor: { max: 0.75, lowHpThreshold: 0.3 },
@@ -46,6 +47,15 @@ export const BALANCE = {
   acidReflect: { damage: 3 },
   crowd: { radius: 150, max: 10 },
   ram: { cooldownMs: 500, maxPerDashMs: 3000 },
+  /** Käferzähmer. Rudel, Eier, Ruf und Kleine Brutmutter. */
+  bugs: {
+    start: 2, cap: 5, maxCap: 15, killsPerEgg: 5, hatchSec: 1, twinEvery: 4,
+    hp: 30, dps: 16, speed: 190, radius: 12, biteMs: 250, reach: 5,
+    sight: 260, leash: 380, lostRange: 900, decoyRange: 45,
+    guardRange: 130, guardMax: 0.5, acidSec: 3, blastRadius: 70,
+    call: { cooldownSec: 10, sec: 3, damage: 2, speed: 420 },
+    brood: { hp: 600, dps: 80, speed: 150, radius: 26, returnSec: 20 },
+  },
   grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },
   orbitLaser: { radius: 90, damage: 15, hitCooldownMs: 300, speedRadPerSec: 3 },

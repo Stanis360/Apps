@@ -69,6 +69,7 @@ export class HudScene extends Phaser.Scene {
     g.fillStyle(fr >= 1 ? COLORS.visor : 0x6b5a8a);
     g.slice(282, 77, 12, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * fr, false).fillPath();
     this.turretText.setText(T.hud.turrets(run.turretCount(), s.stats.turretMax)).setVisible(s.stats.turretMax > 0);
+    if (run.pack) this.turretText.setText(T.hud.bugs(run.pack.count, run.pack.cap, Math.ceil(run.pack.callIn))).setColor('#8dff6a').setVisible(true);
 
     const boss = run.boss;
     if (boss?.active) {
