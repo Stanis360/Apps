@@ -1,0 +1,27 @@
+{
+  "type": "stadtimglas:city",
+  "ingredients": [
+    {
+      "tag": "c:ingots/iron",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/copper",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/gold",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 4
+    }
+  ],
+  "tier": 2,
+  "work": 240,
+  "result": {
+    "id": "stadtimglas:gearbox",
+    "count": 2
+  }
+}

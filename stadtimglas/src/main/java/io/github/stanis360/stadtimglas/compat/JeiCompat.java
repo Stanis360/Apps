@@ -12,7 +12,9 @@ import java.util.Optional;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.recipe.RecipeType;
@@ -21,7 +23,12 @@ import mezz.jei.api.recipe.transfer.IRecipeTransferHandler;
 import mezz.jei.api.recipe.transfer.IRecipeTransferHandlerHelper;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
+import mezz.jei.api.registration.IRecipeCategoryRegistration;
+import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.runtime.IClickableIngredient;
+import mezz.jei.api.runtime.IIngredientManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -42,19 +49,53 @@ public final class JeiCompat implements IModPlugin {
     }
 
     @Override
+    public void registerCategories(IRecipeCategoryRegistration registration) {
+        registration.addRecipeCategories(new CityCategory(registration.getJeiHelpers().getGuiHelper()));
+    }
+
+    @Override
+    public void registerRecipes(IRecipeRegistration registration) {
+        if (Minecraft.getInstance().level != null) {
+            registration.addRecipes(CityCategory.TYPE, Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(ModContent.CITY_RECIPE.get()));
+        }
+    }
+
+    @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
-        registration.addRecipeCatalyst(ModContent.CITY.toStack(), RecipeTypes.CRAFTING, RecipeTypes.SMELTING);
+        registration.addRecipeCatalyst(ModContent.CITY.toStack(), CityCategory.TYPE, RecipeTypes.CRAFTING, RecipeTypes.SMELTING);
     }
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
         registration.addGhostIngredientHandler(CityScreen.class, new DragToOrder());
+        IIngredientManager items = registration.getJeiHelpers().getIngredientManager();
+        registration.addGuiContainerHandler(CityScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public Optional<IClickableIngredient<?>> getClickableIngredientUnderMouse(CityScreen screen, double x, double y) {
+                ItemStack stack = screen.itemUnderMouse(x, y);
+                return stack == null || stack.isEmpty() ? Optional.empty()
+                        : items.createTypedIngredient(VanillaTypes.ITEM_STACK, stack).map(item -> new UnderMouse(item, new Rect2i((int) x - 8, (int) y - 8, 16, 16)));
+            }
+        });
     }
 
     @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
         registration.addRecipeTransferHandler(new RecipeToOrder<>(RecipeTypes.CRAFTING, registration.getTransferHelper()), RecipeTypes.CRAFTING);
         registration.addRecipeTransferHandler(new RecipeToOrder<>(RecipeTypes.SMELTING, registration.getTransferHelper()), RecipeTypes.SMELTING);
+        registration.addRecipeTransferHandler(new RecipeToOrder<>(CityCategory.TYPE, registration.getTransferHelper()), CityCategory.TYPE);
+    }
+
+    private record UnderMouse(ITypedIngredient<ItemStack> item, Rect2i area) implements IClickableIngredient<ItemStack> {
+        @Override
+        public ITypedIngredient<ItemStack> getTypedIngredient() {
+            return item;
+        }
+
+        @Override
+        public Rect2i getArea() {
+            return area;
+        }
     }
 
     private static final class DragToOrder implements IGhostIngredientHandler<CityScreen> {

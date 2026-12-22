@@ -22,6 +22,8 @@ Grün hinterlegt ist, wofür das Material wohl schon da ist.
 
 Mit **JEI** geht es noch schneller: Bei offenem Reiter „Aufträge“ den Gegenstand aus JEI auf ein Auftragsfeld ziehen. Oder das Rezept ansehen und dort auf **+** drücken, dann baut die Stadt genau nach diesem Rezept.
 
+Auch im Stadtmenü zeigen die JEI-Tasten (R und U) Rezept und Verwendung.
+
 Zwischenschritte erledigen die Leute selbst. Für einen Kolben reichen Stämme, Bruchstein, Eisen und Redstone.
 
 ## Die Stadt ausbauen
@@ -52,6 +54,19 @@ Ruß stört nur Häuser direkt daneben. Am besten kommen Schmelzhütten und Kraf
 
 Was der nächste Ausbau kostet, steht am Knopf „Ausbauen“.
 
+## Teile, die nur die Stadt kann
+
+Diese vier Teile gibt es in keiner Werkbank. Sie stehen beim Aussuchen ganz vorne, mit goldenem Feld.
+
+| Teil | Ab Stufe | Material | Arbeit |
+|---|---|---|---|
+| Winzgetriebe (2 Stück) | Kleinstadt | 4 Eisen, 4 Kupfer, 1 Gold, 4 Redstone | 240 |
+| Winzlinse | Stadt | 4 Glas, 2 Amethyst, 4 Quarz, 1 Diamant | 1.200 |
+| Uhrwerksherz | Großstadt | 4 Winzgetriebe, 2 Winzlinsen, 2 Goldblöcke, 4 Redstone-Blöcke, 8 Smaragde, 1 Uhr | 40.000 |
+| Meisterwerk | Metropole | 16 Uhrwerksherzen, 32 Winzlinsen, 64 Winzgetriebe, 16 Smaragdblöcke, 4 Netherit, 1 Netherstern, 8 Kuchen | 2.000.000 |
+
+An großen Teilen baut die Stadt über längere Zeit. Der Auftrag zeigt den Fortschritt in Prozent, und kleine Aufträge laufen daneben weiter. Ohne ein Pack, das die Teile verwendet, sind sie nur zum Sammeln da.
+
 ## Automatisieren
 
 - Rohre, Trichter und Kabel passen an jede Stelle der Kuppel.
@@ -60,11 +75,30 @@ Was der nächste Ausbau kostet, steht am Knopf „Ausbauen“.
 - Strombedarf: 5 FE/t je Einwohner mit Strom, mal Stufe. Eine große Metropole braucht rund 50.000 FE/t.
 - Baust du die Kuppel ab, bleibt die ganze Stadt im Gegenstand erhalten.
 
+### Applied Energistics 2
+
+Einen **Musterverteiler** direkt an die Kuppel setzen und Muster hineinlegen. Die Stadt baut dann auf Bestellung aus dem ME-Netz und gibt das Ergebnis an den Verteiler zurück. Es gehen Werkbank-Muster und Verarbeitungsmuster, auch für die vier eigenen Teile.
+
+- Der Verteiler aus **Extended AE** geht genauso.
+- Der eigene Verteiler aus **Advanced AE** legt das Material bei Verarbeitungsmustern nur ins Lager. Mit ihm braucht die Stadt einen festen Auftrag, und ein Importbus holt das Ergebnis ab. Einfacher ist der normale Verteiler.
+
 ## Einstellen
 
 Tempo, Hunger, Strom, Wünsche und Handelsreichweite stehen in `config/stadtimglas-server.toml`. Auf schwachen Rechnern hilft `show_life = false` in `config/stadtimglas-client.toml`.
 
 Für Packs: Wünsche liegen in `data/stadtimglas/city_wishes/`, Geschenke in `data/stadtimglas/loot_table/gifts/`. Beides lässt sich per Datenpaket ändern.
+
+Eigene Stadtrezepte gehen auch per Datenpaket oder KubeJS (`event.custom`). `tier` ist die kleinste Stadtstufe von 1 bis 5, `work` die Arbeit:
+
+```json
+{
+  "type": "stadtimglas:city",
+  "ingredients": [{ "tag": "c:ingots/iron", "count": 4 }],
+  "tier": 2,
+  "work": 240,
+  "result": { "id": "stadtimglas:gearbox", "count": 2 }
+}
+```
 
 ## Entwickeln
 

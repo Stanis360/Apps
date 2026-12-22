@@ -1,0 +1,39 @@
+{
+  "type": "stadtimglas:city",
+  "ingredients": [
+    {
+      "item": "stadtimglas:clockwork_heart",
+      "count": 16
+    },
+    {
+      "item": "stadtimglas:lens",
+      "count": 32
+    },
+    {
+      "item": "stadtimglas:gearbox",
+      "count": 64
+    },
+    {
+      "tag": "c:storage_blocks/emerald",
+      "count": 16
+    },
+    {
+      "tag": "c:ingots/netherite",
+      "count": 4
+    },
+    {
+      "tag": "c:nether_stars",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cake",
+      "count": 8
+    }
+  ],
+  "tier": 5,
+  "work": 2000000,
+  "result": {
+    "id": "stadtimglas:masterpiece",
+    "count": 1
+  }
+}

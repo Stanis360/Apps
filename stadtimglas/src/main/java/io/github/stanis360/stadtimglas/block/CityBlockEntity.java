@@ -4,6 +4,7 @@ import io.github.stanis360.stadtimglas.CityConfig;
 import io.github.stanis360.stadtimglas.ModContent;
 import io.github.stanis360.stadtimglas.StadtImGlas;
 import io.github.stanis360.stadtimglas.craft.Cost;
+import io.github.stanis360.stadtimglas.craft.Job;
 import io.github.stanis360.stadtimglas.craft.Order;
 import io.github.stanis360.stadtimglas.craft.Planner;
 import io.github.stanis360.stadtimglas.craft.RecipeIndex;
@@ -59,8 +60,10 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -75,6 +78,8 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     private static final double PANTRY_SHARE = 0.25;
     private static final int LEFTOVER_BATCH = 16;
     private static final int SHOWN_GOODS = 4;
+    /** Was länger als so viele Ticks dauert, ist ein Großprojekt. Es läuft neben den kleinen Aufträgen her. */
+    private static final int PROJECT_TICKS = 100;
 
     private int tier = 1;
     private boolean founded;
@@ -101,6 +106,8 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     private boolean dismantling;
 
     private final List<Order> orders = new ArrayList<>();
+    private final List<Job> jobList = new ArrayList<>();
+    private int jobCount;
     private final List<ItemStack> goods = new ArrayList<>();
     private List<BlockPos> partners = List.of();
     private long made;
@@ -545,18 +552,40 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         double smelting = CityMath.workPerTick(stats.jobs(BuildingType.SMELTER) * perJob, happiness, poweredShare) * speed;
         int craftNeed = CityMath.CRAFT_WORK;
         int smeltNeed = CityMath.SMELT_WORK;
+        int small = 0;
+        int projects = 0;
         for (int i = 0; i < orders.size(); i++) {
             Order order = orders.get((firstOrder + i) % orders.size());
             prepare(order, time);
             if (order.plan == null) {
                 continue;
             }
-            craftNeed = Math.max(craftNeed, order.plan.craftWork() * CityMath.CRAFT_WORK);
-            smeltNeed = Math.max(smeltNeed, order.plan.smeltWork() * CityMath.SMELT_WORK);
+            if (order.plan.craftWork() <= Math.max(20 * CityMath.CRAFT_WORK, crafting * PROJECT_TICKS)) {
+                order.effort = 0;
+                order.progress = 0;
+                craftNeed = Math.max(craftNeed, order.plan.craftWork());
+                small++;
+            } else {
+                order.effort = order.plan.craftWork();
+                projects++;
+            }
+            smeltNeed = Math.max(smeltNeed, order.plan.smeltWork());
         }
         // Ohne Aufträge sammelt sich nur wenig Arbeit an, damit niemand stundenlang vorarbeitet.
         craftWork = Math.min(craftWork + crafting, craftNeed + crafting * 2);
         smeltWork = Math.min(smeltWork + smelting, smeltNeed + smelting * 2);
+        // Netz, Großprojekte und kleine Aufträge teilen sich, was in diesem Tick dazukommt. Wer allein ist, bekommt alles.
+        boolean fromNetwork = !jobList.isEmpty();
+        boolean shared = small + projects > 0;
+        workJobs(shared ? Math.min(craftWork, crafting / 2) : craftWork, shared ? Math.min(smeltWork, smelting / 2) : smeltWork);
+        double forProjects = small > 0 ? Math.min(craftWork, crafting / (fromNetwork ? 4 : 2)) : craftWork;
+        for (Order order : orders) {
+            if (order.plan != null && order.effort > 0) {
+                double share = Math.clamp(order.effort - order.progress, 0, forProjects / projects);
+                order.progress += share;
+                craftWork -= share;
+            }
+        }
         for (int i = 0; i < orders.size(); i++) {
             Order order = orders.get((firstOrder + i) % orders.size());
             if (order.plan != null && execute(order)) {
@@ -564,6 +593,71 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
                 return;
             }
         }
+    }
+
+    /** Aufträge aus einem Netz wie AE2. Das Material dafür ist schon da, es fehlt nur die Arbeit. */
+    private void workJobs(double craftBudget, double smeltBudget) {
+        if (jobList.isEmpty()) {
+            return;
+        }
+        double crafting = craftBudget;
+        double smelting = smeltBudget;
+        for (Iterator<Job> it = jobList.iterator(); it.hasNext(); ) {
+            Job job = it.next();
+            double craft = Math.min(job.craftLeft, crafting);
+            double smelt = Math.min(job.smeltLeft, smelting);
+            job.craftLeft -= craft;
+            job.smeltLeft -= smelt;
+            crafting -= craft;
+            smelting -= smelt;
+            craftWork -= craft;
+            smeltWork -= smelt;
+            if (job.craftLeft <= 1e-6 && job.smeltLeft <= 1e-6 && deliver(job)) {
+                it.remove();
+            }
+        }
+        setChanged();
+    }
+
+    /** Bringt das Fertige zurück. Ist der Auftraggeber weg, kommt es ins Lager. */
+    private boolean deliver(Job job) {
+        if (level == null || !level.isLoaded(job.from)) {
+            return false;
+        }
+        IItemHandler target = level.getCapability(Capabilities.ItemHandler.BLOCK, job.from, job.side);
+        for (int i = job.outputs.size() - 1; i >= 0; i--) {
+            ItemStack stack = job.outputs.get(i);
+            int left = target == null ? stack.getCount() - stock.insert(stack, stack.getCount(), false)
+                    : ItemHandlerHelper.insertItem(target, stack.copy(), false).getCount();
+            made += stack.getCount() - left;
+            if (left == 0) {
+                remember(stack);
+                job.outputs.remove(i);
+            } else {
+                job.outputs.set(i, stack.copyWithCount(left));
+            }
+        }
+        return job.outputs.isEmpty();
+    }
+
+    /** Ob noch ein Auftrag aus einem Netz Platz hat. */
+    public boolean canTakeJob() {
+        return population >= 1 && jobList.size() < CityMath.perBuilding(tier);
+    }
+
+    /** Nimmt eine Arbeit an, wenn es dafür einen Betrieb gibt. */
+    public boolean takeJob(Job job) {
+        if (!canTakeJob() || job.craftLeft > 0 && stats.count(BuildingType.WORKSHOP) == 0 || job.smeltLeft > 0 && stats.count(BuildingType.SMELTER) == 0) {
+            return false;
+        }
+        jobList.add(job);
+        setChanged();
+        return true;
+    }
+
+    /** Wie viele Arbeiten aus einem Netz gerade laufen. */
+    public int jobCount() {
+        return level != null && level.isClientSide ? jobCount : jobList.size();
     }
 
     private int jobs() {
@@ -587,7 +681,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         boolean smelter = stats.count(BuildingType.SMELTER) > 0;
-        Planner planner = new Planner(level, smelter, List.of(stock), kind -> reserved(order, kind));
+        Planner planner = new Planner(level, tier, smelter, List.of(stock), kind -> reserved(order, kind));
         order.plannedVersion = stock.version();
         order.plan = planner.plan(order.target, order.recipe);
         if (order.plan != null) {
@@ -607,8 +701,11 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         order.nextTry = time + order.pause;
         if (RecipeIndex.get(level).of(order.target.getItem()).isEmpty()) {
             order.state = Order.State.NO_RECIPE;
+        } else if (Planner.tierFor(level, order.target.getItem(), order.recipe) > tier) {
+            order.state = Order.State.LOCKED;
+            order.missing = ItemStack.EMPTY;
         } else if (!smelter && (planner.usuallySmelted(order.target, order.recipe)
-                || new Planner(level, true, List.of(stock), kind -> reserved(order, kind)).plan(order.target, order.recipe) != null)) {
+                || new Planner(level, tier, true, List.of(stock), kind -> reserved(order, kind)).plan(order.target, order.recipe) != null)) {
             order.state = Order.State.NO_SMELTER;
             order.missing = ItemStack.EMPTY;
         } else {
@@ -646,11 +743,14 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
     private boolean execute(Order order) {
         Planner.Plan p = order.plan;
         int times = batch(order);
-        if (p.craftWork() > 0) {
-            times = (int) Math.min(times, craftWork / (p.craftWork() * CityMath.CRAFT_WORK));
+        boolean project = order.effort > 0;
+        if (project) {
+            times = order.progress + 1e-6 >= order.effort ? Math.min(times, 1) : 0;
+        } else if (p.craftWork() > 0) {
+            times = (int) Math.min(times, craftWork / p.craftWork());
         }
         if (p.smeltWork() > 0) {
-            times = (int) Math.min(times, smeltWork / (p.smeltWork() * CityMath.SMELT_WORK));
+            times = (int) Math.min(times, smeltWork / p.smeltWork());
         }
         if (times <= 0) {
             return false;
@@ -660,8 +760,12 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
             order.state = Order.State.FULL;
             return false;
         }
-        craftWork -= (double) times * p.craftWork() * CityMath.CRAFT_WORK;
-        smeltWork -= (double) times * p.smeltWork() * CityMath.SMELT_WORK;
+        if (project) {
+            order.progress = 0;
+        } else {
+            craftWork -= (double) times * p.craftWork();
+        }
+        smeltWork -= (double) times * p.smeltWork();
         for (Planner.Amount use : p.uses()) {
             stock.take(stack -> ItemStack.isSameItemSameComponents(stack, use.kind()), use.count() * times);
         }
@@ -806,7 +910,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
             if (order.state != Order.State.MISSING) {
                 continue;
             }
-            Planner.Plan p = new Planner(level, stats.count(BuildingType.SMELTER) > 0, stocks, kind -> 0).plan(order.target, order.recipe);
+            Planner.Plan p = new Planner(level, tier, stats.count(BuildingType.SMELTER) > 0, stocks, kind -> 0).plan(order.target, order.recipe);
             if (p == null) {
                 continue;
             }
@@ -998,7 +1102,8 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         int hash = Objects.hash(lookHash(), (int) population / Math.max(1, tier * tier), goods.size(), partners, hungry);
         if (watched) {
             hash = Objects.hash(hash, stock.version(), (int) population, (int) (happiness * 100), energy, madePerMinute, wish.getItem(),
-                    orders.stream().map(order -> order.state).toList(), eaten.size());
+                    orders.stream().map(order -> order.state).toList(), eaten.size(),
+                    orders.stream().map(order -> order.effort == 0 ? 0 : (int) (order.progress * 100 / order.effort)).toList(), jobList.size());
         }
         if (hash != lastSyncHash) {
             lastSyncHash = hash;
@@ -1043,6 +1148,9 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         ListTag orderTags = new ListTag();
         orders.forEach(order -> orderTags.add(order.save(registries)));
         tag.put("orders", orderTags);
+        ListTag jobTags = new ListTag();
+        jobList.forEach(job -> jobTags.add(job.save(registries)));
+        tag.put("jobs", jobTags);
     }
 
     @Override
@@ -1072,6 +1180,10 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         if (tag.contains("pantry")) {
             pantry.deserializeNBT(registries, tag.getCompound("pantry"));
         }
+        jobList.clear();
+        for (Tag entry : tag.getList("jobs", Tag.TAG_COMPOUND)) {
+            jobList.add(Job.load((CompoundTag) entry, registries));
+        }
         orders.clear();
         for (Tag entry : tag.getList("orders", Tag.TAG_COMPOUND)) {
             Order order = Order.load((CompoundTag) entry, registries);
@@ -1089,6 +1201,7 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         hungry = live.getBoolean("hungry");
         poweredShare = live.getDouble("powered");
         madePerMinute = live.getInt("made");
+        jobCount = live.getInt("jobs");
         goods.clear();
         live.getList("goods", Tag.TAG_COMPOUND).forEach(entry -> goods.add(ItemStack.parseOptional(registries, (CompoundTag) entry)));
         partners = live.getList("partners", Tag.TAG_LONG).stream().map(entry -> BlockPos.of(((LongTag) entry).getAsLong())).toList();
@@ -1102,6 +1215,8 @@ public final class CityBlockEntity extends BlockEntity implements MenuProvider {
         live.putBoolean("hungry", hungry);
         live.putDouble("powered", poweredShare);
         live.putInt("made", madePerMinute);
+        live.putInt("jobs", jobList.size());
+        tag.remove("jobs");
         ListTag goodTags = new ListTag();
         goods.forEach(stack -> goodTags.add(stack.save(registries)));
         live.put("goods", goodTags);

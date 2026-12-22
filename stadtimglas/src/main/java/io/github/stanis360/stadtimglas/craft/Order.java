@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** Ein Auftrag: von diesem Gegenstand soll immer so viel im Lager liegen. */
 public final class Order {
-    public enum State { WAITING, WORKING, DONE, MISSING, NO_RECIPE, NO_SMELTER, NO_WORKSHOP, FULL }
+    public enum State { WAITING, WORKING, DONE, MISSING, NO_RECIPE, NO_SMELTER, NO_WORKSHOP, FULL, LOCKED }
 
     public final ItemStack target;
     public int amount;
@@ -17,6 +17,9 @@ public final class Order {
     public ResourceLocation recipe;
     public State state = State.WAITING;
     public ItemStack missing = ItemStack.EMPTY;
+    /** Schon geleistete Arbeit an einem Großprojekt und die nötige. Bei kleinen Sachen bleibt beides null. */
+    public double progress;
+    public int effort;
 
     /** Nur auf dem Server. */
     @Nullable
@@ -46,6 +49,10 @@ public final class Order {
         if (recipe != null) {
             tag.putString("recipe", recipe.toString());
         }
+        if (effort > 0) {
+            tag.putDouble("progress", progress);
+            tag.putInt("effort", effort);
+        }
         tag.putByte("state", (byte) state.ordinal());
         if (!missing.isEmpty()) {
             tag.put("missing", missing.save(registries));
@@ -64,6 +71,8 @@ public final class Order {
             order.recipe = ResourceLocation.tryParse(tag.getString("recipe"));
         }
         order.state = State.values()[Math.clamp(tag.getByte("state"), 0, State.values().length - 1)];
+        order.progress = tag.getDouble("progress");
+        order.effort = tag.getInt("effort");
         order.missing = ItemStack.parseOptional(registries, tag.getCompound("missing"));
         return order;
     }

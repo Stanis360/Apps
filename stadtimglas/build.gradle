@@ -37,8 +37,9 @@ neoForge {
 }
 
 dependencies {
-    // Nur die Schnittstelle von JEI. Die Mod läuft auch ohne.
+    // Nur die Schnittstellen von JEI und AE2. Die Mod läuft auch ohne beide.
     compileOnly "maven.modrinth:jei:${jei_version}"
+    compileOnly "maven.modrinth:ae2:${ae2_version}"
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

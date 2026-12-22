@@ -1,0 +1,27 @@
+{
+  "type": "stadtimglas:city",
+  "ingredients": [
+    {
+      "tag": "c:glass_blocks",
+      "count": 4
+    },
+    {
+      "tag": "c:gems/amethyst",
+      "count": 2
+    },
+    {
+      "tag": "c:gems/quartz",
+      "count": 4
+    },
+    {
+      "tag": "c:gems/diamond",
+      "count": 1
+    }
+  ],
+  "tier": 3,
+  "work": 1200,
+  "result": {
+    "id": "stadtimglas:lens",
+    "count": 1
+  }
+}

@@ -43,7 +43,7 @@ public final class Planner {
 
     public record Amount(ItemStack kind, int count) {}
 
-    /** Was ein Durchgang verbraucht und ergibt. Der Bonus gilt je Stück rohem Erz, das dabei geschmolzen wird. */
+    /** Was ein Durchgang verbraucht und ergibt, dazu die nötigen Arbeitspunkte. Der Bonus gilt je Stück rohem Erz, das dabei geschmolzen wird. */
     public record Plan(List<Amount> uses, List<Amount> makes, int output, int craftWork, int smeltWork, List<Amount> oreBonus) {}
 
     /**
@@ -56,8 +56,8 @@ public final class Planner {
         final Map<Key, Integer> have;
         final Map<Key, Integer> bonus = new HashMap<>();
         private final List<Change> changes = new ArrayList<>();
-        int crafts;
-        int smelts;
+        int craftWork;
+        int smeltWork;
 
         State(Map<Key, Integer> stock) {
             have = new HashMap<>(stock);
@@ -72,7 +72,7 @@ public final class Planner {
             return changes.size();
         }
 
-        void undo(int mark, int craftsBefore, int smeltsBefore) {
+        void undo(int mark, int craftBefore, int smeltBefore) {
             while (changes.size() > mark) {
                 Change change = changes.removeLast();
                 if (change.before == null) {
@@ -81,8 +81,8 @@ public final class Planner {
                     change.map.put(change.key, change.before);
                 }
             }
-            crafts = craftsBefore;
-            smelts = smeltsBefore;
+            craftWork = craftBefore;
+            smeltWork = smeltBefore;
         }
     }
 
@@ -95,6 +95,7 @@ public final class Planner {
     private final Level level;
     private final RecipeIndex index;
     private final boolean smelter;
+    private final int tier;
     private final Map<Key, Integer> stock = new HashMap<>();
     /** Gemerkte Antworten von {@link #reachable}, je Zahl der erlaubten Zwischenschritte. */
     private final List<Map<Item, Boolean>> reachable = new ArrayList<>();
@@ -106,8 +107,9 @@ public final class Planner {
     private int steps;
 
     /** Reserviert ist, was andere Aufträge behalten wollen. Das sieht der Planer gar nicht erst. */
-    public Planner(Level level, boolean smelter, List<Stock> stocks, ToIntFunction<ItemStack> reserved) {
+    public Planner(Level level, int tier, boolean smelter, List<Stock> stocks, ToIntFunction<ItemStack> reserved) {
         this.level = level;
+        this.tier = tier;
         this.smelter = smelter;
         index = RecipeIndex.get(level);
         for (Stock part : stocks) {
@@ -162,8 +164,12 @@ public final class Planner {
         return answer;
     }
 
+    private boolean usable(RecipeIndex.Source source) {
+        return source.tier() <= tier && (smelter || !source.smelting());
+    }
+
     private boolean reachable(RecipeIndex.Source source, int depth) {
-        if (!smelter && source.smelting()) {
+        if (!usable(source)) {
             return false;
         }
         for (Ingredient ingredient : source.grid()) {
@@ -233,7 +239,7 @@ public final class Planner {
             }
         }
         List<Amount> bonus = done.bonus.entrySet().stream().map(e -> new Amount(e.getKey().stack, e.getValue())).toList();
-        return new Plan(uses, makes, uses.isEmpty() ? 0 : output, done.crafts, done.smelts, bonus);
+        return new Plan(uses, makes, uses.isEmpty() ? 0 : output, done.craftWork, done.smeltWork, bonus);
     }
 
     /** Baut einmal nach diesem Rezept. Klappt es nicht, ist der Zwischenstand danach wieder der alte. */
@@ -243,8 +249,8 @@ public final class Planner {
         }
         steps++;
         int mark = state.mark();
-        int crafts = state.crafts;
-        int smelts = state.smelts;
+        int craftWork = state.craftWork;
+        int smeltWork = state.smeltWork;
         List<ItemStack> inputs = new ArrayList<>(source.grid().size());
         for (Ingredient ingredient : source.grid()) {
             if (ingredient.isEmpty()) {
@@ -256,7 +262,7 @@ public final class Planner {
                 taken = take(ingredient, state);
             }
             if (taken == null) {
-                state.undo(mark, crafts, smelts);
+                state.undo(mark, craftWork, smeltWork);
                 return false;
             }
             inputs.add(taken);
@@ -269,7 +275,7 @@ public final class Planner {
             result = ItemStack.EMPTY;
         }
         if (result.isEmpty() || !(exact ? ItemStack.isSameItemSameComponents(result, target) : result.is(target.getItem()))) {
-            state.undo(mark, crafts, smelts);
+            state.undo(mark, craftWork, smeltWork);
             return false;
         }
         return true;
@@ -289,10 +295,13 @@ public final class Planner {
                 return ItemStack.EMPTY;
             }
             result = cooking.assemble(input, level.registryAccess());
-            state.smelts++;
+            state.smeltWork += source.work();
             if (!result.isEmpty() && (inputs.getFirst().is(Tags.Items.RAW_MATERIALS) || inputs.getFirst().is(Tags.Items.ORES))) {
                 state.add(state.bonus, new Key(result.copyWithCount(1)), result.getCount());
             }
+        } else if (source.cityOnly()) {
+            result = source.result().copy();
+            state.craftWork += source.work();
         } else {
             CraftingRecipe recipe = (CraftingRecipe) source.holder().value();
             CraftingInput input = CraftingInput.of(source.width(), source.height(), inputs);
@@ -306,7 +315,7 @@ public final class Planner {
                     put(state, stack);
                 }
             }
-            state.crafts++;
+            state.craftWork += source.work();
         }
         if (!result.isEmpty()) {
             put(state, result);
@@ -360,7 +369,7 @@ public final class Planner {
         double fewest = Double.MAX_VALUE;
         steps = 0;
         for (RecipeIndex.Source source : index.of(target.getItem())) {
-            if (chosen != null && !source.holder().id().equals(chosen) || source.smelting() && !smelter) {
+            if (chosen != null && !source.holder().id().equals(chosen) || !usable(source)) {
                 continue;
             }
             State state = new State(stock);
@@ -394,6 +403,12 @@ public final class Planner {
     /** Ob das Material für diesen Gegenstand wohl da ist, höchstens über einen Zwischenschritt wie Bretter. Zählt keine Mengen. */
     public boolean seemsPossible(Item item) {
         return reachable(item, 1);
+    }
+
+    /** Die kleinste Stufe, ab der eine Stadt das kann. Null heißt, dass es kein Rezept gibt. */
+    public static int tierFor(Level level, Item item, @Nullable ResourceLocation chosen) {
+        return RecipeIndex.get(level).of(item).stream().filter(source -> chosen == null || source.holder().id().equals(chosen))
+                .mapToInt(RecipeIndex.Source::tier).min().orElse(0);
     }
 
     /** Ob dieser Gegenstand normalerweise aus dem Ofen kommt. */

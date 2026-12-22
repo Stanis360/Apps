@@ -1,7 +1,10 @@
 package io.github.stanis360.stadtimglas.craft;
 
 import com.mojang.logging.LogUtils;
+import io.github.stanis360.stadtimglas.ModContent;
+import io.github.stanis360.stadtimglas.logic.CityMath;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -18,12 +21,30 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 /** Nachschlagewerk: Welche Rezepte ergeben diesen Gegenstand? Wird je Rezeptbuch einmal aufgebaut. */
 public final class RecipeIndex {
     public record Source(RecipeHolder<?> holder, List<Ingredient> grid, int width, int height, ItemStack result) {
         public boolean smelting() {
             return holder.value() instanceof AbstractCookingRecipe;
+        }
+
+        public boolean crafting() {
+            return holder.value() instanceof CraftingRecipe;
+        }
+
+        /** Nur die Stadt kann das, siehe {@link CityRecipe}. */
+        public boolean cityOnly() {
+            return holder.value() instanceof CityRecipe;
+        }
+
+        public int tier() {
+            return holder.value() instanceof CityRecipe recipe ? recipe.tier() : 1;
+        }
+
+        public int work() {
+            return holder.value() instanceof CityRecipe recipe ? recipe.work() : smelting() ? CityMath.SMELT_WORK : CityMath.CRAFT_WORK;
         }
     }
 
@@ -62,6 +83,13 @@ public final class RecipeIndex {
                 add(level, holder, ingredients.subList(0, 1), 1, 1);
             }
         });
+        for (RecipeHolder<CityRecipe> holder : manager.getAllRecipesFor(ModContent.CITY_RECIPE.get())) {
+            List<Ingredient> grid = new ArrayList<>();
+            for (SizedIngredient sized : holder.value().ingredients()) {
+                grid.addAll(Collections.nCopies(sized.count(), sized.ingredient()));
+            }
+            add(level, holder, grid, grid.size(), 1);
+        }
         // Das Rezept der Mod, aus der ein Gegenstand kommt, ist fast immer das naheliegende.
         byResult.forEach((item, sources) -> sources.sort(Comparator
                 .comparing((Source source) -> !isAtHome(source, item))
@@ -112,6 +140,12 @@ public final class RecipeIndex {
 
     public List<Source> of(Item result) {
         return byResult.getOrDefault(result, List.of());
+    }
+
+    /** Alles, was nur eine Stadt herstellen kann, nach Stufe geordnet. */
+    public List<Source> cityOnly() {
+        return byResult.values().stream().flatMap(List::stream).filter(Source::cityOnly)
+                .sorted(Comparator.comparingInt(Source::tier).thenComparing(source -> source.holder().id())).toList();
     }
 
     public Iterable<Item> results() {

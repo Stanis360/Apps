@@ -6,6 +6,7 @@ import io.github.stanis360.stadtimglas.StadtImGlas;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
 import io.github.stanis360.stadtimglas.block.DomeShape;
 import io.github.stanis360.stadtimglas.craft.Cost;
+import io.github.stanis360.stadtimglas.craft.Job;
 import io.github.stanis360.stadtimglas.craft.Order;
 import io.github.stanis360.stadtimglas.craft.Planner;
 import io.github.stanis360.stadtimglas.craft.RecipeIndex;
@@ -60,7 +61,7 @@ public final class CityGameTests {
         return ((BlockItem) stack.getItem()).place(new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack, hit)).consumesAction();
     }
 
-    private static CityBlockEntity newCity(GameTestHelper helper, BlockPos where) {
+    static CityBlockEntity newCity(GameTestHelper helper, BlockPos where) {
         helper.assertTrue(place(helper, ModContent.CITY.toStack(), where), "Stadt lässt sich nicht aufstellen");
         return helper.getBlockEntity(where);
     }
@@ -69,15 +70,15 @@ public final class CityGameTests {
         city.stock().insert(new ItemStack(item), count, false);
     }
 
-    private static int count(CityBlockEntity city, Item item) {
+    static int count(CityBlockEntity city, Item item) {
         return city.stock().count(stack -> stack.is(item));
     }
 
-    private static int lot(CityBlockEntity city) {
+    static int lot(CityBlockEntity city) {
         return CityGrid.lots(city.tier()).stream().filter(lot -> city.building(lot) == null).findFirst().orElseThrow();
     }
 
-    private static void feed(CityBlockEntity city) {
+    static void feed(CityBlockEntity city) {
         city.pantry().setStackInSlot(0, new ItemStack(Items.BREAD, 64));
     }
 
@@ -146,6 +147,87 @@ public final class CityGameTests {
             helper.assertTrue(city.orders().get(2).state == Order.State.NO_RECIPE, "" + city.orders().get(2).state);
             helper.assertTrue(count(city, Items.OAK_LOG) == 8, "Material wurde angebrochen, obwohl etwas fehlt");
             helper.succeed();
+        });
+    }
+
+    /** Teile, die nur die Stadt kann, gibt es erst ab ihrer Stufe. So überspringt niemand etwas. */
+    @GameTest(template = "empty", timeoutTicks = 4000)
+    public static void cityPartsNeedTheirTier(GameTestHelper helper) {
+        CityBlockEntity city = newCity(helper, CORE);
+        city.setPopulation(8);
+        feed(city);
+        put(city, Items.IRON_INGOT, 64);
+        put(city, Items.COPPER_INGOT, 64);
+        put(city, Items.GOLD_INGOT, 64);
+        put(city, Items.REDSTONE, 64);
+        city.setOrder(0, new ItemStack(ModContent.GEARBOX.get()));
+        city.changeAmount(0, false);
+        helper.runAfterDelay(60, () -> {
+            helper.assertTrue(city.orders().getFirst().state == Order.State.LOCKED && count(city, Items.IRON_INGOT) == 64, "" + city.orders().getFirst().state);
+            city.setTier(2);
+            helper.succeedWhen(() -> helper.assertTrue(count(city, ModContent.GEARBOX.get()) >= 4 && count(city, Items.IRON_INGOT) == 56
+                    && count(city, Items.GOLD_INGOT) == 62, "Getriebe: " + count(city, ModContent.GEARBOX.get())));
+        });
+    }
+
+    /** Kein Rezept einer Werkbank darf die Teile der Stadt ergeben, sonst wären sie nichts Besonderes. */
+    @GameTest(template = "empty")
+    public static void cityPartsComeOnlyFromTheCity(GameTestHelper helper) {
+        for (Item part : List.of(ModContent.GEARBOX.get(), ModContent.LENS.get(), ModContent.CLOCKWORK_HEART.get(), ModContent.MASTERPIECE.get())) {
+            List<RecipeIndex.Source> sources = RecipeIndex.get(helper.getLevel()).of(part);
+            helper.assertTrue(!sources.isEmpty() && sources.stream().allMatch(RecipeIndex.Source::cityOnly), "Rezepte für " + part + ": " + sources.size());
+        }
+        helper.succeed();
+    }
+
+    /** Ein Großprojekt läuft neben den kleinen Aufträgen her, und sein Fortschritt übersteht das Speichern. */
+    @GameTest(template = "empty", timeoutTicks = 1200)
+    public static void projectsRunBesideSmallOrders(GameTestHelper helper) {
+        CityBlockEntity city = newCity(helper, CORE);
+        city.setTier(4);
+        city.setPopulation(18);
+        feed(city);
+        for (Item item : new Item[] {ModContent.GEARBOX.get(), ModContent.LENS.get(), Items.GOLD_BLOCK, Items.REDSTONE_BLOCK, Items.EMERALD, Items.CLOCK, Items.OAK_LOG}) {
+            put(city, item, 64);
+        }
+        city.setOrder(0, new ItemStack(ModContent.CLOCKWORK_HEART.get()));
+        city.setOrder(1, new ItemStack(Items.CHEST));
+        helper.runAfterDelay(500, () -> {
+            Order heart = city.orders().getFirst();
+            helper.assertTrue(heart.state == Order.State.WORKING && heart.effort == 40000 && heart.progress > 20, heart.state + " " + heart.progress + "/" + heart.effort);
+            helper.assertTrue(count(city, Items.CHEST) > 0, "Kleine Aufträge bleiben liegen");
+            helper.assertTrue(count(city, ModContent.LENS.get()) == 64, "Material ist zu früh weg");
+            double progress = heart.progress;
+            CityBlockEntity copy = new CityBlockEntity(city.getBlockPos(), city.getBlockState());
+            copy.loadWithComponents(city.saveWithoutMetadata(helper.getLevel().registryAccess()), helper.getLevel().registryAccess());
+            helper.assertTrue(copy.orders().getFirst().progress == progress, "Fortschritt geht beim Speichern verloren");
+            heart.progress = heart.effort;
+            helper.succeedWhen(() -> helper.assertTrue(count(city, ModContent.CLOCKWORK_HEART.get()) == 1 && count(city, ModContent.LENS.get()) == 62, "Herz wird nicht fertig"));
+        });
+    }
+
+    /** Eine Arbeit aus einem Netz geht an den Auftraggeber zurück, auch nach dem Neuladen. Ohne ihn landet sie im Lager. */
+    @GameTest(template = "empty", timeoutTicks = 8000)
+    public static void networkJobsAreDelivered(GameTestHelper helper) {
+        CityBlockEntity city = newCity(helper, CORE);
+        city.setTier(2);
+        city.setPopulation(8);
+        feed(city);
+        BlockPos barrel = new BlockPos(1, 2, 1);
+        helper.setBlock(barrel, Blocks.BARREL);
+        List<ItemStack> needs = List.of(new ItemStack(Items.IRON_INGOT, 8), new ItemStack(Items.COPPER_INGOT, 8), new ItemStack(Items.GOLD_INGOT, 2), new ItemStack(Items.REDSTONE, 8));
+        ItemStack gears = new ItemStack(ModContent.GEARBOX.get(), 4);
+        BlockPos from = helper.absolutePos(barrel);
+        helper.assertTrue(Job.of(helper.getLevel(), 1, needs, gears, from, Direction.UP) == null, "Stufe wird nicht geprüft");
+        helper.assertTrue(Job.of(helper.getLevel(), 2, needs.subList(0, 3), gears, from, Direction.UP) == null, "Fehlendes Material fällt nicht auf");
+        helper.assertTrue(Job.of(helper.getLevel(), 2, needs, gears.copyWithCount(6), from, Direction.UP) == null, "Zu viel Ergebnis fällt nicht auf");
+        Job job = Job.of(helper.getLevel(), 2, needs, gears, from, Direction.UP);
+        helper.assertTrue(job != null && city.takeJob(Job.load(job.save(helper.getLevel().registryAccess()), helper.getLevel().registryAccess())), "Arbeit abgelehnt");
+        helper.assertTrue(city.takeJob(Job.of(helper.getLevel(), 2, needs, gears, helper.absolutePos(barrel.above()), Direction.UP)), "Zweite Arbeit abgelehnt");
+        helper.succeedWhen(() -> {
+            IItemHandler inside = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, from, Direction.UP);
+            helper.assertTrue(inside != null && inside.getStackInSlot(0).is(ModContent.GEARBOX.get()) && inside.getStackInSlot(0).getCount() == 4, "Fass ist leer");
+            helper.assertTrue(count(city, ModContent.GEARBOX.get()) == 4 && city.jobCount() == 0, "Lager bekommt nichts");
         });
     }
 
@@ -305,11 +387,13 @@ public final class CityGameTests {
         }
         buyer.setPopulation(8);
         feed(buyer);
-        put(seller, Items.OAK_LOG, 64);
-        buyer.setOrder(0, new ItemStack(Items.CHEST));
+        // Kirsche hat kein anderer Test, denn auch dessen Städte könnten in Handelsreichweite stehen.
+        put(seller, Items.CHERRY_LOG, 64);
+        buyer.setOrder(0, new ItemStack(Items.CHERRY_PLANKS));
         buyer.changeAmount(0, false);
-        helper.succeedWhen(() -> helper.assertTrue(count(buyer, Items.CHEST) == 4 && buyer.partners().size() == 1 && count(seller, Items.OAK_LOG) < 64,
-                "Truhen: " + count(buyer, Items.CHEST) + ", " + buyer.orders().getFirst().state));
+        helper.succeedWhen(() -> helper.assertTrue(count(buyer, Items.CHERRY_PLANKS) == 4
+                        && buyer.partners().contains(seller.getBlockPos()) && count(seller, Items.CHERRY_LOG) < 64,
+                "Bretter: " + count(buyer, Items.CHERRY_PLANKS) + ", " + buyer.orders().getFirst().state));
     }
 
     /** Zwei Städte wollen dasselbe Material. Eine muss fertig werden, statt dass sie es sich ewig wegnehmen. */
@@ -359,7 +443,7 @@ public final class CityGameTests {
             found = 0;
             for (Item item : index.results()) {
                 long start = System.nanoTime();
-                Planner planner = new Planner(helper.getLevel(), true, List.of(stock), kind -> 0);
+                Planner planner = new Planner(helper.getLevel(), 5, true, List.of(stock), kind -> 0);
                 if (planner.plan(new ItemStack(item), null) != null) {
                     found++;
                 } else {

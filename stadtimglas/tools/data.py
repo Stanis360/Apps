@@ -43,6 +43,85 @@ write(f'data/{MOD}/recipe/city.json', {
     'key': {'G': {'tag': 'c:glass_blocks'}, 'B': {'tag': 'minecraft:beds'}, 'P': {'tag': 'minecraft:planks'}, 'C': {'item': 'minecraft:crafting_table'}},
     'result': {'id': f'{MOD}:city', 'count': 1}})
 
+
+# ---------------------------------------------------------------- Teile, die nur die Stadt kann
+def city_recipe(name, count, tier, work, needs):
+    out = []
+    for part in needs.split(','):
+        item, n = part.split()
+        out.append({'tag' if item[0] == '#' else 'item': item.lstrip('#'), 'count': int(n)})
+    write(f'data/{MOD}/recipe/{name}.json', {
+        'type': f'{MOD}:city', 'ingredients': out, 'tier': tier, 'work': work, 'result': {'id': f'{MOD}:{name}', 'count': count}})
+
+
+city_recipe('gearbox', 2, 2, 240, '#c:ingots/iron 4,#c:ingots/copper 4,#c:ingots/gold 1,#c:dusts/redstone 4')
+city_recipe('lens', 1, 3, 1200, '#c:glass_blocks 4,#c:gems/amethyst 2,#c:gems/quartz 4,#c:gems/diamond 1')
+city_recipe('clockwork_heart', 1, 4, 40000, f'{MOD}:gearbox 4,{MOD}:lens 2,#c:storage_blocks/gold 2,#c:storage_blocks/redstone 4,#c:gems/emerald 8,minecraft:clock 1')
+city_recipe('masterpiece', 1, 5, 2000000, f'{MOD}:clockwork_heart 16,{MOD}:lens 32,{MOD}:gearbox 64,#c:storage_blocks/emerald 16,#c:ingots/netherite 4,#c:nether_stars 1,minecraft:cake 8')
+
+
+GEARS = {
+    10: ['....LL....', '.L.LLLL.M.', '..LMMMMM..', '.LMMMMMMD.', 'LLMM..MMDD', 'LLMM..MMDD', '.LMMMMMMD.', '..MMMMMD..', '.M.DDDD.D.', '....DD....'],
+    8: ['...LL...', '.LLMMMD.', '.LMMMMD.', 'LMM..MMD', 'LMM..MMD', '.LMMMMD.', '.MMMDDD.', '...DD...'],
+    6: ['..LL..', '.LMMD.', 'LM..MD', 'LM..MD', '.MMDD.', '..DD..'],
+}
+
+
+def gear(size, left, top, light, mid, dark):
+    a = np.zeros((16, 16, 4))
+    for y, row in enumerate(GEARS[size]):
+        for x, c in enumerate(row):
+            if c != '.':
+                a[top + y, left + x] = (*h({'L': light, 'M': mid, 'D': dark}[c]), 255)
+    return a
+
+
+def over(a, b):
+    return np.where(b[..., 3:] > 0, b, a)
+
+
+png('item/gearbox', over(gear(8, 7, 7, '#dfe6ec', '#9aa6b2', '#59636f'), gear(10, 0, 0, '#ffe08a', '#d79b3c', '#87551f')))
+lens = np.zeros((16, 16, 4))
+for y in range(16):
+    for x in range(16):
+        d = np.hypot(x - 7.5, y - 6.5)
+        if d < 4.6:
+            lens[y, x] = (*(h('#7fd4f2') * (1 - y / 26) + h('#3a6fc4') * (y / 26)), 235)
+        elif d < 6.4:
+            lens[y, x] = (*h('#ffe08a' if x + y < 11 else '#87551f' if x + y > 17 else '#d79b3c'), 255)
+for x, y in ((5, 4), (6, 4), (5, 5), (4, 6), (7, 3)):
+    lens[y, x] = (*h('#f2fdff'), 255)
+for x, y in ((9, 9), (10, 8)):
+    lens[y, x] = (*h('#a7e6ff'), 255)
+for y in (13, 14, 15):
+    w = {13: 1, 14: 2, 15: 4}[y]
+    lens[y, 8 - w:8 + w] = (*h('#6a3f1a' if y == 15 else '#b9792c'), 255)
+png('item/lens', lens)
+heart = np.zeros((16, 16, 4))
+shape = ['...###...###....', '..#####.#####...', '.#############..', '.#############..', '.#############..', '.#############..',
+         '..###########...', '..###########...', '...#########....', '....#######.....', '.....#####......', '......###.......', '.......#........']
+for y, row in enumerate(shape):
+    for x, c in enumerate(row):
+        if c == '#':
+            rim = y == 0 or x == 0 or shape[y - 1][x] != '#' or row[x - 1] != '#' or row[x + 1] != '#' or y == 12 or shape[y + 1][x] != '#'
+            heart[y + 1, x] = (*h(('#f3a27a' if x + y < 9 else '#6d1f1c') if rim else '#d5523f' if x + y < 12 else '#a93430'), 255)
+heart = over(heart, gear(6, 4, 4, '#ffe9a0', '#e0a63f', '#8a5a20'))
+png('item/clockwork_heart', heart)
+for name in ('gearbox', 'lens', 'clockwork_heart'):
+    write(f'assets/{MOD}/models/item/{name}.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{MOD}:item/{name}'}})
+gold = opaque(noise('#ffdf7a', '#f7c94f', '#e8b13a'))
+gold[::4] = (*h('#fff0ae'), 255)
+png('block/gold', gold)
+write(f'assets/{MOD}/models/item/masterpiece.json', {
+    'parent': 'minecraft:block/block', 'render_type': 'minecraft:translucent',
+    'textures': {**textures, 'gold': TEX + 'gold', 'particle': TEX + 'gold'}, 'elements': [
+        el([4, 0, 4], [12, 1.5, 12], 'metal'), el([3, 1.5, 3], [13, 3, 13], 'oak'), el([3.4, 3, 3.4], [12.6, 3.5, 12.6], 'gold'),
+        el([6.6, 3.5, 6.6], [9.4, 9.5, 9.4], 'gold'), el([7.1, 9.5, 7.1], [8.9, 11, 8.9], 'gold'), el([7.7, 11, 7.7], [8.3, 12.4, 8.3], 'red'),
+        el([4.3, 3.5, 4.6], [6.2, 6, 6.4], 'gold', 'red'), el([9.8, 3.5, 4.4], [11.6, 7, 6.2], 'gold', 'blue'),
+        el([9.8, 3.5, 9.6], [11.7, 5.6, 11.4], 'gold', 'red'), el([4.4, 3.5, 9.6], [6.2, 6.6, 11.4], 'gold', 'blue'),
+        el([3.8, 3.5, 3.8], [12.2, 13.4, 12.2], 'glass')],
+    'display': {'gui': {'rotation': [30, 225, 0], 'translation': [0, .6, 0], 'scale': [.82, .82, .82]}}})
+
 # ---------------------------------------------------------------- Wünsche und Geschenke
 wishes = {
     1: 'torch 16,bread 8,oak_fence 12,ladder 16,flower_pot 4,bookshelf 1,barrel 4,campfire 2,apple 6,white_wool 8,lantern 2,composter 2',
@@ -93,6 +172,14 @@ def t(key, de, en):
 
 G = f'gui.{MOD}.'
 t(f'itemGroup.{MOD}', 'Stadt im Glas', 'City in a Glass')
+for k, de, en, hde, hen in (
+        ('gearbox', 'Winzgetriebe', 'Tiny Gearbox', 'Zahnräder, so fein wie Sandkörner.', 'Gears as fine as grains of sand.'),
+        ('lens', 'Winzlinse', 'Tiny Lens', 'Von Hand geschliffen, von sehr kleiner Hand.', 'Ground by hand, by a very small hand.'),
+        ('clockwork_heart', 'Uhrwerksherz', 'Clockwork Heart', 'Es tickt ganz leise und bleibt nie stehen.', 'It ticks very quietly and never stops.'),
+        ('masterpiece', 'Meisterwerk', 'Masterpiece', 'Das größte Werk der winzigen Leute: ihre Stadt aus Gold, noch viel kleiner als sie selbst.', 'The greatest work of the tiny people: their city in gold, far smaller than themselves.')):
+    t(f'item.{MOD}.{k}', de, en)
+    t(f'item.{MOD}.{k}.hint', hde, hen)
+t(f'item.{MOD}.city_only', 'Stellt nur eine Stadt im Glas her', 'Only made by a City in a Glass')
 t(f'block.{MOD}.city', 'Stadt im Glas', 'City in a Glass')
 t(f'block.{MOD}.dome_part', 'Stadt im Glas', 'City in a Glass')
 t(f'block.{MOD}.city.hint', 'Eine winzige Stadt, die für dich herstellt, was du bestellst. Braucht 3 x 3 Blöcke Platz.', 'A tiny city that makes whatever you order. Needs 3 x 3 blocks of space.')
@@ -149,12 +236,18 @@ for k, de, en, hde, hen in (
         ('working', 'In Arbeit', 'Working', 'Wird gerade hergestellt.', 'Being made right now.'),
         ('done', 'Fertig', 'Done', 'Genug auf Lager. Wird etwas entnommen, machen sie weiter.', 'Enough in stock. They continue when some is taken.'),
         ('missing', 'Es fehlt etwas', 'Missing something', 'Es fehlt: %s', 'Missing: %s'),
-        ('no_recipe', 'Kein Rezept', 'No recipe', 'Dafür gibt es kein Rezept für Werkbank oder Ofen.', 'There is no crafting or smelting recipe for this.'),
+        ('no_recipe', 'Kein Rezept', 'No recipe', 'Dafür gibt es kein Rezept für Werkbank, Ofen oder Stadt.', 'There is no crafting, smelting or city recipe for this.'),
         ('no_smelter', 'Keine Hütte', 'No smelter', 'Dafür braucht die Stadt eine Schmelzhütte.', 'The city needs a smelter for this.'),
         ('no_workshop', 'Keine Werkstatt', 'No workshop', 'Dafür braucht die Stadt eine Werkstatt.', 'The city needs a workshop for this.'),
+        ('locked', 'Stadt zu klein', 'City too small', 'Das kann erst eine größere Stadt: %s', 'Only a bigger city can do this: %s'),
         ('full', 'Lager voll', 'Storage full', 'Im Lager ist kein Fach mehr frei.', 'There is no free slot in storage.')):
     t(G + 'order.' + k, de, en)
     t(G + 'order.' + k + '.hint', hde, hen)
+t(G + 'order.project', 'In Arbeit: %s %%', 'Working: %s%%')
+t(G + 'recipe.tier', 'Ab Stufe: %s', 'From size: %s')
+t(G + 'recipe.category', 'Nur in der Stadt', 'City only')
+t(G + 'recipe.work', '%s Arbeit', '%s work')
+t(G + 'stat.4.jobs', 'Aus dem ME-Netz: %s Aufträge', 'From the ME network: %s jobs')
 t(G + 'order.missing_item', 'Fehlt: %s', 'Needs: %s')
 t(G + 'order.have', 'Auf Lager: %s von %s', 'In stock: %s of %s')
 t(G + 'order.recipe.auto', 'Rezept: automatisch (%s bekannt)', 'Recipe: automatic (%s known)')

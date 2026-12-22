@@ -3,7 +3,10 @@ package io.github.stanis360.stadtimglas;
 import io.github.stanis360.stadtimglas.block.CityBlock;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
 import io.github.stanis360.stadtimglas.block.PartBlock;
+import io.github.stanis360.stadtimglas.craft.CityPart;
+import io.github.stanis360.stadtimglas.craft.CityRecipe;
 import io.github.stanis360.stadtimglas.menu.CityMenu;
+import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -12,6 +15,9 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -41,11 +47,24 @@ public final class ModContent {
             () -> BlockEntityType.Builder.of(CityBlockEntity::new, CITY_BLOCK.get()).build(null));
     public static final Supplier<MenuType<CityMenu>> CITY_MENU = MENUS.register("city", () -> IMenuTypeExtension.create(CityMenu::new));
 
+    private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, StadtImGlas.ID);
+    private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, StadtImGlas.ID);
+    public static final Supplier<RecipeType<CityRecipe>> CITY_RECIPE = RECIPE_TYPES.register("city", id -> RecipeType.simple(id));
+    public static final Supplier<RecipeSerializer<CityRecipe>> CITY_SERIALIZER = SERIALIZERS.register("city", CityRecipe.Serializer::new);
+
+    // Gibt es nur aus der Stadt.
+    public static final DeferredItem<Item> GEARBOX = ITEMS.registerItem("gearbox", CityPart::new, new Item.Properties());
+    public static final DeferredItem<Item> LENS = ITEMS.registerItem("lens", CityPart::new, new Item.Properties());
+    public static final DeferredItem<Item> CLOCKWORK_HEART =
+            ITEMS.registerItem("clockwork_heart", CityPart::new, new Item.Properties().rarity(Rarity.RARE));
+    public static final DeferredItem<Item> MASTERPIECE =
+            ITEMS.registerItem("masterpiece", CityPart::new, new Item.Properties().rarity(Rarity.EPIC).stacksTo(16).fireResistant());
+
     static {
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.stadtimglas"))
                 .icon(() -> CITY.toStack())
-                .displayItems((params, out) -> out.accept(CITY.get()))
+                .displayItems((params, out) -> List.of(CITY, GEARBOX, LENS, CLOCKWORK_HEART, MASTERPIECE).forEach(out::accept))
                 .build());
     }
 
@@ -64,5 +83,7 @@ public final class ModContent {
         ENTITIES.register(bus);
         MENUS.register(bus);
         TABS.register(bus);
+        RECIPE_TYPES.register(bus);
+        SERIALIZERS.register(bus);
     }
 }

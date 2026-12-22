@@ -2,6 +2,7 @@ package io.github.stanis360.stadtimglas.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
+import io.github.stanis360.stadtimglas.craft.CityRecipe;
 import io.github.stanis360.stadtimglas.craft.Cost;
 import io.github.stanis360.stadtimglas.craft.Order;
 import io.github.stanis360.stadtimglas.craft.Planner;
@@ -15,8 +16,10 @@ import io.github.stanis360.stadtimglas.menu.CityMenu;
 import io.github.stanis360.stadtimglas.net.OrderPayload;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -35,7 +38,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 /** Menü mit drei Reitern. Alles ist gezeichnet statt aus einer Textur, darum lässt es sich leicht umbauen. */
@@ -64,6 +69,8 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     private static final int PICK_COLUMNS = 13;
     private static final int PICK_ROWS = 4;
     private static final int POSSIBLE = 0x604FA045;
+    private static final int SPECIAL = 0x80D9B23F;
+    private static final int LOCKED = 0x80A03A30;
     private static final int DEMOLISH = BuildingType.values().length;
 
     private static final int[] COLORS = {0xFFC8553D, 0xFFB98A4F, 0xFF6A5A60, 0xFFD9B23F, 0xFF4FA045, 0xFF9A62C8, 0xFF3FA8C8};
@@ -75,8 +82,8 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     private static int selected;
 
     private final CityBlockEntity city;
-    /** Ein Gegenstand zur Auswahl. Was sich aus dem Lager bauen lässt, steht vorn. */
-    private record Choice(ItemStack stack, String name, boolean possible) {}
+    /** Ein Gegenstand zur Auswahl. Ganz vorn steht, was nur die Stadt kann, dann was sich aus dem Lager bauen lässt. */
+    private record Choice(ItemStack stack, String name, boolean possible, @Nullable RecipeIndex.Source cityOnly) {}
 
     private final List<Choice> allChoices = new ArrayList<>();
     private final List<Choice> choices = new ArrayList<>();
@@ -128,13 +135,22 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
 
     /** In großen Modpacks sind das zehntausende, darum nur einmal beim Öffnen und nicht bei jedem Buchstaben. */
     private void collectChoices() {
-        Planner planner = new Planner(city.getLevel(), city.stats().count(BuildingType.SMELTER) > 0, List.of(city.stock()), kind -> 0);
+        Planner planner = new Planner(city.getLevel(), city.tier(), city.stats().count(BuildingType.SMELTER) > 0, List.of(city.stock()), kind -> 0);
+        RecipeIndex index = RecipeIndex.get(city.getLevel());
+        Map<Item, RecipeIndex.Source> cityOnly = new LinkedHashMap<>();
+        index.cityOnly().forEach(source -> cityOnly.putIfAbsent(source.result().getItem(), source));
         allChoices.clear();
-        for (Item item : RecipeIndex.get(city.getLevel()).results()) {
-            ItemStack stack = new ItemStack(item);
-            allChoices.add(new Choice(stack, stack.getHoverName().getString().toLowerCase(Locale.ROOT), planner.seemsPossible(item)));
+        for (Item item : index.results()) {
+            if (!cityOnly.containsKey(item)) {
+                ItemStack stack = new ItemStack(item);
+                allChoices.add(new Choice(stack, stack.getHoverName().getString().toLowerCase(Locale.ROOT), planner.seemsPossible(item), null));
+            }
         }
         allChoices.sort(Comparator.comparing((Choice choice) -> !choice.possible()).thenComparing(Choice::name));
+        List<Choice> first = new ArrayList<>();
+        cityOnly.forEach((item, source) -> first.add(new Choice(source.result().copyWithCount(1),
+                source.result().getHoverName().getString().toLowerCase(Locale.ROOT), planner.seemsPossible(item), source)));
+        allChoices.addAll(0, first);
     }
 
     private void filter() {
@@ -160,6 +176,12 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             }
         }
         return areas;
+    }
+
+    /** Für JEI: was gerade unter der Maus liegt, damit die Tasten für Rezept und Verwendung auch hier gehen. */
+    @Nullable
+    public ItemStack itemUnderMouse(double x, double y) {
+        return tooltip(new ArrayList<>(), (int) x - leftPos, (int) y - topPos);
     }
 
     public void orderFromJei(int slot, ItemStack target) {
@@ -426,6 +448,8 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             boolean busy = order.state == Order.State.WORKING || order.state == Order.State.WAITING;
             Component state = order.state == Order.State.MISSING && !order.missing.isEmpty()
                     ? Component.translatable("gui.stadtimglas.order.missing_item", order.missing.getHoverName())
+                    : order.state == Order.State.WORKING && order.effort > 0
+                    ? Component.translatable("gui.stadtimglas.order.project", (int) (order.progress * 100 / order.effort))
                     : Component.translatable("gui.stadtimglas.order." + order.state.name().toLowerCase(Locale.ROOT));
             clipped(g, state, x + 22, y + 12, nameWidth + 6, order.state == Order.State.DONE ? GOOD : busy ? GOLD : WARN);
             right(g, Component.literal(amount(order.amount)), x + ORDER_WIDTH - 4, y + 2, TEXT);
@@ -452,7 +476,9 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             int index = scroll * PICK_COLUMNS + i;
             if (index < choices.size()) {
                 Choice choice = choices.get(index);
-                if (choice.possible()) {
+                if (choice.cityOnly() != null) {
+                    g.fill(x, y, x + 16, y + 16, choice.cityOnly().tier() > city.tier() ? LOCKED : SPECIAL);
+                } else if (choice.possible()) {
                     g.fill(x, y, x + 16, y + 16, POSSIBLE);
                 }
                 g.renderItem(choice.stack(), x, y);
@@ -787,12 +813,15 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
                 lines.add(gray("stat.3.use", number(Math.round(Math.min(city.population(), stats.powered()) * CityMath.energyPerCitizen(city.tier())))));
             } else {
                 lines.add(gray("stat." + which + ".hint"));
+                if (which == 4 && city.jobCount() > 0) {
+                    lines.add(gray("stat.4.jobs", city.jobCount()));
+                }
             }
             return null;
         }
         return switch (tab) {
             case CITY -> cityTooltip(lines, mx, my);
-            case ORDERS -> picking >= 0 ? choiceAt(mx, my) >= 0 ? choices.get(choiceAt(mx, my)).stack() : null : orderTooltip(lines, mx, my);
+            case ORDERS -> picking >= 0 ? choiceTooltip(lines, mx, my) : orderTooltip(lines, mx, my);
             case STOCK -> stockTooltip(lines, mx, my);
         };
     }
@@ -826,6 +855,33 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         return null;
     }
 
+    private ItemStack choiceTooltip(List<Component> lines, int mx, int my) {
+        int index = choiceAt(mx, my);
+        if (index < 0) {
+            return null;
+        }
+        if (choices.get(index).cityOnly() != null) {
+            cityRecipeLines(lines, choices.get(index).cityOnly());
+        }
+        return choices.get(index).stack();
+    }
+
+    /** Stufe und Material eines Rezepts, das nur die Stadt kann. */
+    private void cityRecipeLines(List<Component> lines, RecipeIndex.Source source) {
+        lines.add(Component.translatable("gui.stadtimglas.recipe.tier", Component.translatable("gui.stadtimglas.tier." + source.tier()))
+                .withStyle(city.tier() >= source.tier() ? ChatFormatting.GREEN : ChatFormatting.RED));
+        if (source.holder().value() instanceof CityRecipe recipe) {
+            for (SizedIngredient sized : recipe.ingredients()) {
+                ItemStack[] options = sized.ingredient().getItems();
+                if (options.length > 0) {
+                    int have = city.stock().count(sized.ingredient());
+                    lines.add(Component.literal(number(Math.min(have, sized.count())) + "/" + sized.count() + " ").append(options[0].getHoverName())
+                            .withStyle(have >= sized.count() ? ChatFormatting.GREEN : ChatFormatting.RED));
+                }
+            }
+        }
+    }
+
     private ItemStack orderTooltip(List<Component> lines, int mx, int my) {
         for (int i = 0; i <= city.orders().size() && i < CityMath.orderSlots(city.tier()); i++) {
             if (!inside(mx, my, orderX(i), orderY(i), ORDER_WIDTH, ORDER_HEIGHT - 2)) {
@@ -837,14 +893,19 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             }
             Order order = city.orders().get(i);
             lines.add(Component.translatable("gui.stadtimglas.order.have", number(city.stock().count(order.target)), amount(order.amount)).withStyle(ChatFormatting.GOLD));
-            lines.add(Component.translatable("gui.stadtimglas.order." + order.state.name().toLowerCase(Locale.ROOT) + ".hint", order.missing.getHoverName()).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.translatable("gui.stadtimglas.order." + order.state.name().toLowerCase(Locale.ROOT) + ".hint", order.state == Order.State.LOCKED
+                    ? Component.translatable("gui.stadtimglas.tier." + Math.max(1, Planner.tierFor(city.getLevel(), order.target.getItem(), order.recipe)))
+                    : order.missing.getHoverName()).withStyle(ChatFormatting.GRAY));
             List<RecipeIndex.Source> sources = RecipeIndex.get(city.getLevel()).of(order.target.getItem());
             int recipe = -1;
             for (int s = 0; s < sources.size(); s++) {
                 recipe = sources.get(s).holder().id().equals(order.recipe) ? s : recipe;
             }
             lines.add(recipe < 0 ? gray("order.recipe.auto", sources.size()) : gray("order.recipe", recipe + 1, sources.size()));
-            if (recipe >= 0) {
+            RecipeIndex.Source shown = recipe >= 0 ? sources.get(recipe) : sources.isEmpty() ? null : sources.getFirst();
+            if (shown != null && shown.cityOnly()) {
+                cityRecipeLines(lines, shown);
+            } else if (recipe >= 0) {
                 sources.get(recipe).grid().stream().filter(in -> !in.isEmpty() && in.getItems().length > 0)
                         .map(in -> in.getItems()[0].getHoverName().getString()).distinct()
                         .forEach(text -> lines.add(Component.literal(" · " + text).withStyle(ChatFormatting.DARK_GRAY)));
