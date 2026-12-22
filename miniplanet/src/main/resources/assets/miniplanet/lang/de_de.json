@@ -91,7 +91,7 @@
   "item.miniplanet.shell_cooler": "Schalenkühler",
   "item.miniplanet.shell_cooler.hint": "Senkt die Temperatur der Planetenschale um 12 Grad, höchstens 4.",
   "tooltip.miniplanet.anchor_power": "Supernovas: %s | Früchte: %s",
-  "tooltip.miniplanet.keeps_loot": "Enthält noch Beute",
+  "tooltip.miniplanet.keeps_loot": "Der Inhalt bleibt erhalten",
   "tooltip.miniplanet.moon.level": "Stufe %s von %s",
   "tooltip.miniplanet.moon.fed": "Gefressen: %s von %s Masse",
   "tooltip.miniplanet.capsule": "Hitze %s, Druck %s",
@@ -162,5 +162,7 @@
   "advancements.miniplanet.star.title": "Mein eigenes Sonnensystem",
   "advancements.miniplanet.star.description": "Baue eine Sonnenwiege",
   "gui.miniplanet.orbit.status.occupied": "Planet hat schon eine Station",
-  "gui.miniplanet.shell.status.occupied": "Planet hat schon eine Schale"
+  "gui.miniplanet.shell.status.occupied": "Planet hat schon eine Schale",
+  "gui.miniplanet.grown_with": "Planet gewachsen mit",
+  "gui.miniplanet.shell.planet_heat": "Hitze im Planeten: %s"
 }

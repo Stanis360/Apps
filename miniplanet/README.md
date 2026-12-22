@@ -36,6 +36,7 @@ Vorher am besten eine Sicherung der Welt machen.
 - **Wachstum** (bis 8), **Erzader** (bis 8) und **Verdichtung** (bis 5) kommen in die rechten Plätze im Anker.
 - **Bohrlaser Mk1 bis Mk4** im Umkreis von 16 Blöcken um den Anker aufstellen, Kiste direkt daneben. Strom holen sie sich vom Anker.
 - **Glückslinse** (bis 3 pro Laser) und **Schmelzlinse** per Rechtsklick in den Laser setzen. Mit der Schmelzlinse wird taubes Gestein wieder zu Futter. Schleichen und Rechtsklick mit leerer Hand holt die Linsen heraus.
+- Wer den Anker abbaut, lässt auch den Planeten verschwinden. Selbst gebaute Blöcke bleiben stehen.
 - Trichter und Rohre können Futter und Brennstoff in den Anker legen. Komprimierte Blöcke zählen 9-, 81- und 729-fach.
 
 ## Monde und Ring (ab Kernstufe 3)
@@ -54,14 +55,14 @@ Monde fressen überschüssige Masse vom Planeten und wachsen bis Stufe 5. Jede S
 ## Supernova (Kernstufe 5)
 
 1. Planet auswachsen lassen, Hitze und Druck beide auf mindestens 95 stellen.
-2. 1,5 Mio. FE im Anker sammeln und einen **Supernova-Zünder** in den mittleren Einzelplatz legen. Er zündet von selbst.
+2. 1,5 Mio. FE im Anker sammeln (Kohle und Lava reichen, solange der Zünder drin liegt) und einen **Supernova-Zünder** in den mittleren Einzelplatz legen. Er zündet von selbst.
 3. Der Planet fällt zusammen und explodiert. Deine Insel und selbst gebaute Blöcke bleiben heil.
 
 Danach liegt im Anker Beute aus 20.000 Erzblöcken (jede weitere Supernova 10.000 mehr) und mindestens 4 **Sternenreste**. Kiste oder Rohr an den Anker stellen, um alles abzuholen. Der Kern wird dauerhaft 25 % schneller, bis zu achtmal. Das bleibt auch beim Abbauen des Ankers erhalten. Die Monde bringen ab jetzt bessere Beute.
 
 ## Planetenschale: Strom aus dem Planeten
 
-**Schalensteuerung** neben den Anker stellen und bis zu 96 Platten einlegen. Gold ist 5-mal, Diamant 25-mal und Stern 120-mal so stark wie Kupfer. Heiße Planeten liefern bis zu 20-mal so viel wie kalte.
+**Schalensteuerung** neben den Anker stellen und bis zu 96 Platten einlegen. Gold ist 5-mal, Diamant 25-mal und Stern 120-mal so stark wie Kupfer. Heiße Planeten liefern bis zu 20-mal so viel wie kalte. Es zählt die Hitze, mit der die Blöcke gewachsen sind, nicht die aktuelle Reglerstellung.
 
 - **Geschlossen** gibt mehr Strom, versperrt aber den Bohrlasern den Weg. **Offen** ist es umgekehrt.
 - Ab 75 Grad überhitzt die Schale und liefert nur noch die Hälfte. Bis zu 4 **Schalenkühler** helfen.
@@ -74,7 +75,9 @@ Danach liegt im Anker Beute aus 20.000 Erzblöcken (jede weitere Supernova 10.00
 2. **Sonnenwiege** bauen, 26 Blöcke darüber und ringsum viel Platz lassen. Mit 100.000 Masse füttern, dann zündet die Sonne.
 3. Bis zu 6 volle Kapseln einlegen. Die Planeten kreisen sichtbar um die Sonne und liefern Erz, ohne dass ein Block abgebaut werden muss. Jeder braucht dafür 50 Masse pro Sekunde.
 
-Nur hier gibt es auch Erze von Vibranium (Hitze 100, Druck 88) und Unobtainium (88 / 100).
+Nur hier wachsen Erze von Vibranium (Hitze 100, Druck 88) und Unobtainium (88 / 100). Winzige Mengen davon bringt sonst nur der Kristallmond nach einer Supernova.
+
+Die Kapsel merkt sich die Hitze und den Druck, mit denen der Planet **gewachsen** ist. Stell beide Regler also ein, bevor er wächst. Den Wert siehst du, wenn du im Anker-Menü auf den Planeten zeigst.
 
 ## Balance
 

@@ -238,6 +238,10 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
                     lines.add(Component.translatable("gui.miniplanet.map.locked", ore.minTier()).withColor(BORDER));
                 }
             }
+        } else if (anchor.grownCells() > 0 && mouseX >= leftPos + PLANET_X && mouseX < leftPos + PLANET_X + PLANET_SIZE
+                && mouseY >= topPos + PLANET_Y && mouseY < topPos + PLANET_Y + PLANET_SIZE) {
+            lines.add(Component.translatable("gui.miniplanet.grown_with"));
+            lines.add(Component.translatable("gui.miniplanet.map.ore", Math.round(anchor.grownHeat()), Math.round(anchor.grownPressure())).withColor(MUTED));
         } else {
             List<AnchorBlockEntity.Preview> ores = anchor.preview();
             for (int i = 0; i < ores.size(); i++) {

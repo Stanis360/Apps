@@ -2,6 +2,7 @@ package io.github.stanis360.miniplanet.block;
 
 import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.PlanetConfig;
+import io.github.stanis360.miniplanet.data.OreDrops;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -147,7 +148,7 @@ public final class LaserBlockEntity extends BlockEntity implements StoreOwner {
         }
         BlockState state = server.getBlockState(pos);
         boolean melting = melt && state.is(ModContent.FILLER);
-        List<ItemStack> drops = melting ? List.of() : Block.getDrops(state, server, pos, null, null, tool(server));
+        List<ItemStack> drops = melting ? List.of() : OreDrops.of(state, server, pos, tool(server));
         if (!canStore(drops)) {
             setStatus(Status.FULL);
             return false;

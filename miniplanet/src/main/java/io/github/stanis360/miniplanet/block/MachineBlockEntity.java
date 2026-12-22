@@ -76,6 +76,11 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
 
     protected abstract void readState(CompoundTag tag);
 
+    /** Was außer der Beute beim Abbauen erhalten bleibt. */
+    protected void writeKept(CompoundTag tag) {}
+
+    protected void readKept(CompoundTag tag) {}
+
     /** Wert eines Reglers im Menü, 0 bis 100. */
     public void setSlider(int value) {}
 
@@ -187,9 +192,12 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
     @Override
     protected final void collectImplicitComponents(DataComponentMap.Builder components) {
         super.collectImplicitComponents(components);
+        CompoundTag kept = new CompoundTag();
+        writeKept(kept);
         if (level != null && store.total() > 0) {
-            CompoundTag kept = new CompoundTag();
             kept.put("loot", store.save(level.registryAccess()));
+        }
+        if (!kept.isEmpty()) {
             components.set(ModContent.MACHINE_DATA, CustomData.of(kept));
         }
     }
@@ -199,6 +207,7 @@ public abstract class MachineBlockEntity extends BlockEntity implements MenuProv
         super.applyImplicitComponents(components);
         CustomData kept = components.get(ModContent.MACHINE_DATA);
         if (kept != null && level != null) {
+            readKept(kept.copyTag());
             store.load(kept.copyTag(), "loot", level.registryAccess());
         }
     }

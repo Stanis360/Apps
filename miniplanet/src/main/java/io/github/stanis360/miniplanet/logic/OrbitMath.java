@@ -64,12 +64,12 @@ public final class OrbitMath {
     }
 
     /** Temperatur, auf die sich die Schale langsam einpendelt. */
-    public static double shellTargetHeat(double cover, int heat, int coolers) {
+    public static double shellTargetHeat(double cover, double heat, int coolers) {
         return Math.max(0, 110 * cover * heat / 100.0 - 12 * coolers);
     }
 
     /** @param counts Platten je Sorte, von Kupfer bis Stern */
-    public static double shellPower(int[] counts, int closedPercent, int heat, int tier, int nova, boolean overheated) {
+    public static double shellPower(int[] counts, int closedPercent, double heat, int tier, int nova, boolean overheated) {
         double strength = 0;
         int left = SHELL_PLATES;
         // Die besten Platten zählen zuerst.

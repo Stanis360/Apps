@@ -11,7 +11,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Ein Menü für Orbitstation, Schalensteuerung und Sonnenwiege, die sich nur in Plätzen und Anzeige unterscheiden. */
 public final class MachineMenu extends AbstractContainerMenu {
@@ -33,7 +32,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         this.machine = machine;
         this.machineSlots = machine.items().getSlots();
         for (int i = 0; i < machineSlots; i++) {
-            addSlot(new SlotItemHandler(machine.items(), i, slotX(i), MACHINE_Y));
+            addSlot(new MachineSlot(machine.items(), i, slotX(i), MACHINE_Y, machine::setChanged));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {

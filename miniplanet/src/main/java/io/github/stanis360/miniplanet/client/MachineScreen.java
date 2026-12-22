@@ -1,5 +1,6 @@
 package io.github.stanis360.miniplanet.client;
 
+import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
 import io.github.stanis360.miniplanet.block.MachineBlockEntity;
 import io.github.stanis360.miniplanet.block.OrbitBlockEntity;
 import io.github.stanis360.miniplanet.block.ShellBlockEntity;
@@ -134,10 +135,14 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
         bar(g, 20, Component.translatable("gui.miniplanet.shell.power", number(shell.perTick())),
                 shell.energy() / (double) ShellBlockEntity.CAPACITY, 0xFFFFD65C);
         double heat = shell.temperature();
-        bar(g, 37, Component.translatable("gui.miniplanet.shell.heat", (int) heat), heat / 110, hot ? 0xFFE0303A : heat > 50 ? 0xFFFF9A3C : 0xFF4B9CE0);
+        bar(g, 34, Component.translatable("gui.miniplanet.shell.heat", (int) heat), heat / 110, hot ? 0xFFE0303A : heat > 50 ? 0xFFFF9A3C : 0xFF4B9CE0);
         double open = 1 - OrbitMath.shellCover(shell.plates(), shell.closed());
-        bar(g, 54, Component.translatable("gui.miniplanet.shell.open", (int) Math.round(open * 100)), open, 0xFFFF5A3C);
-        status(g, 71, "shell.status." + shell.status(), shell.status() == ShellBlockEntity.Status.RUNNING);
+        bar(g, 48, Component.translatable("gui.miniplanet.shell.open", (int) Math.round(open * 100)), open, 0xFFFF5A3C);
+        if (shell.getLevel() != null && shell.anchorPos() != null
+                && shell.getLevel().getBlockEntity(shell.anchorPos()) instanceof AnchorBlockEntity anchor) {
+            line(g, 63, Component.translatable("gui.miniplanet.shell.planet_heat", Math.round(anchor.grownHeat())), MUTED);
+        }
+        status(g, 73, "shell.status." + shell.status(), shell.status() == ShellBlockEntity.Status.RUNNING);
     }
 
     // ---------------------------------------------------------------- Sonnenwiege

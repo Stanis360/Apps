@@ -7,12 +7,14 @@ import io.github.stanis360.miniplanet.block.LaserTier;
 import io.github.stanis360.miniplanet.block.OrbitBlockEntity;
 import io.github.stanis360.miniplanet.block.ShellBlockEntity;
 import io.github.stanis360.miniplanet.block.StarBlockEntity;
+import io.github.stanis360.miniplanet.data.OreDrops;
 import io.github.stanis360.miniplanet.data.PlanetOres;
 import io.github.stanis360.miniplanet.item.MoonData;
 import io.github.stanis360.miniplanet.item.MoonItem;
 import io.github.stanis360.miniplanet.item.MoonType;
 import io.github.stanis360.miniplanet.item.PlanetData;
 import io.github.stanis360.miniplanet.item.UpgradeType;
+import io.github.stanis360.miniplanet.menu.AnchorMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -338,6 +340,127 @@ public final class PlanetGameTests {
                     "Schalen: " + a.status() + ", " + b.status());
             helper.assertTrue((c.status() == OrbitBlockEntity.Status.OCCUPIED) != (d.status() == OrbitBlockEntity.Status.OCCUPIED),
                     "Stationen: " + c.status() + ", " + d.status());
+            helper.succeed();
+        });
+    }
+
+    // ---------------------------------------------------------------- Fehlerfälle
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void acceleratedNovaPaysOnlyOnce(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 100, 100);
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack());
+        helper.runAfterDelay(25, () -> {
+            // Wie eine Zeitbeschleuniger-Flasche: viele Ticks innerhalb eines einzigen Spieltakts.
+            for (int i = 0; i < 400; i++) {
+                anchor.serverTick();
+            }
+            helper.assertTrue(anchor.nova() == 1, "Nova-Stufe " + anchor.nova());
+            helper.assertTrue(count(anchor.automationItems(), ModContent.STAR_REMNANT.get()) == 4, "Sternenreste mehrfach ausgezahlt");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void blocksBuiltIntoMinedHolesSurviveTheNova(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 100, 100);
+        BlockPos hole = ANCHOR.above(13).east(6);
+        helper.setBlock(hole, Blocks.GOLD_BLOCK);
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack());
+        helper.runAfterDelay(200, () -> {
+            helper.assertTrue(anchor.nova() == 1, "Keine Supernova");
+            helper.assertBlockPresent(Blocks.GOLD_BLOCK, hole);
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void minedPlanetNoLongerCounts(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 100, 100);
+        anchor.takeMass(anchor.mass());
+        BlockPos.betweenClosed(0, 6, 0, 16, 22, 16).forEach(pos -> helper.setBlock(pos, Blocks.AIR));
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack());
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(anchor.grownCells() == 0, "Zählt noch " + anchor.grownCells());
+            helper.assertTrue(!anchor.isNova() && anchor.nova() == 0, "Supernova ohne Planet");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void breakingTheAnchorRemovesThePlanetOnly(GameTestHelper helper) {
+        grownStar(helper, 30, 30);
+        BlockPos own = new BlockPos(1, 8, 1);
+        helper.setBlock(own, Blocks.GOLD_BLOCK);
+        helper.setBlock(ANCHOR, Blocks.AIR);
+        helper.assertTrue(planetBlocks(helper) == 1, "Übrig: " + planetBlocks(helper));
+        helper.assertBlockPresent(Blocks.GOLD_BLOCK, own);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void sliderAloneDoesNotHeatThePlanet(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 10, 10);
+        CompoundTag saved = anchor.saveWithFullMetadata(helper.getLevel().registryAccess());
+        AnchorBlockEntity loaded = (AnchorBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
+                anchor.getBlockPos(), anchor.getBlockState(), saved, helper.getLevel().registryAccess());
+        helper.assertTrue(loaded != null && loaded.grownCells() == anchor.cellCount(), "Zellen beim Laden verloren");
+        anchor.setPower(1, 0);
+        anchor.setSettings(100, 88);
+        helper.assertTrue(Math.round(anchor.grownHeat()) == 10, "Planet hat " + anchor.grownHeat());
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void shiftClickUpdatesTheAnchor(GameTestHelper helper) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 1);
+        anchor.setSettings(35, 26);
+        int slot = AnchorBlockEntity.FIRST_UPGRADE_SLOT + UpgradeType.RICHNESS.ordinal();
+        anchor.items().setStackInSlot(slot, ModContent.RICHNESS.toStack(1));
+        int before = anchor.preview().getFirst().permille();
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.getInventory().setItem(0, ModContent.RICHNESS.toStack(7));
+        AnchorMenu menu = new AnchorMenu(1, player.getInventory(), anchor);
+        menu.quickMoveStack(player, AnchorBlockEntity.SLOTS + 27);
+        helper.assertTrue(anchor.items().getStackInSlot(slot).getCount() == 8, "Upgrades nicht verschoben");
+        helper.assertTrue(anchor.preview().getFirst().permille() > before, "Vorschau veraltet");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void sunSurvivesMoving(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(8, 1, 8);
+        helper.setBlock(pos, ModContent.STAR_CRADLE.get());
+        StarBlockEntity star = helper.getBlockEntity(pos);
+        star.addMass(StarBlockEntity.MASS_CAPACITY);
+        helper.runAfterDelay(30, () -> {
+            ItemStack dropped = Block.getDrops(star.getBlockState(), helper.getLevel(), star.getBlockPos(), star).getFirst();
+            BlockPos other = new BlockPos(1, 1, 1);
+            helper.setBlock(other, ModContent.STAR_CRADLE.get());
+            StarBlockEntity copy = helper.getBlockEntity(other);
+            copy.applyComponentsFromItemStack(dropped);
+            helper.assertTrue(copy.ignition() == 1 && copy.mass() > 0, "Sonne erloschen: " + copy.ignition());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void everyActiveOreDropsSomething(GameTestHelper helper) {
+        for (PlanetOres.Resolved ore : PlanetOres.INSTANCE.all()) {
+            helper.assertTrue(!OreDrops.of(ore.block().defaultBlockState(), helper.getLevel(), helper.absolutePos(ANCHOR),
+                    new ItemStack(Items.NETHERITE_PICKAXE)).isEmpty(), ore.block() + " bringt nichts");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void coalIsEnoughForANova(GameTestHelper helper) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 5);
+        anchor.setSettings(100, 100);
+        anchor.items().setStackInSlot(AnchorBlockEntity.FUEL_SLOT, new ItemStack(Items.COAL_BLOCK, 16));
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack());
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(anchor.energy() >= 1_500_000, "Energie: " + anchor.energy());
             helper.succeed();
         });
     }

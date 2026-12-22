@@ -91,7 +91,7 @@
   "item.miniplanet.shell_cooler": "Shell Cooler",
   "item.miniplanet.shell_cooler.hint": "Lowers the temperature of the planet shell by 12 degrees, up to 4.",
   "tooltip.miniplanet.anchor_power": "Supernovas: %s | Fruits: %s",
-  "tooltip.miniplanet.keeps_loot": "Still contains loot",
+  "tooltip.miniplanet.keeps_loot": "Keeps its contents",
   "tooltip.miniplanet.moon.level": "Level %s of %s",
   "tooltip.miniplanet.moon.fed": "Eaten: %s of %s mass",
   "tooltip.miniplanet.capsule": "Heat %s, pressure %s",
@@ -162,5 +162,7 @@
   "advancements.miniplanet.star.title": "My Own Solar System",
   "advancements.miniplanet.star.description": "Craft a star cradle",
   "gui.miniplanet.orbit.status.occupied": "Planet already has a station",
-  "gui.miniplanet.shell.status.occupied": "Planet already has a shell"
+  "gui.miniplanet.shell.status.occupied": "Planet already has a shell",
+  "gui.miniplanet.grown_with": "Planet grown with",
+  "gui.miniplanet.shell.planet_heat": "Heat in the planet: %s"
 }

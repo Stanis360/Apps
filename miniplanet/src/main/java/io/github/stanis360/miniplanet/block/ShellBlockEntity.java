@@ -110,7 +110,7 @@ public final class ShellBlockEntity extends MachineBlockEntity {
         }
         double cover = OrbitMath.shellCover(plates(), closed);
         anchor.setShellCover(worldPosition, cover, time + 30);
-        temperature += (OrbitMath.shellTargetHeat(cover, anchor.heat(), items.getStackInSlot(COOLER_SLOT).getCount()) - temperature) * 0.08;
+        temperature += (OrbitMath.shellTargetHeat(cover, anchor.grownHeat(), items.getStackInSlot(COOLER_SLOT).getCount()) - temperature) * 0.08;
         setChanged();
         if (plates() == 0) {
             status = Status.NO_PLATES;
@@ -127,7 +127,7 @@ public final class ShellBlockEntity extends MachineBlockEntity {
         // Erst deutlich unter der Grenze wieder normal, sonst springt der Zustand jede Sekunde hin und her.
         boolean overheated = temperature >= OrbitMath.OVERHEAT - (status == Status.OVERHEATED ? 7 : 0);
         status = overheated ? Status.OVERHEATED : Status.RUNNING;
-        double power = OrbitMath.shellPower(plateCounts(), closed, anchor.heat(), anchor.coreTier(), anchor.nova(), overheated);
+        double power = OrbitMath.shellPower(plateCounts(), closed, anchor.grownHeat(), anchor.coreTier(), anchor.nova(), overheated);
         return (int) Math.min(CAPACITY, power * PlanetConfig.SHELL_POWER.get());
     }
 
@@ -185,6 +185,18 @@ public final class ShellBlockEntity extends MachineBlockEntity {
 
     public IEnergyStorage energyOutput() {
         return output;
+    }
+
+    @Override
+    protected void writeKept(CompoundTag tag) {
+        if (energy > 0) {
+            tag.putInt("energy", energy);
+        }
+    }
+
+    @Override
+    protected void readKept(CompoundTag tag) {
+        energy = tag.getInt("energy");
     }
 
     @Override

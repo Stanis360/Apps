@@ -35,6 +35,8 @@ public final class BulkStore implements IItemHandler {
     private final long capacity;
     private final Runnable onChange;
     private long total;
+    /** Wandert weiter, damit eine volle Kiste nicht alle übrigen Gegenstände aufhält. */
+    private int nextEntry;
 
     public BulkStore(long capacity, Runnable onChange) {
         this.capacity = capacity;
@@ -72,8 +74,8 @@ public final class BulkStore implements IItemHandler {
         if (entries.isEmpty()) {
             return;
         }
-        int budget = PUSHES_PER_TICK;
         for (Direction side : Direction.values()) {
+            int budget = PUSHES_PER_TICK;
             BlockPos target = pos.relative(side);
             if (!level.isLoaded(target) || level.getBlockEntity(target) instanceof StoreOwner) {
                 continue;
@@ -82,7 +84,8 @@ public final class BulkStore implements IItemHandler {
             if (handler == null) {
                 continue;
             }
-            for (Entry entry : entries) {
+            for (int i = 0; i < entries.size() && budget > 0; i++) {
+                Entry entry = entries.get((nextEntry + i) % entries.size());
                 while (entry.count > 0 && budget > 0) {
                     budget--;
                     int offered = (int) Math.min(entry.item.getMaxStackSize(), entry.count);
@@ -94,6 +97,7 @@ public final class BulkStore implements IItemHandler {
                 }
             }
         }
+        nextEntry = (nextEntry + PUSHES_PER_TICK / 2 + 1) % entries.size();
     }
 
     private void remove(Entry entry, long amount) {

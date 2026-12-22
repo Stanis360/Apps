@@ -2,6 +2,7 @@ package io.github.stanis360.miniplanet.block;
 
 import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.PlanetConfig;
+import io.github.stanis360.miniplanet.data.OreDrops;
 import io.github.stanis360.miniplanet.data.PlanetOres;
 import io.github.stanis360.miniplanet.item.MoonData;
 import io.github.stanis360.miniplanet.item.MoonItem;
@@ -12,7 +13,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -127,7 +127,7 @@ public final class OrbitBlockEntity extends MachineBlockEntity {
         for (int n = rolls(RING_SLOT, OrbitMath.ringRollsPerSecond(segments, anchor.nova())); n > 0; n--) {
             PlanetOres.Resolved ore = PlanetOres.INSTANCE.rollAny(anchor.coreTier(), server.random);
             if (ore != null) {
-                Block.getDrops(ore.block().defaultBlockState(), server, worldPosition, null).forEach(drop -> store.add(drop, 1));
+                OreDrops.of(ore.block().defaultBlockState(), server, worldPosition, ItemStack.EMPTY).forEach(drop -> store.add(drop, 1));
             }
         }
     }

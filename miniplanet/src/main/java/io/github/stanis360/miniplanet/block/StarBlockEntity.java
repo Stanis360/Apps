@@ -2,6 +2,7 @@ package io.github.stanis360.miniplanet.block;
 
 import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.PlanetConfig;
+import io.github.stanis360.miniplanet.data.OreDrops;
 import io.github.stanis360.miniplanet.data.PlanetOres;
 import io.github.stanis360.miniplanet.item.CapsuleItem;
 import io.github.stanis360.miniplanet.item.PlanetData;
@@ -118,7 +119,7 @@ public final class StarBlockEntity extends MachineBlockEntity {
             int whole = (int) amount;
             fractions.put(share.block(), amount - whole);
             if (whole > 0) {
-                Block.getDrops(share.block().defaultBlockState(), server, worldPosition, null).forEach(drop -> store.add(drop, whole));
+                OreDrops.of(share.block().defaultBlockState(), server, worldPosition, ItemStack.EMPTY).forEach(drop -> store.add(drop, whole));
             }
         }
     }
@@ -149,6 +150,20 @@ public final class StarBlockEntity extends MachineBlockEntity {
 
     public Status status() {
         return status;
+    }
+
+    @Override
+    protected void writeKept(CompoundTag tag) {
+        if (ignition > 0) {
+            tag.putInt("ignition", ignition);
+            tag.putDouble("mass", mass);
+        }
+    }
+
+    @Override
+    protected void readKept(CompoundTag tag) {
+        ignition = tag.getInt("ignition");
+        mass = tag.getDouble("mass");
     }
 
     @Override

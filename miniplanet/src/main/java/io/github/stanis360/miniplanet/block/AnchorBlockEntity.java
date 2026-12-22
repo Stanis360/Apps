@@ -3,6 +3,7 @@ package io.github.stanis360.miniplanet.block;
 import io.github.stanis360.miniplanet.ModContent;
 import io.github.stanis360.miniplanet.PlanetConfig;
 import io.github.stanis360.miniplanet.data.Filler;
+import io.github.stanis360.miniplanet.data.OreDrops;
 import io.github.stanis360.miniplanet.data.PlanetOres;
 import io.github.stanis360.miniplanet.item.CapsuleItem;
 import io.github.stanis360.miniplanet.item.PlanetData;
@@ -12,7 +13,6 @@ import io.github.stanis360.miniplanet.logic.OrbitMath;
 import io.github.stanis360.miniplanet.logic.PlanetMath;
 import io.github.stanis360.miniplanet.logic.PlanetShape;
 import io.github.stanis360.miniplanet.menu.AnchorMenu;
-import java.util.BitSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -68,6 +68,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     private static final long LOOT_CAPACITY = 5_000_000;
     /** So viele Positionen werden höchstens pro Tick auf Lücken geprüft. */
     private static final int SCAN_LIMIT = 256;
+    private static final int CHECKS_PER_TICK = 32;
     private static final int PLACE_FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     public enum Status { GROWING, COMPLETE, NO_MASS, NO_ENERGY, BLOCKED, NOVA }
@@ -88,15 +89,24 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     private int cursor;
     private Status status = Status.NO_MASS;
     /** Welche Zellen der Planet selbst gesetzt hat. Laser rühren nur diese an, nie gebaute Blöcke des Spielers. */
-    private BitSet grown = new BitSet();
+    private final OwnedCells grown = new OwnedCells();
+    private int checkCursor;
+    /** Womit der Planet wirklich gewachsen ist. Die Regler allein machen einen fertigen Planeten weder heiß noch dicht. */
+    private double grownHeat = PlanetMath.FREE_SETTING;
+    private double grownPressure = PlanetMath.FREE_SETTING;
     private List<Preview> preview = List.of();
     private int syncedCells;
     private long syncedLoot;
     private boolean dirtyForClient = true;
     private int nova;
     private int vitality;
-    /** Spielzeit, zu der die laufende Supernova blitzt. 0 heißt: keine. */
-    private long novaFlash;
+    private boolean novaActive;
+    /**
+     * Ticks bis zum Blitz, danach negativ. Zählt nur, wenn der Anker läuft: Verlässt der Spieler die Gegend, geht es
+     * später einfach weiter, statt dass die Beute verfällt.
+     */
+    private int novaTicks;
+    private long syncedAt;
     private OrbitBonus bonus = OrbitBonus.NONE;
     private long bonusUntil;
     private double shellCover;
@@ -240,7 +250,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         loot.tick(server, worldPosition);
         consumeFuel();
         consumeFeed();
-        if (novaFlash > 0) {
+        checkCells(server, CHECKS_PER_TICK);
+        if (novaActive) {
             tickNova(server);
         } else {
             grow(server);
@@ -257,16 +268,19 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     }
 
     private void consumeFuel() {
-        if (energy >= energyCapacity() / 4) {
+        // Mit Zünder wird weiter verfeuert, sonst reichte Kohle nie für die Supernova.
+        int enough = items.getStackInSlot(SPECIAL_SLOT).is(ModContent.NOVA_IGNITER)
+                ? Math.max(energyCapacity() / 4, energyCost(OrbitMath.NOVA_ENERGY)) : energyCapacity() / 4;
+        if (energy >= enough) {
             return;
         }
         ItemStack fuel = items.getStackInSlot(FUEL_SLOT);
-        int gain = fuel.isEmpty() ? 0 : fuel.getBurnTime(null) * FE_PER_BURN_TICK;
+        long gain = fuel.isEmpty() ? 0 : (long) fuel.getBurnTime(null) * FE_PER_BURN_TICK;
         if (gain <= 0) {
             return;
         }
         // Sehr heißer Brennstoff wird auch angenommen, wenn ein Teil verpufft, sonst bliebe er ewig liegen.
-        energy = (int) Math.min(energyCapacity(), (long) energy + gain);
+        energy = (int) Math.min(energyCapacity(), energy + gain);
         ItemStack remainder = fuel.getCraftingRemainingItem();
         if (fuel.getCount() == 1) {
             items.setStackInSlot(FUEL_SLOT, remainder);
@@ -343,8 +357,12 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
 
     private void placeCell(ServerLevel server, int index) {
         BlockPos pos = cellPos(index);
-        server.setBlock(pos, pickBlock(server, index).defaultBlockState(), PLACE_FLAGS);
-        grown.set(index);
+        Block block = pickBlock(server, index);
+        server.setBlock(pos, block.defaultBlockState(), PLACE_FLAGS);
+        double weight = 1.0 / Math.min(grownCells() + 1, Math.max(1, cellCount() / 2));
+        grownHeat += (heat - grownHeat) * weight;
+        grownPressure += (pressure - grownPressure) * weight;
+        grown.set(index, block);
         server.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.4, 0.4, 0.4, 0.01);
     }
 
@@ -376,6 +394,26 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
 
     // ---------------------------------------------------------------- Supernova und Kapsel
 
+    /** Vergisst Zellen, die abgebaut oder vom Spieler überbaut wurden. Läuft reihum, damit es kaum Zeit kostet. */
+    private void checkCells(ServerLevel server, int amount) {
+        for (int i = 0; i < amount; i++) {
+            checkCursor = grown.previous(checkCursor - 1);
+            if (checkCursor < 0) {
+                checkCursor = grown.length();
+                return;
+            }
+            BlockPos pos = cellPos(checkCursor);
+            if (server.isLoaded(pos) && !grown.matches(checkCursor, server.getBlockState(pos))) {
+                grown.clear(checkCursor);
+            }
+        }
+    }
+
+    private void checkAllCells(ServerLevel server) {
+        checkCursor = grown.length();
+        checkCells(server, checkCursor + 1);
+    }
+
     private boolean isGrownEnough() {
         return grownCells() >= cellCount() * OrbitMath.GROWN_ENOUGH;
     }
@@ -383,7 +421,11 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     /** Zündet oder verkapselt von selbst, sobald alles passt. So geht auch das vollautomatisch. */
     private void useSpecialItem(ServerLevel server) {
         ItemStack special = items.getStackInSlot(SPECIAL_SLOT);
-        if (special.isEmpty() || coreTier() < PlanetMath.MAX_TIER || !isGrownEnough()) {
+        if (special.isEmpty() || coreTier() < PlanetMath.MAX_TIER || loot.isFull() || !isGrownEnough()) {
+            return;
+        }
+        checkAllCells(server);
+        if (!isGrownEnough()) {
             return;
         }
         if (special.is(ModContent.NOVA_IGNITER)) {
@@ -391,14 +433,15 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             if (heat >= OrbitMath.NOVA_MIN_SETTING && pressure >= OrbitMath.NOVA_MIN_SETTING && energy >= cost) {
                 energy -= cost;
                 items.extractItem(SPECIAL_SLOT, 1, false);
-                novaFlash = server.getGameTime() + NOVA_COLLAPSE;
+                novaActive = true;
+                novaTicks = NOVA_COLLAPSE;
                 setStatus(Status.NOVA);
                 server.playSound(null, center(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.BLOCKS, 8, 0.6f);
                 setChanged();
             }
         } else if (nova > 0) {
             ItemStack capsule = ModContent.CAPSULE.toStack();
-            capsule.set(ModContent.PLANET_DATA, new PlanetData(heat, pressure, upgrades(UpgradeType.RICHNESS), nova));
+            capsule.set(ModContent.PLANET_DATA, new PlanetData((int) Math.round(grownHeat), (int) Math.round(grownPressure), upgrades(UpgradeType.RICHNESS), nova));
             items.extractItem(SPECIAL_SLOT, 1, false);
             loot.add(capsule, 1);
             removeCells(server, 0);
@@ -408,7 +451,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     }
 
     private void tickNova(ServerLevel server) {
-        long left = novaFlash - server.getGameTime();
+        int left = novaTicks--;
+        setChanged();
         BlockPos center = center();
         if (left > 0) {
             removeCells(server, (int) (cellCount() * Math.min(1.0, left / (double) NOVA_COLLAPSE)));
@@ -427,7 +471,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             refreshPreview();
             setChanged();
         } else if (left < -NOVA_AFTERGLOW) {
-            novaFlash = 0;
+            novaActive = false;
             cursor = 0;
             setStatus(Status.NO_MASS);
             setChanged();
@@ -436,9 +480,12 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
 
     /** Entfernt alle selbst gewachsenen Zellen ab {@code from}, von außen nach innen. */
     private void removeCells(ServerLevel server, int from) {
-        for (int i = grown.length() - 1; i >= from && i >= 0; i = i == 0 ? -1 : grown.previousSetBit(i - 1)) {
+        for (int i = grown.previous(grown.length() - 1); i >= from && i >= 0; i = grown.previous(i - 1)) {
             BlockPos pos = cellPos(i);
-            if (grown.get(i) && server.isLoaded(pos) && !server.getBlockState(pos).hasBlockEntity()) {
+            if (!server.isLoaded(pos)) {
+                continue;
+            }
+            if (grown.matches(i, server.getBlockState(pos))) {
                 server.setBlock(pos, Blocks.AIR.defaultBlockState(), PLACE_FLAGS);
             }
             grown.clear(i);
@@ -446,16 +493,16 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     }
 
     private void giveNovaLoot(ServerLevel server) {
+        loot.add(ModContent.STAR_REMNANT.toStack(OrbitMath.novaRemnants(nova)), 1);
         // Weniger, dafür größere Würfe: Zehntausende einzelne Beutewürfe in einem Tick würden ruckeln.
         int rolls = 1000;
         long each = Math.round(OrbitMath.novaLoot(nova) * PlanetConfig.NOVA_LOOT.get() / rolls);
         for (int i = 0; i < rolls; i++) {
             PlanetOres.Resolved ore = PlanetOres.INSTANCE.rollAny(PlanetMath.MAX_TIER, server.random);
             if (ore != null) {
-                Block.getDrops(ore.block().defaultBlockState(), server, center(), null).forEach(drop -> loot.add(drop, each));
+                OreDrops.of(ore.block().defaultBlockState(), server, center(), ItemStack.EMPTY).forEach(drop -> loot.add(drop, each));
             }
         }
-        loot.add(ModContent.STAR_REMNANT.toStack(OrbitMath.novaRemnants(nova)), 1);
     }
 
     /** Weltenbaum-Früchte und Ähnliches machen den Kern dauerhaft reicher. */
@@ -478,7 +525,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         int span = cellCount() - first;
         for (int attempt = 0; attempt < 24; attempt++) {
             int index = first + server.random.nextInt(span);
-            if (!grown.get(index)) {
+            if (!grown.contains(index)) {
                 continue;
             }
             BlockPos pos = cellPos(index);
@@ -486,9 +533,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
                 continue;
             }
             BlockState state = server.getBlockState(pos);
-            if (state.isAir()) {
+            if (!grown.matches(index, state)) {
                 grown.clear(index);
-            } else if (!state.hasBlockEntity() && state.getDestroySpeed(server, pos) >= 0) {
+            } else if (state.getDestroySpeed(server, pos) >= 0) {
                 return pos;
             }
         }
@@ -599,11 +646,11 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
 
     /** Ticks bis zum Blitz, negativ während des Nachleuchtens. Nur sinnvoll, wenn {@link #isNova()}. */
     public float ticksToFlash(float partialTick) {
-        return level == null ? 0 : novaFlash - level.getGameTime() - partialTick;
+        return level == null ? 0 : novaTicks - (level.getGameTime() - syncedAt) - partialTick;
     }
 
     public boolean isNova() {
-        return novaFlash > 0;
+        return novaActive;
     }
 
     // ---------------------------------------------------------------- Werte
@@ -651,7 +698,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     }
 
     public int grownCells() {
-        return level != null && level.isClientSide ? syncedCells : grown.get(0, cellCount()).cardinality();
+        return level != null && level.isClientSide ? syncedCells : grown.count(cellCount());
     }
 
     public BlockPos center() {
@@ -669,6 +716,15 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
 
     public int pressure() {
         return pressure;
+    }
+
+    /** Hitze, mit der die Blöcke des Planeten im Schnitt gewachsen sind. */
+    public double grownHeat() {
+        return grownHeat;
+    }
+
+    public double grownPressure() {
+        return grownPressure;
     }
 
     public int mass() {
@@ -721,7 +777,21 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         return new AnchorMenu(id, inventory, this);
     }
 
+    /** Nach Änderungen im Menü, die am Inventar vorbeigehen. */
+    public void contentsChanged() {
+        setChanged();
+        refreshPreview();
+    }
+
+    /** Beim Abbauen verschwindet der Planet mit, sonst bliebe er herrenlos am Himmel hängen. */
     public void dropContents() {
+        if (level instanceof ServerLevel server) {
+            if (novaActive && novaTicks >= 0) {
+                Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), ModContent.NOVA_IGNITER.toStack());
+            }
+            novaActive = false;
+            removeCells(server, 0);
+        }
         for (int i = 0; i < SLOTS; i++) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), items.getStackInSlot(i));
         }
@@ -733,7 +803,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (level == null || level.isClientSide) {
             return;
         }
-        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaFlash, loot.total());
+        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaActive ? novaTicks : 0, (int) grownHeat, (int) grownPressure, loot.total());
         if (dirtyForClient || hash != lastSyncHash) {
             dirtyForClient = false;
             lastSyncHash = hash;
@@ -749,7 +819,10 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         tag.putInt("status", status.ordinal());
         tag.putInt("nova", nova);
         tag.putInt("vitality", vitality);
-        tag.putLong("nova_flash", novaFlash);
+        tag.putBoolean("nova_active", novaActive);
+        tag.putInt("nova_ticks", novaTicks);
+        tag.putDouble("grown_heat", grownHeat);
+        tag.putDouble("grown_pressure", grownPressure);
         tag.put("items", items.serializeNBT(registries));
     }
 
@@ -759,7 +832,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         saveShared(tag, registries);
         tag.putInt("cursor", cursor);
         tag.putDouble("growth", growthProgress);
-        tag.putLongArray("grown", grown.toLongArray());
+        grown.save(tag);
         tag.put("loot", loot.save(registries));
     }
 
@@ -774,10 +847,14 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         loadItems(tag.getCompound("items"), registries);
         nova = tag.getInt("nova");
         vitality = tag.getInt("vitality");
-        novaFlash = tag.getLong("nova_flash");
+        novaActive = tag.getBoolean("nova_active");
+        novaTicks = tag.getInt("nova_ticks");
+        syncedAt = level == null ? 0 : level.getGameTime();
+        grownHeat = tag.contains("grown_heat") ? tag.getDouble("grown_heat") : heat;
+        grownPressure = tag.contains("grown_pressure") ? tag.getDouble("grown_pressure") : pressure;
         cursor = tag.getInt("cursor");
         growthProgress = tag.getDouble("growth");
-        grown = BitSet.valueOf(tag.getLongArray("grown"));
+        grown.load(tag);
         if (tag.contains("preview")) {
             syncedCells = tag.getInt("cells");
             syncedLoot = tag.getLong("loot_total");

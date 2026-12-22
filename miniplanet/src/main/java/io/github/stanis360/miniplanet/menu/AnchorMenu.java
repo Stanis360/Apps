@@ -15,7 +15,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.items.SlotItemHandler;
 
 public final class AnchorMenu extends AbstractContainerMenu {
     public static final int WIDTH = 212;
@@ -56,7 +55,7 @@ public final class AnchorMenu extends AbstractContainerMenu {
         this.anchor = anchor;
         this.mapOres = mapOres;
         for (int i = 0; i < AnchorBlockEntity.SLOTS; i++) {
-            addSlot(new SlotItemHandler(anchor.items(), i, slotX(i), MACHINE_Y));
+            addSlot(new MachineSlot(anchor.items(), i, slotX(i), MACHINE_Y, anchor::contentsChanged));
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
