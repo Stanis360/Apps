@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "weltenbaum:block/fruit_soot_0"
+    },
+    "age=1": {
+      "model": "weltenbaum:block/fruit_soot_1"
+    },
+    "age=2": {
+      "model": "weltenbaum:block/fruit_soot_2"
+    },
+    "age=3": {
+      "model": "weltenbaum:block/fruit_soot_3"
+    }
+  }
+}

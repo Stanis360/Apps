@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "weltenbaum:world_planks"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:world_slab",
+    "count": 6
+  }
+}

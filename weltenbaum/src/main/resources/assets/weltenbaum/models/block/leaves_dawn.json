@@ -1,0 +1,49 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "weltenbaum:block/leaves_dawn",
+    "leaves": "weltenbaum:block/leaves_dawn",
+    "fluff": "weltenbaum:block/leaves_dawn_fluff"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaves",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#leaves",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#leaves",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#leaves",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#leaves",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#leaves",
+          "cullface": "down"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped"
+}

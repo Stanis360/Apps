@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "tip=false": [
+      {
+        "model": "weltenbaum:block/drape_dawn",
+        "y": 0
+      },
+      {
+        "model": "weltenbaum:block/drape_dawn",
+        "y": 90
+      },
+      {
+        "model": "weltenbaum:block/drape_dawn",
+        "y": 180
+      },
+      {
+        "model": "weltenbaum:block/drape_dawn",
+        "y": 270
+      }
+    ],
+    "tip=true": [
+      {
+        "model": "weltenbaum:block/drape_dawn_tip",
+        "y": 0
+      },
+      {
+        "model": "weltenbaum:block/drape_dawn_tip",
+        "y": 90
+      },
+      {
+        "model": "weltenbaum:block/drape_dawn_tip",
+        "y": 180
+      },
+      {
+        "model": "weltenbaum:block/drape_dawn_tip",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "EME",
+    "CEC"
+  ],
+  "key": {
+    "C": {
+      "item": "weltenbaum:fruit_copper"
+    },
+    "E": {
+      "item": "weltenbaum:fruit_iron"
+    },
+    "M": {
+      "item": "weltenbaum:world_log"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:ring_2",
+    "count": 1
+  }
+}

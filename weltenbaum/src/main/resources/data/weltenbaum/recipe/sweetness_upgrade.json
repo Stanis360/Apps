@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SAS",
+    "AFA",
+    "SAS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:sugar"
+    },
+    "A": {
+      "item": "weltenbaum:fruit_amethyst"
+    },
+    "F": {
+      "item": "weltenbaum:fruit_frost"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:sweetness_upgrade",
+    "count": 1
+  }
+}

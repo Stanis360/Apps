@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "EME",
+    "CEC"
+  ],
+  "key": {
+    "C": {
+      "item": "weltenbaum:fruit_ender"
+    },
+    "E": {
+      "item": "weltenbaum:fruit_ancient"
+    },
+    "M": {
+      "item": "weltenbaum:ring_4"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:ring_5",
+    "count": 1
+  }
+}

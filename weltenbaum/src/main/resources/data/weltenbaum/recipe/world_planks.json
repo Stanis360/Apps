@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    [
+      {
+        "item": "weltenbaum:world_log"
+      },
+      {
+        "item": "weltenbaum:world_wood"
+      }
+    ]
+  ],
+  "result": {
+    "id": "weltenbaum:world_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "N",
+    "F",
+    "P"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/iron"
+    },
+    "F": {
+      "item": "weltenbaum:fruit_wild"
+    },
+    "P": {
+      "item": "weltenbaum:world_planks"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:fruit_lantern",
+    "count": 2
+  }
+}

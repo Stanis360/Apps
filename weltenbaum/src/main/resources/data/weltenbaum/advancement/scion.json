@@ -1,0 +1,26 @@
+{
+  "parent": "weltenbaum:root",
+  "display": {
+    "icon": {
+      "id": "weltenbaum:scion_copper"
+    },
+    "title": {
+      "translate": "advancement.weltenbaum.scion"
+    },
+    "description": {
+      "translate": "advancement.weltenbaum.scion.text"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weltenbaum:scion_copper"
+          }
+        ]
+      }
+    }
+  }
+}
