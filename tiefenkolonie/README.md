@@ -2,7 +2,7 @@
 
 Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/superpowers/specs/2026-12-20-tiefenkolonie-design.md`.
 
-**Stand: Einsatz und Fabrik spielbar und verbunden.** Vier Klassen (Soldat, Ingenieur, Geologe, Tank) mit eigenen Boni und Skillbäumen, eine Höhlen-Schicht, Schwärmer, Säure-Spucker und die Brutmutter als Boss.
+**Stand: Einsatz und Fabrik spielbar und verbunden.** Vier Klassen (Soldat, Ingenieur, Geologe, Tank) mit eigenen Boni und Skillbäumen, zwei Schichten mit zufälligen Höhlen, fünf Gegnerarten und zwei Bosse (Brutmutter, Kristallkönigin).
 
 ## Steuerung
 
@@ -11,6 +11,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 | WASD / Pfeiltasten | Bewegen (die Waffe schießt automatisch) |
 | 1 – 4 im Menü | Klasse wählen |
 | K im Menü | Skillbaum der gewählten Klasse |
+| S im Menü | Schicht wechseln (sobald Schicht 2 frei ist) |
 | Leertaste | Dash: kurzer Sprung, dabei unverwundbar (alle 6 Sekunden) |
 | T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
 | 1 / 2 / 3 | Verbesserung beim Level-up wählen |
@@ -23,6 +24,17 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 - **Tank:** 180 Leben, 30 % Rüstung, langsamer. Je 5 Leben über 100 macht er 1 % mehr Schaden. Keine Geschütze, keine Granaten.
 - **Skillbaum:** Je Levelaufstieg im Einsatz 1 Klassen-Erfahrung (bei Tod die Hälfte), je 5 Erfahrung 1 Skillpunkt. 6 Fähigkeiten in 3 Reihen, „Punkte zurückholen“ ist kostenlos. Konzept: `docs/superpowers/specs/2026-12-21-tiefenkolonie-klassen-design.md`.
 - **Boss:** kommt nach 6 Minuten. Mit `?schnell=1` hinter der Adresse schon nach 60 Sekunden.
+
+## Schichten
+
+Jeder Einsatz bekommt eine neue, zufällige Höhle. Regeln: alles verbunden, freier Platz an Start und Aufzug, der Aufzug liegt weit genug weg, keine Gänge mit nur einem Feld Breite. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-schicht2-design.md`.
+
+- **Schicht 1 · Die Höhlen:** Schwärmer, Säure-Spucker, Boss Brutmutter.
+- **Schicht 2 · Die Kristallgrotten:** wird frei, sobald die Brutmutter einmal besiegt ist (gilt für alle Klassen). Größere Höhle mit Kristallsäulen, Gegner mit 1,5-fachem Leben, Schaden und Erfahrung, doppelt so viele.
+  - **Panzerkäfer:** langsam und zäh. Schüsse von vorne (Gewehr, Drohnen, Geschütze) machen nur halben Schaden, also von der Seite oder von hinten treffen. Granaten, Laser, Dornen und Schulterstoß wirken voll.
+  - **Splitterflieger:** Schwärme aus 5–8, fliegen über Wände. Ein blinkendes Warnzeichen am Bildrand zeigt 1 Sekunde vorher, woher sie kommen.
+  - **Boss Kristallkönigin:** lässt alle 8 Sekunden Säulen um dich wachsen (Risse im Boden warnen 1 Sekunde vorher, nach 10 Sekunden zerfallen sie). Alle 5 Sekunden zielt sie mit einer roten Linie und schießt dann einen breiten Strahl: seitlich ausweichen oder dashen.
+  - **Leuchterz:** 2 je abgebauter Ader, 15 von der Königin. Kommt ins Lager und wird später für Module gebraucht.
 
 ## Basis und Fabrik
 
@@ -55,5 +67,7 @@ npm run smoke    # automatischer Durchlauf im Browser
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
 ```
+
+Test-Parameter (nur zusammen mit `?test=1`): `&seed=123` erzeugt eine feste Höhle, `&schicht=2` startet direkt in Schicht 2.
 
 Spielregeln liegen ohne Phaser in `src/logic/` (getestet), die Darstellung in `src/scenes/`, alle Texte in `src/texts/de.ts`.

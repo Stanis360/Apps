@@ -496,6 +496,26 @@ try {
   for (let i = 0; i < 6; i++) { await sleep(500); fps.push(await page.evaluate(() => window.__tk.fps())); }
   console.log(`INFO fps bei ~600 Gegnern: ${fps.map((f) => Math.round(f)).join('/')}`);
 
+  // 18b) Brutmutter-Sieg schaltet Schicht 2 frei
+  await page.evaluate(() => window.__tk.base.clear());
+  await open();
+  await startRun('1');
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  for (let i = 0; i < 160 && (await state()).bossHp <= 0; i++) { await sleep(500); await pickIfLevelUp(); }
+  await page.evaluate(() => window.__tk.killBoss());
+  await page.waitForFunction(() => window.__tk.state().scene === 'result', null, { timeout: 5000 });
+  check((await state()).result.outcome === 'sieg', 'Brutmutter besiegt');
+  check((await page.evaluate(() => window.__tk.progress.state())).bossesBeaten.includes(1), 'Sieg über die Brutmutter gespeichert');
+  await sleep(700); // Ergebnis nimmt Tasten erst nach kurzer Zeit an
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'base', null, { timeout: 3000 });
+  await sleep(200);
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 3000 });
+  await page.keyboard.press('s');
+  await sleep(150);
+  check((await state()).menuLayer === 2, 'Danach wechselt S auf Schicht 2');
+
   // 19) Kristallkönigin: Säulen, Strahl, Sieg schaltet nichts Neues frei, bringt aber Leuchterz
   await page.evaluate(() => window.__tk.base.clear());
   await open('&seed=4242&schicht=2');
