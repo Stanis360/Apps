@@ -2,6 +2,14 @@
   "values": [
     "minecraft:blaze_rod",
     "minecraft:netherite_scrap",
-    "#c:storage_blocks/redstone"
+    "#c:storage_blocks/redstone",
+    {
+      "id": "weltenbaum:fruit_blaze",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:fruit_ancient",
+      "required": false
+    }
   ]
 }

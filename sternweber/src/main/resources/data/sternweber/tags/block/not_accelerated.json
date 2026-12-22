@@ -30,6 +30,18 @@
     {
       "id": "miniplanet:laser_mk4",
       "required": false
+    },
+    {
+      "id": "weltenbaum:root_heart",
+      "required": false
+    },
+    {
+      "id": "stadtimglas:city",
+      "required": false
+    },
+    {
+      "id": "schwarzesloch:hole",
+      "required": false
     }
   ]
 }

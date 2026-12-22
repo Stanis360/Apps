@@ -45,7 +45,7 @@ Es zählt nur, wie die Sterne verbunden sind. Wo sie stehen, ist egal.
 | Violett | Amethyst, Obsidian | Fliegen | Endstein, Enderperlen | Enderperlen, Shulkerschalen | Monster-Spawner | Beute in den Webstuhl |
 | Weiß | Quarz, Eisen, Wolle | Nachtsicht, Schutz | verzaubert | Quarz, Ghasttränen, Nethersterne | Kristalle | hart gegen Untote |
 
-Seltene Köder wie Lohenruten, Enderperlen oder Goldblöcke locken Sterne an, die zwei Größen größer sind. Alle Verwandlungen stehen im Buch: Ring wählen und auf eine Farbe klicken. Bessere Beute der Kronen gibt es ab Stufe 4 und 8.
+Seltene Köder wie Lohenruten, Enderperlen oder Goldblöcke locken Sterne an, die zwei Größen größer sind. Auch Früchte vom Weltenbaum sind Köder, etwa Enderfrüchte für große violette Sterne. Alle Verwandlungen stehen im Buch: Ring wählen und auf eine Farbe klicken. Bessere Beute der Kronen gibt es ab Stufe 4 und 8.
 
 ## Ausbauen
 
@@ -70,7 +70,7 @@ Werte ohne gekaufte Zauberkraft, mit der kleinsten Form.
 | 10 | 5.270 | 9.882 | 113 |
 | 15 | 193.996 | 363.742 | 726 |
 
-Der erste neue Himmel dauert in der Simulation etwa 1 Stunde und 15 Minuten, wenn man ständig optimal kauft, im Spiel eher länger. Sehr hohe Kronen begrenzt am Ende, wie schnell Rohre und Kisten die Ausgabe abnehmen. Eine Sanduhr gibt einer Maschine höchstens 10 zusätzliche Ticks pro Tick und nimmt sich nur wenig Rechenzeit, bei sehr vielen Maschinen wird sie deshalb schwächer. Planet und Sturmkessel aus den anderen Mods beschleunigt sie nicht.
+Der erste neue Himmel dauert in der Simulation etwa 1 Stunde und 15 Minuten, wenn man ständig optimal kauft, im Spiel eher länger. Sehr hohe Kronen begrenzt am Ende, wie schnell Rohre und Kisten die Ausgabe abnehmen. Eine Sanduhr gibt einer Maschine höchstens 10 zusätzliche Ticks pro Tick und nimmt sich nur wenig Rechenzeit, bei sehr vielen Maschinen wird sie deshalb schwächer. Planet, Sturmkessel, Weltenbaum, Stadt im Glas und Schwarzes Loch beschleunigt sie nicht, sie haben ihr eigenes Tempo.
 
 Licht, Tempo, Mengen und Grenzen stehen in `config/sternweber-server.toml`, die Anzeige in `config/sternweber-client.toml`. Für ein Modpack lassen sich per Datenpaket ändern: Köder (`tags/item/bait` und `rich_bait`), Beute (`loot_table/rain`), Verwandlungen (Rezepte vom Typ `sternweber:weaving`) und was die Sanduhr nicht beschleunigt (`tags/block/not_accelerated`).
 

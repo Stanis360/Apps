@@ -161,8 +161,9 @@ tag = lambda path, values: write(f'data/{path}.json', {'values': values})
 m = lambda s: 'minecraft:' + s
 tag('minecraft/tags/block/mineable/axe', [f'{MOD}:star_loom'])
 tag(f'{MOD}/tags/block/not_accelerated', [m('spawner'), m('trial_spawner'), m('moving_piston'), opt(f'{MOD}:star_loom'),
-    # Planet und Sturm haben ein eigenes Tempo, das sonst um ein Vielfaches zu hoch wäre.
-    opt('miniplanet:planet_core'), opt('sturmzucht:kettle'), *(opt(f'miniplanet:laser_mk{i}') for i in range(1, 5))])
+    # Die anderen eigenen Mods haben ein eigenes Tempo, das sonst um ein Vielfaches zu hoch wäre.
+    opt('miniplanet:planet_core'), opt('sturmzucht:kettle'), *(opt(f'miniplanet:laser_mk{i}') for i in range(1, 5)),
+    opt('weltenbaum:root_heart'), opt('stadtimglas:city'), opt('schwarzesloch:hole')])
 tag(f'{MOD}/tags/block/grows', ['#minecraft:crops', '#minecraft:saplings', '#minecraft:cave_vines', *map(m, (
     'sugar_cane', 'cactus', 'bamboo', 'bamboo_sapling', 'nether_wart', 'cocoa', 'sweet_berry_bush', 'melon_stem', 'pumpkin_stem', 'kelp',
     'vine', 'twisting_vines', 'weeping_vines', 'chorus_flower', 'brown_mushroom', 'red_mushroom', 'crimson_fungus', 'warped_fungus', 'grass_block',
@@ -178,6 +179,12 @@ BAIT = dict(
     blue=(['#c:gems/lapis', '#c:gems/prismarine', m('ice'), m('kelp'), '#minecraft:fishes'], [m('heart_of_the_sea'), m('nautilus_shell'), '#c:storage_blocks/lapis', m('blue_ice'), '#c:gems/diamond']),
     violet=(['#c:gems/amethyst', m('chorus_fruit'), m('popped_chorus_fruit'), '#c:obsidians'], ['#c:ender_pearls', m('ender_eye'), m('shulker_shell'), m('echo_shard')]),
     white=(['#c:gems/quartz', m('snowball'), '#c:bones', '#minecraft:wool', '#c:feathers', '#c:ingots/iron'], [m('ghast_tear'), m('phantom_membrane'), m('nether_star'), m('quartz_block')]))
+# Früchte vom Weltenbaum, falls die Mod da ist
+FRUIT = dict(red=(['ember', 'soot', 'copper', 'spark'], ['blaze', 'ancient']), gold=(['gold'], ['dawn']), green=(['wild'], ['emerald']),
+             blue=(['frost'], ['diamond']), violet=(['amethyst'], ['ender']), white=(['iron'], ['star']))
+for color, kinds in FRUIT.items():
+    for values, names in zip(BAIT[color], kinds):
+        values += [opt(f'weltenbaum:fruit_{n}') for n in names]
 for color, (normal, rich) in BAIT.items():
     tag(f'{MOD}/tags/item/bait/{color}', normal)
     tag(f'{MOD}/tags/item/rich_bait/{color}', rich)

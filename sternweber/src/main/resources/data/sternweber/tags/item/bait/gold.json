@@ -4,6 +4,10 @@
     "#c:ingots/gold",
     "#c:raw_materials/gold",
     "minecraft:honeycomb",
-    "#c:crops/wheat"
+    "#c:crops/wheat",
+    {
+      "id": "weltenbaum:fruit_gold",
+      "required": false
+    }
   ]
 }

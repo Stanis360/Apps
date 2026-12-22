@@ -3,6 +3,10 @@
     "minecraft:ghast_tear",
     "minecraft:phantom_membrane",
     "minecraft:nether_star",
-    "minecraft:quartz_block"
+    "minecraft:quartz_block",
+    {
+      "id": "weltenbaum:fruit_star",
+      "required": false
+    }
   ]
 }

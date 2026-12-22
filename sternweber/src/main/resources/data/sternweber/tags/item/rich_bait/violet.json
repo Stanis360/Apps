@@ -3,6 +3,10 @@
     "#c:ender_pearls",
     "minecraft:ender_eye",
     "minecraft:shulker_shell",
-    "minecraft:echo_shard"
+    "minecraft:echo_shard",
+    {
+      "id": "weltenbaum:fruit_ender",
+      "required": false
+    }
   ]
 }

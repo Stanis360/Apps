@@ -3,6 +3,10 @@
     "#c:gems/amethyst",
     "minecraft:chorus_fruit",
     "minecraft:popped_chorus_fruit",
-    "#c:obsidians"
+    "#c:obsidians",
+    {
+      "id": "weltenbaum:fruit_amethyst",
+      "required": false
+    }
   ]
 }

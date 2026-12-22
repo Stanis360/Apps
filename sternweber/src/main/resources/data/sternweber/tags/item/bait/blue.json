@@ -4,6 +4,10 @@
     "#c:gems/prismarine",
     "minecraft:ice",
     "minecraft:kelp",
-    "#minecraft:fishes"
+    "#minecraft:fishes",
+    {
+      "id": "weltenbaum:fruit_frost",
+      "required": false
+    }
   ]
 }

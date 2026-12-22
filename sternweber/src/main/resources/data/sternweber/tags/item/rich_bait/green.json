@@ -2,6 +2,10 @@
   "values": [
     "#c:gems/emerald",
     "minecraft:slime_block",
-    "minecraft:sniffer_egg"
+    "minecraft:sniffer_egg",
+    {
+      "id": "weltenbaum:fruit_emerald",
+      "required": false
+    }
   ]
 }

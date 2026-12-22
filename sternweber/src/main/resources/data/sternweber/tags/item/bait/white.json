@@ -5,6 +5,10 @@
     "#c:bones",
     "#minecraft:wool",
     "#c:feathers",
-    "#c:ingots/iron"
+    "#c:ingots/iron",
+    {
+      "id": "weltenbaum:fruit_iron",
+      "required": false
+    }
   ]
 }
