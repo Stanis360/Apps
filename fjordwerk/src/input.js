@@ -1,7 +1,7 @@
 // Finger, Maus und Tastatur: Kamera bewegen, bauen, abreißen, kopieren.
 import { MAP, BUILDINGS, TREE_RADIUS, DX, DY } from './data.js';
 import { Game } from './sim.js';
-import { idx, inMap, parcelOf } from './world.js';
+import { idx, inMap, parcelOf, WATER } from './world.js';
 
 const DRAG = new Set(['band', 'band2', 'band3', 'band4', 'weg', 'blumen', 'baum']);
 
@@ -51,7 +51,7 @@ export class Input {
         if (L) { const c = {}; list = L.map((o) => { if (!o.skip && !o.why) { const old = g.at(o.x, o.y), k = g.costAt(o.type, o.x, o.y), h = old ? g.costAt(old.type, o.x, o.y) : {}; for (const i in k) c[i] = (c[i] || 0) + k[i] - (h[i] || 0); } return { ...o, ok: !o.why }; }); this.info = { cost: c, why: L.find((o) => o.why)?.why, n: L.length }; }
         area = BUILDINGS[t.type].deco && this.hover ? this.area(t.type, this.hover[0], this.hover[1]) : [null];
       } else {
-        const p = this.pos; if (p && t.type === 'kran' && !this.turned) this.faceAway(p); area = this.area(t.type, p?.[0], p?.[1]);
+        const p = this.pos; if (p && !this.turned) { if (t.type === 'kran') this.faceAway(p); else if (t.type === 'fischerei') this.faceLand(p); } area = this.area(t.type, p?.[0], p?.[1]);
         if (p) { const why = g.blocked(t.type, p[0], p[1], this.dir); this.info = { why, cost: g.costAt(t.type, p[0], p[1]), hint: why ? null : this.hint(t.type, p[0], p[1]) }; list = [{ type: t.type, x: p[0], y: p[1], d: this.dir, ok: !why && g.has(BUILDINGS[t.type].cost) }]; }
       }
     } else if (t?.k === 'paste' && this.pos) {
@@ -65,6 +65,14 @@ export class Input {
   }
   // Ein Kran zeigt von selbst vom Lager weg, solange ihn niemand dreht
   faceAway([x, y]) { for (let d = 0; d < 4; d++) if (this.g.at(x - DX[d], y - DY[d])?.def.store && !this.g.at(x + DX[d], y + DY[d])?.def.store) { this.dir = d; return; } }
+  // Die Fischerei schaut zum Wasser und gibt zum Land hin aus, solange sie niemand dreht
+  faceLand([x, y]) {
+    // Wasser direkt davor zählt am meisten, dahinter und daneben etwas weniger
+    const g = this.g, w = (a, b) => (inMap(a, b) && g.world.ground[idx(a, b)] === WATER ? 1 : 0);
+    const wet = (d) => { let n = 0; for (const [a, b] of g.frontTiles('fischerei', x, y, d)) for (let k = 0; k < 3; k++) for (let q = -1; q < 2; q++) n += w(a + DX[d] * k + DY[d] * q, b + DY[d] * k + DX[d] * q) * (k || q ? 1 : 6); return n; }; let best = -1, bs = 0;
+    for (let d = 0; d < 4; d++) { const v = wet((d + 2) & 3) - wet(d); if (v > bs || (v === bs && v > 0 && d === this.dir)) { bs = v; best = d; } }
+    if (best >= 0) this.dir = best;
+  }
   // Pfeile an Ausgängen: beim gewählten Gebäude, beim Bandziehen an allen
   outs() { const L = [], s = this.app.sel, add = (e) => { if (e.def.dir) L.push(e); }; if (this.tool?.k === 'build' && BUILDINGS[this.tool.type].belt) for (const e of this.g.ents.values()) add(e); else if (!this.tool && s) add(s); return L; }
   hint(type, x, y) {

@@ -140,12 +140,14 @@ const H = {
   },
   fischerei: () => {
     const g = m(); g.box(1.8, 0.1, 1.8, 0, 0.02, 0, TIMBER); for (let i = -4; i < 5; i++) g.box(1.82, 0.02, 0.02, 0, 0.115, i * 0.2, DARK);
-    g.box(1.1, 0.65, 0.9, -0.3, 0.12, -0.4, RED).corners(1.1, 0.65, 0.9, -0.3, 0.12, -0.4).roof(1.1, 0.45, 0.9, -0.3, 0.77, -0.4, SLATE, 'x', 0.12, RED);
-    g.win('z+', -0.55, 0.48, 0.06).box(0.24, 0.44, 0.04, -0.08, 0.12, 0.06, WHITE);
-    for (const x of [-0.8, 0.1]) g.box(0.05, 0.75, 0.05, x, 0.1, 0.65, DARK);
-    g.box(0.98, 0.04, 0.04, -0.35, 0.8, 0.65, DARK);
-    for (let i = 0; i < 5; i++) g.main.add(new THREE.ConeGeometry(0.05, 0.26, 4), -0.72 + i * 0.18, 0.64, 0.65, 0x9cbccb, { rx: Math.PI });
-    g.cyl(0.13, 0.11, 0.26, 0.55, 0.12, 0.62, DARK, 9).cyl(0.13, 0.11, 0.26, 0.72, 0.12, 0.4, DARK, 9);
+    // Tür, Steg und Trockengestell zeigen zum Wasser (-x), die Rutsche gibt hinten zum Land hin aus (+x)
+    g.box(1, 0.65, 1.15, 0.22, 0.12, 0, RED).corners(1, 0.65, 1.15, 0.22, 0.12, 0).roof(1, 0.5, 1.15, 0.22, 0.77, 0, SLATE, 'x', 0.12, RED);
+    g.box(0.04, 0.46, 0.28, -0.29, 0.12, 0.2, WHITE).box(0.05, 0.4, 0.21, -0.295, 0.12, 0.2, DARK).win('x-', -0.29, 0.5, -0.25, 0.26, 0.24).win('z+', 0.22, 0.48, 0.585).win('z-', 0.22, 0.48, -0.585);
+    g.box(0.5, 0.08, 0.6, -1.12, 0.02, 0.45, TIMBER); for (const z of [0.2, 0.7]) g.cyl(0.05, 0.06, 0.95, -1.3, -0.65, z, DARK, 6);
+    for (const z of [-0.8, 0]) g.box(0.05, 0.75, 0.05, -0.72, 0.1, z, DARK);
+    g.box(0.04, 0.04, 0.9, -0.72, 0.8, -0.4, DARK);
+    for (let i = 0; i < 4; i++) g.main.add(new THREE.ConeGeometry(0.05, 0.26, 4), -0.72, 0.64, -0.67 + i * 0.18, 0x9cbccb, { rx: Math.PI });
+    g.cyl(0.13, 0.11, 0.26, -0.5, 0.12, 0.74, DARK, 9).cyl(0.13, 0.11, 0.26, 0.76, 0.12, 0.74, DARK, 9);
     return g.chute(2);
   },
   mine: () => {
