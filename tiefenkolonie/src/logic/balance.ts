@@ -25,6 +25,7 @@ export const BALANCE = {
     tank: { fireRateMult: 1, damageMult: 0.9, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 180, speed: 175, armor: 0.3, mightPerHp: true, regen: 2 },
     zaehmer: { fireRateMult: 1, damageMult: 0.6, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 90, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
     brenner: { fireRateMult: 1, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 110, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
+    blitzwerfer: { fireRateMult: 1, damageMult: 1, turretMax: 0, mineSpeedMult: 1, oreYieldMult: 1, grenades: false, hp: 95, speed: 200, armor: 0, mightPerHp: false, regen: 0 },
   },
   /** Rüstung höchstens 75 %; Wucht: +1 % Schaden je 5 Leben über 100. */
   armor: { max: 0.75, lowHpThreshold: 0.3 },
@@ -64,6 +65,12 @@ export const BALANCE = {
     heatSec: 5, coolSec: 2, jamSec: 1.5,
     vent: { minHeat: 0.3, damage: 60, radius: 150, stunSec: 1 },
     floor: { dps: 30, sec: 4, radius: 150 },
+  },
+  /** Blitzwerfer. Kette, Ableiter, Elektrozaun und Gewitter. */
+  lightning: {
+    intervalSec: 1, range: 260, damage: 12, jumps: 3, maxJumps: 12, hop: 110, jumpGain: 0.15, doubleEvery: 4, fenceSec: 1,
+    rod: { sec: 6, cooldownSec: 12, blastRadius: 110 },
+    storm: { everySec: 4, targets: 6, damage: 40, radius: 420 },
   },
   grenade: { intervalMs: 3000, damage: 30, radius: 75, range: 350, flightMs: 550 },
   turret: { max: 3, damage: 8, intervalMs: 400, range: 300, hp: 80 },

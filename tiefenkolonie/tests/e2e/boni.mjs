@@ -81,7 +81,7 @@ try {
 
   // ---- Ingenieur ----
   await start('2');
-  r = await run(() => { quiet(); up('frost'); const a = put('schwaermer', 200, 0), b = R.spawnEnemyAt('boss', R.player.x + 100, R.player.y); R.chill(a, R.state.stats.turretSlow); R.chill(b, R.state.stats.turretSlow); const out = [a.slow, b.slow]; R.boss = null; clearAll(); return out; });
+  r = await run(() => { quiet(); up('frost'); const a = put('schwaermer', 200, 0), b = R.spawnEnemyAt('boss', R.player.x + 100, R.player.y); R.chill(a, R.state.stats.turretSlow); R.chill(b, R.state.stats.turretSlow); const out = [a.slow, b.slow]; R.bosses = []; clearAll(); return out; });
   check(r[0] === 0.2 && r[1] === 0.1, `Frostmunition: 20 %, Boss 10 % (${r})`);
   r = await run(() => { up('zwilling'); R.placeTurret(); const t = R.turrets[0]; put('schwaermer', 120, 0); put('schwaermer', 120, 30); const n = R.bullets.countActive(true); t.cooldown = 0; R.updateTurrets(0.001, 1); const s = R.bullets.getChildren().filter((x) => x.active).slice(n); return [s.length, s.every((x) => x.slow === 0.2)]; });
   check(r[0] === 2 && r[1], `Zwillingsläufe: 2 Schüsse, beide bremsen (${r})`);

@@ -1,5 +1,6 @@
 import type { Rng } from './rng';
 import { bugCap } from './bugs';
+import { jumpCount } from './lightning';
 import { BALANCE } from './balance';
 import type { ClassId, PlayerStats } from './stats';
 
@@ -14,7 +15,8 @@ export type UpgradeId =
   | 'glutboden' | 'erzhunger' | 'steinhaut' | 'druckwelle' | 'aderbombe'
   | 'stampfer' | 'lebensraub' | 'saeurespiegel' | 'gedraenge' | 'rammbock'
   | 'grossesRudel' | 'brutpflege' | 'schnelleBrut' | 'saeurebiss' | 'platzer' | 'leibwache' | 'kleineBrutmutter'
-  | 'brandsatz' | 'druckventil' | 'langeDuese' | 'funkenflug' | 'kuehlrippen' | 'hitzeschild' | 'feuerwalze';
+  | 'brandsatz' | 'druckventil' | 'langeDuese' | 'funkenflug' | 'kuehlrippen' | 'hitzeschild' | 'feuerwalze'
+  | 'ueberspringen' | 'hochspannung' | 'weiterFunke' | 'laehmung' | 'elektrozaun' | 'volleLadung' | 'gewitter';
 
 export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   schaden: { maxStacks: 5 },
@@ -65,6 +67,12 @@ export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   funkenflug: { maxStacks: 3 },
   kuehlrippen: { maxStacks: 3 },
   hitzeschild: { maxStacks: 3 },
+  ueberspringen: { maxStacks: Infinity },
+  hochspannung: { maxStacks: Infinity },
+  weiterFunke: { maxStacks: 3 },
+  laehmung: { maxStacks: 3 },
+  elektrozaun: { maxStacks: Infinity },
+  volleLadung: { maxStacks: 3 },
   // Meisterkarten: einmal je Einsatz
   kugelsturm: { maxStacks: 1 },
   zwilling: { maxStacks: 1 },
@@ -72,6 +80,7 @@ export const UPGRADES: Record<UpgradeId, { maxStacks: number }> = {
   rammbock: { maxStacks: 1 },
   kleineBrutmutter: { maxStacks: 1 },
   feuerwalze: { maxStacks: 1 },
+  gewitter: { maxStacks: 1 },
 };
 
 /** Die zwei unbegrenzten Boni jeder Klasse. */
@@ -82,6 +91,7 @@ export const CLASS_BONUS: Record<ClassId, UpgradeId[]> = {
   tank: ['dornenpanzer', 'koloss'],
   zaehmer: ['grossesRudel', 'brutpflege'],
   brenner: ['brandsatz', 'druckventil'],
+  blitzwerfer: ['ueberspringen', 'hochspannung'],
 };
 
 /** Vier weitere Boni je Klasse. */
@@ -92,11 +102,12 @@ export const CLASS_EXTRA: Record<ClassId, UpgradeId[]> = {
   tank: ['stampfer', 'lebensraub', 'saeurespiegel', 'gedraenge'],
   zaehmer: ['schnelleBrut', 'saeurebiss', 'platzer', 'leibwache'],
   brenner: ['langeDuese', 'funkenflug', 'kuehlrippen', 'hitzeschild'],
+  blitzwerfer: ['weiterFunke', 'laehmung', 'elektrozaun', 'volleLadung'],
 };
 
 /** Die Meisterkarte jeder Klasse: ab MASTER_LEVEL, dort sicher dabei, einmal je Einsatz. */
 export const CLASS_MASTER: Record<ClassId, UpgradeId> = {
-  soldat: 'kugelsturm', ingenieur: 'zwilling', geologe: 'aderbombe', tank: 'rammbock', zaehmer: 'kleineBrutmutter', brenner: 'feuerwalze',
+  soldat: 'kugelsturm', ingenieur: 'zwilling', geologe: 'aderbombe', tank: 'rammbock', zaehmer: 'kleineBrutmutter', brenner: 'feuerwalze', blitzwerfer: 'gewitter',
 };
 export const MASTER_LEVEL = 8;
 const MASTERS = Object.values(CLASS_MASTER);
@@ -123,6 +134,7 @@ export function isCapped(id: UpgradeId, s: PlayerStats): boolean {
     case 'splittergranate': return grenadesPerThrow(s) >= LIMITS.grenades;
     case 'sprengmeister': return s.grenadeRadiusMult >= LIMITS.grenadeRadiusMult;
     case 'grossesRudel': return bugCap(s) >= BALANCE.bugs.maxCap;
+    case 'ueberspringen': return jumpCount(s) >= BALANCE.lightning.maxJumps;
     default: return false;
   }
 }
@@ -229,6 +241,13 @@ export function applyUpgrade(stats: PlayerStats, id: UpgradeId): PlayerStats {
     case 'kuehlrippen': s.cooling += 0.15; break;
     case 'hitzeschild': s.heatShield += 0.08; break;
     case 'feuerwalze': s.fireFloor = true; break;
+    case 'ueberspringen': s.jumps += 1; break;
+    case 'hochspannung': s.jumpGain += 0.05; break;
+    case 'weiterFunke': s.hopRange += 0.2; break;
+    case 'laehmung': s.shock += 0.2; break;
+    case 'elektrozaun': s.fence += 15; break;
+    case 'volleLadung': s.surge += 1; break;
+    case 'gewitter': s.storm = true; break;
     case 'dornenpanzer': s.thorns += 6; break;
     case 'koloss': s.maxHp += 25; s.armor = Math.min(LIMITS.armor, s.armor + 0.03); s.regen += 0.5; break;
   }

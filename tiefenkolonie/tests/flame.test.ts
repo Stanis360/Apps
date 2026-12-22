@@ -79,5 +79,5 @@ test('Freischaltung mit der zweiten Neugründung', () => {
   const p = emptyPrestige();
   expect(isClassUnlocked({ ...p, founded: 1 }, 'brenner')).toBe(false);
   expect(isClassUnlocked({ ...p, founded: 2 }, 'brenner')).toBe(true);
-  expect([classUnlockedBy(1), classUnlockedBy(2), classUnlockedBy(3)]).toEqual(['zaehmer', 'brenner', undefined]);
+  expect([classUnlockedBy(1), classUnlockedBy(2)]).toEqual(['zaehmer', 'brenner']);
 });

@@ -112,7 +112,7 @@ try {
   check(r[0] && !r[1], `Funkenflug 2×: Feuer springt 90 weit (${r})`);
   r = await run(() => { up('hitzeschild', 3); R.invincible = false; F.firing = true; let h = R.state.hp; R.hurtPlayer(10); const on = h - R.state.hp; F.firing = false; h = R.state.hp; R.hurtPlayer(10); R.invincible = true; return [on, h - R.state.hp]; });
   check(Math.abs(r[0] - 7.6) < 0.01 && Math.abs(r[1] - 10) < 0.01, `Hitzeschild 3×: 7,6 statt 10 Schaden (${r})`);
-  r = await run(() => { R.state.stats.burnSlow = 0.15; const e = put('schwaermer', 100, 0), q = R.spawnEnemyAt('boss', R.player.x + 100, R.player.y); const cold = F.pace(e); F.ignite(e); F.ignite(q); const o = [cold, F.pace(e), F.pace(q)]; R.boss = null; clearAll(); return o; });
+  r = await run(() => { R.state.stats.burnSlow = 0.15; const e = put('schwaermer', 100, 0), q = R.spawnEnemyAt('boss', R.player.x + 100, R.player.y); const cold = F.pace(e); F.ignite(e); F.ignite(q); const o = [cold, F.pace(e), F.pace(q)]; R.bosses = []; clearAll(); return o; });
   check(r[0] === 1 && Math.abs(r[1] - 0.85) < 1e-9 && Math.abs(r[2] - 0.925) < 1e-9, `Verbrannte Erde: 15 %, Boss halb so viel (${r})`);
   r = await run(() => { R.state.stats.ventPush = true; const e = put('schwaermer', 60, 0); const x = e.x; F.heat.value = 1; F.vent(); const o = [e.x - x, e.stunUntil - R.state.timeSec]; clearAll(); return o; });
   check(r[0] > 0 && Math.abs(r[1] - 1) < 0.01, `Rückstoß schiebt weg und betäubt 1 s (${r})`);
