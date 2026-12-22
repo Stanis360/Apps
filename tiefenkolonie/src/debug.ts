@@ -5,7 +5,8 @@ import type { BaseHudScene } from './scenes/BaseHudScene';
 import type { Dir, Kind } from './logic/factory';
 import { clearSave, safeStorage } from './logic/factorySave';
 import { host } from './scenes/host';
-import { isFloor, TILE } from './logic/cave';
+import { isFloor, nearestFloor, TILE } from './logic/cave';
+import type { EnemyKind } from './logic/layers';
 import type { Item, StockItem } from './logic/factory';
 import type { UpgradeId } from './logic/upgrades';
 import { checkCave } from './logic/caveGen';
@@ -16,6 +17,12 @@ import type { ClassId } from './logic/stats';
 import type { SkillTreeScene } from './scenes/SkillTreeScene';
 
 /** Testzugang für den automatischen Rauchtest (nur mit ?test=1). */
+function kindCount(r: RunScene): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const e of r.activeEnemies()) out[e.kind] = (out[e.kind] ?? 0) + 1;
+  return out;
+}
+
 export function installTestHook(game: Phaser.Game) {
   const sm = game.scene;
   const run = () => sm.getScene('run') as RunScene;
@@ -35,6 +42,9 @@ export function installTestHook(game: Phaser.Game) {
       return {
         scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup'),
         layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
+        kinds: inRun ? kindCount(r) : {},
+        warnings: inRun ? r.warnings : 0,
+        fliersOverWall: inRun ? r.activeEnemies().filter((e) => e.kind === 'splitterflieger' && !isFloor(r.map, Math.floor(e.x / TILE), Math.floor(e.y / TILE))).length : 0,
       };
     },
     shotAges() {
@@ -57,6 +67,35 @@ export function installTestHook(game: Phaser.Game) {
       if (!isFloor(r.map, t.x, t.y)) return false;
       r.teleport(t.x, t.y);
       return true;
+    },
+    /** n Gegner in 300 px Abstand um den Spieler; Läufer auf dem nächsten Boden, Flieger auch über Wänden. */
+    spawn(kind: EnemyKind, n: number) {
+      const r = run();
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.3;
+        let x = r.player.x + Math.cos(a) * 300, y = r.player.y + Math.sin(a) * 300;
+        if (kind !== 'splitterflieger') ({ x, y } = nearestFloor(r.map, x, y));
+        r.spawnEnemyAt(kind, x, y);
+      }
+    },
+    fps() {
+      return game.loop.actualFps;
+    },
+    /** Käfer läuft nach rechts; Kugel von vorne (fliegt nach links) und von hinten (fliegt nach rechts), je 10 Schaden. */
+    armorTest() {
+      const r = run();
+      const p = nearestFloor(r.map, r.player.x + 200, r.player.y);
+      const e = r.spawnEnemyAt('panzerkaefer', p.x, p.y);
+      e.facing = 0;
+      const front = r.shotHit(e, 10, -500, 0);
+      const back = r.shotHit(e, 10, 500, 0);
+      e.destroy();
+      return [front, back];
+    },
+    /** Liegen alle Erfahrungs-Kristalle auf Boden? */
+    gemsOnFloor() {
+      const r = run();
+      return r.gemPositions().every((g) => isFloor(r.map, Math.floor(g.x / TILE), Math.floor(g.y / TILE)));
     },
     setRegistry(key: string, value: unknown) {
       game.registry.set(key, value);

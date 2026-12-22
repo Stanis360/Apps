@@ -1,4 +1,4 @@
-import { parseCave, isFloor, allFloorConnected, pickSpawnTile, TILE } from '../src/logic/cave';
+import { parseCave, isFloor, allFloorConnected, pickSpawnTile, nearestFloor, TILE } from '../src/logic/cave';
 import { CAVE_1 } from '../src/logic/caveLayout';
 import { createRng } from '../src/logic/rng';
 
@@ -58,4 +58,25 @@ test('pickSpawnTile: nur Boden, mindestens 400 px vom Spieler', () => {
 test('pickSpawnTile gibt null, wenn kein Feld weit genug weg ist', () => {
   const m = parseCave(['#####', '#@.A#', '#####']);
   expect(pickSpawnTile(m, createRng(1), { x: 48, y: 48 }, 400)).toBeNull();
+});
+
+test('nearestFloor: Punkt in der Wand landet auf dem nächsten Boden, Boden bleibt Boden', () => {
+  const m = parseCave([
+    '#######',
+    '#@....#',
+    '###.###',
+    '###.###',
+    '#####A#',
+  ].map((r, i) => (i === 4 ? '#####.#' : r)).concat(['#..A..#', '#######']));
+  // Boden: eigenes Feld
+  expect(nearestFloor(m, 2 * TILE + 5, 1 * TILE + 20)).toEqual({ x: 2 * TILE + TILE / 2, y: 1 * TILE + TILE / 2 });
+  // in der Wand rechts neben dem Gang (4,3) → Gang (3,3)
+  expect(nearestFloor(m, 4 * TILE + 3, 3 * TILE + 16)).toEqual({ x: 3 * TILE + TILE / 2, y: 3 * TILE + TILE / 2 });
+  // tief in der Wand (1,3) → nächstes Bodenfeld im Ring: (1,1)? Abstand 2; (3,3) Abstand 2 → beide gültig, Ergebnis ist Boden
+  const r = nearestFloor(m, 1 * TILE + 16, 3 * TILE + 16);
+  expect(isFloor(m, Math.floor(r.x / TILE), Math.floor(r.y / TILE))).toBe(true);
+  expect(Math.hypot(r.x - (1 * TILE + 16), r.y - (3 * TILE + 16))).toBeLessThanOrEqual(2 * TILE + 1);
+  // außerhalb der Karte → Boden in der Karte
+  const o = nearestFloor(m, -50, -50);
+  expect(isFloor(m, Math.floor(o.x / TILE), Math.floor(o.y / TILE))).toBe(true);
 });

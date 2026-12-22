@@ -1,8 +1,8 @@
 import Phaser from 'phaser';
 import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
-import { isFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
+import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { generateCave, parseSeed } from '../logic/caveGen';
-import { enemyStats, LAYERS, type LayerId } from '../logic/layers';
+import { enemyStats, frontArmorFactor, LAYERS, type LayerId } from '../logic/layers';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
@@ -31,6 +31,10 @@ export interface RunState {
   kills: number;
 }
 
+const KILL_TINT: Record<EnemyKind, number> = {
+  schwaermer: 0xff8a3d, spucker: 0xb45cff, boss: 0xff8a3d, panzerkaefer: 0x7f8cff, splitterflieger: 0x7ff0ff, koenigin: 0x7ff0ff,
+};
+
 const ENEMY_RADIUS: Record<EnemyKind, number> = { schwaermer: 11, spucker: 13, boss: 40, panzerkaefer: 16, splitterflieger: 9, koenigin: 44 };
 
 export class Enemy extends Phaser.Physics.Arcade.Sprite {
@@ -47,6 +51,8 @@ export class Enemy extends Phaser.Physics.Arcade.Sprite {
   speed = 0;
   contactDps = 0;
   xpValue = 0;
+  /** Laufrichtung (Bogenmaß), für den Panzer der Käfer. */
+  facing = 0;
 }
 
 /** age zählt nur Spielzeit (steht bei Pause still); life = Lebensdauer in ms */
@@ -132,6 +138,7 @@ export class RunScene extends Phaser.Scene {
     this.miningVein = null;
     this.extract = new ExtractProgress();
     this.invincible = false;
+    this.warnings = 0;
     this.runSec = runLengthSec(isFastMode(window.location.search));
     this.seed = (test ? parseSeed(window.location.search) : null) ?? (Date.now() & 0x7fffffff);
     this.rng = createRng(this.seed ^ 0x5eed);
@@ -174,14 +181,16 @@ export class RunScene extends Phaser.Scene {
     this.enemies = this.physics.add.group();
     this.bullets = this.physics.add.group();
     this.acid = this.physics.add.group();
-    this.physics.add.collider(this.enemies, layer);
+    // Splitterflieger fliegen über Wände
+    this.physics.add.collider(this.enemies, layer, undefined, (e) => (e as Enemy).kind !== 'splitterflieger');
     this.physics.add.collider(this.bullets, layer, (b) => (b as Shot).destroy());
     this.physics.add.collider(this.acid, layer, (b) => (b as Shot).destroy());
     this.physics.add.overlap(this.bullets, this.enemies, (b, e) => {
       const shot = b as Shot;
       const enemy = e as Enemy;
       if (!shot.active || shot.hit?.has(enemy)) return;
-      this.damageEnemy(enemy, shot.damage);
+      const v = shot.body!.velocity;
+      this.shotHit(enemy, shot.damage, v.x, v.y);
       if (shot.pierce > 0) {
         shot.pierce--;
         (shot.hit ??= new Set()).add(enemy);
@@ -224,6 +233,8 @@ export class RunScene extends Phaser.Scene {
     this.movePlayer();
     this.updateField();
     this.spawn(deltaMs);
+    const swarm = this.spawner.swarmDue(deltaMs, this.state.timeSec);
+    if (swarm > 0) this.warnSwarm(swarm);
     this.moveEnemies(dt);
     this.fireRifle(deltaMs);
     this.updateShots(dt);
@@ -514,6 +525,11 @@ export class RunScene extends Phaser.Scene {
 
   spawnEnemy(kind: EnemyKind, tile: TilePos): Enemy {
     const p = this.tileCenter(tile);
+    return this.spawnEnemyAt(kind, p.x, p.y);
+  }
+
+  spawnEnemyAt(kind: EnemyKind, x: number, y: number): Enemy {
+    const p = { x, y };
     const e = new Enemy(this, p.x, p.y, kind);
     this.add.existing(e);
     this.enemies.add(e);
@@ -553,6 +569,13 @@ export class RunScene extends Phaser.Scene {
       const dist = Phaser.Math.Distance.Between(e.x, e.y, px, py);
       const body = e.kind === 'boss' ? 30 : ENEMY_RADIUS[e.kind];
 
+      if (e.kind === 'splitterflieger') {
+        // fliegt geradewegs auf den Spieler zu, über Wände hinweg
+        const a = Phaser.Math.Angle.Between(e.x, e.y, px, py);
+        e.setVelocity(Math.cos(a) * e.speed, Math.sin(a) * e.speed);
+        e.setRotation(a);
+        continue;
+      }
       // Lenkziel: direkt zum Spieler, wenn frei und nah; sonst den Weg entlang (alle ~150 ms neu)
       if (now >= e.steerAt) {
         e.steerAt = now + 120 + this.rng() * 60;
@@ -592,8 +615,39 @@ export class RunScene extends Phaser.Scene {
       }
       const a = Phaser.Math.Angle.Between(e.x, e.y, tx, ty);
       e.setVelocity(Math.cos(a) * speed, Math.sin(a) * speed);
-      e.setFlipX(px < e.x);
+      if (e.kind === 'panzerkaefer') {
+        e.facing = a;
+        e.setRotation(a);
+      } else e.setFlipX(px < e.x);
     }
+  }
+
+  /** Zähler der gezeigten Schwarm-Warnungen (Rauchtest). */
+  warnings = 0;
+
+  /** Schwarm ankündigen: 1 s Warnzeichen am Bildrand, dann kommen die Flieger von dort. */
+  warnSwarm(n: number) {
+    const a = this.rng() * Math.PI * 2;
+    const cam = this.cameras.main;
+    const w = cam.width, h = cam.height;
+    // Punkt am Bildrand in Richtung a
+    const k = Math.min((w / 2 - 40) / Math.abs(Math.cos(a) || 1e-6), (h / 2 - 40) / Math.abs(Math.sin(a) || 1e-6));
+    const sign = this.add.image(w / 2 + Math.cos(a) * k, h / 2 + Math.sin(a) * k, 'warnung').setScrollFactor(0).setDepth(30);
+    this.tweens.add({ targets: sign, alpha: 0.2, yoyo: true, repeat: -1, duration: 120 });
+    this.warnings++;
+    this.time.delayedCall(BALANCE.splitterflieger.warnMs, () => {
+      sign.destroy();
+      if (this.ended) return;
+      const room = LAYERS[this.layer].maxAlive - this.enemies.countActive(true);
+      const v = cam.worldView;
+      const d = Math.hypot(v.width, v.height) / 2 + 40;
+      const worldW = this.map.width * TILE, worldH = this.map.height * TILE;
+      for (let i = 0; i < Math.min(n, room); i++) {
+        const x = Phaser.Math.Clamp(v.centerX + Math.cos(a) * d + (this.rng() - 0.5) * 90, 8, worldW - 8);
+        const y = Phaser.Math.Clamp(v.centerY + Math.sin(a) * d + (this.rng() - 0.5) * 90, 8, worldH - 8);
+        this.spawnEnemyAt('splitterflieger', x, y);
+      }
+    });
   }
 
   fireAcid(x: number, y: number, angle: number, speed: number, damage: number) {
@@ -618,6 +672,11 @@ export class RunScene extends Phaser.Scene {
     s.sid = ++shotSeq;
     s.pierce = pierce;
     s.setVelocity(Math.cos(a) * BALANCE.rifle.projectileSpeed, Math.sin(a) * BALANCE.rifle.projectileSpeed);
+  }
+
+  /** Nur für den Rauchtest. */
+  gemPositions() {
+    return this.gems.map((g) => ({ x: g.x, y: g.y }));
   }
 
   activeEnemies(): Enemy[] {
@@ -653,10 +712,21 @@ export class RunScene extends Phaser.Scene {
     }
   }
 
-  damageEnemy(e: Enemy, amount: number) {
+  /** Treffer durch ein Geschoss (Gewehr, Drohne, Geschütz): der Panzer der Käfer halbiert Schüsse von vorne. Gibt den Schaden zurück. */
+  shotHit(e: Enemy, damage: number, vx: number, vy: number): number {
+    const f = e.kind === 'panzerkaefer' ? frontArmorFactor(e.facing, Math.atan2(vy, vx)) : 1;
+    this.damageEnemy(e, damage * f, f < 1);
+    return damage * f;
+  }
+
+  damageEnemy(e: Enemy, amount: number, armored = false) {
     if (!e.active) return;
     e.hp -= amount;
-    e.setTint(0xff7777);
+    if (armored) {
+      const spark = this.add.image(e.x + Math.cos(e.facing) * 14, e.y + Math.sin(e.facing) * 14, 'spark').setTint(0xc8cdd8).setDepth(9);
+      this.tweens.add({ targets: spark, scale: 1.8, alpha: 0, duration: 160, onComplete: () => spark.destroy() });
+    }
+    e.setTint(armored ? 0xc8cdd8 : 0xff7777);
     this.time.delayedCall(60, () => e.active && e.clearTint());
     if (e.hp <= 0) this.killEnemy(e);
   }
@@ -665,12 +735,15 @@ export class RunScene extends Phaser.Scene {
     this.state.kills++;
     const burst = this.add.particles(e.x, e.y, 'spark', {
       speed: { min: 60, max: 180 }, lifespan: 300, scale: { start: 0.8, end: 0 }, quantity: 8, emitting: false,
-      tint: e.kind === 'spucker' ? 0xb45cff : 0xff8a3d,
+      tint: KILL_TINT[e.kind],
     });
     burst.explode(8);
     this.time.delayedCall(400, () => burst.destroy());
-    if (e.kind !== 'boss') {
-      const gem = this.add.image(e.x, e.y, 'gem').setDepth(4);
+    if (e.kind !== 'boss' && e.kind !== 'koenigin') {
+      // Flieger sterben auch über Wänden: Kristall auf den nächsten Boden legen
+      const onFloor = isFloor(this.map, Math.floor(e.x / TILE), Math.floor(e.y / TILE));
+      const at = onFloor ? { x: e.x, y: e.y } : nearestFloor(this.map, e.x, e.y);
+      const gem = this.add.image(at.x, at.y, 'gem').setDepth(4);
       gem.setData('xp', e.xpValue);
       if (e.kind === 'spucker') gem.setScale(1.4);
       this.gems.push(gem);

@@ -464,6 +464,37 @@ try {
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.__tk.state().scene === 'run', null, { timeout: 5000 });
   check((await page.evaluate(() => window.__tk.caveInfo())).layer === 1, 'Einsatz läuft dann in Schicht 1');
+
+  // 18) Schicht 2: Panzerkäfer und Splitterflieger
+  await open('&seed=4242&schicht=2');
+  await startRun('1');
+  await page.evaluate(() => window.__tk.setInvincible(true));
+  const armor = await page.evaluate(() => window.__tk.armorTest());
+  check(armor[0] === 5 && armor[1] === 10, `Panzerkäfer: vorne halber Schaden, hinten voller (${armor.join('/')})`);
+  await page.evaluate(() => window.__tk.spawn('splitterflieger', 6));
+  let overWall = false;
+  for (let i = 0; i < 30 && !overWall; i++) { await sleep(100); overWall = (await state()).fliersOverWall > 0; }
+  check(overWall, 'Splitterflieger fliegen über Wände');
+  const tW = Date.now();
+  while ((await state()).warnings < 1 && Date.now() - tW < 30000) { await sleep(500); await pickIfLevelUp(); }
+  check((await state()).warnings >= 1, `Schwarm-Warnung erscheint (${(await state()).warnings})`);
+  await page.screenshot({ path: path.join(shots, 'smoke-schicht2-warnung.png') });
+  await sleep(1300);
+  s = await state();
+  check(s.kinds.splitterflieger > 0, `Nach der Warnung kommt der Schwarm (${s.kinds.splitterflieger} Flieger)`);
+  await page.evaluate(() => window.__tk.spawn('panzerkaefer', 3));
+  await sleep(600);
+  await page.screenshot({ path: path.join(shots, 'smoke-schicht2.png') });
+  s = await state();
+  check(s.kinds.panzerkaefer >= 3, `Panzerkäfer erscheinen (${s.kinds.panzerkaefer})`);
+  const gemsOk = await page.evaluate(() => window.__tk.gemsOnFloor());
+  check(gemsOk, 'Erfahrungs-Kristalle liegen nur auf Boden');
+  // Leistung: viele Gegner
+  await page.evaluate(() => window.__tk.spawn('schwaermer', 600));
+  await sleep(1500);
+  const fps = [];
+  for (let i = 0; i < 6; i++) { await sleep(500); fps.push(await page.evaluate(() => window.__tk.fps())); }
+  console.log(`INFO fps bei ~600 Gegnern: ${fps.map((f) => Math.round(f)).join('/')}`);
 } catch (e) {
   console.log('FEHLER', e.message);
   failed = true;

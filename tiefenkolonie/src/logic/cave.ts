@@ -88,3 +88,24 @@ export function pickSpawnTile(map: CaveMap, rng: Rng, avoidPx: { x: number; y: n
   }
   return null;
 }
+
+/** Mittelpunkt (Pixel) des nächsten Bodenfelds zu einem Punkt; Suche ringförmig, auch von außerhalb der Karte. */
+export function nearestFloor(map: CaveMap, px: number, py: number): { x: number; y: number } {
+  const cx = Math.min(map.width - 1, Math.max(0, Math.floor(px / TILE)));
+  const cy = Math.min(map.height - 1, Math.max(0, Math.floor(py / TILE)));
+  let best: { x: number; y: number } | null = null;
+  let bestD = Infinity;
+  const maxR = Math.max(map.width, map.height);
+  for (let r = 0; r <= maxR; r++) {
+    if (best && (r - 1) * TILE > Math.sqrt(bestD)) break;
+    for (let y = cy - r; y <= cy + r; y++) {
+      for (let x = cx - r; x <= cx + r; x++) {
+        if (Math.max(Math.abs(x - cx), Math.abs(y - cy)) !== r || !isFloor(map, x, y)) continue;
+        const mx = x * TILE + TILE / 2, my = y * TILE + TILE / 2;
+        const d = (mx - px) ** 2 + (my - py) ** 2;
+        if (d < bestD) { bestD = d; best = { x: mx, y: my }; }
+      }
+    }
+  }
+  return best ?? { x: map.playerStart.x * TILE + TILE / 2, y: map.playerStart.y * TILE + TILE / 2 };
+}

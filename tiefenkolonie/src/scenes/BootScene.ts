@@ -71,6 +71,31 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(ink).fillCircle(46, 48, 5).fillCircle(68, 48, 5);
     });
 
+    // Panzerkäfer schaut nach rechts (Drehung = Laufrichtung), Panzerplatte vorne
+    tex('panzerkaefer', 40, 36, (g) => {
+      g.lineStyle(3, ink);
+      for (const x of [12, 19, 26]) g.lineBetween(x - 3, 3, x + 3, 33);
+      g.fillStyle(ink).fillEllipse(19, 18, 34, 30);
+      g.fillStyle(COLORS.panzerkaefer).fillEllipse(18, 18, 28, 24);
+      g.lineStyle(2, ink).lineBetween(6, 18, 26, 18);
+      g.fillStyle(ink).fillEllipse(31, 18, 16, 28);
+      g.fillStyle(COLORS.panzerPlate).fillEllipse(31, 18, 11, 23);
+      g.fillStyle(COLORS.white).fillCircle(36, 12, 2.5).fillCircle(36, 24, 2.5);
+    });
+
+    tex('splitterflieger', 26, 22, (g) => {
+      g.fillStyle(ink).fillTriangle(2, 2, 14, 11, 2, 20);
+      g.fillStyle(0xd8fbff).fillTriangle(4, 5, 12, 11, 4, 17);
+      g.fillStyle(ink).fillTriangle(8, 11, 18, 3, 25, 11).fillTriangle(8, 11, 18, 19, 25, 11);
+      g.fillStyle(COLORS.splitterflieger).fillTriangle(11, 11, 18, 6, 22, 11).fillTriangle(11, 11, 18, 16, 22, 11);
+    });
+
+    tex('warnung', 44, 40, (g) => {
+      g.fillStyle(ink).fillTriangle(22, 0, 44, 40, 0, 40);
+      g.fillStyle(COLORS.warning).fillTriangle(22, 6, 39, 36, 5, 36);
+      g.fillStyle(ink).fillRect(20, 14, 4, 12).fillCircle(22, 31, 2.5);
+    });
+
     tex('bullet', 12, 12, (g) => {
       g.fillStyle(ink).fillCircle(6, 6, 6);
       g.fillStyle(COLORS.bullet).fillCircle(6, 6, 4);

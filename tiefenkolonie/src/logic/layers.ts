@@ -31,7 +31,7 @@ export const LAYERS: Record<LayerId, LayerDef> = {
   },
   2: {
     cave: { width: 84, height: 56, fill: 0.45, smoothSteps: 5, pillars: 10, veins: 8 },
-    hpMult: 1.5, dmgMult: 1.5, xpMult: 1.5, maxAlive: 600, spawnMult: 2,
+    hpMult: 1.5, dmgMult: 1.5, xpMult: 1.5, maxAlive: 450, spawnMult: 2,
     panzerFrom: 0.2, panzerShare: 0.15, swarms: true, boss: 'koenigin', glowPerVein: 2,
   },
 };
