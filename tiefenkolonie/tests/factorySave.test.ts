@@ -109,6 +109,27 @@ describe('Spielstand Version 2', () => {
     expect(g.stock.waffenteil).toBe(0);
     expect(g.all().length).toBe(chain().all().length);
   });
+  it('Version 3: Leuchterz wird gespeichert, alter v2-Stand lädt mit 0', () => {
+    const f = chain();
+    f.stock.leuchterz = 6;
+    const data = JSON.parse(JSON.stringify(serialize(f)));
+    expect(data.v).toBe(3);
+    expect(SAVE_VERSION).toBe(3);
+    expect(deserialize(createBaseMap(), data)!.stock.leuchterz).toBe(6);
+    const { leuchterz: _l, ...stock2 } = data.stock;
+    const v2 = { ...data, v: 2, stock: stock2 };
+    const g = deserialize(createBaseMap(), v2)!;
+    expect(g).not.toBeNull();
+    expect(g.stock.leuchterz).toBe(0);
+    expect(g.tiers).toEqual(f.tiers);
+  });
+  it('ungültiges Leuchterz wird abgelehnt', () => {
+    const data = JSON.parse(JSON.stringify(serialize(chain())));
+    expect(deserialize(createBaseMap(), { ...data, stock: { ...data.stock, leuchterz: -1 } })).toBeNull();
+    expect(deserialize(createBaseMap(), { ...data, stock: { ...data.stock, leuchterz: 'x' } })).toBeNull();
+    const { leuchterz: _l, ...noGlow } = data.stock;
+    expect(deserialize(createBaseMap(), { ...data, stock: noGlow })).toBeNull();
+  });
   it('ungültige Stufen oder Töpfe ergeben null', () => {
     const map = createBaseMap();
     const good = serialize(chain());

@@ -23,7 +23,7 @@ export const T = {
   },
   base: {
     names: { band: 'Förderband', mine: 'Bohrmine', schmelze: 'Schmelze', lager: 'Lager', werkbank: 'Werkbank', waffenschmiede: 'Waffenschmiede', ruestungsschmiede: 'Rüstungsschmiede', aufzug: 'Aufzug' },
-    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile' },
+    items: { eisenerz: 'Eisenerz', kupfererz: 'Kupfererz', eisenbarren: 'Eisenbarren', kupferbarren: 'Kupferbarren', kristallerz: 'Kristallerz', waffenteil: 'Waffenteile', leuchterz: 'Leuchterz' },
     reasons: {
       rand: 'Außerhalb des Baugeländes',
       belegt: 'Hier ist schon etwas gebaut',
@@ -59,6 +59,7 @@ export const T = {
     elevator: 'Führt hinab in die Mine · Klick oder Enter',
     waitsFor: (items: string) => `Wartet auf ${items}`,
     jammed: 'Steckt fest: eine Zutat ist voll, die andere kommt nicht an. Eisen und Kupfer auf getrennten Bändern zuführen.',
+    glowInStorage: (n: number) => `${n} Leuchterz im Lager (wird später für Module gebraucht)`,
     partsInStorage: (n: number) => `${n} Waffenteile im Lager (eine Waffenschmiede nimmt nur Teile vom Band)`,
     controls: 'Aufzug anklicken oder Enter: Einsatz · Rechte Maus ziehen / WASD: Kamera · Mausrad: Zoom · R: drehen · Rechtsklick: abreißen · Esc: abbrechen',
   },

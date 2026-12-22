@@ -108,3 +108,23 @@ test('Laden prüft die Baumregeln: zu teure oder lose Fähigkeiten fliegen raus'
   // 3 Punkte: Dornen (1) + Bollwerk (2); Dornenkönig ohne Punkte übrig
   expect(loadProgress(st).bought.tank).toEqual(['dornen', 'bollwerk']);
 });
+
+import { isLayerUnlocked } from '../src/logic/skills';
+
+test('Schicht 2 erst nach dem Sieg über die Brutmutter frei', () => {
+  const p = emptyProgress();
+  expect(p.bossesBeaten).toEqual([]);
+  expect(isLayerUnlocked(p, 1)).toBe(true);
+  expect(isLayerUnlocked(p, 2)).toBe(false);
+  p.bossesBeaten = [1];
+  expect(isLayerUnlocked(p, 2)).toBe(true);
+});
+
+test('bossesBeaten wird geprüft geladen, alte Stände ohne Feld laden leer', () => {
+  const st = new MemStorage() as unknown as Storage;
+  st.setItem(PROGRESS_KEY, JSON.stringify({ xp: { tank: 5 }, bought: {}, bossesBeaten: [1, 1, 7, 'x'] }));
+  expect(loadProgress(st).bossesBeaten).toEqual([1]);
+  st.setItem(PROGRESS_KEY, JSON.stringify({ xp: { tank: 5 }, bought: {} }));
+  expect(loadProgress(st).bossesBeaten).toEqual([]);
+  expect(loadProgress(st).xp.tank).toBe(5);
+});

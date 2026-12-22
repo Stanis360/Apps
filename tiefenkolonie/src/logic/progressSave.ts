@@ -1,4 +1,5 @@
 import { CLASSES } from './stats';
+import { LAYER_IDS, type LayerId } from './layers';
 import { buy, emptyProgress, skillOf, type ClassProgress, type SkillId } from './skills';
 
 export const PROGRESS_KEY = 'tiefenkolonie.klassen';
@@ -23,6 +24,9 @@ export function loadProgress(storage: Storage | null): ClassProgress {
       p.bought[c] = [];
       for (const id of ids) buy(p, c, id);
     }
+    const beaten = d.bossesBeaten ?? [];
+    if (!Array.isArray(beaten)) return emptyProgress();
+    p.bossesBeaten = [...new Set(beaten.filter((n: unknown): n is LayerId => LAYER_IDS.includes(n as LayerId)))];
     return p;
   } catch {
     return emptyProgress();

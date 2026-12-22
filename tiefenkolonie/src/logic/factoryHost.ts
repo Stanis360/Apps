@@ -4,6 +4,7 @@ import { deserialize, loadSave, writeSave } from './factorySave';
 import { loadProgress, writeProgress } from './progressSave';
 import { emptyProgress, type ClassProgress } from './skills';
 import type { ClassId } from './stats';
+import type { LayerId } from './layers';
 
 const SAVE_EVERY_MS = 10000;
 const MAX_TICKS_PER_FRAME = 10;
@@ -63,11 +64,13 @@ export class FactoryHost {
   }
 
   /** Schreibt Kristallerz und Klassen-Erfahrung eines Einsatzes einmal gut. */
-  creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }): boolean {
+  creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }, extra?: { glow?: number; bossBeaten?: LayerId }): boolean {
     if (this.credited.has(runId)) return false;
     this.credited.add(runId);
     this.factory.stock.kristallerz += Math.max(0, Math.floor(crystal));
     if (classXp) this.progress.xp[classXp.classId] += Math.max(0, Math.floor(classXp.xp));
+    this.factory.stock.leuchterz += Math.max(0, Math.floor(extra?.glow ?? 0));
+    if (extra?.bossBeaten && !this.progress.bossesBeaten.includes(extra.bossBeaten)) this.progress.bossesBeaten.push(extra.bossBeaten);
     this.factory.onChange?.();
     this.save();
     return true;

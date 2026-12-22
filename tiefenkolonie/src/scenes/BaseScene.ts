@@ -336,6 +336,7 @@ export class BaseScene extends Phaser.Scene {
     } else if (b.kind === 'lager') {
       lines.push(T.base.storage);
       if (this.factory.stock.waffenteil > 0) lines.push(T.base.partsInStorage(this.factory.stock.waffenteil));
+      if (this.factory.stock.leuchterz > 0) lines.push(T.base.glowInStorage(this.factory.stock.leuchterz));
     }
     else lines.push(T.base.elevator);
     return lines.join('\n');

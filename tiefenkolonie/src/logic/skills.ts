@@ -1,4 +1,5 @@
 import type { ClassId, PlayerStats } from './stats';
+import type { LayerId } from './layers';
 import { BALANCE } from './balance';
 
 export type SkillId =
@@ -22,13 +23,19 @@ export const SKILLS: Record<ClassId, Skill[]> = {
 
 export const XP_PER_POINT = 5;
 
-export interface ClassProgress { xp: Record<ClassId, number>; bought: Record<ClassId, SkillId[]> }
+export interface ClassProgress { xp: Record<ClassId, number>; bought: Record<ClassId, SkillId[]>; bossesBeaten: LayerId[] }
 
 export function emptyProgress(): ClassProgress {
   return {
     xp: { soldat: 0, ingenieur: 0, geologe: 0, tank: 0 },
     bought: { soldat: [], ingenieur: [], geologe: [], tank: [] },
+    bossesBeaten: [],
   };
+}
+
+/** Schicht 1 ist immer frei; Schicht n nach dem Sieg über den Boss von Schicht n − 1. */
+export function isLayerUnlocked(p: ClassProgress, layer: LayerId): boolean {
+  return layer === 1 || p.bossesBeaten.includes((layer - 1) as LayerId);
 }
 
 export const skillOf = (c: ClassId, id: SkillId) => SKILLS[c].find((s) => s.id === id);

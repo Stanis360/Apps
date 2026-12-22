@@ -6,7 +6,7 @@ export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
 export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil';
-export type StockItem = Item | 'kristallerz';
+export type StockItem = Item | 'kristallerz' | 'leuchterz';
 export type Stock = Record<StockItem, number>;
 export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede';
 export type GearKind = 'waffe' | 'ruestung';
@@ -52,7 +52,7 @@ export function gearBonus(tiers: Record<GearKind, number>): { damageMult: number
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0 });
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 

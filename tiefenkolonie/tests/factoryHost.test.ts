@@ -89,4 +89,21 @@ describe('FactoryHost', () => {
     expect(h2.progress.xp.tank).toBe(0);
     expect(new FactoryHost(createBaseMap(), st).progress.xp.tank).toBe(0);
   });
+  it('Leuchterz und Bosssieg werden einmal gutgeschrieben und beim Zurücksetzen geleert', () => {
+    const st = mem();
+    const h = new FactoryHost(createBaseMap(), st);
+    const id = h.nextRunId();
+    expect(h.creditRun(id, 3, undefined, { glow: 4, bossBeaten: 1 })).toBe(true);
+    expect(h.creditRun(id, 3, undefined, { glow: 4, bossBeaten: 1 })).toBe(false);
+    expect(h.factory.stock.leuchterz).toBe(4);
+    expect(h.progress.bossesBeaten).toEqual([1]);
+    h.creditRun(h.nextRunId(), 0, undefined, { bossBeaten: 1 });
+    expect(h.progress.bossesBeaten).toEqual([1]);
+    const h2 = new FactoryHost(createBaseMap(), st);
+    expect(h2.factory.stock.leuchterz).toBe(4);
+    expect(h2.progress.bossesBeaten).toEqual([1]);
+    h2.reset();
+    expect(h2.factory.stock.leuchterz).toBe(0);
+    expect(h2.progress.bossesBeaten).toEqual([]);
+  });
 });
