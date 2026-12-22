@@ -52,6 +52,10 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('sternenstaub', 'Sternenstaub', 'Fünf Meteoriten einsammeln', (f) => [f.gesammelt, 5], { gestein: 100, probe1: 20 }, true),
   M('fernefabrik', 'Hinter dem Horizont', 'Mehr als 40 Felder von der Kapsel entfernt eine Bohrmine bauen', (f) => ja(f.gebaeude.some((g) => (g.typ === 'mine' || g.typ === 'grossmine') && weite(g.x, g.y, ...f.karte.kapsel) > 40)), { barren: 200, motor: 10 }),
   M('immertag', 'Immer irgendwo Tag', 'Solarfelder auf beiden Seiten des Planeten betreiben', (f) => { const s = f.gebaeude.filter((g) => g.typ === 'solar' && f.netzVon(g)); return ja(s.some((a) => s.some((b) => Math.abs(dX(a.x, b.x)) > 110))); }, { spule: 60, kern: 5 }),
+  M('siedler', 'Erste Siedler', 'Eine Wohnkuppel ganz bewohnen', (f) => [Math.floor(f.siedler), 12], { motor: 15 }, true),
+  M('kolonie', 'Kolonie', '100 Siedler auf einem Planeten beherbergen', (f) => [Math.floor(f.siedler), 100], { turbine: 40, kern: 10 }, true),
+  M('haendler', 'Händler', 'Fünf Aufträge aus dem All ausliefern', (f) => [f.erledigt, 5], { spule: 40, zahnrad: 40 }, true),
+  M('handelsmacht', 'Handelsmacht', '30 Aufträge auf einem Planeten ausliefern', (f) => [f.erledigt, 30], { steuer: 40, turbine: 40 }, true),
   // Hinter dem Sternentor
   M('neuesonne', 'Eine neue Sonne', 'Hinter dem Sternentor auf einem neuen Planeten landen', (f) => ja(f.anderer.system > 1 && f.anderer.gelandet > 0), { barren: 200, stoff: 100, motor: 20 }),
   M('sechswelten', 'Sechs Welten', 'Auf sechs Planeten den Kern erreichen', (f) => [kerne(f), 6], { kern: 80, turbine: 30 }, true),

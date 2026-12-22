@@ -15,7 +15,7 @@ export type Farbe = LackName | Lack;
 
 /** Bewegt ein Teil. Liefert es false, ist das Teil gerade nicht da. t ist die Uhr der Maschine. */
 export type Gelenk = (m: Matrix4, t: number, g?: Partial<Gebaeude>) => unknown;
-export interface Teil { geo: BufferGeometry; gelenk?: Gelenk }
+export interface Teil { geo: BufferGeometry; gelenk?: Gelenk; /** Durchsichtiges Glas. */ glas?: boolean }
 
 const farbe = new Color(), q = new Quaternion(), M = new Matrix4(), E = new Euler();
 const V = (a: readonly number[]) => new Vector3(a[0], a[1], a[2]);
@@ -28,6 +28,8 @@ export class Former {
   private m: number[] = [];
   private u: number[] = [];
   readonly teile: Teil[] = [];
+  /** Unter Glas: Hier setzt sich weder Schnee noch Asche ab. */
+  drinnen = false;
   constructor(readonly fein: boolean) {}
   private get eck(): number { return this.fein ? 24 : 8; }
 
@@ -35,7 +37,7 @@ export class Former {
   private faerbe(f: Farbe): void {
     const [c, r, m, g = 0, a = 0] = typeof f === 'string' ? LACK[f] as Lack : f;
     farbe.set(c);
-    for (let i = this.c.length / 3; i < this.p.length / 3; i++) { this.c.push(farbe.r, farbe.g, farbe.b); this.m.push(r, m, g, a); }
+    for (let i = this.c.length / 3; i < this.p.length / 3; i++) { this.c.push(farbe.r, farbe.g, farbe.b); this.m.push(r, m, g, a || (this.drinnen ? 2 : 0)); }
   }
   /** Fremde Geometrie übernehmen. */
   nimm(g: BufferGeometry, f: Farbe, m?: Matrix4): this {
@@ -170,5 +172,5 @@ export class Former {
     return g;
   }
   /** Schließt alles ab, was seit dem letzten Aufruf dazukam. Mit Gelenk bewegt es sich. */
-  fertig(gelenk?: Gelenk): this { if (this.p.length) this.teile.push({ geo: this.hole(), gelenk }); return this; }
+  fertig(gelenk?: Gelenk, glas = false): this { if (this.p.length) this.teile.push({ geo: this.hole(), gelenk, glas }); return this; }
 }

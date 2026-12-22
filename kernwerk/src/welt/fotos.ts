@@ -6,7 +6,7 @@ import type { Buehne } from './buehne';
 import { spiegelwelt } from './himmel';
 import { bandmodell, modell } from './modelle';
 import { Schar } from './schar';
-import { Umwelt, teilestoff } from './stoff';
+import { Umwelt, glasstoff, teilestoff } from './stoff';
 
 let buehne: Buehne | null = null;
 const fertig = new Map<string, HTMLCanvasElement>(), spiegel = new Map<PlanetId, Texture>();
@@ -22,7 +22,7 @@ export function gebaeudebild(typ: Typ, id: PlanetId): HTMLCanvasElement {
   const name = `${typ}-${typ === 'mine' ? id : ''}`;
   let c = fertig.get(name);
   if (c) return c;
-  const szene = new Scene(), w = new Umwelt(id), stoff = teilestoff(w), licht = new DirectionalLight('#fff4e2', 3.2), s = GEBAEUDE[typ].groesse, m = new Matrix4(), scharen: Schar[] = [];
+  const szene = new Scene(), w = new Umwelt(id), stoff = teilestoff(w), glas = glasstoff(w), licht = new DirectionalLight('#fff4e2', 3.2), s = GEBAEUDE[typ].groesse, m = new Matrix4(), scharen: Schar[] = [];
   w.u.uSonne.value.set(0, 1, 0);
   const teile = typ === 'band' ? [bandmodell(1)[0]] : modell(typ, id).fein, hoch = hoehe(typ, id);
   for (const t of teile) {
@@ -30,7 +30,7 @@ export function gebaeudebild(typ: Typ, id: PlanetId): HTMLCanvasElement {
     m.identity();
     if (t.gelenk && t.gelenk(m, 0.9, { arbeitet: true, wahl: 'motor', neigung: -0.3 } as never) === false) continue;
     m.premultiply(new Matrix4().makeTranslation(0, 100, 0));
-    const schar = new Schar(t.geo, stoff, szene, 1);
+    const schar = new Schar(t.geo, t.glas ? glas : stoff, szene, 1, false, !t.glas);
     schar.lege(m); schar.schliesse(); scharen.push(schar);
   }
   if (!spiegel.has(id)) spiegel.set(id, spiegelwelt(buehne!, id));
@@ -42,7 +42,7 @@ export function gebaeudebild(typ: Typ, id: PlanetId): HTMLCanvasElement {
   kam.lookAt(mitte); kam.updateMatrixWorld();
   c = buehne!.foto(szene, kam, 96, 96);
   for (const n of scharen) n.netz.dispose();
-  stoff.dispose(); w.dispose();
+  stoff.dispose(); glas.dispose(); w.dispose();
   fertig.set(name, c);
   return c;
 }

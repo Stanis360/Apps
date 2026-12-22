@@ -27,12 +27,13 @@ Der **Probeflug** (Startbildschirm oder Einstellungen) zeigt die vier Planeten h
 | Strg + Z | Bauen oder Abreißen rückgängig machen |
 | G | Spieltempo einfach, doppelt, dreifach |
 | P | Statistik: Strom der letzten zehn Minuten, Waren je Minute |
+| J | Aufträge aus dem All |
 | T | Ton an oder aus |
 | ? | alle Tasten |
 | Leertaste | Pause |
 | Esc | Auswahl aufheben |
 
-Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom. Das **Umspannwerk** (ab 13 Rohren Tiefe) reicht doppelt so weit. Der **Taktgeber** (ab Rohr 30) beschleunigt Maschinen direkt daneben, zwei davon verdoppeln ihr Tempo. **Laternen** leuchten nachts. Fast jeder Planet hat sein Unwetter an jedem zweiten Nachmittag; auf Eis dreht der Schneesturm zum Beispiel die Windräder schneller.
+Strom fließt nur im Umkreis von Strommasten. Masten, deren Kreise sich berühren, teilen sich ihren Strom. Das **Umspannwerk** (ab 13 Rohren Tiefe) reicht doppelt so weit. Der **Taktgeber** (ab Rohr 30) beschleunigt Maschinen direkt daneben, zwei davon verdoppeln ihr Tempo. **Laternen** leuchten nachts. In **Wohnkuppeln** (ab Rohr 8) leben je 12 Siedler: Sie brauchen Strom und Folie aus dem Lager, laufen draußen herum und machen zusammen alle Maschinen des Planeten bis zu 50 % schneller. Wer 50 Barren geliefert hat, bekommt alle zweieinhalb Minuten **Aufträge** aus dem All: Ware aus dem Lager gegen Bauteile, abgeholt von einer Fähre. Fast jeder Planet hat sein Unwetter an jedem zweiten Nachmittag; auf Eis dreht der Schneesturm zum Beispiel die Windräder schneller.
 
 Beim ersten Start steht die Qualität auf Automatisch: Ruckelt das Bild, geht sie eine Stufe hinunter. Ohne WebGL 2 zeigt die Seite einen Hinweis.
 
@@ -52,6 +53,8 @@ Beim ersten Start steht die Qualität auf Automatisch: Ruckelt das Bild, geht si
 - `src/ton.ts`: Geräusche und Musik, im Browser erzeugt; `src/uebersicht.ts`: kleine Karte; `src/einstellungen.ts`
 - `src/figuren.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`: gezeichnete Symbole und das Bullauge
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
+- `src/auftraege.ts`, `src/auftragsblick.ts`: Aufträge aus dem All und ihre Tafel
+- `src/welt/leben.ts`, `src/welt/siedler.ts`: Tiere, Geysire, Siedler, Frachtfähre
 - `src/statistik.ts`, `src/statistikblick.ts`: Zähler und Tafel der Statistik
 - `src/sternenkarte.ts`: Vollbild mit Planeten, Sternentor und Sternenhülle
 - `src/main.ts`: Bedienung und Spielschleife

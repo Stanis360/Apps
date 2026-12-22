@@ -3,7 +3,7 @@ import type { Material, Texture } from 'three';
 import { PLANETEN } from '../daten';
 import type { PlanetId } from '../daten';
 import type { Fabrik } from '../fabrik';
-import { RADIUS, ladeKarte } from '../karte';
+import { NORD, RADIUS, SUED, feld, ladeKarte } from '../karte';
 import type { Buehne } from './buehne';
 import { Former } from './former';
 import { Gelaende } from './gelaende';
@@ -40,6 +40,22 @@ class Innenleben {
       const a = Ls[k + 1][2], b = k ? Ls[k][2] : 0.993, z = -k * tief, t = bild === 'wellen' ? null : textur(bild);
       const m = new MeshStandardMaterial({ map: t, color: ton, roughness: rauh, side: DoubleSide, emissive: glut ? '#ffffff' : '#000000', emissiveMap: glut ? t ?? textur('rauschen') : null, emissiveIntensity: glut });
       if (!t) m.emissive.set(ton);
+      else { m.normalMap = textur(`${bild}-n`); m.normalScale.set(1.1, 1.1); }
+      // Zum Kern hin glüht das Gestein, an den Stufen liegt Schatten.
+      const kern = Ls[3][2];
+      m.customProgramCacheKey = () => 'schicht';
+      m.onBeforeCompile = (s) => {
+        Object.assign(s.uniforms, { uUhr: uhr, uInnen: { value: a }, uAussen: { value: b }, uKern: { value: kern }, tRausch: { value: textur('rauschen') } });
+        s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSchnitt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSchnitt = position;');
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSchnitt; uniform float uUhr, uInnen, uAussen, uKern; uniform sampler2D tRausch;')
+          .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+            { float r = length(vSchnitt.xy), w = atan(vSchnitt.y, vSchnitt.x); vec4 n = texture2D(tRausch, vSchnitt.xy * .55), fein = texture2D(tRausch, vSchnitt.xy * 2.1 + .3);
+              float rand = smoothstep(0., .05 + n.r * .04, uAussen - r), lage = sin((r + (n.g - .5) * .09) * 120.) * .5 + .5;
+              float ab = .42 + .58 * rand; ab *= .82 + .18 * lage; diffuseColor.rgb *= ab; totalEmissiveRadiance *= .35 + .65 * ab;
+              float nah = exp(-(r - uKern) * 7.) * (.75 + .25 * sin(uUhr * 1.7 + n.b * 9.));
+              float ader = pow(1. - abs(n.r - fein.g * .35 - .32) * 2., 14.) * smoothstep(uKern + .42, uKern + .02, r);
+              totalEmissiveRadiance += vec3(1., .34, .07) * nah * (.35 + n.g * .7) * .9 + vec3(1., .5, .14) * ader * 1.5; }`);
+      };
       this.weg.push(m);
       for (const p of [[[a, z], [b, z]], [[a, z - (k < 2 ? tief : halb ? 0 : 0.2)], [a, z]]]) {
         const g = new LatheGeometry(p.map(([r, y]) => new Vector2(r, y)), 96, 0, bogen).rotateX(Math.PI / 2), o = g.attributes.position, u = g.attributes.uv;
@@ -82,6 +98,20 @@ class Globus {
   private readonly schleier: Mesh<SphereGeometry, MeshBasicMaterial>;
   private readonly innen: Innenleben[] = [];
   private readonly ebenen: Plane[] = [];
+  private staedte = -1;
+  /** Auf der Nachtseite leuchten die Fabriken wie Städte. */
+  private zeigeStaedte(f: Fabrik): void {
+    if (this.staedte === f.gebaeude.length) return;
+    this.staedte = f.gebaeude.length;
+    const t = this.w.u.tLicht.value, d = t.image.data as Uint8Array;
+    d.fill(0);
+    for (const g of f.gebaeude) if (g.typ !== 'band') for (let j = -1; j < 3; j++) for (let i = -1; i < 3; i++) {
+      const y = g.y + j, n = y < NORD || y >= SUED ? -1 : feld(g.x + i, y) * 4, k = i < 0 || j < 0 || i > 1 || j > 1 ? 0.35 : 1;
+      if (n >= 0) { d[n] = Math.min(255, d[n] + 230 * k); d[n + 1] = Math.min(255, d[n + 1] + 150 * k); d[n + 2] = Math.min(255, d[n + 2] + 70 * k); }
+    }
+    t.needsUpdate = true;
+    this.w.u.uLampen.value = 5;
+  }
   constructor(readonly id: PlanetId, system: number, f: Fabrik | undefined, readonly schnitt: '' | 'keil' | 'scheibe') {
     const p = PLANETEN[id], w = (this.w = new Umwelt(id));
     w.u.uErz.value = (['erz', 'roh', 'eigen'] as const).map((r) => new Color(p.farben[r][0]));
@@ -97,9 +127,12 @@ class Globus {
         void main(){
           #include <clipping_planes_fragment>
           vec3 n = normalize(vP), w = pow(abs(n), vec3(3.)), q = n * 1.15; w /= w.x + w.y + w.z; float t = uUhr * .002;
+          float zug = texture2D(tR, q.xy * .3 + q.z * .21).b - .5; q += (vec3(texture2D(tR, q.zy * .8).b, texture2D(tR, q.xz * .8).b, texture2D(tR, q.xy * .8).b) - .5) * .34 + vec3(q.y, -q.x, 0.) * zug * .5;
           float a = dot(vec3(texture2D(tR, q.zy * .5 + t).r, texture2D(tR, q.xz * .5 + t).r, texture2D(tR, q.xy * .5 - t).r), w), b = dot(vec3(texture2D(tR, q.zy * 1.6 - t * 2.).g, texture2D(tR, q.xz * 1.6 - t).g, texture2D(tR, q.xy * 1.6 + t).g), w);
           float d = smoothstep(.54, .84, a * .75 + b * .42), tag = smoothstep(-.12, .35, dot(vN, uSonne)), rand = max(0., dot(vN, normalize(cameraPosition - vW)));
-          gl_FragColor = vec4(mix(vec3(1.), uTon, .3) * (tag * 1.05 + .015), d * uDichte * smoothstep(.02, .35, rand)); }`,
+          float dicke = smoothstep(.6, 1., a * .75 + b * .42), saum = pow(1. - rand, 2.6);
+          vec4 wolke = vec4(mix(vec3(1.02), uTon, .12) * (.72 + .5 * dicke) * (tag * 1.25 + .012), d * uDichte * smoothstep(.02, .35, rand));
+          float da = saum * tag * .8; gl_FragColor = vec4(mix(wolke.rgb, uTon * 1.15 * tag, da / max(da + wolke.a, .001) * .9), clamp(wolke.a + da, 0., 1.)); }`,
     }));
     this.drehbar.add(this.wolken);
     this.luft = new Mesh(new SphereGeometry(1.16, 64, 48), new ShaderMaterial({
@@ -136,7 +169,7 @@ class Globus {
     this.w.u.uSonne.value.copy(SONNE).applyQuaternion(q.copy(D.quaternion).invert());
     this.w.u.uUhr.value = uhr.value;
     this.schleier.visible = dunkel;
-    if (f) { this.gelaende.setzeBreite(f.wegBreite); this.gelaende.schritt(9); this.gelaende.glut.value = this.id === 'lava' ? (f.glut ? 1 : Math.max(0, 1 - f.anteilTiefe * 1.05)) : 1; }
+    if (f) { this.zeigeStaedte(f); this.gelaende.setzeBreite(f.wegBreite); this.gelaende.schritt(9); this.gelaende.glut.value = this.id === 'lava' ? (f.glut ? 1 : Math.max(0, 1 - f.anteilTiefe * 1.05)) : 1; }
     G.updateMatrixWorld(true);
     this.innen.forEach((n, i) => {
       n.weite(r);
@@ -218,7 +251,7 @@ export class Weltall {
         void main(){ vec2 p = vec2(vUv.x * uSeite, vUv.y); vec2 z = p + (texture2D(tR, p * .13 + uUhr * .0004).rg - .5) * .5;
           float a = texture2D(tR, z * .22 + .1).r, b = texture2D(tR, z * .5 - .2).g, c = texture2D(tR, z * .11 + .55).b, band = exp(-pow((p.y - .5 - (p.x - uSeite * .5) * .34) * 2.1, 2.));
           float n = smoothstep(.42, .95, a * .7 + b * .4) * (.25 + band);
-          vec3 f = vec3(.0075, .0048, .0125) + mix(vec3(.062, .02, .075), vec3(.012, .045, .085), smoothstep(.35, .65, c)) * n + vec3(.13, .042, .02) * pow(n, 3.) * .8;
+          vec3 f = vec3(.0075, .0048, .0125) + mix(vec3(.105, .03, .12), vec3(.018, .075, .14), smoothstep(.35, .65, c)) * n + vec3(.13, .042, .02) * pow(n, 3.) * .8;
           f += vec3(.9, .93, 1.) * (sterne(p * 46., .86) * .7 + sterne(p * 24. + 9., .93) * 1.6 + sterne(p * 110., .8) * .22 * (.4 + band)); gl_FragColor = vec4(f, 1.); }`,
     }));
     grund.frustumCulled = false; grund.renderOrder = -10;

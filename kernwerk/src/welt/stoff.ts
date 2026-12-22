@@ -129,7 +129,7 @@ export function teilestoff(w: Umwelt, geist = false, natur = false, glatt = fals
           vec3 hoch = normalize(vPlanet); float auf = dot(normalize(vDreh * vObjN), normalize((viewMatrix * vec4(uLage * hoch, 0.)).xyz)), h0 = length(vPlanet) - ${f(RADIUS)};
           vec2 q = vObj.xz + vec2(.37, .81); float n = textureLod(tWolk, q * .23, 0.).r * .6 + textureLod(tWolk, q * 1.1, 0.).g * .45;
           diffuseColor.rgb *= mix(vec3(1.), mix(uBelag * .8, vec3(.62), .5), (1. - smoothstep(.02, .42, h0 + n * .16)) * .5);
-          belag = smoothstep(.55, .9, auf) * smoothstep(.74 - uBelegt * .3, .84 - uBelegt * .3, n) * step(.12, vMat.x) * uBelegt * smoothstep(.16, .3, h0);
+          belag = smoothstep(.55, .9, auf) * smoothstep(.74 - uBelegt * .3, .84 - uBelegt * .3, n) * step(.12, vMat.x) * step(vMat.w, 1.5) * uBelegt * smoothstep(.16, .3, h0);
           diffuseColor.rgb = mix(diffuseColor.rgb, uBelag, belag * .85);
         }`}
       ${geist ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vDaten.y > .5 ? vec3(.25, 1., .5) : vec3(1., .18, .1), .62); diffuseColor.a = .62;' : ''}
@@ -141,5 +141,13 @@ export function teilestoff(w: Umwelt, geist = false, natur = false, glatt = fals
       normal = normalize(normal + vDreh * o); }`,
     leuchten: `{ float an = vMat.w > 1.5 ? vDaten.y * mix(1., .35, tag) : max(vDaten.y, .12); totalEmissiveRadiance += vColor.rgb * vMat.z * an; ${natur ? '// Kristalle: Licht fängt sich an den Kanten.\n if (vMat.x < .2) { float f = 1. - abs(dot(normalize(vViewPosition), normal)); totalEmissiveRadiance += diffuseColor.rgb * (f * f * .85 + .05) * (.18 + tag * .82); }' : ''} ${geist ? 'totalEmissiveRadiance += diffuseColor.rgb * .35;' : 'totalEmissiveRadiance += vec3(1., .9, .75) * vDaten.z;'} }`,
   }, { vertexColors: true, transparent: geist, depthWrite: !geist });
+}
+/** Klares Glas: von vorn durchsichtig, am Rand und im Glanzlicht hell. */
+export function glasstoff(w: Umwelt): MeshStandardMaterial {
+  return stoff(w, {
+    name: 'glas', uniforms: {},
+    leuchten: `{ vec3 V = normalize(vViewPosition); float fr = pow(1. - max(0., dot(V, normal)), 2.6);
+      diffuseColor.a = clamp(.07 + fr * .75, 0., .82); totalEmissiveRadiance += diffuseColor.rgb * fr * mix(.12, .5, tag); }`,
+  }, { vertexColors: true, transparent: true, depthWrite: false, roughness: 0.04, metalness: 0.1, envMapIntensity: 1.6 });
 }
 export const weg = (...m: Material[]): void => m.forEach((n) => n.dispose());

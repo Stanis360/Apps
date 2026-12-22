@@ -18,6 +18,8 @@ import { gebaeudebild, setzeFotostudio } from './welt/fotos';
 import { texturenDa } from './welt/texturen';
 import { Weltall } from './welt/weltall';
 import { Statistikblick } from './statistikblick';
+import { kunde } from './auftraege';
+import { Auftragsblick } from './auftragsblick';
 import { probeflug } from './probe';
 import { lade, loescheAlles, speichere } from './speicher';
 import { Sternenkarte } from './sternenkarte';
@@ -41,7 +43,7 @@ type Werkzeug = Typ | Zeichen;
 /** Bauleiste in Gruppen. Was noch nicht erforscht ist, fehlt. */
 const GRUPPEN: [string, Exclude<Werkzeug, 'abriss'>[]][] = [
   ['Rohstoffe', ['band', 'mine', 'schmelze', 'grossmine', 'grossschmelze', 'pumpe', 'lavapumpe', 'lavaschmelze', 'sandpumpe', 'sonnenofen', 'solepumpe', 'elektrolyse', 'moorpumpe', 'brutkammer', 'kluftbagger', 'prismenschmelze', 'quecksilberpumpe', 'lichtbogen', 'nanopumpe', 'replikator']],
-  ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk', 'taktgeber', 'laterne']],
+  ['Werke', ['band', 'montage', 'bohrer', 'labor', 'teilewerk', 'taktgeber', 'kuppel', 'laterne']],
   ['Strom', ['wind', 'mast', 'umspannwerk', 'solar', 'zelle', 'geo', 'turm', 'osmose', 'bio', 'resonator', 'blitz', 'plasma', 'kraft', 'akku', 'methan', 'fusion', 'magma', 'solarteich', 'pilzfarm', 'prismenturm', 'sturmturbine', 'nullpunkt']],
   ['Transport', ['band', 'tunnel', 'verteiler', 'filter', 'puffer', 'station', 'frachter', 'rampe', 'bauplan']],
   ['Gelände', ['graben', 'beton']],
@@ -83,6 +85,11 @@ const sterne = new Sternenkarte(() => reise, (neu, gelandet) => {
 }, () => sichere(), ruhig, bildnis);
 const wunsch = ladeEinstellungen(), ton = new Ton(), karte = new Uebersicht($<HTMLCanvasElement>('karte'));
 const statistik = new Statistikblick(() => f);
+const auftraege = new Auftragsblick(() => f, (a) => {
+  if (!f?.liefereAus(a)) return;
+  ton.spiele('meilenstein');
+  melde('Auftrag erfüllt', `${kunde(a)} holt die Ware ab. In deinem Lager liegt jetzt: ${paketText(a.lohn, f.id)}.`);
+});
 /** Vom Spieler gewähltes Tempo: 1, 2 oder 3. */
 let schnell = 1;
 let kernOffen = false, pause = false, uhr = 0;
@@ -292,14 +299,19 @@ function zeigeStatistik(offen: boolean) {
   if (offen) { schliesseTafeln(); if (kernOffen) zeigeKern(false); }
   statistik.zeige(offen);
 }
+function zeigeAuftraege(offen: boolean) {
+  if (offen) { schliesseTafeln(); if (kernOffen) zeigeKern(false); }
+  auftraege.zeige(offen);
+}
 function zeigeTasten(offen: boolean) {
   if (offen) { schliesseTafeln(); if (kernOffen) zeigeKern(false); }
   $('tasten').hidden = !offen;
 }
 /** Schließt Statistik, Tastenübersicht und Einstellungen. Liefert, ob etwas offen war. */
 function schliesseTafeln(): boolean {
-  const offen = statistik.offen || !$('tasten').hidden || !$('wahl').hidden;
+  const offen = statistik.offen || auftraege.offen || !$('tasten').hidden || !$('wahl').hidden;
   if (statistik.offen) statistik.zeige(false);
+  if (auftraege.offen) auftraege.zeige(false);
   $('tasten').hidden = $('wahl').hidden = true;
   return offen;
 }
@@ -356,6 +368,7 @@ function tafeln(f: Fabrik) {
   blick.takt();
   sterne.takt();
   statistik.takt();
+  auftraege.takt();
   $('zieltext').textContent = naechstesZiel(f);
   karte.male(f, kamera);
   ton.takt(Math.min(1, f.gebaeude.length / 120), f.sturm);
@@ -608,6 +621,7 @@ addEventListener('keydown', (e) => {
   } else if (kernOffen || blick.offen || sterne.offen) return;
   else if (t === 'q' || t === 'e') waehleGruppe(gruppe + (t === 'e' ? 1 : -1));
   else if (t === 'p') zeigeStatistik(!statistik.offen);
+  else if (t === 'j') zeigeAuftraege(!auftraege.offen);
   else if (t === '?') zeigeTasten(!!$('tasten').hidden);
   else if (t === 'c') nimmAuf(maus ? beiMaus(maus) : undefined);
   else if (t === 'x') waehle('abriss');
@@ -673,6 +687,8 @@ $('probestart').onclick = starteProbe;
 $('ko').onclick = () => zeigeEinstellungen(!!$('wahl').hidden);
 $('kp').onclick = () => zeigeStatistik(!statistik.offen);
 $('stzu').onclick = () => zeigeStatistik(false);
+$('ka').onclick = () => zeigeAuftraege(!auftraege.offen);
+$('auzu').onclick = () => zeigeAuftraege(false);
 $('kh').onclick = () => zeigeTasten(!!$('tasten').hidden);
 $('tzu').onclick = () => zeigeTasten(false);
 $('kt').onclick = schalteTempo;
@@ -772,7 +788,7 @@ function zeichne(f: Fabrik, dt: number) {
 }
 
 /** Meldet, was auf einem Planeten seit dem letzten Bild fertig wurde. */
-function berichte(p: Fabrik, hatteKern: boolean, forschte: string | undefined, tiefe: number) {
+function berichte(p: Fabrik, hatteKern: boolean, forschte: string | undefined, tiefe: number, auftrag: number) {
   const hier = p === f, wo = hier ? '' : `${p.name}: `;
   const v = forschte && !p.forscht && p.forschung[forschte] ? finde(p.id, forschte)?.f : null;
   if (v) {
@@ -781,6 +797,8 @@ function berichte(p: Fabrik, hatteKern: boolean, forschte: string | undefined, t
     if (hier && gewaehlt) zeigeInfo(gewaehlt);
   }
   if (!p.anderer.kerne) for (const [typ, ab] of Object.entries(AB_TIEFE) as [Typ, number][]) if (tiefe < ab && p.tiefe >= ab) melde(`${wo}Neu: ${GEBAEUDE[typ].name}`, beschreibung(typ, p.id));
+  const neu = p.auftraege.at(-1);
+  if (hier && neu && neu.nr > auftrag) { ton.spiele('klick'); melde(`Funkspruch: ${kunde(neu)}`, `Braucht ${neu.menge} ${postenName(neu.was, p.id, neu.menge)} und zahlt gut. Alle Aufträge zeigt Taste J.`); }
   for (const m of pruefeMeilensteine(p)) { ton.spiele('meilenstein'); melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`); }
   if (hatteKern || p.kernZeit === null) return;
   ton.spiele('kern');
@@ -805,9 +823,9 @@ function schleife(jetzt: number) {
     kamera.schritt(dt, ansicht!.landung > 0 ? 1.15 : 11);
     if (!pause) {
       uhr += dt;
-      const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key, tiefe: p.tiefe }));
+      const stand = reise!.fabriken.map((p) => ({ p, kern: p.kernZeit !== null, forscht: p.forscht?.key, tiefe: p.tiefe, auftrag: p.auftraege.at(-1)?.nr ?? 0 }));
       for (rest += dt * TEMPO * schnell; rest >= TAKT; rest -= TAKT) reise!.schritt(TAKT);
-      for (const v of stand) berichte(v.p, v.kern, v.forscht, v.tiefe);
+      for (const v of stand) berichte(v.p, v.kern, v.forscht, v.tiefe, v.auftrag);
       if ((speichernIn -= dt) < 0) { speichernIn = 10; sichere(); }
     }
     if ((tafelIn -= dt) < 0) { tafelIn = 0.15; tafeln(f); zeigeMeldung(); }

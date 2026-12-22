@@ -17,7 +17,7 @@ export type Zutat = Ware | Probe | Metall;
 export type Posten = 'barren' | 'stoff' | 'gestein' | Probe | Metall | TeilId;
 export type Kosten = Partial<Record<Posten, number>>;
 export type Typ = 'band' | 'mine' | 'schmelze' | 'montage' | 'wind' | 'mast' | 'solar' | Eigenwerk | 'bohrer' | 'kraft' | 'kapsel'
-  | 'labor' | 'teilewerk' | 'frachter' | 'rampe' | 'laterne' | 'umspannwerk' | 'taktgeber' | Freischaltbar;
+  | 'labor' | 'teilewerk' | 'frachter' | 'rampe' | 'laterne' | 'umspannwerk' | 'taktgeber' | 'kuppel' | Freischaltbar;
 /** Das eigene Kraftwerk jedes Planeten. */
 export type Eigenwerk = 'zelle' | 'geo' | 'turm' | 'osmose' | 'bio' | 'resonator' | 'blitz' | 'plasma';
 /** Gebäude, die erst erforscht werden. Die Forschung heißt wie das Gebäude. */
@@ -60,6 +60,7 @@ export const GEBAEUDE: Record<Typ, GebaeudeDaten> = {
   laterne: { name: 'Laterne', groesse: 1, barren: 3, stoff: 0, bedarf: 0, text: 'Macht nachts Licht. Lädt sich am Tag selbst auf und braucht keinen Mast.' },
   umspannwerk: { name: 'Umspannwerk', groesse: 2, barren: 150, stoff: 60, bedarf: 0, text: 'Ein Strommast mit doppelter Reichweite. Verbindet sich mit allen Masten, deren Kreis seinen berührt.' },
   taktgeber: { name: 'Taktgeber', groesse: 1, barren: 200, stoff: 100, bedarf: 4, text: 'Alle Maschinen, die ihn direkt berühren, arbeiten 50 % schneller. Zwei Taktgeber an einer Maschine wirken doppelt, mehr bringen nichts.' },
+  kuppel: { name: 'Wohnkuppel', groesse: 3, barren: 120, stoff: 80, bedarf: 2, text: 'Hier ziehen bis zu 12 Siedler ein. Alle zusammen machen jede Maschine auf dem Planeten schneller. Braucht Strom und holt alle acht Sekunden 1 {stoff} aus dem Lager.' },
   grossmine: { name: 'Großmine', groesse: 2, barren: 80, stoff: 0, bedarf: 1.2, text: 'Fördert so viel wie sechs Bohrminen. Alle vier Felder müssen auf demselben Rohstoff liegen.' },
   grossschmelze: { name: 'Großschmelze', groesse: 2, barren: 120, stoff: 0, bedarf: 2.4, text: 'Ersetzt sechs Schmelzen: macht Barren aus Erz und {stoff} aus {roh}.' },
   station: { name: 'Drohnenstation', groesse: 2, barren: 60, stoff: 30, bedarf: 0.5, text: 'Drohnen fliegen Waren von einer Station, die verschickt, zu Stationen, die diese Ware empfangen.' },
@@ -134,8 +135,10 @@ export const STROM = { wind: 0.5, solar: 1, zelle: 4, geo: 4, kraft: 6, methan: 
 export const MAST_WEITE = 7, GROSSMAST_WEITE = 18;
 /** So viel schneller macht ein Taktgeber seine Nachbarn, und so viele wirken höchstens auf eine Maschine. */
 export const TAKT_PLUS = 0.5, TAKT_MAX = 2;
+/** Siedler je Wohnkuppel, Sekunden je Stück Versorgung und wie viel schneller jeder Siedler alle Maschinen macht. */
+export const BEWOHNER = 12, VORRAT_SEKUNDEN = 8, SIEDLER_PLUS = 0.0025, SIEDLER_MAX = 0.5;
 /** Diese Gebäude kommen ohne Forschung dazu, sobald ein Schacht so viele Rohre tief ist. */
-export const AB_TIEFE: Partial<Record<Typ, number>> = { umspannwerk: 13, taktgeber: 30 };
+export const AB_TIEFE: Partial<Record<Typ, number>> = { kuppel: 8, umspannwerk: 13, taktgeber: 30 };
 
 /** Unwetter an jedem zweiten Nachmittag: Faktoren auf Solarstrom, Windräder und Erdwärme. */
 export interface WetterDaten { name: string; text: string; sonne: number; wind: number; geo: number }

@@ -1,4 +1,6 @@
-import { AB_TIEFE, FLUG, GEBAEUDE, GROSSMAST_WEITE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, START_GESTEIN, METEOR_SEKUNDEN, TAG_SEKUNDEN, TAKT_MAX, TAKT_PLUS, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, TORWELTEN, WETTER, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
+import { AUFTRAEGE_MAX, AUFTRAG_AB, AUFTRAG_ALLE, neuerAuftrag } from './auftraege';
+import type { Auftrag } from './auftraege';
+import { AB_TIEFE, BEWOHNER, SIEDLER_MAX, SIEDLER_PLUS, VORRAT_SEKUNDEN, FLUG, GEBAEUDE, GROSSMAST_WEITE, MAST_WEITE, METALLE, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, START_GESTEIN, METEOR_SEKUNDEN, TAG_SEKUNDEN, TAKT_MAX, TAKT_PLUS, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, TORWELTEN, WETTER, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
 import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware, Zutat } from './daten';
 import { STERNAST, STUFEN, baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
 import type { Boni, Maschine, Stand, Werte } from './forschung';
@@ -45,7 +47,7 @@ export interface Gebaeude {
   /** Was die Maschine herstellt, durchlässt, empfängt oder welche Proben sie holt. */
   wahl?: Zutat;
   rolle?: Rolle;
-  /** Rohre im laufenden Arbeitsgang des Kernbohrers. */
+  /** Rohre im laufenden Arbeitsgang des Kernbohrers oder Siedler in der Wohnkuppel. */
   menge?: number;
   /** Nummer des Schachts, an dem der Kernbohrer arbeitet. */
   schacht?: number;
@@ -147,6 +149,13 @@ export class Fabrik {
   geborgen: number[] = [];
   meteore: Meteor[] = [];
   gesammelt = 0;
+
+  auftraege: Auftrag[] = [];
+  /** Ausgelieferte Aufträge auf diesem Planeten. */
+  erledigt = 0;
+  /** Alle Siedler auf dem Planeten und ihr Faktor auf das Tempo aller Maschinen. */
+  siedler = 0;
+  get fleiss(): number { return 1 + Math.min(SIEDLER_MAX, Math.floor(this.siedler) * SIEDLER_PLUS); }
 
   forschung: Stand = {};
   leistung: Stand = {};
@@ -301,6 +310,32 @@ export class Fabrik {
       this.meteore.push({ x, y, seit: this.zeit });
       return;
     }
+  }
+
+  // ---------- Aufträge und Siedler ----------
+  private pruefeAuftraege(vorher: number): void {
+    const n = Math.floor(this.zeit / AUFTRAG_ALLE);
+    if (n === Math.floor(vorher / AUFTRAG_ALLE)) return;
+    this.auftraege = this.auftraege.filter((a) => a.bis > this.zeit);
+    if (this.auftraege.length < AUFTRAEGE_MAX && this.geliefert.barren >= AUFTRAG_AB) this.auftraege.push(neuerAuftrag(this, n));
+  }
+  /** Nimmt die Ware aus dem Lager und zahlt den Lohn. */
+  liefereAus(a: Auftrag): boolean {
+    const i = this.auftraege.indexOf(a);
+    if (i < 0 || a.bis <= this.zeit || this.lager[a.was] < a.menge) return false;
+    this.lager[a.was] -= a.menge;
+    this.auftraege.splice(i, 1);
+    this.erledigt++;
+    this.nimmFund(a.lohn);
+    return true;
+  }
+  /** Siedler ziehen ein, solange Strom und Vorräte da sind, und sonst langsam wieder aus. */
+  private schrittKuppel(g: Gebaeude, dt: number): void {
+    if (g.fortschritt <= 0 && this.lager.stoff >= 1 && this.netzVon(g)) { this.lager.stoff--; this.statistik.verbrauche('stoff'); g.fortschritt = 1; }
+    g.arbeitet = g.fortschritt > 0;
+    g.fortschritt = Math.max(0, g.fortschritt - dt / VORRAT_SEKUNDEN);
+    const gut = g.arbeitet && (this.netzVon(g)?.anteil ?? 0) > 0.5;
+    g.menge = Math.min(BEWOHNER, Math.max(0, (g.menge ?? 0) + dt * (gut ? 0.2 : -0.1)));
   }
 
   bei(x: number, y: number): Gebaeude | undefined { return drin(x, y) ? this.belegt.get(feld(x, y)) : undefined; }
@@ -492,11 +527,13 @@ export class Fabrik {
     const vorher = this.zeit, sekunde = Math.floor(vorher);
     this.zeit += dt;
     this.pruefeMeteor(vorher);
+    this.pruefeAuftraege(vorher);
     if (Math.floor(this.zeit) !== sekunde) this.minute[Math.floor(this.zeit) % 60] = 0;
     this.rechneStrom(dt);
     this.statistik.schritt(dt, this.strom.angebot, this.strom.bedarf);
     this.pruefeNacht();
     let labore = 0;
+    this.siedler = this.gebaeude.reduce((n, g) => n + (g.typ === 'kuppel' ? g.menge ?? 0 : 0), 0);
     for (const g of this.gebaeude) {
       const tempo = this.tempoVon(g), d = dt * tempo;
       switch (g.typ) {
@@ -515,6 +552,7 @@ export class Fabrik {
         case 'mast': case 'umspannwerk': case 'grossmast': g.arbeitet = this.netzVon(g)!.angebot > 0; break;
         case 'taktgeber': g.arbeitet = !!this.amTakt.get(g)?.some((n) => n.arbeitet); break;
         case 'laterne': g.arbeitet = true; break;
+        case 'kuppel': this.schrittKuppel(g, dt); break;
       }
       if (g.arbeitet) g.uhr += ERZEUGER.has(g.typ) ? dt : d;
       if (g.ausgang.length && g.typ !== 'filter' && !(g.typ === 'station' && g.rolle === 'ein')) this.legeAb(g);
@@ -525,10 +563,10 @@ export class Fabrik {
   /** Tempo einer Maschine aus Strom, Überladung und der endlosen Forschung „Tempo“. */
   tempoVon(g: Gebaeude): number {
     const takt = this.takt(g);
-    if (g.typ === 'sonnenofen') return this.lichtBei(g.x) * this.sonneImSturm * this.w.alle * takt;
-    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub(g) * this.w.alle * takt;
+    if (g.typ === 'sonnenofen') return this.lichtBei(g.x) * this.sonneImSturm * this.w.alle * this.fleiss * takt;
+    if (this.w.schmelzeOhneStrom && SCHMELZEN.has(g.typ)) return this.schub(g) * this.w.alle * this.fleiss * takt;
     const a = this.netzVon(g)?.anteil ?? 0;
-    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub(g) * this.w.alle * takt;
+    return (g.typ === 'bohrer' ? a : TEMPO.ohneStrom + (1 - TEMPO.ohneStrom) * a) * this.schub(g) * this.w.alle * this.fleiss * takt;
   }
   /** Faktor durch die Taktgeber neben dieser Maschine. Ohne vollen Strom wirken sie schwächer. */
   takt(g: Gebaeude): number {
@@ -1003,6 +1041,10 @@ export class Fabrik {
       case 'puffer': return `${g.ausgang.length} von ${PUFFER_MAX} Waren im Lager.`;
       case 'akku': return `${Math.round(((g.ladung ?? 0) / this.w.akku) * 100)} % voll.`;
       case 'laterne': return this.lichtBei(g.x) > 0.5 ? 'Lädt sich für die Nacht auf.' : 'Leuchtet.';
+      case 'kuppel': {
+        const n = Math.floor(g.menge ?? 0), alle = `Alle ${Math.floor(this.siedler)} Siedler zusammen: Maschinen ${zahl((this.fleiss - 1) * 100)} % schneller.`;
+        return `${n} von ${BEWOHNER} Plätzen bewohnt. ${!g.arbeitet ? `Es fehlt ${w.stoff} im Lager, die Siedler ziehen aus.` : (this.netzVon(g)?.anteil ?? 0) <= 0.5 ? 'Zu wenig Strom, die Siedler ziehen aus.' : alle}`;
+      }
       case 'taktgeber': {
         const n = this.amTakt.get(g)?.length ?? 0;
         if (!n) return 'Wartet: Neben ihm steht keine Maschine.';

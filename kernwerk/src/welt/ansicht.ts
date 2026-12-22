@@ -14,12 +14,13 @@ import { Gelaende, PEGEL } from './gelaende';
 import { Himmel, LUFT, spiegelwelt } from './himmel';
 import type { Kamera } from './kamera';
 import { Leben } from './leben';
+import { Siedler, faehre } from './siedler';
 import { punkt, stelle } from './kugel';
 import { bandmodell, drohne, flughoehe, modell, rotoren } from './modelle';
 import type { Quelle } from './modelle';
 import { BEWUCHS, RUND, ZIERDE, erzform, istKristall, meteorform, warenform, wrackform } from './natur';
 import { Schar } from './schar';
-import { Umwelt, stoff, teilestoff } from './stoff';
+import { Umwelt, glasstoff, stoff, teilestoff } from './stoff';
 import { textur } from './texturen';
 
 /** Teil eines Bauplans, relativ zur Ecke oben links. */
@@ -45,7 +46,7 @@ const TON: Record<Quelle[0], [Color, number, boolean]> = {
 /** Wie dunkel Wolkenschatten sind. */
 const WOLKIG: Record<Fabrik['id'], number> = { eis: 0.5, lava: 0.35, wueste: 0.4, salz: 0.45, pilz: 0.6, kristall: 0.4, sturm: 0.55, ruinen: 0.5 };
 const WARM = new Color('#ffdcae');
-const SEKTOREN = 30, WEISSBLAU = new Color('#dff2ff'), SCHWEIF = new Color('#6ab4ff');
+const SEKTOREN = 30, REIHEN = 3, WEISSBLAU = new Color('#dff2ff'), SCHWEIF = new Color('#6ab4ff');
 const MASTHOEHE = (g: Gebaeude) => (g.typ === 'grossmast' ? 2.3 : g.typ === 'umspannwerk' ? 1.9 : 1.42);
 const MASTMITTE = (g: { typ: Typ }) => GEBAEUDE[g.typ].groesse / 2;
 const DREHBAR: ReadonlySet<Typ> = new Set<Typ>(['band', 'filter', 'tunnel']);
@@ -63,6 +64,9 @@ export class Ansicht {
   private readonly zeichen: Zeichen;
   private readonly wetter: Wetter;
   private readonly leben: Leben;
+  private readonly siedler: Siedler;
+  private abholung = -99;
+  private erledigt: number;
   private readonly stoffe;
   private readonly scharen = new Map<string, Schar>();
   private readonly merker = new Map<Gebaeude, Merker>();
@@ -94,7 +98,7 @@ export class Ansicht {
     this.gelaende.schritt(10);
     this.altUmbau = f.umbau.slice();
     this.himmel = new Himmel(this.szene, f.id, w.u.uSonne, w.u.uUhr);
-    this.stoffe = { teil: teilestoff(w), geist: teilestoff(w, true), natur: teilestoff(w, false, true), rund: teilestoff(w, false, true, true) };
+    this.stoffe = { teil: teilestoff(w), geist: teilestoff(w, true), glas: glasstoff(w), natur: teilestoff(w, false, true), rund: teilestoff(w, false, true, true) };
     this.stoffe.natur.flatShading = true;
     this.stoffe.natur.customProgramCacheKey = () => 'natur';
     this.sonne.color.set(LUFT[f.id].sonne);
@@ -116,6 +120,8 @@ export class Ansicht {
     for (const g of f.gebaeude) this.merke(g, -99);
     kamera.hoehe = this.gelaende.hoehe;
     this.leben = new Leben(f, this.gelaende.hoehe, (n, form) => this.schar(n, form));
+    this.siedler = new Siedler(f, this.gelaende.hoehe, (n, form) => this.schar(n, form));
+    this.erledigt = f.erledigt;
     kamera.dach = (x, y) => { const g = f.bei(Math.floor(x), Math.floor(y)); return g && g.typ !== 'band' ? Math.max(this.gelaende.hoehe(x, y), Math.min(1.1, modell(g.typ as Exclude<Typ, 'band'>, f.id).hoehe * 0.6)) : this.gelaende.hoehe(x, y); };
     this.schatten();
   }
@@ -129,11 +135,11 @@ export class Ansicht {
 
   /** Verteilt Brocken auf den Vorkommen und Zierde in der Landschaft. */
   private streue(): void {
-    const { f } = this, k = f.karte, breit = BREITE / SEKTOREN, leer = () => Array.from({ length: SEKTOREN }, (_, i): Sektor => ({ stuecke: [], mitte: punkt((i + 0.5) * breit, MITTE_Y, 0, new Vector3()), schmutzig: true }));
+    const { f } = this, k = f.karte, breit = BREITE / SEKTOREN, hoch = HOEHE / REIHEN, leer = () => Array.from({ length: SEKTOREN * REIHEN }, (_, i): Sektor => ({ stuecke: [], mitte: punkt(((i % SEKTOREN) + 0.5) * breit, NORD + (Math.floor(i / SEKTOREN) + 0.5) * hoch, 0, new Vector3()), schmutzig: true }));
     this.sektoren.erz = leer(); this.sektoren.zier = leer(); this.sektoren.klein = leer();
     const farben = PLANETEN[f.id].farben, zahl = ZIERDE[f.id].reduce((n, [, h]) => n + h, 0);
     for (let y = NORD; y < SUED; y++) for (let x = 0; x < BREITE; x++) {
-      const s = Math.floor(x / breit), e = k.erz(x, y);
+      const s = Math.floor(x / breit) + SEKTOREN * Math.floor((y - NORD) / hoch), e = k.erz(x, y);
       if (e) {
         if (e === 'eigen' && PLANETEN[f.id].eigenIst === 'bauplatz') {
           for (let i = 0; i < 2; i++) { const a = wuerfel(x, y, i), b = wuerfel(y, x, i + 5); this.sektoren.erz[s].stuecke.push([stelle(x + 0.2 + a * 0.6, y + 0.2 + b * 0.6, 0, new Matrix4()).multiply(S.makeRotationY(a * 9)).multiply(S.makeScale(0.6, 0.3, 0.6)), 0, new Color(farben.eigen[1]), feld(x, y)]); }
@@ -165,12 +171,15 @@ export class Ansicht {
     const f = this.f, da = (n: number) => f.bei(n % BREITE, Math.floor(n / BREITE) + NORD);
     for (const art of ['erz', 'zier', 'klein'] as const) {
       const zuFern = art === 'zier' ? this.kamera.d > 120 : art === 'klein' && (this.kamera.d > 52 || this.buehne.guete === 'niedrig');
-      const nah = this.sektoren[art].map((s, i) => (v.copy(this.kamera.kam.position).normalize().dot(s.mitte) / RADIUS > (this.kamera.d > 90 ? 0 : art === 'klein' ? 0.6 : 0.35) ? i : -1)).filter((i) => i >= 0), name = `${nah}|${kraft}|${zuFern}`;
+      const nah = this.sektoren[art].map((s, i) => (v.copy(this.kamera.kam.position).normalize().dot(s.mitte) / RADIUS > (this.kamera.d > 90 ? 0 : 0.35) && (kugel.center.copy(s.mitte), (kugel.radius = 17), sicht.intersectsSphere(kugel)) ? i : -1)).filter((i) => i >= 0), 
+        // Aus der Ferne reicht weniger Bewuchs.
+        dicht = art === 'klein' ? Math.max(0.3, Math.ceil(klemme(1.55 - this.kamera.d / 42) * 5) / 5) : 1, name = `${nah}|${kraft}|${zuFern}|${dicht}`;
       if (this.gelegt[art] === name) continue;
       this.gelegt[art] = name;
       const ziele = this[art];
       for (const z of ziele) z.leere();
       if (!zuFern) for (const i of nah) for (const [m, sorte, c, n] of this.sektoren[art][i].stuecke) {
+        if (dicht < 1 && (m.elements[12] * 97.3 + 1e4) % 1 > dicht) continue;
         const g = da(n);
         // Unter Minen bleibt das Erz sichtbar, alles andere räumt den Platz.
         if (art === 'erz' ? g && g.typ !== 'mine' && g.typ !== 'grossmine' : g || f.umbau[n] || f.meteorBei(n % BREITE, Math.floor(n / BREITE) + NORD)) continue;
@@ -185,9 +194,9 @@ export class Ansicht {
     this.merker.set(g, m);
     return m;
   }
-  private schar(name: string, form: () => BufferGeometry, geist = false): Schar {
+  private schar(name: string, form: () => BufferGeometry, geist = false, glas = false): Schar {
     let s = this.scharen.get(name);
-    if (!s) this.scharen.set(name, (s = new Schar(form(), geist ? this.stoffe.geist : this.stoffe.teil, this.szene, 16, false, !geist)));
+    if (!s) this.scharen.set(name, (s = new Schar(form(), geist ? this.stoffe.geist : glas ? this.stoffe.glas : this.stoffe.teil, this.szene, 16, false, !geist && !glas)));
     return s;
   }
 
@@ -242,6 +251,8 @@ export class Ansicht {
     this.legeBlitze();
     this.fliegen();
     if (!this.ruhig) this.leben.male(this.zeit, dt, k, this.dunst, this.gelaende.glut.value);
+    if (k.d < 60) this.siedler.male(this.zeit, k);
+    this.holeAb(dt);
     this.geister(b);
     this.lebe();
     for (const s of this.scharen.values()) s.schliesse();
@@ -367,7 +378,7 @@ export class Ansicht {
     const p = name === 'mine' ? this.f.id : '';
     teile.forEach((t, i) => {
       if (t.gelenk) { G.identity(); if (t.gelenk(G, uhr, g) === false) return; N.multiplyMatrices(M, G); } else N.copy(M);
-      this.schar(`${geist ? 'geist-' : ''}${name}${p}-${i}-${fein}`, () => t.geo, geist).lege(N, 0, geist ? +frei : an, blitz, 0);
+      this.schar(`${geist ? 'geist-' : ''}${name}${p}-${i}-${fein}`, () => t.geo, geist, t.glas).lege(N, 0, geist ? +frei : an, blitz, 0);
     });
   }
   private bandform(g: Gebaeude): number {
@@ -473,6 +484,23 @@ export class Ansicht {
     }
   }
 
+  /** Nach einem Auftrag schwebt eine Fähre über die Kapsel, zieht die Kisten hoch und fliegt davon. */
+  private holeAb(dt: number): void {
+    if (this.f.erledigt !== this.erledigt) { this.erledigt = this.f.erledigt; this.abholung = this.zeit; this.klang('landung', ...this.f.karte.kapsel); }
+    const t = this.zeit - this.abholung;
+    if (t > 11) return;
+    const [x, y] = this.f.karte.kapsel, X = x + 1, Y = y + 1, an = klemme(1 - t / 3.6), ab = klemme((t - 7.4) / 3.6), weg = an ** 2 * 46 - ab ** 2.4 * 70, h = 3.1 + an ** 1.7 * 22 + ab ** 2 * 34 + Math.sin(this.zeit * 1.7) * 0.05 * (1 - an) * (1 - ab), neig = an * 0.35 - Math.min(1, ab * 3) * (1 - ab) * 0.5 - ab * 0.25;
+    stelle(X - weg, Y - weg * 0.22, h, N).multiply(S.makeRotationY(-0.22)).multiply(S.makeRotationZ(neig));
+    faehre((n, form) => this.schar(n, form)).lege(N);
+    for (const [a, c] of [[-0.75, 0.72], [-0.75, -0.72], [0.65, 0.72], [0.65, -0.72]]) for (let i = 0; i < 6; i++) { const q = (this.zeit * 6 + i / 6) % 1; v.set(a, -0.2 - q * 0.75, c).applyMatrix4(N); this.dunst.lege(v, 0.2 * (1 - q * 0.6), i % 2 ? WEISSBLAU : SCHWEIF, (1 - q) * 0.9, true, i / 6); }
+    if (ab > 0) for (let i = 0; i < 12; i++) { v.set(-1.4 - i * 0.22 * ab * 3, 0.1, 0).applyMatrix4(N); this.dunst.lege(v, 0.36 * (1 - i / 14), i < 4 ? WEISSBLAU : SCHWEIF, (1 - i / 12) * 1.2, true, i / 12); }
+    if (h < 6 && Math.random() < dt * 40) this.stosse(X, Y, 0.1, 2, 'staub', 2.8, 1.8);
+    // Kisten steigen im Lichtstrahl auf.
+    if (t > 3.6 && t < 7.4) {
+      for (let i = 0; i < 22; i++) { const q = (this.zeit * 0.7 + i / 22) % 1; punkt(X + Math.cos(i * 2.4) * 0.3, Y + Math.sin(i * 2.4) * 0.3, 1 + q * 1.8, v); this.dunst.lege(v, 0.09, WEISSBLAU, Math.sin(q * Math.PI) * 0.8, true, i / 22); }
+      for (let i = 0; i < 4; i++) { const q = (t - 3.8 - i * 0.7) / 1.3; if (q > 0 && q < 1) this.schar('frachtkiste', () => new Former(true).kasten(0, -0.14, 0, 0.3, 0.26, 0.3, 'gold', { k: 0.02 }).kasten(0, -0.04, 0, 0.31, 0.06, 0.31, 'rot', { k: 0 }).fertig().teile[0].geo).lege(stelle(X, Y, 1.1 + q * 1.8, G).multiply(S.makeRotationY(q * 3 + i))); }
+    }
+  }
   private fliegeDrohne(g: Gebaeude, m: Merker): void {
     const fl = g.flug!, q = klemme(fl.t / fl.dauer) * 2, t = q > 1 ? 2 - q : q, h = 0.45 + Math.min(1, t * 6, (1 - t) * 6 + (q > 1 ? 0.2 : 0)) * 1.7, dx = dX(fl.x + 1, m.x), dy = fl.y + 1 - m.y, a = Math.atan2(dy, dx) + (q > 1 ? Math.PI : 0);
     stelle(m.x + dx * t, m.y + dy * t, h + Math.sin(this.zeit * 3 + m.x) * 0.04, N).multiply(S.makeRotationY(-a)).multiply(S.makeRotationZ(-0.16)).multiply(S.makeScale(1.35, 1.35, 1.35));

@@ -62,7 +62,8 @@ export class Leben {
   }
 
   male(zeit: number, dt: number, mitte: { x: number; y: number; d: number }, dunst: Dunst, glut: number): void {
-    if (mitte.d < 75) this.fliegt(zeit, dt, mitte);
+    // Ganz nah am Boden flögen die Tiere sonst mitten durchs Bild.
+    if (mitte.d < 75 && mitte.d > 8.5) this.fliegt(zeit, dt, mitte);
     if (mitte.d < 80) this.geschieht(zeit, mitte, dunst, glut);
   }
 

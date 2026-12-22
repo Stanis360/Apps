@@ -3,6 +3,7 @@ import { PLANETEN } from '../daten';
 import type { PlanetId, Typ } from '../daten';
 import type { Gebaeude } from '../fabrik';
 import { Former } from './former';
+import type { Farbe } from './former';
 import type { Teil } from './former';
 import { antenne, fass, kiste, klima, leiter, schrank } from './bauteile';
 import { E4, HEISS, KALT, S, TAU, WARM, drehe, fenster, gelaender, klemme, pumpe, reaktor, schlot, sockel } from './bauteile';
@@ -150,6 +151,42 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
       b.zyl(0, 1.12, 0, 0.1, 0.13, 0.03, 'dunkel').zyl(0, 1.15, 0, 0.085, 0.1, 0.2, 'lampe');
       for (let k = 0; k < 4; k++) { const a = k * TAU / 4 + 0.785; b.stab([Math.cos(a) * 0.115, 1.14, Math.sin(a) * 0.115], [Math.cos(a) * 0.135, 1.36, Math.sin(a) * 0.135], 0.011, 'dunkel'); }
       b.zyl(0, 1.36, 0, 0.19, 0.03, 0.09, 'rot', { ecken: 4 }).kugel(0, 1.47, 0, 0.026, 'gold').fertig();
+    },
+  },
+  kuppel: {
+    hoehe: 1.9, lampen: [[0, 0, 4.4, WARM], [0, 1.6, 2.4, WARM]], quellen: [],
+    form(b) {
+      const wiese: Farbe = ['#6f9a48', 0.9, 0], laub: Farbe[] = [['#4f8a3a', 0.8, 0], ['#7fae45', 0.8, 0], ['#e08a3c', 0.8, 0]];
+      b.zyl(0, -0.05, 0, 1.44, 1.4, 0.2, 'beton').ring(0, 0.16, 0, 1.36, 0.035, 'rot').zyl(0, 0.15, 0, 1.3, 1.26, 0.1, 'hell').ring(0, 0.27, 0, 1.25, 0.035, 'gold');
+      b.drinnen = true;
+      b.zyl(0, 0.2, 0, 1.2, 1.2, 0.08, wiese, { k: 0 });
+      // Wege und ein Teich
+      b.kasten(0, 0.27, 0.6, 0.2, 0.02, 1.2, ['#d8c39a', 0.9, 0], { k: 0 }).zyl(0, 0.27, 0, 0.27, 0.27, 0.02, ['#d8c39a', 0.9, 0], { k: 0 }).zyl(0.62, 0.27, 0.42, 0.26, 0.26, 0.015, ['#4fb6d8', 0.05, 0.1, 0.25], { k: 0 }).ring(0.62, 0.28, 0.42, 0.26, 0.022, 'beton');
+      // Häuser mit Giebeldach, Tür und hellen Fenstern
+      for (const [x, z, ry, g, dach] of [[-0.62, 0.3, 0.5, 1, 'rot'], [-0.5, -0.52, 2.2, 1.15, 'kupfer'], [0.5, -0.5, -0.7, 1.25, 'rot']] as const) {
+        const c = Math.cos(ry), s = Math.sin(ry), o = (a: number, d: number) => [x + a * c + d * s, z - a * s + d * c] as const;
+        b.kasten(x, 0.27, z, 0.36 * g, 0.24 * g, 0.28 * g, 'hell', { ry, k: 0.012 });
+        const m = new Matrix4().makeRotationY(ry).setPosition(x, 0.27 + 0.24 * g, z);
+        b.nimm(Object.assign(new Former(b.fein), { drinnen: true }).dreh(0, 0, 0, [[0.225 * g, -0.21 * g], [0.225 * g, 0.21 * g], [0, 0.21 * g]], dach, { ecken: 3, m: new Matrix4().makeRotationZ(Math.PI / 2).multiply(new Matrix4().makeRotationY(Math.PI)) }).fertig().teile[0].geo.scale(1, 0.75, 1).translate(0, 0.085 * g, 0), dach, m);
+        for (const a of [-0.1, 0.1]) { const [u, w] = o(a * g, 0.145 * g); b.kasten(u, 0.27 + 0.1 * g, w, 0.075 * g, 0.075 * g, 0.012, 'fenster', { ry, k: 0 }); }
+        const [u, w] = o(0, 0.145 * g); b.kasten(u, 0.27, w, 0.075 * g, 0.15 * g, 0.014, 'holzS', { ry, k: 0 });
+        const [p, q] = o(0.1 * g, -0.05 * g); b.kasten(p, 0.27 + 0.3 * g, q, 0.05 * g, 0.16 * g, 0.05 * g, 'rotS', { ry, k: 0 });
+      }
+      // Bäume, Büsche und Beete
+      for (const [x, z, h, i] of [[-0.95, -0.12, 0.5, 0], [-0.08, -0.86, 0.62, 1], [0.95, -0.06, 0.52, 2], [0.3, 0.86, 0.42, 0], [-0.4, 0.88, 0.46, 1], [0.05, -0.42, 0.44, 0]] as const) {
+        b.stab([x, 0.26, z], [x + 0.02, 0.26 + h * 0.6, z], 0.022, 'holzS', 0.014, 6);
+        for (let k = 0; k < 4; k++) b.stein(x + Math.cos(k * 2.1) * 0.07 * +(k > 0), 0.26 + h * (0.68 + (k % 3) * 0.13), z + Math.sin(k * 2.1) * 0.07 * +(k > 0), 0.115, laub[i], k, 0.9, 0.18);
+      }
+      if (b.fein) for (let k = 0; k < 26; k++) { const a = k * 2.4, r = 1.02 + (k % 3) * 0.06; if (Math.abs(Math.cos(a) * r) < 0.2 && Math.sin(a) > 0) continue; b.kugel(Math.cos(a) * r, 0.29, Math.sin(a) * r, 0.035, k % 4 ? wiese : ([['#ff8fb0', 0.7, 0], ['#ffd45e', 0.7, 0], ['#d9a0ff', 0.7, 0]] as Farbe[])[k % 3]); }
+      b.stab([0, 0.27, 0], [0, 0.72, 0], 0.016, 'dunkel').kugel(0, 0.76, 0, 0.06, 'lampe').kasten(0, 0.27, 0.16, 0.16, 0.06, 0.06, 'holzS', { k: 0 });
+      // Rippen, Kranz und Schleuse
+      b.drinnen = false;
+      const R = 1.22, H = 1.32;
+      for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8 + TAU / 16; b.rohr(Array.from({ length: 6 }, (_, i) => { const q = (i / 5) * 1.45; return [Math.cos(a) * R * Math.cos(q), 0.28 + H * Math.sin(q), Math.sin(a) * R * Math.cos(q)]; }), 0.022, 'hell'); }
+      b.ring(0, 0.28 + H * Math.sin(0.62), 0, R * Math.cos(0.62), 0.016, 'hell').zyl(0, 0.24 + H, 0, 0.2, 0.14, 0.1, 'rot').kugel(0, 0.4 + H, 0, 0.04, 'rotL');
+      b.kasten(0, 0.08, 1.28, 0.5, 0.52, 0.32, 'hell', { k: 0.05 }).kasten(0, 0.6, 1.28, 0.54, 0.05, 0.36, 'rot').kasten(0, 0.12, 1.435, 0.26, 0.36, 0.03, 'dunkel').kasten(0, 0.5, 1.45, 0.2, 0.04, 0.02, 'lampe').kasten(0, 0, 1.45, 0.4, 0.07, 0.1, 'stahlS');
+      b.kasten(-1.02, 0.12, 1.02, 0.34, 0.36, 0.34, 'hellS', { ry: 0.78 }).kasten(1.02, 0.12, 1.02, 0.34, 0.36, 0.34, 'hellS', { ry: 0.78 }).fertig();
+      b.kuppel(0, 0.28, 0, R, ['#d6f0f7', 0.04, 0.1], H / R).fertig(undefined, true);
     },
   },
   umspannwerk: {
@@ -474,6 +511,7 @@ const BEIWERK: Partial<Record<Typ, (b: Former) => void>> = {
   station: (b) => { kiste(b, -0.36, 0.3, -0.76, 0.17); kiste(b, -0.16, 0.3, -0.78, 0.13, 'rotS', 0.6); kiste(b, -0.34, 0.43, -0.76, 0.12, 'gold', 0.5); schrank(b, 0.2, 0.3, -0.78, 0); antenne(b, -0.72, 0.6, 0.28, 0.6); },
   frachter: (b) => { schrank(b, 0, 0.08, -0.86, 0); fass(b, 0.3, 0.08, 0.84, 'gold'); fass(b, 0.48, 0.08, 0.86, 'rot'); b.rohr([[-0.78, 0.2, 0.2], [-0.62, 0.16, 0.1], [-0.4, 0.3, 0]], 0.03, 'gummi'); },
   rampe: (b) => { leiter(b, 0.92, -0.1, 0.1, 3.1, false); schrank(b, -0.36, 0.08, -0.84, 0); kiste(b, -0.8, 0.08, 0.76, 0.18); kiste(b, -0.6, 0.08, 0.82, 0.14, 'rotS', 0.6); fass(b, 0.3, 0.08, 0.84, 'gold'); },
+  kuppel: (b) => { klima(b, -1.02, 0.48, 1.02, 0.2); klima(b, 1.02, 0.48, 1.02, 0.2); antenne(b, 1.12, 0.12, -0.9, 1.2); fass(b, -1.2, 0.12, -0.8, 'blau'); fass(b, -1.06, 0.12, -0.96, 'gold'); kiste(b, 1.3, 0.12, 0.5, 0.16); },
   methan: (b) => { klima(b, 0.42, 0.74, 0.44, 0.26); leiter(b, 0.88, 0.5, 0.08, 0.76, false); schrank(b, -0.2, 0.08, 0.8, 0); antenne(b, 0.76, 0.74, 0.1, 0.5); leiter(b, -0.42, 0.24, 0.1, 0.9); },
   fusion: (b) => { schrank(b, 0.62, 0.08, 0.8, 0.5); schrank(b, -0.62, 0.08, 0.8, -0.5); leiter(b, 0, -0.86, 0.1, 0.66); },
   magma: (b) => { schrank(b, 0.62, 0.08, 0.8, 0.5); fass(b, -0.66, 0.08, 0.76, 'gold'); fass(b, -0.8, 0.08, 0.64, 'rot'); leiter(b, 0, -0.86, 0.1, 0.66); },

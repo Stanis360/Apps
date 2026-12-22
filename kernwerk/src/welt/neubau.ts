@@ -8,7 +8,7 @@ type Neu = 'bio' | 'resonator' | 'blitz' | 'plasma' | 'moorpumpe' | 'brutkammer'
   | 'nullpunkt' | 'grossmast' | 'rohrfabrik' | 'schmiede' | 'katapult' | 'empfaenger' | 'antimaterie';
 type Stoff = readonly [string, number, number, number?, number?];
 const GRUEN = '#6dffb0', LILA = '#c48cff', TUERKIS = '#4ff0dc', BLITZ = '#9fd4ff';
-const gruenH: Stoff = ['#9dffcf', 0.3, 0, 1.7, 2], lilaH: Stoff = ['#e2b4ff', 0.2, 0, 1.6], tuerkis: Stoff = ['#5ff5e0', 0.25, 0, 2.2], strom: Stoff = ['#b8e2ff', 0.2, 0, 3.2], glasG: Stoff = ['#7fe0b4', 0.06, 0.2, 0.35], glasL: Stoff = ['#c79bff', 0.05, 0.3, 0.3];
+const gruenH: Stoff = ['#9dffcf', 0.3, 0, 1.7, 2], lilaH: Stoff = ['#e2b4ff', 0.2, 0, 1.6], tuerkis: Stoff = ['#5ff5e0', 0.25, 0, 2.2], strom: Stoff = ['#b8e2ff', 0.2, 0, 3.2], glasK: Stoff = ['#a8f0cf', 0.04, 0.1], glasL: Stoff = ['#c79bff', 0.05, 0.3, 0.3];
 const flimmer = (t: number) => Math.sin(t * 31) + Math.sin(t * 47 + 1) > 0.35;
 const arbeitet = (g?: { arbeitet?: boolean }) => !g || g.arbeitet !== false;
 /** Gezackter Blitz zwischen zwei Punkten. */
@@ -33,13 +33,19 @@ export const NEUBAU: Record<Neu, Bau> = {
     hoehe: 1.5, lampen: [[0, 0.1, 3, GRUEN]], quellen: [['dampf', 0.66, 1.4, -0.62, 0.7]],
     form(b) {
       sockel(b, 2);
-      b.zyl(-0.22, 0.08, 0.12, 0.66, 0.62, 0.3, 'hell').ring(-0.22, 0.2, 0.12, 0.65, 0.035, 'rot').ring(-0.22, 0.4, 0.12, 0.6, 0.03, 'gold').kuppel(-0.22, 0.4, 0.12, 0.57, glasG, 1.25);
+      b.zyl(-0.22, 0.08, 0.12, 0.66, 0.62, 0.3, 'hell').ring(-0.22, 0.2, 0.12, 0.65, 0.035, 'rot').ring(-0.22, 0.4, 0.12, 0.6, 0.03, 'gold');
+      // Unter dem Glas wächst ein kleiner Pilzgarten.
+      b.drinnen = true;
+      b.zyl(-0.22, 0.38, 0.12, 0.55, 0.55, 0.05, ['#4c7a3a', 0.9, 0], { k: 0 });
+      for (let k = 0; k < (b.fein ? 9 : 4); k++) { const a = k * 2.4, r = 0.14 + (k % 3) * 0.13; pilz(b, -0.22 + Math.cos(a) * r, 0.42, 0.12 + Math.sin(a) * r, 0.13 + (k % 4) * 0.06, 0.07 + (k % 3) * 0.02, ([['#e0612f', 0.5, 0, 0.25], ['#63d8a4', 0.4, 0, 0.6], ['#c46be0', 0.5, 0, 0.35]] as Stoff[])[k % 3]); }
+      b.drinnen = false;
       for (let k = 0; k < 6; k++) { const a = (k * TAU) / 6; b.rohr([[-0.22 + Math.cos(a) * 0.6, 0.38, 0.12 + Math.sin(a) * 0.6], [-0.22 + Math.cos(a) * 0.55, 0.78, 0.12 + Math.sin(a) * 0.55], [-0.22 + Math.cos(a) * 0.12, 1.12, 0.12 + Math.sin(a) * 0.12]], 0.022, 'hell'); }
       b.zyl(-0.22, 1.08, 0.12, 0.14, 0.1, 0.12, 'rot');
       b.kasten(0.64, 0.08, 0.3, 0.46, 0.5, 1.1, 'hell', { k: 0.05 }).kasten(0.64, 0.2, 0.3, 0.49, 0.08, 1.13, 'rot', { k: 0.01 }).zyl(0.66, 0.08, -0.62, 0.2, 0.17, 1.2, 'stahlS').ring(0.66, 1.18, -0.62, 0.18, 0.03, 'rot').zyl(-0.68, 0.08, -0.68, 0.19, 0.19, 0.5, ['#e05fb4', 0.35, 0.1]).kuppel(-0.68, 0.58, -0.68, 0.19, 'hell', 0.6);
       fenster(b, 0.64, 0.36, 0.86, 0.36, 2); b.rohr([[-0.68, 0.5, -0.5], [-0.6, 0.74, -0.4], [-0.44, 0.62, -0.3]], 0.05, 'kupfer').rohr([[0.2, 0.3, 0.6], [0.4, 0.3, 0.74], [0.5, 0.26, 0.6]], 0.05, 'stahl').fertig();
       for (let k = 0; k < 7; k++) b.kugel(Math.cos(k * 2.2) * 0.28, (k % 4) * 0.13, Math.sin(k * 2.2) * 0.28, 0.05 + (k % 3) * 0.02, k % 2 ? gruenH : ['#ffb0e2', 0.3, 0, 1.4, 2]);
-      b.fertig((m, t) => m.makeRotationY(t * 0.5).setPosition(-0.22, 0.52 + Math.sin(t * 1.3) * 0.06, 0.12));
+      b.fertig((m, t) => m.makeRotationY(t * 0.5).multiply(S.makeScale(0.7, 0.8, 0.7)).setPosition(-0.22, 0.66 + Math.sin(t * 1.3) * 0.06, 0.12));
+      b.kuppel(-0.22, 0.4, 0.12, 0.57, glasK, 1.25).fertig(undefined, true);
     },
   },
   moorpumpe: pumpe(['#6fae4a', 0.4, 0.1]),
@@ -47,11 +53,12 @@ export const NEUBAU: Record<Neu, Bau> = {
     hoehe: 1.3, lampen: [[0, 0.4, 2, GRUEN]], quellen: [['dampf', 0.24, 1.2, -0.24, 0.5]],
     form(b) {
       sockel(b, 1);
-      b.zyl(0, 0.08, 0, 0.42, 0.4, 0.26, 'hell').ring(0, 0.17, 0, 0.415, 0.028, 'rot').ring(0, 0.35, 0, 0.385, 0.022, 'gold').kuppel(0, 0.35, 0, 0.37, glasG, 1.0);
+      b.zyl(0, 0.08, 0, 0.42, 0.4, 0.26, 'hell').ring(0, 0.17, 0, 0.415, 0.028, 'rot').ring(0, 0.35, 0, 0.385, 0.022, 'gold');
       pilz(b, -0.08, 0.34, 0.04, 0.2, 0.17, ['#e0612f', 0.35, 0, 0.35]); pilz(b, 0.15, 0.34, -0.06, 0.13, 0.11, ['#d8453a', 0.35, 0, 0.35]); pilz(b, 0.05, 0.34, 0.2, 0.08, 0.08, ['#ff9a4a', 0.35, 0, 0.35]);
       b.zyl(0.28, 0.08, -0.3, 0.1, 0.085, 1.0, 'stahlS').ring(0.28, 1.04, -0.3, 0.09, 0.02, 'rot').kasten(-0.34, 0.08, -0.32, 0.18, 0.44, 0.18, 'gold').rohr([[0.28, 0.6, -0.22], [0.2, 0.8, -0.1], [0.05, 0.72, 0]], 0.03, 'kupfer').kasten(0, 0.14, 0.41, 0.24, 0.14, 0.05, 'glut').fertig();
       for (let k = 0; k < 5; k++) b.kugel(Math.cos(k * 1.3) * 0.2, (k % 3) * 0.08, Math.sin(k * 1.3) * 0.2, 0.018, gruenH);
       b.fertig((m, t) => m.makeRotationY(t * 0.9).setPosition(0, 0.5 + Math.sin(t * 1.8) * 0.04, 0));
+      b.kuppel(0, 0.35, 0, 0.37, glasK, 1.0).fertig(undefined, true);
     },
   },
   pilzfarm: {
