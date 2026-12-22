@@ -17,6 +17,7 @@ Survivors-Spiel mit Fabrik-Twist auf einem fremden Planeten. Konzept: `docs/supe
 | Leertaste | Dash: kurzer Sprung, dabei unverwundbar (alle 6 Sekunden) |
 | T | Geschütz aufstellen (nur Ingenieur; ist das Limit voll, wird das älteste versetzt) |
 | 1 / 2 / 3 | Verbesserung beim Level-up wählen |
+| 1 / 2 nach dem Boss | Beute sichern oder tiefer fahren (Endlosmodus) |
 | Esc | Pause |
 | M | Ton an / aus (überall) |
 
@@ -80,6 +81,15 @@ Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-prestige-design.md`.
 - **Gefahrenstufen:** Jede Gründung macht eine Stufe frei. Je Stufe haben Gegner +25 % Leben und +15 % Schaden, dafür gibt es +25 % Kristallerz. Leuchterz bleibt gleich.
 - Alte Spielstände: Das bisher verdiente Kristallerz wird aus Lager, Stufen und Gebieten zurückgerechnet. Gespeichert unter `tiefenkolonie.prestige`.
 
+## Endlosmodus
+
+Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-endlos-design.md`. Regeln in `src/logic/endless.ts`.
+
+- **Frei**, sobald die Kristallkönigin einmal besiegt ist. Dann kommt nach jedem Boss die Frage: Beute sichern oder tiefer fahren.
+- **Je Tiefe:** neue Höhle, 3 Minuten, dann der Boss. Gegner haben je Tiefe 1,5-faches Leben und 1,2-fachen Schaden, malgenommen und zusätzlich zur Gefahrenstufe. Ab Tiefe 5 kommen beide Bosse. Lebt ein Boss dort länger als 1 Minute, wird er alle 20 Sekunden wütender (Schaden × 1,4, etwas schneller).
+- Level, Karten, Leben, Beute, Schild und Käferrudel kommen mit, Geschütze nicht. Wer stirbt, verliert die Hälfte der ganzen Beute.
+- Besiegte Bosse und Rekorde (je Klasse und Schicht, im Menü auf der Klassenkarte) zählen sofort. Gespeichert unter `tiefenkolonie.endlos`.
+
 ## Entwickeln
 
 ```bash
@@ -90,6 +100,7 @@ npm run smoke    # automatischer Durchlauf im Browser
 npm run smoke:prestige  # kurzer Durchlauf nur für Prestige
 npm run smoke:boni  # Durchlauf nur für die Klassen-Boni
 npm run smoke:zaehmer   # kurzer Durchlauf nur für den Käferzähmer
+npm run smoke:endlos    # Durchlauf nur für den Endlosmodus
 npm run smoke:brenner   # kurzer Durchlauf nur für den Brenner
 npm run smoke:strom     # kurzer Durchlauf nur für Strom
 npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer

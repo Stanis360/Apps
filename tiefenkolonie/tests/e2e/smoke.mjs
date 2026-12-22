@@ -694,7 +694,7 @@ try {
   await sleep(150);
   check((await state()).menuLayer === 2, 'Danach wechselt S auf Schicht 2');
 
-  // 19) Kristallkönigin: Säulen, Strahl, Sieg schaltet nichts Neues frei, bringt aber Leuchterz
+  // 19) Kristallkönigin: Säulen, Strahl, Sieg bringt Leuchterz und den Endlosmodus
   await page.evaluate(() => window.__tk.base.clear());
   await open('&seed=4242&schicht=2');
   await startRun('1');
@@ -717,6 +717,11 @@ try {
   check((await state()).pillarsGone > 0, `Säulen zerfallen wieder (${(await state()).pillarsGone})`);
   check(await page.evaluate(() => window.__tk.caveConnected()), 'Höhle bleibt mit Säulen verbunden');
   await page.evaluate(() => window.__tk.killBoss());
+  // ab der Königin ist der Endlosmodus frei: erst kommt die Frage, 1 = Beute sichern
+  for (let i = 0; i < 60 && (await state()).scene !== 'descend'; i++) { await pickIfLevelUp(); await sleep(150); }
+  check((await state()).scene === 'descend', 'Nach der Königin kommt „Hoch oder tiefer?“');
+  await sleep(900);
+  await page.keyboard.press('1');
   await page.waitForFunction(() => window.__tk.state().scene === 'result', null, { timeout: 5000 });
   s = await state();
   check(s.result.outcome === 'sieg' && s.result.layer === 2 && s.result.glow > 0, `Sieg über die Königin bringt Leuchterz (${s.result.glow})`);
