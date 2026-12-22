@@ -419,6 +419,19 @@ export class BootScene extends Phaser.Scene {
       g.fillStyle(COLORS.visor);
       bolt(g, 22, 16, 1.3);
     });
+    // Glutofen: Basaltblock mit glühenden Rissen, Feuerraum und Blitz
+    machine('b-glutofen', 0x6b4a4e, (g) => {
+      g.fillStyle(0x523539).fillRoundedRect(4, 48, 56, 12, { tl: 0, tr: 0, bl: 8, br: 8 });
+      g.lineStyle(2, 0xff7a2b).lineBetween(5, 20, 10, 24).lineBetween(10, 24, 8, 31).lineBetween(59, 26, 55, 32).lineBetween(55, 32, 58, 38).lineBetween(7, 54, 13, 51);
+      g.fillStyle(ink).fillRoundedRect(13, 13, 38, 40, { tl: 19, tr: 19, bl: 2, br: 2 });
+      g.fillStyle(0x3a1a18).fillRoundedRect(17, 17, 30, 33, { tl: 15, tr: 15, bl: 0, br: 0 });
+      g.fillStyle(0xd93a10).fillTriangle(17, 50, 22, 30, 34, 50).fillTriangle(22, 50, 32, 20, 42, 50).fillTriangle(30, 50, 42, 29, 47, 50);
+      g.fillStyle(0xff8a3d).fillTriangle(20, 50, 26, 35, 34, 50).fillTriangle(25, 50, 33, 27, 40, 50).fillTriangle(32, 50, 40, 36, 45, 50);
+      g.fillStyle(COLORS.visor).fillTriangle(25, 50, 32, 35, 39, 50);
+      g.fillStyle(ink).fillCircle(52, 13, 10);
+      g.fillStyle(COLORS.visor);
+      bolt(g, 47, 5, 0.68);
+    });
     // Bohrer für alte Schichten: dunkler Schacht, Bohrkopf mit Rillen, Kristall in der Farbe des Fundes
     for (const [key, find] of [['b-bohrer1', COLORS.ore], ['b-bohrer2', COLORS.glow]] as const) {
       machine(key, COLORS.drill, (g) => {

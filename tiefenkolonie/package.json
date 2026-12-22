@@ -18,6 +18,7 @@
     "smoke:blitz": "node tests/e2e/blitzwerfer.mjs",
     "smoke:strom": "node tests/e2e/strom.mjs",
     "smoke:bohrer": "node tests/e2e/bohrer.mjs",
+    "smoke:ofen": "node tests/e2e/glutofen.mjs",
     "build:artifact": "vite build -c vite.artifact.config.ts"
   },
   "dependencies": {

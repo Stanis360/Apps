@@ -4,6 +4,7 @@ import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
 import { BUILD, CORE_KINDS, DX, DY, FORGES, GENERATOR_MW, HOCHOFEN_TICKS, KESSEL_GENERATORS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, drillTicks, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, TICK_MS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { DRILLS, DRILL_ZONE, isDrill, isDrillUnlocked, type DrillKind } from '../logic/drills';
+import { GLUTOFEN } from '../logic/glutofen';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -43,6 +44,8 @@ export class BaseScene extends Phaser.Scene {
   private cores = new Map<number, Phaser.GameObjects.Image[]>();
   /** Glühen und Blitz je Maschine mit Strom. */
   private powered = new Map<number, Phaser.GameObjects.Image[]>();
+  /** Glühen um den brennenden Glutofen. */
+  private ovenGlow: Phaser.GameObjects.Image | null = null;
   private keys!: Record<'W' | 'A' | 'S' | 'D', Phaser.Input.Keyboard.Key>;
   selected: Kind | null = null;
   rotation: Dir = 0;
@@ -69,6 +72,7 @@ export class BaseScene extends Phaser.Scene {
     this.images = new Map();
     this.cores = new Map();
     this.powered = new Map();
+    this.ovenGlow = null;
     this.lastKey = '';
     this.itemPool = [];
     this.ghosts = [];
@@ -361,6 +365,12 @@ export class BaseScene extends Phaser.Scene {
       else this.events.emit('askCore', b.x, b.y);
       return;
     }
+    if (b?.kind === 'glutofen') {
+      const p = this.fuelProblem(b);
+      if (p) this.events.emit('hint', p);
+      else this.events.emit('askFuel', b.x, b.y);
+      return;
+    }
     if (b && isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       this.events.emit('hint', T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
@@ -390,6 +400,25 @@ export class BaseScene extends Phaser.Scene {
     }
     audio.play('kaufen');
     this.events.emit('hint', T.base.core.done(T.base.names[b.kind], T.base.core.roman[b.core]));
+  }
+
+  /** Warum gerade kein Glutstein in den Glutofen kann; null, wenn es geht. */
+  private fuelProblem(b: Building): string | null {
+    const st = this.factory.fuelStatus(b.x, b.y);
+    if (st.ok) return null;
+    return st.reason === 'voll' ? T.base.oven.full(b.fuel) : T.base.oven.short(GLUTOFEN.load - this.factory.stock.glutstein);
+  }
+
+  /** Nach der Abfrage: Glutstein einlegen. */
+  addFuel(x: number, y: number) {
+    const b = this.factory.at(x, y);
+    if (b?.kind !== 'glutofen') return;
+    if (!this.factory.addFuel(x, y).ok) {
+      this.events.emit('hint', this.fuelProblem(b) ?? '');
+      return;
+    }
+    audio.play('kaufen');
+    this.events.emit('hint', T.base.oven.done(b.fuel, GLUTOFEN.max));
   }
 
   private lockedZoneAt(x: number, y: number): Zone | null {
@@ -516,6 +545,10 @@ export class BaseScene extends Phaser.Scene {
       audio.play('bauen');
       const b = this.factory.at(x, y)!;
       if (kind === 'generator' && !this.factory.neighbors(b).some((o) => o.kind === 'kessel')) this.events.emit('hint', T.base.power.noKessel);
+      if (kind === 'glutofen') {
+        this.setSelected(null);
+        this.events.emit('hint', T.base.oven.built);
+      }
       if (isDrill(kind)) {
         this.setSelected(null);
         this.events.emit('hint', T.base.drill.built(DRILLS[kind].perMin, T.base.items[DRILLS[kind].item]));
@@ -603,6 +636,11 @@ export class BaseScene extends Phaser.Scene {
       lines.push(T.base.input(listItems(b.inBuf)));
     } else if (b.kind === 'generator') {
       lines.push(this.steamProblem(b) ?? T.base.power.gives(GENERATOR_MW));
+    } else if (b.kind === 'glutofen') {
+      const load = this.factory.glutLoad;
+      lines.push(b.fuel > 0 ? T.base.oven.gives(GLUTOFEN.mw) : T.base.oven.off, T.base.oven.fuel(b.fuel, GLUTOFEN.max));
+      if (b.fuel > 0) lines.push(load > 0 ? T.base.oven.left(Math.ceil(((b.fuel * GLUTOFEN.mw * GLUTOFEN.stoneTicks - b.progress) / load) * TICK_MS / 60000)) : T.base.oven.idle);
+      lines.push(this.fuelProblem(b) ?? T.base.oven.offer(GLUTOFEN.load, this.factory.stock.glutstein));
     } else if (isDrill(b.kind)) {
       const d = DRILLS[b.kind];
       lines.push(T.base.drill.rate(d.perMin, T.base.items[d.item], d.layer));
@@ -688,14 +726,18 @@ export class BaseScene extends Phaser.Scene {
     }
   }
 
-  /** Maschinen mit Strom leuchten gelb; ein kaltes Kraftwerk wird grau. */
+  /** Maschinen mit Strom leuchten gelb, mit Glutofen orange; ein kaltes Kraftwerk wird grau. */
   private drawPower() {
     const f = this.factory;
     const on = f.powerBonus > 0;
+    let oven: Building | null = null;
     for (const b of f.all()) {
       if (b.kind === 'kessel' || b.kind === 'generator') {
         const hot = b.kind === 'kessel' ? b.inBuf.length > 0 : f.steam.has(b);
         this.images.get(b.id)?.setTint(hot ? 0xffffff : 0x8a8a9a);
+      } else if (b.kind === 'glutofen') {
+        this.images.get(b.id)?.setTint(b.fuel > 0 ? 0xffffff : 0x8a8a9a);
+        if (b.fuel > 0) oven = b;
       } else if (on && CORE_KINDS.includes(b.kind as Kind) && !this.powered.has(b.id)) {
         const cx = (b.x + 1) * TILE, cy = (b.y + 1) * TILE;
         this.powered.set(b.id, [this.add.image(cx, cy, 'stromglow').setDepth(2.4).setAlpha(0.6), this.add.image(cx - 25, cy + 24, 'blitz').setDepth(4)]);
@@ -706,6 +748,13 @@ export class BaseScene extends Phaser.Scene {
       objs.forEach((o) => o.destroy());
       this.powered.delete(id);
     }
+    const tint = f.glutLoad > 0 ? 0xff8040 : 0xffffff;
+    for (const objs of this.powered.values()) objs[0].setTint(tint);
+    if (oven) {
+      this.ovenGlow ??= this.add.image(0, 0, 'stromglow').setDepth(2.4).setTint(0xff8040).setScale(1.25);
+      this.ovenGlow.setPosition((oven.x + 1) * TILE, (oven.y + 1) * TILE).setAlpha(0.75 + 0.2 * Math.sin(this.time.now / 350));
+    }
+    this.ovenGlow?.setVisible(oven !== null);
   }
 
   /** Maschinen, die gerade mit Strom leuchten (für den Rauchtest). */
