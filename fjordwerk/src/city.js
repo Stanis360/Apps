@@ -50,8 +50,8 @@ export const City = {
   season() { return seasonAt(this.year); },
   cityBonus(k) {
     let s = SEASON_FX[this.season()][k] || 0;
-    if (this.hall) for (const p of this.policies) s += POLICIES[p].e[k] || 0;
-    for (const r in this.rights) s += (RIGHTS[r].e[k] || 0) * this.rights[r];
+    if (this.hall) for (const p of this.policies) s += POLICIES[p]?.e[k] || 0;
+    for (const r in this.rights) s += (RIGHTS[r]?.e[k] || 0) * this.rights[r];
     return s;
   },
   stars() { let n = 0; while (n < STARS.length - 1 && this.nights >= STARS[n + 1]) n++; return n; },

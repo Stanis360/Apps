@@ -16,11 +16,12 @@ async function unpack(s) { const u = Uint8Array.from(atob(s.slice(1)), (c) => c.
 class App {
   constructor() {
     this.canvas = document.getElementById('c'); this.speed = 1; this.acc = 0; this.playing = false; this.clip = null;
-    const phone = matchMedia('(pointer: coarse)').matches; this.opts = { quality: phone ? 'mittel' : 'hoch', sfx: 0.7, music: 0.5, day: true, signs: true, questMin: false, ...parse(store.get('opts')) };
+    const phone = matchMedia('(pointer: coarse)').matches; this.opts = { quality: phone ? 'mittel' : 'hoch', sfx: 0.7, music: 0.5, day: true, weather: true, signs: true, questMin: false, ...parse(store.get('opts')) };
   }
   opt(k, v) { this.opts[k] = v; store.set('opts', JSON.stringify(this.opts)); }
   boot() {
-    this.view = new View(this.canvas, this.opts.quality); this.view.dayOn = this.opts.day; this.ui = new UI(this);
+    this.view = new View(this.canvas, this.opts.quality); this.view.dayOn = this.opts.day; this.view.weatherOn = this.opts.weather; this.ui = new UI(this);
+    this.view.onSlow = () => { const n = { hoch: 'mittel', mittel: 'niedrig' }[this.opts.quality]; if (!n || !this.playing) return; this.opt('quality', n); this.view.setQuality(n); this.ui.toast(`Es lief zu langsam. Die Grafik steht jetzt auf „${n === 'mittel' ? 'Normal' : 'Sparsam'}“`, 'Einstellungen', () => this.ui.open('menu')); };
     const keys = [...ITEM_IDS.map((k) => ['item', k]), ...Object.keys(BUILDINGS).map((k) => ['b', k]), ...[1, 2, 3, 4, 5, 6].map((i) => ['b', 'haus' + i])]; this.ui.atlas(keys, this.view.renderIcons(keys));
     const raw = store.get('auto'), hot = window.claude?.hot?.data?.save, s = hot || parse(raw); let g = null; if (s) { try { g = Game.load(s); this.saved = s; } catch (e) { console.warn(e); } } if (!g && raw) { store.set('kaputt', raw); this.broken = true; }
     this.setGame(g || new Game(1 + ((Math.random() * 1e6) | 0))); this.input = new Input(this); setVolumes(this.opts.sfx, this.opts.music);
@@ -44,9 +45,9 @@ class App {
   confirmNew(M) { M.replaceChildren(h('p', {}, 'Ein neues Spiel ersetzt den laufenden Stand. Willst du ihn behalten, tippe auf Zurück und dann auf Weiterspielen. Im Spiel sicherst du ihn unter Menü, Spielstände.'), h('button.act.pri', { onclick: () => this.toStart() }, 'Zurück'), h('button.act', { onclick: () => { this.saved = null; this.setGame(new Game(1 + ((Math.random() * 1e6) | 0))); this.go(); } }, 'Neu anfangen')); }
   go() {
     this.wake(); const st = document.getElementById('start'); st.classList.add('off'); st.inert = true; this.playing = true; this.view.td = 30; this.ui.start(); this.setSpeed(1);
-    if (this.saved) { const r = this.g.offline(this.saved); this.saved = null; if (r) this.offlineInfo(r); } this.save();
+    if (this.saved) { const r = this.g.offline(this.saved), neu = this.saved.year === undefined; this.saved = null; if (r) this.offlineInfo(r); if (neu) { if (this.ui.panel === 'dialog') this.news = true; else this.ui.news(); } } this.save();
   }
-  offlineInfo(r) { const L = Object.entries(r.got).sort((a, b) => b[1] * ITEMS[b[0]].p - a[1] * ITEMS[a[0]].p).slice(0, 8); if (!r.taler && !L.length) return; this.ui.dialog('Willkommen zurück', [h('p', {}, `Du warst ${this.ui.dur(r.min * 60)} weg. Deine Stadt hat mit halber Kraft weitergearbeitet:`), this.ui.cost({ taler: r.taler, ...Object.fromEntries(L) }, 1, false)], [['Weiter geht es', () => {}, 1]]); }
+  offlineInfo(r) { const L = Object.entries(r.got).sort((a, b) => b[1] * ITEMS[b[0]].p - a[1] * ITEMS[a[0]].p).slice(0, 8); if (!r.taler && !L.length) return; this.ui.dialog('Willkommen zurück', [h('p', {}, `Du warst ${this.ui.dur(r.min * 60)} weg. Deine Stadt hat mit halber Kraft weitergearbeitet:`), this.ui.cost({ taler: r.taler, ...Object.fromEntries(L) }, 1, false)], [['Weiter geht es', () => { if (this.news) { this.news = false; this.ui.news(); } }, 1]]); }
   back() { const t = Date.now() - (this.hiddenAt || Date.now()); this.last = performance.now(); if (this.playing && t > 120000) { const s = this.g.save(); s.at = this.hiddenAt; const r = this.g.offline(s); if (r) this.offlineInfo(r); } this.hiddenAt = null; if (t > 60000 && this.db) this.cloud(); }
 
   // ---------- Speichern ----------

@@ -51,7 +51,7 @@ export class Input {
         if (L) { const c = {}; list = L.map((o) => { if (!o.skip && !o.why) { const old = g.at(o.x, o.y), k = g.costAt(o.type, o.x, o.y), h = old ? g.costAt(old.type, o.x, o.y) : {}; for (const i in k) c[i] = (c[i] || 0) + k[i] - (h[i] || 0); } return { ...o, ok: !o.why }; }); this.info = { cost: c, why: L.find((o) => o.why)?.why, n: L.length }; }
         area = BUILDINGS[t.type].deco && this.hover ? this.area(t.type, this.hover[0], this.hover[1]) : [null];
       } else {
-        const p = this.pos; if (p && !this.turned) { if (t.type === 'kran') this.faceAway(p); else if (t.type === 'fischerei') this.faceLand(p); } area = this.area(t.type, p?.[0], p?.[1]);
+        const p = this.pos; if (p && !this.turned) { if (t.type === 'kran') this.faceAway(p); else if (t.type === 'fischerei' || t.type === 'badesteg') this.faceLand(p); } area = this.area(t.type, p?.[0], p?.[1]);
         if (p) { const why = g.blocked(t.type, p[0], p[1], this.dir); this.info = { why, cost: g.costAt(t.type, p[0], p[1]), hint: why ? null : this.hint(t.type, p[0], p[1]) }; list = [{ type: t.type, x: p[0], y: p[1], d: this.dir, ok: !why && g.has(BUILDINGS[t.type].cost) }]; }
       }
     } else if (t?.k === 'paste' && this.pos) {
@@ -74,7 +74,7 @@ export class Input {
     if (best >= 0) this.dir = best;
   }
   // Pfeile an Ausgängen: beim gewählten Gebäude, beim Bandziehen an allen
-  outs() { const L = [], s = this.app.sel, add = (e) => { if (e.def.dir) L.push(e); }; if (this.tool?.k === 'build' && BUILDINGS[this.tool.type].belt) for (const e of this.g.ents.values()) add(e); else if (!this.tool && s) add(s); return L; }
+  outs() { const L = [], s = this.app.sel, add = (e) => { if (e.def.dir && !e.def.sight) L.push(e); }; if (this.tool?.k === 'build' && BUILDINGS[this.tool.type].belt) for (const e of this.g.ents.values()) add(e); else if (!this.tool && s) add(s); return L; }
   hint(type, x, y) {
     const b = BUILDINGS[type], g = this.g;
     if (b.extract === 'erz') { const o = g.oreUnder(type, x, y); return { ore: o.k, f: o.f }; }
@@ -183,7 +183,7 @@ export class Input {
     if (k === 'Escape') { if (this.tool) this.setTool(null); else if (!ui.closeAll()) this.app.select(null); }
     else if (k === 'KeyR') this.rotate(e.shiftKey ? -1 : 1); else if (k === 'KeyX') this.setTool(this.tool?.k === 'del' ? null : { k: 'del' }); else if (k === 'KeyC') ui.copyTool(); else if (k === 'KeyZ') this.undo();
     else if (k === 'KeyB') this.setTool({ k: 'build', type: this.bestBelt() }); else if (k === 'KeyF') this.pipette(); else if (k === 'KeyT') ui.open('forschung'); else if (k === 'KeyL') ui.open('lager');
-    else if (k === 'Space') { e.preventDefault(); this.app.setSpeed(this.app.speed ? 0 : 1); } else if (k === 'Enter' && e.target === document.body) this.commit(); else if (/^Digit[1-6]$/.test(k)) ui.openBuild(+k[5] - 1);
+    else if (k === 'Space') { e.preventDefault(); this.app.setSpeed(this.app.speed ? 0 : 1); } else if (k === 'Enter' && e.target === document.body) this.commit(); else if (/^Digit[1-7]$/.test(k)) ui.openBuild(+k[5] - 1);
   }
   bestBelt() { return ['band4', 'band3', 'band2', 'band'].find((b) => this.g.unlocked(b)); }
   pipette() { const e = this.app.sel || (this.lastXY && this.g.at(...(this.tile(this.lastXY) || [-1, -1]))); if (e && e.def.cat) { const cfg = this.g.cfgOf(e); delete cfg.tier; delete cfg.pop; delete cfg.lvl; this.dir = e.d; this.setTool({ k: 'build', type: e.type, cfg }); } }

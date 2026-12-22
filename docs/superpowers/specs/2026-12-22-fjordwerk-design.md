@@ -29,3 +29,10 @@ Stanis wünschte etwa 50 Stunden Spielzeit mit mehr Forschung und Inhalt sowie e
 - **Spielstände** bleiben gültig: neue Waren stehen immer am Ende von `ITEMS`, alte Aufgabennummern werden beim Laden umgerechnet (`qv`).
 - **Oberflächen** hängen an einer Materialnummer je Ecke, abgeleitet aus der Farbe (`look.js`). Ein einziger Texturstapel reicht für alle Modelle. „Sparsam“ schaltet Texturen, Relief, Glanz, Schatten und feine Einzelheiten ab.
 - **Spielzeit** misst der Computerspieler in `tests/bot.mjs`. Er baut ohne Pause und ist deutlich schneller als ein Mensch.
+
+## Nachtrag: Stadtleben und neue Grafik
+
+- **Jahreszeiten:** je 27 Minuten, nur mit kleinen Vorteilen, nie mit Schaden. Wetter folgt allein aus `year` im Spielstand und lässt sich abschalten.
+- **Gäste:** Sehenswürdigkeiten locken, Betten beherbergen. Zierde ringsum erhöht, Betriebe senken die Anziehung. Wiederholungen zählen 50 %, 25 %, dann nichts. Einnahmen ergänzen die Steuern, ersetzen sie aber nicht.
+- **Rathaus:** Beschlüsse mit Vor- und Nachteil, 1 bis 5 zugleich. Ratsaufträge ohne Frist zahlen Taler und Siegel, Siegel kaufen bleibende Stadtrechte.
+- **Grafik:** Texturen mit echtem Relief (512 Bildpunkte bei „Schön“, 256 bei „Normal“), die feine Fassung entsteht im Hintergrund. Gelände ist nur an Küsten und Bergen unterteilt, gebaut wird weiter auf ebenem Boden. Bleibt es auch bei halber Auflösung zu langsam, schaltet das Spiel eine Grafikstufe herunter.

@@ -366,3 +366,35 @@ test('Alte Stände wachsen auf die große Karte mit', () => {
   run(g, 60); run(h, 60); assert.ok(Math.abs(h.taler - g.taler) < 1); assert.equal(Game.load(JSON.parse(JSON.stringify(h.save()))).world.gen, 1);
   assert.equal(new Game(1).world.gen, 2);
 });
+
+// ---------- Gäste, Rathaus, Jahreszeiten ----------
+const wiese = (techs) => { const g = new Game(1); g.land.fill(1); g.tree.fill(0); g.world.ground.fill(1); g.world.ore.fill(0); g.taler = 1e6; for (const t of techs) g.techs[t] = 1; g.__b = null; return g; };
+const lauf = (g, s) => { for (let i = 0; i < s * 20; i++) g.tick(); };
+test('Gäste: ohne Betten oder Sehenswertes keine, Zierde hilft, Lärm stört', () => {
+  const g = wiese(['gasthaus']), { x, y } = g.world.start, inn = g._add('gasthof', x + 6, y, 0); lauf(g, 60); assert.equal(Math.round(g.guests), 0);
+  const a = g._add('aussicht', x + 9, y, 0); lauf(g, 120); assert.ok(g.guests > 8 && g.guests <= 10, `Gäste ${g.guests}`); assert.ok(g.guestRate > 0); const p = a.pull;
+  for (let i = 0; i < 6; i++) g._add('blumen', x + 6 + i, y + 3, 0); lauf(g, 2); assert.ok(a.pull > p); const q = a.pull; g._add('saegewerk', x + 9, y - 3, 0); lauf(g, 2); assert.ok(a.pull < q);
+  const b = g._add('aussicht', x + 30, y, 0); lauf(g, 2); assert.equal(Math.min(a.rep, b.rep), 0.5); g.demolish(inn.x, inn.y); lauf(g, 60); assert.equal(g.guests, 0);
+});
+test('Stadtordnung und Stadtrechte wirken nur mit Rathaus und Siegeln', () => {
+  const g = wiese(['rathaus']), { x, y } = g.world.start; g.tick(); assert.ok(g.setPolicy('schicht').why); const r = g._add('rathaus', x + 6, y, 0); lauf(g, 2); const c = g.craftB; assert.ok(g.setPolicy('schicht').ok); assert.ok(Math.abs(g.craftB - c - 0.2) < 1e-9);
+  assert.ok(g.setPolicy('ernte').why, 'nur ein Beschluss am Anfang'); assert.equal(g.buyRight('zunft'), false); g.siegel = 2; assert.ok(g.buyRight('zunft')); assert.equal(g.siegel, 0); assert.ok(Math.abs(g.craftB - c - 0.25) < 1e-9);
+  g.demolish(r.x, r.y); lauf(g, 2); assert.ok(Math.abs(g.craftB - c - 0.05) < 1e-9);
+});
+test('Ratsaufträge: kommen, zählen und zahlen', () => {
+  const g = wiese(['rathaus']), { x, y } = g.world.start; g._add('rathaus', x + 6, y, 0); lauf(g, 200); assert.equal(g.tasks.length, 3); assert.equal(new Set(g.tasks.map((t) => t.id)).size, 3);
+  g.tasks = [{ t: 'zier', v: 3, id: 90, a: g.countDeco(), taler: 100, siegel: 2 }, { t: 'give', k: 'bretter', v: 50, id: 91, a: 0, taler: 50, siegel: 1 }]; for (let i = 0; i < 3; i++) g._add('blumen', x + i, y + 6, 0); lauf(g, 2); assert.equal(g.siegel, 2); assert.equal(g.tasksDone, 1);
+  g.stock.bretter = 49; assert.equal(g.giveTask(91), false); g.stock.bretter = 60; assert.ok(g.giveTask(91)); assert.equal(Math.round(g.stock.bretter), 10); assert.equal(g.siegel, 3);
+});
+test('Stadtleben überlebt Speichern, alte und kaputte Stände laden', () => {
+  const g = wiese(['rathaus', 'gasthaus']), { x, y } = g.world.start; g._add('rathaus', x + 6, y, 0); g._add('gasthof', x + 6, y + 4, 0); g._add('aussicht', x + 9, y + 4, 0); lauf(g, 90); g.setPolicy('offen'); g.siegel = 5; g.buyRight('gastrecht');
+  const s = JSON.parse(JSON.stringify(g.save())), k = Game.load(s); for (const f of ['policies', 'rights', 'siegel', 'tasks', 'year', 'nights']) assert.deepEqual(k[f], JSON.parse(JSON.stringify(g[f])), f);
+  const alt = { ...s }; for (const f of ['policies', 'rights', 'siegel', 'tasks', 'year', 'nights', 'guests', 'tasksDone', 'nextTask', 'taskWait']) delete alt[f]; alt.proj = { nordlicht: alt.proj.nordlicht }; const a = Game.load(alt); lauf(a, 5); assert.equal(a.season(), 0); assert.equal(a.siegel, 0); assert.equal(a.proj.oper.s, 0);
+  const b = Game.load({ ...s, policies: ['quatsch', 'offen', 'offen'], rights: { nix: 3, zunft: 99 }, tasks: [null, { t: 'weg' }, { t: 'made', k: 'xx', v: 3 }], siegel: -4, year: 'a' }); lauf(b, 5); assert.deepEqual(b.policies, ['offen']); assert.deepEqual(b.rights, { zunft: 6 }); assert.equal(b.siegel, 0); assert.ok(Number.isFinite(b.taler));
+});
+test('Jahreszeiten wechseln und wirken', () => {
+  const g = wiese([]); g.tick(); const f = g.farmB; g.year = 1620; lauf(g, 2); assert.equal(g.season(), 1); assert.ok(g.farmB > f); g.year = 1620 * 3; lauf(g, 2); assert.equal(g.season(), 3); assert.ok(g._b.lab > 0);
+});
+test('Fjordoper lässt sich vollenden', () => {
+  const g = wiese(['oper']), { x, y } = g.world.start; g._add('oper', x + 6, y, 0); g.capVal = 1e5; for (let i = 0; i < 1400 && !g.projDone('oper'); i++) { for (const k in g.stock) g.stock[k] = 5000; lauf(g, 1); } assert.ok(g.projDone('oper')); lauf(g, 2); assert.ok(g.lure > 150);
+});

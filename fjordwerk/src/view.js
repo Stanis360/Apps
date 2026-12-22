@@ -51,7 +51,7 @@ export class View {
     this.setQuality(quality);
   }
   setQuality(q) {
-    this.q = QUALITY[q] || QUALITY.mittel;
+    this.q = QUALITY[q] || QUALITY.mittel; this.dr = 1; this.slow = 0;
     const s = this.q.shadow, rich = !!this.q.rich; for (const m of [this.matMain, this.matLand, this.matNature, this.matItem]) setRich(m, rich, this.q.tex); if (this.water) this.water.uniforms.rich.value = +rich;
     if (this.mesh !== this.q.mesh) { this.mesh = this.q.mesh; if (this.g && this.fine === rich) this.todo.push(...this.parcels.map((_, i) => i).filter((i) => this.parcels[i].land && !this.todo.includes(i))); }
     if (this.fine !== rich) { this.fine = rich; setFine(rich); for (const G of this.groups.values()) this.dropGroup(G); this.groups.clear(); this.structure = -1; if (this.g) { for (let p = 0; p < PAR * PAR; p++) if (this.parcels[p].land) this.todo.push(p); } }
@@ -73,6 +73,8 @@ export class View {
     this.aN = (this.aN || 0) + 1; this.aT = (this.aT || 0) + dt; if (this.aT < 2) return;
     const ms = (this.aT / this.aN) * 1000, o = this.dr || 1; this.aN = this.aT = 0;
     if (ms > 30) { this.dr = Math.max(0.5, o * 0.85); this.good = 0; } else if (ms < 19 && o < 1 && (this.good = (this.good || 0) + 1) > 5) { this.dr = Math.min(1, o * 1.1); this.good = 0; }
+    // Reicht auch die halbe Auflösung nicht, geht es eine Grafikstufe tiefer
+    this.slow = ms > 42 && o <= 0.5 ? (this.slow || 0) + 1 : 0; if (this.slow >= 4) { this.slow = 0; this.onSlow?.(); return; }
     if ((this.dr || 1) !== o) this.resize();
   }
   makeBeltTex(i) {
