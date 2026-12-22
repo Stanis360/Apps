@@ -3,6 +3,8 @@ import { T } from '../texts/de';
 import { BUILD, coreCost, storageSteelCost, storageUpgradeCost, type Kind, type Stock, type StockItem } from '../logic/factory';
 import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
 import { COLORS, textStyle } from './style';
+import { host } from './host';
+import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
 
 const STOCK_SHOWN: StockItem[] = ['eisenbarren', 'kupferbarren', 'stahl', 'kristallerz', 'leuchterz'];
@@ -54,8 +56,10 @@ export class BaseHudScene extends Phaser.Scene {
       this.scene.stop('base');
       this.scene.start('menu');
     });
-    button('reset', T.base.reset, back.x - back.width - 12, '#6b2a45', '#ffd6e0', () =>
+    const reset = button('reset', T.base.reset, back.x - back.width - 12, '#6b2a45', '#ffd6e0', () =>
       this.ask(T.base.resetAsk, T.base.yes, '#c0392b', () => this.base.resetGame()));
+    const ready = canFound(host().prestige);
+    button('stars', T.stars.button(pendingStars(host().prestige)), reset.x - reset.width - 12, ready ? '#ffe14d' : '#4a2f66', ready ? '#1b1230' : '#ffe14d', () => this.base.goStars());
 
     // Bauleiste unten
     this.add.rectangle(0, h - HUD_BOTTOM, w, HUD_BOTTOM, COLORS.ink, 0.88).setOrigin(0);
@@ -131,8 +135,8 @@ export class BaseHudScene extends Phaser.Scene {
   private drawStock(s: Stock) {
     const f = this.base.factory;
     const tiers = f.tiers;
-    const reset = this.buttons.get('reset');
-    const limit = reset ? reset.x - reset.width - 12 : this.scale.width;
+    const left = this.buttons.get('stars');
+    const limit = left ? left.x - left.width - 12 : this.scale.width;
     // erst lang, dann Ausrüstung kurz, zuletzt Bestand ohne Namen (die Symbole bleiben): nichts darf in die Knöpfe laufen
     const gearLong = `${T.base.tier(T.base.gear.waffe, tiers.waffe)} · ${T.base.tier(T.base.gear.ruestung, tiers.ruestung)}`;
     const gearShort = `${T.base.gear.waffe} ${tiers.waffe} · ${T.base.gear.ruestung} ${tiers.ruestung}`;
@@ -153,6 +157,7 @@ export class BaseHudScene extends Phaser.Scene {
       this.gearText.setText(gear).setX(x);
       if (x + this.gearText.width <= limit) break;
     }
+    left?.setText(T.stars.button(pendingStars(host().prestige)));
     this.drawCards();
   }
 

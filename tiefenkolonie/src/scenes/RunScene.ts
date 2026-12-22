@@ -6,6 +6,7 @@ import { generateCave, parseSeed } from '../logic/caveGen';
 import { enemyStats, frontArmorFactor, isBossKind, LAYERS, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
 import { distanceField, segmentClear, steerTarget } from '../logic/flowfield';
+import { bonusOre, dangerMult, powerMult } from '../logic/prestige';
 import { ExtractProgress, MiningProgress, OreRespawner, lootAfterDeath } from '../logic/loot';
 import { createRng, type Rng } from '../logic/rng';
 import { Spawner, type EnemyKind } from '../logic/spawner';
@@ -110,6 +111,12 @@ export class RunScene extends Phaser.Scene {
   /** Schadensfaktor der Hauptwaffe aus der Waffen-Stufe der Fabrik. */
   gearDamage = 1;
   runId = 0;
+  /** Gefahrenstufe dieses Einsatzes und Schadensfaktor der Sternenkraft. */
+  danger = 0;
+  private starPower = 1;
+  /** Zweite Chance: noch übrig, und bis wann (Spielzeit) danach nichts trifft. */
+  private secondChance = false;
+  private safeUntil = 0;
   dash!: Dash;
 
   /** Aktuelle Schicht und Seed der Höhle. */
@@ -158,6 +165,12 @@ export class RunScene extends Phaser.Scene {
     const stats = applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
     const gear = gearBonus(host().factory.tiers);
     stats.maxHp += gear.hpBonus;
+    const pr = host().prestige;
+    this.danger = pr.danger;
+    this.starPower = powerMult(pr);
+    this.secondChance = pr.bought.includes('zweiteChance');
+    this.safeUntil = 0;
+    stats.maxHp = Math.round(stats.maxHp * this.starPower);
     this.gearDamage = gear.damageMult;
     this.runId = host().nextRunId();
     host().save();
@@ -266,8 +279,26 @@ export class RunScene extends Phaser.Scene {
     if (this.ended) return;
 
     this.events.emit('hud', this.state);
-    if (this.state.hp <= 0) { this.endRun('tod'); return; }
+    if (this.state.hp <= 0 && !this.revive()) { this.endRun('tod'); return; }
     if (this.pendingLevels > 0) this.openLevelUp();
+  }
+
+  /** Zweite Chance: einmal je Einsatz mit halbem Leben und 2 Sekunden Schutz weiter. */
+  private revive(): boolean {
+    if (!this.secondChance) return false;
+    this.secondChance = false;
+    this.state.hp = Math.ceil(this.state.stats.maxHp / 2);
+    this.safeUntil = this.state.timeSec + 2;
+    this.events.emit('hint', T.hud.secondChance, '#ffe14d');
+    audio.play('levelup');
+    this.cameras.main.flash(300, 255, 225, 77);
+    this.tweens.add({ targets: this.player, alpha: 0.35, yoyo: true, repeat: 7, duration: 125, onComplete: () => this.player.setAlpha(1) });
+    return true;
+  }
+
+  /** Schadensfaktor der Gegner aus Schicht und Gefahr. */
+  private get enemyDmg(): number {
+    return LAYERS[this.layer].dmgMult * dangerMult(this.danger).dmg;
   }
 
   pauseRun() {
@@ -556,7 +587,7 @@ export class RunScene extends Phaser.Scene {
     const r = ENEMY_RADIUS[kind];
     e.setCircle(r, e.width / 2 - r, e.height / 2 - r);
     e.kind = kind;
-    const es = enemyStats(kind, this.layer);
+    const es = enemyStats(kind, this.layer, this.danger);
     e.maxHp = e.hp = es.hp;
     e.speed = es.speed;
     e.contactDps = es.contactDps;
@@ -623,7 +654,7 @@ export class RunScene extends Phaser.Scene {
         e.shotMs += dt * 1000;
         if (dist < SP.keepDistance + 120 && e.shotMs >= SP.shotIntervalMs) {
           e.shotMs = 0;
-          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * LAYERS[this.layer].dmgMult);
+          this.fireAcid(e.x, e.y, Phaser.Math.Angle.Between(e.x, e.y, px, py), SP.shotSpeed, SP.shotDamage * this.enemyDmg);
         }
       }
       if (e.kind === 'boss') {
@@ -632,7 +663,7 @@ export class RunScene extends Phaser.Scene {
           e.shotMs = 0;
           const n = BALANCE.boss.burstCount;
           const off = this.rng() * Math.PI;
-          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * LAYERS[this.layer].dmgMult);
+          for (let i = 0; i < n; i++) this.fireAcid(e.x, e.y, off + (i / n) * Math.PI * 2, BALANCE.boss.shotSpeed, BALANCE.boss.shotDamage * this.enemyDmg);
           this.tweens.add({ targets: e, scale: 1.12, yoyo: true, duration: 120 });
         }
       }
@@ -704,7 +735,7 @@ export class RunScene extends Phaser.Scene {
     this.beams++;
     // Körper des Spielers (13 px) zählt mit
     if (beamHits(this.map, from, angle, this.player, K.beamHalfWidth + 13, K.beamLen)) {
-      this.hurtPlayer(K.beamDamage * LAYERS[this.layer].dmgMult);
+      this.hurtPlayer(K.beamDamage * this.enemyDmg);
     }
   }
 
@@ -880,7 +911,7 @@ export class RunScene extends Phaser.Scene {
 
   damageEnemy(e: Enemy, amount: number, armored = false) {
     if (!e.active) return;
-    e.hp -= amount;
+    e.hp -= amount * this.starPower;
     if (armored) {
       const spark = this.add.image(e.x + Math.cos(e.facing) * 14, e.y + Math.sin(e.facing) * 14, 'spark').setTint(0xc8cdd8).setDepth(9);
       this.tweens.add({ targets: spark, scale: 1.8, alpha: 0, duration: 160, onComplete: () => spark.destroy() });
@@ -1018,7 +1049,7 @@ export class RunScene extends Phaser.Scene {
   }
 
   hurtPlayer(amount: number) {
-    if (this.invincible || this.dash.active) return;
+    if (this.invincible || this.dash.active || this.state.timeSec < this.safeUntil) return;
     amount = damageTaken(this.state.stats, amount, this.state.hp / this.state.stats.maxHp);
     this.state.hp = Math.max(0, this.state.hp - amount);
     if (amount > 0) audio.play('schaden');
@@ -1029,18 +1060,21 @@ export class RunScene extends Phaser.Scene {
   endRun(outcome: RunResult['outcome'], extraOre = 0, extraGlow = 0) {
     if (this.ended) return;
     this.ended = true;
-    const ore = this.state.ore + extraOre;
+    const base = this.state.ore + extraOre;
+    const ore = bonusOre(base, this.danger, host().prestige.bought);
+    const keep = (n: number) => (outcome === 'tod' ? lootAfterDeath(n) : n);
     const glow = this.state.glow + extraGlow;
     const result: RunResult = {
       outcome,
-      ore: outcome === 'tod' ? lootAfterDeath(ore) : ore,
+      ore: keep(ore),
+      bonusOre: keep(ore) - keep(base),
       timeSec: this.state.timeSec,
       kills: this.state.kills,
       level: this.state.xp.level,
       runId: this.runId,
       classId: this.classId,
       layer: this.layer,
-      glow: outcome === 'tod' ? lootAfterDeath(glow) : glow,
+      glow: keep(glow),
       bossBeaten: outcome === 'sieg',
     };
     this.scene.stop('hud');

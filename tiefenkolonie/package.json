@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "smoke": "node tests/e2e/smoke.mjs",
+    "smoke:prestige": "node tests/e2e/prestige.mjs",
     "build:artifact": "vite build -c vite.artifact.config.ts"
   },
   "dependencies": {

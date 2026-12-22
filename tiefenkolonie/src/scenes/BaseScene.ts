@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { TILE } from '../logic/cave';
 import { createBaseMap, isBuildable, oreAt, zoneAt, ZONES, type Zone, type ZoneId } from '../logic/baseMap';
-import { BELT_TICKS, BUILD, CORE_KINDS, DX, DY, FORGES, HOCHOFEN_TICKS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
+import { BUILD, CORE_KINDS, DX, DY, FORGES, HOCHOFEN_TICKS, MINE_TICKS, MINED, PROGRESS_SCALE, coreCost, machineSeconds, storageCap, storageSteelCost, storageUpgradeCost, SMELT_TICKS, WORKBENCH_TICKS, forgeCost, mineOre, placeBeltLine, recipeJammed, recipeMissing, type Building, type Dir, type Factory, type GearKind, type Item, type Kind } from '../logic/factory';
 import { T } from '../texts/de';
 import { host } from './host';
 import { textStyle } from './style';
@@ -144,6 +144,7 @@ export class BaseScene extends Phaser.Scene {
     KEY_NAMES.forEach((k, i) => kb.on(`keydown-${k}`, () => this.toggleSelect(KINDS[i])));
     kb.on('keydown-R', () => { this.rotation = ((this.rotation + 1) % 4) as Dir; });
     kb.on('keydown-ESC', () => this.setSelected(null));
+    kb.on('keydown-P', (e: KeyboardEvent) => { if (!this.inputLocked && !e.repeat) this.goStars(); });
     kb.on('keydown-ENTER', (e: KeyboardEvent) => { if (!this.inputLocked && !e.repeat) this.goMission(); });
 
     this.events.once('shutdown', () => {
@@ -430,6 +431,12 @@ export class BaseScene extends Phaser.Scene {
     return this.zoneViews.size;
   }
 
+  /** Sternenbaum und Neugründung. */
+  goStars() {
+    host().save();
+    this.scene.start('stars');
+  }
+
   /** Aufzug: hinab zur Klassenwahl und in den Einsatz. */
   goMission() {
     host().save();
@@ -505,15 +512,15 @@ export class BaseScene extends Phaser.Scene {
       if (b.slot && this.factory.at(b.x + DX[b.dir], b.y + DY[b.dir])?.kind === 'lager' && this.factory.isFull(b.slot.item)) lines.push(T.base.store.jam);
     }
     else if (b.kind === 'mine') {
-      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], machineSeconds(MINE_TICKS, b.core)));
+      lines.push(T.base.mines(T.base.items[MINED[mineOre(this.factory, b)]], machineSeconds(MINE_TICKS, b.core, this.factory.machineBoost)));
       lines.push(T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'schmelze') {
-      lines.push(T.base.recipe(machineSeconds(SMELT_TICKS, b.core)), pct(SMELT_TICKS));
+      lines.push(T.base.recipe(machineSeconds(SMELT_TICKS, b.core, this.factory.machineBoost)), pct(SMELT_TICKS));
       lines.push(T.base.input(listItems(b.inBuf)), T.base.output(listItems(b.outBuf)));
     } else if (b.kind === 'werkbank' || b.kind === 'hochofen') {
       const wb = b.kind === 'werkbank';
       const ticks = wb ? WORKBENCH_TICKS : HOCHOFEN_TICKS;
-      lines.push((wb ? T.base.recipeWorkbench : T.base.recipeFurnace)(machineSeconds(ticks, b.core)), pct(ticks));
+      lines.push((wb ? T.base.recipeWorkbench : T.base.recipeFurnace)(machineSeconds(ticks, b.core, this.factory.machineBoost)), pct(ticks));
       const missing = recipeMissing(b);
       if (recipeJammed(b)) lines.push(wb ? T.base.jammed('Eisen', 'Kupfer') : T.base.jammed('Eisenbarren', 'Kohle'));
       else if (missing.length) lines.push(T.base.waitsFor(missing.map((i) => T.base.items[i]).join(' und ')));
@@ -614,7 +621,7 @@ export class BaseScene extends Phaser.Scene {
     const cx = (b.x + 0.5) * TILE, cy = (b.y + 0.5) * TILE;
     const s = b.slot!;
     if (s.from === null) return [cx, cy];
-    const t = Math.min((s.age + frac) / BELT_TICKS, 1);
+    const t = Math.min((s.age + frac) / this.factory.beltTicks, 1);
     const back = (1 - t) * TILE;
     return [cx - DX[s.from] * back, cy - DY[s.from] * back];
   }

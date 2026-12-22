@@ -32,6 +32,7 @@ export class HudScene extends Phaser.Scene {
     this.bossText = this.add.text(w / 2, 84, T.hud.boss, textStyle(20, '#ff4d6d')).setOrigin(0.5, 0).setVisible(false);
     // unter der Geschütz-Zeile (y 66, ~26 px hoch), damit sich beim Ingenieur nichts überlappt
     this.add.text(w - 20, 98, T.layers[run.layer].name, textStyle(16, '#9a8fb8')).setOrigin(1, 0);
+    if (run.danger > 0) this.add.text(w - 20, 122, T.danger.name(run.danger), textStyle(16, '#ff7d93')).setOrigin(1, 0);
 
     const onHud = (s: RunState) => this.draw(s, run);
     const onHint = (text: string, color?: string) => this.hint(text, color);

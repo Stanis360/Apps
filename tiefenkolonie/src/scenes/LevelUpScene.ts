@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
 import { rollChoices, UPGRADES, type UpgradeId } from '../logic/upgrades';
+import { host } from './host';
 import type { RunScene } from './RunScene';
 import { COLORS, textStyle } from './style';
 
@@ -16,13 +17,18 @@ export class LevelUpScene extends Phaser.Scene {
     const { width: w, height: h } = this.scale;
     this.add.rectangle(0, 0, w, h, COLORS.ink, 0.72).setOrigin(0);
     this.add.text(w / 2, 130, T.levelUp.title, textStyle(52, '#ffe14d')).setOrigin(0.5);
-    this.add.text(w / 2, 190, T.levelUp.pick, textStyle(22, '#d6c8ff')).setOrigin(0.5);
+    this.add.text(w / 2, 190, T.levelUp.pick(this.count()), textStyle(22, '#d6c8ff')).setOrigin(0.5);
     const kb = this.input.keyboard!;
     // gehaltene Tasten (Wiederholung) zählen nicht als neue Wahl
     const onKey = (i: number) => (ev: KeyboardEvent) => { if (!ev.repeat) this.choose(i); };
-    ['ONE', 'TWO', 'THREE'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
-    ['NUMPAD_ONE', 'NUMPAD_TWO', 'NUMPAD_THREE'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
+    ['ONE', 'TWO', 'THREE', 'FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
+    ['NUMPAD_ONE', 'NUMPAD_TWO', 'NUMPAD_THREE', 'NUMPAD_FOUR'].forEach((k, i) => kb.on(`keydown-${k}`, onKey(i)));
     this.showChoices();
+  }
+
+  /** Vierte Wahl aus dem Sternenbaum: eine Karte mehr. */
+  private count() {
+    return host().prestige.bought.includes('vierteWahl') ? 4 : 3;
   }
 
   private run() {
@@ -33,10 +39,10 @@ export class LevelUpScene extends Phaser.Scene {
     this.cards.forEach((c) => c.destroy());
     this.cards = [];
     const run = this.run();
-    this.choices = rollChoices(run.rng, run.state.owned, 3, run.classId, run.state.stats);
+    this.choices = rollChoices(run.rng, run.state.owned, this.count(), run.classId, run.state.stats);
     if (this.choices.length === 0) { this.finish(); return; }
     const w = this.scale.width;
-    const cw = 320, gap = 40;
+    const cw = this.count() > 3 ? 284 : 320, gap = this.count() > 3 ? 24 : 40;
     const x0 = w / 2 - ((this.choices.length - 1) * (cw + gap)) / 2;
     this.choices.forEach((id, i) => {
       const have = run.state.owned[id] ?? 0;

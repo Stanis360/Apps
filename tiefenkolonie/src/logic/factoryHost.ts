@@ -5,6 +5,7 @@ import { loadProgress, writeProgress } from './progressSave';
 import { emptyProgress, type ClassProgress } from './skills';
 import type { ClassId } from './stats';
 import type { LayerId } from './layers';
+import { applyFactoryBonus, buyPower, buyStar, canFound, emptyPrestige, grantStartBonus, loadPrestige, pendingStars, writePrestige, type Prestige, type StarId } from './prestige';
 
 const SAVE_EVERY_MS = 10000;
 const MAX_TICKS_PER_FRAME = 10;
@@ -14,6 +15,8 @@ export class FactoryHost {
   factory: Factory;
   /** Klassen-Erfahrung und gekaufte Fähigkeiten. */
   progress: ClassProgress;
+  /** Sterne, Sternenbaum und Gefahrenstufen. */
+  prestige: Prestige;
   onReset?: () => void;
   private acc = 0;
   private saveTimer = 0;
@@ -23,6 +26,8 @@ export class FactoryHost {
   constructor(private readonly map: BaseMap, private readonly storage: Storage | null) {
     this.factory = deserialize(map, loadSave(storage)) ?? new Factory(map);
     this.progress = loadProgress(storage);
+    this.prestige = loadPrestige(storage, this.factory, this.progress.bossesBeaten.includes(2));
+    applyFactoryBonus(this.factory, this.prestige);
   }
 
   /** Bruchteil bis zum nächsten Takt (0 … 1), zum weichen Zeichnen. */
@@ -49,14 +54,52 @@ export class FactoryHost {
     this.saveTimer = 0;
     writeSave(this.storage, this.factory);
     writeProgress(this.storage, this.progress);
+    writePrestige(this.storage, this.prestige);
   }
 
   reset() {
-    this.factory = new Factory(this.map);
     this.progress = emptyProgress();
+    this.prestige = emptyPrestige();
+    this.freshFactory();
+  }
+
+  /** Leere Startbasis mit den Start-Boni aus dem Sternenbaum. */
+  private freshFactory() {
+    this.factory = new Factory(this.map);
+    applyFactoryBonus(this.factory, this.prestige);
+    for (const id of this.prestige.bought) grantStartBonus(this.factory, id);
     this.acc = 0;
     this.save();
     this.onReset?.();
+  }
+
+  /** Gibt die Kolonie auf und gründet neu; liefert die Sterne dafür, 0 = noch nicht möglich. */
+  found(): number {
+    const p = this.prestige;
+    if (!canFound(p)) return 0;
+    const stars = pendingStars(p);
+    p.stars += stars;
+    p.founded++;
+    p.earned = 0;
+    p.queenBeaten = false;
+    this.freshFactory();
+    return stars;
+  }
+
+  /** Kauft einen Bonus; Start-Boni gelten sofort auch für die laufende Kolonie. */
+  buyStar(id: StarId): boolean {
+    if (!buyStar(this.prestige, id)) return false;
+    applyFactoryBonus(this.factory, this.prestige);
+    grantStartBonus(this.factory, id);
+    this.factory.onChange?.();
+    this.save();
+    return true;
+  }
+
+  buyPower(): boolean {
+    if (!buyPower(this.prestige)) return false;
+    this.save();
+    return true;
   }
 
   nextRunId(): number {
@@ -67,7 +110,10 @@ export class FactoryHost {
   creditRun(runId: number, crystal: number, classXp?: { classId: ClassId; xp: number }, extra?: { glow?: number; bossBeaten?: LayerId }): boolean {
     if (this.credited.has(runId)) return false;
     this.credited.add(runId);
-    this.factory.stock.kristallerz += Math.max(0, Math.floor(crystal));
+    const got = Math.max(0, Math.floor(crystal));
+    this.factory.stock.kristallerz += got;
+    this.prestige.earned += got;
+    if (extra?.bossBeaten === 2) this.prestige.queenBeaten = true;
     if (classXp) this.progress.xp[classXp.classId] += Math.max(0, Math.floor(classXp.xp));
     this.factory.stock.leuchterz += Math.max(0, Math.floor(extra?.glow ?? 0));
     if (extra?.bossBeaten && !this.progress.bossesBeaten.includes(extra.bossBeaten)) this.progress.bossesBeaten.push(extra.bossBeaten);
