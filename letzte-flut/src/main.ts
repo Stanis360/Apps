@@ -73,7 +73,7 @@ function play() {
 }
 /** Ein Souvenir aussuchen. Das Spiel wartet. */
 let offeredAt = 0;
-function offer(from: 'morning' | 'loot' | 'trade') {
+function offer(from: 'morning' | 'loot' | 'trade' | 'treasure') {
   mode = 'choice';
   offeredAt = performance.now();
   mouse.down = false;
@@ -317,6 +317,7 @@ function handle(events: GameEvent[]) {
         saveProfile(store, profile);
         break;
       case 'visit': hud.toast(TEXT.visit[e.kind]); break;
+      case 'treasure': if (e.what !== 'dig') hud.toast(TEXT.treasure[e.what]); break;
       case 'goldGone': hud.toast(TEXT.goldGone); break;
       case 'goldCaught': hud.toast(TEXT.goldCaught); break;
       case 'parcel': hud.toast(TEXT.parcel); break;
@@ -335,7 +336,7 @@ function handle(events: GameEvent[]) {
     for (const a of won) hud.toast(awardText(a), false, true);
     sound.award();
   }
-  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead') ? 'loot' : events.some((e) => e.type === 'traded') ? 'trade' : 'morning');
+  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead') ? 'loot' : events.some((e) => e.type === 'treasure') ? 'treasure' : events.some((e) => e.type === 'traded') ? 'trade' : 'morning');
 }
 
 function chooseSlot(s: Slot | undefined) {
@@ -483,7 +484,7 @@ function frame(now: number) {
     const sky = weatherNow(game);
     sound.setRain(sky === 'rain' ? weatherStrength(game) * 0.7 : sky === 'storm' ? weatherStrength(game) : 0);
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
-    if (!shoalHint && game.shoals?.some((q) => q.left > 0 && Math.hypot(q.x - game.player.x, q.y - game.player.y) < 5)) { shoalHint = true; hud.toast(TEXT.shoal); }
+    if (!shoalHint && game.time > 18 && game.shoals?.some((q) => q.left > 0 && Math.hypot(q.x - game.player.x, q.y - game.player.y) < 5)) { shoalHint = true; hud.toast(TEXT.shoal); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
   sound.setMood(mood());

@@ -1,5 +1,6 @@
 import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUPPET, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
+import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
 import { TASK } from '../logic/tasks';
 import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
@@ -12,7 +13,7 @@ import { FISH_TEXT, ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
 import { makeDecor, type Decor } from './decor';
-import { flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -264,6 +265,10 @@ export class Renderer {
         this.burst(e.x, e.y, ['#8a5429', '#5a3318', '#f3ead2'], 16, 2.4);
         this.scorch.push({ x: e.x, y: e.y, life: 5 });
         this.blasts.push({ x: e.x, y: e.y, until: performance.now() + 380, color: '255,190,90' });
+      } else if (e.type === 'treasure') {
+        if (e.what === 'dig') this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ecd9b0'], 14, 1.6);
+        else if (e.what === 'found') { this.shake = 0.3; this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ffd66e'], 36, 2.6); this.rings.push({ x: e.x, y: e.y, r: 2.6, life: 0.4, max: 0.4, color: '255,214,110' }); }
+        else if (e.what === 'open') this.burst(e.x, e.y - 0.3, ['#ffd66e', '#fff3c9', '#ffb02e'], 50, 3);
       } else if (e.type === 'pop') {
         this.shake = Math.max(this.shake, 0.3); this.freeze = Math.max(this.freeze, 0.05);
         this.rings.push({ x: e.x, y: e.y, r: PUPPET.radius, life: 0.36, max: 0.36, color: '255,240,190' }, { x: e.x, y: e.y, r: PUPPET.radius * 0.6, life: 0.24, max: 0.24, color: '255,255,255' });
@@ -501,6 +506,27 @@ export class Renderer {
     const list: [number, () => void][] = [], casts: ((q: CanvasRenderingContext2D, k: number) => void)[] = [];
     // Schatten fallen morgens nach rechts, abends nach links und sind mittags kurz.
     const lean = clock.night ? 0.5 : 0.95 - noon * 1.9, long = 0.3 + Math.abs(lean) * 0.12;
+    // Nachts wirft das nächste Lagerfeuer die Schatten: vom Feuer weg, flackernd und nach außen schwächer.
+    const flames = clock.night ? g.buildings.filter((b) => b.kind === 'fire' && !b.out).map((b) => ({ x: b.tx + 0.5, y: b.ty + 0.55, far: b.strong ? 8.5 : 6.5 })) : [], nightCast = clock.night && evening !== 'moon';
+    const shadeAt = (x: number, y: number): { lean: number; long: number; alpha: number; lit: boolean } => {
+      let best: { dx: number; dy: number; d: number; far: number } | null = null;
+      for (const f of flames) { const dx = x - f.x, dy = y - f.y, d = Math.hypot(dx, dy); if (d > 0.7 && d < f.far && (!best || d < best.d)) best = { dx, dy, d, far: f.far }; }
+      if (!best) return { lean, long, alpha: nightCast ? 0.23 : 1, lit: false };
+      const l = (0.75 + best.d * 0.11) * (this.calm ? 1 : 1 + Math.sin(time * 9 + x) * 0.035), up = (-best.dy / best.d) * l * 0.72;
+      return { lean: (best.dx / best.d) * l, long: Math.abs(up) < 0.16 ? (up < 0 ? -0.16 : 0.16) : up, alpha: Math.min(1, (1 - best.d / best.far) * 1.7), lit: true };
+    };
+    const castSprite = (s: Parameters<typeof drawCast>[1], x: number, y: number, size: number, flip: boolean) => {
+      const q0 = shadeAt(x, y);
+      casts.push((q, k) => { q.globalAlpha = q0.alpha; drawCast(q, s, X(x) * k, Y(y) * k, u * size * k, flip, q0.lean, q0.long); });
+    };
+    /** Figuren haben tagsüber nur einen Fleck unter sich. Am Feuer bekommen sie einen langen Schatten. */
+    const castFigure = (x: number, y: number, size: number) => {
+      const q0 = flames.length ? shadeAt(x, y) : null;
+      if (q0?.lit) casts.push((q, k) => {
+        const ex = q0.lean * size * u * k, ey = -q0.long * size * u * k, px = X(x) * k, py = Y(y) * k;
+        q.globalAlpha = q0.alpha; q.beginPath(); q.ellipse(px + ex * 0.5, py + ey * 0.5, Math.hypot(ex, ey) * 0.62, u * 0.25 * size * k, Math.atan2(ey, ex), 0, 7); q.fill();
+      });
+    };
     const wind = (x: number, y: number) => this.calm ? 0 : (Math.sin(performance.now() / 900 + x * 0.35 + y * 0.2) + Math.sin(performance.now() / 370 + x) * 0.3) * 0.045 + 0.02;
     /** In der Disco wippen und hüpfen alle im Takt. */
     const groove = (k: Crab, paint: (x: number, y: number) => void) => {
@@ -521,13 +547,13 @@ export class Renderer {
         list.push([y - 0.6, () => draw(c, bounceSprite(squash), X(x), Y(y + 0.1), u * 1.15)]);
         continue;
       }
-      const s = o.holds === 'parcel' ? parcelSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage');
+      const s = o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage');
       const giant = o.kind === 'giant';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
       const big = (giant || o.kind === 'palm' || o.kind === 'tree') && (behind(p) || g.crabs.some(behind));
       const size = o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest';
-      casts.push((q, k) => drawCast(q, s, X(x) * k, Y(y + 0.2) * k, u * size * k, flip, lean, long));
+      castSprite(s, x, y + 0.2, size, flip);
       list.push([y, () => {
         c.globalAlpha = big ? 0.55 : 1;
         if (stiff) draw(c, s, X(x + jx), Y(y + 0.2), u * size, flip);
@@ -549,7 +575,7 @@ export class Renderer {
       const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / fullHp(b);
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
       const float = b === leaving ? (depth > 0.3 ? Math.sin(performance.now() / 260) * 0.07 - 0.05 : -Math.abs(Math.sin(performance.now() / 90)) * 0.12) : depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
-      casts.push((q, k) => drawCast(q, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), X(x) * k, Y(y + BUILDS[b.kind].h * 0.35 + float) * k, u * k, false, lean, long));
+      castSprite(buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), x, y + BUILDS[b.kind].h * 0.35 + float, 1, false);
       const hides = b.kind === 'tower' && [p, ...g.crabs].some((q) => Math.abs(q.x - x) < 1.3 && q.y < y - 0.4 && q.y > y - 4.4);
       list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + off.y + BUILDS[b.kind].h - 0.3 + (b === leaving ? 1.5 : 0), () => {
         c.globalAlpha = hides ? 0.6 : 1;
@@ -596,7 +622,7 @@ export class Renderer {
     }
     if (g.trader && seen(g.trader.x, g.trader.y)) {
       const q = g.trader, bob = this.calm ? 0 : Math.sin(performance.now() / 700) * 0.02;
-      casts.push((s, k) => drawCast(s, traderSprite(!!q.sold), X(q.x) * k, Y(q.y + 0.2) * k, u * 1.25 * k, false, lean, long));
+      castSprite(traderSprite(!!q.sold), q.x, q.y + 0.2, 1.25, false);
       list.push([q.y, () => draw(c, traderSprite(!!q.sold), X(q.x), Y(q.y + 0.2 + bob), u * 1.25)]);
     }
     if (g.parcel) {
@@ -609,8 +635,10 @@ export class Renderer {
         draw(c, parcelSprite(), X(x + sway), Y(y + 0.2 - high), u * 1.1);
       }]);
     }
+    if (!bouncing(g)) castFigure(p.x, p.y + 0.2, 0.95);
     for (const k of g.crabs) {
       if (!seen(k.x, k.y)) continue;
+      castFigure(k.x, k.y + 0.1, k.kind === 'boss' ? 1.9 : k.kind === 'brute' ? 1.2 : k.kind === 'runner' ? 0.55 : 0.8);
       if (k.kind === 'gold') {
         const tired = pants(g, k);
         list.push([k.y, () => {
@@ -674,6 +702,23 @@ export class Renderer {
       // Beim Strandlauf zeigt ein Bogen, wie viel Zeit noch bleibt.
       if (race && next && t.until !== undefined) list.push([q.y + 2, () => { c.strokeStyle = '#ffd66e'; c.lineWidth = u * 0.1; c.beginPath(); c.arc(X(q.x), Y(q.y - 1.9), u * 0.3, -Math.PI / 2, -Math.PI / 2 + Math.max(0, (t.until! - time) / TASK.leg) * Math.PI * 2); c.stroke(); }]);
     });
+    if (g.bottle && seen(g.bottle.x, g.bottle.y)) {
+      const q = g.bottle, k = this.calm ? 0.5 : (time * 0.7) % 1;
+      c.strokeStyle = `rgba(190,255,220,${0.95 - k * 0.95})`; c.lineWidth = u * 0.06; c.beginPath(); c.ellipse(X(q.x), Y(q.y + 0.1), u * (0.35 + k * 0.65), u * (0.2 + k * 0.4), 0, 0, 7); c.stroke();
+      list.push([q.y, () => draw(c, bottleSprite(), X(q.x), Y(q.y + 0.1), u)]);
+    }
+    if (g.treasure && seen(g.treasure.x, g.treasure.y)) {
+      // Rotes Kreuz im Boden. Jeder Schlag macht das Loch größer.
+      const q = g.treasure, part = q.dug / TREASURE.digs, x = X(q.x), y = Y(q.y), beat = this.calm ? 0 : Math.sin(time * 4) * 0.04;
+      if (part > 0) {
+        c.fillStyle = '#8a6a45'; c.beginPath(); c.ellipse(x, y + u * 0.05, u * (0.5 + part * 0.35), u * (0.3 + part * 0.2), 0, 0, 7); c.fill();
+        c.fillStyle = '#4a3324'; c.beginPath(); c.ellipse(x, y + u * 0.03, u * (0.3 + part * 0.38), u * (0.17 + part * 0.22), 0, 0, 7); c.fill();
+        for (let i = 0; i < q.dug * 3; i++) { const a = i * 2.4; c.fillStyle = i % 2 ? '#a98557' : '#7b5c3b'; c.beginPath(); c.arc(x + Math.cos(a) * u * (0.62 + part * 0.35), y + Math.sin(a) * u * (0.36 + part * 0.2), u * 0.08, 0, 7); c.fill(); }
+      }
+      const s = u * (0.4 + beat);
+      c.lineCap = 'round';
+      for (const [w2, col] of [[0.26, '#2c0d05'], [0.16, '#ff5a3c']] as const) { c.strokeStyle = col; c.lineWidth = u * w2 * (1 - part * 0.5); c.beginPath(); c.moveTo(x - s, y - s * 0.6); c.lineTo(x + s, y + s * 0.6); c.moveTo(x + s, y - s * 0.6); c.lineTo(x - s, y + s * 0.6); c.stroke(); }
+    }
     for (const n of g.nuts ?? []) {
       const t = Math.max(0, Math.min(1, 1 - (n.at - time) / NUT.flight)), x = n.fx + (n.x - n.fx) * t, y = n.fy + (n.y - n.fy) * t, up = Math.sin(t * Math.PI) * 2.2 + 0.5 * (1 - t);
       c.strokeStyle = `rgba(255,190,110,${0.35 + t * 0.4})`; c.lineWidth = u * 0.05; c.setLineDash([u * 0.22, u * 0.16]);
@@ -713,7 +758,7 @@ export class Renderer {
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
       facing: Math.PI / 2, walk: time + i * 1.7, moving: false, swing: -1, tool: null, hurt: false, wave: true, stripes: q.stripes, depth: sea - this.heightOf(q.x, q.y),
     })]));
-    this.drawShadows(casts, clock.night ? (evening === 'moon' ? 0.34 : 0.14) : 0.3);
+    this.drawShadows(casts, clock.night ? (evening === 'moon' ? 0.34 : 0.62) : 0.3);
     list.sort((a, b) => a[0] - b[0]);
     for (const [, paint] of list) paint();
 
@@ -790,7 +835,8 @@ export class Renderer {
     if (this.shade.width !== w || this.shade.height !== h) { this.shade.width = w; this.shade.height = h; }
     const q = this.shade.getContext('2d')!;
     q.clearRect(0, 0, w, h);
-    for (const cast of casts) cast(q, k);
+    for (const cast of casts) { q.globalAlpha = 1; cast(q, k); }
+    q.globalAlpha = 1;
     this.c.globalAlpha = strength;
     this.c.drawImage(this.shade, 0, 0, w / k, h / k);
     this.c.globalAlpha = 1;
@@ -998,6 +1044,13 @@ export class Renderer {
     c.globalCompositeOperation = 'lighter';
     for (const b of g.buildings) {
       if (b.kind !== 'fire' || b.out) continue;
+      if (dark) {
+        // Feuerschein färbt alles ringsum warm, sonst bliebe Gras auch am Feuer kaltgrün.
+        const far = this.unit * (b.strong ? 8 : 6), gx = X(b.tx + 0.5), gy = Y(b.ty + 0.4), warm = c.createRadialGradient(gx, gy, 0, gx, gy, far);
+        const tint = (part: number) => `rgb(${FLAME[this.look.fire].glow.split(',').map((v) => Math.round(255 - (255 - +v) * part)).join(',')})`;
+        warm.addColorStop(0, tint(0.68)); warm.addColorStop(0.45, tint(0.48)); warm.addColorStop(1, 'rgb(255,255,255)');
+        c.globalCompositeOperation = 'multiply'; c.fillStyle = warm; c.fillRect(gx - far, gy - far, far * 2, far * 2); c.globalCompositeOperation = 'lighter';
+      }
       const r = this.unit * (b.strong ? 4 : 3) * (1 + Math.sin(time * 9 + b.id) * 0.04), x = X(b.tx + 0.5), y = Y(b.ty + 0.4);
       const grad = c.createRadialGradient(x, y, 0, x, y, r);
       grad.addColorStop(0, `rgba(${FLAME[this.look.fire].glow},${dark ? 0.28 : 0.09})`);
@@ -1048,6 +1101,8 @@ export class Renderer {
       const t = g.task, q = t.kind === 'race' ? t.spots[t.have] : [...t.spots].sort((a, b) => Math.hypot(a.x - g.player.x, a.y - g.player.y) - Math.hypot(b.x - g.player.x, b.y - g.player.y))[0];
       if (q) point(q.x, q.y, false, t.kind === 'shells' ? pearlSprite() : flagSprite(true, 0));
     }
+    if (g.bottle) point(g.bottle.x, g.bottle.y, false, bottleSprite());
+    if (g.treasure) point(g.treasure.x, g.treasure.y, false, treasureSprite());
     if (g.gull && !g.gull.tame && g.gull.seen) point(g.gull.x, g.gull.y, false, itemSprite('berry'));
     if (g.trader && !g.trader.sold) point(g.trader.x, g.trader.y, false, traderSprite(false));
     const gold = g.crabs.find((q) => q.kind === 'gold');

@@ -391,6 +391,31 @@ function parcel(c: Ctx) {
   line(c, [-14, -4, 0, 2, 14, -4], 'rgba(80,46,20,.5)', 1.2);
 }
 export const parcelSprite = () => sprite('parcel', 44, 40, 22, 26, parcel, true);
+/** Flaschenpost, halb im Sand. */
+export const bottleSprite = () => sprite('flasche', 40, 34, 20, 22, (c) => {
+  shadow(c, 1, 5, 13, 4);
+  c.save(); c.translate(0, -1); c.rotate(-0.42);
+  c.beginPath(); c.roundRect(-12, -5.5, 18, 11, 4.5); c.fillStyle = '#3f9a78'; c.fill();
+  c.beginPath(); c.roundRect(4, -2.8, 8, 5.6, 1.5); c.fillStyle = '#3f9a78'; c.fill();
+  c.beginPath(); c.roundRect(-9, -3.4, 12, 6.8, 1.6); c.fillStyle = '#fbf1da'; c.fill();
+  line(c, [-7, -1, 0, -1], '#b98a5a', 1); line(c, [-7, 1.2, -2, 1.2], '#b98a5a', 1); oval(c, 1, 1, 1.4, 1.4, '#e4573d');
+  c.beginPath(); c.roundRect(11, -2.4, 4.4, 4.8, 1); c.fillStyle = '#c98d4a'; c.fill();
+  line(c, [-9.5, -3.8, 3.5, -3.8], '#bff0d8', 1.5);
+  c.restore();
+  oval(c, -9, 6, 6, 2.2, '#e6c687'); oval(c, 3, 6.6, 7, 2, '#e6c687');
+}, true);
+/** Schatztruhe: dunkler, mit Gold und Münzen. */
+export const treasureSprite = () => sprite('schatz', 48, 44, 24, 30, (c) => {
+  shadow(c, 3, 6, 18, 6);
+  oval(c, 0, 6, 19, 5, '#6b4a2c');
+  poly(c, [-15, -7, 15, -7, 14, 7, -14, 7], '#7b2f33');
+  c.beginPath(); c.moveTo(-16, -7); c.quadraticCurveTo(-16, -21, 0, -21); c.quadraticCurveTo(16, -21, 16, -7); c.closePath(); c.fillStyle = '#a5413c'; c.fill();
+  for (const [x, y] of [[-10, -7.5], [-5, -9], [0, -8], [5, -9.2], [10, -7.6]]) { oval(c, x, y, 3.4, 2.6, '#c98f1d'); oval(c, x, y - 0.8, 3, 2, '#ffd24a'); }
+  line(c, [-16, -5.6, 16, -5.6], '#ffd66e', 2.4);
+  for (const x of [-10, 10]) line(c, [x, -4, x, 7], '#ffd66e', 3);
+  c.beginPath(); c.moveTo(-10, -18.6); c.lineTo(-10, -11); c.moveTo(10, -18.6); c.lineTo(10, -11); c.strokeStyle = '#ffd66e'; c.lineWidth = 3; c.stroke();
+  poly(c, [-4, -5, 4, -5, 4, 3, -4, 3], '#ffe58a'); oval(c, 0, -1.6, 1.3, 1.8, '#5c381d');
+}, true);
 /** Zeichen für die Goldkrabbe am Bildrand. */
 export const crabMark = () => sprite('crabmark', 36, 32, 18, 16, (c) => {
   for (const s of [-1, 1]) { line(c, [s * 6, 2, s * 12, 8], '#b5720c', 2.6); line(c, [s * 6, 0, s * 11, -5], '#b5720c', 3); oval(c, s * 11.5, -7, 4, 3.6, '#ffc62e'); oval(c, s * 3.4, -7.6, 2.2, 2.4, '#fff8e4'); oval(c, s * 3.4, -7.4, 1, 1.3, '#241b2b'); }

@@ -4,6 +4,7 @@ import { isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { fish, shoalNear } from './fishing';
 import { GULL, gullNear } from './gull';
+import { TREASURE } from './treasure';
 import { traderNear, VISIT } from './visits';
 import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
 
@@ -151,7 +152,7 @@ export function interact(g: Game, w: World): GameEvent[] {
   if (act.kind === 'chest') {
     const chest = g.objects.find((o) => o.id === act.id)!;
     g.objects = g.objects.filter((o) => o !== chest);
-    if (chest.holds !== 'parcel') g.log.chests++;
+    if (chest.holds !== 'parcel' && chest.holds !== 'treasure') g.log.chests++;
     mapChanged(w);
     const spot = { x: chest.tx + 0.5, y: chest.ty + 0.5 };
     if (chest.holds === 'wall' || chest.holds === 'trap') {
@@ -165,6 +166,12 @@ export function interact(g: Game, w: World): GameEvent[] {
     if (chest.holds === 'parcel') {
       gain(g, VISIT.parcelLoot);
       return [{ type: 'parcel' }, { type: 'gain', ...spot, items: VISIT.parcelLoot }];
+    }
+    if (chest.holds === 'treasure') {
+      gain(g, TREASURE.loot);
+      rollOffer(g);
+      g.treasures = (g.treasures ?? 0) + 1;
+      return [{ type: 'treasure', what: 'open', ...spot }, { type: 'gain', ...spot, items: TREASURE.loot }, { type: 'offer' }];
     }
     if (chest.holds === 'luggage') {
       const m = g.mission!;

@@ -20,7 +20,7 @@ const start = (kind: Visit) => {
 test('am ersten Tag der Geschichte und in Missionen kommt niemand, danach jeden Tag etwas anderes', () => {
   for (let seed = 1; seed < 40; seed++) {
     expect(visitOf({ seed, islandIndex: 0 }, 0)).toBeNull();
-    expect(new Set([0, 1, 2].map((d) => visitOf({ seed, islandIndex: 1 }, d))).size).toBe(3);
+    expect(new Set([0, 1, 2, 3].map((d) => visitOf({ seed, islandIndex: 1 }, d))).size).toBe(4);
   }
 });
 

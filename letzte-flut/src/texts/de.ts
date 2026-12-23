@@ -86,8 +86,10 @@ export const TEXT = {
   visit: {
     gold: 'Eine Goldkrabbe! Fang sie, bevor sie sich vergräbt. Sie muss oft verschnaufen.',
     parcel: 'Ebbe & Flott wirft ein Hilfspaket ab. Leider haben es auch die Krabben gesehen.',
+    bottle: 'Am Ufer liegt eine Flasche mit einem Zettel darin. Der Pfeil zeigt dir, wo.',
     trader: 'Schildkröte Herta öffnet ihren Souvenirstand am Ufer. Sie bleibt bis zur Flut.',
   },
+  treasure: { map: 'Flaschenpost mit Schatzkarte! Folge dem Pfeil zum roten Kreuz und grab mit Linksklick.', found: 'Der Schatz! Aber erst musst du an den Krabben vorbei.', open: 'Schatz gehoben! Material, drei Knallnüsse und ein Souvenir.' },
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
   parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',
   hermits: 'Neu dabei: Einsiedlerkrebse. Ihr Haus fängt Schläge von vorn ab. Der dritte Treffer in Folge knackt es.',
@@ -150,7 +152,7 @@ export const SAIL_TEXT = {
   offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', fish: 'Angel auswerfen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', treasure: 'Schatz öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', fish: 'Angel auswerfen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {

@@ -2,6 +2,7 @@ import type { Bonus } from './bonus';
 import type { Catch, Line, Shoal } from './fishing';
 import type { Gull } from './gull';
 import type { Task } from './tasks';
+import type { Treasure } from './treasure';
 import type { Visit } from './visits';
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
@@ -90,6 +91,9 @@ export interface Game {
   visited?: number;
   parcel?: { tx: number; ty: number; at: number };
   trader?: { x: number; y: number; sold?: boolean };
+  bottle?: { x: number; y: number };
+  treasure?: Treasure;
+  treasures?: number;
   gull?: Gull;
   /** Fischschwärme des Tages, der Tag der letzten, die Angel im Wasser und die Fische dieser Insel. */
   shoals?: Shoal[];
@@ -146,6 +150,7 @@ export type GameEvent =
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
   | { type: 'fish'; what: 'cast' | 'bite' | 'gone' | 'early' | Catch; quick?: boolean; x: number; y: number }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
+  | { type: 'treasure'; what: 'map' | 'dig' | 'found' | 'open'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }
   | { type: 'task'; what: 'new' | 'step' | 'late' | 'done' | 'over' }

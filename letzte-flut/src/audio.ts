@@ -117,6 +117,10 @@ export class Sound {
         case 'task': if (e.what === 'step') this.tone(880, 1180, 0.1, 'triangle', 0.25); else if (e.what === 'late') this.tone(300, 180, 0.3, 'triangle', 0.25); else if (e.what !== 'over') (e.what === 'done' ? [659, 784, 988, 1319] : [587, 784]).forEach((f, i) => this.tone(f, f, 0.18, 'triangle', 0.22, i * 0.1)); break;
         case 'toss': this.puff(1200, 0.12, 0.25); this.tone(300, 520, 0.12, 'sine', 0.2); break;
         case 'bang': this.tone(190, 38, 0.42, 'triangle', 0.9); this.puff(380, 0.4, 0.9); this.puff(2600, 0.14, 0.4); break;
+        case 'treasure':
+          if (e.what === 'dig') { this.puff(480, 0.16, 0.6, 1.5); this.tone(120, 70, 0.1, 'triangle', 0.3); }
+          else (e.what === 'map' ? [587, 698, 880] : e.what === 'found' ? [196, 233, 277, 392] : [523, 659, 784, 1047, 1319]).forEach((f, i) => this.tone(f, f, 0.22, 'triangle', 0.22, i * 0.1));
+          break;
         case 'pop': this.puff(3000, 0.12, 0.9); this.tone(900, 90, 0.3, 'square', 0.16); this.puff(700, 0.5, 0.5); break;
         case 'bounce': this.tone(170, 620, 0.22, 'sine', e.who === 'player' ? 0.5 : 0.25); break;
         case 'zap': this.tone(1400, 180, 0.16, 'sawtooth', 0.14); this.puff(5200, 0.16, 0.3); break;

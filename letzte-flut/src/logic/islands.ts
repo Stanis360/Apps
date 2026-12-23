@@ -1,6 +1,6 @@
 import type { Cost } from './balance';
 
-export type ChestContent = 'wall' | 'trap' | 'supplies' | 'luggage' | 'parcel';
+export type ChestContent = 'wall' | 'trap' | 'supplies' | 'luggage' | 'parcel' | 'treasure';
 
 /** Jede Insel der Reise ist ein Eintrag hier. Neue Inseln hinten anhängen. */
 export interface IslandDef {

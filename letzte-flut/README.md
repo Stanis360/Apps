@@ -47,7 +47,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.
 - **Abendprogramm:** Viele Nächte haben ein Motto, das die Uhr am Tag ansagt: Happy Hour (viele, schwache Angreifer), Krabben-Disco (alle tanzen im Takt und beißen dann nicht), Fleischbuffet, VIP-Nacht (wenige, zähe Gäste mit Material) und Vollmondparty (hell, alle schneller). Regeln: `src/logic/evening.ts`.
 - **Animationsprogramm:** Jeden Tag eine andere freiwillige Aufgabe: Muscheln suchen, zum Gipfel laufen, Fahnen gegen die Zeit ablaufen, Bäume fällen oder bauen. Belohnung sind Material, zwei Knallnüsse und Leben. Regeln: `src/logic/tasks.ts`.
-- **Besuch am Tag:** Ab dem zweiten Tag (auf späteren Inseln ab dem ersten) kommt jeden Tag etwas anderes: eine Goldkrabbe zum Fangen, ein bewachtes Hilfspaket oder Schildkröte Herta, die Material gegen ein Souvenir tauscht. Regeln: `src/logic/visits.ts`.
+- **Besuch am Tag:** Ab dem zweiten Tag (auf späteren Inseln ab dem ersten) kommt jeden Tag etwas anderes: eine Goldkrabbe zum Fangen, ein bewachtes Hilfspaket, Schildkröte Herta, die Material gegen ein Souvenir tauscht, oder eine Flaschenpost mit Schatzkarte (`src/logic/treasure.ts`): zum roten Kreuz laufen, mit Linksklick graben, die Wächter besiegen, Truhe öffnen. Regeln: `src/logic/visits.ts`.
 - **Flitzkrabben** sind schnell, kommen zu zweit und halten wenig aus. **Einsiedlerkrebse** fangen Schläge von vorn mit ihrem Haus ab, bis der dritte Treffer in Folge oder eine Falle es knackt.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.
 - **Überfahrt:** Zwischen zwei Inseln (auch im Endlos-Urlaub und auf dem Weg zur Pilzinsel) segelt man rund 35 Sekunden selbst: W und S steuern, A und D bremsen und beschleunigen, die Leertaste springt über Liegestühle, Haie und Quallen, aber nicht über Felsen. Kisten sind Startmaterial für die nächste Insel. Nach drei Treffern ist die Beute weg, ankommen tut man trotzdem. Esc überspringt den Rest. Regeln: `src/logic/voyage.ts`, Bild: `src/render/voyage.ts`.
@@ -103,7 +103,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 30 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 31 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

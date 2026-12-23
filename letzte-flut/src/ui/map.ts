@@ -53,11 +53,16 @@ export class IslandMap {
     }
     c.drawImage(this.land, 0, 0);
     const dot = (x: number, y: number, r: number, col: string) => { c.beginPath(); c.arc(x * K, y * K, r, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 2; c.strokeStyle = '#1d2630'; c.stroke(); };
-    for (const o of g.objects) if (o.holds === 'parcel' || o.holds === 'luggage') dot(o.tx + 0.5, o.ty + 0.5, 4.5, '#ffd66e');
+    for (const o of g.objects) if (o.holds === 'parcel' || o.holds === 'treasure' || o.holds === 'luggage') dot(o.tx + 0.5, o.ty + 0.5, 4.5, '#ffd66e');
     for (const b of g.buildings) if (b.kind === 'fire' && !b.out) dot(b.tx + 0.5, b.ty + 0.5, 3.5, '#ff8a3c');
     for (const d of g.drops) if (d.item === 'wreck') dot(d.x, d.y, 4, '#ffe9a8');
     if (g.task && !g.task.done) g.task.spots.forEach((q, i) => { if (g.task!.kind !== 'race' || i >= g.task!.have) dot(q.x, q.y, 3.5, '#ff9db8'); });
     for (const s of g.shoals ?? []) if (s.left > 0) dot(s.x, s.y, 3.5, '#8ff0ff');
+    if (g.bottle) dot(g.bottle.x, g.bottle.y, 3.5, '#7fe0a0');
+    if (g.treasure) {
+      const x = g.treasure.x * K, y = g.treasure.y * K;
+      for (const [w, col] of [[6, '#1d2630'], [3.4, '#ff5a3c']] as const) { c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 5, y - 5); c.lineTo(x + 5, y + 5); c.moveTo(x + 5, y - 5); c.lineTo(x - 5, y + 5); c.stroke(); }
+    }
     if (g.gull && !g.gull.tame) dot(g.gull.x, g.gull.y, 3.5, '#ffffff');
     if (g.trader && !g.trader.sold) dot(g.trader.x, g.trader.y, 5, '#2fa7a4');
     const tower = g.buildings.find((b) => b.kind === 'tower'), boat = boatOf(g);

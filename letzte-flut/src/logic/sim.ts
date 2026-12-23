@@ -7,6 +7,7 @@ import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { tasks } from './tasks';
 import { BONUS, level } from './bonus';
+import { bottles, canDig, dig } from './treasure';
 import { fishing } from './fishing';
 import { moveGull } from './gull';
 import { bossOn, LOOKS, sinks, type IslandDef } from './islands';
@@ -174,6 +175,8 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     }
     return;
   }
+  const far = (x: number, y: number) => Math.hypot(x - p.x, y - p.y);
+  if (canDig(g) && (!object || far(object.tx + 0.5, object.ty + 0.5) > far(g.treasure!.x, g.treasure!.y))) { dig(g, w, out); return; }
   if (!object) return;
   const def = OBJECTS[object.kind];
   const x = object.tx + 0.5, y = object.ty + 0.5;
@@ -773,6 +776,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   if (input.swing) swing(g, w, out);
   tasks(g, w, out);
   fishing(g, w, out);
+  bottles(g, w, out);
   if (input.toss) toss(g, input.toss, out);
   landNuts(g, out);
   if (input.sling != null) sling(g, input.sling, out);

@@ -6,8 +6,8 @@ import { mainland, tilesOf } from './path';
 import { makeRng, nextRandom } from './rng';
 import { mapChanged, type Crab, type CreatureKind, type Game, type GameEvent, type World } from './state';
 
-/** Ereignisse am Tag: Goldkrabbe jagen, Hilfspaket erkämpfen oder bei der Händlerin tauschen. */
-export type Visit = 'gold' | 'parcel' | 'trader';
+/** Ereignisse am Tag: Goldkrabbe jagen, Hilfspaket erkämpfen, bei der Händlerin tauschen oder eine Flaschenpost finden. */
+export type Visit = 'gold' | 'parcel' | 'trader' | 'bottle';
 export const VISIT = {
   /** Ab diesem Teil des Tages kommt der Besuch, aber nicht mehr kurz vor der Flut. */
   from: 0.22, notAfter: 35,
@@ -22,16 +22,16 @@ export const VISIT = {
 export function visitOf(g: Pick<Game, 'seed' | 'islandIndex' | 'trip' | 'mission'>, day: number): Visit | null {
   if (g.mission || (day === 0 && g.islandIndex === 0 && !g.trip)) return null;
   const rng = makeRng(g.seed ^ 0x51ed270b);
-  // Drei verschiedene in gemischter Reihenfolge, damit sich nichts sofort wiederholt.
-  const order: Visit[] = ['gold', 'parcel', 'trader'];
-  for (let i = 2; i > 0; i--) { const k = Math.floor(rng() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
-  return order[day % 3];
+  // Vier verschiedene in gemischter Reihenfolge, damit sich nichts sofort wiederholt.
+  const order: Visit[] = ['gold', 'parcel', 'trader', 'bottle'];
+  for (let i = 3; i > 0; i--) { const k = Math.floor(rng() * (i + 1)); [order[i], order[k]] = [order[k], order[i]]; }
+  return order[day % 4];
 }
 
 const roll = (g: Game) => { const [v, s] = nextRandom(g.rng); g.rng = s; return v; };
 
 /** Freies, erreichbares Feld über Wasser im gewünschten Abstand zum Spieler. */
-function spot(g: Game, w: World, near: number, far: number, low: number, high: number): { tx: number; ty: number } | null {
+export function spot(g: Game, w: World, near: number, far: number, low: number, high: number): { tx: number; ty: number } | null {
   const sea = seaLevel(w.island.def, g.time), { barrier } = tilesOf(g, w), land = mainland(g, w), list: number[] = [];
   const boat = boatOf(g), keep = boat && centerOf(boat);
   for (const i of land) {
@@ -44,7 +44,7 @@ function spot(g: Game, w: World, near: number, far: number, low: number, high: n
   return { tx: i % MAP, ty: Math.floor(i / MAP) };
 }
 
-const creature = (g: Game, kind: CreatureKind, x: number, y: number, hp: number): Crab => ({ id: g.nextId++, kind, x, y, hp, max: hp, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
+export const creature = (g: Game, kind: CreatureKind, x: number, y: number, hp: number): Crab => ({ id: g.nextId++, kind, x, y, hp, max: hp, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
 
 /** Läuft in jedem Zeitschritt: Besuch ankündigen, Paket landen lassen, abends alle verabschieden. */
 export function visits(g: Game, w: World, out: GameEvent[]) {
@@ -74,11 +74,12 @@ export function visits(g: Game, w: World, out: GameEvent[]) {
   }
   const kind = visitOf(g, c.day);
   if (!kind || g.visited === c.day || g.rush || c.progress < VISIT.from || c.secondsLeft < VISIT.notAfter) return;
-  const at = kind === 'gold' ? spot(g, w, 6, 11, 0.3, 9) : kind === 'parcel' ? spot(g, w, 8, 16, 0.9, 9) : spot(g, w, 5, 18, 0.15, 1);
+  const at = kind === 'gold' ? spot(g, w, 6, 11, 0.3, 9) : kind === 'parcel' ? spot(g, w, 8, 16, 0.9, 9) : kind === 'bottle' ? spot(g, w, 5, 14, 0.03, 0.6) : spot(g, w, 5, 18, 0.15, 1);
   g.visited = c.day;
   if (!at) return;
   if (kind === 'gold') g.crabs.push({ ...creature(g, 'gold', at.tx + 0.5, at.ty + 0.5, VISIT.gold.hp), castAt: g.time + VISIT.gold.stays });
   else if (kind === 'parcel') g.parcel = { ...at, at: g.time + VISIT.parcelFalls };
+  else if (kind === 'bottle') g.bottle = { x: at.tx + 0.5, y: at.ty + 0.5 };
   else g.trader = { x: at.tx + 0.5, y: at.ty + 0.5 };
   out.push({ type: 'visit', kind });
 }
