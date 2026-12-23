@@ -275,8 +275,10 @@ export class Ground {
     gl.uniform1i(this.at.get('noise')!, 1);
   }
 
-  load(island: Island, fine: FineHeights) {
+  /** loop wiederholt die Karte nach rechts, für die Überfahrt. */
+  load(island: Island, fine: FineHeights, loop = false) {
     const { gl } = this, p = PALETTE[island.def.look];
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, loop ? gl.REPEAT : gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, FN, FN, 0, gl.RED, gl.FLOAT, fine);
     for (const k of ['sandA', 'sandB', 'grassA', 'grassB', 'forestA', 'forestB', 'rockA', 'rockB', 'cliff', 'shallow', 'deep'] as const) gl.uniform3f(this.at.get(k) ?? null, ...rgb(p[k]));
     gl.uniform3f(this.at.get('steps') ?? null, ...p.steps);

@@ -1,3 +1,4 @@
+import type { VoyageEvent } from './logic/voyage';
 import type { GameEvent } from './logic/state';
 import { Music, type Mood } from './music';
 
@@ -84,6 +85,19 @@ export class Sound {
     if (!this.ctx || this.muted) return;
     this.tone(130, 620, 0.12, 'sine', 0.6);
     for (let i = 0; i < 9; i++) this.tone(190 - i * 9, 300 - i * 14, 0.13, 'sine', 0.25, 0.7 + i * 0.32);
+  }
+
+  /** Geräusche der Überfahrt. */
+  sail(events: VoyageEvent[]) {
+    if (!this.ctx || this.muted) return;
+    for (const e of events) {
+      if (e.type === 'loot') (e.big ? [523, 659, 784, 1047] : [587, 880]).forEach((f, i) => this.tone(f, f, 0.14, 'triangle', 0.2, i * 0.07));
+      else if (e.type === 'bump') { this.tone(140, 50, 0.4, 'sawtooth', 0.3); this.puff(420, 0.35, 0.8); }
+      else if (e.type === 'jump') { this.tone(220, 520, 0.25, 'sine', 0.3); this.puff(1600, 0.2, 0.3); }
+      else if (e.type === 'land' || e.type === 'splash') { this.puff(900, 0.35, 0.7); this.puff(2600, 0.2, 0.25); }
+      else if (e.ok) [392, 523, 659, 784].forEach((f, i) => this.tone(f, f, 0.3, 'triangle', 0.2, i * 0.12));
+      else [330, 262, 196].forEach((f, i) => this.tone(f, f * 0.97, 0.4, 'triangle', 0.24, i * 0.18));
+    }
   }
 
   play(events: GameEvent[]) {

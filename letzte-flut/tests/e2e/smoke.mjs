@@ -140,8 +140,19 @@ try {
   check(await page.isVisible('text=Erfolg: Abgereist!'), 'Der erste Erfolg steht auf der Endtafel');
   await shot('5-ende');
   await page.click('text=Zur nächsten Insel');
+  check(await S(() => window.spiel.mode === 'sail') && await page.isVisible('text=Kurs: Dschungelinsel'), 'Die Überfahrt beginnt');
+  await page.keyboard.down('w');
+  await page.waitForFunction(() => window.spiel.voyage.y < -1);
+  await page.keyboard.up('w');
+  await page.keyboard.press('Space');
+  await S(() => { window.spiel.voyage.things = []; window.spiel.voyage.loot = { wood: 7 }; });
+  await page.waitForTimeout(300);
+  await shot('5b-ueberfahrt');
+  check((await page.textContent('#fahrt-beute')).trim() === '7', 'Beute wird angezeigt');
+  await S(() => { window.spiel.voyage.way = window.spiel.voyage.length; });
+  await page.waitForFunction(() => window.spiel.mode === 'play');
   check(await S(() => window.spiel.mode === 'play' && window.spiel.game.islandIndex === 1), 'Weiter zur Dschungelinsel');
-  check(await S(() => window.spiel.game.tools.join() === 'axe,pick,spear' && window.spiel.game.items.wood === 0), 'Werkzeug kommt mit, Material nicht');
+  check(await S(() => window.spiel.game.tools.join() === 'axe,pick,spear' && window.spiel.game.items.wood === 7 && window.spiel.game.items.stone === 0), 'Werkzeug und Beute kommen mit, altes Material nicht');
   await page.waitForTimeout(600);
   check((await page.locator('#boot li').count()) === 0, 'Die Bootsliste der alten Insel ist weg');
   await shot('6-dschungel');
@@ -220,6 +231,7 @@ try {
   await page.keyboard.press('e');
   await page.waitForFunction(() => window.spiel.mode !== 'end' || document.querySelector('#tafel h2'));
   await page.click('text=Zur nächsten Insel');
+  await page.keyboard.press('Escape');
   check(await S(() => window.spiel.game.islandIndex === 2 && window.spiel.game.tools.includes('spear')), 'Weiter zur Vulkaninsel');
   await page.waitForTimeout(600);
   await shot('9-vulkan');
@@ -335,7 +347,7 @@ try {
   await page.click('text=Zum Menü');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 27 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 28 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');

@@ -199,3 +199,18 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 @media (max-width: 1360px) { #souvenirs { bottom: 320px; width: 190px; } }
 #karte { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: min(320px, 40vh); border-radius: 14px; box-shadow: 0 0 0 5px rgba(16, 48, 58, .92), 0 10px 26px rgba(4, 18, 26, .5); }
 #karte[hidden] { display: none; }
+
+#fahrt { position: fixed; inset: 0; pointer-events: none; }
+#fahrt[hidden] { display: none; }
+#fahrt section { position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 340px; padding: 10px 18px 12px; border-radius: 12px; background: rgba(16, 48, 58, .86); text-align: center; display: grid; gap: 8px; }
+#fahrt strong { font: 900 28px/1 "Londrina Solid", Figtree, sans-serif; color: var(--sand); }
+#fahrt i { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .16); overflow: hidden; display: block; }
+#fahrt i b { display: block; height: 100%; background: var(--sonne); border-radius: 5px; }
+#fahrt-rumpf { font-weight: 800; font-size: 15px; display: flex; gap: 6px; justify-content: center; align-items: center; }
+#fahrt-rumpf u { width: 34px; height: 10px; border-radius: 5px; background: var(--koralle); text-decoration: none; }
+#fahrt-rumpf u.weg { background: rgba(255, 255, 255, .16); }
+#fahrt-beute { position: absolute; bottom: 20px; left: 50%; translate: -50% 0; margin: 0; padding: 8px 18px; list-style: none; display: flex; gap: 18px; border-radius: 12px; background: rgba(16, 48, 58, .86); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+#fahrt-beute li { display: inline-flex; align-items: center; gap: 6px; }
+#fahrt-beute canvas { width: 28px; height: 28px; }
+#fahrt-hilfe { position: absolute; bottom: 84px; left: 50%; translate: -50% 0; width: min(620px, 80vw); margin: 0; padding: 10px 18px; border-radius: 10px; background: var(--sand); color: #26343a; font-weight: 700; text-align: center; transition: opacity .5s; }
+#fahrt button { position: absolute; right: 16px; bottom: 20px; pointer-events: auto; padding: 9px 16px; border-radius: 10px; background: rgba(16, 48, 58, .86); font-weight: 800; font-size: 16px; }

@@ -16,6 +16,8 @@ import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
 import { pants } from '../logic/visits';
+import { boatX, thingY, type Voyage, type VoyageEvent } from '../logic/voyage';
+import { LANE, paintVoyage, seaChart } from './voyage';
 import { cloudShadows, drawBolt, drawSky, driftingLeaves, rainRings, sunRays } from './sky';
 import { dancing, eveningNow, type EveningKind } from '../logic/evening';
 import { WEATHER, weatherNow, weatherStrength } from '../logic/weather';
@@ -312,6 +314,93 @@ export class Renderer {
       else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
       else if (e.type === 'boatDamaged') this.shake = 0.5;
     }
+  }
+
+  /** Überfahrt: eigenes Meer, eigene Figuren, aber dieselben Funken, Zahlen und Lichter. */
+  loadSea(look: IslandDef['look']) {
+    const { island, fine } = seaChart(look);
+    this.fine = fine;
+    this.ground?.load(island, fine, true);
+    this.painted = this.ground ? null : paintTerrain(island, fine);
+    this.bits = []; this.labels = []; this.rings = []; this.shake = 0; this.freeze = 0; this.slowmo = 0; this.hurtFlash = 0; this.depart = null;
+  }
+  reactSail(events: VoyageEvent[]) {
+    for (const e of events) {
+      if (e.type === 'loot') {
+        this.burst(e.x, LANE + e.y, ['#ffd66e', '#fff3c9', '#d9ac74'], e.big ? 34 : 14, e.big ? 2.6 : 1.7);
+        Object.entries(e.items).forEach(([i, n], k) => this.labels.push({ x: e.x, y: LANE + e.y - 1.1 - k * 0.42, text: `+${n} ${ITEM[i as Item]}`, life: 1.2, color: '#fff8e4' }));
+      } else if (e.type === 'bump') {
+        this.shake = 0.45; this.hurtFlash = 0.35; this.freeze = 0.07;
+        this.burst(e.x, LANE + e.y, ['#c69355', '#8a5a34', '#ffffff'], 26, 2.4);
+        this.labels.push({ x: e.x, y: LANE + e.y - 1.4, text: e.lost ? `Rums! −3 ${ITEM[e.lost]}` : 'Rums!', life: 1.3, color: '#ffab93', size: 1.3 });
+      } else if (e.type === 'land' || e.type === 'splash') {
+        this.burst(e.x, LANE + e.y + 0.3, ['#ffffff', '#cfeef2', '#9fd8d2'], 20, 2);
+        this.rings.push({ x: e.x, y: LANE + e.y + 0.4, r: 1.9, life: 0.5, max: 0.5, color: '234,252,244' });
+        if (e.type === 'splash') this.shake = Math.max(this.shake, 0.2);
+      } else if (e.type === 'arrive' && !e.ok) this.shake = 0.6;
+    }
+  }
+  renderVoyage(v: Voyage, dt: number) {
+    this.watchSpeed(dt);
+    const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, now = this.calm ? 0 : performance.now() / 1000;
+    this.shake = Math.max(0, this.shake - dt);
+    this.hurtFlash = Math.max(0, this.hurtFlash - dt);
+    const jolt = this.calm ? 0 : this.shake * u * 0.35;
+    // Das Boot fährt links von der Mitte, damit man weit vorausschaut.
+    this.cam = { x: v.way + 4.2, y: LANE - 0.3 + v.y * 0.1 };
+    const ox = W / 2 - this.cam.x * u + (Math.random() - 0.5) * jolt, oy = H / 2 - this.cam.y * u + (Math.random() - 0.5) * jolt;
+    const X = (x: number) => ox + x * u, Y = (y: number) => oy + y * u, view = { x0: -ox / u, y0: -oy / u, x1: (W - ox) / u, y1: (H - oy) / u }, sea = 1;
+    if (this.ground?.tooSlow) { this.ground = null; this.painted = paintTerrain(seaChart(v.look).island, this.fine); }
+    if (this.ground) this.ground.draw(c, view, { sea, nextSea: -99, time: performance.now() / 1000, sun: [0.4, 0.7], calm: this.calm, dt });
+    else if (this.painted) {
+      for (let k = Math.floor(view.x0 / MAP); k * MAP < view.x1; k++) c.drawImage(this.painted, X(k * MAP), Y(0), MAP * u + 1, MAP * u);
+      this.water.draw(c, this.fine, sea, -99, now, view, X, Y, u, v.look, Infinity, true);
+    }
+    this.rings = this.rings.filter((r) => (r.life -= dt) > 0);
+    paintVoyage({ c, u, X, Y, view, now, calm: this.calm, look: this.look }, v);
+    for (const r of this.rings) { const t = 1 - r.life / r.max, rad = r.r * (0.35 + 0.65 * Math.sqrt(t)) * u; c.strokeStyle = `rgba(${r.color},${(1 - t) * 0.85})`; c.lineWidth = u * 0.16 * (1 - t) + 1; c.beginPath(); c.ellipse(X(r.x), Y(r.y), rad, rad * 0.45, 0, 0, 7); c.stroke(); }
+    this.drawBits(dt, X, Y);
+    this.sailLight(v, W, H, X, Y, u);
+    // Fahrtwind.
+    if (!this.calm) for (let i = 0; i < 16; i++) {
+      const x = W - ((performance.now() * (0.9 + (i % 5) * 0.16) + i * 577) % (W * 1.3)), y = ((i * 0.618) % 1) * H;
+      c.fillStyle = 'rgba(255,255,255,.13)'; c.fillRect(x, y, u * (1.2 + (i % 3) * 0.7), u * 0.03);
+    }
+    this.drawLabels(dt, X, Y);
+    if (!this.vignette) this.makeVignette(W, H);
+    c.fillStyle = this.vignette!; c.fillRect(0, 0, W, H);
+    if (this.hurtFlash > 0) { c.fillStyle = `rgba(228,60,50,${this.hurtFlash * 0.45})`; c.fillRect(0, 0, W, H); }
+    // Auf- und Abblenden.
+    const fade = Math.max(0, 1 - v.time / 0.6, v.endAt === undefined ? 0 : 1 - (v.endAt - v.time) / 0.8);
+    if (fade > 0) { c.fillStyle = `rgba(10,48,60,${Math.min(1, fade)})`; c.fillRect(0, 0, W, H); }
+  }
+  /** Zum Vulkan geht es in den Abend, zur Pilzinsel durch die Nacht. */
+  private sailLight(v: Voyage, W: number, H: number, X: (x: number) => number, Y: (y: number) => number, u: number) {
+    const c = this.c;
+    if (v.look === 'volcano') {
+      const g = c.createLinearGradient(0, 0, W, 0), k = 0.4 + 0.6 * Math.min(1, v.way / v.length);
+      g.addColorStop(0, `rgba(255,196,150,${0.35 * k})`); g.addColorStop(1, `rgba(255,120,80,${0.62 * k})`);
+      c.globalCompositeOperation = 'multiply'; c.fillStyle = g; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over';
+      this.drawAsh(this.calm ? 0 : performance.now() / 1000, W, H, X(0), Y(0));
+    }
+    if (v.look !== 'glow') return;
+    c.globalCompositeOperation = 'multiply'; c.fillStyle = 'rgb(104,132,212)'; c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'lighter';
+    const spot = (x: number, y: number, r: number, color: string, power: number) => { c.globalAlpha = power; c.drawImage(this.light(color), X(x) - r * u, Y(y) - r * u, r * 2 * u, r * 2 * u); };
+    spot(boatX(v), LANE + v.y - 0.4, 3.4, '255,214,130', 0.34);
+    for (const t of v.things) if (!t.gone && t.x > v.way - 8 && t.x < v.way + 22) {
+      const y = LANE + thingY(t, v.time);
+      if (t.kind === 'jelly') spot(t.x, y - 0.5, 2.3, t.id % 2 ? '110,235,255' : '200,130,255', 0.6);
+      else if (t.kind === 'crate' || t.kind === 'chest') spot(t.x, y, 1.3, '255,214,130', 0.3);
+      else if (t.kind === 'rock') spot(t.x, y, 1.6, '90,180,255', 0.2);
+    }
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  }
+
+  private makeVignette(W: number, H: number) {
+    this.vignette = this.c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.hypot(W, H) * 0.56);
+    this.vignette.addColorStop(0, 'rgba(8,16,40,0)');
+    this.vignette.addColorStop(1, 'rgba(8,16,40,.42)');
   }
 
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
@@ -642,12 +731,8 @@ export class Renderer {
     this.drawGlow(g, clock.night, X, Y, time);
     this.drawLabels(dt, X, Y);
     this.drawPointers(g, X, Y);
-    if (!this.vignette) {
-      this.vignette = c.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.45, W / 2, H / 2, Math.hypot(W, H) * 0.56);
-      this.vignette.addColorStop(0, 'rgba(8,16,40,0)');
-      this.vignette.addColorStop(1, 'rgba(8,16,40,.42)');
-    }
-    c.fillStyle = this.vignette;
+    if (!this.vignette) this.makeVignette(W, H);
+    c.fillStyle = this.vignette!;
     c.fillRect(0, 0, W, H);
     if (this.hurtFlash > 0) {
       const v = c.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.85);

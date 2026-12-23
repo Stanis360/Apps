@@ -8,7 +8,7 @@ export class Water {
   private data: ImageData | null = null;
 
   draw(target: CanvasRenderingContext2D, fine: Float32Array, sea: number, nextSea: number, time: number,
-    view: { x0: number; y0: number; x1: number; y1: number }, toX: (x: number) => number, toY: (y: number) => number, unit: number, look: IslandDef['look'], lava: number) {
+    view: { x0: number; y0: number; x1: number; y1: number }, toX: (x: number) => number, toY: (y: number) => number, unit: number, look: IslandDef['look'], lava: number, loop = false) {
     const jungle = look === 'jungle', volcano = look === 'volcano';
     const cx = Math.floor(view.x0 * FINE) - 1, cy = Math.floor(view.y0 * FINE) - 1;
     const w = Math.ceil(view.x1 * FINE) + 2 - cx, h = Math.ceil(view.y1 * FINE) + 2 - cy;
@@ -21,8 +21,8 @@ export class Water {
     for (let y = 0, i = 0; y < h; y++) {
       const wy = y + cy, sy = Math.sin(wy * 0.11 + time * 0.8), row = wy < 0 || wy >= FN ? -1 : wy * FN;
       for (let x = 0; x < w; x++, i += 4) {
-        const wx = x + cx;
-        const ground = row < 0 || wx < 0 || wx >= FN ? -6 : fine[row + wx];
+        const wx = x + cx, col = loop ? ((wx % FN) + FN) % FN : wx;
+        const ground = row < 0 || col < 0 || col >= FN ? -6 : fine[row + col];
         const wave = Math.sin(wx * 0.13 + time * 1.1 + sy * 1.6) * 0.5 + Math.sin(wx * 0.05 - wy * 0.09 - time * 0.7) * 0.5;
         const depth = sea - ground + wave * 0.055;
         const foam = Math.max(0, 1 - Math.abs(depth - 0.05) / 0.075);

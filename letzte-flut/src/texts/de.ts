@@ -135,6 +135,15 @@ export const TASK_TEXT = {
   done: (name: string) => `${name} geschafft! Dafür gibt es Material, zwei Knallnüsse und etwas Leben.`,
   over: 'Das Animationsprogramm ist für heute vorbei.',
 };
+/** Überfahrt zwischen den Inseln. */
+export const SAIL_TEXT = {
+  to: (name: string) => `Kurs: ${name}`,
+  keys: 'W und S oder Pfeiltasten: steuern. A und D: bremsen und Gas geben. Leertaste: über Hindernisse springen, außer Felsen.',
+  skip: 'Überspringen (Esc)', empty: 'Noch keine Beute', hull: 'Rumpf',
+  done: (loot: string) => (loot ? `Angekommen! An Bord waren: ${loot}.` : 'Angekommen, aber mit leeren Händen.'),
+  wrecked: 'Das Boot ist zerschellt und die Beute versunken. Du wirst an Land gespült.',
+  offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',
+};
 export const PROMPT = {
   chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
   deliverNone: 'Fürs Boot fehlt noch Material',

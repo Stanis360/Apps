@@ -1,11 +1,11 @@
-import { BUILDS, MAP, type BuildId } from './logic/balance';
+import { BUILDS, MAP, type BuildId, type Item } from './logic/balance';
 import { boatOf, centerOf, craft, demolish, eat, interact, place, placeProblem, upgrade } from './logic/actions';
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
 import { clearGame, loadGame, loadProfile, recordEscape, recordMission, recordTrip, keepPlans, saveGame, saveProfile, slotOf, takeLetter, toolsFor, type Ending } from './logic/save';
 import { nextTrip, startTrip } from './logic/endless';
-import { LOOKS, sinks } from './logic/islands';
+import { LOOKS, SECRET, sinks, type IslandDef } from './logic/islands';
 import { startMission, type Level, type MissionId } from './logic/missions';
 import { MISSION, MISSIONS_TEXT } from './texts/missionen';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
@@ -21,7 +21,9 @@ import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
-import { BUILD, EVENING_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { BUILD, EVENING_TEXT, ISLAND, ITEM, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { startVoyage, stepVoyage, unload, type Voyage } from './logic/voyage';
+import { hideSail, showSail, updateSail } from './ui/sail';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 const params = new URLSearchParams(location.search);
@@ -35,7 +37,7 @@ const hud = new Hud(chooseSlot);
 let game: Game, world: World;
 const map = new IslandMap($('karte') as HTMLCanvasElement);
 $('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
-let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' = 'menu';
+let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' | 'sail' = 'menu';
 let building: BuildId | null = null;
 let nutHint = false, dodgeHint = false;
 let savedAt = 0, axeHintAt = -9;
@@ -91,8 +93,43 @@ function choose(id: PerkId | undefined) {
   if (game.offer) offer('loot');
 }
 const fresh = (island: number) => newGame(island, freshSeed(), profile.plans, toolsFor(profile, island));
-function startNew(island: number) {
+/** Überfahrt zur nächsten Insel. Was an Bord ist, liegt danach in den Taschen. */
+let voyage: { v: Voyage; next: { game: Game; world: World }; then: () => void } | null = null;
+function sail(next: { game: Game; world: World }, level: number, then: () => void) {
+  const def = next.world.island.def;
+  voyage = { v: startVoyage(next.game.islandIndex, def.look, next.game.seed, level), next, then };
+  mode = 'sail';
+  mouse.down = false;
+  keys.clear();
+  scene = null;
+  $('hud').hidden = true;
+  hidePanel();
+  (document.activeElement as HTMLElement | null)?.blur();
+  renderer.loadSea(def.look);
+  showSail(ISLAND[def.id].name, landed);
+  sound.start();
+  sound.setQuiet(false);
+  sound.setRain(0);
+  sound.setSea(1);
+}
+function landed() {
+  if (!voyage) return;
+  const { v, next, then } = voyage;
+  voyage = null;
+  hideSail();
+  sound.setSea(0);
+  unload(v, next.game);
+  then();
+  const loot = (Object.entries(v.loot) as [Item, number][]).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ');
+  hud.toast(v.phase === 'wrecked' ? SAIL_TEXT.wrecked : SAIL_TEXT.done(loot));
+}
+/** Nach einer Flucht und zum Geheimtipp geht es übers Meer, sonst direkt auf die Insel. */
+function setOut(island: number) {
+  if (island !== SECRET && !(game.phase === 'won' && island > game.islandIndex)) { startNew(island); return; }
   const n = fresh(island);
+  sail(n, island, () => startNew(island, n));
+}
+function startNew(island: number, n = fresh(island)) {
   axeHintAt = -9;
   use(n.game, n.world);
   play();
@@ -154,7 +191,7 @@ function menu() {
   else { const n = fresh(profile.reached); use(n.game, n.world); }
   // Auch ältere Fluchten und Enden zählen.
   if (award(profile, game).length) saveProfile(store, profile);
-  showMenu(profile, saved ? play : null, startNew, () => showChoice(ending), tripMenu, missionMenu, () => saveProfile(store, profile));
+  showMenu(profile, saved ? play : null, setOut, () => showChoice(ending), tripMenu, missionMenu, () => saveProfile(store, profile));
 }
 function pause() {
   if (mode !== 'play') return;
@@ -190,7 +227,7 @@ function finish() {
   if (game.phase === 'won') recordEscape(profile, game);
   const won = award(profile, game);
   saveProfile(store, profile);
-  depart(() => { showEnd(game, profile, startNew, menu, ending); addAwards(won); });
+  depart(() => { showEnd(game, profile, setOut, menu, ending); addAwards(won); });
 }
 function finishTrip() {
   const record = recordTrip(profile, game), won = award(profile, game);
@@ -198,7 +235,7 @@ function finishTrip() {
   const next = game.phase === 'won' ? nextTrip(game, freshSeed()) : null;
   // Gleich speichern: Wer hier den Tab schließt, macht später auf der nächsten Insel weiter.
   if (next) saveGame(store, next.game);
-  depart(() => { showTripEnd(game, profile, record, next?.game ?? null, next ? () => enterTrip(next) : newTrip, menu); addAwards(won); });
+  depart(() => { showTripEnd(game, profile, record, next?.game ?? null, next ? () => sail(next, next.game.trip!.level, () => enterTrip(next)) : newTrip, menu); addAwards(won); });
 }
 function ending(e: Ending) {
   mode = 'end';
@@ -321,6 +358,11 @@ addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyM' && !e.repeat) { toggleSound(); return; }
   if (leaving) { if (!e.repeat && renderer.depart!.t > 0.6) arrived(); return; }
+  if (mode === 'sail') {
+    if (e.code === 'Escape' && !e.repeat) landed();
+    else { if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab') e.preventDefault(); keys.add(e.code); }
+    return;
+  }
   if (mode === 'choice') { const n = /^(?:Digit|Numpad)([1-3])$/.exec(e.code); if (n && !e.repeat) choose(game.offer?.[Number(n[1]) - 1]); return; }
   if (e.code === 'Escape' && !e.repeat) {
     if (mode === 'pause') play();
@@ -410,6 +452,7 @@ function input(): Input {
 
 /** Tag, Nacht oder Boss. Nach einer Niederlage und im Menü bleibt nur das Meer. */
 function mood() {
+  if (mode === 'sail') return voyage!.v.look === 'glow' ? 'night' : 'day';
   if (mode === 'menu' || mode === 'pause' || (mode === 'end' && game.phase === 'lost')) return null;
   if (game.phase === 'playing' && game.crabs.some((c) => c.kind === 'boss')) return 'boss';
   if (game.phase === 'playing' && eveningNow(game) === 'disco') return 'disco';
@@ -434,6 +477,21 @@ function frame(now: number) {
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
   sound.setMood(mood());
+  if (voyage) {
+    const { v } = voyage, i = input();
+    // Im Hintergrund wartet das Boot.
+    if (document.hasFocus() || params.has('test')) {
+      const hold = Math.min(dt, renderer.freeze);
+      renderer.freeze -= hold;
+      rest += dt - hold;
+      while (rest >= STEP) { rest -= STEP; const e = stepVoyage(v, { dx: i.dx, dy: i.dy, jump: keys.has('Space') || !!i.dash }, STEP); if (e.length) { renderer.reactSail(e); sound.sail(e); } }
+    }
+    updateSail(v);
+    renderer.renderVoyage(v, dt);
+    if (v.endAt !== undefined && v.time >= v.endAt) landed();
+    requestAnimationFrame(frame);
+    return;
+  }
   scene?.step(dt);
   if (leaving && renderer.depart && (renderer.depart.t += dt) > DEPART_SECONDS) arrived();
   const g = mode === 'play' ? ghost() : null;
@@ -451,7 +509,7 @@ requestAnimationFrame(frame);
 if (params.has('test')) {
   Object.assign(window, {
     spiel: {
-      get game() { return game; }, get world() { return world; }, get mode() { return mode; }, get shader() { return renderer.shader; },
+      get game() { return game; }, get world() { return world; }, get mode() { return mode; }, get voyage() { return voyage?.v; }, sail(look: IslandDef['look'], level = 1) { const n = fresh(LOOKS.indexOf(look)); sail(n, level, () => startNew(LOOKS.indexOf(look), n)); }, get shader() { return renderer.shader; },
       skip(seconds: number) { for (let t = 0; t < seconds && mode === 'play'; t += STEP) handle(update(game, world, { dx: 0, dy: 0, swing: false, aim: null }, STEP)); },
       screen(x: number, y: number) { const o = renderer.toWorld(0, 0), k = innerWidth / canvas.width * renderer.unit; return { x: (x - o.x) * k, y: (y - o.y) * k }; },
     },

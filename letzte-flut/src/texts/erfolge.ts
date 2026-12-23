@@ -1,3 +1,4 @@
+import { SAILOR_CRATES } from '../logic/voyage';
 import { GOALS, type Slot, type Tier } from '../logic/achievements';
 
 export const TIER: Record<Tier, string> = { leicht: 'Leicht', mittel: 'Mittel', schwer: 'Schwer', extrem: 'Sehr schwer' };
@@ -16,6 +17,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   bombs: { name: 'Hot-Stone-Massage', text: `Lass den Vulkan auf einer Insel ${GOALS.bombs} Angreifer erschlagen.` },
   kevin: { name: 'Vogel im Dienst', text: 'Zähme Kevin, die Möwe.' },
   program: { name: 'Mustergast', text: `Schaffe auf einer Insel ${GOALS.tasks} Aufgaben aus dem Animationsprogramm.` },
+  sailor: { name: 'Seemannsgarn', text: `Segle ohne Kratzer zur nächsten Insel und sammle dabei mindestens ${SAILOR_CRATES} Kisten ein.` },
   dodge: { name: 'Daneben!', text: `Weiche auf einer Insel ${GOALS.dodges} Mal im letzten Moment aus.` },
   bignut: { name: 'Nussknacker', text: `Triff mit einer einzigen Knallnuss ${GOALS.nut} Angreifer.` },
   express: { name: 'Expressabreise', text: `Entkomme vom Strand in höchstens ${Math.floor(GOALS.express / 60)}:${String(GOALS.express % 60).padStart(2, '0')} Minuten.` },
@@ -36,7 +38,7 @@ export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 
 export const SKIN: Record<Slot, Record<string, string>> = {
   hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut' },
   wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform' },
-  sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel' },
+  sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel', wave: 'Welle' },
   fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },
 };
 

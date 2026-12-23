@@ -10,7 +10,7 @@ import { missionOpen } from '../logic/save';
 import { LEVELS, MISSIONS, planOf, type Level, type MissionId } from '../logic/missions';
 import { LEVEL, MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { ENDINGS, LETTERS, MOTTO, STORY, TRIP, type Letter } from '../texts/briefe';
-import { CAUSE, EXCUSE, ISLAND, TOOL } from '../texts/de';
+import { CAUSE, EXCUSE, ISLAND, SAIL_TEXT, TOOL } from '../texts/de';
 import type { PerkId } from '../logic/perks';
 import { OFFER, PERK_TEXT } from '../texts/souvenirs';
 import { $, clockText, icon, letterParts } from './hud';
@@ -256,6 +256,7 @@ export function showEnd(g: Game, p: Profile, start: (island: number) => void, me
     el('h2', won ? 'Du bist entkommen!' : 'Untergegangen'),
     el('p', won ? `Dein Boot trägt dich hinaus aufs Meer. Du hast ${score}.` : `${CAUSE[g.cause ?? 'flood']} Du hast ${score}.`),
     el('p', outlook),
+    ...(won ? [el('p', SAIL_TEXT.offer, 'klein')] : []),
     ...(won ? [] : [el('p', `Ebbe & Flott Reisen dazu: ${EXCUSE[g.cause ?? 'flood']}`, 'klein')]),
     row([won ? 'Zur nächsten Insel' : 'Noch einmal', () => start(won ? next : g.islandIndex)], ['Zum Menü', menu]),
   );

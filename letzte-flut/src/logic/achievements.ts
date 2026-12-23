@@ -2,6 +2,7 @@ import { tripSums } from './endless';
 import type { Profile } from './save';
 import { SECRET, STORY_ISLANDS } from './islands';
 import { LEVELS, MISSIONS } from './missions';
+import { SAILOR_CRATES } from './voyage';
 import { defOf, playedSeconds, type Game, type Log } from './state';
 
 export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
@@ -9,7 +10,7 @@ export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
 export const SKINS = {
   hat: ['straw', 'captain', 'frog', 'plug', 'light', 'crown', 'shroom'],
   wear: ['stripes', 'hawaii', 'vest', 'trunks', 'page'],
-  sail: ['plain', 'towel', 'star', 'pirate', 'gold'],
+  sail: ['plain', 'towel', 'star', 'pirate', 'gold', 'wave'],
   fire: ['warm', 'green', 'violet', 'blue', 'rainbow'],
 } as const;
 export type Look = { [S in Slot]: (typeof SKINS)[S][number] };
@@ -45,6 +46,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'traps', tier: 'mittel', skin: ['fire', 'green'], done: ({ g }) => g.log.traps >= GOALS.traps },
   { id: 'bombs', tier: 'mittel', done: ({ g }) => g.log.bombs >= GOALS.bombs },
   { id: 'bignut', tier: 'mittel', done: ({ g }) => (g.bestNut ?? 0) >= GOALS.nut },
+  { id: 'sailor', tier: 'mittel', skin: ['sail', 'wave'], done: ({ g }) => g.voyage?.hits === 0 && g.voyage.crates >= SAILOR_CRATES },
   { id: 'dodge', tier: 'mittel', done: ({ g }) => (g.dodges ?? 0) >= GOALS.dodges },
   { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && playedSeconds(g) <= GOALS.express },
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },

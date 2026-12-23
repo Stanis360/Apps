@@ -629,7 +629,7 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
 /** Vorsegel, Hintersegel und Wimpel je Skin. */
 const CLOTH: Record<Look['sail'], [string, string, string]> = {
   plain: ['#f7ecd0', '#e6d5ab', '#e4573d'], towel: ['#eaf6f4', '#cfe3e2', '#2fa7a4'], star: ['#24507a', '#1b3d60', '#ffd66e'],
-  pirate: ['#2c2a33', '#1f1d25', '#e4573d'], gold: ['#f6c945', '#d79c22', '#fff3d6'],
+  pirate: ['#2c2a33', '#1f1d25', '#e4573d'], gold: ['#f6c945', '#d79c22', '#fff3d6'], wave: ['#fdf6e6', '#dfe9ea', '#2f8fc0'],
 };
 /** Muster auf dem großen Segel, etwa 6..35 breit und -66..-17 hoch. */
 function pattern(c: Ctx, sail: Look['sail']) {
@@ -639,6 +639,14 @@ function pattern(c: Ctx, sail: Look['sail']) {
     const points: number[] = [];
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 4.4 : 10.5; points.push(18 + Math.cos(a) * r, -33 + Math.sin(a) * r); }
     poly(c, points, '#ffd66e');
+  } else if (sail === 'wave') {
+    // Drei Wellen, darüber eine kleine Sonne.
+    oval(c, 17, -46, 5.4, 5.4, '#ffb03c');
+    for (const [y, col] of [[-34, '#7fd0e0'], [-27, '#2f8fc0'], [-20, '#1d5f8c']] as const) {
+      const wave: number[] = [];
+      for (let x = 4; x <= 44; x += 2) wave.push(x, y + Math.sin(x * 0.55 + y) * 2.2);
+      poly(c, [...wave, 44, -14, 4, -14], col);
+    }
   } else if (sail === 'pirate') {
     // Eine Krabbe statt Totenkopf, die Scheren gekreuzt.
     for (const s of [-1, 1]) { line(c, [18 - s * 9, -24, 18 + s * 9, -40], '#f3ead2', 3); oval(c, 18 + s * 9.5, -41, 4, 3.2, '#f3ead2', s * 0.6); }
@@ -932,3 +940,20 @@ export function draw(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip
     c.restore();
   }
 }
+
+/** Treibender Liegestuhl mit reserviertem Handtuch. */
+export const chairSprite = (v: number) => sprite(`liege${v}`, 60, 44, 30, 28, (c) => {
+  const [a, b] = [['#e4573d', '#fff6e2'], ['#2fa7a4', '#fff6e2'], ['#f2b64a', '#fff6e2']][v % 3];
+  poly(c, [-24, 2, 14, 6, 24, 0, -14, -5], '#8a5a34'); poly(c, [-22, 0, 14, 4, 22, -1, -14, -6], '#d9ac74');
+  poly(c, [10, 4, 22, -1, 27, -17, 15, -13], '#c69355');
+  // Handtuch: über Sitz und Lehne.
+  for (let i = 0; i < 5; i++) { const t = i / 5, u = (i + 1) / 5; poly(c, [-16 + t * 28, -1 + t * 4, -16 + u * 28, -1 + u * 4, -8 + u * 28, -5.6 + u * 4, -8 + t * 28, -5.6 + t * 4], i % 2 ? a : b); }
+  poly(c, [12, 2, 20, -1.5, 25, -15, 17, -12], a); line(c, [15, -4, 22, -7.4], b, 2); line(c, [16.4, -8.6, 23.4, -11.6], b, 2);
+  line(c, [-20, 1, -21, 6], '#8a5a34', 2.4); line(c, [12, 5, 11, 9], '#8a5a34', 2.4);
+});
+/** Rückenflosse, die Welle davor malt die Überfahrt. */
+export const finSprite = () => sprite('flosse', 44, 40, 22, 32, (c) => {
+  c.beginPath(); c.moveTo(-13, 2); c.quadraticCurveTo(-8, -20, 9, -25); c.quadraticCurveTo(5, -12, 13, 2); c.closePath(); c.fillStyle = '#55707f'; c.fill();
+  c.beginPath(); c.moveTo(-9, 2); c.quadraticCurveTo(-5, -15, 6, -21); c.quadraticCurveTo(-1, -10, 1, 2); c.closePath(); c.fillStyle = '#86a2af'; c.fill();
+  line(c, [5, -6, 10, -7], '#3d5562', 1.6); line(c, [5, -2, 11, -3], '#3d5562', 1.6);
+});
