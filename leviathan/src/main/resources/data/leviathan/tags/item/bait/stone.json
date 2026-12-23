@@ -1,0 +1,23 @@
+{
+  "values": [
+    "minecraft:cobblestone",
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    },
+    {
+      "id": "#c:stones",
+      "required": false
+    },
+    {
+      "id": "#c:gravels",
+      "required": false
+    },
+    {
+      "id": "#c:netherracks",
+      "required": false
+    },
+    "minecraft:gravel",
+    "minecraft:flint"
+  ]
+}

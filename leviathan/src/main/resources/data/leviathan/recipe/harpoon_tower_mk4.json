@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "BTB",
+    "SNS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:glow_scale"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "B": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "T": {
+      "item": "leviathan:harpoon_tower_mk3"
+    }
+  },
+  "result": {
+    "id": "leviathan:harpoon_tower_mk4",
+    "count": 1
+  }
+}

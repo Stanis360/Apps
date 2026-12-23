@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "GLG",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:scale"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "L": {
+      "tag": "c:gems/lapis"
+    }
+  },
+  "result": {
+    "id": "leviathan:pearl",
+    "count": 2
+  }
+}

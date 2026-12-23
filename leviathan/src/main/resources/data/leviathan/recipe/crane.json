@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLK",
+    "LSC",
+    "BBB"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "K": {
+      "tag": "minecraft:coals"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "B": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "id": "leviathan:crane",
+    "count": 1
+  }
+}

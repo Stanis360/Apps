@@ -1,0 +1,71 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "#c:ores/silver"
+      ],
+      "weight": 6,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "#c:ores/lead"
+      ],
+      "weight": 6,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "silentgear:azure_silver_ore",
+        "#c:ores/azure_silver"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "silentgear:crimson_iron_ore",
+        "#c:ores/crimson_iron"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "powah:uraninite_ore",
+        "#c:ores/uraninite"
+      ],
+      "weight": 3,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "mysticalagriculture:soulium_ore",
+        "#c:ores/soulium"
+      ],
+      "weight": 3,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_iron_ore"
+      ],
+      "weight": 10,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_coal_ore"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "#c:ores/nickel"
+      ],
+      "weight": 5,
+      "min_tier": 3
+    }
+  ]
+}

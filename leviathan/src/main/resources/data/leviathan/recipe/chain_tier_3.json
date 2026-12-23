@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "LKL",
+    "SQS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:glow_scale"
+    },
+    "G": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "K": {
+      "item": "leviathan:chain_tier_2"
+    }
+  },
+  "result": {
+    "id": "leviathan:chain_tier_3",
+    "count": 1
+  }
+}

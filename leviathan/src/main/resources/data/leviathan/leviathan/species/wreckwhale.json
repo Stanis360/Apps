@@ -1,0 +1,47 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:ancient_debris"
+      ],
+      "weight": 3,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "#c:ores/iesnium",
+        "occultism:iesnium_ore"
+      ],
+      "weight": 3,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "weight": 8,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_gold_ore"
+      ],
+      "weight": 7,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:glowstone"
+      ],
+      "weight": 5,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:crying_obsidian"
+      ],
+      "weight": 3,
+      "min_tier": 4
+    }
+  ]
+}

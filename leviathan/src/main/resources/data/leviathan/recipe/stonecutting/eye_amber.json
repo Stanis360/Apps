@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "leviathan:glow_blocks"
+  },
+  "result": {
+    "id": "leviathan:eye_amber",
+    "count": 1
+  }
+}

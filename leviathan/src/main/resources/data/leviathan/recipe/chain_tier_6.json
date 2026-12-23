@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NEN",
+    "BKB",
+    "NEN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "E": {
+      "item": "leviathan:elder_scale"
+    },
+    "B": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "K": {
+      "item": "leviathan:chain_tier_5"
+    }
+  },
+  "result": {
+    "id": "leviathan:chain_tier_6",
+    "count": 1
+  }
+}

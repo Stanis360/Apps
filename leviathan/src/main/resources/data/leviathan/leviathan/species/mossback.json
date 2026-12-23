@@ -1,0 +1,47 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:moss_block"
+      ],
+      "weight": 5,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:clay"
+      ],
+      "weight": 5,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:sand"
+      ],
+      "weight": 6,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:coal_ore"
+      ],
+      "weight": 6,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/salt",
+        "#c:storage_blocks/salt"
+      ],
+      "weight": 2,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:dirt"
+      ],
+      "weight": 2,
+      "min_tier": 1
+    }
+  ]
+}

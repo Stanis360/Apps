@@ -1,0 +1,32 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:iron_ore"
+      ],
+      "weight": 12,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:coal_ore"
+      ],
+      "weight": 8,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:copper_ore"
+      ],
+      "weight": 7,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:gravel"
+      ],
+      "weight": 5,
+      "min_tier": 1
+    }
+  ]
+}

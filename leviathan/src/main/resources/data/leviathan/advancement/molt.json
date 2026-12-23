@@ -1,0 +1,20 @@
+{
+  "parent": "leviathan:docked",
+  "display": {
+    "icon": {
+      "id": "leviathan:elder_scale"
+    },
+    "title": {
+      "translate": "advancement.leviathan.molt"
+    },
+    "description": {
+      "translate": "advancement.leviathan.molt.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
