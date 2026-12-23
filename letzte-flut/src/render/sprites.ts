@@ -165,6 +165,52 @@ function tree(c: Ctx, v: number) {
   foliage(c, w - 2, -42, 15, 12, tones, 150, v + 14);
 }
 
+/** Baumsorten. Sie wachsen in Gruppen, siehe treeKind. Holz geben alle gleich viel. */
+export type TreeKind = 'oak' | 'birch' | 'pine' | 'blossom' | 'mango' | 'flame';
+function birch(c: Ctx, v: number) {
+  shadow(c, 3, 1, 14, 5.5);
+  const lean = [2, -2, 0][v];
+  poly(c, [-4.4, 3, -2.6, -6, lean - 2.2, -44, lean + 2, -44, 3, -6, 5, 3], '#e9e6da'); poly(c, [1, 3, 0.8, -6, lean + 0.6, -44, lean + 2, -44, 3, -6, 5, 3], '#bdb9ad');
+  for (const [x, y, l] of [[-2.6, -4, 3], [0, -10, 3.4], [-2, -15, 2.6], [0.6, -21, 2.6], [-1.6, -27, 2.4], [-3, 1, 3]]) line(c, [x + lean * (-y / 60), y, x + l + lean * (-y / 60), y - 0.4], '#3d3b3a', 1.3);
+  const tones = ['#3f6a2c', '#5a8a35', '#7aa83e', '#a0c450', '#c8dc6e', '#e6ec98'];
+  for (const [x, y, rx, ry] of [[lean, -36, 13, 14], [lean - 5, -46, 10, 11], [lean + 5, -50, 9, 11]]) oval(c, x, y, rx, ry, tones[0]);
+  foliage(c, lean, -33, 14, 12, tones.slice(0, 4), 95, v + 41, 2.5); foliage(c, lean - 6, -45, 10, 10, tones.slice(0, 5), 80, v + 42, 2.5);
+  foliage(c, lean + 5, -48, 9, 11, tones.slice(1), 80, v + 43, 2.5); foliage(c, lean - 1, -57, 8, 8, tones.slice(1), 70, v + 44, 2.5);
+  for (const [x, l] of [[-10, 8], [9, 9], [-3, 6]]) for (let i = 0; i < l; i += 2.4) oval(c, lean + x + Math.sin(i) * 0.6, -24 + i, 1.7, 1.1, tones[2 + (i > 4 ? 1 : 0)], 0.6);
+}
+function pine(c: Ctx, v: number) {
+  shadow(c, 3, 1, 16, 6);
+  trunk(c, [-5, 3, -3, -12, 3.4, -12, 5.6, 3], '#6a4430', '#96674a', '#40281c', v + 51);
+  const tones = [['#123c3a', '#1b5148', '#276a54', '#3c8560', '#64a672'], ['#18423a', '#235a46', '#33734f', '#4e8f58', '#7db06a'], ['#0f3a40', '#174f52', '#226760', '#37836c', '#5ea57e']][v];
+  // Fünf Stockwerke aus hängenden Zweigen, unten zuerst.
+  for (let i = 0; i < 5; i++) {
+    const y = -10 - i * 11.4, wide = 20 - i * 3.5, high = 16 - i * 0.8;
+    poly(c, [-wide, y, 0, y - high - 5, wide, y, wide * 0.55, y + 2.4, 0, y + 3.4, -wide * 0.55, y + 2.4], tones[0]);
+    for (let n = 0; n < 26 - i * 3; n++) {
+      const t = (n + 0.5) / (26 - i * 3), x = (t * 2 - 1) * wide, top = y - high * (1 - Math.abs(t * 2 - 1)) * 0.9, dir = (t * 2 - 1) * 0.5;
+      for (let q = 0; q < 3; q++) { const f = q / 3, py = top + (y + 1 - top) * f; line(c, [x * (0.35 + f * 0.65), py, x * (0.35 + f * 0.65) + dir * 4, py + 5.4], tones[Math.max(1, Math.min(4, Math.round(3.6 - t * 2.4 - f * 0.9 + (n % 3) * 0.5)))], 1.7); }
+    }
+  }
+  line(c, [0, -72, 0, -66], tones[3], 2);
+  if (v !== 1) for (const [x, y] of [[-11, -8], [8, -18], [-5, -31]]) { oval(c, x, y, 1.9, 3, '#7a4c2c'); oval(c, x - 0.5, y - 0.8, 0.8, 1.3, '#b07c48'); }
+}
+/** Rundes Laub auf breitem Stamm, für alles, was blüht oder Früchte trägt. */
+function bloomTree(c: Ctx, v: number, tones: string[], dots: [string, string], count: number, size: number) {
+  shadow(c, 3, 1, 19, 7);
+  trunk(c, [-6, 3.5, -3.6, -4, -4.4, -18, -12, -30, -9, -32, -1, -23, 7, -33, 10, -31, 4, -17, 4.6, -4, 8, 3.5, 1, 2.4], '#5e3d33', '#8f6350', '#38231f', v + 61);
+  for (const [x, y, rx, ry] of [[-10, -33, 14, 11], [10, -34, 14, 11], [0, -44, 17, 12]]) oval(c, x, y, rx, ry, tones[0]);
+  foliage(c, -11, -32, 13, 10, tones.slice(0, 5), 110, v + 62, 3); foliage(c, 11, -33, 13, 10, tones.slice(0, 4), 110, v + 63, 3); foliage(c, -1, -45, 17, 12, tones, 170, v + 64, 3);
+  const rng = dice(v + 65);
+  for (let i = 0; i < count; i++) { const a = rng() * 6.283, r = Math.sqrt(rng()), x = Math.cos(a) * r * 21, y = -38 + Math.sin(a) * r * 15; oval(c, x, y, size, size * 1.05, dots[0]); oval(c, x - size * 0.3, y - size * 0.35, size * 0.4, size * 0.36, dots[1]); }
+}
+/** Welche Sorte steht hier? Sanfte Wellen über die Karte ergeben Haine, dazwischen mischt es sich. */
+export function treeKind(land: IslandDef['look'], tx: number, ty: number, h: number, look: number): TreeKind {
+  const a = Math.sin(tx * 0.23 + ty * 0.11) + Math.sin(ty * 0.19 - tx * 0.07) + (look - 0.5) * 1.1;
+  if (land === 'jungle') return a > 1.15 ? 'flame' : a < -0.95 ? 'mango' : 'oak';
+  if (h > 5.6 || (h > 4.6 && look > 0.6)) return look > 0.22 ? 'pine' : 'birch';
+  return a > 0.85 ? 'birch' : a < -1.05 ? 'blossom' : 'oak';
+}
+
 function giant(c: Ctx, v: number) {
   shadow(c, 5, 3, 32, 11);
   for (const [x, y] of [[-25, 6], [-13, 10], [14, 10], [26, 5]]) trunk(c, [x * 0.15, -26, x * 0.5, -6, x, y, x * 0.72, y + 1.6, x * 0.1, 3], '#5b3e2e', '#8a6248', '#38241b', Math.abs(x));
@@ -704,7 +750,7 @@ function pattern(c: Ctx, sail: Look['sail']) {
 
 const third = (look: number) => Math.min(2, Math.floor(look * 3));
 
-export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, land: IslandDef['look'] = 'beach', luggage = false): Sprite {
+export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, land: IslandDef['look'] = 'beach', luggage = false, wood: TreeKind = 'oak'): Sprite {
   const v = third(look);
   if (luggage) return sprite(`suitcase${v}`, 40, 36, 20, 24, (c) => suitcase(c, v), true);
   if (land === 'glow') {
@@ -712,6 +758,13 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
     if (kind === 'giant') return sprite(`glowgiant${v}`, 100, 122, 50, 106, (c) => glowGiant(c, v), true);
   }
   if (land === 'volcano' && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v), true);
+  if (kind === 'tree' && wood !== 'oak') return sprite(`${wood}${v}`, 64, 88, 32, 78, (c) => {
+    if (wood === 'birch') birch(c, v);
+    else if (wood === 'pine') pine(c, v);
+    else if (wood === 'blossom') bloomTree(c, v, ['#8f3f62', '#b8557d', '#dc7b9e', '#f29fba', '#fbc4d4', '#ffe6ec'], ['#fff6f8', '#ffd66e'], 16, 1.5);
+    else if (wood === 'flame') bloomTree(c, v, ['#1c4d36', '#26633d', '#8f3a22', '#d0532a', '#f2803a', '#ffb45c'], ['#ffd66e', '#fff3c9'], 14, 1.5);
+    else bloomTree(c, v, ['#174a3c', '#1f6146', '#2e7a4c', '#46964f', '#6bb158', '#9acb68'], ['#ff9a3c', '#ffe58a'], 9, 2.9);
+  }, true);
   switch (kind) {
     case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v), true);
     case 'tree': return sprite(`tree${v}`, 64, 72, 32, 62, (c) => tree(c, v), true);

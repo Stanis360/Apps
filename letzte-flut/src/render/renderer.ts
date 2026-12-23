@@ -14,7 +14,7 @@ import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly, drawPuffer } from './figures';
 import { makeDecor, type Decor } from './decor';
 import { cameraSprite, sightSprite } from './sights';
-import { bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, treeKind, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -572,13 +572,13 @@ export class Renderer {
         list.push([y - 0.6, () => draw(c, bounceSprite(squash), X(x), Y(y + 0.1), u * 1.15)]);
         continue;
       }
-      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage');
+      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage', o.kind === 'tree' ? treeKind(def.look, o.tx, o.ty, this.heightOf(x, y), o.look) : 'oak');
       if (o.sight && !o.shot) list.push([y + 0.6, () => draw(c, cameraSprite(), X(x), Y(y - 2.75 + (this.calm ? 0 : Math.sin(time * 2.4 + o.id) * 0.1)), u * 0.85)]);
       const giant = o.kind === 'giant' || o.kind === 'sight';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
-      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (o.kind === 'sight' ? 2.2 : giant ? 3.6 : 1.7);
+      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (o.kind === 'sight' ? 2.2 : giant ? 3.6 : s.h > 80 ? 2.3 : 1.7);
       const big = (giant || o.kind === 'palm' || o.kind === 'tree') && (behind(p) || g.crabs.some(behind));
-      const size = o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest' || o.kind === 'sight';
+      const size = o.kind === 'palm' || o.kind === 'tree' ? 1.16 + ((o.look * 53) % 1) * 0.22 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest' || o.kind === 'sight';
       castSprite(s, x, y + 0.2, size, flip);
       list.push([y, () => {
         c.globalAlpha = big ? 0.55 : 1;
@@ -801,7 +801,7 @@ export class Renderer {
       ...(air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
       facing: g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
-      hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
+      hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
     if (g.line) { const line = g.line; list.push([p.y + 0.3, () => drawRod(c, line, X(p.x), Y(p.y + 0.2), X, Y, u, time)]); }
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {

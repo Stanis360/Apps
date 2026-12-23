@@ -11,6 +11,8 @@ export interface PlayerPose { facing: number; walk: number; moving: boolean; swi
   hat?: Look['hat']; wear?: Look['wear'];
   /** Verbessertes Werkzeug. Beim Speer brennt die Spitze in der Farbe des Feuers. */
   fine?: boolean; fire?: Look['fire'];
+  /** Kaum noch Leben: große Augen und Schweißtropfen. */
+  weak?: boolean;
   /** Ausweichrolle von 0 bis 1, sonst fehlt der Wert. */
   roll?: number }
 
@@ -116,6 +118,9 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
   c.rect(-40, -70, 80, 72 + (sunk > 1 ? 1 : 12));
   c.clip();
   c.translate(0, sunk - bob);
+  // Im Lauf legt er sich nach vorn, im Stehen atmet er.
+  const breath = p.moving || p.roll !== undefined ? 0 : Math.sin(p.walk * 2.4) * 0.5;
+  if (p.moving && p.roll === undefined) c.transform(1, 0, -fx * 0.13, 1, 0, 0);
   const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c', page: '#b3263a', robe: '#fdfbf4' }[wear], back = fy < -0.3;
   if (sunk < 8) {
     poly(c, [-6, -8, -1, -8, -1.5, 1 + step * 2.4, -5.5, 1 + step * 2.4], wear === 'trunks' ? skin : '#2f5d73');
@@ -137,8 +142,17 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
     }
     oval(c, hx, hy, 2.6, 2.6, skin);
   };
+  // Der freie Arm schwingt gegen den Schritt und holt beim Schlagen Schwung.
+  const free = () => {
+    const side = fx < -0.2 ? 1 : fx > 0.2 ? -1 : back ? 1 : -1, sway = p.moving ? step * 5 : p.swing >= 0 ? -5 * Math.sin(p.swing * Math.PI) : 0;
+    const hx = side * 9.5 + sway * (Math.abs(fx) > 0.4 ? 1 : 0.25), hy = -9.5 + breath * 0.6 - Math.abs(sway) * 0.35;
+    c.strokeStyle = wear === 'page' && !p.hurt ? '#8f1d2f' : wear === 'robe' && !p.hurt ? '#e9ebe6' : '#c4865a'; c.lineWidth = 3.8; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(side * 6.6, -17.4 - breath); c.lineTo(hx, hy); c.stroke();
+    oval(c, hx, hy + 0.4, 2.4, 2.4, skin);
+  };
+  if (!back) free();
   if (back) tool();
-  c.beginPath(); c.roundRect(-8, -21, 16, 15, 5); c.fillStyle = shirt; c.fill();
+  c.beginPath(); c.roundRect(-8, -21 - breath, 16, 15 + breath, 5); c.fillStyle = shirt; c.fill();
   c.save(); c.clip();
   if (p.hurt) { /* beim Treffer blitzt alles weiß */ }
   else if (wear === 'stripes') for (const sy of [-18, -12.5]) { c.fillStyle = p.stripes ?? '#e4573d'; c.fillRect(-9, sy, 18, 2.6); }
@@ -170,15 +184,26 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
     poly(c, [-8, -11, 8, -11, 8.4, -2.5, 0.7, -2.5, 0, -5, -0.7, -2.5, -8.4, -2.5], '#ffd66e');
     for (const [sx, sy] of [[-5, -8], [0.5, -8.4], [5.4, -7.4], [-4, -4.6], [4, -4.4]]) oval(c, sx, sy, 1.2, 1.2, '#e4573d');
   }
-  oval(c, fx * 1.6, -19.6 + fy * 0.4, 4.4, 2.6, '#b97a50');
+  if (back) free();
+  c.translate(0, -breath * 1.3);
+  oval(c, fx * 1.6, -19.6 + fy * 0.4 + breath, 4.4, 2.6, '#b97a50');
   oval(c, fx * 1.6, -26 + fy, 7.2, 7, skin);
   if (!back) {
     for (const s of [-2.8, 2.8]) {
       const ex = fx * 4.2 + s * (1 - Math.abs(fx) * 0.4);
-      oval(c, ex, -25 + fy, 1.2, 1.7, '#2a2230'); oval(c, ex - 0.4, -25.6 + fy, 0.45, 0.5, '#ffffff');
+      const blink = !p.weak && (p.walk * 0.31) % 1 > 0.965;
+      if (blink) line(c, [ex - 1.4, -24.6 + fy, ex + 1.4, -24.6 + fy], '#2a2230', 0.9);
+      else {
+        if (p.weak) oval(c, ex, -25 + fy, 2.3, 2.6, '#ffffff');
+        oval(c, ex, -25 + fy, p.weak ? 1 : 1.2, p.weak ? 1.2 : 1.7, '#2a2230'); if (!p.weak) oval(c, ex - 0.4, -25.6 + fy, 0.45, 0.5, '#ffffff');
+      }
+      // Brauen: beim Schlagen grimmig.
+      if (p.swing >= 0) line(c, [ex - 1.6, -27.6 + fy + (s < 0 ? -0.6 : 0.6), ex + 1.6, -27.6 + fy + (s < 0 ? 0.6 : -0.6)], '#6a3f24', 1);
       oval(c, ex + Math.sign(s) * 1.1, -22.4 + fy, 1.3, 0.8, 'rgba(226,96,72,.4)');
     }
-    c.beginPath(); c.arc(fx * 4.4, -22.6 + fy, 1.5, 0.3, 2.84); c.strokeStyle = '#7d4a30'; c.lineWidth = 0.8; c.stroke();
+    if (p.weak) { oval(c, fx * 4.4, -21 + fy, 1.6, 1.3, '#5a2a22'); const drip = (p.walk * 1.3) % 1; c.globalAlpha = 1 - drip * 0.8; oval(c, -8.4, -29 + drip * 7, 1.3, 1.9, '#8fe0f5'); c.globalAlpha = 1; }
+    else if (p.swing >= 0) oval(c, fx * 4.4, -21.4 + fy, 1.5, 1.1, '#5a2a22');
+    else { c.beginPath(); c.arc(fx * 4.4, -22.6 + fy, 1.5, 0.3, 2.84); c.strokeStyle = '#7d4a30'; c.lineWidth = 0.8; c.stroke(); }
   } else oval(c, 0, -25, 7, 6.4, '#6a3f24');
   drawHat(c, fx * 1.2, fx, back, p.hat ?? 'straw', p.stripes);
   if (p.wave) {
