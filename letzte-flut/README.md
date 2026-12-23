@@ -41,6 +41,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Knallnüsse:** fallen aus manchen Palmen (auf der Pilzinsel aus schlanken Pilzen). Sie fliegen über Mauern, treffen alle Angreifer im Umkreis, knacken Häuser und werfen sie zurück. Dem Spieler und Bauten tun sie nichts.
 - **Gummi-Urlauber:** kostet kaum etwas, lockt Angreifer zu sich und platzt irgendwann. Der Knall verletzt alle ringsum und wirft sie zurück. Höchstens zwei Stück.
 - **Angeln:** Am Tag stehen zwei Fischschwärme am Ufer. E wirft die Angel aus, beim Biss noch einmal E. Wer sofort zieht, bekommt das Doppelte, der letzte Fisch eines Schwarms ist der dickste. Regeln: `src/logic/fishing.ts`.
+- **Bonusheft:** Nach jeder Insel gibt es Stempel für Nächte, Siege, Aufgaben, Angeln, Boss und Flucht, auch nach einem Untergang, dazu für jede neu geschaffte Missionsstufe. Im Menü tauscht man sie gegen kleine dauerhafte Vorteile. In Missionen gelten sie nicht. Regeln und Preise: `src/logic/bonus.ts`.
 - **Kevin:** Eine Möwe landet am Tag in der Nähe. Mit zwei Beeren (E) gehört sie bis zum Ende der Insel zum Spieler, bringt Beute und stürzt sich auf Angreifer. In Missionen gibt es sie nicht. Regeln: `src/logic/gull.ts`.
 - **Musik:** wird im Browser erzeugt (`src/music.ts`), je eine für Tag, Nacht, Disco und Boss. In der Pause lässt sie sich abschalten, M schaltet allen Ton aus.
 - **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.
@@ -102,7 +103,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 29 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 30 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

@@ -25,6 +25,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   nights: { name: 'Stammgast', text: `Überstehe ${GOALS.nights} Nächte in einem Endlos-Urlaub.` },
   boss: { name: 'Beschwerde beim Chef', text: 'Besiege einen Boss.' },
   allbosses: { name: 'Feindliche Übernahme', text: 'Besiege den Boss auf jeder der drei Inseln.' },
+  regular: { name: 'Goldstatus', text: 'Tausche im Bonusheft alles ein, was es gibt.' },
   secret: { name: 'Nicht im Katalog', text: 'Entkomme von der Pilzinsel.' },
   noleak: { name: 'Wasserdicht', text: 'Entkomme aus dem Dschungel, ohne dass dein Boot ein Leck bekommt.' },
   nowalls: { name: 'Freiluftcamping', text: 'Entkomme vom Vulkan, ohne Palisade, Tor, Mauer oder Falle zu bauen.' },
@@ -38,7 +39,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
 export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
 export const SKIN: Record<Slot, Record<string, string>> = {
   hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut', angler: 'Anglerhut' },
-  wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform' },
+  wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform', robe: 'Bademantel' },
   sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel', wave: 'Welle' },
   fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },
 };

@@ -738,7 +738,7 @@ export class Renderer {
     }
     if (ghost) this.drawGhost(g, w, ghost, X, Y);
     this.drawBits(dt, X, Y);
-    this.drawNight(g, clock.night, clock.progress, X, Y, sky === 'fog' || sky === 'ash' ? force : 0, evening, party);
+    this.drawNight(g, w, clock.night, clock.progress, X, Y, sky === 'fog' || sky === 'ash' ? force : 0, evening, party);
     drawSky(c, sky, force, clock.night, now, W, H, ox, oy, view, X, Y, u);
     this.bolts = this.bolts.filter((q) => (q.life -= dt) > 0);
     for (const q of this.bolts) drawBolt(c, X(q.x), Y(q.y), u, Math.min(1, q.life / 0.2), q.seed);
@@ -888,7 +888,7 @@ export class Renderer {
   }
 
   /** Dunkelheit als halbtransparente Schicht, in die Feuer und Spieler Löcher leuchten. */
-  private drawNight(g: Game, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number, fog: number, evening: EveningKind | null, party: boolean) {
+  private drawNight(g: Game, w: World, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number, fog: number, evening: EveningKind | null, party: boolean) {
     const c = this.c, W = this.canvas.width, H = this.canvas.height;
     const dusk = night ? Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 9 + 0.15) : 0;
     const warm = night ? 0 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
@@ -928,6 +928,13 @@ export class Renderer {
       lamps.push({ x: o.tx + 0.5, y: o.ty + (cap ? 0.4 : big ? -1.7 : -0.6), r: big ? 4.2 : cap ? 1.3 : 2.5, color: GLOW_LIGHT[shroomLight(o.kind, o.look)], power: throb });
     }
     for (const q of g.crabs) if (q.kind === 'jelly' && view(q.x, q.y)) lamps.push({ x: q.x, y: q.y - 0.6, r: 2.3, color: '110,235,255', power: 1 });
+    // Wer nachts durchs Wasser watet, wirbelt das Meeresleuchten auf.
+    for (const q of [g.player, ...g.crabs]) if (view(q.x, q.y) && depthAt(g, w, q.x, q.y) > 0.12) lamps.push({ x: q.x, y: q.y + 0.1, r: 1.25, color: '70,205,255', power: 0.85 + Math.sin(now * 5 + q.x * 3) * 0.15 });
+    // Glut in verkohlten Bäumen und Licht im Obsidian.
+    if (w.island.def.look === 'volcano') for (const o of g.objects) if ((o.kind === 'palm' || o.kind === 'tree' || o.kind === 'obsidian') && view(o.tx, o.ty)) {
+      const gem = o.kind === 'obsidian', throb = this.calm ? 0.8 : 0.72 + Math.sin(now * (gem ? 0.9 : 2.1) + o.id * 1.7) * 0.2;
+      lamps.push({ x: o.tx + 0.5, y: o.ty + (gem ? 0.1 : -0.1), r: gem ? 1.35 : 1.15, color: gem ? '170,110,255' : '255,110,40', power: throb * (gem ? 1 : 0.9) });
+    }
     if (evening === 'disco') for (let i = 0; i < 7; i++) {
       // Bunte Scheinwerfer wandern um den Spieler. Beim Tanzen blitzen sie im Takt.
       const t = this.calm ? 0 : now, a = t * (0.35 + i * 0.05) * (i % 2 ? 1 : -1) + i * 0.9, r = 3.2 + i * 0.85 + Math.sin(t * 0.7 + i) * 1.2, beat = party && !this.calm ? 0.75 + Math.abs(Math.sin(g.time * BEAT * Math.PI)) * 0.5 : 0.7;
@@ -941,6 +948,7 @@ export class Renderer {
     if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
     if (evening === 'moon') { const f = (v: number) => Math.round(255 - (255 - v) * dusk); c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgb(${f(112)},${f(150)},${f(236)})`; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
     c.drawImage(this.dark, 0, 0, W, H);
+    this.ground?.shine(c, dusk * (1 - fog * 0.4) * (evening === 'moon' ? 0.75 : 1));
     c.globalCompositeOperation = 'lighter';
     for (const l of lamps) { c.globalAlpha = 0.3 * l.power * dusk; c.drawImage(this.light(l.color), X(l.x) - l.r * this.unit, Y(l.y) - l.r * this.unit, l.r * 2 * this.unit, l.r * 2 * this.unit); }
     c.globalAlpha = 1;

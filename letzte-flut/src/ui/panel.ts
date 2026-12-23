@@ -1,7 +1,9 @@
+import { BONUSES, buy, priceOf, stepsOf, total, type BonusId, type StampFor } from '../logic/bonus';
 import { ACHIEVEMENTS, owns, SKINS, SLOTS_LOOK, unlockedBy, type Achievement, type Look, type Slot, type Tier } from '../logic/achievements';
 import { playedSeconds, type Game } from '../logic/state';
-import { drawFlame, drawPlayer } from '../render/figures';
-import { buildingSprite, draw, perkSprite } from '../render/sprites';
+import { drawFlame, drawGull, drawPlayer } from '../render/figures';
+import { buildingSprite, draw, objectSprite, perkSprite } from '../render/sprites';
+import { BONUS_TEXT, BOOK, STAMP_TEXT } from '../texts/bonusheft';
 import { ACHIEVEMENT, AWARD, SKIN, SLOT, TIER } from '../texts/erfolge';
 import { tripSums } from '../logic/endless';
 import type { Ending, Profile } from '../logic/save';
@@ -54,7 +56,7 @@ function keys(short = false) {
   const dl = el('dl');
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen'],
-    ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
+    ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren, am Ufer angeln'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
     ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar'], ['T', 'Knallnuss zur Maus werfen (aus Palmen)'], ['V', 'Bauwerk verstärken: hält mehr aus'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'], ['G', 'Gummi-Urlauber aufstellen: lockt Angreifer weg'],
   ].filter(([k]) => !short || ['W A S D', 'Linksklick', '1 bis 3', '4 bis 9', 'E', 'Umschalt'].includes(k))) dl.append(el('dt', k), el('dd', v));
   return dl;
@@ -86,6 +88,47 @@ export const awardText = (a: Achievement) => AWARD.won(ACHIEVEMENT[a.id].name, s
 export function addAwards(list: Achievement[]) {
   const buttons = [...document.querySelectorAll('#tafel .reihe')].pop();
   for (const a of list) buttons?.before(el('p', awardText(a), 'erfolg'));
+}
+
+/** Verdiente Stempel auf der Endtafel. */
+export function addStamps(list: [StampFor, number][]) {
+  if (!list.length) return;
+  const buttons = [...document.querySelectorAll('#tafel .reihe')].pop();
+  buttons?.before(el('p', BOOK.earned(total(list), list.map(([k, n]) => `${STAMP_TEXT[k]} ${n}`).join(', ')), 'stempel'));
+}
+const BONUS_ICON: Partial<Record<BonusId, PerkId>> = { shade: 'sunscreen', gym: 'gym', sandals: 'flipflops', siesta: 'energy', harvest: 'craft' };
+function bonusIcon(id: BonusId): HTMLCanvasElement {
+  const perk = BONUS_ICON[id];
+  if (perk) return icon(perkSprite(perk), 120);
+  if (id === 'luggage') return icon(objectSprite('chest', 0.5, 0, true, undefined, true), 120);
+  const c = document.createElement('canvas');
+  c.width = c.height = 120;
+  drawGull(c.getContext('2d')!, 60, 92, 84, { left: false, tame: true, fly: 0, flap: 0, look: 1 });
+  return c;
+}
+/** Bonusheft: Stempel gegen dauerhafte kleine Vorteile tauschen. */
+function showBook(p: Profile, save: () => void, back: () => void) {
+  const list = el('div', '', 'heft');
+  for (const id of BONUSES) {
+    const have = p.bonus[id] ?? 0, all = stepsOf(id), price = priceOf(p.bonus, id), card = el('section', '', price === null ? 'voll' : '');
+    const dots = el('i', '', 'punkte'), words = el('div');
+    for (let i = 0; i < all; i++) dots.append(el('b', '', i < have ? 'an' : ''));
+    dots.setAttribute('aria-label', BOOK.step(have, all));
+    words.append(el('h3', BONUS_TEXT[id].name), el('p', BONUS_TEXT[id].text), dots);
+    const b = el('button', price === null ? BOOK.full : BOOK.price(price)) as HTMLButtonElement;
+    b.disabled = price === null || p.stamps < price;
+    b.setAttribute('aria-label', `${BONUS_TEXT[id].name}: ${b.textContent}`);
+    b.onclick = () => {
+      if (!buy(p, id)) return;
+      save();
+      const top = $('tafel').scrollTop;
+      showBook(p, save, back);
+      $('tafel').scrollTop = top;
+    };
+    card.append(bonusIcon(id), words, b);
+    list.append(card);
+  }
+  show(el('h2', BOOK.title), row(['Zurück', back]), el('p', BOOK.intro), el('p', BOOK.have(p.stamps), 'rekord'), list);
 }
 
 function showAchievements(p: Profile, back: () => void) {
@@ -156,7 +199,7 @@ export function showMenu(p: Profile, resume: (() => void) | null, start: (island
     el('h1', 'Letzte Flut'),
     el('p', STORY.intro),
     row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...(p.finished ? [[TRIP.name, endless] as [string, () => void]] : []), ...islands),
-    plain([MISSIONS_TEXT.button(starsOf(p), MISSIONS.length * LEVELS.length), missions]),
+    plain([MISSIONS_TEXT.button(starsOf(p), MISSIONS.length * LEVELS.length), missions], [BOOK.button(p.stamps), () => showBook(p, save, again)]),
     quiet([AWARD.button(p.achievements.length, ACHIEVEMENTS.length), () => showAchievements(p, again)], [AWARD.look, () => showLook(p, save, again)],
       lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
       ...[['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]]),

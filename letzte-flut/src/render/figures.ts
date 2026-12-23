@@ -114,7 +114,7 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
   c.rect(-40, -70, 80, 72 + (sunk > 1 ? 1 : 12));
   c.clip();
   c.translate(0, sunk - bob);
-  const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c', page: '#b3263a' }[wear], back = fy < -0.3;
+  const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c', page: '#b3263a', robe: '#fdfbf4' }[wear], back = fy < -0.3;
   if (sunk < 8) {
     poly(c, [-6, -8, -1, -8, -1.5, 1 + step * 2.4, -5.5, 1 + step * 2.4], wear === 'trunks' ? skin : '#2f5d73');
     poly(c, [1, -8, 6, -8, 5.5, 1 - step * 2.4, 1.5, 1 - step * 2.4], wear === 'trunks' ? '#c98a5e' : '#28506a');
@@ -149,12 +149,20 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
     c.fillStyle = '#ff7a2c'; c.fillRect(-9, -22, 18, 17);
     c.fillStyle = '#fff3d6'; c.fillRect(-9, -13.5, 18, 2.6);
     if (!back) { c.fillStyle = '#b84a12'; c.fillRect(-0.7, -22, 1.4, 17); c.fillStyle = '#2b3238'; c.fillRect(-2.4, -17.6, 4.8, 2.2); }
+  } else if (wear === 'robe') {
+    c.fillStyle = '#7fc4d6'; c.fillRect(-9, -13.4, 18, 2.6);
+    if (!back) { poly(c, [-3.4, -22, 3.4, -22, 0, -14], skin); line(c, [-3.8, -22, 0, -13.6, 3.8, -22], '#7fc4d6', 1.6); oval(c, 5, -16.4, 1.7, 1.5, '#ffd66e'); }
   } else if (wear === 'page') {
     if (!back) for (const s of [-1, 1]) for (const y of [-17.5, -14, -10.5]) oval(c, s * 3, y, 1.1, 1.1, '#ffd66e');
     c.fillStyle = '#ffd66e'; c.fillRect(-9, -21.5, 18, 1.8); c.fillRect(-9, -7.6, 18, 1.4);
   } else if (!back) for (const s of [-1, 1]) oval(c, s * 3.6, -16, 0.8, 0.8, '#b06f48');
   c.fillStyle = 'rgba(30,40,70,.16)'; c.fillRect(3, -22, 6, 20);
   c.restore();
+  if (wear === 'robe' && !p.hurt) {
+    // Der Bademantel reicht bis zu den Knien, der Gürtel baumelt.
+    poly(c, [-8, -10, 8, -10, 9.2, -2, -9.2, -2], '#fdfbf4'); poly(c, [3, -10, 8, -10, 9.2, -2, 4, -2], '#dfe3e2');
+    if (!back) { line(c, [0, -11, 0.4, -2.4], '#cfd8d8', 1); line(c, [-1.4, -11.6, -3 - step, -5], '#7fc4d6', 1.7); }
+  }
   if (wear === 'trunks' && !p.hurt) {
     poly(c, [-8, -11, 8, -11, 8.4, -2.5, 0.7, -2.5, 0, -5, -0.7, -2.5, -8.4, -2.5], '#ffd66e');
     for (const [sx, sy] of [[-5, -8], [0.5, -8.4], [5.4, -7.4], [-4, -4.6], [4, -4.4]]) oval(c, sx, sy, 1.2, 1.2, '#e4573d');

@@ -1,3 +1,4 @@
+import { BONUSES, stepsOf, type Bonus } from './bonus';
 import type { BuildId, ToolId } from './balance';
 import { TOOLS } from './balance';
 import { makeHeights } from './island';
@@ -31,6 +32,8 @@ export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: numbe
   best: TripScore | null;
   /** Erreichte Erfolge und das gewählte Aussehen. */
   achievements: string[]; look: Look;
+  /** Bonusheft: Stempel zum Eintauschen und was schon eingetauscht ist. */
+  stamps: number; bonus: Bonus;
   /** Auf welchen Inseln der Boss schon besiegt ist. */
   bosses: number[];
   /** Je Mission, wie viele Schwierigkeiten bis zur höchsten geschafft sind: 1 leicht, 2 mittel, 3 schwer. */
@@ -65,6 +68,9 @@ export function loadProfile(s: Store | null): Profile {
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
     letters: ISLANDS.map((_, i) => Math.max(0, Math.floor(Number(Array.isArray(p.letters) ? p.letters[i] : 0)) || 0)),
     endings: (['plug', 'review'] as const).filter((e) => Array.isArray(p.endings) && p.endings.includes(e)),
+    // Wer schon vor dem Bonusheft entkommen ist, bekommt dafür nachträglich Stempel.
+    stamps: Math.max(0, Math.floor(Number(p.stamps ?? (Number(p.escapes) || 0) * 12) || 0)),
+    bonus: Object.fromEntries(BONUSES.map((id) => [id, Math.min(stepsOf(id), Math.max(0, Math.floor(Number(p.bonus?.[id]) || 0)))]).filter(([, n]) => n)),
     bosses: ISLANDS.map((_, i) => i).filter((i) => Array.isArray(p.bosses) && p.bosses.includes(i)),
     missions: Object.fromEntries(MISSIONS.map((m) => [m.id, Math.min(LEVELS.length, Math.max(0, Math.floor(Number(p.missions?.[m.id]) || 0)))]).filter(([, n]) => n)),
     best: p.best && [p.best.nights, p.best.islands, p.best.seconds].every(Number.isFinite) ? p.best : null,

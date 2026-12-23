@@ -354,9 +354,19 @@ try {
   check(await page.isVisible('text=Urlaub vorbei') && await page.isVisible('text=Neuer Rekord!'), 'Der Untergang beendet den Urlaub mit Rekord');
   await shot('22-urlaub-vorbei');
   await page.click('text=Zum Menü');
+  // Bonusheft: Der Urlaub hat Stempel gebracht, einen Vorteil eintauschen.
+  await page.click('text=/^Bonusheft \\(/');
+  await S(() => {});
+  const stamps = () => page.evaluate(() => JSON.parse(localStorage.getItem('letzte-flut/profil/1')).stamps);
+  const before = await stamps();
+  if (before < 8) throw new Error(`Zu wenige Stempel: ${before}`);
+  await page.click('.heft button:not(:disabled)');
+  check((await stamps()) < before && (await page.locator('.punkte .an').count()) === 1, 'Im Bonusheft eintauschen');
+  await shot('29-bonusheft');
+  await page.click('text=Zurück');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 29 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 30 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');

@@ -214,3 +214,15 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 #fahrt-beute canvas { width: 28px; height: 28px; }
 #fahrt-hilfe { position: absolute; bottom: 84px; left: 50%; translate: -50% 0; width: min(620px, 80vw); margin: 0; padding: 10px 18px; border-radius: 10px; background: var(--sand); color: #26343a; font-weight: 700; text-align: center; transition: opacity .5s; }
 #fahrt button { position: absolute; right: 16px; bottom: 20px; pointer-events: auto; padding: 9px 16px; border-radius: 10px; background: rgba(16, 48, 58, .86); font-weight: 800; font-size: 16px; }
+.heft { display: grid; gap: 10px; max-width: 560px; }
+.heft section { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(31, 83, 97, .6); }
+.heft section.voll { background: rgba(38, 92, 72, .92); }
+.heft canvas { width: 62px; height: 62px; }
+#tafel .heft h3 { margin: 0; font-size: 22px; }
+#tafel .heft p { font-size: 15px; line-height: 1.35; }
+#tafel .heft button { min-width: 112px; padding: 10px 14px; font-size: 16px; background: var(--koralle); color: #2c0d05; }
+#tafel .heft button:disabled { background: rgba(16, 48, 58, .7); color: var(--matt); cursor: default; }
+.heft .punkte { display: flex; gap: 6px; margin-top: 7px; }
+.heft .punkte b { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #5f8a90; }
+.heft .punkte b.an { background: var(--sonne); border-color: var(--sonne); }
+#tafel p.stempel { font-weight: 700; color: var(--sonne); }

@@ -1,3 +1,4 @@
+import type { Bonus } from './bonus';
 import type { Catch, Line, Shoal } from './fishing';
 import type { Gull } from './gull';
 import type { Task } from './tasks';
@@ -78,6 +79,9 @@ export interface Game {
   perks: PerkId[];
   offer?: PerkId[];
   extraOffer?: boolean;
+  /** Vorteile aus dem Bonusheft, Stand bei der Ankunft. */
+  bonus?: Bonus;
+  bossBeaten?: boolean;
   /** Der Boss dieser Insel war schon da. */
   bossCame?: boolean;
   /** Tag des letzten Bosses, wenn jede Nacht einer kommt. */

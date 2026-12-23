@@ -1,3 +1,4 @@
+import { bookFull } from './bonus';
 import { tripSums } from './endless';
 import type { Profile } from './save';
 import { SECRET, STORY_ISLANDS } from './islands';
@@ -9,7 +10,7 @@ export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
 export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
 export const SKINS = {
   hat: ['straw', 'captain', 'frog', 'plug', 'light', 'crown', 'shroom', 'angler'],
-  wear: ['stripes', 'hawaii', 'vest', 'trunks', 'page'],
+  wear: ['stripes', 'hawaii', 'vest', 'trunks', 'page', 'robe'],
   sail: ['plain', 'towel', 'star', 'pirate', 'gold', 'wave'],
   fire: ['warm', 'green', 'violet', 'blue', 'rainbow'],
 } as const;
@@ -54,6 +55,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'allmissions', tier: 'mittel', skin: ['hat', 'light'], done: ({ p }) => MISSIONS.every((m) => (p.missions[m.id] ?? 0) > 0) },
   { id: 'boss', tier: 'mittel', done: ({ p }) => p.bosses.length > 0 },
   { id: 'allbosses', tier: 'schwer', skin: ['hat', 'crown'], done: ({ p }) => p.bosses.filter((i) => i < STORY_ISLANDS).length === STORY_ISLANDS },
+  { id: 'regular', tier: 'schwer', skin: ['wear', 'robe'], done: ({ p }) => bookFull(p.bonus) },
   { id: 'secret', tier: 'schwer', skin: ['hat', 'shroom'], done: ({ fled }) => fled(SECRET) },
   { id: 'noleak', tier: 'schwer', skin: ['sail', 'pirate'], done: ({ g, fled }) => fled(1) && g.log.leaks === 0 },
   { id: 'nowalls', tier: 'schwer', skin: ['wear', 'vest'], done: ({ g, fled }) => fled(2) && g.log.walls === 0 },

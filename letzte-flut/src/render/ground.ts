@@ -20,6 +20,7 @@ uniform vec3 sun;
 uniform float ledges[5];
 uniform vec3 steps;            // Höhen: Sand bis, Wiese bis, Wald bis
 uniform vec3 sandA, sandB, grassA, grassB, forestA, forestB, rockA, rockB, cliff, shallow, deep;
+uniform float emit;            // 1: nur das, was im Dunkeln selbst leuchtet
 uniform float ember;           // glühende Risse, nur auf dem Vulkan
 
 float H(vec2 q) { return texture(heights, q / ${MAP}.).r; }
@@ -93,7 +94,7 @@ void main() {
   vec4 w1 = N(p * .045 + vec2(time * .011, time * .007)), w2 = N(p * .1 - vec2(time * .013, -time * .009) + .3);
   float swell = (w1.r + w2.g - 1.) * .32 + sin(time * .9 + w1.g * 9.) * .035 * calm;
   float depth = sea - h + swell * .35;
-  vec3 col, glow;
+  vec3 col, glow, shine = vec3(0.);
 
   if (depth < 0.) {
     col = ground(p, h, slope, glow);
@@ -131,6 +132,9 @@ void main() {
     float surf = band(.8, .97, run) * (1. - band(.985, 1., run)) * (1. - band(.35, 1.15, depth)) * band(.38, .58, lace + .06);
     float foam = clamp(edge + surf * .85 * band(.12, .3, depth), 0., 1.);
     col = mix(col, vec3(.95, .99, .97), foam * .93);
+    // Meeresleuchten: Wo nachts Wellen brechen, glimmt das Wasser blau, mal stärker, mal gar nicht.
+    float bloom = band(.4, .66, N(p * .021 + time * .002).g) * .8 + .2;
+    shine = vec3(.02, .46, .66) * (foam * foam * .8 + surf * .5 + edge * .25 + glint * .5) * bloom * (.7 + lace * .6);
   }
 
   if (h > lava - .3 && depth < 0.) {
@@ -145,7 +149,10 @@ void main() {
     glow += vec3(.8, .22, .04) * band(-.3, .05, h - lava) * (1. - rim) * .55;
     col = mix(col, melt, rim);
     glow *= 1. - rim;
+    shine = melt * rim * .8;
   }
+
+  if (emit > .5) { color = vec4(shine + glow * 1.05, 1.); return; }
 
   // Wolkenschatten ziehen über Insel und Meer.
   float cloud = N(p * .011 + vec2(time * .0021, time * .0012)).r * .7 + N(p * .027 + vec2(time * .003, 0.)).g * .3;
@@ -286,6 +293,20 @@ export class Ground {
     const ledges = island.def.seaLevels.slice(1, sinks(island.def) ? -1 : undefined);
     gl.uniform1fv(this.at.get('ledges') ?? null, Float32Array.from({ length: 5 }, (_, i) => ledges[i] ?? 99));
     this.lava = island.def.lava ?? 1e6;
+  }
+
+  /** Legt nach der Dunkelheit das Licht von Glut, Lava und Meeresleuchten darüber. Klein gerechnet, dadurch weich und billig. */
+  shine(target: CanvasRenderingContext2D, power: number) {
+    const { gl } = this, W = this.canvas.width, H = this.canvas.height, part = Math.min(1, Math.max(1 / 3, target.canvas.width / 4 / W)), w = Math.ceil(W * part), h = Math.ceil(H * part), emit = this.at.get('emit') ?? null;
+    gl.viewport(0, 0, w, h);
+    gl.uniform1f(emit, 1);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.uniform1f(emit, 0);
+    target.save();
+    target.globalCompositeOperation = 'lighter';
+    target.globalAlpha = power;
+    target.drawImage(this.canvas, 0, H - h, w, h, 0, 0, target.canvas.width, target.canvas.height);
+    target.restore();
   }
 
   /** dt ist die Zeit seit dem letzten Bild, sun die Richtung, aus der das Licht kommt. */

@@ -1,5 +1,6 @@
 import { BUILDS, MAP, type BuildId, type Item } from './logic/balance';
 import { boatOf, centerOf, craft, demolish, eat, interact, place, placeProblem, upgrade } from './logic/actions';
+import { applyBonus, MISSION_STAMPS, stampsFor, type StampFor, total } from './logic/bonus';
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
@@ -13,7 +14,7 @@ import { Renderer } from './render/renderer';
 import { Sound } from './audio';
 import { $, Hud, SLOTS, slotShown, type Slot } from './ui/hud';
 import { award } from './logic/achievements';
-import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showOffer, showPause, showTrip, showTripEnd } from './ui/panel';
+import { addAwards, addStamps, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showOffer, showPause, showTrip, showTripEnd } from './ui/panel';
 import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
 import { eveningNow } from './logic/evening';
@@ -92,7 +93,8 @@ function choose(id: PerkId | undefined) {
   (document.activeElement as HTMLElement | null)?.blur();
   if (game.offer) offer('loot');
 }
-const fresh = (island: number) => newGame(island, freshSeed(), profile.plans, toolsFor(profile, island));
+const packed = <T extends { game: Game }>(n: T): T => { applyBonus(n.game, profile.bonus); return n; };
+const fresh = (island: number) => packed(newGame(island, freshSeed(), profile.plans, toolsFor(profile, island)));
 /** Überfahrt zur nächsten Insel. Was an Bord ist, liegt danach in den Taschen. */
 let voyage: { v: Voyage; next: { game: Game; world: World }; then: () => void } | null = null;
 function sail(next: { game: Game; world: World }, level: number, then: () => void) {
@@ -147,7 +149,7 @@ function enterTrip(n: { game: Game; world: World }) {
   hud.letter(MOTTO[game.trip!.motto].letter, game.time);
   sound.letter();
 }
-const newTrip = () => enterTrip(startTrip(freshSeed(), profile.plans));
+const newTrip = () => enterTrip(packed(startTrip(freshSeed(), profile.plans)));
 function tripMenu() {
   const saved = loadGame(store, 'trip');
   showTrip(profile, saved?.game ?? null, () => { use(saved!.game, saved!.world); play(); }, newTrip, menu);
@@ -167,8 +169,10 @@ function missionMenu() {
 }
 function finishMission() {
   const { id, level } = game.mission!, fresh = game.phase === 'won' && recordMission(profile, id, level), won = award(profile, game);
+  const stamps: [StampFor, number][] = fresh ? [['mission', MISSION_STAMPS]] : [];
+  profile.stamps += total(stamps);
   saveProfile(store, profile);
-  depart(() => { showMissionEnd(game, fresh, enterMission, missionMenu, menu); addAwards(won); });
+  depart(() => { showMissionEnd(game, fresh, enterMission, missionMenu, menu); addAwards(won); addStamps(stamps); });
 }
 /** Bringt den nächsten Brief dieser Insel, falls noch einer fehlt. */
 function post() {
@@ -225,17 +229,21 @@ function finish() {
   if (game.trip) { finishTrip(); return; }
   if (game.mission) { finishMission(); return; }
   if (game.phase === 'won') recordEscape(profile, game);
+  const stamps = stampsFor(game);
+  profile.stamps += total(stamps);
   const won = award(profile, game);
   saveProfile(store, profile);
-  depart(() => { showEnd(game, profile, setOut, menu, ending); addAwards(won); });
+  depart(() => { showEnd(game, profile, setOut, menu, ending); addAwards(won); addStamps(stamps); });
 }
 function finishTrip() {
+  const stamps = stampsFor(game);
+  profile.stamps += total(stamps);
   const record = recordTrip(profile, game), won = award(profile, game);
   saveProfile(store, profile);
-  const next = game.phase === 'won' ? nextTrip(game, freshSeed()) : null;
+  const next = game.phase === 'won' ? packed(nextTrip(game, freshSeed())) : null;
   // Gleich speichern: Wer hier den Tab schließt, macht später auf der nächsten Insel weiter.
   if (next) saveGame(store, next.game);
-  depart(() => { showTripEnd(game, profile, record, next?.game ?? null, next ? () => sail(next, next.game.trip!.level, () => enterTrip(next)) : newTrip, menu); addAwards(won); });
+  depart(() => { showTripEnd(game, profile, record, next?.game ?? null, next ? () => sail(next, next.game.trip!.level, () => enterTrip(next)) : newTrip, menu); addAwards(won); addStamps(stamps); });
 }
 function ending(e: Ending) {
   mode = 'end';

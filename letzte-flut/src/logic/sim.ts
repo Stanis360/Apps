@@ -6,6 +6,7 @@ import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { tasks } from './tasks';
+import { BONUS, level } from './bonus';
 import { fishing } from './fishing';
 import { moveGull } from './gull';
 import { bossOn, LOOKS, sinks, type IslandDef } from './islands';
@@ -48,7 +49,7 @@ function hurt(g: Game, amount: number, cause: LossCause, out: GameEvent[]) {
 export const dashing = (g: Game) => g.time - g.player.dashAt < PLAYER.dashSeconds;
 /** Fliegt der Spieler gerade von einem Springpilz weg? Über Hindernissen etwas länger, damit er nicht darin landet. */
 export const bouncing = (g: Game) => g.time - (g.player.bounceAt ?? -9) < BOUNCE.seconds;
-export const dashWait = (g: Game) => PLAYER.dashEvery * (has(g, 'energy') ? PERK.dash : 1);
+export const dashWait = (g: Game) => PLAYER.dashEvery * (has(g, 'energy') ? PERK.dash : 1) * (1 - BONUS.siesta * level(g, 'siesta'));
 
 /** Im letzten Moment ausgewichen. Zählt je Rolle einmal. */
 function dodged(g: Game, out: GameEvent[]) {
@@ -67,7 +68,7 @@ function hitPlayer(g: Game, amount: number, cause: LossCause, out: GameEvent[]):
   g.player.hurtAt = g.time;
   g.log.hits++;
   out.push({ type: 'hurt' });
-  hurt(g, amount * (has(g, 'sunscreen') ? PERK.armor : 1), cause, out);
+  hurt(g, amount * (has(g, 'sunscreen') ? PERK.armor : 1) * (1 - BONUS.shade * level(g, 'shade')), cause, out);
   return true;
 }
 
@@ -112,7 +113,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
   const air = bouncing(g), roll = dashing(g) || air, dx = roll ? Math.cos(p.dashTo) : input.dx, dy = roll ? Math.sin(p.dashTo) : input.dy;
   if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
-    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
+    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
     const { solid, barrier } = tilesOf(g, w);
     const closed = (x: number, y: number) => solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x));
@@ -161,7 +162,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     p.lastHit = g.time;
     const sharp = (p.sharp ?? -1) > g.time;
     if (sharp) { p.sharp = undefined; out.push({ type: 'riposte', x: crabs[0].x, y: crabs[0].y }); }
-    const damage = (sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
+    const damage = (sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);
       const push = (c.kind === 'boss' ? 0 : c.kind === 'brute' ? 0.08 : shielded(c, p.x, p.y) ? 0.12 : 0.35) * (finisher ? DAMAGE.comboPush : 1) * (has(g, 'fan') ? PERK.push : 1), { solid, barrier } = tilesOf(g, w);
@@ -184,7 +185,8 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   out.push({ type: 'hit', x, y, what: object.kind === 'rock' || object.kind === 'obsidian' ? 'stone' : def.solid ? 'wood' : 'plant' });
   const need = def.tool && g.tools.includes(def.tool) ? def.toolHits! : def.hits;
   if (object.hits < need) return;
-  const gives = has(g, 'craft') ? (Object.fromEntries((Object.entries(def.gives) as [Item, number][]).map(([i, n]) => [i, Math.ceil(n * PERK.yield)])) as Cost) : def.gives;
+  const more = (has(g, 'craft') ? PERK.yield : 1) * (level(g, 'harvest') && random(g) < BONUS.harvest * level(g, 'harvest') ? 2 : 1);
+  const gives = more > 1 ? (Object.fromEntries((Object.entries(def.gives) as [Item, number][]).map(([i, n]) => [i, Math.ceil(n * more)])) as Cost) : def.gives;
   // Nicht jede Palme trägt eine Knallnuss. Das steht mit dem Baum fest.
   const loot: Cost = object.kind === 'palm' && (object.look * 7) % 1 < NUT.share ? { ...gives, nut: 1 } : gives;
   gain(g, loot);
@@ -226,6 +228,7 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
     gain(g, { wood: 16, stone: 12, fiber: 8 });
     for (let i = 0; i < 3; i++) g.drops.push({ id: g.nextId++, x: c.x + i * 0.6 - 0.6, y: c.y + 0.3, item: 'meat' });
     if (g.offer) g.extraOffer = true; else rollOffer(g);
+    g.bossBeaten = true;
     out.push({ type: 'bossDead', x: c.x, y: c.y, plan: fresh, look: c.look ?? defOf(g).look }, { type: 'offer' });
     return;
   }
