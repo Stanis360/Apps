@@ -5,7 +5,7 @@ import { drawRod, drawShoal } from './fishing';
 import { drawBoard, drawFlotsam, drawShark, drawWake } from './surf';
 import { surfing } from '../logic/surf';
 import { TASK } from '../logic/tasks';
-import { boatOf, centerOf, fullHp, isHoned, placeProblem } from '../logic/actions';
+import { boatOf, centerOf, fed, fullHp, isHoned, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
@@ -796,6 +796,8 @@ export class Renderer {
       const big = q.kind === 'boss' ? 1.5 : q.kind === 'brute' ? 0.85 : 0.6, left = Math.min(1, (q.burn! - time) * 2);
       list.push([q.y + 0.45, () => { for (const [dx, dy, s] of [[-0.24, 0.02, 0.8], [0.26, 0, 0.75], [0, -0.12, 1]]) drawFlame(c, X(q.x + dx * big * 1.6), Y(q.y - 0.3 * (1 + big) + dy), u * big * s * left, time + q.id + dx * 9, this.look.fire); }]);
     }
+    // Der Grillteller wirkt: goldene Funken steigen auf.
+    if (fed(g) && !this.calm && Math.random() < dt * 9) this.burst(p.x + (Math.random() - 0.5) * 0.6, p.y - 0.3, ['#ffe58a', '#ffb02e'], 1, 0.5);
     if ((p.sharp ?? -1) > time) list.push([p.y - 0.01, () => { const a = Math.min(1, (p.sharp! - time) * 1.5) * (0.6 + Math.sin(performance.now() / 70) * 0.2), r = u * 1.15; c.globalCompositeOperation = 'lighter'; c.globalAlpha = this.calm ? 0.5 : a; c.drawImage(this.light('90,220,255'), X(p.x) - r, Y(p.y - 0.4) - r, r * 2, r * 2); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }]);
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
     const best = g.tools.includes('glass') ? 'glass' : g.tools.includes('spear') ? 'spear' : null;
@@ -1025,7 +1027,17 @@ export class Renderer {
     const c = this.c, W = this.canvas.width, H = this.canvas.height;
     const dusk = night ? Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 9 + 0.15) : 0;
     const warm = night ? 0 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
-    if (warm > 0) { c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgba(255,150,90,${warm})`; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
+    if (warm > 0) {
+      // Tief stehende Sonne: morgens von links, abends von rechts. Die Gegenseite wird violett, Lichtbahnen ziehen über den Boden.
+      const setting = progress > 0.5, near = setting ? W : 0, far = W - near, p = warm / 0.3;
+      const tint = c.createLinearGradient(near, H * 0.1, far, H * 0.9);
+      tint.addColorStop(0, `rgba(255,${setting ? 158 : 196},${setting ? 84 : 120},${0.75 * p})`); tint.addColorStop(0.55, `rgba(255,${setting ? 140 : 190},${setting ? 110 : 150},${0.55 * p})`); tint.addColorStop(1, `rgba(${setting ? '150,110,190' : '190,190,230'},${0.62 * p})`);
+      c.globalCompositeOperation = 'multiply'; c.fillStyle = tint; c.fillRect(0, 0, W, H);
+      const sun = c.createRadialGradient(near, -H * 0.1, 0, near, -H * 0.1, W * 0.8);
+      sun.addColorStop(0, `rgba(255,190,90,${0.5 * p})`); sun.addColorStop(0.5, `rgba(255,140,70,${0.16 * p})`); sun.addColorStop(1, 'rgba(255,120,60,0)');
+      c.globalCompositeOperation = 'lighter'; c.fillStyle = sun; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'source-over';
+    }
     if (dusk <= 0) return;
     const k = 0.25, dw = Math.ceil(W * k), dh = Math.ceil(H * k);
     if (this.dark.width !== dw || this.dark.height !== dh) { this.dark.width = dw; this.dark.height = dh; }

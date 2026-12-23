@@ -94,6 +94,8 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
 };
 export const BERRY_REGROW = 100;
 
+/** Grillteller: am Feuer aus Fleisch und Beeren. Er sättigt und macht eine Weile stark und flink. */
+export const DISH = { meat: 1, berry: 2, hunger: 60, health: 22, seconds: 80, damage: 1.25, speed: 1.1 };
 export const FOOD = {
   berry: { hunger: 12, health: 3 },
   meat: { hunger: 38, health: 12 },

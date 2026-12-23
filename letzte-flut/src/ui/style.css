@@ -118,9 +118,12 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #tafel dd { margin: 0; }
 #tafel .klein { font-size: 15px; color: var(--matt); }
 
+/* Mit Schleuder und Surfbrett sind es bis zu 14 Plätze. */
+@media (max-width: 1640px) {
+  .platz { width: 54px; } .platz canvas { width: 32px; height: 32px; } .platz small { font-size: 12px; gap: 3px; } .platz small canvas { width: 12px; height: 12px; }
+}
 @media (max-width: 1360px) {
   #vorrat { bottom: 124px; }
-  .platz { width: 54px; } .platz canvas { width: 32px; height: 32px; } .platz small { font-size: 12px; gap: 3px; } .platz small canvas { width: 12px; height: 12px; }
   #koerper { bottom: 124px; width: 190px; } #knoepfe { bottom: 124px; flex-direction: column; } #ziel { width: 262px; font-size: 14px; } #boot li { font-size: 14px; gap: 2px 7px; }
 }
 @media (max-width: 760px) { #ziel { top: 112px; } #meldungen { top: 230px; width: 80vw; } #pegel { height: 180px; } }
@@ -182,6 +185,8 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #tafel .brief h3 { margin: 0 0 5px; font-size: 23px; line-height: 1.05; color: inherit; }
 
 .rolle b { background: #7fdcd2; }
+.kraft b { background: #ffb02e; }
+.wert[hidden] { display: none; }
 #souvenirs { left: 16px; bottom: 218px; display: flex; flex-wrap: wrap-reverse; gap: 6px; width: 230px; }
 #souvenirs span { pointer-events: auto; padding: 4px; border-radius: 9px; background: rgba(16, 48, 58, .86); }
 #souvenirs canvas { display: block; width: 32px; height: 32px; }

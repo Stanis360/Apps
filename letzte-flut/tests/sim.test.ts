@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'vitest';
-import { BOMB, BUILDS, PLAYER } from '../src/logic/balance';
-import { boatOf, demolish, eat, interact, interaction, place, placeProblem } from '../src/logic/actions';
+import { BOMB, BUILDS, DISH, PLAYER } from '../src/logic/balance';
+import { boatOf, demolish, eat, fed, interact, interaction, place, placeProblem } from '../src/logic/actions';
 import { clockAt, seaLevel } from '../src/logic/clock';
 import { isLava, tileHeight } from '../src/logic/island';
 import { ISLANDS } from '../src/logic/islands';
@@ -358,4 +358,14 @@ describe('kein Leerlauf', () => {
     expect(load(90)).toMatchObject({ day: 0, night: false, progress: 0.5 });
     expect(load(270 + 180 + 45)).toMatchObject({ day: 1, night: true, progress: 0.5 });
   });
+});
+
+test('Am Feuer wird aus Fleisch und Beeren ein Grillteller, der eine Weile stärker macht', () => {
+  place(g, w, 'fire', 42, 40);
+  Object.assign(g.items, { meat: 2, berry: 3 });
+  g.player.hunger = 100; g.player.health = 100;
+  expect(eat(g)).toEqual([{ type: 'eat', dish: true }]);
+  expect([g.items.meat, g.items.berry, fed(g)]).toEqual([1, 1, true]);
+  g.time += DISH.seconds + 1;
+  expect(fed(g)).toBe(false);
 });

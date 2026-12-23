@@ -322,6 +322,7 @@ function handle(events: GameEvent[]) {
       case 'treasure': if (e.what !== 'dig') hud.toast(TEXT.treasure[e.what]); break;
       case 'photo': hud.photo(e.sight, e.count, profile.look, world.island.def.look); if (e.all) hud.toast(PHOTO_TEXT.all, false, true); else if (e.count === 1) hud.toast(PHOTO_TEXT.first); break;
       case 'shark': if (e.what === 'comes') hud.toast(TEXT.shark, true); break;
+      case 'eat': if (e.dish) hud.toast(TEXT.dish, false, true); break;
       case 'honed': hud.toast(TEXT.honed(HONED_TOOL[e.tool].name), false, true); break;
       case 'rage': hud.toast(TEXT.rage, true); break;
       case 'goldGone': hud.toast(TEXT.goldGone); break;

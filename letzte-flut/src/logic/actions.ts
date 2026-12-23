@@ -1,4 +1,4 @@
-import { BOAT_LEAK, BUILDS, FIRE, FOOD, HONED, INTERACT_REACH, MAP, OBJECTS, PLAYER, PUPPET, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { BOAT_LEAK, BUILDS, DISH, FIRE, FOOD, HONED, INTERACT_REACH, MAP, OBJECTS, PLAYER, PUPPET, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
@@ -97,14 +97,27 @@ export function demolish(g: Game, w: World, tx: number, ty: number): GameEvent[]
 export const nearFire = (g: Game) =>
   g.buildings.some((b) => b.kind === 'fire' && !b.out && distanceTo(b, g.player.x, g.player.y) < FIRE.range);
 
-export function edible(g: Game): 'meat' | 'berry' | null {
+/** Wirkt der Grillteller gerade? */
+export const fed = (g: Game) => (g.player.fed ?? -1) > g.time;
+
+export function edible(g: Game): 'dish' | 'meat' | 'berry' | null {
+  if (g.items.meat >= DISH.meat && g.items.berry >= DISH.berry && !fed(g) && nearFire(g)) return 'dish';
   if (g.items.meat > 0 && nearFire(g)) return 'meat';
   return g.items.berry > 0 ? 'berry' : null;
 }
 
 export function eat(g: Game): GameEvent[] {
   const food = edible(g);
-  if (g.phase !== 'playing' || !food || (g.player.hunger > 97 && g.player.health > 97)) return [];
+  if (g.phase === 'playing' && food === 'dish') {
+    g.items.meat -= DISH.meat;
+    g.items.berry -= DISH.berry;
+    g.log.meat++;
+    g.player.fed = g.time + DISH.seconds;
+    g.player.hunger = Math.min(100, g.player.hunger + DISH.hunger);
+    g.player.health = Math.min(100, g.player.health + DISH.health);
+    return [{ type: 'eat', dish: true }];
+  }
+  if (g.phase !== 'playing' || !food || food === 'dish' || (g.player.hunger > 97 && g.player.health > 97)) return [];
   g.items[food]--;
   if (food === 'meat') g.log.meat++;
   g.player.hunger = Math.min(100, g.player.hunger + FOOD[food].hunger);

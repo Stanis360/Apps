@@ -1,5 +1,5 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
-import { boatOf, centerOf, covers, distanceTo, gain, isHoned, nearFire, prizeOf } from './actions';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { boatOf, centerOf, covers, distanceTo, fed, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
@@ -128,7 +128,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     if (input.aim === null && len) p.facing = Math.atan2(input.dy, input.dx);
   } else if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
-    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
+    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (fed(g) ? DISH.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
     const { solid, barrier } = tilesOf(g, w);
     const closed = (x: number, y: number) => solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x));
@@ -180,7 +180,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     p.lastHit = g.time;
     const sharp = (p.sharp ?? -1) > g.time;
     if (sharp) { p.sharp = undefined; out.push({ type: 'riposte', x: crabs[0].x, y: crabs[0].y }); }
-    const damage = Math.max(lunge ? PLAYER.lungeFactor : 1, sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
+    const damage = Math.max(lunge ? PLAYER.lungeFactor : 1, sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (fed(g) ? DISH.damage : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
     const fiery = isHoned(g, 'spear') && (g.tools.includes('spear') || g.tools.includes('glass'));
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);

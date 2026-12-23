@@ -1,4 +1,4 @@
-import { BOAT_LEAK, BUILD_ORDER, BUILDS, HONED, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
+import { BOAT_LEAK, BUILD_ORDER, BUILDS, DISH, HONED, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
 import { boatOf, canPay, edible, interaction, isHoned, known, missing, type PlaceProblem, upgradable } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
@@ -63,6 +63,8 @@ export const SLOTS: Slot[] = [
 /** Welche Plätze es auf dieser Insel gibt. */
 export function slotShown(g: Game, s: Slot): boolean {
   const glass = g.tools.includes('glass') || (g.tools.includes('spear') && g.islandIndex === 2);
+  // Ganz am Anfang zählt nur das Nötigste, der Rest kommt mit dem ersten Werkzeug.
+  if ((s.build === 'puppet' || s.tool === 'board') && !g.tools.length && !g.islandIndex && g.time < 90) return false;
   if (s.build === 'turret') return known(g, 'turret');
   if (s.build === 'boat' && g.mission && g.mission.id !== 'rush') return false;
   if (s.tool === 'sling') return g.islandIndex > 0 || g.tools.includes('sling');
@@ -277,9 +279,12 @@ export class Hud {
       $('souvenirs').dataset.now = perks;
       $('souvenirs').replaceChildren(...g.perks.map((id) => { const s = document.createElement('span'); s.title = `${PERK_TEXT[id].name}: ${PERK_TEXT[id].text}`; s.append(icon(perkSprite(id), 72)); return s; }));
     }
+    const power = Math.max(0, (g.player.fed ?? -1) - g.time) / DISH.seconds;
+    $('kraft-zeile').hidden = power <= 0;
+    $('kraft').style.width = `${power * 100}%`;
     const food = edible(g), eat = $<HTMLButtonElement>('essen');
     eat.disabled = !food;
-    eat.textContent = food ? `F: ${ITEM[food]} essen` : g.items.meat > 0 ? 'Fleisch nur am Feuer' : 'Nichts zu essen';
+    eat.textContent = food === 'dish' ? 'F: Grillteller essen' : food ? `F: ${ITEM[food]} essen` : g.items.meat > 0 ? 'Fleisch nur am Feuer' : 'Nichts zu essen';
     for (const [i, s] of this.stock) {
       const v = String(g.items[i]);
       if (s.value.data !== v) s.value.data = v;

@@ -82,6 +82,8 @@ export interface Game {
     dashAt: number; dashTo: number; /** Letzter Absprung von einem Springpilz. */ bounceAt?: number; combo: number; lastHit: number;
     /** Knapp ausgewichen: Bis dahin trifft der nächste Schlag doppelt. sharpDash ist die Rolle, die schon gezählt hat. */
     sharp?: number; sharpDash?: number; /** Rolle, aus der schon zugestoßen wurde. */ lunged?: number;
+    /** Bis dahin wirkt der Grillteller. */
+    fed?: number;
     /** Fahrt auf dem Surfbrett, Felder je Sekunde. */
     glide?: { x: number; y: number } };
   /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
@@ -182,7 +184,7 @@ export type GameEvent =
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }
-  | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'stronger'; x: number; y: number } | { type: 'crafted' } | { type: 'honed'; tool: ToolId } | { type: 'burn'; x: number; y: number }
+  | { type: 'hurt' } | { type: 'eat'; dish?: boolean } | { type: 'built'; x: number; y: number } | { type: 'stronger'; x: number; y: number } | { type: 'crafted' } | { type: 'honed'; tool: ToolId } | { type: 'burn'; x: number; y: number }
   | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
   | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needTool'; tool: ToolId }
   | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean; bolt?: boolean }

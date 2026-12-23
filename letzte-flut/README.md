@@ -23,7 +23,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | V | Bauwerk verstärken (einmal je Bauwerk) |
 | K | Karte der Insel zeigen oder schließen |
 | N | Flut sofort rufen, noch einmal N hält sie auf |
-| F | essen (Fleisch nur am Feuer) |
+| F | essen (Fleisch nur am Feuer; mit zwei Beeren wird daraus ein Grillteller, der eine Weile stärker und schneller macht) |
 | L | letzten Brief zeigen oder weglegen |
 | Rechtsklick | Bauen abbrechen oder abreißen (halbe Kosten zurück) |
 | Esc / M | Pause / Ton |
