@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "weltenbaum:block/world_planks",
+    "top": "weltenbaum:block/world_planks",
+    "side": "weltenbaum:block/world_planks"
+  }
+}

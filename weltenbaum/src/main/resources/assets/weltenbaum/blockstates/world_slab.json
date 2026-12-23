@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "weltenbaum:block/world_slab"
+    },
+    "type=top": {
+      "model": "weltenbaum:block/world_slab_top"
+    },
+    "type=double": {
+      "model": "weltenbaum:block/world_planks"
+    }
+  }
+}

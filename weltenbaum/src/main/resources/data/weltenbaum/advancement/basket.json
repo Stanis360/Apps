@@ -1,0 +1,26 @@
+{
+  "parent": "weltenbaum:root",
+  "display": {
+    "icon": {
+      "id": "weltenbaum:harvest_basket"
+    },
+    "title": {
+      "translate": "advancement.weltenbaum.basket"
+    },
+    "description": {
+      "translate": "advancement.weltenbaum.basket.text"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weltenbaum:harvest_basket"
+          }
+        ]
+      }
+    }
+  }
+}

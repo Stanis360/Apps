@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:bone_meal",
+    "minecraft:rotten_flesh",
+    {
+      "id": "#c:fertilizers",
+      "required": false
+    },
+    {
+      "id": "mekanism:bio_fuel",
+      "required": false
+    }
+  ]
+}

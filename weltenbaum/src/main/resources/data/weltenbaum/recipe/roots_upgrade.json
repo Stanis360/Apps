@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "SBS",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "item": "weltenbaum:world_log"
+    },
+    "S": {
+      "item": "weltenbaum:fruit_soot"
+    },
+    "B": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:roots_upgrade",
+    "count": 1
+  }
+}

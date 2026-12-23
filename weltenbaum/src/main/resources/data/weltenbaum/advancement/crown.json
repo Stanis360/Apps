@@ -1,0 +1,26 @@
+{
+  "parent": "weltenbaum:ring_4",
+  "display": {
+    "icon": {
+      "id": "weltenbaum:crown_fruit_heart"
+    },
+    "title": {
+      "translate": "advancement.weltenbaum.crown"
+    },
+    "description": {
+      "translate": "advancement.weltenbaum.crown.text"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weltenbaum:crown_fruit_heart"
+          }
+        ]
+      }
+    }
+  }
+}

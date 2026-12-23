@@ -1,0 +1,240 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "weltenbaum:block/leaves_spell",
+    "leaves": "weltenbaum:block/leaves_spell_2",
+    "fluff": "weltenbaum:block/leaves_spell_fluff",
+    "bloom": "weltenbaum:block/blossoms_spell"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaves",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaves",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaves",
+          "cullface": "east",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaves",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaves",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#leaves",
+          "cullface": "down",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        -9,
+        -5,
+        8.0
+      ],
+      "to": [
+        25,
+        21,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        8.0,
+        -5,
+        -9
+      ],
+      "to": [
+        8.0,
+        21,
+        25
+      ],
+      "faces": {
+        "east": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#fluff",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "tintindex": 0
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      },
+      "shade": false
+    },
+    {
+      "from": [
+        -7,
+        -3,
+        8.4
+      ],
+      "to": [
+        23,
+        19,
+        8.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bloom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#bloom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    },
+    {
+      "from": [
+        8.4,
+        -3,
+        -7
+      ],
+      "to": [
+        8.4,
+        19,
+        23
+      ],
+      "faces": {
+        "east": {
+          "texture": "#bloom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#bloom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": false
+      },
+      "shade": false,
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped"
+}

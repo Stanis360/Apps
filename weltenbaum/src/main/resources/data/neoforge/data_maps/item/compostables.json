@@ -1,0 +1,124 @@
+{
+  "values": {
+    "weltenbaum:leaves_wild": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_copper": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_frost": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_ember": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_gold": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_amethyst": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_soot": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_crag": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_iron": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_bloom": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_spark": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_blaze": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_emerald": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_tide": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_diamond": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_ender": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_spell": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_ancient": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_star": {
+      "chance": 0.3
+    },
+    "weltenbaum:leaves_dawn": {
+      "chance": 0.3
+    },
+    "weltenbaum:fruit_wild": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_copper": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_frost": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_ember": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_gold": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_amethyst": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_soot": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_crag": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_iron": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_bloom": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_spark": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_blaze": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_emerald": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_tide": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_diamond": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_ender": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_spell": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_ancient": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_star": {
+      "chance": 0.85
+    },
+    "weltenbaum:fruit_dawn": {
+      "chance": 0.85
+    }
+  }
+}
