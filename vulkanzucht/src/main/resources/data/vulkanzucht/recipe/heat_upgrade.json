@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RER",
+    "GCG",
+    "RER"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:heat_upgrade",
+    "count": 1
+  }
+}

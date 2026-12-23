@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.all_calderas"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.all_calderas.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "vulkanzucht:first_caldera"
+}

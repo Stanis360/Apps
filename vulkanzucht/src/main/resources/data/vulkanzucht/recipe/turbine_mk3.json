@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DED",
+    "QTQ",
+    "DED"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "T": {
+      "item": "vulkanzucht:turbine_mk2"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:turbine_mk3",
+    "count": 1
+  }
+}
