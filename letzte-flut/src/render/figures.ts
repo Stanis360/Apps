@@ -17,7 +17,9 @@ export interface PlayerPose { facing: number; walk: number; moving: boolean; swi
   /** Ausweichrolle von 0 bis 1, sonst fehlt der Wert. */
   roll?: number;
   /** Zur Kugel gemacht wie bei einer Arschbombe. */
-  tuck?: boolean }
+  tuck?: boolean;
+  /** Sitzt am Feuer und röstet etwas. */
+  rest?: boolean }
 
 /** Kopfbedeckung mit Mitte bei x. */
 export function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'], band?: string) {
@@ -141,11 +143,22 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
   const breath = p.moving || p.roll !== undefined ? 0 : Math.sin(p.walk * 2.4) * 0.5;
   if (p.moving && p.roll === undefined) c.transform(1, 0, -fx * 0.13, 1, 0, 0);
   const skin = '#d99a6c', wear = p.wear ?? 'stripes', shirt = p.hurt ? '#ffffff' : { stripes: '#f3ead2', hawaii: '#1f9aa0', vest: '#f3ead2', trunks: '#d99a6c', page: '#b3263a', robe: '#fdfbf4' }[wear], back = fy < -0.3;
-  if (sunk < 8) {
+  if (p.rest) {
+    // Sitzend: Die Beine liegen zum Feuer hin ausgestreckt.
+    c.translate(0, 6);
+    for (const s of [-1, 1]) { const x = s * 3 + fx * 11, y = -4.5 + s * (Math.abs(fx) > 0.5 ? 1.6 : 0) + Math.max(0, fy) * 6; c.strokeStyle = wear === 'trunks' ? skin : s < 0 ? '#28506a' : '#2f5d73'; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(s * 3, -7.5); c.lineTo(x, y); c.stroke(); oval(c, x + fx * 2, y - 0.6, 2.7, 2.5, '#d99a6c'); }
+  } else if (sunk < 8) {
     poly(c, [-6, -8, -1, -8, -1.5, 1 + step * 2.4, -5.5, 1 + step * 2.4], wear === 'trunks' ? skin : '#2f5d73');
     poly(c, [1, -8, 6, -8, 5.5, 1 - step * 2.4, 1.5, 1 - step * 2.4], wear === 'trunks' ? '#c98a5e' : '#28506a');
   }
   const tool = () => {
+    if (p.rest) {
+      const a = p.facing, hx = Math.cos(a) * 9, hy = Math.sin(a) * 6 - 12, ex = hx + Math.cos(a) * 17, ey = hy + Math.sin(a) * 12 - 2 + breath;
+      line(c, [fx * 4, -15, hx, hy], skin, 4); line(c, [hx - Math.cos(a) * 3, hy + 1, ex, ey], '#7a5230', 1.7);
+      c.save(); c.translate(ex, ey); c.rotate(a * 0.5); c.beginPath(); c.roundRect(-3.4, -3, 6.8, 6, 2); c.fillStyle = '#fff6e6'; c.fill(); c.fillStyle = 'rgba(176,108,44,.55)'; c.fillRect(-3.2, 0.6, 6.4, 2); c.restore();
+      oval(c, hx, hy, 2.6, 2.6, skin);
+      return;
+    }
     const wide = p.swing >= 0 ? (p.swing < 0.35 ? -1.3 + p.swing * 6 : 0.8 - (p.swing - 0.35) * 1.2) : 0.5;
     const a = p.facing + ((p.tool === 'spear' || p.tool === 'glass' || p.tool === 'sling') ? 0 : wide * (fx < 0 ? -1 : 1));
     const reach = p.tool === 'spear' || p.tool === 'glass' ? 9 + (p.swing >= 0 ? Math.sin(p.swing * Math.PI) * 13 : 0) : 11;

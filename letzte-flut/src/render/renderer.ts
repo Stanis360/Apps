@@ -15,7 +15,7 @@ import type { Dive, DiveEvent } from '../logic/dive';
 import { drawBoard, drawFlotsam, drawShark, drawWake } from './surf';
 import { surfing } from '../logic/surf';
 import { TASK } from '../logic/tasks';
-import { boatOf, centerOf, fed, fullHp, isHoned, placeProblem } from '../logic/actions';
+import { nearFire, boatOf, centerOf, fed, fullHp, isHoned, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, leaping, depthAt, hop, maxHp } from '../logic/sim';
 import { heightAt, startOf } from '../logic/island';
@@ -110,6 +110,7 @@ export class Renderer {
     this.bits = [];
     this.labels = [];
     this.scorch = [];
+    this.still = this.healAt = 0;
     this.worn = new Worn(world.island.def.look, (x, y) => heightAt(world.island.heights, x, y));
     this.bolts = [];
     this.fallen = [];
@@ -555,6 +556,8 @@ export class Renderer {
   focus: { x: number; y: number } | null = null;
   private honked = -9;
   private ballTurn = 0.4;
+  private still = 0;
+  private healAt = 0;
   private worn: Worn | null = null;
   stage = 0;
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
@@ -960,6 +963,9 @@ export class Renderer {
     if (this.wake.length > 1) list.push([-99, () => drawWake(c, this.wake, performance.now() / 1000, trailLife, X, Y, u)]);
     this.ghosts = this.ghosts.filter((q) => (q.life -= dt) > 0);
     for (const q of this.ghosts) list.push([q.y - 0.01, () => { c.fillStyle = `rgba(255,243,214,${q.life * 1.1})`; c.beginPath(); c.ellipse(X(q.x), Y(q.y - 0.25), u * 0.26, u * 0.36, 0, 0, 7); c.fill(); }]);
+    // Wer in Ruhe am Feuer steht, setzt sich hin. Jede Bewegung und jeder Angreifer in der Nähe beendet die Pause.
+    if (p.moving || g.line || g.ride || since < 1 || time < this.still || time - p.hurtAt < 2 || roll || air > 0 || g.crabs.some((k) => !k.leaving && Math.hypot(k.x - p.x, k.y - p.y) < 6)) this.still = time;
+    const camp = time - this.still > 1.6 && depthAt(g, w, p.x, p.y) < 0.05 ? g.buildings.find((b) => b.kind === 'fire' && !b.out && Math.hypot(b.tx + 0.5 - p.x, b.ty + 0.5 - p.y) < 2.4) : undefined;
     if (leaving) {
       // An Bord: Der Rumpf verdeckt die Beine, eine Hand winkt der Insel.
       const x = at.x + gone.x + (Math.cos(this.depart!.angle) < 0 ? 1.12 : -1.12), y = at.y + gone.y + 0.1 + Math.sin(performance.now() / 260) * 0.07;
@@ -995,6 +1001,9 @@ export class Renderer {
         c.restore();
         for (let i = 0; i < 4; i++) { const a = (this.calm ? 0 : now * 2.4) + i * Math.PI / 2; star(c, X(p.x - 0.4 + Math.cos(a) * 0.5), Y(p.y - 0.7 + Math.sin(a) * 0.18), u * (0.12 + Math.sin(a) * 0.03)); }
       }]);
+    } else if (camp && !this.title) {
+      if (time > this.healAt) { this.healAt = time + 2; if (p.health < 99 && nearFire(g) && time - p.hurtAt > 4) this.labels.push({ x: p.x, y: p.y - 1.3, text: `+${PLAYER.fireHeal * 2}`, life: 1, color: '#a8f0a0', size: 0.95 }); }
+      list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, { facing: Math.atan2(camp.ty + 0.5 - p.y, camp.tx + 0.5 - p.x), walk: time, moving: false, swing: -1, tool: null, rest: true, hurt: false, depth: 0, hat: this.look.hat, wear: this.look.wear, weak: p.health < 25 })]);
     } else list.push([p.y + (air > 0 ? 1.5 : 0), () => drawPlayer(c, X(p.x), Y(p.y + 0.2 - air), u, {
       ...(leapAt >= 0 ? { roll: Math.min(1, leapAt * 2.2) % 1, tuck: true } : air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
