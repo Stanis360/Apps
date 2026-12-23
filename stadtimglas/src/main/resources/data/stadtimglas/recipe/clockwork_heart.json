@@ -1,0 +1,35 @@
+{
+  "type": "stadtimglas:city",
+  "ingredients": [
+    {
+      "item": "stadtimglas:gearbox",
+      "count": 4
+    },
+    {
+      "item": "stadtimglas:lens",
+      "count": 2
+    },
+    {
+      "tag": "c:storage_blocks/gold",
+      "count": 2
+    },
+    {
+      "tag": "c:storage_blocks/redstone",
+      "count": 4
+    },
+    {
+      "tag": "c:gems/emerald",
+      "count": 8
+    },
+    {
+      "item": "minecraft:clock",
+      "count": 1
+    }
+  ],
+  "tier": 4,
+  "work": 40000,
+  "result": {
+    "id": "stadtimglas:clockwork_heart",
+    "count": 1
+  }
+}
