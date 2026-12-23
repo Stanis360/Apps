@@ -197,7 +197,7 @@ body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
 .lohn{display:grid;gap:5px}#aliste .lohn p{margin:0}.lohn span{display:flex;gap:8px;align-items:center;font-weight:500}.lohn canvas{width:30px;height:30px;flex:none}
 .tun{display:grid;gap:4px}.tun .gib{min-height:42px;border-radius:10px;color:#fff;font-weight:600;background:linear-gradient(#ea5530,#c43814);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #7c210c}.tun .gib:disabled{background:#ded2be;color:var(--mute);box-shadow:none;cursor:default}.tun .nein{min-height:32px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){#aliste li{grid-template-columns:52px 1fr}#aliste li>canvas{width:52px;height:52px}.lohn,.tun{grid-column:2}}
-body.frei #hint{animation:weg .6s 3.5s forwards}@keyframes weg{to{opacity:0;visibility:hidden}}
+#hint.ruhe{animation:weg .6s 14s forwards}body.frei #hint{animation:weg .6s 3.5s forwards}@keyframes weg{to{opacity:0;visibility:hidden}}
 body.frei>:not(#c):not(#hint):not(#pick):not(#laden){visibility:hidden!important}
 #pause{background:linear-gradient(#faf3e5,#eee2cc);box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}
 [hidden]{display:none!important}

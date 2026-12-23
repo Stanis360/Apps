@@ -59,7 +59,7 @@ const sterne = new Sternenkarte(() => reise, (neu, gelandet) => {
   if (neu !== f) betrete(neu);
   if (gelandet) melde(`Gelandet: ${neu.name}`, `Deine Ladung liegt im Lager. Die Forschung in Fabrik, Strom und Bohren gilt auch hier.`);
 }, () => sichere(), ruhig);
-const auftraege = new Auftragsblick(() => f, (a) => { melde('Auftrag geliefert', `In deinem Lager liegt jetzt: ${paketText(a.lohn, f!.id)}.`); ton.spiele('meilenstein'); tafeln(f!); });
+const auftraege = new Auftragsblick(() => f, (a) => { melde('Auftrag geliefert', `Neu im Lager: ${paketText(a.lohn, f!.id)}.`); ton.spiele('meilenstein'); tafeln(f!); });
 const statistik = new Statistikblick(() => f), ton = new Ton();
 /** Vom Spieler gewähltes Tempo: 1, 2 oder 3. */
 let schnell = 1;
@@ -174,6 +174,8 @@ function hinweis(text?: string) {
     : werkzeug === 'band' ? 'Mit gedrückter Maus ziehen. R dreht, Rechtsklick reißt ab, Esc beendet.'
     : werkzeug ? `${GEBAEUDE[werkzeug].name}: Linksklick baut, Rechtsklick reißt ab, Esc beendet.`
     : 'Ziehen verschiebt die Karte, Mausrad zoomt, Leertaste macht Pause. Klick auf ein Gebäude zeigt, was es tut.');
+  // Der allgemeine Hinweis geht nach einer Weile weg, damit er nicht dauernd vor der Fabrik steht.
+  $('hint').classList.toggle('ruhe', $('hint').textContent!.startsWith('Ziehen verschiebt'));
 }
 
 function waehle(w: Werkzeug | null) {
@@ -368,7 +370,7 @@ function gebaut(neu: Gebaeude[]) {
   if (zug && getan.length && zugNeu.size) getan[getan.length - 1].teile.push(...neu);
   else merke({ bau: true, teile: neu });
 }
-function meldeFund(m: Meteor) { melde('Meteorit eingesammelt', `In deinem Lager liegt jetzt: ${m.menge} ${postenName(m.posten, f!.id, m.menge)}.`); ton.spiele('fund'); }
+function meldeFund(m: Meteor) { melde('Meteorit eingesammelt', `Neu im Lager: ${m.menge} ${postenName(m.posten, f!.id, m.menge)}.`); ton.spiele('fund'); }
 
 // ---------- Rückgängig und Pipette ----------
 interface Schritt { bau: boolean; teile: Gebaeude[]; /** Übermalte Bodenfelder und was vorher dort lag. */ boden?: [number, number, Belag | undefined][] }
@@ -690,7 +692,7 @@ function berichte(p: Fabrik, hatteKern: boolean, forschte: string | undefined, t
   if (!p.anderer.kerne) for (const [typ, ab] of Object.entries(AB_TIEFE) as [Typ, number][]) if (tiefe < ab && p.tiefe >= ab) melde(`${wo}Neu: ${GEBAEUDE[typ].name}`, beschreibung(typ, p.id));
   const geschafft = pruefeMeilensteine(p);
   if (geschafft.length) ton.spiele('meilenstein');
-  for (const m of geschafft) melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'In deinem Lager liegt jetzt' : 'Im Lager dort liegt jetzt'}: ${paketText(m.paket, p.id)}.`);
+  for (const m of geschafft) melde(`${wo}Meilenstein: ${m.name(p.id)}`, `${hier ? 'Neu im Lager' : 'Neu im Lager dort'}: ${paketText(m.paket, p.id)}.`);
   if (hatteKern || p.kernZeit === null) return;
   ton.spiele('kern');
   const bonus = PLANETEN[p.id].bonus;
