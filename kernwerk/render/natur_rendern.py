@@ -61,7 +61,11 @@ if __name__ == '__main__':
                 name = f'band_{r}_{m}'
                 if filt not in name:
                     continue
-                szene((0, 0, 1, 1), 128, 40, False)
+                s = szene((0, 0, 1, 1), 128, 40, False)
+                # Bänder sind flach und müssen in jede Richtung nahtlos anschließen, also genau von oben.
+                k = bpy.data.objects['kamera']
+                k.location, k.rotation_euler, k.data.ortho_scale = (.5, -.5, 20), (0, 0, 0), 1
+                s.render.pixel_aspect_x = s.render.pixel_aspect_y = 1
                 st = n.band(r, zu)
                 for q in range(1 if 'PROBE' in os.environ else 12):
                     st(q / 12)

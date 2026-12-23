@@ -238,7 +238,6 @@ void main(){
   // Boden unter Erz: aufgewühlt und dunkler.
   c *= 1. - feld.w * .05;
   if (heiss > 0.) c = mix(c, glut(.55 + .2 * sin(uZeit * .9 + p.x * 2.) + .2 * rau(p * 3. + uZeit * .3)), clamp(heiss, 0., 1.));
-  float wolke = smoothstep(.52, .72, rau(p * .11 + vec2(uZeit * .014, uZeit * .006)) * .6 + rau(p * .27 + vec2(uZeit * .03, 5.)) * .4); c *= 1. - wolke * .13 * uLicht * (1. - selbst);
   o = vec4(c, 1);
 }`;
 

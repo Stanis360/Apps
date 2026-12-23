@@ -75,3 +75,13 @@ Entschieden von Claude, Stanis kann alles ändern:
 - **Meteoriten** alle 200 Sekunden, liegen 120 Sekunden. Nach dem ersten fremden Kern bringen sie auch Metalle anderer Planeten.
 - **Bedienung:** Töne, Statistik, Tempo bis 3×, Pipette, Rückgängig, Tastenübersicht.
 - Vier neue Meilensteine, zusammen 24.
+
+## Nachtrag: 3D-Bilder, Aufträge und Bodenbeläge (Nacht zum 2026-12-23, freie Hand von Stanis)
+
+Entschieden von Claude, Stanis kann alles ändern:
+
+- **Grafik:** Das Spiel bleibt 2D. Gebäude, Erze, Felsen, Pflanzen, Waren, Bänder, Sternentor und Raumschiff sind jetzt aber 3D-Modelle, die vorab als Bilder gerendert werden: schräg von oben, mit fünf Schattenständen und eigenem Nachtlicht. Quellen in `kernwerk/render/`.
+- **Aufträge der Raumstation:** ab 100 gelieferten Barren, immer drei offen, ohne Frist und ohne Strafe. Bezahlt wird aus dem Lager, der Lohn sind Bauteile und Metalle. Ablehnen bringt sofort einen anderen. So bekommen volle Lager einen Zweck.
+- **Bodenbeläge:** Stahl, Beton, Warnstreifen, je Feld 1 Barren, beim Aufnehmen zurück. Reine Zierde, alles darf darauf stehen.
+- **Freie Sicht:** U blendet die Bedienung aus.
+- Zwei neue Meilensteine (5 und 25 Aufträge), zusammen 26.

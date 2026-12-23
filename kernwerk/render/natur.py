@@ -630,15 +630,17 @@ def auf_band(von, nach, p):
 def band(r, zu):
     """Ein Bandstück mit Abgang r und Zuläufen zu; gibt stelle(q) für die laufenden Pfeile zurück."""
     offen = [r] + zu
-    quader(-.01, -.01, -.02, 1.02, 1.02, .05, lack(DUNKEL_S, .6), 0)
-    b = lack('#4d4354', .7, 0, .5)
-    quader(-.01, -.01, .03, 1.02, 1.02, .03, b, 0)
+    quader(-.5, -.5, -.02, 2, 2, .05, lack(DUNKEL_S, .6), 0)
+    b = lack('#372d3f', .6, 0, .35, 0., None, .35)
+    quader(-.5, -.5, .03, 2, 2, .03, b, 0)
     # Seitenleisten: lackiertes Blech auf Stahlwangen, an Ecken mit Pfosten
     e, st = ei_(), metall(STAHL_S)
     for k in range(4):
         if k in offen:
             continue
-        x, y, w, h = ((-.01, 0, 1.02, .11), (.89, -.01, .11, 1.02), (-.01, .89, 1.02, .11), (0, -.01, .11, 1.02))[k]
+        # Zum offenen Nachbarn hin läuft die Leiste weiter, sonst endet sie an der Ecke.
+        vor, nach = (.4 if a in offen else 0 for a in ((3, 1) if k % 2 == 0 else (0, 2)))
+        x, y, w, h = ((-vor, 0, 1 + vor + nach, .11), (.89, -vor, .11, 1 + vor + nach), (-vor, .89, 1 + vor + nach, .11), (0, -vor, .11, 1 + vor + nach))[k]
         quader(x, y, 0, w, h, .10 - .001 * (k % 2), st, .004)
         d, tief = .018, .001 * (k % 2)
         quader(x + (d if k % 2 else 0), y + (0 if k % 2 else d), .09, w - (2 * d if k % 2 else 0), h - (0 if k % 2 else 2 * d), .05 - tief, e, .014)
@@ -648,7 +650,7 @@ def band(r, zu):
         if a in offen and c in offen:
             x, y = ((.89, 0), (.89, .89), (0, .89), (0, 0))[(0, 1, 2, 3)[a]]
             quader(x, y, 0, .11, .11, .13, e, .016)
-    hell, rille = lack('#cdbfd2', .5, 0, .2), lack('#352b3c', .8, 0, .3)
+    hell, rille = lack('#cdbfd2', .5, 0, .2), lack('#1f1826', .8, 0, .3, 0., None, .3)
     pf, ri = [], []
     haupt = (r + 2) % 4 if (r + 2) % 4 in zu else zu[0]
     for z in zu:
@@ -671,10 +673,11 @@ def band(r, zu):
     def stelle(q):
         for o, z, k in pf:
             p = (k + q) / 2 - .0
-            o.hide_render = p > 1.0 or (z != haupt and p > .5)
+            o.hide_render = p > 1.0 or (z != haupt and p > .17)
             x, y = auf_band(z, r, min(p, 1))
-            a = SEITE[z] if p < .5 else SEITE[r]
-            w = math.atan2(-(.5 - a[1]), .5 - a[0]) if p < .5 else math.atan2(-(a[1] - .5), a[0] - .5)
+            a, c = SEITE[z], SEITE[r]
+            u, v = math.atan2(-(.5 - a[1]), .5 - a[0]), math.atan2(-(c[1] - .5), c[0] - .5)
+            w = u + math.remainder(v - u, math.tau) * min(1, max(0, (p - .3) / .4))
             o.location, o.rotation_euler = (x, -y, .061), (0, 0, w)
         for o, z, k in ri:
             p = (k + (q * 4) % 1) / 8 - .06

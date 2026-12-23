@@ -732,7 +732,7 @@ groesse();
 reise = lade();
 // Erst die Bilder, dann das Spiel: sonst müssten Knöpfe, Erze und Karten zweimal gezeichnet werden.
 // Als absolute Adresse, weil eine Variable sonst je nach Browser anders aufgelöst wird.
-document.documentElement.style.setProperty('--all', `url("${new URL('bilder/all.webp', document.baseURI).href}")`);
+for (const n of ['all', 'schicht0', 'schicht1', 'schicht2', 'schicht3']) document.documentElement.style.setProperty(`--${n}`, `url("${new URL(`bilder/${n}.webp`, document.baseURI).href}")`);
 void ladeBilder((q) => { $('ladebalken').style.width = `${q * 100}%`; }).then(() => {
   $('laden').remove();
   if (reise) betrete(reise.aktiv);

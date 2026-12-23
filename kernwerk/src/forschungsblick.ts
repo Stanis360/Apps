@@ -115,7 +115,7 @@ export class Forschungsblick {
     $('baum').innerHTML = `<div class="aeste">${AESTE.map((a) => `<div>${a}</div>`).join('')}</div>` + REIHEN.map((anzahl, k) => {
       const ab = REIHEN.slice(0, k).reduce((x, y) => x + y, 0);
       const text = k === 0 ? `Kostet nur ${w.barren} und ${w.stoff}.` : k === 3 ? 'Jede Stufe kostet das 1,5-Fache der vorigen. Es gibt kein Ende.' : 'Kostet dazu Gesteinsproben, die dein Kernbohrer aus dieser Schicht holt.';
-      return `<section class="schicht" style="--ton:${TON[f.id][k]}"><div class="mitte"><div class="kopf"><h2>${s[k][0]}${k === 3 ? ': endlos' : ''}</h2><p>${text}</p></div>${alle.slice(ab, ab + anzahl).map((_, i) => this.reihe(f, ab + i)).join('')}</div></section>`;
+      return `<section class="schicht" style="--ton:${TON[f.id][k]};--relief:var(--schicht${k},none)"><div class="mitte"><div class="kopf"><h2>${s[k][0]}${k === 3 ? ': endlos' : ''}</h2><p>${text}</p></div>${alle.slice(ab, ab + anzahl).map((_, i) => this.reihe(f, ab + i)).join('')}</div></section>`;
     }).join('');
     for (const b of $('baum').querySelectorAll<HTMLButtonElement>('.f')) {
       const r = +b.dataset.r!, a = +b.dataset.a!, x = b.querySelector('canvas')!.getContext('2d')!;

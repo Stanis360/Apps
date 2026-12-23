@@ -71,6 +71,52 @@ def strudel(n=512):
     Image.fromarray(np.dstack([f, d]).astype(np.uint8)).save(f'{ZIEL}/strudel.webp', quality=84, method=6)
 
 
+def schichten(n=640):
+    """Vier nahtlose Reliefs für den Forschungsbaum: Kruste, Strömung, Gestein, Glut. Nur Licht und Schatten, die Farbe liegt darunter."""
+    rnd = np.random.default_rng(5)
+    yy, xx = np.mgrid[0:n, 0:n].astype(np.float32) / n
+
+    def rausch(fx, fy, stufen=5, dx=0., dy=0.):
+        aus, kraft = np.zeros((n, n), np.float32), 1.
+        for k in range(stufen):
+            a, c = fx * 2 ** k, fy * 2 ** k
+            g = rnd.uniform(0, math.tau, (c, a)).astype(np.float32)
+            u, v = (xx + dx) * a, (yy + dy) * c
+            i, j = np.floor(u).astype(int), np.floor(v).astype(int)
+            fu, fv = u - i, v - j
+            su, sv = fu * fu * (3 - 2 * fu), fv * fv * (3 - 2 * fv)
+
+            def e(p, q):
+                w = g[(j + q) % c, (i + p) % a]
+                return np.cos(w) * (fu - p) + np.sin(w) * (fv - q)
+            aus += kraft * ((e(0, 0) * (1 - su) + e(1, 0) * su) * (1 - sv) + (e(0, 1) * (1 - su) + e(1, 1) * su) * sv)
+            kraft *= .5
+        return aus
+
+    def zellen(m, dx=0., dy=0.):
+        p = (np.stack(np.meshgrid(np.arange(m), np.arange(m)), -1).reshape(-1, 2) + rnd.uniform(.1, .9, (m * m, 2))) / m
+        d = np.full((2, n, n), 9., np.float32)
+        for a, c in p:
+            u, v = np.abs((xx + dx) % 1 - a), np.abs((yy + dy) % 1 - c)
+            q = np.hypot(np.minimum(u, 1 - u), np.minimum(v, 1 - v))
+            d[1] = np.where(q < d[0], d[0], np.minimum(d[1], q))
+            d[0] = np.minimum(d[0], q)
+        return np.clip((d[1] - d[0]) * m, 0, 1)
+    wx, wy = rausch(3, 3) * .07, rausch(3, 3) * .07
+    hoehen = (
+        np.minimum(zellen(4, wx, wy) * 3, 1) * .8 + rausch(4, 8) * .7,
+        rausch(2, 9, 5, wx * 2, wy * 2) * 1.6,
+        np.minimum(zellen(6, wx, wy) * 2.2, 1) ** .6 * 1.3 + rausch(6, 6) * .8,
+        np.abs(rausch(3, 3, 5, wx * 3, wy * 3)) * 2.4,
+    )
+    for k, h in enumerate(hoehen):
+        l = ((np.roll(h, 1, 0) - np.roll(h, -1, 0)) * -1. + (np.roll(h, 1, 1) - np.roll(h, -1, 1)) * -.7) * n / 90
+        w = np.clip(l * .5 + (h - h.mean()) * .28, -1, 1)
+        w = np.asarray(Image.fromarray(((w + 1) * 127.5).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)), np.float32) / 127.5 - 1
+        a = np.dstack([np.where(w > 0, 255, 14)] * 3 + [np.abs(w) * np.where(w > 0, 78, 150)]).astype(np.uint8)
+        Image.fromarray(a).save(f'{ZIEL}/schicht{k}.webp', quality=74, alpha_quality=70, method=6)
+
+
 def oben(kasten, px, py, proben):
     import bpy
     import werkzeug as w
@@ -140,9 +186,11 @@ def schiff():
 
 
 if __name__ == '__main__':
-    was = sys.argv[1:] or ['nebel', 'strudel', 'tor', 'schiff']
+    was = sys.argv[1:] or ['nebel', 'schichten', 'strudel', 'tor', 'schiff']
     if 'nebel' in was:
         nebel()
+    if 'schichten' in was:
+        schichten()
     if 'strudel' in was:
         strudel()
     if 'tor' in was:
