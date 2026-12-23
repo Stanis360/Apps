@@ -1,20 +1,20 @@
-import { malePlanet } from './bilder';
-import { kugel } from './gelaende';
-import { PLANETEN, PLANET_IDS, ROHRE, TEILE, planetName, postenName, zahl } from './daten';
-import type { PlanetId, Ware } from './daten';
+import { Color } from 'three';
+import { HUELLWELTEN, PLANETEN, PLANET_IDS, ROHRE, TEILE, TORWELTEN, planetName, postenName, zahl } from './daten';
+import type { PlanetId, Ware, Zutat } from './daten';
 import type { Fabrik } from './fabrik';
-import { FARBEN as C, TAU, dot, mix, rr } from './figuren';
-import type { Stift } from './figuren';
+import { mix } from './figuren';
 import { malePosten } from './forschungsblick';
-import { zufall } from './karte';
-import { TORTEILE, TOR_ABSCHNITTE } from './reise';
+import { HUELLTEILE, HUELL_ABSCHNITTE, TORTEILE, TOR_ABSCHNITTE } from './reise';
 import type { Reise } from './reise';
+import type { Weltall } from './welt/weltall';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const LAGE: Record<PlanetId, [number, number]> = { eis: [0.2, 0.25], lava: [0.8, 0.25], wueste: [0.2, 0.75], salz: [0.8, 0.75] };
+const LAGE: Record<PlanetId, [number, number]> = { eis: [0.2, 0.25], lava: [0.8, 0.25], wueste: [0.2, 0.75], salz: [0.8, 0.75], pilz: [0.2, 0.25], kristall: [0.8, 0.25], sturm: [0.2, 0.75], ruinen: [0.8, 0.75] };
+/** „tor“ ist die Mitte: Sternentor oder Sternenhülle. */
 type Wahl = PlanetId | 'tor';
+const ENERGIE = new Color(3.4, 1.5, 0.35), SPUR = new Color(2.6, 1.2, 0.4), BAHN = new Color(0.35, 0.4, 0.55), GESCHOSS = new Color(1.4, 2.6, 3.6);
 
-/** Vollbild mit allen Planeten, dem Sternentor, den neuen Teilen und den Boni. */
+/** Vollbild mit allen Planeten, dem Sternentor oder der Sternenhülle, den neuen Teilen und den Boni. */
 export class Sternenkarte {
   offen = false;
   private wahl: Wahl = 'eis';
@@ -23,15 +23,11 @@ export class Sternenkarte {
   private flug: { von: PlanetId | 'tor'; nach: PlanetId; t: number } | null = null;
   private bild = '';
   private readonly knoten = {} as Record<Wahl, HTMLButtonElement>;
-  private planeten?: Record<PlanetId, HTMLCanvasElement>;
-  private readonly sterne: [number, number, number][];
   private breite = 0;
   private hoehe = 0;
   private mass = 0;
 
-  constructor(private readonly hole: () => Reise | null, private readonly wechsle: (f: Fabrik, neu: boolean) => void, private readonly gebaut: () => void, private readonly ruhig: boolean) {
-    const rnd = zufall(7);
-    this.sterne = Array.from({ length: 170 }, () => [rnd(), rnd(), rnd()]);
+  constructor(private readonly hole: () => Reise | null, private readonly wechsle: (f: Fabrik, neu: boolean) => void, private readonly gebaut: () => void, private readonly ruhig: boolean, private readonly bildnis: (id: PlanetId) => HTMLCanvasElement) {
     for (const id of [...PLANET_IDS, 'tor'] as Wahl[]) {
       const b = document.createElement('button');
       b.dataset.ort = id;
@@ -49,14 +45,8 @@ export class Sternenkarte {
     $('sterne').hidden = !offen;
     this.bild = '';
     if (!offen || !r) return;
-    this.planeten ??= Object.fromEntries(PLANET_IDS.map((id) => {
-      const c = document.createElement('canvas');
-      c.width = c.height = 840;
-      malePlanet(c, id, false);
-      return [id, c];
-    })) as Record<PlanetId, HTMLCanvasElement>;
     this.system = r.angekommen ? r.system : r.aktiv.system;
-    this.wahl = r.aktiv.system === this.system ? r.aktiv.id : 'eis';
+    this.wahl = r.aktiv.system === this.system ? r.aktiv.id : r.planeten(this.system)[0];
     $('sseite').scrollTo(0, 0);
     this.groesse();
     this.takt();
@@ -64,13 +54,9 @@ export class Sternenkarte {
 
   groesse() {
     if (!this.offen) return;
-    const c = $<HTMLCanvasElement>('himmelbild'), d = Math.min(2, devicePixelRatio || 1);
     this.breite = $('himmel').clientWidth;
     this.hoehe = $('himmel').clientHeight;
     this.mass = Math.min(this.breite * 0.32, this.hoehe * 0.36, 280);
-    c.width = this.breite * d;
-    c.height = this.hoehe * d;
-    c.getContext('2d')!.setTransform(d, 0, 0, d, 0, 0);
     for (const [id, b] of Object.entries(this.knoten)) {
       const [x, y] = this.ort(id as Wahl);
       Object.assign(b.style, { left: `${x}px`, top: `${y}px`, width: `${this.mass * 0.84}px`, height: `${this.mass * 0.84}px` });
@@ -85,9 +71,9 @@ export class Sternenkarte {
   takt() {
     const r = this.hole();
     if (!r || !this.offen) return;
-    const s = this.system, neuestes = s === r.system, tor = neuestes ? r.tor : TOR_ABSCHNITTE;
+    const s = this.system, neuestes = s === r.system, huelle = r.zielVon(s) === 'huelle', ganz = huelle ? HUELL_ABSCHNITTE : TOR_ABSCHNITTE, tor = neuestes ? r.tor : ganz, planeten = r.planeten(s);
     const blatt = this.blatt(r);
-    const bild = JSON.stringify([s, r.system, tor, this.wahl, blatt.name, blatt.text, blatt.zeilen, blatt.knopf, blatt.an, r.fabriken.map((f) => [f.ort, f.kernZeit !== null, f.fertigeSchaechte >= 12])]);
+    const bild = JSON.stringify([s, r.system, tor, r.geladen, this.wahl, blatt.name, blatt.text, blatt.zeilen, blatt.knopf, blatt.an, r.fabriken.map((f) => [f.ort, f.kernZeit !== null, f.fertigeSchaechte >= 12])]);
     if (bild === this.bild) return;
     this.bild = bild;
     $('systeme').hidden = r.system === 1;
@@ -95,15 +81,16 @@ export class Sternenkarte {
       const k = document.createElement('button');
       k.textContent = `Sonnensystem ${i + 1}`;
       k.setAttribute('aria-pressed', String(i + 1 === s));
-      k.onclick = () => { if (!this.flug) { this.system = i + 1; this.takt(); } };
+      k.onclick = () => { if (!this.flug) { this.system = i + 1; if (this.wahl !== 'tor') this.wahl = r.planeten(i + 1).includes(this.wahl) ? this.wahl : r.planeten(i + 1)[0]; this.takt(); } };
       return k;
     }));
-    for (const id of PLANET_IDS) {
+    for (const id of PLANET_IDS) this.knoten[id].hidden = !planeten.includes(id);
+    for (const id of planeten) {
       const f = r.auf(id, s);
       this.knoten[id].innerHTML = `<span>${planetName(id, s)}<small>${!f ? 'Unentdeckt' : f === r.aktiv ? 'Hier bist du' : f.kernZeit !== null ? 'Kern erreicht' : `${f.tiefe} von ${ROHRE} Rohren`}</small></span>`;
       this.knoten[id].className = f?.kernZeit != null ? 'kern' : '';
     }
-    this.knoten.tor.innerHTML = `<span>Sternentor<small>${tor} von ${TOR_ABSCHNITTE}</small></span>`;
+    this.knoten.tor.innerHTML = `<span>${huelle ? 'Sternenhülle' : 'Sternentor'}<small>${tor} von ${ganz}</small></span>`;
     for (const [id, b] of Object.entries(this.knoten)) b.setAttribute('aria-pressed', String(id === this.wahl));
 
     $('sn').textContent = blatt.name;
@@ -114,33 +101,37 @@ export class Sternenkarte {
     los.disabled = !blatt.an;
     los.onclick = () => { blatt.tu(); this.takt(); };
 
-    $('neueteile').innerHTML = TORTEILE.map(({ teil, aus, wozu }) => {
+    $('teiletext').textContent = huelle ? 'Diese Teile schießt das Sonnenkatapult zur Sternenhülle.' : 'Für die Leistungsstufen VI bis X und das Sternentor.';
+    const teile = huelle ? HUELLTEILE : TORTEILE;
+    $('neueteile').innerHTML = teile.map(({ teil, aus, wozu }) => {
       const da = aus.every((id) => r.fabriken.some((f) => f.id === id));
-      return `<li class="${da ? 'an' : ''}"><canvas></canvas><div><h3>${TEILE[teil].name}</h3><p>${(Object.keys(TEILE[teil].aus) as (keyof typeof TEILE.formfeder.aus)[]).map((w) => postenName(w, 'eis')).join(' und ')}. ${wozu}, ab Stufe VI.</p><p><b>${da ? 'Herstellbar im Teilewerk' : `Braucht ${aus.map((id) => PLANETEN[id].name).join(' und ')}`}</b></p></div></li>`;
+      return `<li class="${da ? 'an' : ''}"><canvas></canvas><div><h3>${TEILE[teil].name}</h3><p>${(Object.keys(TEILE[teil].aus) as Zutat[]).map((w) => postenName(w, 'eis')).join(' und ')}. ${wozu}${huelle ? '' : ', ab Stufe VI'}.</p><p><b>${da ? 'Herstellbar im Teilewerk' : `Braucht ${aus.map((id) => PLANETEN[id].name).join(' und ')}`}</b></p></div></li>`;
     }).join('');
-    $('neueteile').querySelectorAll('canvas').forEach((c, i) => malePosten(c, TORTEILE[i].teil, 'eis'));
-    $('boni').innerHTML = PLANET_IDS.map((id) => {
+    $('neueteile').querySelectorAll('canvas').forEach((c, i) => malePosten(c, teile[i].teil, 'eis'));
+    const bonus = r.system > 1 || r.aktiv.hinterDemTor ? PLANET_IDS : TORWELTEN;
+    $('boni').innerHTML = bonus.map((id) => {
       const n = r.aktiv.boni[id] ?? 0;
       return `<li class="${n ? 'an' : ''}"><canvas width="120" height="120"></canvas><div><h3>${PLANETEN[id].bonus}</h3><p><b>${n ? `Aktiv${n > 1 ? `, ${n}-fach` : ''}` : `Kern vom ${PLANETEN[id].name}en`}</b></p></div></li>`;
     }).join('');
-    $('boni').querySelectorAll('canvas').forEach((c, i) => c.getContext('2d')!.drawImage(this.planeten![PLANET_IDS[i]], 60, 60, 720, 720, 4, 4, 112, 112));
+    $('boni').querySelectorAll('canvas').forEach((c, i) => c.getContext('2d')!.drawImage(this.bildnis(bonus[i]), 0, 0, 120, 120));
   }
 
   /** Inhalt des Blatts rechts: Planet oder Tor. */
   private blatt(r: Reise): { name: string; text: string; zeilen: [string, string][]; knopf: string; an: boolean; tu: () => void } {
     const s = this.system, neuestes = s === r.system;
+    if (this.wahl === 'tor' && r.zielVon(s) === 'huelle') return this.huellblatt(r);
     if (this.wahl === 'tor') {
       const fertig = !neuestes || r.tor >= TOR_ABSCHNITTE, p = r.torPreis, grund = r.torHindernis();
       if (!neuestes) return { name: 'Sternentor', text: `Das Tor steht offen. Dahinter liegt Sonnensystem ${s + 1}.`, zeilen: [], knopf: 'Schon durchflogen', an: false, tu: () => {} };
       return {
         name: 'Sternentor',
-        text: fertig ? 'Das Tor steht. Dahinter wartet ein neues Sonnensystem mit härteren Planeten: Die Kernbohrer brauchen dort mehr Strom und mehr Zeit. Deine alten Planeten und Boni bleiben.'
+        text: fertig ? 'Das Tor steht. Dahinter wartet ein neues Sonnensystem mit fremden Planeten: Pilzwälder, Kristall, Gewitter und Ruinen. Die Kernbohrer brauchen dort mehr Strom und mehr Zeit. Deine alten Planeten und Boni bleiben.'
           : 'Ein Ring im All, gespeist aus der Kernenergie aller deiner Planeten. Zwölf Abschnitte, jeder teurer als der vorige. Bezahlt wird aus allen Lagern zusammen.',
         zeilen: fertig ? [] : [['Abschnitt', `${r.tor + 1} von ${TOR_ABSCHNITTE}`], [postenName(p.teil, 'eis'), `${r.vorrat(p.teil)} von ${p.menge}`], ['Kernenergie', `${Math.floor(r.kernStrom)} von ${p.mw} MW`]],
         knopf: fertig ? 'Durch das Tor fliegen' : grund ?? 'Abschnitt bauen',
         an: fertig || !grund,
         tu: () => {
-          if (fertig) { r.durchsTor(); this.system = r.system; this.wahl = 'eis'; } else r.baueTor();
+          if (fertig) { r.durchsTor(); this.system = r.system; this.wahl = r.planeten()[0]; } else r.baueTor();
           this.gebaut();
         },
       };
@@ -162,6 +153,22 @@ export class Sternenkarte {
     };
   }
 
+  private huellblatt(r: Reise): ReturnType<Sternenkarte['blatt']> {
+    const s = this.system, name = 'Sternenhülle';
+    if (s !== r.system) return { name, text: `Die Hülle ist fertig und schickt ihren Strom an alle Sternenempfänger. Das Schiff ist weiter zu Sonnensystem ${s + 1} geflogen.`, zeilen: [], knopf: 'Schon fertig', an: false, tu: () => {} };
+    const p = r.huellPreis, grund = r.huellHindernis(), katapulte = r.fabriken.reduce((n, f) => n + (f.system === s ? f.anzahl('katapult') : 0), 0);
+    if (r.tor >= HUELL_ABSCHNITTE) return {
+      name, text: 'Die ganze Sonne ist umhüllt. Mit ihrer Kraft erreicht dein Schiff den nächsten Stern. Deine alten Planeten, Boni und die Hülle bleiben.', zeilen: [['Strom je Empfänger', `${3 * r.aktiv.anderer.huelle} MW`]],
+      knopf: 'Zum nächsten Stern fliegen', an: true,
+      tu: () => { r.durchsTor(); this.system = r.system; this.wahl = r.planeten()[0]; this.gebaut(); },
+    };
+    return {
+      name, text: 'Achtzehn Segel rund um die Sonne. Sonnenkatapulte schießen die Bauteile hinauf, und jeder fertige Abschnitt gibt jedem Sternenempfänger 3 MW mehr.',
+      zeilen: [['Abschnitt', `${r.tor + 1} von ${HUELL_ABSCHNITTE}`], [postenName(p.teil, 'eis'), `${r.geladen} von ${p.menge} verbaut`], ['In den Lagern', String(r.vorrat(p.teil))], ['Katapulte', String(katapulte)]],
+      knopf: grund?.replace(/\.$/, '') ?? (katapulte ? 'Die Katapulte schießen von selbst' : 'Bau zuerst ein Sonnenkatapult'), an: false, tu: () => {},
+    };
+  }
+
   private lande() {
     const ziel = this.flug!.nach, neu = this.hole()?.fliege(ziel);
     this.flug = null;
@@ -170,74 +177,62 @@ export class Sternenkarte {
   }
 
   // ---------- Bild ----------
-  male(t: number, dt: number) {
+  /** Zeichnet alles ins All. Eine Einheit ist ein Bildpunkt, so sitzen Planeten und Knöpfe übereinander. */
+  male(all: Weltall, t: number, dt: number) {
     const r = this.hole();
     if (!r || !this.offen) return;
-    const x = $<HTMLCanvasElement>('himmelbild').getContext('2d')!, { breite: B, hoehe: H, mass: D } = this;
-    if (this.ruhig) t = 0;
-    x.clearRect(0, 0, B, H);
-    for (const [a, b, c] of this.sterne) dot(x, a * B, b * H, 0.5 + c, `rgba(255,240,225,${0.3 + 0.5 * Math.abs(Math.sin(t * 0.6 + c * 30))})`);
-    const [mx, my] = this.ort('tor'), hier = PLANET_IDS.map((id) => r.auf(id, this.system)).filter((f) => !!f);
+    const D = this.mass;
+    all.beginne(this.ruhig ? 0 : t);
+    const [mx, my] = this.ort('tor'), planeten = r.planeten(this.system), huelle = r.zielVon(this.system) === 'huelle', hier = planeten.map((id) => r.auf(id, this.system)).filter((f) => !!f);
     for (const f of hier) {
       if (f.kernZeit === null) continue;
+      // Energie fließt vom Kern zum Tor. Eine Sonne braucht sie nicht.
+      if (huelle) continue;
       const [a, b] = this.ort(f.id);
-      x.strokeStyle = '#ffb04a'; x.lineWidth = 3; x.setLineDash([3, 11]); x.lineCap = 'round'; x.lineDashOffset = -t * 22;
-      x.beginPath(); x.moveTo(a, b); x.lineTo(mx, my); x.stroke(); x.setLineDash([]);
+      for (let i = 0; i < 46; i++) { const q = (i / 46 + t * 0.09) % 1, w = Math.sin(q * 26 - t * 2) * 5 * Math.sin(q * Math.PI); all.licht(mix(a, mx, q), mix(b, my, q) + w, -20 + w, 1.4 + 1.6 * (i % 4 === 0 ? 1 : 0), ENERGIE); }
     }
-    this.frachter(x, r, hier, t);
-    this.tor(x, mx, my, D * 0.36, this.system === r.system ? r.tor : TOR_ABSCHNITTE, t);
-    for (const id of PLANET_IDS) {
+    this.frachter(all, r, hier, t);
+    if (huelle) {
+      const neu = this.system === r.system;
+      all.sternenhuelle(mx, my, D * 0.44, neu ? r.tor : HUELL_ABSCHNITTE, neu ? r.geladen / r.huellPreis.menge : 0);
+      this.schuesse(all, hier, mx, my, t);
+    } else all.sternentor(mx, my, D * 0.36, this.system === r.system ? r.tor : TOR_ABSCHNITTE);
+    for (const id of planeten) {
       const [a, b] = this.ort(id), f = r.auf(id, this.system);
-      x.globalAlpha = f ? 1 : 0.5;
-      x.drawImage(kugel(id, D * 1.04 * Math.min(2, devicePixelRatio || 1), t + 20, false, this.system) ?? this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
-      x.globalAlpha = 1;
-      if (f?.kernZeit != null) { x.strokeStyle = C.gold; x.lineWidth = 4; x.beginPath(); x.arc(a, b, D * 0.445, 0, TAU); x.stroke(); }
+      all.globus(id, this.system, a, b, D * 0.4, { f, dunkel: !f });
+      if (f?.kernZeit != null) all.ring(a, b, D * 0.5);
     }
-    if (!this.flug) return;
-    this.flug.t += dt / 2.2;
-    const [a, b] = this.ort(this.flug.von), [c, d] = this.ort(this.flug.nach), q = Math.min(1, this.flug.t), s = q * q * (3 - 2 * q);
-    this.schiff(x, mix(a, c, s), mix(b, d, s) - Math.sin(q * Math.PI) * 30, Math.atan2(d - b, c - a));
-    if (q >= 1) this.lande();
+    if (this.flug) {
+      this.flug.t += dt / 3;
+      const [a, b] = this.ort(this.flug.von), [c, d] = this.ort(this.flug.nach), q = Math.min(1, this.flug.t), s = q * q * (3 - 2 * q), hoch = (u: number) => Math.sin(u * Math.PI) * D * 0.55;
+      for (let i = 1; i < 26; i++) { const u = s - i * 0.012; if (u > 0) all.licht(mix(a, c, u), mix(b, d, u), hoch(u), 2.4 * (1 - i / 26), SPUR); }
+      const e = Math.min(1, s + 0.01);
+      all.schiff(mix(a, c, s), mix(b, d, s), hoch(s), mix(a, c, e) - mix(a, c, e - 0.02), mix(b, d, e) - mix(b, d, e - 0.02), 15 * (0.35 + Math.sin(q * Math.PI) * 0.9));
+    }
+    all.male();
+    if (this.flug && this.flug.t >= 1) this.lande();
+  }
+
+  /** Bauteile, die gerade von den Katapulten zur Sonne fliegen. */
+  private schuesse(all: Weltall, hier: Fabrik[], mx: number, my: number, t: number) {
+    for (const f of hier) f.gebaeude.filter((g) => g.typ === 'katapult' && g.arbeitet).slice(0, 4).forEach((_, i) => {
+      const [a, b] = this.ort(f.id), q = (t * 0.22 + i * 0.27) % 1, hoch = (u: number) => Math.sin(u * Math.PI) * this.mass * 0.22;
+      for (let k = 0; k < 14; k++) { const u = q - k * 0.012; if (u > 0) all.licht(mix(a, mx, u), mix(b, my, u) - hoch(u), 30, 2.6 * (1 - k / 14), GESCHOSS); }
+    });
   }
 
   /** Kleine Frachtschiffe auf jeder Strecke, die ein Raumfrachter fliegt. */
-  private frachter(x: Stift, r: Reise, hier: Fabrik[], t: number) {
+  private frachter(all: Weltall, r: Reise, hier: Fabrik[], t: number) {
     hier.forEach((f, i) => {
       const ziele = new Set(f.gebaeude.filter((g) => g.typ === 'frachter').map((g) => r.suche(f.frachtZiel(g) ?? '')));
       for (const z of ziele) {
         if (!z || z.system !== this.system) continue;
         const [a, b] = this.ort(f.id), [c, d] = this.ort(z.id), cx = (a + c) / 2 + (d - b) * 0.12, cy = (b + d) / 2 - (c - a) * 0.14;
-        x.strokeStyle = '#fff5'; x.lineWidth = 2; x.setLineDash([7, 7]); x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(cx, cy, c, d); x.stroke(); x.setLineDash([]);
-        const s = (t * 0.12 + i * 0.3) % 1, u = 1 - s;
-        x.save(); x.translate(u * u * a + 2 * u * s * cx + s * s * c, u * u * b + 2 * u * s * cy + s * s * d);
-        x.fillStyle = C.ivory; rr(x, -8, -5, 16, 10, 3); x.fill(); x.fillStyle = C.red; x.fillRect(-3, -5, 6, 10); x.restore();
+        const auf = (s: number): [number, number] => { const u = 1 - s; return [u * u * a + 2 * u * s * cx + s * s * c, u * u * b + 2 * u * s * cy + s * s * d]; };
+        for (let k = 0; k < 34; k++) all.licht(...auf(k / 33), -30, 1.1, BAHN);
+        const s = (t * 0.09 + i * 0.3) % 1, [x, y] = auf(s), [u, v] = auf(Math.min(1, s + 0.01));
+        all.schiff(x, y, 20, u - x, v - y, 6.5);
       }
     });
-  }
-
-  private tor(x: Stift, mx: number, my: number, R: number, n: number, t: number) {
-    if (n) {
-      const g = x.createRadialGradient(mx, my, 0, mx, my, R * 1.7);
-      g.addColorStop(0, `rgba(255,190,90,${0.1 + n * 0.05})`);
-      g.addColorStop(1, '#ff8a3400');
-      x.fillStyle = g; x.fillRect(mx - R * 2, my - R * 2, R * 4, R * 4);
-    }
-    if (n >= TOR_ABSCHNITTE) for (let k = 5; k > 0; k--) dot(x, mx, my, R * 0.17 * k * (1 + 0.03 * Math.sin(t * 3 + k)), ['#fff7d8', '#ffe08a', '#ffb04a', '#e2501b', '#8f2a13'][k - 1]);
-    for (let k = 0; k < TOR_ABSCHNITTE; k++) {
-      const a = (k * TAU) / 12 - TAU / 4 + 0.04, e = a + TAU / 12 - 0.08, da = k < n;
-      x.lineCap = 'butt';
-      x.strokeStyle = da ? C.steelS : '#4a3d54'; x.lineWidth = R * 0.3; x.beginPath(); x.arc(mx, my, R, a, e); x.stroke();
-      if (!da) continue;
-      x.strokeStyle = C.ivory; x.lineWidth = R * 0.18; x.beginPath(); x.arc(mx, my, R * 1.03, a, e); x.stroke();
-      dot(x, mx + Math.cos((a + e) / 2) * R, my + Math.sin((a + e) / 2) * R, R * 0.065, C.red);
-    }
-  }
-
-  private schiff(x: Stift, a: number, b: number, w: number) {
-    x.save(); x.translate(a, b); x.rotate(w + Math.PI / 2); x.scale(20, 20);
-    x.fillStyle = C.hot; x.beginPath(); x.moveTo(-0.35, 1); x.lineTo(0, 2.1); x.lineTo(0.35, 1); x.fill();
-    x.fillStyle = C.red; x.beginPath(); x.moveTo(-0.95, 1.15); x.lineTo(-0.3, 0); x.lineTo(0.3, 0); x.lineTo(0.95, 1.15); x.fill();
-    x.fillStyle = C.ivory; x.beginPath(); x.moveTo(0, -1.5); x.quadraticCurveTo(0.75, -0.5, 0.45, 1.05); x.lineTo(-0.45, 1.05); x.quadraticCurveTo(-0.75, -0.5, 0, -1.5); x.fill();
-    dot(x, 0, -0.35, 0.24, '#2f6d86'); x.restore();
   }
 }

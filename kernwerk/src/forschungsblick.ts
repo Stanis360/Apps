@@ -1,46 +1,40 @@
 import { BAUMBILDER } from './baumbilder';
 import type { Bild } from './baumbilder';
-import { PLANETEN, TEILE, TEIL_IDS, heimat, istMetall, istProbe, postenName, rezept } from './daten';
-import type { PlanetId, Posten, TeilId, Ware, Zutat } from './daten';
+import { PLANETEN, STERNTEILE, TEILE, TEIL_IDS, heimat, istMetall, istProbe, postenName, rezept } from './daten';
+import type { PlanetId, Posten, TeilId, Ware, Zutat, Typ } from './daten';
 import type { Fabrik } from './fabrik';
-import { AESTE, ENDLOS, MASCHINEN, MASCHINEN_IDS, PROZENT, REIHEN, ROEMISCH, RUBRIK, STUFEN, baum, fehlt, finde, forschungsKosten, klar, leistungsPreis, maschinenName, maschinenWirkung, minuten } from './forschung';
+import { AESTE, ENDLOS, MASCHINEN, MASCHINEN_IDS, PROZENT, REIHEN, ROEMISCH, RUBRIK, STERNAST, STUFEN, baum, fehlt, finde, forschungsKosten, klar, leistungsPreis, maschinenName, maschinenWirkung, minuten } from './forschung';
 import type { Art, Maschine } from './forschung';
 import { FARBEN as C, hex, maleBand, stroke, zeichneWare } from './figuren';
-import { FIGUREN } from './gebaeudebilder';
+import { gebaeudebild } from './welt/fotos';
 import { MEILENSTEINE, paketText } from './meilensteine';
 import { TEILBILDER } from './teilebilder';
 
 type Reiter = 'baum' | 'leistung' | 'ziele';
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const TON = { eis: ['#5f93ad', '#1f5f80', '#5a4a56', '#c4581c'], lava: ['#5d464d', '#b43c14', '#7a281d', '#c4781a'], wueste: ['#9c6428', '#7a4527', '#55342f', '#b5561c'], salz: ['#8d5f74', '#6f4a78', '#4a3750', '#b0601f'] };
+const TON = { eis: ['#5f93ad', '#1f5f80', '#5a4a56', '#c4581c'], lava: ['#5d464d', '#b43c14', '#7a281d', '#c4781a'], wueste: ['#9c6428', '#7a4527', '#55342f', '#b5561c'], salz: ['#8d5f74', '#6f4a78', '#4a3750', '#b0601f'], pilz: ['#3f6b4a', '#26565a', '#4f3d5e', '#2f8a5e'], kristall: ['#6d57ab', '#55379a', '#3b2f63', '#a8449c'], sturm: ['#4c5a66', '#5f707e', '#5a3f3c', '#2f6a9c'], ruinen: ['#7a6956', '#38585a', '#4b4454', '#1f7f78'] };
 const KOPF: Record<Reiter, [string, string]> = {
-  baum: ['Forschung', 'Neue Gebäude und Fähigkeiten aus dem Labor. Fabrik, Strom und Bohren gelten auf allen deinen Planeten, der vierte Ast nur hier.'],
+  baum: ['Forschung', 'Neue Gebäude und Fähigkeiten aus dem Labor. Nur der Ast „Planet“ gilt allein hier, alle anderen gelten auf allen deinen Planeten.'],
   leistung: ['Leistung', 'Mehr Tempo und mehr Strom für deine Maschinen. Bezahlt wird mit Bauteilen, die du extra herstellst. Jede Stufe gilt auf allen deinen Planeten.'],
   ziele: ['Meilensteine', 'Alle freiwillig, ohne Reihenfolge. Jeder bringt einmalig ein Materialpaket für dein Lager.'],
 };
 
 /** Zeichnet eine Ware, Probe oder ein Bauteil auf eine quadratische Leinwand. */
-export function malePosten(c: HTMLCanvasElement, w: Zutat, id: PlanetId) {
+export function malePosten(c: HTMLCanvasElement, w: Zutat | 'gestein', id: PlanetId) {
   c.width = c.height = 80;
   const x = c.getContext('2d')!;
   x.scale(40, 40);
   if (istProbe(w)) {
     hex(x, 1, 1.1, 0.72, C.dark, 0.3);
     hex(x, 1, 1, 0.68, PLANETEN[id].schichten[Number(w[5])][1], 0.3);
-  } else if (istMetall(w)) zeichneWare(x, 'barren', 1, 1, 0.4, heimat(w), 4);
+  } else if (w === 'gestein') for (const [a, b, r, c] of [[0.72, 1.2, 0.5, '#77707f'], [1.32, 1.26, 0.42, '#5e5862'], [1.02, 0.78, 0.46, '#a9a2b1']] as const) hex(x, a, b, r, c, a);
+  else if (istMetall(w)) zeichneWare(x, 'barren', 1, 1, 0.4, heimat(w), 4);
   else if (w in TEILBILDER) TEILBILDER[w as TeilId](x);
   else zeichneWare(x, w, 1, 1, 0.4, id, w === 'rohr' ? 2.8 : 4);
 }
-const postenBild = (w: Zutat) => `<canvas data-posten="${w}"></canvas>`;
+const postenBild = (w: Posten | Zutat) => `<canvas data-posten="${w}"></canvas>`;
 
-const haus = (typ: keyof typeof FIGUREN): Bild => (x, id) => {
-  x.save();
-  if (typ === 'wind') { x.translate(0.6, 1.1); x.scale(0.8, 0.8); }
-  else if (['mine', 'schmelze', 'solar', 'akku'].includes(typ)) { x.translate(0.35, 0.45); x.scale(1.3, 1.3); }
-  else { x.translate(0.12, typ === 'bohrer' ? 0.35 : typ === 'turm' ? 0.6 : 0.18); x.scale(0.88, 0.88); }
-  FIGUREN[typ].male(x, 0.6, 0, id);
-  x.restore();
-};
+const haus = (typ: Exclude<Typ, 'band'>): Bild => (x, id) => { x.drawImage(gebaeudebild(typ, id), 0.08, 0.02, 1.84, 1.84); };
 const maschinenBild = (m: Maschine, id: PlanetId): Bild => {
   if (m === 'band') return (x) => { for (let k = 0; k < 2; k++) { x.save(); x.translate(k, 0.5); maleBand(x, 1, [3], 0.1); x.restore(); } };
   if (m === 'labor') return (x) => {
@@ -82,8 +76,8 @@ export class Forschungsblick {
     const b = baum(f.id), laeuft = f.forscht && finde(f.id, f.forscht.key);
     if (laeuft) this.wahl = [laeuft.r, laeuft.a];
     else if (f.forschung[b[this.wahl[0]]?.[this.wahl[1]]?.key] && this.wahl[0] < ENDLOS) {
-      const r = b.findIndex((reihe, i) => reihe.some((v, a) => !f.forschung[v.key] && !fehlt(f.id, f.forschung, i, a).length));
-      if (r >= 0) this.wahl = [r, b[r].findIndex((v, a) => !f.forschung[v.key] && !fehlt(f.id, f.forschung, r, a).length)];
+      const r = b.findIndex((reihe, i) => reihe.slice(0, this.breit(f)).some((v, a) => !f.forschung[v.key] && !fehlt(f.id, f.forschung, i, a).length));
+      if (r >= 0) this.wahl = [r, b[r].slice(0, this.breit(f)).findIndex((v, a) => !f.forschung[v.key] && !fehlt(f.id, f.forschung, r, a).length)];
     }
     this.takt();
   }
@@ -92,7 +86,7 @@ export class Forschungsblick {
   takt() {
     const f = this.hole();
     if (!f || !this.offen) return;
-    const bild = JSON.stringify([this.reiter, f.id, f.forschung, f.leistung, f.meilen, f.forscht?.key, this.reiter === 'ziele' && MEILENSTEINE.map((m) => m.stand(f)[0])]);
+    const bild = JSON.stringify([this.reiter, f.id, f.hinterDemTor, f.forschung, f.leistung, f.meilen, f.forscht?.key, this.reiter === 'ziele' && MEILENSTEINE.map((m) => m.stand(f)[0])]);
     if (bild !== this.bild) {
       this.bild = bild;
       for (const k of $('tab').querySelectorAll('button')) k.setAttribute('aria-pressed', String(k.dataset.w === this.reiter));
@@ -109,7 +103,9 @@ export class Forschungsblick {
 
   private zeichneBaum(f: Fabrik) {
     const s = PLANETEN[f.id].schichten, w = PLANETEN[f.id].waren, alle = baum(f.id);
-    $('baum').innerHTML = `<div class="aeste">${AESTE.map((a) => `<div>${a}</div>`).join('')}</div>` + REIHEN.map((anzahl, k) => {
+    // Der Ast „Sterne“ erscheint, sobald das Sternentor durchflogen ist.
+    $('baum').style.setProperty('--aeste', String(this.breit(f)));
+    $('baum').innerHTML = `<div class="aeste">${AESTE.slice(0, this.breit(f)).map((a) => `<div>${a}</div>`).join('')}</div>` + REIHEN.map((anzahl, k) => {
       const ab = REIHEN.slice(0, k).reduce((x, y) => x + y, 0);
       const text = k === 0 ? `Kostet nur ${w.barren} und ${w.stoff}.` : k === 3 ? 'Jede Stufe kostet das 1,5-Fache der vorigen. Es gibt kein Ende.' : 'Kostet dazu Gesteinsproben, die dein Kernbohrer aus dieser Schicht holt.';
       return `<section class="schicht" style="--ton:${TON[f.id][k]}"><div class="mitte"><div class="kopf"><h2>${s[k][0]}${k === 3 ? ': endlos' : ''}</h2><p>${text}</p></div>${alle.slice(ab, ab + anzahl).map((_, i) => this.reihe(f, ab + i)).join('')}</div></section>`;
@@ -123,8 +119,9 @@ export class Forschungsblick {
     }
   }
 
+  private breit(f: Fabrik): number { return f.hinterDemTor ? AESTE.length : STERNAST; }
   private reihe(f: Fabrik, r: number) {
-    return `<div class="reihe${r ? '' : ' erste'}">${baum(f.id)[r].map((v, a) => {
+    return `<div class="reihe${r ? '' : ' erste'}">${baum(f.id)[r].slice(0, this.breit(f)).map((v, a) => {
       const n = f.forschung[v.key] ?? 0, laeuft = f.forscht?.key === v.key;
       const k = r >= ENDLOS && n ? 'stufe offen' : n ? 'fertig' : fehlt(f.id, f.forschung, r, a).length ? 'zu' : 'offen';
       const weg = r && f.forschung[baum(f.id)[r - 1][a].key] ? ' weg' : '';
@@ -146,7 +143,7 @@ export class Forschungsblick {
         const k = s < n ? 'fertig' : s === n ? 'offen' : 'zu', p = leistungsPreis(m, s);
         return `<button class="s ${k}${this.stufe[0] === m && this.stufe[1] === s ? ' aktiv' : ''}" data-m="${m}" data-s="${s}" aria-label="${maschinenName(m, id)} Stufe ${r}"><i>${postenBild(p[p.length - 1][0])}</i><span>${k === 'fertig' ? '✓' : r}</span></button>`;
       }).join('')}</div>`).join('')}</div>`;
-    }).join('')}</div></section>`).join('') + `<section class="teile"><div class="mitte"><h2>Bauteile</h2><p>Du baust sie im Teilewerk. Klick es an, um einzustellen, welches Teil es herstellt, und bring die Teile per Band in die Kapsel. Barren anderer Planeten holt es selbst aus dem Lager.</p><ul>${TEIL_IDS.map((t) =>
+    }).join('')}</div></section>`).join('') + `<section class="teile"><div class="mitte"><h2>Bauteile</h2><p>Du baust sie im Teilewerk. Klick es an, um einzustellen, welches Teil es herstellt, und bring die Teile per Band in die Kapsel. Barren anderer Planeten holt es selbst aus dem Lager.</p><ul>${TEIL_IDS.filter((t) => f.hinterDemTor || !STERNTEILE.includes(t)).map((t) =>
       `<li>${postenBild(t)}<div><h3>${TEILE[t].name}</h3><p>${TEILE[t].ab}</p></div><div class="rezept">${rezept(t, id).map(([w, n]) => `<span>${postenBild(w)}${n} ${postenName(w, id, n)}</span>`).join('')}</div></li>`).join('')}</ul></div></section>`;
     for (const c of $('leistung').querySelectorAll<HTMLCanvasElement>('canvas[data-m]')) { const x = c.getContext('2d')!; x.scale(56, 56); maschinenBild(c.dataset.m as Maschine, id)(x, id); }
     for (const b of $('leistung').querySelectorAll<HTMLButtonElement>('.s')) b.onclick = () => { this.stufe = [b.dataset.m as Maschine, +b.dataset.s!]; this.markiere('.s', b); };

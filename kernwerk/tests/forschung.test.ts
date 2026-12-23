@@ -25,10 +25,10 @@ const fluss = (f: Fabrik, breit = 1): [number, number] => {
 };
 
 describe('Forschungsbaum', () => {
-  it.each(PLANET_IDS)('%s: 52 verschiedene Forschungen, jede Voraussetzung liegt davor', (id) => {
+  it.each(PLANET_IDS)('%s: 65 verschiedene Forschungen, jede Voraussetzung liegt davor', (id) => {
     const alle = baum(id).flat();
-    expect(alle.length).toBe(52);
-    expect(new Set(alle.map((f) => f.key)).size).toBe(52);
+    expect(alle.length).toBe(65);
+    expect(new Set(alle.map((f) => f.key)).size).toBe(65);
     baum(id).forEach((reihe, r) => reihe.forEach((f) => { if (f.auch) expect(f.auch[0]).toBeLessThanOrEqual(r); }));
   });
   it.each(PLANET_IDS)('%s: jede Forschung ändert die Werte oder schaltet ein Gebäude frei', (id) => {
@@ -264,12 +264,15 @@ describe('Meilensteine', () => {
     expect(pruefeMeilensteine(f)).toEqual([]);
     for (const v of baum('eis').slice(0, ENDLOS).flat()) f.forschung[v.key] = 1;
     expect(festeErforscht('eis', f.forschung)).toBe(FESTE);
-    f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 300; f.nachtGeschafft = true; f.anderer.kerne = 3; f.anderer.tor = 12; f.lager.formfeder = 50; f.lager.barren = 5000; f.gesammelt = 10;
-    for (let i = 0; i < 160; i++) f.setze(i < 15 ? 'mast' : 'laterne', i % 40, Math.floor(i / 40));
+    f.gebaut.rohr = 1; f.schaechte = new Array(12).fill(60); f.kernZeit = 2000; f.strom.angebot = 1000; f.strom.je.empfaenger = 100; f.nachtGeschafft = true; Object.assign(f.anderer, { kerne: 7, tor: 12, huelle: 18, system: 2, gelandet: 1 }); f.lager.formfeder = 50; f.lager.barren = 5000;
+    f.umgebaut = 150; f.geborgen = f.karte.wracks.map((_, i) => i); f.gesammelt = 5;
+    f.mastWeite = 999; f.setze('mast', 0, 0); f.setze('solar', 1, 0); f.setze('solar', 151, 0); f.setze('mine', 120, 5);
     (f as unknown as { minute: number[] }).minute[0] = 300;
+    f.gesammelt = 10; f.siedler = 100; f.erledigt = 30;
+    for (let i = 0; i < 160; i++) f.setze(i < 15 ? 'mast' : 'laterne', 60 + (i % 40), Math.floor(i / 40));
     pruefeMeilensteine(f);
     expect(Object.keys(f.meilen).length).toBe(MEILENSTEINE.length);
-    expect(MEILENSTEINE.length).toBe(24);
+    expect(MEILENSTEINE.length).toBe(41);
   });
   it('eine Nacht mit genug Strom zählt, eine mit Strommangel nicht', () => {
     for (const mw of [100, 0.1]) {

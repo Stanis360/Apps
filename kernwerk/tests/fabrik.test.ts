@@ -27,8 +27,8 @@ describe('Bauen', () => {
     expect(f.hindernis('mine', 20, 14)).toMatch(/Erz/);
     expect(f.hindernis('geo', 20, 14)).toMatch(/Spalte/);
     expect(f.hindernis('zelle', 20, 14)).toMatch(/nicht/);
-    expect(f.hindernis('band', -1, 3)).toMatch(/Karte/);
-    expect(f.hindernis('montage', 43, 3)).toMatch(/Karte/);
+    expect(f.hindernis('band', 3, -21)).toMatch(/Karte/);
+    expect(f.hindernis('montage', 3, 47)).toMatch(/Karte/);
     expect(f.hindernis('band', ...f.karte.kapsel)).toMatch(/steht/);
     f.lager.barren = 5;
     expect(f.hindernis('wind', 20, 14)).toBe('Dir fehlen 3 Barren.');

@@ -1,17 +1,22 @@
-import { GEBAEUDE, PLANETEN, ROHRE, TEILE, istProbe } from './daten';
+import { AUFTRAEGE_MAX } from './auftraege';
+import { BEWOHNER, GEBAEUDE, PLANETEN, ROHRE, TEILE, istProbe } from './daten';
 import type { PlanetId, Ware } from './daten';
-import { Fabrik, POSTEN, felder } from './fabrik';
+import { BETON, Fabrik, PLANIERT, POSTEN, bautTeile, felder } from './fabrik';
 import type { Gebaeude, Richtung } from './fabrik';
 import { ENDLOS, MASCHINEN_IDS, STUFEN, finde } from './forschung';
-import { drin } from './karte';
-import { Reise, TOR_ABSCHNITTE, liesOrt } from './reise';
+import { BREITE, HOEHE, drin } from './karte';
+import { Reise, liesOrt } from './reise';
 
 const VERSION = 1;
+
+/** Nummern aller Felder, die der Spieler so umgebaut hat. */
+const umgebaut = (f: Fabrik, was: number): number[] => { const n: number[] = []; f.umbau.forEach((u, i) => { if (u === was) n.push(i); }); return n; };
 
 export function packe(f: Fabrik): string {
   return JSON.stringify({
     version: VERSION, masten: true, id: f.id, system: f.system, lager: f.lager, tiefe: f.tiefe, schaechte: f.schaechte, zeit: f.zeit, kernZeit: f.kernZeit, gebaut: f.gebaut, geliefert: f.geliefert,
-    forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss, gesammelt: f.gesammelt,
+    forschung: f.forschung, leistung: f.leistung, forscht: f.forscht, meilen: f.meilen, ladung: f.ladung, windGebaut: f.windGebaut, glut: f.glut, nachtGeschafft: f.nachtGeschafft, ueberschuss: f.ueberschuss,
+    planiert: umgebaut(f, PLANIERT), beton: umgebaut(f, BETON), umgebaut: f.umgebaut, geborgen: f.geborgen, meteore: f.meteore, gesammelt: f.gesammelt, auftraege: f.auftraege, erledigt: f.erledigt,
     gebaeude: f.gebaeude.filter((g) => g.typ !== 'kapsel').map((g) => ({
       typ: g.typ, x: g.x, y: g.y, richtung: g.richtung, waren: g.waren, eingang: g.eingang, ausgang: g.ausgang, fortschritt: g.fortschritt, laeuft: g.laeuft, arbeitet: g.typ === 'frachter' && g.arbeitet ? true : undefined,
       wahl: g.wahl, rolle: g.rolle, menge: g.menge, schacht: g.schacht, ladung: g.ladung, flug: g.flug, ziel: g.ziel,
@@ -47,12 +52,20 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
     f.glut = d.glut === true && f.w.gluthalten;
     f.nachtGeschafft = d.nachtGeschafft === true;
     f.ueberschuss = istZahl(d.ueberschuss) ? d.ueberschuss : 0;
-    f.gesammelt = istZahl(d.gesammelt) ? d.gesammelt : 0;
     f.zeit = d.zeit;
     for (const k of ['barren', 'stoff', 'rohr'] as const) f.gebaut[k] = istZahl(d.gebaut?.[k]) ? d.gebaut[k] : 0;
     for (const k of ['barren', 'stoff'] as const) f.geliefert[k] = istZahl(d.geliefert?.[k]) ? d.geliefert[k] : 0;
+    for (const [liste, was] of [[d.planiert, PLANIERT], [d.beton, BETON]] as const)
+      for (const n of Array.isArray(liste) ? liste : []) if (Number.isInteger(n) && n >= 0 && n < BREITE * HOEHE) f.umbau[n] = was;
+    f.umgebaut = istZahl(d.umgebaut) ? d.umgebaut : 0;
+    f.gesammelt = istZahl(d.gesammelt) ? d.gesammelt : 0;
+    f.erledigt = istZahl(d.erledigt) ? d.erledigt : 0;
+    const istPosten = (p: unknown) => (POSTEN as unknown[]).includes(p);
+    if (Array.isArray(d.auftraege)) f.auftraege = d.auftraege.filter((a: Record<string, unknown>) => a && istPosten(a.was) && [a.nr, a.menge, a.bis].every(istZahl) && Object.entries(a.lohn ?? {}).every(([p, n]) => istPosten(p) && istZahl(n))).slice(0, AUFTRAEGE_MAX);
+    if (Array.isArray(d.geborgen)) f.geborgen = d.geborgen.filter((n: unknown) => Number.isInteger(n) && !!f.karte.wracks[n as number]);
+    if (Array.isArray(d.meteore)) f.meteore = d.meteore.filter((m: Record<string, unknown>) => m && Number.isInteger(m.x) && Number.isInteger(m.y) && drin(m.x as number, m.y as number) && istZahl(m.seit)).map(({ x, y, seit }: { x: number; y: number; seit: number }) => ({ x, y, seit }));
     for (const e of d.gebaeude as Partial<Gebaeude>[]) {
-      if (!e.typ || !Object.hasOwn(GEBAEUDE, e.typ) || e.typ === 'kapsel' || !Number.isInteger(e.x) || !Number.isInteger(e.y) || !istRichtung(e.richtung)) return null;
+      if (!e.typ || !Object.hasOwn(GEBAEUDE, e.typ) || e.typ === 'kapsel' || !Number.isInteger(e.x) || e.x! < 0 || e.x! >= BREITE || !Number.isInteger(e.y) || !istRichtung(e.richtung)) return null;
       if (!felder(e.typ, e.x!, e.y!).every(([a, b]) => drin(a, b) && !f.bei(a, b))) return null;
       if (e.typ === 'mine' && !f.sorte('mine', e.x!, e.y!)) return null;
       if (!f.gibtEs(e.typ)) return null;
@@ -63,14 +76,14 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
       g.fortschritt = istZahl(e.fortschritt) ? e.fortschritt : 0;
       g.laeuft = istWare(e.laeuft) ? e.laeuft : undefined;
       if (e.typ === 'frachter') g.arbeitet = e.arbeitet === true;
-      if (e.typ === 'teilewerk' ? typeof e.wahl === 'string' && Object.hasOwn(TEILE, e.wahl) : e.typ === 'bohrer' ? typeof e.wahl === 'string' && istProbe(e.wahl) : istWare(e.wahl)) g.wahl = e.wahl;
+      if (bautTeile(e.typ) ? typeof e.wahl === 'string' && Object.hasOwn(TEILE, e.wahl) : e.typ === 'bohrer' ? typeof e.wahl === 'string' && istProbe(e.wahl) : istWare(e.wahl)) g.wahl = e.wahl;
       if (e.rolle === 'ein' || e.rolle === 'aus') g.rolle = e.rolle;
       if (typeof e.ziel === 'string') g.ziel = e.ziel;
-      if (istZahl(e.menge)) g.menge = e.menge;
+      if (istZahl(e.menge)) g.menge = e.typ === 'kuppel' ? Math.min(BEWOHNER, e.menge) : e.menge;
       if (e.typ === 'akku' && istZahl(e.ladung)) g.ladung = e.ladung;
       if (e.typ === 'bohrer' && istZahl(e.schacht) && e.schacht < f.schaechte.length && !f.gebaeude.some((o) => o !== g && o.schacht === e.schacht)) g.schacht = e.schacht;
       const fl = e.flug;
-      if (e.typ === 'station' && fl && istWare(fl.ware) && [fl.x, fl.y, fl.menge, fl.t, fl.dauer].every(istZahl)) g.flug = { ...fl, da: fl.da === true };
+      if (e.typ === 'station' && fl && istWare(fl.ware) && [fl.x, fl.menge, fl.t, fl.dauer].every(istZahl) && Number.isInteger(fl.y)) g.flug = { ...fl, da: fl.da === true };
     }
     f.windGebaut = d.windGebaut === true || f.anzahl('wind') > 0;
     // Früher lag aller Strom in einem Topf. Solche Fabriken bekommen ihre Masten geschenkt.
@@ -91,7 +104,7 @@ const REISE = 'kernwerk.reise';
 export function speichere(r: Reise): boolean {
   try {
     for (const f of r.fabriken) localStorage.setItem(`kernwerk.${f.ort}`, packe(f));
-    localStorage.setItem(REISE, JSON.stringify({ version: VERSION, system: r.system, tor: r.tor, aktiv: r.aktiv.ort, orte: r.fabriken.map((f) => f.ort) }));
+    localStorage.setItem(REISE, JSON.stringify({ version: VERSION, system: r.system, tor: r.tor, geladen: r.geladen, aktiv: r.aktiv.ort, orte: r.fabriken.map((f) => f.ort) }));
     return true;
   } catch { return false; }
 }
@@ -107,7 +120,8 @@ export function lade(): Reise | null {
     const aktiv = fabriken.find((f) => f.ort === d?.aktiv) ?? fabriken.reduce((a, b) => (b.zeit > a.zeit ? b : a));
     const r = new Reise(aktiv, fabriken.filter((f) => f !== aktiv));
     r.system = Math.max(...fabriken.map((f) => f.system), Number.isInteger(d?.system) ? d.system : 1);
-    r.tor = Number.isInteger(d?.tor) ? Math.min(TOR_ABSCHNITTE, Math.max(0, d.tor)) : 0;
+    r.tor = Number.isInteger(d?.tor) ? Math.min(r.abschnitte, Math.max(0, d.tor)) : 0;
+    r.geladen = istZahl(d?.geladen) ? Math.min(d.geladen, r.huellPreis.menge - 1) : 0;
     r.gleicheAb();
     return r;
   } catch { return null; }

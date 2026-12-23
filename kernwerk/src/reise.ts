@@ -1,4 +1,4 @@
-import { PLANETEN, PLANET_IDS, TEILE, postenName, planetName } from './daten';
+import { HUELLWELTEN, PLANETEN, PLANET_IDS, TEILE, TORWELTEN, postenName, planetName } from './daten';
 import type { PlanetId, Posten, TeilId, Ware } from './daten';
 import { Fabrik } from './fabrik';
 import { finde, forschungsKosten, giltUeberall } from './forschung';
@@ -11,6 +11,15 @@ export const TORTEILE: { teil: TeilId; aus: [PlanetId, PlanetId]; wozu: string }
   { teil: 'grosszelle', aus: ['salz', 'eis'], wozu: 'Für Akkus und Kraftwerke' },
 ];
 export const TOR_ABSCHNITTE = 12;
+/** Aus diesen Teilen besteht die Sternenhülle, je sechs Abschnitte lang. */
+export const HUELLTEILE: typeof TORTEILE = [
+  { teil: 'lichtsegel', aus: ['pilz', 'kristall'], wozu: 'Für die ersten Abschnitte der Sternenhülle' },
+  { teil: 'blitzkern', aus: ['sturm', 'kristall'], wozu: 'Für die mittleren Abschnitte der Sternenhülle' },
+  { teil: 'quantenkern', aus: ['ruinen', 'sturm'], wozu: 'Für die letzten Abschnitte der Sternenhülle' },
+];
+export const HUELL_ABSCHNITTE = 18;
+/** Was das neueste Sonnensystem vom Spieler verlangt. */
+export type Ziel = 'tor' | 'huelle';
 /** Die anderen Planeten rechnen mit halb so vielen, doppelt so langen Schritten. */
 const FERN = 2;
 
@@ -18,9 +27,11 @@ const FERN = 2;
 export class Reise {
   fabriken: Fabrik[];
   aktiv: Fabrik;
-  /** Neuestes Sonnensystem und fertige Abschnitte seines Sternentors. */
+  /** Neuestes Sonnensystem und fertige Abschnitte seines Sternentors oder seiner Sternenhülle. */
   system = 1;
   tor = 0;
+  /** Teile, die im laufenden Abschnitt der Sternenhülle schon angekommen sind. */
+  geladen = 0;
   private takte = 0;
   private boniText = '';
 
@@ -35,6 +46,16 @@ export class Reise {
   auf(id: PlanetId, system = this.system): Fabrik | undefined { return this.fabriken.find((f) => f.id === id && f.system === system); }
   hatKern(id: PlanetId, system = this.system): boolean { return (this.auf(id, system)?.kernZeit ?? null) !== null; }
 
+  /** Tor- und Hüllsysteme wechseln sich ab. In älteren Spielständen kamen hinter dem Tor noch einmal dieselben Planeten. */
+  zielVon(system: number): Ziel {
+    const da = this.fabriken.find((f) => f.system === system);
+    if (da) return TORWELTEN.includes(da.id) ? 'tor' : 'huelle';
+    return system > 1 && this.zielVon(system - 1) === 'tor' ? 'huelle' : 'tor';
+  }
+  get ziel(): Ziel { return this.zielVon(this.system); }
+  planeten(system = this.system): PlanetId[] { return this.zielVon(system) === 'tor' ? TORWELTEN : HUELLWELTEN; }
+  get abschnitte(): number { return this.ziel === 'tor' ? TOR_ABSCHNITTE : HUELL_ABSCHNITTE; }
+
   schritt(dt: number): void {
     this.aktiv.schritt(dt);
     if (++this.takte % FERN) return;
@@ -46,6 +67,11 @@ export class Reise {
   /** Verteilt Boni, Funkstrom, Fracht und neue Forschung auf alle Planeten. */
   gleicheAb(): void {
     const { fabriken } = this;
+    for (const f of fabriken) if (f.geschossen) this.trifft(f.geschossen, f);
+    const fertig = { tor: 0, huelle: 0 };
+    for (let s = 1; s < this.system; s++) { const z = this.zielVon(s); fertig[z] += z === 'tor' ? TOR_ABSCHNITTE : HUELL_ABSCHNITTE; }
+    fertig[this.ziel] += this.tor;
+    const gelandet = fabriken.filter((f) => f.system === this.system).length, grund = this.huellHindernis();
     const boni: Boni = {};
     let kerne = 0, funk = 0;
     for (const f of fabriken) {
@@ -62,7 +88,9 @@ export class Reise {
         f.neueWerte();
       }
       f.anderer.kerne = kerne - (f.kernZeit === null ? 0 : 1);
-      f.anderer.tor = (this.system - 1) * TOR_ABSCHNITTE + this.tor;
+      Object.assign(f.anderer, fertig, { system: this.system, gelandet, stand: this.tor });
+      f.anderer.grund = f.system === this.system ? grund ?? '' : 'Die Sternenhülle entsteht um eine andere Sonne. Bau das Katapult im neuesten Sonnensystem.';
+      f.anderer.bedarf = f.anderer.grund ? null : this.huellPreis.teil;
       // Jeder gibt seinen Überschuss zu gleichen Teilen an alle anderen ab.
       f.anderer.funk = fabriken.length > 1 ? (funk - f.ueberschuss) / (fabriken.length - 1) : 0;
       for (const { ziel, ladung } of f.versandt.splice(0)) this.liefere(f, this.suche(ziel) ?? f, ladung);
@@ -107,6 +135,7 @@ export class Reise {
     return null;
   }
   flugHindernis(id: PlanetId): string | null {
+    if (!this.planeten().includes(id)) return 'Dieser Planet liegt in einem anderen Sonnensystem';
     if (this.auf(id)) return 'Hier bist du schon gelandet';
     if (this.angekommen) return null;
     const offen = this.fabriken.find((f) => f.system === this.system && f.kernZeit === null);
@@ -140,6 +169,7 @@ export class Reise {
   vorrat(p: Posten): number { return this.fabriken.reduce((n, f) => n + f.lager[p], 0); }
   get kernStrom(): number { return this.fabriken.reduce((n, f) => n + f.kernStrom, 0); }
   torHindernis(): string | null {
+    if (this.ziel !== 'tor') return 'Hier entsteht eine Sternenhülle';
     if (this.tor >= TOR_ABSCHNITTE) return 'Das Sternentor ist fertig';
     const p = this.torPreis, kern = p.aus.find((id) => !this.hatKern(id));
     if (kern) return `Erreiche zuerst den Kern vom ${planetName(kern, this.system, 'en')}`;
@@ -161,11 +191,36 @@ export class Reise {
     this.gleicheAb();
     return true;
   }
-  /** Fliegt durch das fertige Tor. Alle alten Planeten und Boni bleiben. */
+  // ---------- Sternenhülle ----------
+  get huellPreis(): { teil: TeilId; aus: [PlanetId, PlanetId]; menge: number } {
+    const n = Math.min(this.tor, HUELL_ABSCHNITTE - 1), { teil, aus } = HUELLTEILE[Math.floor(n / 6)];
+    return { teil, aus, menge: Math.round((20 + 10 * n) * Math.max(1, this.system / 2)) };
+  }
+  /** Grund, warum die Sternenhülle gerade keine Teile aufnimmt, oder null. */
+  huellHindernis(): string | null {
+    if (this.ziel !== 'huelle') return 'Eine Sternenhülle entsteht erst hinter dem Sternentor.';
+    if (this.tor >= HUELL_ABSCHNITTE) return 'Die Sternenhülle ist fertig. Flieg auf der Sternenkarte zum nächsten Stern.';
+    const kern = this.huellPreis.aus.find((id) => !this.hatKern(id));
+    return kern ? `Erreiche zuerst den Kern vom ${planetName(kern, this.system, 'en')}.` : null;
+  }
+  /** Verbaut verschossene Teile. Was über einen Abschnitt hinausgeht, zählt für den nächsten mit demselben Teil. */
+  private trifft(n: number, von: Fabrik): void {
+    von.geschossen = 0;
+    if (this.huellHindernis()) return;
+    this.geladen += n;
+    while (this.tor < HUELL_ABSCHNITTE && this.geladen >= this.huellPreis.menge) {
+      const { teil, menge } = this.huellPreis;
+      this.geladen -= menge;
+      this.tor++;
+      if (this.tor >= HUELL_ABSCHNITTE || this.huellPreis.teil !== teil) { von.lager[teil] += this.geladen; this.geladen = 0; }
+    }
+  }
+
+  /** Fliegt durch das fertige Tor oder mit der Kraft der fertigen Hülle weiter. Alle alten Planeten und Boni bleiben. */
   durchsTor(): boolean {
-    if (this.tor < TOR_ABSCHNITTE) return false;
+    if (this.tor < this.abschnitte) return false;
     this.system++;
-    this.tor = 0;
+    this.tor = this.geladen = 0;
     this.gleicheAb();
     return true;
   }

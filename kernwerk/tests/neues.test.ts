@@ -1,7 +1,6 @@
-import { AB_TIEFE, MAST_WEITE, METEOR, TAG_SEKUNDEN } from '../src/daten';
+import { AB_TIEFE, MAST_WEITE, TAG_SEKUNDEN } from '../src/daten';
 import type { PlanetId } from '../src/daten';
 import { Fabrik } from '../src/fabrik';
-import { entpacke, packe } from '../src/speicher';
 import { laufe, mast, reich } from './hilfe';
 
 const tief = (id: PlanetId = 'eis') => { const f = reich(new Fabrik(id)); f.tiefe = 30; return f; };
@@ -51,40 +50,15 @@ describe('Taktgeber', () => {
   });
 });
 
-describe('Meteoriten', () => {
-  it('schlagen ein, bringen beim Einsammeln etwas und verschwinden sonst wieder', () => {
-    const f = new Fabrik('eis');
-    laufe(f, METEOR.alle + 1);
-    const m = f.meteor!;
-    expect(f.sammle(m.x, m.y)).toBeNull();
-    laufe(f, METEOR.flug);
-    const vorher = f.lager[m.posten];
-    expect(f.sammle(m.x, m.y)).toBe(m);
-    expect(f.lager[m.posten]).toBe(vorher + m.menge);
-    expect([f.gesammelt, f.meteor]).toEqual([1, null]);
-    expect(entpacke(packe(f), 'eis')!.gesammelt).toBe(1);
-    laufe(f, METEOR.alle);
-    expect(f.meteor).not.toBeNull();
-    laufe(f, METEOR.flug + METEOR.liegt);
-    expect(f.meteor).toBeNull();
-  });
-  it('wer darauf baut, sammelt ihn ein', () => {
-    const f = reich(new Fabrik('salz'));
-    laufe(f, METEOR.alle + METEOR.flug + 1);
-    f.baue('laterne', f.meteor!.x, f.meteor!.y);
-    expect([f.gesammelt, f.meteor]).toEqual([1, null]);
-  });
-});
-
-it('jeder Planet hat jeden zweiten Nachmittag sein Unwetter', () => {
-  for (const [id, mw] of [['eis', 1], ['lava', 0.5], ['wueste', 0.5], ['salz', 1.5]] as [PlanetId, number][]) {
+it('die Planeten haben jeden zweiten Nachmittag ihr Unwetter', () => {
+  for (const [id, mw] of [['eis', 1], ['lava', 0.5], ['wueste', 0.5], ['salz', 1.5], ['pilz', 1], ['ruinen', 1]] as [PlanetId, number][]) {
     const f = mast(reich(new Fabrik(id)));
     f.baue('wind', 20, 10);
     f.zeit = TAG_SEKUNDEN * (1.67 - 0.35);
     f.schritt(0.01);
-    expect([id, f.unwetter, f.strom.angebot]).toEqual([id, 1, mw]);
+    expect([id, f.sturm, f.strom.angebot]).toEqual([id, 1, mw]);
     f.zeit += TAG_SEKUNDEN;
-    expect(f.unwetter).toBe(0);
+    expect(f.sturm).toBe(0);
   }
 });
 
