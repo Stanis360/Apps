@@ -1,0 +1,266 @@
+{
+  "order": 4,
+  "min_tier": 2,
+  "danger": 2.1,
+  "color": "#2fc7c0",
+  "relic": "zeitriss:relic_sea",
+  "echoes": [
+    "minecraft:drowned"
+  ],
+  "entries": [
+    {
+      "blocks": [
+        "minecraft:stone"
+      ],
+      "weight": 5,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate"
+      ],
+      "weight": 5,
+      "depth": 40,
+      "filler": true
+    },
+    {
+      "items": [
+        "minecraft:sand"
+      ],
+      "weight": 5,
+      "count": 2,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:smooth_basalt"
+      ],
+      "weight": 3,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:calcite"
+      ],
+      "weight": 3,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:dripstone_block"
+      ],
+      "weight": 2,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:prismarine"
+      ],
+      "weight": 4
+    },
+    {
+      "blocks": [
+        "minecraft:sea_lantern"
+      ],
+      "weight": 2,
+      "depth": 20
+    },
+    {
+      "blocks": [
+        "#c:ores/osmium"
+      ],
+      "weight": 7
+    },
+    {
+      "blocks": [
+        "#c:ores/fluorite"
+      ],
+      "weight": 6,
+      "depth": 20
+    },
+    {
+      "blocks": [
+        "minecraft:amethyst_block"
+      ],
+      "weight": 4,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "ae2:quartz_block"
+      ],
+      "weight": 5,
+      "depth": 20
+    },
+    {
+      "blocks": [
+        "ae2:sky_stone_block"
+      ],
+      "weight": 3,
+      "depth": 40
+    },
+    {
+      "blocks": [
+        "minecraft:diamond_ore"
+      ],
+      "weight": 3,
+      "depth": 60
+    },
+    {
+      "blocks": [
+        "minecraft:emerald_ore"
+      ],
+      "weight": 2.5,
+      "depth": 50
+    },
+    {
+      "blocks": [
+        "#c:ores/uranium"
+      ],
+      "weight": 4,
+      "depth": 40
+    },
+    {
+      "blocks": [
+        "#c:ores/sapphire"
+      ],
+      "weight": 2.5,
+      "depth": 40
+    },
+    {
+      "blocks": [
+        "#c:ores/peridot"
+      ],
+      "weight": 2.5,
+      "depth": 40
+    },
+    {
+      "blocks": [
+        "#c:ores/ruby"
+      ],
+      "weight": 2,
+      "depth": 60
+    },
+    {
+      "blocks": [
+        "minecraft:copper_ore"
+      ],
+      "weight": 4
+    },
+    {
+      "blocks": [
+        "minecraft:lapis_ore"
+      ],
+      "weight": 4
+    },
+    {
+      "blocks": [
+        "#c:ores/lead"
+      ],
+      "weight": 3
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_blue"
+      ],
+      "weight": 1,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_green"
+      ],
+      "weight": 1,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_red"
+      ],
+      "weight": 1,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_light"
+      ],
+      "weight": 1,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_dark"
+      ],
+      "weight": 1,
+      "depth": 30
+    },
+    {
+      "items": [
+        "minecraft:kelp"
+      ],
+      "weight": 0.6
+    },
+    {
+      "items": [
+        "minecraft:sea_pickle"
+      ],
+      "weight": 0.5
+    },
+    {
+      "items": [
+        "minecraft:sponge"
+      ],
+      "weight": 0.3,
+      "depth": 40
+    },
+    {
+      "items": [
+        "minecraft:ink_sac"
+      ],
+      "weight": 0.8
+    },
+    {
+      "items": [
+        "minecraft:glow_ink_sac"
+      ],
+      "weight": 0.5,
+      "depth": 40
+    },
+    {
+      "items": [
+        "minecraft:nautilus_shell"
+      ],
+      "weight": 0.3,
+      "depth": 60
+    },
+    {
+      "items": [
+        "minecraft:turtle_scute"
+      ],
+      "weight": 0.15,
+      "depth": 60
+    },
+    {
+      "items": [
+        "minecraft:heart_of_the_sea"
+      ],
+      "weight": 0.05,
+      "depth": 110
+    },
+    {
+      "items": [
+        "minecraft:string"
+      ],
+      "weight": 0.6
+    },
+    {
+      "items": [
+        "minecraft:lily_pad"
+      ],
+      "weight": 0.3
+    }
+  ]
+}

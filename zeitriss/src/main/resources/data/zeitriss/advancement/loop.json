@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:loop_spool"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.loop"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.loop.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:frame"
+}

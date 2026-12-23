@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GLG",
+    "XFX",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "X": {
+      "item": "zeitriss:relic_sea"
+    },
+    "F": {
+      "item": "zeitriss:frame_tier_2"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "result": {
+    "id": "zeitriss:frame_tier_3",
+    "count": 1
+  }
+}

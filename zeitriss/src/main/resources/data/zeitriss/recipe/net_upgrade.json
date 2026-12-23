@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "CXC",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "X": {
+      "item": "zeitriss:relic_ice"
+    }
+  },
+  "result": {
+    "id": "zeitriss:net_upgrade",
+    "count": 1
+  }
+}

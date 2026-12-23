@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SQS",
+    "GMG",
+    "IGI"
+  ],
+  "key": {
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "M": {
+      "item": "zeitriss:stabilizer_mk1"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "zeitriss:stabilizer_mk2",
+    "count": 1
+  }
+}

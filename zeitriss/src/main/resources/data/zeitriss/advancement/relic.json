@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:relic_green"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.relic"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.relic.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:first_harvest"
+}

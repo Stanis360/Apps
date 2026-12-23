@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:clockwork"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.clockwork"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.clockwork.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:relic"
+}

@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Zeitriss-Mine** (`zeitriss/`): Minecraft-Mod (NeoForge 1.21.1), holt Rohstoffe aus Rissen in die Vergangenheit.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 
