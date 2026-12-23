@@ -123,7 +123,9 @@ public final class CatcherScreen extends AbstractContainerScreen<CatcherMenu> {
             int filled = (int) ((width - 2) * value);
             g.fillGradient(x + 1, y + 1, x + 1 + filled, y + height - 1, 0xFF7E5BD6, 0xFF4B2F96);
             int handle = x + 1 + (int) ((width - 5) * value);
-            g.fill(handle, y + 1, handle + 3, y + height - 1, TITLE);
+            // Der Griff bleibt oben und unten, damit die Zahl lesbar ist.
+            g.fill(handle, y + 1, handle + 3, y + 3, TITLE);
+            g.fill(handle, y + height - 3, handle + 3, y + height - 1, TITLE);
             g.drawCenteredString(font, getMessage(), x + width / 2, y + 3, TEXT);
         }
 

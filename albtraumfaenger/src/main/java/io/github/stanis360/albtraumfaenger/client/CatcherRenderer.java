@@ -30,7 +30,7 @@ final class CatcherRenderer implements BlockEntityRenderer<CatcherBlockEntity> {
         float time = level == null ? 0 : level.getGameTime() % 240000 + partialTick;
         Nightmare dream = catcher.dream();
         List<Fear> fears = dream != null ? dream.fears() : catcher.fears();
-        Pen pen = new Pen(pose, buffers, LightTexture.pack(Math.max(13, LightTexture.block(light)), LightTexture.sky(light)));
+        Pen pen = new Pen(pose, buffers, LightTexture.pack(Math.max(ShaderPacks.active() ? NightmareRenderer.SHADER_LIGHT : 13, LightTexture.block(light)), LightTexture.sky(light)));
         pen.push();
         pen.move(0.5f, CatcherBlockEntity.ringHeight(tier) + 0.05f * Mth.sin(time * 0.04f), 0.5f);
         pen.turnY(-catcher.facing().toYRot());
@@ -45,7 +45,7 @@ final class CatcherRenderer implements BlockEntityRenderer<CatcherBlockEntity> {
         float thick = 0.1f + radius * 0.045f;
         int mood = fears.isEmpty() ? 0x6A55C8 : fears.getFirst().color;
         // Im Reifen ist immer Nacht, so leuchtet das Netz auch am hellen Tag.
-        pen.pane(-0.2f * radius, radius, Pen.argb(0.5f, Pen.mix(mood, 0x140C30, 0.6f)), Pen.argb(0.78f, 0x140C30));
+        pen.pane(-0.2f * radius, radius, Pen.argb(0.62f, Pen.mix(mood, 0x140C30, 0.6f)), Pen.argb(0.85f, 0x140C30));
         ring(pen, tier, radius, thick);
         web(pen, tier, radius - thick * 0.6f, fears, time, caught);
         feathers(pen, tier, radius, fears, time);

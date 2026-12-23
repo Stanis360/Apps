@@ -13,13 +13,15 @@ import net.minecraft.util.Mth;
 final class NightmareRenderer extends EntityRenderer<NightmareEntity> {
     /** Wesen aus Träumen sind nie ganz dunkel. */
     private static final int DREAM_LIGHT = 12;
+    /** Shader färben helles Blocklicht wie Fackelschein, darum dort weniger davon. */
+    static final int SHADER_LIGHT = 8;
 
     NightmareRenderer(EntityRendererProvider.Context context) {
         super(context);
     }
 
     static int dreamLight(int light) {
-        return LightTexture.pack(Math.max(DREAM_LIGHT, LightTexture.block(light)), LightTexture.sky(light));
+        return LightTexture.pack(Math.max(ShaderPacks.active() ? SHADER_LIGHT : DREAM_LIGHT, LightTexture.block(light)), LightTexture.sky(light));
     }
 
     @Override
