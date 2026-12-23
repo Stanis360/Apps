@@ -76,7 +76,7 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 .platz.arm > canvas { opacity: .45; }
 .platz.zu > canvas { filter: grayscale(1); opacity: .3; }
 .platz.zu small span { display: none; }
-.platz.zu small::after { content: "Bauplan?"; color: var(--matt); font-size: 13px; }
+.platz.zu small::after { content: "Plan?"; color: var(--matt); font-size: 13px; }
 .platz.hat { background: rgba(38, 92, 72, .92); }
 .platz .besser { display: none; }
 .platz.hat .besser { display: flex; }
@@ -209,6 +209,17 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #wahl { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; background: rgba(8, 32, 42, .82); text-align: center; animation: rein .25s ease-out; }
 #wahl h2 { margin: 0; font: 900 clamp(44px, 8vh, 70px)/.95 "Londrina Solid", Figtree, sans-serif; }
 #wahl p { margin: 0 0 10px; font-size: 18px; }
+/* Nachtbewertung: Kreuzfahrtstempel mit drei Sternen */
+.sterne ul { display: flex; justify-content: center; gap: 34px; margin: 0; padding: 0; list-style: none; }
+.sterne li { width: 150px; color: #9db9bd; font-size: 14px; line-height: 1.25; }
+.sterne li::before { content: ""; display: block; width: 46px; height: 46px; margin: 0 auto 6px; background: #2b5560; clip-path: polygon(50% 2%, 63% 35%, 98% 38%, 71% 60%, 80% 95%, 50% 76%, 20% 95%, 29% 60%, 2% 38%, 37% 35%); }
+.sterne li.da { color: #fff3d6; }
+.sterne li.da::before { background: linear-gradient(#ffe27a, #ffb63d); animation: stern .45s cubic-bezier(.2, 1.5, .5, 1) backwards; }
+.sterne li:nth-child(2)::before { animation-delay: .18s; }
+.sterne li:nth-child(3)::before { animation-delay: .36s; }
+.sterne p, #wahl .sterne p { margin: 8px 0 0; color: #ffd977; font-weight: 700; font-size: 16px; }
+@keyframes stern { from { transform: scale(0) rotate(-70deg); } }
+@media (max-height: 740px) { .sterne li::before { width: 30px; height: 30px; margin-bottom: 3px; } #wahl .sterne p { display: none; } }
 .karten { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 .karten button { position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; width: 236px; padding: 20px 18px 18px; border-radius: 14px; background: #fbf1da; color: #2b3238; box-shadow: 0 8px 22px rgba(4, 18, 26, .5); transition: translate .15s; }

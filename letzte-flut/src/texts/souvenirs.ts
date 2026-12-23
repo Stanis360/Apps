@@ -1,3 +1,4 @@
+import type { StarId } from '../logic/rating';
 import type { PerkId } from '../logic/perks';
 
 /** Name, Wirkung und der Kommentar des Reiseveranstalters. */
@@ -25,6 +26,9 @@ export const PERK_TEXT: Record<PerkId, { name: string; text: string; joke: strin
   snorkel: { name: 'Schnorchelset', text: 'Beim Tauchen reicht die Luft doppelt so lang, und Waten bremst dich nicht.', joke: 'Vorbesitzer unbekannt.' },
   shell: { name: 'Glücksmuschel', text: 'Besiegte Angreifer lassen öfter Essen fallen.', joke: 'Man hört darin die Kasse rauschen.' },
 };
+/** Nachtbewertung am Morgen. */
+export const NIGHT_STARS: Record<StarId, string> = { calm: 'Höchstens 2 Treffer kassiert', tidy: 'Kein Bauwerk verloren', empty: 'Alle Angreifer heimgeschickt' };
+export const NIGHT_GRADE = ['Null Sterne. Das Kissen lag wohl falsch.', 'Ein Stern. Sauber, aber laut.', 'Zwei Sterne. Gern wieder, mit Helm.', 'Drei Sterne! Das Hotel hat selbst nur einen.'];
 export const OFFER = {
   title: 'Wähle ein Souvenir',
   morning: 'Eine Nacht geschafft! Ebbe & Flott schenkt dir eine Kleinigkeit.',

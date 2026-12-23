@@ -128,6 +128,7 @@ export class Sound {
         case 'swing': if (e.finisher) { this.puff(900, 0.18, 0.4); this.tone(180, 520, 0.14, 'triangle', 0.25); } else this.puff(1500, 0.08, 0.07); break;
         case 'dash': this.puff(1900, 0.2, 0.28); break;
         case 'shoot': this.tone(260, 90, 0.12, 'triangle', 0.35); this.puff(700, 0.09, 0.3); break;
+        case 'ball': if (e.what !== 'near') { const f = e.what === 'wall' ? 210 : 300 + Math.min(8, e.hits) * 45; this.tone(f, f * 1.7, 0.1, 'sine', 0.38); this.puff(520, 0.05, 0.3); } break;
         case 'taxi': if (e.what === 'ram') { this.tone(392, 392, 0.09, 'square', 0.12); this.tone(311, 311, 0.14, 'square', 0.12, 0.1); this.tone(130, 60, 0.18, 'sine', 0.4); } else if (e.what !== 'here') (e.what === 'board' ? [392, 494, 392, 494] : [494, 392]).forEach((f, i) => this.tone(f, f, 0.12, 'square', 0.12, i * 0.13)); break;
         case 'boss': [98, 93, 87, 65].forEach((f, i) => this.tone(f, f * 0.96, 0.9, 'sawtooth', 0.2, i * 0.34)); break;
         case 'dodge': this.tone(660, 1320, 0.22, 'sine', 0.3); this.tone(990, 1980, 0.3, 'sine', 0.14, 0.05); break;

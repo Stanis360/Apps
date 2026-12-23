@@ -1,3 +1,5 @@
+import type { Ball } from './ball';
+import type { StarId } from './rating';
 import type { Ride } from './taxi';
 import type { Flotsam, Shark } from './surf';
 import { placeSights, type SightId } from './sights';
@@ -33,7 +35,7 @@ export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'herm
 export type PestKind = 'guide' | 'towel' | 'lotion' | 'twin';
 export interface Crab {
   /** Zuletzt vom Krabbentaxi umgerannt. */
-  rammed?: number; id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
+  balled?: number; rammed?: number; id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number; rage?: boolean;
   /** Vom Grillspieß in Brand gesetzt, bis wann. */
@@ -168,6 +170,10 @@ export interface Game {
   pests?: PestKind[];
   /** Meiste Angreifer, die ein zurückgeschlagener Kugelfisch erwischt hat. */
   bestPuff?: number;
+  /** Nachtbewertung: Stand am Abend, zerstörte Bauwerke, die Sterne der letzten Nacht und alle dieser Insel. */
+  dusk?: { hits: number; lost: number }; lost?: number; rating?: StarId[]; stars?: number;
+  /** Strandball, ob er schon ausgelegt wurde, und die meisten Treffer mit einem Schlag. */
+  ball?: Ball; balled?: boolean; bestBall?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
   spawned: number;
   kills: number;
@@ -218,6 +224,7 @@ export type GameEvent =
   | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean; bolt?: boolean }
   | { type: 'plan'; plan: 'wall' | 'trap'; known: boolean } | { type: 'supplies' } | { type: 'luggage'; found: number }
   | { type: 'boatStage'; stage: number } | { type: 'boatDamaged' } | { type: 'wreck'; count: number }
+  | { type: 'ball'; what: 'near' | 'kick' | 'hit' | 'wall'; x: number; y: number; hits: number }
   | { type: 'night'; index: number } | { type: 'day'; index: number }
   | { type: 'cleared' } | { type: 'fireOut' } | { type: 'end' };
 

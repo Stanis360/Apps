@@ -25,7 +25,7 @@ import { GADGET } from './logic/gadgets';
 import { choosePerk, has, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_ROLE, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
-import { BUILD, DIVE_TEXT, TAXI_TEXT, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { BALL_TEXT, BUILD, DIVE_TEXT, TAXI_TEXT, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
 import { PHOTO_TEXT } from './texts/sights';
 import { startVoyage, stepVoyage, unload, type Voyage } from './logic/voyage';
 import { giveUp, startDive, stepDive, surfaced, type Dive } from './logic/dive';
@@ -367,6 +367,7 @@ function handle(events: GameEvent[]) {
       case 'insured': hud.toast(TEXT.insured, true); break;
       case 'service': hud.toast(TEXT.service); break;
       case 'dive': plunge(); break;
+      case 'ball': if (e.what === 'near') hud.toast(BALL_TEXT.near); break;
       case 'taxi': if (e.what === 'here') { if (!taxiHint) { taxiHint = true; hud.toast(TAXI_TEXT.here); } } else if (e.what !== 'ram') hud.toast(TAXI_TEXT[e.what]); break;
       case 'buoy': if (!buoyHint) { buoyHint = true; hud.toast(DIVE_TEXT.buoy); } break;
       case 'splash': if (e.hits >= 5) hud.toast(TEXT.splash(e.hits), false, true); break;

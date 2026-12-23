@@ -11,7 +11,7 @@ export const BONUS_TEXT: Record<BonusId, { name: string; text: string }> = {
   harvest: { name: 'Mengenrabatt', text: `Beim Sammeln gibt es mit ${percent(BONUS.harvest)} Chance das Doppelte.` },
   kevin: { name: 'Kevins Telefonnummer', text: 'Kevin, die Möwe, ist von Anfang an dabei.' },
 };
-export const STAMP_TEXT: Record<StampFor, string> = { nights: 'Nächte', kills: 'Angreifer', tasks: 'Animationsprogramm', fish: 'Angeln', photos: 'Fotos', boss: 'Boss', escape: 'Flucht', mission: 'Mission' };
+export const STAMP_TEXT: Record<StampFor, string> = { nights: 'Nächte', stars: 'Sterne', kills: 'Angreifer', tasks: 'Animationsprogramm', fish: 'Angeln', photos: 'Fotos', boss: 'Boss', escape: 'Flucht', mission: 'Mission' };
 export const BOOK = {
   title: 'Bonusheft',
   button: (n: number) => `Bonusheft (${n} Stempel)`,

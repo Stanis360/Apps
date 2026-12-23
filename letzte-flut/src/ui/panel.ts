@@ -17,7 +17,8 @@ import { LEVEL, MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { ENDINGS, LETTERS, MOTTO, STORY, TRIP, type Letter } from '../texts/briefe';
 import { CAUSE, EXCUSE, ISLAND, SAIL_TEXT, TOOL } from '../texts/de';
 import type { PerkId } from '../logic/perks';
-import { OFFER, PERK_TEXT } from '../texts/souvenirs';
+import { NIGHT_GRADE, NIGHT_STARS, OFFER, PERK_TEXT } from '../texts/souvenirs';
+import { STARS, type StarId } from '../logic/rating';
 import { $, clockText, icon, letterParts } from './hud';
 
 const el = (tag: string, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; e.className = cls; return e; };
@@ -179,6 +180,19 @@ function showLook(p: Profile, save: () => void, back: () => void) {
   show(el('h2', AWARD.look), row(['Zurück', back]), el('p', AWARD.lookText), ...parts);
 }
 
+/** Nachtbewertung über den Souvenirs: drei Sterne, je einer mit seinem Grund. */
+function stars(got: StarId[]) {
+  const list = el('ul');
+  for (const id of STARS) {
+    const li = el('li', NIGHT_STARS[id], got.includes(id) ? 'da' : '');
+    li.setAttribute('aria-label', `${NIGHT_STARS[id]}: ${got.includes(id) ? 'geschafft' : 'verpasst'}`);
+    list.append(li);
+  }
+  const box = el('div', '', 'sterne');
+  box.append(list, el('p', NIGHT_GRADE[got.length]));
+  return box;
+}
+
 /** Drei Souvenirs zur Wahl. Das Spiel steht so lange still. Auch mit den Tasten 1 bis 3, siehe main.ts. */
 export function showOffer(g: Game, from: 'morning' | 'loot' | 'trade' | 'treasure' | 'photos', choose: (id: PerkId) => void) {
   const cards = el('div', '', 'karten');
@@ -188,7 +202,8 @@ export function showOffer(g: Game, from: 'morning' | 'loot' | 'trade' | 'treasur
     b.onclick = () => choose(id);
     cards.append(b);
   });
-  $('wahl').replaceChildren(el('h2', OFFER.title), el('p', `${OFFER[from]} ${g.trip ? OFFER.keepTrip : OFFER.keep}`), cards);
+  const got = from === 'morning' ? g.rating : undefined;
+  $('wahl').replaceChildren(...(got ? [stars(got)] : []), el('h2', OFFER.title), el('p', `${OFFER[from]} ${g.trip ? OFFER.keepTrip : OFFER.keep}`), cards);
   $('wahl').hidden = false;
 }
 

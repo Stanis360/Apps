@@ -1,4 +1,5 @@
 import { TAXI } from '../logic/taxi';
+import { drawBall } from './ball';
 import { drawTaxi } from './taxi';
 import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, PEST, SPLASH, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
@@ -16,10 +17,10 @@ import { TASK } from '../logic/tasks';
 import { boatOf, centerOf, fed, fullHp, isHoned, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, leaping, depthAt, hop, maxHp } from '../logic/sim';
-import { startOf } from '../logic/island';
+import { heightAt, startOf } from '../logic/island';
 import { sinks, type IslandDef } from '../logic/islands';
 import type { Building, Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
-import { FISH_TEXT, ITEM, PEST_TEXT, STREAK_TEXT } from '../texts/de';
+import { BALL_TEXT, FISH_TEXT, ITEM, PEST_TEXT, STREAK_TEXT } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, star, drawGull, drawJelly, drawPuffer } from './figures';
 import { makeDecor, type Decor } from './decor';
@@ -402,7 +403,13 @@ export class Renderer {
         if (!e.wet) this.scorch.push({ x: e.x, y: e.y, life: 6 });
         if (Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < 7) this.shake = 0.35;
       } else if (e.type === 'splat') this.burst(e.x, e.y, ['#d66ad0', '#8d3f9c'], 9, 0.9);
-      else if (e.type === 'taxi') {
+      else if (e.type === 'ball') {
+        if (e.what === 'kick') this.burst(e.x, e.y - 0.2, ['#fff6e2', '#e8d6a8'], 8, 1.5);
+        else if (e.what === 'hit') {
+          this.burst(e.x, e.y - 0.4, ['#ff6b4a', '#ffc63d', '#35b5c9', '#ffffff'], 12, 2.2);
+          if (e.hits > 1) this.labels.push({ x: e.x, y: e.y - 1.2, text: BALL_TEXT.hits(e.hits), life: 0.9, color: '#8ff0ff', size: Math.min(1.5, 0.95 + e.hits * 0.08) });
+        }
+      } else if (e.type === 'taxi') {
         if (e.what === 'ram') { this.shake = Math.max(this.shake, 0.16); this.burst(e.x, e.y - 0.3, ['#ffd66e', '#ffffff', '#ffc531'], 14, 2.4); if (performance.now() - this.honked > 600) { this.honked = performance.now(); this.labels.push({ x: e.x, y: e.y - 1.2, text: ['Tuuut!', 'Platz da!', 'Vorsicht!', 'Hup hup!'][Math.floor(Math.random() * 4)], life: 0.9, color: '#ffe58a', size: 1.05 }); } }
         else if (e.what !== 'here') this.burst(e.x, e.y, ['#e8d6a8', '#ffc531', '#ffffff'], 26, 2);
       } else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
@@ -545,6 +552,7 @@ export class Renderer {
   /** Auftritt eines Bosses: Die Kamera schaut zu ihm, stage zählt die Sekunden. */
   focus: { x: number; y: number } | null = null;
   private honked = -9;
+  private ballTurn = 0.4;
   stage = 0;
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
     this.watchSpeed(dt);
@@ -552,7 +560,8 @@ export class Renderer {
     const follow = 1 - Math.exp(-dt * (this.focus ? 4.5 : 7));
     const leaving = this.depart && boatOf(g), gone = leaving ? this.sailed() : { x: 0, y: 0 }, at = leaving ? centerOf(leaving) : this.focus ?? p;
     this.cam.x += (at.x + gone.x * 0.72 - this.cam.x) * follow;
-    this.cam.y += (at.y + gone.y * 0.72 - 0.4 - this.cam.y) * follow;
+    // Etwas nach unten schauen: Dort verdecken Vorräte und Bauleiste das Bild, und von dort kommen die meisten Angreifer.
+    this.cam.y += (at.y + gone.y * 0.72 + (at === p ? 0.6 : -0.4) - this.cam.y) * follow;
     this.shake = Math.max(0, this.shake - dt);
     this.hurtFlash = Math.max(0, this.hurtFlash - dt);
     const jolt = this.calm ? 0 : this.shake * u * 0.35;
@@ -771,6 +780,13 @@ export class Renderer {
       const q = g.gull, t = performance.now() / 1000, dive = q.tame && q.peckAt - time > GULL.peckEvery - 0.25;
       const fly = q.tame ? (dive ? 0.35 : 1.15) + (this.calm ? 0 : Math.sin(t * 2.2) * 0.09) : 0;
       list.push([q.y + (q.tame ? 1.2 : 0), () => drawGull(c, X(q.x), Y(q.y), u, { left: q.tame ? q.left : q.x > p.x, tame: q.tame, santa: season.festive, fly, flap: t * 9, look: Math.sin(t * 1.3) > 0.3 ? 1 : 0 })]);
+    }
+    if (g.ball && seen(g.ball.x, g.ball.y)) {
+      const b = g.ball, v = Math.hypot(b.vx, b.vy), wet = sea - heightAt(w.island.heights, b.x, b.y) > 0.25;
+      this.ballTurn += (b.vx + b.vy * 0.4) * dt * 2.4;
+      // Schnell geschossen hüpft er, auf dem Wasser wippt er.
+      const hop = this.calm ? 0 : wet ? Math.sin(time * 3) * 0.03 : v > 3 ? Math.abs(Math.sin((time - (b.from ?? 0)) * 9)) * Math.min(0.55, v * 0.05) : 0;
+      list.push([b.y, () => drawBall(c, X(b.x), Y(b.y + 0.2), u, this.ballTurn, hop)]);
     }
     if (g.taxi && seen(g.taxi.x, g.taxi.y)) { const q = g.taxi; list.push([q.y, () => drawTaxi(c, X(q.x), Y(q.y + 0.2), u, { facing: Math.atan2(p.y - q.y, p.x - q.x), moving: false, time: performance.now() / 1000 })]); }
     if (g.trader && seen(g.trader.x, g.trader.y)) {

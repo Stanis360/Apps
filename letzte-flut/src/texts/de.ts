@@ -145,7 +145,7 @@ export const TEXT = {
   nut: 'Eine Knallnuss! Mit T wirfst du sie zur Maus. Sie erwischt alle Angreifer im Umkreis.',
   dodge: 'Im letzten Moment ausgewichen! Dein nächster Schlag trifft doppelt so stark.',
   bossDead: 'Boss besiegt! Er hat Material und Fleisch dagelassen.',
-  bossPlan: 'Neuer Bauplan: Kokoskanone (Taste R). Den behältst du für immer.',
+  bossPlan: 'Neuer Bauplan: Kokoskanone (Taste\u00a0R). Den behältst du für immer.',
   fireOut: 'Das Wasser hat ein Lagerfeuer gelöscht.',
   boatLow: (n: number) => `Achtung: Dieser Platz steht nach Nacht ${n} unter Wasser.`,
 };
@@ -172,6 +172,10 @@ export const TASK_TEXT = {
   late: 'Zu langsam! Fang noch einmal bei der ersten Fahne an.',
   done: (name: string) => `${name} geschafft! Dafür gibt es Material, zwei Knallnüsse und etwas Leben.`,
   over: 'Das Animationsprogramm ist für heute vorbei.',
+};
+export const BALL_TEXT = {
+  near: 'Ein Strandball! Schlag ihn in die Angreifer, er prallt von einem zum nächsten und kommt zu dir zurück.',
+  hits: (n: number) => ['Doppelpass!', 'Dreierpack!', 'Viererkette!', 'Fünfsatz!'][n - 2] ?? `Ballzauber ×${n}!`,
 };
 export const TAXI_TEXT = {
   here: 'Ein Krabbentaxi wartet auf Fahrgäste. Drei Beeren, und es rennt jeden um, der im Weg steht. Tipp: Es bleibt auch nachts.',
@@ -208,13 +212,13 @@ export const ISLAND: Record<string, { name: string; again: string }> = {
 };
 export const GOAL = {
   wood: 'Schlag einen Baum: Linksklick gedrückt halten.',
-  tool: 'Sammle 3 Holz und 2 Steine und mach eine Steinaxt (Taste 1).',
-  boat: 'Bau ein Bootsgerüst weit oben (Taste 7).',
+  tool: 'Sammle 3 Holz und 2 Steine und mach eine Steinaxt (Taste\u00a01).',
+  boat: 'Bau ein Bootsgerüst weit oben (Taste\u00a07).',
   hullHard: 'Fäll Urwaldriesen für Hartholz und bring es mit Holz zum Boot.',
   hullShroom: 'Fäll Riesenpilze für Hartholz und bring es mit Holz zum Boot.',
   hullGlass: 'Hol Obsidian vom Krater und bring es mit Holz zum Boot.',
-  pick: 'Mach eine Spitzhacke (Taste 2). Ohne sie bekommst du kein Obsidian.',
-  axe: 'Mach eine Steinaxt (Taste 1). Ohne sie fällst du keinen Urwaldriesen.',
+  pick: 'Mach eine Spitzhacke (Taste\u00a02). Ohne sie bekommst du kein Obsidian.',
+  axe: 'Mach eine Steinaxt (Taste\u00a01). Ohne sie fällst du keinen Urwaldriesen.',
   hull: 'Bring Holz und Stein zum Boot und drück E.',
   protect: 'Morgen früh liegen Wrackteile am Ufer. Schütze das Boot und ruf mit N die Flut, wenn du bereit bist.',
   wreck: 'Such die Wrackteile am Ufer. Sie blinken.',

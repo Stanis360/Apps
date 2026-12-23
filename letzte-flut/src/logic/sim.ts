@@ -21,6 +21,8 @@ import { judge } from './missions';
 import { flowField, mainland, tilesOf } from './path';
 import { moveGold, VISIT, visits } from './visits';
 import { nextRandom } from './rng';
+import { kick, placeBall, rollBall } from './ball';
+import { rateNight, startNight } from './rating';
 import { boatStages, defOf, mapChanged, type Building, type Crab, type CreatureKind, type Game, type GameEvent, type LossCause, type World } from './state';
 
 export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null; /** Ziel einer Knallnuss. */ toss?: { x: number; y: number } | null; /** Ausweichrolle in Laufrichtung. */ dash?: boolean; /** Arschbombe, wenn der Wumms voll ist. */ splash?: boolean }
@@ -183,6 +185,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   const rolled = g.time - p.dashAt < PLAYER.lungeSeconds && p.lunged !== p.dashAt;
   const { crabs, object } = swingTarget(g, finisher, rolled), lunge = rolled && crabs.length > 0;
   if (lunge) p.lunged = p.dashAt;
+  kick(g, out);
   out.push({ type: 'swing', finisher: finisher && crabs.length > 0, ...(lunge && { lunge }) });
   if (crabs.length) {
     p.combo = finisher ? 0 : p.combo + 1;
@@ -864,7 +867,11 @@ function wreckage(g: Game, w: World, out: GameEvent[]) {
       w.field = undefined;
       out.push({ type: 'boatDamaged' });
     } else if (b.kind === 'puppet') pop(g, centerOf(b), out);
-    else out.push({ type: 'broken', ...centerOf(b) });
+    else {
+      // Fallen nutzen sich von selbst ab, das zählt nicht als Verlust.
+      if (b.kind !== 'trap') g.lost = (g.lost ?? 0) + 1;
+      out.push({ type: 'broken', ...centerOf(b) });
+    }
   }
   const standing = g.buildings.filter((b) => b.hp > 0 || b.kind === 'boat');
   if (standing.length !== g.buildings.length) {
@@ -909,9 +916,11 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   const now = clockAt(def, g.time);
   if (now.night && !before.night) {
     g.rush = false;
+    startNight(g);
     out.push({ type: 'night', index: now.day });
   }
   if (!now.night && before.night) {
+    rateNight(g, !!g.rush);
     g.rush = false;
     out.push({ type: 'day', index: now.day });
     washAshore(g, w, out);
@@ -925,11 +934,16 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   visits(g, w, out);
   placeBuoy(g, w, out);
   placeTaxi(g, w, out);
+  placeBall(g, w);
   takePhotos(g, out);
   surf(g, w, dt, () => hitPlayer(g, SURF.shark.bite, 'shark', out), out);
   movePlayer(g, w, input, dt, out);
   splash(g, w, !!input.splash, out);
   drive(g, (c) => bodyOf(c.kind).radius, (c, amount) => { if (c.kind === 'hermit' && !c.cracked) crack(c, out); damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); }, out);
+  if (g.ball) {
+    const { solid, barrier } = tilesOf(g, w), wall = (x: number, y: number) => x < 1 || y < 1 || x > MAP - 1 || y > MAP - 1 || solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x)) || isLava(w.island, Math.floor(x), Math.floor(y));
+    rollBall(g, dt, (x, y) => depthAt(g, w, x, y), wall, (c) => bodyOf(c.kind).radius, (c, amount) => { charge(g, amount * SPLASH.perDamage); damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); }, out);
+  }
   if (input.swing && !leaping(g)) swing(g, w, out);
   tasks(g, w, out);
   fishing(g, w, out);

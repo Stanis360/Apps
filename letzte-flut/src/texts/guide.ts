@@ -10,6 +10,7 @@ export const GUIDE_ENTRY: Record<GuideId, { key: string; name: string; text: str
   fish: { key: 'E', name: 'Angeln', text: 'Am Ufer vor einem Fischschwarm auswerfen und ziehen, sobald es beißt.' },
   dive: { key: 'E', name: 'Tauchgang', text: 'Ab dem zweiten Tag wippt eine rote Boje im flachen Wasser. Darunter liegt etwas Versunkenes mit Tresor.' },
   taxi: { key: 'E', name: 'Krabbentaxi', text: 'Wartet ab dem zweiten Tag irgendwo auf der Insel. Kostet drei Beeren und rennt jeden um.' },
+  ball: { key: '', name: 'Strandball', text: 'Liegt nahe beim Start. Ein Schlag schießt ihn von Angreifer zu Angreifer, danach kommt er zurück.' },
   surf: { key: 'B', name: 'Surfen', text: 'Bau ein Surfbrett und sammle tagsüber Treibgut ein. Vorsicht, Hai.' },
   task: { key: '', name: 'Animationsprogramm', text: 'Jeden Tag eine kleine Aufgabe oben rechts, zum Beispiel ein Strandlauf.' },
   treasure: { key: '', name: 'Schatzsuche', text: 'In mancher Flaschenpost steckt eine Karte. Grab am roten Kreuz.' },
