@@ -12,7 +12,7 @@ import { maleFunken, maleSchwaden } from './schwaden';
 import type { Stift } from './figuren';
 import { MASTEN, PUMPEN, felder } from './fabrik';
 import type { Fabrik, Gebaeude, Mastort, Richtung } from './fabrik';
-import { BREITE, HOEHE, feld, zufall } from './karte';
+import { BREITE, HOEHE, RAND_X, RAND_Y, drin, feld, zufall } from './karte';
 
 export const FELD = 48;
 
@@ -21,12 +21,15 @@ export class Kamera {
   x = BREITE / 2;
   y = HOEHE / 2;
   zoom = 1;
+  /** Anteil der Landschaft um die Karte, den man sehen darf. 0, wenn es dort keinen gemalten Boden gibt. */
+  rand = 1;
 
   begrenze() {
-    this.zoom = klemme(this.zoom, Math.max(innerWidth / (BREITE * FELD), innerHeight / (HOEHE * FELD), 0.42), 2.4);
+    const rx = RAND_X * this.rand, ry = RAND_Y * this.rand;
+    this.zoom = klemme(this.zoom, Math.max(innerWidth / ((BREITE + 2 * rx) * FELD), innerHeight / ((HOEHE + 2 * ry) * FELD), 0.3), 2.4);
     const a = innerWidth / 2 / FELD / this.zoom, b = innerHeight / 2 / FELD / this.zoom;
-    this.x = klemme(this.x, a, BREITE - a);
-    this.y = klemme(this.y, b, HOEHE - b);
+    this.x = klemme(this.x, a - rx, BREITE + rx - a);
+    this.y = klemme(this.y, b - ry, HOEHE + ry - b);
   }
   welt(px: number, py: number): [number, number] {
     return [this.x + (px - innerWidth / 2) / FELD / this.zoom, this.y + (py - innerHeight / 2) / FELD / this.zoom];
@@ -134,6 +137,15 @@ export class Ansicht {
       if (p > 0.05 + Math.max(0, dicht) * 0.11 || f.karte.erz(x, y) || Math.hypot(x - ka - 0.5, y - kb - 0.5) < 3) continue;
       this.deko.push({ x, y, art: Math.floor(art * DEKO_ARTEN), form: Math.floor(form * DEKO_FORMEN), u: (u - 0.5) * 0.5, v: (v - 0.5) * 0.4, z: 0.7 + z * z * 0.7, abstand: f.karte.abstand(x, y) });
     }
+    this.trupp = new Trupp(f, new Set(this.deko.map((d) => feld(d.x, d.y))));
+    // Auch jenseits der Karte liegen Felsen, dort kann aber niemand hin.
+    for (let y = -RAND_Y; y < HOEHE + RAND_Y; y++) for (let x = -RAND_X; x < BREITE + RAND_X; x++) {
+      const [p, art, form, u, v, z] = Array.from({ length: 6 }, rnd);
+      if (drin(x, y) || p > 0.13) continue;
+      const nah = Math.min(...f.karte.lauf.flatMap((w) => w.map(([a, b]) => Math.hypot(a - x - 0.5, b - y - 0.5))));
+      this.deko.push({ x, y, art: Math.floor(art * DEKO_ARTEN), form: Math.floor(form * DEKO_FORMEN), u: (u - 0.5) * 0.5, v: (v - 0.5) * 0.4, z: 0.8 + z * z * 0.9, abstand: nah });
+    }
+    this.deko.sort((a, b) => a.y - b.y);
     const gesehen = new Set<number>();
     for (let y = 0; y < HOEHE; y++) for (let x = 0; x < BREITE; x++) {
       const art = f.karte.erz(x, y), feld0: [number, number][] = [[x, y]];
@@ -143,7 +155,6 @@ export class Ansicht {
       const mitte = (k: 0 | 1) => feld0.reduce((s, p) => s + p[k], 0) / feld0.length + 0.5;
       this.vorkommen.push({ x: mitte(0), y: mitte(1), name: bodenschatz(f.id, art).name, farbe: PLANETEN[f.id].farben[art][1] });
     }
-    this.trupp = new Trupp(f, new Set(this.deko.map((d) => feld(d.x, d.y))));
   }
 
   /** Felsen und Pflanzen auf allen Feldern, die noch frei sind. */
@@ -153,7 +164,7 @@ export class Ansicht {
     for (const g of sicht) for (const [a, b] of felder(g.typ, g.x, g.y)) belegt.add(feld(a, b));
     const m = this.f.meteor;
     for (const d of this.deko) {
-      if (d.x + 2 < ax || d.x - 1 > bx || d.y + 1 < ay || d.y - 1 > by || d.abstand < this.f.wegBreite + 0.75 || belegt.has(feld(d.x, d.y)) || this.f.belag.has(feld(d.x, d.y)) || (m && m.x === d.x && m.y === d.y)) continue;
+      if (d.x + 2 < ax || d.x - 1 > bx || d.y + 1 < ay || d.y - 1 > by || d.abstand < this.f.wegBreite + 0.75 || (drin(d.x, d.y) && (belegt.has(feld(d.x, d.y)) || this.f.belag.has(feld(d.x, d.y)))) || (m && m.x === d.x && m.y === d.y)) continue;
       maleDeko(x, this.f.id, d.art, d.form, d.x + 0.5 - 0.5 * d.z + d.u, d.y + 0.55 - 0.55 * d.z + d.v, d.z);
     }
   }
@@ -168,6 +179,24 @@ export class Ansicht {
       x.fillStyle = v.farbe; x.beginPath(); x.arc(a + 14 * e, v.y, 5 * e, 0, TAU); x.fill();
       x.fillStyle = '#fff'; x.fillText(v.name, a + 24 * e, v.y + e);
     }
+  }
+
+  private rahmenbild?: HTMLCanvasElement;
+  /** Dämpft die Landschaft außerhalb der Karte, damit klar ist, wo gebaut werden kann. */
+  private umland(x: Stift, ax: number, ay: number, bx: number, by: number) {
+    if (ax > 0 && ay > 0 && bx < BREITE && by < HOEHE) return;
+    const D = 8, B = (BREITE + 2 * RAND_X) * D, H = (HOEHE + 2 * RAND_Y) * D;
+    if (!this.rahmenbild) {
+      const c = (this.rahmenbild = Object.assign(document.createElement('canvas'), { width: B, height: H })), y = c.getContext('2d')!, d = y.createImageData(B, H);
+      for (let j = 0; j < H; j++) for (let i = 0; i < B; i++) {
+        const u = (i + 0.5) / D - RAND_X, v = (j + 0.5) / D - RAND_Y, weg = Math.hypot(Math.max(0, -u, u - BREITE), Math.max(0, -v, v - HOEHE)), k = (j * B + i) * 4;
+        d.data[k] = 22; d.data[k + 1] = 14; d.data[k + 2] = 34;
+        d.data[k + 3] = weg ? 255 * Math.min(0.72, 0.24 + weg * 0.055) : 0;
+      }
+      y.putImageData(d, 0, 0);
+    }
+    x.drawImage(this.rahmenbild, -RAND_X, -RAND_Y, BREITE + 2 * RAND_X, HOEHE + 2 * RAND_Y);
+    x.strokeStyle = '#fff3'; x.lineWidth = 1.5 / (FELD * this.kamera.zoom); x.setLineDash([0.4, 0.4]); x.strokeRect(0, 0, BREITE, HOEHE); x.setLineDash([]);
   }
 
   /** Zeigt, dass hier gerade gebaut oder abgerissen wurde. */
@@ -255,6 +284,7 @@ export class Ansicht {
         zeichneWare(x, w.ware, g.x + u, g.y + v, g.x + g.y, f.id, w.ware === 'rohr' ? 0.62 : 1);
       }
     this.natur(x, sicht, ax, ay, bx, by);
+    this.umland(x, ax, ay, bx, by);
     if (f.w.ponton || f.anzahl('magma')) this.pontons(x, haeuser);
     if (!this.ruhig) { this.trupp.takt(b.uhr); this.trupp.male(x); }
     this.schatten(x, haeuser);
@@ -366,10 +396,11 @@ export class Ansicht {
   private untergrund(x: Stift, dpr: number, uhr: number) {
     const { f, kamera: k } = this;
     if (this.gelaende && !this.gelaende.ok) this.gelaende = Gelaende.lade(f.karte);
+    if (k.rand !== +!!this.gelaende) { k.rand = +!!this.gelaende; k.begrenze(); }
     if (this.gelaende && Gelaende.still) {
       // Der Fluss ändert mit der Bohrtiefe seine Breite. Ein neues Bild lohnt erst ab einem sichtbaren Unterschied.
       if (!this.boden || Math.abs(this.bodenWeite - f.wegBreite) > 0.08) { this.boden = this.gelaende.standbild(f.wegBreite); this.bodenWeite = f.wegBreite; }
-      x.drawImage(this.boden, 0, 0, BREITE, HOEHE);
+      x.drawImage(this.boden, -RAND_X, -RAND_Y, BREITE + 2 * RAND_X, HOEHE + 2 * RAND_Y);
     } else if (this.gelaende) {
       const fein = this.guete();
       // Bei sehr feinen Bildschirmen reicht für den weichen Boden etwas weniger Auflösung.
@@ -437,7 +468,7 @@ export class Ansicht {
       y.globalCompositeOperation = 'lighter';
       const m = B / b;
       y.setTransform(m, 0, 0, m, -ax * m, -ay * m);
-      if (lava) { y.globalAlpha = dunkel * glut; y.drawImage(this.glut, 0, 0, BREITE, HOEHE); }
+      if (lava) { y.globalAlpha = dunkel * glut; y.drawImage(this.glut, -RAND_X, -RAND_Y, BREITE + 2 * RAND_X, HOEHE + 2 * RAND_Y); }
       for (const g of lampen) for (const [u, v, r] of FIGUREN[g.typ as keyof typeof FIGUREN].lampen) {
         const R = r * 1.9 + 0.9;
         y.globalAlpha = dunkel * 0.72;
@@ -449,7 +480,7 @@ export class Ansicht {
       x.drawImage(c, ax, ay, b, h);
     }
     x.globalCompositeOperation = 'lighter';
-    if (lava) { x.globalAlpha = (0.1 + dunkel * 0.3) * glut; x.drawImage(this.glut, 0, 0, BREITE, HOEHE); }
+    if (lava) { x.globalAlpha = (0.1 + dunkel * 0.3) * glut; x.drawImage(this.glut, -RAND_X, -RAND_Y, BREITE + 2 * RAND_X, HOEHE + 2 * RAND_Y); }
     if (lampen.length) this.leuchten(x, haeuser, dunkel, ax, ay, b, h);
     if (!this.ruhig) for (const g of haeuser) maleFunken(x, g);
     for (const g of lampen) for (const [u, v, r] of FIGUREN[g.typ as keyof typeof FIGUREN].lampen) {

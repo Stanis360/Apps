@@ -46,7 +46,7 @@ in vec2 a; void main(){ gl_Position = vec4(a, 0, 1); }`;
 
 /** Einmal je Planet: Farbe, Neigung, Glitzern und Glut des Bodens. */
 export const BACKEN = `${RAUSCHEN}
-uniform vec2 uKarte, uGroesse; uniform float uSaat;
+uniform vec2 uKarte, uRand, uGroesse; uniform float uSaat;
 layout(location = 0) out vec4 oFarbe; layout(location = 1) out vec4 oForm;
 
 void steine(vec2 p, float mass, float anteil, vec3 hell, vec3 dunkel, inout float h, inout vec3 c){
@@ -122,7 +122,7 @@ void boden(vec2 p, out float h, out vec3 c, out float glanz, out float heiss){
 }
 void main(){
   float h, g, k; vec3 c;
-  boden(gl_FragCoord.xy / uGroesse * uKarte, h, c, g, k);
+  boden(gl_FragCoord.xy / uGroesse * uKarte - uRand, h, c, g, k);
   // Die Höhe braucht 16 Bit, sonst bekommen die Hänge Stufen.
   h = clamp(h * .25, 0., .9999) * 255.;
   oFarbe = vec4(c, 1); oForm = vec4(floor(h) / 255., fract(h), g, k);
@@ -131,11 +131,11 @@ void main(){
 /** Zweiter Schritt: aus der Höhe wird die Neigung. */
 export const NEIGUNG = `#version 300 es
 precision highp float;
-uniform sampler2D uForm; layout(location = 0) out vec4 o;
+uniform sampler2D uForm; uniform float uDichte; layout(location = 0) out vec4 o;
 float hoehe(ivec2 p){ vec2 v = texelFetch(uForm, clamp(p, ivec2(0), textureSize(uForm, 0) - 1), 0).xy; return (v.x + v.y / 255.) * 4.; }
 void main(){
   ivec2 p = ivec2(gl_FragCoord.xy); vec4 f = texelFetch(uForm, p, 0);
-  vec2 n = vec2(hoehe(p - ivec2(1, 0)) - hoehe(p + ivec2(1, 0)), hoehe(p - ivec2(0, 1)) - hoehe(p + ivec2(0, 1))) * 14.4;
+  vec2 n = vec2(hoehe(p - ivec2(1, 0)) - hoehe(p + ivec2(1, 0)), hoehe(p - ivec2(0, 1)) - hoehe(p + ivec2(0, 1))) * .225 * uDichte;
   o = vec4(clamp(n, -1., 1.) * .5 + .5, f.zw);
 }`;
 
@@ -154,22 +154,22 @@ void main(){
 
 /** Jedes Bild: Boden im Sonnenlicht, dazu der bewegte Fluss. */
 export const ZEIGEN = `${RAUSCHEN}
-uniform sampler2D uFarbe, uForm, uFeld; uniform vec2 uKarte, uKamera, uSchirm; uniform vec3 uSonne; uniform vec3 uTon;
+uniform sampler2D uFarbe, uForm, uFeld; uniform vec2 uKarte, uRand, uKamera, uSchirm; uniform vec3 uSonne; uniform vec3 uTon;
 uniform float uJeFeld, uZeit, uWeite, uLicht, uFest;
 out vec4 o;
 /** Neigung einer rauen Fläche. */
 vec2 rauheit(vec2 u){ const float e = .09; return vec2(fbm(u - vec2(e, 0)) - fbm(u + vec2(e, 0)), fbm(u - vec2(0, e)) - fbm(u + vec2(0, e))) / e; }
 void main(){
   vec2 p = uKamera + (vec2(gl_FragCoord.x, uSchirm.y - gl_FragCoord.y) - uSchirm * .5) / uJeFeld;
-  vec4 form = texture(uForm, p / uKarte), feld = texture(uFeld, p / uKarte);
-  vec4 grund = texture(uFarbe, p / uKarte); float offen = mix(1., grund.a, .75); vec3 c = grund.rgb * uTon * mix(vec3(.62, .58, .72), vec3(1.03), offen); vec2 n = (form.xy * 2. - 1.) * (uPlanet == 0 ? .4 : uPlanet == 3 ? .38 : .58); float glanz = form.z, heiss = form.w;
+  vec4 form = texture(uForm, (p + uRand) / uKarte), feld = texture(uFeld, (p + uRand) / uKarte);
+  vec4 grund = texture(uFarbe, (p + uRand) / uKarte); float offen = mix(1., grund.a, .75); vec3 c = grund.rgb * uTon * mix(vec3(.62, .58, .72), vec3(1.03), offen); vec2 n = (form.xy * 2. - 1.) * (uPlanet == 0 ? .4 : uPlanet == 3 ? .38 : .58); float glanz = form.z, heiss = form.w;
   float korn = rau(p * 26.) * .6 + rau(p * 61.) * .4; c *= .955 + .09 * korn; n += (vec2(rau(p * 19.), rau(p * 19. + 7.)) - .5) * .16;
   float w = uWeite, d = feld.x; if (d < w + 1.6) d += (fbm(p * 1.1) - .5) * .42 + (rau(p * 5.) - .5) * .07;
   float selbst = 0., spiegel = 0.;
   vec2 lauf = vec2(feld.y, feld.z);
   if (d < w + 1.1) {
   // Welche Uferseite: aus der Steigung des Abstands wird eine Böschung.
-  float e = .12; vec2 hang = vec2(texture(uFeld, (p + vec2(e, 0)) / uKarte).x - texture(uFeld, (p - vec2(e, 0)) / uKarte).x, texture(uFeld, (p + vec2(0, e)) / uKarte).x - texture(uFeld, (p - vec2(0, e)) / uKarte).x) / (2. * e);
+  float e = .12; vec2 hang = vec2(texture(uFeld, (p + vec2(e, 0) + uRand) / uKarte).x - texture(uFeld, (p - vec2(e, 0) + uRand) / uKarte).x, texture(uFeld, (p + vec2(0, e) + uRand) / uKarte).x - texture(uFeld, (p - vec2(0, e) + uRand) / uKarte).x) / (2. * e);
     if (uPlanet == 0) {
       float ufer = smoothstep(w + .5, w, d);
       c = mix(c, hex(0xeaf6fb), ufer * .75); n = mix(n, -hang * .5, ufer * .6);

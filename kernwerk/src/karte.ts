@@ -3,6 +3,8 @@ import type { PlanetId, Rohstoff } from './daten';
 
 export const BREITE = 44;
 export const HOEHE = 28;
+/** So viele Felder Landschaft sieht man rund um die Karte. Gebaut werden kann dort nicht. */
+export const RAND_X = 14, RAND_Y = 9;
 export type Punkt = [number, number];
 
 export interface Karte {
@@ -59,7 +61,12 @@ function runde(w: Punkt[]): Punkt[] {
     for (let i = Math.floor(t) - 4; i <= Math.ceil(t) + 4; i++) { const q = Math.exp(-(((i - t) / 1.15) ** 2)), [a, b] = an(i); g += q; x += a * q; y += b * q; }
     aus.push([x / g, y / g]);
   }
-  return aus;
+  // Über den Kartenrand hinaus fließt er in sanften Bögen weiter.
+  const weiter = ([ax, ay]: Punkt, [bx, by]: Punkt): Punkt[] => {
+    const l = Math.hypot(ax - bx, ay - by) || 1, dx = (ax - bx) / l, dy = (ay - by) / l;
+    return Array.from({ length: 40 }, (_, i) => { const s = (i + 1) * 0.5, q = Math.sin(s * 0.42) * s * 0.13; return [ax + dx * s - dy * q, ay + dy * s + dx * q] as Punkt; });
+  };
+  return [...weiter(aus[0], aus[fein]).reverse(), ...aus, ...weiter(aus[aus.length - 1], aus[aus.length - 1 - fein])];
 }
 
 export function ladeKarte(id: PlanetId, system = 1): Karte {

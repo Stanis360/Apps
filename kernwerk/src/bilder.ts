@@ -1,6 +1,6 @@
 import { PLANETEN, PLANET_IDS } from './daten';
 import type { PlanetId } from './daten';
-import { BREITE, HOEHE, zufall } from './karte';
+import { BREITE, HOEHE, RAND_X, RAND_Y, zufall } from './karte';
 import type { Karte, Punkt } from './karte';
 import { FARBEN as C, TAU, dot, hex, klemme, mix, rr, stroke } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
@@ -148,10 +148,11 @@ export function maleBoden(k0: Karte): HTMLCanvasElement {
 /** Grobes Leuchten von Lava und heißen Spalten, 12 Bildpunkte je Feld. */
 export function maleGlut(k: Karte): HTMLCanvasElement {
   const glut = document.createElement('canvas');
-  glut.width = BREITE * 12;
-  glut.height = HOEHE * 12;
+  glut.width = (BREITE + 2 * RAND_X) * 12;
+  glut.height = (HOEHE + 2 * RAND_Y) * 12;
   const y = glut.getContext('2d')!;
   y.scale(12, 12);
+  y.translate(RAND_X, RAND_Y);
   if (k.id !== 'lava') return glut;
   y.filter = 'blur(9px)';
   for (const p of k.lauf) stroke(y, p, 2.4, '#ff5a1a');

@@ -1,11 +1,13 @@
 import { PLANETEN, PLANET_IDS } from './daten';
 import type { PlanetId } from './daten';
 import { BACKEN, FLAECHE, KUGEL, NEIGUNG, MULDEN, SCHNITT, ZEIGEN } from './glsl';
-import { BREITE, HOEHE } from './karte';
+import { BREITE, HOEHE, RAND_X, RAND_Y } from './karte';
 import type { Karte } from './karte';
 
 /** Bildpunkte je Feld im gebackenen Boden und Stützstellen je Feld für den Flusslauf. */
-const DICHTE = 64, FEINHEIT = 4;
+const FEINHEIT = 4;
+/** Karte samt der Landschaft drumherum. */
+const GANZ_X = BREITE + 2 * RAND_X, GANZ_Y = HOEHE + 2 * RAND_Y;
 
 /** Ohne Grafikkarte wäre der bewegte Boden zu langsam; dann wird er nur einmal gemalt und steht still. ?gl=1 erzwingt die Bewegung zum Testen. */
 const ERZWUNGEN = new URLSearchParams(location.search).has('gl');
@@ -54,7 +56,7 @@ class Schattierer {
     return p;
   }
 
-  male(p: WebGLProgram, werte: Werte, ganz: Record<string, number>, b: number, h: number) {
+  male(p: WebGLProgram, werte: Werte, ganz: Record<string, number>, b: number, h: number, streifen = 1) {
     const { gl } = this;
     gl.useProgram(p);
     gl.viewport(0, 0, b, h);
@@ -66,7 +68,11 @@ class Schattierer {
       else gl.uniform3fv(wo, v);
     }
     for (const [k, v] of Object.entries(ganz)) gl.uniform1i(gl.getUniformLocation(p, k), v);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (streifen === 1) { gl.drawArrays(gl.TRIANGLES, 0, 3); return; }
+    // Große Flächen in Streifen, sonst hält der Grafiktreiber die lange Rechnung für einen Absturz.
+    gl.enable(gl.SCISSOR_TEST);
+    for (let i = 0; i < streifen; i++) { const o = Math.floor((h * i) / streifen); gl.scissor(0, o, b, Math.floor((h * (i + 1)) / streifen) - o); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.flush(); }
+    gl.disable(gl.SCISSOR_TEST);
   }
 
   textur(platz: number, b: number, h: number, stufen: boolean): WebGLTexture {
@@ -86,9 +92,9 @@ const ton = (system: number): number[] => [[1, 1, 1], [0.93, 0.98, 1.08], [1.08,
 
 /** Je Stützstelle: Abstand zum Fluss, Weg entlang des Flusses, Lage quer dazu, Erz. */
 function flussfeld(k: Karte): Float32Array {
-  const b = BREITE * FEINHEIT, h = HOEHE * FEINHEIT, a = new Float32Array(b * h * 4);
+  const b = GANZ_X * FEINHEIT, h = GANZ_Y * FEINHEIT, a = new Float32Array(b * h * 4);
   for (let j = 0; j < h; j++) for (let i = 0; i < b; i++) {
-    const x = (i + 0.5) / FEINHEIT, y = (j + 0.5) / FEINHEIT, o = (j * b + i) * 4;
+    const x = (i + 0.5) / FEINHEIT - RAND_X, y = (j + 0.5) / FEINHEIT - RAND_Y, o = (j * b + i) * 4;
     let d = Infinity;
     for (const w of k.lauf) {
       let s = 0;
@@ -115,6 +121,8 @@ export class Gelaende {
   /** Für diese Sitzung nur noch ein Standbild, weil der Rechner nicht mitkommt. */
   static halteAn() { if (!ERZWUNGEN) Gelaende.zuLangsam = true; }
   static get still(): boolean { return Gelaende.zuLangsam || !!Gelaende.s?.langsam; }
+  /** Bildpunkte je Feld. Langsame Rechner bekommen weniger, damit der Planet zügig lädt. */
+  private static get dichte(): number { return Gelaende.still ? 40 : 56; }
   /** null, wenn der Browser kein WebGL 2 kann. Dann malt bilder.ts den Boden einfacher. */
   static lade(k: Karte): Gelaende | null {
     if (Gelaende.s === undefined || Gelaende.s?.verloren) {
@@ -131,34 +139,34 @@ export class Gelaende {
   get ok(): boolean { return !!Gelaende.s && !Gelaende.s.verloren; }
 
   private backe() {
-    const s = Gelaende.s!, { gl } = s, B = BREITE * DICHTE, H = HOEHE * DICHTE, { k } = this;
+    const s = Gelaende.s!, { gl } = s, D = Gelaende.dichte, B = GANZ_X * D, H = GANZ_Y * D, { k } = this;
     for (const t of Gelaende.geladen?.texturen ?? []) gl.deleteTexture(t);
     const t = [s.textur(0, B, H, true), s.textur(1, B, H, true), s.textur(3, B, H, true)], ziel = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, ziel);
     [t[0], t[2]].forEach((x, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, x, 0));
     gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
-    s.male(s.programm(BACKEN, this.planet), { uKarte: [BREITE, HOEHE], uGroesse: [B, H], uSaat: this.planet + k.system * 5 }, {}, B, H);
+    s.male(s.programm(BACKEN, this.planet), { uKarte: [GANZ_X, GANZ_Y], uRand: [RAND_X, RAND_Y], uGroesse: [B, H], uSaat: this.planet + k.system * 5 }, {}, B, H, 8);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t[1], 0);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, null, 0);
     gl.drawBuffers([gl.COLOR_ATTACHMENT0]);
-    s.male(s.programm(NEIGUNG), {}, { uForm: 3 }, B, H);
+    s.male(s.programm(NEIGUNG), { uDichte: D }, { uForm: 3 }, B, H, 8);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t[0], 0);
     gl.colorMask(false, false, false, true);
-    s.male(s.programm(MULDEN), {}, { uForm: 3 }, B, H);
+    s.male(s.programm(MULDEN), {}, { uForm: 3 }, B, H, 8);
     gl.colorMask(true, true, true, true);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteFramebuffer(ziel);
     gl.deleteTexture(t.pop()!);
     t.forEach((_, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.generateMipmap(gl.TEXTURE_2D); });
-    t.push(s.textur(2, BREITE * FEINHEIT, HOEHE * FEINHEIT, false));
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, BREITE * FEINHEIT, HOEHE * FEINHEIT, gl.RGBA, gl.FLOAT, flussfeld(k));
+    t.push(s.textur(2, GANZ_X * FEINHEIT, GANZ_Y * FEINHEIT, false));
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GANZ_X * FEINHEIT, GANZ_Y * FEINHEIT, gl.RGBA, gl.FLOAT, flussfeld(k));
     Gelaende.geladen = { karte: k, texturen: t };
   }
 
-  /** Die ganze Karte als stehendes Bild. */
+  /** Die ganze Landschaft als stehendes Bild. */
   standbild(weite: number): HTMLCanvasElement {
-    const breite = BREITE * DICHTE, hoehe = HOEHE * DICHTE, c = Object.assign(document.createElement('canvas'), { width: breite, height: hoehe });
-    c.getContext('2d')!.drawImage(this.male({ x: BREITE / 2, y: HOEHE / 2, jeFeld: DICHTE, breite, hoehe }, 20, weite, 1, [-0.75, -0.62, 1.05]), 0, 0);
+    const D = Gelaende.dichte, breite = GANZ_X * D, hoehe = GANZ_Y * D, c = Object.assign(document.createElement('canvas'), { width: breite, height: hoehe });
+    c.getContext('2d')!.drawImage(this.male({ x: BREITE / 2, y: HOEHE / 2, jeFeld: D, breite, hoehe }, 20, weite, 1, [-0.75, -0.62, 1.05]), 0, 0);
     return c;
   }
 
@@ -167,7 +175,7 @@ export class Gelaende {
     const s = Gelaende.s!;
     if (Gelaende.geladen?.karte !== this.k) this.backe();
     if (s.c.width !== b.breite || s.c.height !== b.hoehe) { s.c.width = b.breite; s.c.height = b.hoehe; }
-    s.male(s.programm(ZEIGEN, this.planet), { uKarte: [BREITE, HOEHE], uKamera: [b.x, b.y], uSchirm: [b.breite, b.hoehe], uJeFeld: b.jeFeld, uZeit: zeit, uWeite: weite, uLicht: licht, uSonne: sonne, uTon: ton(this.k.system) },
+    s.male(s.programm(ZEIGEN, this.planet), { uKarte: [GANZ_X, GANZ_Y], uRand: [RAND_X, RAND_Y], uKamera: [b.x, b.y], uSchirm: [b.breite, b.hoehe], uJeFeld: b.jeFeld, uZeit: zeit, uWeite: weite, uLicht: licht, uSonne: sonne, uTon: ton(this.k.system) },
       { uFarbe: 0, uForm: 1, uFeld: 2 }, b.breite, b.hoehe);
     return s.c;
   }
