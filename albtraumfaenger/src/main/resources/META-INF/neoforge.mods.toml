@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Stanis360"
+description = '''
+Schlaf unter dem Traumfänger ein und fang deine Albträume. Besiegt schenken sie dir Splitter und Gaben, gezähmt arbeiten sie für dich.
+'''
+
+[[dependencies.albtraumfaenger]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.albtraumfaenger]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

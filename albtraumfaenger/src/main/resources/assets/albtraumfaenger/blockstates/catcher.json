@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "albtraumfaenger:block/catcher"
+    },
+    "facing=east": {
+      "model": "albtraumfaenger:block/catcher",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "albtraumfaenger:block/catcher",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "albtraumfaenger:block/catcher",
+      "y": 270
+    }
+  }
+}

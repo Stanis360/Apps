@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "albtraumfaenger:block/dream_bricks"
+  }
+}

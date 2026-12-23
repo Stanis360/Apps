@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "BNC",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "N": {
+      "item": "albtraumfaenger:net_2"
+    },
+    "A": {
+      "item": "albtraumfaenger:shard_height"
+    },
+    "B": {
+      "item": "albtraumfaenger:shard_silence"
+    },
+    "C": {
+      "item": "albtraumfaenger:shard_dark"
+    },
+    "D": {
+      "item": "albtraumfaenger:shard_fire"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:net_3",
+    "count": 1
+  }
+}

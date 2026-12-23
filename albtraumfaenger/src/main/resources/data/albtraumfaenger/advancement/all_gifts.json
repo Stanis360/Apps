@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.albtraumfaenger.all_gifts"
+    },
+    "description": {
+      "translate": "advancement.albtraumfaenger.all_gifts.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "albtraumfaenger:first_gift"
+}
