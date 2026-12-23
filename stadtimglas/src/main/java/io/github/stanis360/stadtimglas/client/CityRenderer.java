@@ -35,6 +35,8 @@ final class CityRenderer implements BlockEntityRenderer<CityBlockEntity> {
     private static final RenderType SOLID = RenderType.entityCutout(StadtImGlas.id("textures/entity/city.png"));
     /** Schreibt keine Tiefe, sonst verdecken sich Kuppel und Spiegelung gegenseitig in Streifen. */
     private static final RenderType GLASS = RenderType.entityTranslucentEmissive(StadtImGlas.id("textures/entity/city.png"));
+    /** Für Rauch und Wolken. */
+    private static final RenderType SOFT = RenderType.entityTranslucentCull(StadtImGlas.id("textures/entity/city.png"));
     private static final int VIEW_DISTANCE = 128;
     private static final int[] CLOTHES = {0xFFE8703A, 0xFF3F7FD0, 0xFFD84848, 0xFF58A846, 0xFFE8C040, 0xFF8A5CC0, 0xFFE8E8E8, 0xFF40A8A0};
     private static final int[] HAIR = {0xFF4A2E1C, 0xFF2A2320, 0xFFC89048, 0xFF8A4A28};
@@ -66,11 +68,13 @@ final class CityRenderer implements BlockEntityRenderer<CityBlockEntity> {
             if (type != null && city.sites().containsKey(lot)) {
                 CityMesh site = new CityMesh();
                 new Architect(site, tier).lot(lot, type);
+                site.bake();
                 sites.put(lot, site);
             } else {
                 architect.lot(lot, type);
             }
         }
+        mesh.bake();
         Look look = new Look(hash, mesh, sites);
         city.clientMesh = look;
         return look;
@@ -112,20 +116,30 @@ final class CityRenderer implements BlockEntityRenderer<CityBlockEntity> {
             life(city, look.mesh, pose, buffers, radius, time, light, night);
         }
         ships(city, pose, buffers.getBuffer(SOLID), radius, time, light);
+        if (near && CityConfig.SHOW_LIFE.get()) {
+            VertexConsumer soft = buffers.getBuffer(SOFT);
+            smoke(look.mesh.chimneys, pose.last(), soft, radius, time, light);
+            if (city.tier() >= 3) {
+                clouds(pose.last(), soft, city.tier(), radius, time, light, level.getRainLevel(partialTick), night);
+            }
+        }
+        if (near && night > 0) {
+            look.mesh.draw(pose.last(), buffers.getBuffer(GLASS), Layer.HALO, LightTexture.FULL_BRIGHT, camX, camY, camZ, 1, night);
+        }
         GlassDome.draw(pose.last(), buffers.getBuffer(GLASS), radius, camX, camY, camZ, LightTexture.FULL_BRIGHT, night);
         pose.popPose();
     }
 
     private static void draw(CityMesh mesh, PoseStack.Pose pose, VertexConsumer out, int light, float camX, float camY, float camZ,
                              boolean near, float night, float scaleY) {
-        mesh.draw(pose, out, Layer.MAIN, light, camX, camY, camZ, scaleY);
-        mesh.draw(pose, out, Layer.GLOW, LightTexture.FULL_BRIGHT, camX, camY, camZ, scaleY);
+        mesh.draw(pose, out, Layer.MAIN, light, camX, camY, camZ, scaleY, 1);
+        mesh.draw(pose, out, Layer.GLOW, LightTexture.FULL_BRIGHT, camX, camY, camZ, scaleY, 1);
         if (near) {
-            mesh.draw(pose, out, Layer.DETAIL, light, camX, camY, camZ, scaleY);
+            mesh.draw(pose, out, Layer.DETAIL, light, camX, camY, camZ, scaleY, 1);
         }
         if (night > 0) {
             int glow = LightTexture.pack(15, Math.max(LightTexture.sky(light), (int) (15 * night)));
-            mesh.draw(pose, out, Layer.WINDOWS, glow, camX, camY, camZ, scaleY);
+            mesh.draw(pose, out, Layer.WINDOWS, glow, camX, camY, camZ, scaleY, 1);
         }
     }
 
@@ -160,6 +174,23 @@ final class CityRenderer implements BlockEntityRenderer<CityBlockEntity> {
             out.addVertex(pose, c[i * 3], c[i * 3 + 1], c[i * 3 + 2]).setColor(color).setUv(u, v)
                     .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, nx, ny, nz);
         }
+    }
+
+    /** Weicher Klotz für Rauch und Wolken: überall gleich hell beleuchtet, nur unten etwas dunkler. */
+    private static void puff(PoseStack.Pose pose, VertexConsumer out, int color, float x, float y, float z, float w, float h, float d, int light) {
+        float x0 = x - w / 2;
+        float x1 = x + w / 2;
+        float y1 = y + h;
+        float z0 = z - d / 2;
+        float z1 = z + d / 2;
+        int side = color & 0xFF000000 | (int) ((color >> 16 & 255) * 0.95f) << 16 | (int) ((color >> 8 & 255) * 0.96f) << 8 | (int) ((color & 255) * 0.98f);
+        int below = color & 0xFF000000 | (int) ((color >> 16 & 255) * 0.86f) << 16 | (int) ((color >> 8 & 255) * 0.89f) << 8 | (int) ((color & 255) * 0.94f);
+        face(pose, out, Architect.PLAIN, side, light, 0, 1, 0, x0, y, z1, x1, y, z1, x1, y1, z1, x0, y1, z1);
+        face(pose, out, Architect.PLAIN, side, light, 0, 1, 0, x1, y, z0, x0, y, z0, x0, y1, z0, x1, y1, z0);
+        face(pose, out, Architect.PLAIN, side, light, 0, 1, 0, x1, y, z1, x1, y, z0, x1, y1, z0, x1, y1, z1);
+        face(pose, out, Architect.PLAIN, side, light, 0, 1, 0, x0, y, z0, x0, y, z1, x0, y1, z1, x0, y1, z0);
+        face(pose, out, Architect.PLAIN, color, light, 0, 1, 0, x0, y1, z1, x1, y1, z1, x1, y1, z0, x0, y1, z0);
+        face(pose, out, Architect.PLAIN, below, light, 0, 1, 0, x0, y, z0, x1, y, z0, x1, y, z1, x0, y, z1);
     }
 
     private static int hash(int i, int salt) {
@@ -197,13 +228,27 @@ final class CityRenderer implements BlockEntityRenderer<CityBlockEntity> {
     private void life(CityBlockEntity city, CityMesh mesh, PoseStack pose, MultiBufferSource buffers, float radius, float time, int light, float night) {
         int tier = city.tier();
         VertexConsumer out = buffers.getBuffer(SOLID);
-        smoke(mesh.chimneys, pose.last(), out, radius, time, light);
         mills(mesh.mills, pose, out, time, light);
         if (city.poweredShare() > 0) {
             sparks(mesh.sparks, pose.last(), out, time);
         }
         if (tier >= 3) {
             tram(pose, out, radius, time, light, night);
+            for (int i = 0; i < tier * 3 - 5; i++) {
+                car(pose, out, tier, i, time, light, night);
+            }
+        }
+        float rain = city.getLevel().getRainLevel(1);
+        if (rain > 0.1f) {
+            snow(pose.last(), out, tier, radius, time, light, rain);
+        } else if (night < 0.5f) {
+            birds(pose, out, tier, radius, time, light);
+        }
+        if (night > 0.3f) {
+            fireflies(pose.last(), out, tier, radius, time);
+        }
+        if (city.joyful()) {
+            fireworks(pose.last(), out, tier, radius, time);
         }
         // Nachts sind weniger Leute unterwegs.
         int walkers = (int) (Math.min(city.population(), 8 + tier * 14) * (1 - 0.6 * night));
@@ -280,20 +325,148 @@ final class CityRenderer implements BlockEntityRenderer<CityBlockEntity> {
             if (!big && hash(c, 9) % 3 != 0) {
                 continue;
             }
-            int puffs = big ? 5 : 3;
+            int puffs = big ? 9 : 5;
             for (int i = 0; i < puffs; i++) {
                 float age = (time * (big ? 0.012f : 0.009f) + i / (float) puffs + hash(c, 10) % 100 / 100f) % 1;
-                float size = (big ? 0.055f : 0.03f) * Mth.sin((float) Math.PI * Math.min(1, age * 0.9f + 0.1f)) + 0.006f;
+                // Der Rauch quillt auf und wird dabei dünner.
+                float size = (big ? 0.035f : 0.02f) + (big ? 0.075f : 0.04f) * age;
+                int alpha = (int) (200 * Math.min(1, age * 8) * (1 - age) * (big ? 1 : 0.7f));
                 float x = spot.x() + age * age * 0.12f + Mth.sin(age * 9 + c) * 0.012f;
                 float y = spot.y() + age * (big ? 0.42f : 0.22f);
                 float z = spot.z() + Mth.cos(age * 7 + c) * 0.012f;
                 if (x * x + y * y + z * z > (radius - 0.12f) * (radius - 0.12f)) {
                     continue;
                 }
-                int shade = big ? (int) (110 + age * 90) : (int) (190 + age * 40);
-                cube(pose, out, Architect.PLAIN, 0xFF000000 | shade << 16 | shade << 8 | shade, x, y, z, size, size, size, light);
+                int shade = big ? (int) (95 + age * 110) : (int) (205 + age * 40);
+                puff(pose, out, alpha << 24 | shade << 16 | shade << 8 | shade, x, y, z, size, size, size, light);
             }
         }
+    }
+
+    /** Ein paar flache Wolken ziehen oben unter dem Glas. */
+    private static void clouds(PoseStack.Pose pose, VertexConsumer out, int tier, float radius, float time, int light, float rain, float night) {
+        int clouds = tier * 2 - 2;
+        int gray = (int) (255 - rain * 70 - night * 110);
+        for (int c = 0; c < clouds; c++) {
+            float y = radius * (0.74f + hash(c, 31) % 100 * 0.0013f);
+            float r = Mth.sqrt(radius * radius - y * y) * (0.35f + hash(c, 32) % 100 * 0.0035f);
+            float angle = time * 0.0009f * (1 + hash(c, 33) % 3 * 0.3f) + c * Mth.TWO_PI / clouds;
+            float x = Mth.cos(angle) * r;
+            float z = Mth.sin(angle) * r;
+            float s = 0.08f + 0.04f * tier;
+            for (int i = 0; i < 4; i++) {
+                float w = s * (1.7f - i * 0.25f + hash(c * 7 + i, 34) % 100 * 0.006f);
+                float dx = i == 0 ? 0 : (hash(c * 7 + i, 35) % 100 / 50f - 1) * s * 1.2f;
+                float dz = i == 0 ? 0 : (hash(c * 7 + i, 36) % 100 / 50f - 1) * s * 0.7f;
+                puff(pose, out, 0xD0000000 | gray << 16 | gray << 8 | Math.min(255, gray + 6),
+                        x + dx, y + (i == 0 ? 0 : 0.004f * i + s * 0.12f * (i % 2)), z + dz, w, s * (i == 0 ? 0.4f : 0.5f), w * 0.7f, light);
+            }
+        }
+    }
+
+    /** Regnet es draußen, schneit es unter dem Glas. */
+    private static void snow(PoseStack.Pose pose, VertexConsumer out, int tier, float radius, float time, int light, float rain) {
+        int flakes = (int) (90 * tier * rain);
+        for (int i = 0; i < flakes; i++) {
+            float angle = hash(i, 41) % 6283 / 1000f;
+            float r = radius * 0.95f * Mth.sqrt(hash(i, 42) % 1000 / 1000f);
+            float top = Mth.sqrt(radius * radius - r * r) * 0.97f;
+            float fall = (time * (0.010f + hash(i, 43) % 10 * 0.0006f) / Math.max(0.3f, top) + hash(i, 44) % 1000 / 1000f) % 1;
+            float size = 0.011f + hash(i, 45) % 3 * 0.004f;
+            cube(pose, out, Architect.PLAIN, -1, Mth.cos(angle) * r * 0.97f + Mth.sin(time * 0.05f + i) * 0.03f, top * (1 - fall),
+                    Mth.sin(angle) * r * 0.97f + Mth.cos(time * 0.04f + i) * 0.03f, size, size, size, light);
+        }
+    }
+
+    /** Ein kleiner Vogelschwarm kreist um das Rathaus. */
+    private static void birds(PoseStack pose, VertexConsumer out, int tier, float radius, float time, int light) {
+        for (int i = 0; i < 3 + tier; i++) {
+            float r = radius * 0.48f + (i % 3 - 1) * 0.1f;
+            float angle = -time * 0.013f / (0.5f + r * 0.3f) - (i + 1) / 2 * 0.11f / r;
+            float y = radius * 0.66f + Mth.sin(time * 0.03f + i * 0.8f) * 0.05f + i % 2 * 0.05f;
+            pose.pushPose();
+            pose.translate(Mth.cos(angle) * r, y, Mth.sin(angle) * r);
+            pose.mulPose(Axis.YP.rotation(-angle));
+            cube(pose.last(), out, Architect.PLAIN, 0xFFF4F4F4, 0, 0, 0, 0.014f, 0.012f, 0.045f, light);
+            float flap = Mth.sin(time * 0.55f + i * 1.7f) * 0.7f;
+            for (int side = -1; side <= 1; side += 2) {
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotation(side * flap));
+                cube(pose.last(), out, Architect.PLAIN, 0xFFD8DCE4, side * 0.028f, 0.006f, 0, 0.046f, 0.004f, 0.022f, light);
+                pose.popPose();
+            }
+            pose.popPose();
+        }
+    }
+
+    private static void fireflies(PoseStack.Pose pose, VertexConsumer out, int tier, float radius, float time) {
+        for (int i = 0; i < 12 * tier; i++) {
+            float blink = Mth.sin(time * 0.05f + hash(i, 51) % 628 / 100f);
+            if (blink < 0.1f) {
+                continue;
+            }
+            float angle = hash(i, 52) % 6283 / 1000f + Mth.sin(time * 0.006f + i) * 0.08f;
+            float r = radius * (0.62f + hash(i, 53) % 100 * 0.0028f);
+            float size = 0.012f * blink + 0.002f;
+            cube(pose, out, Architect.PLAIN, 0xFFE4FF7A, Mth.cos(angle) * r, 0.1f + hash(i, 54) % 100 * 0.0018f + Mth.sin(time * 0.02f + i * 2) * 0.04f,
+                    Mth.sin(angle) * r, size, size, size, LightTexture.FULL_BRIGHT);
+        }
+    }
+
+    /** Nach einem erfüllten Wunsch feiern die Leute. */
+    private static void fireworks(PoseStack.Pose pose, VertexConsumer out, int tier, float radius, float time) {
+        int length = 60;
+        for (int rocket = 0; rocket < 1 + tier; rocket++) {
+            float clock = time + rocket * 23;
+            int shot = (int) (clock / length);
+            float age = clock % length / length;
+            int seed = shot * 13 + rocket;
+            float angle = hash(seed, 61) % 6283 / 1000f;
+            float r = radius * 0.45f * (hash(seed, 62) % 100 / 100f);
+            float x = Mth.cos(angle) * r;
+            float z = Mth.sin(angle) * r;
+            float top = radius * (0.6f + hash(seed, 63) % 100 * 0.0016f);
+            int color = CLOTHES[hash(seed, 64) % 6];
+            if (age < 0.35f) {
+                float y = top * Mth.sin(age / 0.35f * Mth.HALF_PI);
+                for (int i = 0; i < 4; i++) {
+                    cube(pose, out, Architect.PLAIN, i == 0 ? 0xFFFFFFFF : 0xFFFFC860, x, y - i * 0.04f, z, 0.018f - i * 0.003f, 0.03f, 0.018f - i * 0.003f, LightTexture.FULL_BRIGHT);
+                }
+                continue;
+            }
+            float burst = (age - 0.35f) / 0.65f;
+            float spread = radius * 0.2f * (1 - (1 - burst) * (1 - burst) * (1 - burst));
+            float size = (0.022f + tier * 0.007f) * (1 - burst * burst);
+            for (int i = 0; i < 42; i++) {
+                float up = 1 - 2 * (i + 0.5f) / 42;
+                float flat = Mth.sqrt(1 - up * up);
+                float around = i * 2.39996f;
+                for (int trail = 0; trail < 2; trail++) {
+                    float s = spread * (1 - trail * 0.2f);
+                    cube(pose, out, Architect.PLAIN, trail == 0 ? color : 0xFFFFF0C0, x + Mth.cos(around) * flat * s, top + up * s - burst * burst * 0.12f,
+                            z + Mth.sin(around) * flat * s, size * (1 - trail * 0.45f), size * (1 - trail * 0.45f), size * (1 - trail * 0.45f), LightTexture.FULL_BRIGHT);
+                }
+            }
+        }
+    }
+
+    private static void car(PoseStack pose, VertexConsumer out, int tier, int i, float time, int light, float night) {
+        pose.pushPose();
+        onStreet(pose, tier, 2000 + i, time, 0.018f + hash(i, 71) % 5 * 0.0015f, 0.032f);
+        PoseStack.Pose p = pose.last();
+        int paint = CLOTHES[hash(i, 72) % CLOTHES.length];
+        for (int w = 0; w < 4; w++) {
+            cube(p, out, Architect.PLAIN, 0xFF24262C, w % 2 == 0 ? -0.022f : 0.022f, 0, w < 2 ? -0.03f : 0.03f, 0.01f, 0.018f, 0.02f, light);
+        }
+        cube(p, out, Architect.PLAIN, paint, 0, 0.009f, 0, 0.048f, 0.02f, 0.105f, light);
+        cube(p, out, Architect.PLAIN, 0xFFB4D4E4, 0, 0.029f, -0.006f, 0.04f, 0.015f, 0.056f, light);
+        cube(p, out, Architect.PLAIN, paint, 0, 0.044f, -0.006f, 0.042f, 0.005f, 0.05f, light);
+        int lamp = night > 0.2f ? LightTexture.FULL_BRIGHT : light;
+        for (int side = -1; side <= 1; side += 2) {
+            cube(p, out, Architect.PLAIN, 0xFFFFF4C8, side * 0.016f, 0.015f, 0.053f, 0.01f, 0.008f, 0.004f, lamp);
+            cube(p, out, Architect.PLAIN, 0xFFE83A30, side * 0.016f, 0.015f, -0.053f, 0.01f, 0.008f, 0.004f, lamp);
+        }
+        pose.popPose();
     }
 
     private static void mills(List<Spot> mills, PoseStack pose, VertexConsumer out, float time, int light) {

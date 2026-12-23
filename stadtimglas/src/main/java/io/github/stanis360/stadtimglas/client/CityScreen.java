@@ -1,6 +1,7 @@
 package io.github.stanis360.stadtimglas.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.stanis360.stadtimglas.StadtImGlas;
 import io.github.stanis360.stadtimglas.block.CityBlockEntity;
 import io.github.stanis360.stadtimglas.craft.CityRecipe;
 import io.github.stanis360.stadtimglas.craft.Cost;
@@ -32,6 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -43,10 +45,13 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
-/** Menü mit drei Reitern. Alles ist gezeichnet statt aus einer Textur, darum lässt es sich leicht umbauen. */
+/** Menü mit drei Reitern. Nur der Rahmen kommt aus einer Textur, der Rest ist gezeichnet und lässt sich leicht umbauen. */
 public final class CityScreen extends AbstractContainerScreen<CityMenu> {
-    private static final int BACKGROUND = 0xFF3A2530;
+    private static final ResourceLocation FRAME = StadtImGlas.id("textures/gui/city.png");
+    /** So weit steht der Rahmen über das Menü hinaus. */
+    private static final int FRAME_WIDTH = 4;
     private static final int PANEL = 0xFF291A22;
+    private static final int PANEL_EDGE = 0xFF1B1016;
     private static final int BORDER = 0xFFE0AC48;
     private static final int SLOT = 0xFF1C1118;
     private static final int SLOT_EDGE = 0xFF6B4A50;
@@ -76,7 +81,15 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     private static final int[] COLORS = {0xFFC8553D, 0xFFB98A4F, 0xFF6A5A60, 0xFFD9B23F, 0xFF4FA045, 0xFF9A62C8, 0xFF3FA8C8};
     private static final Item[] ICONS = {Items.RED_BED, Items.CRAFTING_TABLE, Items.FURNACE, Items.WHEAT, Items.OAK_SAPLING, Items.EMERALD, Items.LIGHTNING_ROD};
 
-    private enum Tab { CITY, ORDERS, STOCK }
+    private enum Tab {
+        CITY(Items.FILLED_MAP), ORDERS(Items.WRITABLE_BOOK), STOCK(Items.CHEST);
+
+        final Item icon;
+
+        Tab(Item icon) {
+            this.icon = icon;
+        }
+    }
 
     private static Tab tab = Tab.CITY;
     private static int selected;
@@ -191,10 +204,15 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     // ---------------------------------------------------------------- Zeichnen
 
     @Override
+    protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {
+        return !inside(x, y, left - FRAME_WIDTH, top - FRAME_WIDTH, imageWidth + FRAME_WIDTH * 2, imageHeight + FRAME_WIDTH * 2);
+    }
+
+    @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, BORDER);
-        g.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + imageHeight - 1, 0xFF1C1118);
-        g.fill(leftPos + 2, topPos + 2, leftPos + imageWidth - 2, topPos + imageHeight - 2, BACKGROUND);
+        int width = imageWidth + FRAME_WIDTH * 2;
+        int height = imageHeight + FRAME_WIDTH * 2;
+        g.blit(FRAME, leftPos - FRAME_WIDTH, topPos - FRAME_WIDTH, 0, 0, width, height, width, height);
         for (Slot slot : menu.slots) {
             if (slot.isActive()) {
                 slot(g, leftPos + slot.x, topPos + slot.y);
@@ -221,13 +239,38 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     }
 
     private static void slot(GuiGraphics g, int x, int y) {
-        g.fill(x - 1, y - 1, x + 17, y + 17, SLOT_EDGE);
+        g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF120A0F);
+        g.fill(x, y, x + 17, y + 17, SLOT_EDGE);
         g.fill(x, y, x + 16, y + 16, SLOT);
     }
 
+    /** Vertiefte Fläche. */
+    private static void panel(GuiGraphics g, int x0, int y0, int x1, int y1) {
+        g.fill(x0, y0, x1, y1, PANEL_EDGE);
+        g.fill(x0 + 1, y0 + 1, x1, y1, 0xFF573A44);
+        g.fill(x0 + 1, y0 + 1, x1 - 1, y1 - 1, PANEL);
+    }
+
+    /** Erhabene Fläche mit heller Oberkante. */
+    private static void raised(GuiGraphics g, int x0, int y0, int x1, int y1, int border, int top, int bottom) {
+        g.fill(x0, y0, x1, y1, border);
+        g.fillGradient(x0 + 1, y0 + 1, x1 - 1, y1 - 1, top, bottom);
+        g.fill(x0 + 1, y0 + 1, x1 - 1, y0 + 2, 0x30FFFFFF);
+        g.fill(x0 + 1, y1 - 2, x1 - 1, y1 - 1, 0x30000000);
+    }
+
+    /** Dünner Balken, share von 0 bis 1. */
+    private static void bar(GuiGraphics g, int x, int y, int width, double share, int color) {
+        g.fill(x, y, x + width, y + 2, 0xFF120A0F);
+        g.fill(x, y, x + (int) Math.round(width * Mth.clamp(share, 0, 1)), y + 2, color);
+    }
+
     private void button(GuiGraphics g, int x, int y, int width, int height, Component label, boolean active, boolean hover) {
-        g.fill(x, y, x + width, y + height, active ? BORDER : SLOT_EDGE);
-        g.fill(x + 1, y + 1, x + width - 1, y + height - 1, active ? hover ? 0xFF8A5A3C : 0xFF6B4334 : PANEL);
+        if (active) {
+            raised(g, x, y, x + width, y + height, BORDER, hover ? 0xFFA9704A : 0xFF8A5638, hover ? 0xFF7E4E36 : 0xFF5F3A2A);
+        } else {
+            raised(g, x, y, x + width, y + height, SLOT_EDGE, 0xFF3A262F, PANEL);
+        }
         g.drawString(font, label, x + (width - font.width(label)) / 2, y + (height - 7) / 2, active ? GOLD : MUTED, false);
     }
 
@@ -239,12 +282,18 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         for (Tab t : Tab.values()) {
             int x = LEFT + t.ordinal() * 80;
             boolean open = t == tab;
-            g.fill(x, 20, x + 78, 34, open ? BORDER : SLOT_EDGE);
-            g.fill(x + 1, 21, x + 77, open ? 34 : 33, open ? 0xFF6B4334 : PANEL);
+            boolean hover = inside(mx, my, x, 20, 78, 14);
+            if (open) {
+                raised(g, x, 19, x + 78, 35, BORDER, 0xFF8A5638, 0xFF5F3A2A);
+            } else {
+                raised(g, x, 21, x + 78, 34, SLOT_EDGE, hover ? 0xFF54363F : 0xFF3A262F, hover ? 0xFF3A262F : PANEL);
+            }
             Component label = Component.translatable("gui.stadtimglas.tab." + t.name().toLowerCase(Locale.ROOT));
-            g.drawString(font, label, x + (78 - font.width(label)) / 2, 23, open ? GOLD : MUTED, false);
+            int start = x + (78 - font.width(label) - 13) / 2;
+            small(g, new ItemStack(t.icon), start, open ? 22 : 23, 10);
+            g.drawString(font, label, start + 13, open ? 23 : 24, open ? GOLD : MUTED, false);
         }
-        g.fill(LEFT, 34, RIGHT, 48, PANEL);
+        panel(g, LEFT, 35, RIGHT, 49);
         statCount = 0;
         int x = LEFT + 2;
         CityStats stats = city.stats();
@@ -260,9 +309,9 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
     }
 
     private int stat(GuiGraphics g, int x, Item icon, String text, int color) {
-        small(g, new ItemStack(icon), x, 36, 10);
-        g.drawString(font, text, x + 12, 37, color, false);
-        int next = x + 17 + font.width(text);
+        small(g, new ItemStack(icon), x + 1, 37, 10);
+        g.drawString(font, text, x + 13, 38, color, false);
+        int next = x + 18 + font.width(text);
         statEnds[statCount++] = next - 3;
         return next;
     }
@@ -331,15 +380,17 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
 
     private void renderCity(GuiGraphics g, int mx, int my, float partialTick) {
         int tier = city.tier();
-        g.fill(LEFT, TOP, LEFT + CONTENT, TOP + CONTENT, PANEL);
         for (int row = 0; row < CONTENT; row++) {
             double y = row + 0.5 - CONTENT / 2.0;
             int half = (int) Math.sqrt(Math.max(0, CONTENT * CONTENT / 4.0 - y * y));
             int c = LEFT + CONTENT / 2;
-            g.fill(c - half, TOP + row, c + half, TOP + row + 1, BORDER);
-            int inner = (int) Math.sqrt(Math.max(0, Math.pow(CONTENT / 2.0 - 1.5, 2) - y * y));
-            g.fill(c - inner, TOP + row, c + inner, TOP + row + 1, 0xFF55575E);
+            g.fill(c - half, TOP + row, c + half, TOP + row + 1, row < CONTENT / 2 ? 0xFFF2C868 : 0xFFB07F2E);
+            int inner = (int) Math.sqrt(Math.max(0, Math.pow(CONTENT / 2.0 - 2, 2) - y * y));
+            g.fill(c - inner, TOP + row, c + inner, TOP + row + 1, 0xFF6A4A2C);
+            int lawn = (int) Math.sqrt(Math.max(0, Math.pow(CONTENT / 2.0 - 3, 2) - y * y));
+            g.fill(c - lawn, TOP + row, c + lawn, TOP + row + 1, row % 4 < 2 ? 0xFF4C7F35 : 0xFF487A32);
         }
+        streets(g, tier);
         int hovered = lotAt(mx, my);
         for (int lot : CityGrid.lots(tier)) {
             lot(g, lot, city.building(lot), city.progress(lot, partialTick), lot == hovered);
@@ -351,8 +402,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             int y = TOP + i * ROW;
             boolean hover = inside(mx, my, LIST_X, y, RIGHT - LIST_X, ROW);
             if (i == selected) {
-                g.fill(LIST_X, y, RIGHT, y + ROW, BORDER);
-                g.fill(LIST_X + 1, y + 1, RIGHT - 1, y + ROW - 1, 0xFF6B4334);
+                raised(g, LIST_X, y, RIGHT, y + ROW, BORDER, 0xFF8A5638, 0xFF5F3A2A);
             } else if (hover) {
                 g.fill(LIST_X, y, RIGHT, y + ROW, HOVER);
             }
@@ -363,10 +413,29 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             }
             BuildingType type = BuildingType.values()[i];
             g.fill(LIST_X + 2, y + 1, LIST_X + 14, y + ROW - 1, COLORS[i]);
+            g.fill(LIST_X + 2, y + 1, LIST_X + 14, y + 2, 0x40FFFFFF);
             small(g, new ItemStack(ICONS[i]), LIST_X + 3, y + 1, 10);
             boolean affordable = Cost.affordable(Cost.building(type, tier), city.stock(), minecraft.player.getInventory());
-            g.drawString(font, name(type), LIST_X + 17, y + 2, !affordable ? 0xFF8E7674 : i == selected ? GOLD : TEXT, false);
+            g.drawString(font, name(type), LIST_X + 17, y + 2, !affordable ? 0xFFA08C88 : i == selected ? GOLD : TEXT, false);
             right(g, Component.literal(Integer.toString(stats.count(type))), RIGHT - 4, y + 2, MUTED);
+        }
+    }
+
+    private void streets(GuiGraphics g, int tier) {
+        double r = CityGrid.radius(tier) - 0.15;
+        int width = Math.max(2, (int) Math.round(CityGrid.ROAD * mapScale()));
+        for (int line = 0; line <= CityGrid.HALF; line += 2) {
+            double at = CityGrid.center(tier, line) + (CityGrid.cell(tier) + CityGrid.ROAD) / 2;
+            if (at > r - 0.1) {
+                break;
+            }
+            double half = Math.sqrt(r * r - at * at);
+            for (int side = -1; side <= 1; side += 2) {
+                int x = mapX(side * at) - width / 2;
+                int y = mapY(side * at) - width / 2;
+                g.fill(x, mapY(-half), x + width, mapY(half), 0xFF7C7A78);
+                g.fill(mapX(-half), y, mapX(half), y + width, 0xFF7C7A78);
+            }
         }
     }
 
@@ -382,6 +451,17 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         int y1 = y0 + size;
         int color = lot == CityGrid.CENTER ? 0xFFFFD34D : type == null ? 0xFF6FAE45 : COLORS[type.ordinal()];
         g.fill(x0, y0, x1, y1, color);
+        if (size >= 5) {
+            // Helle Kante oben links, dunkle unten rechts
+            g.fill(x0, y0, x1, y0 + 1, 0x40FFFFFF);
+            g.fill(x0, y0, x0 + 1, y1, 0x28FFFFFF);
+            g.fill(x0, y1 - 1, x1, y1, 0x48000000);
+            g.fill(x1 - 1, y0, x1, y1, 0x30000000);
+        }
+        if (lot == CityGrid.CENTER) {
+            float icon = Math.min(16, size - 1);
+            small(g, new ItemStack(Items.CLOCK), x0 + (size - icon) / 2, y0 + (size - icon) / 2, icon);
+        }
         if (type != null && size >= 7) {
             float icon = Math.min(16, size - 1);
             small(g, new ItemStack(ICONS[type.ordinal()]), x0 + (size - icon) / 2, y0 + (size - icon) / 2, icon);
@@ -429,7 +509,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         for (int i = 0; i < slots; i++) {
             int x = orderX(i);
             int y = orderY(i);
-            g.fill(x, y, x + ORDER_WIDTH, y + ORDER_HEIGHT - 2, PANEL);
+            panel(g, x, y, x + ORDER_WIDTH, y + ORDER_HEIGHT - 2);
             slot(g, x + 3, y + 3);
             if (i >= city.orders().size()) {
                 if (i == city.orders().size()) {
@@ -451,11 +531,14 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
                     : order.state == Order.State.WORKING && order.effort > 0
                     ? Component.translatable("gui.stadtimglas.order.project", (int) (order.progress * 100 / order.effort))
                     : Component.translatable("gui.stadtimglas.order." + order.state.name().toLowerCase(Locale.ROOT));
-            clipped(g, state, x + 22, y + 12, nameWidth + 6, order.state == Order.State.DONE ? GOOD : busy ? GOLD : WARN);
+            clipped(g, state, x + 22, y + 11, nameWidth + 6, order.state == Order.State.DONE ? GOOD : busy ? GOLD : WARN);
+            boolean project = order.state == Order.State.WORKING && order.effort > 0;
+            double share = project ? order.progress / (double) order.effort : city.stock().count(order.target) / (double) Math.max(1, order.amount);
+            bar(g, x + 2, y + ORDER_HEIGHT - 4, ORDER_WIDTH - 4, share, project ? BORDER : share >= 1 ? 0xFF6DB356 : 0xFFCF8A45);
             right(g, Component.literal(amount(order.amount)), x + ORDER_WIDTH - 4, y + 2, TEXT);
             for (int side = 0; side < 2; side++) {
                 int bx = x + ORDER_WIDTH - 26 + side * 13;
-                button(g, bx, y + 11, 12, 10, Component.literal(side == 0 ? "-" : "+"), true, inside(mx, my, bx, y + 11, 12, 10));
+                button(g, bx, y + 10, 12, 10, Component.literal(side == 0 ? "-" : "+"), true, inside(mx, my, bx, y + 10, 12, 10));
             }
         }
     }
@@ -512,6 +595,13 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             if (stock.count(i) > 0) {
                 g.renderItem(stock.kind(i), x, y);
                 count(g, number(stock.count(i)), x + 17, y + 17);
+                double full = stock.count(i) / (double) stock.limit();
+                if (full >= 0.9) {
+                    g.pose().pushPose();
+                    g.pose().translate(0, 0, 200);
+                    g.fill(x, y, x + 16, y + 1, full >= 1 ? 0xFFD8574A : 0xFFE0AC48);
+                    g.pose().popPose();
+                }
             }
             if (inside(mx, my, x - 1, y - 1, 18, 18)) {
                 g.fill(x, y, x + 16, y + 16, HOVER);
@@ -522,7 +612,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
         g.drawString(font, Component.translatable(city.isHungry() ? "gui.stadtimglas.food.hungry" : "gui.stadtimglas.food.ok"), LEFT + 96, 138,
                 city.isHungry() ? WARN : MUTED, false);
 
-        g.fill(WISH_X, TOP, RIGHT, TOP + 74, PANEL);
+        panel(g, WISH_X, TOP, RIGHT, TOP + 74);
         Component heading = Component.translatable("gui.stadtimglas.wish");
         g.drawString(font, heading, WISH_X + (RIGHT - WISH_X - font.width(heading)) / 2, TOP + 4, GOLD, false);
         ItemStack wish = city.wish();
@@ -633,7 +723,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
                 continue;
             }
             boolean exists = i < city.orders().size();
-            if (exists && inside(mx, my, x + ORDER_WIDTH - 26, y + 11, 25, 10)) {
+            if (exists && inside(mx, my, x + ORDER_WIDTH - 26, y + 10, 25, 10)) {
                 send((mx < x + ORDER_WIDTH - 13 ? CityMenu.ORDER_LESS : CityMenu.ORDER_MORE) + i);
             } else if (exists && button == 1) {
                 order(i, ItemStack.EMPTY);
@@ -797,7 +887,7 @@ public final class CityScreen extends AbstractContainerScreen<CityMenu> {
             lines.add(gray("upgrade.space", width, width));
             return null;
         }
-        if (inside(mx, my, LEFT, 34, RIGHT - LEFT, 14)) {
+        if (inside(mx, my, LEFT, 35, RIGHT - LEFT, 14)) {
             int which = 0;
             while (which < 4 && mx >= statEnds[which]) {
                 which++;

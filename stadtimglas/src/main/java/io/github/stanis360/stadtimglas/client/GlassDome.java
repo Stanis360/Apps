@@ -26,8 +26,8 @@ final class GlassDome {
             }
         }
         double yaw = Math.atan2(camZ, camX) - 0.62;
-        reflection(pose, out, r * 1.006f, yaw, 0.72, 0.2, 0.26, (int) (0x50 * (1 - 0.6f * night)), light);
-        reflection(pose, out, r * 1.006f, yaw - 0.42, 0.62, 0.045, 0.17, (int) (0x38 * (1 - 0.6f * night)), light);
+        reflection(pose, out, r * 1.006f, yaw, 0.72, 0.2, 0.26, (int) (0x78 * (1 - 0.6f * night)), light);
+        reflection(pose, out, r * 1.006f, yaw - 0.42, 0.62, 0.045, 0.17, (int) (0x58 * (1 - 0.6f * night)), light);
     }
 
     private static void corner(PoseStack.Pose pose, VertexConsumer out, float r, int ring, int step, int up, int around,
@@ -48,7 +48,7 @@ final class GlassDome {
 
     /** Abgerundetes Rechteck auf der Kugel. */
     private static void reflection(PoseStack.Pose pose, VertexConsumer out, float r, double yaw, double pitch, double width, double height, int alpha, int light) {
-        int rows = 12;
+        int rows = 24;
         for (int i = 0; i < rows; i++) {
             double t0 = -1 + 2.0 * i / rows;
             double t1 = -1 + 2.0 * (i + 1) / rows;
@@ -59,10 +59,13 @@ final class GlassDome {
             for (int j = 0; j < strips; j++) {
                 double s0 = -1 + 2.0 * j / strips;
                 double s1 = -1 + 2.0 * (j + 1) / strips;
-                point(pose, out, r, yaw + w0 * s0, pitch + t0 * height, alpha, light);
-                point(pose, out, r, yaw + w1 * s0, pitch + t1 * height, alpha, light);
-                point(pose, out, r, yaw + w1 * s1, pitch + t1 * height, alpha, light);
-                point(pose, out, r, yaw + w0 * s1, pitch + t0 * height, alpha, light);
+                // Nach unten läuft die Spiegelung weich aus.
+                int a0 = (int) (alpha * (t0 + 1) / 2);
+                int a1 = (int) (alpha * (t1 + 1) / 2);
+                point(pose, out, r, yaw + w0 * s0, pitch + t0 * height, a0, light);
+                point(pose, out, r, yaw + w1 * s0, pitch + t1 * height, a1, light);
+                point(pose, out, r, yaw + w1 * s1, pitch + t1 * height, a1, light);
+                point(pose, out, r, yaw + w0 * s1, pitch + t0 * height, a0, light);
             }
         }
     }

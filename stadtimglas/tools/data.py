@@ -1,6 +1,6 @@
 # Wird von assets.py ausgeführt: Modelle, Rezepte, Wünsche, Geschenke und Texte.
 TEX = f'{MOD}:block/'
-for name, n in dict(metal=28, oak=29, brass=30, grass=0, white=12, brick=9, timber=8, tower=13, red=24, leaves=31, sand=43, blue=26).items():
+for name, n in dict(metal=28, oak=56, brass=30, grass=0, white=12, brick=9, timber=8, tower=13, red=24, leaves=31, sand=43, blue=26).items():
     png(f'block/{name}', atlas[n // 8 * 16:n // 8 * 16 + 16, n % 8 * 16:n % 8 * 16 + 16])
 g = np.zeros((16, 16, 4))
 g[..., :3] = h('#dff2fa')
@@ -42,6 +42,35 @@ write(f'data/{MOD}/recipe/city.json', {
     'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['GGG', 'GBG', 'PCP'],
     'key': {'G': {'tag': 'c:glass_blocks'}, 'B': {'tag': 'minecraft:beds'}, 'P': {'tag': 'minecraft:planks'}, 'C': {'item': 'minecraft:crafting_table'}},
     'result': {'id': f'{MOD}:city', 'count': 1}})
+
+
+# ---------------------------------------------------------------- Menü: Rahmen aus Nussholz und Messing
+# Er steht auf jeder Seite 4 Pixel über das Menü hinaus.
+W, H = 264, 248
+gui = np.zeros((H, W, 4))
+gui[:H, :W, 3] = 255
+wood = np.tile(atlas[112:128, :16, :3], (16, 17, 1))
+gui[:H, :W, :3] = wood[:H, :W]
+gy, gx = np.indices((H, W))
+edge = np.minimum(np.minimum(gx, W - 1 - gx), np.minimum(gy, H - 1 - gy))
+gui[:H, :W, :3][edge == 0] = h('#2b170c')
+gui[:H, :W, :3][edge == 1] *= 1.35
+gui[:H, :W, :3][edge == 4] = h('#3a2011')
+gui[:H, :W, :3][edge == 5] = h('#e0ac48')
+felt = noise('#3a2530', '#3c2732', '#38232e', size=(H, W))
+glow_in = np.clip(1 - np.hypot((gx - W / 2) / W, (gy - H * .3) / H) * 1.1, 0, 1)[..., None]
+felt = felt * (.84 + .3 * glow_in)
+gui[:H, :W, :3][edge > 5] = felt[edge > 5]
+gui[:H, :W, :3][edge == 6] *= .7
+for cy in (0, H - 9):
+    for cx in (0, W - 9):
+        corner = np.zeros((9, 9, 3)) + h('#d6a03c')
+        corner[0] = corner[:, 0] = h('#fbe08c')
+        corner[8] = corner[:, 8] = h('#8a5d1e')
+        corner[3:6, 3:6] = h('#a87628')
+        corner[3, 3:5] = corner[3:5, 3] = h('#fff0b8')
+        gui[cy:cy + 9, cx:cx + 9, :3] = corner
+png('gui/city', gui)
 
 
 # ---------------------------------------------------------------- Teile, die nur die Stadt kann

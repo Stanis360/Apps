@@ -12,9 +12,14 @@ final class Architect {
     static final int RED_ROOF = 24, DARK_ROOF = 25, BLUE_ROOF = 26, FLAT_ROOF = 27, METAL = 28, OAK = 29, BRASS = 30, LEAVES = 31;
     static final int LOG = 32, FURNACE = 33, FIRE = 34, RED_AWNING = 35, YELLOW_AWNING = 36, COIL = 37, PLAIN = 38, SCAFFOLD = 39;
     static final int CRATE = 40, GOLD = 41, CYAN = 42, SANDSTONE = 43, COLUMN = 44, CLOCK = 45, RAIL = 46, FLOWERS = 47, STEEL = 48, GREENHOUSE = 49;
+    static final int HALO = 50, TEAL_TOWER = 52, BRONZE_TOWER = 53, DECO_TOWER = 54, ONYX_TOWER = 55, WALNUT = 56;
 
     private static final int WHITE = CityMesh.WHITE;
     private static final int[] LEAF_TINTS = {WHITE, 0xFFE8FFD0, 0xFFD0F0C8, 0xFFFFE0A0, 0xFFFFC8DC};
+    /** Putzfarben, Dachfarben und Blüten. So sehen auch gleiche Häuser verschieden aus. */
+    private static final int[] PLASTER = {WHITE, WHITE, 0xFFFFE2B8, 0xFFFFD0C0, 0xFFD6E8F4, 0xFFDDF0D0, 0xFFFFF0A8, 0xFFE8D8F0};
+    private static final int[] SHINGLES = {WHITE, WHITE, 0xFFFFD8B0, 0xFFE0D0D8, 0xFFFFECC8};
+    private static final int[] BLOSSOMS = {0xFFF2D13C, 0xFFE8554D, 0xFFFFFFFF, 0xFFC06BE0, 0xFFFF9BC4, 0xFFFFA040};
     static final double WALK = 0.012;
 
     private final CityMesh m;
@@ -37,7 +42,9 @@ final class Architect {
         for (int line = 0; line <= CityGrid.HALF; line += 2) {
             street(CityGrid.center(tier, line) + cell / 2 + CityGrid.ROAD / 2);
         }
+        rim(r);
         pedestal(r);
+        knob(r);
     }
 
     /** Zwei Straßen in jeder Richtung mit diesem Abstand zur Mitte. */
@@ -65,7 +72,32 @@ final class Architect {
                 }
                 m.on(Layer.MAIN);
             }
+            if (tier >= 4) {
+                crossings(at, half);
+            }
         }
+    }
+
+    /** Zebrastreifen vor jeder Kreuzung. */
+    private void crossings(double at, double half) {
+        m.on(Layer.DETAIL);
+        for (int line = 0; line <= CityGrid.HALF; line += 2) {
+            double cross = CityGrid.center(tier, line) + cell / 2 + CityGrid.ROAD / 2;
+            for (int side = -1; side <= 1; side += 2) {
+                for (int end = -1; end <= 1; end += 2) {
+                    double t = side * cross + end * (CityGrid.ROAD / 2 + 0.035);
+                    if (Math.abs(t) > half - 0.12) {
+                        continue;
+                    }
+                    for (int i = -2; i <= 2; i++) {
+                        double s = at + i * 0.028;
+                        m.quad(PLAIN, 0xFFF2F0EA, 0, 0, 0.1f, 0.1f, t - 0.025, 0.0105, s + 0.008, t + 0.025, 0.0105, s + 0.008, t + 0.025, 0.0105, s - 0.008, t - 0.025, 0.0105, s - 0.008);
+                        m.quad(PLAIN, 0xFFF2F0EA, 0, 0, 0.1f, 0.1f, s - 0.008, 0.011, t + 0.025, s + 0.008, 0.011, t + 0.025, s + 0.008, 0.011, t - 0.025, s - 0.008, 0.011, t - 0.025);
+                    }
+                }
+            }
+        }
+        m.on(Layer.MAIN);
     }
 
     private void disc(int tile, double inner, double outer, double y) {
@@ -84,32 +116,109 @@ final class Architect {
     }
 
     private static int segments(double radius) {
-        return Math.max(32, (int) Math.round(radius * 2.5) * 4);
+        return Math.max(64, (int) Math.round(radius * 2.5) * 4);
     }
 
-    /** Dunkler Metallsockel, darauf ein Kranz aus Holzblöcken und ein Messingring als Fassung für das Glas. */
+    /** Bäume, Büsche und Blumen auf dem Streifen, auf dem kein Bauplatz liegt. */
+    private void rim(double r) {
+        Random random = new Random(tier * 97L);
+        double free = r - (tier >= 3 ? 0.34 : 0.3);
+        double lot = cell / 2 + 0.05;
+        double road = CityGrid.ROAD / 2 + 0.05;
+        java.util.List<double[]> taken = new java.util.ArrayList<>();
+        for (int n = 0; n < r * r * 40; n++) {
+            double a = random.nextDouble() * Math.PI * 2;
+            double d = Math.sqrt(random.nextDouble()) * free;
+            double x = Math.cos(a) * d;
+            double z = Math.sin(a) * d;
+            boolean blocked = Math.abs(x) < lot && Math.abs(z) < lot || taken.stream().anyMatch(t -> Math.hypot(t[0] - x, t[1] - z) < 0.15);
+            for (int line = 0; line <= CityGrid.HALF && !blocked; line += 2) {
+                double street = CityGrid.center(tier, line) + cell / 2 + CityGrid.ROAD / 2;
+                blocked = street < r - 0.3 && (Math.abs(Math.abs(x) - street) < road || Math.abs(Math.abs(z) - street) < road);
+            }
+            for (int other : CityGrid.lots(tier)) {
+                blocked |= Math.abs(CityGrid.center(tier, CityGrid.column(other)) - x) < lot && Math.abs(CityGrid.center(tier, CityGrid.row(other)) - z) < lot;
+            }
+            if (blocked) {
+                continue;
+            }
+            taken.add(new double[] {x, z});
+            double room = CityGrid.domeHeight(tier, Math.abs(x) + 0.09, Math.abs(z) + 0.09) - 0.06;
+            m.origin(x, -WALK + 0.001, z, 0);
+            int kind = random.nextInt(10);
+            if (kind < 4 && room > 0.18) {
+                tree(0, 0, 0.17 + random.nextDouble() * 0.14, room, random);
+            } else if (kind < 6) {
+                m.on(Layer.DETAIL).block(LEAVES, LEAF_TINTS[random.nextInt(LEAF_TINTS.length)], 0, WALK, 0, 0.09, 0.06, 0.08);
+                m.block(LEAVES, WHITE, 0.045, WALK, 0.03, 0.06, 0.04, 0.06);
+            } else if (kind == 6) {
+                m.on(Layer.DETAIL).block(COBBLE, WHITE, 0, WALK, 0, 0.07, 0.035, 0.05);
+                m.block(COBBLE, 0xFFDDDDDD, 0.035, WALK, 0.025, 0.04, 0.02, 0.04);
+            } else {
+                for (int i = 0; i < 5; i++) {
+                    flower((random.nextDouble() - 0.5) * 0.14, (random.nextDouble() - 0.5) * 0.14, WALK, random);
+                }
+            }
+            m.on(Layer.MAIN);
+        }
+        m.origin(0, 0, 0, 0);
+    }
+
+    private void flower(double x, double z, double y, Random random) {
+        double tall = 0.014 + random.nextDouble() * 0.014;
+        m.on(Layer.DETAIL).block(LEAVES, WHITE, x, y, z, 0.006, tall, 0.006);
+        m.block(PLAIN, BLOSSOMS[random.nextInt(BLOSSOMS.length)], x, y + tall, z, 0.018, 0.01, 0.018);
+    }
+
+    /** Nussholz mit Messingbändern auf einem dunklen Metallfuß, oben ein Messingring als Fassung für das Glas. */
     private void pedestal(double r) {
         ring(METAL, r * 0.8, r * 0.8, -1, -0.45, CityMesh.TILE);
         ring(BRASS, r * 0.86, r * 0.86, -1, -0.92, CityMesh.TILE);
         ledge(BRASS, r * 0.8, r * 0.86, -0.92, true);
         ring(BRASS, r * 0.84, r * 0.84, -0.5, -0.45, CityMesh.TILE);
         ledge(METAL, r * 0.78, r * 1.03, -0.45, false);
-        int blocks = Math.max(14, (int) Math.round(r * 2 * Math.PI / 0.62));
-        for (int i = 0; i < blocks; i++) {
-            double a = Math.PI * 2 * i / blocks;
-            double half = Math.PI / blocks * 0.94;
-            double out = r + 0.045;
-            double in = r - 0.12;
-            double ax = Math.cos(a - half), az = Math.sin(a - half), bx = Math.cos(a + half), bz = Math.sin(a + half);
-            m.quad(OAK, WHITE, 0, 0, 1, 0.8f, bx * out, -0.45, bz * out, ax * out, -0.45, az * out, ax * out, -0.05, az * out, bx * out, -0.05, bz * out);
-            m.quad(OAK, WHITE, 0, 0, 1, 0.25f, bx * out, -0.05, bz * out, ax * out, -0.05, az * out, ax * in, -0.05, az * in, bx * in, -0.05, bz * in);
-            m.quad(OAK, 0xFFBBBBBB, 0, 0, 0.2f, 0.8f, ax * out, -0.45, az * out, ax * in, -0.45, az * in, ax * in, -0.05, az * in, ax * out, -0.05, az * out);
-            m.quad(OAK, 0xFFBBBBBB, 0, 0, 0.2f, 0.8f, bx * in, -0.45, bz * in, bx * out, -0.45, bz * out, bx * out, -0.05, bz * out, bx * in, -0.05, bz * in);
+        ring(WALNUT, r + 0.03, r + 0.03, -0.42, -0.05, CityMesh.TILE);
+        ring(BRASS, r + 0.045, r + 0.045, -0.45, -0.405, CityMesh.TILE);
+        ledge(BRASS, r + 0.02, r + 0.045, -0.405, true);
+        ledge(WALNUT, r - 0.05, r + 0.03, -0.05, true);
+        int straps = Math.max(12, (int) Math.round(r * 2 * Math.PI / 1.0) / 4 * 4);
+        for (int i = 0; i < straps; i++) {
+            double a = Math.PI * 2 * (i + 0.5) / straps;
+            strap(a, 0.045, r + 0.047, -0.41, -0.03, BRASS);
+            strap(a, 0.012, r + 0.056, -0.345, -0.315, GOLD);
+            strap(a, 0.012, r + 0.056, -0.135, -0.105, GOLD);
         }
-        ring(METAL, r - 0.03, r - 0.03, -0.45, -0.05, CityMesh.TILE);
-        ring(BRASS, r + 0.02, r + 0.01, -0.05, 0.03, CityMesh.TILE);
-        ledge(BRASS, r - 0.07, r + 0.01, 0.03, true);
-        ring(BRASS, -(r - 0.07), -(r - 0.07), 0, 0.03, CityMesh.TILE);
+        ring(BRASS, r + 0.055, r + 0.05, -0.05, 0.0, CityMesh.TILE);
+        ledge(BRASS, r + 0.01, r + 0.05, 0.0, true);
+        ring(BRASS, r + 0.015, r + 0.01, 0, 0.035, CityMesh.TILE);
+        ledge(BRASS, r - 0.06, r + 0.01, 0.035, true);
+        ring(BRASS, -(r - 0.06), -(r - 0.06), 0, 0.035, CityMesh.TILE);
+    }
+
+    /** Kleine Platte außen am Rand, halb so breit wie angegeben zu jeder Seite. */
+    private void strap(double angle, double half, double r, double y0, double y1, int tile) {
+        double turn = half / r;
+        double ax = Math.cos(angle - turn), az = Math.sin(angle - turn), bx = Math.cos(angle + turn), bz = Math.sin(angle + turn);
+        double in = r - 0.03;
+        m.quad(tile, WHITE, 0, 0, 0.3f, 1, bx * r, y0, bz * r, ax * r, y0, az * r, ax * r, y1, az * r, bx * r, y1, bz * r);
+        m.quad(tile, 0xFFCCCCCC, 0, 0, 0.1f, 1, ax * r, y0, az * r, ax * in, y0, az * in, ax * in, y1, az * in, ax * r, y1, az * r);
+        m.quad(tile, 0xFFCCCCCC, 0, 0, 0.1f, 1, bx * in, y0, bz * in, bx * r, y0, bz * r, bx * r, y1, bz * r, bx * in, y1, bz * in);
+        m.quad(tile, WHITE, 0, 0, 0.3f, 0.1f, bx * r, y1, bz * r, ax * r, y1, az * r, ax * in, y1, az * in, bx * in, y1, bz * in);
+    }
+
+    /** Messingknauf oben auf der Glasglocke. */
+    private void knob(double r) {
+        double s = 0.55 + tier * 0.15;
+        double y = r - 0.03;
+        m.on(Layer.DETAIL);
+        m.block(BRASS, WHITE, 0, y, 0, 0.2 * s, 0.035 * s, 0.2 * s);
+        m.block(GOLD, WHITE, 0, y + 0.035 * s, 0, 0.12 * s, 0.03 * s, 0.12 * s);
+        m.block(BRASS, WHITE, 0, y + 0.065 * s, 0, 0.06 * s, 0.04 * s, 0.06 * s);
+        m.block(GOLD, WHITE, 0, y + 0.105 * s, 0, 0.13 * s, 0.09 * s, 0.13 * s);
+        m.block(GOLD, 0xFFFFF0C0, 0, y + 0.12 * s, 0, 0.16 * s, 0.06 * s, 0.09 * s);
+        m.block(GOLD, 0xFFFFF0C0, 0, y + 0.12 * s, 0, 0.09 * s, 0.06 * s, 0.16 * s);
+        m.block(GOLD, WHITE, 0, y + 0.195 * s, 0, 0.07 * s, 0.02 * s, 0.07 * s);
+        m.on(Layer.MAIN);
     }
 
     /** Ring von außen gesehen, bei negativem Radius von innen. */
@@ -146,11 +255,17 @@ final class Architect {
         m.on(Layer.MAIN);
         double h = cell / 2 - 0.012;
         boolean green = type == null || type == BuildingType.PARK || type == BuildingType.FARM;
-        m.box(green ? GRASS : tier < 3 ? GRASS : PAVE, type == null || type == BuildingType.PARK ? FLOWERS : green ? GRASS : tier < 3 ? GRASS : PAVE, WHITE, -h, 0, -h, h, WALK, h);
+        int side = green || tier < 3 ? GRASS : PAVE;
+        m.walls(side, WHITE, -h, 0, -h, h, WALK, h, CityMesh.TILE, CityMesh.TILE);
+        m.floor(type == null || type == BuildingType.PARK ? FLOWERS : side, WHITE, h, WALK);
         if (type == null) {
             if (random.nextInt(3) == 0) {
                 tree((random.nextDouble() - 0.5) * h, (random.nextDouble() - 0.5) * h, 0.16 + random.nextDouble() * 0.08, room, random);
             }
+            for (int i = 0; i < 5; i++) {
+                flower((random.nextDouble() - 0.5) * h * 1.7, (random.nextDouble() - 0.5) * h * 1.7, WALK, random);
+            }
+            m.on(Layer.MAIN);
             return;
         }
         double near = 1 - CityGrid.distance(tier, lot) / CityGrid.radius(tier);
@@ -193,16 +308,26 @@ final class Architect {
 
     private void cottage(Random random, double h, int floors, double storey) {
         int wall = new int[] {TIMBER, TIMBER, BRICK, WOOD, STONE}[random.nextInt(5)];
+        int paint = wall == TIMBER ? PLASTER[random.nextInt(PLASTER.length)] : WHITE;
+        int shingle = SHINGLES[random.nextInt(SHINGLES.length)];
         int roof = new int[] {RED_ROOF, RED_ROOF, BLUE_ROOF, DARK_ROOF}[random.nextInt(4)];
         double x = h * (0.72 + random.nextDouble() * 0.1);
         double z = h * (0.52 + random.nextDouble() * 0.12);
         double back = -h * 0.18;
         double top = WALK + floors * storey;
         double peak = 0.1 + random.nextDouble() * 0.05;
-        m.facade(wall, WHITE, true, -x, WALK, back - z, x, top, back + z, x * 2, storey * 2);
-        m.gable(roof, wall == TIMBER ? PLAIN : wall, WHITE, -x, back - z, x, back + z, top, peak, 0.03);
+        m.facade(wall, paint, true, -x, WALK, back - z, x, top, back + z, x * 2, storey * 2);
+        m.gable(roof, wall == TIMBER ? PLAIN : wall, shingle, paint, -x, back - z, x, back + z, top, peak, 0.03);
+        // Blumenkästen unter den Fenstern
+        m.on(Layer.DETAIL);
+        for (int i = -1; i <= 1; i += 2) {
+            m.block(LOG, WHITE, i * x * 0.5, WALK + 0.028, back + z + 0.012, x * 0.55, 0.014, 0.02);
+            m.block(PLAIN, BLOSSOMS[random.nextInt(BLOSSOMS.length)], i * x * 0.5, WALK + 0.042, back + z + 0.012, x * 0.5, 0.012, 0.016);
+        }
+        m.on(Layer.MAIN);
         double side = random.nextBoolean() ? 1 : -1;
         m.block(BRICK, 0xFFCCCCCC, side * x * 0.55, top + peak * 0.2, back - z * 0.4, 0.05, peak * 1.1, 0.05);
+        m.block(PLAIN, 0xFF8A8078, side * x * 0.55, top + peak * 1.3, back - z * 0.4, 0.062, 0.012, 0.062);
         m.chimneys.add(m.spot(side * x * 0.55, top + peak * 1.3, back - z * 0.4, 0));
         door(0, back + z);
         m.on(Layer.DETAIL);
@@ -228,15 +353,16 @@ final class Architect {
 
     private void townhouse(Random random, double h, int floors, double storey) {
         int wall = new int[] {BRICK, STONE, TIMBER, SANDSTONE}[random.nextInt(4)];
+        int paint = wall == BRICK ? WHITE : PLASTER[random.nextInt(PLASTER.length)];
         int roof = new int[] {RED_ROOF, DARK_ROOF, BLUE_ROOF}[random.nextInt(3)];
         double x = h * 0.84;
         double z = h * 0.7;
         double top = WALK + floors * storey;
         double back = -h * 0.12;
-        m.facade(wall, WHITE, true, -x, WALK, back - z, x, top, back + z, x * 2, storey * 2);
+        m.facade(wall, paint, true, -x, WALK, back - z, x, top, back + z, x * 2, storey * 2);
         m.box(PLAIN, PLAIN, 0xFFE6DCC6, -x - 0.015, top, back - z - 0.015, x + 0.015, top + 0.025, back + z + 0.015);
         if (random.nextInt(3) > 0) {
-            m.gable(roof, PLAIN, WHITE, -x, back - z, x, back + z, top + 0.025, 0.13, 0.015);
+            m.gable(roof, PLAIN, SHINGLES[random.nextInt(SHINGLES.length)], paint, -x, back - z, x, back + z, top + 0.025, 0.13, 0.015);
         } else {
             m.top(FLAT_ROOF, WHITE, -x, back - z, x, back + z, top + 0.027);
             roofClutter(random, x, z, back, top + 0.027);
@@ -252,55 +378,243 @@ final class Architect {
     }
 
     private void tower(Random random, double h, int floors, double storey, double room) {
-        int wall = new int[] {WHITE_TOWER, GLASS_TOWER, DARK_TOWER, WHITE_TOWER, GLASS_TOWER, BRICK, SANDSTONE}[random.nextInt(7)];
+        int[] walls = floors <= 8 ? new int[] {WHITE_TOWER, GLASS_TOWER, DARK_TOWER, BRICK, SANDSTONE, DECO_TOWER, TEAL_TOWER}
+                : new int[] {WHITE_TOWER, GLASS_TOWER, DARK_TOWER, WHITE_TOWER, TEAL_TOWER, BRONZE_TOWER, DECO_TOWER, DECO_TOWER, ONYX_TOWER, GLASS_TOWER};
+        int wall = walls[random.nextInt(walls.length)];
+        int paint = wall == WHITE_TOWER || wall == DECO_TOWER || wall == SANDSTONE ? PLASTER[random.nextInt(4)] : WHITE;
         double x = h * (0.76 + random.nextDouble() * 0.12);
         double y = WALK;
-        m.box(PLAIN, FLAT_ROOF, wall == DARK_TOWER ? 0xFF6A6A74 : 0xFFD8D2C6, -h * 0.94, y, -h * 0.94, h * 0.94, y + 0.035, h * 0.94);
-        y += 0.035;
+        m.box(PLAIN, FLAT_ROOF, wall == DARK_TOWER || wall == ONYX_TOWER ? 0xFF6A6A74 : 0xFFD8D2C6, -h * 0.94, y, -h * 0.94, h * 0.94, y + 0.02, h * 0.94);
+        y += 0.02;
+        lobby(random, x, y);
         // In manchen Häusern schlafen schon alle.
-        boolean lit = random.nextInt(5) > 0;
-        int steps = floors > 9 ? 3 : floors > 7 ? 2 : 1;
-        int left = floors;
-        for (int step = 0; step < steps; step++) {
-            int part = step == steps - 1 ? left : Math.max(1, (int) Math.round(floors * (step == 0 ? 0.55 : 0.28)));
-            left -= part;
-            double top = y + part * storey;
-            m.facade(wall, WHITE, lit, -x, y, -x, x, top, x, x * 2, storey * 2);
-            m.top(FLAT_ROOF, WHITE, -x, -x, x, x, top);
-            m.on(Layer.DETAIL);
-            int trim = wall == DARK_TOWER ? 0xFFE0B25C : wall == GLASS_TOWER ? 0xFFCFE4F0 : 0xFFF4F0E6;
-            double e = 0.012;
-            m.box(PLAIN, PLAIN, trim, -x - e, top - 0.012, -x - e, x + e, top + 0.02, -x + e);
-            m.box(PLAIN, PLAIN, trim, -x - e, top - 0.012, x - e, x + e, top + 0.02, x + e);
-            m.box(PLAIN, PLAIN, trim, -x - e, top - 0.012, -x + e, -x + e, top + 0.02, x - e);
-            m.box(PLAIN, PLAIN, trim, x - e, top - 0.012, -x + e, x + e, top + 0.02, x - e);
-            m.on(Layer.MAIN);
-            y = top;
-            x *= 0.74;
+        boolean lit = random.nextInt(6) > 0;
+        int trim = switch (wall) {
+            case DARK_TOWER, BRONZE_TOWER -> 0xFFE0B25C;
+            case GLASS_TOWER -> 0xFFCFE4F0;
+            case ONYX_TOWER -> 0xFF5AD0E8;
+            case BRICK -> 0xFFE9DCC4;
+            default -> 0xFFF4F0E6;
+        };
+        double top = y + floors * storey;
+        switch (floors <= 6 ? 0 : random.nextInt(5)) {
+            case 1 -> round(random, wall, paint, trim, lit, x, y, floors, storey, room);
+            case 2 -> {
+                // Zwei verschieden hohe Scheiben
+                double low = y + Math.round(floors * (0.6 + random.nextDouble() * 0.2)) * storey;
+                double cut = x * (random.nextDouble() * 0.4 - 0.2);
+                mass(wall, paint, trim, lit, -x, y, -x * 0.8, cut, top, x, storey);
+                mass(wall, paint, trim, lit, cut, y, -x, x, low, x * 0.75, storey);
+                roofClutter(random, (x - cut) / 2, x * 0.8, 0, low, (x + cut) / 2);
+                mast(random, (cut - x) / 2, 0, top, room);
+            }
+            case 3 -> slanted(wall, paint, trim, lit, x, y, floors, storey, room);
+            case 4 -> {
+                stepped(random, wall, paint, trim, lit, x, y, floors, storey, room, true);
+            }
+            default -> stepped(random, wall, paint, trim, lit, x, y, floors, storey, room, false);
         }
-        x /= 0.74;
-        if (floors > 8 && y + 0.3 < room) {
-            m.block(STEEL, WHITE, 0, y, 0, x * 0.5, 0.05, x * 0.5);
-            m.block(STEEL, WHITE, 0, y + 0.05, 0, 0.02, Math.min(0.4, room - y - 0.1), 0.02);
-            m.on(Layer.GLOW).block(PLAIN, 0xFFFF5040, 0, y + 0.05 + Math.min(0.4, room - y - 0.1), 0, 0.03, 0.03, 0.03);
+        if (tier >= 4 && random.nextInt(4) == 0) {
+            // Leuchtreklame an der Hauswand
+            int color = NEON[random.nextInt(NEON.length)];
+            double at = (random.nextBoolean() ? 1 : -1) * x * 0.62;
+            double from = y + storey * 1.3;
+            m.on(Layer.DETAIL).block(METAL, WHITE, at, from - 0.01, x + 0.03, 0.05, storey * 2 + 0.02, 0.02);
+            m.on(Layer.GLOW);
+            for (int i = 0; i < 4; i++) {
+                m.block(PLAIN, i % 2 == 0 ? color : 0xFFFFFFFF, at, from + storey * 0.5 * i + 0.01, x + 0.034, 0.034, storey * 0.5 - 0.02, 0.022);
+            }
+            m.halo(at, WALK + 0.03, x + 0.08, 0.22, color & 0xFFFFFF | 0x90000000);
             m.on(Layer.MAIN);
-        } else {
-            roofClutter(random, x, x, 0, y);
         }
     }
 
-    private void roofClutter(Random random, double x, double z, double back, double y) {
-        m.on(Layer.DETAIL);
-        m.block(STEEL, WHITE, x * 0.4, y, back - z * 0.3, 0.08, 0.05, 0.06);
-        if (random.nextBoolean()) {
-            // Wassertank auf Stelzen
-            for (int i = 0; i < 4; i++) {
-                m.block(LOG, WHITE, -x * 0.35 + (i % 2 * 2 - 1) * 0.03, y, back + (i / 2 * 2 - 1) * 0.03, 0.012, 0.05, 0.012);
+    private static final int[] NEON = {0xFFFF4FA0, 0xFF45E0FF, 0xFFFFC23C, 0xFF7CFF6B, 0xFFB57BFF};
+
+    /** Läden im Erdgeschoss. */
+    private void lobby(Random random, double x, double y) {
+        double e = x + 0.012;
+        m.box(PLAIN, PLAIN, 0xFF4A4650, -e, y, -e, e, y + 0.13, e);
+        for (Layer layer : new Layer[] {Layer.DETAIL, Layer.WINDOWS}) {
+            m.on(layer);
+            int color = layer == Layer.DETAIL ? 0xFFA8CFDC : 0xFFFFDC94;
+            double g = e + (layer == Layer.DETAIL ? 0.002 : 0.004);
+            for (int i = -1; i <= 1; i++) {
+                double a = i * e * 0.62 - e * 0.25;
+                double b = a + e * 0.5;
+                double lo = y + 0.02;
+                double hi = y + 0.095;
+                m.quad(PLAIN, color, 0, 0, 0.2f, 0.2f, a, lo, g, b, lo, g, b, hi, g, a, hi, g);
+                m.quad(PLAIN, color, 0, 0, 0.2f, 0.2f, b, lo, -g, a, lo, -g, a, hi, -g, b, hi, -g);
+                m.quad(PLAIN, color, 0, 0, 0.2f, 0.2f, g, lo, b, g, lo, a, g, hi, a, g, hi, b);
+                m.quad(PLAIN, color, 0, 0, 0.2f, 0.2f, -g, lo, a, -g, lo, b, -g, hi, b, -g, hi, a);
             }
-            m.block(OAK, WHITE, -x * 0.35, y + 0.05, back, 0.09, 0.08, 0.09);
-            m.spire(DARK_ROOF, WHITE, -x * 0.35, back, 0.055, y + 0.13, 0.035);
+        }
+        m.on(Layer.DETAIL).block(random.nextBoolean() ? RED_AWNING : YELLOW_AWNING, WHITE, 0, y + 0.1, e + 0.025, e * 1.1, 0.018, 0.05);
+        m.on(Layer.MAIN);
+    }
+
+    /** Ein Baukörper mit Fenstern, flachem Dach und heller Dachkante. */
+    private void mass(int wall, int paint, int trim, boolean lit, double x0, double y0, double z0, double x1, double y1, double z1, double storey) {
+        m.facade(wall, paint, lit, x0, y0, z0, x1, y1, z1, cell * 0.8, storey * 2);
+        m.top(FLAT_ROOF, WHITE, x0, z0, x1, z1, y1);
+        m.on(Layer.DETAIL);
+        double e = 0.012;
+        double lo = y1 - 0.012;
+        double hi = y1 + 0.02;
+        m.box(PLAIN, PLAIN, trim, x0 - e, lo, z0 - e, x1 + e, hi, z0 + e);
+        m.box(PLAIN, PLAIN, trim, x0 - e, lo, z1 - e, x1 + e, hi, z1 + e);
+        m.box(PLAIN, PLAIN, trim, x0 - e, lo, z0 + e, x0 + e, hi, z1 - e);
+        m.box(PLAIN, PLAIN, trim, x1 - e, lo, z0 + e, x1 + e, hi, z1 - e);
+        m.on(Layer.MAIN);
+    }
+
+    private void stepped(Random random, int wall, int paint, int trim, boolean lit, double x, double y, int floors, double storey, double room, boolean crown) {
+        int steps = floors > 9 ? 3 : floors > 7 ? 2 : 1;
+        double shrink = 0.72 + random.nextDouble() * 0.12;
+        int left = floors;
+        for (int step = 0; step < steps; step++) {
+            int part = step == steps - 1 ? left : Math.max(1, (int) Math.round(floors * (step == 0 ? 0.5 : 0.3)));
+            left -= part;
+            double top = y + part * storey;
+            mass(wall, paint, trim, lit, -x, y, -x, x, top, x, storey);
+            y = top;
+            x *= shrink;
+        }
+        x /= shrink;
+        double spire = Math.min(0.55, room - y - 0.16);
+        if (crown && spire > 0.15) {
+            // Spitze wie bei den alten Wolkenkratzern
+            m.block(PLAIN, trim, 0, y, 0, x * 1.5, 0.05, x * 1.5);
+            m.spire(random.nextBoolean() ? GOLD : BLUE_ROOF, WHITE, 0, 0, x * 0.72, y + 0.05, spire);
+            m.block(GOLD, WHITE, 0, y + spire, 0, 0.018, 0.1, 0.018);
         } else {
-            m.block(LEAVES, WHITE, -x * 0.35, y, back + z * 0.2, 0.12, 0.035, 0.1);
+            mast(random, 0, 0, y, floors > 8 ? room : 0);
+            if (floors <= 8) {
+                roofClutter(random, x, x, 0, y, 0);
+            }
+        }
+    }
+
+    /** Antenne mit rotem Licht, wenn unter dem Glas noch Platz ist. */
+    private void mast(Random random, double x, double z, double y, double room) {
+        double tall = Math.min(0.25 + random.nextDouble() * 0.2, room - y - 0.1);
+        if (tall < 0.1) {
+            return;
+        }
+        m.block(STEEL, WHITE, x, y, z, 0.12, 0.05, 0.12);
+        m.block(STEEL, WHITE, x, y + 0.05, z, 0.018, tall, 0.018);
+        m.on(Layer.GLOW).block(PLAIN, 0xFFFF5040, x, y + 0.05 + tall, z, 0.028, 0.028, 0.028);
+        m.on(Layer.MAIN);
+    }
+
+    private void round(Random random, int wall, int paint, int trim, boolean lit, double r, double y, int floors, double storey, double room) {
+        double top = y + floors * storey;
+        cylinder(wall, paint, lit, r, y, top, storey * 2);
+        cylinder(PLAIN, trim, false, r + 0.014, top - 0.02, top + 0.025, storey * 2);
+        double y1 = top + 0.025;
+        cylinder(wall, paint, lit, r * 0.6, y1, y1 + storey, storey * 2);
+        cylinder(PLAIN, trim, false, r * 0.62, y1 + storey, y1 + storey + 0.02, storey * 2);
+        m.solid(-r * 0.8, y, -r * 0.8, r * 0.8, top, r * 0.8);
+        mast(random, 0, 0, y1 + storey + 0.02, room);
+    }
+
+    /** Achteckiger Turm mit Deckel. */
+    private void cylinder(int tile, int color, boolean lit, double r, double y0, double y1, double storeys) {
+        int n = 8;
+        for (int i = 0; i < n; i++) {
+            double a = Math.PI * 2 * (i + 0.5) / n;
+            double b = Math.PI * 2 * (i - 0.5) / n;
+            double ax = Math.cos(a) * r, az = Math.sin(a) * r, bx = Math.cos(b) * r, bz = Math.sin(b) * r;
+            double side = Math.hypot(ax - bx, az - bz);
+            m.wall(tile, color, ax, az, bx, bz, y0, y1, side, storeys);
+            if (lit) {
+                double e = 1 + 0.004 / r;
+                m.on(Layer.WINDOWS).wall(tile + 8, WHITE, ax * e, az * e, bx * e, bz * e, y0, y1, side, storeys);
+                m.on(Layer.MAIN);
+            }
+            m.quad(FLAT_ROOF, tile == PLAIN ? color : WHITE, 0.2f, 0.2f, 0.8f, 0.8f, ax, y1, az, bx, y1, bz, 0, y1, 0, 0, y1, 0);
+        }
+    }
+
+    /** Hochhaus mit schrägem Glasdach. */
+    private void slanted(int wall, int paint, int trim, boolean lit, double x, double y, int floors, double storey, double room) {
+        double top = y + (floors - 1) * storey;
+        double peak = Math.min(top + x * 1.5, room - 0.04);
+        m.facade(wall, paint, lit, -x, y, -x, x, top, x, cell * 0.8, storey * 2);
+        m.quad(GREENHOUSE, 0xFFD0F0FF, 0, 0, 1, 1, -x, top, x, x, top, x, x, peak, -x, -x, peak, -x);
+        int plain = switch (wall) {
+            case GLASS_TOWER -> 0xFF4F86AD;
+            case DARK_TOWER -> 0xFF4B4A55;
+            case TEAL_TOWER -> 0xFF3F9AA0;
+            case BRONZE_TOWER -> 0xFFA3733C;
+            case ONYX_TOWER -> 0xFF262B3A;
+            default -> 0xFFE9E2D2;
+        };
+        m.wall(PLAIN, plain, x, -x, -x, -x, top, peak, x * 2, storey * 2);
+        m.quad(PLAIN, plain, 0, 0, 1, 1, x, top, x, x, top, -x, x, peak, -x, x, peak, -x);
+        m.quad(PLAIN, plain, 0, 0, 1, 1, -x, top, -x, -x, top, x, -x, peak, -x, -x, peak, -x);
+        m.on(Layer.DETAIL);
+        m.block(PLAIN, trim, 0, peak - 0.01, -x, x * 2 + 0.024, 0.025, 0.024);
+        m.block(PLAIN, trim, 0, top - 0.012, x, x * 2 + 0.024, 0.025, 0.024);
+        m.on(Layer.WINDOWS).quad(PLAIN, 0xFFBFEFFF, 0, 0, 1, 1, -x * 0.9, top + 0.006, x * 0.93, x * 0.9, top + 0.006, x * 0.93,
+                x * 0.9, top + 0.006 + (peak - top) * 0.12, x * 0.7, -x * 0.9, top + 0.006 + (peak - top) * 0.12, x * 0.7);
+        m.on(Layer.MAIN);
+    }
+
+    private void roofClutter(Random random, double x, double z, double back, double y) {
+        roofClutter(random, x, z, back, y, 0);
+    }
+
+    private void roofClutter(Random random, double x, double z, double back, double y, double middle) {
+        m.on(Layer.DETAIL);
+        m.block(STEEL, WHITE, middle + x * 0.5, y, back - z * 0.5, 0.07, 0.045, 0.06);
+        m.block(STEEL, 0xFFCCD2D8, middle + x * 0.5, y, back - z * 0.05, 0.05, 0.035, 0.05);
+        switch (random.nextInt(5)) {
+            case 0 -> {
+                // Wassertank auf Stelzen
+                for (int i = 0; i < 4; i++) {
+                    m.block(LOG, WHITE, middle - x * 0.35 + (i % 2 * 2 - 1) * 0.03, y, back + (i / 2 * 2 - 1) * 0.03, 0.012, 0.05, 0.012);
+                }
+                m.block(OAK, WHITE, middle - x * 0.35, y + 0.05, back, 0.09, 0.08, 0.09);
+                m.spire(DARK_ROOF, WHITE, middle - x * 0.35, back, 0.055, y + 0.13, 0.035);
+            }
+            case 1 -> {
+                // Dachgarten
+                m.block(GRASS, WHITE, middle - x * 0.25, y, back + z * 0.1, x * 1.1, 0.012, z * 1.3);
+                m.block(LOG, WHITE, middle - x * 0.45, y, back - z * 0.2, 0.014, 0.05, 0.014);
+                m.block(LEAVES, WHITE, middle - x * 0.45, y + 0.05, back - z * 0.2, 0.08, 0.07, 0.08);
+                m.block(LEAVES, 0xFFFFC8DC, middle - x * 0.1, y + 0.01, back + z * 0.45, 0.06, 0.04, 0.05);
+                for (int i = 0; i < 4; i++) {
+                    flower(middle - x * (0.6 - i * 0.2), back + z * (0.25 + i % 2 * 0.2), y + 0.012, random);
+                }
+            }
+            case 2 -> {
+                // Sonnenkollektoren
+                for (int i = 0; i < 3; i++) {
+                    double pz = back - z * 0.55 + i * z * 0.5;
+                    double px = middle - x * 0.25;
+                    double w = x * 0.5;
+                    m.quad(BLUE_ROOF, 0xFF8090D8, 0, 0, 1, 1, px - w, y + 0.008, pz + 0.045, px + w, y + 0.008, pz + 0.045, px + w, y + 0.05, pz - 0.03, px - w, y + 0.05, pz - 0.03);
+                    m.block(STEEL, WHITE, px, y, pz - 0.028, w * 2, 0.045, 0.006);
+                }
+            }
+            case 3 -> {
+                // Becken mit Liegen
+                m.block(PLAIN, WHITE, middle - x * 0.2, y, back + z * 0.15, x * 1.1, 0.014, z * 0.8);
+                m.block(WATER, WHITE, middle - x * 0.2, y + 0.002, back + z * 0.15, x * 0.95, 0.014, z * 0.62);
+                m.block(PLAIN, 0xFFE8554D, middle - x * 0.4, y, back + z * 0.75, 0.05, 0.014, 0.022);
+                m.block(PLAIN, 0xFFF2D13C, middle, y, back + z * 0.75, 0.05, 0.014, 0.022);
+            }
+            default -> {
+                // Landeplatz
+                m.block(PLAIN, 0xFF4A4E58, middle - x * 0.15, y, back + z * 0.1, x * 1.2, 0.014, z * 1.2);
+                double s = Math.min(x, z);
+                for (int i = -1; i <= 1; i += 2) {
+                    m.block(PLAIN, WHITE, middle - x * 0.15 + i * s * 0.22, y + 0.001, back + z * 0.1, s * 0.09, 0.015, s * 0.6);
+                }
+                m.block(PLAIN, WHITE, middle - x * 0.15, y + 0.001, back + z * 0.1, s * 0.4, 0.015, s * 0.09);
+            }
         }
         m.on(Layer.MAIN);
     }
@@ -345,7 +659,8 @@ final class Architect {
         double back = -h * 0.22;
         double top = Math.min(room - 0.25, WALK + 0.2 + tier * 0.035);
         m.box(FURNACE, FLAT_ROOF, WHITE, -x, WALK, back - z, x, top, back + z);
-        m.gable(DARK_ROOF, FURNACE, WHITE, -x, back - z, x, back + z, top, 0.08, 0.02);
+        m.gable(DARK_ROOF, FURNACE, WHITE, WHITE, -x, back - z, x, back + z, top, 0.08, 0.02);
+        m.halo(0, WALK + 0.006, back + z + 0.1, 0.32, 0xC0FF8A30);
         // Glühende Ofentore leuchten immer
         for (int side = -1; side <= 1; side += 2) {
             double cx = side * x * 0.45;
@@ -376,7 +691,7 @@ final class Architect {
         if (tier >= 4 && random.nextInt(3) == 0) {
             // Gewächshaus
             m.box(GREENHOUSE, GREENHOUSE, WHITE, -h * 0.85, WALK, -h * 0.8, h * 0.85, WALK + 0.14, h * 0.8);
-            m.gable(GREENHOUSE, GREENHOUSE, WHITE, -h * 0.85, -h * 0.8, h * 0.85, h * 0.8, WALK + 0.14, 0.12, 0);
+            m.gable(GREENHOUSE, GREENHOUSE, WHITE, WHITE, -h * 0.85, -h * 0.8, h * 0.85, h * 0.8, WALK + 0.14, 0.12, 0);
             return;
         }
         double e = h * 0.95;
@@ -394,7 +709,7 @@ final class Architect {
         } else {
             double x = h * 0.5;
             m.walls(PLAIN, 0xFFB5402F, -x, WALK, -h * 0.9, x, 0.14, -h * 0.35, 0.5, 0.5);
-            m.gable(DARK_ROOF, PLAIN, WHITE, -x, -h * 0.9, x, -h * 0.35, 0.14, 0.09, 0.025);
+            m.gable(DARK_ROOF, PLAIN, WHITE, 0xFFB5402F, -x, -h * 0.9, x, -h * 0.35, 0.14, 0.09, 0.025);
             m.on(Layer.DETAIL).block(PLAIN, 0xFFF4EDE0, 0, WALK, -h * 0.35, 0.09, 0.09, 0.012);
             m.block(GOLD, 0xFFF0D890, h * 0.72, WALK, -h * 0.5, 0.08, 0.06, 0.08);
             m.block(GOLD, 0xFFF0D890, -h * 0.74, WALK, -h * 0.62, 0.08, 0.06, 0.08);
@@ -456,7 +771,7 @@ final class Architect {
             // Markthalle
             double x = h * 0.9;
             m.walls(COLUMN, WHITE, -x, WALK, -h * 0.9, x, 0.17, -h * 0.05, 0.5, 0.5);
-            m.gable(RED_AWNING, COLUMN, WHITE, -x, -h * 0.9, x, -h * 0.05, 0.17, 0.12, 0.03);
+            m.gable(RED_AWNING, COLUMN, WHITE, WHITE, -x, -h * 0.9, x, -h * 0.05, 0.17, 0.12, 0.03);
             m.on(Layer.GLOW).block(PLAIN, 0xFFFFE0A0, 0, WALK, -h * 0.05, 0.12, 0.11, 0.012);
             m.on(Layer.MAIN);
         } else {
@@ -465,6 +780,7 @@ final class Architect {
         }
         stall(-h * 0.5, h * 0.5, YELLOW_AWNING, random);
         stall(h * 0.5, h * 0.5, RED_AWNING, random);
+        m.halo(0, WALK + 0.006, h * 0.3, h * 1.3, 0xA0FFC870);
         m.on(Layer.DETAIL).block(CRATE, WHITE, 0, WALK, h * 0.1 + 0.04, 0.06, 0.06, 0.06);
         m.block(LOG, WHITE, 0, WALK, h * 0.6, 0.02, 0.28, 0.02);
         m.block(PLAIN, 0xFF3FB56B, 0.05, WALK + 0.2, h * 0.6, 0.09, 0.06, 0.008);
@@ -570,6 +886,7 @@ final class Architect {
                 double lz = z + (z < 0 ? 1 : -1) * CityGrid.ROAD * 0.5;
                 m.on(Layer.DETAIL).block(METAL, WHITE, lx, 0, lz, 0.012, 0.15, 0.012);
                 m.block(PLAIN, 0xFFE8D8A8, lx, 0.15, lz, 0.03, 0.03, 0.03);
+                m.halo(lx, 0.018, lz, 0.34, 0xB0FFC870);
                 m.on(Layer.WINDOWS).block(PLAIN, 0xFFFFE9A8, lx, 0.149, lz, 0.034, 0.034, 0.034);
             }
         }

@@ -67,6 +67,13 @@ Diese vier Teile gibt es in keiner Werkbank. Sie stehen beim Aussuchen ganz vorn
 
 An großen Teilen baut die Stadt über längere Zeit. Der Auftrag zeigt den Fortschritt in Prozent, und kleine Aufträge laufen daneben weiter. Ohne ein Pack, das die Teile verwendet, sind sie nur zum Sammeln da.
 
+## Was es zu sehen gibt
+
+- Ab der Stadt fahren Straßenbahn und Autos, darüber ziehen Wolken. Ab der Großstadt gibt es Hochhäuser in vielen Formen.
+- Nachts gehen Fenster, Laternen und Leuchtreklamen an, am Rand fliegen Glühwürmchen.
+- Regnet es draußen, schneit es unter dem Glas.
+- Nach einem erfüllten Wunsch gibt es Feuerwerk.
+
 ## Automatisieren
 
 - Rohre, Trichter und Kabel passen an jede Stelle der Kuppel.
