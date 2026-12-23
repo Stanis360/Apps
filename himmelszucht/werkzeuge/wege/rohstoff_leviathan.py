@@ -115,9 +115,9 @@ def kapitel(q):
         Der letzte Turm holt dreimal so viel wie sein Vorgänger und schießt schneller. Er braucht dafür ordentlich Strom.
         """, "kette5", [("leviathan:charm", 1), 200], "haupt")
     q("haeutung", "Aus der Haut gefahren", 22, 0, [("leviathan:elder_scale", 2)], """
-        Ein Leviathan auf &bStufe 10&r kann sich häuten. Er beginnt wieder klein und bringt dafür für immer 25 % mehr Erz.
+        Ein Leviathan am Liegeplatz kann sich auf &bStufe 10&r häuten. Er beginnt wieder klein und bringt dafür für immer 25 % mehr Erz.
         Zurück bleiben ein Berg Erz und mindestens zwei &bUrschuppen&r. Bis zu achtmal geht das.
-        """, ["kette5", "liegeplatz", "allthemodium"], [("minecraft:firework_rocket", 32), 1000], "ziel")
+        """, ["kette5", "allthemodium"], [("minecraft:firework_rocket", 32), 1000], "ziel")
     q("kette6", "Die Urtiefe", 24, 0, ["leviathan:chain_tier_6"], """
         Zwei Urschuppen machen die letzte Kette. Unten warten Weltenschildkröte, Urdrache und Urnautilus.
         Nur sie tragen zwei Metalle, die es sonst nirgends gibt.
@@ -128,7 +128,7 @@ def kapitel(q):
     q("urwal", "Ein Riese als Haustier", 24, 2, [("haken", "Ein Leviathan aus der Urtiefe liegt am Platz")], """
         Zähme einen der drei Größten und kreuze ihn mit deinem besten Zuchttier. Danach brauchst du neue Kisten.
         """, "kette6", [("leviathan:brush", 4), 400], symbol="leviathan:elder_scale")
-    q("fangkarte1", "Spickzettel: Oben", 8, 3.5, [("haken", "Gemerkt")], """
+    q("fangkarte1", "Spickzettel: Oben", 4, -2, [("haken", "Gemerkt")], """
         &bPflanzen&r: Moosrücken (Sand, Ton, Kohle), tiefer Kupferbuckel (Kupfer, Gold, Nickel)
         &bFleisch&r: Frostrochen (Lapis, Zinn, Aluminium), tiefer Glutaal (Quarz, Glowstone, Magma)
         &bStein&r: Kieselflosser (Eisen, Kohle, Kies), tiefer Rotglocke (Redstone, Blei, Silber)

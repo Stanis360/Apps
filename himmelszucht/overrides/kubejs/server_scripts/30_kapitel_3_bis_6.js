@@ -99,5 +99,5 @@ ServerEvents.tags('item', event => {
 
 // Der Spiegelkern bringt seine eigenen Tempo-Upgrades mit.
 ServerEvents.tags('block', event => {
-  event.add('sternweber:not_accelerated', 'spiegelinsel:mirror')
+  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht'])
 })

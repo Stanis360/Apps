@@ -1141,7 +1141,6 @@
 			]
 			dependencies: [
 				"4DBDC7198DFDA847"
-				"7844A47BE5B4DD05"
 				"0DF45A37E7DA48B1"
 			]
 			hide_until_deps_visible: true
@@ -1262,8 +1261,8 @@
 			id: "4F2E47DEEEEC9805"
 			shape: "gear"
 			size: 1.0d
-			x: 8.0d
-			y: 3.5d
+			x: 4.0d
+			y: -2.0d
 			tasks: [
 				{
 					id: "1C5F58C262AEABD3"
