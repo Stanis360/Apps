@@ -59,12 +59,12 @@ export class Himmel {
           if (l < 1.02) {
             vec3 N = normalize(p - ort * sqrt(max(0., 1. - l * l))); float br = dot(N, achse), n = texture2D(tR, vec2(br * .7 + g.w, atan(dot(N, cross(achse, ort)), -dot(N, ort)) * .06 + g.w)).r, m = texture2D(tR, vec2(br * 2.6, .3 + g.w) + n * .08).g;
             float licht = smoothstep(-.12, .55, dot(N, uSonne)); vec3 f = mix(b, a, smoothstep(.3, .7, g.z > .5 ? m * .8 + n * .25 : n)) * (.75 + .5 * n);
-            z = vec4(f * (licht * 1.15 + .02) + a * pow(1. - max(0., dot(N, -ort)), 3.) * licht * .5, 1. - smoothstep(.985, 1.015, l));
+            z = vec4(f * (licht * 1.03 + .14) + a * pow(1. - max(0., dot(N, -ort)), 3.) * licht * .5, 1. - smoothstep(.985, 1.015, l));
           }
           if (g.z > .5) {
             float s = -dot(p, achse) / dot(ort, achse); vec3 q = p + ort * s; float r = length(q);
             if (r > 1.3 && r < 2.35 && (s < 0. || l > 1.)) { float dicht = texture2D(tR, vec2(r * .9 + g.w, .5)).r * smoothstep(1.3, 1.4, r) * smoothstep(2.35, 2.2, r) * (1. - .85 * smoothstep(.03, .0, abs(r - 1.93)));
-              float hell = .95 * smoothstep(-.15, .3, abs(dot(uSonne, achse)) + .2); vec3 zu = q - uSonne * dot(q, uSonne); if (dot(q, uSonne) < 0. && length(zu) < 1.) hell *= .15;
+              float hell = .95 * smoothstep(-.15, .3, abs(dot(uSonne, achse)) + .2); vec3 zu = q - uSonne * dot(q, uSonne); if (dot(q, uSonne) < 0.) hell *= mix(.35, 1., smoothstep(.6, 1.25, length(zu)));
               float al = clamp(dicht * 1.35, 0., .92); z = vec4(mix(z.rgb * z.a, mix(a, vec3(1., .95, .88), .5) * hell, al), max(z.a, al)); return z; }
           }
           z.rgb *= z.a; return z;
@@ -135,8 +135,12 @@ export class Himmel {
         void main(){ vec3 n = normalize(vP), w = pow(abs(n), vec3(3.)); w /= w.x + w.y + w.z; vec3 q = n * 1.15; float t = uUhr * .0016;
           vec3 a = texture2D(tR, q.zy * .5 + t).rgb * w.x + texture2D(tR, q.xz * .5 + t).rgb * w.y + texture2D(tR, q.xy * .5 - t).rgb * w.z;
           vec3 b = texture2D(tR, q.zy * 1.6 - t * 2.).rgb * w.x + texture2D(tR, q.xz * 1.6 - t * 2.).rgb * w.y + texture2D(tR, q.xy * 1.6 + t).rgb * w.z;
-          float d = smoothstep(.52, .8, a.r * .7 + b.g * .42 + a.b * .06), tag = smoothstep(-.15, .3, dot(n, uSonne)), rand = pow(1. - max(0., dot(n, normalize(cameraPosition - vW))), 3.);
-          gl_FragColor = vec4(mix(vec3(1.), uTag, .25 + rand * .75) * (tag * 1.1 + .02), clamp(d * .75 + rand * .7 * tag, 0., .95) * uWolken); }`,
+          float m = max(0., dot(n, normalize(cameraPosition - vW))), tag = smoothstep(-.15, .3, dot(n, uSonne)), form = a.r * .7 + b.g * .42 + a.b * .06, d = smoothstep(.54, .82, form) * smoothstep(.04, .4, m);
+          // Zur Sonne hin dünnere Wolken sind hell, dahinter liegt Schatten. Der Dunst läuft zum Rand hin weich ins All aus.
+          vec3 v = q + uSonne * .05; float vorn = texture2D(tR, v.zy * .5 + t).r * w.x + texture2D(tR, v.xz * .5 + t).r * w.y + texture2D(tR, v.xy * .5 - t).r * w.z, hell = clamp(.86 + (a.r - vorn) * 2.6 + (b.g - .5) * .3, .5, 1.25);
+          float dunst = pow(1. - m, 2.4) * smoothstep(.02, .5, m) * 1.5 * tag, deckt = d * .88;
+          vec3 wolke = mix(vec3(1.), uTag, .1) * hell * (tag * 1.22 + .015), luft = uTag * (tag * 1.05 + .01); float al = clamp(deckt + dunst * (1. - deckt), 0., .96);
+          gl_FragColor = vec4(mix(luft, wolke, deckt / max(deckt + dunst * (1. - deckt), .001)), al * uWolken); }`,
     }));
     this.wolken.renderOrder = 6;
     szene.add(this.kuppel, this.sterne, this.wolken);

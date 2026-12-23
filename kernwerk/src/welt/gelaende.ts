@@ -23,7 +23,7 @@ const LOOK: Record<PlanetId, { a: string; b: string; fels: string; ton: string; 
 };
 /** Höhe des Wassers oder der Lava. */
 export const PEGEL = -0.3;
-const POLREIHEN = 26;
+const POLREIHEN = 46;
 
 /** Der Boden eines Planeten samt Wasser, Lava, Treibsand oder Sole. Mit Umbau ändert er sich weich. */
 export class Gelaende {
@@ -141,7 +141,7 @@ export class Gelaende {
       if (!beton && !planiert && !berge) h = -1.1 * weich(-0.35, 0.6, ufer);
       else if (beton) h = -0.04;
     } else {
-      const j1 = y < NORD ? this.j0 : this.j0 + HOEHE * this.dicht, t = weich(0, 9, y < NORD ? NORD - y : y - SUED);
+      const j1 = y < NORD ? this.j0 : this.j0 + HOEHE * this.dicht, t = weich(0, 3.6, y < NORD ? NORD - y : y - SUED);
       h = this.hin[j1 * this.nx + i] * (1 - t) + h * t * 0.5 * weich(0, 0.42, Math.PI / 2 - Math.abs(y - MITTE_Y) / RADIUS);
     }
     this.hin[n] = h;
@@ -269,14 +269,14 @@ const BODENFARBE = `{
   vec4 an = texture2D(tAn, k / 5.), bn = texture2D(tBn, k / 6.);
   vec3 a = mix(texture2D(tA, k / 5.).rgb, texture2D(tA, k.yx / 17. + .37).rgb, .22), b = texture2D(tB, k / 6.).rgb;
   // Zu den Polen hin laufen die Felder zusammen. Dort liegt die Textur von oben auf.
-  float pol = smoothstep(.7, .8, abs(o.z));
+  float pol = smoothstep(.63, .76, abs(o.z));
   if (pol > .01) {
     vec2 q = vPlanet.xy; an = mix(an, texture2D(tAn, q / 5.), pol); bn = mix(bn, texture2D(tBn, q / 6.), pol);
     a = mix(a, mix(texture2D(tA, q / 5.).rgb, texture2D(tA, q.yx / 17. + .37).rgb, .22), pol); b = mix(b, texture2D(tB, q / 6.).rgb, pol); gross = mix(gross, texture2D(tR, q / 50.), pol);
   }
   // Aus der Ferne wird die Textur ruhiger, sonst fällt auf, dass sie sich wiederholt.
   weit = smoothstep(.018, .11, max(fwidth(k.x), fwidth(k.y)));
-  if (weit > .01 && pol < .99) { a = mix(a, texture2D(tA, k / 5., 4.5).rgb, weit * .6 * (1. - pol)); b = mix(b, texture2D(tB, k / 6., 4.5).rgb, weit * .5 * (1. - pol)); }
+  if (weit > .01) { vec2 q = pol > .5 ? vPlanet.xy : k; a = mix(a, texture2D(tA, q / 5., 4.5).rgb, weit * .6); b = mix(b, texture2D(tB, q / 6., 4.5).rgb, weit * .5); }
   a *= ABTON; b *= mix(vec3(1.), ABTON, .5);
   float mb = smoothstep(-.09, .09, vArt.x - .52 + (gross.g - .5) * .22 + (bn.b - an.b) * .13);
   vec3 c = mix(a, b, mb); bodenN = vec3(mix(an.rg, bn.rg, mb) * 2. - 1., 0.) * .8 * (1. - weit * .65); 
@@ -302,7 +302,7 @@ const BODENFARBE = `{
   float kies = smoothstep(.2, .7, vArt.z + (an.b - .5) * .3);
   if (kies > .01) { vec4 kn = texture2D(tKn, k / 4.); c = mix(c, texture2D(tK, k / 4.).rgb * mix(vec3(1.), uTon, .5), kies); bodenN = mix(bodenN, vec3(kn.rg * 2. - 1., 0.) * .8, kies); rauh = mix(rauh, .95, kies); }
   // Boden über Vorkommen in der Farbe des Erzes.
-  vec2 z = vec2(k.x / ${BREITE}., (k.y - ${NORD}.) / ${HOEHE}.); vec4 e = texture2D(tErz, z);
+  vec2 z = vec2(k.x / ${BREITE}., (k.y - ${NORD}.) / ${HOEHE}.); vec4 e = texture2D(tErz, z) * step(abs(z.y - .5), .5);
   float lum = dot(c, vec3(.33)), menge = e.r + e.g + e.b;
   vec3 ef = (uErz[0] * e.r + uErz[1] * e.g + uErz[2] * e.b) / max(menge, .001);
   c = mix(c, ef * (.35 + lum * .9), smoothstep(.15, .75, menge + (an.b - .5) * .5) * .62);
@@ -355,6 +355,10 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
         leucht = max(g, g2 * .8) * (1. + .3 * sin(uUhr * 1.3 + r * 14.)) * (1. - kruste * .82) + vec3(1., .3, .04) * (1. - smoothstep(0., .22, tiefe)) * .9;
         leucht *= uGlut; diffuseColor.rgb = mix(vec3(.05, .03, .035), vec3(.12, .07, .07), r);`
     : sand ? `vec2 q = k / 6. + (texture2D(tR, k * .03 + uUhr * .003).rg - .5) * .5; diffuseColor.rgb = mix(uFlach, uTief, t * .8 + r * .2) * (.55 + texture2D(tG, q).g * .85);
+        // Der Sand zieht in langsamen Ringen zur Mitte, dort liegt er dunkel und feucht. Einzelne Strudel saugen sichtbar.
+        { float ring = sin(tiefe * 46. - uUhr * .8 + r * 16.); diffuseColor.rgb *= 1. + ring * .1 * smoothstep(.02, .12, tiefe) * (1. - t * .4) - t * t * .34;
+          vec2 zf = floor(k / 7.), ort = (zf + .5 + (fract(sin(vec2(dot(zf, vec2(127.1, 311.7)), dot(zf, vec2(269.5, 183.3)))) * 43758.5) - .5) * .4) * 7., v = k - ort; float l = length(v), sog = smoothstep(2.4, .2, l) * smoothstep(.3, .6, tiefe);
+          diffuseColor.rgb *= 1. - sog * (.38 + .3 * sin(atan(v.y, v.x) * 3. + l * 5. + uUhr * 1.6)); }
         diffuseColor.rgb = mix(diffuseColor.rgb, uSaum, (1. - smoothstep(.0, .12, tiefe)) * .5);`
     : kluft ? `// Tief unten glimmt es: zwei Lagen Dunst, die sich beim Kippen des Blicks verschieben.
         vec3 o = normalize(vPlanet), ost = normalize(vec3(o.y, -o.x, 0.)); vec3 s = normalize(cameraPosition - vPlanet); vec2 kipp = vec2(dot(s, ost), dot(s, cross(ost, o)));
@@ -387,6 +391,6 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
       normal = normalize((viewMatrix * vec4(uLage * normalize(o + (ost * a.x + sued * a.y) * ${lava ? '.9' : sand ? '.35' : kluft ? '0.' : metall ? '.16 * (1. + uSturm * 2.)' : '.5 * (1. - scholle * .7)'}), 0.)).xyz); }`,
     leuchten: (spiegelt ? `{ // Himmel im Wasser und Sonnenglitzern
         vec3 V = normalize(vViewPosition); float fr = (.05 + .95 * pow(1. - max(0., dot(V, normal)), 3.)) * (1. - scholle * .85); float wk = texture2D(tR, vKarte * .018 + normal.xy * .16 + uUhr * .0015).r * .7 + texture2D(tR, vKarte * .05 + normal.xy * .3).g * .3; vec3 H = normalize(V + normalize((viewMatrix * vec4(uSonne, 0.)).xyz));
-        totalEmissiveRadiance += ((mix(uOben, uLuft, fr) + smoothstep(.46, .62, wk) * uLuft * .9) * fr * .9 + (1. - scholle) * vec3(1., .95, .85) * pow(max(0., dot(H, normal)), 420.) * 5.) * tag * (1. - uSturm * .5); }\n` : '') + (lava ? 'totalEmissiveRadiance += leucht * leucht * vec3(1.1, .95, .8) + leucht * .22;' : moor ? 'totalEmissiveRadiance += leucht * (1. - tag * .8);' : hell ? 'totalEmissiveRadiance += leucht * (1. - tag * .45);' : ''),
+        totalEmissiveRadiance += ((mix(uOben, uLuft, fr) + smoothstep(.46, .62, wk) * uLuft * .9) * fr * ${id === 'salz' ? '1.7' : '1.1'} + (1. - scholle) * vec3(1., .95, .85) * pow(max(0., dot(H, normal)), 420.) * 5.) * tag * (1. - uSturm * .5); }\n` : '') + (lava ? 'totalEmissiveRadiance += leucht * leucht * vec3(1.1, .95, .8) + leucht * .22;' : moor ? 'totalEmissiveRadiance += leucht * (1. - tag * .8);' : hell ? 'totalEmissiveRadiance += leucht * (1. - tag * .45);' : ''),
   }, { transparent: !dicht2, roughness: 0.1, metalness: 0 });
 }

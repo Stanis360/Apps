@@ -202,7 +202,7 @@ function baueKarte(id: PlanetId, system: number): Karte {
     const offen = weich(0, 7, ausserhalb(x, y));
     if (!offen) return 0;
     const [a, b, c] = richtungZu(x, y), pol = weich(0, 9, Math.max(NORD - y, y - SUED));
-    return Math.min(7, form(a, b, c) * offen + pol * (1.2 + grate(a * 9 + s, b * 9, c * 9) * 3.2)) * weich(2.6, 5, abstandBei(x, y));
+    return Math.min(7, form(a, b, c) * offen + pol * (1.2 + grate(a * 9 + s, b * 9, c * 9) * 3.2)) * weich(2.6, 5, abstandBei(x, y) + Math.max(0, NORD - y, y - SUED) * 1.3);
   };
   const hoeheBei = (x: number, y: number) => {
     let h = roh(x, y);
