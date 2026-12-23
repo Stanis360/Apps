@@ -17,11 +17,13 @@ export interface Building {
   aim?: number;
 }
 
-export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss';
+export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Nur Boss: volle Lebenspunkte, nächstes Ausholen und wann der laufende Angriff losgeht. */
-  max?: number; castAt?: number; castEnd?: number }
+  max?: number; castAt?: number; castEnd?: number;
+  /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
+  cracked?: boolean }
 
 /** Lavabrocken im Flug, landet zur Zeit at. */
 export interface Bomb { id: number; x: number; y: number; at: number; /** Blitz statt Lavabrocken. */ bolt?: boolean }
@@ -97,7 +99,7 @@ export function mapChanged(w: World) {
 
 export type GameEvent =
   | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
-  | { type: 'boss' } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean }
+  | { type: 'crack'; x: number; y: number } | { type: 'boss' } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }

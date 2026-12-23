@@ -99,6 +99,7 @@ export class Sound {
           break;
         case 'gain': this.tone(520, 780, 0.09, 'triangle', 0.13); break;
         case 'felled': this.puff(300, 0.5, 0.6); this.tone(110, 45, 0.4, 'triangle', 0.4); break;
+        case 'crack': this.puff(2400, 0.16, 0.7, 3); this.tone(700, 180, 0.14, 'square', 0.12); break;
         case 'broken': this.puff(420, 0.35, 0.7); break;
         case 'built': this.tone(210, 140, 0.09, 'triangle', 0.4); this.tone(240, 150, 0.09, 'triangle', 0.35, 0.11); break;
         case 'crafted': case 'supplies': case 'luggage': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;

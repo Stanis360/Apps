@@ -75,6 +75,10 @@ export const CRAB = {
 };
 /** Panzerkrabbe: langsam und zäh, reißt Mauern ein und lässt sich vom Feuer nicht bremsen. */
 export const BRUTE = { ...CRAB, hp: 90, speed: 1.4, radius: 0.5, bitePlayer: 13, biteBuild: 22, fireSlow: 1, meatChance: 1 };
+/** Flitzkrabbe: klein und schnell, kommt immer zu zweit. */
+export const RUNNER = { ...CRAB, hp: 14, speed: 3.5, radius: 0.27, biteSeconds: 0.8, bitePlayer: 4, biteBuild: 3, meatChance: 0.15 };
+/** Einsiedlerkrebs: Sein Haus fängt Schläge von vorn ab, bis ein dritter Treffer in Folge oder eine Falle es knackt. */
+export const HERMIT = { ...CRAB, hp: 40, speed: 1.65, radius: 0.42, bitePlayer: 9, biteBuild: 10, meatChance: 0.8, shield: 0.2, front: 1.35 };
 /** Lavabrocken aus dem Vulkan. Der Schatten am Boden warnt warnSeconds vorher. */
 export const BOMB = { warnSeconds: 1.9, radius: 1.15, player: 18, creature: 45, build: 18, spread: 5, obsidianChance: 0.45 };
 
@@ -85,7 +89,7 @@ export const FROG = {
 };
 /** Boss je Insel. In der vorletzten Nacht kommt er an Land. Die Lebenspunkte wachsen mit der Insel. */
 export const BOSS = {
-  ...CRAB, hp: 400, hpPerIsland: [340, 410, 600], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 18, biteBuild: 30, fireSlow: 1, meatChance: 1,
+  ...CRAB, hp: 400, hpPerIsland: [340, 380, 600], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 18, biteBuild: 30, fireSlow: 1, meatChance: 1,
   /** So oft holt er zum Spezialangriff aus, so lange warnt er vorher. */
   castEvery: 6, castSeconds: 1.1, castRange: 7.5,
   slamRadius: 2.9, slamPlayer: 24, slamBuild: 45, spits: 10, bombs: 5,

@@ -75,6 +75,8 @@ export const TEXT = {
     storm: 'Gewitter! Blaue Kreise zeigen, wo der Blitz einschlägt. Er trifft auch Angreifer.',
     ash: 'Ascheregen. Du siehst weniger, dafür kommen die Angreifer langsamer voran.',
   },
+  hermits: 'Neu dabei: Einsiedlerkrebse. Ihr Haus fängt Schläge von vorn ab. Der dritte Treffer in Folge knackt es.',
+  runners: 'Neu dabei: Flitzkrabben. Sie sind schnell und kommen zu zweit, halten aber wenig aus.',
   dayToast: 'Geschafft, die Angreifer ziehen ab. Das Wasser bleibt.',
   arrive: ['', 'Ein Riff hat dein Boot zerschlagen. Für das neue brauchst du Hartholz von den Urwaldriesen.', 'Der Vulkan hat dein Boot in Brand gesetzt. Weich den Lavabrocken aus: Ein gelber Kreis warnt dich.'],
   needTool: (tool: string) => (tool === 'pick' ? 'Für Obsidian brauchst du eine Spitzhacke.' : 'Für den Urwaldriesen brauchst du eine Steinaxt.'),

@@ -2,10 +2,10 @@ import { beforeEach, expect, test } from 'vitest';
 import { BOSS, DAMAGE, PLAYER } from '../src/logic/balance';
 import { place, placeProblem } from '../src/logic/actions';
 import { nextTrip, startTrip } from '../src/logic/endless';
-import { ISLANDS } from '../src/logic/islands';
+import { ISLANDS, waveOf } from '../src/logic/islands';
 import { choosePerk, rollOffer } from '../src/logic/perks';
 import { keepPlans, loadGame, loadProfile, saveGame, saveProfile } from '../src/logic/save';
-import { dashWait, IDLE, update } from '../src/logic/sim';
+import { dashWait, IDLE, shielded, update } from '../src/logic/sim';
 import { mapChanged, newGame, type Crab, type Game, type GameEvent, type World } from '../src/logic/state';
 
 let g: Game, w: World;
@@ -131,4 +131,31 @@ test('im Endlos-Urlaub reisen die Souvenirs mit, und alte Spielstände laden wei
   p.bosses.push(1);
   saveProfile(s, p);
   expect(loadProfile(s).bosses).toEqual([1]);
+});
+
+test('das Haus des Einsiedlerkrebses hält von vorn stand, der dritte Treffer in Folge knackt es', () => {
+  g.time = ISLANDS[0].daySeconds + 2; g.spawned = 99; g.bossCame = true; g.tools = ['spear'];
+  g.crabs = [{ ...beast('hermit', 41.5, 40.5), angle: Math.PI }];
+  const events = run(2, { ...IDLE, swing: true, aim: 0 }), hits = events.filter((e) => e.type === 'hit' && e.amount) as { amount: number; what: string }[];
+  expect(hits[0]).toMatchObject({ what: 'stone', amount: Math.round(DAMAGE.spear * 0.2) });
+  expect(events.some((e) => e.type === 'crack')).toBe(true);
+  expect(hits[2]).toMatchObject({ what: 'crab', amount: Math.round(DAMAGE.spear * DAMAGE.comboFactor) });
+});
+
+test('ein Schlag von hinten trifft den Einsiedlerkrebs voll', () => {
+  const c = { ...beast('hermit', 41.5, 40.5), angle: 0 };
+  expect(shielded(c, 40.5, 40.5)).toBe(false);
+  expect(shielded(c, 43, 40.5)).toBe(true);
+  expect(shielded({ ...c, cracked: true }, 43, 40.5)).toBe(false);
+});
+
+test('Flitzkrabben kommen zu zweit, und in der Bossnacht kommen weniger Angreifer', () => {
+  const def = ISLANDS[0];
+  g.time = def.daySeconds * 2 + def.nightSeconds; g.bossCame = true;
+  const kinds = new Map<string, number>();
+  for (let i = 0; i < 900; i++) { g.crabs = []; g.player.health = 100; update(g, w, IDLE, 0.05); for (const c of g.crabs) kinds.set(c.kind, (kinds.get(c.kind) ?? 0) + 1); }
+  expect(kinds.get('runner')! % 2).toBe(0);
+  expect(kinds.get('hermit')).toBeGreaterThan(0);
+  expect(waveOf(def, 1)).toBeLessThan(def.waves[1]);
+  expect(waveOf(def, 2)).toBe(def.waves[2]);
 });

@@ -200,6 +200,13 @@ function ending(e: Ending) {
   addAwards(won);
 }
 
+/** Neue Angreifer vorstellen, wenn sie auf dieser Insel zum ersten Mal kommen. */
+function newcomers(night: number) {
+  const { runners, hermits } = world.island.def, first = (list?: number[]) => list?.findIndex((n) => n > 0) === night;
+  if (first(runners)) hud.toast(TEXT.runners);
+  if (first(hermits)) hud.toast(TEXT.hermits);
+}
+
 function weatherToast() {
   const text = TEXT.weatherToast[weatherNow(game)];
   if (text) hud.toast(text);
@@ -211,7 +218,7 @@ function handle(events: GameEvent[]) {
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
-      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); weatherToast(); break;
+      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); weatherToast(); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;

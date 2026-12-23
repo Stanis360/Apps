@@ -167,22 +167,30 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
   c.restore();
 }
 
-interface CrabPose { angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number; brute?: boolean }
+/** Farben je Krabbenart: Panzer, Rand, Glanz, Größe. */
+const SHELLS = {
+  crab: { col: '#e4573d', dark: '#a92f2b', shine: '#ff8a66', size: 1 },
+  brute: { col: '#4b4050', dark: '#2b232f', shine: '#6d5f72', size: 1.65 },
+  runner: { col: '#2fa7c4', dark: '#17607c', shine: '#93e6f2', size: 0.7 },
+  hermit: { col: '#f0935a', dark: '#a9502c', shine: '#ffc49a', size: 1.05 },
+};
+export type CrabKind = keyof typeof SHELLS;
+
+interface CrabPose { kind?: CrabKind; cracked?: boolean;  angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number }
 export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: CrabPose) {
-  const k = (unit / U) * (o.brute ? 1.65 : 1);
+  const k = (unit / U) * SHELLS[o.kind ?? 'crab'].size, house = o.kind === 'hermit' && !o.cracked;
   if (o.depth < 0.35) blob(c, x + k, y + 4 * k, 16 * k, 6.5 * k);
-  inked(c, x, y, unit, o.brute ? 1.9 : 1.2, (q) => paintCrab(q, unit, o));
+  inked(c, x, y, unit, o.kind === 'brute' ? 1.9 : house ? 1.7 : 1.2, (q) => paintCrab(q, unit, o));
   if (o.depth >= 0.35) ripple(c, x, y + k, 15 * k, o.time + o.id * 0.3, true);
-  healthBar(c, x, y - 25 * k, k, o.health);
+  healthBar(c, x, y - (house ? 34 : 25) * k, k, o.health);
 }
 
 function paintCrab(c: Ctx, unit: number, o: CrabPose) {
-  const k = unit / U, t = o.time * 16 + o.id;
+  const k = unit / U, kind = o.kind ?? 'crab', brute = kind === 'brute', tone = SHELLS[kind], t = o.time * (kind === 'runner' ? 26 : 16) + o.id;
   c.save();
   // Die Panzerkrabbe ist dieselbe Figur in groß, mit dunklem Panzer und glühenden Rissen.
-  const size = o.brute ? 1.65 : 1;
-  c.scale(k * size, k * size);
-  const col = o.hurt ? '#fff3ea' : o.brute ? '#4b4050' : '#e4573d', dark = o.hurt ? '#ffd9c2' : o.brute ? '#2b232f' : '#a92f2b';
+  c.scale(k * tone.size, k * tone.size);
+  const col = o.hurt ? '#fff3ea' : tone.col, dark = o.hurt ? '#ffd9c2' : tone.dark;
   c.lineCap = 'round';
   if (o.depth < 0.35) for (const s of [-1, 1]) for (let i = 0; i < 3; i++) {
     const lift = Math.sin(t + i * 2.1 + (s > 0 ? 1.5 : 0)) * 2.4;
@@ -199,11 +207,25 @@ function paintCrab(c: Ctx, unit: number, o: CrabPose) {
       poly(c, [cx - 1.4, cy - 5.4, cx + s * 1.4, cy, cx + 1.8, cy - 5.6], dark);
     }
   };
+  // Das Schneckenhaus sitzt hinten, also auf der abgewandten Seite.
+  const house = () => {
+    if (kind !== 'hermit' || o.cracked) return;
+    const hx = -fx * 1.7, hy = -13 - fy * 0.9;
+    c.save(); c.translate(hx, hy); c.scale(fx < 0 ? -1 : 1, 1);
+    oval(c, 0, 0, 13, 12.5, o.hurt ? '#fff' : '#b98352'); oval(c, 0.6, -1, 12, 11.2, o.hurt ? '#fff' : '#ecd2a0');
+    c.lineCap = 'round'; c.strokeStyle = '#b06c3f'; c.lineWidth = 2.6; c.beginPath();
+    for (let i = 0; i <= 34; i++) { const a = i * 0.42 + 0.6, r = 10.6 - i * 0.29; c.lineTo(Math.cos(a) * r, Math.sin(a) * r * 0.94 - 0.6); }
+    c.stroke();
+    for (const a of [-2.7, -2.1, -1.5, -0.9]) poly(c, [Math.cos(a - 0.16) * 11.4, Math.sin(a - 0.16) * 11, Math.cos(a) * 16, Math.sin(a) * 15.4, Math.cos(a + 0.16) * 11.4, Math.sin(a + 0.16) * 11], '#d9ac74');
+    oval(c, -4, -7, 3.4, 1.8, 'rgba(255,250,232,.8)', -0.5);
+    c.restore();
+  };
+  if (fy >= 0) house();
   if (fy < 0) claws();
   oval(c, 0, -3, 12, 8.6, dark);
   oval(c, 0, -5, 12, 8, col);
-  oval(c, -3, -8, 6, 2.8, o.hurt ? '#fff' : o.brute ? '#6d5f72' : '#ff8a66');
-  if (o.brute) {
+  oval(c, -3, -8, 6, 2.8, o.hurt ? '#fff' : tone.shine);
+  if (brute) {
     c.strokeStyle = '#ff8a3c'; c.lineWidth = 1.5;
     c.beginPath(); c.moveTo(-9, -4); c.lineTo(-4, -6); c.lineTo(-1, -2); c.lineTo(4, -5); c.lineTo(9, -3); c.moveTo(-1, -2); c.lineTo(0, 2); c.stroke();
     for (const s of [-7, 0, 7]) poly(c, [s - 2.4, -10, s, -15 - (s === 0 ? 1 : 0), s + 2.4, -10], '#2b232f');
@@ -215,6 +237,7 @@ function paintCrab(c: Ctx, unit: number, o: CrabPose) {
     oval(c, s * 4 + fx, -15 + fy, 2.5, 2.7, '#fff8e4');
     oval(c, s * 4 + fx * 1.25, -15 + fy * 1.2, 1.2, 1.5, '#241b2b');
   }
+  if (fy < 0) house();
   if (fy >= 0) claws();
   c.restore();
 }
@@ -231,7 +254,7 @@ export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 
     drawFrog(c, 0, 0, unit * 2.7, { angle: o.angle, hurt: o.hurt, puff: lift, air: o.cast > 0 ? 0 : Math.abs(Math.sin(o.time * 3)) * 2, depth: o.depth, health: 1 });
     top = -1.3; wide = 0.58;
   } else {
-    drawCrab(c, 0, 0, unit * (o.look === 'volcano' ? 1.75 : 2.75), { ...pose, brute: o.look === 'volcano' });
+    drawCrab(c, 0, 0, unit * (o.look === 'volcano' ? 1.75 : 2.75), { ...pose, kind: o.look === 'volcano' ? 'brute' : 'crab' });
     top = o.look === 'volcano' ? -1.36 : -1.06; wide = 0.44;
   }
   // Die Krone sitzt zwischen den Augen.

@@ -6,7 +6,7 @@ import { sinks } from '../logic/islands';
 import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
-import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, drawPlayer } from './figures';
+import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer } from './figures';
 import { makeDecor, type Decor } from './decor';
 import { barrelSprite, buildingSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
@@ -121,13 +121,16 @@ export class Renderer {
         if (e.amount) this.labels.push({ x: e.x + (Math.random() - 0.5) * 0.5, y: e.y - 0.9, text: String(e.amount), life: 0.7, color: e.amount >= 30 ? '#ffd66e' : '#ffffff', size: e.amount >= 30 ? 1.25 : 0.85 });
         this.burst(e.x, e.y, CHIPS[e.what], e.what === 'plant' ? 4 : 6);
         this.wobble.set(`${Math.floor(e.x)},${Math.floor(e.y)}`, 0.25);
+      } else if (e.type === 'crack') {
+        this.burst(e.x, e.y - 0.3, ['#ecd2a0', '#b98352', '#fff6dc'], 22, 2);
+        this.labels.push({ x: e.x, y: e.y - 1.3, text: 'Knack!', life: 0.9, color: '#ffe58a', size: 1.2 });
       } else if (e.type === 'gain') {
         let n = 0;
         for (const [i, count] of Object.entries(e.items) as [Item, number][]) if (count > 0) this.labels.push({ x: e.x, y: e.y - 0.7 - n++ * 0.4, text: `+${count} ${ITEM[i]}`, life: 1.3, color: '#fff8e4' });
       } else if (e.type === 'felled') this.burst(e.x, e.y - 0.6, ['#4f9a50', '#7dbb58', '#c69355'], 18, 1.7);
       else if (e.type === 'broken') { this.burst(e.x, e.y, ['#c69355', '#8a5a34', '#b7b8b1'], 16, 1.4); this.shake = 0.25; }
       else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
-      else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : e.kind === 'runner' ? ['#2fa7c4', '#93e6f2', '#ffffff'] : e.kind === 'hermit' ? ['#f0935a', '#ecd2a0', '#b98352'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
       else if (e.type === 'rumble') this.shake = Math.max(this.shake, 0.3);
       else if (e.type === 'impact' && e.bolt) {
         this.bolts.push({ x: e.x, y: e.y, life: 0.34, seed: e.x * 7 + e.y });
@@ -291,7 +294,7 @@ export class Renderer {
       }
       list.push([k.y, () => drawCrab(c, X(k.x), Y(k.y + 0.1), u, {
         angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
-        depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, brute: k.kind === 'brute',
+        depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, kind: k.kind as CrabKind, cracked: k.cracked,
       })]);
     }
     for (const s of g.shots) if (seen(s.x, s.y)) list.push([s.y, () => {
@@ -528,9 +531,9 @@ export class Renderer {
       c.globalCompositeOperation = 'source-over';
     }
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
-    const eyes: Record<string, string> = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})` };
+    const eyes: Record<string, string> = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})`, runner: `rgba(150,240,255,${dusk * 0.9})`, hermit: `rgba(255,214,150,${dusk * 0.9})` };
     for (const q of g.crabs) if (q.kind !== 'boss') for (const s of [-1, 1]) {
-      const wide = q.kind === 'frog' ? 0.19 : q.kind === 'brute' ? 0.206 : 0.125, up = q.kind === 'brute' ? 0.67 : 0.37;
+      const wide = q.kind === 'frog' ? 0.19 : q.kind === 'brute' ? 0.206 : q.kind === 'runner' ? 0.088 : 0.125, up = q.kind === 'brute' ? 0.67 : q.kind === 'runner' ? 0.23 : 0.37;
       c.fillStyle = eyes[q.kind];
       c.beginPath();
       c.arc(X(q.x + s * wide + Math.cos(q.angle) * 0.1), Y(q.y - up + Math.sin(q.angle) * 0.1), this.unit * 0.055, 0, 7);

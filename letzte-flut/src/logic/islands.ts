@@ -17,6 +17,9 @@ export interface IslandDef {
   waves: number[];
   frogs: number[];
   brutes: number[];
+  /** Wie viele davon Flitzkrabben und Einsiedlerkrebse sind. Fehlt in alten Spielständen. */
+  runners?: number[];
+  hermits?: number[];
   /** Ab dieser Höhe ist der Boden Lava und gesperrt. */
   lava?: number;
   /** Sekunden zwischen zwei Ausbrüchen, je Tag. */
@@ -38,6 +41,8 @@ export interface IslandDef {
 export const sinks = (def: IslandDef) => def.seaLevels.at(-1)! > def.peak;
 /** Tag, in dessen Nacht der Boss kommt, sonst -1. */
 export const bossNight = (def: IslandDef) => (def.boss ? def.waves.length - (sinks(def) ? 2 : 1) : -1);
+/** Angreifer einer Nacht. In der Bossnacht kommen weniger, damit der Boss die Bühne hat. */
+export const waveOf = (def: IslandDef, day: number) => Math.round(def.waves[day] * (day === bossNight(def) ? 0.6 : 1));
 
 export const ISLANDS: IslandDef[] = [
   {
@@ -50,6 +55,8 @@ export const ISLANDS: IslandDef[] = [
     waves: [12, 24, 36],
     frogs: [0, 0, 0],
     brutes: [0, 0, 0],
+    runners: [0, 5, 8],
+    hermits: [0, 3, 6],
     boss: true,
     daySeconds: 130,
     nightSeconds: 60,
@@ -65,9 +72,11 @@ export const ISLANDS: IslandDef[] = [
     rough: 0.1,
     peak: 9.8,
     seaLevels: [1, 2.3, 3.9, 5.8, 11.5],
-    waves: [10, 16, 22, 30],
+    waves: [9, 14, 19, 26],
     frogs: [2, 5, 8, 12],
     brutes: [0, 0, 0, 0],
+    runners: [1, 2, 3, 4],
+    hermits: [0, 1, 2, 3],
     boss: true,
     daySeconds: 150,
     nightSeconds: 65,
@@ -86,6 +95,8 @@ export const ISLANDS: IslandDef[] = [
     waves: [10, 15, 20, 26, 32],
     frogs: [2, 4, 6, 8, 10],
     brutes: [0, 1, 2, 3, 5],
+    runners: [2, 3, 4, 5, 6],
+    hermits: [1, 2, 3, 4, 5],
     lava: 9,
     eruptions: [24, 21, 18, 15, 13],
     boss: true,
