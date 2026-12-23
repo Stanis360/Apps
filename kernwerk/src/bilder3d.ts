@@ -73,8 +73,8 @@ export function maleSchatten(x: Stift, name: string, sonne: number, je = dichte(
 
 const hatNatur = (art: string, name: string) => boegen.has(art) && name in (NATUR[art] ?? {});
 export const hatErze = (): boolean => boegen.has('erze');
-export function maleErz(x: Stift, id: PlanetId, art: 'erz' | 'roh' | 'eigen', form: number, a: number, b: number, je = dichte(x)) {
-  male(x, 'erze', NATUR.erze[`erz_${id}_${art}_${form}`] ?? NATUR.erze[`erz_${id}_${art}_0`], je, a, b);
+export function maleErz(x: Stift, id: PlanetId, art: 'erz' | 'roh' | 'eigen', form: number, a: number, b: number, je = dichte(x), z = 1) {
+  male(x, 'erze', NATUR.erze[`erz_${id}_${art}_${form}`] ?? NATUR.erze[`erz_${id}_${art}_0`], je, a, b, z);
 }
 
 export const DEKO_ARTEN = 6, DEKO_FORMEN = 3;

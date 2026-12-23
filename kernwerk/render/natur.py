@@ -654,7 +654,7 @@ def band(r, zu):
     pf, ri = [], []
     haupt = (r + 2) % 4 if (r + 2) % 4 in zu else zu[0]
     for z in zu:
-        for k in range(3):
+        for k in range(-1, 3):
             bm = bmesh.new()
             w = .042
             v = [bm.verts.new(p) for p in ((-.09, .21, 0), (-.09 + w, .21, 0), (.09 + w, 0, 0), (-.09 + w, -.21, 0), (-.09, -.21, 0), (.09, 0, 0))]
@@ -672,9 +672,10 @@ def band(r, zu):
 
     def stelle(q):
         for o, z, k in pf:
-            p = (k + q) / 2 - .0
-            o.hide_render = p > 1.0 or (z != haupt and p > .17)
-            x, y = auf_band(z, r, min(p, 1))
+            # Auch Pfeile, die nur mit der Spitze oder dem Ende hereinragen, gehören ins Bild.
+            p = (k + q) / 2
+            o.hide_render = p > 1.12 or p < -.15 or (z != haupt and p > .17)
+            x, y = auf_band(z, r, p)
             a, c = SEITE[z], SEITE[r]
             u, v = math.atan2(-(.5 - a[1]), .5 - a[0]), math.atan2(-(c[1] - .5), c[0] - .5)
             w = u + math.remainder(v - u, math.tau) * min(1, max(0, (p - .3) / .4))
@@ -694,9 +695,18 @@ def tunnel(r, aus):
     alt = set(bpy.data.objects)
     quader(-.01, -.01, -.02, 1.02, 1.02, .05, lack(DUNKEL_S, .6), 0)
     x0 = .4 if aus else -.01
-    quader(x0, .12, .031, .61, .76, .03, lack('#4d4354', .7, 0, .5), 0)
+    quader(x0, .1, .031, .61, .8, .005, lack('#372d3f', .6, 0, .35, 0., None, .35), 0)
+    # Leisten so flach, dass sie an die von oben gezeigten Bänder anschließen
     for y in (0, .89):
-        quader(-.01, y, 0, 1.02, .11, .13, metall(STAHL_S), .01)
+        quader(-.01, y + .012, .03, 1.02, .1, .03, ei_(), .01)
+        for q in (.25, .75):
+            zylinder(q, y + .062, .06, .02, .008, metall(), fase=.004, n=6)
+    for x in ((.76,) if aus else (.22,)):
+        bm = bmesh.new()
+        v = [bm.verts.new(p) for p in ((-.09, .21, 0), (-.048, .21, 0), (.132, 0, 0), (-.048, -.21, 0), (-.09, -.21, 0), (.09, 0, 0))]
+        bm.faces.new((v[0], v[5], v[2], v[1]))
+        bm.faces.new((v[5], v[4], v[3], v[2]))
+        ort(_objekt(bm, lack('#cdbfd2', .5, 0, .2), 0), x, .5, .038)
     a = 0 if aus else .5
     # Haube mit Schlund
     for y in (.0, .86):
