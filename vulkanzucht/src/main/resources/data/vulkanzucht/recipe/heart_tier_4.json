@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DVD",
+    "EHE",
+    "DVD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "V": {
+      "item": "vulkanzucht:glass"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "H": {
+      "item": "vulkanzucht:heart_tier_3"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:heart_tier_4",
+    "count": 1
+  }
+}

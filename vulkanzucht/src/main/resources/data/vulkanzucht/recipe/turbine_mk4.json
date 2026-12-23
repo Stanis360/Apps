@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NVN",
+    "BTB",
+    "NVN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "V": {
+      "item": "vulkanzucht:glass"
+    },
+    "B": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "T": {
+      "item": "vulkanzucht:turbine_mk3"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:turbine_mk4",
+    "count": 1
+  }
+}

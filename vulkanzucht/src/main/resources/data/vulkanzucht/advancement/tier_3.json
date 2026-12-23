@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "vulkanzucht:heart_tier_3"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.tier_3"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.tier_3.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "vulkanzucht:tier_2"
+}
