@@ -45,6 +45,7 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.network.payload.SyncAttachmentsPayload;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -73,7 +74,7 @@ public final class ModContent {
             b -> b.persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC));
     public static final Supplier<AttachmentType<Gifts>> GIFTS = ATTACHMENTS.register("gifts",
             () -> AttachmentType.builder(() -> Gifts.NONE).serialize(Gifts.CODEC).copyOnDeath()
-                    .sync((holder, to) -> holder == to, Gifts.STREAM_CODEC).build());
+                    .sync((holder, to) -> holder == to && to.connection.hasChannel(SyncAttachmentsPayload.TYPE), Gifts.STREAM_CODEC).build());
 
     public static final DeferredBlock<CatcherBlock> CATCHER = BLOCKS.registerBlock("catcher", CatcherBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2, 1200).sound(SoundType.WOOD).noOcclusion().lightLevel(s -> 10));

@@ -61,6 +61,8 @@ public final class NightmareEntity extends Entity {
     private static final int NOBODY = -1;
     /** So weit darf sich der Träumer entfernen. */
     private static final double ARENA = 20;
+    /** Wer sich so weit weg zaubert, hat den Kampf verlassen und wird nicht zurückgeholt. */
+    private static final double FAR_AWAY = 80;
     private static final int GIVE_UP_TICKS = 100;
     private static final int LEAVING_TICKS = 30;
     private static final int SAFE_TICKS = 25;
@@ -258,7 +260,7 @@ public final class NightmareEntity extends Entity {
         entityData.set(MAX_COURAGE, courage);
         entityData.set(HEALTH, maxHealth());
         setState(State.AWAKE);
-        stand = player.position();
+        stand = player.onGround() ? player.position() : restPosition().add(front().scale(3));
         pause = FIRST_PAUSE;
         turn = 0;
         spared = 0;
@@ -268,7 +270,7 @@ public final class NightmareEntity extends Entity {
 
     private void fight(ServerLevel level) {
         ServerPlayer player = dreamer == null ? null : level.getServer().getPlayerList().getPlayer(dreamer);
-        if (player == null || !player.isAlive() || player.level() != level) {
+        if (player == null || !player.isAlive() || player.level() != level || player.distanceTo(this) > FAR_AWAY) {
             // Er wartet kurz, dann schläft er im Netz wieder ein. Der Kampf lässt sich neu beginnen.
             if (++alone > GIVE_UP_TICKS) {
                 calmDown();
@@ -277,10 +279,11 @@ public final class NightmareEntity extends Entity {
         }
         alone = 0;
         spared = Math.max(0, spared - 1);
-        // Er löst sich vom Netz und schwebt davor hin und her.
+        // Er löst sich vom Netz und schwebt davor hin und her, auf Augenhöhe des Träumers.
         Vec3 side = new Vec3(-front().z, 0, front().x);
         double sway = Math.sin(tickCount * 0.035) * (1.2 + size());
-        Vec3 goal = netPosition().add(front().scale(1.2 + size() * 0.5)).add(side.scale(sway)).add(0, Math.sin(tickCount * 0.08) * 0.3, 0);
+        double height = 1.1 + size() * 0.25 + Math.sin(tickCount * 0.08) * 0.3;
+        Vec3 goal = restPosition().add(front().scale(0.4)).add(side.scale(sway)).add(0, height, 0);
         glideTo(goal, 0.12);
         Vec3 look = player.position().subtract(position());
         setYRot(Mth.rotLerp(0.3f, getYRot(), (float) (Mth.atan2(look.z, look.x) * Mth.RAD_TO_DEG) - 90));
@@ -310,7 +313,8 @@ public final class NightmareEntity extends Entity {
             }
             return false;
         }
-        Vec3 back = stand.distanceTo(center) < ARENA ? stand : Vec3.atBottomCenterOf(catcher.getBlockPos().above());
+        boolean firm = stand.distanceTo(center) < ARENA && !Double.isNaN(Arena.ground(level(), stand.x, stand.y, stand.z));
+        Vec3 back = firm ? stand : restPosition().add(0, 0.1, 0);
         player.teleportTo(back.x, back.y, back.z);
         player.setDeltaMovement(Vec3.ZERO);
         player.hurtMarked = true;
@@ -393,7 +397,9 @@ public final class NightmareEntity extends Entity {
     private Vec3 refuge(ServerPlayer player) {
         Vec3 center = Vec3.atBottomCenterOf(catcher.getBlockPos());
         for (int attempt = 0; attempt < 24; attempt++) {
-            double angle = random.nextDouble() * Math.PI * 2;
+            // Zuerst im Blickfeld suchen, damit man sie auch sieht.
+            double spread = attempt < 12 ? 1.3 : Math.PI;
+            double angle = Math.toRadians(player.getYRot() + 90) + (random.nextDouble() * 2 - 1) * spread;
             double far = 3 + random.nextDouble() * 3;
             Vec3 spot = player.position().add(Math.cos(angle) * far, 0, Math.sin(angle) * far);
             double ground = Arena.ground(level(), spot.x, spot.y, spot.z);

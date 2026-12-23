@@ -30,7 +30,7 @@ final class CatcherRenderer implements BlockEntityRenderer<CatcherBlockEntity> {
         float time = level == null ? 0 : level.getGameTime() % 240000 + partialTick;
         Nightmare dream = catcher.dream();
         List<Fear> fears = dream != null ? dream.fears() : catcher.fears();
-        Pen pen = new Pen(pose, buffers, LightTexture.pack(Math.max(9, LightTexture.block(light)), LightTexture.sky(light)));
+        Pen pen = new Pen(pose, buffers, LightTexture.pack(Math.max(13, LightTexture.block(light)), LightTexture.sky(light)));
         pen.push();
         pen.move(0.5f, CatcherBlockEntity.ringHeight(tier) + 0.05f * Mth.sin(time * 0.04f), 0.5f);
         pen.turnY(-catcher.facing().toYRot());
@@ -43,6 +43,9 @@ final class CatcherRenderer implements BlockEntityRenderer<CatcherBlockEntity> {
     static void draw(Pen pen, int tier, List<Fear> fears, float time, boolean caught) {
         float radius = DreamMath.ringRadius(tier);
         float thick = 0.1f + radius * 0.045f;
+        int mood = fears.isEmpty() ? 0x6A55C8 : fears.getFirst().color;
+        // Im Reifen ist immer Nacht, so leuchtet das Netz auch am hellen Tag.
+        pen.pane(-0.2f * radius, radius, Pen.argb(0.5f, Pen.mix(mood, 0x140C30, 0.6f)), Pen.argb(0.78f, 0x140C30));
         ring(pen, tier, radius, thick);
         web(pen, tier, radius - thick * 0.6f, fears, time, caught);
         feathers(pen, tier, radius, fears, time);
@@ -50,8 +53,7 @@ final class CatcherRenderer implements BlockEntityRenderer<CatcherBlockEntity> {
         if (tier == DreamMath.MAX_TIER) {
             phases(pen, radius + 0.95f, time);
         }
-        int mood = fears.isEmpty() ? 0xB9A4FF : fears.getFirst().color;
-        pen.halo(0, 0, -0.1f, radius * 1.5f, mood, caught ? 0.34f : fears.isEmpty() ? 0.12f : 0.2f);
+        pen.halo(0, 0, -0.1f, radius * 1.3f, mood, caught ? 0.3f : 0.15f);
     }
 
     /** Gebogenes Holz, mit Band umwickelt. */
@@ -154,7 +156,7 @@ final class CatcherRenderer implements BlockEntityRenderer<CatcherBlockEntity> {
         pen.push();
         pen.move(0, top + size * 0.42f, 0);
         crescent(pen, size, Pen.mix(TRIM[tier - 1], 0xFFF1B8, 0.5f), 1);
-        pen.halo(0, 0, 0, size * 1.6f, 0xFFE9A8, 0.45f + 0.1f * Mth.sin(time * 0.05f));
+        pen.halo(0, 0, 0, size * 1.6f, 0xFFE9A8, 0.28f + 0.06f * Mth.sin(time * 0.05f));
         pen.pop();
     }
 

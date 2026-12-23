@@ -13,8 +13,11 @@ base {
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
+
     accessTransformers.from 'src/main/resources/META-INF/accesstransformer.cfg'
     version = neo_version
+    // Die Unit-Tests benutzen Klassen, die Minecraft kennen.
+    addModdingDependenciesTo(sourceSets.test)
 
     runs {
         client {

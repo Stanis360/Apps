@@ -79,7 +79,10 @@ final class Pen {
             for (int i = 0; i < 4; i++) {
                 VertexConsumer v = out.addVertex(last, x + c[i * 3] * width / 2, y + c[i * 3 + 1] * height / 2, z + c[i * 3 + 2] * depth / 2).setColor(color)
                         .setUv(i < 2 ? sprite.getU0() : u1, i == 0 || i == 3 ? sprite.getV0() : v1).setOverlay(OverlayTexture.NO_OVERLAY).setLight(packedLight);
-                if (shaded) {
+                if (inMenu) {
+                    // Im Menü kommt das Licht von vorn unten, denn dort steht die Höhe auf dem Kopf.
+                    v.setNormal(0, -0.7f, 0.7f);
+                } else if (shaded) {
                     v.setNormal(last, NORMALS[side][0], NORMALS[side][1], NORMALS[side][2]);
                 } else {
                     // Nach oben gerichtet bekommt jede Seite das volle Licht.
@@ -97,7 +100,8 @@ final class Pen {
         float[][] corners = {{x, y + height, sprite.getU0(), sprite.getV0()}, {x, y, sprite.getU0(), sprite.getV1()},
                 {x + width, y, sprite.getU1(), sprite.getV1()}, {x + width, y + height, sprite.getU1(), sprite.getV0()}};
         for (float[] c : corners) {
-            out.addVertex(last, c[0], c[1], 0).setColor(tint(rgb, 1)).setUv(c[2], c[3]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(0, 1, 0);
+            out.addVertex(last, c[0], c[1], 0).setColor(tint(rgb, 1)).setUv(c[2], c[3]).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light)
+                    .setNormal(0, inMenu ? -0.7f : 1, inMenu ? 0.7f : 0);
         }
     }
 
@@ -199,6 +203,21 @@ final class Pen {
                 polar(out, matrix, b, t1 * radius, c1);
                 polar(out, matrix, a, t1 * radius, c1);
             }
+        }
+    }
+
+    /** Durchscheinende Scheibe in der Bildebene, innen und außen mit eigener Farbe. */
+    void pane(float z, float radius, int inner, int outer) {
+        VertexConsumer out = buffers.getBuffer(GlowTypes.HAZE);
+        Matrix4f matrix = pose.last().pose();
+        int parts = 48;
+        for (int i = 0; i < parts; i++) {
+            double a = Math.PI * 2 * i / parts;
+            double b = Math.PI * 2 * (i + 1) / parts;
+            out.addVertex(matrix, 0, 0, z).setColor(inner);
+            out.addVertex(matrix, 0, 0, z).setColor(inner);
+            out.addVertex(matrix, (float) Math.cos(b) * radius, (float) Math.sin(b) * radius, z).setColor(outer);
+            out.addVertex(matrix, (float) Math.cos(a) * radius, (float) Math.sin(a) * radius, z).setColor(outer);
         }
     }
 

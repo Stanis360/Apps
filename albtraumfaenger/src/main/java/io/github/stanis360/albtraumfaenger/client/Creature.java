@@ -73,7 +73,7 @@ final class Creature {
         Fear main = fears.getFirst();
         pen.halo(0, 0, 0, 22, main.color, mood == Mood.WORN ? 0.1f : 0.28f);
         if (mood == Mood.ANGRY) {
-            pen.halo(0, 1.5f, 7, 9, main.glow, 0.35f + 0.1f * Mth.sin(time * 0.2f));
+            pen.halo(0, 1.5f, 7, 9, main.glow, 0.2f + 0.1f * Mth.sin(time * 0.2f));
         }
     }
 
@@ -295,7 +295,7 @@ final class Creature {
 
     /** Vielfraß: fast nur Maul. */
     private void hunger() {
-        float open = mood == Mood.ANGRY ? 26 + 14 * wave(0.15f, 0) : mood == Mood.WORN ? 5 : 9 + 5 * wave(0.06f, 0);
+        float open = mood == Mood.ANGRY ? 40 + 16 * wave(0.15f, 0) : mood == Mood.WORN ? 5 : 9 + 5 * wave(0.06f, 0);
         int hide = 0xA8354C;
         pen.box("flesh", 0, -0.4f, -4.6f, 12, 7, 4, 0xC46A72);
         pen.push();
@@ -318,7 +318,7 @@ final class Creature {
         jawTeeth(0.4f, 1);
         pen.move(0, 0, 3);
         pen.turnX(84);
-        chain("flesh", 6, 2.4f, 5, 2.6f, mood == Mood.ANGRY ? -5 : 5, 0, 6, 0, 0xFF8A94, 0xFFA0A8, false);
+        chain("flesh", 6, 2.4f, 5, 2.6f, mood == Mood.ANGRY ? 9 : 6, 0, 5, 0, 0xFF8A94, 0xFFA0A8, false);
         pen.pop();
     }
 

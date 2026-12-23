@@ -253,11 +253,11 @@ public final class CatcherScreen extends AbstractContainerScreen<CatcherMenu> {
         Lighting.setupForEntityInInventory();
         CatcherRenderer.draw(pen, tier, fears, time, canWake());
         if (!fears.isEmpty()) {
-            float size = DreamMath.ringRadius(tier) * 0.62f;
+            float size = DreamMath.ringRadius(tier) * 0.85f;
             boolean there = catcher.dream() != null;
             pen.move(0, 0, 0.3f);
             // Vor dem Traum ist er nur eine kleine Ahnung.
-            Creature.draw(pen, fears, catcher.beaten() ? Creature.Mood.WORN : there ? Creature.Mood.ANGRY : Creature.Mood.WORN, time, there ? size : size * 0.6f);
+            Creature.draw(pen, fears, catcher.beaten() ? Creature.Mood.WORN : there ? Creature.Mood.ANGRY : Creature.Mood.WORN, time, there ? size : size * 0.7f);
         }
         g.flush();
         Lighting.setupFor3DItems();

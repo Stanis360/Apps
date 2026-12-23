@@ -12,7 +12,7 @@ import net.minecraft.util.Mth;
 
 final class NightmareRenderer extends EntityRenderer<NightmareEntity> {
     /** Wesen aus Träumen sind nie ganz dunkel. */
-    private static final int DREAM_LIGHT = 7;
+    private static final int DREAM_LIGHT = 12;
 
     NightmareRenderer(EntityRendererProvider.Context context) {
         super(context);

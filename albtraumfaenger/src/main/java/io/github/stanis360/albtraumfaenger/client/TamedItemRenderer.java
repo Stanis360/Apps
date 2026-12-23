@@ -2,6 +2,7 @@ package io.github.stanis360.albtraumfaenger.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.stanis360.albtraumfaenger.ModContent;
+import io.github.stanis360.albtraumfaenger.logic.Fear;
 import io.github.stanis360.albtraumfaenger.logic.Nightmare;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -32,7 +33,9 @@ final class TamedItemRenderer extends BlockEntityWithoutLevelRenderer {
             pen.turnX(12);
             pen.turnY(-22);
         }
-        Creature.draw(pen, nightmare.fears(), Creature.Mood.TAME, Util.getMillis() % 1_000_000 / 50f, menu ? 0.6f : 0.5f);
+        // Flügel brauchen Platz, sonst ragen sie über das Fach hinaus.
+        float size = (menu ? 0.6f : 0.5f) * (nightmare.has(Fear.HEIGHT) ? 0.72f : 1);
+        Creature.draw(pen, nightmare.fears(), Creature.Mood.TAME, Util.getMillis() % 1_000_000 / 50f, size);
         pen.pop();
     }
 }

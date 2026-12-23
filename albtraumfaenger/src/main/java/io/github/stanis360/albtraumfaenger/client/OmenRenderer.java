@@ -107,8 +107,8 @@ final class OmenRenderer extends EntityRenderer<OmenEntity> {
         // Außen wird es gefährlich, innen bleibt es hell.
         pen.band(GlowTypes.HAZE, 0, radius, 14, Pen.argb((0.2f + 0.35f * share * blink) * fade, DANGER), Pen.argb(0, DANGER));
         pen.band(GlowTypes.HAZE, 0, 0, radius, Pen.argb(0.35f * fade, SAFE), Pen.argb(0.6f * fade, SAFE));
-        pen.wall(GlowTypes.LIGHT, radius, 0, 3.4f, Pen.argb(0.75f * fade, SAFE), Pen.argb(0, SAFE));
-        pen.wall(GlowTypes.LIGHT, radius * 0.96f, 0, 1.2f, Pen.argb(0.6f * fade, 0xFFFFFF), Pen.argb(0, 0xFFFFFF));
+        pen.wall(GlowTypes.LIGHT, radius, 0, 2.6f, Pen.argb(0.3f * fade, SAFE), Pen.argb(0, SAFE));
+        pen.wall(GlowTypes.LIGHT, radius * 0.96f, 0, 0.6f, Pen.argb(0.35f * fade, 0xFFFFFF), Pen.argb(0, 0xFFFFFF));
         // Ringe ziehen sich zur Zuflucht zusammen und zählen dabei herunter.
         float ring = Mth.lerp(share, 9, radius);
         pen.band(GlowTypes.LIGHT, 0.02f, ring - 0.1f, ring, Pen.argb(fade, 0xFFFFFF), Pen.argb(fade, SAFE));
