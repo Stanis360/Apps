@@ -50,6 +50,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Animationsprogramm:** Jeden Tag eine andere freiwillige Aufgabe: Muscheln suchen, zum Gipfel laufen, Fahnen gegen die Zeit ablaufen, Bäume fällen oder bauen. Belohnung sind Material, zwei Knallnüsse und Leben. Regeln: `src/logic/tasks.ts`.
 - **Fotosafari:** Auf jeder Insel stehen fünf Sehenswürdigkeiten (`src/logic/sights.ts`, Zeichnungen in `src/render/sights.ts`, Texte in `src/texts/sights.ts`). Wer nah herangeht, macht ein Foto und bekommt etwas Material und einen Stempel. Alle fünf bringen ein Souvenir. In Missionen gibt es sie nicht.
 - **Besuch am Tag:** Ab dem zweiten Tag (auf späteren Inseln ab dem ersten) kommt jeden Tag etwas anderes: eine Goldkrabbe zum Fangen, ein bewachtes Hilfspaket, Schildkröte Herta, die Material gegen ein Souvenir tauscht, oder eine Flaschenpost mit Schatzkarte (`src/logic/treasure.ts`): zum roten Kreuz laufen, mit Linksklick graben, die Wächter besiegen, Truhe öffnen. Regeln: `src/logic/visits.ts`.
+- **Kugelfische** blasen sich an Mauern und beim Spieler auf und platzen. Ein Schlag schickt sie zurück: Beim ersten Angreifer, den sie treffen, knallt es.
 - **Flitzkrabben** sind schnell, kommen zu zweit und halten wenig aus. **Einsiedlerkrebse** fangen Schläge von vorn mit ihrem Haus ab, bis der dritte Treffer in Folge oder eine Falle es knackt.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.
 - **Überfahrt:** Zwischen zwei Inseln (auch im Endlos-Urlaub und auf dem Weg zur Pilzinsel) segelt man rund 35 Sekunden selbst: W und S steuern, A und D bremsen und beschleunigen, die Leertaste springt über Liegestühle, Haie und Quallen, aber nicht über Felsen. Kisten sind Startmaterial für die nächste Insel. Nach drei Treffern ist die Beute weg, ankommen tut man trotzdem. Esc überspringt den Rest. Regeln: `src/logic/voyage.ts`, Bild: `src/render/voyage.ts`.
@@ -105,7 +106,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 32 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 33 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

@@ -268,6 +268,7 @@ function newcomers(night: number) {
   const { runners, hermits } = world.island.def, first = (list?: number[]) => list?.findIndex((n) => n > 0) === night;
   if (first(world.island.def.jellies)) hud.toast(TEXT.jellies);
   if (first(runners)) hud.toast(TEXT.runners);
+  if (first(world.island.def.puffers)) hud.toast(TEXT.puffers);
   if (first(hermits)) hud.toast(TEXT.hermits);
 }
 

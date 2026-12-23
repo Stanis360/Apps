@@ -203,6 +203,43 @@ export type CrabKind = keyof typeof SHELLS;
 /** Blickrichtung in 16 Stufen, damit sich Haltungen wiederholen. */
 const step = (angle: number) => (Math.round((angle / Math.PI) * 8) & 15) * Math.PI / 8;
 
+/** Kugelfisch in Badelatschen. swell läuft beim Aufblasen von 0 bis 1, spin dreht ihn im Flug. */
+export function drawPuffer(c: Ctx, x: number, y: number, unit: number, o: { angle: number; time: number; id: number; hurt: boolean; swell: number; spin: number; depth: number; calm?: boolean }) {
+  const k = unit / U, r = 10.5 * (1 + o.swell * 0.75) + (o.swell > 0 && !o.calm ? Math.sin(o.time * (18 + o.swell * 30)) * 0.8 : 0), walk = o.swell > 0 || o.spin ? 0 : Math.sin(o.time * 13 + o.id), sunk = Math.min(1, Math.max(0, o.depth)) * 8;
+  if (o.depth < 0.35 && !o.spin) blob(c, x + k, y + 4 * k, r * 1.1 * k, 5.4 * k);
+  c.save();
+  c.translate(x, y); c.scale(k, k);
+  if (sunk > 1) { c.beginPath(); c.rect(-40, -70, 80, 72); c.clip(); }
+  c.translate(walk * 1.2, sunk - r - 3 - Math.abs(walk) * 1.6);
+  if (o.spin) c.rotate(o.spin); else c.rotate(walk * 0.09);
+  const hot = o.swell > 0 && !o.calm && Math.sin(o.time * (12 + o.swell * 26)) > 0.2, body = o.hurt ? '#ffffff' : hot ? '#ff8a5c' : '#f2b632', belly = o.hurt ? '#ffffff' : '#fff3d6', fx = Math.cos(o.angle), fy = Math.sin(o.angle);
+  // Latschen
+  for (const s of [-1, 1]) { oval(c, s * 5, r + 1.4 + walk * s * 1.6, 5, 2.6, '#1d2630'); oval(c, s * 5, r + 0.8 + walk * s * 1.6, 4, 1.8, '#3fa7c4'); }
+  // Stacheln und Umriss
+  const long = 2.6 + o.swell * 5;
+  c.beginPath();
+  for (let i = 0; i < 32; i++) { const a = (i / 32) * 6.283, q = r + 1.2 + (i % 2 ? long : 0); c.lineTo(Math.cos(a) * q, Math.sin(a) * q * 0.94); }
+  c.closePath(); c.fillStyle = '#1d2630'; c.lineJoin = 'round'; c.lineWidth = 1.6; c.strokeStyle = '#1d2630'; c.fill(); c.stroke();
+  c.beginPath();
+  for (let i = 0; i < 32; i++) { const a = (i / 32) * 6.283, q = r + (i % 2 ? long * 0.8 : 0); c.lineTo(Math.cos(a) * q, Math.sin(a) * q * 0.94); }
+  c.closePath(); c.fillStyle = o.hurt ? '#ffffff' : '#c98a1c'; c.fill();
+  oval(c, 0, 0, r, r * 0.94, body);
+  c.save(); c.beginPath(); c.ellipse(0, 0, r, r * 0.94, 0, 0, 7); c.clip();
+  oval(c, 0, r * 0.62, r * 0.95, r * 0.62, belly);
+  if (!o.hurt) { for (const [sx, sy] of [[-0.55, -0.5], [0.1, -0.78], [0.6, -0.42], [-0.15, -0.34]]) oval(c, sx * r, sy * r, r * 0.13, r * 0.1, '#a8641a'); oval(c, -r * 0.4, -r * 0.55, r * 0.3, r * 0.15, 'rgba(255,255,255,.5)', -0.5); }
+  c.restore();
+  // Flossen flattern
+  const flap = Math.sin(o.time * 16 + o.id) * 0.35;
+  for (const s of [-1, 1]) { c.save(); c.translate(s * r * 0.95, r * 0.05); c.rotate(s * (0.3 + flap)); poly(c, [0, -2.4, s * 7, -5, s * 6, 0, s * 7, 4, 0, 2.4], '#1d2630'); poly(c, [0, -1.4, s * 5.6, -3.6, s * 4.8, 0, s * 5.6, 2.8, 0, 1.4], '#ff9a3c'); c.restore(); }
+  if (fy > -0.75) {
+    const ex = fx * r * 0.22, ey = -r * 0.16 + fy * r * 0.1, wide = r * 0.4, big = 3.4 + o.swell * 1.3;
+    for (const s of [-1, 1]) { oval(c, ex + s * wide, ey, big, big, '#1d2630'); oval(c, ex + s * wide, ey, big - 0.8, big - 0.8, '#ffffff'); oval(c, ex + s * wide + fx * 0.9, ey + fy * 0.7, 1.3, 1.5, '#1d2630'); }
+    oval(c, ex, ey + r * 0.46, 2.6 + o.swell * 0.8, 2 + o.swell * 1.6, '#1d2630'); oval(c, ex, ey + r * 0.46, 1.5, 0.9 + o.swell * 1.2, '#d9587f');
+    if (o.swell > 0) for (const s of [-1, 1]) oval(c, ex + s * r * 0.62, ey + r * 0.34, 2.6, 1.7, 'rgba(255,90,80,.6)');
+  }
+  c.restore();
+}
+
 interface CrabPose { /** Sonnenbrille der Stammgäste. */ shades?: boolean; kind?: CrabKind; cracked?: boolean;  angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number }
 export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: CrabPose) {
   const k = (unit / U) * SHELLS[o.kind ?? 'crab'].size, house = o.kind === 'hermit' && !o.cracked;

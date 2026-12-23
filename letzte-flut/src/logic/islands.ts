@@ -20,6 +20,7 @@ export interface IslandDef {
   /** Wie viele davon Flitzkrabben und Einsiedlerkrebse sind. Fehlt in alten Spielständen. */
   runners?: number[];
   hermits?: number[];
+  puffers?: number[];
   /** Leuchtquallen, nur auf der Pilzinsel. */
   jellies?: number[];
   /** Ab dieser Höhe ist der Boden Lava und gesperrt. */
@@ -69,6 +70,7 @@ export const ISLANDS: IslandDef[] = [
     frogs: [0, 0, 0],
     brutes: [0, 0, 0],
     runners: [0, 5, 8],
+    puffers: [0, 0, 4],
     hermits: [0, 3, 6],
     boss: true,
     daySeconds: 130,
@@ -89,6 +91,7 @@ export const ISLANDS: IslandDef[] = [
     frogs: [2, 4, 6, 9],
     brutes: [0, 0, 0, 0],
     runners: [1, 2, 3, 4],
+    puffers: [0, 1, 2, 3],
     hermits: [0, 1, 2, 3],
     boss: true,
     daySeconds: 150,
@@ -109,6 +112,7 @@ export const ISLANDS: IslandDef[] = [
     frogs: [2, 4, 6, 8, 10],
     brutes: [0, 1, 2, 3, 5],
     runners: [2, 3, 4, 5, 6],
+    puffers: [0, 1, 2, 3, 4],
     hermits: [1, 2, 3, 4, 5],
     lava: 9,
     eruptions: [24, 21, 18, 15, 13],
@@ -132,6 +136,7 @@ export const ISLANDS: IslandDef[] = [
     frogs: [1, 2, 3, 4],
     brutes: [0, 1, 2, 3],
     runners: [2, 3, 4, 5],
+    puffers: [0, 2, 3, 4],
     hermits: [0, 1, 2, 3],
     jellies: [3, 5, 7, 9],
     boss: true,

@@ -1,4 +1,4 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
@@ -27,7 +27,7 @@ const random = (g: Game) => {
   return v;
 };
 
-export const statsOf = (kind: CreatureKind) => (kind === 'frog' ? FROG : kind === 'brute' ? BRUTE : kind === 'boss' ? BOSS : kind === 'runner' ? RUNNER : kind === 'hermit' ? HERMIT : kind === 'jelly' ? JELLY : kind === 'gold' ? VISIT.gold : CRAB);
+export const statsOf = (kind: CreatureKind) => (kind === 'frog' ? FROG : kind === 'brute' ? BRUTE : kind === 'boss' ? BOSS : kind === 'runner' ? RUNNER : kind === 'hermit' ? HERMIT : kind === 'jelly' ? JELLY : kind === 'puffer' ? PUFFER : kind === 'gold' ? VISIT.gold : CRAB);
 /** Größe und Biss. Frösche sind so groß wie Krabben. */
 const bodyOf = (kind: CreatureKind): typeof CRAB => (kind === 'frog' ? CRAB : (statsOf(kind) as typeof CRAB));
 const angleGap = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
@@ -171,6 +171,13 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     const fiery = isHoned(g, 'spear') && (g.tools.includes('spear') || g.tools.includes('glass'));
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);
+      if (c.kind === 'puffer') {
+        c.flung = { to: a, until: g.time + PUFFER.throwSeconds };
+        c.fuse = undefined;
+        damageCrab(g, c, damage, out);
+        out.push({ type: 'puff', x: c.x, y: c.y, what: 'back' }, { type: 'hit', x: c.x, y: c.y, what: 'crab' });
+        continue;
+      }
       const push = (c.kind === 'boss' ? 0 : c.kind === 'brute' ? 0.08 : shielded(c, p.x, p.y) ? 0.12 : 0.35) * (finisher ? DAMAGE.comboPush : 1) * (has(g, 'fan') ? PERK.push : 1), { solid, barrier } = tilesOf(g, w);
       slide(c, Math.cos(a) * push, Math.sin(a) * push, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
       if (finisher && c.kind === 'hermit' && !c.cracked) crack(c, out);
@@ -214,6 +221,28 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   mapChanged(w);
 }
 
+/** Der Kugelfisch platzt: trifft Spieler, Bauwerke und alle anderen Angreifer im Umkreis. */
+function burstPuffer(g: Game, c: Crab, out: GameEvent[]) {
+  c.hp = 0;
+  if (c.hitBack) g.kills++;
+  out.push({ type: 'puff', x: c.x, y: c.y, what: 'burst' });
+  const near = (x: number, y: number, r = 0) => Math.hypot(x - c.x, y - c.y) < PUFFER.blast + r;
+  if (near(g.player.x, g.player.y)) hitPlayer(g, PUFFER.player, 'crab', out);
+  for (const b of g.buildings) if (!b.leak && b.kind !== 'trap' && distanceTo(b, c.x, c.y) < PUFFER.blast * 0.7) b.hp -= PUFFER.build;
+  let struck = 0;
+  for (const o of g.crabs) {
+    if (o === c || o.hp <= 0 || o.kind === 'gold' || !near(o.x, o.y, bodyOf(o.kind).radius)) continue;
+    struck++;
+    if (o.kind === 'hermit' && !o.cracked) crack(o, out);
+    const amount = o.kind === 'boss' ? PUFFER.boss : PUFFER.creature;
+    // Fremde Schuld zählt nicht als Kampf des Spielers.
+    damageCrab(g, o, amount, out, c.hitBack ? undefined : 'bolt');
+    out.push({ type: 'hit', x: o.x, y: o.y, what: 'crab', amount });
+    if (o.kind !== 'boss' && o.kind !== 'puffer') o.flung = { to: Math.atan2(o.y - c.y, o.x - c.x), until: g.time + 0.2 };
+  }
+  if (c.hitBack) g.bestPuff = Math.max(g.bestPuff ?? 0, struck);
+}
+
 function crack(c: Crab, out: GameEvent[]) {
   c.cracked = true;
   out.push({ type: 'crack', x: c.x, y: c.y });
@@ -221,6 +250,13 @@ function crack(c: Crab, out: GameEvent[]) {
 
 function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sling' | 'traps' | 'bombs' | 'bolt', quiet = false) {
   if (c.hp <= 0) return;
+  if (c.kind === 'puffer') {
+    // Stirbt nicht einfach, sondern platzt gleich.
+    if (!quiet) c.hurtAt = g.time;
+    c.hitBack = true;
+    c.fuse = Math.min(c.fuse ?? Infinity, g.time + PUFFER.knocked);
+    return;
+  }
   c.hp -= amount;
   if (!quiet) c.hurtAt = g.time;
   if (c.hp > 0) return;
@@ -332,7 +368,7 @@ function spawnCrabs(g: Game, w: World) {
     // Verteilt die besonderen Angreifer gleichmäßig über die Nacht.
     const due = (count: number, shift: number) => Math.floor(((i + 1) * count + shift) / n) > Math.floor((i * count + shift) / n);
     const kind = due(def.jellies?.[c.day] ?? 0, Math.floor(n / 5)) ? 'jelly' : due(def.frogs[c.day], 0) ? 'frog' : due(def.brutes[c.day], Math.floor(n / 2)) ? 'brute'
-      : due(def.hermits?.[c.day] ?? 0, Math.floor(n / 3)) ? 'hermit' : due(def.runners?.[c.day] ?? 0, Math.floor(n / 4)) ? 'runner' : 'crab';
+      : due(def.hermits?.[c.day] ?? 0, Math.floor(n / 3)) ? 'hermit' : due(def.runners?.[c.day] ?? 0, Math.floor(n / 4)) ? 'runner' : due(def.puffers?.[c.day] ?? 0, Math.floor(n / 6)) ? 'puffer' : 'crab';
     for (let k = 0; k < (kind === 'runner' ? 2 : 1); k++) {
       const hp = Math.round(statsOf(kind).hp * (evening ? EVENING[evening].hp : 1));
       g.crabs.push({ id: g.nextId++, kind, x: x + k * 0.6, y, hp, ...(evening && { max: hp }), ...(evening === 'vip' && { vip: true }), biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
@@ -484,9 +520,16 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       if (depthAt(g, w, c.x, c.y) > 0.5) c.burn = undefined;
       else damageCrab(g, c, HONE.burn * dt, out, undefined, true);
     }
+    if (c.kind === 'puffer') {
+      if (c.leaving && !c.hitBack) c.fuse = undefined;
+      const lands = c.flung && c.hitBack && g.crabs.some((o) => o !== c && o.hp > 0 && Math.hypot(o.x - c.x, o.y - c.y) < bodyOf(o.kind).radius + PUFFER.radius);
+      if (lands || (c.fuse !== undefined && g.time >= c.fuse)) { burstPuffer(g, c, out); continue; }
+      // Wer sich aufbläst, bleibt stehen.
+      if (c.fuse !== undefined && !c.flung) continue;
+    }
     if (c.flung) {
       if (g.time < c.flung.until) {
-        const v = BOUNCE.throwSpeed * dt;
+        const v = (c.kind === 'puffer' ? PUFFER.throwSpeed : BOUNCE.throwSpeed) * dt;
         slide(c, Math.cos(c.flung.to) * v, Math.sin(c.flung.to) * v, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
         continue;
       }
@@ -540,6 +583,11 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
         }
       } else if (canBite || victim) {
         const t = victim ? centerOf(victim) : p;
+        if (c.kind === 'puffer') {
+          c.fuse = g.time + PUFFER.fuse;
+          out.push({ type: 'puff', x: c.x, y: c.y, what: 'swell' });
+          continue;
+        }
         c.angle = Math.atan2(t.y - c.y, t.x - c.x);
         if (g.time >= c.biteAt) {
           c.biteAt = g.time + m.biteSeconds;

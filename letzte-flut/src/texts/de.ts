@@ -102,6 +102,7 @@ export const TEXT = {
   rage: 'Jetzt ist er wütend und ruft Helfer!',
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
   parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',
+  puffers: 'Neu dabei: Kugelfische. Sie blasen sich an deinen Mauern auf und platzen. Schlag sie vorher in die Menge zurück!',
   hermits: 'Neu dabei: Einsiedlerkrebse. Ihr Haus fängt Schläge von vorn ab. Der dritte Treffer in Folge knackt es.',
   runners: 'Neu dabei: Flitzkrabben. Sie sind schnell und kommen zu zweit, halten aber wenig aus.',
   dayToast: 'Geschafft, die Angreifer ziehen ab. Das Wasser bleibt.',

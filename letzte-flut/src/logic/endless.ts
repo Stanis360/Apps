@@ -49,6 +49,7 @@ export function endlessDef(island: number, seed: number, level: number, motto: M
     frogs: waves.map((n) => Math.round(n * frogShare)),
     brutes: waves.map((n, i) => Math.round(n * bruteShare * (i ? 1 : 0.5))),
     runners: waves.map((n) => Math.round(n * (motto === 'group' ? 0.35 : level > 0 ? 0.18 : 0.08))),
+    puffers: waves.map((n) => Math.round(n * (level > 0 ? 0.1 : 0))),
     ...(base.jellies && { jellies: waves.map((n) => Math.round(n * 0.25)) }),
     hermits: waves.map((n) => Math.round(n * (motto === 'guards' ? 0.25 : level > 0 ? 0.13 : 0))),
     ...(base.eruptions && { eruptions: each(nights, (i) => Math.max(6, (24 - level - i * 3) * (motto === 'stones' ? 0.6 : 1))) }),

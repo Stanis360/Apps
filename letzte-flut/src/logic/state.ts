@@ -26,13 +26,15 @@ export interface Building {
   aim?: number;
 }
 
-export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold' | 'jelly';
+export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold' | 'jelly' | 'puffer';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number; rage?: boolean;
   /** Vom Grillspieß in Brand gesetzt, bis wann. */
   burn?: number;
+  /** Nur Kugelfisch: wann er platzt und ob ihn jemand angestoßen hat. */
+  fuse?: number; hitBack?: boolean;
   /** Von einem Springpilz weggeschleudert: Richtung und bis wann. */
   flung?: { to: number; until: number };
   /** Stammgast aus der VIP-Nacht: Sonnenbrille, doppelt zäh, lässt Material da. */
@@ -131,6 +133,8 @@ export interface Game {
   dodges?: number;
   /** Meiste Angreifer, die eine einzige Knallnuss getroffen hat. */
   bestNut?: number;
+  /** Meiste Angreifer, die ein zurückgeschlagener Kugelfisch erwischt hat. */
+  bestPuff?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
   spawned: number;
   kills: number;
@@ -159,6 +163,7 @@ export type GameEvent =
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
   | { type: 'treasure'; what: 'map' | 'dig' | 'found' | 'open'; x: number; y: number }
   | { type: 'photo'; sight: SightId; count: number; all: boolean; x: number; y: number }
+  | { type: 'puff'; x: number; y: number; what: 'swell' | 'back' | 'burst' }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }

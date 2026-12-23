@@ -19,6 +19,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   program: { name: 'Mustergast', text: `Schaffe auf einer Insel ${GOALS.tasks} Aufgaben aus dem Animationsprogramm.` },
   sailor: { name: 'Seemannsgarn', text: `Segle ohne Kratzer zur nächsten Insel und sammle dabei mindestens ${SAILOR_CRATES} Kisten ein.` },
   angler: { name: 'Petri Heil', text: `Angle auf einer Insel ${GOALS.fish} Fische.` },
+  puffer: { name: 'Strandvolleyball', text: 'Schlag einen Kugelfisch zurück und erwische damit drei Angreifer auf einmal.' },
   photos: { name: 'Urlaubsalbum', text: 'Fotografiere alle fünf Sehenswürdigkeiten einer Insel.' },
   treasure: { name: 'Schatzsucher', text: 'Finde eine Flaschenpost, grab den Schatz aus und öffne ihn.' },
   dodge: { name: 'Daneben!', text: `Weiche auf einer Insel ${GOALS.dodges} Mal im letzten Moment aus.` },

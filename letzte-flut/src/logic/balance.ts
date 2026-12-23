@@ -109,6 +109,8 @@ export const RUNNER = { ...CRAB, hp: 14, speed: 3.5, radius: 0.27, biteSeconds: 
 export const HERMIT = { ...CRAB, hp: 40, speed: 1.65, radius: 0.42, bitePlayer: 9, biteBuild: 10, meatChance: 0.8, shield: 0.2, front: 1.35 };
 /** Leuchtqualle: schwebt über Mauern hinweg, wird von Feuer angelockt und entlädt sich nach einer Warnung im Umkreis. */
 export const JELLY = { ...CRAB, hp: 24, speed: 1.55, radius: 0.36, meatChance: 0.25, near: 1, lure: 9, charge: 0.95, every: 2.8, zapRadius: 1.65, zapPlayer: 13, zapBuild: 15 };
+/** Kugelfisch: bläst sich an Mauern und beim Spieler auf und platzt. Ein Schlag schickt ihn in die Menge zurück. */
+export const PUFFER = { ...CRAB, hp: 40, speed: 1.75, radius: 0.36, fireSlow: 0.8, fuse: 1.3, knocked: 0.75, blast: 1.9, player: 17, build: 50, creature: 60, boss: 40, throwSeconds: 0.5, throwSpeed: 9 };
 /** Springpilz: wirft den Spieler über Hindernisse und Angreifer zurück ins Weite. */
 export const BOUNCE = { reach: 0.55, seconds: 0.5, most: 0.9, factor: 2.6, rest: 1.2, throwSeconds: 0.45, throwSpeed: 8, damage: 9 };
 /** Lavabrocken aus dem Vulkan. Der Schatten am Boden warnt warnSeconds vorher. */

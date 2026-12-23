@@ -121,6 +121,11 @@ export class Sound {
           if (e.what === 'dig') { this.puff(480, 0.16, 0.6, 1.5); this.tone(120, 70, 0.1, 'triangle', 0.3); }
           else (e.what === 'map' ? [587, 698, 880] : e.what === 'found' ? [196, 233, 277, 392] : [523, 659, 784, 1047, 1319]).forEach((f, i) => this.tone(f, f, 0.22, 'triangle', 0.22, i * 0.1));
           break;
+        case 'puff':
+          if (e.what === 'swell') this.tone(140, 520, 1.1, 'sawtooth', 0.09);
+          else if (e.what === 'back') { this.tone(520, 180, 0.16, 'sine', 0.4); this.puff(900, 0.08, 0.5); }
+          else { this.puff(700, 0.3, 1); this.tone(300, 50, 0.3, 'square', 0.22); }
+          break;
         case 'photo': this.puff(4200, 0.05, 0.5); this.tone(1900, 900, 0.05, 'square', 0.12, 0.04); this.puff(2600, 0.07, 0.4); break;
         case 'honed': [392, 523, 659, 784].forEach((f, i) => this.tone(f, f * 1.01, 0.2, 'triangle', 0.22, i * 0.09)); this.puff(3200, 0.25, 0.25); break;
         case 'burn': this.puff(1400, 0.35, 0.4); break;
