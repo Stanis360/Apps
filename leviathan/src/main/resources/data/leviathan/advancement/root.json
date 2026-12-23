@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "leviathan:crane"
+    },
+    "title": {
+      "translate": "advancement.leviathan.root"
+    },
+    "description": {
+      "translate": "advancement.leviathan.root.text"
+    },
+    "frame": "task",
+    "background": "leviathan:textures/block/scales_azure.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "leviathan:crane"
+          }
+        ]
+      }
+    }
+  }
+}

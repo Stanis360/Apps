@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "leviathan:scale_blocks"
+  },
+  "result": {
+    "id": "leviathan:scales_sculk",
+    "count": 1
+  }
+}

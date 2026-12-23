@@ -1,0 +1,81 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:redstone_ore"
+      ],
+      "weight": 12,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/silver"
+      ],
+      "weight": 6,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/lead"
+      ],
+      "weight": 6,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/antimony"
+      ],
+      "weight": 4,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/cinnabar"
+      ],
+      "weight": 3,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:iron_ore"
+      ],
+      "weight": 4,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_red"
+      ],
+      "weight": 1,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_green"
+      ],
+      "weight": 1,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_blue"
+      ],
+      "weight": 1,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_light"
+      ],
+      "weight": 1,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/xychorium_dark"
+      ],
+      "weight": 1,
+      "min_tier": 1
+    }
+  ]
+}

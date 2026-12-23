@@ -1,0 +1,53 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:ancient_debris"
+      ],
+      "weight": 2,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "weight": 6,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_emerald_ore"
+      ],
+      "weight": 4,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:sculk"
+      ],
+      "weight": 4,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_iron_ore"
+      ],
+      "weight": 8,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_redstone_ore"
+      ],
+      "weight": 6,
+      "min_tier": 4
+    },
+    {
+      "blocks": [
+        "#c:ores/draconium"
+      ],
+      "weight": 2,
+      "min_tier": 4
+    }
+  ]
+}

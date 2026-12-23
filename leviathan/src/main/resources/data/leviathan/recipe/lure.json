@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "LGL",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:scale"
+    },
+    "L": {
+      "tag": "c:gems/lapis"
+    },
+    "G": {
+      "item": "minecraft:glowstone"
+    }
+  },
+  "result": {
+    "id": "leviathan:lure",
+    "count": 1
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:netherrack"
+      ],
+      "weight": 5,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:magma_block"
+      ],
+      "weight": 3,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "weight": 10,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:glowstone"
+      ],
+      "weight": 5,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:soul_soil"
+      ],
+      "weight": 3,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/sulfur",
+        "#c:storage_blocks/sulfur"
+      ],
+      "weight": 3,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:nether_gold_ore"
+      ],
+      "weight": 3,
+      "min_tier": 1
+    }
+  ]
+}

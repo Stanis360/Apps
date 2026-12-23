@@ -1,0 +1,20 @@
+{
+  "parent": "leviathan:hatched",
+  "display": {
+    "icon": {
+      "id": "leviathan:nest"
+    },
+    "title": {
+      "translate": "advancement.leviathan.hybrid"
+    },
+    "description": {
+      "translate": "advancement.leviathan.hybrid.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:end_stone"
+      ],
+      "weight": 9,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "#c:ores/dimensional_shard"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "forbidden_arcanus:arcane_crystal_ore",
+        "#c:ores/arcane_crystal"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "weight": 6,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_emerald_ore"
+      ],
+      "weight": 3,
+      "min_tier": 3
+    }
+  ]
+}

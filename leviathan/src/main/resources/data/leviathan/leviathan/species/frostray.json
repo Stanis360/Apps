@@ -1,0 +1,46 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:packed_ice"
+      ],
+      "weight": 4,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:lapis_ore"
+      ],
+      "weight": 7,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/tin"
+      ],
+      "weight": 8,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "#c:ores/aluminum"
+      ],
+      "weight": 6,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:copper_ore"
+      ],
+      "weight": 6,
+      "min_tier": 1
+    },
+    {
+      "blocks": [
+        "minecraft:snow_block"
+      ],
+      "weight": 2,
+      "min_tier": 1
+    }
+  ]
+}

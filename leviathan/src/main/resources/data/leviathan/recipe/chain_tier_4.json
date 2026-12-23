@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DSD",
+    "EKE",
+    "DAD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "S": {
+      "item": "leviathan:glow_scale"
+    },
+    "E": {
+      "tag": "c:gems/emerald"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "K": {
+      "item": "leviathan:chain_tier_3"
+    }
+  },
+  "result": {
+    "id": "leviathan:chain_tier_4",
+    "count": 1
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "ae2:quartz_block"
+      ],
+      "weight": 6,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "ae2:sky_stone_block"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_redstone_ore"
+      ],
+      "weight": 6,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/tin"
+      ],
+      "weight": 6,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:glowstone"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "forcecraft:power_ore"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/inferium",
+        "mysticalagriculture:inferium_ore"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/prosperity",
+        "mysticalagriculture:prosperity_ore"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "weight": 3,
+      "min_tier": 2
+    }
+  ]
+}

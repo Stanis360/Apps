@@ -1,0 +1,47 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "#c:ores/allthemodium",
+        "allthemodium:allthemodium_ore"
+      ],
+      "weight": 0.2,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:end_stone"
+      ],
+      "weight": 8,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "weight": 7,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:amethyst_block"
+      ],
+      "weight": 5,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "#c:ores/iridium"
+      ],
+      "weight": 5,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_emerald_ore"
+      ],
+      "weight": 5,
+      "min_tier": 5
+    }
+  ]
+}
