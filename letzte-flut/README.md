@@ -36,6 +36,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Boot:** Rumpf, Mast, Segel. Für Mast und Segel braucht man Wrackteile, die nach jeder Nacht am Ufer liegen. Deshalb gelingt die Flucht frühestens am letzten Tag.
 - **Krabben** greifen dich und das Boot an. Ein zerbissenes Boot hat ein Leck und muss mit 10 Holz geflickt werden.
 - **Arschbombe:** Treffer, Siege und knappes Ausweichen füllen den Balken „Wumms“. Voll geladen springt man mit C in die Luft, ist dabei unverwundbar und wirft bei der Landung alle ringsum weg.
+- **Nervensägen:** Ab der zweiten Nacht kommen einzelne besondere Gäste. Der Reiseleiter treibt die anderen an, der Liegenreservierer schützt sie mit seinem Handtuch, der Sonnenanbeter erholt sich, und der Doppelbucher bringt drei Mitreisende mit. Alle lassen Beute da.
 - **Kampf:** Jeder dritte Treffer in schneller Folge ist ein starker Rundumschlag. Die Ausweichrolle hat eine kurze Pause (Balken „Rolle“).
 - **Knapp ausweichen:** Wer erst im letzten Moment rollt, bekommt kurz Zeitlupe, und der nächste Schlag trifft doppelt (`PLAYER.sharp…`).
 - **Souvenirs:** Nach jeder Nacht wählt man eines von dreien, etwa Flipflops (schneller) oder Seeigel-Deko (Mauern stechen). Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. Regeln: `src/logic/perks.ts`, Texte: `src/texts/souvenirs.ts`.
@@ -110,7 +111,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 34 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 35 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

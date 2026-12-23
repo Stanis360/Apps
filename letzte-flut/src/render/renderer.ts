@@ -1,7 +1,8 @@
-import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, SPLASH, STRONG, TURRET } from '../logic/balance';
+import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, PEST, SPLASH, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
+import { drawAura, drawGear } from './pests';
 import { drawBoard, drawFlotsam, drawShark, drawWake } from './surf';
 import { surfing } from '../logic/surf';
 import { TASK } from '../logic/tasks';
@@ -11,7 +12,7 @@ import { bouncing, dashing, leaping, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks, type IslandDef } from '../logic/islands';
 import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
-import { FISH_TEXT, ITEM } from '../texts/de';
+import { FISH_TEXT, ITEM, PEST_TEXT } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly, drawPuffer } from './figures';
 import { makeDecor, type Decor } from './decor';
@@ -304,6 +305,11 @@ export class Renderer {
         for (const r of [1.6, 3, 4.6]) this.rings.push({ x: e.x, y: e.y, r, life: 0.55, max: 0.55, color: '255,90,60' });
         this.labels.push({ x: e.x, y: e.y - 2.6, text: 'GRRR!', life: 1.4, color: '#ff8a66', size: 1.9 });
         this.burst(e.x, e.y - 1.2, ['#ffffff', '#ffd9c2', '#ff8a66'], 40, 2.6);
+      } else if (e.type === 'pest') {
+        const gone = e.what === 'gone';
+        this.labels.push({ x: e.x, y: e.y - 2.2, text: gone ? 'Endlich Ruhe!' : PEST_TEXT[e.pest].name, life: 1.6, color: gone ? '#b8f29a' : '#ffd66e', size: 1.4 });
+        this.rings.push({ x: e.x, y: e.y, r: 2, life: 0.5, max: 0.5, color: gone ? '184,242,154' : '255,214,110' });
+        if (gone) { this.freeze = Math.max(this.freeze, 0.07); this.burst(e.x, e.y - 0.5, ['#ffd66e', '#ff7a94', '#6fd0dc', '#ffffff'], 44, 2.8); }
       } else if (e.type === 'leap') {
         this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.9)', '#ffd66e'], 18, 1.4);
       } else if (e.type === 'splash') {
@@ -749,11 +755,13 @@ export class Renderer {
         }))]);
         continue;
       }
-      list.push([k.y, () => groove(k, (x, y) => drawCrab(c, x, y, u * (k.vip ? 1.15 : 1), {
+      if (k.pest && !k.leaving) list.push([-98, () => drawAura(c, k.pest!, X(k.x), Y(k.y + 0.1), u, time, this.calm)]);
+      list.push([k.y, () => groove(k, (x, y) => { drawCrab(c, x, y, u * (k.vip ? 1.15 : 1), {
         shades: k.vip,
         angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
-        depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, kind: k.kind as CrabKind, cracked: k.cracked,
-      }))]);
+        depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, kind: k.pest ?? (k.kind as CrabKind), cracked: k.cracked,
+      }); if (k.pest) drawGear(c, k.pest, x, y, u, this.calm ? 0 : time + k.id); })]);
+      if (k.pest === 'lotion' && !this.calm && k.hp < maxHp(k) && time - k.hurtAt > PEST.lotionRest && Math.random() < dt * 5) this.labels.push({ x: k.x + (Math.random() - 0.5), y: k.y - 1.2, text: '+', life: 0.8, color: '#9dff9a', size: 1.3 });
     }
     // Noten steigen über den Tänzern auf.
     if (party && !this.calm) for (const k of g.crabs) if (Math.random() < dt * 0.9 && seen(k.x, k.y)) this.labels.push({ x: k.x + (Math.random() - 0.5) * 0.7, y: k.y - 0.8, text: Math.random() < 0.5 ? '♪' : '♫', life: 1, color: DISCO[k.id % DISCO.length], size: 1.3 });
@@ -1138,7 +1146,7 @@ export class Renderer {
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
     const eyes: Record<string, string> = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})`, runner: `rgba(150,240,255,${dusk * 0.9})`, hermit: `rgba(255,214,150,${dusk * 0.9})` };
     // Der Kugelfisch hat große weiße Augen und braucht das nicht.
-    for (const q of g.crabs) if (q.kind !== 'boss' && q.kind !== 'jelly' && q.kind !== 'puffer' && !q.vip && !party) for (const s of [-1, 1]) {
+    for (const q of g.crabs) if (q.kind !== 'boss' && q.kind !== 'jelly' && q.kind !== 'puffer' && !q.vip && !q.pest && !party) for (const s of [-1, 1]) {
       const wide = q.kind === 'frog' ? 0.19 : q.kind === 'brute' ? 0.206 : q.kind === 'runner' ? 0.088 : 0.125, up = q.kind === 'brute' ? 0.67 : q.kind === 'runner' ? 0.23 : 0.37;
       c.fillStyle = eyes[q.kind];
       c.beginPath();

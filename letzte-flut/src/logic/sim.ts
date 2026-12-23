@@ -1,4 +1,4 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, PEST, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, fed, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
@@ -7,6 +7,7 @@ import { takePhotos } from './sights';
 import { SURF, surf, surfing } from './surf';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
+import { covered, creamed, pestAt, pestGone, urged } from './pests';
 import { tasks } from './tasks';
 import { BONUS, level } from './bonus';
 import { bottles, canDig, dig } from './treasure';
@@ -275,7 +276,7 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
     c.fuse = Math.min(c.fuse ?? Infinity, g.time + PUFFER.knocked);
     return;
   }
-  c.hp -= amount;
+  c.hp -= covered(g, c) ? amount * PEST.towelShare : amount;
   if (!quiet) c.hurtAt = g.time;
   if (c.hp > 0) return;
   // Was der Blitz trifft, geht nicht auf das Konto des Spielers.
@@ -298,6 +299,10 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
     g.bossBeaten = true;
     out.push({ type: 'bossDead', x: c.x, y: c.y, plan: fresh, look: c.look ?? defOf(g).look }, { type: 'offer' });
     return;
+  }
+  if (c.pest) {
+    charge(g, PEST.wumms);
+    pestGone(g, c, (loot) => gain(g, loot), (x, y, angle) => g.crabs.push({ id: g.nextId++, kind: 'runner', x, y, hp: RUNNER.hp, biteAt: g.time + 0.6, angle, hurtAt: -9, leaving: false }), out);
   }
   if (c.vip) {
     gain(g, VIP_LOOT);
@@ -367,7 +372,7 @@ function washAshore(g: Game, w: World, out: GameEvent[]) {
   if (placed.length) out.push({ type: 'wreck', count: placed.length });
 }
 
-function spawnCrabs(g: Game, w: World) {
+function spawnCrabs(g: Game, w: World, out: GameEvent[]) {
   const def = w.island.def, c = clockAt(def, g.time);
   if (!c.night) {
     g.spawned = 0;
@@ -385,12 +390,14 @@ function spawnCrabs(g: Game, w: World) {
     const n = def.waves[c.day], i = g.spawned;
     // Verteilt die besonderen Angreifer gleichmäßig über die Nacht.
     const due = (count: number, shift: number) => Math.floor(((i + 1) * count + shift) / n) > Math.floor((i * count + shift) / n);
-    const kind = due(def.jellies?.[c.day] ?? 0, Math.floor(n / 5)) ? 'jelly' : due(def.frogs[c.day], 0) ? 'frog' : due(def.brutes[c.day], Math.floor(n / 2)) ? 'brute'
+    const pest = evening === 'vip' ? null : pestAt(g, c.day, i, total);
+    const kind = pest ? 'crab' : due(def.jellies?.[c.day] ?? 0, Math.floor(n / 5)) ? 'jelly' : due(def.frogs[c.day], 0) ? 'frog' : due(def.brutes[c.day], Math.floor(n / 2)) ? 'brute'
       : due(def.hermits?.[c.day] ?? 0, Math.floor(n / 3)) ? 'hermit' : due(def.runners?.[c.day] ?? 0, Math.floor(n / 4)) ? 'runner' : due(def.puffers?.[c.day] ?? 0, Math.floor(n / 6)) ? 'puffer' : 'crab';
     for (let k = 0; k < (kind === 'runner' ? 2 : 1); k++) {
-      const hp = Math.round(statsOf(kind).hp * (evening ? EVENING[evening].hp : 1));
-      g.crabs.push({ id: g.nextId++, kind, x: x + k * 0.6, y, hp, ...(evening && { max: hp }), ...(evening === 'vip' && { vip: true }), biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
+      const hp = Math.round(statsOf(kind).hp * (evening ? EVENING[evening].hp : 1) * (pest ? PEST.hp : 1));
+      g.crabs.push({ id: g.nextId++, kind, x: x + k * 0.6, y, hp, ...((evening || pest) && { max: hp }), ...(pest && { pest }), ...(evening === 'vip' && { vip: true }), biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
     }
+    if (pest) out.push({ type: 'pest', pest, what: 'comes', x, y });
     g.spawned++;
     return;
   }
@@ -528,7 +535,9 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
   const caps = w.island.def.counts.bounce ? g.objects.filter((o) => o.kind === 'bounce') : [];
   const evening = eveningNow(g), party = evening === 'disco' && dancing(g.time);
   const sky = weatherNow(g), fireRange = CRAB.fireRange * (sky === 'rain' || sky === 'storm' ? WEATHER.fireRange : 1), haste = sky === 'fog' || sky === 'ash' ? WEATHER.fogSpeed : evening === 'moon' ? MOON.crab : 1;
+  const guided = g.crabs.some((c) => c.pest === 'guide');
   const p = g.player, prize = prizeOf(g), boat = prize?.leak ? undefined : prize;
+  creamed(g, w, dt);
   for (const c of g.crabs) {
     const m = bodyOf(c.kind);
     if (c.kind === 'gold') { moveGold(g, w, c, dt, (dx, dy) => slide(c, dx, dy, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx))); continue; }
@@ -626,7 +635,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
     const len = Math.hypot(ax, ay), warm = fires.some((f) => distanceTo(f, c.x, c.y) < fireRange * (f.strong ? STRONG.fireRange : 1));
     if (warm && !c.leaving && has(g, 'lighter')) damageCrab(g, c, PERK.burn * dt, out, undefined, true);
     if (len > 0) {
-      const slow = (warm ? m.fireSlow : 1) * haste;
+      const slow = (warm ? m.fireSlow : 1) * haste * (guided && urged(g, c) ? PEST.guideSpeed : 1);
       const v = ((c.kind === 'frog' ? FROG.speed * hop(g.time, c.id) : m.speed * (c.rage ? BOSS.rageSpeed : 1)) * slow * (c.leaving ? 1.6 : 1) * dt) / len;
       slide(c, ax * v, ay * v, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
       c.angle = Math.atan2(ay, ax);
@@ -909,7 +918,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   moveGull(g, w, dt, out, (c, amount) => { damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); });
   needs(g, dt, out);
   flood(g, w, out);
-  spawnCrabs(g, w);
+  spawnCrabs(g, w, out);
   spawnBoss(g, w, out);
   if (g.phase === 'playing') moveCrabs(g, w, dt, out);
   if (g.phase === 'playing') fireTurrets(g, out);

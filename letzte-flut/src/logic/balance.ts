@@ -94,6 +94,9 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
 };
 export const BERRY_REGROW = 100;
 
+/** Nervensägen, ab der zweiten Nacht. Jede hat eine Macke und lässt Beute da. */
+export const PEST = { from: 1, most: 3, hp: 2.3, guideReach: 5, guideSpeed: 1.35, towelReach: 4, towelShare: 0.5, lotionRest: 2, lotionHeal: 0.12, twins: 3, wumms: 0.25,
+  loot: { wood: 6, stone: 4, fiber: 4, nut: 1 } as Cost };
 /** Arschbombe: Der Wumms füllt sich beim Treffen, Ausweichen und Besiegen. Voll geladen springt man in die Menge. */
 export const SPLASH = { perDamage: 1 / 380, perKill: 0.035, perDodge: 0.12, seconds: 0.62, radius: 3.1, damage: 52, boss: 75, throwSeconds: 0.32 };
 /** Grillteller: am Feuer aus Fleisch und Beeren. Er sättigt und macht eine Weile stark und flink. */

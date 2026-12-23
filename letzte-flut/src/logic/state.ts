@@ -29,6 +29,7 @@ export interface Building {
 
 export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold' | 'jelly' | 'puffer';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
+export type PestKind = 'guide' | 'towel' | 'lotion' | 'twin';
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number; rage?: boolean;
@@ -40,6 +41,8 @@ export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp
   flung?: { to: number; until: number };
   /** Stammgast aus der VIP-Nacht: Sonnenbrille, doppelt zäh, lässt Material da. */
   vip?: boolean;
+  /** Nervensäge mit eigener Macke. */
+  pest?: PestKind;
   /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
   cracked?: boolean;
   /** Bewacht am Tag ein Hilfspaket und greift erst in der Nähe an. */
@@ -148,6 +151,8 @@ export interface Game {
   bestNut?: number;
   /** Meiste Angreifer, die eine Arschbombe getroffen hat. */
   bestSplash?: number;
+  /** Nervensägen, die man auf dieser Insel losgeworden ist. */
+  pests?: PestKind[];
   /** Meiste Angreifer, die ein zurückgeschlagener Kugelfisch erwischt hat. */
   bestPuff?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
@@ -180,6 +185,7 @@ export type GameEvent =
   | { type: 'photo'; sight: SightId; count: number; all: boolean; x: number; y: number }
   | { type: 'puff'; x: number; y: number; what: 'swell' | 'back' | 'burst' }
   | { type: 'flotsam'; x: number; y: number } | { type: 'shark'; x: number; y: number; what: 'comes' | 'bite' }
+  | { type: 'pest'; pest: PestKind; what: 'comes' | 'gone'; x: number; y: number }
   | { type: 'leap' } | { type: 'splash'; x: number; y: number; hits: number; wet: boolean }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }

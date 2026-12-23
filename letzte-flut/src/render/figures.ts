@@ -224,6 +224,11 @@ const SHELLS = {
   brute: { col: '#4b4050', dark: '#2b232f', shine: '#6d5f72', size: 1.65 },
   runner: { col: '#2fa7c4', dark: '#17607c', shine: '#93e6f2', size: 0.7 },
   gold: { col: '#ffc62e', dark: '#b5720c', shine: '#fff2ad', size: 0.95 },
+  // Nervensägen
+  guide: { col: '#3f7fd0', dark: '#214a86', shine: '#8fbcf5', size: 1.35 },
+  towel: { col: '#e08a2e', dark: '#9a5316', shine: '#ffc06a', size: 1.35 },
+  lotion: { col: '#ee6f8c', dark: '#a83a58', shine: '#ffb3c2', size: 1.35 },
+  twin: { col: '#8a5fc0', dark: '#553481', shine: '#c3a0ef', size: 1.35 },
   hermit: { col: '#f0935a', dark: '#a9502c', shine: '#ffc49a', size: 1.05 },
 };
 export type CrabKind = keyof typeof SHELLS;

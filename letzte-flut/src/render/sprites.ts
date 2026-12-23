@@ -4,7 +4,7 @@ import { makeRng } from '../logic/rng';
 import type { IslandDef } from '../logic/islands';
 import type { BuildId, Item, ObjectKind, ToolId } from '../logic/balance';
 
-type Ctx = CanvasRenderingContext2D;
+export type Ctx = CanvasRenderingContext2D;
 export interface Sprite { image: HTMLCanvasElement; w: number; h: number; ax: number; ay: number; /** Schwarzer Umriss für den Schlagschatten. */ cast?: HTMLCanvasElement }
 
 /** Ein Feld ist in den Zeichnungen 32 Einheiten groß. */

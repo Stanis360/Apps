@@ -22,7 +22,7 @@ import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
-import { BUILD, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { BUILD, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
 import { PHOTO_TEXT } from './texts/sights';
 import { startVoyage, stepVoyage, unload, type Voyage } from './logic/voyage';
 import { hideSail, showSail, updateSail } from './ui/sail';
@@ -323,6 +323,7 @@ function handle(events: GameEvent[]) {
       case 'photo': hud.photo(e.sight, e.count, profile.look, world.island.def.look); if (e.all) hud.toast(PHOTO_TEXT.all, false, true); else if (e.count === 1) hud.toast(PHOTO_TEXT.first); break;
       case 'shark': if (e.what === 'comes') hud.toast(TEXT.shark, true); break;
       case 'eat': if (e.dish) hud.toast(TEXT.dish, false, true); break;
+      case 'pest': if (e.what === 'comes') hud.toast(`${PEST_TEXT[e.pest].name}: ${PEST_TEXT[e.pest].hint}`, true); break;
       case 'splash': if (e.hits >= 5) hud.toast(TEXT.splash(e.hits), false, true); break;
       case 'honed': hud.toast(TEXT.honed(HONED_TOOL[e.tool].name), false, true); break;
       case 'rage': hud.toast(TEXT.rage, true); break;

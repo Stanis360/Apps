@@ -2,7 +2,7 @@ import type { BuildId, Item, ToolId } from '../logic/balance';
 import type { PlaceProblem } from '../logic/actions';
 import type { EveningKind } from '../logic/evening';
 import type { TaskKind } from '../logic/tasks';
-import type { LossCause } from '../logic/state';
+import type { LossCause, PestKind } from '../logic/state';
 
 export const ITEM: Record<Item, string> = { wood: 'Holz', stone: 'Stein', fiber: 'Fasern', berry: 'Beeren', meat: 'Fleisch', wreck: 'Wrackteile', hardwood: 'Hartholz', obsidian: 'Obsidian', nut: 'Knallnuss' };
 export const TOOL: Record<ToolId, { name: string; info: string }> = {
@@ -14,6 +14,13 @@ export const TOOL: Record<ToolId, { name: string; info: string }> = {
   spear: { name: 'Speer', info: 'Mehr Schaden und mehr Reichweite gegen Krabben.' },
 };
 /** Verbesserte Werkzeuge: noch einmal dieselbe Taste. */
+/** Nervensägen: Name über dem Kopf und beim Auftauchen ein Hinweis auf die Macke. */
+export const PEST_TEXT: Record<PestKind, { name: string; hint: string }> = {
+  guide: { name: 'Reiseleiter', hint: 'Solange er sein Fähnchen schwenkt, läuft die ganze Gruppe schneller.' },
+  towel: { name: 'Liegenreservierer', hint: 'Neben seinem Handtuch tut den anderen alles nur halb so weh.' },
+  lotion: { name: 'Sonnenanbeter', hint: 'Cremt sich ständig ein und erholt sich, wenn du ihn in Ruhe lässt.' },
+  twin: { name: 'Doppelbucher', hint: 'Hat drei Mitreisende im Gepäck. Sie steigen aus, wenn er fällt.' },
+};
 export const HONED_TOOL: Record<ToolId, { name: string; info: string }> = {
   axe: { name: 'Rettungsaxt', info: 'Bäume fallen noch schneller und geben anderthalbmal so viel Holz.' },
   pick: { name: 'Goldene Spitzhacke', info: 'Felsen brechen noch schneller und geben anderthalbmal so viel Stein.' },
