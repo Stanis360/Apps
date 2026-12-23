@@ -54,7 +54,17 @@ class FangMathTest {
         double base = FangMath.yieldPerMinute(1, 1, 0, 0, 1);
         assertTrue(FangMath.yieldPerMinute(3, 1, 0, 0, 1) > base);
         assertTrue(FangMath.yieldPerMinute(1, 1.5, 0, 0, 1) > base);
-        assertEquals(2 * base, FangMath.yieldPerMinute(1, 1, 1, 0, 1), 1e-9);
-        assertTrue(FangMath.yieldPerMinute(1, 1, 0, 13, 1) > 5 * base);
+        assertEquals(1.5 * base, FangMath.yieldPerMinute(1, 1, 1, 0, 1), 1e-9);
+        assertTrue(FangMath.yieldPerMinute(1, 1, 0, 13, 1) > 2 * base);
+    }
+
+    @Test
+    void levelsBeyondTheLargestSizeStayWorthwhileButTame() {
+        double full = FangMath.yieldPerMinute(FangMath.mass(6), 1, 0, 0, 1);
+        double next = FangMath.yieldPerMinute(FangMath.mass(7), 1, 0, 0, 1);
+        assertTrue(next > 1.2 * full && next < 1.3 * full);
+        // Ein ganzer Tag Steuermann mit allem Drum und Dran bleibt in der Größenordnung eines Sonnensystems.
+        double day = FangMath.yieldPerMinute(8_000_000, Rarity.LEGENDARY.yield, 8, 13, 1.25);
+        assertTrue(day > 300_000 && day < 1_000_000, "Ertrag nach einem Tag: " + day);
     }
 }

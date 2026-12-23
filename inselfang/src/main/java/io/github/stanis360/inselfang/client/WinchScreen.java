@@ -154,7 +154,9 @@ public final class WinchScreen extends AbstractContainerScreen<WinchMenu> {
     private void rightColumn(GuiGraphics g, int mouseX, int mouseY) {
         int x = leftPos + RIGHT_X;
         int y = topPos + WinchMenu.INVENTORY_Y - 1;
-        g.drawString(font, number(winch.energy()) + " FE", x, y, winch.energy() > 0 ? ENERGY : MUTED, false);
+        // Rechtsbündig, weil Sortier-Mods ihren Knopf neben die erste Inventarreihe setzen.
+        String energy = number(winch.energy()).replace(" ", "") + " FE";
+        g.drawString(font, energy, x + RIGHT_WIDTH - font.width(energy), y, winch.energy() > 0 ? ENERGY : MUTED, false);
         bar(g, x, y + 10, RIGHT_WIDTH, winch.energy() / (double) winch.energyCapacity(), ENERGY);
         if (inside(mouseX, mouseY, x, y, RIGHT_WIDTH, 15)) {
             tooltip = new ArrayList<>(List.of(Component.translatable("gui.inselfang.energy", number(winch.energy()), number(winch.energyCapacity()))));
@@ -332,7 +334,7 @@ public final class WinchScreen extends AbstractContainerScreen<WinchMenu> {
             paragraph(g, "gui.inselfang.unclaimed", left, y + 26, AREA_WIDTH - 128);
         } else {
             g.drawString(font, Component.translatable("gui.inselfang.yield", number(winch.yieldRate())), left, y + 25, GOOD, false);
-            Component bonus = Component.translatable("gui.inselfang.neighbours", Math.round((Math.pow(1.15, winch.otherKinds()) - 1) * 100));
+            Component bonus = Component.translatable("gui.inselfang.neighbours", Math.round((FangMath.archipelago(winch.otherKinds()) - 1) * 100));
             g.drawString(font, bonus, left, y + 36, winch.otherKinds() > 0 ? BRASS : MUTED, false);
             if (inside(mouseX, mouseY, left, y + 34, font.width(bonus), 11)) {
                 tooltip = wrap("gui.inselfang.neighbours.hint");

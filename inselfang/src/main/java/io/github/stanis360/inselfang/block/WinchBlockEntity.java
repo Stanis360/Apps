@@ -78,6 +78,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -149,6 +150,7 @@ public final class WinchBlockEntity extends BlockEntity implements MenuProvider 
     private Fluid fluid = Fluids.EMPTY;
     private long fluidAmount;
 
+    private long lastTick = -1;
     private int lastHash;
     private int comparator;
 
@@ -372,7 +374,16 @@ public final class WinchBlockEntity extends BlockEntity implements MenuProvider 
 
     // ---------------------------------------------------------------- Ablauf
 
+    /** Zeitbeschleuniger anderer Mods rufen das mehrmals pro Tick auf. Tempo soll aber nur aus Motoren kommen. */
     public void serverTick() {
+        if (level != null && level.getGameTime() != lastTick) {
+            lastTick = level.getGameTime();
+            step();
+        }
+    }
+
+    /** Ein Arbeitsschritt. Direkt nur für Tests. */
+    public void step() {
         if (!(level instanceof ServerLevel server)) {
             return;
         }
@@ -637,15 +648,32 @@ public final class WinchBlockEntity extends BlockEntity implements MenuProvider 
         setChanged();
     }
 
-    /** Zerlegt eine Insel sofort, ohne sie aufzubauen: Baumaterial, halbe Schätze und Splitter. */
+    /**
+     * Zerlegt eine Insel sofort, ohne sie aufzubauen: Baumaterial, halbe Schätze und Splitter.
+     * Erze und wertvolle Blöcke gibt es nur auf angedockten Inseln, sonst wäre der Steuermann das beste Bergwerk.
+     */
     private void salvage(ServerLevel server, Island island) {
         IslandTemplate template = IslandTemplate.of(island, 0, Direction.NORTH);
         long times = 1 + upgrades(UpgradeType.HOOKS);
-        template.materials().forEach((item, count) -> store(new ItemStack(item), count * times));
-        for (int i = 0; i < Math.min(times, 9) * ((template.chests.size() + 1) / 2); i++) {
-            lootTable(server, island.kind(), template.chests.get(i % template.chests.size()).big()).forEach(s -> store(s, s.getCount()));
-        }
         store(ModContent.SHARD.toStack(), FangMath.shards(island.size(), island.rarity().ordinal()) * times);
+        template.materials().forEach((item, count) -> {
+            ItemStack stack = new ItemStack(item);
+            if (!stack.is(Tags.Items.ORES) && !stack.is(Tags.Items.STORAGE_BLOCKS)) {
+                store(stack, count);
+            }
+        });
+        long scrapped = 0;
+        for (int i = 0; i < (template.chests.size() + 1) / 2; i++) {
+            for (ItemStack stack : lootTable(server, island.kind(), template.chests.get(i).big())) {
+                // Verzauberte und beschädigte Einzelstücke würden mit der Zeit jeden Platz im Lager belegen.
+                if (stack.getComponentsPatch().isEmpty()) {
+                    store(stack, stack.getCount());
+                } else {
+                    scrapped++;
+                }
+            }
+        }
+        store(ModContent.SHARD.toStack(), scrapped);
         sound(server, worldPosition, SoundEvents.DEEPSLATE_BREAK, 2, 0.6f);
         setChanged();
     }
@@ -931,7 +959,7 @@ public final class WinchBlockEntity extends BlockEntity implements MenuProvider 
                 continue;
             }
             for (IslandTemplate.Site site : template.sites) {
-                if (player.position().closerThan(Vec3.atCenterOf(home.center.offset(site.pos())).add(0, 2, 0), SITE_RADIUS)) {
+                if (site.landmark() != IslandTemplate.Site.NO_LANDMARK && player.position().closerThan(Vec3.atCenterOf(home.center.offset(site.pos())).add(0, 2, 0), SITE_RADIUS)) {
                     Logbook book = Logbook.of(server.getServer());
                     if (book.discover(server.getServer(), home.kind, site.landmark())) {
                         int reward = 4 * home.kind.tier * (home.kind.landmarks.get(site.landmark()).big() ? 2 : 1);

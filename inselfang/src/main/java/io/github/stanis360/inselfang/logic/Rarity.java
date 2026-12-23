@@ -1,7 +1,7 @@
 package io.github.stanis360.inselfang.logic;
 
 public enum Rarity {
-    COMMON(1, 0xE8EEF4), RARE(1.5, 0x5CC8FF), EPIC(2.5, 0xC88BFF), LEGENDARY(4, 0xFFC247);
+    COMMON(1, 0xE8EEF4), RARE(1.5, 0x5CC8FF), EPIC(2, 0xC88BFF), LEGENDARY(3, 0xFFC247);
 
     public final double yield;
     public final int color;

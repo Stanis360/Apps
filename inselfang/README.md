@@ -23,8 +23,8 @@ Strom ist freiwillig. Mit Strom zieht die Winde mindestens dreimal so schnell.
 ## Was du mit einem Fang machst
 
 - **Andocken**, wenn der Liegeplatz frei ist. Jede Winde hält eine Insel.
-- **Verschmelzen**, wenn schon eine Insel der gleichen Art da liegt. Sie wächst vor deinen Augen. Drei gleich große ergeben die nächste Größe. Nach Größe 6 steigen Stufe und Ertrag ohne Grenze weiter. Selbst Gebautes bleibt dabei stehen.
-- **Zerlegen**, wenn es eine andere Art ist, oder geduckt mit der Harpune. Du bekommst Baumaterial, Beute und Inselsplitter.
+- **Verschmelzen**, wenn schon eine Insel der gleichen Art da liegt. Sie wächst vor deinen Augen. Drei gleich große ergeben die nächste Größe. Nach Größe 6 steigen Stufe und Ertrag ohne Grenze weiter, jede Stufe bringt dann rund ein Viertel mehr. Selbst Gebautes bleibt dabei stehen.
+- **Zerlegen**, wenn es eine andere Art ist, oder geduckt mit der Harpune. Du bekommst Baumaterial, Beute und Inselsplitter. Erze und wertvolle Blöcke zerbröseln dabei, die gibt es nur auf angedockten Inseln.
 
 Willst du eine angedockte Insel loswerden, geht das im Menü unter „Insel“ mit „Zerlegen“. Selbst gebaute Blöcke bleiben stehen, die Tiere ziehen auf deine Insel um. Einzige Ausnahme: Blöcke derselben Sorte an genau derselben Stelle zählen zur Insel.
 
@@ -49,9 +49,11 @@ Willst du eine angedockte Insel loswerden, geht das im Menü unter „Insel“ m
 
 Manches gibt es erst ab einer höheren Inselstufe. Im Menü siehst du, was noch fehlt. Erze in großen Mengen gibt es absichtlich nicht, die sind Sache des Mini-Planeten.
 
+Inseln der Größe 6 tragen ein **Wahrzeichen**: eine uralte Eiche, das Gerippe eines Riesen, einen Berggipfel, einen Leuchtturm zum Hinaufsteigen, einen Heißluftballon, einen Vulkan, ein zerbrochenes Tor und mehr, jede Art ihr eigenes. Ab Größe 4 schweben kleine Brocken neben der Insel.
+
 Jede Art hat drei Fundorte, zusammen 42: vom alten Brunnen bis zum Endschiff. Wer hineingeht, bekommt Splitter und Erfahrung und einen Eintrag im **Logbuch**. Alle drei Fundorte einer Art geben 25 % mehr Ertrag. In den Fässern liegt Beute. Große Fundorte gibt es ab Inselgröße 4. Ab dem Nether stehen dort ein paar Wachen, im friedlichen Modus keine.
 
-Seltene Inseln (blau, lila, gold) liefern das 1,5-, 2,5- oder 4-fache. Über lila und goldenen Inseln steht ein Lichtstrahl.
+Seltene Inseln (blau, lila, gold) liefern das 1,5-, 2- oder 3-fache. Über lila und goldenen Inseln steht ein Lichtstrahl.
 
 ## Ausbauen
 
@@ -60,8 +62,8 @@ Seltene Inseln (blau, lila, gold) liefern das 1,5-, 2,5- oder 4-fache. Über lil
 | **Trommel** 2 bis 6 | Größere Inseln, neue Arten, schneller, mehr Lager |
 | **Windenmotor** (bis 16) | Zieht mit Strom schneller |
 | **Fernrohrlinse** (bis 4) | Bis zu 7 Inseln am Himmel, öfter seltene |
-| **Reiche Ernte** (bis 8) | Je +100 % Ertrag |
-| **Mehrfachhaken** (bis 8) | Jeder Fang zählt beim Verschmelzen und Zerlegen einmal mehr |
+| **Reiche Ernte** (bis 8) | Je +50 % Ertrag |
+| **Mehrfachhaken** (bis 8) | Jeder Fang zählt beim Verschmelzen einmal mehr und gibt beim Zerlegen mehr Splitter |
 | **Steuermann** | Fängt, verschmilzt und zerlegt von allein, berührt auch das Herz |
 | **Köder** (Slot unten links) | Ein Stück Sand lockt Wüsteninseln an, und so weiter |
 
@@ -76,7 +78,7 @@ Bezahlt wird mit **Inselsplittern**. Neun ergeben einen Inselkern, neun Inselker
 | 5 | 66 s | 22 s | 3 s | 673 pro Minute |
 | 6 | 75 s | 25 s | 4 s | 1.620 pro Minute |
 
-Das sind Rechenwerte. **Archipel:** Jede weitere Inselart, die im Umkreis von 128 Blöcken angedockt ist, bringt allen 15 % mehr. Viele Winden mit verschiedenen Inseln lohnen sich also.
+Das sind Rechenwerte. **Archipel:** Jede weitere Inselart, die im Umkreis von 128 Blöcken angedockt ist, bringt allen 10 % mehr. Viele Winden mit verschiedenen Inseln lohnen sich also. Mit allen Upgrades, legendärer Insel und allen 14 Arten sind es rund 70.000 pro Minute, nach einem Tag mit Steuermann etwa 560.000. Zeitbeschleuniger aus anderen Mods wirken auf die Winde nicht.
 
 ## Gut zu wissen
 

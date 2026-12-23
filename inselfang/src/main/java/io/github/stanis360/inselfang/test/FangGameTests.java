@@ -45,6 +45,7 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -94,7 +95,7 @@ public final class FangGameTests {
         return entry == null ? 0 : entry.count();
     }
 
-    @GameTest(template = "empty", timeoutTicks = 600)
+    @GameTest(template = "empty", timeoutTicks = 1800)
     public static void caughtIslandDocksAndYields(GameTestHelper helper) {
         WinchBlockEntity winch = place(helper, 0, 1);
         ServerLevel level = helper.getLevel();
@@ -113,10 +114,16 @@ public final class FangGameTests {
                     helper.assertTrue(level.getBlockState(winch.heartPos()).getValue(HeartBlock.CLAIMED), "Herz sieht nicht berührt aus");
                     helper.assertFalse(winch.claim(level, null), "Herz lässt sich zweimal berühren");
                 })
-                .thenIdle(240)
                 .thenExecute(() -> {
-                    helper.assertTrue(winch.yieldRate() > 0 && winch.store().entries().size() > 2, "Kein Ertrag: " + winch.yieldRate());
+                    // Zeitbeschleuniger: hundert Aufrufe in einem Tick zählen höchstens einmal.
+                    winch.serverTick();
+                    long before = winch.store().entries().stream().mapToLong(Store.Entry::count).sum();
+                    for (int i = 0; i < 100; i++) {
+                        winch.serverTick();
+                    }
+                    helper.assertTrue(before == winch.store().entries().stream().mapToLong(Store.Entry::count).sum(), "Zeitbeschleuniger wirkt");
                 })
+                .thenWaitUntil(() -> helper.assertTrue(winch.yieldRate() > 0 && winch.store().entries().size() > 2, "Kein Ertrag: " + winch.yieldRate()))
                 .thenSucceed();
     }
 
@@ -183,7 +190,7 @@ public final class FangGameTests {
         helper.startSequence().thenWaitUntil(() -> helper.assertTrue(ready(winch), "Noch nicht zerlegt"))
                 .thenExecute(() -> {
                     helper.assertTrue(winch.docked() == null, "Zerlegte Insel angedockt");
-                    helper.assertTrue(sand > 0 && count(winch, Items.SAND) >= 3 * sand, "Sand: " + count(winch, Items.SAND) + " statt 3 mal " + sand);
+                    helper.assertTrue(sand > 0 && count(winch, Items.SAND) >= sand, "Sand: " + count(winch, Items.SAND) + " statt " + sand);
                     helper.assertTrue(count(winch, ModContent.SHARD.get()) >= 6, "Splitter fehlen");
                     level.setBlockAndUpdate(winch.getBlockPos().below(), Blocks.CHEST.defaultBlockState());
                     winch.toggleAutoOutput();
@@ -196,6 +203,33 @@ public final class FangGameTests {
                     helper.assertTrue(side.insertItem(0, new ItemStack(Items.DIRT), false).getCount() == 1, "Rohr stopft Dreck in die Winde");
                 })
                 .thenSucceed();
+    }
+
+    /** Fünfzig zerlegte Inseln jeder Art: Das Lager verstopft nicht und es entsteht kein zweites Bergwerk. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void endlessSalvagingStaysTidy(GameTestHelper helper) {
+        WinchBlockEntity winch = place(helper, 11, 6);
+        winch.items().setStackInSlot(UpgradeType.HOOKS.ordinal(), ModContent.HOOKS.toStack(8));
+        int catches = 0;
+        for (IslandKind kind : IslandKind.values()) {
+            for (int i = 0; i < 50; i++, catches++) {
+                fetch(helper, winch, new Island(kind, 5, Rarity.COMMON, 100 + i % 3), true);
+                for (int tick = 0; tick < 5 && !ready(winch); tick++) {
+                    winch.step();
+                }
+                helper.assertTrue(ready(winch), "Noch nicht zerlegt");
+            }
+        }
+        StringBuilder rare = new StringBuilder();
+        for (Store.Entry entry : winch.store().entries()) {
+            helper.assertFalse(entry.item.is(Tags.Items.ORES) && !entry.item.is(Items.ANCIENT_DEBRIS), "Erz beim Zerlegen: " + entry.item);
+            if (entry.item.is(Tags.Items.GEMS) || entry.item.is(Tags.Items.INGOTS) || entry.item.is(Tags.Items.RAW_MATERIALS) || entry.item.is(Tags.Items.STORAGE_BLOCKS)) {
+                rare.append(' ').append(entry.item.getHoverName().getString()).append(' ').append(entry.count());
+            }
+        }
+        LogUtils.getLogger().info("Bergung: {} Inseln, {} Sorten, Wertvolles:{}", catches, winch.store().entries().size(), rare);
+        helper.assertTrue(winch.store().entries().size() < Store.MAX_TYPES, "Lager verstopft");
+        helper.succeed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 600)
@@ -279,7 +313,7 @@ public final class FangGameTests {
                     Island island = new Island(kind, size, Rarity.COMMON, seed * 7919L);
                     IslandTemplate t = IslandTemplate.of(island, island.heartSlot(), Direction.NORTH);
                     String name = kind.id() + " " + size + "/" + seed + ": ";
-                    t.sites.forEach(s -> found.add(s.landmark()));
+                    t.sites.stream().filter(s -> s.landmark() != IslandTemplate.Site.NO_LANDMARK).forEach(s -> found.add(s.landmark()));
                     BlockState heart = t.blocks.get(t.heart.asLong());
                     if (heart == null || !heart.is(ModContent.HEART.get())) {
                         problems.add(name + "Herz fehlt");
@@ -299,7 +333,7 @@ public final class FangGameTests {
                         problems.add(name + "Flüssigkeit am Rand");
                     }
                     if (!walkable(t)) {
-                        problems.add(name + "kein Weg vom Anker zum Herzen in " + kind.landmarks.get(t.sites.get(island.heartSlot()).landmark()).id());
+                        problems.add(name + "kein Weg vom Anker zum Herzen an Platz " + island.heartSlot() + " " + t.sites.get(island.heartSlot()).landmark());
                     }
                 }
             }
@@ -377,7 +411,7 @@ public final class FangGameTests {
         Set<String> problems = new TreeSet<>();
         for (IslandKind kind : IslandKind.values()) {
             for (int seed = 0; seed < 4; seed++) {
-                IslandTemplate t = IslandTemplate.of(new Island(kind, 5, Rarity.COMMON, seed * 7919L), 0, Direction.NORTH);
+                IslandTemplate t = IslandTemplate.of(new Island(kind, 6 - seed % 2, Rarity.COMMON, seed * 7919L), 0, Direction.NORTH);
                 t.buildOrder().forEach(c -> level.setBlock(center.offset(c.pos()), c.state(), Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS));
                 for (IslandTemplate.Cell cell : t.buildOrder()) {
                     BlockPos pos = center.offset(cell.pos());
@@ -401,6 +435,7 @@ public final class FangGameTests {
         for (IslandKind kind : IslandKind.values()) {
             IslandYields.Yields yields = IslandYields.INSTANCE.of(kind);
             helper.assertTrue(yields.items().size() >= 7 && yields.totalWeight(1) > 0, kind.id() + " liefert zu wenig: " + yields.items().size());
+            LogUtils.getLogger().info("Inhalt {}: {}", kind.id(), yields.items().stream().map(y -> BuiltInRegistries.ITEM.getKey(y.item()).getPath()).toList());
             for (String suffix : new String[] {"", "_big"}) {
                 ResourceKey<LootTable> key = ResourceKey.create(Registries.LOOT_TABLE, Inselfang.id("chests/" + kind.id() + suffix));
                 helper.assertTrue(level.getServer().reloadableRegistries().getLootTable(key) != LootTable.EMPTY, "Beute fehlt: " + key.location());

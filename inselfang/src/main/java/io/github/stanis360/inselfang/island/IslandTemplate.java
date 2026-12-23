@@ -31,7 +31,10 @@ public final class IslandTemplate {
 
     public record Spawn(EntityType<?> type, BlockPos pos, boolean guard) {}
 
-    public record Site(int landmark, BlockPos pos) {}
+    /** {@code landmark} zählt für das Logbuch, das Wahrzeichen der größten Inseln steht dort nicht. */
+    public record Site(int landmark, BlockPos pos) {
+        public static final int NO_LANDMARK = -1;
+    }
 
     private record Key(IslandKind kind, int size, long seed, int heartSlot, Direction front) {}
 

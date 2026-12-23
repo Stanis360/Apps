@@ -76,14 +76,28 @@ public final class FangMath {
         return 4096L * Math.round(Math.pow(5, tier - 1));
     }
 
+    /**
+     * Bis zur größten Größe zählt die Masse fast voll, danach bringt jede Stufe noch rund ein Viertel mehr.
+     * Sonst würde eine Winde mit Steuermann nach ein paar Stunden jede andere Quelle überholen.
+     */
+    private static double massFactor(long mass) {
+        long full = mass(MAX_SIZE);
+        return Math.pow(Math.min(mass, full), 0.8) * Math.pow(Math.max(1, (double) mass / full), 0.2);
+    }
+
+    /** Aufschlag für jede andere Inselart in der Nähe. */
+    public static double archipelago(int otherKinds) {
+        return 1 + otherKinds * 0.1;
+    }
+
     /** Gegenstände pro Minute, die eine angedockte Insel liefert. */
     public static double yieldPerMinute(long mass, double rarity, int harvest, int otherKinds, double research) {
-        return 20 * Math.pow(mass, 0.8) * rarity * (1 + harvest) * Math.pow(1.15, otherKinds) * research;
+        return 20 * massFactor(mass) * rarity * (1 + harvest * 0.5) * archipelago(otherKinds) * research;
     }
 
     /** Millibucket pro Sekunde für Inseln mit Quelle. */
     public static long fluidPerSecond(long mass, int harvest) {
-        return Math.round(250 * Math.pow(mass, 0.7) * (1 + harvest));
+        return Math.round(250 * massFactor(mass) * (1 + harvest * 0.5));
     }
 
     public static long tankCapacity(int tier) {

@@ -16,6 +16,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DeadBushBlock;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.FlowerBlock;
+import net.minecraft.world.level.block.FungusBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.PinkPetalsBlock;
@@ -37,6 +38,8 @@ import net.minecraft.world.level.block.state.properties.SlabType;
 final class IslandBuilder {
     /** Fundorte: Abstand, Winkel, Platz und ab welcher Größe. Die Plätze überschneiden sich nicht, und vorn beim Anker bleibt frei. */
     private static final double[][] SLOTS = {{0, 0, 3.6, 1}, {8.2, 76, 3.6, 3}, {9.2, 276, 5, 4}, {13.2, 9, 4.6, 5}, {18, 311, 5, 6}, {17.5, 130, 5, 6}};
+    /** Hier steht auf der größten Insel das Wahrzeichen aus {@link Wonders}. */
+    private static final int WONDER = 4;
     private static final int OCEAN_FLOOR = -6;
 
     private record Slot(int x, int y, int z, double radius, int landmark) {}
@@ -73,27 +76,32 @@ final class IslandBuilder {
             double[] s = SLOTS[i];
             // Auch Plätze, die noch nicht dran sind, verbrauchen Zufall. Sonst ändern sich beim Wachsen die alten.
             int small = random.nextInt(2);
-            boolean big = i == 2 || i == 4;
+            boolean big = i == 2;
             double angle = Math.toRadians(s[1]);
             int x = (int) Math.round(Math.sin(angle) * s[0]);
             int z = (int) Math.round(Math.cos(angle) * s[0]);
             if (s[3] <= island.size()) {
                 int y = kind == IslandKind.OCEAN ? OCEAN_FLOOR : (int) Math.round(hills(x, z));
-                slots.add(new Slot(x, y, z, s[2], big ? 2 : i % 2 == 1 && i < 4 ? 1 - slots.getFirst().landmark : small));
+                slots.add(new Slot(x, y, z, s[2], i == WONDER ? IslandTemplate.Site.NO_LANDMARK : big ? 2 : i % 2 == 1 && i < 4 ? 1 - slots.getFirst().landmark : small));
             }
         }
         terrain();
         for (int i = 0; i < slots.size(); i++) {
             Slot slot = slots.get(i);
-            Landmark landmark = kind.landmarks.get(slot.landmark);
+            RandomSource detail = RandomSource.create(island.seed() * 31 + i);
             c.heartHere = i == Math.min(heartSlot, slots.size() - 1);
-            c.bigLandmark = landmark.big();
-            landmark.builder().build(c, slot.x, slot.y, slot.z, RandomSource.create(island.seed() * 31 + i));
+            c.bigLandmark = i == WONDER || kind.landmarks.get(slot.landmark).big();
+            if (i == WONDER) {
+                Wonders.build(kind, c, slot.x, slot.y, slot.z, detail);
+            } else {
+                kind.landmarks.get(slot.landmark).builder().build(c, slot.x, slot.y, slot.z, detail);
+            }
             if (i == 0 && heartSlot == 0) {
                 extraChest();
             }
         }
         plants();
+        satellites();
         BlockPos anchor = anchor();
         seal();
         while (settle()) { }
@@ -177,6 +185,12 @@ final class IslandBuilder {
             return below.canOcclude() && !below.is(BlockTags.SNOW_LAYER_CANNOT_SURVIVE_ON) && !(below.getBlock() instanceof StairBlock)
                     || below.getBlock() instanceof LeavesBlock;
         }
+        if (state.is(Blocks.CACTUS)) {
+            return below.is(Blocks.CACTUS) || below.is(BlockTags.SAND);
+        }
+        if (block instanceof FungusBlock) {
+            return below.is(BlockTags.NYLIUM);
+        }
         if (state.is(Blocks.BAMBOO)) {
             return below.is(Blocks.BAMBOO) || below.is(BlockTags.BAMBOO_PLANTABLE_ON);
         }
@@ -233,13 +247,23 @@ final class IslandBuilder {
     /** 0 am Rand, 1 in der Mitte, negativ außerhalb. */
     private double inside(int x, int z) {
         double angle = Math.atan2(z, x);
-        double wobble = noise(Math.cos(angle) * 2.2 + 50, Math.sin(angle) * 2.2 + 50, 2) * 0.24 + noise(x / 2.6 + 30, z / 2.6 + 30, 3) * 0.1;
-        return 1 - Math.sqrt(x * x + z * z) / (radius * (0.88 + wobble));
+        double wobble = noise(Math.cos(angle) * 2.2 + 50, Math.sin(angle) * 2.2 + 50, 2) * 0.36 + noise(x / 2.6 + 30, z / 2.6 + 30, 3) * 0.12;
+        return 1 - Math.sqrt(x * x + z * z) / (radius * (0.82 + wobble));
     }
 
     private boolean reserved(int x, int z, double extra) {
         for (Slot slot : slots) {
             if (Math.hypot(x - slot.x, z - slot.z) <= slot.radius + extra) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Die Türen der Fundorte zeigen zur Winde, davor steht kein Baum. */
+    private boolean entrance(int x, int z) {
+        for (Slot slot : slots) {
+            if (Math.abs(x - slot.x) <= 3 && z < slot.z && z > slot.z - slot.radius - 5) {
                 return true;
             }
         }
@@ -261,18 +285,17 @@ final class IslandBuilder {
     // ---------------------------------------------------------------- Gelände
 
     private void terrain() {
-        int reach = (int) (radius * 1.25) + 1;
+        int reach = (int) (radius * 1.3) + 1;
         for (int x = -reach; x <= reach; x++) {
             for (int z = -reach; z <= reach; z++) {
                 double inside = inside(x, z);
                 boolean landmark = reserved(x, z, 0);
-                if (inside <= 0 && !(landmark && inside > -0.25)) {
+                if (inside <= 0 && !(landmark && inside > -0.35)) {
                     continue;
                 }
                 double in = Math.max(inside, 0.04);
                 int top = ground(x, z, in);
-                double jag = noise(x / 2.2 + 70, z / 2.2 + 70, 4);
-                int depth = (int) Math.round(Math.pow(in, 0.75) * radius * (0.62 + jag * 0.55) + 1 + dice(x, z, 5) * 1.6);
+                int depth = depth(x, z, in);
                 if (kind == IslandKind.OCEAN) {
                     ocean(x, z, in, depth);
                     continue;
@@ -283,6 +306,13 @@ final class IslandBuilder {
                 underside(x, top - depth - 1, z);
             }
         }
+    }
+
+    /** Der Fels läuft nach außen dünn aus und hängt in mehreren Zapfen tief herab. */
+    private int depth(int x, int z, double in) {
+        double jag = noise(x / 2.2 + 70, z / 2.2 + 70, 4);
+        double spires = noise(x / 5.5 + 170, z / 5.5 + 170, 21);
+        return (int) Math.round(Math.pow(in, 0.95) * radius * (0.55 + jag * 0.4 + spires * spires * 1.1) + 1 + dice(x, z, 5) * 1.6);
     }
 
     private void ocean(int x, int z, double in, int depth) {
@@ -355,7 +385,7 @@ final class IslandBuilder {
         };
     }
 
-    private static BlockState band(int y) {
+    static BlockState band(int y) {
         return (switch (Math.floorMod(y, 9)) {
             case 0, 5 -> Blocks.ORANGE_TERRACOTTA;
             case 1 -> Blocks.YELLOW_TERRACOTTA;
@@ -369,6 +399,15 @@ final class IslandBuilder {
     /** Was von unten herabhängt. */
     private void underside(int x, int y, int z) {
         float roll = dice(x, z, 13);
+        // Ohne Licht wäre die Unterseite großer Inseln schwarz.
+        if (roll > (y < -12 ? 0.6 : 0.9) && y < -4) {
+            switch (kind) {
+                case END -> c.soft(x, y, z, Blocks.END_ROD.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.DOWN));
+                case MUSHROOM -> c.soft(x, y, z, Blocks.SHROOMLIGHT.defaultBlockState());
+                case JUNGLE, CAVE, NETHER, OCEAN -> { }
+                default -> c.soft(x, y, z, Blocks.GLOW_LICHEN.defaultBlockState().setValue(BlockStateProperties.UP, true));
+            }
+        }
         switch (kind) {
             case MEADOW, CHERRY, VILLAGE -> {
                 if (roll < 0.05 && c.get(x, y + 1, z).is(Blocks.DIRT)) {
@@ -427,6 +466,45 @@ final class IslandBuilder {
         }
     }
 
+    /** Ab Größe 4 treiben kleine Brocken neben der Insel mit. Zur Winde hin bleibt der Weg frei. */
+    private void satellites() {
+        for (int i = 0; i < island.size() - 2 && island.size() >= 4; i++) {
+            RandomSource random = RandomSource.create(island.seed() * 131 + i);
+            double angle = Math.toRadians(65 + (230.0 * i + random.nextInt(60)) / (island.size() - 2));
+            double size = 2.2 + random.nextDouble() * (island.size() - 3) * 0.7;
+            double far = radius * 1.22 + size + 2 + random.nextDouble() * 3;
+            int cx = (int) Math.round(Math.sin(angle) * far);
+            int cz = (int) Math.round(-Math.cos(angle) * far);
+            int top = random.nextInt(10) - 6;
+            for (int x = cx - 6; x <= cx + 6; x++) {
+                for (int z = cz - 6; z <= cz + 6; z++) {
+                    double in = 1 - Math.hypot(x - cx, z - cz) / (size * (0.8 + noise(x / 1.8 + 200, z / 1.8 + 200, 22) * 0.5));
+                    if (in <= 0) {
+                        continue;
+                    }
+                    int depth = (int) Math.round(Math.sqrt(in) * size * 1.7 + dice(x, z, 23) * 2.5 * in);
+                    for (int y = top; y >= top - depth; y--) {
+                        c.soft(x, y, z, kind == IslandKind.OCEAN ? (y == top && depth > 0 ? Blocks.SAND : y > top - 3 ? Blocks.SANDSTONE : Blocks.PRISMARINE).defaultBlockState()
+                                : soil(x, y, z, top - y, depth, 1));
+                    }
+                    underside(x, top - depth - 1, z);
+                }
+            }
+            for (int x = cx - 3; x <= cx + 3; x++) {
+                for (int z = cz - 3; z <= cz + 3; z++) {
+                    boolean middle = x == cx && z == cz;
+                    if (c.get(x, top, z).canOcclude() && c.empty(x, top + 1, z)) {
+                        if (kind != IslandKind.OCEAN) {
+                            plant(x, top, z, dice(x, z, 17), middle, 1, RandomSource.create(Mth.getSeed(x, 78, z) ^ island.seed()));
+                        } else if (middle) {
+                            c.palm(x, top, z, 5, random);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // ---------------------------------------------------------------- Pflanzen
 
     private int top(int x, int z) {
@@ -454,7 +532,7 @@ final class IslandBuilder {
                 int cz = Math.floorDiv(z, cell);
                 boolean tree = Math.floorMod(x, cell) == (int) (dice(cx, cz, 14) * (cell - 2)) + 1
                         && Math.floorMod(z, cell) == (int) (dice(cx, cz, 15) * (cell - 2)) + 1
-                        && dice(cx, cz, 16) < 0.72 && !reserved(x, z, 2.2) && in * radius > 1.6 && Math.hypot(x, z + radius) > 4;
+                        && dice(cx, cz, 16) < 0.72 && !reserved(x, z, 2.2) && !entrance(x, z) && in * radius > 1.6 && Math.hypot(x, z + radius) > 4;
                 plant(x, y, z, dice(x, z, 17), tree, in, RandomSource.create(Mth.getSeed(x, 77, z) ^ island.seed()));
             }
         }

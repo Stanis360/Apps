@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 /** Lager mit großen Zahlen pro Sorte. Merkt sich auch, welche Sorten nicht erwünscht sind. */
 public final class Store {
-    public static final int MAX_TYPES = 256;
+    public static final int MAX_TYPES = 512;
 
     public static final class Entry {
         /** Ein einzelnes Stück als Muster, nie verändern. */

@@ -58,7 +58,7 @@
       "items": [
         "#c:gems/certus_quartz"
       ],
-      "weight": 2,
+      "weight": 0.8,
       "level": 2
     },
     {
@@ -72,7 +72,7 @@
       "items": [
         "#c:gems/fluorite"
       ],
-      "weight": 1,
+      "weight": 0.4,
       "level": 3
     },
     {

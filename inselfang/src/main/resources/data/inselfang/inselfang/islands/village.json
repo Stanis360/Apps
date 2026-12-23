@@ -10,7 +10,7 @@
       "items": [
         "minecraft:emerald"
       ],
-      "weight": 1.5
+      "weight": 0.8
     },
     {
       "items": [
@@ -73,7 +73,7 @@
       "items": [
         "minecraft:emerald_block"
       ],
-      "weight": 0.2,
+      "weight": 0.03,
       "level": 5
     }
   ]
