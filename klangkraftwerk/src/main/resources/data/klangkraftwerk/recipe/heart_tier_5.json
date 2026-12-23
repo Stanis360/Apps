@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "DXD",
+    "STS"
+  ],
+  "key": {
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "X": {
+      "item": "klangkraftwerk:heart_tier_4"
+    },
+    "T": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:heart_tier_5",
+    "count": 1
+  }
+}

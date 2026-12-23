@@ -1,0 +1,7 @@
+{
+  "chime": { "subtitle": "subtitles.klangkraftwerk.song", "sounds": [{ "name": "klangkraftwerk:chime", "attenuation_distance": 24 }] },
+  "bass": { "sounds": [{ "name": "klangkraftwerk:bass", "attenuation_distance": 24 }] },
+  "choir": { "sounds": [{ "name": "klangkraftwerk:choir", "attenuation_distance": 24 }] },
+  "sparkle": { "sounds": [{ "name": "klangkraftwerk:sparkle", "attenuation_distance": 24 }] },
+  "gong": { "subtitle": "subtitles.klangkraftwerk.gong", "sounds": [{ "name": "klangkraftwerk:gong", "attenuation_distance": 32 }] }
+}

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "klangkraftwerk:conductor"
+    },
+    "title": {
+      "translate": "advancements.klangkraftwerk.book_full"
+    },
+    "description": {
+      "translate": "advancements.klangkraftwerk.book_full.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "klangkraftwerk:book_half"
+}
