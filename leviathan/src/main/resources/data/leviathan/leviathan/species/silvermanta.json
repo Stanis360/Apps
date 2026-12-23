@@ -55,6 +55,13 @@
     },
     {
       "blocks": [
+        "minecraft:deepslate_coal_ore"
+      ],
+      "weight": 4,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
         "#c:ores/nickel"
       ],
       "weight": 5,

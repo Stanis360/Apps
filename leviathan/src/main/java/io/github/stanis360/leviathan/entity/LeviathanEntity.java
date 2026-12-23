@@ -360,20 +360,10 @@ public final class LeviathanEntity extends Entity {
     protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
         Body body = species().body();
         // Reiter sitzen im Nacken, kurz vor den Erzen.
-        double z = body.collarZ * voxel();
-        double y = Math.max(0.3, seatY(body) * voxel());
+        double z = body.seatZ * voxel();
+        double y = body.seatY * voxel();
         double pitch = Math.toRadians(getXRot());
         return turn(getYRot(), 0, y * Math.cos(pitch) - z * Math.sin(pitch), z * Math.cos(pitch) + y * Math.sin(pitch));
-    }
-
-    private static float seatY(Body body) {
-        float best = body.top;
-        for (Body.Box box : body.boxes) {
-            if (body.collarZ >= box.z0() && body.collarZ <= box.z1()) {
-                best = box.y1();
-            }
-        }
-        return best;
     }
 
     @Override

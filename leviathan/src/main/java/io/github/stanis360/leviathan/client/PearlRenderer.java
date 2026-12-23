@@ -32,7 +32,7 @@ final class PearlRenderer extends BlockEntityWithoutLevelRenderer {
             if (mesh != null) {
                 Body body = creature.species().body();
                 float time = Util.getMillis() % 3_600_000 / 50f;
-                float scale = 0.82f / Math.max(body.length(), body.span * 1.7f);
+                float scale = 0.82f / Math.max(Math.max(body.length(), body.span * 1.7f), (body.top - body.low) * 1.25f);
                 pose.pushPose();
                 pose.translate(0.5, 0.5, 0.5);
                 if (context == ItemDisplayContext.GUI) {
@@ -42,7 +42,7 @@ final class PearlRenderer extends BlockEntityWithoutLevelRenderer {
                     pose.mulPose(Axis.YP.rotationDegrees(time * 1.5f % 360));
                 }
                 pose.scale(scale, scale, scale);
-                pose.translate(0, -(body.top + body.bottom) / 2, -(body.front + body.back) / 2);
+                pose.translate(0, -(body.top + body.low) / 2, -(body.front + body.back) / 2);
                 mesh.draw(pose, time * 0.16f, context == ItemDisplayContext.GUI);
                 pose.popPose();
             }

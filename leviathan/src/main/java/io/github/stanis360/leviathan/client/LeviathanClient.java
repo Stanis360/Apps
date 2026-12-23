@@ -2,6 +2,7 @@ package io.github.stanis360.leviathan.client;
 
 import io.github.stanis360.leviathan.Leviathan;
 import io.github.stanis360.leviathan.ModContent;
+import io.github.stanis360.leviathan.entity.LeviathanEntity;
 import io.github.stanis360.leviathan.entity.LeviathanPart;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -12,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.CalculateDetachedCameraDistanceEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -27,10 +29,6 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = Leviathan.ID, dist = Dist.CLIENT)
 public final class LeviathanClient {
-    /** So oft hackt man bei gedrückter Taste auf den Fang ein. */
-    private static final int SWING_TICKS = 6;
-    private static int swing;
-
     public LeviathanClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener((RegisterMenuScreensEvent event) -> {
@@ -62,6 +60,12 @@ public final class LeviathanClient {
                 event.registerReloadListener((ResourceManagerReloadListener) manager -> CreatureMesh.clear()));
         NeoForge.EVENT_BUS.addListener((RenderFrameEvent.Pre event) -> CreatureMesh.nextFrame());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> CreatureMesh.clear());
+        // Beim Reiten von außen soll das ganze Tier ins Bild passen.
+        NeoForge.EVENT_BUS.addListener((CalculateDetachedCameraDistanceEvent event) -> {
+            if (event.getCamera().getEntity().getVehicle() instanceof LeviathanEntity ridden) {
+                event.setDistance(Math.max(event.getDistance(), 2 + ridden.species().body().length() * ridden.voxel() * 0.8f));
+            }
+        });
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> keepMining());
     }
 
@@ -70,11 +74,10 @@ public final class LeviathanClient {
         Minecraft game = Minecraft.getInstance();
         if (game.player == null || game.gameMode == null || game.screen != null || !game.options.keyAttack.isDown()
                 || !(game.hitResult instanceof EntityHitResult hit) || !(hit.getEntity() instanceof LeviathanPart)) {
-            swing = 0;
             return;
         }
-        if (++swing >= SWING_TICKS) {
-            swing = 0;
+        // Erst wieder zuschlagen, wenn die Spitzhacke ausgeholt hat, sonst zählt der Schlag nicht.
+        if (game.player.getAttackStrengthScale(0) >= 0.9f) {
             game.gameMode.attack(game.player, hit.getEntity());
             game.player.swing(InteractionHand.MAIN_HAND);
         }

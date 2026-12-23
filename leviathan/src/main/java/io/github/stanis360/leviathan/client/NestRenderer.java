@@ -79,7 +79,7 @@ final class NestRenderer implements BlockEntityRenderer<NestEntity> {
     private static void circle(Creature creature, PoseStack pose, double time, double offset, double radius) {
         double angle = time * 0.022 + offset;
         pose.pushPose();
-        pose.translate(0.5 + Math.cos(angle) * radius, 1.05 + Math.sin(time * 0.05 + offset) * 0.12, 0.5 + Math.sin(angle) * radius);
+        pose.translate(0.5 + Math.cos(angle) * radius, 1.45 + Math.sin(time * 0.05 + offset) * 0.15, 0.5 + Math.sin(angle) * radius);
         pose.mulPose(Axis.YP.rotation((float) -Math.atan2(Math.sin(angle), Math.cos(angle))));
         draw(creature.species(), creature.lineage(), pose, 1.1f, (float) (time * 0.16 + offset));
         pose.popPose();
@@ -90,7 +90,7 @@ final class NestRenderer implements BlockEntityRenderer<NestEntity> {
         CreatureMesh mesh = CreatureMesh.get(species, lineage, 1);
         if (mesh != null) {
             Body body = species.body();
-            float scale = length / Math.max(body.length(), Mth.lerp(0.5f, body.length(), body.span * 2));
+            float scale = length / Math.max(Math.max(body.length(), Mth.lerp(0.5f, body.length(), body.span * 2)), body.top - body.low);
             pose.scale(scale, scale, scale);
             mesh.draw(pose, swim, false);
         }

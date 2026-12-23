@@ -24,3 +24,8 @@ type = "required"
 versionRange = "[${minecraft_version}]"
 ordering = "NONE"
 side = "BOTH"
+
+# Lithium groups entities by class when it looks for collisions and then misses the parts of a multipart entity:
+# players would fall straight through a hooked leviathan. This switches only that grouping off.
+["lithium:options"]
+"mixin.chunk.entity_class_groups" = false

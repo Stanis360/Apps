@@ -25,6 +25,7 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
+            gameDirectory = file('run/gametest')
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
     }
@@ -48,6 +49,13 @@ repositories {
 
 test {
     useJUnitPlatform()
+}
+
+// Die Tests erwarten eine leere Welt, sonst stehen noch die Maschinen vom letzten Lauf da.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        delete file('run/gametest/world')
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {

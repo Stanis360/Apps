@@ -177,17 +177,17 @@ abstract class MachineScreen<T extends MachineEntity, M extends MachineMenu<T>> 
         g.flush();
         float turn = angle * Mth.DEG_TO_RAD;
         float wide = Math.abs(Mth.sin(turn)) * body.length() + Math.abs(Mth.cos(turn)) * body.span * 2;
-        float high = body.top - body.bottom + 0.35f * (Math.abs(Mth.cos(turn)) * body.length() + Math.abs(Mth.sin(turn)) * body.span * 2);
+        float high = body.top - body.low + 0.35f * (Math.abs(Mth.cos(turn)) * body.length() + Math.abs(Mth.sin(turn)) * body.span * 2);
         float scale = Math.min(width / wide, height / high);
         g.pose().pushPose();
         g.pose().translate(x, y, 120);
         g.pose().scale(scale, -scale, scale);
         g.pose().mulPose(Axis.XP.rotationDegrees(18));
         g.pose().mulPose(Axis.YP.rotationDegrees(angle));
-        g.pose().translate(0, -(body.top + body.bottom) / 2, -(body.front + body.back) / 2);
+        g.pose().translate(0, -(body.top + body.low) / 2, -(body.front + body.back) / 2);
         RenderSystem.enableDepthTest();
         if (shadow) {
-            RenderSystem.setShaderColor(0.02f, 0.05f, 0.08f, 1);
+            RenderSystem.setShaderColor(0.13f, 0.24f, 0.36f, 1);
         }
         mesh.draw(g.pose(), swim, true);
         RenderSystem.setShaderColor(1, 1, 1, 1);

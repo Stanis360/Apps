@@ -860,14 +860,39 @@ final class BodyBuilder {
         float span = half;
         float front = -99;
         float back = 99;
+        float low = bottom;
         for (Part part : parts) {
             for (int packed : part.voxels.keySet()) {
                 span = Math.max(span, Math.abs(Part.x(packed)) + 0.5f);
                 front = Math.max(front, Part.z(packed) + 0.5f);
                 back = Math.min(back, Part.z(packed) - 0.5f);
+                low = Math.min(low, Part.y(packed) - 0.5f);
             }
         }
-        return new Body(species.form, List.copyOf(parts), boxes(), nodes.size(), half, span, top, bottom, front, back, collarY, collarZ);
+        double seatZ = switch (species.form) {
+            case FISH -> headZ - length * 0.19;
+            case WHALE -> headZ - length * 0.12;
+            case RAY -> headZ - length * 0.09;
+            case ANGLER -> headZ - length * 0.22;
+            case SERPENT -> headZ - radius * 2.9;
+            case TURTLE -> radius * 0.98;
+            case JELLY, NAUTILUS -> 0;
+        };
+        // Ein Spieler ist gut einen halben Block breit, so weit muss alles unter ihm liegen.
+        int around = (int) Math.ceil(0.35 / species.scale);
+        int seatY = 0;
+        for (int packed : trunk.keySet()) {
+            if (Math.abs(Part.x(packed)) <= around && Math.abs(Part.z(packed) - seatZ) <= around) {
+                seatY = Math.max(seatY, Part.y(packed));
+            }
+        }
+        for (int[] n : nodes) {
+            if (Math.abs(n[0]) <= around && Math.abs(n[2] - seatZ) <= around) {
+                seatY = Math.max(seatY, n[1]);
+            }
+        }
+        return new Body(species.form, List.copyOf(parts), boxes(), nodes.size(), half, span, top, bottom, low, front, back, collarY, collarZ,
+                seatY + 0.5f, (float) seatZ);
     }
 
     private List<Body.Box> boxes() {

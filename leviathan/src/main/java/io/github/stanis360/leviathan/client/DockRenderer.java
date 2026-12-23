@@ -28,8 +28,8 @@ final class DockRenderer implements BlockEntityRenderer<DockEntity> {
         Vec3 middle = body.getPosition(partialTick).subtract(origin);
         // An der Flanke, die dem Poller am nächsten liegt.
         double v = body.voxel();
-        Vec3 left = middle.add(LeviathanEntity.turn(body.getYRot(), shape.halfWidth * v, 0, 0));
-        Vec3 right = middle.add(LeviathanEntity.turn(body.getYRot(), -shape.halfWidth * v, 0, 0));
+        Vec3 left = middle.add(LeviathanEntity.turn(body.getYRot(), shape.halfWidth * 0.85 * v, shape.top * 0.35 * v, 0));
+        Vec3 right = middle.add(LeviathanEntity.turn(body.getYRot(), -shape.halfWidth * 0.85 * v, shape.top * 0.35 * v, 0));
         Vec3 end = left.distanceToSqr(start) < right.distanceToSqr(start) ? left : right;
         if (end.distanceTo(start) > 60) {
             return;

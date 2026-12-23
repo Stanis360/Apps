@@ -19,14 +19,20 @@ public final class Body {
     public final float span;
     public final float top;
     public final float bottom;
+    /** Unterkante samt Flossen und Fangarmen. */
+    public final float low;
     public final float front;
     public final float back;
     /** Hier sitzt das Halsband mit der Kette. */
     public final float collarY;
     public final float collarZ;
+    /** Hier sitzt der Reiter, über allem, was dort wächst. */
+    public final float seatY;
+    public final float seatZ;
 
-    Body(Form form, List<Part> parts, List<Box> boxes, int nodeCount, float halfWidth, float span, float top, float bottom,
-         float front, float back, float collarY, float collarZ) {
+    Body(Form form, List<Part> parts, List<Box> boxes, int nodeCount, float halfWidth, float span, float top, float bottom, float low,
+         float front, float back, float collarY, float collarZ,
+         float seatY, float seatZ) {
         this.form = form;
         this.parts = parts;
         this.boxes = boxes;
@@ -35,10 +41,13 @@ public final class Body {
         this.span = span;
         this.top = top;
         this.bottom = bottom;
+        this.low = low;
         this.front = front;
         this.back = back;
         this.collarY = collarY;
         this.collarZ = collarZ;
+        this.seatY = seatY;
+        this.seatZ = seatZ;
     }
 
     public float length() {

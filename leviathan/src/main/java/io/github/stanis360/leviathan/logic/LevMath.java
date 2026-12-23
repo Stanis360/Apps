@@ -16,7 +16,7 @@ public final class LevMath {
     public static final double HUNGRY = 0.1;
 
     private static final int[] ZONE_TIER = {1, 1, 2, 3, 4, 5, 6};
-    private static final double[] CATCH = {6, 8, 20, 44, 90, 180, 320};
+    private static final double[] CATCH = {6, 8, 13, 22, 45, 100, 220};
     private static final double[] DOCK = {0.15, 0.2, 0.4, 0.8, 1.6, 3.2, 6};
     private static final double[] APPETITE = {0.1, 0.12, 0.2, 0.35, 0.6, 1, 1.8};
     private static final int[] TOWER_ORES = {1, 4, 8, 24};

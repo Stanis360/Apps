@@ -313,12 +313,12 @@ for x in (1, 13):
     crane += [element([x, 5, 3], [x + 2, 9, 13], 'steel'), element([x, 9, 5], [x + 2, 20, 11], 'steel'),
               element([x - .4, 10.8, 5], [x + 2.4, 16.8, 11], 'brass', east='gear', west='gear'), element([x - .3, 19, 4.4], [x + 2.3, 21.4, 11.6], 'brass')]
 crane += [element([3, 5, 12.6], [13, 8, 14.6], 'brass'), element([5.5, 5, 1.2], [10.5, 9, 3.2], 'steel', north='brass')]
-arm = {'origin': [8, 20, 10], 'axis': 'x', 'angle': -22.5}
+arm = {'origin': [8, 20, 10], 'axis': 'x', 'angle': 22.5}
 model('crane', crane, [element([4, 19, -12], [5.6, 20.6, 11], 'wood', rotation=arm), element([10.4, 19, -12], [12, 20.6, 11], 'wood', rotation=arm),
                        *[element([5.6, 19.4, z], [10.4, 20.2, z + 1], 'steel', rotation=arm) for z in (-10, -4, 2)],
                        element([3.6, 18.6, -14], [12.4, 21, -12], 'brass', rotation=arm), element([4, 9.5, 5], [12, 17.5, 11], 'rope'),
                        element([7.5, 14, -13.4], [8.5, 27, -12.4], 'steel'), element([6.4, 11, -14.4], [9.6, 14, -11.4], 'brass'), element([7.3, 7, -13.6], [8.7, 11, -12.2], 'steel')],
-      gui={'rotation': [24, 128, 0], 'translation': [0, -2.4, 0], 'scale': [.42, .42, .42]})
+      gui={'rotation': [24, 128, 0], 'translation': [1.5, -2.6, 0], 'scale': [.42, .42, .42]})
 
 dock = [element([1, 0, 1], [15, 3, 15], 'plate'), element([3, 3, 3], [13, 5, 13], 'steel'), element([5, 5, 5], [11, 13, 11], 'wood'),
         element([4.4, 6, 4.4], [11.6, 9, 11.6], 'rope'), element([4, 13, 4], [12, 15, 12], 'brass'), element([5.5, 15, 5.5], [10.5, 16, 10.5], 'steel')]
@@ -429,7 +429,7 @@ ores('skybell', 2, [6, 'ae2:quartz_block'], [4, 'ae2:sky_stone_block'], [6, 'dee
 ores('endnautilus', 3, [9, 'end_stone'], [4, *c('dimensional_shard')], [4, 'forbidden_arcanus:arcane_crystal_ore', '#c:ores/arcane_crystal'], [6, 'nether_quartz_ore'], [4, 'deepslate_diamond_ore'], [3, 'deepslate_emerald_ore'])
 ores('lanternmaw', 3, [5, *c('platinum')], [4, *c('iridium')], [7, 'deepslate_gold_ore'], [6, *c('osmium')], [4, 'deepslate_diamond_ore'], [6, 'deepslate_copper_ore'])
 ores('silvermanta', 3, [6, *c('silver')], [6, *c('lead')], [4, 'silentgear:azure_silver_ore', '#c:ores/azure_silver'], [4, 'silentgear:crimson_iron_ore', '#c:ores/crimson_iron'],
-     [3, 'powah:uraninite_ore', '#c:ores/uraninite'], [3, 'mysticalagriculture:soulium_ore', '#c:ores/soulium'], [10, 'deepslate_iron_ore'], [5, *c('nickel')])
+     [3, 'powah:uraninite_ore', '#c:ores/uraninite'], [3, 'mysticalagriculture:soulium_ore', '#c:ores/soulium'], [10, 'deepslate_iron_ore'], [4, 'deepslate_coal_ore'], [5, *c('nickel')])
 ores('wreckwhale', 4, [3, 'ancient_debris'], [3, *c('iesnium', 'occultism:iesnium_ore')], [8, 'nether_quartz_ore'], [7, 'deepslate_gold_ore'], [5, 'glowstone'], [3, 'crying_obsidian'])
 ores('sculkdrake', 4, [2, 'ancient_debris'], [6, 'deepslate_diamond_ore'], [4, 'deepslate_emerald_ore'], [4, 'sculk'], [8, 'deepslate_iron_ore'], [6, 'deepslate_redstone_ore'], [2, *c('draconium')])
 ores('abyssbell', 4, [2, 'ancient_debris'], [6, *c('uranium')], [6, *c('osmium')], [5, *c('iridium')], [5, *c('platinum')], [8, 'deepslate_copper_ore'], [5, 'deepslate_lapis_ore'], [5, 'ae2:quartz_block'])
