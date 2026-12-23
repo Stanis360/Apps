@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kernwerk</title>
+<meta name="claude:search" content="Ein 2D-Fabrikspiel für den PC im Browser, in Richtung Dyson Sphere Program und Factorio. Man landet auf einem Eisplaneten oder Lavaplaneten, fliegt später weiter zu Wüstenplanet und Salzplanet, baut ein Sternentor, baut mit Maus und Tastatur Bohrminen, Schmelzen und Förderbänder, versorgt sie mit Strom, erforscht neue Gebäude, verbessert Maschinen mit Bauteilen und bohrt Schächte bis zum heißen Planetenkern. Der Spielstand bleibt im Browser gespeichert.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--space:#1b1524;--paper:#f4ecdc;--ink:#2a2031;--mute:#6b5d66;--line:#d9ccb6;--red:#d9421f;--gold:#f2b134}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--space);color:var(--ink);font:15px/1.4 Rubik,system-ui,sans-serif;overflow:hidden}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#c.build{cursor:crosshair}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel{position:fixed;background:var(--paper);border-radius:14px;padding:12px 14px;box-shadow:0 3px 0 #0006}
+h1,h2{font-weight:600;margin:0;line-height:1.15}
+h1{font-size:19px}h2{font-size:16px}
+#store ul{list-style:none;display:grid;grid-template-columns:repeat(2,auto);gap:4px 18px;margin:9px 0 0;padding:0}
+#store li{display:flex;gap:7px;align-items:center;white-space:nowrap}
+#store b,#power b{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;margin-left:auto}
+i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1px #0003}
+#power{left:16px;bottom:16px;width:240px}
+#power div{display:flex;gap:8px}
+#power h2{display:flex;margin-bottom:6px}
+#port{position:fixed;right:16px;top:16px;width:200px;height:200px;border-radius:50%}
+#port svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#goal{position:fixed;right:16px;top:222px;background:#1b1524d0;border-radius:12px;padding:5px 4px 7px;width:200px;text-align:center;color:#fff;pointer-events:none;text-shadow:0 1px 4px #000}
+#goal b{display:block;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+#bar{display:flex;gap:4px}
+#bar button{width:82px;border-radius:9px;padding:4px 2px 7px;font-size:13px;line-height:1.15;text-align:center;position:relative}
+#bar button:hover{background:#e9dec8}
+#bar button[aria-pressed=true]{background:var(--red);color:#fff}
+#bar canvas{display:block;width:76px;height:68px;margin:0 auto -4px;object-fit:contain}
+#bar kbd{position:absolute;left:6px;top:3px;font:500 13px Rubik,sans-serif;opacity:.65}
+#info{width:272px}
+#info p{margin:6px 0 0}#info .c{color:var(--mute);font-size:14px}
+#info button{position:absolute;right:4px;top:4px;width:44px;height:44px;font-size:22px;line-height:1}
+#hint{position:fixed;margin:0;left:50%;bottom:226px;transform:translateX(-50%);color:#fff;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none;width:max-content;max-width:90vw;background:#1b1524d0;border-radius:10px;padding:6px 14px}
+#back{left:50%;top:16px;transform:translateX(-50%);min-height:44px;padding:10px 18px;font-weight:500}
+#store .sw{margin-top:8px;color:var(--red);font-weight:500;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+#kern{position:fixed;inset:0;width:100%;height:100%;display:block}#kern,#pick,#himmel,#forschung{background:var(--space) var(--all,none) center/cover fixed}
+#port canvas{width:100%;height:100%;border-radius:50%;display:block}
+#laden{position:fixed;inset:0;z-index:9;background:var(--space);color:#fff;display:grid;place-content:center;justify-items:center;gap:10px}#laden b{font-size:44px;line-height:1.1}#laden span{color:#d8cbd6;font-size:16px}#laden>i{display:block;width:280px;height:8px;margin-top:8px;border-radius:4px;background:#ffffff24;overflow:hidden}#ladebalken{display:block;height:100%;width:0;background:#f2b134}
+#pick{position:fixed;inset:0;color:#fff;overflow:auto;display:flex;flex-direction:column}
+#pick header{padding:26px 24px 0;text-align:center}#pick h1{font-size:clamp(32px,5vw,52px)}#pick header p{margin:8px auto 0;font-size:17px;max-width:36em;color:#e4d9e2}
+#cards{flex:1;display:grid;grid-template-columns:1fr 1fr;max-width:1240px;width:100%;margin:0 auto;gap:24px;padding:8px 24px 0}
+#cards canvas{width:min(100%,46vh,420px);aspect-ratio:1;transition:transform .25s}
+#cards h2{font-size:28px;margin-top:4px}#cards p{margin:6px 0 14px;max-width:25em;font-size:16px;color:#e4d9e2}
+#pick footer{text-align:center;padding:12px 16px 20px;color:#c3b5c2;font-size:14px}
+#forschung{position:fixed;inset:0;z-index:5;color:#fff;overflow:auto;font-size:16px;line-height:1.45;--night:var(--space)}
+#forschung p,#forschung h3{margin:0}#forschung h1,#forschung h2,#forschung h3{font-weight:600;line-height:1.1}
+.mitte{max-width:760px;margin:0 auto;padding-inline:12px}
+#forschung header{padding:18px 0 14px;max-width:1140px;position:relative}#forschung h1{font-size:32px}#forschung header p{margin-top:6px;color:#dccfda;max-width:36em}
+.wahl{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;justify-content:space-between}
+.gruppe{display:flex;background:#33283d;border-radius:12px;padding:4px}
+.gruppe button{min-height:44px;padding:0 12px;border-radius:9px;font-weight:500}
+.gruppe [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.aeste{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:0 auto;padding-inline:12px;text-align:center;font-weight:600;padding-block:12px;position:sticky;top:0;z-index:3;background:var(--night)}
+.schicht{position:relative;padding:26px 0 30px;background:var(--relief) 0 0/640px,var(--ton)}
+.schicht:before{content:"";position:absolute;inset:-14px 0 auto;height:15px;background:inherit;clip-path:polygon(0 60%,6% 20%,13% 55%,21% 10%,30% 50%,38% 15%,47% 60%,55% 20%,64% 55%,72% 5%,81% 50%,90% 20%,100% 60%,100% 100%,0 100%)}
+.schicht h2{font-size:18px}.schicht h2+p{font-size:14px;margin:4px 0 0}.kopf{position:relative;z-index:2;background:var(--relief) -22px -26px/640px,var(--ton);padding-bottom:4px;margin-bottom:14px}.reihe+.reihe{margin-top:26px}
+.reihe{display:grid;grid-template-columns:repeat(4,1fr)}
+.f{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 3px;text-align:center}
+.f i{position:relative;z-index:1;width:72px;height:72px;border-radius:50%;background:var(--paper);border:5px solid var(--paper);display:block;overflow:hidden}
+.f canvas{width:100%;height:100%;display:block}
+.f span{position:relative;z-index:1;font-size:14px;line-height:1.2;font-weight:500;background:var(--night);border-radius:7px;padding:3px 7px;max-width:100%;hyphens:auto}
+.f:before{content:"";position:absolute;width:6px;top:-150px;height:170px;left:calc(50% - 3px);background:#0006}
+.reihe.erste .f:before{display:none}.f.weg:before{background:var(--gold)}
+.f.fertig i{border-color:var(--gold)}.f.offen i{border-color:var(--red)}
+.f.zu i{background:#b9aeb4;border-color:#b9aeb4}.f.zu canvas{opacity:.45}
+.f u{position:absolute;z-index:2;left:calc(50% + 16px);top:-3px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);display:none;place-items:center;text-decoration:none;font-weight:600;font-size:14px}
+.f.fertig u,.f.stufe u{display:grid}
+.f.aktiv i{outline:4px solid #fff;outline-offset:2px}
+#blatt{position:sticky;top:20px;align-self:start;background:var(--paper);color:var(--ink);border-radius:18px;margin:0 20px 20px 0;box-shadow:0 3px 0 #0006}
+#blatt .mitte{padding:18px;display:grid;gap:12px}
+#blatt h2{font-size:21px}#blatt .kosten{display:grid;gap:6px;font-weight:500;font-size:15px}
+#blatt .kosten span{display:flex;align-items:center;gap:7px}#blatt .kosten i{width:14px;height:14px;border-radius:4px;box-shadow:inset 0 0 0 1px #0003}
+#los{min-height:48px;border-radius:12px;background:var(--red);color:#fff;font-weight:600;position:relative;overflow:hidden}
+#los:disabled{background:#ded2be;color:var(--mute);cursor:default}
+#los b{position:relative;font-weight:600}#los em{position:absolute;inset:0 auto 0 0;background:#8f2a13;width:0}
+#ziele h2{font-size:22px;margin:18px 0 4px}#ziele>p{color:#dccfda;margin-bottom:14px}
+#ziele ul{list-style:none;margin:0;padding:0}#ziele li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #4a3d54}
+#ziele li>i{width:34px;height:34px;border-radius:50%;border:4px solid #5c4e66;display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--ink)}
+#ziele li.ja>i{background:var(--gold);border-color:var(--gold)}
+#ziele h3{font-size:17px}#ziele li p{font-size:15px;color:#dccfda;margin-top:3px}#ziele li>b{font-weight:500;font-size:15px;text-align:right}
+#leistung .feld{padding:18px 0 22px}#leistung .fabrik{background:var(--schicht2,none) 0 0/640px,#5d464d}#leistung .strom{background:var(--schicht1,none) 0 0/640px,#1f5f80}#leistung .bohren{background:var(--schicht3,none) 0 0/640px,#8a3216}
+#leistung h2{font-size:21px;margin-bottom:12px}.zeile+.zeile{margin-top:20px}
+.zeile h3{display:flex;align-items:center;gap:9px;font-size:17px;margin-bottom:9px}.zeile h3 canvas{width:40px;height:40px;background:var(--paper);border-radius:10px;padding:3px}.zeile h3 b{margin-left:auto;color:#ffd06a;font-weight:600}
+.stufen{display:grid;grid-template-columns:repeat(5,1fr);position:relative}.stufen:before{content:"";position:absolute;left:10%;right:10%;top:25px;height:6px;background:#0006}
+.stufen .s{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}.stufen .s i{width:56px;height:56px;border-radius:14px;border:4px solid var(--paper);background:var(--paper);display:block}.s canvas{width:100%;height:100%;display:block}
+.s span{font-size:14px;font-weight:600}.s.fertig i{border-color:var(--gold)}.s.fertig span{color:#ffd06a}.s.offen i{border-color:var(--red)}.s.zu i{background:#b9aeb4;border-color:#b9aeb4}.s.zu canvas{opacity:.5}.s.aktiv i{outline:3px solid #fff;outline-offset:2px}
+.s.fertig+.s:before{content:"";position:absolute;right:50%;width:100%;top:25px;height:6px;background:var(--gold);z-index:0}.s i{z-index:1;position:relative}
+.teile{padding:22px 0 28px}.teile p{color:#dccfda}.teile ul{list-style:none;margin:14px 0 0;padding:0}.teile li{display:grid;grid-template-columns:52px 1fr 1.35fr;gap:12px;align-items:center;border-top:1px solid #4a3d54;padding:12px 0}
+.teile li>canvas{width:52px;height:52px;background:var(--paper);border-radius:12px;padding:3px}.teile h3{font-size:16px}.teile li p{font-size:14px}.rezept{display:grid;gap:4px;font-size:15px}.rezept span{display:flex;gap:7px;align-items:center}.rezept canvas{width:26px;height:26px;flex:none;background:var(--paper);border-radius:6px}
+#bk canvas{width:30px;height:30px;flex:none}#bk small{margin-left:auto;font-size:14px;color:var(--mute);font-weight:400}#bk .knapp,#bk .knapp small{color:#b62c0f}
+#los{padding:10px 14px}#los.laeuft:disabled{color:#fff;background:#6b5d66}#los.laeuft em{background:var(--red)}
+.inhalt{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;max-width:1160px;margin:0 auto}.inhalt.breit{grid-template-columns:1fr}
+.inhalt>main{border-radius:18px;overflow:clip}.f.laeuft i{border-color:#fff;border-style:dashed}#ziele .paket{color:#f2c566}
+.inhalt .aeste{max-width:none;padding-inline:max(12px,calc((100% - 736px)/2))}#ziele{width:100%;background:#1b1524d9;border-radius:18px;padding:4px 22px 40px;margin-bottom:24px}
+#meldung:has(~ #forschung:not([hidden])){top:auto;bottom:20px}
+#fzu{position:absolute;right:12px;top:18px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--paper);color:var(--ink);font-weight:500}
+#links{position:fixed;left:16px;top:16px;display:grid;gap:12px;justify-items:start;pointer-events:none}#links>*{pointer-events:auto}#links .panel{position:relative}
+#store #extra{grid-template-columns:repeat(4,auto);gap:2px 10px}#extra canvas{width:24px;height:24px}#extra li{gap:3px}
+#labor{left:50%;top:16px;transform:translateX(-50%);min-height:48px;min-width:210px;padding:8px 18px 12px;font-weight:600;overflow:hidden;text-align:center}#labor kbd{font:500 14px Rubik,sans-serif;color:var(--mute);margin-left:8px}
+#labor em{position:absolute;left:0;bottom:0;height:5px;background:var(--red);width:0}#labor:hover{background:#fff8ea}
+#meldung{pointer-events:none;left:50%;top:76px;transform:translateX(-50%);max-width:430px;text-align:center;z-index:6;border:3px solid var(--gold)}#meldung p{margin:4px 0 0}
+#leiste{left:50%;transform:translateX(-50%);bottom:16px;padding:8px}#gruppen{display:flex;gap:4px;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+#gruppen button{min-height:32px;padding:2px 14px;border-radius:8px;font-weight:500}#gruppen button:hover{background:#e9dec8}#gruppen [aria-pressed=true]{background:var(--ink)!important;color:#fff}
+#iwahl:empty{display:none}#iwahl{margin-top:8px}#iwahl .waren{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}#info #iwahl button{position:static;width:40px;height:40px;border-radius:9px;background:#e6dac2;padding:4px}
+#info #iwahl .gruppe{background:#e6dac2}#info #iwahl .gruppe button{width:auto;flex:1;font-size:15px;line-height:1.2;padding:0 8px;background:none}#info #iwahl .gruppe [aria-pressed=true]{background:var(--ink);color:#fff}
+#iwahl .waren canvas{width:32px;height:32px;display:block}#info #iwahl .waren [aria-pressed=true]{background:#fff;box-shadow:0 0 0 3px var(--red)}#iwahl .zu canvas{opacity:.35}
+#knoepfe{position:fixed;left:calc(50% + 117px);top:16px;display:flex;gap:6px}
+#knoepfe button{background:var(--paper);border-radius:12px;box-shadow:0 3px 0 #0006;width:48px;height:48px;display:grid;place-items:center;font-weight:600;font-size:16px}
+#knoepfe button:hover{background:#fff8ea}#knoepfe [aria-pressed=true]{background:var(--ink)!important;color:#fff}#knoepfe svg{width:25px;height:25px}
+#ton.aus .wellen{display:none}#ton:not(.aus) .stumm{display:none}
+.tafel{left:50%;top:78px;transform:translateX(-50%);width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow:auto;z-index:4;padding:18px 20px 20px}
+.tafel h2{font-size:21px}.tafel h3{font-size:16px;font-weight:600;margin:16px 0 6px}.tafel p{margin:8px 0 0}
+.tafel .zu{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:22px}
+#stbild{width:100%;display:block;touch-action:none}#stbild text{font:12px Rubik,sans-serif;fill:var(--mute)}#stbild path{fill:none;stroke-width:1}
+#stbild path.angebot,#stbild path.bedarf{stroke-width:2;stroke-linejoin:round}#stbild path.angebot{stroke:#c2620a}#stbild path.bedarf{stroke:#2a6fb0}
+#stbild circle{stroke:var(--paper);stroke-width:2}circle.angebot{fill:#c2620a}circle.bedarf{fill:#2a6fb0}
+.tafel i.angebot{background:#c2620a}.tafel i.bedarf{background:#2a6fb0}
+#stlegende{display:flex;gap:20px;align-items:center;margin-bottom:6px}#stlegende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}#stlegende b{font-variant-numeric:tabular-nums}#stlegende small{margin-left:auto;color:var(--mute);font-size:14px}
+#stinhalt table{width:100%;border-collapse:collapse}#stinhalt td,#stinhalt th{text-align:right;padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;font-weight:500}
+#stinhalt th:first-child{text-align:left;white-space:nowrap}#stinhalt thead th{border:0;color:var(--mute);font-size:14px;font-weight:400}#stinhalt td:nth-child(n+3){width:92px}
+#stinhalt canvas{width:26px;height:26px;vertical-align:-8px;margin-right:8px}#stinhalt .b{padding-left:18px;width:45%}#stinhalt .b i{display:block;height:7px;border-radius:0 4px 4px 0;min-width:1px}#stinhalt .b i+i{margin-top:2px}
+#tasten dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:12px 0 0}#tasten dt{font-weight:600;white-space:nowrap}#tasten dd{margin:0}
+@media(max-width:1180px){#knoepfe{top:76px;left:50%;transform:translateX(-50%)}#meldung{top:134px}.tafel{top:134px;max-height:calc(100vh - 150px)}}
+body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
+[hidden]{display:none!important}
+#bar button.arm:not([aria-pressed=true]){opacity:.5}
+#bar small{display:block;font-size:13px;color:var(--mute);margin-top:2px}#bar button[aria-pressed=true] small{color:#fff}
+#bar .zeichen{width:74px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#bar .zeichen svg{width:34px;height:34px;margin-bottom:13px}
+#power .knapp{color:var(--red)}#power .sum{border-top:2px solid var(--line);margin-top:6px;padding-top:6px}
+#ziel{right:16px;bottom:16px;width:236px}#ziel p{margin:5px 0 0}
+#info .z{font-weight:500}#info .weg{position:static;width:auto;height:auto;min-height:36px;font-size:15px;line-height:1.4;color:var(--red);font-weight:500;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+#cards article{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 16px 16px}
+#cards .los{background:var(--red);color:#fff;padding:12px 26px;border-radius:12px;font-weight:600;font-size:17px;margin-top:auto;min-height:44px}#cards .los:hover{background:#b93417}
+#cards .neu{color:#e4d9e2;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#sieg{position:fixed;inset:0;display:grid;place-items:center;background:#1b1524b8;padding:20px}
+#sieg div{background:var(--paper);border-radius:18px;padding:28px 32px;max-width:430px;text-align:center}#sieg h2{font-size:32px}#sieg p{font-size:17px}
+#sieg button{background:var(--red);color:#fff;padding:12px 26px;border-radius:12px;font-weight:600;min-height:44px}
+#pause{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--paper);padding:12px 26px;border-radius:12px;font-size:20px;font-weight:600;pointer-events:none}
+@media(max-width:1340px){#power,#ziel{bottom:210px}}
+@media(max-height:640px){#bar canvas{height:44px}#hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#sterne{position:fixed;inset:0;z-index:5;background:var(--space);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 390px;font-size:16px;line-height:1.45}
+#sterne h1{font-size:32px}#sterne h2,#sterne h3{font-weight:600;line-height:1.15;margin:0}#sterne p{margin:0}
+#himmel{position:relative;height:100vh;overflow:hidden}#himmelbild{position:absolute;inset:0;width:100%;height:100%}
+#skopf{position:absolute;left:24px;top:18px;z-index:2;display:grid;gap:12px;justify-items:start;pointer-events:none}#skopf .gruppe{pointer-events:auto}
+#himmel>button{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+#himmel>button span{position:absolute;top:100%;left:50%;transform:translate(-50%,7px);line-height:1.25;text-shadow:0 0 6px var(--space),0 0 3px var(--space);font-weight:500;white-space:nowrap;text-align:center}
+#himmel small{display:block;font-size:14px;color:#dccfda;font-weight:400}#himmel .kern small{color:#ffd06a}
+#himmel>button[aria-pressed=true]{outline:4px solid #fff;outline-offset:1px}
+#sseite{height:100vh;overflow:auto;background:#241b2e;display:flex;flex-direction:column}
+#sblatt{background:var(--paper);color:var(--ink);padding:18px 20px 20px;display:grid;gap:11px;position:sticky;top:0;z-index:1}
+#sblatt h2{font-size:22px;padding-right:110px}#sblatt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}#sblatt dt{color:var(--mute)}#sblatt dd{margin:0;font-weight:500}
+#szu{position:absolute;right:12px;top:10px;min-height:40px;padding:0 14px;border-radius:10px;background:#e6dac2;font-weight:500}
+#slos{min-height:48px;padding:8px 14px;border-radius:12px;background:var(--red);color:#fff;font-weight:600}#slos:disabled{background:#ded2be;color:var(--mute);cursor:default}
+.mehr{padding:20px}.mehr h2{font-size:19px}.mehr h2+p{margin-top:5px;color:#dccfda;font-size:15px}.mehr ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:13px}
+.mehr li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;opacity:.6}.mehr li.an{opacity:1}
+.mehr li canvas{width:52px;height:52px;border-radius:12px;background:#cfc4b4}.mehr li.an canvas{background:var(--paper);box-shadow:0 0 0 3px var(--gold)}
+.mehr h3{font-size:16px}.mehr li p{font-size:14px;margin-top:2px}.mehr li b{font-weight:500;color:#ffd98a}
+#neu{align-self:start;margin:auto 20px 16px;color:#dccfda;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.zeile .stufen+.stufen{margin-top:10px}
+#info #iwahl .ziele{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}#info #iwahl .ziele button,#info #iwahl .laden{width:auto;height:auto;min-height:40px;font-size:15px;line-height:1.2;padding:4px 8px}#info #iwahl .ziele [aria-pressed=true]{background:var(--ink);color:#fff}
+#info #iwahl .laden{width:100%;background:var(--red);color:#fff;font-weight:600}
+#sieg .leise{background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px;display:block;margin:4px auto 0}
+#meldung:has(~ #sterne:not([hidden])){top:auto;bottom:20px;left:calc(50% - 195px)}
+/* Bedienpulte wie die Maschinen draußen: cremefarbener Lack, dunkle Fassung, Nieten in den Ecken, Symbole in Vertiefungen. */
+:root{--mulde:radial-gradient(120% 110% at 50% 18%,#6a5b72,#3a2e42 62%,#2a2031);--niete:radial-gradient(circle at 35% 30%,#fff 0 12%,#b7a992 38%,#75675c 72%,#0000 76%)}
+.panel,#knoepfe button{background:var(--niete) 5px 5px/7px 7px no-repeat,var(--niete) calc(100% - 5px) 5px/7px 7px no-repeat,var(--niete) 5px calc(100% - 5px)/7px 7px no-repeat,var(--niete) calc(100% - 5px) calc(100% - 5px)/7px 7px no-repeat,linear-gradient(#faf3e5,#eee2cc);border-radius:11px;box-shadow:0 0 0 2px #2f2438,0 0 0 3px #ffffff30,inset 0 2px 0 #ffffffd9,inset 0 -4px 0 #b9a58338,0 12px 26px #12081a70}
+#labor:hover,#knoepfe button:hover{filter:brightness(1.05)}#knoepfe{gap:12px;left:calc(50% + 122px)}
+#labor,#meldung,#back,#knoepfe button{background:linear-gradient(#faf3e5,#eee2cc)}#knoepfe [aria-pressed=true]{background:linear-gradient(#4a3d54,#2a2031)!important}
+#meldung{border:0;box-shadow:0 0 0 3px var(--gold),0 0 0 5px #2f2438,0 12px 30px #12081a90}
+#store h1{padding-bottom:8px;border-bottom:2px solid #d9421f}#power h2,#ziel h2{padding-bottom:5px;border-bottom:2px solid #d9421f;margin-bottom:7px}
+#store #extra{grid-template-columns:repeat(4,max-content);gap:4px 12px;margin-top:10px}#extra canvas{width:28px;height:28px;border-radius:6px;background:var(--mulde);box-shadow:inset 0 1px 3px #0009}#extra li{gap:5px}
+#bar{gap:6px;align-items:flex-start}#bar button{width:84px;padding:4px 3px 6px;border-radius:10px}#bar canvas{width:78px;height:70px;margin:0 auto 5px;border-radius:8px;background:var(--mulde);box-shadow:inset 0 2px 6px #000a,inset 0 -1px 0 #ffffff26,0 1px 0 #fff}
+#bar kbd{left:6px;top:7px;min-width:17px;padding:0 3px;border-radius:5px;background:#1d1626cc;color:#fff;opacity:1;z-index:1;text-align:center}#bar .zeichen kbd{background:none;color:inherit}#bar button:hover{background:#e2d4b9}#bar button[aria-pressed=true]{background:linear-gradient(#e9532d,#c23613);box-shadow:0 0 0 2px var(--gold)}
+#bar .zeichen{width:78px}#bar .zeichen kbd{color:inherit;text-shadow:none}#gruppen{gap:6px}#gruppen button{border-radius:7px}
+#info #iwahl .waren button,#iwahl .waren button{background:var(--mulde)}#info #iwahl .waren [aria-pressed=true]{background:var(--mulde);box-shadow:0 0 0 3px var(--red)}
+#port{box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}#goal{background:linear-gradient(#352a40e6,#1b1524e6);box-shadow:0 0 0 2px #2f2438,inset 0 1px 0 #fff2;border-radius:10px;top:226px}
+#hint{background:linear-gradient(#352a40e6,#1b1524e6);box-shadow:inset 0 1px 0 #fff2}
+.f i,.stufen .s i,.zeile h3 canvas,.teile li>canvas,.rezept canvas,.mehr li canvas{background:var(--mulde)}.f i{border-color:#efe4cf;box-shadow:inset 0 3px 8px #0008,0 3px 0 #0005}.stufen .s i{border-color:#efe4cf}
+.f.fertig i,.s.fertig i{border-color:var(--gold)}.f.offen i,.s.offen i{border-color:#f0562f}.f.zu i,.s.zu i{background:#54485b;border-color:#7d6f82}.mehr li.an canvas{background:var(--mulde)}
+#blatt,#sblatt,#sieg div{background:linear-gradient(#faf3e5,#eee2cc)}#bk canvas,#stinhalt canvas{background:var(--mulde);border-radius:7px}
+#los,#slos,#cards .los,#sieg button:not(.leise){background:linear-gradient(#ea5530,#c43814);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #7c210c}#los:disabled,#slos:disabled{background:#ded2be;box-shadow:none}#los.laeuft:disabled{background:#6b5d66}
+#cards .los:hover{background:linear-gradient(#f2643f,#d0421c)}
+#knoepfe button{position:relative}#azahl{position:absolute;right:-6px;top:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:14px;line-height:22px;text-decoration:none;box-shadow:0 0 0 2px #2f2438}#azahl:empty{display:none}
+#auftraege{width:min(760px,calc(100vw - 32px))}#aliste{list-style:none;margin:12px 0 0;padding:0}#aliste li{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr) 150px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#aliste canvas{background:var(--mulde);border-radius:9px;box-shadow:inset 0 2px 5px #0009}#aliste li>canvas{width:64px;height:64px}#aliste h3{margin:0;font-size:18px}#aliste p{margin:5px 0 0;font-size:14px;color:var(--mute)}
+.spur{height:9px;border-radius:5px;background:#d6c8ae;margin-top:8px;overflow:hidden;box-shadow:inset 0 1px 2px #0004}.spur em{display:block;height:100%;width:0;background:linear-gradient(#f7c552,#e09a1e)}
+.lohn{display:grid;gap:5px}#aliste .lohn p{margin:0}.lohn span{display:flex;gap:8px;align-items:center;font-weight:500}.lohn canvas{width:30px;height:30px;flex:none}
+.tun{display:grid;gap:4px}.tun .gib{min-height:42px;border-radius:10px;color:#fff;font-weight:600;background:linear-gradient(#ea5530,#c43814);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #7c210c}.tun .gib:disabled{background:#ded2be;color:var(--mute);box-shadow:none;cursor:default}.tun .nein{min-height:32px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){#aliste li{grid-template-columns:52px 1fr}#aliste li>canvas{width:52px;height:52px}.lohn,.tun{grid-column:2}}
+#tipp{position:fixed;left:0;top:0;margin:0;z-index:2;max-width:250px;padding:8px 12px;border-radius:10px;background:#1b1524ee;color:#e9e0ee;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:inset 0 1px 0 #fff2,0 4px 14px #0006}#tipp[hidden]{display:none}#tipp b{display:block;color:#fff;font-size:15px}
+#hint.ruhe{animation:weg .6s 14s forwards}body.frei #hint{animation:weg .6s 3.5s forwards}@keyframes weg{to{opacity:0;visibility:hidden}}
+body.frei>:not(#c):not(#hint):not(#pick):not(#laden){visibility:hidden!important}
+#pause{background:linear-gradient(#faf3e5,#eee2cc);box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="laden" role="status"><b>Kernwerk</b><span>Lade Maschinen und Gelände</span><i><i id="ladebalken"></i></i></div>
+<canvas id="c" aria-label="Fabrik von oben"></canvas>
+<div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><button class="sw" id="sw">Sternenkarte (M)</button></section>
+<section class="panel" id="info" hidden><button aria-label="Schließen" id="ix">×</button><h2 id="it"></h2><p class="z" id="iz"></p><p id="id"></p><div id="iwahl"></div><button class="weg" id="iw">Abreißen (Kosten zurück)</button></section></div>
+<button class="panel" id="labor"><span id="ltext">Forschung</span><kbd>F</kbd><em id="lbalken"></em></button>
+<div id="knoepfe"><button id="tempo" title="Spieltempo (G)" aria-label="Spieltempo ändern">1×</button>
+<button id="auftrag" title="Aufträge (O)" aria-label="Aufträge der Raumstation" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5.5v15.5h13V5H16M8.5 3.5h7v3.5h-7zM8.8 12l1.6 1.6L13.6 10.4M8.8 17.2h6.4"/></svg><u id="azahl"></u></button>
+<button id="stat" title="Statistik (P)" aria-label="Statistik" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button>
+<button id="ton" title="Ton an oder aus (T)" aria-label="Ton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path class="wellen" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="stumm" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button id="hilfe" title="Alle Tasten (H)" aria-label="Alle Tasten" aria-pressed="false">?</button></div>
+<section class="panel tafel" id="statistik" hidden><button class="zu" aria-label="Schließen" id="stzu">×</button><h2>Statistik</h2><p id="stleer">Die ersten Zahlen kommen in ein paar Sekunden.</p>
+<div id="stinhalt" hidden><h3>Strom in MW</h3><div id="stlegende"></div><svg id="stbild" viewBox="0 0 560 170" role="img" aria-label="Erzeugter und gebrauchter Strom der letzten zehn Minuten"></svg>
+<h3>Waren je Minute</h3><table><thead><tr><th scope="col">Ware</th><th></th><th scope="col">Hergestellt</th><th scope="col">Verbraucht</th></tr></thead><tbody id="stwaren"></tbody></table></div></section>
+<section class="panel tafel" id="auftraege" hidden><button class="zu" aria-label="Schließen" id="azu">×</button><h2>Aufträge der Raumstation</h2><p id="atext"></p><ul id="aliste"></ul></section>
+<section class="panel tafel" id="tasten" hidden><button class="zu" aria-label="Schließen" id="tzu">×</button><h2>Maus und Tasten</h2><dl>
+<dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>W, A, S, D</dt><dd>Karte verschieben, auch mit den Pfeiltasten oder durch Ziehen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>O</dt><dd>Aufträge der Raumstation</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>U</dt><dd>Bedienung ausblenden, für freie Sicht und Bildschirmfotos</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
+<button id="port" aria-label="Querschnitt des Planeten groß ansehen"><canvas id="pc" width="400" height="400"></canvas><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#f4ecdc" stroke-width="9"/><circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#d9421f" stroke-width="9" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg></button>
+<div id="goal"><b id="gnum"></b><span id="gtext">Rohre bis zum Kern</span></div>
+<section class="panel" id="power"></section>
+<section class="panel" id="ziel"><h2>Nächster Schritt</h2><p id="zieltext"></p></section>
+<nav class="panel" id="leiste" aria-label="Bauen"><div id="gruppen"></div><div id="bar"></div></nav>
+<p id="hint"></p>
+<p id="tipp" hidden><b></b><span></span></p>
+<canvas id="kern" hidden aria-label="Querschnitt des Planeten"></canvas>
+<button class="panel" id="back" hidden>Zurück zur Fabrik</button>
+<section class="panel" id="meldung" role="status" hidden><h2 id="mt"></h2><p id="mx"></p></section>
+<div id="sterne" hidden><div id="himmel"><canvas id="himmelbild" aria-hidden="true"></canvas><div id="skopf"><h1>Sternenkarte</h1><div class="gruppe" id="systeme" hidden></div></div></div>
+<aside id="sseite"><section id="sblatt"><button id="szu">Schließen</button><h2 id="sn"></h2><p id="st"></p><dl id="sd"></dl><button id="slos"></button></section>
+<section class="mehr"><h2>Neue Teile aus zwei Welten</h2><p>Für die Leistungsstufen VI bis X und das Sternentor.</p><ul id="neueteile"></ul></section>
+<section class="mehr"><h2>Dauerhafte Boni</h2><p>Jeder erreichte Kern hilft allen Planeten. Zwölf fertige Schächte verdoppeln seinen Bonus.</p><ul id="boni"></ul></section>
+<button id="neu">Ganz neu anfangen</button></aside></div>
+<div id="forschung" hidden><header class="mitte"><h1 id="titel"></h1><p id="worum"></p><button id="fzu">Zurück zur Fabrik</button>
+<div class="wahl"><div class="gruppe" id="tab"><button data-w="baum">Forschung</button><button data-w="leistung">Leistung</button><button data-w="ziele">Meilensteine</button></div></div></header>
+<div class="inhalt"><main id="baum"></main><main id="leistung" hidden></main><section id="ziele" class="mitte" hidden></section>
+<section id="blatt"><div class="mitte"><h2 id="bn"></h2><p id="bt"></p><div class="kosten" id="bk"></div><button id="los"><em></em><b></b></button></div></section></div></div>
+<div id="pause" hidden>Pause</div>
+<div id="sieg" hidden><div><h2>Du bist am Kern!</h2><p id="siegtext"></p><button id="zusternen">Zur Sternenkarte</button><button id="weiter" class="leise">Weiterbauen</button></div></div>
+<main id="pick"><header><h1>Wo landest du?</h1><p>Dein Startplanet bestimmt, womit du baust. Dein Ziel liegt tief unten: die Energie im Kern.</p></header><div id="cards"></div><footer id="fuss">Für den PC mit Maus und Tastatur. Dein Spielstand bleibt in diesem Browser. Weitere Planeten erreichst du später mit dem Schiff.</footer></main>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+node_modules
+dist
+dist-artifact
+tests/e2e/*.png
+render/__pycache__
