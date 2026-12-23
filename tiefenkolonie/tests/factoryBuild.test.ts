@@ -8,7 +8,7 @@ describe('Fabrik: Bauen und Abreißen', () => {
   it('startet mit Aufzug, Lager und Startbestand', () => {
     const f = fresh();
     expect(f.all().map((b) => b.kind).sort()).toEqual(['aufzug', 'lager']);
-    expect(f.stock).toEqual({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, kohle: 0, stahl: 0 });
+    expect(f.stock).toEqual({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, titanerz: 0, quarz: 0, titanbarren: 0, glas: 0, schaltkreis: 0, titanstahl: 0, kohle: 0, stahl: 0 });
     expect(START_STOCK.eisenbarren).toBe(60);
     expect(f.at(31, 19)?.kind).toBe('aufzug');
     expect(f.at(32, 20)?.kind).toBe('aufzug');
@@ -49,7 +49,7 @@ describe('Fabrik: Bauen und Abreißen', () => {
     expect(f.place('schmelze', 86, 5, 0)).toEqual({ ok: false, reason: 'rand' });
   });
   it('zu teuer wird abgelehnt, Bestand bleibt', () => {
-    const f = new Factory(createBaseMap(), { eisenbarren: 0, kupferbarren: 0, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, kohle: 0, stahl: 0 });
+    const f = new Factory(createBaseMap(), { eisenbarren: 0, kupferbarren: 0, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, titanerz: 0, quarz: 0, titanbarren: 0, glas: 0, schaltkreis: 0, titanstahl: 0, kohle: 0, stahl: 0 });
     expect(f.place('band', 5, 5, 0)).toEqual({ ok: false, reason: 'zuTeuer' });
     expect(f.stock.eisenbarren).toBe(0);
   });
@@ -100,7 +100,7 @@ describe('Fabrik: Bauen und Abreißen', () => {
 describe('Band-Linie legen', () => {
   const tiles = (x0: number, x1: number, y: number) => Array.from({ length: x1 - x0 + 1 }, (_, i) => ({ x: x0 + i, y }));
   it('legt nur bezahlbare Felder und meldet, dass das Geld ausging', () => {
-    const f = new Factory(createBaseMap(), { eisenbarren: 8, kupferbarren: 0, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, kohle: 0, stahl: 0 });
+    const f = new Factory(createBaseMap(), { eisenbarren: 8, kupferbarren: 0, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, titanerz: 0, quarz: 0, titanbarren: 0, glas: 0, schaltkreis: 0, titanstahl: 0, kohle: 0, stahl: 0 });
     const r = placeBeltLine(f, tiles(5, 24, 5), 0);
     expect(r.placed).toBe(8);
     expect(r.hint).toBe('zuTeuer');

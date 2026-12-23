@@ -3,16 +3,19 @@ import { DRILLS, DRILL_ZONE, isDrill, type DrillKind } from './drills';
 import { GLUTOFEN } from './glutofen';
 import { MONTAGEWERK, bootsCost } from './montagewerk';
 import { ROBOTERWERK, robotCost } from './roboterwerk';
+import { AUSGABE } from './dispenser';
+import { HANDELSPOSTEN, ORDER_SLOTS, makeOrder, orderGain, type Order } from './orders';
+import { LABOR, emptyModules, moduleCost, slotCost, type ModuleId, type ModuleLevels } from './modules';
 
 /** 0 rechts, 1 unten, 2 links, 3 oben */
 export type Dir = 0 | 1 | 2 | 3;
 export const DX = [1, 0, -1, 0] as const;
 export const DY = [0, 1, 0, -1] as const;
 
-export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl';
+export type Item = 'eisenerz' | 'kupfererz' | 'eisenbarren' | 'kupferbarren' | 'waffenteil' | 'kohle' | 'stahl' | 'titanerz' | 'quarz' | 'titanbarren' | 'glas' | 'schaltkreis' | 'titanstahl';
 export type StockItem = Item | 'kristallerz' | 'leuchterz' | 'glutstein' | 'magneterz' | 'bauteil' | 'bernstein';
 export type Stock = Record<StockItem, number>;
-export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | 'roboterwerk' | DrillKind;
+export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | 'roboterwerk' | 'teiler' | 'kreuzung' | 'elektronikwerk' | 'legierungsofen' | 'labor' | 'handelsposten' | 'ausgabe' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 9;
 /** Ab dieser Stufe kostet die nächste Bauteile statt Teile aus dem Topf der Schmiede. */
@@ -27,6 +30,8 @@ export const WORKBENCH_TICKS = 30;
 /** Rezept der Werkbank: 2 Eisenbarren + 1 Kupferbarren → 1 Waffenteil. */
 export const WORKBENCH_RECIPE = { eisenbarren: 2, kupferbarren: 1 } as const;
 export const HOCHOFEN_TICKS = 40;
+export const ELEKTRONIK_TICKS = 50;
+export const LEGIERUNG_TICKS = 60;
 /** Fortschritt zählt in 1/200 Takten: Leuchtkerne, Sternenbaum und voller Strom gehen genau auf, Strommangel wird gerundet. */
 export const PROGRESS_SCALE = 200;
 /** Fortschritt je Takt ohne Kern, mit Leuchtkern I, II und mit Glutkern. */
@@ -54,9 +59,19 @@ export function coreCost(core: number): { item: 'leuchterz' | 'glutstein'; n: nu
   return CORE_COST[core] ?? null;
 }
 /** Maschinen, die einen Leuchtkern aufnehmen; genau diese laufen mit Strom schneller. */
-export const CORE_KINDS: readonly Kind[] = ['mine', 'schmelze', 'werkbank', 'hochofen'];
+export const CORE_KINDS: readonly Kind[] = ['mine', 'schmelze', 'werkbank', 'hochofen', 'elektronikwerk', 'legierungsofen'];
 /** Rezept des Hochofens: 1 Eisenbarren + 1 Kohle → 1 Stahl. */
 export const HOCHOFEN_RECIPE = { eisenbarren: 1, kohle: 1 } as const;
+
+/** Maschinen, die Zutaten vom Band zu einem neuen Teil verarbeiten. */
+export type ProducerKind = 'werkbank' | 'hochofen' | 'elektronikwerk' | 'legierungsofen';
+export const PRODUCERS: Record<ProducerKind, { recipe: Partial<Record<Item, number>>; out: Item; ticks: number }> = {
+  werkbank: { recipe: WORKBENCH_RECIPE, out: 'waffenteil', ticks: WORKBENCH_TICKS },
+  hochofen: { recipe: HOCHOFEN_RECIPE, out: 'stahl', ticks: HOCHOFEN_TICKS },
+  elektronikwerk: { recipe: { kupferbarren: 2, glas: 1 }, out: 'schaltkreis', ticks: ELEKTRONIK_TICKS },
+  legierungsofen: { recipe: { titanbarren: 1, stahl: 1 }, out: 'titanstahl', ticks: LEGIERUNG_TICKS },
+};
+export const isProducer = (kind: string): kind is ProducerKind => kind in PRODUCERS;
 
 export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   band: { size: 1, cost: { eisenbarren: 1 } },
@@ -75,10 +90,17 @@ export const BUILD: Record<Kind, { size: 1 | 2; cost: Partial<Stock> }> = {
   bohrer2: { size: 2, cost: DRILLS.bohrer2.cost },
   bohrer3: { size: 2, cost: DRILLS.bohrer3.cost },
   roboterwerk: { size: 2, cost: ROBOTERWERK.cost },
+  teiler: { size: 1, cost: { eisenbarren: 4 } },
+  kreuzung: { size: 1, cost: { eisenbarren: 4 } },
+  elektronikwerk: { size: 2, cost: { eisenbarren: 30, kupferbarren: 20 } },
+  legierungsofen: { size: 2, cost: { eisenbarren: 40, stahl: 15 } },
+  labor: { size: 2, cost: LABOR.cost },
+  handelsposten: { size: 2, cost: HANDELSPOSTEN.cost },
+  ausgabe: { size: 2, cost: AUSGABE.cost },
 };
 
 /** Davon steht höchstens eins (Bohrer: je Art eins). */
-export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || kind === 'roboterwerk' || isDrill(kind);
+export const isUnique = (kind: string) => kind === 'glutofen' || kind === 'montagewerk' || kind === 'roboterwerk' || kind === 'labor' || kind === 'handelsposten' || isDrill(kind);
 
 /** Takte je Stück bei so vielen Stück pro Minute. */
 export const drillTicks = (perMin: number) => Math.round(60000 / TICK_MS / perMin);
@@ -121,7 +143,7 @@ export const UNCAPPED: StockItem[] = ['kristallerz', 'leuchterz', 'glutstein', '
 const forgeOf = (kind: Kind | 'aufzug'): GearKind | null =>
   kind === 'waffenschmiede' ? 'waffe' : kind === 'ruestungsschmiede' ? 'ruestung' : null;
 
-export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, kohle: 0, stahl: 0 });
+export const START_STOCK: Readonly<Stock> = Object.freeze({ eisenbarren: 60, kupferbarren: 20, kristallerz: 0, eisenerz: 0, kupfererz: 0, waffenteil: 0, leuchterz: 0, glutstein: 0, magneterz: 0, bauteil: 0, bernstein: 0, kohle: 0, stahl: 0, titanerz: 0, quarz: 0, titanbarren: 0, glas: 0, schaltkreis: 0, titanstahl: 0 });
 
 export interface BeltSlot { item: Item; age: number; from: Dir | null }
 
@@ -130,6 +152,7 @@ export interface Building {
   kind: Kind | 'aufzug';
   x: number;
   y: number;
+  /** Beim Teiler: Richtung des letzten Teils, das hineinkam. */
   dir: Dir;
   size: 1 | 2;
   slot: BeltSlot | null;
@@ -142,6 +165,8 @@ export interface Building {
   core: number;
   /** Glutstein im Glutofen, sonst 0. */
   fuel: number;
+  /** Ware, die eine Ausgabe aus dem Lager holt; null = aus. */
+  pick: Item | null;
 }
 
 function count(items: Item[], item: Item): number {
@@ -157,21 +182,21 @@ function take(items: Item[], item: Item, n: number) {
   }
 }
 
-const SMELT: Partial<Record<Item, Item>> = { eisenerz: 'eisenbarren', kupfererz: 'kupferbarren' };
+const SMELT: Partial<Record<Item, Item>> = { eisenerz: 'eisenbarren', kupfererz: 'kupferbarren', titanerz: 'titanbarren', quarz: 'glas' };
 
 /** Welches Erz fördert die Mine? Mehrheit der Erzfelder darunter, bei Gleichstand Eisen, dann Kupfer. */
 export function mineOre(f: Factory, b: Building): OreKind {
-  const n: Record<OreKind, number> = { eisen: 0, kupfer: 0, kohle: 0 };
+  const n: Record<OreKind, number> = { eisen: 0, kupfer: 0, kohle: 0, titan: 0, quarz: 0 };
   for (let dy = 0; dy < b.size; dy++) {
     for (let dx = 0; dx < b.size; dx++) {
       const o = oreAt(f.map, b.x + dx, b.y + dy);
       if (o) n[o]++;
     }
   }
-  return (['eisen', 'kupfer', 'kohle'] as OreKind[]).reduce((best, k) => (n[k] > n[best] ? k : best), 'eisen');
+  return (['eisen', 'kupfer', 'kohle', 'titan', 'quarz'] as OreKind[]).reduce((best, k) => (n[k] > n[best] ? k : best), 'eisen');
 }
 /** Was die Mine aus dem Erzfeld holt. */
-export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfererz', kohle: 'kohle' };
+export const MINED: Record<OreKind, Item> = { eisen: 'eisenerz', kupfer: 'kupfererz', kohle: 'kohle', titan: 'titanerz', quarz: 'quarz' };
 
 export type PlaceCheck = { ok: true } | { ok: false; reason: 'rand' | 'gesperrt' | 'belegt' | 'keinErz' | 'zuTeuer' | 'nurOst' | 'schonDa' };
 export type StorageCheck = { ok: true } | { ok: false; reason: 'maxStufe' | 'zuTeuer' };
@@ -190,6 +215,15 @@ export class Factory {
   boots = 0;
   /** Stufe des Grubenroboters, 0 = keiner. */
   robot = 0;
+  /** Stufen der Module aus dem Labor, 0 = noch nicht gebaut. */
+  modules: ModuleLevels = emptyModules();
+  /** Steckplätze für Module und was darin steckt. */
+  slots = 1;
+  fitted: ModuleId[] = [];
+  /** Offene Aufträge am Handelsposten, wie viele es schon gab und wie viele geliefert sind. */
+  orders: Order[] = [];
+  ordersMade = 0;
+  delivered = 0;
   /** Lager-Stufe, gilt für alle Lager zusammen. */
   storageTier = 1;
   /** Freigekaufte Gebiete. */
@@ -459,6 +493,82 @@ export class Factory {
     return c;
   }
 
+  private affords(cost: Partial<Stock>): boolean {
+    return (Object.entries(cost) as [StockItem, number][]).every(([k, n]) => this.stock[k] >= n);
+  }
+
+  private pay(cost: Partial<Stock>) {
+    for (const [k, n] of Object.entries(cost) as [StockItem, number][]) this.stock[k] -= n;
+  }
+
+  /** Füllt freie Plätze mit neuen Aufträgen; ohne Handelsposten passiert nichts. */
+  refillOrders(bosses: readonly number[]) {
+    if (!this.has('handelsposten')) return;
+    while (this.orders.length < ORDER_SLOTS) this.orders.push(makeOrder(this, this.ordersMade++, bosses, this.orders.map((o) => o.want)));
+    this.onChange?.();
+  }
+
+  /** Liefert einen Auftrag aus dem Lager; false, wenn Ware oder Handelsposten fehlt. */
+  deliver(i: number): boolean {
+    const o = this.orders[i];
+    if (!o || !this.has('handelsposten') || this.stock[o.want] < o.n) return false;
+    this.stock[o.want] -= o.n;
+    this.stock[o.pay] += orderGain(o, this.delivered);
+    this.delivered++;
+    this.orders.splice(i, 1);
+    this.onChange?.();
+    return true;
+  }
+
+  /** Lehnt einen Auftrag ab; der Platz füllt sich nach dem nächsten Einsatz. */
+  declineOrder(i: number) {
+    this.orders.splice(i, 1);
+    this.onChange?.();
+  }
+
+  private labStatus(cost: Partial<Stock> | null): PartCheck {
+    if (!cost) return { ok: false, reason: 'maxStufe' };
+    if (!this.has('labor')) return { ok: false, reason: 'keinWerk' };
+    return this.affords(cost) ? { ok: true } : { ok: false, reason: 'zuTeuer' };
+  }
+
+  /** Kann das Labor jetzt die nächste Stufe dieses Moduls bauen? */
+  moduleStatus(id: ModuleId): PartCheck {
+    return this.labStatus(moduleCost(this.modules[id]));
+  }
+
+  /** Baut die nächste Stufe; ein neues Modul kommt gleich in einen freien Steckplatz. */
+  buyModule(id: ModuleId): PartCheck {
+    const c = this.moduleStatus(id);
+    if (!c.ok) return c;
+    this.pay(moduleCost(this.modules[id])!);
+    if (++this.modules[id] === 1 && this.fitted.length < this.slots) this.fitted.push(id);
+    this.onChange?.();
+    return c;
+  }
+
+  slotStatus(): PartCheck {
+    return this.labStatus(slotCost(this.slots));
+  }
+
+  buySlot(): PartCheck {
+    const c = this.slotStatus();
+    if (!c.ok) return c;
+    this.pay(slotCost(this.slots)!);
+    this.slots++;
+    this.onChange?.();
+    return c;
+  }
+
+  /** Setzt ein Modul ein oder nimmt es heraus, kostenlos; false, wenn es fehlt oder kein Platz ist. */
+  toggleModule(id: ModuleId): boolean {
+    if (this.fitted.includes(id)) this.fitted = this.fitted.filter((m) => m !== id);
+    else if (this.modules[id] > 0 && this.fitted.length < this.slots) this.fitted.push(id);
+    else return false;
+    this.onChange?.();
+    return true;
+  }
+
   /** Legt ein Teil auf ein leeres Band. */
   putOnBelt(x: number, y: number, item: Item, from: Dir | null = null): boolean {
     const b = this.at(x, y);
@@ -479,7 +589,11 @@ export class Factory {
     const belts: Building[] = [];
     for (const b of this.byId.values()) {
       if (b.kind === 'band') belts.push(b);
-      else if (b.kind === 'mine' || b.kind === 'schmelze' || b.kind === 'werkbank' || b.kind === 'hochofen') this.runMachine(b);
+      else if (b.kind === 'teiler') {
+        this.runSplitter(b);
+        if (b.slot) b.slot.age++;
+      } else if (b.kind === 'mine' || b.kind === 'schmelze' || isProducer(b.kind)) this.runMachine(b);
+      else if (b.kind === 'ausgabe') this.runDispenser(b);
       else if (b.kind === 'montagewerk') this.runAssembly(b);
       else if (isDrill(b.kind)) this.runDrill(b, b.kind);
     }
@@ -629,26 +743,46 @@ export class Factory {
     else this.stock[item]++;
   }
 
+  /** Stellt ein, was die Ausgabe holt; was noch darin liegt, geht zurück ins Lager. */
+  setPick(x: number, y: number, item: Item | null) {
+    const b = this.at(x, y);
+    if (b?.kind !== 'ausgabe') return;
+    for (const it of b.outBuf) this.stock[it]++;
+    b.outBuf = [];
+    b.pick = item;
+    this.onChange?.();
+  }
+
+  /** Ausgabe: je Bandtakt ein Teil, solange das Lager mehr als den Rest hat, der liegen bleibt. */
+  private runDispenser(b: Building) {
+    if (b.progress > 0) b.progress--;
+    if (b.pick && b.progress === 0 && b.outBuf.length === 0 && this.stock[b.pick] > AUSGABE.keep && this.outputBelts(b).length > 0) {
+      this.stock[b.pick]--;
+      b.outBuf.push(b.pick);
+      b.progress = this.beltTicks;
+    }
+    this.eject(b);
+  }
+
   private runMachine(b: Building) {
     if (b.outBuf.length < BUFFER_MAX) {
       if (b.kind === 'mine') {
         if (this.work(b, MINE_TICKS)) b.outBuf.push(MINED[mineOre(this, b)]);
-      } else if (b.kind === 'werkbank') {
-        if (workbenchMissing(b).length === 0 && this.work(b, WORKBENCH_TICKS)) {
-          take(b.inBuf, 'eisenbarren', WORKBENCH_RECIPE.eisenbarren);
-          take(b.inBuf, 'kupferbarren', WORKBENCH_RECIPE.kupferbarren);
-          b.outBuf.push('waffenteil');
-        }
-      } else if (b.kind === 'hochofen') {
-        if (recipeMissing(b).length === 0 && this.work(b, HOCHOFEN_TICKS)) {
-          take(b.inBuf, 'eisenbarren', HOCHOFEN_RECIPE.eisenbarren);
-          take(b.inBuf, 'kohle', HOCHOFEN_RECIPE.kohle);
-          b.outBuf.push('stahl');
+      } else if (isProducer(b.kind)) {
+        const p = PRODUCERS[b.kind];
+        if (recipeMissing(b).length === 0 && this.work(b, p.ticks)) {
+          for (const [item, n] of Object.entries(p.recipe) as [Item, number][]) take(b.inBuf, item, n);
+          b.outBuf.push(p.out);
         }
       } else if (b.inBuf.length > 0) {
         if (this.work(b, SMELT_TICKS)) b.outBuf.push(SMELT[b.inBuf.shift()!]!);
       }
     }
+    this.eject(b);
+  }
+
+  /** Legt ein fertiges Teil auf das nächste freie Band ringsum. */
+  private eject(b: Building) {
     if (b.outBuf.length > 0) {
       const outs = this.outputBelts(b);
       for (let i = 0; i < outs.length; i++) {
@@ -663,6 +797,34 @@ export class Factory {
     }
   }
 
+  /** Gebäude auf diesem Feld; Kreuzungen werden in Richtung dir übersprungen, weil Teile gerade darüber laufen. */
+  across(x: number, y: number, dir: number): Building | undefined {
+    let t = this.at(x, y);
+    while (t?.kind === 'kreuzung') t = this.at((x += DX[dir]), (y += DY[dir]));
+    return t;
+  }
+
+  /** Teiler: gibt Teile reihum an Bänder, Teiler und Maschinen ringsum weiter, nie dorthin zurück, woher sie kamen. */
+  private runSplitter(b: Building) {
+    // ein Takt früher als beim Band, weil Teiler vor den Bändern dran sind: so bleibt der Durchsatz gleich
+    if (!b.slot || b.slot.age < this.beltTicks - 1) return;
+    const { item, from } = b.slot;
+    for (let i = 0; i < 4; i++) {
+      const d = ((b.rr + i) % 4) as Dir;
+      if (from !== null && d === (from + 2) % 4) continue;
+      const t = this.across(b.x + DX[d], b.y + DY[d], d);
+      if (!t || t === b) continue;
+      if (t.kind === 'band' || t.kind === 'teiler') {
+        if (t.slot || (t.kind === 'band' && t.dir === (d + 2) % 4)) continue;
+        t.slot = { item, age: 0, from: d };
+        if (t.kind === 'teiler') t.dir = d;
+      } else if (!this.accept(t, item)) continue;
+      b.slot = null;
+      b.rr = (d + 1) % 4;
+      return;
+    }
+  }
+
   /** Angrenzende Bänder, die von der Maschine weg zeigen. */
   outputBelts(b: Building): Building[] {
     const res: Building[] = [];
@@ -670,7 +832,7 @@ export class Factory {
       for (let k = 0; k < b.size; k++) {
         const x = d === 0 ? b.x + b.size : d === 2 ? b.x - 1 : b.x + k;
         const y = d === 1 ? b.y + b.size : d === 3 ? b.y - 1 : b.y + k;
-        const t = this.at(x, y);
+        const t = this.across(x, y, d);
         if (t && t.kind === 'band' && t.dir === d) res.push(t);
       }
     }
@@ -707,8 +869,7 @@ export class Factory {
   private moveBelt(b: Building, state: Map<number, number>) {
     if (!b.slot || b.slot.age < this.beltTicks) return;
     state.set(b.id, 1);
-    const tx = b.x + DX[b.dir], ty = b.y + DY[b.dir];
-    const t = this.at(tx, ty);
+    const t = this.across(b.x + DX[b.dir], b.y + DY[b.dir], b.dir);
     if (t && t.kind === 'band') {
       if ((t.dir + 2) % 4 !== b.dir) {
         if (t.slot && !state.has(t.id)) this.moveBelt(t, state);
@@ -719,6 +880,13 @@ export class Factory {
           if (side >= 0) t.lastSide = (1 - side) as 0 | 1;
         }
       }
+    } else if (t?.kind === 'teiler') {
+      // Bei mehreren Zuläufen kommt der andere dran
+      if (!t.slot && !(t.dir === b.dir && this.otherFeed(t, b.dir, state))) {
+        t.slot = { item: b.slot.item, age: 0, from: b.dir };
+        t.dir = b.dir;
+        b.slot = null;
+      }
     } else if (t && this.accept(t, b.slot.item)) {
       b.slot = null;
     }
@@ -727,17 +895,23 @@ export class Factory {
 
   /** Seite 0: im Uhrzeigersinn neben der Bandrichtung, Seite 1: gegen den Uhrzeigersinn. */
   private sideIndex(t: Building, src: Building): number {
-    const d0 = (t.dir + 1) % 4;
-    return src.x === t.x + DX[d0] && src.y === t.y + DY[d0] ? 0 : 1;
+    return src.dir === (t.dir + 3) % 4 ? 0 : 1;
+  }
+
+  /** Band, das von der Seite dir auf t zeigt und ein Teil abgeben will. */
+  private feed(t: Building, dir: number, state: Map<number, number>): Building | undefined {
+    const s = this.across(t.x + DX[dir], t.y + DY[dir], dir);
+    return this.ready(s, state) && s.dir === (dir + 2) % 4 ? s : undefined;
+  }
+
+  /** Wartet am Teiler ein Teil aus einer anderen Richtung als dir? */
+  private otherFeed(t: Building, dir: Dir, state: Map<number, number>): boolean {
+    return [0, 1, 2, 3].some((side) => side !== (dir + 2) % 4 && this.feed(t, side, state));
   }
 
   /** Wer darf als Nächstes auf das Band t? Zuerst hinten, dann die Seiten abwechselnd. */
   private winner(t: Building, state: Map<number, number>): Building | undefined {
-    const feeds = (dir: number): Building | undefined => {
-      const s = this.at(t.x + DX[dir], t.y + DY[dir]);
-      if (!this.ready(s, state)) return undefined;
-      return s.x + DX[s.dir] === t.x && s.y + DY[s.dir] === t.y ? s : undefined;
-    };
+    const feeds = (dir: number) => this.feed(t, dir, state);
     const back = feeds((t.dir + 2) % 4);
     if (back) return back;
     const sides = [feeds((t.dir + 1) % 4), feeds((t.dir + 3) % 4)];
@@ -746,8 +920,8 @@ export class Factory {
 
   /** Setzt ein Gebäude ohne Prüfung und ohne Kosten (Start, Laden). */
   addBuilding(kind: Kind | 'aufzug', x: number, y: number, dir: Dir): Building {
-    const size = kind === 'band' ? 1 : 2;
-    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0, fuel: 0 };
+    const size = kind === 'aufzug' ? 2 : BUILD[kind].size;
+    const b: Building = { id: this.nextId++, kind, x, y, dir, size, slot: null, inBuf: [], outBuf: [], progress: 0, rr: 0, lastSide: 0, core: 0, fuel: 0, pick: null };
     this.byId.set(b.id, b);
     this.forEachTile(b, (i) => { this.grid[i] = b.id; });
     return b;
@@ -781,7 +955,10 @@ export function placeBeltLine(f: Factory, tiles: { x: number; y: number }[], dir
 }
 
 /** Zutaten je Maschine, die mehr als Erz annimmt. */
-const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = { werkbank: WORKBENCH_RECIPE, hochofen: HOCHOFEN_RECIPE, kessel: { kohle: 1 }, montagewerk: MONTAGEWERK.recipe };
+const RECIPES: Partial<Record<Kind | 'aufzug', Partial<Record<Item, number>>>> = {
+  ...(Object.fromEntries(Object.entries(PRODUCERS).map(([k, p]) => [k, p.recipe])) as Record<ProducerKind, Partial<Record<Item, number>>>),
+  kessel: { kohle: 1 }, montagewerk: MONTAGEWERK.recipe,
+};
 
 /** Zutaten, die Werkbank, Hochofen, Heizkessel oder Montagewerk noch fehlen. */
 export function recipeMissing(b: Building): Item[] {

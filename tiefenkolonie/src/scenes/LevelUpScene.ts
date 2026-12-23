@@ -16,7 +16,7 @@ export class LevelUpScene extends Phaser.Scene {
   create() {
     const { width: w, height: h } = this.scale;
     this.add.rectangle(0, 0, w, h, COLORS.ink, 0.72).setOrigin(0);
-    this.add.text(w / 2, 130, T.levelUp.title, textStyle(52, '#ffe14d')).setOrigin(0.5);
+    this.add.text(w / 2, 130, this.run().state.xp.level === 1 ? T.levelUp.start : T.levelUp.title, textStyle(52, '#ffe14d')).setOrigin(0.5);
     this.add.text(w / 2, 190, T.levelUp.pick(this.count()), textStyle(22, '#d6c8ff')).setOrigin(0.5);
     const kb = this.input.keyboard!;
     // gehaltene Tasten (Wiederholung) zählen nicht als neue Wahl

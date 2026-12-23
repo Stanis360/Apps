@@ -23,6 +23,7 @@
     "smoke:bohrer": "node tests/e2e/bohrer.mjs",
     "smoke:ofen": "node tests/e2e/glutofen.mjs",
     "smoke:verteilen": "node tests/e2e/verteilen.mjs",
+    "smoke:ausbau": "node tests/e2e/ausbau.mjs",
     "build:artifact": "vite build -c vite.artifact.config.ts"
   },
   "dependencies": {

@@ -48,6 +48,8 @@ export const COLORS = {
   generator: 0xb45cff,
   drill: 0xffb020,
   glow: 0x7ff0ff,
+  titanOre: 0x5fb8d8,
+  quartz: 0xf2d6ea,
 } as const;
 
 export const FONT = '"Trebuchet MS", "Segoe UI", system-ui, sans-serif';

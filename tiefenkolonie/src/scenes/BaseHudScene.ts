@@ -1,9 +1,12 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
-import { BUILD, UNCAPPED, coreCost, MAX_STORAGE_TIER, FORGES, storageCap, storageSteelCost, storageUpgradeCost, type GearKind, type Kind, type Stock, type StockItem } from '../logic/factory';
-import { HUD_BOTTOM, HUD_TOP, KINDS, type BaseScene } from './BaseScene';
+import { BUILD, UNCAPPED, coreCost, isUnique, MAX_STORAGE_TIER, FORGES, storageCap, storageSteelCost, storageUpgradeCost, type GearKind, type Kind, type Stock, type StockItem } from '../logic/factory';
+import { HUD_BOTTOM, HUD_TOP, PAGES, type BaseScene } from './BaseScene';
 import { COLORS, tappable, textStyle } from './style';
 import { isTouch } from '../logic/touch';
+import { LabPanel } from './LabPanel';
+import { TradePanel } from './TradePanel';
+import { PickPanel } from './PickPanel';
 import { host } from './host';
 import { canFound, pendingStars } from '../logic/prestige';
 import { ZONES, type ZoneId } from '../logic/baseMap';
@@ -54,6 +57,10 @@ export class BaseHudScene extends Phaser.Scene {
   private drills: { kind: BossKind; g: Phaser.GameObjects.Graphics; c: Phaser.GameObjects.Container }[] = [];
   private tools: { name: 'done' | 'remove' | 'rotate'; g: Phaser.GameObjects.Graphics; t: Phaser.GameObjects.Text; c: Phaser.GameObjects.Container }[] = [];
   private buttons = new Map<string, Phaser.GameObjects.Text>();
+  private pageButton!: Phaser.GameObjects.Text;
+  private lab!: LabPanel;
+  private trade!: TradePanel;
+  private pick!: PickPanel;
   private powerText!: Phaser.GameObjects.Text;
   private hintText!: Phaser.GameObjects.Text;
   private hintTween?: Phaser.Tweens.Tween;
@@ -110,8 +117,8 @@ export class BaseHudScene extends Phaser.Scene {
     // Bauleiste unten
     this.add.rectangle(0, h - HUD_BOTTOM, w, HUD_BOTTOM, COLORS.ink, 0.88).setOrigin(0);
     this.add.text(w / 2, h - HUD_BOTTOM + (isTouch() ? 3 : 8), T.base.controls, textStyle(isTouch() ? 17 : 14, '#9a8fb8')).setOrigin(0.5, 0);
-    const total = KINDS.length * CARD_W + (KINDS.length - 1) * CARD_GAP;
-    KINDS.forEach((kind, i) => {
+    PAGES.forEach((kinds) => kinds.forEach((kind, i) => {
+      const total = kinds.length * CARD_W + (kinds.length - 1) * CARD_GAP;
       const x = w / 2 - total / 2 + CARD_W / 2 + i * (CARD_W + CARD_GAP);
       const c = this.add.container(x, h - CARD_H / 2 - 10);
       const g = this.add.graphics();
@@ -128,7 +135,10 @@ export class BaseHudScene extends Phaser.Scene {
       c.setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true });
       c.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.base.toggleSelect(kind); });
       this.cards.push({ kind, g, c });
-    });
+    }));
+    this.pageButton = this.add.text(w - 14, h - HUD_BOTTOM - 12, '', { ...textStyle(isTouch() ? 22 : 18), backgroundColor: '#4a2f66', padding: { x: 14, y: isTouch() ? 18 : 8 }, strokeThickness: 0 }).setOrigin(1);
+    this.pageButton.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0 && !this.base.inputLocked) this.base.flipPage(); });
+    this.buttons.set('page', this.pageButton);
 
     // Glutofen, Montagewerk und Bohrer: Knöpfe rechts oben, nur solange einer frei und noch nicht gebaut ist
     for (const kind of BOSS_KINDS) {
@@ -155,6 +165,9 @@ export class BaseHudScene extends Phaser.Scene {
     this.spendButton.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0 && !this.base.inputLocked) this.showSpend(true); });
     this.buttons.set('spend', this.spendButton);
     this.buildSpend(w, h);
+    this.lab = new LabPanel(this, this.base, (name, t) => this.buttons.set(name, t), (text, onYes) => this.ask(text, T.base.lab.yes, '#2e8b57', onYes));
+    this.trade = new TradePanel(this, this.base, (name, t) => this.buttons.set(name, t), (text, onYes) => this.ask(text, T.base.trade.yes, '#c0392b', onYes));
+    this.pick = new PickPanel(this, this.base, (name, t) => this.buttons.set(name, t));
     this.buildConfirm(w, h);
 
     const onStock = (s: Stock) => this.drawStock(s);
@@ -208,6 +221,12 @@ export class BaseHudScene extends Phaser.Scene {
       this.ask(T.base.buyTier.ask(T.base.gear[g], this.base.factory.tiers[g] + 1, this.base.forgePrice(g)!.cost), T.base.buyTier.yes, '#2e8b57', () => this.base.buyTier(g));
     };
     ev.on('askTier', onAskTier);
+    const onOpenLab = () => this.lab.show(true);
+    ev.on('openLab', onOpenLab);
+    const onOpenTrade = () => this.trade.show(true);
+    ev.on('openTrade', onOpenTrade);
+    const onOpenPick = (x: number, y: number) => this.pick.open(x, y);
+    ev.on('openPick', onOpenPick);
     this.events.once('shutdown', () => {
       ev.off('stock', onStock);
       ev.off('select', onSelect);
@@ -220,6 +239,9 @@ export class BaseHudScene extends Phaser.Scene {
       ev.off('askBoots', onAskBoots);
       ev.off('askRobot', onAskRobot);
       ev.off('askTier', onAskTier);
+      ev.off('openLab', onOpenLab);
+      ev.off('openTrade', onOpenTrade);
+      ev.off('openPick', onOpenPick);
     });
     this.drawStock(this.base.factory.stock);
   }
@@ -271,24 +293,31 @@ export class BaseHudScene extends Phaser.Scene {
     this.gearText.setY(this.gearBelow ? HUD_TOP + 10 : HUD_TOP / 2).setOrigin(0, this.gearBelow ? 0 : 0.5).setBackgroundColor(this.gearBelow ? '#1b1230e6' : '').setPadding(this.gearBelow ? { x: 10, y: 6 } : { x: 0, y: 0 });
     if (this.gearBelow) this.gearText.setX(this.powerText.visible ? this.powerText.x + this.powerText.width + 10 : 14);
     this.drawSpend();
+    this.lab.draw();
+    this.trade.draw();
+    this.pick.draw();
     if (left) tappable(left.setText(T.stars.button(pendingStars(host().prestige))), HUD_TOP);
     this.drawCards();
   }
 
   private drawCards() {
     const stock = this.base.factory.stock;
+    const page = this.base.page;
     for (const { kind, g, c } of this.cards) {
+      const shown = PAGES[page].includes(kind);
+      c.setVisible(shown);
+      if (!shown) continue;
       const on = this.base.selected === kind;
       const affordable = Object.entries(BUILD[kind].cost).every(([k, n]) => stock[k as StockItem] >= (n ?? 0));
       g.clear();
       g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-CARD_W / 2 - 3, -CARD_H / 2 - 3, CARD_W + 6, CARD_H + 6, 16);
       g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 14);
-      c.setAlpha(affordable ? 1 : 0.45);
+      c.setAlpha(affordable && !(isUnique(kind) && this.base.factory.has(kind)) ? 1 : 0.45);
     }
     this.drawDrills();
     this.drawTools();
-    const b = this.spendButton;
-    this.base.hudAreas.push(new Phaser.Geom.Rectangle(b.x, b.y, b.width, b.height));
+    tappable(this.pageButton.setText(T.base.page[page] + (isTouch() ? '' : T.base.pageKey)));
+    for (const b of [this.spendButton, this.pageButton]) this.base.hudAreas.push(b.getBounds());
   }
 
   /** Abreißen, Drehen und Fertig für den Finger (sonst Rechtsklick, R und Esc). */
@@ -443,7 +472,7 @@ export class BaseHudScene extends Phaser.Scene {
       this.spend.add([name, info, use]);
       return { row, name, info, use };
     });
-    const esc = () => { if (this.confirm.visible) this.showConfirm(false); else if (this.spend.visible) this.showSpend(false); };
+    const esc = () => { if (this.confirm.visible) this.showConfirm(false); else if (this.lab.visible) this.lab.show(false); else if (this.trade.visible) this.trade.show(false); else if (this.pick.visible) this.pick.show(false); else if (this.spend.visible) this.showSpend(false); };
     this.input.keyboard?.on('keydown-ESC', esc);
   }
 
@@ -516,7 +545,7 @@ export class BaseHudScene extends Phaser.Scene {
 
   private showConfirm(on: boolean) {
     this.confirm.setVisible(on);
-    this.base.inputLocked = on || this.spend.visible;
+    this.base.inputLocked = on || this.spend.visible || this.lab.visible || this.trade.visible || this.pick.visible;
     if (on) this.base.setSelected(null);
   }
 }

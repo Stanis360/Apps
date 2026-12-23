@@ -272,6 +272,15 @@ export function installTestHook(game: Phaser.Game) {
       coreViews() {
         return base().coreViews();
       },
+      /** Module, Steckplätze und gezeigte Seite der Bauleiste. */
+      lab() {
+        const f = host().factory;
+        return { modules: { ...f.modules }, slots: f.slots, fitted: [...f.fitted], page: base().page };
+      },
+      orders() {
+        const f = host().factory;
+        return { orders: f.orders.map((o) => ({ ...o })), delivered: f.delivered };
+      },
       hoverText() {
         return (sm.getScene('basehud') as BaseHudScene).hoverShown();
       },
