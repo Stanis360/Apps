@@ -13,6 +13,12 @@ global.himmelszuchtWege = [
     "farbe": "#6fd08c"
   },
   {
+    "mod": "zeitriss",
+    "art": "rohstoff",
+    "titel": "Zeitriss-Mine",
+    "farbe": "#7fd6ff"
+  },
+  {
     "mod": "klangkraftwerk",
     "art": "strom",
     "titel": "Klangkraftwerk",

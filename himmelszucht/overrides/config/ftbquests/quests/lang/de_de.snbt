@@ -11,6 +11,10 @@
 		"Eine eigene Stromquelle und Maschinen, die für dich arbeiten"
 	]
 	"chapter.15DC0D7E7A00C2C5.title": "Kapitel 2: Strom und Stahl"
+	"chapter.15F46731B70B9E67.chapter_subtitle": [
+		"Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt"
+	]
+	"chapter.15F46731B70B9E67.title": "Zeitriss-Mine"
 	"chapter.273614A337D42AA9.chapter_subtitle": [
 		"Vom ersten Baum zum ersten Diamanten"
 	]
@@ -85,6 +89,15 @@
 		"Jedes Wachstums-Upgrade macht den Planeten 25 % schneller. Bis zu acht passen in den Anker."
 	]
 	"quest.0163939E7DB9A683.title": "Es geht schneller"
+	"quest.017FFA56781706F9.quest_desc": [
+		"Vier Stämme in die Ecken, vier Bruchstein dazwischen, Holzkohle in die Mitte."
+		"Stell ihn mit &bfünf Blöcken Luft&r nach oben auf. Später wird der Riss höher als ein Haus."
+	]
+	"quest.017FFA56781706F9.title": "Ein Anker in der Zeit"
+	"quest.018B30BCA63DEA33.quest_desc": [
+		"Er öffnet den &bAnbeginn&r. Ab jetzt findest du auch antiken Schrott."
+	]
+	"quest.018B30BCA63DEA33.title": "Der Kristallrahmen"
 	"quest.019FCB7EEE88AE53.quest_desc": [
 		"Der zweite Stern darf auch mal nur schön sein. Und Eile gibt es obendrauf."
 	]
@@ -119,6 +132,10 @@
 		"Antiker Schrott steckt ab Stufe 4 in jedem Rohstoff-Weg. Endinseln bringen Enderperlen, Chorusfrüchte und Shulkerschalen."
 	]
 	"quest.0305BE1E03B04EA1.title": "Bis ans Ende"
+	"quest.039E190A02DE26E5.quest_desc": [
+		"Fünf Relikte, eines aus jeder Epoche ab der Eiszeit, dazu Zeitsplitter. Du wirst also noch einmal überall vorbeischauen."
+	]
+	"quest.039E190A02DE26E5.title": "Der Wendezünder"
 	"quest.039E93CDFCA26F8D.quest_desc": [
 		"Ziel mit der Harpune auf eine treibende Insel und klick rechts. Oder such dir im Menü der Winde unter &bHimmel&r eine aus."
 		"Nach etwa 40 Sekunden legt sie an."
@@ -256,6 +273,11 @@
 		"Himmelskristalle gibt es nur auf Himmelsinseln."
 	]
 	"quest.0B71E3B0FF482457.title": "Über den Wolken"
+	"quest.0C5F1D8B5369DC8B.quest_desc": [
+		"Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Allthemodium."
+		"Er braucht jetzt 21 Blöcke Platz nach oben."
+	]
+	"quest.0C5F1D8B5369DC8B.title": "Der Uhrwerksrahmen"
 	"quest.0C9C8C6F0FDB815B.quest_desc": [
 		"Strom und Erz hast du im Griff. Was fehlt, sind Leute, die etwas damit anfangen können."
 		"In Kapitel 3 zieht eine kleine Stadt ein."
@@ -338,6 +360,12 @@
 		"Du brauchst Netherquarz und Gold dafür."
 	]
 	"quest.10A48A58952599A7.title": "Kleine graue Zellen"
+	"quest.119F1DA9291CB4C1.quest_desc": [
+		"&bUrmeer&r: Osmium, Uran, Fluorit, Certusquarz, Himmelsstein, Diamant"
+		"&bKristallzeit&r: Amethyst, Diamant, Smaragd, Platin, Iridium, Endstein"
+		"&bAnbeginn&r: antiker Schrott, Platin, Iridium, ganz tief Allthemodium"
+	]
+	"quest.119F1DA9291CB4C1.title": "Spickzettel: Tiefe Zeiten"
 	"quest.11DD10E44E027935.quest_desc": [
 		"Dunkle Materie, ein Diamantblock, zwei Ghasttränen und das Uhrwerksherz. Danach 120.000 Masse, das geht am besten mit Metallblöcken."
 	]
@@ -373,10 +401,18 @@
 		"Fällst du von der Insel, landest du wieder oben. Das kostet drei Herzen, aber nie das Leben."
 	]
 	"quest.13A3AF1E3CCA6837.title": "So liest du dieses Buch"
+	"quest.14B708061EBE6131.quest_desc": [
+		"Es passiert jedem. 40 % der Beute bleiben dir, und nach 45 Sekunden geht es weiter. Deine Insel bleibt heil."
+	]
+	"quest.14B708061EBE6131.title": "Zu lange gewartet"
 	"quest.14CDA19FBE8CE271.quest_desc": [
 		"Platten sind Wegsteine zum Drauftreten. Der Splitter, der zu einer Platte gehört, gibt der anderen das Ziel."
 	]
 	"quest.14CDA19FBE8CE271.title": "Draufstellen und weg"
+	"quest.14D2E392C86DFBBF.quest_desc": [
+		"Sechs Epochen, sechs Relikte. Stell sie in Rahmen an die Wand, du hast es dir verdient."
+	]
+	"quest.14D2E392C86DFBBF.title": "Einmal durch die Zeit"
 	"quest.14FA82FFEB203051.quest_desc": [
 		"Der Glutaal mag Fleisch und Fisch, auch verrottetes. Er bringt Netherquarz, Glowstone und Magmablöcke, ganz ohne Nether."
 	]
@@ -393,6 +429,10 @@
 		"Die Erfahrung sammelt sich im Sockel. Jeder Klick auf XP gibt dir bis zu zehn Level."
 	]
 	"quest.163732675499C8ED.title": "Level zum Mitnehmen"
+	"quest.164B59A8055B90C3.quest_desc": [
+		"Noch einmal doppelte Ausbeute. Dahinter liegt die &bKristallzeit&r mit Platin, Iridium und Endstein."
+	]
+	"quest.164B59A8055B90C3.title": "Der Messingrahmen"
 	"quest.16607D6D3874E509.quest_desc": [
 		"Jeder Zwillingsspiegel macht alles noch einmal anderthalbmal so schnell. In jedem steckt ein Netherstern."
 	]
@@ -473,6 +513,10 @@
 		"Deutlich schneller. Ersetze die alten Laser nach und nach, sie stecken im Rezept."
 	]
 	"quest.193F9EC140785D31.title": "Bohrlaser Mk2"
+	"quest.198727BDB9603AF3.quest_desc": [
+		"Der Riss wird größer und bringt doppelt so viel. Ab jetzt liegen &bDiamant, Osmium und Uran&r in der Tiefe."
+	]
+	"quest.198727BDB9603AF3.title": "Der Steinrahmen"
 	"quest.19EED401216D2003.quest_desc": [
 		"Schneller, mehr Schimmer, weniger Strom. Mit einem Punkt von Flux Networks am Kern läuft alles viermal so schnell."
 	]
@@ -495,6 +539,10 @@
 		"Enderperlen, Amethyst und ein Smaragd. Der Stein bringt dich zu jedem Wegstein, den du schon besucht hast."
 	]
 	"quest.1ADD0A4C1E4815D3.title": "Ein Stein mit Fernweh"
+	"quest.1B18944743CA593F.quest_desc": [
+		"Das Urmeer ist doppelt so unruhig wie die Grünzeit. Ohne bessere Pfeiler wird es dort schnell eng."
+	]
+	"quest.1B18944743CA593F.title": "Stärkere Pfeiler"
 	"quest.1BD62F128C4C965F.quest_desc": [
 		"Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut."
 	]
@@ -704,6 +752,11 @@
 		"Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte verdoppelt den Ertrag."
 	]
 	"quest.27E35471207E2079.title": "Volle Ladung"
+	"quest.27F1688F9BBF4815.quest_desc": [
+		"Zünder in den Anker, Anbeginn wählen, mindestens &bTiefe 150&r erreichen und dann einmal absichtlich alles zusammenbrechen lassen."
+		"Du bekommst die fünffache Beute, vier &bEwige Augenblicke&r und für immer 25 % mehr."
+	]
+	"quest.27F1688F9BBF4815.title": "Zeitenwende"
 	"quest.281382652DFF94EF.quest_desc": [
 		"Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten zwei Metalle, die es sonst nirgends gibt."
 	]
@@ -776,6 +829,10 @@
 		"Ein Setzling, außen herum vier Kupferbarren oder vier Lapis. Klick damit auf das Laub eines Astes, und die ganze Krone färbt sich um."
 	]
 	"quest.2DD24ECC277CCA75.title": "Fremde Zweige"
+	"quest.2DD9EB47CB6A3C89.quest_desc": [
+		"Seit der Wende liegen im Anbeginn zwei Metalle, die es sonst nirgends gibt. Selten und sehr tief unten."
+	]
+	"quest.2DD9EB47CB6A3C89.title": "Was vorher nicht da war"
 	"quest.2E4B86475DAB4F17.quest_desc": [
 		"Mehr Wasser gibt wenige starke Blitze, mehr Wärme viele schwache. Zusammen bestimmen sie die Größe."
 		"Mast Mk1 fängt 20.000 FE pro Blitz und einen Blitz alle zwei Sekunden. Was darüber liegt, ist verloren."
@@ -806,6 +863,10 @@
 		"Ein bisschen Vorrat schadet nicht, mit Kupfer wird daraus später Bronze."
 	]
 	"quest.2FA59DF438FAC713.title": "Zinn"
+	"quest.300E22017A53AFBF.quest_desc": [
+		"Der Anbeginn ist fast fünfmal so unruhig wie die Grünzeit. Nimm alles mit, was den Riss beruhigt."
+	]
+	"quest.300E22017A53AFBF.title": "Vor allem anderen"
 	"quest.30D27E038CDE0455.quest_desc": [
 		"Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen."
 	]
@@ -846,6 +907,10 @@
 		"Ab jetzt gibt es zwei Metalle, die vorher nirgends zu finden waren."
 	]
 	"quest.3220DD71D9BEDBE3.title": "Alles auf Anfang"
+	"quest.32EE76BA0B43CF0F.quest_desc": [
+		"Bricht der Riss doch einmal zusammen, rettet jedes Netz 15 % mehr. Im Rezept steckt ein Relikt der Eiszeit."
+	]
+	"quest.32EE76BA0B43CF0F.title": "Fangnetz"
 	"quest.32F4A3CD53684BA5.quest_desc": [
 		"Weltenholz lässt sich verbauen wie jedes andere. Die Stadt nimmt es auch."
 	]
@@ -917,6 +982,11 @@
 		"Vier Glas um ein Stück Kohle. Damit klickst du auf einen Mob und nimmst nur seinen Schatten mit. Der Mob lebt weiter."
 	]
 	"quest.3689A2F26F313DF5.title": "Schattenglas"
+	"quest.372D7C3F503BCB7F.quest_desc": [
+		"Schleichen und Rechtsklick mit leerer Hand öffnet und sichert sofort, ganz ohne Menü."
+		"Ab 75 % Unruhe kommen schwache Monster heraus. Sie verschwinden, sobald der Riss zugeht."
+	]
+	"quest.372D7C3F503BCB7F.title": "Schneller Griff"
 	"quest.3743AEB2D5AB8F57.quest_desc": [
 		"Stromannahme mit Flux-Punkt, Laufwerk mit Speicherzelle, Terminal davor. Fluixkabel verbindet alles."
 	]
@@ -1036,6 +1106,10 @@
 		"Netherit und Diamantblöcke. Der Planet misst jetzt 15 Blöcke, darunter solltest du Platz gemacht haben."
 	]
 	"quest.40263FF7E6DDDB61.title": "Kernstufe 5"
+	"quest.406B9EC9EB5F551D.quest_desc": [
+		"Hier liegen Blei, Silber, Nickel, Aluminium und Lapis. Der Riss ist etwas unruhiger als vorher."
+	]
+	"quest.406B9EC9EB5F551D.title": "Die Eiszeit"
 	"quest.40707CF4066FD0AB.quest_desc": [
 		"Kupferfrüchte, Eisenfrüchte und ein Stamm vom Baum. Damit wächst er auf 500 Blöcke und bekommt einen dritten Ast."
 	]
@@ -1134,6 +1208,15 @@
 		"Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zur Nachbarinsel hat ihre Zeit hinter sich."
 	]
 	"quest.46DCDD7257478279.title": "Über den Abgrund"
+	"quest.474CFD81283D09E9.quest_desc": [
+		"{image:himmelszucht:textures/bild/zeitriss.png width:192 height:108 align:center}"
+		""
+		"Hinter dem &bZeitriss&r liegt eine alte Welt, und aus ihr fliegen Blöcke zu dir herüber. Je länger er offen steht, desto tiefer reicht er."
+		"Aber er wird auch immer unruhiger. Sicherst du zu spät, bricht er zusammen, und ein Teil der Beute ist weg."
+		"Der mutige Weg: noch ein bisschen warten oder lieber jetzt sichern?"
+	]
+	"quest.474CFD81283D09E9.quest_subtitle": "Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt"
+	"quest.474CFD81283D09E9.title": "Zeitriss-Mine"
 	"quest.4758B8BE4EB75CB5.quest_desc": [
 		"Trümmerwal, Sculkdrache und Abgrundglocke. Ab hier findest du auch antiken Schrott."
 		"Mach vor dem Hochziehen Platz. Der Sculkdrache ist länger als deine erste Insel."
@@ -1171,6 +1254,11 @@
 		"Zum Verzaubern, zum Färben und für die ersten Linsen."
 	]
 	"quest.490E729D5BFD5B1F.title": "Tiefes Blau"
+	"quest.494AAA44CEB0025B.quest_desc": [
+		"Eine &bZeitschleife&r nimmt deine nächste Ernte auf und wiederholt sie für immer, mit einem Viertel der Geschwindigkeit."
+		"Gleiche Schleifen legst du in der Werkbank übereinander, bis zu 16 Lagen."
+	]
+	"quest.494AAA44CEB0025B.title": "Immer wieder derselbe Tag"
 	"quest.49C3807D9C3388DB.quest_desc": [
 		"Mit ihr öffnet der Erntekorb die Früchte selbst. Heraus kommt nur noch der Inhalt."
 		"Willst du Früchte für Ringe sammeln, stell einen zweiten Korb ohne Presse auf."
@@ -1180,6 +1268,10 @@
 		"Mast Mk2 hält 500.000 FE pro Blitz aus. Zwei davon und dein Gewitter verpufft nicht mehr."
 	]
 	"quest.4A570C10568AD025.title": "Stärkere Masten"
+	"quest.4AD22E8B1F00B2BD.quest_desc": [
+		"Diamanten, Obsidian, Zeitsplitter und eine &bWinzlinse&r aus deiner Stadt. Vier davon, und auch die Kristallzeit gibt Ruhe."
+	]
+	"quest.4AD22E8B1F00B2BD.title": "Pfeiler mit Durchblick"
 	"quest.4B22298704FF476F.quest_desc": [
 		"Bett, Kisten, ein Fenster nach Westen. Was du herausschneidest, bleibt offen, bis du auf &bHeilen&r drückst."
 	]
@@ -1317,6 +1409,11 @@
 		"Singularität, Enderperlenstaub, Himmelssteinstaub und Lava. Aus einer werden zwei halbe."
 	]
 	"quest.51CFCBA8973E5249.title": "Zersplittert"
+	"quest.51E710EA7D1733F1.quest_desc": [
+		"Bis zu vier Zeitpfeiler im Umkreis von 12 Blöcken halten den Riss ruhig. Sie brauchen etwas Strom,"
+		"und den macht der Anker auch aus Kohle im Brennstoffplatz."
+	]
+	"quest.51E710EA7D1733F1.title": "Ruhe bitte"
 	"quest.5207040FC04595D5.quest_desc": [
 		"Der Anfang von Advanced AE. Sie braucht viel Strom und je nach Rezept Wasser oder Lava."
 	]
@@ -1352,10 +1449,18 @@
 		"Ein Setzling, ein Amethystsplitter und eine Frucht. Frostfrüchte geben blaues Zauberholz, Glutfrüchte rotes."
 	]
 	"quest.550FBDC77D44120B.title": "Setzlinge mit Eigenleben"
+	"quest.55F4EBCAC9000A0F.quest_desc": [
+		"Erze fallen wie mit einer Stufe Glück mehr. Fünf passen hinein."
+	]
+	"quest.55F4EBCAC9000A0F.title": "Glück gehabt"
 	"quest.56505BDBAAB2703D.quest_desc": [
 		"Auf den großen Endinseln liegt ein Schiff vor Anker."
 	]
 	"quest.56505BDBAAB2703D.title": "Am Ende angekommen"
+	"quest.566A8ABE9BD12ED3.quest_desc": [
+		"Alles glitzert, und nichts bleibt lange stehen. Zwei Relikte für den nächsten Rahmen."
+	]
+	"quest.566A8ABE9BD12ED3.title": "Die Kristallzeit"
 	"quest.5729F764ECF6E4EB.quest_desc": [
 		"Diamantblöcke und Amethyst um das alte Herz. Mit Diamanten im Kessel sind bis zu 290.000 FE pro Tick drin."
 		"Der Hurrikan ist breit. Prüf im Menü, ob deine Masten noch alles fangen."
@@ -1458,6 +1563,10 @@
 		"Fast jede Maschine von Industrial Foregoing braucht davon ein paar Stück."
 	]
 	"quest.5E971DD342C0E767.title": "Plastik"
+	"quest.5F1BA00F4934F38B.quest_desc": [
+		"Jeder löst ein Drittel der Zeitknoten für dich, drei lösen alle. Im Rezept steckt ein Relikt der Grünzeit."
+	]
+	"quest.5F1BA00F4934F38B.title": "Knotenfänger"
 	"quest.5F4EAC0FA8B02E6F.quest_desc": [
 		"Ein Ausbruch schleudert glühende Brocken in die Luft. Ein &bLavakelch&r fängt sie auf und macht Strom daraus."
 		"Im Menü steht, wie viele Kelche du für einen vollen Ausbruch brauchst."
@@ -1488,6 +1597,14 @@
 		"Ausbrüche kommen 15 % schneller. Der Strom bleibt gleich, aber der Berg wächst flotter."
 	]
 	"quest.6063F1E271864FC1.title": "Pusten hilft"
+	"quest.61087B3773A47B63.quest_desc": [
+		"25 % mehr Blöcke je Upgrade, acht passen in den Anker."
+	]
+	"quest.61087B3773A47B63.title": "Mehr Sog"
+	"quest.613BE177FE5D6C15.quest_desc": [
+		"Quarz, Gold, Redstone, Glowstone und Magmablöcke, ganz ohne Nether. Dieses Relikt brauchst du für den ersten Rahmen."
+	]
+	"quest.613BE177FE5D6C15.title": "Die Glutzeit"
 	"quest.62305936A839FA21.quest_desc": [
 		"Kohle ist keine Lösung auf Dauer. Hier oben gibt es etwas Besseres: Wetter."
 		"Der Sturmkessel lässt über sich eine Wolke wachsen. Er braucht &bWasser&r und &bWärme&r."
@@ -1525,10 +1642,26 @@
 		"Mit dem Messer bekommst du aus Gras Stroh."
 	]
 	"quest.63ADA8C0F5466B2B.title": "Scharf und praktisch"
+	"quest.63F7F78DCA7CF8A7.quest_desc": [
+		"Vor dem Riss leuchten Knoten auf. Klick sie an oder schieß sie ab: Der Riss wird ruhiger, und du bekommst &bZeitsplitter&r."
+		"Platzt einer, bebt es."
+	]
+	"quest.63F7F78DCA7CF8A7.title": "Zeitknoten"
 	"quest.646619AF29BA95E7.quest_desc": [
 		"Knochenmehl auf Moos macht noch mehr Moos, dazu Azaleen. Ein einziger Block reicht für den Anfang."
 	]
 	"quest.646619AF29BA95E7.title": "Alles so schön grün"
+	"quest.64E84F00C15B4C4B.quest_desc": [
+		"&bGrünzeit&r: Kohle, Kupfer, Eisen, Zinn, Zink, Sand, Lehm, tiefer auch Gold und Redstone, dazu Setzlinge und Samen"
+		"&bEiszeit&r: Blei, Silber, Nickel, Aluminium, Lapis, Eis"
+		"&bGlutzeit&r: Quarz, Gold, Redstone, Schwefel, Glowstone, Magmablöcke"
+	]
+	"quest.64E84F00C15B4C4B.title": "Spickzettel: Frühe Zeiten"
+	"quest.655564DA5D6789F5.quest_desc": [
+		"Rechtsklick öffnet das Menü, dort steht &bRiss öffnen&r. Aus der Grünzeit fliegen Kohle, Kupfer und Eisen herüber."
+		"Warte bis mindestens &bTiefe 25&r und drück auf &bErnte sichern&r, bevor die Unruhe 100 % erreicht. Erst dann gehört dir die Beute."
+	]
+	"quest.655564DA5D6789F5.title": "Der erste Blick zurück"
 	"quest.6556A03968D8955B.quest_desc": [
 		"Beim Spielen wachsen die Kristalle und bringen am Ende doppelt so viel. Ausgewachsen werfen sie &bKlangsplitter&r ab."
 		"Die sammeln sich im Klangherz. Ein Trichter darunter holt sie heraus."
@@ -1610,6 +1743,10 @@
 		"Unter &bSorten&r stehen alle Kreuzungen."
 	]
 	"quest.6A0503EC4BE03E97.title": "Gekreuzt"
+	"quest.6A46C778D4D624E5.quest_desc": [
+		"Eine kleine Öffnung kostet nichts. Weiter offen gibt es mehr Beute, mehr Tiefe und mehr Unruhe, und der Anker braucht &bStrom&r."
+	]
+	"quest.6A46C778D4D624E5.title": "Weit offen"
 	"quest.6A7ED208B562DBA9.quest_desc": [
 		"Hier drängt dich nichts. Such dir aus, was dir gefällt, die Reihen sind unabhängig voneinander."
 	]
@@ -1619,10 +1756,20 @@
 		"Ohne Masten schlagen die Blitze auf der Insel ein. Das tut weh, Blöcke gehen dabei aber nicht kaputt."
 	]
 	"quest.6A97B03CEF6FE949.title": "Fang den Blitz"
+	"quest.6AEA6A27C7E262A1.quest_desc": [
+		"Osmium, Uran, Certusquarz, Himmelsstein und Prismarin. Ab und zu treibt auch ein Schwamm vorbei."
+		"Der Rahmen braucht gleich zwei Relikte."
+	]
+	"quest.6AEA6A27C7E262A1.title": "Das Urmeer"
 	"quest.6B61F27487DFFAA7.quest_desc": [
 		"Größere Reichweite und ein Filter für das, was liegen bleiben soll."
 	]
 	"quest.6B61F27487DFFAA7.title": "Kommt alle her"
+	"quest.6B6CDA82EBD656F5.quest_desc": [
+		"Das &bUhrwerk&r öffnet und sichert von selbst. Im Menü stellst du ein, bei welcher Unruhe es zugreift."
+		"Bleib etwas unter 100, denn ein Beben bringt bis zu 12 % auf einmal. Eine Kiste am Anker füllt sich dann ohne dich."
+	]
+	"quest.6B6CDA82EBD656F5.title": "Es tickt von allein"
 	"quest.6B79DE8A9287398D.quest_desc": [
 		"Er schickt jede Zutat an die richtige Seite der Maschine. Damit entfällt die Hälfte deiner Rohre."
 	]
@@ -1830,6 +1977,11 @@
 		"Ab 50 Millionen Licht kannst du von vorn anfangen. Das Urlicht bleibt dir und macht alles für immer stärker."
 	]
 	"quest.7A3326F1B2DB4AE9.title": "Ein neuer Himmel"
+	"quest.7A6001F8F51830DD.quest_desc": [
+		"Ist der Tiefenbalken voll, also bei &bTiefe 100&r, bringt das Sichern ein Relikt mit. Es öffnet die nächste Epoche."
+		"Vorher lohnt sich ein Zeitpfeiler."
+	]
+	"quest.7A6001F8F51830DD.title": "Das Relikt der Grünzeit"
 	"quest.7ACC2E8EBEDD78E5.quest_desc": [
 		"Alles auf einmal im Gepäck. Danach weißt du, warum du dir Maschinen baust."
 	]
@@ -1928,6 +2080,7 @@
 	"task.005BFBAD847E6503.title": "Diesen Weg gehe ich"
 	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
 	"task.007734DF9780E42D.title": "Etwas entbrannt"
+	"task.03D720820DD4C7C5.title": "Diesen Weg gehe ich"
 	"task.04D6FC593B38E087.title": "Drei Sterne im Kreis verbunden"
 	"task.06E71F3DAAA69017.title": "Verstanden"
 	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
@@ -1937,6 +2090,7 @@
 	"task.10E2F7EBC61430BB.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.1178F150DBE90DD1.title": "Ein Leviathan aus der Urtiefe liegt am Platz"
 	"task.12419751189C9643.title": "Etwas aufgefrischt"
+	"task.1381E9F938251FA5.title": "Zwei Metalle, die ich nicht kannte"
 	"task.17AFBBE9F4438957.title": "Etwas zerlegt"
 	"task.19F792B7D8054F0D.title": "Erfahrung aus dem Sockel geholt"
 	"task.1B6D40F575843871.title": "Mein Weltenbaum steht"
@@ -1971,6 +2125,7 @@
 	"task.409F32C299E0074B.title": "Gemerkt"
 	"task.42F3544D8DC8CA5D.title": "Der Planet hat eine Sternfrucht bekommen"
 	"task.4471344E6288449F.title": "Ich richte mich ein"
+	"task.4508E79E292C9F4D.title": "Gemerkt"
 	"task.45106923AAF02CB3.title": "Über dem Sockel schwebt ein Mikroloch"
 	"task.46647C53F03A7E61.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.4E07323619D89F83.title": "Kommt aus dem Kapitel deines Wegs"
@@ -1980,11 +2135,13 @@
 	"task.5BA0F407D95ED1F9.title": "Gemerkt"
 	"task.5C77F0EA1C03A2F3.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.5CBCECFCD7CF8977.title": "Diesen Weg gehe ich"
+	"task.5EC4F66966417DF9.title": "Die Öffnung auf mehr als 25 % gestellt"
 	"task.5F9C1487A21AAD75.title": "Zur Stadt ausgebaut"
 	"task.61BE4A81B9252CB7.title": "Eine Farbe mit Köder angelockt"
 	"task.6232D3892809D693.title": "Ein Planet kreist um meine Sonne"
 	"task.64083742D40AB53B.title": "Die Stadt hat Strom"
 	"task.648A6231DED4D2FB.title": "Ein Schatten kreist um mein Loch"
+	"task.64D96EBDB9DEBB91.title": "Gemerkt"
 	"task.667B5D20B867F215.title": "Mit dem Drachen eine Insel erschaffen"
 	"task.67251D0B6A5B922D.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.68E92BAD0CD1E0BB.title": "Strom zu Schimmer verdichtet"
@@ -1993,6 +2150,7 @@
 	"task.6C8A656785836715.title": "Ich fliege"
 	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
 	"task.71DB33C831B0B735.title": "Gemerkt"
+	"task.739E6EF55C61F609.title": "Gemerkt"
 	"task.73A98B1952AA7539.title": "Ich habe eins übrig"
 	"task.749C0329AB365B77.title": "Eine Insel mit Köder angelockt"
 	"task.7505DBFBDD640FDF.title": "Kommt aus dem Kapitel deines Wegs"

@@ -7,6 +7,10 @@
     {
       "id": "miniplanet:star_remnant",
       "required": false
+    },
+    {
+      "id": "zeitriss:eternal_moment",
+      "required": false
     }
   ]
 }

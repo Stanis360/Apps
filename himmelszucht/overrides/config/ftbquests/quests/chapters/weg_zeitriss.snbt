@@ -1,0 +1,1216 @@
+{
+	autofocus_id: "017FFA56781706F9"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "weg_zeitriss"
+	group: "77CCFADFD5909293"
+	icon: {
+		id: "zeitriss:anchor"
+	}
+	id: "15F46731B70B9E67"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "017FFA56781706F9"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5BC369961BA92A13"
+					item: {
+						count: 1
+						id: "zeitriss:anchor"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "74C87797FEF631C1"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6133649259F56085"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"474CFD81283D09E9"
+			]
+			hide_until_deps_complete: true
+		}
+		{
+			id: "655564DA5D6789F5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "zeitriss:first_harvest"
+					criterion: ""
+					id: "77722E0E65F26281"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "290A8D8BD14E1C55"
+					item: {
+						count: 1
+						id: "minecraft:stone_sword"
+					}
+					type: "item"
+				}
+				{
+					id: "72E525EDEAE02E7D"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					auto: "invisible"
+					id: "798109AEBC2496DF"
+					stage: "himmelszucht_roh1"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"017FFA56781706F9"
+			]
+			icon: {
+				id: "minecraft:clock"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "372D7C3F503BCB7F"
+			shape: "gear"
+			size: 1.0d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "739E6EF55C61F609"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7A3BEC49EED52521"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"655564DA5D6789F5"
+			]
+			icon: {
+				id: "minecraft:lever"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "63F7F78DCA7CF8A7"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2B27FEC85EBE2565"
+					item: {
+						count: 1
+						id: "zeitriss:time_shard"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "0C37AEF911833925"
+					item: {
+						count: 1
+						id: "minecraft:arrow"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7F7A7ADC17D0DB1B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"655564DA5D6789F5"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "14B708061EBE6131"
+			shape: "diamond"
+			size: 1.25d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "zeitriss:collapse"
+					criterion: ""
+					id: "11B9F164D205BBCD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "42E4F893CDE72A93"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "618310F8FC08B93B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"655564DA5D6789F5"
+			]
+			icon: {
+				id: "minecraft:cracked_stone_bricks"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "51E710EA7D1733F1"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "7A88760737308C93"
+					item: {
+						count: 1
+						id: "zeitriss:stabilizer_mk1"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "676E33D7E1357B7D"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 6
+				}
+				{
+					id: "6184B356DE072789"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"63F7F78DCA7CF8A7"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7A6001F8F51830DD"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "599C2C6413A8414F"
+					item: {
+						count: 1
+						id: "zeitriss:relic_green"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1CB4F640AE9970BB"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5FF117F5758BEC2F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"63F7F78DCA7CF8A7"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "406B9EC9EB5F551D"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "794E3A8DF959E85F"
+					item: {
+						count: 1
+						id: "zeitriss:relic_ice"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1965D756D15061E7"
+					item: {
+						count: 1
+						id: "minecraft:packed_ice"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "22F0D1CB304355D5"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"7A6001F8F51830DD"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "613BE177FE5D6C15"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "060DF6FCE7DAB989"
+					item: {
+						count: 1
+						id: "zeitriss:relic_ember"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5C65F781657975F9"
+					item: {
+						count: 1
+						id: "minecraft:magma_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "2D789C2F8A461AEF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"406B9EC9EB5F551D"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6B6CDA82EBD656F5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "7FE0598C1456A0AF"
+					item: {
+						count: 1
+						id: "zeitriss:clockwork"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "52489E8CD0CC2B43"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+				}
+				{
+					id: "3CD98A0E2CC3EFCD"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "68A6E71CC5F41171"
+					type: "xp"
+					xp: 50
+				}
+				{
+					auto: "invisible"
+					id: "06209DE815B7EAC3"
+					stage: "himmelszucht_auto"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"613BE177FE5D6C15"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "198727BDB9603AF3"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2B03939071119487"
+					item: {
+						count: 1
+						id: "zeitriss:frame_tier_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5FB5AFBDA7983761"
+					item: {
+						count: 1
+						id: "minecraft:coal_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "72B0CFDF4BA4CFBF"
+					type: "xp"
+					xp: 60
+				}
+				{
+					auto: "invisible"
+					id: "707D033A7B7D4383"
+					stage: "himmelszucht_roh2"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"613BE177FE5D6C15"
+				"2E9EB975354D1C79"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "61087B3773A47B63"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "14CB1775A4A78AA1"
+					item: {
+						count: 1
+						id: "zeitriss:pull_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "703FFF690168DC2D"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "093AB0A64CADE849"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"198727BDB9603AF3"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6A46C778D4D624E5"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "5EC4F66966417DF9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "66B7EBF8F374BFA7"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "4BA572FDA5939CC5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"61087B3773A47B63"
+				"319F327C781CE7EB"
+			]
+			icon: {
+				id: "minecraft:oak_door"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "32EE76BA0B43CF0F"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "391BE095B505D37D"
+					item: {
+						count: 1
+						id: "zeitriss:net_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "55794DE42A4F59C3"
+					item: {
+						count: 1
+						id: "minecraft:chain"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "51F7A26D60F800DF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"6A46C778D4D624E5"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6AEA6A27C7E262A1"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "176AA00938A726F3"
+					item: {
+						count: 1
+						id: "zeitriss:relic_sea"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "17D89B66AF15B9DB"
+					item: {
+						count: 1
+						id: "minecraft:prismarine"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "652F2976E118E1FB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"198727BDB9603AF3"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "1B18944743CA593F"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "198C987087DF9A99"
+					item: {
+						count: 1
+						id: "zeitriss:stabilizer_mk2"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "09AE55E199AFBFC1"
+					item: {
+						count: 1
+						id: "zeitriss:time_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "450DC490FBC4972F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"198727BDB9603AF3"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "164B59A8055B90C3"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "31974A0AE4E366CD"
+					item: {
+						count: 1
+						id: "zeitriss:frame_tier_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "48CB6C8166A79061"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "394528632DA9B9E3"
+					type: "xp"
+					xp: 150
+				}
+				{
+					auto: "invisible"
+					id: "64FF611543073D05"
+					stage: "himmelszucht_roh3"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"6AEA6A27C7E262A1"
+				"6E1D30B4EBE116B7"
+				"012F33D45E0FF8B7"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5F1BA00F4934F38B"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "3B1967F1C588ACF5"
+					item: {
+						count: 1
+						id: "zeitriss:catcher_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5381DC92DBDEDEDD"
+					item: {
+						count: 1
+						id: "zeitriss:time_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2FCCA7BD0CC260AD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"164B59A8055B90C3"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "55F4EBCAC9000A0F"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "02D1B86DAB59A34F"
+					item: {
+						count: 1
+						id: "zeitriss:fortune_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7CC4943B60D7FB4F"
+					item: {
+						count: 1
+						id: "minecraft:lapis_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6316D908551C2E91"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5F1BA00F4934F38B"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4AD22E8B1F00B2BD"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7AE7A2EB9344E963"
+					item: {
+						count: 1
+						id: "zeitriss:stabilizer_mk3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2FDBCDCFCED21F75"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "562D552BECA18827"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"164B59A8055B90C3"
+				"1B18944743CA593F"
+				"7821CC166878CEF3"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "566A8ABE9BD12ED3"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "492FAFF81E8A400D"
+					item: {
+						count: 1
+						id: "zeitriss:relic_crystal"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6987A5C2261C019F"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "0985D5F205E9920D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"164B59A8055B90C3"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "018B30BCA63DEA33"
+			shape: "hexagon"
+			size: 2.0d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "389353F956145CFD"
+					item: {
+						count: 1
+						id: "zeitriss:frame_tier_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "019D49CA17A22A3F"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "3BE0A22CD50CC5D7"
+					type: "xp"
+					xp: 200
+				}
+				{
+					auto: "invisible"
+					id: "35C0F7E559CB651D"
+					stage: "himmelszucht_roh4"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"4AD22E8B1F00B2BD"
+				"566A8ABE9BD12ED3"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "494AAA44CEB0025B"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "zeitriss:loop"
+					criterion: ""
+					id: "7C544A14FEF37FCD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3190646DF7928A35"
+					item: {
+						count: 1
+						id: "zeitriss:loop_spool"
+					}
+					type: "item"
+				}
+				{
+					id: "7F288BB45CCE2827"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"018B30BCA63DEA33"
+			]
+			icon: {
+				id: "zeitriss:loop_spool"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "300E22017A53AFBF"
+			shape: "square"
+			size: 1.25d
+			x: 22.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "453AB3CC748F7AB5"
+					item: {
+						count: 1
+						id: "zeitriss:relic_origin"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "3FE21EE05C8B5803"
+					item: {
+						count: 1
+						id: "zeitriss:time_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "30AF553CDB5668F5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"018B30BCA63DEA33"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "0C5F1D8B5369DC8B"
+			shape: "hexagon"
+			size: 2.0d
+			x: 22.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "41D8C871FBE2E2B9"
+					item: {
+						count: 1
+						id: "zeitriss:frame_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7EC7B6CF2E365247"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6BC9052F2C4EB18B"
+					type: "xp"
+					xp: 300
+				}
+				{
+					auto: "invisible"
+					id: "2A1CAA89994C937F"
+					stage: "himmelszucht_roh5"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"300E22017A53AFBF"
+				"1CF3BD28C312E333"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "039E190A02DE26E5"
+			shape: "square"
+			size: 1.25d
+			x: 24.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "70E36A2B52132B9B"
+					item: {
+						count: 1
+						id: "zeitriss:turning_igniter"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "61F712034F5C6207"
+					item: {
+						count: 1
+						id: "minecraft:totem_of_undying"
+					}
+					type: "item"
+				}
+				{
+					id: "17ECDF22A8EF030B"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"0C5F1D8B5369DC8B"
+				"0DF45A37E7DA48B1"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "27F1688F9BBF4815"
+			shape: "hexagon"
+			size: 2.0d
+			x: 26.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3CE0D5D7591930E3"
+					item: {
+						count: 1
+						id: "zeitriss:eternal_moment"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "543A1F3637E1C2F1"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "0675602ED679039D"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					auto: "invisible"
+					id: "1BB404F86DBC9A63"
+					stage: "himmelszucht_stern"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"039E190A02DE26E5"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2DD9EB47CB6A3C89"
+			shape: "square"
+			size: 1.25d
+			x: 28.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1381E9F938251FA5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0CF43220389A3FA5"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "75B5C7FA57099063"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"27F1688F9BBF4815"
+			]
+			icon: {
+				id: "zeitriss:eternal_moment"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "14D2E392C86DFBBF"
+			shape: "diamond"
+			size: 1.25d
+			x: 24.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "zeitriss:all_epochs"
+					criterion: ""
+					id: "0809A3A4FD10D107"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3DA4509D98910D47"
+					item: {
+						count: 1
+						id: "minecraft:item_frame"
+					}
+					type: "item"
+					count: 6
+				}
+				{
+					id: "4A97B05D6910DAF5"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"0C5F1D8B5369DC8B"
+			]
+			icon: {
+				id: "minecraft:recovery_compass"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "64E84F00C15B4C4B"
+			shape: "gear"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "64D96EBDB9DEBB91"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "283196EB14004079"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"7A6001F8F51830DD"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "119F1DA9291CB4C1"
+			shape: "gear"
+			size: 1.0d
+			x: 16.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "4508E79E292C9F4D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2A346A6C36C45BB3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"164B59A8055B90C3"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+	]
+}

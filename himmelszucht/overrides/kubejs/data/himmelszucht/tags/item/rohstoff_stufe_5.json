@@ -7,6 +7,10 @@
     {
       "id": "miniplanet:core_tier_5",
       "required": false
+    },
+    {
+      "id": "zeitriss:frame_tier_5",
+      "required": false
     }
   ]
 }

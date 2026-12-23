@@ -207,7 +207,7 @@
 			shape: "octagon"
 			size: 1.75d
 			x: 10.0d
-			y: -0.5d
+			y: -1.0d
 			tasks: [
 				{
 					id: "26E707BA5C621DD9"
@@ -238,7 +238,7 @@
 			shape: "octagon"
 			size: 1.75d
 			x: 10.0d
-			y: 0.5d
+			y: 0.0d
 			tasks: [
 				{
 					id: "364A13A14671833B"
@@ -261,6 +261,37 @@
 			]
 			icon: {
 				id: "miniplanet:anchor"
+			}
+			optional: true
+		}
+		{
+			id: "474CFD81283D09E9"
+			shape: "octagon"
+			size: 1.75d
+			x: 10.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "03D720820DD4C7C5"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "760C1AD3E89054CB"
+					item: {
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"4F3466948D06DD1F"
+			]
+			icon: {
+				id: "zeitriss:anchor"
 			}
 			optional: true
 		}
@@ -332,6 +363,7 @@
 			dependencies: [
 				"37E8B8ABAA2593D1"
 				"32000BC2BA511223"
+				"474CFD81283D09E9"
 			]
 			dependency_requirement: "one_completed"
 			icon: {

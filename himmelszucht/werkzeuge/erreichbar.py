@@ -129,8 +129,9 @@ def erze(weg, ordner, tags):
             dateien += [json.loads(z.read(n)) for n in z.namelist() if re.search(rf"^data/[^/]+/{pfad}/.*json$", n)]
     stufen = {}
     for datei in dateien:
-        for erz in datei["ores"]:
-            for block in erz["blocks"]:
+        for erz in datei.get("ores") or datei["entries"]:
+            ab = max(erz.get("min_tier", 1), datei.get("min_tier", 1))
+            for block in erz.get("blocks", []) + erz.get("items", []):
                 if block.startswith("#"):
                     funde = {i for i in tags.get(block[1:], [])}
                     stoff = block.rsplit("/", 1)[-1]
@@ -141,7 +142,7 @@ def erze(weg, ordner, tags):
                     if block.endswith("_ore"):
                         stoff = block.split(":")[1].removesuffix("_ore").removeprefix("nether_")
                         funde |= {f"{M}raw_{stoff}", M + stoff, {"lapis": M + "lapis_lazuli"}.get(stoff, M + stoff)}
-                stufen.setdefault(erz["min_tier"], set()).update(funde)
+                stufen.setdefault(ab, set()).update(funde)
     return stufen
 
 
