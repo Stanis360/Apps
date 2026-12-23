@@ -114,6 +114,7 @@ Zehn kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 - Boden, Wasser und Lava zeichnet ein Shader (`src/render/ground.ts`) aus der Höhenkarte. Ohne Grafikkarte oder auf zu langsamen Rechnern springt das Spiel von selbst auf den gemalten Boden (`terrain.ts`, `water.ts`) zurück. `?boden=shader` erzwingt den Shader.
 - Alles andere wird einmal gezeichnet und gemerkt (`sprites.ts`). Kontur, Licht und Schatten kommen für alle Bilder aus derselben Funktion. Zierde am Boden: `decor.ts`.
+- Wo man oft läuft, entstehen Trampelpfade, und um jedes Bauwerk ist der Boden abgetreten (`worn.ts`). Das steigende Meer spült beides fort.
 
 ## Erfolge und Aussehen
 

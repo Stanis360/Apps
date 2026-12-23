@@ -69,6 +69,15 @@ Baupläne und ein Teil der Ausrüstung bleiben. Wer stirbt, beginnt die aktuelle
 - **Belohnung:** drei neue Erfolge mit Hoteluniform, Leuchtturmhut und Regenbogenfeuer.
 - Auswahl, Zahlen und Texte sind Vorschläge von Claude, noch ohne Rückmeldung.
 
+## Nachtschicht, zweiter Teil (Auftrag von Stanis: „mach weiter bis 6 uhr hauptfokus gameplay und grafik“, Auswahl von Claude)
+Alles hier ist gebaut und getestet, aber noch ohne Rückmeldung von Stanis. Bedienung und Zahlen stehen in `letzte-flut/README.md`.
+- **Kampf:** Bosse mit Wutphase und Kino-Auftritt, knappes Ausweichen, Stoß aus der Rolle, Arschbombe, Serien, Knallnüsse, Kokoskanone, Kugelfisch zum Zurückschlagen, Nervensägen, Strandball, Krabbentaxi.
+- **Tagsüber:** Angeln, Surfen, Tauchen an drei Orten, Schatzkarte, Fotosafari, Möwe Kevin, Animationsprogramm, Werkzeug verbessern, Grillteller. Der Reiseführer im Menü erklärt alles.
+- **Belohnung:** 22 Souvenirs zur Wahl nach jeder Nacht, Nachtbewertung mit bis zu drei Sternen, Bonusheft mit dauerhaften kleinen Vorteilen, 40 Erfolge.
+- **Mehr Inhalt:** Pilzinsel als Geheimtipp nach der Story, selbst gesteuerte Überfahrt mit Klaus, dem Kraken, zehn Missionen in je drei Stufen, Wetter und Abendprogramm.
+- **Grafik:** Baumsorten je Insel, nahtlose Zäune und Mauern, Licht und Schatten am Feuer, Trampelpfade, Weihnachtsschmuck vom 20. bis 27. Dezember.
+- **Regel dabei:** Nichts davon ist Pflicht. Wer nur sammelt, baut und kämpft, kommt genauso ans Festland. Der Endlos-Urlaub bleibt bis zum Ende der Story gesperrt.
+
 ## Wege, es zu bauen
 1. **Canvas 2D mit TypeScript, ohne Spiele-Engine (gewählt, Vorschlag):** kleine Datei, startet sofort, Wasser und Licht frei gestaltbar.
 2. Phaser wie bei Tiefenkolonie: mehr fertige Bausteine, die dieses Spiel aber kaum braucht.

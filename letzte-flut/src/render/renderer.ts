@@ -1,5 +1,6 @@
 import { TAXI } from '../logic/taxi';
 import { drawBall } from './ball';
+import { Worn } from './worn';
 import { drawTaxi } from './taxi';
 import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, PEST, SPLASH, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
@@ -109,6 +110,7 @@ export class Renderer {
     this.bits = [];
     this.labels = [];
     this.scorch = [];
+    this.worn = new Worn(world.island.def.look, (x, y) => heightAt(world.island.heights, x, y));
     this.bolts = [];
     this.fallen = [];
     this.flash = 0;
@@ -553,6 +555,7 @@ export class Renderer {
   focus: { x: number; y: number } | null = null;
   private honked = -9;
   private ballTurn = 0.4;
+  private worn: Worn | null = null;
   stage = 0;
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
     this.watchSpeed(dt);
@@ -595,6 +598,8 @@ export class Renderer {
     if (sky === 'clear' && !clock.night && def.look !== 'volcano') cloudShadows(c, now, view, X, Y, u, Math.min(1, force * 2));
     if (wet && !this.calm) rainRings(c, now, view, X, Y, u, force * (sky === 'storm' ? 1.4 : 1));
 
+    if (p.moving && !g.ride && this.worn) this.worn.tread(p.x, p.y, dt, sea);
+    this.worn?.draw(c, g.buildings, view, X, Y, u, sea);
     this.scorch = this.scorch.filter((s) => (s.life -= dt) > 0);
     for (const s of this.scorch) {
       const k = Math.min(1, s.life / 3);
