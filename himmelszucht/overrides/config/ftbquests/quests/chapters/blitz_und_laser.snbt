@@ -43,7 +43,7 @@
 			shape: "octagon"
 			size: 1.75d
 			x: 2.0d
-			y: -1.0d
+			y: -1.25d
 			tasks: [
 				{
 					id: "6A7EE48D0C148D6B"
@@ -105,7 +105,7 @@
 			shape: "octagon"
 			size: 1.75d
 			x: 2.0d
-			y: 1.0d
+			y: 1.25d
 			tasks: [
 				{
 					id: "005BFBAD847E6503"

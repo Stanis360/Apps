@@ -100,11 +100,11 @@ def kapitel(Kapitel):
         """, "kochtopf", ["minecraft:honey_bottle", ("minecraft:sweet_berries", 4), 40], "probe")
 
     # --- Rohstoffe --------------------------------------------------------
-    q("sand", "Sand", 10, -2, [("minecraft:sand", 16)], """
+    q("sand", "Sand", 10, -2.75, [("minecraft:sand", 16)], """
         Strand gibt es hier oben keinen. Sand kommt wie alles andere von deinem Rohstoff-Weg.
         Kies machst du auch aus Bruchstein.
         """, "roh1", [("minecraft:sand", 32), 15])
-    q("glas", "Durchblick", 10, -3, [("minecraft:glass", 16)], """
+    q("glas", "Durchblick", 10, -4, [("minecraft:glass", 16)], """
         Sand in den Ofen. Glas steckt später in fast jeder Maschine.
         """, "sand", [("minecraft:glass_pane", 16), 10])
     q("ton", "Weich und grau", 12, -2, [("minecraft:clay_ball", 16)], """

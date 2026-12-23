@@ -16,7 +16,7 @@ Auf einem eigenen Server muss in `server.properties` die Zeile `allow-flight=tru
 
 | | Wege |
 |---|---|
-| **Rohstoffe** | Leviathan-Angeln, Mini-Planet |
+| **Rohstoffe** | Leviathan-Angeln, Mini-Planet, Zeitriss-Mine |
 | **Strom** | Klangkraftwerk, Sturmzucht, Vulkanzucht |
 
 Im Questbuch hakst du einen Weg ab, dann erscheint sein eigenes Kapitel. Jede Kombination führt bis ans Ende, und ein zweiter Weg geht jederzeit. Wer sich nicht entscheiden mag, klickt mit dem Himmelswürfel rechts.
@@ -27,7 +27,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 
 | Kapitel | Inhalt | Quests |
 |---|---|---|
-| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 43 |
+| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 44 |
 | 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, LaserIO, Mekanism | 39 |
 | 3. Die kleine Stadt | Stadt im Glas, AE2, Extended AE, Industrial Foregoing | 44 |
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 37 |
@@ -35,6 +35,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 27 |
 | Leviathan-Angeln | Rohstoff-Weg: Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen | 33 |
 | Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 33 |
+| Zeitriss-Mine | Rohstoff-Weg: Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt | 31 |
 | Klangkraftwerk | Strom-Weg: Schreib ein Lied, und Kristalle machen daraus Strom | 23 |
 | Sturmzucht | Strom-Weg: Züchte ein Gewitter und fang seine Blitze | 16 |
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |

@@ -207,7 +207,7 @@
 			shape: "octagon"
 			size: 1.75d
 			x: 10.0d
-			y: -1.0d
+			y: -1.25d
 			tasks: [
 				{
 					id: "26E707BA5C621DD9"
@@ -269,7 +269,7 @@
 			shape: "octagon"
 			size: 1.75d
 			x: 10.0d
-			y: 1.0d
+			y: 1.25d
 			tasks: [
 				{
 					id: "03D720820DD4C7C5"
@@ -1111,7 +1111,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 10.0d
-			y: -2.0d
+			y: -2.75d
 			tasks: [
 				{
 					id: "7B67184F47CEB893"
@@ -1149,7 +1149,7 @@
 			shape: "circle"
 			size: 1.0d
 			x: 10.0d
-			y: -3.0d
+			y: -4.0d
 			tasks: [
 				{
 					id: "02078C47FF946DF5"

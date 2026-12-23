@@ -49,7 +49,7 @@ class Kapitel:
                    "minecraft:compass")
         wege = [w for w in lade_wege() if w["art"] == art]
         for nr, weg in enumerate(wege):
-            self.quest(f"weg_{weg['name']}", weg["titel"], x + 2, y + nr - (len(wege) - 1) / 2,
+            self.quest(f"weg_{weg['name']}", weg["titel"], x + 2, y + 1.25 * (nr - (len(wege) - 1) / 2),
                        [("haken", "Diesen Weg gehe ich")], weg["text"], nach, weg.get("lohn", ()), "wahl",
                        weg["symbol"], unter=weg["unter"], bild=weg["name"])
 
