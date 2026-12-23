@@ -10,6 +10,8 @@ export interface Karte {
   system: number;
   /** Gletscherspalten oder Lavaflüsse als Linienzüge. */
   wege: Punkt[][];
+  /** Dieselben Linien weich gerundet, nur zum Zeichnen. Gebaut wird weiter nach den eckigen, damit alte Fabriken gültig bleiben. */
+  lauf: Punkt[][];
   kapsel: Punkt;
   erz(x: number, y: number): Rohstoff | undefined;
   /** Abstand der Feldmitte zur nächsten Spalte oder zum nächsten Lavafluss. */
@@ -40,6 +42,24 @@ function zurStrecke(px: number, py: number, [ax, ay]: Punkt, [bx, by]: Punkt): n
   const dx = bx - ax, dy = by - ay;
   const t = Math.min(1, Math.max(0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1)));
   return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+
+/** Zieht Knicke rund und lässt das Flussbett dafür sanft schlängeln. */
+function runde(w: Punkt[]): Punkt[] {
+  const n = w.length, an = (i: number): Punkt => {
+    // Über die Enden hinaus gerade weiter, sonst zöge das Glätten den Fluss vom Kartenrand weg.
+    if (i < 0) return [2 * w[0][0] - w[Math.min(-i, n - 1)][0], 2 * w[0][1] - w[Math.min(-i, n - 1)][1]];
+    if (i >= n) { const m = Math.max(0, 2 * (n - 1) - i); return [2 * w[n - 1][0] - w[m][0], 2 * w[n - 1][1] - w[m][1]]; }
+    return w[i];
+  };
+  const aus: Punkt[] = [], fein = 5;
+  for (let k = 0; k <= (n - 1) * fein; k++) {
+    const t = k / fein;
+    let g = 0, x = 0, y = 0;
+    for (let i = Math.floor(t) - 4; i <= Math.ceil(t) + 4; i++) { const q = Math.exp(-(((i - t) / 1.15) ** 2)), [a, b] = an(i); g += q; x += a * q; y += b * q; }
+    aus.push([x / g, y / g]);
+  }
+  return aus;
 }
 
 export function ladeKarte(id: PlanetId, system = 1): Karte {
@@ -76,7 +96,7 @@ export function ladeKarte(id: PlanetId, system = 1): Karte {
       abstaende[feld(x, y)] = d;
     }
   return {
-    id, system, wege, kapsel: dreheFeld(id, 23, 19, 2, system),
+    id, system, wege, lauf: wege.map(runde), kapsel: dreheFeld(id, 23, 19, 2, system),
     erz: (x, y) => (drin(x, y) ? erze.get(feld(x, y)) : undefined),
     abstand: (x, y) => abstaende[feld(x, y)],
   };

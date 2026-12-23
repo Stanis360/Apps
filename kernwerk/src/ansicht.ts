@@ -83,6 +83,21 @@ export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vors
 /** Staub beim Bauen, Abreißen und Einschlagen. */
 interface Wolke { x: number; y: number; r: number; seit: number; farbe?: string }
 
+const fugen: Record<number, HTMLCanvasElement> = {};
+/** Weicher Schatten, in dem ein Gebäude von s mal s Feldern steht, mit einem halben Feld Rand. */
+function fuge(s: number): HTMLCanvasElement {
+  if (fugen[s]) return fugen[s];
+  const D = 48, w = (s + 1) * D, c = Object.assign(document.createElement('canvas'), { width: w, height: w }), y = c.getContext('2d')!, d = y.createImageData(w, w);
+  for (let j = 0; j < w; j++) for (let i = 0; i < w; i++) {
+    const weg = (p: number) => Math.max(0, Math.abs((p + 0.5) / D - (s + 1) / 2) - s / 2 + 0.08), t = Math.max(0, 1 - Math.hypot(weg(i), weg(j)) / 0.42), k = (j * w + i) * 4;
+    d.data[k] = 20; d.data[k + 1] = 8; d.data[k + 2] = 34;
+    // Etwas Rauschen verhindert sichtbare Stufen im Verlauf.
+    d.data[k + 3] = Math.max(0, 118 * t * t * (3 - 2 * t) * (0.6 + 0.4 * t) + (t > 0 ? Math.random() - 0.5 : 0) * 2);
+  }
+  y.putImageData(d, 0, 0);
+  return (fugen[s] = c);
+}
+
 export class Ansicht {
   private wolken: Wolke[] = [];
   /** Frisch gebaute Gebäude wachsen kurz aus dem Boden. */
@@ -299,7 +314,10 @@ export class Ansicht {
     x.stroke();
   }
 
-  private get sonne(): number { return klemme(Math.tan(klemme((this.f.tageszeit - 0.5) * TAU * 0.55, -1.1, 1.1)), -1.5, 1.5); }
+  private get sonne(): number {
+    // Die Bilder sind von links oben beleuchtet. Darum fällt jeder Schatten nach rechts und wird nur kürzer und länger.
+    return 0.75 + 0.42 * klemme(Math.tan(klemme((this.f.tageszeit - 0.5) * TAU * 0.55, -1.1, 1.1)), -1.5, 1.5);
+  }
 
   private static feinheit = 1;
   private static takte = 0;
@@ -344,15 +362,10 @@ export class Ansicht {
 
   /** Dunkle Fuge rund um jedes Gebäude und ein Schatten, der mit der Sonne wandert. */
   private schatten(x: Stift, haeuser: Gebaeude[]) {
-    for (let i = 0; i < 9; i++) {
-      const r = 0.24 * (1 - i / 9) ** 1.4 + 0.01;
-      x.fillStyle = `rgba(20,8,34,${0.018 + i * 0.004})`;
-      x.beginPath();
-      for (const g of haeuser) {
-        const s = GEBAEUDE[g.typ].groesse;
-        if (SCHMAL.has(g.typ)) { x.moveTo(g.x + 0.5, g.y + 0.8); x.ellipse(g.x + 0.5, g.y + 0.8, 0.2 + r * 0.7, 0.13 + r * 0.5, 0, 0, TAU); } else x.roundRect(g.x - r, g.y - r + 0.06, s + 2 * r, s + 2 * r, 0.16);
-      }
-      x.fill();
+    for (const g of haeuser) {
+      const s = GEBAEUDE[g.typ].groesse;
+      if (SCHMAL.has(g.typ)) x.drawImage(fuge(1), g.x - 0.05, g.y + 0.35, 1.1, 0.9);
+      else x.drawImage(fuge(s), g.x - 0.5, g.y - 0.44, s + 1, s + 1);
     }
     const sx = this.sonne, k = this.kamera, b = innerWidth / FELD / k.zoom, hb = innerHeight / FELD / k.zoom, bild = this.schattenbild, y = bild.getContext('2d')!;
     const B = Math.ceil(innerWidth / 2), H = Math.ceil(innerHeight / 2), je = B / b;
@@ -436,7 +449,8 @@ export class Ansicht {
       y.globalAlpha = 1; y.globalCompositeOperation = 'destination-out';
       maleHaus(y, name, g.uhr, je);
       if (!g.arbeitet && g.typ !== 'kapsel') continue;
-      y.globalAlpha = 0.9 + 0.1 * Math.sin(g.uhr * 5 + g.x * 3 + g.y);
+      // Die Kessel des Tiefenkraftwerks sind groß und hell, mehrere davon würden sonst alles überstrahlen.
+      y.globalAlpha = (0.9 + 0.1 * Math.sin(g.uhr * 5 + g.x * 3 + g.y)) * (g.typ === 'kraft' ? 0.5 : g.typ === 'fusion' ? 0.7 : 1);
       y.globalCompositeOperation = 'lighter';
       maleNachtlicht(y, name, je);
     }
@@ -444,9 +458,10 @@ export class Ansicht {
     z.clearRect(0, 0, this.hof.width, this.hof.height);
     z.imageSmoothingQuality = 'high';
     z.drawImage(c, 0, 0, this.hof.width, this.hof.height);
-    x.globalAlpha = dunkel;
+    // Volle Stärke würde helle Gehäuse zu weißen Flecken ausbrennen.
+    x.globalAlpha = dunkel * 0.62;
     x.drawImage(c, ax, ay, b, h);
-    x.globalAlpha = dunkel * 0.55;
+    x.globalAlpha = dunkel * 0.5;
     x.drawImage(this.hof, ax, ay, b, h);
     x.globalAlpha = 1;
   }

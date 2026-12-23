@@ -90,7 +90,7 @@ function flussfeld(k: Karte): Float32Array {
   for (let j = 0; j < h; j++) for (let i = 0; i < b; i++) {
     const x = (i + 0.5) / FEINHEIT, y = (j + 0.5) / FEINHEIT, o = (j * b + i) * 4;
     let d = Infinity;
-    for (const w of k.wege) {
+    for (const w of k.lauf) {
       let s = 0;
       for (let n = 0; n < w.length - 1; n++) {
         const [ax, ay] = w[n], dx = w[n + 1][0] - ax, dy = w[n + 1][1] - ay, l = Math.hypot(dx, dy) || 1;
@@ -158,7 +158,7 @@ export class Gelaende {
   /** Die ganze Karte als stehendes Bild. */
   standbild(weite: number): HTMLCanvasElement {
     const breite = BREITE * DICHTE, hoehe = HOEHE * DICHTE, c = Object.assign(document.createElement('canvas'), { width: breite, height: hoehe });
-    c.getContext('2d')!.drawImage(this.male({ x: BREITE / 2, y: HOEHE / 2, jeFeld: DICHTE, breite, hoehe }, 20, weite, 1, [-0.5, -0.62, 1.05]), 0, 0);
+    c.getContext('2d')!.drawImage(this.male({ x: BREITE / 2, y: HOEHE / 2, jeFeld: DICHTE, breite, hoehe }, 20, weite, 1, [-0.75, -0.62, 1.05]), 0, 0);
     return c;
   }
 

@@ -61,7 +61,7 @@ export function maleSchwaden(x: Stift, g: Gebaeude, wind: number, sparsam: boole
     for (let k = 0; k < n; k++) {
       const lauf = g.uhr * tempo + k / n + eigen + i * 0.31, t = rest(lauf), form = (Math.floor(lauf) + k) & 3;
       const r = s.r * (1 + t * (s.art === 'staub' ? 1.6 : 2.4)) * 1.75, a = g.x + s.x + t * t * wind + Math.sin(lauf * 7 + k) * 0.05 * t, b = g.y + s.y - (1 - (1 - t) ** 1.6) * s.hoch;
-      x.globalAlpha = Math.min(1, t * 7) * (1 - t) ** 1.4 * (s.art === 'staub' ? 0.55 : 0.95);
+      x.globalAlpha = Math.min(1, t * 7) * (1 - t) ** 1.4 * (s.art === 'staub' ? 0.55 : 0.62);
       x.drawImage(ballenbild(s.art, form), a - r, b - r, 2 * r, 2 * r);
     }
   }

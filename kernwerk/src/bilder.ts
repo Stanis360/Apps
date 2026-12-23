@@ -24,7 +24,7 @@ export function maleBoden(k0: Karte): HTMLCanvasElement {
     P = PLANETEN[id],
     W = BREITE,
     H = HOEHE,
-    paths = k0.wege;
+    paths = k0.lauf;
   const rnd = zufall([17, 31, 57, 73][PLANET_IDS.indexOf(id)] + k0.system - 1);
   const G = 72,
     L = id === 'lava';
@@ -153,7 +153,7 @@ export function maleGlut(k: Karte): HTMLCanvasElement {
   y.scale(12, 12);
   if (k.id !== 'lava') return glut;
   y.filter = 'blur(9px)';
-  for (const p of k.wege) stroke(y, p, 2.4, '#ff5a1a');
+  for (const p of k.lauf) stroke(y, p, 2.4, '#ff5a1a');
   for (let a = 0; a < BREITE; a++) for (let b = 0; b < HOEHE; b++) if (k.erz(a, b) === 'eigen') dot(y, a + 0.5, b + 0.5, 0.7, '#ff5a1a');
   return glut;
 }
@@ -161,12 +161,12 @@ export function maleGlut(k: Karte): HTMLCanvasElement {
 /** Lavaflüsse erstarren, Gletscherspalten tauen auf, Salzseen trocknen aus. breite ist die halbe gesperrte Breite. */
 export function maleWege(x: Stift, k: Karte, breite: number) {
   if (k.id === 'salz') {
-    for (const w of k.wege) for (const [b, c] of [[2, '#fffafa'], [1.86, '#e58aa4'], [1.45, '#d2708f'], [0.8, '#b85680']] as const) stroke(x, w, breite * b, c);
+    for (const w of k.lauf) for (const [b, c] of [[2, '#fffafa'], [1.86, '#e58aa4'], [1.45, '#d2708f'], [0.8, '#b85680']] as const) stroke(x, w, breite * b, c);
     return;
   }
   if (Math.abs(breite - 1.15) < 0.005) return;
   const s = breite / 1.15;
-  for (const w of k.wege) {
+  for (const w of k.lauf) {
     if (k.id === 'lava') {
       stroke(x, w, 2.3, '#4a383d');
       stroke(x, w, 2.0, '#3d2b31');

@@ -309,11 +309,15 @@ def d_eisnadeln(p, rnd):
 
 
 def d_schneewehe(p, rnd):
-    m = fels_mat('#f6faff', '#cfdff0')
-    for k in range(4):
-        x, y, r = .5 + rnd.uniform(-.28, .28), .5 + rnd.uniform(-.1, .1), rnd.uniform(.2, .34)
-        o = kuppel(x, y, -.02, r, r * .34, m, 32)
-        o.scale = (1.25, .8, 1)
+    # Schnee, den der Wind im Schutz von zwei Felsen angehäuft hat, mit ein paar Eissplittern
+    schnee = fels_mat('#f4f9ff', '#b9d2ea')
+    for k in range(5):
+        t = k / 4
+        brocken(.3 + t * .52 + rnd.uniform(-.04, .04), .5 + t * .1 + rnd.uniform(-.05, .05), .25 - t * .14, schnee, rnd, platt=.42 - t * .16, n=40, fase=.16, tief=.3 + t * .3)
+    brocken(.26 + rnd.uniform(-.04, .04), .42, rnd.uniform(.17, .22), f_mat(p), rnd, platt=1.05)
+    brocken(.52, .36 + rnd.uniform(-.03, .03), rnd.uniform(.08, .12), f_mat(p), rnd, platt=.9)
+    for k in range(3):
+        nadel(.62 + rnd.uniform(-.1, .18), .42 + rnd.uniform(-.06, .06), 0, rnd.uniform(.14, .26), rnd.uniform(.025, .04), kristall_mat('#9fd6f0', '#f2fbff', '#5fa3cc'), rnd.uniform(.1, .5), rnd.uniform(-.6, .9), rnd)
 
 
 def _busch(x, y, r, mat, rnd, n=9, dick=.014, hoch=1., gabel=2):
