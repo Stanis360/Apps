@@ -23,6 +23,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   pests: { name: 'Beschwerde stattgegeben', text: 'Werde auf einer Insel drei Nervensägen los.' },
   diver: { name: 'Besenrein', text: 'Bring bei einem Tauchgang jede Kiste und den Tresor nach oben.' },
   guide: { name: 'Alles mitgenommen', text: 'Hak im Reiseführer jeden Punkt ab.' },
+  xmas: { name: 'Frohe Bescherung', text: 'Besiege zwischen dem 20. und 27. Dezember einen Angreifer.' },
   puffer: { name: 'Strandvolleyball', text: 'Schlag einen Kugelfisch zurück und erwische damit drei Angreifer auf einmal.' },
   photos: { name: 'Urlaubsalbum', text: 'Fotografiere alle fünf Sehenswürdigkeiten einer Insel.' },
   treasure: { name: 'Schatzsucher', text: 'Finde eine Flaschenpost, grab den Schatz aus und öffne ihn.' },
@@ -45,7 +46,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
 
 export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
 export const SKIN: Record<Slot, Record<string, string>> = {
-  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut', angler: 'Anglerhut' },
+  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut', angler: 'Anglerhut', santa: 'Weihnachtsmütze' },
   wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform', robe: 'Bademantel' },
   sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel', wave: 'Welle' },
   fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },

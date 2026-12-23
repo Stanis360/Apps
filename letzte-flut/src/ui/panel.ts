@@ -1,3 +1,4 @@
+import { season } from '../logic/season';
 import { GUIDE } from '../logic/guide';
 import { GUIDE_ENTRY, GUIDE_TEXT } from '../texts/guide';
 import { BONUSES, buy, priceOf, stepsOf, total, type BonusId, type StampFor } from '../logic/bonus';
@@ -199,7 +200,7 @@ export function showMenu(p: Profile, resume: (() => void) | null, start: (island
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   show(
     el('h1', 'Letzte Flut'),
-    el('p', STORY.intro),
+    el('p', season.festive ? `${STORY.intro} ${STORY.xmas}` : STORY.intro),
     row(...(resume ? [['Weiterspielen', resume] as [string, () => void]] : []), ...(p.finished ? [[TRIP.name, endless] as [string, () => void]] : []), ...islands),
     plain([MISSIONS_TEXT.button(starsOf(p), MISSIONS.length * LEVELS.length), missions], [BOOK.button(p.stamps), () => showBook(p, save, again)]),
     quiet([AWARD.button(p.achievements.length, ACHIEVEMENTS.length), () => showAchievements(p, again)], [AWARD.look, () => showLook(p, save, again)],

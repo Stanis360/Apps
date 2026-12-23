@@ -40,6 +40,7 @@ export const LETTERS: Letter[][] = [
 
 export const STORY = {
   intro: 'Du hast die billigste Kreuzfahrt der Welt gebucht. Jetzt sitzt du auf einer Insel, und jede Nacht steigt das Meer. Bau ein Boot, bevor dein Urlaub ganz ins Wasser fällt.',
+  xmas: 'Weihnachten ist übrigens im Preis inbegriffen, Schnee kostet extra.',
   secret: 'Neu im Menü: der Endlos-Urlaub und ein Geheimtipp, der in keinem Katalog steht.',
   secretWon: (score: string) => `Du bist der erste Gast, der von der Pilzinsel zurückkommt. Du hast ${score}. Hinter dir leuchtet das Meer noch lange nach.`,
   luggage: 'In deinem Gepäck: ein rundes Ding mit Kette (Souvenir, 4,99).',

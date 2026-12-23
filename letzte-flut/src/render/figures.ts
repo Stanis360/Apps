@@ -25,6 +25,10 @@ export function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look[
     oval(c, x, -30.8, 11.4, 4, '#eec767');
     c.beginPath(); c.ellipse(x, -31, 6.8, 8, 0, Math.PI, 0); c.fillStyle = '#f5d98a'; c.fill();
     c.beginPath(); c.ellipse(x, -31.2, 6.8, 2.4, 0, 0, Math.PI); c.lineTo(x - 6.8, -33.4); c.lineTo(x + 6.8, -33.4); c.fillStyle = band ?? '#e4573d'; c.fill();
+  } else if (hat === 'santa') {
+    poly(c, [x - 9, -29, x + 9, -29, x + 7, -38, x - fx * 2, -45, x - 12, -40], '#c8262f'); poly(c, [x - 9, -29, x - 2, -29, x - 3, -40, x - 12, -40], '#ea4a4a');
+    poly(c, [x - 3, -44, x - 12, -40, x - 15, -33, x - 11, -32], '#c8262f'); oval(c, x - 13.4, -31.4, 3.4, 3.4, '#ffffff'); oval(c, x - 14.2, -32.2, 1.5, 1.4, '#eaf6ff');
+    c.beginPath(); c.roundRect(x - 10.4, -31.6, 20.8, 5.2, 2.6); c.fillStyle = '#ffffff'; c.fill(); c.fillStyle = 'rgba(150,180,205,.35)'; c.fillRect(x - 9, -28.2, 18, 1.4);
   } else if (hat === 'captain') {
     poly(c, [x - 8, -30, x + 8, -30, x + 10.5, -38, x + 3, -40.5, x - 10.5, -38], '#f7f7f2');
     poly(c, [x + 2, -30, x + 8, -30, x + 10.5, -38, x + 4, -40], '#d9dfe0');
@@ -500,10 +504,10 @@ function paintFrog(c: Ctx, unit: number, o: FrogPose) {
 }
 
 /** Kevin. fly ist die Flughöhe in Feldern, flap der Flügelschlag. Zahm trägt er ein rotes Halstuch. */
-export function drawGull(c: Ctx, x: number, y: number, unit: number, o: { left: boolean; tame: boolean; fly: number; flap: number; look: number }) {
+export function drawGull(c: Ctx, x: number, y: number, unit: number, o: { left: boolean; tame: boolean; fly: number; flap: number; look: number; santa?: boolean }) {
   const k = unit / U, up = o.fly * unit, wing = Math.round(Math.sin(o.flap) * 4) / 4, look = Math.round(o.look * 2) / 2;
   blob(c, x + k, y + 2 * k, (9 - o.fly * 2.4) * k, (3.6 - o.fly) * k);
-  inkedPose(c, x, y - up, unit, 1.1, `kevin|${o.left}|${o.tame}|${o.fly > 0.1}|${o.fly > 0.1 ? wing : look}`, (q) => {
+  inkedPose(c, x, y - up, unit, 1.1, `kevin|${o.santa}|${o.left}|${o.tame}|${o.fly > 0.1}|${o.fly > 0.1 ? wing : look}`, (q) => {
     q.save();
     q.scale(o.left ? -k : k, k);
     if (o.fly > 0.1) {
@@ -528,6 +532,7 @@ export function drawGull(c: Ctx, x: number, y: number, unit: number, o: { left: 
     oval(q, hx + 9.6, hy + 2.2, 1.2, 1, '#e4573d');
     oval(q, hx + 1.6, hy - 0.8, 1.5, 1.7, '#241b2b');
     line(q, [hx - 0.6, hy - 3.2, hx + 3.6, hy - 2.4], '#5c6a74', 1.2);
+    if (o.santa) { poly(q, [hx - 5, hy - 3.4, hx + 4, hy - 4, hx - 1, hy - 11, hx - 8, hy - 8], '#d8323a'); oval(q, hx - 8, hy - 7, 2, 2, '#ffffff'); line(q, [hx - 4.6, hy - 3.6, hx + 3.8, hy - 4.2], '#ffffff', 2.4); }
     if (o.tame) {
       const ny = hy + 5;
       poly(q, [hx - 6, ny - 1.6, hx + 3.4, ny - 0.6, hx + 2.8, ny + 2.4, hx - 6.4, ny + 1.6], '#e4573d');

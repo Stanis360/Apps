@@ -1,3 +1,4 @@
+import { season } from './season';
 import { GUIDE } from './guide';
 import { bookFull } from './bonus';
 import { tripSums } from './endless';
@@ -10,7 +11,7 @@ import { defOf, playedSeconds, type Game, type Log } from './state';
 export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
 export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
 export const SKINS = {
-  hat: ['straw', 'captain', 'frog', 'plug', 'light', 'crown', 'shroom', 'angler'],
+  hat: ['straw', 'captain', 'frog', 'plug', 'light', 'crown', 'shroom', 'angler', 'santa'],
   wear: ['stripes', 'hawaii', 'vest', 'trunks', 'page', 'robe'],
   sail: ['plain', 'towel', 'star', 'pirate', 'gold', 'wave'],
   fire: ['warm', 'green', 'violet', 'blue', 'rainbow'],
@@ -50,6 +51,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'bignut', tier: 'mittel', done: ({ g }) => (g.bestNut ?? 0) >= GOALS.nut },
   { id: 'splash', tier: 'mittel', done: ({ g }) => (g.bestSplash ?? 0) >= GOALS.splash },
   { id: 'pests', tier: 'mittel', done: ({ g }) => (g.pests?.length ?? 0) >= GOALS.pests },
+  { id: 'xmas', tier: 'leicht', skin: ['hat', 'santa'], done: ({ g }) => season.festive && g.kills > 0 },
   { id: 'puffer', tier: 'mittel', done: ({ g }) => (g.bestPuff ?? 0) >= GOALS.puff },
   { id: 'sailor', tier: 'mittel', skin: ['sail', 'wave'], done: ({ g }) => g.voyage?.hits === 0 && g.voyage.crates >= SAILOR_CRATES },
   { id: 'angler', tier: 'mittel', skin: ['hat', 'angler'], done: ({ g }) => (g.fished ?? 0) >= GOALS.fish },

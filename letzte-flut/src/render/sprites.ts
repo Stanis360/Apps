@@ -645,23 +645,68 @@ function stake(c: Ctx, x: number, y: number, h: number, col: string, side: strin
   poly(c, [x + 1, y, x + 1, y - h - 4.5, x + 4, y - h, x + 4, y], side);
 }
 
-function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look['sail'] = 'plain', strong = false) {
+/** Nachbarn eines Zaun- oder Mauerstücks. look wählt eine von drei Spielarten. */
+export interface Join { left: boolean; right: boolean; up: boolean; down: boolean; look: number }
+const ALONE: Join = { left: false, right: false, up: false, down: false, look: 0 };
+
+function palisade(c: Ctx, worn: number, strong: boolean, j: Join) {
+  shadow(c, 3, 14, 17, 5);
+  const high = [[25, 29, 26, 28], [28, 25, 29, 26], [26, 28, 24, 29]][j.look], tone = [['#a87443', '#825530'], ['#b38050', '#8a5d36'], ['#9d6b3d', '#784c2a']];
+  const l = j.left ? -20 : -16, r = j.right ? 20 : 16;
+  for (let i = -1; i < 5; i++) {
+    if ((i < 0 && !j.left) || (i > 3 && !j.right)) continue;
+    // Die Pfähle am Rand sehen bei allen Spielarten gleich aus, sonst gäbe es eine Naht.
+    const h = high[i] ?? 26, k = tone[i < 0 || i > 3 ? 0 : (i * 2 + j.look) % 3];
+    stake(c, -12 + i * 8, 14, h - worn * (i === 2 ? 14 : 5), k[0], k[1]);
+    if ((i + j.look) % 3 === 1) line(c, [-14 + i * 8, 11, -14 + i * 8, -4], 'rgba(70,40,20,.35)', 1);
+  }
+  line(c, [l, 2, r, 2], '#d9c07a', 3); line(c, [l, 3.4, r, 3.4], '#a68f50', 1);
+  // Knoten im Seil, Moos am Fuß
+  if (j.look !== 1) { const x = j.look ? 5 : -4; line(c, [x - 2, 0, x + 2, 5], '#e8d39a', 2.2); line(c, [x + 1, 4, x + 2.6, 9], '#d9c07a', 1.6); }
+  if (j.look === 1 && !strong) for (const [x, y] of [[-9, 13], [-5, 12], [7, 13]]) oval(c, x, y, 3, 1.8, '#6f9a44');
+  if (strong) for (const y of [-7, 9]) {
+    // Querbalken mit Nägeln.
+    line(c, [l, y + 0.6, r, y + 0.6], '#5c381d', 6.4); line(c, [l, y - 0.6, r, y - 0.6], '#c69355', 4);
+    for (const x of [-12, -4, 4, 12]) oval(c, x, y - 1, 1.4, 1.4, '#e6ebe6');
+  }
+}
+
+function wall(c: Ctx, worn: number, strong: boolean, j: Join) {
+  shadow(c, 3, 14, 18, 5);
+  const l = j.left ? -20 : -16, r = j.right ? 20 : 16, grey = ['#8d949a', '#7d858d', '#9ba09f', '#878a8c'];
+  const stones = (joints: number[], y: number, h: number, row: number, tones: string[]) => {
+    // Fugen wiederholen sich alle 32 Einheiten, deshalb laufen die Steine über die Feldgrenze.
+    for (let i = -1; i <= joints.length; i++) {
+      const n = joints.length, at = (q: number) => joints[((q % n) + n) % n] + Math.floor(q / n) * 32 - 16;
+      const edge = at(i) < -16 || at(i + 1) > 16, x = Math.max(l, at(i) + 0.5), e = Math.min(r, at(i + 1) - 0.5);
+      if (e - x < 1) continue;
+      const col = tones[(edge ? row : i + row * 2 + j.look + 1) % tones.length];
+      poly(c, [x, y, e, y, e, y + h, x, y + h], col);
+      line(c, [x + 0.8, y + 0.8, e - 0.8, y + 0.8], 'rgba(255,255,255,.22)', 1);
+    }
+  };
+  poly(c, [l, 15, l, -14, r, -14, r, 15], '#5d6570');
+  if (j.down) {
+    // Läuft die Mauer nach unten weiter, sieht man nur ihre Oberseite.
+    poly(c, [l, j.up ? -20 : -16, r, j.up ? -20 : -16, r, 20, l, 20], '#9a9e9a');
+    for (let q = 0; q < 3; q++) stones(q % 2 ? [5, 19] : [11, 25], -15.4 + q * 10.8, 9.8, q, ['#c2c4bd', '#b6b9b3', '#cccdc5']);
+  } else {
+    [[6, 17, 28], [11, 23], [4, 16, 27]].forEach((q, row) => stones(q, -6 + row * 7, 6, row, grey));
+    poly(c, [l, j.up ? -20 : -16, r, j.up ? -20 : -16, r, -7, l, -7], '#9ba09f'); stones(j.look === 1 ? [9, 21] : [10, 24], -16, 8.4, 0, ['#c2c4bd', '#b9bcb5', '#c9cac2']);
+    if (j.look === 1) for (const [x, y] of [[-9, 13], [-4, 14], [-7, 10.6]]) oval(c, x, y, 3.2, 2, '#6f9a44');
+    if (j.look === 2 && !strong) { line(c, [8, -8, 9, -2, 7, 4], '#4f8a3f', 1.3); for (const [x, y] of [[8, -7], [10.4, -3], [6.6, 0], [8, 4.6]]) oval(c, x, y, 2.2, 1.7, '#6fae4e'); }
+  }
+  if (strong) {
+    for (const x of j.down ? [-12, 12] : [-12, 0, 12]) { poly(c, [x - 4, -15, x - 4, -22, x + 4, -22, x + 4, -15], '#d5d7cf'); poly(c, [x + 1, -15, x + 1, -22, x + 4, -22, x + 4, -15], '#a5aaa6'); }
+    if (!j.down) for (const x of [...(j.left ? [] : [-15]), ...(j.right ? [] : [12])]) poly(c, [x, -7, x + 3, -7, x + 3, 15, x, 15], '#59636d');
+  }
+  if (worn > 0.4) line(c, [-10, -12, -5, -2, -9, 4, -3, 12], '#3b424c', 2);
+}
+
+function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look['sail'] = 'plain', strong = false, join = ALONE) {
   const cloth = CLOTH[sail];
   switch (kind) {
-    case 'palisade':
-      shadow(c, 3, 14, 17, 5);
-      for (const [x, h] of [[-12, 25], [-4, 29], [4, 26], [12, 28]]) stake(c, x, 14, h - worn * (x === 4 ? 14 : 5), '#a87443', '#825530');
-      line(c, [-16, 2, 16, 1], '#d9c07a', 3);
-      line(c, [-16, 3.4, 16, 2.4], '#a68f50', 1);
-      if (strong) {
-        // Querbalken mit Nägeln und Seilwicklung.
-        for (const y of [-7, 9]) {
-          line(c, [-16, y + 1, 16, y - 1], '#5c381d', 6.4);
-          line(c, [-16, y, 16, y - 2], '#c69355', 4);
-          for (const x of [-12, -4, 4, 12]) oval(c, x, y - 1, 1.4, 1.4, '#e6ebe6');
-        }
-      }
-      break;
+    case 'palisade': palisade(c, worn, strong, join); break;
     case 'gate':
       shadow(c, 3, 14, 17, 5);
       stake(c, -13, 14, 33, '#a87443', '#825530');
@@ -671,21 +716,7 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       oval(c, 6, 3, 1.6, 1.6, '#4a2f1c');
       if (strong) for (const y of [-6, 10]) { line(c, [-13, y, 13, y], '#59636d', 4); line(c, [-13, y - 1, 13, y - 1], '#aab4b8', 1.6); for (const x of [-10, 10]) oval(c, x, y, 1.5, 1.5, '#e6ebe6'); }
       break;
-    case 'wall':
-      shadow(c, 3, 14, 18, 5);
-      poly(c, [-16, 15, -16, -14, 16, -14, 16, 15], '#5d6570');
-      for (let r = 0; r < 3; r++) for (let i = -1; i < 3; i++) {
-        const x = Math.max(-16, -16 + i * 13 + (r % 2) * 6), y = -6 + r * 7, e = Math.min(16, -16 + i * 13 + (r % 2) * 6 + 12);
-        if (e - x > 2) poly(c, [x, y, e, y, e, y + 6, x, y + 6], ['#8d949a', '#7d858d', '#9ba09f'][(i + r + 3) % 3]);
-      }
-      poly(c, [-16, -16, 16, -16, 16, -7, -16, -7], '#c2c4bd');
-      line(c, [-6, -16, -6, -7, 5, -7, 5, -16], '#9ba09f', 1);
-      if (strong) {
-        for (const x of [-12, 0, 12]) { poly(c, [x - 4, -15, x - 4, -22, x + 4, -22, x + 4, -15], '#d5d7cf'); poly(c, [x + 1, -15, x + 1, -22, x + 4, -22, x + 4, -15], '#a5aaa6'); }
-        for (const x of [-15, 12]) poly(c, [x, -7, x + 3, -7, x + 3, 15, x, 15], '#59636d');
-      }
-      if (worn > 0.4) line(c, [-10, -12, -5, -2, -9, 4, -3, 12], '#3b424c', 2);
-      break;
+    case 'wall': wall(c, worn, strong, join); break;
     case 'trap':
       poly(c, [-14, -10, 14, -10, 14, 13, -14, 13], '#6b4528');
       poly(c, [-12, -8, 12, -8, 12, 11, -12, 11], '#4b2f1c');
@@ -751,8 +782,23 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
         c.fillStyle = '#5c381d'; c.fill();
         for (const y of [4, 12]) { c.beginPath(); c.moveTo(-43, y - 5); c.quadraticCurveTo(0, y + 6, 46, y - 8); c.strokeStyle = '#8a5a34'; c.lineWidth = 1.5; c.stroke(); }
         c.beginPath(); c.moveTo(-46, -8); c.quadraticCurveTo(0, 2, 50, -13); c.strokeStyle = '#e8c07a'; c.lineWidth = 2.6; c.stroke();
+        // Heller Streifen unter der Reling, dunkler Kiel, Stöße und Nägel in den Planken, ein aufgenagelter Flicken
+        const hull = new Path2D('M-46 -8 Q0 2 50 -13 Q43 20 22 22 L-26 22 Q-42 18 -46 -8 Z');
+        c.save(); c.clip(hull);
+        c.beginPath(); c.moveTo(-48, 20); c.quadraticCurveTo(0, 15, 48, 16); c.lineTo(48, 26); c.lineTo(-48, 26); c.fillStyle = 'rgba(70,36,18,.38)'; c.fill();
+        c.beginPath(); c.moveTo(-46, -4.6); c.quadraticCurveTo(0, 5.4, 50, -9.6); c.strokeStyle = '#2fa7a4'; c.lineWidth = 3; c.stroke();
+        for (const [x, y] of [[-26, 5], [-6, 13], [15, 6], [32, 9]]) { line(c, [x, y - 3.4, x, y + 3.4], '#8a5a34', 1.2); for (const s of [-2, 2]) oval(c, x + s, y, 0.8, 0.8, '#5c381d'); }
+        c.restore();
+        poly(c, [-23, 9, -12, 10.4, -12.6, 17, -23.4, 15.6], '#d3a062'); for (const [x, y] of [[-21.4, 10.8], [-14, 11.8], [-21.6, 14.4], [-14.2, 15.4]]) oval(c, x, y, 0.8, 0.8, '#5c381d');
+        // Bug mit Beschlag
+        line(c, [49, -12, 43.6, 4], '#d9c07a', 2.4);
       }
       if (extra >= 2) {
+        // Koffer und Kiste schauen aus dem Rumpf, außen hängt ein Rettungsring.
+        poly(c, [-34, -17, -20, -18, -20, -5.4, -34, -6.4], '#e4573d'); line(c, [-34, -11.6, -20, -12], '#a83a26', 1.4); line(c, [-29.6, -18, -29.6, -20.4, -24.6, -20.8, -24.6, -18.4], '#7a4f2b', 1.5);
+        poly(c, [14, -15, 26, -16.4, 26, -6.6, 14, -4.8], '#c69355'); line(c, [14, -10, 26, -11.6], '#8a5a34', 1.3);
+        c.beginPath(); c.arc(6, 9, 5.6, 0, 7); c.strokeStyle = '#fff3d6'; c.lineWidth = 3.6; c.stroke();
+        for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(6, 9, 5.6, i * 1.571 + 0.45, i * 1.571 + 1.12); c.strokeStyle = '#ff7a2e'; c.lineWidth = 3.6; c.stroke(); }
         line(c, [2, -4, 2, -70], '#7a4f2b', 5);
         line(c, [-26, -14, 34, -18], '#8a5a34', 3.4);
         line(c, [2, -68, 46, -14], '#d9c07a', 1);
@@ -764,7 +810,10 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
         const front = new Path2D('M6 -66 Q36 -44 35 -20 L6 -17 Z');
         c.beginPath(); c.moveTo(-2, -62); c.quadraticCurveTo(-20, -38, -27, -16); c.lineTo(-2, -16); c.closePath();
         c.fillStyle = cloth[1]; c.fill();
-        c.save(); c.clip(front); pattern(c, sail); c.restore();
+        c.save(); c.clip(front); pattern(c, sail);
+        // Falten im Tuch: hell, wo es sich bläht, dunkel an der Naht
+        for (const x of [14, 23]) { c.beginPath(); c.moveTo(x - 7, -62); c.quadraticCurveTo(x + 6, -42, x + 3, -16); c.strokeStyle = 'rgba(60,40,60,.12)'; c.lineWidth = 1.4; c.stroke(); }
+        c.beginPath(); c.moveTo(8, -60); c.quadraticCurveTo(29, -42, 30, -20); c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 3; c.stroke(); c.restore();
         poly(c, [2, -70, 18, -76, 2, -80], cloth[2]);
       }
       break;
@@ -838,10 +887,26 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
   }
 }
 
-export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain', strong = false): Sprite {
+const joined = new Map<string, Sprite>();
+export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain', strong = false, join?: Join): Sprite {
   const worn = whole > 0.66 ? 0 : whole > 0.33 ? 0.5 : 1;
   if (kind === 'boat') return sprite(`boat${extra}${sail}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra, sail), true);
   if (kind === 'tower') return sprite(`tower${worn}`, 92, 176, 44, 134, (c) => building(c, kind, worn, 0), true);
+  if (join && (kind === 'wall' || kind === 'palisade')) {
+    const key = `${kind}${worn}${strong ? '+' : ''}${+join.left}${+join.right}${+join.up}${+join.down}${join.look}`, old = joined.get(key);
+    if (old) return old;
+    const s = sprite(key, 48, 58, 23, 37, (c) => building(c, kind, worn, 0, sail, strong, join), true);
+    // An den verbundenen Seiten fällt der Umriss weg, damit die Stücke ohne Naht aneinanderstoßen.
+    const c = s.image.getContext('2d')!, k = s.image.width / s.w, cut = 16.3;
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over';
+    if (join.left) c.clearRect(0, 0, (s.ax - cut) * k, s.image.height);
+    if (join.right) c.clearRect((s.ax + cut) * k, 0, s.image.width, s.image.height);
+    if (join.up && kind === 'wall' && !strong) c.clearRect(0, 0, s.image.width, (s.ay - cut) * k);
+    if (join.down && kind === 'wall' && !strong) c.clearRect(0, (s.ay + cut) * k, s.image.width, s.image.height);
+    c.restore();
+    joined.set(key, s);
+    return s;
+  }
   return sprite(`${kind}${worn}${extra}${strong ? '+' : ''}`, 48, 58, 23, 37, (c) => building(c, kind, worn, extra, sail, strong), kind !== 'trap' && kind !== 'fire');
 }
 
@@ -1054,11 +1119,12 @@ export function perkSprite(id: PerkId): Sprite {
 }
 
 /** Zeichnet mit Wiegen im Wind: sway verschiebt die Spitze waagerecht, in Feldern. */
-export function drawSwaying(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip: boolean, sway: number) {
+export function drawSwaying(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip: boolean, sway: number, over?: Sprite) {
   const k = unit / U;
   c.save();
   c.transform(flip ? -1 : 1, 0, (-sway * U) / s.ay, 1, x, y);
   c.drawImage(s.image, -s.ax * k, -s.ay * k, s.w * k, s.h * k);
+  if (over) c.drawImage(over.image, -over.ax * k, -over.ay * k, over.w * k, over.h * k);
   c.restore();
 }
 

@@ -3,6 +3,8 @@ import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
 import { frisbeeAt, GADGET } from '../logic/gadgets';
+import { season } from '../logic/season';
+import { lantern, lightChain } from './lights';
 import { drawAura, drawGear } from './pests';
 import { bubble, diveCamera, drawBuoy, paintDive } from './dive';
 import type { Dive, DiveEvent } from '../logic/dive';
@@ -14,7 +16,7 @@ import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, leaping, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks, type IslandDef } from '../logic/islands';
-import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
+import type { Building, Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
 import { FISH_TEXT, ITEM, PEST_TEXT, STREAK_TEXT } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, star, drawGull, drawJelly, drawPuffer } from './figures';
@@ -43,6 +45,9 @@ const LEAVES: Partial<Record<IslandDef['look'], string[]>> = { beach: ['#f7b7c9'
 const BEAT = 118 / 60;
 const DISCO = ['#ff7ad0', '#7ae6ff', '#ffe066', '#a6ff8a'];
 const DISCO_LIGHT = ['255,70,180', '70,200,255', '255,200,60', '120,255,110', '180,100,255'];
+
+/** Jedes zweite verstärkte Bauwerk trägt eine Laterne. */
+const lanternOn = (b: { kind: BuildId; strong?: boolean; tx: number; ty: number }) => !!b.strong && b.kind !== 'trap' && b.kind !== 'fire' && (b.kind === 'turret' || (b.tx + b.ty) % 2 === 0);
 
 export class Renderer {
   private c: CanvasRenderingContext2D;
@@ -667,6 +672,7 @@ export class Renderer {
       }
       const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage', o.kind === 'tree' || (o.kind === 'palm' && (def.look === 'volcano' || def.look === 'glow')) ? treeKind(def.look, o.tx, o.ty, this.heightOf(x, y), o.look) : 'oak');
       if (o.sight && !o.shot) list.push([y + 0.6, () => draw(c, cameraSprite(), X(x), Y(y - 2.75 + (this.calm ? 0 : Math.sin(time * 2.4 + o.id) * 0.1)), u * 0.85)]);
+      const chain = season.festive && o.kind === 'palm' && (def.look === 'beach' || def.look === 'jungle') ? lightChain(Math.min(2, Math.floor(o.look * 3)), this.calm ? 1 : Math.floor(performance.now() / 420 + o.id) % 3) : undefined;
       const giant = o.kind === 'giant' || o.kind === 'sight';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (o.kind === 'sight' ? 2.2 : giant ? 3.6 : s.h > 80 ? 2.3 : 1.7);
@@ -676,7 +682,7 @@ export class Renderer {
       list.push([y, () => {
         c.globalAlpha = big ? 0.55 : 1;
         if (stiff) draw(c, s, X(x + jx), Y(y + 0.2), u * size, flip);
-        else drawSwaying(c, s, X(x + jx), Y(y + 0.2), u * size, flip, wind(x, y) * (giant ? 1.4 : s.h > 60 ? 1.2 : 0.6) * u / 32);
+        else drawSwaying(c, s, X(x + jx), Y(y + 0.2), u * size, flip, wind(x, y) * (giant ? 1.4 : s.h > 60 ? 1.2 : 0.6) * u / 32, chain);
         c.globalAlpha = 1;
       }]);
     }
@@ -688,13 +694,16 @@ export class Renderer {
         else this.burst(x - Math.cos(this.depart!.angle), y + 0.5, ['#ecd9b0', '#cdb98a'], 5, 1.4);
       }
     }
+    const fence = new Map(g.buildings.filter((b) => b.kind === 'wall' || b.kind === 'palisade').map((b) => [b.ty * MAP + b.tx, b]));
+    const joinOf = (b: Building) => { const same = (dx: number, dy: number) => { const q = fence.get((b.ty + dy) * MAP + b.tx + dx); return !!q && q.kind === b.kind && !!q.strong === !!b.strong; }; return { left: same(-1, 0), right: same(1, 0), up: same(0, -1), down: same(0, 1), look: (b.tx * 7 + b.ty * 5 + ((b.tx * b.ty) % 3)) % 3 }; };
     for (const b of g.buildings) {
       const off = b === leaving ? gone : { x: 0, y: 0 }, mid = centerOf(b), x = mid.x + off.x, y = mid.y + off.y, turned = b === leaving && Math.cos(this.depart!.angle) < 0;
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / fullHp(b);
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
       const float = b === leaving ? (depth > 0.3 ? Math.sin(performance.now() / 260) * 0.07 - 0.05 : -Math.abs(Math.sin(performance.now() / 90)) * 0.12) : depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
-      castSprite(buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), x, y + BUILDS[b.kind].h * 0.35 + float, 1, false);
+      const image = buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong, fence.has(b.ty * MAP + b.tx) ? joinOf(b) : undefined);
+      castSprite(image, x, y + BUILDS[b.kind].h * 0.35 + float, 1, false);
       const hides = b.kind === 'tower' && [p, ...g.crabs].some((q) => Math.abs(q.x - x) < 1.3 && q.y < y - 0.4 && q.y > y - 4.4);
       list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + off.y + BUILDS[b.kind].h - 0.3 + (b === leaving ? 1.5 : 0), () => {
         c.globalAlpha = hides ? 0.6 : 1;
@@ -705,9 +714,10 @@ export class Renderer {
           // Wackelt im Wind und schwankt stärker, wenn an ihm geknabbert wird.
           c.save(); c.translate(X(x), Y(y + 0.4)); c.rotate(Math.sin(time * 2.3 + b.id) * 0.07 + jx * 2.5); c.translate(-X(x), -Y(y + 0.4));
           draw(c, buildingSprite('puppet', whole), X(x), Y(y), u); c.restore();
-        } else draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), X(x + jx), Y(y + float), u, turned);
+        } else draw(c, image, X(x + jx), Y(y + float), u, turned);
         if (afloat) { c.restore(); c.strokeStyle = 'rgba(234,252,244,.55)'; c.lineWidth = u * 0.06; c.beginPath(); c.ellipse(X(x), Y(y + 0.55), u * 1.15, u * 0.2, 0, 0, Math.PI); c.stroke(); }
         c.globalAlpha = 1;
+        if (lanternOn(b)) lantern(c, X(x + 0.02), Y(y - (b.kind === 'turret' ? -0.32 : 0.12)), u, clock.night);
         if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u * (b.strong ? 1.35 : 1), time, this.look.fire);
         if (b.kind === 'turret') {
           // Das Rohr folgt dem Ziel und zuckt beim Schuss zurück.
@@ -744,7 +754,7 @@ export class Renderer {
       // Zahm fliegt er, wild steht er da und schaut sich um. Weggeflogen wird erst mit der Flut.
       const q = g.gull, t = performance.now() / 1000, dive = q.tame && q.peckAt - time > GULL.peckEvery - 0.25;
       const fly = q.tame ? (dive ? 0.35 : 1.15) + (this.calm ? 0 : Math.sin(t * 2.2) * 0.09) : 0;
-      list.push([q.y + (q.tame ? 1.2 : 0), () => drawGull(c, X(q.x), Y(q.y), u, { left: q.tame ? q.left : q.x > p.x, tame: q.tame, fly, flap: t * 9, look: Math.sin(t * 1.3) > 0.3 ? 1 : 0 })]);
+      list.push([q.y + (q.tame ? 1.2 : 0), () => drawGull(c, X(q.x), Y(q.y), u, { left: q.tame ? q.left : q.x > p.x, tame: q.tame, santa: season.festive, fly, flap: t * 9, look: Math.sin(t * 1.3) > 0.3 ? 1 : 0 })]);
     }
     if (g.trader && seen(g.trader.x, g.trader.y)) {
       const q = g.trader, bob = this.calm ? 0 : Math.sin(performance.now() / 700) * 0.02;
@@ -941,7 +951,7 @@ export class Renderer {
       ...(leapAt >= 0 ? { roll: Math.min(1, leapAt * 2.2) % 1, tuck: true } : air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
       facing: this.title ? Math.PI / 2 : g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: this.title ? performance.now() / 1000 : time, moving: p.moving, ...(this.title && Math.floor(performance.now() / 1700) % 3 !== 2 && { wave: true }), swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
-      hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
+      hat: this.title && season.festive ? 'santa' : this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
     if (g.line) { const line = g.line; list.push([p.y + 0.3, () => drawRod(c, line, X(p.x), Y(p.y + 0.2), X, Y, u, time)]); }
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
@@ -1188,6 +1198,8 @@ export class Renderer {
     const alight = g.crabs.filter((q) => (q.burn ?? -1) > g.time && view(q.x, q.y)), each = 0.75 / Math.sqrt(alight.length || 1);
     for (const q of alight) lamps.push({ x: q.x, y: q.y - 0.4, r: q.kind === 'boss' ? 3.6 : 2.2, color: glow, power: each * (1 + Math.sin(now * 17 + q.id) * 0.12) });
     if (isHoned(g, 'spear') && !g.line) lamps.push({ x: g.player.x + Math.cos(g.player.facing) * 0.9, y: g.player.y - 0.4 + Math.sin(g.player.facing) * 0.8, r: 2.6, color: glow, power: 0.5 + Math.sin(now * 13) * 0.1 });
+    for (const b of g.buildings) if (lanternOn(b) && view(b.tx, b.ty)) lamps.push({ x: b.tx + 0.5, y: b.ty + 0.35, r: 2.3, color: '255,205,110', power: 0.8 + Math.sin(now * 3.1 + b.id * 2) * 0.06 });
+    if (season.festive) for (const o of g.objects) if (o.kind === 'palm' && (w.island.def.look === 'beach' || w.island.def.look === 'jungle') && view(o.tx, o.ty)) lamps.push({ x: o.tx + 0.5, y: o.ty - 1, r: 2.2, color: ['255,120,80', '255,214,110', '110,225,140', '110,200,255'][(o.id + Math.floor(now / 1.3)) % 4], power: 0.7 });
     // Wer nachts durchs Wasser watet, wirbelt das Meeresleuchten auf.
     for (const q of [g.player, ...g.crabs]) if (view(q.x, q.y) && depthAt(g, w, q.x, q.y) > 0.12) lamps.push({ x: q.x, y: q.y + 0.1, r: 1.25, color: '70,205,255', power: 0.85 + Math.sin(now * 5 + q.x * 3) * 0.15 });
     // Glut in verkohlten Bäumen und Licht im Obsidian.

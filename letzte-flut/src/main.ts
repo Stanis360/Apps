@@ -20,6 +20,7 @@ import { endScene, type EndScene } from './ui/ending';
 import { eveningNow } from './logic/evening';
 import { weatherNow, weatherStrength } from './logic/weather';
 import { triedBy } from './logic/guide';
+import { isFestive, season } from './logic/season';
 import { GADGET } from './logic/gadgets';
 import { choosePerk, has, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
@@ -32,6 +33,7 @@ import { hideSail, showDive, showSail, updateDive, updateSail } from './ui/sail'
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 const params = new URLSearchParams(location.search);
+season.festive = params.has('fest') || (!params.has('test') && isFestive(new Date()));
 const profile = loadProfile(store);
 const canvas = $<HTMLCanvasElement>('bild');
 const renderer = new Renderer(canvas);
