@@ -28,6 +28,46 @@
         "model": "weltenbaum:block/leaves_ender_fluffy",
         "y": 270,
         "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_fluffy_2",
+        "y": 0,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_fluffy_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_fluffy_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_fluffy_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_blooming",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_blooming",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_blooming",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "weltenbaum:block/leaves_ender_blooming",
+        "y": 270,
+        "weight": 1
       }
     ]
   }

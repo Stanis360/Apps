@@ -1,5 +1,6 @@
 package io.github.stanis360.weltenbaum.client;
 
+import io.github.stanis360.weltenbaum.ModContent;
 import io.github.stanis360.weltenbaum.block.BasketBlockEntity;
 import io.github.stanis360.weltenbaum.menu.BasketMenu;
 import java.util.Locale;
@@ -22,7 +23,9 @@ public final class BasketScreen extends AbstractContainerScreen<BasketMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, 9, 8, Palette.GOLD, false);
+        g.drawString(font, title, 12, 8, Palette.GOLD, false);
+        Palette.ghost(g, menu.slots.get(BasketBlockEntity.OUTPUT_SLOTS), ModContent.FIREFLIES.toStack());
+        Palette.ghost(g, menu.slots.get(BasketBlockEntity.OUTPUT_SLOTS + 1), ModContent.PRESS.toStack());
         BasketMenu.State state = menu.state();
         g.drawString(font, Component.translatable("gui.weltenbaum.basket." + state.name().toLowerCase(Locale.ROOT)), 9, 80,
                 state == BasketMenu.State.WORKING ? Palette.GOOD : Palette.WARN, false);

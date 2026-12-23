@@ -1,6 +1,7 @@
 package io.github.stanis360.weltenbaum.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -43,6 +44,19 @@ public class NaturalBlock extends Block implements TreePart {
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         TreePart.onPlayerBreak(level, pos, state);
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    /** Leuchtendes Holz und Laternen locken nachts Glühwürmchen an. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getLightEmission(level, pos) > 0 && random.nextInt(5) == 0 && TreeLeavesBlock.isDusk(level)) {
+            double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 5;
+            double y = pos.getY() + 0.5 + (random.nextDouble() - 0.5) * 3;
+            double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 5;
+            if (level.getBlockState(BlockPos.containing(x, y, z)).isAir()) {
+                level.addParticle(TreeLeavesBlock.glimmer(0xFFC24A), x, y, z, 0, 0, 0);
+            }
+        }
     }
 
     public static final class Lantern extends NaturalBlock {

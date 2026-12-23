@@ -275,7 +275,7 @@ public final class TreeGameTests {
         }
         long recipes = helper.getLevel().getRecipeManager().getRecipes().stream()
                 .map(RecipeHolder::id).filter(id -> id.getNamespace().equals(Weltenbaum.ID)).count();
-        helper.assertTrue(recipes == 24, "24 Rezepte erwartet, geladen: " + recipes);
+        helper.assertTrue(recipes == 25, "25 Rezepte erwartet, geladen: " + recipes);
         helper.assertTrue(HeartBlockEntity.nutrientValue(new ItemStack(Items.OAK_LEAVES)) == 30, "Laub ist kein Kompost");
         helper.succeed();
     }

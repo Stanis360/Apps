@@ -77,6 +77,8 @@ public final class ModContent {
             wood().strength(3, 1200).lightLevel(s -> 13).noOcclusion());
     public static final DeferredBlock<NaturalBlock> WOOD = BLOCKS.registerBlock("world_wood", NaturalBlock::new, wood());
     public static final DeferredBlock<NaturalBlock> GLOW_WOOD = BLOCKS.registerBlock("glow_wood", NaturalBlock::new, wood().lightLevel(s -> 11));
+    /** Innenwand der hohlen Bäume. */
+    public static final DeferredBlock<NaturalBlock> HEARTWOOD = BLOCKS.registerBlock("heartwood", NaturalBlock::new, wood().mapColor(MapColor.TERRACOTTA_ORANGE));
     public static final DeferredBlock<NaturalBlock> PLANKS = BLOCKS.registerBlock("world_planks", NaturalBlock::new, wood().mapColor(MapColor.SAND));
     public static final DeferredBlock<NaturalBlock> LANTERN = BLOCKS.registerBlock("fruit_lantern", NaturalBlock.Lantern::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.GOLD).strength(0.5f).sound(SoundType.LANTERN).lightLevel(s -> 15).noOcclusion());
@@ -127,7 +129,7 @@ public final class ModContent {
         for (Power power : Power.values()) {
             CROWN_FRUITS.put(power, ITEMS.registerItem("crown_fruit_" + power.id(), p -> new CrownFruitItem(power, p)));
         }
-        for (DeferredBlock<?> block : List.of(LOG, WOOD, GLOW_WOOD, PLANKS, STAIRS, SLAB, LANTERN)) {
+        for (DeferredBlock<?> block : List.of(LOG, WOOD, HEARTWOOD, GLOW_WOOD, PLANKS, STAIRS, SLAB, LANTERN)) {
             ITEMS.registerSimpleBlockItem(block);
         }
         for (Sort sort : Sort.values()) {
@@ -156,6 +158,17 @@ public final class ModContent {
 
     /** Fallendes Blütenblatt in der Farbe der Krone. */
     public static final Supplier<ParticleType<ColorParticleOption>> PETAL = PARTICLES.register("petal", () -> new ParticleType<ColorParticleOption>(false) {
+        @Override
+        public MapCodec<ColorParticleOption> codec() {
+            return ColorParticleOption.codec(this);
+        }
+
+        @Override
+        public StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
+            return ColorParticleOption.streamCodec(this);
+        }
+    });
+    public static final Supplier<ParticleType<ColorParticleOption>> GLIMMER = PARTICLES.register("glimmer", () -> new ParticleType<ColorParticleOption>(false) {
         @Override
         public MapCodec<ColorParticleOption> codec() {
             return ColorParticleOption.codec(this);

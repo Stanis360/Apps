@@ -3,6 +3,7 @@ package io.github.stanis360.weltenbaum.client;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 
 /** Farben und Rahmen der beiden Menüs: dunkle Rinde mit hellem Holzrand. */
 final class Palette {
@@ -12,14 +13,67 @@ final class Palette {
     static final int BARK = 0xFF3A251B;
     static final int PANEL = 0xFF2A1A13;
     static final int SLOT = 0xFF1C110C;
-    static final int SLOT_EDGE = 0xFF6B4931;
+    static final int SLOT_EDGE = 0xFF573A27;
     static final int TEXT = 0xFFF6EAD6;
     static final int MUTED = 0xFFC2A78A;
     static final int GOLD = 0xFFFFD76A;
     static final int GOOD = 0xFF9BE07A;
     static final int WARN = 0xFFFFB061;
 
+    /** Kleine Ranken für die Ecken: d dunkel, m mittel, h hell, b Blüte, w Holz. */
+    private static final String[] VINE = {
+            "..ddd..........................",
+            ".dmhmd..ddd....................",
+            "dmhhmmddmhmd...ddd.....dd......",
+            "dmhmmwwdmmmdd.dmhmd...dmhd.....",
+            ".dmmwbbwwdmmwwwdmmmdwwdmmdww.b.",
+            "..dwwbbwwwwww.wwdddwwww.dd..wbb",
+            ".dmwd.wwdmd.....w............b.",
+            "dmhmmdw.dmhd...................",
+            "dhhmmdww.dmmd..................",
+            "dmmmd.ww..dd...................",
+            ".dddwww........................",
+            "..dmdw.........................",
+            ".dmhmw.........................",
+            ".dmmdw.........................",
+            "..dd.w.........................",
+            ".....b.........................",
+    };
+
     private Palette() {}
+
+    /** Ranke in einer Ecke, bei flip um 180 Grad gedreht. */
+    private static void vine(GuiGraphics g, int x, int y, boolean flip) {
+        for (int row = 0; row < VINE.length; row++) {
+            for (int column = 0; column < VINE[row].length(); column++) {
+                int color = switch (VINE[row].charAt(column)) {
+                    case 'd' -> 0xFF23431F;
+                    case 'm' -> 0xFF3F7A33;
+                    case 'h' -> 0xFF74B34C;
+                    case 'b' -> 0xFFFFD98C;
+                    case 'w' -> 0xFF5E3B28;
+                    default -> 0;
+                };
+                if (color != 0) {
+                    int px = flip ? x - column : x + column;
+                    int py = flip ? y - row : y + row;
+                    g.fill(px, py, px + 1, py + 1, color);
+                }
+            }
+        }
+    }
+
+    /** Blasses Bild in einem leeren Feld, das zeigt, was hineingehört. */
+    static void ghost(GuiGraphics g, Slot slot, ItemStack stack) {
+        if (slot.hasItem()) {
+            return;
+        }
+        g.renderFakeItem(stack, slot.x, slot.y);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0xB41C110C);
+        g.pose().popPose();
+    }
 
     static void window(GuiGraphics g, int x, int y, int width, int height, AbstractContainerMenu menu) {
         g.fill(x + 1, y, x + width - 1, y + height, EDGE);
@@ -33,6 +87,8 @@ final class Palette {
             int py = 4 + Math.floorMod(i * 104729, height - 16);
             g.fill(x + px, y + py, x + px + 1, y + py + 3 + i % 6, i % 3 == 0 ? 0xFF442C20 : 0xFF321F16);
         }
+        vine(g, x - 5, y - 5, false);
+        vine(g, x + width + 4, y + height + 4, true);
         for (Slot slot : menu.slots) {
             slot(g, x + slot.x, y + slot.y);
         }

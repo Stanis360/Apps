@@ -3,7 +3,6 @@ package io.github.stanis360.weltenbaum.block;
 import io.github.stanis360.weltenbaum.ModContent;
 import io.github.stanis360.weltenbaum.logic.Sort;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -95,8 +94,8 @@ public final class FruitBlock extends Block implements TreePart {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(AGE) == RIPE && random.nextInt(12) == 0) {
-            level.addParticle(ParticleTypes.END_ROD, pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.1 + random.nextDouble() * 0.5,
-                    pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0, -0.01, 0);
+            level.addParticle(TreeLeavesBlock.glimmer(sort.color), pos.getX() + 0.2 + random.nextDouble() * 0.6, pos.getY() + 0.1 + random.nextDouble() * 0.5,
+                    pos.getZ() + 0.2 + random.nextDouble() * 0.6, 0, -0.004, 0);
         }
     }
 }

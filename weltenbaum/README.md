@@ -1,6 +1,6 @@
 # Weltenbaum
 
-Ressourcen-Mod für Minecraft 1.21.1 mit NeoForge, gedacht für **All the Mods 10: To the Sky** und das eigene Modpack. Ein einziger Baum liefert dir alles: Du pfropfst fremde Zweige auf seine Äste, und jeder trägt Früchte mit anderem Inhalt. Er wächst von 60 auf rund 28.000 echte Blöcke, ab Größe 4 kannst du im Stamm nach oben laufen.
+Ressourcen-Mod für Minecraft 1.21.1 mit NeoForge, gedacht für **All the Mods 10: To the Sky** und das eigene Modpack. Ein einziger Baum liefert dir alles: Du pfropfst fremde Zweige auf seine Äste, und jeder trägt Früchte mit anderem Inhalt. Er wächst von rund 70 auf rund 30.000 echte Blöcke, ab Größe 4 kannst du im Stamm nach oben laufen.
 
 ## Installieren
 
@@ -57,17 +57,18 @@ Ein **Jahresring** im Menü rechts lässt den Baum weiterwachsen. Jeder Ring wir
 
 | Größe | Äste | Früchte am Baum | Blöcke | Rezept für den Ring (Ecken, Seiten) |
 |---|---|---|---|---|
-| 1 | 2 | 6 | 65 | – |
+| 1 | 2 | 6 | 73 | – |
 | 2 | 3 | 12 | 500 | Kupfer, Eisen, Mitte Weltenholz-Stamm |
 | 3 | 5 | 25 | 2.150 | Funken, Gold |
-| 4 | 7 | 42 | 6.200 | Lohen, Diamant |
-| 5 | 9 | 63 | 13.800 | Ender, Ur |
-| 6 | 12 | 96 | 28.400 | Smaragd, Stern |
+| 4 | 7 | 42 | 7.100 | Lohen, Diamant |
+| 5 | 9 | 63 | 14.700 | Ender, Ur |
+| 6 | 12 | 96 | 29.800 | Smaragd, Stern |
 
-- Ab **Größe 4** ist der Stamm hohl. Eine Wendeltreppe führt an jedem Ast auf einen Balkon und oben auf eine Plattform. Innen kannst du bauen und wohnen.
+- Ab **Größe 4** ist der Stamm hohl. Eine Wendeltreppe führt an jedem Ast auf einen Balkon und oben auf eine Plattform. Innen ist er mit warmem **Kernholz** ausgekleidet, das du auch bauen kannst (siehe JEI). Du kannst darin bauen und wohnen.
 - Ab **Größe 5** blüht auf der Plattform eine **Kronenfrucht**. Essen wirkt für immer, auch nach dem Tod: mehr Herzen, Tempo, Reichweite, Rüstung, Schaden, Abbautempo, höhere Sprünge oder Fliegen. Welche als Nächstes reift, wählst du im Menü. Sie braucht etwa 40 Minuten.
 - **Deine Bauten bleiben heil.** Der Baum wächst um alles herum, was du gebaut hast.
 - Abgeholzte Stellen bleiben offen, bis du im Menü auf „Heilen“ drückst. So kannst du Fenster und Zimmer ausschneiden. Weltenholz lässt sich verbauen.
+- **Nachts** leuchten Blüten und Früchte, und Glühwürmchen in den Farben deiner Äste schweben um die Krone.
 - **Umziehen:** Baust du das Wurzelherz ab, verschwindet der Baum. Im Herz stecken weiter alle Äste, Vorräte und Upgrades.
 
 ## Automatisch ernten

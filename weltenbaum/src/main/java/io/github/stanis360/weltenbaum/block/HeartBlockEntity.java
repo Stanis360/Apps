@@ -266,6 +266,30 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         }
     }
 
+    /** Nachts schweben Glühwürmchen in den Farben der Äste durch die Krone, auch von weitem sichtbar. */
+    public void clientTick() {
+        if (level == null || !getBlockState().getValue(HeartBlock.GROWN) || !TreeLeavesBlock.isDusk(level)) {
+            return;
+        }
+        // Im Schnitt eines alle fünf Ticks je Größe, der größte Baum bekommt also gut eines je Tick.
+        for (int i = (stage() + level.random.nextInt(5)) / 5; i > 0; i--) {
+            spawnFirefly();
+        }
+    }
+
+    private void spawnFirefly() {
+        double angle = level.random.nextDouble() * Math.PI * 2;
+        double distance = Math.sqrt(level.random.nextDouble()) * (TreeShape.spread(stage()) + 3);
+        double x = worldPosition.getX() + 0.5 + Math.cos(angle) * distance;
+        double y = worldPosition.getY() + 1 + level.random.nextDouble() * TreeShape.height(stage());
+        double z = worldPosition.getZ() + 0.5 + Math.sin(angle) * distance;
+        BlockPos pos = BlockPos.containing(x, y, z);
+        if (level.isLoaded(pos) && level.getBlockState(pos).isAir()) {
+            int color = sorts[level.random.nextInt(sites())].color;
+            level.addAlwaysVisibleParticle(TreeLeavesBlock.glimmer(color), true, x, y, z, stage() * 1.2, 0, 0);
+        }
+    }
+
     public void serverTick() {
         if (!(level instanceof ServerLevel server)) {
             return;
@@ -414,6 +438,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
     private BlockState stateFor(Cell cell) {
         return switch (cell.role()) {
             case WOOD -> natural(ModContent.WOOD.get());
+            case INNER -> natural(ModContent.HEARTWOOD.get());
             case GLOW -> natural(ModContent.GLOW_WOOD.get());
             case PLANK -> natural(ModContent.PLANKS.get());
             case LANTERN -> natural(ModContent.LANTERN.get());
@@ -476,6 +501,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
 
     private void startBuilding(int stage) {
         builtStage = stage;
+        syncToAll();
         pruneCursor = 0;
         built = 0;
         scanCursor = 0;
@@ -805,6 +831,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         }
         stack.consume(used, player);
         setChanged();
+        syncToAll();
         player.displayClientMessage(Component.translatable("message.weltenbaum.graft", ScionItem.sortName(sort), quality[site], TreeMath.MAX_QUALITY), true);
         if (level instanceof ServerLevel server) {
             server.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1, 0.8f + quality[site] * 0.1f);
@@ -1028,6 +1055,13 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
             serverPlayer.connection.send(getUpdatePacket());
         }
         return new HeartMenu(id, inventory, this);
+    }
+
+    /** Größe und Sorten für alle in der Nähe, damit die Glühwürmchen die richtigen Farben haben. */
+    private void syncToAll() {
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
     }
 
     private void syncToViewers(ServerLevel server) {

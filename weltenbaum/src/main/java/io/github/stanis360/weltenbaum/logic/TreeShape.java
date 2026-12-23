@@ -20,7 +20,7 @@ import org.jetbrains.annotations.Nullable;
  * Treppe vorbeikommt.
  */
 public final class TreeShape {
-    public enum Role { WOOD, GLOW, PLANK, STEP_LOW, STEP_HIGH, LANTERN, LEAF, DRAPE, DRAPE_TIP, CORD, FRUIT, CROWN_BUD }
+    public enum Role { WOOD, GLOW, PLANK, STEP_LOW, STEP_HIGH, LANTERN, LEAF, DRAPE, DRAPE_TIP, CORD, FRUIT, CROWN_BUD, INNER }
 
     /** {@code order} zwischen 0 und etwa 1,5 sagt, wann der Block an der Reihe ist. */
     public record Cell(int x, int y, int z, Role role, int site, float order) {
@@ -36,12 +36,12 @@ public final class TreeShape {
                         int cord, int drape, int roots) {}
 
     private static final Spec[] SPECS = {
-            new Spec(6, 0.4, 0.4, false, 2.7, 2.1, 1.7, 1.4, 3, 1, 2.6, 0, 0, 0, 0),
+            new Spec(6, 0.4, 0.4, false, 2.7, 2.1, 1.7, 1.4, 3, 1, 2.6, 0, 0, 0, 3),
             new Spec(12, 0.5, 1.3, false, 4.6, 3.3, 3.2, 2.3, 6, 2.2, 4.6, 0, 1, 1, 3),
             new Spec(23, 1.5, 2.7, false, 7.2, 4.9, 5.2, 3.5, 10, 3, 7.4, 0.6, 1, 2, 5),
-            new Spec(37, 3.4, 5, true, 10, 6.4, 7, 4.6, 15, 3, 11, 1, 1, 3, 6),
-            new Spec(54, 4, 6.6, true, 13, 8, 8.6, 5.5, 20, 3.4, 14.5, 1.4, 2, 4, 7),
-            new Spec(76, 4.8, 8.6, true, 16, 9.6, 10.6, 6.6, 26, 3.8, 19, 1.8, 2, 5, 8),
+            new Spec(37, 4.1, 5.6, true, 10, 6.4, 7, 4.6, 15, 3, 11, 1, 1, 3, 6),
+            new Spec(54, 4.6, 7.2, true, 13, 8, 8.6, 5.5, 20, 3.4, 14.5, 1.4, 2, 4, 7),
+            new Spec(76, 5.4, 9.2, true, 16, 9.6, 10.6, 6.6, 26, 3.8, 19, 1.8, 2, 5, 8),
     };
     private static final double TURN = Math.toRadians(150);
     private static final double STAIR_START = Math.toRadians(130);
@@ -77,6 +77,17 @@ public final class TreeShape {
     @Nullable
     public Cell at(int x, int y, int z) {
         return Math.abs(x) > 500 || Math.abs(y) > 500 || Math.abs(z) > 500 ? null : byKey.get(key(x, y, z));
+    }
+
+    /** Ungefähre Höhe bis über den Wipfel. */
+    public static int height(int stage) {
+        return (int) (SPECS[stage - 1].top + SPECS[stage - 1].crownHeight + 4);
+    }
+
+    /** Ungefährer Abstand der äußersten Blätter vom Stamm. */
+    public static double spread(int stage) {
+        Spec spec = SPECS[stage - 1];
+        return spec.trunk + spec.reach + spec.side + 3;
     }
 
     public static TreeShape build(int stage, long seed) {
@@ -163,7 +174,7 @@ public final class TreeShape {
         }
 
         double innerRadius(double y) {
-            return Math.max(2.3, spec.trunk - 1.4);
+            return Math.max(2.3, spec.trunk - 1.9);
         }
 
         void hollowTrunk() {
@@ -221,10 +232,22 @@ public final class TreeShape {
                         if (spec.hollow && distance < innerRadius(y) + 0.2) {
                             continue;
                         }
-                        put(x, y, z, vein(angle, y, distance, radius) || stairLight(angle, y, distance) ? Role.GLOW : Role.WOOD, -1, at(y) + distance * 0.002);
+                        Role role = vein(angle, y, distance, radius) || stairLight(angle, y, distance) ? Role.GLOW
+                                : lining(x, y, z, distance) ? Role.INNER : Role.WOOD;
+                        put(x, y, z, role, -1, at(y) + distance * 0.002);
                     }
                 }
             }
+        }
+
+        /** Innenseite der Wand, aber nur wo außen noch Rinde davor sitzt. */
+        boolean lining(int x, int y, int z, double distance) {
+            return spec.hollow && distance < innerRadius(y) + 1.3
+                    && inTrunk(x + Integer.signum(x), y + 1, z) && inTrunk(x, y + 1, z + Integer.signum(z));
+        }
+
+        boolean inTrunk(int x, int y, int z) {
+            return Math.hypot(x, z) <= trunkRadius(y, Math.atan2(z, x)) + 0.25;
         }
 
         /** Alle paar Stufen leuchtet innen ein Holzblock in der Wand neben der Treppe. */
@@ -249,16 +272,21 @@ public final class TreeShape {
                 if (Math.abs(Math.IEEEremainder(angle - ENTRANCE, Math.PI * 2)) < 0.5) {
                     angle += 0.6;
                 }
-                double x = Math.cos(angle) * spec.base * 0.8;
-                double z = Math.sin(angle) * spec.base * 0.8;
+                if (stage == 1) {
+                    // Beim jungen Baum liegen die Wurzeln gerade am Stamm, sonst hängen sie nur an einer Kante.
+                    angle = ENTRANCE + (i + 1) * Math.PI / 2;
+                }
+                double from = stage == 1 ? 1 : spec.base * 0.8;
+                double x = Math.cos(angle) * from;
+                double z = Math.sin(angle) * from;
                 // Der Wurzelanlauf fällt schnell auf den Boden ab.
-                double y = stage >= 3 ? 1.4 + stage * 0.3 : 1;
+                double y = stage >= 3 ? 1.4 + stage * 0.3 : stage - 1;
                 double slope = stage >= 3 ? 0.42 : 0.5;
-                double length = spec.base * 0.7 + 1.5 + random.nextDouble() * 2.5;
+                double length = stage == 1 ? 0.7 + random.nextDouble() * 0.6 : spec.base * 0.7 + 1.5 + random.nextDouble() * 2.5;
                 double down = 0.02;
-                double bend = (random.nextDouble() - 0.5) * 0.12;
-                int depth = 10 + stage * 5;
-                for (double s = 0; y > -depth && s < length + depth * 1.6; s += 0.6) {
+                double bend = stage == 1 ? 0 : (random.nextDouble() - 0.5) * 0.12;
+                int depth = stage == 1 ? 1 : 10 + stage * 5;
+                for (double s = 0; y > -depth && s < (stage == 1 ? length : length + depth * 1.6); s += 0.6) {
                     double thick = Math.max(0.35, (stage >= 5 ? 1.5 : stage >= 3 ? 1 : 0.5) * (1 - s / (length + depth * 1.6)));
                     // Erst flach über den Boden, dann nach unten in die Leere.
                     blob(x, y, z, thick, Role.WOOD, 0.02 + s * 0.004);

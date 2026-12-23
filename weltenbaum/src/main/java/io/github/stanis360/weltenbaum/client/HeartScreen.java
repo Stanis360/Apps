@@ -3,6 +3,7 @@ package io.github.stanis360.weltenbaum.client;
 import io.github.stanis360.weltenbaum.ModContent;
 import io.github.stanis360.weltenbaum.TreeConfig;
 import io.github.stanis360.weltenbaum.block.HeartBlockEntity;
+import io.github.stanis360.weltenbaum.block.TreeLeavesBlock;
 import io.github.stanis360.weltenbaum.data.Power;
 import io.github.stanis360.weltenbaum.item.ScionItem;
 import io.github.stanis360.weltenbaum.item.UpgradeType;
@@ -11,8 +12,10 @@ import io.github.stanis360.weltenbaum.logic.TreeMath;
 import io.github.stanis360.weltenbaum.menu.HeartMenu;
 import io.github.stanis360.weltenbaum.net.FruitDataPayload;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -24,6 +27,7 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
 /** Links der Baum zum Anklicken, rechts die Werte. Zweite Seite ist das Sortenbuch. */
@@ -46,6 +50,8 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
     private Page page = Page.TREE;
     private int selected;
     private Sort bookSort = Sort.WILD;
+    /** Helligkeit je Bildpunkt einer Krone, 0 heißt leer. */
+    private final Map<Integer, float[]> crowns = new HashMap<>();
 
     public HeartScreen(HeartMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -159,7 +165,25 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, Component.translatable("gui.weltenbaum.stage", title, heart.stage()), 9, 7, Palette.GOLD, false);
+        g.drawString(font, Component.translatable("gui.weltenbaum.stage", title, heart.stage()), 12, 7, Palette.GOLD, false);
+        for (int i = 0; i < HeartBlockEntity.SLOTS; i++) {
+            Palette.ghost(g, menu.slots.get(i), ghostItem(i));
+        }
+    }
+
+    private ItemStack ghostItem(int slot) {
+        if (slot < HeartBlockEntity.FEED_SLOTS) {
+            return new ItemStack(slot == 0 ? Items.BONE_MEAL : slot == 1 ? Items.WHEAT : Items.OAK_LEAVES);
+        }
+        if (slot == HeartBlockEntity.WATER_SLOT) {
+            return new ItemStack(Items.WATER_BUCKET);
+        }
+        return switch (slot - HeartBlockEntity.FIRST_UPGRADE_SLOT) {
+            case 0 -> ModContent.RINGS.get(Math.min(heart.stage(), ModContent.RINGS.size()) - 1).toStack();
+            case 1 -> ModContent.FERTILIZER.toStack();
+            case 2 -> ModContent.SWEETNESS.toStack();
+            default -> ModContent.DEEP_ROOTS.toStack();
+        };
     }
 
     private void renderStatus(GuiGraphics g, int mouseX, int mouseY) {
@@ -214,9 +238,7 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
         Palette.panel(g, TREE_X, TREE_Y, TREE_W, TREE_H);
         g.pose().pushPose();
         g.pose().translate(TREE_X, TREE_Y, 0);
-        g.fillGradient(0, 0, TREE_W, 98, 0xFF24465A, 0xFFB98E62);
-        g.fill(0, 98, TREE_W, TREE_H, 0xFF4C7A34);
-        g.fill(0, 101, TREE_W, TREE_H, 0xFF5A3D28);
+        renderSky(g);
         int stage = heart.stage();
         int middle = TREE_W / 2;
         for (int site = 1; site < heart.sites(); site++) {
@@ -246,13 +268,47 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
         g.pose().popPose();
     }
 
+    /** Himmel nach der Tageszeit, davor zwei Hügelketten. */
+    private void renderSky(GuiGraphics g) {
+        boolean night = heart.getLevel() != null && TreeLeavesBlock.isDusk(heart.getLevel());
+        g.fillGradient(0, 0, TREE_W, 98, night ? 0xFF0B1028 : 0xFF3F7FA8, night ? 0xFF3B3A63 : 0xFFF0D5A0);
+        if (night) {
+            for (int i = 0; i < 34; i++) {
+                int x = Math.floorMod(i * 7919, TREE_W);
+                int y = Math.floorMod(i * 4327, 74);
+                g.fill(x, y, x + 1, y + 1, i % 4 == 0 ? 0xFFFFF6D8 : 0xFF8088B8);
+            }
+        } else {
+            cloud(g, 12, 13);
+            cloud(g, 84, 25);
+        }
+        for (int x = 0; x < TREE_W; x++) {
+            int far = 80 + (int) Math.round(5 * Math.sin(x * 0.07 + 1) + 2 * Math.sin(x * 0.19));
+            int near = 90 + (int) Math.round(3 * Math.sin(x * 0.09 + 4) + Math.sin(x * 0.31));
+            g.fill(x, far, x + 1, 98, night ? 0xFF262B4C : 0xFF8FB08A);
+            g.fill(x, near, x + 1, 98, night ? 0xFF1C2A35 : 0xFF6B9A55);
+            int blade = Math.floorMod(x * 31, 5) == 0 ? 1 : 0;
+            g.fill(x, 97 - blade, x + 1, 101, night ? 0xFF2C5030 : 0xFF57913B);
+            g.fill(x, 101, x + 1, TREE_H, 0xFF5A3D28);
+            g.fill(x, 101, x + 1, 102 + Math.floorMod(x * 17, 3), night ? 0xFF22402A : 0xFF447330);
+            if (Math.floorMod(x * 29, 7) == 0) {
+                g.fill(x, 105, x + 1, 106, 0xFF75543A);
+            }
+        }
+    }
+
+    private static void cloud(GuiGraphics g, int x, int y) {
+        g.fill(x, y + 2, x + 17, y + 4, 0x90FFFFFF);
+        g.fill(x + 3, y, x + 11, y + 2, 0x90FFFFFF);
+        g.fill(x + 6, y + 4, x + 22, y + 5, 0x60FFFFFF);
+    }
+
     private void renderCrown(GuiGraphics g, int site, int hovered) {
         Blob b = blob(site);
         Sort sort = heart.sort(site);
         boolean neighbor = TreeMath.areNeighbors(selected, site, heart.sites()) && Sort.cross(heart.sort(selected), sort) != null;
         int rim = site == selected ? 0xFFFFFFFF : site == hovered ? 0xFFFFE9B0 : neighbor ? Palette.GOLD : 0xFF1B1410;
-        disc(g, b, 1.4, rim, site, false);
-        disc(g, b, 0, sort.color, site, true);
+        paintCrown(g, b, site, sort.color, rim);
         int fruits = TreeMath.fruitsPerCrown(heart.stage());
         for (int i = 0; i < fruits; i++) {
             int x = b.x - b.radius + 2 + (int) ((i + 0.5) * (b.radius * 2 - 3) / fruits);
@@ -268,23 +324,48 @@ public final class HeartScreen extends AbstractContainerScreen<HeartMenu> {
         }
     }
 
-    private void disc(GuiGraphics g, Blob b, double grow, int color, int site, boolean shaded) {
-        for (int y = -b.radius - 2; y <= b.radius + 2; y++) {
-            for (int x = -b.radius - 2; x <= b.radius + 2; x++) {
-                double bump = 1 + 0.1 * Math.sin(Math.atan2(y, x) * 5 + site * 1.7);
-                double distance = Math.hypot(x, y * 1.25) / bump;
-                if (distance > b.radius + grow) {
-                    continue;
+    private void paintCrown(GuiGraphics g, Blob b, int site, int color, int rim) {
+        int half = b.radius + 3;
+        int size = half * 2 + 1;
+        float[] light = crowns.computeIfAbsent(site << 8 | b.radius, key -> crownLight(b.radius, site));
+        for (int y = 0; y < size; y++) {
+            for (int x = 0; x < size; x++) {
+                float value = light[y * size + x];
+                if (value > 0) {
+                    g.fill(b.x + x - half, b.y + y - half, b.x + x - half + 1, b.y + y - half + 1, Palette.shade(color, value));
+                } else if (x > 0 && light[y * size + x - 1] > 0 || x < size - 1 && light[y * size + x + 1] > 0
+                        || y > 0 && light[(y - 1) * size + x] > 0 || y < size - 1 && light[(y + 1) * size + x] > 0) {
+                    g.fill(b.x + x - half, b.y + y - half, b.x + x - half + 1, b.y + y - half + 1, rim);
                 }
-                int pixel = color;
-                if (shaded) {
-                    float light = 1.05f - (x + y * 1.6f) / (b.radius * 4f);
-                    int noise = Math.floorMod(x * 31 + y * 57 + x * y * 7 + site * 13, 7);
-                    pixel = Palette.shade(color, light * (noise == 0 ? 0.8f : noise == 1 ? 1.12f : 1));
-                }
-                g.fill(b.x + x, b.y + y, b.x + x + 1, b.y + y + 1, pixel);
             }
         }
+    }
+
+    /** Die Krone besteht aus runden Laubballen, von hinten oben nach vorn unten übereinander gemalt. */
+    private static float[] crownLight(int radius, int site) {
+        int half = radius + 3;
+        int size = half * 2 + 1;
+        float[] light = new float[size * size];
+        double[][] balls = {{0, -0.42, 0.52}, {-0.48, -0.2, 0.46}, {0.46, -0.16, 0.48}, {0, 0.05, 0.6},
+                {-0.6, 0.2, 0.38}, {0.6, 0.24, 0.38}, {-0.22, 0.32, 0.42}, {0.28, 0.34, 0.4}};
+        for (int i = 0; i < balls.length; i++) {
+            double cx = (balls[i][0] + 0.09 * Math.sin(site * 2.3 + i * 1.9)) * radius;
+            double cy = (balls[i][1] + 0.06 * Math.sin(site * 1.7 + i * 2.7)) * radius;
+            double r = balls[i][2] * radius;
+            for (int y = 0; y < size; y++) {
+                for (int x = 0; x < size; x++) {
+                    double dx = (x - half - cx) / r;
+                    double dy = (y - half - cy) / r;
+                    if (dx * dx + dy * dy > 1) {
+                        continue;
+                    }
+                    double lit = -0.45 * dx - 0.8 * dy + 0.16 * (Math.floorMod(x * 73 ^ y * 151 ^ site * 37, 5) - 2);
+                    double base = 0.94 - 0.16 * (y - half) / radius;
+                    light[y * size + x] = (float) (base * (lit > 0.55 ? 1.28 : lit > 0.05 ? 1.06 : lit > -0.45 ? 0.86 : 0.64));
+                }
+            }
+        }
+        return light;
     }
 
     // ---------------------------------------------------------------- Werte rechts

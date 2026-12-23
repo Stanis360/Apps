@@ -40,7 +40,7 @@ for old in (f'assets/{M}', f'data/{M}/recipe', f'data/{M}/loot_table', f'data/{M
 SORTS = {
     'wild': ('#2f6b22', '#4f9a32', '#86cc4c', '#f4f0c8', '#e8503a', '#ffd0a0', 'leaf', 'orb', 'Wildzweig', 'Wild'),
     'copper': ('#9a4a1c', '#db7430', '#ffae5e', '#ffd9a0', '#e8854a', '#ffe0b8', 'leaf', 'orb', 'Kupferzweig', 'Copper'),
-    'frost': ('#8fbcdc', '#c9e8f8', '#ffffff', '#a8e4ff', '#9fe6ff', '#ffffff', 'needle', 'crystal', 'Frostzweig', 'Frost'),
+    'frost': ('#a9d4f2', '#dbf2ff', '#ffffff', '#a8e4ff', '#9fe6ff', '#ffffff', 'needle', 'crystal', 'Frostzweig', 'Frost'),
     'ember': ('#7a1230', '#c22a48', '#f05a68', '#ffb060', '#ff5a3c', '#ffd890', 'leaf', 'lantern', 'Glutzweig', 'Ember'),
     'gold': ('#b07a10', '#eeb51e', '#ffe264', '#fff6c0', '#ffc928', '#fffbd8', 'leaf', 'orb', 'Goldzweig', 'Gold'),
     'amethyst': ('#5a2c9a', '#9150d8', '#c890ff', '#f4c8ff', '#c07cff', '#ffe8ff', 'blossom', 'crystal', 'Kristallzweig', 'Amethyst'),
@@ -56,7 +56,7 @@ SORTS = {
     'ender': ('#0a3440', '#17626a', '#2f9c94', '#d070ff', '#1c8c7c', '#b0ffe0', 'leaf', 'orb', 'Enderzweig', 'Ender'),
     'spell': ('#2c2488', '#5c4ce0', '#9c94ff', '#70fff0', '#7060ff', '#a0fff8', 'blossom', 'star', 'Zauberzweig', 'Spell'),
     'ancient': ('#33201e', '#64403a', '#98685a', '#ffb878', '#7c5048', '#ffc890', 'needle', 'lantern', 'Urzweig', 'Ancient'),
-    'star': ('#d8a8d8', '#fbe0f4', '#ffffff', '#ffe88a', '#fff4c8', '#ffffff', 'blossom', 'star', 'Sternzweig', 'Star'),
+    'star': ('#ecc4f0', '#ffecfa', '#ffffff', '#ffe88a', '#fff4c8', '#ffffff', 'blossom', 'star', 'Sternzweig', 'Star'),
     'dawn': ('#c43c84', '#ff78b0', '#ffc0c8', '#ffe27a', '#ff9c5c', '#fff4b0', 'blossom', 'star', 'Morgenrotzweig', 'Dawn'),
 }
 FRUIT_NAMES = {
@@ -99,6 +99,43 @@ def bark(seed):
 
 png('block/world_bark', bark(3))
 png('block/world_bark_2', bark(8))
+for n, seed in (('heartwood', 21), ('heartwood_2', 26)):
+    r = np.random.RandomState(seed)
+    grain = np.zeros((16, 16, 4))
+    grain[..., 3] = 255
+    tone = 0.0
+    for x in range(16):
+        tone = 0.6 * tone + 0.4 * r.uniform(-1, 1)
+        for y in range(16):
+            sway = (x + int(1.4 * math.sin(y * 0.39 + seed))) % 16
+            grain[y, sway, :3] = mix(rgb('#b9743f'), rgb('#d99a58') if tone > 0 else rgb('#8f522c'), min(1, abs(tone) * 1.8)) * (0.97 + 0.05 * r.rand())
+    if n == 'heartwood_2':
+        for y in range(16):
+            for x in range(16):
+                d = math.hypot((x - 8) * 1.5, y - 7.5)
+                if d < 5.2:
+                    grain[y, x, :3] = rgb(['#6b3a20', '#8a4e2b', '#a8622f', '#8f522c', '#b9743f', '#a5663a'][int(d)])
+    png(f'block/{n}', grain)
+MOSS = (1, 2, 3, 4)
+for n in MOSS:
+    r = np.random.RandomState(40 + n)
+    moss = np.zeros((16, 16, 4))
+    for _ in range(3 + n % 3):
+        cx, cy, w = r.uniform(0, 16), r.uniform(1, 15), r.uniform(1.4, 3.8)
+        for y in range(16):
+            for x in range(16):
+                if math.hypot(x - cx, (y - cy) * 0.8) < w * (0.75 + 0.45 * r.rand()):
+                    moss[y, x] = [*rgb(['#557f33', '#6d9a40', '#446a2b', '#83ae50'][r.randint(4)]) * (1.08 - 0.03 * (y - cy)), 255]
+    png(f'block/moss_{n}', np.clip(moss, 0, 255))
+cap = np.zeros((16, 16, 4))
+cap[..., 3] = 255
+gills = cap.copy()
+for y in range(16):
+    for x in range(16):
+        cap[y, x, :3] = mix(rgb('#e8b878'), rgb('#b4643a'), (y % 8) / 8) * (0.95 + 0.08 * rng.rand())
+        gills[y, x, :3] = rgb('#ffe2a0') if x % 2 else rgb('#ffbe5e')
+png('block/shelf_cap', cap)
+png('block/shelf_gills', gills)
 veins = np.zeros((16, 16, 4))
 x = 7
 for y in range(16):
@@ -141,10 +178,10 @@ png('block/world_planks', planks)
 # ------------------------------------------------------------------ Laub
 
 
-def leaves(sort, fluffy):
+def leaves(sort, fluffy, version=0):
     dark, mid, light, bloom, *_ = SORTS[sort]
     style = SORTS[sort][6]
-    r = np.random.RandomState(abs(hash_of(sort)) % 9999 + fluffy)
+    r = np.random.RandomState(abs(hash_of(sort)) % 9999 + fluffy + version * 31)
     a = np.zeros((16, 16, 4))
     dark, mid, light, bloom = map(rgb, (dark, mid, light, bloom))
     if not fluffy:
@@ -166,7 +203,9 @@ def leaves(sort, fluffy):
             if fluffy and not (0 <= x < 16 and 0 <= y < 16):
                 continue
             a[y % 16, x % 16] = [*np.clip(tone * s, 0, 255), 255]
-    blooms = {'blossom': 11, 'leaf': 3, 'needle': 2}[style]
+    # Im Schatten würden helle Blüten grau wirken, deshalb hier gedämpft. Die leuchtenden sitzen als eigene Büschel im Laub.
+    bloom = mix(light, bloom, 0.45)
+    blooms = {'blossom': 9, 'leaf': 2, 'needle': 1}[style]
     for _ in range(blooms):
         cx, cy = r.randint(1, 15), r.randint(1, 15)
         if a[cy, cx, 3] == 0:
@@ -177,7 +216,20 @@ def leaves(sort, fluffy):
         for dx, dy, s in pts:
             a[cy + dy, cx + dx] = [*np.clip(bloom * s, 0, 255), 255]
         if style == 'blossom':
-            a[cy, cx, :3] = mix(light, rgb('#fff0a0'), 0.8)
+            a[cy, cx, :3] = mix(light, rgb('#fff0a0'), 0.4)
+    return a
+
+
+def blossoms(sort):
+    """Leuchtende Blütenbüschel, nachts die Lichtpunkte der Krone."""
+    light, bloom, shine = rgb(SORTS[sort][2]), rgb(SORTS[sort][3]), rgb(SORTS[sort][5])
+    r = np.random.RandomState(hash_of(sort) % 5555)
+    a = np.zeros((16, 16, 4))
+    for _ in range(5):
+        cx, cy = r.randint(2, 14), r.randint(2, 14)
+        for dx, dy, c in ((0, 0, mix(shine, rgb('#ffffff'), 0.4)), (1, 0, bloom), (-1, 0, bloom), (0, 1, bloom * 0.92), (0, -1, mix(bloom, shine, 0.4)), (1, 1, mix(light, bloom, 0.5))):
+            if dx or dy or a[cy, cx, 3] == 0:
+                a[cy + dy, cx + dx] = [*np.clip(c, 0, 255), 255]
     return a
 
 
@@ -221,7 +273,9 @@ def glow_only(a):
 
 for s in SORTS:
     png(f'block/leaves_{s}', leaves(s, 0))
+    png(f'block/leaves_{s}_2', leaves(s, 0, 1))
     png(f'block/leaves_{s}_fluff', leaves(s, 1))
+    png(f'block/blossoms_{s}', blossoms(s))
     png(f'block/drape_{s}', drape(s, 0))
     png(f'block/drape_{s}_tip', drape(s, 1))
 cord = np.zeros((16, 16, 4))
@@ -242,10 +296,10 @@ def skin(sort):
     for y in range(16):
         for x in range(16):
             t = 0.5 - 0.5 * math.cos((x + 0.5) / 16 * math.pi * 2)
-            c = fruit * (0.72 + 0.36 * t) * (1.1 - 0.022 * y) * (0.96 + 0.08 * r.rand())
+            c = np.minimum(255, fruit * (0.8 + 0.28 * t) * (1.18 - 0.036 * y)) * (0.97 + 0.05 * r.rand())
             if shape in ('crystal', 'star'):
                 facet = (x // 4 + y // 5) % 3
-                c = fruit * (0.86 + 0.16 * facet)
+                c = np.minimum(255, fruit * (0.86 + 0.16 * facet) * (1.12 - 0.024 * y))
                 if (x + y) % 9 == 0:
                     c = mix(c, shine, 0.75)
             if shape == 'lantern':
@@ -254,10 +308,10 @@ def skin(sort):
                 c = fruit * 0.66 if rib else mix(fruit, shine, heart * 0.9)
             a[y, x, :3] = c
     if shape == 'orb':
-        for px, py in ((4, 3), (5, 3), (4, 4), (12, 5), (11, 4)):
-            a[py, px, :3] = shine
-        for _ in range(8):
-            a[r.randint(6, 15), r.randint(16), :3] = mix(fruit, shine, 0.5)
+        for px, py in ((5, 3), (6, 3), (5, 4), (6, 4), (5, 5)):
+            a[py, px, :3] = mix(fruit, shine, 0.8)
+        for _ in range(7):
+            a[r.randint(7, 15), r.randint(16), :3] *= 0.86
     return a
 
 
@@ -400,6 +454,13 @@ for n in range(4):
             if math.hypot(u, v) < 3.4 - 0.2 * n:
                 a[y, x] = [255 - 14 * y, 255 - 14 * y, 255 - 14 * y, 255]
     png(f'particle/petal_{n}', a)
+glim = np.zeros((16, 16, 4))
+for y in range(16):
+    for x in range(16):
+        d = math.hypot(x - 7.5, y - 7.5)
+        glim[y, x] = [255, 255, 255, 255 if d < 2.2 else 150 * max(0, 1 - d / 7.6) ** 1.6]
+png('particle/glimmer', glim)
+write(f'assets/{M}/particles/glimmer.json', {'textures': [f'{M}:glimmer']})
 write(f'assets/{M}/particles/petal.json', {'textures': [f'{M}:petal_{n}' for n in range(4)]})
 
 # ------------------------------------------------------------------ Modelle
@@ -408,14 +469,16 @@ B = lambda s: f'{M}:block/{s}'
 LIGHT = {'block_light': 15, 'sky_light': 15}
 
 
-def box(a, b, tex, glow=False, cull=False, uv=None, rot=None, faces=FACES, **over):
+def box(a, b, tex, glow=False, cull=False, uv=None, rot=None, faces=FACES, tint=False, **over):
     e = {'from': a, 'to': b, 'faces': {}}
     for f in faces:
         face = {'texture': '#' + over.get(f, tex)}
         if uv:
             face['uv'] = uv
         if cull:
-            face['cullface'] = f
+            face['cullface'] = f if cull is True else cull
+        if tint:
+            face['tintindex'] = 0
         e['faces'][f] = face
     if rot:
         e['rotation'] = rot
@@ -429,22 +492,32 @@ def model(name, textures, elements, **extra):
     write(f'assets/{M}/models/block/{name}.json', {'parent': 'minecraft:block/block', 'textures': textures, 'elements': elements, **extra})
 
 
-def cross(tex, glow=False, y0=0, y1=16, half=8, uv=(0, 0, 16, 16), inflate=0.0):
+def cross(tex, glow=False, y0=0, y1=16, half=8, uv=(0, 0, 16, 16), inflate=0.0, tint=False):
     out = []
     for axis in ('ns', 'ew'):
         a, b = ([8 - half, y0, 8 + inflate], [8 + half, y1, 8 + inflate]) if axis == 'ns' else ([8 + inflate, y0, 8 - half], [8 + inflate, y1, 8 + half])
         e = box(a, b, tex, glow, uv=list(uv), rot={'origin': [8, 8, 8], 'axis': 'y', 'angle': 45, 'rescale': False},
-                faces=('north', 'south') if axis == 'ns' else ('east', 'west'))
+                faces=('north', 'south') if axis == 'ns' else ('east', 'west'), tint=tint)
         e['shade'] = False
         out.append(e)
     return out
 
 
 FULL = ([0, 0, 0], [16, 16, 16])
-write(f'assets/{M}/models/block/world_wood.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': B('world_bark')}})
-write(f'assets/{M}/models/block/world_wood_2.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': B('world_bark_2')}})
+for n, t in (('world_wood', 'world_bark'), ('world_wood_2', 'world_bark_2'), ('heartwood', 'heartwood'), ('heartwood_2', 'heartwood_2')):
+    model(n, {'particle': B(t), 'all': B(t)}, [box(*FULL, 'all', cull=True, tint=True)])
+SIDES = ('north', 'south', 'east', 'west')
+for n in MOSS:
+    model(f'world_wood_moss_{n}', {'particle': B('world_bark'), 'all': B('world_bark'), 'moss': B(f'moss_{n}')},
+          [box(*FULL, 'all', cull=True, tint=True), box([-0.03, 0, -0.03], [16.03, 16, 16.03], 'moss', cull=True, faces=SIDES, uv=[0, 0, 16, 16])], render_type='minecraft:cutout')
+# Baumpilze sitzen nur an freien Seiten: Alle Flächen verschwinden, wenn nördlich ein voller Block steht.
+SHELF = lambda x, y, w, d: [box([x, y, -d], [x + w, y + 1.5, 0], 'cap', cull='north', uv=[0, 0, 8, 2], up='cap', down='gills'),
+                            box([x + 1, y + 1.5, 1 - d], [x + w - 1, y + 2.2, 0], 'cap', cull='north', uv=[0, 0, 8, 2]),
+                            box([x + 1, y - 0.6, 1 - d], [x + w - 1, y, 0], 'gills', True, cull='north', uv=[0, 0, 8, 2])]
+model('world_wood_shelf', {'particle': B('world_bark'), 'all': B('world_bark_2'), 'cap': B('shelf_cap'), 'gills': B('shelf_gills')},
+      [box(*FULL, 'all', cull=True, tint=True)] + SHELF(1, 10, 8, 4) + SHELF(7, 5, 7, 5) + SHELF(3, 1.5, 5, 3))
 model('glow_wood', {'particle': B('world_bark'), 'bark': B('world_bark'), 'vein': B('glow_vein')},
-      [box(*FULL, 'bark', cull=True), box([-0.02] * 3, [16.02] * 3, 'vein', True, cull=True, uv=[0, 0, 16, 16])], render_type='minecraft:cutout')
+      [box(*FULL, 'bark', cull=True, tint=True), box([-0.02] * 3, [16.02] * 3, 'vein', True, cull=True, uv=[0, 0, 16, 16])], render_type='minecraft:cutout')
 write(f'assets/{M}/models/block/world_planks.json', {'parent': 'minecraft:block/cube_all', 'textures': {'all': B('world_planks')}})
 write(f'assets/{M}/models/block/world_log.json', {'parent': 'minecraft:block/cube_column', 'textures': {'end': B('world_log_top'), 'side': B('world_bark')}})
 write(f'assets/{M}/models/block/world_log_horizontal.json', {'parent': 'minecraft:block/cube_column_horizontal', 'textures': {'end': B('world_log_top'), 'side': B('world_bark')}})
@@ -454,9 +527,13 @@ for n, p in (('world_stairs', 'stairs'), ('world_stairs_inner', 'inner_stairs'),
 
 for s in SORTS:
     t = {'particle': B(f'leaves_{s}'), 'leaves': B(f'leaves_{s}'), 'fluff': B(f'leaves_{s}_fluff')}
-    cube = box(*FULL, 'leaves', cull=True)
+    cube = box(*FULL, 'leaves', cull=True, tint=True)
+    fluff = cross('fluff', y0=-5, y1=21, half=17, tint=True)
     model(f'leaves_{s}', t, [cube], render_type='minecraft:cutout_mipped')
-    model(f'leaves_{s}_fluffy', t, [cube] + cross('fluff', y0=-5, y1=21, half=17), render_type='minecraft:cutout_mipped')
+    model(f'leaves_{s}_fluffy', t, [cube] + fluff, render_type='minecraft:cutout_mipped')
+    model(f'leaves_{s}_fluffy_2', {**t, 'leaves': B(f'leaves_{s}_2')}, [cube] + fluff, render_type='minecraft:cutout_mipped')
+    model(f'leaves_{s}_blooming', {**t, 'leaves': B(f'leaves_{s}_2'), 'bloom': B(f'blossoms_{s}')},
+          [cube] + fluff + cross('bloom', True, y0=-3, y1=19, half=15, inflate=0.4), render_type='minecraft:cutout_mipped')
     for tip in ('', '_tip'):
         el = cross('d', half=8)
         if tip:
@@ -479,20 +556,28 @@ def fruit_model(sort, age):
     def body(w, top, bottom, rot=None, glow=ripe):
         el.append(box([8 - w * k, cap - bottom * k, 8 - w * k], [8 + w * k, cap - top * k, 8 + w * k], 'skin', glow, uv=[0, 0, 16, 16], rot=rot))
     turn = {'origin': [8, 8, 8], 'axis': 'y', 'angle': 45}
+
+    # Achteckige Scheiben übereinander wirken rund. Jede Scheibe besteht aus vier gekreuzten Quadern, minimal versetzt gegen Flimmern.
+    def discs(profile):
+        top0, bottom0 = profile[0][1], profile[-1][2]
+        for w, top, bottom in profile:
+            v = [16 * (t - top0) / (bottom0 - top0) for t in (top, bottom)]
+            n = w * 0.414
+            for i, (wx, wz, rot) in enumerate(((w, n, None), (n, w, None), (w, n, turn), (n, w, turn))):
+                e = 0.012 * i
+                b = box([8 - wx * k, cap - bottom * k - e, 8 - wz * k], [8 + wx * k, cap - top * k + e, 8 + wz * k], 'skin', ripe, uv=[8 - wx * 1.5, v[0], 8 + wx * 1.5, v[1]], rot=rot)
+                for f, across in (('north', wx), ('south', wx), ('east', wz), ('west', wz)):
+                    b['faces'][f]['uv'] = [round(8 - across * 1.5, 2), round(v[0], 2), round(8 + across * 1.5, 2), round(v[1], 2)]
+                for f in ('up', 'down'):
+                    y = v[0] if f == 'up' else v[1]
+                    b['faces'][f]['uv'] = [4, min(15, y), 12, min(16, y + 1)]
+                el.append(b)
     if shape == 'orb':
-        body(4.6, 2.4, 9.6)
-        body(3.7, 1.8, 10.4)
-        body(4.0, 2.9, 9.0, turn)
+        discs([(2.6, 1.7, 2.6), (4.0, 2.6, 4.0), (4.8, 4.0, 7.8), (4.1, 7.8, 9.3), (2.7, 9.3, 10.3)])
     elif shape == 'crystal':
-        body(2.4, 1.6, 12.4)
-        body(3.6, 3.6, 9.4)
-        body(3.6, 4.4, 8.6, turn)
-        body(1.2, 1.6, 13.6)
+        discs([(1.3, 1.4, 2.8), (2.6, 2.8, 4.4), (3.7, 4.4, 7.2), (2.7, 7.2, 9.6), (1.7, 9.6, 11.6), (0.8, 11.6, 13.2)])
     elif shape == 'lantern':
-        body(3.2, 1.8, 11.2)
-        body(4.6, 3.2, 9.4)
-        body(4.2, 3.8, 8.8, turn)
-        body(1.0, 1.8, 12.6)
+        discs([(2.4, 1.7, 2.7), (3.8, 2.7, 4.2), (4.5, 4.2, 8.6), (3.7, 8.6, 10.2), (2.2, 10.2, 11.4), (0.7, 11.4, 12.9)])
     else:
         body(3.0, 3.4, 9.4)
         body(1.4, 1.6, 12.6)
@@ -566,13 +651,28 @@ for y in range(16):
         weave[y, x, :3] = c * (0.8 if edge else 1.05) * (0.95 + 0.08 * rng.rand())
 png('block/basket', weave)
 tex = {'particle': B('basket'), 'weave': B('basket'), 'rim': B('world_planks'), 'bark': B('world_bark'), 'glow': B('lantern_glow'),
-       'a': B('fruit_wild'), 'b': B('fruit_gold'), 'c': B('fruit_amethyst'), 'd': B('fruit_diamond')}
+       'a': B('fruit_wild'), 'b': B('fruit_gold'), 'c': B('fruit_amethyst'), 'd': B('fruit_diamond'), 'e': B('fruit_ember')}
+
+
+def basket_fruit(x, y, z, r, skin):
+    out = []
+    for share, low, high in ((0.62, -1, -0.62), (0.9, -0.62, -0.3), (1, -0.3, 0.35), (0.86, 0.35, 0.66), (0.55, 0.66, 0.92)):
+        w = r * share
+        for i, (wx, wz) in enumerate(((w, w * 0.5), (w * 0.5, w), (w * 0.78, w * 0.78))):
+            v = [8 - 8 * high, 8 - 8 * low]
+            b = box([x - wx, y + low * r, z - wz], [x + wx, y + high * r + 0.01 * i, z + wz], skin, uv=[8 - 7 * wx / r, max(0, v[0]), 8 + 7 * wx / r, min(16, v[1])])
+            for f in ('up', 'down'):
+                b['faces'][f]['uv'] = [5, 1, 11, 4]
+            out.append(b)
+    return out + [box([x - 0.3, y + r * 0.9, z - 0.3], [x + 0.3, y + r * 1.35, z + 0.3], 'bark', uv=[0, 0, 2, 4])]
+
+
 model('harvest_basket', tex, [
     box([2, 0, 2], [14, 1, 14], 'weave'), box([1.5, 1, 1.5], [14.5, 9, 2.5], 'weave'), box([1.5, 1, 13.5], [14.5, 9, 14.5], 'weave'),
     box([1.5, 1, 2.5], [2.5, 9, 13.5], 'weave'), box([13.5, 1, 2.5], [14.5, 9, 13.5], 'weave'),
     box([1, 9, 1], [15, 10.5, 2.8], 'rim'), box([1, 9, 13.2], [15, 10.5, 15], 'rim'), box([1, 9, 2.8], [2.8, 10.5, 13.2], 'rim'), box([13.2, 9, 2.8], [15, 10.5, 13.2], 'rim'),
-    box([2.5, 1, 2.5], [13.5, 7, 13.5], 'bark'), box([3, 6, 3], [7, 10, 7], 'a', uv=[0, 0, 16, 16]), box([8, 6, 4], [12, 10.3, 8], 'b', uv=[0, 0, 16, 16]),
-    box([4, 6, 8], [8, 10.6, 12], 'c', uv=[0, 0, 16, 16]), box([9, 6, 9], [12.5, 9.8, 12.5], 'd', uv=[0, 0, 16, 16]),
+    box([2.5, 1, 2.5], [13.5, 7, 13.5], 'bark'), *basket_fruit(5.2, 8.6, 5.2, 2.5, 'a'), *basket_fruit(10.8, 8.7, 5.4, 2.4, 'b'),
+    *basket_fruit(5.4, 8.8, 10.8, 2.5, 'c'), *basket_fruit(10.7, 8.5, 10.7, 2.4, 'd'), *basket_fruit(8, 9.9, 8, 2.1, 'e'),
     box([0.8, 9, 7.2], [2.4, 16, 8.8], 'bark'), box([13.6, 9, 7.2], [15.2, 16, 8.8], 'bark'), box([0.8, 16, 7.2], [15.2, 17.5, 8.8], 'bark', uv=[0, 0, 14, 2]),
     box([6.8, 13, 6.8], [9.2, 15.6, 9.2], 'glow', True, uv=[4, 4, 12, 12])])
 
@@ -586,7 +686,10 @@ def item_model(name, obj):
 
 
 turns = (0, 90, 180, 270)
-state('world_wood', {'': [{'model': B(m), 'y': y} for m in ('world_wood', 'world_wood_2') for y in turns]})
+PLAIN = [{'model': B(m), 'y': y} for m in ('world_wood', 'world_wood_2') for y in turns]
+state('world_wood', {'natural=false': PLAIN, 'natural=true': [{**v, 'weight': 8} for v in PLAIN]
+                     + [{'model': B(f'world_wood_moss_{n}'), 'y': y, 'weight': 1} for n in MOSS for y in turns] + [{'model': B('world_wood_shelf'), 'y': y} for y in turns]})
+state('heartwood', {'': [{'model': B('heartwood'), 'y': y, 'weight': 14} for y in turns] + [{'model': B('heartwood_2'), 'y': y} for y in turns]})
 state('glow_wood', {'': {'model': B('glow_wood')}})
 state('world_planks', {'': {'model': B('world_planks')}})
 state('fruit_lantern', {'': {'model': B('fruit_lantern')}})
@@ -616,12 +719,12 @@ state('crown_bud', {f'age={a}': {'model': B(f'crown_bud_{a}')} for a in range(4)
 state('harvest_basket', {'': {'model': B('harvest_basket')}})
 state('root_heart', {'grown=false': {'model': B('root_heart_sapling')}, 'grown=true': {'model': B('root_heart')}})
 for s in SORTS:
-    state(f'leaves_{s}', {'': [{'model': B(f'leaves_{s}'), 'y': y} for y in turns[:2]] + [{'model': B(f'leaves_{s}_fluffy'), 'y': y, 'weight': 2} for y in turns]})
+    state(f'leaves_{s}', {'': [{'model': B(f'leaves_{s}'), 'y': y} for y in turns[:2]] + [{'model': B(f'leaves_{s}_{m}'), 'y': y, 'weight': w} for m, w in (('fluffy', 2), ('fluffy_2', 2), ('blooming', 1)) for y in turns]})
     state(f'drape_{s}', {'tip=false': [{'model': B(f'drape_{s}'), 'y': y} for y in turns], 'tip=true': [{'model': B(f'drape_{s}_tip'), 'y': y} for y in turns]})
     state(f'fruit_block_{s}', {f'age={a}': {'model': B(f'fruit_{s}_{a}')} for a in range(4)})
 
 GENERATED = lambda t: {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{M}:item/{t}'}}
-for b in ('world_wood', 'glow_wood', 'world_planks', 'world_log', 'world_stairs', 'world_slab', 'fruit_lantern', 'harvest_basket'):
+for b in ('world_wood', 'heartwood', 'glow_wood', 'world_planks', 'world_log', 'world_stairs', 'world_slab', 'fruit_lantern', 'harvest_basket'):
     item_model(b, {'parent': B(b)})
 item_model('root_heart', {'parent': B('root_heart_sapling'), 'display': {'gui': {'rotation': [20, 225, 0], 'translation': [0, -1.5, 0], 'scale': [0.62] * 3}}})
 for s in SORTS:
@@ -644,7 +747,7 @@ def loot(block, *entries):
 ITEM = lambda i, *cond: {'type': 'minecraft:item', 'name': i if ':' in i else f'{M}:{i}', **({'conditions': list(cond)} if cond else {})}
 NATURAL = lambda b: {'condition': 'minecraft:block_state_property', 'block': f'{M}:{b}', 'properties': {'natural': 'true'}}
 loot('world_wood', {'type': 'minecraft:alternatives', 'children': [ITEM('world_log', NATURAL('world_wood')), ITEM('world_wood')]})
-for b in ('world_log', 'glow_wood', 'world_planks', 'world_stairs', 'fruit_lantern', 'harvest_basket'):
+for b in ('world_log', 'heartwood', 'glow_wood', 'world_planks', 'world_stairs', 'fruit_lantern', 'harvest_basket'):
     loot(b, ITEM(b))
 write(f'data/{M}/loot_table/blocks/world_slab.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{**ITEM('world_slab'), 'functions': [
     {'function': 'minecraft:set_count', 'count': 2, 'add': False, 'conditions': [{'condition': 'minecraft:block_state_property', 'block': f'{M}:world_slab', 'properties': {'type': 'double'}}]}]}]}]})
@@ -657,7 +760,7 @@ for s in SORTS:
     loot(f'fruit_block_{s}')
 
 # ------------------------------------------------------------------ Tags und Kompost
-WOODEN = [f'{M}:{b}' for b in ('root_heart', 'world_wood', 'glow_wood', 'world_planks', 'world_log', 'world_stairs', 'world_slab', 'tree_step', 'harvest_basket')]
+WOODEN = [f'{M}:{b}' for b in ('root_heart', 'world_wood', 'heartwood', 'glow_wood', 'world_planks', 'world_log', 'world_stairs', 'world_slab', 'tree_step', 'harvest_basket')]
 write('data/minecraft/tags/block/mineable/axe.json', {'values': WOODEN})
 # Als Tag, weil fremde Packs Sägerezepte aus Bretterrezepten mit genau einer Zutat ableiten.
 write(f'data/{M}/tags/item/world_logs.json', {'values': [f'{M}:world_log', f'{M}:world_wood']})
@@ -734,6 +837,7 @@ shaped('press_upgrade', ['IPI', 'FCF', 'III'], dict(I=c('ingots/iron'), P=mc('pi
 for s, v in dict(wild=mc('bone_meal'), copper=c('ingots/copper'), frost=c('gems/lapis'), ember=c('gems/quartz'), gold=c('ingots/gold'), amethyst=c('gems/amethyst')).items():
     shaped(f'scion_{s}', [' X ', 'XSX', ' X '], dict(X=v, S=SAPLING))
 shaped('world_wood', ['LL', 'LL'], dict(L=own('world_log')), 3, 'building')
+shaped('heartwood', ['LL'], dict(L=own('world_log')), 2, 'building')
 shaped('glow_wood', [' G ', 'GWG', ' G '], dict(G=c('dusts/glowstone'), W=own('world_log')), 1, 'building')
 shaped('world_stairs', ['P  ', 'PP ', 'PPP'], dict(P=own('world_planks')), 4, 'building')
 shaped('world_slab', ['PPP'], dict(P=own('world_planks')), 6, 'building')
@@ -767,7 +871,7 @@ for name, parent, icon, de, ded, en, end in STEPS:
 b, i, g = f'block.{M}.', f'item.{M}.', f'gui.{M}.'
 t(f'itemGroup.{M}', 'Weltenbaum', 'World Tree')
 for k, de, en in (('root_heart', 'Wurzelherz', 'Root Heart'), ('harvest_basket', 'Erntekorb', 'Harvest Basket'), ('world_wood', 'Weltenholz-Rinde', 'World Tree Bark'), ('world_log', 'Weltenholz-Stamm', 'World Tree Log'),
-                  ('glow_wood', 'Leuchtendes Weltenholz', 'Glowing World Wood'), ('world_planks', 'Weltenholz-Bretter', 'World Tree Planks'), ('world_stairs', 'Weltenholz-Treppe', 'World Tree Stairs'),
+                  ('heartwood', 'Weltenholz-Kernholz', 'World Tree Heartwood'), ('glow_wood', 'Leuchtendes Weltenholz', 'Glowing World Wood'), ('world_planks', 'Weltenholz-Bretter', 'World Tree Planks'), ('world_stairs', 'Weltenholz-Treppe', 'World Tree Stairs'),
                   ('world_slab', 'Weltenholz-Stufe', 'World Tree Slab'), ('tree_step', 'Wendeltreppe', 'Spiral Step'), ('fruit_lantern', 'Fruchtlaterne', 'Fruit Lantern'), ('fruit_cord', 'Fruchtstiel', 'Fruit Stem'), ('crown_bud', 'Kronenblüte', 'Crown Blossom')):
     t(b + k, de, en)
 t(b + 'root_heart.hint', 'Daraus wächst der Weltenbaum. Braucht Platz nach oben, etwas Wasser und Kompost.', 'Grows into the world tree. Needs room above, some water and compost.')

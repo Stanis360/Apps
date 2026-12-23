@@ -3,6 +3,7 @@ package io.github.stanis360.weltenbaum.block;
 import io.github.stanis360.weltenbaum.ModContent;
 import io.github.stanis360.weltenbaum.logic.Sort;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -59,12 +60,26 @@ public final class TreeLeavesBlock extends Block implements TreePart {
     /** Einzelne Blätter segeln unter der Krone herab. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(18) == 0 && isDusk(level) && level.getBlockState(pos.relative(Direction.getRandom(random))).isAir()) {
+            level.addParticle(glimmer(sort.color), pos.getX() - 0.6 + random.nextDouble() * 2.2, pos.getY() - 1 + random.nextDouble() * 1.6,
+                    pos.getZ() - 0.6 + random.nextDouble() * 2.2, 0, 0, 0);
+        }
         if (random.nextInt(24) == 0) {
             BlockPos below = pos.below();
             if (level.getBlockState(below).isAir()) {
                 level.addParticle(petal(sort), pos.getX() + random.nextDouble(), pos.getY() - 0.05, pos.getZ() + random.nextDouble(), 0, 0, 0);
             }
         }
+    }
+
+    /** Client-Welten kennen {@code isNight} nicht zuverlässig, die Tageszeit schon. */
+    public static boolean isDusk(Level level) {
+        long time = Math.floorMod(level.getDayTime(), 24000L);
+        return time > 12600 && time < 23400;
+    }
+
+    public static ColorParticleOption glimmer(int color) {
+        return ColorParticleOption.create(ModContent.GLIMMER.get(), 0xFF000000 | color);
     }
 
     public static ColorParticleOption petal(Sort sort) {

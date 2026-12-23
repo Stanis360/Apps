@@ -3,7 +3,6 @@ package io.github.stanis360.weltenbaum.block;
 import com.mojang.serialization.MapCodec;
 import io.github.stanis360.weltenbaum.ModContent;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -58,7 +57,7 @@ public final class HeartBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null
+        return level.isClientSide ? createTickerHelper(type, ModContent.HEART_ENTITY.get(), (l, p, s, heart) -> heart.clientTick())
                 : createTickerHelper(type, ModContent.HEART_ENTITY.get(), (l, p, s, heart) -> heart.serverTick());
     }
 
@@ -120,8 +119,8 @@ public final class HeartBlock extends BaseEntityBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(4) == 0) {
-            level.addParticle(ParticleTypes.HAPPY_VILLAGER, pos.getX() - 0.2 + random.nextDouble() * 1.4, pos.getY() + random.nextDouble(),
-                    pos.getZ() - 0.2 + random.nextDouble() * 1.4, 0, 0, 0);
+            level.addParticle(TreeLeavesBlock.glimmer(0xFFC24A), pos.getX() - 0.2 + random.nextDouble() * 1.4, pos.getY() + random.nextDouble(),
+                    pos.getZ() - 0.2 + random.nextDouble() * 1.4, 0, 0.012, 0);
         }
     }
 }

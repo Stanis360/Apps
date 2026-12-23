@@ -1,7 +1,6 @@
 package io.github.stanis360.weltenbaum.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
@@ -72,7 +71,7 @@ public final class CrownBudBlock extends Block implements TreePart {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (random.nextInt(8 - 2 * state.getValue(AGE)) == 0) {
-            level.addParticle(ParticleTypes.END_ROD, pos.getX() + random.nextDouble(), pos.getY() + 0.6 + random.nextDouble() * 0.5,
+            level.addParticle(TreeLeavesBlock.glimmer(0xFFD98A), pos.getX() + random.nextDouble(), pos.getY() + 0.6 + random.nextDouble() * 0.5,
                     pos.getZ() + random.nextDouble(), 0, 0.02, 0);
         }
     }
