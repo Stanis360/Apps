@@ -10,6 +10,7 @@ export const TOOL: Record<ToolId, { name: string; info: string }> = {
   pick: { name: 'Spitzhacke', info: 'Felsen brechen doppelt so schnell.' },
   glass: { name: 'Obsidianspeer', info: 'Fast doppelt so viel Schaden wie der Speer. Gut gegen Panzerkrabben.' },
   sling: { name: 'Schleuder', info: 'Q schießt einen Stein zur Maus. Trifft Frösche auf Abstand.' },
+  board: { name: 'Surfbrett', info: 'Lauf ins tiefe Wasser, und du surfst. Draußen schwimmt Treibgut. Nur am Tag, nachts ist Baden verboten.' },
   spear: { name: 'Speer', info: 'Mehr Schaden und mehr Reichweite gegen Krabben.' },
 };
 /** Verbesserte Werkzeuge: noch einmal dieselbe Taste. */
@@ -18,6 +19,7 @@ export const HONED_TOOL: Record<ToolId, { name: string; info: string }> = {
   pick: { name: 'Goldene Spitzhacke', info: 'Felsen brechen noch schneller und geben anderthalbmal so viel Stein.' },
   spear: { name: 'Grillspieß', info: 'Die Spitze brennt und setzt Angreifer in Brand. Im Wasser geht das Feuer aus.' },
   glass: { name: 'Grillspieß deluxe', info: 'Die Spitze brennt und setzt Angreifer in Brand. Im Wasser geht das Feuer aus.' },
+  board: { name: 'Raketenbrett', info: 'Zwei Knallnüsse am Heck. Noch schneller, noch weniger Garantie.' },
   sling: { name: 'Drillingsschleuder', info: 'Ein Stein wird zu dreien, die auffächern.' },
 };
 export const BUILD: Record<BuildId, { name: string; info: string }> = {
@@ -46,6 +48,7 @@ export const CAUSE: Record<LossCause, string> = {
   flood: 'Die letzte Flut hat die Insel verschluckt.',
   swim: 'Die Strömung hat dich mitgerissen.',
   crab: 'Die Kreaturen aus dem Meer waren stärker.',
+  shark: 'Der Hai war schneller.',
   chief: 'Der Boss hat Feierabend gemacht, bevor du ihn besiegt hast.',
   bolt: 'Der Blitz hat dich getroffen.',
   jelly: 'Eine Leuchtqualle hat dir das Licht ausgeknipst.',
@@ -61,6 +64,7 @@ export const EXCUSE: Record<LossCause, string> = {
   flood: '„Der Pool ist jetzt überall. Ohne Aufpreis!“',
   swim: '„Schwimmen ist im Preis enthalten. Zurückschwimmen nicht.“',
   crab: '„Unser Animationsteam meint es manchmal zu gut.“',
+  shark: '„Schwimmen mit Haien kostet normalerweise extra.“',
   chief: '„Beschwerden bitte nur innerhalb der Öffnungszeiten.“',
   bolt: '„Für Wetter haften wir nur bei Sonnenschein.“',
   jelly: '„Strom war im Zimmerpreis enthalten.“',
@@ -99,6 +103,8 @@ export const TEXT = {
   },
   treasure: { map: 'Flaschenpost mit Schatzkarte! Folge dem Pfeil zum roten Kreuz und grab mit Linksklick.', found: 'Der Schatz! Aber erst musst du an den Krabben vorbei.', open: 'Schatz gehoben! Material, drei Knallnüsse und ein Souvenir.' },
   honed: (name: string) => `${name}! Gilt, bis du die Insel verlässt.`,
+  shark: 'Eine Flosse! Schlag Haken oder spring mit Umschalt über den Hai.',
+  board: 'Surfbrett fertig! Lauf ins tiefe Wasser. Draußen schwimmt Treibgut.',
   rage: 'Jetzt ist er wütend und ruft Helfer!',
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
   parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',

@@ -4,6 +4,7 @@ import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { takePhotos } from './sights';
+import { SURF, surf, surfing } from './surf';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { tasks } from './tasks';
@@ -96,7 +97,8 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
   const len = Math.hypot(input.dx, input.dy);
   const depth = depthAt(g, w, p.x, p.y);
   p.moving = len > 0;
-  if (input.dash && depth < DEEP && g.time - p.dashAt >= dashWait(g)) {
+  const board = surfing(g, w);
+  if (input.dash && (depth < DEEP || board) && g.time - p.dashAt >= dashWait(g)) {
     p.dashAt = g.time;
     p.dashTo = len > 0 ? Math.atan2(input.dy, input.dx) : p.facing;
     out.push({ type: 'dash' });
@@ -113,7 +115,18 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     }
   }
   const air = bouncing(g), roll = dashing(g) || air, dx = roll ? Math.cos(p.dashTo) : input.dx, dy = roll ? Math.sin(p.dashTo) : input.dy;
-  if (roll || len > 0) {
+  if (!board || roll) p.glide = undefined;
+  if (board && !roll) {
+    // Das Brett gleitet und nimmt neue Richtungen nur allmählich an.
+    const v = PLAYER.speed * SURF.speed * (isHoned(g, 'board') ? SURF.rocket : 1), pull = Math.min(1, SURF.grip * dt), q = (p.glide ??= { x: 0, y: 0 });
+    q.x += ((len ? input.dx / len : 0) * v - q.x) * pull;
+    q.y += ((len ? input.dy / len : 0) * v - q.y) * pull;
+    const { solid } = tilesOf(g, w);
+    slide(p, q.x * dt, q.y * dt, PLAYER.radius, (tx, ty) => solid.has(ty * MAP + tx));
+    p.x = Math.max(1, Math.min(MAP - 1, p.x));
+    p.y = Math.max(1, Math.min(MAP - 1, p.y));
+    if (input.aim === null && len) p.facing = Math.atan2(input.dy, input.dx);
+  } else if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
     const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
@@ -131,7 +144,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     if (input.aim === null) p.facing = Math.atan2(dy, dx);
   }
   if (input.aim !== null) p.facing = input.aim;
-  if (depth > DEEP && !air) hurt(g, PLAYER.swimDamage * (has(g, 'floaties') ? PERK.swimDamage : 1) * dt, sinks(w.island.def) && clockAt(w.island.def, g.time).day === w.island.def.waves.length - 1 ? 'flood' : 'swim', out);
+  if (depth > DEEP && !air && !board) hurt(g, PLAYER.swimDamage * (has(g, 'floaties') ? PERK.swimDamage : 1) * dt, sinks(w.island.def) && clockAt(w.island.def, g.time).day === w.island.def.waves.length - 1 ? 'flood' : 'swim', out);
 }
 
 /** Was ein Schlag gerade treffen würde: Krabben zuerst, dann das nächste Objekt. */
@@ -850,6 +863,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   }
   visits(g, w, out);
   takePhotos(g, out);
+  surf(g, w, dt, () => hitPlayer(g, SURF.shark.bite, 'shark', out), out);
   movePlayer(g, w, input, dt, out);
   if (input.swing) swing(g, w, out);
   tasks(g, w, out);

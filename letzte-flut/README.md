@@ -16,6 +16,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |
 | R | Kokoskanone (Bauplan vom ersten Boss) |
 | G | Gummi-Urlauber aufstellen |
+| B | Surfbrett bauen, danach im tiefen Wasser surfen |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, am Ufer angeln, Boot beladen, reparieren, ablegen |
 | T | Knallnuss zur Maus werfen |
@@ -40,6 +41,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
 - **Verstärken:** V macht das nächste Bauwerk einmalig besser: Palisade, Tor und Mauer halten etwa doppelt so viel aus, Feuer reicht weiter, Falle sticht stärker, Kanone schießt schneller. Zahlen: `UPGRADE` in `src/logic/balance.ts`.
 - **Knallnüsse:** fallen aus manchen Palmen (auf der Pilzinsel aus schlanken Pilzen). Sie fliegen über Mauern, treffen alle Angreifer im Umkreis, knacken Häuser und werfen sie zurück. Dem Spieler und Bauten tun sie nichts.
+- **Surfen:** Mit dem Surfbrett (`src/logic/surf.ts`) gleitet man am Tag über tiefes Wasser und sammelt Treibgut ein, das jeden Tag neu angeschwemmt wird. Wer länger draußen bleibt, bekommt Besuch von einem Hai: Haken schlagen oder mit Umschalt darüberspringen. Nachts hilft das Brett nicht.
 - **Gummi-Urlauber:** kostet kaum etwas, lockt Angreifer zu sich und platzt irgendwann. Der Knall verletzt alle ringsum und wirft sie zurück. Höchstens zwei Stück.
 - **Angeln:** Am Tag stehen zwei Fischschwärme am Ufer. E wirft die Angel aus, beim Biss noch einmal E. Wer sofort zieht, bekommt das Doppelte, der letzte Fisch eines Schwarms ist der dickste. Regeln: `src/logic/fishing.ts`.
 - **Bonusheft:** Nach jeder Insel gibt es Stempel für Nächte, Siege, Aufgaben, Angeln, Boss und Flucht, auch nach einem Untergang, dazu für jede neu geschaffte Missionsstufe. Im Menü tauscht man sie gegen kleine dauerhafte Vorteile. In Missionen gelten sie nicht. Regeln und Preise: `src/logic/bonus.ts`.

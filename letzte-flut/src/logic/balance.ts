@@ -1,6 +1,6 @@
 export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian' | 'nut';
 export type Cost = Partial<Record<Item, number>>;
-export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
+export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass' | 'board';
 export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret' | 'puppet';
 export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian' | 'bounce' | 'sight';
 
@@ -29,6 +29,7 @@ export const TOOLS: Record<ToolId, Cost> = {
   spear: { wood: 5, stone: 2, fiber: 3 },
   sling: { hardwood: 2, fiber: 6 },
   glass: { obsidian: 4, wood: 4, fiber: 4 },
+  board: { wood: 10, fiber: 6 },
 };
 /** Verbessertes Werkzeug: Kosten und Wirkung. Der Grillspieß gilt für Speer und Obsidianspeer. */
 export const HONED: Record<ToolId, Cost> = {
@@ -37,6 +38,7 @@ export const HONED: Record<ToolId, Cost> = {
   spear: { wood: 9, stone: 6, fiber: 9 },
   glass: { wood: 9, stone: 6, fiber: 9 },
   sling: { wood: 8, fiber: 12 },
+  board: { wood: 6, nut: 2 },
 };
 export const HONE = { yield: 1.5, burnSeconds: 3, burn: 5, /** Winkel zwischen den drei Steinen. */ spread: 0.2 };
 export const DAMAGE = { fist: 7, axe: 11, spear: 19, glass: 32, spearReach: 2.2,

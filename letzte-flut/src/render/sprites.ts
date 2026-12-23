@@ -807,6 +807,14 @@ export function toolSprite(tool: ToolId, fine = false): Sprite {
       line(c, [3, -7, 7, -3], '#e8d48a', 3);
       return;
     }
+    if (tool === 'board') {
+      c.save(); c.rotate(0.62);
+      const shape = () => { c.beginPath(); c.moveTo(0, -15); c.quadraticCurveTo(7, -7, 6, 8); c.quadraticCurveTo(5, 14, 0, 14); c.quadraticCurveTo(-5, 14, -6, 8); c.quadraticCurveTo(-7, -7, 0, -15); c.closePath(); };
+      shape(); c.fillStyle = '#fff3d6'; c.fill(); c.save(); shape(); c.clip(); poly(c, [-9, 3, 9, -2, 9, 5, -9, 10], '#2fa7a4'); poly(c, [-9, -4, 9, -9, 9, -5, -9, 0], '#e4573d'); c.restore(); line(c, [0, -13, 0, 13], '#a8793c', 0.8);
+      if (fine) for (const x of [-4, 4]) { oval(c, x, 14, 3, 3.4, '#8a5429'); oval(c, x - 0.8, 13, 1.1, 1, '#c08a50'); }
+      c.restore();
+      return;
+    }
     if (tool === 'sling') {
       line(c, [0, 13, 0, 2], '#6b4528', 4.4);
       line(c, [0, 3, -8, -9], '#8a5a34', 4);

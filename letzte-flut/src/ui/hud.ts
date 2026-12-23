@@ -50,11 +50,12 @@ function toolIcon(tool: ToolId, fine: boolean) {
   return c;
 }
 
-export type Slot = { key: number | 'R' | 'G'; tool: ToolId; build?: undefined } | { key: number | 'R' | 'G'; build: BuildId; tool?: undefined };
+export type Slot = { key: number | 'R' | 'G' | 'B'; tool: ToolId; build?: undefined } | { key: number | 'R' | 'G' | 'B'; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
   ...TOOL_ORDER.map((tool, i) => ({ key: i + 1, tool })),
   ...BUILD_ORDER.map((build, i) => ({ key: build === 'turret' ? ('R' as const) : build === 'puppet' ? ('G' as const) : i + 1 + TOOL_ORDER.length, build })),
   { key: 0, tool: 'sling' },
+  { key: 'B', tool: 'board' },
   // Liegt auf derselben Taste wie der Speer und löst ihn ab, siehe slotShown.
   { key: 3, tool: 'glass' },
 ];
@@ -65,6 +66,7 @@ export function slotShown(g: Game, s: Slot): boolean {
   if (s.build === 'turret') return known(g, 'turret');
   if (s.build === 'boat' && g.mission && g.mission.id !== 'rush') return false;
   if (s.tool === 'sling') return g.islandIndex > 0 || g.tools.includes('sling');
+  if (s.tool === 'board') return !g.mission || g.tools.includes('board');
   if (s.tool === 'glass') return glass;
   return s.tool !== 'spear' || !glass;
 }

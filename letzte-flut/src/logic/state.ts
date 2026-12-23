@@ -1,3 +1,4 @@
+import type { Flotsam, Shark } from './surf';
 import { placeSights, type SightId } from './sights';
 import type { Bonus } from './bonus';
 import type { Catch, Line, Shoal } from './fishing';
@@ -59,7 +60,7 @@ export interface Log {
 export const newLog = (): Log => ({ hits: 0, fires: 0, walls: 0, leaks: 0, chests: 0, meat: 0, crafted: 0, sling: 0, traps: 0, bombs: 0 });
 
 export type Phase = 'playing' | 'won' | 'lost';
-export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time' | 'chief' | 'jelly';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time' | 'chief' | 'shark' | 'jelly';
 
 export interface Game {
   /** Nur im Endlos-Urlaub. islandIndex nennt dann die Landschaft. */
@@ -80,7 +81,9 @@ export interface Game {
     /** Letzte Ausweichrolle und ihre Richtung, dazu die laufende Schlagfolge. */
     dashAt: number; dashTo: number; /** Letzter Absprung von einem Springpilz. */ bounceAt?: number; combo: number; lastHit: number;
     /** Knapp ausgewichen: Bis dahin trifft der nächste Schlag doppelt. sharpDash ist die Rolle, die schon gezählt hat. */
-    sharp?: number; sharpDash?: number; /** Rolle, aus der schon zugestoßen wurde. */ lunged?: number };
+    sharp?: number; sharpDash?: number; /** Rolle, aus der schon zugestoßen wurde. */ lunged?: number;
+    /** Fahrt auf dem Surfbrett, Felder je Sekunde. */
+    glide?: { x: number; y: number } };
   /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
   perks: PerkId[];
   offer?: PerkId[];
@@ -99,6 +102,12 @@ export interface Game {
   bottle?: { x: number; y: number };
   treasure?: Treasure;
   treasures?: number;
+  /** Treibgut, Hai, Tag des letzten Treibguts, Zeit im tiefen Wasser und wie viel geborgen wurde. */
+  flotsam?: Flotsam[];
+  shark?: Shark;
+  floated?: number;
+  afloat?: number;
+  salvaged?: number;
   /** Fotografierte Sehenswürdigkeiten auf dieser Insel. */
   photos?: number;
   gull?: Gull;
@@ -164,6 +173,7 @@ export type GameEvent =
   | { type: 'treasure'; what: 'map' | 'dig' | 'found' | 'open'; x: number; y: number }
   | { type: 'photo'; sight: SightId; count: number; all: boolean; x: number; y: number }
   | { type: 'puff'; x: number; y: number; what: 'swell' | 'back' | 'burst' }
+  | { type: 'flotsam'; x: number; y: number } | { type: 'shark'; x: number; y: number; what: 'comes' | 'bite' }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }

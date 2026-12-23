@@ -57,7 +57,7 @@ function keys(short = false) {
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen, noch einmal drücken: verbessern'],
     ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren, am Ufer angeln'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
-    ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar, der Schlag danach ist ein harter Stoß'], ['T', 'Knallnuss zur Maus werfen (aus Palmen)'], ['V', 'Bauwerk verstärken: hält mehr aus'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'], ['G', 'Gummi-Urlauber aufstellen: lockt Angreifer weg'],
+    ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar, der Schlag danach ist ein harter Stoß'], ['T', 'Knallnuss zur Maus werfen (aus Palmen)'], ['V', 'Bauwerk verstärken: hält mehr aus'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'], ['G', 'Gummi-Urlauber aufstellen: lockt Angreifer weg'], ['B', 'Surfbrett bauen, danach einfach ins tiefe Wasser laufen'],
   ].filter(([k]) => !short || ['W A S D', 'Linksklick', '1 bis 3', '4 bis 9', 'E', 'Umschalt'].includes(k))) dl.append(el('dt', k), el('dd', v));
   return dl;
 }

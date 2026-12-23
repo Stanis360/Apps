@@ -2,6 +2,8 @@ import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLA
 import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
+import { drawBoard, drawFlotsam, drawShark, drawWake } from './surf';
+import { surfing } from '../logic/surf';
 import { TASK } from '../logic/tasks';
 import { boatOf, centerOf, fullHp, isHoned, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
@@ -56,6 +58,9 @@ export class Renderer {
   private fallen: { kind: CreatureKind; x: number; y: number; life: number; dir: number }[] = [];
   private bolts: { x: number; y: number; life: number; seed: number }[] = [];
   private flash = 0;
+  /** Spur des Surfbretts, neueste zuerst, und seine letzte Richtung. */
+  private wake: { x: number; y: number; angle: number; at: number }[] = [];
+  private heading = 0;
   /** Druckwellen und Rollstaub: wachsen und verblassen. */
   private rings: { x: number; y: number; r: number; life: number; max: number; color: string; soft?: boolean }[] = [];
   /** Bogen des letzten Schlags. */
@@ -95,6 +100,7 @@ export class Renderer {
     this.bolts = [];
     this.fallen = [];
     this.flash = 0;
+    this.wake = [];
     this.rings = [];
     this.ghosts = [];
     this.slash = null;
@@ -271,6 +277,10 @@ export class Renderer {
         if (e.what === 'dig') this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ecd9b0'], 14, 1.6);
         else if (e.what === 'found') { this.shake = 0.3; this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ffd66e'], 36, 2.6); this.rings.push({ x: e.x, y: e.y, r: 2.6, life: 0.4, max: 0.4, color: '255,214,110' }); }
         else if (e.what === 'open') this.burst(e.x, e.y - 0.3, ['#ffd66e', '#fff3c9', '#ffb02e'], 50, 3);
+      } else if (e.type === 'flotsam') {
+        this.burst(e.x, e.y, ['#ffffff', '#bff0ea', '#7fd3cf'], 24, 2.2); this.rings.push({ x: e.x, y: e.y, r: 1.3, life: 0.5, max: 0.5, color: '234,252,244' });
+      } else if (e.type === 'shark') {
+        if (e.what === 'bite') { this.shake = 0.35; this.burst(e.x, e.y, ['#ffffff', '#9fe3e0', '#ff8a66'], 26, 2.4); }
       } else if (e.type === 'puff') {
         if (e.what === 'back') { this.rings.push({ x: e.x, y: e.y, r: 1, life: 0.2, max: 0.2, color: '255,255,255' }); this.freeze = Math.max(this.freeze, 0.05); }
         else if (e.what === 'burst') {
@@ -639,6 +649,8 @@ export class Renderer {
         } else draw(c, itemSprite(d.item), X(d.x), Y(d.y + hop), u * 0.72);
       }]);
     }
+    for (const o of g.flotsam ?? []) if (seen(o.x, o.y)) list.push([o.y, () => drawFlotsam(c, o, X(o.x), Y(o.y), u, this.calm ? 0.4 : time)]);
+    if (g.shark && seen(g.shark.x, g.shark.y)) { const s = g.shark; list.push([s.y, () => drawShark(c, s, X(s.x), Y(s.y), u, time, !s.leaving && time > s.restUntil)]); }
     g.shoals?.forEach((s, i) => { if (s.left > 0 && seen(s.x, s.y)) list.push([s.y - 1, () => drawShoal(c, s, X, Y, u, this.calm ? 0.9 : time, g.line?.shoal === i)]); });
     if (g.gull && seen(g.gull.x, g.gull.y)) {
       // Zahm fliegt er, wild steht er da und schaut sich um. Weggeflogen wird erst mit der Flut.
@@ -791,12 +803,28 @@ export class Renderer {
     const roll = dashing(g), hopAt = (time - (p.bounceAt ?? -9)) / BOUNCE.seconds, air = hopAt < 1 ? Math.sin(Math.max(0.02, hopAt) * Math.PI) * 1.5 : 0;
     if (air > 0) casts.push((q, k) => { q.beginPath(); q.ellipse(X(p.x) * k, Y(p.y + 0.2) * k, u * 0.3 * k, u * 0.13 * k, 0, 0, 7); q.fill(); });
     if (roll && !this.calm) this.ghosts.push({ x: p.x, y: p.y, facing: p.dashTo, life: 0.2 });
+    const trailLife = 1.5;
+    this.wake = this.wake.filter((q) => performance.now() / 1000 - q.at < trailLife);
+    if (this.wake.length > 1) list.push([-99, () => drawWake(c, this.wake, performance.now() / 1000, trailLife, X, Y, u)]);
     this.ghosts = this.ghosts.filter((q) => (q.life -= dt) > 0);
     for (const q of this.ghosts) list.push([q.y - 0.01, () => { c.fillStyle = `rgba(255,243,214,${q.life * 1.1})`; c.beginPath(); c.ellipse(X(q.x), Y(q.y - 0.25), u * 0.26, u * 0.36, 0, 0, 7); c.fill(); }]);
     if (leaving) {
       // An Bord: Der Rumpf verdeckt die Beine, eine Hand winkt der Insel.
       const x = at.x + gone.x + (Math.cos(this.depart!.angle) < 0 ? 1.12 : -1.12), y = at.y + gone.y + 0.1 + Math.sin(performance.now() / 260) * 0.07;
       list.push([at.y + gone.y + 2, () => drawPlayer(c, X(x), Y(y), u, { facing: Math.PI / 2, walk: time + performance.now() / 1000, moving: false, swing: -1, tool: null, hurt: false, depth: 0, wave: true, hat: this.look.hat, wear: this.look.wear })]);
+    } else if (surfing(g, w)) {
+      // Auf dem Brett: Kielwasser, Gischt und eine kleine Hocke in der Kurve. Beim Sprung hebt alles ab.
+      const v = p.glide ?? { x: Math.cos(p.dashTo) * 8, y: Math.sin(p.dashTo) * 8 }, speed = Math.hypot(v.x, v.y), now = performance.now() / 1000;
+      if (speed > 0.6) this.heading = Math.atan2(v.y, v.x);
+      const turn = this.heading, last = this.wake[0], leap = roll ? Math.sin(((time - p.dashAt) / PLAYER.dashSeconds) * Math.PI) * 0.9 : Math.sin(time * 3) * 0.04;
+      if (!roll && speed > 1 && (!last || Math.hypot(last.x - p.x, last.y - p.y) > 0.22)) this.wake.unshift({ x: p.x - Math.cos(turn) * 0.45, y: p.y + 0.15 - Math.sin(turn) * 0.3, angle: turn, at: now });
+      if (!this.calm && !roll && speed > 3 && Math.random() < dt * speed * 4) this.burst(p.x - Math.cos(turn) * 0.6, p.y + 0.15 - Math.sin(turn) * 0.4, ['#ffffff', '#d6f6f2', '#9fe3e0'], 2, 1);
+      list.push([p.y, () => {
+        drawBoard(c, X(p.x), Y(p.y + 0.18 - leap), u, turn, speed, isHoned(g, 'board'), time);
+        c.save(); c.translate(X(p.x), Y(p.y + 0.12 - leap)); c.rotate(Math.max(-0.22, Math.min(0.22, v.x * 0.028)));
+        drawPlayer(c, 0, 0, u, { facing: Math.sin(turn) < -0.5 ? turn : Math.cos(turn) < 0 ? Math.PI * 0.82 : Math.PI * 0.18, walk: time, moving: false, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1, hat: this.look.hat, wear: this.look.wear, tool: since < PLAYER.swingSeconds ? tool : null, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: 0 });
+        c.restore();
+      }]);
     } else list.push([p.y + (air > 0 ? 1.5 : 0), () => drawPlayer(c, X(p.x), Y(p.y + 0.2 - air), u, {
       ...(air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),

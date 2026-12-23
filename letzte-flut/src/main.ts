@@ -321,6 +321,7 @@ function handle(events: GameEvent[]) {
       case 'visit': hud.toast(TEXT.visit[e.kind]); break;
       case 'treasure': if (e.what !== 'dig') hud.toast(TEXT.treasure[e.what]); break;
       case 'photo': hud.photo(e.sight, e.count, profile.look, world.island.def.look); if (e.all) hud.toast(PHOTO_TEXT.all, false, true); else if (e.count === 1) hud.toast(PHOTO_TEXT.first); break;
+      case 'shark': if (e.what === 'comes') hud.toast(TEXT.shark, true); break;
       case 'honed': hud.toast(TEXT.honed(HONED_TOOL[e.tool].name), false, true); break;
       case 'rage': hud.toast(TEXT.rage, true); break;
       case 'goldGone': hud.toast(TEXT.goldGone); break;
@@ -346,7 +347,13 @@ function handle(events: GameEvent[]) {
 
 function chooseSlot(s: Slot | undefined) {
   if (mode !== 'play' || !s) return;
-  if (s.tool) { building = null; handle(craft(game, s.tool)); return; }
+  if (s.tool) {
+    building = null;
+    const made = craft(game, s.tool);
+    handle(made);
+    if (s.tool === 'board' && made.some((e) => e.type === 'crafted')) hud.toast(TEXT.board);
+    return;
+  }
   building = building === s.build ? null : s.build!;
 }
 /** Feld unter der Maus. Größere Bauteile sitzen mittig darauf. */
@@ -391,7 +398,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat) return;
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
-  else if (e.code === 'KeyR' || e.code === 'KeyG') chooseSlot(SLOTS.find((s) => s.key === e.code.slice(3) && slotShown(game, s)));
+  else if (e.code === 'KeyR' || e.code === 'KeyG' || e.code === 'KeyB') chooseSlot(SLOTS.find((s) => s.key === e.code.slice(3) && slotShown(game, s)));
   else if (e.code === 'KeyK' && !e.repeat) map.toggle();
   else if (e.code === 'KeyE') handle(interact(game, world));
   else if (e.code === 'KeyV') handle(upgrade(game));
