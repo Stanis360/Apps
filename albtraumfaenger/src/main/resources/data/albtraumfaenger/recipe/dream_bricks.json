@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BXB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    },
+    "X": {
+      "tag": "albtraumfaenger:splitter"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:dream_bricks",
+    "count": 16
+  }
+}

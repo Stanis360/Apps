@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " FX",
+    " SF",
+    "S  "
+  ],
+  "key": {
+    "F": {
+      "tag": "c:strings"
+    },
+    "X": {
+      "item": "albtraumfaenger:shard_height"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:thread",
+    "count": 1
+  }
+}
