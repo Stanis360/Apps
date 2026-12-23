@@ -37,7 +37,7 @@ const map = new IslandMap($('karte') as HTMLCanvasElement);
 $('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
 let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' = 'menu';
 let building: BuildId | null = null;
-let nutHint = false;
+let nutHint = false, dodgeHint = false;
 let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
@@ -250,6 +250,7 @@ function handle(events: GameEvent[]) {
         else if (e.what === 'late') hud.toast(TASK_TEXT.late);
         break;
       }
+      case 'dodge': if (game.dodges === 1 && !dodgeHint) { dodgeHint = true; hud.toast(TEXT.dodge); } break;
       case 'gull': if (e.what !== 'peck') hud.toast(TEXT.gull[e.what]); break;
       case 'gain': if (e.items.nut && game.items.nut === 1 && !nutHint) { nutHint = true; hud.toast(TEXT.nut); } break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); weatherToast(); break;
@@ -424,7 +425,9 @@ function frame(now: number) {
     // Ein kurzer Stillstand macht starke Treffer spürbar.
     const hold = renderer.calm ? 0 : Math.min(dt, renderer.freeze);
     renderer.freeze -= hold;
-    rest += dt - hold;
+    const slow = !renderer.calm && renderer.slowmo > 0;
+    renderer.slowmo = Math.max(0, renderer.slowmo - dt);
+    rest += (dt - hold) * (slow ? 0.35 : 1);
     const sky = weatherNow(game);
     sound.setRain(sky === 'rain' ? weatherStrength(game) * 0.7 : sky === 'storm' ? weatherStrength(game) : 0);
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }

@@ -107,6 +107,7 @@ export const TEXT = {
   allBeaten: 'Alle besiegt! Der Morgen kommt früher.',
   gull: { seen: 'Eine Möwe namens Kevin beobachtet dich. Er mag Beeren.', tame: 'Kevin gehört jetzt zu dir! Er holt Beute und hilft im Kampf.' },
   nut: 'Eine Knallnuss! Mit T wirfst du sie zur Maus. Sie erwischt alle Angreifer im Umkreis.',
+  dodge: 'Im letzten Moment ausgewichen! Dein nächster Schlag trifft doppelt so stark.',
   bossDead: 'Boss besiegt! Er hat Material und Fleisch dagelassen.',
   bossPlan: 'Neuer Bauplan: Kokoskanone (Taste R). Den behältst du für immer.',
   fireOut: 'Das Wasser hat ein Lagerfeuer gelöscht.',

@@ -58,6 +58,8 @@ export class Renderer {
   private ghosts: { x: number; y: number; facing: number; life: number }[] = [];
   /** So lange steht das Bild nach einem starken Treffer still. main.ts zieht es ab. */
   freeze = 0;
+  /** Restliche Sekunden Zeitlupe nach knappem Ausweichen. */
+  slowmo = 0;
   private shake = 0;
   private hurtFlash = 0;
   private wobble = new Map<string, number>();
@@ -242,7 +244,15 @@ export class Renderer {
         this.slash = { at: performance.now(), angle: g.player.facing, reach: best ? DAMAGE.spearReach : 1.5, wide: e.finisher };
         if (e.finisher) { this.freeze = 0.06; this.shake = Math.max(this.shake, 0.14); this.rings.push({ x: g.player.x, y: g.player.y, r: 2.6, life: 0.28, max: 0.28, color: '255,236,170' }); }
       } else if (e.type === 'dash') this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.8)', 'rgba(214,198,160,.8)'], 9, 0.9);
-      else if (e.type === 'boss') this.shake = 0.6;
+      else if (e.type === 'dodge') {
+        this.slowmo = 0.32;
+        this.labels.push({ x: g.player.x, y: g.player.y - 1.3, text: 'Knapp!', life: 0.9, color: '#8ff0ff', size: 1.3 });
+        this.rings.push({ x: g.player.x, y: g.player.y, r: 1.9, life: 0.4, max: 0.4, color: '143,240,255' });
+      } else if (e.type === 'riposte') {
+        this.freeze = Math.max(this.freeze, 0.08); this.shake = Math.max(this.shake, 0.2);
+        this.rings.push({ x: e.x, y: e.y, r: 1.6, life: 0.3, max: 0.3, color: '143,240,255' });
+        this.burst(e.x, e.y - 0.2, ['#8ff0ff', '#ffffff'], 18, 2.4);
+      } else if (e.type === 'boss') this.shake = 0.6;
       else if (e.type === 'task' && (e.what === 'step' || e.what === 'done')) this.burst(g.player.x, g.player.y - 0.2, ['#ffd66e', '#fff3c9', '#ff9db8'], e.what === 'done' ? 46 : 12, e.what === 'done' ? 2.8 : 1.6);
       else if (e.type === 'bang') {
         this.shake = 0.35; this.freeze = Math.max(this.freeze, 0.04);
@@ -575,6 +585,7 @@ export class Renderer {
       c.fillStyle = nut ? '#6b4020' : own ? '#7d8286' : '#8d3f9c'; c.beginPath(); c.arc(x, y, u * (own ? 0.11 : 0.17), 0, 7); c.fill();
       c.fillStyle = nut ? '#b98050' : own ? '#c2c4bd' : '#e58ae0'; c.beginPath(); c.arc(x - u * 0.03, y - u * 0.04, u * (own ? 0.06 : 0.09), 0, 7); c.fill();
     }]);
+    if ((p.sharp ?? -1) > time) list.push([p.y - 0.01, () => { const a = Math.min(1, (p.sharp! - time) * 1.5) * (0.6 + Math.sin(performance.now() / 70) * 0.2), r = u * 1.15; c.globalCompositeOperation = 'lighter'; c.globalAlpha = this.calm ? 0.5 : a; c.drawImage(this.light('90,220,255'), X(p.x) - r, Y(p.y - 0.4) - r, r * 2, r * 2); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }]);
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
     const best = g.tools.includes('glass') ? 'glass' : g.tools.includes('spear') ? 'spear' : null;
     const tool = time - g.slungAt < 0.35 ? 'sling' : best && (target || !g.tools.includes('axe')) ? best : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;

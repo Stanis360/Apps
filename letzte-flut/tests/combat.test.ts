@@ -173,3 +173,24 @@ test('eine Knallnuss trifft alle im Umkreis, knackt Häuser und schont Spieler u
   expect(g.buildings[0].hp).toBe(hp);
   expect(run(1, { ...IDLE, toss: { x: 44.5, y: 40.5 } }).some((e) => e.type === 'toss')).toBe(false);
 });
+
+test('Knapp ausgewichen: kein Schaden, und der nächste Schlag trifft doppelt', () => {
+  const { game, world } = newGame(0, 5), p = game.player;
+  const c = (id: number, hp: number) => ({ id, kind: 'crab' as const, x: p.x + 0.7, y: p.y, hp, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
+  game.time = ISLANDS[0].daySeconds + 5;
+  game.crabs = [c(1, 500)];
+  p.dashAt = game.time;
+  const events = update(game, world, IDLE, 0.02);
+  expect(events.some((e) => e.type === 'dodge')).toBe(true);
+  expect([p.health, game.dodges]).toEqual([100, 1]);
+  // Dieselbe Rolle zählt nur einmal.
+  game.crabs[0].biteAt = 0;
+  expect(update(game, world, IDLE, 0.02).some((e) => e.type === 'dodge')).toBe(false);
+  for (const factor of [2, 1]) {
+    game.crabs = [c(2, 500)];
+    game.crabs[0].x = p.x + 0.8; game.crabs[0].y = p.y; game.crabs[0].biteAt = 1e9;
+    p.swingAt = -9; p.combo = 0;
+    update(game, world, { ...IDLE, swing: true, aim: 0 }, 0.02);
+    expect(500 - game.crabs[0].hp).toBe(DAMAGE.fist * factor);
+  }
+});

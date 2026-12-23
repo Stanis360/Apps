@@ -32,6 +32,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Boot:** Rumpf, Mast, Segel. Für Mast und Segel braucht man Wrackteile, die nach jeder Nacht am Ufer liegen. Deshalb gelingt die Flucht frühestens am letzten Tag.
 - **Krabben** greifen dich und das Boot an. Ein zerbissenes Boot hat ein Leck und muss mit 10 Holz geflickt werden.
 - **Kampf:** Jeder dritte Treffer in schneller Folge ist ein starker Rundumschlag. Die Ausweichrolle hat eine kurze Pause (Balken „Rolle“).
+- **Knapp ausweichen:** Wer erst im letzten Moment rollt, bekommt kurz Zeitlupe, und der nächste Schlag trifft doppelt (`PLAYER.sharp…`).
 - **Souvenirs:** Nach jeder Nacht wählt man eines von dreien, etwa Flipflops (schneller) oder Seeigel-Deko (Mauern stechen). Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. Regeln: `src/logic/perks.ts`, Texte: `src/texts/souvenirs.ts`.
 - **Bosse:** In einer der letzten Nächte jeder Insel kommt ein Boss: Direktor Kneifzange (schlägt im roten Kreis zu), Kapellmeister Quaak (spuckt in alle Richtungen), Sicherheitschef Glut (ruft Lavabrocken). Er lässt Material, Fleisch und ein weiteres Souvenir da, der erste auch den Bauplan der Kokoskanone. Wer ihn nicht besiegt, kann trotzdem entkommen.
 - **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
@@ -73,7 +74,7 @@ Wird nach dem Ende der Geschichte im Menü freigeschaltet und hat einen eigenen 
 
 ## Missionen
 
-Sieben kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die drei am Strand also sofort.
+Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die drei am Strand also sofort. Die beiden auf der Pilzinsel gibt es nach dem Ende der Geschichte.
 
 | Mission | Insel | Ziel |
 |---|---|---|

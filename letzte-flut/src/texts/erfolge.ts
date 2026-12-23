@@ -16,6 +16,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   bombs: { name: 'Hot-Stone-Massage', text: `Lass den Vulkan auf einer Insel ${GOALS.bombs} Angreifer erschlagen.` },
   kevin: { name: 'Vogel im Dienst', text: 'Zähme Kevin, die Möwe.' },
   program: { name: 'Mustergast', text: `Schaffe auf einer Insel ${GOALS.tasks} Aufgaben aus dem Animationsprogramm.` },
+  dodge: { name: 'Daneben!', text: `Weiche auf einer Insel ${GOALS.dodges} Mal im letzten Moment aus.` },
   bignut: { name: 'Nussknacker', text: `Triff mit einer einzigen Knallnuss ${GOALS.nut} Angreifer.` },
   express: { name: 'Expressabreise', text: `Entkomme vom Strand in höchstens ${Math.floor(GOALS.express / 60)}:${String(GOALS.express % 60).padStart(2, '0')} Minuten.` },
   nights: { name: 'Stammgast', text: `Überstehe ${GOALS.nights} Nächte in einem Endlos-Urlaub.` },

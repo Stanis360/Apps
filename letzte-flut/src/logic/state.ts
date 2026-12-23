@@ -70,7 +70,9 @@ export interface Game {
   cause?: LossCause;
   player: { x: number; y: number; facing: number; health: number; hunger: number; swingAt: number; hurtAt: number; moving: boolean;
     /** Letzte Ausweichrolle und ihre Richtung, dazu die laufende Schlagfolge. */
-    dashAt: number; dashTo: number; /** Letzter Absprung von einem Springpilz. */ bounceAt?: number; combo: number; lastHit: number };
+    dashAt: number; dashTo: number; /** Letzter Absprung von einem Springpilz. */ bounceAt?: number; combo: number; lastHit: number;
+    /** Knapp ausgewichen: Bis dahin trifft der nächste Schlag doppelt. sharpDash ist die Rolle, die schon gezählt hat. */
+    sharp?: number; sharpDash?: number };
   /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
   perks: PerkId[];
   offer?: PerkId[];
@@ -102,6 +104,8 @@ export interface Game {
   /** Geworfene Knallnüsse im Flug: von wo, wohin und wann sie platzen. */
   nuts?: { id: number; fx: number; fy: number; x: number; y: number; at: number }[];
   nutAt?: number;
+  /** Wie oft auf dieser Insel knapp ausgewichen. */
+  dodges?: number;
   /** Meiste Angreifer, die eine einzige Knallnuss getroffen hat. */
   bestNut?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
@@ -125,7 +129,7 @@ export function mapChanged(w: World) {
 }
 
 export type GameEvent =
-  | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
+  | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'dodge' } | { type: 'riposte'; x: number; y: number } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }

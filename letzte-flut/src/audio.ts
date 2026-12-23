@@ -97,6 +97,8 @@ export class Sound {
         case 'dash': this.puff(1900, 0.2, 0.28); break;
         case 'shoot': this.tone(260, 90, 0.12, 'triangle', 0.35); this.puff(700, 0.09, 0.3); break;
         case 'boss': [98, 93, 87, 65].forEach((f, i) => this.tone(f, f * 0.96, 0.9, 'sawtooth', 0.2, i * 0.34)); break;
+        case 'dodge': this.tone(660, 1320, 0.22, 'sine', 0.3); this.tone(990, 1980, 0.3, 'sine', 0.14, 0.05); break;
+        case 'riposte': this.tone(880, 220, 0.18, 'square', 0.16); this.puff(1500, 0.14, 0.6, 2); break;
         case 'cast': this.tone(120, 420, 0.95, 'sawtooth', 0.12); break;
         case 'task': if (e.what === 'step') this.tone(880, 1180, 0.1, 'triangle', 0.25); else if (e.what === 'late') this.tone(300, 180, 0.3, 'triangle', 0.25); else if (e.what !== 'over') (e.what === 'done' ? [659, 784, 988, 1319] : [587, 784]).forEach((f, i) => this.tone(f, f, 0.18, 'triangle', 0.22, i * 0.1)); break;
         case 'toss': this.puff(1200, 0.12, 0.25); this.tone(300, 520, 0.12, 'sine', 0.2); break;

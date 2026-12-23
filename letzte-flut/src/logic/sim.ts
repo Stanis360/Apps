@@ -49,9 +49,20 @@ export const dashing = (g: Game) => g.time - g.player.dashAt < PLAYER.dashSecond
 export const bouncing = (g: Game) => g.time - (g.player.bounceAt ?? -9) < BOUNCE.seconds;
 export const dashWait = (g: Game) => PLAYER.dashEvery * (has(g, 'energy') ? PERK.dash : 1);
 
+/** Im letzten Moment ausgewichen. Zählt je Rolle einmal. */
+function dodged(g: Game, out: GameEvent[]) {
+  const p = g.player;
+  if (p.sharpDash === p.dashAt) return;
+  p.sharpDash = p.dashAt;
+  p.sharp = g.time + PLAYER.sharpSeconds;
+  g.dodges = (g.dodges ?? 0) + 1;
+  out.push({ type: 'dodge' });
+}
+
 /** Treffer durch Angreifer oder Lava. In der Ausweichrolle geht er vorbei. */
 function hitPlayer(g: Game, amount: number, cause: LossCause, out: GameEvent[]): boolean {
-  if (dashing(g) || bouncing(g)) return false;
+  if (dashing(g)) { dodged(g, out); return false; }
+  if (bouncing(g)) return false;
   g.player.hurtAt = g.time;
   g.log.hits++;
   out.push({ type: 'hurt' });
@@ -85,6 +96,8 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     p.dashAt = g.time;
     p.dashTo = len > 0 ? Math.atan2(input.dy, input.dx) : p.facing;
     out.push({ type: 'dash' });
+    // Wer kurz vor dem Biss losrollt, ist auch knapp entkommen.
+    if (g.crabs.some((c) => c.biteAt > g.time && c.biteAt - g.time < PLAYER.early && c.kind !== 'frog' && c.kind !== 'jelly' && !c.leaving && Math.hypot(c.x - p.x, c.y - p.y) < PLAYER.radius + bodyOf(c.kind).radius + 0.3)) dodged(g, out);
   }
   if (w.island.def.counts.bounce && depth < 0.1 && g.time - (p.bounceAt ?? -9) > BOUNCE.rest) {
     const cap = g.objects.find((o) => o.kind === 'bounce' && Math.hypot(o.tx + 0.5 - p.x, o.ty + 0.5 - p.y) < BOUNCE.reach);
@@ -145,7 +158,9 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   if (crabs.length) {
     p.combo = finisher ? 0 : p.combo + 1;
     p.lastHit = g.time;
-    const damage = (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
+    const sharp = (p.sharp ?? -1) > g.time;
+    if (sharp) { p.sharp = undefined; out.push({ type: 'riposte', x: crabs[0].x, y: crabs[0].y }); }
+    const damage = (sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);
       const push = (c.kind === 'boss' ? 0 : c.kind === 'brute' ? 0.08 : shielded(c, p.x, p.y) ? 0.12 : 0.35) * (finisher ? DAMAGE.comboPush : 1) * (has(g, 'fan') ? PERK.push : 1), { solid, barrier } = tilesOf(g, w);

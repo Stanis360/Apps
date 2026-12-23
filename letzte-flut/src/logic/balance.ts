@@ -11,6 +11,8 @@ export const PLAYER = {
   swimDamage: 4, hungerPerSecond: 0.3, starveDamage: 1.5,
   /** Ausweichrolle: kurz sehr schnell und unverwundbar. */
   dashSeconds: 0.22, dashFactor: 3.3, dashEvery: 1.3,
+  /** Knapp ausgewichen: So lange ist der nächste Treffer stärker, und so viel. early ist die Nachsicht vor dem Biss. */
+  sharpSeconds: 3, sharpFactor: 2, early: 0.28,
   restHeal: 0.4, fireHeal: 2.5, swingSeconds: 0.38,
 };
 
