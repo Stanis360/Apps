@@ -117,6 +117,7 @@ try {
   await page.waitForTimeout(1200);
   await shot('4-boot');
   await page.keyboard.press('e');
+  await page.waitForFunction(() => window.spiel.mode !== 'end' || document.querySelector('#tafel h2'));
   check(await page.isVisible('text=Du bist entkommen!'), 'Ablegen und gewinnen');
   check(await page.isVisible('text=Erfolg: Abgereist!'), 'Der erste Erfolg steht auf der Endtafel');
   await shot('5-ende');
@@ -199,6 +200,7 @@ try {
     g.player.y = Math.floor(g.player.y) + 0.0;
   });
   await page.keyboard.press('e');
+  await page.waitForFunction(() => window.spiel.mode !== 'end' || document.querySelector('#tafel h2'));
   await page.click('text=Zur nächsten Insel');
   check(await S(() => window.spiel.game.islandIndex === 2 && window.spiel.game.tools.includes('spear')), 'Weiter zur Vulkaninsel');
   await page.waitForTimeout(600);
@@ -227,6 +229,7 @@ try {
   await S(() => { const { game: g, world: w } = window.spiel; g.crabs = []; g.shots = []; g.time = 600; g.buildings = [{ id: 7, kind: 'boat', tx: 39, ty: Math.floor(g.player.y) - 2, hp: 220, stage: 3, stock: {} }]; g.player.y = Math.floor(g.player.y) + 0.5; w.tiles = undefined; });
   await page.waitForTimeout(200);
   await page.keyboard.press('e');
+  await page.waitForFunction(() => window.spiel.mode !== 'end' || document.querySelector('#tafel h2'));
   check(await page.isVisible('text=Festland in Sicht!'), 'Das Ende am Festland');
   await shot('12-festland');
   await page.click('text=Stöpsel zurückstecken');
@@ -267,6 +270,7 @@ try {
   await page.waitForTimeout(300);
   await shot('32-koffer');
   await page.keyboard.press('e');
+  await page.waitForFunction(() => window.spiel.mode !== 'end' || document.querySelector('#tafel h2'));
   await page.waitForTimeout(200);
   check(await page.isVisible('text=Koffer gefunden: 1 von 14'), 'Koffer zählt');
   await page.keyboard.press('Escape');
@@ -295,6 +299,7 @@ try {
   });
   await page.waitForTimeout(200);
   await page.keyboard.press('e');
+  await page.waitForFunction(() => window.spiel.mode !== 'end' || document.querySelector('#tafel h2'));
   check(await page.isVisible('text=Urlaub verlängert!') && await page.isVisible('text=Bisher hast du 1 Nacht überstanden und 1 Insel geschafft.'), 'Nach der Flucht geht der Urlaub weiter');
   await shot('20-verlaengert');
   await page.reload();

@@ -364,6 +364,37 @@ export function traderSprite(sold: boolean): Sprite {
 }
 const box3 = (c: Ctx, x: number, y: number, col: string) => { c.fillStyle = col; c.fillRect(x - 4, y - 4, 8, 9); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - 4, y - 4, 8, 2.4); c.fillStyle = '#fff3d6'; c.fillRect(x - 1, y - 4, 2, 9); };
 
+/** Das gesunkene Kreuzfahrtschiff MS Ebbe & Flott: Der Bug ragt noch aus dem Wasser. Die Wasserlinie liegt bei y = 0. */
+export function linerSprite(): Sprite {
+  return sprite('liner', 330, 250, 165, 190, (c) => {
+    c.save();
+    c.beginPath(); c.rect(-165, -190, 330, 192); c.clip();
+    c.rotate(-0.3); c.translate(4, 26);
+    // Rumpf
+    poly(c, [-150, -34, 138, -34, 112, 34, -140, 34], '#f3ecdc'); poly(c, [-150, -34, 138, -34, 132, -20, -148, -20], '#ffffff');
+    poly(c, [-146, 4, 124, 4, 119, 16, -144, 16], '#e4573d'); poly(c, [-144, 16, 119, 16, 112, 34, -140, 34], '#1f5361');
+    poly(c, [138, -34, 112, 34, 96, 34, 116, -34], 'rgba(30,40,70,.14)');
+    for (let i = 0; i < 15; i++) { oval(c, -132 + i * 16.4, -8, 4, 4, '#8fa6ad'); oval(c, -132 + i * 16.4, -8, 2.9, 2.9, i % 4 === 1 ? '#ffd66e' : '#24404e'); }
+    // Roststreifen
+    for (const [x, l] of [[-92, 16], [-34, 22], [31, 13], [88, 19]]) poly(c, [x, -2, x + 4, -2, x + 2.4, l], 'rgba(160,88,40,.5)');
+    // Aufbauten
+    poly(c, [-118, -58, 84, -58, 96, -34, -118, -34], '#fbf6ea'); poly(c, [-118, -58, 84, -58, 86, -53, -118, -53], '#2fa7a4');
+    for (let i = 0; i < 12; i++) { c.fillStyle = i % 5 === 2 ? '#ffd66e' : '#35596a'; c.fillRect(-110 + i * 16, -49, 10, 9); }
+    poly(c, [-88, -80, 48, -80, 62, -58, -88, -58], '#f3ecdc'); poly(c, [-88, -80, 48, -80, 50, -75, -88, -75], '#2fa7a4');
+    for (let i = 0; i < 8; i++) { c.fillStyle = i === 5 ? '#ffd66e' : '#35596a'; c.fillRect(-80 + i * 16, -71, 10, 8); }
+    // Schornsteine
+    for (const x of [-60, -14]) { poly(c, [x, -114, x + 24, -114, x + 28, -80, x - 2, -80], '#e4573d'); poly(c, [x, -114, x + 24, -114, x + 25, -105, x - 0.6, -105], '#24303a'); poly(c, [x - 1, -98, x + 26, -98, x + 26.6, -91, x - 1.4, -91], '#fff3d6'); poly(c, [x + 18, -114, x + 24, -114, x + 28, -80, x + 20, -80], 'rgba(60,10,20,.22)'); }
+    // Mast mit Wimpeln
+    line(c, [92, -34, 96, -92], '#7a4f2b', 3);
+    line(c, [96, -90, 30, -80], '#d9c07a', 1); line(c, [96, -90, 136, -36], '#d9c07a', 1);
+    ['#e4573d', '#ffd66e', '#2fa7a4', '#ffffff'].forEach((col, i) => { const t = 0.16 + i * 0.22; poly(c, [96 + 40 * t, -90 + 54 * t, 96 + 40 * (t + 0.13), -90 + 54 * (t + 0.13), 92 + 40 * (t + 0.05), -76 + 54 * (t + 0.05)], col); });
+    // Rettungsringe
+    for (const x of [-96, -72, 60]) { c.beginPath(); c.arc(x, -65, 4.4, 0, 7); c.strokeStyle = '#ff7a2c'; c.lineWidth = 3.4; c.stroke(); }
+    c.save(); c.fillStyle = '#24404e'; c.font = '900 14px sans-serif'; c.textAlign = 'right'; c.fillText('EBBE & FLOTT', 118, -20); c.restore();
+    c.restore();
+  });
+}
+
 /** Leuchtturm auf zwei mal zwei Feldern, Mittelpunkt bei 0, 0. */
 function lighthouse(c: Ctx, worn: number) {
   shadow(c, 6, 22, 40, 14);

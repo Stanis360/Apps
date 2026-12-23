@@ -68,21 +68,28 @@ export const tileHeight = (heights: Float32Array, tx: number, ty: number) => hei
 
 export const isLava = (island: Island, tx: number, ty: number) => island.def.lava !== undefined && tileHeight(island.heights, tx, ty) >= island.def.lava;
 
-export function makeIsland(def: IslandDef, seed: number): { island: Island; objects: MapObject[]; start: { x: number; y: number } } {
-  const heights = makeHeights(def, seed);
-  const rng = makeRng(seed ^ 0x51ed270b);
-  const sea = def.seaLevels[0];
-  const land: { tx: number; ty: number; h: number }[] = [];
+type Land = { tx: number; ty: number; h: number }[];
+function landOf({ def, heights }: Pick<Island, 'def' | 'heights'>): Land {
+  const land: Land = [], sea = def.seaLevels[0];
   for (let ty = 0; ty < MAP; ty++) {
     for (let tx = 0; tx < MAP; tx++) {
       const h = tileHeight(heights, tx, ty);
       if (h > sea + 0.15 && h < (def.lava ?? Infinity) - 0.2) land.push({ tx, ty, h });
     }
   }
-  // Start am Strand im Süden, dort schaut man auf die Insel hinauf.
-  const beach = land.filter((t) => t.h < sea + 0.9);
+  return land;
+}
+/** Start am Strand im Süden, dort schaut man auf die Insel hinauf. */
+export function startOf(island: Pick<Island, 'def' | 'heights'>, land = landOf(island)): { x: number; y: number } {
+  const beach = land.filter((t) => t.h < island.def.seaLevels[0] + 0.9);
   const spot = beach.reduce((a, b) => (b.ty - Math.abs(b.tx - MAP / 2) * 0.6 > a.ty - Math.abs(a.tx - MAP / 2) * 0.6 ? b : a));
-  const start = { x: spot.tx + 0.5, y: spot.ty + 0.5 };
+  return { x: spot.tx + 0.5, y: spot.ty + 0.5 };
+}
+
+export function makeIsland(def: IslandDef, seed: number): { island: Island; objects: MapObject[]; start: { x: number; y: number } } {
+  const heights = makeHeights(def, seed);
+  const rng = makeRng(seed ^ 0x51ed270b);
+  const land = landOf({ def, heights }), start = startOf({ def, heights }, land);
 
   const used = new Set<number>();
   const objects: MapObject[] = [];

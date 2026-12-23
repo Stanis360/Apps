@@ -1,5 +1,5 @@
-import { BUILDS, type BuildId } from './logic/balance';
-import { craft, demolish, eat, interact, place, placeProblem } from './logic/actions';
+import { BUILDS, MAP, type BuildId } from './logic/balance';
+import { boatOf, centerOf, craft, demolish, eat, interact, place, placeProblem } from './logic/actions';
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
@@ -126,9 +126,7 @@ function missionMenu() {
 function finishMission() {
   const { id, level } = game.mission!, fresh = game.phase === 'won' && recordMission(profile, id, level), won = award(profile, game);
   saveProfile(store, profile);
-  $('hud').hidden = true;
-  showMissionEnd(game, fresh, enterMission, missionMenu, menu);
-  addAwards(won);
+  depart(() => { showMissionEnd(game, fresh, enterMission, missionMenu, menu); addAwards(won); });
 }
 /** Bringt den nächsten Brief dieser Insel, falls noch einer fehlt. */
 function post() {
@@ -161,6 +159,24 @@ function pause() {
   sound.setQuiet(true);
   showPause(profile, play, menu);
 }
+/** Das Boot fährt ab, erst danach kommt die Endtafel. Klick oder Taste kürzt ab. */
+let leaving: (() => void) | null = null;
+const DEPART_SECONDS = 3.4;
+function depart(then: () => void) {
+  const boat = game.phase === 'won' && boatOf(game);
+  $('hud').hidden = true;
+  if (!boat || renderer.calm) { then(); return; }
+  const m = centerOf(boat), out = Math.atan2(m.y - MAP / 2, m.x - MAP / 2);
+  // Lieber zur Seite als senkrecht, dann sieht man das Segel.
+  renderer.depart = { t: 0, angle: Math.atan2(Math.sin(out) * 0.7, Math.cos(out) || 1) };
+  leaving = then;
+}
+function arrived() {
+  const then = leaving;
+  leaving = null;
+  then?.();
+}
+
 function finish() {
   mode = 'end';
   clearGame(store, slotOf(game));
@@ -169,19 +185,15 @@ function finish() {
   if (game.phase === 'won') recordEscape(profile, game);
   const won = award(profile, game);
   saveProfile(store, profile);
-  $('hud').hidden = true;
-  showEnd(game, profile, startNew, menu, ending);
-  addAwards(won);
+  depart(() => { showEnd(game, profile, startNew, menu, ending); addAwards(won); });
 }
 function finishTrip() {
   const record = recordTrip(profile, game), won = award(profile, game);
   saveProfile(store, profile);
-  $('hud').hidden = true;
   const next = game.phase === 'won' ? nextTrip(game, freshSeed()) : null;
   // Gleich speichern: Wer hier den Tab schließt, macht später auf der nächsten Insel weiter.
   if (next) saveGame(store, next.game);
-  showTripEnd(game, profile, record, next?.game ?? null, next ? () => enterTrip(next) : newTrip, menu);
-  addAwards(won);
+  depart(() => { showTripEnd(game, profile, record, next?.game ?? null, next ? () => enterTrip(next) : newTrip, menu); addAwards(won); });
 }
 function ending(e: Ending) {
   mode = 'end';
@@ -287,6 +299,7 @@ addEventListener('resize', () => renderer.resize());
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === 'KeyM' && !e.repeat) { toggleSound(); return; }
+  if (leaving) { if (!e.repeat && renderer.depart!.t > 0.6) arrived(); return; }
   if (mode === 'choice') { const n = /^(?:Digit|Numpad)([1-3])$/.exec(e.code); if (n && !e.repeat) choose(game.offer?.[Number(n[1]) - 1]); return; }
   if (e.code === 'Escape' && !e.repeat) {
     if (mode === 'pause') play();
@@ -387,6 +400,7 @@ function frame(now: number) {
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
   scene?.step(dt);
+  if (leaving && renderer.depart && (renderer.depart.t += dt) > DEPART_SECONDS) arrived();
   const g = mode === 'play' ? ghost() : null;
   renderer.render(game, world, dt, g);
   if (mode === 'play') hud.update(game, world, building, g ? placeProblem(game, world, g.kind, g.tx, g.ty) : null);

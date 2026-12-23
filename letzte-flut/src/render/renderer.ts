@@ -2,13 +2,14 @@ import { BOMB, BOSS, BUILDS, DAMAGE, FROG, MAP, OBJECTS, PLAYER, type BuildId, t
 import { boatOf, centerOf, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { dashing, depthAt, hop, maxHp } from '../logic/sim';
+import { startOf } from '../logic/island';
 import { sinks } from '../logic/islands';
 import type { Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer } from './figures';
 import { makeDecor, type Decor } from './decor';
-import { barrelSprite, buildingSprite, chuteSprite, crabMark, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -39,7 +40,7 @@ export class Renderer {
   private bolts: { x: number; y: number; life: number; seed: number }[] = [];
   private flash = 0;
   /** Druckwellen und Rollstaub: wachsen und verblassen. */
-  private rings: { x: number; y: number; r: number; life: number; max: number; color: string }[] = [];
+  private rings: { x: number; y: number; r: number; life: number; max: number; color: string; soft?: boolean }[] = [];
   /** Bogen des letzten Schlags. */
   private slash: { at: number; angle: number; reach: number; wide: boolean } | null = null;
   private ghosts: { x: number; y: number; facing: number; life: number }[] = [];
@@ -76,7 +77,41 @@ export class Renderer {
     this.slash = null;
     this.guests = [];
     this.crater = this.findCrater(world);
+    this.liner = this.findLiner(world, game);
+    this.depart = null;
     this.cam = { x: game.player.x, y: game.player.y };
+  }
+
+  /** Liegeplatz des gesunkenen Kreuzfahrtschiffs, nur auf der Strandinsel der Geschichte. */
+  private liner: { x: number; y: number; h: number } | null = null;
+  private findLiner(w: World, g: Game) {
+    if (g.islandIndex !== 0 || g.trip || g.mission) return null;
+    const { x, y } = startOf(w.island), deep = (a: number, b: number) => a > 2 && b > 2 && a < MAP - 2 && b < MAP - 2 && this.heightOf(a, b) < -0.4;
+    // Am liebsten rechts unten vom Start, dort verdeckt sie auch das Menü nicht.
+    const tries = [[0.5, 0.7, 0.9, 0.3], [1.2, 1.57, 1.95, 2.3, 2.6, 0, 3.1, -0.5, -2.6]].flatMap((angles, i) => Array.from({ length: 36 }, (_, n) => 5 + n * 0.5).filter((r) => i || r < 13).flatMap((r) => angles.map((a) => [r, a])));
+    for (const [r, a] of tries) {
+      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      if ([-4.2, -2, 0, 2, 4.2].every((d) => deep(px + d, py) && deep(px + d, py - 1.4) && deep(px + d, py + 0.8))) return { x: px, y: py, h: this.heightOf(px, py) };
+    }
+    return null;
+  }
+  private drawLiner(X: (x: number) => number, Y: (y: number) => number, sea: number) {
+    const q = this.liner, c = this.c, u = this.unit;
+    if (!q) return;
+    // Mit jeder Flut sinkt sie ein Stück tiefer.
+    const t = this.calm ? 0 : performance.now() / 1000, s = linerSprite(), k = u / 32, sunk = Math.min(5.4, Math.max(0, sea - 1) * 0.72) * u + Math.sin(t * 0.7) * u * 0.05, x = X(q.x), y = Y(q.y);
+    c.fillStyle = 'rgba(8,40,60,.3)'; c.beginPath(); c.ellipse(x, y + u * 0.1, u * 4.7, u * 0.95, 0, 0, 7); c.fill();
+    c.save(); c.beginPath(); c.rect(x - s.w * k, y - s.h * k * 1.2, s.w * k * 2, s.h * k * 1.2); c.clip();
+    c.translate(x, y + sunk); c.rotate(Math.sin(t * 0.5) * 0.008); c.drawImage(s.image, -s.ax * k, -s.ay * k, s.w * k, s.h * k); c.restore();
+    c.lineWidth = u * 0.07;
+    for (let i = 0; i < 3; i++) { const w = (t * 0.25 + i / 3) % 1; c.strokeStyle = `rgba(234,252,244,${0.6 * (1 - w)})`; c.beginPath(); c.ellipse(x - u * 0.2, y, u * (3.9 + w * 1.3), u * (0.35 + w * 0.6), 0, 0.05, Math.PI - 0.05); c.stroke(); }
+  }
+
+  /** Abfahrt: Das Boot rutscht zum Wasser und segelt davon. t in Sekunden. */
+  depart: { t: number; angle: number } | null = null;
+  private sailed() {
+    const d = this.depart!, far = Math.min(1.1 * d.t * d.t, 3.6 + (d.t - 1.8) * 4.6);
+    return { x: Math.cos(d.angle) * far, y: Math.sin(d.angle) * far };
   }
 
   private crater: { x: number; y: number; r: number } | null = null;
@@ -153,8 +188,9 @@ export class Renderer {
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
     const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, p = g.player, time = g.time;
     const follow = 1 - Math.exp(-dt * 7);
-    this.cam.x += (p.x - this.cam.x) * follow;
-    this.cam.y += (p.y - 0.4 - this.cam.y) * follow;
+    const leaving = this.depart && boatOf(g), gone = leaving ? this.sailed() : { x: 0, y: 0 }, at = leaving ? centerOf(leaving) : p;
+    this.cam.x += (at.x + gone.x * 0.72 - this.cam.x) * follow;
+    this.cam.y += (at.y + gone.y * 0.72 - 0.4 - this.cam.y) * follow;
     this.shake = Math.max(0, this.shake - dt);
     this.hurtFlash = Math.max(0, this.hurtFlash - dt);
     const jolt = this.calm ? 0 : this.shake * u * 0.35;
@@ -207,7 +243,7 @@ export class Renderer {
     this.rings = this.rings.filter((r) => (r.life -= dt) > 0);
     for (const r of this.rings) {
       const t = 1 - r.life / r.max, rad = r.r * (0.35 + 0.65 * Math.sqrt(t)) * u;
-      c.strokeStyle = `rgba(${r.color},${(1 - t) * 0.85})`; c.lineWidth = u * 0.22 * (1 - t) + 1;
+      c.strokeStyle = `rgba(${r.color},${(1 - t) * (r.soft ? 0.3 : 0.85)})`; c.lineWidth = u * (r.soft ? 0.09 : 0.22) * (1 - t) + 1;
       c.beginPath(); c.ellipse(X(r.x), Y(r.y), rad, rad * 0.78, 0, 0, 7); c.stroke();
     }
     for (const k of g.crabs) if (k.kind === 'boss' && k.castEnd !== undefined && def.look === 'beach') {
@@ -218,6 +254,7 @@ export class Renderer {
       c.fillStyle = 'rgba(255,70,50,.3)'; c.beginPath(); c.ellipse(X(k.x), Y(k.y), rx * t, rx * 0.86 * t, 0, 0, 7); c.fill();
     }
 
+    this.drawLiner(X, Y, sea);
     const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
     const list: [number, () => void][] = [], casts: ((q: CanvasRenderingContext2D, k: number) => void)[] = [];
     // Schatten fallen morgens nach rechts, abends nach links und sind mittags kurz.
@@ -243,17 +280,29 @@ export class Renderer {
         c.globalAlpha = 1;
       }]);
     }
+    if (leaving) {
+      // Im Sand staubt es, im Wasser bleibt eine Schaumspur.
+      const x = at.x + gone.x, y = at.y + gone.y, deep = sea - this.heightOf(x, y);
+      if (this.depart!.t > 0.15 && Math.random() < dt * 9) {
+        if (deep > 0.1) this.rings.push({ x: x - Math.cos(this.depart!.angle) * 1.2, y: y + 0.45, r: 1.7, life: 1.3, max: 1.3, color: '234,252,244', soft: true });
+        else this.burst(x - Math.cos(this.depart!.angle), y + 0.5, ['#ecd9b0', '#cdb98a'], 5, 1.4);
+      }
+    }
     for (const b of g.buildings) {
-      const { x, y } = centerOf(b);
+      const off = b === leaving ? gone : { x: 0, y: 0 }, mid = centerOf(b), x = mid.x + off.x, y = mid.y + off.y, turned = b === leaving && Math.cos(this.depart!.angle) < 0;
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / BUILDS[b.kind].hp;
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
-      const float = depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
+      const float = b === leaving ? (depth > 0.3 ? Math.sin(performance.now() / 260) * 0.07 - 0.05 : -Math.abs(Math.sin(performance.now() / 90)) * 0.12) : depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
       casts.push((q, k) => drawCast(q, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x) * k, Y(y + BUILDS[b.kind].h * 0.35 + float) * k, u * k, false, lean, long));
       const hides = b.kind === 'tower' && [p, ...g.crabs].some((q) => Math.abs(q.x - x) < 1.3 && q.y < y - 0.4 && q.y > y - 4.4);
-      list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + BUILDS[b.kind].h - 0.3, () => {
+      list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + off.y + BUILDS[b.kind].h - 0.3 + (b === leaving ? 1.5 : 0), () => {
         c.globalAlpha = hides ? 0.6 : 1;
-        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x + jx), Y(y + float), u);
+        // Im Wasser sieht man die Rollen unter dem Rumpf nicht.
+        const afloat = b.kind === 'boat' && depth > 0.3;
+        if (afloat) { c.save(); c.beginPath(); c.rect(X(x) - u * 3, Y(y) - u * 4, u * 6, u * 4.62); c.clip(); }
+        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x + jx), Y(y + float), u, turned);
+        if (afloat) { c.restore(); c.strokeStyle = 'rgba(234,252,244,.55)'; c.lineWidth = u * 0.06; c.beginPath(); c.ellipse(X(x), Y(y + 0.55), u * 1.15, u * 0.2, 0, 0, Math.PI); c.stroke(); }
         c.globalAlpha = 1;
         if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time, this.look.fire);
         if (b.kind === 'turret') {
@@ -340,7 +389,11 @@ export class Renderer {
     if (roll && !this.calm) this.ghosts.push({ x: p.x, y: p.y, facing: p.dashTo, life: 0.2 });
     this.ghosts = this.ghosts.filter((q) => (q.life -= dt) > 0);
     for (const q of this.ghosts) list.push([q.y - 0.01, () => { c.fillStyle = `rgba(255,243,214,${q.life * 1.1})`; c.beginPath(); c.ellipse(X(q.x), Y(q.y - 0.25), u * 0.26, u * 0.36, 0, 0, 7); c.fill(); }]);
-    list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
+    if (leaving) {
+      // An Bord: Der Rumpf verdeckt die Beine, eine Hand winkt der Insel.
+      const x = at.x + gone.x + (Math.cos(this.depart!.angle) < 0 ? 1.12 : -1.12), y = at.y + gone.y + 0.1 + Math.sin(performance.now() / 260) * 0.07;
+      list.push([at.y + gone.y + 2, () => drawPlayer(c, X(x), Y(y), u, { facing: Math.PI / 2, walk: time + performance.now() / 1000, moving: false, swing: -1, tool: null, hurt: false, depth: 0, wave: true, hat: this.look.hat, wear: this.look.wear })]);
+    } else list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
       facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       hat: this.look.hat, wear: this.look.wear, tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
@@ -475,7 +528,7 @@ export class Renderer {
     c.globalCompositeOperation = 'source-over';
   }
 
-  private heightOf = (x: number, y: number) => this.fine[Math.floor(y * 8) * MAP * 8 + Math.floor(x * 8)];
+  private heightOf = (x: number, y: number) => this.fine[Math.floor(Math.max(0, Math.min(MAP - 0.01, y)) * 8) * MAP * 8 + Math.floor(Math.max(0, Math.min(MAP - 0.01, x)) * 8)];
 
   private facesRock(g: Game) {
     const p = g.player;

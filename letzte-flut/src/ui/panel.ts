@@ -49,13 +49,14 @@ function plugPicture() {
   </svg>`;
   return box;
 }
-function keys() {
+/** short zeigt nur, was man für die ersten Minuten braucht. */
+function keys(short = false) {
   const dl = el('dl');
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen'],
     ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
     ['Umschalt', 'ausweichen: kurz unverwundbar'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'],
-  ]) dl.append(el('dt', k), el('dd', v));
+  ].filter(([k]) => !short || ['W A S D', 'Linksklick', '1 bis 3', '4 bis 9', 'E', 'Umschalt'].includes(k))) dl.append(el('dt', k), el('dd', v));
   return dl;
 }
 function show(...parts: HTMLElement[]) {
@@ -158,8 +159,8 @@ export function showMenu(p: Profile, resume: (() => void) | null, start: (island
     plain([MISSIONS_TEXT.button(starsOf(p), MISSIONS.length * LEVELS.length), missions]),
     quiet([AWARD.button(p.achievements.length, ACHIEVEMENTS.length), () => showAchievements(p, again)], [AWARD.look, () => showLook(p, save, again)],
       lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
-      ...(p.reached ? [['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]] : [])),
-    ...(p.reached ? [] : [keys()]),
+      ...[['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]]),
+    ...(p.reached ? [] : [keys(true)]),
     el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}${p.finished ? ` ${STORY.seen(p.endings.length)}` : ` ${TRIP.locked}`}`
       : 'Drei Inseln bis zum Festland: Strand, Dschungel und Vulkan.', 'klein'),
   );
