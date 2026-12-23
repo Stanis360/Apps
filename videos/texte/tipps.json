@@ -1,0 +1,391 @@
+[
+ {
+  "id": "intro",
+  "saetze": [
+   {
+    "text": "Deine Fabrik läuft, aber irgendwo staut es sich immer?",
+    "pause": 0.22
+   },
+   {
+    "text": "Dann sind diese 10 Tipps für dich!"
+   },
+   {
+    "text": "Du brauchst keine Mods und keine Tricks, nur ein bisschen Planung."
+   },
+   {
+    "text": "Und mit Tipp 7 sparst du dir eine ganze Reihe Maschinen."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "rechnen",
+  "karte": "Rechne pro Minute",
+  "saetze": [
+   {
+    "text": "Tipp 1: Rechne immer pro Minute!",
+    "pause": 0.5
+   },
+   {
+    "text": "Viele bauen einfach drauflos, und dann wartet der Fabrikator ständig auf Nachschub."
+   },
+   {
+    "text": "Fang lieber am Ende an: Was soll am Schluss rauskommen?"
+   },
+   {
+    "text": "Nehmen wir 5 verstärkte Eisenplatten pro Minute."
+   },
+   {
+    "text": "Dafür braucht der Fabrikator 30 Eisenplatten und 60 Schrauben."
+   },
+   {
+    "text": "Ein Konstruktor schafft 20 Platten pro Minute. Du brauchst also eineinhalb."
+   },
+   {
+    "text": "Bei den Schrauben schafft er 40. Auch hier: eineinhalb!"
+   },
+   {
+    "text": "Also baust du je zwei, und dazu einen für die Eisenstangen."
+   },
+   {
+    "text": "Alle diese Zahlen stehen direkt im Spiel, du musst nur kurz teilen."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "linie",
+  "karte": "Bau Fülllinien",
+  "saetze": [
+   {
+    "text": "Tipp 2: Bau Fülllinien!",
+    "pause": 0.5
+   },
+   {
+    "text": "Du willst vier Maschinen versorgen. Musst du das Band dafür perfekt aufteilen?"
+   },
+   {
+    "text": "Nein! Leg ein Band an allen vorbei, und setz vor jede Maschine einen Splitter."
+   },
+   {
+    "text": "Am Anfang bekommt die erste am meisten, und die hinteren hungern."
+   },
+   {
+    "text": "Aber warte kurz! Ist die erste voll, schickt ihr Splitter alles weiter."
+   },
+   {
+    "text": "Dann füllt sich die zweite, danach die dritte, und am Ende laufen alle."
+   },
+   {
+    "text": "Wichtig ist nur, dass vorne genug für alle reinkommt."
+   },
+   {
+    "text": "Und das Beste: Zum Erweitern hängst du hinten einfach die nächste Maschine dran."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "band",
+  "karte": "Achte auf die Bänder",
+  "saetze": [
+   {
+    "text": "Tipp 3: Achte auf deine Förderbänder!",
+    "pause": 0.5
+   },
+   {
+    "text": "Das einfachste Band schafft 60 Teile pro Minute, mehr geht nicht."
+   },
+   {
+    "text": "Auf einem reinen Erzknoten fördert schon der erste Miner aber 120."
+   },
+   {
+    "text": "Die Hälfte kommt also nie an!"
+   },
+   {
+    "text": "Mit einem Band Mk.2 passt alles drauf, denn das schafft genau 120."
+   },
+   {
+    "text": "Danach geht es steil nach oben: 270, 480, 780, und ganz am Ende 1200."
+   },
+   {
+    "text": "Stockt deine Fabrik, dann such zuerst das langsamste Band."
+   },
+   {
+    "text": "Oft steckt irgendwo noch ein altes Stück Mk.1 dazwischen."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "lager",
+  "karte": "Bau ein Materiallager",
+  "saetze": [
+   {
+    "text": "Tipp 4: Bau dir ein Materiallager!",
+    "pause": 0.5
+   },
+   {
+    "text": "Wer alles an der Werkbank herstellt, wartet mehr, als er baut."
+   },
+   {
+    "text": "Such dir die Teile, die du ständig brauchst: Platten, Stangen, Kabel, Beton und verstärkte Platten."
+   },
+   {
+    "text": "Am Anfang reicht für jedes Teil eine einzige Maschine, mit einem Lagercontainer dahinter."
+   },
+   {
+    "text": "Während du die Karte erkundest, füllen die sich ganz von allein."
+   },
+   {
+    "text": "Danach holst du alles an einem Ort ab, und baust sofort los."
+   },
+   {
+    "text": "Und wenn ein Container voll ist? Dann macht die Maschine einfach Pause."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "strom",
+  "karte": "Strom mit Reserve",
+  "saetze": [
+   {
+    "text": "Tipp 5: Plane Strom mit Reserve!",
+    "pause": 0.5
+   },
+   {
+    "text": "Brauchst du mehr Strom, als du erzeugst, fliegt die Sicherung. Und dann steht alles!"
+   },
+   {
+    "text": "Der erste große Schritt ist Kohle, in Stufe 3."
+   },
+   {
+    "text": "Merk dir dafür nur zwei Zahlen: 8 Generatoren, 3 Wasserextraktoren."
+   },
+   {
+    "text": "Das bringt 600 Megawatt, und braucht 120 Kohle pro Minute."
+   },
+   {
+    "text": "Achtung, Falle! Zusammen brauchen sie 360 Wasser, ein einfaches Rohr schafft aber nur 300."
+   },
+   {
+    "text": "Nimm also zwei Rohre, dann läuft alles rund."
+   },
+   {
+    "text": "Und ganz wichtig: Erst neuen Strom bauen, dann neue Maschinen anschließen."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "takt",
+  "karte": "Spiel mit der Taktrate",
+  "saetze": [
+   {
+    "text": "Tipp 6: Spiel mit der Taktrate!",
+    "pause": 0.5
+   },
+   {
+    "text": "Die schaltest du im MAM frei, dafür sammelst du Elektroschnecken."
+   },
+   {
+    "text": "Ein Konstruktor braucht normalerweise 4 Megawatt."
+   },
+   {
+    "text": "Auf 250 Prozent schafft er zweieinhalb mal so viel, frisst aber über 13 Megawatt."
+   },
+   {
+    "text": "Andersrum wird es spannend: Zwei Maschinen auf 50 Prozent schaffen dasselbe wie eine, mit 20 Prozent weniger Strom!"
+   },
+   {
+    "text": "Energiefragmente steckst du deshalb am besten in deine Miner."
+   },
+   {
+    "text": "Denn Maschinen kannst du endlos bauen, gute Erzknoten nicht."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "platte",
+  "karte": "Sammle Festplatten",
+  "saetze": [
+   {
+    "text": "Tipp 7: Sammle Festplatten!",
+    "pause": 0.5
+   },
+   {
+    "text": "Die findest du an Absturzstellen, überall auf der Karte."
+   },
+   {
+    "text": "Im MAM dauert die Analyse 10 Minuten. Danach suchst du dir eins von zwei alternativen Rezepten aus."
+   },
+   {
+    "text": "Gefällt dir keins davon? Dann darfst du einmal neu würfeln!"
+   },
+   {
+    "text": "Richtig stark für den Anfang ist die Gussschraube."
+   },
+   {
+    "text": "Normalerweise machst du aus Eisenbarren erst Stangen, und daraus dann Schrauben."
+   },
+   {
+    "text": "Mit der Gussschraube geht es direkt: Barren rein, Schrauben raus!"
+   },
+   {
+    "text": "Eine komplette Reihe Maschinen fällt einfach weg."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "schredder",
+  "karte": "Überschuss schreddern",
+  "saetze": [
+   {
+    "text": "Tipp 8: Schick Überschuss in den Schredder!",
+    "pause": 0.5
+   },
+   {
+    "text": "Ist ein Lager voll, bleibt die ganze Linie davor stehen."
+   },
+   {
+    "text": "Setz deshalb einen intelligenten Splitter vor das Lager."
+   },
+   {
+    "text": "Ein Ausgang führt ins Lager, den anderen stellst du auf Überlauf."
+   },
+   {
+    "text": "Solange Platz ist, füllt sich das Lager. Danach wandert alles in den AWESOME-Schredder."
+   },
+   {
+    "text": "Dafür bekommst du Punkte, und aus den Punkten werden Coupons für den Shop."
+   },
+   {
+    "text": "Nur den Strom nicht vergessen: 30 Megawatt braucht das Ding."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "fehler",
+  "karte": "Fehler rückwärts suchen",
+  "saetze": [
+   {
+    "text": "Tipp 9: Such Fehler von hinten nach vorne!",
+    "pause": 0.5
+   },
+   {
+    "text": "Die letzte Maschine steht still? Dann schau zuerst in ihren Eingang."
+   },
+   {
+    "text": "Ist der Eingang leer, geh eine Maschine zurück, und schau dort."
+   },
+   {
+    "text": "So landest du Schritt für Schritt genau da, wo es klemmt."
+   },
+   {
+    "text": "Und wenn der Ausgang voll ist? Dann liegt das Problem dahinter."
+   },
+   {
+    "text": "Das geht viel schneller, als alles abzureißen und neu zu bauen."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "raster",
+  "karte": "Bau auf Fundamenten",
+  "saetze": [
+   {
+    "text": "Tipp 10: Bau auf Fundamenten!",
+    "pause": 0.5
+   },
+   {
+    "text": "Direkt auf dem Boden steht schnell alles schief, und kein Band passt mehr."
+   },
+   {
+    "text": "Halte beim ersten Fundament die Steuerungstaste gedrückt. Dann rastet es im Weltraster ein."
+   },
+   {
+    "text": "So passen später sogar Fabriken zusammen, die weit auseinander stehen."
+   },
+   {
+    "text": "Und lass Platz! Ein freier Streifen zwischen zwei Reihen rettet dich beim Umbauen."
+   },
+   {
+    "text": "Ab Stufe 4 speicherst du fertige Module im Bauplan-Designer, und setzt sie immer wieder."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "beispiel",
+  "karte": "Alles zusammen",
+  "saetze": [
+   {
+    "text": "Jetzt setzen wir alles zusammen!",
+    "pause": 0.5
+   },
+   {
+    "text": "Hier ist eine kleine Fabrik für 5 verstärkte Eisenplatten pro Minute."
+   },
+   {
+    "text": "Ein Miner auf einem normalen Erzknoten liefert 60 Erz, also genau ein volles Band."
+   },
+   {
+    "text": "Zwei Schmelzöfen machen daraus 60 Eisenbarren."
+   },
+   {
+    "text": "Dann kommt die Fülllinie: zweimal Platten, einmal Stangen. Das sind 30, 15 und nochmal 15 Barren."
+   },
+   {
+    "text": "Aus den Stangen machen zwei Konstruktoren genau 60 Schrauben."
+   },
+   {
+    "text": "Und am Ende baut der Fabrikator seine 5 verstärkten Platten, ganz ohne Stau!"
+   },
+   {
+    "text": "Das Ganze braucht gerade mal 48 Megawatt."
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "bonus",
+  "karte": "Das Dimensionale Depot",
+  "saetze": [
+   {
+    "text": "Und noch ein Bonus: das Dimensionale Depot!",
+    "pause": 0.5
+   },
+   {
+    "text": "Dafür brauchst du Mercer-Sphären, also geh früh auf Erkundung."
+   },
+   {
+    "text": "Was du dort hochlädst, kannst du überall auf der Karte verbauen."
+   },
+   {
+    "text": "Nie wieder zurück zum Lager rennen!"
+   }
+  ],
+  "pause": 1.1
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Das waren die 10 Tipps, hier nochmal alle auf einen Blick.",
+    "pause": 0.22
+   },
+   {
+    "text": "Welcher davon hat dir am meisten geholfen? Schreib es in die Kommentare!"
+   },
+   {
+    "text": "Und wenn du mehr solche Baupläne willst, dann abonniere den Kanal. Bis zum nächsten Mal!"
+   }
+  ],
+  "pause": 1.1
+ }
+]

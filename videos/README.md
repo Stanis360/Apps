@@ -1,0 +1,25 @@
+# Videos
+
+Animierte Erklärvideos zu Fabrikspielen, gebaut mit [Remotion](https://www.remotion.dev/) und einer lokalen deutschen Stimme (Supertonic 3). Alle Grafiken, Musik und Geräusche entstehen aus dem Code, es sind keine Spielinhalte dabei.
+
+| Video | Text | Bild |
+|---|---|---|
+| `Reel` (Hochformat): 5 verstärkte Eisenplatten pro Minute | `texte/reel.json` | `src/Reel.tsx`, `src/Platten.tsx` |
+| `Tipps`: 10 Satisfactory-Tipps | `texte/tipps.json` | `src/Tipps.tsx` |
+
+## Bauen
+
+```sh
+npm install
+pip install sherpa-onnx num2words numpy
+curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2 | tar xj -C /tmp
+
+python scripts/klang.py                                                            # Musik und Geräusche
+python scripts/sprechen.py reel /tmp/sherpa-onnx-supertonic-3-tts-int8-2026-05-11   # Stimme und Zeiten
+scripts/bilder.sh Reel 30,300,900                                                  # Prüfbilder nach out/bogen.jpg
+scripts/fertig.sh Reel out/reel.mp4                                                # fertiges Video
+```
+
+`CHROME` setzt den Browser fürs Rendern, Standard ist `/opt/pw-browsers/chromium` in der Claude-Umgebung.
+
+Die Bilder richten sich nach `src/*-zeiten.json`. Wer Text ändert, spricht neu ein und prüft danach die Bilder.
