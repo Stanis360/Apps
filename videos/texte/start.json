@@ -1,0 +1,239 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "saetze": [
+   {
+    "text": "Neu in Satisfactory? Dann ist das hier dein Fahrplan!"
+   },
+   {
+    "text": "Von der Landung bis zum ersten Kohlestrom, Schritt für Schritt."
+   },
+   {
+    "text": "Ohne Umwege, und mit allen Zahlen, die du brauchst."
+   }
+  ]
+ },
+ {
+  "id": "ort",
+  "karte": "Das Startgebiet",
+  "saetze": [
+   {
+    "text": "Ganz am Anfang wählst du dein Startgebiet, und davon gibt es vier."
+   },
+   {
+    "text": "Die Grasfelder sind flach und offen, ideal zum Lernen."
+   },
+   {
+    "text": "In der Felsenwüste liegt das Meer in der Nähe, die geht auch gut."
+   },
+   {
+    "text": "Der Nördliche Wald hat viele Rohstoffe, aber kaum ebenen Platz."
+   },
+   {
+    "text": "Und in der Dünenwüste fehlen dir Blätter und Wasser."
+   },
+   {
+    "text": "Mein Rat: Nimm beim ersten Mal die Grasfelder."
+   }
+  ]
+ },
+ {
+  "id": "hub",
+  "karte": "Das HUB",
+  "saetze": [
+   {
+    "text": "Dein Zuhause ist das HUB. Hier schaltest du alles frei."
+   },
+   {
+    "text": "Es gibt sechs Verbesserungen, eine nach der anderen."
+   },
+   {
+    "text": "Nummer 2 bringt den Schmelzofen, Nummer 3 den Konstruktor, Nummer 4 die Förderbänder."
+   },
+   {
+    "text": "Und mit Nummer 5 kommt endlich der Miner!"
+   },
+   {
+    "text": "Bis dahin ist Handarbeit ganz normal. Bau also nur das Nötigste."
+   }
+  ]
+ },
+ {
+  "id": "eisen",
+  "karte": "Eisen läuft von allein",
+  "saetze": [
+   {
+    "text": "Ab dem Miner arbeitet die Fabrik für dich."
+   },
+   {
+    "text": "Ein normaler Eisenknoten bringt 60 Erz pro Minute. Das reicht für zwei Schmelzöfen."
+   },
+   {
+    "text": "30 Barren gehen in einen Konstruktor für Platten, je 15 in zwei Konstruktoren für Stangen."
+   },
+   {
+    "text": "Das ergibt 20 Platten und 30 Stangen pro Minute, und nichts bleibt übrig."
+   },
+   {
+    "text": "Die Splitter dafür bekommst du in Stufe 1, mit dem Meilenstein Logistik."
+   }
+  ]
+ },
+ {
+  "id": "draht",
+  "karte": "Draht und Beton",
+  "saetze": [
+   {
+    "text": "Daneben baust du Kupfer auf."
+   },
+   {
+    "text": "Ein Schmelzofen und zwei Konstruktoren machen 60 Draht pro Minute."
+   },
+   {
+    "text": "Und denk früh an den Beton! Ein Konstruktor macht 15 Stück aus 45 Kalkstein."
+   },
+   {
+    "text": "Ans Ende kommt jeweils ein Lagercontainer. Der füllt sich, während du weiterbaust."
+   }
+  ]
+ },
+ {
+  "id": "strom",
+  "karte": "Der Strom wird knapp",
+  "saetze": [
+   {
+    "text": "Jetzt kommt der Moment, an dem oft die Sicherung fliegt."
+   },
+   {
+    "text": "Die beiden Biomassegeneratoren am HUB liefern zusammen 40 Megawatt."
+   },
+   {
+    "text": "Eisen, Kupfer und Beton brauchen aber 51!"
+   },
+   {
+    "text": "Stell also einen eigenen Generator dazu, der bringt 30 extra."
+   },
+   {
+    "text": "Und füttere ihn mit Biomasse. Blätter verbrennen bei voller Last in einer halben Sekunde, Biomasse hält sechs."
+   }
+  ]
+ },
+ {
+  "id": "reihe",
+  "karte": "Die richtige Reihenfolge",
+  "saetze": [
+   {
+    "text": "In den Stufen 1 und 2 warten acht Meilensteine. Aber welcher zuerst?"
+   },
+   {
+    "text": "Erstens: Logistik, wegen der Splitter."
+   },
+   {
+    "text": "Zweitens: Basisaufbau, damit bekommst du Fundamente."
+   },
+   {
+    "text": "Drittens: Teilemontage, die bringt den Fabrikator."
+   },
+   {
+    "text": "Die Sprungflächen machen Spaß, können aber warten."
+   }
+  ]
+ },
+ {
+  "id": "teile",
+  "karte": "Der Fabrikator",
+  "saetze": [
+   {
+    "text": "Der Fabrikator setzt zwei verschiedene Teile zusammen."
+   },
+   {
+    "text": "Du brauchst einen für verstärkte Eisenplatten und einen für Rotoren."
+   },
+   {
+    "text": "Ein dritter macht aus beiden die Intelligente Beschichtung, zwei Stück pro Minute."
+   },
+   {
+    "text": "Klingt komisch, ist aber deine Eintrittskarte für die nächste Stufe."
+   }
+  ]
+ },
+ {
+  "id": "lift",
+  "karte": "Der Weltraumlift",
+  "saetze": [
+   {
+    "text": "Denn jetzt kommt der Weltraumlift."
+   },
+   {
+    "text": "Er kostet 500 Beton, 1500 Draht, 400 Stangen und 250 Platten."
+   },
+   {
+    "text": "Allein der Beton dauert mit einem Konstruktor 33 Minuten. Deshalb solltest du früh anfangen!"
+   },
+   {
+    "text": "Dann schickst du 50 Intelligente Beschichtungen nach oben. Bei zwei pro Minute sind das 25 Minuten."
+   }
+  ]
+ },
+ {
+  "id": "kohle",
+  "karte": "Endlich Kohle",
+  "saetze": [
+   {
+    "text": "Damit öffnen sich die Stufen 3 und 4."
+   },
+   {
+    "text": "Dein erstes Ziel dort heißt Kohleenergie."
+   },
+   {
+    "text": "Der Meilenstein kostet 150 verstärkte Platten, 50 Rotoren und 500 Kabel."
+   },
+   {
+    "text": "Und ab dann musst du nie wieder Blätter sammeln!"
+   },
+   {
+    "text": "Wie du das Kraftwerk baust, siehst du in meinem Video zum Kohlestrom."
+   }
+  ]
+ },
+ {
+  "id": "fehler",
+  "karte": "Drei Anfängerfehler",
+  "saetze": [
+   {
+    "text": "Zum Schluss noch drei typische Anfängerfehler."
+   },
+   {
+    "text": "Erstens: zu lange alles von Hand herstellen. Sobald du es automatisch bauen kannst, tu es."
+   },
+   {
+    "text": "Zweitens: alles eng zusammenquetschen. Lass Platz, du baust später noch an."
+   },
+   {
+    "text": "Drittens: keine Lager bauen. Dann rennst du für jede Platte einzeln los."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "Dein Fahrplan",
+  "saetze": [
+   {
+    "text": "Hier nochmal dein Fahrplan."
+   },
+   {
+    "text": "Grasfelder, HUB ausbauen, Eisen, Draht und Beton automatisch."
+   },
+   {
+    "text": "Dann Logistik, Basisaufbau und Teilemontage."
+   },
+   {
+    "text": "Weltraumlift füllen, und ab zur Kohle!"
+   },
+   {
+    "text": "In welchem Startgebiet spielst du? Schreib es in die Kommentare, und bis zum nächsten Mal!"
+   }
+  ]
+ }
+]

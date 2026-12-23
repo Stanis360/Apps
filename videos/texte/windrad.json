@@ -1,0 +1,67 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Sieben Windräder gegen ein einziges Kraftwerk!"
+   },
+   {
+    "text": "Was glaubst du, wer gewinnt?"
+   }
+  ]
+ },
+ {
+  "id": "wind",
+  "saetze": [
+   {
+    "text": "In Dyson Sphere Program bringt ein Windrad bei normalem Wind 300 Kilowatt."
+   },
+   {
+    "text": "Sieben davon schaffen 2,1 Megawatt.",
+    "sprich": "Sieben davon schaffen zwei Komma eins Megawatt."
+   }
+  ]
+ },
+ {
+  "id": "kraft",
+  "saetze": [
+   {
+    "text": "Ein Wärmekraftwerk schafft 2,16. Ganz allein!",
+    "sprich": "Ein Wärmekraftwerk schafft zwei Komma eins sechs. Ganz allein!"
+   }
+  ]
+ },
+ {
+  "id": "kosten",
+  "saetze": [
+   {
+    "text": "Und jetzt der Preis: Sieben Windräder kosten 42 Eisenbarren, dazu Zahnräder und Spulen."
+   },
+   {
+    "text": "Das Kraftwerk nur 10, plus vier Steinziegel."
+   }
+  ]
+ },
+ {
+  "id": "kohle",
+  "saetze": [
+   {
+    "text": "Der Haken: Bei voller Last frisst es eine Kohle pro Sekunde."
+   },
+   {
+    "text": "Braucht deine Fabrik weniger Strom, verbrennt es auch weniger."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Also: Ganz am Anfang Windräder."
+   },
+   {
+    "text": "Und sobald Kohle auf dem Band liegt: Kraftwerke!"
+   }
+  ]
+ }
+]

@@ -15,7 +15,7 @@ import numpy as np
 import sherpa_onnx
 from num2words import num2words
 
-AUSSPRACHE = {"Miner": "Meiner", "AWESOME": "Ossem", "Mk.": "Mark ", "MAM": "Mamm", "SAM": "Samm", "FICSMAS": "Fixmas"}
+AUSSPRACHE = {"Miner": "Meiner", "AWESOME": "Ossem", "Mk.": "Mark ", "MAM": "Mamm", "HUB": "Habb", "SAM": "Samm", "FICSMAS": "Fixmas", "Somersloop": "Sammersluup", "Hypertube": "Heipertjub", "Proliferator": "Proliferaator"}
 TEMPO, SCHRITTE = 1.1, 16
 VORLAUF, SATZPAUSE, SZENENPAUSE = 0.15, 0.25, 0.4
 

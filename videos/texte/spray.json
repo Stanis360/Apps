@@ -1,0 +1,64 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Sprüh deine Teile ein, und du bekommst fast das Doppelte raus!"
+   }
+  ]
+ },
+ {
+  "id": "was",
+  "saetze": [
+   {
+    "text": "In Dyson Sphere Program gibt es dafür den Proliferator."
+   }
+  ]
+ },
+ {
+  "id": "eins",
+  "saetze": [
+   {
+    "text": "Mit Stufe drei macht jede Maschine 25 Prozent mehr, aus denselben Zutaten."
+   }
+  ]
+ },
+ {
+  "id": "kette",
+  "saetze": [
+   {
+    "text": "Klingt wenig? Dann sprüh in jedem Schritt!"
+   },
+   {
+    "text": "Aus 100 werden 125, dann 156, und nach drei Schritten 195!"
+   }
+  ]
+ },
+ {
+  "id": "regel",
+  "saetze": [
+   {
+    "text": "Wichtig: Alle Zutaten müssen eingesprüht sein."
+   },
+   {
+    "text": "Fehlt eine, gibt es gar keinen Bonus."
+   }
+  ]
+ },
+ {
+  "id": "preis",
+  "saetze": [
+   {
+    "text": "Und die Maschinen ziehen zweieinhalbmal so viel Strom."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Fang mit den Würfeln an, da steckt am meisten Arbeit drin."
+   }
+  ]
+ }
+]

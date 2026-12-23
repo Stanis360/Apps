@@ -1,0 +1,96 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Sprüh deine Teile ein, und du bekommst fast das Doppelte raus!",
+    "von": 0.15,
+    "bis": 3.32
+   }
+  ]
+ },
+ {
+  "id": "was",
+  "karte": "",
+  "von": 3.72,
+  "saetze": [
+   {
+    "text": "In Dyson Sphere Program gibt es dafür den Proliferator.",
+    "von": 3.72,
+    "bis": 6.529
+   }
+  ]
+ },
+ {
+  "id": "eins",
+  "karte": "",
+  "von": 6.929,
+  "saetze": [
+   {
+    "text": "Mit Stufe drei macht jede Maschine 25 Prozent mehr, aus denselben Zutaten.",
+    "von": 6.929,
+    "bis": 11.616
+   }
+  ]
+ },
+ {
+  "id": "kette",
+  "karte": "",
+  "von": 12.016,
+  "saetze": [
+   {
+    "text": "Klingt wenig? Dann sprüh in jedem Schritt!",
+    "von": 12.016,
+    "bis": 14.273
+   },
+   {
+    "text": "Aus 100 werden 125, dann 156, und nach drei Schritten 195!",
+    "von": 14.523,
+    "bis": 21.65
+   }
+  ]
+ },
+ {
+  "id": "regel",
+  "karte": "",
+  "von": 22.05,
+  "saetze": [
+   {
+    "text": "Wichtig: Alle Zutaten müssen eingesprüht sein.",
+    "von": 22.05,
+    "bis": 24.499
+   },
+   {
+    "text": "Fehlt eine, gibt es gar keinen Bonus.",
+    "von": 24.749,
+    "bis": 26.327
+   }
+  ]
+ },
+ {
+  "id": "preis",
+  "karte": "",
+  "von": 26.727,
+  "saetze": [
+   {
+    "text": "Und die Maschinen ziehen zweieinhalbmal so viel Strom.",
+    "von": 26.727,
+    "bis": 29.317
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 29.717,
+  "saetze": [
+   {
+    "text": "Fang mit den Würfeln an, da steckt am meisten Arbeit drin.",
+    "von": 29.717,
+    "bis": 32.595
+   }
+  ]
+ }
+]

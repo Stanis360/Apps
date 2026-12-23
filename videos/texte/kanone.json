@@ -1,0 +1,67 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "So schießt du dich in Satisfactory quer über die Karte!"
+   }
+  ]
+ },
+ {
+  "id": "eins",
+  "saetze": [
+   {
+    "text": "Ein normaler Hypertube-Eingang bringt dich auf 54 Kilometer pro Stunde."
+   }
+  ]
+ },
+ {
+  "id": "fuenf",
+  "saetze": [
+   {
+    "text": "Aber jeder weitere Eingang direkt dahinter legt noch eine Schippe drauf."
+   },
+   {
+    "text": "Bei drei sind es fast 79, bei fünf schon 114!"
+   },
+   {
+    "text": "Und mit einer langen Reihe schaffst du über 500."
+   }
+  ]
+ },
+ {
+  "id": "bau",
+  "saetze": [
+   {
+    "text": "Setz also mehrere Eingänge hintereinander, und dann ein kurzes Rohr, das schräg nach oben zeigt."
+   }
+  ]
+ },
+ {
+  "id": "strom",
+  "saetze": [
+   {
+    "text": "Jeder Eingang zieht 10 Megawatt, und jeder braucht sein eigenes Stromkabel."
+   }
+  ]
+ },
+ {
+  "id": "landung",
+  "saetze": [
+   {
+    "text": "Und die Landung?"
+   },
+   {
+    "text": "Flieg waagerecht gegen eine senkrechte Wand, das macht laut Wiki keinen Schaden."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Wohin fliegst du zuerst?"
+   }
+  ]
+ }
+]
