@@ -26,6 +26,10 @@ export function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look[
     oval(c, x, -30.8, 11.4, 4, '#eec767');
     c.beginPath(); c.ellipse(x, -31, 6.8, 8, 0, Math.PI, 0); c.fillStyle = '#f5d98a'; c.fill();
     c.beginPath(); c.ellipse(x, -31.2, 6.8, 2.4, 0, 0, Math.PI); c.lineTo(x - 6.8, -33.4); c.lineTo(x + 6.8, -33.4); c.fillStyle = band ?? '#e4573d'; c.fill();
+  } else if (hat === 'taxi') {
+    c.beginPath(); c.roundRect(x - 11, -41, 22, 11, 3); c.fillStyle = '#e39a1a'; c.fill(); c.beginPath(); c.roundRect(x - 10, -40.4, 20, 8, 2.4); c.fillStyle = '#ffd84a'; c.fill();
+    for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#1d2630' : '#fff8e8'; c.fillRect(x - 10.4 + i * 2.6, -32.6, 2.6, 2.6); }
+    if (!back) { c.fillStyle = '#1d2630'; c.font = '900 7px Figtree, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('TAXI', x + fx * 0.5, -36); }
   } else if (hat === 'santa') {
     poly(c, [x - 9, -29, x + 9, -29, x + 7, -38, x - fx * 2, -45, x - 12, -40], '#c8262f'); poly(c, [x - 9, -29, x - 2, -29, x - 3, -40, x - 12, -40], '#ea4a4a');
     poly(c, [x - 3, -44, x - 12, -40, x - 15, -33, x - 11, -32], '#c8262f'); oval(c, x - 13.4, -31.4, 3.4, 3.4, '#ffffff'); oval(c, x - 14.2, -32.2, 1.5, 1.4, '#eaf6ff');

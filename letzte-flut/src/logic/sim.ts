@@ -1,3 +1,4 @@
+import { drive, placeTaxi, TAXI } from './taxi';
 import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, PEST, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STREAK, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, fed, fullHp, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
@@ -79,7 +80,7 @@ function hitPlayer(g: Game, amount: number, cause: LossCause, out: GameEvent[]):
   g.player.hurtAt = g.time;
   g.log.hits++;
   out.push({ type: 'hurt' });
-  hurt(g, amount * (has(g, 'sunscreen') ? PERK.armor : 1) * (1 - BONUS.shade * level(g, 'shade')), cause, out);
+  hurt(g, amount * (has(g, 'sunscreen') ? PERK.armor : 1) * (1 - BONUS.shade * level(g, 'shade')) * (g.ride ? TAXI.armor : 1), cause, out);
   return true;
 }
 
@@ -136,7 +137,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     if (input.aim === null && len) p.facing = Math.atan2(input.dy, input.dx);
   } else if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
-    const factor = (depth > DEEP ? swim : depth > 0.1 && !has(g, 'snorkel') ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (fed(g) ? DISH.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
+    const factor = (depth > DEEP ? swim : depth > 0.1 && !g.ride && !has(g, 'snorkel') ? PLAYER.wadeFactor : 1) * (g.ride ? TAXI.speed : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (fed(g) ? DISH.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
     const { solid, barrier } = tilesOf(g, w);
     const closed = (x: number, y: number) => solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x));
@@ -923,10 +924,12 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   }
   visits(g, w, out);
   placeBuoy(g, w, out);
+  placeTaxi(g, w, out);
   takePhotos(g, out);
   surf(g, w, dt, () => hitPlayer(g, SURF.shark.bite, 'shark', out), out);
   movePlayer(g, w, input, dt, out);
   splash(g, w, !!input.splash, out);
+  drive(g, (c) => bodyOf(c.kind).radius, (c, amount) => { if (c.kind === 'hermit' && !c.cracked) crack(c, out); damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); }, out);
   if (input.swing && !leaping(g)) swing(g, w, out);
   tasks(g, w, out);
   fishing(g, w, out);

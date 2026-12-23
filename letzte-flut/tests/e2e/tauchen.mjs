@@ -37,7 +37,7 @@ try {
   check(await S(() => window.spiel.game.dives === 1), 'Auftauchen bringt die Beute an Land');
   await page.keyboard.press('Escape');
   await page.click('text=/Reiseführer/');
-  check((await page.locator('.fuehrer section').count()) === 16 && await page.isVisible('.fuehrer .fertig >> text=Tauchgang'), 'Der Reiseführer hakt den Tauchgang ab');
+  check((await page.locator('.fuehrer section').count()) === 17 && await page.isVisible('.fuehrer .fertig >> text=Tauchgang'), 'Der Reiseführer hakt den Tauchgang ab');
   await shot('24-reisefuehrer');
   await page.keyboard.press('Escape');
   await S(() => { window.spiel.sail('jungle', 2); const v = window.spiel.voyage; v.way = v.kraken.from - 7; });

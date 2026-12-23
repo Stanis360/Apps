@@ -59,6 +59,7 @@ export class IslandMap {
     if (g.task && !g.task.done) g.task.spots.forEach((q, i) => { if (g.task!.kind !== 'race' || i >= g.task!.have) dot(q.x, q.y, 3.5, '#ff9db8'); });
     for (const s of g.shoals ?? []) if (s.left > 0) dot(s.x, s.y, 3.5, '#8ff0ff');
     for (const s of g.flotsam ?? []) dot(s.x, s.y, 3, '#d9a45c');
+    if (g.taxi) dot(g.taxi.x, g.taxi.y, 5, '#ffc531');
     if (g.buoy) dot(g.buoy.x, g.buoy.y, 4, '#ff7a55');
     if (g.bottle) dot(g.bottle.x, g.bottle.y, 3.5, '#7fe0a0');
     if (g.treasure) {

@@ -1,3 +1,4 @@
+import type { Ride } from './taxi';
 import type { Flotsam, Shark } from './surf';
 import { placeSights, type SightId } from './sights';
 import type { Bonus } from './bonus';
@@ -30,7 +31,9 @@ export interface Building {
 export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold' | 'jelly' | 'puffer';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export type PestKind = 'guide' | 'towel' | 'lotion' | 'twin';
-export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
+export interface Crab {
+  /** Zuletzt vom Krabbentaxi umgerannt. */
+  rammed?: number; id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number; rage?: boolean;
   /** Vom Grillspieß in Brand gesetzt, bis wann. */
@@ -115,6 +118,8 @@ export interface Game {
   flotsam?: Flotsam[];
   /** Boje über dem Wrack, wann sie zuletzt kam, und was die Tauchgänge brachten. */
   buoy?: { x: number; y: number }; buoyDay?: number; dives?: number; divedAll?: boolean;
+  /** Krabbentaxi: wo es wartet, die laufende Fahrt und wie viele man höchstens auf einer Fahrt umgerannt hat. */
+  taxi?: { x: number; y: number }; taxiDay?: number; ride?: Ride; bestRide?: number;
   shark?: Shark;
   floated?: number;
   afloat?: number;
@@ -195,6 +200,7 @@ export type GameEvent =
   | { type: 'flotsam'; x: number; y: number } | { type: 'shark'; x: number; y: number; what: 'comes' | 'bite' }
   | { type: 'pest'; pest: PestKind; what: 'comes' | 'gone'; x: number; y: number }
   | { type: 'streak'; count: number; step: number }
+  | { type: 'taxi'; what: 'here' | 'board' | 'ram' | 'end'; x: number; y: number }
   | { type: 'buoy'; x: number; y: number } | { type: 'dive' }
   | { type: 'dazzle' } | { type: 'insured' } | { type: 'service' }
   | { type: 'leap' } | { type: 'splash'; x: number; y: number; hits: number; wet: boolean }

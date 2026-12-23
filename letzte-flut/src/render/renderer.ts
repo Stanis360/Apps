@@ -1,3 +1,5 @@
+import { TAXI } from '../logic/taxi';
+import { drawTaxi } from './taxi';
 import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, PEST, SPLASH, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
@@ -400,7 +402,10 @@ export class Renderer {
         if (!e.wet) this.scorch.push({ x: e.x, y: e.y, life: 6 });
         if (Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < 7) this.shake = 0.35;
       } else if (e.type === 'splat') this.burst(e.x, e.y, ['#d66ad0', '#8d3f9c'], 9, 0.9);
-      else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
+      else if (e.type === 'taxi') {
+        if (e.what === 'ram') { this.shake = Math.max(this.shake, 0.16); this.burst(e.x, e.y - 0.3, ['#ffd66e', '#ffffff', '#ffc531'], 14, 2.4); this.labels.push({ x: e.x, y: e.y - 1.2, text: ['Tuuut!', 'Platz da!', 'Vorsicht!', 'Hup hup!'][Math.floor(Math.random() * 4)], life: 0.9, color: '#ffe58a', size: 1.05 }); }
+        else if (e.what !== 'here') this.burst(e.x, e.y, ['#e8d6a8', '#ffc531', '#ffffff'], 26, 2);
+      } else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
       else if (e.type === 'boatDamaged') this.shake = 0.5;
     }
   }
@@ -766,6 +771,7 @@ export class Renderer {
       const fly = q.tame ? (dive ? 0.35 : 1.15) + (this.calm ? 0 : Math.sin(t * 2.2) * 0.09) : 0;
       list.push([q.y + (q.tame ? 1.2 : 0), () => drawGull(c, X(q.x), Y(q.y), u, { left: q.tame ? q.left : q.x > p.x, tame: q.tame, santa: season.festive, fly, flap: t * 9, look: Math.sin(t * 1.3) > 0.3 ? 1 : 0 })]);
     }
+    if (g.taxi && seen(g.taxi.x, g.taxi.y)) { const q = g.taxi; list.push([q.y, () => drawTaxi(c, X(q.x), Y(q.y + 0.2), u, { facing: Math.atan2(p.y - q.y, p.x - q.x), moving: false, time: performance.now() / 1000 })]); }
     if (g.trader && seen(g.trader.x, g.trader.y)) {
       const q = g.trader, bob = this.calm ? 0 : Math.sin(performance.now() / 700) * 0.02;
       castSprite(traderSprite(!!q.sold), q.x, q.y + 0.2, 1.25, false);
@@ -948,6 +954,14 @@ export class Renderer {
         c.save(); c.translate(X(p.x), Y(p.y + 0.12 - leap)); c.rotate(Math.max(-0.22, Math.min(0.22, v.x * 0.028)));
         drawPlayer(c, 0, 0, u, { facing: Math.sin(turn) < -0.5 ? turn : Math.cos(turn) < 0 ? Math.PI * 0.82 : Math.PI * 0.18, walk: time, moving: false, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1, hat: this.look.hat, wear: this.look.wear, tool: since < PLAYER.swingSeconds ? tool : null, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: 0 });
         c.restore();
+      }]);
+    } else if (g.ride && !roll && air <= 0) {
+      // Auf dem Krabbentaxi: Der Panzer trägt ihn, Staub fliegt hinterher.
+      const now = performance.now() / 1000, left = Math.max(0, (g.ride.until - time) / TAXI.seconds), hop = p.moving ? Math.abs(Math.sin(now * 11.4)) * 0.07 : 0;
+      if (p.moving && !this.calm && Math.random() < dt * 26) this.burst(p.x - Math.cos(p.facing) * 0.6, p.y + 0.25, depthAt(g, w, p.x, p.y) > 0.05 ? ['#ffffff', '#cfeef2'] : ['#e8d6a8', '#cdb98a'], 2, 1);
+      list.push([p.y, () => {
+        drawTaxi(c, X(p.x), Y(p.y + 0.25), u, { facing: p.facing, moving: p.moving, time: now, left });
+        drawPlayer(c, X(p.x), Y(p.y - 0.55 - hop), u, { facing: p.facing, walk: time, moving: false, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1, hat: this.look.hat, wear: this.look.wear, tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: 0.42 }, true);
       }]);
     } else if (g.phase === 'lost' && depthAt(g, w, p.x, p.y) < 0.6) {
       // Lang hingestreckt, Sternchen kreisen über dem Hut.
@@ -1214,6 +1228,8 @@ export class Renderer {
     if (season.festive) for (const o of g.objects) if (o.kind === 'palm' && (w.island.def.look === 'beach' || w.island.def.look === 'jungle') && view(o.tx, o.ty)) lamps.push({ x: o.tx + 0.5, y: o.ty - 1, r: 2.2, color: ['255,120,80', '255,214,110', '110,225,140', '110,200,255'][(o.id + Math.floor(now / 1.3)) % 4], power: 0.7 });
     // Der Boss steht im Mondlicht, beim Auftritt im Scheinwerfer.
     for (const q of g.crabs) if (q.kind === 'boss') lamps.push(this.focus === q ? { x: q.x, y: q.y - 0.6, r: 5.5, color: '255,226,170', power: 0.8 } : { x: q.x, y: q.y - 0.5, r: 2.9, color: '190,205,255', power: 0.55 });
+    if (g.taxi) lamps.push({ x: g.taxi.x, y: g.taxi.y - 1, r: 2.4, color: '255,225,120', power: 0.75 });
+    if (g.ride) lamps.push({ x: g.player.x + Math.cos(g.player.facing) * 2.2, y: g.player.y + Math.sin(g.player.facing) * 2.2, r: 3.4, color: '255,236,170', power: 0.7 });
     // Wer nachts durchs Wasser watet, wirbelt das Meeresleuchten auf.
     for (const q of [g.player, ...g.crabs]) if (view(q.x, q.y) && depthAt(g, w, q.x, q.y) > 0.12) lamps.push({ x: q.x, y: q.y + 0.1, r: 1.25, color: '70,205,255', power: 0.85 + Math.sin(now * 5 + q.x * 3) * 0.15 });
     // Glut in verkohlten Bäumen und Licht im Obsidian.
@@ -1348,6 +1364,7 @@ export class Renderer {
     if (g.bottle) point(g.bottle.x, g.bottle.y, false, bottleSprite());
     if (g.treasure) point(g.treasure.x, g.treasure.y, false, treasureSprite());
     if (g.gull && !g.gull.tame && g.gull.seen) point(g.gull.x, g.gull.y, false, itemSprite('berry'));
+    if (g.taxi) point(g.taxi.x, g.taxi.y, false, itemSprite('berry'));
     if (g.trader && !g.trader.sold) point(g.trader.x, g.trader.y, false, traderSprite(false));
     const gold = g.crabs.find((q) => q.kind === 'gold');
     if (gold) point(gold.x, gold.y, false, crabMark());

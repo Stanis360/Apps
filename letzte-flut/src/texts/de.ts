@@ -173,6 +173,10 @@ export const TASK_TEXT = {
   done: (name: string) => `${name} geschafft! Dafür gibt es Material, zwei Knallnüsse und etwas Leben.`,
   over: 'Das Animationsprogramm ist für heute vorbei.',
 };
+export const TAXI_TEXT = {
+  here: 'Ein Krabbentaxi wartet auf Fahrgäste. Drei Beeren, und es rennt jeden um, der im Weg steht. Tipp: Es bleibt auch nachts.',
+  board: 'Bitte anschnallen! 40 Sekunden freie Fahrt.', end: 'Endstation. Das Taxi gräbt sich ein und macht Feierabend.',
+};
 /** Tauchgang zum Wrack. */
 export const DIVE_TEXT = {
   title: { ship: 'Tauchgang: das Wrack', hotel: 'Tauchgang: Hotel Meerblick', cave: 'Tauchgang: Kristallhöhle' }, air: 'Luft', count: (n: number, of: number) => `Geborgen: ${n} von ${of}`, stop: 'Aufgeben (Esc)', empty: 'Netz ist leer',
@@ -193,7 +197,7 @@ export const SAIL_TEXT = {
   offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', treasure: 'Schatz öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', fish: 'Angel auswerfen', dive: 'Abtauchen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', treasure: 'Schatz öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', taxi: 'Ins Krabbentaxi steigen', fish: 'Angel auswerfen', dive: 'Abtauchen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {

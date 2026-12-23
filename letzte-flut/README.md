@@ -37,6 +37,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Krabben** greifen dich und das Boot an. Ein zerbissenes Boot hat ein Leck und muss mit 10 Holz geflickt werden.
 - **Arschbombe:** Treffer, Siege und knappes Ausweichen füllen den Balken „Wumms“. Voll geladen springt man mit C in die Luft, ist dabei unverwundbar und wirft bei der Landung alle ringsum weg.
 - **Tauchgang:** Ab dem zweiten Tag wippt täglich eine Boje am Ufer. E bringt einen hinunter zum Wrack, von der Seite gesehen. Kisten und Tresor bergen, an Luftblasen auftanken, Muränen, Quallen und Seeigeln ausweichen und rechtzeitig auftauchen. Tauchplätze: Wrack (Strand), Hotel Meerblick (Dschungel), Kristallhöhle (Vulkan), auf der Pilzinsel Höhle oder Hotel. Ohne Luft geht die halbe Beute verloren.
+- **Krabbentaxi:** Ab dem zweiten Tag wartet täglich ein gelbes Taxi irgendwo auf der Insel, auch über Nacht. E steigt für drei Beeren ein. 40 Sekunden lang ist man viel schneller, wird nur halb so stark verletzt und rennt jeden um, der im Weg steht. Regeln: `src/logic/taxi.ts`, Bild: `src/render/taxi.ts`.
 - **Souvenirs:** 22 verschiedene, nach jeder Nacht drei zur Wahl. Einige arbeiten von selbst, etwa die kreisende Frisbee, das Blitzlicht beim knappen Ausweichen oder der Zimmerservice am Morgen.
 - **Nervensägen:** Ab der zweiten Nacht kommen einzelne besondere Gäste. Der Reiseleiter treibt die anderen an, der Liegenreservierer schützt sie mit seinem Handtuch, der Sonnenanbeter erholt sich, und der Doppelbucher bringt drei Mitreisende mit. Alle lassen Beute da.
 - **Kampf:** Jeder dritte Treffer in schneller Folge ist ein starker Rundumschlag. Die Ausweichrolle hat eine kurze Pause (Balken „Rolle“).
@@ -113,7 +114,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 39 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 40 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.
