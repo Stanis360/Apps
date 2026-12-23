@@ -15,7 +15,7 @@ export type Stock = Record<StockItem, number>;
 export type Kind = 'band' | 'mine' | 'schmelze' | 'lager' | 'werkbank' | 'waffenschmiede' | 'ruestungsschmiede' | 'hochofen' | 'kessel' | 'generator' | 'glutofen' | 'montagewerk' | 'roboterwerk' | DrillKind;
 export type GearKind = 'waffe' | 'ruestung';
 export const MAX_TIER = 9;
-/** Ab dieser Stufe kostet die nächste Bauteile und wird an der Schmiede gekauft statt von selbst geschmiedet. */
+/** Ab dieser Stufe kostet die nächste Bauteile statt Teile aus dem Topf der Schmiede. */
 export const PART_TIER = 7;
 
 export const TICK_MS = 100;
@@ -399,12 +399,13 @@ export class Factory {
     return c;
   }
 
-  /** Kann die nächste Stufe jetzt mit Bauteilen gekauft werden? (erst ab PART_TIER, vorher schmiedet sie sich selbst) */
+  /** Kann die nächste Stufe jetzt geschmiedet werden? Von selbst passiert das nie: Kristallerz verteilt der Spieler. */
   tierStatus(g: GearKind): PartCheck {
     const cost = forgeCost(g, this.tiers[g]);
     if (!cost) return { ok: false, reason: 'maxStufe' };
-    if (!cost.bauteile || !this.has(FORGES[g].kind)) return { ok: false, reason: 'keinWerk' };
-    if (this.stock.bauteil < cost.bauteile || this.stock.kristallerz < cost.crystal) return { ok: false, reason: 'zuTeuer' };
+    if (!this.has(FORGES[g].kind)) return { ok: false, reason: 'keinWerk' };
+    const s = this.stock;
+    if (this.pots[g] < cost.parts || s.bauteil < cost.bauteile || s.kristallerz < cost.crystal || s.stahl < cost.steel || s.glutstein < cost.glut) return { ok: false, reason: 'zuTeuer' };
     return { ok: true };
   }
 
@@ -412,8 +413,11 @@ export class Factory {
     const c = this.tierStatus(g);
     if (!c.ok) return c;
     const cost = forgeCost(g, this.tiers[g])!;
+    this.pots[g] -= cost.parts;
     this.stock.bauteil -= cost.bauteile;
     this.stock.kristallerz -= cost.crystal;
+    this.stock.stahl -= cost.steel;
+    this.stock.glutstein -= cost.glut;
     this.tiers[g]++;
     this.onChange?.();
     return c;
@@ -483,29 +487,16 @@ export class Factory {
     // 0 offen, 1 in Arbeit, 2 fertig. Auflösung von vorne nach hinten, damit volle Linien gemeinsam aufrücken.
     const state = new Map<number, number>();
     for (const b of belts) if (b.slot && !state.has(b.id)) this.moveBelt(b, state);
-    this.forgeUpgrades();
+    this.fillWeaponPot();
   }
 
-  /** Volle Töpfe mit Kristallerz aus dem Lager zur nächsten Stufe schmieden. */
-  private forgeUpgrades() {
-    // Waffenteile, die im Lager liegen, holt sich die Waffenschmiede selbst (Eisenbarren nicht: die sind Baumaterial)
-    const wc = forgeCost('waffe', this.tiers.waffe);
-    if (wc && this.stock.waffenteil > 0 && this.all().some((b) => b.kind === FORGES.waffe.kind)) {
-      const take = Math.min(this.stock.waffenteil, Math.max(0, wc.parts - this.pots.waffe));
-      this.stock.waffenteil -= take;
-      this.pots.waffe += take;
-    }
-    for (const g of ['waffe', 'ruestung'] as GearKind[]) {
-      const cost = forgeCost(g, this.tiers[g]);
-      if (!cost || cost.bauteile || this.pots[g] < cost.parts || this.stock.kristallerz < cost.crystal || this.stock.stahl < cost.steel || this.stock.glutstein < cost.glut) continue;
-      if (!this.all().some((b) => b.kind === FORGES[g].kind)) continue;
-      this.pots[g] -= cost.parts;
-      this.stock.kristallerz -= cost.crystal;
-      this.stock.stahl -= cost.steel;
-      this.stock.glutstein -= cost.glut;
-      this.tiers[g]++;
-      this.onChange?.();
-    }
+  /** Waffenteile, die im Lager liegen, holt sich die Waffenschmiede selbst (Eisenbarren nicht: die sind Baumaterial). */
+  private fillWeaponPot() {
+    const cost = forgeCost('waffe', this.tiers.waffe);
+    if (!cost || this.stock.waffenteil === 0 || !this.has(FORGES.waffe.kind)) return;
+    const take = Math.min(this.stock.waffenteil, Math.max(0, cost.parts - this.pots.waffe));
+    this.stock.waffenteil -= take;
+    this.pots.waffe += take;
   }
 
   /** Kraftwerk: Dampf verteilen, Tempo-Bonus aus Angebot und Bedarf bestimmen, Kohle und Glutstein verbrennen. */

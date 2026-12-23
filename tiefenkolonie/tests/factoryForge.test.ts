@@ -82,7 +82,7 @@ describe('Werkbank', () => {
 });
 
 describe('Schmieden', () => {
-  it('Waffenschmiede sammelt bis zu den Kosten und steigt mit Kristallerz', () => {
+  it('Waffenschmiede sammelt bis zu den Kosten; Kristallerz geht erst beim Kauf weg', () => {
     const f = rich();
     f.place('band', 9, 10, 0);
     f.place('waffenschmiede', 10, 10, 0);
@@ -93,8 +93,11 @@ describe('Schmieden', () => {
     expect(f.pots.waffe).toBe(10);
     expect(f.at(9, 10)!.slot?.item).toBe('waffenteil'); // Topf voll, Band staut
     expect(f.tiers.waffe).toBe(1);
+    expect(f.buyTier('waffe')).toEqual({ ok: false, reason: 'zuTeuer' });
     f.stock.kristallerz = 12;
-    run(f, 1);
+    run(f, 50);
+    expect([f.tiers.waffe, f.stock.kristallerz]).toEqual([1, 12]); // nie von selbst
+    expect(f.buyTier('waffe').ok).toBe(true);
     expect(f.tiers.waffe).toBe(2);
     expect(f.pots.waffe).toBe(0);
     expect(f.stock.kristallerz).toBe(2);
@@ -142,7 +145,8 @@ describe('Schmieden', () => {
     expect(f.pots.waffe).toBe(10);
     expect(f.stock.waffenteil).toBe(4);
     f.stock.kristallerz = 10;
-    run(f, 2);
+    f.buyTier('waffe');
+    run(f, 1);
     expect(f.tiers.waffe).toBe(2);
     expect(f.pots.waffe).toBe(4);
     expect(f.stock.waffenteil).toBe(0);
@@ -160,10 +164,9 @@ describe('Schmieden', () => {
     f.pots.waffe = forgeCost('waffe', 5)!.parts;
     f.stock.kristallerz = f.stock.stahl = 1000;
     f.stock.glutstein = 39;
-    run(f, 2);
-    expect(f.tiers.waffe).toBe(5);
+    expect(f.buyTier('waffe').ok).toBe(false);
     f.stock.glutstein = 41;
-    run(f, 2);
+    expect(f.buyTier('waffe').ok).toBe(true);
     expect([f.tiers.waffe, f.stock.glutstein]).toEqual([6, 1]);
   });
   it('bei Stufe 7 nimmt die Schmiede nichts mehr an', () => {
@@ -180,10 +183,10 @@ describe('Schmieden', () => {
     const f = rich();
     f.stock.kristallerz = 1000;
     f.pots.waffe = 10;
-    run(f, 5);
+    expect(f.buyTier('waffe')).toEqual({ ok: false, reason: 'keinWerk' });
     expect(f.tiers.waffe).toBe(1);
   });
-  it('ganze Kette: Werkbank → Band → Waffenschmiede, Stufe steigt', () => {
+  it('ganze Kette: Werkbank → Band → Waffenschmiede, dann schmieden', () => {
     const f = rich();
     f.stock.kristallerz = 100;
     f.place('werkbank', 10, 10, 0);
@@ -194,7 +197,9 @@ describe('Schmieden', () => {
     run(f, 200);
     f.at(10, 10)!.inBuf.push(...new Array(10).fill('eisenbarren'), ...new Array(5).fill('kupferbarren'));
     run(f, 200);
-    expect(f.tiers.waffe).toBe(2);
+    expect(f.pots.waffe).toBe(10);
+    expect(f.buyTier('waffe').ok).toBe(true);
+    expect([f.tiers.waffe, f.stock.kristallerz]).toEqual([2, 90]);
   });
 });
 

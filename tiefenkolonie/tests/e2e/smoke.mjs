@@ -380,6 +380,9 @@ try {
   });
   await sleep(300);
   b = await baseState();
+  check(b.tiers.waffe === 1 && b.stock.kristallerz === 10, `Kristallerz bleibt liegen, bis der Spieler es verteilt (${b.stock.kristallerz})`);
+  await btn('spend'); await btn('spend-waffe'); await btn('yes'); await btn('spendClose'); await sleep(200);
+  b = await baseState();
   check(b.tiers.waffe === 2 && b.stock.kristallerz === 0, `Waffen-Stufe 2 geschmiedet (Stufe ${b.tiers.waffe}, ${b.stock.kristallerz} Kristallerz übrig)`);
   await clickTile(20, 14); // ohne Auswahl: Hinweis, was bis zur nächsten Stufe fehlt
   await sleep(200);
