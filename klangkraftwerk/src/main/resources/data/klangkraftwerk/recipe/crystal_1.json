@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GCG",
+    "KCK"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "K": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:crystal_1",
+    "count": 2
+  }
+}

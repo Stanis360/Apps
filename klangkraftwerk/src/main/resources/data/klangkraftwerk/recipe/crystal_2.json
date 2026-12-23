@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "QSQ",
+    "QXQ",
+    " I "
+  ],
+  "key": {
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "X": {
+      "item": "klangkraftwerk:crystal_1"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:crystal_2",
+    "count": 1
+  }
+}

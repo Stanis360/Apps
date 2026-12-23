@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "klangkraftwerk:heart"
+    },
+    "title": {
+      "translate": "advancements.klangkraftwerk.root"
+    },
+    "description": {
+      "translate": "advancements.klangkraftwerk.root.description"
+    },
+    "frame": "task",
+    "background": "klangkraftwerk:textures/block/night.png"
+  },
+  "criteria": {
+    "heart": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "klangkraftwerk:heart"
+          }
+        ]
+      }
+    }
+  }
+}

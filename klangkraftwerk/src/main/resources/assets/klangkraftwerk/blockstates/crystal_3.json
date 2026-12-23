@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "klangkraftwerk:block/crystal"
+    },
+    "facing=down": {
+      "model": "klangkraftwerk:block/crystal",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "klangkraftwerk:block/crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "klangkraftwerk:block/crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "klangkraftwerk:block/crystal",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "klangkraftwerk:block/crystal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

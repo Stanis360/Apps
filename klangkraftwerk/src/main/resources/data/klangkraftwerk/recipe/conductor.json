@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " DS",
+    "GTD",
+    "TG "
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "T": {
+      "tag": "c:rods/wooden"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:conductor",
+    "count": 1
+  }
+}
