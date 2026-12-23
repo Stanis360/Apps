@@ -11,7 +11,7 @@ type Bau = [Typ, number, number] | ['weg', ...[number, number][]];
 /** Fester Bauplan, wie ihn ein ruhiger Spieler bauen würde: Er baut immer das nächste Stück, sobald er es bezahlen kann. */
 const plan = (id: PlanetId): Bau[] => [
   ['mine', 12, 19], ['weg', [13, 19], [18, 19]], ['schmelze', 18, 19], ['weg', [19, 19], [23, 19]],
-  ['mine', 13, 18], ['mast', 17, 16], ['wind', 19, 15], ['wind', 20, 15], ['mine', 15, 18], ['mine', 14, 20], ['mine', 16, 20], ['wind', 21, 15], ['wind', 22, 15],
+  ['mine', 13, 18], ['mast', 17, 16], ['wind', 19, 15], ['wind', 20, 15], ['mine', 15, 18], ['mine', 14, 20], ['mine', 15, 20], ['wind', 21, 15], ['wind', 22, 15],
   // Folie oder Faser in die Kapsel
   ['mast', 29, 18], ['weg', [34, 20], [30, 20]], ['mine', 35, 20], ['schmelze', 30, 20], ['weg', [29, 20], [24, 20]], ['mine', 33, 21], ['mine', 34, 21],
   // Rohrfabrik

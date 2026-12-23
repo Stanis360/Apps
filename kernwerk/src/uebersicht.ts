@@ -31,7 +31,7 @@ export class Uebersicht {
   private maleGrund(f: Fabrik): void {
     const x = this.grund.getContext('2d')!, d = x.createImageData(BREITE, HOEHE), p = PLANETEN[f.id], boden = { eis: [196, 220, 232], lava: [66, 48, 54], wueste: [217, 162, 88], salz: [234, 216, 220], pilz: [92, 138, 80], kristall: [122, 100, 180], sturm: [92, 106, 116], ruinen: [150, 134, 112] }[f.id], erz = (['erz', 'roh', 'eigen'] as const).map((k) => rgb(p.farben[k][0]));
     for (let y = NORD; y < NORD + HOEHE; y++) for (let a = 0; a < BREITE; a++) {
-      const n = feld(a, y), u = f.umbau[n], e = f.karte.erz(a, y);
+      const n = feld(a, y), u = f.umbau[n], e = f.erzBei(a, y);
       const c = u === BETON ? [176, 172, 164] : u === PLANIERT ? [150, 140, 134] : f.berg(a, y) ? BERG[f.id] : f.gesperrt(a, y) ? NASS[f.id] : e ? erz[['erz', 'roh', 'eigen'].indexOf(e)] : boden;
       d.data.set([c[0], c[1], c[2], 255], n * 4);
     }

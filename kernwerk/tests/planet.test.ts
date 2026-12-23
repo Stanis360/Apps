@@ -92,6 +92,24 @@ describe('Gelände umbauen', () => {
   });
 });
 
+describe('Kleinere Vorkommen', () => {
+  it('Minen aus alten Spielständen fördern weiter, wo heute kein Erz mehr liegt', () => {
+    const f = new Fabrik('eis');
+    f.baue('mine', 15, 19);
+    // Früher reichte dieses Feld bis Spalte 17.
+    const alt = JSON.parse(packe(f));
+    alt.gebaeude[0].x = 17;
+    const g = entpacke(JSON.stringify(alt), 'eis')!;
+    expect([g.karte.erz(17, 19), g.sorte('mine', 17, 19)]).toEqual([undefined, 'erz']);
+    expect(entpacke(packe(g), 'eis')!.bei(17, 19)!.typ).toBe('mine');
+    // Ein neues Gebäude dort braucht wieder echtes Erz.
+    expect(new Fabrik('eis').sorte('mine', 17, 19)).toBeUndefined();
+  });
+  it('jedes Schild steht über seinem Vorkommen', () => {
+    for (const id of PLANET_IDS) for (const v of new Fabrik(id).karte.vorkommen) expect(new Fabrik(id).karte.erz(Math.floor(v.x), Math.floor(v.y)), `${id} ${v.x} ${v.y}`).toBe(v.art);
+  });
+});
+
 describe('Funde', () => {
   it('ein Wrack bringt einmal Material und gibt danach den Platz frei', () => {
     const f = reich(new Fabrik('eis')), [x, y] = f.karte.wracks[0], vorher = f.lager.barren;
@@ -114,8 +132,9 @@ describe('Funde', () => {
     const f = mast(reich(new Fabrik('eis')));
     const [x, y] = suche(f, (a, b) => f.karte.reich(a, b) && f.karte.erz(a, b) === 'erz');
     const g = f.baue('mine', x, y)!, h = f.baue('mine', 12, 19)!;
-    f.baue('wind', 20, 14); f.baue('wind', 20, 15);
+    // Beide laufen ohne Strom gleich langsam, der Unterschied kommt nur vom Vorkommen.
     f.schritt(0.1);
+    expect(g.fortschritt).toBeGreaterThan(0);
     expect(g.fortschritt).toBeCloseTo(h.fortschritt * 2);
   });
 });

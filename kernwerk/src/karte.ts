@@ -29,6 +29,10 @@ export interface Karte {
   wege: Punkt[][];
   kapsel: Punkt;
   erz(x: number, y: number): Rohstoff | undefined;
+  /** Vor der Verkleinerung der Felder lag hier dieser Rohstoff. Minen aus alten Spielständen fördern ihn weiter. */
+  fruehesErz(x: number, y: number): Rohstoff | undefined;
+  /** Mitte jedes Vorkommens. */
+  vorkommen: { art: Rohstoff; x: number; y: number }[];
   /** Ergiebiges Vorkommen weit weg vom Start: Minen fördern hier doppelt so viel. */
   reich(x: number, y: number): boolean;
   /** Abstand der Feldmitte zur nächsten Spalte, zum nächsten Lavafluss oder See. */
@@ -149,21 +153,27 @@ function baueKarte(id: PlanetId, system: number): Karte {
     return punkte.map(([x, y]) => dreheFeld(id, x, y, 0, system));
   });
 
-  const erze = new Map<number, Rohstoff>(), reich = new Set<number>();
-  const lager = (art: Rohstoff, x: number, y: number, b: number, h: number, ecken = false) => {
-    for (let i = 0; i < b; i++)
-      for (let j = 0; j < h; j++)
-        if (ecken || !((i === 0 || i === b - 1) && (j === 0 || j === h - 1))) erze.set(feld(...dreheFeld(id, x + i, y + j, 1, system)), art);
+  const erze = new Map<number, Rohstoff>(), reich = new Set<number>(), vorkommen: Karte['vorkommen'] = [];
+  /** Der ganze Platz eines Vorkommens, auch wo kein Erz mehr liegt: Berge, Seen und Wracks bleiben damit, wo sie immer waren. */
+  const platzVon = new Map<number, Rohstoff>();
+  /** b und h: der Platz, eb und eh: wie viel davon Erz ist. */
+  const lager = (art: Rohstoff, x: number, y: number, b: number, h: number, eb = b, eh = h, ecken = false) => {
+    const fuelle = (ziel: Map<number, Rohstoff>, b: number, h: number) => {
+      for (let i = 0; i < b; i++) for (let j = 0; j < h; j++) if (ecken || !((i === 0 || i === b - 1) && (j === 0 || j === h - 1))) ziel.set(feld(...dreheFeld(id, x + i, y + j, 1, system)), art);
+    };
+    fuelle(platzVon, b, h); fuelle(erze, eb, eh);
+    const [u, v] = dreheFeld(id, x + Math.floor(eb / 2), y + Math.floor(eh / 2), 1, system);
+    vorkommen.push({ art, x: u + 0.5, y: v + 0.5 });
   };
-  lager('erz', 3, 4, 6, 5);
-  lager('roh', 3, 11, 6, 5);
-  lager('erz', 12, 17, 6, 5);
-  lager('roh', 32, 20, 5, 5);
+  lager('erz', 3, 4, 6, 5, 5, 4);
+  lager('roh', 3, 11, 6, 5, 5, 4);
+  lager('erz', 12, 17, 6, 5, 5, 4);
+  lager('roh', 32, 20, 5, 5, 5, 4);
   // Hinter dem Sternentor sind die Vorkommen knapper.
-  if (system === 1) lager('erz', 26, 22, 4, 4);
+  if (system === 1) lager('erz', 26, 22, 4, 4, 3, 3);
   const bauplatz = PLANETEN[id].eigenIst === 'bauplatz';
-  if (bauplatz) for (const [x, y] of [[25, 15], [29, 13], [14, 23], [19, 5]]) lager('eigen', x, y, 2, 2, true);
-  else lager('eigen', 27, 13, 6, 5);
+  if (bauplatz) for (const [x, y] of [[25, 15], [29, 13], [14, 23], [19, 5]]) lager('eigen', x, y, 2, 2, 2, 2, true);
+  else lager('eigen', 27, 13, 6, 5, 5, 4);
 
   /** Wie weit ein Punkt außerhalb des Startgebiets liegt. */
   const ausserhalb = (x: number, y: number) => { const u = dX(x, MITTE_X); return Math.max(Math.abs(u) - START_BREITE / 2, -y, y - START_HOEHE, 0); };
@@ -214,7 +224,7 @@ function baueKarte(id: PlanetId, system: number): Karte {
   const frei = (x: number, y: number, b: number, h: number) => {
     for (let i = -1; i <= b; i++) for (let j = -1; j <= h; j++) {
       const k = feld(x + i, y + j);
-      if (!drin(x, y + j) || erze.has(k) || abstaende[k] < 3 || ausserhalb(x + i, y + j) < 1) return false;
+      if (!drin(x, y + j) || platzVon.has(k) || abstaende[k] < 3 || ausserhalb(x + i, y + j) < 1) return false;
     }
     return true;
   };
@@ -226,11 +236,15 @@ function baueKarte(id: PlanetId, system: number): Karte {
     if (!frei(x, y, b, h) || roh(x + b / 2, y + h / 2) > 2.5) continue;
     anzahl++;
     eben.push([um(x + b / 2), y + h / 2, Math.hypot(b, h) / 2 + 0.5]);
+    // Jedes vierte Vorkommen bleibt leer, die übrigen füllen ihren Platz nur in der Mitte.
+    const leer = anzahl % 4 === 0;
+    if (!leer) vorkommen.push({ art, x: um(x + b / 2), y: y + h / 2 });
     for (let i = 0; i < b; i++) for (let j = 0; j < h; j++) {
-      const rand = Math.hypot((i + 0.5 - b / 2) / (b / 2), (j + 0.5 - h / 2) / (h / 2));
-      if (!platz && rand > 0.92 + wuerfel(x + i, y + j, 5) * 0.25) continue;
-      erze.set(feld(x + i, y + j), art);
+      const rand = Math.hypot((i + 0.5 - b / 2) / (b / 2), (j + 0.5 - h / 2) / (h / 2)), grenze = 0.92 + wuerfel(x + i, y + j, 5) * 0.25;
+      if (!platz && rand > grenze) continue;
+      platzVon.set(feld(x + i, y + j), art);
       if (fern && !platz) reich.add(feld(x + i, y + j));
+      if (!leer && (platz || rand <= grenze * 0.88)) erze.set(feld(x + i, y + j), art);
     }
   }
   const wracks: Punkt[] = [];
@@ -243,11 +257,12 @@ function baueKarte(id: PlanetId, system: number): Karte {
   }
 
   const berge = new Uint8Array(BREITE * HOEHE);
-  for (let y = NORD; y < SUED; y++) for (let x = 0; x < BREITE; x++) if (!erze.has(feld(x, y)) && hoeheBei(x + 0.5, y + 0.5) > 0.35) berge[feld(x, y)] = 1;
+  for (let y = NORD; y < SUED; y++) for (let x = 0; x < BREITE; x++) if (!platzVon.has(feld(x, y)) && hoeheBei(x + 0.5, y + 0.5) > 0.35) berge[feld(x, y)] = 1;
 
   return {
-    id, system, wege, wracks, kapsel: dreheFeld(id, 23, 19, 2, system), abstandBei, hoeheBei,
+    id, system, wege, wracks, vorkommen, kapsel: dreheFeld(id, 23, 19, 2, system), abstandBei, hoeheBei,
     erz: (x, y) => (drin(x, y) ? erze.get(feld(x, y)) : undefined),
+    fruehesErz: (x, y) => (drin(x, y) ? platzVon.get(feld(x, y)) : undefined),
     reich: (x, y) => reich.has(feld(x, y)),
     abstand: (x, y) => (drin(x, y) ? abstaende[feld(x, y)] : 9),
     berg: (x, y) => !drin(x, y) || berge[feld(x, y)] === 1,

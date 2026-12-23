@@ -279,7 +279,7 @@ export class Ansicht {
     // Karten für Boden und Licht
     const erz = w4(this.w.u.tErz.value), zellen = w4(this.w.u.tZellen.value), masten = f.gebaeude.filter(istMast);
     for (let y = NORD; y < SUED; y++) for (let x = 0; x < BREITE; x++) {
-      const n = feld(x, y), i = n * 4, e = f.karte.erz(x, y), bett = f.seebett(x, y);
+      const n = feld(x, y), i = n * 4, e = f.erzBei(x, y), bett = f.seebett(x, y);
       erz[i] = e === 'erz' || bett ? 255 : 0; erz[i + 1] = e === 'roh' ? 255 : 0; erz[i + 2] = e === 'eigen' ? 255 : 0; erz[i + 3] = 0;
       zellen[i] = f.gesperrt(x, y) || f.berg(x, y) ? 255 : 0; zellen[i + 1] = f.umbau[n] * 80;
     }

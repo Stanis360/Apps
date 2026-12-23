@@ -7,7 +7,7 @@ import { ladeEinstellungen, merkeEinstellungen } from './einstellungen';
 import { finde, klar } from './forschung';
 import { Forschungsblick, malePosten } from './forschungsblick';
 import { paketText, pruefeMeilensteine } from './meilensteine';
-import { BREITE, HOEHE, MITTE_X, NORD, dX, dreheFeld, um } from './karte';
+import { BREITE, HOEHE, MITTE_X, NORD, RADIUS, dX, dreheFeld, um } from './karte';
 import { Reise, liesOrt } from './reise';
 import { Ansicht } from './welt/ansicht';
 import type { Planteil, Vorschau } from './welt/ansicht';
@@ -18,6 +18,9 @@ import { gebaeudebild, setzeFotostudio } from './welt/fotos';
 import { texturenDa } from './welt/texturen';
 import { Weltall } from './welt/weltall';
 import { Statistikblick } from './statistikblick';
+import { ERZARTEN, brocken, erklaere, naechstes } from './erzblick';
+import { punkt } from './welt/kugel';
+import { Vector3 } from 'three';
 import { kunde } from './auftraege';
 import { Auftragsblick } from './auftragsblick';
 import { probeflug } from './probe';
@@ -164,6 +167,7 @@ function betrete(neu: Fabrik, landung = false) {
   zeigeInfo(null);
   zeigeKern(false);
   $('pick').hidden = true;
+  baueLegende(f);
   tafeln(f);
   sichere();
 }
@@ -224,6 +228,7 @@ function hinweis(text?: string) {
     : werkzeug === 'beton' ? `Zieh über ${PLANETEN[f!.id].weg}, um festen Boden zu schaffen. Jedes Feld kostet 1 Gestein.`
     : werkzeug === 'tunnel' ? `Setzt den ${maus && f!.tunnelRolle(...(feldBei(maus) ?? [0, 0]), richtung) === 'aus' ? 'Ausgang' : 'Eingang'}. R dreht, Rechtsklick reißt ab, Esc beendet.`
     : istTyp(werkzeug) && istMast({ typ: werkzeug }) ? 'Der Kreis zeigt, wie weit der Mast Strom aufnimmt und verteilt. Berührt er einen anderen Kreis, teilen sich beide ihren Strom.'
+    : werkzeug === 'mine' || werkzeug === 'grossmine' ? `Setz die ${GEBAEUDE[werkzeug].name} auf ein Vorkommen. Die Schilder zeigen dir, was wo liegt.`
     : werkzeug === 'taktgeber' ? 'Setz ihn direkt neben Maschinen. Zwei an derselben Maschine verdoppeln ihr Tempo.'
     : werkzeug === 'filter' ? 'Die gewählte Ware geht in Pfeilrichtung. R dreht, Klick danach stellt die Ware ein.'
     : werkzeug === 'band' ? 'Mit gedrückter Maus ziehen. R dreht, Rechtsklick reißt ab, Esc beendet.'
@@ -339,7 +344,7 @@ function zeigeKern(offen: boolean) {
   kernOffen = offen;
   if (offen && f) $('kern').innerHTML = PLANETEN[f.id].schichten.map(([n]) => `<span>${n}</span>`).join('');
   if (offen) { werkzeug = null; waehle(null); zeigeInfo(null); schliesseTafeln(); }
-  for (const id of ['store', 'port', 'goal', 'karte', 'power', 'leiste', 'ziel', 'labor']) $(id).hidden = offen;
+  for (const id of ['store', 'port', 'goal', 'karte', 'erze', 'erznamen', 'power', 'leiste', 'ziel', 'labor']) $(id).hidden = offen;
   $('kern').hidden = $('back').hidden = !offen;
   hinweis();
 }
@@ -620,6 +625,7 @@ addEventListener('keydown', (e) => {
     zeigeInfo(null);
   } else if (kernOffen || blick.offen || sterne.offen) return;
   else if (t === 'q' || t === 'e') waehleGruppe(gruppe + (t === 'e' ? 1 : -1));
+  else if (t === 'l') { namenAn = !namenAn; melde(namenAn ? 'Namen der Erze an' : 'Namen der Erze aus', 'Taste L zeigt oder versteckt sie. Beim Setzen einer Bohrmine siehst du sie immer.'); }
   else if (t === 'p') zeigeStatistik(!statistik.offen);
   else if (t === 'j') zeigeAuftraege(!auftraege.offen);
   else if (t === '?') zeigeTasten(!!$('tasten').hidden);
@@ -750,6 +756,52 @@ function zeichneAuswahl(t: number) {
   }
   all.male();
 }
+// ---------- Welches Erz ist was? ----------
+let namenAn = false, tippText = '';
+const besucht = new Set<number>(), schilder = new Map<number, HTMLElement>(), schildOrt = new Vector3();
+/** Legende unter der Karte. Ein Klick fliegt zum nächsten Vorkommen dieser Art. */
+function baueLegende(f: Fabrik) {
+  besucht.clear(); schilder.clear(); $('erznamen').replaceChildren();
+  $('erze').replaceChildren(...ERZARTEN.map((art) => {
+    const k = document.createElement('button'), { name, zweck } = erklaere(f.id, art);
+    k.title = `Zum nächsten Vorkommen fliegen: ${name}`;
+    k.innerHTML = `${brocken(f.id, art)}<span><b>${name}</b><small>${zweck}</small></span>`;
+    k.onclick = () => {
+      let i = naechstes(f, art, kamera.ziel.x, kamera.ziel.y, besucht);
+      if (i < 0) { f.karte.vorkommen.forEach((v, n) => { if (v.art === art) besucht.delete(n); }); i = naechstes(f, art, kamera.ziel.x, kamera.ziel.y, besucht); }
+      const v = f.karte.vorkommen[i];
+      if (!v) return;
+      besucht.add(i);
+      kamera.fliege(v.x, v.y, Math.min(kamera.ziel.d, 22));
+    };
+    return k;
+  }));
+}
+/** Schilder über den Vorkommen und der Name unter der Maus. */
+function zeigeErz(f: Fabrik, ort: Ort | null) {
+  const sichtbar = (namenAn || werkzeug === 'mine' || werkzeug === 'grossmine' || !f.gebaeude.some((g) => g.typ === 'mine')) && kamera.d < 60, kam = kamera.kam;
+  f.karte.vorkommen.forEach((v, i) => {
+    let s = schilder.get(i), da = false;
+    if (sichtbar && Math.abs(dX(v.x, kamera.x)) < 60) {
+      punkt(v.x, v.y, 1.3, schildOrt);
+      // Nur was diesseits des Horizonts liegt
+      da = schildOrt.dot(kam.position) > schildOrt.length() * RADIUS * 1.02;
+      if (da) { schildOrt.project(kam); da = Math.abs(schildOrt.x) < 1 && Math.abs(schildOrt.y) < 1 && schildOrt.z < 1; }
+    }
+    if (!da) { if (s) s.hidden = true; return; }
+    if (!s) { s = document.createElement('span'); s.innerHTML = `${brocken(f.id, v.art)}${erklaere(f.id, v.art).name}`; schilder.set(i, s); $('erznamen').append(s); }
+    s.hidden = false;
+    s.style.transform = `translate(${((schildOrt.x + 1) * innerWidth / 2).toFixed(1)}px, ${((1 - schildOrt.y) * innerHeight / 2).toFixed(1)}px) translate(-50%, -100%)`;
+  });
+  const zeigt = !druck && (!werkzeug || werkzeug === 'mine' || werkzeug === 'grossmine'), art = zeigt && ort && !f.bei(...ort) && f.erzBei(...ort);
+  $('erztipp').hidden = !art;
+  if (!art || !ort || !maus) return;
+  const { name, zweck } = erklaere(f.id, art), text = `${brocken(f.id, art)}<span><b>${name}</b><small>${zweck}${f.karte.reich(...ort) ? ', doppelt ergiebig' : ''}</small></span>`;
+  if (text !== tippText) $('erztipp').innerHTML = tippText = text;
+  const rechts = maus[0] > innerWidth - 260;
+  $('erztipp').style.transform = `translate(${maus[0] + (rechts ? -16 : 18)}px, ${maus[1] + 20}px)${rechts ? ' translateX(-100%)' : ''}`;
+}
+
 function zeichne(f: Fabrik, dt: number) {
   // Der laufende Rohrabschnitt zählt anteilig mit, damit der Bohrer sichtbar vorankommt.
   const tiefen = f.schaechte.map((t, i) => {
@@ -779,6 +831,7 @@ function zeichne(f: Fabrik, dt: number) {
     pinsel: istPinsel(werkzeug) && ziel ? { x: ziel[0], y: ziel[1], frei: [-1, 0, 1].some((i) => [-1, 0, 1].some((j) => !f.umbauHindernis(werkzeug as 'graben' | 'beton', ziel[0] + i, ziel[1] + j))) } : null,
   });
   buehne.male(ansicht!.szene, uhr);
+  zeigeErz(f, ziel);
   if ((bullaugeIn -= dt) < 0) {
     bullaugeIn = 0.1;
     bullauge.fillStyle = '#1b1524';

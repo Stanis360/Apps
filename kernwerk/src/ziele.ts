@@ -28,7 +28,7 @@ function zurHuelle(f: Fabrik): string {
 /** Der nächste sinnvolle Schritt. Schon Erledigtes wird übersprungen. */
 export function naechstesZiel(f: Fabrik): string {
   const p = PLANETEN[f.id], w = p.waren;
-  const mineAuf = (art: string) => f.gebaeude.some((g) => g.typ === 'mine' && f.karte.erz(g.x, g.y) === art);
+  const mineAuf = (art: string) => f.gebaeude.some((g) => g.typ === 'mine' && f.erzBei(g.x, g.y) === art);
   if (f.tiefe >= ROHRE) return nachDemKern(f);
   if (!f.geliefert.barren) {
     if (!mineAuf('erz')) return `Setz eine Bohrmine auf das ${w.erz} neben der Landekapsel.`;

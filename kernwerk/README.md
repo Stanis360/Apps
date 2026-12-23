@@ -30,6 +30,7 @@ Der **Probeflug** (Startbildschirm oder Einstellungen) zeigt die vier Planeten h
 | J | Aufträge aus dem All |
 | T | Ton an oder aus |
 | ? | alle Tasten |
+| L | Namen über allen Erzen zeigen oder verstecken |
 | Leertaste | Pause |
 | Esc | Auswahl aufheben |
 

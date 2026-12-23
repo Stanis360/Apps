@@ -306,7 +306,7 @@ export class Fabrik {
     if (n === Math.floor(vorher / METEOR_SEKUNDEN) || this.meteore.length >= 3) return;
     for (let v = 0; v < 40; v++) {
       const x = um(this.karte.kapsel[0] + Math.floor((wuerfel(n, v, 1) - 0.5) * 56)), y = this.karte.kapsel[1] + Math.floor((wuerfel(n, v, 2) - 0.5) * 34);
-      if (!drin(x, y) || this.bei(x, y) || this.berg(x, y) || this.gesperrt(x, y) || this.karte.erz(x, y) || this.wrackBei(x, y) >= 0) continue;
+      if (!drin(x, y) || this.bei(x, y) || this.berg(x, y) || this.gesperrt(x, y) || this.erzBei(x, y) || this.wrackBei(x, y) >= 0) continue;
       this.meteore.push({ x, y, seit: this.zeit });
       return;
     }
@@ -398,9 +398,13 @@ export class Fabrik {
     return { barren: k(d.barren), stoff: k(d.stoff) };
   }
 
+  /** Felder unter Minen aus alten Spielständen, die heute kein Erz mehr hätten. */
+  readonly altesErz = new Set<number>();
+  /** Was hier im Boden liegt. */
+  erzBei(x: number, y: number): Rohstoff | undefined { return this.karte.erz(x, y) ?? (this.altesErz.has(feld(x, y)) ? this.karte.fruehesErz(x, y) : undefined); }
   /** Rohstoff unter einer Mine. Die Großmine braucht vier gleiche Felder oder das offene Meer. */
   sorte(typ: Typ, x: number, y: number): Rohstoff | undefined {
-    const bei = (a: number, b: number) => this.karte.erz(a, b) ?? (this.seebett(a, b) ? 'erz' : undefined);
+    const bei = (a: number, b: number) => this.erzBei(a, b) ?? (this.seebett(a, b) ? 'erz' : undefined);
     const alle = felder(typ, x, y), e = bei(x, y);
     if (typ === 'grossmine' && this.w.tiefsee && alle.every(([a, b]) => this.gesperrt(a, b))) return 'erz';
     if (!e || (e === 'eigen' && PLANETEN[this.id].eigenIst === 'bauplatz')) return undefined;

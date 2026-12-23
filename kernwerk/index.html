@@ -42,6 +42,10 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 #back{left:50%;top:16px;transform:translateX(-50%);min-height:44px;padding:10px 18px;font-weight:500}
 #knoepfe{display:grid;grid-template-columns:auto auto;gap:4px;margin-top:10px;padding-top:8px;border-top:2px solid var(--line)}#knoepfe button{text-align:left;min-height:32px;padding:2px 8px;border-radius:8px;background:#e9dec8;font-size:14px;font-weight:500;display:flex;gap:8px;justify-content:space-between;align-items:center}#knoepfe button:hover{background:#fff8ea}#knoepfe kbd{font:500 13px Rubik,sans-serif;color:var(--mute)}
 #karte{display:block;position:fixed;right:16px;top:292px;width:200px;height:46px;border-radius:9px;border:3px solid var(--paper);background:var(--space);cursor:pointer;touch-action:none;image-rendering:auto}
+#erze{right:16px;top:348px;width:200px;padding:5px;display:grid;gap:1px}#erze button{display:grid;grid-template-columns:26px 1fr;column-gap:7px;align-items:center;text-align:left;border-radius:9px;padding:3px 6px;line-height:1.15}#erze button:hover{background:#e9dec8}
+#erze svg,#erztipp svg,#erznamen svg{width:26px;height:26px;display:block}#erze b,#erztipp b{display:block;font-weight:600;font-size:15px}#erze small,#erztipp small{display:block;font-size:13px;color:var(--mute)}
+#erztipp{position:fixed;left:0;top:0;z-index:2;display:flex;gap:8px;align-items:center;pointer-events:none;background:var(--paper);border-radius:10px;padding:6px 11px 6px 8px;box-shadow:0 3px 0 #0006;line-height:1.15;white-space:nowrap}
+#erznamen{position:fixed;inset:0;pointer-events:none;overflow:hidden}#erznamen span{position:absolute;left:0;top:0;display:flex;gap:5px;align-items:center;background:#1b1524d9;color:#fff;border-radius:8px;padding:2px 9px 2px 5px;font-weight:500;font-size:14px;white-space:nowrap}#erznamen svg{width:18px;height:18px}
 #wahl{left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));z-index:7;padding:18px 20px 22px}#wahl h2{font-size:22px}#wahl h3{font-size:15px;font-weight:500;margin:14px 0 6px;color:var(--mute)}#wahl .gruppe{background:#e6dac2}#wahl .gruppe button{flex:1;padding:0 8px}#wahl .gruppe button[aria-pressed=true]{background:var(--ink);color:#fff}#wzu{position:absolute;right:10px;top:10px;width:44px;height:44px;font-size:24px;line-height:1}
 #laedt,#ohne3d{position:fixed;inset:0;display:grid;place-items:center;text-align:center;color:#fff;background:var(--space);z-index:9;font-size:18px;padding:24px}#ohne3d p{max-width:34em}
 body.foto>:not(#c){visibility:hidden}body.foto>#links *{visibility:hidden}
@@ -137,7 +141,7 @@ body.foto>:not(#c){visibility:hidden}body.foto>#links *{visibility:hidden}
 body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
 body:has(.tafel:not([hidden])) #hint{display:none}
 [hidden]{display:none!important}
-body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor,#port,#karte,#goal,#power,#ziel,#leiste,#hint,#back){visibility:hidden}
+body:is(:has(#sterne:not([hidden])),:has(#pick:not([hidden]))) :is(#links,#labor,#port,#karte,#erze,#erznamen,#erztipp,#goal,#power,#ziel,#leiste,#hint,#back){visibility:hidden}
 body:has(#back:not([hidden])) #hint{bottom:20px}
 #bar button.arm:not([aria-pressed=true]){opacity:.5}
 #bar small{display:block;font-size:13px;color:var(--mute);margin-top:2px}#bar button[aria-pressed=true] small{color:#fff}
@@ -154,6 +158,8 @@ body:has(#back:not([hidden])) #hint{bottom:20px}
 #sieg button{background:var(--red);color:#fff;padding:12px 26px;border-radius:12px;font-weight:600;min-height:44px}
 #pause{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--paper);padding:12px 26px;border-radius:12px;font-size:20px;font-weight:600;pointer-events:none}
 @media(max-width:1340px){#power,#ziel{bottom:210px}#hint{max-width:calc(100vw - 580px)}}
+@media(max-height:820px){#erze{right:228px;top:16px;width:190px}}
+@media(max-width:1080px) and (max-height:820px){#erze{top:84px}}
 @media(max-height:640px){#bar canvas{height:44px}#hint{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #sterne{position:fixed;inset:0;z-index:5;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 390px;font-size:16px;line-height:1.45}
@@ -183,12 +189,14 @@ body:has(#back:not([hidden])) #hint{bottom:20px}
 </head>
 <body>
 <canvas id="c" aria-label="Dein Planet mit der Fabrik in 3D"></canvas>
+<div id="erznamen"></div><div id="erztipp" hidden></div>
 <div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><div id="knoepfe"><button id="sw">Sternenkarte <kbd>M</kbd></button><button id="kn">Ganzer Planet <kbd>N</kbd></button><button id="kp">Statistik <kbd>P</kbd></button><button id="ka">Aufträge <b id="kazahl" hidden></b><kbd>J</kbd></button><button id="kt">Tempo 1× <kbd>G</kbd></button><button id="kr" title="Letzten Bau oder Abriss rückgängig machen (Strg und Z)">Rückgängig <kbd>Strg Z</kbd></button><button id="kh">Alle Tasten <kbd>?</kbd></button><button id="ku">Foto <kbd>U</kbd></button><button id="ko">Einstellungen <kbd>O</kbd></button></div></section>
 <section class="panel" id="info" hidden><button aria-label="Schließen" id="ix">×</button><h2 id="it"></h2><p class="z" id="iz"></p><p id="id"></p><div id="iwahl"></div><button class="weg" id="iw">Abreißen (Kosten zurück)</button></section></div>
 <button class="panel" id="labor"><span id="ltext">Forschung</span><kbd>F</kbd><em id="lbalken"></em></button>
 <button id="port" aria-label="Querschnitt des Planeten groß ansehen"><canvas id="pc" width="400" height="400"></canvas><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#f4ecdc" stroke-width="9"/><circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#d9421f" stroke-width="9" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg></button>
 <div id="goal"><b id="gnum"></b><span id="gtext">Rohre bis zum Kern</span></div>
 <canvas id="karte" aria-label="Übersichtskarte, ein Klick fliegt dorthin"></canvas>
+<section class="panel" id="erze" aria-label="Vorkommen auf diesem Planeten"></section>
 <section class="panel" id="power"></section>
 <section class="panel" id="wahl" role="dialog" aria-label="Einstellungen" hidden><button id="wzu" aria-label="Schließen">×</button><h2>Einstellungen</h2><div id="wahlinhalt"></div></section>
 <section class="panel tafel" id="statistik" role="dialog" aria-label="Statistik" hidden><button class="zu" aria-label="Schließen" id="stzu">×</button><h2>Statistik</h2><p id="stleer">Die ersten Zahlen kommen in ein paar Sekunden.</p>
@@ -196,7 +204,7 @@ body:has(#back:not([hidden])) #hint{bottom:20px}
 <h3>Waren je Minute</h3><table><thead><tr><th scope="col">Ware</th><th></th><th scope="col">Hergestellt</th><th scope="col">Verbraucht</th></tr></thead><tbody id="stwaren"></tbody></table></div></section>
 <section class="panel tafel" id="auftraege" role="dialog" aria-label="Aufträge" hidden><button class="zu" aria-label="Schließen" id="auzu">×</button><h2>Aufträge aus dem All</h2><p>Schiffe und Stationen kaufen aus deinem Lager und zahlen mit Bauteilen.</p><p id="auleer"></p><ul id="auliste"></ul><small id="auzahl"></small></section>
 <section class="panel tafel" id="tasten" role="dialog" aria-label="Maus und Tasten" hidden><button class="zu" aria-label="Schließen" id="tzu">×</button><h2>Maus und Tasten</h2><dl>
-<dt>Ziehen</dt><dd>Planet drehen, auch mit W, A, S, D oder den Pfeiltasten</dd><dt>Rechte Maustaste</dt><dd>Blick drehen und neigen</dd><dt>Mausrad</dt><dd>Zoom bis zum ganzen Planeten</dd><dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>J</dt><dd>Aufträge aus dem All</dd><dt>N und H</dt><dd>Ganzer Planet und zurück zur Landekapsel</dd><dt>U und O</dt><dd>Fotomodus und Einstellungen</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
+<dt>Ziehen</dt><dd>Planet drehen, auch mit W, A, S, D oder den Pfeiltasten</dd><dt>Rechte Maustaste</dt><dd>Blick drehen und neigen</dd><dt>Mausrad</dt><dd>Zoom bis zum ganzen Planeten</dd><dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>L</dt><dd>Namen über allen Erzen zeigen</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>J</dt><dd>Aufträge aus dem All</dd><dt>N und H</dt><dd>Ganzer Planet und zurück zur Landekapsel</dd><dt>U und O</dt><dd>Fotomodus und Einstellungen</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
 <section class="panel" id="ziel"><h2>Nächster Schritt</h2><p id="zieltext"></p></section>
 <nav class="panel" id="leiste" aria-label="Bauen"><div id="gruppen"></div><div id="bar"></div></nav>
 <p id="hint"></p>

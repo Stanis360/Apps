@@ -4,7 +4,7 @@ import type { PlanetId, Ware } from './daten';
 import { BETON, Fabrik, PLANIERT, POSTEN, bautTeile, felder } from './fabrik';
 import type { Gebaeude, Richtung } from './fabrik';
 import { ENDLOS, MASCHINEN_IDS, STUFEN, finde } from './forschung';
-import { BREITE, HOEHE, drin } from './karte';
+import { BREITE, HOEHE, drin, feld } from './karte';
 import { Reise, liesOrt } from './reise';
 
 const VERSION = 1;
@@ -67,6 +67,7 @@ export function entpacke(text: string | null, id: PlanetId, system = 1): Fabrik 
     for (const e of d.gebaeude as Partial<Gebaeude>[]) {
       if (!e.typ || !Object.hasOwn(GEBAEUDE, e.typ) || e.typ === 'kapsel' || !Number.isInteger(e.x) || e.x! < 0 || e.x! >= BREITE || !Number.isInteger(e.y) || !istRichtung(e.richtung)) return null;
       if (!felder(e.typ, e.x!, e.y!).every(([a, b]) => drin(a, b) && !f.bei(a, b))) return null;
+      if (e.typ === 'mine' || e.typ === 'grossmine') for (const [a, b] of felder(e.typ, e.x!, e.y!)) if (!f.karte.erz(a, b) && f.karte.fruehesErz(a, b)) f.altesErz.add(feld(a, b));
       if (e.typ === 'mine' && !f.sorte('mine', e.x!, e.y!)) return null;
       if (!f.gibtEs(e.typ)) return null;
       const g = f.setze(e.typ, e.x!, e.y!, e.richtung);
