@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:cocoa_beans"
+  },
+  "count": 64,
+  "result": {
+    "id": "minecraft:ocelot_spawn_egg",
+    "count": 1
+  }
+}

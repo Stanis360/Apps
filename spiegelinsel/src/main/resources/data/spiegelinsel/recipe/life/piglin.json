@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:gilded_blackstone"
+  },
+  "count": 8,
+  "result": {
+    "id": "minecraft:piglin_spawn_egg",
+    "count": 1
+  }
+}

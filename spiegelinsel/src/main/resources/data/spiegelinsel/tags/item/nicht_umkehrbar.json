@@ -1,0 +1,59 @@
+{
+  "values": [
+    "#c:storage_blocks",
+    "#c:ingots",
+    "#c:nuggets",
+    "#c:gems",
+    "#c:dusts",
+    "#c:dyes",
+    "#c:raw_materials",
+    "#c:ores",
+    "#c:rods/blaze",
+    "minecraft:nether_star",
+    "spiegelinsel:mirror",
+    {
+      "id": "miniplanet:star_remnant",
+      "required": false
+    },
+    {
+      "id": "miniplanet:star_cradle",
+      "required": false
+    },
+    {
+      "id": "miniplanet:planet_capsule",
+      "required": false
+    },
+    {
+      "id": "stadtimglas:clockwork_heart",
+      "required": false
+    },
+    {
+      "id": "stadtimglas:masterpiece",
+      "required": false
+    },
+    {
+      "id": "sternweber:star_prism",
+      "required": false
+    },
+    {
+      "id": "himmelszucht:ewiger_funke",
+      "required": false
+    },
+    {
+      "id": "himmelszucht:sternenlegierung",
+      "required": false
+    },
+    {
+      "id": "schwarzesloch:dark_matter",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:fruit_dawn",
+      "required": false
+    },
+    {
+      "id": "#himmelszucht:kronenfruechte",
+      "required": false
+    }
+  ]
+}

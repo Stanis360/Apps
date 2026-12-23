@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:cactus"
+  },
+  "count": 64,
+  "result": {
+    "id": "minecraft:camel_spawn_egg",
+    "count": 1
+  }
+}

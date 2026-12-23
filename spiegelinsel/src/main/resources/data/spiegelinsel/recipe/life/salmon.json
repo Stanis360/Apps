@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:salmon"
+  },
+  "count": 16,
+  "result": {
+    "id": "minecraft:salmon_spawn_egg",
+    "count": 1
+  }
+}

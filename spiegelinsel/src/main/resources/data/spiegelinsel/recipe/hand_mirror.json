@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " SS",
+    " SS",
+    "I  "
+  ],
+  "key": {
+    "S": {
+      "item": "spiegelinsel:shard"
+    },
+    "I": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "result": {
+    "id": "spiegelinsel:hand_mirror",
+    "count": 1
+  }
+}
