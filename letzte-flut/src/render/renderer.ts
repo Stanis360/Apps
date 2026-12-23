@@ -8,10 +8,11 @@ import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer } from './figures';
 import { makeDecor, type Decor } from './decor';
-import { barrelSprite, buildingSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { barrelSprite, buildingSprite, chuteSprite, crabMark, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
+import { pants } from '../logic/visits';
 import { cloudShadows, drawBolt, drawSky, rainRings } from './sky';
 import { WEATHER, weatherNow, weatherStrength } from '../logic/weather';
 
@@ -121,7 +122,9 @@ export class Renderer {
         if (e.amount) this.labels.push({ x: e.x + (Math.random() - 0.5) * 0.5, y: e.y - 0.9, text: String(e.amount), life: 0.7, color: e.amount >= 30 ? '#ffd66e' : '#ffffff', size: e.amount >= 30 ? 1.25 : 0.85 });
         this.burst(e.x, e.y, CHIPS[e.what], e.what === 'plant' ? 4 : 6);
         this.wobble.set(`${Math.floor(e.x)},${Math.floor(e.y)}`, 0.25);
-      } else if (e.type === 'crack') {
+      } else if (e.type === 'goldCaught') { this.burst(e.x, e.y, ['#ffd66e', '#fff3c9', '#ffb02e'], 40, 2.4); this.shake = 0.15; }
+      else if (e.type === 'goldGone' || e.type === 'parcelDown') this.burst(e.x, e.y + 0.2, ['#ecd9b0', '#cdb98a', '#a68f6a'], 22, 1.6);
+      else if (e.type === 'crack') {
         this.burst(e.x, e.y - 0.3, ['#ecd2a0', '#b98352', '#fff6dc'], 22, 2);
         this.labels.push({ x: e.x, y: e.y - 1.3, text: 'Knack!', life: 0.9, color: '#ffe58a', size: 1.2 });
       } else if (e.type === 'gain') {
@@ -226,7 +229,7 @@ export class Renderer {
       const x = o.tx + 0.5, y = o.ty + 0.5;
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${o.tx},${o.ty}`) ?? 0) * 70) * 0.05;
-      const s = objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look === 'volcano', o.holds === 'luggage');
+      const s = o.holds === 'parcel' ? parcelSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look === 'volcano', o.holds === 'luggage');
       const giant = o.kind === 'giant';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
@@ -275,8 +278,35 @@ export class Renderer {
         } else draw(c, itemSprite(d.item), X(d.x), Y(d.y + hop), u * 0.72);
       }]);
     }
+    if (g.trader && seen(g.trader.x, g.trader.y)) {
+      const q = g.trader, bob = this.calm ? 0 : Math.sin(performance.now() / 700) * 0.02;
+      casts.push((s, k) => drawCast(s, traderSprite(!!q.sold), X(q.x) * k, Y(q.y + 0.2) * k, u * 1.25 * k, false, lean, long));
+      list.push([q.y, () => draw(c, traderSprite(!!q.sold), X(q.x), Y(q.y + 0.2 + bob), u * 1.25)]);
+    }
+    if (g.parcel) {
+      // Schwebt am Fallschirm herunter, der Schatten zeigt den Landeplatz.
+      const q = g.parcel, left = Math.max(0, q.at - time), high = left * 2.6, sway = Math.sin(left * 2.2) * 0.5 * Math.min(1, left), x = q.tx + 0.5, y = q.ty + 0.5;
+      list.push([y + 0.1, () => {
+        c.fillStyle = `rgba(14,26,40,${0.34 - left * 0.05})`; c.beginPath(); c.ellipse(X(x), Y(y + 0.2), u * (0.4 + left * 0.14), u * (0.2 + left * 0.07), 0, 0, 7); c.fill();
+        c.strokeStyle = 'rgba(255,214,110,.8)'; c.lineWidth = u * 0.05; c.setLineDash([u * 0.18, u * 0.14]); c.beginPath(); c.ellipse(X(x), Y(y + 0.2), u * 0.85, u * 0.5, 0, 0, 7); c.stroke(); c.setLineDash([]);
+        draw(c, chuteSprite(), X(x + sway), Y(y - high - 0.35), u * 1.35);
+        draw(c, parcelSprite(), X(x + sway), Y(y + 0.2 - high), u * 1.1);
+      }]);
+    }
     for (const k of g.crabs) {
       if (!seen(k.x, k.y)) continue;
+      if (k.kind === 'gold') {
+        const tired = pants(g, k);
+        list.push([k.y, () => {
+          drawCrab(c, X(k.x), Y(k.y + 0.1), u, { angle: k.angle, time: tired ? 0 : time * 1.4, hurt: time - k.hurtAt < 0.12, biting: 0, depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, kind: 'gold' });
+          for (let i = 0; i < 5; i++) {
+            const t = (performance.now() / 900 + i * 0.37) % 1, a = i * 2.4 + Math.floor(performance.now() / 900 + i * 0.37), s = u * 0.11 * Math.sin(t * Math.PI), sx = X(k.x + Math.cos(a) * 0.5), sy = Y(k.y - 0.25 + Math.sin(a) * 0.35);
+            c.fillStyle = '#fffbe0'; c.beginPath(); c.moveTo(sx, sy - s); c.lineTo(sx + s * 0.25, sy - s * 0.25); c.lineTo(sx + s, sy); c.lineTo(sx + s * 0.25, sy + s * 0.25); c.lineTo(sx, sy + s); c.lineTo(sx - s * 0.25, sy + s * 0.25); c.lineTo(sx - s, sy); c.lineTo(sx - s * 0.25, sy - s * 0.25); c.fill();
+          }
+          if (tired) for (const s of [-1, 1]) { const t = (time * 2 + (s > 0 ? 0.5 : 0)) % 1; c.fillStyle = `rgba(160,220,255,${1 - t})`; c.beginPath(); c.arc(X(k.x + s * (0.3 + t * 0.25)), Y(k.y - 0.5 - t * 0.2), u * 0.055, 0, 7); c.fill(); }
+        }]);
+        continue;
+      }
       if (k.kind === 'boss') {
         list.push([k.y, () => drawBoss(c, X(k.x), Y(k.y + 0.1), u, {
           look: def.look, angle: k.angle, time, hurt: time - k.hurtAt < 0.09, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45), depth: depthAt(g, w, k.x, k.y), id: k.id,
@@ -613,6 +643,11 @@ export class Renderer {
       if (boatMark) draw(c, buildingSprite('boat', 1, 3, this.look.sail), px, py + r * 0.35, u * 0.24);
       else draw(c, sprite, px, py + (sprite.h > 100 ? r * 0.45 : 0), u * (sprite.h > 100 ? 0.17 : 0.6));
     };
+    if (g.parcel) point(g.parcel.tx + 0.5, g.parcel.ty + 0.5, false, parcelSprite());
+    for (const o of g.objects) if (o.holds === 'parcel') point(o.tx + 0.5, o.ty + 0.5, false, parcelSprite());
+    if (g.trader && !g.trader.sold) point(g.trader.x, g.trader.y, false, traderSprite(false));
+    const gold = g.crabs.find((q) => q.kind === 'gold');
+    if (gold) point(gold.x, gold.y, false, crabMark());
     const chief = g.crabs.find((q) => q.kind === 'boss');
     if (chief) point(chief.x, chief.y, false, buildingSprite('trap', 1));
     if (boat) { const m = centerOf(boat); point(m.x, m.y, true); }

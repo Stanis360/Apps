@@ -1,3 +1,4 @@
+import type { Visit } from './visits';
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
 import type { Trip } from './endless';
@@ -17,13 +18,15 @@ export interface Building {
   aim?: number;
 }
 
-export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit';
+export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Nur Boss: volle Lebenspunkte, nächstes Ausholen und wann der laufende Angriff losgeht. */
   max?: number; castAt?: number; castEnd?: number;
   /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
-  cracked?: boolean }
+  cracked?: boolean;
+  /** Bewacht am Tag ein Hilfspaket und greift erst in der Nähe an. */
+  guard?: { x: number; y: number } }
 
 /** Lavabrocken im Flug, landet zur Zeit at. */
 export interface Bomb { id: number; x: number; y: number; at: number; /** Blitz statt Lavabrocken. */ bolt?: boolean }
@@ -66,6 +69,10 @@ export interface Game {
   extraOffer?: boolean;
   /** Der Boss dieser Insel war schon da. */
   bossCame?: boolean;
+  /** Tag des letzten Besuchs, dazu das fallende Paket und die Händlerin. */
+  visited?: number;
+  parcel?: { tx: number; ty: number; at: number };
+  trader?: { x: number; y: number; sold?: boolean };
   items: Record<Item, number>;
   tools: ToolId[];
   plans: BuildId[];
@@ -99,6 +106,7 @@ export function mapChanged(w: World) {
 
 export type GameEvent =
   | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
+  | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
   | { type: 'crack'; x: number; y: number } | { type: 'boss' } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }

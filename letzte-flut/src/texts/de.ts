@@ -75,6 +75,13 @@ export const TEXT = {
     storm: 'Gewitter! Blaue Kreise zeigen, wo der Blitz einschlägt. Er trifft auch Angreifer.',
     ash: 'Ascheregen. Du siehst weniger, dafür kommen die Angreifer langsamer voran.',
   },
+  visit: {
+    gold: 'Eine Goldkrabbe! Fang sie, bevor sie sich vergräbt. Sie muss oft verschnaufen.',
+    parcel: 'Ebbe & Flott wirft ein Hilfspaket ab. Leider haben es auch die Krabben gesehen.',
+    trader: 'Schildkröte Herta öffnet ihren Souvenirstand am Ufer. Sie bleibt bis zur Flut.',
+  },
+  goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
+  parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',
   hermits: 'Neu dabei: Einsiedlerkrebse. Ihr Haus fängt Schläge von vorn ab. Der dritte Treffer in Folge knackt es.',
   runners: 'Neu dabei: Flitzkrabben. Sie sind schnell und kommen zu zweit, halten aber wenig aus.',
   dayToast: 'Geschafft, die Angreifer ziehen ab. Das Wasser bleibt.',
@@ -96,7 +103,7 @@ export const TEXT = {
   boatLow: (n: number) => `Achtung: Dieser Platz steht nach Nacht ${n} unter Wasser.`,
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {

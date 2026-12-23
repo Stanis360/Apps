@@ -172,6 +172,7 @@ const SHELLS = {
   crab: { col: '#e4573d', dark: '#a92f2b', shine: '#ff8a66', size: 1 },
   brute: { col: '#4b4050', dark: '#2b232f', shine: '#6d5f72', size: 1.65 },
   runner: { col: '#2fa7c4', dark: '#17607c', shine: '#93e6f2', size: 0.7 },
+  gold: { col: '#ffc62e', dark: '#b5720c', shine: '#fff2ad', size: 0.95 },
   hermit: { col: '#f0935a', dark: '#a9502c', shine: '#ffc49a', size: 1.05 },
 };
 export type CrabKind = keyof typeof SHELLS;

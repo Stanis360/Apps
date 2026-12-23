@@ -1,6 +1,6 @@
 import type { Cost } from './balance';
 
-export type ChestContent = 'wall' | 'trap' | 'supplies' | 'luggage';
+export type ChestContent = 'wall' | 'trap' | 'supplies' | 'luggage' | 'parcel';
 
 /** Jede Insel der Reise ist ein Eintrag hier. Neue Inseln hinten anhängen. */
 export interface IslandDef {
@@ -73,7 +73,7 @@ export const ISLANDS: IslandDef[] = [
     peak: 9.8,
     seaLevels: [1, 2.3, 3.9, 5.8, 11.5],
     waves: [9, 14, 19, 26],
-    frogs: [2, 5, 8, 12],
+    frogs: [2, 4, 6, 9],
     brutes: [0, 0, 0, 0],
     runners: [1, 2, 3, 4],
     hermits: [0, 1, 2, 3],

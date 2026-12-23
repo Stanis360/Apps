@@ -294,8 +294,8 @@ export class Hud {
         else {
           key = 'E';
           const cost = act.kind === 'leak' ? BOAT_LEAK : 'cost' in act ? act.cost : null;
-          const bag = act.kind === 'chest' && g.objects.some((o) => o.id === act.id && o.holds === 'luggage');
-          text = (bag ? PROMPT.luggage : PROMPT[act.kind]) + (cost ? ` (${list(cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})` : '');
+          const holds = act.kind === 'chest' ? g.objects.find((o) => o.id === act.id)?.holds : undefined;
+          text = (holds === 'luggage' || holds === 'parcel' ? PROMPT[holds] : PROMPT[act.kind]) + (cost ? ` (${list(cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})` : '');
           if (cost) bad = !canPay(g, cost);
         }
       }

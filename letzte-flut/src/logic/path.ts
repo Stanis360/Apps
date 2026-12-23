@@ -1,4 +1,6 @@
-import { BUILDS, MAP } from './balance';
+import { BUILDS, DEEP, MAP } from './balance';
+import { seaLevel } from './clock';
+import { tileHeight } from './island';
 import { prizeOf, solidTiles } from './actions';
 import type { Building, Game, World } from './state';
 
@@ -49,4 +51,21 @@ export function flowField(g: Game, w: World): Float32Array {
     }
   }
   return dist;
+}
+
+/** Größte zusammenhängende Fläche, die man ohne Schwimmen erreicht. */
+export function mainland(g: Game, w: World): Set<number> {
+  const sea = seaLevel(w.island.def, g.time), { solid } = tilesOf(g, w), open = new Set<number>();
+  for (let i = 0; i < MAP * MAP; i++) if (!solid.has(i) && sea - tileHeight(w.island.heights, i % MAP, Math.floor(i / MAP)) < DEEP) open.add(i);
+  let best = new Set<number>();
+  while (open.size > best.size) {
+    const first = open.values().next().value!, part = new Set([first]);
+    open.delete(first);
+    for (const i of part) {
+      const x = i % MAP;
+      for (const j of [x > 0 ? i - 1 : -1, x < MAP - 1 ? i + 1 : -1, i - MAP, i + MAP]) if (open.delete(j)) part.add(j);
+    }
+    if (part.size > best.size) best = part;
+  }
+  return best;
 }

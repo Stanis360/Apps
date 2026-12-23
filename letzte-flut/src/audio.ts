@@ -99,6 +99,10 @@ export class Sound {
           break;
         case 'gain': this.tone(520, 780, 0.09, 'triangle', 0.13); break;
         case 'felled': this.puff(300, 0.5, 0.6); this.tone(110, 45, 0.4, 'triangle', 0.4); break;
+        case 'visit': (e.kind === 'gold' ? [784, 988, 1175, 1568] : e.kind === 'parcel' ? [523, 392, 523, 659] : [440, 554, 659, 554]).forEach((f, i) => this.tone(f, f, 0.2, 'triangle', 0.18, i * 0.1)); break;
+        case 'goldCaught': for (let i = 0; i < 8; i++) this.tone(1180 + (i % 3) * 260, 1700 + (i % 3) * 260, 0.08, 'triangle', 0.17, i * 0.055); break;
+        case 'parcelDown': this.tone(110, 50, 0.3, 'triangle', 0.6); this.puff(380, 0.3, 0.6); break;
+        case 'parcel': case 'traded': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;
         case 'crack': this.puff(2400, 0.16, 0.7, 3); this.tone(700, 180, 0.14, 'square', 0.12); break;
         case 'broken': this.puff(420, 0.35, 0.7); break;
         case 'built': this.tone(210, 140, 0.09, 'triangle', 0.4); this.tone(240, 150, 0.09, 'triangle', 0.35, 0.11); break;

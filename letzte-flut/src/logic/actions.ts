@@ -1,7 +1,8 @@
 import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, TURRET, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
-import { has, PERK } from './perks';
+import { has, PERK, rollOffer } from './perks';
+import { traderNear, VISIT } from './visits';
 import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
 
 const entries = (c: Cost) => Object.entries(c) as [Item, number][];
@@ -98,6 +99,7 @@ export function eat(g: Game): GameEvent[] {
 
 export type Interaction =
   | { kind: 'chest'; id: number } | { kind: 'deliver'; ready: boolean } | { kind: 'sail' }
+  | { kind: 'trade'; cost: Cost; ready: boolean }
   | { kind: 'leak'; id: number; cost: Cost; ready: boolean }
   | { kind: 'relight'; id: number; cost: Cost; ready: boolean }
   | { kind: 'repair'; id: number; cost: Cost; ready: boolean };
@@ -114,6 +116,7 @@ export function interaction(g: Game, w: World): Interaction | null {
   const { x, y } = g.player;
   const chest = g.objects.find((o) => o.kind === 'chest' && Math.hypot(o.tx + 0.5 - x, o.ty + 0.5 - y) < INTERACT_REACH);
   if (chest) return { kind: 'chest', id: chest.id };
+  if (traderNear(g) && !g.offer) return { kind: 'trade', cost: VISIT.trade, ready: canPay(g, VISIT.trade) };
   const near = g.buildings.filter((b) => distanceTo(b, x, y) < 1.3).sort((a, b) => distanceTo(a, x, y) - distanceTo(b, x, y));
   const boat = near.find((b) => b.kind === 'boat');
   if (boat) {
@@ -139,7 +142,7 @@ export function interact(g: Game, w: World): GameEvent[] {
   if (act.kind === 'chest') {
     const chest = g.objects.find((o) => o.id === act.id)!;
     g.objects = g.objects.filter((o) => o !== chest);
-    g.log.chests++;
+    if (chest.holds !== 'parcel') g.log.chests++;
     mapChanged(w);
     const spot = { x: chest.tx + 0.5, y: chest.ty + 0.5 };
     if (chest.holds === 'wall' || chest.holds === 'trap') {
@@ -149,6 +152,10 @@ export function interact(g: Game, w: World): GameEvent[] {
       const items: Cost = had ? (plan === 'wall' ? { stone: 12 } : { wood: 8, fiber: 6 }) : (plan === 'wall' ? { stone: 4 } : { wood: 3, fiber: 2 });
       gain(g, items);
       return [{ type: 'plan', plan, known: had }, { type: 'gain', ...spot, items }];
+    }
+    if (chest.holds === 'parcel') {
+      gain(g, VISIT.parcelLoot);
+      return [{ type: 'parcel' }, { type: 'gain', ...spot, items: VISIT.parcelLoot }];
     }
     if (chest.holds === 'luggage') {
       const m = g.mission!;
@@ -179,6 +186,12 @@ export function interact(g: Game, w: World): GameEvent[] {
     return [{ type: 'built', ...centerOf(boat) }];
   }
   if (!act.ready) return [];
+  if (act.kind === 'trade') {
+    pay(g, act.cost);
+    g.trader!.sold = true;
+    rollOffer(g);
+    return [{ type: 'traded' }, { type: 'offer' }];
+  }
   const b = g.buildings.find((o) => o.id === act.id)!;
   pay(g, act.cost);
   if (act.kind === 'relight') b.out = false;

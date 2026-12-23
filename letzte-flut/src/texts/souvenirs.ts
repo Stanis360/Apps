@@ -20,6 +20,7 @@ export const PERK_TEXT: Record<PerkId, { name: string; text: string; joke: strin
 export const OFFER = {
   title: 'Wähle ein Souvenir',
   morning: 'Eine Nacht geschafft! Ebbe & Flott schenkt dir eine Kleinigkeit.',
+  trade: 'Herta breitet ihre Ware aus: „Umtausch nur mit Kassenzettel.“',
   loot: 'Der Boss hat das hier fallen lassen.',
   keep: 'Es gilt, bis du die Insel verlässt.',
   keepTrip: 'Es gilt für den ganzen Endlos-Urlaub.',

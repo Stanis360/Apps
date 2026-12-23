@@ -156,7 +156,7 @@ test('am Morgen verschwinden die Krabben', () => {
   heal(30);
   expect(g.kills + g.crabs.length).toBeGreaterThan(0);
   heal(60);
-  expect(g.crabs).toHaveLength(0);
+  expect(g.crabs.filter((c) => !c.guard)).toHaveLength(0);
 });
 
 test('Spielstand übersteht Speichern; Defektes wird ignoriert', () => {

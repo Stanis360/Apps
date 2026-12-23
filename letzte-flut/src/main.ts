@@ -61,18 +61,18 @@ function play() {
   window.focus();
   sound.start();
   sound.setQuiet(false);
-  if (game.offer && game.phase === 'playing') offer(false);
+  if (game.offer && game.phase === 'playing') offer('morning');
 }
 /** Ein Souvenir aussuchen. Das Spiel wartet. */
 let offeredAt = 0;
-function offer(loot: boolean) {
+function offer(from: 'morning' | 'loot' | 'trade') {
   mode = 'choice';
   offeredAt = performance.now();
   mouse.down = false;
   keys.clear();
   building = null;
   saveGame(store, game);
-  showOffer(game, loot, choose);
+  showOffer(game, from, choose);
 }
 function choose(id: PerkId | undefined) {
   // Ein kurzer Riegel, damit ein Klick aus dem Kampf nichts auswählt.
@@ -83,7 +83,7 @@ function choose(id: PerkId | undefined) {
   hud.toast(`${PERK_TEXT[id].name}: ${PERK_TEXT[id].text}`);
   saveGame(store, game);
   (document.activeElement as HTMLElement | null)?.blur();
-  if (game.offer) offer(true);
+  if (game.offer) offer('loot');
 }
 const fresh = (island: number) => newGame(island, freshSeed(), profile.plans, toolsFor(profile, island));
 function startNew(island: number) {
@@ -237,6 +237,10 @@ function handle(events: GameEvent[]) {
         if (!profile.bosses.includes(game.islandIndex)) profile.bosses.push(game.islandIndex);
         saveProfile(store, profile);
         break;
+      case 'visit': hud.toast(TEXT.visit[e.kind]); break;
+      case 'goldGone': hud.toast(TEXT.goldGone); break;
+      case 'goldCaught': hud.toast(TEXT.goldCaught); break;
+      case 'parcel': hud.toast(TEXT.parcel); break;
       case 'supplies': hud.toast(TEXT.supplies); post(); break;
       case 'luggage': hud.toast(MISSIONS_TEXT.luggage(e.found, game.mission!.need)); break;
       case 'boatStage': hud.toast(TEXT.stage(e.stage)); break;
@@ -252,7 +256,7 @@ function handle(events: GameEvent[]) {
     for (const a of won) hud.toast(awardText(a), false, true);
     sound.award();
   }
-  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead'));
+  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead') ? 'loot' : events.some((e) => e.type === 'traded') ? 'trade' : 'morning');
 }
 
 function chooseSlot(s: Slot | undefined) {

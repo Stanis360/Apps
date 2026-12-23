@@ -319,6 +319,51 @@ function suitcase(c: Ctx, v: number) {
   oval(c, -1.5, -3.4, 3.4, 3.2, '#fbf1da'); oval(c, -1.5, -3.4, 1.8, 1.7, '#2fa7a4'); poly(c, [2.6, -1, 6.4, -2, 6.8, 1.4, 3, 2.2], '#fbf1da');
 }
 
+/** Hilfspaket: Holzkiste mit rotem Band und dem Zeichen des Veranstalters. */
+function parcel(c: Ctx) {
+  shadow(c, 2, 7, 17, 6);
+  poly(c, [-14, -12, 0, -18, 14, -12, 0, -6], '#e9c084'); poly(c, [-14, -12, 0, -6, 0, 10, -14, 4], '#c8904f'); poly(c, [14, -12, 0, -6, 0, 10, 14, 4], '#a26d36');
+  poly(c, [-8.6, -14.4, -5, -15.9, 9, -10, 5.4, -8.4], '#e4573d'); poly(c, [5.4, -8.4, 9, -10, 9, 6.2, 5.4, 7.7], '#a92f2b');
+  poly(c, [-8.6, -9.6, -5, -8.1, -5, 7.9, -8.6, 6.4], '#e4573d');
+  line(c, [-14, -4, 0, 2, 14, -4], 'rgba(80,46,20,.5)', 1.2);
+}
+export const parcelSprite = () => sprite('parcel', 44, 40, 22, 26, parcel, true);
+/** Zeichen für die Goldkrabbe am Bildrand. */
+export const crabMark = () => sprite('crabmark', 36, 32, 18, 16, (c) => {
+  for (const s of [-1, 1]) { line(c, [s * 6, 2, s * 12, 8], '#b5720c', 2.6); line(c, [s * 6, 0, s * 11, -5], '#b5720c', 3); oval(c, s * 11.5, -7, 4, 3.6, '#ffc62e'); oval(c, s * 3.4, -7.6, 2.2, 2.4, '#fff8e4'); oval(c, s * 3.4, -7.4, 1, 1.3, '#241b2b'); }
+  oval(c, 0, 2, 10.4, 7, '#b5720c'); oval(c, 0, 0.8, 10, 6.4, '#ffc62e'); oval(c, -2.6, -1.6, 4.4, 2, '#fff2ad');
+});
+/** Fallschirm, Mitte unten ist der Haken. */
+export function chuteSprite(): Sprite {
+  return sprite('chute', 80, 76, 40, 66, (c) => {
+    for (const x of [-30, -12, 12, 30]) line(c, [x, -30, 0, -2], '#f4ead2', 1.3);
+    const cols = ['#e4573d', '#fff3d6', '#e4573d', '#fff3d6', '#e4573d'];
+    cols.forEach((col, i) => { const a = -32 + i * 12.8, b = a + 12.8; c.beginPath(); c.moveTo(a, -28); c.quadraticCurveTo(a * 0.86, -54, 0, -60); c.quadraticCurveTo(b * 0.86, -54, b, -28); c.quadraticCurveTo((a + b) / 2, -33, a, -28); c.fillStyle = col; c.fill(); });
+    c.beginPath(); c.moveTo(8, -56); c.quadraticCurveTo(28, -50, 32, -28); c.quadraticCurveTo(26, -32, 19.2, -28); c.quadraticCurveTo(18, -46, 8, -56); c.fillStyle = 'rgba(70,20,40,.18)'; c.fill();
+  });
+}
+/** Schildkröte Herta mit Sonnenschirm und Souvenirs auf dem Panzer. */
+export function traderSprite(sold: boolean): Sprite {
+  return sprite(`trader${sold}`, 104, 100, 50, 74, (c) => {
+    shadow(c, 2, 12, 38, 11);
+    for (const [x, y, r] of [[-24, 8, 0.5], [22, 9, -0.5], [-20, -4, 0.9], [22, -3, -0.8]]) { oval(c, x, y, 11, 6, '#3f7f54', r); oval(c, x - 1, y - 1.4, 8, 3.4, '#6db27a', r); }
+    oval(c, 0, 0, 30, 17, '#5b3b22'); oval(c, 0, -5, 29, 17, '#8a5f33'); oval(c, -3, -9, 22, 10, '#b58a4e');
+    for (const [x, y] of [[-14, -6], [0, -11], [13, -6], [-4, 1], [10, 3]]) { oval(c, x, y, 6.4, 4.4, '#6f4a26'); oval(c, x - 0.8, y - 1, 4.6, 2.8, '#cda35f'); }
+    // Kopf mit Lesebrille
+    oval(c, -34, -6, 11, 9.4, '#3f7f54'); oval(c, -35, -8, 9.6, 7.4, '#6db27a');
+    for (const x of [-39, -31]) { oval(c, x, -9, 3.6, 3.6, '#fff8e4'); oval(c, x - 0.6, -8.6, 1.5, 1.9, '#241b2b'); c.beginPath(); c.arc(x, -9, 4, 0, 7); c.strokeStyle = '#b3263a'; c.lineWidth = 1.2; c.stroke(); }
+    line(c, [-39, -2.4, -35, -1.2, -31, -2.6], '#2c5a3b', 1.3);
+    // Schirm
+    line(c, [8, -8, 8, -46], '#d9c07a', 2.6);
+    ['#ffd66e', '#2fa7a4', '#ffd66e', '#2fa7a4', '#ffd66e'].forEach((col, i) => { const a = -20 + i * 11.2, b = a + 11.2; poly(c, [8, -60, b, -38, (a + b) / 2, -35.5, a, -38], col); });
+    oval(c, 8, -60, 2, 2, '#e4573d');
+    if (sold) { poly(c, [-13, -28, 9, -28, 9, -17, -13, -17], '#fff3d6'); c.fillStyle = '#b3263a'; c.font = '800 7px sans-serif'; c.textAlign = 'center'; c.fillText('ZU', -2, -20); return; }
+    // Ware
+    box3(c, -10, -22, '#e4573d'); box3(c, 1, -20, '#3f7fc0'); oval(c, 17, -19, 4.4, 4.4, '#ffb3a0'); oval(c, 16, -20.4, 2, 1.6, '#fff0dc');
+  }, true);
+}
+const box3 = (c: Ctx, x: number, y: number, col: string) => { c.fillStyle = col; c.fillRect(x - 4, y - 4, 8, 9); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - 4, y - 4, 8, 2.4); c.fillStyle = '#fff3d6'; c.fillRect(x - 1, y - 4, 2, 9); };
+
 /** Leuchtturm auf zwei mal zwei Feldern, Mittelpunkt bei 0, 0. */
 function lighthouse(c: Ctx, worn: number) {
   shadow(c, 6, 22, 40, 14);

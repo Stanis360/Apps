@@ -133,7 +133,7 @@ function showLook(p: Profile, save: () => void, back: () => void) {
 }
 
 /** Drei Souvenirs zur Wahl. Das Spiel steht so lange still. Auch mit den Tasten 1 bis 3, siehe main.ts. */
-export function showOffer(g: Game, loot: boolean, choose: (id: PerkId) => void) {
+export function showOffer(g: Game, from: 'morning' | 'loot' | 'trade', choose: (id: PerkId) => void) {
   const cards = el('div', '', 'karten');
   g.offer!.forEach((id, i) => {
     const t = PERK_TEXT[id], b = el('button') as HTMLButtonElement;
@@ -141,7 +141,7 @@ export function showOffer(g: Game, loot: boolean, choose: (id: PerkId) => void) 
     b.onclick = () => choose(id);
     cards.append(b);
   });
-  $('wahl').replaceChildren(el('h2', OFFER.title), el('p', `${loot ? OFFER.loot : OFFER.morning} ${g.trip ? OFFER.keepTrip : OFFER.keep}`), cards);
+  $('wahl').replaceChildren(el('h2', OFFER.title), el('p', `${OFFER[from]} ${g.trip ? OFFER.keepTrip : OFFER.keep}`), cards);
   $('wahl').hidden = false;
 }
 
