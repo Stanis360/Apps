@@ -1,4 +1,5 @@
 import { GEBAEUDE, METEOR, PLANETEN } from './daten';
+import type { Belag } from './boden';
 import type { Typ } from './daten';
 import { maleBoden, maleGlut, maleWege } from './bilder';
 import { maleErze } from './erzbilder';
@@ -42,6 +43,25 @@ export class Kamera {
 
 /** Schlanke Gebäude werfen nur einen schmalen Schatten. */
 const SCHMAL: ReadonlySet<Typ> = new Set<Typ>(['wind', 'mast', 'laterne']);
+
+let wolken: HTMLCanvasElement | null = null;
+/** Nahtlose Kachel aus weichen Flecken für die Wolkenschatten. */
+function wolkenbild(): HTMLCanvasElement {
+  if (wolken) return wolken;
+  const n = 256, x = (wolken = Object.assign(document.createElement('canvas'), { width: n, height: n })).getContext('2d')!, rnd = zufall(77);
+  for (let k = 0; k < 9; k++) {
+    const cx = rnd() * n, cy = rnd() * n;
+    for (let i = 0; i < 9; i++) {
+      const r = 14 + rnd() * 30, px = cx + (rnd() - 0.5) * 90, py = cy + (rnd() - 0.5) * 46;
+      for (const u of [-n, 0, n]) for (const v of [-n, 0, n]) {
+        const g = x.createRadialGradient(px + u, py + v, 0, px + u, py + v, r);
+        g.addColorStop(0, '#140c2450'); g.addColorStop(0.6, '#140c2426'); g.addColorStop(1, '#140c2400');
+        x.fillStyle = g; x.fillRect(px + u - r, py + v - r, r * 2, r * 2);
+      }
+    }
+  }
+  return wolken;
+}
 
 /** Weicher, warmer Lichtfleck. */
 function scheinbild(): HTMLCanvasElement {
@@ -169,11 +189,11 @@ export class Ansicht {
     const z = FELD * k.zoom * dpr;
     x.setTransform(z, 0, 0, z, (innerWidth / 2) * dpr - k.x * z, (innerHeight / 2) * dpr - k.y * z);
     this.untergrund(x, dpr, b.uhr);
-    for (const [n, art] of f.belag) { const a = n % BREITE, q = Math.floor(n / BREITE); if (a > k.x - innerWidth / FELD / k.zoom / 2 - 1 && a < k.x + innerWidth / FELD / k.zoom / 2 && q > k.y - innerHeight / FELD / k.zoom / 2 - 1 && q < k.y + innerHeight / FELD / k.zoom / 2) maleBelag(x, art, a, q); }
+    const [ax, ay] = k.welt(-60, -60), [bx, by] = k.welt(innerWidth + 60, innerHeight + 110);
+    this.belaege(x, ax, ay, bx, by);
     if (b.raster) this.raster(x, f.id === 'lava');
     if (b.pinsel) { x.strokeStyle = '#fff'; x.lineWidth = 0.06; x.strokeRect(b.pinsel[0], b.pinsel[1], 1, 1); }
 
-    const [ax, ay] = k.welt(-60, -60), [bx, by] = k.welt(innerWidth + 60, innerHeight + 110);
     const sicht = f.gebaeude.filter((g) => g.x + 2 > ax && g.x < bx && g.y + 2 > ay && g.y - 1 < by);
     const flach = (g: Gebaeude) => g.typ === 'band' || g.typ === 'tunnel';
     const baender = sicht.filter((g) => g.typ === 'band'), tunnel = sicht.filter((g) => g.typ === 'tunnel');
@@ -198,6 +218,7 @@ export class Ansicht {
     if (!this.ruhig) for (const g of haeuser) maleSchwaden(x, g, wind, k.zoom < 0.7);
     this.staubwolken(x);
     this.drohnen(x, b.uhr);
+    if (!this.ruhig) this.wolkenschatten(x, ax, ay, bx, by, b.uhr);
     this.licht(x, haeuser);
     if (flug) this.meteorit(x, b.uhr);
     this.marken(x, haeuser, b.uhr);
@@ -211,6 +232,29 @@ export class Ansicht {
     if (f.unwetter > 0) this.unwetter(x, f.unwetter, this.ruhig ? 0 : b.uhr);
     if (f.id === 'eis' && f.licht < 0.4) this.polarlicht(x, 1 - f.licht * 2.5, this.ruhig ? 0 : b.uhr);
     if (!this.ruhig) this.wetter(x, b.uhr);
+  }
+
+  /** Bodenbeläge, am Rand mit einem weichen Schatten vom Gelände abgesetzt. */
+  private belaege(x: Stift, ax: number, ay: number, bx: number, by: number) {
+    const { belag } = this.f, hier: [number, number, Belag][] = [];
+    if (!belag.size) return;
+    for (let b = Math.max(0, Math.floor(ay)); b < Math.min(HOEHE, by); b++) for (let a = Math.max(0, Math.floor(ax)); a < Math.min(BREITE, bx); a++) {
+      const art = belag.get(feld(a, b));
+      if (art) hier.push([a, b, art]);
+    }
+    x.fillStyle = '#160e1c26';
+    for (const r of [0.16, 0.1, 0.05]) { x.beginPath(); for (const [a, b] of hier) x.rect(a - r, b - r * 0.6, 1 + 2 * r, 1 + r * 2.2); x.fill(); }
+    for (const [a, b, art] of hier) maleBelag(x, art, a, b);
+  }
+
+  /** Große, weiche Wolkenschatten ziehen bei Tag über die Landschaft. */
+  private wolkenschatten(x: Stift, ax: number, ay: number, bx: number, by: number, uhr: number) {
+    const staerke = Math.min(1, this.f.licht * 1.4 - 0.4) * { eis: 0.2, lava: 0.3, wueste: 0.12, salz: 0.16 }[this.f.id];
+    if (staerke <= 0.01) return;
+    const W = 26, dx = (uhr * 0.35) % W, dy = (uhr * 0.12) % W, alt = x.globalAlpha;
+    x.globalAlpha = staerke;
+    for (let b = Math.floor((ay - dy) / W) * W + dy; b < by; b += W) for (let a = Math.floor((ax - dx) / W) * W + dx; a < bx; a += W) x.drawImage(wolkenbild(), a, b, W, W);
+    x.globalAlpha = alt;
   }
 
   /** Stahlplatten unter allem, was auf Wasser oder Lava steht. */

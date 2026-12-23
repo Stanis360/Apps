@@ -725,7 +725,7 @@ def boden(art, v):
     rnd = random.Random(f'boden{art}{v}')
     if art == 'beton':
         quader(-.1, -.1, -.05, 1.2, 1.2, .05, lack('#6f6668', .9), 0)
-        m = lack('#b8aea9', .85, .15, 1.3)
+        m = lack('#b0a6a2', .85, .15, 1., 0., None, .4)
         if v % 2:
             quader(.012, .012, -.02, .976, .976, .05, m, .018)
         else:
@@ -737,9 +737,9 @@ def boden(art, v):
     else:
         quader(-.1, -.1, -.05, 1.2, 1.2, .05, lack('#1f1822', .9), 0)
         if art == 'warnung':
-            quader(.012, .012, -.02, .976, .976, .05, lack(GOLD, .5, 1.2, 1.2, 0., ('#251c29', 4.0)), .012)
+            quader(.012, .012, -.02, .976, .976, .05, lack('#d9981f', .5, 1.1, 1., 0., ('#251c29', 4.0), .5), .012)
         else:
-            quader(.012, .012, -.02, .976, .976, .05, metall('#847d8c', .45, 1.2), .012)
+            quader(.012, .012, -.02, .976, .976, .05, lack('#847d8c', .45, .5, 1., .8, None, .35), .012)
             m = metall('#a29bab', .35)
             for i in range(7):
                 for j in range(7):
