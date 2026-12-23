@@ -87,12 +87,26 @@ export function maleErze(k0: Karte, dicht = 88): HTMLCanvasElement {
     x.fillStyle = g; x.fillRect(a - 0.4, b - 0.4, 1.8, 1.8);
   }
   if (hatErze()) {
+    // Platten und heiße Spalten füllen ihr Feld genau. Ihr äußerer Rand bricht unregelmäßig ab.
+    const flaechig = (id === 'wueste' || id === 'lava') ? felder.filter(([, , e]) => e === 'eigen') : [];
+    for (const [a, b, e] of flaechig) maleErz(x, id, e, Math.floor(rnd() * 6), a, b);
+    x.globalCompositeOperation = 'destination-out';
+    x.fillStyle = '#000';
+    for (const [a, b, e] of flaechig) for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
+      if (k0.erz(a + dx, b + dy) === e) continue;
+      for (let i = 0; i <= 8; i++) {
+        const l = i / 8 - 0.5, r = 0.04 + rnd() ** 2 * 0.16, tief = 0.54 - rnd() * 0.03;
+        x.beginPath(); x.ellipse(a + 0.5 + dx * tief - dy * l, b + 0.5 + dy * tief + dx * l, r * (dx ? 1 : 1.3), r * (dx ? 1.3 : 1), 0, 0, TAU); x.fill();
+      }
+    }
+    x.globalCompositeOperation = 'source-over';
     for (const [a, b, e] of felder) {
-      // Platten und heiße Spalten füllen ihr Feld genau, alles andere liegt etwas durcheinander.
-      const genau = (id === 'wueste' || id === 'lava') && e === 'eigen', w = genau ? 0 : 0.3;
+      if (flaechig.length && e === 'eigen') continue;
+      // Alles andere liegt etwas durcheinander.
+      const w = 0.3;
       maleErz(x, id, e, Math.floor(rnd() * 6), a + (rnd() - 0.5) * w, b + (rnd() - 0.5) * w);
       // Kleinere Brocken auf den Fugen, sonst sieht man das Raster der Felder.
-      if (!genau && k0.erz(a + 1, b) === e && k0.erz(a, b + 1) === e && k0.erz(a + 1, b + 1) === e) maleErz(x, id, e, Math.floor(rnd() * 6), a + 0.7 + rnd() * 0.2, b + 0.55 + rnd() * 0.2, undefined, 0.55);
+      if (k0.erz(a + 1, b) === e && k0.erz(a, b + 1) === e && k0.erz(a + 1, b + 1) === e) maleErz(x, id, e, Math.floor(rnd() * 6), a + 0.7 + rnd() * 0.2, b + 0.55 + rnd() * 0.2, undefined, 0.55);
     }
     return bild;
   }

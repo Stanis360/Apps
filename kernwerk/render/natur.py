@@ -759,3 +759,35 @@ def boden(art, v):
                     o = quader(-.04, -.009, .029, .08, .018, .009, m, .004)
                     ort(o, .11 + i * .13, .11 + j * .13, .029, rz=pi / 4 if (i + j) % 2 else -pi / 4)
         schrauben([(x, y, .03) for x in (.06, .94) for y in (.06, .94)], r=.02, h=.01)
+
+
+# --------------------------------------------------------- Wartungsroboter
+def rover(r):
+    """Kleiner Wartungsroboter, r in Sechzehnteln einer Drehung; 0 fährt nach rechts."""
+    alt = set(bpy.data.objects)
+    ei, rot, st, gu = lack(IVORY, .38), lack(ROT, .4), metall(STAHL_S), gummi()
+    for x in (-.15, 0, .15):
+        for y in (-.125, .125):
+            o = zylinder(0, 0, -.03, .062, .06, gu, fase=.012, n=20)
+            ort(o, x, y + (.03 if y > 0 else -.03), .062, rx=pi / 2)
+            o = zylinder(0, 0, 0, .03, .066, st, fase=.004, n=12)
+            ort(o, x, y + (.033 if y > 0 else .033), .062, rx=pi / 2)
+    quader(-.2, -.1, .075, .4, .2, .035, lack(DUNKEL, .5), .012)
+    quader(-.17, -.105, .11, .33, .21, .075, ei, .028, oben=.9)
+    quader(-.172, -.108, .12, .335, .216, .018, rot, .006)
+    # Werkzeugkiste, Kameramast, Antenne
+    quader(-.15, -.075, .18, .12, .15, .05, lack(GOLD, .42), .014)
+    stab((.09, 0, .18), (.09, 0, .27), .014, st)
+    quader(.055, -.045, .26, .08, .09, .055, ei, .016)
+    for y in (-.022, .022):
+        ort(zylinder(0, 0, 0, .017, .02, glas('#2f7d95', .05, .8), fase=.003, n=16), .133, y, .288, ry=pi / 2)
+    stab((-.12, .09, .18), (-.15, .1, .38), .005, st)
+    kugel(-.15, .1, .385, .012, glut('#ff5a3a', 5))
+    for y in (-.07, .07):
+        ort(zylinder(0, 0, 0, .02, .014, glut('#ffe9b0', 9), fase=.002, n=16), .152, y, .15, ry=pi / 2)
+    d = leer(0, 0, 0)
+    for o in set(bpy.data.objects) - alt:
+        if o is not d and not o.parent:
+            o.parent = d
+    d.location = (.5, -.5, 0)
+    d.rotation_euler.z = -r * TAU / 16

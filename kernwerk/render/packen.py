@@ -135,7 +135,7 @@ if __name__ == '__main__':
             print(n, os.path.getsize(f'{ZIEL}/{n}.webp') // 1024, 'KB')
     if not nur or 'natur' in nur:
         from natur_rendern import KASTEN
-        for name, muster, k, dicht, b in (('erze', 'erz_*', KASTEN['erz'], 96, 1536), ('deko', 'deko_*', KASTEN['deko'], 96, 1536), ('waren', 'w_*', KASTEN['waren'], 200, 1536), ('tunnel', 'tunnel_*', (-.125, -.5), 128, 768), ('boden', 'boden_*', (0, 0), 128, 544)):
+        for name, muster, k, dicht, b in (('erze', 'erz_*', KASTEN['erz'], 96, 1536), ('deko', 'deko_*', KASTEN['deko'], 96, 1536), ('waren', 'w_*', KASTEN['waren'], 200, 1536), ('tunnel', 'tunnel_*', (-.125, -.5), 128, 768), ('rover', 'rover_*', KASTEN['rover'], 144, 640), ('boden', 'boden_*', (0, 0), 128, 544)):
             plan['natur'][name] = sammlung(name, muster, k, dicht, b)
         # Bänder: 12 Bewegungsschritte nebeneinander, 28 Formen untereinander, je 128 + 8 Rand
         if len(glob.glob(f'{ROH}/n/band_*.png')) == 28 * 12:

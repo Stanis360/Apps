@@ -7,6 +7,7 @@ import { Gelaende } from './gelaende';
 import { FARBEN as C, TAU, aufBand, dampf, dot, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
 import { FIGUREN, bildname, maleDrohne } from './gebaeudebilder';
 import { DEKO_ARTEN, DEKO_FORMEN, hatDeko, hatHaus, maleBelag, maleDeko, maleHaus, maleNachtlicht, maleSchatten } from './bilder3d';
+import { Trupp } from './roboter';
 import { maleFunken, maleSchwaden } from './schwaden';
 import type { Stift } from './figuren';
 import { MASTEN, PUMPEN, felder } from './fabrik';
@@ -102,6 +103,7 @@ export class Ansicht {
   private readonly schein = scheinbild();
   private readonly flocken = Array.from({ length: 70 }, () => [Math.random(), Math.random(), 0.5 + Math.random()]);
 
+  readonly trupp: Trupp;
   constructor(private readonly f: Fabrik, private readonly kamera: Kamera, private readonly ruhig: boolean) {
     this.gelaende = Gelaende.lade(f.karte);
     this.erze = maleErze(f.karte);
@@ -113,6 +115,7 @@ export class Ansicht {
       if (p > 0.05 + Math.max(0, dicht) * 0.11 || f.karte.erz(x, y) || Math.hypot(x - ka - 0.5, y - kb - 0.5) < 3) continue;
       this.deko.push({ x, y, art: Math.floor(art * DEKO_ARTEN), form: Math.floor(form * DEKO_FORMEN), u: (u - 0.5) * 0.5, v: (v - 0.5) * 0.4, z: 0.7 + z * z * 0.7, abstand: f.karte.abstand(x, y) });
     }
+    this.trupp = new Trupp(f, new Set(this.deko.map((d) => feld(d.x, d.y))));
   }
 
   /** Felsen und Pflanzen auf allen Feldern, die noch frei sind. */
@@ -210,6 +213,7 @@ export class Ansicht {
       }
     this.natur(x, sicht, ax, ay, bx, by);
     if (f.w.ponton || f.anzahl('magma')) this.pontons(x, haeuser);
+    if (!this.ruhig) { this.trupp.takt(b.uhr); this.trupp.male(x); }
     this.schatten(x, haeuser);
     const flug = f.meteor && f.meteor.t < METEOR.flug;
     if (!flug) this.meteorit(x, b.uhr);
@@ -390,6 +394,7 @@ export class Ansicht {
         y.globalAlpha = dunkel * 0.72;
         y.drawImage(this.schein, g.x + u - R, g.y + v + 0.25 - R, R * 2, R * 2);
       }
+      for (const [u, v, r] of this.trupp.lichter()) { y.globalAlpha = dunkel * 0.7; y.drawImage(this.schein, u - r, v - r, r * 2, r * 2); }
       x.globalCompositeOperation = 'multiply';
       x.drawImage(c, ax, ay, b, h);
     }

@@ -29,7 +29,7 @@ def lauf(name, kasten, dicht, bau, proben=48, boden=True):
     print(name, flush=True)
 
 
-KASTEN = {'erz': (-.25, -.5, 1.25, 1.25), 'deko': (-.25, -.75, 1.5, 1.25), 'waren': (.1, .0, .9, .8)}
+KASTEN = {'erz': (-.25, -.5, 1.25, 1.25), 'deko': (-.25, -.75, 1.5, 1.25), 'waren': (.1, .0, .9, .8), 'rover': (0, 0, 1, 1)}
 SETS = {frozenset(z) for m in range(1, 8) for z in [[i + 1 for i in range(3) if m >> i & 1]]}
 
 if __name__ == '__main__':
@@ -79,3 +79,6 @@ if __name__ == '__main__':
         for a in ('stahl', 'beton', 'warnung'):
             for v in range(4):
                 lauf(f'boden_{a}_{v}', (0, 0, 1, 1), 128, lambda: n.boden(a, v), 48, False)
+    if art == 'rover':
+        for r in range(16):
+            lauf(f'rover_{r:02d}', KASTEN['rover'], 144, lambda: n.rover(r), 56)

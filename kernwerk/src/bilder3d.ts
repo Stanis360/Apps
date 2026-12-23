@@ -153,3 +153,10 @@ export function maleBelag(x: Stift, art: Belag, a: number, b: number) {
   x.fillStyle = dunkel; x.fillRect(a, b, 1, 1);
   x.fillStyle = hell; x.fillRect(a + 0.03, b + 0.03, 0.94, 0.94);
 }
+
+export const hatRoboter = (): boolean => boegen.has('rover') && 'rover_00' in (NATUR.rover ?? {});
+/** Wartungsroboter mittig auf (a, b), in 16 Richtungen gerendert. */
+export function maleRoboter(x: Stift, winkel: number, a: number, b: number) {
+  const n = ((Math.round((winkel / (Math.PI * 2)) * 16) % 16) + 16) % 16;
+  male(x, 'rover', NATUR.rover[`rover_${String(n).padStart(2, '0')}`], dichte(x), a - 0.5, b - 0.5);
+}
