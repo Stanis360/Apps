@@ -1,3 +1,4 @@
+import { buoyNear } from './dive';
 import { BOAT_LEAK, BUILDS, DISH, FIRE, FOOD, HONED, INTERACT_REACH, MAP, OBJECTS, PLAYER, PUPPET, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
@@ -128,7 +129,7 @@ export function eat(g: Game): GameEvent[] {
 export type Interaction =
   | { kind: 'chest'; id: number } | { kind: 'deliver'; ready: boolean } | { kind: 'sail' }
   | { kind: 'trade'; cost: Cost; ready: boolean } | { kind: 'feed'; cost: Cost; ready: boolean }
-  | { kind: 'fish' } | { kind: 'reel' }
+  | { kind: 'dive' } | { kind: 'fish' } | { kind: 'reel' }
   | { kind: 'leak'; id: number; cost: Cost; ready: boolean }
   | { kind: 'relight'; id: number; cost: Cost; ready: boolean }
   | { kind: 'repair'; id: number; cost: Cost; ready: boolean };
@@ -147,6 +148,7 @@ export function interaction(g: Game, w: World): Interaction | null {
   const chest = g.objects.find((o) => o.kind === 'chest' && Math.hypot(o.tx + 0.5 - x, o.ty + 0.5 - y) < INTERACT_REACH);
   if (chest) return { kind: 'chest', id: chest.id };
   if (traderNear(g) && !g.offer) return { kind: 'trade', cost: VISIT.trade, ready: canPay(g, VISIT.trade) };
+  if (buoyNear(g)) return { kind: 'dive' };
   if (gullNear(g)) return { kind: 'feed', cost: GULL.food, ready: canPay(g, GULL.food) };
   const near = g.buildings.filter((b) => distanceTo(b, x, y) < 1.3).sort((a, b) => distanceTo(a, x, y) - distanceTo(b, x, y));
   const boat = near.find((b) => b.kind === 'boat');
@@ -171,6 +173,7 @@ export function interaction(g: Game, w: World): Interaction | null {
 export function interact(g: Game, w: World): GameEvent[] {
   const act = g.phase === 'playing' ? interaction(g, w) : null;
   if (!act) return [];
+  if (act.kind === 'dive') { g.buoy = undefined; return [{ type: 'dive' }]; }
   if (act.kind === 'fish' || act.kind === 'reel') return fish(g, w);
   if (act.kind === 'chest') {
     const chest = g.objects.find((o) => o.id === act.id)!;

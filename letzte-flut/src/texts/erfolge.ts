@@ -21,6 +21,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   angler: { name: 'Petri Heil', text: `Angle auf einer Insel ${GOALS.fish} Fische.` },
   splash: { name: 'Vom Beckenrand', text: 'Triff mit einer Arschbombe sechs Angreifer auf einmal.' },
   pests: { name: 'Beschwerde stattgegeben', text: 'Werde auf einer Insel drei Nervensägen los.' },
+  diver: { name: 'Besenrein', text: 'Bring bei einem Tauchgang jede Kiste und den Tresor nach oben.' },
   puffer: { name: 'Strandvolleyball', text: 'Schlag einen Kugelfisch zurück und erwische damit drei Angreifer auf einmal.' },
   photos: { name: 'Urlaubsalbum', text: 'Fotografiere alle fünf Sehenswürdigkeiten einer Insel.' },
   treasure: { name: 'Schatzsucher', text: 'Finde eine Flaschenpost, grab den Schatz aus und öffne ihn.' },

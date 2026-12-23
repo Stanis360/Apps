@@ -171,6 +171,15 @@ export const TASK_TEXT = {
   done: (name: string) => `${name} geschafft! Dafür gibt es Material, zwei Knallnüsse und etwas Leben.`,
   over: 'Das Animationsprogramm ist für heute vorbei.',
 };
+/** Tauchgang zum Wrack. */
+export const DIVE_TEXT = {
+  title: 'Tauchgang', air: 'Luft', count: (n: number, of: number) => `Geborgen: ${n} von ${of}`, stop: 'Aufgeben (Esc)', empty: 'Netz ist leer',
+  keys: 'WASD: schwimmen. Umschalt: kräftiger Zug. Luftblasen füllen die Lunge. Bring die Beute zurück an die Oberfläche, bevor dir die Luft ausgeht.',
+  buoy: 'Am Ufer wippt eine rote Boje. Darunter liegt ein Wrack. Wate hin und drück E zum Tauchen.',
+  done: (loot: string) => (loot ? `Aufgetaucht! Im Netz: ${loot}.` : 'Aufgetaucht. Das Netz ist leer.'),
+  faint: (loot: string) => `Kevin hat dich herausgezogen. ${loot ? `Gerettet: ${loot}.` : 'Die Beute ist weg.'}`,
+  gaveUp: (loot: string) => `Abgebrochen. ${loot ? `Gerettet: ${loot}.` : 'Das Netz ist leer.'}`,
+};
 /** Überfahrt zwischen den Inseln. */
 export const SAIL_TEXT = {
   to: (name: string) => `Kurs: ${name}`,
@@ -181,7 +190,7 @@ export const SAIL_TEXT = {
   offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', treasure: 'Schatz öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', fish: 'Angel auswerfen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', treasure: 'Schatz öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', fish: 'Angel auswerfen', dive: 'Zum Wrack tauchen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {

@@ -22,10 +22,11 @@ import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
-import { BUILD, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { BUILD, DIVE_TEXT, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
 import { PHOTO_TEXT } from './texts/sights';
 import { startVoyage, stepVoyage, unload, type Voyage } from './logic/voyage';
-import { hideSail, showSail, updateSail } from './ui/sail';
+import { giveUp, startDive, stepDive, surfaced, type Dive } from './logic/dive';
+import { hideSail, showDive, showSail, updateDive, updateSail } from './ui/sail';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 const params = new URLSearchParams(location.search);
@@ -39,9 +40,9 @@ const hud = new Hud(chooseSlot);
 let game: Game, world: World;
 const map = new IslandMap($('karte') as HTMLCanvasElement);
 $('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
-let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' | 'sail' = 'menu';
+let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' | 'sail' | 'dive' = 'menu';
 let building: BuildId | null = null;
-let shoalHint = false, wummsHint = false, nutHint = false, dodgeHint = false;
+let shoalHint = false, wummsHint = false, buoyHint = false, nutHint = false, dodgeHint = false;
 let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
@@ -125,6 +126,39 @@ function landed() {
   then();
   const loot = (Object.entries(v.loot) as [Item, number][]).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ');
   hud.toast(v.phase === 'wrecked' ? SAIL_TEXT.wrecked : SAIL_TEXT.done(loot));
+}
+/** Tauchgang an der Boje. Die Insel wartet so lange. */
+let dive: { d: Dive; quit: boolean } | null = null;
+function plunge() {
+  dive = { d: startDive(world.island.def.look, game.seed + (game.buoyDay ?? 0) * 31), quit: false };
+  mode = 'dive';
+  mouse.down = false;
+  keys.clear();
+  building = null;
+  $('hud').hidden = true;
+  renderer.startDive();
+  showDive(quitDive);
+  sound.setRain(0);
+  sound.setSea(1);
+  (document.activeElement as HTMLElement | null)?.blur();
+}
+function quitDive() {
+  if (!dive || dive.d.phase !== 'diving') return;
+  dive.quit = true;
+  sound.dive(giveUp(dive.d));
+}
+function emerge() {
+  const { d, quit } = dive!;
+  dive = null;
+  hideSail();
+  sound.setSea(0);
+  surfaced(d, game, quit);
+  mode = 'play';
+  keys.clear();
+  $('hud').hidden = false;
+  const loot = (Object.entries(d.loot) as [Item, number][]).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ');
+  hud.toast(quit ? DIVE_TEXT.gaveUp(loot) : d.phase === 'done' ? DIVE_TEXT.done(loot) : DIVE_TEXT.faint(loot));
+  saveGame(store, game);
 }
 /** Nach einer Flucht und zum Geheimtipp geht es übers Meer, sonst direkt auf die Insel. */
 function setOut(island: number) {
@@ -324,6 +358,8 @@ function handle(events: GameEvent[]) {
       case 'shark': if (e.what === 'comes') hud.toast(TEXT.shark, true); break;
       case 'eat': if (e.dish) hud.toast(TEXT.dish, false, true); break;
       case 'pest': if (e.what === 'comes') hud.toast(`${PEST_TEXT[e.pest].name}: ${PEST_TEXT[e.pest].hint}`, true); break;
+      case 'dive': plunge(); break;
+      case 'buoy': if (!buoyHint) { buoyHint = true; hud.toast(DIVE_TEXT.buoy); } break;
       case 'splash': if (e.hits >= 5) hud.toast(TEXT.splash(e.hits), false, true); break;
       case 'honed': hud.toast(TEXT.honed(HONED_TOOL[e.tool].name), false, true); break;
       case 'rage': hud.toast(TEXT.rage, true); break;
@@ -385,6 +421,11 @@ addEventListener('keydown', (e) => {
   if (leaving) { if (!e.repeat && renderer.depart!.t > 0.6) arrived(); return; }
   if (mode === 'sail') {
     if (e.code === 'Escape' && !e.repeat) landed();
+    else { if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab') e.preventDefault(); keys.add(e.code); }
+    return;
+  }
+  if (mode === 'dive') {
+    if (e.code === 'Escape' && !e.repeat) quitDive();
     else { if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab') e.preventDefault(); keys.add(e.code); }
     return;
   }
@@ -520,6 +561,20 @@ function frame(now: number) {
     requestAnimationFrame(frame);
     return;
   }
+  if (dive) {
+    const { d } = dive, i = input();
+    if (document.hasFocus() || params.has('test')) {
+      const hold = renderer.calm ? 0 : Math.min(dt, renderer.freeze);
+      renderer.freeze -= hold;
+      rest += dt - hold;
+      while (rest >= STEP) { rest -= STEP; const e = stepDive(d, { dx: i.dx, dy: i.dy, burst: !!i.dash || keys.has('Space') }, STEP); if (e.length) { renderer.reactDive(e); sound.dive(e); } }
+    }
+    updateDive(d);
+    renderer.renderDive(d, dt);
+    if (d.endAt !== undefined && d.time >= d.endAt) emerge();
+    requestAnimationFrame(frame);
+    return;
+  }
   scene?.step(dt);
   if (leaving && renderer.depart && (renderer.depart.t += dt) > DEPART_SECONDS) arrived();
   const g = mode === 'play' ? ghost() : null;
@@ -538,7 +593,7 @@ requestAnimationFrame(frame);
 if (params.has('test')) {
   Object.assign(window, {
     spiel: {
-      get game() { return game; }, get world() { return world; }, get mode() { return mode; }, get voyage() { return voyage?.v; }, sail(look: IslandDef['look'], level = 1) { const n = fresh(LOOKS.indexOf(look)); sail(n, level, () => startNew(LOOKS.indexOf(look), n)); }, get shader() { return renderer.shader; },
+      get game() { return game; }, get world() { return world; }, get mode() { return mode; }, get voyage() { return voyage?.v; }, get dive() { return dive?.d; }, sail(look: IslandDef['look'], level = 1) { const n = fresh(LOOKS.indexOf(look)); sail(n, level, () => startNew(LOOKS.indexOf(look), n)); }, get shader() { return renderer.shader; },
       skip(seconds: number) { for (let t = 0; t < seconds && mode === 'play'; t += STEP) handle(update(game, world, { dx: 0, dy: 0, swing: false, aim: null }, STEP)); },
       screen(x: number, y: number) { const o = renderer.toWorld(0, 0), k = innerWidth / canvas.width * renderer.unit; return { x: (x - o.x) * k, y: (y - o.y) * k }; },
     },

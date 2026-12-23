@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "smoke": "node tests/e2e/smoke.mjs",
+    "smoke": "node tests/e2e/all.mjs",
     "build:artifact": "npm run build && node scripts/einzeldatei.mjs"
   },
   "devDependencies": {

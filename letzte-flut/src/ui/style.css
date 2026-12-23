@@ -221,6 +221,8 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 #fahrt strong { font: 900 28px/1 "Londrina Solid", Figtree, sans-serif; color: var(--sand); }
 #fahrt i { height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .16); overflow: hidden; display: block; }
 #fahrt i b { display: block; height: 100%; background: var(--sonne); border-radius: 5px; }
+#fahrt.tauchen i b { background: linear-gradient(90deg, #5fc4d8, #bff6ff); transition: width .15s linear; }
+#fahrt.knapp i b { background: var(--koralle); }
 #fahrt-rumpf { font-weight: 800; font-size: 15px; display: flex; gap: 6px; justify-content: center; align-items: center; }
 #fahrt-rumpf u { width: 34px; height: 10px; border-radius: 5px; background: var(--koralle); text-decoration: none; }
 #fahrt-rumpf u.weg { background: rgba(255, 255, 255, .16); }

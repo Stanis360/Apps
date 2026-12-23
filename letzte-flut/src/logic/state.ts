@@ -111,6 +111,8 @@ export interface Game {
   treasures?: number;
   /** Treibgut, Hai, Tag des letzten Treibguts, Zeit im tiefen Wasser und wie viel geborgen wurde. */
   flotsam?: Flotsam[];
+  /** Boje über dem Wrack, wann sie zuletzt kam, und was die Tauchgänge brachten. */
+  buoy?: { x: number; y: number }; buoyDay?: number; dives?: number; divedAll?: boolean;
   shark?: Shark;
   floated?: number;
   afloat?: number;
@@ -189,6 +191,7 @@ export type GameEvent =
   | { type: 'flotsam'; x: number; y: number } | { type: 'shark'; x: number; y: number; what: 'comes' | 'bite' }
   | { type: 'pest'; pest: PestKind; what: 'comes' | 'gone'; x: number; y: number }
   | { type: 'streak'; count: number; step: number }
+  | { type: 'buoy'; x: number; y: number } | { type: 'dive' }
   | { type: 'leap' } | { type: 'splash'; x: number; y: number; hits: number; wet: boolean }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }

@@ -19,7 +19,7 @@ export interface PlayerPose { facing: number; walk: number; moving: boolean; swi
   tuck?: boolean }
 
 /** Kopfbedeckung mit Mitte bei x. */
-function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'], band?: string) {
+export function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'], band?: string) {
   if (hat === 'straw') {
     oval(c, x, -30, 12, 4.6, '#c99a3f');
     oval(c, x, -30.8, 11.4, 4, '#eec767');

@@ -59,6 +59,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },
   { id: 'allmissions', tier: 'mittel', skin: ['hat', 'light'], done: ({ p }) => MISSIONS.every((m) => (p.missions[m.id] ?? 0) > 0) },
   { id: 'boss', tier: 'mittel', done: ({ p }) => p.bosses.length > 0 },
+  { id: 'diver', tier: 'schwer', done: ({ g }) => !!g.divedAll },
   { id: 'allbosses', tier: 'schwer', skin: ['hat', 'crown'], done: ({ p }) => p.bosses.filter((i) => i < STORY_ISLANDS).length === STORY_ISLANDS },
   { id: 'regular', tier: 'schwer', skin: ['wear', 'robe'], done: ({ p }) => bookFull(p.bonus) },
   { id: 'secret', tier: 'schwer', skin: ['hat', 'shroom'], done: ({ fled }) => fled(SECRET) },

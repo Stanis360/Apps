@@ -8,6 +8,7 @@ import { SURF, surf, surfing } from './surf';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { covered, creamed, pestAt, pestGone, urged } from './pests';
+import { placeBuoy } from './dive';
 import { tasks } from './tasks';
 import { BONUS, level } from './bonus';
 import { bottles, canDig, dig } from './treasure';
@@ -913,6 +914,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
     if (g.offer) out.push({ type: 'offer' });
   }
   visits(g, w, out);
+  placeBuoy(g, w, out);
   takePhotos(g, out);
   surf(g, w, dt, () => hitPlayer(g, SURF.shark.bite, 'shark', out), out);
   movePlayer(g, w, input, dt, out);

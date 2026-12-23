@@ -1,3 +1,4 @@
+import type { DiveEvent } from './logic/dive';
 import type { VoyageEvent } from './logic/voyage';
 import type { GameEvent } from './logic/state';
 import { Music, type Mood } from './music';
@@ -97,6 +98,20 @@ export class Sound {
       else if (e.type === 'land' || e.type === 'splash') { this.puff(900, 0.35, 0.7); this.puff(2600, 0.2, 0.25); }
       else if (e.ok) [392, 523, 659, 784].forEach((f, i) => this.tone(f, f, 0.3, 'triangle', 0.2, i * 0.12));
       else [330, 262, 196].forEach((f, i) => this.tone(f, f * 0.97, 0.4, 'triangle', 0.24, i * 0.18));
+    }
+  }
+
+  dive(events: DiveEvent[]) {
+    if (!this.ctx || this.muted) return;
+    for (const e of events) {
+      if (e.type === 'loot') (e.big ? [523, 659, 784, 1047, 1319] : [587, 880]).forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.07));
+      else if (e.type === 'air') [300, 420, 560, 720].forEach((f, i) => this.tone(f, f * 1.5, 0.1, 'sine', 0.24, i * 0.06));
+      else if (e.type === 'warn') { this.tone(660, 640, 0.09, 'square', 0.12); this.tone(660, 640, 0.09, 'square', 0.12, 0.14); }
+      else if (e.type === 'bump') { this.tone(200, 60, 0.35, 'sine', 0.4); this.puff(320, 0.3, 0.7); }
+      else if (e.type === 'burst') this.puff(520, 0.25, 0.4);
+      else if (e.type === 'crack') this.tone(1200, 900, 0.04, 'square', 0.12);
+      else if (e.ok) { this.puff(1500, 0.4, 0.5); [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.26, 'triangle', 0.2, i * 0.1)); }
+      else [330, 262, 196].forEach((f, i) => this.tone(f, f * 0.95, 0.4, 'sine', 0.26, i * 0.18));
     }
   }
 

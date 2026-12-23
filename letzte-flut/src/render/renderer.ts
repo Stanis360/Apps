@@ -3,6 +3,8 @@ import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
 import { drawAura, drawGear } from './pests';
+import { bubble, diveCamera, drawBuoy, paintDive } from './dive';
+import type { Dive, DiveEvent } from '../logic/dive';
 import { drawBoard, drawFlotsam, drawShark, drawWake } from './surf';
 import { surfing } from '../logic/surf';
 import { TASK } from '../logic/tasks';
@@ -411,6 +413,44 @@ export class Renderer {
       } else if (e.type === 'arrive' && !e.ok) this.shake = 0.6;
     }
   }
+  /** Blasen, die der Taucher ausatmet. */
+  private breath: { x: number; y: number; r: number; life: number }[] = [];
+  startDive() { this.bits = []; this.labels = []; this.rings = []; this.breath = []; this.shake = 0; this.freeze = 0; this.slowmo = 0; this.hurtFlash = 0; }
+  reactDive(events: DiveEvent[]) {
+    for (const e of events) {
+      if (e.type === 'loot') {
+        this.burst(e.x, e.y, ['#ffd66e', '#fff3c9', '#d9ac74'], e.big ? 40 : 16, e.big ? 2.8 : 1.7);
+        this.rings.push({ x: e.x, y: e.y, r: e.big ? 2.4 : 1.3, life: 0.45, max: 0.45, color: '255,232,150' });
+        if (e.big) { this.shake = 0.35; this.freeze = 0.08; }
+        Object.entries(e.items).forEach(([i, n], k) => this.labels.push({ x: e.x, y: e.y - 1 - k * 0.42, text: `+${n} ${ITEM[i as Item]}`, life: 1.3, color: '#fff8e4', size: e.big ? 1.3 : 1.1 }));
+      } else if (e.type === 'air') {
+        this.labels.push({ x: e.x, y: e.y - 1.6, text: 'Aaah, Luft!', life: 1.1, color: '#bff6ff', size: 1.25 });
+        for (let i = 0; i < 16; i++) this.breath.push({ x: e.x + (Math.random() - 0.5), y: e.y - Math.random(), r: 0.06 + Math.random() * 0.14, life: 1.6 });
+      } else if (e.type === 'bump') { this.shake = 0.4; this.hurtFlash = 0.35; this.freeze = 0.07; for (let i = 0; i < 12; i++) this.breath.push({ x: e.x + (Math.random() - 0.5) * 0.6, y: e.y, r: 0.05 + Math.random() * 0.1, life: 1.3 }); this.labels.push({ x: e.x, y: e.y - 1.1, text: 'Blubb!', life: 1, color: '#ffab93', size: 1.3 }); }
+      else if (e.type === 'burst') for (let i = 0; i < 7; i++) this.breath.push({ x: e.x + (Math.random() - 0.5) * 0.5, y: e.y + (Math.random() - 0.5) * 0.4, r: 0.04 + Math.random() * 0.07, life: 0.9 });
+      else if (e.type === 'arrive' && !e.ok) this.shake = 0.5;
+    }
+  }
+  renderDive(d: Dive, dt: number) {
+    const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit * 1.16, real = performance.now() / 1000, now = this.calm ? 0 : real;
+    this.shake = Math.max(0, this.shake - dt);
+    this.hurtFlash = Math.max(0, this.hurtFlash - dt);
+    const jolt = this.calm ? 0 : this.shake * u * 0.3, cam = diveCamera(d, W / u, H / u);
+    const ox = W / 2 - cam.x * u + (Math.random() - 0.5) * jolt, oy = H / 2 - cam.y * u + (Math.random() - 0.5) * jolt, X = (x: number) => ox + x * u, Y = (y: number) => oy + y * u;
+    paintDive({ c, W, H, u, X, Y, now, calm: this.calm, look: this.look }, d);
+    if (d.phase === 'diving' && d.y > 1 && Math.sin(real * 2.2) > 0.75 && Math.random() < dt * 22) this.breath.push({ x: d.x + d.facing * 0.55, y: d.y - 0.3, r: 0.04 + Math.random() * 0.08, life: 2 });
+    this.breath = this.breath.filter((b) => (b.life -= dt) > 0 && b.y > 0.3);
+    for (const b of this.breath) { b.y -= dt * (1 + b.r * 9); b.x += Math.sin(b.y * 4 + b.r * 90) * dt * 0.3; bubble(c, X(b.x), Y(b.y), b.r * u, Math.min(1, b.life)); }
+    this.rings = this.rings.filter((r) => (r.life -= dt) > 0);
+    for (const r of this.rings) { const t = 1 - r.life / r.max; c.strokeStyle = `rgba(${r.color},${(1 - t) * 0.85})`; c.lineWidth = u * 0.16 * (1 - t) + 1; c.beginPath(); c.arc(X(r.x), Y(r.y), r.r * (0.35 + 0.65 * Math.sqrt(t)) * u, 0, 7); c.stroke(); }
+    this.drawBits(dt, X, Y);
+    this.drawLabels(dt, X, Y);
+    if (!this.vignette) this.makeVignette(W, H);
+    c.fillStyle = this.vignette!; c.fillRect(0, 0, W, H);
+    if (this.hurtFlash > 0) { c.fillStyle = `rgba(228,60,50,${this.hurtFlash * 0.45})`; c.fillRect(0, 0, W, H); }
+    const fade = Math.max(0, 1 - d.time / 0.6, d.endAt === undefined ? 0 : 1 - (d.endAt - d.time) / 0.8);
+    if (fade > 0) { c.fillStyle = `rgba(10,48,60,${Math.min(1, fade)})`; c.fillRect(0, 0, W, H); }
+  }
   renderVoyage(v: Voyage, dt: number) {
     this.watchSpeed(dt);
     const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, now = this.calm ? 0 : performance.now() / 1000;
@@ -680,6 +720,11 @@ export class Renderer {
           draw(c, wreckSprite(), X(d.x), Y(d.y + hop), u);
         } else draw(c, itemSprite(d.item), X(d.x), Y(d.y + hop), u * 0.72);
       }]);
+    }
+    if (g.buoy && seen(g.buoy.x, g.buoy.y)) {
+      const q = g.buoy, k = this.calm ? 0.5 : (time * 0.7) % 1;
+      c.strokeStyle = `rgba(255,214,110,${0.95 - k * 0.95})`; c.lineWidth = u * 0.07; c.beginPath(); c.ellipse(X(q.x), Y(q.y + 0.1), u * (0.45 + k * 0.8), u * (0.26 + k * 0.5), 0, 0, 7); c.stroke();
+      list.push([q.y, () => drawBuoy(c, X(q.x), Y(q.y + 0.1 + (this.calm ? 0 : Math.sin(time * 2) * 0.05)), u, this.calm ? 0 : time)]);
     }
     for (const o of g.flotsam ?? []) if (seen(o.x, o.y)) list.push([o.y, () => drawFlotsam(c, o, X(o.x), Y(o.y), u, this.calm ? 0.4 : time)]);
     if (g.shark && seen(g.shark.x, g.shark.y)) { const s = g.shark; list.push([s.y, () => drawShark(c, s, X(s.x), Y(s.y), u, time, !s.leaving && time > s.restUntil)]); }
