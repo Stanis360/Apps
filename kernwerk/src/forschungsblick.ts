@@ -25,7 +25,8 @@ export function malePosten(c: HTMLCanvasElement, w: Zutat, id: PlanetId) {
   c.width = c.height = 104;
   const x = c.getContext('2d')!;
   x.scale(52, 52);
-  if (maleWare3d(x, istMetall(w) ? 'barren' : w, 1, 1, 0, istMetall(w) ? heimat(w) : id, istProbe(w) ? 3.2 : 3.6)) return;
+  // Rohstoffe liegen klein in ihrem Bild, Bauteile füllen es fast aus.
+  if (maleWare3d(x, istMetall(w) ? 'barren' : w, 1, 1, 0, istMetall(w) ? heimat(w) : id, w === 'erz' || w === 'roh' || w === 'eis' ? 3.6 : 2.8)) return;
   if (istProbe(w)) {
     hex(x, 1, 1.1, 0.72, C.dark, 0.3);
     hex(x, 1, 1, 0.68, PLANETEN[id].schichten[Number(w[5])][1], 0.3);

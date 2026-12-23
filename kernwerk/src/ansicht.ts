@@ -6,7 +6,7 @@ import { maleErze } from './erzbilder';
 import { Gelaende } from './gelaende';
 import { FARBEN as C, TAU, aufBand, dampf, dot, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
 import { FIGUREN, bildname, maleDrohne } from './gebaeudebilder';
-import { DEKO_ARTEN, DEKO_FORMEN, hatDeko, hatHaus, maleBelag, maleDeko, maleHaus, maleNachtlicht, maleSchatten } from './bilder3d';
+import { DEKO_ARTEN, DEKO_FORMEN, hatDeko, hatHaus, maleBelag, maleDeko, maleHaus, maleKrater, maleNachtlicht, maleSchatten } from './bilder3d';
 import { Trupp } from './roboter';
 import { maleFunken, maleSchwaden } from './schwaden';
 import type { Stift } from './figuren';
@@ -180,13 +180,16 @@ export class Ansicht {
       if (-vor < 1) for (const r of [0.6, 1.2]) this.wolken.push({ x: a, y: b, r, seit: performance.now() });
     }
     const heiss = klemme(1 + vor / 40), puls = 0.5 + 0.5 * Math.sin(uhr * 4);
-    x.fillStyle = 'rgba(24,10,30,.55)'; x.beginPath(); x.ellipse(a, b + 0.05, 0.95, 0.68, 0, 0, TAU); x.fill();
-    x.fillStyle = 'rgba(12,4,18,.6)'; x.beginPath(); x.ellipse(a, b + 0.1, 0.68, 0.46, 0, 0, TAU); x.fill();
-    for (const [u, v, r] of [[-0.3, 0.12, 0.2], [0.32, 0.16, 0.17], [0.02, -0.02, 0.3], [0.12, 0.3, 0.13]]) {
-      dot(x, a + u, b + v + 0.05, r, '#2a1c30'); dot(x, a + u, b + v, r, '#6b5a72'); dot(x, a + u - r * 0.25, b + v - r * 0.3, r * 0.5, '#9a86a3');
-      dot(x, a + u + r * 0.2, b + v + r * 0.15, r * 0.45, `rgba(255,150,60,${0.35 + 0.6 * heiss})`);
+    const gemalt = maleKrater(x, a, b, heiss * (0.8 + 0.2 * puls));
+    if (!gemalt) {
+      x.fillStyle = 'rgba(24,10,30,.55)'; x.beginPath(); x.ellipse(a, b + 0.05, 0.95, 0.68, 0, 0, TAU); x.fill();
+      x.fillStyle = 'rgba(12,4,18,.6)'; x.beginPath(); x.ellipse(a, b + 0.1, 0.68, 0.46, 0, 0, TAU); x.fill();
+      for (const [u, v, r] of [[-0.3, 0.12, 0.2], [0.32, 0.16, 0.17], [0.02, -0.02, 0.3], [0.12, 0.3, 0.13]]) {
+        dot(x, a + u, b + v + 0.05, r, '#2a1c30'); dot(x, a + u, b + v, r, '#6b5a72'); dot(x, a + u - r * 0.25, b + v - r * 0.3, r * 0.5, '#9a86a3');
+        dot(x, a + u + r * 0.2, b + v + r * 0.15, r * 0.45, `rgba(255,150,60,${0.35 + 0.6 * heiss})`);
+      }
     }
-    x.strokeStyle = `rgba(255,214,90,${0.45 + 0.5 * puls})`; x.lineWidth = 0.07; x.beginPath(); x.ellipse(a, b + 0.05, 1.05 + 0.1 * puls, 0.78 + 0.08 * puls, 0, 0, TAU); x.stroke();
+    x.strokeStyle = `rgba(255,214,90,${0.45 + 0.5 * puls})`; x.lineWidth = 0.07; x.beginPath(); x.ellipse(a, b + 0.05, 1.12 + 0.1 * puls, (gemalt ? 1.1 : 0.78) + 0.08 * puls, 0, 0, TAU); x.stroke();
   }
 
   male(x: Stift, dpr: number, b: Bild) {
@@ -402,7 +405,8 @@ export class Ansicht {
         y.globalAlpha = dunkel * 0.72;
         y.drawImage(this.schein, g.x + u - R, g.y + v + 0.25 - R, R * 2, R * 2);
       }
-      for (const [u, v, r] of this.trupp.lichter()) { y.globalAlpha = dunkel * 0.7; y.drawImage(this.schein, u - r, v - r, r * 2, r * 2); }
+      const krater = f.meteor && f.meteor.t > METEOR.flug ? [[f.meteor.x + 0.5, f.meteor.y + 0.5, 1.7]] : [];
+      for (const [u, v, r] of [...this.trupp.lichter(), ...krater]) { y.globalAlpha = dunkel * 0.7; y.drawImage(this.schein, u - r, v - r, r * 2, r * 2); }
       x.globalCompositeOperation = 'multiply';
       x.drawImage(c, ax, ay, b, h);
     }

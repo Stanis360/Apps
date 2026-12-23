@@ -178,9 +178,9 @@ body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
 #labor,#meldung,#back,#knoepfe button{background:linear-gradient(#faf3e5,#eee2cc)}#knoepfe [aria-pressed=true]{background:linear-gradient(#4a3d54,#2a2031)!important}
 #meldung{border:0;box-shadow:0 0 0 3px var(--gold),0 0 0 5px #2f2438,0 12px 30px #12081a90}
 #store h1{padding-bottom:8px;border-bottom:2px solid #d9421f}#power h2,#ziel h2{padding-bottom:5px;border-bottom:2px solid #d9421f;margin-bottom:7px}
-#store #extra{gap:4px 10px;margin-top:10px}#extra canvas{width:28px;height:28px;border-radius:6px;background:var(--mulde);box-shadow:inset 0 1px 3px #0009}#extra li{gap:5px}
+#store #extra{grid-template-columns:repeat(4,max-content);gap:4px 12px;margin-top:10px}#extra canvas{width:28px;height:28px;border-radius:6px;background:var(--mulde);box-shadow:inset 0 1px 3px #0009}#extra li{gap:5px}
 #bar{gap:6px;align-items:flex-start}#bar button{width:84px;padding:4px 3px 6px;border-radius:10px}#bar canvas{width:78px;height:70px;margin:0 auto 5px;border-radius:8px;background:var(--mulde);box-shadow:inset 0 2px 6px #000a,inset 0 -1px 0 #ffffff26,0 1px 0 #fff}
-#bar kbd{left:9px;top:7px;color:#fff;opacity:.9;z-index:1;text-shadow:0 1px 2px #000}#bar button:hover{background:#e2d4b9}#bar button[aria-pressed=true]{background:linear-gradient(#e9532d,#c23613);box-shadow:0 0 0 2px var(--gold)}
+#bar kbd{left:6px;top:7px;min-width:17px;padding:0 3px;border-radius:5px;background:#1d1626cc;color:#fff;opacity:1;z-index:1;text-align:center}#bar .zeichen kbd{background:none;color:inherit}#bar button:hover{background:#e2d4b9}#bar button[aria-pressed=true]{background:linear-gradient(#e9532d,#c23613);box-shadow:0 0 0 2px var(--gold)}
 #bar .zeichen{width:78px}#bar .zeichen kbd{color:inherit;text-shadow:none}#gruppen{gap:6px}#gruppen button{border-radius:7px}
 #info #iwahl .waren button,#iwahl .waren button{background:var(--mulde)}#info #iwahl .waren [aria-pressed=true]{background:var(--mulde);box-shadow:0 0 0 3px var(--red)}
 #port{box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}#goal{background:linear-gradient(#352a40e6,#1b1524e6);box-shadow:0 0 0 2px #2f2438,inset 0 1px 0 #fff2;border-radius:10px;top:226px}

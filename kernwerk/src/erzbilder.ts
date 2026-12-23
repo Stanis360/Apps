@@ -87,19 +87,9 @@ export function maleErze(k0: Karte, dicht = 88): HTMLCanvasElement {
     x.fillStyle = g; x.fillRect(a - 0.4, b - 0.4, 1.8, 1.8);
   }
   if (hatErze()) {
-    // Platten und heiße Spalten füllen ihr Feld genau. Ihr äußerer Rand bricht unregelmäßig ab.
+    // Platten und heiße Spalten füllen ihr Feld genau. Ihren Umriss formt eine Maske.
     const flaechig = (id === 'wueste' || id === 'lava') ? felder.filter(([, , e]) => e === 'eigen') : [];
-    for (const [a, b, e] of flaechig) maleErz(x, id, e, Math.floor(rnd() * 6), a, b);
-    x.globalCompositeOperation = 'destination-out';
-    x.fillStyle = '#000';
-    for (const [a, b, e] of flaechig) for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
-      if (k0.erz(a + dx, b + dy) === e) continue;
-      for (let i = 0; i <= 8; i++) {
-        const l = i / 8 - 0.5, r = 0.04 + rnd() ** 2 * 0.16, tief = 0.54 - rnd() * 0.03;
-        x.beginPath(); x.ellipse(a + 0.5 + dx * tief - dy * l, b + 0.5 + dy * tief + dx * l, r * (dx ? 1 : 1.3), r * (dx ? 1.3 : 1), 0, 0, TAU); x.fill();
-      }
-    }
-    x.globalCompositeOperation = 'source-over';
+    if (flaechig.length) maleFlaechen(x, k0, dicht, rnd);
     for (const [a, b, e] of felder) {
       if (flaechig.length && e === 'eigen') continue;
       // Alles andere liegt etwas durcheinander.
@@ -124,6 +114,51 @@ export function maleErze(k0: Karte, dicht = 88): HTMLCanvasElement {
     }
   }
   return bild;
+}
+
+/**
+ * Zusammenhängende Flächen mit gewachsenem Umriss: Die belegten Felder werden weichgezeichnet und
+ * verrauscht, und dort, wo der Wert groß genug ist, liegt Material. So bleibt kein Quadrat sichtbar.
+ */
+function maleFlaechen(x: Stift, k0: Karte, dicht: number, rnd: () => number) {
+  const D = 24, B = BREITE * D, H = HOEHE * D, lava = k0.id === 'lava';
+  const belegt = (a: number, b: number) => a >= 0 && b >= 0 && a < BREITE && b < HOEHE && k0.erz(a, b) === 'eigen';
+  const gitter = (n: number) => { const g = Float32Array.from({ length: (BREITE * n + 2) * (HOEHE * n + 2) }, rnd), w = BREITE * n + 2; return (u: number, v: number) => { const p = u * n, q = v * n, i = Math.floor(p), j = Math.floor(q), s = p - i, t = q - j, k = j * w + i; return mix(mix(g[k], g[k + 1], s), mix(g[k + w], g[k + w + 1], s), t) - 0.5; }; };
+  const grob = gitter(2), fein = gitter(6);
+  const leer = () => { const c = document.createElement('canvas'); c.width = B; c.height = H; return c; };
+  const maske = leer(), saum = leer(), mx = maske.getContext('2d')!, sx = saum.getContext('2d')!;
+  const m = mx.createImageData(B, H), s = sx.createImageData(B, H), stufe = (a: number, b: number, w: number) => { const t = Math.min(1, Math.max(0, (w - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let j = 0; j < H; j++) for (let i = 0; i < B; i++) {
+    const u = (i + 0.5) / D, v = (j + 0.5) / D, a = Math.floor(u), b = Math.floor(v);
+    let w = 0;
+    for (let q = b - 1; q <= b + 1; q++) for (let p = a - 1; p <= a + 1; p++) if (belegt(p, q)) {
+      // Anteil des Feldes unter einem Fenster von 1,3 Feldern Breite
+      const l = (c: number, f: number) => Math.max(0, Math.min(c + 0.65, f + 1) - Math.max(c - 0.65, f)) / 1.3;
+      w += l(u, p) * l(v, q);
+    }
+    if (!w) continue;
+    w += grob(u, v) * 0.22 + fein(u, v) * 0.16;
+    const k = (j * B + i) * 4;
+    m.data[k + 3] = 255 * stufe(0.4, 0.47, w);
+    // Rundherum verkohlter oder sandiger Boden, direkt an der Kante am dunkelsten
+    const r = stufe(0.05, 0.42, w);
+    s.data[k] = lava ? 24 : 70; s.data[k + 1] = lava ? 10 : 34; s.data[k + 2] = lava ? 14 : 22;
+    s.data[k + 3] = (lava ? 215 : 120) * r;
+  }
+  mx.putImageData(m, 0, 0); sx.putImageData(s, 0, 0);
+  const lage = document.createElement('canvas');
+  lage.width = BREITE * dicht; lage.height = HOEHE * dicht;
+  const y = lage.getContext('2d')!;
+  y.scale(dicht, dicht);
+  for (let b = 0; b < HOEHE; b++) for (let a = 0; a < BREITE; a++) {
+    let nah = false;
+    for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) nah ||= belegt(a + p, b + q);
+    if (nah) maleErz(y, k0.id, 'eigen', Math.floor(rnd() * 6), a, b);
+  }
+  y.globalCompositeOperation = 'destination-in';
+  y.drawImage(maske, 0, 0, BREITE, HOEHE);
+  x.drawImage(saum, 0, 0, BREITE, HOEHE);
+  x.drawImage(lage, 0, 0, BREITE, HOEHE);
 }
 
 /** Harter Fels zum Bauen: flache Platten mit Kanten und Rissen. */

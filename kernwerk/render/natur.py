@@ -791,3 +791,40 @@ def rover(r):
             o.parent = d
     d.location = (.5, -.5, 0)
     d.rotation_euler.z = -r * TAU / 16
+
+
+def meteor(heiss):
+    """Einschlag: aufgeworfener Rand, in der Mitte der zerbrochene Meteorit, glühend oder erkaltet. Mitte bei (1.5, 1.5)."""
+    rnd = random.Random('meteor')
+    erde = fels_mat('#4a3a44', '#2a1f2b')
+    # Unregelmäßiger Wall: Der Rand taucht an jeder Stelle anders in den Boden ab.
+    bm, N, R = bmesh.new(), 120, 34
+    def wall(a, q):
+        rau_ = noise.noise(Vector((cos(a) * 1.7, sin(a) * 1.7, 3.)))
+        fein = noise.fractal(Vector((cos(a) * q * 4, sin(a) * q * 4, 1.)), 1., 2., 4)
+        mitte = .86 + .16 * rau_
+        return .014 + .17 * math.exp(-((q - mitte) / .15) ** 2) * (1 + .5 * fein) + .02 * fein * min(1, q) - max(0, q - mitte) * .12
+    v = [[bm.verts.new((cos(TAU * i / N) * 1.4 * j / R, sin(TAU * i / N) * 1.4 * j / R, wall(TAU * i / N, 1.4 * j / R))) for i in range(N)] for j in range(1, R + 1)]
+    m0 = bm.verts.new((0, 0, .014))
+    for i in range(N):
+        bm.faces.new((m0, v[0][i], v[0][(i + 1) % N]))
+        for j in range(R - 1):
+            bm.faces.new((v[j][i], v[j + 1][i], v[j + 1][(i + 1) % N], v[j][(i + 1) % N]))
+    ort(_objekt(bm, erde, 0), 1.5, 1.5, 0)
+    for k in range(34):
+        a, q = rnd.uniform(0, TAU), rnd.gauss(1.0, .09)
+        brocken(1.5 + cos(a) * q, 1.5 + sin(a) * q, rnd.uniform(.04, .13), erde, rnd, tief=.1)
+    for k in range(16):
+        a, q = rnd.uniform(0, TAU), rnd.uniform(1.2, 1.42)
+        brocken(1.5 + cos(a) * q, 1.5 + sin(a) * q, rnd.uniform(.02, .05), erde, rnd)
+    stein = fels_mat('#6f6172', '#3b3040', None, None, '#ff7a22' if heiss else None)
+    for x, y, r in ((1.48, 1.42, .4), (1.12, 1.62, .22), (1.85, 1.68, .2), (1.6, 1.88, .15), (1.9, 1.3, .12), (1.18, 1.24, .1)):
+        brocken(x, y, r, stein, rnd, .85, 18, .04)
+    if heiss:
+        # Glühende Ritzen am Grund, je weiter außen, desto weniger
+        g = glut('#8f240c', 1.3, '#ff8a2a')
+        for k in range(15):
+            a, q = k * TAU / 15 + rnd.uniform(-.2, .2), rnd.uniform(.1, .5)
+            p = [(1.5 + cos(a) * q + cos(b) * rnd.uniform(.05, .14), 1.5 + sin(a) * q + sin(b) * rnd.uniform(.05, .14)) for b in [TAU * i / 7 for i in range(7)]]
+            prisma(p, .01, .035, g, 0)
+        licht(1.5, 1.5, .5, watt=14, r=.3)

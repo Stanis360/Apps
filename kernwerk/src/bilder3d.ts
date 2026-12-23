@@ -136,9 +136,13 @@ export type Hausname = Exclude<Typ, 'band'> | 'station_aus' | 'frachter_schiff' 
 
 /** Passt ein Gebäude mittig in ein Rechteck ein, etwa für Knöpfe. */
 export function maleSymbol(x: Stift, name: string, a: number, b: number, breit: number, hoch: number, t = 0.6, hoechstens = Infinity) {
-  const f = HAUS[name].r[0], w = f[2] / f[6], h = f[3] / f[6], z = Math.min(breit / w, hoch / h, hoechstens);
+  // Drehende Teile ragen oft über den Sockel hinaus und müssen mit ins Bild.
+  const r = HAUS[name].r, f = r.length > VORN ? [r[0], ...r.slice(VORN)] : [r[0]];
+  const l = Math.min(...f.map((q) => q[4])), o = Math.min(...f.map((q) => q[5]));
+  const w = Math.max(...f.map((q) => q[4] + q[2] / q[6])) - l, h = Math.max(...f.map((q) => q[5] + q[3] / q[6])) - o;
+  const z = Math.min(breit / w, hoch / h, hoechstens);
   x.save();
-  x.translate(a + (breit - w * z) / 2 - f[4] * z, b + (hoch - h * z) / 2 - f[5] * z);
+  x.translate(a + (breit - w * z) / 2 - l * z, b + (hoch - h * z) / 2 - o * z);
   x.scale(z, z);
   maleHaus(x, name, t);
   x.restore();
@@ -152,6 +156,17 @@ export function maleBelag(x: Stift, art: Belag, a: number, b: number) {
   const [hell, dunkel] = BELAG_ERSATZ[art];
   x.fillStyle = dunkel; x.fillRect(a, b, 1, 1);
   x.fillStyle = hell; x.fillRect(a + 0.03, b + 0.03, 0.94, 0.94);
+}
+
+/** Einschlagkrater, Mitte bei (a, b); heiss von 0 bis 1 blendet die Glut ein. */
+export function maleKrater(x: Stift, a: number, b: number, heiss: number): boolean {
+  if (!hatNatur('meteor', 'meteor_1')) return false;
+  const z = 0.8, alt = x.globalAlpha;
+  male(x, 'meteor', NATUR.meteor.meteor_0, dichte(x), a - 1.5 * z, b - 1.5 * z, z);
+  x.globalAlpha = alt * heiss;
+  if (heiss > 0.01) male(x, 'meteor', NATUR.meteor.meteor_1, dichte(x), a - 1.5 * z, b - 1.5 * z, z);
+  x.globalAlpha = alt;
+  return true;
 }
 
 export const hatRoboter = (): boolean => boegen.has('rover') && 'rover_00' in (NATUR.rover ?? {});
