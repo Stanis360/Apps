@@ -403,7 +403,7 @@ export class Renderer {
         if (Math.hypot(e.x - this.cam.x, e.y - this.cam.y) < 7) this.shake = 0.35;
       } else if (e.type === 'splat') this.burst(e.x, e.y, ['#d66ad0', '#8d3f9c'], 9, 0.9);
       else if (e.type === 'taxi') {
-        if (e.what === 'ram') { this.shake = Math.max(this.shake, 0.16); this.burst(e.x, e.y - 0.3, ['#ffd66e', '#ffffff', '#ffc531'], 14, 2.4); this.labels.push({ x: e.x, y: e.y - 1.2, text: ['Tuuut!', 'Platz da!', 'Vorsicht!', 'Hup hup!'][Math.floor(Math.random() * 4)], life: 0.9, color: '#ffe58a', size: 1.05 }); }
+        if (e.what === 'ram') { this.shake = Math.max(this.shake, 0.16); this.burst(e.x, e.y - 0.3, ['#ffd66e', '#ffffff', '#ffc531'], 14, 2.4); if (performance.now() - this.honked > 600) { this.honked = performance.now(); this.labels.push({ x: e.x, y: e.y - 1.2, text: ['Tuuut!', 'Platz da!', 'Vorsicht!', 'Hup hup!'][Math.floor(Math.random() * 4)], life: 0.9, color: '#ffe58a', size: 1.05 }); } }
         else if (e.what !== 'here') this.burst(e.x, e.y, ['#e8d6a8', '#ffc531', '#ffffff'], 26, 2);
       } else if (e.type === 'hurt') { this.hurtFlash = 0.35; this.shake = 0.2; }
       else if (e.type === 'boatDamaged') this.shake = 0.5;
@@ -544,6 +544,7 @@ export class Renderer {
 
   /** Auftritt eines Bosses: Die Kamera schaut zu ihm, stage zählt die Sekunden. */
   focus: { x: number; y: number } | null = null;
+  private honked = -9;
   stage = 0;
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
     this.watchSpeed(dt);
@@ -957,7 +958,7 @@ export class Renderer {
       }]);
     } else if (g.ride && !roll && air <= 0) {
       // Auf dem Krabbentaxi: Der Panzer trägt ihn, Staub fliegt hinterher.
-      const now = performance.now() / 1000, left = Math.max(0, (g.ride.until - time) / TAXI.seconds), hop = p.moving ? Math.abs(Math.sin(now * 11.4)) * 0.07 : 0;
+      const now = performance.now() / 1000, left = Math.min(1, Math.max(0, (g.ride.until - time) / TAXI.seconds)), hop = p.moving ? Math.abs(Math.sin(now * 11.4)) * 0.07 : 0;
       if (p.moving && !this.calm && Math.random() < dt * 26) this.burst(p.x - Math.cos(p.facing) * 0.6, p.y + 0.25, depthAt(g, w, p.x, p.y) > 0.05 ? ['#ffffff', '#cfeef2'] : ['#e8d6a8', '#cdb98a'], 2, 1);
       list.push([p.y, () => {
         drawTaxi(c, X(p.x), Y(p.y + 0.25), u, { facing: p.facing, moving: p.moving, time: now, left });

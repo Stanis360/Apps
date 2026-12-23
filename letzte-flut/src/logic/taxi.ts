@@ -11,6 +11,8 @@ export const TAXI = {
   /** Hoch auf dem Panzer tut alles nur halb so weh. */
   armor: 0.5,
 };
+/** Fahrt ohne Ende, für die Mission. */
+export const SHIFT = 1e9;
 export interface Ride { until: number; hits: number }
 
 export const taxiNear = (g: Game) => !!g.taxi && !g.ride && Math.hypot(g.taxi.x - g.player.x, g.taxi.y - g.player.y) < TAXI.reach;
@@ -49,6 +51,7 @@ export function drive(g: Game, radius: (c: Crab) => number, strike: (c: Crab, am
     if (c.hp <= 0 || c.leaving || g.time - (c.rammed ?? -9) < TAXI.again || Math.hypot(c.x - p.x, c.y - p.y) > TAXI.body + radius(c)) continue;
     c.rammed = g.time;
     r.hits++;
+    if (g.mission?.id === 'cab') g.mission.found++;
     g.bestRide = Math.max(g.bestRide ?? 0, r.hits);
     if (c.kind !== 'boss' && c.kind !== 'jelly') c.flung = { to: Math.atan2(c.y - p.y, c.x - p.x), until: g.time + TAXI.throwSeconds };
     strike(c, c.kind === 'boss' ? TAXI.boss : TAXI.damage);

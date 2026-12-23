@@ -177,7 +177,7 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
       const raider = !style.peace && boat && !boat.leak && g.crabs.filter((c) => !c.leaving && !c.guard && c.kind !== 'gold' && (distanceTo(boat, c.x, c.y) < 7 || (c.kind === 'frog' && Math.hypot(c.x - p.x, c.y - p.y) < 6)))
         .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       const bag = task === 'luggage' && g.objects.filter((o) => o.holds === 'luggage').sort((a, b) => Math.hypot(a.tx - p.x, a.ty - p.y) - Math.hypot(b.tx - p.x, b.ty - p.y))[0];
-      const prey = task === 'frogs' && g.crabs.filter((c) => !c.leaving).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      const prey = (task === 'frogs' || task === 'cab') && g.crabs.filter((c) => !c.leaving).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       // Trampolinpark: hinter den Springpilz stellen, der zwischen uns und dem nächsten Angreifer liegt.
       const guest = task === 'bounce' && g.crabs.filter((c) => !c.leaving && !c.flung).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       const cap = guest && g.objects.filter((o) => o.kind === 'bounce' && o.readyAt <= g.time + 1).map((o) => ({ x: o.tx + 0.5, y: o.ty + 0.5 })).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) + Math.hypot(a.x - guest.x, a.y - guest.y) - Math.hypot(b.x - p.x, b.y - p.y) - Math.hypot(b.x - guest.x, b.y - guest.y))[0];
@@ -231,6 +231,14 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
     if (slam) {
       update(g, w, { dx: p.x - slam.x || 1, dy: p.y - slam.y, swing: false, aim: null, dash: true }, dt);
       thinkAt = 0;
+      continue;
+    }
+    // Berufsverkehr: auf den nächsten zuhalten, der nicht eben erst umgerannt wurde.
+    const fare = task === 'cab' && g.ride && g.crabs.filter((c) => !c.leaving && c.hp > 0 && g.time - (c.rammed ?? -9) > 0.5 && depthAt(g, w, c.x, c.y) < 0.8).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+    if (fare && Math.hypot(fare.x - p.x, fare.y - p.y) < 6) {
+      update(g, w, { dx: fare.x - p.x, dy: fare.y - p.y, swing: false, aim: null }, dt);
+      thinkAt = 0;
+      if (p.health < 60) eat(g);
       continue;
     }
     const bomb = g.bombs.find((b) => Math.hypot(b.x - p.x, b.y - p.y) < 1.5);

@@ -1,3 +1,4 @@
+import { SHIFT } from './taxi';
 import { MAP, type BuildId, type Item, type ToolId } from './balance';
 import { towerOf } from './actions';
 import { clockAt, totalSeconds } from './clock';
@@ -8,7 +9,7 @@ import { mapChanged, newGame, type Game, type GameEvent, type LossCause, type Wo
 /** 0 leicht, 1 mittel, 2 schwer. */
 export type Level = 0 | 1 | 2;
 export const LEVELS: Level[] = [0, 1, 2];
-export type MissionId = 'light' | 'rush' | 'truce' | 'luggage' | 'frogs' | 'gems' | 'chiefs' | 'bounce' | 'bangs';
+export type MissionId = 'light' | 'rush' | 'truce' | 'luggage' | 'frogs' | 'gems' | 'chiefs' | 'bounce' | 'bangs' | 'cab';
 
 /** Laufende Mission. Steht im Spielstand. */
 export interface Mission {
@@ -16,7 +17,7 @@ export interface Mission {
   level: Level;
   /** Wie viele Koffer, Siege oder Obsidian nötig sind. 0, wenn nur das Ende der letzten Nacht zählt. */
   need: number;
-  /** Schon gefundene Koffer, besiegte Bosse, Flüge vom Springpilz oder Siege mit Knallnüssen. */
+  /** Schon gefundene Koffer, besiegte Bosse, Flüge vom Springpilz, Siege mit Knallnüssen oder Zusammenstöße mit dem Krabbentaxi. */
   found: number;
   def: IslandDef;
 }
@@ -59,6 +60,13 @@ export const MISSIONS: Plan[] = [
     def: (l) => ({
       seaLevels: [1, 2.6, 4.2, 5.4].slice(0, l === 2 ? 4 : 3), waves: [[6, 12], [12, 22], [10, 15, 20]][l], frogs: [[0, 0], [0, 0], [0, 0, 0]][l], brutes: [[0, 0], [0, 0], [0, 0, 0]][l],
       daySeconds: [70, 60, 50][l], nightSeconds: 60, chests: [], wreck: [],
+    }),
+  },
+  {
+    id: 'cab', island: 0, seed: 515, tools: [], plans: [], items: { berry: 10, meat: 2 }, need: [25, 45, 70],
+    def: (l) => ({
+      seaLevels: [1, 2.2, 3.4], waves: [[16, 22], [22, 32], [30, 42]][l], frogs: [[0, 0], [1, 3], [3, 5]][l], brutes: [[0, 1], [1, 3], [2, 5]][l], runners: [[3, 5], [5, 8], [7, 11]][l],
+      daySeconds: [22, 18, 15][l], nightSeconds: 65, chests: [], wreck: [],
     }),
   },
   {
@@ -111,6 +119,8 @@ export function startMission(id: MissionId, level: Level): { game: Game; world: 
   const run = newGame(plan.island, plan.seed, plan.plans, plan.tools, { mission: { id, level, need: plan.need?.[level] ?? 0, found: 0, def } });
   Object.assign(run.game.items, plan.items);
   if (id === 'light') buildTower(run.game, run.world);
+  // Der Dienstwagen steht die ganze Mission lang zur Verfügung.
+  if (id === 'cab') run.game.ride = { until: SHIFT, hits: 0 };
   return run;
 }
 
@@ -137,7 +147,7 @@ function buildTower(g: Game, w: World) {
 /** Wie weit das Ziel ist, für Anzeige und Wertung. */
 export function progress(g: Game): number {
   const m = g.mission!;
-  return m.id === 'luggage' || m.id === 'chiefs' || m.id === 'bounce' || m.id === 'bangs' ? m.found : m.id === 'frogs' ? g.kills : m.id === 'gems' ? g.items.obsidian : 0;
+  return m.id === 'luggage' || m.id === 'chiefs' || m.id === 'bounce' || m.id === 'bangs' || m.id === 'cab' ? m.found : m.id === 'frogs' ? g.kills : m.id === 'gems' ? g.items.obsidian : 0;
 }
 
 /** Läuft am Ende jedes Zeitschritts: Ist die Mission geschafft oder verloren? */

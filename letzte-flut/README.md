@@ -90,13 +90,14 @@ Wird nach dem Ende der Geschichte im Menü freigeschaltet und hat einen eigenen 
 
 ## Missionen
 
-Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die drei am Strand also sofort. Die beiden auf der Pilzinsel gibt es nach dem Ende der Geschichte.
+Zehn kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die vier am Strand also sofort. Die beiden auf der Pilzinsel gibt es nach dem Ende der Geschichte.
 
 | Mission | Insel | Ziel |
 |---|---|---|
 | Nachtschicht im Leuchtturm | Strand | den Turm drei Nächte halten |
 | Sofortabreise | Strand | ein Boot bauen, bevor die erste Flut alles verschluckt |
 | Bitte nicht hauen | Strand | überleben, ohne einen Angreifer zu besiegen |
+| Berufsverkehr | Strand | mit dem Krabbentaxi Angreifer umrennen |
 | Verlorenes Gepäck | Dschungel | Koffer finden, bevor das Meer sie holt |
 | Froschkonzert | Dschungel | eine Zahl Angreifer besiegen |
 | Beschwerdestelle | Vulkan | drei Bosse in drei Nächten besiegen |

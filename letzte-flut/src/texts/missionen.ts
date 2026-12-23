@@ -53,6 +53,14 @@ export const MISSION: Record<MissionId, { name: string; goal: (need: number, nig
     won: 'Der Souvenirladen ist wieder voll. Jeder Stein kostet dort 4,99.',
     letter: { from: 'chef', title: 'Kleiner Gefallen', text: 'Der Souvenirladen braucht Nachschub, und Obsidian ist gerade im Angebot. Es fällt quasi vom Himmel. Bitte nicht mit dem Kopf fangen.', sign: 'Der Chef, streng vertraulich' },
   },
+  cab: {
+    name: 'Berufsverkehr',
+    goal: (need, nights) => `Renne mit dem Krabbentaxi in ${nights} Nächten ${need} Mal Angreifer um.`,
+    hud: (n, need) => `Umgerannt: ${Math.min(n, need)} von ${need}`,
+    tip: 'Du sitzt die ganze Zeit im Taxi. Fahr mitten durch, wende und fahr gleich noch einmal durch.',
+    won: 'Schicht vorbei. Beschwerden gab es keine, zumindest keine verständlichen.',
+    letter: { from: 'buero', title: 'Aushilfe gesucht: Taxifahrer', text: 'Unser Fahrer hat sich krankgemeldet, das Taxi nicht. Bitte übernehmen Sie die Nachtschicht. Die Vorfahrt ist einfach geregelt: Sie haben sie.', sign: TEAM },
+  },
   bounce: {
     name: 'Trampolinpark',
     goal: (need, nights) => `Lass Angreifer in ${nights} Nächten ${need} Mal von Springpilzen fliegen.`,
