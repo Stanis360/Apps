@@ -95,6 +95,6 @@ def kapitel(Kapitel):
         """, "erster_umlauf", [("minecraft:nether_star", 8), 2000], "probe", "miniplanet:star_cradle")
     q("ende6", "Himmelszüchter", 25, -1, [("haken", "Ich habe mir den Himmel angesehen")], """
         Am Anfang war da ein bisschen Erde und ein einziger Baum. Jetzt kreist über deiner Insel ein Sonnensystem.
-        Danke fürs Spielen. Der Baum trägt weiter, der Sturm hört nicht auf, und Platz für mehr Planeten ist immer.
+        Danke fürs Spielen. Der Baum trägt weiter, der Strom hört nicht auf, und Platz für mehr Planeten ist immer.
         """, "erster_umlauf", [("minecraft:firework_rocket", 64), ("minecraft:dragon_egg", 1), 5000], "ziel", "minecraft:spyglass")
     return k

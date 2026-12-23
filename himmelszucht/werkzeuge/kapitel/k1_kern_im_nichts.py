@@ -37,7 +37,7 @@ def kapitel(Kapitel):
         Ab jetzt brennt dein Ofen ohne Holz.
         """, "roh1", [("minecraft:ladder", 16), 20], "haupt")
     q("kupfer", "Das erste Metall", 16, 0, [("minecraft:raw_copper", 16)], """
-        Ein ganzer Haufen davon geht später in Kabel, Masten und Kessel.
+        Ein ganzer Haufen davon geht später in Kabel und Maschinen.
         """, "kohle", [("minecraft:coal", 16), 20], "haupt")
     q("eisen", "Eisenzeit", 18, 0, [("minecraft:raw_iron", 12)], """
         Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke sind genau zwölf Eisen mit etwas Rest.
