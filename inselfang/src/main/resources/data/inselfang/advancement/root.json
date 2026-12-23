@@ -1,0 +1,29 @@
+{
+  "display": {
+    "icon": {
+      "id": "inselfang:winch"
+    },
+    "title": {
+      "translate": "advancement.inselfang.root"
+    },
+    "description": {
+      "translate": "advancement.inselfang.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/light_blue_concrete_powder.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "inselfang:winch"
+          }
+        ]
+      }
+    }
+  }
+}

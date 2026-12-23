@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WBW",
+    "QDQ",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "item": "inselfang:world_core"
+    },
+    "B": {
+      "tag": "c:rods/blaze"
+    },
+    "Q": {
+      "item": "minecraft:ancient_debris"
+    },
+    "D": {
+      "item": "inselfang:drum_tier_4"
+    }
+  },
+  "result": {
+    "id": "inselfang:drum_tier_5",
+    "count": 1
+  }
+}

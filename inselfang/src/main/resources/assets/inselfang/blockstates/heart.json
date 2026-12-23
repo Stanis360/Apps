@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "claimed=false": {
+      "model": "inselfang:block/heart"
+    },
+    "claimed=true": {
+      "model": "inselfang:block/heart_claimed"
+    }
+  }
+}

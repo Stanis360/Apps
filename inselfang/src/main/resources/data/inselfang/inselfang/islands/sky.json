@@ -1,0 +1,66 @@
+{
+  "yields": [
+    {
+      "items": [
+        "inselfang:sky_crystal"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "inselfang:cloud"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:phantom_membrane"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:feather"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "inselfang:shard"
+      ],
+      "weight": 0.8
+    },
+    {
+      "items": [
+        "minecraft:wind_charge"
+      ],
+      "weight": 1.5
+    },
+    {
+      "items": [
+        "minecraft:breeze_rod"
+      ],
+      "weight": 0.4,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:amethyst_block"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:white_wool"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:experience_bottle"
+      ],
+      "weight": 0.6,
+      "level": 3
+    }
+  ]
+}

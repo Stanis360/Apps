@@ -1,0 +1,56 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:sculk"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:cobbled_deepslate"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:redstone"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:experience_bottle"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:diamond"
+      ],
+      "weight": 0.02,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:echo_shard"
+      ],
+      "weight": 0.15,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:sculk_catalyst"
+      ],
+      "weight": 0.15,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:sculk_shrieker"
+      ],
+      "weight": 0.1,
+      "level": 4
+    }
+  ]
+}

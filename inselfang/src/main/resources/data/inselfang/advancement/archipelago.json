@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "inselfang:lens"
+    },
+    "title": {
+      "translate": "advancement.inselfang.archipelago"
+    },
+    "description": {
+      "translate": "advancement.inselfang.archipelago.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "inselfang:claimed"
+}
