@@ -347,6 +347,8 @@ function nassStoff(w: Umwelt, id: PlanetId, hoehenbild: DataTexture, glut: { val
     fragmentKopf: `const float REIHEN = ${dicht.toFixed(1)}; ` + 'varying vec2 vKarte; uniform sampler2D tH, tW, tG, tR; uniform vec3 uFlach, uTief, uSaum, uLuft, uOben; uniform float uGlut, uWelle; float tiefe, scholle = 0.; vec3 leucht = vec3(0.);' + (nano ? WABEN : ''),
     farbe: `{
       vec2 k = vKarte; tiefe = ${PEGEL.toFixed(2)} - texture2D(tH, vec2((k.x * REIHEN + .5) / (${BREITE}. * REIHEN), ((k.y - ${NORD}.) * REIHEN + .5) / (${HOEHE}. * REIHEN + 1.))).r - max(0., max(${NORD}. - k.y, k.y - ${SUED}.)) * .22;
+      // Ein unruhiger Rand verdeckt, dass das Ufer aus Feldern besteht.
+      tiefe -= max(0., (texture2D(tR, k * .11).r - .36) * .42 + (texture2D(tR, k * .43).g - .5) * .16) * ${lava ? '.6' : '1.'};
       if (tiefe < -.03) discard;
       float r = texture2D(tR, k * .05 + vec2(uUhr * .004, 0.)).g, t = clamp(tiefe / .75, 0., 1.);
       ${lava ? `vec2 q = k / 10. + (texture2D(tR, k * .02 + uUhr * .0025).rg - .5) * .22; vec3 g = texture2D(tG, q + vec2(uUhr * .006, uUhr * .003)).rgb, g2 = texture2D(tG, q * 1.7 + vec2(-uUhr * .004, uUhr * .007) + .4).rgb;
