@@ -318,9 +318,11 @@ export class Ansicht {
   private untergrund(x: Stift, dpr: number, uhr: number) {
     const { f, kamera: k } = this;
     if (this.gelaende && !this.gelaende.ok) this.gelaende = Gelaende.lade(f.karte);
+    // Kann den Boden abschalten, wenn der Rechner zu langsam ist; deshalb zuerst.
+    const fein = this.gelaende ? this.guete() : 1;
     if (this.gelaende) {
       // Bei sehr feinen Bildschirmen reicht für den weichen Boden etwas weniger Auflösung.
-      const d = Math.min(dpr, 1.5) * this.guete(), bild = this.gelaende.male({ x: k.x, y: k.y, jeFeld: FELD * k.zoom * d, breite: Math.round(innerWidth * d), hoehe: Math.round(innerHeight * d) }, this.ruhig ? 0 : uhr, f.wegBreite, f.licht, [-this.sonne, -0.62, 1.05]);
+      const d = Math.min(dpr, 1.5) * fein, bild = this.gelaende.male({ x: k.x, y: k.y, jeFeld: FELD * k.zoom * d, breite: Math.round(innerWidth * d), hoehe: Math.round(innerHeight * d) }, this.ruhig ? 0 : uhr, f.wegBreite, f.licht, [-this.sonne, -0.62, 1.05]);
       const b = innerWidth / FELD / k.zoom, h = innerHeight / FELD / k.zoom;
       x.drawImage(bild, k.x - b / 2, k.y - h / 2, b, h);
     } else {
@@ -333,8 +335,9 @@ export class Ansicht {
 
   /** Dunkle Fuge rund um jedes Gebäude und ein Schatten, der mit der Sonne wandert. */
   private schatten(x: Stift, haeuser: Gebaeude[]) {
-    for (const [r, a] of [[0.2, 0.05], [0.14, 0.06], [0.09, 0.07], [0.04, 0.1]]) {
-      x.fillStyle = `rgba(20,8,34,${a})`;
+    for (let i = 0; i < 9; i++) {
+      const r = 0.24 * (1 - i / 9) ** 1.4 + 0.01;
+      x.fillStyle = `rgba(20,8,34,${0.018 + i * 0.004})`;
       x.beginPath();
       for (const g of haeuser) {
         const s = GEBAEUDE[g.typ].groesse;
