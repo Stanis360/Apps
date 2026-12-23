@@ -14,6 +14,8 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   sling: { name: 'Steinschlag', text: `Besiege auf einer Insel ${GOALS.sling} Angreifer mit der Schleuder.` },
   traps: { name: 'Bitte nicht drauftreten', text: `Besiege auf einer Insel ${GOALS.traps} Angreifer mit Stachelfallen.` },
   bombs: { name: 'Hot-Stone-Massage', text: `Lass den Vulkan auf einer Insel ${GOALS.bombs} Angreifer erschlagen.` },
+  kevin: { name: 'Vogel im Dienst', text: 'Zähme Kevin, die Möwe.' },
+  bignut: { name: 'Nussknacker', text: `Triff mit einer einzigen Knallnuss ${GOALS.nut} Angreifer.` },
   express: { name: 'Expressabreise', text: `Entkomme vom Strand in höchstens ${Math.floor(GOALS.express / 60)}:${String(GOALS.express % 60).padStart(2, '0')} Minuten.` },
   nights: { name: 'Stammgast', text: `Überstehe ${GOALS.nights} Nächte in einem Endlos-Urlaub.` },
   boss: { name: 'Beschwerde beim Chef', text: 'Besiege einen Boss.' },

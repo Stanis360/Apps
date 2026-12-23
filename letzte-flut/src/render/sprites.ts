@@ -428,6 +428,15 @@ export function traderSprite(sold: boolean): Sprite {
 const box3 = (c: Ctx, x: number, y: number, col: string) => { c.fillStyle = col; c.fillRect(x - 4, y - 4, 8, 9); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - 4, y - 4, 8, 2.4); c.fillStyle = '#fff3d6'; c.fillRect(x - 1, y - 4, 2, 9); };
 
 /** Das gesunkene Kreuzfahrtschiff MS Ebbe & Flott: Der Bug ragt noch aus dem Wasser. Die Wasserlinie liegt bei y = 0. */
+/** Delfin im Sprung, Nase nach rechts. Auf der Pilzinsel leuchtet er. */
+export const dolphinSprite = (lit: boolean) => sprite(`delfin${lit}`, 64, 44, 32, 24, (c) => {
+  const [dark, mid, light] = lit ? ['#3b56c4', '#6f9bff', '#c9f4ff'] : ['#35566e', '#54809c', '#d5e6ec'];
+  poly(c, [-24, 1, -31, -7, -29, 1, -31, 9, -23, 4], dark);
+  c.beginPath(); c.moveTo(-25, 2); c.quadraticCurveTo(-8, -14, 14, -7); c.quadraticCurveTo(22, -5, 28, 0); c.quadraticCurveTo(22, 2, 17, 3); c.quadraticCurveTo(0, 9, -25, 3); c.closePath(); c.fillStyle = mid; c.fill();
+  c.beginPath(); c.moveTo(-14, 4); c.quadraticCurveTo(4, 1, 19, -0.4); c.lineTo(27, 0.4); c.quadraticCurveTo(20, 2.6, 16, 3.4); c.quadraticCurveTo(0, 9, -14, 4); c.fillStyle = light; c.fill();
+  poly(c, [-4, -8, -9, -17, 4, -9], dark); poly(c, [4, 3, -2, 12, 10, 4], dark);
+  oval(c, 17, -3.6, 1.2, 1.4, '#16222c');
+}, true);
 export function linerSprite(): Sprite {
   return sprite('liner', 330, 250, 165, 190, (c) => {
     c.save();

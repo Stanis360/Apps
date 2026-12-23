@@ -164,7 +164,7 @@ const PALETTE: Record<IslandDef['look'], Palette> = {
     cliff: '#7a5b3c', shallow: '#4fb89a', deep: '#0e5361', steps: [1.7, 3.95, 8.3], ember: 0,
   },
   glow: {
-    sandA: '#cdbfd6', sandB: '#b3a3c4', grassA: '#2f7a78', grassB: '#58a08c', forestA: '#36406f', forestB: '#4b5a8a', rockA: '#5a5480', rockB: '#7d76a0',
+    sandA: '#cdbfd6', sandB: '#b3a3c4', grassA: '#2f7a78', grassB: '#58a08c', forestA: '#4d5a92', forestB: '#6877ad', rockA: '#5a5480', rockB: '#7d76a0',
     cliff: '#5b4a76', shallow: '#4fd6d0', deep: '#152f6a', steps: [1.8, 4.6, 8], ember: 0,
   },
   volcano: {

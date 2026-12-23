@@ -302,8 +302,8 @@ export class Hud {
       }
     }
     // Verstärken steht dort, wo E nichts Dringenderes zu tun hat.
-    const up = !text && upgradable(g);
-    if (up) { key = 'V'; bad = !up.ready; text = `${PROMPT.upgrade} (${list(up.cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})`; }
+    const up = text ? null : upgradable(g);
+    if (up?.ready) { key = 'V'; text = `${PROMPT.upgrade} (${list(up.cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})`; }
     el.hidden = !text;
     const now = key + text + bad;
     if (el.dataset.now === now) return;

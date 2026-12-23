@@ -542,15 +542,18 @@ function landNuts(g: Game, out: GameEvent[]) {
   for (const n of g.nuts) {
     if (g.time < n.at) continue;
     out.push({ type: 'bang', x: n.x, y: n.y });
+    let struck = 0;
     for (const c of g.crabs) {
       const d = Math.hypot(c.x - n.x, c.y - n.y);
       if (c.hp <= 0 || d > NUT.radius + bodyOf(c.kind).radius) continue;
+      struck++;
       if (c.kind === 'hermit' && !c.cracked) crack(c, out);
       const amount = c.kind === 'boss' ? NUT.boss : NUT.damage;
       damageCrab(g, c, amount, out);
       out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount });
       if (c.kind !== 'boss' && c.kind !== 'gold') c.flung = { to: Math.atan2(c.y - n.y, c.x - n.x), until: g.time + NUT.throwSeconds };
     }
+    g.bestNut = Math.max(g.bestNut ?? 0, struck);
   }
   g.nuts = g.nuts.filter((n) => g.time < n.at);
 }

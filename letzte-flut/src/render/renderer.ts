@@ -2,7 +2,7 @@ import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLA
 import { GULL } from '../logic/gull';
 import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
-import { dashing, depthAt, hop, maxHp } from '../logic/sim';
+import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks } from '../logic/islands';
 import type { CreatureKind, Game, GameEvent, World } from '../logic/state';
@@ -10,7 +10,7 @@ import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
 import { makeDecor, type Decor } from './decor';
-import { bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -72,6 +72,7 @@ export class Renderer {
     this.decor = makeDecor(world.island);
     this.glows = world.island.def.look === 'glow';
     this.sprung.clear();
+    this.steps = [];
     this.bits = [];
     this.labels = [];
     this.scorch = [];
@@ -101,6 +102,48 @@ export class Renderer {
     }
     return null;
   }
+  /** Fußspuren im Sand, verblassen nach ein paar Sekunden. */
+  private steps: { x: number; y: number; a: number; life: number }[] = [];
+  private lastStep = { x: 0, y: 0, side: 1 };
+  private drawSteps(g: Game, sea: number, dt: number, sand: number, X: (x: number) => number, Y: (y: number) => number) {
+    const p = g.player, h = this.heightOf(p.x, p.y), last = this.lastStep, gone = Math.hypot(p.x - last.x, p.y - last.y);
+    if (gone > 0.42) {
+      const a = Math.atan2(p.y - last.y, p.x - last.x), side = -last.side;
+      if (gone < 1.2 && h > sea + 0.05 && h < sand && !bouncing(g)) this.steps.push({ x: p.x + Math.cos(a + 1.57) * 0.11 * side, y: p.y + 0.18 + Math.sin(a + 1.57) * 0.09 * side, a, life: 7 });
+      this.lastStep = { x: p.x, y: p.y, side };
+    }
+    const c = this.c, u = this.unit;
+    this.steps = this.steps.filter((s) => (s.life -= dt) > 0 && this.heightOf(s.x, s.y) > sea);
+    for (const s of this.steps) { c.fillStyle = `rgba(70,46,30,${Math.min(0.3, s.life * 0.08)})`; c.beginPath(); c.ellipse(X(s.x), Y(s.y), u * 0.1, u * 0.055, s.a, 0, 7); c.fill(); }
+  }
+
+  private leap = -1;
+  /** Alle paar Sekunden springt irgendwo im tiefen Wasser ein Delfin. */
+  private drawDolphin(lit: boolean, sea: number, view: { x0: number; y0: number; x1: number; y1: number }, X: (x: number) => number, Y: (y: number) => number) {
+    if (this.calm) return;
+    const c = this.c, u = this.unit, now = performance.now() / 1000, turn = Math.floor(now / 6), t = (now - turn * 6) / 1.3;
+    if (t > 1.25) return;
+    const roll = (n: number) => { const v = Math.sin(turn * 12.9898 + n * 78.233) * 43758.5453; return v - Math.floor(v); };
+    const dir = roll(3) > 0.5 ? 1 : -1;
+    // Ein paar Stellen probieren, bis eine im tiefen Wasser liegt.
+    for (let i = 0; i < 6; i++) {
+      const x0 = view.x0 + 3 + roll(i) * (view.x1 - view.x0 - 6), y = view.y0 + 2 + roll(i + 9) * (view.y1 - view.y0 - 3);
+      if ([-1.6, 0, 1.6].some((d) => this.heightOf(x0 + d, y) > sea - 2) || (this.liner && Math.hypot(this.liner.x - x0, this.liner.y - y) < 6.5)) continue;
+      const span = 1.7, at = Math.min(1, t), x = x0 + dir * (at * 2 - 1) * span, up = Math.sin(at * Math.PI) * 1.35;
+      for (const [end, from] of [[x0 - dir * span, 0], [x0 + dir * span, 0.9]] as const) {
+        const w = (t - from) / 0.4;
+        if (w > 0 && w < 1) { c.strokeStyle = `rgba(234,252,244,${0.8 * (1 - w)})`; c.lineWidth = u * 0.06; for (const k of [0.4, 0.75]) { c.beginPath(); c.ellipse(X(end), Y(y), u * (k + w * 0.6), u * (k + w * 0.6) * 0.4, 0, 0, 7); c.stroke(); } }
+      }
+      if (this.leap !== turn) { this.leap = turn; this.burst(x0 - dir * span, y, ['#ffffff', '#cfeef2'], 9, 1.2); }
+      if (t >= 1) return;
+      const s = dolphinSprite(lit), k = (u / 32) * 1.1, slope = -Math.cos(at * Math.PI) * 0.85;
+      c.fillStyle = 'rgba(8,40,60,.25)'; c.beginPath(); c.ellipse(X(x), Y(y), u * 0.7, u * 0.18, 0, 0, 7); c.fill();
+      c.save(); c.beginPath(); c.rect(X(x) - u * 2, Y(y) - u * 4, u * 4, u * 4); c.clip();
+      c.translate(X(x), Y(y - up + 0.25)); c.scale(dir, 1); c.rotate(slope); c.drawImage(s.image, -s.ax * k, -s.ay * k, s.w * k, s.h * k); c.restore();
+      return;
+    }
+  }
+
   private drawLiner(X: (x: number) => number, Y: (y: number) => number, sea: number) {
     const q = this.liner, c = this.c, u = this.unit;
     if (!q) return;
@@ -330,6 +373,8 @@ export class Renderer {
       for (const r of boss ? [from, out] : [out]) { c.beginPath(); c.ellipse(X(k.x), Y(k.y), r, r * (boss ? 1 : 0.9), 0, 0, 7); c.stroke(); }
     }
 
+    this.drawSteps(g, sea, dt, def.look === 'beach' ? 2 : 1.8, X, Y);
+    if (def.look !== 'volcano') this.drawDolphin(def.look === 'glow', sea, view, X, Y);
     this.drawLiner(X, Y, sea);
     const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
     const list: [number, () => void][] = [], casts: ((q: CanvasRenderingContext2D, k: number) => void)[] = [];
@@ -546,7 +591,7 @@ export class Renderer {
     this.flash = Math.max(0, this.flash - dt * 4);
     if (this.flash > 0 && !this.calm) { c.fillStyle = `rgba(214,226,255,${this.flash * 0.3})`; c.fillRect(0, 0, W, H); }
     if (!wet) this.drawFireflies(def.look, clock.night ? Math.min(1, clock.progress * 5, (1 - clock.progress) * 6) : 0, sea, view, X, Y);
-    this.drawGlow(g, X, Y, time);
+    this.drawGlow(g, clock.night, X, Y, time);
     this.drawLabels(dt, X, Y);
     this.drawPointers(g, X, Y);
     if (!this.vignette) {
@@ -783,14 +828,14 @@ export class Renderer {
     }
   }
 
-  private drawGlow(g: Game, X: (x: number) => number, Y: (y: number) => number, time: number) {
+  private drawGlow(g: Game, dark: boolean, X: (x: number) => number, Y: (y: number) => number, time: number) {
     const c = this.c;
     c.globalCompositeOperation = 'lighter';
     for (const b of g.buildings) {
       if (b.kind !== 'fire' || b.out) continue;
       const r = this.unit * (b.strong ? 4 : 3) * (1 + Math.sin(time * 9 + b.id) * 0.04), x = X(b.tx + 0.5), y = Y(b.ty + 0.4);
       const grad = c.createRadialGradient(x, y, 0, x, y, r);
-      grad.addColorStop(0, `rgba(${FLAME[this.look.fire].glow},.28)`);
+      grad.addColorStop(0, `rgba(${FLAME[this.look.fire].glow},${dark ? 0.28 : 0.09})`);
       grad.addColorStop(1, `rgba(${FLAME[this.look.fire].glow},0)`);
       c.fillStyle = grad;
       c.fillRect(x - r, y - r, r * 2, r * 2);

@@ -95,6 +95,8 @@ export interface Game {
   /** Geworfene Knallnüsse im Flug: von wo, wohin und wann sie platzen. */
   nuts?: { id: number; fx: number; fy: number; x: number; y: number; at: number }[];
   nutAt?: number;
+  /** Meiste Angreifer, die eine einzige Knallnuss getroffen hat. */
+  bestNut?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
   spawned: number;
   kills: number;

@@ -19,7 +19,7 @@ const JUNGLE: [number, RGB][] = [
 ];
 const GLOW: [number, RGB][] = [
   [-6, [44, 66, 104]], [0.2, [112, 112, 146]], [1, [178, 164, 192]], [1.7, [204, 190, 214]], [1.95, [84, 136, 136]],
-  [2.6, [62, 128, 122]], [4.4, [54, 116, 116]], [4.8, [66, 88, 130]], [7.8, [60, 72, 118]], [8.2, [96, 90, 132]], [11, [126, 118, 160]],
+  [2.6, [62, 128, 122]], [4.4, [54, 116, 116]], [4.8, [86, 102, 156]], [7.8, [82, 94, 148]], [8.2, [96, 90, 132]], [11, [126, 118, 160]],
 ];
 const VOLCANO: [number, RGB][] = [
   [-6, [48, 60, 70]], [0.2, [72, 70, 74]], [1, [96, 88, 88]], [1.8, [112, 102, 98]], [2.1, [104, 98, 78]],
@@ -36,7 +36,7 @@ export function fineHeights(island: Island): FineHeights {
   for (let y = 0; y < FN; y++) for (let x = 0; x < FN; x++) {
     const h = heightAt(island.heights, (x + 0.5) / FINE, (y + 0.5) / FINE), edge = Math.min(x, y, FN - 1 - x, FN - 1 - y) / FINE;
     // Zum Kartenrand hin gleichmäßig tief, sonst sieht man dort eine Kante im Wasser.
-    fine[y * FN + x] = h < 0 && edge < 9 ? -6 + (h + 6) * (edge / 9) : h;
+    fine[y * FN + x] = h < 0 && edge < 9 ? h - (h + 6) * (1 - edge / 9) * Math.min(1, -h / 2.5) : h;
   }
   return fine;
 }

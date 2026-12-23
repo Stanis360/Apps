@@ -29,19 +29,21 @@ interface Moment {
 }
 export interface Achievement { id: string; tier: Tier; skin?: { [S in Slot]: [S, Look[S]] }[Slot]; done: (m: Moment) => boolean }
 
-export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
+export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, nut: 5, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
 
 /** Reihenfolge ist die Reihenfolge der Anzeige. */
 export const ACHIEVEMENTS: Achievement[] = [
   { id: 'escape', tier: 'leicht', skin: ['sail', 'towel'], done: ({ p }) => p.escapes > 0 },
   { id: 'meat', tier: 'leicht', done: ({ g }) => g.log.meat >= GOALS.meat },
   { id: 'chests', tier: 'leicht', done: ({ g }) => !g.mission && g.log.chests >= defOf(g).chests.length },
+  { id: 'kevin', tier: 'leicht', done: ({ g }) => !!g.gull?.tame },
   { id: 'mission', tier: 'leicht', skin: ['wear', 'page'], done: ({ p }) => Object.values(p.missions).some((n) => n > 0) },
   { id: 'story', tier: 'mittel', skin: ['hat', 'captain'], done: ({ p }) => p.finished > 0 },
   { id: 'endings', tier: 'mittel', skin: ['sail', 'star'], done: ({ p }) => p.endings.length === 2 },
   { id: 'sling', tier: 'mittel', skin: ['hat', 'frog'], done: ({ g }) => g.log.sling >= GOALS.sling },
   { id: 'traps', tier: 'mittel', skin: ['fire', 'green'], done: ({ g }) => g.log.traps >= GOALS.traps },
   { id: 'bombs', tier: 'mittel', done: ({ g }) => g.log.bombs >= GOALS.bombs },
+  { id: 'bignut', tier: 'mittel', done: ({ g }) => (g.bestNut ?? 0) >= GOALS.nut },
   { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && playedSeconds(g) <= GOALS.express },
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },
   { id: 'allmissions', tier: 'mittel', skin: ['hat', 'light'], done: ({ p }) => MISSIONS.every((m) => (p.missions[m.id] ?? 0) > 0) },
