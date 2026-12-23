@@ -234,7 +234,7 @@ export class Ansicht {
     const anders = stand !== this.stand;
     if (anders) { this.stand = stand; this.neuerStand(); }
     this.legeNatur(stand);
-    const auge = v.copy(k.kam.position).normalize().clone(), hoch = k.kam.position.length(), rand = RADIUS / hoch, fein = k.d < 46 && this.buehne.guete !== 'niedrig' || k.d < 22;
+    const auge = v.copy(k.kam.position).normalize().clone(), hoch = k.kam.position.length(), rand = RADIUS / hoch, fein = k.d < 46 - Math.min(18, f.gebaeude.length / 30) && this.buehne.guete !== 'niedrig' || k.d < 22;
     const horizont = Math.cos(Math.acos(klemme(rand)) + 0.09);
     for (const g of f.gebaeude) {
       const m = this.merker.get(g)!;

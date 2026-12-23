@@ -177,12 +177,12 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
         b.stab([x, 0.26, z], [x + 0.02, 0.26 + h * 0.6, z], 0.022, 'holzS', 0.014, 6);
         for (let k = 0; k < 4; k++) b.stein(x + Math.cos(k * 2.1) * 0.07 * +(k > 0), 0.26 + h * (0.68 + (k % 3) * 0.13), z + Math.sin(k * 2.1) * 0.07 * +(k > 0), 0.115, laub[i], k, 0.9, 0.18);
       }
-      if (b.fein) for (let k = 0; k < 26; k++) { const a = k * 2.4, r = 1.02 + (k % 3) * 0.06; if (Math.abs(Math.cos(a) * r) < 0.2 && Math.sin(a) > 0) continue; b.kugel(Math.cos(a) * r, 0.29, Math.sin(a) * r, 0.035, k % 4 ? wiese : ([['#ff8fb0', 0.7, 0], ['#ffd45e', 0.7, 0], ['#d9a0ff', 0.7, 0]] as Farbe[])[k % 3]); }
+      if (b.fein) for (let k = 0; k < 26; k++) { const a = k * 2.4, r = 1.02 + (k % 3) * 0.06; if (Math.abs(Math.cos(a) * r) < 0.2 && Math.sin(a) > 0) continue; b.stein(Math.cos(a) * r, 0.3, Math.sin(a) * r, 0.04, k % 4 ? wiese : ([['#ff8fb0', 0.7, 0], ['#ffd45e', 0.7, 0], ['#d9a0ff', 0.7, 0]] as Farbe[])[k % 3], k, 1, 0.1, 0); }
       b.stab([0, 0.27, 0], [0, 0.72, 0], 0.016, 'dunkel').kugel(0, 0.76, 0, 0.06, 'lampe').kasten(0, 0.27, 0.16, 0.16, 0.06, 0.06, 'holzS', { k: 0 });
       // Rippen, Kranz und Schleuse
       b.drinnen = false;
       const R = 1.22, H = 1.32;
-      for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8 + TAU / 16; b.rohr(Array.from({ length: 6 }, (_, i) => { const q = (i / 5) * 1.45; return [Math.cos(a) * R * Math.cos(q), 0.28 + H * Math.sin(q), Math.sin(a) * R * Math.cos(q)]; }), 0.022, 'hell'); }
+      for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8 + TAU / 16; const p = (i: number) => { const q = (i / 6) * 1.45; return [Math.cos(a) * R * Math.cos(q), 0.28 + H * Math.sin(q), Math.sin(a) * R * Math.cos(q)]; }; for (let i = 0; i < 6; i++) b.stab(p(i), p(i + 1), 0.022, 'hell', 0.022, 7); }
       b.ring(0, 0.28 + H * Math.sin(0.62), 0, R * Math.cos(0.62), 0.016, 'hell').zyl(0, 0.24 + H, 0, 0.2, 0.14, 0.1, 'rot').kugel(0, 0.4 + H, 0, 0.04, 'rotL');
       b.kasten(0, 0.08, 1.28, 0.5, 0.52, 0.32, 'hell', { k: 0.05 }).kasten(0, 0.6, 1.28, 0.54, 0.05, 0.36, 'rot').kasten(0, 0.12, 1.435, 0.26, 0.36, 0.03, 'dunkel').kasten(0, 0.5, 1.45, 0.2, 0.04, 0.02, 'lampe').kasten(0, 0, 1.45, 0.4, 0.07, 0.1, 'stahlS');
       b.kasten(-1.02, 0.12, 1.02, 0.34, 0.36, 0.34, 'hellS', { ry: 0.78 }).kasten(1.02, 0.12, 1.02, 0.34, 0.36, 0.34, 'hellS', { ry: 0.78 }).fertig();
