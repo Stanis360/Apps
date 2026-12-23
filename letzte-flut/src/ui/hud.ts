@@ -1,5 +1,5 @@
-import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
-import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem, upgradable } from '../logic/actions';
+import { BOAT_LEAK, BUILD_ORDER, BUILDS, HONED, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
+import { boatOf, canPay, edible, interaction, isHoned, known, missing, type PlaceProblem, upgradable } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
 import { LOOKS, sinks } from '../logic/islands';
@@ -14,7 +14,7 @@ import { barrelSprite, buildingSprite, itemSprite, perkSprite, toolSprite, type 
 import { drawFlame } from '../render/figures';
 import { tripSums } from '../logic/endless';
 import { MOTTO, TRIP, type Letter } from '../texts/briefe';
-import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, EVENING_TEXT, TASKS, STAGES, TEXT, TOOL } from '../texts/de';
+import { BUILD, GOAL, HONED_TOOL, ITEM, PROBLEM, PROMPT, EVENING_TEXT, TASKS, STAGES, TEXT, TOOL } from '../texts/de';
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const clockText = (s: number) => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
@@ -37,6 +37,12 @@ export function letterParts(l: Letter): HTMLElement[] {
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
 const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'nut', 'berry', 'meat'];
 
+function toolIcon(tool: ToolId, fine: boolean) {
+  const c = icon(toolSprite(tool, fine), 100);
+  if (fine && (tool === 'spear' || tool === 'glass')) drawFlame(c.getContext('2d')!, 82, 24, 40, 0.4);
+  return c;
+}
+
 export type Slot = { key: number | 'R' | 'G'; tool: ToolId; build?: undefined } | { key: number | 'R' | 'G'; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
   ...TOOL_ORDER.map((tool, i) => ({ key: i + 1, tool })),
@@ -57,7 +63,7 @@ export function slotShown(g: Game, s: Slot): boolean {
 }
 
 export class Hud {
-  private slots: { slot: Slot; el: HTMLElement; costs: [Item, number, HTMLElement][] }[] = [];
+  private slots: { slot: Slot; el: HTMLElement; costs: [Item, number, HTMLElement][]; better?: { costs: [Item, number, HTMLElement][]; honed: boolean } }[] = [];
   private stock = new Map<Item, { box: HTMLElement; value: Text }>();
   private marks: { el: HTMLElement; level: number; night: number }[] = [];
   private you = document.createElement('p');
@@ -74,13 +80,17 @@ export class Hud {
       el.setAttribute('aria-label', text.name);
       const key = document.createElement('kbd');
       key.textContent = String(slot.key);
-      const costs = document.createElement('small'), marks: [Item, number, HTMLElement][] = [];
-      for (const [i, n] of list(cost)) {
-        const s = document.createElement('span');
-        s.append(String(n), icon(itemSprite(i), 36));
-        costs.append(s);
-        marks.push([i, n, s]);
-      }
+      const priced = (c: Cost) => {
+        const row = document.createElement('small'), marks: [Item, number, HTMLElement][] = [];
+        for (const [i, n] of list(c)) {
+          const s = document.createElement('span');
+          s.append(String(n), icon(itemSprite(i), 36));
+          row.append(s);
+          marks.push([i, n, s]);
+        }
+        return { row, marks };
+      };
+      const { row: costs, marks } = priced(cost);
       const tip = document.createElement('em'), name = document.createElement('b');
       name.textContent = text.name;
       tip.append(name, text.info);
@@ -92,7 +102,14 @@ export class Hud {
       el.onclick = () => onSlot(slot);
       if (slot.tool === 'glass') $('leiste').children[TOOL_ORDER.length - 1].after(el);
       else $('leiste').append(el);
-      this.slots.push({ slot, el, costs: marks });
+      let better: { costs: [Item, number, HTMLElement][]; honed: boolean } | undefined;
+      if (slot.tool) {
+        const p = priced(HONED[slot.tool]);
+        p.row.className = 'besser';
+        el.append(p.row);
+        better = { costs: p.marks, honed: false };
+      }
+      this.slots.push({ slot, el, costs: marks, better });
     }
     for (const i of ITEMS) {
       const box = document.createElement('span'), value = document.createTextNode('0');
@@ -244,7 +261,7 @@ export class Hud {
     this.stock.get('nut')!.box.hidden = !g.items.nut;
     this.stock.get('meat')!.box.hidden = g.items.meat === 0;
 
-    for (const { slot, el, costs } of this.slots) {
+    for (const { slot, el, costs, better } of this.slots) {
       el.hidden = !slotShown(g, slot);
       const have = slot.tool ? g.tools.includes(slot.tool) : slot.build === 'boat' && !!boatOf(g);
       const locked = !!slot.build && !known(g, slot.build);
@@ -254,7 +271,20 @@ export class Hud {
       el.classList.toggle('arm', poor && !locked);
       el.classList.toggle('gewaehlt', !!slot.build && slot.build === building);
       for (const [i, n, s] of costs) s.className = !have && g.items[i] < n ? 'fehlt' : '';
-      (el.querySelector('small') as HTMLElement).style.visibility = have ? 'hidden' : '';
+      if (!better || !slot.tool) { (el.querySelector('small') as HTMLElement).style.visibility = have ? 'hidden' : ''; continue; }
+      // Vorhandenes Werkzeug zeigt, was die Verbesserung kostet.
+      const fine = have && isHoned(g, slot.tool);
+      for (const [i, n, s] of better.costs) s.className = g.items[i] < n ? 'fehlt' : '';
+      el.classList.toggle('verbessern', have && !fine && better.costs.every(([i, n]) => g.items[i] >= n));
+      el.classList.toggle('edel', fine);
+      if (fine !== better.honed || el.dataset.have !== String(have)) {
+        better.honed = fine;
+        el.dataset.have = String(have);
+        const old = el.querySelector(':scope > canvas')!, text = have ? HONED_TOOL[slot.tool] : TOOL[slot.tool];
+        old.replaceWith(toolIcon(slot.tool, fine));
+        el.querySelector('em')!.replaceChildren(Object.assign(document.createElement('b'), { textContent: have && !fine ? `Verbessern: ${text.name}` : text.name }), text.info);
+        el.setAttribute('aria-label', text.name);
+      }
     }
 
     if (g.time > this.letterUntil) $('brief').hidden = true;

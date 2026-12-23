@@ -10,6 +10,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 |---|---|
 | WASD / Pfeiltasten | laufen |
 | Umschalt | ausweichen: eine kurze Rolle, dabei unverwundbar. Der erste Schlag direkt danach ist ein Stoß mit mehr Reichweite und Schaden |
+| 1, 2, 3, 0 noch einmal | vorhandenes Werkzeug verbessern (gilt für diese Insel): Rettungsaxt, goldene Spitzhacke, brennender Grillspieß, Drillingsschleuder |
 | Linksklick halten | schlagen: sammeln und kämpfen (Leertaste zielt selbst) |
 | 1 – 3 | Steinaxt, Spitzhacke, Speer herstellen (auf dem Vulkan auf 3 der Obsidianspeer) |
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |

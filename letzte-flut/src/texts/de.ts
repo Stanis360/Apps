@@ -12,6 +12,14 @@ export const TOOL: Record<ToolId, { name: string; info: string }> = {
   sling: { name: 'Schleuder', info: 'Q schießt einen Stein zur Maus. Trifft Frösche auf Abstand.' },
   spear: { name: 'Speer', info: 'Mehr Schaden und mehr Reichweite gegen Krabben.' },
 };
+/** Verbesserte Werkzeuge: noch einmal dieselbe Taste. */
+export const HONED_TOOL: Record<ToolId, { name: string; info: string }> = {
+  axe: { name: 'Rettungsaxt', info: 'Bäume fallen noch schneller und geben anderthalbmal so viel Holz.' },
+  pick: { name: 'Goldene Spitzhacke', info: 'Felsen brechen noch schneller und geben anderthalbmal so viel Stein.' },
+  spear: { name: 'Grillspieß', info: 'Die Spitze brennt und setzt Angreifer in Brand. Im Wasser geht das Feuer aus.' },
+  glass: { name: 'Grillspieß deluxe', info: 'Die Spitze brennt und setzt Angreifer in Brand. Im Wasser geht das Feuer aus.' },
+  sling: { name: 'Drillingsschleuder', info: 'Ein Stein wird zu dreien, die auffächern.' },
+};
 export const BUILD: Record<BuildId, { name: string; info: string }> = {
   palisade: { name: 'Palisade', info: 'Hält Krabben auf.' },
   gate: { name: 'Tor', info: 'Du kommst durch, Krabben nicht.' },
@@ -90,6 +98,7 @@ export const TEXT = {
     trader: 'Schildkröte Herta öffnet ihren Souvenirstand am Ufer. Sie bleibt bis zur Flut.',
   },
   treasure: { map: 'Flaschenpost mit Schatzkarte! Folge dem Pfeil zum roten Kreuz und grab mit Linksklick.', found: 'Der Schatz! Aber erst musst du an den Krabben vorbei.', open: 'Schatz gehoben! Material, drei Knallnüsse und ein Souvenir.' },
+  honed: (name: string) => `${name}! Gilt, bis du die Insel verlässt.`,
   rage: 'Jetzt ist er wütend und ruft Helfer!',
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
   parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',

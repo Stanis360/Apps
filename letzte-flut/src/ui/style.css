@@ -78,6 +78,12 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 .platz.zu small span { display: none; }
 .platz.zu small::after { content: "Bauplan?"; color: var(--matt); font-size: 13px; }
 .platz.hat { background: rgba(38, 92, 72, .92); }
+.platz .besser { display: none; }
+.platz.hat .besser { display: flex; }
+.platz.hat small:not(.besser):has(~ .besser) { display: none; }
+.platz.edel { background: #7a5410; }
+.platz.edel .besser { visibility: hidden; }
+.platz.verbessern::after { content: "+"; position: absolute; right: 5px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: var(--sonne); color: #3b2a08; font: 900 16px/17px Figtree, sans-serif; }
 .platz.gewaehlt { background: var(--sonne); color: #3b2a08; }
 .platz.gewaehlt kbd, .platz.gewaehlt .fehlt { color: #3b2a08; }
 .platz + .platz.bau-anfang { margin-left: 14px; }
@@ -227,3 +233,18 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 .heft .punkte b.an { background: var(--sonne); border-color: var(--sonne); }
 #tafel p.stempel { font-weight: 700; color: var(--sonne); }
 #boss.wut b { background: #ff3d2e; } #boss.wut strong { color: #ffb8a4; }
+
+/* Niedrige Fenster: Souvenirs neben statt über die Körperwerte, Menüs enger. */
+@media (max-height: 740px) {
+  #souvenirs { left: 216px; bottom: 124px; width: 120px; }
+  #souvenirs canvas { width: 26px; height: 26px; }
+  #tafel > div { padding-block: 18px; gap: 11px; }
+  #tafel h1 { font-size: 54px; } #tafel h2 { font-size: 44px; }
+  #tafel p { font-size: 16px; }
+  #tafel .reihe { gap: 8px; }
+  #tafel button { padding: 9px 18px; font-size: 17px; }
+  #tafel .leise button { padding: 7px 13px; font-size: 15px; }
+  #tafel dl { gap: 4px 16px; font-size: 15px; }
+}
+@media (max-height: 740px) and (min-width: 1361px) { #souvenirs { left: 262px; bottom: 16px; width: 44px; } }
+body:has(#hud:not([hidden])):has(#tafel:not(:empty)) #meldungen { opacity: 0; }

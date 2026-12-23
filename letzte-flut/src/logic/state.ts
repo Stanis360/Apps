@@ -30,6 +30,8 @@ export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'herm
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number; rage?: boolean;
+  /** Vom Grillspieß in Brand gesetzt, bis wann. */
+  burn?: number;
   /** Von einem Springpilz weggeschleudert: Richtung und bis wann. */
   flung?: { to: number; until: number };
   /** Stammgast aus der VIP-Nacht: Sonnenbrille, doppelt zäh, lässt Material da. */
@@ -106,6 +108,8 @@ export interface Game {
   tasksDone?: number;
   items: Record<Item, number>;
   tools: ToolId[];
+  /** Verbesserte Werkzeuge, nur auf dieser Insel. Ein Obsidianspeer zählt hier als Speer. */
+  honed?: ToolId[];
   plans: BuildId[];
   objects: MapObject[];
   buildings: Building[];
@@ -159,7 +163,7 @@ export type GameEvent =
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }
-  | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'stronger'; x: number; y: number } | { type: 'crafted' }
+  | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'stronger'; x: number; y: number } | { type: 'crafted' } | { type: 'honed'; tool: ToolId } | { type: 'burn'; x: number; y: number }
   | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
   | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needTool'; tool: ToolId }
   | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean; bolt?: boolean }

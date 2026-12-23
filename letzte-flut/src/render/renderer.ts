@@ -3,7 +3,7 @@ import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
 import { TASK } from '../logic/tasks';
-import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
+import { boatOf, centerOf, fullHp, isHoned, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
@@ -270,6 +270,12 @@ export class Renderer {
         if (e.what === 'dig') this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ecd9b0'], 14, 1.6);
         else if (e.what === 'found') { this.shake = 0.3; this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ffd66e'], 36, 2.6); this.rings.push({ x: e.x, y: e.y, r: 2.6, life: 0.4, max: 0.4, color: '255,214,110' }); }
         else if (e.what === 'open') this.burst(e.x, e.y - 0.3, ['#ffd66e', '#fff3c9', '#ffb02e'], 50, 3);
+      } else if (e.type === 'burn') {
+        this.burst(e.x, e.y - 0.4, ['#ffe58a', '#ff9a3c', '#e4573d'], 12, 1.4);
+      } else if (e.type === 'honed') {
+        const p = g.player;
+        this.rings.push({ x: p.x, y: p.y, r: 1.6, life: 0.6, max: 0.6, color: '255,214,110' });
+        this.burst(p.x, p.y - 0.6, ['#fff3c9', '#ffd66e', '#ff9a3c'], 26, 1.8);
       } else if (e.type === 'rage') {
         this.shake = 0.6; this.freeze = Math.max(this.freeze, 0.12);
         for (const r of [1.6, 3, 4.6]) this.rings.push({ x: e.x, y: e.y, r, life: 0.55, max: 0.55, color: '255,90,60' });
@@ -748,6 +754,11 @@ export class Renderer {
       c.fillStyle = nut ? '#6b4020' : own ? '#7d8286' : '#8d3f9c'; c.beginPath(); c.arc(x, y, u * (own ? 0.11 : 0.17), 0, 7); c.fill();
       c.fillStyle = nut ? '#b98050' : own ? '#c2c4bd' : '#e58ae0'; c.beginPath(); c.arc(x - u * 0.03, y - u * 0.04, u * (own ? 0.06 : 0.09), 0, 7); c.fill();
     }]);
+    // Wer brennt, trägt Flammen auf dem Rücken.
+    for (const q of g.crabs) if ((q.burn ?? -1) > time && seen(q.x, q.y)) {
+      const big = q.kind === 'boss' ? 1.5 : q.kind === 'brute' ? 0.85 : 0.6, left = Math.min(1, (q.burn! - time) * 2);
+      list.push([q.y + 0.45, () => { for (const [dx, dy, s] of [[-0.24, 0.02, 0.8], [0.26, 0, 0.75], [0, -0.12, 1]]) drawFlame(c, X(q.x + dx * big * 1.6), Y(q.y - 0.3 * (1 + big) + dy), u * big * s * left, time + q.id + dx * 9, this.look.fire); }]);
+    }
     if ((p.sharp ?? -1) > time) list.push([p.y - 0.01, () => { const a = Math.min(1, (p.sharp! - time) * 1.5) * (0.6 + Math.sin(performance.now() / 70) * 0.2), r = u * 1.15; c.globalCompositeOperation = 'lighter'; c.globalAlpha = this.calm ? 0.5 : a; c.drawImage(this.light('90,220,255'), X(p.x) - r, Y(p.y - 0.4) - r, r * 2, r * 2); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }]);
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
     const best = g.tools.includes('glass') ? 'glass' : g.tools.includes('spear') ? 'spear' : null;
@@ -765,7 +776,7 @@ export class Renderer {
       ...(air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
       facing: g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
-      hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
+      hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
     if (g.line) { const line = g.line; list.push([p.y + 0.3, () => drawRod(c, line, X(p.x), Y(p.y + 0.2), X, Y, u, time)]); }
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
@@ -997,6 +1008,11 @@ export class Renderer {
       lamps.push({ x: o.tx + 0.5, y: o.ty + (cap ? 0.4 : big ? -1.7 : -0.6), r: big ? 4.2 : cap ? 1.3 : 2.5, color: GLOW_LIGHT[shroomLight(o.kind, o.look)], power: throb });
     }
     for (const q of g.crabs) if (q.kind === 'jelly' && view(q.x, q.y)) lamps.push({ x: q.x, y: q.y - 0.6, r: 2.3, color: '110,235,255', power: 1 });
+    // Brennende Angreifer und der Grillspieß leuchten in der Farbe des Feuers.
+    const glow = FLAME[this.look.fire].glow;
+    const alight = g.crabs.filter((q) => (q.burn ?? -1) > g.time && view(q.x, q.y)), each = 0.75 / Math.sqrt(alight.length || 1);
+    for (const q of alight) lamps.push({ x: q.x, y: q.y - 0.4, r: q.kind === 'boss' ? 3.6 : 2.2, color: glow, power: each * (1 + Math.sin(now * 17 + q.id) * 0.12) });
+    if (isHoned(g, 'spear') && !g.line) lamps.push({ x: g.player.x + Math.cos(g.player.facing) * 0.9, y: g.player.y - 0.4 + Math.sin(g.player.facing) * 0.8, r: 2.6, color: glow, power: 0.5 + Math.sin(now * 13) * 0.1 });
     // Wer nachts durchs Wasser watet, wirbelt das Meeresleuchten auf.
     for (const q of [g.player, ...g.crabs]) if (view(q.x, q.y) && depthAt(g, w, q.x, q.y) > 0.12) lamps.push({ x: q.x, y: q.y + 0.1, r: 1.25, color: '70,205,255', power: 0.85 + Math.sin(now * 5 + q.x * 3) * 0.15 });
     // Glut in verkohlten Bäumen und Licht im Obsidian.

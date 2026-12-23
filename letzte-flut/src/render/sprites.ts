@@ -745,8 +745,8 @@ export function wreckSprite(): Sprite {
 }
 
 function handle(c: Ctx) { line(c, [-9, 10, 7, -7], '#8a5a34', 3.6); }
-export function toolSprite(tool: ToolId): Sprite {
-  return sprite(`tool-${tool}`, 32, 32, 16, 16, (c) => {
+export function toolSprite(tool: ToolId, fine = false): Sprite {
+  return sprite(`tool-${tool}${fine ? '-edel' : ''}`, 32, 32, 16, 16, (c) => {
     if (tool === 'spear' || tool === 'glass') {
       line(c, [-12, 12, 6, -6], '#8a5a34', 3);
       if (tool === 'glass') { poly(c, [1, -8, 8, -14, 15, -15, 14, -8, 8, -1], '#3a2c58'); poly(c, [1, -8, 8, -14, 15, -15, 6, -6], '#a08be0'); }
@@ -760,10 +760,13 @@ export function toolSprite(tool: ToolId): Sprite {
       line(c, [0, 3, 8, -9], '#8a5a34', 4);
       c.beginPath(); c.moveTo(-8, -9); c.quadraticCurveTo(0, 3, 8, -9); c.strokeStyle = '#e8d48a'; c.lineWidth = 1.8; c.stroke();
       oval(c, 0, -3.4, 3.4, 3, '#b7b8b1');
+      if (fine) { oval(c, -5, -5.6, 2.6, 2.4, '#d5d9d6'); oval(c, 5, -5.6, 2.6, 2.4, '#d5d9d6'); line(c, [0, 10, 0, 5], '#e4573d', 4.8); }
       return;
     }
     handle(c);
-    if (tool === 'axe') { poly(c, [1, -9, 7, -14, 14, -5, 9, 0, 4, -3], '#9aa3a8'); poly(c, [7, -14, 14, -5, 12, -4, 5, -12], '#d5d9d6'); }
+    if (fine && tool === 'axe') { poly(c, [0, -10, 7, -16, 16, -5, 9, 2, 3, -3], '#c22f24'); poly(c, [7, -16, 16, -5, 13.6, -3.6, 5, -14], '#f0f3f1'); poly(c, [2, -8, 5, -11, 9, -4, 6, -1], '#ffd66e'); }
+    else if (fine) { c.beginPath(); c.moveTo(-9, -12); c.quadraticCurveTo(10, -16, 13, 9); c.quadraticCurveTo(5, -4, -9, -12); c.fillStyle = '#e0a01e'; c.fill(); c.beginPath(); c.moveTo(-9, -12); c.quadraticCurveTo(8, -14, 12, 2); c.quadraticCurveTo(6, -8, -9, -12); c.fillStyle = '#ffe58a'; c.fill(); }
+    else if (tool === 'axe') { poly(c, [1, -9, 7, -14, 14, -5, 9, 0, 4, -3], '#9aa3a8'); poly(c, [7, -14, 14, -5, 12, -4, 5, -12], '#d5d9d6'); }
     else { c.beginPath(); c.moveTo(-6, -11); c.quadraticCurveTo(9, -14, 12, 6); c.quadraticCurveTo(5, -4, -6, -11); c.fillStyle = '#b3babc'; c.fill(); }
     line(c, [3, -7, 7, -3], '#e8d48a', 2.4);
   });

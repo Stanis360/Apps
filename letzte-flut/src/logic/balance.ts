@@ -30,6 +30,15 @@ export const TOOLS: Record<ToolId, Cost> = {
   sling: { hardwood: 2, fiber: 6 },
   glass: { obsidian: 4, wood: 4, fiber: 4 },
 };
+/** Verbessertes Werkzeug: Kosten und Wirkung. Der Grillspieß gilt für Speer und Obsidianspeer. */
+export const HONED: Record<ToolId, Cost> = {
+  axe: { wood: 8, stone: 8, fiber: 6 },
+  pick: { wood: 8, stone: 9, fiber: 4 },
+  spear: { wood: 9, stone: 6, fiber: 9 },
+  glass: { wood: 9, stone: 6, fiber: 9 },
+  sling: { wood: 8, fiber: 12 },
+};
+export const HONE = { yield: 1.5, burnSeconds: 3, burn: 5, /** Winkel zwischen den drei Steinen. */ spread: 0.2 };
 export const DAMAGE = { fist: 7, axe: 11, spear: 19, glass: 32, spearReach: 2.2,
   /** Der dritte Treffer in Folge ist ein Rundumschlag. */
   combo: 3, comboSeconds: 0.85, comboFactor: 1.6, comboPush: 2.4 };

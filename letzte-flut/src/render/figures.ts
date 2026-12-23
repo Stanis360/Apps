@@ -9,6 +9,8 @@ export interface PlayerPose { facing: number; walk: number; moving: boolean; swi
   stripes?: string; wave?: boolean;
   /** Gewähltes Aussehen, sonst Strohhut und Ringelshirt. */
   hat?: Look['hat']; wear?: Look['wear'];
+  /** Verbessertes Werkzeug. Beim Speer brennt die Spitze in der Farbe des Feuers. */
+  fine?: boolean; fire?: Look['fire'];
   /** Ausweichrolle von 0 bis 1, sonst fehlt der Wert. */
   roll?: number }
 
@@ -127,10 +129,11 @@ function paintPlayer(c: Ctx, unit: number, p: PlayerPose) {
     c.strokeStyle = skin; c.lineWidth = 4; c.lineCap = 'round';
     c.beginPath(); c.moveTo(fx * 4, -15); c.lineTo(hx, hy); c.stroke();
     if (p.tool) {
-      const s = toolSprite(p.tool);
+      const s = toolSprite(p.tool, p.fine);
       c.save(); c.translate(hx, hy); c.rotate(a + Math.PI / 4 + (p.tool === 'spear' || p.tool === 'glass' ? 0 : -0.2));
       c.drawImage(s.image, -s.ax + 5, -s.ay - 5, s.w, s.h);
       c.restore();
+      if (p.fine && (p.tool === 'spear' || p.tool === 'glass')) drawFlame(c, hx + Math.cos(a) * 22, hy + Math.sin(a) * 22 + 2, U * 0.55, p.walk, p.fire);
     }
     oval(c, hx, hy, 2.6, 2.6, skin);
   };

@@ -1,5 +1,5 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, JELLY, MAP, NUT, OBJECTS, PLAYER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
-import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from './actions';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { boatOf, centerOf, covers, distanceTo, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
@@ -167,6 +167,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     const sharp = (p.sharp ?? -1) > g.time;
     if (sharp) { p.sharp = undefined; out.push({ type: 'riposte', x: crabs[0].x, y: crabs[0].y }); }
     const damage = Math.max(lunge ? PLAYER.lungeFactor : 1, sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
+    const fiery = isHoned(g, 'spear') && (g.tools.includes('spear') || g.tools.includes('glass'));
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);
       const push = (c.kind === 'boss' ? 0 : c.kind === 'brute' ? 0.08 : shielded(c, p.x, p.y) ? 0.12 : 0.35) * (finisher ? DAMAGE.comboPush : 1) * (has(g, 'fan') ? PERK.push : 1), { solid, barrier } = tilesOf(g, w);
@@ -174,6 +175,10 @@ function swing(g: Game, w: World, out: GameEvent[]) {
       if (finisher && c.kind === 'hermit' && !c.cracked) crack(c, out);
       const block = shielded(c, p.x, p.y), dealt = damage * (block ? HERMIT.shield : 1);
       damageCrab(g, c, dealt, out);
+      if (fiery && !block && depthAt(g, w, c.x, c.y) < 0.5) {
+        if ((c.burn ?? -1) < g.time) out.push({ type: 'burn', x: c.x, y: c.y });
+        c.burn = g.time + HONE.burnSeconds;
+      }
       out.push({ type: 'hit', x: c.x, y: c.y, what: block ? 'stone' : 'crab', amount: Math.round(dealt) });
     }
     return;
@@ -189,9 +194,10 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   }
   object.hits++;
   out.push({ type: 'hit', x, y, what: object.kind === 'rock' || object.kind === 'obsidian' ? 'stone' : def.solid ? 'wood' : 'plant' });
-  const need = def.tool && g.tools.includes(def.tool) ? def.toolHits! : def.hits;
+  const fine = !!def.tool && isHoned(g, def.tool);
+  const need = def.tool && g.tools.includes(def.tool) ? Math.max(1, def.toolHits! - (fine ? 1 : 0)) : def.hits;
   if (object.hits < need) return;
-  const more = (has(g, 'craft') ? PERK.yield : 1) * (level(g, 'harvest') && random(g) < BONUS.harvest * level(g, 'harvest') ? 2 : 1);
+  const more = (fine ? HONE.yield : 1) * (has(g, 'craft') ? PERK.yield : 1) * (level(g, 'harvest') && random(g) < BONUS.harvest * level(g, 'harvest') ? 2 : 1);
   const gives = more > 1 ? (Object.fromEntries((Object.entries(def.gives) as [Item, number][]).map(([i, n]) => [i, Math.ceil(n * more)])) as Cost) : def.gives;
   // Nicht jede Palme trägt eine Knallnuss. Das steht mit dem Baum fest.
   const loot: Cost = object.kind === 'palm' && (object.look * 7) % 1 < NUT.share ? { ...gives, nut: 1 } : gives;
@@ -472,6 +478,11 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
     const m = bodyOf(c.kind);
     if (c.kind === 'gold') { moveGold(g, w, c, dt, (dx, dy) => slide(c, dx, dy, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx))); continue; }
     c.leaving = !c0.night && !c.guard;
+    if (c.burn && g.time < c.burn) {
+      // Im Wasser geht das Feuer aus.
+      if (depthAt(g, w, c.x, c.y) > 0.5) c.burn = undefined;
+      else damageCrab(g, c, HONE.burn * dt, out, undefined, true);
+    }
     if (c.flung) {
       if (g.time < c.flung.until) {
         const v = BOUNCE.throwSpeed * dt;
@@ -620,7 +631,8 @@ function sling(g: Game, angle: number, out: GameEvent[]) {
   if (!g.tools.includes('sling') || g.items.stone < 1 || g.time - g.slungAt < SLING.seconds) return;
   g.slungAt = g.time;
   g.items.stone--;
-  g.shots.push({ id: g.nextId++, from: 'player', x: g.player.x, y: g.player.y, vx: Math.cos(angle) * SLING.speed, vy: Math.sin(angle) * SLING.speed, left: SLING.range / SLING.speed });
+  for (const a of isHoned(g, 'sling') ? [angle, angle - HONE.spread, angle + HONE.spread] : [angle])
+    g.shots.push({ id: g.nextId++, from: 'player', x: g.player.x, y: g.player.y, vx: Math.cos(a) * SLING.speed, vy: Math.sin(a) * SLING.speed, left: SLING.range / SLING.speed });
   out.push({ type: 'sling' });
 }
 

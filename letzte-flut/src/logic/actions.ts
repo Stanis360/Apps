@@ -1,4 +1,4 @@
-import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, PUPPET, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { BOAT_LEAK, BUILDS, FIRE, FOOD, HONED, INTERACT_REACH, MAP, OBJECTS, PLAYER, PUPPET, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
@@ -63,7 +63,17 @@ export function place(g: Game, w: World, kind: BuildId, tx: number, ty: number):
   return [{ type: 'built', ...centerOf(b) }];
 }
 
+const honedKey = (tool: ToolId) => (tool === 'glass' ? 'spear' : tool);
+export const isHoned = (g: Game, tool: ToolId) => !!g.honed?.includes(honedKey(tool));
+
+/** Stellt ein Werkzeug her. Wer es schon hat, verbessert es. */
 export function craft(g: Game, tool: ToolId): GameEvent[] {
+  if (g.phase === 'playing' && g.tools.includes(tool)) {
+    if (isHoned(g, tool) || !canPay(g, HONED[tool])) return [];
+    pay(g, HONED[tool]);
+    (g.honed ??= []).push(honedKey(tool));
+    return [{ type: 'honed', tool }];
+  }
   if (g.phase !== 'playing' || g.tools.includes(tool) || !canPay(g, TOOLS[tool])) return [];
   pay(g, TOOLS[tool]);
   g.tools.push(tool);
