@@ -1,5 +1,5 @@
 import { BUILDS, MAP, type BuildId } from './logic/balance';
-import { boatOf, centerOf, craft, demolish, eat, interact, place, placeProblem } from './logic/actions';
+import { boatOf, centerOf, craft, demolish, eat, interact, place, placeProblem, upgrade } from './logic/actions';
 import { clockAt } from './logic/clock';
 import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
@@ -28,7 +28,7 @@ const profile = loadProfile(store);
 const canvas = $<HTMLCanvasElement>('bild');
 const renderer = new Renderer(canvas);
 renderer.look = profile.look;
-const sound = new Sound(profile.muted);
+const sound = new Sound(profile.muted, profile.music);
 const hud = new Hud(chooseSlot);
 
 let game: Game, world: World;
@@ -160,7 +160,7 @@ function pause() {
   building = null;
   saveGame(store, game);
   sound.setQuiet(true);
-  showPause(profile, play, menu);
+  showPause(profile, play, menu, () => { profile.music = sound.musicOn = !profile.music; saveProfile(store, profile); });
 }
 /** Das Boot fährt ab, erst danach kommt die Endtafel. Klick oder Taste kürzt ab. */
 let leaving: (() => void) | null = null;
@@ -236,6 +236,7 @@ function handle(events: GameEvent[]) {
     switch (e.type) {
       case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
+      case 'gull': if (e.what !== 'peck') hud.toast(TEXT.gull[e.what]); break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); weatherToast(); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
@@ -320,6 +321,7 @@ addEventListener('keydown', (e) => {
   else if (e.code === 'KeyR') chooseSlot(SLOTS.find((s) => s.key === 'R' && slotShown(game, s)));
   else if (e.code === 'KeyK' && !e.repeat) map.toggle();
   else if (e.code === 'KeyE') handle(interact(game, world));
+  else if (e.code === 'KeyV') handle(upgrade(game));
   else if (e.code === 'KeyN') callFlood();
   else if (e.code === 'KeyL') toggleLetter();
   else if (e.code === 'KeyF') handle(eat(game));
@@ -389,6 +391,13 @@ function input(): Input {
   return i;
 }
 
+/** Tag, Nacht oder Boss. Nach einer Niederlage und im Menü bleibt nur das Meer. */
+function mood() {
+  if (mode === 'menu' || mode === 'pause' || (mode === 'end' && game.phase === 'lost')) return null;
+  if (game.phase === 'playing' && game.crabs.some((c) => c.kind === 'boss')) return 'boss';
+  return game.phase === 'playing' && clockAt(world.island.def, game.time).night ? 'night' : 'day';
+}
+
 const STEP = 1 / 60;
 let before = performance.now(), rest = 0;
 function frame(now: number) {
@@ -404,6 +413,7 @@ function frame(now: number) {
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
+  sound.setMood(mood());
   scene?.step(dt);
   if (leaving && renderer.depart && (renderer.depart.t += dt) > DEPART_SECONDS) arrived();
   const g = mode === 'play' ? ghost() : null;

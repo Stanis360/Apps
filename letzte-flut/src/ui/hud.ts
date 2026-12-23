@@ -1,5 +1,5 @@
 import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type Cost, type Item, type ToolId } from '../logic/balance';
-import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem } from '../logic/actions';
+import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem, upgradable } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
 import { sinks } from '../logic/islands';
@@ -300,6 +300,9 @@ export class Hud {
         }
       }
     }
+    // Verstärken steht dort, wo E nichts Dringenderes zu tun hat.
+    const up = !text && upgradable(g);
+    if (up) { key = 'V'; bad = !up.ready; text = `${PROMPT.upgrade} (${list(up.cost).map(([i, n]) => `${n} ${ITEM[i]}`).join(', ')})`; }
     el.hidden = !text;
     const now = key + text + bad;
     if (el.dataset.now === now) return;

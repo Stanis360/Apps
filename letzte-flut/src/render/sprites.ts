@@ -100,7 +100,7 @@ export function oval(c: Ctx, x: number, y: number, rx: number, ry: number, fill:
   c.fillStyle = fill;
   c.fill();
 }
-function line(c: Ctx, points: number[], color: string, width: number) {
+export function line(c: Ctx, points: number[], color: string, width: number) {
   c.beginPath();
   for (let i = 0; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
   c.strokeStyle = color;
@@ -426,7 +426,7 @@ function stake(c: Ctx, x: number, y: number, h: number, col: string, side: strin
   poly(c, [x + 1, y, x + 1, y - h - 4.5, x + 4, y - h, x + 4, y], side);
 }
 
-function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look['sail'] = 'plain') {
+function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look['sail'] = 'plain', strong = false) {
   const cloth = CLOTH[sail];
   switch (kind) {
     case 'palisade':
@@ -434,6 +434,14 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       for (const [x, h] of [[-12, 25], [-4, 29], [4, 26], [12, 28]]) stake(c, x, 14, h - worn * (x === 4 ? 14 : 5), '#a87443', '#825530');
       line(c, [-16, 2, 16, 1], '#d9c07a', 3);
       line(c, [-16, 3.4, 16, 2.4], '#a68f50', 1);
+      if (strong) {
+        // Querbalken mit Nägeln und Seilwicklung.
+        for (const y of [-7, 9]) {
+          line(c, [-16, y + 1, 16, y - 1], '#5c381d', 6.4);
+          line(c, [-16, y, 16, y - 2], '#c69355', 4);
+          for (const x of [-12, -4, 4, 12]) oval(c, x, y - 1, 1.4, 1.4, '#e6ebe6');
+        }
+      }
       break;
     case 'gate':
       shadow(c, 3, 14, 17, 5);
@@ -442,6 +450,7 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       for (const y of [-8, 0, 8]) poly(c, [-9, y, 9, y, 9, y + 5, -9, y + 5], '#c69355');
       line(c, [-8, 12, 8, -7], '#8a5d33', 3);
       oval(c, 6, 3, 1.6, 1.6, '#4a2f1c');
+      if (strong) for (const y of [-6, 10]) { line(c, [-13, y, 13, y], '#59636d', 4); line(c, [-13, y - 1, 13, y - 1], '#aab4b8', 1.6); for (const x of [-10, 10]) oval(c, x, y, 1.5, 1.5, '#e6ebe6'); }
       break;
     case 'wall':
       shadow(c, 3, 14, 18, 5);
@@ -452,12 +461,17 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       }
       poly(c, [-16, -16, 16, -16, 16, -7, -16, -7], '#c2c4bd');
       line(c, [-6, -16, -6, -7, 5, -7, 5, -16], '#9ba09f', 1);
+      if (strong) {
+        for (const x of [-12, 0, 12]) { poly(c, [x - 4, -15, x - 4, -22, x + 4, -22, x + 4, -15], '#d5d7cf'); poly(c, [x + 1, -15, x + 1, -22, x + 4, -22, x + 4, -15], '#a5aaa6'); }
+        for (const x of [-15, 12]) poly(c, [x, -7, x + 3, -7, x + 3, 15, x, 15], '#59636d');
+      }
       if (worn > 0.4) line(c, [-10, -12, -5, -2, -9, 4, -3, 12], '#3b424c', 2);
       break;
     case 'trap':
       poly(c, [-14, -10, 14, -10, 14, 13, -14, 13], '#6b4528');
       poly(c, [-12, -8, 12, -8, 12, 11, -12, 11], '#4b2f1c');
-      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) poly(c, [-11 + x * 8, y * 6, -8 + x * 8, y * 6 - 10, -5 + x * 8, y * 6], (x + y) % 2 ? '#e9ddb8' : '#cbb98a');
+      for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) poly(c, [-11 + x * 8, y * 6, -8 + x * 8, y * 6 - 10, -5 + x * 8, y * 6], strong ? ((x + y) % 2 ? '#dfe8ea' : '#9fb0b8') : (x + y) % 2 ? '#e9ddb8' : '#cbb98a');
+      if (strong) for (const [x, y] of [[-13, -9], [13, -9], [-13, 12], [13, 12]]) oval(c, x, y, 2, 2, '#ffd66e');
       break;
     case 'fire':
       shadow(c, 2, 8, 15, 6);
@@ -465,6 +479,7 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
         const a = (i / 9) * 6.283;
         oval(c, Math.cos(a) * 12, 5 + Math.sin(a) * 6.5, 4, 3.2, i % 2 ? '#7d858d' : '#9aa09f');
       }
+      if (strong) for (let i = 0; i < 11; i++) { const a = (i / 11) * 6.283; oval(c, Math.cos(a) * 15.5, 5 + Math.sin(a) * 9 - 2, 4, 3.4, i % 2 ? '#b5b9b3' : '#8d949a'); }
       line(c, [-8, 7, 7, 0], '#6b4528', 4);
       line(c, [8, 7, -7, 0], '#8a5a34', 4);
       if (extra) oval(c, 0, 4, 6, 3, '#3a3a3f');
@@ -477,6 +492,7 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       line(c, [-8, 6, 8, 6], '#d9c07a', 2.4);
       oval(c, 0, -4, 8, 4.6, '#6b4528'); oval(c, 0, -5.4, 8, 4.4, '#b07c48');
       for (const [x, y] of [[-12, 13], [-6, 16], [12, 14]]) { oval(c, x, y, 3.6, 3.4, '#6b4020'); oval(c, x - 1, y - 1.2, 1.2, 1, '#b98050'); }
+      if (strong) { line(c, [-9, 4, 9, 4], '#59636d', 3.4); line(c, [-9, 3, 9, 3], '#c2ccd0', 1.2); oval(c, 0, -5.4, 5, 2.8, '#ffd66e'); oval(c, 0, -5.4, 3, 1.6, '#c98d22'); }
       if (worn > 0.4) line(c, [-6, 0, 3, 6, -2, 11], '#3b2414', 1.4);
       break;
     case 'boat': {
@@ -563,11 +579,11 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
   }
 }
 
-export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain'): Sprite {
+export function buildingSprite(kind: BuildId, whole: number, extra = 0, sail: Look['sail'] = 'plain', strong = false): Sprite {
   const worn = whole > 0.66 ? 0 : whole > 0.33 ? 0.5 : 1;
   if (kind === 'boat') return sprite(`boat${extra}${sail}`, 120, 118, 58, 86, (c) => building(c, kind, 0, extra, sail), true);
   if (kind === 'tower') return sprite(`tower${worn}`, 92, 176, 44, 134, (c) => building(c, kind, worn, 0), true);
-  return sprite(`${kind}${worn}${extra}`, 44, 56, 21, 36, (c) => building(c, kind, worn, extra), kind !== 'trap' && kind !== 'fire');
+  return sprite(`${kind}${worn}${extra}${strong ? '+' : ''}`, 48, 58, 23, 37, (c) => building(c, kind, worn, extra, sail, strong), kind !== 'trap' && kind !== 'fire');
 }
 
 export function wreckSprite(): Sprite {

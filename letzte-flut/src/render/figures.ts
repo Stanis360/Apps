@@ -1,4 +1,4 @@
-import { inked, inkedPose, oval, poly, toolSprite, U } from './sprites';
+import { inked, inkedPose, line, oval, poly, toolSprite, U } from './sprites';
 import type { Look } from '../logic/achievements';
 import type { ToolId } from '../logic/balance';
 
@@ -346,4 +346,42 @@ function paintFrog(c: Ctx, unit: number, o: FrogPose) {
     oval(c, s * 6 + fx * 3.6, -12.2 + fy * 1.8, 1.7, 1.3, '#241b2b');
   }
   c.restore();
+}
+
+/** Kevin. fly ist die Flughöhe in Feldern, flap der Flügelschlag. Zahm trägt er ein rotes Halstuch. */
+export function drawGull(c: Ctx, x: number, y: number, unit: number, o: { left: boolean; tame: boolean; fly: number; flap: number; look: number }) {
+  const k = unit / U, up = o.fly * unit, wing = Math.round(Math.sin(o.flap) * 4) / 4, look = Math.round(o.look * 2) / 2;
+  blob(c, x + k, y + 2 * k, (9 - o.fly * 2.4) * k, (3.6 - o.fly) * k);
+  inkedPose(c, x, y - up, unit, 1.1, `kevin|${o.left}|${o.tame}|${o.fly > 0.1}|${o.fly > 0.1 ? wing : look}`, (q) => {
+    q.save();
+    q.scale(o.left ? -k : k, k);
+    if (o.fly > 0.1) {
+      poly(q, [-3, -9, -11, -10 - wing * 13, -19, -7 - wing * 15, -8, -5], '#8fa3b0');
+      poly(q, [-17, -8 - wing * 14, -19, -7 - wing * 15, -14, -6 - wing * 11], '#2b3640');
+      poly(q, [-12, -6, -19, -8, -18, -3], '#e6edf0');
+      oval(q, 0, -7, 11, 6, '#ffffff', -0.1);
+      oval(q, 1, -4.6, 8, 3.2, '#d9e4ea');
+      oval(q, 10, -11, 5.2, 4.8, '#ffffff');
+      poly(q, [3, -9, 0, -11 - wing * 15, 9, -9 - wing * 20, 9, -7], '#b4c4ce');
+      poly(q, [3, -10.4 - wing * 17, 9, -9 - wing * 20, 7, -8 - wing * 14], '#2b3640');
+    } else {
+      for (const s of [-2, 3]) line(q, [s, -3, s, 2, s + 3, 2], '#f0923a', 1.6);
+      poly(q, [-8, -9, -18, -7, -9, -4], '#2b3640');
+      oval(q, 0, -8, 10.5, 6.6, '#ffffff', -0.15);
+      oval(q, -2.5, -8.6, 8.4, 4.6, '#a9bac5', -0.1);
+      oval(q, 7, -14, 4, 6, '#ffffff');
+      oval(q, 8.4 + look, -18, 5.4, 5, '#ffffff');
+    }
+    const hx = o.fly > 0.1 ? 10 : 8.4 + look, hy = o.fly > 0.1 ? -11 : -18;
+    poly(q, [hx + 4, hy - 1.6, hx + 12, hy + 0.8, hx + 11, hy + 2.8, hx + 4, hy + 2.6], '#ffb02e');
+    oval(q, hx + 9.6, hy + 2.2, 1.2, 1, '#e4573d');
+    oval(q, hx + 1.6, hy - 0.8, 1.5, 1.7, '#241b2b');
+    line(q, [hx - 0.6, hy - 3.2, hx + 3.6, hy - 2.4], '#5c6a74', 1.2);
+    if (o.tame) {
+      const ny = hy + 5;
+      poly(q, [hx - 6, ny - 1.6, hx + 3.4, ny - 0.6, hx + 2.8, ny + 2.4, hx - 6.4, ny + 1.6], '#e4573d');
+      poly(q, [hx - 4, ny + 1, hx - 9, ny + 5, hx - 3, ny + 5], '#c43f2a');
+    }
+    q.restore();
+  });
 }

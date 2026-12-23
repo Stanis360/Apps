@@ -1,4 +1,5 @@
 import type { GameEvent } from './logic/state';
+import { Music, type Mood } from './music';
 
 /** Alle Töne werden im Browser erzeugt, es gibt keine Klangdateien. */
 export class Sound {
@@ -8,7 +9,8 @@ export class Sound {
   private rain!: GainNode;
   private noise!: AudioBuffer;
   private last = new Map<string, number>();
-  constructor(public muted: boolean) {}
+  private music: Music | null = null;
+  constructor(public muted: boolean, public musicOn = true) {}
 
   /** Erst nach einem Klick erlaubt. */
   start() {
@@ -35,9 +37,16 @@ export class Sound {
       drops.connect(high).connect(this.rain).connect(this.out);
       drops.start(0, 1.3);
       src.start(); swell.start();
+      this.music = new Music(a, this.noise, this.out);
     } catch { this.ctx = null; }
   }
 
+  /** In jedem Bild aufrufen: welche Musik gerade passt, null für Stille. */
+  setMood(mood: Mood | null) {
+    if (!this.music || this.ctx!.state !== 'running') return;
+    this.music.play(this.musicOn && !this.muted ? mood : null);
+    this.music.tick();
+  }
   setMuted(m: boolean) { this.muted = m; if (this.ctx) this.out.gain.setTargetAtTime(m ? 0 : 0.5, this.ctx.currentTime, 0.03); }
   setQuiet(q: boolean) { if (this.ctx) void (q ? this.ctx.suspend() : this.ctx.resume()); }
   setSea(strength: number) { if (this.ctx) this.sea.gain.setTargetAtTime(0.06 + strength * 0.12, this.ctx.currentTime, 1.5); }
@@ -105,6 +114,8 @@ export class Sound {
         case 'parcel': case 'traded': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;
         case 'crack': this.puff(2400, 0.16, 0.7, 3); this.tone(700, 180, 0.14, 'square', 0.12); break;
         case 'broken': this.puff(420, 0.35, 0.7); break;
+        case 'gull': for (const [i, f] of (e.what === 'tame' ? [1150, 1300, 1450] : [1250, 1100]).entries()) this.tone(f, f * 0.68, 0.16, 'sawtooth', e.what === 'peck' ? 0.05 : 0.09, i * 0.17); break;
+        case 'stronger': this.tone(520, 500, 0.07, 'square', 0.12); this.tone(780, 760, 0.16, 'triangle', 0.35, 0.09); this.puff(3200, 0.08, 0.25); break;
         case 'built': this.tone(210, 140, 0.09, 'triangle', 0.4); this.tone(240, 150, 0.09, 'triangle', 0.35, 0.11); break;
         case 'crafted': case 'supplies': case 'luggage': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;
         case 'plan': case 'boatStage': [392, 494, 587, 784].forEach((f, i) => this.tone(f, f, 0.24, 'triangle', 0.22, i * 0.1)); break;

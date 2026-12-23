@@ -1,5 +1,6 @@
-import { BOMB, BOSS, BUILDS, DAMAGE, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item } from '../logic/balance';
-import { boatOf, centerOf, placeProblem } from '../logic/actions';
+import { BOMB, BOSS, BUILDS, DAMAGE, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
+import { GULL } from '../logic/gull';
+import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
@@ -7,7 +8,7 @@ import { sinks } from '../logic/islands';
 import type { CreatureKind, Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
-import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer } from './figures';
+import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull } from './figures';
 import { makeDecor, type Decor } from './decor';
 import { barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
@@ -184,7 +185,11 @@ export class Renderer {
         for (const [i, count] of Object.entries(e.items) as [Item, number][]) if (count > 0) this.labels.push({ x: e.x, y: e.y - 0.7 - n++ * 0.4, text: `+${count} ${ITEM[i]}`, life: 1.3, color: '#fff8e4' });
       } else if (e.type === 'felled') this.burst(e.x, e.y - 0.6, ['#4f9a50', '#7dbb58', '#c69355'], 18, 1.7);
       else if (e.type === 'broken') { this.burst(e.x, e.y, ['#c69355', '#8a5a34', '#b7b8b1'], 16, 1.4); this.shake = 0.25; }
-      else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
+      else if (e.type === 'stronger') {
+        this.burst(e.x, e.y, ['#ffd66e', '#fff3c9', '#c2c4bd'], 20, 1.8);
+        this.rings.push({ x: e.x, y: e.y, r: 1.1, life: 0.4, max: 0.4, color: '255,214,110' });
+        this.labels.push({ x: e.x, y: e.y - 0.9, text: 'Verstärkt!', life: 1, color: '#ffd66e' });
+      } else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
       else if (e.type === 'crabDead') {
         if (e.kind !== 'boss') this.fallen.push({ kind: e.kind, x: e.x, y: e.y, life: 0.9, dir: Math.sign(e.x - g.player.x) || 1 });
         this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : e.kind === 'runner' ? ['#2fa7c4', '#93e6f2', '#ffffff'] : e.kind === 'hermit' ? ['#f0935a', '#ecd2a0', '#b98352'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
@@ -312,23 +317,23 @@ export class Renderer {
     for (const b of g.buildings) {
       const off = b === leaving ? gone : { x: 0, y: 0 }, mid = centerOf(b), x = mid.x + off.x, y = mid.y + off.y, turned = b === leaving && Math.cos(this.depart!.angle) < 0;
       if (!seen(x, y)) continue;
-      const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / BUILDS[b.kind].hp;
+      const jx = Math.sin((this.wobble.get(`${b.tx},${b.ty}`) ?? 0) * 70) * 0.04, whole = b.hp / fullHp(b);
       const depth = b.kind === 'boat' ? sea - this.heightOf(x, y) : 0;
       const float = b === leaving ? (depth > 0.3 ? Math.sin(performance.now() / 260) * 0.07 - 0.05 : -Math.abs(Math.sin(performance.now() / 90)) * 0.12) : depth > 0.3 ? Math.sin(time * 1.6) * 0.06 - 0.1 : 0;
-      casts.push((q, k) => drawCast(q, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x) * k, Y(y + BUILDS[b.kind].h * 0.35 + float) * k, u * k, false, lean, long));
+      casts.push((q, k) => drawCast(q, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), X(x) * k, Y(y + BUILDS[b.kind].h * 0.35 + float) * k, u * k, false, lean, long));
       const hides = b.kind === 'tower' && [p, ...g.crabs].some((q) => Math.abs(q.x - x) < 1.3 && q.y < y - 0.4 && q.y > y - 4.4);
       list.push([b.kind === 'trap' ? b.ty - 1 : b.ty + off.y + BUILDS[b.kind].h - 0.3 + (b === leaving ? 1.5 : 0), () => {
         c.globalAlpha = hides ? 0.6 : 1;
         // Im Wasser sieht man die Rollen unter dem Rumpf nicht.
         const afloat = b.kind === 'boat' && depth > 0.3;
         if (afloat) { c.save(); c.beginPath(); c.rect(X(x) - u * 3, Y(y) - u * 4, u * 6, u * 4.62); c.clip(); }
-        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail), X(x + jx), Y(y + float), u, turned);
+        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), X(x + jx), Y(y + float), u, turned);
         if (afloat) { c.restore(); c.strokeStyle = 'rgba(234,252,244,.55)'; c.lineWidth = u * 0.06; c.beginPath(); c.ellipse(X(x), Y(y + 0.55), u * 1.15, u * 0.2, 0, 0, Math.PI); c.stroke(); }
         c.globalAlpha = 1;
-        if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u, time, this.look.fire);
+        if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u * (b.strong ? 1.35 : 1), time, this.look.fire);
         if (b.kind === 'turret') {
           // Das Rohr folgt dem Ziel und zuckt beim Schuss zurück.
-          const shot = Math.max(0, 1 - (time - ((b.readyAt ?? -9) - 1.5)) / 0.18), a = b.aim ?? -0.5, s = barrelSprite(), k = u / 32;
+          const shot = Math.max(0, 1 - (time - ((b.readyAt ?? -9) - TURRET.seconds * (b.strong ? STRONG.turret : 1))) / 0.18), a = b.aim ?? -0.5, s = barrelSprite(), k = u / 32;
           c.save(); c.translate(X(x) - Math.cos(a) * shot * u * 0.16, Y(y - 0.24) - Math.sin(a) * shot * u * 0.12); c.rotate(a); if (Math.cos(a) < 0) c.scale(1, -1);
           c.drawImage(s.image, -s.ax * k, -s.ay * k, s.w * k, s.h * k); c.restore();
         }
@@ -338,7 +343,8 @@ export class Renderer {
     }
     for (const d of g.drops) {
       if (!seen(d.x, d.y)) continue;
-      const hop = Math.sin(time * 3 + d.id) * 0.05;
+      // Trägt Kevin sie, hängt die Beute in der Luft.
+      const hop = g.gull?.load === d.id ? -0.75 : Math.sin(time * 3 + d.id) * 0.05;
       list.push([d.y, () => {
         if (d.item === 'wreck') {
           const ring = (time * 0.7 + d.id * 0.3) % 1;
@@ -347,6 +353,12 @@ export class Renderer {
           draw(c, wreckSprite(), X(d.x), Y(d.y + hop), u);
         } else draw(c, itemSprite(d.item), X(d.x), Y(d.y + hop), u * 0.72);
       }]);
+    }
+    if (g.gull && seen(g.gull.x, g.gull.y)) {
+      // Zahm fliegt er, wild steht er da und schaut sich um. Weggeflogen wird erst mit der Flut.
+      const q = g.gull, t = performance.now() / 1000, dive = q.tame && q.peckAt - time > GULL.peckEvery - 0.25;
+      const fly = q.tame ? (dive ? 0.35 : 1.15) + (this.calm ? 0 : Math.sin(t * 2.2) * 0.09) : 0;
+      list.push([q.y + (q.tame ? 1.2 : 0), () => drawGull(c, X(q.x), Y(q.y), u, { left: q.tame ? q.left : q.x > p.x, tame: q.tame, fly, flap: t * 9, look: Math.sin(t * 1.3) > 0.3 ? 1 : 0 })]);
     }
     if (g.trader && seen(g.trader.x, g.trader.y)) {
       const q = g.trader, bob = this.calm ? 0 : Math.sin(performance.now() / 700) * 0.02;
@@ -631,7 +643,7 @@ export class Renderer {
       d.fillRect(gx - gr, gy - gr, gr * 2, gr * 2);
     };
     hole(g.player.x, g.player.y, 4.2, 0.55);
-    for (const b of g.buildings) if (b.kind === 'fire' && !b.out) hole(b.tx + 0.5, b.ty + 0.4, 6.4, 0.95);
+    for (const b of g.buildings) if (b.kind === 'fire' && !b.out) hole(b.tx + 0.5, b.ty + 0.4, b.strong ? 8.6 : 6.4, 0.95);
     const tower = g.buildings.find((b) => b.kind === 'tower'), turn = performance.now() / 2600;
     if (tower) {
       hole(tower.tx + 1, tower.ty + 1, 6, 0.8);
@@ -685,7 +697,7 @@ export class Renderer {
     c.globalCompositeOperation = 'lighter';
     for (const b of g.buildings) {
       if (b.kind !== 'fire' || b.out) continue;
-      const r = this.unit * (3 + Math.sin(time * 9 + b.id) * 0.12), x = X(b.tx + 0.5), y = Y(b.ty + 0.4);
+      const r = this.unit * (b.strong ? 4 : 3) * (1 + Math.sin(time * 9 + b.id) * 0.04), x = X(b.tx + 0.5), y = Y(b.ty + 0.4);
       const grad = c.createRadialGradient(x, y, 0, x, y, r);
       grad.addColorStop(0, `rgba(${FLAME[this.look.fire].glow},.28)`);
       grad.addColorStop(1, `rgba(${FLAME[this.look.fire].glow},0)`);
@@ -730,6 +742,7 @@ export class Renderer {
     };
     if (g.parcel) point(g.parcel.tx + 0.5, g.parcel.ty + 0.5, false, parcelSprite());
     for (const o of g.objects) if (o.holds === 'parcel') point(o.tx + 0.5, o.ty + 0.5, false, parcelSprite());
+    if (g.gull && !g.gull.tame && g.gull.seen) point(g.gull.x, g.gull.y, false, itemSprite('berry'));
     if (g.trader && !g.trader.sold) point(g.trader.x, g.trader.y, false, traderSprite(false));
     const gold = g.crabs.find((q) => q.kind === 'gold');
     if (gold) point(gold.x, gold.y, false, crabMark());

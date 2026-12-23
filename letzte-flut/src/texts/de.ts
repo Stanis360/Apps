@@ -99,13 +99,14 @@ export const TEXT = {
   rushStop: 'N: Doch noch warten',
   rushOn: 'Du rufst die Flut. Noch einmal N hält sie auf.',
   allBeaten: 'Alle besiegt! Der Morgen kommt früher.',
+  gull: { seen: 'Eine Möwe namens Kevin beobachtet dich. Er mag Beeren.', tame: 'Kevin gehört jetzt zu dir! Er holt Beute und hilft im Kampf.' },
   bossDead: 'Boss besiegt! Er hat Material und Fleisch dagelassen.',
   bossPlan: 'Neuer Bauplan: Kokoskanone (Taste R). Den behältst du für immer.',
   fireOut: 'Das Wasser hat ein Lagerfeuer gelöscht.',
   boatLow: (n: number) => `Achtung: Dieser Platz steht nach Nacht ${n} unter Wasser.`,
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {

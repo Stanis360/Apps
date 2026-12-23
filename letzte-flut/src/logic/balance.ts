@@ -43,6 +43,16 @@ export const BUILDS: Record<BuildId, BuildDef> = {
   // Nur in der Mission am Leuchtturm, nicht baubar.
   tower: { cost: {}, hp: 500, w: 2, h: 2, needsPlan: true },
 };
+/** Verstärken mit V, einmal je Bauwerk: Kosten und was es bringt. */
+export const UPGRADE: Partial<Record<BuildId, { cost: Cost; hp: number }>> = {
+  palisade: { cost: { wood: 1, fiber: 1 }, hp: 150 },
+  gate: { cost: { wood: 2, fiber: 1 }, hp: 180 },
+  wall: { cost: { stone: 3 }, hp: 400 },
+  fire: { cost: { wood: 3, stone: 3 }, hp: 120 },
+  trap: { cost: { wood: 2, stone: 2 }, hp: 16 },
+  turret: { cost: { wood: 5, stone: 5 }, hp: 170 },
+};
+export const STRONG = { fireRange: 1.4, trap: 1.5, turret: 0.65 };
 export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap', 'turret'];
 export const TOOL_ORDER: ToolId[] = ['axe', 'pick', 'spear'];
 /** Schleuder: verschießt Steine auf Entfernung. */

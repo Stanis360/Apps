@@ -55,7 +55,7 @@ function keys(short = false) {
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen'],
     ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
-    ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'],
+    ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar'], ['V', 'Bauwerk verstärken: hält mehr aus'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'],
   ].filter(([k]) => !short || ['W A S D', 'Linksklick', '1 bis 3', '4 bis 9', 'E', 'Umschalt'].includes(k))) dl.append(el('dt', k), el('dd', v));
   return dl;
 }
@@ -232,7 +232,12 @@ export function showTripEnd(g: Game, p: Profile, record: boolean, next: Game | n
   );
 }
 
-export const showPause = (p: Profile, resume: () => void, menu: () => void): void => show(el('h2', 'Pause'), row(['Weiter', resume], ['Zum Menü', menu], lettersButton(p, () => showPause(p, resume, menu))), keys(), el('p', 'Dein Spielstand wird automatisch gespeichert.', 'klein'));
+export function showPause(p: Profile, resume: () => void, menu: () => void, music: () => void) {
+  const again = () => showPause(p, resume, menu, music);
+  show(el('h2', 'Pause'),
+    row(['Weiter', resume], ['Zum Menü', menu], [p.music ? 'Musik aus' : 'Musik an', () => { music(); again(); }], lettersButton(p, again)),
+    keys(), el('p', 'Dein Spielstand wird automatisch gespeichert.', 'klein'));
+}
 
 export function showEnd(g: Game, p: Profile, start: (island: number) => void, menu: () => void, end: (e: Ending) => void) {
   const won = g.phase === 'won', next = g.islandIndex + 1, more = next < ISLANDS.length;

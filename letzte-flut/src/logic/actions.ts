@@ -1,7 +1,8 @@
-import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, TURRET, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
+import { GULL, gullNear } from './gull';
 import { traderNear, VISIT } from './visits';
 import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
 
@@ -18,6 +19,7 @@ export function distanceTo(b: Building, x: number, y: number): number {
   const { w, h } = BUILDS[b.kind];
   return Math.hypot(Math.max(b.tx - x, 0, x - b.tx - w), Math.max(b.ty - y, 0, y - b.ty - h));
 }
+export const fullHp = (b: Building) => (b.strong && UPGRADE[b.kind]?.hp) || BUILDS[b.kind].hp;
 export const boatOf = (g: Game) => g.buildings.find((b) => b.kind === 'boat');
 export const towerOf = (g: Game) => g.buildings.find((b) => b.kind === 'tower');
 /** Worauf es die Angreifer außer dem Spieler abgesehen haben. */
@@ -72,7 +74,7 @@ export function demolish(g: Game, w: World, tx: number, ty: number): GameEvent[]
   if (g.phase !== 'playing' || !b || b.kind === 'boat' || b.kind === 'tower' || distanceTo(b, g.player.x, g.player.y) > 5) return [];
   g.buildings = g.buildings.filter((o) => o !== b);
   const back: Cost = {};
-  const whole = b.hp / BUILDS[b.kind].hp;
+  const whole = b.hp / fullHp(b);
   for (const [i, n] of entries(BUILDS[b.kind].cost)) back[i] = Math.floor((n / 2) * whole);
   gain(g, back);
   mapChanged(w);
@@ -99,7 +101,7 @@ export function eat(g: Game): GameEvent[] {
 
 export type Interaction =
   | { kind: 'chest'; id: number } | { kind: 'deliver'; ready: boolean } | { kind: 'sail' }
-  | { kind: 'trade'; cost: Cost; ready: boolean }
+  | { kind: 'trade'; cost: Cost; ready: boolean } | { kind: 'feed'; cost: Cost; ready: boolean }
   | { kind: 'leak'; id: number; cost: Cost; ready: boolean }
   | { kind: 'relight'; id: number; cost: Cost; ready: boolean }
   | { kind: 'repair'; id: number; cost: Cost; ready: boolean };
@@ -117,6 +119,7 @@ export function interaction(g: Game, w: World): Interaction | null {
   const chest = g.objects.find((o) => o.kind === 'chest' && Math.hypot(o.tx + 0.5 - x, o.ty + 0.5 - y) < INTERACT_REACH);
   if (chest) return { kind: 'chest', id: chest.id };
   if (traderNear(g) && !g.offer) return { kind: 'trade', cost: VISIT.trade, ready: canPay(g, VISIT.trade) };
+  if (gullNear(g)) return { kind: 'feed', cost: GULL.food, ready: canPay(g, GULL.food) };
   const near = g.buildings.filter((b) => distanceTo(b, x, y) < 1.3).sort((a, b) => distanceTo(a, x, y) - distanceTo(b, x, y));
   const boat = near.find((b) => b.kind === 'boat');
   if (boat) {
@@ -128,7 +131,7 @@ export function interaction(g: Game, w: World): Interaction | null {
   if (cold && tileHeight(w.island.heights, cold.tx, cold.ty) > seaLevel(w.island.def, g.time)) {
     return { kind: 'relight', id: cold.id, cost: { wood: 2 }, ready: canPay(g, { wood: 2 }) };
   }
-  const damaged = near.find((b) => b.hp < BUILDS[b.kind].hp && b.kind !== 'trap');
+  const damaged = near.find((b) => b.hp < fullHp(b) && b.kind !== 'trap');
   if (damaged) {
     const cost: Cost = damaged.kind === 'wall' ? { stone: 1 } : damaged.kind === 'tower' ? { wood: 2, stone: 1 } : { wood: 1 };
     return { kind: 'repair', id: damaged.id, cost, ready: canPay(g, cost) };
@@ -186,6 +189,11 @@ export function interact(g: Game, w: World): GameEvent[] {
     return [{ type: 'built', ...centerOf(boat) }];
   }
   if (!act.ready) return [];
+  if (act.kind === 'feed') {
+    pay(g, act.cost);
+    g.gull!.tame = true;
+    return [{ type: 'gull', what: 'tame' }];
+  }
   if (act.kind === 'trade') {
     pay(g, act.cost);
     g.trader!.sold = true;
@@ -200,8 +208,27 @@ export function interact(g: Game, w: World): GameEvent[] {
     b.hp = BUILDS.boat.hp;
     mapChanged(w);
   }
-  else b.hp = Math.min(BUILDS[b.kind].hp, b.hp + 40 * (has(g, 'tape') ? PERK.repair : 1));
+  else b.hp = Math.min(fullHp(b), b.hp + 40 * (has(g, 'tape') ? PERK.repair : 1));
   return [{ type: 'built', ...centerOf(b) }];
+}
+
+/** Was die Taste V gerade verstärken würde: das nächste Bauwerk, das noch nicht verstärkt ist. */
+export function upgradable(g: Game): { b: Building; cost: Cost; ready: boolean } | null {
+  const { x, y } = g.player;
+  const b = g.buildings.filter((o) => UPGRADE[o.kind] && !o.strong && !o.out && distanceTo(o, x, y) < 1.3).sort((p, q) => distanceTo(p, x, y) - distanceTo(q, x, y))[0];
+  if (!b) return null;
+  const { cost } = UPGRADE[b.kind]!;
+  return { b, cost, ready: canPay(g, cost) };
+}
+/** Schäden bleiben beim Verstärken anteilig erhalten. */
+export function upgrade(g: Game): GameEvent[] {
+  const u = g.phase === 'playing' ? upgradable(g) : null;
+  if (!u?.ready) return [];
+  pay(g, u.cost);
+  const whole = u.b.hp / fullHp(u.b);
+  u.b.strong = true;
+  u.b.hp = Math.round(fullHp(u.b) * whole);
+  return [{ type: 'stronger', ...centerOf(u.b) }];
 }
 
 /** Felder mit Bäumen, Felsen und Kisten, dazu Lava. */

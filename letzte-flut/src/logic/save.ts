@@ -20,7 +20,7 @@ export type Ending = 'plug' | 'review';
 /** Baupläne, die man für immer behält. */
 export const keepPlans = (plans: BuildId[]) => plans.filter((x) => x === 'wall' || x === 'trap' || x === 'turret');
 
-export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean;
+export interface Profile { plans: BuildId[]; escapes: number; bestSeconds: number | null; muted: boolean; music: boolean;
   /** Höchste erreichte Insel und das Werkzeug, das man dorthin mitnimmt. */
   reached: number;
   /** Wie oft das Festland erreicht wurde. Schaltet später den Endlos-Modus frei. */
@@ -58,7 +58,7 @@ export function loadProfile(s: Store | null): Profile {
     plans: Array.isArray(p.plans) ? keepPlans(p.plans) : [],
     escapes: Number(p.escapes) || 0,
     bestSeconds: typeof p.bestSeconds === 'number' ? p.bestSeconds : null,
-    muted: p.muted === true,
+    muted: p.muted === true, music: p.music !== false,
     // Wer schon vor der zweiten Insel entkommen ist, darf gleich weiter.
     reached: Math.max(0, Math.min(ISLANDS.length - 1, Math.floor(Number(p.reached ?? (p.escapes ? 1 : 0)) || 0))),
     finished: Number(p.finished) || 0,

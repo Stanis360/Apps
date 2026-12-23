@@ -1,3 +1,4 @@
+import type { Gull } from './gull';
 import type { Visit } from './visits';
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
@@ -8,6 +9,8 @@ import { ISLANDS, type IslandDef } from './islands';
 
 export interface Building {
   id: number; kind: BuildId; tx: number; ty: number; hp: number;
+  /** Mit V verstärkt. */
+  strong?: boolean;
   /** Boot: fertige Teile und was für das nächste schon geliefert ist. */
   stage?: number; stock?: Partial<Record<Item, number>>;
   /** Boot: Krabben haben ein Leck geschlagen, es muss erst geflickt werden. */
@@ -75,6 +78,7 @@ export interface Game {
   visited?: number;
   parcel?: { tx: number; ty: number; at: number };
   trader?: { x: number; y: number; sold?: boolean };
+  gull?: Gull;
   items: Record<Item, number>;
   tools: ToolId[];
   plans: BuildId[];
@@ -109,11 +113,12 @@ export function mapChanged(w: World) {
 export type GameEvent =
   | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
+  | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
   | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }
-  | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'crafted' }
+  | { type: 'hurt' } | { type: 'eat' } | { type: 'built'; x: number; y: number } | { type: 'stronger'; x: number; y: number } | { type: 'crafted' }
   | { type: 'broken'; x: number; y: number } | { type: 'crabDead'; x: number; y: number; kind: CreatureKind }
   | { type: 'sling' } | { type: 'spit'; x: number; y: number } | { type: 'splat'; x: number; y: number } | { type: 'needTool'; tool: ToolId }
   | { type: 'rumble' } | { type: 'impact'; x: number; y: number; wet: boolean; bolt?: boolean }

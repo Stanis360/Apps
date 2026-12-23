@@ -84,8 +84,26 @@ try {
   await page.keyboard.press('f');
   check((await S(() => window.spiel.game.player.hunger)) > hunger, 'Essen mit F');
 
+  await S(() => {
+    const g = window.spiel.game, b = g.buildings.find((o) => o.kind === 'palisade');
+    Object.assign(g.items, { wood: 9, fiber: 9, stone: 9 });
+    g.player.x = b.tx + 0.5; g.player.y = b.ty + 1.4;
+  });
+  await page.keyboard.press('v');
+  check(await S(() => window.spiel.game.buildings.some((b) => b.strong)), 'V verstärkt ein Bauwerk');
+  await S(() => { const g = window.spiel.game; g.items.berry = 4; g.gull = { x: g.player.x + 0.8, y: g.player.y, tame: false, peckAt: 0, left: true, day: 0 }; });
+  await page.waitForSelector('text=Kevin füttern');
+  await page.keyboard.press('e');
+  check(await S(() => window.spiel.game.gull.tame), 'Kevin mit Beeren zähmen');
+  await page.keyboard.press('k');
+  check(await page.isVisible('#karte'), 'K zeigt die Karte');
+  await page.keyboard.press('k');
+  check(!(await page.isVisible('#karte')), 'K schließt die Karte');
+
   await page.keyboard.press('Escape');
   check((await S(() => window.spiel.mode)) === 'pause', 'Pause mit Esc');
+  await page.click('text=Musik aus');
+  check(await page.isVisible('text=Musik an'), 'Musik lässt sich in der Pause abschalten');
   await page.click('text=Post (2 von 15)');
   check((await page.locator('#tafel .brief').count()) === 2, 'Gelesene Briefe stehen in der Post');
   await shot('13-post');
@@ -247,7 +265,7 @@ try {
   await shot('17-menue');
   // Missionen: Auswahl, Leuchtturm bis zum Morgen halten, Koffer suchen, neu laden.
   await page.click('text=/^Missionen/');
-  check(await page.isVisible('text=Nachtschicht im Leuchtturm') && (await page.locator('.missionen .stufen').count()) === 6, 'Sechs Missionen stehen zur Wahl');
+  check(await page.isVisible('text=Nachtschicht im Leuchtturm') && (await page.locator('.missionen .stufen').count()) === 7, 'Sieben Missionen stehen zur Wahl');
   await shot('28-missionen');
   const mission = (name, level) => page.locator('.missionen section', { hasText: name }).locator('button').nth(level).click();
   await mission('Nachtschicht im Leuchtturm', 0);

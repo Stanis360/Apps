@@ -1,9 +1,10 @@
-import { BERRY_REGROW, BOMB, BOSS, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, MAP, OBJECTS, PLAYER, REACH, RUNNER, SLING, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, MAP, OBJECTS, PLAYER, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
+import { moveGull } from './gull';
 import { bossOn, sinks, waveOf, type IslandDef } from './islands';
 import { judge } from './missions';
 import { flowField, mainland, tilesOf } from './path';
@@ -345,7 +346,7 @@ function fireTurrets(g: Game, out: GameEvent[]) {
     const x = b.tx + 0.5, y = b.ty + 0.5;
     const c = g.crabs.filter((o) => !o.leaving && o.kind !== 'gold' && Math.hypot(o.x - x, o.y - y) < TURRET.range).sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y))[0];
     if (!c) continue;
-    b.readyAt = g.time + TURRET.seconds;
+    b.readyAt = g.time + TURRET.seconds * (b.strong ? STRONG.turret : 1);
     b.aim = Math.atan2(c.y - y, c.x - x);
     g.shots.push({ id: g.nextId++, from: 'turret', x, y, vx: Math.cos(b.aim) * TURRET.speed, vy: Math.sin(b.aim) * TURRET.speed, left: (TURRET.range + 0.6) / TURRET.speed });
     out.push({ type: 'shoot', x, y });
@@ -419,7 +420,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
         ax = goal[0] + 0.5 - c.x; ay = goal[1] + 0.5 - c.y;
       }
     }
-    const len = Math.hypot(ax, ay), warm = fires.some((f) => distanceTo(f, c.x, c.y) < fireRange);
+    const len = Math.hypot(ax, ay), warm = fires.some((f) => distanceTo(f, c.x, c.y) < fireRange * (f.strong ? STRONG.fireRange : 1));
     if (warm && !c.leaving && has(g, 'lighter')) damageCrab(g, c, PERK.burn * dt, out, undefined, true);
     if (len > 0) {
       const slow = (warm ? m.fireSlow : 1) * haste;
@@ -437,7 +438,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       t.hp--;
       t.readyAt = g.time + TRAP.cooldown;
       if (c.kind === 'hermit' && !c.cracked) crack(c, out);
-      damageCrab(g, c, TRAP.damage, out, 'traps');
+      damageCrab(g, c, TRAP.damage * (t.strong ? STRONG.trap : 1), out, 'traps');
       out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab' });
     }
   }
@@ -617,6 +618,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   if (input.swing) swing(g, w, out);
   if (input.sling != null) sling(g, input.sling, out);
   g.crabs = g.crabs.filter((c) => c.hp > 0);
+  moveGull(g, w, dt, out, (c, amount) => { damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); });
   needs(g, dt, out);
   flood(g, w, out);
   spawnCrabs(g, w);
