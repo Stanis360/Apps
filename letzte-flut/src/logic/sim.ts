@@ -1,4 +1,4 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, JELLY, MAP, OBJECTS, PLAYER, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, JELLY, MAP, NUT, OBJECTS, PLAYER, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
@@ -12,7 +12,7 @@ import { moveGold, VISIT, visits } from './visits';
 import { nextRandom } from './rng';
 import { boatStages, defOf, mapChanged, type Building, type Crab, type CreatureKind, type Game, type GameEvent, type LossCause, type World } from './state';
 
-export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null; /** Ausweichrolle in Laufrichtung. */ dash?: boolean }
+export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null; /** Ziel einer Knallnuss. */ toss?: { x: number; y: number } | null; /** Ausweichrolle in Laufrichtung. */ dash?: boolean }
 export const IDLE: Input = { dx: 0, dy: 0, swing: false, aim: null };
 
 const random = (g: Game) => {
@@ -167,8 +167,10 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   const need = def.tool && g.tools.includes(def.tool) ? def.toolHits! : def.hits;
   if (object.hits < need) return;
   const gives = has(g, 'craft') ? (Object.fromEntries((Object.entries(def.gives) as [Item, number][]).map(([i, n]) => [i, Math.ceil(n * PERK.yield)])) as Cost) : def.gives;
-  gain(g, gives);
-  out.push({ type: 'gain', x, y, items: gives });
+  // Nicht jede Palme trägt eine Knallnuss. Das steht mit dem Baum fest.
+  const loot: Cost = object.kind === 'palm' && (object.look * 7) % 1 < NUT.share ? { ...gives, nut: 1 } : gives;
+  gain(g, loot);
+  out.push({ type: 'gain', x, y, items: loot });
   if (object.kind === 'berry') {
     object.hits = 0;
     object.readyAt = g.time + BERRY_REGROW;
@@ -526,6 +528,33 @@ function spitTarget(g: Game, c: Crab, boat?: Building): { x: number; y: number }
   return boat && distanceTo(boat, c.x, c.y) < FROG.rangeBoat ? centerOf(boat) : null;
 }
 
+function toss(g: Game, to: { x: number; y: number }, out: GameEvent[]) {
+  if (g.items.nut < 1 || g.time - (g.nutAt ?? -9) < NUT.every) return;
+  const p = g.player, d = Math.hypot(to.x - p.x, to.y - p.y), k = d > NUT.range ? NUT.range / d : 1;
+  g.nutAt = g.time;
+  g.items.nut--;
+  (g.nuts ??= []).push({ id: g.nextId++, fx: p.x, fy: p.y, x: p.x + (to.x - p.x) * k, y: p.y + (to.y - p.y) * k, at: g.time + NUT.flight });
+  out.push({ type: 'toss' });
+}
+/** Die Knallnuss trifft alle Angreifer im Umkreis, knackt Häuser und wirft sie zurück. Dem Spieler und Bauten tut sie nichts. */
+function landNuts(g: Game, out: GameEvent[]) {
+  if (!g.nuts?.length) return;
+  for (const n of g.nuts) {
+    if (g.time < n.at) continue;
+    out.push({ type: 'bang', x: n.x, y: n.y });
+    for (const c of g.crabs) {
+      const d = Math.hypot(c.x - n.x, c.y - n.y);
+      if (c.hp <= 0 || d > NUT.radius + bodyOf(c.kind).radius) continue;
+      if (c.kind === 'hermit' && !c.cracked) crack(c, out);
+      const amount = c.kind === 'boss' ? NUT.boss : NUT.damage;
+      damageCrab(g, c, amount, out);
+      out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount });
+      if (c.kind !== 'boss' && c.kind !== 'gold') c.flung = { to: Math.atan2(c.y - n.y, c.x - n.x), until: g.time + NUT.throwSeconds };
+    }
+  }
+  g.nuts = g.nuts.filter((n) => g.time < n.at);
+}
+
 function sling(g: Game, angle: number, out: GameEvent[]) {
   if (!g.tools.includes('sling') || g.items.stone < 1 || g.time - g.slungAt < SLING.seconds) return;
   g.slungAt = g.time;
@@ -688,6 +717,8 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   visits(g, w, out);
   movePlayer(g, w, input, dt, out);
   if (input.swing) swing(g, w, out);
+  if (input.toss) toss(g, input.toss, out);
+  landNuts(g, out);
   if (input.sling != null) sling(g, input.sling, out);
   g.crabs = g.crabs.filter((c) => c.hp > 0);
   moveGull(g, w, dt, out, (c, amount) => { damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); });

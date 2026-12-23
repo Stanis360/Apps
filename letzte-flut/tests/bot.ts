@@ -172,7 +172,7 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
         if (boat.leak) return g.items.wood < 10 ? ['wood'] : [];
         return (Object.entries(missing(g, boat)) as [Item, number][]).filter(([i, n]) => g.items[i] < n).map(([i]) => i);
       };
-      const kinds: Record<Item, string[]> = { wood: ['palm', 'tree'], stone: ['rock'], fiber: ['fiber', 'thicket'], berry: ['berry'], meat: [], wreck: [], hardwood: ['giant'], obsidian: ['obsidian'] };
+      const kinds: Record<Item, string[]> = { wood: ['palm', 'tree'], stone: ['rock'], fiber: ['fiber', 'thicket'], berry: ['berry'], meat: [], wreck: [], hardwood: ['giant'], obsidian: ['obsidian'], nut: [] };
       const wanted = want();
       const raider = !style.peace && boat && !boat.leak && g.crabs.filter((c) => !c.leaving && !c.guard && c.kind !== 'gold' && (distanceTo(boat, c.x, c.y) < 7 || (c.kind === 'frog' && Math.hypot(c.x - p.x, c.y - p.y) < 6)))
         .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];

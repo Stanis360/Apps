@@ -1,4 +1,4 @@
-import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
+import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
 import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
@@ -155,6 +155,8 @@ export class Renderer {
   private sprung = new Map<number, number>();
   /** Auf der Pilzinsel leuchten die Bäume. */
   private glows = false;
+  /** Kurzes helles Licht bei Knallnüssen und Stromschlägen. */
+  private blasts: { x: number; y: number; until: number; color: string }[] = [];
   private lights = new Map<string, HTMLCanvasElement>();
   /** Weicher Lichtfleck, einmal gemalt und dann nur noch kopiert. */
   private light(color: string): HTMLCanvasElement {
@@ -189,7 +191,14 @@ export class Renderer {
         if (e.finisher) { this.freeze = 0.06; this.shake = Math.max(this.shake, 0.14); this.rings.push({ x: g.player.x, y: g.player.y, r: 2.6, life: 0.28, max: 0.28, color: '255,236,170' }); }
       } else if (e.type === 'dash') this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.8)', 'rgba(214,198,160,.8)'], 9, 0.9);
       else if (e.type === 'boss') this.shake = 0.6;
-      else if (e.type === 'bounce') {
+      else if (e.type === 'bang') {
+        this.shake = 0.35; this.freeze = Math.max(this.freeze, 0.04);
+        this.rings.push({ x: e.x, y: e.y, r: NUT.radius, life: 0.34, max: 0.34, color: '255,226,150' }, { x: e.x, y: e.y, r: NUT.radius * 0.55, life: 0.22, max: 0.22, color: '255,255,255' });
+        this.burst(e.x, e.y, ['#fff3c9', '#ffb02e', '#ff7a3c'], 34, 3.2);
+        this.burst(e.x, e.y, ['#8a5429', '#5a3318', '#f3ead2'], 16, 2.4);
+        this.scorch.push({ x: e.x, y: e.y, life: 5 });
+        this.blasts.push({ x: e.x, y: e.y, until: performance.now() + 380, color: '255,190,90' });
+      } else if (e.type === 'bounce') {
         const cap = g.objects.find((o) => o.kind === 'bounce' && Math.floor(e.x) === o.tx && Math.floor(e.y) === o.ty);
         if (cap) this.sprung.set(cap.id, performance.now());
         this.rings.push({ x: e.x, y: e.y, r: 1.3, life: 0.35, max: 0.35, color: '255,190,130' });
@@ -473,6 +482,16 @@ export class Renderer {
         c.restore();
       }]);
     }
+    for (const n of g.nuts ?? []) {
+      const t = Math.max(0, Math.min(1, 1 - (n.at - time) / NUT.flight)), x = n.fx + (n.x - n.fx) * t, y = n.fy + (n.y - n.fy) * t, up = Math.sin(t * Math.PI) * 2.2 + 0.5 * (1 - t);
+      c.strokeStyle = `rgba(255,190,110,${0.35 + t * 0.4})`; c.lineWidth = u * 0.05; c.setLineDash([u * 0.22, u * 0.16]);
+      c.beginPath(); c.ellipse(X(n.x), Y(n.y), u * NUT.radius, u * NUT.radius * 0.88, 0, 0, 7); c.stroke(); c.setLineDash([]);
+      list.push([y + 1, () => {
+        c.fillStyle = 'rgba(18,40,48,.3)'; c.beginPath(); c.ellipse(X(x), Y(y), u * 0.2, u * 0.1, 0, 0, 7); c.fill();
+        c.save(); c.translate(X(x), Y(y - up)); c.rotate(t * 9); draw(c, itemSprite('nut'), 0, 0, u * 0.8); c.restore();
+        if (Math.random() < 0.7) this.bits.push({ x, y, z: up + 0.2, vx: 0, vy: 0, vz: 0.4, size: 0.05, life: 0.35, max: 0.35, color: '#ffc75a' });
+      }]);
+    }
     for (const s of g.shots) if (seen(s.x, s.y)) list.push([s.y, () => {
       const own = s.from !== 'frog', nut = s.from === 'turret', x = X(s.x), y = Y(s.y - 0.4);
       c.fillStyle = 'rgba(18,40,48,.3)'; c.beginPath(); c.ellipse(x, Y(s.y + 0.1), u * 0.12, u * 0.06, 0, 0, 7); c.fill();
@@ -713,8 +732,10 @@ export class Renderer {
       lamps.push({ x: o.tx + 0.5, y: o.ty + (cap ? 0.4 : big ? -1.7 : -0.6), r: big ? 4.2 : cap ? 1.3 : 2.5, color: GLOW_LIGHT[shroomLight(o.kind, o.look)], power: throb });
     }
     for (const q of g.crabs) if (q.kind === 'jelly' && view(q.x, q.y)) lamps.push({ x: q.x, y: q.y - 0.6, r: 2.3, color: '110,235,255', power: 1 });
+    this.blasts = this.blasts.filter((q) => q.until > performance.now());
+    for (const q of this.blasts) lamps.push({ x: q.x, y: q.y, r: 5.5, color: q.color, power: (q.until - performance.now()) / 380 * 1.6 });
     const spot = this.light('0,0,0');
-    for (const l of lamps) { d.globalAlpha = 0.62 * l.power; d.drawImage(spot, (X(l.x) - l.r * this.unit) * k, (Y(l.y) - l.r * this.unit) * k, l.r * 2 * this.unit * k, l.r * 2 * this.unit * k); }
+    for (const l of lamps) { d.globalAlpha = Math.min(1, 0.62 * l.power); d.drawImage(spot, (X(l.x) - l.r * this.unit) * k, (Y(l.y) - l.r * this.unit) * k, l.r * 2 * this.unit * k, l.r * 2 * this.unit * k); }
     d.globalAlpha = 1;
     if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
     c.drawImage(this.dark, 0, 0, W, H);

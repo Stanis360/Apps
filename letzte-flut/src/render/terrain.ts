@@ -33,7 +33,11 @@ function colorAt(BANDS: [number, RGB][], h: number): RGB {
 export type FineHeights = Float32Array<ArrayBuffer>;
 export function fineHeights(island: Island): FineHeights {
   const fine = new Float32Array(FN * FN);
-  for (let y = 0; y < FN; y++) for (let x = 0; x < FN; x++) fine[y * FN + x] = heightAt(island.heights, (x + 0.5) / FINE, (y + 0.5) / FINE);
+  for (let y = 0; y < FN; y++) for (let x = 0; x < FN; x++) {
+    const h = heightAt(island.heights, (x + 0.5) / FINE, (y + 0.5) / FINE), edge = Math.min(x, y, FN - 1 - x, FN - 1 - y) / FINE;
+    // Zum Kartenrand hin gleichmäßig tief, sonst sieht man dort eine Kante im Wasser.
+    fine[y * FN + x] = h < 0 && edge < 9 ? -6 + (h + 6) * (edge / 9) : h;
+  }
   return fine;
 }
 

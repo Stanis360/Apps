@@ -1,4 +1,4 @@
-export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian';
+export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian' | 'nut';
 export type Cost = Partial<Record<Item, number>>;
 export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
 export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret';
@@ -112,6 +112,8 @@ export const BOSS = {
   /** Ringentladung auf der Pilzinsel: nah am Boss ist man sicher. */
   ringIn: 2.4, ringOut: 6.2, ringPlayer: 22, ringBuild: 20,
 };
+/** Knallnuss: fällt aus manchen Palmen, fliegt im Bogen über alles hinweg und platzt beim Aufprall. */
+export const NUT = { share: 0.32, range: 7.5, flight: 0.55, every: 0.6, radius: 2.1, damage: 36, boss: 40, throwSeconds: 0.22 };
 /** Kokoskanone: schießt von selbst auf den nächsten Angreifer. */
 export const TURRET = { range: 6.8, seconds: 1.5, damage: 17, speed: 12, max: 4 };
 export const FIRE = { range: 3.4 };

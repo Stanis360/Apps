@@ -95,6 +95,7 @@ export function loadGame(s: Store | null, slot: SaveSlot = 'story'): { game: Gam
   g.nextBombAt ??= 0;
   g.items.hardwood ??= 0;
   g.items.obsidian ??= 0;
+  g.items.nut ??= 0;
   g.log ??= { ...newLog(), partial: true };
   if (g.trip) g.trip.log ??= { ...newLog(), partial: true };
   for (const c of g.crabs) c.kind ??= 'crab';

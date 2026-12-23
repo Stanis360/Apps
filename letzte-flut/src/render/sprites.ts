@@ -693,7 +693,12 @@ export function toolSprite(tool: ToolId): Sprite {
 export function itemSprite(item: Item): Sprite {
   if (item === 'wreck') return wreckSprite();
   return sprite(`item-${item}`, 32, 32, 16, 16, (c) => {
-    if (item === 'wood') {
+    if (item === 'nut') {
+      oval(c, 0, 2, 10, 9.4, '#5a3318'); oval(c, -1.4, 0.6, 8, 7.4, '#8a5429'); oval(c, -3.6, -2.4, 3.6, 2.4, '#c08a50', -0.5);
+      for (const [x, y] of [[1, 3], [5, 1.6], [3.4, 6]]) oval(c, x, y, 1.3, 1.3, '#2e180a');
+      c.beginPath(); c.moveTo(1, -7); c.quadraticCurveTo(3, -13, 8, -11); c.strokeStyle = '#e9ddb8'; c.lineWidth = 1.8; c.stroke();
+      oval(c, 8.4, -11.4, 2.6, 2.6, '#ff9a3c'); oval(c, 8.4, -11.4, 1.3, 1.3, '#fff3c9');
+    } else if (item === 'wood') {
       for (const [x, y] of [[-3, 5], [3, -3]]) {
         c.save(); c.translate(x, y); c.rotate(-0.35);
         poly(c, [-9, -4, 9, -4, 9, 4, -9, 4], '#9b6a3c'); oval(c, 9, 0, 2.6, 4, '#e2b678'); oval(c, 9, 0, 1.2, 2, '#b98548'); oval(c, -9, 0, 2, 4, '#9b6a3c');

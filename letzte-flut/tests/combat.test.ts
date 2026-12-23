@@ -159,3 +159,17 @@ test('Flitzkrabben kommen zu zweit, und in der Bossnacht kommen weniger Angreife
   expect(waveOf(def, 1)).toBeLessThan(def.waves[1]);
   expect(waveOf(def, 2)).toBe(def.waves[2]);
 });
+
+test('eine Knallnuss trifft alle im Umkreis, knackt Häuser und schont Spieler und Bauten', () => {
+  g.time = 5;
+  g.items.nut = 1;
+  place(g, w, 'palisade', 44, 41);
+  g.crabs = [beast('crab', 44, 40.5), beast('hermit', 45, 40.5), beast('crab', 52, 40.5)];
+  const hp = g.buildings[0].hp, events = [...run(0.05, { ...IDLE, toss: { x: 44.5, y: 40.5 } }), ...run(0.7)];
+  expect(events.filter((e) => e.type === 'bang')).toHaveLength(1);
+  expect(g.items.nut).toBe(0);
+  expect(g.crabs.map((c) => c.hp < c.max!)).toEqual([true, true, false]);
+  expect(g.crabs[1].cracked).toBe(true);
+  expect(g.buildings[0].hp).toBe(hp);
+  expect(run(1, { ...IDLE, toss: { x: 44.5, y: 40.5 } }).some((e) => e.type === 'toss')).toBe(false);
+});

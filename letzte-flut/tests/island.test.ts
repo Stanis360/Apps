@@ -11,11 +11,11 @@ test('gleicher Seed ergibt dieselbe Insel, anderer eine andere', () => {
 });
 
 test.each(ISLANDS)('$id über 30 Seeds: genug Material über der ersten Flutlinie, alle Kisten, Rand ist Meer', (def) => {
-  const need: Record<Item, number> = { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 };
+  const need: Record<Item, number> = { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0, nut: 0 };
   for (const c of [...def.boat, BUILDS.boat.cost, ...Object.values(TOOLS)]) for (const [i, n] of Object.entries(c) as [Item, number][]) if (n) need[i as Item] += n;
   for (let seed = 1; seed <= 30; seed++) {
     const { island, objects, start } = makeIsland(def, seed);
-    const have: Record<string, number> = { wood: 0, stone: 0, fiber: 0, hardwood: 0, obsidian: 0 };
+    const have: Record<string, number> = { wood: 0, stone: 0, fiber: 0, hardwood: 0, obsidian: 0, nut: 0 };
     for (const o of objects) {
       const h = tileHeight(island.heights, o.tx, o.ty);
       expect(h).toBeGreaterThan(def.seaLevels[0]);

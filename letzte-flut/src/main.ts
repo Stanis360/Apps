@@ -36,6 +36,7 @@ const map = new IslandMap($('karte') as HTMLCanvasElement);
 $('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
 let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' = 'menu';
 let building: BuildId | null = null;
+let nutHint = false;
 let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
@@ -237,6 +238,7 @@ function handle(events: GameEvent[]) {
       case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
       case 'gull': if (e.what !== 'peck') hud.toast(TEXT.gull[e.what]); break;
+      case 'gain': if (e.items.nut && game.items.nut === 1 && !nutHint) { nutHint = true; hud.toast(TEXT.nut); } break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); weatherToast(); break;
       case 'wreck': hud.toast(TEXT.wreck(e.count)); break;
       case 'plan':
@@ -368,6 +370,7 @@ function input(): Input {
     i.sling = Math.atan2(at.y - p.y, at.x - p.x);
     i.aim = i.sling;
   }
+  if (on('KeyT')) i.toss = renderer.toWorld(mouse.x, mouse.y);
   if (mouse.down && !building) {
     const at = renderer.toWorld(mouse.x, mouse.y);
     i.swing = true;

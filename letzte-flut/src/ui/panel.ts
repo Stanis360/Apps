@@ -55,7 +55,7 @@ function keys(short = false) {
   for (const [k, v] of [
     ['W A S D', 'laufen'], ['Linksklick', 'schlagen: sammeln und kämpfen (auch Leertaste)'], ['1 bis 3', 'Werkzeug herstellen'],
     ['4 bis 9', 'Bauteil wählen, dann Linksklick'], ['E', 'Kiste öffnen, Boot beladen, reparieren'], ['F', 'essen'], ['N', 'Flut sofort rufen, wenn du fertig bist'], ['L', 'letzten Brief zeigen oder weglegen'], ['Q', 'Stein schleudern (Schleuder mit Taste 0, ab dem Dschungel)'], ['Rechtsklick', 'abbrechen oder abreißen'],
-    ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar'], ['V', 'Bauwerk verstärken: hält mehr aus'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'],
+    ['K', 'Karte zeigen oder schließen'], ['Umschalt', 'ausweichen: kurz unverwundbar'], ['T', 'Knallnuss zur Maus werfen (aus Palmen)'], ['V', 'Bauwerk verstärken: hält mehr aus'], ['R', 'Kokoskanone bauen (Bauplan vom ersten Boss)'],
   ].filter(([k]) => !short || ['W A S D', 'Linksklick', '1 bis 3', '4 bis 9', 'E', 'Umschalt'].includes(k))) dl.append(el('dt', k), el('dd', v));
   return dl;
 }
@@ -275,5 +275,5 @@ export function showChoice(end: (e: Ending) => void, before = '') {
 
 export function showEnding(e: Ending, end: (e: Ending) => void, menu: () => void) {
   const { title, text, letter } = ENDINGS[e];
-  show(el('h2', title), el('p', text), paper(letter), row(['Zum Menü', menu], [STORY.other, () => end(e === 'plug' ? 'review' : 'plug')]));
+  show(el('h2', title), el('p', text), paper(letter), el('p', STORY.secret, 'klein'), row(['Zum Menü', menu], [STORY.other, () => end(e === 'plug' ? 'review' : 'plug')]));
 }

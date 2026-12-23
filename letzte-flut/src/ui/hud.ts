@@ -34,7 +34,7 @@ export function letterParts(l: Letter): HTMLElement[] {
   });
 }
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
-const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'berry', 'meat'];
+const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'nut', 'berry', 'meat'];
 
 export type Slot = { key: number | 'R'; tool: ToolId; build?: undefined } | { key: number | 'R'; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
@@ -228,6 +228,7 @@ export class Hud {
     this.stock.get('wreck')!.box.hidden = g.items.wreck === 0;
     this.stock.get('hardwood')!.box.hidden = g.items.hardwood === 0 && g.islandIndex !== 1 && g.islandIndex !== 3;
     this.stock.get('obsidian')!.box.hidden = g.items.obsidian === 0 && g.islandIndex !== 2;
+    this.stock.get('nut')!.box.hidden = !g.items.nut;
     this.stock.get('meat')!.box.hidden = g.items.meat === 0;
 
     for (const { slot, el, costs } of this.slots) {

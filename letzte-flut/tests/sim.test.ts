@@ -31,7 +31,7 @@ beforeEach(() => {
   g.objects = [];
   mapChanged(w);
   g.player.x = 40.5; g.player.y = 40.5;
-  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9, hardwood: 9, obsidian: 9 };
+  g.items = { wood: 200, stone: 200, fiber: 200, berry: 5, meat: 0, wreck: 9, hardwood: 9, obsidian: 9, nut: 0 };
 });
 
 test('das Meer steigt nur nachts und bis über den Gipfel', () => {
@@ -96,7 +96,7 @@ test('eingemauert: Krabben brechen durch und beißen', () => {
 test('zerbissenes Boot bekommt ein Leck, behält aber alle Teile und lässt sich flicken', () => {
   place(g, w, 'boat', 42, 40);
   g.player.x = 41.6;
-  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1, hardwood: 0, obsidian: 0 };
+  g.items = { wood: 40, stone: 10, fiber: 5, berry: 0, meat: 0, wreck: 1, hardwood: 0, obsidian: 0, nut: 0 };
   expect(interact(g, w)).toEqual([{ type: 'boatStage', stage: 1 }]);
   g.items.wood = 5;
   interact(g, w);
@@ -241,7 +241,7 @@ test('Spielstände und Profile aus der ersten Version laden weiter', () => {
   delete old.shots; delete old.slungAt; delete old.items.hardwood; delete old.items.obsidian; delete old.bombs; delete old.nextBombAt;
   const store = (value: unknown) => ({ getItem: () => JSON.stringify(value), setItem: () => {}, removeItem: () => {} });
   const back = loadGame(store(old))!.game;
-  expect(back).toMatchObject({ shots: [], bombs: [], items: { hardwood: 0, obsidian: 0 } });
+  expect(back).toMatchObject({ shots: [], bombs: [], items: { hardwood: 0, obsidian: 0, nut: 0 } });
   expect(back.crabs[0].kind).toBe('crab');
   expect(loadProfile(store({ plans: ['wall'], escapes: 2, bestSeconds: 700, muted: false }))).toMatchObject({ reached: 1, tools: [] });
 });

@@ -16,6 +16,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | R | Kokoskanone (Bauplan vom ersten Boss) |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, Boot beladen, reparieren, ablegen |
+| T | Knallnuss zur Maus werfen |
 | V | Bauwerk verstärken (einmal je Bauwerk) |
 | K | Karte der Insel zeigen oder schließen |
 | N | Flut sofort rufen, noch einmal N hält sie auf |
@@ -35,6 +36,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Bosse:** In einer der letzten Nächte jeder Insel kommt ein Boss: Direktor Kneifzange (schlägt im roten Kreis zu), Kapellmeister Quaak (spuckt in alle Richtungen), Sicherheitschef Glut (ruft Lavabrocken). Er lässt Material, Fleisch und ein weiteres Souvenir da, der erste auch den Bauplan der Kokoskanone. Wer ihn nicht besiegt, kann trotzdem entkommen.
 - **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
 - **Verstärken:** V macht das nächste Bauwerk einmalig besser: Palisade, Tor und Mauer halten etwa doppelt so viel aus, Feuer reicht weiter, Falle sticht stärker, Kanone schießt schneller. Zahlen: `UPGRADE` in `src/logic/balance.ts`.
+- **Knallnüsse:** fallen aus manchen Palmen (auf der Pilzinsel aus schlanken Pilzen). Sie fliegen über Mauern, treffen alle Angreifer im Umkreis, knacken Häuser und werfen sie zurück. Dem Spieler und Bauten tun sie nichts.
 - **Kevin:** Eine Möwe landet am Tag in der Nähe. Mit zwei Beeren (E) gehört sie bis zum Ende der Insel zum Spieler, bringt Beute und stürzt sich auf Angreifer. In Missionen gibt es sie nicht. Regeln: `src/logic/gull.ts`.
 - **Musik:** wird im Browser erzeugt (`src/music.ts`), je eine für Tag, Nacht und Boss. In der Pause lässt sie sich abschalten, M schaltet allen Ton aus.
 - **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.

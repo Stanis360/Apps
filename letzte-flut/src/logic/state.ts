@@ -92,6 +92,9 @@ export interface Game {
   nextBombAt: number;
   /** Zeitpunkt des letzten Steinwurfs. */
   slungAt: number;
+  /** Geworfene Knallnüsse im Flug: von wo, wohin und wann sie platzen. */
+  nuts?: { id: number; fx: number; fy: number; x: number; y: number; at: number }[];
+  nutAt?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
   spawned: number;
   kills: number;
@@ -117,6 +120,7 @@ export type GameEvent =
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
+  | { type: 'toss' } | { type: 'bang'; x: number; y: number }
   | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number; ring?: boolean } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
@@ -140,7 +144,7 @@ export function newGame(islandIndex: number, seed: number, plans: BuildId[] = []
     game: {
       ...mode, perks: [...perks], islandIndex, seed, rng: seed ^ 0x2f6e2b1, time: 0, skipped: 0, phase: 'playing',
       player: { x: start.x, y: start.y, facing: -Math.PI / 2, health: 100, hunger: 80, swingAt: -9, hurtAt: -9, moving: false, dashAt: -9, dashTo: 0, combo: 0, lastHit: -9 },
-      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0 },
+      items: { wood: 0, stone: 0, fiber: 0, berry: 0, meat: 0, wreck: 0, hardwood: 0, obsidian: 0, nut: 0 },
       tools: [...tools], plans: [...plans], objects, buildings: [], crabs: [], shots: [], bombs: [], nextBombAt: 25, slungAt: -9, drops: [],
       spawned: 0, kills: 0, log: newLog(), nextId: 10000,
     },

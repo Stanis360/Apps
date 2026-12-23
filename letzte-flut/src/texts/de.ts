@@ -2,7 +2,7 @@ import type { BuildId, Item, ToolId } from '../logic/balance';
 import type { PlaceProblem } from '../logic/actions';
 import type { LossCause } from '../logic/state';
 
-export const ITEM: Record<Item, string> = { wood: 'Holz', stone: 'Stein', fiber: 'Fasern', berry: 'Beeren', meat: 'Fleisch', wreck: 'Wrackteile', hardwood: 'Hartholz', obsidian: 'Obsidian' };
+export const ITEM: Record<Item, string> = { wood: 'Holz', stone: 'Stein', fiber: 'Fasern', berry: 'Beeren', meat: 'Fleisch', wreck: 'Wrackteile', hardwood: 'Hartholz', obsidian: 'Obsidian', nut: 'Knallnuss' };
 export const TOOL: Record<ToolId, { name: string; info: string }> = {
   axe: { name: 'Steinaxt', info: 'Bäume fallen doppelt so schnell.' },
   pick: { name: 'Spitzhacke', info: 'Felsen brechen doppelt so schnell.' },
@@ -104,6 +104,7 @@ export const TEXT = {
   rushOn: 'Du rufst die Flut. Noch einmal N hält sie auf.',
   allBeaten: 'Alle besiegt! Der Morgen kommt früher.',
   gull: { seen: 'Eine Möwe namens Kevin beobachtet dich. Er mag Beeren.', tame: 'Kevin gehört jetzt zu dir! Er holt Beute und hilft im Kampf.' },
+  nut: 'Eine Knallnuss! Mit T wirfst du sie zur Maus. Sie erwischt alle Angreifer im Umkreis.',
   bossDead: 'Boss besiegt! Er hat Material und Fleisch dagelassen.',
   bossPlan: 'Neuer Bauplan: Kokoskanone (Taste R). Den behältst du für immer.',
   fireOut: 'Das Wasser hat ein Lagerfeuer gelöscht.',
