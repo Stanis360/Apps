@@ -1,7 +1,7 @@
 import type { BuildId, ToolId } from './balance';
 import { TOOLS } from './balance';
 import { makeHeights } from './island';
-import { ISLANDS } from './islands';
+import { ISLANDS, STORY_ISLANDS } from './islands';
 import { clockAt } from './clock';
 import { tripSums } from './endless';
 import { DEFAULT_LOOK, owns, SKINS, SLOTS_LOOK, type Look } from './achievements';
@@ -60,7 +60,7 @@ export function loadProfile(s: Store | null): Profile {
     bestSeconds: typeof p.bestSeconds === 'number' ? p.bestSeconds : null,
     muted: p.muted === true, music: p.music !== false,
     // Wer schon vor der zweiten Insel entkommen ist, darf gleich weiter.
-    reached: Math.max(0, Math.min(ISLANDS.length - 1, Math.floor(Number(p.reached ?? (p.escapes ? 1 : 0)) || 0))),
+    reached: Math.max(0, Math.min(STORY_ISLANDS - 1, Math.floor(Number(p.reached ?? (p.escapes ? 1 : 0)) || 0))),
     finished: Number(p.finished) || 0,
     tools: Array.isArray(p.tools) ? p.tools.filter((t) => t in TOOLS) : [],
     letters: ISLANDS.map((_, i) => Math.max(0, Math.floor(Number(Array.isArray(p.letters) ? p.letters[i] : 0)) || 0)),
@@ -115,8 +115,8 @@ export function recordEscape(p: Profile, g: Game) {
   p.escapes++;
   // Die Bestzeit gilt für die Strandinsel, damit sie vergleichbar bleibt.
   if (g.islandIndex === 0) p.bestSeconds = Math.min(p.bestSeconds ?? Infinity, playedSeconds(g));
-  if (g.islandIndex === ISLANDS.length - 1) p.finished++;
-  p.reached = Math.min(ISLANDS.length - 1, Math.max(p.reached, g.islandIndex + 1));
+  if (g.islandIndex === STORY_ISLANDS - 1) p.finished++;
+  p.reached = Math.min(STORY_ISLANDS - 1, Math.max(p.reached, g.islandIndex + 1));
   for (const t of g.tools) if (!p.tools.includes(t)) p.tools.push(t);
 }
 

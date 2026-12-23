@@ -1,6 +1,7 @@
 import type { Look } from '../logic/achievements';
 import type { PerkId } from '../logic/perks';
 import { makeRng } from '../logic/rng';
+import type { IslandDef } from '../logic/islands';
 import type { BuildId, Item, ObjectKind, ToolId } from '../logic/balance';
 
 type Ctx = CanvasRenderingContext2D;
@@ -209,6 +210,68 @@ function thicket(c: Ctx, v: number) {
 }
 
 /** Verkohlter Baum auf der Vulkaninsel, manche mit glimmenden Rissen. */
+/** Hutfarben der Leuchtpilze von dunkel nach hell, zuletzt das Licht der Lamellen. */
+const GLOW_CAPS = [['#12625f', '#1f9a8e', '#55d8bf', '#c9fff0'], ['#4a2a86', '#7a4ac4', '#b487f2', '#f0dcff'], ['#1f3f8f', '#3569cf', '#74a9f7', '#d8ecff']];
+/** Lichtschein dazu, in der Reihenfolge der Hutfarben. Der letzte gehört zum Springpilz. */
+export const GLOW_LIGHT = ['80,240,215', '190,120,255', '95,165,255', '255,150,90'];
+/** Ein Pilz mit Fuß bei (x, y), Höhe h und Hutradius r. */
+function mushroom(c: Ctx, x: number, y: number, h: number, r: number, tones: string[], v: number, bend = 0) {
+  const s = r * 0.24, top = y - h;
+  c.beginPath(); c.moveTo(x - s * 1.5, y); c.quadraticCurveTo(x - s * 0.7 + bend, y - h * 0.5, x - s + bend * 0.4, top);
+  c.lineTo(x + s + bend * 0.4, top); c.quadraticCurveTo(x + s * 0.7 + bend, y - h * 0.5, x + s * 1.5, y); c.closePath();
+  c.fillStyle = '#d9cfe6'; c.fill();
+  c.beginPath(); c.moveTo(x + s * 0.2, y); c.quadraticCurveTo(x + s * 0.4 + bend, y - h * 0.5, x + s * 0.3 + bend * 0.4, top); c.lineTo(x + s + bend * 0.4, top); c.quadraticCurveTo(x + s * 0.7 + bend, y - h * 0.5, x + s * 1.5, y); c.closePath();
+  c.fillStyle = '#a394bd'; c.fill();
+  const cx = x + bend * 0.4;
+  // Lamellen leuchten von unten.
+  oval(c, cx, top, r * 0.98, r * 0.32, tones[3]);
+  for (let i = -3; i <= 3; i++) line(c, [cx + i * r * 0.08, top - r * 0.1, cx + i * r * 0.27, top + r * (0.28 - Math.abs(i) * 0.05)], tones[2], Math.max(0.5, r * 0.035));
+  const dome = (k: number, dx: number, dy: number) => { c.beginPath(); c.moveTo(cx - r * k + dx, top + dy); c.bezierCurveTo(cx - r * k + dx, top - r * 1.15 * k + dy, cx + r * k + dx, top - r * 1.15 * k + dy, cx + r * k + dx, top + dy); c.quadraticCurveTo(cx + dx, top + r * 0.16 * k + dy, cx - r * k + dx, top + dy); };
+  dome(1.04, 0, 0); c.fillStyle = tones[0]; c.fill();
+  c.save(); dome(1.04, 0, 0); c.clip();
+  oval(c, cx - r * 0.12, top - r * 0.5, r * 0.98, r * 0.52, tones[1]);
+  oval(c, cx - r * 0.26, top - r * 0.64, r * 0.62, r * 0.3, tones[2]);
+  // Punkte leuchten in der Farbe der Lamellen.
+  const rng = dice(v * 7 + Math.round(r) + 3);
+  for (let i = 0; i < 7; i++) { const a = rng() * 6.283, d = 0.2 + rng() * 0.65, k = r * (0.06 + rng() * 0.07); oval(c, cx + Math.cos(a) * r * d, top - r * 0.42 + Math.sin(a) * r * 0.3 * d, k * 1.2, k, tones[3]); }
+  c.restore();
+}
+function glowTree(c: Ctx, v: number, small: boolean) {
+  shadow(c, 3, 1, small ? 13 : 18, small ? 5 : 7);
+  if (small) {
+    mushroom(c, 7, 2, 20, 8, GLOW_CAPS[(v + 1) % 3], v + 2, 2);
+    mushroom(c, -2, 2, 38, 14, GLOW_CAPS[v], v, -5 + v * 4);
+    mushroom(c, -9, 4, 9, 5, GLOW_CAPS[v], v + 1);
+  } else {
+    mushroom(c, 12, 3, 17, 9, GLOW_CAPS[v], v + 1, 2);
+    mushroom(c, 0, 3, 34, 22, GLOW_CAPS[v], v + 2, [2, -3, 0][v]);
+    mushroom(c, -12, 5, 11, 7, GLOW_CAPS[(v + 2) % 3], v + 3);
+  }
+}
+function glowGiant(c: Ctx, v: number) {
+  shadow(c, 5, 3, 30, 10);
+  // Kleine Etagen am Stamm, oben ein sehr breiter Hut.
+  mushroom(c, 20, 6, 20, 11, GLOW_CAPS[(v + 1) % 3], v + 4, 3);
+  mushroom(c, 0, 6, 66, 39, GLOW_CAPS[v], v + 5, v * 3 - 3);
+  for (const [x, y, r] of [[-9, -18, 8], [9, -32, 7], [-8, -44, 6]]) { oval(c, x, y + 1.4, r, r * 0.42, GLOW_CAPS[v][3]); oval(c, x, y, r, r * 0.4, GLOW_CAPS[v][1]); oval(c, x - 1.4, y - 0.8, r * 0.6, r * 0.2, GLOW_CAPS[v][2]); }
+  for (const [x, l] of [[-28, 13], [-15, 20], [17, 17], [29, 11]]) { line(c, [x, -56, x, -56 + l], GLOW_CAPS[v][2], 0.9); oval(c, x, -56 + l, 1.8, 2.2, GLOW_CAPS[v][3]); }
+  mushroom(c, -20, 8, 13, 8, GLOW_CAPS[(v + 2) % 3], v + 6);
+}
+/** Springpilz: flach und breit, mit Punkten. squash von 0 bis 2 ist die Stauchung nach dem Absprung. */
+function bounceCap(c: Ctx, squash: number) {
+  const h = 12 - squash * 4, r = 14 + squash * 1.4;
+  shadow(c, 2, 5, 15, 6);
+  poly(c, [-6, 6, -5, 6 - h, 5, 6 - h, 6, 6], '#f3e2d0'); poly(c, [1, 6, 1.4, 6 - h, 5, 6 - h, 6, 6], '#c9a58f');
+  oval(c, 0, 6 - h, r, r * 0.42, '#ffd9b0');
+  c.beginPath(); c.moveTo(-r, 6 - h); c.bezierCurveTo(-r, -6 - h * 0.8, r, -6 - h * 0.8, r, 6 - h); c.quadraticCurveTo(0, 9 - h, -r, 6 - h); c.fillStyle = '#c4422f'; c.fill();
+  c.save(); c.clip();
+  oval(c, -2, -h + 0.5, r * 0.9, 6, '#f0703a'); oval(c, -4, -h - 1.4, r * 0.5, 3, '#ff9d5c');
+  for (const [x, y, q] of [[-8, 1, 2.2], [0, -1.6, 2.8], [8, 1.4, 2.1], [-2.6, 4, 1.7], [4.6, 4.2, 1.5]]) oval(c, x, y - h + 0.6, q * 1.2, q * 0.85, '#fff3d6');
+  c.restore();
+}
+export const bounceSprite = (squash: number) => sprite(`bounce${squash}`, 44, 34, 20, 20, (c) => bounceCap(c, squash), true);
+export const shroomLight = (kind: ObjectKind, look: number) => (kind === 'bounce' ? 3 : third(look));
+
 function charred(c: Ctx, v: number) {
   shadow(c, 6, 1, 14, 5);
   const bark = '#3b3036', light = '#5a4a4c';
@@ -562,10 +625,14 @@ function pattern(c: Ctx, sail: Look['sail']) {
 
 const third = (look: number) => Math.min(2, Math.floor(look * 3));
 
-export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, volcano = false, luggage = false): Sprite {
+export function objectSprite(kind: ObjectKind, look: number, damage: number, full: boolean, land: IslandDef['look'] = 'beach', luggage = false): Sprite {
   const v = third(look);
   if (luggage) return sprite(`suitcase${v}`, 40, 36, 20, 24, (c) => suitcase(c, v), true);
-  if (volcano && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v), true);
+  if (land === 'glow') {
+    if (kind === 'palm' || kind === 'tree') return sprite(`glow${kind}${v}`, 64, 74, 32, 62, (c) => glowTree(c, v, kind === 'palm'), true);
+    if (kind === 'giant') return sprite(`glowgiant${v}`, 100, 122, 50, 106, (c) => glowGiant(c, v), true);
+  }
+  if (land === 'volcano' && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v), true);
   switch (kind) {
     case 'palm': return sprite(`palm${v}`, 80, 86, 40, 74, (c) => palm(c, v), true);
     case 'tree': return sprite(`tree${v}`, 64, 72, 32, 62, (c) => tree(c, v), true);
@@ -575,6 +642,7 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
     case 'rock': { const d = damage > 0.5 ? 0.6 : damage > 0 ? 0.3 : 0; return sprite(`rock${v}${d}`, 44, 36, 22, 24, (c) => rock(c, v, d), true); }
     case 'fiber': return sprite(`fiber${v}`, 36, 36, 18, 28, (c) => fiber(c, v), true);
     case 'berry': return sprite(`berry${full}`, 40, 36, 20, 26, (c) => berry(c, full), true);
+    case 'bounce': return bounceSprite(0);
     case 'chest': return sprite('chest', 40, 34, 20, 22, chest, true);
   }
 }
@@ -653,7 +721,7 @@ export function itemSprite(item: Item): Sprite {
   });
 }
 
-export type DecorKind = 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones';
+export type DecorKind = 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones' | 'glowcap' | 'bluetuft';
 /** Kleinkram für den Boden, siehe decor.ts. */
 export function decorSprite(kind: DecorKind, v: number): Sprite {
   return sprite(`decor-${kind}${v}`, 28, 24, 14, 16, (c) => {
@@ -702,6 +770,10 @@ export function decorSprite(kind: DecorKind, v: number): Sprite {
       case 'mushroom':
         for (const [x, y, r] of [[-3, 0, 3.4], [3, 2, 2.6]]) { line(c, [x, y + 1.5, x, y - 2], '#f3e6cb', r * 0.6); c.beginPath(); c.ellipse(x, y - 2, r, r * 0.9, 0, Math.PI, 0); c.fillStyle = ['#e4573d', '#d08a3c', '#8f6fc0'][v]; c.fill(); oval(c, x - 1, y - 3.4, 0.7, 0.5, '#fff3dc'); }
         break;
+      case 'glowcap':
+        for (const [x, y, r] of [[-4, 1, 3.6], [2.4, -1, 4.6], [6.6, 3, 2.8]]) mushroom(c, x, y + 2, r * 1.7, r, GLOW_CAPS[v], v);
+        break;
+      case 'bluetuft': blades(['#1f5f68', '#2f8582', '#63b8a0', '#8f8fd8'], 7, 9); break;
       case 'leaves':
         for (let i = 0; i < 4; i++) oval(c, -7 + rng() * 14, -2 + rng() * 6, 2.3, 1.1, ['#b5803c', '#8f9a3c', '#c9a14a'][i % 3], rng() * 3);
         break;

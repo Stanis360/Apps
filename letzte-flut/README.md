@@ -2,7 +2,7 @@
 
 Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel, das Meer steigt jede Nacht. Bau ein Boot, bevor nach der letzten Nacht alles unter Wasser steht. Konzept: `docs/superpowers/specs/2026-12-22-letzte-flut-design.md`.
 
-**Stand: drei Inseln bis zum Festland.** Strand (drei Nächte, höchstens 9,5 Minuten), Dschungel (vier Nächte, höchstens 14,5 Minuten) und Vulkan (fünf Nächte, höchstens 19 Minuten). Jede Insel ist zufällig. Dazu kommen Missionen und der Endlos-Urlaub.
+**Stand: drei Inseln bis zum Festland und eine geheime danach.** Strand (drei Nächte, höchstens 9,5 Minuten), Dschungel (vier Nächte, höchstens 14,5 Minuten) und Vulkan (fünf Nächte, höchstens 19 Minuten). Jede Insel ist zufällig. Dazu kommen Missionen und der Endlos-Urlaub.
 
 ## Steuerung
 
@@ -48,6 +48,15 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Panzerkrabben** halten viel mehr aus und beißen härter zu als andere Krabben.
 - **Geschichte:** Bei der Ankunft und in jeder Kiste kommt ein kurzer Brief vom Reiseveranstalter. Er liegt am Rand und hält das Spiel nicht an. L legt ihn weg oder zeigt ihn wieder, alle gelesenen stehen unter „Post“ in Menü und Pause.
 - **Ende:** Wer vom Vulkan entkommt, erreicht das Festland und wählt eines von zwei Enden. Danach lässt sich das Ende im Menü noch einmal ansehen.
+
+## Geheimtipp: Pilzinsel
+
+Vierte Insel, im Menü frei, sobald das Festland einmal erreicht ist. Sie gehört nicht zur Geschichte, kommt aber auch im Endlos-Urlaub vor.
+
+- **Leuchtpilze** statt Bäumen, die nachts Licht geben. Hartholz kommt von den Riesenpilzen.
+- **Springpilze** werfen den Spieler in Laufrichtung über Zäune und Bäume und schleudern Angreifer von ihm weg.
+- **Leuchtquallen** schweben über Mauern, werden von Feuer angelockt und entladen sich nach einer Warnung im Umkreis.
+- **Nachtportier Wabbel** ist der Boss: Sein Ring trifft außen, nah bei ihm ist man sicher.
 
 ## Endlos-Urlaub
 

@@ -5,7 +5,7 @@ export type ChestContent = 'wall' | 'trap' | 'supplies' | 'luggage' | 'parcel';
 /** Jede Insel der Reise ist ein Eintrag hier. Neue Inseln hinten anhängen. */
 export interface IslandDef {
   id: string;
-  look: 'beach' | 'jungle' | 'volcano';
+  look: 'beach' | 'jungle' | 'volcano' | 'glow';
   /** Landradius in Feldern. */
   radius: number;
   /** Wie zerklüftet die Küste ist. */
@@ -20,6 +20,8 @@ export interface IslandDef {
   /** Wie viele davon Flitzkrabben und Einsiedlerkrebse sind. Fehlt in alten Spielständen. */
   runners?: number[];
   hermits?: number[];
+  /** Leuchtquallen, nur auf der Pilzinsel. */
+  jellies?: number[];
   /** Ab dieser Höhe ist der Boden Lava und gesperrt. */
   lava?: number;
   /** Sekunden zwischen zwei Ausbrüchen, je Tag. */
@@ -31,7 +33,7 @@ export interface IslandDef {
   bossHp?: number;
   daySeconds: number;
   nightSeconds: number;
-  counts: { tree: number; rock: number; fiber: number; berry: number; giant: number; thicket: number; obsidian: number };
+  counts: { tree: number; rock: number; fiber: number; berry: number; giant: number; thicket: number; obsidian: number; bounce?: number };
   /** Kisten: Höhe von, Höhe bis, Inhalt. */
   chests: [number, number, ChestContent][];
   /** Was Rumpf, Mast und Segel kosten. */
@@ -48,6 +50,12 @@ export const bossNight = (def: IslandDef) => (def.boss ? def.waves.length - (sin
 export const bossOn = (def: IslandDef, day: number) => (def.bosses ? (def.bosses[day] ?? null) : day === bossNight(def) ? def.look : null);
 /** Angreifer einer Nacht. In der Bossnacht kommen weniger, damit der Boss die Bühne hat. */
 export const waveOf = (def: IslandDef, day: number) => Math.round(def.waves[day] * (bossOn(def, day) ? 0.6 : 1));
+
+/** Reihenfolge für Texte und Werte je Landschaft. */
+export const LOOKS: IslandDef['look'][] = ['beach', 'jungle', 'volcano', 'glow'];
+/** So viele Inseln hat die Geschichte. Danach kommt der Geheimtipp. */
+export const STORY_ISLANDS = 3;
+export const SECRET = 3;
 
 export const ISLANDS: IslandDef[] = [
   {
@@ -111,5 +119,27 @@ export const ISLANDS: IslandDef[] = [
     chests: [[1.4, 2, 'supplies'], [2.2, 3.2, 'trap'], [3.6, 4.6, 'supplies'], [5, 6.2, 'supplies'], [6.8, 8.6, 'wall']],
     boat: [{ wood: 60, obsidian: 6 }, { wood: 36, stone: 24, wreck: 5 }, { fiber: 50, obsidian: 6, wreck: 6 }],
     wreck: [3, 6, 9, 12],
+  },
+  // Geheimtipp nach dem Ende der Geschichte.
+  {
+    id: 'pilz',
+    look: 'glow',
+    radius: 34,
+    rough: 0.13,
+    peak: 9.8,
+    seaLevels: [1, 2.3, 3.8, 5.6, 11.5],
+    waves: [11, 17, 22, 28],
+    frogs: [1, 2, 3, 4],
+    brutes: [0, 1, 2, 3],
+    runners: [2, 3, 4, 5],
+    hermits: [0, 1, 2, 3],
+    jellies: [3, 5, 7, 9],
+    boss: true,
+    daySeconds: 145,
+    nightSeconds: 70,
+    counts: { tree: 150, rock: 85, fiber: 85, berry: 44, giant: 26, thicket: 30, obsidian: 0, bounce: 34 },
+    chests: [[1.4, 2.3, 'supplies'], [2.6, 3.8, 'trap'], [4.2, 5.6, 'supplies'], [6.2, 9.8, 'wall']],
+    boat: [{ wood: 55, hardwood: 10 }, { hardwood: 12, stone: 22, wreck: 4 }, { fiber: 48, wreck: 6 }],
+    wreck: [4, 8, 12],
   },
 ];

@@ -2,7 +2,7 @@ import { BOAT_LEAK, BUILD_ORDER, BUILDS, TOOL_ORDER, TOOLS, type BuildId, type C
 import { boatOf, canPay, edible, interaction, known, missing, type PlaceProblem, upgradable } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
-import { sinks } from '../logic/islands';
+import { LOOKS, sinks } from '../logic/islands';
 import { progress } from '../logic/missions';
 import { weatherOf } from '../logic/weather';
 import { BOSS_TEXT, PERK_TEXT } from '../texts/souvenirs';
@@ -47,7 +47,7 @@ export const SLOTS: Slot[] = [
 
 /** Welche Plätze es auf dieser Insel gibt. */
 export function slotShown(g: Game, s: Slot): boolean {
-  const glass = g.tools.includes('glass') || (g.tools.includes('spear') && g.islandIndex >= 2);
+  const glass = g.tools.includes('glass') || (g.tools.includes('spear') && g.islandIndex === 2);
   if (s.build === 'turret') return known(g, 'turret');
   if (s.build === 'boat' && g.mission && g.mission.id !== 'rush') return false;
   if (s.tool === 'sling') return g.islandIndex > 0 || g.tools.includes('sling');
@@ -157,11 +157,11 @@ export class Hud {
     if (boat && boat.stage! >= boatStages(g).length) return GOAL.sail;
     if (night) return GOAL.night;
     if (!g.tools.length && !boat) return g.items.wood < 3 ? GOAL.wood : GOAL.tool;
-    const jungle = g.islandIndex === 1, volcano = g.islandIndex === 2;
+    const jungle = g.islandIndex === 1, volcano = g.islandIndex === 2, shroom = g.islandIndex === 3;
     if (volcano && !g.tools.includes('pick')) return GOAL.pick;
-    if (jungle && !g.tools.includes('axe')) return GOAL.axe;
+    if ((jungle || shroom) && !g.tools.includes('axe')) return GOAL.axe;
     if (!boat) return GOAL.boat;
-    if (boat.stage === 0) return jungle ? GOAL.hullHard : volcano ? GOAL.hullGlass : GOAL.hull;
+    if (boat.stage === 0) return jungle ? GOAL.hullHard : shroom ? GOAL.hullShroom : volcano ? GOAL.hullGlass : GOAL.hull;
     const parts = missing(g, boat).wreck ?? 0;
     if (parts > g.items.wreck) return g.drops.some((d) => d.item === 'wreck') ? GOAL.wreck : GOAL.protect;
     return GOAL.finish;
@@ -212,7 +212,7 @@ export class Hud {
     $('rolle').style.width = `${Math.max(0, wait) * 100}%`;
     const boss = g.crabs.find((q) => q.kind === 'boss');
     $('boss').hidden = !boss;
-    if (boss) { $('boss-name').textContent = BOSS_TEXT[['beach', 'jungle', 'volcano'].indexOf(boss.look ?? w.island.def.look)]; $('boss-leben').style.width = `${(boss.hp / boss.max!) * 100}%`; }
+    if (boss) { $('boss-name').textContent = BOSS_TEXT[LOOKS.indexOf(boss.look ?? w.island.def.look)]; $('boss-leben').style.width = `${(boss.hp / boss.max!) * 100}%`; }
     const perks = g.perks.join();
     if ($('souvenirs').dataset.now !== perks) {
       $('souvenirs').dataset.now = perks;
@@ -226,7 +226,7 @@ export class Hud {
       if (s.value.data !== v) s.value.data = v;
     }
     this.stock.get('wreck')!.box.hidden = g.items.wreck === 0;
-    this.stock.get('hardwood')!.box.hidden = g.items.hardwood === 0 && g.islandIndex !== 1;
+    this.stock.get('hardwood')!.box.hidden = g.items.hardwood === 0 && g.islandIndex !== 1 && g.islandIndex !== 3;
     this.stock.get('obsidian')!.box.hidden = g.items.obsidian === 0 && g.islandIndex !== 2;
     this.stock.get('meat')!.box.hidden = g.items.meat === 0;
 

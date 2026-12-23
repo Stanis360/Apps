@@ -112,7 +112,7 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #tafel dd { margin: 0; }
 #tafel .klein { font-size: 15px; color: var(--matt); }
 
-@media (max-width: 1180px) {
+@media (max-width: 1360px) {
   #vorrat { bottom: 124px; }
   .platz { width: 54px; } .platz canvas { width: 32px; height: 32px; } .platz small { font-size: 12px; gap: 3px; } .platz small canvas { width: 12px; height: 12px; }
   #koerper { bottom: 124px; width: 190px; } #knoepfe { bottom: 124px; flex-direction: column; } #ziel { width: 262px; font-size: 14px; } #boot li { font-size: 14px; gap: 2px 7px; }
@@ -131,7 +131,7 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #brief { position: absolute; right: 16px; bottom: 76px; width: 316px; animation: rein .3s ease-out; }
 #tafel .post { display: grid; gap: 14px; max-width: 460px; }
 #tafel > div > .brief { max-width: 460px; }
-@media (max-width: 1180px) { #brief { width: 262px; bottom: 224px; padding: 10px 14px; } #brief p { font-size: 15px; } }
+@media (max-width: 1360px) { #brief { width: 262px; bottom: 224px; padding: 10px 14px; } #brief p { font-size: 15px; } }
 .stoepsel svg { width: 190px; display: block; }
 #tafel .rekord { font: 900 34px/1 "Londrina Solid", Figtree, sans-serif; color: var(--sonne); }
 #meldungen p.erfolg, #tafel p.erfolg { background: var(--sonne); color: #3b2a08; font-weight: 700; padding: 10px 16px; border-radius: 10px; }
@@ -195,6 +195,6 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 .karten b { display: block; font: 900 25px/1.05 "Londrina Solid", Figtree, sans-serif; }
 .karten span { display: block; margin-top: 7px; font-weight: 600; font-size: 16px; }
 .karten small { display: block; margin-top: 9px; font-size: 14px; color: #7a5a45; }
-@media (max-width: 1180px) { #souvenirs { bottom: 320px; width: 190px; } }
+@media (max-width: 1360px) { #souvenirs { bottom: 320px; width: 190px; } }
 #karte { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: min(320px, 40vh); border-radius: 14px; box-shadow: 0 0 0 5px rgba(16, 48, 58, .92), 0 10px 26px rgba(4, 18, 26, .5); }
 #karte[hidden] { display: none; }

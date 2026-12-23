@@ -23,6 +23,8 @@ export function weatherOf(g: Pick<Game, 'seed' | 'islandIndex' | 'trip' | 'missi
   const r = rng();
   if (defOf(g).look === 'volcano') return night && r < 0.4 ? 'ash' : 'clear';
   if (!night) return r < 0.3 ? 'rain' : 'clear';
+  // Die leuchtenden Nächte der Pilzinsel sollen meistens klar sein.
+  if (defOf(g).look === 'glow') return r < 0.6 ? 'clear' : r < 0.78 ? 'rain' : r < 0.9 ? 'storm' : 'fog';
   return r < 0.34 ? 'clear' : r < 0.56 ? 'rain' : r < 0.78 ? 'fog' : 'storm';
 }
 

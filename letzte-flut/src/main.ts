@@ -5,7 +5,7 @@ import { tileHeight } from './logic/island';
 import { canRush, swingTarget, toggleRush, update, type Input } from './logic/sim';
 import { clearGame, loadGame, loadProfile, recordEscape, recordMission, recordTrip, keepPlans, saveGame, saveProfile, slotOf, takeLetter, toolsFor, type Ending } from './logic/save';
 import { nextTrip, startTrip } from './logic/endless';
-import { sinks } from './logic/islands';
+import { LOOKS, sinks } from './logic/islands';
 import { startMission, type Level, type MissionId } from './logic/missions';
 import { MISSION, MISSIONS_TEXT } from './texts/missionen';
 import { newGame, type Game, type GameEvent, type World } from './logic/state';
@@ -218,11 +218,11 @@ function ending(e: Ending) {
 /** Neue Angreifer vorstellen, wenn sie auf dieser Insel zum ersten Mal kommen. */
 function newcomers(night: number) {
   const { runners, hermits } = world.island.def, first = (list?: number[]) => list?.findIndex((n) => n > 0) === night;
+  if (first(world.island.def.jellies)) hud.toast(TEXT.jellies);
   if (first(runners)) hud.toast(TEXT.runners);
   if (first(hermits)) hud.toast(TEXT.hermits);
 }
 
-const LOOKS = ['beach', 'jungle', 'volcano'];
 function weatherToast() {
   const text = TEXT.weatherToast[weatherNow(game)];
   if (text) hud.toast(text);

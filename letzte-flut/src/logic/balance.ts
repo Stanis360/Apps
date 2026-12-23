@@ -2,7 +2,7 @@ export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'ha
 export type Cost = Partial<Record<Item, number>>;
 export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
 export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret';
-export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian';
+export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian' | 'bounce';
 
 export const MAP = 80;
 
@@ -71,6 +71,8 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
   fiber: { hits: 1, gives: { fiber: 2 }, solid: false },
   berry: { hits: 1, gives: { berry: 3 }, solid: false },
   chest: { hits: 1, gives: {}, solid: true },
+  // Springpilz: nur auf der Pilzinsel, lässt sich nicht abbauen.
+  bounce: { hits: 1, gives: {}, solid: false },
 };
 export const BERRY_REGROW = 100;
 
@@ -89,6 +91,10 @@ export const BRUTE = { ...CRAB, hp: 90, speed: 1.4, radius: 0.5, bitePlayer: 13,
 export const RUNNER = { ...CRAB, hp: 14, speed: 3.5, radius: 0.27, biteSeconds: 0.8, bitePlayer: 4, biteBuild: 3, meatChance: 0.15 };
 /** Einsiedlerkrebs: Sein Haus fängt Schläge von vorn ab, bis ein dritter Treffer in Folge oder eine Falle es knackt. */
 export const HERMIT = { ...CRAB, hp: 40, speed: 1.65, radius: 0.42, bitePlayer: 9, biteBuild: 10, meatChance: 0.8, shield: 0.2, front: 1.35 };
+/** Leuchtqualle: schwebt über Mauern hinweg, wird von Feuer angelockt und entlädt sich nach einer Warnung im Umkreis. */
+export const JELLY = { ...CRAB, hp: 24, speed: 1.55, radius: 0.36, meatChance: 0.25, near: 1, lure: 9, charge: 0.95, every: 2.8, zapRadius: 1.65, zapPlayer: 13, zapBuild: 15 };
+/** Springpilz: wirft den Spieler über Hindernisse und Angreifer zurück ins Weite. */
+export const BOUNCE = { reach: 0.55, seconds: 0.5, most: 0.9, factor: 2.6, rest: 1.2, throwSeconds: 0.45, throwSpeed: 8, damage: 9 };
 /** Lavabrocken aus dem Vulkan. Der Schatten am Boden warnt warnSeconds vorher. */
 export const BOMB = { warnSeconds: 1.9, radius: 1.15, player: 18, creature: 45, build: 18, spread: 5, obsidianChance: 0.45 };
 
@@ -99,10 +105,12 @@ export const FROG = {
 };
 /** Boss je Insel. In der vorletzten Nacht kommt er an Land. Die Lebenspunkte wachsen mit der Insel. */
 export const BOSS = {
-  ...CRAB, hp: 400, hpPerIsland: [340, 280, 600], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 15, biteBuild: 30, fireSlow: 1, meatChance: 1,
+  ...CRAB, hp: 400, hpPerIsland: [340, 280, 600, 480], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 15, biteBuild: 30, fireSlow: 1, meatChance: 1,
   /** So oft holt er zum Spezialangriff aus, so lange warnt er vorher. */
   from: 0.3, castEvery: 6, castSeconds: 1.1, castRange: 7.5,
   slamRadius: 2.9, slamPlayer: 24, slamBuild: 45, spits: 10, bombs: 5,
+  /** Ringentladung auf der Pilzinsel: nah am Boss ist man sicher. */
+  ringIn: 2.4, ringOut: 6.2, ringPlayer: 22, ringBuild: 20,
 };
 /** Kokoskanone: schießt von selbst auf den nächsten Angreifer. */
 export const TURRET = { range: 6.8, seconds: 1.5, damage: 17, speed: 12, max: 4 };

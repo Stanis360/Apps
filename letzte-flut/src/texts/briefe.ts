@@ -29,10 +29,18 @@ export const LETTERS: Letter[][] = [
     { from: 'beleg', title: 'Souvenirladen an Bord', text: '1 x rundes Ding mit Kette: 4,99. Verkauft an: Gast mit Strohhut. Vielen Dank für Ihren Einkauf!', sign: 'Umtausch ausgeschlossen' },
     { from: 'buero', title: 'Eine kleine Bitte', text: 'Falls Sie der Gast mit dem Strohhut sind: Schauen Sie bitte in Ihr Gepäck. Und erzählen Sie es niemandem. Es ist uns wirklich peinlich.', sign: TEAM },
   ],
+  [
+    { from: 'buero', title: 'Unser Geheimtipp', text: 'Diese Insel steht in keinem Katalog, weil niemand zurückkam, um sie zu bewerten. Die Pilze leuchten im Dunkeln. Bitte trotzdem nicht als Nachttisch verwenden.', sign: TEAM },
+    { from: 'buero', title: 'Der Fahrstuhl', text: 'Sie haben nach einem Aufzug gefragt. Bitte laufen Sie auf den Pilz mit den Punkten. Die Landung ist im Preis nicht enthalten.', sign: TEAM },
+    { from: 'gast', title: 'Endlich!', text: 'Der Shuttlebus war da! Er leuchtete, schwebte und hat mir einen Stromschlag verpasst. Ich gebe trotzdem fünf Sterne.', sign: 'Der Gast aus Zimmer 12' },
+    { from: 'buero', title: 'Ihr Nachtportier', text: 'Herr Wabbel arbeitet seit 1987 ohne Pause bei uns. Er hat kein Gehirn und ist trotzdem unser bester Mitarbeiter.', sign: TEAM },
+    { from: 'chef', title: 'Tagebuch vom Chef, Sonntag', text: 'Hier findet mich keiner. Es ist so schön dunkel. Nur die Pilze schauen mich an. Einer hat eben „Gute Nacht“ gesagt.', sign: 'Am geheimsten' },
+  ],
 ];
 
 export const STORY = {
   intro: 'Du hast die billigste Kreuzfahrt der Welt gebucht. Jetzt sitzt du auf einer Insel, und jede Nacht steigt das Meer. Bau ein Boot, bevor dein Urlaub ganz ins Wasser fällt.',
+  secretWon: (score: string) => `Du bist der erste Gast, der von der Pilzinsel zurückkommt. Du hast ${score}. Hinter dir leuchtet das Meer noch lange nach.`,
   luggage: 'In deinem Gepäck: ein rundes Ding mit Kette (Souvenir, 4,99).',
   noLetters: 'Noch keine Post. Der erste Brief kommt mit der Ankunft, die nächsten liegen in den Kisten.',
   letters: (n: number) => `Post (${n} von ${LETTERS.flat().length})`,

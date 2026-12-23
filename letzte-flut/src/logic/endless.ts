@@ -49,6 +49,7 @@ export function endlessDef(island: number, seed: number, level: number, motto: M
     frogs: waves.map((n) => Math.round(n * frogShare)),
     brutes: waves.map((n, i) => Math.round(n * bruteShare * (i ? 1 : 0.5))),
     runners: waves.map((n) => Math.round(n * (motto === 'group' ? 0.35 : level > 0 ? 0.18 : 0.08))),
+    ...(base.jellies && { jellies: waves.map((n) => Math.round(n * 0.25)) }),
     hermits: waves.map((n) => Math.round(n * (motto === 'guards' ? 0.25 : level > 0 ? 0.13 : 0))),
     ...(base.eruptions && { eruptions: each(nights, (i) => Math.max(6, (24 - level - i * 3) * (motto === 'stones' ? 0.6 : 1))) }),
     boss: level > 0 && level % 2 === 0,
@@ -65,7 +66,7 @@ function trip(seed: number, before: { island: number; motto: Motto } | null, sum
   const rng = makeRng(seed ^ 0x1b873593);
   const pick = <T>(list: T[]) => list[Math.floor(rng() * list.length)];
   // Der Urlaub beginnt nie auf dem Vulkan, und keine Insel gleicht der davor.
-  const island = pick([0, 1, 2].filter((i) => (before ? i !== before.island : i < 2)));
+  const island = pick(ISLANDS.map((_, i) => i).filter((i) => (before ? i !== before.island : i < 2)));
   const motto = before ? pick([...MOTTOS, ...(island === 2 ? ['stones' as const] : [])].filter((m) => m !== before.motto)) : 'start';
   return newGame(island, seed, plans, tools, { trip: { ...sums, motto, def: endlessDef(island, seed, sums.level, motto) }, perks });
 }

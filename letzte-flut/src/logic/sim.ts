@@ -1,11 +1,11 @@
-import { BERRY_REGROW, BOMB, BOSS, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, MAP, OBJECTS, PLAYER, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, JELLY, MAP, OBJECTS, PLAYER, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
-import { heightAt, tileHeight } from './island';
+import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { moveGull } from './gull';
-import { bossOn, sinks, waveOf, type IslandDef } from './islands';
+import { bossOn, LOOKS, sinks, waveOf, type IslandDef } from './islands';
 import { judge } from './missions';
 import { flowField, mainland, tilesOf } from './path';
 import { moveGold, VISIT, visits } from './visits';
@@ -21,7 +21,7 @@ const random = (g: Game) => {
   return v;
 };
 
-export const statsOf = (kind: CreatureKind) => (kind === 'frog' ? FROG : kind === 'brute' ? BRUTE : kind === 'boss' ? BOSS : kind === 'runner' ? RUNNER : kind === 'hermit' ? HERMIT : kind === 'gold' ? VISIT.gold : CRAB);
+export const statsOf = (kind: CreatureKind) => (kind === 'frog' ? FROG : kind === 'brute' ? BRUTE : kind === 'boss' ? BOSS : kind === 'runner' ? RUNNER : kind === 'hermit' ? HERMIT : kind === 'jelly' ? JELLY : kind === 'gold' ? VISIT.gold : CRAB);
 /** Größe und Biss. Frösche sind so groß wie Krabben. */
 const bodyOf = (kind: CreatureKind): typeof CRAB => (kind === 'frog' ? CRAB : (statsOf(kind) as typeof CRAB));
 const angleGap = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
@@ -43,11 +43,13 @@ function hurt(g: Game, amount: number, cause: LossCause, out: GameEvent[]) {
 }
 
 export const dashing = (g: Game) => g.time - g.player.dashAt < PLAYER.dashSeconds;
+/** Fliegt der Spieler gerade von einem Springpilz weg? Über Hindernissen etwas länger, damit er nicht darin landet. */
+export const bouncing = (g: Game) => g.time - (g.player.bounceAt ?? -9) < BOUNCE.seconds;
 export const dashWait = (g: Game) => PLAYER.dashEvery * (has(g, 'energy') ? PERK.dash : 1);
 
 /** Treffer durch Angreifer oder Lava. In der Ausweichrolle geht er vorbei. */
 function hitPlayer(g: Game, amount: number, cause: LossCause, out: GameEvent[]): boolean {
-  if (dashing(g)) return false;
+  if (dashing(g) || bouncing(g)) return false;
   g.player.hurtAt = g.time;
   g.log.hits++;
   out.push({ type: 'hurt' });
@@ -82,13 +84,26 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     p.dashTo = len > 0 ? Math.atan2(input.dy, input.dx) : p.facing;
     out.push({ type: 'dash' });
   }
-  const roll = dashing(g), dx = roll ? Math.cos(p.dashTo) : input.dx, dy = roll ? Math.sin(p.dashTo) : input.dy;
+  if (w.island.def.counts.bounce && depth < 0.1 && g.time - (p.bounceAt ?? -9) > BOUNCE.rest) {
+    const cap = g.objects.find((o) => o.kind === 'bounce' && Math.hypot(o.tx + 0.5 - p.x, o.ty + 0.5 - p.y) < BOUNCE.reach);
+    if (cap && (len > 0 || dashing(g))) {
+      p.dashTo = len > 0 ? Math.atan2(input.dy, input.dx) : p.dashTo;
+      p.bounceAt = g.time;
+      p.dashAt = -9;
+      out.push({ type: 'bounce', x: cap.tx + 0.5, y: cap.ty + 0.5, who: 'player' });
+    }
+  }
+  const air = bouncing(g), roll = dashing(g) || air, dx = roll ? Math.cos(p.dashTo) : input.dx, dy = roll ? Math.sin(p.dashTo) : input.dy;
   if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
-    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (roll ? PLAYER.dashFactor : 1);
+    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
     const { solid, barrier } = tilesOf(g, w);
+    const closed = (x: number, y: number) => solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x));
+    // Noch über einem Baum oder Zaun: weiterfliegen, bis Platz ist.
+    if (air && g.time + dt - p.bounceAt! >= BOUNCE.seconds && closed(p.x + dx * step, p.y + dy * step)) p.bounceAt! += dt;
     slide(p, dx * step, dy * step, PLAYER.radius, (tx, ty) => {
+      if (air) return isLava(w.island, tx, ty);
       const b = barrier.get(ty * MAP + tx);
       return solid.has(ty * MAP + tx) || (!!b && b.kind !== 'gate');
     });
@@ -97,7 +112,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     if (input.aim === null) p.facing = Math.atan2(dy, dx);
   }
   if (input.aim !== null) p.facing = input.aim;
-  if (depth > DEEP) hurt(g, PLAYER.swimDamage * (has(g, 'floaties') ? PERK.swimDamage : 1) * dt, sinks(w.island.def) && clockAt(w.island.def, g.time).day === w.island.def.waves.length - 1 ? 'flood' : 'swim', out);
+  if (depth > DEEP && !air) hurt(g, PLAYER.swimDamage * (has(g, 'floaties') ? PERK.swimDamage : 1) * dt, sinks(w.island.def) && clockAt(w.island.def, g.time).day === w.island.def.waves.length - 1 ? 'flood' : 'swim', out);
 }
 
 /** Was ein Schlag gerade treffen würde: Krabben zuerst, dann das nächste Objekt. */
@@ -111,7 +126,7 @@ export function swingTarget(g: Game, wide = false) {
   };
   const crabs = g.crabs.filter((c) => inFront(c.x, c.y, reach + bodyOf(c.kind).radius + (wide ? 0.35 : 0), wide ? 2.4 : has(g, 'fan') ? PERK.arc : 1));
   const object = g.objects
-    .filter((o) => o.kind !== 'chest' && (o.kind !== 'berry' || o.readyAt <= g.time) && inFront(o.tx + 0.5, o.ty + 0.5, REACH + 0.2, 0.95))
+    .filter((o) => o.kind !== 'chest' && o.kind !== 'bounce' && (o.kind !== 'berry' || o.readyAt <= g.time) && inFront(o.tx + 0.5, o.ty + 0.5, REACH + 0.2, 0.95))
     .sort((a, b) => Math.hypot(a.tx + 0.5 - p.x, a.ty + 0.5 - p.y) - Math.hypot(b.tx + 0.5 - p.x, b.ty + 0.5 - p.y))[0];
   return { crabs, object };
 }
@@ -275,7 +290,7 @@ function spawnCrabs(g: Game, w: World) {
     const n = def.waves[c.day], i = g.spawned;
     // Verteilt die besonderen Angreifer gleichmäßig über die Nacht.
     const due = (count: number, shift: number) => Math.floor(((i + 1) * count + shift) / n) > Math.floor((i * count + shift) / n);
-    const kind = due(def.frogs[c.day], 0) ? 'frog' : due(def.brutes[c.day], Math.floor(n / 2)) ? 'brute'
+    const kind = due(def.jellies?.[c.day] ?? 0, Math.floor(n / 5)) ? 'jelly' : due(def.frogs[c.day], 0) ? 'frog' : due(def.brutes[c.day], Math.floor(n / 2)) ? 'brute'
       : due(def.hermits?.[c.day] ?? 0, Math.floor(n / 3)) ? 'hermit' : due(def.runners?.[c.day] ?? 0, Math.floor(n / 4)) ? 'runner' : 'crab';
     for (let k = 0; k < (kind === 'runner' ? 2 : 1); k++) g.crabs.push({ id: g.nextId++, kind, x: x + k * 0.6, y, hp: statsOf(kind).hp, biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
     g.spawned++;
@@ -284,7 +299,6 @@ function spawnCrabs(g: Game, w: World) {
   // Gerade kein Uferplatz in Reichweite: Die Krabbe kommt beim nächsten Versuch.
 }
 
-const LOOKS = ['beach', 'jungle', 'volcano'] as const;
 /** War der Boss dieser Nacht schon da? */
 const bossWas = (g: Game, def: IslandDef, day: number) => (def.bosses ? g.bossDay === day : !!g.bossCame);
 
@@ -323,6 +337,13 @@ function bossCasts(g: Game, w: World, c: Crab, out: GameEvent[]): boolean {
     out.push({ type: 'slam', x: c.x, y: c.y });
     if (Math.hypot(p.x - c.x, p.y - c.y) < BOSS.slamRadius) hitPlayer(g, BOSS.slamPlayer, 'crab', out);
     for (const b of g.buildings) if (!b.leak && b.kind !== 'trap' && distanceTo(b, c.x, c.y) < BOSS.slamRadius) b.hp -= BOSS.slamBuild;
+  } else if (look === 'glow') {
+    // Ring um den Boss: Wer nah herangeht, steht sicher.
+    out.push({ type: 'slam', x: c.x, y: c.y, ring: true });
+    const inRing = (d: number) => d > BOSS.ringIn && d < BOSS.ringOut;
+    if (inRing(Math.hypot(p.x - c.x, p.y - c.y))) hitPlayer(g, BOSS.ringPlayer, 'jelly', out);
+    for (const b of g.buildings) if (!b.leak && b.kind !== 'trap' && inRing(distanceTo(b, c.x, c.y))) b.hp -= BOSS.ringBuild;
+    if (c.hp < maxHp(c) * 0.6 && g.crabs.filter((o) => o.kind === 'jelly').length < 5) g.crabs.push({ id: g.nextId++, kind: 'jelly', x: c.x + 1, y: c.y, hp: JELLY.hp, biteAt: 0, angle: 0, hurtAt: -9, leaving: false });
   } else if (look === 'jungle') {
     for (let i = 0; i < BOSS.spits; i++) {
       const a = c.angle + (i / BOSS.spits) * Math.PI * 2;
@@ -353,6 +374,39 @@ function fireTurrets(g: Game, out: GameEvent[]) {
   }
 }
 
+/** Die Leuchtqualle schwebt geradeaus über alles hinweg zum nächsten Feuer, sonst zum Spieler oder zum Boot. */
+function moveJelly(g: Game, w: World, c: Crab, dt: number, fires: Building[], boat: Building | undefined, haste: number, out: GameEvent[]) {
+  const p = g.player, from = (q: { x: number; y: number }) => Math.hypot(q.x - c.x, q.y - c.y);
+  if (c.leaving) {
+    c.castEnd = undefined;
+    const a = Math.atan2(c.y - MAP / 2, c.x - MAP / 2);
+    c.x += Math.cos(a) * JELLY.speed * 2 * dt; c.y += Math.sin(a) * JELLY.speed * 2 * dt;
+    return;
+  }
+  if (c.castEnd !== undefined) {
+    if (g.time < c.castEnd) return;
+    c.castEnd = undefined;
+    c.castAt = g.time + JELLY.every;
+    out.push({ type: 'zap', x: c.x, y: c.y });
+    if (from(p) < JELLY.zapRadius + PLAYER.radius) hitPlayer(g, JELLY.zapPlayer, 'jelly', out);
+    for (const b of g.buildings) if (!b.leak && b.kind !== 'trap' && distanceTo(b, c.x, c.y) < JELLY.zapRadius) b.hp -= JELLY.zapBuild;
+    return;
+  }
+  const lure = fires.map(centerOf).filter((q) => from(q) < JELLY.lure).sort((a, b) => from(a) - from(b))[0];
+  const ship = boat && centerOf(boat), to = lure ?? (ship && from(ship) < from(p) * 0.7 ? ship : p), d = from(to);
+  c.angle = Math.atan2(to.y - c.y, to.x - c.x);
+  if (Math.min(d, from(p)) < JELLY.near && g.time >= (c.castAt ?? 0)) { c.castEnd = g.time + JELLY.charge; return; }
+  if (d > 0.6) {
+    // Schwimmt in Stößen, wie Quallen das tun.
+    const v = JELLY.speed * haste * (0.55 + 0.9 * Math.max(0, Math.sin(g.time * 3.2 + c.id))) * dt;
+    c.x += Math.cos(c.angle) * v; c.y += Math.sin(c.angle) * v;
+  }
+  for (const o of g.crabs) {
+    const dx = c.x - o.x, dy = c.y - o.y, e = Math.hypot(dx, dy);
+    if (o !== c && o.kind === 'jelly' && e > 0.001 && e < 0.9) { c.x += (dx / e) * dt; c.y += (dy / e) * dt; }
+  }
+}
+
 function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
   const c0 = clockAt(w.island.def, g.time);
   if (g.crabs.length === 0) return;
@@ -361,12 +415,30 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
   const { solid, barrier } = tilesOf(g, w);
   const fires = g.buildings.filter((b) => b.kind === 'fire' && !b.out);
   const traps = g.buildings.filter((b) => b.kind === 'trap');
+  const caps = w.island.def.counts.bounce ? g.objects.filter((o) => o.kind === 'bounce') : [];
   const sky = weatherNow(g), fireRange = CRAB.fireRange * (sky === 'rain' || sky === 'storm' ? WEATHER.fireRange : 1), haste = sky === 'fog' || sky === 'ash' ? WEATHER.fogSpeed : 1;
   const p = g.player, prize = prizeOf(g), boat = prize?.leak ? undefined : prize;
   for (const c of g.crabs) {
     const m = bodyOf(c.kind);
     if (c.kind === 'gold') { moveGold(g, w, c, dt, (dx, dy) => slide(c, dx, dy, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx))); continue; }
     c.leaving = !c0.night && !c.guard;
+    if (c.flung) {
+      if (g.time < c.flung.until) {
+        const v = BOUNCE.throwSpeed * dt;
+        slide(c, Math.cos(c.flung.to) * v, Math.sin(c.flung.to) * v, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
+        continue;
+      }
+      c.flung = undefined;
+    }
+    if (c.kind === 'jelly') { moveJelly(g, w, c, dt, fires, boat, haste, out); continue; }
+    const cap = caps.length && c.kind !== 'boss' ? caps.find((o) => o.readyAt <= g.time && Math.hypot(o.tx + 0.5 - c.x, o.ty + 0.5 - c.y) < BOUNCE.reach) : undefined;
+    if (cap) {
+      cap.readyAt = g.time + BOUNCE.rest;
+      c.flung = { to: Math.atan2(c.y - p.y, c.x - p.x), until: g.time + BOUNCE.throwSeconds };
+      out.push({ type: 'bounce', x: cap.tx + 0.5, y: cap.ty + 0.5, who: 'crab' });
+      damageCrab(g, c, BOUNCE.damage, out);
+      continue;
+    }
     let ax = 0, ay = 0;
     const toPlayer = Math.hypot(p.x - c.x, p.y - c.y);
     if (c.leaving) {

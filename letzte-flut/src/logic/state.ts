@@ -21,11 +21,13 @@ export interface Building {
   aim?: number;
 }
 
-export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold';
+export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold' | 'jelly';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Nur Boss: volle Lebenspunkte, nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number;
+  /** Von einem Springpilz weggeschleudert: Richtung und bis wann. */
+  flung?: { to: number; until: number };
   /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
   cracked?: boolean;
   /** Bewacht am Tag ein Hilfspaket und greift erst in der Nähe an. */
@@ -46,7 +48,7 @@ export interface Log {
 export const newLog = (): Log => ({ hits: 0, fires: 0, walls: 0, leaks: 0, chests: 0, meat: 0, crafted: 0, sling: 0, traps: 0, bombs: 0 });
 
 export type Phase = 'playing' | 'won' | 'lost';
-export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time' | 'chief';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time' | 'chief' | 'jelly';
 
 export interface Game {
   /** Nur im Endlos-Urlaub. islandIndex nennt dann die Landschaft. */
@@ -65,7 +67,7 @@ export interface Game {
   cause?: LossCause;
   player: { x: number; y: number; facing: number; health: number; hunger: number; swingAt: number; hurtAt: number; moving: boolean;
     /** Letzte Ausweichrolle und ihre Richtung, dazu die laufende Schlagfolge. */
-    dashAt: number; dashTo: number; combo: number; lastHit: number };
+    dashAt: number; dashTo: number; /** Letzter Absprung von einem Springpilz. */ bounceAt?: number; combo: number; lastHit: number };
   /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
   perks: PerkId[];
   offer?: PerkId[];
@@ -114,7 +116,8 @@ export type GameEvent =
   | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
-  | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }
+  | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
+  | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number; ring?: boolean } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }

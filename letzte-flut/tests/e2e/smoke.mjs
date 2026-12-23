@@ -104,7 +104,7 @@ try {
   check((await S(() => window.spiel.mode)) === 'pause', 'Pause mit Esc');
   await page.click('text=Musik aus');
   check(await page.isVisible('text=Musik an'), 'Musik lässt sich in der Pause abschalten');
-  await page.click('text=Post (2 von 15)');
+  await page.click('text=Post (2 von 20)');
   check((await page.locator('#tafel .brief').count()) === 2, 'Gelesene Briefe stehen in der Post');
   await shot('13-post');
   await page.click('text=Zurück');
@@ -335,7 +335,7 @@ try {
   await page.click('text=Zum Menü');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 22 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 23 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');

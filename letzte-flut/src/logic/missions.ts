@@ -93,7 +93,7 @@ export const MISSIONS: Plan[] = [
 export const planOf = (id: MissionId) => MISSIONS.find((m) => m.id === id)!;
 
 export function startMission(id: MissionId, level: Level): { game: Game; world: World } {
-  const plan = planOf(id), def: IslandDef = { ...ISLANDS[plan.island], boss: false, runners: [], hermits: [], ...plan.def(level) };
+  const plan = planOf(id), def: IslandDef = { ...ISLANDS[plan.island], boss: false, runners: [], hermits: [], jellies: [], ...plan.def(level) };
   const run = newGame(plan.island, plan.seed, plan.plans, plan.tools, { mission: { id, level, need: plan.need?.[level] ?? 0, found: 0, def } });
   Object.assign(run.game.items, plan.items);
   if (id === 'light') buildTower(run.game, run.world);

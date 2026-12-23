@@ -132,5 +132,6 @@ export function makeIsland(def: IslandDef, seed: number): { island: Island; obje
   scatter(c.fiber, (h) => (h < 1.8 ? 0.2 : h < 6 ? 1 : 0.2), () => 'fiber');
   scatter(c.berry, (h) => (h < 2 ? 0.05 : h < 6 ? 1 : 0.3), () => 'berry');
   scatter(c.thicket, (h) => (h < 2 ? 0.15 : 1), () => 'thicket');
+  if (c.bounce) scatter(c.bounce, (h) => (h < 1.6 ? 0 : 1), () => 'bounce');
   return { island: { def, seed, heights }, objects, start };
 }

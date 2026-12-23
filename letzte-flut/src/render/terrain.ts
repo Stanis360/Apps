@@ -17,6 +17,10 @@ const JUNGLE: [number, RGB][] = [
   [-6, [58, 92, 82]], [0.2, [120, 128, 88]], [1, [202, 176, 124]], [1.55, [214, 190, 136]], [1.8, [116, 146, 72]],
   [2.4, [84, 138, 70]], [3.8, [58, 118, 66]], [4.1, [46, 104, 64]], [5.7, [40, 92, 60]], [6, [54, 98, 60]], [8, [82, 108, 74]], [8.6, [120, 124, 102]], [11, [150, 150, 128]],
 ];
+const GLOW: [number, RGB][] = [
+  [-6, [44, 66, 104]], [0.2, [112, 112, 146]], [1, [178, 164, 192]], [1.7, [204, 190, 214]], [1.95, [84, 136, 136]],
+  [2.6, [62, 128, 122]], [4.4, [54, 116, 116]], [4.8, [66, 88, 130]], [7.8, [60, 72, 118]], [8.2, [96, 90, 132]], [11, [126, 118, 160]],
+];
 const VOLCANO: [number, RGB][] = [
   [-6, [48, 60, 70]], [0.2, [72, 70, 74]], [1, [96, 88, 88]], [1.8, [112, 102, 98]], [2.1, [104, 98, 78]],
   [3.1, [96, 94, 70]], [3.4, [92, 80, 74]], [4.5, [82, 70, 70]], [4.8, [74, 62, 66]], [6.1, [66, 54, 60]], [6.4, [60, 48, 54]], [8.4, [54, 40, 46]], [8.8, [92, 40, 34]], [9.2, [60, 26, 26]], [11, [60, 26, 26]],
@@ -40,7 +44,7 @@ export function paintTerrain(island: Island, fine: FineHeights): HTMLCanvasEleme
   small.width = small.height = FN;
   const sc = small.getContext('2d')!;
   const data = sc.createImageData(FN, FN), rng = makeRng(island.seed + 7);
-  const jungle = island.def.look === 'jungle', volcano = island.def.look === 'volcano', bands = jungle ? JUNGLE : volcano ? VOLCANO : BANDS;
+  const jungle = island.def.look === 'jungle', volcano = island.def.look === 'volcano', bands = jungle ? JUNGLE : island.def.look === 'glow' ? GLOW : volcano ? VOLCANO : BANDS;
   const ledges = island.def.seaLevels.slice(1, -1);
   const get = (x: number, y: number) => fine[Math.max(0, Math.min(FN - 1, y)) * FN + Math.max(0, Math.min(FN - 1, x))];
   for (let y = 0; y < FN; y++) {

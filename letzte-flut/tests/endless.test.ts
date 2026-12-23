@@ -87,7 +87,7 @@ test('Rekord: erst Nächte, dann Inseln; ohne Nacht kein Rekord; Story bleibt un
 });
 
 test('ein einfacher automatischer Spieler kommt meistens über die ersten Inseln', () => {
-  const nights = [500, 577, 654, 731].map((seed) => {
+  const nights = [500, 577, 654, 731, 808, 885, 962, 1039].map((seed) => {
     let run = startTrip(seed, []);
     for (let n = 0; n < 3; n++) {
       playBot(run.game, run.world, 3000);
@@ -96,5 +96,5 @@ test('ein einfacher automatischer Spieler kommt meistens über die ersten Inseln
     }
     return tripSums(run.game).nights;
   });
-  expect(nights.filter((n) => n >= 3).length).toBeGreaterThanOrEqual(3);
+  expect(nights.filter((n) => n >= 3).length).toBeGreaterThanOrEqual(5);
 }, 120000);

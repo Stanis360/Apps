@@ -29,7 +29,7 @@ test('Briefe kommen der Reihe nach, jeder nur einmal, auch nach dem Neuladen', (
 test('alte und kaputte Profile bekommen leere Post und keine Enden', () => {
   const store = memory();
   store.setItem('letzte-flut/profil/1', JSON.stringify({ escapes: 3, finished: 1, letters: [2, 'x', -4], endings: ['plug', 'quatsch'] }));
-  expect(loadProfile(store)).toMatchObject({ letters: [2, 0, 0], endings: ['plug'], finished: 1 });
+  expect(loadProfile(store)).toMatchObject({ letters: [2, 0, 0, 0], endings: ['plug'], finished: 1 });
   store.setItem('letzte-flut/profil/1', JSON.stringify({ escapes: 3 }));
-  expect(loadProfile(store)).toMatchObject({ letters: [0, 0, 0], endings: [] });
+  expect(loadProfile(store)).toMatchObject({ letters: [0, 0, 0, 0], endings: [] });
 });

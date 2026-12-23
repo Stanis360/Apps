@@ -98,6 +98,8 @@ export class Sound {
         case 'shoot': this.tone(260, 90, 0.12, 'triangle', 0.35); this.puff(700, 0.09, 0.3); break;
         case 'boss': [98, 93, 87, 65].forEach((f, i) => this.tone(f, f * 0.96, 0.9, 'sawtooth', 0.2, i * 0.34)); break;
         case 'cast': this.tone(120, 420, 0.95, 'sawtooth', 0.12); break;
+        case 'bounce': this.tone(170, 620, 0.22, 'sine', e.who === 'player' ? 0.5 : 0.25); break;
+        case 'zap': this.tone(1400, 180, 0.16, 'sawtooth', 0.14); this.puff(5200, 0.16, 0.3); break;
         case 'slam': this.tone(80, 30, 0.6, 'triangle', 0.9); this.puff(200, 0.5, 0.9); break;
         case 'bossDead': [392, 523, 659, 784, 1047].forEach((f, i) => this.tone(f, f, 0.45, 'triangle', 0.24, 0.15 + i * 0.12)); break;
         case 'hit':

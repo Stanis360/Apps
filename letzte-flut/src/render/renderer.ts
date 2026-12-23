@@ -1,4 +1,4 @@
-import { BOMB, BOSS, BUILDS, DAMAGE, FROG, MAP, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
+import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
 import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
@@ -8,9 +8,9 @@ import { sinks } from '../logic/islands';
 import type { CreatureKind, Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
-import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull } from './figures';
+import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
 import { makeDecor, type Decor } from './decor';
-import { barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -70,6 +70,8 @@ export class Renderer {
     this.ground?.load(world.island, this.fine);
     this.painted = this.ground ? null : paintTerrain(world.island, this.fine);
     this.decor = makeDecor(world.island);
+    this.glows = world.island.def.look === 'glow';
+    this.sprung.clear();
     this.bits = [];
     this.labels = [];
     this.scorch = [];
@@ -149,6 +151,24 @@ export class Renderer {
     this.resize();
   }
 
+  /** Wann welcher Springpilz zuletzt jemanden geworfen hat. */
+  private sprung = new Map<number, number>();
+  /** Auf der Pilzinsel leuchten die Bäume. */
+  private glows = false;
+  private lights = new Map<string, HTMLCanvasElement>();
+  /** Weicher Lichtfleck, einmal gemalt und dann nur noch kopiert. */
+  private light(color: string): HTMLCanvasElement {
+    let l = this.lights.get(color);
+    if (!l) {
+      l = document.createElement('canvas'); l.width = l.height = 64;
+      const q = l.getContext('2d')!, g = q.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, `rgba(${color},1)`); g.addColorStop(0.4, `rgba(${color},.45)`); g.addColorStop(1, `rgba(${color},0)`);
+      q.fillStyle = g; q.fillRect(0, 0, 64, 64);
+      this.lights.set(color, l);
+    }
+    return l;
+  }
+
   toWorld(clientX: number, clientY: number) {
     const k = this.canvas.width / innerWidth;
     return { x: (clientX * k - this.canvas.width / 2) / this.unit + this.cam.x, y: (clientY * k - this.canvas.height / 2) / this.unit + this.cam.y };
@@ -169,7 +189,19 @@ export class Renderer {
         if (e.finisher) { this.freeze = 0.06; this.shake = Math.max(this.shake, 0.14); this.rings.push({ x: g.player.x, y: g.player.y, r: 2.6, life: 0.28, max: 0.28, color: '255,236,170' }); }
       } else if (e.type === 'dash') this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.8)', 'rgba(214,198,160,.8)'], 9, 0.9);
       else if (e.type === 'boss') this.shake = 0.6;
-      else if (e.type === 'slam') { this.shake = 0.5; this.rings.push({ x: e.x, y: e.y, r: BOSS.slamRadius + 0.5, life: 0.5, max: 0.5, color: '255,150,90' }); this.burst(e.x, e.y, ['#ecd9b0', '#cdb98a', '#8a6a45'], 34, 3); }
+      else if (e.type === 'bounce') {
+        const cap = g.objects.find((o) => o.kind === 'bounce' && Math.floor(e.x) === o.tx && Math.floor(e.y) === o.ty);
+        if (cap) this.sprung.set(cap.id, performance.now());
+        this.rings.push({ x: e.x, y: e.y, r: 1.3, life: 0.35, max: 0.35, color: '255,190,130' });
+        this.burst(e.x, e.y, ['#fff3d6', '#ff9d5c', '#ffd9b0'], 14, 1.8);
+      } else if (e.type === 'zap') {
+        this.rings.push({ x: e.x, y: e.y, r: JELLY.zapRadius, life: 0.32, max: 0.32, color: '140,240,255' }, { x: e.x, y: e.y, r: JELLY.zapRadius * 0.6, life: 0.25, max: 0.25, color: '255,255,255' });
+        this.burst(e.x, e.y - 0.4, ['#ffffff', '#8fe6fb', '#36aede'], 24, 2.6);
+      } else if (e.type === 'slam' && e.ring) {
+        this.shake = 0.45;
+        for (const r of [BOSS.ringIn, (BOSS.ringIn + BOSS.ringOut) / 2, BOSS.ringOut]) this.rings.push({ x: e.x, y: e.y, r, life: 0.5, max: 0.5, color: '225,150,255' });
+        for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283, r = BOSS.ringIn + ((i * 7) % 10) / 10 * (BOSS.ringOut - BOSS.ringIn); this.burst(e.x + Math.cos(a) * r, e.y + Math.sin(a) * r * 0.9, ['#ffffff', '#dd9bff', '#a653d8'], 5, 1.6); }
+      } else if (e.type === 'slam') { this.shake = 0.5; this.rings.push({ x: e.x, y: e.y, r: BOSS.slamRadius + 0.5, life: 0.5, max: 0.5, color: '255,150,90' }); this.burst(e.x, e.y, ['#ecd9b0', '#cdb98a', '#8a6a45'], 34, 3); }
       else if (e.type === 'bossDead') { this.shake = 0.7; this.freeze = 0.22; for (const r of [2, 4, 6]) this.rings.push({ x: e.x, y: e.y, r, life: 0.5 + r * 0.1, max: 0.5 + r * 0.1, color: '255,214,110' }); this.burst(e.x, e.y - 0.5, ['#ffd66e', '#fff3c9', '#ff9a3c', '#e4573d'], 70, 3.4); }
       else if (e.type === 'hit') {
         if (e.amount) this.labels.push({ x: e.x + (Math.random() - 0.5) * 0.5, y: e.y - 0.9, text: String(e.amount), life: 0.7, color: e.amount >= 30 ? '#ffd66e' : '#ffffff', size: e.amount >= 30 ? 1.25 : 0.85 });
@@ -192,7 +224,7 @@ export class Renderer {
       } else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
       else if (e.type === 'crabDead') {
         if (e.kind !== 'boss') this.fallen.push({ kind: e.kind, x: e.x, y: e.y, life: 0.9, dir: Math.sign(e.x - g.player.x) || 1 });
-        this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : e.kind === 'runner' ? ['#2fa7c4', '#93e6f2', '#ffffff'] : e.kind === 'hermit' ? ['#f0935a', '#ecd2a0', '#b98352'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+        this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : e.kind === 'jelly' ? ['#8fe6fb', '#36aede', '#ecffff'] : e.kind === 'runner' ? ['#2fa7c4', '#93e6f2', '#ffffff'] : e.kind === 'hermit' ? ['#f0935a', '#ecd2a0', '#b98352'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
       }
       else if (e.type === 'rumble') this.shake = Math.max(this.shake, 0.3);
       else if (e.type === 'impact' && e.bolt) {
@@ -280,6 +312,15 @@ export class Renderer {
       c.fillStyle = 'rgba(255,70,50,.3)'; c.beginPath(); c.ellipse(X(k.x), Y(k.y), rx * t, rx * 0.86 * t, 0, 0, 7); c.fill();
     }
 
+    for (const k of g.crabs) if (k.castEnd !== undefined && (k.kind === 'jelly' || (k.kind === 'boss' && (k.look ?? def.look) === 'glow'))) {
+      // Aufladung: Der helle Bereich trifft gleich. Beim Boss bleibt die Mitte frei.
+      const boss = k.kind === 'boss', t = Math.max(0, Math.min(1, 1 - (k.castEnd - time) / (boss ? BOSS.castSeconds : JELLY.charge))), out = u * (boss ? BOSS.ringOut : JELLY.zapRadius), from = boss ? u * BOSS.ringIn : 0, tint = boss ? '225,130,255' : '120,235,255';
+      const disc = (r: number, alpha: number) => { c.fillStyle = `rgba(${tint},${alpha})`; c.beginPath(); c.ellipse(X(k.x), Y(k.y), r, r * (boss ? 1 : 0.9), 0, 0, 7); if (from) c.ellipse(X(k.x), Y(k.y), from, from, 0, 0, 7); c.fill('evenodd'); };
+      disc(out, 0.2); disc(from + (out - from) * t, 0.26);
+      c.strokeStyle = `rgb(${tint})`; c.lineWidth = u * 0.06;
+      for (const r of boss ? [from, out] : [out]) { c.beginPath(); c.ellipse(X(k.x), Y(k.y), r, r * (boss ? 1 : 0.9), 0, 0, 7); c.stroke(); }
+    }
+
     this.drawLiner(X, Y, sea);
     const seen = (x: number, y: number, m = 3) => x > view.x0 - m && x < view.x1 + m && y > view.y0 - m && y < view.y1 + m;
     const list: [number, () => void][] = [], casts: ((q: CanvasRenderingContext2D, k: number) => void)[] = [];
@@ -292,7 +333,13 @@ export class Renderer {
       const x = o.tx + 0.5, y = o.ty + 0.5;
       if (!seen(x, y)) continue;
       const jx = Math.sin((this.wobble.get(`${o.tx},${o.ty}`) ?? 0) * 70) * 0.05;
-      const s = o.holds === 'parcel' ? parcelSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look === 'volcano', o.holds === 'luggage');
+      if (o.kind === 'bounce') {
+        // Liegt flach: Man läuft darüber, deshalb wird er zuerst gemalt.
+        const q = 1 - (performance.now() - (this.sprung.get(o.id) ?? -1e9)) / 420, squash = q > 0 ? Math.round(Math.abs(Math.sin(q * 9)) * q * 2) : 0;
+        list.push([y - 0.6, () => draw(c, bounceSprite(squash), X(x), Y(y + 0.1), u * 1.15)]);
+        continue;
+      }
+      const s = o.holds === 'parcel' ? parcelSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage');
       const giant = o.kind === 'giant';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
       const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
@@ -396,6 +443,11 @@ export class Renderer {
         })]);
         continue;
       }
+      if (k.kind === 'jelly') {
+        const charge = k.castEnd === undefined ? 0 : Math.max(0.01, Math.min(1, 1 - (k.castEnd - time) / JELLY.charge));
+        list.push([k.y + 0.4, () => drawJelly(c, X(k.x), Y(k.y + 0.1), u, { time, hurt: time - k.hurtAt < 0.12, charge, id: k.id, health: k.hp / JELLY.hp, angle: k.angle })]);
+        continue;
+      }
       if (k.kind === 'frog') {
         const warn = k.biteAt - time, sits = warn > 0 && Math.hypot(p.x - k.x, p.y - k.y) < FROG.rangePlayer;
         list.push([k.y, () => drawFrog(c, X(k.x), Y(k.y + 0.1), u, {
@@ -416,6 +468,7 @@ export class Renderer {
         c.save(); c.globalAlpha = Math.min(1, q.life * 3);
         c.translate(X(x), Y(q.y - up - 0.15)); c.rotate(q.dir * fly * Math.PI);
         if (q.kind === 'frog') drawFrog(c, 0, u * 0.15, u, { angle: Math.PI / 2, hurt: fly < 0.4, puff: 0, air: 0, depth: 0, health: 1 });
+        else if (q.kind === 'jelly') drawJelly(c, 0, u * 0.4, u, { time, hurt: fly < 0.4, charge: 0, id: 0, health: 1, angle: Math.PI / 2 });
         else drawCrab(c, 0, u * 0.15, u, { angle: Math.PI / 2, time: time * 2, hurt: fly < 0.4, biting: 0, depth: 0, health: 1, id: 0, kind: q.kind as CrabKind, cracked: true });
         c.restore();
       }]);
@@ -429,7 +482,8 @@ export class Renderer {
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
     const best = g.tools.includes('glass') ? 'glass' : g.tools.includes('spear') ? 'spear' : null;
     const tool = time - g.slungAt < 0.35 ? 'sling' : best && (target || !g.tools.includes('axe')) ? best : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
-    const roll = dashing(g);
+    const roll = dashing(g), hopAt = (time - (p.bounceAt ?? -9)) / BOUNCE.seconds, air = hopAt < 1 ? Math.sin(Math.max(0.02, hopAt) * Math.PI) * 1.5 : 0;
+    if (air > 0) casts.push((q, k) => { q.beginPath(); q.ellipse(X(p.x) * k, Y(p.y + 0.2) * k, u * 0.3 * k, u * 0.13 * k, 0, 0, 7); q.fill(); });
     if (roll && !this.calm) this.ghosts.push({ x: p.x, y: p.y, facing: p.dashTo, life: 0.2 });
     this.ghosts = this.ghosts.filter((q) => (q.life -= dt) > 0);
     for (const q of this.ghosts) list.push([q.y - 0.01, () => { c.fillStyle = `rgba(255,243,214,${q.life * 1.1})`; c.beginPath(); c.ellipse(X(q.x), Y(q.y - 0.25), u * 0.26, u * 0.36, 0, 0, 7); c.fill(); }]);
@@ -437,7 +491,8 @@ export class Renderer {
       // An Bord: Der Rumpf verdeckt die Beine, eine Hand winkt der Insel.
       const x = at.x + gone.x + (Math.cos(this.depart!.angle) < 0 ? 1.12 : -1.12), y = at.y + gone.y + 0.1 + Math.sin(performance.now() / 260) * 0.07;
       list.push([at.y + gone.y + 2, () => drawPlayer(c, X(x), Y(y), u, { facing: Math.PI / 2, walk: time + performance.now() / 1000, moving: false, swing: -1, tool: null, hurt: false, depth: 0, wave: true, hat: this.look.hat, wear: this.look.wear })]);
-    } else list.push([p.y, () => drawPlayer(c, X(p.x), Y(p.y + 0.2), u, {
+    } else list.push([p.y + (air > 0 ? 1.5 : 0), () => drawPlayer(c, X(p.x), Y(p.y + 0.2 - air), u, {
+      ...(air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
       facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       hat: this.look.hat, wear: this.look.wear, tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
@@ -562,12 +617,12 @@ export class Renderer {
     if (this.calm || look === 'volcano' || dusk <= 0) return;
     const c = this.c, u = this.unit, t = performance.now() / 1000;
     c.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < (look === 'jungle' ? 150 : 60); i++) {
+    for (let i = 0; i < (look === 'jungle' ? 150 : look === 'glow' ? 260 : 60); i++) {
       const x = 12 + (i * 13.7) % 56 + Math.sin(t * 0.5 + i) * 0.9, y = 12 + (i * 31.3) % 56 + Math.cos(t * 0.4 + i * 1.7) * 0.8, on = Math.max(0, Math.sin(t * 1.4 + i * 2.4)) * dusk;
       if (on < 0.05 || x < view.x0 || x > view.x1 || y < view.y0 || y > view.y1 || this.heightOf(x, y) < Math.max(2.2, sea + 0.3)) continue;
       const px = X(x), py = Y(y - 0.7);
-      for (const r of [0.24, 0.16, 0.09]) { c.fillStyle = `rgba(190,255,110,${on * 0.1})`; c.beginPath(); c.arc(px, py, u * r, 0, 7); c.fill(); }
-      c.fillStyle = `rgba(235,255,170,${on * 0.9})`; c.beginPath(); c.arc(px, py, u * 0.04, 0, 7); c.fill();
+      for (const r of [0.24, 0.16, 0.09]) { c.fillStyle = look === 'glow' ? `rgba(120,230,255,${on * 0.1})` : `rgba(190,255,110,${on * 0.1})`; c.beginPath(); c.arc(px, py, u * r, 0, 7); c.fill(); }
+      c.fillStyle = look === 'glow' ? `rgba(215,250,255,${on * 0.9})` : `rgba(235,255,170,${on * 0.9})`; c.beginPath(); c.arc(px, py, u * 0.04, 0, 7); c.fill();
     }
     c.globalCompositeOperation = 'source-over';
   }
@@ -650,8 +705,23 @@ export class Renderer {
       this.beam(d, X(tower.tx + 1) * k, Y(tower.ty - 2.1) * k, this.unit * k, turn, 'rgba(0,0,0,.3)');
     }
     for (const q of g.crabs) if (q.kind === 'boss') hole(q.x, q.y - 0.5, 3.4, 0.7);
+    // Leuchtpilze und Quallen: ein kleines Loch in der Nacht und darüber farbiges Licht.
+    const lamps: { x: number; y: number; r: number; color: string; power: number }[] = [], view = (x: number, y: number) => X(x) > -99 && X(x) < W + 99 && Y(y) > -99 && Y(y) < H + 199, now = performance.now() / 1000;
+    if (this.glows) for (const o of g.objects) {
+      if ((o.kind !== 'palm' && o.kind !== 'tree' && o.kind !== 'giant' && o.kind !== 'bounce') || !view(o.tx, o.ty)) continue;
+      const big = o.kind === 'giant', cap = o.kind === 'bounce', throb = this.calm ? 0.85 : 0.82 + Math.sin(now * 1.1 + o.id * 1.7) * 0.18;
+      lamps.push({ x: o.tx + 0.5, y: o.ty + (cap ? 0.4 : big ? -1.7 : -0.6), r: big ? 4.2 : cap ? 1.3 : 2.5, color: GLOW_LIGHT[shroomLight(o.kind, o.look)], power: throb });
+    }
+    for (const q of g.crabs) if (q.kind === 'jelly' && view(q.x, q.y)) lamps.push({ x: q.x, y: q.y - 0.6, r: 2.3, color: '110,235,255', power: 1 });
+    const spot = this.light('0,0,0');
+    for (const l of lamps) { d.globalAlpha = 0.62 * l.power; d.drawImage(spot, (X(l.x) - l.r * this.unit) * k, (Y(l.y) - l.r * this.unit) * k, l.r * 2 * this.unit * k, l.r * 2 * this.unit * k); }
+    d.globalAlpha = 1;
     if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
     c.drawImage(this.dark, 0, 0, W, H);
+    c.globalCompositeOperation = 'lighter';
+    for (const l of lamps) { c.globalAlpha = 0.3 * l.power * dusk; c.drawImage(this.light(l.color), X(l.x) - l.r * this.unit, Y(l.y) - l.r * this.unit, l.r * 2 * this.unit, l.r * 2 * this.unit); }
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'source-over';
     if (tower) {
       c.globalCompositeOperation = 'lighter';
       this.beam(c, X(tower.tx + 1), Y(tower.ty - 2.1), this.unit, turn, `rgba(255,232,160,${0.1 * dusk})`);
@@ -659,7 +729,7 @@ export class Renderer {
     }
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
     const eyes: Record<string, string> = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})`, runner: `rgba(150,240,255,${dusk * 0.9})`, hermit: `rgba(255,214,150,${dusk * 0.9})` };
-    for (const q of g.crabs) if (q.kind !== 'boss') for (const s of [-1, 1]) {
+    for (const q of g.crabs) if (q.kind !== 'boss' && q.kind !== 'jelly') for (const s of [-1, 1]) {
       const wide = q.kind === 'frog' ? 0.19 : q.kind === 'brute' ? 0.206 : q.kind === 'runner' ? 0.088 : 0.125, up = q.kind === 'brute' ? 0.67 : q.kind === 'runner' ? 0.23 : 0.37;
       c.fillStyle = eyes[q.kind];
       c.beginPath();
@@ -752,7 +822,7 @@ export class Renderer {
     for (const d of g.drops) if (d.item === 'wreck') point(d.x, d.y, false);
     const from = (o: { tx: number; ty: number }) => Math.hypot(o.tx - g.player.x, o.ty - g.player.y);
     const bag = g.objects.filter((o) => o.holds === 'luggage').sort((a, b) => from(a) - from(b))[0];
-    if (bag) point(bag.tx + 0.5, bag.ty + 0.5, false, objectSprite('chest', bag.look, 0, true, false, true));
+    if (bag) point(bag.tx + 0.5, bag.ty + 0.5, false, objectSprite('chest', bag.look, 0, true, undefined, true));
     const tower = g.buildings.find((b) => b.kind === 'tower');
     if (tower) point(tower.tx + 1, tower.ty + 1, false, buildingSprite('tower', 1));
   }

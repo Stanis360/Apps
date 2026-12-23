@@ -10,6 +10,7 @@ export interface Decor { x: number; y: number; h: number; kind: DecorKind; v: nu
 const KINDS: Record<Island['def']['look'], [upTo: number, share: number, kinds: DecorKind[]][]> = {
   beach: [[2, 0.2, ['shell', 'star', 'pebbles', 'pebbles', 'driftwood']], [6.9, 0.75, ['tuft', 'tuft', 'tuft', 'tuft', 'daisy', 'poppy', 'pebbles']], [99, 0.3, ['pebbles', 'tuft']]],
   jungle: [[1.7, 0.22, ['shell', 'pebbles', 'driftwood']], [3.9, 0.8, ['tuft', 'tuft', 'tuft', 'daisy', 'orchid']], [8.3, 0.8, ['fern', 'fern', 'tuft', 'mushroom', 'orchid', 'leaves', 'leaves']], [99, 0.3, ['pebbles', 'fern']]],
+  glow: [[1.8, 0.25, ['shell', 'star', 'pebbles', 'glowcap']], [4.6, 0.8, ['bluetuft', 'bluetuft', 'bluetuft', 'glowcap', 'pebbles']], [8, 0.8, ['bluetuft', 'fern', 'glowcap', 'glowcap', 'leaves']], [99, 0.35, ['pebbles', 'glowcap']]],
   volcano: [[2, 0.3, ['pebbles', 'pebbles', 'bones']], [3.4, 0.55, ['drytuft', 'drytuft', 'pebbles']], [7.2, 0.34, ['pebbles', 'pebbles', 'drytuft', 'bones']], [99, 0.1, ['pebbles']]],
 };
 

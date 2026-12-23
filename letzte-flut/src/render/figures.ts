@@ -36,6 +36,10 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
     poly(c, [x - 7, -38, x + 7, -38, x + 7, -39.6, x - 7, -39.6], '#1e3553');
     poly(c, [x - 4, -39.6, x + 4, -39.6, x + 4, -44, x - 4, -44], '#ffe58a'); oval(c, x, -41.8, 2.2, 1.8, '#fffbe0');
     poly(c, [x - 5.6, -44, x + 5.6, -44, x, -48.5], '#c8432d');
+  } else if (hat === 'shroom') {
+    c.beginPath(); c.moveTo(x - 12, -29); c.bezierCurveTo(x - 12, -45, x + 12, -45, x + 12, -29); c.quadraticCurveTo(x, -26, x - 12, -29); c.fillStyle = '#1f9a8e'; c.fill();
+    oval(c, x - 3, -36.5, 6.5, 3.4, '#55d8bf');
+    for (const [dx, y, r] of [[-7, -32.5, 1.8], [0.5, -34.5, 2.2], [7, -32.5, 1.7], [-2, -39, 1.4], [4.5, -38, 1.2]]) oval(c, x + dx, y, r, r * 0.9, '#e6fff6');
   } else if (hat === 'crown') {
     poly(c, [x - 8, -30, x + 8, -30, x + 9.5, -41, x + 4.4, -35.5, x, -42.5, x - 4.4, -35.5, x - 9.5, -41], '#f6c945');
     poly(c, [x + 2, -30, x + 8, -30, x + 9.5, -41, x + 4.4, -35.5], '#c98f1d');
@@ -253,8 +257,45 @@ function paintCrab(c: Ctx, unit: number, o: CrabPose) {
   c.restore();
 }
 
+interface JellyPose { time: number; hurt: boolean; charge: number; id: number; health: number; angle: number; violet?: boolean }
+/** Leuchtqualle: schwebt, pumpt mit dem Schirm und zittert beim Aufladen (charge 0 bis 1). */
+export function drawJelly(c: Ctx, x: number, y: number, unit: number, o: JellyPose) {
+  const k = unit / U, beat = Math.sin(o.time * 3.2 + o.id), step8 = Math.round(((o.time * 3.2 + o.id) / (2 * Math.PI)) * 12) % 12, pump = Math.sin((step8 / 12) * 2 * Math.PI);
+  const shake = o.charge > 0 ? Math.sin(o.time * 90) * 1.2 * o.charge * k : 0, up = (17 + beat * 2.4) * k;
+  blob(c, x, y + 2 * k, 10 * k, 4 * k);
+  const glow = o.violet ? '215,120,255' : '110,235,255', r = (24 + o.charge * 16) * k, g = c.createRadialGradient(x, y - up - 8 * k, 0, x, y - up - 8 * k, r);
+  g.addColorStop(0, `rgba(${glow},${0.34 + o.charge * 0.45})`); g.addColorStop(1, `rgba(${glow},0)`);
+  c.globalCompositeOperation = 'lighter'; c.fillStyle = g; c.fillRect(x - r, y - up - 8 * k - r, r * 2, r * 2); c.globalCompositeOperation = 'source-over';
+  const lit = Math.round(o.charge * 3) / 3, tones = o.hurt || (o.charge > 0.6 && Math.sin(o.time * 40) > 0) ? ['#e6fbff', '#ffffff', '#ffffff', '#ffffff'] : o.violet ? ['#6a2f9e', '#a653d8', '#dd9bff', '#ffe6ff'] : ['#1f6fa8', '#36aede', '#8fe6fb', '#ecffff'];
+  const paint = (q: Ctx) => {
+    q.save(); q.scale(k, k);
+    // Fangarme wehen hinterher.
+    for (let i = -3; i <= 3; i++) {
+      const sway = Math.sin((step8 / 12) * 2 * Math.PI + i * 0.9) * 2.6, len = i % 2 ? 14 : 18;
+      q.beginPath(); q.moveTo(i * 2.7, -2); q.bezierCurveTo(i * 3.2 + sway, 3, i * 2.6 - sway, len * 0.6, i * 3 + sway * 0.8, len); q.strokeStyle = i % 2 ? tones[2] : tones[1]; q.lineWidth = i % 2 ? 1.5 : 2.3; q.lineCap = 'round'; q.stroke();
+    }
+    const w = 12.5 + pump * 1.4, h = 15 - pump * 1.6;
+    q.beginPath(); q.moveTo(-w, 0); q.bezierCurveTo(-w, -h * 1.35, w, -h * 1.35, w, 0);
+    for (let i = 3; i >= -3; i--) q.quadraticCurveTo((i + 0.5) * w * 0.286, 3.6, (i - 0.5) * w * 0.286, 0);
+    q.closePath(); q.fillStyle = tones[0]; q.fill();
+    q.save(); q.clip();
+    oval(q, -0.6, -h * 0.52, w * 0.92, h * 0.62, tones[1]); oval(q, -3, -h * 0.72, w * 0.56, h * 0.3, tones[2]);
+    oval(q, -5, -h * 0.82, 2.6, 1.5, tones[3], -0.4);
+    for (const [px, py] of [[7, -8], [3.6, -10.6], [8.6, -4.6]]) oval(q, px, py, 1.2, 1.2, tones[3]);
+    q.restore();
+    const lx = Math.cos(o.angle) * 1.6, ly = Math.sin(o.angle) * 0.8;
+    for (const s of [-1, 1]) { oval(q, s * 4.4, -4.4, 2.7, 3.1, '#ffffff'); oval(q, s * 4.4 + lx, -4.2 + ly, 1.4, 1.8, '#1b2340'); }
+    if (lit > 0) { q.beginPath(); q.arc(0, 0.2, 2, 0, 7); q.fillStyle = '#1b2340'; q.fill(); }
+    else { q.beginPath(); q.arc(0, -1.8, 2, 0.3, Math.PI - 0.3); q.strokeStyle = '#1b2340'; q.lineWidth = 1.1; q.stroke(); }
+    q.restore();
+  };
+  if (unit > 90) inked(c, x + shake, y - up, unit, 1.2, paint);
+  else inkedPose(c, x + shake, y - up, unit, 1.2, `qualle|${step8}|${tones[0]}|${step(o.angle)}|${lit > 0}`, (q) => { paint(q); });
+  healthBar(c, x, y - 42 * k, k, o.health);
+}
+
 /** Boss je Landschaft: die bekannte Figur in riesig, mit Krone. cast läuft beim Ausholen von 0 bis 1. */
-export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 'beach' | 'jungle' | 'volcano'; angle: number; time: number; hurt: boolean; biting: number; depth: number; id: number; cast: number }) {
+export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 'beach' | 'jungle' | 'volcano' | 'glow'; angle: number; time: number; hurt: boolean; biting: number; depth: number; id: number; cast: number }) {
   const lift = o.cast > 0 ? Math.sin(o.cast * Math.PI * 0.5) : 0, sit = 1 + lift * 0.08, breath = 1 + Math.sin(o.time * 2.2) * 0.012;
   c.save();
   c.translate(x, y);
@@ -264,6 +305,9 @@ export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 
   if (o.look === 'jungle') {
     drawFrog(c, 0, 0, unit * 2.7, { angle: o.angle, hurt: o.hurt, puff: lift, air: o.cast > 0 ? 0 : Math.abs(Math.sin(o.time * 3)) * 2, depth: o.depth, health: 1 });
     top = -1.3; wide = 0.58;
+  } else if (o.look === 'glow') {
+    drawJelly(c, 0, 0, unit * 2.6, { time: o.time * 0.6, hurt: o.hurt, charge: o.cast, id: o.id, health: 1, angle: o.angle, violet: true });
+    top = -2.42; wide = 0.62;
   } else {
     drawCrab(c, 0, 0, unit * (o.look === 'volcano' ? 1.75 : 2.75), { ...pose, kind: o.look === 'volcano' ? 'brute' : 'crab' });
     top = o.look === 'volcano' ? -1.36 : -1.06; wide = 0.44;

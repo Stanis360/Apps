@@ -5,7 +5,7 @@ import { buildingSprite, draw, perkSprite } from '../render/sprites';
 import { ACHIEVEMENT, AWARD, SKIN, SLOT, TIER } from '../texts/erfolge';
 import { tripSums } from '../logic/endless';
 import type { Ending, Profile } from '../logic/save';
-import { ISLANDS } from '../logic/islands';
+import { ISLANDS, SECRET, STORY_ISLANDS } from '../logic/islands';
 import { missionOpen } from '../logic/save';
 import { LEVELS, MISSIONS, planOf, type Level, type MissionId } from '../logic/missions';
 import { LEVEL, MISSION, MISSIONS_TEXT } from '../texts/missionen';
@@ -150,7 +150,7 @@ export const hidePanel = () => $('tafel').replaceChildren();
 
 export function showMenu(p: Profile, resume: (() => void) | null, start: (island: number) => void, finale: () => void, endless: () => void, missions: () => void, save: () => void) {
   const again = () => showMenu(p, resume, start, finale, endless, missions, save);
-  const islands = ISLANDS.slice(0, p.reached + 1).map((d, i): [string, () => void] => [p.reached ? ISLAND[d.id].again : resume ? 'Neue Insel' : 'Spiel starten', () => start(i)]).reverse();
+  const islands = ISLANDS.filter((_, i) => i <= p.reached || (i === SECRET && p.finished > 0)).map((d): [string, () => void] => [p.reached ? ISLAND[d.id].again : resume ? 'Neue Insel' : 'Spiel starten', () => start(ISLANDS.indexOf(d))]).reverse();
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   show(
     el('h1', 'Letzte Flut'),
@@ -240,8 +240,12 @@ export function showPause(p: Profile, resume: () => void, menu: () => void, musi
 }
 
 export function showEnd(g: Game, p: Profile, start: (island: number) => void, menu: () => void, end: (e: Ending) => void) {
-  const won = g.phase === 'won', next = g.islandIndex + 1, more = next < ISLANDS.length;
+  const won = g.phase === 'won', next = g.islandIndex + 1, more = next < STORY_ISLANDS;
   const score = `${clockText(playedSeconds(g))} ${won ? 'gebraucht' : 'durchgehalten'} und ${g.kills} Angreifer besiegt`;
+  if (won && g.islandIndex === SECRET) {
+    show(el('h2', 'Zurück aus dem Dunkeln!'), el('p', STORY.secretWon(score)), row(['Noch einmal', () => start(SECRET)], ['Zum Menü', menu]));
+    return;
+  }
   if (won && !more) { showChoice(end, `Hinter dir versinkt der Vulkan, vor dir liegt festes Land. Du hast ${score}.`); return; }
   const tools = p.tools.map((t) => TOOL[t].name).join(', ');
   let outlook: string;

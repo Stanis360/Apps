@@ -25,9 +25,10 @@ export const OFFER = {
   keep: 'Es gilt, bis du die Insel verlässt.',
   keepTrip: 'Es gilt für den ganzen Endlos-Urlaub.',
 };
-export const BOSS_TEXT = ['Direktor Kneifzange', 'Kapellmeister Quaak', 'Sicherheitschef Glut'];
+export const BOSS_TEXT = ['Direktor Kneifzange', 'Kapellmeister Quaak', 'Sicherheitschef Glut', 'Nachtportier Wabbel'];
 export const BOSS_HINT = [
   'Hebt er die Scheren, lauf aus dem roten Kreis oder weich mit Umschalt aus!',
   'Bläht er sich auf, spuckt er in alle Richtungen. Such Deckung oder weich aus!',
   'Er ruft Lavabrocken auf dich herab. Bleib in Bewegung!',
+  'Leuchtet der Ring, lauf ganz nah an ihn heran! Dort trifft er dich nicht.',
 ];
