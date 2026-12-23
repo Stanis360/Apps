@@ -332,7 +332,10 @@ export class Ansicht {
     for (const [r, a] of [[0.2, 0.05], [0.14, 0.06], [0.09, 0.07], [0.04, 0.1]]) {
       x.fillStyle = `rgba(20,8,34,${a})`;
       x.beginPath();
-      for (const g of haeuser) { const s = GEBAEUDE[g.typ].groesse, i = SCHMAL.has(g.typ) ? 0.24 : 0; x.roundRect(g.x - r + i, g.y - r + 0.06 + i * 1.6, s + 2 * r - 2 * i, s + 2 * r - i * 2, 0.16); }
+      for (const g of haeuser) {
+        const s = GEBAEUDE[g.typ].groesse;
+        if (SCHMAL.has(g.typ)) { x.moveTo(g.x + 0.5, g.y + 0.8); x.ellipse(g.x + 0.5, g.y + 0.8, 0.2 + r * 0.7, 0.13 + r * 0.5, 0, 0, TAU); } else x.roundRect(g.x - r, g.y - r + 0.06, s + 2 * r, s + 2 * r, 0.16);
+      }
       x.fill();
     }
     const sx = this.sonne, k = this.kamera, b = innerWidth / FELD / k.zoom, hb = innerHeight / FELD / k.zoom, bild = this.schattenbild, y = bild.getContext('2d')!;

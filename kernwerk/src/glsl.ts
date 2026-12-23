@@ -157,7 +157,8 @@ export const ZEIGEN = `${RAUSCHEN}
 uniform sampler2D uFarbe, uForm, uFeld; uniform vec2 uKarte, uKamera, uSchirm; uniform vec3 uSonne; uniform vec3 uTon;
 uniform float uJeFeld, uZeit, uWeite, uLicht, uFest;
 out vec4 o;
-float quer(vec2 u){ return fbm(u) ; }
+/** Neigung einer rauen Fläche. */
+vec2 rauheit(vec2 u){ const float e = .09; return vec2(fbm(u - vec2(e, 0)) - fbm(u + vec2(e, 0)), fbm(u - vec2(0, e)) - fbm(u + vec2(0, e))) / e; }
 void main(){
   vec2 p = uKamera + (vec2(gl_FragCoord.x, uSchirm.y - gl_FragCoord.y) - uSchirm * .5) / uJeFeld;
   vec4 form = texture(uForm, p / uKarte), feld = texture(uFeld, p / uKarte);
@@ -189,7 +190,7 @@ void main(){
     } else if (uPlanet == 1) {
       float alt = smoothstep(1.55, 1.05, d);
       vec3 kruste = zellen(p * 1.35 + 2.); vec3 fest = mix(hex(0x33222a), hex(0x57424a), kruste.y * .7 + fbm(p * 3.) * .4) * mix(.55, 1., smoothstep(.0, .08, kruste.x));
-      c = mix(c, fest, alt); n = mix(n, vec2(rau(p * 6.) - .5, rau(p * 6. + 5.) - .5) * .8 - hang * .35, alt);
+      c = mix(c, fest, alt); n = mix(n, rauheit(p * 2.6) * .3 - hang * .35, alt);
       float naehe = smoothstep(w + .9, w, d);
       heiss = max(heiss, smoothstep(.06, .0, kruste.x) * naehe * alt * step(.02, w));
       if (d < w) {
@@ -215,7 +216,7 @@ void main(){
       float bett = smoothstep(1.4, 1.1, d);
       vec3 z = zellen(p * 1.25 + (fbm(p) - .5) * .5); float grat = smoothstep(.09, .02, z.x);
       vec3 lila = mix(mix(hex(0xa583c6), hex(0xd3b9e6), fbm(p * 1.8) * .8 + z.y * .3), hex(0xf8eefb), grat);
-      c = mix(c, lila, bett); c = mix(c, hex(0xfffaf8), smoothstep(.2, .0, abs(d - 1.28)) * .85); n = mix(n, -hang * .4 + (vec2(rau(p * 7.), rau(p * 7. + 3.)) - .5) * .5, bett);
+      c = mix(c, lila, bett); c = mix(c, hex(0xfffaf8), smoothstep(.2, .0, abs(d - 1.28)) * .85); n = mix(n, -hang * .4 + rauheit(p * 3.) * .2, bett);
       if (d < w + .16) {
         float t = w - d, welle = fbm(p * vec2(1.3, 2.3) + vec2(uZeit * .1, -uZeit * .06) + fbm(p * 1.1 - uZeit * .05));
         vec3 wasser = mix(hex(0xf2a3b4), hex(0x9c3f6e), smoothstep(-.05, 1.1, t)); wasser = mix(wasser, hex(0xffc9d2), smoothstep(.56, .75, welle) * .5);
