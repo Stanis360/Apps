@@ -48,7 +48,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
 
 export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
 export const SKIN: Record<Slot, Record<string, string>> = {
-  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut', angler: 'Anglerhut', santa: 'Weihnachtsmütze', taxi: 'Taxischild' },
+  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut', angler: 'Anglerhut', santa: 'Weihnachts­mütze', taxi: 'Taxischild' },
   wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform', robe: 'Bademantel' },
   sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel', wave: 'Welle' },
   fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },

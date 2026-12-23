@@ -5,7 +5,7 @@ import { spot } from './visits';
 
 /** Krabbentaxi: wartet jeden Tag irgendwo, kostet Beeren und rennt alles um, was im Weg steht. Es bleibt auch über Nacht. */
 export const TAXI = {
-  cost: { berry: 3 } as Cost, seconds: 40, speed: 1.75, reach: 1.7, near: 6, far: 17, from: 0.1,
+  cost: { berry: 3 } as Cost, seconds: 40, speed: 1.75, reach: 1.7, near: 6, far: 17, from: 0.32,
   /** Wer im Weg steht, bekommt das ab und fliegt zur Seite. Derselbe erst nach einer kurzen Pause wieder. */
   damage: 30, boss: 14, again: 0.7, body: 0.8, throwSeconds: 0.26,
   /** Hoch auf dem Panzer tut alles nur halb so weh. */

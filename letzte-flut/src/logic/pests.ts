@@ -9,7 +9,10 @@ export const PESTS: PestKind[] = ['guide', 'towel', 'lotion', 'twin'];
 export function pestAt(g: Pick<Game, 'seed' | 'mission'>, day: number, index: number, total: number): PestKind | null {
   if (g.mission || day < PEST.from) return null;
   const count = Math.min(PEST.most, day);
-  for (let k = 0; k < count; k++) if (index === Math.floor(total * (0.3 + k * 0.22))) return PESTS[((g.seed >>> 3) + day * 3 + k) % PESTS.length];
+  // Der Reihe nach, damit in zwei Nächten hintereinander möglichst nicht dieselben kommen.
+  let before = 0;
+  for (let n = 1; n < day; n++) before += Math.min(PEST.most, n);
+  for (let k = 0; k < count; k++) if (index === Math.floor(total * (0.3 + k * 0.22))) return PESTS[((g.seed >>> 3) + before + k) % PESTS.length];
   return null;
 }
 
