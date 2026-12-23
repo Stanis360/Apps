@@ -3,6 +3,7 @@ package io.github.stanis360.weltenbaum.test;
 import io.github.stanis360.weltenbaum.ModContent;
 import io.github.stanis360.weltenbaum.Weltenbaum;
 import io.github.stanis360.weltenbaum.block.BasketBlockEntity;
+import io.github.stanis360.weltenbaum.block.FruitBlock;
 import io.github.stanis360.weltenbaum.block.HeartBlockEntity;
 import io.github.stanis360.weltenbaum.block.TreePart;
 import io.github.stanis360.weltenbaum.data.FruitLoot;
@@ -12,12 +13,16 @@ import io.github.stanis360.weltenbaum.item.ScionItem;
 import io.github.stanis360.weltenbaum.item.UpgradeType;
 import io.github.stanis360.weltenbaum.logic.Sort;
 import io.github.stanis360.weltenbaum.logic.TreeMath;
+import io.github.stanis360.weltenbaum.logic.TreeShape;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -74,6 +79,48 @@ public final class TreeGameTests {
 
     private static int fruits(GameTestHelper helper, Sort sort) {
         return (int) naturalBlocks(helper).stream().filter(p -> helper.getBlockState(p).is(ModContent.FRUITS.get(sort).get())).count();
+    }
+
+    /** Ein Baum aus 0.2.0 baut sich um: keine Reste, keine Kosten, reife Früchte und Fenster bleiben. */
+    @GameTest(template = "empty", timeoutTicks = 900)
+    public static void treesFromOlderVersionsAreRebuilt(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        HeartBlockEntity heart = plant(helper, 1);
+        long seed = 7;
+        TreeShape old = TreeShape.build(1, seed, 0);
+        TreeShape next = TreeShape.build(1, seed);
+        for (TreeShape.Cell cell : old.cells) {
+            helper.setBlock(HEART.offset(cell.x(), cell.y(), cell.z()), (cell.site() < 0 ? ModContent.WOOD : ModContent.LEAVES.get(Sort.WILD)).get()
+                    .defaultBlockState().setValue(TreePart.NATURAL, true));
+        }
+        BlockPos window = HEART.above(3);
+        helper.setBlock(window, Blocks.AIR);
+        CompoundTag tag = heart.saveWithoutMetadata(level.registryAccess());
+        tag.remove("shape_version");
+        tag.putLong("seed", seed);
+        tag.putInt("built", old.cells.size());
+        tag.putIntArray("cut", new int[] {TreeShape.key(0, 3, 0)});
+        int[] ripe = tag.getIntArray("ripeness");
+        Arrays.fill(ripe, Float.floatToIntBits(1));
+        tag.putIntArray("ripeness", ripe);
+        heart.loadWithComponents(tag, level.registryAccess());
+        helper.succeedWhen(() -> {
+            for (BlockPos pos : naturalBlocks(helper)) {
+                BlockPos offset = pos.subtract(HEART);
+                helper.assertTrue(next.at(offset.getX(), offset.getY(), offset.getZ()) != null, "left over from the old shape at " + offset);
+            }
+            for (TreeShape.Cell cell : next.cells) {
+                BlockPos pos = HEART.offset(cell.x(), cell.y(), cell.z());
+                helper.assertTrue(pos.equals(window) || pos.getY() < 1 || TreePart.grown(helper.getBlockState(pos)), "missing at " + cell);
+            }
+            helper.assertBlockPresent(Blocks.AIR, window);
+            helper.assertTrue(heart.water() == 0 && heart.nutrients() == 0, "the rebuild was not free");
+            for (TreeShape.Cell cell : next.cells) {
+                if (cell.role() == TreeShape.Role.FRUIT) {
+                    helper.assertBlockProperty(HEART.offset(cell.x(), cell.y(), cell.z()), FruitBlock.AGE, 3);
+                }
+            }
+        });
     }
 
     @GameTest(template = "empty", timeoutTicks = 900)

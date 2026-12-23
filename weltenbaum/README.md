@@ -69,6 +69,7 @@ Ein **Jahresring** im Menü rechts lässt den Baum weiterwachsen. Jeder Ring wir
 - **Deine Bauten bleiben heil.** Der Baum wächst um alles herum, was du gebaut hast.
 - Abgeholzte Stellen bleiben offen, bis du im Menü auf „Heilen“ drückst. So kannst du Fenster und Zimmer ausschneiden. Weltenholz lässt sich verbauen.
 - **Nachts** leuchten Blüten und Früchte, und Glühwürmchen in den Farben deiner Äste schweben um die Krone.
+- **Bäume aus einer älteren Version** (vor 0.3.0) bauen sich nach dem Update in etwa einer halben Minute selbst um. Das kostet nichts, und Bauten, Fenster, Zweige und Vorräte bleiben.
 - **Umziehen:** Baust du das Wurzelherz ab, verschwindet der Baum. Im Herz stecken weiter alle Äste, Vorräte und Upgrades.
 
 ## Automatisch ernten

@@ -20,6 +20,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -103,9 +104,16 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
 
     /** Größe, nach deren Bauplan die Blöcke gerade in der Welt stehen. */
     private int builtStage = 1;
+    /** Nach welchem Stand von {@link TreeShape} der Baum dasteht. */
+    private int shapeVersion = TreeShape.VERSION;
+    /** Der Umbau nach einem Update der Mod kostet weder Wasser noch Kompost. */
+    private boolean freeGrowth;
     private int pruneCursor;
     @Nullable
     private TreeShape lastShape;
+    /** Nur während des Umbaus nach einem Update gefüllt. */
+    @Nullable
+    private TreeShape outdatedShape;
     /** Bis hierher ist der Bauplan beim ersten Durchgang abgearbeitet. */
     private int built;
     private int scanCursor;
@@ -300,7 +308,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         }
         drink();
         eat();
-        if (builtStage != stage()) {
+        if (isReshaping()) {
             prune(server);
         } else {
             grow(server);
@@ -401,9 +409,25 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         }
     }
 
+    /** Der Baum steht noch in einer anderen Größe oder nach einem älteren Bauplan da. */
+    private boolean isReshaping() {
+        return builtStage != stage() || shapeVersion != TreeShape.VERSION;
+    }
+
     private TreeShape shape(int stage) {
         ensureSeed();
         // Der eigene Bauplan bleibt am Baum hängen. Der gemeinsame Speicher allein wäre bei vielen Bäumen ständig zu klein.
+        int version = stage == builtStage ? shapeVersion : TreeShape.VERSION;
+        if (version != TreeShape.VERSION) {
+            if (outdatedShape == null) {
+                outdatedShape = TreeShape.build(stage, seed, version);
+            }
+            return outdatedShape;
+        }
+        return currentShape(stage);
+    }
+
+    private TreeShape currentShape(int stage) {
         TreeShape mine = lastShape;
         if (mine != null && mine.stage == stage && mine.seed == seed) {
             return mine;
@@ -473,7 +497,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
     private void prune(ServerLevel server) {
         status = Status.RESHAPING;
         TreeShape old = shape(builtStage);
-        TreeShape next = shape(stage());
+        TreeShape next = currentShape(stage());
         int size = old.cells.size();
         int changes = Math.max(4, size / 60);
         for (int scans = 0; scans < FAST_SCAN * 2 && changes > 0 && pruneCursor < size; scans++, pruneCursor++) {
@@ -495,12 +519,45 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
             }
         }
         if (pruneCursor >= size) {
-            startBuilding(stage());
+            if (builtStage == stage()) {
+                finishUpdate(old, next);
+            } else {
+                startBuilding(stage());
+            }
         }
+    }
+
+    /** Gleiche Größe, neuer Bauplan: Früchte und herausgeschnittene Fenster bleiben erhalten. */
+    private void finishUpdate(TreeShape old, TreeShape next) {
+        IntSet windows = new IntOpenHashSet();
+        for (Cell cell : next.cells) {
+            boolean widened = old.at(cell.x(), cell.y(), cell.z()) == null && Arrays.stream(Direction.values())
+                    .anyMatch(d -> isCut(old, cell.x() + d.getStepX(), cell.y() + d.getStepY(), cell.z() + d.getStepZ()));
+            if (widened || cut.contains(cell.key())) {
+                windows.add(cell.key());
+            }
+        }
+        cut.clear();
+        cut.addAll(windows);
+        shapeVersion = TreeShape.VERSION;
+        outdatedShape = null;
+        freeGrowth = true;
+        pruneCursor = 0;
+        built = 0;
+        scanCursor = 0;
+        setChanged();
+    }
+
+    private boolean isCut(TreeShape shape, int x, int y, int z) {
+        Cell cell = shape.at(x, y, z);
+        return cell != null && cut.contains(cell.key());
     }
 
     private void startBuilding(int stage) {
         builtStage = stage;
+        shapeVersion = TreeShape.VERSION;
+        outdatedShape = null;
+        freeGrowth = false;
         syncToAll();
         pruneCursor = 0;
         built = 0;
@@ -517,6 +574,9 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         int size = shape.cells.size();
         if (built < size) {
             double rate = TreeMath.blocksPerTick(builtStage, upgrades(UpgradeType.FERTILIZER)) * TreeConfig.GROWTH_SPEED.get();
+            if (freeGrowth) {
+                rate = Math.max(rate, size / 600.0);
+            }
             growCredit = Math.min(growCredit + rate, Math.max(1, rate * 2));
             status = Status.GROWING;
             for (int scans = 0; scans < FAST_SCAN && built < size; scans++) {
@@ -535,6 +595,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
             }
             return;
         }
+        freeGrowth = false;
         if (status == Status.GROWING || status == Status.RESHAPING) {
             status = Status.COMPLETE;
         }
@@ -573,13 +634,13 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
             return Result.SKIPPED;
         }
         if (own) {
-            server.setBlock(pos, wanted, PLACE_FLAGS);
+            place(server, cell, pos, wanted);
             return Result.RECOLORED;
         }
         if (!mayPlace) {
             return Result.WAIT;
         }
-        double upkeep = TreeConfig.UPKEEP.get() * TreeMath.upkeepFactor(upgrades(UpgradeType.ROOTS));
+        double upkeep = freeGrowth ? 0 : TreeConfig.UPKEEP.get() * TreeMath.upkeepFactor(upgrades(UpgradeType.ROOTS));
         double waterCost = TreeMath.WATER_PER_BLOCK * upkeep;
         double foodCost = TreeMath.nutrientsPerBlock(builtStage) * upkeep;
         if (water < waterCost) {
@@ -593,10 +654,20 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         if (isSolid(cell) && !server.getEntitiesOfClass(LivingEntity.class, new AABB(pos)).isEmpty()) {
             return Result.SKIPPED;
         }
-        server.setBlock(pos, wanted, PLACE_FLAGS);
+        place(server, cell, pos, wanted);
         water -= waterCost;
         nutrients -= foodCost;
         return Result.PLACED;
+    }
+
+    /** Früchte kommen in der Reife zurück, die der Baum sich gemerkt hat. */
+    private void place(ServerLevel server, Cell cell, BlockPos pos, BlockState wanted) {
+        server.setBlock(pos, wanted, PLACE_FLAGS);
+        if (cell.role() == TreeShape.Role.FRUIT) {
+            setAge(server, cell, ripeness[cell.site()][shape(builtStage).fruits.get(cell.site()).indexOf(cell)]);
+        } else if (cell.role() == TreeShape.Role.CROWN_BUD) {
+            setAge(server, cell, crownRipeness);
+        }
     }
 
     private void growEffect(ServerLevel server, Cell cell) {
@@ -613,7 +684,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
     // ---------------------------------------------------------------- Früchte
 
     private void ripen(ServerLevel server) {
-        if (builtStage != stage()) {
+        if (isReshaping()) {
             return;
         }
         TreeShape shape = shape(builtStage);
@@ -729,7 +800,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
 
     @Nullable
     Pick pickRipe(int start) {
-        if (!(level instanceof ServerLevel server) || builtStage != stage()) {
+        if (!(level instanceof ServerLevel server) || isReshaping()) {
             return null;
         }
         int perCrown = TreeMath.fruitsPerCrown(builtStage);
@@ -752,7 +823,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
     /** Am Stamm rütteln: Alles Reife fällt herunter und landet beim Spieler, nicht in der Leere. */
     void shake(ServerPlayer player) {
         ServerLevel server = player.serverLevel();
-        if (server.getGameTime() - lastShake < SHAKE_COOLDOWN || builtStage != stage()) {
+        if (server.getGameTime() - lastShake < SHAKE_COOLDOWN || isReshaping()) {
             return;
         }
         lastShake = server.getGameTime();
@@ -889,10 +960,10 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
 
     /** Für den Befehl {@code /weltenbaum fertig}: Vorräte füllen und alles sofort wachsen lassen. */
     public void finishNow(ServerLevel server) {
-        while (builtStage != stage()) {
+        while (isReshaping()) {
             int before = pruneCursor;
             prune(server);
-            if (builtStage != stage() && pruneCursor == before) {
+            if (isReshaping() && pruneCursor == before) {
                 return;
             }
         }
@@ -1017,7 +1088,7 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         if (level != null && level.isClientSide) {
             return syncedGrowth;
         }
-        return builtStage != stage() ? 0 : (int) (built * 1000L / shape(builtStage).cells.size());
+        return isReshaping() ? 0 : (int) (built * 1000L / shape(builtStage).cells.size());
     }
 
     public int cuts() {
@@ -1080,6 +1151,8 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         tag.putLong("seed", seed);
         tag.putLong("home", worldPosition.asLong());
         tag.putInt("built_stage", builtStage);
+        tag.putInt("shape_version", shapeVersion);
+        tag.putBoolean("free_growth", freeGrowth);
         tag.putInt("built", built);
         tag.putInt("prune", pruneCursor);
         tag.putIntArray("cut", cut.toIntArray());
@@ -1109,6 +1182,10 @@ public final class HeartBlockEntity extends BlockEntity implements MenuProvider 
         seed = tag.getLong("seed");
         builtStage = Math.clamp(tag.getInt("built_stage"), 1, TreeMath.MAX_STAGE);
         built = tag.getInt("built");
+        // Bis 0.2.0 stand keine Nummer dabei, das ergibt die alte 0.
+        shapeVersion = Math.clamp(tag.getInt("shape_version"), 0, TreeShape.VERSION);
+        freeGrowth = tag.getBoolean("free_growth");
+        outdatedShape = null;
         pruneCursor = tag.getInt("prune");
         cut.clear();
         for (int key : tag.getIntArray("cut")) {

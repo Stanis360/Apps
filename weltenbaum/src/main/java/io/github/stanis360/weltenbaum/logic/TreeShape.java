@@ -35,6 +35,9 @@ public final class TreeShape {
                         double side, double sideHeight, double firstBranch, double pitch, double reach, double limb,
                         int cord, int drape, int roots) {}
 
+    /** Zählt hoch, sobald derselbe Baum anders aussieht. Schon gewachsene Bäume bauen sich dann um. */
+    public static final int VERSION = 1;
+
     private static final Spec[] SPECS = {
             new Spec(6, 0.4, 0.4, false, 2.7, 2.1, 1.7, 1.4, 3, 1, 2.6, 0, 0, 0, 3),
             new Spec(12, 0.5, 1.3, false, 4.6, 3.3, 3.2, 2.3, 6, 2.2, 4.6, 0, 1, 1, 3),
@@ -42,6 +45,15 @@ public final class TreeShape {
             new Spec(37, 4.1, 5.6, true, 10, 6.4, 7, 4.6, 15, 3, 11, 1, 1, 3, 6),
             new Spec(54, 4.6, 7.2, true, 13, 8, 8.6, 5.5, 20, 3.4, 14.5, 1.4, 2, 4, 7),
             new Spec(76, 5.4, 9.2, true, 16, 9.6, 10.6, 6.6, 26, 3.8, 19, 1.8, 2, 5, 8),
+    };
+    /** Maße bis Mod-Version 0.2.0. Nur mit ihnen lässt sich ein alter Baum sauber umbauen. */
+    private static final Spec[] SPECS_0 = {
+            new Spec(6, 0.4, 0.4, false, 2.7, 2.1, 1.7, 1.4, 3, 1, 2.6, 0, 0, 0, 0),
+            SPECS[1],
+            SPECS[2],
+            new Spec(37, 3.4, 5, true, 10, 6.4, 7, 4.6, 15, 3, 11, 1, 1, 3, 6),
+            new Spec(54, 4, 6.6, true, 13, 8, 8.6, 5.5, 20, 3.4, 14.5, 1.4, 2, 4, 7),
+            new Spec(76, 4.8, 8.6, true, 16, 9.6, 10.6, 6.6, 26, 3.8, 19, 1.8, 2, 5, 8),
     };
     private static final double TURN = Math.toRadians(150);
     private static final double STAIR_START = Math.toRadians(130);
@@ -91,12 +103,17 @@ public final class TreeShape {
     }
 
     public static TreeShape build(int stage, long seed) {
-        return new Builder(stage, seed).build();
+        return build(stage, seed, VERSION);
+    }
+
+    public static TreeShape build(int stage, long seed, int version) {
+        return new Builder(stage, seed, version).build();
     }
 
     private static final class Builder {
         final int stage;
         final long seed;
+        final int version;
         final Spec spec;
         final Random random;
         final Map<Integer, Cell> cells = new HashMap<>();
@@ -108,10 +125,11 @@ public final class TreeShape {
         /** Obere Kante des Stamms. Bei hohlen Bäumen ist dort die Aussichtsplattform. */
         final int trunkTop;
 
-        Builder(int stage, long seed) {
+        Builder(int stage, long seed, int version) {
             this.stage = stage;
             this.seed = seed;
-            spec = SPECS[stage - 1];
+            this.version = version;
+            spec = (version == 0 ? SPECS_0 : SPECS)[stage - 1];
             random = new Random(seed * 31 + stage);
             phase = random.nextDouble() * Math.PI * 2;
             trunkTop = spec.hollow ? (int) Math.round(spec.top + spec.crownHeight * 0.8) : spec.top;
@@ -174,7 +192,7 @@ public final class TreeShape {
         }
 
         double innerRadius(double y) {
-            return Math.max(2.3, spec.trunk - 1.9);
+            return Math.max(2.3, spec.trunk - (version == 0 ? 1.4 : 1.9));
         }
 
         void hollowTrunk() {
@@ -242,7 +260,7 @@ public final class TreeShape {
 
         /** Innenseite der Wand, aber nur wo außen noch Rinde davor sitzt. */
         boolean lining(int x, int y, int z, double distance) {
-            return spec.hollow && distance < innerRadius(y) + 1.3
+            return version > 0 && spec.hollow && distance < innerRadius(y) + 1.3
                     && inTrunk(x + Integer.signum(x), y + 1, z) && inTrunk(x, y + 1, z + Integer.signum(z));
         }
 
