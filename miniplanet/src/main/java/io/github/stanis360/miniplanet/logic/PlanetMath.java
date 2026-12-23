@@ -7,7 +7,7 @@ public final class PlanetMath {
     /** Bis zu diesem Wert kosten Hitze und Druck nichts, damit der Start ohne Brennstoff klappt. */
     public static final int FREE_SETTING = 10;
 
-    private static final double[] BLOCKS_PER_TICK = {1 / 30.0, 1 / 15.0, 0.15, 0.3, 0.5};
+    private static final double[] BLOCKS_PER_TICK = {1 / 30.0, 0.1, 0.25, 0.4, 0.6};
     private static final double BASE_MASS_PER_BLOCK = 2.0;
 
     private PlanetMath() {}
@@ -26,7 +26,7 @@ public final class PlanetMath {
 
     /** Anteil der neuen Blöcke, die Erz werden, wenn Hitze und Druck genau passen. */
     public static double maxOreChance(int tier, double richnessUpgrades) {
-        return Math.min(0.9, 0.15 + 0.06 * (clampTier(tier) - 1) + 0.025 * richnessUpgrades);
+        return Math.min(0.9, 0.22 + 0.08 * (clampTier(tier) - 1) + 0.03 * richnessUpgrades);
     }
 
     /** 1 bei exakt passender Einstellung, fällt mit dem Abstand glockenförmig gegen 0. */

@@ -84,10 +84,10 @@ Die Kapsel merkt sich die Hitze und den Druck, mit denen der Planet **gewachsen*
 
 | Ausbau | Neue Blöcke pro Stunde | davon Erz |
 |---|---|---|
-| Kernstufe 1, ohne Upgrades | 2.400 | 360 |
-| Kernstufe 3, je 4 Upgrades | 21.600 | 8.000 |
-| Kernstufe 5, alles voll | 108.000 | 64.000 |
-| dasselbe nach 8 Supernovas | 324.000 | 192.000 |
+| Kernstufe 1, ohne Upgrades | 2.400 | 530 |
+| Kernstufe 3, je 4 Upgrades | 36.000 | 18.000 |
+| Kernstufe 5, alles voll | 130.000 | 101.000 |
+| dasselbe nach 8 Supernovas | 389.000 | 303.000 |
 | Sonnensystem, 6 Planeten ohne Upgrades (Nova 1) | 1.080.000 | alles Erz |
 | Sonnensystem, alles voll | 13.997.000 | alles Erz |
 
