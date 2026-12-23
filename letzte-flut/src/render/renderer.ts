@@ -482,8 +482,11 @@ export class Renderer {
     }
 
     // Kleinkram am Boden. Was die Flut erreicht hat, ist weg.
+    const vents: Decor[] = [];
     for (let row = Math.max(0, Math.floor(view.y0)); row < Math.min(MAP, view.y1 + 1); row++) for (const d of this.decor[row]) {
-      if (d.h > sea + 0.12 && d.x > view.x0 - 1 && d.x < view.x1 + 1) draw(c, decorSprite(d.kind, d.v), X(d.x), Y(d.y), u * d.size, d.flip);
+      if (d.h <= sea + 0.12 || d.x <= view.x0 - 1 || d.x >= view.x1 + 1) continue;
+      draw(c, decorSprite(d.kind, d.v), X(d.x), Y(d.y), u * d.size, d.flip);
+      if (d.kind === 'steam') vents.push(d);
     }
 
     const evening = eveningNow(g), party = evening === 'disco' && dancing(time);
@@ -572,6 +575,15 @@ export class Renderer {
     };
     for (const [k, v] of this.wobble) { if (v - dt <= 0) this.wobble.delete(k); else this.wobble.set(k, v - dt); }
 
+    // Aus den Spalten auf der Vulkaninsel steigt in Schüben Dampf.
+    if (!this.calm) for (const d of vents) list.push([d.y, () => {
+      const t0 = performance.now() / 1000 + d.x * 3.1, gust = Math.max(0.15, Math.sin(t0 * 0.7));
+      for (let i = 0; i < 5; i++) {
+        const t = (t0 * 0.42 + i / 5) % 1, r = u * (0.12 + t * 0.42) * d.size;
+        c.fillStyle = `rgba(226,214,212,${0.3 * gust * Math.sin(t * Math.PI)})`;
+        c.beginPath(); c.arc(X(d.x + Math.sin(t0 + i * 2) * 0.12 + t * 0.45), Y(d.y - t * 2.1), r, 0, 7); c.fill();
+      }
+    }]);
     for (const o of g.objects) {
       const x = o.tx + 0.5, y = o.ty + 0.5;
       if (!seen(x, y)) continue;
@@ -582,7 +594,7 @@ export class Renderer {
         list.push([y - 0.6, () => draw(c, bounceSprite(squash), X(x), Y(y + 0.1), u * 1.15)]);
         continue;
       }
-      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage', o.kind === 'tree' ? treeKind(def.look, o.tx, o.ty, this.heightOf(x, y), o.look) : 'oak');
+      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage', o.kind === 'tree' || (o.kind === 'palm' && def.look === 'volcano') ? treeKind(def.look, o.tx, o.ty, this.heightOf(x, y), o.look) : 'oak');
       if (o.sight && !o.shot) list.push([y + 0.6, () => draw(c, cameraSprite(), X(x), Y(y - 2.75 + (this.calm ? 0 : Math.sin(time * 2.4 + o.id) * 0.1)), u * 0.85)]);
       const giant = o.kind === 'giant' || o.kind === 'sight';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
@@ -1082,6 +1094,9 @@ export class Renderer {
     for (const q of [g.player, ...g.crabs]) if (view(q.x, q.y) && depthAt(g, w, q.x, q.y) > 0.12) lamps.push({ x: q.x, y: q.y + 0.1, r: 1.25, color: '70,205,255', power: 0.85 + Math.sin(now * 5 + q.x * 3) * 0.15 });
     // Glut in verkohlten Bäumen und Licht im Obsidian.
     if (w.island.def.look === 'volcano') for (const o of g.objects) if ((o.kind === 'palm' || o.kind === 'tree' || o.kind === 'obsidian') && view(o.tx, o.ty)) {
+      const kind = o.kind === 'obsidian' ? null : treeKind('volcano', o.tx, o.ty, this.heightOf(o.tx + 0.5, o.ty + 0.5), o.look);
+      if (kind === 'dragon') continue;
+      if (kind === 'ember') lamps.push({ x: o.tx + 0.5, y: o.ty - 1.1, r: 1.9, color: '255,120,45', power: 0.75 + Math.sin(now * 1.6 + o.id) * 0.15 });
       const gem = o.kind === 'obsidian', throb = this.calm ? 0.8 : 0.72 + Math.sin(now * (gem ? 0.9 : 2.1) + o.id * 1.7) * 0.2;
       lamps.push({ x: o.tx + 0.5, y: o.ty + (gem ? 0.1 : -0.1), r: gem ? 1.35 : 1.15, color: gem ? '170,110,255' : '255,110,40', power: throb * (gem ? 1 : 0.9) });
     }

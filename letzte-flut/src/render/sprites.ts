@@ -166,7 +166,7 @@ function tree(c: Ctx, v: number) {
 }
 
 /** Baumsorten. Sie wachsen in Gruppen, siehe treeKind. Holz geben alle gleich viel. */
-export type TreeKind = 'oak' | 'birch' | 'pine' | 'blossom' | 'mango' | 'flame';
+export type TreeKind = 'oak' | 'birch' | 'pine' | 'blossom' | 'mango' | 'flame' | 'ember' | 'dragon';
 function birch(c: Ctx, v: number) {
   shadow(c, 3, 1, 14, 5.5);
   const lean = [2, -2, 0][v];
@@ -203,9 +203,32 @@ function bloomTree(c: Ctx, v: number, tones: string[], dots: [string, string], c
   const rng = dice(v + 65);
   for (let i = 0; i < count; i++) { const a = rng() * 6.283, r = Math.sqrt(rng()), x = Math.cos(a) * r * 21, y = -38 + Math.sin(a) * r * 15; oval(c, x, y, size, size * 1.05, dots[0]); oval(c, x - size * 0.3, y - size * 0.35, size * 0.4, size * 0.36, dots[1]); }
 }
+/** Glutbaum: verkohlter Stamm, die Blätter glimmen noch. */
+function emberTree(c: Ctx, v: number) {
+  shadow(c, 4, 1, 17, 6);
+  poly(c, [-6, 3, -3.6, -8, -4.4, -22, -14, -34, -11, -36, -1, -27, 5, -38, 8, -36, 4, -21, 4, -8, 7, 3], '#352a30'); poly(c, [-6, 3, -3.6, -8, -4.4, -22, -2, -23, -1.4, -8, -2, 3], '#54454a');
+  line(c, [1, 1, -0.6, -8, 1.6, -16, 0, -24], '#ff8a3c', 1.5); line(c, [1.6, -16, 4, -24], '#ffc75a', 1);
+  const tones = ['#4a1f22', '#7a2a22', '#b23c22', '#e0602a', '#ff9440', '#ffd27a'];
+  for (const [x, y, rx, ry] of [[-11, -38, 12, 9], [9, -41, 13, 10], [-1, -50, 13, 9]]) oval(c, x, y, rx, ry, tones[0]);
+  foliage(c, -12, -38, 12, 9, tones.slice(0, 5), 75, v + 81, 2.9); foliage(c, 10, -41, 12, 9, tones.slice(0, 5), 80, v + 82, 2.9); foliage(c, -1, -51, 13, 9, tones, 95, v + 83, 2.9);
+}
+/** Drachenbaum: viele Äste, darüber ein flacher Schirm. */
+function dragonTree(c: Ctx, v: number) {
+  shadow(c, 3, 1, 20, 7);
+  trunk(c, [-6.4, 3, -4, -6, -3.6, -20, 3.6, -20, 4.4, -6, 7.4, 3, 1, 4], '#7a6257', '#a88d7c', '#4d3a35', v + 91);
+  for (const [x, y] of [[-20, -44], [-11, -47], [-3, -49], [6, -48], [14, -46], [21, -43]]) { c.beginPath(); c.moveTo(x * 0.1, -18); c.quadraticCurveTo(x * 0.5, -26, x, y); c.strokeStyle = '#6a544b'; c.lineWidth = 3; c.stroke(); c.strokeStyle = '#a88d7c'; c.lineWidth = 0.9; c.stroke(); }
+  const tones = ['#23382e', '#2f4c38', '#446643', '#61834c', '#8ba258', '#b9c474'];
+  oval(c, 0, -49, 27, 9, tones[0]); oval(c, -2, -54, 20, 8, tones[0]);
+  const rng = dice(v + 95);
+  // Spitze Blattbüschel statt runder Blätter.
+  for (let i = 0; i < 150; i++) { const a = rng() * 6.283, r = Math.sqrt(rng()), x = Math.cos(a) * r * 26, y = -52 + Math.sin(a) * r * 9 - (1 - Math.abs(x) / 27) * 5, t = Math.max(0, Math.min(5, Math.round(2.6 - x * 0.05 - Math.sin(a) * r * 2 + rng()))), d = -1.57 + x * 0.05 + (rng() - 0.5); line(c, [x, y, x + Math.cos(d) * 6, y + Math.sin(d) * 5], tones[t], 1.7); }
+  for (const [x, y] of [[-15, -50], [4, -55], [15, -51]]) oval(c, x, y, 1.9, 1.9, '#e4573d');
+}
 /** Welche Sorte steht hier? Sanfte Wellen über die Karte ergeben Haine, dazwischen mischt es sich. */
 export function treeKind(land: IslandDef['look'], tx: number, ty: number, h: number, look: number): TreeKind {
   const a = Math.sin(tx * 0.23 + ty * 0.11) + Math.sin(ty * 0.19 - tx * 0.07) + (look - 0.5) * 1.1;
+  // Der Drachenbaum hält sich unten am Ufer, oben glimmt und verkohlt alles.
+  if (land === 'volcano') return h < 4.2 && a < 0.45 ? 'dragon' : a > 0.7 || (h > 4.2 && a < -1) ? 'ember' : 'oak';
   if (land === 'jungle') return a > 1.15 ? 'flame' : a < -0.95 ? 'mango' : 'oak';
   if (h > 5.6 || (h > 4.6 && look > 0.6)) return look > 0.22 ? 'pine' : 'birch';
   return a > 0.85 ? 'birch' : a < -1.05 ? 'blossom' : 'oak';
@@ -757,6 +780,7 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
     if (kind === 'palm' || kind === 'tree') return sprite(`glow${kind}${v}`, 64, 74, 32, 62, (c) => glowTree(c, v, kind === 'palm'), true);
     if (kind === 'giant') return sprite(`glowgiant${v}`, 100, 122, 50, 106, (c) => glowGiant(c, v), true);
   }
+  if (land === 'volcano' && (wood === 'ember' || wood === 'dragon')) return sprite(`${wood}${v}`, 72, 80, 36, 68, (c) => (wood === 'ember' ? emberTree : dragonTree)(c, v), true);
   if (land === 'volcano' && (kind === 'palm' || kind === 'tree')) return sprite(`charred${v}`, 56, 72, 28, 62, (c) => charred(c, v), true);
   if (kind === 'tree' && wood !== 'oak') return sprite(`${wood}${v}`, 64, 88, 32, 78, (c) => {
     if (wood === 'birch') birch(c, v);
@@ -869,7 +893,7 @@ export function itemSprite(item: Item): Sprite {
   });
 }
 
-export type DecorKind = 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones' | 'glowcap' | 'bluetuft';
+export type DecorKind = 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones' | 'glowcap' | 'bluetuft' | 'firelily' | 'steam';
 /** Kleinkram für den Boden, siehe decor.ts. */
 export function decorSprite(kind: DecorKind, v: number): Sprite {
   return sprite(`decor-${kind}${v}`, 28, 24, 14, 16, (c) => {
@@ -906,6 +930,17 @@ export function decorSprite(kind: DecorKind, v: number): Sprite {
         break;
       case 'tuft': blades(['#5c9440', '#7fb24c', '#a3c95a', '#4c8240'], 9, 10); break;
       case 'drytuft': blades(['#8d7a48', '#b09a58', '#6b5e40'], 8, 9); break;
+      case 'firelily':
+        for (const [x, h] of [[-4, 9], [2, 12], [6, 7]].slice(v % 2)) {
+          line(c, [x * 0.4, 3, x, 3 - h], '#5a3a34', 1.3);
+          for (const s of [-1, 0, 1]) poly(c, [x - 1, 3 - h, x + s * 4 - 0.6, -h - 1.6, x + s * 4 + 0.8, -h - 0.4, x + 1, 3.4 - h], s ? '#ff6a3a' : '#ffb04a');
+          oval(c, x, 2.4 - h, 1.1, 1.1, '#fff0a8');
+        }
+        break;
+      case 'steam':
+        // Spalte im Boden. Der Dampf darüber kommt aus dem Renderer.
+        poly(c, [-10, 2, -5, -1, 0, 0, 6, -2, 11, 1, 5, 4, -1, 3, -6, 5], '#5a4a4c'); poly(c, [-7, 2, -4, 0.4, 0, 1.2, 6, -0.4, 8, 1, 4, 2.4, -1, 2, -5, 3.4], '#ff8a3c'); poly(c, [-4, 1.9, 0, 1.4, 5, 0.6, 3, 1.8, -1, 1.9], '#ffe08a');
+        break;
       case 'daisy': flowers('#fffaf0', '#ffce4a', 3); break;
       case 'poppy': flowers(['#ff8a6a', '#f2688c', '#ffc34d'][v], '#fff3c9', 3); break;
       case 'orchid': flowers(['#d98ae6', '#ff9db8', '#8fb4ff'][v], '#fff3c9', 2); break;
