@@ -60,7 +60,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kugelfische** blasen sich an Mauern und beim Spieler auf und platzen. Ein Schlag schickt sie zurück: Beim ersten Angreifer, den sie treffen, knallt es.
 - **Flitzkrabben** sind schnell, kommen zu zweit und halten wenig aus. **Einsiedlerkrebse** fangen Schläge von vorn mit ihrem Haus ab, bis der dritte Treffer in Folge oder eine Falle es knackt.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.
-- **Überfahrt:** Zwischen zwei Inseln (auch im Endlos-Urlaub und auf dem Weg zur Pilzinsel) segelt man rund 35 Sekunden selbst: W und S steuern, A und D bremsen und beschleunigen, die Leertaste springt über Liegestühle, Haie und Quallen, aber nicht über Felsen. Kisten sind Startmaterial für die nächste Insel. Nach drei Treffern ist die Beute weg, ankommen tut man trotzdem. Esc überspringt den Rest. Regeln: `src/logic/voyage.ts`, Bild: `src/render/voyage.ts`.
+- **Überfahrt:** Zwischen zwei Inseln (auch im Endlos-Urlaub und auf dem Weg zur Pilzinsel) segelt man rund 35 Sekunden selbst: W und S steuern, A und D bremsen und beschleunigen, die Leertaste springt über Liegestühle, Haie und Quallen, aber nicht über Felsen. Kisten sind Startmaterial für die nächste Insel. Auf dem letzten Drittel wartet **Klaus, der Krake**: Seine Arme kündigen sich mit einem Schatten an, schlagen von einer Seite quer übers Wasser und lassen sich überspringen, dazu spuckt er Tinte. Wer ihm ohne Treffer entkommt, bekommt drei Truhen als Trinkgeld. Kurz davor treibt Flickzeug, das ein Stück Rumpf repariert. Nach drei Treffern ist die Beute weg, ankommen tut man trotzdem. Esc überspringt den Rest. Regeln: `src/logic/voyage.ts`, Bild: `src/render/voyage.ts` und `src/render/kraken.ts`.
 - **Nächste Insel:** Wer entkommt, nimmt sein Werkzeug und die Baupläne mit, das Material bleibt zurück. Wer im Dschungel stirbt, beginnt ihn mit dem mitgebrachten Werkzeug neu. Der Strand beginnt immer ohne Werkzeug.
 - **Dschungel:** Urwaldriesen (nur mit Steinaxt) geben Hartholz fürs Boot und die Schleuder. Dickicht versperrt Wege und gibt Fasern.
 - **Spuckfrösche** halten Abstand und spucken auf dich und das Boot. Die lila Kehle warnt vorher. Mauern und Bäume fangen die Spucke ab.
@@ -113,7 +113,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 38 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 39 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

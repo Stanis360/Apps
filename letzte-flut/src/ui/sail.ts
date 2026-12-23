@@ -6,7 +6,9 @@ import { DIVE_TEXT, ITEM, SAIL_TEXT } from '../texts/de';
 import { icon } from './hud';
 
 const $ = (id: string) => document.getElementById(id)!;
-let shown = '';
+let shown = '', noteUntil = 0;
+/** Kurze Nachricht unterwegs, an der Stelle der Hilfe. */
+export function sailNote(text: string) { $('fahrt-hilfe').textContent = text; noteUntil = performance.now() + 5000; }
 
 export function showSail(name: string, skip: () => void) {
   shown = '';
@@ -46,7 +48,7 @@ function cargo(loot: Cost, empty: string) {
 
 export function updateSail(v: Voyage) {
   $('fahrt-weg').style.width = `${Math.min(1, v.way / v.length) * 100}%`;
-  $('fahrt-hilfe').style.opacity = v.time < 7 ? '1' : '0';
+  $('fahrt-hilfe').style.opacity = v.time < 7 || performance.now() < noteUntil ? '1' : '0';
   const key = `${v.hull}|${JSON.stringify(v.loot)}`;
   if (key === shown) return;
   shown = key;

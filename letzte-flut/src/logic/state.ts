@@ -148,7 +148,7 @@ export interface Game {
   nuts?: { id: number; fx: number; fy: number; x: number; y: number; at: number }[];
   nutAt?: number;
   /** Wie die Überfahrt hierher lief. */
-  voyage?: { hits: number; crates: number };
+  voyage?: { hits: number; crates: number; /** Ohne Treffer an Klaus vorbei. */ klaus?: boolean };
   /** Wie oft auf dieser Insel knapp ausgewichen. */
   dodges?: number;
   /** Meiste Angreifer, die eine einzige Knallnuss getroffen hat. */

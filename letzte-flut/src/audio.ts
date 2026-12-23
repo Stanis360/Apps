@@ -96,6 +96,9 @@ export class Sound {
       else if (e.type === 'bump') { this.tone(140, 50, 0.4, 'sawtooth', 0.3); this.puff(420, 0.35, 0.8); }
       else if (e.type === 'jump') { this.tone(220, 520, 0.25, 'sine', 0.3); this.puff(1600, 0.2, 0.3); }
       else if (e.type === 'land' || e.type === 'splash') { this.puff(900, 0.35, 0.7); this.puff(2600, 0.2, 0.25); }
+      else if (e.type === 'mend') { [330, 330, 495].forEach((f, i) => this.tone(f, f * 0.8, 0.07, 'square', 0.12, i * 0.13)); }
+      else if (e.type === 'slam') { this.tone(110, 40, 0.35, 'sine', 0.5); this.puff(700, 0.45, 0.9); this.puff(2400, 0.25, 0.3); }
+      else if (e.type === 'kraken') { if (e.what === 'rise') { this.tone(70, 130, 0.9, 'sawtooth', 0.22); this.tone(98, 65, 1.1, 'triangle', 0.35, 0.25); this.puff(300, 1, 0.7); } else [392, 494, 587, 784].forEach((f, i) => this.tone(f, f, 0.18, 'triangle', 0.18, i * 0.09)); }
       else if (e.ok) [392, 523, 659, 784].forEach((f, i) => this.tone(f, f, 0.3, 'triangle', 0.2, i * 0.12));
       else [330, 262, 196].forEach((f, i) => this.tone(f, f * 0.97, 0.4, 'triangle', 0.24, i * 0.18));
     }

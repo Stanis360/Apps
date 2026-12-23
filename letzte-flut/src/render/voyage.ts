@@ -4,6 +4,7 @@ import { ISLANDS, type IslandDef } from '../logic/islands';
 import type { Island } from '../logic/island';
 import { makeRng } from '../logic/rng';
 import { boatX, flying, SAIL, thingY, type Thing, type Voyage } from '../logic/voyage';
+import { patchSprite, armShadow, drawArm, drawKlaus } from './kraken';
 import { drawJelly, drawPlayer } from './figures';
 import { buildingSprite, chairSprite, dolphinSprite, draw, drawSwaying, finSprite, objectSprite, parcelSprite, type Sprite } from './sprites';
 import { FINE, FN, type FineHeights } from './terrain';
@@ -71,13 +72,19 @@ export function paintVoyage(s: Stage, v: Voyage) {
 
   const thing = (t: Thing) => {
     const y = LANE + thingY(t, v.time), x = t.x;
+    if (t.kind === 'arm') { armShadow(s, t, LANE, v.time); list.push([t.side! < 0 ? y : LANE + SAIL.half, () => drawArm(s, t, LANE, v.time)]); return; }
     if (t.kind === 'bomb') {
       if (t.at === undefined) return;
       const k = Math.max(0, Math.min(1, 1 - (t.at - v.time) / SAIL.bombWarn)), r = u * t.r;
-      c.fillStyle = 'rgba(255,90,40,.25)'; c.beginPath(); c.ellipse(X(x), Y(y), r, r * 0.8, 0, 0, 7); c.fill();
+      c.fillStyle = t.ink ? 'rgba(120,60,190,.3)' : 'rgba(255,90,40,.25)'; c.beginPath(); c.ellipse(X(x), Y(y), r, r * 0.8, 0, 0, 7); c.fill();
       c.strokeStyle = '#ffd66e'; c.lineWidth = u * 0.055; c.stroke();
       c.fillStyle = 'rgba(40,14,20,.5)'; c.beginPath(); c.ellipse(X(x), Y(y), r * k, r * 0.8 * k, 0, 0, 7); c.fill();
       const left = t.at - v.time;
+      if (t.ink && left < 0.6) {
+        // Ein Tintenklecks, den Klaus herüberspuckt
+        list.push([99, () => { const px = X(x + left * 2), py = Y(y - left * 11); for (const [dx, dy, r, col] of [[0.3, -0.95, 0.12, '#2a1746'], [0.2, -0.6, 0.18, '#2a1746'], [0, 0, 0.4, '#1b1030'], [0, 0, 0.33, '#41246b'], [-0.1, -0.12, 0.1, '#a487d6']] as const) { c.fillStyle = col; c.beginPath(); c.arc(px + dx * u, py + dy * u, r * u, 0, 7); c.fill(); } }]);
+        return;
+      }
       if (left < 0.6) list.push([99, () => {
         const px = X(x + left * 3), py = Y(y - left * 14), tail = c.createLinearGradient(px, py, px + u, py - u * 2.2);
         tail.addColorStop(0, 'rgba(255,170,70,.9)'); tail.addColorStop(1, 'rgba(255,90,40,0)');
@@ -109,7 +116,12 @@ export function paintVoyage(s: Stage, v: Voyage) {
         c.fillStyle = 'rgba(8,40,60,.3)'; c.beginPath(); c.ellipse(X(x), Y(y + 0.2), u * 0.8, u * 0.26, 0, 0, 7); c.fill();
         afloat(s, finSprite(), x, y + 0.1, 1.15, 0.05, bob(t.id) * 2);
       } else if (t.kind === 'jelly') drawJelly(c, X(x), Y(y + 0.3), u * 1.1, { time: v.time, hurt: false, charge: 0, id: t.id, health: 1, angle: Math.PI / 2, violet: t.id % 2 === 0 });
-      else {
+      else if (t.kind === 'patch') {
+        // Rettungsring mit Werkzeug: leuchtet grün, weil er heilt
+        const w = s.calm ? 0.4 : (now * 0.8) % 1;
+        c.strokeStyle = `rgba(143,240,164,${1 - w * 0.9})`; c.lineWidth = u * 0.08; c.beginPath(); c.ellipse(X(x), Y(y + 0.1), u * (0.55 + w * 0.6), u * (0.3 + w * 0.32), 0, 0, 7); c.stroke();
+        afloat(s, patchSprite(), x, y + bob(t.id), 1.15, 0.2, bob(t.id + 1) * 1.6);
+      } else {
         // Treibgut leuchtet, damit man es von Hindernissen unterscheidet.
         const w = s.calm ? 0.4 : (now * 0.8 + t.id * 0.3) % 1;
         c.strokeStyle = `rgba(255,232,140,${0.95 - w * 0.9})`; c.lineWidth = u * 0.07; c.beginPath(); c.ellipse(X(x), Y(y + 0.12), u * (0.45 + w * 0.5), u * (0.22 + w * 0.26), 0, 0, 7); c.stroke();
@@ -118,6 +130,8 @@ export function paintVoyage(s: Stage, v: Voyage) {
     }]);
   };
   for (const t of v.things) if (!t.gone && t.x > view.x0 - 2 && t.x < view.x1 + 2) thing(t);
+
+  if (v.kraken) list.push([LANE - SAIL.half, () => drawKlaus(s, v, LANE, bx)]);
 
   // Delfine begleiten ein heiles Boot.
   if (v.hits === 0 && !s.calm && v.look !== 'volcano') for (const [n, side] of [[0, -1], [1, 1]]) {

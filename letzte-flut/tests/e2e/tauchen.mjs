@@ -39,6 +39,14 @@ try {
   await page.click('text=/Reiseführer/');
   check((await page.locator('.fuehrer section').count()) === 16 && await page.isVisible('.fuehrer .fertig >> text=Tauchgang'), 'Der Reiseführer hakt den Tauchgang ab');
   await shot('24-reisefuehrer');
+  await page.keyboard.press('Escape');
+  await S(() => { window.spiel.sail('jungle', 2); const v = window.spiel.voyage; v.way = v.kraken.from - 7; });
+  await page.waitForSelector('text=/Klaus, der Krake/');
+  await page.waitForFunction(() => window.spiel.voyage.things.some((t) => t.kind === 'arm' && t.at !== undefined && window.spiel.voyage.time > t.at), null, { timeout: 15000 });
+  await shot('25-klaus');
+  await S(() => { const v = window.spiel.voyage; v.hits = v.kraken.hits; v.hull = 3; v.way = v.kraken.to; });
+  await page.waitForSelector('text=/Trinkgeld/');
+  check(await S(() => window.spiel.voyage.kraken.gone !== undefined), 'Klaus taucht auf und verabschiedet sich');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

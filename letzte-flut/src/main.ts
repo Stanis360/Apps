@@ -29,7 +29,7 @@ import { BUILD, DIVE_TEXT, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SA
 import { PHOTO_TEXT } from './texts/sights';
 import { startVoyage, stepVoyage, unload, type Voyage } from './logic/voyage';
 import { giveUp, startDive, stepDive, surfaced, type Dive } from './logic/dive';
-import { hideSail, showDive, showSail, updateDive, updateSail } from './ui/sail';
+import { sailNote, hideSail, showDive, showSail, updateDive, updateSail } from './ui/sail';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 const params = new URLSearchParams(location.search);
@@ -561,7 +561,7 @@ function frame(now: number) {
       const hold = Math.min(dt, renderer.freeze);
       renderer.freeze -= hold;
       rest += dt - hold;
-      while (rest >= STEP) { rest -= STEP; const e = stepVoyage(v, { dx: i.dx, dy: i.dy, jump: keys.has('Space') || !!i.dash }, STEP); if (e.length) { renderer.reactSail(e); sound.sail(e); } }
+      while (rest >= STEP) { rest -= STEP; const e = stepVoyage(v, { dx: i.dx, dy: i.dy, jump: keys.has('Space') || !!i.dash }, STEP); if (e.length) { renderer.reactSail(e); sound.sail(e); for (const q of e) if (q.type === 'kraken') sailNote(SAIL_TEXT.kraken[q.what]); } }
     }
     updateSail(v);
     renderer.renderVoyage(v, dt);

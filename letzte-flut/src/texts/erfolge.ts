@@ -23,6 +23,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   pests: { name: 'Beschwerde stattgegeben', text: 'Werde auf einer Insel drei Nervensägen los.' },
   diver: { name: 'Besenrein', text: 'Bring bei einem Tauchgang jede Kiste und den Tresor nach oben.' },
   guide: { name: 'Alles mitgenommen', text: 'Hak im Reiseführer jeden Punkt ab.' },
+  klaus: { name: 'Trinkgeld von Klaus', text: 'Entkomme auf der Überfahrt dem Kraken, ohne dass er dein Boot trifft.' },
   xmas: { name: 'Frohe Bescherung', text: 'Besiege zwischen dem 20. und 27. Dezember einen Angreifer.' },
   puffer: { name: 'Strandvolleyball', text: 'Schlag einen Kugelfisch zurück und erwische damit drei Angreifer auf einmal.' },
   photos: { name: 'Urlaubsalbum', text: 'Fotografiere alle fünf Sehenswürdigkeiten einer Insel.' },

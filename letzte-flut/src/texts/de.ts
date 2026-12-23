@@ -189,6 +189,7 @@ export const SAIL_TEXT = {
   skip: 'Überspringen (Esc)', empty: 'Keine Beute an Bord', hull: 'Rumpf',
   done: (loot: string) => (loot ? `Angekommen! An Bord waren: ${loot}.` : 'Angekommen, aber mit leeren Händen.'),
   wrecked: 'Das Boot ist zerschellt und die Beute versunken. Du wirst an Land gespült.',
+  kraken: { rise: 'Klaus, der Krake, wartet noch auf sein Trinkgeld. Weich den Armen aus oder spring darüber!', tip: 'Klaus ist beeindruckt und gibt dir Trinkgeld.', bye: 'Klaus winkt und taucht ab.' },
   offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',
 };
 export const PROMPT = {

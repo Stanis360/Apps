@@ -426,7 +426,14 @@ export class Renderer {
         this.burst(e.x, LANE + e.y + 0.3, ['#ffffff', '#cfeef2', '#9fd8d2'], 20, 2);
         this.rings.push({ x: e.x, y: LANE + e.y + 0.4, r: 1.9, life: 0.5, max: 0.5, color: '234,252,244' });
         if (e.type === 'splash') this.shake = Math.max(this.shake, 0.2);
-      } else if (e.type === 'arrive' && !e.ok) this.shake = 0.6;
+      } else if (e.type === 'mend') {
+        this.burst(e.x, LANE + e.y, ['#8ff0a4', '#ffffff', '#ff7a2e'], 24, 2.2);
+        this.labels.push({ x: e.x, y: LANE + e.y - 1.2, text: 'Rumpf geflickt!', life: 1.3, color: '#b8f5c0', size: 1.2 });
+      } else if (e.type === 'slam') {
+        this.shake = Math.max(this.shake, 0.32);
+        for (let i = 0; i < 3; i++) this.burst(e.x, LANE + e.y + (i ? (i - 1.5) * 0.8 : 0), ['#ffffff', '#cfeef2', '#9fd8d2'], 12, 2.4);
+      } else if (e.type === 'kraken') { if (e.what === 'rise') this.shake = 0.5; }
+      else if (e.type === 'arrive' && !e.ok) this.shake = 0.6;
     }
   }
   /** Blasen, die der Taucher ausatmet. */

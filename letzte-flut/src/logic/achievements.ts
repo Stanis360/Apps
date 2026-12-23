@@ -52,6 +52,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'splash', tier: 'mittel', done: ({ g }) => (g.bestSplash ?? 0) >= GOALS.splash },
   { id: 'pests', tier: 'mittel', done: ({ g }) => (g.pests?.length ?? 0) >= GOALS.pests },
   { id: 'xmas', tier: 'leicht', skin: ['hat', 'santa'], done: ({ g }) => season.festive && g.kills > 0 },
+  { id: 'klaus', tier: 'mittel', done: ({ g }) => !!g.voyage?.klaus },
   { id: 'puffer', tier: 'mittel', done: ({ g }) => (g.bestPuff ?? 0) >= GOALS.puff },
   { id: 'sailor', tier: 'mittel', skin: ['sail', 'wave'], done: ({ g }) => g.voyage?.hits === 0 && g.voyage.crates >= SAILOR_CRATES },
   { id: 'angler', tier: 'mittel', skin: ['hat', 'angler'], done: ({ g }) => (g.fished ?? 0) >= GOALS.fish },
