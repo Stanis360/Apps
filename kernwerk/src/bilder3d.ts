@@ -39,7 +39,7 @@ function lade(name: string): Promise<void> {
 
 /** Lädt alle Bögen; Fehlendes wird später gezeichnet statt gezeigt. */
 export async function ladeBilder(schritt: (anteil: number) => void): Promise<void> {
-  const namen = [...Object.keys(HAUS), ...Object.keys(NATUR)];
+  const namen = [...Object.keys(HAUS), ...Object.keys(NATUR), 'tor', 'schiff', 'strudel', 'all'];
   let n = 0;
   await Promise.all(namen.map((name) => lade(name).then(() => { geladen = ++n / namen.length; schritt(geladen); })));
 }
@@ -102,6 +102,34 @@ export function maleTunnel3d(x: Stift, r: number, aus: boolean): boolean {
   const n = `tunnel_${r}_${aus ? 1 : 0}`;
   if (!hatNatur('tunnel', n)) return false;
   male(x, 'tunnel', NATUR.tunnel[n], dichte(x));
+  return true;
+}
+/** Nimmt aus einem Einzelbild die Größe, die zur Zielbreite in Bildpunkten passt. */
+const einzeln = (x: Stift, name: string, breit: number, w: number) => { const n = w / (breit * dichte(x)); return boegen.get(name)![n >= 3 ? 2 : n >= 1.5 ? 1 : 0]; };
+/** Sternentor um (0, 0) mit Radius R: die ersten n Abschnitte fertig, der Rest als Gerüst. */
+export function maleTor3d(x: Stift, R: number, n: number, abschnitte: number, t: number): boolean {
+  if (!boegen.has('tor')) return false;
+  if (n >= abschnitte && boegen.has('strudel')) {
+    const v = 1.86 * R;
+    for (const [dreh, kraft] of [[t * 0.5, 1], [t * 0.23 + 2, 0.5]]) { x.save(); x.rotate(dreh); x.globalAlpha = kraft; x.drawImage(einzeln(x, 'strudel', v, 512), -v / 2, -v / 2, v, v); x.restore(); }
+  }
+  const g = 2.6 * R, b = einzeln(x, 'tor', g, 832), h = b.height;
+  for (const da of [false, true]) {
+    if (da ? !n : n >= abschnitte) continue;
+    const a = -Math.PI / 2 + (n / abschnitte) * Math.PI * 2, s = -Math.PI / 2;
+    x.save(); x.beginPath(); x.moveTo(0, 0);
+    if (da) x.arc(0, 0, g, s, a); else x.arc(0, 0, g, a, s + Math.PI * 2);
+    x.clip();
+    x.drawImage(b, da ? h : 0, 0, h, h, -g / 2, -g / 2, g, g);
+    x.restore();
+  }
+  return true;
+}
+/** Raumschiff von oben, Nase nach -y, Länge etwa l. */
+export function maleSchiff3d(x: Stift, l: number): boolean {
+  if (!boegen.has('schiff')) return false;
+  const g = l * 1.3;
+  x.drawImage(einzeln(x, 'schiff', g, 256), -g / 2, -g / 2, g, g);
   return true;
 }
 export type Hausname = Exclude<Typ, 'band'> | 'station_aus' | 'frachter_schiff' | 'rampe_schiff' | 'drohne';

@@ -5,6 +5,7 @@ import type { PlanetId, Ware } from './daten';
 import type { Fabrik } from './fabrik';
 import { FARBEN as C, TAU, dot, mix, rr } from './figuren';
 import type { Stift } from './figuren';
+import { maleSchiff3d, maleTor3d } from './bilder3d';
 import { malePosten } from './forschungsblick';
 import { zufall } from './karte';
 import { TORTEILE, TOR_ABSCHNITTE } from './reise';
@@ -188,9 +189,8 @@ export class Sternenkarte {
     this.tor(x, mx, my, D * 0.36, this.system === r.system ? r.tor : TOR_ABSCHNITTE, t);
     for (const id of PLANET_IDS) {
       const [a, b] = this.ort(id), f = r.auf(id, this.system);
-      x.globalAlpha = f ? 1 : 0.5;
       x.drawImage(kugel(id, D * 1.04 * Math.min(2, devicePixelRatio || 1), t + 20, false, this.system) ?? this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
-      x.globalAlpha = 1;
+      if (!f) dot(x, a, b, D * 0.425, '#18111f8c');
       if (f?.kernZeit != null) { x.strokeStyle = C.gold; x.lineWidth = 4; x.beginPath(); x.arc(a, b, D * 0.445, 0, TAU); x.stroke(); }
     }
     if (!this.flug) return;
@@ -210,6 +210,9 @@ export class Sternenkarte {
         x.strokeStyle = '#fff5'; x.lineWidth = 2; x.setLineDash([7, 7]); x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo(cx, cy, c, d); x.stroke(); x.setLineDash([]);
         const s = (t * 0.12 + i * 0.3) % 1, u = 1 - s;
         x.save(); x.translate(u * u * a + 2 * u * s * cx + s * s * c, u * u * b + 2 * u * s * cy + s * s * d);
+        const s2 = Math.min(1, s + 0.01), u2 = 1 - s2, px = u * u * a + 2 * u * s * cx + s * s * c, py = u * u * b + 2 * u * s * cy + s * s * d;
+        x.rotate(Math.atan2(u2 * u2 * b + 2 * u2 * s2 * cy + s2 * s2 * d - py, u2 * u2 * a + 2 * u2 * s2 * cx + s2 * s2 * c - px) + Math.PI / 2);
+        if (maleSchiff3d(x, 30)) { x.restore(); continue; }
         x.fillStyle = C.ivory; rr(x, -8, -5, 16, 10, 3); x.fill(); x.fillStyle = C.red; x.fillRect(-3, -5, 6, 10); x.restore();
       }
     });
@@ -222,6 +225,10 @@ export class Sternenkarte {
       g.addColorStop(1, '#ff8a3400');
       x.fillStyle = g; x.fillRect(mx - R * 2, my - R * 2, R * 4, R * 4);
     }
+    x.save(); x.translate(mx, my);
+    const gemalt = maleTor3d(x, R, n, TOR_ABSCHNITTE, t);
+    x.restore();
+    if (gemalt) return;
     if (n >= TOR_ABSCHNITTE) for (let k = 5; k > 0; k--) dot(x, mx, my, R * 0.17 * k * (1 + 0.03 * Math.sin(t * 3 + k)), ['#fff7d8', '#ffe08a', '#ffb04a', '#e2501b', '#8f2a13'][k - 1]);
     for (let k = 0; k < TOR_ABSCHNITTE; k++) {
       const a = (k * TAU) / 12 - TAU / 4 + 0.04, e = a + TAU / 12 - 0.08, da = k < n;
@@ -236,6 +243,7 @@ export class Sternenkarte {
   private schiff(x: Stift, a: number, b: number, w: number) {
     x.save(); x.translate(a, b); x.rotate(w + Math.PI / 2); x.scale(20, 20);
     x.fillStyle = C.hot; x.beginPath(); x.moveTo(-0.35, 1); x.lineTo(0, 2.1); x.lineTo(0.35, 1); x.fill();
+    if (maleSchiff3d(x, 3.2)) { x.restore(); return; }
     x.fillStyle = C.red; x.beginPath(); x.moveTo(-0.95, 1.15); x.lineTo(-0.3, 0); x.lineTo(0.3, 0); x.lineTo(0.95, 1.15); x.fill();
     x.fillStyle = C.ivory; x.beginPath(); x.moveTo(0, -1.5); x.quadraticCurveTo(0.75, -0.5, 0.45, 1.05); x.lineTo(-0.45, 1.05); x.quadraticCurveTo(-0.75, -0.5, 0, -1.5); x.fill();
     dot(x, 0, -0.35, 0.24, '#2f6d86'); x.restore();
