@@ -1,7 +1,7 @@
 import { Ansicht, Kamera } from './ansicht';
 import type { Planteil, Vorschau } from './ansicht';
 import { maleKern, malePlanet } from './bilder';
-import { AB_TIEFE, GEBAEUDE, METALLE, METEOR, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, WETTER, beschreibung, kostenText, planetName, postenName, rezept, zahl } from './daten';
+import { AB_TIEFE, GEBAEUDE, METALLE, METEOR, PLANETEN, PROBEN_IDS, ROHRE, STARTPLANETEN, TEILE, TEIL_IDS, WETTER, beschreibung, bodenschatz, kostenText, planetName, postenName, rezept, zahl } from './daten';
 import type { Posten, TeilId, Typ, Ware, Zutat } from './daten';
 import { DREHBAR, Fabrik, MASTEN, RICHTUNGEN } from './fabrik';
 import type { Gebaeude, Meteor, Richtung, Rolle } from './fabrik';
@@ -646,6 +646,22 @@ function schwenke(dt: number) {
   kamera.begrenze();
 }
 
+/** Steht die Maus auf einem freien Vorkommen, sagt ein kleines Schild, was es ist. */
+let tippStand = '';
+function zeigeTipp() {
+  const t = $('tipp'), [x, y] = maus && f ? feldBei(maus) : [-1, -1], frei = f && maus && !druck && !blick.offen && !sterne.offen && !kernOffen && (!werkzeug || werkzeug === 'mine' || werkzeug === 'grossmine') && !f.bei(x, y);
+  const art = frei ? f!.karte.erz(x, y) ?? (f!.seebett(x, y) ? 'erz' : undefined) : undefined;
+  t.hidden = !art;
+  if (!art || !maus) return;
+  if (tippStand !== f!.id + art) {
+    tippStand = f!.id + art;
+    const b = bodenschatz(f!.id, art);
+    t.firstElementChild!.textContent = b.name;
+    t.lastElementChild!.textContent = b.text;
+  }
+  t.style.transform = `translate(${Math.min(maus[0] + 18, innerWidth - 270)}px,${Math.min(maus[1] + 18, innerHeight - 110)}px)`;
+}
+
 function zeichne(f: Fabrik, dt: number) {
   // Der laufende Rohrabschnitt zählt anteilig mit, damit der Bohrer sichtbar vorankommt.
   const tiefen = f.schaechte.map((t, i) => {
@@ -668,7 +684,7 @@ function zeichne(f: Fabrik, dt: number) {
     for (const t of plan) vorschau.push({ ...t, x: x + t.x, y: y + t.y, frei: f.kannBauen(t.typ, x + t.x, y + t.y) });
   }
   ansicht.male(stift(flaeche), dpr, {
-    uhr, gewaehlt, netz: istTyp(werkzeug) ? MASTEN.has(werkzeug) || f.brauchtNetz(werkzeug) : (!!gewaehlt && MASTEN.has(gewaehlt.typ)) || !!plan, raster: !!werkzeug && werkzeug !== 'abriss', pinsel: istBelag(werkzeug) && maus ? feldBei(maus) : null,
+    uhr, gewaehlt, netz: istTyp(werkzeug) ? MASTEN.has(werkzeug) || f.brauchtNetz(werkzeug) : (!!gewaehlt && MASTEN.has(gewaehlt.typ)) || !!plan, raster: !!werkzeug && werkzeug !== 'abriss', namen: werkzeug === 'mine' || werkzeug === 'grossmine' || (!werkzeug && f.anzahl('mine') < 3), pinsel: istBelag(werkzeug) && maus ? feldBei(maus) : null,
     abriss: (maus && werkzeug === 'abriss' && f.bei(...feldBei(maus))) || null,
     vorschau, auswahl: ecke && maus ? rahmen(ecke, feldBei(maus)) : null,
   });
@@ -705,8 +721,20 @@ function berichte(p: Fabrik, hatteKern: boolean, forschte: string | undefined, t
 }
 
 const laufende = (p: Fabrik) => p.gebaeude.reduce((n, g) => n + (g.arbeitet && g.typ !== 'laterne' && g.typ !== 'mast' ? 1 : 0), 0);
-let vorher = performance.now(), rest = 0;
+let vorher = performance.now(), rest = 0, gemeldet = '';
+/** Ein Fehler in einem Bild darf nie das ganze Spiel anhalten. */
 function schleife(jetzt: number) {
+  requestAnimationFrame(schleife);
+  try { takt(jetzt); } catch (e) {
+    const text = String((e as Error)?.message ?? e);
+    if (text === gemeldet) return;
+    gemeldet = text;
+    console.error(e);
+    if (sterne.offen) zeigeSterne(false);
+    melde('Da ging etwas schief', `Das Spiel läuft weiter. Fehler: ${text.slice(0, 120)}`);
+  }
+}
+function takt(jetzt: number) {
   // Nach einer Pause im Hintergrund springt die Zeit nicht.
   const dt = Math.min(0.1, (jetzt - vorher) / 1000);
   vorher = jetzt;
@@ -726,8 +754,8 @@ function schleife(jetzt: number) {
     if ((tafelIn -= dt) < 0) { tafelIn = 0.15; tafeln(f); zeigeMeldung(); ton.umgebung(f.id, laufende(f), f.unwetter, pause || document.hidden); }
     sterne.male(uhr, dt);
     if (f && !blick.offen && !sterne.offen) zeichne(f, dt);
+    zeigeTipp();
   }
-  requestAnimationFrame(schleife);
 }
 
 groesse();

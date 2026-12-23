@@ -4,6 +4,7 @@ import { BREITE, HOEHE, zufall } from './karte';
 import type { Karte, Punkt } from './karte';
 import { FARBEN as C, TAU, dot, hex, klemme, mix, rr, stroke } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
+import { planetBild } from './bilder3d';
 import { kugel } from './gelaende';
 import type { Stift } from './figuren';
 
@@ -293,8 +294,8 @@ export function maleKern(x: Stift, id: PlanetId, cx: number, cy: number, r: numb
 
 /** Planet mit Anschnitt für Auswahl und Sternenkarte, 840 x 840. */
 export function malePlanet(c: HTMLCanvasElement, id: PlanetId, kapsel = true) {
-  const x = c.getContext('2d')!, bild = kugel(id, 840, 0);
-  if (bild) x.drawImage(bild, 0, 0);
+  const x = c.getContext('2d')!, bild = planetBild(id);
+  if (bild) x.drawImage(bild, 0, 0, 840, 840);
   else einfacherPlanet(x, id);
   if (!kapsel) return;
   // Landekapsel als Größenvergleich
@@ -305,7 +306,7 @@ export function malePlanet(c: HTMLCanvasElement, id: PlanetId, kapsel = true) {
   x.restore();
 }
 
-/** Gezeichnete Fassung für Browser ohne WebGL 2. */
+/** Gezeichnete Fassung für den Fall, dass das Bild fehlt. */
 function einfacherPlanet(x: Stift, id: PlanetId) {
   const
     L = id === 'lava',

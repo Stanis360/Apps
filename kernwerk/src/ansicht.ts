@@ -1,4 +1,4 @@
-import { GEBAEUDE, METEOR, PLANETEN } from './daten';
+import { GEBAEUDE, METEOR, PLANETEN, bodenschatz } from './daten';
 import type { Belag } from './boden';
 import type { Typ } from './daten';
 import { maleBoden, maleGlut, maleWege } from './bilder';
@@ -78,7 +78,7 @@ function scheinbild(): HTMLCanvasElement {
 /** Teil eines Bauplans, relativ zur Ecke oben links. */
 export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle']; ziel?: string }
 export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
-export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; /** Umkreise aller Strommasten zeigen. */ netz: boolean; raster: boolean; /** Feld unter dem Bodenpinsel. */ pinsel?: [number, number] | null; uhr: number }
+export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; /** Umkreise aller Strommasten zeigen. */ netz: boolean; /** Namensschilder auf den Vorkommen. */ namen?: boolean; raster: boolean; /** Feld unter dem Bodenpinsel. */ pinsel?: [number, number] | null; uhr: number }
 
 /** Staub beim Bauen, Abreißen und Einschlagen. */
 interface Wolke { x: number; y: number; r: number; seit: number; farbe?: string }
@@ -120,6 +120,8 @@ export class Ansicht {
   private readonly schein = scheinbild();
   private readonly flocken = Array.from({ length: 70 }, () => [Math.random(), Math.random(), 0.5 + Math.random()]);
 
+  /** Mitte jedes zusammenhängenden Vorkommens. */
+  private readonly vorkommen: { x: number; y: number; name: string; farbe: string }[] = [];
   readonly trupp: Trupp;
   constructor(private readonly f: Fabrik, private readonly kamera: Kamera, private readonly ruhig: boolean) {
     this.gelaende = Gelaende.lade(f.karte);
@@ -131,6 +133,15 @@ export class Ansicht {
       const dicht = Math.sin(x * 0.42 + 1.3) + Math.sin(y * 0.55 + x * 0.21) + Math.sin((x - y) * 0.33 + 2), [p, art, form, u, v, z] = Array.from({ length: 6 }, rnd);
       if (p > 0.05 + Math.max(0, dicht) * 0.11 || f.karte.erz(x, y) || Math.hypot(x - ka - 0.5, y - kb - 0.5) < 3) continue;
       this.deko.push({ x, y, art: Math.floor(art * DEKO_ARTEN), form: Math.floor(form * DEKO_FORMEN), u: (u - 0.5) * 0.5, v: (v - 0.5) * 0.4, z: 0.7 + z * z * 0.7, abstand: f.karte.abstand(x, y) });
+    }
+    const gesehen = new Set<number>();
+    for (let y = 0; y < HOEHE; y++) for (let x = 0; x < BREITE; x++) {
+      const art = f.karte.erz(x, y), feld0: [number, number][] = [[x, y]];
+      if (!art || gesehen.has(feld(x, y))) continue;
+      gesehen.add(feld(x, y));
+      for (const [a, b] of feld0) for (const [c, d] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) if (f.karte.erz(c, d) === art && !gesehen.has(feld(c, d))) { gesehen.add(feld(c, d)); feld0.push([c, d]); }
+      const mitte = (k: 0 | 1) => feld0.reduce((s, p) => s + p[k], 0) / feld0.length + 0.5;
+      this.vorkommen.push({ x: mitte(0), y: mitte(1), name: bodenschatz(f.id, art).name, farbe: PLANETEN[f.id].farben[art][1] });
     }
     this.trupp = new Trupp(f, new Set(this.deko.map((d) => feld(d.x, d.y))));
   }
@@ -144,6 +155,18 @@ export class Ansicht {
     for (const d of this.deko) {
       if (d.x + 2 < ax || d.x - 1 > bx || d.y + 1 < ay || d.y - 1 > by || d.abstand < this.f.wegBreite + 0.75 || belegt.has(feld(d.x, d.y)) || this.f.belag.has(feld(d.x, d.y)) || (m && m.x === d.x && m.y === d.y)) continue;
       maleDeko(x, this.f.id, d.art, d.form, d.x + 0.5 - 0.5 * d.z + d.u, d.y + 0.55 - 0.55 * d.z + d.v, d.z);
+    }
+  }
+
+  /** Namensschild auf jedem Vorkommen, bei jeder Vergrößerung gleich groß. */
+  private schilder(x: Stift) {
+    const e = 1 / (FELD * this.kamera.zoom);
+    x.font = `500 ${15 * e}px Rubik,sans-serif`; x.textAlign = 'left'; x.textBaseline = 'middle';
+    for (const v of this.vorkommen) {
+      const w = x.measureText(v.name).width + 34 * e, a = v.x - w / 2, b = v.y - 14 * e;
+      x.fillStyle = '#1b1524e0'; x.beginPath(); x.roundRect(a, b, w, 28 * e, 8 * e); x.fill();
+      x.fillStyle = v.farbe; x.beginPath(); x.arc(a + 14 * e, v.y, 5 * e, 0, TAU); x.fill();
+      x.fillStyle = '#fff'; x.fillText(v.name, a + 24 * e, v.y + e);
     }
   }
 
@@ -247,6 +270,7 @@ export class Ansicht {
     if (flug) this.meteorit(x, b.uhr);
     else if (f.meteor) maleKraterglut(x, f.meteor.x + 0.5, f.meteor.y + 0.5, klemme(1 - (f.meteor.t - METEOR.flug) / 90) * (0.75 + 0.25 * Math.sin(b.uhr * 4)));
     this.marken(x, haeuser, b.uhr);
+    if (b.namen) this.schilder(x);
     if (b.netz) this.umkreise(x, b.vorschau.filter((v) => MASTEN.has(v.typ)));
     if (b.gewaehlt) this.rahmen(x, b.gewaehlt, '#fff');
     if (b.abriss) this.rahmen(x, b.abriss, '#ff4a35');

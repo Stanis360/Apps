@@ -243,6 +243,7 @@ void main(){
 }`;
 
 /** Planetenkugel mit Anschnitt oder ganzer Querschnitt. */
+/** Planetenkugel von außen samt Querschnitt. Nur für render/planeten.cjs: Unter Windows übersetzt der Browser das viel zu lange. */
 export const KUGEL = `${RAUSCHEN}
 uniform vec2 uSchirm; uniform float uZeit, uDreh, uSaat, uSchnitt; uniform vec3 uSchicht[4]; uniform vec4 uRand; uniform vec3 uSchein, uTon;
 out vec4 o;
@@ -307,3 +308,6 @@ void main(){
   }
   o = vec4(c * rand, rand) + luft * (1. - rand);
 }`;
+
+/** Nur der Querschnitt für das Bullauge, ohne den teuren Teil von außen. */
+export const SCHNITT = KUGEL.replace(/void aussen\([\s\S]*?(?=void main)/, '').replace(/ else \{\n\s*vec3 n = vec3\(q[\s\S]*?\n    \}(?=\n  \}\n  o =)/, '');

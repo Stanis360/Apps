@@ -1,11 +1,10 @@
 import { malePlanet } from './bilder';
-import { kugel } from './gelaende';
 import { PLANETEN, PLANET_IDS, ROHRE, TEILE, planetName, postenName, zahl } from './daten';
 import type { PlanetId, Ware } from './daten';
 import type { Fabrik } from './fabrik';
 import { FARBEN as C, TAU, dot, mix, rr } from './figuren';
 import type { Stift } from './figuren';
-import { maleSchiff3d, maleTor3d } from './bilder3d';
+import { maleSchiff3d, maleTor3d, planetBild } from './bilder3d';
 import { malePosten } from './forschungsblick';
 import { zufall } from './karte';
 import { TORTEILE, TOR_ABSCHNITTE } from './reise';
@@ -177,6 +176,7 @@ export class Sternenkarte {
     const x = $<HTMLCanvasElement>('himmelbild').getContext('2d')!, { breite: B, hoehe: H, mass: D } = this;
     if (this.ruhig) t = 0;
     x.clearRect(0, 0, B, H);
+    x.imageSmoothingQuality = 'high';
     for (const [a, b, c] of this.sterne) dot(x, a * B, b * H, 0.5 + c, `rgba(255,240,225,${0.3 + 0.5 * Math.abs(Math.sin(t * 0.6 + c * 30))})`);
     const [mx, my] = this.ort('tor'), hier = PLANET_IDS.map((id) => r.auf(id, this.system)).filter((f) => !!f);
     for (const f of hier) {
@@ -189,7 +189,7 @@ export class Sternenkarte {
     this.tor(x, mx, my, D * 0.36, this.system === r.system ? r.tor : TOR_ABSCHNITTE, t);
     for (const id of PLANET_IDS) {
       const [a, b] = this.ort(id), f = r.auf(id, this.system);
-      x.drawImage(kugel(id, D * 1.04 * Math.min(2, devicePixelRatio || 1), t + 20, false, this.system) ?? this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
+      x.drawImage(planetBild(id, this.system) ?? this.planeten![id], a - D * 0.52, b - D * 0.52, D * 1.04, D * 1.04);
       if (!f) dot(x, a, b, D * 0.425, '#18111f8c');
       if (f?.kernZeit != null) { x.strokeStyle = C.gold; x.lineWidth = 4; x.beginPath(); x.arc(a, b, D * 0.445, 0, TAU); x.stroke(); }
     }

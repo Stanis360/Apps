@@ -65,4 +65,5 @@ python render/rendern.py gebaeude schmelze     # ein Gebäude oder mehrere (Name
 python render/natur_rendern.py erz eis         # erz, deko, waren, band, tunnel, boden, rover, meteor; zweites Wort filtert
 python render/himmel.py                        # Weltraum, Sternentor, Schiff
 python render/packen.py                        # alles in Bögen packen
+node render/planeten.cjs                       # Planetenkugeln nach /tmp (Entwicklungsserver auf 5199 nötig), danach als public/bilder/planet_*.webp sichern
 ```

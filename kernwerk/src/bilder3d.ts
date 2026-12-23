@@ -1,4 +1,5 @@
 import plan from './bilder.json';
+import { PLANET_IDS } from './daten';
 import type { PlanetId, Typ, Ware } from './daten';
 import type { Belag } from './boden';
 import type { Stift } from './figuren';
@@ -39,7 +40,7 @@ function lade(name: string): Promise<void> {
 
 /** Lädt alle Bögen; Fehlendes wird später gezeichnet statt gezeigt. */
 export async function ladeBilder(schritt: (anteil: number) => void): Promise<void> {
-  const namen = [...Object.keys(HAUS), ...Object.keys(NATUR), 'tor', 'schiff', 'strudel', 'all'];
+  const namen = [...Object.keys(HAUS), ...Object.keys(NATUR), 'tor', 'schiff', 'strudel', 'all', ...PLANET_IDS.map((id) => `planet_${id}`)];
   let n = 0;
   await Promise.all(namen.map((name) => lade(name).then(() => { geladen = ++n / namen.length; schritt(geladen); })));
 }
@@ -50,6 +51,21 @@ const dichte = (x: Stift) => { const m = x.getTransform(); return Math.hypot(m.a
 function male(x: Stift, name: string, f: Fleck, je: number, a = 0, b = 0, z = 1) {
   const s = boegen.get(name)!, n = f[6] / (je * z), k = n >= 3 ? 2 : n >= 1.5 ? 1 : 0, t = 2 ** k;
   x.drawImage(s[k], f[0] / t, f[1] / t, f[2] / t, f[3] / t, a + f[4] * z, b + f[5] * z, (f[2] / f[6]) * z, (f[3] / f[6]) * z);
+}
+
+const STICH = ['', '#eefaff', '#fff4ee', '#f1fff6'], kugeln = new Map<string, HTMLCanvasElement>();
+/** Planet von außen mit Anschnitt, er füllt 81 % des Bilds. Jedes Sonnensystem hat seinen eigenen Farbstich. */
+export function planetBild(id: PlanetId, system = 1): HTMLImageElement | HTMLCanvasElement | null {
+  const b = boegen.get(`planet_${id}`)?.[0] as HTMLImageElement | undefined, n = (system - 1) % 4;
+  if (!b || !n) return b ?? null;
+  const da = kugeln.get(id + n);
+  if (da) return da;
+  const c = Object.assign(document.createElement('canvas'), { width: b.naturalWidth, height: b.naturalHeight }), x = c.getContext('2d')!;
+  x.drawImage(b, 0, 0);
+  x.globalCompositeOperation = 'multiply'; x.fillStyle = STICH[n]; x.fillRect(0, 0, c.width, c.height);
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(b, 0, 0);
+  kugeln.set(id + n, c);
+  return c;
 }
 
 export const hatHaus = (name: string): boolean => name in HAUS && boegen.has(name);

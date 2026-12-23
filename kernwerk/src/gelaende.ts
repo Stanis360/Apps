@@ -1,6 +1,6 @@
 import { PLANETEN, PLANET_IDS } from './daten';
 import type { PlanetId } from './daten';
-import { BACKEN, FLAECHE, KUGEL, NEIGUNG, MULDEN, ZEIGEN } from './glsl';
+import { BACKEN, FLAECHE, KUGEL, NEIGUNG, MULDEN, SCHNITT, ZEIGEN } from './glsl';
 import { BREITE, HOEHE } from './karte';
 import type { Karte } from './karte';
 
@@ -28,7 +28,7 @@ class Schattierer {
     const info = gl.getExtension('WEBGL_debug_renderer_info');
     this.langsam = !ERZWUNGEN && !!info && /swiftshader|llvmpipe|basic render|software/i.test(String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)));
     this.gl = gl;
-    this.c.addEventListener('webglcontextlost', () => { this.verloren = true; });
+    this.c.addEventListener('webglcontextlost', () => { this.verloren = true; verluste++; });
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0);
@@ -120,7 +120,7 @@ export class Gelaende {
     if (Gelaende.s === undefined || Gelaende.s?.verloren) {
       Gelaende.geladen = null;
       try {
-        Gelaende.s = new Schattierer(false);
+        Gelaende.s = verluste > 1 ? null : new Schattierer(false);
       } catch (e) { console.warn(e); Gelaende.s = null; }
     }
     try { return Gelaende.s && new Gelaende(k); } catch (e) { console.warn(e); return (Gelaende.s = null); }
@@ -174,20 +174,24 @@ export class Gelaende {
 }
 
 let kugeln: Schattierer | null | undefined;
+/** So oft hat der Grafiktreiber aufgegeben. Beim zweiten Mal wird ohne WebGL gemalt, statt ihn immer wieder zu überlasten. */
+let verluste = 0;
 
-/** Kugel mit Anschnitt oder (schnitt) der ganze Querschnitt. Der Planet füllt 81 % der Leinwand. null ohne WebGL 2. */
+/** Der ganze Querschnitt oder (nur zum Vorabrendern) die Kugel mit Anschnitt. Der Planet füllt 81 % der Leinwand. null ohne WebGL 2. */
 export function kugel(id: PlanetId, groesse: number, zeit: number, schnitt = false, system = 1): HTMLCanvasElement | null {
   if (kugeln === undefined || kugeln?.verloren) {
-    try { kugeln = new Schattierer(true); } catch (e) { console.warn(e); kugeln = null; }
+    try { kugeln = verluste > 1 ? null : new Schattierer(true); } catch (e) { console.warn(e); kugeln = null; }
   }
   // Ohne Grafikkarte nur Standbilder, keine Drehung.
   if (!kugeln || (zeit && (kugeln.langsam || Gelaende.still))) return null;
-  const s = kugeln, planet = PLANET_IDS.indexOf(id), p = s.programm(KUGEL, planet), d = PLANETEN[id], g = Math.round(groesse);
-  if (s.c.width !== g) s.c.width = s.c.height = g;
-  s.gl.clearColor(0, 0, 0, 0);
-  s.gl.clear(s.gl.COLOR_BUFFER_BIT);
-  s.gl.useProgram(p);
-  s.gl.uniform3fv(s.gl.getUniformLocation(p, 'uSchicht'), d.schichten.flatMap(([, c]) => farbe(c)));
-  s.male(p, { uSchirm: [g, g], uZeit: zeit, uDreh: zeit * 0.05, uSaat: planet + system, uSchnitt: schnitt ? 1 : 0, uRand: d.schichten.map(([, , r]) => r), uSchein: farbe(d.schein), uTon: ton(system) }, {}, g, g);
-  return s.c;
+  try {
+    const s = kugeln, planet = PLANET_IDS.indexOf(id), p = s.programm(schnitt ? SCHNITT : KUGEL, planet), d = PLANETEN[id], g = Math.round(groesse);
+    if (s.c.width !== g) s.c.width = s.c.height = g;
+    s.gl.clearColor(0, 0, 0, 0);
+    s.gl.clear(s.gl.COLOR_BUFFER_BIT);
+    s.gl.useProgram(p);
+    s.gl.uniform3fv(s.gl.getUniformLocation(p, 'uSchicht'), d.schichten.flatMap(([, c]) => farbe(c)));
+    s.male(p, { uSchirm: [g, g], uZeit: zeit, uDreh: zeit * 0.05, uSaat: planet + system, uSchnitt: schnitt ? 1 : 0, uRand: d.schichten.map(([, , r]) => r), uSchein: farbe(d.schein), uTon: ton(system) }, {}, g, g);
+    return s.c;
+  } catch (e) { console.warn(e); return (kugeln = null); }
 }

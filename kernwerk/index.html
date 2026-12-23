@@ -197,6 +197,7 @@ body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
 .lohn{display:grid;gap:5px}#aliste .lohn p{margin:0}.lohn span{display:flex;gap:8px;align-items:center;font-weight:500}.lohn canvas{width:30px;height:30px;flex:none}
 .tun{display:grid;gap:4px}.tun .gib{min-height:42px;border-radius:10px;color:#fff;font-weight:600;background:linear-gradient(#ea5530,#c43814);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #7c210c}.tun .gib:disabled{background:#ded2be;color:var(--mute);box-shadow:none;cursor:default}.tun .nein{min-height:32px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:700px){#aliste li{grid-template-columns:52px 1fr}#aliste li>canvas{width:52px;height:52px}.lohn,.tun{grid-column:2}}
+#tipp{position:fixed;left:0;top:0;margin:0;z-index:2;max-width:250px;padding:8px 12px;border-radius:10px;background:#1b1524ee;color:#e9e0ee;font-size:14px;line-height:1.35;pointer-events:none;box-shadow:inset 0 1px 0 #fff2,0 4px 14px #0006}#tipp[hidden]{display:none}#tipp b{display:block;color:#fff;font-size:15px}
 #hint.ruhe{animation:weg .6s 14s forwards}body.frei #hint{animation:weg .6s 3.5s forwards}@keyframes weg{to{opacity:0;visibility:hidden}}
 body.frei>:not(#c):not(#hint):not(#pick):not(#laden){visibility:hidden!important}
 #pause{background:linear-gradient(#faf3e5,#eee2cc);box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}
@@ -226,6 +227,7 @@ body.frei>:not(#c):not(#hint):not(#pick):not(#laden){visibility:hidden!important
 <section class="panel" id="ziel"><h2>Nächster Schritt</h2><p id="zieltext"></p></section>
 <nav class="panel" id="leiste" aria-label="Bauen"><div id="gruppen"></div><div id="bar"></div></nav>
 <p id="hint"></p>
+<p id="tipp" hidden><b></b><span></span></p>
 <canvas id="kern" hidden aria-label="Querschnitt des Planeten"></canvas>
 <button class="panel" id="back" hidden>Zurück zur Fabrik</button>
 <section class="panel" id="meldung" role="status" hidden><h2 id="mt"></h2><p id="mx"></p></section>

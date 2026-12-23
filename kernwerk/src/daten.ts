@@ -225,6 +225,15 @@ export const PLANETEN: Record<PlanetId, PlanetDaten> = {
   },
 };
 
+/** Name eines Vorkommens und wozu es gut ist. */
+export function bodenschatz(id: PlanetId, art: Rohstoff): { name: string; text: string } {
+  const { waren: w, eigen, eigenIst, eigenName } = PLANETEN[id];
+  if (art === 'erz') return { name: w.erz, text: `Eine Schmelze macht daraus ${w.barren}, dein Baumaterial.` };
+  if (art === 'roh') return { name: w.roh, text: `Eine Schmelze macht daraus ${w.stoff}, zum Beispiel für Bohrrohre.` };
+  if (eigenIst === 'ware') return { name: w.eis, text: `Treibt ${eigenName} an, muss nicht in die Schmelze.` };
+  return { name: eigen === 'geo' ? 'Heiße Spalte' : 'Harter Fels', text: `Bauplatz für ${eigen === 'geo' ? 'ein Erdwärmewerk' : 'einen Solarturm'}. Hier gibt es nichts zu fördern.` };
+}
+
 /** Der Planet, von dem ein Metall kommt. */
 export const heimat = (m: Metall): PlanetId => PLANET_IDS.find((id) => PLANETEN[id].metall === m)!;
 /** „Eisplanet“, im zweiten Sonnensystem „Eisplanet 2“. */
