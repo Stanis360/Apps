@@ -234,6 +234,17 @@ describe('Sternenhülle', () => {
     expect(r.fliege('eis')!.name).toBe('Eisplanet 3');
     expect(f.anderer).toMatchObject({ tor: 12, huelle: 18 });
   });
+  it('zwei Katapulte schießen die ganze Hülle in unter einer Dreiviertelstunde', () => {
+    const r = imZweiten(), f = r.auf('ruinen')!;
+    r.aktiv = f;
+    katapult(f); f.forschung.nullpunkt = 1; f.neueWerte();
+    f.baue('katapult', 24, 10) ?? expect.fail(f.hindernis('katapult', 24, 10)!);
+    let t = 0;
+    for (; t < 3600 && r.tor < HUELL_ABSCHNITTE; t += 0.1) { f.anderer.funk = 500; for (const k of ['lichtsegel', 'blitzkern', 'quantenkern'] as const) f.lager[k] = 50; r.schritt(0.1); }
+    expect(r.tor).toBe(HUELL_ABSCHNITTE);
+    expect(t / 60).toBeGreaterThan(20);
+    expect(t / 60).toBeLessThan(45);
+  });
   it('überzählige Teile zählen weiter oder kommen zurück ins Lager', () => {
     const r = imZweiten(), f = r.auf('pilz')!;
     f.geschossen = 25; r.gleicheAb();

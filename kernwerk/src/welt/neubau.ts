@@ -81,7 +81,9 @@ export const NEUBAU: Record<Neu, Bau> = {
       // Stimmgabeln rund um den Kristall
       for (let k = 0; k < 3; k++) { const a = (k * TAU) / 3 + 0.5, x = Math.cos(a) * 0.66, z = Math.sin(a) * 0.66; b.kasten(x, 0.1, z, 0.22, 0.34, 0.28, 'hell', { ry: -a, k: 0.03 }); for (const s of [-1, 1]) b.stab([x - Math.sin(a) * 0.09 * s, 0.42, z + Math.cos(a) * 0.09 * s], [x * 0.94 - Math.sin(a) * 0.09 * s, 1.5, z * 0.94 + Math.cos(a) * 0.09 * s], 0.035, 'gold'); b.stab([x - Math.sin(a) * 0.09, 0.46, z + Math.cos(a) * 0.09], [x + Math.sin(a) * 0.09, 0.46, z - Math.cos(a) * 0.09], 0.045, 'gold'); }
       b.fertig();
-      b.kristall([0, 0, 0], [0, 0.72, 0], 0.22, glasL).kristall([0, 0, 0], [0, -0.4, 0], 0.22, glasL).kristall([0, 0.08, 0], [0, 0.46, 0], 0.1, lilaH).fertig((m, t) => m.makeRotationY(t * 0.9).setPosition(0, 0.86 + Math.sin(t * 1.7) * 0.06, 0));
+      const schwebt: Gelenk = (m, t) => m.makeRotationY(t * 0.9).setPosition(0, 0.86 + Math.sin(t * 1.7) * 0.06, 0);
+      b.kristall([0, -0.2, 0], [0, 0.5, 0], 0.1, lilaH).kristall([0.2, -0.1, 0], [0.3, 0.3, 0.02], 0.05, lilaH).kristall([-0.2, -0.16, 0.05], [-0.29, 0.16, 0.08], 0.045, lilaH).fertig(schwebt);
+      b.kristall([0, 0, 0], [0, 0.72, 0], 0.22, ['#cfa6ff', 0.04, 0.1]).kristall([0, 0, 0], [0, -0.4, 0], 0.22, ['#cfa6ff', 0.04, 0.1]).fertig(schwebt, true);
       for (let k = 0; k < 2; k++) b.ring(0, 0, 0, 0.3, 0.014, lilaH).fertig((m, t, g) => { if (!arbeitet(g)) return false; const q = (t * 0.5 + k / 2) % 1, s = 0.7 + q * 2.1; return m.makeScale(s, 1 - q, s).setPosition(0, 0.3 + q * 0.9, 0); });
     },
   },
@@ -104,7 +106,10 @@ export const NEUBAU: Record<Neu, Bau> = {
       b.zyl(0, 0.08, 0.06, 0.38, 0.34, 0.26, 'hell').ring(0, 0.17, 0.06, 0.375, 0.026, 'rot').zyl(0, 0.34, 0.06, 0.24, 0.24, 0.03, 'dunkel').zyl(0, 0.36, 0.06, 0.19, 0.19, 0.015, 'glutH', { k: 0 });
       for (const s of [-1, 1]) b.stab([s * 0.4, 0.08, -0.32], [s * 0.34, 0.95, -0.12], 0.04, 'stahlS').stab([s * 0.34, 0.95, -0.12], [s * 0.2, 1.02, 0.04], 0.03, 'gold');
       b.kasten(0, 0.08, -0.36, 0.5, 0.36, 0.14, 'hellS').fertig();
-      b.nimm(new Former(b.fein).zyl(0, -0.2, 0, 0.17, 0.17, 0.4, glasL, { ecken: 3, k: 0 }).fertig().teile[0].geo.rotateZ(Math.PI / 2), glasL).fertig((m, t) => m.makeRotationX(Math.sin(t * 0.7) * 0.4).setPosition(0, 1.02, 0.04));
+      // Dreikantiges Prisma aus Glas mit goldenen Fassungen und einem hellen Faden darin
+      const wiege: Gelenk = (m, t) => m.makeRotationX(Math.sin(t * 0.7) * 0.4).setPosition(0, 1.02, 0.04), quer = (y: number, r: number, h: number, f: Stoff) => b.nimm(new Former(b.fein).zyl(0, y, 0, r, r, h, f, { ecken: 3, k: 0 }).fertig().teile[0].geo.rotateZ(Math.PI / 2), f);
+      quer(-0.26, 0.22, 0.05, ['#eea827', 0.32, 0.45]); quer(0.21, 0.22, 0.05, ['#eea827', 0.32, 0.45]); quer(-0.21, 0.13, 0.42, ['#d9b4ff', 0.05, 0.1, 0.8]); b.fertig(wiege);
+      quer(-0.21, 0.19, 0.42, ['#e3d0ff', 0.03, 0.1]); b.fertig(wiege, true);
       ([['#ff5a4a', -0.1], ['#ffd25a', -0.035], ['#5affa0', 0.035], ['#6a8cff', 0.1]] as const).forEach(([c, x]) => b.stab([x * 0.5, 0.98, 0.04], [x * 1.3, 0.37, 0.06], 0.012, [c, 0.4, 0, 2.6], 0.02));
       b.fertig((m, _t, g) => (arbeitet(g) ? m.identity() : false));
     },

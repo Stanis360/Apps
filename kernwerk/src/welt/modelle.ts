@@ -442,11 +442,18 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
     hoehe: 1.1, lampen: [[0, 0.6, 2.6, '#7df0e0']], quellen: [['dampf', 0, 1.1, -0.7, 0.6]],
     form(b) {
       sockel(b, 2);
-      for (const [x, f] of [[-0.5, ['#3fb0a8', 0.08, 0.1, 0.9]], [0.5, ['#4ba3cf', 0.08, 0.1, 0.9]]] as const) b.kasten(x, 0.08, 0.06, 0.78, 0.66, 1.44, 'hell', { k: 0.05 }).kasten(x, 0.18, 0.06, 0.81, 0.08, 1.47, 'rot', { k: 0.01 }).kasten(x, 0.73, 0.06, 0.62, 0.02, 1.26, f as never, { k: 0 }).kasten(x, 0.32, 0.79, 0.5, 0.28, 0.03, f as never, { k: 0 });
-      b.kasten(0, 0.08, 0.06, 0.2, 0.92, 1.5, 'gold', { k: 0.03 }); for (let k = 0; k < 6; k++) b.kasten(0, 0.2 + k * 0.12, 0.06, 0.23, 0.03, 1.53, 'dunkel', { k: 0 });
+      // Zwei Paar Becken unter Glas, süß und salzig, dazwischen die Membran
+      for (const [x, f] of [[-0.5, ['#2f9c94', 0.05, 0.1, 0.3]], [0.5, ['#3c86c4', 0.05, 0.1, 0.3]]] as const) for (const z of [-0.3, 0.46]) {
+        b.zyl(x, 0.08, z, 0.38, 0.36, 0.34, 'hell').ring(x, 0.17, z, 0.375, 0.026, 'rot').ring(x, 0.42, z, 0.35, 0.03, 'gold').zyl(x, 0.41, z, 0.33, 0.33, 0.03, f as never, { k: 0 });
+        for (let k = 0; k < 4; k++) { const a = (k * TAU) / 4 + 0.4; b.rohr([[x + Math.cos(a) * 0.34, 0.42, z + Math.sin(a) * 0.34], [x + Math.cos(a) * 0.26, 0.64, z + Math.sin(a) * 0.26], [x, 0.76, z]], 0.014, 'hell'); }
+        b.zyl(x, 0.74, z, 0.07, 0.05, 0.06, 'rot');
+      }
+      b.kasten(0, 0.08, 0.08, 0.16, 0.86, 1.46, 'gold', { k: 0.03 }); for (let k = 0; k < 7; k++) b.kasten(0, 0.16, -0.54 + k * 0.205, 0.2, 0.66, 0.05, 'dunkel', { k: 0.01 }); b.kasten(0, 0.92, 0.08, 0.22, 0.05, 1.5, 'rot', { k: 0.012 });
       b.rohr([[-0.5, 0.4, -0.66], [-0.5, 0.86, -0.82], [0.5, 0.86, -0.82], [0.5, 0.4, -0.66]], 0.07, 'stahl').zyl(0, 0.08, -0.8, 0.16, 0.16, 0.9, 'stahlS').fertig();
-      for (const x of [-0.5, 0.5]) for (let k = 0; k < 3; k++) b.kugel(x + (k - 1) * 0.17, 0, Math.sin(k * 5 + x) * 0.4, 0.05, 'blauH', 0.5);
-      b.fertig((m, t) => m.makeTranslation(0, 0.735 + Math.sin(t * 3) * 0.02, Math.sin(t * 0.7) * 0.15));
+      for (const x of [-0.5, 0.5]) for (let k = 0; k < 6; k++) b.kugel(x + Math.sin(k * 2.4) * 0.17, (k % 3) * 0.05, (k < 3 ? -0.3 : 0.46) + Math.cos(k * 2.4) * 0.17, 0.028, 'blauH');
+      b.fertig((m, t) => m.makeTranslation(0, 0.46 + Math.sin(t * 3) * 0.03, 0));
+      for (const x of [-0.5, 0.5]) for (const z of [-0.3, 0.46]) b.kuppel(x, 0.43, z, 0.33, ['#cfeef2', 0.04, 0.1], 0.95);
+      b.fertig(undefined, true);
     },
   },
   sonnenofen: {
@@ -475,9 +482,15 @@ const BAU: Record<Exclude<Typ, 'band'>, Bau> = {
     hoehe: 0.5, lampen: [[0, 0, 2.6, '#ffb27a']], quellen: [],
     form(b) {
       for (const [x, z, w, t] of [[0, -0.92, 2, 0.14], [0, 0.92, 2, 0.14], [-0.92, 0, 0.14, 1.7], [0.92, 0, 0.14, 1.7]]) b.kasten(x, -0.6, z, w, 0.86, t, 'hell', { k: 0.04 }).kasten(x, 0.18, z, w + 0.02, 0.05, t + 0.02, 'rot', { k: 0 });
-      for (const [r, c] of [[0.86, '#c65f86'], [0.68, '#e58aa4'], [0.48, '#ffb27a'], [0.27, '#ffd873']] as const) b.kasten(0, 0.1 + (0.86 - r) * 0.02, 0, r * 2, 0.02, r * 2, [c, 0.05, 0.1, 0.35], { k: 0 });
+      // Terrassen mit Salzkrusten, nach innen immer wärmer
+      b.kasten(0, 0.06, 0, 1.74, 0.02, 1.74, ['#a84a78', 0.05, 0.1, 0.1], { k: 0 });
+      for (const [r, c, e] of [[0.8, '#c65f86', 0.12], [0.6, '#e58a8e', 0.16], [0.41, '#f5a868', 0.24], [0.23, '#ffd873', 0.6]] as const) {
+        const y = 0.08 + (0.8 - r) * 0.05;
+        b.zyl(0, y, 0, r + 0.035, r + 0.02, 0.022, ['#fbeee6', 0.8, 0], { k: 0 }).zyl(0, y + 0.004, 0, r, r, 0.022, [c, 0.05, 0.1, e], { k: 0 });
+        for (let k = 0; k < Math.round(r * 16); k++) { const a = k * 2.4 + r * 9; b.stein(Math.cos(a) * (r + 0.03), y + 0.02, Math.sin(a) * (r + 0.03), 0.028 + (k % 3) * 0.012, ['#fff6f0', 0.7, 0], k, 0.7, 0.3, 0); }
+      }
       b.kasten(0.66, 0.1, 0.66, 0.44, 0.34, 0.44, 'hell', { k: 0.04 }).kasten(0.66, 0.44, 0.66, 0.46, 0.05, 0.46, 'rot').kugel(0.66, 0.54, 0.66, 0.05, 'lampe').rohr([[0.5, 0.3, 0.6], [0.2, 0.3, 0.5], [0, 0.12, 0.2]], 0.045, 'stahl').fertig();
-      b.kasten(0, 0, 0, 0.7, 0.012, 0.03, 'spiegel', { k: 0 }).kasten(0.1, 0, 0.3, 0.4, 0.012, 0.025, 'spiegel', { k: 0 }).kasten(-0.2, 0, -0.34, 0.5, 0.012, 0.025, 'spiegel', { k: 0 }).fertig((m, t) => m.makeTranslation(Math.sin(t * 0.8) * 0.12 - 0.1, 0.13, 0));
+      b.kasten(0, 0, 0, 0.3, 0.012, 0.016, ['#fff6e6', 0.3, 0, 0.7], { k: 0 }).kasten(0.1, 0, 0.3, 0.24, 0.012, 0.014, ['#fff6e6', 0.3, 0, 0.7], { k: 0 }).kasten(-0.2, 0, -0.34, 0.28, 0.012, 0.014, ['#fff6e6', 0.3, 0, 0.7], { k: 0 }).fertig((m, t) => m.makeTranslation(Math.sin(t * 0.8) * 0.12 - 0.1, 0.13, 0));
     },
   },
   methan: {
