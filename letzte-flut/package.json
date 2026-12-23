@@ -1,0 +1,18 @@
+{
+  "name": "letzte-flut",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "smoke": "node tests/e2e/all.mjs",
+    "build:artifact": "npm run build && node scripts/einzeldatei.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

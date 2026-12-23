@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Letzte Flut</title>
+  <meta name="claude:search" content="Ein 2D-Survival-Spiel für den PC im Browser. Man strandet auf einer kleinen Insel, sammelt Holz, Stein und Fasern, baut Mauern, Feuer und ein Boot und wehrt nachts Krabben ab, während das Meer jede Nacht höher steigt. Bunte Insel von schräg oben, Tag und Nacht, ähnlich wie kleine Don't-Starve-artige Überlebensspiele." />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Londrina+Solid:wght@400;900&display=swap" />
+  <link rel="stylesheet" href="./src/ui/style.css" />
+</head>
+<body>
+  <canvas id="bild" aria-label="Spielfeld"></canvas>
+
+  <div id="hud" hidden>
+    <section id="uhr"><strong id="uhr-tag"></strong><span id="uhr-rest"></span><i><b id="uhr-balken"></b></i><em id="uhr-wetter" hidden></em><small id="uhr-reise" hidden></small><button id="flut" hidden></button></section>
+    <section id="pegel" aria-label="Pegel"><div id="pegel-stab"><div id="pegel-wasser"></div></div></section>
+    <section id="ziel"><p id="ziel-text"></p><small id="ziel-tipp"></small><ul id="boot"></ul></section>
+    <nav id="knoepfe"><button id="karte-knopf" title="Karte (K)">Karte</button><button id="ton" title="Ton (M)"></button><button id="pause-knopf" title="Pause (Esc)">Pause</button></nav>
+    <section id="koerper">
+      <div class="wert leben"><span>Leben</span><i><b id="leben"></b></i></div>
+      <div class="wert hunger"><span>Hunger</span><i><b id="hunger"></b></i></div>
+      <div class="wert rolle"><span>Rolle</span><i><b id="rolle"></b></i></div>
+      <div class="wert wumms" id="wumms-zeile"><span>Wumms</span><i><b id="wumms"></b></i></div>
+      <div class="wert kraft" id="kraft-zeile" hidden><span>Kraft</span><i><b id="kraft"></b></i></div>
+      <button id="essen"></button>
+    </section>
+    <section id="souvenirs" aria-label="Souvenirs"></section>
+    <section id="boss" hidden><strong id="boss-name"></strong><i><b id="boss-leben"></b></i></section>
+    <canvas id="karte" aria-label="Karte der Insel" hidden></canvas>
+    <section id="vorrat"></section>
+    <section id="leiste"></section>
+    <p id="hinweis" hidden></p>
+    <figure id="foto" hidden></figure>
+    <article id="brief" aria-live="polite" hidden></article>
+    <div id="meldungen" aria-live="polite"></div>
+  </div>
+
+  <div id="auftritt" aria-live="polite" hidden><i></i><section><strong></strong><span></span></section><i></i></div>
+  <div id="fahrt" hidden>
+    <section><strong id="fahrt-ziel"></strong><i><b id="fahrt-weg"></b></i><span id="fahrt-rumpf"></span></section>
+    <ul id="fahrt-beute"></ul>
+    <p id="fahrt-hilfe"></p>
+    <button id="fahrt-weiter"></button>
+  </div>
+  <div id="wahl" role="dialog" aria-label="Souvenir wählen" hidden></div>
+  <main id="tafel"></main>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
