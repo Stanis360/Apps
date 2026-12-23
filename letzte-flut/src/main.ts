@@ -39,7 +39,7 @@ const map = new IslandMap($('karte') as HTMLCanvasElement);
 $('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
 let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' | 'sail' = 'menu';
 let building: BuildId | null = null;
-let nutHint = false, dodgeHint = false;
+let shoalHint = false, nutHint = false, dodgeHint = false;
 let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
@@ -287,6 +287,7 @@ function handle(events: GameEvent[]) {
         else if (e.what === 'late') hud.toast(TASK_TEXT.late);
         break;
       }
+      case 'fish': shoalHint = true; break;
       case 'dodge': if (game.dodges === 1 && !dodgeHint) { dodgeHint = true; hud.toast(TEXT.dodge); } break;
       case 'gull': if (e.what !== 'peck') hud.toast(TEXT.gull[e.what]); break;
       case 'gain': if (e.items.nut && game.items.nut === 1 && !nutHint) { nutHint = true; hud.toast(TEXT.nut); } break;
@@ -376,7 +377,7 @@ addEventListener('keydown', (e) => {
   if (e.repeat) return;
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
-  else if (e.code === 'KeyR') chooseSlot(SLOTS.find((s) => s.key === 'R' && slotShown(game, s)));
+  else if (e.code === 'KeyR' || e.code === 'KeyG') chooseSlot(SLOTS.find((s) => s.key === e.code.slice(3) && slotShown(game, s)));
   else if (e.code === 'KeyK' && !e.repeat) map.toggle();
   else if (e.code === 'KeyE') handle(interact(game, world));
   else if (e.code === 'KeyV') handle(upgrade(game));
@@ -474,6 +475,7 @@ function frame(now: number) {
     const sky = weatherNow(game);
     sound.setRain(sky === 'rain' ? weatherStrength(game) * 0.7 : sky === 'storm' ? weatherStrength(game) : 0);
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
+    if (!shoalHint && game.shoals?.some((q) => q.left > 0 && Math.hypot(q.x - game.player.x, q.y - game.player.y) < 5)) { shoalHint = true; hud.toast(TEXT.shoal); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
   sound.setMood(mood());

@@ -1,5 +1,6 @@
-import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
+import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUPPET, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
+import { drawRod, drawShoal } from './fishing';
 import { TASK } from '../logic/tasks';
 import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
@@ -7,7 +8,7 @@ import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks, type IslandDef } from '../logic/islands';
 import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
-import { ITEM } from '../texts/de';
+import { FISH_TEXT, ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
 import { makeDecor, type Decor } from './decor';
@@ -263,6 +264,16 @@ export class Renderer {
         this.burst(e.x, e.y, ['#8a5429', '#5a3318', '#f3ead2'], 16, 2.4);
         this.scorch.push({ x: e.x, y: e.y, life: 5 });
         this.blasts.push({ x: e.x, y: e.y, until: performance.now() + 380, color: '255,190,90' });
+      } else if (e.type === 'pop') {
+        this.shake = Math.max(this.shake, 0.3); this.freeze = Math.max(this.freeze, 0.05);
+        this.rings.push({ x: e.x, y: e.y, r: PUPPET.radius, life: 0.36, max: 0.36, color: '255,240,190' }, { x: e.x, y: e.y, r: PUPPET.radius * 0.6, life: 0.24, max: 0.24, color: '255,255,255' });
+        this.burst(e.x, e.y - 0.3, ['#ffd24a', '#ffb98e', '#2fa7a4', '#fff3d6'], 40, 2.9);
+        this.labels.push({ x: e.x, y: e.y - 1, text: 'PENG!', life: 1, color: '#ffd66e', size: 1.5 });
+      } else if (e.type === 'fish') {
+        const text = e.quick ? FISH_TEXT.quick : e.what === 'cast' ? '' : FISH_TEXT[e.what], good = e.what === 'fish' || e.what === 'big' || e.what === 'junk';
+        if (text) this.labels.push({ x: good ? g.player.x : e.x, y: good ? g.player.y - 1.7 : e.y - 0.5, text, life: 1, color: good ? '#8ff0ff' : e.what === 'bite' ? '#ffd66e' : '#ffab93', size: e.what === 'big' || e.quick ? 1.35 : 1.1 });
+        this.burst(e.x, e.y, ['#eafcf4', '#9fd8d2'], e.what === 'cast' ? 6 : e.what === 'big' ? 30 : 14, e.what === 'big' ? 2.2 : 1.3);
+        this.rings.push({ x: e.x, y: e.y, r: good ? 1.2 : 0.7, life: 0.5, max: 0.5, color: '236,252,246' });
       } else if (e.type === 'bounce') {
         const cap = g.objects.find((o) => o.kind === 'bounce' && Math.floor(e.x) === o.tx && Math.floor(e.y) === o.ty);
         if (cap) this.sprung.set(cap.id, performance.now());
@@ -545,7 +556,11 @@ export class Renderer {
         // Im Wasser sieht man die Rollen unter dem Rumpf nicht.
         const afloat = b.kind === 'boat' && depth > 0.3;
         if (afloat) { c.save(); c.beginPath(); c.rect(X(x) - u * 3, Y(y) - u * 4, u * 6, u * 4.62); c.clip(); }
-        draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), X(x + jx), Y(y + float), u, turned);
+        if (b.kind === 'puppet' && !this.calm) {
+          // Wackelt im Wind und schwankt stärker, wenn an ihm geknabbert wird.
+          c.save(); c.translate(X(x), Y(y + 0.4)); c.rotate(Math.sin(time * 2.3 + b.id) * 0.07 + jx * 2.5); c.translate(-X(x), -Y(y + 0.4));
+          draw(c, buildingSprite('puppet', whole), X(x), Y(y), u); c.restore();
+        } else draw(c, buildingSprite(b.kind, whole, b.kind === 'boat' ? b.stage : b.out ? 1 : 0, this.look.sail, b.strong), X(x + jx), Y(y + float), u, turned);
         if (afloat) { c.restore(); c.strokeStyle = 'rgba(234,252,244,.55)'; c.lineWidth = u * 0.06; c.beginPath(); c.ellipse(X(x), Y(y + 0.55), u * 1.15, u * 0.2, 0, 0, Math.PI); c.stroke(); }
         c.globalAlpha = 1;
         if (b.kind === 'fire' && !b.out) drawFlame(c, X(x), Y(y + 0.05), u * (b.strong ? 1.35 : 1), time, this.look.fire);
@@ -572,6 +587,7 @@ export class Renderer {
         } else draw(c, itemSprite(d.item), X(d.x), Y(d.y + hop), u * 0.72);
       }]);
     }
+    g.shoals?.forEach((s, i) => { if (s.left > 0 && seen(s.x, s.y)) list.push([s.y - 1, () => drawShoal(c, s, X, Y, u, this.calm ? 0.9 : time, g.line?.shoal === i)]); });
     if (g.gull && seen(g.gull.x, g.gull.y)) {
       // Zahm fliegt er, wild steht er da und schaut sich um. Weggeflogen wird erst mit der Flut.
       const q = g.gull, t = performance.now() / 1000, dive = q.tame && q.peckAt - time > GULL.peckEvery - 0.25;
@@ -690,9 +706,10 @@ export class Renderer {
     } else list.push([p.y + (air > 0 ? 1.5 : 0), () => drawPlayer(c, X(p.x), Y(p.y + 0.2 - air), u, {
       ...(air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
-      facing: p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
-      hat: this.look.hat, wear: this.look.wear, tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
+      facing: g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
+      hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
+    if (g.line) { const line = g.line; list.push([p.y + 0.3, () => drawRod(c, line, X(p.x), Y(p.y + 0.2), X, Y, u, time)]); }
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
       facing: Math.PI / 2, walk: time + i * 1.7, moving: false, swing: -1, tool: null, hurt: false, wave: true, stripes: q.stripes, depth: sea - this.heightOf(q.x, q.y),
     })]));

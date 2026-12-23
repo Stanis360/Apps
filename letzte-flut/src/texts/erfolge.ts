@@ -18,6 +18,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
   kevin: { name: 'Vogel im Dienst', text: 'Zähme Kevin, die Möwe.' },
   program: { name: 'Mustergast', text: `Schaffe auf einer Insel ${GOALS.tasks} Aufgaben aus dem Animationsprogramm.` },
   sailor: { name: 'Seemannsgarn', text: `Segle ohne Kratzer zur nächsten Insel und sammle dabei mindestens ${SAILOR_CRATES} Kisten ein.` },
+  angler: { name: 'Petri Heil', text: `Angle auf einer Insel ${GOALS.fish} Fische.` },
   dodge: { name: 'Daneben!', text: `Weiche auf einer Insel ${GOALS.dodges} Mal im letzten Moment aus.` },
   bignut: { name: 'Nussknacker', text: `Triff mit einer einzigen Knallnuss ${GOALS.nut} Angreifer.` },
   express: { name: 'Expressabreise', text: `Entkomme vom Strand in höchstens ${Math.floor(GOALS.express / 60)}:${String(GOALS.express % 60).padStart(2, '0')} Minuten.` },
@@ -36,7 +37,7 @@ export const ACHIEVEMENT: Record<string, { name: string; text: string }> = {
 
 export const SLOT: Record<Slot, string> = { hat: 'Hut', wear: 'Kleidung', sail: 'Segel', fire: 'Feuer' };
 export const SKIN: Record<Slot, Record<string, string>> = {
-  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut' },
+  hat: { straw: 'Strohhut', captain: 'Kapitänsmütze', frog: 'Froschmütze', plug: 'Stöpselhut', light: 'Leuchtturmhut', crown: 'Krone', shroom: 'Leuchtpilzhut', angler: 'Anglerhut' },
   wear: { stripes: 'Ringelshirt', hawaii: 'Hawaiihemd', vest: 'Rettungsweste', trunks: 'Badehose', page: 'Hoteluniform' },
   sail: { plain: 'Rotes Band', towel: 'Badetuch', star: 'Ein Stern', pirate: 'Krabbenpirat', gold: 'Goldsegel', wave: 'Welle' },
   fire: { warm: 'Klassisch', green: 'Grün', violet: 'Lila', blue: 'Blau', rainbow: 'Regenbogen' },

@@ -1,7 +1,7 @@
 export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'hardwood' | 'obsidian' | 'nut';
 export type Cost = Partial<Record<Item, number>>;
 export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
-export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret';
+export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret' | 'puppet';
 export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian' | 'bounce';
 
 export const MAP = 80;
@@ -42,6 +42,7 @@ export const BUILDS: Record<BuildId, BuildDef> = {
   trap: { cost: { wood: 3, fiber: 2 }, hp: 8, w: 1, h: 1, needsPlan: true },
   // Bauplan gibt es für den ersten besiegten Boss.
   turret: { cost: { wood: 8, stone: 6, fiber: 4 }, hp: 110, w: 1, h: 1, needsPlan: true },
+  puppet: { cost: { wood: 2, fiber: 5 }, hp: 90, w: 1, h: 1 },
   // Nur in der Mission am Leuchtturm, nicht baubar.
   tower: { cost: {}, hp: 500, w: 2, h: 2, needsPlan: true },
 };
@@ -55,7 +56,7 @@ export const UPGRADE: Partial<Record<BuildId, { cost: Cost; hp: number }>> = {
   turret: { cost: { wood: 5, stone: 5 }, hp: 170 },
 };
 export const STRONG = { fireRange: 1.4, trap: 1.5, turret: 0.65 };
-export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap', 'turret'];
+export const BUILD_ORDER: BuildId[] = ['palisade', 'gate', 'fire', 'boat', 'wall', 'trap', 'turret', 'puppet'];
 export const TOOL_ORDER: ToolId[] = ['axe', 'pick', 'spear'];
 /** Schleuder: verschießt Steine auf Entfernung. */
 export const SLING = { damage: 18, speed: 13, range: 9, seconds: 0.65 };
@@ -118,5 +119,7 @@ export const BOSS = {
 export const NUT = { share: 0.32, /** Nur im Feuerwerk: so oft lässt ein Besiegter eine Nuss da. */ back: 0.45, range: 7.5, flight: 0.55, every: 0.6, radius: 2.1, damage: 36, boss: 40, throwSeconds: 0.22 };
 /** Kokoskanone: schießt von selbst auf den nächsten Angreifer. */
 export const TURRET = { range: 6.8, seconds: 1.5, damage: 17, speed: 12, max: 4 };
+/** Gummi-Urlauber: Angreifer gehen lieber zu ihm als zu dir. Geht er kaputt, knallt er und wirft alle um sich zurück. */
+export const PUPPET = { max: 2, lure: 7, radius: 2.3, damage: 22 };
 export const FIRE = { range: 3.4 };
 export const TRAP = { damage: 24, cooldown: 0.9 };

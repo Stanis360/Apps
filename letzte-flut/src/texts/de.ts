@@ -20,6 +20,7 @@ export const BUILD: Record<BuildId, { name: string; info: string }> = {
   wall: { name: 'Steinmauer', info: 'Hält dreimal so viel aus wie eine Palisade.' },
   trap: { name: 'Stachelfalle', info: 'Verletzt Krabben, die darüberlaufen. Hält 8 Treffer.' },
   turret: { name: 'Kokoskanone', info: 'Schießt von selbst auf Angreifer in der Nähe. Höchstens 4 Stück. Den Bauplan hat der erste Boss.' },
+  puppet: { name: 'Gummi-Urlauber', info: 'Lockt Angreifer zu sich. Wenn er platzt, schleudert er alle ringsum weg. Höchstens 2 Stück.' },
   tower: { name: 'Leuchtturm', info: 'Halte ihn, bis das Rettungsschiff kommt.' },
 };
 export const PROBLEM: Record<Exclude<PlaceProblem, null>, string> = {
@@ -29,6 +30,7 @@ export const PROBLEM: Record<Exclude<PlaceProblem, null>, string> = {
   water: 'Hier steht Wasser.',
   blocked: 'Hier ist kein Platz.',
   second: 'Dein Boot liegt schon bereit.',
+  dolls: 'Mehr als zwei Gummi-Urlauber hast du nicht im Gepäck.',
   many: 'Mehr als vier Kokoskanonen darfst du nicht aufstellen.',
 };
 export const STAGES = ['Rumpf', 'Mast', 'Segel'];
@@ -106,6 +108,7 @@ export const TEXT = {
   rushOn: 'Du rufst die Flut. Noch einmal N hält sie auf.',
   allBeaten: 'Alle besiegt! Der Morgen kommt früher.',
   gull: { seen: 'Eine Möwe namens Kevin beobachtet dich. Er mag Beeren.', tame: 'Kevin gehört jetzt zu dir! Er holt Beute und hilft im Kampf.' },
+  shoal: 'Im Wasser springen Fische. Stell dich ans Ufer und drück E zum Angeln.',
   nut: 'Eine Knallnuss! Mit T wirfst du sie zur Maus. Sie erwischt alle Angreifer im Umkreis.',
   dodge: 'Im letzten Moment ausgewichen! Dein nächster Schlag trifft doppelt so stark.',
   bossDead: 'Boss besiegt! Er hat Material und Fleisch dagelassen.',
@@ -129,6 +132,8 @@ export const EVENING_TEXT: Record<EveningKind, { name: string; toast: string }> 
   vip: { name: 'VIP-Nacht', toast: 'VIP-Nacht! Es kommen wenige, aber zähe Stammgäste mit Sonnenbrille. Jeder lässt Holz und Steine da.' },
   moon: { name: 'Vollmondparty', toast: 'Vollmondparty! Es ist fast taghell, und alle sind schneller als sonst. Du auch.' },
 };
+/** Angeln: kurze Rufe über dem Schwimmer. */
+export const FISH_TEXT = { bite: 'Beißt!', gone: 'Entwischt!', early: 'Zu früh!', fish: 'Fisch!', big: 'Dicker Fang!', junk: 'Treibgut!', quick: 'Blitzschnell! Doppelt!' };
 export const TASK_TEXT = {
   fresh: (name: string) => `Animationsprogramm heute: ${name}. Mitmachen ist freiwillig, lohnt sich aber.`,
   late: 'Zu langsam! Fang noch einmal bei der ersten Fahne an.',
@@ -145,7 +150,7 @@ export const SAIL_TEXT = {
   offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',
 };
 export const PROMPT = {
-  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
+  chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', fish: 'Angel auswerfen', reel: 'Ziehen, sobald etwas beißt', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',
   deliverNone: 'Fürs Boot fehlt noch Material',
 };
 export const ISLAND: Record<string, { name: string; again: string }> = {

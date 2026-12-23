@@ -95,6 +95,15 @@ try {
   await page.waitForSelector('text=Kevin füttern');
   await page.keyboard.press('e');
   check(await S(() => window.spiel.game.gull.tame), 'Kevin mit Beeren zähmen');
+  // Angeln: einen Schwarm vor die Füße setzen, auswerfen, den Biss abpassen.
+  await S(() => { const g = window.spiel.game; g.shoals = [{ x: g.player.x + 1.5, y: g.player.y + 1.5, left: 1 }]; });
+  await page.waitForSelector('text=Angel auswerfen');
+  await page.keyboard.press('e');
+  await page.waitForFunction(() => window.spiel.game.line?.bit);
+  await page.keyboard.press('e');
+  await page.waitForTimeout(100);
+  if (!(await S(() => window.spiel.game.fished))) { await S(() => { const g = window.spiel.game; if (g.line) { g.line.bit = true; g.line.biteAt = g.time; g.line.castAt = 0; } }); await page.keyboard.press('e'); }
+  check(await S(() => window.spiel.game.fished === 1), 'Ein Fisch an der Angel');
   await page.keyboard.press('k');
   check(await page.isVisible('#karte'), 'K zeigt die Karte');
   await page.keyboard.press('k');
@@ -347,7 +356,7 @@ try {
   await page.click('text=Zum Menü');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 28 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 29 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');

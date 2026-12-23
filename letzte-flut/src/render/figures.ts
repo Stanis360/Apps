@@ -40,6 +40,14 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
     c.beginPath(); c.moveTo(x - 12, -29); c.bezierCurveTo(x - 12, -45, x + 12, -45, x + 12, -29); c.quadraticCurveTo(x, -26, x - 12, -29); c.fillStyle = '#1f9a8e'; c.fill();
     oval(c, x - 3, -36.5, 6.5, 3.4, '#55d8bf');
     for (const [dx, y, r] of [[-7, -32.5, 1.8], [0.5, -34.5, 2.2], [7, -32.5, 1.7], [-2, -39, 1.4], [4.5, -38, 1.2]]) oval(c, x + dx, y, r, r * 0.9, '#e6fff6');
+  } else if (hat === 'angler') {
+    oval(c, x, -29.6, 11.4, 4.4, '#5b6b3c');
+    oval(c, x, -30.4, 10.8, 3.7, '#8c9c5a');
+    poly(c, [x - 7, -30, x + 7, -30, x + 5.8, -39.5, x - 5.8, -39.5], '#9dae68');
+    poly(c, [x + 2, -30, x + 7, -30, x + 5.8, -39.5, x + 3, -39.5], '#74844a');
+    oval(c, x, -39.5, 5.8, 1.9, '#b4c47e');
+    c.fillStyle = '#4b3a2a'; c.fillRect(x - 6.8, -33.6, 13.6, 2.4);
+    for (const [dx, col] of [[-4.6, '#e4573d'], [0.4, '#ffd66e'], [5, '#5fc4d8']] as const) { oval(c, x + dx, -33.6, 1.5, 2.3, col); oval(c, x + dx, -35.8, 0.8, 0.8, '#f7f7f2'); }
   } else if (hat === 'crown') {
     poly(c, [x - 8, -30, x + 8, -30, x + 9.5, -41, x + 4.4, -35.5, x, -42.5, x - 4.4, -35.5, x - 9.5, -41], '#f6c945');
     poly(c, [x + 2, -30, x + 8, -30, x + 9.5, -41, x + 4.4, -35.5], '#c98f1d');

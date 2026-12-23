@@ -117,6 +117,7 @@ export class Sound {
         case 'task': if (e.what === 'step') this.tone(880, 1180, 0.1, 'triangle', 0.25); else if (e.what === 'late') this.tone(300, 180, 0.3, 'triangle', 0.25); else if (e.what !== 'over') (e.what === 'done' ? [659, 784, 988, 1319] : [587, 784]).forEach((f, i) => this.tone(f, f, 0.18, 'triangle', 0.22, i * 0.1)); break;
         case 'toss': this.puff(1200, 0.12, 0.25); this.tone(300, 520, 0.12, 'sine', 0.2); break;
         case 'bang': this.tone(190, 38, 0.42, 'triangle', 0.9); this.puff(380, 0.4, 0.9); this.puff(2600, 0.14, 0.4); break;
+        case 'pop': this.puff(3000, 0.12, 0.9); this.tone(900, 90, 0.3, 'square', 0.16); this.puff(700, 0.5, 0.5); break;
         case 'bounce': this.tone(170, 620, 0.22, 'sine', e.who === 'player' ? 0.5 : 0.25); break;
         case 'zap': this.tone(1400, 180, 0.16, 'sawtooth', 0.14); this.puff(5200, 0.16, 0.3); break;
         case 'slam': this.tone(80, 30, 0.6, 'triangle', 0.9); this.puff(200, 0.5, 0.9); break;
@@ -136,6 +137,12 @@ export class Sound {
         case 'crack': this.puff(2400, 0.16, 0.7, 3); this.tone(700, 180, 0.14, 'square', 0.12); break;
         case 'broken': this.puff(420, 0.35, 0.7); break;
         case 'gull': for (const [i, f] of (e.what === 'tame' ? [1150, 1300, 1450] : [1250, 1100]).entries()) this.tone(f, f * 0.68, 0.16, 'sawtooth', e.what === 'peck' ? 0.05 : 0.09, i * 0.17); break;
+        case 'fish':
+          if (e.what === 'cast') { this.puff(2600, 0.16, 0.18); this.puff(1100, 0.14, 0.4, 2); }
+          else if (e.what === 'bite') { this.tone(880, 1320, 0.09, 'square', 0.12); this.tone(880, 1320, 0.09, 'square', 0.12, 0.12); this.puff(1300, 0.2, 0.5); }
+          else if (e.what === 'gone' || e.what === 'early') this.tone(320, 190, 0.22, 'triangle', 0.22);
+          else { this.puff(1000, 0.3, 0.6); (e.what === 'big' ? [523, 659, 784, 1047] : e.what === 'junk' ? [392, 440] : [523, 784]).forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); }
+          break;
         case 'stronger': this.tone(520, 500, 0.07, 'square', 0.12); this.tone(780, 760, 0.16, 'triangle', 0.35, 0.09); this.puff(3200, 0.08, 0.25); break;
         case 'built': this.tone(210, 140, 0.09, 'triangle', 0.4); this.tone(240, 150, 0.09, 'triangle', 0.35, 0.11); break;
         case 'crafted': case 'supplies': case 'luggage': [392, 523, 659].forEach((f, i) => this.tone(f, f, 0.16, 'triangle', 0.2, i * 0.08)); break;

@@ -1,3 +1,4 @@
+import type { Catch, Line, Shoal } from './fishing';
 import type { Gull } from './gull';
 import type { Task } from './tasks';
 import type { Visit } from './visits';
@@ -86,6 +87,11 @@ export interface Game {
   parcel?: { tx: number; ty: number; at: number };
   trader?: { x: number; y: number; sold?: boolean };
   gull?: Gull;
+  /** Fischschwärme des Tages, der Tag der letzten, die Angel im Wasser und die Fische dieser Insel. */
+  shoals?: Shoal[];
+  shoaled?: number;
+  line?: Line;
+  fished?: number;
   /** Aufgabe des Tages, der Tag der letzten und wie viele auf dieser Insel geschafft sind. */
   task?: Task;
   tasked?: number;
@@ -134,7 +140,9 @@ export type GameEvent =
   | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'dodge' } | { type: 'riposte'; x: number; y: number } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
+  | { type: 'fish'; what: 'cast' | 'bite' | 'gone' | 'early' | Catch; quick?: boolean; x: number; y: number }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
+  | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }
   | { type: 'task'; what: 'new' | 'step' | 'late' | 'done' | 'over' }
   | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number; ring?: boolean } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }

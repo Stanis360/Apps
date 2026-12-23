@@ -1,7 +1,8 @@
-import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
+import { BOAT_LEAK, BUILDS, FIRE, FOOD, INTERACT_REACH, MAP, OBJECTS, PLAYER, PUPPET, TOOLS, TURRET, UPGRADE, type BuildId, type Cost, type Item, type ToolId } from './balance';
 import { seaLevel } from './clock';
 import { isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
+import { fish, shoalNear } from './fishing';
 import { GULL, gullNear } from './gull';
 import { traderNear, VISIT } from './visits';
 import { boatStages, mapChanged, type Building, type Game, type GameEvent, type World } from './state';
@@ -26,13 +27,14 @@ export const towerOf = (g: Game) => g.buildings.find((b) => b.kind === 'tower');
 export const prizeOf = (g: Game) => boatOf(g) ?? towerOf(g);
 export const known = (g: Game, kind: BuildId) => !BUILDS[kind].needsPlan || g.plans.includes(kind);
 
-export type PlaceProblem = 'plan' | 'cost' | 'far' | 'water' | 'blocked' | 'second' | 'many' | null;
+export type PlaceProblem = 'plan' | 'cost' | 'far' | 'water' | 'blocked' | 'second' | 'many' | 'dolls' | null;
 
 export function placeProblem(g: Game, w: World, kind: BuildId, tx: number, ty: number): PlaceProblem {
   const def = BUILDS[kind];
   if (!known(g, kind)) return 'plan';
   if (kind === 'boat' && boatOf(g)) return 'second';
   if (kind === 'turret' && g.buildings.filter((b) => b.kind === 'turret').length >= TURRET.max) return 'many';
+  if (kind === 'puppet' && g.buildings.filter((b) => b.kind === 'puppet').length >= PUPPET.max) return 'dolls';
   if (!canPay(g, def.cost)) return 'cost';
   if (Math.hypot(tx + def.w / 2 - g.player.x, ty + def.h / 2 - g.player.y) > 5) return 'far';
   const sea = seaLevel(w.island.def, g.time);
@@ -55,7 +57,7 @@ export function place(g: Game, w: World, kind: BuildId, tx: number, ty: number):
   if (kind === 'boat') Object.assign(b, { stage: 0, stock: {} });
   g.buildings.push(b);
   if (kind === 'fire') g.log.fires++;
-  else if (kind !== 'boat') g.log.walls++;
+  else if (kind !== 'boat' && kind !== 'puppet') g.log.walls++;
   mapChanged(w);
   return [{ type: 'built', ...centerOf(b) }];
 }
@@ -102,6 +104,7 @@ export function eat(g: Game): GameEvent[] {
 export type Interaction =
   | { kind: 'chest'; id: number } | { kind: 'deliver'; ready: boolean } | { kind: 'sail' }
   | { kind: 'trade'; cost: Cost; ready: boolean } | { kind: 'feed'; cost: Cost; ready: boolean }
+  | { kind: 'fish' } | { kind: 'reel' }
   | { kind: 'leak'; id: number; cost: Cost; ready: boolean }
   | { kind: 'relight'; id: number; cost: Cost; ready: boolean }
   | { kind: 'repair'; id: number; cost: Cost; ready: boolean };
@@ -116,6 +119,7 @@ export const missing = (g: Game, b: Building): Cost => {
 /** Was die Taste E gerade tun würde. */
 export function interaction(g: Game, w: World): Interaction | null {
   const { x, y } = g.player;
+  if (g.line) return { kind: 'reel' };
   const chest = g.objects.find((o) => o.kind === 'chest' && Math.hypot(o.tx + 0.5 - x, o.ty + 0.5 - y) < INTERACT_REACH);
   if (chest) return { kind: 'chest', id: chest.id };
   if (traderNear(g) && !g.offer) return { kind: 'trade', cost: VISIT.trade, ready: canPay(g, VISIT.trade) };
@@ -136,12 +140,14 @@ export function interaction(g: Game, w: World): Interaction | null {
     const cost: Cost = damaged.kind === 'wall' ? { stone: 1 } : damaged.kind === 'tower' ? { wood: 2, stone: 1 } : { wood: 1 };
     return { kind: 'repair', id: damaged.id, cost, ready: canPay(g, cost) };
   }
+  if (shoalNear(g, w) >= 0) return { kind: 'fish' };
   return boat ? { kind: 'deliver', ready: false } : null;
 }
 
 export function interact(g: Game, w: World): GameEvent[] {
   const act = g.phase === 'playing' ? interaction(g, w) : null;
   if (!act) return [];
+  if (act.kind === 'fish' || act.kind === 'reel') return fish(g, w);
   if (act.kind === 'chest') {
     const chest = g.objects.find((o) => o.id === act.id)!;
     g.objects = g.objects.filter((o) => o !== chest);

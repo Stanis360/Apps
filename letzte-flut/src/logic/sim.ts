@@ -1,4 +1,4 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, JELLY, MAP, NUT, OBJECTS, PLAYER, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, FROG, HERMIT, JELLY, MAP, NUT, OBJECTS, PLAYER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, gain, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
@@ -6,6 +6,7 @@ import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { tasks } from './tasks';
+import { fishing } from './fishing';
 import { moveGull } from './gull';
 import { bossOn, LOOKS, sinks, type IslandDef } from './islands';
 import { judge } from './missions';
@@ -552,6 +553,8 @@ export const hop = (time: number, id: number) => Math.max(0, Math.sin(time * 7 +
 
 /** Wen ein Frosch von hier aus anspuckt: den Spieler zuerst, sonst das Boot. */
 function spitTarget(g: Game, c: Crab, boat?: Building): { x: number; y: number } | null {
+  const doll = g.buildings.find((b) => b.kind === 'puppet' && b.hp > 0 && distanceTo(b, c.x, c.y) < FROG.rangePlayer);
+  if (doll) return centerOf(doll);
   if (Math.hypot(g.player.x - c.x, g.player.y - c.y) < FROG.rangePlayer) return g.player;
   return boat && distanceTo(boat, c.x, c.y) < FROG.rangeBoat ? centerOf(boat) : null;
 }
@@ -685,6 +688,17 @@ function erupt(g: Game, w: World, out: GameEvent[]) {
   });
 }
 
+/** Der Gummi-Urlauber platzt: Alle ringsum fliegen zurück. */
+function pop(g: Game, at: { x: number; y: number }, out: GameEvent[]) {
+  out.push({ type: 'pop', ...at });
+  for (const c of g.crabs) {
+    if (c.hp <= 0 || c.leaving || c.kind === 'gold' || Math.hypot(c.x - at.x, c.y - at.y) > PUPPET.radius + bodyOf(c.kind).radius) continue;
+    if (c.kind !== 'boss' && c.kind !== 'jelly') c.flung = { to: Math.atan2(c.y - at.y, c.x - at.x), until: g.time + BOUNCE.throwSeconds };
+    damageCrab(g, c, PUPPET.damage, out);
+    out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount: PUPPET.damage });
+  }
+}
+
 /** Zerstörtes wegräumen. Das Boot geht nie verloren, es muss nur geflickt werden. */
 function wreckage(g: Game, w: World, out: GameEvent[]) {
   for (const b of g.buildings) {
@@ -696,7 +710,8 @@ function wreckage(g: Game, w: World, out: GameEvent[]) {
       b.hp = 0;
       w.field = undefined;
       out.push({ type: 'boatDamaged' });
-    } else out.push({ type: 'broken', ...centerOf(b) });
+    } else if (b.kind === 'puppet') pop(g, centerOf(b), out);
+    else out.push({ type: 'broken', ...centerOf(b) });
   }
   const standing = g.buildings.filter((b) => b.hp > 0 || b.kind === 'boat');
   if (standing.length !== g.buildings.length) {
@@ -754,6 +769,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   movePlayer(g, w, input, dt, out);
   if (input.swing) swing(g, w, out);
   tasks(g, w, out);
+  fishing(g, w, out);
   if (input.toss) toss(g, input.toss, out);
   landNuts(g, out);
   if (input.sling != null) sling(g, input.sling, out);

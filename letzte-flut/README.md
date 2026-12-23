@@ -14,8 +14,9 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | 1 – 3 | Steinaxt, Spitzhacke, Speer herstellen (auf dem Vulkan auf 3 der Obsidianspeer) |
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |
 | R | Kokoskanone (Bauplan vom ersten Boss) |
+| G | Gummi-Urlauber aufstellen |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
-| E | Kiste öffnen, Boot beladen, reparieren, ablegen |
+| E | Kiste öffnen, am Ufer angeln, Boot beladen, reparieren, ablegen |
 | T | Knallnuss zur Maus werfen |
 | V | Bauwerk verstärken (einmal je Bauwerk) |
 | K | Karte der Insel zeigen oder schließen |
@@ -38,6 +39,8 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
 - **Verstärken:** V macht das nächste Bauwerk einmalig besser: Palisade, Tor und Mauer halten etwa doppelt so viel aus, Feuer reicht weiter, Falle sticht stärker, Kanone schießt schneller. Zahlen: `UPGRADE` in `src/logic/balance.ts`.
 - **Knallnüsse:** fallen aus manchen Palmen (auf der Pilzinsel aus schlanken Pilzen). Sie fliegen über Mauern, treffen alle Angreifer im Umkreis, knacken Häuser und werfen sie zurück. Dem Spieler und Bauten tun sie nichts.
+- **Gummi-Urlauber:** kostet kaum etwas, lockt Angreifer zu sich und platzt irgendwann. Der Knall verletzt alle ringsum und wirft sie zurück. Höchstens zwei Stück.
+- **Angeln:** Am Tag stehen zwei Fischschwärme am Ufer. E wirft die Angel aus, beim Biss noch einmal E. Wer sofort zieht, bekommt das Doppelte, der letzte Fisch eines Schwarms ist der dickste. Regeln: `src/logic/fishing.ts`.
 - **Kevin:** Eine Möwe landet am Tag in der Nähe. Mit zwei Beeren (E) gehört sie bis zum Ende der Insel zum Spieler, bringt Beute und stürzt sich auf Angreifer. In Missionen gibt es sie nicht. Regeln: `src/logic/gull.ts`.
 - **Musik:** wird im Browser erzeugt (`src/music.ts`), je eine für Tag, Nacht, Disco und Boss. In der Pause lässt sie sich abschalten, M schaltet allen Ton aus.
 - **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.
@@ -99,7 +102,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 22 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 29 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

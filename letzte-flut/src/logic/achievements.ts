@@ -8,7 +8,7 @@ import { defOf, playedSeconds, type Game, type Log } from './state';
 export type Tier = 'leicht' | 'mittel' | 'schwer' | 'extrem';
 export type Slot = 'hat' | 'wear' | 'sail' | 'fire';
 export const SKINS = {
-  hat: ['straw', 'captain', 'frog', 'plug', 'light', 'crown', 'shroom'],
+  hat: ['straw', 'captain', 'frog', 'plug', 'light', 'crown', 'shroom', 'angler'],
   wear: ['stripes', 'hawaii', 'vest', 'trunks', 'page'],
   sail: ['plain', 'towel', 'star', 'pirate', 'gold', 'wave'],
   fire: ['warm', 'green', 'violet', 'blue', 'rainbow'],
@@ -30,7 +30,7 @@ interface Moment {
 }
 export interface Achievement { id: string; tier: Tier; skin?: { [S in Slot]: [S, Look[S]] }[Slot]; done: (m: Moment) => boolean }
 
-export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, nut: 5, dodges: 8, tasks: 3, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
+export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, nut: 5, dodges: 8, fish: 10, tasks: 3, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
 
 /** Reihenfolge ist die Reihenfolge der Anzeige. */
 export const ACHIEVEMENTS: Achievement[] = [
@@ -47,6 +47,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'bombs', tier: 'mittel', done: ({ g }) => g.log.bombs >= GOALS.bombs },
   { id: 'bignut', tier: 'mittel', done: ({ g }) => (g.bestNut ?? 0) >= GOALS.nut },
   { id: 'sailor', tier: 'mittel', skin: ['sail', 'wave'], done: ({ g }) => g.voyage?.hits === 0 && g.voyage.crates >= SAILOR_CRATES },
+  { id: 'angler', tier: 'mittel', skin: ['hat', 'angler'], done: ({ g }) => (g.fished ?? 0) >= GOALS.fish },
   { id: 'dodge', tier: 'mittel', done: ({ g }) => (g.dodges ?? 0) >= GOALS.dodges },
   { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && playedSeconds(g) <= GOALS.express },
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },

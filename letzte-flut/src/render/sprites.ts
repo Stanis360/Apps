@@ -575,6 +575,24 @@ function building(c: Ctx, kind: BuildId, worn: number, extra: number, sail: Look
       line(c, [8, 7, -7, 0], '#8a5a34', 4);
       if (extra) oval(c, 0, 4, 6, 3, '#3a3a3f');
       break;
+    case 'puppet': {
+      // Aufblasbarer Urlauber im Entenring. Geht ihm die Luft aus, sackt er zusammen.
+      const low = worn * 7, skin = '#ffb98e', dark = '#e8936a';
+      shadow(c, 2, 14, 16, 6);
+      oval(c, 0, 11, 14.5, 7, '#d99a1c'); oval(c, 0, 9.4, 14.5, 6.6, '#ffd24a'); oval(c, -4, 7, 7, 2, '#ffeb9c');
+      poly(c, [-7, 10, -8, -8 + low, 8, -8 + low, 7, 10], '#2fa7a4');
+      for (const y of [-4, 2]) poly(c, [-8, y + low * 0.7, 8, y + low * 0.7, 8, y + 2.6 + low * 0.7, -8, y + 2.6 + low * 0.7], '#fff3d6');
+      line(c, [-7, -5 + low, -15, -13 + low * 1.6], skin, 5); line(c, [7, -5 + low, 15, -14 + low * 1.6], skin, 5);
+      oval(c, 0, -17 + low, 9.4, 9.6, dark); oval(c, -0.8, -17.8 + low, 8.6, 8.8, skin); oval(c, -4, -23 + low, 2.4, 1.7, '#ffe3cf');
+      for (const s of [-1, 1]) oval(c, s * 3.8, -18.4 + low, 3.5, 2.9, '#1d2630');
+      line(c, [-8, -19.4 + low, 8, -19.4 + low], '#1d2630', 1.6);
+      for (const s of [-1, 1]) oval(c, s * 3.8 - 1, -19.4 + low, 1, 0.8, '#8ff0ff');
+      if (worn < 0.9) { c.beginPath(); c.arc(0, -14.5 + low, 3.6, 0.2, Math.PI - 0.2); c.strokeStyle = '#8a3a2a'; c.lineWidth = 1.7; c.stroke(); } else oval(c, 0, -11 + low, 2, 2.4, '#8a3a2a');
+      // Entenkopf am Ring, dazu ein Flicken, wenn er schon gelitten hat.
+      oval(c, 11, 3, 5, 4.8, '#ffd24a'); poly(c, [14.6, 2, 20, 4, 14.6, 6], '#ff8a3c'); oval(c, 12.4, 1.6, 1.1, 1.3, '#1d2630');
+      if (worn) { poly(c, [-6, 3, -1, 2, 0, 7, -5, 8], '#e4573d'); line(c, [-5, 5.4, -1, 4.6], '#fff3d6', 1); }
+      break;
+    }
     case 'tower': lighthouse(c, worn); break;
     case 'turret':
       shadow(c, 2, 11, 16, 6);

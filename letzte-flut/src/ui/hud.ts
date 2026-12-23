@@ -37,10 +37,10 @@ export function letterParts(l: Letter): HTMLElement[] {
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
 const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'nut', 'berry', 'meat'];
 
-export type Slot = { key: number | 'R'; tool: ToolId; build?: undefined } | { key: number | 'R'; build: BuildId; tool?: undefined };
+export type Slot = { key: number | 'R' | 'G'; tool: ToolId; build?: undefined } | { key: number | 'R' | 'G'; build: BuildId; tool?: undefined };
 export const SLOTS: Slot[] = [
   ...TOOL_ORDER.map((tool, i) => ({ key: i + 1, tool })),
-  ...BUILD_ORDER.map((build, i) => ({ key: build === 'turret' ? ('R' as const) : i + 1 + TOOL_ORDER.length, build })),
+  ...BUILD_ORDER.map((build, i) => ({ key: build === 'turret' ? ('R' as const) : build === 'puppet' ? ('G' as const) : i + 1 + TOOL_ORDER.length, build })),
   { key: 0, tool: 'sling' },
   // Liegt auf derselben Taste wie der Speer und löst ihn ab, siehe slotShown.
   { key: 3, tool: 'glass' },

@@ -1,4 +1,4 @@
-import { BUILDS, DEEP, MAP } from './balance';
+import { BUILDS, DEEP, MAP, PUPPET } from './balance';
 import { seaLevel } from './clock';
 import { tileHeight } from './island';
 import { prizeOf, solidTiles } from './actions';
@@ -31,9 +31,12 @@ export function flowField(g: Game, w: World): Float32Array {
     (buckets[Math.floor(d)] ??= []).push(i);
   };
   const at = (x: number, y: number) => Math.min(MAP - 1, Math.max(0, Math.floor(y))) * MAP + Math.min(MAP - 1, Math.max(0, Math.floor(x)));
-  push(at(g.player.x, g.player.y), 0);
+  // Steht ein Gummi-Urlauber herum, wirken Spieler und Boot weiter weg, als sie sind.
+  const dolls = g.buildings.filter((b) => b.kind === 'puppet'), shy = dolls.length ? PUPPET.lure : 0;
+  for (const b of dolls) push(b.ty * MAP + b.tx, 0);
+  push(at(g.player.x, g.player.y), shy);
   const boat = prizeOf(g);
-  if (boat && !boat.leak) for (const [i, b] of barrier) if (b === boat) push(i, 3);
+  if (boat && !boat.leak) for (const [i, b] of barrier) if (b === boat) push(i, 3 + shy);
   for (let k = 0; k < buckets.length; k++) {
     const bucket = buckets[k];
     if (!bucket) continue;
