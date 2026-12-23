@@ -130,6 +130,7 @@ public final class DockEntity extends MachineEntity {
         if (creature == null) {
             rate = 0;
             if (body != null) {
+                body.bringAshore();
                 body.discard();
                 body = null;
             }
@@ -382,6 +383,7 @@ public final class DockEntity extends MachineEntity {
     void letGo() {
         if (body != null) {
             body.ejectPassengers();
+            body.bringAshore();
             body.discard();
             body = null;
         }

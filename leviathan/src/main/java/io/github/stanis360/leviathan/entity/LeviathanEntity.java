@@ -12,10 +12,13 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
@@ -148,8 +151,41 @@ public final class LeviathanEntity extends Entity {
         return mode() != Mode.LEAVING && !isVehicle();
     }
 
+    /** Setzt alle zurück auf die Insel, die noch auf dem Rücken stehen. Vor dem Verschwinden aufrufen. */
+    public void bringAshore() {
+        if (!(level() instanceof ServerLevel server)) {
+            return;
+        }
+        for (ServerPlayer player : server.players()) {
+            AABB feet = player.getBoundingBox();
+            if (player.isSpectator() || player.isPassenger() || player.getAbilities().flying || !standsOn(feet)
+                    || !server.noBlockCollision(player, feet.move(0, -0.6, 0))) {
+                continue;
+            }
+            Vec3 ground = findGround(Vec3.atCenterOf(home()));
+            if (ground == null) {
+                player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 400));
+            } else {
+                player.teleportTo(ground.x, ground.y, ground.z);
+                player.resetFallDistance();
+            }
+        }
+    }
+
+    private boolean standsOn(AABB feet) {
+        for (LeviathanPart part : parts) {
+            AABB box = part.getBoundingBox();
+            // Zwei Blöcke Luft nach oben, falls jemand gerade springt.
+            if (box.getSize() > 0.1 && box.expandTowards(0, 2, 0).inflate(0.2).intersects(feet)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Lässt den Leviathan davonschwimmen. */
     public void leave() {
+        bringAshore();
         entityData.set(MODE, Mode.LEAVING.ordinal());
         ejectPassengers();
     }
@@ -368,7 +404,7 @@ public final class LeviathanEntity extends Entity {
 
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
-        Vec3 ground = findGround();
+        Vec3 ground = findGround(position());
         if (ground != null) {
             return ground;
         }
@@ -377,14 +413,14 @@ public final class LeviathanEntity extends Entity {
 
     /** Fester Boden in der Nähe, damit niemand in die Leere absteigt. */
     @Nullable
-    private Vec3 findGround() {
+    private Vec3 findGround(Vec3 near) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         Vec3 best = null;
         double nearest = Double.MAX_VALUE;
         for (int x = -7; x <= 7; x++) {
             for (int z = -7; z <= 7; z++) {
                 for (int y = 4; y >= -12; y--) {
-                    pos.set(getX() + x, getY() + y, getZ() + z);
+                    pos.set(near.x + x, near.y + y, near.z + z);
                     if (level().getBlockState(pos).getCollisionShape(level(), pos).isEmpty()
                             || !level().getBlockState(pos.above()).getCollisionShape(level(), pos.above()).isEmpty()
                             || !level().getBlockState(pos.above(2)).getCollisionShape(level(), pos.above(2)).isEmpty()) {

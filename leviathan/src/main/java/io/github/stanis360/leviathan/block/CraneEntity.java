@@ -544,6 +544,7 @@ public final class CraneEntity extends MachineEntity {
         ItemHandlerHelper.giveItemToPlayer(player, PearlItem.of(Objects.requireNonNull(prey)));
         if (body != null) {
             server.sendParticles(ParticleTypes.END_ROD, body.getX(), body.getY(), body.getZ(), 80, 1.5, 0.8, 1.5, 0.12);
+            body.bringAshore();
             body.discard();
         }
         sound(server, worldPosition, SoundEvents.PLAYER_LEVELUP, 1, 0.7f);
