@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "zeitriss:item/loop_spool_band",
+    "layer1": "zeitriss:item/loop_spool_ends"
+  }
+}

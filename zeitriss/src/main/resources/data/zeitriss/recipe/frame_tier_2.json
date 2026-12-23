@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IRI",
+    "SXS",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "X": {
+      "item": "zeitriss:relic_ember"
+    }
+  },
+  "result": {
+    "id": "zeitriss:frame_tier_2",
+    "count": 1
+  }
+}

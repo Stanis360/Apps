@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:rift_crystal"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.collapse"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.collapse.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:root"
+}

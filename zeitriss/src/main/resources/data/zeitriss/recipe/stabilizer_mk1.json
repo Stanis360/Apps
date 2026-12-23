@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    " K ",
+    "CCC"
+  ],
+  "key": {
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "K": {
+      "tag": "c:ingots/copper"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "result": {
+    "id": "zeitriss:stabilizer_mk1",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "zeitriss:block/anchor"
+    },
+    "facing=east": {
+      "model": "zeitriss:block/anchor",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "zeitriss:block/anchor",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "zeitriss:block/anchor",
+      "y": 270
+    }
+  }
+}

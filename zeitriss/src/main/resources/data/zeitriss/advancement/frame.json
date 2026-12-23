@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:frame_tier_2"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.frame"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.frame.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:relic"
+}
