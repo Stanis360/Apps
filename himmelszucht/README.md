@@ -41,6 +41,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
+| Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
 | Schöner wohnen im Nichts | freiwillig: Wegsteine, Magnet, Küche, Möbel, Verzauberungen | 24 |
 
 Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem Kapitel eines.

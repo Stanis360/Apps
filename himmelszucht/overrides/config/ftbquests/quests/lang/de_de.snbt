@@ -47,6 +47,10 @@
 		"Zerlegen, entzaubern und erneuern, alles freiwillig"
 	]
 	"chapter.4DDD9065098243E5.title": "Die Insel unter der Insel"
+	"chapter.5837E29B109F8EA9.chapter_subtitle": [
+		"Albträume fangen, besiegen oder zähmen, alles freiwillig"
+	]
+	"chapter.5837E29B109F8EA9.title": "Was nachts im Netz zappelt"
 	"chapter.67921D0F3D74B24B.chapter_subtitle": [
 		"Schatten statt Mobfarmen, und der erste Netherstern"
 	]
@@ -106,6 +110,11 @@
 		"Der Steuermann fängt, verschmilzt und zerlegt von allein. Du musst nur noch vorbeischauen, wenn dir danach ist."
 	]
 	"quest.01CA4DBE06226D7D.title": "Er macht das schon"
+	"quest.01ECFCCE7D2E0579.quest_desc": [
+		"Leg eine Angst ins Netz und schlaf. Kohle weckt die Dunkelheit, Seetang die Tiefsee."
+		"Das geht auch am Tag, dann vergeht dabei keine Zeit."
+	]
+	"quest.01ECFCCE7D2E0579.title": "Schlaf gut"
 	"quest.021EEE1F9AEF8D9B.quest_desc": [
 		"Mit einem Kraftwerk arbeiten die Leute viermal so schnell. Ein Flux-Punkt an der Kuppel reicht als Anschluss."
 	]
@@ -132,6 +141,11 @@
 		"Antiker Schrott steckt ab Stufe 4 in jedem Rohstoff-Weg. Endinseln bringen Enderperlen, Chorusfrüchte und Shulkerschalen."
 	]
 	"quest.0305BE1E03B04EA1.title": "Bis ans Ende"
+	"quest.038971045B40642B.quest_desc": [
+		"Klick den Albtraum an und schlag die Schatten zurück, die er wirft. Jeder Treffer zählt gleich, auch mit leerer Hand."
+		"Ist er erschöpft, löst ein Linksklick ihn in Traumsplitter auf. Ein Rechtsklick zähmt ihn."
+	]
+	"quest.038971045B40642B.title": "Gar nicht so schlimm"
 	"quest.039E190A02DE26E5.quest_desc": [
 		"Fünf Relikte, eines aus jeder Epoche ab der Eiszeit, dazu Zeitsplitter. Du wirst also noch einmal überall vorbeischauen."
 	]
@@ -421,6 +435,10 @@
 		"Das Loch liefert mehr, als eine 64k-Zelle fasst. MEGA Cells macht dort weiter, wo AE2 aufhört."
 	]
 	"quest.14FEA51FDA236BAB.title": "Eine Million Bytes"
+	"quest.153D3691AD77CBE3.quest_desc": [
+		"Besiege einen Albtraum aus drei Ängsten auf Tiefe 100. Danach schläfst du wie ein Stein."
+	]
+	"quest.153D3691AD77CBE3.title": "Am Grund der Nacht"
 	"quest.15B8DEC2B1647CC3.quest_desc": [
 		"Im Menü des Liegeplatzes steht ein Knopf, der &bReiten&r heißt. Mehr muss man dazu nicht sagen."
 	]
@@ -513,6 +531,11 @@
 		"Deutlich schneller. Ersetze die alten Laser nach und nach, sie stecken im Rezept."
 	]
 	"quest.193F9EC140785D31.title": "Bohrlaser Mk2"
+	"quest.19761906D85C68E5.quest_desc": [
+		"Jeder Teddybär im Traumfänger gibt dir einen Mut mehr. Drei passen hinein."
+		"Die Splitter kommen aus Hunger und Stille. Das weckst du mit verrottetem Fleisch und weißer Wolle."
+	]
+	"quest.19761906D85C68E5.title": "Halt mich fest"
 	"quest.198727BDB9603AF3.quest_desc": [
 		"Der Riss wird größer und bringt doppelt so viel. Ab jetzt liegen &bDiamant, Osmium und Uran&r in der Tiefe."
 	]
@@ -665,6 +688,11 @@
 	]
 	"quest.22F6FAB6110116C7.quest_subtitle": "Züchte ein Gewitter und fang seine Blitze"
 	"quest.22F6FAB6110116C7.title": "Sturmzucht"
+	"quest.231A60BD91F17253.quest_desc": [
+		"Setz den gezähmten Albtraum auf ein Kuschelkissen, am besten auf einer Kiste. Er arbeitet sofort."
+		"Was er kann, hängt von seiner Angst ab: Hunger erntet Felder, Feuer heizt Öfen, Dunkelheit hält Monster fern."
+	]
+	"quest.231A60BD91F17253.title": "Kuscheltier"
 	"quest.231B7B05A8118C5B.quest_desc": [
 		"Gold und Glut ergeben Lohen, Frost und Kristall ergeben Diamant."
 	]
@@ -748,6 +776,10 @@
 		"Deine erste Kette reicht dafür schon. Kupfer und Gold trägt der &bKupferbuckel&r, Redstone die &bRotglocke&r."
 	]
 	"quest.27481D83F2075805.title": "Der tiefe Himmel"
+	"quest.27DC715388D67A83.quest_desc": [
+		"Besiege einen Albtraum ab Tiefe 50. Drei Teddybären schaden dabei nicht."
+	]
+	"quest.27DC715388D67A83.title": "Tief geträumt"
 	"quest.27E35471207E2079.quest_desc": [
 		"Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte verdoppelt den Ertrag."
 	]
@@ -927,6 +959,11 @@
 		"Sand in den Ofen. Glas steckt später in fast jeder Maschine."
 	]
 	"quest.3403D37ECB57ADD9.title": "Durchblick"
+	"quest.344355D2FBC901AF.quest_desc": [
+		"Besiegst du eine Angst ab Tiefe 10, bleibt dir eine &bGabe&r für immer. Aus Dunkelheit wird Nachtsicht, aus Hunger nie wieder Hunger."
+		"Im Menü des Traumfängers schaltest du jede Gabe an und aus."
+	]
+	"quest.344355D2FBC901AF.title": "Angst überwunden"
 	"quest.344EBADBB91DF847.quest_desc": [
 		"Bringt Samen, Setzlinge, Ton und Schleim und füttert nebenbei den Planeten."
 	]
@@ -1084,6 +1121,10 @@
 		"Fehlt der Brennstoff, heizt der Kessel mit seinem eigenen Strom weiter."
 	]
 	"quest.3D539C15F5058599.title": "Heizt sich selbst"
+	"quest.3DCA4CD479CACB03.quest_desc": [
+		"Aus Splittern werden Ziegel, Glas, Wolken und Lichter in sechs Farben. Auf Wolken landest du weich."
+	]
+	"quest.3DCA4CD479CACB03.title": "Bauen mit Träumen"
 	"quest.3E5C158A1100EF21.quest_desc": [
 		"Kein Brennstoff, kein Nachlegen. Stell ihn neben die Anreicherungskammer."
 	]
@@ -1204,6 +1245,10 @@
 		"Bis zu fünf verschiedene Speisen machen die Stadt glücklicher. Diese fünf wachsen alle auf deinem Feld."
 	]
 	"quest.464F121FF140EA4D.title": "Fünf Gerichte"
+	"quest.46954FA05E0D5175.quest_desc": [
+		"Ein gezähmter Albtraum aus Höhe trägt Sachen in eine andere Kiste. Klick mit dem Faden erst die Zielkiste an, dann das Kissen."
+	]
+	"quest.46954FA05E0D5175.title": "Der Träger"
 	"quest.46DCDD7257478279.quest_desc": [
 		"Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zur Nachbarinsel hat ihre Zeit hinter sich."
 	]
@@ -1283,6 +1328,10 @@
 		"Entscheiden musst du dich nicht für immer. Ein zweiter Weg geht jederzeit."
 	]
 	"quest.4B5EE76E8E4F7343.title": "Woher kommt das Erz?"
+	"quest.4BA0323BA564C225.quest_desc": [
+		"Mit diesem Netz träumst du bis Tiefe 12. Es braucht Splitter aus vier Ängsten: Dunkelheit, Tiefsee, Feuer und Hunger."
+	]
+	"quest.4BA0323BA564C225.title": "Silberne Fäden"
 	"quest.4BA806095CBE5031.quest_desc": [
 		"Die Stadt baut, das Netz merkt sich alles, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand."
 		"Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon."
@@ -1368,6 +1417,10 @@
 		"Das Herz der Küche. Schränke, die ihn berühren, gehören zur Küche, und er kocht direkt aus ihnen."
 	]
 	"quest.4F5948F287A4285B.title": "Der Küchentisch"
+	"quest.4FAF24218AE5452D.quest_desc": [
+		"Damit träumst du bis Tiefe 50. Dort sind zwölf Treffer nötig, und die Angriffe kommen schneller."
+	]
+	"quest.4FAF24218AE5452D.title": "Fäden aus Diamant"
 	"quest.4FB8AA2469BF0917.quest_desc": [
 		"Vier Wände, ein Dach und ein Bett. Der Rest ist Geschmackssache."
 	]
@@ -1657,6 +1710,10 @@
 		"&bGlutzeit&r: Quarz, Gold, Redstone, Schwefel, Glowstone, Magmablöcke"
 	]
 	"quest.64E84F00C15B4C4B.title": "Spickzettel: Frühe Zeiten"
+	"quest.651FB551EC6C959F.quest_desc": [
+		"Alle sechs Ängste überwunden: Du siehst im Dunkeln, atmest unter Wasser, badest in Lava, fällst weich, bleibst unbemerkt und wirst satt."
+	]
+	"quest.651FB551EC6C959F.title": "Furchtlos"
 	"quest.655564DA5D6789F5.quest_desc": [
 		"Rechtsklick öffnet das Menü, dort steht &bRiss öffnen&r. Aus der Grünzeit fliegen Kohle, Kupfer und Eisen herüber."
 		"Warte bis mindestens &bTiefe 25&r und drück auf &bErnte sichern&r, bevor die Unruhe 100 % erreicht. Erst dann gehört dir die Beute."
@@ -1667,6 +1724,13 @@
 		"Die sammeln sich im Klangherz. Ein Trichter darunter holt sie heraus."
 	]
 	"quest.6556A03968D8955B.title": "Sie wachsen"
+	"quest.6590BE7426A2E787.quest_desc": [
+		"{image:himmelszucht:textures/bild/albtraum.png width:192 height:108 align:center}"
+		""
+		"Stell den Traumfänger höchstens acht Blöcke neben dein Bett. Vor ihm braucht es etwas freien Boden, dort wird gekämpft."
+		"Rüstung und Waffen zählen hier nicht. Du verlierst nie Leben, nur Mut."
+	]
+	"quest.6590BE7426A2E787.title": "Gute Nacht"
 	"quest.65D10D2C0579B24D.quest_desc": [
 		"21 Arten gibt es. Die Fangkarte zeigt, welche dir noch fehlt."
 	]
@@ -1715,6 +1779,10 @@
 		"Rechtsklick auf den Laser setzt die Linse ein. Drei passen hinein, jede wirkt wie eine Stufe Glück."
 	]
 	"quest.68B524D7664FA5D9.title": "Glück im Strahl"
+	"quest.68B55603B9B950D9.quest_desc": [
+		"Leg einen gezähmten Albtraum in den Traumfänger. Alle zwei Minuten bringt er Splitter, ganz ohne Kampf."
+	]
+	"quest.68B55603B9B950D9.title": "Er passt auf dich auf"
 	"quest.690758419D849281.quest_desc": [
 		"Öffne den Kran, wähle auf der &bFangkarte&r eine Art und wirf aus. Beißt etwas an, klick schnell auf den Kran."
 		"Wer rechtzeitig anschlägt, bekommt 30 % mehr Erz. Auch wer zu langsam ist, zieht etwas hoch."
@@ -1837,6 +1905,10 @@
 		"Volle Kapsel in die Wiege, 50 Masse pro Sekunde dazu. Er liefert Erz, ohne dass du je wieder einen Laser ausrichten musst."
 	]
 	"quest.6EF56606B59F5635.title": "Die erste Umlaufbahn"
+	"quest.6F8C30000EB2F273.quest_desc": [
+		"Tiefe 25 und zwei Ängste zugleich. Gemischte Träume mischen auch ihre Angriffe, geben dafür mehr Beute."
+	]
+	"quest.6F8C30000EB2F273.title": "Goldene Fäden"
 	"quest.6FB2BC7B2215CD3B.quest_desc": [
 		"Zwölf von 24 Klängen. Im Klangbuch steht zu jedem ein Hinweis, manche sind fies."
 	]
@@ -2016,6 +2088,10 @@
 		"Viermal so viel Erz pro Schuss. Die alten Türme stecken im Rezept."
 	]
 	"quest.7BE8E9E2AEF73E29.title": "Größere Harpunen"
+	"quest.7C5A313BFF4BC785.quest_desc": [
+		"Drei Ängste auf einmal, bis Tiefe 100. Antiker Schrott für das Netherit steckt ab Stufe 4 in jedem Rohstoff-Weg."
+	]
+	"quest.7C5A313BFF4BC785.title": "Mondnetz"
 	"quest.7C61C3CD083CF28D.quest_desc": [
 		"Klick mit einer Stern- oder Morgenrotfrucht auf den Planeten-Anker. Er bringt danach für immer 3 % mehr Erz, bis zu zehnmal."
 	]
@@ -2024,6 +2100,11 @@
 		"Eine Fabrik ist eine Maschine mit mehreren Plätzen. Der Bausatz lässt sich auch direkt auf die stehende Maschine setzen."
 	]
 	"quest.7C70355CBC240951.title": "Drei auf einmal"
+	"quest.7C86D407BA2D8F93.quest_desc": [
+		"Ab Tiefe 20 bleibt von jedem Albtraum mindestens eine Perle übrig. Du brauchst sie für die beiden besten Netze."
+		"Wer lange wach bleibt, träumt heftiger und bekommt mehr Splitter."
+	]
+	"quest.7C86D407BA2D8F93.title": "Was unten liegt"
 	"quest.7D08481504232F53.quest_desc": [
 		"Sie stecken in gefangenen Lavabomben und liegen danach im Schlotkern. Ohne sie wird der Berg nie größer."
 	]
@@ -2085,6 +2166,7 @@
 	"task.06E71F3DAAA69017.title": "Verstanden"
 	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
 	"task.09797A17F763D25D.title": "Meine Stadt ist eine Metropole"
+	"task.0BDF9990E8027ACB.title": "Ein Albtraum hält Nachtwache"
 	"task.0D93A8F21E37A8A7.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.0F3F03E85EBD57EB.title": "Mein Haus ist fertig"
 	"task.10E2F7EBC61430BB.title": "Kommt aus dem Kapitel deines Wegs"
