@@ -76,13 +76,25 @@ public final class KettleBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Dampf steigt auf, solange der Sturm noch keinen Rüssel hat. */
+    /** Dampf steigt auf, solange der Sturm noch keinen Rüssel hat. Danach wirbelt der Rüssel Staub um den Kessel. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (level.getBlockEntity(pos) instanceof KettleBlockEntity kettle && kettle.size() > 0 && kettle.stage() < 3) {
-            for (int i = 0; i < 3; i++) {
-                level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 0.9,
-                        pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0, 0.09, 0);
+        if (!(level.getBlockEntity(pos) instanceof KettleBlockEntity kettle) || kettle.size() <= 0) {
+            return;
+        }
+        double x = pos.getX() + 0.5;
+        double z = pos.getZ() + 0.5;
+        level.addParticle(ParticleTypes.BUBBLE_POP, x + (random.nextDouble() - 0.5) * 0.6, pos.getY() + 0.85,
+                z + (random.nextDouble() - 0.5) * 0.6, 0, 0.02, 0);
+        for (int i = 0; i < 3; i++) {
+            if (kettle.stage() < 3) {
+                level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, x + (random.nextDouble() - 0.5) * 0.4, pos.getY() + 0.9,
+                        z + (random.nextDouble() - 0.5) * 0.4, 0, 0.09, 0);
+            } else {
+                double angle = random.nextDouble() * Math.PI * 2;
+                double radius = 0.9 + random.nextDouble() * 1.2;
+                level.addParticle(ParticleTypes.POOF, x + Math.cos(angle) * radius, pos.getY() + 0.1, z + Math.sin(angle) * radius,
+                        -Math.sin(angle) * 0.12, 0.03, Math.cos(angle) * 0.12);
             }
         }
     }

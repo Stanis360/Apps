@@ -1,5 +1,10 @@
 package io.github.stanis360.sturmzucht.client;
 
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
+import io.github.stanis360.sturmzucht.Sturmzucht;
 import io.github.stanis360.sturmzucht.block.KettleBlockEntity;
 import io.github.stanis360.sturmzucht.logic.StormMath;
 import io.github.stanis360.sturmzucht.menu.KettleMenu;
@@ -11,18 +16,26 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.phys.Vec3;
 
 /** Das Menü ist komplett gezeichnet statt aus einer Textur, darum lässt es sich leicht umbauen. */
 public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
-    private static final int BACKGROUND = 0xFF172131;
-    private static final int PANEL = 0xFF0F1724;
-    private static final int BORDER = 0xFFD0764C;
-    private static final int SLOT = 0xFF0C121C;
-    private static final int SLOT_EDGE = 0xFF45566F;
+    private static final int OUTLINE = 0xFF10131C;
+    private static final int COPPER_LIGHT = 0xFFE89A66;
+    private static final int COPPER = 0xFFCF7549;
+    private static final int COPPER_DARK = 0xFF7A3A33;
+    private static final int BACKGROUND_TOP = 0xFF22304A;
+    private static final int BACKGROUND_BOTTOM = 0xFF141C2C;
+    private static final int PANEL = 0xFF0E1523;
+    private static final int EDGE_DARK = 0xFF090D16;
+    private static final int EDGE_LIGHT = 0xFF41516E;
     private static final int TEXT = 0xFFE9EFF7;
     private static final int MUTED = 0xFFA3B4C9;
     private static final int YELLOW = 0xFFFFD65C;
@@ -34,6 +47,12 @@ public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
     private static final int BAR_X = 78;
     private static final int BAR_WIDTH = 125;
     private static final int PANEL_Y = 105;
+    /** Blasse Bilder in leeren Plätzen, in der Reihenfolge der Plätze. */
+    private static final ResourceLocation[] GHOSTS = {vanilla("water_bucket"), vanilla("coal"), vanilla("redstone"), own("heart_tier_2"),
+            own("power_upgrade"), own("speed_upgrade"), own("saving_upgrade"), own("heating_coil")};
+    /** Pixel pro Block und Höhe der Wolke im kleinen Bild, je Sturmstufe. */
+    private static final float[] SCENE_SCALE = {3.6f, 3.6f, 2.8f, 2.05f, 1.5f, 1.3f};
+    private static final float[] SCENE_HEIGHT = {8, 8, 9, 14, 17, 14};
     private static final String[] SLOT_HINTS = {"water", "fuel", "dust", "heart", "power", "speed", "saving", "coil"};
     private static final Set<KettleBlockEntity.Status> FINE = EnumSet.of(KettleBlockEntity.Status.GROWING,
             KettleBlockEntity.Status.STABLE, KettleBlockEntity.Status.FULL);
@@ -47,25 +66,52 @@ public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
         imageHeight = KettleMenu.HEIGHT;
     }
 
+    private static ResourceLocation vanilla(String item) {
+        return ResourceLocation.withDefaultNamespace("textures/item/" + item + ".png");
+    }
+
+    private static ResourceLocation own(String item) {
+        return Sturmzucht.id("textures/item/" + item + ".png");
+    }
+
     @Override
     protected void init() {
         super.init();
-        addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, "water", kettle.waterSetting(), KettleMenu::waterButton));
-        addRenderableWidget(new SettingSlider(leftPos + 108, topPos + 85, "heat", kettle.heatSetting(), KettleMenu::heatButton));
+        addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, "water", 0xFF6DB4F5, 0xFF2F66B8, kettle.waterSetting(), KettleMenu::waterButton));
+        addRenderableWidget(new SettingSlider(leftPos + 108, topPos + 85, "heat", 0xFFFFA45C, 0xFFC2452A, kettle.heatSetting(), KettleMenu::heatButton));
     }
 
     private final class SettingSlider extends AbstractSliderButton {
         private final String key;
+        private final int light;
+        private final int dark;
         private final IntUnaryOperator button;
         private int sent;
 
-        SettingSlider(int x, int y, String key, int start, IntUnaryOperator button) {
+        SettingSlider(int x, int y, String key, int light, int dark, int start, IntUnaryOperator button) {
             super(x, y, 95, 16, Component.empty(), start / (double) StormMath.MAX_SETTING);
             this.key = key;
+            this.light = light;
+            this.dark = dark;
             this.button = button;
             this.sent = start;
             setTooltip(Tooltip.create(Component.translatable("gui.sturmzucht." + key + ".hint")));
             updateMessage();
+        }
+
+        @Override
+        public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            int x = getX();
+            int y = getY();
+            inset(g, x, y, width, height, PANEL);
+            int handle = x + 1 + (int) (value * (width - 8));
+            g.fillGradient(x + 1, y + 1, handle, y + height - 1, light, dark);
+            g.fill(x + 1, y + 1, handle, y + 2, 0x50FFFFFF);
+            g.fill(handle, y, handle + 6, y + height, OUTLINE);
+            boolean active = isHoveredOrFocused();
+            g.fillGradient(handle + 1, y + 1, handle + 5, y + height - 1, active ? 0xFFFFE0C0 : COPPER_LIGHT, active ? COPPER_LIGHT : COPPER_DARK);
+            g.fill(handle + 2, y + 5, handle + 4, y + height - 5, OUTLINE);
+            g.drawCenteredString(font, getMessage(), x + width / 2, y + 4, TEXT);
         }
 
         private int setting() {
@@ -97,27 +143,34 @@ public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
-        g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, BORDER);
-        g.fill(leftPos + 1, topPos + 1, leftPos + imageWidth - 1, topPos + imageHeight - 1, BACKGROUND);
+        frame(g, leftPos, topPos, imageWidth, imageHeight);
         for (Slot slot : menu.slots) {
             int x = leftPos + slot.x;
             int y = topPos + slot.y;
-            g.fill(x - 1, y - 1, x + 17, y + 17, SLOT_EDGE);
-            g.fill(x, y, x + 16, y + 16, SLOT);
+            inset(g, x - 1, y - 1, 18, 18, PANEL);
+            if (slot.index < GHOSTS.length) {
+                g.fill(x - 1, y + 17, x + 17, y + 18, slot.index < KettleBlockEntity.FIRST_UPGRADE_SLOT ? COPPER : GOOD);
+                if (!slot.hasItem()) {
+                    RenderSystem.enableBlend();
+                    g.setColor(1, 1, 1, 0.22f);
+                    g.blit(GHOSTS[slot.index], x, y, 0, 0, 16, 16, 16, 16);
+                    g.setColor(1, 1, 1, 1);
+                }
+            }
         }
-        renderStorm(g, leftPos + PICTURE_X, topPos + PICTURE_Y);
+        renderStorm(g, leftPos + PICTURE_X, topPos + PICTURE_Y, partialTick);
         bar(g, 20, Component.translatable("gui.sturmzucht.tank", number(kettle.water()), number(kettle.waterCapacity())),
-                kettle.water() / (double) kettle.waterCapacity(), 0xFF4A90E2);
+                kettle.water() / (double) kettle.waterCapacity(), 0xFF7CC0FF, 0xFF2F66B8);
         bar(g, 38, Component.translatable("gui.sturmzucht.warmth", number(kettle.warmth()), number(kettle.warmthCapacity())),
-                kettle.warmth() / (double) kettle.warmthCapacity(), 0xFFFF7A3C);
+                kettle.warmth() / (double) kettle.warmthCapacity(), 0xFFFFB46A, 0xFFC2452A);
         bar(g, 56, Component.translatable("gui.sturmzucht.energy", number(kettle.energy()), number(kettle.energyCapacity())),
-                kettle.energy() / (double) kettle.energyCapacity(), YELLOW);
+                kettle.energy() / (double) kettle.energyCapacity(), 0xFFFFF0A8, 0xFFD6942A);
         g.drawString(font, Component.translatable("gui.sturmzucht.status." + kettle.status().name().toLowerCase(Locale.ROOT)),
                 leftPos + BAR_X, topPos + 74, FINE.contains(kettle.status()) ? GOOD : WARN, false);
 
         int x = leftPos + 9;
         int y = topPos + PANEL_Y;
-        g.fill(x, y, x + 194, y + 26, PANEL);
+        inset(g, x, y, 194, 26, PANEL);
         g.drawString(font, Component.translatable("gui.sturmzucht.output", number(kettle.output())), x + 5, y + 4, YELLOW, false);
         g.drawString(font, Component.translatable("gui.sturmzucht.dust." + kettle.dust()), x + 5, y + 15, MUTED, false);
         right(g, Component.translatable("gui.sturmzucht.caught", kettle.caughtPercent()), x + 189, y + 4,
@@ -129,75 +182,87 @@ public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
         g.drawString(font, text, x - font.width(text), y, color, false);
     }
 
-    private void bar(GuiGraphics g, int y, Component label, double fraction, int color) {
+    /** Kupferrahmen mit Fase und Nieten in den Ecken. */
+    private static void frame(GuiGraphics g, int x, int y, int w, int h) {
+        g.fill(x, y, x + w, y + h, OUTLINE);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, COPPER_DARK);
+        g.fill(x + 1, y + 1, x + w - 2, y + h - 2, COPPER_LIGHT);
+        g.fill(x + 2, y + 2, x + w - 2, y + h - 2, COPPER);
+        g.fill(x + 3, y + 3, x + w - 3, y + h - 3, OUTLINE);
+        g.fillGradient(x + 4, y + 4, x + w - 4, y + h - 4, BACKGROUND_TOP, BACKGROUND_BOTTOM);
+        for (int i = 0; i < 4; i++) {
+            int cx = i % 2 == 0 ? x : x + w - 5;
+            int cy = i < 2 ? y : y + h - 5;
+            g.fill(cx, cy, cx + 5, cy + 5, OUTLINE);
+            g.fill(cx + 1, cy + 1, cx + 4, cy + 4, COPPER);
+            g.fill(cx + 1, cy + 1, cx + 3, cy + 3, COPPER_LIGHT);
+        }
+    }
+
+    private static void inset(GuiGraphics g, int x, int y, int w, int h, int fill) {
+        g.fill(x, y, x + w, y + h, EDGE_LIGHT);
+        g.fill(x, y, x + w - 1, y + h - 1, EDGE_DARK);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
+    }
+
+    private void bar(GuiGraphics g, int y, Component label, double fraction, int light, int dark) {
         int x = leftPos + BAR_X;
         g.drawString(font, label, x, topPos + y, TEXT, false);
-        int top = topPos + y + 10;
-        g.fill(x, top, x + BAR_WIDTH, top + 4, SLOT);
-        g.fill(x, top, x + (int) (BAR_WIDTH * Mth.clamp(fraction, 0, 1)), top + 4, color);
+        int top = topPos + y + 9;
+        inset(g, x, top, BAR_WIDTH, 7, PANEL);
+        int filled = (int) ((BAR_WIDTH - 2) * Mth.clamp(fraction, 0, 1));
+        g.fillGradient(x + 1, top + 1, x + 1 + filled, top + 6, light, dark);
+        g.fill(x + 1, top + 1, x + 1 + filled, top + 2, 0x60FFFFFF);
+        for (int i = 1; i < 4; i++) {
+            g.fill(x + BAR_WIDTH * i / 4, top + 1, x + BAR_WIDTH * i / 4 + 1, top + 6, 0x50000000);
+        }
     }
 
-    /** Kleines Pixelbild vom Sturm, das mit dem echten mitwächst. */
-    private void renderStorm(GuiGraphics g, int x0, int y0) {
-        for (int row = 0; row < PICTURE_SIZE; row += 3) {
-            float f = Math.abs(row - 38) / 38f;
-            g.fill(x0, y0 + row, x0 + PICTURE_SIZE, y0 + row + 3, mix(0xB87A52, 0x18222F, Math.min(1, f * 1.6f)));
+    /** Der echte Sturm im Kleinen, er wächst und dreht sich wie der am Himmel. */
+    private void renderStorm(GuiGraphics g, int x, int y, float partialTick) {
+        int end = PICTURE_SIZE;
+        inset(g, x - 1, y - 1, end + 2, end + 2, PANEL);
+        g.fillGradient(x, y, x + end, y + 38, 0xFF1A2448, 0xFF6B5A8C);
+        g.fillGradient(x, y + 38, x + end, y + end, 0xFF6B5A8C, 0xFFF0A070);
+        for (int i = 0; i < 9; i++) {
+            g.fill(x + i * 23 % 57 + 1, y + i * 11 % 26 + 2, x + i * 23 % 57 + 2, y + i * 11 % 26 + 3, i % 3 == 0 ? 0xFFFFFFFF : 0x90C8D4FF);
         }
-        g.fill(x0 + 12, y0 + 54, x0 + 48, y0 + 57, 0xFF6AA844);
-        g.fill(x0 + 18, y0 + 57, x0 + 42, y0 + 60, 0xFF86603F);
-        g.fill(x0 + 27, y0 + 51, x0 + 33, y0 + 54, BORDER);
-        g.fill(x0 + 15, y0 + 45, x0 + 18, y0 + 54, BORDER);
-        g.fill(x0 + 42, y0 + 45, x0 + 45, y0 + 54, BORDER);
-        double size = kettle.size();
         int stage = kettle.stage();
-        if (stage == 0) {
-            return;
-        }
-        long time = kettle.getLevel() == null ? 0 : kettle.getLevel().getGameTime();
-        if (stage >= 3) {
-            for (int row = 0; row < 9; row++) {
-                int half = 1 + (8 - row) * (8 - row) / 12;
-                int shift = (int) Math.round(Math.sin(time * 0.2 + row) * 0.7);
-                pixels(g, x0, y0, 10 + shift - half, 8 + row, half * 2, (row + time / 3) % 3 == 0 ? 0xFF9A9EFF : 0xFF8D99AB);
+        float time = (kettle.getLevel() == null ? 0 : kettle.getLevel().getGameTime() % 24000) + partialTick;
+        double inStage = Math.max(0, kettle.size() / StormMath.SIZE_PER_STAGE - (stage - 1));
+        float scale = (float) (stage <= 1 ? 0.35 + 0.65 * inStage : 0.75 + 0.25 * inStage);
+        PoseStack pose = g.pose();
+        g.enableScissor(x, y, x + end, y + end);
+        pose.pushPose();
+        pose.translate(x + end / 2f, y + end - 11, 150);
+        pose.scale(SCENE_SCALE[stage], -SCENE_SCALE[stage], SCENE_SCALE[stage]);
+        Lighting.setupForEntityInInventory();
+        MultiBufferSource.BufferSource buffers = g.bufferSource();
+        pose.pushPose();
+        pose.mulPose(Axis.XP.rotationDegrees(14));
+        pose.mulPose(Axis.YP.rotationDegrees(20));
+        StormMesh.ISLAND.draw(pose.last(), buffers, LightTexture.FULL_BRIGHT);
+        if (stage > 0) {
+            // Die Insel sieht man leicht von oben, den Sturm leicht von unten, so wie man vor ihm steht.
+            pose.pushPose();
+            pose.mulPose(Axis.YP.rotationDegrees(-20));
+            pose.mulPose(Axis.XP.rotationDegrees(-26));
+            pose.translate(-0.5, 0, -0.5);
+            StormRenderer.storm(pose, buffers, stage, scale, SCENE_HEIGHT[stage], time, LightTexture.FULL_BRIGHT);
+            pose.popPose();
+            float age = time % 22;
+            if (age < 6 && kettle.size() >= StormMath.MIN_STRIKE_SIZE && kettle.mastCount() > 0) {
+                long strike = (long) (time / 22);
+                int[] mast = StormMesh.MENU_MASTS[(int) (strike % StormMesh.MENU_MASTS.length)];
+                StormRenderer.menuBolt(pose, buffers, new Vec3(mast[0] * 0.4, SCENE_HEIGHT[stage], mast[1] * 0.4),
+                        new Vec3(mast[0], 2.5, mast[1]), strike, 1 - age / 6);
             }
         }
-        if (stage == StormMath.MAX_TIER) {
-            // Drei Scheiben, oben am breitesten, dazwischen der leuchtende Kern.
-            pixels(g, x0, y0, 9, 0, 2, 0xFFF2FDFF);
-            for (int disc = 0; disc < 3; disc++) {
-                int half = 9 - disc * 2;
-                int row = 1 + disc * 3;
-                pixels(g, x0, y0, 10 - half, row, half * 2, 0xFF8D99AB);
-                pixels(g, x0, y0, 11 - half, row + 1, half * 2 - 2, 0xFF3A4157);
-                pixels(g, x0, y0, 10 - half + (int) ((time / 4 + disc * 5) % (half * 2 - 1)), row + 1, 2, 0xFF86DEFF);
-                pixels(g, x0, y0, 9, row + 2, 2, 0xFFF2FDFF);
-            }
-        } else {
-            int half = (int) Math.round(1.5 + size / 80 * 7.5);
-            int top = Math.max(1, 6 - stage);
-            for (int row = top; row <= 8; row++) {
-                int cut = row == top ? half / 2 : row == 8 ? half / 3 : 0;
-                pixels(g, x0, y0, 10 - half + cut, row, (half - cut) * 2, row == 8 ? 0xFF565F77 : row <= top + 1 ? 0xFFEEF2F6 : 0xFF8D99AB);
-            }
-        }
-        if (time % 14 < 3 && size >= StormMath.MIN_STRIKE_SIZE && kettle.mastCount() > 0) {
-            int column = time % 28 < 14 ? 5 : 14;
-            for (int row = 9; row < 15; row++) {
-                pixels(g, x0, y0, column + (row & 1), row, 1, 0xFFFFFFFF);
-            }
-        }
-    }
-
-    private static void pixels(GuiGraphics g, int x0, int y0, int column, int row, int width, int color) {
-        g.fill(x0 + column * 3, y0 + row * 3, x0 + (column + width) * 3, y0 + row * 3 + 3, color);
-    }
-
-    private static int mix(int a, int b, float t) {
-        int result = 0xFF000000;
-        for (int shift = 0; shift <= 16; shift += 8) {
-            result |= (int) Mth.lerp(t, (a >> shift) & 255, (b >> shift) & 255) << shift;
-        }
-        return result;
+        pose.popPose();
+        g.flush();
+        pose.popPose();
+        Lighting.setupFor3DItems();
+        g.disableScissor();
     }
 
     private static String number(int value) {
@@ -212,7 +277,7 @@ public final class KettleScreen extends AbstractContainerScreen<KettleMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
-        g.drawString(font, title, 9, 7, 0xFFF0A27C, false);
+        g.drawString(font, title, 9, 7, 0xFFFFC998, true);
         Component stage = Component.translatable("gui.sturmzucht.stage." + kettle.stage(), (int) kettle.size());
         g.drawString(font, stage, imageWidth - 9 - font.width(stage), 7, MUTED, false);
     }

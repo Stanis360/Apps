@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,6 +27,8 @@ final class StormMesh {
     /** Halbe Breite der leuchtenden Adern unter den Scheiben in Blöcken. */
     private static final double VEIN_WIDTH = 0.8;
 
+    static final int[][] MENU_MASTS = {{5, 1}, {-5, 2}, {1, -5}};
+
     private static final StormMesh[] STAGES = {cloud(3, 3, 1, false), cloud(7, 6, 5, true), spiral(13, 6, 2, 0.42, 0, 3, false),
             spiral(19, 5, 3, 0.30, 4, 4, false), spiral(10, 3, 2, 0.45, 4, 5, true)};
 
@@ -33,12 +36,19 @@ final class StormMesh {
     static final Layer[] ETERNAL = {new Layer(spiral(15, 3, 3, -0.32, 4, 6, true), 6.5f, 0.6f), new Layer(spiral(21, 4, 4, 0.24, 5, 7, true), 13.5f, -0.35f),
             new Layer(core(), 0, 2.5f)};
 
+    /** Kleine Insel mit Kessel und Masten, nur für das Bild im Menü. */
+    static final StormMesh ISLAND = island();
+
     /** Höhe über der untersten Scheibe in Blöcken und Drehung in Grad pro Tick. */
     record Layer(StormMesh mesh, float y, float speed) {}
 
     private record Quad(int x, int y, int z, Direction side, int color, boolean glow) {}
 
-    private final Quad[] quads;
+    /** Helligkeit der Seiten unten, oben, Nord, Süd, West, Ost, wie das Spiel sie bei Wesen zeichnet. */
+    private static final float[] SIDE_SHADE = {0.4f, 1, 0.74f, 0.74f, 0.5f, 0.5f};
+
+    private final Quad[] solid;
+    private final Quad[] glowing;
     /** Unterkante der Wolke in Blöcken unter ihrer Mitte. */
     final float bottom;
     final float radius;
@@ -56,7 +66,8 @@ final class StormMesh {
                 }
             }
         }
-        quads = list.toArray(Quad[]::new);
+        solid = list.stream().filter(quad -> !quad.glow).toArray(Quad[]::new);
+        glowing = list.stream().filter(Quad::glow).toArray(Quad[]::new);
         bottom = -lowest;
         this.radius = radius;
     }
@@ -69,14 +80,30 @@ final class StormMesh {
         return STAGES[stage - 1];
     }
 
-    int quadCount() {
-        return quads.length;
+    void draw(PoseStack.Pose pose, MultiBufferSource buffers, int light) {
+        draw(solid, pose, buffers.getBuffer(StormRenderer.CLOUD), light);
+        if (glowing.length > 0) {
+            draw(glowing, pose, buffers.getBuffer(StormRenderer.EMISSIVE), LightTexture.FULL_BRIGHT);
+        }
     }
 
-    void draw(PoseStack.Pose pose, VertexConsumer out, int light) {
+    private static void draw(Quad[] quads, PoseStack.Pose pose, VertexConsumer out, int light) {
         for (Quad quad : quads) {
-            face(pose, out, quad.x - 0.5f, quad.y - 0.5f, quad.z - 0.5f, 1, quad.side, quad.color, quad.glow ? LightTexture.FULL_BRIGHT : light);
+            face(pose, out, quad.x - 0.5f, quad.y - 0.5f, quad.z - 0.5f, 1, quad.side, quad.glow ? shade(quad.color, quad.side) : quad.color, light);
         }
+    }
+
+    /** Ein Würfel, der von selbst leuchtet, für den Puffer {@link StormRenderer#EMISSIVE}. */
+    static void glowingCube(PoseStack.Pose pose, VertexConsumer out, float x, float y, float z, float size, int color) {
+        for (Direction side : Direction.values()) {
+            face(pose, out, x - size / 2, y - size / 2, z - size / 2, size, side, shade(color, side), LightTexture.FULL_BRIGHT);
+        }
+    }
+
+    /** Leuchtende Flächen beleuchtet das Spiel nicht, darum steckt der Schatten schon in der Farbe. */
+    private static int shade(int color, Direction side) {
+        float f = selfLit(color) ? 1 : SIDE_SHADE[side.ordinal()];
+        return (int) ((color >> 16 & 255) * f) << 16 | (int) ((color >> 8 & 255) * f) << 8 | (int) ((color & 255) * f);
     }
 
     static void cube(PoseStack.Pose pose, VertexConsumer out, float x, float y, float z, float size, int color, int light) {
@@ -100,14 +127,13 @@ final class StormMesh {
     }
 
     private static void quad(PoseStack.Pose pose, VertexConsumer out, Direction side, int color, int light, float... p) {
-        Direction normal = selfLit(color) ? Direction.UP : side;
         for (int i = 0; i < 4; i++) {
             out.addVertex(pose, p[i * 3], p[i * 3 + 1], p[i * 3 + 2])
                     .setColor(0xFF000000 | color)
                     .setUv(i < 2 ? 0 : 1, i == 0 || i == 3 ? 0 : 1)
                     .setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(light)
-                    .setNormal(pose, normal.getStepX(), normal.getStepY(), normal.getStepZ());
+                    .setNormal(pose, side.getStepX(), side.getStepY(), side.getStepZ());
         }
     }
 
@@ -179,6 +205,26 @@ final class StormMesh {
             }
         }
         return new StormMesh(voxels, radius);
+    }
+
+    private static StormMesh island() {
+        Map<BlockPos, Integer> voxels = new HashMap<>();
+        for (int x = -7; x <= 7; x++) {
+            for (int z = -7; z <= 7; z++) {
+                double q = Math.sqrt(x * x + z * z);
+                int depth = (int) Math.round(4.5 * (1 - q * q / 49));
+                for (int y = 0; q < 7.2 && y <= depth; y++) {
+                    voxels.put(new BlockPos(x, -1 - y, z), y == 0 ? ((x * 7 + z * 3) % 4 == 0 ? 0x5F9E45 : 0x74B553) : y == 1 ? 0x8A6242 : 0x6B6F78);
+                }
+            }
+        }
+        voxels.put(BlockPos.ZERO, 0xCF7549);
+        for (int[] mast : MENU_MASTS) {
+            voxels.put(new BlockPos(mast[0], 0, mast[1]), 0x4B5163);
+            voxels.put(new BlockPos(mast[0], 1, mast[1]), 0xCF7549);
+            voxels.put(new BlockPos(mast[0], 2, mast[1]), CORE_BLUE);
+        }
+        return new StormMesh(voxels, 7);
     }
 
     /** Leuchtende Säule durch die Augen aller Scheiben, oben mit einer Kugel. */
