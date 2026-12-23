@@ -85,3 +85,5 @@ Entschieden von Claude, Stanis kann alles ändern:
 - **Bodenbeläge:** Stahl, Beton, Warnstreifen, je Feld 1 Barren, beim Aufnehmen zurück. Reine Zierde, alles darf darauf stehen.
 - **Freie Sicht:** U blendet die Bedienung aus.
 - Zwei neue Meilensteine (5 und 25 Aufträge), zusammen 26.
+- **Leben auf der Karte:** ein Wartungsroboter je 7 Maschinen (höchstens 6) fährt zwischen den Gebäuden, Wolkenschatten ziehen über den Boden. Beides hat keinen Einfluss auf das Spiel. Krater von Meteoriten glühen und kühlen ab.
+- **Ohne Grafikkarte:** Der Boden wird einmal als Standbild gemalt, statt auf die einfache Fassung zurückzufallen. Dabei behoben: Auf langsamen Rechnern blieb das Spiel nach kurzer Zeit stehen.

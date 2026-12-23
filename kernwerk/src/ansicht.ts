@@ -6,7 +6,7 @@ import { maleErze } from './erzbilder';
 import { Gelaende } from './gelaende';
 import { FARBEN as C, TAU, aufBand, dampf, dot, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
 import { FIGUREN, bildname, maleDrohne } from './gebaeudebilder';
-import { DEKO_ARTEN, DEKO_FORMEN, hatDeko, hatHaus, maleBelag, maleDeko, maleHaus, maleKrater, maleNachtlicht, maleSchatten } from './bilder3d';
+import { DEKO_ARTEN, DEKO_FORMEN, hatDeko, hatHaus, maleBelag, maleDeko, maleHaus, maleKrater, maleKraterglut, maleNachtlicht, maleSchatten } from './bilder3d';
 import { Trupp } from './roboter';
 import { maleFunken, maleSchwaden } from './schwaden';
 import type { Stift } from './figuren';
@@ -230,6 +230,7 @@ export class Ansicht {
     if (!this.ruhig) this.wolkenschatten(x, ax, ay, bx, by, b.uhr);
     this.licht(x, haeuser);
     if (flug) this.meteorit(x, b.uhr);
+    else if (f.meteor) maleKraterglut(x, f.meteor.x + 0.5, f.meteor.y + 0.5, klemme(1 - (f.meteor.t - METEOR.flug) / 90) * (0.75 + 0.25 * Math.sin(b.uhr * 4)));
     this.marken(x, haeuser, b.uhr);
     if (b.netz) this.umkreise(x, b.vorschau.filter((v) => MASTEN.has(v.typ)));
     if (b.gewaehlt) this.rahmen(x, b.gewaehlt, '#fff');

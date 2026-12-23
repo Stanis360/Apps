@@ -42,7 +42,8 @@ Alle 200 Sekunden schlägt ein Meteorit ein. Ein Klick sammelt ihn ein. Jeder Pl
 - `src/forschung.ts`, `src/meilensteine.ts`: beide Bäume, alle Kosten und Wirkungen, Meilensteine
 - `src/karte.ts`, `src/fabrik.ts` (ein Planet), `src/reise.ts` (alle Planeten, Flug, Fracht, Boni, Sternentor), `src/speicher.ts`, `src/ziele.ts`: Regeln, ohne Browser testbar
 - `src/figuren.ts`, `src/gebaeudebilder.ts`, `src/teilebilder.ts`, `src/baumbilder.ts`, `src/bilder.ts`, `src/ansicht.ts`: Zeichnung
-- `src/glsl.ts`, `src/gelaende.ts`, `src/erzbilder.ts`: Böden, Flüsse, Planetenkugeln (WebGL 2) und Erze. Ohne Grafikkarte malt `bilder.ts` den Boden einfacher
+- `src/glsl.ts`, `src/gelaende.ts`, `src/erzbilder.ts`: Böden, Flüsse, Planetenkugeln (WebGL 2) und Erze. Ohne Grafikkarte wird der schöne Boden einmal als Standbild gemalt und dann nur verschoben; ohne WebGL 2 malt `bilder.ts` ihn einfacher
+- `src/roboter.ts`: Wartungsroboter, reine Zierde
 - `src/statistik.ts`, `src/statistikblick.ts`, `src/ton.ts`: Statistik und Töne (ohne Klangdateien)
 - `src/forschungsblick.ts`: Vollbild mit beiden Bäumen und den Meilensteinen
 - `src/sternenkarte.ts`: Vollbild mit Planeten und Sternentor
@@ -61,7 +62,7 @@ Nur nötig, wenn sich ein Modell in `render/` ändert. Braucht Python 3.11 mit `
 
 ```
 python render/rendern.py gebaeude schmelze     # ein Gebäude oder mehrere (Namen in render/modelle.py)
-python render/natur_rendern.py erz eis         # erz, deko, waren, band, tunnel, boden; zweites Wort filtert
+python render/natur_rendern.py erz eis         # erz, deko, waren, band, tunnel, boden, rover, meteor; zweites Wort filtert
 python render/himmel.py                        # Weltraum, Sternentor, Schiff
 python render/packen.py                        # alles in Bögen packen
 ```

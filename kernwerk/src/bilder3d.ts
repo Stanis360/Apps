@@ -158,6 +158,16 @@ export function maleBelag(x: Stift, art: Belag, a: number, b: number) {
   x.fillStyle = hell; x.fillRect(a + 0.03, b + 0.03, 0.94, 0.94);
 }
 
+/** Nur die Glut des Kraters, nach der Nacht gezeichnet, damit sie im Dunkeln leuchtet. */
+export function maleKraterglut(x: Stift, a: number, b: number, heiss: number) {
+  if (heiss < 0.01 || !hatNatur('meteor', 'meteor_1')) return;
+  x.save();
+  x.globalCompositeOperation = 'lighter';
+  x.globalAlpha *= heiss;
+  male(x, 'meteor', NATUR.meteor.meteor_1, dichte(x), a - 1.2, b - 1.2, 0.8);
+  x.restore();
+}
+
 /** Einschlagkrater, Mitte bei (a, b); heiss von 0 bis 1 blendet die Glut ein. */
 export function maleKrater(x: Stift, a: number, b: number, heiss: number): boolean {
   if (!hatNatur('meteor', 'meteor_1')) return false;
