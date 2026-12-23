@@ -84,10 +84,10 @@ export function dangerMult(danger: number): { hp: number; dmg: number; ore: numb
   return { hp: 1 + 0.25 * danger, dmg: 1 + 0.15 * danger, ore: 1 + 0.25 * danger };
 }
 
-/** Kristallerz am Ende des Einsatzes mit Gefahr und Reichen Adern. */
-export function bonusOre(ore: number, danger: number, bought: StarId[]): number {
+/** Kristallerz am Ende des Einsatzes mit Gefahr, Reichen Adern und einem weiteren Faktor (Wache Höhle). */
+export function bonusOre(ore: number, danger: number, bought: StarId[], extra = 1): number {
   // 1e-6: 10 × 1,2 × 1,25 soll nicht wegen Rundung auf 14 fallen
-  return Math.floor(ore * dangerMult(danger).ore * (bought.includes('reicheAdern') ? 1.2 : 1) + 1e-6);
+  return Math.floor(ore * dangerMult(danger).ore * (bought.includes('reicheAdern') ? 1.2 : 1) * extra + 1e-6);
 }
 
 /** Sternenkraft: Faktor auf jeden Schaden und auf das Startleben. */

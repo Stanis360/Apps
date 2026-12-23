@@ -4,7 +4,7 @@ import { audio } from '../audio';
 import { BALANCE, isFastMode, isTestMode, runLengthSec } from '../logic/balance';
 import { isFloor, nearestFloor, pickSpawnTile, TILE, type CaveMap, type TilePos } from '../logic/cave';
 import { generateCave, parseSeed } from '../logic/caveGen';
-import { BOSS_LAYER, enemyStats, frontArmorFactor, isBossKind, LAYER_IDS, LAYERS, type BossKind, type LayerId } from '../logic/layers';
+import { AWAKE, awakeMult, BOSS_LAYER, enemyStats, isAwakeUnlocked, frontArmorFactor, isBossKind, LAYER_IDS, LAYERS, type BossKind, type LayerId } from '../logic/layers';
 import { beamEnd, beamHits, canGrowPillar, pickPillarTiles } from '../logic/queen';
 import { BOSS_PATH_RADIUS, distanceField, segmentClear, shotClear, steerTarget } from '../logic/flowfield';
 import { bonusOre, dangerMult, isClassUnlocked, powerMult } from '../logic/prestige';
@@ -111,6 +111,7 @@ interface Carry {
   state: RunState;
   depth: number;
   danger: number;
+  awake: boolean;
   runId: number;
   secondChance: boolean;
   shield: number;
@@ -184,6 +185,8 @@ export class RunScene extends Phaser.Scene {
   runId = 0;
   /** Gefahrenstufe dieses Einsatzes und Schadensfaktor der Sternenkraft. */
   danger = 0;
+  /** Wache Höhle gewählt (nur Schicht 1). */
+  awake = false;
   private starPower = 1;
   /** Zweite Chance: noch übrig, und bis wann (Spielzeit) danach nichts trifft. */
   private secondChance = false;
@@ -211,7 +214,7 @@ export class RunScene extends Phaser.Scene {
   layer: LayerId = 1;
   seed = 0;
 
-  create(init?: { classId?: ClassId; layer?: LayerId; carry?: Carry }) {
+  create(init?: { classId?: ClassId; layer?: LayerId; awake?: boolean; carry?: Carry }) {
     const carry = init?.carry;
     const cls = init?.classId ?? 'soldat';
     this.classId = isClassUnlocked(host().prestige, cls) ? cls : 'soldat';
@@ -229,6 +232,7 @@ export class RunScene extends Phaser.Scene {
     const forced = test && asked !== 1 ? LAYER_IDS.find((l) => l === asked) ?? null : null;
     const wanted = forced ?? init?.layer ?? 1;
     this.layer = forced || isLayerUnlocked(host().progress, wanted) ? wanted : 1;
+    this.awake = carry?.awake ?? (!!init?.awake && this.layer === AWAKE.layer && isAwakeUnlocked(host().progress.bossesBeaten));
     this.ended = false;
     this.gems = [];
     this.bosses = [];
@@ -274,7 +278,7 @@ export class RunScene extends Phaser.Scene {
     const fixedSeed = test ? parseSeed(window.location.search) : null;
     this.seed = fixedSeed !== null ? fixedSeed + this.depth : Date.now() & 0x7fffffff;
     this.rng = createRng(this.seed ^ 0x5eed);
-    this.spawner = new Spawner(this.rng, this.runSec, this.layer, this.depth > 0 ? ENDLESS.waveFrom : 0, depthBosses(this.layer, this.depth));
+    this.spawner = new Spawner(this.rng, this.runSec, this.layer, this.depth > 0 ? ENDLESS.waveFrom : this.awake ? AWAKE.waveFrom : 0, depthBosses(this.layer, this.depth));
     this.map = generateCave(LAYERS[this.layer].cave, this.seed);
     const stats = carry?.state.stats ?? applySkills(baseStats(this.classId), this.classId, host().progress.bought[this.classId]);
     const gear = gearBonus(host().factory.tiers);
@@ -472,7 +476,7 @@ export class RunScene extends Phaser.Scene {
 
   /** Schadensfaktor der Gegner aus Schicht, Gefahr und Tiefe. */
   get enemyDmg(): number {
-    return LAYERS[this.layer].dmgMult * dangerMult(this.danger).dmg * depthMult(this.depth).dmg;
+    return LAYERS[this.layer].dmgMult * dangerMult(this.danger).dmg * depthMult(this.depth).dmg * awakeMult(this.awake).dmg;
   }
 
   pauseRun() {
@@ -884,7 +888,7 @@ export class RunScene extends Phaser.Scene {
     const r = ENEMY_RADIUS[kind];
     e.setCircle(r, e.width / 2 - r, e.height / 2 - r);
     e.kind = kind;
-    const es = enemyStats(kind, this.layer, this.danger, this.depth);
+    const es = enemyStats(kind, this.layer, this.danger, this.depth, this.awake);
     e.maxHp = e.hp = es.hp;
     e.speed = es.speed;
     e.contactDps = es.contactDps;
@@ -920,7 +924,7 @@ export class RunScene extends Phaser.Scene {
       const level = rageLevel(this.state.timeSec - b.bornAt, this.depth);
       if (level === b.rage) continue;
       b.rage = level;
-      const m = rageMult(level), es = enemyStats(b.kind, this.layer, this.danger, this.depth);
+      const m = rageMult(level), es = enemyStats(b.kind, this.layer, this.danger, this.depth, this.awake);
       b.rageDmg = m.dmg;
       b.contactDps = es.contactDps * m.dmg;
       b.speed = es.speed * m.speed;
@@ -1512,7 +1516,7 @@ export class RunScene extends Phaser.Scene {
 
   /** Beute, die beim Hochfahren jetzt sicher wäre. */
   get securedOre(): number {
-    return bonusOre(this.state.ore, this.danger, host().prestige.bought);
+    return bonusOre(this.state.ore, this.danger, host().prestige.bought, awakeMult(this.awake).ore);
   }
 
   /** Mit allem, was man hat, in die nächste Höhle. */
@@ -1522,7 +1526,7 @@ export class RunScene extends Phaser.Scene {
     audio.play('aufzug');
     this.scene.stop('hud');
     const carry: Carry = {
-      state: this.state, depth: this.depth + 1, danger: this.danger, runId: this.runId, secondChance: this.secondChance,
+      state: this.state, depth: this.depth + 1, danger: this.danger, awake: this.awake, runId: this.runId, secondChance: this.secondChance,
       shield: this.shield, veinsMined: this.veinsMined, newRecord: this.newRecord,
       bugs: this.pack?.count ?? 0, rescued: this.rescued,
     };

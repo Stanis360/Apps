@@ -53,7 +53,7 @@ try {
   check(r[2].includes('Glutwurm'), `Schicht 4 gesperrt, Hinweis nennt den Glutwurm (${r})`);
   await run(() => { window.__tk.unlockLayer(4); window.__game.scene.getScene('menu').scene.restart(); });
   await sleep(400);
-  for (let i = 0; i < 3; i++) await page.keyboard.press('s');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('s'); // mit der Wachen Höhle
   r = await menu();
   check(r[0] === 4 && r[1].includes('Magnethallen'), `Danach wählbar (${r[1]})`);
   await shot('magnet-menu');

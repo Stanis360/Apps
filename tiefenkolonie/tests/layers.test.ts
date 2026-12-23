@@ -1,4 +1,5 @@
-import { LAYERS, enemyStats, frontArmorFactor } from '../src/logic/layers';
+import { AWAKE, LAYERS, enemyStats, frontArmorFactor, isAwakeUnlocked } from '../src/logic/layers';
+import { Spawner } from '../src/logic/spawner';
 import { BALANCE } from '../src/logic/balance';
 
 test('Panzer: vorne halber Schaden, hinten voll, Grenze bei 60°', () => {
@@ -19,6 +20,21 @@ test('Gegnerwerte je Schicht', () => {
   expect(s2.speed).toBe(BALANCE.schwaermer.speed);
   expect(enemyStats('panzerkaefer', 1).hp).toBe(120);
   expect(enemyStats('koenigin', 2).hp).toBe(9000);
+});
+
+test('Wache Höhle: 1,5-faches Leben und Schaden, auf Gefahr und Tiefe obendrauf', () => {
+  expect(enemyStats('boss', 1, 0, 0, true).hp).toBe(4500);
+  const a = enemyStats('schwaermer', 1, 2, 1), b = enemyStats('schwaermer', 1, 2, 1, true);
+  expect(b.hp / a.hp).toBeCloseTo(1.5);
+  expect(b.contactDps / a.contactDps).toBeCloseTo(1.5);
+  expect([b.speed, b.xp]).toEqual([a.speed, a.xp]);
+});
+
+test('Wache Höhle: frei nach der Brutmutter, Wellen ohne ruhigen Anfang', () => {
+  expect(isAwakeUnlocked([])).toBe(false);
+  expect(isAwakeUnlocked([1])).toBe(true);
+  const first = (from: number) => new Spawner(() => 0.9, 360, AWAKE.layer, from).update(1800, 0, 0).length;
+  expect([first(0), first(AWAKE.waveFrom)]).toEqual([2, 4]);
 });
 
 test('Schicht-Werte laut Konzept', () => {

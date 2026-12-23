@@ -13,7 +13,7 @@ import { freePoints, runClassXp } from '../logic/skills';
 export interface RunResult {
   outcome: 'flucht' | 'tod' | 'sieg';
   ore: number;
-  /** Davon durch Gefahr und Reiche Adern. */
+  /** Davon durch Gefahr, Reiche Adern und Wache Höhle. */
   bonusOre: number;
   timeSec: number;
   kills: number;

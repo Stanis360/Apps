@@ -133,6 +133,8 @@ try {
   for (let i = 0; i < 7; i++) { await pick(i); got.push(await chosen()); }
   check(got.join() === names.join(), 'Alle sieben Klassen antippbar');
   await tap(await at(640, 120));
+  check(await run(() => window.__game.scene.getScene('menu').awake), 'Wache Höhle antippen');
+  await tap(await at(640, 120));
   check(await run(() => window.__game.scene.getScene('menu').layer) === 2, 'Schicht wechseln');
   await tap(await at(760, 178));
   check(await run(() => window.__tk.prestige.state().danger) === 1, 'Gefahr rechts antippen: höher');

@@ -75,11 +75,18 @@ export function isBossKind(kind: EnemyKind): kind is BossKind {
   return kind in BOSS_LAYER;
 }
 
-/** Gegnerwerte mit den Faktoren von Schicht, Gefahrenstufe und Tiefe. */
-export function enemyStats(kind: EnemyKind, layer: LayerId, danger = 0, depth = 0): { hp: number; speed: number; contactDps: number; xp: number } {
+/** Wache Höhle: wählbare schwerere Schicht 1. waveFrom: Wellen starten so stark wie an dieser Stelle eines normalen Einsatzes. */
+export const AWAKE = { layer: 1 as LayerId, hp: 1.5, dmg: 1.5, ore: 1.5, waveFrom: 0.2 };
+/** Faktoren der Wachen Höhle, sonst alles 1. */
+export const awakeMult = (awake: boolean) => (awake ? AWAKE : { hp: 1, dmg: 1, ore: 1 });
+/** Frei, sobald die Brutmutter einmal besiegt ist. */
+export const isAwakeUnlocked = (bossesBeaten: readonly LayerId[]) => bossesBeaten.includes(AWAKE.layer);
+
+/** Gegnerwerte mit den Faktoren von Schicht, Gefahrenstufe, Tiefe und Wacher Höhle. */
+export function enemyStats(kind: EnemyKind, layer: LayerId, danger = 0, depth = 0, awake = false): { hp: number; speed: number; contactDps: number; xp: number } {
   const b = BALANCE[kind] as { hp: number; speed: number; contactDps: number; xp?: number };
-  const L = LAYERS[layer], D = dangerMult(danger), E = depthMult(depth);
-  return { hp: b.hp * L.hpMult * D.hp * E.hp, speed: b.speed, contactDps: b.contactDps * L.dmgMult * D.dmg * E.dmg, xp: (b.xp ?? 0) * L.xpMult };
+  const L = LAYERS[layer], D = dangerMult(danger), E = depthMult(depth), A = awakeMult(awake);
+  return { hp: b.hp * L.hpMult * D.hp * E.hp * A.hp, speed: b.speed, contactDps: b.contactDps * L.dmgMult * D.dmg * E.dmg * A.dmg, xp: (b.xp ?? 0) * L.xpMult };
 }
 
 const FRONT_HALF_ANGLE = Math.PI / 3; // ±60°

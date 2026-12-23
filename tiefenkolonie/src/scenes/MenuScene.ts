@@ -5,7 +5,7 @@ import { CLASSES, type ClassId } from '../logic/stats';
 import { isTouch } from '../logic/touch';
 import { COLORS, sheen, tappable, textStyle } from './style';
 import { freePoints, isLayerUnlocked } from '../logic/skills';
-import { LAYER_IDS, type LayerId } from '../logic/layers';
+import { AWAKE, isAwakeUnlocked, LAYER_IDS, type LayerId } from '../logic/layers';
 import { CLASS_FOUNDED, dangerMult, isClassUnlocked } from '../logic/prestige';
 import { isEndlessUnlocked } from '../logic/endless';
 import { Backdrop } from './Backdrop';
@@ -21,6 +21,8 @@ const cardsY = () => (isTouch() ? 292 : 284);
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';
   layer: LayerId = 1;
+  /** Wache Höhle gewählt (nur Schicht 1). */
+  awake = false;
   private backdrop!: Backdrop;
   private layerText!: Phaser.GameObjects.Text;
   private layerHint!: Phaser.GameObjects.Text;
@@ -40,15 +42,17 @@ export class MenuScene extends Phaser.Scene {
     // Schicht: gesperrte gemerkte Wahl fällt auf Schicht 1 zurück
     const remembered = (this.registry.get('lastLayer') as LayerId | undefined) ?? 1;
     this.layer = isLayerUnlocked(host().progress, remembered) ? remembered : 1;
+    this.awake = this.layer === AWAKE.layer && this.registry.get('lastAwake') === true && isAwakeUnlocked(host().progress.bossesBeaten);
     this.backdrop = new Backdrop(this, this.layer);
     this.add.text(w / 2, touch ? 52 : 100, T.title, textStyle(touch ? 60 : 76, '#ffe14d')).setOrigin(0.5);
     this.registry.set('lastLayer', this.layer);
+    this.registry.set('lastAwake', this.awake);
     this.layerText = this.add.text(w / 2, touch ? 120 : 166, '', textStyle(touch ? 30 : 26, '#3ce8d8')).setOrigin(0.5).setInteractive({ useHandCursor: true });
-    this.layerHint = this.add.text(w / 2, touch ? 152 : 200, '', textStyle(16, '#9a8fb8')).setOrigin(0.5);
+    this.layerHint = this.add.text(w / 2, touch ? 152 : 190, '', textStyle(16, '#9a8fb8')).setOrigin(0.5);
     this.layerText.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.switchLayer(); });
     this.drawLayer();
     // Gefahrenstufe: links auf den Text tippen = niedriger, rechts = höher
-    this.dangerText = this.add.text(w / 2, touch ? 178 : 204, '', textStyle(touch ? 22 : 19, '#ff7d93')).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    this.dangerText = this.add.text(w / 2, touch ? 178 : 212, '', textStyle(touch ? 22 : 19, '#ff7d93')).setOrigin(0.5).setInteractive({ useHandCursor: true });
     this.dangerText.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.button === 0) this.switchDanger(p.x < w / 2 ? -1 : 1); });
     this.drawDanger();
 
@@ -114,7 +118,7 @@ export class MenuScene extends Phaser.Scene {
       if (started) return;
       started = true;
       this.registry.set('lastClass', this.selected);
-      this.scene.start('run', { classId: this.selected, layer: this.layer });
+      this.scene.start('run', { classId: this.selected, layer: this.layer, awake: this.awake });
     };
     btn.on('pointerdown', start);
     const kb = this.input.keyboard!;
@@ -155,11 +159,16 @@ export class MenuScene extends Phaser.Scene {
     tappable(this.dangerText, 48);
   }
 
-  /** Wechselt zur nächsten freien Schicht. */
+  /** Wechselt zur nächsten freien Schicht; nach Schicht 1 kommt ihre wache Fassung. */
   private switchLayer() {
     const free = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l));
-    this.layer = free[(free.indexOf(this.layer) + 1) % free.length];
+    if (this.layer === AWAKE.layer && !this.awake && isAwakeUnlocked(host().progress.bossesBeaten)) this.awake = true;
+    else {
+      this.awake = false;
+      this.layer = free[(free.indexOf(this.layer) + 1) % free.length];
+    }
     this.registry.set('lastLayer', this.layer);
+    this.registry.set('lastAwake', this.awake);
     this.backdrop.show(this.layer);
     this.drawLayer();
     this.drawRecords();
@@ -173,9 +182,10 @@ export class MenuScene extends Phaser.Scene {
 
   private drawLayer() {
     const free = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l)).length, multi = free > 1;
-    this.layerText.setText(multi ? `◀  ${T.layers[this.layer].name}  ▶` : T.layers[this.layer].name);
+    const name = this.awake ? T.awake.menu : T.layers[this.layer].name;
+    this.layerText.setText(multi ? `◀  ${name}  ▶` : name).setColor(this.awake ? '#ff7d93' : '#3ce8d8');
     tappable(this.layerText, 60);
-    this.layerHint.setText(T.menu.layerLocked[free] ?? '');
+    this.layerHint.setText(this.awake ? T.awake.hint : T.menu.layerLocked[free] ?? '').setColor(this.awake ? '#d6c8ff' : '#9a8fb8');
   }
 
   private select(id: ClassId) {

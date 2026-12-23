@@ -33,12 +33,12 @@ try {
   await run(() => window.__tk.unlockLayer(2));
   await page.keyboard.press('Enter');
   await scene('menu');
-  await page.keyboard.press('s'); await page.keyboard.press('s');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('s'); // mit der Wachen Höhle
   let r = await menu();
   check(r[0] === 1 && r[2].includes('Kristallkönigin'), `Schicht 3 gesperrt, Hinweis nennt die Königin (${r})`);
   await run(() => { window.__tk.unlockLayer(3); window.__game.scene.getScene('menu').scene.restart(); });
   await sleep(400);
-  await page.keyboard.press('s'); await page.keyboard.press('s');
+  for (let i = 0; i < 3; i++) await page.keyboard.press('s'); // mit der Wachen Höhle
   r = await menu();
   check(r[0] === 3 && r[1].includes('Glutkammern'), `Danach wählbar (${r[1]})`);
   await shot('glut-menu');

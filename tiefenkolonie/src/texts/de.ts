@@ -15,6 +15,7 @@ const say = (keys: string, touch: string) => (isTouch() ? touch : keys);
 export const T = {
   title: 'Tiefenkolonie',
   layers: { 1: { name: 'Schicht 1 · Die Höhlen' }, 2: { name: 'Schicht 2 · Die Kristallgrotten' }, 3: { name: 'Schicht 3 · Die Glutkammern' }, 4: { name: 'Schicht 4 · Die Magnethallen' }, 5: { name: 'Schicht 5 · Das Urnest' } },
+  awake: { name: 'Wache Höhle', menu: 'Schicht 1 · Wache Höhle', hint: 'Gegner 1,5-faches Leben und Schaden, von Anfang an viele · +50 % Kristallerz' },
   classes: {
     soldat: { name: 'Soldat', desc: 'Schießt 25 % schneller. Keine Geschütze.' },
     ingenieur: { name: 'Ingenieur', get desc() { return say('3 Geschütze (Taste T). Waffe macht 25 % weniger Schaden.', '3 Geschütze zum Aufstellen. Waffe macht 25 % weniger Schaden.'); } },
