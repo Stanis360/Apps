@@ -177,7 +177,7 @@ function showLook(p: Profile, save: () => void, back: () => void) {
 }
 
 /** Drei Souvenirs zur Wahl. Das Spiel steht so lange still. Auch mit den Tasten 1 bis 3, siehe main.ts. */
-export function showOffer(g: Game, from: 'morning' | 'loot' | 'trade' | 'treasure', choose: (id: PerkId) => void) {
+export function showOffer(g: Game, from: 'morning' | 'loot' | 'trade' | 'treasure' | 'photos', choose: (id: PerkId) => void) {
   const cards = el('div', '', 'karten');
   g.offer!.forEach((id, i) => {
     const t = PERK_TEXT[id], b = el('button') as HTMLButtonElement;

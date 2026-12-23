@@ -50,6 +50,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'sailor', tier: 'mittel', skin: ['sail', 'wave'], done: ({ g }) => g.voyage?.hits === 0 && g.voyage.crates >= SAILOR_CRATES },
   { id: 'angler', tier: 'mittel', skin: ['hat', 'angler'], done: ({ g }) => (g.fished ?? 0) >= GOALS.fish },
   { id: 'treasure', tier: 'mittel', done: ({ g }) => (g.treasures ?? 0) > 0 },
+  { id: 'photos', tier: 'mittel', done: ({ g }) => (g.photos ?? 0) >= 5 },
   { id: 'dodge', tier: 'mittel', done: ({ g }) => (g.dodges ?? 0) >= GOALS.dodges },
   { id: 'express', tier: 'mittel', done: ({ g, fled }) => fled(0) && playedSeconds(g) <= GOALS.express },
   { id: 'nights', tier: 'mittel', skin: ['wear', 'hawaii'], done: ({ p, nights }) => Math.max(nights, p.best?.nights ?? 0) >= GOALS.nights },

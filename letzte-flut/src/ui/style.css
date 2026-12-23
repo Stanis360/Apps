@@ -248,3 +248,13 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 }
 @media (max-height: 740px) and (min-width: 1361px) { #souvenirs { left: 262px; bottom: 16px; width: 44px; } }
 body:has(#hud:not([hidden])):has(#tafel:not(:empty)) #meldungen { opacity: 0; }
+
+#foto { position: absolute; right: 16px; bottom: 76px; width: 268px; margin: 0; padding: 10px 10px 12px; background: #fffdf6; color: #2b3238; border-radius: 3px; box-shadow: 0 10px 26px rgba(4, 18, 26, .5); rotate: 3deg; animation: foto .5s cubic-bezier(.2, 1.3, .5, 1); }
+#foto[hidden] { display: none; }
+#foto canvas { display: block; width: 100%; border-radius: 2px; }
+#foto figcaption { padding: 8px 4px 0; font-size: 14px; line-height: 1.3; }
+#foto b { display: block; font: 900 20px/1.05 "Londrina Solid", Figtree, sans-serif; margin-bottom: 2px; }
+#foto small { display: block; margin-top: 4px; font-weight: 800; color: #b9432c; }
+@keyframes foto { from { translate: 0 60px; rotate: 14deg; opacity: 0; } }
+@media (max-width: 1360px) { #foto { bottom: 272px; width: 210px; } }
+#hud:has(#brief:not([hidden])) #foto { right: 350px; }

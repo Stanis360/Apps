@@ -1,6 +1,7 @@
 import { MAP, OBJECTS, type ObjectKind } from './balance';
 import type { ChestContent, IslandDef } from './islands';
 import { makeRng } from './rng';
+import type { SightId } from './sights';
 
 export interface Island {
   def: IslandDef;
@@ -21,6 +22,9 @@ export interface MapObject {
   /** Aussehen, 0 bis 1. */
   look: number;
   holds?: ChestContent;
+  /** Nur Sehenswürdigkeit: welche und ob es schon ein Foto gibt. */
+  sight?: SightId;
+  shot?: boolean;
 }
 
 const N = MAP + 1;

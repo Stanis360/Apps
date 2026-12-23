@@ -23,6 +23,7 @@ import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
 import { BUILD, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { PHOTO_TEXT } from './texts/sights';
 import { startVoyage, stepVoyage, unload, type Voyage } from './logic/voyage';
 import { hideSail, showSail, updateSail } from './ui/sail';
 
@@ -73,7 +74,7 @@ function play() {
 }
 /** Ein Souvenir aussuchen. Das Spiel wartet. */
 let offeredAt = 0;
-function offer(from: 'morning' | 'loot' | 'trade' | 'treasure') {
+function offer(from: 'morning' | 'loot' | 'trade' | 'treasure' | 'photos') {
   mode = 'choice';
   offeredAt = performance.now();
   mouse.down = false;
@@ -318,6 +319,7 @@ function handle(events: GameEvent[]) {
         break;
       case 'visit': hud.toast(TEXT.visit[e.kind]); break;
       case 'treasure': if (e.what !== 'dig') hud.toast(TEXT.treasure[e.what]); break;
+      case 'photo': hud.photo(e.sight, e.count, profile.look, world.island.def.look); if (e.all) hud.toast(PHOTO_TEXT.all, false, true); else if (e.count === 1) hud.toast(PHOTO_TEXT.first); break;
       case 'honed': hud.toast(TEXT.honed(HONED_TOOL[e.tool].name), false, true); break;
       case 'rage': hud.toast(TEXT.rage, true); break;
       case 'goldGone': hud.toast(TEXT.goldGone); break;
@@ -338,7 +340,7 @@ function handle(events: GameEvent[]) {
     for (const a of won) hud.toast(awardText(a), false, true);
     sound.award();
   }
-  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead') ? 'loot' : events.some((e) => e.type === 'treasure') ? 'treasure' : events.some((e) => e.type === 'traded') ? 'trade' : 'morning');
+  if (game.offer && game.phase === 'playing') offer(events.some((e) => e.type === 'bossDead') ? 'loot' : events.some((e) => e.type === 'photo') ? 'photos' : events.some((e) => e.type === 'treasure') ? 'treasure' : events.some((e) => e.type === 'traded') ? 'trade' : 'morning');
 }
 
 function chooseSlot(s: Slot | undefined) {

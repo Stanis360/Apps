@@ -63,6 +63,7 @@ export class IslandMap {
       const x = g.treasure.x * K, y = g.treasure.y * K;
       for (const [w, col] of [[6, '#1d2630'], [3.4, '#ff5a3c']] as const) { c.lineWidth = w; c.strokeStyle = col; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 5, y - 5); c.lineTo(x + 5, y + 5); c.moveTo(x + 5, y - 5); c.lineTo(x - 5, y + 5); c.stroke(); }
     }
+    for (const o of g.objects) if (o.sight && !o.shot) dot(o.tx + 0.5, o.ty + 0.5, 3, '#fff3d6');
     if (g.gull && !g.gull.tame) dot(g.gull.x, g.gull.y, 3.5, '#ffffff');
     if (g.trader && !g.trader.sold) dot(g.trader.x, g.trader.y, 5, '#2fa7a4');
     const tower = g.buildings.find((b) => b.kind === 'tower'), boat = boatOf(g);

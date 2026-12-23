@@ -32,6 +32,12 @@ try {
   await S(() => { const g = window.spiel.game; [g.player.x, g.player.y] = window.home; Object.assign(g.items, { wood: 0, stone: 0, fiber: 0 }); });
   await page.waitForTimeout(700);
 
+  await S(() => { const g = window.spiel.game, o = g.objects.find((q) => q.sight === 'sign'); g.player.x = o.tx + 0.5; g.player.y = o.ty + 1.8; });
+  await page.waitForSelector('#foto:not([hidden])');
+  check((await page.textContent('#foto')).includes('Foto 1 von 5'), 'Ein Foto vom Wegweiser');
+  await S(() => { const g = window.spiel.game; [g.player.x, g.player.y] = window.home; Object.assign(g.items, { wood: 0, stone: 0, fiber: 0 }); });
+  await page.waitForTimeout(300);
+
   const x0 = await S(() => window.spiel.game.player.x);
   await page.keyboard.down('a'); await page.waitForTimeout(500); await page.keyboard.up('a');
   check((await S(() => window.spiel.game.player.x)) < x0 - 0.8, 'Laufen mit A');
@@ -366,7 +372,7 @@ try {
   await page.click('text=Zurück');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 31 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 32 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');

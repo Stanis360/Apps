@@ -22,7 +22,7 @@ function layer(w: number, h: number, scale = 1): [HTMLCanvasElement, Ctx] {
 }
 
 /** Zeichnet einmal und merkt sich das Bild. Alle bekommen dieselbe dunkle Kontur und dasselbe Licht von links oben. */
-function sprite(key: string, w: number, h: number, ax: number, ay: number, draw: (c: Ctx) => void, casts = false): Sprite {
+export function sprite(key: string, w: number, h: number, ax: number, ay: number, draw: (c: Ctx) => void, casts = false): Sprite {
   let s = cache.get(key);
   if (!s) {
     const [body, c] = layer(w, h, SCALE);
@@ -108,7 +108,7 @@ export function line(c: Ctx, points: number[], color: string, width: number) {
   c.lineWidth = width;
   c.stroke();
 }
-const shadow = (_c: Ctx, x: number, y: number, rx: number, ry: number) => { shadows.push([x, y, rx, ry]); };
+export const shadow = (_c: Ctx, x: number, y: number, rx: number, ry: number) => { shadows.push([x, y, rx, ry]); };
 
 /** Rinde: Grundform, helle linke Kante und ein paar Risse. */
 function trunk(c: Ctx, p: number[], base: string, light: string, dark: string, seed: number) {
@@ -722,7 +722,7 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
     case 'fiber': return sprite(`fiber${v}`, 36, 36, 18, 28, (c) => fiber(c, v), true);
     case 'berry': return sprite(`berry${full}`, 40, 36, 20, 26, (c) => berry(c, full), true);
     case 'bounce': return bounceSprite(0);
-    case 'chest': return sprite('chest', 40, 34, 20, 22, chest, true);
+    case 'chest': case 'sight': return sprite('chest', 40, 34, 20, 22, chest, true);
   }
 }
 

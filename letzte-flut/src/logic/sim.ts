@@ -3,6 +3,7 @@ import { boatOf, centerOf, covers, distanceTo, gain, isHoned, nearFire, prizeOf 
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
+import { takePhotos } from './sights';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { tasks } from './tasks';
@@ -144,7 +145,7 @@ export function swingTarget(g: Game, wide = false, lunge = false) {
   };
   const crabs = g.crabs.filter((c) => inFront(c.x, c.y, reach + bodyOf(c.kind).radius + (wide ? 0.35 : 0) + (lunge ? PLAYER.lungeReach : 0), wide ? 2.4 : has(g, 'fan') ? PERK.arc : 1));
   const object = g.objects
-    .filter((o) => o.kind !== 'chest' && o.kind !== 'bounce' && (o.kind !== 'berry' || o.readyAt <= g.time) && inFront(o.tx + 0.5, o.ty + 0.5, REACH + 0.2, 0.95))
+    .filter((o) => o.kind !== 'chest' && o.kind !== 'bounce' && o.kind !== 'sight' && (o.kind !== 'berry' || o.readyAt <= g.time) && inFront(o.tx + 0.5, o.ty + 0.5, REACH + 0.2, 0.95))
     .sort((a, b) => Math.hypot(a.tx + 0.5 - p.x, a.ty + 0.5 - p.y) - Math.hypot(b.tx + 0.5 - p.x, b.ty + 0.5 - p.y))[0];
   return { crabs, object };
 }
@@ -800,6 +801,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
     if (g.offer) out.push({ type: 'offer' });
   }
   visits(g, w, out);
+  takePhotos(g, out);
   movePlayer(g, w, input, dt, out);
   if (input.swing) swing(g, w, out);
   tasks(g, w, out);

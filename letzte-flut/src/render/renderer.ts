@@ -13,6 +13,7 @@ import { FISH_TEXT, ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
 import { makeDecor, type Decor } from './decor';
+import { cameraSprite, sightSprite } from './sights';
 import { bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
@@ -270,6 +271,9 @@ export class Renderer {
         if (e.what === 'dig') this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ecd9b0'], 14, 1.6);
         else if (e.what === 'found') { this.shake = 0.3; this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ffd66e'], 36, 2.6); this.rings.push({ x: e.x, y: e.y, r: 2.6, life: 0.4, max: 0.4, color: '255,214,110' }); }
         else if (e.what === 'open') this.burst(e.x, e.y - 0.3, ['#ffd66e', '#fff3c9', '#ffb02e'], 50, 3);
+      } else if (e.type === 'photo') {
+        this.blasts.push({ x: e.x, y: e.y, until: performance.now() + 380, color: '255,255,255' });
+        this.flash = 1.6;
       } else if (e.type === 'burn') {
         this.burst(e.x, e.y - 0.4, ['#ffe58a', '#ff9a3c', '#e4573d'], 12, 1.4);
       } else if (e.type === 'honed') {
@@ -559,12 +563,13 @@ export class Renderer {
         list.push([y - 0.6, () => draw(c, bounceSprite(squash), X(x), Y(y + 0.1), u * 1.15)]);
         continue;
       }
-      const s = o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage');
-      const giant = o.kind === 'giant';
+      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage');
+      if (o.sight && !o.shot) list.push([y + 0.6, () => draw(c, cameraSprite(), X(x), Y(y - 2.75 + (this.calm ? 0 : Math.sin(time * 2.4 + o.id) * 0.1)), u * 0.85)]);
+      const giant = o.kind === 'giant' || o.kind === 'sight';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
-      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (giant ? 3.6 : 1.7);
+      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (o.kind === 'sight' ? 2.2 : giant ? 3.6 : 1.7);
       const big = (giant || o.kind === 'palm' || o.kind === 'tree') && (behind(p) || g.crabs.some(behind));
-      const size = o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest';
+      const size = o.kind === 'palm' || o.kind === 'tree' ? 1.25 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest' || o.kind === 'sight';
       castSprite(s, x, y + 0.2, size, flip);
       list.push([y, () => {
         c.globalAlpha = big ? 0.55 : 1;

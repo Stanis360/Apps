@@ -2,7 +2,11 @@ import { BOAT_LEAK, BUILD_ORDER, BUILDS, HONED, TOOL_ORDER, TOOLS, type BuildId,
 import { boatOf, canPay, edible, interaction, isHoned, known, missing, type PlaceProblem, upgradable } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
-import { LOOKS, sinks } from '../logic/islands';
+import { LOOKS, sinks, type IslandDef } from '../logic/islands';
+import type { SightId } from '../logic/sights';
+import type { Look } from '../logic/achievements';
+import { sightSprite } from '../render/sights';
+import { PHOTO_TEXT, SIGHT } from '../texts/sights';
 import { progress } from '../logic/missions';
 import { eveningOf } from '../logic/evening';
 import { weatherOf } from '../logic/weather';
@@ -11,7 +15,7 @@ import { MISSION, MISSIONS_TEXT } from '../texts/missionen';
 import { heightAt } from '../logic/island';
 import { boatStages, type Game, type World } from '../logic/state';
 import { barrelSprite, buildingSprite, itemSprite, perkSprite, toolSprite, type Sprite } from '../render/sprites';
-import { drawFlame } from '../render/figures';
+import { drawFlame, drawPlayer } from '../render/figures';
 import { tripSums } from '../logic/endless';
 import { MOTTO, TRIP, type Letter } from '../texts/briefe';
 import { BUILD, GOAL, HONED_TOOL, ITEM, PROBLEM, PROMPT, EVENING_TEXT, TASKS, STAGES, TEXT, TOOL } from '../texts/de';
@@ -36,6 +40,9 @@ export function letterParts(l: Letter): HTMLElement[] {
 }
 const list = (c: Cost) => Object.entries(c) as [Item, number][];
 const ITEMS: Item[] = ['wood', 'stone', 'fiber', 'hardwood', 'obsidian', 'wreck', 'nut', 'berry', 'meat'];
+
+/** Himmel oben, Himmel unten und Boden auf dem Sofortbild. */
+const PHOTO_SKY: Record<IslandDef['look'], [string, string, string]> = { beach: ['#5cb8e6', '#d8f3f5', '#e8c98c'], jungle: ['#5fae9c', '#cfe8b8', '#4f9445'], volcano: ['#4a2f45', '#e8754a', '#3a2c34'], glow: ['#231f56', '#8a5cb8', '#2c4a6e'] };
 
 function toolIcon(tool: ToolId, fine: boolean) {
   const c = icon(toolSprite(tool, fine), 100);
@@ -70,6 +77,7 @@ export class Hud {
   private boatKey = '';
   private top = 1;
   private letterUntil = 0;
+  private photoUntil = 0;
 
   constructor(onSlot: (s: Slot) => void) {
     for (const slot of SLOTS) {
@@ -122,7 +130,26 @@ export class Hud {
     this.you.textContent = 'Du';
   }
 
+  /** Sofortbild mit Selfie, fällt nach ein paar Sekunden von selbst weg. */
+  photo(sight: SightId, count: number, look: Look, land: IslandDef['look']) {
+    const c = document.createElement('canvas'), q = c.getContext('2d')!, s = sightSprite(sight), [sky, far, ground] = PHOTO_SKY[land];
+    c.width = 480; c.height = 340;
+    const air = q.createLinearGradient(0, 0, 0, 210);
+    air.addColorStop(0, sky); air.addColorStop(1, far);
+    q.fillStyle = air; q.fillRect(0, 0, 480, 210);
+    q.fillStyle = ground; q.beginPath(); q.moveTo(0, 215); q.quadraticCurveTo(240, 180, 480, 222); q.lineTo(480, 340); q.lineTo(0, 340); q.fill();
+    q.drawImage(s.image, 170 - s.ax * 3, 300 - s.ay * 3, s.w * 3, s.h * 3);
+    drawPlayer(q, 382, 352, 142, { facing: Math.PI / 2, walk: 0.3, moving: false, swing: -1, tool: null, hurt: false, depth: 0, wave: true, hat: look.hat, wear: look.wear });
+    const text = document.createElement('figcaption'), name = document.createElement('b'), n = document.createElement('small');
+    name.textContent = SIGHT[sight].name; n.textContent = PHOTO_TEXT.count(count);
+    text.append(name, SIGHT[sight].note, n);
+    $('foto').replaceChildren(c, text);
+    $('foto').hidden = true; void $('foto').offsetWidth; $('foto').hidden = false;
+    this.photoUntil = performance.now() + 6500;
+  }
+
   load(w: World) {
+    $('foto').hidden = true;
     const def = w.island.def;
     this.top = def.peak + 1;
     for (const m of this.marks) m.el.remove();
@@ -288,6 +315,7 @@ export class Hud {
     }
 
     if (g.time > this.letterUntil) $('brief').hidden = true;
+    if (performance.now() > this.photoUntil) $('foto').hidden = true;
     const goal = this.goal(g, c.night), flut = $('flut');
     flut.hidden = !canRush(g, w);
     const label = g.rush ? TEXT.rushStop : TEXT.rush;

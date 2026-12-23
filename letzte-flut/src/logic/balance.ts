@@ -2,7 +2,7 @@ export type Item = 'wood' | 'stone' | 'fiber' | 'berry' | 'meat' | 'wreck' | 'ha
 export type Cost = Partial<Record<Item, number>>;
 export type ToolId = 'axe' | 'pick' | 'spear' | 'sling' | 'glass';
 export type BuildId = 'palisade' | 'gate' | 'fire' | 'boat' | 'wall' | 'trap' | 'tower' | 'turret' | 'puppet';
-export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian' | 'bounce';
+export type ObjectKind = 'palm' | 'tree' | 'rock' | 'fiber' | 'berry' | 'chest' | 'giant' | 'thicket' | 'obsidian' | 'bounce' | 'sight';
 
 export const MAP = 80;
 
@@ -87,6 +87,8 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
   chest: { hits: 1, gives: {}, solid: true },
   // Springpilz: nur auf der Pilzinsel, lässt sich nicht abbauen.
   bounce: { hits: 1, gives: {}, solid: false },
+  // Sehenswürdigkeit: nur fürs Foto, siehe sights.ts.
+  sight: { hits: 1, gives: {}, solid: true },
 };
 export const BERRY_REGROW = 100;
 

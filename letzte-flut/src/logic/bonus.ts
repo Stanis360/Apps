@@ -35,7 +35,7 @@ export function applyBonus(g: Game, bonus: Bonus) {
   if (level(g, 'kevin')) g.gull = { x: g.player.x + 1, y: g.player.y - 0.5, tame: true, peckAt: 0, left: false, seen: true, day: 0 };
 }
 
-export type StampFor = 'nights' | 'kills' | 'tasks' | 'fish' | 'boss' | 'escape' | 'mission';
+export type StampFor = 'nights' | 'kills' | 'tasks' | 'fish' | 'photos' | 'boss' | 'escape' | 'mission';
 /** Für jede neu geschaffte Schwierigkeit einer Mission. */
 export const MISSION_STAMPS = 6;
 /** Stempel für die gerade beendete Insel, nach Anlass. Leere Zeilen fehlen. */
@@ -43,7 +43,7 @@ export function stampsFor(g: Game): [StampFor, number][] {
   if (g.mission) return [];
   const all: [StampFor, number][] = [
     ['nights', clockAt(defOf(g), g.time).day * 2], ['kills', Math.min(10, Math.floor(g.kills / 6))], ['tasks', (g.tasksDone ?? 0) * 2],
-    ['fish', Math.min(5, Math.floor((g.fished ?? 0) / 2))], ['boss', g.bossBeaten ? 6 : 0], ['escape', g.phase === 'won' ? 8 : 0],
+    ['fish', Math.min(5, Math.floor((g.fished ?? 0) / 2))], ['photos', g.photos ?? 0], ['boss', g.bossBeaten ? 6 : 0], ['escape', g.phase === 'won' ? 8 : 0],
   ];
   return all.filter(([, n]) => n > 0);
 }

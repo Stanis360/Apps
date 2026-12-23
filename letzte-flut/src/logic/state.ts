@@ -1,3 +1,4 @@
+import { placeSights, type SightId } from './sights';
 import type { Bonus } from './bonus';
 import type { Catch, Line, Shoal } from './fishing';
 import type { Gull } from './gull';
@@ -96,6 +97,8 @@ export interface Game {
   bottle?: { x: number; y: number };
   treasure?: Treasure;
   treasures?: number;
+  /** Fotografierte Sehenswürdigkeiten auf dieser Insel. */
+  photos?: number;
   gull?: Gull;
   /** Fischschwärme des Tages, der Tag der letzten, die Angel im Wasser und die Fische dieser Insel. */
   shoals?: Shoal[];
@@ -155,6 +158,7 @@ export type GameEvent =
   | { type: 'fish'; what: 'cast' | 'bite' | 'gone' | 'early' | Catch; quick?: boolean; x: number; y: number }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
   | { type: 'treasure'; what: 'map' | 'dig' | 'found' | 'open'; x: number; y: number }
+  | { type: 'photo'; sight: SightId; count: number; all: boolean; x: number; y: number }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }
@@ -177,6 +181,7 @@ export const defOf = (g: Pick<Game, 'islandIndex' | 'trip' | 'mission'>): Island
 
 export function newGame(islandIndex: number, seed: number, plans: BuildId[] = [], tools: ToolId[] = [], extra: Pick<Game, 'trip' | 'mission'> & { perks?: PerkId[] } = {}): { game: Game; world: World } {
   const { perks = [], ...mode } = extra, { island, objects, start } = makeIsland(defOf({ islandIndex, ...mode }), seed);
+  if (!mode.mission) placeSights(island, objects, start);
   return {
     world: { island },
     game: {
