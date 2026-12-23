@@ -38,8 +38,9 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Verstärken:** V macht das nächste Bauwerk einmalig besser: Palisade, Tor und Mauer halten etwa doppelt so viel aus, Feuer reicht weiter, Falle sticht stärker, Kanone schießt schneller. Zahlen: `UPGRADE` in `src/logic/balance.ts`.
 - **Knallnüsse:** fallen aus manchen Palmen (auf der Pilzinsel aus schlanken Pilzen). Sie fliegen über Mauern, treffen alle Angreifer im Umkreis, knacken Häuser und werfen sie zurück. Dem Spieler und Bauten tun sie nichts.
 - **Kevin:** Eine Möwe landet am Tag in der Nähe. Mit zwei Beeren (E) gehört sie bis zum Ende der Insel zum Spieler, bringt Beute und stürzt sich auf Angreifer. In Missionen gibt es sie nicht. Regeln: `src/logic/gull.ts`.
-- **Musik:** wird im Browser erzeugt (`src/music.ts`), je eine für Tag, Nacht und Boss. In der Pause lässt sie sich abschalten, M schaltet allen Ton aus.
+- **Musik:** wird im Browser erzeugt (`src/music.ts`), je eine für Tag, Nacht, Disco und Boss. In der Pause lässt sie sich abschalten, M schaltet allen Ton aus.
 - **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.
+- **Abendprogramm:** Viele Nächte haben ein Motto, das die Uhr am Tag ansagt: Happy Hour (viele, schwache Angreifer), Krabben-Disco (alle tanzen im Takt und beißen dann nicht), Fleischbuffet, VIP-Nacht (wenige, zähe Gäste mit Material) und Vollmondparty (hell, alle schneller). Regeln: `src/logic/evening.ts`.
 - **Animationsprogramm:** Jeden Tag eine andere freiwillige Aufgabe: Muscheln suchen, zum Gipfel laufen, Fahnen gegen die Zeit ablaufen, Bäume fällen oder bauen. Belohnung sind Material, zwei Knallnüsse und Leben. Regeln: `src/logic/tasks.ts`.
 - **Besuch am Tag:** Ab dem zweiten Tag (auf späteren Inseln ab dem ersten) kommt jeden Tag etwas anderes: eine Goldkrabbe zum Fangen, ein bewachtes Hilfspaket oder Schildkröte Herta, die Material gegen ein Souvenir tauscht. Regeln: `src/logic/visits.ts`.
 - **Flitzkrabben** sind schnell, kommen zu zweit und halten wenig aus. **Einsiedlerkrebse** fangen Schläge von vorn mit ihrem Haus ab, bis der dritte Treffer in Folge oder eine Falle es knackt.
@@ -83,6 +84,8 @@ Sieben kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, je
 | Froschkonzert | Dschungel | eine Zahl Angreifer besiegen |
 | Beschwerdestelle | Vulkan | drei Bosse in drei Nächten besiegen |
 | Souvenirs vom Vulkan | Vulkan | Obsidian sammeln, während es Lava regnet |
+| Trampolinpark | Pilzinsel | Angreifer von Springpilzen fliegen lassen |
+| Feuerwerk | Pilzinsel | Angreifer mit Knallnüssen besiegen |
 
 - Zahlen und Regeln: `src/logic/missions.ts`, Texte: `src/texts/missionen.ts`. Eigener Spielstand.
 - Ein Test lässt den automatischen Spieler jede Mission in jeder Schwierigkeit gewinnen.

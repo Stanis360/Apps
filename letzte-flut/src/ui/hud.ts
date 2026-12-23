@@ -120,19 +120,29 @@ export class Hud {
     $('pegel').append(...(sinks(def) ? [last] : []), this.you);
     if (sinks(def)) this.marks.push({ el: last, level: def.peak + 0.4, night: def.waves.length - 1 });
     this.boatKey = 'neu';
-    $('meldungen').textContent = '';
+    $('meldungen').textContent = ''; this.waiting = [];
     $('brief').hidden = true;
   }
 
+  private waiting: HTMLElement[] = [];
+  /** Höchstens zwei Meldungen auf einmal, damit das Bild frei bleibt. Weitere kommen danach. */
   toast(text: string, danger = false, award = false) {
     const p = document.createElement('p');
     p.textContent = text;
     if (danger) p.className = 'gefahr';
     if (award) p.className = 'erfolg';
+    if (danger || award) this.waiting.unshift(p); else this.waiting.push(p);
+    // Staut es sich, ist das Älteste nicht mehr aktuell.
+    if (this.waiting.length > 4) this.waiting.splice(1, 1);
+    this.nextToast();
+  }
+  private nextToast() {
     const box = $('meldungen');
-    while (box.children.length > 2) box.firstElementChild!.remove();
-    box.append(p);
-    setTimeout(() => p.remove(), award ? 8000 : 5500);
+    while (box.children.length < 2 && this.waiting.length) {
+      const p = this.waiting.shift()!;
+      box.append(p);
+      setTimeout(() => { p.remove(); this.nextToast(); }, p.className === 'erfolg' ? 7000 : this.waiting.length ? 3800 : 5000);
+    }
   }
 
   /** Zeigt den Brief am Rand, ohne das Spiel anzuhalten. Er verschwindet nach der Lesezeit von selbst. */

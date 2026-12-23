@@ -5,7 +5,7 @@ import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
-import { sinks } from '../logic/islands';
+import { sinks, type IslandDef } from '../logic/islands';
 import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
@@ -16,7 +16,7 @@ import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
 import { pants } from '../logic/visits';
-import { cloudShadows, drawBolt, drawSky, rainRings } from './sky';
+import { cloudShadows, drawBolt, drawSky, driftingLeaves, rainRings, sunRays } from './sky';
 import { dancing, eveningNow, type EveningKind } from '../logic/evening';
 import { WEATHER, weatherNow, weatherStrength } from '../logic/weather';
 
@@ -26,6 +26,8 @@ export interface Ghost { kind: BuildId; tx: number; ty: number }
 
 const CHIPS = { wood: ['#c69355', '#8a5a34'], stone: ['#b7b8b1', '#7d8286'], plant: ['#8fa044', '#5b9f59'], crab: ['#ff8a66', '#ffd9c2'] };
 
+/** Was am Tag durch die Luft segelt. */
+const LEAVES: Partial<Record<IslandDef['look'], string[]>> = { beach: ['#f7b7c9', '#fff1d6', '#a9cf6a'], jungle: ['#7fb04a', '#c9a13e', '#f08fb0', '#4f8f45'], glow: ['#b58cf0', '#7fe0d8', '#e9b8f5'] };
 /** Krabben-Disco: Schläge je Sekunde wie in der Musik, dazu die Farben. */
 const BEAT = 118 / 60;
 const DISCO = ['#ff7ad0', '#7ae6ff', '#ffe066', '#a6ff8a'];
@@ -612,6 +614,11 @@ export class Renderer {
     }
     if (def.look === 'volcano' && !this.calm) this.drawAsh(performance.now() / 1000, W, H, ox, oy);
     if (!wet) this.drawLife(def.look, clock.night, sea, view, X, Y);
+    if (!clock.night && !wet && !this.calm) {
+      const day = Math.min(1, clock.progress * 8, (1 - clock.progress) * 8);
+      if (def.look === 'jungle') sunRays(c, now, view, X, Y, u, day, noon * 2 - 1);
+      if (LEAVES[def.look]) driftingLeaves(c, now, view, X, Y, u, LEAVES[def.look]!, def.look === 'jungle' ? 26 : 14, 0.9);
+    }
     if (ghost) this.drawGhost(g, w, ghost, X, Y);
     this.drawBits(dt, X, Y);
     this.drawNight(g, clock.night, clock.progress, X, Y, sky === 'fog' || sky === 'ash' ? force : 0, evening, party);

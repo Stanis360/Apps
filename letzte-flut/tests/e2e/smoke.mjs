@@ -265,7 +265,7 @@ try {
   await shot('17-menue');
   // Missionen: Auswahl, Leuchtturm bis zum Morgen halten, Koffer suchen, neu laden.
   await page.click('text=/^Missionen/');
-  check(await page.isVisible('text=Nachtschicht im Leuchtturm') && (await page.locator('.missionen .stufen').count()) === 7, 'Sieben Missionen stehen zur Wahl');
+  check(await page.isVisible('text=Nachtschicht im Leuchtturm') && (await page.locator('.missionen .stufen').count()) === 9, 'Neun Missionen stehen zur Wahl');
   await shot('28-missionen');
   const mission = (name, level) => page.locator('.missionen section', { hasText: name }).locator('button').nth(level).click();
   await mission('Nachtschicht im Leuchtturm', 0);

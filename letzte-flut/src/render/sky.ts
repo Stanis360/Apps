@@ -52,6 +52,38 @@ export function cloudShadows(c: C, t: number, view: View, X: (x: number) => numb
   soft(c, X, Y, u, (q, x, y, k) => drift(q, '12,36,66', 0.34 * strength, t, 0.55, 17, 15, view, x, y, k));
 }
 
+/** Sonnenstrahlen fallen schräg durchs Blätterdach. lean ist die Richtung der Sonne, von -1 bis 1. */
+export function sunRays(c: C, t: number, view: View, X: (x: number) => number, Y: (y: number) => number, u: number, strength: number, lean: number) {
+  c.globalCompositeOperation = 'lighter';
+  soft(c, X, Y, u, (q, x, y, k) => {
+    const cell = 5.5, len = 8.5, slant = -lean * 3.2 - 1.2;
+    for (let i = Math.floor(view.x0 / cell) - 2; i <= view.x1 / cell + 2; i++) for (let j = Math.floor(view.y0 / 9) - 1; j <= view.y1 / 9 + 1; j++) {
+      const h = Math.abs(Math.sin(i * 91.3 + j * 47.9) * 43758.5) % 1, on = Math.max(0, Math.sin(t * (0.16 + h * 0.12) + h * 40)) * strength;
+      if (on < 0.03 || h < 0.25) continue;
+      const wide = (0.5 + h * 1.1) * k, x0 = x((i + h) * cell), y0 = y((j + ((h * 7.7) % 1)) * 9), x1 = x0 + slant * k, y1 = y0 + len * k;
+      const g = q.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, 'rgba(255,240,170,0)'); g.addColorStop(0.35, `rgba(255,240,170,${on * 0.2})`); g.addColorStop(1, 'rgba(255,240,170,0)');
+      q.fillStyle = g;
+      // Zwei Breiten übereinander geben weiche Ränder.
+      for (const w of [wide, wide * 0.5]) { q.beginPath(); q.moveTo(x0 - w * 0.5, y0); q.lineTo(x0 + w * 0.5, y0); q.lineTo(x1 + w, y1); q.lineTo(x1 - w, y1); q.fill(); }
+    }
+  });
+  c.globalCompositeOperation = 'source-over';
+}
+
+/** Blätter und Blüten segeln vorbei. colors wechseln je Landschaft. */
+export function driftingLeaves(c: C, t: number, view: View, X: (x: number) => number, Y: (y: number) => number, u: number, colors: string[], n: number, alpha: number) {
+  for (let i = 0; i < n; i++) {
+    const h = Math.abs(Math.sin(i * 57.7) * 43758.5) % 1, h2 = (h * 91.7) % 1;
+    const x = wrap(h * 44 + t * (0.7 + h2 * 0.6) - view.x0, 44) + view.x0 - 2, y = wrap(h2 * 30 + t * (0.35 + h * 0.35) + Math.sin(t * 1.1 + i) * 0.5 - view.y0, 30) + view.y0 - 2;
+    if (x > view.x1 + 1 || y > view.y1 + 1) continue;
+    const turn = t * (1.4 + h) + i, flat = Math.abs(Math.sin(turn * 1.3)), px = X(x), py = Y(y);
+    c.globalAlpha = alpha * 0.25; c.fillStyle = '#10242c'; c.beginPath(); c.ellipse(px + u * 0.12, py + u * 0.75, u * 0.09, u * 0.04, 0, 0, 7); c.fill();
+    c.globalAlpha = alpha; c.fillStyle = colors[i % colors.length]; c.beginPath(); c.ellipse(px, py, u * 0.115, u * (0.025 + flat * 0.05), turn, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+}
+
 /** Ringe, wo Tropfen auf Boden und Wasser fallen. Liegt unter den Figuren. */
 export function rainRings(c: C, t: number, view: View, X: (x: number) => number, Y: (y: number) => number, u: number, power: number) {
   c.lineWidth = Math.max(1, u * 0.025);

@@ -97,7 +97,7 @@ void main() {
 
   if (depth < 0.) {
     col = ground(p, h, slope, glow);
-    float light = clamp(1. - dot(slope, sun.xy) * 1.05, .62, 1.3);
+    float light = clamp(1. - dot(slope, sun.xy) * 1.05, .62, 1.22);
     col *= mix(vec3(.8, .84, 1.), vec3(1.05, 1.02, .94), band(.8, 1.15, light)) * mix(1., light, .8);
     // Nasser Sand, wo eben noch eine Welle war.
     float wet = 1. - band(.0, .2, -depth);
@@ -150,13 +150,16 @@ void main() {
   // Wolkenschatten ziehen über Insel und Meer.
   float cloud = N(p * .011 + vec2(time * .0021, time * .0012)).r * .7 + N(p * .027 + vec2(time * .003, 0.)).g * .3;
   col *= 1. - .17 * band(.52, .66, cloud);
+  // Helles läuft weich aus, statt auszubrennen.
+  float peak = max(col.r, max(col.g, col.b));
+  if (peak > .74) col *= (.74 + .26 * (1. - exp(-(peak - .74) * 2.6))) / peak;
   color = vec4(col + glow, 1.);
 }`;
 
 type Palette = Record<'sandA' | 'sandB' | 'grassA' | 'grassB' | 'forestA' | 'forestB' | 'rockA' | 'rockB' | 'cliff' | 'shallow' | 'deep', string> & { steps: [number, number, number]; ember: number };
 const PALETTE: Record<IslandDef['look'], Palette> = {
   beach: {
-    sandA: '#f1d9a2', sandB: '#e6c687', grassA: '#7fae4a', grassB: '#b2c25c', forestA: '#4d8a48', forestB: '#6da24e', rockA: '#96958a', rockB: '#b9b4a0',
+    sandA: '#f1d9a2', sandB: '#e6c687', grassA: '#74ab4c', grassB: '#a3bf5a', forestA: '#4d8a48', forestB: '#6da24e', rockA: '#96958a', rockB: '#b9b4a0',
     cliff: '#a9804f', shallow: '#5fd0c0', deep: '#125d85', steps: [2, 4.55, 6.95], ember: 0,
   },
   jungle: {
