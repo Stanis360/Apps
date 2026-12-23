@@ -7,6 +7,8 @@ Animierte Erklärvideos zu Fabrikspielen, gebaut mit [Remotion](https://www.remo
 | `Reel` (Hochformat): 5 verstärkte Eisenplatten pro Minute | `texte/reel.json` | `src/Reel.tsx`, `src/Platten.tsx` |
 | `Kohle`: Kohlestrom komplett, 600 MW | `texte/kohle.json` | `src/Kohle.tsx` |
 | `Stahlfabrik`: Die erste Stahlfabrik | `texte/stahlfabrik.json` | `src/Stahlfabrik.tsx` |
+| `Start`: Fahrplan von der Landung bis zur Kohle | `texte/start.json` | `src/Start.tsx` |
+| 4 Reels für 24. bis 27.12., Kennungen in `src/advent/liste.tsx` | siehe dort | `src/advent/` |
 | 7 Reels für Woche 1, Kennungen in `src/woche1/liste.ts` | `texte/geschenke.json` und weitere | `src/woche1/` |
 | `Tipps`: 10 Satisfactory-Tipps | `texte/tipps.json` | `src/Tipps.tsx` |
 

@@ -3,6 +3,7 @@ import {AbsoluteFill} from 'remotion';
 import {F, Text, Welt} from './basis';
 import {FERTIG as KOHLE, Kraftwerk} from './Kohle';
 import {FERTIG as STAHL, Stahlwerk, Traeger} from './Stahlfabrik';
+import {Fahrplan} from './Start';
 import {Ding} from './teile';
 
 const Bild = ({x, y, z, children, werk}: {x: number; y: number; z: number; children: ReactNode; werk: ReactNode}) => (
@@ -34,5 +35,15 @@ const StahlBild = () => (
   </Bild>
 );
 
+const StartBild = () => (
+  <AbsoluteFill>
+    <svg viewBox="0 0 1920 1080" width="100%" height="100%">
+      <rect width={1920} height={1080} fill="#BCD8A6" /><g transform="translate(0 80)"><Fahrplan t={9} von={0} bis={1} ab={[0, 0, 0, 0, 0]} /></g>
+      <rect width={1920} height={330} fill={F.tinte} /><path d="M0 330H1920" stroke={F.gelb} strokeWidth={20} />
+      <Text x={960} y={235} gr={200} farbe={F.gelb}>DER BESTE START</Text>
+    </svg>
+  </AbsoluteFill>
+);
+
 /** Vorschaubilder der langen Videos (1920 x 1080). */
-export const VORSCHAUBILDER: {id: string; bild: FC}[] = [{id: 'KohleBild', bild: KohleBild}, {id: 'StahlfabrikBild', bild: StahlBild}];
+export const VORSCHAUBILDER: {id: string; bild: FC}[] = [{id: 'KohleBild', bild: KohleBild}, {id: 'StahlfabrikBild', bild: StahlBild}, {id: 'StartBild', bild: StartBild}];
