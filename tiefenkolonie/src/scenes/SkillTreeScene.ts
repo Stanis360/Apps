@@ -2,7 +2,8 @@ import Phaser from 'phaser';
 import { T } from '../texts/de';
 import type { ClassId } from '../logic/stats';
 import { SKILLS, XP_PER_POINT, buy, canBuy, freePoints, refund, type SkillId } from '../logic/skills';
-import { COLORS, tappable, textStyle } from './style';
+import { COLORS, sheen, tappable, textStyle } from './style';
+import { Backdrop } from './Backdrop';
 import { host } from './host';
 
 const CARD_W = 360, CARD_H = 112;
@@ -20,7 +21,7 @@ export class SkillTreeScene extends Phaser.Scene {
   create(data: { classId?: ClassId }) {
     this.classId = data.classId ?? 'soldat';
     const { width: w, height: h } = this.scale;
-    this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
+    new Backdrop(this, (this.registry.get('lastLayer') as number | undefined) ?? 1, 0.74);
     this.add.text(w / 2, 50, T.skillTree.title(T.classes[this.classId].name), textStyle(44, '#ffe14d')).setOrigin(0.5);
     this.add.text(w / 2, 160, T.skillTree.help, textStyle(16, '#9a8fb8')).setOrigin(0.5);
     ROW_Y.forEach((y, i) => this.add.text(150, y, T.skillTree.row(i + 1), textStyle(20, '#3ce8d8')).setOrigin(0.5));
@@ -88,6 +89,7 @@ export class SkillTreeScene extends Phaser.Scene {
       const g = this.add.graphics();
       g.fillStyle(owned ? COLORS.visor : can ? 0x5fd068 : COLORS.ink).fillRoundedRect(x - CARD_W / 2 - 4, y - CARD_H / 2 - 4, CARD_W + 8, CARD_H + 8, 20);
       g.fillStyle(owned ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(x - CARD_W / 2, y - CARD_H / 2, CARD_W, CARD_H, 16);
+      sheen(g, x - CARD_W / 2, y - CARD_H / 2, CARD_W, CARD_H, 16);
       const txt = T.skills[sk.id];
       const name = this.add.text(x - CARD_W / 2 + 18, y - 34, txt.name, textStyle(24, owned ? '#ffe14d' : '#ffffff')).setOrigin(0, 0.5);
       const desc = this.add.text(x - CARD_W / 2 + 18, y - 2, txt.desc, { ...textStyle(16, '#d6c8ff'), wordWrap: { width: CARD_W - 36 } }).setOrigin(0, 0.5);

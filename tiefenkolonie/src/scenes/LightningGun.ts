@@ -26,7 +26,7 @@ export class LightningGun {
   private gfx: Phaser.GameObjects.Graphics;
 
   constructor(private run: RunScene) {
-    this.gun = run.add.image(run.player.x, run.player.y, 'blitzrohr').setOrigin(0.1, 0.5).setDepth(9);
+    this.gun = run.add.image(run.player.x, run.player.y, 'blitzrohr').setOrigin(0.15, 0.5).setDepth(10.5);
     this.gfx = run.add.graphics().setDepth(11);
   }
 
@@ -139,7 +139,7 @@ export class LightningGun {
 
   private draw(dt: number) {
     const g = this.gfx.clear(), p = this.run.player;
-    this.gun.setPosition(p.x, p.y);
+    this.gun.setPosition(p.x, p.y + 5);
     if (this.rod) {
       this.rod.ring.setRadius(hopRange(this.stats));
       this.rod.img.setAlpha(this.rodLeft < 1.5 && this.rodLeft % 0.3 < 0.12 ? 0.45 : 1);
@@ -149,7 +149,7 @@ export class LightningGun {
     for (const b of this.bolts) {
       const pts = this.zigzag(b);
       const a = Math.min(1, b.t / 0.12);
-      for (const [color, w, k] of [[0x1b1230, 10, 0.45], [b.surge ? 0xffe14d : 0x7cc7ff, 6, 1], [0xffffff, 2.5, 1]] as const) {
+      for (const [color, w, k] of [[b.surge ? 0xffb03a : 0x3a7cff, 15, 0.22], [0x1b1230, 9, 0.3], [b.surge ? 0xffe14d : 0x7cc7ff, 6, 1], [0xffffff, 2.5, 1]] as const) {
         g.lineStyle(w, color, a * k).beginPath();
         pts.forEach((q, i) => (i ? g.lineTo(q.x, q.y) : g.moveTo(q.x, q.y)));
         g.strokePath();

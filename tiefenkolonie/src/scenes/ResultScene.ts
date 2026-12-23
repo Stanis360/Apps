@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { audio } from '../audio';
 import { T, formatTime } from '../texts/de';
 import { COLORS, textStyle } from './style';
+import { Backdrop } from './Backdrop';
 import { host } from './host';
 import type { ClassId } from '../logic/stats';
 import { LAYERS, type LayerId } from '../logic/layers';
@@ -35,7 +36,7 @@ export class ResultScene extends Phaser.Scene {
     audio.music('basis');
     this.last = data;
     const { width: w } = this.scale;
-    this.add.rectangle(0, 0, w, this.scale.height, COLORS.ink).setOrigin(0);
+    new Backdrop(this, data.layer, 0.6);
     const color = data.outcome === 'tod' ? '#ff4d6d' : data.outcome === 'sieg' ? '#ffe14d' : '#5fd068';
     this.add.text(w / 2, 150, T.result[data.outcome], textStyle(data.outcome === 'tod' ? 40 : 64, color)).setOrigin(0.5);
     const classXp = runClassXp(data.level, data.outcome);

@@ -3,15 +3,15 @@ import { audio } from '../audio';
 import { T } from '../texts/de';
 import { CLASSES, type ClassId } from '../logic/stats';
 import { isTouch } from '../logic/touch';
-import { COLORS, tappable, textStyle } from './style';
+import { COLORS, sheen, tappable, textStyle } from './style';
 import { freePoints, isLayerUnlocked } from '../logic/skills';
 import { LAYER_IDS, type LayerId } from '../logic/layers';
 import { CLASS_FOUNDED, dangerMult, isClassUnlocked } from '../logic/prestige';
 import { isEndlessUnlocked } from '../logic/endless';
+import { Backdrop } from './Backdrop';
 import { host } from './host';
 import { addVolumeSliders } from './volume';
 
-const CLASS_TEX: Record<ClassId, string> = { soldat: 'player', ingenieur: 'turret', geologe: 'ore', tank: 'tank', zaehmer: 'zaehmer', brenner: 'brenner', blitzwerfer: 'blitzwerfer' };
 /** Klassenkarten in zwei Reihen, vier pro Reihe. */
 const CARD_W = 298, CARD_GAP = 14, CARD_COLS = 4;
 /** Am Handy sind die Karten höher und die Schrift größer, dafür fehlen die Tasten-Hinweise. */
@@ -21,6 +21,7 @@ const cardsY = () => (isTouch() ? 292 : 284);
 export class MenuScene extends Phaser.Scene {
   private selected: ClassId = 'soldat';
   layer: LayerId = 1;
+  private backdrop!: Backdrop;
   private layerText!: Phaser.GameObjects.Text;
   private layerHint!: Phaser.GameObjects.Text;
   private dangerText!: Phaser.GameObjects.Text;
@@ -35,16 +36,12 @@ export class MenuScene extends Phaser.Scene {
     // gesperrte gemerkte Klasse (nach Zurücksetzen) fällt auf Soldat zurück
     const last = (this.registry.get('lastClass') as ClassId | undefined) ?? 'soldat';
     this.selected = isClassUnlocked(host().prestige, last) ? last : 'soldat';
-    this.add.rectangle(0, 0, w, h, COLORS.ink).setOrigin(0);
-    for (let i = 0; i < 26; i++) {
-      this.add.image(Phaser.Math.Between(40, w - 40), Phaser.Math.Between(40, h - 40), i % 3 ? 'gem' : 'ore')
-        .setAlpha(0.25).setScale(Phaser.Math.FloatBetween(0.8, 1.6)).setAngle(Phaser.Math.Between(-20, 20));
-    }
     const touch = isTouch();
-    this.add.text(w / 2, touch ? 52 : 100, T.title, textStyle(touch ? 60 : 76, '#ffe14d')).setOrigin(0.5);
     // Schicht: gesperrte gemerkte Wahl fällt auf Schicht 1 zurück
     const remembered = (this.registry.get('lastLayer') as LayerId | undefined) ?? 1;
     this.layer = isLayerUnlocked(host().progress, remembered) ? remembered : 1;
+    this.backdrop = new Backdrop(this, this.layer);
+    this.add.text(w / 2, touch ? 52 : 100, T.title, textStyle(touch ? 60 : 76, '#ffe14d')).setOrigin(0.5);
     this.registry.set('lastLayer', this.layer);
     this.layerText = this.add.text(w / 2, touch ? 120 : 166, '', textStyle(touch ? 30 : 26, '#3ce8d8')).setOrigin(0.5).setInteractive({ useHandCursor: true });
     this.layerHint = this.add.text(w / 2, touch ? 152 : 200, '', textStyle(16, '#9a8fb8')).setOrigin(0.5);
@@ -65,7 +62,7 @@ export class MenuScene extends Phaser.Scene {
       const c = this.add.container(x, cardsY() + row * (ch + gap));
       const g = this.add.graphics();
       const open = isClassUnlocked(host().prestige, id);
-      const icon = this.add.image(-cw / 2 + 36, -4, open ? CLASS_TEX[id] : 'schloss').setScale(open ? 1.4 : 0.9);
+      const icon = this.add.image(-cw / 2 + 36, -4, open ? `held-${id}` : 'schloss').setScale(open ? 1.4 : 0.9);
       const key = this.add.text(cw / 2 - 10, -ch / 2 + 6, `${i + 1}`, textStyle(17, '#ffe14d')).setOrigin(1, 0).setVisible(!touch);
       const name = this.add.text(-cw / 2 + 72, -ch / 2 + 18, T.classes[id].name, textStyle(22)).setOrigin(0, 0.5);
       const desc = this.add.text(-cw / 2 + 72, -ch / 2 + 30, T.classes[id].desc, { ...textStyle(touch ? 17 : 14, '#d6c8ff'), lineSpacing: -3, wordWrap: { width: cw - 82 } }).setOrigin(0, 0);
@@ -163,6 +160,7 @@ export class MenuScene extends Phaser.Scene {
     const free = LAYER_IDS.filter((l) => isLayerUnlocked(host().progress, l));
     this.layer = free[(free.indexOf(this.layer) + 1) % free.length];
     this.registry.set('lastLayer', this.layer);
+    this.backdrop.show(this.layer);
     this.drawLayer();
     this.drawRecords();
   }
@@ -190,7 +188,8 @@ export class MenuScene extends Phaser.Scene {
       g.clear();
       g.fillStyle(on ? COLORS.visor : COLORS.ink).fillRoundedRect(-cw / 2 - 5, -ch / 2 - 5, cw + 10, ch + 10, 24);
       g.fillStyle(on ? 0x4a2f66 : 0x2e1d42).fillRoundedRect(-cw / 2, -ch / 2, cw, ch, 20);
-      c.setAlpha(on ? 1 : 0.65).setScale(on ? 1.03 : 1);
+      sheen(g, -cw / 2, -ch / 2, cw, ch, 20);
+      c.setAlpha(on ? 1 : 0.8).setScale(on ? 1.03 : 1);
     });
   }
 }

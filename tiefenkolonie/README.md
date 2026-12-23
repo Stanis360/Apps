@@ -130,6 +130,17 @@ Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-endlos-design.md`. Reg
 - Level, Karten, Leben, Beute, Schild und Käferrudel kommen mit, Geschütze nicht. Wer stirbt, verliert die Hälfte der ganzen Beute.
 - Besiegte Bosse und Rekorde (je Klasse und Schicht, im Menü auf der Klassenkarte) zählen sofort. Gespeichert unter `tiefenkolonie.endlos`.
 
+## Grafik
+
+Alle Bilder malt das Spiel beim Start selbst, es gibt keine Bilddateien. Der Stil: dunkler Rand, Licht von links oben, grobe Struktur.
+
+- `src/gfx/paint.ts`: Pinsel (`vol` für runde Körper, `plate` für Bleche, `limb`, `shard`, `glow`). `paintTex` legt ein Bild mit mehreren Bewegungsbildern an.
+- `src/gfx/terrain.ts`: Höhlenboden und Fels, Farben je Schicht in `THEMES`. Gemalt wird in Stücken, das Sichtbare zuerst.
+- `src/gfx/sprites.ts`: Figuren, Gegner, Bosse, Geschosse, Effekte.
+- `src/gfx/machines.ts`: Maschinen (`DRAW`), Waren (`ITEMS`), Erze im Boden (`ORES`). Eine neue Maschine oder Ware braucht dort einen Eintrag, ein neues Erz dazu einen in `BaseLook`.
+- `RunLook`, `BaseLook` und `Backdrop` in `src/scenes/` bewegen das Ganze und kennen keine Spielregeln. Neue Karten bekommen ihr Bild in `upgradeArt.ts`.
+- Ruckelt ein Einsatz länger als 3 s, fallen Schatten, Lichtkegel und Schwebeteilchen weg.
+
 ## Entwickeln
 
 ```bash

@@ -4,13 +4,14 @@ import { BALANCE } from '../logic/balance';
 import { burnDps, flameDps, flameHalf, flameRange, Heat, inCone, sparkRange, turnTo, ventDamage } from '../logic/flame';
 import { shotClear } from '../logic/flowfield';
 import { isBossKind } from '../logic/layers';
+import { Pool } from '../gfx/pool';
 import { T } from '../texts/de';
 import { ENEMY_RADIUS, type Enemy, type RunScene } from './RunScene';
 
 const F = BALANCE.flame;
 
 interface Puff { x: number; y: number; vx: number; vy: number; t: number }
-interface Fire { x: number; y: number; until: number; img: Phaser.GameObjects.Arc }
+interface Fire { x: number; y: number; until: number; img: Phaser.GameObjects.Image }
 
 /** Waffe des Brenners: Flamme, Brand, Hitzestoß und Feuerwalze. */
 export class Flamethrower {
@@ -23,10 +24,14 @@ export class Flamethrower {
   private fires: Fire[] = [];
   private nozzle: Phaser.GameObjects.Image;
   private gfx: Phaser.GameObjects.Graphics;
+  private flames: Pool;
+  private burning: Pool;
 
   constructor(private run: RunScene) {
-    this.nozzle = run.add.image(run.player.x, run.player.y, 'duese').setOrigin(0.1, 0.5).setDepth(9);
-    this.gfx = run.add.graphics().setDepth(8);
+    this.nozzle = run.add.image(run.player.x, run.player.y, 'duese').setOrigin(0.15, 0.5).setDepth(10.5);
+    this.gfx = run.add.graphics().setDepth(8.2);
+    this.flames = new Pool(run, 'flamme', 8, true);
+    this.burning = new Pool(run, 'brand', 8.1);
   }
 
   private get now() { return this.run.state.timeSec; }
@@ -66,7 +71,7 @@ export class Flamethrower {
     const ring = run.add.circle(p.x, p.y, F.vent.radius, 0xff7a2e, 0.35).setStrokeStyle(8, 0xffe14d, 0.9).setDepth(12).setScale(0.15);
     run.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 320, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
     if (s.fireFloor) {
-      const img = run.add.circle(p.x, p.y, F.floor.radius, 0xff6b3d, 0.3).setDepth(1);
+      const img = run.add.image(p.x, p.y, 'glutfleck').setDisplaySize(F.floor.radius * 2, F.floor.radius * 2).setDepth(1);
       this.fires.push({ x: p.x, y: p.y, until: this.now + F.floor.sec, img });
     }
     const dmg = ventDamage(s, run.gearDamage, h);
@@ -155,18 +160,21 @@ export class Flamethrower {
       // an Wänden endet die Flamme
       return o.t > 0 && shotClear(run.map, p, o, 1);
     });
+    this.flames.begin();
     for (const o of this.puffs) {
       const k = 1 - o.t / life;
-      g.fillStyle(k < 0.3 ? 0xffe14d : k < 0.65 ? 0xff9a2e : 0xe8432e, 0.85 - k * 0.55).fillCircle(o.x, o.y, 5 + k * 18);
+      this.flames.put(o.x, o.y).setTint(k < 0.3 ? 0xffe07a : k < 0.65 ? 0xff9a3e : 0xf0502e).setAlpha(0.95 - k * 0.7).setScale((9 + k * 26) / 32).setRotation(o.vx + k * 3);
     }
+    this.flames.end();
+    this.burning.begin();
     const view = run.cameras.main.worldView;
     for (const e of run.activeEnemies()) {
       if (!this.isBurning(e) || !view.contains(e.x, e.y)) continue;
-      const y = e.y - ENEMY_RADIUS[e.kind], f = Math.sin(this.now * 20 + e.x) * 3;
-      g.fillStyle(0xff7a2e).fillTriangle(e.x - 8, y + 5, e.x + 8, y + 5, e.x + f, y - 16);
-      g.fillStyle(0xffe14d).fillTriangle(e.x - 4, y + 5, e.x + 4, y + 5, e.x + f / 2, y - 6);
+      const r = ENEMY_RADIUS[e.kind];
+      this.burning.put(e.x, e.y - r * 0.4).setScale(0.55 + r / 40).setFrame(Math.floor(this.now * 12 + e.x) % 4);
     }
-    this.nozzle.setPosition(p.x, p.y).setRotation(this.angle).setTint(this.heat.jammed ? 0xff6a50 : 0xffffff);
+    this.burning.end();
+    this.nozzle.setPosition(p.x, p.y + 5).setRotation(this.angle).setTint(this.heat.jammed ? 0xff6a50 : 0xffffff);
     // Hitze direkt über dem Kopf, damit man nicht in die Ecke schauen muss
     const h = this.heat.value;
     if (h > 0.02) {

@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { T } from '../texts/de';
 import type { BaseScene } from './BaseScene';
-import { COLORS, tappable, textStyle } from './style';
+import { COLORS, sheen, tappable, textStyle } from './style';
 
 export const PANEL_W = 960;
 const HEAD = 104;
@@ -27,6 +27,7 @@ export abstract class ListPanel {
     const panel = scene.add.graphics();
     panel.fillStyle(COLORS.ink).fillRoundedRect(x - 5, top - 5, PANEL_W + 10, height + 10, 22);
     panel.fillStyle(0x4a2f66).fillRoundedRect(x, top, PANEL_W, height, 18);
+    sheen(panel, x, top, PANEL_W, height, 18);
     this.back = scene.add.graphics();
     this.head = scene.add.text(x + 24, top + 50, '', { ...textStyle(16), lineSpacing: 2 });
     this.box = scene.add.container(0, 0, [

@@ -4,7 +4,7 @@ import { T } from '../texts/de';
 import { depthMult, ENDLESS } from '../logic/endless';
 import { LAYERS } from '../logic/layers';
 import type { RunScene } from './RunScene';
-import { COLORS, textStyle } from './style';
+import { COLORS, sheen, textStyle } from './style';
 
 const CARD_W = 400, CARD_H = 230;
 
@@ -43,6 +43,7 @@ export class DescendScene extends Phaser.Scene {
     g.fillStyle(COLORS.ink).fillRoundedRect(-CARD_W / 2 - 4, -CARD_H / 2 - 4, CARD_W + 8, CARD_H + 8, 22);
     g.fillStyle(0x3d2552).fillRoundedRect(-CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 18);
     g.fillStyle(color).fillRoundedRect(-CARD_W / 2, -CARD_H / 2, CARD_W, 72, { tl: 18, tr: 18, bl: 0, br: 0 });
+    sheen(g, -CARD_W / 2, -CARD_H / 2, CARD_W, CARD_H, 18);
     const head = this.add.text(0, -CARD_H / 2 + 36, `${key} · ${title}`, { ...textStyle(30, '#1b1230'), strokeThickness: 0 }).setOrigin(0.5);
     const body = this.add.text(0, 36, desc, { ...textStyle(22, '#ffffff'), align: 'center', lineSpacing: 4 }).setOrigin(0.5);
     const c = this.add.container(x, y, [g, head, body]).setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true });

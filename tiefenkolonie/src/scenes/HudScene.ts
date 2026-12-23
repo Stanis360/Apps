@@ -52,9 +52,11 @@ export class HudScene extends Phaser.Scene {
     // Erfahrung ganz oben über die volle Breite
     g.fillStyle(COLORS.ink).fillRect(0, 0, w, 24);
     g.fillStyle(COLORS.xp).fillRect(3, 3, (w - 6) * Math.min(1, s.xp.xp / xpForLevel(s.xp.level)), 18);
+    g.fillStyle(0xffffff, 0.3).fillRect(3, 4, (w - 6) * Math.min(1, s.xp.xp / xpForLevel(s.xp.level)), 6);
     // Leben
     g.fillStyle(COLORS.ink).fillRoundedRect(20, 64, 240, 26, 8);
     g.fillStyle(COLORS.hp).fillRoundedRect(23, 67, 234 * Math.max(0, s.hp / s.stats.maxHp), 20, 6);
+    g.fillStyle(0xffffff, 0.28).fillRoundedRect(25, 68, Math.max(0, 230 * (s.hp / s.stats.maxHp)), 6, 3);
     // beim Heilen schimmert die Leiste grün
     if (s.stats.regen > 0 && s.hp > 0 && s.hp < s.stats.maxHp) {
       g.fillStyle(0x6dff9d, 0.3 + 0.2 * Math.sin(this.time.now / 180)).fillRoundedRect(23, 67, 234 * (s.hp / s.stats.maxHp), 9, 5);
@@ -91,6 +93,7 @@ export class HudScene extends Phaser.Scene {
       t.setText(T.hud.bosses[boss.kind as keyof typeof T.hud.bosses] + (boss.kind === 'eisenkoloss' ? ` · ${plated ? T.hud.platesOn : T.hud.platesGone}` : '') + (mutter ? ` · ${T.hud.mutter(mutter.mode, mutter.stage + 1)}` : '') + (boss.rage > 0 ? ` · ${T.hud.rage(boss.rage)}` : '')).setX(cx);
       g.fillStyle(COLORS.ink).fillRoundedRect(cx - bw / 2, 40, bw, 34, 10);
       g.fillStyle(plated ? COLORS.steel : COLORS.boss).fillRoundedRect(cx - bw / 2 + 4, 44, (bw - 8) * Math.max(0, boss.hp / boss.maxHp), 26, 8);
+      g.fillStyle(0xffffff, 0.25).fillRoundedRect(cx - bw / 2 + 7, 46, (bw - 14) * Math.max(0, boss.hp / boss.maxHp), 8, 4);
       if (mutter) for (const k of [1 / 3, 2 / 3]) g.fillStyle(COLORS.ink).fillRect(cx - bw / 2 + 4 + (bw - 8) * k - 2, 44, 4, 26);
     });
     if (bosses.length > 0) this.timeText.setText('');

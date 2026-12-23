@@ -272,8 +272,8 @@ export class Urnest {
 
   private dirt(at: Pt) {
     const run = this.run;
-    const c = run.add.circle(at.x + (Math.random() - 0.5) * 18, at.y + (Math.random() - 0.5) * 18, 8 + Math.random() * 7, 0x8a4a78).setStrokeStyle(3, INK).setDepth(3);
-    run.tweens.add({ targets: c, alpha: 0, scale: 0.5, delay: 500, duration: 500, onComplete: () => c.destroy() });
+    const c = run.add.image(at.x + (Math.random() - 0.5) * 18, at.y + (Math.random() - 0.5) * 18, 'stein').setTint(0xc878ac).setScale(0.6 + Math.random() * 0.5).setRotation(Math.random() * 6).setDepth(3);
+    run.tweens.add({ targets: c, alpha: 0, scale: 0.3, delay: 500, duration: 500, onComplete: () => c.destroy() });
   }
 
   // ---- Zeichnen ----

@@ -5,6 +5,8 @@ import { nearestFloor } from '../logic/cave';
 import { depthMult } from '../logic/endless';
 import { geyserWarns, isLava, makeGeysers, onFloor, stepGeyser, WormCycle, type Geyser } from '../logic/glut';
 import { dangerMult } from '../logic/prestige';
+import { Pool } from '../gfx/pool';
+import { paintLake } from '../gfx/terrain';
 import { T } from '../texts/de';
 import { ENEMY_RADIUS, type Enemy, type RunScene } from './RunScene';
 
@@ -34,6 +36,7 @@ export class GlutCave {
   private tickMs = 0;
   private bubbleMs = 0;
   private lavaTiles: Pt[] = [];
+  private pools: Record<'puddle' | 'mound' | 'lob', Pool>;
   private ground: Phaser.GameObjects.Graphics;
   private air: Phaser.GameObjects.Graphics;
 
@@ -42,6 +45,7 @@ export class GlutCave {
     this.geysers = makeGeysers(run.map, run.rng).map((g) => ({ ...g, img: run.add.image(g.x, g.y, 'geysir').setDepth(2) }));
     this.ground = run.add.graphics().setDepth(3.5);
     this.air = run.add.graphics().setDepth(12);
+    this.pools = { puddle: new Pool(run, 'pfuetze', 3.4), mound: new Pool(run, 'huegel', 3.6), lob: new Pool(run, 'brocken', 12.1) };
   }
 
   private get now() { return this.run.state.timeSec; }
@@ -53,7 +57,7 @@ export class GlutCave {
     return Math.hypot(this.run.player.x - at.x, this.run.player.y - at.y) <= r;
   }
 
-  /** Seen als runde, zusammengewachsene Flecken; je See ein Bild. */
+  /** Seen mit rundem Ufer; je See ein Bild und eine zweite Glut, die langsam auf- und abblendet. */
   private drawLakes() {
     const run = this.run, m = run.map, seen = new Set<number>();
     let n = 0;
@@ -71,30 +75,11 @@ export class GlutCave {
       }
       const x0 = Math.min(...lake.map((t) => t.x)) - 2, y0 = Math.min(...lake.map((t) => t.y)) - 2;
       const w = (Math.max(...lake.map((t) => t.x)) - x0 + 3) * 32, h = (Math.max(...lake.map((t) => t.y)) - y0 + 3) * 32;
-      const g = run.make.graphics({ x: 0, y: 0 }, false);
-      // Kreise je Feld, dazwischen aufgefüllt: ergibt einen glatten, runden Umriss
-      const blob = (tiles: Pt[], r: number, color: number, alpha = 1) => {
-        const has = (x: number, y: number) => tiles.some((t) => t.x === x && t.y === y);
-        g.fillStyle(color, alpha);
-        for (const t of tiles) {
-          const cx = (t.x - x0 + 0.5) * 32, cy = (t.y - y0 + 0.5) * 32, right = has(t.x + 1, t.y), down = has(t.x, t.y + 1);
-          g.fillCircle(cx, cy, r);
-          if (right) g.fillRect(cx, cy - r, 32, 2 * r);
-          if (down) g.fillRect(cx - r, cy, 2 * r, 32);
-          if (right && down && has(t.x + 1, t.y + 1)) g.fillRect(cx, cy, 32, 32);
-        }
-      };
-      for (const [r, alpha] of [[48, 0.05], [36, 0.07]]) { g.fillStyle(0xff6a1f, alpha); for (const t of lake) g.fillCircle((t.x - x0 + 0.5) * 32, (t.y - y0 + 0.5) * 32, r); }
-      blob(lake, 24, 0x1c0f13);
-      blob(lake, 20, 0xc9300c);
-      blob(lake, 15, 0xff7a2b);
-      // hell nur dort, wo rundum Lava ist
-      blob(lake.filter((t) => [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([dx, dy]) => m.tiles[t.y + dy][t.x + dx] === 'lava')), 15, 0xffb03a);
-      const key = `lavasee-${n++}`;
-      if (run.textures.exists(key)) run.textures.remove(key);
-      g.generateTexture(key, w, h);
-      g.destroy();
-      run.add.image(x0 * 32, y0 * 32, key).setOrigin(0).setDepth(1);
+      const own = new Set(lake.map((t) => t.y * m.width + t.x));
+      const [shore, heat] = paintLake(run.textures, `lavasee-${n++}`, w / 32, h / 32, (lx, ly) => own.has((ly + y0) * m.width + lx + x0));
+      run.add.image(x0 * 32, y0 * 32, shore).setOrigin(0).setDepth(1);
+      const hot = run.add.image(x0 * 32, y0 * 32, heat).setOrigin(0).setDepth(1.1).setAlpha(0);
+      run.tweens.add({ targets: hot, alpha: 0.95, yoyo: true, repeat: -1, duration: 2600 + n * 170, ease: 'Sine.easeInOut' });
       this.lavaTiles.push(...lake.map((t) => ({ x: (t.x + 0.5) * 32, y: (t.y + 0.5) * 32 })));
     }
   }
@@ -294,21 +279,22 @@ export class GlutCave {
 
   private dirt(at: Pt) {
     const run = this.run;
-    const c = run.add.circle(at.x + (Math.random() - 0.5) * 18, at.y + (Math.random() - 0.5) * 18, 8 + Math.random() * 7, 0x8a645a).setStrokeStyle(3, 0x1c0f13).setDepth(3);
-    run.tweens.add({ targets: c, alpha: 0, scale: 0.5, delay: 500, duration: 500, onComplete: () => c.destroy() });
+    const c = run.add.image(at.x + (Math.random() - 0.5) * 18, at.y + (Math.random() - 0.5) * 18, 'stein').setTint(0xc09488).setScale(0.6 + Math.random() * 0.5).setRotation(Math.random() * 6).setDepth(3);
+    run.tweens.add({ targets: c, alpha: 0, scale: 0.3, delay: 500, duration: 500, onComplete: () => c.destroy() });
   }
 
   // ---- Zeichnen ----
 
   private draw(dt: number) {
     const g = this.ground.clear(), a = this.air.clear(), t = this.now;
+    for (const p of Object.values(this.pools)) p.begin();
     const danger = (x: number, y: number, r: number, k: number) => {
       g.fillStyle(0xff3a1e, 0.28).fillCircle(x, y, r).lineStyle(4, 0xffd24a, 0.95).strokeCircle(x, y, r).lineStyle(4, 0xff7a2b, 1).strokeCircle(x, y, r * Math.min(1, k));
     };
     for (const p of this.puddles) {
       if (!this.seen(p)) continue;
       const k = Math.min(1, (p.until - t) / 0.6);
-      g.fillStyle(0x1c0f13, 0.8 * k).fillCircle(p.x, p.y, p.r).fillStyle(0xd93a10, k).fillCircle(p.x, p.y, p.r - 4).fillStyle(0xff9a33, k).fillCircle(p.x + 3, p.y + 2, p.r - 14);
+      this.pools.puddle.put(p.x, p.y).setDisplaySize(p.r * 2.1, p.r * 2.1).setAlpha(k).setRotation(p.x);
     }
     for (const o of this.geysers) {
       if (!this.seen(o)) continue;
@@ -320,12 +306,13 @@ export class GlutCave {
     for (const l of this.leaping.values()) if (this.seen(l)) danger(l.x, l.y, S.radius, l.t / (S.crouchSec + S.flightSec));
     const w = this.worm;
     if (w?.cycle.phase === 'warnen') danger(w.e.x, w.e.y, W.burstRadius, w.cycle.t / W.warnSec);
-    if (w?.cycle.phase === 'graben' && this.seen(w.e)) g.fillStyle(0x1c0f13).fillCircle(w.e.x, w.e.y, 27).fillStyle(0x9a7266).fillCircle(w.e.x, w.e.y, 23);
+    if (w?.cycle.phase === 'graben' && this.seen(w.e)) this.pools.mound.put(w.e.x, w.e.y).setRotation(t * 5);
     for (const o of this.lobs) {
       const k = o.t / W.spitFlightSec, x = o.fx + (o.x - o.fx) * k, y = o.fy + (o.y - o.fy) * k - Math.sin(k * Math.PI) * 90;
       danger(o.x, o.y, W.spitRadius, k);
-      a.fillStyle(0x1c0f13).fillCircle(x, y, 12).fillStyle(0xffb03a).fillCircle(x, y, 9);
+      this.pools.lob.put(x, y).setRotation(t * 6);
     }
+    for (const p of Object.values(this.pools)) p.end();
     if (w?.cycle.dazed) for (let i = 0; i < 4; i++) {
       const q = t * 4 + (i * Math.PI) / 2, x = w.e.x + Math.cos(q) * 40, y = w.e.y - 52 + Math.sin(q) * 11;
       a.fillStyle(0x1c0f13).fillCircle(x, y, 8).fillStyle(0xffe14d).fillCircle(x, y, 5);
