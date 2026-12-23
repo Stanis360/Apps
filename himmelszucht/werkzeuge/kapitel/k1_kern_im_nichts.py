@@ -4,10 +4,11 @@ def kapitel(Kapitel):
     q = k.quest
 
     # --- Hauptweg ---------------------------------------------------------
-    q("allein", "Allein im Nichts", 0, 0, [("minecraft:oak_log", 8)], """
+    q("allein", "Allein im Nichts", 0, 0, [("fort", "himmelszucht:erstes_holz")], """
         Eine Insel, ein Baum, ein Teich und eine alte Kiste. Sonst nur Himmel.
-        Fang mit dem Baum an. Warte danach, bis die Blätter verschwinden: Du brauchst ihre Setzlinge.
-        """, lohn=[("minecraft:oak_sapling", 2), ("minecraft:bone_meal", 8)], art="haupt")
+        Fang mit dem Baum an und nimm acht Stämme. Fallen beim Verschwinden der Blätter Setzlinge, heb sie auf.
+        In der Kiste liegen auch zwei. Sie sind der Anfang von allem, was hier je wachsen wird.
+        """, lohn=[("minecraft:oak_sapling", 2), ("minecraft:bone_meal", 8)], art="haupt", symbol="minecraft:oak_log")
     q("werkzeug", "Werkzeug aus Holz", 2, 0, ["minecraft:crafting_table", "minecraft:wooden_pickaxe"], """
         Mehr als eine Holzspitzhacke brauchst du nicht, um von hier wegzukommen.
         """, "allein", [("minecraft:apple", 3), 10], "haupt")
@@ -66,10 +67,11 @@ def kapitel(Kapitel):
     q("kiste", "Die alte Kiste", 0, 2, [("haken", "Kiste ausgeräumt")], """
         Neben dem Teich steht eine Truhe mit Notgepäck. Weizensamen und Zuckerrohr darin gibt es nur einmal, also pflanz sie ein.
         """, "allein", [("minecraft:wheat_seeds", 3)], symbol="minecraft:chest")
-    q("wald", "Ein kleiner Wald", 2, 2, [("minecraft:oak_sapling", 8)], """
-        Stämme brauchst du noch lange. Ein paar Bäume am Rand reichen.
+    q("wald", "Ein kleiner Wald", 2, 2, [("fort", "himmelszucht:setzlinge")], """
+        Stämme brauchst du noch lange. Sammle acht gleiche Setzlinge, ein paar Bäume am Rand reichen.
         Hältst du beim Abbauen die Ultimine-Taste, fällt ein ganzer Baum auf einmal.
-        """, "allein", [("minecraft:birch_sapling", 2), ("minecraft:spruce_sapling", 4)])
+        """, "allein", [("minecraft:birch_sapling", 2), ("minecraft:spruce_sapling", 4)],
+      symbol="minecraft:oak_sapling")
     q("fremdes_holz", "Fremdes Holz", 2, 3, [("minecraft:birch_log", 16), ("minecraft:spruce_log", 16)], """
         Hell und dunkel nebeneinander sieht jede Insel gleich besser aus.
         """, "wald", [("minecraft:cherry_sapling", 2), ("minecraft:jungle_sapling", 4), ("minecraft:acacia_sapling", 2),

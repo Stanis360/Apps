@@ -74,9 +74,49 @@
   // The list of templates being available. The first entry is the default template.
   "templateList": [
     {
-      "name": "Ein Kern im Nichts",
-      "desc": "Eine kleine Insel, ein alter Sockel und viel Leere",
+      "name": "Allein im Nichts",
+      "desc": "Eine Eiche, ein Teich und viel Leere",
       "file": "kern_im_nichts.nbt",
+      "spawns": "kern",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "Kirschhain",
+      "desc": "Rosa Blätter und weiches Moos",
+      "file": "kirschhain.nbt",
+      "spawns": "kern",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "Vergessene Oase",
+      "desc": "Sand, Kakteen und eine Palme",
+      "file": "oase.nbt",
+      "spawns": "kern",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "Eisscholle",
+      "desc": "Schnee, blaues Eis und eine Fichte",
+      "file": "eisscholle.nbt",
+      "spawns": "kern",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "Pilzgarten",
+      "desc": "Riesenpilze, die leise glimmen",
+      "file": "pilzgarten.nbt",
+      "spawns": "kern",
+      "surroundingBlocks": "default",
+      "spreads": "default"
+    },
+    {
+      "name": "Kristallruine",
+      "desc": "Alte Säulen und Amethyst",
+      "file": "kristallruine.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",
       "spreads": "default"
