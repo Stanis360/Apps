@@ -166,7 +166,7 @@ function tree(c: Ctx, v: number) {
 }
 
 /** Baumsorten. Sie wachsen in Gruppen, siehe treeKind. Holz geben alle gleich viel. */
-export type TreeKind = 'oak' | 'birch' | 'pine' | 'blossom' | 'mango' | 'flame' | 'ember' | 'dragon';
+export type TreeKind = 'oak' | 'birch' | 'pine' | 'blossom' | 'mango' | 'flame' | 'ember' | 'dragon' | 'coral' | 'willow';
 function birch(c: Ctx, v: number) {
   shadow(c, 3, 1, 14, 5.5);
   const lean = [2, -2, 0][v];
@@ -224,11 +224,45 @@ function dragonTree(c: Ctx, v: number) {
   for (let i = 0; i < 150; i++) { const a = rng() * 6.283, r = Math.sqrt(rng()), x = Math.cos(a) * r * 26, y = -52 + Math.sin(a) * r * 9 - (1 - Math.abs(x) / 27) * 5, t = Math.max(0, Math.min(5, Math.round(2.6 - x * 0.05 - Math.sin(a) * r * 2 + rng()))), d = -1.57 + x * 0.05 + (rng() - 0.5); line(c, [x, y, x + Math.cos(d) * 6, y + Math.sin(d) * 5], tones[t], 1.7); }
   for (const [x, y] of [[-15, -50], [4, -55], [15, -51]]) oval(c, x, y, 1.9, 1.9, '#e4573d');
 }
+/** Leuchtkoralle an Land: verzweigt sich immer feiner, die Spitzen leuchten. */
+function coralTree(c: Ctx, v: number) {
+  shadow(c, 3, 1, 17, 6);
+  const tones = GLOW_CAPS[v], rng = dice(v * 13 + 101), tips: [number, number, number][] = [], limbs: [number[], number][] = [];
+  const grow = (x: number, y: number, a: number, len: number, wide: number) => {
+    const bend = a + (rng() - 0.5) * 0.3, mx = x + Math.cos(bend) * len * 0.55, my = y + Math.sin(bend) * len * 0.55, ex = mx + Math.cos(a) * len * 0.5, ey = my + Math.sin(a) * len * 0.5;
+    limbs.push([[x, y, mx, my, ex, ey], wide]);
+    if (wide < 2.4) { tips.push([ex, ey, wide]); return; }
+    for (const s of [-1, 1]) grow(ex, ey, Math.max(-2.95, Math.min(-0.2, a + s * (0.36 + rng() * 0.28))), len * (0.7 + rng() * 0.12), wide * 0.68);
+  };
+  for (const [x, a, len] of [[-4, -2.15, 13], [4, -1.0, 13], [0, -1.57, 17]]) grow(x, 3, a, len, 6.4);
+  // Erst die dunkle Seite, dann Farbe und Lichtkante, damit die Äste ineinander übergehen.
+  for (const [pts, wide] of limbs) line(c, pts.map((q, i) => (i % 2 ? q + 0.9 : q + 0.9)), tones[0], wide);
+  for (const [pts, wide] of limbs) line(c, pts, tones[1], wide * 0.78);
+  for (const [pts, wide] of limbs) line(c, pts.map((q) => q - wide * 0.14), tones[2], wide * 0.26);
+  for (const [x, y, wide] of tips) { oval(c, x, y, wide * 0.95, wide, tones[2]); oval(c, x - 0.3, y - 0.4, wide * 0.55, wide * 0.55, tones[3]); }
+}
+/** Laternenweide: dunkler Stamm, lange Leuchtfäden mit kleinen Laternen daran. */
+function lanternWillow(c: Ctx, v: number) {
+  shadow(c, 3, 1, 20, 7);
+  const tones = GLOW_CAPS[v], rng = dice(v + 121);
+  trunk(c, [-6, 3.5, -3.6, -5, -4.6, -20, -14, -38, -10, -40, 0, -26, 9, -41, 13, -38, 4, -19, 4.4, -5, 8, 3.5, 1, 2.4], '#443a6b', '#6d62a0', '#28224a', v + 71);
+  for (const [x, y, rx, ry] of [[-11, -42, 14, 9], [11, -43, 14, 9], [0, -50, 17, 10]]) oval(c, x, y, rx, ry, '#1b2c55');
+  const strand = (x: number, y: number, len: number, col: string, wide: number, lamp: boolean) => {
+    const out = x * 0.2;
+    c.beginPath(); c.moveTo(x * 0.6, y - 5); c.quadraticCurveTo(x + out, y - 3, x + out, y + len); c.strokeStyle = col; c.lineWidth = wide; c.stroke();
+    if (lamp) { oval(c, x + out, y + len, 1.9, 2.5, tones[2]); oval(c, x + out, y + len + 0.3, 1.1, 1.5, tones[3]); }
+  };
+  for (let i = 0; i < 24; i++) { const t = (i + rng() * 0.6) / 24, x = (t * 2 - 1) * 20; strand(x, -46 + Math.abs(x) * 0.2, 16 + rng() * 13, tones[0], 1.8, false); }
+  foliage(c, 0, -49, 19, 9, [...tones.slice(0, 1), '#1d3f6d', tones[0], tones[1], tones[1], tones[2]], 130, v + 72, 2.7);
+  for (let i = 0; i < 17; i++) { const t = (i + rng() * 0.6) / 17, x = (t * 2 - 1) * 21; strand(x, -44 + Math.abs(x) * 0.2, 9 + rng() * 16, i % 2 ? tones[1] : tones[2], 1.2, i % 2 === 0); }
+}
 /** Welche Sorte steht hier? Sanfte Wellen über die Karte ergeben Haine, dazwischen mischt es sich. */
 export function treeKind(land: IslandDef['look'], tx: number, ty: number, h: number, look: number): TreeKind {
   const a = Math.sin(tx * 0.23 + ty * 0.11) + Math.sin(ty * 0.19 - tx * 0.07) + (look - 0.5) * 1.1;
   // Der Drachenbaum hält sich unten am Ufer, oben glimmt und verkohlt alles.
   if (land === 'volcano') return h < 4.2 && a < 0.45 ? 'dragon' : a > 0.7 || (h > 4.2 && a < -1) ? 'ember' : 'oak';
+  // Korallen wachsen unten, Weiden in Hainen, sonst stehen Pilze.
+  if (land === 'glow') return h < 3.6 && a < -0.25 ? 'coral' : a > 0.75 ? 'willow' : 'oak';
   if (land === 'jungle') return a > 1.15 ? 'flame' : a < -0.95 ? 'mango' : 'oak';
   if (h > 5.6 || (h > 4.6 && look > 0.6)) return look > 0.22 ? 'pine' : 'birch';
   return a > 0.85 ? 'birch' : a < -1.05 ? 'blossom' : 'oak';
@@ -777,6 +811,7 @@ export function objectSprite(kind: ObjectKind, look: number, damage: number, ful
   const v = third(look);
   if (luggage) return sprite(`suitcase${v}`, 40, 36, 20, 24, (c) => suitcase(c, v), true);
   if (land === 'glow') {
+    if (wood === 'coral' || wood === 'willow') return sprite(`${wood}${v}`, 72, 80, 36, 68, (c) => (wood === 'coral' ? coralTree : lanternWillow)(c, v), true);
     if (kind === 'palm' || kind === 'tree') return sprite(`glow${kind}${v}`, 64, 74, 32, 62, (c) => glowTree(c, v, kind === 'palm'), true);
     if (kind === 'giant') return sprite(`glowgiant${v}`, 100, 122, 50, 106, (c) => glowGiant(c, v), true);
   }
@@ -893,7 +928,7 @@ export function itemSprite(item: Item): Sprite {
   });
 }
 
-export type DecorKind = 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones' | 'glowcap' | 'bluetuft' | 'firelily' | 'steam';
+export type DecorKind = 'curl' | 'starbloom' | 'shell' | 'star' | 'pebbles' | 'driftwood' | 'tuft' | 'drytuft' | 'daisy' | 'poppy' | 'orchid' | 'fern' | 'mushroom' | 'leaves' | 'bones' | 'glowcap' | 'bluetuft' | 'firelily' | 'steam';
 /** Kleinkram für den Boden, siehe decor.ts. */
 export function decorSprite(kind: DecorKind, v: number): Sprite {
   return sprite(`decor-${kind}${v}`, 28, 24, 14, 16, (c) => {
@@ -956,6 +991,15 @@ export function decorSprite(kind: DecorKind, v: number): Sprite {
       case 'glowcap':
         for (const [x, y, r] of [[-4, 1, 3.6], [2.4, -1, 4.6], [6.6, 3, 2.8]]) mushroom(c, x, y + 2, r * 1.7, r, GLOW_CAPS[v], v);
         break;
+      case 'curl':
+        // Eingerollte Farne, die Schnecke leuchtet.
+        for (const [x, l, s] of [[-4, 9, -1], [1, 13, 1], [5, 7, 1]]) {
+          c.beginPath(); c.moveTo(x, 4); c.quadraticCurveTo(x - s * 2, 4 - l * 0.6, x, 4 - l);
+          for (let t = 0; t < 7; t += 0.5) { const r = 2.7 * (1 - t / 8); c.lineTo(x + s * (2.7 - Math.cos(t) * r), 4 - l - Math.sin(t) * r); }
+          c.strokeStyle = GLOW_CAPS[v][1]; c.lineWidth = 1.7; c.stroke(); c.strokeStyle = GLOW_CAPS[v][3]; c.lineWidth = 0.6; c.stroke();
+        }
+        break;
+      case 'starbloom': flowers(['#c9fff0', '#e6c9ff', '#cfe4ff'][v], '#ffe58a', 3); break;
       case 'bluetuft': blades(['#1f5f68', '#2f8582', '#63b8a0', '#8f8fd8'], 7, 9); break;
       case 'leaves':
         for (let i = 0; i < 4; i++) oval(c, -7 + rng() * 14, -2 + rng() * 6, 2.3, 1.1, ['#b5803c', '#8f9a3c', '#c9a14a'][i % 3], rng() * 3);

@@ -166,7 +166,7 @@ export const TASK_TEXT = {
 export const SAIL_TEXT = {
   to: (name: string) => `Kurs: ${name}`,
   keys: 'W und S oder Pfeiltasten: steuern. A und D: bremsen und Gas geben. Leertaste: über Hindernisse springen, außer Felsen.',
-  skip: 'Überspringen (Esc)', empty: 'Noch keine Beute', hull: 'Rumpf',
+  skip: 'Überspringen (Esc)', empty: 'Keine Beute an Bord', hull: 'Rumpf',
   done: (loot: string) => (loot ? `Angekommen! An Bord waren: ${loot}.` : 'Angekommen, aber mit leeren Händen.'),
   wrecked: 'Das Boot ist zerschellt und die Beute versunken. Du wirst an Land gespült.',
   offer: 'Unterwegs treibt Ladung vom Kreuzfahrtschiff. Was du einsammelst, hast du auf der nächsten Insel.',

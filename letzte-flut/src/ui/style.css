@@ -57,7 +57,7 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #knoepfe button:hover, .platz:hover { background: #1b4a57; }
 
 #koerper { left: 16px; bottom: 16px; width: 230px; padding: 12px 14px; display: grid; gap: 8px; }
-.wert { display: grid; grid-template-columns: 62px 1fr; align-items: center; font-weight: 700; font-size: 15px; }
+.wert { display: grid; grid-template-columns: 66px 1fr; align-items: center; font-weight: 700; font-size: 15px; }
 .wert i { height: 12px; border-radius: 6px; }
 .leben b { background: var(--koralle); }
 .hunger b { background: #f2b64a; }

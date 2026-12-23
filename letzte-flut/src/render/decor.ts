@@ -10,7 +10,7 @@ export interface Decor { x: number; y: number; h: number; kind: DecorKind; v: nu
 const KINDS: Record<Island['def']['look'], [upTo: number, share: number, kinds: DecorKind[]][]> = {
   beach: [[2, 0.2, ['shell', 'star', 'pebbles', 'pebbles', 'driftwood']], [6.9, 0.75, ['tuft', 'tuft', 'tuft', 'tuft', 'daisy', 'poppy', 'pebbles']], [99, 0.3, ['pebbles', 'tuft']]],
   jungle: [[1.7, 0.22, ['shell', 'pebbles', 'driftwood']], [3.9, 0.8, ['tuft', 'tuft', 'tuft', 'daisy', 'orchid']], [8.3, 0.8, ['fern', 'fern', 'tuft', 'mushroom', 'orchid', 'leaves', 'leaves']], [99, 0.3, ['pebbles', 'fern']]],
-  glow: [[1.8, 0.25, ['shell', 'star', 'pebbles', 'glowcap']], [4.6, 0.8, ['bluetuft', 'bluetuft', 'bluetuft', 'glowcap', 'pebbles']], [8, 0.8, ['bluetuft', 'fern', 'glowcap', 'glowcap', 'leaves']], [99, 0.35, ['pebbles', 'glowcap']]],
+  glow: [[1.8, 0.25, ['shell', 'star', 'pebbles', 'glowcap']], [4.6, 0.8, ['bluetuft', 'bluetuft', 'bluetuft', 'starbloom', 'curl', 'glowcap', 'pebbles']], [8, 0.8, ['bluetuft', 'bluetuft', 'curl', 'curl', 'starbloom', 'glowcap', 'glowcap']], [99, 0.35, ['pebbles', 'glowcap']]],
   volcano: [[2, 0.3, ['pebbles', 'pebbles', 'bones', 'shell']], [3.4, 0.6, ['drytuft', 'drytuft', 'drytuft', 'pebbles', 'firelily']], [7.2, 0.4, ['pebbles', 'drytuft', 'bones', 'firelily', 'firelily', 'steam']], [99, 0.16, ['pebbles', 'steam']]],
 };
 

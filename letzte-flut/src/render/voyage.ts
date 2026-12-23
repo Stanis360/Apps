@@ -128,10 +128,28 @@ export function paintVoyage(s: Stage, v: Voyage) {
 
   // Das Boot: Kielwasser, Schatten beim Sprung, Rumpf und Steuermann.
   const by = LANE + v.y, hurt = v.time - v.hurtAt < SAIL.safe && Math.floor(v.time * 14) % 2 === 0, sunk = v.phase === 'wrecked' ? Math.min(1.6, (v.time - v.hurtAt) * 1.1) : 0;
-  if (!air && !sunk) for (let i = 0; i < 9; i++) {
-    const k = i / 9, x = bx - 1.1 - k * 4.2;
-    c.fillStyle = `rgba(234,252,244,${0.5 * (1 - k)})`;
-    for (const side of [-1, 1]) { c.beginPath(); c.ellipse(X(x), Y(by + 0.42 + side * (0.12 + k * 0.85) - v.vy * k * 0.09), u * 0.36, u * (0.09 - k * 0.04), side * 0.2, 0, 7); c.fill(); }
+  if (!air && !sunk) {
+    // Zwei Schaumbahnen laufen auseinander, dazwischen liegt ruhiges, helles Wasser. Wellen darin wandern nach hinten.
+    const far = 6.2, x0 = bx - 0.95, t0 = s.calm ? 0 : now, fade = (alpha: number) => { const g = c.createLinearGradient(X(x0), 0, X(x0 - far), 0); g.addColorStop(0, `rgba(234,252,244,${alpha})`); g.addColorStop(0.45, `rgba(234,252,244,${alpha * 0.55})`); g.addColorStop(1, 'rgba(234,252,244,0)'); return g; };
+    const mid = (k: number, side: number) => Y(by + 0.42 + side * (0.16 + Math.pow(k, 0.8) * 1.15) - v.vy * k * 0.14 + Math.sin(k * 15 + t0 * 7 + side) * 0.05 * k);
+    c.beginPath(); c.moveTo(X(x0), mid(0, -1));
+    for (let n = 1; n <= 16; n++) c.lineTo(X(x0 - (n / 16) * far), mid(n / 16, -1));
+    for (let n = 16; n >= 0; n--) c.lineTo(X(x0 - (n / 16) * far), mid(n / 16, 1));
+    c.fillStyle = fade(0.2); c.fill();
+    c.fillStyle = fade(0.85);
+    for (const side of [-1, 1]) {
+      const wide = (k: number) => u * (0.1 * (1 - k * 0.5) + 0.035 * Math.sin(k * 24 + t0 * 9 + side * 2));
+      c.beginPath(); c.moveTo(X(x0), mid(0, side));
+      for (let n = 0; n <= 24; n++) c.lineTo(X(x0 - (n / 24) * far), mid(n / 24, side) - wide(n / 24));
+      for (let n = 24; n >= 0; n--) c.lineTo(X(x0 - (n / 24) * far), mid(n / 24, side) + wide(n / 24));
+      c.fill();
+    }
+    // Schaumflocken treiben in der Mitte zurück.
+    c.fillStyle = fade(0.7);
+    for (let n = 0; n < 12; n++) { const k = (n / 12 + t0 * 0.35) % 1, r = u * (0.07 + (n % 3) * 0.03) * (1 - k * 0.5); c.beginPath(); c.ellipse(X(x0 - k * far), Y(by + 0.42 + Math.sin(n * 5.1) * (0.1 + k * 0.75) - v.vy * k * 0.14), r * 1.6, r * 0.7, 0, 0, 7); c.fill(); }
+    // Bugwelle
+    c.strokeStyle = 'rgba(234,252,244,.75)'; c.lineCap = 'round';
+    for (const [q, w] of [[0, 0.1], [0.28, 0.05]]) { const lift = Math.sin(t0 * 8 + q * 9) * 0.04; c.lineWidth = u * w; c.beginPath(); c.moveTo(X(bx + 0.55 - q), Y(by + 0.86 + q * 0.6)); c.quadraticCurveTo(X(bx + 1.35), Y(by + 0.72 + q * 0.4 + lift), X(bx + 1.5 + q * 0.5), Y(by + 0.36 + lift)); c.stroke(); }
   }
   list.push([by + 0.4, () => {
     const up = air * 1.25 - bob(0), tilt = (s.calm ? 0 : Math.sin(now * 2.6) * 0.03) + v.vy * 0.022 - (air ? Math.cos(((v.time - v.jumpAt) / SAIL.jump) * Math.PI) * 0.22 : 0) + sunk * 0.25;

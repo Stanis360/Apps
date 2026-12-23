@@ -603,7 +603,7 @@ export class Renderer {
         list.push([y - 0.6, () => draw(c, bounceSprite(squash), X(x), Y(y + 0.1), u * 1.15)]);
         continue;
       }
-      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage', o.kind === 'tree' || (o.kind === 'palm' && def.look === 'volcano') ? treeKind(def.look, o.tx, o.ty, this.heightOf(x, y), o.look) : 'oak');
+      const s = o.sight ? sightSprite(o.sight) : o.holds === 'parcel' ? parcelSprite() : o.holds === 'treasure' ? treasureSprite() : objectSprite(o.kind, o.look, o.hits / OBJECTS[o.kind].hits, o.readyAt <= time, def.look, o.holds === 'luggage', o.kind === 'tree' || (o.kind === 'palm' && (def.look === 'volcano' || def.look === 'glow')) ? treeKind(def.look, o.tx, o.ty, this.heightOf(x, y), o.look) : 'oak');
       if (o.sight && !o.shot) list.push([y + 0.6, () => draw(c, cameraSprite(), X(x), Y(y - 2.75 + (this.calm ? 0 : Math.sin(time * 2.4 + o.id) * 0.1)), u * 0.85)]);
       const giant = o.kind === 'giant' || o.kind === 'sight';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
