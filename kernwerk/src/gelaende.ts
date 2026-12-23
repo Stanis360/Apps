@@ -7,7 +7,7 @@ import type { Karte } from './karte';
 /** Bildpunkte je Feld im gebackenen Boden und Stützstellen je Feld für den Flusslauf. */
 const DICHTE = 64, FEINHEIT = 4;
 
-/** Ohne Grafikkarte wäre der Boden zu langsam; dann malt bilder.ts ihn. ?gl=1 erzwingt ihn zum Testen. */
+/** Ohne Grafikkarte wäre der bewegte Boden zu langsam; dann wird er nur einmal gemalt und steht still. ?gl=1 erzwingt die Bewegung zum Testen. */
 const ERZWUNGEN = new URLSearchParams(location.search).has('gl');
 
 type Werte = Record<string, number | number[]>;
@@ -17,14 +17,16 @@ class Schattierer {
   readonly c = document.createElement('canvas');
   readonly gl: WebGL2RenderingContext;
   verloren = false;
+  /** WebGL läuft, aber auf dem Prozessor. */
+  readonly langsam: boolean;
   private readonly programme = new Map<string, WebGLProgram>();
 
   constructor(durchsichtig: boolean) {
-    const gl = this.c.getContext('webgl2', { alpha: durchsichtig, premultipliedAlpha: true, antialias: false, depth: false, failIfMajorPerformanceCaveat: !ERZWUNGEN });
+    const gl = this.c.getContext('webgl2', { alpha: durchsichtig, premultipliedAlpha: true, antialias: false, depth: false });
     if (!gl) throw new Error('kein WebGL 2');
     // Manche Browser rechnen WebGL auf dem Prozessor, ohne es zu melden.
     const info = gl.getExtension('WEBGL_debug_renderer_info');
-    if (!ERZWUNGEN && info && /swiftshader|llvmpipe|basic render|software/i.test(String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)))) throw new Error('WebGL ohne Grafikkarte');
+    this.langsam = !ERZWUNGEN && !!info && /swiftshader|llvmpipe|basic render|software/i.test(String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)));
     this.gl = gl;
     this.c.addEventListener('webglcontextlost', () => { this.verloren = true; });
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -109,8 +111,10 @@ export class Gelaende {
   private static s: Schattierer | null | undefined;
   private static geladen: { karte: Karte; texturen: WebGLTexture[] } | null = null;
 
-  /** Für diese Sitzung zurück zum einfach gemalten Boden, weil der Rechner nicht mitkommt. */
-  static gibAuf() { if (!ERZWUNGEN) { Gelaende.s = null; Gelaende.geladen = null; } }
+  private static zuLangsam = false;
+  /** Für diese Sitzung nur noch ein Standbild, weil der Rechner nicht mitkommt. */
+  static halteAn() { if (!ERZWUNGEN) Gelaende.zuLangsam = true; }
+  static get still(): boolean { return Gelaende.zuLangsam || !!Gelaende.s?.langsam; }
   /** null, wenn der Browser kein WebGL 2 kann. Dann malt bilder.ts den Boden einfacher. */
   static lade(k: Karte): Gelaende | null {
     if (Gelaende.s === undefined || Gelaende.s?.verloren) {
@@ -151,6 +155,13 @@ export class Gelaende {
     Gelaende.geladen = { karte: k, texturen: t };
   }
 
+  /** Die ganze Karte als stehendes Bild. */
+  standbild(weite: number): HTMLCanvasElement {
+    const breite = BREITE * DICHTE, hoehe = HOEHE * DICHTE, c = Object.assign(document.createElement('canvas'), { width: breite, height: hoehe });
+    c.getContext('2d')!.drawImage(this.male({ x: BREITE / 2, y: HOEHE / 2, jeFeld: DICHTE, breite, hoehe }, 20, weite, 1, [-0.5, -0.62, 1.05]), 0, 0);
+    return c;
+  }
+
   /** Malt den sichtbaren Ausschnitt und gibt die Leinwand zurück. sonne zeigt vom Boden zur Sonne. */
   male(b: Blickfeld, zeit: number, weite: number, licht: number, sonne: [number, number, number]): HTMLCanvasElement {
     const s = Gelaende.s!;
@@ -169,7 +180,8 @@ export function kugel(id: PlanetId, groesse: number, zeit: number, schnitt = fal
   if (kugeln === undefined || kugeln?.verloren) {
     try { kugeln = new Schattierer(true); } catch (e) { console.warn(e); kugeln = null; }
   }
-  if (!kugeln) return null;
+  // Ohne Grafikkarte nur Standbilder, keine Drehung.
+  if (!kugeln || (zeit && (kugeln.langsam || Gelaende.still))) return null;
   const s = kugeln, planet = PLANET_IDS.indexOf(id), p = s.programm(KUGEL, planet), d = PLANETEN[id], g = Math.round(groesse);
   if (s.c.width !== g) s.c.width = s.c.height = g;
   s.gl.clearColor(0, 0, 0, 0);

@@ -90,6 +90,8 @@ export class Ansicht {
   private gelaende: Gelaende | null;
   /** Nur ohne WebGL 2: der fertig gemalte, unbewegte Boden. */
   private boden: HTMLCanvasElement | null = null;
+  /** Flussbreite, mit der das Standbild gemalt wurde. */
+  private bodenWeite = 0;
   private readonly erze: HTMLCanvasElement;
   private readonly glut: HTMLCanvasElement;
   /** Licht je Bildschirmstelle in Viertelauflösung: Mondlicht, dazu jede Lampe. */
@@ -307,7 +309,7 @@ export class Ansicht {
     A.zuletzt = jetzt;
     if (A.takte >= 60) {
       const schnitt = A.summe / A.takte;
-      if (schnitt > 60 && A.feinheit < 0.6) { Gelaende.gibAuf(); this.gelaende = null; }
+      if (schnitt > 60 && A.feinheit < 0.6) Gelaende.halteAn();
       else if (schnitt > 22) A.feinheit = Math.max(0.4, A.feinheit * (schnitt > 60 ? 0.5 : 0.75));
       A.takte = A.summe = 0;
     }
@@ -318,9 +320,12 @@ export class Ansicht {
   private untergrund(x: Stift, dpr: number, uhr: number) {
     const { f, kamera: k } = this;
     if (this.gelaende && !this.gelaende.ok) this.gelaende = Gelaende.lade(f.karte);
-    // Kann den Boden abschalten, wenn der Rechner zu langsam ist; deshalb zuerst.
-    const fein = this.gelaende ? this.guete() : 1;
-    if (this.gelaende) {
+    if (this.gelaende && Gelaende.still) {
+      // Der Fluss ändert mit der Bohrtiefe seine Breite. Ein neues Bild lohnt erst ab einem sichtbaren Unterschied.
+      if (!this.boden || Math.abs(this.bodenWeite - f.wegBreite) > 0.08) { this.boden = this.gelaende.standbild(f.wegBreite); this.bodenWeite = f.wegBreite; }
+      x.drawImage(this.boden, 0, 0, BREITE, HOEHE);
+    } else if (this.gelaende) {
+      const fein = this.guete();
       // Bei sehr feinen Bildschirmen reicht für den weichen Boden etwas weniger Auflösung.
       const d = Math.min(dpr, 1.5) * fein, bild = this.gelaende.male({ x: k.x, y: k.y, jeFeld: FELD * k.zoom * d, breite: Math.round(innerWidth * d), hoehe: Math.round(innerHeight * d) }, this.ruhig ? 0 : uhr, f.wegBreite, f.licht, [-this.sonne, -0.62, 1.05]);
       const b = innerWidth / FELD / k.zoom, h = innerHeight / FELD / k.zoom;
