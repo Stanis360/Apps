@@ -36,6 +36,8 @@ export const OFFER = {
   keepTrip: 'Es gilt für den ganzen Endlos-Urlaub.',
 };
 export const BOSS_TEXT = ['Direktor Kneifzange', 'Kapellmeister Quaak', 'Sicherheitschef Glut', 'Nachtportier Wabbel'];
+/** Unterzeile beim Auftritt. */
+export const BOSS_ROLE = ['leitet das Resort mit harter Schere', 'dirigiert das Abendkonzert, Eintritt: dein Boot', 'kontrolliert Taschen, Koffer und Vulkane', 'hat den Generalschlüssel, aber keine Knochen'];
 export const BOSS_HINT = [
   'Hebt er die Scheren, lauf aus dem roten Kreis oder weich mit Umschalt aus!',
   'Bläht er sich auf, spuckt er in alle Richtungen. Such Deckung oder weich aus!',

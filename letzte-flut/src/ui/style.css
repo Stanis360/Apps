@@ -222,6 +222,20 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 #karte { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: min(320px, 40vh); border-radius: 14px; box-shadow: 0 0 0 5px rgba(16, 48, 58, .92), 0 10px 26px rgba(4, 18, 26, .5); }
 #karte[hidden] { display: none; }
 
+/* Auftritt eines Bosses: Balken wie im Kino, dazu sein Name auf einem schrägen Band. */
+#auftritt { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#auftritt[hidden] { display: none; }
+#auftritt i { position: absolute; left: 0; right: 0; height: 11vh; background: #0b1a22; animation: balken .45s cubic-bezier(.2, .9, .3, 1) both; }
+#auftritt i:first-child { top: 0; --weg: -100%; }
+#auftritt i:last-child { bottom: 0; --weg: 100%; }
+#auftritt section { position: absolute; left: -4vw; bottom: 17vh; padding: 14px 64px 16px 9vw; background: var(--koralle); color: #2c0d05; clip-path: polygon(0 0, 100% 0, calc(100% - 34px) 100%, 0 100%); animation: band .5s .3s cubic-bezier(.2, .9, .3, 1) both; }
+#auftritt strong { display: block; font: 900 clamp(38px, 5.4vw, 72px)/1 "Londrina Solid", Figtree, sans-serif; }
+#auftritt span { font-weight: 800; font-size: clamp(15px, 1.5vw, 20px); }
+#hud { transition: opacity .25s; }
+body:has(#auftritt:not([hidden])) #hud { opacity: 0; }
+@keyframes balken { from { translate: 0 var(--weg); } }
+@keyframes band { from { translate: -110% 0; } }
+@media (prefers-reduced-motion: reduce) { #auftritt :is(i, section) { animation: none; } }
 #fahrt { position: fixed; inset: 0; pointer-events: none; }
 #fahrt[hidden] { display: none; }
 #fahrt section { position: absolute; top: 16px; left: 50%; translate: -50% 0; width: 340px; padding: 10px 18px 12px; border-radius: 12px; background: rgba(16, 48, 58, .86); text-align: center; display: grid; gap: 8px; }

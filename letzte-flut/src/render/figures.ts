@@ -1,3 +1,4 @@
+import { dressBack, dressFront } from './boss';
 import { inked, inkedPose, line, oval, poly, toolSprite, U } from './sprites';
 import type { Look } from '../logic/achievements';
 import type { ToolId } from '../logic/balance';
@@ -403,6 +404,8 @@ export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 
   c.scale(sit * (2 - breath), sit * breath);
   const pose = { angle: o.angle, time: o.time * 0.45, hurt: o.hurt, biting: o.cast > 0 ? 0.5 : o.biting, depth: o.depth, health: 1, id: o.id };
   let top: number, wide: number;
+  const wear = { angle: o.angle, time: o.time, hurt: o.hurt, cast: o.cast, lift, depth: o.depth }, dressed = (paint: typeof dressBack) => { c.save(); c.scale(unit / U, unit / U); paint(c, o.look, wear); c.restore(); };
+  dressed(dressBack);
   if (o.look === 'jungle') {
     drawFrog(c, 0, 0, unit * 2.7, { angle: o.angle, hurt: o.hurt, puff: lift, air: o.cast > 0 ? 0 : Math.abs(Math.sin(o.time * 3)) * 2, depth: o.depth, health: 1 });
     top = -1.3; wide = 0.58;
@@ -411,8 +414,9 @@ export function drawBoss(c: Ctx, x: number, y: number, unit: number, o: { look: 
     top = -2.42; wide = 0.62;
   } else {
     drawCrab(c, 0, 0, unit * (o.look === 'volcano' ? 1.75 : 2.75), { ...pose, kind: o.look === 'volcano' ? 'brute' : 'crab' });
-    top = o.look === 'volcano' ? -1.36 : -1.06; wide = 0.44;
+    top = o.look === 'volcano' ? -1.4 : -1.22; wide = 0.44;
   }
+  dressed(dressFront);
   // Die Krone sitzt zwischen den Augen.
   const k = (unit * wide) / 16, cx = Math.cos(o.angle) * unit * 0.12, cy = unit * top + Math.sin(o.angle) * unit * 0.1;
   c.translate(cx, cy);

@@ -23,7 +23,7 @@ import { triedBy } from './logic/guide';
 import { isFestive, season } from './logic/season';
 import { GADGET } from './logic/gadgets';
 import { choosePerk, has, type PerkId } from './logic/perks';
-import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
+import { BOSS_HINT, BOSS_ROLE, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
 import { BUILD, DIVE_TEXT, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
 import { PHOTO_TEXT } from './texts/sights';
@@ -350,7 +350,7 @@ function handle(events: GameEvent[]) {
         post();
         break;
       case 'needTool': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needTool(e.tool)); } break;
-      case 'boss': hud.toast(`${BOSS_TEXT[LOOKS.indexOf(e.look)]} kommt an Land! ${BOSS_HINT[LOOKS.indexOf(e.look)]}`, true); break;
+      case 'boss': enter(LOOKS.indexOf(e.look)); hud.toast(`${BOSS_TEXT[LOOKS.indexOf(e.look)]} kommt an Land! ${BOSS_HINT[LOOKS.indexOf(e.look)]}`, true); break;
       case 'bossDead':
         hud.toast(TEXT.bossDead);
         if (e.plan) hud.toast(TEXT.bossPlan);
@@ -448,6 +448,7 @@ addEventListener('keydown', (e) => {
   if (e.code.startsWith('Arrow') || e.code === 'Space' || e.code === 'Tab') e.preventDefault();
   keys.add(e.code);
   if (e.repeat) return;
+  if (entrance !== null) { if (entrance > 0.5) entered(); return; }
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
   else if (e.code === 'KeyR' || e.code === 'KeyG' || e.code === 'KeyB') chooseSlot(SLOTS.find((s) => s.key === e.code.slice(3) && slotShown(game, s)));
@@ -464,6 +465,7 @@ document.addEventListener('visibilitychange', () => document.hidden && pause());
 addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
 canvas.addEventListener('mousedown', (e) => {
   if (mode !== 'play') return;
+  if (entrance !== null) { if (entrance > 0.5) entered(); return; }
   if (e.button === 0) { mouse.down = true; if (building) build(); }
   if (e.button === 2) {
     if (building) building = null;
@@ -534,12 +536,35 @@ function mood() {
   return game.phase === 'playing' && clockAt(world.island.def, game.time).night ? 'night' : 'day';
 }
 
+/** Auftritt eines Bosses: Das Spiel hält kurz an, die Kamera fährt hin. Jede Taste überspringt. */
+const ENTRANCE = 2.9;
+let entrance: number | null = null;
+function enter(look: number) {
+  const boss = game.crabs.find((c) => c.kind === 'boss');
+  if (!boss || mode !== 'play') return;
+  entrance = 0;
+  building = null;
+  renderer.focus = boss;
+  const box = $('auftritt');
+  box.querySelector('strong')!.textContent = BOSS_TEXT[look];
+  box.querySelector('span')!.textContent = BOSS_ROLE[look];
+  box.hidden = false;
+}
+function entered() {
+  entrance = null;
+  renderer.focus = null;
+  $('auftritt').hidden = true;
+}
+
 const STEP = 1 / 60;
 let before = performance.now(), rest = 0;
 function frame(now: number) {
   const dt = Math.min(0.1, (now - before) / 1000);
   before = now;
-  if (mode === 'play') {
+  if (entrance !== null) {
+    if (mode === 'play') { entrance += dt; renderer.stage = entrance; }
+    if (entrance > ENTRANCE || (mode !== 'play' && mode !== 'pause')) entered();
+  } else if (mode === 'play') {
     // Ein kurzer Stillstand macht starke Treffer spürbar.
     const hold = renderer.calm ? 0 : Math.min(dt, renderer.freeze);
     renderer.freeze -= hold;

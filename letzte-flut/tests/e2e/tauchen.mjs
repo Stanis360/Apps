@@ -47,6 +47,21 @@ try {
   await S(() => { const v = window.spiel.voyage; v.hits = v.kraken.hits; v.hull = 3; v.way = v.kraken.to; });
   await page.waitForSelector('text=/Trinkgeld/');
   check(await S(() => window.spiel.voyage.kraken.gone !== undefined), 'Klaus taucht auf und verabschiedet sich');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => window.spiel.mode === 'play', null, { timeout: 8000 });
+  await S(() => {
+    const g = window.spiel.game, w = window.spiel.world, d = w.island.def, H = w.island.heights, n = d.waves.length - 2;
+    let q = null;
+    for (let y = 8; y < 70; y++) for (let x = 8; x < 70; x++) { const s = Math.abs(H[y * 81 + x] - d.seaLevels[n + 1] - 1.2); if (!q || s < q.s) q = { x, y, s }; }
+    g.player.x = q.x + 0.5; g.player.y = q.y + 0.5; g.spawned = 99; g.time = n * (d.daySeconds + d.nightSeconds) + d.daySeconds + d.nightSeconds * 0.31;
+  });
+  await page.waitForSelector('#auftritt:not([hidden]) >> text=Kapellmeister Quaak');
+  const stopped = await S(() => window.spiel.game.time);
+  await page.waitForTimeout(1200);
+  check((await S(() => window.spiel.game.time)) === stopped, 'Beim Auftritt des Bosses steht das Spiel still');
+  await shot('26-auftritt');
+  await page.keyboard.press('x');
+  check(!(await page.isVisible('#auftritt')) && (await S(() => window.spiel.mode)) === 'play', 'Eine Taste überspringt den Auftritt');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

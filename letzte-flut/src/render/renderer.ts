@@ -537,11 +537,14 @@ export class Renderer {
     this.vignette.addColorStop(1, 'rgba(8,16,40,.42)');
   }
 
+  /** Auftritt eines Bosses: Die Kamera schaut zu ihm, stage zählt die Sekunden. */
+  focus: { x: number; y: number } | null = null;
+  stage = 0;
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
     this.watchSpeed(dt);
     const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, p = g.player, time = g.time;
-    const follow = 1 - Math.exp(-dt * 7);
-    const leaving = this.depart && boatOf(g), gone = leaving ? this.sailed() : { x: 0, y: 0 }, at = leaving ? centerOf(leaving) : p;
+    const follow = 1 - Math.exp(-dt * (this.focus ? 4.5 : 7));
+    const leaving = this.depart && boatOf(g), gone = leaving ? this.sailed() : { x: 0, y: 0 }, at = leaving ? centerOf(leaving) : this.focus ?? p;
     this.cam.x += (at.x + gone.x * 0.72 - this.cam.x) * follow;
     this.cam.y += (at.y + gone.y * 0.72 - 0.4 - this.cam.y) * follow;
     this.shake = Math.max(0, this.shake - dt);
@@ -682,7 +685,7 @@ export class Renderer {
       const chain = season.festive && o.kind === 'palm' && (def.look === 'beach' || def.look === 'jungle') ? lightChain(Math.min(2, Math.floor(o.look * 3)), this.calm ? 1 : Math.floor(performance.now() / 420 + o.id) % 3) : undefined;
       const giant = o.kind === 'giant' || o.kind === 'sight';
       // Bäume werden durchsichtig, wenn jemand dahinter steht.
-      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) && q.y < y && q.y > y - (o.kind === 'sight' ? 2.2 : giant ? 3.6 : s.h > 80 ? 2.3 : 1.7);
+      const behind = (q: { x: number; y: number }) => Math.abs(q.x - x) < (giant ? 1.5 : 0.95) + ('kind' in q && q.kind === 'boss' ? 1.1 : 0) && q.y < y && q.y > y - (o.kind === 'sight' ? 2.2 : giant ? 3.6 : s.h > 80 ? 2.3 : 1.7);
       const big = (giant || o.kind === 'palm' || o.kind === 'tree') && (behind(p) || g.crabs.some(behind));
       const size = o.kind === 'palm' || o.kind === 'tree' ? 1.16 + ((o.look * 53) % 1) * 0.22 : 1.05, flip = o.look * 10 % 1 > 0.5, stiff = o.kind === 'rock' || o.kind === 'obsidian' || o.kind === 'chest' || o.kind === 'sight';
       castSprite(s, x, y + 0.2, size, flip);
@@ -802,9 +805,11 @@ export class Renderer {
           c.fillStyle = heat; c.fillRect(X(k.x) - u * 2.3, Y(k.y) - u * 2.3, u * 4.6, u * 4.6);
           list.push([k.y + 0.02, () => { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const t = (time * 1.4 + i / 3) % 1; c.fillStyle = `rgba(255,255,255,${0.75 * (1 - t)})`; c.beginPath(); c.arc(X(k.x + s * (0.75 + t * 0.9)), Y(k.y - 1.35 - t * 0.7), u * (0.1 + t * 0.2), 0, 7); c.fill(); } }]);
         }
-        list.push([k.y, () => drawBoss(c, X(k.x), Y(k.y + 0.1), u, {
-          look: k.look ?? def.look, angle: k.angle, time, hurt: time - k.hurtAt < 0.09, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45), depth: depthAt(g, w, k.x, k.y), id: k.id,
-          cast: k.castEnd === undefined ? 0 : Math.max(0.01, Math.min(1, 1 - (k.castEnd - time) / BOSS.castSeconds)),
+        const show = this.focus === k ? this.stage : 0, roar = Math.max(0, Math.sin(Math.min(1, Math.max(0, (show - 0.9) / 1.3)) * Math.PI));
+        if (show && !this.calm) this.shake = Math.max(this.shake, roar > 0.4 ? 0.16 : 0);
+        list.push([k.y, () => drawBoss(c, X(k.x), Y(k.y + 0.1 - (show ? Math.abs(Math.sin(show * 6)) * 0.12 * (1 - roar) : 0)), u * (1 + (show ? 0.45 * Math.min(1, show * 2.5) : 0) + roar * 0.15), {
+          look: k.look ?? def.look, angle: show ? Math.PI / 2 : k.angle, time: time + show, hurt: time - k.hurtAt < 0.09, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45), depth: show ? Math.min(0.12, depthAt(g, w, k.x, k.y)) : depthAt(g, w, k.x, k.y), id: k.id,
+          cast: show ? roar * 0.95 : k.castEnd === undefined ? 0 : Math.max(0.01, Math.min(1, 1 - (k.castEnd - time) / BOSS.castSeconds)),
         })]);
         continue;
       }
@@ -1207,6 +1212,8 @@ export class Renderer {
     if (isHoned(g, 'spear') && !g.line) lamps.push({ x: g.player.x + Math.cos(g.player.facing) * 0.9, y: g.player.y - 0.4 + Math.sin(g.player.facing) * 0.8, r: 2.6, color: glow, power: 0.5 + Math.sin(now * 13) * 0.1 });
     for (const b of g.buildings) if (lanternOn(b) && view(b.tx, b.ty)) lamps.push({ x: b.tx + 0.5, y: b.ty + 0.35, r: 2.3, color: '255,205,110', power: 0.8 + Math.sin(now * 3.1 + b.id * 2) * 0.06 });
     if (season.festive) for (const o of g.objects) if (o.kind === 'palm' && (w.island.def.look === 'beach' || w.island.def.look === 'jungle') && view(o.tx, o.ty)) lamps.push({ x: o.tx + 0.5, y: o.ty - 1, r: 2.2, color: ['255,120,80', '255,214,110', '110,225,140', '110,200,255'][(o.id + Math.floor(now / 1.3)) % 4], power: 0.7 });
+    // Der Boss steht im Mondlicht, beim Auftritt im Scheinwerfer.
+    for (const q of g.crabs) if (q.kind === 'boss') lamps.push(this.focus === q ? { x: q.x, y: q.y - 0.6, r: 5.5, color: '255,226,170', power: 0.8 } : { x: q.x, y: q.y - 0.5, r: 2.9, color: '190,205,255', power: 0.55 });
     // Wer nachts durchs Wasser watet, wirbelt das Meeresleuchten auf.
     for (const q of [g.player, ...g.crabs]) if (view(q.x, q.y) && depthAt(g, w, q.x, q.y) > 0.12) lamps.push({ x: q.x, y: q.y + 0.1, r: 1.25, color: '70,205,255', power: 0.85 + Math.sin(now * 5 + q.x * 3) * 0.15 });
     // Glut in verkohlten Bäumen und Licht im Obsidian.
