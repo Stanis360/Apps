@@ -6,7 +6,7 @@ import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks } from '../logic/islands';
-import type { CreatureKind, Game, GameEvent, World } from '../logic/state';
+import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
@@ -17,6 +17,7 @@ import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
 import { pants } from '../logic/visits';
 import { cloudShadows, drawBolt, drawSky, rainRings } from './sky';
+import { dancing, eveningNow, type EveningKind } from '../logic/evening';
 import { WEATHER, weatherNow, weatherStrength } from '../logic/weather';
 
 interface Bit { x: number; y: number; z: number; vx: number; vy: number; vz: number; life: number; max: number; color: string; size: number }
@@ -24,6 +25,11 @@ interface Label { x: number; y: number; text: string; life: number; color: strin
 export interface Ghost { kind: BuildId; tx: number; ty: number }
 
 const CHIPS = { wood: ['#c69355', '#8a5a34'], stone: ['#b7b8b1', '#7d8286'], plant: ['#8fa044', '#5b9f59'], crab: ['#ff8a66', '#ffd9c2'] };
+
+/** Krabben-Disco: Schläge je Sekunde wie in der Musik, dazu die Farben. */
+const BEAT = 118 / 60;
+const DISCO = ['#ff7ad0', '#7ae6ff', '#ffe066', '#a6ff8a'];
+const DISCO_LIGHT = ['255,70,180', '70,200,255', '255,200,60', '120,255,110', '180,100,255'];
 
 export class Renderer {
   private c: CanvasRenderingContext2D;
@@ -328,6 +334,7 @@ export class Renderer {
       if (d.h > sea + 0.12 && d.x > view.x0 - 1 && d.x < view.x1 + 1) draw(c, decorSprite(d.kind, d.v), X(d.x), Y(d.y), u * d.size, d.flip);
     }
 
+    const evening = eveningNow(g), party = evening === 'disco' && dancing(time);
     const sky = weatherNow(g), force = weatherStrength(g), now = this.calm ? 0 : performance.now() / 1000, wet = sky === 'rain' || sky === 'storm';
     if (sky === 'clear' && !clock.night && def.look !== 'volcano') cloudShadows(c, now, view, X, Y, u, Math.min(1, force * 2));
     if (wet && !this.calm) rainRings(c, now, view, X, Y, u, force * (sky === 'storm' ? 1.4 : 1));
@@ -383,6 +390,13 @@ export class Renderer {
     // Schatten fallen morgens nach rechts, abends nach links und sind mittags kurz.
     const lean = clock.night ? 0.5 : 0.95 - noon * 1.9, long = 0.3 + Math.abs(lean) * 0.12;
     const wind = (x: number, y: number) => this.calm ? 0 : (Math.sin(performance.now() / 900 + x * 0.35 + y * 0.2) + Math.sin(performance.now() / 370 + x) * 0.3) * 0.045 + 0.02;
+    /** In der Disco wippen und hüpfen alle im Takt. */
+    const groove = (k: Crab, paint: (x: number, y: number) => void) => {
+      const x = X(k.x), y = Y(k.y + 0.1);
+      if (!party || k.kind === 'boss' || k.guard || this.calm) { paint(x, y); return; }
+      const beat = time * BEAT * Math.PI;
+      c.save(); c.translate(x, y - Math.abs(Math.sin(beat)) * u * 0.28); c.rotate(Math.sin(beat + (k.id % 2) * Math.PI) * 0.28); paint(0, 0); c.restore();
+    };
     for (const [k, v] of this.wobble) { if (v - dt <= 0) this.wobble.delete(k); else this.wobble.set(k, v - dt); }
 
     for (const o of g.objects) {
@@ -501,22 +515,26 @@ export class Renderer {
       }
       if (k.kind === 'jelly') {
         const charge = k.castEnd === undefined ? 0 : Math.max(0.01, Math.min(1, 1 - (k.castEnd - time) / JELLY.charge));
-        list.push([k.y + 0.4, () => drawJelly(c, X(k.x), Y(k.y + 0.1), u, { time, hurt: time - k.hurtAt < 0.12, charge, id: k.id, health: k.hp / JELLY.hp, angle: k.angle })]);
+        list.push([k.y + 0.4, () => groove(k, (x, y) => drawJelly(c, x, y, u, { time, hurt: time - k.hurtAt < 0.12, charge, id: k.id, health: k.hp / maxHp(k), angle: k.angle }))]);
         continue;
       }
       if (k.kind === 'frog') {
         const warn = k.biteAt - time, sits = warn > 0 && Math.hypot(p.x - k.x, p.y - k.y) < FROG.rangePlayer;
-        list.push([k.y, () => drawFrog(c, X(k.x), Y(k.y + 0.1), u, {
+        list.push([k.y, () => groove(k, (x, y) => drawFrog(c, x, y, u * (k.vip ? 1.15 : 1), {
+          shades: k.vip,
           angle: k.angle, hurt: time - k.hurtAt < 0.12, puff: warn > 0 && warn < FROG.warnSeconds ? 1 - warn / FROG.warnSeconds : 0,
-          air: sits ? 0 : hop(time, k.id) * 2.4, depth: depthAt(g, w, k.x, k.y), health: k.hp / FROG.hp,
-        })]);
+          air: sits ? 0 : hop(time, k.id) * 2.4, depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k),
+        }))]);
         continue;
       }
-      list.push([k.y, () => drawCrab(c, X(k.x), Y(k.y + 0.1), u, {
+      list.push([k.y, () => groove(k, (x, y) => drawCrab(c, x, y, u * (k.vip ? 1.15 : 1), {
+        shades: k.vip,
         angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
         depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, kind: k.kind as CrabKind, cracked: k.cracked,
-      })]);
+      }))]);
     }
+    // Noten steigen über den Tänzern auf.
+    if (party && !this.calm) for (const k of g.crabs) if (Math.random() < dt * 0.9 && seen(k.x, k.y)) this.labels.push({ x: k.x + (Math.random() - 0.5) * 0.7, y: k.y - 0.8, text: Math.random() < 0.5 ? '♪' : '♫', life: 1, color: DISCO[k.id % DISCO.length], size: 1.3 });
     this.fallen = this.fallen.filter((q) => (q.life -= dt) > 0);
     for (const q of this.fallen) if (seen(q.x, q.y)) {
       const t = 1 - q.life / 0.9, fly = Math.min(1, t * 2.4), x = q.x + q.dir * fly * 0.6, up = Math.sin(fly * Math.PI) * 0.6;
@@ -576,7 +594,7 @@ export class Renderer {
     this.guests.forEach((q, i) => list.push([q.y, () => drawPlayer(c, X(q.x), Y(q.y + 0.2), u, {
       facing: Math.PI / 2, walk: time + i * 1.7, moving: false, swing: -1, tool: null, hurt: false, wave: true, stripes: q.stripes, depth: sea - this.heightOf(q.x, q.y),
     })]));
-    this.drawShadows(casts, clock.night ? 0.14 : 0.3);
+    this.drawShadows(casts, clock.night ? (evening === 'moon' ? 0.34 : 0.14) : 0.3);
     list.sort((a, b) => a[0] - b[0]);
     for (const [, paint] of list) paint();
 
@@ -596,7 +614,7 @@ export class Renderer {
     if (!wet) this.drawLife(def.look, clock.night, sea, view, X, Y);
     if (ghost) this.drawGhost(g, w, ghost, X, Y);
     this.drawBits(dt, X, Y);
-    this.drawNight(g, clock.night, clock.progress, X, Y, sky === 'fog' || sky === 'ash' ? force : 0);
+    this.drawNight(g, clock.night, clock.progress, X, Y, sky === 'fog' || sky === 'ash' ? force : 0, evening, party);
     drawSky(c, sky, force, clock.night, now, W, H, ox, oy, view, X, Y, u);
     this.bolts = this.bolts.filter((q) => (q.life -= dt) > 0);
     for (const q of this.bolts) drawBolt(c, X(q.x), Y(q.y), u, Math.min(1, q.life / 0.2), q.seed);
@@ -750,7 +768,7 @@ export class Renderer {
   }
 
   /** Dunkelheit als halbtransparente Schicht, in die Feuer und Spieler Löcher leuchten. */
-  private drawNight(g: Game, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number, fog: number) {
+  private drawNight(g: Game, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number, fog: number, evening: EveningKind | null, party: boolean) {
     const c = this.c, W = this.canvas.width, H = this.canvas.height;
     const dusk = night ? Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 9 + 0.15) : 0;
     const warm = night ? 0 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
@@ -761,7 +779,8 @@ export class Renderer {
     const d = this.dark.getContext('2d')!;
     d.globalCompositeOperation = 'source-over';
     d.clearRect(0, 0, dw, dh);
-    d.fillStyle = `rgba(14,22,66,${(0.74 + fog * 0.08) * dusk})`;
+    // Bei Vollmond bleibt es silbrig hell.
+    d.fillStyle = evening === 'moon' ? `rgba(14,30,90,${0.12 * dusk})` : `rgba(14,22,66,${(0.74 + fog * 0.08) * dusk})`;
     d.fillRect(0, 0, dw, dh);
     d.globalCompositeOperation = 'destination-out';
     const hole = (x: number, y: number, r: number, power: number) => {
@@ -789,12 +808,18 @@ export class Renderer {
       lamps.push({ x: o.tx + 0.5, y: o.ty + (cap ? 0.4 : big ? -1.7 : -0.6), r: big ? 4.2 : cap ? 1.3 : 2.5, color: GLOW_LIGHT[shroomLight(o.kind, o.look)], power: throb });
     }
     for (const q of g.crabs) if (q.kind === 'jelly' && view(q.x, q.y)) lamps.push({ x: q.x, y: q.y - 0.6, r: 2.3, color: '110,235,255', power: 1 });
+    if (evening === 'disco') for (let i = 0; i < 7; i++) {
+      // Bunte Scheinwerfer wandern um den Spieler. Beim Tanzen blitzen sie im Takt.
+      const t = this.calm ? 0 : now, a = t * (0.35 + i * 0.05) * (i % 2 ? 1 : -1) + i * 0.9, r = 3.2 + i * 0.85 + Math.sin(t * 0.7 + i) * 1.2, beat = party && !this.calm ? 0.75 + Math.abs(Math.sin(g.time * BEAT * Math.PI)) * 0.5 : 0.7;
+      lamps.push({ x: this.cam.x + Math.cos(a) * r * 1.5, y: this.cam.y + Math.sin(a) * r, r: 2.9, color: DISCO_LIGHT[i % DISCO_LIGHT.length], power: beat * 1.7 });
+    }
     this.blasts = this.blasts.filter((q) => q.until > performance.now());
     for (const q of this.blasts) lamps.push({ x: q.x, y: q.y, r: 5.5, color: q.color, power: (q.until - performance.now()) / 380 * 1.6 });
     const spot = this.light('0,0,0');
     for (const l of lamps) { d.globalAlpha = Math.min(1, 0.62 * l.power); d.drawImage(spot, (X(l.x) - l.r * this.unit) * k, (Y(l.y) - l.r * this.unit) * k, l.r * 2 * this.unit * k, l.r * 2 * this.unit * k); }
     d.globalAlpha = 1;
     if (this.crater) hole(this.crater.x, this.crater.y, this.crater.r + 5, 0.9);
+    if (evening === 'moon') { const f = (v: number) => Math.round(255 - (255 - v) * dusk); c.globalCompositeOperation = 'multiply'; c.fillStyle = `rgb(${f(112)},${f(150)},${f(236)})`; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'source-over'; }
     c.drawImage(this.dark, 0, 0, W, H);
     c.globalCompositeOperation = 'lighter';
     for (const l of lamps) { c.globalAlpha = 0.3 * l.power * dusk; c.drawImage(this.light(l.color), X(l.x) - l.r * this.unit, Y(l.y) - l.r * this.unit, l.r * 2 * this.unit, l.r * 2 * this.unit); }
@@ -807,7 +832,7 @@ export class Renderer {
     }
     // Krabbenaugen glimmen im Dunkeln, damit man sie kommen sieht.
     const eyes: Record<string, string> = { crab: `rgba(255,214,110,${dusk * 0.9})`, frog: `rgba(226,150,255,${dusk * 0.95})`, brute: `rgba(255,130,60,${dusk * 0.95})`, runner: `rgba(150,240,255,${dusk * 0.9})`, hermit: `rgba(255,214,150,${dusk * 0.9})` };
-    for (const q of g.crabs) if (q.kind !== 'boss' && q.kind !== 'jelly') for (const s of [-1, 1]) {
+    for (const q of g.crabs) if (q.kind !== 'boss' && q.kind !== 'jelly' && !q.vip && !party) for (const s of [-1, 1]) {
       const wide = q.kind === 'frog' ? 0.19 : q.kind === 'brute' ? 0.206 : q.kind === 'runner' ? 0.088 : 0.125, up = q.kind === 'brute' ? 0.67 : q.kind === 'runner' ? 0.23 : 0.37;
       c.fillStyle = eyes[q.kind];
       c.beginPath();

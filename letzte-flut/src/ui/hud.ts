@@ -4,6 +4,7 @@ import { clockAt, seaLevel } from '../logic/clock';
 import { canRush, dashWait } from '../logic/sim';
 import { LOOKS, sinks } from '../logic/islands';
 import { progress } from '../logic/missions';
+import { eveningOf } from '../logic/evening';
 import { weatherOf } from '../logic/weather';
 import { BOSS_TEXT, PERK_TEXT } from '../texts/souvenirs';
 import { MISSION, MISSIONS_TEXT } from '../texts/missionen';
@@ -13,7 +14,7 @@ import { barrelSprite, buildingSprite, itemSprite, perkSprite, toolSprite, type 
 import { drawFlame } from '../render/figures';
 import { tripSums } from '../logic/endless';
 import { MOTTO, TRIP, type Letter } from '../texts/briefe';
-import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, TASKS, STAGES, TEXT, TOOL } from '../texts/de';
+import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, EVENING_TEXT, TASKS, STAGES, TEXT, TOOL } from '../texts/de';
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const clockText = (s: number) => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
@@ -175,7 +176,8 @@ export class Hud {
     $('uhr').className = (c.night ? 'nacht' : '') + (!c.night && c.secondsLeft < 30 ? ' eilig' : '');
 
     const sky = weatherOf(g, c.day, true), here = c.night ? sky : weatherOf(g, c.day, false), text = c.night || here !== 'clear' ? TEXT.weather[here] : '';
-    const ahead = !c.night && sky !== 'clear' ? TEXT.forecast(TEXT.weather[sky]) : '';
+    const evening = eveningOf(g, c.day), motto = evening ? EVENING_TEXT[evening].name : '';
+    const ahead = c.night ? motto : sky !== 'clear' || motto ? TEXT.forecast([motto, sky === 'clear' ? '' : TEXT.weather[sky]].filter(Boolean).join(', ')) : '';
     $('uhr-wetter').textContent = [text, ahead].filter(Boolean).join(' · ');
     $('uhr-wetter').hidden = !text && !ahead;
     const trip = $('uhr-reise');

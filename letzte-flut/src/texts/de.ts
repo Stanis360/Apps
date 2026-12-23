@@ -1,5 +1,6 @@
 import type { BuildId, Item, ToolId } from '../logic/balance';
 import type { PlaceProblem } from '../logic/actions';
+import type { EveningKind } from '../logic/evening';
 import type { TaskKind } from '../logic/tasks';
 import type { LossCause } from '../logic/state';
 
@@ -118,6 +119,14 @@ export const TASKS: Record<TaskKind, { name: string; text: (have: number, need: 
   race: { name: 'Strandlauf', text: (n, all) => (n ? `Schnell zur nächsten Fahne: ${n} von ${all}` : `Lauf ${all} Fahnen ab. Ab der ersten läuft die Zeit.`) },
   fell: { name: 'Holzhacken für Anfänger', text: (n, all) => `Fälle Bäume: ${n} von ${all}` },
   build: { name: 'Basteln mit Holz', text: (n, all) => `Bau Palisaden, Tore, Mauern oder Fallen: ${n} von ${all}` },
+};
+/** Abendprogramm: Name für die Uhr und Ansage am Abend. */
+export const EVENING_TEXT: Record<EveningKind, { name: string; toast: string }> = {
+  happy: { name: 'Happy Hour', toast: 'Happy Hour! Es kommen viel mehr Angreifer, aber sie halten nur halb so viel aus.' },
+  disco: { name: 'Krabben-Disco', toast: 'Krabben-Disco! Wenn die Musik sie packt, tanzen alle und beißen nicht. Dann zuschlagen!' },
+  buffet: { name: 'Fleischbuffet', toast: 'Fleischbuffet! Es kommen ein paar mehr, dafür lassen fast alle Fleisch da.' },
+  vip: { name: 'VIP-Nacht', toast: 'VIP-Nacht! Es kommen wenige, aber zähe Stammgäste mit Sonnenbrille. Jeder lässt Holz und Steine da.' },
+  moon: { name: 'Vollmondparty', toast: 'Vollmondparty! Es ist fast taghell, und alle sind schneller als sonst. Du auch.' },
 };
 export const TASK_TEXT = {
   fresh: (name: string) => `Animationsprogramm heute: ${name}. Mitmachen ist freiwillig, lohnt sich aber.`,

@@ -113,7 +113,7 @@ export const BOSS = {
   ringIn: 2.4, ringOut: 6.2, ringPlayer: 22, ringBuild: 20,
 };
 /** Knallnuss: fällt aus manchen Palmen, fliegt im Bogen über alles hinweg und platzt beim Aufprall. */
-export const NUT = { share: 0.32, range: 7.5, flight: 0.55, every: 0.6, radius: 2.1, damage: 36, boss: 40, throwSeconds: 0.22 };
+export const NUT = { share: 0.32, /** Nur im Feuerwerk: so oft lässt ein Besiegter eine Nuss da. */ back: 0.45, range: 7.5, flight: 0.55, every: 0.6, radius: 2.1, damage: 36, boss: 40, throwSeconds: 0.22 };
 /** Kokoskanone: schießt von selbst auf den nächsten Angreifer. */
 export const TURRET = { range: 6.8, seconds: 1.5, damage: 17, speed: 12, max: 4 };
 export const FIRE = { range: 3.4 };

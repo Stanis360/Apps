@@ -4,9 +4,10 @@ import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
+import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { tasks } from './tasks';
 import { moveGull } from './gull';
-import { bossOn, LOOKS, sinks, waveOf, type IslandDef } from './islands';
+import { bossOn, LOOKS, sinks, type IslandDef } from './islands';
 import { judge } from './missions';
 import { flowField, mainland, tilesOf } from './path';
 import { moveGold, VISIT, visits } from './visits';
@@ -97,7 +98,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
   const air = bouncing(g), roll = dashing(g) || air, dx = roll ? Math.cos(p.dashTo) : input.dx, dy = roll ? Math.sin(p.dashTo) : input.dy;
   if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
-    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
+    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
     const { solid, barrier } = tilesOf(g, w);
     const closed = (x: number, y: number) => solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x));
@@ -212,8 +213,13 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
     out.push({ type: 'bossDead', x: c.x, y: c.y, plan: fresh, look: c.look ?? defOf(g).look }, { type: 'offer' });
     return;
   }
+  if (c.vip) {
+    gain(g, VIP_LOOT);
+    out.push({ type: 'gain', x: c.x, y: c.y, items: VIP_LOOT });
+  }
+  const buffet = eveningNow(g) === 'buffet';
   if (has(g, 'shell') && random(g) < 0.3) g.drops.push({ id: g.nextId++, x: c.x + 0.4, y: c.y, item: 'berry' });
-  if (random(g) < statsOf(c.kind).meatChance * (has(g, 'shell') ? PERK.luck : 1)) g.drops.push({ id: g.nextId++, x: c.x, y: c.y, item: 'meat' });
+  if (random(g) < statsOf(c.kind).meatChance * (has(g, 'shell') || buffet ? PERK.luck : 1)) g.drops.push({ id: g.nextId++, x: c.x, y: c.y, item: 'meat' });
 }
 
 function needs(g: Game, dt: number, out: GameEvent[]) {
@@ -281,7 +287,7 @@ function spawnCrabs(g: Game, w: World) {
     g.spawned = 0;
     return;
   }
-  const total = waveOf(def, c.day), wanted = Math.min(total, Math.ceil((c.progress / 0.5) * total));
+  const total = crowdOf(g, c.day), evening = eveningNow(g), wanted = Math.min(total, Math.ceil((c.progress / 0.5) * total));
   if (g.spawned >= wanted) return;
   const boat = prizeOf(g);
   const target = boat && random(g) < 0.5 ? centerOf(boat) : g.player;
@@ -295,7 +301,10 @@ function spawnCrabs(g: Game, w: World) {
     const due = (count: number, shift: number) => Math.floor(((i + 1) * count + shift) / n) > Math.floor((i * count + shift) / n);
     const kind = due(def.jellies?.[c.day] ?? 0, Math.floor(n / 5)) ? 'jelly' : due(def.frogs[c.day], 0) ? 'frog' : due(def.brutes[c.day], Math.floor(n / 2)) ? 'brute'
       : due(def.hermits?.[c.day] ?? 0, Math.floor(n / 3)) ? 'hermit' : due(def.runners?.[c.day] ?? 0, Math.floor(n / 4)) ? 'runner' : 'crab';
-    for (let k = 0; k < (kind === 'runner' ? 2 : 1); k++) g.crabs.push({ id: g.nextId++, kind, x: x + k * 0.6, y, hp: statsOf(kind).hp, biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
+    for (let k = 0; k < (kind === 'runner' ? 2 : 1); k++) {
+      const hp = Math.round(statsOf(kind).hp * (evening ? EVENING[evening].hp : 1));
+      g.crabs.push({ id: g.nextId++, kind, x: x + k * 0.6, y, hp, ...(evening && { max: hp }), ...(evening === 'vip' && { vip: true }), biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false });
+    }
     g.spawned++;
     return;
   }
@@ -419,7 +428,8 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
   const fires = g.buildings.filter((b) => b.kind === 'fire' && !b.out);
   const traps = g.buildings.filter((b) => b.kind === 'trap');
   const caps = w.island.def.counts.bounce ? g.objects.filter((o) => o.kind === 'bounce') : [];
-  const sky = weatherNow(g), fireRange = CRAB.fireRange * (sky === 'rain' || sky === 'storm' ? WEATHER.fireRange : 1), haste = sky === 'fog' || sky === 'ash' ? WEATHER.fogSpeed : 1;
+  const evening = eveningNow(g), party = evening === 'disco' && dancing(g.time);
+  const sky = weatherNow(g), fireRange = CRAB.fireRange * (sky === 'rain' || sky === 'storm' ? WEATHER.fireRange : 1), haste = sky === 'fog' || sky === 'ash' ? WEATHER.fogSpeed : evening === 'moon' ? MOON.crab : 1;
   const p = g.player, prize = prizeOf(g), boat = prize?.leak ? undefined : prize;
   for (const c of g.crabs) {
     const m = bodyOf(c.kind);
@@ -433,11 +443,13 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       }
       c.flung = undefined;
     }
+    if (party && c.kind !== 'boss' && !c.guard) { c.biteAt = Math.max(c.biteAt, g.time + 0.4); continue; }
     if (c.kind === 'jelly') { moveJelly(g, w, c, dt, fires, boat, haste, out); continue; }
     const cap = caps.length && c.kind !== 'boss' ? caps.find((o) => o.readyAt <= g.time && Math.hypot(o.tx + 0.5 - c.x, o.ty + 0.5 - c.y) < BOUNCE.reach) : undefined;
     if (cap) {
       cap.readyAt = g.time + BOUNCE.rest;
       c.flung = { to: Math.atan2(c.y - p.y, c.x - p.x), until: g.time + BOUNCE.throwSeconds };
+      if (g.mission?.id === 'bounce') g.mission.found++;
       out.push({ type: 'bounce', x: cap.tx + 0.5, y: cap.ty + 0.5, who: 'crab' });
       damageCrab(g, c, BOUNCE.damage, out);
       continue;
@@ -551,6 +563,11 @@ function landNuts(g: Game, out: GameEvent[]) {
       if (c.kind === 'hermit' && !c.cracked) crack(c, out);
       const amount = c.kind === 'boss' ? NUT.boss : NUT.damage;
       damageCrab(g, c, amount, out);
+      if (g.mission?.id === 'bangs' && c.hp <= 0) {
+        // Nachschub: Manche Angreifer hatten selbst eine dabei.
+        g.mission.found++;
+        if (random(g) < NUT.back) g.drops.push({ id: g.nextId++, x: c.x, y: c.y + 0.3, item: 'nut' });
+      }
       out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount });
       if (c.kind !== 'boss' && c.kind !== 'gold') c.flung = { to: Math.atan2(c.y - n.y, c.x - n.x), until: g.time + NUT.throwSeconds };
     }
@@ -686,7 +703,7 @@ export function toggleRush(g: Game, w: World): boolean {
 /** Zeitraffer gegen Leerlauf: am Tag auf Wunsch, nachts von selbst, sobald alle Angreifer besiegt sind. */
 function hurry(g: Game, c: Clock, def: IslandDef, dt: number, out: GameEvent[]) {
   const last = c.day === def.waves.length - 1 && sinks(def);
-  if (last || (c.night ? g.spawned < waveOf(def, c.day) || g.crabs.length > 0 : !g.rush)) return;
+  if (last || (c.night ? g.spawned < crowdOf(g, c.day) || g.crabs.length > 0 : !g.rush)) return;
   // Kommt der Boss noch, geht es nur schneller bis zu seinem Auftritt.
   const chief = c.night && !!bossOn(def, c.day) && !bossWas(g, def, c.day);
   if (c.night && !g.rush && !chief) {

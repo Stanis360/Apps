@@ -25,10 +25,12 @@ export interface Building {
 export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'hermit' | 'gold' | 'jelly';
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
-  /** Nur Boss: volle Lebenspunkte, nächstes Ausholen und wann der laufende Angriff losgeht. */
+  /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
   look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number;
   /** Von einem Springpilz weggeschleudert: Richtung und bis wann. */
   flung?: { to: number; until: number };
+  /** Stammgast aus der VIP-Nacht: Sonnenbrille, doppelt zäh, lässt Material da. */
+  vip?: boolean;
   /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
   cracked?: boolean;
   /** Bewacht am Tag ein Hilfspaket und greift erst in der Nähe an. */

@@ -184,7 +184,7 @@ export type CrabKind = keyof typeof SHELLS;
 /** Blickrichtung in 16 Stufen, damit sich Haltungen wiederholen. */
 const step = (angle: number) => (Math.round((angle / Math.PI) * 8) & 15) * Math.PI / 8;
 
-interface CrabPose { kind?: CrabKind; cracked?: boolean;  angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number }
+interface CrabPose { /** Sonnenbrille der Stammgäste. */ shades?: boolean; kind?: CrabKind; cracked?: boolean;  angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number }
 export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: CrabPose) {
   const k = (unit / U) * SHELLS[o.kind ?? 'crab'].size, house = o.kind === 'hermit' && !o.cracked;
   if (o.depth < 0.35) blob(c, x + k, y + 4 * k, 16 * k, 6.5 * k);
@@ -194,7 +194,7 @@ export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: CrabPose
     // Beine in acht Bildern je Schritt, die Schere in vier.
     const pace = o.kind === 'runner' ? 26 : 16, legs = Math.round(((o.time * pace + o.id) / (2 * Math.PI)) * 8) & 7;
     const q = { ...o, angle: step(o.angle), biting: Math.round(o.biting * 4) / 4, depth: o.depth < 0.35 ? 0 : 1, id: 0, time: ((legs / 8) * 2 * Math.PI) / pace };
-    inkedPose(c, x, y, unit, reach, `${o.kind}|${o.cracked}|${q.angle}|${q.hurt}|${q.biting}|${q.depth}|${legs}`, (i) => paintCrab(i, unit, q));
+    inkedPose(c, x, y, unit, reach, `${o.kind}|${o.cracked}|${o.shades}|${q.angle}|${q.hurt}|${q.biting}|${q.depth}|${legs}`, (i) => paintCrab(i, unit, q));
   }
   if (o.depth >= 0.35) ripple(c, x, y + k, 15 * k, o.time + o.id * 0.3, true);
   healthBar(c, x, y - (house ? 34 : 25) * k, k, o.health);
@@ -252,6 +252,7 @@ function paintCrab(c: Ctx, unit: number, o: CrabPose) {
     oval(c, s * 4 + fx, -15 + fy, 2.5, 2.7, '#fff8e4');
     oval(c, s * 4 + fx * 1.25, -15 + fy * 1.2, 1.2, 1.5, '#241b2b');
   }
+  if (o.shades) shades(c, fx * 1.2, -15 + fy * 1.1, 4.2);
   if (fy < 0) house();
   if (fy >= 0) claws();
   c.restore();
@@ -360,13 +361,22 @@ export function drawFrog(c: Ctx, x: number, y: number, unit: number, o: FrogPose
   if (unit > 90) inked(c, x, y - o.air * k, unit, 1.2, (q) => paintFrog(q, unit, o));
   else {
     const q = { ...o, angle: step(o.angle), puff: Math.round(o.puff * 5) / 5, air: Math.round(o.air) };
-    inkedPose(c, x, y - o.air * k, unit, 1.2, `frosch|${q.angle}|${q.hurt}|${q.puff}|${q.air}`, (i) => paintFrog(i, unit, q));
+    inkedPose(c, x, y - o.air * k, unit, 1.2, `frosch|${o.shades}|${q.angle}|${q.hurt}|${q.puff}|${q.air}`, (i) => paintFrog(i, unit, q));
   }
   if (o.depth >= 0.35 && o.air < 2) ripple(c, x, y + k, 13 * k, 0, false);
   healthBar(c, x, y - (25 + o.air) * k, k, o.health);
 }
 
-interface FrogPose { angle: number; hurt: boolean; puff: number; air: number; depth: number; health: number }
+/** Sonnenbrille mit Goldrand, gap ist der halbe Augenabstand. */
+function shades(c: Ctx, x: number, y: number, gap: number) {
+  c.fillStyle = '#ffc62e'; c.fillRect(x - gap - 3.6, y - 2.6, gap * 2 + 7.2, 1.9);
+  for (const s of [-1, 1]) {
+    oval(c, x + s * gap, y, 4, 3.5, '#ffc62e'); oval(c, x + s * gap, y + 0.2, 3.1, 2.7, '#241b2b');
+    oval(c, x + s * gap - 1, y - 0.8, 1, 0.7, '#9fd0ff', -0.5);
+  }
+}
+
+interface FrogPose { shades?: boolean; angle: number; hurt: boolean; puff: number; air: number; depth: number; health: number }
 function paintFrog(c: Ctx, unit: number, o: FrogPose) {
   const k = unit / U, fx = Math.cos(o.angle), fy = Math.sin(o.angle);
   const col = o.hurt ? '#fffbe0' : '#a9c934', dark = o.hurt ? '#efe7b0' : '#5b7a1f', spot = o.hurt ? '#fff' : '#6a3a86';
@@ -389,6 +399,7 @@ function paintFrog(c: Ctx, unit: number, o: FrogPose) {
     oval(c, s * 6 + fx * 2.6, -12.4 + fy, 3, 3, '#fff8e4');
     oval(c, s * 6 + fx * 3.6, -12.2 + fy * 1.8, 1.7, 1.3, '#241b2b');
   }
+  if (o.shades) shades(c, fx * 3.2, -12.4 + fy * 1.4, 5.8);
   c.restore();
 }
 

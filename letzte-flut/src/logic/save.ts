@@ -1,7 +1,7 @@
 import type { BuildId, ToolId } from './balance';
 import { TOOLS } from './balance';
 import { makeHeights } from './island';
-import { ISLANDS, STORY_ISLANDS } from './islands';
+import { ISLANDS, SECRET, STORY_ISLANDS } from './islands';
 import { clockAt } from './clock';
 import { tripSums } from './endless';
 import { DEFAULT_LOOK, owns, SKINS, SLOTS_LOOK, type Look } from './achievements';
@@ -136,7 +136,7 @@ export function recordMission(p: Profile, id: MissionId, level: Level): boolean 
   return fresh;
 }
 /** Missionen auf einer Insel sind frei, sobald man sie in der Geschichte erreicht hat. */
-export const missionOpen = (p: Profile, island: number) => island <= p.reached;
+export const missionOpen = (p: Profile, island: number) => (island === SECRET ? p.finished > 0 : island <= p.reached);
 
 /** Nächster ungelesener Brief der Insel. So stimmt die Reihenfolge, egal welche Kiste man zuerst öffnet. */
 export function takeLetter<T>(p: Profile, islandIndex: number, letters: T[]): T | null {

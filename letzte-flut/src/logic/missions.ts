@@ -8,7 +8,7 @@ import { mapChanged, newGame, type Game, type GameEvent, type LossCause, type Wo
 /** 0 leicht, 1 mittel, 2 schwer. */
 export type Level = 0 | 1 | 2;
 export const LEVELS: Level[] = [0, 1, 2];
-export type MissionId = 'light' | 'rush' | 'truce' | 'luggage' | 'frogs' | 'gems' | 'chiefs';
+export type MissionId = 'light' | 'rush' | 'truce' | 'luggage' | 'frogs' | 'gems' | 'chiefs' | 'bounce' | 'bangs';
 
 /** Laufende Mission. Steht im Spielstand. */
 export interface Mission {
@@ -16,7 +16,7 @@ export interface Mission {
   level: Level;
   /** Wie viele Koffer, Siege oder Obsidian nötig sind. 0, wenn nur das Ende der letzten Nacht zählt. */
   need: number;
-  /** Schon gefundene Koffer oder besiegte Bosse. */
+  /** Schon gefundene Koffer, besiegte Bosse, Flüge vom Springpilz oder Siege mit Knallnüssen. */
   found: number;
   def: IslandDef;
 }
@@ -89,6 +89,20 @@ export const MISSIONS: Plan[] = [
       bosses: ['beach', 'jungle', 'volcano'], bossHp: [0.8, 1, 1.15][l], eruptions: undefined, daySeconds: [45, 35, 25][l], nightSeconds: 70, chests: [], wreck: [],
     }),
   },
+  {
+    id: 'bounce', island: 3, seed: 2024, tools: ['axe', 'spear'], plans: ['wall', 'trap'], items: { wood: 20, stone: 12, fiber: 8, berry: 8 }, need: [10, 18, 28],
+    def: (l) => ({
+      seaLevels: [1, 2.2, 3.4], waves: [[14, 18], [18, 24], [22, 30]][l], frogs: [[0, 0], [1, 2], [2, 4]][l], brutes: [[0, 0], [0, 1], [1, 2]][l], runners: [[3, 4], [5, 7], [7, 9]][l],
+      daySeconds: [35, 30, 25][l], nightSeconds: 70, chests: [], wreck: [], counts: { ...ISLANDS[3].counts, tree: 90, rock: 60, giant: 14, bounce: 80 },
+    }),
+  },
+  {
+    id: 'bangs', island: 3, seed: 3112, tools: ['axe'], plans: ['wall', 'trap'], items: { wood: 16, stone: 8, berry: 8, nut: 14 }, need: [12, 20, 28],
+    def: (l) => ({
+      seaLevels: [1, 2.2, 3.4], waves: [[14, 20], [20, 28], [26, 36]][l], frogs: [[2, 3], [3, 5], [5, 7]][l], brutes: [0, 0], runners: [[4, 6], [6, 9], [8, 11]][l], jellies: [[0, 2], [2, 4], [3, 6]][l],
+      daySeconds: [50, 40, 30][l], nightSeconds: 70, chests: [], wreck: [], counts: { ...ISLANDS[3].counts, tree: 190, giant: 10 },
+    }),
+  },
 ];
 export const planOf = (id: MissionId) => MISSIONS.find((m) => m.id === id)!;
 
@@ -123,7 +137,7 @@ function buildTower(g: Game, w: World) {
 /** Wie weit das Ziel ist, für Anzeige und Wertung. */
 export function progress(g: Game): number {
   const m = g.mission!;
-  return m.id === 'luggage' || m.id === 'chiefs' ? m.found : m.id === 'frogs' ? g.kills : m.id === 'gems' ? g.items.obsidian : 0;
+  return m.id === 'luggage' || m.id === 'chiefs' || m.id === 'bounce' || m.id === 'bangs' ? m.found : m.id === 'frogs' ? g.kills : m.id === 'gems' ? g.items.obsidian : 0;
 }
 
 /** Läuft am Ende jedes Zeitschritts: Ist die Mission geschafft oder verloren? */

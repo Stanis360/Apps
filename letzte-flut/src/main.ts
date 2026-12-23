@@ -16,11 +16,12 @@ import { award } from './logic/achievements';
 import { addAwards, awardText, hidePanel, showChoice, showEnd, showEnding, showMenu, showMissionEnd, showMissions, showOffer, showPause, showTrip, showTripEnd } from './ui/panel';
 import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
+import { eveningNow } from './logic/evening';
 import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
-import { BUILD, TASKS, TASK_TEXT, TEXT } from './texts/de';
+import { BUILD, EVENING_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 const params = new URLSearchParams(location.search);
@@ -229,13 +230,18 @@ function weatherToast() {
   if (text) hud.toast(text);
 }
 
+function eveningToast() {
+  const kind = eveningNow(game);
+  if (kind) hud.toast(EVENING_TEXT[kind].toast);
+}
+
 function handle(events: GameEvent[]) {
   if (!events.length) return;
   renderer.react(events, game);
   sound.play(events);
   for (const e of events) {
     switch (e.type) {
-      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); break;
+      case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); eveningToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
       case 'task': {
         const name = game.task ? TASKS[game.task.kind].name : '';
@@ -405,6 +411,7 @@ function input(): Input {
 function mood() {
   if (mode === 'menu' || mode === 'pause' || (mode === 'end' && game.phase === 'lost')) return null;
   if (game.phase === 'playing' && game.crabs.some((c) => c.kind === 'boss')) return 'boss';
+  if (game.phase === 'playing' && eveningNow(game) === 'disco') return 'disco';
   return game.phase === 'playing' && clockAt(world.island.def, game.time).night ? 'night' : 'day';
 }
 

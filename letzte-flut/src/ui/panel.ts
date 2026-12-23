@@ -174,7 +174,7 @@ export function showMissions(p: Profile, saved: Game | null, resume: () => void,
   for (const m of MISSIONS) {
     const open = missionOpen(p, m.island), done = p.missions[m.id] ?? 0, card = el('section', '', open ? '' : 'zu');
     card.append(el('h3', MISSION[m.id].name), el('p', MISSION[m.id].goal(m.need?.[0] ?? 0, m.def(0).waves!.length)));
-    if (!open) { card.append(el('small', MISSIONS_TEXT.locked(ISLAND[ISLANDS[m.island].id].name))); cards.append(card); continue; }
+    if (!open) { card.append(el('small', m.island === SECRET ? MISSIONS_TEXT.lockedSecret : MISSIONS_TEXT.locked(ISLAND[ISLANDS[m.island].id].name))); cards.append(card); continue; }
     const levels = el('div', '', 'stufen');
     for (const l of LEVELS) {
       const b = el('button', '', l < done ? 'fertig' : '') as HTMLButtonElement;

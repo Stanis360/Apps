@@ -75,6 +75,10 @@ export function drawSky(c: C, kind: WeatherKind, strength: number, night: boolea
     soft(c, X, Y, u, (q, x, y, k) => {
       drift(q, color, (kind === 'fog' ? 0.62 : 0.7) * strength, t, 0.5, 6.5, 13, view, x, y, k);
       drift(q, color, 0.4 * strength, t + 90, 1.1, 9, 15, view, x, y, k);
+      // Rund um den Spieler lichtet er sich, damit man sieht, wer beißt.
+      const cx = q.canvas.width / 2, cy = q.canvas.height / 2, r = k * 6.5, g = q.createRadialGradient(cx, cy, 0, cx, cy, r);
+      g.addColorStop(0, 'rgba(0,0,0,.72)'); g.addColorStop(0.45, 'rgba(0,0,0,.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      q.globalCompositeOperation = 'destination-out'; q.fillStyle = g; q.fillRect(cx - r, cy - r, r * 2, r * 2); q.globalCompositeOperation = 'source-over';
     });
     return;
   }

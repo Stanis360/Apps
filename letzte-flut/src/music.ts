@@ -1,5 +1,5 @@
-/** Begleitmusik, im Browser erzeugt: Steeldrum am Tag, Marimba in der Nacht, Trommeln beim Boss. */
-export type Mood = 'day' | 'night' | 'boss';
+/** Begleitmusik, im Browser erzeugt: Steeldrum am Tag, Marimba in der Nacht, Bassdrum in der Krabben-Disco, Trommeln beim Boss. */
+export type Mood = 'day' | 'night' | 'disco' | 'boss';
 
 /** Ein Takt hat acht Schritte. Zahlen sind MIDI-Töne, 0 ist eine Pause. */
 interface Bar { chord: number[]; bass: number; tune: number[] }
@@ -22,6 +22,12 @@ export const SONGS: Record<Mood, Song> = {
     { chord: Dm, bass: 38, tune: [74, 0, 0, 0, 0, 0, 0, 0] }, { chord: E, bass: 28, tune: [0, 0, 71, 0, 0, 0, 68, 0] },
     { chord: Am, bass: 33, tune: [69, 0, 0, 0, 0, 0, 0, 0] }, { chord: Fl, bass: 29, tune: [0, 0, 0, 0, 77, 0, 76, 0] },
     { chord: Dm, bass: 38, tune: [74, 0, 0, 72, 0, 0, 0, 0] }, { chord: E, bass: 28, tune: [71, 0, 0, 0, 0, 0, 0, 0] },
+  ] },
+  disco: { bpm: 118, bars: [
+    { chord: Am, bass: 33, tune: [81, 0, 0, 81, 0, 79, 0, 76] }, { chord: Fl, bass: 29, tune: [77, 0, 0, 77, 0, 76, 0, 72] },
+    { chord: C, bass: 36, tune: [79, 0, 0, 79, 0, 76, 0, 72] }, { chord: G, bass: 31, tune: [74, 0, 76, 0, 79, 0, 0, 0] },
+    { chord: Am, bass: 33, tune: [81, 0, 84, 0, 81, 0, 79, 76] }, { chord: Fl, bass: 29, tune: [77, 0, 81, 0, 77, 0, 76, 72] },
+    { chord: C, bass: 36, tune: [76, 0, 79, 0, 84, 0, 83, 79] }, { chord: G, bass: 31, tune: [86, 0, 83, 0, 79, 0, 0, 0] },
   ] },
   boss: { bpm: 138, bars: [
     { chord: Am, bass: 33, tune: [69, 0, 69, 72, 0, 69, 0, 0] }, { chord: Am, bass: 33, tune: [69, 0, 69, 74, 0, 72, 0, 0] },
@@ -87,6 +93,13 @@ export class Music {
       if (n) this.pan(n, t, 0.2, 1.4);
       if (i === 0) this.tone(hz(bar.bass + 12), t, len * 7, 0.3, 'triangle');
       if (i === 0 || i === 1) this.thump(t, i ? 0.2 : 0.3);
+    } else if (mood === 'disco') {
+      // Bassdrum auf jedem Schlag, der Bass springt in Oktaven dazwischen.
+      if (i % 2 === 0) this.thump(t, 0.55);
+      this.tone(hz(bar.bass + (i % 2 ? 24 : 12)), t, len * 0.75, 0.3, 'triangle');
+      if (i % 2) { this.brush(t, 0.09, 8000, 0.07); bar.chord.forEach((q) => this.tone(hz(q + 12), t, 0.13, 0.045, 'sawtooth')); }
+      if (i % 4 === 2) this.brush(t, 0.2, 1900, 0.12);
+      if (n) this.pan(n, t, 0.24, 0.45);
     } else {
       this.tone(hz(bar.bass + 12 + (i % 4 === 3 ? 12 : 0)), t, len * 0.8, 0.36, 'triangle');
       if (n) { this.pan(n, t, 0.3, 0.5); this.tone(hz(n - 12), t, len * 1.2, 0.07, 'sawtooth'); }

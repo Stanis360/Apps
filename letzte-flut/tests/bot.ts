@@ -178,7 +178,11 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
         .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       const bag = task === 'luggage' && g.objects.filter((o) => o.holds === 'luggage').sort((a, b) => Math.hypot(a.tx - p.x, a.ty - p.y) - Math.hypot(b.tx - p.x, b.ty - p.y))[0];
       const prey = task === 'frogs' && g.crabs.filter((c) => !c.leaving).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
-      if (bag && Math.hypot(bag.tx + 0.5 - p.x, bag.ty + 0.5 - p.y) < 1.7) interact(g, w);
+      // Trampolinpark: hinter den Springpilz stellen, der zwischen uns und dem nächsten Angreifer liegt.
+      const guest = task === 'bounce' && g.crabs.filter((c) => !c.leaving && !c.flung).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+      const cap = guest && g.objects.filter((o) => o.kind === 'bounce' && o.readyAt <= g.time + 1).map((o) => ({ x: o.tx + 0.5, y: o.ty + 0.5 })).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) + Math.hypot(a.x - guest.x, a.y - guest.y) - Math.hypot(b.x - p.x, b.y - p.y) - Math.hypot(b.x - guest.x, b.y - guest.y))[0];
+      if (guest && cap) { const a = Math.atan2(cap.y - guest.y, cap.x - guest.x); path = route(Math.floor(cap.x + Math.cos(a) * 1.9), Math.floor(cap.y + Math.sin(a) * 1.9), 0); }
+      else if (bag && Math.hypot(bag.tx + 0.5 - p.x, bag.ty + 0.5 - p.y) < 1.7) interact(g, w);
       else if (bag) path = route(bag.tx, bag.ty);
       else if (prey) path = route(Math.floor(prey.x), Math.floor(prey.y));
       else if (raider) path = route(Math.floor(raider.x), Math.floor(raider.y));
@@ -249,6 +253,10 @@ export function playBot(g: Game, w: World, limit = 1500, style: Style = {}) {
       else { input.dx = x - p.x; input.dy = y - p.y; }
     }
     const far = task && task !== 'truce' && g.tools.includes('sling') && g.items.stone > 0 && g.crabs.filter((c) => !c.leaving && Math.hypot(c.x - p.x, c.y - p.y) < 7.5).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
+    if (task === 'bangs' && g.items.nut > 0) {
+      const crowd = g.crabs.filter((c) => !c.leaving && Math.hypot(c.x - p.x, c.y - p.y) < 6).map((c) => ({ c, n: g.crabs.filter((o) => Math.hypot(o.x - c.x, o.y - c.y) < 1.8).length })).sort((a, b) => b.n - a.n)[0];
+      if (crowd) input.toss = { x: crowd.c.x, y: crowd.c.y };
+    }
     if (far) input.sling = Math.atan2(far.y - p.y, far.x - p.x);
     update(g, w, input, dt);
     log.minHealth = Math.min(log.minHealth, p.health);
