@@ -89,6 +89,7 @@ EIGENE = [
      "advanced_ae:quantum_alloy_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
     ("schwarzesloch:dark_matter REST himmelszucht:ewiger_funke ROHSTOFF "
      "stadtimglas:masterpiece himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
+    ("glass amethyst_block REST", "miniplanet:planet_capsule"),
     ("industrialforegoing:plastic REST iron_ore industrialforegoing:machine_frame_advanced "
      "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]
@@ -243,8 +244,8 @@ def spiele(roh, strom, rezepte, stufen, laut):
         ergebnis.append((kap, list(kap_quests)))
     fertig = set()
     while True:
-        for stufe in range(1, 6):
-            if roh["items"][f"kern_{stufe}"] in habe:
+        for stufe in range(1, 7):  # Stufe 6 haben nur Wege, deren Neuanfang noch eine Stufe öffnet
+            if roh["items"].get(f"kern_{stufe}") in habe:
                 habe |= stufen.get(stufe, set())
         wachse(habe, alle)
         neu = 0

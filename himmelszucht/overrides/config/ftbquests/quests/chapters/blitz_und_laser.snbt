@@ -39,6 +39,37 @@
 			optional: true
 		}
 		{
+			id: "0AB5DAD755C8E2BF"
+			shape: "octagon"
+			size: 1.75d
+			x: 2.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6A7EE48D0C148D6B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "20E7636A3A91294F"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 6
+				}
+			]
+			dependencies: [
+				"7BAA88D576E93C5D"
+			]
+			icon: {
+				id: "klangkraftwerk:heart"
+			}
+			optional: true
+		}
+		{
 			id: "22F6FAB6110116C7"
 			shape: "octagon"
 			size: 1.75d
@@ -66,6 +97,37 @@
 			]
 			icon: {
 				id: "sturmzucht:kettle"
+			}
+			optional: true
+		}
+		{
+			id: "3BE53C61AD328A0B"
+			shape: "octagon"
+			size: 1.75d
+			x: 2.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "005BFBAD847E6503"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4C32EF3EBECFD20B"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 6
+				}
+			]
+			dependencies: [
+				"7BAA88D576E93C5D"
+			]
+			icon: {
+				id: "vulkanzucht:core"
 			}
 			optional: true
 		}
@@ -100,7 +162,9 @@
 				}
 			]
 			dependencies: [
+				"0AB5DAD755C8E2BF"
 				"22F6FAB6110116C7"
+				"3BE53C61AD328A0B"
 			]
 			dependency_requirement: "one_completed"
 			icon: {

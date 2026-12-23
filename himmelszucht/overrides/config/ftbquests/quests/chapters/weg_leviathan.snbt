@@ -1,0 +1,1318 @@
+{
+	autofocus_id: "062AF718DE3AFB0F"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "weg_leviathan"
+	group: "77CCFADFD5909293"
+	icon: {
+		id: "leviathan:crane"
+	}
+	id: "0336406C98168D11"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "062AF718DE3AFB0F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7B8FC83733626437"
+					item: {
+						count: 1
+						id: "leviathan:crane"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6E16898BAB8DB3A3"
+					item: {
+						count: 1
+						id: "minecraft:oak_sapling"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2BA6B7873A866D9F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"37E8B8ABAA2593D1"
+			]
+			hide_until_deps_complete: true
+		}
+		{
+			id: "690758419D849281"
+			shape: "hexagon"
+			size: 2.0d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "leviathan:first_catch"
+					criterion: ""
+					id: "43CF93D7C8347AD7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3C54732EFB901909"
+					item: {
+						count: 1
+						id: "minecraft:stone_pickaxe"
+					}
+					type: "item"
+				}
+				{
+					id: "30A21E1EAE1251A3"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					auto: "invisible"
+					id: "26800BCA81AD4271"
+					stage: "himmelszucht_roh1"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"062AF718DE3AFB0F"
+			]
+			icon: {
+				id: "minecraft:fishing_rod"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6E616D2C1A00AEE1"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7A4EF06FBC4231E3"
+					item: {
+						count: 1
+						id: "leviathan:scale"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "08050331EFA4C4C1"
+					item: {
+						count: 1
+						id: "minecraft:ladder"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6E7B04056F9F4E09"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"690758419D849281"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2B08F421676CC26F"
+			shape: "gear"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "2127B1599B7FB8A9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6FE0AF8D047E0B77"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7EACC0F2614C2839"
+					type: "xp"
+					xp: 15
+				}
+			]
+			dependencies: [
+				"6E616D2C1A00AEE1"
+			]
+			icon: {
+				id: "minecraft:wheat"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "77E9FB56F83DD635"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "047256F24529E889"
+					item: {
+						count: 1
+						id: "minecraft:sand"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "67EFB9AA4B36DC5B"
+					item: {
+						count: 1
+						id: "minecraft:clay_ball"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1877F154AFC23FBB"
+					type: "xp"
+					xp: 15
+				}
+			]
+			dependencies: [
+				"690758419D849281"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "27481D83F2075805"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "625CDB6D9CD5B8CF"
+					item: {
+						count: 1
+						id: "minecraft:raw_copper"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "66B88F0423BDCE3F"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "59FE6FB59D8AF603"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6E616D2C1A00AEE1"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "14FA82FFEB203051"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6C1B3CCF6096B31D"
+					item: {
+						count: 1
+						id: "minecraft:magma_block"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "4D8CC5362838054B"
+					item: {
+						count: 1
+						id: "minecraft:rotten_flesh"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "486EC8AB28B4B94F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"27481D83F2075805"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "16B0C47C116E7F91"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "leviathan:tamed"
+					criterion: ""
+					id: "72FF1BB225F51F2F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7FCEBE55222DB685"
+					item: {
+						count: 1
+						id: "leviathan:pearl"
+					}
+					type: "item"
+				}
+				{
+					id: "0BE82BDAF1B9B6A3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"27481D83F2075805"
+			]
+			icon: {
+				id: "leviathan:pearl"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7844A47BE5B4DD05"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "leviathan:docked"
+					criterion: ""
+					id: "5ABEF234A3FF2BE7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "11BBF36DA412B843"
+					item: {
+						count: 1
+						id: "minecraft:hay_block"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "07B975B89C94C8AD"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"16B0C47C116E7F91"
+			]
+			icon: {
+				id: "leviathan:dock"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "15B8DEC2B1647CC3"
+			shape: "diamond"
+			size: 1.25d
+			x: 10.0d
+			y: 3.5d
+			tasks: [
+				{
+					advancement: "leviathan:ride"
+					criterion: ""
+					id: "121DE7FA0D9A301D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0F794C47BD0E8AEF"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "228B78E0837E92BB"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"7844A47BE5B4DD05"
+			]
+			icon: {
+				id: "minecraft:saddle"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2608F12C37D84E51"
+			shape: "hexagon"
+			size: 2.0d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "657596F45D827771"
+					item: {
+						count: 1
+						id: "leviathan:chain_tier_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4E42E1740C3F07C9"
+					item: {
+						count: 1
+						id: "minecraft:coal_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "47DDF0CBDC85D5D3"
+					type: "xp"
+					xp: 60
+				}
+				{
+					auto: "invisible"
+					id: "37FADBFFF327BCBD"
+					stage: "himmelszucht_roh2"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"27481D83F2075805"
+				"2E9EB975354D1C79"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "086B9B12E4AAF6A7"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "175859D557A8083D"
+					item: {
+						count: 1
+						id: "leviathan:hooks"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "23FFC357BEBAE851"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3CE31B71990F6631"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"2608F12C37D84E51"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2ADD13D436950009"
+			shape: "hexagon"
+			size: 2.0d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3ED44C52AC392BAB"
+					item: {
+						count: 1
+						id: "leviathan:pilot"
+					}
+					type: "item"
+				}
+				{
+					id: "39AE5453C827A52B"
+					item: {
+						count: 1
+						id: "leviathan:claw"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7BFA4014966AD073"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+				}
+				{
+					id: "306ED84CB4800DBB"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4B3CE788F88A33C9"
+					type: "xp"
+					xp: 50
+				}
+				{
+					auto: "invisible"
+					id: "5562CD436B597A65"
+					stage: "himmelszucht_auto"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"2608F12C37D84E51"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "316B16F603B2E853"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "68CBBAD206796333"
+					item: {
+						count: 1
+						id: "leviathan:motor"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0A07DA18E0DD3C41"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0627C4E67747B8A9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"2ADD13D436950009"
+				"319F327C781CE7EB"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2E577B6EF47631AB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "1E56CEC4EB20048F"
+					item: {
+						count: 1
+						id: "leviathan:lure"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "55DF96CEE618C3E1"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "632661BA4D0C8BDB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"316B16F603B2E853"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7EC2441224973F67"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2154CB7051A81E63"
+					item: {
+						count: 1
+						id: "leviathan:harpoon_tower_mk1"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "7D3252BBCA9A9659"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "4AFE9DC0422E23D5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"2ADD13D436950009"
+				"319F327C781CE7EB"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "3C5334B1AA673483"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "leviathan:hatched"
+					criterion: ""
+					id: "23CE2785EBEE2E1B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "584C7581F05B74DF"
+					item: {
+						count: 1
+						id: "leviathan:pearl"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "70D59D52994751ED"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"7844A47BE5B4DD05"
+				"2608F12C37D84E51"
+			]
+			icon: {
+				id: "leviathan:nest"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7D7C8A61DEA0446F"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "leviathan:hybrid"
+					criterion: ""
+					id: "49D4D37F3BC070E1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2F664749FB0F101F"
+					item: {
+						count: 1
+						id: "minecraft:hay_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7EF8B88283E64715"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"3C5334B1AA673483"
+			]
+			icon: {
+				id: "minecraft:egg"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "1C38B1DA08EA1D7D"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0654DD7908FD8569"
+					item: {
+						count: 1
+						id: "leviathan:chain_tier_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "15184700E38BF98D"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "7773FC704B20D477"
+					type: "xp"
+					xp: 150
+				}
+				{
+					auto: "invisible"
+					id: "52E3B0AA46E617EF"
+					stage: "himmelszucht_roh3"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"7EC2441224973F67"
+				"6E1D30B4EBE116B7"
+				"012F33D45E0FF8B7"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7BE8E9E2AEF73E29"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "30DA562C38DF54BB"
+					item: {
+						count: 1
+						id: "leviathan:harpoon_tower_mk2"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "02F11DE7652D1109"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "037AFA61B2DA5063"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"7EC2441224973F67"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5DE409CB5855A1B9"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "30EF73BF1EABB22B"
+					item: {
+						count: 1
+						id: "leviathan:charm"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6989887DAFEDF89B"
+					item: {
+						count: 1
+						id: "minecraft:lapis_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6D0EA44697384BAB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"1C38B1DA08EA1D7D"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "181E18CF2763007B"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0AD99A182FCF69A5"
+					item: {
+						count: 1
+						id: "leviathan:harpoon_tower_mk3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "72E43E72D9409D21"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "300A10AEE9404C03"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"1C38B1DA08EA1D7D"
+				"7BE8E9E2AEF73E29"
+				"7821CC166878CEF3"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5DDF4B40A117E185"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "48D4BA53AEFE4FC3"
+					item: {
+						count: 1
+						id: "leviathan:dock"
+					}
+					type: "item"
+					count: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "5D4897DBA4D9C141"
+					item: {
+						count: 1
+						id: "leviathan:feeder"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "693524A5966A050D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"7D7C8A61DEA0446F"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5338BED35304EE5F"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "72381BD7F410CE1F"
+					item: {
+						count: 1
+						id: "leviathan:brush"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0C0B4995309AE685"
+					item: {
+						count: 1
+						id: "minecraft:sponge"
+					}
+					type: "item"
+				}
+				{
+					id: "6B476F2491583FD9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5DDF4B40A117E185"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4758B8BE4EB75CB5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2A13282A6661FD93"
+					item: {
+						count: 1
+						id: "leviathan:chain_tier_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "49C7E69AEF82499B"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "55D601C9C7C49D87"
+					type: "xp"
+					xp: 200
+				}
+				{
+					auto: "invisible"
+					id: "5CA2746625FF293F"
+					stage: "himmelszucht_roh4"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"181E18CF2763007B"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4DBDC7198DFDA847"
+			shape: "hexagon"
+			size: 2.0d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7F3A99417AF11911"
+					item: {
+						count: 1
+						id: "leviathan:chain_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "219CBE8C1FF136BF"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6F806B5113473EF7"
+					type: "xp"
+					xp: 300
+				}
+				{
+					auto: "invisible"
+					id: "6F2283A9BF660915"
+					stage: "himmelszucht_roh5"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"4758B8BE4EB75CB5"
+				"1CF3BD28C312E333"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "29407FF0D11E3C47"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2ABB4F6C31ABEE21"
+					item: {
+						count: 1
+						id: "leviathan:harpoon_tower_mk4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "43608F62C0569EB5"
+					item: {
+						count: 1
+						id: "leviathan:charm"
+					}
+					type: "item"
+				}
+				{
+					id: "7D559D8729AEE877"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"4DBDC7198DFDA847"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5420AB07CF55A4B7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 22.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1B8B2FA8C06E77B3"
+					item: {
+						count: 1
+						id: "leviathan:elder_scale"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6684B9DFE6616109"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "4F99D7CE3A48A533"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					auto: "invisible"
+					id: "6604E2931B113C73"
+					stage: "himmelszucht_stern"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"4DBDC7198DFDA847"
+				"7844A47BE5B4DD05"
+				"0DF45A37E7DA48B1"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "03C929CFF484514D"
+			shape: "square"
+			size: 1.25d
+			x: 24.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0ED57E390B65EC97"
+					item: {
+						count: 1
+						id: "leviathan:chain_tier_6"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5F042BEF04C1605F"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "3CDD3266F9976AAB"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"5420AB07CF55A4B7"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "65D10D2C0579B24D"
+			shape: "diamond"
+			size: 1.25d
+			x: 26.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "leviathan:all_species"
+					criterion: ""
+					id: "211D19DFAB72FF83"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "78FD59AAEA3CDDBB"
+					item: {
+						count: 1
+						id: "minecraft:trident"
+					}
+					type: "item"
+				}
+				{
+					id: "1C18DED23F16FF55"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"03C929CFF484514D"
+			]
+			icon: {
+				id: "minecraft:nautilus_shell"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "176DCA4B5CB16339"
+			shape: "circle"
+			size: 1.0d
+			x: 24.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "1178F150DBE90DD1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2C2B273FB28F393D"
+					item: {
+						count: 1
+						id: "leviathan:brush"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "53895710E7E6B1AD"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"03C929CFF484514D"
+			]
+			icon: {
+				id: "leviathan:elder_scale"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4F2E47DEEEEC9805"
+			shape: "gear"
+			size: 1.0d
+			x: 8.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "1C5F58C262AEABD3"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4FF6B4B7C6A362A1"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"27481D83F2075805"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4204BC15481BD7A9"
+			shape: "gear"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "409F32C299E0074B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0A91AC99DB2B8D75"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"2608F12C37D84E51"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+	]
+}

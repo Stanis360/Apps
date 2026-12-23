@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "leviathan:chain_tier_5",
+      "required": false
+    },
+    {
       "id": "miniplanet:core_tier_5",
       "required": false
     }

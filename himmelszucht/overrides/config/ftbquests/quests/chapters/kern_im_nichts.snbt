@@ -203,11 +203,42 @@
 			optional: true
 		}
 		{
+			id: "37E8B8ABAA2593D1"
+			shape: "octagon"
+			size: 1.75d
+			x: 10.0d
+			y: -0.5d
+			tasks: [
+				{
+					id: "26E707BA5C621DD9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1DA11130F9BE44DD"
+					item: {
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"4F3466948D06DD1F"
+			]
+			icon: {
+				id: "leviathan:crane"
+			}
+			optional: true
+		}
+		{
 			id: "32000BC2BA511223"
 			shape: "octagon"
 			size: 1.75d
 			x: 10.0d
-			y: 0.0d
+			y: 0.5d
 			tasks: [
 				{
 					id: "364A13A14671833B"
@@ -299,6 +330,7 @@
 				}
 			]
 			dependencies: [
+				"37E8B8ABAA2593D1"
 				"32000BC2BA511223"
 			]
 			dependency_requirement: "one_completed"

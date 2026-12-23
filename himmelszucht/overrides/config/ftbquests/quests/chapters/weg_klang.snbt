@@ -1,0 +1,921 @@
+{
+	autofocus_id: "2511747911044F77"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "weg_klang"
+	group: "5EAA43F5B0D80BFB"
+	icon: {
+		id: "klangkraftwerk:heart"
+	}
+	id: "75312A15A09F2A73"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2511747911044F77"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "47196245E8CAA8DF"
+					item: {
+						count: 1
+						id: "klangkraftwerk:heart"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "519D97224D33E89B"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "469B780F51B3C1FB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"0AB5DAD755C8E2BF"
+			]
+			hide_until_deps_complete: true
+		}
+		{
+			id: "6C3133B776F869AF"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "52F07769DCE63AA5"
+					item: {
+						count: 1
+						id: "klangkraftwerk:crystal_1"
+					}
+					type: "item"
+					count: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "1B64C7F0ADFF16E3"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "72C3E1F503CE853B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"2511747911044F77"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5786EDEF46B3D553"
+			shape: "hexagon"
+			size: 2.0d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "klangkraftwerk:first_song"
+					criterion: ""
+					id: "1598DE55E7AC86DB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6087F66CE4502155"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "600C1ADCB1A03D9F"
+					type: "xp"
+					xp: 30
+				}
+				{
+					auto: "invisible"
+					id: "28667AC92C349A91"
+					stage: "himmelszucht_strom1"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"6C3133B776F869AF"
+			]
+			icon: {
+				id: "minecraft:note_block"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "1EF20647D8007EAB"
+			shape: "gear"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "28E0D45620E51F1F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0F6371EA597543C3"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4181C60AB89BB059"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"5786EDEF46B3D553"
+			]
+			icon: {
+				id: "minecraft:music_disc_cat"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "3465DFFF0BC1BD33"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "04E5F070AE2A35A3"
+					item: {
+						count: 1
+						id: "klangkraftwerk:mallet"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7B079A07B48D141B"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "02185E3EF4523C55"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"5786EDEF46B3D553"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6556A03968D8955B"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "49D27DACF477C353"
+					item: {
+						count: 1
+						id: "klangkraftwerk:sound_shard"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "05B9389D7814DEEB"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7823CE1E543C3F6F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"5786EDEF46B3D553"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4FC9ED8876B48277"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "65AD6F3E531E5C11"
+					item: {
+						count: 1
+						id: "klangkraftwerk:heart_tier_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6154E995B86655B1"
+					item: {
+						count: 1
+						id: "minecraft:copper_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "5698ECA171049F83"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"6556A03968D8955B"
+				"04F216D69346FCE1"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "479E58CFCF21D12D"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "472DA2797187F7F1"
+					item: {
+						count: 1
+						id: "klangkraftwerk:crystal_2"
+					}
+					type: "item"
+					count: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "12081E1E10D9AF6D"
+					item: {
+						count: 1
+						id: "minecraft:quartz"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6FDDA66FEFB6A793"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4FC9ED8876B48277"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5E962E6B11083A25"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "klangkraftwerk:resonance"
+					criterion: ""
+					id: "3357AB03F0A92539"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7CC4FE242E3062B7"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+				}
+				{
+					id: "4404D70267FE4AA5"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4FC9ED8876B48277"
+				"3465DFFF0BC1BD33"
+			]
+			icon: {
+				id: "minecraft:amethyst_cluster"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "08009B02316D2BF1"
+			shape: "gear"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "32BB6E3A90C11855"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6455F895CFA29723"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"4FC9ED8876B48277"
+			]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2C2538C3A7E20313"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2E3FDF80B90A7305"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7C2B1D3AFAACC20B"
+					item: {
+						count: 1
+						id: "klangkraftwerk:sound_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "4A8B961366C680DD"
+					type: "xp"
+					xp: 120
+				}
+				{
+					auto: "invisible"
+					id: "241086A1DC6D75F9"
+					stage: "himmelszucht_strom2"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"479E58CFCF21D12D"
+			]
+			icon: {
+				id: "minecraft:jukebox"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7BD4DC56DBEC8303"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "72D8E13B9637AA93"
+					item: {
+						count: 1
+						id: "klangkraftwerk:power_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "461FF26A214192F5"
+					item: {
+						count: 1
+						id: "minecraft:redstone_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "473A62393695A8AB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"479E58CFCF21D12D"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "34C79FFE787866EB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "3D4459C5C5C8A945"
+					item: {
+						count: 1
+						id: "klangkraftwerk:echo_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "37747D5669C5FA79"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "443A5F1F194E2359"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"7BD4DC56DBEC8303"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "1730817C7552CC79"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "5523BF9B7BE7AD71"
+					item: {
+						count: 1
+						id: "klangkraftwerk:growth_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1C5C81D03A82AFC1"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "5503C9A8C872401F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"34C79FFE787866EB"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6FB2BC7B2215CD3B"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "klangkraftwerk:book_half"
+					criterion: ""
+					id: "316DA542062F4FB9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "45A610288EC45ED9"
+					item: {
+						count: 1
+						id: "klangkraftwerk:sound_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2168710F318A1227"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"2C2538C3A7E20313"
+				"1EF20647D8007EAB"
+			]
+			icon: {
+				id: "minecraft:book"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7239E19CBF14F781"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "004B116C133371C5"
+					item: {
+						count: 1
+						id: "klangkraftwerk:heart_tier_3"
+					}
+					type: "item"
+				}
+				{
+					id: "3912A9D3D31F2F51"
+					item: {
+						count: 1
+						id: "klangkraftwerk:crystal_3"
+					}
+					type: "item"
+					count: 3L
+				}
+			]
+			rewards: [
+				{
+					id: "57B3566F0E536FA3"
+					item: {
+						count: 1
+						id: "minecraft:quartz_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "084B2EA7B3F92BD5"
+					type: "xp"
+					xp: 120
+				}
+				{
+					auto: "invisible"
+					id: "5BDA0E57778E3C11"
+					stage: "himmelszucht_strom3"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"2C2538C3A7E20313"
+				"75792E093BFD466F"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "16B4D5618A13D0E3"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "0666B002CC131151"
+					item: {
+						count: 1
+						id: "klangkraftwerk:conductor"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "66E7048D011583D1"
+					item: {
+						count: 1
+						id: "klangkraftwerk:sound_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0851D3F11BAC829B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"7239E19CBF14F781"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "50219247A96EB5F9"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2ED4B33478F8C4F7"
+					item: {
+						count: 1
+						id: "klangkraftwerk:heart_tier_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "742F71342D211367"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "48DD86B838E441D5"
+					type: "xp"
+					xp: 200
+				}
+				{
+					auto: "invisible"
+					id: "40469E92A598CB3F"
+					stage: "himmelszucht_strom4"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"7239E19CBF14F781"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "3B4980FAC151EDB5"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6509854DA82F658D"
+					item: {
+						count: 1
+						id: "klangkraftwerk:crystal_4"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2A9D66AEDB6161E3"
+					item: {
+						count: 1
+						id: "klangkraftwerk:sound_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "615B04333A1049EB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"50219247A96EB5F9"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "62DEB2F1F105B1A7"
+			shape: "diamond"
+			size: 1.25d
+			x: 18.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "klangkraftwerk:book_full"
+					criterion: ""
+					id: "20D2FE9917AF71FF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5D5AC2E306F85987"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "5BD5E34AE9F431ED"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"50219247A96EB5F9"
+				"6FB2BC7B2215CD3B"
+			]
+			icon: {
+				id: "minecraft:enchanted_book"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5FF23C6E496BEA7F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6FDDD24198A66907"
+					item: {
+						count: 1
+						id: "klangkraftwerk:heart_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5B0E07EB8867BA3D"
+					item: {
+						count: 1
+						id: "minecraft:glowstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7EE22CA7895DAEF3"
+					type: "xp"
+					xp: 300
+				}
+				{
+					auto: "invisible"
+					id: "3CA15F7A40814C91"
+					stage: "himmelszucht_strom5"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"50219247A96EB5F9"
+				"4CE2287965E612AB"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2A84394484DB2255"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "7E029A697DF6A2F9"
+					item: {
+						count: 1
+						id: "klangkraftwerk:crystal_5"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "46F5051AB2AA4567"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "113A2435B684FCB3"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5FF23C6E496BEA7F"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "2D76515A0E7DDFE1"
+			shape: "diamond"
+			size: 1.25d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "klangkraftwerk:megawatt"
+					criterion: ""
+					id: "52B249890732D3D9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "170C5BC790CDA435"
+					item: {
+						count: 1
+						id: "minecraft:music_disc_otherside"
+					}
+					type: "item"
+				}
+				{
+					id: "6C6B8C76125D2871"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"5FF23C6E496BEA7F"
+			]
+			icon: {
+				id: "minecraft:jukebox"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+	]
+}

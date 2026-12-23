@@ -1,6 +1,10 @@
 {
   "values": [
     {
+      "id": "leviathan:elder_scale",
+      "required": false
+    },
+    {
       "id": "miniplanet:star_remnant",
       "required": false
     }

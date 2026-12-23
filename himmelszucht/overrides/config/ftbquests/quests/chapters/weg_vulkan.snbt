@@ -1,0 +1,887 @@
+{
+	autofocus_id: "6999EBA92158CAAB"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "weg_vulkan"
+	group: "5EAA43F5B0D80BFB"
+	icon: {
+		id: "vulkanzucht:core"
+	}
+	id: "3D08428856EAD911"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6999EBA92158CAAB"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4760A2D12B3072FD"
+					item: {
+						count: 1
+						id: "vulkanzucht:core"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "034128F7242C32F9"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "1E48CDFEFD94323D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"3BE53C61AD328A0B"
+			]
+			hide_until_deps_complete: true
+		}
+		{
+			id: "7D4B7D51CB1D53BB"
+			shape: "hexagon"
+			size: 2.0d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5BD39298DECF592F"
+					item: {
+						count: 1
+						id: "vulkanzucht:turbine_mk1"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7023D9F451CBB963"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "53B87FC0E94F35CD"
+					type: "xp"
+					xp: 30
+				}
+				{
+					auto: "invisible"
+					id: "5117032BF42488BB"
+					stage: "himmelszucht_strom1"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"6999EBA92158CAAB"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "5F4EAC0FA8B02E6F"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "618B08DAE17DCF1B"
+					item: {
+						count: 1
+						id: "vulkanzucht:bowl"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "7CCF3508B250DBBF"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 6
+				}
+				{
+					id: "5FB0F87389CBDF1B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"7D4B7D51CB1D53BB"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "16DD5D00A5D81059"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "vulkanzucht:first_eruption"
+					criterion: ""
+					id: "518D234E3692FEAB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "58A13BE8B6775C7D"
+					item: {
+						count: 1
+						id: "minecraft:lava_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "48C5EB504B6FFC0F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5F4EAC0FA8B02E6F"
+			]
+			icon: {
+				id: "minecraft:magma_block"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7D08481504232F53"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "49B549CC12050AA1"
+					item: {
+						count: 1
+						id: "vulkanzucht:ember"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "158923265E2EF44F"
+					item: {
+						count: 1
+						id: "minecraft:coal_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "20FD7A42044416DD"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"16DD5D00A5D81059"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "1DD3D485C5EDF561"
+			shape: "gear"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "5040FB407F124B93"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "241DE91A45042831"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6EF3B095C458622D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"16DD5D00A5D81059"
+			]
+			icon: {
+				id: "minecraft:lever"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "0F6B772CE1F35441"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7C83200657B41541"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2A3B889342994939"
+					item: {
+						count: 1
+						id: "minecraft:basalt"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0CEAC1D9B8E42CC9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"16DD5D00A5D81059"
+			]
+			icon: {
+				id: "minecraft:basalt"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "04277F37989FD7DD"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "481CBBEE11439219"
+					item: {
+						count: 1
+						id: "vulkanzucht:heart_tier_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "345B1A08C64A0CD7"
+					item: {
+						count: 1
+						id: "minecraft:copper_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "06226C5BF3B1A001"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"7D08481504232F53"
+				"04F216D69346FCE1"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "73AAFE1C4FD26643"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "677B7672A121E2FB"
+					item: {
+						count: 1
+						id: "vulkanzucht:heat_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2AC580816C3431EB"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "70ADEA870F4B2B1D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"04277F37989FD7DD"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "6063F1E271864FC1"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "66C8BB993FC65961"
+					item: {
+						count: 1
+						id: "vulkanzucht:bellows_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3E8DB37DDE4FC02D"
+					item: {
+						count: 1
+						id: "minecraft:piston"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "5D702A9723CC93EB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"73AAFE1C4FD26643"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "79F1A527D82CE9DB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "12E76D6F32AC41B1"
+					item: {
+						count: 1
+						id: "vulkanzucht:saving_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3FF5DBA3A01AD76D"
+					item: {
+						count: 1
+						id: "allthecompressed:cobblestone_1x"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "21F264BD9A83304D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"6063F1E271864FC1"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "03D0823053D361ED"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "252D88C999715FC5"
+					item: {
+						count: 1
+						id: "vulkanzucht:turbine_mk2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "659FB39E89944CCD"
+					item: {
+						count: 1
+						id: "minecraft:redstone_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "300BAB27A904B877"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"04277F37989FD7DD"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "7E9C37793FA77811"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "vulkanzucht:tier_2"
+					criterion: ""
+					id: "7D4870EAC5D7DADF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4629ADBE3CCEB6DD"
+					item: {
+						count: 1
+						id: "vulkanzucht:bowl"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "4BEF425111B95AAD"
+					type: "xp"
+					xp: 120
+				}
+				{
+					auto: "invisible"
+					id: "01357B9B5B025109"
+					stage: "himmelszucht_strom2"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"03D0823053D361ED"
+			]
+			icon: {
+				id: "minecraft:campfire"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "3F9433BC123A73BF"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "67F62916D0F01455"
+					item: {
+						count: 1
+						id: "minecraft:lava_bucket"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "3D6D367E0BDA61E3"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "1DD8319147E7882B"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"7E9C37793FA77811"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "31658FFFDFBAE57D"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2D3F169B59527175"
+					item: {
+						count: 1
+						id: "vulkanzucht:heart_tier_3"
+					}
+					type: "item"
+				}
+				{
+					id: "6CC751192B6CA18D"
+					item: {
+						count: 1
+						id: "vulkanzucht:turbine_mk3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "39C27BAB86C1B18D"
+					item: {
+						count: 1
+						id: "minecraft:quartz_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4EE1FCCF8685E733"
+					type: "xp"
+					xp: 120
+				}
+				{
+					auto: "invisible"
+					id: "69099BD8D9268179"
+					stage: "himmelszucht_strom3"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"7E9C37793FA77811"
+				"75792E093BFD466F"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "39EF12484CCBA22D"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "77E3B808F7D27FCD"
+					item: {
+						count: 1
+						id: "vulkanzucht:glass"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "3DEF6E9F933F0A11"
+					item: {
+						count: 1
+						id: "vulkanzucht:ember"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5002116E2713197F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"31658FFFDFBAE57D"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "63831290E149D94B"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "56239EAA22CA1C9F"
+					item: {
+						count: 1
+						id: "vulkanzucht:self_feeding"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "266CC08F5C8FE4E1"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "034CA253EAB8C955"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"39EF12484CCBA22D"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
+			id: "578F2D26EFD0C589"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2CE8DE17C6B9DAD1"
+					item: {
+						count: 1
+						id: "vulkanzucht:heart_tier_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "072AF1D4EF31199B"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0F82540ED9270735"
+					type: "xp"
+					xp: 200
+				}
+				{
+					auto: "invisible"
+					id: "69975A805634238F"
+					stage: "himmelszucht_strom4"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"31658FFFDFBAE57D"
+				"39EF12484CCBA22D"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "692263AC1BF124F5"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "vulkanzucht:first_caldera"
+					criterion: ""
+					id: "6F6E86F24C1A2EE9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "335F3C00B5542641"
+					item: {
+						count: 1
+						id: "minecraft:tnt"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5A7B9F7E4B30828F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"31658FFFDFBAE57D"
+			]
+			icon: {
+				id: "minecraft:tnt"
+			}
+			hide_until_deps_visible: true
+		}
+		{
+			id: "4D4FFD4BF1722937"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "2C8C99964D59EF47"
+					item: {
+						count: 1
+						id: "vulkanzucht:turbine_mk4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3E2C0AB170FDB741"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "5B9C705E9CCC92AF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"578F2D26EFD0C589"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "0533C4019A1CE15D"
+			shape: "hexagon"
+			size: 2.0d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5040E3BA674A68C1"
+					item: {
+						count: 1
+						id: "vulkanzucht:heart_tier_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "35700E984A7DD247"
+					item: {
+						count: 1
+						id: "minecraft:magma_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "00DE1793E369AE1B"
+					type: "xp"
+					xp: 300
+				}
+				{
+					auto: "invisible"
+					id: "5B74655C11993A6D"
+					stage: "himmelszucht_strom5"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"578F2D26EFD0C589"
+				"4CE2287965E612AB"
+			]
+			hide_until_deps_visible: true
+		}
+		{
+			id: "428F0074A06B9CA1"
+			shape: "diamond"
+			size: 1.25d
+			x: 20.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "vulkanzucht:all_calderas"
+					criterion: ""
+					id: "5E2DA1CDEB1691F9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "20630820AB217B35"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+				{
+					id: "6B8B145FF0B3E3DF"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"0533C4019A1CE15D"
+				"692263AC1BF124F5"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			optional: true
+			hide_until_deps_visible: true
+		}
+	]
+}

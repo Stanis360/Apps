@@ -12,6 +12,11 @@ if (Platform.isLoaded('miniplanet')) {
     }).id('himmelszucht:laser_mk3')
 
     // Das Sonnensystem steht am Ende jedes Wegs. Die Kapsel nimmt deshalb auch den Rest eines anderen Wegs.
-    event.replaceInput({ id: 'miniplanet:planet_capsule' }, 'miniplanet:star_remnant', '#himmelszucht:himmelsrest')
+    event.remove({ id: 'miniplanet:planet_capsule' })
+    event.shaped('miniplanet:planet_capsule', ['GAG', 'ARA', 'GAG'], {
+      G: '#c:glass_blocks',
+      A: 'minecraft:amethyst_block',
+      R: '#himmelszucht:himmelsrest'
+    }).id('himmelszucht:planet_capsule')
   })
 }

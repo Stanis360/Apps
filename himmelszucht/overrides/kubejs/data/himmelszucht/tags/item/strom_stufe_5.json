@@ -1,7 +1,15 @@
 {
   "values": [
     {
+      "id": "klangkraftwerk:heart_tier_5",
+      "required": false
+    },
+    {
       "id": "sturmzucht:heart_tier_5",
+      "required": false
+    },
+    {
+      "id": "vulkanzucht:heart_tier_5",
       "required": false
     }
   ]
