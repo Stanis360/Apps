@@ -55,7 +55,7 @@ try {
   check(r[2].includes('Eisenkoloss'), `Schicht 5 gesperrt, Hinweis nennt den Eisenkoloss (${r})`);
   await run(() => { window.__tk.unlockLayer(5); window.__game.scene.getScene('menu').scene.restart(); });
   await sleep(400);
-  for (let i = 0; i < 4; i++) await page.keyboard.press('s');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('s'); // mit der Wachen Höhle
   r = await menu();
   check(r[0] === 5 && r[1].includes('Urnest'), `Danach wählbar (${r[1]})`);
   await shot('urnest-menu');

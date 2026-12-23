@@ -620,6 +620,7 @@ try {
   check(c7a === c7b, 'Gleicher Seed, gleiche Höhle');
   await page.evaluate(() => window.__tk.unlockLayer(2));
   await open('');
+  await page.keyboard.press('s'); // erst die Wache Höhle
   await page.keyboard.press('s');
   await sleep(150);
   check((await state()).menuLayer === 2, 'Nach Freischalten: S wechselt auf Schicht 2');
@@ -693,6 +694,7 @@ try {
   await sleep(200);
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.__tk.state().scene === 'menu', null, { timeout: 3000 });
+  await page.keyboard.press('s'); // erst die Wache Höhle
   await page.keyboard.press('s');
   await sleep(150);
   check((await state()).menuLayer === 2, 'Danach wechselt S auf Schicht 2');

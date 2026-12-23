@@ -34,7 +34,8 @@ export class HudScene extends Phaser.Scene {
     // unter der Geschütz-Zeile (y 66, ~26 px hoch), damit sich beim Ingenieur nichts überlappt
     this.add.text(w - 20, 98, T.layers[run.layer].name + (run.depth > 0 ? ` · ${T.endless.depth(run.depth)}` : ''), textStyle(16, '#9a8fb8')).setOrigin(1, 0);
     this.nestText = this.add.text(w - 20, run.danger > 0 ? 146 : 122, '', textStyle(16, '#ffcf5e')).setOrigin(1, 0);
-    if (run.danger > 0) this.add.text(w - 20, 122, T.danger.name(run.danger), textStyle(16, '#ff7d93')).setOrigin(1, 0);
+    const mode = [run.awake ? T.awake.name : '', run.danger > 0 ? T.danger.name(run.danger) : ''].filter(Boolean).join(' · ');
+    if (mode) this.add.text(w - 20, 122, mode, textStyle(16, '#ff7d93')).setOrigin(1, 0);
 
     const onHud = (s: RunState) => this.draw(s, run);
     const onHint = (text: string, color?: string) => this.hint(text, color);

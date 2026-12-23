@@ -39,6 +39,8 @@ describe('Gefahr und Beute', () => {
     expect(bonusOre(75, 0, [])).toBe(75);
     expect(bonusOre(10, 1, ['reicheAdern'])).toBe(15);
     expect(bonusOre(100, 3, ['reicheAdern'])).toBe(210);
+    expect(bonusOre(75, 0, [], 1.5)).toBe(112);
+    expect(bonusOre(100, 2, [], 1.5)).toBe(225);
   });
 });
 

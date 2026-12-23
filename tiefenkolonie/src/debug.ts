@@ -52,6 +52,7 @@ export function installTestHook(game: Phaser.Game) {
       return {
         scene, ...snap, turrets: inRun ? r.turretCount() : 0, paused: sm.isPaused('run') && !sm.isActive('levelup') && !sm.isActive('descend'),
         layer: inRun ? r.layer : 0, menuLayer: game.registry.get('lastLayer') ?? 1,
+        awake: inRun ? r.awake : false, menuAwake: game.registry.get('lastAwake') ?? false,
         kinds: inRun ? kindCount(r) : {},
         warnings: inRun ? r.warnings : 0,
         swarmFliers: inRun ? r.swarmFliers : 0,

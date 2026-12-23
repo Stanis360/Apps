@@ -47,6 +47,7 @@ Läuft ohne Tastatur, am besten quer. Das Spiel merkt selbst, ob mit dem Finger 
 Jeder Einsatz bekommt eine neue, zufällige Höhle. Regeln: alles verbunden, freier Platz an Start und Aufzug, der Aufzug liegt weit genug weg, keine Gänge mit nur einem Feld Breite. Konzept: `docs/superpowers/specs/2026-12-22-tiefenkolonie-schicht2-design.md`.
 
 - **Schicht 1 · Die Höhlen:** Schwärmer, Säure-Spucker, Boss Brutmutter.
+  - **Wache Höhle:** schwerere Fassung von Schicht 1, im Menü bei der Schicht wählbar (S oder antippen), sobald die Brutmutter einmal besiegt ist. Gegner und Boss haben 1,5-faches Leben und 1,5-fachen Schaden, die Wellen starten so stark wie sonst nach einem Fünftel des Einsatzes, dafür +50 % Kristallerz. Gefahrenstufe und Endlosmodus kommen obendrauf. Werte: `AWAKE` in `src/logic/layers.ts`, Konzept: `docs/superpowers/specs/2026-12-23-tiefenkolonie-wache-hoehle-design.md`.
 - **Schicht 2 · Die Kristallgrotten:** wird frei, sobald die Brutmutter einmal besiegt ist (gilt für alle Klassen). Größere Höhle mit Kristallsäulen, Gegner mit 1,5-fachem Leben, Schaden und Erfahrung, doppelt so viele.
   - **Panzerkäfer:** langsam und zäh. Schüsse von vorne (Gewehr, Drohnen, Geschütze) machen nur halben Schaden, also von der Seite oder von hinten treffen. Granaten, Laser, Dornen und Schulterstoß wirken voll.
   - **Splitterflieger:** Schwärme aus 5–8, fliegen über Wände. Ein blinkendes Warnzeichen am Bildrand zeigt 1 Sekunde vorher, woher sie kommen.
@@ -162,6 +163,7 @@ npm run smoke:touch     # Durchlauf nur für die Handy-Steuerung
 npm run smoke:bohrer    # kurzer Durchlauf nur für die Bohrer
 npm run smoke:ofen      # kurzer Durchlauf nur für den Glutofen
 npm run smoke:verteilen  # kurzer Durchlauf nur für „Kristallerz verteilen“ am Handy
+npm run smoke:wach      # kurzer Durchlauf nur für die Wache Höhle (Tastatur und Handy)
 npm run smoke:ausbau    # Durchlauf nur für Teiler, Kreuzung, Ausgabe, Titan, Quarz, Labor und Handelsposten
 npm run build    # fertige Fassung in dist/
 npm run build:artifact  # Fassung für den privaten Link (Phaser vom CDN) in dist-artifact/
