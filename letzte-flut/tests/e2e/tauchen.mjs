@@ -24,7 +24,7 @@ try {
   await page.waitForFunction(() => !!window.spiel.game.buoy);
   await pick();
   await S(() => { const g = window.spiel.game; g.crabs = []; g.player.x = g.buoy.x + 0.8; g.player.y = g.buoy.y; });
-  await page.waitForSelector('text=Zum Wrack tauchen');
+  await page.waitForSelector('text=Abtauchen');
   await page.keyboard.press('e');
   check((await S(() => window.spiel.mode)) === 'dive' && await page.isVisible('text=Tauchgang'), 'E an der Boje beginnt den Tauchgang');
   await page.keyboard.down('s'); await page.waitForFunction(() => window.spiel.dive.wasDeep, null, { timeout: 15000 }); await page.keyboard.up('s');

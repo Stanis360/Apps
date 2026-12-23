@@ -141,7 +141,7 @@ function plunge() {
   building = null;
   $('hud').hidden = true;
   renderer.startDive();
-  showDive(quitDive);
+  showDive(dive.d.place, quitDive);
   sound.setRain(0);
   sound.setSea(1);
   (document.activeElement as HTMLElement | null)?.blur();

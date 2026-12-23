@@ -1,4 +1,4 @@
-import type { Dive } from '../logic/dive';
+import type { Dive, DivePlace } from '../logic/dive';
 import type { Cost, Item } from '../logic/balance';
 import { SAIL, type Voyage } from '../logic/voyage';
 import { itemSprite } from '../render/sprites';
@@ -22,11 +22,11 @@ export function showSail(name: string, skip: () => void) {
 export const hideSail = () => { $('fahrt').hidden = true; };
 
 /** Dieselbe Anzeige beim Tauchen: Der Balken ist die Luft. */
-export function showDive(stop: () => void) {
+export function showDive(place: DivePlace, stop: () => void) {
   shown = '';
   $('fahrt').hidden = false;
   $('fahrt').classList.add('tauchen');
-  $('fahrt-ziel').textContent = DIVE_TEXT.title;
+  $('fahrt-ziel').textContent = DIVE_TEXT.title[place];
   $('fahrt-hilfe').textContent = DIVE_TEXT.keys;
   $('fahrt-weiter').textContent = DIVE_TEXT.stop;
   $('fahrt-weiter').onclick = stop;

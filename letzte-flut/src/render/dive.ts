@@ -1,12 +1,12 @@
 import type { Look } from '../logic/achievements';
-import { DIVE, eelReach, jellyY, type Dive, type DiveThing } from '../logic/dive';
+import { DIVE, eelReach, jellyY, type Dive, type DivePlace, type DiveThing } from '../logic/dive';
 import { makeRng } from '../logic/rng';
 import { drawHat, drawJelly } from './figures';
 import { draw, line, objectSprite, oval, parcelSprite, perkSprite, poly, sprite, U, type Ctx } from './sprites';
 
 /** Unterwasserwelt von der Seite. Fels und Schiff werden einmal gemalt, alles Bewegte kommt in jedem Bild dazu. */
 const S = 48;
-interface Scenery { map: string[]; image: HTMLCanvasElement; weeds: { x: number; y: number; h: number; col: number; shift: number }[]; lights: { x: number; y: number; r: number }[] }
+interface Scenery { map: string[]; image: HTMLCanvasElement; weeds: { x: number; y: number; h: number; col: number; shift: number }[]; lights: { x: number; y: number; r: number; color?: string }[] }
 let scenery: Scenery | null = null;
 const WATER: Record<Dive['look'], [string, string, string]> = { beach: ['#5fd0cf', '#1b7a9c', '#0a2f55'], jungle: ['#62cfa8', '#1c7a76', '#0a3346'], volcano: ['#e0a07a', '#7a4d6b', '#241f45'], glow: ['#6a8fe0', '#3a4aa0', '#141a4a'] };
 
@@ -16,7 +16,18 @@ function inside(map: string[], x: number, y: number) {
   return y > deck && hull.length > 1 && x > hull[0] && x < hull[hull.length - 1] && row[x] !== '#' && row[x] !== 'e';
 }
 
-function paintScenery(map: string[], seed: number): Scenery {
+/** Eine Gruppe leuchtender Kristalle. */
+function crystals(c: Ctx, x: number, y: number, col: [string, string], rng: () => number, down: boolean) {
+  for (let i = 0; i < 4; i++) {
+    const a = (i - 1.5) * 0.42 + (rng() - 0.5) * 0.2, l = (i % 3 ? 26 : 16) + rng() * 12, w = 5.5 + rng() * 2;
+    c.save(); c.translate(x + (i - 1.5) * 7, y); c.rotate(down ? Math.PI - a : a);
+    c.beginPath(); c.moveTo(-w, 4); c.lineTo(-w, -l * 0.7); c.lineTo(0, -l); c.lineTo(w, -l * 0.7); c.lineTo(w, 4); c.closePath(); c.fillStyle = col[0]; c.fill(); c.strokeStyle = '#1d2630'; c.lineWidth = 2.6; c.stroke();
+    c.beginPath(); c.moveTo(-w + 1.4, 3); c.lineTo(-w + 1.4, -l * 0.68); c.lineTo(-0.5, -l + 3); c.lineTo(-0.5, 3); c.closePath(); c.fillStyle = col[1]; c.fill(); c.restore();
+  }
+}
+const GEMS: [string, string, string][] = [['#4a63d8', '#a9c4ff', '130,160,255'], ['#1fa3a0', '#9ff2e0', '110,240,225'], ['#b04cc4', '#f0b4ff', '230,140,255']];
+
+function paintScenery(map: string[], seed: number, place: DivePlace): Scenery {
   const image = document.createElement('canvas'), wide = map[0].length, deep = map.length, rng = makeRng(seed + 77);
   image.width = wide * S; image.height = deep * S;
   const c = image.getContext('2d')!, at = (x: number, y: number) => map[y]?.[x] ?? (y >= deep ? 'X' : '.'), weeds: Scenery['weeds'] = [], lights: Scenery['lights'] = [];
@@ -25,6 +36,18 @@ function paintScenery(map: string[], seed: number): Scenery {
   // Innenräume: dunkle Holzwände, Bullaugen lassen Licht herein.
   for (let y = 0; y < deep; y++) for (let x = 0; x < wide; x++) if (inside(map, x, y)) {
     const px = x * S, py = y * S, low = y > 15;
+    if (place === 'hotel') {
+      // Tapete und Säulen der alten Hotelhalle, Kerzenleuchter brennen aus unerfindlichen Gründen noch.
+      c.fillStyle = low ? '#2f4a4c' : y > 11 ? '#3a5653' : '#456460'; c.fillRect(px, py, S + 1, S + 1);
+      c.fillStyle = 'rgba(214,190,130,.13)'; c.beginPath(); c.moveTo(px + 24, py + 8); c.lineTo(px + 36, py + 24); c.lineTo(px + 24, py + 40); c.lineTo(px + 12, py + 24); c.closePath(); c.fill();
+      if (x % 4 === 1) { c.fillStyle = 'rgba(230,214,170,.3)'; c.fillRect(px + 13, py, 22, S + 1); c.fillStyle = 'rgba(16,30,34,.3)'; for (const q of [18, 24, 30]) c.fillRect(px + q, py, 2, S + 1); if (hull(x, y - 1)) { c.fillStyle = 'rgba(240,224,180,.55)'; c.fillRect(px + 6, py, 36, 9); } if (hull(x, y + 1)) { c.fillStyle = 'rgba(240,224,180,.55)'; c.fillRect(px + 7, py + 39, 34, 9); } }
+      if (x % 6 === 3 && hull(x, y - 1)) {
+        c.strokeStyle = '#d8b75e'; c.lineWidth = 3; c.beginPath(); c.moveTo(px + 24, py); c.lineTo(px + 24, py + 16); c.moveTo(px + 8, py + 18); c.quadraticCurveTo(px + 24, py + 32, px + 40, py + 18); c.stroke();
+        for (const q of [8, 24, 40]) { c.fillStyle = '#fff3d6'; c.fillRect(px + q - 2, py + 11, 4, 8); c.fillStyle = '#9ff2e0'; c.beginPath(); c.ellipse(px + q, py + 7, 3, 5, 0, 0, 7); c.fill(); }
+        lights.push({ x: x + 0.5, y: y + 0.3, r: 2.8, color: '130,245,215' });
+      }
+      continue;
+    }
     c.fillStyle = low ? '#33303f' : '#3f4a5c'; c.fillRect(px, py, S + 1, S + 1);
     for (let i = 0; i < 3; i++) { c.fillStyle = `rgba(${low ? '90,70,70' : '110,130,150'},${0.12 + rng() * 0.16})`; c.fillRect(px + i * 16 + 1, py, 14, S + 1); c.fillStyle = 'rgba(8,14,28,.45)'; c.fillRect(px + i * 16, py, 1.5, S + 1); }
     if (x % 5 === 2 && (y === 13 || y === 18) && !hull(x, y - 1)) {
@@ -45,17 +68,24 @@ function paintScenery(map: string[], seed: number): Scenery {
     if (!hull(x, y - 1)) { c.fillStyle = '#a98f66'; c.beginPath(); c.ellipse((x + 0.5) * S, y * S - 2, S * 0.62, 10, 0, 0, 7); c.fill(); c.fillStyle = '#dcc795'; c.beginPath(); c.ellipse((x + 0.5) * S, y * S - 5, S * 0.58, 7, 0, 0, 7); c.fill(); }
     if (hull(x, y - 1) || at(x, y - 1) !== '.') continue;
     const kind = rng();
-    if (kind < 0.4) for (let i = 0; i < 2; i++) weeds.push({ x: x + 0.25 + i * 0.4, y: y - 0.05, h: 0.9 + rng() * 1.5, col: Math.floor(rng() * 3), shift: rng() * 6 });
+    if (place === 'cave' && kind < 0.32 && y > 8) { const g = GEMS[Math.floor(rng() * 3)]; crystals(c, (x + 0.5) * S, y * S - 3, [g[0], g[1]], rng, false); lights.push({ x: x + 0.5, y: y - 0.3, r: 2.6, color: g[2] }); }
+    else if (kind < 0.4) for (let i = 0; i < 2; i++) weeds.push({ x: x + 0.25 + i * 0.4, y: y - 0.05, h: 0.9 + rng() * 1.5, col: Math.floor(rng() * 3), shift: rng() * 6 });
     else if (kind < 0.62) {
       const col = ['#f0607e', '#ff9a5c', '#b487f2'][Math.floor(rng() * 3)], bx = (x + 0.5) * S, by = y * S - 4;
       for (let i = 0; i < 7; i++) { const a = -2.7 + i * 0.37, l = 13 + rng() * 11; for (const [w, f] of [[6.5, '#1d2630'], [4.4, col]] as const) { c.strokeStyle = f; c.lineWidth = w; c.beginPath(); c.moveTo(bx, by); c.quadraticCurveTo(bx + Math.cos(a) * l * 0.4, by - l * 0.5, bx + Math.cos(a) * l, by + Math.sin(a) * l); c.stroke(); } }
     } else if (kind < 0.72) { c.save(); c.translate((x + 0.5) * S, y * S - 6); c.scale(1.4, 1.4); star5(c); c.restore(); }
   }
+  // In der Höhle hängen auch welche von der Decke.
+  if (place === 'cave') for (let y = 8; y < deep - 1; y++) for (let x = 1; x < wide - 1; x++) if (at(x, y) === 'X' && at(x, y + 1) === '.' && rng() < 0.2) { const g = GEMS[Math.floor(rng() * 3)]; crystals(c, (x + 0.5) * S, (y + 1) * S + 2, [g[0], g[1]], rng, true); lights.push({ x: x + 0.5, y: y + 1.3, r: 2.2, color: g[2] }); }
   // Schiffswände: oben weiß, unten rot, dazwischen das blaue Band. Schornsteine rot-weiß.
   for (let y = 0; y < deep; y++) for (let x = 0; x < wide; x++) if (hull(x, y)) {
     const px = x * S, py = y * S, funnel = y < 8;
-    c.fillStyle = funnel ? (y === 6 ? '#efe6d2' : '#cf4a33') : y < 12 ? '#e6e0cf' : y < 15 ? '#d4d2c8' : y === 15 ? '#2f7d86' : '#a83f2e'; c.fillRect(px, py, S + 1, S + 1);
-    if (!funnel && y > 15) { c.fillStyle = 'rgba(60,14,16,.28)'; c.fillRect(px, py + 30, S + 1, 3); }
+    if (place === 'hotel') {
+      // Sandstein mit Fugen und einem Fries aus Wellen
+      c.fillStyle = ['#d9c28c', '#cfb67e', '#e0cb98'][(x * 3 + y * 5) % 3]; c.fillRect(px, py, S + 1, S + 1); c.strokeStyle = 'rgba(90,66,40,.45)'; c.lineWidth = 2; c.beginPath(); c.moveTo(px, py + 24); c.lineTo(px + S, py + 24); c.moveTo(px + (y % 2 ? 14 : 32), py); c.lineTo(px + (y % 2 ? 14 : 32), py + 24); c.moveTo(px + (y % 2 ? 34 : 12), py + 24); c.lineTo(px + (y % 2 ? 34 : 12), py + S); c.stroke();
+      if (!hull(x, y - 1)) { c.strokeStyle = '#2fa7a4'; c.lineWidth = 4; c.beginPath(); for (let i = 0; i <= 12; i++) c.lineTo(px + i * 4, py + 15 + Math.sin((i / 12) * Math.PI * 4) * 4); c.stroke(); }
+    } else { c.fillStyle = funnel ? (y === 6 ? '#efe6d2' : '#cf4a33') : y < 12 ? '#e6e0cf' : y < 15 ? '#d4d2c8' : y === 15 ? '#2f7d86' : '#a83f2e'; c.fillRect(px, py, S + 1, S + 1); }
+    if (place === 'ship' && !funnel && y > 15) { c.fillStyle = 'rgba(60,14,16,.28)'; c.fillRect(px, py + 30, S + 1, 3); }
     // Rost und Bewuchs
     for (let i = 0; i < 2; i++) { c.fillStyle = `rgba(${rng() < 0.5 ? '140,78,40' : '52,110,86'},${0.06 + rng() * 0.16})`; c.beginPath(); c.ellipse(px + 6 + rng() * 36, py + 6 + rng() * 36, 3 + rng() * 7, 3 + rng() * 5, rng() * 3, 0, 7); c.fill(); }
     c.fillStyle = 'rgba(20,28,40,.5)'; for (const [a, b] of [[7, 7], [41, 7], [7, 41], [41, 41]]) { c.beginPath(); c.arc(px + a, py + b, 1.7, 0, 7); c.fill(); }
@@ -89,7 +119,7 @@ export const diveCamera = (d: Dive, wide: number, high: number) => {
 
 export function paintDive(s: DiveStage, d: Dive) {
   const { c, W, H, u, X, Y, now } = s, tone = WATER[d.look];
-  if (scenery?.map !== d.map) scenery = paintScenery(d.map, d.wide);
+  if (scenery?.map !== d.map) scenery = paintScenery(d.map, d.wide, d.place);
   const world = scenery;
   const sky = c.createLinearGradient(0, Y(-3), 0, Y(0.2));
   sky.addColorStop(0, d.look === 'volcano' ? '#e8a27e' : d.look === 'glow' ? '#3a3f8f' : '#a9e4ee'); sky.addColorStop(1, '#eafcf4');
@@ -150,7 +180,7 @@ export function paintDive(s: DiveStage, d: Dive) {
     g.addColorStop(0, 'rgba(4,12,34,0)'); g.addColorStop(0.45, `rgba(4,12,34,${dark * 0.45})`); g.addColorStop(1, `rgba(4,12,34,${dark})`);
     c.fillStyle = g; c.fillRect(0, 0, W, H);
     c.globalCompositeOperation = 'lighter';
-    for (const l of world.lights) glow(c, X(l.x), Y(l.y), l.r * u, '120,220,230', 0.28 * dark);
+    for (const l of world.lights) glow(c, X(l.x), Y(l.y), l.r * u, l.color ?? '120,220,230', (l.color ? 0.42 : 0.28) * dark);
     for (const t of d.things) if (!t.gone && (t.kind === 'jelly' || t.kind === 'safe')) glow(c, X(t.x), Y(t.kind === 'jelly' ? jellyY(t, d.time) : t.y), u * 1.7, t.kind === 'jelly' ? '110,235,255' : '255,214,110', 0.5 * dark);
     c.globalCompositeOperation = 'source-over';
   }

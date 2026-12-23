@@ -77,3 +77,11 @@ test('Die Boje kommt ab dem zweiten Tag, einmal am Tag, und E taucht ab', () => 
   expect(g.buoy).toBeUndefined();
   expect(update(g, w, IDLE, 0.05).some((e) => e.type === 'buoy')).toBe(false);
 });
+
+test('Jede Insel hat eigene Tauchplätze', () => {
+  const places = (look: 'beach' | 'jungle' | 'volcano' | 'glow') => [...new Set(Array.from({ length: 40 }, (_, i) => startDive(look, i * 977 + 3).place))].sort();
+  expect(places('beach')).toEqual(['ship']);
+  expect(places('jungle')).toEqual(['hotel', 'ship']);
+  expect(places('volcano')).toEqual(['cave', 'ship']);
+  expect(places('glow')).toEqual(['cave', 'hotel']);
+});
