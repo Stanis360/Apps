@@ -72,7 +72,7 @@ function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'],
 }
 
 /** Figur mit Strohhut. swing läuft beim Schlag von 0 bis 1, sonst -1. */
-export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: PlayerPose) {
+export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: PlayerPose, lying = false) {
   const k = unit / U;
   if (p.depth < 0.35) blob(c, x + 2 * k, y + 2 * k, 11 * k, 5 * k);
   inked(c, x, y, unit, 1.9, (q) => {
@@ -86,7 +86,14 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
     }
     paintPlayer(q, unit, p);
   });
-  if (p.depth > 0.08) ripple(c, x, y + k, 12 * k, p.walk, p.moving);
+  if (p.depth > 0.08 && !lying) ripple(c, x, y + k, 12 * k, p.walk, p.moving);
+}
+
+/** Fünfzackiger Stern mit dunklem Rand. */
+export function star(c: Ctx, x: number, y: number, r: number) {
+  c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, d = i % 2 ? r * 0.45 : r; c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); }
+  c.closePath(); c.lineJoin = 'round'; c.strokeStyle = '#7a4a12'; c.lineWidth = r * 0.45; c.stroke(); c.fillStyle = '#ffd66e'; c.fill();
 }
 
 /** Weicher Schatten unter einer Figur. */

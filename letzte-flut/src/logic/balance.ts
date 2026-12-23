@@ -94,6 +94,8 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
 };
 export const BERRY_REGROW = 100;
 
+/** Serie: Siege, die dicht aufeinander folgen. Jede Stufe füllt den Wumms ein Stück. */
+export const STREAK = { seconds: 3.2, steps: [3, 5, 8, 12, 17, 25], wumms: 0.08 };
 /** Nervensägen, ab der zweiten Nacht. Jede hat eine Macke und lässt Beute da. */
 export const PEST = { from: 1, most: 3, hp: 2.3, guideReach: 5, guideSpeed: 1.35, towelReach: 4, towelShare: 0.5, lotionRest: 2, lotionHeal: 0.12, twins: 3, wumms: 0.25,
   loot: { wood: 6, stone: 4, fiber: 4, nut: 1 } as Cost };

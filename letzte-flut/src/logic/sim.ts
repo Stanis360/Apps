@@ -1,4 +1,4 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, PEST, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, PEST, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STREAK, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, fed, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
@@ -267,6 +267,16 @@ function crack(c: Crab, out: GameEvent[]) {
   out.push({ type: 'crack', x: c.x, y: c.y });
 }
 
+/** Ein Sieg mehr in der laufenden Serie. */
+function prolong(g: Game, out: GameEvent[]) {
+  const count = g.streak && g.time < g.streak.until ? g.streak.count + 1 : 1, step = STREAK.steps.indexOf(count);
+  g.streak = { count, until: g.time + STREAK.seconds };
+  g.bestStreak = Math.max(g.bestStreak ?? 0, count);
+  if (step < 0) return;
+  charge(g, STREAK.wumms);
+  out.push({ type: 'streak', count, step });
+}
+
 function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sling' | 'traps' | 'bombs' | 'bolt', quiet = false) {
   if (c.hp <= 0) return;
   if (c.kind === 'puffer') {
@@ -285,7 +295,7 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
     out.push({ type: 'goldCaught', x: c.x, y: c.y }, { type: 'gain', x: c.x, y: c.y, items: VISIT.goldLoot });
     return;
   }
-  if (by !== 'bolt') { g.kills++; charge(g, SPLASH.perKill); }
+  if (by !== 'bolt') { g.kills++; charge(g, SPLASH.perKill); prolong(g, out); }
   if (by && by !== 'bolt') g.log[by]++;
   out.push({ type: 'crabDead', x: c.x, y: c.y, kind: c.kind });
   if (c.kind === 'boss') {

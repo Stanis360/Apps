@@ -12,9 +12,9 @@ import { bouncing, dashing, leaping, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks, type IslandDef } from '../logic/islands';
 import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
-import { FISH_TEXT, ITEM, PEST_TEXT } from '../texts/de';
+import { FISH_TEXT, ITEM, PEST_TEXT, STREAK_TEXT } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
-import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly, drawPuffer } from './figures';
+import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, star, drawGull, drawJelly, drawPuffer } from './figures';
 import { makeDecor, type Decor } from './decor';
 import { cameraSprite, sightSprite } from './sights';
 import { bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, treeKind, wreckSprite } from './sprites';
@@ -219,6 +219,8 @@ export class Renderer {
 
   /** Wann welcher Springpilz zuletzt jemanden geworfen hat. */
   private sprung = new Map<number, number>();
+  /** Hinter dem Startmenü: Die Figur winkt, die Sonne steht tief. */
+  title = false;
   /** Auf der Pilzinsel leuchten die Bäume. */
   private glows = false;
   /** Kurzes helles Licht bei Knallnüssen und Stromschlägen. */
@@ -305,6 +307,9 @@ export class Renderer {
         for (const r of [1.6, 3, 4.6]) this.rings.push({ x: e.x, y: e.y, r, life: 0.55, max: 0.55, color: '255,90,60' });
         this.labels.push({ x: e.x, y: e.y - 2.6, text: 'GRRR!', life: 1.4, color: '#ff8a66', size: 1.9 });
         this.burst(e.x, e.y - 1.2, ['#ffffff', '#ffd9c2', '#ff8a66'], 40, 2.6);
+      } else if (e.type === 'streak') {
+        this.labels.push({ x: g.player.x, y: g.player.y - 2.4, text: STREAK_TEXT[e.step], life: 1.3, color: ['#ffd66e', '#ffb547', '#ff9a5c', '#ff7a94', '#d99aff', '#8ff0ff'][e.step], size: 1.35 + e.step * 0.12 });
+        this.rings.push({ x: g.player.x, y: g.player.y, r: 1.4 + e.step * 0.4, life: 0.4, max: 0.4, color: '255,214,110' });
       } else if (e.type === 'pest') {
         const gone = e.what === 'gone';
         this.labels.push({ x: e.x, y: e.y - 2.2, text: gone ? 'Endlich Ruhe!' : PEST_TEXT[e.pest].name, life: 1.6, color: gone ? '#b8f29a' : '#ffd66e', size: 1.4 });
@@ -859,10 +864,20 @@ export class Renderer {
         drawPlayer(c, 0, 0, u, { facing: Math.sin(turn) < -0.5 ? turn : Math.cos(turn) < 0 ? Math.PI * 0.82 : Math.PI * 0.18, walk: time, moving: false, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1, hat: this.look.hat, wear: this.look.wear, tool: since < PLAYER.swingSeconds ? tool : null, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: 0 });
         c.restore();
       }]);
+    } else if (g.phase === 'lost' && depthAt(g, w, p.x, p.y) < 0.6) {
+      // Lang hingestreckt, Sternchen kreisen über dem Hut.
+      const now = performance.now() / 1000;
+      list.push([p.y, () => {
+        c.fillStyle = 'rgba(14,26,40,.22)'; c.beginPath(); c.ellipse(X(p.x - 0.02), Y(p.y + 0.16), u * 0.7, u * 0.24, 0, 0, 7); c.fill();
+        c.save(); c.translate(X(p.x + 0.35), Y(p.y + 0.12)); c.rotate(-Math.PI / 2);
+        drawPlayer(c, 0, 0, u, { facing: Math.PI / 2, walk: now * 0.5, moving: false, swing: -1, tool: null, hurt: false, depth: 0.36, hat: this.look.hat, wear: this.look.wear, weak: true }, true);
+        c.restore();
+        for (let i = 0; i < 4; i++) { const a = (this.calm ? 0 : now * 2.4) + i * Math.PI / 2; star(c, X(p.x - 0.4 + Math.cos(a) * 0.5), Y(p.y - 0.7 + Math.sin(a) * 0.18), u * (0.12 + Math.sin(a) * 0.03)); }
+      }]);
     } else list.push([p.y + (air > 0 ? 1.5 : 0), () => drawPlayer(c, X(p.x), Y(p.y + 0.2 - air), u, {
       ...(leapAt >= 0 ? { roll: Math.min(1, leapAt * 2.2) % 1, tuck: true } : air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
-      facing: g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
+      facing: this.title ? Math.PI / 2 : g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: this.title ? performance.now() / 1000 : time, moving: p.moving, ...(this.title && Math.floor(performance.now() / 1700) % 3 !== 2 && { wave: true }), swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),
     })]);
     if (g.line) { const line = g.line; list.push([p.y + 0.3, () => drawRod(c, line, X(p.x), Y(p.y + 0.2), X, Y, u, time)]); }
@@ -1058,10 +1073,10 @@ export class Renderer {
   private drawNight(g: Game, w: World, night: boolean, progress: number, X: (x: number) => number, Y: (y: number) => number, fog: number, evening: EveningKind | null, party: boolean) {
     const c = this.c, W = this.canvas.width, H = this.canvas.height;
     const dusk = night ? Math.min(1, progress * 7) * Math.min(1, (1 - progress) * 9 + 0.15) : 0;
-    const warm = night ? 0 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
+    const warm = night ? 0 : this.title ? 0.17 : Math.max(0, (progress - 0.78) / 0.22) * 0.3 + Math.max(0, 1 - progress * 9) * 0.14;
     if (warm > 0) {
       // Tief stehende Sonne: morgens von links, abends von rechts. Die Gegenseite wird violett, Lichtbahnen ziehen über den Boden.
-      const setting = progress > 0.5, near = setting ? W : 0, far = W - near, p = warm / 0.3;
+      const setting = this.title || progress > 0.5, near = setting ? W : 0, far = W - near, p = warm / 0.3;
       const tint = c.createLinearGradient(near, H * 0.1, far, H * 0.9);
       tint.addColorStop(0, `rgba(255,${setting ? 158 : 196},${setting ? 84 : 120},${0.75 * p})`); tint.addColorStop(0.55, `rgba(255,${setting ? 140 : 190},${setting ? 110 : 150},${0.55 * p})`); tint.addColorStop(1, `rgba(${setting ? '150,110,190' : '190,190,230'},${0.62 * p})`);
       c.globalCompositeOperation = 'multiply'; c.fillStyle = tint; c.fillRect(0, 0, W, H);

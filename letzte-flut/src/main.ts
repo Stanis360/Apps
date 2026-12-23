@@ -523,6 +523,7 @@ function frame(now: number) {
   scene?.step(dt);
   if (leaving && renderer.depart && (renderer.depart.t += dt) > DEPART_SECONDS) arrived();
   const g = mode === 'play' ? ghost() : null;
+  renderer.title = mode === 'menu';
   renderer.render(game, world, dt, g);
   if (mode === 'play') map.draw(game, world);
   if (mode === 'play') hud.update(game, world, building, g ? placeProblem(game, world, g.kind, g.tx, g.ty) : null);

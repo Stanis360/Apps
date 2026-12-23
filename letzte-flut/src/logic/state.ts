@@ -151,6 +151,8 @@ export interface Game {
   bestNut?: number;
   /** Meiste Angreifer, die eine Arschbombe getroffen hat. */
   bestSplash?: number;
+  /** Laufende Serie und die längste auf dieser Insel. */
+  streak?: { count: number; until: number }; bestStreak?: number;
   /** Nervensägen, die man auf dieser Insel losgeworden ist. */
   pests?: PestKind[];
   /** Meiste Angreifer, die ein zurückgeschlagener Kugelfisch erwischt hat. */
@@ -186,6 +188,7 @@ export type GameEvent =
   | { type: 'puff'; x: number; y: number; what: 'swell' | 'back' | 'burst' }
   | { type: 'flotsam'; x: number; y: number } | { type: 'shark'; x: number; y: number; what: 'comes' | 'bite' }
   | { type: 'pest'; pest: PestKind; what: 'comes' | 'gone'; x: number; y: number }
+  | { type: 'streak'; count: number; step: number }
   | { type: 'leap' } | { type: 'splash'; x: number; y: number; hits: number; wet: boolean }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }

@@ -56,3 +56,11 @@ test('In der Luft kann einen niemand beißen', () => {
   run(SPLASH.seconds - 0.15);
   expect(g.player.health).toBe(100);
 });
+
+test('Drei Siege dicht hintereinander geben eine Serie, nach einer Pause fängt sie neu an', () => {
+  const three = () => { g.crabs = [beast('crab', 41.3, 40.3, 1), beast('crab', 41.5, 40.5, 1), beast('crab', 41.3, 40.8, 1)]; g.player.swingAt = -9; return run(0.05, { ...IDLE, swing: true, aim: 0 }); };
+  expect(three().filter((e) => e.type === 'streak')).toEqual([{ type: 'streak', count: 3, step: 0 }]);
+  run(3.5);
+  expect(three().filter((e) => e.type === 'streak')).toHaveLength(1);
+  expect([g.bestStreak, g.streak!.count]).toEqual([3, 3]);
+});

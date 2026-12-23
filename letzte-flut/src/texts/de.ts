@@ -14,6 +14,8 @@ export const TOOL: Record<ToolId, { name: string; info: string }> = {
   spear: { name: 'Speer', info: 'Mehr Schaden und mehr Reichweite gegen Krabben.' },
 };
 /** Verbesserte Werkzeuge: noch einmal dieselbe Taste. */
+/** Zuruf bei einer Serie, von drei Siegen an aufwärts. */
+export const STREAK_TEXT = ['Dreierpack!', 'Fünf Sterne!', 'Acht auf einen Streich!', 'Das Dutzend ist voll!', 'Legendär!', 'Mitarbeiter des Monats!'];
 /** Nervensägen: Name über dem Kopf und beim Auftauchen ein Hinweis auf die Macke. */
 export const PEST_TEXT: Record<PestKind, { name: string; hint: string }> = {
   guide: { name: 'Reiseleiter', hint: 'Solange er sein Fähnchen schwenkt, läuft die ganze Gruppe schneller.' },
