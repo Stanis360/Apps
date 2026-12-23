@@ -1,3 +1,4 @@
+import { GUIDE } from './guide';
 import { bookFull } from './bonus';
 import { tripSums } from './endless';
 import type { Profile } from './save';
@@ -60,6 +61,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'allmissions', tier: 'mittel', skin: ['hat', 'light'], done: ({ p }) => MISSIONS.every((m) => (p.missions[m.id] ?? 0) > 0) },
   { id: 'boss', tier: 'mittel', done: ({ p }) => p.bosses.length > 0 },
   { id: 'diver', tier: 'schwer', done: ({ g }) => !!g.divedAll },
+  { id: 'guide', tier: 'schwer', done: ({ p }) => p.tried.length === GUIDE.length },
   { id: 'allbosses', tier: 'schwer', skin: ['hat', 'crown'], done: ({ p }) => p.bosses.filter((i) => i < STORY_ISLANDS).length === STORY_ISLANDS },
   { id: 'regular', tier: 'schwer', skin: ['wear', 'robe'], done: ({ p }) => bookFull(p.bonus) },
   { id: 'secret', tier: 'schwer', skin: ['hat', 'shroom'], done: ({ fled }) => fled(SECRET) },

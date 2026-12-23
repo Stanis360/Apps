@@ -35,6 +35,10 @@ try {
   await page.keyboard.down('w'); await page.waitForFunction(() => window.spiel.mode === 'play', null, { timeout: 15000 }); await page.keyboard.up('w');
   await page.waitForSelector('text=/Aufgetaucht/');
   check(await S(() => window.spiel.game.dives === 1), 'Auftauchen bringt die Beute an Land');
+  await page.keyboard.press('Escape');
+  await page.click('text=/Reiseführer/');
+  check((await page.locator('.fuehrer section').count()) === 16 && await page.isVisible('.fuehrer .fertig >> text=Tauchgang'), 'Der Reiseführer hakt den Tauchgang ab');
+  await shot('24-reisefuehrer');
   check(errors.length === 0, `Keine Fehler im Browser ${errors.join('; ')}`);
   console.log(`${checks} Prüfungen bestanden`);
 } finally {

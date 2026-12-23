@@ -1,3 +1,5 @@
+import { GUIDE } from '../logic/guide';
+import { GUIDE_ENTRY, GUIDE_TEXT } from '../texts/guide';
 import { BONUSES, buy, priceOf, stepsOf, total, type BonusId, type StampFor } from '../logic/bonus';
 import { ACHIEVEMENTS, owns, SKINS, SLOTS_LOOK, unlockedBy, type Achievement, type Look, type Slot, type Tier } from '../logic/achievements';
 import { playedSeconds, type Game } from '../logic/state';
@@ -202,12 +204,26 @@ export function showMenu(p: Profile, resume: (() => void) | null, start: (island
     plain([MISSIONS_TEXT.button(starsOf(p), MISSIONS.length * LEVELS.length), missions], [BOOK.button(p.stamps), () => showBook(p, save, again)]),
     quiet([AWARD.button(p.achievements.length, ACHIEVEMENTS.length), () => showAchievements(p, again)], [AWARD.look, () => showLook(p, save, again)],
       lettersButton(p, again), ...(p.finished ? [[STORY.again, finale] as [string, () => void]] : []),
-      ...[['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]]),
+      guideButton(p, again), ...[['Steuerung', () => show(el('h2', 'Steuerung'), keys(), row(['Zurück', again]))] as [string, () => void]]),
     ...(p.reached ? [] : [keys(true)]),
     el('p', p.reached ? `Entkommen: ${p.escapes} Mal.${p.bestSeconds ? ` Schnellste Flucht vom Strand: ${clockText(p.bestSeconds)}.` : ''}${tools ? ` Auf die späteren Inseln nimmst du mit: ${tools}.` : ''}${p.finished ? ` ${STORY.seen(p.endings.length)}` : ` ${TRIP.locked}`}`
       : 'Drei Inseln bis zum Festland: Strand, Dschungel und Vulkan.', 'klein'),
   );
 }
+
+/** Reiseführer: alles, was man tun kann, mit Taste und Haken. */
+function showGuide(p: Profile, back: () => void) {
+  const cards = el('div', '', 'fuehrer');
+  for (const id of GUIDE) {
+    const t = GUIDE_ENTRY[id], done = p.tried.includes(id), card = el('section', '', done ? 'fertig' : ''), head = el('h3', t.name);
+    if (t.key) { const k = document.createElement('kbd'); k.textContent = t.key; head.prepend(k); }
+    if (done) { const ok = el('i', '✓'); ok.title = 'Schon ausprobiert'; head.append(ok); }
+    card.append(head, el('p', t.text));
+    cards.append(card);
+  }
+  show(el('h2', GUIDE_TEXT.title), row(['Zurück', back]), el('p', GUIDE_TEXT.intro), cards);
+}
+const guideButton = (p: Profile, back: () => void): [string, () => void] => [GUIDE_TEXT.button(p.tried.length, GUIDE.length), () => showGuide(p, back)];
 
 const starsOf = (p: Profile) => MISSIONS.reduce((n, m) => n + (p.missions[m.id] ?? 0), 0);
 
@@ -278,7 +294,7 @@ export function showTripEnd(g: Game, p: Profile, record: boolean, next: Game | n
 export function showPause(p: Profile, resume: () => void, menu: () => void, music: () => void) {
   const again = () => showPause(p, resume, menu, music);
   show(el('h2', 'Pause'),
-    row(['Weiter', resume], ['Zum Menü', menu], [p.music ? 'Musik aus' : 'Musik an', () => { music(); again(); }], lettersButton(p, again)),
+    row(['Weiter', resume], ['Zum Menü', menu], [p.music ? 'Musik aus' : 'Musik an', () => { music(); again(); }], lettersButton(p, again), guideButton(p, again)),
     keys(), el('p', 'Dein Spielstand wird automatisch gespeichert.', 'klein'));
 }
 

@@ -19,6 +19,7 @@ import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
 import { eveningNow } from './logic/evening';
 import { weatherNow, weatherStrength } from './logic/weather';
+import { triedBy } from './logic/guide';
 import { GADGET } from './logic/gadgets';
 import { choosePerk, has, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
@@ -322,6 +323,8 @@ function handle(events: GameEvent[]) {
   renderer.react(events, game);
   sound.play(events);
   for (const e of events) {
+    const tried = triedBy(e);
+    if (tried && !profile.tried.includes(tried)) { profile.tried.push(tried); saveProfile(store, profile); }
     switch (e.type) {
       case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); eveningToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
