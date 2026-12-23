@@ -40,6 +40,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kevin:** Eine Möwe landet am Tag in der Nähe. Mit zwei Beeren (E) gehört sie bis zum Ende der Insel zum Spieler, bringt Beute und stürzt sich auf Angreifer. In Missionen gibt es sie nicht. Regeln: `src/logic/gull.ts`.
 - **Musik:** wird im Browser erzeugt (`src/music.ts`), je eine für Tag, Nacht und Boss. In der Pause lässt sie sich abschalten, M schaltet allen Ton aus.
 - **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.
+- **Animationsprogramm:** Jeden Tag eine andere freiwillige Aufgabe: Muscheln suchen, zum Gipfel laufen, Fahnen gegen die Zeit ablaufen, Bäume fällen oder bauen. Belohnung sind Material, zwei Knallnüsse und Leben. Regeln: `src/logic/tasks.ts`.
 - **Besuch am Tag:** Ab dem zweiten Tag (auf späteren Inseln ab dem ersten) kommt jeden Tag etwas anderes: eine Goldkrabbe zum Fangen, ein bewachtes Hilfspaket oder Schildkröte Herta, die Material gegen ein Souvenir tauscht. Regeln: `src/logic/visits.ts`.
 - **Flitzkrabben** sind schnell, kommen zu zweit und halten wenig aus. **Einsiedlerkrebse** fangen Schläge von vorn mit ihrem Haus ab, bis der dritte Treffer in Folge oder eine Falle es knackt.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.

@@ -1,4 +1,5 @@
 import type { Gull } from './gull';
+import type { Task } from './tasks';
 import type { Visit } from './visits';
 import type { BuildId, Cost, Item, ToolId } from './balance';
 import { makeIsland, type Island, type MapObject } from './island';
@@ -81,6 +82,10 @@ export interface Game {
   parcel?: { tx: number; ty: number; at: number };
   trader?: { x: number; y: number; sold?: boolean };
   gull?: Gull;
+  /** Aufgabe des Tages, der Tag der letzten und wie viele auf dieser Insel geschafft sind. */
+  task?: Task;
+  tasked?: number;
+  tasksDone?: number;
   items: Record<Item, number>;
   tools: ToolId[];
   plans: BuildId[];
@@ -123,6 +128,7 @@ export type GameEvent =
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }
+  | { type: 'task'; what: 'new' | 'step' | 'late' | 'done' | 'over' }
   | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number; ring?: boolean } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }

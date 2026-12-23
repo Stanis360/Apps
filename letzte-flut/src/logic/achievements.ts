@@ -29,7 +29,7 @@ interface Moment {
 }
 export interface Achievement { id: string; tier: Tier; skin?: { [S in Slot]: [S, Look[S]] }[Slot]; done: (m: Moment) => boolean }
 
-export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, nut: 5, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
+export const GOALS = { meat: 5, sling: 10, traps: 10, bombs: 3, nut: 5, tasks: 3, express: 300, nights: 8, noFireNights: 5, manyNights: 15 };
 
 /** Reihenfolge ist die Reihenfolge der Anzeige. */
 export const ACHIEVEMENTS: Achievement[] = [
@@ -37,6 +37,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'meat', tier: 'leicht', done: ({ g }) => g.log.meat >= GOALS.meat },
   { id: 'chests', tier: 'leicht', done: ({ g }) => !g.mission && g.log.chests >= defOf(g).chests.length },
   { id: 'kevin', tier: 'leicht', done: ({ g }) => !!g.gull?.tame },
+  { id: 'program', tier: 'leicht', done: ({ g }) => (g.tasksDone ?? 0) >= GOALS.tasks },
   { id: 'mission', tier: 'leicht', skin: ['wear', 'page'], done: ({ p }) => Object.values(p.missions).some((n) => n > 0) },
   { id: 'story', tier: 'mittel', skin: ['hat', 'captain'], done: ({ p }) => p.finished > 0 },
   { id: 'endings', tier: 'mittel', skin: ['sail', 'star'], done: ({ p }) => p.endings.length === 2 },

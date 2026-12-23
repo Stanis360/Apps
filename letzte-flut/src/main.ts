@@ -20,7 +20,7 @@ import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
-import { BUILD, TEXT } from './texts/de';
+import { BUILD, TASKS, TASK_TEXT, TEXT } from './texts/de';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 const params = new URLSearchParams(location.search);
@@ -237,6 +237,13 @@ function handle(events: GameEvent[]) {
     switch (e.type) {
       case 'night': hud.toast(TEXT.nightToast(e.index, e.index === world.island.def.waves.length - 1 && sinks(world.island.def), world.island.def.frogs[e.index] > 0, world.island.def.brutes[e.index] > 0), true); sound.setSea(1); newcomers(e.index); weatherToast(); break;
       case 'cleared': hud.toast(TEXT.allBeaten); break;
+      case 'task': {
+        const name = game.task ? TASKS[game.task.kind].name : '';
+        if (e.what === 'new') hud.toast(TASK_TEXT.fresh(name));
+        else if (e.what === 'done') hud.toast(TASK_TEXT.done(name));
+        else if (e.what === 'late') hud.toast(TASK_TEXT.late);
+        break;
+      }
       case 'gull': if (e.what !== 'peck') hud.toast(TEXT.gull[e.what]); break;
       case 'gain': if (e.items.nut && game.items.nut === 1 && !nutHint) { nutHint = true; hud.toast(TEXT.nut); } break;
       case 'day': hud.toast(TEXT.dayToast); sound.setSea(0); weatherToast(); break;

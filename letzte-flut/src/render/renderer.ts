@@ -1,5 +1,6 @@
 import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
+import { TASK } from '../logic/tasks';
 import { boatOf, centerOf, fullHp, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
 import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
@@ -10,7 +11,7 @@ import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, drawGull, drawJelly } from './figures';
 import { makeDecor, type Decor } from './decor';
-import { dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
+import { flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -234,6 +235,7 @@ export class Renderer {
         if (e.finisher) { this.freeze = 0.06; this.shake = Math.max(this.shake, 0.14); this.rings.push({ x: g.player.x, y: g.player.y, r: 2.6, life: 0.28, max: 0.28, color: '255,236,170' }); }
       } else if (e.type === 'dash') this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.8)', 'rgba(214,198,160,.8)'], 9, 0.9);
       else if (e.type === 'boss') this.shake = 0.6;
+      else if (e.type === 'task' && (e.what === 'step' || e.what === 'done')) this.burst(g.player.x, g.player.y - 0.2, ['#ffd66e', '#fff3c9', '#ff9db8'], e.what === 'done' ? 46 : 12, e.what === 'done' ? 2.8 : 1.6);
       else if (e.type === 'bang') {
         this.shake = 0.35; this.freeze = Math.max(this.freeze, 0.04);
         this.rings.push({ x: e.x, y: e.y, r: NUT.radius, life: 0.34, max: 0.34, color: '255,226,150' }, { x: e.x, y: e.y, r: NUT.radius * 0.55, life: 0.22, max: 0.22, color: '255,255,255' });
@@ -527,6 +529,16 @@ export class Renderer {
         c.restore();
       }]);
     }
+    if (g.task && !g.task.done) g.task.spots.forEach((q, i) => {
+      const t = g.task!, race = t.kind === 'race';
+      if ((race && i < t.have) || !seen(q.x, q.y)) return;
+      const next = !race || i === t.have, beat = this.calm ? 0.5 : (time * 0.8 + i * 0.3) % 1;
+      if (next) { c.strokeStyle = `rgba(255,240,170,${0.9 - beat * 0.9})`; c.lineWidth = u * 0.06; c.beginPath(); c.ellipse(X(q.x), Y(q.y + 0.1), u * (0.35 + beat * 0.6), u * (0.2 + beat * 0.36), 0, 0, 7); c.stroke(); }
+      if (t.kind === 'shells') list.push([q.y, () => draw(c, pearlSprite(), X(q.x), Y(q.y + 0.1), u * 0.95)]);
+      else list.push([q.y, () => draw(c, flagSprite(next, this.calm ? 0 : Math.floor(performance.now() / 160 + i) % 4), X(q.x), Y(q.y + 0.1), u * 1.1)]);
+      // Beim Strandlauf zeigt ein Bogen, wie viel Zeit noch bleibt.
+      if (race && next && t.until !== undefined) list.push([q.y + 2, () => { c.strokeStyle = '#ffd66e'; c.lineWidth = u * 0.1; c.beginPath(); c.arc(X(q.x), Y(q.y - 1.9), u * 0.3, -Math.PI / 2, -Math.PI / 2 + Math.max(0, (t.until! - time) / TASK.leg) * Math.PI * 2); c.stroke(); }]);
+    });
     for (const n of g.nuts ?? []) {
       const t = Math.max(0, Math.min(1, 1 - (n.at - time) / NUT.flight)), x = n.fx + (n.x - n.fx) * t, y = n.fy + (n.y - n.fy) * t, up = Math.sin(t * Math.PI) * 2.2 + 0.5 * (1 - t);
       c.strokeStyle = `rgba(255,190,110,${0.35 + t * 0.4})`; c.lineWidth = u * 0.05; c.setLineDash([u * 0.22, u * 0.16]);
@@ -878,6 +890,11 @@ export class Renderer {
     };
     if (g.parcel) point(g.parcel.tx + 0.5, g.parcel.ty + 0.5, false, parcelSprite());
     for (const o of g.objects) if (o.holds === 'parcel') point(o.tx + 0.5, o.ty + 0.5, false, parcelSprite());
+    if (g.task && !g.task.done && g.task.spots.length) {
+      // Beim Muschelsuchen zeigt der Pfeil nur zur nächsten.
+      const t = g.task, q = t.kind === 'race' ? t.spots[t.have] : [...t.spots].sort((a, b) => Math.hypot(a.x - g.player.x, a.y - g.player.y) - Math.hypot(b.x - g.player.x, b.y - g.player.y))[0];
+      if (q) point(q.x, q.y, false, t.kind === 'shells' ? pearlSprite() : flagSprite(true, 0));
+    }
     if (g.gull && !g.gull.tame && g.gull.seen) point(g.gull.x, g.gull.y, false, itemSprite('berry'));
     if (g.trader && !g.trader.sold) point(g.trader.x, g.trader.y, false, traderSprite(false));
     const gold = g.crabs.find((q) => q.kind === 'gold');

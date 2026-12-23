@@ -56,6 +56,7 @@ export class IslandMap {
     for (const o of g.objects) if (o.holds === 'parcel' || o.holds === 'luggage') dot(o.tx + 0.5, o.ty + 0.5, 4.5, '#ffd66e');
     for (const b of g.buildings) if (b.kind === 'fire' && !b.out) dot(b.tx + 0.5, b.ty + 0.5, 3.5, '#ff8a3c');
     for (const d of g.drops) if (d.item === 'wreck') dot(d.x, d.y, 4, '#ffe9a8');
+    if (g.task && !g.task.done) g.task.spots.forEach((q, i) => { if (g.task!.kind !== 'race' || i >= g.task!.have) dot(q.x, q.y, 3.5, '#ff9db8'); });
     if (g.gull && !g.gull.tame) dot(g.gull.x, g.gull.y, 3.5, '#ffffff');
     if (g.trader && !g.trader.sold) dot(g.trader.x, g.trader.y, 5, '#2fa7a4');
     const tower = g.buildings.find((b) => b.kind === 'tower'), boat = boatOf(g);

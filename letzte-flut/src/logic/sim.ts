@@ -4,6 +4,7 @@ import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
+import { tasks } from './tasks';
 import { moveGull } from './gull';
 import { bossOn, LOOKS, sinks, waveOf, type IslandDef } from './islands';
 import { judge } from './missions';
@@ -720,6 +721,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   visits(g, w, out);
   movePlayer(g, w, input, dt, out);
   if (input.swing) swing(g, w, out);
+  tasks(g, w, out);
   if (input.toss) toss(g, input.toss, out);
   landNuts(g, out);
   if (input.sling != null) sling(g, input.sling, out);

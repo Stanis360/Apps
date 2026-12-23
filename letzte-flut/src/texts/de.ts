@@ -1,5 +1,6 @@
 import type { BuildId, Item, ToolId } from '../logic/balance';
 import type { PlaceProblem } from '../logic/actions';
+import type { TaskKind } from '../logic/tasks';
 import type { LossCause } from '../logic/state';
 
 export const ITEM: Record<Item, string> = { wood: 'Holz', stone: 'Stein', fiber: 'Fasern', berry: 'Beeren', meat: 'Fleisch', wreck: 'Wrackteile', hardwood: 'Hartholz', obsidian: 'Obsidian', nut: 'Knallnuss' };
@@ -109,6 +110,20 @@ export const TEXT = {
   bossPlan: 'Neuer Bauplan: Kokoskanone (Taste R). Den behältst du für immer.',
   fireOut: 'Das Wasser hat ein Lagerfeuer gelöscht.',
   boatLow: (n: number) => `Achtung: Dieser Platz steht nach Nacht ${n} unter Wasser.`,
+};
+/** Animationsprogramm: Überschrift und Stand für die Anzeige. */
+export const TASKS: Record<TaskKind, { name: string; text: (have: number, need: number) => string }> = {
+  shells: { name: 'Muschelsuche', text: (n, all) => `Sammle Perlmuscheln am Ufer: ${n} von ${all}` },
+  climb: { name: 'Gipfelyoga', text: () => 'Lauf zur Fahne auf dem Gipfel.' },
+  race: { name: 'Strandlauf', text: (n, all) => (n ? `Schnell zur nächsten Fahne: ${n} von ${all}` : `Lauf ${all} Fahnen ab. Ab der ersten läuft die Zeit.`) },
+  fell: { name: 'Holzhacken für Anfänger', text: (n, all) => `Fälle Bäume: ${n} von ${all}` },
+  build: { name: 'Basteln mit Holz', text: (n, all) => `Bau Palisaden, Tore, Mauern oder Fallen: ${n} von ${all}` },
+};
+export const TASK_TEXT = {
+  fresh: (name: string) => `Animationsprogramm heute: ${name}. Mitmachen ist freiwillig, lohnt sich aber.`,
+  late: 'Zu langsam! Fang noch einmal bei der ersten Fahne an.',
+  done: (name: string) => `${name} geschafft! Dafür gibt es Material, zwei Knallnüsse und etwas Leben.`,
+  over: 'Das Animationsprogramm ist für heute vorbei.',
 };
 export const PROMPT = {
   chest: 'Kiste öffnen', luggage: 'Koffer mitnehmen', deliver: 'Material einbauen', sail: 'Ablegen', parcel: 'Hilfspaket öffnen', trade: 'Souvenir eintauschen', feed: 'Kevin füttern', leak: 'Leck flicken', relight: 'Feuer neu entzünden', repair: 'Reparieren', upgrade: 'Verstärken',

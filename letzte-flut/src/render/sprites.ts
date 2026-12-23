@@ -428,6 +428,25 @@ export function traderSprite(sold: boolean): Sprite {
 const box3 = (c: Ctx, x: number, y: number, col: string) => { c.fillStyle = col; c.fillRect(x - 4, y - 4, 8, 9); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x - 4, y - 4, 8, 2.4); c.fillStyle = '#fff3d6'; c.fillRect(x - 1, y - 4, 2, 9); };
 
 /** Das gesunkene Kreuzfahrtschiff MS Ebbe & Flott: Der Bug ragt noch aus dem Wasser. Die Wasserlinie liegt bei y = 0. */
+export const pearlSprite = () => sprite('perle', 36, 32, 18, 20, (c) => {
+  const fan = (y: number, flip: number, tone: string, rib: string) => {
+    c.beginPath(); c.moveTo(0, y); for (let i = 0; i <= 6; i++) { const a = Math.PI + (i / 6) * Math.PI; c.lineTo(Math.cos(a) * 11, y + Math.sin(a) * 9 * flip); } c.closePath(); c.fillStyle = tone; c.fill();
+    for (let i = 1; i < 6; i++) { const a = Math.PI + (i / 6) * Math.PI; line(c, [0, y, Math.cos(a) * 10, y + Math.sin(a) * 8 * flip], rib, 0.9); }
+  };
+  shadow(c, 1, 6, 11, 4);
+  fan(1, 1.25, '#ff9db8', '#e4738f'); fan(1, -0.55, '#ffc4d3', '#e4738f');
+  oval(c, 0, 0, 4.2, 4, '#fff6ea'); oval(c, -1.3, -1.4, 1.4, 1.2, '#ffffff'); oval(c, 1.2, 1.6, 2, 1.2, '#d9c6e6');
+}, true);
+/** Fahne des Animationsteams. lit ist die, die als Nächstes dran ist. */
+export const flagSprite = (lit: boolean, frame: number) => sprite(`fahne${lit}${frame}`, 48, 60, 12, 50, (c) => {
+  shadow(c, 3, 1, 8, 3);
+  line(c, [0, 2, 0, -42], '#8a5a34', 3); line(c, [-0.8, 0, -0.8, -42], '#c69355', 1);
+  oval(c, 0, -43, 2.4, 2.4, '#ffd66e');
+  const s = Math.sin((frame / 4) * Math.PI * 2) * 2.4;
+  c.beginPath(); c.moveTo(1.5, -40); c.quadraticCurveTo(12, -43 + s, 27, -37 - s); c.lineTo(20, -31 - s * 0.4); c.lineTo(27, -24 - s); c.quadraticCurveTo(12, -27 + s, 1.5, -23); c.closePath();
+  c.fillStyle = lit ? '#e4573d' : '#8fa3a8'; c.fill();
+  c.beginPath(); c.moveTo(1.5, -34); c.quadraticCurveTo(12, -37 + s, 23.5, -33 - s * 0.6); c.lineTo(23.5, -29.6 - s * 0.6); c.quadraticCurveTo(12, -32 + s, 1.5, -29); c.closePath(); c.fillStyle = lit ? '#fff3d6' : '#c9d4d6'; c.fill();
+}, true);
 /** Delfin im Sprung, Nase nach rechts. Auf der Pilzinsel leuchtet er. */
 export const dolphinSprite = (lit: boolean) => sprite(`delfin${lit}`, 64, 44, 32, 24, (c) => {
   const [dark, mid, light] = lit ? ['#3b56c4', '#6f9bff', '#c9f4ff'] : ['#35566e', '#54809c', '#d5e6ec'];

@@ -13,7 +13,7 @@ import { barrelSprite, buildingSprite, itemSprite, perkSprite, toolSprite, type 
 import { drawFlame } from '../render/figures';
 import { tripSums } from '../logic/endless';
 import { MOTTO, TRIP, type Letter } from '../texts/briefe';
-import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, STAGES, TEXT, TOOL } from '../texts/de';
+import { BUILD, GOAL, ITEM, PROBLEM, PROMPT, TASKS, STAGES, TEXT, TOOL } from '../texts/de';
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const clockText = (s: number) => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
@@ -251,7 +251,8 @@ export class Hud {
     if (flut.textContent !== label) flut.textContent = label;
     // Leuchtet, wenn bis zur Nacht nichts Nötiges mehr zu tun ist.
     flut.className = goal === GOAL.protect ? 'bereit' : '';
-    const tip = g.mission ? MISSION[g.mission.id].tip : '';
+    const job = g.task, tip = g.mission ? MISSION[g.mission.id].tip : job && !job.done ? `${TASKS[job.kind].name}: ${TASKS[job.kind].text(job.have, job.need)}` : '';
+    $('ziel-tipp').className = job && !g.mission ? 'programm' : '';
     if ($('ziel-tipp').textContent !== tip) $('ziel-tipp').textContent = tip;
     if ($('ziel-text').textContent !== goal) $('ziel-text').textContent = goal;
     this.boat(g);

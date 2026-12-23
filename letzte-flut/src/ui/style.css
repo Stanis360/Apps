@@ -171,6 +171,7 @@ button:focus-visible { outline: 3px solid var(--sonne); outline-offset: 2px; }
 #tafel .stufen button.fertig:hover { background: #33805b; }
 .stufen .fertig small { color: var(--sonne); font-weight: 700; }
 #ziel-tipp { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--matt); }
+#ziel-tipp.programm { margin-top: 8px; padding-top: 8px; border-top: 2px dashed rgba(255, 243, 214, .28); color: var(--sonne); font-weight: 700; font-size: 15px; }
 #ziel-tipp:empty { display: none; }
 #tafel .brief h3 { margin: 0 0 5px; font-size: 23px; line-height: 1.05; color: inherit; }
 
