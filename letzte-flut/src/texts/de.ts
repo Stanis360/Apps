@@ -116,6 +116,8 @@ export const TEXT = {
   board: 'Surfbrett fertig! Lauf ins tiefe Wasser. Draußen schwimmt Treibgut.',
   dish: 'Grillteller! Eine Weile schlägst du härter und läufst schneller.',
   splash: (n: number) => `Arschbombe des Tages! ${n} auf einen Streich.`,
+  insured: 'Versicherungsfall! Du stehst wieder, aber gezahlt wird nur einmal.',
+  service: 'Der Zimmerservice war da: Alles ist repariert, und die Feuer brennen.',
   wumms: 'Wumms ist voll! Drück C für eine Arschbombe mitten in die Menge.',
   rage: 'Jetzt ist er wütend und ruft Helfer!',
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',

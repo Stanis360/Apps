@@ -2,7 +2,7 @@ import { nextRandom } from './rng';
 import type { Game } from './state';
 
 /** Souvenirs: Nach jeder Nacht wählt man eines von dreien. Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. */
-export const PERKS = ['flipflops', 'sunscreen', 'buffet', 'gym', 'lounger', 'magnet', 'craft', 'tape', 'urchin', 'floaties', 'energy', 'fan', 'lighter', 'shell'] as const;
+export const PERKS = ['flipflops', 'sunscreen', 'buffet', 'gym', 'lounger', 'magnet', 'craft', 'tape', 'urchin', 'floaties', 'energy', 'fan', 'lighter', 'shell', 'frisbee', 'flash', 'chili', 'pool', 'stopwatch', 'insurance', 'service', 'snorkel'] as const;
 export type PerkId = (typeof PERKS)[number];
 
 export const PERK = {
@@ -14,7 +14,7 @@ export const has = (g: Game, id: PerkId) => g.perks.includes(id);
 /** Legt drei noch nicht genommene Souvenirs zur Wahl. */
 export function rollOffer(g: Game) {
   // Im Naturschutzgebiet nichts anbieten, was von selbst Tiere verletzt.
-  const pool = PERKS.filter((p) => !has(g, p) && !(g.mission?.id === 'truce' && (p === 'urchin' || p === 'lighter')));
+  const pool = PERKS.filter((p) => !has(g, p) && !(g.mission?.id === 'truce' && (p === 'urchin' || p === 'lighter' || p === 'frisbee' || p === 'chili')) && !(g.mission && p === 'snorkel'));
   const offer: PerkId[] = [];
   while (offer.length < 3 && pool.length) {
     const [v, s] = nextRandom(g.rng);

@@ -72,7 +72,7 @@ export interface DiveThing { id: number; kind: CatchKind | 'vent' | 'eel' | 'jel
   /** Muräne: Richtung aus der Wand und Beginn des Angriffs. Luftblasen: wann es wieder welche gibt. */
   dir?: number; at?: number; shift?: number }
 export interface Dive {
-  look: IslandDef['look']; map: string[]; wide: number; deep: number;
+  look: IslandDef['look']; map: string[]; /** So viel länger reicht die Luft. */ lungs: number; wide: number; deep: number;
   time: number; x: number; y: number; vx: number; vy: number; facing: number; air: number; hurtAt: number; burstAt: number;
   things: DiveThing[]; loot: Cost; crates: number; total: number; opening: number; wasDeep: boolean;
   phase: 'diving' | 'done' | 'fainted'; endAt?: number;
@@ -83,7 +83,7 @@ const LOOT: Cost[] = [{ wood: 7 }, { stone: 6 }, { fiber: 6 }, { nut: 2 }, { mea
 export const SAFE: Cost = { wreck: 2, nut: 2, stone: 6 };
 export const solidAt = (map: string[], x: number, y: number) => { const q = map[Math.floor(y)]?.[Math.floor(x)]; return q === undefined ? y >= 0 : q === '#' || q === 'X' || q === 'e'; };
 
-export function startDive(look: IslandDef['look'], seed: number): Dive {
+export function startDive(look: IslandDef['look'], seed: number, lungs = 1): Dive {
   const rng = makeRng(seed ^ 0x1d1e5), base = WRECKS[Math.floor(rng() * WRECKS.length)], map = rng() < 0.5 ? base : base.map((r) => [...r].reverse().join(''));
   const things: DiveThing[] = [], shift = Math.floor(rng() * LOOT.length), wide = map[0].length;
   let n = 0;
@@ -97,7 +97,7 @@ export function startDive(look: IslandDef['look'], seed: number): Dive {
     // Eine Muräne schaut dorthin, wo mehr Platz ist.
     else if (q === 'e') { const free = (s: number) => { let k = 1; while (k < 9 && !solidAt(map, x + s * k, y)) k++; return k; }; things.push({ id, kind: 'eel', x, y, dir: free(1) >= free(-1) ? 1 : -1, at: -99 }); }
   }));
-  return { look, map, wide, deep: map.length, time: 0, x: wide / 2, y: DIVE.start, vx: 0, vy: 0, facing: 1, air: 1, hurtAt: -9, burstAt: -9, things, loot: {}, crates: 0,
+  return { look, map, lungs, wide, deep: map.length, time: 0, x: wide / 2, y: DIVE.start, vx: 0, vy: 0, facing: 1, air: 1, hurtAt: -9, burstAt: -9, things, loot: {}, crates: 0,
     total: things.filter((t) => t.kind === 'crate' || t.kind === 'safe').length, opening: 0, wasDeep: false, phase: 'diving' };
 }
 
@@ -148,7 +148,7 @@ export function stepDive(d: Dive, input: { dx: number; dy: number; burst: boolea
   if (!blocked(d.x, ny)) d.y = ny; else d.vy = 0;
   if (over) return out;
   if (d.y > DIVE.deepOnce) d.wasDeep = true;
-  if (d.y > DIVE.surface + 0.3) d.air -= dt / DIVE.air; else d.air = Math.min(1, d.air + dt);
+  if (d.y > DIVE.surface + 0.3) d.air -= dt / (DIVE.air * d.lungs); else d.air = Math.min(1, d.air + dt);
 
   let safe = false;
   for (const t of d.things) {

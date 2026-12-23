@@ -15,6 +15,14 @@ export const PERK_TEXT: Record<PerkId, { name: string; text: string; joke: strin
   energy: { name: 'Energydrink', text: 'Du kannst doppelt so oft ausweichen.', joke: 'Geschmack: gelb.' },
   fan: { name: 'Souvenirpaddel', text: 'Du triffst breiter und stößt Angreifer weiter weg.', joke: 'Das Boot dazu kostet extra.' },
   lighter: { name: 'Grillanzünder', text: 'Dein Feuer verbrennt Angreifer in der Nähe.', joke: 'Riecht nach Sommer und Krabbe.' },
+  frisbee: { name: 'Frisbee', text: 'Sie kreist um dich und trifft Angreifer von selbst.', joke: 'Kommt immer zurück. Leider.' },
+  flash: { name: 'Blitzlicht', text: 'Weichst du knapp aus, sind alle ringsum kurz geblendet.', joke: 'Rote Augen inklusive.' },
+  chili: { name: 'Chilisoße', text: 'Jeder dritte Schlag in Folge setzt Angreifer in Brand.', joke: 'Schärfegrad: Kündigung.' },
+  pool: { name: 'Zehnerkarte Freibad', text: 'Dein Wumms füllt sich viel schneller, und die Arschbombe reicht weiter.', joke: 'Springen vom Beckenrand ausdrücklich erlaubt.' },
+  stopwatch: { name: 'Stoppuhr', text: 'Serien halten länger, und jede Stufe heilt dich etwas.', joke: 'Vom Bademeister. Er sucht sie noch.' },
+  insurance: { name: 'Reiserücktritt', text: 'Einmal je Insel stehst du wieder auf, statt unterzugehen.', joke: 'Selbstbeteiligung: ein Bein.' },
+  service: { name: 'Zimmerservice', text: 'Jeden Morgen sind alle Bauwerke wie neu, und die Feuer brennen.', joke: 'Bitte nicht stören.' },
+  snorkel: { name: 'Schnorchelset', text: 'Beim Tauchen reicht die Luft doppelt so lang, und Waten bremst dich nicht.', joke: 'Vorbesitzer unbekannt.' },
   shell: { name: 'Glücksmuschel', text: 'Besiegte Angreifer lassen öfter Essen fallen.', joke: 'Man hört darin die Kasse rauschen.' },
 };
 export const OFFER = {

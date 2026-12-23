@@ -145,6 +145,9 @@ export class Sound {
         case 'shark': if (e.what === 'comes') [82, 87, 82, 87].forEach((f, i) => this.tone(f, f, 0.22, 'sawtooth', 0.24, i * 0.26)); else this.puff(500, 0.25, 0.8); break;
         case 'pest': if (e.what === 'comes') [440, 554, 440].forEach((f, i) => this.tone(f, f * 0.97, 0.16, 'square', 0.13, i * 0.13)); else [523, 784].forEach((f, i) => this.tone(f, f, 0.22, 'triangle', 0.22, i * 0.1)); break;
         case 'streak': [0, 1, 2].forEach((i) => this.tone(392 * 2 ** ((e.step * 2 + i * 4) / 12), 392 * 2 ** ((e.step * 2 + i * 4) / 12), 0.16, 'triangle', 0.24, i * 0.06)); break;
+        case 'dazzle': this.puff(6000, 0.18, 0.6); this.tone(2400, 900, 0.2, 'sine', 0.16); break;
+        case 'insured': [262, 392, 523, 784].forEach((f, i) => this.tone(f, f, 0.35, 'triangle', 0.24, i * 0.08)); break;
+        case 'service': [1047, 1047].forEach((f, i) => this.tone(f, f, 0.5, 'sine', 0.22, i * 0.25)); break;
         case 'leap': this.tone(220, 900, 0.5, 'sine', 0.3); break;
         case 'splash': this.tone(110, 28, 0.6, 'triangle', 1); this.puff(260, 0.5, 1); this.puff(e.wet ? 1600 : 800, 0.5, 0.7); break;
         case 'photo': this.puff(4200, 0.05, 0.5); this.tone(1900, 900, 0.05, 'square', 0.12, 0.04); this.puff(2600, 0.07, 0.4); break;

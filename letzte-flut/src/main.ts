@@ -19,7 +19,8 @@ import { LETTERS, MOTTO } from './texts/briefe';
 import { endScene, type EndScene } from './ui/ending';
 import { eveningNow } from './logic/evening';
 import { weatherNow, weatherStrength } from './logic/weather';
-import { choosePerk, type PerkId } from './logic/perks';
+import { GADGET } from './logic/gadgets';
+import { choosePerk, has, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
 import { IslandMap } from './ui/map';
 import { BUILD, DIVE_TEXT, EVENING_TEXT, HONED_TOOL, ISLAND, ITEM, PEST_TEXT, SAIL_TEXT, TASKS, TASK_TEXT, TEXT } from './texts/de';
@@ -130,7 +131,7 @@ function landed() {
 /** Tauchgang an der Boje. Die Insel wartet so lange. */
 let dive: { d: Dive; quit: boolean } | null = null;
 function plunge() {
-  dive = { d: startDive(world.island.def.look, game.seed + (game.buoyDay ?? 0) * 31), quit: false };
+  dive = { d: startDive(world.island.def.look, game.seed + (game.buoyDay ?? 0) * 31, has(game, 'snorkel') ? GADGET.lungs : 1), quit: false };
   mode = 'dive';
   mouse.down = false;
   keys.clear();
@@ -358,6 +359,8 @@ function handle(events: GameEvent[]) {
       case 'shark': if (e.what === 'comes') hud.toast(TEXT.shark, true); break;
       case 'eat': if (e.dish) hud.toast(TEXT.dish, false, true); break;
       case 'pest': if (e.what === 'comes') hud.toast(`${PEST_TEXT[e.pest].name}: ${PEST_TEXT[e.pest].hint}`, true); break;
+      case 'insured': hud.toast(TEXT.insured, true); break;
+      case 'service': hud.toast(TEXT.service); break;
       case 'dive': plunge(); break;
       case 'buoy': if (!buoyHint) { buoyHint = true; hud.toast(DIVE_TEXT.buoy); } break;
       case 'splash': if (e.hits >= 5) hud.toast(TEXT.splash(e.hits), false, true); break;

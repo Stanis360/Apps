@@ -41,6 +41,8 @@ export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp
   flung?: { to: number; until: number };
   /** Stammgast aus der VIP-Nacht: Sonnenbrille, doppelt zäh, lässt Material da. */
   vip?: boolean;
+  /** Vom Blitzlicht geblendet bis, und wann die Frisbee zuletzt traf. */
+  dazed?: number; discAt?: number;
   /** Nervensäge mit eigener Macke. */
   pest?: PestKind;
   /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
@@ -151,6 +153,8 @@ export interface Game {
   dodges?: number;
   /** Meiste Angreifer, die eine einzige Knallnuss getroffen hat. */
   bestNut?: number;
+  /** Die Versicherung hat schon gezahlt. */
+  claimed?: boolean;
   /** Meiste Angreifer, die eine Arschbombe getroffen hat. */
   bestSplash?: number;
   /** Laufende Serie und die längste auf dieser Insel. */
@@ -192,6 +196,7 @@ export type GameEvent =
   | { type: 'pest'; pest: PestKind; what: 'comes' | 'gone'; x: number; y: number }
   | { type: 'streak'; count: number; step: number }
   | { type: 'buoy'; x: number; y: number } | { type: 'dive' }
+  | { type: 'dazzle' } | { type: 'insured' } | { type: 'service' }
   | { type: 'leap' } | { type: 'splash'; x: number; y: number; hits: number; wet: boolean }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }

@@ -2,6 +2,7 @@ import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLA
 import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
+import { frisbeeAt, GADGET } from '../logic/gadgets';
 import { drawAura, drawGear } from './pests';
 import { bubble, diveCamera, drawBuoy, paintDive } from './dive';
 import type { Dive, DiveEvent } from '../logic/dive';
@@ -19,7 +20,7 @@ import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer, star, drawGull, drawJelly, drawPuffer } from './figures';
 import { makeDecor, type Decor } from './decor';
 import { cameraSprite, sightSprite } from './sights';
-import { bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, treeKind, wreckSprite } from './sprites';
+import { perkSprite, bottleSprite, treasureSprite, flagSprite, pearlSprite, dolphinSprite, bounceSprite, GLOW_LIGHT, shroomLight, barrelSprite, buildingSprite, chuteSprite, crabMark, linerSprite, parcelSprite, traderSprite, decorSprite, draw, drawCast, drawSwaying, itemSprite, objectSprite, treeKind, wreckSprite } from './sprites';
 import { Ground } from './ground';
 import { fineHeights, paintTerrain, type FineHeights } from './terrain';
 import { Water } from './water';
@@ -317,6 +318,16 @@ export class Renderer {
         this.labels.push({ x: e.x, y: e.y - 2.2, text: gone ? 'Endlich Ruhe!' : PEST_TEXT[e.pest].name, life: 1.6, color: gone ? '#b8f29a' : '#ffd66e', size: 1.4 });
         this.rings.push({ x: e.x, y: e.y, r: 2, life: 0.5, max: 0.5, color: gone ? '184,242,154' : '255,214,110' });
         if (gone) { this.freeze = Math.max(this.freeze, 0.07); this.burst(e.x, e.y - 0.5, ['#ffd66e', '#ff7a94', '#6fd0dc', '#ffffff'], 44, 2.8); }
+      } else if (e.type === 'dazzle') {
+        this.blasts.push({ x: g.player.x, y: g.player.y, until: performance.now() + 380, color: '235,245,255' });
+        this.rings.push({ x: g.player.x, y: g.player.y, r: GADGET.flash.radius, life: 0.35, max: 0.35, color: '255,255,255' });
+        this.labels.push({ x: g.player.x, y: g.player.y - 2.7, text: 'Bitte lächeln!', life: 1, color: '#eaf6ff', size: 1.2 });
+      } else if (e.type === 'insured') {
+        this.shake = 0.6; this.freeze = Math.max(this.freeze, 0.15);
+        for (const r of [2, 3.4, 4.8]) this.rings.push({ x: g.player.x, y: g.player.y, r, life: 0.6, max: 0.6, color: '140,240,200' });
+        this.labels.push({ x: g.player.x, y: g.player.y - 2.2, text: 'Versichert!', life: 1.6, color: '#9df0c8', size: 1.8 });
+      } else if (e.type === 'service') {
+        for (const b of g.buildings) this.burst(b.tx + 0.5, b.ty + 0.4, ['#ffe58a', '#ffffff'], 6, 1.2);
       } else if (e.type === 'leap') {
         this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.9)', '#ffd66e'], 18, 1.4);
       } else if (e.type === 'splash') {
@@ -875,6 +886,13 @@ export class Renderer {
       const big = q.kind === 'boss' ? 1.5 : q.kind === 'brute' ? 0.85 : 0.6, left = Math.min(1, (q.burn! - time) * 2);
       list.push([q.y + 0.45, () => { for (const [dx, dy, s] of [[-0.24, 0.02, 0.8], [0.26, 0, 0.75], [0, -0.12, 1]]) drawFlame(c, X(q.x + dx * big * 1.6), Y(q.y - 0.3 * (1 + big) + dy), u * big * s * left, time + q.id + dx * 9, this.look.fire); }]);
     }
+    if (g.perks.includes('frisbee') && g.phase === 'playing' && !leaving) {
+      const q = frisbeeAt(g);
+      for (let i = 4; i >= 0; i--) { const a = g.time * GADGET.frisbee.turn - i * 0.13, r = GADGET.frisbee.radius, x = p.x + Math.cos(a) * r, y = p.y - 0.2 + Math.sin(a) * r * 0.9; if (i) list.push([y, () => { c.fillStyle = `rgba(255,214,110,${0.3 - i * 0.06})`; c.beginPath(); c.ellipse(X(x), Y(y - 0.35), u * 0.3, u * 0.16, 0, 0, 7); c.fill(); }]); }
+      list.push([q.y, () => { c.fillStyle = 'rgba(14,26,40,.25)'; c.beginPath(); c.ellipse(X(q.x), Y(q.y + 0.12), u * 0.26, u * 0.1, 0, 0, 7); c.fill(); c.save(); c.translate(X(q.x), Y(q.y - 0.35)); c.rotate(this.calm ? 0 : Math.sin(time * 9) * 0.2); draw(c, perkSprite('frisbee'), 0, 0, u * 0.85); c.restore(); }]);
+    }
+    // Geblendete haben Sterne vor den Augen.
+    for (const q of g.crabs) if ((q.dazed ?? -1) > time && seen(q.x, q.y)) list.push([q.y + 0.4, () => { for (let i = 0; i < 3; i++) { const a = time * 5 + i * 2.09; star(c, X(q.x + Math.cos(a) * 0.45), Y(q.y - 0.95 + Math.sin(a) * 0.14), u * 0.12); } }]);
     // Der Grillteller wirkt: goldene Funken steigen auf.
     if (fed(g) && !this.calm && Math.random() < dt * 9) this.burst(p.x + (Math.random() - 0.5) * 0.6, p.y - 0.3, ['#ffe58a', '#ffb02e'], 1, 0.5);
     if ((p.sharp ?? -1) > time) list.push([p.y - 0.01, () => { const a = Math.min(1, (p.sharp! - time) * 1.5) * (0.6 + Math.sin(performance.now() / 70) * 0.2), r = u * 1.15; c.globalCompositeOperation = 'lighter'; c.globalAlpha = this.calm ? 0.5 : a; c.drawImage(this.light('90,220,255'), X(p.x) - r, Y(p.y - 0.4) - r, r * 2, r * 2); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; }]);

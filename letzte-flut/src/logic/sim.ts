@@ -1,5 +1,5 @@
 import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, PEST, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STREAK, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
-import { boatOf, centerOf, covers, distanceTo, fed, gain, isHoned, nearFire, prizeOf } from './actions';
+import { boatOf, centerOf, covers, distanceTo, fed, fullHp, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
@@ -9,6 +9,7 @@ import { WEATHER, weatherNow, weatherStrength } from './weather';
 import { crowdOf, dancing, EVENING, eveningNow, MOON, VIP_LOOT } from './evening';
 import { covered, creamed, pestAt, pestGone, urged } from './pests';
 import { placeBuoy } from './dive';
+import { dazzle, frisbee, GADGET, insured } from './gadgets';
 import { tasks } from './tasks';
 import { BONUS, level } from './bonus';
 import { bottles, canDig, dig } from './treasure';
@@ -43,7 +44,7 @@ export const depthAt = (g: Game, w: World, x: number, y: number) => seaLevel(w.i
 
 function hurt(g: Game, amount: number, cause: LossCause, out: GameEvent[]) {
   g.player.health -= amount;
-  if (g.player.health <= 0 && g.phase === 'playing') {
+  if (g.player.health <= 0 && g.phase === 'playing' && !insured(g, out)) {
     g.player.health = 0;
     g.phase = 'lost';
     g.cause = cause;
@@ -56,7 +57,7 @@ export const dashing = (g: Game) => g.time - g.player.dashAt < PLAYER.dashSecond
 export const bouncing = (g: Game) => g.time - (g.player.bounceAt ?? -9) < BOUNCE.seconds;
 /** Gerade in der Luft zur Arschbombe. */
 export const leaping = (g: Game) => g.time - (g.player.leapAt ?? -9) < SPLASH.seconds;
-const charge = (g: Game, n: number) => { if (!leaping(g)) g.player.wumms = Math.min(1, (g.player.wumms ?? 0) + n); };
+const charge = (g: Game, n: number) => { if (!leaping(g)) g.player.wumms = Math.min(1, (g.player.wumms ?? 0) + n * (has(g, 'pool') ? GADGET.pool : 1)); };
 export const dashWait = (g: Game) => PLAYER.dashEvery * (has(g, 'energy') ? PERK.dash : 1) * (1 - BONUS.siesta * level(g, 'siesta'));
 
 /** Im letzten Moment ausgewichen. Zählt je Rolle einmal. */
@@ -68,6 +69,7 @@ function dodged(g: Game, out: GameEvent[]) {
   p.sharp = g.time + PLAYER.sharpSeconds;
   g.dodges = (g.dodges ?? 0) + 1;
   out.push({ type: 'dodge' });
+  dazzle(g, out);
 }
 
 /** Treffer durch Angreifer oder Lava. In der Ausweichrolle geht er vorbei. */
@@ -134,7 +136,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
     if (input.aim === null && len) p.facing = Math.atan2(input.dy, input.dx);
   } else if (roll || len > 0) {
     const swim = PLAYER.swimFactor * (has(g, 'floaties') ? PERK.swimSpeed : 1);
-    const factor = (depth > DEEP ? swim : depth > 0.1 ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (fed(g) ? DISH.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
+    const factor = (depth > DEEP ? swim : depth > 0.1 && !has(g, 'snorkel') ? PLAYER.wadeFactor : 1) * (has(g, 'flipflops') ? PERK.speed : 1) * (fed(g) ? DISH.speed : 1) * (1 + BONUS.sandals * level(g, 'sandals')) * (eveningNow(g) === 'moon' ? MOON.player : 1) * (air ? BOUNCE.factor : roll ? PLAYER.dashFactor : 1);
     const step = (PLAYER.speed * factor * dt) / (roll ? 1 : len);
     const { solid, barrier } = tilesOf(g, w);
     const closed = (x: number, y: number) => solid.has(Math.floor(y) * MAP + Math.floor(x)) || barrier.has(Math.floor(y) * MAP + Math.floor(x));
@@ -187,7 +189,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
     const sharp = (p.sharp ?? -1) > g.time;
     if (sharp) { p.sharp = undefined; out.push({ type: 'riposte', x: crabs[0].x, y: crabs[0].y }); }
     const damage = Math.max(lunge ? PLAYER.lungeFactor : 1, sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (fed(g) ? DISH.damage : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
-    const fiery = isHoned(g, 'spear') && (g.tools.includes('spear') || g.tools.includes('glass'));
+    const fiery = (isHoned(g, 'spear') && (g.tools.includes('spear') || g.tools.includes('glass'))) || (finisher && has(g, 'chili'));
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);
       if (c.kind === 'puffer') {
@@ -271,10 +273,11 @@ function crack(c: Crab, out: GameEvent[]) {
 /** Ein Sieg mehr in der laufenden Serie. */
 function prolong(g: Game, out: GameEvent[]) {
   const count = g.streak && g.time < g.streak.until ? g.streak.count + 1 : 1, step = STREAK.steps.indexOf(count);
-  g.streak = { count, until: g.time + STREAK.seconds };
+  g.streak = { count, until: g.time + STREAK.seconds * (has(g, 'stopwatch') ? GADGET.stopwatch : 1) };
   g.bestStreak = Math.max(g.bestStreak ?? 0, count);
   if (step < 0) return;
   charge(g, STREAK.wumms);
+  if (has(g, 'stopwatch')) g.player.health = Math.min(100, g.player.health + GADGET.stopwatchHeal);
   out.push({ type: 'streak', count, step });
 }
 
@@ -573,6 +576,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       }
       c.flung = undefined;
     }
+    if ((c.dazed ?? -1) > g.time) { c.biteAt = Math.max(c.biteAt, g.time + 0.4); continue; }
     if (party && c.kind !== 'boss' && !c.guard) { c.biteAt = Math.max(c.biteAt, g.time + 0.4); continue; }
     if (c.kind === 'jelly') { moveJelly(g, w, c, dt, fires, boat, haste, out); continue; }
     const cap = caps.length && c.kind !== 'boss' ? caps.find((o) => o.readyAt <= g.time && Math.hypot(o.tx + 0.5 - c.x, o.ty + 0.5 - c.y) < BOUNCE.reach) : undefined;
@@ -833,7 +837,7 @@ function splash(g: Game, w: World, wanted: boolean, out: GameEvent[]) {
   p.leapAt = undefined;
   let hits = 0;
   for (const c of g.crabs) {
-    if (c.hp <= 0 || c.kind === 'gold' || Math.hypot(c.x - p.x, c.y - p.y) > SPLASH.radius + bodyOf(c.kind).radius) continue;
+    if (c.hp <= 0 || c.kind === 'gold' || Math.hypot(c.x - p.x, c.y - p.y) > SPLASH.radius * (has(g, 'pool') ? GADGET.poolRadius : 1) + bodyOf(c.kind).radius) continue;
     hits++;
     if (c.kind === 'hermit' && !c.cracked) crack(c, out);
     const amount = c.kind === 'boss' ? SPLASH.boss : SPLASH.damage;
@@ -910,6 +914,10 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
     g.rush = false;
     out.push({ type: 'day', index: now.day });
     washAshore(g, w, out);
+    if (has(g, 'service')) {
+      for (const b of g.buildings) { b.hp = Math.max(b.hp, fullHp(b)); if (b.kind === 'fire' && tileHeight(w.island.heights, b.tx, b.ty) > seaLevel(def, g.time)) b.out = false; }
+      out.push({ type: 'service' });
+    }
     rollOffer(g);
     if (g.offer) out.push({ type: 'offer' });
   }
@@ -926,6 +934,7 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   if (input.toss) toss(g, input.toss, out);
   landNuts(g, out);
   if (input.sling != null) sling(g, input.sling, out);
+  frisbee(g, (c) => bodyOf(c.kind).radius, (c, amount) => { damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); });
   g.crabs = g.crabs.filter((c) => c.hp > 0);
   moveGull(g, w, dt, out, (c, amount) => { damageCrab(g, c, amount, out); out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount }); });
   needs(g, dt, out);
