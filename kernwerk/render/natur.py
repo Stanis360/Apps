@@ -471,10 +471,10 @@ def w_stoff(p):
     f = FARBEN[p]['stoff']
     if p == 'eis':
         o = zylinder(0, 0, -.24, .17, .48, glas('#8fd6f2', .12, .12, .92), fase=.015)
-        ort(o, .5, .52, .17, ry=pi / 2, rz=.25)
+        ort(o, .5 - .24 * math.cos(.25), .5 + .24 * math.sin(.25), .17)
         o.rotation_euler = (0, pi / 2, .25)
         o = zylinder(0, 0, -.265, .075, .53, ei_(), fase=.008)
-        ort(o, .5, .52, .17)
+        ort(o, .5 - .265 * math.cos(.25), .5 + .265 * math.sin(.25), .17)
         o.rotation_euler = (0, pi / 2, .25)
         quader(.36, .64, .0, .34, .16, .012, glas('#bfeaff', .1, .1, .8), .003, rz=.25)
     elif p == 'salz':
@@ -534,8 +534,8 @@ def w_krone():
         a, q = i * TAU / 3 + (i // 3) * .45, (.75, .5, .28)[i // 3]
         z = kugel(cos(a) * .235 * q, sin(a) * .235 * q, .02 + .2 * q, .036, metall(GOLD, .2))
         k.append(z)
-    d = leer(.5, .56, .20, *k)
-    d.rotation_euler = (pi * .78, .25, 0)
+    d = leer(.68, .38, .27, *k)
+    d.rotation_euler = (pi * .55, 0, -.9)
 
 
 def w_turbine():

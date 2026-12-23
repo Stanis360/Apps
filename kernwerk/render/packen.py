@@ -106,7 +106,12 @@ def gebaeude(d):
 def sammlung(name, muster, ecke, dicht, breite, guete=88):
     plan, teile, namen = {}, [], []
     for p in sorted(glob.glob(f'{ROH}/n/{muster}.png')):
-        a = lies(p)
+        a = lies(p).copy()
+        if name in ('waren', 'erze', 'deko'):
+            # Schatten, die bis an den Bildrand reichen, laufen dort weich aus.
+            h, b = a.shape[:2]
+            rand = np.minimum(np.minimum(np.arange(h), np.arange(h)[::-1])[:, None], np.minimum(np.arange(b), np.arange(b)[::-1])[None]) / 14
+            a[..., 3] = np.where(a[..., 3] < 235, a[..., 3] * np.clip(rand, 0, 1), a[..., 3]).astype(np.uint8)
         x0, y0, x1, y1 = kasten(a)
         teile.append(a[y0:y1, x0:x1])
         namen.append((os.path.basename(p)[:-4], ecke[0] + x0 / dicht, ecke[1] + y0 / dicht))
