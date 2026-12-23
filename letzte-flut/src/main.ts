@@ -41,7 +41,7 @@ const map = new IslandMap($('karte') as HTMLCanvasElement);
 $('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
 let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' | 'sail' = 'menu';
 let building: BuildId | null = null;
-let shoalHint = false, nutHint = false, dodgeHint = false;
+let shoalHint = false, wummsHint = false, nutHint = false, dodgeHint = false;
 let savedAt = 0, axeHintAt = -9;
 const keys = new Set<string>();
 const mouse = { x: innerWidth / 2, y: innerHeight / 2, down: false };
@@ -323,6 +323,7 @@ function handle(events: GameEvent[]) {
       case 'photo': hud.photo(e.sight, e.count, profile.look, world.island.def.look); if (e.all) hud.toast(PHOTO_TEXT.all, false, true); else if (e.count === 1) hud.toast(PHOTO_TEXT.first); break;
       case 'shark': if (e.what === 'comes') hud.toast(TEXT.shark, true); break;
       case 'eat': if (e.dish) hud.toast(TEXT.dish, false, true); break;
+      case 'splash': if (e.hits >= 5) hud.toast(TEXT.splash(e.hits), false, true); break;
       case 'honed': hud.toast(TEXT.honed(HONED_TOOL[e.tool].name), false, true); break;
       case 'rage': hud.toast(TEXT.rage, true); break;
       case 'goldGone': hud.toast(TEXT.goldGone); break;
@@ -449,6 +450,7 @@ function input(): Input {
     i.sling = Math.atan2(at.y - p.y, at.x - p.x);
     i.aim = i.sling;
   }
+  if (on('KeyC')) i.splash = true;
   if (on('KeyT')) i.toss = renderer.toWorld(mouse.x, mouse.y);
   if (mouse.down && !building) {
     const at = renderer.toWorld(mouse.x, mouse.y);
@@ -498,6 +500,7 @@ function frame(now: number) {
     sound.setRain(sky === 'rain' ? weatherStrength(game) * 0.7 : sky === 'storm' ? weatherStrength(game) : 0);
     while (rest >= STEP && mode === 'play') { rest -= STEP; handle(update(game, world, input(), STEP)); }
     if (!shoalHint && game.time > 18 && game.shoals?.some((q) => q.left > 0 && Math.hypot(q.x - game.player.x, q.y - game.player.y) < 5)) { shoalHint = true; hud.toast(TEXT.shoal); }
+    if (!wummsHint && (game.player.wumms ?? 0) >= 1) { wummsHint = true; hud.toast(TEXT.wumms, false, true); }
     if (game.time - savedAt > 10) { savedAt = game.time; saveGame(store, game); }
   }
   sound.setMood(mood());

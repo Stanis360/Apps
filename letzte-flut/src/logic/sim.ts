@@ -1,4 +1,4 @@
-import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
+import { BERRY_REGROW, BOMB, BOSS, BOUNCE, BRUTE, CRAB, DAMAGE, DEEP, DISH, FROG, HERMIT, HONE, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, REACH, RUNNER, SLING, SPLASH, STRONG, TRAP, TURRET, type Cost, type Item } from './balance';
 import { boatOf, centerOf, covers, distanceTo, fed, gain, isHoned, nearFire, prizeOf } from './actions';
 import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, isLava, tileHeight } from './island';
@@ -19,7 +19,7 @@ import { moveGold, VISIT, visits } from './visits';
 import { nextRandom } from './rng';
 import { boatStages, defOf, mapChanged, type Building, type Crab, type CreatureKind, type Game, type GameEvent, type LossCause, type World } from './state';
 
-export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null; /** Ziel einer Knallnuss. */ toss?: { x: number; y: number } | null; /** Ausweichrolle in Laufrichtung. */ dash?: boolean }
+export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null; /** Ziel einer Knallnuss. */ toss?: { x: number; y: number } | null; /** Ausweichrolle in Laufrichtung. */ dash?: boolean; /** Arschbombe, wenn der Wumms voll ist. */ splash?: boolean }
 export const IDLE: Input = { dx: 0, dy: 0, swing: false, aim: null };
 
 const random = (g: Game) => {
@@ -52,6 +52,9 @@ function hurt(g: Game, amount: number, cause: LossCause, out: GameEvent[]) {
 export const dashing = (g: Game) => g.time - g.player.dashAt < PLAYER.dashSeconds;
 /** Fliegt der Spieler gerade von einem Springpilz weg? Über Hindernissen etwas länger, damit er nicht darin landet. */
 export const bouncing = (g: Game) => g.time - (g.player.bounceAt ?? -9) < BOUNCE.seconds;
+/** Gerade in der Luft zur Arschbombe. */
+export const leaping = (g: Game) => g.time - (g.player.leapAt ?? -9) < SPLASH.seconds;
+const charge = (g: Game, n: number) => { if (!leaping(g)) g.player.wumms = Math.min(1, (g.player.wumms ?? 0) + n); };
 export const dashWait = (g: Game) => PLAYER.dashEvery * (has(g, 'energy') ? PERK.dash : 1) * (1 - BONUS.siesta * level(g, 'siesta'));
 
 /** Im letzten Moment ausgewichen. Zählt je Rolle einmal. */
@@ -59,6 +62,7 @@ function dodged(g: Game, out: GameEvent[]) {
   const p = g.player;
   if (p.sharpDash === p.dashAt) return;
   p.sharpDash = p.dashAt;
+  charge(g, SPLASH.perDodge);
   p.sharp = g.time + PLAYER.sharpSeconds;
   g.dodges = (g.dodges ?? 0) + 1;
   out.push({ type: 'dodge' });
@@ -67,7 +71,7 @@ function dodged(g: Game, out: GameEvent[]) {
 /** Treffer durch Angreifer oder Lava. In der Ausweichrolle geht er vorbei. */
 function hitPlayer(g: Game, amount: number, cause: LossCause, out: GameEvent[]): boolean {
   if (dashing(g)) { dodged(g, out); return false; }
-  if (bouncing(g)) return false;
+  if (bouncing(g) || leaping(g)) return false;
   g.player.hurtAt = g.time;
   g.log.hits++;
   out.push({ type: 'hurt' });
@@ -98,7 +102,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
   const depth = depthAt(g, w, p.x, p.y);
   p.moving = len > 0;
   const board = surfing(g, w);
-  if (input.dash && (depth < DEEP || board) && g.time - p.dashAt >= dashWait(g)) {
+  if (input.dash && !leaping(g) && (depth < DEEP || board) && g.time - p.dashAt >= dashWait(g)) {
     p.dashAt = g.time;
     p.dashTo = len > 0 ? Math.atan2(input.dy, input.dx) : p.facing;
     out.push({ type: 'dash' });
@@ -195,6 +199,7 @@ function swing(g: Game, w: World, out: GameEvent[]) {
       slide(c, Math.cos(a) * push, Math.sin(a) * push, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
       if (finisher && c.kind === 'hermit' && !c.cracked) crack(c, out);
       const block = shielded(c, p.x, p.y), dealt = damage * (block ? HERMIT.shield : 1);
+      charge(g, dealt * SPLASH.perDamage);
       damageCrab(g, c, dealt, out);
       if (fiery && !block && depthAt(g, w, c.x, c.y) < 0.5) {
         if ((c.burn ?? -1) < g.time) out.push({ type: 'burn', x: c.x, y: c.y });
@@ -279,7 +284,7 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
     out.push({ type: 'goldCaught', x: c.x, y: c.y }, { type: 'gain', x: c.x, y: c.y, items: VISIT.goldLoot });
     return;
   }
-  if (by !== 'bolt') g.kills++;
+  if (by !== 'bolt') { g.kills++; charge(g, SPLASH.perKill); }
   if (by && by !== 'bolt') g.log[by]++;
   out.push({ type: 'crabDead', x: c.x, y: c.y, kind: c.kind });
   if (c.kind === 'boss') {
@@ -795,6 +800,33 @@ function pop(g: Game, at: { x: number; y: number }, out: GameEvent[]) {
   }
 }
 
+/** Absprung und Landung der Arschbombe. In der Luft ist man unverwundbar. */
+function splash(g: Game, w: World, wanted: boolean, out: GameEvent[]) {
+  const p = g.player;
+  if (wanted && (p.wumms ?? 0) >= 1 && !leaping(g) && !dashing(g) && !bouncing(g) && depthAt(g, w, p.x, p.y) < DEEP) {
+    p.wumms = 0;
+    p.leapAt = g.time;
+    out.push({ type: 'leap' });
+    return;
+  }
+  if (p.leapAt === undefined || leaping(g)) return;
+  p.leapAt = undefined;
+  let hits = 0;
+  for (const c of g.crabs) {
+    if (c.hp <= 0 || c.kind === 'gold' || Math.hypot(c.x - p.x, c.y - p.y) > SPLASH.radius + bodyOf(c.kind).radius) continue;
+    hits++;
+    if (c.kind === 'hermit' && !c.cracked) crack(c, out);
+    const amount = c.kind === 'boss' ? SPLASH.boss : SPLASH.damage;
+    if (c.kind !== 'boss' && c.kind !== 'jelly') c.flung = { to: Math.atan2(c.y - p.y, c.x - p.x), until: g.time + SPLASH.throwSeconds };
+    damageCrab(g, c, amount, out);
+    out.push({ type: 'hit', x: c.x, y: c.y, what: 'crab', amount });
+  }
+  // Der Treffer selbst lädt nicht gleich die nächste auf.
+  p.wumms = 0;
+  g.bestSplash = Math.max(g.bestSplash ?? 0, hits);
+  out.push({ type: 'splash', x: p.x, y: p.y, hits, wet: depthAt(g, w, p.x, p.y) > 0.05 });
+}
+
 /** Zerstörtes wegräumen. Das Boot geht nie verloren, es muss nur geflickt werden. */
 function wreckage(g: Game, w: World, out: GameEvent[]) {
   for (const b of g.buildings) {
@@ -865,7 +897,8 @@ export function update(g: Game, w: World, input: Input, dt: number): GameEvent[]
   takePhotos(g, out);
   surf(g, w, dt, () => hitPlayer(g, SURF.shark.bite, 'shark', out), out);
   movePlayer(g, w, input, dt, out);
-  if (input.swing) swing(g, w, out);
+  splash(g, w, !!input.splash, out);
+  if (input.swing && !leaping(g)) swing(g, w, out);
   tasks(g, w, out);
   fishing(g, w, out);
   bottles(g, w, out);

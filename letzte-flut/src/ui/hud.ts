@@ -279,6 +279,11 @@ export class Hud {
       $('souvenirs').dataset.now = perks;
       $('souvenirs').replaceChildren(...g.perks.map((id) => { const s = document.createElement('span'); s.title = `${PERK_TEXT[id].name}: ${PERK_TEXT[id].text}`; s.append(icon(perkSprite(id), 72)); return s; }));
     }
+    const wumms = g.player.wumms ?? 0, full = wumms >= 1;
+    $('wumms').style.width = `${wumms * 100}%`;
+    $('wumms-zeile').classList.toggle('voll', full);
+    const wummsName = $('wumms-zeile').firstElementChild!, wummsText = full ? 'Taste C!' : 'Wumms';
+    if (wummsName.textContent !== wummsText) wummsName.textContent = wummsText;
     const power = Math.max(0, (g.player.fed ?? -1) - g.time) / DISH.seconds;
     $('kraft-zeile').hidden = power <= 0;
     $('kraft').style.width = `${power * 100}%`;

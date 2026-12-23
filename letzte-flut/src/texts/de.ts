@@ -106,6 +106,8 @@ export const TEXT = {
   shark: 'Eine Flosse! Schlag Haken oder spring mit Umschalt über den Hai.',
   board: 'Surfbrett fertig! Lauf ins tiefe Wasser. Draußen schwimmt Treibgut.',
   dish: 'Grillteller! Eine Weile schlägst du härter und läufst schneller.',
+  splash: (n: number) => `Arschbombe des Tages! ${n} auf einen Streich.`,
+  wumms: 'Wumms ist voll! Drück C für eine Arschbombe mitten in die Menge.',
   rage: 'Jetzt ist er wütend und ruft Helfer!',
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
   parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',

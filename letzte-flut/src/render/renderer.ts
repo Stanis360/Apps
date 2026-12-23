@@ -1,4 +1,4 @@
-import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, STRONG, TURRET } from '../logic/balance';
+import { BOMB, BOSS, BOUNCE, BUILDS, DAMAGE, FROG, JELLY, MAP, NUT, OBJECTS, PLAYER, PUFFER, PUPPET, type BuildId, type Item, SPLASH, STRONG, TURRET } from '../logic/balance';
 import { GULL } from '../logic/gull';
 import { TREASURE } from '../logic/treasure';
 import { drawRod, drawShoal } from './fishing';
@@ -7,7 +7,7 @@ import { surfing } from '../logic/surf';
 import { TASK } from '../logic/tasks';
 import { boatOf, centerOf, fed, fullHp, isHoned, placeProblem } from '../logic/actions';
 import { clockAt, seaLevel } from '../logic/clock';
-import { bouncing, dashing, depthAt, hop, maxHp } from '../logic/sim';
+import { bouncing, dashing, leaping, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks, type IslandDef } from '../logic/islands';
 import type { Crab, CreatureKind, Game, GameEvent, World } from '../logic/state';
@@ -304,6 +304,15 @@ export class Renderer {
         for (const r of [1.6, 3, 4.6]) this.rings.push({ x: e.x, y: e.y, r, life: 0.55, max: 0.55, color: '255,90,60' });
         this.labels.push({ x: e.x, y: e.y - 2.6, text: 'GRRR!', life: 1.4, color: '#ff8a66', size: 1.9 });
         this.burst(e.x, e.y - 1.2, ['#ffffff', '#ffd9c2', '#ff8a66'], 40, 2.6);
+      } else if (e.type === 'leap') {
+        this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.9)', '#ffd66e'], 18, 1.4);
+      } else if (e.type === 'splash') {
+        this.shake = 0.65; this.freeze = Math.max(this.freeze, 0.09);
+        for (const [r, life] of [[SPLASH.radius, 0.45], [SPLASH.radius * 0.7, 0.34], [SPLASH.radius * 0.35, 0.24]]) this.rings.push({ x: e.x, y: e.y, r, life, max: life, color: e.wet ? '190,245,255' : '255,226,150' });
+        this.burst(e.x, e.y, e.wet ? ['#ffffff', '#bff0ea', '#6fd0dc'] : ['#f3e2b8', '#cdb98a', '#a68f6a', '#ffffff'], 70, 3.8);
+        this.labels.push({ x: e.x, y: e.y - 1.9, text: 'ARSCHBOMBE!', life: 1.2, color: '#ffd66e', size: 1.7 });
+        this.blasts.push({ x: e.x, y: e.y, until: performance.now() + 380, color: '255,220,140' });
+        if (!e.wet) this.scorch.push({ x: e.x, y: e.y, life: 3 });
       } else if (e.type === 'pop') {
         this.shake = Math.max(this.shake, 0.3); this.freeze = Math.max(this.freeze, 0.05);
         this.rings.push({ x: e.x, y: e.y, r: PUPPET.radius, life: 0.36, max: 0.36, color: '255,240,190' }, { x: e.x, y: e.y, r: PUPPET.radius * 0.6, life: 0.24, max: 0.24, color: '255,255,255' });
@@ -814,7 +823,10 @@ export class Renderer {
     const since = time - p.swingAt, target = g.crabs.some((k) => Math.hypot(k.x - p.x, k.y - p.y) < 3);
     const best = g.tools.includes('glass') ? 'glass' : g.tools.includes('spear') ? 'spear' : null;
     const tool = time - g.slungAt < 0.35 ? 'sling' : best && (target || !g.tools.includes('axe')) ? best : g.tools.includes('pick') && this.facesRock(g) ? 'pick' : g.tools.includes('axe') ? 'axe' : g.tools.includes('pick') ? 'pick' : null;
-    const roll = dashing(g), hopAt = (time - (p.bounceAt ?? -9)) / BOUNCE.seconds, air = hopAt < 1 ? Math.sin(Math.max(0.02, hopAt) * Math.PI) * 1.5 : 0;
+    const roll = dashing(g), hopAt = (time - (p.bounceAt ?? -9)) / BOUNCE.seconds, leapAt = leaping(g) ? (time - p.leapAt!) / SPLASH.seconds : -1,
+      // Die Arschbombe steigt langsam und fällt schnell.
+      air = leapAt >= 0 ? Math.max(0.02, Math.sin(Math.pow(leapAt, 1.35) * Math.PI)) * 3.2 : hopAt < 1 ? Math.sin(Math.max(0.02, hopAt) * Math.PI) * 1.5 : 0;
+    if (leapAt >= 0) { const r = SPLASH.radius * u, beat = 0.35 + leapAt * 0.5; c.fillStyle = `rgba(255,190,80,${0.1 + leapAt * 0.12})`; c.strokeStyle = `rgba(255,214,110,${beat})`; c.lineWidth = u * 0.08; c.beginPath(); c.ellipse(X(p.x), Y(p.y + 0.1), r, r * 0.92, 0, 0, 7); c.fill(); c.stroke(); }
     if (air > 0) casts.push((q, k) => { q.beginPath(); q.ellipse(X(p.x) * k, Y(p.y + 0.2) * k, u * 0.3 * k, u * 0.13 * k, 0, 0, 7); q.fill(); });
     if (roll && !this.calm) this.ghosts.push({ x: p.x, y: p.y, facing: p.dashTo, life: 0.2 });
     const trailLife = 1.5;
@@ -840,7 +852,7 @@ export class Renderer {
         c.restore();
       }]);
     } else list.push([p.y + (air > 0 ? 1.5 : 0), () => drawPlayer(c, X(p.x), Y(p.y + 0.2 - air), u, {
-      ...(air > 0 && { roll: Math.min(1, hopAt) }),
+      ...(leapAt >= 0 ? { roll: Math.min(1, leapAt * 2.2) % 1, tuck: true } : air > 0 && { roll: Math.min(1, hopAt) }),
       ...(roll && { roll: (time - p.dashAt) / PLAYER.dashSeconds }),
       facing: g.line ? Math.atan2(g.line.y - p.y, g.line.x - p.x) : p.facing, walk: time, moving: p.moving, swing: since < PLAYER.swingSeconds ? since / PLAYER.swingSeconds : -1,
       hat: this.look.hat, wear: this.look.wear, tool: g.line ? null : tool, fine: !!tool && isHoned(g, tool), fire: this.look.fire, weak: p.health < 25, hurt: time - p.hurtAt < 0.12, depth: depthAt(g, w, p.x, p.y),

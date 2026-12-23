@@ -16,6 +16,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |
 | R | Kokoskanone (Bauplan vom ersten Boss) |
 | G | Gummi-Urlauber aufstellen |
+| C | Arschbombe, sobald der Balken „Wumms“ voll ist |
 | B | Surfbrett bauen, danach im tiefen Wasser surfen |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, am Ufer angeln, Boot beladen, reparieren, ablegen |
@@ -34,6 +35,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kein Leerlauf:** Mit N läuft der Rest des Tages im Zeitraffer. Sind nachts alle Angreifer besiegt, kommt der Morgen von selbst früher. Vorgespulte Zeit zählt nicht als Spielzeit.
 - **Boot:** Rumpf, Mast, Segel. Für Mast und Segel braucht man Wrackteile, die nach jeder Nacht am Ufer liegen. Deshalb gelingt die Flucht frühestens am letzten Tag.
 - **Krabben** greifen dich und das Boot an. Ein zerbissenes Boot hat ein Leck und muss mit 10 Holz geflickt werden.
+- **Arschbombe:** Treffer, Siege und knappes Ausweichen füllen den Balken „Wumms“. Voll geladen springt man mit C in die Luft, ist dabei unverwundbar und wirft bei der Landung alle ringsum weg.
 - **Kampf:** Jeder dritte Treffer in schneller Folge ist ein starker Rundumschlag. Die Ausweichrolle hat eine kurze Pause (Balken „Rolle“).
 - **Knapp ausweichen:** Wer erst im letzten Moment rollt, bekommt kurz Zeitlupe, und der nächste Schlag trifft doppelt (`PLAYER.sharp…`).
 - **Souvenirs:** Nach jeder Nacht wählt man eines von dreien, etwa Flipflops (schneller) oder Seeigel-Deko (Mauern stechen). Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. Regeln: `src/logic/perks.ts`, Texte: `src/texts/souvenirs.ts`.
@@ -108,7 +110,7 @@ Neun kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jede
 
 ## Erfolge und Aussehen
 
-- 33 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
+- 34 Erfolge in vier Stufen, zu sehen im Menü. Sie zählen in Story und Endlos-Urlaub und bleiben für immer.
 - 17 davon schalten ein neues Aussehen für Hut, Kleidung, Segel oder Feuer frei. Es ändert nie die Stärke.
 - Alles „Ohne“ (kein Treffer, kein Leck, kein Werkzeug) wird im Spielstand mitgezählt, siehe `Log` in `state.ts`. Regeln: `src/logic/achievements.ts`, Texte: `src/texts/erfolge.ts`.
 - Jeder schwere Erfolg hat einen Test, in dem der automatische Spieler ihn wirklich holt.

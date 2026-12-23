@@ -94,6 +94,8 @@ export const OBJECTS: Record<ObjectKind, { hits: number; tool?: ToolId; toolHits
 };
 export const BERRY_REGROW = 100;
 
+/** Arschbombe: Der Wumms füllt sich beim Treffen, Ausweichen und Besiegen. Voll geladen springt man in die Menge. */
+export const SPLASH = { perDamage: 1 / 380, perKill: 0.035, perDodge: 0.12, seconds: 0.62, radius: 3.1, damage: 52, boss: 75, throwSeconds: 0.32 };
 /** Grillteller: am Feuer aus Fleisch und Beeren. Er sättigt und macht eine Weile stark und flink. */
 export const DISH = { meat: 1, berry: 2, hunger: 60, health: 22, seconds: 80, damage: 1.25, speed: 1.1 };
 export const FOOD = {

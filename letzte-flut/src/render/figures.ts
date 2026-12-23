@@ -14,7 +14,9 @@ export interface PlayerPose { facing: number; walk: number; moving: boolean; swi
   /** Kaum noch Leben: große Augen und Schweißtropfen. */
   weak?: boolean;
   /** Ausweichrolle von 0 bis 1, sonst fehlt der Wert. */
-  roll?: number }
+  roll?: number;
+  /** Zur Kugel gemacht wie bei einer Arschbombe. */
+  tuck?: boolean }
 
 /** Kopfbedeckung mit Mitte bei x. */
 function drawHat(c: Ctx, x: number, fx: number, back: boolean, hat: Look['hat'], band?: string) {
@@ -74,6 +76,7 @@ export function drawPlayer(c: Ctx, x: number, y: number, unit: number, p: Player
   const k = unit / U;
   if (p.depth < 0.35) blob(c, x + 2 * k, y + 2 * k, 11 * k, 5 * k);
   inked(c, x, y, unit, 1.9, (q) => {
+    if (p.tuck) { q.translate(0, -14 * k); q.scale(1.12, 0.86); q.translate(0, 14 * k); }
     if (p.roll !== undefined) {
       // Ein Purzelbaum um die Körpermitte.
       q.translate(0, -14 * k);

@@ -84,6 +84,8 @@ export interface Game {
     sharp?: number; sharpDash?: number; /** Rolle, aus der schon zugestoßen wurde. */ lunged?: number;
     /** Bis dahin wirkt der Grillteller. */
     fed?: number;
+    /** Wumms von 0 bis 1 und der Absprung zur letzten Arschbombe. */
+    wumms?: number; leapAt?: number;
     /** Fahrt auf dem Surfbrett, Felder je Sekunde. */
     glide?: { x: number; y: number } };
   /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
@@ -144,6 +146,8 @@ export interface Game {
   dodges?: number;
   /** Meiste Angreifer, die eine einzige Knallnuss getroffen hat. */
   bestNut?: number;
+  /** Meiste Angreifer, die eine Arschbombe getroffen hat. */
+  bestSplash?: number;
   /** Meiste Angreifer, die ein zurückgeschlagener Kugelfisch erwischt hat. */
   bestPuff?: number;
   drops: { id: number; x: number; y: number; item: Item }[];
@@ -176,6 +180,7 @@ export type GameEvent =
   | { type: 'photo'; sight: SightId; count: number; all: boolean; x: number; y: number }
   | { type: 'puff'; x: number; y: number; what: 'swell' | 'back' | 'burst' }
   | { type: 'flotsam'; x: number; y: number } | { type: 'shark'; x: number; y: number; what: 'comes' | 'bite' }
+  | { type: 'leap' } | { type: 'splash'; x: number; y: number; hits: number; wet: boolean }
   | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }

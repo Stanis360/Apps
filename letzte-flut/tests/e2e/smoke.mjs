@@ -209,6 +209,11 @@ try {
   await page.keyboard.down('d'); await page.keyboard.press('Shift'); await page.waitForTimeout(80);
   check(await S(() => window.spiel.game.player.dashAt > 0), 'Umschalt rollt zur Seite');
   await page.keyboard.up('d');
+  await S(() => { window.spiel.game.player.wumms = 1; });
+  await page.waitForSelector('text=Taste C!');
+  await page.keyboard.down('c'); await page.waitForTimeout(150); await page.keyboard.up('c');
+  await page.waitForFunction(() => window.spiel.game.bestSplash !== undefined && window.spiel.game.player.wumms === 0, null, { timeout: 8000 });
+  check(true, 'C springt mit vollem Wumms zur Arschbombe');
   await S(() => { const g = window.spiel.game, d = window.spiel.world.island.def; g.time = d.daySeconds + d.nightSeconds - 0.2; g.spawned = 99; g.bossCame = true; });
   await page.waitForSelector('#wahl:not([hidden])');
   check((await page.locator('.karten button').count()) === 3 && (await S(() => window.spiel.mode)) === 'choice', 'Am Morgen stehen drei Souvenirs zur Wahl, und das Spiel wartet');
@@ -372,7 +377,7 @@ try {
   await page.click('text=Zurück');
   // Erfolge und Aussehen.
   await page.click('text=/^Erfolge \\(/');
-  check((await page.locator('.erfolge li').count()) === 33 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
+  check((await page.locator('.erfolge li').count()) === 34 && (await page.locator('.erfolge li.fertig').count()) >= 3, 'Die Liste der Erfolge');
   await shot('23-erfolge');
   await page.click('text=Zurück');
   await page.click('text=Aussehen');
