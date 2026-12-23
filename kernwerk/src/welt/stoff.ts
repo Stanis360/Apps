@@ -129,7 +129,7 @@ export function teilestoff(w: Umwelt, geist = false, natur = false, glatt = fals
           vec3 hoch = normalize(vPlanet); float auf = dot(normalize(vDreh * vObjN), normalize((viewMatrix * vec4(uLage * hoch, 0.)).xyz)), h0 = length(vPlanet) - ${f(RADIUS)};
           vec2 q = vObj.xz + vec2(.37, .81); float n = texture2D(tWolk, q * .23).r * .6 + texture2D(tWolk, q * 1.1).g * .45, weich = min(.22, .05 + length(fwidth(q)) * 1.6);
           diffuseColor.rgb *= mix(vec3(1.), mix(uBelag * .8, vec3(.62), .5), (1. - smoothstep(.02, .42, h0 + n * .16)) * .5);
-          belag = smoothstep(.55, .9, auf) * smoothstep(.79 - uBelegt * .3 - weich, .79 - uBelegt * .3 + weich, n) * step(.12, vMat.x) * step(vMat.w, 1.5) * uBelegt * smoothstep(.16, .3, h0);
+          belag = smoothstep(.55, .9, auf) * smoothstep(.79 - uBelegt * .3 - weich, .79 - uBelegt * .3 + weich, n) * smoothstep(.13, .2, vMat.x) * (1. - .55 * vMat.y) * step(vMat.w, 1.5) * uBelegt * smoothstep(.16, .3, h0) * mix(.3, 1., smoothstep(.02, .2, dot(diffuseColor.rgb, vec3(.33))));
           diffuseColor.rgb = mix(diffuseColor.rgb, uBelag, belag * .85);
         }`}
       ${geist ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vDaten.y > .5 ? vec3(.25, 1., .5) : vec3(1., .18, .1), .62); diffuseColor.a = .62;' : ''}

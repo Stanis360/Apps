@@ -57,12 +57,12 @@ void main(){
     c = mix(c, c * c * (3. - 2. * c), .3 * smoothstep(.04, .3, l)); c = mix(vec3(l), c, 1.14); c *= mix(vec3(.965, .985, 1.045), vec3(1.02, 1.004, .975), smoothstep(.1, .8, l)); }
   if (uStil == 1) {
     c += texture2D(tSchein, vUv).rgb * uSchein * .5;
-    float l = max(c.r, max(c.g, c.b)), st = floor(l * 5. + .5) / 5.; c *= mix(1., st / max(l, .001), .75); float g = dot(c, vec3(.3, .59, .11)); c = clamp(mix(vec3(g), c, 1.45), 0., 1.);
+    float l = max(c.r, max(c.g, c.b)), st = floor(l * 5. + .5) / 5.; c *= mix(1., st / max(l, .001), .75 * smoothstep(.1, .3, l)); float g = dot(c, vec3(.3, .59, .11)); c = clamp(mix(vec3(g), c, 1.45), 0., 1.);
     c = mix(c, vec3(.09, .06, .11), kante(vUv, 1.05) * .8);
   }
   if (uStil == 2) {
     float l = dot(c, vec3(.3, .59, .11)), k = max(kante(vUv, 1.2), kante(vUv, .6) * .5); vec2 r = gl_FragCoord.xy / 28.; float papier = max(step(.965, fract(r.x)), step(.965, fract(r.y))) * .045;
-    c = mix(vec3(.035, .13, .3), vec3(.13, .34, .6), l * .85) + papier; c = mix(c, vec3(.93, .97, 1.), k * .95 + himmel * step(.75, l) * .8);
+    c = mix(vec3(.035, .13, .3), vec3(.13, .34, .6), l * .85) + papier; c = mix(c, vec3(.93, .97, 1.), k * .95 + himmel * smoothstep(.66, .86, l) * .4);
   }
   vec2 v = vUv - .5; c *= 1. - dot(v, v) * (uStil == 0 ? .3 : .22);
   c += (fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))) - .5) / 255.;

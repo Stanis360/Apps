@@ -46,7 +46,7 @@ const TON: Record<Quelle[0], [Color, number, boolean]> = {
 /** Wie dunkel Wolkenschatten sind. */
 const WOLKIG: Record<Fabrik['id'], number> = { eis: 0.5, lava: 0.35, wueste: 0.4, salz: 0.45, pilz: 0.6, kristall: 0.4, sturm: 0.55, ruinen: 0.5 };
 /** Restlicht in der Nacht: Auf dunklem Boden braucht es mehr, damit man noch bauen kann. */
-const NACHTHELL: Partial<Record<Fabrik['id'], number>> = { lava: 1.5, sturm: 1.6, ruinen: 1.1, pilz: 1.1, wueste: 0.8 };
+const NACHTHELL: Partial<Record<Fabrik['id'], number>> = { lava: 1.5, sturm: 2.6, ruinen: 1.1, pilz: 1.1, wueste: 0.8 };
 const WARM = new Color('#ffdcae');
 const SEKTOREN = 30, REIHEN = 3, WEISSBLAU = new Color('#dff2ff'), SCHWEIF = new Color('#6ab4ff');
 const MASTHOEHE = (g: Gebaeude) => (g.typ === 'grossmast' ? 2.3 : g.typ === 'umspannwerk' ? 1.9 : 1.42);
@@ -234,7 +234,7 @@ export class Ansicht {
     const anders = stand !== this.stand;
     if (anders) { this.stand = stand; this.neuerStand(); }
     this.legeNatur(stand);
-    const auge = v.copy(k.kam.position).normalize().clone(), hoch = k.kam.position.length(), rand = RADIUS / hoch, fein = k.d < 46 - Math.min(18, f.gebaeude.length / 30) && this.buehne.guete !== 'niedrig' || k.d < 22;
+    const auge = v.copy(k.kam.position).normalize().clone(), hoch = k.kam.position.length(), rand = RADIUS / hoch, fein = k.d < 46 - Math.min(18, f.gebaeude.length / 30) && this.buehne.guete !== 'niedrig' || k.d < 22, feinBis = (k.d + 26 - Math.min(22, f.gebaeude.length / 25)) ** 2;
     const horizont = Math.cos(Math.acos(klemme(rand)) + 0.09);
     for (const g of f.gebaeude) {
       const m = this.merker.get(g)!;
@@ -242,7 +242,8 @@ export class Ansicht {
       kugel.center.copy(m.ort); kugel.radius = 3.6;
       if (g.flug) this.fliegeDrohne(g, m);
       if (!sicht.intersectsSphere(kugel)) continue;
-      this.stelleGebaeude(g, m, dt, fein, b);
+      // In großen Fabriken reicht hinten die einfache Form.
+      this.stelleGebaeude(g, m, dt, fein && m.ort.distanceToSquared(k.kam.position) < feinBis, b);
     }
     if (this.landung > 0 && (this.landung -= dt) <= 0) {
       this.landung = 0;
