@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "GMG",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "M": {
+      "item": "sturmzucht:mast_mk1"
+    },
+    "B": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "result": {
+    "id": "sturmzucht:mast_mk2",
+    "count": 1
+  }
+}

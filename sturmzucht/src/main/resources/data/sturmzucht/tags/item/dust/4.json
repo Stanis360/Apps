@@ -1,0 +1,14 @@
+{
+  "values": [
+    "#c:gems/diamond",
+    "#c:gems/emerald",
+    {
+      "id": "#c:dusts/diamond",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/emerald",
+      "required": false
+    }
+  ]
+}
