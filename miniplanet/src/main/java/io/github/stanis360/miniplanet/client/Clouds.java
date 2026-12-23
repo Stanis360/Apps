@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.Util;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,22 +19,24 @@ final class Clouds {
     private record Mesh(float[] corners, Direction[] sides) {}
 
     private static final Map<Integer, Mesh> BY_RADIUS = new HashMap<>();
+    private static final long COVERED_FOR = 1500;
     private static final double COVER = 0.64;
 
-    /** Anker, deren Planet gerade in einer Schale steckt, mit der Spielzeit der letzten Zeichnung. */
+    /** Anker, deren Planet gerade in einer Schale steckt, mit der Uhrzeit der letzten Zeichnung in Millisekunden. */
     private static final Map<BlockPos, Long> COVERED = new HashMap<>();
 
     private Clouds() {}
 
     /** Unter einer Schale ist kein Platz für Wolken, sie würden durch die Platten stoßen. */
-    static void cover(BlockPos anchor, long time) {
-        COVERED.values().removeIf(seen -> Math.abs(time - seen) > 5);
+    static void cover(BlockPos anchor) {
+        long time = Util.getMillis();
+        COVERED.values().removeIf(seen -> time - seen > COVERED_FOR);
         COVERED.put(anchor.immutable(), time);
     }
 
-    static boolean isCovered(BlockPos anchor, long time) {
+    static boolean isCovered(BlockPos anchor) {
         Long seen = COVERED.get(anchor);
-        return seen != null && Math.abs(time - seen) <= 5;
+        return seen != null && Util.getMillis() - seen <= COVERED_FOR;
     }
 
     static void draw(PoseStack pose, MultiBufferSource buffers, int planetRadius, int rgb, float alpha) {

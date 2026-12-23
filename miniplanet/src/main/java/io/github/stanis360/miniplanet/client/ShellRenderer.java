@@ -43,7 +43,7 @@ final class ShellRenderer implements BlockEntityRenderer<ShellBlockEntity> {
                 || !(shell.getLevel().getBlockEntity(anchorPos) instanceof AnchorBlockEntity anchor)) {
             return;
         }
-        Clouds.cover(anchorPos, shell.getLevel().getGameTime());
+        Clouds.cover(anchorPos);
         BlockPos offset = anchorPos.above(PlanetConfig.PLANET_HEIGHT.get()).subtract(shell.getBlockPos());
         float radius = anchor.radius() + GAP;
         boolean hot = shell.status() == ShellBlockEntity.Status.OVERHEATED;

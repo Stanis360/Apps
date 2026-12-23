@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import io.github.stanis360.miniplanet.block.StarBlockEntity;
 import io.github.stanis360.miniplanet.item.PlanetData;
 import java.util.List;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.phys.AABB;
@@ -35,7 +36,7 @@ final class StarRenderer implements BlockEntityRenderer<StarBlockEntity> {
         pose.translate(0.5, HEIGHT, 0.5);
         pose.pushPose();
         pose.mulPose(Axis.YP.rotationDegrees((float) (time * 0.25 % 360)));
-        VoxelBall.draw(pose, buffers, Landscapes.sun(), size, null, 1, fire(lit));
+        VoxelBall.draw(pose, buffers, Landscapes.sun(), size, null, 1, fire(lit), LightTexture.FULL_BRIGHT);
         pose.popPose();
         float pulse = 1 + (float) Math.sin(time * 0.05) * 0.03f;
         Glow.halo(pose, buffers, GlowTypes.HAZE, size, size * 3 * pulse, 0xFF8A2A, 0.6f * lit);
@@ -82,7 +83,7 @@ final class StarRenderer implements BlockEntityRenderer<StarBlockEntity> {
             }
             pose.mulPose(Axis.ZP.rotationDegrees(15));
             pose.mulPose(Axis.YP.rotationDegrees((float) (time * 1.2 % 360)));
-            VoxelBall.draw(pose, buffers, Landscapes.planet(climate), size, light, climate == Landscapes.Climate.LAVA ? 0.45f : 0.25f, 0xFFFFFF);
+            VoxelBall.draw(pose, buffers, Landscapes.planet(climate), size, light, climate == Landscapes.Climate.LAVA ? 0.45f : 0.25f, 0xFFFFFF, LightTexture.FULL_BRIGHT);
             pose.popPose();
         }
     }

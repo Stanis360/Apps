@@ -2,6 +2,7 @@ package io.github.stanis360.miniplanet.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Block;
@@ -52,7 +53,7 @@ final class NovaEffect {
             pose.pushPose();
             pose.translate(at.x, at.y - 6 * progress * progress, at.z);
             pose.mulPose(new Quaternionf().rotateAxis(i + progress * (3 + i % 5), 0.6f, 0.8f, 0));
-            VoxelBall.cube(pose, buffers, DEBRIS[i % DEBRIS.length], (0.35f + i % 4 * 0.2f) * Math.min(1, fade * 2), VoxelBall.DAYLIGHT, 0.6f, 1);
+            VoxelBall.cube(pose, buffers, DEBRIS[i % DEBRIS.length], (0.35f + i % 4 * 0.2f) * Math.min(1, fade * 2), VoxelBall.DAYLIGHT, 0.6f, 1, LightTexture.FULL_BRIGHT);
             pose.popPose();
         }
         for (int i = 0; i < NEBULA.length; i++) {

@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Locale;
 import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -74,7 +75,7 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
     private static void spinning(PoseStack pose, MultiBufferSource buffers, VoxelBall.Mesh mesh, float size) {
         pose.pushPose();
         pose.mulPose(Axis.YP.rotation((float) angle(24, 0)));
-        VoxelBall.draw(pose, buffers, mesh, size, STAGE_LIGHT, 0.35f, 0xFFFFFF);
+        VoxelBall.draw(pose, buffers, mesh, size, STAGE_LIGHT, 0.35f, 0xFFFFFF, LightTexture.FULL_BRIGHT);
         pose.popPose();
     }
 
@@ -160,7 +161,7 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
         double lit = star.ignition();
         List<PlanetData> planets = star.planets();
         stage(g, x, y, VIEW_SIZE, 1.1f, (pose, buffers) -> {
-            VoxelBall.draw(pose, buffers, Landscapes.sun(), 2 + 4 * (float) lit, null, 1, StarRenderer.fire((float) lit));
+            VoxelBall.draw(pose, buffers, Landscapes.sun(), 2 + 4 * (float) lit, null, 1, StarRenderer.fire((float) lit), LightTexture.FULL_BRIGHT);
             for (int i = 0; i < planets.size(); i++) {
                 float distance = 9.5f + i * 3.1f;
                 Glow.band(pose, buffers, GlowTypes.HAZE, distance - 0.2f, distance + 0.2f, 0x60FFE2B0, 0x60FFE2B0, false);

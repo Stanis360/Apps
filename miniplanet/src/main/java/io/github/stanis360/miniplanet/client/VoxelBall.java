@@ -33,6 +33,11 @@ final class VoxelBall {
 
     /** Licht von schräg oben für alles, was keine eigene Sonne hat. */
     static final Vector3f DAYLIGHT = new Vector3f(-0.45f, 0.75f, 0.5f).normalize();
+    /**
+     * Tageslicht mit einem Rest Eigenleuchten für die Nacht. Volle Helligkeit hielten Shader für Fackelschein und
+     * färbten Eis und Stein orange.
+     */
+    static final int SKY_LIT = LightTexture.pack(4, 15);
     private static final Map<Direction, float[][]> CORNERS = new EnumMap<>(Direction.class);
 
     static {
@@ -78,7 +83,7 @@ final class VoxelBall {
     }
 
     /** Zeichnet die Kugel mit dem Halbmesser {@code size}. {@code sun} zeigt zum Licht, {@code null} heißt: leuchtet selbst. */
-    static void draw(PoseStack pose, MultiBufferSource buffers, Mesh mesh, float size, Vector3f sun, float ambient, int tint) {
+    static void draw(PoseStack pose, MultiBufferSource buffers, Mesh mesh, float size, Vector3f sun, float ambient, int tint, int light) {
         VertexConsumer out = buffers.getBuffer(GlowTypes.BLOCKS);
         float unit = size / (mesh.radius + 0.5f);
         Vector3f normal = new Vector3f();
@@ -95,19 +100,19 @@ final class VoxelBall {
                 pose.last().normal().transform(normal);
                 shade = ambient + (1 - ambient) * Math.max(0, normal.dot(sun) * 0.9f + 0.1f);
             }
-            face(out, pose.last().pose(), sprite(mesh.blocks[i]), side, x * unit, y * unit, z * unit, unit, shade(tint, shade));
+            face(out, pose.last().pose(), sprite(mesh.blocks[i]), side, x * unit, y * unit, z * unit, unit, shade(tint, shade), light);
         }
     }
 
     /** Einzelner Brocken um den Ursprung. */
-    static void cube(PoseStack pose, MultiBufferSource buffers, Block block, float size, Vector3f sun, float ambient, float light) {
+    static void cube(PoseStack pose, MultiBufferSource buffers, Block block, float size, Vector3f sun, float ambient, float brightness, int light) {
         VertexConsumer out = buffers.getBuffer(GlowTypes.BLOCKS);
         TextureAtlasSprite sprite = sprite(block);
         Vector3f normal = new Vector3f();
         for (Direction side : Direction.values()) {
             pose.last().normal().transform(normal.set(side.getStepX(), side.getStepY(), side.getStepZ()));
-            float shade = ambient + (1 - ambient) * Math.max(0, normal.dot(sun)) * light;
-            face(out, pose.last().pose(), sprite, side, 0, 0, 0, size, shade(0xFFFFFF, shade));
+            float shade = ambient + (1 - ambient) * Math.max(0, normal.dot(sun)) * brightness;
+            face(out, pose.last().pose(), sprite, side, 0, 0, 0, size, shade(0xFFFFFF, shade), light);
         }
     }
 
@@ -123,12 +128,12 @@ final class VoxelBall {
         return Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getParticleIcon(block.defaultBlockState());
     }
 
-    private static void face(VertexConsumer out, Matrix4f matrix, TextureAtlasSprite sprite, Direction side, float x, float y, float z, float size, int color) {
+    private static void face(VertexConsumer out, Matrix4f matrix, TextureAtlasSprite sprite, Direction side, float x, float y, float z, float size, int color, int light) {
         for (float[] c : CORNERS.get(side)) {
             // Die Helligkeit steckt schon in der Farbe, darum zeigen alle Normalen nach oben.
             out.addVertex(matrix, x + c[0] * size, y + c[1] * size, z + c[2] * size).setColor(color)
                     .setUv(sprite.getU(c[3]), sprite.getV(c[4])).setOverlay(OverlayTexture.NO_OVERLAY)
-                    .setLight(LightTexture.FULL_BRIGHT).setNormal(0, 1, 0);
+                    .setLight(light).setNormal(0, 1, 0);
         }
     }
 }

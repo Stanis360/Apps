@@ -7,6 +7,7 @@ import io.github.stanis360.miniplanet.block.OrbitBlockEntity;
 import io.github.stanis360.miniplanet.item.MoonItem;
 import io.github.stanis360.miniplanet.item.MoonType;
 import io.github.stanis360.miniplanet.logic.OrbitMath;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.core.BlockPos;
@@ -43,14 +44,14 @@ final class OrbitRenderer implements BlockEntityRenderer<OrbitBlockEntity> {
         pose.translate(offset.getX() + 0.5, offset.getY() + 0.5, offset.getZ() + 0.5);
         for (int i = 0; i < OrbitBlockEntity.MOONS; i++) {
             if (!orbit.moon(i).isEmpty()) {
-                renderMoon(pose, buffers, orbit.moon(i), i, time, daylight);
+                renderMoon(pose, buffers, orbit.moon(i), i, time);
             }
         }
         renderRing(pose, buffers, orbit.items().getStackInSlot(OrbitBlockEntity.RING_SLOT).getCount(), time, daylight);
         pose.popPose();
     }
 
-    private static void renderMoon(PoseStack pose, MultiBufferSource buffers, ItemStack stack, int slot, double time, float daylight) {
+    private static void renderMoon(PoseStack pose, MultiBufferSource buffers, ItemStack stack, int slot, double time) {
         MoonType type = OrbitBlockEntity.type(stack);
         int level = MoonItem.data(stack).level();
         pose.pushPose();
@@ -60,7 +61,7 @@ final class OrbitRenderer implements BlockEntityRenderer<OrbitBlockEntity> {
         float size = 1.1f + 0.28f * level;
         Glow.halo(pose, buffers, GlowTypes.HAZE, size, size * 1.7f, GLOW[type.ordinal()], 0.45f);
         pose.mulPose(Axis.YP.rotationDegrees((float) (time * 0.8 % 360)));
-        VoxelBall.draw(pose, buffers, Landscapes.moon(type), size, VoxelBall.DAYLIGHT, type == MoonType.EMBER ? 0.6f : 0.45f, type == MoonType.EMBER ? 0xFFFFFF : VoxelBall.shade(0xFFFFFF, daylight));
+        VoxelBall.draw(pose, buffers, Landscapes.moon(type), size, VoxelBall.DAYLIGHT, type == MoonType.EMBER ? 0.6f : 0.55f, 0xFFFFFF, type == MoonType.EMBER ? LightTexture.FULL_BRIGHT : VoxelBall.SKY_LIT);
         pose.popPose();
     }
 
@@ -93,7 +94,7 @@ final class OrbitRenderer implements BlockEntityRenderer<OrbitBlockEntity> {
             pose.translate(Math.cos(angle) * r, ((hash >>> 8 & 255) / 255.0 - 0.5) * 0.35, Math.sin(angle) * r);
             pose.last().pose().transformPosition(place.zero()).sub(center);
             pose.mulPose(new Quaternionf().rotateAxis((float) (hash % 360 + time * 0.02 * (hash >> 5 & 3)), 0.6f, 0.8f, 0));
-            VoxelBall.cube(pose, buffers, ASTEROIDS[Math.floorMod(hash >> 10, ASTEROIDS.length)], size, VoxelBall.DAYLIGHT, 0.4f * daylight, planetShadow(place) * daylight);
+            VoxelBall.cube(pose, buffers, ASTEROIDS[Math.floorMod(hash >> 10, ASTEROIDS.length)], size, VoxelBall.DAYLIGHT, 0.5f, planetShadow(place), VoxelBall.SKY_LIT);
             pose.popPose();
         }
         pose.popPose();
