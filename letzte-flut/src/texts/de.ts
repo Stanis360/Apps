@@ -90,6 +90,7 @@ export const TEXT = {
     trader: 'Schildkröte Herta öffnet ihren Souvenirstand am Ufer. Sie bleibt bis zur Flut.',
   },
   treasure: { map: 'Flaschenpost mit Schatzkarte! Folge dem Pfeil zum roten Kreuz und grab mit Linksklick.', found: 'Der Schatz! Aber erst musst du an den Krabben vorbei.', open: 'Schatz gehoben! Material, drei Knallnüsse und ein Souvenir.' },
+  rage: 'Jetzt ist er wütend und ruft Helfer!',
   goldGone: 'Die Goldkrabbe hat sich vergraben.', goldCaught: 'Goldkrabbe gefangen! Sie hatte die Taschen voll.',
   parcel: 'Im Paket: Holz, Steine, Fasern und Fleisch. Die Rechnung kommt per Post.',
   hermits: 'Neu dabei: Einsiedlerkrebse. Ihr Haus fängt Schläge von vorn ab. Der dritte Treffer in Folge knackt es.',

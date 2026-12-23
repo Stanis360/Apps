@@ -121,6 +121,7 @@ export class Sound {
           if (e.what === 'dig') { this.puff(480, 0.16, 0.6, 1.5); this.tone(120, 70, 0.1, 'triangle', 0.3); }
           else (e.what === 'map' ? [587, 698, 880] : e.what === 'found' ? [196, 233, 277, 392] : [523, 659, 784, 1047, 1319]).forEach((f, i) => this.tone(f, f, 0.22, 'triangle', 0.22, i * 0.1));
           break;
+        case 'rage': this.tone(90, 260, 0.5, 'sawtooth', 0.28); this.tone(135, 320, 0.6, 'square', 0.1, 0.1); this.puff(500, 0.6, 0.6); break;
         case 'pop': this.puff(3000, 0.12, 0.9); this.tone(900, 90, 0.3, 'square', 0.16); this.puff(700, 0.5, 0.5); break;
         case 'bounce': this.tone(170, 620, 0.22, 'sine', e.who === 'player' ? 0.5 : 0.25); break;
         case 'zap': this.tone(1400, 180, 0.16, 'sawtooth', 0.14); this.puff(5200, 0.16, 0.3); break;

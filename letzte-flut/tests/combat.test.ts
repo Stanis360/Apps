@@ -194,3 +194,27 @@ test('Knapp ausgewichen: kein Schaden, und der nächste Schlag trifft doppelt', 
     expect(500 - game.crabs[0].hp).toBe(DAMAGE.fist * factor);
   }
 });
+
+test('Der erste Schlag aus der Rolle ist ein weiter Stoß, der zweite wieder normal', () => {
+  g.time = 5; g.tools = ['spear'];
+  const far = 40.5 + DAMAGE.spearReach + 1.1;
+  g.crabs = [beast('crab', far, 40.5)];
+  g.crabs[0].biteAt = 1e9;
+  expect(run(0.05, { ...IDLE, swing: true, aim: 0 }).some((e) => e.type === 'hit')).toBe(false);
+  g.time = 7; g.player.dashAt = g.time - 0.25; g.crabs[0].x = far; g.crabs[0].y = 40.5;
+  expect(run(0.05, { ...IDLE, swing: true, aim: 0 })).toContainEqual(expect.objectContaining({ type: 'swing', lunge: true }));
+  expect(500 - g.crabs[0].hp).toBeCloseTo(DAMAGE.spear * PLAYER.lungeFactor);
+  g.time += 0.15; g.player.swingAt = -9; g.player.combo = 0; g.crabs[0].x = 41.5; g.crabs[0].y = 40.5; g.crabs[0].hp = 500;
+  run(0.05, { ...IDLE, swing: true, aim: 0 });
+  expect(500 - g.crabs[0].hp).toBeCloseTo(DAMAGE.spear);
+});
+
+test('Unter halben Lebenspunkten wird der Boss einmal wütend und ruft Helfer', () => {
+  g.time = ISLANDS[0].daySeconds + 2; g.spawned = 99; g.bossCame = true;
+  g.crabs = [{ ...beast('boss', 47, 40.5), hp: 240, castAt: 1e9 }];
+  g.player.health = 100;
+  const events = run(0.6);
+  expect(events.filter((e) => e.type === 'rage')).toHaveLength(1);
+  expect(g.crabs.filter((c) => c.kind === 'runner').length).toBeGreaterThan(0);
+  expect(g.crabs[0].castAt).toBeLessThan(g.time + 2);
+});

@@ -226,3 +226,4 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 .heft .punkte b { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #5f8a90; }
 .heft .punkte b.an { background: var(--sonne); border-color: var(--sonne); }
 #tafel p.stempel { font-weight: 700; color: var(--sonne); }
+#boss.wut b { background: #ff3d2e; } #boss.wut strong { color: #ffb8a4; }

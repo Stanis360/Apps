@@ -318,6 +318,7 @@ function handle(events: GameEvent[]) {
         break;
       case 'visit': hud.toast(TEXT.visit[e.kind]); break;
       case 'treasure': if (e.what !== 'dig') hud.toast(TEXT.treasure[e.what]); break;
+      case 'rage': hud.toast(TEXT.rage, true); break;
       case 'goldGone': hud.toast(TEXT.goldGone); break;
       case 'goldCaught': hud.toast(TEXT.goldCaught); break;
       case 'parcel': hud.toast(TEXT.parcel); break;

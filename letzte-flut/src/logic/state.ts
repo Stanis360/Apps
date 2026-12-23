@@ -29,7 +29,7 @@ export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'herm
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Volle Lebenspunkte, wenn sie vom Üblichen abweichen. Nur Boss: nächstes Ausholen und wann der laufende Angriff losgeht. */
-  look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number;
+  look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number; rage?: boolean;
   /** Von einem Springpilz weggeschleudert: Richtung und bis wann. */
   flung?: { to: number; until: number };
   /** Stammgast aus der VIP-Nacht: Sonnenbrille, doppelt zäh, lässt Material da. */
@@ -75,7 +75,7 @@ export interface Game {
     /** Letzte Ausweichrolle und ihre Richtung, dazu die laufende Schlagfolge. */
     dashAt: number; dashTo: number; /** Letzter Absprung von einem Springpilz. */ bounceAt?: number; combo: number; lastHit: number;
     /** Knapp ausgewichen: Bis dahin trifft der nächste Schlag doppelt. sharpDash ist die Rolle, die schon gezählt hat. */
-    sharp?: number; sharpDash?: number };
+    sharp?: number; sharpDash?: number; /** Rolle, aus der schon zugestoßen wurde. */ lunged?: number };
   /** Gewählte Souvenirs, und die drei, die gerade zur Wahl stehen. */
   perks: PerkId[];
   offer?: PerkId[];
@@ -145,12 +145,13 @@ export function mapChanged(w: World) {
 }
 
 export type GameEvent =
-  | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'dodge' } | { type: 'riposte'; x: number; y: number } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
+  | { type: 'swing'; finisher: boolean; lunge?: boolean } | { type: 'dash' } | { type: 'dodge' } | { type: 'riposte'; x: number; y: number } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
   | { type: 'gull'; what: 'seen' | 'tame' | 'peck' }
   | { type: 'fish'; what: 'cast' | 'bite' | 'gone' | 'early' | Catch; quick?: boolean; x: number; y: number }
   | { type: 'bounce'; x: number; y: number; who: 'player' | 'crab' } | { type: 'zap'; x: number; y: number }
   | { type: 'treasure'; what: 'map' | 'dig' | 'found' | 'open'; x: number; y: number }
+  | { type: 'rage'; x: number; y: number }
   | { type: 'pop'; x: number; y: number }
   | { type: 'toss' } | { type: 'bang'; x: number; y: number }
   | { type: 'task'; what: 'new' | 'step' | 'late' | 'done' | 'over' }

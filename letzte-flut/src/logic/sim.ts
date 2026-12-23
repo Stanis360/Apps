@@ -134,7 +134,7 @@ function movePlayer(g: Game, w: World, input: Input, dt: number, out: GameEvent[
 }
 
 /** Was ein Schlag gerade treffen würde: Krabben zuerst, dann das nächste Objekt. */
-export function swingTarget(g: Game, wide = false) {
+export function swingTarget(g: Game, wide = false, lunge = false) {
   const p = g.player;
   const spear = g.tools.includes('spear') || g.tools.includes('glass');
   const reach = spear ? DAMAGE.spearReach : REACH;
@@ -142,7 +142,7 @@ export function swingTarget(g: Game, wide = false) {
     const d = Math.hypot(x - p.x, y - p.y);
     return d < max && (d < 0.7 || angleGap(Math.atan2(y - p.y, x - p.x), p.facing) < arc);
   };
-  const crabs = g.crabs.filter((c) => inFront(c.x, c.y, reach + bodyOf(c.kind).radius + (wide ? 0.35 : 0), wide ? 2.4 : has(g, 'fan') ? PERK.arc : 1));
+  const crabs = g.crabs.filter((c) => inFront(c.x, c.y, reach + bodyOf(c.kind).radius + (wide ? 0.35 : 0) + (lunge ? PLAYER.lungeReach : 0), wide ? 2.4 : has(g, 'fan') ? PERK.arc : 1));
   const object = g.objects
     .filter((o) => o.kind !== 'chest' && o.kind !== 'bounce' && (o.kind !== 'berry' || o.readyAt <= g.time) && inFront(o.tx + 0.5, o.ty + 0.5, REACH + 0.2, 0.95))
     .sort((a, b) => Math.hypot(a.tx + 0.5 - p.x, a.ty + 0.5 - p.y) - Math.hypot(b.tx + 0.5 - p.x, b.ty + 0.5 - p.y))[0];
@@ -156,14 +156,17 @@ function swing(g: Game, w: World, out: GameEvent[]) {
   // Wer schnell hintereinander trifft, holt beim dritten Mal weit aus.
   p.combo = g.time - p.lastHit < DAMAGE.comboSeconds ? p.combo : 0;
   const finisher = p.combo === DAMAGE.combo - 1;
-  const { crabs, object } = swingTarget(g, finisher);
-  out.push({ type: 'swing', finisher: finisher && crabs.length > 0 });
+  // Direkt aus der Rolle heraus wird der erste Schlag zum weiten Stoß.
+  const rolled = g.time - p.dashAt < PLAYER.lungeSeconds && p.lunged !== p.dashAt;
+  const { crabs, object } = swingTarget(g, finisher, rolled), lunge = rolled && crabs.length > 0;
+  if (lunge) p.lunged = p.dashAt;
+  out.push({ type: 'swing', finisher: finisher && crabs.length > 0, ...(lunge && { lunge }) });
   if (crabs.length) {
     p.combo = finisher ? 0 : p.combo + 1;
     p.lastHit = g.time;
     const sharp = (p.sharp ?? -1) > g.time;
     if (sharp) { p.sharp = undefined; out.push({ type: 'riposte', x: crabs[0].x, y: crabs[0].y }); }
-    const damage = (sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
+    const damage = Math.max(lunge ? PLAYER.lungeFactor : 1, sharp ? PLAYER.sharpFactor : 1) * (finisher ? DAMAGE.comboFactor : 1) * (has(g, 'gym') ? PERK.melee : 1) * (1 + BONUS.gym * level(g, 'gym')) * (g.tools.includes('glass') ? DAMAGE.glass : g.tools.includes('spear') ? DAMAGE.spear : g.tools.includes('axe') ? DAMAGE.axe : DAMAGE.fist);
     for (const c of crabs) {
       const a = Math.atan2(c.y - p.y, c.x - p.x);
       const push = (c.kind === 'boss' ? 0 : c.kind === 'brute' ? 0.08 : shielded(c, p.x, p.y) ? 0.12 : 0.35) * (finisher ? DAMAGE.comboPush : 1) * (has(g, 'fan') ? PERK.push : 1), { solid, barrier } = tilesOf(g, w);
@@ -353,6 +356,18 @@ function spawnBoss(g: Game, w: World, out: GameEvent[]) {
   }
 }
 
+/** Der Boss verliert die Geduld. Seine Helfer kommen aus dem Boden ringsum. */
+function enrage(g: Game, w: World, c: Crab, out: GameEvent[]) {
+  c.rage = true;
+  c.castAt = Math.min(c.castAt ?? 0, g.time + 1.6);
+  out.push({ type: 'rage', x: c.x, y: c.y });
+  const { solid, barrier } = tilesOf(g, w);
+  for (let i = 0; i < BOSS.helpers; i++) {
+    const a = c.angle + Math.PI + (i - 1) * 0.9, x = c.x + Math.cos(a) * 1.9, y = c.y + Math.sin(a) * 1.9, at = Math.floor(y) * MAP + Math.floor(x);
+    if (!solid.has(at) && !barrier.has(at)) g.crabs.push({ id: g.nextId++, kind: 'runner', x, y, hp: RUNNER.hp, biteAt: g.time + 1, angle: a, hurtAt: -9, leaving: false });
+  }
+}
+
 /** Spezialangriff des Bosses. true, solange er ausholt und deshalb steht. */
 function bossCasts(g: Game, w: World, c: Crab, out: GameEvent[]): boolean {
   const p = g.player, look = c.look ?? w.island.def.look;
@@ -366,7 +381,7 @@ function bossCasts(g: Game, w: World, c: Crab, out: GameEvent[]): boolean {
   if (g.time < c.castEnd) return true;
   c.castEnd = undefined;
   // Verletzt wird er wütend und greift öfter an.
-  c.castAt = g.time + BOSS.castEvery * (c.hp < maxHp(c) / 2 ? 0.65 : 1);
+  c.castAt = g.time + BOSS.castEvery * (c.rage ? BOSS.rageEvery : 1);
   if (look === 'beach') {
     out.push({ type: 'slam', x: c.x, y: c.y });
     if (Math.hypot(p.x - c.x, p.y - c.y) < BOSS.slamRadius) hitPlayer(g, BOSS.slamPlayer, 'crab', out);
@@ -488,6 +503,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
       if (c.guard) {
         if (toPlayer > VISIT.guardSees) { c.angle = Math.atan2(c.y - c.guard.y || 1, c.x - c.guard.x); continue; }
       }
+      if (c.kind === 'boss' && !c.rage && c.hp < maxHp(c) * BOSS.rage) enrage(g, w, c, out);
       if (c.kind === 'boss' && bossCasts(g, w, c, out)) continue;
       const spitAt = c.kind === 'frog' ? spitTarget(g, c, boat) : null;
       const canBite = c.kind !== 'frog' && toPlayer < PLAYER.radius + m.radius + 0.25;
@@ -533,7 +549,7 @@ function moveCrabs(g: Game, w: World, dt: number, out: GameEvent[]) {
     if (warm && !c.leaving && has(g, 'lighter')) damageCrab(g, c, PERK.burn * dt, out, undefined, true);
     if (len > 0) {
       const slow = (warm ? m.fireSlow : 1) * haste;
-      const v = ((c.kind === 'frog' ? FROG.speed * hop(g.time, c.id) : m.speed) * slow * (c.leaving ? 1.6 : 1) * dt) / len;
+      const v = ((c.kind === 'frog' ? FROG.speed * hop(g.time, c.id) : m.speed * (c.rage ? BOSS.rageSpeed : 1)) * slow * (c.leaving ? 1.6 : 1) * dt) / len;
       slide(c, ax * v, ay * v, 0.24, (tx, ty) => solid.has(ty * MAP + tx) || barrier.has(ty * MAP + tx));
       c.angle = Math.atan2(ay, ax);
     }

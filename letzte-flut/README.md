@@ -9,7 +9,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | Taste | Aktion |
 |---|---|
 | WASD / Pfeiltasten | laufen |
-| Umschalt | ausweichen: eine kurze Rolle, dabei unverwundbar |
+| Umschalt | ausweichen: eine kurze Rolle, dabei unverwundbar. Der erste Schlag direkt danach ist ein Stoß mit mehr Reichweite und Schaden |
 | Linksklick halten | schlagen: sammeln und kämpfen (Leertaste zielt selbst) |
 | 1 – 3 | Steinaxt, Spitzhacke, Speer herstellen (auf dem Vulkan auf 3 der Obsidianspeer) |
 | 4 – 9 | Palisade, Tor, Feuer, Boot, Steinmauer, Stachelfalle wählen, dann Linksklick |
@@ -35,7 +35,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Kampf:** Jeder dritte Treffer in schneller Folge ist ein starker Rundumschlag. Die Ausweichrolle hat eine kurze Pause (Balken „Rolle“).
 - **Knapp ausweichen:** Wer erst im letzten Moment rollt, bekommt kurz Zeitlupe, und der nächste Schlag trifft doppelt (`PLAYER.sharp…`).
 - **Souvenirs:** Nach jeder Nacht wählt man eines von dreien, etwa Flipflops (schneller) oder Seeigel-Deko (Mauern stechen). Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. Regeln: `src/logic/perks.ts`, Texte: `src/texts/souvenirs.ts`.
-- **Bosse:** In einer der letzten Nächte jeder Insel kommt ein Boss: Direktor Kneifzange (schlägt im roten Kreis zu), Kapellmeister Quaak (spuckt in alle Richtungen), Sicherheitschef Glut (ruft Lavabrocken). Er lässt Material, Fleisch und ein weiteres Souvenir da, der erste auch den Bauplan der Kokoskanone. Wer ihn nicht besiegt, kann trotzdem entkommen.
+- **Bosse:** In einer der letzten Nächte jeder Insel kommt ein Boss: Direktor Kneifzange (schlägt im roten Kreis zu), Kapellmeister Quaak (spuckt in alle Richtungen), Sicherheitschef Glut (ruft Lavabrocken). Er lässt Material, Fleisch und ein weiteres Souvenir da, der erste auch den Bauplan der Kokoskanone. Unter halben Lebenspunkten wird er wütend, schneller und ruft Flitzkrabben. Wer ihn nicht besiegt, kann trotzdem entkommen.
 - **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
 - **Verstärken:** V macht das nächste Bauwerk einmalig besser: Palisade, Tor und Mauer halten etwa doppelt so viel aus, Feuer reicht weiter, Falle sticht stärker, Kanone schießt schneller. Zahlen: `UPGRADE` in `src/logic/balance.ts`.
 - **Knallnüsse:** fallen aus manchen Palmen (auf der Pilzinsel aus schlanken Pilzen). Sie fliegen über Mauern, treffen alle Angreifer im Umkreis, knacken Häuser und werfen sie zurück. Dem Spieler und Bauten tun sie nichts.

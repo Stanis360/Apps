@@ -224,6 +224,7 @@ export class Hud {
     $('rolle').style.width = `${Math.max(0, wait) * 100}%`;
     const boss = g.crabs.find((q) => q.kind === 'boss');
     $('boss').hidden = !boss;
+    $('boss').className = boss?.rage ? 'wut' : '';
     if (boss) { $('boss-name').textContent = BOSS_TEXT[LOOKS.indexOf(boss.look ?? w.island.def.look)]; $('boss-leben').style.width = `${(boss.hp / boss.max!) * 100}%`; }
     const perks = g.perks.join();
     if ($('souvenirs').dataset.now !== perks) {

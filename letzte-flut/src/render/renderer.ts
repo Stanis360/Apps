@@ -58,7 +58,7 @@ export class Renderer {
   /** Druckwellen und Rollstaub: wachsen und verblassen. */
   private rings: { x: number; y: number; r: number; life: number; max: number; color: string; soft?: boolean }[] = [];
   /** Bogen des letzten Schlags. */
-  private slash: { at: number; angle: number; reach: number; wide: boolean } | null = null;
+  private slash: { at: number; angle: number; reach: number; wide: boolean; lunge?: boolean } | null = null;
   private ghosts: { x: number; y: number; facing: number; life: number }[] = [];
   /** So lange steht das Bild nach einem starken Treffer still. main.ts zieht es ab. */
   freeze = 0;
@@ -245,7 +245,8 @@ export class Renderer {
     for (const e of events) {
       if (e.type === 'swing') {
         const best = g.tools.includes('glass') || g.tools.includes('spear');
-        this.slash = { at: performance.now(), angle: g.player.facing, reach: best ? DAMAGE.spearReach : 1.5, wide: e.finisher };
+        this.slash = { at: performance.now(), angle: g.player.facing, reach: best ? DAMAGE.spearReach : 1.5, wide: e.finisher && !e.lunge, lunge: e.lunge };
+        if (e.lunge) { this.freeze = Math.max(this.freeze, 0.05); this.shake = Math.max(this.shake, 0.12); }
         if (e.finisher) { this.freeze = 0.06; this.shake = Math.max(this.shake, 0.14); this.rings.push({ x: g.player.x, y: g.player.y, r: 2.6, life: 0.28, max: 0.28, color: '255,236,170' }); }
       } else if (e.type === 'dash') this.burst(g.player.x, g.player.y + 0.2, ['rgba(240,226,190,.8)', 'rgba(214,198,160,.8)'], 9, 0.9);
       else if (e.type === 'dodge') {
@@ -269,6 +270,11 @@ export class Renderer {
         if (e.what === 'dig') this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ecd9b0'], 14, 1.6);
         else if (e.what === 'found') { this.shake = 0.3; this.burst(e.x, e.y, ['#a98557', '#7b5c3b', '#ffd66e'], 36, 2.6); this.rings.push({ x: e.x, y: e.y, r: 2.6, life: 0.4, max: 0.4, color: '255,214,110' }); }
         else if (e.what === 'open') this.burst(e.x, e.y - 0.3, ['#ffd66e', '#fff3c9', '#ffb02e'], 50, 3);
+      } else if (e.type === 'rage') {
+        this.shake = 0.6; this.freeze = Math.max(this.freeze, 0.12);
+        for (const r of [1.6, 3, 4.6]) this.rings.push({ x: e.x, y: e.y, r, life: 0.55, max: 0.55, color: '255,90,60' });
+        this.labels.push({ x: e.x, y: e.y - 2.6, text: 'GRRR!', life: 1.4, color: '#ff8a66', size: 1.9 });
+        this.burst(e.x, e.y - 1.2, ['#ffffff', '#ffd9c2', '#ff8a66'], 40, 2.6);
       } else if (e.type === 'pop') {
         this.shake = Math.max(this.shake, 0.3); this.freeze = Math.max(this.freeze, 0.05);
         this.rings.push({ x: e.x, y: e.y, r: PUPPET.radius, life: 0.36, max: 0.36, color: '255,240,190' }, { x: e.x, y: e.y, r: PUPPET.radius * 0.6, life: 0.24, max: 0.24, color: '255,255,255' });
@@ -652,6 +658,13 @@ export class Renderer {
         continue;
       }
       if (k.kind === 'boss') {
+        if (k.rage && !this.calm) {
+          // Rote Glut am Boden und Dampf aus den Ohren.
+          const heat = c.createRadialGradient(X(k.x), Y(k.y), 0, X(k.x), Y(k.y), u * 2.3), beat = 0.3 + Math.sin(time * 7) * 0.1;
+          heat.addColorStop(0, `rgba(255,70,40,${beat})`); heat.addColorStop(1, 'rgba(255,70,40,0)');
+          c.fillStyle = heat; c.fillRect(X(k.x) - u * 2.3, Y(k.y) - u * 2.3, u * 4.6, u * 4.6);
+          list.push([k.y + 0.02, () => { for (const s of [-1, 1]) for (let i = 0; i < 3; i++) { const t = (time * 1.4 + i / 3) % 1; c.fillStyle = `rgba(255,255,255,${0.75 * (1 - t)})`; c.beginPath(); c.arc(X(k.x + s * (0.75 + t * 0.9)), Y(k.y - 1.35 - t * 0.7), u * (0.1 + t * 0.2), 0, 7); c.fill(); } }]);
+        }
         list.push([k.y, () => drawBoss(c, X(k.x), Y(k.y + 0.1), u, {
           look: k.look ?? def.look, angle: k.angle, time, hurt: time - k.hurtAt < 0.09, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45), depth: depthAt(g, w, k.x, k.y), id: k.id,
           cast: k.castEnd === undefined ? 0 : Math.max(0.01, Math.min(1, 1 - (k.castEnd - time) / BOSS.castSeconds)),
@@ -817,6 +830,16 @@ export class Renderer {
     if (!s) return;
     const t = (performance.now() - s.at) / (s.wide ? 260 : 170);
     if (t >= 1) { this.slash = null; return; }
+    if (s.lunge) {
+      // Stoß aus der Rolle: ein langer Lichtkeil nach vorn.
+      const far = this.unit * (s.reach + 1.1) * Math.min(1, 0.45 + t * 1.6), fade = 1 - t;
+      c.save(); c.translate(X(p.x), Y(p.y - 0.3)); c.rotate(Math.atan2(Math.sin(s.angle) * 0.85, Math.cos(s.angle)));
+      for (const [w, a, col] of [[0.5, 0.25, '143,240,255'], [0.3, 0.5, '200,248,255'], [0.12, 0.95, '255,255,255']] as const) {
+        c.fillStyle = `rgba(${col},${a * fade})`; c.beginPath(); c.moveTo(this.unit * (0.2 + t * 0.9), 0); c.quadraticCurveTo(far * 0.55, -this.unit * w, far, 0); c.quadraticCurveTo(far * 0.55, this.unit * w, this.unit * (0.2 + t * 0.9), 0); c.fill();
+      }
+      c.restore();
+      return;
+    }
     const half = s.wide ? 2.6 : 0.95, from = s.angle - half, head = from + half * 2 * Math.min(1, t * 1.7), tail = Math.max(from, head - half * (1.5 - t)), r = this.unit * (s.reach - 0.15), x = X(p.x), y = Y(p.y - 0.3);
     c.save();
     c.translate(x, y);

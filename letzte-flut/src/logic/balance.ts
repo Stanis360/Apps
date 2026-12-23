@@ -11,6 +11,8 @@ export const PLAYER = {
   swimDamage: 4, hungerPerSecond: 0.3, starveDamage: 1.5,
   /** Ausweichrolle: kurz sehr schnell und unverwundbar. */
   dashSeconds: 0.22, dashFactor: 3.3, dashEvery: 1.3,
+  /** Stoß aus der Rolle: So lange nach dem Losrollen reicht der erste Schlag weiter und trifft härter. */
+  lungeSeconds: 0.5, lungeFactor: 1.7, lungeReach: 1,
   /** Knapp ausgewichen: So lange ist der nächste Treffer stärker, und so viel. early ist die Nachsicht vor dem Biss. */
   sharpSeconds: 3, sharpFactor: 2, early: 0.28,
   restHeal: 0.4, fireHeal: 2.5, swingSeconds: 0.38,
@@ -109,6 +111,8 @@ export const FROG = {
 /** Boss je Insel. In der vorletzten Nacht kommt er an Land. Die Lebenspunkte wachsen mit der Insel. */
 export const BOSS = {
   ...CRAB, hp: 400, hpPerIsland: [340, 280, 600, 480], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 15, biteBuild: 30, fireSlow: 1, meatChance: 1,
+  /** Unter halben Lebenspunkten wird er wütend: schneller, öfter Spezialangriffe, und er pfeift Helfer herbei. */
+  rage: 0.5, rageSpeed: 1.3, rageEvery: 0.65, helpers: 3,
   /** So oft holt er zum Spezialangriff aus, so lange warnt er vorher. */
   from: 0.3, castEvery: 6, castSeconds: 1.1, castRange: 7.5,
   slamRadius: 2.9, slamPlayer: 24, slamBuild: 45, spits: 10, bombs: 5,
