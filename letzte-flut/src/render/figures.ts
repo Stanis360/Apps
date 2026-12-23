@@ -1,4 +1,4 @@
-import { inked, oval, poly, toolSprite, U } from './sprites';
+import { inked, inkedPose, oval, poly, toolSprite, U } from './sprites';
 import type { Look } from '../logic/achievements';
 import type { ToolId } from '../logic/balance';
 
@@ -177,11 +177,21 @@ const SHELLS = {
 };
 export type CrabKind = keyof typeof SHELLS;
 
+/** Blickrichtung in 16 Stufen, damit sich Haltungen wiederholen. */
+const step = (angle: number) => (Math.round((angle / Math.PI) * 8) & 15) * Math.PI / 8;
+
 interface CrabPose { kind?: CrabKind; cracked?: boolean;  angle: number; time: number; hurt: boolean; biting: number; depth: number; health: number; id: number }
 export function drawCrab(c: Ctx, x: number, y: number, unit: number, o: CrabPose) {
   const k = (unit / U) * SHELLS[o.kind ?? 'crab'].size, house = o.kind === 'hermit' && !o.cracked;
   if (o.depth < 0.35) blob(c, x + k, y + 4 * k, 16 * k, 6.5 * k);
-  inked(c, x, y, unit, o.kind === 'brute' ? 1.9 : house ? 1.7 : 1.2, (q) => paintCrab(q, unit, o));
+  const reach = o.kind === 'brute' ? 1.9 : house ? 1.7 : 1.2;
+  if (unit > 90) inked(c, x, y, unit, reach, (q) => paintCrab(q, unit, o));
+  else {
+    // Beine in acht Bildern je Schritt, die Schere in vier.
+    const pace = o.kind === 'runner' ? 26 : 16, legs = Math.round(((o.time * pace + o.id) / (2 * Math.PI)) * 8) & 7;
+    const q = { ...o, angle: step(o.angle), biting: Math.round(o.biting * 4) / 4, depth: o.depth < 0.35 ? 0 : 1, id: 0, time: ((legs / 8) * 2 * Math.PI) / pace };
+    inkedPose(c, x, y, unit, reach, `${o.kind}|${o.cracked}|${q.angle}|${q.hurt}|${q.biting}|${q.depth}|${legs}`, (i) => paintCrab(i, unit, q));
+  }
   if (o.depth >= 0.35) ripple(c, x, y + k, 15 * k, o.time + o.id * 0.3, true);
   healthBar(c, x, y - (house ? 34 : 25) * k, k, o.health);
 }
@@ -303,7 +313,11 @@ export function drawFlame(c: Ctx, x: number, y: number, unit: number, time: numb
 export function drawFrog(c: Ctx, x: number, y: number, unit: number, o: FrogPose) {
   const k = unit / U;
   if (o.depth < 0.35) blob(c, x + k, y + 4 * k, (14 - o.air * 0.25) * k, (5.5 - o.air * 0.1) * k);
-  inked(c, x, y - o.air * k, unit, 1.2, (q) => paintFrog(q, unit, o));
+  if (unit > 90) inked(c, x, y - o.air * k, unit, 1.2, (q) => paintFrog(q, unit, o));
+  else {
+    const q = { ...o, angle: step(o.angle), puff: Math.round(o.puff * 5) / 5, air: Math.round(o.air) };
+    inkedPose(c, x, y - o.air * k, unit, 1.2, `frosch|${q.angle}|${q.hurt}|${q.puff}|${q.air}`, (i) => paintFrog(i, unit, q));
+  }
   if (o.depth >= 0.35 && o.air < 2) ripple(c, x, y + k, 13 * k, 0, false);
   healthBar(c, x, y - (25 + o.air) * k, k, o.health);
 }

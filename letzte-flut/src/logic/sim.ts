@@ -4,12 +4,12 @@ import { clockAt, seaLevel, totalSeconds, type Clock } from './clock';
 import { heightAt, tileHeight } from './island';
 import { has, PERK, rollOffer } from './perks';
 import { WEATHER, weatherNow, weatherStrength } from './weather';
-import { bossNight, sinks, waveOf, type IslandDef } from './islands';
+import { bossOn, sinks, waveOf, type IslandDef } from './islands';
 import { judge } from './missions';
 import { flowField, mainland, tilesOf } from './path';
 import { moveGold, VISIT, visits } from './visits';
 import { nextRandom } from './rng';
-import { boatStages, mapChanged, type Building, type Crab, type CreatureKind, type Game, type GameEvent, type LossCause, type World } from './state';
+import { boatStages, defOf, mapChanged, type Building, type Crab, type CreatureKind, type Game, type GameEvent, type LossCause, type World } from './state';
 
 export interface Input { dx: number; dy: number; swing: boolean; aim: number | null; /** Richtung für einen Steinwurf. */ sling?: number | null; /** Ausweichrolle in Laufrichtung. */ dash?: boolean }
 export const IDLE: Input = { dx: 0, dy: 0, swing: false, aim: null };
@@ -183,13 +183,14 @@ function damageCrab(g: Game, c: Crab, amount: number, out: GameEvent[], by?: 'sl
   if (by && by !== 'bolt') g.log[by]++;
   out.push({ type: 'crabDead', x: c.x, y: c.y, kind: c.kind });
   if (c.kind === 'boss') {
+    if (g.mission?.id === 'chiefs') g.mission.found++;
     // Beute: Fleisch, ein zusätzliches Souvenir und beim ersten Mal der Bauplan der Kokoskanone.
     const fresh = !g.plans.includes('turret');
     if (fresh) g.plans.push('turret');
     gain(g, { wood: 16, stone: 12, fiber: 8 });
     for (let i = 0; i < 3; i++) g.drops.push({ id: g.nextId++, x: c.x + i * 0.6 - 0.6, y: c.y + 0.3, item: 'meat' });
     if (g.offer) g.extraOffer = true; else rollOffer(g);
-    out.push({ type: 'bossDead', x: c.x, y: c.y, plan: fresh }, { type: 'offer' });
+    out.push({ type: 'bossDead', x: c.x, y: c.y, plan: fresh, look: c.look ?? defOf(g).look }, { type: 'offer' });
     return;
   }
   if (has(g, 'shell') && random(g) < 0.3) g.drops.push({ id: g.nextId++, x: c.x + 0.4, y: c.y, item: 'berry' });
@@ -282,26 +283,32 @@ function spawnCrabs(g: Game, w: World) {
   // Gerade kein Uferplatz in Reichweite: Die Krabbe kommt beim nächsten Versuch.
 }
 
+const LOOKS = ['beach', 'jungle', 'volcano'] as const;
+/** War der Boss dieser Nacht schon da? */
+const bossWas = (g: Game, def: IslandDef, day: number) => (def.bosses ? g.bossDay === day : !!g.bossCame);
+
 /** Der Boss kommt nach dem ersten Drittel seiner Nacht aus dem Wasser. */
 function spawnBoss(g: Game, w: World, out: GameEvent[]) {
   const def = w.island.def, c = clockAt(def, g.time);
-  if (g.bossCame || !c.night || c.day !== bossNight(def) || c.progress < 0.3) return;
+  const look = bossOn(def, c.day);
+  if (!look || bossWas(g, def, c.day) || !c.night || c.progress < BOSS.from) return;
   for (let tries = 0; tries < 80; tries++) {
     const a = random(g) * Math.PI * 2, r = 9 + random(g) * 16, x = g.player.x + Math.cos(a) * r, y = g.player.y + Math.sin(a) * r, d = depthAt(g, w, x, y);
     if (x < 1 || y < 1 || x > MAP - 1 || y > MAP - 1 || d < 0.2 || d > 2.4) continue;
-    const hp = Math.round(BOSS.hpPerIsland[g.islandIndex] * (1 + (g.trip?.level ?? 0) * BOSS.hpPerLevel));
-    g.crabs.push({ id: g.nextId++, kind: 'boss', x, y, hp, max: hp, biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false, castAt: g.time + 4 });
+    const hp = Math.round(BOSS.hpPerIsland[LOOKS.indexOf(look)] * (def.bossHp ?? 1) * (1 + (g.trip?.level ?? 0) * BOSS.hpPerLevel));
+    g.crabs.push({ id: g.nextId++, kind: 'boss', look, x, y, hp, max: hp, biteAt: 0, angle: a + Math.PI, hurtAt: -9, leaving: false, castAt: g.time + 4 });
     g.bossCame = true;
-    out.push({ type: 'boss' });
+    g.bossDay = c.day;
+    out.push({ type: 'boss', look });
     return;
   }
 }
 
 /** Spezialangriff des Bosses. true, solange er ausholt und deshalb steht. */
 function bossCasts(g: Game, w: World, c: Crab, out: GameEvent[]): boolean {
-  const p = g.player;
+  const p = g.player, look = c.look ?? w.island.def.look;
   if (c.castEnd === undefined) {
-    if (g.time < c.castAt! || Math.hypot(p.x - c.x, p.y - c.y) > (w.island.def.look === 'beach' ? BOSS.slamRadius + 0.6 : BOSS.castRange)) return false;
+    if (g.time < c.castAt! || Math.hypot(p.x - c.x, p.y - c.y) > (look === 'beach' ? BOSS.slamRadius + 0.6 : BOSS.castRange)) return false;
     c.castEnd = g.time + BOSS.castSeconds;
     c.angle = Math.atan2(p.y - c.y, p.x - c.x);
     out.push({ type: 'cast', x: c.x, y: c.y });
@@ -311,11 +318,11 @@ function bossCasts(g: Game, w: World, c: Crab, out: GameEvent[]): boolean {
   c.castEnd = undefined;
   // Verletzt wird er wütend und greift öfter an.
   c.castAt = g.time + BOSS.castEvery * (c.hp < maxHp(c) / 2 ? 0.65 : 1);
-  if (w.island.def.look === 'beach') {
+  if (look === 'beach') {
     out.push({ type: 'slam', x: c.x, y: c.y });
     if (Math.hypot(p.x - c.x, p.y - c.y) < BOSS.slamRadius) hitPlayer(g, BOSS.slamPlayer, 'crab', out);
     for (const b of g.buildings) if (!b.leak && b.kind !== 'trap' && distanceTo(b, c.x, c.y) < BOSS.slamRadius) b.hp -= BOSS.slamBuild;
-  } else if (w.island.def.look === 'jungle') {
+  } else if (look === 'jungle') {
     for (let i = 0; i < BOSS.spits; i++) {
       const a = c.angle + (i / BOSS.spits) * Math.PI * 2;
       g.shots.push({ id: g.nextId++, from: 'frog', x: c.x + Math.cos(a) * 0.9, y: c.y + Math.sin(a) * 0.9, vx: Math.cos(a) * FROG.spitSpeed, vy: Math.sin(a) * FROG.spitSpeed, left: 1.5 });
@@ -574,7 +581,9 @@ export function toggleRush(g: Game, w: World): boolean {
 function hurry(g: Game, c: Clock, def: IslandDef, dt: number, out: GameEvent[]) {
   const last = c.day === def.waves.length - 1 && sinks(def);
   if (last || (c.night ? g.spawned < waveOf(def, c.day) || g.crabs.length > 0 : !g.rush)) return;
-  if (c.night && !g.rush) {
+  // Kommt der Boss noch, geht es nur schneller bis zu seinem Auftritt.
+  const chief = c.night && !!bossOn(def, c.day) && !bossWas(g, def, c.day);
+  if (c.night && !g.rush && !chief) {
     g.rush = true;
     out.push({ type: 'cleared' });
   }

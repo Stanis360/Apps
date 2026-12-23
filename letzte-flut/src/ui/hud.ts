@@ -212,7 +212,7 @@ export class Hud {
     $('rolle').style.width = `${Math.max(0, wait) * 100}%`;
     const boss = g.crabs.find((q) => q.kind === 'boss');
     $('boss').hidden = !boss;
-    if (boss) { $('boss-name').textContent = BOSS_TEXT[g.islandIndex]; $('boss-leben').style.width = `${(boss.hp / boss.max!) * 100}%`; }
+    if (boss) { $('boss-name').textContent = BOSS_TEXT[['beach', 'jungle', 'volcano'].indexOf(boss.look ?? w.island.def.look)]; $('boss-leben').style.width = `${(boss.hp / boss.max!) * 100}%`; }
     const perks = g.perks.join();
     if ($('souvenirs').dataset.now !== perks) {
       $('souvenirs').dataset.now = perks;

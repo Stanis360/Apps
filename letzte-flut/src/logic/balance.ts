@@ -91,7 +91,7 @@ export const FROG = {
 export const BOSS = {
   ...CRAB, hp: 400, hpPerIsland: [340, 280, 600], hpPerLevel: 0.06, speed: 1.25, radius: 0.95, bitePlayer: 15, biteBuild: 30, fireSlow: 1, meatChance: 1,
   /** So oft holt er zum Spezialangriff aus, so lange warnt er vorher. */
-  castEvery: 6, castSeconds: 1.1, castRange: 7.5,
+  from: 0.3, castEvery: 6, castSeconds: 1.1, castRange: 7.5,
   slamRadius: 2.9, slamPlayer: 24, slamBuild: 45, spits: 10, bombs: 5,
 };
 /** Kokoskanone: schießt von selbst auf den nächsten Angreifer. */

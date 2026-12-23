@@ -53,6 +53,14 @@ export const MISSION: Record<MissionId, { name: string; goal: (need: number, nig
     won: 'Der Souvenirladen ist wieder voll. Jeder Stein kostet dort 4,99.',
     letter: { from: 'chef', title: 'Kleiner Gefallen', text: 'Der Souvenirladen braucht Nachschub, und Obsidian ist gerade im Angebot. Es fällt quasi vom Himmel. Bitte nicht mit dem Kopf fangen.', sign: 'Der Chef, streng vertraulich' },
   },
+  chiefs: {
+    name: 'Beschwerdestelle',
+    goal: () => 'Besiege drei Bosse in drei Nächten. Jede Nacht kommt ein anderer.',
+    hud: (n, need) => `Bosse besiegt: ${n} von ${need}`,
+    tip: 'Weich mit Umschalt aus. Kokoskanonen (R) schießen mit. Bis zum Morgen muss er besiegt sein.',
+    won: 'Alle drei Chefs haben sich deine Beschwerde angehört. Nachdrücklich.',
+    letter: { from: 'gast', title: 'Ich möchte den Chef sprechen', text: 'Seit drei Wochen verlange ich den Geschäftsführer. Jetzt kommen angeblich gleich drei, nachts, und keiner davon trägt Schuhe. Gehen Sie bitte für mich hin?', sign: 'Der Gast aus Zimmer 12' },
+  },
 };
 
 export const LEVEL: Record<Level, { name: string; hard: string }> = {

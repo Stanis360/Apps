@@ -114,3 +114,21 @@ describe.each(MISSIONS.map((m) => m.id))('Mission %s ist schaffbar', (id) => {
     expect(won).toBe(true);
   }, 60000);
 });
+
+test('Beschwerdestelle: jede Nacht ein anderer Boss, wer einen verpasst, verliert', () => {
+  const { game: g, world: w } = startMission('chiefs', 0), def = w.island.def, cycle = def.daySeconds + def.nightSeconds, seen: string[] = [];
+  for (let day = 0; day < 3; day++) {
+    g.time = day * cycle + def.daySeconds + def.nightSeconds * 0.35; g.spawned = 99; g.player.health = 100;
+    for (const e of update(g, w, IDLE, 0.05)) if (e.type === 'boss') seen.push(e.look);
+    if (day < 2) { g.crabs = []; g.mission!.found++; }
+  }
+  expect(seen).toEqual(['beach', 'jungle', 'volcano']);
+  toEnd(g, w);
+  expect(g.phase).toBe('lost');
+  const late = startMission('chiefs', 0);
+  late.game.time = def.daySeconds + def.nightSeconds * 0.35;
+  update(late.game, late.world, IDLE, 0.05);
+  late.game.time = cycle + 1;
+  update(late.game, late.world, IDLE, 0.05);
+  expect(late.game.cause).toBe('chief');
+});

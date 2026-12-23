@@ -19,6 +19,7 @@ import { endScene, type EndScene } from './ui/ending';
 import { weatherNow, weatherStrength } from './logic/weather';
 import { choosePerk, type PerkId } from './logic/perks';
 import { BOSS_HINT, BOSS_TEXT, PERK_TEXT } from './texts/souvenirs';
+import { IslandMap } from './ui/map';
 import { BUILD, TEXT } from './texts/de';
 
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -31,6 +32,8 @@ const sound = new Sound(profile.muted);
 const hud = new Hud(chooseSlot);
 
 let game: Game, world: World;
+const map = new IslandMap($('karte') as HTMLCanvasElement);
+$('karte-knopf').onclick = () => { map.toggle(); $('karte-knopf').blur(); };
 let mode: 'menu' | 'play' | 'pause' | 'end' | 'choice' = 'menu';
 let building: BuildId | null = null;
 let savedAt = 0, axeHintAt = -9;
@@ -219,6 +222,7 @@ function newcomers(night: number) {
   if (first(hermits)) hud.toast(TEXT.hermits);
 }
 
+const LOOKS = ['beach', 'jungle', 'volcano'];
 function weatherToast() {
   const text = TEXT.weatherToast[weatherNow(game)];
   if (text) hud.toast(text);
@@ -241,12 +245,12 @@ function handle(events: GameEvent[]) {
         post();
         break;
       case 'needTool': if (game.time - axeHintAt > 6) { axeHintAt = game.time; hud.toast(TEXT.needTool(e.tool)); } break;
-      case 'boss': hud.toast(`${BOSS_TEXT[game.islandIndex]} kommt an Land! ${BOSS_HINT[game.islandIndex]}`, true); break;
+      case 'boss': hud.toast(`${BOSS_TEXT[LOOKS.indexOf(e.look)]} kommt an Land! ${BOSS_HINT[LOOKS.indexOf(e.look)]}`, true); break;
       case 'bossDead':
         hud.toast(TEXT.bossDead);
         if (e.plan) hud.toast(TEXT.bossPlan);
         if (!game.mission) profile.plans = keepPlans(game.plans);
-        if (!profile.bosses.includes(game.islandIndex)) profile.bosses.push(game.islandIndex);
+        if (!game.mission && !profile.bosses.includes(game.islandIndex)) profile.bosses.push(game.islandIndex);
         saveProfile(store, profile);
         break;
       case 'visit': hud.toast(TEXT.visit[e.kind]); break;
@@ -314,6 +318,7 @@ addEventListener('keydown', (e) => {
   const slot = /^(Digit|Numpad)([0-9])$/.exec(e.code);
   if (slot) chooseSlot(SLOTS.find((s) => s.key === Number(slot[2]) && slotShown(game, s)));
   else if (e.code === 'KeyR') chooseSlot(SLOTS.find((s) => s.key === 'R' && slotShown(game, s)));
+  else if (e.code === 'KeyK' && !e.repeat) map.toggle();
   else if (e.code === 'KeyE') handle(interact(game, world));
   else if (e.code === 'KeyN') callFlood();
   else if (e.code === 'KeyL') toggleLetter();
@@ -403,6 +408,7 @@ function frame(now: number) {
   if (leaving && renderer.depart && (renderer.depart.t += dt) > DEPART_SECONDS) arrived();
   const g = mode === 'play' ? ghost() : null;
   renderer.render(game, world, dt, g);
+  if (mode === 'play') map.draw(game, world);
   if (mode === 'play') hud.update(game, world, building, g ? placeProblem(game, world, g.kind, g.tx, g.ty) : null);
   requestAnimationFrame(frame);
 }

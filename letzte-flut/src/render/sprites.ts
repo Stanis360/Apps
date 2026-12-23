@@ -782,6 +782,24 @@ export function inked(c: Ctx, x: number, y: number, unit: number, reach: number,
   c.drawImage(a, 0, 0, size, size, px, py, size, size);
 }
 
+const poses = new Map<string, HTMLCanvasElement>();
+let posePixels = 0;
+/** Wie inked, aber gemerkt: gleiche Haltung, gleiches Bild. Für Figuren, die in großer Zahl kommen. */
+export function inkedPose(c: Ctx, x: number, y: number, unit: number, reach: number, key: string, paint: (c: Ctx) => void) {
+  const size = Math.ceil(unit * reach * 2), full = `${key}|${size}`;
+  let img = poses.get(full);
+  if (!img) {
+    if (posePixels > 2e7) { poses.clear(); posePixels = 0; }
+    const [canvas, q] = layer(8, 8);
+    canvas.width = canvas.height = size + 8;
+    q.setTransform(1, 0, 0, 1, 0, 0);
+    inked(q, size / 2, size * 0.72, unit, reach, paint);
+    poses.set(full, (img = canvas));
+    posePixels += (size + 8) ** 2;
+  }
+  c.drawImage(img, Math.round(x - size / 2), Math.round(y - size * 0.72));
+}
+
 export function draw(c: Ctx, s: Sprite, x: number, y: number, unit: number, flip = false) {
   const k = unit / U;
   if (!flip) c.drawImage(s.image, x - s.ax * k, y - s.ay * k, s.w * k, s.h * k);

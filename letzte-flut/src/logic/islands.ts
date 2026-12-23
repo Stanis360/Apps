@@ -26,6 +26,9 @@ export interface IslandDef {
   eruptions?: number[];
   /** Kommt in der letzten Nacht, die man überstehen kann, ein Boss? */
   boss?: boolean;
+  /** Statt boss: welcher Boss in welcher Nacht kommt, und wie zäh er ist. Nur in Missionen. */
+  bosses?: IslandDef['look'][];
+  bossHp?: number;
   daySeconds: number;
   nightSeconds: number;
   counts: { tree: number; rock: number; fiber: number; berry: number; giant: number; thicket: number; obsidian: number };
@@ -41,8 +44,10 @@ export interface IslandDef {
 export const sinks = (def: IslandDef) => def.seaLevels.at(-1)! > def.peak;
 /** Tag, in dessen Nacht der Boss kommt, sonst -1. */
 export const bossNight = (def: IslandDef) => (def.boss ? def.waves.length - (sinks(def) ? 2 : 1) : -1);
+/** Welcher Boss kommt in der Nacht dieses Tages? */
+export const bossOn = (def: IslandDef, day: number) => (def.bosses ? (def.bosses[day] ?? null) : day === bossNight(def) ? def.look : null);
 /** Angreifer einer Nacht. In der Bossnacht kommen weniger, damit der Boss die Bühne hat. */
-export const waveOf = (def: IslandDef, day: number) => Math.round(def.waves[day] * (day === bossNight(def) ? 0.6 : 1));
+export const waveOf = (def: IslandDef, day: number) => Math.round(def.waves[day] * (bossOn(def, day) ? 0.6 : 1));
 
 export const ISLANDS: IslandDef[] = [
   {

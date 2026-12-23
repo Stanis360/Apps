@@ -22,7 +22,7 @@ export type CreatureKind = 'crab' | 'frog' | 'brute' | 'boss' | 'runner' | 'herm
 /** Angreifer aus dem Meer. Spuckfrösche nutzen biteAt für den nächsten Spuckschuss. */
 export interface Crab { id: number; kind: CreatureKind; x: number; y: number; hp: number; biteAt: number; angle: number; hurtAt: number; leaving: boolean;
   /** Nur Boss: volle Lebenspunkte, nächstes Ausholen und wann der laufende Angriff losgeht. */
-  max?: number; castAt?: number; castEnd?: number;
+  look?: IslandDef['look']; max?: number; castAt?: number; castEnd?: number;
   /** Nur Einsiedlerkrebs: Das Haus ist zerbrochen. */
   cracked?: boolean;
   /** Bewacht am Tag ein Hilfspaket und greift erst in der Nähe an. */
@@ -43,7 +43,7 @@ export interface Log {
 export const newLog = (): Log => ({ hits: 0, fires: 0, walls: 0, leaks: 0, chests: 0, meat: 0, crafted: 0, sling: 0, traps: 0, bombs: 0 });
 
 export type Phase = 'playing' | 'won' | 'lost';
-export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time';
+export type LossCause = 'flood' | 'swim' | 'crab' | 'hunger' | 'lava' | 'bolt' | 'tower' | 'truce' | 'luggage' | 'time' | 'chief';
 
 export interface Game {
   /** Nur im Endlos-Urlaub. islandIndex nennt dann die Landschaft. */
@@ -69,6 +69,8 @@ export interface Game {
   extraOffer?: boolean;
   /** Der Boss dieser Insel war schon da. */
   bossCame?: boolean;
+  /** Tag des letzten Bosses, wenn jede Nacht einer kommt. */
+  bossDay?: number;
   /** Tag des letzten Besuchs, dazu das fallende Paket und die Händlerin. */
   visited?: number;
   parcel?: { tx: number; ty: number; at: number };
@@ -107,7 +109,7 @@ export function mapChanged(w: World) {
 export type GameEvent =
   | { type: 'swing'; finisher: boolean } | { type: 'dash' } | { type: 'offer' } | { type: 'shoot'; x: number; y: number }
   | { type: 'visit'; kind: Visit } | { type: 'goldGone'; x: number; y: number } | { type: 'goldCaught'; x: number; y: number } | { type: 'parcelDown'; x: number; y: number } | { type: 'parcel' } | { type: 'traded' }
-  | { type: 'crack'; x: number; y: number } | { type: 'boss' } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean }
+  | { type: 'crack'; x: number; y: number } | { type: 'boss'; look: IslandDef['look'] } | { type: 'cast'; x: number; y: number } | { type: 'slam'; x: number; y: number } | { type: 'bossDead'; x: number; y: number; plan: boolean; look: IslandDef['look'] }
   | { type: 'hit'; x: number; y: number; what: 'wood' | 'stone' | 'plant' | 'crab'; amount?: number }
   | { type: 'gain'; x: number; y: number; items: Partial<Record<Item, number>> }
   | { type: 'felled'; x: number; y: number }

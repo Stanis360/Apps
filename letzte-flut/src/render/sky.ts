@@ -36,9 +36,20 @@ function drift(c: C, color: string, alpha: number, t: number, speed: number, cel
   c.globalAlpha = 1;
 }
 
+/** Weiches zeichnet kleiner und zieht es dann auf, das spart viel Zeit. */
+const small = document.createElement('canvas'), SCALE = 0.2;
+function soft(c: C, X: (x: number) => number, Y: (y: number) => number, u: number, paint: (q: C, X: (x: number) => number, Y: (y: number) => number, u: number) => void) {
+  const w = Math.ceil(c.canvas.width * SCALE), h = Math.ceil(c.canvas.height * SCALE);
+  if (small.width !== w || small.height !== h) { small.width = w; small.height = h; }
+  const q = small.getContext('2d')!;
+  q.clearRect(0, 0, w, h);
+  paint(q, (x) => X(x) * SCALE, (y) => Y(y) * SCALE, u * SCALE);
+  c.drawImage(small, 0, 0, w / SCALE, h / SCALE);
+}
+
 /** Bei schönem Wetter ziehen Wolkenschatten über die Insel. */
 export function cloudShadows(c: C, t: number, view: View, X: (x: number) => number, Y: (y: number) => number, u: number, strength: number) {
-  drift(c, '12,36,66', 0.34 * strength, t, 0.55, 17, 15, view, X, Y, u);
+  soft(c, X, Y, u, (q, x, y, k) => drift(q, '12,36,66', 0.34 * strength, t, 0.55, 17, 15, view, x, y, k));
 }
 
 /** Ringe, wo Tropfen auf Boden und Wasser fallen. Liegt unter den Figuren. */
@@ -61,8 +72,10 @@ export function drawSky(c: C, kind: WeatherKind, strength: number, night: boolea
     const color = kind === 'fog' ? (night ? '150,172,204' : '226,236,238') : '92,66,70';
     c.fillStyle = `rgba(${color},${(kind === 'fog' ? 0.14 : 0.2) * strength})`;
     c.fillRect(0, 0, W, H);
-    drift(c, color, (kind === 'fog' ? 0.62 : 0.7) * strength, t, 0.5, 6.5, 13, view, X, Y, u);
-    drift(c, color, 0.4 * strength, t + 90, 1.1, 9, 15, view, X, Y, u);
+    soft(c, X, Y, u, (q, x, y, k) => {
+      drift(q, color, (kind === 'fog' ? 0.62 : 0.7) * strength, t, 0.5, 6.5, 13, view, x, y, k);
+      drift(q, color, 0.4 * strength, t + 90, 1.1, 9, 15, view, x, y, k);
+    });
     return;
   }
   const storm = kind === 'storm', slant = storm ? 0.36 : 0.16, n = storm ? 360 : 260;

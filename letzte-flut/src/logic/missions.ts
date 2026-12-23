@@ -1,6 +1,6 @@
 import { MAP, type BuildId, type Item, type ToolId } from './balance';
 import { towerOf } from './actions';
-import { totalSeconds } from './clock';
+import { clockAt, totalSeconds } from './clock';
 import { tileHeight } from './island';
 import { ISLANDS, type ChestContent, type IslandDef } from './islands';
 import { mapChanged, newGame, type Game, type GameEvent, type LossCause, type World } from './state';
@@ -8,7 +8,7 @@ import { mapChanged, newGame, type Game, type GameEvent, type LossCause, type Wo
 /** 0 leicht, 1 mittel, 2 schwer. */
 export type Level = 0 | 1 | 2;
 export const LEVELS: Level[] = [0, 1, 2];
-export type MissionId = 'light' | 'rush' | 'truce' | 'luggage' | 'frogs' | 'gems';
+export type MissionId = 'light' | 'rush' | 'truce' | 'luggage' | 'frogs' | 'gems' | 'chiefs';
 
 /** Laufende Mission. Steht im Spielstand. */
 export interface Mission {
@@ -16,7 +16,7 @@ export interface Mission {
   level: Level;
   /** Wie viele Koffer, Siege oder Obsidian nötig sind. 0, wenn nur das Ende der letzten Nacht zählt. */
   need: number;
-  /** Schon gefundene Koffer. */
+  /** Schon gefundene Koffer oder besiegte Bosse. */
   found: number;
   def: IslandDef;
 }
@@ -82,6 +82,13 @@ export const MISSIONS: Plan[] = [
       counts: { ...ISLANDS[2].counts, obsidian: 36 },
     }),
   },
+  {
+    id: 'chiefs', island: 2, seed: 77, tools: ['axe', 'pick', 'glass', 'sling'], plans: ['wall', 'trap', 'turret'], items: { wood: 40, stone: 34, fiber: 16, berry: 8, meat: 4 }, need: [3, 3, 3],
+    def: (l) => ({
+      seaLevels: [1, 2.2, 3.4, 4.6], waves: [[4, 6, 8], [8, 11, 14], [11, 14, 17]][l], frogs: [[0, 1, 2], [1, 3, 4], [2, 4, 6]][l], brutes: [[0, 0, 1], [0, 1, 2], [1, 2, 3]][l],
+      bosses: ['beach', 'jungle', 'volcano'], bossHp: [0.8, 1, 1.15][l], eruptions: undefined, daySeconds: [45, 35, 25][l], nightSeconds: 70, chests: [], wreck: [],
+    }),
+  },
 ];
 export const planOf = (id: MissionId) => MISSIONS.find((m) => m.id === id)!;
 
@@ -116,7 +123,7 @@ function buildTower(g: Game, w: World) {
 /** Wie weit das Ziel ist, für Anzeige und Wertung. */
 export function progress(g: Game): number {
   const m = g.mission!;
-  return m.id === 'luggage' ? m.found : m.id === 'frogs' ? g.kills : m.id === 'gems' ? g.items.obsidian : 0;
+  return m.id === 'luggage' || m.id === 'chiefs' ? m.found : m.id === 'frogs' ? g.kills : m.id === 'gems' ? g.items.obsidian : 0;
 }
 
 /** Läuft am Ende jedes Zeitschritts: Ist die Mission geschafft oder verloren? */
@@ -131,6 +138,7 @@ export function judge(g: Game, w: World, out: GameEvent[]) {
   const over = g.time >= totalSeconds(w.island.def) - 1e-6;
   if (m.need && progress(g) >= m.need) end();
   else if (m.id === 'light' && !towerOf(g)) end('tower');
+  else if (m.id === 'chiefs' && m.found < clockAt(w.island.def, g.time).day) end('chief');
   else if (m.id === 'truce' && g.kills > 0) end('truce');
   else if (m.id === 'luggage' && m.found + g.objects.filter((o) => o.holds === 'luggage').length < m.need) end('luggage');
   else if (over && m.id !== 'rush') end(m.need ? 'time' : undefined);

@@ -16,6 +16,7 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 | R | Kokoskanone (Bauplan vom ersten Boss) |
 | 0 / Q | Schleuder herstellen (ab dem Dschungel) / Stein zur Maus schießen |
 | E | Kiste öffnen, Boot beladen, reparieren, ablegen |
+| K | Karte der Insel zeigen oder schließen |
 | N | Flut sofort rufen, noch einmal N hält sie auf |
 | F | essen (Fleisch nur am Feuer) |
 | L | letzten Brief zeigen oder weglegen |
@@ -32,6 +33,9 @@ Kleines Survival-Spiel für den PC (Arbeitstitel). Du strandest auf einer Insel,
 - **Souvenirs:** Nach jeder Nacht wählt man eines von dreien, etwa Flipflops (schneller) oder Seeigel-Deko (Mauern stechen). Sie gelten bis zum Ende der Insel, im Endlos-Urlaub bis zum Ende des Urlaubs. Regeln: `src/logic/perks.ts`, Texte: `src/texts/souvenirs.ts`.
 - **Bosse:** In einer der letzten Nächte jeder Insel kommt ein Boss: Direktor Kneifzange (schlägt im roten Kreis zu), Kapellmeister Quaak (spuckt in alle Richtungen), Sicherheitschef Glut (ruft Lavabrocken). Er lässt Material, Fleisch und ein weiteres Souvenir da, der erste auch den Bauplan der Kokoskanone. Wer ihn nicht besiegt, kann trotzdem entkommen.
 - **Kokoskanone:** schießt von selbst auf Angreifer in der Nähe, höchstens vier Stück.
+- **Wetter:** Es steht mit der Insel fest, die Uhr sagt die Nacht voraus. Regen lässt Beeren schneller wachsen und schwächt Feuer, Nebel und Ascheregen nehmen Sicht und bremsen Angreifer, im Gewitter treffen Blitze auch sie. Regeln: `src/logic/weather.ts`.
+- **Besuch am Tag:** Ab dem zweiten Tag (auf späteren Inseln ab dem ersten) kommt jeden Tag etwas anderes: eine Goldkrabbe zum Fangen, ein bewachtes Hilfspaket oder Schildkröte Herta, die Material gegen ein Souvenir tauscht. Regeln: `src/logic/visits.ts`.
+- **Flitzkrabben** sind schnell, kommen zu zweit und halten wenig aus. **Einsiedlerkrebse** fangen Schläge von vorn mit ihrem Haus ab, bis der dritte Treffer in Folge oder eine Falle es knackt.
 - **Kisten:** Drei am Strand, vier im Dschungel, je zwei davon mit Bauplänen (Steinmauer, Stachelfalle), die man für immer behält.
 - **Nächste Insel:** Wer entkommt, nimmt sein Werkzeug und die Baupläne mit, das Material bleibt zurück. Wer im Dschungel stirbt, beginnt ihn mit dem mitgebrachten Werkzeug neu. Der Strand beginnt immer ohne Werkzeug.
 - **Dschungel:** Urwaldriesen (nur mit Steinaxt) geben Hartholz fürs Boot und die Schleuder. Dickicht versperrt Wege und gibt Fasern.
@@ -52,7 +56,7 @@ Wird nach dem Ende der Geschichte im Menü freigeschaltet und hat einen eigenen 
 
 ## Missionen
 
-Sechs kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die drei am Strand also sofort.
+Sieben kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jeder in drei Schwierigkeiten. Sie sind frei, sobald man ihre Insel in der Geschichte erreicht hat, die drei am Strand also sofort.
 
 | Mission | Insel | Ziel |
 |---|---|---|
@@ -61,6 +65,7 @@ Sechs kurze Aufträge mit fester Insel, fester Ausrüstung und eigenem Ziel, jed
 | Bitte nicht hauen | Strand | überleben, ohne einen Angreifer zu besiegen |
 | Verlorenes Gepäck | Dschungel | Koffer finden, bevor das Meer sie holt |
 | Froschkonzert | Dschungel | eine Zahl Angreifer besiegen |
+| Beschwerdestelle | Vulkan | drei Bosse in drei Nächten besiegen |
 | Souvenirs vom Vulkan | Vulkan | Obsidian sammeln, während es Lava regnet |
 
 - Zahlen und Regeln: `src/logic/missions.ts`, Texte: `src/texts/missionen.ts`. Eigener Spielstand.

@@ -4,7 +4,7 @@ import { clockAt, seaLevel } from '../logic/clock';
 import { dashing, depthAt, hop, maxHp } from '../logic/sim';
 import { startOf } from '../logic/island';
 import { sinks } from '../logic/islands';
-import type { Game, GameEvent, World } from '../logic/state';
+import type { CreatureKind, Game, GameEvent, World } from '../logic/state';
 import { ITEM } from '../texts/de';
 import { DEFAULT_LOOK, type Look } from '../logic/achievements';
 import { drawBoss, drawCrab, drawFlame, FLAME, drawFrog, type CrabKind, drawPlayer } from './figures';
@@ -37,6 +37,8 @@ export class Renderer {
   private bits: Bit[] = [];
   private labels: Label[] = [];
   private scorch: { x: number; y: number; life: number }[] = [];
+  /** Besiegte Angreifer kippen auf den Rücken und verblassen. */
+  private fallen: { kind: CreatureKind; x: number; y: number; life: number; dir: number }[] = [];
   private bolts: { x: number; y: number; life: number; seed: number }[] = [];
   private flash = 0;
   /** Druckwellen und Rollstaub: wachsen und verblassen. */
@@ -71,6 +73,7 @@ export class Renderer {
     this.labels = [];
     this.scorch = [];
     this.bolts = [];
+    this.fallen = [];
     this.flash = 0;
     this.rings = [];
     this.ghosts = [];
@@ -124,11 +127,25 @@ export class Renderer {
   }
 
   resize() {
-    const ratio = Math.min(2, devicePixelRatio || 1);
+    const ratio = Math.min(2, devicePixelRatio || 1) * this.quality;
     this.canvas.width = Math.round(innerWidth * ratio);
     this.canvas.height = Math.round(innerHeight * ratio);
     this.vignette = null;
     this.unit = Math.max(34, Math.min(62, Math.max(innerHeight / 16, innerWidth / 30))) * ratio;
+  }
+
+  /** Bildauflösung. Ruckelt es länger, wird sie in Stufen kleiner, damit das Spiel flüssig bleibt. */
+  private quality = 1;
+  private slow = 0;
+  private steady = new URLSearchParams(location.search).has('test');
+  private watchSpeed(dt: number) {
+    if (this.steady || document.hidden || this.quality <= 0.55) return;
+    // dt über 26 ms heißt unter 38 Bilder je Sekunde.
+    this.slow = Math.max(0, this.slow + (dt > 0.026 ? dt : -dt * 1.5));
+    if (this.slow < 3) return;
+    this.slow = 0;
+    this.quality *= 0.8;
+    this.resize();
   }
 
   toWorld(clientX: number, clientY: number) {
@@ -168,7 +185,10 @@ export class Renderer {
       } else if (e.type === 'felled') this.burst(e.x, e.y - 0.6, ['#4f9a50', '#7dbb58', '#c69355'], 18, 1.7);
       else if (e.type === 'broken') { this.burst(e.x, e.y, ['#c69355', '#8a5a34', '#b7b8b1'], 16, 1.4); this.shake = 0.25; }
       else if (e.type === 'built') this.burst(e.x, e.y + 0.3, ['#ecd9b0', '#cdb98a'], 10);
-      else if (e.type === 'crabDead') this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : e.kind === 'runner' ? ['#2fa7c4', '#93e6f2', '#ffffff'] : e.kind === 'hermit' ? ['#f0935a', '#ecd2a0', '#b98352'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      else if (e.type === 'crabDead') {
+        if (e.kind !== 'boss') this.fallen.push({ kind: e.kind, x: e.x, y: e.y, life: 0.9, dir: Math.sign(e.x - g.player.x) || 1 });
+        this.burst(e.x, e.y, e.kind === 'frog' ? ['#a9c934', '#6a3a86', '#e6e59a'] : e.kind === 'brute' ? ['#4b4050', '#ff8a3c', '#2b232f'] : e.kind === 'runner' ? ['#2fa7c4', '#93e6f2', '#ffffff'] : e.kind === 'hermit' ? ['#f0935a', '#ecd2a0', '#b98352'] : ['#e4573d', '#ff8a66', '#ffd9c2'], 14, 1.4);
+      }
       else if (e.type === 'rumble') this.shake = Math.max(this.shake, 0.3);
       else if (e.type === 'impact' && e.bolt) {
         this.bolts.push({ x: e.x, y: e.y, life: 0.34, seed: e.x * 7 + e.y });
@@ -186,6 +206,7 @@ export class Renderer {
   }
 
   render(g: Game, w: World, dt: number, ghost: Ghost | null) {
+    this.watchSpeed(dt);
     const c = this.c, W = this.canvas.width, H = this.canvas.height, u = this.unit, p = g.player, time = g.time;
     const follow = 1 - Math.exp(-dt * 7);
     const leaving = this.depart && boatOf(g), gone = leaving ? this.sailed() : { x: 0, y: 0 }, at = leaving ? centerOf(leaving) : p;
@@ -246,7 +267,7 @@ export class Renderer {
       c.strokeStyle = `rgba(${r.color},${(1 - t) * (r.soft ? 0.3 : 0.85)})`; c.lineWidth = u * (r.soft ? 0.09 : 0.22) * (1 - t) + 1;
       c.beginPath(); c.ellipse(X(r.x), Y(r.y), rad, rad * 0.78, 0, 0, 7); c.stroke();
     }
-    for (const k of g.crabs) if (k.kind === 'boss' && k.castEnd !== undefined && def.look === 'beach') {
+    for (const k of g.crabs) if (k.kind === 'boss' && k.castEnd !== undefined && (k.look ?? def.look) === 'beach') {
       // Roter Kreis: Hier schlägt der Boss gleich ein.
       const t = Math.max(0, Math.min(1, 1 - (k.castEnd - time) / BOSS.castSeconds)), rx = u * BOSS.slamRadius;
       c.fillStyle = 'rgba(255,70,50,.2)'; c.beginPath(); c.ellipse(X(k.x), Y(k.y), rx, rx * 0.86, 0, 0, 7); c.fill();
@@ -358,7 +379,7 @@ export class Renderer {
       }
       if (k.kind === 'boss') {
         list.push([k.y, () => drawBoss(c, X(k.x), Y(k.y + 0.1), u, {
-          look: def.look, angle: k.angle, time, hurt: time - k.hurtAt < 0.09, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45), depth: depthAt(g, w, k.x, k.y), id: k.id,
+          look: k.look ?? def.look, angle: k.angle, time, hurt: time - k.hurtAt < 0.09, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45), depth: depthAt(g, w, k.x, k.y), id: k.id,
           cast: k.castEnd === undefined ? 0 : Math.max(0.01, Math.min(1, 1 - (k.castEnd - time) / BOSS.castSeconds)),
         })]);
         continue;
@@ -375,6 +396,17 @@ export class Renderer {
         angle: k.angle, time, hurt: time - k.hurtAt < 0.12, biting: Math.max(0, (k.biteAt - time - 0.55) / 0.45),
         depth: depthAt(g, w, k.x, k.y), health: k.hp / maxHp(k), id: k.id, kind: k.kind as CrabKind, cracked: k.cracked,
       })]);
+    }
+    this.fallen = this.fallen.filter((q) => (q.life -= dt) > 0);
+    for (const q of this.fallen) if (seen(q.x, q.y)) {
+      const t = 1 - q.life / 0.9, fly = Math.min(1, t * 2.4), x = q.x + q.dir * fly * 0.6, up = Math.sin(fly * Math.PI) * 0.6;
+      list.push([q.y, () => {
+        c.save(); c.globalAlpha = Math.min(1, q.life * 3);
+        c.translate(X(x), Y(q.y - up - 0.15)); c.rotate(q.dir * fly * Math.PI);
+        if (q.kind === 'frog') drawFrog(c, 0, u * 0.15, u, { angle: Math.PI / 2, hurt: fly < 0.4, puff: 0, air: 0, depth: 0, health: 1 });
+        else drawCrab(c, 0, u * 0.15, u, { angle: Math.PI / 2, time: time * 2, hurt: fly < 0.4, biting: 0, depth: 0, health: 1, id: 0, kind: q.kind as CrabKind, cracked: true });
+        c.restore();
+      }]);
     }
     for (const s of g.shots) if (seen(s.x, s.y)) list.push([s.y, () => {
       const own = s.from !== 'frog', nut = s.from === 'turret', x = X(s.x), y = Y(s.y - 0.4);

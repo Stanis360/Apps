@@ -196,3 +196,5 @@ body:has(#wahl:not([hidden])) :is(#meldungen, #boss) { opacity: 0; }
 .karten span { display: block; margin-top: 7px; font-weight: 600; font-size: 16px; }
 .karten small { display: block; margin-top: 9px; font-size: 14px; color: #7a5a45; }
 @media (max-width: 1180px) { #souvenirs { bottom: 320px; width: 190px; } }
+#karte { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: min(320px, 40vh); border-radius: 14px; box-shadow: 0 0 0 5px rgba(16, 48, 58, .92), 0 10px 26px rgba(4, 18, 26, .5); }
+#karte[hidden] { display: none; }

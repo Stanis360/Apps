@@ -80,7 +80,7 @@ test('der Boss kommt in seiner Nacht einmal, lässt Beute und beim ersten Mal de
   expect(boss.max).toBe(BOSS.hpPerIsland[0]);
   boss.hp = 1; g.player.x = boss.x - 1; g.player.y = boss.y; g.offer = undefined;
   const events = run(0.6, { ...IDLE, swing: true, aim: 0 });
-  expect(events).toContainEqual(expect.objectContaining({ type: 'bossDead', plan: true }));
+  expect(events).toContainEqual(expect.objectContaining({ type: 'bossDead', plan: true, look: 'beach' }));
   expect((g as Game).offer?.length).toBe(3);
   expect(keepPlans(g.plans)).toContain('turret');
   expect(run(1).some((e) => e.type === 'boss')).toBe(false);
