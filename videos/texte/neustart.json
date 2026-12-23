@@ -1,0 +1,76 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Stromausfall!"
+   },
+   {
+    "text": "Und deine Kohlegeneratoren springen nicht mehr an."
+   }
+  ]
+ },
+ {
+  "id": "kreis",
+  "saetze": [
+   {
+    "text": "Das ist ein Teufelskreis: Ohne Strom kein Wasser."
+   },
+   {
+    "text": "Und ohne Wasser kein Strom."
+   }
+  ]
+ },
+ {
+  "id": "trennen",
+  "saetze": [
+   {
+    "text": "So kommst du raus: Trenne die Wasserextraktoren und die Kohle-Miner vom Hauptnetz."
+   }
+  ]
+ },
+ {
+  "id": "netz",
+  "saetze": [
+   {
+    "text": "Häng sie an ein eigenes kleines Netz, mit Biomassegeneratoren."
+   },
+   {
+    "text": "Drei Extraktoren und zwei Miner brauchen 70 Megawatt."
+   },
+   {
+    "text": "Drei Biomassegeneratoren liefern 90, das passt."
+   }
+  ]
+ },
+ {
+  "id": "laeuft",
+  "saetze": [
+   {
+    "text": "Wasser läuft, Kohle läuft, und deine acht Generatoren tanken wieder auf!"
+   }
+  ]
+ },
+ {
+  "id": "hebel",
+  "saetze": [
+   {
+    "text": "Jetzt noch die Sicherung am Strommast einschalten."
+   },
+   {
+    "text": "Und es werde Licht!"
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Lass das kleine Netz für immer getrennt."
+   },
+   {
+    "text": "Dann reißt dich der nächste Ausfall nicht mehr mit."
+   }
+  ]
+ }
+]

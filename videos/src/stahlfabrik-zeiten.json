@@ -1,0 +1,396 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Ohne Stahl geht es ab Stufe 3 nicht mehr weiter.",
+    "von": 0.15,
+    "bis": 2.531
+   },
+   {
+    "text": "Heute bauen wir deine erste richtige Stahlfabrik!",
+    "von": 2.781,
+    "bis": 4.909
+   },
+   {
+    "text": "Mit 90 Stahlbarren pro Minute, aufgeteilt in Träger und Rohre.",
+    "von": 5.159,
+    "bis": 8.572
+   },
+   {
+    "text": "Und das Beste: Es geht am Ende auf den letzten Barren genau auf.",
+    "von": 8.822,
+    "bis": 12.27
+   }
+  ]
+ },
+ {
+  "id": "ziel",
+  "karte": "Das Ziel",
+  "von": 13.17,
+  "saetze": [
+   {
+    "text": "Wir fangen hinten an: Was soll rauskommen?",
+    "von": 13.17,
+    "bis": 15.092
+   },
+   {
+    "text": "Zuerst Stahlträger. Ein Konstruktor macht aus 60 Barren 15 Träger.",
+    "von": 15.342,
+    "bis": 19.71
+   },
+   {
+    "text": "Dann Stahlrohre. Dafür nimmt ein Konstruktor 30 Barren, und macht daraus 20 Rohre.",
+    "von": 19.96,
+    "bis": 25.014
+   },
+   {
+    "text": "60 plus 30, das sind 90 Stahlbarren pro Minute.",
+    "von": 25.264,
+    "bis": 28.573
+   },
+   {
+    "text": "Eine Gießerei schafft 45. Also brauchen wir genau zwei!",
+    "von": 28.823,
+    "bis": 32.593
+   }
+  ]
+ },
+ {
+  "id": "rohstoff",
+  "karte": "Die Rohstoffe",
+  "von": 33.493,
+  "saetze": [
+   {
+    "text": "Und was muss vorne rein?",
+    "von": 33.493,
+    "bis": 34.655
+   },
+   {
+    "text": "Jede Gießerei braucht 45 Eisenerz und 45 Kohle.",
+    "von": 34.905,
+    "bis": 38.777
+   },
+   {
+    "text": "Zusammen sind das 90 Erz und 90 Kohle.",
+    "von": 39.027,
+    "bis": 41.469
+   },
+   {
+    "text": "Wichtig: Es muss rohes Erz sein, keine Eisenbarren!",
+    "von": 41.719,
+    "bis": 44.49
+   },
+   {
+    "text": "Ein normaler Knoten bringt mit Miner Mk.1 aber nur 60.",
+    "von": 44.74,
+    "bis": 48.041
+   },
+   {
+    "text": "Du brauchst also zwei Eisenknoten und zwei Kohleknoten.",
+    "von": 48.291,
+    "bis": 51.123
+   }
+  ]
+ },
+ {
+  "id": "platz",
+  "karte": "Der Platz",
+  "von": 52.023,
+  "saetze": [
+   {
+    "text": "Der beste Platz liegt zwischen Eisen und Kohle.",
+    "von": 52.023,
+    "bis": 54.159
+   },
+   {
+    "text": "Kohle liegt oft weiter weg. Dann bring sie mit einem langen Förderband zum Eisen.",
+    "von": 54.409,
+    "bis": 58.695
+   },
+   {
+    "text": "Die Länge ist egal, das Band braucht ja keinen Strom.",
+    "von": 58.945,
+    "bis": 61.501
+   },
+   {
+    "text": "Es dauert nur beim ersten Mal etwas, bis alles ankommt.",
+    "von": 61.751,
+    "bis": 64.559
+   }
+  ]
+ },
+ {
+  "id": "band",
+  "karte": "Die Falle beim Band",
+  "von": 65.459,
+  "saetze": [
+   {
+    "text": "Jetzt kommt die Falle, in die viele tappen.",
+    "von": 65.459,
+    "bis": 67.134
+   },
+   {
+    "text": "90 Erz passen nicht auf ein Förderband Mk.1, denn das trägt nur 60!",
+    "von": 67.384,
+    "bis": 71.869
+   },
+   {
+    "text": "Dafür gibt es zwei Lösungen.",
+    "von": 72.119,
+    "bis": 73.477
+   },
+   {
+    "text": "Lösung eins: Du nimmst Mk.2. Das schafft 120, und ein Splitter teilt auf beide Gießereien auf.",
+    "von": 73.727,
+    "bis": 80.748
+   },
+   {
+    "text": "Lösung zwei: Jede Gießerei bekommt ihren eigenen Eisenknoten und ihren eigenen Kohleknoten.",
+    "von": 80.998,
+    "bis": 85.95
+   },
+   {
+    "text": "Dann reicht überall Mk.1, denn eine Gießerei braucht ja nur 45.",
+    "von": 86.2,
+    "bis": 90.388
+   }
+  ]
+ },
+ {
+  "id": "giesserei",
+  "karte": "Die Gießereien",
+  "von": 91.288,
+  "saetze": [
+   {
+    "text": "Bauen wir die Gießereien auf.",
+    "von": 91.288,
+    "bis": 92.565
+   },
+   {
+    "text": "Jede hat zwei Eingänge: einen für das Erz und einen für die Kohle.",
+    "von": 92.815,
+    "bis": 96.472
+   },
+   {
+    "text": "Halte die Bänder strikt getrennt.",
+    "von": 96.722,
+    "bis": 98.228
+   },
+   {
+    "text": "Kommt nämlich Kohle auf das Erzband, verstopft es, und alles steht.",
+    "von": 98.478,
+    "bis": 102.005
+   },
+   {
+    "text": "Kreuzen sich zwei Bänder, dann führ eins mit einem Förderlift drüber.",
+    "von": 102.255,
+    "bis": 105.888
+   }
+  ]
+ },
+ {
+  "id": "teilen",
+  "karte": "Der Stahl wird geteilt",
+  "von": 106.788,
+  "saetze": [
+   {
+    "text": "Hinter den Gießereien führst du den Stahl mit einem Fusionator zusammen.",
+    "von": 106.788,
+    "bis": 110.368
+   },
+   {
+    "text": "Auch hier gilt: 90 Barren brauchen ein Band Mk.2.",
+    "von": 110.618,
+    "bis": 113.648
+   },
+   {
+    "text": "Danach kommt ein Splitter: eine Seite für die Träger, eine Seite für die Rohre.",
+    "von": 113.898,
+    "bis": 118.331
+   },
+   {
+    "text": "Aber Moment! Der Splitter teilt doch halb und halb, also 45 und 45?",
+    "von": 118.581,
+    "bis": 124.169
+   },
+   {
+    "text": "Stimmt, aber nur am Anfang.",
+    "von": 124.419,
+    "bis": 125.744
+   },
+   {
+    "text": "Der Konstruktor für Rohre braucht nur 30, also staut es sich dort.",
+    "von": 125.994,
+    "bis": 129.712
+   },
+   {
+    "text": "Und sobald sein Band voll ist, schickt der Splitter den Rest zu den Trägern.",
+    "von": 129.962,
+    "bis": 133.942
+   },
+   {
+    "text": "So stellen sich 30 und 60 ganz von alleine ein!",
+    "von": 134.192,
+    "bis": 136.945
+   }
+  ]
+ },
+ {
+  "id": "strom",
+  "karte": "Der Strom",
+  "von": 137.845,
+  "saetze": [
+   {
+    "text": "Wie viel Strom kostet das Ganze?",
+    "von": 137.845,
+    "bis": 139.394
+   },
+   {
+    "text": "Eine Gießerei braucht 16 Megawatt, ein Konstruktor 4, und ein Miner 5.",
+    "von": 139.644,
+    "bis": 144.08
+   },
+   {
+    "text": "Zwei Gießereien, zwei Konstruktoren und vier Miner, das macht 60 Megawatt.",
+    "von": 144.33,
+    "bis": 148.837
+   },
+   {
+    "text": "Ein einziger Kohlegenerator liefert 75. Der reicht also für die ganze Anlage!",
+    "von": 149.087,
+    "bis": 154.011
+   }
+  ]
+ },
+ {
+  "id": "lager",
+  "karte": "Das Lager",
+  "von": 154.911,
+  "saetze": [
+   {
+    "text": "Am Ende kommen Träger und Rohre in je einen Lagercontainer.",
+    "von": 154.911,
+    "bis": 157.86
+   },
+   {
+    "text": "Das ist wichtig, denn die nächsten Meilensteine sind teuer.",
+    "von": 158.11,
+    "bis": 160.902
+   },
+   {
+    "text": "Für Logistik Mk.3 brauchst du 200 Träger und 200 Rohre.",
+    "von": 161.152,
+    "bis": 165.324
+   },
+   {
+    "text": "Die Rohre sind nach zehn Minuten fertig, die Träger nach gut 13.",
+    "von": 165.574,
+    "bis": 168.874
+   },
+   {
+    "text": "Du kannst also in Ruhe weiterbauen, während sich die Kisten füllen.",
+    "von": 169.124,
+    "bis": 172.537
+   }
+  ]
+ },
+ {
+  "id": "nutzen",
+  "karte": "Was du damit baust",
+  "von": 173.437,
+  "saetze": [
+   {
+    "text": "Und was machst du aus dem Stahl?",
+    "von": 173.437,
+    "bis": 174.728
+   },
+   {
+    "text": "Aus Trägern und Beton wird der Stahlbetonträger.",
+    "von": 174.978,
+    "bis": 177.339
+   },
+   {
+    "text": "Aus Rohren und Draht wird der Stator, und den brauchst du später für Motoren.",
+    "von": 177.589,
+    "bis": 181.611
+   },
+   {
+    "text": "Mit Trägern baust du außerdem Förderbänder Mk.3, die 270 Teile pro Minute tragen.",
+    "von": 181.861,
+    "bis": 187.58
+   },
+   {
+    "text": "Stahl ist ab jetzt überall drin. Zu viel hast du davon nie!",
+    "von": 187.83,
+    "bis": 191.189
+   }
+  ]
+ },
+ {
+  "id": "rezept",
+  "karte": "Das bessere Rezept",
+  "von": 192.089,
+  "saetze": [
+   {
+    "text": "Zum Schluss noch ein Profi-Tipp: Such nach Festplatten!",
+    "von": 192.089,
+    "bis": 195.195
+   },
+   {
+    "text": "Es gibt nämlich ein Alternativrezept, bei dem du doch Eisenbarren nimmst.",
+    "von": 195.445,
+    "bis": 199.328
+   },
+   {
+    "text": "40 Barren und 40 Kohle ergeben damit 60 Stahl.",
+    "von": 199.578,
+    "bis": 202.705
+   },
+   {
+    "text": "Aus derselben Menge Erz und Kohle holst du also anderthalbmal so viel Stahl.",
+    "von": 202.955,
+    "bis": 206.915
+   },
+   {
+    "text": "Du brauchst dafür Schmelzöfen vor der Gießerei, aber das lohnt sich.",
+    "von": 207.165,
+    "bis": 210.554
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "Alles auf einen Blick",
+  "von": 211.454,
+  "saetze": [
+   {
+    "text": "Fassen wir zusammen.",
+    "von": 211.454,
+    "bis": 212.377
+   },
+   {
+    "text": "90 Erz und 90 Kohle, zwei Gießereien, 90 Stahl.",
+    "von": 212.627,
+    "bis": 216.211
+   },
+   {
+    "text": "Daraus werden jede Minute 15 Träger und 20 Rohre.",
+    "von": 216.461,
+    "bis": 219.538
+   },
+   {
+    "text": "Mk.2 für die vollen Bänder, und Erz und Kohle immer getrennt.",
+    "von": 219.788,
+    "bis": 223.259
+   },
+   {
+    "text": "Was baust du als Erstes aus deinem Stahl? Schreib es in die Kommentare, und bis zum nächsten Mal!",
+    "von": 223.509,
+    "bis": 228.776
+   }
+  ]
+ }
+]

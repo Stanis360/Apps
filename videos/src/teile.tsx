@@ -1,6 +1,6 @@
 import {F, Text, plopp, weg} from './basis';
 
-export type Ware = 'erz' | 'barren' | 'platte' | 'stange' | 'schraube' | 'verstaerkt' | 'kohle' | 'draht' | 'rahmen' | 'kabel' | 'beton' | 'wasser';
+export type Ware = 'erz' | 'barren' | 'platte' | 'stange' | 'schraube' | 'verstaerkt' | 'kohle' | 'draht' | 'rahmen' | 'kabel' | 'beton' | 'wasser' | 'geschenk' | 'zweig' | 'kugelrot' | 'kugelblau' | 'kupfererz' | 'kupferbarren' | 'stahl' | 'rotor' | 'magnet' | 'spule' | 'leiterplatte' | 'wuerfel';
 
 /** Kleines Symbol einer Ware, Kantenlänge etwa g. */
 export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: number}) => {
@@ -27,12 +27,31 @@ export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: 
     kabel: <path d="M-15 8 C-6 -20 6 20 15 -8" fill="none" stroke={F.tinte} strokeWidth={8} strokeLinecap="round" />,
     beton: <path d="M-15 -7 L-4 -15 L15 -9 V8 L4 15 L-15 9Z M-15 -7 L4 0 V15 M4 0 L15 -9" fill="#C9C2B4" {...r} />,
     wasser: <path d="M0 -17 C10 -4 13 2 13 6 A13 11 0 0 1 -13 6 C-13 2 -10 -4 0 -17Z" fill="#4B9CB5" {...r} />,
+    geschenk: (
+      <g>
+        <rect x={-15} y={-8} width={30} height={23} rx={2} fill={F.rot} {...r} />
+        <rect x={-18} y={-13} width={36} height={9} rx={2} fill={F.rot} {...r} />
+        <path d="M0 -13V15" stroke={F.gelb} strokeWidth={6} />
+        <path d="M0 -13C-14 -26 -16 -10 0 -13C16 -10 14 -26 0 -13" fill={F.gelb} {...r} strokeWidth={3} />
+      </g>
+    ),
+    zweig: <path d="M-15 13L13 -15M-6 4L-15 -2M-6 4L0 14M1 -3L-8 -10M1 -3L8 6M7 -9L1 -16M7 -9L15 -3" fill="none" stroke={F.gruen} strokeWidth={6} strokeLinecap="round" />,
+    kugelrot: <g><rect x={-4} y={-18} width={8} height={7} fill={F.gelb} {...r} strokeWidth={3} /><circle cy={2} r={13} fill={F.rot} {...r} /><path d="M-6 -1A7 7 0 0 1 0 -5" fill="none" stroke={F.hell} strokeWidth={3} strokeLinecap="round" /></g>,
+    kugelblau: <g><rect x={-4} y={-18} width={8} height={7} fill={F.gelb} {...r} strokeWidth={3} /><circle cy={2} r={13} fill={F.blau} {...r} /><path d="M-6 -1A7 7 0 0 1 0 -5" fill="none" stroke={F.hell} strokeWidth={3} strokeLinecap="round" /></g>,
+    kupfererz: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#D98245" {...r} />,
+    kupferbarren: <path d="M-17 9 L-11 -9 H11 L17 9Z" fill="#E59A5C" {...r} />,
+    stahl: <g><path d="M-17 9 L-11 -9 H11 L17 9Z" fill="#6F8798" {...r} /><path d="M-8 -3H8" stroke={F.hell} strokeWidth={4} strokeLinecap="round" /></g>,
+    rotor: <g><path d="M0 0L-5 -17H9ZM0 0L17 4L9 15ZM0 0L-13 13L-17 1Z" fill="#C3CBD1" {...r} /><circle r={6} fill={F.gelb} {...r} /></g>,
+    magnet: <g><path d="M-14 -13V2A14 14 0 0 0 14 2V-13H5V2A5 5 0 0 1 -5 2V-13Z" fill={F.rot} {...r} /><path d="M-14 -13H-5V-6H-14ZM5 -13H14V-6H5Z" fill={F.hell} {...r} strokeWidth={3} /></g>,
+    spule: <g><rect x={-17} y={-6} width={34} height={12} rx={3} fill="#AEB8BF" {...r} /><path d="M-10 -13V13M-3 -13V13M4 -13V13M11 -13V13" stroke="#D98245" strokeWidth={5} strokeLinecap="round" /></g>,
+    leiterplatte: <g><rect x={-16} y={-13} width={32} height={26} rx={3} fill="#3F9A6B" {...r} /><rect x={-6} y={-6} width={12} height={12} fill={F.tinte} /><path d="M-6 -2H-12M-6 3H-12M6 -2H12M6 3H12" stroke={F.gelb} strokeWidth={3} /></g>,
+    wuerfel: <g><path d="M0 -17L15 -9V8L0 17L-15 8V-9Z" fill="#2F86E8" {...r} /><path d="M0 -17L15 -9L0 -1L-15 -9Z" fill="#8CC6FF" {...r} /><path d="M0 -1V17" {...r} /></g>,
     rahmen: <path d="M-14 -14 H14 V14 H-14Z M-14 -14 L14 14 M14 -14 L-14 14" fill="none" stroke={F.tinte} strokeWidth={6} strokeLinejoin="round" />,
   };
   return <g transform={`translate(${x} ${y}) scale(${g / 34})`}>{formen[art]}</g>;
 };
 
-const FARBE = {miner: F.gruen, ofen: F.rot, konstruktor: F.gelb, fabrikator: F.blau, manufaktor: F.lila, generator: '#5B636A', schredder: F.lila, lager: '#B08F5F', wasser: '#4B9CB5'};
+const FARBE = {miner: F.gruen, ofen: F.rot, konstruktor: F.gelb, fabrikator: F.blau, manufaktor: F.lila, generator: '#5B636A', schredder: F.lila, lager: '#B08F5F', wasser: '#4B9CB5', giesserei: '#A8593F', labor: '#2F86E8', montage: '#C98A2B'};
 export type Art = keyof typeof FARBE;
 
 /** Maschine von oben. ab = Zeitpunkt des Aufbaus, laeuft = Zeitpunkt, ab dem sie arbeitet. */
@@ -59,8 +78,8 @@ export const Maschine = ({t, x, y, art, name, ware, ab = -9, laeuft = 1e9, b: br
 
 type Punkt = [number, number];
 /** Förderband entlang der Punkte. rate = Teile pro Minute (60 ist ein volles einfaches Band). */
-export const Band = ({t, p, ware, rate = 60, ab = -9, fluss, stopp = 1e9, tempo = 150, voll = 60, dicke = 50, dauer = 0.6, rohr = false}: {
-  t: number; p: Punkt[]; ware?: Ware; rate?: number; ab?: number; fluss?: number; stopp?: number; tempo?: number; voll?: number; dicke?: number; dauer?: number; rohr?: boolean;
+export const Band = ({t, p, ware, rate = 60, ab = -9, fluss, stopp = 1e9, tempo = 150, voll = 60, dicke = 50, dauer = 0.6, rohr = false, farbe = rohr ? '#A9CBD6' : F.band, teil = 34}: {
+  t: number; p: Punkt[]; ware?: Ware; rate?: number; ab?: number; fluss?: number; stopp?: number; tempo?: number; voll?: number; dicke?: number; dauer?: number; rohr?: boolean; farbe?: string; teil?: number;
 }) => {
   if (t < ab) return null;
   const stuecke = p.slice(1).map((q, i) => ({a: p[i], b: q, l: Math.hypot(q[0] - p[i][0], q[1] - p[i][1])}));
@@ -91,13 +110,13 @@ export const Band = ({t, p, ware, rate = 60, ab = -9, fluss, stopp = 1e9, tempo 
       const s = front - k * abstand;
       if (s > Math.min(lang, da)) continue;
       const o = ort(s);
-      waren.push(<Ding key={k} art={ware} x={o.x} y={o.y} g={34} />);
+      waren.push(<Ding key={k} art={ware} x={o.x} y={o.y} g={teil} />);
     }
   }
   return (
     <g>
       <path d={d} stroke={F.bandRand} strokeWidth={dicke} {...strich} />
-      <path d={d} stroke={rohr ? '#A9CBD6' : F.band} strokeWidth={dicke - 10} {...strich} />
+      <path d={d} stroke={farbe} strokeWidth={dicke - 10} {...strich} />
       {pfeile}
       {waren}
     </g>

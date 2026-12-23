@@ -54,16 +54,16 @@ export const kamera = (t: number, blicke: Blick[]) => {
   }
   return a;
 };
-export const Welt = ({blick, breite, hoehe, mitteY = hoehe / 2, children}: {blick: Blick; breite: number; hoehe: number; mitteY?: number; children: ReactNode}) => (
+export const Welt = ({blick, breite, hoehe, mitteY = hoehe / 2, raster, children}: {blick: Blick; breite: number; hoehe: number; mitteY?: number; raster?: string; children: ReactNode}) => (
   <g transform={`translate(${breite / 2} ${mitteY}) scale(${blick.z}) translate(${-blick.x} ${-blick.y})`}>
-    <Raster x={blick.x} y={blick.y} b={breite / blick.z + 200} h={(hoehe * 1.4) / blick.z + 200} />
+    <Raster x={blick.x} y={blick.y} b={breite / blick.z + 200} h={(hoehe * 1.4) / blick.z + 200} farbe={raster} />
     {children}
   </g>
 );
-const Raster = ({x, y, b, h}: {x: number; y: number; b: number; h: number}) => {
+export const Raster = ({x, y, b, h, farbe = F.raster}: {x: number; y: number; b: number; h: number; farbe?: string}) => {
   const s = 80;
   const linien: string[] = [];
   for (let i = Math.floor((x - b / 2) / s); i <= (x + b / 2) / s; i++) linien.push(`M${i * s} ${y - h}V${y + h}`);
   for (let i = Math.floor((y - h) / s); i <= (y + h) / s; i++) linien.push(`M${x - b} ${i * s}H${x + b}`);
-  return <path d={linien.join('')} stroke={F.raster} strokeWidth={3} />;
+  return <path d={linien.join('')} stroke={farbe} strokeWidth={3} />;
 };

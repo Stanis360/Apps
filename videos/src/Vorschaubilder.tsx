@@ -1,0 +1,38 @@
+import type {FC, ReactNode} from 'react';
+import {AbsoluteFill} from 'remotion';
+import {F, Text, Welt} from './basis';
+import {FERTIG as KOHLE, Kraftwerk} from './Kohle';
+import {FERTIG as STAHL, Stahlwerk, Traeger} from './Stahlfabrik';
+import {Ding} from './teile';
+
+const Bild = ({x, y, z, children, werk}: {x: number; y: number; z: number; children: ReactNode; werk: ReactNode}) => (
+  <AbsoluteFill style={{backgroundColor: '#EFE8DA'}}>
+    <svg viewBox="0 0 1920 1080" width="100%" height="100%">
+      <Welt blick={{t: 0, x, y, z}} breite={1920} hoehe={1080}>{werk}</Welt>
+      <path d="M0 0H1010L850 1080H0Z" fill={F.tinte} />
+      <path d="M1010 0L850 1080" stroke={F.gelb} strokeWidth={22} />
+      {children}
+    </svg>
+  </AbsoluteFill>
+);
+
+const KohleBild = () => (
+  <Bild x={400} y={640} z={1.15} werk={<Kraftwerk t={3} p={KOHLE} />}>
+    <Text x={70} y={290} gr={190} anker="start" farbe={F.hell}>KOHLE</Text>
+    <Text x={70} y={640} gr={390} anker="start" farbe={F.gelb}>600</Text>
+    <Text x={70} y={900} gr={210} anker="start" farbe={F.hell}>MW</Text>
+    <circle cx={650} cy={830} r={150} fill={F.hell} /><Ding art="kohle" x={650} y={830} g={190} />
+  </Bild>
+);
+
+const StahlBild = () => (
+  <Bild x={740} y={650} z={1.2} werk={<Stahlwerk t={3} p={STAHL} />}>
+    <Text x={70} y={280} gr={170} anker="start" farbe={F.hell}>ERSTE</Text>
+    <Text x={70} y={530} gr={250} anker="start" farbe={F.gelb}>STAHL</Text>
+    <Text x={70} y={730} gr={170} anker="start" farbe={F.hell}>FABRIK</Text>
+    <circle cx={620} cy={900} r={130} fill={F.hell} /><Traeger x={618} y={905} g={165} />
+  </Bild>
+);
+
+/** Vorschaubilder der langen Videos (1920 x 1080). */
+export const VORSCHAUBILDER: {id: string; bild: FC}[] = [{id: 'KohleBild', bild: KohleBild}, {id: 'StahlfabrikBild', bild: StahlBild}];

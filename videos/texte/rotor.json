@@ -1,0 +1,71 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Dein Fabrikator für Rotoren steht ständig still?"
+   },
+   {
+    "text": "Wir suchen den Täter!"
+   }
+  ]
+ },
+ {
+  "id": "spur1",
+  "saetze": [
+   {
+    "text": "Spur eins, die Eisenstangen: 20 pro Minute. Alles in Ordnung."
+   }
+  ]
+ },
+ {
+  "id": "spur2",
+  "saetze": [
+   {
+    "text": "Spur zwei, die Schrauben: Davon will er 100 pro Minute!"
+   }
+  ]
+ },
+ {
+  "id": "taeter",
+  "saetze": [
+   {
+    "text": "Aber ein Förderband Mk.1 schafft nur 60. Erwischt!"
+   },
+   {
+    "text": "Statt 4 Rotoren bekommst du nur 2,4.",
+    "sprich": "Statt vier Rotoren bekommst du nur zwei Komma vier."
+   }
+  ]
+ },
+ {
+  "id": "loesung",
+  "saetze": [
+   {
+    "text": "Die Lösung: Das Schraubenband wird Mk.2, das trägt 120."
+   }
+  ]
+ },
+ {
+  "id": "dahinter",
+  "saetze": [
+   {
+    "text": "Dahinter brauchst du drei Konstruktoren, denn einer macht nur 40 Schrauben."
+   },
+   {
+    "text": "Dazu drei für Stangen, und zwei Schmelzöfen."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Ein normaler Eisenknoten reicht dafür locker."
+   },
+   {
+    "text": "Fall gelöst: Vier Rotoren pro Minute!"
+   }
+  ]
+ }
+]

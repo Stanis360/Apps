@@ -1,0 +1,62 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Ein Kupferknoten, ein Rätsel: Wie viele Kabel holst du da raus?"
+   }
+  ]
+ },
+ {
+  "id": "erz",
+  "saetze": [
+   {
+    "text": "Der Miner bringt 60 Kupfererz pro Minute."
+   },
+   {
+    "text": "Ein Schmelzofen schafft 30, also brauchst du zwei."
+   }
+  ]
+ },
+ {
+  "id": "draht",
+  "saetze": [
+   {
+    "text": "Ein Konstruktor macht aus 15 Barren 30 Draht."
+   },
+   {
+    "text": "60 durch 15, das sind vier Konstruktoren."
+   }
+  ]
+ },
+ {
+  "id": "falle",
+  "saetze": [
+   {
+    "text": "Jetzt die Falle: Das ergibt 120 Draht, aber ein einfaches Förderband trägt nur 60!"
+   }
+  ]
+ },
+ {
+  "id": "loesung",
+  "saetze": [
+   {
+    "text": "Also nimm zwei Bänder."
+   },
+   {
+    "text": "Je zwei Drahtmaschinen füttern einen Konstruktor für Kabel."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Zweimal 30, macht 60 Kabel pro Minute."
+   },
+   {
+    "text": "Und kein einziger Barren bleibt übrig!"
+   }
+  ]
+ }
+]

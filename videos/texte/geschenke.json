@@ -1,0 +1,70 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Dieser Baum macht Geschenke, und zwar ganz ohne Strom!"
+   }
+  ]
+ },
+ {
+  "id": "rate",
+  "saetze": [
+   {
+    "text": "15 Stück pro Minute."
+   },
+   {
+    "text": "Nach einer Stunde sind das 900!"
+   }
+  ]
+ },
+ {
+  "id": "mam",
+  "saetze": [
+   {
+    "text": "Du schaltest ihn im MAM frei, beim FICSMAS-Event."
+   }
+  ]
+ },
+ {
+  "id": "kosten",
+  "saetze": [
+   {
+    "text": "Ein Baum kostet 50 Geschenke, 100 Zweige, 30 rote und 30 blaue Kugeln."
+   },
+   {
+    "text": "Klingt viel?"
+   },
+   {
+    "text": "Alles zusammen steckt da drin nur der Wert von 195 Geschenken."
+   }
+  ]
+ },
+ {
+  "id": "rechnung",
+  "saetze": [
+   {
+    "text": "Und jetzt kommt's: Nach 13 Minuten hat sich der Baum selbst bezahlt!"
+   }
+  ]
+ },
+ {
+  "id": "bauen",
+  "saetze": [
+   {
+    "text": "Wichtig: Er liefert nur, wenn ein Förderband dranhängt."
+   },
+   {
+    "text": "Also Band dran, Lagercontainer dahinter, fertig."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Aber beeil dich: Mitte Januar ist Schluss, dann stehen alle Bäume still."
+   }
+  ]
+ }
+]

@@ -5,6 +5,9 @@ Animierte Erklärvideos zu Fabrikspielen, gebaut mit [Remotion](https://www.remo
 | Video | Text | Bild |
 |---|---|---|
 | `Reel` (Hochformat): 5 verstärkte Eisenplatten pro Minute | `texte/reel.json` | `src/Reel.tsx`, `src/Platten.tsx` |
+| `Kohle`: Kohlestrom komplett, 600 MW | `texte/kohle.json` | `src/Kohle.tsx` |
+| `Stahlfabrik`: Die erste Stahlfabrik | `texte/stahlfabrik.json` | `src/Stahlfabrik.tsx` |
+| 7 Reels für Woche 1, Kennungen in `src/woche1/liste.ts` | `texte/geschenke.json` und weitere | `src/woche1/` |
 | `Tipps`: 10 Satisfactory-Tipps | `texte/tipps.json` | `src/Tipps.tsx` |
 
 ## Bauen
@@ -19,6 +22,8 @@ python scripts/sprechen.py reel /tmp/sherpa-onnx-supertonic-3-tts-int8-2026-05-1
 scripts/bilder.sh Reel 30,300,900                                                  # Prüfbilder nach out/bogen.jpg
 scripts/fertig.sh Reel out/reel.mp4                                                # fertiges Video
 ```
+
+Prüfbilder für jeden Satz eines Videos: `python scripts/standbilder.py Kohle kohle`. Bausteine: `src/Rahmen.tsx` für Reels, `src/Lang.tsx` für lange Videos mit Kapiteln.
 
 `CHROME` setzt den Browser fürs Rendern, Standard ist `/opt/pw-browsers/chromium` in der Claude-Umgebung.
 
