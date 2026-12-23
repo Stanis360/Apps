@@ -43,6 +43,7 @@ i.s{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:inset 0 0 0 1p
 #store .sw{margin-top:8px;color:var(--red);font-weight:500;min-height:32px;text-decoration:underline;text-underline-offset:3px}
 #kern{position:fixed;inset:0;width:100%;height:100%;display:block;background:#1b1524}
 #port canvas{width:100%;height:100%;border-radius:50%;display:block}
+#laden{position:fixed;inset:0;z-index:9;background:var(--space);color:#fff;display:grid;place-content:center;justify-items:center;gap:10px}#laden b{font-size:44px;line-height:1.1}#laden span{color:#d8cbd6;font-size:16px}#laden>i{display:block;width:280px;height:8px;margin-top:8px;border-radius:4px;background:#ffffff24;overflow:hidden}#ladebalken{display:block;height:100%;width:0;background:#f2b134}
 #pick{position:fixed;inset:0;background:var(--space);color:#fff;overflow:auto;display:flex;flex-direction:column}
 #pick header{padding:26px 24px 0;text-align:center}#pick h1{font-size:clamp(32px,5vw,52px)}#pick header p{margin:8px auto 0;font-size:17px;max-width:36em;color:#e4d9e2}
 #cards{flex:1;display:grid;grid-template-columns:1fr 1fr;max-width:1240px;width:100%;margin:0 auto;gap:24px;padding:8px 24px 0}
@@ -170,22 +171,54 @@ body:has(.tafel:not([hidden])) #meldung{top:auto;bottom:20px}
 #info #iwahl .laden{width:100%;background:var(--red);color:#fff;font-weight:600}
 #sieg .leise{background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px;display:block;margin:4px auto 0}
 #meldung:has(~ #sterne:not([hidden])){top:auto;bottom:20px;left:calc(50% - 195px)}
+/* Bedienpulte wie die Maschinen draußen: cremefarbener Lack, dunkle Fassung, Nieten in den Ecken, Symbole in Vertiefungen. */
+:root{--mulde:radial-gradient(120% 110% at 50% 18%,#6a5b72,#3a2e42 62%,#2a2031);--niete:radial-gradient(circle at 35% 30%,#fff 0 12%,#b7a992 38%,#75675c 72%,#0000 76%)}
+.panel,#knoepfe button{background:var(--niete) 5px 5px/7px 7px no-repeat,var(--niete) calc(100% - 5px) 5px/7px 7px no-repeat,var(--niete) 5px calc(100% - 5px)/7px 7px no-repeat,var(--niete) calc(100% - 5px) calc(100% - 5px)/7px 7px no-repeat,linear-gradient(#faf3e5,#eee2cc);border-radius:11px;box-shadow:0 0 0 2px #2f2438,0 0 0 3px #ffffff30,inset 0 2px 0 #ffffffd9,inset 0 -4px 0 #b9a58338,0 12px 26px #12081a70}
+#labor:hover,#knoepfe button:hover{filter:brightness(1.05)}#knoepfe{gap:12px;left:calc(50% + 122px)}
+#labor,#meldung,#back,#knoepfe button{background:linear-gradient(#faf3e5,#eee2cc)}#knoepfe [aria-pressed=true]{background:linear-gradient(#4a3d54,#2a2031)!important}
+#meldung{border:0;box-shadow:0 0 0 3px var(--gold),0 0 0 5px #2f2438,0 12px 30px #12081a90}
+#store h1{padding-bottom:8px;border-bottom:2px solid #d9421f}#power h2,#ziel h2{padding-bottom:5px;border-bottom:2px solid #d9421f;margin-bottom:7px}
+#store #extra{gap:4px 10px;margin-top:10px}#extra canvas{width:28px;height:28px;border-radius:6px;background:var(--mulde);box-shadow:inset 0 1px 3px #0009}#extra li{gap:5px}
+#bar{gap:6px;align-items:flex-start}#bar button{width:84px;padding:4px 3px 6px;border-radius:10px}#bar canvas{width:78px;height:70px;margin:0 auto 5px;border-radius:8px;background:var(--mulde);box-shadow:inset 0 2px 6px #000a,inset 0 -1px 0 #ffffff26,0 1px 0 #fff}
+#bar kbd{left:9px;top:7px;color:#fff;opacity:.9;z-index:1;text-shadow:0 1px 2px #000}#bar button:hover{background:#e2d4b9}#bar button[aria-pressed=true]{background:linear-gradient(#e9532d,#c23613);box-shadow:0 0 0 2px var(--gold)}
+#bar .zeichen{width:78px}#bar .zeichen kbd{color:inherit;text-shadow:none}#gruppen{gap:6px}#gruppen button{border-radius:7px}
+#info #iwahl .waren button,#iwahl .waren button{background:var(--mulde)}#info #iwahl .waren [aria-pressed=true]{background:var(--mulde);box-shadow:0 0 0 3px var(--red)}
+#port{box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}#goal{background:linear-gradient(#352a40e6,#1b1524e6);box-shadow:0 0 0 2px #2f2438,inset 0 1px 0 #fff2;border-radius:10px;top:226px}
+#hint{background:linear-gradient(#352a40e6,#1b1524e6);box-shadow:inset 0 1px 0 #fff2}
+.f i,.stufen .s i,.zeile h3 canvas,.teile li>canvas,.rezept canvas,.mehr li canvas{background:var(--mulde)}.f i{border-color:#efe4cf;box-shadow:inset 0 3px 8px #0008,0 3px 0 #0005}.stufen .s i{border-color:#efe4cf}
+.f.fertig i,.s.fertig i{border-color:var(--gold)}.f.offen i,.s.offen i{border-color:#f0562f}.f.zu i,.s.zu i{background:#54485b;border-color:#7d6f82}.mehr li.an canvas{background:var(--mulde)}
+#blatt,#sblatt,#sieg div{background:linear-gradient(#faf3e5,#eee2cc)}#bk canvas,#stinhalt canvas{background:var(--mulde);border-radius:7px}
+#los,#slos,#cards .los,#sieg button:not(.leise){background:linear-gradient(#ea5530,#c43814);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #7c210c}#los:disabled,#slos:disabled{background:#ded2be;box-shadow:none}#los.laeuft:disabled{background:#6b5d66}
+#cards .los:hover{background:linear-gradient(#f2643f,#d0421c)}
+#knoepfe button{position:relative}#azahl{position:absolute;right:-6px;top:-7px;min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:14px;line-height:22px;text-decoration:none;box-shadow:0 0 0 2px #2f2438}#azahl:empty{display:none}
+#auftraege{width:min(760px,calc(100vw - 32px))}#aliste{list-style:none;margin:12px 0 0;padding:0}#aliste li{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr) 150px;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+#aliste canvas{background:var(--mulde);border-radius:9px;box-shadow:inset 0 2px 5px #0009}#aliste li>canvas{width:64px;height:64px}#aliste h3{margin:0;font-size:18px}#aliste p{margin:5px 0 0;font-size:14px;color:var(--mute)}
+.spur{height:9px;border-radius:5px;background:#d6c8ae;margin-top:8px;overflow:hidden;box-shadow:inset 0 1px 2px #0004}.spur em{display:block;height:100%;width:0;background:linear-gradient(#f7c552,#e09a1e)}
+.lohn{display:grid;gap:5px}#aliste .lohn p{margin:0}.lohn span{display:flex;gap:8px;align-items:center;font-weight:500}.lohn canvas{width:30px;height:30px;flex:none}
+.tun{display:grid;gap:4px}.tun .gib{min-height:42px;border-radius:10px;color:#fff;font-weight:600;background:linear-gradient(#ea5530,#c43814);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 #7c210c}.tun .gib:disabled{background:#ded2be;color:var(--mute);box-shadow:none;cursor:default}.tun .nein{min-height:32px;font-size:14px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){#aliste li{grid-template-columns:52px 1fr}#aliste li>canvas{width:52px;height:52px}.lohn,.tun{grid-column:2}}
+body.frei>:not(#c):not(#hint):not(#pick):not(#laden){visibility:hidden!important}
+#pause{background:linear-gradient(#faf3e5,#eee2cc);box-shadow:0 0 0 2px #2f2438,0 12px 26px #12081a80}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
+<div id="laden" role="status"><b>Kernwerk</b><span>Lade Maschinen und Gelände</span><i><i id="ladebalken"></i></i></div>
 <canvas id="c" aria-label="Fabrik von oben"></canvas>
 <div id="links"><section class="panel" id="store"><h1 id="pname"></h1><ul id="inv"></ul><ul id="extra"></ul><button class="sw" id="sw">Sternenkarte (M)</button></section>
 <section class="panel" id="info" hidden><button aria-label="Schließen" id="ix">×</button><h2 id="it"></h2><p class="z" id="iz"></p><p id="id"></p><div id="iwahl"></div><button class="weg" id="iw">Abreißen (Kosten zurück)</button></section></div>
 <button class="panel" id="labor"><span id="ltext">Forschung</span><kbd>F</kbd><em id="lbalken"></em></button>
 <div id="knoepfe"><button id="tempo" title="Spieltempo (G)" aria-label="Spieltempo ändern">1×</button>
+<button id="auftrag" title="Aufträge (O)" aria-label="Aufträge der Raumstation" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5.5v15.5h13V5H16M8.5 3.5h7v3.5h-7zM8.8 12l1.6 1.6L13.6 10.4M8.8 17.2h6.4"/></svg><u id="azahl"></u></button>
 <button id="stat" title="Statistik (P)" aria-label="Statistik" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg></button>
 <button id="ton" title="Ton an oder aus (T)" aria-label="Ton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path class="wellen" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="stumm" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <button id="hilfe" title="Alle Tasten (H)" aria-label="Alle Tasten" aria-pressed="false">?</button></div>
 <section class="panel tafel" id="statistik" hidden><button class="zu" aria-label="Schließen" id="stzu">×</button><h2>Statistik</h2><p id="stleer">Die ersten Zahlen kommen in ein paar Sekunden.</p>
 <div id="stinhalt" hidden><h3>Strom in MW</h3><div id="stlegende"></div><svg id="stbild" viewBox="0 0 560 170" role="img" aria-label="Erzeugter und gebrauchter Strom der letzten zehn Minuten"></svg>
 <h3>Waren je Minute</h3><table><thead><tr><th scope="col">Ware</th><th></th><th scope="col">Hergestellt</th><th scope="col">Verbraucht</th></tr></thead><tbody id="stwaren"></tbody></table></div></section>
+<section class="panel tafel" id="auftraege" hidden><button class="zu" aria-label="Schließen" id="azu">×</button><h2>Aufträge der Raumstation</h2><p id="atext"></p><ul id="aliste"></ul></section>
 <section class="panel tafel" id="tasten" hidden><button class="zu" aria-label="Schließen" id="tzu">×</button><h2>Maus und Tasten</h2><dl>
-<dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>W, A, S, D</dt><dd>Karte verschieben, auch mit den Pfeiltasten oder durch Ziehen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
+<dt>1 bis 9</dt><dd>Gebäude wählen</dd><dt>Q und E</dt><dd>Gruppe der Bauleiste wechseln</dd><dt>C oder Mausrad-Klick</dt><dd>Gebäude unter der Maus noch einmal bauen, samt Einstellung</dd><dt>R</dt><dd>Band, Tunnel oder Filter drehen</dd><dt>X oder Rechtsklick</dt><dd>Abreißen, die Kosten kommen zurück</dd><dt>Strg und Z</dt><dd>Bauen oder Abreißen rückgängig machen</dd><dt>W, A, S, D</dt><dd>Karte verschieben, auch mit den Pfeiltasten oder durch Ziehen</dd><dt>Leertaste</dt><dd>Pause</dd><dt>G</dt><dd>Spieltempo: einfach, doppelt, dreifach</dd><dt>F</dt><dd>Forschung, Leistung und Meilensteine</dd><dt>M</dt><dd>Sternenkarte</dd><dt>P</dt><dd>Statistik</dd><dt>O</dt><dd>Aufträge der Raumstation</dd><dt>T</dt><dd>Ton an oder aus</dd><dt>U</dt><dd>Bedienung ausblenden, für freie Sicht und Bildschirmfotos</dd><dt>Esc</dt><dd>Auswahl oder Fenster schließen</dd></dl></section>
 <button id="port" aria-label="Querschnitt des Planeten groß ansehen"><canvas id="pc" width="400" height="400"></canvas><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" fill="none" stroke="#f4ecdc" stroke-width="9"/><circle id="ring" cx="100" cy="100" r="95" fill="none" stroke="#d9421f" stroke-width="9" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/></svg></button>
 <div id="goal"><b id="gnum"></b><span id="gtext">Rohre bis zum Kern</span></div>
 <section class="panel" id="power"></section>

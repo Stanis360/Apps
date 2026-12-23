@@ -1,3 +1,5 @@
+import type { Auftrag } from './auftraege';
+import type { Belag } from './boden';
 import { AB_TIEFE, FLUG, GEBAEUDE, MAST_WEITE, METALLE, METEOR, PLANETEN, PROBEN_IDS, ROHRE, SCHICHTEN, START_BARREN, TAG_SEKUNDEN, TAKT_MAX, TAKT_PLUS, TEILE, TEIL_IDS, TEMPO, TUNNEL_WEITE, WETTER, ausLager, istProbe, planetName, postenName, rezept, zahl } from './daten';
 import type { Kosten, PlanetId, Posten, Probe, Rohstoff, TeilId, Typ, Ware, Zutat } from './daten';
 import { STUFEN, baum, berechneWerte, brauchtForschung, fehlt, finde, forschungsKosten, klar, leistungsPreis, minuten } from './forschung';
@@ -114,6 +116,12 @@ export class Fabrik {
   private readonly amTakt = new Map<Gebaeude, Gebaeude[]>();
   readonly statistik = new Statistik();
   meteor: Meteor | null = null;
+  /** Bodenbeläge nach Feldnummer. */
+  readonly belag = new Map<number, Belag>();
+  /** Offene Aufträge der Raumstation, die nächste Nummer und wie viele schon geliefert sind. */
+  auftraege: Auftrag[] = [];
+  auftragNr = 0;
+  erledigt = 0;
   /** Eingesammelte Meteoriten. */
   gesammelt = 0;
 
@@ -280,6 +288,23 @@ export class Fabrik {
     // Wer auf einen Meteoriten baut, sammelt ihn dabei ein.
     if (this.meteor && felder(typ, x, y).some(([a, b]) => a === this.meteor?.x && b === this.meteor.y)) this.sammle(this.meteor.x, this.meteor.y);
     return this.setze(typ, x, y, richtung);
+  }
+
+  /** Legt einen Bodenbelag für einen Barren, auch unter vorhandene Gebäude. Liefert den Hinderungsgrund oder null. */
+  belege(x: number, y: number, art: Belag): string | null {
+    if (!drin(x, y)) return 'Hier endet die Karte.';
+    if (this.gesperrt(x, y)) return `Auf ${PLANETEN[this.id].weg} hält kein Boden.`;
+    const alt = this.belag.get(feld(x, y));
+    if (alt === art) return null;
+    if (!alt) { if (this.lager.barren < 1) return 'Dir fehlt 1 Barren.'; this.lager.barren--; }
+    this.belag.set(feld(x, y), art);
+    return null;
+  }
+  /** Nimmt den Belag wieder auf, der Barren kommt zurück. */
+  raeumeBelag(x: number, y: number): boolean {
+    if (!drin(x, y) || !this.belag.delete(feld(x, y))) return false;
+    this.lager.barren++;
+    return true;
   }
 
   /** Stellt ein Gebäude ohne Prüfung und ohne Kosten auf (Kapsel, Laden). */

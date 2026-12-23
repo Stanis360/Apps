@@ -3,6 +3,7 @@ import type { PlanetId, TeilId, Typ, Ware } from './daten';
 import type { Gebaeude, Richtung } from './fabrik';
 import { KRISTALL, kristall } from './erzbilder';
 import { TEILBILDER } from './teilebilder';
+import { hatBand, maleBand3d, maleWare3d } from './bilder3d';
 
 /** Alle Figuren in Feldmaßen: ein Feld ist 1 breit, der Aufrufer skaliert. */
 export type Stift = CanvasRenderingContext2D;
@@ -575,7 +576,14 @@ const bandbilder = new Map<string, HTMLCanvasElement>();
 
 /** Ein Bandstück. Jede Form gibt es einmal je Bewegungsschritt als fertiges Bild. */
 export function maleBand(x: Stift, r: Richtung, zu: Richtung[], t: number) {
-  const n = Math.floor(((((t * 4) % 1) + 1) % 1) * BILDER_JE_TAKT), k = `${r}${zu.join('')}/${n}`;
+  const takt = (((t * 4) % 1) + 1) % 1;
+  if (hatBand()) {
+    let maske = 0;
+    for (const z of zu) maske |= 1 << ((z - r + 3) % 4);
+    maleBand3d(x, r, maske & 7 || 2, Math.floor(takt * 12));
+    return;
+  }
+  const n = Math.floor(takt * BILDER_JE_TAKT), k = `${r}${zu.join('')}/${n}`;
   let c = bandbilder.get(k);
   if (!c) {
     c = document.createElement('canvas');
@@ -634,6 +642,7 @@ const warenbilder = new Map<string, HTMLCanvasElement>();
 /** q wählt eine von vier Formen eines Rohstoffs. */
 export function zeichneWare(x: Stift, ware: Ware, a: number, b: number, q: number, id: PlanetId, z = 1) {
   const roh = ware === 'erz' || ware === 'roh' || ware === 'eis', form = roh ? Math.abs(Math.floor(q * 1.7)) % 4 : 0, k = `${id}${ware}${form}`;
+  if (maleWare3d(x, ware, a, b, form, id, z)) return;
   let c = warenbilder.get(k);
   if (!c) {
     c = document.createElement('canvas');

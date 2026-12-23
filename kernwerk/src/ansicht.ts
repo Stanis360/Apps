@@ -4,11 +4,13 @@ import { maleBoden, maleGlut, maleWege } from './bilder';
 import { maleErze } from './erzbilder';
 import { Gelaende } from './gelaende';
 import { FARBEN as C, TAU, aufBand, dampf, dot, klemme, maleBand, mix, rr, zeichneWare } from './figuren';
-import { FIGUREN, maleDrohne } from './gebaeudebilder';
+import { FIGUREN, bildname, maleDrohne } from './gebaeudebilder';
+import { DEKO_ARTEN, DEKO_FORMEN, hatDeko, hatHaus, maleBelag, maleDeko, maleHaus, maleNachtlicht, maleSchatten } from './bilder3d';
+import { maleFunken, maleSchwaden } from './schwaden';
 import type { Stift } from './figuren';
 import { MASTEN, PUMPEN, felder } from './fabrik';
 import type { Fabrik, Gebaeude, Mastort, Richtung } from './fabrik';
-import { BREITE, HOEHE } from './karte';
+import { BREITE, HOEHE, feld, zufall } from './karte';
 
 export const FELD = 48;
 
@@ -55,7 +57,7 @@ function scheinbild(): HTMLCanvasElement {
 /** Teil eines Bauplans, relativ zur Ecke oben links. */
 export interface Planteil { typ: Typ; x: number; y: number; richtung: Richtung; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle']; ziel?: string }
 export interface Vorschau { typ: Typ; x: number; y: number; richtung: Richtung; frei: boolean; wahl?: Gebaeude['wahl']; rolle?: Gebaeude['rolle'] }
-export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; /** Umkreise aller Strommasten zeigen. */ netz: boolean; raster: boolean; uhr: number }
+export interface Bild { gewaehlt: Gebaeude | null; abriss: Gebaeude | null; vorschau: Vorschau[]; auswahl: [number, number, number, number] | null; /** Umkreise aller Strommasten zeigen. */ netz: boolean; raster: boolean; /** Feld unter dem Bodenpinsel. */ pinsel?: [number, number] | null; uhr: number }
 
 /** Staub beim Bauen, Abreißen und Einschlagen. */
 interface Wolke { x: number; y: number; r: number; seit: number; farbe?: string }
@@ -71,6 +73,12 @@ export class Ansicht {
   private readonly glut: HTMLCanvasElement;
   /** Licht je Bildschirmstelle in Viertelauflösung: Mondlicht, dazu jede Lampe. */
   private readonly lichtbild = document.createElement('canvas');
+  /** Schattenwurf und Nachtlicht der 3D-Bilder in halber Auflösung, dazu ein kleines Bild für den Lichthof. */
+  private readonly schattenbild = document.createElement('canvas');
+  private readonly leuchtbild = document.createElement('canvas');
+  private readonly hof = document.createElement('canvas');
+  /** Felsen und Pflanzen auf freiem Grund: Feld, Art, Form, Versatz und Größe. */
+  private readonly deko: { x: number; y: number; art: number; form: number; u: number; v: number; z: number; abstand: number }[] = [];
   private readonly schein = scheinbild();
   private readonly flocken = Array.from({ length: 70 }, () => [Math.random(), Math.random(), 0.5 + Math.random()]);
 
@@ -78,6 +86,25 @@ export class Ansicht {
     this.gelaende = Gelaende.lade(f.karte);
     this.erze = maleErze(f.karte);
     this.glut = maleGlut(f.karte);
+    const rnd = zufall(301 + f.karte.system * 17 + f.id.length * 5), [ka, kb] = f.karte.kapsel;
+    for (let y = 0; y < HOEHE; y++) for (let x = 0; x < BREITE; x++) {
+      // Felsen stehen in Grüppchen, dazwischen bleibt Platz.
+      const dicht = Math.sin(x * 0.42 + 1.3) + Math.sin(y * 0.55 + x * 0.21) + Math.sin((x - y) * 0.33 + 2), [p, art, form, u, v, z] = Array.from({ length: 6 }, rnd);
+      if (p > 0.05 + Math.max(0, dicht) * 0.11 || f.karte.erz(x, y) || Math.hypot(x - ka - 0.5, y - kb - 0.5) < 3) continue;
+      this.deko.push({ x, y, art: Math.floor(art * DEKO_ARTEN), form: Math.floor(form * DEKO_FORMEN), u: (u - 0.5) * 0.5, v: (v - 0.5) * 0.4, z: 0.7 + z * z * 0.7, abstand: f.karte.abstand(x, y) });
+    }
+  }
+
+  /** Felsen und Pflanzen auf allen Feldern, die noch frei sind. */
+  private natur(x: Stift, sicht: Gebaeude[], ax: number, ay: number, bx: number, by: number) {
+    if (!hatDeko()) return;
+    const belegt = new Set<number>();
+    for (const g of sicht) for (const [a, b] of felder(g.typ, g.x, g.y)) belegt.add(feld(a, b));
+    const m = this.f.meteor;
+    for (const d of this.deko) {
+      if (d.x + 2 < ax || d.x - 1 > bx || d.y + 1 < ay || d.y - 1 > by || d.abstand < this.f.wegBreite + 0.75 || belegt.has(feld(d.x, d.y)) || this.f.belag.has(feld(d.x, d.y)) || (m && m.x === d.x && m.y === d.y)) continue;
+      maleDeko(x, this.f.id, d.art, d.form, d.x + 0.5 - 0.5 * d.z + d.u, d.y + 0.55 - 0.55 * d.z + d.v, d.z);
+    }
   }
 
   /** Zeigt, dass hier gerade gebaut oder abgerissen wurde. */
@@ -142,7 +169,9 @@ export class Ansicht {
     const z = FELD * k.zoom * dpr;
     x.setTransform(z, 0, 0, z, (innerWidth / 2) * dpr - k.x * z, (innerHeight / 2) * dpr - k.y * z);
     this.untergrund(x, dpr, b.uhr);
+    for (const [n, art] of f.belag) { const a = n % BREITE, q = Math.floor(n / BREITE); if (a > k.x - innerWidth / FELD / k.zoom / 2 - 1 && a < k.x + innerWidth / FELD / k.zoom / 2 && q > k.y - innerHeight / FELD / k.zoom / 2 - 1 && q < k.y + innerHeight / FELD / k.zoom / 2) maleBelag(x, art, a, q); }
     if (b.raster) this.raster(x, f.id === 'lava');
+    if (b.pinsel) { x.strokeStyle = '#fff'; x.lineWidth = 0.06; x.strokeRect(b.pinsel[0], b.pinsel[1], 1, 1); }
 
     const [ax, ay] = k.welt(-60, -60), [bx, by] = k.welt(innerWidth + 60, innerHeight + 110);
     const sicht = f.gebaeude.filter((g) => g.x + 2 > ax && g.x < bx && g.y + 2 > ay && g.y - 1 < by);
@@ -159,11 +188,14 @@ export class Ansicht {
         const [u, v] = aufBand(w.von, g.richtung, w.pos);
         zeichneWare(x, w.ware, g.x + u, g.y + v, g.x + g.y, f.id, w.ware === 'rohr' ? 0.62 : 1);
       }
+    this.natur(x, sicht, ax, ay, bx, by);
     if (f.w.ponton || f.anzahl('magma')) this.pontons(x, haeuser);
     this.schatten(x, haeuser);
     const flug = f.meteor && f.meteor.t < METEOR.flug;
     if (!flug) this.meteorit(x, b.uhr);
     for (const g of haeuser) this.haus(x, g);
+    const wind = f.unwetter > 0 ? 2.6 : 0.8;
+    if (!this.ruhig) for (const g of haeuser) maleSchwaden(x, g, wind, k.zoom < 0.7);
     this.staubwolken(x);
     this.drohnen(x, b.uhr);
     this.licht(x, haeuser);
@@ -259,10 +291,24 @@ export class Ansicht {
       for (const g of haeuser) { const s = GEBAEUDE[g.typ].groesse, i = SCHMAL.has(g.typ) ? 0.24 : 0; x.roundRect(g.x - r + i, g.y - r + 0.06 + i * 1.6, s + 2 * r - 2 * i, s + 2 * r - i * 2, 0.16); }
       x.fill();
     }
-    const sx = this.sonne;
+    const sx = this.sonne, k = this.kamera, b = innerWidth / FELD / k.zoom, hb = innerHeight / FELD / k.zoom, bild = this.schattenbild, y = bild.getContext('2d')!;
+    const B = Math.ceil(innerWidth / 2), H = Math.ceil(innerHeight / 2), je = B / b;
+    if (bild.width !== B || bild.height !== H) { bild.width = B; bild.height = H; }
+    y.setTransform(1, 0, 0, 1, 0, 0); y.globalAlpha = 1; y.globalCompositeOperation = 'source-over';
+    y.clearRect(0, 0, B, H);
+    y.setTransform(je, 0, 0, je, -(k.x - b / 2) * je, -(k.y - hb / 2) * je);
+    for (const g of haeuser) {
+      const name = bildname(g.typ, g);
+      if (hatHaus(name)) this.amOrt(y, g.x, g.y, () => maleSchatten(y, name, sx, je));
+    }
+    y.setTransform(1, 0, 0, 1, 0, 0); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#1b0d2c'; y.fillRect(0, 0, B, H);
+    x.globalAlpha = 0.12 + 0.46 * this.f.licht;
+    x.drawImage(bild, k.x - b / 2, k.y - hb / 2, b, hb);
+    x.globalAlpha = 1;
     x.fillStyle = `rgba(25,12,40,${0.1 + 0.26 * this.f.licht})`;
     x.beginPath();
     for (const g of haeuser) {
+      if (hatHaus(bildname(g.typ, g))) continue;
       const h = FIGUREN[g.typ as keyof typeof FIGUREN].hoehe, s = GEBAEUDE[g.typ].groesse, schmal = SCHMAL.has(g.typ);
       const a = g.x + (schmal ? 0.42 : 0.1), c = g.y + (schmal ? 0.6 : 0.3), w = schmal ? 0.16 : s - 0.2, d = schmal ? 0.12 : s - 0.36, ox = h * sx, oy = h * 0.38;
       const p = ox > 0
@@ -302,12 +348,42 @@ export class Ansicht {
     }
     x.globalCompositeOperation = 'lighter';
     if (lava) { x.globalAlpha = (0.1 + dunkel * 0.3) * glut; x.drawImage(this.glut, 0, 0, BREITE, HOEHE); }
+    if (lampen.length) this.leuchten(x, haeuser, dunkel, ax, ay, b, h);
+    if (!this.ruhig) for (const g of haeuser) maleFunken(x, g);
     for (const g of lampen) for (const [u, v, r] of FIGUREN[g.typ as keyof typeof FIGUREN].lampen) {
-      x.globalAlpha = dunkel * 0.3;
+      x.globalAlpha = dunkel * (hatHaus(g.typ) ? 0.16 : 0.3);
       x.drawImage(this.schein, g.x + u - r * 0.8, g.y + v - r * 0.8, r * 1.6, r * 1.6);
     }
     x.globalAlpha = 1;
     x.globalCompositeOperation = 'source-over';
+  }
+
+  /** Fenster, Glut und Lampen der 3D-Bilder. Gebäude weiter vorn verdecken das Licht dahinter. */
+  private leuchten(x: Stift, haeuser: Gebaeude[], dunkel: number, ax: number, ay: number, b: number, h: number) {
+    const c = this.leuchtbild, y = c.getContext('2d')!, B = Math.ceil(innerWidth * 0.75), H = Math.ceil(innerHeight * 0.75), je = B / b;
+    if (c.width !== B || c.height !== H) { c.width = B; c.height = H; this.hof.width = Math.ceil(B / 10); this.hof.height = Math.ceil(H / 10); }
+    y.setTransform(1, 0, 0, 1, 0, 0); y.globalAlpha = 1; y.globalCompositeOperation = 'source-over';
+    y.clearRect(0, 0, B, H);
+    for (const g of haeuser) {
+      const name = bildname(g.typ, g);
+      if (!hatHaus(name)) continue;
+      y.setTransform(je, 0, 0, je, (g.x - ax) * je, (g.y - ay) * je);
+      y.globalAlpha = 1; y.globalCompositeOperation = 'destination-out';
+      maleHaus(y, name, g.uhr, je);
+      if (!g.arbeitet && g.typ !== 'kapsel') continue;
+      y.globalAlpha = 0.9 + 0.1 * Math.sin(g.uhr * 5 + g.x * 3 + g.y);
+      y.globalCompositeOperation = 'lighter';
+      maleNachtlicht(y, name, je);
+    }
+    const z = this.hof.getContext('2d')!;
+    z.clearRect(0, 0, this.hof.width, this.hof.height);
+    z.imageSmoothingQuality = 'high';
+    z.drawImage(c, 0, 0, this.hof.width, this.hof.height);
+    x.globalAlpha = dunkel;
+    x.drawImage(c, ax, ay, b, h);
+    x.globalAlpha = dunkel * 0.55;
+    x.drawImage(this.hof, ax, ay, b, h);
+    x.globalAlpha = 1;
   }
 
   /** Blinkendes Zeichen über Maschinen, denen Strom ganz fehlt oder deren Ausgang voll ist. */

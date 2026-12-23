@@ -3,6 +3,7 @@ import type { PlanetId, Typ, Ware } from './daten';
 import { FARBEN as C, GRUNDFIGUREN, TAU, block, can, dampf, dot, hex, klemme, mix, rr, stroke, zeichneWare } from './figuren';
 import type { Figur, Stift } from './figuren';
 import { maleZahnrad } from './teilebilder';
+import { hatHaus, maleHaus, maleTunnel3d } from './bilder3d';
 
 const rauch = (x: Stift, t: number, a: number, b: number, n = 3) => {
   for (let k = 0; k < n; k++) {
@@ -52,7 +53,7 @@ const reaktor = (ring: string, mitte: string, hoehe: number): Figur => ({
   },
 });
 
-export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
+const GEZEICHNET: Record<Exclude<Typ, 'band'>, Figur> = {
   ...GRUNDFIGUREN,
   labor: {
     hoehe: 0.7, lampen: [[1, 0.8, 1.6]],
@@ -372,7 +373,79 @@ export const FIGUREN: Record<Exclude<Typ, 'band'>, Figur> = {
   magma: reaktor('#ff7a1f', '#ffd25a', 0.4),
 };
 
+const ringe = (x: Stift, a: number, b: number, t: number, r: number, farbe: string, n = 1) => {
+  for (let k = 0; k < n; k++) {
+    const q = (t * 0.6 + k / n) % 1;
+    x.strokeStyle = `rgba(${farbe},${0.85 * (1 - q)})`; x.lineWidth = 0.045;
+    x.beginPath(); x.ellipse(a, b, 0.13 + q * r, (0.13 + q * r) * 0.82, 0, 0, TAU); x.stroke();
+  }
+};
+/** Was sich je nach Zustand ändert und deshalb über das 3D-Bild gezeichnet wird. */
+const DARUEBER: Partial<Record<Typ, Figur['male']>> = {
+  teilewerk: (x, _t, _o, p, g) => zeichneWare(x, g?.wahl && !ausLager(g.wahl) ? (g.wahl as Ware) : 'zahnrad', 1, 1.68, 0, p, 1.05),
+  filter(x, _t, _o, p, g) {
+    x.save(); x.translate(0, -0.2); gedreht(x, g?.richtung ?? 1, () => pfeil(x, 0.9, 0.5, C.gold, 0.9)); x.restore();
+    zeichneWare(x, (g?.wahl as Ware) ?? 'barren', 0.5, 0.28, 0.4, p, 0.9);
+  },
+  puffer(x, _t, _o, _p, g) {
+    const voll = klemme((g?.ausgang?.length ?? 60) / 200);
+    for (let k = 0; k < 8; k++) { x.fillStyle = k < voll * 8 ? (k > 5 ? '#ff8a34' : '#ffce5a') : '#3b2f3f'; x.fillRect(0.265 + k * 0.059, 0.682, 0.047, 0.078); }
+  },
+  mast: (x, t, _o, _p, g) => { if (g?.arbeitet) ringe(x, 0.5, -0.83, t, 0.55, '255,214,90'); },
+  umspannwerk: (x, t, _o, _p, g) => { if (g?.arbeitet) ringe(x, 1, -0.93, t, 1, '255,214,90', 2); },
+  taktgeber: (x, t, _o, _p, g) => { if (!g || g.arbeitet) ringe(x, 0.5, 0.05, t, 0.5, '143,227,242'); },
+  station(x, _t, _o, p, g) {
+    if (g?.rolle === 'aus') zeichneWare(x, (g.wahl as Ware) ?? 'barren', 1, 0.6, 0.4, p, 1.5);
+    else if (!g?.flug) maleDrohne(x, 1, 0.64, 0);
+  },
+  frachter(x, _t, _o, _p, g) {
+    const q = g?.arbeitet ? g.fortschritt! : 0, hoch = g?.arbeitet ? (q < 0.4 ? (q / 0.4) ** 2 : q > 0.6 ? ((1 - q) / 0.4) ** 2 : 1) * 14 : 0;
+    if (hoch > 13.9 || !hatHaus('frachter_schiff')) return;
+    x.save(); x.translate(0, -hoch);
+    if (hoch) flamme(x, 1, 0.92, 0.26, q * 90);
+    maleHaus(x, 'frachter_schiff', 0);
+    x.restore();
+  },
+  rampe(x, _t, _o, _p, g) {
+    const n = Object.values(g?.eingang ?? {}).reduce((a, b) => a + b, 0), voll = g?.eingang ? klemme(n / 720) : 1;
+    if (!voll || !hatHaus('rampe_schiff')) return;
+    // Das Schiff wächst mit der Ladung aus dem Gerüst.
+    x.save(); x.beginPath(); x.rect(-0.3, mix(1.35, -1.15, voll), 2.6, 4); x.clip();
+    maleHaus(x, 'rampe_schiff', 0);
+    x.restore();
+  },
+};
+
+/** Triebwerksstrahl, Düse bei (a, b). */
+export function flamme(x: Stift, a: number, b: number, r: number, t: number) {
+  const l = r * (4.6 + Math.sin(t * 7) * 0.5 + Math.sin(t * 17) * 0.3);
+  x.save();
+  x.globalCompositeOperation = 'lighter';
+  for (const [w, h, c] of [[1.15, 1, '#ff5a14'], [0.75, 0.8, '#ff9a3a'], [0.4, 0.55, '#fff0c0']] as const) {
+    const g = x.createLinearGradient(0, b, 0, b + l * h);
+    g.addColorStop(0, c); g.addColorStop(1, `${c}00`);
+    x.fillStyle = g; x.beginPath(); x.moveTo(a - r * w, b); x.quadraticCurveTo(a - r * w * 1.1, b + l * h * 0.4, a, b + l * h); x.quadraticCurveTo(a + r * w * 1.1, b + l * h * 0.4, a + r * w, b); x.fill();
+  }
+  x.restore();
+}
+
+/** Name des 3D-Bilds; Stationen zum Empfangen sehen anders aus. */
+export const bildname = (typ: Typ, g?: { rolle?: string }): string => (typ === 'station' && g?.rolle === 'aus' ? 'station_aus' : typ);
+
+/** Alle Gebäude: als 3D-Bild, sobald es geladen ist, sonst gezeichnet. */
+export const FIGUREN = Object.fromEntries(Object.entries(GEZEICHNET).map(([typ, figur]) => [typ, {
+  ...figur,
+  male(x, t, o, p, g) {
+    if (typ === 'tunnel' && maleTunnel3d(x, g?.richtung ?? 1, g?.rolle === 'aus')) return;
+    const name = bildname(typ as Typ, g);
+    if (!hatHaus(name)) { figur.male(x, t, o, p, g); return; }
+    maleHaus(x, name, t + o * 0.37);
+    DARUEBER[typ as Typ]?.(x, t, o, p, g);
+  },
+} satisfies Figur])) as unknown as Record<Exclude<Typ, 'band'>, Figur>;
+
 export function maleDrohne(x: Stift, a: number, b: number, t: number) {
+  if (hatHaus('drohne')) { x.save(); x.translate(a - 0.5, b - 0.28); maleHaus(x, 'drohne', t); x.restore(); return; }
   for (const [u, v] of [[-0.3, -0.18], [0.3, -0.18], [-0.3, 0.2], [0.3, 0.2]]) {
     stroke(x, [[a, b], [a + u, b + v]], 0.07, C.steelS);
     dot(x, a + u, b + v, 0.15, t ? '#d6d0dea0' : C.steel);

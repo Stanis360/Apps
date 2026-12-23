@@ -139,6 +139,19 @@ void main(){
   o = vec4(clamp(n, -1., 1.) * .5 + .5, f.zw);
 }`;
 
+/** Dritter Schritt: Mulden und Fugen bekommen weniger Himmelslicht. Landet in der Deckkraft der Farbtextur. */
+export const MULDEN = `#version 300 es
+precision highp float;
+uniform sampler2D uForm; layout(location = 0) out vec4 o;
+float hoehe(ivec2 p){ vec2 v = texelFetch(uForm, clamp(p, ivec2(0), textureSize(uForm, 0) - 1), 0).xy; return (v.x + v.y / 255.) * 4.; }
+void main(){
+  ivec2 p = ivec2(gl_FragCoord.xy); float h = hoehe(p), zu = 0.;
+  for (int r = 0; r < 3; r++) { float weit = r == 0 ? 3. : r == 1 ? 8. : 20.; for (int k = 0; k < 10; k++) {
+    float a = float(k) * .6283 + float(r) * .21; zu += clamp((hoehe(p + ivec2(vec2(cos(a), sin(a)) * weit)) - h) * (r == 0 ? 11. : r == 1 ? 5.5 : 2.6) - .05, 0., 1.);
+  } }
+  o = vec4(0, 0, 0, 1. - clamp(zu / 30. * 1.7, 0., 1.));
+}`;
+
 /** Jedes Bild: Boden im Sonnenlicht, dazu der bewegte Fluss. */
 export const ZEIGEN = `${RAUSCHEN}
 uniform sampler2D uFarbe, uForm, uFeld; uniform vec2 uKarte, uKamera, uSchirm; uniform vec3 uSonne; uniform vec3 uTon;
@@ -148,7 +161,7 @@ float quer(vec2 u){ return fbm(u) ; }
 void main(){
   vec2 p = uKamera + (vec2(gl_FragCoord.x, uSchirm.y - gl_FragCoord.y) - uSchirm * .5) / uJeFeld;
   vec4 form = texture(uForm, p / uKarte), feld = texture(uFeld, p / uKarte);
-  vec3 c = texture(uFarbe, p / uKarte).rgb * uTon; vec2 n = (form.xy * 2. - 1.) * (uPlanet == 0 ? .4 : uPlanet == 3 ? .38 : .58); float glanz = form.z, heiss = form.w;
+  vec4 grund = texture(uFarbe, p / uKarte); float offen = mix(1., grund.a, .75); vec3 c = grund.rgb * uTon * mix(vec3(.62, .58, .72), vec3(1.03), offen); vec2 n = (form.xy * 2. - 1.) * (uPlanet == 0 ? .4 : uPlanet == 3 ? .38 : .58); float glanz = form.z, heiss = form.w;
   float korn = rau(p * 26.) * .6 + rau(p * 61.) * .4; c *= .955 + .09 * korn; n += (vec2(rau(p * 19.), rau(p * 19. + 7.)) - .5) * .16;
   float w = uWeite, d = feld.x; if (d < w + 1.6) d += (fbm(p * 1.1) - .5) * .42 + (rau(p * 5.) - .5) * .07;
   float selbst = 0., spiegel = 0.;

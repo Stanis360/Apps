@@ -1,0 +1,127 @@
+import plan from './bilder.json';
+import type { PlanetId, Typ, Ware } from './daten';
+import type { Belag } from './boden';
+import type { Stift } from './figuren';
+
+/** Vorgerenderte 3D-Bilder (siehe render/). Solange oder falls sie fehlen, zeichnet das Spiel seine einfachen Figuren. */
+
+/** Lage im Bogen (x, y, breit, hoch), Ecke in Feldern relativ zum Gebäude, Bildpunkte je Feld. */
+type Fleck = [number, number, number, number, number, number, number];
+interface Hausplan { g: number; /** Tag, Nachtlicht, fünf Schatten, dann die Bewegung. */ r: Fleck[]; dauer?: number }
+const HAUS = plan.haus as unknown as Record<string, Hausplan>, NATUR = plan.natur as unknown as Record<string, Record<string, Fleck>>;
+const VORN = 7;
+
+/** Bogen in voller, halber und viertel Größe: verkleinert flimmert sonst jedes Bild. */
+const boegen = new Map<string, (HTMLImageElement | HTMLCanvasElement)[]>();
+/** Zählt mit, wie viele Bögen da sind: von 0 bis 1. */
+export let geladen = 0;
+
+function lade(name: string): Promise<void> {
+  return new Promise((fertig) => {
+    const b = new Image();
+    b.onload = () => {
+      const stufen: (HTMLImageElement | HTMLCanvasElement)[] = [b];
+      for (let k = 0; k < 2; k++) {
+        const v = stufen[k], c = document.createElement('canvas');
+        c.width = Math.ceil(b.naturalWidth / 2 ** (k + 1)); c.height = Math.ceil(b.naturalHeight / 2 ** (k + 1));
+        const x = c.getContext('2d')!;
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(v, 0, 0, b.naturalWidth / 2 ** (k + 1), b.naturalHeight / 2 ** (k + 1));
+        stufen.push(c);
+      }
+      boegen.set(name, stufen);
+      fertig();
+    };
+    b.onerror = () => fertig();
+    b.src = `bilder/${name}.webp`;
+  });
+}
+
+/** Lädt alle Bögen; Fehlendes wird später gezeichnet statt gezeigt. */
+export async function ladeBilder(schritt: (anteil: number) => void): Promise<void> {
+  const namen = [...Object.keys(HAUS), ...Object.keys(NATUR)];
+  let n = 0;
+  await Promise.all(namen.map((name) => lade(name).then(() => { geladen = ++n / namen.length; schritt(geladen); })));
+}
+
+/** Bildpunkte, die ein Feld auf dieser Leinwand gerade misst. */
+const dichte = (x: Stift) => { const m = x.getTransform(); return Math.hypot(m.a, m.b); };
+
+function male(x: Stift, name: string, f: Fleck, je: number, a = 0, b = 0, z = 1) {
+  const s = boegen.get(name)!, n = f[6] / (je * z), k = n >= 3 ? 2 : n >= 1.5 ? 1 : 0, t = 2 ** k;
+  x.drawImage(s[k], f[0] / t, f[1] / t, f[2] / t, f[3] / t, a + f[4] * z, b + f[5] * z, (f[2] / f[6]) * z, (f[3] / f[6]) * z);
+}
+
+export const hatHaus = (name: string): boolean => name in HAUS && boegen.has(name);
+
+/** Gebäude bei Tag, mit Bewegung zum Zeitpunkt t. */
+export function maleHaus(x: Stift, name: string, t: number, je = dichte(x)) {
+  const h = HAUS[name], n = h.r.length - VORN, takt = Math.floor(((t || 0) / h.dauer!) * n);
+  male(x, name, h.r[0], je);
+  if (n > 0) male(x, name, h.r[VORN + (((takt % n) + n) % n)], je);
+}
+/** Nur das, was bei Nacht leuchtet; gedacht für die Mischart „lighter“. */
+export const maleNachtlicht = (x: Stift, name: string, je = dichte(x)) => male(x, name, HAUS[name].r[1], je);
+
+/** Schattenwurf, überblendet zwischen den fünf gerenderten Sonnenständen von -1.4 bis 1.4. */
+export function maleSchatten(x: Stift, name: string, sonne: number, je = dichte(x)) {
+  const h = HAUS[name], q = Math.min(3.999, Math.max(0, (sonne + 1.4) / 0.7)), k = Math.floor(q), rest = q - k, a = x.globalAlpha;
+  x.globalAlpha = a * (1 - rest); if (rest < 0.98) male(x, name, h.r[2 + k], je);
+  x.globalAlpha = a * rest; if (rest > 0.02) male(x, name, h.r[3 + k], je);
+  x.globalAlpha = a;
+}
+
+const hatNatur = (art: string, name: string) => boegen.has(art) && name in (NATUR[art] ?? {});
+export const hatErze = (): boolean => boegen.has('erze');
+export function maleErz(x: Stift, id: PlanetId, art: 'erz' | 'roh' | 'eigen', form: number, a: number, b: number, je = dichte(x)) {
+  male(x, 'erze', NATUR.erze[`erz_${id}_${art}_${form}`] ?? NATUR.erze[`erz_${id}_${art}_0`], je, a, b);
+}
+
+export const DEKO_ARTEN = 6, DEKO_FORMEN = 3;
+export const hatDeko = (): boolean => boegen.has('deko');
+export function maleDeko(x: Stift, id: PlanetId, art: number, form: number, a: number, b: number, z: number, je = dichte(x)) {
+  male(x, 'deko', NATUR.deko[`deko_${id}_${art}_${form}`] ?? NATUR.deko['deko_eis_0_0'], je, a, b, z);
+}
+
+/** Zeichnet eine Ware mittig auf (a, b); falsch, wenn es kein Bild gibt. */
+export function maleWare3d(x: Stift, ware: Ware | 'probe1' | 'probe2' | 'probe3', a: number, b: number, form: number, id: PlanetId, z: number, je = dichte(x)): boolean {
+  const roh = ware === 'eis' ? 'eigen' : ware === 'erz' || ware === 'roh' ? ware : '';
+  const n = `w_${roh ? `${roh}_${id}_${form}` : ware === 'barren' || ware === 'stoff' ? `${ware}_${id}` : ware}`;
+  if (!hatNatur('waren', n)) return false;
+  male(x, 'waren', NATUR.waren[n], je, a - 0.5 * z, b - 0.43 * z, z);
+  return true;
+}
+
+export const hatBand = (): boolean => boegen.has('baender');
+/** maske: Bit i steht für einen Zulauf von Seite (r + 1 + i). */
+export function maleBand3d(x: Stift, r: number, maske: number, bild: number, je = dichte(x)) {
+  const n = 128 / je, k = n >= 3 ? 2 : n >= 1.5 ? 1 : 0, t = 2 ** k;
+  x.drawImage(boegen.get('baender')![k], (bild * 136 + 4) / t, ((r * 7 + maske - 1) * 136 + 4) / t, 128 / t, 128 / t, 0, 0, 1, 1);
+}
+export function maleTunnel3d(x: Stift, r: number, aus: boolean): boolean {
+  const n = `tunnel_${r}_${aus ? 1 : 0}`;
+  if (!hatNatur('tunnel', n)) return false;
+  male(x, 'tunnel', NATUR.tunnel[n], dichte(x));
+  return true;
+}
+export type Hausname = Exclude<Typ, 'band'> | 'station_aus' | 'frachter_schiff' | 'rampe_schiff' | 'drohne';
+
+/** Passt ein Gebäude mittig in ein Rechteck ein, etwa für Knöpfe. */
+export function maleSymbol(x: Stift, name: string, a: number, b: number, breit: number, hoch: number, t = 0.6, hoechstens = Infinity) {
+  const f = HAUS[name].r[0], w = f[2] / f[6], h = f[3] / f[6], z = Math.min(breit / w, hoch / h, hoechstens);
+  x.save();
+  x.translate(a + (breit - w * z) / 2 - f[4] * z, b + (hoch - h * z) / 2 - f[5] * z);
+  x.scale(z, z);
+  maleHaus(x, name, t);
+  x.restore();
+}
+
+const BELAG_ERSATZ: Record<Belag, [string, string]> = { stahl: ['#6d6674', '#4c4552'], beton: ['#b9b0ad', '#948a89'], warnung: ['#eda523', '#2a2130'] };
+/** Ein Feld Bodenbelag auf (a, b). Vier Formen wechseln sich ab, damit nichts kachelt. */
+export function maleBelag(x: Stift, art: Belag, a: number, b: number) {
+  const n = `boden_${art}_${(a * 7 + b * 5 + ((a * b) % 3)) & 3}`;
+  if (hatNatur('boden', n)) { male(x, 'boden', NATUR.boden[n], dichte(x), a, b); return; }
+  const [hell, dunkel] = BELAG_ERSATZ[art];
+  x.fillStyle = dunkel; x.fillRect(a, b, 1, 1);
+  x.fillStyle = hell; x.fillRect(a + 0.03, b + 0.03, 0.94, 0.94);
+}

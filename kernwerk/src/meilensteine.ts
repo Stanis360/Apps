@@ -4,7 +4,7 @@ import { MASTEN } from './fabrik';
 import type { Fabrik } from './fabrik';
 import { FESTE, festeErforscht } from './forschung';
 
-/** 24 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
+/** 26 freiwillige Ziele. Jedes bringt einmalig ein Materialpaket ins Lager. */
 export interface Meilenstein {
   key: string;
   name(id: PlanetId): string;
@@ -39,6 +39,8 @@ export const MEILENSTEINE: Meilenstein[] = [
   M('grossesnetz', 'Großes Netz', '15 Strommasten oder Umspannwerke in einem Netz verbinden', (f) => [groesstesNetz(f), 15], { spule: 60 }, true),
   M('grossstadt', 'Großstadt', '150 Gebäude auf einem Planeten, Förderbänder zählen nicht mit', (f) => [f.gebaeude.reduce((n, g) => n + (g.typ === 'band' ? 0 : 1), 0), 150], { motor: 60, turbine: 20 }, true),
   M('sturzbach', 'Sturzbach', '300 Barren in einer Minute liefern', (f) => [f.barrenJeMinute, 300], { motor: 80 }, true),
+  M('stammkunde', 'Stammkunde', 'Fünf Aufträge der Raumstation liefern', (f) => [f.erledigt, 5], { motor: 20, spule: 40 }, true),
+  M('hoflieferant', 'Hoflieferant', '25 Aufträge der Raumstation liefern', (f) => [f.erledigt, 25], { steuer: 40, turbine: 40 }, true),
   M('zweiwelten', 'Zwei Welten', 'Auf zwei Planeten den Kern erreichen', (f) => [kerne(f), 2], { steuer: 20 }, true),
   M('vierwelten', 'Vier Welten', 'Auf vier Planeten den Kern erreichen', (f) => [kerne(f), 4], { kern: 60 }, true),
   M('legierung', 'Aus zwei Welten', '50 Formfedern, Kernrechner oder Großzellen im Lager haben', (f) => [Math.max(f.lager.formfeder, f.lager.kernrechner, f.lager.grosszelle), 50], { kern: 30 }, true),

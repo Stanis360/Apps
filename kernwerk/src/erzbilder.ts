@@ -1,3 +1,4 @@
+import { hatErze, maleErz } from './bilder3d';
 import { PLANETEN, PLANET_IDS } from './daten';
 import type { PlanetId, Rohstoff } from './daten';
 import { TAU, mix, rr, stroke, ton } from './figuren';
@@ -84,6 +85,10 @@ export function maleErze(k0: Karte, dicht = 88): HTMLCanvasElement {
     const g = x.createRadialGradient(a + 0.5, b + 0.5, 0.1, a + 0.5, b + 0.5, 0.85), c = id === 'lava' && e === 'eigen' ? '#1d1014' : P.farben[e][2];
     g.addColorStop(0, `${c}78`); g.addColorStop(0.6, `${c}40`); g.addColorStop(1, `${c}00`);
     x.fillStyle = g; x.fillRect(a - 0.4, b - 0.4, 1.8, 1.8);
+  }
+  if (hatErze()) {
+    for (const [a, b, e] of felder) maleErz(x, id, e, Math.floor(rnd() * 6), a, b);
+    return bild;
   }
   for (const [a, b, e] of felder) {
     const c = P.farben[e];

@@ -1,6 +1,6 @@
 import { PLANETEN, PLANET_IDS } from './daten';
 import type { PlanetId } from './daten';
-import { BACKEN, FLAECHE, KUGEL, NEIGUNG, ZEIGEN } from './glsl';
+import { BACKEN, FLAECHE, KUGEL, NEIGUNG, MULDEN, ZEIGEN } from './glsl';
 import { BREITE, HOEHE } from './karte';
 import type { Karte } from './karte';
 
@@ -138,6 +138,10 @@ export class Gelaende {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT1, gl.TEXTURE_2D, null, 0);
     gl.drawBuffers([gl.COLOR_ATTACHMENT0]);
     s.male(s.programm(NEIGUNG), {}, { uForm: 3 }, B, H);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t[0], 0);
+    gl.colorMask(false, false, false, true);
+    s.male(s.programm(MULDEN), {}, { uForm: 3 }, B, H);
+    gl.colorMask(true, true, true, true);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.deleteFramebuffer(ziel);
     gl.deleteTexture(t.pop()!);

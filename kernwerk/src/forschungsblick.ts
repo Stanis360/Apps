@@ -7,6 +7,7 @@ import { AESTE, ENDLOS, MASCHINEN, MASCHINEN_IDS, PROZENT, REIHEN, ROEMISCH, RUB
 import type { Art, Maschine } from './forschung';
 import { FARBEN as C, hex, maleBand, stroke, zeichneWare } from './figuren';
 import { FIGUREN } from './gebaeudebilder';
+import { hatHaus, maleSymbol, maleWare3d } from './bilder3d';
 import { MEILENSTEINE, paketText } from './meilensteine';
 import { TEILBILDER } from './teilebilder';
 
@@ -21,9 +22,10 @@ const KOPF: Record<Reiter, [string, string]> = {
 
 /** Zeichnet eine Ware, Probe oder ein Bauteil auf eine quadratische Leinwand. */
 export function malePosten(c: HTMLCanvasElement, w: Zutat, id: PlanetId) {
-  c.width = c.height = 80;
+  c.width = c.height = 104;
   const x = c.getContext('2d')!;
-  x.scale(40, 40);
+  x.scale(52, 52);
+  if (maleWare3d(x, istMetall(w) ? 'barren' : w, 1, 1, 0, istMetall(w) ? heimat(w) : id, istProbe(w) ? 3.2 : 3.6)) return;
   if (istProbe(w)) {
     hex(x, 1, 1.1, 0.72, C.dark, 0.3);
     hex(x, 1, 1, 0.68, PLANETEN[id].schichten[Number(w[5])][1], 0.3);
@@ -34,6 +36,7 @@ export function malePosten(c: HTMLCanvasElement, w: Zutat, id: PlanetId) {
 const postenBild = (w: Zutat) => `<canvas data-posten="${w}"></canvas>`;
 
 const haus = (typ: keyof typeof FIGUREN): Bild => (x, id) => {
+  if (hatHaus(typ)) { maleSymbol(x, typ, 0.08, 0.08, 1.84, 1.84); return; }
   x.save();
   if (typ === 'wind') { x.translate(0.6, 1.1); x.scale(0.8, 0.8); }
   else if (['mine', 'schmelze', 'solar', 'akku'].includes(typ)) { x.translate(0.35, 0.45); x.scale(1.3, 1.3); }
