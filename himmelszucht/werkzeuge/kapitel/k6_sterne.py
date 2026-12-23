@@ -75,7 +75,7 @@ def kapitel(Kapitel):
     q("sonnenwiege", "Die Sonnenwiege", 16, -1, ["miniplanet:star_cradle"], """
         Alle sechs Teile um die letzte Stufe deines Rohstoff-Wegs. Stell sie weit draußen auf, mit 26 Blöcken Luft nach oben und viel Platz ringsum.
         """, ["teil_rest", "teil_funke", "teil_meisterwerk", "teil_dunkel", "teil_krone", "teil_legierung"],
-      [("minecraft:cobblestone", 64), 1500], "ziel")
+      [("minecraft:cobblestone", 64), 1500], "ziel", bild="sonnensystem")
     q("sonne", "Es werde Licht", 21, -1, [("haken", "Über meiner Insel brennt eine Sonne")], """
         100.000 Masse, dann zündet sie. Komprimierter Bruchstein zählt vielfach.
         """, "sonnenwiege", [("minecraft:glowstone", 64), 500], "haupt", "minecraft:glowstone")

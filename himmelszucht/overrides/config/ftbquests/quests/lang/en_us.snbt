@@ -269,6 +269,8 @@
 	]
 	"quest.100D39FD2FE57425.title": "Kristalle für den Speicher"
 	"quest.1057F0F94FD7E2D9.quest_desc": [
+		"{image:himmelszucht:textures/bild/stadt.png width:192 height:108 align:center}"
+		""
 		"Oben Glas, in der Mitte ein Bett, unten ein Stahlgehäuse zwischen zwei Schaltkreisen."
 		"Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin."
 	]
@@ -431,6 +433,8 @@
 	]
 	"quest.1D7D616533EF26E9.title": "Komm her"
 	"quest.1E34FB3B473BBA4F.quest_desc": [
+		"{image:himmelszucht:textures/bild/spiegel.png width:192 height:108 align:center}"
+		""
 		"Setz den Kern auf deine Insel. Nach ein paar Sekunden hängt sie noch einmal darunter, auf dem Kopf und in Gegenfarben."
 		"Fällst du hinunter, wirft dich der Spiegel zurück. Mit Schleichen fällst du durch."
 	]
@@ -499,6 +503,8 @@
 	]
 	"quest.22F595CB9BAA2141.title": "Der Sternenstab"
 	"quest.22F6FAB6110116C7.quest_desc": [
+		"{image:himmelszucht:textures/bild/sturm.png width:192 height:108 align:center}"
+		""
 		"Aus einem Kessel steigt eine Wolke, und mit Wasser, Wärme und Staub wird daraus ein Sturm. &bBlitzmasten&r fangen seinen Strom."
 		"Zu wenig Masten, und die Blitze schlagen auf deiner Insel ein. Blöcke gehen dabei nicht kaputt, du vielleicht schon."
 		"Der laute Weg: füttern, aufrüsten, in Deckung gehen."
@@ -663,6 +669,8 @@
 	]
 	"quest.31AD64C55D638D59.title": "Es regnet Sternenstaub"
 	"quest.32000BC2BA511223.quest_desc": [
+		"{image:himmelszucht:textures/bild/planet.png width:192 height:108 align:center}"
+		""
 		"Über einem Anker wächst Block für Block ein Planet. &bHitze und Druck&r bestimmen, welche Erze in seiner Kruste stecken."
 		"Du fütterst ihn mit Bruchstein, umgibst ihn mit Lasern, Monden und Ringen, und am Ende lässt du ihn hochgehen."
 		"Der ruhige Weg: einstellen, zusehen, ausbauen."
@@ -750,6 +758,8 @@
 	]
 	"quest.37F14005B90A59C5.title": "Strom in der Tasche"
 	"quest.385CCDFF227B9BFB.quest_desc": [
+		"{image:himmelszucht:textures/bild/webstuhl.png width:192 height:108 align:center}"
+		""
 		"Oben Gold und eine Kristallfrucht, in der Mitte ein Webstuhl, unten Weltenholz."
 		"Der Himmel hängt in der Richtung, in die du beim Aufstellen schaust."
 	]
@@ -759,6 +769,8 @@
 	]
 	"quest.3874034B466EF041.title": "Kleinstadt"
 	"quest.3897746A631C8381.quest_desc": [
+		"{image:himmelszucht:textures/bild/inseln.png width:192 height:108 align:center}"
+		""
 		"Eine Kettenwinde an den Rand der Insel, Blick nach draußen. Vor ihr brauchst du etwa 40 Blöcke freie Luft."
 		"Stell sie nicht dorthin, wo über deiner Insel schon etwas anderes schwebt."
 	]
@@ -968,6 +980,8 @@
 	]
 	"quest.4BF7D647B9C10D97.title": "Der Himmel gibt etwas her"
 	"quest.4BFB1C2612EDF90B.quest_desc": [
+		"{image:himmelszucht:textures/bild/sonnensystem.png width:192 height:108 align:center}"
+		""
 		"Alle sechs Teile um die letzte Stufe deines Rohstoff-Wegs. Stell sie weit draußen auf, mit 26 Blöcken Luft nach oben und viel Platz ringsum."
 	]
 	"quest.4BFB1C2612EDF90B.title": "Die Sonnenwiege"
@@ -1160,7 +1174,7 @@
 	]
 	"quest.5D35BCA23D90138B.title": "Reif"
 	"quest.5D496ED4383042B7.quest_desc": [
-		"32 Blöcke weit und fast 7.000 Umkehrungen in der Minute. Jetzt passt auch deine ganze Werkhalle unter die Insel."
+		"Mit Dunkler Materie gerahmt, 32 Blöcke weit und fast 7.000 Umkehrungen in der Minute. Jetzt passt auch deine ganze Werkhalle unter die Insel."
 	]
 	"quest.5D496ED4383042B7.title": "Weltenspiegel"
 	"quest.5E2AE4584191CDBD.quest_desc": [
@@ -1198,6 +1212,8 @@
 	]
 	"quest.623108BDFB63DACB.title": "Rückenwind"
 	"quest.62F544F1C308989D.quest_desc": [
+		"{image:himmelszucht:textures/bild/baum.png width:192 height:108 align:center}"
+		""
 		"Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und Mondmoos in die Mitte."
 		"Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß."
 	]
@@ -1359,6 +1375,8 @@
 	]
 	"quest.71214513CF27204D.title": "Kristalle züchten"
 	"quest.71AF6702D2A4332D.quest_desc": [
+		"{image:himmelszucht:textures/bild/loch.png width:192 height:108 align:center}"
+		""
 		"Obsidian außen, oben eine Enderperle, in der Mitte ein Stahlgehäuse zwischen zwei Materiekugeln."
 		"Stell ihn frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen."
 	]
@@ -1507,6 +1525,7 @@
 	"quest.7DA1650D506F7D3F.title": "Ein bisschen Grün"
 	"quest.7DC52224F509575B.quest_desc": [
 		"Ab dieser Stufe entsteht nebenbei Tiefenglas, ein Stück für je 10.000 Schimmer."
+		"Zwei Winzlinsen aus deiner Stadt stecken in diesem Rahmen."
 	]
 	"quest.7DC52224F509575B.title": "Tiefer Spiegel"
 	"quest.7E2A9054939B07B1.quest_desc": [

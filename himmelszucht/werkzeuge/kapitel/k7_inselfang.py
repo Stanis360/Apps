@@ -9,7 +9,7 @@ def kapitel(Kapitel):
     q("winde", "Da draußen treibt etwas", 0, 0, ["inselfang:winch"], """
         Eine Kettenwinde an den Rand der Insel, Blick nach draußen. Vor ihr brauchst du etwa 40 Blöcke freie Luft.
         Stell sie nicht dorthin, wo über deiner Insel schon etwas anderes schwebt.
-        """, "eisen", [("minecraft:chain", 4), 30], "ziel")
+        """, "eisen", [("minecraft:chain", 4), 30], "ziel", bild="inseln")
     q("harpune", "Zielwasser", 2, 0, ["inselfang:harpoon", ("fort", "inselfang:first_catch")], """
         Ziel mit der Harpune auf eine treibende Insel und klick rechts. Oder such dir im Menü der Winde unter &bHimmel&r eine aus.
         Nach etwa 40 Sekunden legt sie an.

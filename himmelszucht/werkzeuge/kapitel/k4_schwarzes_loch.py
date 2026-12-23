@@ -11,7 +11,7 @@ def kapitel(Kapitel):
     q("loch", "Der Loch-Sockel", 2, 0, ["schwarzesloch:hole"], """
         Obsidian außen, oben eine Enderperle, in der Mitte ein Stahlgehäuse zwischen zwei Materiekugeln.
         Stell ihn frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen.
-        """, "kondensator", [("minecraft:cobblestone", 64), 100], "ziel")
+        """, "kondensator", [("minecraft:cobblestone", 64), 100], "ziel", bild="loch")
     q("mikroloch", "Es hat Hunger", 4, 0, [("haken", "Über dem Sockel schwebt ein Mikroloch")], """
         Klick mit einem Stapel Bruchstein auf den Sockel. Ab 64 Stück geht das Licht aus und das Loch an.
         """, "loch", [("minecraft:glass", 16), 30], "haupt", "minecraft:cobblestone")

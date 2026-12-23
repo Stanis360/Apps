@@ -7,7 +7,7 @@ def kapitel(Kapitel):
     q("wurzelherz", "Das Wurzelherz", 0, 0, ["weltenbaum:root_heart"], """
         Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und Mondmoos in die Mitte.
         Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß.
-        """, "ende4", [("minecraft:bone_meal", 64), ("minecraft:water_bucket", 1), 100], "ziel")
+        """, "ende4", [("minecraft:bone_meal", 64), ("minecraft:water_bucket", 1), 100], "ziel", bild="baum")
     q("baum_steht", "Gießen und warten", 2, 0, [("haken", "Mein Weltenbaum steht")], """
         Ein Wassereimer auf das Herz, Kompost ins Menü. Nach gut einer halben Minute steht der kleine Baum.
         Wasser in der Nähe gießt von allein, ein Sturmkessel auch.
@@ -99,7 +99,7 @@ def kapitel(Kapitel):
     q("sternwebstuhl", "Der Sternwebstuhl", 12, -4, ["sternweber:star_loom"], """
         Oben Gold und eine Kristallfrucht, in der Mitte ein Webstuhl, unten Weltenholz.
         Der Himmel hängt in der Richtung, in die du beim Aufstellen schaust.
-        """, ["grundsorten", "weltenholz"], [("minecraft:amethyst_shard", 16), 100], "ziel")
+        """, ["grundsorten", "weltenholz"], [("minecraft:amethyst_shard", 16), 100], "ziel", bild="webstuhl")
     q("dreieck", "Das erste Sternbild", 14, -4, [("haken", "Drei Sterne im Kreis verbunden")], """
         Häng drei Sternschnuppen an den Himmel und zieh Linien zwischen ihnen. Die Form bestimmt den Zauber, die Farbe seine Art.
         """, "sternwebstuhl", [("minecraft:lapis_lazuli", 32), 60], "haupt", "minecraft:nether_star")

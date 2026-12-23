@@ -534,7 +534,7 @@
 			id: "2AFB227A64C3BE13"
 			shape: "hexagon"
 			size: 2.0d
-			x: 18.0d
+			x: 16.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -579,7 +579,7 @@
 			id: "6DA4FBE43DEC5179"
 			shape: "square"
 			size: 1.25d
-			x: 16.0d
+			x: 14.0d
 			y: 2.0d
 			tasks: [
 				{

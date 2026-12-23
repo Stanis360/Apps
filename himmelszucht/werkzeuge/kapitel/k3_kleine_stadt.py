@@ -7,7 +7,7 @@ def kapitel(Kapitel):
     q("stadt", "Stadt im Glas", 0, 0, ["stadtimglas:city"], """
         Oben Glas, in der Mitte ein Bett, unten ein Stahlgehäuse zwischen zwei Schaltkreisen.
         Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin.
-        """, "ende2", [("minecraft:bread", 32), ("minecraft:oak_log", 32), 60], "ziel")
+        """, "ende2", [("minecraft:bread", 32), ("minecraft:oak_log", 32), 60], "ziel", bild="stadt")
     q("einwohner", "Die Ersten ziehen ein", 2, 0, [("haken", "In meiner Stadt wohnt jemand")], """
         Im Reiter &bLager&r Essen hineinlegen, am schnellsten mit Umschalt-Klick. Wo es Essen und Betten gibt, ziehen Leute ein.
         """, "stadt", [("minecraft:baked_potato", 32), 30], "haupt", "minecraft:red_bed")

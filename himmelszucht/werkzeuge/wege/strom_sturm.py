@@ -63,10 +63,10 @@ def kapitel(q):
         Setz das dritte Sturmherz ein und stell Masten Mk3 dazu, in jedem steckt ein Winzgetriebe. Sie halten 20 Mio. FE pro Blitz aus.
         Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick.
         """, ["gewitter", "getriebe"], [("minecraft:quartz_block", 16), 120], "ziel")
-    q("herz5", "Der Ewige Sturm", 18, 0, ["sturmzucht:heart_tier_5"], """
+    q("herz5", "Der Ewige Sturm", 16, 0, ["sturmzucht:heart_tier_5"], """
         Der Netherstern gehört ins letzte Sturmherz. Danach steht über deiner Insel ein Sturm, der nie mehr aufhört.
         """, ["herz4", "netherstern"], [("minecraft:lightning_rod", 16), 300], "ziel")
-    q("mast4", "Masten Mk4", 16, 2, [("sturmzucht:mast_mk4", 2)], """
+    q("mast4", "Masten Mk4", 14, 2, [("sturmzucht:mast_mk4", 2)], """
         Der Ewige Sturm schlägt härter zu als alles davor. Stell die neuen Masten hin, bevor du das Herz einsetzt.
         """, "herz4", [("minecraft:netherite_ingot", 2), 150], "haupt")
     q("herz4", "Der Hurrikan", 14, 0, ["sturmzucht:heart_tier_4"], """

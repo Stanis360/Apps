@@ -25,6 +25,7 @@ FORMEN = {
     "meilenstein": ("pentagon", 1.75),
 }
 TAGS = HIER.parent / "overrides/kubejs/data/himmelszucht/tags/item"
+BILDER = HIER.parent / "overrides/kubejs/assets/himmelszucht/textures/bild"
 WEGLISTE = HIER.parent / "overrides/kubejs/startup_scripts/wege.js"
 # Welche Items eines Wegs in welchen Sammel-Tag gehören. Rezepte des Packs benutzen nur diese Tags.
 WEG_TAGS = {"kern_5": "rohstoff_stufe_5", "stern": "himmelsrest", "herz_5": "strom_stufe_5"}
@@ -50,7 +51,7 @@ class Kapitel:
         for nr, weg in enumerate(wege):
             self.quest(f"weg_{weg['name']}", weg["titel"], x + 2, y + nr - (len(wege) - 1) / 2,
                        [("haken", "Diesen Weg gehe ich")], weg["text"], nach, weg.get("lohn", ()), "wahl",
-                       weg["symbol"], unter=weg["unter"])
+                       weg["symbol"], unter=weg["unter"], bild=weg["name"])
 
     def meilenstein(self, name, titel, x, y, text, nach, lohn, symbol):
         """Erfüllt sich selbst, sobald irgendein Weg so weit ist.
@@ -64,12 +65,15 @@ class Kapitel:
                    eine_reicht=nach is not wege)
 
     def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
-              eine_reicht=False, versteckt=False, ohne_linie=False):
-        """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt), ("jagd", wesen, anzahl), ("welt", dimension)."""
+              eine_reicht=False, versteckt=False, ohne_linie=False, bild=None):
+        """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt), ("jagd", wesen, anzahl), ("welt", dimension).
+
+        bild: Name einer Datei in assets/himmelszucht/textures/bild (16:9), sie steht dann über dem Text.
+        """
         self.quests.append(dict(name=name, titel=titel, x=x, y=y, aufgaben=aufgaben, text=text,
                                 nach=[nach] if isinstance(nach, str) else list(nach), lohn=list(lohn), art=art,
                                 symbol=symbol, unter=unter, eine_reicht=eine_reicht, versteckt=versteckt,
-                                ohne_linie=ohne_linie))
+                                ohne_linie=ohne_linie, bild=bild))
 
 
 def snbt(wert, tiefe=0):
@@ -207,6 +211,8 @@ def pruefe(alle, items):
                     fehler.append(f"{q['name']}: Item fehlt: {ident}")
     for kap in alle:
         for q in kap.quests:
+            if q["bild"] and not (BILDER / f"{q['bild']}.png").exists():
+                fehler.append(f"{q['name']}: Bild {q['bild']}.png fehlt")
             if kap.weg and q is not kap.quests[0] and not {p["name"] for p in kap.quests} & set(q["nach"]):
                 fehler.append(f"{q['name']}: wäre auch ohne Wahl des Wegs zu sehen")
             if q["art"] == "meilenstein":
@@ -254,6 +260,8 @@ def main():
             if q["unter"]:
                 sprache[f"quest.{qid}.quest_subtitle"] = q["unter"]
             zeilen = [z.strip() for z in q["text"].strip().split("\n")]
+            if q["bild"]:
+                zeilen = [f"{{image:himmelszucht:textures/bild/{q['bild']}.png width:192 height:108 align:center}}", ""] + zeilen
             sprache[f"quest.{qid}.quest_desc"] = zeilen
             form, groesse = FORMEN[q["art"]]
             daten = {"id": qid, "shape": form, "size": groesse, "x": float(q["x"]), "y": float(q["y"]),
