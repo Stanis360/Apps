@@ -34,6 +34,11 @@ neoForge {
             sourceSet sourceSets.main
         }
     }
+
+    unitTest {
+        enable()
+        testedMod = mods.luftschloss
+    }
 }
 
 dependencies {

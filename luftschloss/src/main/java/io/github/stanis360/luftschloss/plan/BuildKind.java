@@ -15,7 +15,7 @@ import net.minecraft.world.item.Items;
 public enum BuildKind {
     HOUSE(Items.OAK_DOOR, 7, 31, 13, 7, 31, 11, 1, 5, 2, true, FURNITURE, GARDEN, ISLAND, TOWER, CHIMNEY, BALCONY),
     VILLA(Items.QUARTZ_PILLAR, 15, 41, 23, 13, 41, 19, 2, 5, 2, true, FURNITURE, GARDEN, ISLAND, TOWER, CHIMNEY, BALCONY),
-    TOWER_HOUSE(Items.STONE_BRICKS, 7, 21, 9, 7, 21, 9, 2, 14, 6, true, FURNITURE, ISLAND),
+    TOWER_HOUSE(Items.STONE_BRICKS, 9, 21, 9, 9, 21, 9, 2, 14, 6, true, FURNITURE, ISLAND),
     CASTLE(Items.CHISELED_STONE_BRICKS, 31, 63, 43, 31, 63, 43, 2, 5, 3, true, FURNITURE, ISLAND),
     HALL(Items.IRON_BLOCK, 11, 63, 21, 11, 63, 31, 2, 6, 2, true, ISLAND),
     GREENHOUSE(Items.GLASS, 9, 31, 13, 9, 47, 21, 1, 3, 1, false, ISLAND),
