@@ -8,11 +8,17 @@ import net.minecraft.world.phys.Vec3;
 /** Schutz für hingeworfene Gegenstände, in denen viele Stunden stecken: Nichts, Lava und Zeit können ihnen nichts anhaben. */
 final class Treasure {
     private static final int BELOW_WORLD = 8;
+    /** So alt macht {@link ItemEntity#makeFakeItem()} seine Kopien. Echte werden es nie, sie altern hier nicht. */
+    private static final int SHOW_AGE = 5999;
 
     private Treasure() {}
 
     static void protect(ItemEntity entity) {
         if (!(entity.level() instanceof ServerLevel level)) {
+            return;
+        }
+        if (entity.getAge() >= SHOW_AGE) {
+            // Der Befehl /give wirft zur Zierde eine Kopie hin, die gleich wieder verschwinden soll.
             return;
         }
         entity.setInvulnerable(true);

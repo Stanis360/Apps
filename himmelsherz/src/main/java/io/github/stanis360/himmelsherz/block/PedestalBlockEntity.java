@@ -439,7 +439,10 @@ public final class PedestalBlockEntity extends BlockEntity implements MenuProvid
                 buffer = bufferSize();
                 startRitual();
             }
-            case RITUAL -> ritual = 1;
+            case RITUAL -> {
+                buffer = bufferSize();
+                ritual = 1;
+            }
             default -> { }
         }
         setChanged();

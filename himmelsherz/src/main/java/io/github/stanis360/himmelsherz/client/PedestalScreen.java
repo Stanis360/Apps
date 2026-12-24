@@ -125,7 +125,7 @@ public final class PedestalScreen extends AbstractContainerScreen<PedestalMenu> 
         if (pedestal.phase() == Phase.ALIGHT) {
             int x = leftPos + DETAIL_X + (DETAIL_WIDTH - 3 * 22) / 2;
             for (int i = 0; i < HeartMath.ENDLESS_SLOTS; i++) {
-                areas.add(new Rect2i(x + i % 3 * 22 + 2, topPos + WHEEL_Y + 54 + i / 3 * 22, 18, 18));
+                areas.add(new Rect2i(x + i % 3 * 22 + 2, topPos + WHEEL_Y + 61 + i / 3 * 22, 18, 18));
             }
         }
         return areas;

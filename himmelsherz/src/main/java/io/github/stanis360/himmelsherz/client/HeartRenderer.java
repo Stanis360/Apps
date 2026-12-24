@@ -33,6 +33,10 @@ final class HeartRenderer implements BlockEntityRenderer<PedestalBlockEntity> {
         }
         long now = pedestal.getLevel().getGameTime();
         double time = now % 1_728_000 + partialTick;
+        LateGlow.draw(pose, buffers, (at, out) -> scene(pedestal, at, out, now, time, partialTick));
+    }
+
+    private static void scene(PedestalBlockEntity pedestal, PoseStack pose, MultiBufferSource buffers, long now, double time, float partialTick) {
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
         switch (pedestal.phase()) {
@@ -127,19 +131,19 @@ final class HeartRenderer implements BlockEntityRenderer<PedestalBlockEntity> {
         pose.pushPose();
         pose.mulPose(Axis.XP.rotationDegrees(12));
         if (progress >= 1) {
-            Vector3f last = null;
             int parts = 14;
+            Vector3f[] points = new Vector3f[parts + 1];
+            float[] widths = new float[parts + 1];
+            int[] shades = new int[parts + 1];
             for (int i = 0; i <= parts; i++) {
                 float t = i / (float) parts;
                 float r = Mth.lerp(t, distance, size * 0.8f);
                 double a = angle - t * 1.5;
-                Vector3f p = new Vector3f((float) Math.cos(a) * r, 0.1f * Mth.sin((float) (time * 0.08 + t * 6)) * (1 - t), (float) Math.sin(a) * r);
-                if (last != null) {
-                    int c = Glow.argb(0.25f + 0.65f * t, color);
-                    Glow.line(pose, buffers, GlowTypes.HAZE, last, p, 0.05f + 0.06f * t, c, c);
-                }
-                last = p;
+                points[i] = new Vector3f((float) Math.cos(a) * r, 0.1f * Mth.sin((float) (time * 0.08 + t * 6)) * (1 - t), (float) Math.sin(a) * r);
+                widths[i] = 0.05f + 0.06f * t;
+                shades[i] = Glow.argb(0.25f + 0.65f * t, color);
             }
+            Glow.ribbon(pose, buffers, GlowTypes.HAZE, points, widths, shades);
         }
         pose.translate(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
         float orb = 0.05f + 0.1f * progress;
@@ -162,6 +166,10 @@ final class HeartRenderer implements BlockEntityRenderer<PedestalBlockEntity> {
         pose.translate(Math.cos(angle) * distance, 0, Math.sin(angle) * distance);
         if (progress >= 1) {
             Glow.halo(pose, buffers, GlowTypes.HAZE, 0, 0.42f, goal.goal().color(), 0.6f);
+        }
+        if (LateGlow.onlyLight()) {
+            pose.popPose();
+            return;
         }
         pose.mulPose(Axis.YP.rotationDegrees((float) (time * 2 % 360)));
         float scale = 0.35f + 0.4f * progress;
@@ -267,20 +275,25 @@ final class HeartRenderer implements BlockEntityRenderer<PedestalBlockEntity> {
         int parts = 26;
         for (int arm = 0; arm < colors.length; arm++) {
             double start = -time * 0.004 + Math.PI * 2 * arm / colors.length;
-            Vector3f last = null;
+            Vector3f[] points = new Vector3f[parts + 1];
+            float[] wide = new float[parts + 1];
+            float[] thin = new float[parts + 1];
+            int[] haze = new int[parts + 1];
+            int[] light = new int[parts + 1];
             for (int i = 0; i <= parts; i++) {
                 float t = i / (float) parts;
                 float r = size * Mth.lerp(t, 1.05f, 3.9f);
                 double a = start + t * 2.1;
-                Vector3f p = new Vector3f((float) Math.cos(a) * r, size * 0.12f * Mth.sin((float) (time * 0.02 + t * 7 + arm)), (float) Math.sin(a) * r);
-                if (last != null) {
-                    float fade = (1 - t) * (1 - t);
-                    float before = i == 1 ? 0 : (1 - (i - 1) / (float) parts) * (1 - (i - 1) / (float) parts);
-                    Glow.line(pose, buffers, GlowTypes.HAZE, last, p, size * (0.34f - 0.2f * t), Glow.argb(0.42f * before, colors[arm]), Glow.argb(0.42f * fade, colors[arm]));
-                    Glow.line(pose, buffers, GlowTypes.LIGHT, last, p, size * (0.1f - 0.06f * t), Glow.argb(0.9f * before, colors[arm]), Glow.argb(0.9f * fade, colors[arm]));
-                }
-                last = p;
+                // Innen weich aus dem Stern heraus, nach außen verblassend
+                float fade = Math.min(1, t * parts / 2) * (1 - t) * (1 - t);
+                points[i] = new Vector3f((float) Math.cos(a) * r, size * 0.12f * Mth.sin((float) (time * 0.02 + t * 7 + arm)), (float) Math.sin(a) * r);
+                wide[i] = size * (0.34f - 0.2f * t);
+                thin[i] = size * (0.1f - 0.06f * t);
+                haze[i] = Glow.argb(0.42f * fade, colors[arm]);
+                light[i] = Glow.argb(0.9f * fade, colors[arm]);
             }
+            Glow.ribbon(pose, buffers, GlowTypes.HAZE, points, wide, haze);
+            Glow.ribbon(pose, buffers, GlowTypes.LIGHT, points, thin, light);
         }
     }
 

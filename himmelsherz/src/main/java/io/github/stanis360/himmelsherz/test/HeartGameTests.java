@@ -231,11 +231,14 @@ public final class HeartGameTests {
     @GameTest(template = "empty")
     public static void heartCannotBeLostInTheVoid(GameTestHelper helper) {
         ItemEntity item = helper.spawnItem(ModContent.HEART.get(), 8, 3, 8);
+        ItemEntity show = helper.spawnItem(ModContent.HEART.get(), 4, 3, 4);
+        show.makeFakeItem();
         helper.runAfterDelay(3, () -> item.teleportTo(item.getX(), helper.getLevel().getMinBuildHeight() - 30, item.getZ()));
         helper.runAfterDelay(8, () -> {
             helper.assertTrue(item.isAlive() && item.getY() > helper.getLevel().getMinBuildHeight(), "Im Nichts verloren");
             item.hurt(helper.getLevel().damageSources().lava(), 100);
             helper.assertTrue(item.isAlive() && item.getType() == EntityType.ITEM, "Verbrannt");
+            helper.assertTrue(show.isRemoved(), "Die Zierkopie von /give bleibt liegen");
             item.discard();
             helper.succeed();
         });

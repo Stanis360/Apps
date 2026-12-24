@@ -3,11 +3,9 @@ package io.github.stanis360.himmelsherz.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import java.util.function.DoubleUnaryOperator;
-import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.Level;
 import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -16,7 +14,6 @@ import org.joml.Vector3f;
 final class Glow {
     private static final int SLICES = 64;
     private static final int RINGS = 10;
-    private static final float CLOSER = 0.3f;
     private static final DoubleUnaryOperator ROUND = angle -> 1;
 
     private Glow() {}
@@ -74,22 +71,6 @@ final class Glow {
         halo(pose, buffers, GlowTypes.LIGHT, 0, radius, rgb, alpha);
     }
 
-    /**
-     * Zieht alles, was danach gezeichnet wird, näher an die Kamera und verkleinert es passend. Im Bild bleibt es gleich
-     * groß, aber der Boden schneidet große Lichthöfe nicht mehr mit einer harten Kante ab.
-     */
-    static void pullCloser(PoseStack pose) {
-        Vector3f center = pose.last().pose().transformPosition(new Vector3f());
-        PoseStack.Pose last = pose.last();
-        last.pose().setTranslation(center.mul(CLOSER));
-        pose.scale(CLOSER, CLOSER, CLOSER);
-    }
-
-    /** Helligkeit für gezeichnete Körper: nachts dunkler, aber nie ganz schwarz. */
-    static float daylight(Level level, float partialTick) {
-        return level instanceof ClientLevel client ? 0.45f + 0.55f * client.getSkyDarken(partialTick) : 1;
-    }
-
     /** Dünne Kugelschale, von der man nur den Rand sieht, wie eine Druckwelle. */
     static void bubble(PoseStack pose, MultiBufferSource buffers, float radius, float thickness, int rgb, float alpha) {
         Vector3f center = pose.last().pose().transformPosition(new Vector3f());
@@ -139,17 +120,31 @@ final class Glow {
         out.addVertex(b.x - sideB.x, b.y - sideB.y, b.z - sideB.z).setColor(toColor);
     }
 
-    /** Waagerechte Umlaufbahn. Hinter {@code head} (Bogenmaß) leuchtet sie auf und verblasst dann, wie ein Schweif. */
-    static void orbit(PoseStack pose, MultiBufferSource buffers, float radius, float width, int rgb, float base, double head) {
-        int parts = 128;
-        for (int i = 0; i < parts; i++) {
-            double a = head + Math.PI * 2 * i / parts;
-            double b = head + Math.PI * 2 * (i + 1) / parts;
-            float tail = (float) Math.pow(1 - i / (double) parts, 4) * 0.6f;
-            float next = (float) Math.pow(1 - (i + 1) / (double) parts, 4) * 0.6f;
-            line(pose, buffers, GlowTypes.HAZE, new Vector3f((float) Math.cos(a) * radius, 0, (float) Math.sin(a) * radius),
-                    new Vector3f((float) Math.cos(b) * radius, 0, (float) Math.sin(b) * radius), width,
-                    argb(base + tail, rgb), argb(base + next, rgb));
+    /** Geschwungenes Band aus vielen Punkten. Die Stücke teilen sich ihre Kanten, darum sieht man keine Nähte. */
+    static void ribbon(PoseStack pose, MultiBufferSource buffers, RenderType type, Vector3f[] points, float[] widths, int[] colors) {
+        Matrix4f matrix = pose.last().pose();
+        Vector3f[] at = new Vector3f[points.length];
+        for (int i = 0; i < points.length; i++) {
+            at[i] = matrix.transformPosition(new Vector3f(points[i]));
+        }
+        VertexConsumer out = buffers.getBuffer(type);
+        Vector3f before = null;
+        for (int i = 0; i < at.length; i++) {
+            Vector3f along = new Vector3f(at[Math.min(i + 1, at.length - 1)]).sub(at[Math.max(i - 1, 0)]);
+            Vector3f side = along.cross(at[i]);
+            if (side.lengthSquared() < 1e-9f) {
+                before = null;
+                continue;
+            }
+            side.normalize().mul(Math.max(widths[i], at[i].length() * 0.003f) / 2);
+            if (before != null) {
+                Vector3f last = at[i - 1];
+                out.addVertex(last.x - before.x, last.y - before.y, last.z - before.z).setColor(colors[i - 1]);
+                out.addVertex(last.x + before.x, last.y + before.y, last.z + before.z).setColor(colors[i - 1]);
+                out.addVertex(at[i].x + side.x, at[i].y + side.y, at[i].z + side.z).setColor(colors[i]);
+                out.addVertex(at[i].x - side.x, at[i].y - side.y, at[i].z - side.z).setColor(colors[i]);
+            }
+            before = side;
         }
     }
 

@@ -249,7 +249,9 @@ def quader(von, bis, textur, oben=None, unten=None, licht=0):
     seiten = {}
     for seite in "north south east west up down".split():
         welche = oben if seite == "up" and oben else unten if seite == "down" and unten else textur
-        seiten[seite] = {"texture": f"#{welche}"}
+        # Ohne eigene Angabe nimmt Minecraft die Lage im Block, über 16 hinaus landet das neben dem Bild.
+        flaeche = [0, 0, 16, 16] if textur == "glow" else None
+        seiten[seite] = {"texture": f"#{welche}", **({"uv": flaeche} if flaeche else {})}
     teil = {"from": von, "to": bis, "faces": seiten}
     if licht:
         teil["shade"] = False
