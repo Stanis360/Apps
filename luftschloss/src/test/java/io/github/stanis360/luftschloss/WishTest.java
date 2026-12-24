@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.stanis360.luftschloss.plan.BuildKind;
+import io.github.stanis360.luftschloss.plan.Carving;
+import io.github.stanis360.luftschloss.plan.Lamp;
 import io.github.stanis360.luftschloss.plan.Option;
 import io.github.stanis360.luftschloss.plan.Plan;
 import io.github.stanis360.luftschloss.plan.RoofKind;
@@ -117,5 +119,16 @@ class WishTest {
         assertEquals(BuildKind.WAREHOUSE, Wish.parse("Lagerhalle", base()).kind());
         assertEquals(BuildKind.DATACENTER, Wish.parse("Haus für mein ME System", base()).kind());
         assertEquals(BuildKind.CONTROL_TOWER, Wish.parse("Kontrollturm", base()).kind());
+    }
+
+    @Test
+    void lampsAndPatternsAreUnderstood() {
+        Plan plan = Wish.parse("Fabrik mit Paneelen, Warnstreifen und Luminax", base());
+        assertEquals(Lamp.LUMINAX, plan.finish().lamp());
+        assertEquals(Carving.PANEL, plan.finish().wall());
+        assertEquals(Carving.CHIPPED_HAZARD, plan.finish().frame());
+        assertEquals(Carving.AUTO, plan.finish().floor());
+        assertEquals(Lamp.SIMPLY_COLOR, Wish.parse("farbiges Licht", base()).finish().lamp());
+        assertEquals(Lamp.LUMINAX, Wish.read("irgendwas", plan, 5).plan().finish().lamp());
     }
 }

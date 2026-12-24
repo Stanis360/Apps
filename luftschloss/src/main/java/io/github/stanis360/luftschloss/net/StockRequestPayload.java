@@ -40,6 +40,9 @@ public record StockRequestPayload(List<Item> items) implements CustomPacketPaylo
         for (Item item : payload.items) {
             long sum = sources.stream().mapToLong(source -> source.count(item)).sum();
             if (item instanceof BlockItem block) {
+                for (Block carved : Model.carved(block.getBlock().defaultBlockState())) {
+                    sum += sources.stream().mapToLong(source -> source.count(carved.asItem())).sum();
+                }
                 for (Block other : Model.substitutes(block.getBlock().defaultBlockState())) {
                     sum += other.asItem() == item ? 0 : sources.stream().mapToLong(source -> source.count(other.asItem())).sum();
                 }

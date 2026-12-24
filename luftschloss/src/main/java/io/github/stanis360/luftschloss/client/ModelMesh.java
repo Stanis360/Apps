@@ -206,10 +206,12 @@ final class ModelMesh implements AutoCloseable {
                 random.setSeed(state.getSeed(pos));
                 pose.pushPose();
                 pose.translate(pos.getX(), pos.getY(), pos.getZ());
-                for (RenderType type : model.getRenderTypes(state, random, ModelData.EMPTY)) {
+                // Muster, die über mehrere Blöcke laufen, brauchen ihre Nachbarn
+                ModelData data = model.getModelData(sample, pos, state, ModelData.EMPTY);
+                for (RenderType type : model.getRenderTypes(state, random, data)) {
                     Layer layer = building.computeIfAbsent(type, t -> new Layer());
                     random.setSeed(state.getSeed(pos));
-                    dispatcher.renderBatched(state, pos, sample, pose, layer.builder, true, random, ModelData.EMPTY, type);
+                    dispatcher.renderBatched(state, pos, sample, pose, layer.builder, true, random, data, type);
                 }
                 pose.popPose();
             }

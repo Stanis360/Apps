@@ -2,6 +2,7 @@ package io.github.stanis360.luftschloss.job;
 
 import io.github.stanis360.luftschloss.Luftschloss;
 import io.github.stanis360.luftschloss.build.Model;
+import io.github.stanis360.luftschloss.plan.Finish;
 import io.github.stanis360.luftschloss.plan.Plan;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import java.util.ArrayList;
@@ -42,6 +43,8 @@ import org.jetbrains.annotations.Nullable;
 final class Site {
     private static final int UNTOUCHED = -1;
     private static final int FOUNDATION_DEPTH = 8;
+    /** Seit 1 hat der Plan Lampen und Betonmuster. */
+    private static final int FORMAT = 1;
     /** Ohne Nachbar-Updates, sonst fallen Türen und Laternen ab, bevor ihr Halt steht. */
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
 
@@ -249,6 +252,13 @@ final class Site {
                 return wanted;
             }
         }
+        for (Block carved : Model.carved(wanted)) {
+            for (Source source : sources) {
+                if (source.take(carved.asItem())) {
+                    return wanted;
+                }
+            }
+        }
         for (Block other : Model.substitutes(wanted)) {
             for (Source source : sources) {
                 if (source.take(other.asItem())) {
@@ -291,6 +301,7 @@ final class Site {
 
     CompoundTag save() {
         CompoundTag tag = new CompoundTag();
+        tag.putInt("format", FORMAT);
         tag.putUUID("owner", owner);
         tag.put("origin", GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE, origin).getOrThrow());
         tag.putInt("rotation", rotation.ordinal());
@@ -318,6 +329,9 @@ final class Site {
         GlobalPos origin = GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.get("origin")).result().orElse(null);
         if (plan == null || origin == null) {
             return null;
+        }
+        if (tag.getInt("format") < FORMAT) {
+            plan = plan.withFinish(Finish.CLASSIC);
         }
         GlobalPos link = tag.contains("link") ? GlobalPos.CODEC.parse(NbtOps.INSTANCE, tag.get("link")).result().orElse(null) : null;
         Site site = new Site(tag.getUUID("owner"), origin, Rotation.values()[tag.getInt("rotation") & 3], plan, tag.getBoolean("paid"), link, tag.getLongArray("foundation"));

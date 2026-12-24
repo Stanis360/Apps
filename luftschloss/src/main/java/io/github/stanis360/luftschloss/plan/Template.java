@@ -157,7 +157,7 @@ public enum Template {
         for (Option option : options) {
             bits |= option.bit();
         }
-        plan = new Plan(kind, style, accent == null ? Plan.NO_ACCENT : accent.getId(), width, depth, floors, RoofKind.AUTO, seed, bits, Sketch.EMPTY);
+        plan = new Plan(kind, style, accent == null ? Plan.NO_ACCENT : accent.getId(), width, depth, floors, RoofKind.AUTO, seed, bits, Sketch.EMPTY, Finish.AUTO);
     }
 
     public String key() {

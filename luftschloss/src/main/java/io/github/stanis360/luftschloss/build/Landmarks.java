@@ -310,7 +310,7 @@ final class Landmarks {
         c.fill(x0 - 1, top + 1, z0 - 1, x1 + 1, top + 1, z1 + 1, p.trim.full());
         for (int x = x0 + 2; x < x1 - 1; x += 5) {
             for (int z = z0 + 1; z < z1; z += 5) {
-                c.set(x, top + 1, z, p.modern ? Blocks.SEA_LANTERN : Blocks.OCHRE_FROGLIGHT);
+                c.set(x, top + 1, z, p.modern ? Blocks.SEA_LANTERN : Blocks.SHROOMLIGHT);
             }
         }
         Roofs.Rect all = new Roofs.Rect(x0 - 1, z0 - 1, x1 + 1, z1 + 1, false);

@@ -1,12 +1,16 @@
 package io.github.stanis360.luftschloss.build;
 
+import io.github.stanis360.luftschloss.plan.Lamp;
+import io.github.stanis360.luftschloss.plan.Carving;
 import io.github.stanis360.luftschloss.plan.Plan;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -26,8 +30,6 @@ import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 public final class Model {
     public record Cell(BlockPos pos, BlockState state) {}
 
-    private static final List<Block> LIGHTS = List.of(Blocks.SEA_LANTERN, Blocks.SHROOMLIGHT, Blocks.OCHRE_FROGLIGHT, Blocks.PEARLESCENT_FROGLIGHT,
-            Blocks.VERDANT_FROGLIGHT, Blocks.GLOWSTONE);
     private static final List<Block> LEAVES = List.of(Blocks.OAK_LEAVES, Blocks.BIRCH_LEAVES, Blocks.SPRUCE_LEAVES, Blocks.JUNGLE_LEAVES, Blocks.ACACIA_LEAVES,
             Blocks.DARK_OAK_LEAVES, Blocks.CHERRY_LEAVES, Blocks.MANGROVE_LEAVES, Blocks.AZALEA_LEAVES, Blocks.FLOWERING_AZALEA_LEAVES);
     private static final int CACHE_SIZE = 12;
@@ -90,6 +92,19 @@ public final class Model {
         return order;
     }
 
+    /** Erst beim ersten Bauen gelesen, dann sind die Blöcke aller Mods da. */
+    private static final class Lights {
+        static final List<Block> ALL = Arrays.stream(Lamp.values()).filter(Lamp::exists)
+                .flatMap(lamp -> IntStream.range(lamp.colored ? 0 : Plan.NO_ACCENT, lamp.colored ? 16 : 0).mapToObj(lamp::state))
+                .map(BlockState::getBlock).distinct().toList();
+    }
+
+    /** Gemeißelter Beton kostet gewöhnlichen Beton der gleichen Farbe, das Meißeln übernimmt die Baustelle. Schon gemeißelter zählt genauso. */
+    public static List<Block> carved(BlockState state) {
+        Block plain = Carving.plain(state.getBlock());
+        return plain == null ? List.of() : Carving.carved(plain);
+    }
+
     /** Womit ein Block bezahlt wird, wenn Material verlangt ist. Luft heißt kostenlos. */
     public static Item material(BlockState state) {
         if (state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) && state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER
@@ -102,14 +117,19 @@ public final class Model {
         if (state.getBlock() instanceof FlowerPotBlock) {
             return Items.FLOWER_POT;
         }
+        Block plain = Carving.plain(state.getBlock());
+        if (plain != null) {
+            return plain.asItem();
+        }
         return state.is(Blocks.WATER_CAULDRON) ? Items.CAULDRON : state.getBlock().asItem();
     }
 
     /** Was statt des gewünschten Blocks genommen wird, wenn er fehlt. */
     public static List<Block> substitutes(BlockState state) {
         Block block = state.getBlock();
-        if (LIGHTS.contains(block)) {
-            return LIGHTS;
+        List<Block> lights = Lights.ALL;
+        if (lights.contains(block)) {
+            return lights;
         }
         if (block instanceof LeavesBlock) {
             return LEAVES;

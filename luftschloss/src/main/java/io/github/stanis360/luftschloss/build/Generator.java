@@ -106,6 +106,7 @@ public final class Generator {
             Lighting.fix(c, p.modern ? Blocks.SEA_LANTERN : Blocks.SHROOMLIGHT);
         }
         c.connect();
+        Finisher.apply(c, p, plan);
         return center(c);
     }
 

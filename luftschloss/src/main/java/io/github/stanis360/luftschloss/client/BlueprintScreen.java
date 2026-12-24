@@ -9,6 +9,9 @@ import io.github.stanis360.luftschloss.net.StockPayload;
 import io.github.stanis360.luftschloss.net.StockRequestPayload;
 import io.github.stanis360.luftschloss.net.UndoPayload;
 import io.github.stanis360.luftschloss.plan.BuildKind;
+import io.github.stanis360.luftschloss.plan.Carving;
+import io.github.stanis360.luftschloss.plan.Finish;
+import io.github.stanis360.luftschloss.plan.Lamp;
 import io.github.stanis360.luftschloss.plan.Option;
 import io.github.stanis360.luftschloss.plan.Plan;
 import io.github.stanis360.luftschloss.plan.RoofKind;
@@ -23,6 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -42,7 +46,7 @@ import org.lwjgl.glfw.GLFW;
 
 /** Das Zeichenbrett: Vorlagen, Anpassen, Zeichnen und Material, rechts dreht sich immer die Vorschau. */
 public final class BlueprintScreen extends Screen {
-    enum Tab { TEMPLATES, ADJUST, DRAW, MATERIAL }
+    enum Tab { TEMPLATES, ADJUST, BLOCKS, DRAW, MATERIAL }
 
     private static final int PANEL = 172;
     private static final int HEAD = 20;
@@ -105,6 +109,7 @@ public final class BlueprintScreen extends Screen {
     private int gridY;
     private int cell;
     private int scroll;
+    private static Finish.Part part = Finish.Part.WALL;
     private static Template.Group group = Template.Group.BASE;
 
     public BlueprintScreen(@Nullable Plan plan) {
@@ -258,6 +263,7 @@ public final class BlueprintScreen extends Screen {
         switch (tab) {
             case TEMPLATES -> templates(g);
             case ADJUST -> adjust(g);
+            case BLOCKS -> blocks(g);
             case DRAW -> draw(g, partial);
             case MATERIAL -> material(g);
         }
@@ -272,7 +278,7 @@ public final class BlueprintScreen extends Screen {
     }
 
     private void tabs(GuiGraphics g) {
-        int w = Math.min(90, width / 4);
+        int w = Math.min(90, width / Tab.values().length);
         for (Tab t : Tab.values()) {
             int x = t.ordinal() * w;
             if (t == tab) {
@@ -321,7 +327,7 @@ public final class BlueprintScreen extends Screen {
             if (y < top - step || y > height - FOOT) {
                 continue;
             }
-            boolean on = plan.equals(t.plan);
+            boolean on = plan.equals(t.plan.withFinish(plan.finish()));
             g.fill(5, y, PANEL - 5, y + step - 2, on ? ACTIVE : 0x60081626);
             if (over(5, y, PANEL - 10, step - 2)) {
                 g.fill(5, y, PANEL - 5, y + step - 2, HOVER);
@@ -334,7 +340,7 @@ public final class BlueprintScreen extends Screen {
             if (y >= top - 6 && y + step - 8 <= height - FOOT) {
                 hot(5, y, PANEL - 10, step - 2, null, () -> {
                     answer = Component.empty();
-                    change(t.plan);
+                    change(t.plan.withFinish(plan.finish())); // eigene Blöcke bleiben
                 });
             }
         }
@@ -419,8 +425,74 @@ public final class BlueprintScreen extends Screen {
         y += 20;
         button(g, x0, y, 159, 17, Component.translatable("luftschloss.surprise"), 0xFF6B3F8F, Component.translatable("luftschloss.surprise.tip"), () -> {
             answer = Component.empty();
-            change(Wish.random(new java.util.Random()));
+            Plan rolled = Wish.random(new Random());
+            change(rolled.withFinish(rolled.finish().withLamp(plan.finish().lamp())));
         });
+    }
+
+    // ---------------------------------------------------------------- Lampen und Betonmuster
+
+    private void blocks(GuiGraphics g) {
+        int x0 = 6;
+        int y = HEAD + 5;
+        Finish finish = plan.finish();
+        g.drawString(font, font.plainSubstrByWidth(Component.translatable("luftschloss.lamps", Component.translatable(finish.lamp().key())).getString(), PANEL - 10), x0, y, DIM, false);
+        y += 11;
+        int i = 0;
+        for (Lamp lamp : Lamp.choices()) {
+            ItemStack face = lamp == Lamp.AUTO ? new ItemStack(Items.NETHER_STAR) : new ItemStack(lamp.state(lamp.colored && plan.accent() < 0 ? DyeColor.LIGHT_BLUE.getId() : plan.accent()).getBlock());
+            icon(g, x0 + i++ * 18, y, 17, face, finish.lamp() == lamp, Component.translatable(lamp.key()), () -> change(plan.withFinish(plan.finish().withLamp(lamp))));
+        }
+        y += 22;
+        for (Finish.Part one : Finish.Part.values()) {
+            button(g, x0 + one.ordinal() * 54, y, 52, 14, Component.translatable("luftschloss.part." + one.name().toLowerCase(Locale.ROOT)), one == part ? ACTIVE : 0x60081626,
+                    Component.translatable("luftschloss.part." + one.name().toLowerCase(Locale.ROOT) + ".tip"), () -> part = one);
+        }
+        y += 17;
+        List<Carving> all = Carving.choices();
+        g.drawString(font, font.plainSubstrByWidth(Component.translatable(finish.pattern(part).key()).getString(), PANEL - 10), x0, y, TEXT, false);
+        y += 10;
+        i = 0;
+        Carving big = finish.pattern(part);
+        for (Carving carving : all) {
+            int x = x0 + i % 10 * 16;
+            int at = y + i / 10 * 16;
+            Component name = Component.translatable(carving.key());
+            Runnable click = () -> change(plan.withFinish(plan.finish().with(part, carving)));
+            if (carving == Carving.AUTO) {
+                icon(g, x, at, 16, new ItemStack(Items.NETHER_STAR), big == carving, name, click);
+            } else {
+                // Flach gezeichnet, sonst sehen die feinen Muster alle gleich aus
+                g.blit(x, at, 0, 15, 15, face(carving));
+                hot(x, at, 16, 16, name, click);
+                if (finish.pattern(part) == carving || over(x, at, 16, 16)) {
+                    g.renderOutline(x - 1, at - 1, 17, 17, finish.pattern(part) == carving ? 0xFFFFD98A : TEXT);
+                }
+            }
+            big = over(x, at, 16, 16) ? carving : big;
+            i++;
+        }
+        y += (all.size() + 9) / 10 * 16 + 2;
+        if (all.size() <= 2) {
+            for (var line : font.split(Component.translatable("luftschloss.pattern.none"), PANEL - 12)) {
+                g.drawString(font, line, x0, y, DIM, false);
+                y += 10;
+            }
+            return;
+        }
+        button(g, x0, y, 159, 14, Component.translatable("luftschloss.pattern.roll"), 0xFF9A5B1E, Component.translatable("luftschloss.pattern.roll.tip"),
+                () -> change(plan.withFinish(plan.finish().roll(new Random()))));
+        y += 18;
+        if (y + 32 < height - FOOT) {
+            var sprite = face(big == Carving.AUTO ? plan.finish().resolve(part, plan.style(), plan.seed()) : big);
+            for (int n = 0; n < 5; n++) {
+                g.blit(x0 + n * 32, y, 0, 32, 32, sprite);
+            }
+        }
+    }
+
+    private static net.minecraft.client.renderer.texture.TextureAtlasSprite face(Carving carving) {
+        return Minecraft.getInstance().getBlockRenderer().getBlockModel(carving.block(DyeColor.WHITE).defaultBlockState()).getParticleIcon(net.neoforged.neoforge.client.model.data.ModelData.EMPTY);
     }
 
     // ---------------------------------------------------------------- Grundriss zeichnen

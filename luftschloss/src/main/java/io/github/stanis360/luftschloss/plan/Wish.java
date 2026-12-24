@@ -19,6 +19,7 @@ public final class Wish {
     private static final Pattern DEPTH = measure("lang|tief|long|deep", "länge|tiefe|length|depth");
     private static final Pattern HEIGHT = measure("hoch|high|tall", "höhe|height");
     private static final Pattern RANDOM = Pattern.compile("überrasch|zufall|zufällig|random|surprise|irgendwas|irgendetwas|egal");
+    private static final Pattern WARNING = Pattern.compile("warnstreifen|hazard");
     private static final Pattern FLOORS = Pattern.compile("(\\d{1,2}|ein|eine|einem|zwei|drei|vier|fünf|sechs|sieben|acht|one|two|three|four|five|six)[\\s-]*(?:stöck|stock|etage|geschoss|floor|stor)");
     private static final Map<String, Integer> NUMBERS = Map.ofEntries(Map.entry("ein", 1), Map.entry("eine", 1), Map.entry("einem", 1), Map.entry("one", 1),
             Map.entry("zwei", 2), Map.entry("two", 2), Map.entry("drei", 3), Map.entry("three", 3), Map.entry("vier", 4), Map.entry("four", 4),
@@ -119,6 +120,26 @@ public final class Wish {
         put(OPTIONS, "(mit|with).{0,14}(turm|tower)", Option.TOWER);
     }
 
+    private static final Map<Pattern, Lamp> LAMPS = new LinkedHashMap<>();
+    /** Muster für die Wände, dazu Warnstreifen für den Rahmen. */
+    private static final Map<Pattern, Carving> WALLS = new LinkedHashMap<>();
+
+    static {
+        put(LAMPS, "(farbig|bunt)\\w* (licht|lampe|leuchte)|colou?red (light|lamp)", Lamp.SIMPLY_COLOR);
+        put(LAMPS, "simply ?light|lichtbl[oö]ck|light ?block", Lamp.SIMPLY);
+        put(LAMPS, "luminax", Lamp.LUMINAX);
+        put(LAMPS, "seelatern|sea ?lantern", Lamp.SEA_LANTERN);
+        put(LAMPS, "leuchtstein|glowstone", Lamp.GLOWSTONE);
+        put(LAMPS, "pilzlicht|shroomlight", Lamp.SHROOMLIGHT);
+
+        put(WALLS, "\\bglatt|ohne muster|\\bsmooth\\b", Carving.PLAIN);
+        put(WALLS, "\\bplatten|große fliesen|large tile", Carving.LARGE_TILE);
+        put(WALLS, "fliesen|gefliest|\\btiles?\\b", Carving.TILES_MEDIUM);
+        put(WALLS, "paneel|panel", Carving.PANEL);
+        put(WALLS, "lamellen|rillen|layered", Carving.LAYER);
+        put(WALLS, "gemauert|mauerwerk|masonry", Carving.SOLID_BRICKS);
+    }
+
     private Wish() {}
 
     private static <V> void put(Map<Pattern, V> map, String regex, V value) {
@@ -155,6 +176,7 @@ public final class Wish {
         }
         // Angaben wie "irgendwas mit Keller, 40 breit" gelten auch für das gewürfelte Gebäude
         Plan rolled = random(new Random(text.hashCode() * 31L + dice));
+        rolled = rolled.withFinish(rolled.finish().withLamp(base.finish().lamp()));
         Plan wished = parse(text, rolled);
         return new Result(wished == null ? rolled : wished.withSeed(dice), parsed != null);
     }
@@ -170,11 +192,14 @@ public final class Wish {
         Plan plan = Plan.standard(k, style, random.nextInt(100_000)).withAccent(accent)
                 .withSize(around(random, k.minWidth, k.width, k.maxWidth), around(random, k.minDepth, k.depth, k.maxDepth), around(random, k.minFloors, k.floors, k.maxFloors));
         RoofKind[] roofs = {RoofKind.AUTO, RoofKind.AUTO, RoofKind.SHED, RoofKind.BARREL, RoofKind.GLASS, RoofKind.GABLE};
-        return plan.withRoof(roofs[random.nextInt(roofs.length)]).withOptions(random.nextInt(4) == 0 ? Option.CELLAR.bit() : 0);
+        plan = plan.withRoof(roofs[random.nextInt(roofs.length)]).withOptions(random.nextInt(4) == 0 ? Option.CELLAR.bit() : 0);
+        return random.nextInt(3) == 0 ? plan.withFinish(plan.finish().with(Finish.Part.WALL, BOLD[random.nextInt(BOLD.length)])) : plan;
     }
 
     private static final DyeColor[] COLORFUL = {DyeColor.YELLOW, DyeColor.ORANGE, DyeColor.RED, DyeColor.MAGENTA, DyeColor.PURPLE, DyeColor.BLUE, DyeColor.LIGHT_BLUE,
             DyeColor.CYAN, DyeColor.LIME, DyeColor.GREEN};
+
+    private static final Carving[] BOLD = Carving.values();
 
     /** Meist nahe am üblichen Wert, selten sehr klein oder sehr groß. */
     private static int around(Random random, int min, int usual, int max) {
@@ -209,6 +234,17 @@ public final class Wish {
         if (roof != null) {
             plan = plan.withRoof(roof);
         }
+        Lamp lamp = first(LAMPS, text);
+        if (lamp != null) {
+            plan = plan.withFinish(plan.finish().withLamp(lamp));
+        }
+        Carving walls = first(WALLS, text);
+        if (walls != null) {
+            plan = plan.withFinish(plan.finish().with(Finish.Part.WALL, walls));
+        }
+        if (WARNING.matcher(text).find()) {
+            plan = plan.withFinish(plan.finish().with(Finish.Part.FRAME, Carving.CHIPPED_HAZARD));
+        }
         plan = size(text, plan);
         int options = plan.options();
         for (Map.Entry<Pattern, Option> entry : OPTIONS.entrySet()) {
@@ -219,7 +255,7 @@ public final class Wish {
             }
         }
         plan = plan.withOptions(options);
-        boolean known = kind != null || style != null || color != null || roof != null || !plan.equals(base);
+        boolean known = kind != null || style != null || color != null || roof != null || lamp != null || walls != null || !plan.equals(base);
         return known ? plan : null;
     }
 

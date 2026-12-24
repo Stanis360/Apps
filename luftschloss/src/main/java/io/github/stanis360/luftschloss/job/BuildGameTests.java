@@ -4,6 +4,9 @@ import com.mojang.logging.LogUtils;
 import io.github.stanis360.luftschloss.Luftschloss;
 import io.github.stanis360.luftschloss.build.Model;
 import io.github.stanis360.luftschloss.plan.BuildKind;
+import io.github.stanis360.luftschloss.plan.Carving;
+import io.github.stanis360.luftschloss.plan.Finish;
+import io.github.stanis360.luftschloss.plan.Lamp;
 import io.github.stanis360.luftschloss.plan.Option;
 import io.github.stanis360.luftschloss.plan.Plan;
 import io.github.stanis360.luftschloss.plan.RoofKind;
@@ -52,7 +55,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(Luftschloss.ID)
 @PrefixGameTestTemplate(false)
 public final class BuildGameTests {
-    private static final Plan HOUSE = Template.MODERN_HOUSE.plan;
+    private static final Plan HOUSE = Template.MODERN_HOUSE.plan.withFinish(Finish.CLASSIC);
 
     private BuildGameTests() {}
 
@@ -488,6 +491,65 @@ public final class BuildGameTests {
         site.undo();
         helper.assertTrue(run(site, player, 400), "Abbau wird nicht fertig");
         cost.forEach((item, count) -> helper.assertTrue(source.count(item) == count, item + ": " + source.count(item) + " statt " + count));
+        helper.succeed();
+    }
+
+    /** Muster kosten gewöhnlichen Beton, schon gemeißelter zählt mit, und zurück kommt gewöhnlicher. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void patternsCostPlainConcrete(GameTestHelper helper) {
+        ServerPlayer player = player(helper, 5);
+        Plan plan = SMALL.withFinish(new Finish(Lamp.AUTO, Carving.LARGE_TILE, Carving.CHIPPED_HAZARD, Carving.PILLAR));
+        Map<Item, Integer> cost = Model.of(plan).materials();
+        helper.assertTrue(Objects.equals(cost.get(Items.WHITE_CONCRETE), Model.of(SMALL).materials().get(Items.WHITE_CONCRETE)), "Muster ändern den Preis: " + cost);
+        Map<Item, Integer> stock = new java.util.HashMap<>(cost);
+        if (Carving.LARGE_TILE.exists()) {
+            helper.assertTrue(Model.of(plan).blocks.values().stream().anyMatch(s -> s.is(Carving.LARGE_TILE.block(net.minecraft.world.item.DyeColor.WHITE))), "Kein Muster im Gebäude");
+            stock.merge(Items.WHITE_CONCRETE, -5, Integer::sum);
+            stock.put(Carving.ZAG.block(net.minecraft.world.item.DyeColor.WHITE).asItem(), 5);
+        }
+        give(player, stock);
+        Site site = site(player, 5, plan, null);
+        helper.assertTrue(run(site, player, 400), "Wird nicht fertig");
+        helper.assertTrue(held(player).isEmpty() && wrong(player.serverLevel(), origin(5), plan) == 0, "Falsch gebaut, übrig: " + held(player));
+        site = Objects.requireNonNull(Site.load(site.save(), player.registryAccess().lookupOrThrow(Registries.BLOCK)));
+        site.undo();
+        helper.assertTrue(run(site, player, 400), "Abbau wird nicht fertig");
+        helper.assertTrue(held(player).equals(cost), "Zurück kam " + held(player) + " statt " + cost);
+        helper.succeed();
+    }
+
+    /** Baustellen aus der Zeit vor den Mustern lassen sich weiter abbauen. */
+    @GameTest(template = "empty", timeoutTicks = 400)
+    public static void oldSitesStillLoad(GameTestHelper helper) {
+        ServerPlayer player = player(helper, 6);
+        net.minecraft.nbt.CompoundTag tag = site(player, 6, SMALL, null).save();
+        tag.remove("format");
+        tag.getCompound("plan").remove("finish");
+        helper.assertTrue(Site.load(tag, player.registryAccess().lookupOrThrow(Registries.BLOCK)) != null, "Alte Baustelle geht verloren");
+        helper.succeed();
+    }
+
+    /** Jeder Lichtblock leuchtet voll, jedes Muster ist ein ganzer Block in allen Farben. */
+    @GameTest(template = "empty")
+    public static void modBlocksFit(GameTestHelper helper) {
+        for (Lamp lamp : Lamp.values()) {
+            for (int accent = Plan.NO_ACCENT; accent < 16; accent++) {
+                BlockState state = lamp.state(accent);
+                helper.assertTrue(state.getLightEmission() == 15 && state.isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) && Model.material(state) != Items.AIR,
+                        lamp + " taugt nicht: " + state + " Licht " + state.getLightEmission());
+            }
+        }
+        for (Carving carving : Carving.choices()) {
+            for (net.minecraft.world.item.DyeColor color : net.minecraft.world.item.DyeColor.values()) {
+                if (carving == Carving.AUTO) {
+                    continue;
+                }
+                net.minecraft.world.level.block.Block block = carving.block(color);
+                helper.assertTrue(block.defaultBlockState().isCollisionShapeFullBlock(EmptyBlockGetter.INSTANCE, BlockPos.ZERO) && block.asItem() != Items.AIR
+                        && (carving == Carving.PLAIN) == (block == Carving.PLAIN.block(color)), carving + " taugt nicht in " + color);
+            }
+        }
+        LogUtils.getLogger().info("Luftschloss: {} Lampen, {} Muster", Lamp.choices().size(), Carving.choices().size());
         helper.succeed();
     }
 
