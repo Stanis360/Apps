@@ -120,6 +120,11 @@ EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten
            ("minecraft:stick copper_ingot", "chisel:chisel"), ("smooth_quartz", "herbsandharvest:dinner_plate"),
            ("emerald_block polished_deepslate quartz_slab iron_bars", "pylons:infusion_pylon"),
            ("hay_block polished_deepslate quartz_slab iron_bars", "pylons:harvester_pylon")]
+# 90_luftschloss.js: Baumaterial, das sonst fehlt
+EIGENE += [("cobblestone black_dye", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
+EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(
+    poppy="red", white_tulip="white", orange_tulip="orange", pink_tulip="pink", allium="magenta", blue_orchid="light_blue").items()]
+EIGENE += [("poppy bone_meal", "red_tulip"), ("white_tulip bone_meal", "lily_of_the_valley"), ("pink_tulip bone_meal", "peony")]
 ZWEIGE = {  # Frucht: Eltern und nötiger Jahresring
     "iron": "copper frost", "soot": "wild ember ring_2", "spark": "copper ember ring_2", "blaze": "gold ember ring_3",
     "emerald": "wild gold ring_3", "diamond": "frost amethyst ring_3", "ender": "amethyst ember ring_3",

@@ -136,6 +136,24 @@ def kapitel(Kapitel):
         Dieses Gerät schneidet ein Stück Welt aus und setzt es woanders wieder ein.
         """, "kopiergeraet", [("minecraft:ender_pearl", 8), 100])
 
+    # --- Ganze Gebäude ----------------------------------------------------
+    q("bauplan", "Ein Schloss aus der Luft", 2, 14, ["luftschloss:blueprint"], """
+        Schleichen und Rechtsklick in die Luft öffnet den Bauplan. Such dir eins von 101 Gebäuden aus oder tipp ein, was du willst.
+        Zum Beispiel: &bschwarze Fabrik mit Lila, 30 breit, mit Keller&r.
+        """, "zuhause", [("minecraft:paper", 16), 20], ohne_linie=True)
+    q("beton", "Beton in Massen", 4, 14, [("minecraft:white_concrete", 64), ("minecraft:polished_blackstone", 16)], """
+        Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart.
+        Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff.
+        """, "bauplan", [("minecraft:light_gray_concrete", 64), ("minecraft:black_concrete", 64), 60])
+    q("erste_halle", "Die erste Halle", 6, 14, [("haken", "Meine Halle steht")], """
+        Leg das Material in eine Kiste und klick sie schleichend mit dem Bauplan an. Ein Rechtsklick hält die Vorschau fest, der nächste baut.
+        Fehlt etwas, wartet die Baustelle auf dich. &cAlles im Weg außer Kisten und Maschinen wird ersetzt&r, also halt Abstand.
+        """, "beton", [("minecraft:sea_lantern", 16), 100], "probe", "minecraft:light_gray_concrete")
+    q("riesenbasis", "Alles unter einem Dach", 8, 14, [("haken", "Meine Basis steht")], """
+        Die riesigen Basen haben in der Mitte Platz für dein ME-System und ringsum Hallen für jedes Thema. Sie brauchen 15.000 bis 40.000 Blöcke.
+        Klick deshalb statt einer Kiste ein Gerät deines ME-Netzes an, dann kommt das Material direkt von dort.
+        """, ["erste_halle", "me_netz"], [("minecraft:sea_lantern", 64), 400], "probe", "minecraft:beacon")
+
     # --- Kleine Räume -----------------------------------------------------
     q("schrumpfen", "Klein genug für die Tür", 2, 10,
       [("compactmachines:wall", 6), "compactmachines:personal_shrinking_device"], """

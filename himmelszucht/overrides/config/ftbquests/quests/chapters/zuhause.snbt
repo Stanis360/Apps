@@ -1448,6 +1448,173 @@
 			optional: true
 		}
 		{
+			id: "67A1604190EA0B2F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 14.0d
+			tasks: [
+				{
+					id: "25443C684E999AB9"
+					item: {
+						count: 1
+						id: "luftschloss:blueprint"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1267E78BA8A11CDF"
+					item: {
+						count: 1
+						id: "minecraft:paper"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "076F1C350FE4DC77"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6A7ED208B562DBA9"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "3FBE97CA2D907C41"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 14.0d
+			tasks: [
+				{
+					id: "12E3E4F135E9C8DB"
+					item: {
+						count: 1
+						id: "minecraft:white_concrete"
+					}
+					type: "item"
+					count: 64L
+				}
+				{
+					id: "7E281D71B322E455"
+					item: {
+						count: 1
+						id: "minecraft:polished_blackstone"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "263BEA29B0D591F1"
+					item: {
+						count: 1
+						id: "minecraft:light_gray_concrete"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "6835854EEED884B3"
+					item: {
+						count: 1
+						id: "minecraft:black_concrete"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "6E42899ACCF7F0F3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"67A1604190EA0B2F"
+			]
+			optional: true
+		}
+		{
+			id: "0929C51341834A7F"
+			shape: "diamond"
+			size: 1.25d
+			x: 6.0d
+			y: 14.0d
+			tasks: [
+				{
+					id: "02EE5A80160BD697"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4DB23FFE38A206F5"
+					item: {
+						count: 1
+						id: "minecraft:sea_lantern"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "66B79CF33E86BF5B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"3FBE97CA2D907C41"
+			]
+			icon: {
+				id: "minecraft:light_gray_concrete"
+			}
+			optional: true
+		}
+		{
+			id: "4E37384183F7ABC9"
+			shape: "diamond"
+			size: 1.25d
+			x: 8.0d
+			y: 14.0d
+			tasks: [
+				{
+					id: "2D90E132BAFA48BF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "41549DBC92DF3EE3"
+					item: {
+						count: 1
+						id: "minecraft:sea_lantern"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "428840FD449A6EA9"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"0929C51341834A7F"
+				"3743AEB2D5AB8F57"
+			]
+			icon: {
+				id: "minecraft:beacon"
+			}
+			optional: true
+		}
+		{
 			id: "222B547B4B5E4D27"
 			shape: "circle"
 			size: 1.0d

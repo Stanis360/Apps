@@ -244,6 +244,11 @@
 		"Hundert Schimmer ergeben einen Spiegelsplitter. Er steckt in fast allem, was den Spiegel besser macht."
 	]
 	"quest.0919BB3709488069.title": "Schimmer zum Anfassen"
+	"quest.0929C51341834A7F.quest_desc": [
+		"Leg das Material in eine Kiste und klick sie schleichend mit dem Bauplan an. Ein Rechtsklick hält die Vorschau fest, der nächste baut."
+		"Fehlt etwas, wartet die Baustelle auf dich. &cAlles im Weg außer Kisten und Maschinen wird ersetzt&r, also halt Abstand."
+	]
+	"quest.0929C51341834A7F.title": "Die erste Halle"
 	"quest.0932484D6E9944ED.quest_desc": [
 		"Weich, selten und für jede bessere Schaltung nötig."
 	]
@@ -1240,6 +1245,11 @@
 		"Der Schlotkern sammelt nebenbei Lava. Hol sie mit dem Eimer oder häng ein Rohr daran."
 	]
 	"quest.3F9433BC123A73BF.title": "Lava ohne Ende"
+	"quest.3FBE97CA2D907C41.quest_desc": [
+		"Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart."
+		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff."
+	]
+	"quest.3FBE97CA2D907C41.title": "Beton in Massen"
 	"quest.40263FF7E6DDDB61.quest_desc": [
 		"Netherit und Diamantblöcke. Der Planet misst jetzt 15 Blöcke, darunter solltest du Platz gemacht haben."
 	]
@@ -1490,6 +1500,11 @@
 		"Netherit und Diamantblöcke halten auch einen Sternenwal. Er trägt einen Garten und das seltene Allthemodium."
 	]
 	"quest.4DBDC7198DFDA847.title": "Kette Stufe 5: Sternengrund"
+	"quest.4E37384183F7ABC9.quest_desc": [
+		"Die riesigen Basen haben in der Mitte Platz für dein ME-System und ringsum Hallen für jedes Thema. Sie brauchen 15.000 bis 40.000 Blöcke."
+		"Klick deshalb statt einer Kiste ein Gerät deines ME-Netzes an, dann kommt das Material direkt von dort."
+	]
+	"quest.4E37384183F7ABC9.title": "Alles unter einem Dach"
 	"quest.4E74172DBF3E90F3.quest_desc": [
 		"Die Steuerung verbindet alle Fässer und Kisten, die sie berühren, zu einem Lager."
 		"Leg hinein, was du willst. Es landet dort, wo schon etwas Gleiches liegt."
@@ -1904,6 +1919,11 @@
 		"Beide Karten kommen in dein drahtloses Terminal. Die eine räumt deine Taschen ins Netz, die andere füllt sie auf."
 	]
 	"quest.6762BBBF8E62C713.title": "Taschen auf Autopilot"
+	"quest.67A1604190EA0B2F.quest_desc": [
+		"Schleichen und Rechtsklick in die Luft öffnet den Bauplan. Such dir eins von 101 Gebäuden aus oder tipp ein, was du willst."
+		"Zum Beispiel: &bschwarze Fabrik mit Lila, 30 breit, mit Keller&r."
+	]
+	"quest.67A1604190EA0B2F.title": "Ein Schloss aus der Luft"
 	"quest.67ADC1718FCF65E1.quest_desc": [
 		"Ein Buch und vier Werkzeuge aus Eisen. Zauber setzt du aus Glyphen zusammen, Form zuerst, Wirkung danach."
 	]
@@ -2347,6 +2367,7 @@
 	"task.005BFBAD847E6503.title": "Diesen Weg gehe ich"
 	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
 	"task.007734DF9780E42D.title": "Etwas entbrannt"
+	"task.02EE5A80160BD697.title": "Meine Halle steht"
 	"task.03D720820DD4C7C5.title": "Diesen Weg gehe ich"
 	"task.04D6FC593B38E087.title": "Drei Sterne im Kreis verbunden"
 	"task.06E71F3DAAA69017.title": "Verstanden"
@@ -2373,6 +2394,7 @@
 	"task.2D318502BA3DDCD5.title": "Einen Wunsch erfüllt"
 	"task.2D3510B5197576D5.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.2D8CCC2DD7CD34BB.title": "Schmelzhütte gebaut"
+	"task.2D90E132BAFA48BF.title": "Meine Basis steht"
 	"task.2E3FDF80B90A7305.title": "Mein Lied hat drei verschiedene Klänge"
 	"task.2E742320E7BCD6FD.title": "Gewürfelt"
 	"task.2E7D723062A29E9B.title": "Verstanden"

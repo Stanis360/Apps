@@ -42,7 +42,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
-| Schöner wohnen im Nichts | freiwillig: Fliegen per Pylon, Wegsteine, Aufzüge, Küche, Baugeräte, Kompakträume, Deko, Verzauberungen | 45 |
+| Schöner wohnen im Nichts | freiwillig: Fliegen per Pylon, Wegsteine, Aufzüge, Küche, Baugeräte, ganze Gebäude, Kompakträume, Deko, Verzauberungen | 49 |
 
 Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem Kapitel eines.
 
@@ -59,6 +59,8 @@ Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teil
 - Generatoren aus Just Dire Things und Industrial Foregoing fehlen, Strom kommt aus deinem Strom-Weg.
 - Der Erz-Bohrlaser von Industrial Foregoing braucht das Einzigartige vom Ende deines Rohstoff-Wegs.
 - **Dauerhaft fliegen**: Der Infusion Pylon hält den Flugtrank aus Apothic Attributes am Laufen. Zwei der langen Flaschen füllen den Filter, die Quests dazu stehen in „Schöner wohnen im Nichts“.
+- **Ganze Gebäude** baut dir der Bauplan aus Luftschloss: 101 Vorlagen, vor allem Fabriken und riesige Basen, oder ein eingetippter Wunsch. Das Material kommt aus Inventar, Kiste oder ME-Netz.
+- **Schwarzstein** gibt es an der Werkbank: acht Bruchsteine um einen schwarzen Farbstoff ergeben acht Stück. Blumen entstehen aus Gras und Farbstoff.
 - **Kompakträume** gibt es in fünf Größen, von der Kammer (5 Blöcke) bis zum Palast (45 Blöcke).
 - **Ars Elemental** kommt ohne Boss aus: Horn, Stachel und Flügel der Wilden entstehen aus Früchten vom Weltenbaum.
 - Der **Geist aus Happy Hallows** ist abgeschaltet, er würde das Spiel abstürzen lassen.
