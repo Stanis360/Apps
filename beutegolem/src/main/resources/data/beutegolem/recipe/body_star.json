@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WVE",
+    "SPS",
+    "EVW"
+  ],
+  "key": {
+    "W": {
+      "item": "beutegolem:wild_heart"
+    },
+    "E": {
+      "item": "beutegolem:ember_heart"
+    },
+    "V": {
+      "item": "beutegolem:void_heart"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "P": {
+      "item": "beutegolem:body_obsidian"
+    }
+  },
+  "result": {
+    "id": "beutegolem:body_star",
+    "count": 1
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "world": "overworld",
+  "order": 5,
+  "hazard": "none",
+  "requires": "beutegolem:monument",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:pillager",
+      "weight": 12,
+      "damage": 5,
+      "hand": "minecraft:crossbow"
+    },
+    {
+      "mob": "minecraft:vindicator",
+      "weight": 12,
+      "damage": 9,
+      "hand": "minecraft:iron_axe"
+    },
+    {
+      "mob": "minecraft:witch",
+      "weight": 6,
+      "damage": 6
+    },
+    {
+      "mob": "minecraft:vex",
+      "weight": 6,
+      "damage": 7,
+      "hand": "minecraft:iron_sword"
+    },
+    {
+      "mob": "minecraft:evoker",
+      "weight": 3,
+      "damage": 9
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:ravager",
+    "weight": 1,
+    "damage": 12,
+    "health": 1.5
+  },
+  "finds": [
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "chance": 0.03
+    },
+    {
+      "item": "minecraft:vex_armor_trim_smithing_template",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:wild_armor_trim_smithing_template",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:music_disc_mellohi",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:ominous_bottle",
+      "chance": 0.2
+    },
+    {
+      "item": "minecraft:diamond",
+      "chance": 0.2,
+      "count": 3
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.04,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:mending": 1
+          }
+        }
+      }
+    },
+    {
+      "item": "beutegolem:wild_heart",
+      "chance": 0.4
+    }
+  ]
+}

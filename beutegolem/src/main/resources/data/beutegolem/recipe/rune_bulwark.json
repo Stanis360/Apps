@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "beutegolem:blank_rune"
+    },
+    {
+      "tag": "c:storage_blocks/iron"
+    },
+    {
+      "item": "beutegolem:wild_heart"
+    }
+  ],
+  "result": {
+    "id": "beutegolem:rune_bulwark",
+    "count": 1
+  }
+}

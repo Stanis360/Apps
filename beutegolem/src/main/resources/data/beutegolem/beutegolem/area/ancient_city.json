@@ -1,0 +1,87 @@
+{
+  "world": "overworld",
+  "order": 6,
+  "hazard": "dark",
+  "requires": "beutegolem:mansion",
+  "requires_stage": 3,
+  "mobs": [
+    {
+      "mob": "minecraft:skeleton",
+      "weight": 10,
+      "damage": 7,
+      "health": 2,
+      "hand": "minecraft:bow"
+    },
+    {
+      "mob": "minecraft:zombie",
+      "weight": 10,
+      "damage": 6,
+      "health": 2.5
+    },
+    {
+      "mob": "minecraft:cave_spider",
+      "weight": 8,
+      "damage": 6,
+      "health": 2.5
+    },
+    {
+      "mob": "minecraft:creeper",
+      "weight": 6,
+      "damage": 14,
+      "health": 2
+    },
+    {
+      "mob": "minecraft:enderman",
+      "weight": 4,
+      "damage": 9
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:warden",
+    "weight": 1,
+    "damage": 22,
+    "health": 1
+  },
+  "finds": [
+    {
+      "item": "minecraft:echo_shard",
+      "chance": 0.3,
+      "count": 2
+    },
+    {
+      "item": "minecraft:disc_fragment_5",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:silence_armor_trim_smithing_template",
+      "chance": 0.02
+    },
+    {
+      "item": "minecraft:ward_armor_trim_smithing_template",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:music_disc_otherside",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:sculk_shrieker",
+      "chance": 0.08
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.08,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:swift_sneak": 3
+          }
+        }
+      }
+    },
+    {
+      "item": "beutegolem:wild_heart",
+      "chance": 0.7
+    }
+  ]
+}

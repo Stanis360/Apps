@@ -1,0 +1,71 @@
+{
+  "world": "nether",
+  "order": 5,
+  "hazard": "heat",
+  "requires": "beutegolem:fortress",
+  "requires_stage": 3,
+  "mobs": [
+    {
+      "mob": "minecraft:piglin",
+      "weight": 12,
+      "damage": 10,
+      "health": 2,
+      "hand": "minecraft:crossbow"
+    },
+    {
+      "mob": "minecraft:piglin_brute",
+      "weight": 10,
+      "damage": 14,
+      "hand": "minecraft:golden_axe"
+    },
+    {
+      "mob": "minecraft:hoglin",
+      "weight": 8,
+      "damage": 11,
+      "health": 1.5
+    },
+    {
+      "mob": "minecraft:magma_cube",
+      "weight": 6,
+      "damage": 8,
+      "health": 2
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:piglin_brute",
+    "weight": 1,
+    "damage": 18,
+    "health": 8,
+    "hand": "minecraft:golden_axe"
+  },
+  "finds": [
+    {
+      "item": "minecraft:netherite_upgrade_smithing_template",
+      "chance": 0.12
+    },
+    {
+      "item": "minecraft:music_disc_pigstep",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:snout_armor_trim_smithing_template",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:piglin_banner_pattern",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:ancient_debris",
+      "chance": 0.25
+    },
+    {
+      "item": "minecraft:lodestone",
+      "chance": 0.08
+    },
+    {
+      "item": "beutegolem:ember_heart",
+      "chance": 0.7
+    }
+  ]
+}

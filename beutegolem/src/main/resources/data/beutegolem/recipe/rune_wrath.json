@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "beutegolem:blank_rune"
+    },
+    {
+      "item": "beutegolem:ember_heart"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "result": {
+    "id": "beutegolem:rune_wrath",
+    "count": 1
+  }
+}

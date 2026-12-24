@@ -1,0 +1,54 @@
+{
+  "world": "end",
+  "order": 1,
+  "hazard": "void",
+  "requires": "beutegolem:fortress",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:enderman",
+      "weight": 14,
+      "damage": 9
+    },
+    {
+      "mob": "minecraft:endermite",
+      "weight": 6,
+      "damage": 5
+    },
+    {
+      "mob": "minecraft:phantom",
+      "weight": 6,
+      "damage": 8
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:enderman",
+    "weight": 1,
+    "damage": 12,
+    "health": 8
+  },
+  "finds": [
+    {
+      "item": "minecraft:dragon_breath",
+      "chance": 0.2,
+      "count": 3
+    },
+    {
+      "item": "minecraft:end_crystal",
+      "chance": 0.08
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "chance": 0.25,
+      "count": 2
+    },
+    {
+      "item": "minecraft:music_disc_far",
+      "chance": 0.04
+    },
+    {
+      "item": "beutegolem:void_heart",
+      "chance": 0.15
+    }
+  ]
+}

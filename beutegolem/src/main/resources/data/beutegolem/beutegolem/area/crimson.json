@@ -1,0 +1,77 @@
+{
+  "world": "nether",
+  "order": 2,
+  "hazard": "heat",
+  "requires": "beutegolem:wastes",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:hoglin",
+      "weight": 10,
+      "damage": 8
+    },
+    {
+      "mob": "minecraft:piglin",
+      "weight": 14,
+      "damage": 7,
+      "hand": "minecraft:golden_sword"
+    },
+    {
+      "mob": "minecraft:zombified_piglin",
+      "weight": 8,
+      "damage": 6,
+      "hand": "minecraft:golden_sword"
+    },
+    {
+      "mob": "minecraft:enderman",
+      "weight": 5,
+      "damage": 7
+    },
+    {
+      "mob": "minecraft:zoglin",
+      "weight": 3,
+      "damage": 8
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:hoglin",
+    "weight": 1,
+    "damage": 10,
+    "health": 5
+  },
+  "finds": [
+    {
+      "item": "minecraft:shroomlight",
+      "chance": 0.2,
+      "count": 4
+    },
+    {
+      "item": "minecraft:weeping_vines",
+      "chance": 0.2,
+      "count": 8
+    },
+    {
+      "item": "minecraft:twisting_vines",
+      "chance": 0.2,
+      "count": 8
+    },
+    {
+      "item": "minecraft:crimson_fungus",
+      "chance": 0.2,
+      "count": 4
+    },
+    {
+      "item": "minecraft:warped_fungus",
+      "chance": 0.2,
+      "count": 4
+    },
+    {
+      "item": "minecraft:warped_fungus_on_a_stick",
+      "chance": 0.05
+    },
+    {
+      "item": "beutegolem:ember_heart",
+      "chance": 0.2
+    }
+  ]
+}

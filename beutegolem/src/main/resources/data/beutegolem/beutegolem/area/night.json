@@ -1,0 +1,83 @@
+{
+  "world": "overworld",
+  "order": 2,
+  "hazard": "none",
+  "requires": "beutegolem:meadow",
+  "requires_stage": 1,
+  "mobs": [
+    {
+      "mob": "minecraft:zombie",
+      "weight": 12
+    },
+    {
+      "mob": "minecraft:skeleton",
+      "weight": 12,
+      "damage": 3.5,
+      "hand": "minecraft:bow"
+    },
+    {
+      "mob": "minecraft:spider",
+      "weight": 10
+    },
+    {
+      "mob": "minecraft:creeper",
+      "weight": 8,
+      "damage": 6
+    },
+    {
+      "mob": "minecraft:enderman",
+      "weight": 3,
+      "damage": 6
+    },
+    {
+      "mob": "minecraft:slime",
+      "weight": 5,
+      "damage": 3
+    },
+    {
+      "mob": "minecraft:phantom",
+      "weight": 3,
+      "damage": 4
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:zombie",
+    "weight": 1,
+    "health": 3,
+    "hand": "minecraft:iron_sword"
+  },
+  "finds": [
+    {
+      "item": "minecraft:golden_apple",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:music_disc_13",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:music_disc_cat",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:sentry_armor_trim_smithing_template",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:dune_armor_trim_smithing_template",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:diamond_horse_armor",
+      "chance": 0.05
+    },
+    {
+      "item": "beutegolem:grave_splitter",
+      "chance": 0.03
+    },
+    {
+      "item": "beutegolem:wild_heart",
+      "chance": 0.15
+    }
+  ]
+}

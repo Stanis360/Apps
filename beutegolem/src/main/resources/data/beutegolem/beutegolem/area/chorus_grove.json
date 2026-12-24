@@ -1,0 +1,56 @@
+{
+  "world": "end",
+  "order": 2,
+  "hazard": "void",
+  "requires": "beutegolem:end_isles",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:enderman",
+      "weight": 14,
+      "damage": 10,
+      "health": 1.5
+    },
+    {
+      "mob": "minecraft:endermite",
+      "weight": 8,
+      "damage": 7,
+      "health": 2
+    },
+    {
+      "mob": "minecraft:shulker",
+      "weight": 6,
+      "damage": 9
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:enderman",
+    "weight": 1,
+    "damage": 14,
+    "health": 12
+  },
+  "finds": [
+    {
+      "item": "minecraft:chorus_flower",
+      "chance": 0.25,
+      "count": 2
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit",
+      "chance": 0.3,
+      "count": 8
+    },
+    {
+      "item": "minecraft:ender_chest",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:music_disc_stal",
+      "chance": 0.04
+    },
+    {
+      "item": "beutegolem:void_heart",
+      "chance": 0.25
+    }
+  ]
+}

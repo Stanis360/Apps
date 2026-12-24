@@ -1,0 +1,74 @@
+{
+  "world": "overworld",
+  "order": 1,
+  "hazard": "none",
+  "mobs": [
+    {
+      "mob": "minecraft:cow",
+      "weight": 10,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:pig",
+      "weight": 10,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:sheep",
+      "weight": 10,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:chicken",
+      "weight": 10,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:rabbit",
+      "weight": 6,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:goat",
+      "weight": 4,
+      "damage": 2
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:polar_bear",
+    "weight": 1,
+    "damage": 2,
+    "health": 1
+  },
+  "finds": [
+    {
+      "item": "minecraft:name_tag",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:saddle",
+      "chance": 0.08
+    },
+    {
+      "item": "minecraft:turtle_scute",
+      "chance": 0.15
+    },
+    {
+      "item": "minecraft:armadillo_scute",
+      "chance": 0.15,
+      "count": 2
+    },
+    {
+      "item": "minecraft:sniffer_egg",
+      "chance": 0.02
+    },
+    {
+      "item": "minecraft:bell",
+      "chance": 0.05
+    },
+    {
+      "item": "beutegolem:wild_heart",
+      "chance": 0.08
+    }
+  ]
+}

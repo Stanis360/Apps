@@ -1,0 +1,77 @@
+{
+  "world": "nether",
+  "order": 4,
+  "hazard": "heat",
+  "requires": "beutegolem:soul_valley",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:blaze",
+      "weight": 14,
+      "damage": 8
+    },
+    {
+      "mob": "minecraft:wither_skeleton",
+      "weight": 14,
+      "damage": 9,
+      "hand": "minecraft:stone_sword"
+    },
+    {
+      "mob": "minecraft:skeleton",
+      "weight": 6,
+      "damage": 7,
+      "health": 1.5,
+      "hand": "minecraft:bow"
+    },
+    {
+      "mob": "minecraft:magma_cube",
+      "weight": 6,
+      "damage": 7,
+      "health": 1.5
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:wither_skeleton",
+    "weight": 1,
+    "damage": 11,
+    "health": 10,
+    "hand": "minecraft:stone_sword"
+  },
+  "finds": [
+    {
+      "item": "minecraft:wither_skeleton_skull",
+      "chance": 0.2
+    },
+    {
+      "item": "minecraft:rib_armor_trim_smithing_template",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:music_disc_chirp",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:nether_star",
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.05,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:fire_protection": 4
+          }
+        }
+      }
+    },
+    {
+      "item": "beutegolem:ember_blade",
+      "chance": 0.03
+    },
+    {
+      "item": "beutegolem:ember_heart",
+      "chance": 0.4
+    }
+  ]
+}
