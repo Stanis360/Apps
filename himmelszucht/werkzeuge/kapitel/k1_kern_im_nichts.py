@@ -20,6 +20,11 @@ def kapitel(Kapitel):
     q("glut", "Glut", 6, 0, ["minecraft:furnace", ("minecraft:charcoal", 4)], """
         Stämme im Ofen werden zu Holzkohle. Heb ein paar Stücke auf. Gleich entscheidest du, wofür du sie brauchst.
         """, "erster_stein", [("minecraft:torch", 16), 15], "haupt")
+    q("steingenerator", "Stein auf Knopfdruck", 6, -2, ["cobblegengalore:block_gen_stone"], """
+        Sechs glatte Steine und zwei Stämme. Setz den Generator genau dorthin, wo sonst der Bruchstein entsteht: auf einer Seite Wasser, gegenüber Lava.
+        Er arbeitet von selbst und verbraucht nichts davon. Den Bruchstein gibt er &bnach oben&r ab: in eine Truhe, ein Rohr leert sie dann.
+        Auch der Planeten-Anker darf obendrauf stehen. Dann füttert sich dein Planet von allein.
+        """, "glut", [("minecraft:chest", 1), 30])
     k.wahl("rohstoff", "Woher kommt das Erz?", 8, 0, """
         Hier oben gibt es keine Höhlen. Du brauchst eine eigene Quelle für alles, was andere aus der Erde graben.
         Nimm &beinen&r der Wege rechts. Jeder führt bis ans Ende, und jeder spielt sich anders.
@@ -120,6 +125,10 @@ def kapitel(Kapitel):
     q("gold", "Glänzt schön", 20, -2, [("minecraft:raw_gold", 8)], """
         Weich, selten und für jede bessere Schaltung nötig.
         """, "eisenwerkzeug", [("minecraft:gold_ingot", 4), 20])
+    q("eisengenerator", "Noch mehr Stein", 20, -3, ["cobblegengalore:block_gen_iron"], """
+        Schneller als der erste. Danach kommen Gold, Smaragd, Diamant und Netherit.
+        Liegt ein anderer Stein darunter, kommt der heraus: zum Beispiel Granit, Diorit, Tuff oder Obsidian. Nur Obsidian verbraucht dabei Lava.
+        """, ["eisen", "steingenerator"], [("minecraft:bucket", 1), 30], ohne_linie=True)
     q("quarz", "Nether ohne Portal", 22, -3, [("minecraft:quartz", 16), ("minecraft:netherrack", 16)], """
         Ein Netherportal brauchst du in diesem Pack nirgends. Alles von dort kommt zu dir.
         """, "redstone", [("minecraft:glowstone_dust", 16), 40])

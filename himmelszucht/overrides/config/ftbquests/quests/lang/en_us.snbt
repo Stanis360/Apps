@@ -494,6 +494,12 @@
 		"Dieses Gerät schneidet ein Stück Welt aus und setzt es woanders wieder ein."
 	]
 	"quest.11174F98FCF7841B.title": "Umzug ohne Kisten"
+	"quest.11219B849DB3A65B.quest_desc": [
+		"Sechs glatte Steine und zwei Stämme. Setz den Generator genau dorthin, wo sonst der Bruchstein entsteht: auf einer Seite Wasser, gegenüber Lava."
+		"Er arbeitet von selbst und verbraucht nichts davon. Den Bruchstein gibt er &bnach oben&r ab: in eine Truhe, ein Rohr leert sie dann."
+		"Auch der Planeten-Anker darf obendrauf stehen. Dann füttert sich dein Planet von allein."
+	]
+	"quest.11219B849DB3A65B.title": "Stein auf Knopfdruck"
 	"quest.119F1DA9291CB4C1.quest_desc": [
 		"&bUrmeer&r: Osmium, Uran, Fluorit, Certusquarz, Himmelsstein, Diamant"
 		"&bKristallzeit&r: Amethyst, Diamant, Smaragd, Platin, Iridium, Endstein"
@@ -2004,6 +2010,11 @@
 		"Zwei Stück kommen in die Wiege. Mit dem Rest fütterst du deine Halteringe."
 	]
 	"quest.5ABA5F4C35EB4A55.title": "Teil 4: Dunkle Materie"
+	"quest.5B0D875E52AF1B1D.quest_desc": [
+		"Schneller als der erste. Danach kommen Gold, Smaragd, Diamant und Netherit."
+		"Liegt ein anderer Stein darunter, kommt der heraus: zum Beispiel Granit, Diorit, Tuff oder Obsidian. Nur Obsidian verbraucht dabei Lava."
+	]
+	"quest.5B0D875E52AF1B1D.title": "Noch mehr Stein"
 	"quest.5B2187B0F7394023.quest_desc": [
 		"Setz je einen Knoten an die Kiste und an das Ziel. Verbinde beide mit dem Schraubenschlüssel."
 	]

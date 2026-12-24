@@ -27,7 +27,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 
 | Kapitel | Inhalt | Quests |
 |---|---|---|
-| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 47 |
+| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 49 |
 | 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 56 |
 | 3. Die kleine Stadt | Stadt im Glas, AE2 mit Strom im Netz, Extended AE, Industrial Foregoing | 52 |
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 43 |
@@ -81,6 +81,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Grabstein**: Stirbst du, liegen deine Sachen darin. Stirbst du über dem Nichts, steht er dort, wo du zuletzt festen Boden hattest. Abbauen gibt alles zurück.
 - **Bäume wachsen beim Ducken**: Duck dich mehrmals neben einem Setzling. Der Weltenbaum behält sein eigenes Tempo.
 - **Trophäenhalle**: Kreist zum ersten Mal ein Planet um deine Sonne, bekommst du eine Trophäe für deine Kombination aus Rohstoff- und Strom-Weg. Neun gibt es, und sie kommen mit in jede neue Welt.
+- **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.

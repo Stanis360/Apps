@@ -176,6 +176,42 @@
 			]
 		}
 		{
+			id: "11219B849DB3A65B"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2B8D3AC86C22737F"
+					item: {
+						count: 1
+						id: "cobblegengalore:block_gen_stone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "73542DEA46FB6D35"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+				}
+				{
+					id: "374955379AFAD79F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"4F3466948D06DD1F"
+			]
+			optional: true
+		}
+		{
 			id: "4B5EE76E8E4F7343"
 			shape: "gear"
 			size: 1.0d
@@ -1342,6 +1378,44 @@
 				"0B17E1DB4B0B95B5"
 			]
 			optional: true
+		}
+		{
+			id: "5B0D875E52AF1B1D"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "171189CA0733800B"
+					item: {
+						count: 1
+						id: "cobblegengalore:block_gen_iron"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "04BA8EB3B57E6717"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "3607C0F3ED122F51"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"6703FE821B8AA94D"
+				"11219B849DB3A65B"
+			]
+			optional: true
+			hide_dependency_lines: true
 		}
 		{
 			id: "47716797708AA6EB"
