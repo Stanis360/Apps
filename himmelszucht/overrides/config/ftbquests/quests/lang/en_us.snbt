@@ -900,6 +900,11 @@
 		"Ein Markt bringt Smaragde ein. Haben zwei Städte einen Markt, tauschen sie fehlendes Material untereinander."
 	]
 	"quest.24C51BF1007E4731.title": "Markttag"
+	"quest.24FAC3B772FF382B.quest_desc": [
+		"Eine Werkbank, ein Stock, fertig. Rechtsklick öffnet die Werkbank, egal wo du stehst."
+		"Liegt sie irgendwo im Inventar, reicht die Taste &bI&r."
+	]
+	"quest.24FAC3B772FF382B.title": "Werkbank für unterwegs"
 	"quest.2511747911044F77.quest_desc": [
 		"Glas, Kupfer, ein Eisenbarren und Bruchstein. Such dir einen schönen Platz dafür, hier wirst du oft vorbeikommen."
 	]
@@ -1848,6 +1853,7 @@
 	"quest.513F0E8466EE90EB.title": "Steine und Blumen"
 	"quest.514FC3080C59CCF1.quest_desc": [
 		"Hacke, Wasser in der Nähe, Licht. Mehr will Weizen nicht."
+		"Duck dich ein paarmal am Feld, dann wächst alles schneller. Das hilft auch bei Zuckerrohr, Kakteen, Kürbissen und Melonen."
 	]
 	"quest.514FC3080C59CCF1.title": "Ein Feld im Himmel"
 	"quest.51AF7BF4899164CF.quest_desc": [
@@ -2078,6 +2084,12 @@
 		"Fast jede Maschine von Industrial Foregoing braucht davon ein paar Stück."
 	]
 	"quest.5E971DD342C0E767.title": "Plastik"
+	"quest.5EE303EDBAC11A65.quest_desc": [
+		"Drück &bF8&r, dann färbt sich der Boden. &aGrün&r ist hell genug, dort entsteht kein Monster."
+		"&6Orange&r ist nur am Tag sicher, &cRot&r nie. Stell Fackeln auf, bis alles grün ist."
+		"Mit &bF8&r schaltest du die Farben wieder aus. &bF7&r öffnet das Menü mit Zahlen statt Farben."
+	]
+	"quest.5EE303EDBAC11A65.title": "Wo es zu dunkel ist"
 	"quest.5F1BA00F4934F38B.quest_desc": [
 		"Jeder löst ein Drittel der Zeitknoten für dich, drei lösen alle. Im Rezept steckt ein Relikt der Grünzeit."
 	]
@@ -2781,6 +2793,7 @@
 	"task.24D3809AD68DAE97.title": "Bereit für Nachbarn"
 	"task.26E707BA5C621DD9.title": "Diesen Weg gehe ich"
 	"task.27FACD1FC56AE34F.title": "Ich fliege, wohin ich will"
+	"task.28674DBE4196011F.title": "Alles hell"
 	"task.2885A064B8850F9B.title": "Ausprobiert"
 	"task.28E0D45620E51F1F.title": "Drei Klänge gefunden"
 	"task.2C2B0B0756C93F59.title": "Etwas entzaubert"

@@ -176,6 +176,79 @@
 			]
 		}
 		{
+			id: "24FAC3B772FF382B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "1DBC2DCED43171B7"
+					item: {
+						count: 1
+						id: "crafting_on_a_stick:crafting_table"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7050A3FC9FBEE94D"
+					item: {
+						count: 1
+						id: "minecraft:apple"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "4CD88A9AF7CDDF5D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"7B593D865CF56D3F"
+			]
+			optional: true
+		}
+		{
+			id: "5EE303EDBAC11A65"
+			shape: "gear"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "28674DBE4196011F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "097780BBCA86D5B3"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4DCE2B6138C04AF3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"2BAD28F5DD699D69"
+			]
+			icon: {
+				id: "minecraft:torch"
+			}
+			optional: true
+		}
+		{
 			id: "11219B849DB3A65B"
 			shape: "circle"
 			size: 1.0d

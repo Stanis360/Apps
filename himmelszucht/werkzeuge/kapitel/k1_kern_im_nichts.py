@@ -20,6 +20,15 @@ def kapitel(Kapitel):
     q("glut", "Glut", 6, 0, ["minecraft:furnace", ("minecraft:charcoal", 4)], """
         Stämme im Ofen werden zu Holzkohle. Heb ein paar Stücke auf. Gleich entscheidest du, wofür du sie brauchst.
         """, "erster_stein", [("minecraft:torch", 16), 15], "haupt")
+    q("werkbankstab", "Werkbank für unterwegs", 2, -2, ["crafting_on_a_stick:crafting_table"], """
+        Eine Werkbank, ein Stock, fertig. Rechtsklick öffnet die Werkbank, egal wo du stehst.
+        Liegt sie irgendwo im Inventar, reicht die Taste &bI&r.
+        """, "werkzeug", [("minecraft:apple", 2), 10])
+    q("licht", "Wo es zu dunkel ist", 4, -2, [("haken", "Alles hell")], """
+        Drück &bF8&r, dann färbt sich der Boden. &aGrün&r ist hell genug, dort entsteht kein Monster.
+        &6Orange&r ist nur am Tag sicher, &cRot&r nie. Stell Fackeln auf, bis alles grün ist.
+        Mit &bF8&r schaltest du die Farben wieder aus. &bF7&r öffnet das Menü mit Zahlen statt Farben.
+        """, "erster_stein", [("minecraft:torch", 16), 10], "info", "minecraft:torch")
     q("steingenerator", "Stein auf Knopfdruck", 6, -2, ["cobblegengalore:block_gen_stone"], """
         Sechs glatte Steine und zwei Stämme. Setz den Generator genau dorthin, wo sonst der Bruchstein entsteht: auf einer Seite Wasser, gegenüber Lava.
         Er arbeitet von selbst und verbraucht nichts davon. Den Bruchstein gibt er &bnach oben&r ab: in eine Truhe, ein Rohr leert sie dann.
@@ -88,6 +97,7 @@ def kapitel(Kapitel):
         """, "wald", [("minecraft:carrot", 2), ("minecraft:potato", 2)])
     q("acker", "Ein Feld im Himmel", 4, 3, [("minecraft:wheat", 16)], """
         Hacke, Wasser in der Nähe, Licht. Mehr will Weizen nicht.
+        Duck dich ein paarmal am Feld, dann wächst alles schneller. Das hilft auch bei Zuckerrohr, Kakteen, Kürbissen und Melonen.
         """, "kiste", [("minecraft:pumpkin_seeds", 2), ("minecraft:melon_seeds", 2), ("minecraft:chicken_spawn_egg", 2)])
     q("messer", "Scharf und praktisch", 6, 2, ["farmersdelight:flint_knife"], """
         Feuerstein steckt in Kies. &bVier Bruchstein&r an der Werkbank ergeben zwei Kies.

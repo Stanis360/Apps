@@ -280,6 +280,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked"
  },
  {
+  "name": "Crafting on a stick",
+  "projekt": 577850,
+  "datei": 8382581,
+  "jar": "crafting_on_a_stick-1.21.0.6.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick"
+ },
+ {
   "name": "Crafting Tweaks",
   "projekt": 233071,
   "datei": 8697050,
@@ -635,6 +642,13 @@
   "datei": 7446147,
   "jar": "LibX-1.21.1-6.0.9.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/libx"
+ },
+ {
+  "name": "Lighty",
+  "projekt": 986380,
+  "datei": 6016053,
+  "jar": "lighty-neoforge-3.0.0-beta.8+1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/lighty"
  },
  {
   "name": "Lithium (Fabric/NeoForge)",

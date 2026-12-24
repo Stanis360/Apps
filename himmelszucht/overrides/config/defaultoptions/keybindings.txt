@@ -6,3 +6,4 @@ key_skyguis.key.all_teams_screen:key.keyboard.unknown
 key_key.socialInteractions:key.keyboard.unknown
 key_keybind.ironjetpacks.engine:key.keyboard.v:ALT
 key_keybind.ironjetpacks.hover:key.keyboard.h:ALT
+key_crafting_on_a_stick.key.open_curios:key.keyboard.i
