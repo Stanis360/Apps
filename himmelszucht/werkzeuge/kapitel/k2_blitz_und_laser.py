@@ -137,4 +137,27 @@ def kapitel(Kapitel):
        "alltheores:aluminum_ingot", "alltheores:zinc_ingot", "alltheores:uranium_ingot", "alltheores:osmium_ingot"], """
         Von jedem eins. Im Kapitel deines Rohstoff-Wegs steht, wie du an die seltenen kommst.
         """, "auto", [("minecraft:diamond", 4), 150], "probe")
+
+    # --- Rohre und Router -------------------------------------------------
+    q("rohre", "Einfach ein Rohr", 8, 8, [("pipez:item_pipe", 16), "pipez:wrench"], """
+        Rohr an die Kiste, Rohr an die Maschine, fertig. Klick mit dem Schraubenschlüssel auf das Ende an der Kiste, dann zieht es Sachen heraus.
+        Dieselben Rohre gibt es für Strom, Flüssigkeiten und Gase.
+        """, "logikchip", [("minecraft:iron_ingot", 16), 40])
+    q("universalrohr", "Ein Rohr für alles", 10, 8, [("pipez:universal_pipe", 6)], """
+        Gegenstände, Strom, Flüssigkeiten und Gase laufen hier durch dieselbe Leitung. Das spart eine Menge Platz.
+        """, "rohre", [("minecraft:redstone", 32), 60])
+    q("rohrupgrade", "Mehr Durchsatz", 12, 8, ["pipez:improved_upgrade"], """
+        Upgrades kommen in das Ende, das herauszieht. Ab dieser Stufe kannst du dort auch filtern.
+        """, "universalrohr", [("minecraft:gold_ingot", 8), 60])
+    q("router", "Ein Block, viele Berufe", 8, 10, ["modularrouters:modular_router", ("modularrouters:blank_module", 4)], """
+        Ein Router hat ein einziges Fach für Waren und neun für Module. Die Module arbeiten der Reihe nach und sagen ihm, was er tun soll.
+        """, "logikchip", [("minecraft:iron_ingot", 16), 40])
+    q("routermodule", "Holen und schicken", 10, 10, ["modularrouters:puller_module_1", "modularrouters:sender_module_1"], """
+        Halt ein Modul in der Hand und öffne es mit einem Rechtsklick. Dort stellst du die Richtung und den Filter ein.
+        Holen auf der einen Seite, schicken auf der anderen, und die Kiste leert sich von selbst.
+        """, "router", [("minecraft:ender_pearl", 4), 60])
+    q("routertempo", "Der fleißigste Block der Insel", 12, 10,
+      ["modularrouters:vacuum_module", "modularrouters:speed_upgrade"], """
+        Das Saugmodul sammelt alles ein, was herumliegt. Tempo-Upgrades lassen den Router öfter arbeiten.
+        """, "routermodule", [("minecraft:hopper", 2), 80])
     return k

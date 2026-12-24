@@ -1452,5 +1452,79 @@
 				"4D7426706671337B"
 			]
 		}
+		{
+			id: "06B506F15B14D83F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -10.0d
+			tasks: [
+				{
+					id: "6051A50DF24AF1BB"
+					item: {
+						count: 1
+						id: "expandedae:exp_crafting_accelerator_16"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "05B04355C32B7B93"
+					item: {
+						count: 1
+						id: "ae2:engineering_processor"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3698EB7D4687F2DF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"14FEA51FDA236BAB"
+			]
+			optional: true
+		}
+		{
+			id: "7DB5F3314513813D"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "289B391E5044BA45"
+					item: {
+						count: 1
+						id: "aeinfinitybooster:infinity_card"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0B8F806448E0436D"
+					item: {
+						count: 1
+						id: "minecraft:ender_eye"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "38C82A9F6711E37D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"4CE2287965E612AB"
+			]
+			optional: true
+		}
 	]
 }

@@ -1897,5 +1897,237 @@
 				"31AD64C55D638D59"
 			]
 		}
+		{
+			id: "3ED533159F059031"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "461AC5BEF5CA34B1"
+					item: {
+						count: 1
+						id: "ars_elemental:yellow_archwood_sapling"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0302E1AADA0B8D47"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3EFAA58E3EBD2547"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"1D5BD5059DA9BFCF"
+			]
+			optional: true
+		}
+		{
+			id: "342806C7C3D1B43F"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "6944ADBBA83A2C3F"
+					item: {
+						count: 1
+						id: "ars_elemental:everfull_urn"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "129EBA45AA8B4D1F"
+					item: {
+						count: 1
+						id: "minecraft:prismarine_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6C08DEF028649705"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"1D5BD5059DA9BFCF"
+			]
+			optional: true
+		}
+		{
+			id: "269683DBEBB92E3F"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "212E69D68D351177"
+					item: {
+						count: 1
+						id: "ars_elemental:lesser_fire_focus"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7F1CAED92142E76F"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "579B98FCA43C1EC7"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"1D5BD5059DA9BFCF"
+			]
+			optional: true
+		}
+		{
+			id: "0B2603D300D9E1F5"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "2772127F555949B7"
+					item: {
+						count: 1
+						id: "ars_elemental:siren_charm"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6C2548AC80EC734D"
+					item: {
+						count: 1
+						id: "minecraft:tropical_fish"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5927C99D33E80B1F"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"1D5BD5059DA9BFCF"
+			]
+			optional: true
+		}
+		{
+			id: "159AB7372EDDAB0D"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "5608A7A57F7F3CFF"
+					item: {
+						count: 1
+						id: "ars_nouveau:wilden_tribute"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2F67177127231649"
+					item: {
+						count: 1
+						id: "ars_nouveau:source_gem"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5F5AB3F2046602F5"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"1D5BD5059DA9BFCF"
+				"4CE2287965E612AB"
+			]
+			optional: true
+		}
+		{
+			id: "43587ABC53FB5C77"
+			shape: "circle"
+			size: 1.0d
+			x: 24.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "71885900C1389287"
+					item: {
+						count: 1
+						id: "ars_elemental:mark_of_mastery"
+					}
+					type: "item"
+				}
+				{
+					id: "5EAB753A7676B421"
+					item: {
+						count: 1
+						id: "ars_elemental:fire_focus"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "267F69971FF91DA3"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "1D974D529D3EE17F"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"159AB7372EDDAB0D"
+				"269683DBEBB92E3F"
+			]
+			optional: true
+		}
 	]
 }

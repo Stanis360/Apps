@@ -91,4 +91,87 @@ def kapitel(Kapitel):
     q("bibliothek", "Verzauberte Bücher sammeln", 6, 6, ["minecraft:anvil", ("minecraft:experience_bottle", 32)], """
         Am Amboss kommen Bücher auf Werkzeuge. Erfahrung in Flaschen bringt auch das Schwarze Loch.
         """, "zaubertisch", [("minecraft:book", 16), 60])
+
+    # --- Fliegen ----------------------------------------------------------
+    q("pylon", "Eine Säule voller Wirkung", 2, -6, ["pylons:infusion_pylon", "pylons:potion_filter"], """
+        Der Pylon gibt dir Trankwirkungen, egal wie weit du weg bist. Welche, das sagt ihm der Filter.
+        """, ["zuhause", "diamant"], [("minecraft:glass_bottle", 8), 80])
+    q("flugtrank", "Flügel aus der Flasche", 4, -6, ["minecraft:phantom_membrane", "minecraft:popped_chorus_fruit"], """
+        Brau der Reihe nach: &bSeltsamer Trank&r, dann Phantomhaut, dann fermentiertes Spinnenauge, dann geröstete Chorusfrucht.
+        Zwei Mal Redstone hinterher, und der Trank hält eine halbe Stunde. Phantome entstehen im Schwarzen Loch aus Zombie und Huhn.
+        """, ["pylon", "kollision"], [("minecraft:redstone", 32), 150])
+    q("immer_fliegen", "Fliegen ohne Ende", 6, -6, [("haken", "Ich fliege!")], """
+        Trink den Flugtrank und klick mit dem Filter in der Hand. Er saugt die Wirkung auf, zwei der langen Flaschen machen ihn voll.
+        Dann ab in den Pylon damit. Zweimal springen, und du fliegst wie im Kreativmodus.
+        """, "flugtrank", [("minecraft:firework_rocket", 32), 300], "probe", "minecraft:elytra")
+    q("erntepylon", "Der Pylon mit der Hacke", 4, -8, ["pylons:harvester_pylon"], """
+        Er erntet die Felder um sich herum und legt alles in die Kiste über ihm. Gib ihm eine Hacke mit.
+        """, "pylon", [("minecraft:diamond_hoe", 1), 60])
+
+    # --- Nachbarn und Etagen ----------------------------------------------
+    q("aufzug", "Nächster Halt: oben", 10, -2, [("elevatorid:elevator_white", 2)], """
+        Zwei Blöcke genau übereinander. Spring auf dem unteren, und du stehst auf dem oberen. Ducken bringt dich zurück.
+        """, "aussicht", [("minecraft:ender_pearl", 4), 40])
+    q("haendler", "Ein Dorf im Glaskasten", 12, -2, ["easy_villagers:trader", "easy_villagers:converter"], """
+        Dorfbewohner lassen sich aufheben und in diese Kästen setzen. Sie laufen nicht weg und fallen nirgends hinunter.
+        Der zweite Kasten macht aus einem Zombie-Dorfbewohner wieder einen gesunden.
+        """, "aufzug", [("minecraft:emerald", 8), 80])
+    q("autohandel", "Handel im Schlaf", 14, -2, ["easy_villagers:auto_trader"], """
+        Stell den Tausch einmal ein. Danach handelt der Kasten, solange Ware nachkommt.
+        """, "haendler", [("minecraft:emerald", 16), 120])
+
+    # --- Bauen wie die Großen ---------------------------------------------
+    q("baugeraet", "Zehn Blöcke auf einmal", 2, 8, ["buildinggadgets2:gadget_building"], """
+        Ein Rechtsklick setzt ganze Reihen und Wände, die Blöcke kommen aus deinen Taschen. Das Gerät braucht Strom.
+        Mit dem Flux-Regler lädt es sich in deiner Hand auf.
+        """, ["zuhause", "fluxsteuerung"], [("minecraft:stone_bricks", 64), 60], ohne_linie=True)
+    q("tauschgeraet", "Tapetenwechsel", 4, 8, ["buildinggadgets2:gadget_exchanging"], """
+        Es tauscht Blöcke aus, die schon stehen. Aus der Bruchsteinwand wird in einem Zug eine schöne.
+        """, "baugeraet", [("minecraft:quartz_block", 16), 60])
+    q("kopiergeraet", "Kopieren und einfügen", 6, 8,
+      ["buildinggadgets2:gadget_copy_paste", "buildinggadgets2:template_manager"], """
+        Zwei Ecken anklicken, und das Bauwerk ist gemerkt. Am Vorlagentisch speicherst du es für später.
+        """, "tauschgeraet", [("minecraft:paper", 16), 100])
+    q("umzugsgeraet", "Umzug ohne Kisten", 8, 8, ["buildinggadgets2:gadget_cut_paste"], """
+        Dieses Gerät schneidet ein Stück Welt aus und setzt es woanders wieder ein.
+        """, "kopiergeraet", [("minecraft:ender_pearl", 8), 100])
+
+    # --- Kleine Räume -----------------------------------------------------
+    q("schrumpfen", "Klein genug für die Tür", 2, 10,
+      [("compactmachines:wall", 6), "compactmachines:personal_shrinking_device"], """
+        Mit dem Schrumpfgerät passt du in einen Block hinein, in dem ein ganzer Raum steckt.
+        """, ["zuhause", "diamant"], [("minecraft:ender_eye", 2), 60], ohne_linie=True)
+    q("kompaktraum", "Innen größer als außen", 4, 10, ["compactmachines:new_machine"], """
+        Fang mit der Kammer an: 5 mal 5 mal 5 Blöcke, ideal für eine laute Maschinenreihe.
+        Eine Stube ist 9 Blöcke breit, eine Halle 13. Im Garten wächst sogar Gras.
+        """, "schrumpfen", [("compactmachines:wall", 16), 100])
+    q("palast", "Ein Palast in der Hosentasche", 6, 10, [("haken", "Mein Palast steht")], """
+        45 Blöcke in jede Richtung, und das alles in einem einzigen Block. Die Zutat dafür ist Dunkle Materie.
+        """, ["kompaktraum", "dunkle_materie"], [("minecraft:lantern", 32), 200], "probe", "compactmachines:enlarging_module")
+
+    # --- Farbe und Form ---------------------------------------------------
+    q("meissel", "Zwei Meißel, tausend Muster", 2, 12, ["rechiseled:chisel", "chisel:chisel"], """
+        Der eine ist aus Eisen, der andere aus Kupfer. Rechtsklick in die Luft, Block hineinlegen, Muster aussuchen.
+        """, "zuhause", [("minecraft:stone", 64), 20], ohne_linie=True, bild="wohnen")
+    q("klares_glas", "Glas ohne Kanten", 4, 12, [("connectedglass:borderless_glass", 8), ("crystalix:crystalix_glass", 4)], """
+        Randloses Glas verbindet sich zu einer einzigen Scheibe. Das Kristallglas schimmert.
+        """, "meissel", [("minecraft:glass", 64), 30], symbol="crystalix:crystalix_wand")
+    q("lampen", "Es werde bunt", 6, 12, [("simplylight:illuminant_block", 4), ("luminax:white_luminax_block", 4)], """
+        Leuchtblöcke, Lampen und Laternenpfähle in allen Farben. Dazu gibt es Farbtöne, die Minecraft gar nicht kennt, zum Beispiel Pfirsich.
+        """, "klares_glas", [("minecraft:glowstone", 16), 40])
+    q("lesezimmer", "Ein Zimmer zum Lesen", 8, 12, ["bibliocraft:oak_bookcase", "bibliocraft:oak_grandfather_clock"], """
+        Regale, in denen man die Bücher wirklich sieht. Eine Standuhr passt immer dazu.
+        """, "lampen", [("minecraft:book", 16), 40])
+    q("obstgarten", "Mehr als Weizen", 10, 12, [("herbsandharvest:dinner_plate", 4), "herbsandharvest:bread_slice"], """
+        In hohem Gras stecken jetzt über dreißig Sorten Gemüse und Kräuter. Daraus wird ein gedeckter Tisch.
+        """, "lesezimmer", [("minecraft:pumpkin_pie", 8), 40])
+    q("grusel", "Süßes oder Saures", 12, 12, ["happyhallows:pine_sapling", ("happyhallows:cobweb_garland_horizontal", 4)], """
+        Kiefern, Girlanden, Grabsteine und Kerzenschädel. Monster lassen manchmal Naschbeutel fallen.
+        """, "obstgarten", [("minecraft:jack_o_lantern", 8), 40], symbol="happyhallows:coffin")
+
+    q("helferlein", "Kleine Helfer", 0, 2, [("haken", "Gut zu wissen")], """
+        &bWo ist es?&r Zeig im Inventar auf einen Gegenstand und drück die Taste für FindMe, dann leuchtet die passende Kiste.
+        &bZu laut?&r Der kleine Knopf im Inventar macht einzelne Geräusche leiser.
+        &bAngst um die Welt?&r Alle zwei Stunden legt das Spiel eine Sicherung im Ordner simplebackups an.
+        """, "zuhause", [("minecraft:compass", 1), 10], "info", "minecraft:compass")
     return k

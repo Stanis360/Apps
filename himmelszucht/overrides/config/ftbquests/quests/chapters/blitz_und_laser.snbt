@@ -1603,5 +1603,262 @@
 			]
 			optional: true
 		}
+		{
+			id: "0CB595F22C43D063"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "1950A51C9BE3C36F"
+					item: {
+						count: 1
+						id: "pipez:item_pipe"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "75C54E23E9178341"
+					item: {
+						count: 1
+						id: "pipez:wrench"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "645FA7CCB8F34CB3"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0F1336BFA751DDBB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"10A48A58952599A7"
+			]
+			optional: true
+		}
+		{
+			id: "232A72B7B4CFEC5D"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "4ADCF1531FBA1931"
+					item: {
+						count: 1
+						id: "pipez:universal_pipe"
+					}
+					type: "item"
+					count: 6L
+				}
+			]
+			rewards: [
+				{
+					id: "05938C097178DD41"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "04434DECD99105BD"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"0CB595F22C43D063"
+			]
+			optional: true
+		}
+		{
+			id: "2E7733377C079959"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "6240E489A55C3B25"
+					item: {
+						count: 1
+						id: "pipez:improved_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2A8DE3E15092332F"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2188B92019D13CBB"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"232A72B7B4CFEC5D"
+			]
+			optional: true
+		}
+		{
+			id: "52338AF8263FFA57"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 10.0d
+			tasks: [
+				{
+					id: "71228F8C19F4EB29"
+					item: {
+						count: 1
+						id: "modularrouters:modular_router"
+					}
+					type: "item"
+				}
+				{
+					id: "30BF2BC7C445D3EB"
+					item: {
+						count: 1
+						id: "modularrouters:blank_module"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "5E5C6F89A559B8FB"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4B3FD0A5AAFF86B5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"10A48A58952599A7"
+			]
+			optional: true
+		}
+		{
+			id: "7BA36592DBC8CC4F"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 10.0d
+			tasks: [
+				{
+					id: "6167652F2EA3BB07"
+					item: {
+						count: 1
+						id: "modularrouters:puller_module_1"
+					}
+					type: "item"
+				}
+				{
+					id: "2B875F3CB4F386BF"
+					item: {
+						count: 1
+						id: "modularrouters:sender_module_1"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4EBC733F7EDC4A87"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "1D1D22213772D7F9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"52338AF8263FFA57"
+			]
+			optional: true
+		}
+		{
+			id: "6D57B8AA2380DE17"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 10.0d
+			tasks: [
+				{
+					id: "33517E0D934511BF"
+					item: {
+						count: 1
+						id: "modularrouters:vacuum_module"
+					}
+					type: "item"
+				}
+				{
+					id: "38D61BA3B05D89AB"
+					item: {
+						count: 1
+						id: "modularrouters:speed_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5CE1BE0AEB75B603"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "74FAB228F78425A3"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"7BA36592DBC8CC4F"
+			]
+			optional: true
+		}
 	]
 }

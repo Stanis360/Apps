@@ -29,6 +29,7 @@ FOLGEN = {  # was man bekommt, sobald man etwas anderes hat
     "farmersdelight:onion": "farmersdelight:onion", "farmersdelight:rice": "farmersdelight:rice",
     "farmersdelight:flint_knife": "farmersdelight:straw farmersdelight:canvas",
     "glowstone": "glowstone_dust", "shears": "vine", "amethyst_block": "amethyst_shard",
+    "fishing_rod": "cod salmon pufferfish tropical_fish",
     "ae2:damaged_budding_quartz": "ae2:certus_quartz_crystal", "ae2:quartz_block": "ae2:certus_quartz_crystal",
 }
 for holz in "birch spruce jungle acacia dark_oak cherry mangrove".split():
@@ -99,6 +100,26 @@ EIGENE += [("inselfang:harpoon", "inselfang:shard"), ("inselfang:drum_tier_6", "
 EIGENE += [("albtraumfaenger:catcher " + womit, f"albtraumfaenger:shard_{angst}") for angst, womit in dict(
     dark="coal", deep="kelp", fire="torch", height="ladder", silence="white_wool", hunger="rotten_flesh").items()]
 EIGENE += [("albtraumfaenger:net_3", "albtraumfaenger:pearl")]
+# 80_neue_mods.js und Weltabläufe der neuen Mods
+EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten_flesh", "brown_mushroom"),
+           ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass chicken_spawn_egg", "phantom_membrane"),
+           ("sternweber:star_dust_blue clay_ball", "prismarine_shard"),
+           ("iron_block ae2:charger", "appflux:energy_processor_press"),
+           ("oak_sapling weltenbaum:fruit_amethyst amethyst_shard", "ars_nouveau:purple_archwood_sapling"),
+           ("weltenbaum:fruit_crag bone ars_nouveau:source_gem", "ars_nouveau:wilden_horn"),
+           ("weltenbaum:fruit_frost flint ars_nouveau:source_gem", "ars_nouveau:wilden_spike"),
+           ("weltenbaum:fruit_ender feather ars_nouveau:source_gem", "ars_nouveau:wilden_wing"),
+           ("weltenbaum:fruit_tide prismarine_shard ars_nouveau:source_gem", "ars_elemental:siren_shards"),
+           ("weltenbaum:fruit_spark amethyst_shard ars_nouveau:source_gem", "ars_elemental:flashjack_shards"),
+           ("ars_nouveau:wilden_horn ars_nouveau:wilden_spike ars_nouveau:wilden_wing nether_star "
+            "schwarzesloch:dark_matter", "ars_nouveau:wilden_tribute"),
+           ("compactmachines:wall compactmachines:enlarging_module compactmachines:shrinking_module iron_ingot",
+            "compactmachines:new_machine"),
+           ("string", "cobweb"), ("weltenbaum:fruit_tide bone_meal", "kelp"),
+           ("weltenbaum:fruit_frost feather", "snowball"), ("spruce_sapling orange_dye", "happyhallows:pine_sapling"),
+           ("minecraft:stick copper_ingot", "chisel:chisel"), ("smooth_quartz", "herbsandharvest:dinner_plate"),
+           ("emerald_block polished_deepslate quartz_slab iron_bars", "pylons:infusion_pylon"),
+           ("hay_block polished_deepslate quartz_slab iron_bars", "pylons:harvester_pylon")]
 ZWEIGE = {  # Frucht: Eltern und nötiger Jahresring
     "iron": "copper frost", "soot": "wild ember ring_2", "spark": "copper ember ring_2", "blaze": "gold ember ring_3",
     "emerald": "wild gold ring_3", "diamond": "frost amethyst ring_3", "ender": "amethyst ember ring_3",

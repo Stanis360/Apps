@@ -1,0 +1,12 @@
+#Enable Mobs to wear Costumes
+mobs_wear_costumes = true
+#Enable Mobs to drop currently worn costumes
+mobs_drop_costumes = true
+#Enable Mobs wearing Costumes to drop Treat Bags
+mobs_drop_bags = true
+#Aus: Der Geist hat in dieser Version keine Lebenswerte, sein Erscheinen beendet das Spiel mit einem Absturz.
+ghost_spawn = false
+#Enable Wither Skeletons and Piglin Brutes to spawn in Costumes (full diamond armor)
+boss_mode = false
+#Enable the Crystal Ball to Summon
+crystal_ball_can_summon = true

@@ -133,4 +133,13 @@ def kapitel(Kapitel):
         Beute, Strom und Erz kommen jetzt von allein. Nur auf der Insel selbst wächst immer noch bloß eine Eiche.
         Ein bisschen Dunkle Materie und eine Handvoll Moos könnten das ändern.
         """, ["strom5", "zwilling"], [("minecraft:bone_block", 16), ("minecraft:oak_sapling", 16), 500], "ziel")
+
+    # --- AE2 am Limit -----------------------------------------------------
+    q("beschleuniger", "Rechnen im Akkord", 2, -10, ["expandedae:exp_crafting_accelerator_16"], """
+        Zwei Beschleuniger ergeben immer den nächstgrößeren. So passt ein ganzer Rechner in wenige Blöcke.
+        """, "speicher_mega", [("ae2:engineering_processor", 8), 150])
+    q("funk_unendlich", "Empfang überall", 22, -2, ["aeinfinitybooster:infinity_card"], """
+        Steck die Karte in deinen drahtlosen Zugriffspunkt. Danach reicht das Lager so weit wie die Welt.
+        Eine zweite Karte schafft es sogar in andere Dimensionen.
+        """, "netherstern", [("minecraft:ender_eye", 8), 200])
     return k

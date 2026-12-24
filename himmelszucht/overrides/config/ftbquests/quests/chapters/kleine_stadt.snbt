@@ -1891,5 +1891,333 @@
 				"6EC2EF18718BC481"
 			]
 		}
+		{
+			id: "59187B16E9B5E36B"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: -9.0d
+			tasks: [
+				{
+					id: "52C7EFC61391F249"
+					item: {
+						count: 1
+						id: "appflux:charged_redstone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "43BE60C0A8FE50B5"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "19A2570599094B01"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"11F36718DA637857"
+			]
+			optional: true
+		}
+		{
+			id: "5E0556782438AA17"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: -9.0d
+			tasks: [
+				{
+					id: "7A1BC43A37350DE1"
+					item: {
+						count: 1
+						id: "appflux:energy_processor_press"
+					}
+					type: "item"
+				}
+				{
+					id: "4A28B14506F1EF4D"
+					item: {
+						count: 1
+						id: "appflux:energy_processor"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3BEAD4EB56584315"
+					item: {
+						count: 1
+						id: "ae2:fluix_crystal"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "31209D63946E15B9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"59187B16E9B5E36B"
+			]
+			optional: true
+		}
+		{
+			id: "0F1D62CE5B117FAD"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: -9.0d
+			tasks: [
+				{
+					id: "45E202461D48A2BD"
+					item: {
+						count: 1
+						id: "appflux:fe_1k_cell"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "02547ED01CE7D2E9"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5872100E1F43B6A5"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"5E0556782438AA17"
+				"3743AEB2D5AB8F57"
+			]
+			optional: true
+		}
+		{
+			id: "29BE18ED507C75EB"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: -9.0d
+			tasks: [
+				{
+					id: "27457E400DEA5BA5"
+					item: {
+						count: 1
+						id: "appflux:flux_accessor"
+					}
+					type: "item"
+				}
+				{
+					id: "6F01FB62F0CFB191"
+					item: {
+						count: 1
+						id: "appflux:induction_card"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "39FA1B4AF355E1C9"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_dust"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "420F0EDADC5917E1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"0F1D62CE5B117FAD"
+			]
+			optional: true
+		}
+		{
+			id: "04155359FF27D3F1"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: -7.5d
+			tasks: [
+				{
+					id: "1B288E40AA87F9A7"
+					item: {
+						count: 1
+						id: "ae2things:disk_drive_1k"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "11CCE413AAA30273"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+				}
+				{
+					id: "5D9B40D1277D6C1B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"18BAE78FD43E22D1"
+			]
+			optional: true
+		}
+		{
+			id: "7161682DB51382A5"
+			shape: "circle"
+			size: 1.0d
+			x: 24.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "2DE9A33BD1C76ACD"
+					item: {
+						count: 1
+						id: "merequester:requester"
+					}
+					type: "item"
+				}
+				{
+					id: "4CFEF7091AB47741"
+					item: {
+						count: 1
+						id: "merequester:requester_terminal"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "584529B9485E3A93"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "493827486A767C49"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"531BA92981D1E0FF"
+			]
+			optional: true
+		}
+		{
+			id: "6762BBBF8E62C713"
+			shape: "circle"
+			size: 1.0d
+			x: 28.0d
+			y: -8.0d
+			tasks: [
+				{
+					id: "1824FEEBB53AAAB7"
+					item: {
+						count: 1
+						id: "ae2importexportcard:import_card"
+					}
+					type: "item"
+				}
+				{
+					id: "793F9638DB3D7FAD"
+					item: {
+						count: 1
+						id: "ae2importexportcard:export_card"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7FC33735B86ABAFB"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "23497280A7DDAA11"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"05F7EE0BB26C07DF"
+			]
+			optional: true
+		}
+		{
+			id: "588E987A88D2106D"
+			shape: "circle"
+			size: 1.0d
+			x: 28.0d
+			y: -3.5d
+			tasks: [
+				{
+					id: "4BC8521C4E77701B"
+					item: {
+						count: 1
+						id: "expandedae:exp_pattern_provider"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5027D7AC0A49651B"
+					item: {
+						count: 1
+						id: "ae2:blank_pattern"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "062590D2BD63EEC7"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"20C1D7D230D1FAE3"
+			]
+			optional: true
+		}
 	]
 }

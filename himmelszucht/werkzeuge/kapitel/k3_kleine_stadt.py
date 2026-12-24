@@ -156,4 +156,34 @@ def kapitel(Kapitel):
         Die Stadt baut, das Netz merkt sich alles, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand.
         Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon.
         """, ["stadt_im_netz", "roh4", "strom3"], [("minecraft:ender_pearl", 16), ("minecraft:experience_bottle", 64), 400], "ziel")
+
+    # --- Strom im ME-Netz -------------------------------------------------
+    q("stromkristall", "Redstone unter Spannung", 16, -9, ["appflux:charged_redstone"], """
+        Wirf Redstoneblock, Fluix und Leuchtsteinstaub zusammen ins Wasser. Den Kristall lädst du im Lader auf.
+        """, "graviermaschine", [("minecraft:redstone", 32), 40])
+    q("stromprozessor", "Der vierte Prozessor", 18, -9,
+      ["appflux:energy_processor_press", "appflux:energy_processor"], """
+        Leg einen Eisenblock in den Lader, dann wird daraus die Presse. Der Rest geht wie bei den anderen Prozessoren.
+        """, "stromkristall", [("ae2:fluix_crystal", 8), 80])
+    q("stromzelle", "Strom auf Festplatte", 20, -9, ["appflux:fe_1k_cell"], """
+        Diese Zelle speichert Strom statt Gegenstände. Sie passt in jedes Laufwerk, und größere gibt es auch.
+        """, ["stromprozessor", "me_netz"], [("minecraft:glowstone_dust", 16), 80])
+    q("stromanschluss", "Steckdose im Netz", 22, -9, ["appflux:flux_accessor", "appflux:induction_card"], """
+        Der Anschluss holt Strom aus den Zellen. Mit der Karte im Musterverteiler bekommt eine Maschine Zutaten und Strom aus demselben Block.
+        """, "stromzelle", [("fluxnetworks:flux_dust", 32), 100])
+
+    # --- Noch mehr ME -----------------------------------------------------
+    q("diskzelle", "Eine Zelle für tausend Sorten", 22, -7.5, ["ae2things:disk_drive_1k"], """
+        Normale Zellen sind bei 63 Sorten voll. Diese hier fragt nur nach der Menge, ideal für Werkzeug und Krimskrams.
+        """, "speicher64", [("minecraft:netherite_scrap", 1), 100])
+    q("nachbestellen", "Nie wieder leer", 24, -4, ["merequester:requester", "merequester:requester_terminal"], """
+        Trag ein, wovon immer etwas da sein soll. Wird es knapp, bestellt der Block von selbst nach.
+        Beim Bestellen zeigt dir AE2 jetzt auch einen Baum mit allen Zwischenschritten.
+        """, "muster", [("ae2:blank_pattern", 8), 120])
+    q("importkarten", "Taschen auf Autopilot", 28, -8, ["ae2importexportcard:import_card", "ae2importexportcard:export_card"], """
+        Beide Karten kommen in dein drahtloses Terminal. Die eine räumt deine Taschen ins Netz, die andere füllt sie auf.
+        """, "drahtlos", [("minecraft:ender_pearl", 8), 100])
+    q("expmuster", "Noch mehr Muster", 28, -3.5, ["expandedae:exp_pattern_provider"], """
+        Wenn 36 Muster nicht reichen, kommt hier die nächste Größe.
+        """, "exmuster", [("ae2:blank_pattern", 16), 120])
     return k

@@ -28,10 +28,10 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Kapitel | Inhalt | Quests |
 |---|---|---|
 | 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 44 |
-| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, LaserIO, Mekanism | 39 |
-| 3. Die kleine Stadt | Stadt im Glas, AE2, Extended AE, Industrial Foregoing | 44 |
-| 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 37 |
-| 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau | 47 |
+| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 45 |
+| 3. Die kleine Stadt | Stadt im Glas, AE2 mit Strom im Netz, Extended AE, Industrial Foregoing | 52 |
+| 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 39 |
+| 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau und Ars Elemental | 53 |
 | 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 27 |
 | Leviathan-Angeln | Rohstoff-Weg: Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen | 33 |
 | Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 33 |
@@ -42,7 +42,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
-| Schöner wohnen im Nichts | freiwillig: Wegsteine, Magnet, Küche, Möbel, Verzauberungen | 24 |
+| Schöner wohnen im Nichts | freiwillig: Fliegen per Pylon, Wegsteine, Aufzüge, Küche, Baugeräte, Kompakträume, Deko, Verzauberungen | 45 |
 
 Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem Kapitel eines.
 
@@ -58,6 +58,12 @@ Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teil
 - **Flux Networks** überträgt bis zu 50 Mio. FE/t pro Anschluss.
 - Generatoren aus Just Dire Things und Industrial Foregoing fehlen, Strom kommt aus deinem Strom-Weg.
 - Der Erz-Bohrlaser von Industrial Foregoing braucht das Einzigartige vom Ende deines Rohstoff-Wegs.
+- **Dauerhaft fliegen**: Der Infusion Pylon hält den Flugtrank aus Apothic Attributes am Laufen. Zwei der langen Flaschen füllen den Filter, die Quests dazu stehen in „Schöner wohnen im Nichts“.
+- **Kompakträume** gibt es in fünf Größen, von der Kammer (5 Blöcke) bis zum Palast (45 Blöcke).
+- **Ars Elemental** kommt ohne Boss aus: Horn, Stachel und Flügel der Wilden entstehen aus Früchten vom Weltenbaum.
+- Der **Geist aus Happy Hallows** ist abgeschaltet, er würde das Spiel abstürzen lassen.
+- **Zwei Meißel**: Der von Rechiseled ist aus Eisen, der von Chisel Reborn aus Kupfer.
+- **Sicherungen** der Welt legt Simple Backups alle zwei Stunden in den Ordner `simplebackups`, die letzten zehn bleiben liegen.
 - Ein Sturz ins Nichts kostet höchstens drei Herzen.
 
 ## Bauen
