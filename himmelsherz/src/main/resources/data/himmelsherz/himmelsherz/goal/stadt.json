@@ -1,0 +1,12 @@
+{
+  "kind": "gem",
+  "order": 6,
+  "color": 15909198,
+  "icon": "stadtimglas:masterpiece",
+  "needs": [
+    {
+      "item": "stadtimglas:masterpiece",
+      "count": 16
+    }
+  ]
+}

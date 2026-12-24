@@ -1,0 +1,20 @@
+{
+  "kind": "ray",
+  "order": 5,
+  "color": 16742972,
+  "icon": "vulkanzucht:heart_tier_5",
+  "needs": [
+    {
+      "item": "vulkanzucht:heart_tier_5",
+      "count": 1
+    },
+    {
+      "item": "vulkanzucht:turbine_mk4",
+      "count": 8
+    },
+    {
+      "item": "vulkanzucht:glass",
+      "count": 128
+    }
+  ]
+}

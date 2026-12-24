@@ -1,0 +1,12 @@
+{
+  "kind": "ray",
+  "order": 0,
+  "color": 7327884,
+  "icon": "miniplanet:star_remnant",
+  "needs": [
+    {
+      "item": "miniplanet:star_remnant",
+      "count": 64
+    }
+  ]
+}

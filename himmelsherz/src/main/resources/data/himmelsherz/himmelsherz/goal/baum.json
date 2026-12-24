@@ -1,0 +1,40 @@
+{
+  "kind": "gem",
+  "order": 8,
+  "color": 8242266,
+  "icon": "weltenbaum:crown_fruit_sky",
+  "needs": [
+    {
+      "item": "weltenbaum:crown_fruit_heart",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_wind",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_reach",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_bark",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_might",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_miner",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_feather",
+      "count": 4
+    },
+    {
+      "item": "weltenbaum:crown_fruit_sky",
+      "count": 4
+    }
+  ]
+}

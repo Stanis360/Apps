@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "himmelsherz:himmelsherz"
+    },
+    "title": {
+      "translate": "advancements.himmelsherz.ignited"
+    },
+    "description": {
+      "translate": "advancements.himmelsherz.ignited.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "himmelsherz:root"
+}

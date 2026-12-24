@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "himmelsherz:pedestal"
+    },
+    "title": {
+      "translate": "advancements.himmelsherz.root"
+    },
+    "description": {
+      "translate": "advancements.himmelsherz.root.description"
+    },
+    "frame": "task",
+    "background": "himmelsherz:textures/block/stone.png"
+  },
+  "criteria": {
+    "has_pedestal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "himmelsherz:pedestal"
+          }
+        ]
+      }
+    }
+  }
+}

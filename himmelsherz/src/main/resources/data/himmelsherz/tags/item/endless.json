@@ -1,0 +1,87 @@
+{
+  "values": [
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials",
+      "required": false
+    },
+    {
+      "id": "#c:ingots",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets",
+      "required": false
+    },
+    {
+      "id": "#c:gems",
+      "required": false
+    },
+    {
+      "id": "#c:dusts",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks",
+      "required": false
+    },
+    {
+      "id": "#c:cobblestones",
+      "required": false
+    },
+    {
+      "id": "#c:stones",
+      "required": false
+    },
+    {
+      "id": "#c:sands",
+      "required": false
+    },
+    {
+      "id": "#c:gravels",
+      "required": false
+    },
+    {
+      "id": "#c:obsidians",
+      "required": false
+    },
+    {
+      "id": "#c:netherracks",
+      "required": false
+    },
+    {
+      "id": "#c:end_stones",
+      "required": false
+    },
+    "#minecraft:logs",
+    "#minecraft:dirt",
+    "#minecraft:planks",
+    "#minecraft:wool",
+    "#minecraft:coals",
+    "minecraft:clay",
+    "minecraft:clay_ball",
+    "minecraft:glowstone",
+    "minecraft:ice",
+    "minecraft:snowball",
+    "minecraft:bone_meal",
+    "minecraft:flint",
+    "minecraft:leather",
+    "minecraft:string",
+    "minecraft:ender_pearl",
+    "minecraft:blaze_rod",
+    "minecraft:glass",
+    "minecraft:basalt",
+    "minecraft:blackstone",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil",
+    "minecraft:moss_block",
+    "minecraft:slime_ball",
+    {
+      "id": "ae2:sky_stone_block",
+      "required": false
+    }
+  ]
+}

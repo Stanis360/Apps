@@ -1,0 +1,20 @@
+{
+  "kind": "ray",
+  "order": 3,
+  "color": 13081599,
+  "icon": "klangkraftwerk:crystal_5",
+  "needs": [
+    {
+      "item": "klangkraftwerk:heart_tier_5",
+      "count": 1
+    },
+    {
+      "item": "klangkraftwerk:crystal_5",
+      "count": 16
+    },
+    {
+      "item": "klangkraftwerk:sound_shard",
+      "count": 2048
+    }
+  ]
+}
