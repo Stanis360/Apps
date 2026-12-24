@@ -183,7 +183,7 @@ def kapitel(Kapitel):
         """, "fluxsteuerung", [("minecraft:leather", 8), 60])
     q("zeitflasche", "Zeit sparen", 2, 8, ["tiab:time_in_a_bottle"], """
         Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller.
-        Jeder weitere Klick verdoppelt das Tempo.
+        Jeder weitere Klick verdoppelt das Tempo. Unsere eigenen Mods wie Planet, Sturm oder Weltenbaum behalten ihr Tempo.
         """, "klicker", [("minecraft:clock", 1), 50])
     q("immer_an", "Hier läuft es weiter", 4, 8, [("haken", "Meine Insel läuft immer")], """
         Maschinen stehen still, wenn du zu weit weg bist. Drück &bM&r für die Karte, dann &bC&r für die Chunks.

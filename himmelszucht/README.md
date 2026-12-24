@@ -33,6 +33,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 43 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau und Ars Elemental | 53 |
 | 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 29 |
+| 7. Das Himmelsherz | nach dem Sonnensystem: alle sechs Wege, Meisterstücke, Ritual, dein eigener Stern | 25 |
 | Leviathan-Angeln | Rohstoff-Weg: Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen | 33 |
 | Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 33 |
 | Zeitriss-Mine | Rohstoff-Weg: Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt | 31 |
@@ -44,7 +45,9 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
 | Schöner wohnen im Nichts | freiwillig: Fliegen per Pylon, Wegsteine, Aufzüge, Küche, Baugeräte, ganze Gebäude, Kompakträume, Deko, Verzauberungen | 51 |
 
-Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem Kapitel eines.
+Das erste große Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem der ersten sechs Kapitel eines.
+
+Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht Endstücke aller sechs Wege, Meisterstücke aus den anderen eigenen Mods, sehr viel aus AE2 und 40 Billionen FE. Dafür gibt es endlos Strom und neun Rohstoffe nach Wahl, und du kannst für immer fliegen. Gerechnet sind bis dahin rund 150 Stunden ab Weltstart.
 
 ## Was im Pack anders ist
 
@@ -68,7 +71,7 @@ Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teil
 - **Zwei Meißel**: Der von Rechiseled ist aus Eisen, der von Chisel Reborn aus Kupfer.
 - **Maschinen laufen weiter**, auch wenn du weit weg bist: **M** öffnet die Karte, **C** die Chunks. Erst mit der Maus über die Insel ziehen, dann mit gehaltener Umschalttaste noch einmal. 100 Chunks sind frei. Die Minikarte ist aus, weil sie über dem Nichts schwarz bleibt; die Taste dafür lässt sich in den Optionen festlegen.
 - **Jetpacks** gibt es schon aus Holz. **Alt + V** schaltet sie ein, **Alt + H** lässt dich schweben.
-- **Zeit in der Flasche** und das **Schrumpfgerät** wirken mit Schleichen und Rechtsklick. Das Gerät für die Kompakträume heißt zur Unterscheidung Raumschrumpfer.
+- **Zeit in der Flasche** und das **Schrumpfgerät** wirken mit Schleichen und Rechtsklick. Unsere eigenen Mods lassen sich nicht beschleunigen, sie behalten ihr Tempo. Das Gerät für die Kompakträume heißt zur Unterscheidung Raumschrumpfer.
 - **Schubladen** von Functional Storage fassen 32 Stapel einer Sorte, **Endertruhen** teilen ihren Inhalt überall.
 - **Netherit-Vorlagen** gibt es an der Werkbank: sieben Diamanten, ein Netherrack und ein Netheritschrott.
 - **Sicherungen** der Welt legt Simple Backups alle zwei Stunden in den Ordner `simplebackups`, die letzten zehn bleiben liegen.

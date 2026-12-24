@@ -69,6 +69,7 @@ EIGENE = [
     ("weltenbaum:ring_4", "weltenbaum:fruit_lantern"),
     ("weltenbaum:ring_5", "weltenbaum:crown_fruit_heart"),
     ("weltenbaum:ring_5", "weltenbaum:crown_fruit_sky"),
+    *[("weltenbaum:ring_5", f"weltenbaum:crown_fruit_{f}") for f in "wind reach bark might miner feather".split()],
     ("gold_ingot weltenbaum:fruit_amethyst string loom weltenbaum:world_planks", "sternweber:star_loom"),
     ("sternweber:star_loom cobblestone", "end_stone"),
     ("sternweber:star_loom", "sternweber:star_dust_red"),
@@ -94,6 +95,10 @@ EIGENE = [
     ("industrialforegoing:plastic REST iron_ore industrialforegoing:machine_frame_advanced "
      "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]
+# Kapitel 7: Für das Himmelsherz geht man alle sechs Wege.
+EIGENE += [("himmelszucht:sternenlegierung himmelszucht:ewiger_funke allthemodium:vibranium_block allthemodium:unobtainium_block "
+            "allthemodium:allthemodium_block miniplanet:planet_capsule schwarzesloch:dark_matter", "himmelsherz:pedestal"),
+           ("quartz_block sternweber:star_prism quartz_pillar allthemodium:unobtainium_ingot", "himmelsherz:pillar")]
 EIGENE += [("inselfang:harpoon", "inselfang:shard"), ("inselfang:drum_tier_6", "inselfang:sky_crystal"),
            ("inselfang:drum_tier_3", "prismarine_shard"), ("inselfang:drum_tier_5", "shulker_shell"),
            ("spiegelinsel:mirror", "spiegelinsel:shard"), ("spiegelinsel:frame_tier_3", "spiegelinsel:deep_glass")]
@@ -275,8 +280,11 @@ def spiele(roh, strom, rezepte, stufen, laut):
     for kap in lade_kapitel():
         kap_quests = [] if kap.weg and kap.weg["name"] not in (roh["name"], strom["name"]) else kap.quests
         ergebnis.append((kap, list(kap_quests)))
-    fertig = set()
+    fertig, uebrige = set(), [w for w in lade_wege() if w not in (roh, strom)]
     while True:
+        if "strahlen" in fertig and uebrige:  # Fürs Himmelsherz geht man auch alle anderen Wege.
+            alle = alle + [([{voll(x)} for x in e.split()], {voll(a)}) for w in uebrige for e, a in w.get("rezepte", [])]
+            uebrige = []
         for stufe in range(1, 7):  # Stufe 6 haben nur Wege, deren Neuanfang noch eine Stufe öffnet
             if roh["items"].get(f"kern_{stufe}") in habe:
                 habe |= stufen.get(stufe, set())

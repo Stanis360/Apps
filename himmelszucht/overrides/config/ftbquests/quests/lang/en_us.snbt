@@ -51,6 +51,10 @@
 		"Albträume fangen, besiegen oder zähmen, alles freiwillig"
 	]
 	"chapter.5837E29B109F8EA9.title": "Was nachts im Netz zappelt"
+	"chapter.5C1CB278C931295B.chapter_subtitle": [
+		"Alles, was du je gebaut hast, für einen einzigen Stern"
+	]
+	"chapter.5C1CB278C931295B.title": "Kapitel 7: Das Himmelsherz"
 	"chapter.67921D0F3D74B24B.chapter_subtitle": [
 		"Schatten statt Mobfarmen, und der erste Netherstern"
 	]
@@ -178,6 +182,10 @@
 		"Setz es in den Schlotkern, und der Berg darf doppelt so viele Schichten tragen."
 	]
 	"quest.04277F37989FD7DD.title": "Glutherz: Schlackenkegel"
+	"quest.04D5C5D2FE2F849D.quest_desc": [
+		"Sechs Farben laufen im Herz zusammen. So viel hat kaum jemand gesehen."
+	]
+	"quest.04D5C5D2FE2F849D.title": "Alle sechs Wege"
 	"quest.04F216D69346FCE1.quest_desc": [
 		"Der &bStecker&r kommt an deine Stromquelle, der &bPunkt&r an die Maschine. Klick einen davon an und lege ein Netz an, dann wähle es im anderen aus."
 		"Die Entfernung ist egal. So bekommt auch die Nachbarinsel Strom, ganz ohne Kabel über den Abgrund."
@@ -223,6 +231,10 @@
 		"Nachts kommen Zombies. Ihr verrottetes Fleisch wird im &bRäucherofen&r oder über dem &bLagerfeuer&r zu Leder."
 	]
 	"quest.0670D8CE24A5299F.title": "Leder ohne Kuh"
+	"quest.0675114D55524419.quest_desc": [
+		"Wähl im Menü des Sockels neun Rohstoffe. Ein ME-Speicherbus sieht sie dann in unendlicher Menge, Strom gibt es ohne Ende dazu."
+	]
+	"quest.0675114D55524419.title": "Ohne Ende"
 	"quest.06B506F15B14D83F.quest_desc": [
 		"Zwei Beschleuniger ergeben immer den nächstgrößeren. So passt ein ganzer Rechner in wenige Blöcke."
 	]
@@ -288,6 +300,10 @@
 		"Er braucht einen Eimer Lava. Nimm nicht die aus der Bruchstein-Maschine, auch wenn sie nah ist."
 	]
 	"quest.0AB95E2F1487C82B.title": "Frisch getoastet"
+	"quest.0AD151FF642FD1E3.quest_desc": [
+		"2.048 Stück will das Herz haben, das sind gut fünf Millionen Masse. Komprimierter Bruchstein zählt vielfach."
+	]
+	"quest.0AD151FF642FD1E3.title": "Dunkelheit des Lochs"
 	"quest.0AD44C5ABCC872C3.quest_desc": [
 		"Applied Mekanistics legt Sauerstoff, Chlor und alles andere aus Mekanism in dein ME-Netz. Schluss mit Tankreihen."
 	]
@@ -313,9 +329,17 @@
 		"Himmelskristalle gibt es nur auf Himmelsinseln."
 	]
 	"quest.0B71E3B0FF482457.title": "Über den Wolken"
+	"quest.0B7983AF97E0C1F7.quest_desc": [
+		"Ein zweites Orchester nur für den Himmel. Dazu 2.048 Klangsplitter, die von selbst von deinen Kristallen fallen."
+	]
+	"quest.0B7983AF97E0C1F7.title": "Strahl des Klangs"
+	"quest.0BB12D712FE8AA7F.quest_desc": [
+		"Dein eigener Sturm darf bleiben. Bau das Herz und die Masten ein zweites Mal."
+	]
+	"quest.0BB12D712FE8AA7F.title": "Strahl des Sturms"
 	"quest.0C1AF41E3EADF935.quest_desc": [
 		"Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller."
-		"Jeder weitere Klick verdoppelt das Tempo."
+		"Jeder weitere Klick verdoppelt das Tempo. Unsere eigenen Mods wie Planet, Sturm oder Weltenbaum behalten ihr Tempo."
 	]
 	"quest.0C1AF41E3EADF935.title": "Zeit sparen"
 	"quest.0C5F1D8B5369DC8B.quest_desc": [
@@ -407,6 +431,11 @@
 		"Dein Rohstoff-Weg bringt Certusquarz ab der zweiten Stufe als ganze Blöcke. Ein Block ergibt vier Kristalle."
 	]
 	"quest.100D39FD2FE57425.title": "Kristalle für den Speicher"
+	"quest.101E0DB4F0633B97.quest_desc": [
+		"Drück auf „Zünden“ und bleib in der Nähe. Flackert eine Säule, berühre sie schnell, sonst stolpert das Herz."
+		"Wenn du es geschafft hast, brennt über deiner Insel dein eigener Stern."
+	]
+	"quest.101E0DB4F0633B97.title": "Himmelsherz"
 	"quest.1057F0F94FD7E2D9.quest_desc": [
 		"{image:himmelszucht:textures/bild/stadt.png width:192 height:108 align:center}"
 		""
@@ -892,10 +921,23 @@
 		"Kiefern, Girlanden, Grabsteine und Kerzenschädel. Monster lassen manchmal Naschbeutel fallen."
 	]
 	"quest.29438D3D8DFB7BE7.title": "Süßes oder Saures"
+	"quest.29463522DF9059B9.quest_desc": [
+		"Jede Supernova bringt mehr Sternenreste als die davor. Nach sieben sind es genug."
+	]
+	"quest.29463522DF9059B9.title": "Strahl des Planeten"
+	"quest.2949359C5A84A513.quest_desc": [
+		"Die nimmt dir keine Maschine ab. Ein tiefer Traum aus drei Ängsten bringt sieben Perlen, zehn gute Nächte reichen."
+	]
+	"quest.2949359C5A84A513.title": "Perlen der Nacht"
 	"quest.298257D25297D977.quest_desc": [
 		"Bis hierher war er gesperrt, weil er deinen Rohstoff-Weg arbeitslos gemacht hätte. Jetzt darf er mitspielen."
 	]
 	"quest.298257D25297D977.title": "Der verbotene Laser"
+	"quest.29A3BFF648500C1B.quest_desc": [
+		"So viel Strom trinkt das Herz, bevor es brennt. Mit einem voll ausgebauten Kraftwerk dauert das über einen Tag, mit allen dreien rund neun Stunden."
+		"Ein Flux-Punkt am Sockel überträgt 50 Millionen FE pro Tick. Stell ihn zuerst auf, dann läuft das nebenher."
+	]
+	"quest.29A3BFF648500C1B.title": "Vierzig Billionen"
 	"quest.29A5070B721F4293.quest_desc": [
 		"Was hier hineinfällt, ist weg. Ein Filter schützt vor teuren Unfällen. Ab Kapitel 4 frisst das Schwarze Loch deinen Überschuss."
 	]
@@ -908,6 +950,11 @@
 		"Atomlegierung statt Diamant. Der Legierung hilft raffinierter Obsidian im Infusor."
 	]
 	"quest.29E8C22A7A5E06FB.title": "Ultimative Schaltkreise"
+	"quest.2A1D8D9B1CC1F06F.quest_desc": [
+		"Jeder Weg zu Rohstoffen und Strom wird ein Strahl. Zwei davon kennst du schon, die vier anderen gehst du jetzt auch noch."
+		"Mit deinem Sonnensystem im Rücken geht das viel schneller als beim ersten Mal. Wähl die Wege in Kapitel 1 und 2, dann erscheinen ihre Kapitel."
+	]
+	"quest.2A1D8D9B1CC1F06F.title": "Sechs Strahlen"
 	"quest.2A6D7CFCD1EFC9D5.quest_desc": [
 		"Ab Kernstufe 2: &bDiamant&r 52 / 92, &bOsmium&r 36 / 70, &bCertusquarz&r 8 / 72, &bHimmelsstein&r 4 / 90, &bObsidian&r 96 / 58"
 		"Druck frisst Brennstoff, also vorher auffüllen. Später übernimmt das der Strom."
@@ -1062,6 +1109,10 @@
 		"Weltenholz lässt sich verbauen wie jedes andere. Die Stadt nimmt es auch."
 	]
 	"quest.32F4A3CD53684BA5.title": "Holz mit Muster"
+	"quest.3324035947E618AB.quest_desc": [
+		"Vier von jeder Kronenfrucht. Eine reift etwa 40 Minuten, also pflanz ruhig einen kleinen Wald."
+	]
+	"quest.3324035947E618AB.title": "Krone des Weltenbaums"
 	"quest.332A02EE4A739A19.quest_desc": [
 		"Leg viel zum Zerlegen hinein und lass den Spiegel arbeiten. Alte Bohrlaser und Rohre sind dankbares Futter."
 	]
@@ -1144,6 +1195,10 @@
 		"Vier Glas um ein Stück Kohle. Damit klickst du auf einen Mob und nimmst nur seinen Schatten mit. Der Mob lebt weiter."
 	]
 	"quest.3689A2F26F313DF5.title": "Schattenglas"
+	"quest.369C5F5231F1826D.quest_desc": [
+		"1.024 Tiefenglas entstehen nebenbei, wenn der Spiegel Schimmer macht. Blitzableiter unter der Insel beschleunigen das gewaltig."
+	]
+	"quest.369C5F5231F1826D.title": "Tiefe des Spiegels"
 	"quest.372D7C3F503BCB7F.quest_desc": [
 		"Schleichen und Rechtsklick mit leerer Hand öffnet und sichert sofort, ganz ohne Menü."
 		"Ab 75 % Unruhe kommen schwache Monster heraus. Sie verschwinden, sobald der Riss zugeht."
@@ -1217,6 +1272,10 @@
 		"Er erntet die Felder um sich herum und legt alles in die Kiste über ihm. Gib ihm eine Hacke mit."
 	]
 	"quest.39F7C897BEBA622B.title": "Der Pylon mit der Hacke"
+	"quest.3A590B70915EC45D.quest_desc": [
+		"Vulkanglas steckt selten in gefangenen Bomben, ab dem Schichtvulkan. Du brauchst 128 Stück, also bau viele Kelche."
+	]
+	"quest.3A590B70915EC45D.title": "Strahl des Feuers"
 	"quest.3A88FF9A0FD43209.quest_desc": [
 		"Zutat aufs Brett legen, mit dem Messer darauf klicken. Mit einer Axt schält das Brett auch Stämme und gibt dir die Rinde."
 	]
@@ -1246,18 +1305,38 @@
 		"Zwei volle Perlen und Futter ins Brutnest. Das Jungtier erbt meist die bessere Anlage und legt oft noch einen Punkt drauf."
 	]
 	"quest.3C5334B1AA673483.title": "Nachwuchs"
+	"quest.3C97A052347D4297.quest_desc": [
+		"Jede Zeitenwende bringt mindestens vier Ewige Augenblicke. Lass den Riss absichtlich zusammenbrechen."
+	]
+	"quest.3C97A052347D4297.title": "Strahl der Zeit"
 	"quest.3D065731AEAABF31.quest_desc": [
 		"Ein ganzer Haufen davon geht später in Kabel und Maschinen."
 	]
 	"quest.3D065731AEAABF31.title": "Das erste Metall"
+	"quest.3D3AC06BC547424B.quest_desc": [
+		"{image:himmelszucht:textures/bild/himmelsherz.png width:192 height:108 align:center}"
+		""
+		"Das Sonnensystem war erst der Anlauf. Jetzt ziehst du ein Himmelsherz groß, und dafür braucht es das Beste aus jeder Ecke deiner Insel."
+		"Stell den Sockel auf, wo darüber viel freier Himmel ist. Rechtsklick zeigt, was noch fehlt. Abbauen kannst du ihn jederzeit, er behält alles."
+	]
+	"quest.3D3AC06BC547424B.title": "Ein leerer Sockel"
 	"quest.3D539C15F5058599.quest_desc": [
 		"Fehlt der Brennstoff, heizt der Kessel mit seinem eigenen Strom weiter."
 	]
 	"quest.3D539C15F5058599.title": "Heizt sich selbst"
+	"quest.3D8D5D93B7EF329D.quest_desc": [
+		"512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
+		"Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst."
+	]
+	"quest.3D8D5D93B7EF329D.title": "Unter Glas"
 	"quest.3DCA4CD479CACB03.quest_desc": [
 		"Aus Splittern werden Ziegel, Glas, Wolken und Lichter in sechs Farben. Auf Wolken landest du weich."
 	]
 	"quest.3DCA4CD479CACB03.title": "Bauen mit Träumen"
+	"quest.3E3D8620645C5C5D.quest_desc": [
+		"Stell sie im Kreis um den Sockel, höchstens zehn Blöcke entfernt. Ein schwacher Strahl zeigt, dass eine Säule zählt."
+	]
+	"quest.3E3D8620645C5C5D.title": "Sechs Säulen"
 	"quest.3E5C158A1100EF21.quest_desc": [
 		"Kein Brennstoff, kein Nachlegen. Stell ihn neben die Anreicherungskammer."
 	]
@@ -1484,6 +1563,10 @@
 		"Entscheiden musst du dich nicht für immer. Ein zweiter Weg geht jederzeit."
 	]
 	"quest.4B5EE76E8E4F7343.title": "Woher kommt das Erz?"
+	"quest.4B8042203BAD6A35.quest_desc": [
+		"Sechzehn Meisterwerke. Ein Musterverteiler an der Kuppel bestellt sie im ME-Netz, eine Metropole mit Strom sitzt Stunden daran."
+	]
+	"quest.4B8042203BAD6A35.title": "Werk der Stadt"
 	"quest.4BA0323BA564C225.quest_desc": [
 		"Mit diesem Netz träumst du bis Tiefe 12. Es braucht Splitter aus vier Ängsten: Dunkelheit, Tiefsee, Feuer und Hunger."
 	]
@@ -1520,6 +1603,10 @@
 		"Oder du lässt im Riesenloch Witherskelett und Ghast zusammenstoßen, das kostet 250 Mio. FE und keinen Kratzer."
 	]
 	"quest.4CE2287965E612AB.title": "Der Netherstern"
+	"quest.4CFA1C9CEAA0AC83.quest_desc": [
+		"128 Weltkerne und 4.096 Himmelskristalle. Die Kristalle liefert nur die Himmelsinsel, Kerne presst du aus Splittern."
+	]
+	"quest.4CFA1C9CEAA0AC83.title": "Kern der fremden Inseln"
 	"quest.4D154854AAE805BD.quest_desc": [
 		"Dein Rohstoff-Weg hat die zweite Stufe erreicht. Jetzt kommen Diamant, Osmium, Uran und Certusquarz dazu."
 	]
@@ -1583,6 +1670,10 @@
 		"Stämme im Ofen werden zu Holzkohle. Heb ein paar Stücke auf. Gleich entscheidest du, wofür du sie brauchst."
 	]
 	"quest.4F3466948D06DD1F.title": "Glut"
+	"quest.4F35A83A013D3A23.quest_desc": [
+		"Urschuppen gibt es nur beim Häuten. Mehrere Tiere an mehreren Liegeplätzen häuten sich nebeneinander."
+	]
+	"quest.4F35A83A013D3A23.title": "Strahl der Tiefe"
 	"quest.4F5948F287A4285B.quest_desc": [
 		"Das Herz der Küche. Schränke, die ihn berühren, gehören zur Küche, und er kocht direkt aus ihnen."
 	]
@@ -1620,6 +1711,11 @@
 		"Hacke, Wasser in der Nähe, Licht. Mehr will Weizen nicht."
 	]
 	"quest.514FC3080C59CCF1.title": "Ein Feld im Himmel"
+	"quest.51AF7BF4899164CF.quest_desc": [
+		"Das Ritual braucht zehn Minuten lang 40 Millionen FE pro Tick. Ein Kraftwerk schafft 20 Millionen, plane also alle drei ein."
+		"Reißt der Strom ab, wird das Herz schwächer. Kommt er zurück, geht es weiter. Verlieren kannst du nichts."
+	]
+	"quest.51AF7BF4899164CF.title": "Alle drei Kraftwerke"
 	"quest.51BC61D6C8BBCD95.quest_desc": [
 		"25 % mehr Strom pro Blitz. Acht passen in den Kessel. Die Masten müssen es aushalten."
 	]
@@ -1739,6 +1835,10 @@
 		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
 	]
 	"quest.592226C47BAC099F.title": "Kein Blitz geht daneben"
+	"quest.59A819FFCCAE7617.quest_desc": [
+		"Jedes Prisma braucht Sternenstaub in allen sechs Farben. Häng für jede eine Krone in deinen Himmel."
+	]
+	"quest.59A819FFCCAE7617.title": "Licht der Sternweber"
 	"quest.59C667BC82097119.quest_desc": [
 		"Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft."
 	]
@@ -2083,6 +2183,11 @@
 		"Es tauscht Blöcke aus, die schon stehen. Aus der Bruchsteinwand wird in einem Zug eine schöne."
 	]
 	"quest.6AF2C1CBAB9040A1.title": "Tapetenwechsel"
+	"quest.6B118A306D94F5E7.quest_desc": [
+		"Alle in der Nähe des Rituals können jetzt für immer fliegen, in jeder Welt und auch nach dem Tod."
+		"War jemand nicht dabei? Das Herz kurz herausnehmen und mit Rechtsklick benutzen, dann gilt es auch für sie."
+	]
+	"quest.6B118A306D94F5E7.title": "Dir gehört der Himmel"
 	"quest.6B61F27487DFFAA7.quest_desc": [
 		"Größere Reichweite und ein Filter für das, was liegen bleiben soll."
 	]
@@ -2180,6 +2285,10 @@
 		"Mit dem zweiten Haltering darf das Loch auf 1.500 Masse wachsen. Es wird siebenmal so schnell und hält zwei Schatten."
 	]
 	"quest.6FC8785C5E9EAF0D.title": "Ein Ring hält es fest"
+	"quest.707C86A9601AE4B1.quest_desc": [
+		"Um dein Herz kreist jetzt aus jeder Ecke deiner Insel das Schönste."
+	]
+	"quest.707C86A9601AE4B1.title": "Sieben Meisterstücke"
 	"quest.70BA397802F4B2ED.quest_desc": [
 		"Vier Staub um ein Stück Glas. Es gibt sie in allen sechs Farben, und deine Insel sieht nachts sofort besser aus."
 	]
@@ -2236,6 +2345,11 @@
 		"Kupfer und Glut ergeben Funken, Wild und Glut ergeben Ruß. In den Rußfrüchten steckt auch Uran."
 	]
 	"quest.7473899AA0B66867.title": "Funken und Ruß"
+	"quest.74B17403B2AB2201.quest_desc": [
+		"Setz einen ME-Speicherbus an den Sockel und gib ihm eine hohe Priorität. Der Sockel nimmt nur, was noch fehlt, und davon nie zu viel."
+		"Vorsicht: Er greift sofort zu. Heb dir auf, was du selbst noch brauchst."
+	]
+	"quest.74B17403B2AB2201.title": "Das Netz arbeitet mit"
 	"quest.74EEFCD162413B21.quest_desc": [
 		"Creeper und Huhn ergeben einen Ghast. Frag nicht, wie."
 	]
@@ -2453,6 +2567,7 @@
 	"task.04D6FC593B38E087.title": "Drei Sterne im Kreis verbunden"
 	"task.06E71F3DAAA69017.title": "Verstanden"
 	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
+	"task.08B6B0F9D866CD1B.title": "Neun Rohstoffe fließen endlos"
 	"task.09797A17F763D25D.title": "Meine Stadt ist eine Metropole"
 	"task.0BDF9990E8027ACB.title": "Ein Albtraum hält Nachtwache"
 	"task.0D93A8F21E37A8A7.title": "Kommt aus dem Kapitel deines Wegs"
@@ -2461,14 +2576,17 @@
 	"task.1178F150DBE90DD1.title": "Ein Leviathan aus der Urtiefe liegt am Platz"
 	"task.12419751189C9643.title": "Etwas aufgefrischt"
 	"task.1381E9F938251FA5.title": "Zwei Metalle, die ich nicht kannte"
+	"task.170DECAA36F789B5.title": "Klang, Sturm und Vulkan laufen zugleich"
 	"task.17AFBBE9F4438957.title": "Etwas zerlegt"
 	"task.19F792B7D8054F0D.title": "Erfahrung aus dem Sockel geholt"
 	"task.1B6D40F575843871.title": "Mein Weltenbaum steht"
 	"task.1C5F58C262AEABD3.title": "Gemerkt"
+	"task.1EB8EAA0C6795A33.title": "Mein ME-Netz füllt den Sockel"
 	"task.2127B1599B7FB8A9.title": "Alle drei Köder ausprobiert"
 	"task.21BDB66AC3C41849.title": "Ich wohne im Baum"
 	"task.24D3809AD68DAE97.title": "Bereit für Nachbarn"
 	"task.26E707BA5C621DD9.title": "Diesen Weg gehe ich"
+	"task.27FACD1FC56AE34F.title": "Ich fliege, wohin ich will"
 	"task.2885A064B8850F9B.title": "Ausprobiert"
 	"task.28E0D45620E51F1F.title": "Drei Klänge gefunden"
 	"task.2C2B0B0756C93F59.title": "Etwas entzaubert"
