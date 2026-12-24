@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "himmelszentrale:screen"
+    },
+    "title": {
+      "translate": "advancements.himmelszentrale.big_screen"
+    },
+    "description": {
+      "translate": "advancements.himmelszentrale.big_screen.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "himmelszentrale:root"
+}

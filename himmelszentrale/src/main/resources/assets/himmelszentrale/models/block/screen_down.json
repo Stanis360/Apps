@@ -1,0 +1,78 @@
+{
+  "textures": {
+    "particle": "himmelszentrale:block/back",
+    "glass": "himmelszentrale:block/glass",
+    "back": "himmelszentrale:block/back",
+    "frame": "himmelszentrale:block/frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        13.6
+      ],
+      "to": [
+        16,
+        1,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            1,
+            16,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}
