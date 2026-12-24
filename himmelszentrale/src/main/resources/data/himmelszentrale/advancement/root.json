@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "himmelszentrale:tablet"
+    },
+    "title": {
+      "translate": "advancements.himmelszentrale.root"
+    },
+    "description": {
+      "translate": "advancements.himmelszentrale.root.description"
+    },
+    "frame": "task",
+    "background": "himmelszentrale:textures/block/back.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
