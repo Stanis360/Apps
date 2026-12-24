@@ -2054,5 +2054,80 @@
 			}
 			optional: true
 		}
+		{
+			id: "46BFEC18BDD41F1F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 16.0d
+			tasks: [
+				{
+					id: "2A001F3DF0E5BE93"
+					item: {
+						count: 1
+						id: "shrink:shrinking_device"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "440BD0BDEF535275"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "0FE007957BB567B9"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"6A7ED208B562DBA9"
+				"37F14005B90A59C5"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "58501B30156664DF"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "6835462CE49670C9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3081882CA6F2CD6B"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "457F947F432C480F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"6265C64DCDCEC089"
+			]
+			icon: {
+				id: "minecraft:leather_chestplate"
+			}
+			optional: true
+		}
 	]
 }

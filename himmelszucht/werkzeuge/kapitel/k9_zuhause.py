@@ -191,5 +191,16 @@ def kapitel(Kapitel):
         &bWo ist es?&r Zeig im Inventar auf einen Gegenstand und drück die Taste für FindMe, dann leuchtet die passende Kiste.
         &bZu laut?&r Der kleine Knopf im Inventar macht einzelne Geräusche leiser.
         &bAngst um die Welt?&r Alle zwei Stunden legt das Spiel eine Sicherung im Ordner simplebackups an.
+        &bMüll?&r Der Müllplatz neben dem Inventar nimmt alles, und das zuletzt Weggeworfene kannst du noch zurückholen.
+        &bWas kann das?&r Halte bei einem verzauberten Buch Umschalt, dann steht da, was es tut.
         """, "zuhause", [("minecraft:compass", 1), 10], "info", "minecraft:compass")
+
+    q("klein", "Zwei Blöcke sind zu groß", 2, 16, ["shrink:shrinking_device"], """
+        Rechtsklick öffnet das Gerät, dort stellst du die Größe ein: Minus macht kleiner, Plus macht größer.
+        Schleichen und Rechtsklick verwandelt dich und auch wieder zurück. Jedes Mal kostet etwas Strom.
+        Winzig passt du in jede Lücke, riesig siehst du über die ganze Insel.
+        """, ["zuhause", "fluxsteuerung"], [("minecraft:glass_bottle", 4), 50], ohne_linie=True)
+    q("kostueme", "Schön statt schwer", 0, 4, [("haken", "Ich sehe gut aus")], """
+        Im Inventar öffnet ein kleiner Knopf die kosmetische Rüstung. Was dort liegt, sieht man, geschützt wirst du von der echten.
+        """, "helferlein", [("minecraft:leather", 8), 10], "neben", "minecraft:leather_chestplate")
     return k

@@ -149,4 +149,12 @@ def kapitel(Kapitel):
     q("netheritofen", "Blinzeln verboten", 22, 4, ["ironfurnaces:netherite_furnace"], """
         Vier Stück pro Sekunde, und mit dem Fabrik-Einsatz auf sechs Plätzen zugleich.
         """, "obsidianofen", [("minecraft:netherite_scrap", 4), 200])
+
+    q("endertruhe", "Überall dieselbe Kiste", 16, 2, [("enderstorage:ender_chest", 2)], """
+        Zwei Endertruhen mit den gleichen drei Farben teilen sich den Inhalt, auch zwischen zwei Welten.
+        Färbe die drei Felder auf dem Deckel mit Farbstoff.
+        """, "kollision", [("minecraft:ender_pearl", 8), 80])
+    q("endertank", "Lava aus der Ferne", 16, 4, ["enderstorage:ender_tank"], """
+        Das Gleiche für Flüssigkeiten. Mit dem Enderbeutel trägst du deine Truhe in der Tasche.
+        """, "endertruhe", [("minecraft:lava_bucket", 1), 80])
     return k

@@ -165,4 +165,8 @@ def kapitel(Kapitel):
     q("acht_diamanten", "Schwer beladen", 28, -1.5, [("minecraft:diamond", 16)], """
         Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen.
         """, "diamant", [("minecraft:experience_bottle", 16), 150], "probe")
+
+    q("schublade", "Eine Sorte, ein Fach", 18, 3, ["functionalstorage:oak_1"], """
+        Eine Schublade fasst 32 Stapel einer Sorte. Rechtsklick legt hinein, Linksklick holt heraus.
+        """, "faesser", [("minecraft:chest", 2), 20])
     return k

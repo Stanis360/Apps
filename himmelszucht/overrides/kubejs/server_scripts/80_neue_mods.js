@@ -56,7 +56,20 @@ ServerEvents.recipes(event => {
   event.shapeless('minecraft:red_mushroom', ['minecraft:moss_block', 'minecraft:bone_meal', 'minecraft:red_dye']).id('himmelszucht:roter_pilz')
   event.replaceInput({ mod: 'pylons' }, 'minecraft:polished_blackstone', 'minecraft:polished_deepslate')
 
+  // Ohne Festungen gibt es keine Schmiedevorlage.
+  event.shaped('minecraft:netherite_upgrade_smithing_template', ['DND', 'DSD', 'DDD'], {
+    D: 'minecraft:diamond', N: 'minecraft:netherrack', S: 'minecraft:netherite_scrap'
+  }).id('himmelszucht:netherit_vorlage')
+
   // Ab hier: Rezepte, die sich gegenseitig verdecken.
+  const schraenke = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry', 'crimson', 'warped']
+  schraenke.forEach(holz => {
+    // Acht Bretter um eine Truhe sind schon die Schublade von Functional Storage.
+    event.remove({ id: 'handcrafted:' + holz + '_cupboard' })
+    event.shaped('3x handcrafted:' + holz + '_cupboard', ['BBB', 'BTB', 'S S'], {
+      B: 'minecraft:' + holz + '_planks', T: '#c:chests/wooden', S: 'minecraft:stick'
+    }).id('himmelszucht:schrank_' + holz)
+  })
   event.remove({ id: 'chisel:chisel' })
   event.shaped('chisel:chisel', [' C', 'S '], { C: '#c:ingots/copper', S: 'minecraft:stick' }).id('himmelszucht:kupfermeissel')
   event.replaceInput({ id: 'crystalix:bordered_crystalix_glass' }, '#c:ingots/iron', '#c:nuggets/iron')

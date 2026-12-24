@@ -168,6 +168,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/bibliocraft-legacy"
  },
  {
+  "name": "Bookshelf",
+  "projekt": 228525,
+  "datei": 7606240,
+  "jar": "bookshelf-neoforge-1.21.1-21.1.81.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/bookshelf"
+ },
+ {
   "name": "Building Gadgets",
   "projekt": 298187,
   "datei": 6850515,
@@ -201,6 +208,13 @@
   "datei": 5623731,
   "jar": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/clumps"
+ },
+ {
+  "name": "CodeChicken Lib 1.8.+",
+  "projekt": 242818,
+  "datei": 8491811,
+  "jar": "CodeChickenLib-1.21.1-4.6.1.529.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8"
  },
  {
   "name": "Compact Machines",
@@ -238,6 +252,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads"
  },
  {
+  "name": "Cosmetic Armor Reworked",
+  "projekt": 237307,
+  "datei": 5610814,
+  "jar": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked"
+ },
+ {
   "name": "Crafting Tweaks",
   "projekt": 233071,
   "datei": 8697050,
@@ -259,11 +280,25 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/crystalix"
  },
  {
+  "name": "Cucumber Library",
+  "projekt": 272335,
+  "datei": 8035802,
+  "jar": "Cucumber-1.21.1-8.0.16.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cucumber"
+ },
+ {
   "name": "Curios API",
   "projekt": 309927,
   "datei": 9806453,
   "jar": "curios-neoforge-9.6.1-1.21.1.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/curios"
+ },
+ {
+  "name": "Default Options",
+  "projekt": 232131,
+  "datei": 8498229,
+  "jar": "defaultoptions-neoforge-1.21.1-21.1.8.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/default-options"
  },
  {
   "name": "Dyenamics",
@@ -285,6 +320,20 @@
   "datei": 9289481,
   "jar": "easy-villagers-neoforge-1.21.1-1.1.49.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers"
+ },
+ {
+  "name": "Enchantment Descriptions",
+  "projekt": 250419,
+  "datei": 8693034,
+  "jar": "enchdesc-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions"
+ },
+ {
+  "name": "Ender Storage 1.8.+",
+  "projekt": 245174,
+  "datei": 6159037,
+  "jar": "EnderStorage-1.21.1-2.13.0.191.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8"
  },
  {
   "name": "Expanded AE",
@@ -350,6 +399,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/framedblocks"
  },
  {
+  "name": "FTB Chunks (NeoForge)",
+  "projekt": 314906,
+  "datei": 8791113,
+  "jar": "ftb-chunks-neoforge-2101.1.22.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge"
+ },
+ {
   "name": "FTB Essentials (Forge &amp; Fabric)",
   "projekt": 410811,
   "datei": 8442866,
@@ -390,6 +446,13 @@
   "datei": 8520191,
   "jar": "ftb-xmod-compat-neoforge-21.1.10.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat"
+ },
+ {
+  "name": "Functional Storage",
+  "projekt": 556861,
+  "datei": 8459097,
+  "jar": "functionalstorage-1.21.1-1.5.8.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/functional-storage"
  },
  {
   "name": "Fusion (Connected Textures)",
@@ -460,6 +523,13 @@
   "datei": 7034259,
   "jar": "ironfurnaces-neoforge-1.21.1-4.3.2.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/iron-furnaces"
+ },
+ {
+  "name": "Iron Jetpacks",
+  "projekt": 284497,
+  "datei": 7105279,
+  "jar": "IronJetpacks-1.21.1-8.0.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/iron-jetpacks"
  },
  {
   "name": "Jade Addons (Neo/Forge)",
@@ -714,6 +784,20 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/placebo"
  },
  {
+  "name": "PolyLib",
+  "projekt": 576589,
+  "datei": 7140477,
+  "jar": "polylib-2100.1.0-build.183-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/polylib"
+ },
+ {
+  "name": "Prickle",
+  "projekt": 1023259,
+  "datei": 6961457,
+  "jar": "prickle-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/prickle"
+ },
+ {
   "name": "Pylons",
   "projekt": 518211,
   "datei": 7589396,
@@ -754,6 +838,13 @@
   "datei": 5831692,
   "jar": "Searchables-neoforge-1.21.1-1.0.2.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/searchables"
+ },
+ {
+  "name": "Shrink.",
+  "projekt": 426386,
+  "datei": 6194054,
+  "jar": "shrink-2.0.1.47-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/shrink_"
  },
  {
   "name": "Simple Backups",
@@ -854,6 +945,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/supplementaries"
  },
  {
+  "name": "Time in a Bottle",
+  "projekt": 895919,
+  "datei": 7555622,
+  "jar": "tiab-neoforge-6.5.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/time-in-a-bottle"
+ },
+ {
   "name": "Titanium",
   "projekt": 287342,
   "datei": 9627555,
@@ -880,6 +978,13 @@
   "datei": 9289326,
   "jar": "trashcans-1.1.2-neoforge-mc1.21.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/trash-cans"
+ },
+ {
+  "name": "TrashSlot",
+  "projekt": 235577,
+  "datei": 8163135,
+  "jar": "trashslot-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/trashslot"
  },
  {
   "name": "Waystones",

@@ -171,4 +171,22 @@ def kapitel(Kapitel):
     q("ofenfabrik", "Sechs Öfen in einem", 22, 6, ["ironfurnaces:augment_factory", "ironfurnaces:emerald_furnace"], """
         Der Fabrik-Einsatz heizt mit Strom und schmilzt ab dem Diamantofen sechs Stapel gleichzeitig. Kohle brauchst du dann nicht mehr.
         """, "ofeneinsatz", [("minecraft:emerald", 4), 80])
+
+    q("schubladensteuerung", "Eine Wand voller Schubladen", 16, 8,
+      ["functionalstorage:storage_controller", "functionalstorage:linking_tool"], """
+        Klick mit dem Verbindungswerkzeug erst die Steuerung an, dann deine Schubladen. Danach ist alles ein Lager.
+        Mit einem Speicherbus an der Steuerung sieht später auch dein ME-Netz hinein.
+        """, ["lagersteuerung", "schublade"], [("minecraft:quartz", 16), 50])
+    q("jetpack", "Bitte anschnallen", 12, -6, ["ironjetpacks:jetpack"], """
+        Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen.
+        &bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst.
+        """, "fluxsteuerung", [("minecraft:leather", 8), 60])
+    q("zeitflasche", "Zeit sparen", 2, 8, ["tiab:time_in_a_bottle"], """
+        Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller.
+        Jeder weitere Klick verdoppelt das Tempo.
+        """, "klicker", [("minecraft:clock", 1), 50])
+    q("immer_an", "Hier läuft es weiter", 4, 8, [("haken", "Meine Insel läuft immer")], """
+        Maschinen stehen still, wenn du zu weit weg bist. Drück &bM&r für die Karte, dann &bC&r für die Chunks.
+        Zieh mit der linken Maustaste über deine Insel, dann gehört sie dir. Zieh mit &bUmschalt&r noch einmal darüber, dann läuft sie immer. 100 Chunks sind frei.
+        """, "brecher_platzierer", [("minecraft:map", 1), 30], "info", "minecraft:filled_map")
     return k

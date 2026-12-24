@@ -1878,5 +1878,42 @@
 			]
 			optional: true
 		}
+		{
+			id: "301A7BCD032C50B5"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "01E1349A087B6DB3"
+					item: {
+						count: 1
+						id: "functionalstorage:oak_1"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "567E47D73E68809F"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "0940373BF0A88FC1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"25155F7EECE4E0AB"
+			]
+			optional: true
+		}
 	]
 }

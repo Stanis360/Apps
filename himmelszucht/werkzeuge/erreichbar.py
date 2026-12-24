@@ -120,6 +120,9 @@ EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten
            ("minecraft:stick copper_ingot", "chisel:chisel"), ("smooth_quartz", "herbsandharvest:dinner_plate"),
            ("emerald_block polished_deepslate quartz_slab iron_bars", "pylons:infusion_pylon"),
            ("hay_block polished_deepslate quartz_slab iron_bars", "pylons:harvester_pylon")]
+# Iron Jetpacks baut seine Rezepte erst im Spiel, sie stehen nicht in der Ausgabe von export.js
+EIGENE += [("ironjetpacks:strap ironjetpacks:basic_coil oak_planks redstone", "ironjetpacks:jetpack"),
+           ("diamond netherrack netherite_scrap", "netherite_upgrade_smithing_template")]
 # 90_luftschloss.js: Baumaterial, das sonst fehlt
 EIGENE += [("cobblestone black_dye", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
 EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(

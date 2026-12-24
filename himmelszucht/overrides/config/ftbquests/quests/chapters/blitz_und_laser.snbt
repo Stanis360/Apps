@@ -1989,5 +1989,159 @@
 			]
 			optional: true
 		}
+		{
+			id: "69BD697374A75107"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "6F45060B8027DCA1"
+					item: {
+						count: 1
+						id: "functionalstorage:storage_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "2797CAF7C977366F"
+					item: {
+						count: 1
+						id: "functionalstorage:linking_tool"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "516B22051822ABC1"
+					item: {
+						count: 1
+						id: "minecraft:quartz"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4E4D5F2ADA6F9877"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"4E74172DBF3E90F3"
+				"301A7BCD032C50B5"
+			]
+			optional: true
+		}
+		{
+			id: "4EE80A9A02F562CB"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -6.0d
+			tasks: [
+				{
+					id: "1096B1A627DE20F3"
+					item: {
+						count: 1
+						id: "ironjetpacks:jetpack"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7CA22EB7A407759B"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3C6FCFCB6B6BD61B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"37F14005B90A59C5"
+			]
+			optional: true
+		}
+		{
+			id: "0C1AF41E3EADF935"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "010EE92BEB1E98FD"
+					item: {
+						count: 1
+						id: "tiab:time_in_a_bottle"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4E490574E38479AD"
+					item: {
+						count: 1
+						id: "minecraft:clock"
+					}
+					type: "item"
+				}
+				{
+					id: "7883557DC8F490BD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"6ECD8AE29165A399"
+			]
+			optional: true
+		}
+		{
+			id: "0921FE28E1C47965"
+			shape: "gear"
+			size: 1.0d
+			x: 4.0d
+			y: 8.0d
+			tasks: [
+				{
+					id: "7A0F29328980FD2B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "5FBB8FDCE3207BFD"
+					item: {
+						count: 1
+						id: "minecraft:map"
+					}
+					type: "item"
+				}
+				{
+					id: "15CDF9012FF38165"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"22B1500891E4A13D"
+			]
+			icon: {
+				id: "minecraft:filled_map"
+			}
+			optional: true
+		}
 	]
 }

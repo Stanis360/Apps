@@ -1601,5 +1601,79 @@
 			]
 			optional: true
 		}
+		{
+			id: "1966B4BBB768F7C3"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "71229CFC56FBA567"
+					item: {
+						count: 1
+						id: "enderstorage:ender_chest"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0402AAC3B527EF8D"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "164685D2A9C07865"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"6C40300B46701FA3"
+			]
+			optional: true
+		}
+		{
+			id: "5F8CD73375618FDD"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "3CBF2C664C20361B"
+					item: {
+						count: 1
+						id: "enderstorage:ender_tank"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "75736B0F4F832AB3"
+					item: {
+						count: 1
+						id: "minecraft:lava_bucket"
+					}
+					type: "item"
+				}
+				{
+					id: "18171323A43CBE7D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"1966B4BBB768F7C3"
+			]
+			optional: true
+		}
 	]
 }

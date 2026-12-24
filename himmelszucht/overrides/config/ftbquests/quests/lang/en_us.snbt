@@ -244,6 +244,11 @@
 		"Hundert Schimmer ergeben einen Spiegelsplitter. Er steckt in fast allem, was den Spiegel besser macht."
 	]
 	"quest.0919BB3709488069.title": "Schimmer zum Anfassen"
+	"quest.0921FE28E1C47965.quest_desc": [
+		"Maschinen stehen still, wenn du zu weit weg bist. Drück &bM&r für die Karte, dann &bC&r für die Chunks."
+		"Zieh mit der linken Maustaste über deine Insel, dann gehört sie dir. Zieh mit &bUmschalt&r noch einmal darüber, dann läuft sie immer. 100 Chunks sind frei."
+	]
+	"quest.0921FE28E1C47965.title": "Hier läuft es weiter"
 	"quest.0929C51341834A7F.quest_desc": [
 		"Leg das Material in eine Kiste und klick sie schleichend mit dem Bauplan an. Ein Rechtsklick hält die Vorschau fest, der nächste baut."
 		"Fehlt etwas, wartet die Baustelle auf dich. &cAlles im Weg außer Kisten und Maschinen wird ersetzt&r, also halt Abstand."
@@ -308,6 +313,11 @@
 		"Himmelskristalle gibt es nur auf Himmelsinseln."
 	]
 	"quest.0B71E3B0FF482457.title": "Über den Wolken"
+	"quest.0C1AF41E3EADF935.quest_desc": [
+		"Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller."
+		"Jeder weitere Klick verdoppelt das Tempo."
+	]
+	"quest.0C1AF41E3EADF935.title": "Zeit sparen"
 	"quest.0C5F1D8B5369DC8B.quest_desc": [
 		"Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Allthemodium."
 		"Er braucht jetzt 21 Blöcke Platz nach oben."
@@ -578,6 +588,11 @@
 		"Deutlich schneller. Ersetze die alten Laser nach und nach, sie stecken im Rezept."
 	]
 	"quest.193F9EC140785D31.title": "Bohrlaser Mk2"
+	"quest.1966B4BBB768F7C3.quest_desc": [
+		"Zwei Endertruhen mit den gleichen drei Farben teilen sich den Inhalt, auch zwischen zwei Welten."
+		"Färbe die drei Felder auf dem Deckel mit Farbstoff."
+	]
+	"quest.1966B4BBB768F7C3.title": "Überall dieselbe Kiste"
 	"quest.19761906D85C68E5.quest_desc": [
 		"Jeder Teddybär im Traumfänger gibt dir einen Mut mehr. Drei passen hinein."
 		"Die Splitter kommen aus Hunger und Stille. Das weckst du mit verrottetem Fleisch und weißer Wolle."
@@ -995,6 +1010,10 @@
 		"Der Anbeginn ist fast fünfmal so unruhig wie die Grünzeit. Nimm alles mit, was den Riss beruhigt."
 	]
 	"quest.300E22017A53AFBF.title": "Vor allem anderen"
+	"quest.301A7BCD032C50B5.quest_desc": [
+		"Eine Schublade fasst 32 Stapel einer Sorte. Rechtsklick legt hinein, Linksklick holt heraus."
+	]
+	"quest.301A7BCD032C50B5.title": "Eine Sorte, ein Fach"
 	"quest.30D27E038CDE0455.quest_desc": [
 		"Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen."
 	]
@@ -1380,6 +1399,12 @@
 		"Ein gezähmter Albtraum aus Höhe trägt Sachen in eine andere Kiste. Klick mit dem Faden erst die Zielkiste an, dann das Kissen."
 	]
 	"quest.46954FA05E0D5175.title": "Der Träger"
+	"quest.46BFEC18BDD41F1F.quest_desc": [
+		"Rechtsklick öffnet das Gerät, dort stellst du die Größe ein: Minus macht kleiner, Plus macht größer."
+		"Schleichen und Rechtsklick verwandelt dich und auch wieder zurück. Jedes Mal kostet etwas Strom."
+		"Winzig passt du in jede Lücke, riesig siehst du über die ganze Insel."
+	]
+	"quest.46BFEC18BDD41F1F.title": "Zwei Blöcke sind zu groß"
 	"quest.46DCDD7257478279.quest_desc": [
 		"Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zur Nachbarinsel hat ihre Zeit hinter sich."
 	]
@@ -1543,6 +1568,11 @@
 		"Pro Stück 12 % weniger Strom und Masse. Wenn dein Strom gerade knapp ist, fang hiermit an."
 	]
 	"quest.4EAF4E947DBFE043.title": "Weniger Hunger"
+	"quest.4EE80A9A02F562CB.quest_desc": [
+		"Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen."
+		"&bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst."
+	]
+	"quest.4EE80A9A02F562CB.title": "Bitte anschnallen"
 	"quest.4F2E47DEEEEC9805.quest_desc": [
 		"&bPflanzen&r: Moosrücken (Sand, Ton, Kohle), tiefer Kupferbuckel (Kupfer, Gold, Nickel)"
 		"&bFleisch&r: Frostrochen (Lapis, Zinn, Aluminium), tiefer Glutaal (Quarz, Glowstone, Magma)"
@@ -1684,6 +1714,10 @@
 		"19 Schichten. Sein Schatten reicht jetzt bis auf deine Insel. Diamant als Schicht bringt 30 % mehr Hitze."
 	]
 	"quest.578F2D26EFD0C589.title": "Glutherz: Riesenvulkan"
+	"quest.58501B30156664DF.quest_desc": [
+		"Im Inventar öffnet ein kleiner Knopf die kosmetische Rüstung. Was dort liegt, sieht man, geschützt wirst du von der echten."
+	]
+	"quest.58501B30156664DF.title": "Schön statt schwer"
 	"quest.588B02E72C31A4CD.quest_desc": [
 		"Die Sonnenwiege braucht aus jedem Kapitel das Beste. Das hier bekommst du nur am Ende deines Rohstoff-Wegs."
 	]
@@ -1797,6 +1831,10 @@
 		"Im Menü steht, wie viele Kelche du für einen vollen Ausbruch brauchst."
 	]
 	"quest.5F4EAC0FA8B02E6F.title": "Fang die Lavabomben"
+	"quest.5F8CD73375618FDD.quest_desc": [
+		"Das Gleiche für Flüssigkeiten. Mit dem Enderbeutel trägst du deine Truhe in der Tasche."
+	]
+	"quest.5F8CD73375618FDD.title": "Lava aus der Ferne"
 	"quest.5FF23C6E496BEA7F.quest_desc": [
 		"Der Netherstern gehört ins letzte Klangherz. Danach kreisen zwölf Klangsphären darum, eine für jeden Ton."
 	]
@@ -1853,6 +1891,8 @@
 		"&bWo ist es?&r Zeig im Inventar auf einen Gegenstand und drück die Taste für FindMe, dann leuchtet die passende Kiste."
 		"&bZu laut?&r Der kleine Knopf im Inventar macht einzelne Geräusche leiser."
 		"&bAngst um die Welt?&r Alle zwei Stunden legt das Spiel eine Sicherung im Ordner simplebackups an."
+		"&bMüll?&r Der Müllplatz neben dem Inventar nimmt alles, und das zuletzt Weggeworfene kannst du noch zurückholen."
+		"&bWas kann das?&r Halte bei einem verzauberten Buch Umschalt, dann steht da, was es tut."
 	]
 	"quest.6265C64DCDCEC089.title": "Kleine Helfer"
 	"quest.62DEB2F1F105B1A7.quest_desc": [
@@ -2003,6 +2043,11 @@
 		"Er frisst Bruchstein. Davon hast du mehr als genug."
 	]
 	"quest.6999EBA92158CAAB.title": "Der Schlotkern"
+	"quest.69BD697374A75107.quest_desc": [
+		"Klick mit dem Verbindungswerkzeug erst die Steuerung an, dann deine Schubladen. Danach ist alles ein Lager."
+		"Mit einem Speicherbus an der Steuerung sieht später auch dein ME-Netz hinein."
+	]
+	"quest.69BD697374A75107.title": "Eine Wand voller Schubladen"
 	"quest.69C309A425B92F5F.quest_desc": [
 		"Ab jetzt bleibt etwas übrig: ein Stück Dunkle Materie pro 2.500 Masse. Sie steckt in fast allem, was noch kommt."
 	]
@@ -2472,6 +2517,7 @@
 	"task.64D96EBDB9DEBB91.title": "Gemerkt"
 	"task.667B5D20B867F215.title": "Mit dem Drachen eine Insel erschaffen"
 	"task.67251D0B6A5B922D.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.6835462CE49670C9.title": "Ich sehe gut aus"
 	"task.68E92BAD0CD1E0BB.title": "Strom zu Schimmer verdichtet"
 	"task.6A7EE48D0C148D6B.title": "Diesen Weg gehe ich"
 	"task.6B52D375BC6F6E51.title": "Kommt aus dem Kapitel deines Wegs"
@@ -2483,6 +2529,7 @@
 	"task.749C0329AB365B77.title": "Eine Insel mit Köder angelockt"
 	"task.7505DBFBDD640FDF.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.75D854C1C35F6431.title": "Etwas abgeschrieben"
+	"task.7A0F29328980FD2B.title": "Meine Insel läuft immer"
 	"task.7B7F34D7A5DA08C1.title": "Mein erster Blitz ist im Mast"
 	"task.7BF85764B07DD923.title": "Ich fliege!"
 	"task.7C0959A36E656287.title": "Kommt aus dem Kapitel deines Wegs"
