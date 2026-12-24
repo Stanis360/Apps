@@ -160,4 +160,15 @@ def kapitel(Kapitel):
       ["modularrouters:vacuum_module", "modularrouters:speed_upgrade"], """
         Das Saugmodul sammelt alles ein, was herumliegt. Tempo-Upgrades lassen den Router öfter arbeiten.
         """, "routermodule", [("minecraft:hopper", 2), 80])
+
+    # --- Bessere Öfen -----------------------------------------------------
+    q("diamantofen", "Diamanten im Feuer", 18, 6, ["ironfurnaces:diamond_furnace"], """
+        Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft.
+        """, ["goldofen", "strom1"], [("minecraft:diamond", 2), 50], ohne_linie=True)
+    q("ofeneinsatz", "Eingebaut", 20, 6, ["ironfurnaces:augment_speed", "ironfurnaces:augment_fuel"], """
+        Ein Einsatz macht den Ofen doppelt so schnell oder sparsam. Zwei weitere machen aus ihm einen Schmelzofen oder Räucherofen.
+        """, "diamantofen", [("minecraft:charcoal", 32), 40])
+    q("ofenfabrik", "Sechs Öfen in einem", 22, 6, ["ironfurnaces:augment_factory", "ironfurnaces:emerald_furnace"], """
+        Der Fabrik-Einsatz heizt mit Strom und schmilzt ab dem Diamantofen sechs Stapel gleichzeitig. Kohle brauchst du dann nicht mehr.
+        """, "ofeneinsatz", [("minecraft:emerald", 4), 80])
     return k

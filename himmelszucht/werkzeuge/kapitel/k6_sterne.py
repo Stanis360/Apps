@@ -97,4 +97,11 @@ def kapitel(Kapitel):
         Am Anfang war da ein bisschen Erde und ein einziger Baum. Jetzt kreist über deiner Insel ein Sonnensystem.
         Danke fürs Spielen. Der Baum trägt weiter, der Strom hört nicht auf, und Platz für mehr Planeten ist immer.
         """, "erster_umlauf", [("minecraft:firework_rocket", 64), ("minecraft:dragon_egg", 1), 5000], "ziel", "minecraft:spyglass")
+
+    q("allthemodiumofen", "Sechzehn auf einen Schlag", 2, 2, ["ironfurnaces:allthemodium_furnace"], """
+        Vier Blöcke und vier Barren Allthemodium um einen Netheritofen. Er schmilzt immer sechzehn Stück gleichzeitig.
+        """, ["allthemodium", "netheritofen"], [("minecraft:netherite_ingot", 2), 300])
+    q("unobtainiumofen", "Heißer geht es nicht", 23, 3, ["ironfurnaces:unobtainium_furnace"], """
+        Über Vibranium führt der Weg zum letzten Ofen. Ein ganzer Stapel in einem einzigen Tick.
+        """, "vibranium_welt", [("minecraft:netherite_block", 1), 800], "probe")
     return k

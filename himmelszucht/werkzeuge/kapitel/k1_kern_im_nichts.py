@@ -130,6 +130,12 @@ def kapitel(Kapitel):
         """, "eisen", [("minecraft:gravel", 16), 10])
 
     # --- Ordnung ----------------------------------------------------------
+    q("eisenofen", "Ein Ofen mit Rüstung", 22, 2, ["ironfurnaces:iron_furnace"], """
+        Acht Eisen um einen Ofen, und er schmilzt ein Viertel schneller. Kupfer geht auch, bringt aber weniger.
+        """, "eisenwerkzeug", [("minecraft:coal", 16), 20])
+    q("goldofen", "Gold heizt besser", 22, 3, ["ironfurnaces:gold_furnace"], """
+        Jeder bessere Ofen entsteht aus dem vorigen. Mit einer &bAufwertung&r in der Hand geht das auch am stehenden Ofen: schleichen und anklicken.
+        """, "eisenofen", [("minecraft:raw_gold", 8), 30])
     q("faesser", "Große Fässer", 16, 2, ["sophisticatedstorage:barrel"], """
         Kisten und Fässer von Sophisticated Storage lassen sich später aufrüsten, ohne sie auszuräumen.
         """, "kohle", [("minecraft:chest", 2), 10], symbol="minecraft:barrel")

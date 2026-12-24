@@ -1860,5 +1860,134 @@
 			]
 			optional: true
 		}
+		{
+			id: "59C667BC82097119"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: 6.0d
+			tasks: [
+				{
+					id: "5AEC37D45C82CCD3"
+					item: {
+						count: 1
+						id: "ironfurnaces:diamond_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "06F54F5D54C5B439"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "1ED60F2D6740CFA7"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"3B825DFE24E4D2A3"
+				"319F327C781CE7EB"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "53D3129CC55E78C3"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: 6.0d
+			tasks: [
+				{
+					id: "7189CF98CEAB9D1B"
+					item: {
+						count: 1
+						id: "ironfurnaces:augment_speed"
+					}
+					type: "item"
+				}
+				{
+					id: "576282D43150ED47"
+					item: {
+						count: 1
+						id: "ironfurnaces:augment_fuel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3EC46C5E179AD0D1"
+					item: {
+						count: 1
+						id: "minecraft:charcoal"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "28BE1610089DFE4F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"59C667BC82097119"
+			]
+			optional: true
+		}
+		{
+			id: "60E62D134084D717"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: 6.0d
+			tasks: [
+				{
+					id: "04E1925DFD848A93"
+					item: {
+						count: 1
+						id: "ironfurnaces:augment_factory"
+					}
+					type: "item"
+				}
+				{
+					id: "75C876332473F7FF"
+					item: {
+						count: 1
+						id: "ironfurnaces:emerald_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "79CA2194617AC365"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2E0DFA78315E754B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"53D3129CC55E78C3"
+			]
+			optional: true
+		}
 	]
 }

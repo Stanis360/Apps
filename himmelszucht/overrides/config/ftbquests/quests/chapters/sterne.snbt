@@ -1001,5 +1001,79 @@
 				id: "minecraft:spyglass"
 			}
 		}
+		{
+			id: "1C405E545E46F3B7"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "1F189895784B0619"
+					item: {
+						count: 1
+						id: "ironfurnaces:allthemodium_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "28EA4F8F8A40974B"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "73735105C3968F73"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"0DF45A37E7DA48B1"
+				"12C8EC0A9A3747E5"
+			]
+			optional: true
+		}
+		{
+			id: "1C0FDDBFE3077035"
+			shape: "diamond"
+			size: 1.25d
+			x: 23.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "086E5809CB4EE619"
+					item: {
+						count: 1
+						id: "ironfurnaces:unobtainium_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2D50837E8FFB5615"
+					item: {
+						count: 1
+						id: "minecraft:netherite_block"
+					}
+					type: "item"
+				}
+				{
+					id: "73823BD6D7A9124B"
+					type: "xp"
+					xp: 800
+				}
+			]
+			dependencies: [
+				"783CD59AD813B593"
+			]
+			optional: true
+		}
 	]
 }

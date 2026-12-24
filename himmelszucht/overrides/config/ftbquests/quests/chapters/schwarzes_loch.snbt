@@ -1526,5 +1526,80 @@
 			]
 			optional: true
 		}
+		{
+			id: "64F40386173221DF"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "55162AEEA602F887"
+					item: {
+						count: 1
+						id: "ironfurnaces:obsidian_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "62EFB671559EAE8F"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0B262653ACB424A1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"6316FA338776050B"
+				"60E62D134084D717"
+			]
+			optional: true
+		}
+		{
+			id: "12C8EC0A9A3747E5"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: 4.0d
+			tasks: [
+				{
+					id: "063DAA4C3226834B"
+					item: {
+						count: 1
+						id: "ironfurnaces:netherite_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "39C6CE0210DAD455"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3A4DDFCB663C8E15"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"64F40386173221DF"
+			]
+			optional: true
+		}
 	]
 }

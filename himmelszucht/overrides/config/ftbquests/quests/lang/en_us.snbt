@@ -436,6 +436,10 @@
 		"Die erste Maschine von Mekanism. Mit Kohle macht sie aus Eisen Stahl, mit Redstone Legierung."
 	]
 	"quest.12B1AAD262EC47C3.title": "Metallinfusor"
+	"quest.12C8EC0A9A3747E5.quest_desc": [
+		"Vier Stück pro Sekunde, und mit dem Fabrik-Einsatz auf sechs Plätzen zugleich."
+	]
+	"quest.12C8EC0A9A3747E5.title": "Blinzeln verboten"
 	"quest.1308CA272BD1C6CB.quest_desc": [
 		"Der Tisch zeigt drei Werte: Eterna, Quanta und Arcana. Die Regale ringsum bestimmen sie."
 	]
@@ -618,10 +622,18 @@
 		"Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut."
 	]
 	"quest.1BD62F128C4C965F.title": "Teil 3: Meisterwerk der Stadt"
+	"quest.1C0FDDBFE3077035.quest_desc": [
+		"Über Vibranium führt der Weg zum letzten Ofen. Ein ganzer Stapel in einem einzigen Tick."
+	]
+	"quest.1C0FDDBFE3077035.title": "Heißer geht es nicht"
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"In dieser Tiefe hört man nichts mehr. Hier tragen sie Platin, Iridium und Endstein."
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Kette Stufe 3: Stille"
+	"quest.1C405E545E46F3B7.quest_desc": [
+		"Vier Blöcke und vier Barren Allthemodium um einen Netheritofen. Er schmilzt immer sechzehn Stück gleichzeitig."
+	]
+	"quest.1C405E545E46F3B7.title": "Sechzehn auf einen Schlag"
 	"quest.1C539B38E443805F.quest_desc": [
 		"Jede weitere bringt 10.000 Erze mehr und wieder vier Sternenreste. Bis zur achten wird der Kern schneller."
 	]
@@ -1198,6 +1210,10 @@
 		"Zwölf davon, ein gutes Lied und volle Resonanz ergeben rund 290.000 FE pro Tick."
 	]
 	"quest.3B4980FAC151EDB5.title": "Klar wie Diamant"
+	"quest.3B825DFE24E4D2A3.quest_desc": [
+		"Jeder bessere Ofen entsteht aus dem vorigen. Mit einer &bAufwertung&r in der Hand geht das auch am stehenden Ofen: schleichen und anklicken."
+	]
+	"quest.3B825DFE24E4D2A3.title": "Gold heizt besser"
 	"quest.3BE53C61AD328A0B.quest_desc": [
 		"{image:himmelszucht:textures/bild/vulkan.png width:192 height:108 align:center}"
 		""
@@ -1616,6 +1632,10 @@
 		"25 % mehr Erz je Putzbürste. Ein Futterspender daneben senkt den Appetit."
 	]
 	"quest.5338BED35304EE5F.title": "Schrubben hilft"
+	"quest.53D3129CC55E78C3.quest_desc": [
+		"Ein Einsatz macht den Ofen doppelt so schnell oder sparsam. Zwei weitere machen aus ihm einen Schmelzofen oder Räucherofen."
+	]
+	"quest.53D3129CC55E78C3.title": "Eingebaut"
 	"quest.5420AB07CF55A4B7.quest_desc": [
 		"Ein Leviathan am Liegeplatz kann sich auf &bStufe 10&r häuten. Er beginnt wieder klein und bringt dafür für immer 25 % mehr Erz."
 		"Zurück bleiben ein Berg Erz und mindestens zwei &bUrschuppen&r. Bis zu achtmal geht das."
@@ -1685,6 +1705,10 @@
 		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
 	]
 	"quest.592226C47BAC099F.title": "Kein Blitz geht daneben"
+	"quest.59C667BC82097119.quest_desc": [
+		"Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft."
+	]
+	"quest.59C667BC82097119.title": "Diamanten im Feuer"
 	"quest.5A1E5FC4740909B5.quest_desc": [
 		"Auf Stühle und Sofas kannst du dich wirklich setzen. Kissen gibt es in allen Farben."
 	]
@@ -1804,6 +1828,10 @@
 		"Der eine ist aus Eisen, der andere aus Kupfer. Rechtsklick in die Luft, Block hineinlegen, Muster aussuchen."
 	]
 	"quest.60DC5FEC2C535D71.title": "Zwei Meißel, tausend Muster"
+	"quest.60E62D134084D717.quest_desc": [
+		"Der Fabrik-Einsatz heizt mit Strom und schmilzt ab dem Diamantofen sechs Stapel gleichzeitig. Kohle brauchst du dann nicht mehr."
+	]
+	"quest.60E62D134084D717.title": "Sechs Öfen in einem"
 	"quest.61087B3773A47B63.quest_desc": [
 		"25 % mehr Blöcke je Upgrade, acht passen in den Anker."
 	]
@@ -1870,6 +1898,10 @@
 		"&bGlutzeit&r: Quarz, Gold, Redstone, Schwefel, Glowstone, Magmablöcke"
 	]
 	"quest.64E84F00C15B4C4B.title": "Spickzettel: Frühe Zeiten"
+	"quest.64F40386173221DF.quest_desc": [
+		"Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde."
+	]
+	"quest.64F40386173221DF.title": "Eine Sekunde"
 	"quest.651FB551EC6C959F.quest_desc": [
 		"Alle sechs Ängste überwunden: Du siehst im Dunkeln, atmest unter Wasser, badest in Lava, fällst weich, bleibst unbemerkt und wirst satt."
 	]
@@ -2267,6 +2299,10 @@
 		"Alles bis hierher war Handarbeit. Zeit für eine Stromquelle, die zu einer Insel im Himmel passt."
 	]
 	"quest.7BAA88D576E93C5D.title": "Funkeln im Dunkeln"
+	"quest.7BC4BAC34007DD0B.quest_desc": [
+		"Acht Eisen um einen Ofen, und er schmilzt ein Viertel schneller. Kupfer geht auch, bringt aber weniger."
+	]
+	"quest.7BC4BAC34007DD0B.title": "Ein Ofen mit Rüstung"
 	"quest.7BCDBACDE6A006A1.quest_desc": [
 		"Sie braucht etwa 40 Minuten. Was als Nächstes reift, wählst du im Menü, nimm zuerst das Herz."
 		"Essen wirkt für immer, auch nach dem Tod. Heb dir später eine zweite auf, die Sterne verlangen danach."

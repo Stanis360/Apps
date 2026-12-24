@@ -1466,6 +1466,80 @@
 			optional: true
 		}
 		{
+			id: "7BC4BAC34007DD0B"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "3CB879BE4C56203F"
+					item: {
+						count: 1
+						id: "ironfurnaces:iron_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5EF981102F1D1A1D"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "3CFC81A447139CFB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"0B17E1DB4B0B95B5"
+			]
+			optional: true
+		}
+		{
+			id: "3B825DFE24E4D2A3"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "7DD9080C8A80D8D1"
+					item: {
+						count: 1
+						id: "ironfurnaces:gold_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2F1F9BDD9F1DFFB5"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "01DBB5D23386BAC9"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"7BC4BAC34007DD0B"
+			]
+			optional: true
+		}
+		{
 			id: "25155F7EECE4E0AB"
 			shape: "circle"
 			size: 1.0d

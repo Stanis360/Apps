@@ -27,12 +27,12 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 
 | Kapitel | Inhalt | Quests |
 |---|---|---|
-| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 44 |
-| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 45 |
+| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 46 |
+| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 48 |
 | 3. Die kleine Stadt | Stadt im Glas, AE2 mit Strom im Netz, Extended AE, Industrial Foregoing | 52 |
-| 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 39 |
+| 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 41 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau und Ars Elemental | 53 |
-| 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 27 |
+| 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 29 |
 | Leviathan-Angeln | Rohstoff-Weg: Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen | 33 |
 | Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 33 |
 | Zeitriss-Mine | Rohstoff-Weg: Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt | 31 |
@@ -56,7 +56,8 @@ Das Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teil
 - **Zauberholz und die Helfer von Ars Nouveau** entstehen aus Früchten vom Weltenbaum.
 - **Polonium und Plutonium** kommen aus Dunkler Materie. Spalt- und Fusionsreaktor gibt es nicht.
 - **Flux Networks** überträgt bis zu 50 Mio. FE/t pro Anschluss.
-- Generatoren aus Just Dire Things und Industrial Foregoing fehlen, Strom kommt aus deinem Strom-Weg.
+- Generatoren aus Just Dire Things, Industrial Foregoing und Iron Furnaces fehlen, Strom kommt aus deinem Strom-Weg.
+- Iron Furnaces: vom Kupferofen bis zum Unobtainium-Ofen, dazu Einsätze für Tempo, Sparen und Fabrik. Der Regenbogenofen fehlt, weil er nur Strom machen soll.
 - Der Erz-Bohrlaser von Industrial Foregoing braucht das Einzigartige vom Ende deines Rohstoff-Wegs.
 - **Dauerhaft fliegen**: Der Infusion Pylon hält den Flugtrank aus Apothic Attributes am Laufen. Zwei der langen Flaschen füllen den Filter, die Quests dazu stehen in „Schöner wohnen im Nichts“.
 - **Ganze Gebäude** baut dir der Bauplan aus Luftschloss: 101 Vorlagen, vor allem Fabriken und riesige Basen, oder ein eingetippter Wunsch. Das Material kommt aus Inventar, Kiste oder ME-Netz. Lichtblöcke aus Simply Light und Luminax und 52 Betonmuster stehen zur Wahl, gemusterter Beton kostet nur normalen Beton.

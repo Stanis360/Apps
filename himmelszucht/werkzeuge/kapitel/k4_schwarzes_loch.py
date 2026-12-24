@@ -142,4 +142,11 @@ def kapitel(Kapitel):
         Steck die Karte in deinen drahtlosen Zugriffspunkt. Danach reicht das Lager so weit wie die Welt.
         Eine zweite Karte schafft es sogar in andere Dimensionen.
         """, "netherstern", [("minecraft:ender_eye", 8), 200])
+
+    q("obsidianofen", "Eine Sekunde", 20, 4, ["ironfurnaces:obsidian_furnace"], """
+        Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde.
+        """, ["witherskelett", "ofenfabrik"], [("minecraft:obsidian", 16), 100])
+    q("netheritofen", "Blinzeln verboten", 22, 4, ["ironfurnaces:netherite_furnace"], """
+        Vier Stück pro Sekunde, und mit dem Fabrik-Einsatz auf sechs Plätzen zugleich.
+        """, "obsidianofen", [("minecraft:netherite_scrap", 4), 200])
     return k
