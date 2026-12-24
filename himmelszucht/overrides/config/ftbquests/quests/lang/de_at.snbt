@@ -1,0 +1,2878 @@
+{
+	"chapter.0336406C98168D11.chapter_subtitle": [
+		"Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen"
+	]
+	"chapter.0336406C98168D11.title": "Leviathan-Angeln"
+	"chapter.0A1D4B3623947F43.chapter_subtitle": [
+		"Züchte einen kleinen Planeten und bohr ihn an"
+	]
+	"chapter.0A1D4B3623947F43.title": "Mini-Planet"
+	"chapter.14E3211914265B4D.chapter_subtitle": [
+		"Jeder Durchgang hinterlässt etwas"
+	]
+	"chapter.14E3211914265B4D.title": "Trophäenhalle"
+	"chapter.15DC0D7E7A00C2C5.chapter_subtitle": [
+		"Eine eigene Stromquelle und Maschinen, die für dich arbeiten"
+	]
+	"chapter.15DC0D7E7A00C2C5.title": "Kapitel 2: Strom und Stahl"
+	"chapter.15F46731B70B9E67.chapter_subtitle": [
+		"Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt"
+	]
+	"chapter.15F46731B70B9E67.title": "Zeitriss-Mine"
+	"chapter.273614A337D42AA9.chapter_subtitle": [
+		"Vom ersten Baum zum ersten Diamanten"
+	]
+	"chapter.273614A337D42AA9.title": "Kapitel 1: Allein im Nichts"
+	"chapter.2B4C8F1E4335B917.chapter_subtitle": [
+		"Fremde Inseln fangen, erkunden und behalten, alles freiwillig"
+	]
+	"chapter.2B4C8F1E4335B917.title": "Inseln am Haken"
+	"chapter.2BDCBDB66263307B.chapter_subtitle": [
+		"Winzlinge, Aufträge und ein digitales Lager"
+	]
+	"chapter.2BDCBDB66263307B.title": "Kapitel 3: Die kleine Stadt"
+	"chapter.2D0345FEFE0263B7.chapter_subtitle": [
+		"Sternenreste, Quanten und ein eigenes Sonnensystem"
+	]
+	"chapter.2D0345FEFE0263B7.title": "Kapitel 6: Sterne zünden"
+	"chapter.2F79AD730CB3E28D.chapter_subtitle": [
+		"Komfort, Küche und Dekoration, alles freiwillig"
+	]
+	"chapter.2F79AD730CB3E28D.title": "Schöner wohnen im Nichts"
+	"chapter.3D08428856EAD911.chapter_subtitle": [
+		"Lass einen Berg wachsen und fang auf, was er ausspuckt"
+	]
+	"chapter.3D08428856EAD911.title": "Vulkanzucht"
+	"chapter.47F762D827D4109F.chapter_subtitle": [
+		"Züchte ein Gewitter und fang seine Blitze"
+	]
+	"chapter.47F762D827D4109F.title": "Sturmzucht"
+	"chapter.4DDD9065098243E5.chapter_subtitle": [
+		"Zerlegen, entzaubern und erneuern, alles freiwillig"
+	]
+	"chapter.4DDD9065098243E5.title": "Die Insel unter der Insel"
+	"chapter.5837E29B109F8EA9.chapter_subtitle": [
+		"Albträume fangen, besiegen oder zähmen, alles freiwillig"
+	]
+	"chapter.5837E29B109F8EA9.title": "Was nachts im Netz zappelt"
+	"chapter.5C1CB278C931295B.chapter_subtitle": [
+		"Alles, was du je gebaut hast, für einen einzigen Stern"
+	]
+	"chapter.5C1CB278C931295B.title": "Kapitel 7: Das Himmelsherz"
+	"chapter.6333817C22D2F635.chapter_subtitle": [
+		"Er kämpft, du packst die Beute aus, alles freiwillig"
+	]
+	"chapter.6333817C22D2F635.title": "Ein Golem fürs Grobe"
+	"chapter.67921D0F3D74B24B.chapter_subtitle": [
+		"Schatten statt Mobfarmen, und der erste Netherstern"
+	]
+	"chapter.67921D0F3D74B24B.title": "Kapitel 4: Das Schwarze Loch"
+	"chapter.6E6602CB8DB1AB69.chapter_subtitle": [
+		"Ein Baum, zwanzig Sorten Früchte und ein Himmel voller Magie"
+	]
+	"chapter.6E6602CB8DB1AB69.title": "Kapitel 5: Der Weltenbaum"
+	"chapter.75312A15A09F2A73.chapter_subtitle": [
+		"Schreib ein Lied, und Kristalle machen daraus Strom"
+	]
+	"chapter.75312A15A09F2A73.title": "Klangkraftwerk"
+	"chapter_group.12EA299E79B3C753.title": "Himmelszucht"
+	"chapter_group.41B925FF36B8108D.title": "Nebenbei"
+	"chapter_group.5EAA43F5B0D80BFB.title": "Dein Weg zu Strom"
+	"chapter_group.77CCFADFD5909293.title": "Dein Weg zu Rohstoffen"
+	"file.0000000000000001.title": "Himmelszucht"
+	"quest.008938E3250195A7.quest_desc": [
+		"Ins Glas passen Kekse, Flüssigkeiten oder ein Fisch. Die Wanduhr geht richtig."
+	]
+	"quest.008938E3250195A7.title": "Kram im Regal"
+	"quest.00998CE11CFDBF13.quest_desc": [
+		"Koche alles einmal. Rezepte findest du, wenn du im Topf auf den Pfeil klickst."
+	]
+	"quest.00998CE11CFDBF13.title": "Drei warme Mahlzeiten"
+	"quest.00FCA85A1E1E0A73.quest_desc": [
+		"Schaff das Sonnensystem mit Mini-Planet und Sturmzucht."
+	]
+	"quest.00FCA85A1E1E0A73.title": "Mini-Planet + Sturmzucht"
+	"quest.011F758F6984249F.quest_desc": [
+		"Der Materiekondensator frisst, was du nicht brauchst, und presst 256 Gegenstände zu einer Materiekugel."
+		"Dafür muss eine 1k-Speicherkomponente in ihm stecken. Ein Exportbus mit Bruchstein erledigt den Rest."
+	]
+	"quest.011F758F6984249F.title": "Zu viel von allem"
+	"quest.012F33D45E0FF8B7.quest_desc": [
+		"Rohstoffe, Kiste, Anreicherung, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet."
+	]
+	"quest.012F33D45E0FF8B7.title": "Die Erzstraße"
+	"quest.0151DBE7E9CD882B.quest_desc": [
+		"Berühr das Herz einer Netherinsel. Lohenruten, Quarz und Netherwarzen kommen danach von selbst."
+	]
+	"quest.0151DBE7E9CD882B.title": "Ein warmes Herz"
+	"quest.0163939E7DB9A683.quest_desc": [
+		"Jedes Wachstums-Upgrade macht den Planeten 25 % schneller. Bis zu acht passen in den Anker."
+	]
+	"quest.0163939E7DB9A683.title": "Es geht schneller"
+	"quest.017FFA56781706F9.quest_desc": [
+		"Vier Stämme in die Ecken, vier Bruchstein dazwischen, Holzkohle in die Mitte."
+		"Stell ihn mit &bfünf Blöcken Luft&r nach oben auf. Später wird der Riss höher als ein Haus."
+	]
+	"quest.017FFA56781706F9.title": "Ein Anker in der Zeit"
+	"quest.018B30BCA63DEA33.quest_desc": [
+		"Er öffnet den &bAnbeginn&r. Ab jetzt findest du auch antiken Schrott."
+	]
+	"quest.018B30BCA63DEA33.title": "Der Kristallrahmen"
+	"quest.019FCB7EEE88AE53.quest_desc": [
+		"Der zweite Stern darf auch mal nur schön sein. Und Eile gibt es obendrauf."
+	]
+	"quest.019FCB7EEE88AE53.title": "Ein Licht für die Insel"
+	"quest.01CA4DBE06226D7D.quest_desc": [
+		"Der Steuermann fängt, verschmilzt und zerlegt von allein. Du musst nur noch vorbeischauen, wenn dir danach ist."
+	]
+	"quest.01CA4DBE06226D7D.title": "Er macht das schon"
+	"quest.01ECFCCE7D2E0579.quest_desc": [
+		"Leg eine Angst ins Netz und schlaf. Kohle weckt die Dunkelheit, Seetang die Tiefsee."
+		"Das geht auch am Tag, dann vergeht dabei keine Zeit."
+	]
+	"quest.01ECFCCE7D2E0579.title": "Schlaf gut"
+	"quest.021EEE1F9AEF8D9B.quest_desc": [
+		"Mit einem Kraftwerk arbeiten die Leute viermal so schnell. Ein Flux-Punkt an der Kuppel reicht als Anschluss."
+	]
+	"quest.021EEE1F9AEF8D9B.title": "Licht in jedem Fenster"
+	"quest.0255ED41E4A15D5B.quest_desc": [
+		"80 Einwohner. Ab hier holt die Schmelzhütte die Hälfte mehr aus rohem Erz, und ein Fach fasst über 16.000 Stück."
+	]
+	"quest.0255ED41E4A15D5B.title": "Eine richtige Stadt"
+	"quest.02B1D5D0B60E9ED1.quest_desc": [
+		"Vierte Stufe, bis zu 290.000 FE pro Tick. Ein großes Loch frisst einen guten Teil davon."
+	]
+	"quest.02B1D5D0B60E9ED1.title": "Eine Viertelmillion"
+	"quest.02DB1DE1622385AB.quest_desc": [
+		"Hitze und Druck bestimmen, &bwas&r wächst. Der Knopf &bKarte&r im Anker zeigt alle Erze. Ein Klick auf eines stellt beide Regler passend ein."
+		"Für Kupfer: Hitze um 25, Druck um 14. Über 10 braucht der Anker Brennstoff, also Kohle in den Brennstoffplatz."
+		"Schon gewachsene Blöcke ändern sich nicht. Bau sie ab, dann kommt Neues."
+	]
+	"quest.02DB1DE1622385AB.title": "Jetzt wird es warm"
+	"quest.02F782AB5880CF2B.quest_desc": [
+		"Kristall und Glut ergeben Ender, Lohen und Diamant ergeben Ur. In Urfrüchten steckt antiker Schrott."
+	]
+	"quest.02F782AB5880CF2B.title": "Ender und Ur"
+	"quest.0305BE1E03B04EA1.quest_desc": [
+		"Antiker Schrott steckt ab Stufe 4 in jedem Rohstoff-Weg. Endinseln bringen Enderperlen, Chorusfrüchte und Shulkerschalen."
+	]
+	"quest.0305BE1E03B04EA1.title": "Bis ans Ende"
+	"quest.038971045B40642B.quest_desc": [
+		"Klick den Albtraum an und schlag die Schatten zurück, die er wirft. Jeder Treffer zählt gleich, auch mit leerer Hand."
+		"Ist er erschöpft, löst ein Linksklick ihn in Traumsplitter auf. Ein Rechtsklick zähmt ihn."
+	]
+	"quest.038971045B40642B.title": "Gar nicht so schlimm"
+	"quest.039E190A02DE26E5.quest_desc": [
+		"Fünf Relikte, eines aus jeder Epoche ab der Eiszeit, dazu Zeitsplitter. Du wirst also noch einmal überall vorbeischauen."
+	]
+	"quest.039E190A02DE26E5.title": "Der Wendezünder"
+	"quest.039E93CDFCA26F8D.quest_desc": [
+		"Ziel mit der Harpune auf eine treibende Insel und klick rechts. Oder such dir im Menü der Winde unter &bHimmel&r eine aus."
+		"Nach etwa 40 Sekunden legt sie an."
+	]
+	"quest.039E93CDFCA26F8D.title": "Zielwasser"
+	"quest.03C929CFF484514D.quest_desc": [
+		"Zwei Urschuppen machen die letzte Kette. Unten warten Weltenschildkröte, Urdrache und Urnautilus."
+		"Nur sie tragen zwei Metalle, die es sonst nirgends gibt."
+	]
+	"quest.03C929CFF484514D.title": "Die Urtiefe"
+	"quest.03D0823053D361ED.quest_desc": [
+		"Turbine Mk2 verträgt 10.000 FE pro Tick. Steht im Menü, dass die Turbinen zu schwach sind, ist es so weit."
+	]
+	"quest.03D0823053D361ED.title": "Größere Turbinen"
+	"quest.04155359FF27D3F1.quest_desc": [
+		"Normale Zellen sind bei 63 Sorten voll. Diese hier fragt nur nach der Menge, ideal für Werkzeug und Krimskrams."
+	]
+	"quest.04155359FF27D3F1.title": "Eine Zelle für tausend Sorten"
+	"quest.041B152C4A6A8FAD.quest_desc": [
+		"Hitze zuerst, dann Druck. Es muss nicht genau stimmen, näher ist nur besser."
+		"&bKupfer&r 25 / 14, &bZinn&r 20 / 32, &bEisen&r 35 / 26, &bGold&r 60 / 34, &bRedstone&r 60 / 50, &bLapis&r 8 / 58"
+		"&bNetherquarz&r 84 / 20. Ab Hitze 65 besteht der ganze Planet aus Netherrack. Pass auf deine Füße auf."
+	]
+	"quest.041B152C4A6A8FAD.title": "Spickzettel: Metalle"
+	"quest.04277F37989FD7DD.quest_desc": [
+		"Setz es in den Schlotkern, und der Berg darf doppelt so viele Schichten tragen."
+	]
+	"quest.04277F37989FD7DD.title": "Glutherz: Schlackenkegel"
+	"quest.04D5C5D2FE2F849D.quest_desc": [
+		"Sechs Farben laufen im Herz zusammen. So viel hat kaum jemand gesehen."
+	]
+	"quest.04D5C5D2FE2F849D.title": "Alle sechs Wege"
+	"quest.04F216D69346FCE1.quest_desc": [
+		"Der &bStecker&r kommt an deine Stromquelle, der &bPunkt&r an die Maschine. Klick einen davon an und lege ein Netz an, dann wähle es im anderen aus."
+		"Die Entfernung ist egal. So bekommt auch die Nachbarinsel Strom, ganz ohne Kabel über den Abgrund."
+	]
+	"quest.04F216D69346FCE1.title": "Strom ohne Kabel"
+	"quest.05190671D9CB71A7.quest_desc": [
+		"Neun Kerne sind ein Weltkern. Ab dieser Trommel kommen Tafelberge und Netherinseln, samt Lava."
+		"In den Ruinen stehen Wachen. Nimm ein Schwert mit und ein bisschen warmes Essen."
+	]
+	"quest.05190671D9CB71A7.title": "Heiße Ware"
+	"quest.052D7A2E23EFD557.quest_desc": [
+		"Dein Planet ist weg. Im Anker liegt die Beute aus 20.000 Erzen, dazu vier Sternenreste."
+		"Der Kern hat überlebt und wächst ab jetzt für immer 25 % schneller."
+	]
+	"quest.052D7A2E23EFD557.title": "Supernova"
+	"quest.0533C4019A1CE15D.quest_desc": [
+		"Der Netherstern gehört ins letzte Glutherz. 26 Schichten hoch, und nachts brauchst du keine Fackeln mehr."
+	]
+	"quest.0533C4019A1CE15D.title": "Die Weltenschmelze"
+	"quest.05368FA7750C58C9.quest_desc": [
+		"Klick mit Rüstung, Waffe oder Schild auf das Tor, und er zieht sie an. Es zählen die echten Werte, auch Verzauberungen."
+		"Zerbrechen kann ihm nichts. Ist etwas ganz abgenutzt, wirkt es nur nicht mehr, bis du es reparierst."
+	]
+	"quest.05368FA7750C58C9.title": "Der trägt das jetzt"
+	"quest.055EDEF54A8ABDFB.quest_desc": [
+		"Sternenplatten sind 120-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick."
+	]
+	"quest.055EDEF54A8ABDFB.title": "Eine Schale aus Sternen"
+	"quest.0598B9ED1312802D.quest_desc": [
+		"Schaff das Sonnensystem mit Leviathan-Angeln und Klangkraftwerk."
+	]
+	"quest.0598B9ED1312802D.title": "Leviathan-Angeln + Klangkraftwerk"
+	"quest.05D0E61535C98A71.quest_desc": [
+		"Redstone lockt Rot, Setzlinge Grün, Quarz Weiß. Auch die Früchte vom Weltenbaum funktionieren, und zwar besser."
+	]
+	"quest.05D0E61535C98A71.title": "Köder"
+	"quest.05F7EE0BB26C07DF.quest_desc": [
+		"Lade das Terminal im Lader auf und verbinde es im Zugangspunkt. Dann hast du dein Lager immer dabei."
+	]
+	"quest.05F7EE0BB26C07DF.title": "Lager für unterwegs"
+	"quest.06153A4AD65FDDE7.quest_desc": [
+		"Leg Stämme, Bruchstein, Eisen und Redstone ins Lager und bestell unter &bAufträge&r Kolben."
+		"Bretter, Stöcke und alles dazwischen bauen die Leute von selbst."
+	]
+	"quest.06153A4AD65FDDE7.title": "Der erste Auftrag"
+	"quest.062AF718DE3AFB0F.quest_desc": [
+		"Drei Stämme, ein Stock, eine Truhe, Holzkohle und drei Bruchstein ergeben den Kettenkran."
+		"Stell ihn an die Inselkante und schau dabei nach draußen. Der Ausleger muss über der &bLeere&r hängen."
+	]
+	"quest.062AF718DE3AFB0F.title": "Ein Haken in die Leere"
+	"quest.0670D8CE24A5299F.quest_desc": [
+		"Nachts kommen Zombies. Ihr verrottetes Fleisch wird im &bRäucherofen&r oder über dem &bLagerfeuer&r zu Leder."
+	]
+	"quest.0670D8CE24A5299F.title": "Leder ohne Kuh"
+	"quest.0675114D55524419.quest_desc": [
+		"Wähl im Menü des Sockels neun Rohstoffe. Ein ME-Speicherbus sieht sie dann in unendlicher Menge, Strom gibt es ohne Ende dazu."
+	]
+	"quest.0675114D55524419.title": "Ohne Ende"
+	"quest.06B506F15B14D83F.quest_desc": [
+		"Zwei Beschleuniger ergeben immer den nächstgrößeren. So passt ein ganzer Rechner in wenige Blöcke."
+	]
+	"quest.06B506F15B14D83F.title": "Rechnen im Akkord"
+	"quest.07BB049FC4B57287.quest_desc": [
+		"Aus der leeren Rune werden sieben andere, zum Beispiel für Tempo, Glück oder Schutz."
+		"Der erste Platz ist gleich frei, weitere gibt es auf Stufe 10, 25 und 50."
+	]
+	"quest.07BB049FC4B57287.title": "Zeichen auf Stein"
+	"quest.08009B02316D2BF1.quest_desc": [
+		"Verschiedene Klänge bringen je 20 % Bonus. Haben zwei Takte hintereinander einen Ton gemeinsam, kommen bis zu 50 % dazu."
+		"Ein Klang mit fünf Tönen braucht auch fünf Kristalle."
+	]
+	"quest.08009B02316D2BF1.title": "Was ein gutes Lied ausmacht"
+	"quest.086B9B12E4AAF6A7.quest_desc": [
+		"25 % mehr Erz pro Fang, und acht davon passen in den Kran."
+	]
+	"quest.086B9B12E4AAF6A7.title": "Widerhaken"
+	"quest.08D225781C53B71D.quest_desc": [
+		"Beide gibt es erst nach dem großen Knall am Ende deines Rohstoff-Wegs. Für die Legierung reicht je ein Barren."
+	]
+	"quest.08D225781C53B71D.title": "Vibranium und Unobtainium"
+	"quest.0919BB3709488069.quest_desc": [
+		"Hundert Schimmer ergeben einen Spiegelsplitter. Er steckt in fast allem, was den Spiegel besser macht."
+	]
+	"quest.0919BB3709488069.title": "Schimmer zum Anfassen"
+	"quest.0921FE28E1C47965.quest_desc": [
+		"Maschinen stehen still, wenn du zu weit weg bist. Drück &bM&r für die Karte, dann &bC&r für die Chunks."
+		"Zieh mit der linken Maustaste über deine Insel, dann gehört sie dir. Zieh mit &bUmschalt&r noch einmal darüber, dann läuft sie immer. 100 Chunks sind frei."
+	]
+	"quest.0921FE28E1C47965.title": "Hier läuft es weiter"
+	"quest.0929C51341834A7F.quest_desc": [
+		"Leg das Material in eine Kiste und klick sie schleichend mit dem Bauplan an. Ein Rechtsklick hält die Vorschau fest, der nächste baut."
+		"Fehlt etwas, wartet die Baustelle auf dich. &cAlles im Weg außer Kisten und Maschinen wird ersetzt&r, also halt Abstand."
+	]
+	"quest.0929C51341834A7F.title": "Die erste Halle"
+	"quest.0932484D6E9944ED.quest_desc": [
+		"Weich, selten und für jede bessere Schaltung nötig."
+	]
+	"quest.0932484D6E9944ED.title": "Glänzt schön"
+	"quest.09417CA7CFC2998B.quest_desc": [
+		"Eine Karte auf &bEntnehmen&r in den Knoten an der Kiste, eine auf &bEinlagern&r in den anderen. Schon wandert das Erz."
+	]
+	"quest.09417CA7CFC2998B.title": "Was wohin"
+	"quest.0A15FDE6455FDD2F.quest_desc": [
+		"In der Kristallmontage entsteht aus Enderaugen, Entro und einer Siliziumpresse die Presse für den Parallelprozessor."
+		"Alle Geräte von Extended AE brauchen ihn."
+	]
+	"quest.0A15FDE6455FDD2F.title": "Die nächste Presse"
+	"quest.0A43496F825C1D1D.quest_desc": [
+		"Der Pylon gibt dir Trankwirkungen, egal wie weit du weg bist. Welche, das sagt ihm der Filter."
+	]
+	"quest.0A43496F825C1D1D.title": "Eine Säule voller Wirkung"
+	"quest.0A4D661AD6F71643.quest_desc": [
+		"Stein, Kupfer und Eisen im Feld &bFlickzeug&r heilen den Golem. Mit Diamanten repariert er auch Diamantrüstung."
+		"Rohre füllen das Flickzeug von oben ein."
+	]
+	"quest.0A4D661AD6F71643.title": "Pflaster aus Stein"
+	"quest.0A8DE16E9BCDCAA9.quest_desc": [
+		"Ab Größe 4 ist der Baum innen hohl. Eine Wendeltreppe führt hinauf, an jedem Ast wartet ein Balkon."
+	]
+	"quest.0A8DE16E9BCDCAA9.title": "Der Stamm geht auf"
+	"quest.0AB5DAD755C8E2BF.quest_desc": [
+		"{image:himmelszucht:textures/bild/klang.png width:192 height:108 align:center}"
+		""
+		"Kristalle rund um ein &bKlangherz&r spielen dein Lied. Je besser die Töne zusammenpassen, desto mehr Strom kommt heraus."
+		"Kein Brennstoff, kein Verbrauch, nichts geht kaputt. Dafür brauchst du ein gutes Ohr oder ein wenig Neugier."
+		"Der leise Weg: Klänge entdecken, Lieder schreiben, wachsen lassen."
+	]
+	"quest.0AB5DAD755C8E2BF.quest_subtitle": "Schreib ein Lied, und Kristalle machen daraus Strom"
+	"quest.0AB5DAD755C8E2BF.title": "Klangkraftwerk"
+	"quest.0AB95E2F1487C82B.quest_desc": [
+		"Er braucht einen Eimer Lava. Nimm nicht die aus der Bruchstein-Maschine, auch wenn sie nah ist."
+	]
+	"quest.0AB95E2F1487C82B.title": "Frisch getoastet"
+	"quest.0AD151FF642FD1E3.quest_desc": [
+		"2.048 Stück will das Herz haben, das sind gut fünf Millionen Masse. Komprimierter Bruchstein zählt vielfach."
+	]
+	"quest.0AD151FF642FD1E3.title": "Dunkelheit des Lochs"
+	"quest.0AD44C5ABCC872C3.quest_desc": [
+		"Applied Mekanistics legt Sauerstoff, Chlor und alles andere aus Mekanism in dein ME-Netz. Schluss mit Tankreihen."
+	]
+	"quest.0AD44C5ABCC872C3.title": "Gase im Netz"
+	"quest.0B17E1DB4B0B95B5.quest_desc": [
+		"Mit der Eisenspitzhacke kommst du an Redstone, Gold und Diamant heran."
+		"Mit zwei Eimern Wasser baust du dir überall eine endlose Quelle."
+	]
+	"quest.0B17E1DB4B0B95B5.title": "Ein Eimer und eine Spitzhacke"
+	"quest.0B2603D300D9E1F5.quest_desc": [
+		"Setz die Sirene auf Prismarin, dann entsteht ein Schrein. Er angelt für dich und mag Gesellschaft: Fische, Korallen, Pflanzen."
+	]
+	"quest.0B2603D300D9E1F5.title": "Gesang am Teich"
+	"quest.0B358CB0E38F8711.quest_desc": [
+		"256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer."
+	]
+	"quest.0B358CB0E38F8711.title": "Singularität"
+	"quest.0B4826037E06DF83.quest_desc": [
+		"Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht."
+	]
+	"quest.0B4826037E06DF83.title": "Für schlechte Zeiten"
+	"quest.0B71E3B0FF482457.quest_desc": [
+		"Himmelskristalle gibt es nur auf Himmelsinseln."
+	]
+	"quest.0B71E3B0FF482457.title": "Über den Wolken"
+	"quest.0B7983AF97E0C1F7.quest_desc": [
+		"Ein zweites Orchester nur für den Himmel. Dazu 2.048 Klangsplitter, die von selbst von deinen Kristallen fallen."
+	]
+	"quest.0B7983AF97E0C1F7.title": "Strahl des Klangs"
+	"quest.0BB12D712FE8AA7F.quest_desc": [
+		"Dein eigener Sturm darf bleiben. Bau das Herz und die Masten ein zweites Mal."
+	]
+	"quest.0BB12D712FE8AA7F.title": "Strahl des Sturms"
+	"quest.0C1AF41E3EADF935.quest_desc": [
+		"Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller."
+		"Jeder weitere Klick verdoppelt das Tempo. Unsere eigenen Mods wie Planet, Sturm oder Weltenbaum behalten ihr Tempo."
+	]
+	"quest.0C1AF41E3EADF935.title": "Zeit sparen"
+	"quest.0C5F1D8B5369DC8B.quest_desc": [
+		"Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Allthemodium."
+		"Er braucht jetzt 21 Blöcke Platz nach oben."
+	]
+	"quest.0C5F1D8B5369DC8B.title": "Der Uhrwerksrahmen"
+	"quest.0C9C8C6F0FDB815B.quest_desc": [
+		"Strom und Erz hast du im Griff. Was fehlt, sind Leute, die etwas damit anfangen können."
+		"In Kapitel 3 zieht eine kleine Stadt ein."
+	]
+	"quest.0C9C8C6F0FDB815B.title": "Ein Dorf passt noch in den Himmel"
+	"quest.0CB595F22C43D063.quest_desc": [
+		"Rohr an die Kiste, Rohr an die Maschine, fertig. Klick mit dem Schraubenschlüssel auf das Ende an der Kiste, dann zieht es Sachen heraus."
+		"Dieselben Rohre gibt es für Strom, Flüssigkeiten und Gase."
+	]
+	"quest.0CB595F22C43D063.title": "Einfach ein Rohr"
+	"quest.0D58F879B8A442E9.quest_desc": [
+		"An der Steinsäge wird aus &beinem&r Bruchstein &bein&r Kies. An der Werkbank verlierst du die Hälfte."
+	]
+	"quest.0D58F879B8A442E9.title": "Saubere Schnitte"
+	"quest.0DC56E23FFD56519.quest_desc": [
+		"Die letzte Stufe braucht eine Million Masse und hält neun Schatten. Shulker und Wither ergeben dann sogar den Enderdrachen."
+	]
+	"quest.0DC56E23FFD56519.title": "Quasar"
+	"quest.0DF45A37E7DA48B1.quest_desc": [
+		"Nur die letzte Stufe deines Rohstoff-Wegs bringt es hervor, und auch die nur selten."
+	]
+	"quest.0DF45A37E7DA48B1.title": "Allthemodium"
+	"quest.0E1E48CAA55F468F.quest_desc": [
+		"Häng den Bildschirm an die Wand und klick mit den anderen Tafeln darauf, dann wächst er."
+		"Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Gelb wird bald knapp, Rot steht still."
+	]
+	"quest.0E1E48CAA55F468F.title": "Alles im Blick"
+	"quest.0E9025CBC24CEFF7.quest_desc": [
+		"Seltene Beute fällt öfter. Das lohnt sich, sobald du Schädel von Witherskeletten sammelst."
+	]
+	"quest.0E9025CBC24CEFF7.title": "Glück für Seltenes"
+	"quest.0E9F180EAFCF58F3.quest_desc": [
+		"Goldfrucht, Quellkristall und Amethyst ergeben Splitter, vier Goldbarren im Apparat machen daraus ein Sternbunkel."
+		"Es trägt Sachen von Kiste zu Kiste und freut sich dabei."
+	]
+	"quest.0E9F180EAFCF58F3.title": "Ein kleiner Helfer"
+	"quest.0EB034E2A5B870BD.quest_desc": [
+		"Setz einen Rahmenblock und klick mit einem anderen Block darauf: Er sieht dann so aus."
+		"Das geht auch mit Treppen, Schrägen und vielen anderen Formen."
+	]
+	"quest.0EB034E2A5B870BD.title": "Verkleidete Blöcke"
+	"quest.0EEE7C41EBFD1AAD.quest_desc": [
+		"Bringt Eis, Lapis, Diamanten und Schätze aus dem Meer. Deine Laser werden mit jeder Stufe schneller."
+	]
+	"quest.0EEE7C41EBFD1AAD.title": "Der Eismond"
+	"quest.0F0494AAED178A6D.quest_desc": [
+		"Ein Viertel schneller wachsen, ein Fünftel schneller reifen. Acht Stück passen hinein."
+	]
+	"quest.0F0494AAED178A6D.title": "Schneller wachsen"
+	"quest.0F1D62CE5B117FAD.quest_desc": [
+		"Diese Zelle speichert Strom statt Gegenstände. Sie passt in jedes Laufwerk, und größere gibt es auch."
+	]
+	"quest.0F1D62CE5B117FAD.title": "Strom auf Festplatte"
+	"quest.0F1F54E56C45ADDB.quest_desc": [
+		"Kreist zum ersten Mal ein Planet um deine Sonne, bekommst du eine Trophäe. Sie zeigt, mit welchem Rohstoff-Weg und welchem Strom-Weg du es geschafft hast."
+		"Hast du bis dahin mehrere Wege ganz zu Ende gebracht, zählt jede Kombination daraus."
+		"&bDeine Trophäen kommen mit in jede neue Welt.&r Sie liegen dort gleich am Anfang hier im Buch."
+	]
+	"quest.0F1F54E56C45ADDB.title": "Eine Halle für deine Siege"
+	"quest.0F6B772CE1F35441.quest_desc": [
+		"Leg etwas in den Schichtplatz, bevor er ausbricht. Leer wird es Schlacke."
+		"&bRedstone&r 20 % mehr Dampf, &bQuarz&r 20 % mehr Wucht, &bObsidian&r 18 % mehr Hitze, &bGold&r spart Futter."
+		"Ist der Berg ausgewachsen, tauscht &bUmschichten&r die schwächsten Schichten aus."
+	]
+	"quest.0F6B772CE1F35441.title": "Woraus baust du deinen Berg?"
+	"quest.0F6CD09748D81867.quest_desc": [
+		"Staub in allen sechs Farben, Amethyst und ein Diamantblock. Ein Klick auf den Webstuhl macht deinen Himmel für immer 10 % stärker."
+		"Eins davon brauchst du ganz am Ende noch einmal."
+	]
+	"quest.0F6CD09748D81867.title": "Sechs Farben in einem Stein"
+	"quest.0F8262EB625CFE3B.quest_desc": [
+		"Stern und Ur, die letzte Kreuzung. In den Früchten steckt Allthemodium."
+	]
+	"quest.0F8262EB625CFE3B.title": "Morgenrot"
+	"quest.0F83693569A750F5.quest_desc": [
+		"Dafür brauchst du Enderaugen. Zwei hast du gerade bekommen, zusammen reichen sie für acht Kerne."
+	]
+	"quest.0F83693569A750F5.title": "Der Kern des Netzes"
+	"quest.0F95BC9FF53488F5.quest_desc": [
+		"Ein Rechtsklick setzt ganze Reihen und Wände, die Blöcke kommen aus deinen Taschen. Das Gerät braucht Strom."
+		"Mit dem Flux-Regler lädt es sich in deiner Hand auf."
+	]
+	"quest.0F95BC9FF53488F5.title": "Zehn Blöcke auf einmal"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"Ohne Meteoriten baust du die Pressen selbst: Himmelsstein in die Mitte, Eisen in die Ecken, dazu Silizium, Gold, Diamant oder Certusquarz."
+	]
+	"quest.0FE77A12AE184AF1.title": "Vier Pressen"
+	"quest.100163BE0C6EE77D.quest_desc": [
+		"Den ersten Rucksack gab es zur zweiten Rohstoff-Stufe. Mit dieser Grundplatte baust du Erweiterungen dafür."
+	]
+	"quest.100163BE0C6EE77D.title": "Alles auf dem Rücken"
+	"quest.100D39FD2FE57425.quest_desc": [
+		"Dein Rohstoff-Weg bringt Certusquarz ab der zweiten Stufe als ganze Blöcke. Ein Block ergibt vier Kristalle."
+	]
+	"quest.100D39FD2FE57425.title": "Kristalle für den Speicher"
+	"quest.101E0DB4F0633B97.quest_desc": [
+		"Drück auf „Zünden“ und bleib in der Nähe. Flackert eine Säule, berühre sie schnell, sonst stolpert das Herz."
+		"Wenn du es geschafft hast, brennt über deiner Insel dein eigener Stern."
+	]
+	"quest.101E0DB4F0633B97.title": "Himmelsherz"
+	"quest.1057F0F94FD7E2D9.quest_desc": [
+		"{image:himmelszucht:textures/bild/stadt.png width:192 height:108 align:center}"
+		""
+		"Oben Glas, in der Mitte ein Bett, unten ein Stahlgehäuse zwischen zwei Schaltkreisen."
+		"Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin."
+	]
+	"quest.1057F0F94FD7E2D9.title": "Stadt im Glas"
+	"quest.10A48A58952599A7.quest_desc": [
+		"LaserIO bewegt Gegenstände, Flüssigkeiten und Strom durch Laserstrahlen. Fast alles beginnt mit diesem Chip."
+		"Du brauchst Netherquarz und Gold dafür."
+	]
+	"quest.10A48A58952599A7.title": "Kleine graue Zellen"
+	"quest.11174F98FCF7841B.quest_desc": [
+		"Dieses Gerät schneidet ein Stück Welt aus und setzt es woanders wieder ein."
+	]
+	"quest.11174F98FCF7841B.title": "Umzug ohne Kisten"
+	"quest.11219B849DB3A65B.quest_desc": [
+		"Sechs glatte Steine und zwei Stämme. Setz den Generator genau dorthin, wo sonst der Bruchstein entsteht: auf einer Seite Wasser, gegenüber Lava."
+		"Er arbeitet von selbst und verbraucht nichts davon. Den Bruchstein gibt er &bnach oben&r ab: in eine Truhe, ein Rohr leert sie dann."
+		"Auch der Planeten-Anker darf obendrauf stehen. Dann füttert sich dein Planet von allein."
+	]
+	"quest.11219B849DB3A65B.title": "Stein auf Knopfdruck"
+	"quest.119F1DA9291CB4C1.quest_desc": [
+		"&bUrmeer&r: Osmium, Uran, Fluorit, Certusquarz, Himmelsstein, Diamant"
+		"&bKristallzeit&r: Amethyst, Diamant, Smaragd, Platin, Iridium, Endstein"
+		"&bAnbeginn&r: antiker Schrott, Platin, Iridium, ganz tief Allthemodium"
+	]
+	"quest.119F1DA9291CB4C1.title": "Spickzettel: Tiefe Zeiten"
+	"quest.11DD10E44E027935.quest_desc": [
+		"Dunkle Materie, ein Diamantblock, zwei Ghasttränen und das Uhrwerksherz. Danach 120.000 Masse, das geht am besten mit Metallblöcken."
+	]
+	"quest.11DD10E44E027935.title": "Riesenloch"
+	"quest.11F36718DA637857.quest_desc": [
+		"Presse oben hinein, Material in die Mitte. Aus gedrucktem Kern, Redstone und gedrucktem Silizium wird ein Prozessor."
+	]
+	"quest.11F36718DA637857.title": "Gravieren"
+	"quest.126344B9A7D76427.quest_desc": [
+		"250 Einwohner unter 9 x 9 Blöcken Glas. Nachts lohnt sich der Blick von oben."
+		"Nur eine Großstadt kann später das Uhrwerksherz bauen, das dein Schwarzes Loch bändigt."
+	]
+	"quest.126344B9A7D76427.title": "Großstadt"
+	"quest.12B1AAD262EC47C3.quest_desc": [
+		"Die erste Maschine von Mekanism. Mit Kohle macht sie aus Eisen Stahl, mit Redstone Legierung."
+	]
+	"quest.12B1AAD262EC47C3.title": "Metallinfusor"
+	"quest.12C8EC0A9A3747E5.quest_desc": [
+		"Vier Stück pro Sekunde, und mit dem Fabrik-Einsatz auf sechs Plätzen zugleich."
+	]
+	"quest.12C8EC0A9A3747E5.title": "Blinzeln verboten"
+	"quest.1308CA272BD1C6CB.quest_desc": [
+		"Der Tisch zeigt drei Werte: Eterna, Quanta und Arcana. Die Regale ringsum bestimmen sie."
+	]
+	"quest.1308CA272BD1C6CB.title": "Ein Tisch für Zauber"
+	"quest.1319466B08A8FEBF.quest_desc": [
+		"Neun Rahmen bilden ein Tor, der Teleporter kommt dazu, zwei Tore mit gleichem Namen finden sich."
+	]
+	"quest.1319466B08A8FEBF.title": "Von Insel zu Insel"
+	"quest.1337E3783CB338BB.quest_desc": [
+		"Ganz unten die Tiefe, ganz oben die Wolken. Sprich auf den Tiefeninseln lieber leise."
+	]
+	"quest.1337E3783CB338BB.title": "Die längste Kette"
+	"quest.13A3AF1E3CCA6837.quest_desc": [
+		"&bEckige&r Quests sind der Hauptweg, &brunde&r sind freiwillig, &bRauten&r sind Herausforderungen."
+		"Belohnungen holst du dir hier im Buch ab. Keine davon ersetzt eine Maschine, sie sparen dir nur Lauferei."
+		"Fällst du von der Insel, landest du wieder oben. Das kostet drei Herzen, aber nie das Leben."
+	]
+	"quest.13A3AF1E3CCA6837.title": "So liest du dieses Buch"
+	"quest.14B708061EBE6131.quest_desc": [
+		"Es passiert jedem. 40 % der Beute bleiben dir, und nach 45 Sekunden geht es weiter. Deine Insel bleibt heil."
+	]
+	"quest.14B708061EBE6131.title": "Zu lange gewartet"
+	"quest.14CDA19FBE8CE271.quest_desc": [
+		"Platten sind Wegsteine zum Drauftreten. Der Splitter, der zu einer Platte gehört, gibt der anderen das Ziel."
+	]
+	"quest.14CDA19FBE8CE271.title": "Draufstellen und weg"
+	"quest.14D2E392C86DFBBF.quest_desc": [
+		"Sechs Epochen, sechs Relikte. Stell sie in Rahmen an die Wand, du hast es dir verdient."
+	]
+	"quest.14D2E392C86DFBBF.title": "Einmal durch die Zeit"
+	"quest.14FA82FFEB203051.quest_desc": [
+		"Der Glutaal mag Fleisch und Fisch, auch verrottetes. Er bringt Netherquarz, Glowstone und Magmablöcke, ganz ohne Nether."
+	]
+	"quest.14FA82FFEB203051.title": "Heiße Ware"
+	"quest.14FE03550A542FDD.quest_desc": [
+		"Der Grabspalter liegt sehr selten auf dem Friedhof bei Nacht. Höhere Gefahrenstufen helfen beim Suchen."
+	]
+	"quest.14FE03550A542FDD.title": "Ausgegraben"
+	"quest.14FEA51FDA236BAB.quest_desc": [
+		"Das Loch liefert mehr, als eine 64k-Zelle fasst. MEGA Cells macht dort weiter, wo AE2 aufhört."
+	]
+	"quest.14FEA51FDA236BAB.title": "Eine Million Bytes"
+	"quest.153D3691AD77CBE3.quest_desc": [
+		"Besiege einen Albtraum aus drei Ängsten auf Tiefe 100. Danach schläfst du wie ein Stein."
+	]
+	"quest.153D3691AD77CBE3.title": "Am Grund der Nacht"
+	"quest.159AB7372EDDAB0D.quest_desc": [
+		"Anderswo müsstest du dafür die Wilde Chimäre besiegen. Hier wachsen Horn, Stachel und Flügel am Weltenbaum."
+	]
+	"quest.159AB7372EDDAB0D.title": "Kein Boss, versprochen"
+	"quest.15B8DEC2B1647CC3.quest_desc": [
+		"Im Menü des Liegeplatzes steht ein Knopf, der &bReiten&r heißt. Mehr muss man dazu nicht sagen."
+	]
+	"quest.15B8DEC2B1647CC3.title": "Walritt"
+	"quest.163732675499C8ED.quest_desc": [
+		"Die Erfahrung sammelt sich im Sockel. Jeder Klick auf XP gibt dir bis zu zehn Level."
+	]
+	"quest.163732675499C8ED.title": "Level zum Mitnehmen"
+	"quest.164B59A8055B90C3.quest_desc": [
+		"Noch einmal doppelte Ausbeute. Dahinter liegt die &bKristallzeit&r mit Platin, Iridium und Endstein."
+	]
+	"quest.164B59A8055B90C3.title": "Der Messingrahmen"
+	"quest.16607D6D3874E509.quest_desc": [
+		"Jeder Zwillingsspiegel macht alles noch einmal anderthalbmal so schnell. In jedem steckt ein Netherstern."
+	]
+	"quest.16607D6D3874E509.title": "Zwei Spiegel, ein Bild"
+	"quest.16624158705A1A9B.quest_desc": [
+		"Stämme brauchst du noch lange. Sammle acht gleiche Setzlinge, ein paar Bäume am Rand reichen."
+		"Hältst du beim Abbauen die Ultimine-Taste, fällt ein ganzer Baum auf einmal."
+	]
+	"quest.16624158705A1A9B.title": "Ein kleiner Wald"
+	"quest.1664A20C6161C3BB.quest_desc": [
+		"Goldblöcke und Lohenruten. Danach braucht das Loch 15.000 Masse, also häng einen Exportbus mit Bruchstein darüber."
+		"Metallblöcke zählen dreißigfach."
+	]
+	"quest.1664A20C6161C3BB.title": "Stellares Loch"
+	"quest.16B0C47C116E7F91.quest_desc": [
+		"Füttere einen Fang am Haken mit seinem Lieblingsfutter, bis er dir vertraut. Dann Rechtsklick mit einer &bRufperle&r."
+		"Nimm für den Anfang eine Art, deren Erz du ständig brauchst."
+	]
+	"quest.16B0C47C116E7F91.title": "Vertrauen"
+	"quest.16B4D5618A13D0E3.quest_desc": [
+		"Keine Lust auf Komponieren? Er schreibt auf Knopfdruck das beste Lied aus allen Klängen, die du kennst."
+	]
+	"quest.16B4D5618A13D0E3.title": "Ein Dirigent"
+	"quest.16DD5D00A5D81059.quest_desc": [
+		"Dreh die Turbinen im Menü herunter, dann staut sich der Druck. Ab 80 % kannst du selbst zünden."
+		"Jeder Ausbruch lässt den Berg um eine Schicht wachsen."
+	]
+	"quest.16DD5D00A5D81059.title": "Es rumpelt"
+	"quest.1730817C7552CC79.quest_desc": [
+		"Kristalle wachsen 30 % schneller und werfen mehr Splitter ab."
+	]
+	"quest.1730817C7552CC79.title": "Schneller groß"
+	"quest.17497100D06E1F85.quest_desc": [
+		"Sie schmilzt ohne Brennstoff, macht aber Ruß. Bau sie weit weg von den Wohnhäusern."
+	]
+	"quest.17497100D06E1F85.title": "Rauchende Schlote"
+	"quest.174D8A5C27996809.quest_desc": [
+		"Ars Énergistique lagert Quelle neben Eisen und Sauerstoff. Damit hängt auch die Magie an deinem Netz."
+	]
+	"quest.174D8A5C27996809.title": "Quelle im ME-Netz"
+	"quest.1767ADAC9C636EE1.quest_desc": [
+		"Jeder Sog zieht 25 % mehr Mobs an, bis zu acht passen hinein."
+	]
+	"quest.1767ADAC9C636EE1.title": "Mehr Sog"
+	"quest.176DCA4B5CB16339.quest_desc": [
+		"Zähme einen der drei Größten und kreuze ihn mit deinem besten Zuchttier. Danach brauchst du neue Kisten."
+	]
+	"quest.176DCA4B5CB16339.title": "Ein Riese als Haustier"
+	"quest.17B582834DB1E3C7.quest_desc": [
+		"Mehrere Laser teilen sich den Planeten auf. Achte darauf, dass das Futter hinterherkommt."
+	]
+	"quest.17B582834DB1E3C7.title": "Viermal so viel Licht"
+	"quest.1816AFDD52A7A3AF.quest_desc": [
+		"Mehr Inseln am Himmel und öfter seltene. Über lila und goldenen Inseln steht ein Lichtstrahl, die liefern ein Vielfaches."
+	]
+	"quest.1816AFDD52A7A3AF.title": "Weitblick"
+	"quest.181E18CF2763007B.quest_desc": [
+		"Leuchtschuppen, Diamanten, Obsidian und eine &bWinzlinse&r aus deiner Stadt. Damit trifft der Turm auch im Dunkeln."
+	]
+	"quest.181E18CF2763007B.title": "Harpunen mit Zielglas"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"Wirf einen geladenen Certuskristall, Redstone und Netherquarz zusammen ins Wasser."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluix"
+	"quest.18BAE78FD43E22D1.quest_desc": [
+		"65.536 Bytes. Für wenige Sorten in großen Mengen ideal, für alles andere nimm mehrere kleine Zellen."
+	]
+	"quest.18BAE78FD43E22D1.title": "Platz ohne Ende"
+	"quest.18EBDA0B5E67D1CB.quest_desc": [
+		"Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Block Quantenlegierung und ein Sternenprisma aus deinem Webstuhl."
+	]
+	"quest.18EBDA0B5E67D1CB.title": "Teil 6: Sternenlegierung"
+	"quest.1919B9EEE8F943ED.quest_desc": [
+		"Klick mit einem Stapel Bruchstein auf den Sockel. Ab 64 Stück geht das Licht aus und das Loch an."
+	]
+	"quest.1919B9EEE8F943ED.title": "Es hat Hunger"
+	"quest.193F9EC140785D31.quest_desc": [
+		"Deutlich schneller. Ersetze die alten Laser nach und nach, sie stecken im Rezept."
+	]
+	"quest.193F9EC140785D31.title": "Bohrlaser Mk2"
+	"quest.1966B4BBB768F7C3.quest_desc": [
+		"Zwei Endertruhen mit den gleichen drei Farben teilen sich den Inhalt, auch zwischen zwei Welten."
+		"Färbe die drei Felder auf dem Deckel mit Farbstoff."
+	]
+	"quest.1966B4BBB768F7C3.title": "Überall dieselbe Kiste"
+	"quest.19761906D85C68E5.quest_desc": [
+		"Jeder Teddybär im Traumfänger gibt dir einen Mut mehr. Drei passen hinein."
+		"Die Splitter kommen aus Hunger und Stille. Das weckst du mit verrottetem Fleisch und weißer Wolle."
+	]
+	"quest.19761906D85C68E5.title": "Halt mich fest"
+	"quest.198727BDB9603AF3.quest_desc": [
+		"Der Riss wird größer und bringt doppelt so viel. Ab jetzt liegen &bDiamant, Osmium und Uran&r in der Tiefe."
+	]
+	"quest.198727BDB9603AF3.title": "Der Steinrahmen"
+	"quest.19EED401216D2003.quest_desc": [
+		"Schneller, mehr Schimmer, weniger Strom. Mit einem Punkt von Flux Networks am Kern läuft alles viermal so schnell."
+	]
+	"quest.19EED401216D2003.title": "Tempo, Glanz und Sparsamkeit"
+	"quest.1A162992B32A8E51.quest_desc": [
+		"Eine Insel, ein Baum, ein Teich und eine alte Kiste. Sonst nur Himmel."
+		"Fang mit dem Baum an und nimm acht Stämme. Fallen beim Verschwinden der Blätter Setzlinge, heb sie auf."
+		"In der Kiste liegen auch zwei. Sie sind der Anfang von allem, was hier je wachsen wird."
+		"&bEin Trick:&r Duck dich ein paarmal neben einem Setzling, dann wächst er viel schneller."
+	]
+	"quest.1A162992B32A8E51.title": "Allein im Nichts"
+	"quest.1A3DE265E2221471.quest_desc": [
+		"Ein ganzer Stapel Diamanten, und du hast keinen einzigen davon selbst geschlagen."
+	]
+	"quest.1A3DE265E2221471.title": "Viel Erz, wenig Arbeit"
+	"quest.1AD7C318B1A0A7D3.quest_desc": [
+		"Unter dem Teich liegt etwas davon, der Rest kommt von deinem Rohstoff-Weg."
+	]
+	"quest.1AD7C318B1A0A7D3.title": "Weich und grau"
+	"quest.1ADD0A4C1E4815D3.quest_desc": [
+		"Enderperlen, Amethyst und ein Smaragd. Der Stein bringt dich zu jedem Wegstein, den du schon besucht hast."
+	]
+	"quest.1ADD0A4C1E4815D3.title": "Ein Stein mit Fernweh"
+	"quest.1B18944743CA593F.quest_desc": [
+		"Das Urmeer ist doppelt so unruhig wie die Grünzeit. Ohne bessere Pfeiler wird es dort schnell eng."
+	]
+	"quest.1B18944743CA593F.title": "Stärkere Pfeiler"
+	"quest.1B5C81CD579E8933.quest_desc": [
+		"Trink den Flugtrank und klick mit dem Filter in der Hand. Er saugt die Wirkung auf, zwei der langen Flaschen machen ihn voll."
+		"Dann ab in den Pylon damit. Zweimal springen, und du fliegst wie im Kreativmodus."
+	]
+	"quest.1B5C81CD579E8933.title": "Fliegen ohne Ende"
+	"quest.1BD62F128C4C965F.quest_desc": [
+		"Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut."
+	]
+	"quest.1BD62F128C4C965F.title": "Teil 3: Meisterwerk der Stadt"
+	"quest.1C0FDDBFE3077035.quest_desc": [
+		"Über Vibranium führt der Weg zum letzten Ofen. Ein ganzer Stapel in einem einzigen Tick."
+	]
+	"quest.1C0FDDBFE3077035.title": "Heißer geht es nicht"
+	"quest.1C38B1DA08EA1D7D.quest_desc": [
+		"In dieser Tiefe hört man nichts mehr. Hier tragen sie Platin, Iridium und Endstein."
+	]
+	"quest.1C38B1DA08EA1D7D.title": "Kette Stufe 3: Stille"
+	"quest.1C405E545E46F3B7.quest_desc": [
+		"Vier Blöcke und vier Barren Allthemodium um einen Netheritofen. Er schmilzt immer sechzehn Stück gleichzeitig."
+	]
+	"quest.1C405E545E46F3B7.title": "Sechzehn auf einen Schlag"
+	"quest.1C539B38E443805F.quest_desc": [
+		"Jede weitere bringt 10.000 Erze mehr und wieder vier Sternenreste. Bis zur achten wird der Kern schneller."
+	]
+	"quest.1C539B38E443805F.title": "Noch einmal"
+	"quest.1CF3BD28C312E333.quest_desc": [
+		"Unter dir die Insel, über dir nur noch Sterne. Von hier oben sehen sie nah aus, fast wie etwas, das man selbst anzünden könnte."
+	]
+	"quest.1CF3BD28C312E333.title": "Bis zur Krone"
+	"quest.1D282F10C63CE561.quest_desc": [
+		"Mehr Reichweite, mehr Maschinen und achtmal so schnell. Leg den Rahmen in den Kern."
+	]
+	"quest.1D282F10C63CE561.title": "Klarer Spiegel"
+	"quest.1D28574F5B6956B3.quest_desc": [
+		"Stell eine &bWerkbank&r höchstens acht Blöcke neben den Kern. Unten zerlegt sie dann, was du in den Kern legst."
+		"Sechs von zehn Zutaten kommen zurück, der Rest wird zu Schimmer."
+	]
+	"quest.1D28574F5B6956B3.title": "Rückwärts gebaut"
+	"quest.1D5BD5059DA9BFCF.quest_desc": [
+		"Der Kern steht unten, der Apparat darauf, acht Sockel ringsum. Hier entstehen Amulette, Helfer und vieles mehr."
+	]
+	"quest.1D5BD5059DA9BFCF.title": "Der Verzauberungsapparat"
+	"quest.1D7D616533EF26E9.quest_desc": [
+		"Der Magnet zieht herumliegende Sachen zu dir. Ein Rechtsklick schaltet ihn an und aus."
+	]
+	"quest.1D7D616533EF26E9.title": "Komm her"
+	"quest.1DACAD2FC3C48725.quest_desc": [
+		"Schaff das Sonnensystem mit Zeitriss-Mine und Klangkraftwerk."
+	]
+	"quest.1DACAD2FC3C48725.title": "Zeitriss-Mine + Klangkraftwerk"
+	"quest.1DD3D485C5EDF561.quest_desc": [
+		"Turbinen auf 100 % geben ruhigen Strom, aber der Berg bleibt klein. Auf 0 % kommt alle paar Minuten ein Ausbruch,"
+		"und der bringt ein Viertel mehr, wenn du alle Bomben fängst. Am Anfang lohnt sich der Knall."
+	]
+	"quest.1DD3D485C5EDF561.title": "Dampf oder Knall"
+	"quest.1E34FB3B473BBA4F.quest_desc": [
+		"{image:himmelszucht:textures/bild/spiegel.png width:192 height:108 align:center}"
+		""
+		"Setz den Kern auf deine Insel. Nach ein paar Sekunden hängt sie noch einmal darunter, auf dem Kopf und in Gegenfarben."
+		"Fällst du hinunter, wirft dich der Spiegel zurück. Mit Schleichen fällst du durch."
+	]
+	"quest.1E34FB3B473BBA4F.title": "Kopfüber"
+	"quest.1E47888CF47ACF51.quest_desc": [
+		"Ein Kreis mit einem Schweif. Ziel mit dem Stab ins Leere, und dort steht neues Land."
+	]
+	"quest.1E47888CF47ACF51.title": "Eine Insel aus dem Nichts"
+	"quest.1EDAC42E73E5B4A1.quest_desc": [
+		"Aufwertung in die Hand, schleichen, auf das Fass klicken. Fertig ist ein Fass mit mehr Platz."
+	]
+	"quest.1EDAC42E73E5B4A1.title": "Aufgerüstet"
+	"quest.1EF20647D8007EAB.quest_desc": [
+		"Jeder Klang ist eine &bFigur&r auf dem Rad. Gedreht bleibt sie derselbe Klang."
+		"Das Rad sagt dir, wenn nur ein Ton danebenliegt. Und jeder neue Klang bringt für immer 4 % mehr Strom, auch wenn du ihn nie wieder spielst."
+	]
+	"quest.1EF20647D8007EAB.title": "Figuren auf dem Rad"
+	"quest.1F3FE54C6163BF09.quest_desc": [
+		"Dieser Stab geht nie kaputt und setzt bis zu 1.024 Blöcke auf einmal. Halt genug Material bereit."
+	]
+	"quest.1F3FE54C6163BF09.title": "Tausend Blöcke, ein Klick"
+	"quest.1F9851DC799647EF.quest_desc": [
+		"Aus diesem Gehäuse entstehen alle größeren Maschinen."
+	]
+	"quest.1F9851DC799647EF.title": "Stahlgehäuse"
+	"quest.1FAEBE52E572AC99.quest_desc": [
+		"Fang einen Zombie, ein Skelett oder eine Spinne und klick den Schatten in den Sockel."
+		"Der Sockel braucht jetzt Strom, am Anfang reichen 5 FE pro Tick aus einem Flux-Punkt."
+	]
+	"quest.1FAEBE52E572AC99.title": "Der erste Schatten"
+	"quest.2033204DD6FEE5FB.quest_desc": [
+		"Eine Zelle, die nie leer wird. Mit einem Exportbus versorgt sie alles, was bei dir Stein frisst."
+	]
+	"quest.2033204DD6FEE5FB.title": "Unendlich Bruchstein"
+	"quest.207096AC0915F783.quest_desc": [
+		"Die letzte Ausbaustufe der Stadt im Glas. Stell sie dorthin, wo du nachts am liebsten sitzt."
+	]
+	"quest.207096AC0915F783.title": "Metropole"
+	"quest.20C1D7D230D1FAE3.quest_desc": [
+		"Extended AE macht die Bausteine größer. Dieser Verteiler fasst viermal so viele Muster wie der normale."
+	]
+	"quest.20C1D7D230D1FAE3.title": "36 Muster auf einmal"
+	"quest.217874FB0A963F5B.quest_desc": [
+		"Lass den Planeten ganz auswachsen und stell Hitze und Druck auf mindestens 95. Sammle 1,5 Mio. FE im Anker."
+		"Dann kommt der Zünder in den mittleren Einzelplatz. Er wartet nicht auf dich."
+	]
+	"quest.217874FB0A963F5B.title": "Der Zünder"
+	"quest.2187CA0D5AA91A8F.quest_desc": [
+		"Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei."
+	]
+	"quest.2187CA0D5AA91A8F.title": "Teil 5: Kronenfrucht"
+	"quest.2192B9F51C639DC3.quest_desc": [
+		"Für den Trank der Regeneration brauchst du eine Ghastträne. Die liefert das Schwarze Loch aus Kapitel 4."
+		"Höllenregale heben die Verzauberungen weit über das, was normale Regale schaffen."
+	]
+	"quest.2192B9F51C639DC3.title": "Heiße Bücher"
+	"quest.219D37FB56D682E5.quest_desc": [
+		"Unter einem &bOfen&r läuft das Feuer rückwärts: Aus Stein wird Bruchstein, aus Glas wieder Sand."
+	]
+	"quest.219D37FB56D682E5.title": "Glas zu Sand"
+	"quest.21BCFD913AD4718F.quest_desc": [
+		"Was du an Kompost und Wasser in den Korb leitest, gibt er an den Baum weiter. Laub vom Moosmond hast du genug."
+	]
+	"quest.21BCFD913AD4718F.title": "Der Baum isst mit"
+	"quest.21F51D2A1FA2E591.quest_desc": [
+		"Jeder neue Körper macht ihn um 30 % stärker. Klick damit auf das Tor."
+		"In die Höhlen gibst du ihm eine Fackel oder Laterne mit, im Dunkeln tun die Treffer sonst viel mehr weh."
+	]
+	"quest.21F51D2A1FA2E591.title": "Härter als Eisen"
+	"quest.222B547B4B5E4D27.quest_desc": [
+		"Mit dem Schrumpfgerät passt du in einen Block hinein, in dem ein ganzer Raum steckt."
+	]
+	"quest.222B547B4B5E4D27.title": "Klein genug für die Tür"
+	"quest.226CA36A11303733.quest_desc": [
+		"Speichert Strom und nimmt den Inhalt mit, wenn du ihn abbaust."
+	]
+	"quest.226CA36A11303733.title": "Energiewürfel"
+	"quest.22B1500891E4A13D.quest_desc": [
+		"Einer setzt Blöcke, einer baut sie ab. Der Brecher holt dir auch den Bruchstein aus der Wasser-Lava-Maschine."
+	]
+	"quest.22B1500891E4A13D.title": "Setzen und Brechen"
+	"quest.22F595CB9BAA2141.quest_desc": [
+		"Klick damit auf den Webstuhl, dann nimmst du deine Sternbilder überallhin mit. Schleichen und Mausrad wechseln den Zauber."
+	]
+	"quest.22F595CB9BAA2141.title": "Der Sternenstab"
+	"quest.22F6FAB6110116C7.quest_desc": [
+		"{image:himmelszucht:textures/bild/sturm.png width:192 height:108 align:center}"
+		""
+		"Aus einem Kessel steigt eine Wolke, und mit Wasser, Wärme und Staub wird daraus ein Sturm. &bBlitzmasten&r fangen seinen Strom."
+		"Zu wenig Masten, und die Blitze schlagen auf deiner Insel ein. Blöcke gehen dabei nicht kaputt, du vielleicht schon."
+		"Der laute Weg: füttern, aufrüsten, in Deckung gehen."
+	]
+	"quest.22F6FAB6110116C7.quest_subtitle": "Züchte ein Gewitter und fang seine Blitze"
+	"quest.22F6FAB6110116C7.title": "Sturmzucht"
+	"quest.231A60BD91F17253.quest_desc": [
+		"Setz den gezähmten Albtraum auf ein Kuschelkissen, am besten auf einer Kiste. Er arbeitet sofort."
+		"Was er kann, hängt von seiner Angst ab: Hunger erntet Felder, Feuer heizt Öfen, Dunkelheit hält Monster fern."
+	]
+	"quest.231A60BD91F17253.title": "Kuscheltier"
+	"quest.231B7B05A8118C5B.quest_desc": [
+		"Gold und Glut ergeben Lohen, Frost und Kristall ergeben Diamant."
+	]
+	"quest.231B7B05A8118C5B.title": "Feuer und Edelstein"
+	"quest.232A72B7B4CFEC5D.quest_desc": [
+		"Gegenstände, Strom, Flüssigkeiten und Gase laufen hier durch dieselbe Leitung. Das spart eine Menge Platz."
+	]
+	"quest.232A72B7B4CFEC5D.title": "Ein Rohr für alles"
+	"quest.23C5E5E0B11FE1DD.quest_desc": [
+		"Bau dir Gerüste oder eine Treppe nach oben und nimm die Spitzhacke mit."
+		"Bei Hitze 10 und Druck 10 steckt vor allem Kohle in der Kruste."
+	]
+	"quest.23C5E5E0B11FE1DD.title": "Der Planet trägt Früchte"
+	"quest.23DCB00AE1C2A3B5.quest_desc": [
+		"Leg Eisenblöcke an den Glibber. Mit der Zeit werden sie zu Ferricore-Erz."
+	]
+	"quest.23DCB00AE1C2A3B5.title": "Eisen, aber anders"
+	"quest.23F3795A674526CD.quest_desc": [
+		"Jetzt treiben Ozeane, Kristallinseln und Dörfer vorbei. Eine Ozeaninsel liefert nebenbei endlos Wasser."
+	]
+	"quest.23F3795A674526CD.title": "Meer und Kristall"
+	"quest.2494560D81287BD9.quest_desc": [
+		"Er verwandelt Blöcke, die direkt neben ihm liegen. Am Anfang schläft er: Weck ihn mit einem Rechtsklick und etwas Futter auf, JEI zeigt dir, was er mag."
+	]
+	"quest.2494560D81287BD9.title": "Lebendiger Glibber"
+	"quest.249739FADC813E35.quest_desc": [
+		"Ab jetzt brennt dein Ofen ohne Holz."
+	]
+	"quest.249739FADC813E35.title": "Schwarz und nützlich"
+	"quest.24C51BF1007E4731.quest_desc": [
+		"Ein Markt bringt Smaragde ein. Haben zwei Städte einen Markt, tauschen sie fehlendes Material untereinander."
+	]
+	"quest.24C51BF1007E4731.title": "Markttag"
+	"quest.24FAC3B772FF382B.quest_desc": [
+		"Eine Werkbank, ein Stock, fertig. Rechtsklick öffnet die Werkbank, egal wo du stehst."
+		"Liegt sie irgendwo im Inventar, reicht die Taste &bI&r."
+	]
+	"quest.24FAC3B772FF382B.title": "Werkbank für unterwegs"
+	"quest.2511747911044F77.quest_desc": [
+		"Glas, Kupfer, ein Eisenbarren und Bruchstein. Such dir einen schönen Platz dafür, hier wirst du oft vorbeikommen."
+	]
+	"quest.2511747911044F77.title": "Ein Herz aus Glas"
+	"quest.25155F7EECE4E0AB.quest_desc": [
+		"Kisten und Fässer von Sophisticated Storage lassen sich später aufrüsten, ohne sie auszuräumen."
+	]
+	"quest.25155F7EECE4E0AB.title": "Große Fässer"
+	"quest.257F1B990C017823.quest_desc": [
+		"Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier dichte Energiezellen."
+	]
+	"quest.257F1B990C017823.title": "Teil 2: Ewiger Funke"
+	"quest.25B147A0CC3A0735.quest_desc": [
+		"Fünf Anlagen laufen, und keine will etwas von dir. Lehn dich kurz zurück."
+	]
+	"quest.25B147A0CC3A0735.title": "Nichts zu tun"
+	"quest.2608F12C37D84E51.quest_desc": [
+		"&bKette Stufe 2&r reicht in den Kristallstrom. Dort warten Diamant, Osmium, Uran und Certusquarz."
+		"Die Fänge dort unten verlieren außerdem &bLeuchtschuppen&r."
+	]
+	"quest.2608F12C37D84E51.title": "Eine längere Kette"
+	"quest.2631753045CAF8AF.quest_desc": [
+		"Du kannst dich nicht entscheiden, oder du spielst schon zum dritten Mal?"
+		"Nimm den &bHimmelswürfel&r in die Hand und klick rechts. Er lost dir einen Rohstoff-Weg und einen Strom-Weg aus."
+		"Ob du auf ihn hörst, ist deine Sache."
+	]
+	"quest.2631753045CAF8AF.title": "Lass den Himmel entscheiden"
+	"quest.268BAE55CD284083.quest_desc": [
+		"Dein Rohstoff-Weg arbeitet jetzt ohne dich. Stell eine Kiste daneben und schau zu, wie sie sich füllt."
+	]
+	"quest.268BAE55CD284083.title": "Nie wieder von Hand"
+	"quest.269683DBEBB92E3F.quest_desc": [
+		"Ein Fokus macht Zauber seines Elements stärker. Nimm Feuer zum Üben, die anderen drei gehen genauso."
+	]
+	"quest.269683DBEBB92E3F.title": "Vier Elemente"
+	"quest.26C55DD1EBF52ACF.quest_desc": [
+		"Am Amboss kommen Bücher auf Werkzeuge. Erfahrung in Flaschen bringt auch das Schwarze Loch."
+	]
+	"quest.26C55DD1EBF52ACF.title": "Verzauberte Bücher sammeln"
+	"quest.26C6274E9E530A2D.quest_desc": [
+		"&bBlitzableiter&r machen aus überschüssigem Strom Schimmer. Davon hast du bestimmt etwas übrig."
+	]
+	"quest.26C6274E9E530A2D.title": "Blitze zu Schimmer"
+	"quest.26EB45BC07A1823F.quest_desc": [
+		"Ein Magmablock, ein Lagerfeuer oder Lava direkt unter dem Kessel heizt kostenlos."
+		"Magmablöcke liefert dein Rohstoff-Weg schon auf der ersten Stufe. Zwei davon brauchst du später für Linsen und Heizspulen."
+	]
+	"quest.26EB45BC07A1823F.title": "Etwas Warmes darunter"
+	"quest.26EC27CCE397FEF3.quest_desc": [
+		"Ein Wassereimer auf das Herz, Kompost ins Menü. Nach gut einer halben Minute steht der kleine Baum."
+		"Wasser in der Nähe gießt von allein, ein Sturmkessel auch."
+	]
+	"quest.26EC27CCE397FEF3.title": "Gießen und warten"
+	"quest.26F9DDA26C661C93.quest_desc": [
+		"45 Blöcke in jede Richtung, und das alles in einem einzigen Block. Die Zutat dafür ist Dunkle Materie."
+	]
+	"quest.26F9DDA26C661C93.title": "Ein Palast in der Hosentasche"
+	"quest.270250E7774687AD.quest_desc": [
+		"Dritte Stufe. Platin, Iridium und Endstein kommen dazu."
+	]
+	"quest.270250E7774687AD.title": "Tiefer hinein"
+	"quest.27481D83F2075805.quest_desc": [
+		"Eine Zone tiefer schwimmen der Kupferbuckel (Pflanzen), der Glutaal (Fleisch) und die Rotglocke (Stein)."
+		"Deine erste Kette reicht dafür schon. Kupfer und Gold trägt der &bKupferbuckel&r, Redstone die &bRotglocke&r."
+	]
+	"quest.27481D83F2075805.title": "Der tiefe Himmel"
+	"quest.27DC715388D67A83.quest_desc": [
+		"Besiege einen Albtraum ab Tiefe 50. Drei Teddybären schaden dabei nicht."
+	]
+	"quest.27DC715388D67A83.title": "Tief geträumt"
+	"quest.27E35471207E2079.quest_desc": [
+		"Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte steigert den Ertrag."
+	]
+	"quest.27E35471207E2079.title": "Volle Ladung"
+	"quest.27F1688F9BBF4815.quest_desc": [
+		"Zünder in den Anker, Anbeginn wählen, mindestens &bTiefe 150&r erreichen und dann einmal absichtlich alles zusammenbrechen lassen."
+		"Du bekommst die fünffache Beute, vier &bEwige Augenblicke&r und für immer 25 % mehr."
+	]
+	"quest.27F1688F9BBF4815.title": "Zeitenwende"
+	"quest.27F19F5D5A19099F.quest_desc": [
+		"Schaff das Sonnensystem mit Leviathan-Angeln und Vulkanzucht."
+	]
+	"quest.27F19F5D5A19099F.title": "Leviathan-Angeln + Vulkanzucht"
+	"quest.281382652DFF94EF.quest_desc": [
+		"Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten zwei Metalle, die es sonst nirgends gibt."
+	]
+	"quest.281382652DFF94EF.title": "Der Kristallmond"
+	"quest.288FC51CCCECB4CD.quest_desc": [
+		"Schaff das Sonnensystem mit Mini-Planet und Vulkanzucht."
+	]
+	"quest.288FC51CCCECB4CD.title": "Mini-Planet + Vulkanzucht"
+	"quest.29407FF0D11E3C47.quest_desc": [
+		"Der letzte Turm holt dreimal so viel wie sein Vorgänger und schießt schneller. Er braucht dafür ordentlich Strom."
+	]
+	"quest.29407FF0D11E3C47.title": "Harpunenturm Mk4"
+	"quest.29438D3D8DFB7BE7.quest_desc": [
+		"Kiefern, Girlanden, Grabsteine und Kerzenschädel. Monster lassen manchmal Naschbeutel fallen."
+	]
+	"quest.29438D3D8DFB7BE7.title": "Süßes oder Saures"
+	"quest.29463522DF9059B9.quest_desc": [
+		"Jede Supernova bringt mehr Sternenreste als die davor. Nach sieben sind es genug."
+	]
+	"quest.29463522DF9059B9.title": "Strahl des Planeten"
+	"quest.2949359C5A84A513.quest_desc": [
+		"Die nimmt dir keine Maschine ab. Ein tiefer Traum aus drei Ängsten bringt sieben Perlen, zehn gute Nächte reichen."
+	]
+	"quest.2949359C5A84A513.title": "Perlen der Nacht"
+	"quest.298257D25297D977.quest_desc": [
+		"Bis hierher war er gesperrt, weil er deinen Rohstoff-Weg arbeitslos gemacht hätte. Jetzt darf er mitspielen."
+	]
+	"quest.298257D25297D977.title": "Der verbotene Laser"
+	"quest.29A3BFF648500C1B.quest_desc": [
+		"So viel Strom trinkt das Herz, bevor es brennt. Mit einem voll ausgebauten Kraftwerk dauert das über einen Tag, mit allen dreien rund neun Stunden."
+		"Ein Flux-Punkt am Sockel überträgt 50 Millionen FE pro Tick. Stell ihn zuerst auf, dann läuft das nebenher."
+	]
+	"quest.29A3BFF648500C1B.title": "Vierzig Billionen"
+	"quest.29A5070B721F4293.quest_desc": [
+		"Was hier hineinfällt, ist weg. Ein Filter schützt vor teuren Unfällen. Ab Kapitel 4 frisst das Schwarze Loch deinen Überschuss."
+	]
+	"quest.29A5070B721F4293.title": "Tschüss, Kies"
+	"quest.29BE18ED507C75EB.quest_desc": [
+		"Der Anschluss holt Strom aus den Zellen. Mit der Karte im Musterverteiler bekommt eine Maschine Zutaten und Strom aus demselben Block."
+	]
+	"quest.29BE18ED507C75EB.title": "Steckdose im Netz"
+	"quest.29E8C22A7A5E06FB.quest_desc": [
+		"Atomlegierung statt Diamant. Der Legierung hilft raffinierter Obsidian im Infusor."
+	]
+	"quest.29E8C22A7A5E06FB.title": "Ultimative Schaltkreise"
+	"quest.2A1D8D9B1CC1F06F.quest_desc": [
+		"Jeder Weg zu Rohstoffen und Strom wird ein Strahl. Zwei davon kennst du schon, die vier anderen gehst du jetzt auch noch."
+		"Mit deinem Sonnensystem im Rücken geht das viel schneller als beim ersten Mal. Wähl die Wege in Kapitel 1 und 2, dann erscheinen ihre Kapitel."
+	]
+	"quest.2A1D8D9B1CC1F06F.title": "Sechs Strahlen"
+	"quest.2A6D7CFCD1EFC9D5.quest_desc": [
+		"Ab Kernstufe 2: &bDiamant&r 52 / 92, &bOsmium&r 36 / 70, &bCertusquarz&r 8 / 72, &bHimmelsstein&r 4 / 90, &bObsidian&r 96 / 58"
+		"Druck frisst Brennstoff, also vorher auffüllen. Später übernimmt das der Strom."
+	]
+	"quest.2A6D7CFCD1EFC9D5.title": "Spickzettel: Schätze"
+	"quest.2A84394484DB2255.quest_desc": [
+		"Sie wachsen eine Viertelstunde. Sechzehn Stück, alle Takte voll, und dein Lied trägt das ganze Sonnensystem."
+	]
+	"quest.2A84394484DB2255.title": "Sternkristalle"
+	"quest.2ADD13D436950009.quest_desc": [
+		"Der &bSteuermann&r wirft aus und schlägt an, die &bErnteklaue&r räumt den Rücken ab. Zusammen brauchen sie dich nicht mehr."
+		"Schalte im Menü die Ausgabe an und stell eine Kiste neben den Kran."
+	]
+	"quest.2ADD13D436950009.title": "Der Kran angelt allein"
+	"quest.2AFB227A64C3BE13.quest_desc": [
+		"Der Netherstern gehört ins letzte Sturmherz. Danach steht über deiner Insel ein Sturm, der nie mehr aufhört."
+	]
+	"quest.2AFB227A64C3BE13.title": "Der Ewige Sturm"
+	"quest.2B08F421676CC26F.quest_desc": [
+		"Pflanzen, Fleisch oder Stein: Der Köder und die Tiefe entscheiden zusammen, &bwer&r anbeißt."
+		"Setzlinge und Weizen liegen in deiner Kiste bestimmt schon herum. Ohne Köder dauert es nur länger."
+	]
+	"quest.2B08F421676CC26F.title": "Was schmeckt wem?"
+	"quest.2BAD28F5DD699D69.quest_desc": [
+		"Neben dem Weg fließen Wasser und Lava zusammen. Dazwischen entsteht Bruchstein, immer wieder neu."
+		"Bau immer nur den Stein in der Mitte ab. Die Lava ist die einzige auf der Insel."
+	]
+	"quest.2BAD28F5DD699D69.title": "Der erste Stein"
+	"quest.2C1E2E10185C888D.quest_desc": [
+		"Jede Erzader bringt 2,5 Prozentpunkte mehr Erz. Auch hier gehen acht Stück."
+	]
+	"quest.2C1E2E10185C888D.title": "Mehr Erz, weniger Stein"
+	"quest.2C2538C3A7E20313.quest_desc": [
+		"Stell sechs Kristalle auf und füll alle drei Takte. Mit Quarz und voller Resonanz kommst du auf rund 1.500 FE pro Tick."
+	]
+	"quest.2C2538C3A7E20313.title": "Sechs Kristalle, ein Lied"
+	"quest.2CF6C7FFD0414605.quest_desc": [
+		"100.000 Masse, dann zündet sie. Komprimierter Bruchstein zählt vielfach."
+	]
+	"quest.2CF6C7FFD0414605.title": "Es werde Licht"
+	"quest.2D564F1DA4D9CB2B.quest_desc": [
+		"Sculk, Echoscherben und viel Redstone. Berühr das Herz und geh wieder, bevor jemand aufwacht."
+	]
+	"quest.2D564F1DA4D9CB2B.title": "Leise, bitte"
+	"quest.2D76515A0E7DDFE1.quest_desc": [
+		"Eine Million FE pro Tick, und alles aus Musik."
+	]
+	"quest.2D76515A0E7DDFE1.title": "Ohrwurm"
+	"quest.2DC79C8324FEF997.quest_desc": [
+		"Vier Glutherzen, vier polierte Schwarzsteine und der alte Körper. Damit kommt er tief in die Netherfestung."
+	]
+	"quest.2DC79C8324FEF997.title": "Schwarz steht ihm"
+	"quest.2DD24ECC277CCA75.quest_desc": [
+		"Ein Setzling, außen herum vier Kupferbarren oder vier Lapis. Klick damit auf das Laub eines Astes, und die ganze Krone färbt sich um."
+	]
+	"quest.2DD24ECC277CCA75.title": "Fremde Zweige"
+	"quest.2DD9EB47CB6A3C89.quest_desc": [
+		"Seit der Wende liegen im Anbeginn zwei Metalle, die es sonst nirgends gibt. Selten und sehr tief unten."
+	]
+	"quest.2DD9EB47CB6A3C89.title": "Was vorher nicht da war"
+	"quest.2E35C8523DA02A7B.quest_desc": [
+		"Zwei Blöcke genau übereinander. Spring auf dem unteren, und du stehst auf dem oberen. Ducken bringt dich zurück."
+	]
+	"quest.2E35C8523DA02A7B.title": "Nächster Halt: oben"
+	"quest.2E4B86475DAB4F17.quest_desc": [
+		"Mehr Wasser gibt wenige starke Blitze, mehr Wärme viele schwache. Zusammen bestimmen sie die Größe."
+		"Mast Mk1 fängt 20.000 FE pro Blitz und einen Blitz alle zwei Sekunden. Was darüber liegt, ist verloren."
+	]
+	"quest.2E4B86475DAB4F17.title": "Wasser gegen Wärme"
+	"quest.2E577B6EF47631AB.quest_desc": [
+		"Lockglimmer bringt schnellere Bisse und öfter ein &bPrachtexemplar&r mit dem 2,5-fachen Ertrag."
+	]
+	"quest.2E577B6EF47631AB.title": "Etwas glitzert"
+	"quest.2E7733377C079959.quest_desc": [
+		"Upgrades kommen in das Ende, das herauszieht. Ab dieser Stufe kannst du dort auch filtern."
+	]
+	"quest.2E7733377C079959.title": "Mehr Durchsatz"
+	"quest.2E8C837786C4F689.quest_desc": [
+		"Zwei Ecken anklicken, und das Bauwerk ist gemerkt. Am Vorlagentisch speicherst du es für später."
+	]
+	"quest.2E8C837786C4F689.title": "Kopieren und einfügen"
+	"quest.2E9EB975354D1C79.quest_desc": [
+		"Redstone steckt in jeder Maschine, die nach diesem Kapitel kommt."
+	]
+	"quest.2E9EB975354D1C79.title": "Rotes Pulver"
+	"quest.2EA929CCBD2E5B81.quest_desc": [
+		"Dein erster Netherstern steckt in der letzten Stufe deiner Stromquelle. Voll ausgebaut bringt sie 20 Millionen FE pro Tick."
+	]
+	"quest.2EA929CCBD2E5B81.title": "Die letzte Stufe"
+	"quest.2EB40FEB4E1ADE47.quest_desc": [
+		"Ein Buch im Ofen wird zum Kochbuch. Es zeigt dir, was du mit deinem Vorrat kochen kannst."
+	]
+	"quest.2EB40FEB4E1ADE47.title": "Was koche ich heute?"
+	"quest.2F532F3C16B26BD7.quest_desc": [
+		"Schaufel, Axt, Spitzhacke und mehr in einem. Module baust du an der Umbaustation ein."
+		"Für die Induktionszelle brauchst du Lithium, das kommt aus Wasser im Verdunstungsturm."
+	]
+	"quest.2F532F3C16B26BD7.title": "Das eine Werkzeug"
+	"quest.2FA59DF438FAC713.quest_desc": [
+		"Ein bisschen Vorrat schadet nicht, mit Kupfer wird daraus später Bronze."
+	]
+	"quest.2FA59DF438FAC713.title": "Zinn"
+	"quest.2FD4987871114BB5.quest_desc": [
+		"Such unter &bWohin?&r die Grüne Weide aus und klick auf &bLosziehen&r. Durch das Tor siehst du ihm zu."
+		"Nach etwa einer Minute ist er wieder da. Was er erbeutet hat, liegt unter &bBeute&r."
+	]
+	"quest.2FD4987871114BB5.title": "Einmal Weide und zurück"
+	"quest.300E22017A53AFBF.quest_desc": [
+		"Der Anbeginn ist fast fünfmal so unruhig wie die Grünzeit. Nimm alles mit, was den Riss beruhigt."
+	]
+	"quest.300E22017A53AFBF.title": "Vor allem anderen"
+	"quest.301A7BCD032C50B5.quest_desc": [
+		"Eine Schublade fasst 32 Stapel einer Sorte. Rechtsklick legt hinein, Linksklick holt heraus."
+	]
+	"quest.301A7BCD032C50B5.title": "Eine Sorte, ein Fach"
+	"quest.30428846A465BAD1.quest_desc": [
+		"Klick mit dem Baustab auf eine Wand oder einen Boden, und er baut die ganze Fläche einen Block weiter. Strom braucht er nicht."
+		"Die Blöcke nimmt er aus deinem Inventar, aus Rucksäcken und sogar über das kabellose Terminal aus deinem ME-Netz."
+		"&bStrg und Rechtsklick&r in die Luft öffnet die Einstellungen. Strg und Rechtsklick auf die neuen Blöcke nimmt sie wieder zurück."
+	]
+	"quest.30428846A465BAD1.title": "Verlängern statt setzen"
+	"quest.30D27E038CDE0455.quest_desc": [
+		"Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen."
+	]
+	"quest.30D27E038CDE0455.title": "Schwer beladen"
+	"quest.31658FFFDFBAE57D.quest_desc": [
+		"Das dritte Glutherz lässt 13 Schichten zu. In der Turbine Mk3 steckt ein &bWinzgetriebe&r, sie verträgt 300.000 FE pro Tick."
+		"Ab jetzt findest du in den Bomben manchmal &bVulkanglas&r."
+	]
+	"quest.31658FFFDFBAE57D.title": "Der Schichtvulkan"
+	"quest.316B16F603B2E853.quest_desc": [
+		"Jeder Windenmotor zieht die Kette 50 % schneller. Fällt der Strom aus, läuft alles im alten Tempo weiter."
+	]
+	"quest.316B16F603B2E853.title": "Mit Strom geht es schneller"
+	"quest.319F327C781CE7EB.quest_desc": [
+		"Deine Stromquelle läuft. Für die ersten Maschinen reicht das schon."
+	]
+	"quest.319F327C781CE7EB.title": "Der erste Strom"
+	"quest.31AD64C55D638D59.quest_desc": [
+		"Ein Stern in der Mitte, drei außen herum. Mit goldenen Sternen fallen goldener Staub, Sand und Erfahrung vom Himmel."
+	]
+	"quest.31AD64C55D638D59.title": "Es regnet Sternenstaub"
+	"quest.31E7FC68F97D711B.quest_desc": [
+		"Leg den Kristall zusammen mit dem Stab in die Werkbank. Danach setzt er Blöcke mitten in die Luft oder auf die Rückseite einer Mauer."
+	]
+	"quest.31E7FC68F97D711B.title": "Bauen im Nichts"
+	"quest.32000BC2BA511223.quest_desc": [
+		"{image:himmelszucht:textures/bild/planet.png width:192 height:108 align:center}"
+		""
+		"Über einem Anker wächst Block für Block ein Planet. &bHitze und Druck&r bestimmen, welche Erze in seiner Kruste stecken."
+		"Du fütterst ihn mit Bruchstein, umgibst ihn mit Lasern, Monden und Ringen, und am Ende lässt du ihn hochgehen."
+		"Der ruhige Weg: einstellen, zusehen, ausbauen."
+	]
+	"quest.32000BC2BA511223.quest_subtitle": "Züchte einen kleinen Planeten und bohr ihn an"
+	"quest.32000BC2BA511223.title": "Mini-Planet"
+	"quest.322027FB50527DA3.quest_desc": [
+		"Ein Musterverteiler direkt an der Kuppel genügt: Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen."
+		"Für Daueraufträge bringt ein Exportbus Material und ein Importbus holt Fertiges ab."
+	]
+	"quest.322027FB50527DA3.title": "Die Stadt am Draht"
+	"quest.3220DD71D9BEDBE3.quest_desc": [
+		"Du hast deinen Rohstoff-Weg einmal bis zum Äußersten getrieben und etwas Einzigartiges dafür bekommen."
+		"Ab jetzt gibt es zwei Metalle, die vorher nirgends zu finden waren."
+	]
+	"quest.3220DD71D9BEDBE3.title": "Alles auf Anfang"
+	"quest.32EE76BA0B43CF0F.quest_desc": [
+		"Bricht der Riss doch einmal zusammen, rettet jedes Netz 15 % mehr. Im Rezept steckt ein Relikt der Eiszeit."
+	]
+	"quest.32EE76BA0B43CF0F.title": "Fangnetz"
+	"quest.32F4A3CD53684BA5.quest_desc": [
+		"Weltenholz lässt sich verbauen wie jedes andere. Die Stadt nimmt es auch."
+	]
+	"quest.32F4A3CD53684BA5.title": "Holz mit Muster"
+	"quest.3324035947E618AB.quest_desc": [
+		"Vier von jeder Kronenfrucht. Eine reift etwa 40 Minuten, also pflanz ruhig einen kleinen Wald."
+	]
+	"quest.3324035947E618AB.title": "Krone des Weltenbaums"
+	"quest.332A02EE4A739A19.quest_desc": [
+		"Leg viel zum Zerlegen hinein und lass den Spiegel arbeiten. Alte Bohrlaser und Rohre sind dankbares Futter."
+	]
+	"quest.332A02EE4A739A19.title": "Tiefenglas"
+	"quest.332D8817E9DFF555.quest_desc": [
+		"Rechtsklick auf eine Beutesorte im Menü, und das Loch verschlingt sie sofort wieder. So füttert verrottetes Fleisch den nächsten Zombie."
+	]
+	"quest.332D8817E9DFF555.title": "Wiederkäuer"
+	"quest.334CEF576F20D783.quest_desc": [
+		"Obsidian und vier Leerenherzen. Jetzt fürchtet er sich nur noch vor dem Rand der Leere."
+	]
+	"quest.334CEF576F20D783.title": "Wie aus einem Guss"
+	"quest.3403D37ECB57ADD9.quest_desc": [
+		"Sand in den Ofen. Glas steckt später in fast jeder Maschine."
+	]
+	"quest.3403D37ECB57ADD9.title": "Durchblick"
+	"quest.342806C7C3D1B43F.quest_desc": [
+		"Verbinde die Urne mit dem Herrscherstab mit einem Kessel. Solange Quelle da ist, wird er nie leer."
+		"Prismarin webt dir der Sternwebstuhl aus Ton."
+	]
+	"quest.342806C7C3D1B43F.title": "Wasser aus Quelle"
+	"quest.343EE06EC46CC8A3.quest_desc": [
+		"Klick mit dem Kern auf das Tor, und der Golem erwacht. Er kämpft ab jetzt für dich und braucht nicht einmal Strom."
+	]
+	"quest.343EE06EC46CC8A3.title": "Aufwachen!"
+	"quest.344355D2FBC901AF.quest_desc": [
+		"Besiegst du eine Angst ab Tiefe 10, bleibt dir eine &bGabe&r für immer. Aus Dunkelheit wird Nachtsicht, aus Hunger nie wieder Hunger."
+		"Im Menü des Traumfängers schaltest du jede Gabe an und aus."
+	]
+	"quest.344355D2FBC901AF.title": "Angst überwunden"
+	"quest.344EBADBB91DF847.quest_desc": [
+		"Bringt Samen, Setzlinge, Ton und Schleim und füttert nebenbei den Planeten."
+	]
+	"quest.344EBADBB91DF847.title": "Der Moosmond"
+	"quest.3457338275D2C6B1.quest_desc": [
+		"Wirkt wie die Verzauberung auf dem Schwert, nur ohne Schwert."
+	]
+	"quest.3457338275D2C6B1.title": "Plünderung"
+	"quest.3465DFFF0BC1BD33.quest_desc": [
+		"Schlag damit auf das Klangherz. Jeder Schlag bringt 5 % &bResonanz&r, und mit voller Resonanz gibt es doppelt so viel Strom."
+		"Von allein füllt sie sich auch, nur gemächlicher."
+	]
+	"quest.3465DFFF0BC1BD33.title": "Klangklöppel"
+	"quest.346A1BAC6E07384B.quest_desc": [
+		"Fünf verschiedene Inselarten im Umkreis von 128 Blöcken. Jede weitere Art bringt allen 15 % mehr."
+	]
+	"quest.346A1BAC6E07384B.title": "Archipel"
+	"quest.346DFA2D79BFB875.quest_desc": [
+		"Kupfer, vier Splitter und vier Singularitäten in Quanteninfusion. Die Flüssigkeit entsteht aus Staub von Splittern und Wasser."
+		"Neun davon brauchst du später für die Sternenlegierung, also lass das Muster im ME-System laufen."
+	]
+	"quest.346DFA2D79BFB875.title": "Quantenlegierung"
+	"quest.34C79FFE787866EB.quest_desc": [
+		"15 % mehr, und das wird mit dem Verstärker malgenommen. Beides zusammen lohnt sich also am meisten."
+	]
+	"quest.34C79FFE787866EB.title": "Echo"
+	"quest.357B8CB2AE92E8ED.quest_desc": [
+		"28.000 Blöcke, zwölf Äste. Von der Krone aus siehst du alles, was du gebaut hast."
+	]
+	"quest.357B8CB2AE92E8ED.title": "So groß wie die Insel"
+	"quest.35E5FB421E17F7C7.quest_desc": [
+		"Zwei Kreise, die sich einen Stern teilen. Goldene Sanduhren treiben Maschinen an, violette Monster-Spawner."
+		"Die Stadt und deine Strom- und Rohstoff-Wege lassen sich davon nicht hetzen."
+	]
+	"quest.35E5FB421E17F7C7.title": "Die Sanduhr"
+	"quest.35F38A5FEB6ED5A5.quest_desc": [
+		"Vier Sterne im Kreis verwandeln, was im Vorrat liegt. Violett macht aus Bruchstein Endstein."
+	]
+	"quest.35F38A5FEB6ED5A5.title": "Der Ring verwandelt"
+	"quest.35F39B780A2737E5.quest_desc": [
+		"Im Reiter &bLager&r Essen hineinlegen, am schnellsten mit Umschalt-Klick. Wo es Essen und Betten gibt, ziehen Leute ein."
+	]
+	"quest.35F39B780A2737E5.title": "Die Ersten ziehen ein"
+	"quest.360E100011474585.quest_desc": [
+		"Diamant, Amethyst, Glowstone und eine Winzlinse aus deiner Stadt."
+	]
+	"quest.360E100011474585.title": "Bohrlaser Mk3"
+	"quest.3624B5C26A2C871B.quest_desc": [
+		"Kristall und Smaragd ab Baumgröße 4. In den Früchten stecken Quellkristalle, Fluix, Entro und Flux-Staub."
+	]
+	"quest.3624B5C26A2C871B.title": "Zauberzweig"
+	"quest.36833BAFC7E50389.quest_desc": [
+		"Brau der Reihe nach: &bSeltsamer Trank&r, dann Phantomhaut, dann fermentiertes Spinnenauge, dann geröstete Chorusfrucht."
+		"Zwei Mal Redstone hinterher, und der Trank hält eine halbe Stunde. Phantome entstehen im Schwarzen Loch aus Zombie und Huhn."
+	]
+	"quest.36833BAFC7E50389.title": "Flügel aus der Flasche"
+	"quest.3689A2F26F313DF5.quest_desc": [
+		"Vier Glas um ein Stück Kohle. Damit klickst du auf einen Mob und nimmst nur seinen Schatten mit. Der Mob lebt weiter."
+	]
+	"quest.3689A2F26F313DF5.title": "Schattenglas"
+	"quest.369C5F5231F1826D.quest_desc": [
+		"1.024 Tiefenglas entstehen nebenbei, wenn der Spiegel Schimmer macht. Blitzableiter unter der Insel beschleunigen das gewaltig."
+	]
+	"quest.369C5F5231F1826D.title": "Tiefe des Spiegels"
+	"quest.372D7C3F503BCB7F.quest_desc": [
+		"Schleichen und Rechtsklick mit leerer Hand öffnet und sichert sofort, ganz ohne Menü."
+		"Ab 75 % Unruhe kommen schwache Monster heraus. Sie verschwinden, sobald der Riss zugeht."
+	]
+	"quest.372D7C3F503BCB7F.title": "Schneller Griff"
+	"quest.3743AEB2D5AB8F57.quest_desc": [
+		"Stromannahme mit Flux-Punkt, Laufwerk mit Speicherzelle, Terminal davor. Fluixkabel verbindet alles."
+	]
+	"quest.3743AEB2D5AB8F57.title": "Dein erstes ME-Netz"
+	"quest.37E8B8ABAA2593D1.quest_desc": [
+		"{image:himmelszucht:textures/bild/leviathan.png width:192 height:108 align:center}"
+		""
+		"Unter den Inseln schwimmen Leviathane, und auf ihren Rücken wächst Erz. Mit einem &bKettenkran&r holst du sie herauf."
+		"Je tiefer die Kette reicht, desto größer der Fang. Später zähmst du sie, züchtest sie und reitest auf ihnen."
+		"Der lebendige Weg: Köder wählen, im richtigen Moment anschlagen, Freunde finden."
+	]
+	"quest.37E8B8ABAA2593D1.quest_subtitle": "Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen"
+	"quest.37E8B8ABAA2593D1.title": "Leviathan-Angeln"
+	"quest.37F14005B90A59C5.quest_desc": [
+		"Mit einer Steuerung im Netz lädt sich dein Werkzeug auf, egal wo du bist."
+	]
+	"quest.37F14005B90A59C5.title": "Strom in der Tasche"
+	"quest.385CCDFF227B9BFB.quest_desc": [
+		"{image:himmelszucht:textures/bild/webstuhl.png width:192 height:108 align:center}"
+		""
+		"Oben Gold und eine Kristallfrucht, in der Mitte ein Webstuhl, unten Weltenholz."
+		"Der Himmel hängt in der Richtung, in die du beim Aufstellen schaust."
+	]
+	"quest.385CCDFF227B9BFB.title": "Der Sternwebstuhl"
+	"quest.3874034B466EF041.quest_desc": [
+		"16 Einwohner, 32 Glas, 64 Bretter und 16 Eisen. Danach braucht die Kuppel 5 x 5 Blöcke, also mach vorher Platz."
+	]
+	"quest.3874034B466EF041.title": "Kleinstadt"
+	"quest.3897746A631C8381.quest_desc": [
+		"{image:himmelszucht:textures/bild/inseln.png width:192 height:108 align:center}"
+		""
+		"Eine Kettenwinde an den Rand der Insel, Blick nach draußen. Vor ihr brauchst du etwa 40 Blöcke freie Luft."
+		"Stell sie nicht dorthin, wo über deiner Insel schon etwas anderes schwebt."
+	]
+	"quest.3897746A631C8381.title": "Da draußen treibt etwas"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"Eisen mit Kohle ergibt angereichertes Eisen. Dasselbe noch einmal, und nach dem Ofen hast du Stahl."
+	]
+	"quest.38B03FFC94829FC3.title": "Stahl"
+	"quest.394DD6DB1AAB49A7.quest_desc": [
+		"Von allen dreien brauchst du später Hunderte. Vier Graviermaschinen und ein paar Laserknoten machen das ohne dich."
+	]
+	"quest.394DD6DB1AAB49A7.title": "Drei Prozessoren"
+	"quest.3962F9FAA4C90C6D.quest_desc": [
+		"Der Kochtopf steht auf einem Lagerfeuer oder Herd. Warmes Essen hält viel länger satt als Brot."
+	]
+	"quest.3962F9FAA4C90C6D.title": "Es duftet"
+	"quest.398C205B4EEE46BF.quest_desc": [
+		"Neun Splitter sind ein Inselkern. Splitter gibt es aus jedem Fang, am meisten beim Zerlegen."
+		"Mit der zweiten Trommel kommen Dschungel, Pilze und Kirschblüten."
+	]
+	"quest.398C205B4EEE46BF.title": "Mehr Kette"
+	"quest.39954A64CE7CDF43.quest_desc": [
+		"Bau dir einen Platz mit Blick auf alles, was über deiner Insel schwebt."
+	]
+	"quest.39954A64CE7CDF43.title": "Logenplatz"
+	"quest.39B3BFCE51C2C25B.quest_desc": [
+		"Eine für Eisen, eine für Diamanten, eine nur zum Anschauen. Such dir aus, welche."
+	]
+	"quest.39B3BFCE51C2C25B.title": "Sechs Welten"
+	"quest.39EF12484CCBA22D.quest_desc": [
+		"Es ist selten. Viele Kelche helfen, denn eine Bombe, die ins Leere fällt, bringt nichts."
+	]
+	"quest.39EF12484CCBA22D.title": "Schwarzes Glas"
+	"quest.39F7C897BEBA622B.quest_desc": [
+		"Er erntet die Felder um sich herum und legt alles in die Kiste über ihm. Gib ihm eine Hacke mit."
+	]
+	"quest.39F7C897BEBA622B.title": "Der Pylon mit der Hacke"
+	"quest.3A590B70915EC45D.quest_desc": [
+		"Vulkanglas steckt selten in gefangenen Bomben, ab dem Schichtvulkan. Du brauchst 128 Stück, also bau viele Kelche."
+	]
+	"quest.3A590B70915EC45D.title": "Strahl des Feuers"
+	"quest.3A88FF9A0FD43209.quest_desc": [
+		"Zutat aufs Brett legen, mit dem Messer darauf klicken. Mit einer Axt schält das Brett auch Stämme und gibt dir die Rinde."
+	]
+	"quest.3A88FF9A0FD43209.title": "Klein gehackt"
+	"quest.3A97F325EF1A5E47.quest_desc": [
+		"Vierte Stufe. Ab jetzt findest du auch antiken Schrott."
+	]
+	"quest.3A97F325EF1A5E47.title": "Was die Tiefe hergibt"
+	"quest.3B4980FAC151EDB5.quest_desc": [
+		"Zwölf davon, ein gutes Lied und volle Resonanz ergeben rund 290.000 FE pro Tick."
+	]
+	"quest.3B4980FAC151EDB5.title": "Klar wie Diamant"
+	"quest.3B825DFE24E4D2A3.quest_desc": [
+		"Jeder bessere Ofen entsteht aus dem vorigen. Mit einer &bAufwertung&r in der Hand geht das auch am stehenden Ofen: schleichen und anklicken."
+	]
+	"quest.3B825DFE24E4D2A3.title": "Gold heizt besser"
+	"quest.3BE53C61AD328A0B.quest_desc": [
+		"{image:himmelszucht:textures/bild/vulkan.png width:192 height:108 align:center}"
+		""
+		"Neben deiner Insel wächst ein Vulkan. Sein Druck treibt &bTurbinen&r an, oder er staut sich, bis der Berg ausbricht."
+		"Jeder Ausbruch legt eine Schicht auf den Berg. &bWoraus&r sie besteht, bestimmst du, und das bleibt für immer."
+		"Der schwere Weg: schichten, stauen, knallen lassen."
+	]
+	"quest.3BE53C61AD328A0B.quest_subtitle": "Lass einen Berg wachsen und fang auf, was er ausspuckt"
+	"quest.3BE53C61AD328A0B.title": "Vulkanzucht"
+	"quest.3C5334B1AA673483.quest_desc": [
+		"Zwei volle Perlen und Futter ins Brutnest. Das Jungtier erbt meist die bessere Anlage und legt oft noch einen Punkt drauf."
+	]
+	"quest.3C5334B1AA673483.title": "Nachwuchs"
+	"quest.3C97A052347D4297.quest_desc": [
+		"Jede Zeitenwende bringt mindestens vier Ewige Augenblicke. Lass den Riss absichtlich zusammenbrechen."
+	]
+	"quest.3C97A052347D4297.title": "Strahl der Zeit"
+	"quest.3D065731AEAABF31.quest_desc": [
+		"Ein ganzer Haufen davon geht später in Kabel und Maschinen."
+	]
+	"quest.3D065731AEAABF31.title": "Das erste Metall"
+	"quest.3D3AC06BC547424B.quest_desc": [
+		"{image:himmelszucht:textures/bild/himmelsherz.png width:192 height:108 align:center}"
+		""
+		"Das Sonnensystem war erst der Anlauf. Jetzt ziehst du ein Himmelsherz groß, und dafür braucht es das Beste aus jeder Ecke deiner Insel."
+		"Stell den Sockel auf, wo darüber viel freier Himmel ist. Rechtsklick zeigt, was noch fehlt. Abbauen kannst du ihn jederzeit, er behält alles."
+	]
+	"quest.3D3AC06BC547424B.title": "Ein leerer Sockel"
+	"quest.3D539C15F5058599.quest_desc": [
+		"Fehlt der Brennstoff, heizt der Kessel mit seinem eigenen Strom weiter."
+	]
+	"quest.3D539C15F5058599.title": "Heizt sich selbst"
+	"quest.3D8D5D93B7EF329D.quest_desc": [
+		"512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
+		"Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst."
+	]
+	"quest.3D8D5D93B7EF329D.title": "Unter Glas"
+	"quest.3DCA4CD479CACB03.quest_desc": [
+		"Aus Splittern werden Ziegel, Glas, Wolken und Lichter in sechs Farben. Auf Wolken landest du weich."
+	]
+	"quest.3DCA4CD479CACB03.title": "Bauen mit Träumen"
+	"quest.3E3D8620645C5C5D.quest_desc": [
+		"Stell sie im Kreis um den Sockel, höchstens zehn Blöcke entfernt. Ein schwacher Strahl zeigt, dass eine Säule zählt."
+	]
+	"quest.3E3D8620645C5C5D.title": "Sechs Säulen"
+	"quest.3E5C158A1100EF21.quest_desc": [
+		"Kein Brennstoff, kein Nachlegen. Stell ihn neben die Anreicherungskammer."
+	]
+	"quest.3E5C158A1100EF21.title": "Schmelzen mit Strom"
+	"quest.3ED533159F059031.quest_desc": [
+		"Einer der bunten Setzlinge und eine Essenz der Luft ergeben die fünfte Sorte. Die Blätter leuchten sogar."
+	]
+	"quest.3ED533159F059031.title": "Goldene Blätter"
+	"quest.3EFC74D731BDF385.quest_desc": [
+		"Der Schatten des Drachen spuckt keine Flammen, nur Beute. Leg seinen Schatten in den Quasar und warte auf den Drachenatem."
+	]
+	"quest.3EFC74D731BDF385.title": "Ein Ei, kein Kampf"
+	"quest.3F53E6DDE350B8EF.quest_desc": [
+		"Moosherzen bringt nur der Golem mit, vor allem vom Friedhof und aus den Höhlen."
+		"Der Punkt vor jedem Gebiet verrät, wie es ausgeht: Grün schafft er, Gelb wird knapp, bei Rot fällt er."
+		"Dann verliert er die halbe Beute dieser Reise, sonst nichts."
+	]
+	"quest.3F53E6DDE350B8EF.title": "Grün und klopft"
+	"quest.3F5591004CE4D3AF.quest_desc": [
+		"Glas, Amethyst und noch ein Teil 1. Leg die leere Kapsel in einen Planeten-Anker, und sie fängt den ausgewachsenen Planeten ein."
+		"Du hast noch keinen Planeten? Der Anker kostet nur Bruchstein, Stämme, Erde und Holzkohle. Schon die kleinste Kugel zählt."
+		"Sie merkt sich Hitze und Druck, mit denen er gewachsen ist."
+	]
+	"quest.3F5591004CE4D3AF.title": "Ein Planet in der Tasche"
+	"quest.3F9433BC123A73BF.quest_desc": [
+		"Der Schlotkern sammelt nebenbei Lava. Hol sie mit dem Eimer oder häng ein Rohr daran."
+	]
+	"quest.3F9433BC123A73BF.title": "Lava ohne Ende"
+	"quest.3FBE97CA2D907C41.quest_desc": [
+		"Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart."
+		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff."
+	]
+	"quest.3FBE97CA2D907C41.title": "Beton in Massen"
+	"quest.40263FF7E6DDDB61.quest_desc": [
+		"Netherit und Diamantblöcke. Der Planet misst jetzt 15 Blöcke, darunter solltest du Platz gemacht haben."
+	]
+	"quest.40263FF7E6DDDB61.title": "Kernstufe 5"
+	"quest.406B9EC9EB5F551D.quest_desc": [
+		"Hier liegen Blei, Silber, Nickel, Aluminium und Lapis. Der Riss ist etwas unruhiger als vorher."
+	]
+	"quest.406B9EC9EB5F551D.title": "Die Eiszeit"
+	"quest.40707CF4066FD0AB.quest_desc": [
+		"Kupferfrüchte, Eisenfrüchte und ein Stamm vom Baum. Damit wächst er auf 500 Blöcke und bekommt einen dritten Ast."
+	]
+	"quest.40707CF4066FD0AB.title": "Jahresring 2"
+	"quest.40E6A361B15BD929.quest_desc": [
+		"&bSand&r 50 / 4, &bKies&r 4 / 40, &bTon&r 8 und fast kein Druck. Sand und Kies bleiben am Planeten hängen, bis du sie abbaust."
+	]
+	"quest.40E6A361B15BD929.title": "Spickzettel: Sand und Erde"
+	"quest.415A7E875DAFF96D.quest_desc": [
+		"Neun Bruchstein zusammengepresst zählen auch neunfach. So passt viel mehr Futter in den Anker."
+	]
+	"quest.415A7E875DAFF96D.title": "Kompaktes Futter"
+	"quest.417E5FCCDC257A03.quest_desc": [
+		"Stell eine Kiste neben den Sockel, dann landet die Beute dort. Mehrere Schatten teilen sich das Loch."
+		"Von oben kommt Futter hinein, an den Seiten kommt Beute heraus. Ein ME-Speicherbus passt dort auch."
+	]
+	"quest.417E5FCCDC257A03.title": "Ernte ohne Schwert"
+	"quest.4195DF8F749967E3.quest_desc": [
+		"Drei gleich große Inseln derselben Art verschmelzen zur nächsten Größe. Was du darauf gebaut hast, bleibt stehen."
+	]
+	"quest.4195DF8F749967E3.title": "Aus drei wird eins"
+	"quest.41B4B4B50998B955.quest_desc": [
+		"Ein &bLesepult&r kopiert Seltenes gegen Schimmer: verzauberte Bücher, Totems, Schmiedevorlagen. Das Original bleibt."
+	]
+	"quest.41B4B4B50998B955.title": "Abschrift"
+	"quest.4204BC15481BD7A9.quest_desc": [
+		"Kristallstrom, ab Kette 2. &bPflanzen&r: Kristallwal (Diamant, Smaragd, Fluorit, Amethyst)"
+		"&bFleisch&r: Obsidianpanzer (Osmium, Uran, Obsidian), &bStein&r: Himmelsglocke (Certusquarz, Himmelsstein, Redstone)"
+		"Stille, ab Kette 3. &bPflanzen&r: Endnautilus (Endstein), &bFleisch&r: Laternenmaul (Platin, Iridium), &bStein&r: Silbermanta (Silber, Blei)"
+	]
+	"quest.4204BC15481BD7A9.title": "Spickzettel: Mitte"
+	"quest.420E7B0C5F3AE127.quest_desc": [
+		"Neben dem Teich steht eine Truhe mit Notgepäck. Weizensamen und Zuckerrohr darin gibt es nur einmal, also pflanz sie ein."
+	]
+	"quest.420E7B0C5F3AE127.title": "Die alte Kiste"
+	"quest.421E4526E605C585.quest_desc": [
+		"Staub im Kessel macht jeden Blitz stärker: Sand doppelt, &bRedstone sechsfach&r, Quarz sechzehnfach, verglichen mit einer Wolke ohne Staub."
+	]
+	"quest.421E4526E605C585.title": "Staub in der Wolke"
+	"quest.428F0074A06B9CA1.quest_desc": [
+		"Zehn Kalderen, und der Berg ist dreimal so heiß wie am ersten Tag. Heißer geht es nicht."
+	]
+	"quest.428F0074A06B9CA1.title": "Zehnmal aus der Asche"
+	"quest.42E1418EB63F7409.quest_desc": [
+		"Setzlinge, Samen und Gras in den Komposter, Knochenmehl heraus."
+		"Knochenmehl auf Gras bringt Blumen und Samen."
+	]
+	"quest.42E1418EB63F7409.title": "Dünger aus Resten"
+	"quest.43587ABC53FB5C77.quest_desc": [
+		"Aus dem Tribut werden fünf Meisterzeichen. Jedes macht aus einem kleinen Fokus einen großen."
+	]
+	"quest.43587ABC53FB5C77.title": "Meister der Elemente"
+	"quest.435BA1E960B9D629.quest_desc": [
+		"Seltene Funde kommen damit öfter. Hat er alle Funde eines Gebiets einmal heimgebracht, gibt es dort für immer 25 % mehr Beute."
+	]
+	"quest.435BA1E960B9D629.title": "Glück gehabt"
+	"quest.43623ABE1F4DBB31.quest_desc": [
+		"Zwei Spiegel, die sich ansehen. Irgendwo ganz hinten winkst du dir selbst zu."
+	]
+	"quest.43623ABE1F4DBB31.title": "Endloser Spiegel"
+	"quest.436FDCFC4D3AA8A7.quest_desc": [
+		"Die Einflusskammer macht aus Amethyst oder Lapis Quellkristalle, langsam aus der Luft, schnell aus einem Quellglas."
+	]
+	"quest.436FDCFC4D3AA8A7.title": "Quelle im Stein"
+	"quest.437C264B6AA43A5F.quest_desc": [
+		"Mit &bDauer: an&r zieht er immer wieder los, mit &bKiste: an&r räumt er die Beute in Kisten neben dem Tor."
+		"An den Seiten und unten kommt sie auch mit Rohren oder einem ME-Speicherbus heraus."
+	]
+	"quest.437C264B6AA43A5F.title": "Geh ruhig schlafen"
+	"quest.439DA954904555A9.quest_desc": [
+		"Acht von jeder Sorte passen in eine Maschine. Tempo kostet Strom, das zweite gleicht es aus."
+	]
+	"quest.439DA954904555A9.title": "Schneller und sparsamer"
+	"quest.43A42D86BB23A88D.quest_desc": [
+		"Der Planet wird noch einmal größer. Platin, Iridium und Endstein werden möglich."
+	]
+	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
+	"quest.43FB74F87E54FC23.quest_desc": [
+		"Beide zusammen machen aus einem Feld eine Fabrik. Die Ernte kommt direkt in die Speisekammer der Stadt."
+	]
+	"quest.43FB74F87E54FC23.title": "Säen und ernten"
+	"quest.44B22EC22E09AB07.quest_desc": [
+		"Ohne Controller verträgt ein Netz acht Geräte. Mit ihm sind es 32 auf jeder freien Seite."
+	]
+	"quest.44B22EC22E09AB07.title": "Mehr Kanäle"
+	"quest.44CB069A6DC784F5.quest_desc": [
+		"Vier Getriebe, zwei Linsen, Gold, Redstone, Smaragde und eine Uhr. Daran baut deine Großstadt eine ganze Weile."
+	]
+	"quest.44CB069A6DC784F5.title": "Ein Herz aus Zahnrädern"
+	"quest.44F6FBC7C9868603.quest_desc": [
+		"Leuchtblöcke, Lampen und Laternenpfähle in allen Farben. Dazu gibt es Farbtöne, die Minecraft gar nicht kennt, zum Beispiel Pfirsich."
+	]
+	"quest.44F6FBC7C9868603.title": "Es werde bunt"
+	"quest.451506915460647B.quest_desc": [
+		"Der Planeten-Anker: vier Bruchstein in die Ecken, Stämme oben, links und rechts, Erde unten, Holzkohle in die Mitte."
+		"Auf der kleinen Nachbarinsel steht ein alter Sockel, der wie dafür gemacht ist. Die Brücke dorthin hat allerdings ein Loch."
+		"Der Planet wächst &b13 Blöcke über dem Anker&r. Dort muss Platz sein."
+	]
+	"quest.451506915460647B.title": "Ein Kern erwacht"
+	"quest.458857A1133CA21D.quest_desc": [
+		"Funken und Gold. Fünf Äste reichen, um zwei Kreuzungen nebeneinander laufen zu lassen."
+	]
+	"quest.458857A1133CA21D.title": "Jahresring 3"
+	"quest.45F0ABD61DD4B341.quest_desc": [
+		"Wild und Gold ergeben Smaragd, Ender und Smaragd ergeben Stern. Sternfrüchte reifen langsam, aber in ihnen stecken Nethersterne."
+	]
+	"quest.45F0ABD61DD4B341.title": "Smaragd und Stern"
+	"quest.46491A3D3ECE5F05.quest_desc": [
+		"Leere Rune, zwei Leder und eine Kiste. Bis zu fünf gleiche passen auf einen Platz."
+	]
+	"quest.46491A3D3ECE5F05.title": "Mehr Taschen"
+	"quest.464F121FF140EA4D.quest_desc": [
+		"Bis zu fünf verschiedene Speisen machen die Stadt glücklicher. Diese fünf wachsen alle auf deinem Feld."
+	]
+	"quest.464F121FF140EA4D.title": "Fünf Gerichte"
+	"quest.46954FA05E0D5175.quest_desc": [
+		"Ein gezähmter Albtraum aus Höhe trägt Sachen in eine andere Kiste. Klick mit dem Faden erst die Zielkiste an, dann das Kissen."
+	]
+	"quest.46954FA05E0D5175.title": "Der Träger"
+	"quest.46BFEC18BDD41F1F.quest_desc": [
+		"Rechtsklick öffnet das Gerät, dort stellst du die Größe ein: Minus macht kleiner, Plus macht größer."
+		"Schleichen und Rechtsklick verwandelt dich und auch wieder zurück. Jedes Mal kostet etwas Strom."
+		"Winzig passt du in jede Lücke, riesig siehst du über die ganze Insel."
+	]
+	"quest.46BFEC18BDD41F1F.title": "Zwei Blöcke sind zu groß"
+	"quest.46DCDD7257478279.quest_desc": [
+		"Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zur Nachbarinsel hat ihre Zeit hinter sich."
+	]
+	"quest.46DCDD7257478279.title": "Über den Abgrund"
+	"quest.474CFD81283D09E9.quest_desc": [
+		"{image:himmelszucht:textures/bild/zeitriss.png width:192 height:108 align:center}"
+		""
+		"Hinter dem &bZeitriss&r liegt eine alte Welt, und aus ihr fliegen Blöcke zu dir herüber. Je länger er offen steht, desto tiefer reicht er."
+		"Aber er wird auch immer unruhiger. Sicherst du zu spät, bricht er zusammen, und ein Teil der Beute ist weg."
+		"Der mutige Weg: noch ein bisschen warten oder lieber jetzt sichern?"
+	]
+	"quest.474CFD81283D09E9.quest_subtitle": "Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt"
+	"quest.474CFD81283D09E9.title": "Zeitriss-Mine"
+	"quest.4758B8BE4EB75CB5.quest_desc": [
+		"Trümmerwal, Sculkdrache und Abgrundglocke. Ab hier findest du auch antiken Schrott."
+		"Mach vor dem Hochziehen Platz. Der Sculkdrache ist länger als deine erste Insel."
+	]
+	"quest.4758B8BE4EB75CB5.title": "Kette Stufe 4: Abgrund"
+	"quest.475B98776D3791F5.quest_desc": [
+		"Hell und dunkel nebeneinander sieht jede Insel gleich besser aus."
+	]
+	"quest.475B98776D3791F5.title": "Fremdes Holz"
+	"quest.47716797708AA6EB.quest_desc": [
+		"Ein Netherportal brauchst du in diesem Pack nirgends. Alles von dort kommt zu dir."
+	]
+	"quest.47716797708AA6EB.title": "Nether ohne Portal"
+	"quest.477A945E0B1EB69D.quest_desc": [
+		"Jede Politur bringt fünf Prozentpunkte mehr zurück. Alles kommt nie zurück, das wäre geschummelt."
+	]
+	"quest.477A945E0B1EB69D.title": "Weniger geht verloren"
+	"quest.479E58CFCF21D12D.quest_desc": [
+		"Klick mit dem Quarzkristall auf einen alten, und er nimmt dessen Platz ein. Nichts muss abgebaut werden."
+	]
+	"quest.479E58CFCF21D12D.title": "Hellere Stimmen"
+	"quest.47BBD6C9D31A77D1.quest_desc": [
+		"Der Nether öffnet sich nach Stufe 2 der Tiefen Höhlen. Gegen die Hitze hilft Feuerschutz oder Magmacreme in der Nebenhand."
+	]
+	"quest.47BBD6C9D31A77D1.title": "Es wird heiß"
+	"quest.47D8A6E7419D32B5.quest_desc": [
+		"Mindestens sechs Tafeln zusammen. Je größer der Bildschirm, desto mehr Anlagen passen darauf."
+	]
+	"quest.47D8A6E7419D32B5.title": "Kino"
+	"quest.48A738174F0BB8F9.quest_desc": [
+		"Fast 14.000 Blöcke. Auf der Plattform ganz oben beginnt etwas zu blühen."
+	]
+	"quest.48A738174F0BB8F9.title": "Jahresring 5"
+	"quest.48C5E759739897B3.quest_desc": [
+		"Chipped macht aus jedem Block viele Varianten. Block hineinlegen, Muster aussuchen, fertig."
+	]
+	"quest.48C5E759739897B3.title": "Hundert Sorten Stein"
+	"quest.4905C569B83195C3.quest_desc": [
+		"Die Anreicherungskammer macht aus einem Roherz mehr Staub, als du im Ofen Barren bekommen hättest."
+	]
+	"quest.4905C569B83195C3.title": "Mehr aus jedem Erz"
+	"quest.490E729D5BFD5B1F.quest_desc": [
+		"Zum Verzaubern, zum Färben und für die ersten Linsen."
+	]
+	"quest.490E729D5BFD5B1F.title": "Tiefes Blau"
+	"quest.494AAA44CEB0025B.quest_desc": [
+		"Eine &bZeitschleife&r nimmt deine nächste Ernte auf und wiederholt sie für immer, mit einem Viertel der Geschwindigkeit."
+		"Gleiche Schleifen legst du in der Werkbank übereinander, bis zu 16 Lagen."
+	]
+	"quest.494AAA44CEB0025B.title": "Immer wieder derselbe Tag"
+	"quest.49C3807D9C3388DB.quest_desc": [
+		"Mit ihr öffnet der Erntekorb die Früchte selbst. Heraus kommt nur noch der Inhalt."
+		"Willst du Früchte für Ringe sammeln, stell einen zweiten Korb ohne Presse auf."
+	]
+	"quest.49C3807D9C3388DB.title": "Die Fruchtpresse"
+	"quest.4A570C10568AD025.quest_desc": [
+		"Mast Mk2 hält 500.000 FE pro Blitz aus. Zwei davon und dein Gewitter verpufft nicht mehr."
+	]
+	"quest.4A570C10568AD025.title": "Stärkere Masten"
+	"quest.4AD22E8B1F00B2BD.quest_desc": [
+		"Diamanten, Obsidian, Zeitsplitter und eine &bWinzlinse&r aus deiner Stadt. Vier davon, und auch die Kristallzeit gibt Ruhe."
+	]
+	"quest.4AD22E8B1F00B2BD.title": "Pfeiler mit Durchblick"
+	"quest.4B22298704FF476F.quest_desc": [
+		"Bett, Kisten, ein Fenster nach Westen. Was du herausschneidest, bleibt offen, bis du auf &bHeilen&r drückst."
+	]
+	"quest.4B22298704FF476F.title": "Einziehen"
+	"quest.4B5EE76E8E4F7343.quest_desc": [
+		"Hier oben gibt es keine Höhlen. Du brauchst eine eigene Quelle für alles, was andere aus der Erde graben."
+		"Nimm &beinen&r der Wege rechts. Jeder führt bis ans Ende, und jeder spielt sich anders."
+		"Klick auf einen Weg und hake ihn ab, dann erscheint links im Buch sein eigenes Kapitel."
+		"Entscheiden musst du dich nicht für immer. Ein zweiter Weg geht jederzeit."
+	]
+	"quest.4B5EE76E8E4F7343.title": "Woher kommt das Erz?"
+	"quest.4B8042203BAD6A35.quest_desc": [
+		"Sechzehn Meisterwerke. Ein Musterverteiler an der Kuppel bestellt sie im ME-Netz, eine Metropole mit Strom sitzt Stunden daran."
+	]
+	"quest.4B8042203BAD6A35.title": "Werk der Stadt"
+	"quest.4B874F03777B1FA1.quest_desc": [
+		"&bVolle Kiste umstellen?&r Leere Hände, schleichen und Rechtsklick: Schon trägst du sie. Das geht auch mit Öfen und Tieren."
+		"&bGestorben?&r Deine Sachen liegen in einem Grabstein. Der Nachruf in deinem Inventar sagt dir, wo er steht."
+		"&bZwei Rezepte für dasselbe?&r Dann erscheint neben dem Ergebnis ein kleiner Knopf, und du suchst dir eins aus."
+		"&bZu dunkel?&r Der Knopf unten links im Inventar schaltet die dunklen Menüs um."
+	]
+	"quest.4B874F03777B1FA1.title": "Noch mehr kleine Helfer"
+	"quest.4BA0323BA564C225.quest_desc": [
+		"Mit diesem Netz träumst du bis Tiefe 12. Es braucht Splitter aus vier Ängsten: Dunkelheit, Tiefsee, Feuer und Hunger."
+	]
+	"quest.4BA0323BA564C225.title": "Silberne Fäden"
+	"quest.4BA806095CBE5031.quest_desc": [
+		"Die Stadt baut, das Netz merkt sich alles, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand."
+		"Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon."
+	]
+	"quest.4BA806095CBE5031.title": "Etwas zieht dich an"
+	"quest.4BF7D647B9C10D97.quest_desc": [
+		"Dein Rohstoff-Weg läuft. Diese Quest erledigt sich von selbst, sobald du im Kapitel deines Wegs so weit bist."
+	]
+	"quest.4BF7D647B9C10D97.title": "Der Himmel gibt etwas her"
+	"quest.4BFB1C2612EDF90B.quest_desc": [
+		"{image:himmelszucht:textures/bild/sonnensystem.png width:192 height:108 align:center}"
+		""
+		"Alle sechs Teile um die letzte Stufe deines Rohstoff-Wegs. Stell sie weit draußen auf, mit 26 Blöcken Luft nach oben und viel Platz ringsum."
+	]
+	"quest.4BFB1C2612EDF90B.title": "Die Sonnenwiege"
+	"quest.4C45220A41779E7F.quest_desc": [
+		"Der Extraktor zapft Stämme an, die Verarbeitung macht aus Latex Gummi. Im Ofen wird daraus Plastik."
+	]
+	"quest.4C45220A41779E7F.title": "Milch vom Baum"
+	"quest.4C80CFBB435F029D.quest_desc": [
+		"Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter."
+	]
+	"quest.4C80CFBB435F029D.title": "Das Herz des Gewitters"
+	"quest.4CD230ADD8C39B5F.quest_desc": [
+		"Häng drei Sternschnuppen an den Himmel und zieh Linien zwischen ihnen. Die Form bestimmt den Zauber, die Farbe seine Art."
+	]
+	"quest.4CD230ADD8C39B5F.title": "Das erste Sternbild"
+	"quest.4CE2287965E612AB.quest_desc": [
+		"Zwei Wege führen dahin. Du kannst den Wither einmal bekämpfen, am besten weit weg von der Insel."
+		"Oder du lässt im Riesenloch Witherskelett und Ghast zusammenstoßen, das kostet 250 Mio. FE und keinen Kratzer."
+	]
+	"quest.4CE2287965E612AB.title": "Der Netherstern"
+	"quest.4CFA1C9CEAA0AC83.quest_desc": [
+		"128 Weltkerne und 4.096 Himmelskristalle. Die Kristalle liefert nur die Himmelsinsel, Kerne presst du aus Splittern."
+	]
+	"quest.4CFA1C9CEAA0AC83.title": "Kern der fremden Inseln"
+	"quest.4D154854AAE805BD.quest_desc": [
+		"Dein Rohstoff-Weg hat die zweite Stufe erreicht. Jetzt kommen Diamant, Osmium, Uran und Certusquarz dazu."
+	]
+	"quest.4D154854AAE805BD.title": "Eine Stufe weiter"
+	"quest.4D4FFD4BF1722937.quest_desc": [
+		"Zehn Millionen FE pro Tick verträgt sie. Dein Berg darf sich anstrengen."
+	]
+	"quest.4D4FFD4BF1722937.title": "Turbine Mk4"
+	"quest.4D7426706671337B.quest_desc": [
+		"Dunkle Materie, Shulkerschalen und ein Netherstern. Jeder verdoppelt die Zahl der Mobs, vier passen hinein."
+	]
+	"quest.4D7426706671337B.title": "Zwillingshorizont"
+	"quest.4D9938D6332B5397.quest_desc": [
+		"Der Platz unten links in der Winde ist für Köder. Sand lockt Wüsten an, Schnee die kalten Inseln."
+		"Es treiben Wiesen, Wüsten und Schneeinseln vorbei. Die übrigen Arten brauchen eine bessere Trommel."
+	]
+	"quest.4D9938D6332B5397.title": "Der richtige Köder"
+	"quest.4DBDC7198DFDA847.quest_desc": [
+		"Netherit und Diamantblöcke halten auch einen Sternenwal. Er trägt einen Garten und das seltene Allthemodium."
+	]
+	"quest.4DBDC7198DFDA847.title": "Kette Stufe 5: Sternengrund"
+	"quest.4E37384183F7ABC9.quest_desc": [
+		"Die riesigen Basen haben in der Mitte Platz für dein ME-System und ringsum Hallen für jedes Thema. Sie brauchen 15.000 bis 40.000 Blöcke."
+		"Klick deshalb statt einer Kiste ein Gerät deines ME-Netzes an, dann kommt das Material direkt von dort."
+	]
+	"quest.4E37384183F7ABC9.title": "Alles unter einem Dach"
+	"quest.4E74172DBF3E90F3.quest_desc": [
+		"Die Steuerung verbindet alle Fässer und Kisten, die sie berühren, zu einem Lager."
+		"Leg hinein, was du willst. Es landet dort, wo schon etwas Gleiches liegt."
+	]
+	"quest.4E74172DBF3E90F3.title": "Ein großes Lager"
+	"quest.4E774F1F95B6AAC9.quest_desc": [
+		"Kohle ist keine Lösung auf Dauer. Such dir &beine&r Stromquelle aus."
+		"Alle Wege liefern auf gleicher Stufe ungefähr gleich viel. Sie sehen nur ganz anders aus und wollen anders behandelt werden."
+	]
+	"quest.4E774F1F95B6AAC9.title": "Woher kommt der Strom?"
+	"quest.4EA65814621734C5.quest_desc": [
+		"Stell den Tausch einmal ein. Danach handelt der Kasten, solange Ware nachkommt."
+	]
+	"quest.4EA65814621734C5.title": "Handel im Schlaf"
+	"quest.4EA6E5AB59B0D2FB.quest_desc": [
+		"Enderman und Wächter ergeben einen Shulker. Wächter bekommst du aus Ertrunkenem und Tintenfisch, Ertrunkene aus Zombie und Tintenfisch."
+	]
+	"quest.4EA6E5AB59B0D2FB.title": "Schalen"
+	"quest.4EAF4E947DBFE043.quest_desc": [
+		"Pro Stück 12 % weniger Strom und Masse. Wenn dein Strom gerade knapp ist, fang hiermit an."
+	]
+	"quest.4EAF4E947DBFE043.title": "Weniger Hunger"
+	"quest.4EE80A9A02F562CB.quest_desc": [
+		"Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen."
+		"&bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst."
+	]
+	"quest.4EE80A9A02F562CB.title": "Bitte anschnallen"
+	"quest.4F2E47DEEEEC9805.quest_desc": [
+		"&bPflanzen&r: Moosrücken (Sand, Ton, Kohle), tiefer Kupferbuckel (Kupfer, Gold, Nickel)"
+		"&bFleisch&r: Frostrochen (Lapis, Zinn, Aluminium), tiefer Glutaal (Quarz, Glowstone, Magma)"
+		"&bStein&r: Kieselflosser (Eisen, Kohle, Kies), tiefer Rotglocke (Redstone, Blei, Silber)"
+	]
+	"quest.4F2E47DEEEEC9805.title": "Spickzettel: Oben"
+	"quest.4F3466948D06DD1F.quest_desc": [
+		"Stämme im Ofen werden zu Holzkohle. Heb ein paar Stücke auf. Gleich entscheidest du, wofür du sie brauchst."
+	]
+	"quest.4F3466948D06DD1F.title": "Glut"
+	"quest.4F35A83A013D3A23.quest_desc": [
+		"Urschuppen gibt es nur beim Häuten. Mehrere Tiere an mehreren Liegeplätzen häuten sich nebeneinander."
+	]
+	"quest.4F35A83A013D3A23.title": "Strahl der Tiefe"
+	"quest.4F5948F287A4285B.quest_desc": [
+		"Das Herz der Küche. Schränke, die ihn berühren, gehören zur Küche, und er kocht direkt aus ihnen."
+	]
+	"quest.4F5948F287A4285B.title": "Der Küchentisch"
+	"quest.4FAF24218AE5452D.quest_desc": [
+		"Damit träumst du bis Tiefe 50. Dort sind zwölf Treffer nötig, und die Angriffe kommen schneller."
+	]
+	"quest.4FAF24218AE5452D.title": "Fäden aus Diamant"
+	"quest.4FB8AA2469BF0917.quest_desc": [
+		"Vier Wände, ein Dach und ein Bett. Der Rest ist Geschmackssache."
+	]
+	"quest.4FB8AA2469BF0917.title": "Endlich ein Haus"
+	"quest.4FC9ED8876B48277.quest_desc": [
+		"Sechs Kristalle, vier Töne je Takt und drei Takte. Jetzt lohnt es sich, ein richtiges Lied zu schreiben."
+	]
+	"quest.4FC9ED8876B48277.title": "Resonanzkern: Klingen"
+	"quest.50219247A96EB5F9.quest_desc": [
+		"Zwölf Kristalle, sechs Takte und ein Leuchten am Himmel. Setz dich nachts einmal daneben."
+	]
+	"quest.50219247A96EB5F9.title": "Die Sinfonie"
+	"quest.506B9751BE48942F.quest_desc": [
+		"Noch mehr Fläche, noch seltenere Erze. Ab jetzt findest du auch antiken Schrott."
+	]
+	"quest.506B9751BE48942F.title": "Kernstufe 4: Kristall"
+	"quest.50C90253C3F1D8C3.quest_desc": [
+		"Wasser auf eine Lavaquelle. Dein Rohstoff-Weg bringt ihn ab der zweiten Stufe auch fertig."
+		"Nimm lieber nicht die Lava aus deiner Bruchstein-Maschine."
+	]
+	"quest.50C90253C3F1D8C3.title": "Kaltes Feuer"
+	"quest.513F0E8466EE90EB.quest_desc": [
+		"Wild und Kupfer ergeben Fels, Wild und Kristall ergeben Blüten. Darin stecken Bausteine und alle Farbstoffe."
+	]
+	"quest.513F0E8466EE90EB.title": "Steine und Blumen"
+	"quest.514FC3080C59CCF1.quest_desc": [
+		"Hacke, Wasser in der Nähe, Licht. Mehr will Weizen nicht."
+		"Duck dich ein paarmal am Feld, dann wächst alles schneller. Das hilft auch bei Zuckerrohr, Kakteen, Kürbissen und Melonen."
+	]
+	"quest.514FC3080C59CCF1.title": "Ein Feld im Himmel"
+	"quest.51AF7BF4899164CF.quest_desc": [
+		"Das Ritual braucht zehn Minuten lang 40 Millionen FE pro Tick. Ein Kraftwerk schafft 20 Millionen, plane also alle drei ein."
+		"Reißt der Strom ab, wird das Herz schwächer. Kommt er zurück, geht es weiter. Verlieren kannst du nichts."
+	]
+	"quest.51AF7BF4899164CF.title": "Alle drei Kraftwerke"
+	"quest.51BC61D6C8BBCD95.quest_desc": [
+		"25 % mehr Strom pro Blitz. Acht passen in den Kessel. Die Masten müssen es aushalten."
+	]
+	"quest.51BC61D6C8BBCD95.title": "Mehr Spannung"
+	"quest.51BE4CC07D675EFD.quest_desc": [
+		"Ab Kernstufe 3 kannst du deinem Planeten Monde geben. Die Orbitstation kommt in die Nähe des Ankers, eine Kiste daneben."
+	]
+	"quest.51BE4CC07D675EFD.title": "Ein Mond geht auf"
+	"quest.51CFCBA8973E5249.quest_desc": [
+		"Singularität, Enderperlenstaub, Himmelssteinstaub und Lava. Aus einer werden zwei halbe."
+	]
+	"quest.51CFCBA8973E5249.title": "Zersplittert"
+	"quest.51E710EA7D1733F1.quest_desc": [
+		"Bis zu vier Zeitpfeiler im Umkreis von 12 Blöcken halten den Riss ruhig. Sie brauchen etwas Strom,"
+		"und den macht der Anker auch aus Kohle im Brennstoffplatz."
+	]
+	"quest.51E710EA7D1733F1.title": "Ruhe bitte"
+	"quest.5207040FC04595D5.quest_desc": [
+		"Der Anfang von Advanced AE. Sie braucht viel Strom und je nach Rezept Wasser oder Lava."
+	]
+	"quest.5207040FC04595D5.title": "Die Reaktionskammer"
+	"quest.52338AF8263FFA57.quest_desc": [
+		"Ein Router hat ein einziges Fach für Waren und neun für Module. Die Module arbeiten der Reihe nach und sagen ihm, was er tun soll."
+	]
+	"quest.52338AF8263FFA57.title": "Ein Block, viele Berufe"
+	"quest.5295AA7CD1FAB915.quest_desc": [
+		"Frost und Smaragd ergeben Gezeiten. Prismarin, Salz und manchmal ein Schwamm, ganz ohne Meer."
+	]
+	"quest.5295AA7CD1FAB915.title": "Das Meer am Ast"
+	"quest.531BA92981D1E0FF.quest_desc": [
+		"Rezept auf ein leeres Muster schreiben, in den Musterverteiler legen, Montagekammer daneben. Dazu ein Handwerksspeicher als Gehirn."
+		"Ab jetzt reicht ein Klick im Terminal."
+	]
+	"quest.531BA92981D1E0FF.title": "Muster und Befehle"
+	"quest.5334E5E52F727825.quest_desc": [
+		"Unter einem &bAmboss&r wird Abgenutztes wieder ganz. Das kostet nur ein wenig Schimmer."
+	]
+	"quest.5334E5E52F727825.title": "Wie neu"
+	"quest.5338BED35304EE5F.quest_desc": [
+		"25 % mehr Erz je Putzbürste. Ein Futterspender daneben senkt den Appetit."
+	]
+	"quest.5338BED35304EE5F.title": "Schrubben hilft"
+	"quest.53A92464E6B172B5.quest_desc": [
+		"Zwei Nethersterne, alle drei Herzen und sein bester Körper. Mehr Golem geht nicht."
+	]
+	"quest.53A92464E6B172B5.title": "Ein Golem aus Sternen"
+	"quest.53D3129CC55E78C3.quest_desc": [
+		"Ein Einsatz macht den Ofen doppelt so schnell oder sparsam. Zwei weitere machen aus ihm einen Schmelzofen oder Räucherofen."
+	]
+	"quest.53D3129CC55E78C3.title": "Eingebaut"
+	"quest.5420AB07CF55A4B7.quest_desc": [
+		"Ein Leviathan am Liegeplatz kann sich auf &bStufe 10&r häuten. Er beginnt wieder klein und bringt dafür für immer 25 % mehr Erz."
+		"Zurück bleiben ein Berg Erz und mindestens zwei &bUrschuppen&r. Bis zu achtmal geht das."
+	]
+	"quest.5420AB07CF55A4B7.title": "Aus der Haut gefahren"
+	"quest.54B27752BF772E19.quest_desc": [
+		"Setz das dritte Sturmherz ein und stell Masten Mk3 dazu, in jedem steckt ein Winzgetriebe. Sie halten 20 Mio. FE pro Blitz aus."
+		"Mit Quarz im Kessel kommst du auf rund 25.000 FE pro Tick."
+	]
+	"quest.54B27752BF772E19.title": "Die Superzelle"
+	"quest.550FBDC77D44120B.quest_desc": [
+		"Ein Setzling, ein Amethystsplitter und eine Frucht. Frostfrüchte geben blaues Zauberholz, Glutfrüchte rotes."
+	]
+	"quest.550FBDC77D44120B.title": "Setzlinge mit Eigenleben"
+	"quest.555D66204435229B.quest_desc": [
+		"In hohem Gras stecken jetzt über dreißig Sorten Gemüse und Kräuter. Daraus wird ein gedeckter Tisch."
+	]
+	"quest.555D66204435229B.title": "Mehr als Weizen"
+	"quest.5586C2D080911B4D.quest_desc": [
+		"Schaff das Sonnensystem mit Leviathan-Angeln und Sturmzucht."
+	]
+	"quest.5586C2D080911B4D.title": "Leviathan-Angeln + Sturmzucht"
+	"quest.55F4EBCAC9000A0F.quest_desc": [
+		"Erze fallen wie mit einer Stufe Glück mehr. Fünf passen hinein."
+	]
+	"quest.55F4EBCAC9000A0F.title": "Glück gehabt"
+	"quest.56505BDBAAB2703D.quest_desc": [
+		"Auf den großen Endinseln liegt ein Schiff vor Anker."
+	]
+	"quest.56505BDBAAB2703D.title": "Am Ende angekommen"
+	"quest.566A8ABE9BD12ED3.quest_desc": [
+		"Alles glitzert, und nichts bleibt lange stehen. Zwei Relikte für den nächsten Rahmen."
+	]
+	"quest.566A8ABE9BD12ED3.title": "Die Kristallzeit"
+	"quest.5705C523B945E8C5.quest_desc": [
+		"Schaff das Sonnensystem mit Zeitriss-Mine und Sturmzucht."
+	]
+	"quest.5705C523B945E8C5.title": "Zeitriss-Mine + Sturmzucht"
+	"quest.5729F764ECF6E4EB.quest_desc": [
+		"Diamantblöcke und Amethyst um das alte Herz. Mit Diamanten im Kessel sind bis zu 290.000 FE pro Tick drin."
+		"Der Hurrikan ist breit. Prüf im Menü, ob deine Masten noch alles fangen."
+	]
+	"quest.5729F764ECF6E4EB.title": "Der Hurrikan"
+	"quest.576D08034BF04525.quest_desc": [
+		"Dieses Werkzeug kann Fähigkeiten lernen. Du setzt sie am Schmiedetisch ein."
+	]
+	"quest.576D08034BF04525.title": "Eine kluge Spitzhacke"
+	"quest.5786EDEF46B3D553.quest_desc": [
+		"Rechtsklick auf das Herz zeigt ein Rad mit zwölf Tönen. Klick welche an. Passen sie zusammen, landet der Klang im &bKlangbuch&r."
+		"Den Strom holst du am Herz oder an einem beliebigen Kristall ab."
+	]
+	"quest.5786EDEF46B3D553.title": "Das erste Lied"
+	"quest.578F2D26EFD0C589.quest_desc": [
+		"19 Schichten. Sein Schatten reicht jetzt bis auf deine Insel. Diamant als Schicht bringt 30 % mehr Hitze."
+	]
+	"quest.578F2D26EFD0C589.title": "Glutherz: Riesenvulkan"
+	"quest.58501B30156664DF.quest_desc": [
+		"Im Inventar öffnet ein kleiner Knopf die kosmetische Rüstung. Was dort liegt, sieht man, geschützt wirst du von der echten."
+	]
+	"quest.58501B30156664DF.title": "Schön statt schwer"
+	"quest.588B02E72C31A4CD.quest_desc": [
+		"Die Sonnenwiege braucht aus jedem Kapitel das Beste. Das hier bekommst du nur am Ende deines Rohstoff-Wegs."
+	]
+	"quest.588B02E72C31A4CD.title": "Teil 1: Das Einzigartige"
+	"quest.588D6E34EDD5E48F.quest_desc": [
+		"Häng einen Musterverteiler an die Kuppel, dann bestellst du sie im ME-Netz und die Stadt arbeitet durch."
+	]
+	"quest.588D6E34EDD5E48F.title": "Sechzehn Herzen"
+	"quest.588E987A88D2106D.quest_desc": [
+		"Wenn 36 Muster nicht reichen, kommt hier die nächste Größe."
+	]
+	"quest.588E987A88D2106D.title": "Noch mehr Muster"
+	"quest.59187B16E9B5E36B.quest_desc": [
+		"Wirf Redstoneblock, Fluix und Leuchtsteinstaub zusammen ins Wasser. Den Kristall lädst du im Lader auf."
+	]
+	"quest.59187B16E9B5E36B.title": "Redstone unter Spannung"
+	"quest.592226C47BAC099F.quest_desc": [
+		"Im Kessel steht unter der Wolke, wie viel Prozent gefangen werden. Bring das Gewitter auf volle Größe und halte die 100."
+		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
+	]
+	"quest.592226C47BAC099F.title": "Kein Blitz geht daneben"
+	"quest.59A819FFCCAE7617.quest_desc": [
+		"Jedes Prisma braucht Sternenstaub in allen sechs Farben. Häng für jede eine Krone in deinen Himmel."
+	]
+	"quest.59A819FFCCAE7617.title": "Licht der Sternweber"
+	"quest.59C667BC82097119.quest_desc": [
+		"Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft."
+	]
+	"quest.59C667BC82097119.title": "Diamanten im Feuer"
+	"quest.5A1E5FC4740909B5.quest_desc": [
+		"Auf Stühle und Sofas kannst du dich wirklich setzen. Kissen gibt es in allen Farben."
+	]
+	"quest.5A1E5FC4740909B5.title": "Setz dich doch"
+	"quest.5A26B54743B4DC53.quest_desc": [
+		"Die Presse entsteht aus der Logik- und der Technikpresse mit einem Splitter dazwischen. Beide gehen dabei drauf, mach vorher Kopien."
+	]
+	"quest.5A26B54743B4DC53.title": "Quantenprozessoren"
+	"quest.5A5841CE83D4B375.quest_desc": [
+		"Diese drei kannst du auch noch bauen. Danach geht es nur mit Kreuzen weiter."
+	]
+	"quest.5A5841CE83D4B375.title": "Glut, Gold und Kristall"
+	"quest.5ABA5F4C35EB4A55.quest_desc": [
+		"Zwei Stück kommen in die Wiege. Mit dem Rest fütterst du deine Halteringe."
+	]
+	"quest.5ABA5F4C35EB4A55.title": "Teil 4: Dunkle Materie"
+	"quest.5B0D875E52AF1B1D.quest_desc": [
+		"Schneller als der erste. Danach kommen Gold, Smaragd, Diamant und Netherit."
+		"Liegt ein anderer Stein darunter, kommt der heraus: zum Beispiel Granit, Diorit, Tuff oder Obsidian. Nur Obsidian verbraucht dabei Lava."
+	]
+	"quest.5B0D875E52AF1B1D.title": "Noch mehr Stein"
+	"quest.5B2187B0F7394023.quest_desc": [
+		"Setz je einen Knoten an die Kiste und an das Ziel. Verbinde beide mit dem Schraubenschlüssel."
+	]
+	"quest.5B2187B0F7394023.title": "Knoten im Netz"
+	"quest.5B81A1D984ABD4B3.quest_desc": [
+		"Eine dunkle Ecke, ein Schwert und ein Schild reichen. Mehr Kämpfe verlangt dieses Kapitel nicht."
+	]
+	"quest.5B81A1D984ABD4B3.title": "Nachtwache"
+	"quest.5BCECFC5C98CA881.quest_desc": [
+		"Bringt Lohenstaub, Glowstone und Netherwarzen, ganz ohne Nether."
+	]
+	"quest.5BCECFC5C98CA881.title": "Der Glutmond"
+	"quest.5BFFE3C04F65C71F.quest_desc": [
+		"Jede Inselart hat drei Fundorte. Das Logbuch zeigt dir, welche noch fehlen."
+	]
+	"quest.5BFFE3C04F65C71F.title": "Alle 42"
+	"quest.5C35A52CC8C60A5D.quest_desc": [
+		"Regale, in denen man die Bücher wirklich sieht. Eine Standuhr passt immer dazu."
+	]
+	"quest.5C35A52CC8C60A5D.title": "Ein Zimmer zum Lesen"
+	"quest.5C819AAB24ADF43B.quest_desc": [
+		"Am Anfang war da ein bisschen Erde und ein einziger Baum. Jetzt kreist über deiner Insel ein Sonnensystem."
+		"Danke fürs Spielen. Der Baum trägt weiter, der Strom hört nicht auf, und Platz für mehr Planeten ist immer."
+	]
+	"quest.5C819AAB24ADF43B.title": "Himmelszüchter"
+	"quest.5C8C345DB1B9A82F.quest_desc": [
+		"&bKernstufe 2: Gestein&r macht den Planeten größer und schneller. Und erst jetzt wachsen Diamant, Osmium, Uran und Certusquarz."
+		"Leg sie im Anker in den Platz für die Kernstufe."
+	]
+	"quest.5C8C345DB1B9A82F.title": "Etwas mehr Druck"
+	"quest.5D35BCA23D90138B.quest_desc": [
+		"Reife Früchte leuchten. Pflück sie einzeln oder klick schleichend auf das Herz, dann fallen alle auf einmal."
+		"Mit der Frucht in der Hand öffnest du sie per Rechtsklick."
+	]
+	"quest.5D35BCA23D90138B.title": "Reif"
+	"quest.5D496ED4383042B7.quest_desc": [
+		"Mit Dunkler Materie gerahmt, 32 Blöcke weit und fast 7.000 Umkehrungen in der Minute. Jetzt passt auch deine ganze Werkhalle unter die Insel."
+	]
+	"quest.5D496ED4383042B7.title": "Weltenspiegel"
+	"quest.5DDF4B40A117E185.quest_desc": [
+		"Jede &bandere Art&r am Liegeplatz macht alle übrigen 5 % ergiebiger. Leg sie versetzt, sie werden größer als man denkt."
+	]
+	"quest.5DDF4B40A117E185.title": "Eine kleine Herde"
+	"quest.5DE409CB5855A1B9.quest_desc": [
+		"Der Glücksbringer wirkt auf Klaue und Harpunentürme wie Glück I. Drei davon passen hinein."
+	]
+	"quest.5DE409CB5855A1B9.title": "Glück am Haken"
+	"quest.5E0556782438AA17.quest_desc": [
+		"Leg einen Eisenblock in den Lader, dann wird daraus die Presse. Der Rest geht wie bei den anderen Prozessoren."
+	]
+	"quest.5E0556782438AA17.title": "Der vierte Prozessor"
+	"quest.5E2AE4584191CDBD.quest_desc": [
+		"Weniger Wasser, weniger Wärme, weniger Staub."
+	]
+	"quest.5E2AE4584191CDBD.title": "Sparsames Wetter"
+	"quest.5E962E6B11083A25.quest_desc": [
+		"Lass ein Lied laufen, bis die Resonanz voll ist. Jede Änderung kostet ein wenig davon, ein &bneuer&r Klang bringt dagegen viel."
+	]
+	"quest.5E962E6B11083A25.title": "Es schwingt"
+	"quest.5E971DD342C0E767.quest_desc": [
+		"Fast jede Maschine von Industrial Foregoing braucht davon ein paar Stück."
+	]
+	"quest.5E971DD342C0E767.title": "Plastik"
+	"quest.5EE303EDBAC11A65.quest_desc": [
+		"Drück &bF8&r, dann färbt sich der Boden. &aGrün&r ist hell genug, dort entsteht kein Monster."
+		"&6Orange&r ist nur am Tag sicher, &cRot&r nie. Stell Fackeln auf, bis alles grün ist."
+		"Mit &bF8&r schaltest du die Farben wieder aus. &bF7&r öffnet das Menü mit Zahlen statt Farben."
+	]
+	"quest.5EE303EDBAC11A65.title": "Wo es zu dunkel ist"
+	"quest.5F1BA00F4934F38B.quest_desc": [
+		"Jeder löst ein Drittel der Zeitknoten für dich, drei lösen alle. Im Rezept steckt ein Relikt der Grünzeit."
+	]
+	"quest.5F1BA00F4934F38B.title": "Knotenfänger"
+	"quest.5F4EAC0FA8B02E6F.quest_desc": [
+		"Ein Ausbruch schleudert glühende Brocken in die Luft. Ein &bLavakelch&r fängt sie auf und macht Strom daraus."
+		"Im Menü steht, wie viele Kelche du für einen vollen Ausbruch brauchst."
+	]
+	"quest.5F4EAC0FA8B02E6F.title": "Fang die Lavabomben"
+	"quest.5F8CD73375618FDD.quest_desc": [
+		"Das Gleiche für Flüssigkeiten. Mit dem Enderbeutel trägst du deine Truhe in der Tasche."
+	]
+	"quest.5F8CD73375618FDD.title": "Lava aus der Ferne"
+	"quest.5FF23C6E496BEA7F.quest_desc": [
+		"Der Netherstern gehört ins letzte Klangherz. Danach kreisen zwölf Klangsphären darum, eine für jeden Ton."
+	]
+	"quest.5FF23C6E496BEA7F.title": "Sphärenklang"
+	"quest.601B6EC34753417B.quest_desc": [
+		"Eine einzige Fackel hält die ganze Insel frei von Monstern. Willst du nachts noch Fleisch sammeln, bau sie erst später."
+	]
+	"quest.601B6EC34753417B.title": "Keine Monster mehr"
+	"quest.601F9B54F17E39AB.quest_desc": [
+		"Zombie und Spinne ergeben eine Hexe. Sie lässt Redstone, Glowstone, Zucker und Glasflaschen fallen."
+	]
+	"quest.601F9B54F17E39AB.title": "Hexenküche"
+	"quest.6036EE57EF61B185.quest_desc": [
+		"Macht Bruchstein aus Wasser und Lava und mahlt ihn gleich weiter zu Kies und Sand."
+	]
+	"quest.6036EE57EF61B185.title": "Steinfabrik"
+	"quest.60558A3D800D0D41.quest_desc": [
+		"Beute, Strom und Erz kommen jetzt von allein. Nur auf der Insel selbst wächst immer noch bloß eine Eiche."
+		"Ein bisschen Dunkle Materie und eine Handvoll Moos könnten das ändern."
+	]
+	"quest.60558A3D800D0D41.title": "Etwas will wachsen"
+	"quest.6063F1E271864FC1.quest_desc": [
+		"Ausbrüche kommen 15 % schneller. Der Strom bleibt gleich, aber der Berg wächst flotter."
+	]
+	"quest.6063F1E271864FC1.title": "Pusten hilft"
+	"quest.60DC5FEC2C535D71.quest_desc": [
+		"{image:himmelszucht:textures/bild/wohnen.png width:192 height:108 align:center}"
+		""
+		"Der eine ist aus Eisen, der andere aus Kupfer. Rechtsklick in die Luft, Block hineinlegen, Muster aussuchen."
+	]
+	"quest.60DC5FEC2C535D71.title": "Zwei Meißel, tausend Muster"
+	"quest.60E62D134084D717.quest_desc": [
+		"Der Fabrik-Einsatz heizt mit Strom und schmilzt ab dem Diamantofen sechs Stapel gleichzeitig. Kohle brauchst du dann nicht mehr."
+	]
+	"quest.60E62D134084D717.title": "Sechs Öfen in einem"
+	"quest.61087B3773A47B63.quest_desc": [
+		"25 % mehr Blöcke je Upgrade, acht passen in den Anker."
+	]
+	"quest.61087B3773A47B63.title": "Mehr Sog"
+	"quest.613BE177FE5D6C15.quest_desc": [
+		"Quarz, Gold, Redstone, Glowstone und Magmablöcke, ganz ohne Nether. Dieses Relikt brauchst du für den ersten Rahmen."
+	]
+	"quest.613BE177FE5D6C15.title": "Die Glutzeit"
+	"quest.62305936A839FA21.quest_desc": [
+		"Kohle ist keine Lösung auf Dauer. Hier oben gibt es etwas Besseres: Wetter."
+		"Der Sturmkessel lässt über sich eine Wolke wachsen. Er braucht &bWasser&r und &bWärme&r."
+	]
+	"quest.62305936A839FA21.title": "Der Sturmkessel"
+	"quest.623108BDFB63DACB.quest_desc": [
+		"Mit Strom zieht die Winde dreimal so schnell. Ein Punkt von Flux Networks daneben reicht. Bis zu 16 Motoren passen hinein."
+	]
+	"quest.623108BDFB63DACB.title": "Rückenwind"
+	"quest.6265C64DCDCEC089.quest_desc": [
+		"&bWo ist es?&r Zeig im Inventar auf einen Gegenstand und drück die Taste für FindMe, dann leuchtet die passende Kiste."
+		"&bZu laut?&r Der kleine Knopf im Inventar macht einzelne Geräusche leiser."
+		"&bAngst um die Welt?&r Alle zwei Stunden legt das Spiel eine Sicherung im Ordner simplebackups an."
+		"&bMüll?&r Der Müllplatz neben dem Inventar nimmt alles, und das zuletzt Weggeworfene kannst du noch zurückholen."
+		"&bWas kann das?&r Halte bei einem verzauberten Buch Umschalt, dann steht da, was es tut."
+	]
+	"quest.6265C64DCDCEC089.title": "Kleine Helfer"
+	"quest.62DEB2F1F105B1A7.quest_desc": [
+		"Alle 24 Klänge. Dein Lied klingt damit fast doppelt so stark, auch wenn du nur acht davon spielst."
+	]
+	"quest.62DEB2F1F105B1A7.title": "Das ganze Klangbuch"
+	"quest.62F544F1C308989D.quest_desc": [
+		"{image:himmelszucht:textures/bild/baum.png width:192 height:108 align:center}"
+		""
+		"Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und ein Moosblock in die Mitte."
+		"Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß."
+	]
+	"quest.62F544F1C308989D.title": "Das Wurzelherz"
+	"quest.6316FA338776050B.quest_desc": [
+		"Skelett und Lohe ergeben ein Witherskelett, dafür braucht es ein Stellares Loch."
+	]
+	"quest.6316FA338776050B.title": "Drei Schädel"
+	"quest.6359DD58A07A3B59.quest_desc": [
+		"Dunkle Materie mit Fluorit ergibt Polonium, mit Uran Plutonium. Kein Spaltreaktor, keine Strahlung, keine Eile."
+	]
+	"quest.6359DD58A07A3B59.title": "Polonium ohne Reaktor"
+	"quest.63831290E149D94B.quest_desc": [
+		"Geht das Futter aus, hält sich der Vulkan mit einem Teil seines Stroms am Leben."
+	]
+	"quest.63831290E149D94B.title": "Er versorgt sich selbst"
+	"quest.63ADA8C0F5466B2B.quest_desc": [
+		"Feuerstein steckt in Kies. &bVier Bruchstein&r an der Werkbank ergeben zwei Kies."
+		"Mit dem Messer bekommst du aus Gras Stroh."
+	]
+	"quest.63ADA8C0F5466B2B.title": "Scharf und praktisch"
+	"quest.63F7F78DCA7CF8A7.quest_desc": [
+		"Vor dem Riss leuchten Knoten auf. Klick sie an oder schieß sie ab: Der Riss wird ruhiger, und du bekommst &bZeitsplitter&r."
+		"Platzt einer, bebt es."
+	]
+	"quest.63F7F78DCA7CF8A7.title": "Zeitknoten"
+	"quest.646619AF29BA95E7.quest_desc": [
+		"Knochenmehl auf Moos macht noch mehr Moos, dazu Azaleen. Ein einziger Block reicht für den Anfang."
+	]
+	"quest.646619AF29BA95E7.title": "Alles so schön grün"
+	"quest.64E84F00C15B4C4B.quest_desc": [
+		"&bGrünzeit&r: Kohle, Kupfer, Eisen, Zinn, Zink, Sand, Lehm, tiefer auch Gold und Redstone, dazu Setzlinge und Samen"
+		"&bEiszeit&r: Blei, Silber, Nickel, Aluminium, Lapis, Eis"
+		"&bGlutzeit&r: Quarz, Gold, Redstone, Schwefel, Glowstone, Magmablöcke"
+	]
+	"quest.64E84F00C15B4C4B.title": "Spickzettel: Frühe Zeiten"
+	"quest.64F40386173221DF.quest_desc": [
+		"Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde."
+	]
+	"quest.64F40386173221DF.title": "Eine Sekunde"
+	"quest.651FB551EC6C959F.quest_desc": [
+		"Alle sechs Ängste überwunden: Du siehst im Dunkeln, atmest unter Wasser, badest in Lava, fällst weich, bleibst unbemerkt und wirst satt."
+	]
+	"quest.651FB551EC6C959F.title": "Furchtlos"
+	"quest.655564DA5D6789F5.quest_desc": [
+		"Rechtsklick öffnet das Menü, dort steht &bRiss öffnen&r. Aus der Grünzeit fliegen Kohle, Kupfer und Eisen herüber."
+		"Warte bis mindestens &bTiefe 25&r und drück auf &bErnte sichern&r, bevor die Unruhe 100 % erreicht. Erst dann gehört dir die Beute."
+	]
+	"quest.655564DA5D6789F5.title": "Der erste Blick zurück"
+	"quest.6556A03968D8955B.quest_desc": [
+		"Beim Spielen wachsen die Kristalle und bringen am Ende doppelt so viel. Ausgewachsen werfen sie &bKlangsplitter&r ab."
+		"Die sammeln sich im Klangherz. Ein Trichter darunter holt sie heraus."
+	]
+	"quest.6556A03968D8955B.title": "Sie wachsen"
+	"quest.6590BE7426A2E787.quest_desc": [
+		"{image:himmelszucht:textures/bild/albtraum.png width:192 height:108 align:center}"
+		""
+		"Stell den Traumfänger höchstens acht Blöcke neben dein Bett. Vor ihm braucht es etwas freien Boden, dort wird gekämpft."
+		"Rüstung und Waffen zählen hier nicht. Du verlierst nie Leben, nur Mut."
+	]
+	"quest.6590BE7426A2E787.title": "Gute Nacht"
+	"quest.65D10D2C0579B24D.quest_desc": [
+		"21 Arten gibt es. Die Fangkarte zeigt, welche dir noch fehlt."
+	]
+	"quest.65D10D2C0579B24D.title": "Meister der Leere"
+	"quest.6601430C8132F561.quest_desc": [
+		"Acht Redstone um einen Obsidian herum. Das andere Rezept mit Grundgestein gibt es hier oben nicht."
+	]
+	"quest.6601430C8132F561.title": "Roter Staub"
+	"quest.666CF0BD2DFA20BD.quest_desc": [
+		"Mehr Früchte, weniger Durst, flinkere Glühwürmchen."
+	]
+	"quest.666CF0BD2DFA20BD.title": "Süßer und sparsamer"
+	"quest.667F127C8A67977B.quest_desc": [
+		"Einmal auf den Kern klicken, danach bringt dich der Handspiegel von überall nach Hause."
+	]
+	"quest.667F127C8A67977B.title": "Heim in einem Blick"
+	"quest.6703FE821B8AA94D.quest_desc": [
+		"Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke kosten neun Eisen, der Rest bleibt dir."
+	]
+	"quest.6703FE821B8AA94D.title": "Eisenzeit"
+	"quest.676195040736AFC3.quest_desc": [
+		"Baut acht Muster gleichzeitig."
+	]
+	"quest.676195040736AFC3.title": "Acht Hände"
+	"quest.6762BBBF8E62C713.quest_desc": [
+		"Beide Karten kommen in dein drahtloses Terminal. Die eine räumt deine Taschen ins Netz, die andere füllt sie auf."
+	]
+	"quest.6762BBBF8E62C713.title": "Taschen auf Autopilot"
+	"quest.67A1604190EA0B2F.quest_desc": [
+		"Schleichen und Rechtsklick in die Luft öffnet den Bauplan. Such dir eins von 101 Gebäuden aus oder tipp ein, was du willst."
+		"Zum Beispiel: &bschwarze Fabrik mit Lila, 30 breit, mit Keller und Paneelen&r."
+	]
+	"quest.67A1604190EA0B2F.title": "Ein Schloss aus der Luft"
+	"quest.67ADC1718FCF65E1.quest_desc": [
+		"Ein Buch und vier Werkzeuge aus Eisen. Zauber setzt du aus Glyphen zusammen, Form zuerst, Wirkung danach."
+	]
+	"quest.67ADC1718FCF65E1.title": "Das Buch der Lehrlinge"
+	"quest.6841D05F4545AD4D.quest_desc": [
+		"Die Laterne verteilt unsichtbare Lichter um sich herum. Dunkle Ecken gibt es danach nicht mehr."
+	]
+	"quest.6841D05F4545AD4D.title": "Licht bis in die Ecken"
+	"quest.685CC81BDCF8A3D7.quest_desc": [
+		"Bruchstein wird zu Kies, Kies zu Sand. Aus Pflanzen macht er Biotreibstoff."
+	]
+	"quest.685CC81BDCF8A3D7.title": "Der Brecher"
+	"quest.686E9EC5DAE407FB.quest_desc": [
+		"Macaws Dächer, Fenster, Türen und Zäune gibt es aus jedem Holz. Sie verbinden sich von selbst."
+	]
+	"quest.686E9EC5DAE407FB.title": "Ein Dach über dem Kopf"
+	"quest.688AD095E53C308F.quest_desc": [
+		"Vier Graviermaschinen in einem Block. Deine Prozessoren danken es dir."
+	]
+	"quest.688AD095E53C308F.title": "Vierfach gravieren"
+	"quest.68B524D7664FA5D9.quest_desc": [
+		"Rechtsklick auf den Laser setzt die Linse ein. Drei passen hinein, jede wirkt wie eine Stufe Glück."
+	]
+	"quest.68B524D7664FA5D9.title": "Glück im Strahl"
+	"quest.68B55603B9B950D9.quest_desc": [
+		"Leg einen gezähmten Albtraum in den Traumfänger. Alle zwei Minuten bringt er Splitter, ganz ohne Kampf."
+	]
+	"quest.68B55603B9B950D9.title": "Er passt auf dich auf"
+	"quest.690758419D849281.quest_desc": [
+		"Öffne den Kran, wähle auf der &bFangkarte&r eine Art und wirf aus. Beißt etwas an, klick schnell auf den Kran."
+		"Wer rechtzeitig anschlägt, bekommt 30 % mehr Erz. Auch wer zu langsam ist, zieht etwas hoch."
+	]
+	"quest.690758419D849281.title": "Er beißt!"
+	"quest.692263AC1BF124F5.quest_desc": [
+		"Alle Schichten voll, 80 % Druck, und dann lässt du ihn &beinstürzen&r. Die obere Hälfte ist weg,"
+		"dafür bleibt er für immer 20 % heißer. Der Knall ist viermal so stark wie sonst, also vorher Platz im Speicher schaffen."
+	]
+	"quest.692263AC1BF124F5.title": "Kaldera"
+	"quest.69326B9353295D3F.quest_desc": [
+		"Der letzte Laser. Mit Netherit, Smaragden und Diamanten schält er den Planeten schneller, als du zusehen kannst."
+	]
+	"quest.69326B9353295D3F.title": "Bohrlaser Mk4"
+	"quest.6999EBA92158CAAB.quest_desc": [
+		"Stell den Schlotkern an den Rand deiner Insel. Der Vulkan wächst &bdort, wohin du beim Setzen schaust&r."
+		"Er frisst Bruchstein. Davon hast du mehr als genug."
+	]
+	"quest.6999EBA92158CAAB.title": "Der Schlotkern"
+	"quest.69BD697374A75107.quest_desc": [
+		"Klick mit dem Verbindungswerkzeug erst die Steuerung an, dann deine Schubladen. Danach ist alles ein Lager."
+		"Mit einem Speicherbus an der Steuerung sieht später auch dein ME-Netz hinein."
+	]
+	"quest.69BD697374A75107.title": "Eine Wand voller Schubladen"
+	"quest.69C309A425B92F5F.quest_desc": [
+		"Ab jetzt bleibt etwas übrig: ein Stück Dunkle Materie pro 2.500 Masse. Sie steckt in fast allem, was noch kommt."
+	]
+	"quest.69C309A425B92F5F.title": "Dunkle Materie"
+	"quest.6A0503EC4BE03E97.quest_desc": [
+		"Wachsen Kupfer und Frost an benachbarten Ästen, fällt beim Ernten ab und zu ein Eisenzweig herunter. Pfropf ihn auf."
+		"Unter &bSorten&r stehen alle Kreuzungen."
+	]
+	"quest.6A0503EC4BE03E97.title": "Gekreuzt"
+	"quest.6A38DCD1F2C6DE81.quest_desc": [
+		"Randloses Glas verbindet sich zu einer einzigen Scheibe. Das Kristallglas schimmert."
+	]
+	"quest.6A38DCD1F2C6DE81.title": "Glas ohne Kanten"
+	"quest.6A46C778D4D624E5.quest_desc": [
+		"Eine kleine Öffnung kostet nichts. Weiter offen gibt es mehr Beute, mehr Tiefe und mehr Unruhe, und der Anker braucht &bStrom&r."
+	]
+	"quest.6A46C778D4D624E5.title": "Weit offen"
+	"quest.6A7ED208B562DBA9.quest_desc": [
+		"Hier drängt dich nichts. Such dir aus, was dir gefällt, die Reihen sind unabhängig voneinander."
+	]
+	"quest.6A7ED208B562DBA9.title": "Mehr als ein Fels"
+	"quest.6A97B03CEF6FE949.quest_desc": [
+		"Ein Rezept ergibt zwei Blitzmasten. Stell sie im Umkreis von 16 Blöcken um den Kessel auf."
+		"Ohne Masten schlagen die Blitze auf der Insel ein. Das tut weh, Blöcke gehen dabei aber nicht kaputt."
+	]
+	"quest.6A97B03CEF6FE949.title": "Fang den Blitz"
+	"quest.6ACCE69670B8773F.quest_desc": [
+		"Die Glutklinge steckt irgendwo in der Netherfestung. Er bringt sie mit, wenn er sie findet."
+	]
+	"quest.6ACCE69670B8773F.title": "Noch warm"
+	"quest.6AEA6A27C7E262A1.quest_desc": [
+		"Osmium, Uran, Certusquarz, Himmelsstein und Prismarin. Ab und zu treibt auch ein Schwamm vorbei."
+		"Der Rahmen braucht gleich zwei Relikte."
+	]
+	"quest.6AEA6A27C7E262A1.title": "Das Urmeer"
+	"quest.6AF20C257A98FF37.quest_desc": [
+		"In der Endsiedlung liegt die letzte der drei Waffen, die nur der Golem findet."
+	]
+	"quest.6AF20C257A98FF37.title": "Aus einer leeren Stadt"
+	"quest.6AF2C1CBAB9040A1.quest_desc": [
+		"Es tauscht Blöcke aus, die schon stehen. Aus der Bruchsteinwand wird in einem Zug eine schöne."
+	]
+	"quest.6AF2C1CBAB9040A1.title": "Tapetenwechsel"
+	"quest.6B118A306D94F5E7.quest_desc": [
+		"Alle in der Nähe des Rituals können jetzt für immer fliegen, in jeder Welt und auch nach dem Tod."
+		"War jemand nicht dabei? Das Herz kurz herausnehmen und mit Rechtsklick benutzen, dann gilt es auch für sie."
+	]
+	"quest.6B118A306D94F5E7.title": "Dir gehört der Himmel"
+	"quest.6B4779C397D28365.quest_desc": [
+		"Alle Wege, alle Kombinationen. Mehr Himmel gibt es nicht zu züchten."
+	]
+	"quest.6B4779C397D28365.title": "Jeder Himmel, den es gibt"
+	"quest.6B61F27487DFFAA7.quest_desc": [
+		"Größere Reichweite und ein Filter für das, was liegen bleiben soll."
+	]
+	"quest.6B61F27487DFFAA7.title": "Kommt alle her"
+	"quest.6B6CDA82EBD656F5.quest_desc": [
+		"Das &bUhrwerk&r öffnet und sichert von selbst. Im Menü stellst du ein, bei welcher Unruhe es zugreift."
+		"Bleib etwas unter 100, denn ein Beben bringt bis zu 12 % auf einmal. Eine Kiste am Anker füllt sich dann ohne dich."
+	]
+	"quest.6B6CDA82EBD656F5.title": "Es tickt von allein"
+	"quest.6B79DE8A9287398D.quest_desc": [
+		"Er schickt jede Zutat an die richtige Seite der Maschine. Damit entfällt die Hälfte deiner Rohre."
+	]
+	"quest.6B79DE8A9287398D.title": "Der klügere Versorger"
+	"quest.6C3133B776F869AF.quest_desc": [
+		"Stell drei Glaskristalle im Umkreis von 8 Blöcken auf. Boden, Wand oder Decke, das ist ihnen egal."
+		"Das Herz spielt sofort los."
+	]
+	"quest.6C3133B776F869AF.title": "Drei Stimmen"
+	"quest.6C40300B46701FA3.quest_desc": [
+		"Im Reiter &bKollision&r wird aus zwei Schatten ein neuer. Skelett und Creeper ergeben eine Lohe."
+		"Beide Eltern bleiben dir erhalten, du brauchst nur 400.000 FE und Schatten auf Stufe 3."
+	]
+	"quest.6C40300B46701FA3.title": "Schatten stoßen zusammen"
+	"quest.6C65397AFEE8FFC5.quest_desc": [
+		"Ein Terminal mit Werkbank. Mit dem Plus in JEI legst du jedes Rezept direkt hinein."
+	]
+	"quest.6C65397AFEE8FFC5.title": "Bauen aus dem Vollen"
+	"quest.6C9FDB7E7CDE1347.quest_desc": [
+		"Von jedem eins. Im Kapitel deines Rohstoff-Wegs steht, wie du an die seltenen kommst."
+	]
+	"quest.6C9FDB7E7CDE1347.title": "Metallsammlung"
+	"quest.6CCB380DBFEE6C25.quest_desc": [
+		"Ein Lagerbus an der Lagersteuerung, und alle Fässer aus Kapitel 2 erscheinen im Terminal."
+	]
+	"quest.6CCB380DBFEE6C25.title": "Alte Kisten, neues Netz"
+	"quest.6D57B8AA2380DE17.quest_desc": [
+		"Das Saugmodul sammelt alles ein, was herumliegt. Tempo-Upgrades lassen den Router öfter arbeiten."
+	]
+	"quest.6D57B8AA2380DE17.title": "Der fleißigste Block der Insel"
+	"quest.6D5CFB31EC267F39.quest_desc": [
+		"Fünf Steinziegel, zwei Eisenbarren und ein Kupferbarren. Über dem Tor brauchst du drei Blöcke Platz für den Steinring."
+		"Dahinter liegen Orte, die es hier oben nicht gibt: Friedhöfe, Festungen und das Ende der Welt."
+	]
+	"quest.6D5CFB31EC267F39.title": "Ein Tor ohne Wand"
+	"quest.6D67CD17FBC222B3.quest_desc": [
+		"Dieselbe Übersicht für unterwegs. Bleibt etwas stehen, sagt dir das Tablet nach zehn Sekunden Bescheid."
+		"Mit &bZeigen&r siehst du die Anlage sogar durch Wände."
+	]
+	"quest.6D67CD17FBC222B3.title": "Die Insel in der Hand"
+	"quest.6DA4FBE43DEC5179.quest_desc": [
+		"Der Ewige Sturm schlägt härter zu als alles davor. Stell die neuen Masten hin, bevor du das Herz einsetzt."
+	]
+	"quest.6DA4FBE43DEC5179.title": "Masten Mk4"
+	"quest.6DEBD745CCAF6F89.quest_desc": [
+		"Ab und zu wünschen sich die Leute etwas. Dafür bekommst du ein Geschenk, und alle feiern 20 Minuten lang."
+	]
+	"quest.6DEBD745CCAF6F89.title": "Ein Wunsch wird wahr"
+	"quest.6E1D30B4EBE116B7.quest_desc": [
+		"Die zweite Stufe liefert rund 1.500 FE pro Tick. Genug für eine ganze Reihe Maschinen."
+	]
+	"quest.6E1D30B4EBE116B7.title": "Mehr davon"
+	"quest.6E2ADB54BB06E6AF.quest_desc": [
+		"Fang mit der Kammer an: 5 mal 5 mal 5 Blöcke, ideal für eine laute Maschinenreihe."
+		"Eine Stube ist 9 Blöcke breit, eine Halle 13. Im Garten wächst sogar Gras."
+	]
+	"quest.6E2ADB54BB06E6AF.title": "Innen größer als außen"
+	"quest.6E616D2C1A00AEE1.quest_desc": [
+		"Der Fang hängt am Haken. Spring auf seinen Rücken und bau die Erze mit der Spitzhacke ab."
+		"Ist er leer, lässt du ihn frei. Jeder Fang verliert Schuppen, die brauchst du für alles Weitere."
+	]
+	"quest.6E616D2C1A00AEE1.title": "Rückenernte"
+	"quest.6EA2E6501A02A3B3.quest_desc": [
+		"Ein Fass mit dieser Erweiterung vernichtet, was nicht mehr hineinpasst. Praktisch gegen Berge von Bruchstein."
+	]
+	"quest.6EA2E6501A02A3B3.title": "Weg damit"
+	"quest.6EC2EF18718BC481.quest_desc": [
+		"Dritte Stufe, rund 25.000 FE pro Tick. In der nächsten Ausbaustufe steckt ein Winzgetriebe aus deiner Stadt."
+	]
+	"quest.6EC2EF18718BC481.title": "Strom im Überfluss"
+	"quest.6ECD8AE29165A399.quest_desc": [
+		"Klickt immer wieder dieselbe Stelle an, links oder rechts, mit jedem Gegenstand."
+	]
+	"quest.6ECD8AE29165A399.title": "Klickt für dich"
+	"quest.6ED07914A09C066B.quest_desc": [
+		"Die Verbindung sammelt Kraft, wenn in der Nähe Pflanzen wachsen. Stell sie neben dein größtes Feld."
+	]
+	"quest.6ED07914A09C066B.title": "Quelle vom Feld"
+	"quest.6EDA3753E0211297.quest_desc": [
+		"Mit der Schmelzlinse geht taubes Gestein zurück in den Anker. Der Planet füttert sich dann zum Teil selbst."
+	]
+	"quest.6EDA3753E0211297.title": "Aus Stein wird Futter"
+	"quest.6EF56606B59F5635.quest_desc": [
+		"Volle Kapsel in die Wiege, 50 Masse pro Sekunde dazu. Er liefert Erz, ohne dass du je wieder einen Laser ausrichten musst."
+		"Schau danach in die Trophäenhalle ganz unten im Buch."
+	]
+	"quest.6EF56606B59F5635.title": "Die erste Umlaufbahn"
+	"quest.6F8C30000EB2F273.quest_desc": [
+		"Tiefe 25 und zwei Ängste zugleich. Gemischte Träume mischen auch ihre Angriffe, geben dafür mehr Beute."
+	]
+	"quest.6F8C30000EB2F273.title": "Goldene Fäden"
+	"quest.6FB2BC7B2215CD3B.quest_desc": [
+		"Zwölf von 24 Klängen. Im Klangbuch steht zu jedem ein Hinweis, manche sind fies."
+	]
+	"quest.6FB2BC7B2215CD3B.title": "Halb voll"
+	"quest.6FC8785C5E9EAF0D.quest_desc": [
+		"Mit dem zweiten Haltering darf das Loch auf 1.500 Masse wachsen. Es wird siebenmal so schnell und hält zwei Schatten."
+	]
+	"quest.6FC8785C5E9EAF0D.title": "Ein Ring hält es fest"
+	"quest.707C86A9601AE4B1.quest_desc": [
+		"Um dein Herz kreist jetzt aus jeder Ecke deiner Insel das Schönste."
+	]
+	"quest.707C86A9601AE4B1.title": "Sieben Meisterstücke"
+	"quest.70ADE179C81F5769.quest_desc": [
+		"Schaff das Sonnensystem mit Mini-Planet und Klangkraftwerk."
+	]
+	"quest.70ADE179C81F5769.title": "Mini-Planet + Klangkraftwerk"
+	"quest.70BA397802F4B2ED.quest_desc": [
+		"Vier Staub um ein Stück Glas. Es gibt sie in allen sechs Farben, und deine Insel sieht nachts sofort besser aus."
+	]
+	"quest.70BA397802F4B2ED.title": "Laternen aus Licht"
+	"quest.71214513CF27204D.quest_desc": [
+		"Auf knospendem Quarz wachsen neue Kristalle, solange er steht. Ein Quarzblock und ein geladener Kristall im Wasser machen den Anfang."
+	]
+	"quest.71214513CF27204D.title": "Kristalle züchten"
+	"quest.7161682DB51382A5.quest_desc": [
+		"Trag ein, wovon immer etwas da sein soll. Wird es knapp, bestellt der Block von selbst nach."
+		"Beim Bestellen zeigt dir AE2 jetzt auch einen Baum mit allen Zwischenschritten."
+	]
+	"quest.7161682DB51382A5.title": "Nie wieder leer"
+	"quest.71AF6702D2A4332D.quest_desc": [
+		"{image:himmelszucht:textures/bild/loch.png width:192 height:108 align:center}"
+		""
+		"Obsidian außen, oben eine Enderperle, in der Mitte ein Stahlgehäuse zwischen zwei Materiekugeln."
+		"Stell ihn frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen."
+	]
+	"quest.71AF6702D2A4332D.title": "Der Loch-Sockel"
+	"quest.72306B02AE43CBB7.quest_desc": [
+		"Öffne den Anker und lege &bBruchstein oder Erde&r in die Futterplätze links."
+		"Block für Block wächst jetzt eine Kugel über dir. Baust du etwas ab, wächst es nach, solange Futter da ist."
+		"Hitze und Druck stehen beide auf 10. Bis dahin kosten sie nichts."
+	]
+	"quest.72306B02AE43CBB7.title": "Fütterungszeit"
+	"quest.7239E19CBF14F781.quest_desc": [
+		"Neun Kristalle, vier Takte. In jedem Lapiskristall dreht sich ein &bWinzgetriebe&r, sonst käme er aus dem Takt."
+		"Ab dieser Stufe kannst du dein Lied auch sehen: Es spielt mit Lichtbalken."
+	]
+	"quest.7239E19CBF14F781.title": "Der Chor"
+	"quest.729748C3547A14F5.quest_desc": [
+		"Unterschränke, Hängeschränke und eine Spüle. Terrakotta entsteht aus Ton im Ofen."
+	]
+	"quest.729748C3547A14F5.title": "Eine ganze Küchenzeile"
+	"quest.72C27DFE1AA7EBC5.quest_desc": [
+		"Nahe am Loch läuft die Zeit schneller, und die Linse lenkt das auf deine Maschinen."
+		"Jeder zusätzliche Tick kostet Strom, behalte also deinen Speicher im Blick."
+	]
+	"quest.72C27DFE1AA7EBC5.title": "Die Zeitlinse"
+	"quest.73AAFE1C4FD26643.quest_desc": [
+		"25 % mehr Druck und damit Strom. Acht passen in den Schlotkern."
+	]
+	"quest.73AAFE1C4FD26643.title": "Mehr Hitze"
+	"quest.73DFD4D50DF2938B.quest_desc": [
+		"Osmium gibt es ab der zweiten Rohstoff-Stufe. Mekanism braucht es überall."
+	]
+	"quest.73DFD4D50DF2938B.title": "Helles Metall"
+	"quest.73F95564F7E82033.quest_desc": [
+		"Der Lader nimmt Strom direkt vom Flux-Punkt. Ein Kristall hinein, kurz warten, geladen heraus."
+	]
+	"quest.73F95564F7E82033.title": "Unter Spannung"
+	"quest.7473899AA0B66867.quest_desc": [
+		"Kupfer und Glut ergeben Funken, Wild und Glut ergeben Ruß. In den Rußfrüchten steckt auch Uran."
+	]
+	"quest.7473899AA0B66867.title": "Funken und Ruß"
+	"quest.74B17403B2AB2201.quest_desc": [
+		"Setz einen ME-Speicherbus an den Sockel und gib ihm eine hohe Priorität. Der Sockel nimmt nur, was noch fehlt, und davon nie zu viel."
+		"Vorsicht: Er greift sofort zu. Heb dir auf, was du selbst noch brauchst."
+	]
+	"quest.74B17403B2AB2201.title": "Das Netz arbeitet mit"
+	"quest.74EEFCD162413B21.quest_desc": [
+		"Creeper und Huhn ergeben einen Ghast. Frag nicht, wie."
+	]
+	"quest.74EEFCD162413B21.title": "Tränen ohne Tränen"
+	"quest.75792E093BFD466F.quest_desc": [
+		"So feine Zahnräder schafft keine Maschine. Die Stadt baut sie unter &bAufträge&r aus Eisen, Kupfer, Gold und Redstone."
+		"Ohne sie kommt deine Stromquelle nicht über die zweite Stufe hinaus."
+	]
+	"quest.75792E093BFD466F.title": "Winzgetriebe"
+	"quest.7589D80ED8161137.quest_desc": [
+		"Wassereimer in den Kessel, warten, zusehen. Nach gut drei Minuten ist das Wölkchen ausgewachsen."
+		"Der Strom ist an jedem Mast und am Kessel derselbe."
+	]
+	"quest.7589D80ED8161137.title": "Das Wölkchen"
+	"quest.75B29C6739D3F8F5.quest_desc": [
+		"Unter einem &bZaubertisch&r löst sich jede Verzauberung in ein eigenes Buch. Der Gegenstand bleibt dir."
+	]
+	"quest.75B29C6739D3F8F5.title": "Zauber ab, Helm bleibt"
+	"quest.75C386B7656D81E5.quest_desc": [
+		"Nach Stufe 2 der Netherfestung steht das Ende offen. Eine Enderperle oder Federfall schützt ihn dort vor der Leere."
+	]
+	"quest.75C386B7656D81E5.title": "Am Rand von allem"
+	"quest.761CA1D18B572A0B.quest_desc": [
+		"Hier entstehen bessere Maschinenrahmen und Tempoerweiterungen."
+	]
+	"quest.761CA1D18B572A0B.title": "Die Auflösungskammer"
+	"quest.76472F6292DA596B.quest_desc": [
+		"Stell einen zu Hause auf und einen dort, wo du oft hinmusst. Einmal anklicken, dann kennst du ihn."
+	]
+	"quest.76472F6292DA596B.title": "Zwei Enden eines Weges"
+	"quest.7653E210D0CF73F5.quest_desc": [
+		"Mehr geht nicht. Fast nicht. Im Kapitel deines Wegs steht, was danach noch kommt."
+	]
+	"quest.7653E210D0CF73F5.title": "Die letzte Rohstoff-Stufe"
+	"quest.77439F3BB00798C7.quest_desc": [
+		"Geduckt auf die Winde klicken, und du gleitest an der Kette hinüber. Der Lichtfaden führt zum Inselherz."
+		"Hast du es berührt, liefert die Insel von da an in das Lager der Winde."
+	]
+	"quest.77439F3BB00798C7.title": "Herzklopfen"
+	"quest.77ACA06E669385A9.quest_desc": [
+		"Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin."
+	]
+	"quest.77ACA06E669385A9.title": "Mehr Taschen"
+	"quest.77E9FB56F83DD635.quest_desc": [
+		"Er mag &bPflanzen&r und schwimmt ganz oben. Auf seinem Panzer liegen Sand, Ton, Moos und Kohle."
+	]
+	"quest.77E9FB56F83DD635.title": "Der Moosrücken"
+	"quest.78169B2968AF28F9.quest_desc": [
+		"Eine Insel auf Stufe 8. Darauf passt inzwischen ein ganzes Dorf."
+	]
+	"quest.78169B2968AF28F9.title": "Kontinent"
+	"quest.7821CC166878CEF3.quest_desc": [
+		"Glas, Amethyst, Quarz und ein Diamant, geschliffen von sehr kleinen Händen. Ohne sie wird dein Rohstoff-Weg nicht mehr schneller."
+	]
+	"quest.7821CC166878CEF3.title": "Winzlinsen"
+	"quest.783CD59AD813B593.quest_desc": [
+		"Hitze 100, Druck 88. Nur im Sonnensystem wächst Vibranium als Erz, bei 88 und 100 ist es Unobtainium."
+	]
+	"quest.783CD59AD813B593.title": "Eine Welt aus Vibranium"
+	"quest.7844A47BE5B4DD05.quest_desc": [
+		"Setz die Perle in den Liegeplatz. Der Leviathan schwebt nun neben deiner Insel und liefert Erz, solange er satt ist."
+		"Hungrig bringt er nur noch ein Zehntel. Ein Trichter mit Futter löst das."
+	]
+	"quest.7844A47BE5B4DD05.title": "Er bleibt"
+	"quest.78D186789554DE9B.quest_desc": [
+		"Setz einen Entro-Samen auf einen Fluixblock. Auf dem Block wachsen dann Entro-Kristalle, die du abbauen kannst."
+	]
+	"quest.78D186789554DE9B.title": "Entro"
+	"quest.79820BDC9C75CD4F.quest_desc": [
+		"Strand gibt es hier oben keinen. Sand kommt wie alles andere von deinem Rohstoff-Weg."
+		"Kies machst du auch aus Bruchstein."
+	]
+	"quest.79820BDC9C75CD4F.title": "Sand"
+	"quest.79D9B1DF4FA616B3.quest_desc": [
+		"Ein einziger Rechner für alle Aufträge gleichzeitig. Er wird bis zu 7 Blöcke groß, für den Anfang reicht 3 x 3 x 3."
+	]
+	"quest.79D9B1DF4FA616B3.title": "Der Quantencomputer"
+	"quest.79F1A527D82CE9DB.quest_desc": [
+		"12 % weniger Futter je Sparrost, fünf passen hinein. Basalt und Obsidian im Futterplatz halten außerdem länger als Bruchstein."
+	]
+	"quest.79F1A527D82CE9DB.title": "Genügsamer Berg"
+	"quest.7A3326F1B2DB4AE9.quest_desc": [
+		"Ab 50 Millionen Licht kannst du von vorn anfangen. Das Urlicht bleibt dir und macht alles für immer stärker."
+	]
+	"quest.7A3326F1B2DB4AE9.title": "Ein neuer Himmel"
+	"quest.7A6001F8F51830DD.quest_desc": [
+		"Ist der Tiefenbalken voll, also bei &bTiefe 100&r, bringt das Sichern ein Relikt mit. Es öffnet die nächste Epoche."
+		"Vorher lohnt sich ein Zeitpfeiler."
+	]
+	"quest.7A6001F8F51830DD.title": "Das Relikt der Grünzeit"
+	"quest.7A9C852F901414BB.quest_desc": [
+		"Schaff das Sonnensystem mit Zeitriss-Mine und Vulkanzucht."
+	]
+	"quest.7A9C852F901414BB.title": "Zeitriss-Mine + Vulkanzucht"
+	"quest.7ACC2E8EBEDD78E5.quest_desc": [
+		"Alles auf einmal im Gepäck. Danach weißt du, warum du dir Maschinen baust."
+	]
+	"quest.7ACC2E8EBEDD78E5.title": "Tausend Steine"
+	"quest.7B593D865CF56D3F.quest_desc": [
+		"Mehr als eine Holzspitzhacke brauchst du nicht, um von hier wegzukommen."
+	]
+	"quest.7B593D865CF56D3F.title": "Werkzeug aus Holz"
+	"quest.7B62407BB29EBDBB.quest_desc": [
+		"Aus dem Korb fliegen Glühwürmchen los und holen reife Früchte aus 32 Blöcken Umkreis. Eine Leitung daneben, fertig."
+	]
+	"quest.7B62407BB29EBDBB.title": "Glühwürmchen im Korb"
+	"quest.7BA36592DBC8CC4F.quest_desc": [
+		"Halt ein Modul in der Hand und öffne es mit einem Rechtsklick. Dort stellst du die Richtung und den Filter ein."
+		"Holen auf der einen Seite, schicken auf der anderen, und die Kiste leert sich von selbst."
+	]
+	"quest.7BA36592DBC8CC4F.title": "Holen und schicken"
+	"quest.7BAA88D576E93C5D.quest_desc": [
+		"Diamanten gibt es erst ab der zweiten Stufe deines Rohstoff-Wegs."
+		"Alles bis hierher war Handarbeit. Zeit für eine Stromquelle, die zu einer Insel im Himmel passt."
+	]
+	"quest.7BAA88D576E93C5D.title": "Funkeln im Dunkeln"
+	"quest.7BC4BAC34007DD0B.quest_desc": [
+		"Acht Eisen um einen Ofen, und er schmilzt ein Viertel schneller. Kupfer geht auch, bringt aber weniger."
+	]
+	"quest.7BC4BAC34007DD0B.title": "Ein Ofen mit Rüstung"
+	"quest.7BCDBACDE6A006A1.quest_desc": [
+		"Sie braucht etwa 40 Minuten. Was als Nächstes reift, wählst du im Menü, nimm zuerst das Herz."
+		"Essen wirkt für immer, auch nach dem Tod. Heb dir später eine zweite auf, die Sterne verlangen danach."
+	]
+	"quest.7BCDBACDE6A006A1.title": "Die Kronenfrucht"
+	"quest.7BD0488C3A41C3D1.quest_desc": [
+		"Bis zu 16 Segmente passen in die Orbitstation und liefern zufällige Erze."
+	]
+	"quest.7BD0488C3A41C3D1.title": "Ein Ring aus Stein"
+	"quest.7BD4DC56DBEC8303.quest_desc": [
+		"25 % mehr Strom je Verstärker, acht passen hinein."
+	]
+	"quest.7BD4DC56DBEC8303.title": "Lauter geht immer"
+	"quest.7BE8E9E2AEF73E29.quest_desc": [
+		"Viermal so viel Erz pro Schuss. Die alten Türme stecken im Rezept."
+	]
+	"quest.7BE8E9E2AEF73E29.title": "Größere Harpunen"
+	"quest.7C5A313BFF4BC785.quest_desc": [
+		"Drei Ängste auf einmal, bis Tiefe 100. Antiker Schrott für das Netherit steckt ab Stufe 4 in jedem Rohstoff-Weg."
+	]
+	"quest.7C5A313BFF4BC785.title": "Mondnetz"
+	"quest.7C61C3CD083CF28D.quest_desc": [
+		"Klick mit einer Stern- oder Morgenrotfrucht auf den Planeten-Anker. Er bringt danach für immer 3 % mehr Erz, bis zu zehnmal."
+	]
+	"quest.7C61C3CD083CF28D.title": "Der Planet kostet"
+	"quest.7C70355CBC240951.quest_desc": [
+		"Eine Fabrik ist eine Maschine mit mehreren Plätzen. Der Bausatz lässt sich auch direkt auf die stehende Maschine setzen."
+	]
+	"quest.7C70355CBC240951.title": "Drei auf einmal"
+	"quest.7C86D407BA2D8F93.quest_desc": [
+		"Ab Tiefe 20 bleibt von jedem Albtraum mindestens eine Perle übrig. Du brauchst sie für die beiden besten Netze."
+		"Wer lange wach bleibt, träumt heftiger und bekommt mehr Splitter."
+	]
+	"quest.7C86D407BA2D8F93.title": "Was unten liegt"
+	"quest.7D08481504232F53.quest_desc": [
+		"Sie stecken in gefangenen Lavabomben und liegen danach im Schlotkern. Ohne sie wird der Berg nie größer."
+	]
+	"quest.7D08481504232F53.title": "Glutsplitter"
+	"quest.7D3103B8B8972E1B.quest_desc": [
+		"Drei violette Sterne im Kreis, und in Reichweite des Webstuhls trägt dich der Himmel."
+	]
+	"quest.7D3103B8B8972E1B.title": "Abheben"
+	"quest.7D4B7D51CB1D53BB.quest_desc": [
+		"Eine Dampfturbine im Umkreis von 16 Blöcken macht aus Druck stetig Strom."
+		"Anzapfen kannst du ihn an der Turbine, am Kelch und am Schlotkern."
+	]
+	"quest.7D4B7D51CB1D53BB.title": "Dampf in der Leitung"
+	"quest.7D7C8A61DEA0446F.quest_desc": [
+		"Der Körper kommt vom ersten Elternteil, die Erze von &bbeiden&r. Bis zu drei Arten passen in einen Stammbaum."
+		"Ein großer Körper mit den Erzen, die dir fehlen: Das ist die Kunst."
+	]
+	"quest.7D7C8A61DEA0446F.title": "Das Beste aus beiden"
+	"quest.7D7CB5A9D628EF3B.quest_desc": [
+		"Die Schalensteuerung kommt direkt neben den Anker. Heiße Planeten geben viel mehr Strom als kalte."
+		"Offen lässt sie die Laser durch, geschlossen bringt sie mehr. Ab 75 Grad überhitzt sie."
+	]
+	"quest.7D7CB5A9D628EF3B.title": "Eine Schale um den Planeten"
+	"quest.7DA1650D506F7D3F.quest_desc": [
+		"Zufriedene Leute arbeiten schneller. Ein Park wirkt auf Häuser bis zwei Plätze weiter."
+	]
+	"quest.7DA1650D506F7D3F.title": "Ein bisschen Grün"
+	"quest.7DB5F3314513813D.quest_desc": [
+		"Steck die Karte in deinen drahtlosen Zugriffspunkt. Danach reicht das Lager so weit wie die Welt."
+		"Eine zweite Karte schafft es sogar in andere Dimensionen."
+	]
+	"quest.7DB5F3314513813D.title": "Empfang überall"
+	"quest.7DC52224F509575B.quest_desc": [
+		"Ab dieser Stufe entsteht nebenbei Tiefenglas, ein Stück für je 10.000 Schimmer."
+		"Zwei Winzlinsen aus deiner Stadt stecken in diesem Rahmen."
+	]
+	"quest.7DC52224F509575B.title": "Tiefer Spiegel"
+	"quest.7E2A9054939B07B1.quest_desc": [
+		"Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben."
+		"Den Strom holt er sich aus dem Anker."
+	]
+	"quest.7E2A9054939B07B1.title": "Bohrlaser"
+	"quest.7E3249D036100F51.quest_desc": [
+		"Osmium und Redstone in den Infusor. Davon brauchst du viele."
+	]
+	"quest.7E3249D036100F51.title": "Einfacher Schaltkreis"
+	"quest.7E9C37793FA77811.quest_desc": [
+		"Ab fünf Schichten ist aus dem qualmenden Loch ein Schlackenkegel geworden. Stell noch ein paar Kelche dazu."
+	]
+	"quest.7E9C37793FA77811.title": "Ein richtiger Berg"
+	"quest.7E9F583430E467A7.quest_desc": [
+		"Dorfbewohner lassen sich aufheben und in diese Kästen setzen. Sie laufen nicht weg und fallen nirgends hinunter."
+		"Der zweite Kasten macht aus einem Zombie-Dorfbewohner wieder einen gesunden."
+	]
+	"quest.7E9F583430E467A7.title": "Ein Dorf im Glaskasten"
+	"quest.7EC2441224973F67.quest_desc": [
+		"Steht ein Turm neben dem Kran und hat Strom, holt er sich Erz von allem, was vorbeischwimmt. Bis zu vier passen an einen Kran."
+	]
+	"quest.7EC2441224973F67.title": "Harpunenturm"
+	"quest.7EDF77A88C517E69.quest_desc": [
+		"Normalerweise steckt er in Meteoriten. Bei dir liefert ihn dein Rohstoff-Weg."
+	]
+	"quest.7EDF77A88C517E69.title": "Stein aus dem Himmel"
+	"task.005BFBAD847E6503.title": "Diesen Weg gehe ich"
+	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
+	"task.007734DF9780E42D.title": "Etwas entbrannt"
+	"task.02EE5A80160BD697.title": "Meine Halle steht"
+	"task.03D720820DD4C7C5.title": "Diesen Weg gehe ich"
+	"task.04D6FC593B38E087.title": "Drei Sterne im Kreis verbunden"
+	"task.06E71F3DAAA69017.title": "Verstanden"
+	"task.07EF4412733CDA25.title": "Kiste ausgeräumt"
+	"task.08B6B0F9D866CD1B.title": "Neun Rohstoffe fließen endlos"
+	"task.09797A17F763D25D.title": "Meine Stadt ist eine Metropole"
+	"task.0BDF9990E8027ACB.title": "Ein Albtraum hält Nachtwache"
+	"task.0D93A8F21E37A8A7.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.0F3F03E85EBD57EB.title": "Mein Haus ist fertig"
+	"task.0F65CE4F7B6A9E85.title": "Dein eigenes Sonnensystem"
+	"task.106F0D595C55F5E7.title": "Flickzeug eingelegt"
+	"task.10E2F7EBC61430BB.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.1178F150DBE90DD1.title": "Ein Leviathan aus der Urtiefe liegt am Platz"
+	"task.12419751189C9643.title": "Etwas aufgefrischt"
+	"task.1381E9F938251FA5.title": "Zwei Metalle, die ich nicht kannte"
+	"task.170DECAA36F789B5.title": "Klang, Sturm und Vulkan laufen zugleich"
+	"task.17AFBBE9F4438957.title": "Etwas zerlegt"
+	"task.19F792B7D8054F0D.title": "Erfahrung aus dem Sockel geholt"
+	"task.1B6D40F575843871.title": "Mein Weltenbaum steht"
+	"task.1C5F58C262AEABD3.title": "Gemerkt"
+	"task.1EB8EAA0C6795A33.title": "Mein ME-Netz füllt den Sockel"
+	"task.20B4EC4A11D35A93.title": "Dein eigenes Sonnensystem"
+	"task.2127B1599B7FB8A9.title": "Alle drei Köder ausprobiert"
+	"task.21BDB66AC3C41849.title": "Ich wohne im Baum"
+	"task.24D3809AD68DAE97.title": "Bereit für Nachbarn"
+	"task.26E707BA5C621DD9.title": "Diesen Weg gehe ich"
+	"task.27FACD1FC56AE34F.title": "Ich fliege, wohin ich will"
+	"task.28674DBE4196011F.title": "Alles hell"
+	"task.2885A064B8850F9B.title": "Ausprobiert"
+	"task.28E0D45620E51F1F.title": "Drei Klänge gefunden"
+	"task.2C2B0B0756C93F59.title": "Etwas entzaubert"
+	"task.2D318502BA3DDCD5.title": "Einen Wunsch erfüllt"
+	"task.2D3510B5197576D5.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.2D8CCC2DD7CD34BB.title": "Schmelzhütte gebaut"
+	"task.2D90E132BAFA48BF.title": "Meine Basis steht"
+	"task.2E3FDF80B90A7305.title": "Mein Lied hat drei verschiedene Klänge"
+	"task.2E742320E7BCD6FD.title": "Gewürfelt"
+	"task.2E7D723062A29E9B.title": "Verstanden"
+	"task.31BF164BC10B4FC5.title": "Ich habe eine Aussichtsplattform"
+	"task.324FD8A8FBE0412D.title": "Park neben Wohnhäusern"
+	"task.32BB6E3A90C11855.title": "Verstanden"
+	"task.32CB95B52F5FF0B3.title": "Den Himmel neu begonnen"
+	"task.34B1C589B34B0347.title": "Eine Sanduhr dreht die Zeit schneller"
+	"task.354D5BD742D53189.title": "Sechs Planeten kreisen um meine Sonne"
+	"task.354E8D2A969BA909.title": "In meiner Stadt wohnt jemand"
+	"task.360B8757AB6F9C69.title": "Das Loch frisst eigene Beute"
+	"task.364A13A14671833B.title": "Diesen Weg gehe ich"
+	"task.399E28C462C8BA25.title": "Gewitter ausgewachsen, 100 % gefangen"
+	"task.3AAB46E7632DD46D.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.3C54592943624E41.title": "Gemerkt"
+	"task.3D9C53F4C17D2FA3.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.3E017ECBC1129C59.title": "Verstanden"
+	"task.409F32C299E0074B.title": "Gemerkt"
+	"task.42F3544D8DC8CA5D.title": "Der Planet hat eine Sternfrucht bekommen"
+	"task.4471344E6288449F.title": "Ich richte mich ein"
+	"task.4508E79E292C9F4D.title": "Gemerkt"
+	"task.45106923AAF02CB3.title": "Über dem Sockel schwebt ein Mikroloch"
+	"task.451F34D196BF9ECF.title": "Auch gut zu wissen"
+	"task.46647C53F03A7E61.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.4AEC34C5A00697F3.title": "Dein eigenes Sonnensystem"
+	"task.4E07323619D89F83.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.4EC565263323F829.title": "Dein eigenes Sonnensystem"
+	"task.5040FB407F124B93.title": "Ausprobiert"
+	"task.52EDA7686C782B17.title": "Ich habe mir den Himmel angesehen"
+	"task.57936125F1FAAE2D.title": "Gut zu wissen"
+	"task.594F03C939936635.title": "Kompost kommt automatisch"
+	"task.5952A18ED0203C8D.title": "Er zieht allein los"
+	"task.5B4AA1F59AADB735.title": "Mein Palast steht"
+	"task.5BA0F407D95ED1F9.title": "Gemerkt"
+	"task.5C77F0EA1C03A2F3.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.5CBCECFCD7CF8977.title": "Diesen Weg gehe ich"
+	"task.5EC4F66966417DF9.title": "Die Öffnung auf mehr als 25 % gestellt"
+	"task.5F9C1487A21AAD75.title": "Zur Stadt ausgebaut"
+	"task.61BE4A81B9252CB7.title": "Eine Farbe mit Köder angelockt"
+	"task.6232D3892809D693.title": "Ein Planet kreist um meine Sonne"
+	"task.62AED3117B7925A7.title": "Ich baue mir eine Halle"
+	"task.63CAA0F6F00BEA83.title": "Dein eigenes Sonnensystem"
+	"task.64083742D40AB53B.title": "Die Stadt hat Strom"
+	"task.648A6231DED4D2FB.title": "Ein Schatten kreist um mein Loch"
+	"task.64D96EBDB9DEBB91.title": "Gemerkt"
+	"task.65113D29FAEE8C11.title": "Der Golem ist zurück"
+	"task.667B5D20B867F215.title": "Mit dem Drachen eine Insel erschaffen"
+	"task.67251D0B6A5B922D.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.67398A84A2ACA2C1.title": "Die Halle ist voll"
+	"task.6835462CE49670C9.title": "Ich sehe gut aus"
+	"task.68E92BAD0CD1E0BB.title": "Strom zu Schimmer verdichtet"
+	"task.6A7EE48D0C148D6B.title": "Diesen Weg gehe ich"
+	"task.6B52D375BC6F6E51.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.6C8A656785836715.title": "Ich fliege"
+	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
+	"task.6F3571C197A58C6D.title": "Dein eigenes Sonnensystem"
+	"task.701A606F7E38ABB9.title": "Dein eigenes Sonnensystem"
+	"task.71373FF2353FE6C9.title": "Dein eigenes Sonnensystem"
+	"task.71DB33C831B0B735.title": "Gemerkt"
+	"task.739E6EF55C61F609.title": "Gemerkt"
+	"task.73A98B1952AA7539.title": "Ich habe eins übrig"
+	"task.749C0329AB365B77.title": "Eine Insel mit Köder angelockt"
+	"task.7505DBFBDD640FDF.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.75D854C1C35F6431.title": "Etwas abgeschrieben"
+	"task.7A0F29328980FD2B.title": "Meine Insel läuft immer"
+	"task.7B7F34D7A5DA08C1.title": "Mein erster Blitz ist im Mast"
+	"task.7BF85764B07DD923.title": "Ich fliege!"
+	"task.7C0959A36E656287.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.7C1EFDAD90FCD1F1.title": "Dein eigenes Sonnensystem"
+	"task.7C83200657B41541.title": "Eine Schicht selbst gewählt"
+	"task.7CE724BCDD14A89F.title": "Zwei Supernovas gezündet"
+	"task.7D8BFE9CF855EBB9.title": "Zur Großstadt ausgebaut"
+	"task.7DB2653B08143739.title": "Der Planet wächst"
+	"task.7DF3789CBD025CF1.title": "Über meiner Insel brennt eine Sonne"
+}

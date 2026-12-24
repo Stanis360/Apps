@@ -227,6 +227,26 @@ def pruefe(alle, items):
         raise SystemExit("\n".join(fehler))
 
 
+def uebersetze(sprache):
+    """Ersetzt jede deutsche Zeile durch die englische. Fehlt eine oder ist eine übrig, bricht das Skript ab."""
+    tabelle = json.loads((HIER / "englisch.json").read_text())
+    benutzt, fehlt = set(), []
+
+    def zeile(text):
+        if not text or text.startswith("{image"):
+            return text
+        benutzt.add(text)
+        if text not in tabelle:
+            fehlt.append(text)
+        return tabelle.get(text, text)
+
+    ergebnis = {k: [zeile(z) for z in v] if isinstance(v, list) else zeile(v) for k, v in sprache.items()}
+    if fehlt or set(tabelle) - benutzt:
+        raise SystemExit("\n".join([f"ohne Übersetzung: {z}" for z in fehlt]
+                                   + [f"Übersetzung ohne Text: {z}" for z in tabelle if z not in benutzt]))
+    return ergebnis
+
+
 def main():
     items = set(json.loads(Path(sys.argv[1]).read_text())["items"]) if len(sys.argv) > 1 else set()
     alle = lade_kapitel()
@@ -248,7 +268,7 @@ def main():
         "default_quest_shape": "circle", "default_reward_team": False, "detection_delay": 20, "disable_gui": False,
         "drop_book_on_death": False, "drop_loot_crates": False,
         "emergency_items": [{"count": 2, "id": "minecraft:oak_sapling"}, {"count": 4, "id": "minecraft:bread"}],
-        "emergency_items_cooldown": 300, "fallback_locale": "de_de", "grid_scale": 0.5, "lock_message": "",
+        "emergency_items_cooldown": 300, "fallback_locale": "en_us", "grid_scale": 0.5, "lock_message": "",
         "pause_game": False, "progression_mode": "flexible", "show_lock_icons": True, "version": 13,
     }) + "\n")
 
@@ -291,10 +311,10 @@ def main():
             "quest_links": [], "quests": quests}) + "\n")
         print(f"{kap.titel}: {len(kap.quests)} Quests")
 
-    # Das Pack ist deutsch. Wer Minecraft auf Englisch spielt, sieht denselben Text.
-    text = snbt(dict(sorted(sprache.items()))) + "\n"
-    for code in ("de_de", "en_us"):
-        (ZIEL / f"lang/{code}.snbt").write_text(text)
+    # Geschrieben wird das Questbuch auf Deutsch. Die Übersetzung steht Zeile für Zeile in englisch.json.
+    englisch = uebersetze(sprache)
+    for code, texte in (("de_de", sprache), ("de_at", sprache), ("de_ch", sprache), ("en_us", englisch)):
+        (ZIEL / f"lang/{code}.snbt").write_text(snbt(dict(sorted(texte.items()))) + "\n")
 
 
 if __name__ == "__main__":

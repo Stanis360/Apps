@@ -12,18 +12,18 @@ ItemEvents.rightClicked('himmelszucht:himmelswuerfel', event => {
   const name = spieler.username
   const zeige = (rohstoff, strom, fertig) => {
     const text = [
-      { text: rohstoff.titel, color: rohstoff.farbe, bold: fertig },
+      { translate: `weg.himmelszucht.${rohstoff.name}`, color: rohstoff.farbe, bold: fertig },
       { text: '  +  ', color: 'gray', bold: false },
-      { text: strom.titel, color: strom.farbe, bold: fertig }
+      { translate: `weg.himmelszucht.${strom.name}`, color: strom.farbe, bold: fertig }
     ]
     event.server.runCommandSilent(`title ${name} times 0 ${fertig ? 70 : 10} ${fertig ? 20 : 0}`)
     event.server.runCommandSilent(`title ${name} subtitle ${JSON.stringify(text)}`)
-    event.server.runCommandSilent(`title ${name} title ${JSON.stringify({ text: fertig ? 'Der Himmel hat gewählt' : '...', color: 'aqua' })}`)
+    event.server.runCommandSilent(`title ${name} title ${JSON.stringify(fertig ? { translate: 'text.himmelszucht.gewaehlt', color: 'aqua' } : { text: '...', color: 'aqua' })}`)
     const ton = fertig ? 'minecraft:block.bell.resonate' : 'minecraft:block.note_block.hat'
     event.server.runCommandSilent(`execute as ${name} at @s run playsound ${ton} master @s ~ ~ ~ 1 ${fertig ? 1.2 : 1.6}`)
     if (fertig) {
       event.server.runCommandSilent(`execute at ${name} run particle minecraft:end_rod ~ ~1.2 ~ 0.6 0.8 0.6 0.06 60`)
-      const zeile = ['', { text: 'Dein Himmel: ', color: 'gray' }].concat(text)
+      const zeile = ['', { translate: 'text.himmelszucht.dein_himmel', color: 'gray' }, ' '].concat(text)
       event.server.runCommandSilent(`tellraw ${name} ${JSON.stringify(zeile)}`)
     }
   }

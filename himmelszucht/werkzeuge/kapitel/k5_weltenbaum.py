@@ -5,7 +5,7 @@ def kapitel(Kapitel):
 
     # --- Der Baum ---------------------------------------------------------
     q("wurzelherz", "Das Wurzelherz", 0, 0, ["weltenbaum:root_heart"], """
-        Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und Mondmoos in die Mitte.
+        Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und ein Moosblock in die Mitte.
         Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß.
         """, "ende4", [("minecraft:bone_meal", 64), ("minecraft:water_bucket", 1), 100], "ziel", bild="baum")
     q("baum_steht", "Gießen und warten", 2, 0, [("haken", "Mein Weltenbaum steht")], """

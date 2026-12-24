@@ -7,7 +7,7 @@ Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, bei dem sich jeder
 1. `Himmelszucht-<Version>.zip` herunterladen, nicht entpacken.
 2. In der CurseForge-App oben auf „Create“ klicken, dann auf „Import“, und die Datei wählen. Die App lädt alle Mods selbst.
 3. Beim Profil 6 bis 8 GB Arbeitsspeicher einstellen.
-4. In Minecraft die Sprache auf Deutsch stellen und eine neue Welt anlegen. Im Reiter „Welt“ öffnet „Anpassen“ die Auswahl der Startinsel. Ohne Auswahl startest du auf der Insel mit der Eiche.
+4. In Minecraft die Sprache auf Deutsch oder Englisch stellen und eine neue Welt anlegen. Im Reiter „Welt“ öffnet „Anpassen“ die Auswahl der Startinsel. Ohne Auswahl startest du auf der Insel mit der Eiche.
 5. Questbuch und Himmelswürfel liegen im Inventar. Kapitel 1 führt dich durch den Anfang.
 
 Auf einem eigenen Server muss in `server.properties` die Zeile `allow-flight=true` stehen, sonst wirft er dich beim Fliegen raus. Die Datei der Lichtanzeige (`lighty-…jar`) gehört nur in den Client, auf dem Server verhindert sie den Start.
@@ -81,6 +81,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Grabstein**: Stirbst du, liegen deine Sachen darin. Stirbst du über dem Nichts, steht er dort, wo du zuletzt festen Boden hattest. Abbauen gibt alles zurück.
 - **Bäume und Feldfrüchte wachsen beim Ducken**: Duck dich mehrmals neben einem Setzling oder am Feld. Das hilft auch bei Zuckerrohr, Kakteen, Netherwarzen, Kürbissen und Melonen. Der Weltenbaum behält sein eigenes Tempo.
 - **Trophäenhalle**: Kreist zum ersten Mal ein Planet um deine Sonne, bekommst du eine Trophäe für deine Kombination aus Rohstoff- und Strom-Weg. Neun gibt es, und sie kommen mit in jede neue Welt.
+- **Deutsch und Englisch**: Das Questbuch wechselt mit der Spielsprache. Deutsche Texte stehen in `werkzeuge/kapitel/` und `werkzeuge/wege/`, die englischen Zeile für Zeile in `werkzeuge/englisch.json`.
 - **Lichtanzeige** (Lighty): **F8** färbt den Boden ein. Grün ist hell genug, Orange nur am Tag sicher, auf Rot können jederzeit Monster entstehen. **F7** öffnet das Menü dazu.
 - **Werkbank am Stock** (Crafting on a stick): Werkbank und Stock, dann Rechtsklick oder Taste **I**. Das gibt es auch mit Amboss, Steinsäge, Schleifstein und mehr.
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.

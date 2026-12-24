@@ -976,7 +976,7 @@
 	]
 	"quest.27DC715388D67A83.title": "Tief geträumt"
 	"quest.27E35471207E2079.quest_desc": [
-		"Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte verdoppelt den Ertrag."
+		"Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte steigert den Ertrag."
 	]
 	"quest.27E35471207E2079.title": "Volle Ladung"
 	"quest.27F1688F9BBF4815.quest_desc": [
@@ -2170,7 +2170,7 @@
 	"quest.62F544F1C308989D.quest_desc": [
 		"{image:himmelszucht:textures/bild/baum.png width:192 height:108 align:center}"
 		""
-		"Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und Mondmoos in die Mitte."
+		"Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und ein Moosblock in die Mitte."
 		"Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß."
 	]
 	"quest.62F544F1C308989D.title": "Das Wurzelherz"
@@ -2248,7 +2248,7 @@
 	]
 	"quest.667F127C8A67977B.title": "Heim in einem Blick"
 	"quest.6703FE821B8AA94D.quest_desc": [
-		"Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke sind genau zwölf Eisen mit etwas Rest."
+		"Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke kosten neun Eisen, der Rest bleibt dir."
 	]
 	"quest.6703FE821B8AA94D.title": "Eisenzeit"
 	"quest.676195040736AFC3.quest_desc": [

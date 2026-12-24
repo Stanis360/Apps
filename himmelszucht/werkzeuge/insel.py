@@ -429,10 +429,10 @@ def baue(name):
 
 
 def schreibe_liste():
-    """Trägt alle Inseln in templates.json5 ein. Die erste ist der Standard."""
+    """Trägt alle Inseln in templates.json5 ein. Die erste ist der Standard. Die Namen stehen in assets/himmelszucht/lang/."""
     datei = KONFIG / "templates.json5"
     text = datei.read_text()
-    liste = [{"name": t["titel"], "desc": t["text"], "file": f"{name}.nbt", "spawns": "kern",
+    liste = [{"name": f"{{insel.himmelszucht.{name}}}", "desc": f"{{insel.himmelszucht.{name}.text}}", "file": f"{name}.nbt", "spawns": "kern",
               "surroundingBlocks": "default", "spreads": "default"} for name, t in THEMEN.items()]
     kopf = text[:text.index('"templateList": ')]
     datei.write_text(kopf + '"templateList": ' + json.dumps(liste, ensure_ascii=False, indent=2).replace("\n", "\n  ") + "\n}\n")

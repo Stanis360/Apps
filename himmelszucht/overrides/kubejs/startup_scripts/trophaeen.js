@@ -3,9 +3,9 @@ StartupEvents.registry('block', event => {
   const wege = global.himmelszuchtWege
   wege.filter(weg => weg.art == 'rohstoff').forEach(roh => wege.filter(weg => weg.art == 'strom').forEach(strom => {
     event.create(`himmelszucht:trophaee_${roh.name}_${strom.name}`, 'cardinal')
-      .displayName(`Trophäe: ${roh.titel} + ${strom.titel}`)
       .soundType('amethyst').hardness(1).resistance(1200).requiresTool(false).lightLevel(9)
       .notSolid().box(2, 0, 2, 14, 18, 14)
-      .item(item => item.rarity('epic').maxStackSize(1).tooltip(`Mit ${roh.titel} und ${strom.titel} bis zum eigenen Sonnensystem`))
+      .item(item => item.rarity('epic').maxStackSize(1).tooltip(
+        Text.translatable('tooltip.himmelszucht.trophaee', Text.translatable(`weg.himmelszucht.${roh.name}`), Text.translatable(`weg.himmelszucht.${strom.name}`))))
   }))
 })

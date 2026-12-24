@@ -74,48 +74,48 @@
   // The list of templates being available. The first entry is the default template.
   "templateList": [
     {
-      "name": "Allein im Nichts",
-      "desc": "Eine Eiche, ein Teich und viel Leere",
+      "name": "{insel.himmelszucht.kern_im_nichts}",
+      "desc": "{insel.himmelszucht.kern_im_nichts.text}",
       "file": "kern_im_nichts.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",
       "spreads": "default"
     },
     {
-      "name": "Kirschhain",
-      "desc": "Rosa Blätter und weiches Moos",
+      "name": "{insel.himmelszucht.kirschhain}",
+      "desc": "{insel.himmelszucht.kirschhain.text}",
       "file": "kirschhain.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",
       "spreads": "default"
     },
     {
-      "name": "Vergessene Oase",
-      "desc": "Sand, Kakteen und eine Palme",
+      "name": "{insel.himmelszucht.oase}",
+      "desc": "{insel.himmelszucht.oase.text}",
       "file": "oase.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",
       "spreads": "default"
     },
     {
-      "name": "Eisscholle",
-      "desc": "Schnee, blaues Eis und eine Fichte",
+      "name": "{insel.himmelszucht.eisscholle}",
+      "desc": "{insel.himmelszucht.eisscholle.text}",
       "file": "eisscholle.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",
       "spreads": "default"
     },
     {
-      "name": "Pilzgarten",
-      "desc": "Riesenpilze, die leise glimmen",
+      "name": "{insel.himmelszucht.pilzgarten}",
+      "desc": "{insel.himmelszucht.pilzgarten.text}",
       "file": "pilzgarten.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",
       "spreads": "default"
     },
     {
-      "name": "Kristallruine",
-      "desc": "Alte Säulen und Amethyst",
+      "name": "{insel.himmelszucht.kristallruine}",
+      "desc": "{insel.himmelszucht.kristallruine.text}",
       "file": "kristallruine.nbt",
       "spawns": "kern",
       "surroundingBlocks": "default",

@@ -55,7 +55,7 @@ def kapitel(Kapitel):
         Ein ganzer Haufen davon geht später in Kabel und Maschinen.
         """, "kohle", [("minecraft:coal", 16), 20], "haupt")
     q("eisen", "Eisenzeit", 18, 0, [("minecraft:raw_iron", 12)], """
-        Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke sind genau zwölf Eisen mit etwas Rest.
+        Du brauchst eine Steinspitzhacke oder besser. Zwei Eimer und eine Spitzhacke kosten neun Eisen, der Rest bleibt dir.
         """, "kupfer", ["minecraft:bucket", 30], "haupt")
     q("eisenwerkzeug", "Ein Eimer und eine Spitzhacke", 20, 0,
       ["minecraft:iron_pickaxe", "minecraft:water_bucket"], """

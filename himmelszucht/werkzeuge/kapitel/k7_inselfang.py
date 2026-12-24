@@ -39,7 +39,7 @@ def kapitel(Kapitel):
         Jetzt treiben Ozeane, Kristallinseln und Dörfer vorbei. Eine Ozeaninsel liefert nebenbei endlos Wasser.
         """, "trommel2", [("minecraft:prismarine_shard", 8), 100], "haupt")
     q("mehrfach", "Volle Ladung", 8, 2, ["inselfang:hooks", "inselfang:harvest"], """
-        Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte verdoppelt den Ertrag.
+        Mit Mehrfachhaken zählt jeder Fang beim Verschmelzen einmal mehr. Reiche Ernte steigert den Ertrag.
         """, "verschmolzen", [("inselfang:core", 1), 80])
     q("steuermann", "Er macht das schon", 10, -2, ["inselfang:autopilot"], """
         Der Steuermann fängt, verschmilzt und zerlegt von allein. Du musst nur noch vorbeischauen, wenn dir danach ist.

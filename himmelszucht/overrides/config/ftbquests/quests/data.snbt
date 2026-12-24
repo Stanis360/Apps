@@ -19,7 +19,7 @@
 		}
 	]
 	emergency_items_cooldown: 300
-	fallback_locale: "de_de"
+	fallback_locale: "en_us"
 	grid_scale: 0.5d
 	lock_message: ""
 	pause_game: false
