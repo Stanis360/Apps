@@ -66,9 +66,8 @@ class LogicTest {
             for (int height = 1; height <= Tiling.MAX_HEIGHT; height++) {
                 for (int cards : new int[] {0, 1, 2, 5, 9, 17, 60}) {
                     CardGrid grid = CardGrid.fit(width, height, cards);
-                    if (width >= 2) {
-                        assertTrue(grid != null, width + "x" + height);
-                    }
+                    // Eine Tafel breit reicht nie für eine Kachel, dann zeichnet der Bildschirm nur die Zusammenfassung.
+                    assertEquals(width >= 2, grid != null, width + "x" + height);
                     if (grid == null) {
                         continue;
                     }

@@ -4,7 +4,7 @@ Ein großer Bildschirm für die Basis und ein Tablet für unterwegs. Beide zeige
 
 ## So geht es
 
-1. **Zentralbildschirm** an die Wand hängen. Klickst du mit weiteren Tafeln auf den Bildschirm, wächst er zur angeklickten Seite hin, bis 16 mal 9 Blöcke. Eine einzelne Tafel zeigt nur, wie viele Anlagen dich brauchen.
+1. **Zentralbildschirm** an die Wand hängen. Klickst du mit weiteren Tafeln auf den Bildschirm, wächst er zur angeklickten Seite hin, bis 16 mal 9 Blöcke. Ein Bildschirm, der nur eine Tafel breit ist, zeigt nur, wie viele Anlagen dich brauchen.
 2. **Himmelstablet** bauen und dabeihaben. Rechtsklick öffnet die Zentrale überall, auch in anderen Dimensionen. In den Steuerungen kannst du eine Taste dafür belegen.
 3. Mehr ist nicht nötig: Anlagen erscheinen von selbst, sobald sie stehen und geladen sind.
 

@@ -24,7 +24,7 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
     /** So breit ist der Rahmen am Rand, in Blöcken. */
     private static final float FRAME = 1 / 16f;
     private static final float GLASS = -0.5f + ScreenBlock.DEPTH / 16f + 0.004f;
-    /** Ein Bildschirm aus einer Tafel zeigt nur, ob alles gut ist. */
+    /** Ein Bildschirm, der für Kacheln zu schmal ist, zeigt nur, ob alles gut ist. */
     private static final int SMALL_UNITS = 40;
 
     @Override
@@ -33,8 +33,7 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
             return;
         }
         List<StationView> stations = ClientHub.board().stations();
-        boolean small = screen.width() * screen.height() == 1;
-        CardGrid grid = small ? null : CardGrid.fit(screen.width(), screen.height(), stations.size());
+        CardGrid grid = CardGrid.fit(screen.width(), screen.height(), stations.size());
         int units = grid == null ? SMALL_UNITS : grid.units();
         Direction facing = screen.getBlockState().getValue(ScreenBlock.FACING);
 
@@ -53,7 +52,7 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
         WorldCanvas canvas = new WorldCanvas(pose, buffers, screen.getLevel(), units);
         if (!ClientHub.isFresh()) {
             canvas.textCentered(Component.literal("…"), width / 2, height / 2 - 4, 1, Style.MUTED);
-        } else if (small) {
+        } else if (grid == null) {
             summary(canvas, width, height);
         } else {
             pose.translate((width - grid.width()) / 2, 0, 0);

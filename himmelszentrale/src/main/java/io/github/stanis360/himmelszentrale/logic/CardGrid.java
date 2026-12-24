@@ -1,5 +1,7 @@
 package io.github.stanis360.himmelszentrale.logic;
 
+import org.jetbrains.annotations.Nullable;
+
 /**
  * Teilt einen Bildschirm in Kacheln auf. {@code units} sind Bildpunkte je Block: Je weniger, desto größer die Schrift.
  */
@@ -27,7 +29,12 @@ public record CardGrid(int units, int columns, int rows, int width, int height, 
         return HEADER + index / columns * (cardHeight + GAP);
     }
 
-    /** Die größte Schrift, bei der alles auf eine Seite passt. Geht das nie, wird die kleinste genommen und geblättert. */
+    /**
+     * Die größte Schrift, bei der alles auf eine Seite passt. Geht das nie, wird die kleinste genommen und geblättert.
+     *
+     * @return null, wenn der Bildschirm selbst für eine einzige Kachel zu schmal ist, also bei nur einer Tafel Breite
+     */
+    @Nullable
     public static CardGrid fit(int blocksWide, int blocksHigh, int cards) {
         CardGrid grid = null;
         for (int units : UNITS) {
