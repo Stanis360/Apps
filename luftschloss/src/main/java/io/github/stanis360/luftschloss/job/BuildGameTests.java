@@ -69,15 +69,18 @@ public final class BuildGameTests {
                 continue;
             }
             for (Style style : Style.values()) {
+                if (kind.maxWidth > 63 && style.ordinal() % 4 != 0) {
+                    continue; // Riesige Bauten nur mit einem Teil der Stile, sonst dauert der Test ewig
+                }
                 Plan base = Plan.standard(kind, style, random.nextInt(1000));
                 plans.add(base);
-                plans.add(base.withSize(kind.minWidth, kind.minDepth, kind.minFloors).withOptions(random.nextInt(64)));
+                plans.add(base.withSize(kind.minWidth, kind.minDepth, kind.minFloors).withOptions(random.nextInt(128)));
                 RoofKind roof = RoofKind.values()[random.nextInt(RoofKind.values().length)];
                 plans.add(base.withSize(kind.minWidth + random.nextInt(kind.maxWidth - kind.minWidth + 1), kind.minDepth + random.nextInt(kind.maxDepth - kind.minDepth + 1),
                         kind.minFloors + random.nextInt(kind.maxFloors - kind.minFloors + 1)).withRoof(roof).withAccent(random.nextInt(17) - 1)
-                        .withOptions(random.nextInt(64)).withSeed(random.nextInt(1000)));
+                        .withOptions(random.nextInt(128)).withSeed(random.nextInt(1000)));
             }
-            plans.add(Plan.standard(kind, Style.MODERN, 1).withSize(kind.maxWidth, kind.maxDepth, kind.maxFloors).withOptions(63));
+            plans.add(Plan.standard(kind, Style.MODERN, 1).withSize(kind.maxWidth, kind.maxDepth, kind.maxFloors).withOptions(127));
         }
         for (int i = 0; i < 40; i++) {
             byte[] cells = new byte[Sketch.SIZE * Sketch.SIZE];
@@ -91,7 +94,7 @@ public final class BuildGameTests {
                     }
                 }
             }
-            plans.add(Plan.standard(BuildKind.SKETCH, Style.values()[i % Style.values().length], i).withSketch(Sketch.of(cells)).withOptions(63));
+            plans.add(Plan.standard(BuildKind.SKETCH, Style.values()[i % Style.values().length], i).withSketch(Sketch.of(cells)).withOptions(127));
         }
         return plans;
     }
@@ -185,6 +188,86 @@ public final class BuildGameTests {
         helper.succeed();
     }
 
+    /** Alle Ebenen und Keller der Fabriken und Basen sind zu Fuß erreichbar, und nirgends ist es dunkel genug für Monster. */
+    @GameTest(template = "empty", timeoutTicks = 4000)
+    public static void factoriesAreReachableAndLit(GameTestHelper helper) {
+        Set<String> problems = new TreeSet<>();
+        List<Plan> plans = new ArrayList<>();
+        for (Template template : Template.values()) {
+            if (template.plan.kind().industrial() || template.plan.kind() == BuildKind.HALL) {
+                plans.add(template.plan);
+            }
+        }
+        RandomSource random = RandomSource.create(3);
+        for (BuildKind kind : BuildKind.values()) {
+            if (!kind.industrial()) {
+                continue;
+            }
+            int runs = kind.maxWidth > 63 ? 6 : 24;
+            for (int i = 0; i < runs; i++) {
+                RoofKind roof = RoofKind.values()[i % RoofKind.values().length];
+                plans.add(Plan.standard(kind, Style.values()[i % 5], i * 7).withRoof(roof).withOptions(i % 2 == 0 ? Option.CELLAR.bit() : 0)
+                        .withSize(kind.minWidth + random.nextInt(kind.maxWidth - kind.minWidth + 1), kind.minDepth + random.nextInt(kind.maxDepth - kind.minDepth + 1),
+                                kind.minFloors + random.nextInt(kind.maxFloors - kind.minFloors + 1)));
+            }
+        }
+        for (Plan plan : plans) {
+            Model model = Model.of(plan);
+            String name = plan.kind() + " Form " + plan.seed() % 10 + " " + plan.width() + "x" + plan.depth() + "x" + plan.floors() + " Dach " + plan.roof() + ": ";
+            Set<BlockPos> ways = walk(model);
+            int top = ways.stream().mapToInt(BlockPos::getY).max().orElse(0);
+            int low = ways.stream().mapToInt(BlockPos::getY).min().orElse(0);
+            int wanted = (plan.floors() - 1) * plan.kind().storey() + 1;
+            if (top < wanted) {
+                problems.add(name + "nur bis Höhe " + top + " statt " + wanted);
+            }
+            if (plan.has(Option.CELLAR) && low != -5) {
+                problems.add(name + "Keller nicht erreichbar, nur " + low);
+            }
+            List<BlockPos> dark = dark(model);
+            if (!dark.isEmpty()) {
+                problems.add(name + dark.size() + " dunkle Stellen, zuerst " + dark.getFirst().toShortString());
+            }
+        }
+        problems.forEach(p -> LogUtils.getLogger().error("Luftschloss-Problem: {}", p));
+        helper.assertTrue(problems.isEmpty(), problems.size() + " von " + plans.size() + " Fabriken fehlerhaft, zuerst: " + (problems.isEmpty() ? "" : problems.iterator().next()));
+        helper.succeed();
+    }
+
+    /** Felder im Gebäude und auf dem Dach, auf denen nachts Monster entstehen könnten. */
+    private static List<BlockPos> dark(Model model) {
+        it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap light = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
+        Deque<BlockPos> open = new ArrayDeque<>();
+        for (Model.Cell cell : model.buildOrder()) {
+            int power = cell.state().getLightEmission();
+            if (power > 0) {
+                light.put(cell.pos().asLong(), power);
+                open.add(cell.pos());
+            }
+        }
+        while (!open.isEmpty()) {
+            BlockPos pos = open.poll();
+            int next = light.get(pos.asLong()) - 1;
+            for (Direction side : Direction.values()) {
+                BlockPos to = pos.relative(side);
+                if (next > light.get(to.asLong()) && !at(model, to).isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) {
+                    light.put(to.asLong(), next);
+                    open.add(to);
+                }
+            }
+        }
+        List<BlockPos> dark = new ArrayList<>();
+        for (Model.Cell cell : model.buildOrder()) {
+            BlockState state = cell.state();
+            BlockPos above = cell.pos().above();
+            if (state.isFaceSturdy(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, Direction.UP) && state.canOcclude() && !(state.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock)
+                    && at(model, above).isAir() && at(model, above.above()).isAir() && light.get(above.asLong()) == 0) {
+                dark.add(above);
+            }
+        }
+        return dark;
+    }
+
     private static boolean free(Model model, BlockPos pos) {
         BlockState state = at(model, pos);
         return state.getBlock() instanceof DoorBlock || state.getBlock() instanceof net.minecraft.world.level.block.TrapDoorBlock
@@ -192,6 +275,11 @@ public final class BuildGameTests {
     }
 
     private static int highest(Model model) {
+        return walk(model).stream().mapToInt(BlockPos::getY).max().orElse(0);
+    }
+
+    /** Alle Stellen, zu denen man von der Tür aus laufen und klettern kann. */
+    private static Set<BlockPos> walk(Model model) {
         Deque<BlockPos> open = new ArrayDeque<>();
         Set<BlockPos> seen = new HashSet<>();
         for (Model.Cell cell : model.buildOrder()) {
@@ -200,10 +288,17 @@ public final class BuildGameTests {
                 seen.add(cell.pos());
             }
         }
-        int top = 0;
+        if (open.isEmpty()) { // offene Anlage ohne Tür
+            for (int x = model.min.getX(); x <= model.max.getX(); x++) {
+                BlockPos pos = new BlockPos(x, 1, model.max.getZ() - 1);
+                if (free(model, pos) && !free(model, pos.below())) {
+                    open.add(pos);
+                    seen.add(pos);
+                }
+            }
+        }
         while (!open.isEmpty()) {
             BlockPos pos = open.poll();
-            top = Math.max(top, pos.getY());
             List<BlockPos> next = new ArrayList<>();
             boolean ladder = at(model, pos).getBlock() instanceof LadderBlock;
             if (ladder) {
@@ -227,7 +322,7 @@ public final class BuildGameTests {
                 }
             }
         }
-        return top;
+        return seen;
     }
 
     // ---------------------------------------------------------------- Bezahlen

@@ -72,7 +72,50 @@ class WishTest {
     }
 
     @Test
-    void unknownWordsChangeNothing() {
+    void unknownWordsRollABuildingForMachines() {
         assertNull(Wish.parse("blubb", base()));
+        for (int dice = 0; dice < 200; dice++) {
+            Wish.Result result = Wish.read("blubb", base(), dice);
+            assertFalse(result.known());
+            assertTrue(result.plan().kind().industrial() || result.plan().kind() == BuildKind.HALL);
+            assertTrue(result.plan().style().modern());
+            assertEquals(result, Wish.read("blubb", base(), dice));
+        }
+        assertTrue(java.util.stream.IntStream.range(0, 50).mapToObj(i -> Wish.read("blubb", base(), i).plan().kind()).distinct().count() > 5);
+    }
+
+    @Test
+    void readsMeasuresCellarAndRoof() {
+        Plan plan = Wish.parse("Fabrik 40 breit, 50 lang, 18 Blöcke hoch mit Keller und Sheddach", base());
+        assertEquals(BuildKind.FACTORY, plan.kind());
+        assertEquals(40, plan.width());
+        assertEquals(50, plan.depth());
+        assertEquals(4, plan.floors());
+        assertTrue(plan.has(Option.CELLAR));
+        assertEquals(RoofKind.SHED, plan.roof());
+        Plan other = Wish.parse("Lager Breite 30 Länge: 35 Tonnendach ohne Keller", plan);
+        assertEquals(30, other.width());
+        assertEquals(35, other.depth());
+        assertEquals(RoofKind.BARREL, other.roof());
+        assertFalse(other.has(Option.CELLAR));
+        assertEquals(21, Wish.parse("Labor 25x21x15", base()).depth());
+        assertEquals(3, Wish.parse("Labor 25x21x15", base()).floors());
+    }
+
+    @Test
+    void surpriseKeepsWhatWasAskedFor() {
+        for (int dice = 0; dice < 50; dice++) {
+            Plan plan = Wish.read("irgendwas in Rot, 30 breit", base(), dice).plan();
+            assertEquals(DyeColor.RED.getId(), plan.accent());
+            assertTrue(plan.width() == 30 || plan.kind().maxWidth < 30 || plan.kind().round() && plan.width() == 31);
+        }
+    }
+
+    @Test
+    void baseWordsGiveGiantBuildings() {
+        assertEquals(BuildKind.MEGA_BLOCK, Wish.parse("riesige Basis in Schwarz", base()).kind());
+        assertEquals(BuildKind.WAREHOUSE, Wish.parse("Lagerhalle", base()).kind());
+        assertEquals(BuildKind.DATACENTER, Wish.parse("Haus für mein ME System", base()).kind());
+        assertEquals(BuildKind.CONTROL_TOWER, Wish.parse("Kontrollturm", base()).kind());
     }
 }

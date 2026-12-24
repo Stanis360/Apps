@@ -69,7 +69,7 @@ public final class BlueprintScreen extends Screen {
         }
     }
 
-    private record Slide(int x, int y, int w, int min, int max, java.util.function.IntConsumer set) {}
+    private record Slide(int x, int y, int w, int now, int min, int max, java.util.function.IntConsumer set) {}
 
     private Plan plan;
     private final List<Hot> hots = new ArrayList<>();
@@ -105,6 +105,7 @@ public final class BlueprintScreen extends Screen {
     private int gridY;
     private int cell;
     private int scroll;
+    private static Template.Group group = Template.Group.BASE;
 
     public BlueprintScreen(@Nullable Plan plan) {
         super(Component.translatable("item.luftschloss.blueprint"));
@@ -216,7 +217,7 @@ public final class BlueprintScreen extends Screen {
         g.fill(knob, y + 1, knob + 6, y + 11, over(from, y, length, 12) || held != null && held.y == y ? TEXT : 0xFF8FC7FF);
         g.drawString(font, String.valueOf(value), x + w - font.width(String.valueOf(value)), y + 2, TEXT, false);
         if (max > min) {
-            slides.add(new Slide(from, y, length, min, max, set));
+            slides.add(new Slide(from, y, length, value, min, max, set));
         }
     }
 
@@ -301,15 +302,23 @@ public final class BlueprintScreen extends Screen {
     }
 
     private void templates(GuiGraphics g) {
-        int y0 = HEAD + 5;
-        int rows = Template.values().length;
-        int room = height - FOOT - y0;
-        int step = Mth.clamp(room / rows, 18, 21);
-        scroll = Mth.clamp(scroll, 0, Math.max(0, rows * step - room));
-        g.enableScissor(0, HEAD + 1, PANEL, height - FOOT);
-        for (Template t : Template.values()) {
-            int y = y0 + t.ordinal() * step - scroll;
-            if (y < HEAD - step || y > height - FOOT) {
+        for (Template.Group one : Template.Group.values()) {
+            icon(g, 6 + one.ordinal() * 20, HEAD + 5, 19, new ItemStack(one.icon), group == one, Component.translatable(one.key()), () -> {
+                group = one;
+                scroll = 0;
+            });
+        }
+        g.drawString(font, Component.translatable(group.key()), 7, HEAD + 29, DIM, false);
+        List<Template> list = group.templates();
+        int top = HEAD + 40;
+        int step = 19;
+        int room = height - FOOT - top;
+        scroll = Mth.clamp(scroll, 0, Math.max(0, list.size() * step - room));
+        g.enableScissor(0, top, PANEL, height - FOOT);
+        for (int i = 0; i < list.size(); i++) {
+            Template t = list.get(i);
+            int y = top + i * step - scroll;
+            if (y < top - step || y > height - FOOT) {
                 continue;
             }
             boolean on = plan.equals(t.plan);
@@ -322,7 +331,7 @@ public final class BlueprintScreen extends Screen {
             if (t.plan.accent() >= 0) {
                 g.fill(PANEL - 17, y + 5, PANEL - 9, y + 13, 0xFF000000 | DyeColor.byId(t.plan.accent()).getTextureDiffuseColor());
             }
-            if (y >= HEAD && y + step - 2 <= height - FOOT) {
+            if (y >= top - 6 && y + step - 8 <= height - FOOT) {
                 hot(5, y, PANEL - 10, step - 2, null, () -> {
                     answer = Component.empty();
                     change(t.plan);
@@ -340,18 +349,18 @@ public final class BlueprintScreen extends Screen {
             if (kind == BuildKind.SKETCH) {
                 continue;
             }
-            icon(g, x0 + i % 8 * 20, y + i / 8 * 20, 19, new ItemStack(kind.icon), plan.kind() == kind, Component.translatable(kind.key()),
+            icon(g, x0 + i % 10 * 16, y + i / 10 * 17, 16, new ItemStack(kind.icon), plan.kind() == kind, Component.translatable(kind.key()),
                     () -> change(plan.withKind(kind)));
             i++;
         }
-        y += 43;
+        y += 54;
         i = 0;
         for (Style style : Style.values()) {
             ItemStack face = new ItemStack(style == Style.COLORFUL ? Items.MAGENTA_CONCRETE : style == Style.TIMBER ? style.frame : style.wall);
-            icon(g, x0 + i % 8 * 20, y + i / 8 * 20, 19, face, plan.style() == style, Component.translatable(style.key()), () -> change(plan.withStyle(style)));
+            icon(g, x0 + i % 10 * 16, y + i / 10 * 17, 16, face, plan.style() == style, Component.translatable(style.key()), () -> change(plan.withStyle(style)));
             i++;
         }
-        y += 43;
+        y += 38;
         for (int a = -1; a < 16; a++) {
             int x = x0 + (a + 1) * 9 + (a >= 0 ? 4 : 0);
             int accent = a;
@@ -376,7 +385,7 @@ public final class BlueprintScreen extends Screen {
                 slider(g, x0, y, PANEL - 12, "luftschloss.depth", plan.depth(), k.minDepth, k.maxDepth, v -> change(plan.withSize(plan.width(), v, plan.floors())));
             }
             y += 13;
-            slider(g, x0, y, PANEL - 12, "luftschloss.floors", plan.floors(), k.minFloors, k.maxFloors, v -> change(plan.withSize(plan.width(), plan.depth(), v)));
+            slider(g, x0, y, PANEL - 12, k.storey() == 0 && (k.industrial() || k == BuildKind.HALL) ? "luftschloss.height" : "luftschloss.floors", plan.floors(), k.minFloors, k.maxFloors, v -> change(plan.withSize(plan.width(), plan.depth(), v)));
             y += 15;
         }
         for (Option option : Option.values()) {
@@ -387,6 +396,7 @@ public final class BlueprintScreen extends Screen {
                 case TOWER -> Items.LIGHTNING_ROD;
                 case CHIMNEY -> Items.CAMPFIRE;
                 case BALCONY -> Items.OAK_FENCE;
+                case CELLAR -> Items.LADDER;
             };
             int x = x0 + option.ordinal() * 20;
             boolean allowed = k.allows(option);
@@ -403,9 +413,14 @@ public final class BlueprintScreen extends Screen {
         y += 22;
         Component roof = Component.translatable("luftschloss.roof", Component.translatable("luftschloss.roof." + plan.roof().name().toLowerCase(Locale.ROOT)));
         button(g, x0, y, 98, 17, roof, k.roofChoice ? 0x60081626 : 0xFF33475C, Component.translatable("luftschloss.roof.tip"),
-                () -> change(plan.withRoof(RoofKind.values()[(plan.roof().ordinal() + 1) % RoofKind.values().length])));
+                () -> change(plan.withRoof(plan.roof().next(k))));
         button(g, x0 + 101, y, 58, 17, Component.translatable("luftschloss.dice"), 0xFF9A5B1E, Component.translatable("luftschloss.dice.tip"),
                 () -> change(plan.withSeed(ThreadLocalRandom.current().nextInt(100_000))));
+        y += 20;
+        button(g, x0, y, 159, 17, Component.translatable("luftschloss.surprise"), 0xFF6B3F8F, Component.translatable("luftschloss.surprise.tip"), () -> {
+            answer = Component.empty();
+            change(Wish.random(new java.util.Random()));
+        });
     }
 
     // ---------------------------------------------------------------- Grundriss zeichnen
@@ -735,6 +750,12 @@ public final class BlueprintScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        for (Slide slide : slides) { // Regler genau auf einen Wert stellen
+            if (mx < PANEL && my >= slide.y && my < slide.y + 12) {
+                slide.set.accept(Mth.clamp(slide.now + (sy > 0 ? 1 : -1), slide.min, slide.max));
+                return true;
+            }
+        }
         if (mx < PANEL && tab != Tab.DRAW) {
             scroll -= (int) (sy * 18);
         } else {
@@ -762,16 +783,13 @@ public final class BlueprintScreen extends Screen {
 
     void wish(String text) {
         Plan base = plan.kind() == BuildKind.SKETCH ? Template.MODERN_HOUSE.plan : plan;
-        Plan next = Wish.parse(text, base);
-        if (next == null) {
-            answer = Component.translatable("luftschloss.wish.unknown");
+        if (text.isBlank()) {
             return;
         }
-        if (next.equals(plan)) {
-            next = next.withSeed(ThreadLocalRandom.current().nextInt(100_000));
-        }
-        answer = Component.translatable("luftschloss.wish.known", Component.translatable(next.kind().key()), Component.translatable(next.style().key()),
-                next.width() + "×" + next.depth(), next.floors());
+        Wish.Result result = Wish.read(text, base, ThreadLocalRandom.current().nextInt(100_000));
+        Plan next = result.plan();
+        answer = Component.translatable(result.known() ? "luftschloss.wish.known" : "luftschloss.wish.unknown", Component.translatable(next.kind().key()),
+                Component.translatable(next.style().key()), next.width() + "×" + next.depth());
         change(next);
         tab = Tab.ADJUST;
     }

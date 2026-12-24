@@ -54,6 +54,10 @@ public final class Generator {
             }
             case CASTLE -> castle(c, p, plan, random);
             case HALL -> {
+                if (roof.ordinal() > RoofKind.BATTLEMENT.ordinal()) {
+                    Industry.build(c, p, plan, random);
+                    break;
+                }
                 int[][] h = new int[w][d];
                 fill(h, 0, 0, w - 1, d - 1, 1);
                 Shell shell = shell(c, p, plan, roof == RoofKind.BATTLEMENT ? RoofKind.FLAT : roof == RoofKind.STEEP ? RoofKind.GABLE : roof, random, h, Math.max(6, floors * 4));
@@ -84,6 +88,8 @@ public final class Generator {
             case TREE -> Landmarks.bigTree(c, p, w, floors, random);
             case ISLAND_ONLY -> islandOnly(c, p, plan, random);
             case VILLAGE -> village(c, p, plan, random);
+            case FACTORY, WAREHOUSE, LAB, DATACENTER, REACTOR, COOLING_TOWER, SILO, REFINERY, HANGAR, CONTROL_TOWER, MEGA_BLOCK, MEGA_DOME, MEGA_TERRACE ->
+                    Industry.build(c, p, plan, random);
             case SKETCH -> {
                 w = Sketch.SIZE;
                 d = Sketch.SIZE;
@@ -92,6 +98,12 @@ public final class Generator {
         }
         if (plan.has(Option.ISLAND) && plan.kind() != BuildKind.ISLAND_ONLY) {
             Grounds.island(c, p, random, plan.kind() == BuildKind.TREE ? w / 3 : 3);
+        }
+        if (plan.has(Option.CELLAR)) {
+            Cellar.dig(c, p);
+        }
+        if (plan.kind().industrial() || plan.kind() == BuildKind.HALL || plan.has(Option.CELLAR)) {
+            Lighting.fix(c, p.modern ? Blocks.SEA_LANTERN : Blocks.SHROOMLIGHT);
         }
         c.connect();
         return center(c);

@@ -14,7 +14,24 @@ NeoForge-Mod für Minecraft 1.21.1. Ein Bauplan erzeugt Gebäude aus Vorlagen, R
 | Pfeiltasten | verschieben |
 | Alt + Mausrad, Bild auf/ab | Höhe |
 
-Das Menü hat vier Reiter: Vorlagen (18 fertige Gebäude), Anpassen (17 Gebäudearten, 15 Stile, Akzentfarbe, Größe, Stockwerke, Dach, Extras, Würfeln), Zeichnen (Grundriss 48×48, die Zahl ist die Zahl der Stockwerke) und Material (was gebraucht wird und was da ist).
+Das Menü hat vier Reiter:
+
+- **Vorlagen:** 101 fertige Gebäude in acht Gruppen (Riesige Basen, Strom, Erze, Lager und ME, Maschinen, Labor und Chemie, Mobs und Farmen, Häuser).
+- **Anpassen:** 29 Gebäudearten, 15 Stile, Akzentfarbe, Breite, Tiefe, Höhe, Dachform, Keller und Extras. „Würfeln“ macht eine neue Variante, „Überrasch mich“ ein ganz neues Gebäude. Mausrad über einem Regler ändert ihn um eins.
+- **Zeichnen:** Grundriss 48×48, die Zahl ist die Zahl der Stockwerke.
+- **Material:** was gebraucht wird und was da ist.
+
+Oben im Textfeld geht jeder Text, Enter würfelt. Erkannte Angaben gelten, der Rest ist Zufall:
+
+| Angabe | Beispiele |
+| --- | --- |
+| Art, Stil, Farbe | schwarze Fabrik mit Lila, Labor in Grau, bunte Halle |
+| Maße in Blöcken | 30 breit, 40 lang, 18 hoch, Länge 40, 30x40, 30x40x18 |
+| Stockwerke | 3 Stockwerke |
+| Keller | mit Keller, ohne Keller |
+| Dach | Flachdach, Satteldach, Walmdach, Spitzdach, Zinnen, Sheddach (Sägezahn), Tonnendach, Glasdach |
+
+Sheddach, Tonnendach und Glasdach gibt es bei Fabrik, Lagerhaus und Maschinenhalle.
 
 ## Regeln
 
@@ -31,13 +48,15 @@ Einstellungen (Server-Config): `free` (Standard `false`) und `build_seconds` (St
 
 Der Bauplan speichert nur einen `Plan` (Art, Stil, Maße, Würfelzahl, Zeichnung). `build/Generator` macht daraus auf Client und Server denselben `Model`. `job/Site` ist eine Baustelle, `job/Sites` speichert sie mit der Welt. AE2 ist freiwillig (`compat/MeSource`).
 
+Fabriken und Basen kommen aus `build/Industry`: Die Einerstelle der Würfelzahl wählt die Bauform, die Zehnerstelle die Fassade. `build/Cellar` gräbt den Keller, `build/Lighting` setzt Lampen, wo es sonst dunkel genug für Monster wäre.
+
 Neue Vorlage: eine Zeile in `plan/Template.java` und ein Name in `tools/lang.py`, danach `python3 tools/lang.py`.
 
 ## Bauen und testen
 
 ```
 ./gradlew build              # jar in build/libs, mit Unit-Tests
-./gradlew runGameTestServer  # Bezahlen, Kiste, Rückgängig, Neustart, jedes Stockwerk erreichbar
+./gradlew runGameTestServer  # Bezahlen, Kiste, Rückgängig, Neustart, jede Ebene erreichbar, keine dunklen Ecken
 ```
 
 Liegen AE2 und GuideME in `run/mods`, läuft der Test mit dem ME-Netz mit.

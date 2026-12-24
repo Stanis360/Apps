@@ -50,7 +50,7 @@ public record Plan(BuildKind kind, Style style, int accent, int width, int depth
         }
         floors = Mth.clamp(floors, kind.minFloors, kind.maxFloors);
         options &= kind.options();
-        if (!kind.roofChoice) {
+        if (!roof.fits(kind)) {
             roof = RoofKind.AUTO;
         }
         if (kind != BuildKind.SKETCH) {

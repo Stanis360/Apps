@@ -3,6 +3,7 @@ package io.github.stanis360.luftschloss.plan;
 import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -11,7 +12,13 @@ import net.minecraft.world.item.DyeColor;
 /** Versteht einen Wunsch über Stichwörter, zum Beispiel "große schwarze Halle mit Rot, 3 Stockwerke". Deutsch und Englisch. */
 public final class Wish {
     private static final String END = "(e|er|es|en|em|s|n)?\\b";
-    private static final Pattern SIZE = Pattern.compile("(\\d{1,2})\\s*(?:x|×|\\*|mal|by)\\s*(\\d{1,2})");
+    private static final String BY = "\\s*(?:x|×|\\*|mal|by)\\s*";
+    private static final Pattern SIZE = Pattern.compile("(\\d{1,3})" + BY + "(\\d{1,3})(?:" + BY + "(\\d{1,3}))?");
+    private static final String UNIT = "\\s*(?:blöcken?|blocks?|meter|m)?\\s*";
+    private static final Pattern WIDTH = measure("breit|wide", "breite|width");
+    private static final Pattern DEPTH = measure("lang|tief|long|deep", "länge|tiefe|length|depth");
+    private static final Pattern HEIGHT = measure("hoch|high|tall", "höhe|height");
+    private static final Pattern RANDOM = Pattern.compile("überrasch|zufall|zufällig|random|surprise|irgendwas|irgendetwas|egal");
     private static final Pattern FLOORS = Pattern.compile("(\\d{1,2}|ein|eine|einem|zwei|drei|vier|fünf|sechs|sieben|acht|one|two|three|four|five|six)[\\s-]*(?:stöck|stock|etage|geschoss|floor|stor)");
     private static final Map<String, Integer> NUMBERS = Map.ofEntries(Map.entry("ein", 1), Map.entry("eine", 1), Map.entry("einem", 1), Map.entry("one", 1),
             Map.entry("zwei", 2), Map.entry("two", 2), Map.entry("drei", 3), Map.entry("three", 3), Map.entry("vier", 4), Map.entry("four", 4),
@@ -24,13 +31,26 @@ public final class Wish {
     private static final Map<Pattern, Option> OPTIONS = new LinkedHashMap<>();
 
     static {
-        // Reihenfolge zählt: "Hochhaus" und "Gewächshaus" vor "Haus"
+        // Reihenfolge zählt: "Hochhaus" und "Gewächshaus" vor "Haus", "Kontrollturm" vor "Turm", "Lagerhalle" vor "Halle"
         put(KINDS, "gewächshaus|glashaus|greenhouse|farm", BuildKind.GREENHOUSE);
+        put(KINDS, "kuppelbasis|riesenkuppel|mega dome|dome base", BuildKind.MEGA_DOME);
+        put(KINDS, "terrassenbasis|pyramid|terrace base", BuildKind.MEGA_TERRACE);
+        put(KINDS, "basis|\\bbase\\b|hauptquartier|headquarter|hauptgebäude|festung|fortress", BuildKind.MEGA_BLOCK);
         put(KINDS, "leuchtturm|lighthouse", BuildKind.LIGHTHOUSE);
+        put(KINDS, "kühlturm|cooling", BuildKind.COOLING_TOWER);
+        put(KINDS, "kontrollturm|funkturm|leitstelle|control tower", BuildKind.CONTROL_TOWER);
+        put(KINDS, "reaktor|reactor|atom|kuppel|dome", BuildKind.REACTOR);
+        put(KINDS, "raffinerie|refinery|bohrstation|gerüst", BuildKind.REFINERY);
+        put(KINDS, "silo|\\btank|behälter", BuildKind.SILO);
+        put(KINDS, "hangar|flugzeug", BuildKind.HANGAR);
+        put(KINDS, "labor|\\blab\\b|laborator|chemie", BuildKind.LAB);
+        put(KINDS, "rechenzentrum|server|\\bme\\b|\\bae2?\\b|data ?center|autocraft", BuildKind.DATACENTER);
         put(KINDS, "windmühle|mühle|windmill", BuildKind.WINDMILL);
+        put(KINDS, "lager|warehouse|storage|logisti", BuildKind.WAREHOUSE);
+        put(KINDS, "fabrik|werkstatt|werk\\b|factory|schmelz|smelt|industrie", BuildKind.FACTORY);
+        put(KINDS, "halle|garage|hall\\b|maschinen", BuildKind.HALL);
         put(KINDS, "hochhaus|wolkenkratzer|skyscraper|turm\\b|türme|magierturm|tower\\b", BuildKind.TOWER_HOUSE);
-        put(KINDS, "halle|lager|fabrik|werkstatt|werk\\b|garage|hangar|hall\\b|factory|warehouse|maschinen", BuildKind.HALL);
-        put(KINDS, "burg|schloss|festung|castle|fortress", BuildKind.CASTLE);
+        put(KINDS, "burg|schloss|castle", BuildKind.CASTLE);
         put(KINDS, "dorf|siedlung|stadt|village|town", BuildKind.VILLAGE);
         put(KINDS, "villa|herrenhaus|mansion|anwesen", BuildKind.VILLA);
         put(KINDS, "tempel|temple", BuildKind.TEMPLE);
@@ -83,6 +103,9 @@ public final class Wish {
 
         put(ROOFS, "flachdach|flat roof", RoofKind.FLAT);
         put(ROOFS, "zinnen|battlement", RoofKind.BATTLEMENT);
+        put(ROOFS, "shed|säge|zickzack|sawtooth", RoofKind.SHED);
+        put(ROOFS, "tonnen|runddach|rundes dach|gewölbe|barrel", RoofKind.BARREL);
+        put(ROOFS, "glasdach|dach aus glas|glass roof", RoofKind.GLASS);
         put(ROOFS, "satteldach|giebel|gable", RoofKind.GABLE);
         put(ROOFS, "walmdach|hip roof", RoofKind.HIP);
         put(ROOFS, "spitzdach|spitzes dach|steiles dach|steep", RoofKind.STEEP);
@@ -91,6 +114,7 @@ public final class Wish {
         put(OPTIONS, "balkon|balcony|terrasse", Option.BALCONY);
         put(OPTIONS, "kamin|schornstein|chimney", Option.CHIMNEY);
         put(OPTIONS, "möbel|eingerichtet|möbliert|furni", Option.FURNITURE);
+        put(OPTIONS, "keller|untergeschoss|cellar|basement", Option.CELLAR);
         put(OPTIONS, "schweb|(auf|mit|on|with).{0,12}(insel|island)", Option.ISLAND);
         put(OPTIONS, "(mit|with).{0,14}(turm|tower)", Option.TOWER);
     }
@@ -110,7 +134,55 @@ public final class Wish {
         return null;
     }
 
-    /** Ändert am bisherigen Plan nur, was im Text vorkommt. Liefert null, wenn kein Wort bekannt ist. */
+    /** Findet "30 breit" und auch "Breite 30". */
+    private static Pattern measure(String after, String before) {
+        return Pattern.compile("(\\d{1,3})" + UNIT + "(?:" + after + ")|(?:" + before + ")\\D{0,6}?(\\d{1,3})");
+    }
+
+    /** Ein Plan aus dem Wunsch. {@code known} sagt, ob ein Stichwort dabei war oder alles gewürfelt ist. */
+    public record Result(Plan plan, boolean known) {}
+
+    /**
+     * Ändert am bisherigen Plan nur, was im Text vorkommt. Kennt die Mod kein Wort davon, würfelt sie aus dem Text ein ganz neues Gebäude.
+     * {@code dice} macht bei jedem Versuch etwas anderes daraus.
+     */
+    public static Result read(String wish, Plan base, int dice) {
+        String text = wish.toLowerCase(Locale.ROOT).trim();
+        Plan parsed = parse(text, base);
+        boolean surprise = RANDOM.matcher(text).find();
+        if (parsed != null && !surprise) {
+            return new Result(parsed.withSeed(dice), true);
+        }
+        // Angaben wie "irgendwas mit Keller, 40 breit" gelten auch für das gewürfelte Gebäude
+        Plan rolled = random(new Random(text.hashCode() * 31L + dice));
+        Plan wished = parse(text, rolled);
+        return new Result(wished == null ? rolled : wished.withSeed(dice), parsed != null);
+    }
+
+    /** Irgendein Gebäude für Maschinen, meist in Schwarz, Weiß und Grau, manchmal bunt. */
+    public static Plan random(Random random) {
+        BuildKind[] kinds = {BuildKind.FACTORY, BuildKind.FACTORY, BuildKind.FACTORY, BuildKind.WAREHOUSE, BuildKind.WAREHOUSE, BuildKind.LAB, BuildKind.DATACENTER,
+                BuildKind.REACTOR, BuildKind.SILO, BuildKind.REFINERY, BuildKind.HANGAR, BuildKind.CONTROL_TOWER, BuildKind.COOLING_TOWER, BuildKind.HALL};
+        Style[] styles = {Style.MODERN, Style.MODERN, Style.MODERN, Style.MONO, Style.MONO, Style.MONO, Style.CONCRETE, Style.CONCRETE, Style.COLORFUL};
+        BuildKind k = kinds[random.nextInt(kinds.length)];
+        Style style = styles[random.nextInt(styles.length)];
+        int accent = style == Style.COLORFUL && random.nextBoolean() ? Plan.NO_ACCENT : COLORFUL[random.nextInt(COLORFUL.length)].getId();
+        Plan plan = Plan.standard(k, style, random.nextInt(100_000)).withAccent(accent)
+                .withSize(around(random, k.minWidth, k.width, k.maxWidth), around(random, k.minDepth, k.depth, k.maxDepth), around(random, k.minFloors, k.floors, k.maxFloors));
+        RoofKind[] roofs = {RoofKind.AUTO, RoofKind.AUTO, RoofKind.SHED, RoofKind.BARREL, RoofKind.GLASS, RoofKind.GABLE};
+        return plan.withRoof(roofs[random.nextInt(roofs.length)]).withOptions(random.nextInt(4) == 0 ? Option.CELLAR.bit() : 0);
+    }
+
+    private static final DyeColor[] COLORFUL = {DyeColor.YELLOW, DyeColor.ORANGE, DyeColor.RED, DyeColor.MAGENTA, DyeColor.PURPLE, DyeColor.BLUE, DyeColor.LIGHT_BLUE,
+            DyeColor.CYAN, DyeColor.LIME, DyeColor.GREEN};
+
+    /** Meist nahe am üblichen Wert, selten sehr klein oder sehr groß. */
+    private static int around(Random random, int min, int usual, int max) {
+        double t = (random.nextDouble() + random.nextDouble()) / 2;
+        return (int) Math.round(t < 0.5 ? min + (usual - min) * t * 2 : usual + (Math.min(max, usual * 2) - usual) * (t - 0.5) * 2);
+    }
+
+    /** Ändert am bisherigen Plan nur, was im Text vorkommt, ohne zu würfeln. Liefert null, wenn kein Wort bekannt ist. */
     public static Plan parse(String wish, Plan base) {
         String text = wish.toLowerCase(Locale.ROOT).trim();
         // "mit Turm" ist ein Extra und nicht das ganze Gebäude
@@ -125,7 +197,7 @@ public final class Wish {
             plan = plan.withStyle(style);
         }
         DyeColor color = first(COLORS, text);
-        if (color == null && plan.kind() == BuildKind.HALL && plan.style() != Style.COLORFUL) {
+        if (color == null && (plan.kind() == BuildKind.HALL || plan.kind().industrial()) && plan.style() != Style.COLORFUL) {
             color = first(THEMES, text);
         }
         if (color != null) {
@@ -167,12 +239,24 @@ public final class Wish {
         Matcher size = SIZE.matcher(text);
         if (size.find()) {
             plan = plan.withSize(Integer.parseInt(size.group(1)), Integer.parseInt(size.group(2)), plan.floors());
+            if (size.group(3) != null) {
+                plan = plan.withSize(plan.width(), plan.depth(), k.floorsFor(Integer.parseInt(size.group(3))));
+            }
         }
+        int width = number(WIDTH, text);
+        int depth = number(DEPTH, text);
+        int height = number(HEIGHT, text);
+        plan = plan.withSize(width > 0 ? width : plan.width(), depth > 0 ? depth : plan.depth(), height > 0 ? k.floorsFor(height) : plan.floors());
         Matcher floors = FLOORS.matcher(text);
         if (floors.find()) {
             String n = floors.group(1);
             plan = plan.withSize(plan.width(), plan.depth(), NUMBERS.containsKey(n) ? NUMBERS.get(n) : Integer.parseInt(n));
         }
         return plan;
+    }
+
+    private static int number(Pattern pattern, String text) {
+        Matcher matcher = pattern.matcher(text);
+        return !matcher.find() ? 0 : Integer.parseInt(matcher.group(1) != null ? matcher.group(1) : matcher.group(2));
     }
 }
