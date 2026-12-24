@@ -1,0 +1,77 @@
+{
+  "world": "nether",
+  "order": 1,
+  "hazard": "heat",
+  "requires": "beutegolem:caves",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:zombified_piglin",
+      "weight": 14,
+      "damage": 6,
+      "hand": "minecraft:golden_sword"
+    },
+    {
+      "mob": "minecraft:magma_cube",
+      "weight": 10,
+      "damage": 5
+    },
+    {
+      "mob": "minecraft:ghast",
+      "weight": 5,
+      "damage": 8
+    },
+    {
+      "mob": "minecraft:strider",
+      "weight": 4,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:skeleton",
+      "weight": 6,
+      "damage": 5,
+      "hand": "minecraft:bow"
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:ghast",
+    "weight": 1,
+    "damage": 9,
+    "health": 7
+  },
+  "finds": [
+    {
+      "item": "minecraft:gilded_blackstone",
+      "chance": 0.2,
+      "count": 4
+    },
+    {
+      "item": "minecraft:crying_obsidian",
+      "chance": 0.2,
+      "count": 4
+    },
+    {
+      "item": "minecraft:ochre_froglight",
+      "chance": 0.1,
+      "count": 4
+    },
+    {
+      "item": "minecraft:pearlescent_froglight",
+      "chance": 0.1,
+      "count": 4
+    },
+    {
+      "item": "minecraft:verdant_froglight",
+      "chance": 0.1,
+      "count": 4
+    },
+    {
+      "item": "minecraft:golden_horse_armor",
+      "chance": 0.08
+    },
+    {
+      "item": "beutegolem:ember_heart",
+      "chance": 0.12
+    }
+  ]
+}

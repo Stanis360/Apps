@@ -1,0 +1,85 @@
+{
+  "world": "overworld",
+  "order": 4,
+  "hazard": "water",
+  "requires": "beutegolem:caves",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:drowned",
+      "weight": 12,
+      "damage": 5,
+      "hand": "minecraft:trident"
+    },
+    {
+      "mob": "minecraft:guardian",
+      "weight": 14,
+      "damage": 7
+    },
+    {
+      "mob": "minecraft:squid",
+      "weight": 5,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:glow_squid",
+      "weight": 4,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:salmon",
+      "weight": 4,
+      "damage": 0
+    },
+    {
+      "mob": "minecraft:pufferfish",
+      "weight": 3,
+      "damage": 3
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:elder_guardian",
+    "weight": 1,
+    "damage": 9,
+    "health": 2
+  },
+  "finds": [
+    {
+      "item": "minecraft:sponge",
+      "chance": 0.25,
+      "count": 2
+    },
+    {
+      "item": "minecraft:heart_of_the_sea",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:nautilus_shell",
+      "chance": 0.2,
+      "count": 2
+    },
+    {
+      "item": "minecraft:tide_armor_trim_smithing_template",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:coast_armor_trim_smithing_template",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.05,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:depth_strider": 3
+          }
+        }
+      }
+    },
+    {
+      "item": "beutegolem:wild_heart",
+      "chance": 0.3
+    }
+  ]
+}

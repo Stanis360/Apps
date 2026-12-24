@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HMH",
+    "MPM",
+    "HMH"
+  ],
+  "key": {
+    "H": {
+      "item": "beutegolem:void_heart"
+    },
+    "M": {
+      "tag": "c:obsidians"
+    },
+    "P": {
+      "item": "beutegolem:body_blackstone"
+    }
+  },
+  "result": {
+    "id": "beutegolem:body_obsidian",
+    "count": 1
+  }
+}

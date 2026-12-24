@@ -1,0 +1,92 @@
+{
+  "world": "overworld",
+  "order": 3,
+  "hazard": "dark",
+  "requires": "beutegolem:night",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:cave_spider",
+      "weight": 10,
+      "damage": 4
+    },
+    {
+      "mob": "minecraft:stray",
+      "weight": 8,
+      "damage": 4.5,
+      "hand": "minecraft:bow"
+    },
+    {
+      "mob": "minecraft:bogged",
+      "weight": 8,
+      "damage": 4.5,
+      "hand": "minecraft:bow"
+    },
+    {
+      "mob": "minecraft:husk",
+      "weight": 10,
+      "damage": 4
+    },
+    {
+      "mob": "minecraft:silverfish",
+      "weight": 6
+    },
+    {
+      "mob": "minecraft:witch",
+      "weight": 5,
+      "damage": 5
+    },
+    {
+      "mob": "minecraft:breeze",
+      "weight": 3,
+      "damage": 6
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:breeze",
+    "weight": 1,
+    "damage": 7,
+    "health": 5
+  },
+  "finds": [
+    {
+      "item": "minecraft:trial_key",
+      "chance": 0.12
+    },
+    {
+      "item": "minecraft:ominous_trial_key",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:heavy_core",
+      "chance": 0.015
+    },
+    {
+      "item": "minecraft:bolt_armor_trim_smithing_template",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:flow_armor_trim_smithing_template",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:music_disc_precipice",
+      "chance": 0.03
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.04,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:wind_burst": 1
+          }
+        }
+      }
+    },
+    {
+      "item": "beutegolem:wild_heart",
+      "chance": 0.22
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "world": "end",
+  "order": 4,
+  "hazard": "void",
+  "requires": "beutegolem:end_city",
+  "requires_stage": 3,
+  "mobs": [
+    {
+      "mob": "minecraft:enderman",
+      "weight": 12,
+      "damage": 18,
+      "health": 4
+    },
+    {
+      "mob": "minecraft:shulker",
+      "weight": 10,
+      "damage": 17,
+      "health": 4
+    },
+    {
+      "mob": "minecraft:phantom",
+      "weight": 8,
+      "damage": 16,
+      "health": 6
+    },
+    {
+      "mob": "minecraft:wither_skeleton",
+      "weight": 6,
+      "damage": 18,
+      "health": 5,
+      "hand": "minecraft:netherite_sword"
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:warden",
+    "weight": 1,
+    "damage": 28,
+    "health": 1.2
+  },
+  "finds": [
+    {
+      "item": "minecraft:dragon_egg",
+      "chance": 0.01
+    },
+    {
+      "item": "minecraft:nether_star",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:eye_armor_trim_smithing_template",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:music_disc_5",
+      "chance": 0.03
+    },
+    {
+      "item": "minecraft:echo_shard",
+      "chance": 0.3,
+      "count": 4
+    },
+    {
+      "item": "beutegolem:void_heart",
+      "chance": 1
+    }
+  ]
+}

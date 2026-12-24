@@ -1,0 +1,14 @@
+{
+  "values": {
+    "minecraft:cobblestone": 2,
+    "minecraft:stone": 2,
+    "minecraft:clay_ball": 3,
+    "minecraft:cobbled_deepslate": 4,
+    "#c:ingots/copper": 8,
+    "#c:ingots/iron": 15,
+    "#c:ingots/gold": 25,
+    "#c:gems/amethyst": 25,
+    "#c:gems/diamond": 100,
+    "#c:ingots/netherite": 600
+  }
+}

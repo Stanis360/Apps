@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "beutegolem:blank_rune"
+    },
+    {
+      "item": "beutegolem:ember_heart"
+    },
+    {
+      "tag": "c:obsidians"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    }
+  ],
+  "result": {
+    "id": "beutegolem:rune_ward",
+    "count": 1
+  }
+}

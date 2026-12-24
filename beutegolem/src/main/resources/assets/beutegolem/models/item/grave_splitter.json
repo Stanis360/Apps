@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "beutegolem:item/grave_splitter"
+  }
+}

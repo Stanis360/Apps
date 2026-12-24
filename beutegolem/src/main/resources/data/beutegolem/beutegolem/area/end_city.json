@@ -1,0 +1,76 @@
+{
+  "world": "end",
+  "order": 3,
+  "hazard": "void",
+  "requires": "beutegolem:chorus_grove",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:shulker",
+      "weight": 16,
+      "damage": 12,
+      "health": 1.5
+    },
+    {
+      "mob": "minecraft:enderman",
+      "weight": 10,
+      "damage": 12,
+      "health": 2
+    },
+    {
+      "mob": "minecraft:vex",
+      "weight": 5,
+      "damage": 12,
+      "health": 2,
+      "hand": "minecraft:iron_sword"
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:shulker",
+    "weight": 1,
+    "damage": 18,
+    "health": 18
+  },
+  "finds": [
+    {
+      "item": "minecraft:elytra",
+      "chance": 0.05
+    },
+    {
+      "item": "minecraft:spire_armor_trim_smithing_template",
+      "chance": 0.06
+    },
+    {
+      "item": "minecraft:dragon_head",
+      "chance": 0.04
+    },
+    {
+      "item": "minecraft:shulker_box",
+      "chance": 0.1
+    },
+    {
+      "item": "minecraft:end_rod",
+      "chance": 0.3,
+      "count": 8
+    },
+    {
+      "item": "beutegolem:void_breaker",
+      "chance": 0.03
+    },
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.06,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:mending": 1
+          }
+        }
+      }
+    },
+    {
+      "item": "beutegolem:void_heart",
+      "chance": 0.45
+    }
+  ]
+}

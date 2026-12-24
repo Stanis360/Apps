@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "beutegolem:blank_rune"
+    },
+    {
+      "item": "beutegolem:ember_heart"
+    },
+    {
+      "tag": "c:storage_blocks/lapis"
+    },
+    {
+      "tag": "c:storage_blocks/gold"
+    }
+  ],
+  "result": {
+    "id": "beutegolem:rune_luck",
+    "count": 1
+  }
+}

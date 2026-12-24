@@ -1,0 +1,74 @@
+{
+  "world": "nether",
+  "order": 3,
+  "hazard": "heat",
+  "requires": "beutegolem:crimson",
+  "requires_stage": 2,
+  "mobs": [
+    {
+      "mob": "minecraft:skeleton",
+      "weight": 14,
+      "damage": 7,
+      "health": 1.5,
+      "hand": "minecraft:bow"
+    },
+    {
+      "mob": "minecraft:ghast",
+      "weight": 6,
+      "damage": 10,
+      "health": 2
+    },
+    {
+      "mob": "minecraft:enderman",
+      "weight": 6,
+      "damage": 8
+    },
+    {
+      "mob": "minecraft:magma_cube",
+      "weight": 6,
+      "damage": 6,
+      "health": 1.5
+    }
+  ],
+  "leader": {
+    "mob": "minecraft:skeleton",
+    "weight": 1,
+    "damage": 9,
+    "health": 12,
+    "hand": "minecraft:bow"
+  },
+  "finds": [
+    {
+      "item": "minecraft:enchanted_book",
+      "chance": 0.08,
+      "components": {
+        "minecraft:stored_enchantments": {
+          "levels": {
+            "minecraft:soul_speed": 3
+          }
+        }
+      }
+    },
+    {
+      "item": "minecraft:wither_rose",
+      "chance": 0.15
+    },
+    {
+      "item": "minecraft:soul_campfire",
+      "chance": 0.15
+    },
+    {
+      "item": "minecraft:bone_block",
+      "chance": 0.3,
+      "count": 8
+    },
+    {
+      "item": "minecraft:skeleton_skull",
+      "chance": 0.12
+    },
+    {
+      "item": "beutegolem:ember_heart",
+      "chance": 0.3
+    }
+  ]
+}

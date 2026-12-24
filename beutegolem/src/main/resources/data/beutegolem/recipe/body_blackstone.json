@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HMH",
+    "MPM",
+    "HMH"
+  ],
+  "key": {
+    "H": {
+      "item": "beutegolem:ember_heart"
+    },
+    "M": {
+      "item": "minecraft:polished_blackstone"
+    },
+    "P": {
+      "item": "beutegolem:body_deepslate"
+    }
+  },
+  "result": {
+    "id": "beutegolem:body_blackstone",
+    "count": 1
+  }
+}
