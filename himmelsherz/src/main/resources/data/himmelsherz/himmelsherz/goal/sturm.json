@@ -1,0 +1,16 @@
+{
+  "kind": "ray",
+  "order": 4,
+  "color": 16765503,
+  "icon": "sturmzucht:heart_tier_5",
+  "needs": [
+    {
+      "item": "sturmzucht:heart_tier_5",
+      "count": 1
+    },
+    {
+      "item": "sturmzucht:mast_mk4",
+      "count": 16
+    }
+  ]
+}

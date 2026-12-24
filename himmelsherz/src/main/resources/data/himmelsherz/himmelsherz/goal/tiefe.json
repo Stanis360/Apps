@@ -1,0 +1,16 @@
+{
+  "kind": "ray",
+  "order": 1,
+  "color": 5229016,
+  "icon": "leviathan:elder_scale",
+  "needs": [
+    {
+      "item": "leviathan:elder_scale",
+      "count": 64
+    },
+    {
+      "item": "leviathan:chain_tier_6",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "gem",
+  "order": 10,
+  "color": 9425919,
+  "icon": "inselfang:world_core",
+  "needs": [
+    {
+      "item": "inselfang:world_core",
+      "count": 128
+    },
+    {
+      "item": "inselfang:sky_crystal",
+      "count": 4096
+    }
+  ]
+}

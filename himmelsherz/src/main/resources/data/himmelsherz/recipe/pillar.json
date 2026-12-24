@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "QGQ",
+    " P ",
+    "QNQ"
+  ],
+  "key": {
+    "Q": {
+      "tag": "c:storage_blocks/quartz"
+    },
+    "G": {
+      "item": "minecraft:end_rod"
+    },
+    "P": {
+      "item": "minecraft:quartz_pillar"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    }
+  },
+  "result": {
+    "id": "himmelsherz:pillar",
+    "count": 1
+  }
+}

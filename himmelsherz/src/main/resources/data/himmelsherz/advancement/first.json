@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "himmelsherz:pillar"
+    },
+    "title": {
+      "translate": "advancements.himmelsherz.first"
+    },
+    "description": {
+      "translate": "advancements.himmelsherz.first.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "himmelsherz:root"
+}

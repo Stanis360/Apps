@@ -1,0 +1,12 @@
+{
+  "kind": "gem",
+  "order": 11,
+  "color": 7332818,
+  "icon": "spiegelinsel:deep_glass",
+  "needs": [
+    {
+      "item": "spiegelinsel:deep_glass",
+      "count": 1024
+    }
+  ]
+}

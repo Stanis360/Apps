@@ -1,0 +1,12 @@
+{
+  "kind": "gem",
+  "order": 12,
+  "color": 14707368,
+  "icon": "albtraumfaenger:pearl",
+  "needs": [
+    {
+      "item": "albtraumfaenger:pearl",
+      "count": 64
+    }
+  ]
+}

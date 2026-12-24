@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NSN",
+    "CBC",
+    "OOO"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:storage_blocks/netherite"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "C": {
+      "item": "minecraft:end_crystal"
+    },
+    "B": {
+      "item": "minecraft:beacon"
+    },
+    "O": {
+      "item": "minecraft:crying_obsidian"
+    }
+  },
+  "result": {
+    "id": "himmelsherz:pedestal",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "ray",
+  "order": 2,
+  "color": 8366335,
+  "icon": "zeitriss:eternal_moment",
+  "needs": [
+    {
+      "item": "zeitriss:eternal_moment",
+      "count": 32
+    }
+  ]
+}

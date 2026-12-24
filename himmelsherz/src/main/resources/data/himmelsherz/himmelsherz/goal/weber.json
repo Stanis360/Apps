@@ -1,0 +1,12 @@
+{
+  "kind": "gem",
+  "order": 9,
+  "color": 12085503,
+  "icon": "sternweber:star_prism",
+  "needs": [
+    {
+      "item": "sternweber:star_prism",
+      "count": 64
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "gem",
+  "order": 7,
+  "color": 10181887,
+  "icon": "schwarzesloch:dark_matter",
+  "needs": [
+    {
+      "item": "schwarzesloch:dark_matter",
+      "count": 2048
+    }
+  ]
+}
