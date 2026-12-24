@@ -1558,7 +1558,7 @@
 					id: "4DB23FFE38A206F5"
 					item: {
 						count: 1
-						id: "minecraft:sea_lantern"
+						id: "simplylight:illuminant_block_on"
 					}
 					type: "item"
 					count: 16
@@ -1594,7 +1594,7 @@
 					id: "41549DBC92DF3EE3"
 					item: {
 						count: 1
-						id: "minecraft:sea_lantern"
+						id: "simplylight:illuminant_block_on"
 					}
 					type: "item"
 					count: 64

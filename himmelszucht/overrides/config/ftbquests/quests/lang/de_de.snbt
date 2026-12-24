@@ -1247,7 +1247,7 @@
 	"quest.3F9433BC123A73BF.title": "Lava ohne Ende"
 	"quest.3FBE97CA2D907C41.quest_desc": [
 		"Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart."
-		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff."
+		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff."
 	]
 	"quest.3FBE97CA2D907C41.title": "Beton in Massen"
 	"quest.40263FF7E6DDDB61.quest_desc": [
@@ -1921,7 +1921,7 @@
 	"quest.6762BBBF8E62C713.title": "Taschen auf Autopilot"
 	"quest.67A1604190EA0B2F.quest_desc": [
 		"Schleichen und Rechtsklick in die Luft öffnet den Bauplan. Such dir eins von 101 Gebäuden aus oder tipp ein, was du willst."
-		"Zum Beispiel: &bschwarze Fabrik mit Lila, 30 breit, mit Keller&r."
+		"Zum Beispiel: &bschwarze Fabrik mit Lila, 30 breit, mit Keller und Paneelen&r."
 	]
 	"quest.67A1604190EA0B2F.title": "Ein Schloss aus der Luft"
 	"quest.67ADC1718FCF65E1.quest_desc": [
