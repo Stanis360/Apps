@@ -1095,6 +1095,13 @@
 					team_reward: true
 					type: "gamestage"
 				}
+				{
+					auto: "invisible"
+					id: "28828CB0D2E44A2B"
+					stage: "himmelszucht_ganz_planet"
+					team_reward: true
+					type: "gamestage"
+				}
 			]
 			dependencies: [
 				"217874FB0A963F5B"

@@ -505,6 +505,156 @@
 			optional: true
 		}
 		{
+			id: "0E1E48CAA55F468F"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "5DD4714D7A093EC7"
+					item: {
+						count: 1
+						id: "himmelszentrale:screen"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6D91DC86EA3C19B5"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "4828E6B144E0C961"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"268BAE55CD284083"
+			]
+			optional: true
+		}
+		{
+			id: "6D67CD17FBC222B3"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "090E1EDFD3CFB693"
+					item: {
+						count: 1
+						id: "himmelszentrale:tablet"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "325FB3743C03423F"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5C6710C4E0B62EAB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"0E1E48CAA55F468F"
+			]
+			optional: true
+		}
+		{
+			id: "47D8A6E7419D32B5"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 4.0d
+			tasks: [
+				{
+					advancement: "himmelszentrale:big_screen"
+					criterion: ""
+					id: "4B1271D931774191"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "699AF4EAFDD0BAA5"
+					item: {
+						count: 1
+						id: "himmelszentrale:screen"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "67C3343214337BC7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"6D67CD17FBC222B3"
+			]
+			icon: {
+				id: "himmelszentrale:screen"
+			}
+			optional: true
+		}
+		{
+			id: "25B147A0CC3A0735"
+			shape: "diamond"
+			size: 1.25d
+			x: 12.0d
+			y: 4.0d
+			tasks: [
+				{
+					advancement: "himmelszentrale:all_well"
+					criterion: ""
+					id: "248283D9FF0D2EB9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "188FC2251B696429"
+					item: {
+						count: 1
+						id: "minecraft:cake"
+					}
+					type: "item"
+				}
+				{
+					id: "422A6C82A76759EB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"47D8A6E7419D32B5"
+			]
+			icon: {
+				id: "minecraft:clock"
+			}
+			optional: true
+		}
+		{
 			id: "10A48A58952599A7"
 			shape: "circle"
 			size: 1.0d

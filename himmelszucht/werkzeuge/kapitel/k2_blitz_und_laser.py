@@ -40,6 +40,22 @@ def kapitel(Kapitel):
         Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht.
         """, "fluxnetz", [("minecraft:redstone_block", 2), 40])
 
+    # --- Himmelszentrale --------------------------------------------------
+    q("zentralbildschirm", "Alles im Blick", 8, 2, [("himmelszentrale:screen", 4)], """
+        Häng den Bildschirm an die Wand und klick mit den anderen Tafeln darauf, dann wächst er.
+        Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Gelb wird bald knapp, Rot steht still.
+        """, "auto", [("minecraft:glowstone_dust", 8), 30])
+    q("himmelstablet", "Die Insel in der Hand", 10, 2, ["himmelszentrale:tablet"], """
+        Dieselbe Übersicht für unterwegs. Bleibt etwas stehen, sagt dir das Tablet nach zehn Sekunden Bescheid.
+        Mit &bZeigen&r siehst du die Anlage sogar durch Wände.
+        """, "zentralbildschirm", [("minecraft:redstone", 16), 30])
+    q("kinoleinwand", "Kino", 10, 4, [("fort", "himmelszentrale:big_screen")], """
+        Mindestens sechs Tafeln zusammen. Je größer der Bildschirm, desto mehr Anlagen passen darauf.
+        """, "himmelstablet", [("himmelszentrale:screen", 4), 40], symbol="himmelszentrale:screen")
+    q("alles_gruen", "Nichts zu tun", 12, 4, [("fort", "himmelszentrale:all_well")], """
+        Fünf Anlagen laufen, und keine will etwas von dir. Lehn dich kurz zurück.
+        """, "kinoleinwand", [("minecraft:cake", 1), 150], "probe", "minecraft:clock")
+
     # --- Laser ------------------------------------------------------------
 
     # --- Sammeln und sortieren --------------------------------------------

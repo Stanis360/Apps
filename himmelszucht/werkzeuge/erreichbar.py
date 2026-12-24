@@ -102,6 +102,10 @@ EIGENE += [("himmelszucht:sternenlegierung himmelszucht:ewiger_funke allthemodiu
 EIGENE += [("inselfang:harpoon", "inselfang:shard"), ("inselfang:drum_tier_6", "inselfang:sky_crystal"),
            ("inselfang:drum_tier_3", "prismarine_shard"), ("inselfang:drum_tier_5", "shulker_shell"),
            ("spiegelinsel:mirror", "spiegelinsel:shard"), ("spiegelinsel:frame_tier_3", "spiegelinsel:deep_glass")]
+# Was nur der Beutegolem mitbringt
+EIGENE += [("beutegolem:gate beutegolem:golem_core", "beutegolem:wild_heart"), ("beutegolem:wild_heart iron_sword", "beutegolem:grave_splitter"),
+           ("beutegolem:body_deepslate diamond", "beutegolem:ember_heart"), ("beutegolem:ember_heart", "beutegolem:ember_blade"),
+           ("beutegolem:body_blackstone", "beutegolem:void_heart"), ("beutegolem:void_heart", "beutegolem:void_breaker")]
 EIGENE += [("albtraumfaenger:catcher " + womit, f"albtraumfaenger:shard_{angst}") for angst, womit in dict(
     dark="coal", deep="kelp", fire="torch", height="ladder", silence="white_wool", hunger="rotten_flesh").items()]
 EIGENE += [("albtraumfaenger:net_3", "albtraumfaenger:pearl")]

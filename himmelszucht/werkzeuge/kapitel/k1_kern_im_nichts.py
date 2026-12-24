@@ -8,6 +8,7 @@ def kapitel(Kapitel):
         Eine Insel, ein Baum, ein Teich und eine alte Kiste. Sonst nur Himmel.
         Fang mit dem Baum an und nimm acht Stämme. Fallen beim Verschwinden der Blätter Setzlinge, heb sie auf.
         In der Kiste liegen auch zwei. Sie sind der Anfang von allem, was hier je wachsen wird.
+        &bEin Trick:&r Duck dich ein paarmal neben einem Setzling, dann wächst er viel schneller.
         """, lohn=[("minecraft:oak_sapling", 2), ("minecraft:bone_meal", 8)], art="haupt", symbol="minecraft:oak_log")
     q("werkzeug", "Werkzeug aus Holz", 2, 0, ["minecraft:crafting_table", "minecraft:wooden_pickaxe"], """
         Mehr als eine Holzspitzhacke brauchst du nicht, um von hier wegzukommen.

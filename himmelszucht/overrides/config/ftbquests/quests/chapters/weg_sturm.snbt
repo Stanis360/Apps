@@ -568,6 +568,13 @@
 					team_reward: true
 					type: "gamestage"
 				}
+				{
+					auto: "invisible"
+					id: "1268D8991FB7BF0D"
+					stage: "himmelszucht_ganz_sturm"
+					team_reward: true
+					type: "gamestage"
+				}
 			]
 			dependencies: [
 				"5729F764ECF6E4EB"

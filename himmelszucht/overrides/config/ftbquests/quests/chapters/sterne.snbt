@@ -875,6 +875,13 @@
 					type: "xp"
 					xp: 1000
 				}
+				{
+					auto: "invisible"
+					id: "710F4EF357050731"
+					stage: "himmelszucht_umlauf"
+					team_reward: true
+					type: "gamestage"
+				}
 			]
 			dependencies: [
 				"2CF6C7FFD0414605"

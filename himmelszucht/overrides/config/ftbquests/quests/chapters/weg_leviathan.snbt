@@ -1138,6 +1138,13 @@
 					team_reward: true
 					type: "gamestage"
 				}
+				{
+					auto: "invisible"
+					id: "12EE6414908E5E2D"
+					stage: "himmelszucht_ganz_leviathan"
+					team_reward: true
+					type: "gamestage"
+				}
 			]
 			dependencies: [
 				"4DBDC7198DFDA847"

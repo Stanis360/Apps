@@ -1,0 +1,6 @@
+{
+  "message.gravestone.item_count": "Enthält %s Stapel",
+  "message.gravestone.create_grave_failed": "Für den Grabstein war kein Platz",
+  "message.gravestone.death_id": "Kennung",
+  "entity.gravestone.player_ghost": "Geist"
+}

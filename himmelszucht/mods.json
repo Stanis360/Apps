@@ -182,6 +182,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/building-gadgets"
  },
  {
+  "name": "Carry On",
+  "projekt": 274259,
+  "datei": 8512888,
+  "jar": "carryon-neoforge-1.21.1-2.2.6.13.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/carry-on"
+ },
+ {
   "name": "Chipped",
   "projekt": 456956,
   "datei": 5813117,
@@ -236,6 +243,13 @@
   "datei": 5587515,
   "jar": "CTM-1.21-1.2.1+3.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/ctm"
+ },
+ {
+  "name": "Construction Wand - KOTS",
+  "projekt": 1382688,
+  "datei": 9746167,
+  "jar": "constructionwand-kots-1.21.1-2.16.14.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/construction-wand-kots"
  },
  {
   "name": "Controlling",
@@ -294,6 +308,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/curios"
  },
  {
+  "name": "Dark Mode Everywhere",
+  "projekt": 574123,
+  "datei": 6470153,
+  "jar": "darkmodeeverywhere-1.21-1.3.5.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/dark-mode-everywhere"
+ },
+ {
   "name": "Default Options",
   "projekt": 232131,
   "datei": 8498229,
@@ -334,6 +355,13 @@
   "datei": 6159037,
   "jar": "EnderStorage-1.21.1-2.13.0.191.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8"
+ },
+ {
+  "name": "Entity Culling",
+  "projekt": 448233,
+  "datei": 9100286,
+  "jar": "entityculling-neoforge-1.11.3-mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/entityculling"
  },
  {
   "name": "Expanded AE",
@@ -483,6 +511,13 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/glodium"
  },
  {
+  "name": "GraveStone Mod",
+  "projekt": 238551,
+  "datei": 8671622,
+  "jar": "gravestone-neoforge-1.21.1-1.0.40.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/gravestone-mod"
+ },
+ {
   "name": "GuideME",
   "projekt": 1173950,
   "datei": 9366366,
@@ -495,6 +530,13 @@
   "datei": 6330030,
   "jar": "handcrafted-neoforge-1.21.1-4.0.3.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/handcrafted"
+ },
+ {
+  "name": "ImmediatelyFast",
+  "projekt": 686911,
+  "datei": 8875640,
+  "jar": "ImmediatelyFast-NeoForge-1.6.14+1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/immediatelyfast"
  },
  {
   "name": "Industrial Foregoing",
@@ -789,6 +831,13 @@
   "datei": 7140477,
   "jar": "polylib-2100.1.0-build.183-neoforge.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/polylib"
+ },
+ {
+  "name": "Polymorph",
+  "projekt": 388800,
+  "datei": 6794589,
+  "jar": "polymorph-neoforge-1.1.0+1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/polymorph"
  },
  {
   "name": "Prickle",

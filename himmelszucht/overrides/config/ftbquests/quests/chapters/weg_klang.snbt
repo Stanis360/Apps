@@ -834,6 +834,13 @@
 					team_reward: true
 					type: "gamestage"
 				}
+				{
+					auto: "invisible"
+					id: "50A77D782592A2A3"
+					stage: "himmelszucht_ganz_klang"
+					team_reward: true
+					type: "gamestage"
+				}
 			]
 			dependencies: [
 				"50219247A96EB5F9"

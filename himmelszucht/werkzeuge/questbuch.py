@@ -109,7 +109,7 @@ def aufgabe(kap, quest, nr, roh, sprache):
     if roh[0] == "jagd":
         return {"entity": roh[1], "id": ident, "type": "kill", "value": Lang(roh[2])}
     if roh[0] == "stufe":
-        sprache[f"task.{ident}.title"] = "Kommt aus dem Kapitel deines Wegs"
+        sprache[f"task.{ident}.title"] = "Dein eigenes Sonnensystem" if roh[1].startswith("trophaee_") else "Kommt aus dem Kapitel deines Wegs"
         return {"id": ident, "stage": f"himmelszucht_{roh[1]}", "team_stage": True, "type": "gamestage"}
     if roh[0] == "welt":
         return {"dimension": roh[1], "id": ident, "type": "dimension"}
@@ -172,6 +172,9 @@ def wegkapitel(weg):
     weg["kapitel"](kap.quest)
     for stufe, name in weg["meilensteine"].items():
         next(q for q in kap.quests if q["name"] == name)["lohn"].append(("stufe", stufe))
+    # Wer den letzten Meilenstein schafft, hat den Weg für die Trophäenhalle ganz geschafft.
+    letzter = {"rohstoff": "stern", "strom": "strom5"}[weg["art"]]
+    next(q for q in kap.quests if q["name"] == weg["meilensteine"][letzter])["lohn"].append(("stufe", f"ganz_{weg['name']}"))
     # Die erste Quest erscheint mit der Wahl, alle anderen hängen an ihr.
     kap.quests[0]["nach"] = [f"weg_{weg['name']}"]
     return kap
@@ -186,8 +189,8 @@ def schreibe_tags():
 
 
 def schreibe_wegliste():
-    """Für den Himmelswürfel (41_himmelswuerfel.js)."""
-    liste = [{"mod": w["symbol"].split(":")[0], "art": w["art"], "titel": w["titel"], "farbe": w["farbe"]} for w in lade_wege()]
+    """Für den Himmelswürfel (41_himmelswuerfel.js) und die Trophäen (42_trophaeen.js)."""
+    liste = [{"name": w["name"], "mod": w["symbol"].split(":")[0], "art": w["art"], "titel": w["titel"], "farbe": w["farbe"]} for w in lade_wege()]
     WEGLISTE.write_text("// Geschrieben von werkzeuge/questbuch.py, nicht von Hand ändern.\n"
                         f"global.himmelszuchtWege = {json.dumps(liste, ensure_ascii=False, indent=2)}\n")
 

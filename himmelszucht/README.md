@@ -28,7 +28,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Kapitel | Inhalt | Quests |
 |---|---|---|
 | 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 47 |
-| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 52 |
+| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 56 |
 | 3. Die kleine Stadt | Stadt im Glas, AE2 mit Strom im Netz, Extended AE, Industrial Foregoing | 52 |
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 43 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau und Ars Elemental | 53 |
@@ -40,10 +40,12 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Klangkraftwerk | Strom-Weg: Schreib ein Lied, und Kristalle machen daraus Strom | 23 |
 | Sturmzucht | Strom-Weg: Züchte ein Gewitter und fang seine Blitze | 16 |
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |
+| Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
-| Schöner wohnen im Nichts | freiwillig: Fliegen per Pylon, Wegsteine, Aufzüge, Küche, Baugeräte, ganze Gebäude, Kompakträume, Deko, Verzauberungen | 51 |
+| Schöner wohnen im Nichts | freiwillig: Fliegen per Pylon, Wegsteine, Aufzüge, Küche, Baugeräte, ganze Gebäude, Kompakträume, Deko, Verzauberungen | 55 |
+| Trophäenhalle | freiwillig: eine Trophäe je Kombination, kommt mit in neue Welten | 11 |
 
 Das erste große Ziel ist ein eigenes Sonnensystem. Die Sonnenwiege dafür braucht sechs Teile, aus jedem der ersten sechs Kapitel eines.
 
@@ -76,12 +78,22 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Netherit-Vorlagen** gibt es an der Werkbank: sieben Diamanten, ein Netherrack und ein Netheritschrott.
 - **Sicherungen** der Welt legt Simple Backups alle zwei Stunden in den Ordner `simplebackups`, die letzten zehn bleiben liegen.
 - Ein Sturz ins Nichts kostet höchstens drei Herzen.
+- **Grabstein**: Stirbst du, liegen deine Sachen darin. Stirbst du über dem Nichts, steht er dort, wo du zuletzt festen Boden hattest. Abbauen gibt alles zurück.
+- **Bäume wachsen beim Ducken**: Duck dich mehrmals neben einem Setzling. Der Weltenbaum behält sein eigenes Tempo.
+- **Trophäenhalle**: Kreist zum ersten Mal ein Planet um deine Sonne, bekommst du eine Trophäe für deine Kombination aus Rohstoff- und Strom-Weg. Neun gibt es, und sie kommen mit in jede neue Welt.
+- **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
+- **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
+- **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.
+- **Baustab** verlängert Wände und Böden mit einem Klick, das Material kommt auch aus dem ME-Netz. Strg und Rechtsklick auf die neuen Blöcke nimmt sie zurück, in die Luft öffnet es die Einstellungen.
+- **Mehrere Rezepte für dieselben Zutaten**: Über dem Ergebnis erscheint ein Knopf mit zwei Pfeilen zum Umschalten.
+- **Dunkle Menüs** sind an, auch in AE2. Der Knopf „Dunkel“ unten links im Inventar schaltet sie um.
 
 ## Bauen
 
 ```sh
 python3 werkzeuge/insel.py       # Startinseln erzeugen
 python3 werkzeuge/bilder.py      # Bilder der eigenen Gegenstände und den Schriftzug zeichnen
+python3 werkzeuge/trophaeen.py   # die neun Trophäen zeichnen
 python3 werkzeuge/questbuch.py   # Questbuch aus werkzeuge/kapitel/ und werkzeuge/wege/ erzeugen
 python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 ```
@@ -95,6 +107,9 @@ python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 3. `WEG["items"]` nennt die Ausbaustufen. Daraus schreibt `questbuch.py` die Tags `himmelszucht:rohstoff_stufe_5`, `himmelsrest` und `strom_stufe_5`. Rezepte des Packs benutzen nur diese Tags.
 4. Ein Bild 384 x 216 unter `textures/bild/<name>.png` ablegen (`werkzeuge/bild.sh`).
 5. Rezepte mit Teilen aus der Stadt kommen nach `overrides/kubejs/server_scripts/5x_weg_*.js` (Rohstoffe) oder `6x_weg_*.js` (Strom).
+6. Für die Trophäe in `werkzeuge/trophaeen.py` eine Form ergänzen und das Skript laufen lassen. Ohne eigene Form nimmt es eine schlichte.
+
+Eine neue eigene Mod mit großen Bildern über ihrem Block gehört in `overrides/config/entityculling.json`, sonst verschwinden sie hinter Mauern. Ihre Blöcke gehören außerdem in die Sperrlisten von `carryon-common.toml` und `constructionwand-startup.toml`.
 
 Deutsche Texte für fremde Mods stehen in `overrides/kubejs/assets/<mod>/lang/`. Vorbelegte Tasten und Optionen gelten nur beim ersten Start und stehen in `overrides/config/defaultoptions/`.
 

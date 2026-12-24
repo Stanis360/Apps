@@ -203,4 +203,23 @@ def kapitel(Kapitel):
     q("kostueme", "Schön statt schwer", 0, 4, [("haken", "Ich sehe gut aus")], """
         Im Inventar öffnet ein kleiner Knopf die kosmetische Rüstung. Was dort liegt, sieht man, geschützt wirst du von der echten.
         """, "helferlein", [("minecraft:leather", 8), 10], "neben", "minecraft:leather_chestplate")
+    q("helferlein2", "Noch mehr kleine Helfer", 0, 6, [("haken", "Auch gut zu wissen")], """
+        &bVolle Kiste umstellen?&r Leere Hände, schleichen und Rechtsklick: Schon trägst du sie. Das geht auch mit Öfen und Tieren.
+        &bGestorben?&r Deine Sachen liegen in einem Grabstein. Der Nachruf in deinem Inventar sagt dir, wo er steht.
+        &bZwei Rezepte für dasselbe?&r Dann erscheint neben dem Ergebnis ein kleiner Knopf, und du suchst dir eins aus.
+        &bZu dunkel?&r Der Knopf unten links im Inventar schaltet die dunklen Menüs um.
+        """, "kostueme", [("minecraft:chest", 4), 10], "info", "minecraft:chest")
+
+    # --- Der Baustab ------------------------------------------------------
+    q("baustab", "Verlängern statt setzen", 2, 18, ["constructionwand:iron_wand"], """
+        Klick mit dem Baustab auf eine Wand oder einen Boden, und er baut die ganze Fläche einen Block weiter. Strom braucht er nicht.
+        Die Blöcke nimmt er aus deinem Inventar, aus Rucksäcken und sogar über das kabellose Terminal aus deinem ME-Netz.
+        &bStrg und Rechtsklick&r in die Luft öffnet die Einstellungen. Strg und Rechtsklick auf die neuen Blöcke nimmt sie wieder zurück.
+        """, "zuhause", [("minecraft:stone_bricks", 64), 20], ohne_linie=True)
+    q("engelskristall", "Bauen im Nichts", 4, 18, ["constructionwand:diamond_wand", "constructionwand:core_angel"], """
+        Leg den Kristall zusammen mit dem Stab in die Werkbank. Danach setzt er Blöcke mitten in die Luft oder auf die Rückseite einer Mauer.
+        """, ["baustab", "diamant"], [("minecraft:feather", 8), 60])
+    q("endlosstab", "Tausend Blöcke, ein Klick", 6, 18, ["constructionwand:infinity_wand"], """
+        Dieser Stab geht nie kaputt und setzt bis zu 1.024 Blöcke auf einmal. Halt genug Material bereit.
+        """, ["engelskristall", "netherstern"], [("minecraft:quartz_block", 64), 150], "probe")
     return k

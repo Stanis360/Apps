@@ -8,7 +8,7 @@
 		id: "minecraft:lantern"
 	}
 	id: "2F79AD730CB3E28D"
-	order_index: 16
+	order_index: 17
 	quest_links: [ ]
 	quests: [
 		{
@@ -2127,6 +2127,164 @@
 			icon: {
 				id: "minecraft:leather_chestplate"
 			}
+			optional: true
+		}
+		{
+			id: "4B874F03777B1FA1"
+			shape: "gear"
+			size: 1.0d
+			x: 0.0d
+			y: 6.0d
+			tasks: [
+				{
+					id: "451F34D196BF9ECF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "78D8FC94B31F34CD"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "43000EDD63AD9BF3"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"58501B30156664DF"
+			]
+			icon: {
+				id: "minecraft:chest"
+			}
+			optional: true
+		}
+		{
+			id: "30428846A465BAD1"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 18.0d
+			tasks: [
+				{
+					id: "561553104A27A14D"
+					item: {
+						count: 1
+						id: "constructionwand:iron_wand"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "22D2E449F3FE2263"
+					item: {
+						count: 1
+						id: "minecraft:stone_bricks"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "7479B96D5FEB36B5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6A7ED208B562DBA9"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "31E7FC68F97D711B"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 18.0d
+			tasks: [
+				{
+					id: "3A690C5825205389"
+					item: {
+						count: 1
+						id: "constructionwand:diamond_wand"
+					}
+					type: "item"
+				}
+				{
+					id: "6F55EBE183336F4B"
+					item: {
+						count: 1
+						id: "constructionwand:core_angel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3BD147F3079A478D"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "4A7FDCB8D473936F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"30428846A465BAD1"
+				"7BAA88D576E93C5D"
+			]
+			optional: true
+		}
+		{
+			id: "1F3FE54C6163BF09"
+			shape: "diamond"
+			size: 1.25d
+			x: 6.0d
+			y: 18.0d
+			tasks: [
+				{
+					id: "45E65475BEBB31FD"
+					item: {
+						count: 1
+						id: "constructionwand:infinity_wand"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "291D466C0F28A679"
+					item: {
+						count: 1
+						id: "minecraft:quartz_block"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "619E6F546DA328DB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"31E7FC68F97D711B"
+				"4CE2287965E612AB"
+			]
 			optional: true
 		}
 	]

@@ -1,0 +1,710 @@
+{
+	autofocus_id: "6D5CFB31EC267F39"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "beutegolem"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "beutegolem:golem_core"
+	}
+	id: "6333817C22D2F635"
+	order_index: 13
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6D5CFB31EC267F39"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1C73593257FD2EA5"
+					item: {
+						count: 1
+						id: "beutegolem:gate"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6AC97B316BFD18F5"
+					item: {
+						count: 1
+						id: "minecraft:stone_bricks"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0E2E3BECAA625FCB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"2E9EB975354D1C79"
+			]
+		}
+		{
+			id: "343EE06EC46CC8A3"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "37B9718775B57097"
+					item: {
+						count: 1
+						id: "beutegolem:golem_core"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "186BA27A994DC91B"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2F3C073A7E5C30A3"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"6D5CFB31EC267F39"
+			]
+		}
+		{
+			id: "2FD4987871114BB5"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "65113D29FAEE8C11"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "29105588CD4271C3"
+					item: {
+						count: 1
+						id: "minecraft:cooked_beef"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "63316743826C3DA7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"343EE06EC46CC8A3"
+			]
+			icon: {
+				id: "minecraft:grass_block"
+			}
+		}
+		{
+			id: "05368FA7750C58C9"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "47044A0EA8507557"
+					item: {
+						count: 1
+						id: "minecraft:iron_chestplate"
+					}
+					type: "item"
+				}
+				{
+					id: "0D10AFE1443DB66D"
+					item: {
+						count: 1
+						id: "minecraft:iron_sword"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3F8F8C380A3FFB03"
+					item: {
+						count: 1
+						id: "minecraft:shield"
+					}
+					type: "item"
+				}
+				{
+					id: "063E0DF53039E835"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"343EE06EC46CC8A3"
+			]
+			optional: true
+		}
+		{
+			id: "0A4D661AD6F71643"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "106F0D595C55F5E7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "61B75459BCE75CC7"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "06310FAA96968671"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"343EE06EC46CC8A3"
+			]
+			icon: {
+				id: "minecraft:cobblestone"
+			}
+			optional: true
+		}
+		{
+			id: "437C264B6AA43A5F"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "5952A18ED0203C8D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7ED54874941F4B7B"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "201C27220DC67C09"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"0A4D661AD6F71643"
+			]
+			icon: {
+				id: "minecraft:chest"
+			}
+			optional: true
+		}
+		{
+			id: "3F53E6DDE350B8EF"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2E304EAFED94C98D"
+					item: {
+						count: 1
+						id: "beutegolem:wild_heart"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1B1EBF21D378695B"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "56107C0D3E634DC9"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"2FD4987871114BB5"
+			]
+		}
+		{
+			id: "07BB049FC4B57287"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6554BC4201CF82A5"
+					item: {
+						count: 1
+						id: "beutegolem:blank_rune"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5A1376F79F6D1211"
+					item: {
+						count: 1
+						id: "minecraft:lapis_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "77420BD7C6355B61"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"3F53E6DDE350B8EF"
+			]
+			optional: true
+		}
+		{
+			id: "46491A3D3ECE5F05"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7E92218CF27BA737"
+					item: {
+						count: 1
+						id: "beutegolem:rune_hoard"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6E19479CFFCFBE3F"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "33BE710DD3830F97"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"07BB049FC4B57287"
+			]
+			optional: true
+		}
+		{
+			id: "21F51D2A1FA2E591"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2736D65A53EF4B67"
+					item: {
+						count: 1
+						id: "beutegolem:body_deepslate"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "40606576150D2205"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "2808F7844BD594C1"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"3F53E6DDE350B8EF"
+			]
+		}
+		{
+			id: "14FE03550A542FDD"
+			shape: "diamond"
+			size: 1.25d
+			x: 6.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "4287632014BC51DD"
+					item: {
+						count: 1
+						id: "beutegolem:grave_splitter"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "781D10F16EA9F439"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "287797635258557F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"3F53E6DDE350B8EF"
+			]
+			optional: true
+		}
+		{
+			id: "47BBD6C9D31A77D1"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "40DCA073F819C63F"
+					item: {
+						count: 1
+						id: "beutegolem:ember_heart"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "215791584DD9299B"
+					item: {
+						count: 1
+						id: "minecraft:magma_cream"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "40D0ABD75457D85D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"21F51D2A1FA2E591"
+			]
+		}
+		{
+			id: "2DC79C8324FEF997"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "618CAF1304615C45"
+					item: {
+						count: 1
+						id: "beutegolem:body_blackstone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "62EB598B094E5603"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+				}
+				{
+					id: "0F112E63AA05A8FB"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"47BBD6C9D31A77D1"
+			]
+		}
+		{
+			id: "435BA1E960B9D629"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "25DC6786F58ACB9D"
+					item: {
+						count: 1
+						id: "beutegolem:rune_luck"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "035930E7B7611CAB"
+					item: {
+						count: 1
+						id: "minecraft:lapis_block"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "76FD4E967769886F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"47BBD6C9D31A77D1"
+			]
+			optional: true
+		}
+		{
+			id: "6ACCE69670B8773F"
+			shape: "diamond"
+			size: 1.25d
+			x: 10.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "66CB8F17FE55551B"
+					item: {
+						count: 1
+						id: "beutegolem:ember_blade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "43AF26C3536E5A1D"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "76D4034ECBBC2D0F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"47BBD6C9D31A77D1"
+			]
+			optional: true
+		}
+		{
+			id: "75C386B7656D81E5"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "04BCFE5570FC7E4F"
+					item: {
+						count: 1
+						id: "beutegolem:void_heart"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "592F8DDDB5B19D0D"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0B3BC6405DA7BD15"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"2DC79C8324FEF997"
+			]
+		}
+		{
+			id: "334CEF576F20D783"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "673A4A8AF893B135"
+					item: {
+						count: 1
+						id: "beutegolem:body_obsidian"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1388A9C4A2036F87"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "0A1A12789836EAC3"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"75C386B7656D81E5"
+			]
+		}
+		{
+			id: "6AF20C257A98FF37"
+			shape: "diamond"
+			size: 1.25d
+			x: 14.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "1C0E97D1F5BD422D"
+					item: {
+						count: 1
+						id: "beutegolem:void_breaker"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7824E839E37D6F11"
+					item: {
+						count: 1
+						id: "minecraft:end_rod"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6C9D1333FC710E2B"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"75C386B7656D81E5"
+			]
+			optional: true
+		}
+		{
+			id: "53A92464E6B172B5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4A9851A25483680D"
+					item: {
+						count: 1
+						id: "beutegolem:body_star"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6324D45F72A7ACB3"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "3B23CF02BF2A3D33"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"334CEF576F20D783"
+				"4CE2287965E612AB"
+			]
+		}
+	]
+}

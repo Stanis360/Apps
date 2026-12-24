@@ -837,6 +837,13 @@
 					team_reward: true
 					type: "gamestage"
 				}
+				{
+					auto: "invisible"
+					id: "58FD809FE3B64D67"
+					stage: "himmelszucht_ganz_vulkan"
+					team_reward: true
+					type: "gamestage"
+				}
 			]
 			dependencies: [
 				"578F2D26EFD0C589"

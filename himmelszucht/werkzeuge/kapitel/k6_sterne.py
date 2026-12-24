@@ -86,7 +86,8 @@ def kapitel(Kapitel):
         """, "stern", [("minecraft:amethyst_block", 8), 200], "haupt", ohne_linie=True)
     q("erster_umlauf", "Die erste Umlaufbahn", 23, -1, [("haken", "Ein Planet kreist um meine Sonne")], """
         Volle Kapsel in die Wiege, 50 Masse pro Sekunde dazu. Er liefert Erz, ohne dass du je wieder einen Laser ausrichten musst.
-        """, ["sonne", "planetenkapsel"], [("minecraft:nether_star", 4), 1000], "ziel", "miniplanet:planet_capsule")
+        Schau danach in die Trophäenhalle ganz unten im Buch.
+        """, ["sonne", "planetenkapsel"], [("minecraft:nether_star", 4), 1000, ("stufe", "umlauf")], "ziel", "miniplanet:planet_capsule")
     q("vibranium_welt", "Eine Welt aus Vibranium", 23, 1, [("allthemodium:vibranium_ingot", 64)], """
         Hitze 100, Druck 88. Nur im Sonnensystem wächst Vibranium als Erz, bei 88 und 100 ist es Unobtainium.
         """, "erster_umlauf", [("allthemodium:unobtainium_ingot", 4), 500], "probe")
