@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:first_chamber",
+  "display": {
+    "icon": {
+      "id": "minecraft:egg"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.hundred_ants"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.hundred_ants.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

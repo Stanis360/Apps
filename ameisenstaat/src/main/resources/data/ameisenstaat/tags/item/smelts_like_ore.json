@@ -1,0 +1,22 @@
+{
+  "values": [
+    "#c:ores",
+    "#c:raw_materials",
+    {
+      "id": "#c:dusts",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_iron",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_gold",
+      "required": false
+    },
+    {
+      "id": "#c:storage_blocks/raw_copper",
+      "required": false
+    }
+  ]
+}

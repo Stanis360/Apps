@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "ameisenstaat:nest"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.root"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/dirt.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "ameisenstaat:nest"
+          }
+        ]
+      }
+    }
+  }
+}

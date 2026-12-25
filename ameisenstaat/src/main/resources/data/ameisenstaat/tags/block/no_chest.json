@@ -1,0 +1,22 @@
+{
+  "values": [
+    "minecraft:hopper",
+    "minecraft:composter",
+    {
+      "id": "pipez:item_pipe",
+      "required": false
+    },
+    {
+      "id": "pipez:universal_pipe",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_node",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_connector",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:root",
+  "display": {
+    "icon": {
+      "id": "ameisenstaat:queen"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.first_queen"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.first_queen.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
