@@ -3,8 +3,10 @@ import {AbsoluteFill} from 'remotion';
 import {F, Text, Welt} from './basis';
 import {FERTIG as KOHLE, Kraftwerk} from './Kohle';
 import {FERTIG as STAHL, Stahlwerk, Traeger} from './Stahlfabrik';
+import {FERTIG as OEL, Oelwerk} from './Oelfabrik';
 import {Fahrplan} from './Start';
 import {Ding} from './teile';
+import {WuerfelwegBild} from './Wuerfelweg';
 
 const Bild = ({x, y, z, children, werk}: {x: number; y: number; z: number; children: ReactNode; werk: ReactNode}) => (
   <AbsoluteFill style={{backgroundColor: '#EFE8DA'}}>
@@ -45,5 +47,14 @@ const StartBild = () => (
   </AbsoluteFill>
 );
 
+const OelBild = () => (
+  <Bild x={1000} y={600} z={1.3} werk={<Oelwerk t={3} p={OEL} />}>
+    <Text x={70} y={210} gr={150} anker="start" farbe={F.hell}>ERSTE</Text>
+    <Text x={70} y={570} gr={330} anker="start" farbe={F.gelb}>ÖL</Text>
+    <Text x={70} y={750} gr={170} anker="start" farbe={F.hell}>FABRIK</Text>
+    <Ding art="kunststoff" x={200} y={920} g={190} /><Ding art="gummi" x={420} y={920} g={180} /><Ding art="treibstoff" x={630} y={925} g={190} />
+  </Bild>
+);
+
 /** Vorschaubilder der langen Videos (1920 x 1080). */
-export const VORSCHAUBILDER: {id: string; bild: FC}[] = [{id: 'KohleBild', bild: KohleBild}, {id: 'StahlfabrikBild', bild: StahlBild}, {id: 'StartBild', bild: StartBild}];
+export const VORSCHAUBILDER: {id: string; bild: FC}[] = [{id: 'KohleBild', bild: KohleBild}, {id: 'StahlfabrikBild', bild: StahlBild}, {id: 'StartBild', bild: StartBild}, {id: 'WuerfelwegBild', bild: WuerfelwegBild}, {id: 'OelfabrikBild', bild: OelBild}];

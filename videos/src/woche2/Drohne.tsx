@@ -12,7 +12,7 @@ const TUERKIS = '#0E8C82';
 
 const Planet = ({y = 2300, r = 1070}: {y?: number; r?: number}) => <g><circle cx={540} cy={y} r={r} fill="#D9A866" {...LINIE} strokeWidth={10} /><circle cx={540} cy={y} r={r - 80} fill="#C48F4E" /></g>;
 /** Lieferdrohne mit Paket. */
-const Drohne = ({t, x, y, g = 1, ware = 'leiterplatte', leer = false}: {t: number; x: number; y: number; g?: number; ware?: Ware; leer?: boolean}) => (
+export const Drohne = ({t, x, y, g = 1, ware = 'leiterplatte', leer = false}: {t: number; x: number; y: number; g?: number; ware?: Ware; leer?: boolean}) => (
   <Ort x={x} y={y + Math.sin(t * 5 + x) * 6} g={g}>
     {leer ? null : <g><path d="M-30 20V60M30 20V60" {...LINIE} strokeWidth={6} /><rect x={-48} y={50} width={96} height={84} rx={12} fill={F.hell} {...LINIE} /><Ding art={ware} x={0} y={92} g={58} /></g>}
     <path d="M-105 -12H105" {...LINIE} strokeWidth={14} /><rect x={-58} y={-34} width={116} height={62} rx={28} fill={TUERKIS} {...LINIE} /><circle cx={26} cy={-4} r={14} fill={GELB} />
@@ -21,7 +21,7 @@ const Drohne = ({t, x, y, g = 1, ware = 'leiterplatte', leer = false}: {t: numbe
 );
 const GELB = F.gelb;
 /** Logistikstation, Fuß bei x/y. */
-const Station = ({x, y, g = 1, an = 1, farbe = TUERKIS}: {x: number; y: number; g?: number; an?: number; farbe?: string}) => (
+export const Station = ({x, y, g = 1, an = 1, farbe = TUERKIS}: {x: number; y: number; g?: number; an?: number; farbe?: string}) => (
   <g transform={`translate(${x} ${y}) scale(${g * an})`} {...LINIE}>
     <path d="M-150 0L-120 -90H120L150 0Z" fill="#5B636A" /><rect x={-70} y={-330} width={140} height={245} fill={F.hell} /><path d="M-70 -250H70M-70 -170H70" strokeWidth={6} />
     <path d="M-135 -330H135L95 -400H-95Z" fill={farbe} /><path d="M0 -400V-480" /><circle cy={-485} r={17} fill={F.rot} />

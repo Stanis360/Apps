@@ -1,0 +1,361 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Kunststoff, Gummi, und Strom gibt's gratis dazu!",
+    "von": 0.15,
+    "bis": 2.843
+   },
+   {
+    "text": "Heute bauen wir deine erste Ölfabrik in Satisfactory.",
+    "von": 3.093,
+    "bis": 5.915
+   },
+   {
+    "text": "40 Kunststoff und 40 Gummi pro Minute, aus einem einzigen Ölknoten.",
+    "von": 6.165,
+    "bis": 10.833
+   },
+   {
+    "text": "Und das Beste: Am Ende bleibt kein Tropfen übrig.",
+    "von": 11.083,
+    "bis": 13.488
+   }
+  ]
+ },
+ {
+  "id": "vorher",
+  "karte": "Was du brauchst",
+  "von": 13.888,
+  "saetze": [
+   {
+    "text": "Öl gibt es ab Stufe 5, mit dem Meilenstein Ölaufbereitung.",
+    "von": 13.888,
+    "bis": 16.957
+   },
+   {
+    "text": "Der schaltet die Ölpumpe und die Raffinerie frei.",
+    "von": 17.207,
+    "bis": 19.551
+   },
+   {
+    "text": "Für diese Fabrik brauchst du eine Pumpe und fünf Raffinerien.",
+    "von": 19.801,
+    "bis": 22.982
+   },
+   {
+    "text": "Pack dafür 65 Motoren und 70 Stahlbetonträger ein.",
+    "von": 23.232,
+    "bis": 26.666
+   },
+   {
+    "text": "Dazu kommen 150 Stahlrohre, 100 Kupferbleche und 60 Kabel.",
+    "von": 26.916,
+    "bis": 31.313
+   }
+  ]
+ },
+ {
+  "id": "oel",
+  "karte": "Der Ölknoten",
+  "von": 31.713,
+  "saetze": [
+   {
+    "text": "Such dir einen normalen Ölknoten, und stell die Ölpumpe drauf.",
+    "von": 31.713,
+    "bis": 34.996
+   },
+   {
+    "text": "Sie holt 120 Rohöl pro Minute heraus. Das passt locker in ein Rohr Mk.1.",
+    "von": 35.246,
+    "bis": 40.18
+   },
+   {
+    "text": "Die Pumpe drückt das Öl aber nur zehn Meter hoch.",
+    "von": 40.43,
+    "bis": 42.82
+   },
+   {
+    "text": "Bau deine Raffinerien also am besten auf derselben Höhe.",
+    "von": 43.07,
+    "bis": 45.807
+   }
+  ]
+ },
+ {
+  "id": "rezepte",
+  "karte": "Zwei Rezepte",
+  "von": 46.207,
+  "saetze": [
+   {
+    "text": "Jetzt zu den Rezepten. Eine Raffinerie nimmt immer 30 Rohöl pro Minute.",
+    "von": 46.207,
+    "bis": 50.461
+   },
+   {
+    "text": "Beim Kunststoff kommen 20 Kunststoff raus, und zehn Schwerölrückstand.",
+    "von": 50.711,
+    "bis": 54.865
+   },
+   {
+    "text": "Beim Gummi kommen 20 Gummi raus, aber gleich 20 Rückstand.",
+    "von": 55.115,
+    "bis": 58.785
+   },
+   {
+    "text": "Merk dir diesen Rückstand, der wird gleich wichtig.",
+    "von": 59.035,
+    "bis": 61.367
+   }
+  ]
+ },
+ {
+  "id": "teilen",
+  "karte": "Vier Raffinerien",
+  "von": 61.767,
+  "saetze": [
+   {
+    "text": "120 Öl geteilt durch 30, das sind genau vier Raffinerien.",
+    "von": 61.767,
+    "bis": 65.89
+   },
+   {
+    "text": "Zwei machen Kunststoff, zwei machen Gummi.",
+    "von": 66.14,
+    "bis": 68.25
+   },
+   {
+    "text": "Das ergibt 40 Kunststoff und 40 Gummi pro Minute.",
+    "von": 68.5,
+    "bis": 71.544
+   },
+   {
+    "text": "Und dazu 60 Schwerölrückstand: 20 vom Kunststoff, und 40 vom Gummi.",
+    "von": 71.794,
+    "bis": 76.78
+   }
+  ]
+ },
+ {
+  "id": "falle",
+  "karte": "Die große Falle",
+  "von": 77.18,
+  "saetze": [
+   {
+    "text": "Und genau hier bleiben viele Fabriken stehen.",
+    "von": 77.18,
+    "bis": 79.214
+   },
+   {
+    "text": "Der Rückstand ist flüssig und muss irgendwo hin.",
+    "von": 79.464,
+    "bis": 81.693
+   },
+   {
+    "text": "Läuft er voll, hört die Raffinerie auf. Dann gibt es auch keinen Kunststoff und keinen Gummi mehr!",
+    "von": 81.943,
+    "bis": 87.443
+   },
+   {
+    "text": "Du kannst ihn nicht einfach ignorieren.",
+    "von": 87.693,
+    "bis": 89.493
+   }
+  ]
+ },
+ {
+  "id": "loesung",
+  "karte": "Aus Abfall wird Treibstoff",
+  "von": 89.893,
+  "saetze": [
+   {
+    "text": "Die Lösung ist Raffinerie Nummer fünf.",
+    "von": 89.893,
+    "bis": 91.714
+   },
+   {
+    "text": "Sie macht aus 60 Rückstand 40 Treibstoff, und das passt genau!",
+    "von": 91.964,
+    "bis": 95.813
+   },
+   {
+    "text": "Ein Treibstoffgenerator verbrennt 20 pro Minute.",
+    "von": 96.063,
+    "bis": 98.705
+   },
+   {
+    "text": "Also stellst du zwei davon hin, und der Treibstoff ist komplett weg.",
+    "von": 98.955,
+    "bis": 102.536
+   }
+  ]
+ },
+ {
+  "id": "strom",
+  "karte": "Gratis Strom",
+  "von": 102.936,
+  "saetze": [
+   {
+    "text": "Und jetzt wird es richtig gut.",
+    "von": 102.936,
+    "bis": 104.214
+   },
+   {
+    "text": "Jeder Generator bringt 250 Megawatt, zusammen sind das 500!",
+    "von": 104.464,
+    "bis": 108.825
+   },
+   {
+    "text": "Die fünf Raffinerien brauchen 150, die Ölpumpe 40.",
+    "von": 109.075,
+    "bis": 112.732
+   },
+   {
+    "text": "Bleiben 310 Megawatt für den Rest deiner Fabrik.",
+    "von": 112.982,
+    "bis": 115.834
+   },
+   {
+    "text": "Das ist mehr als vier Kohlegeneratoren schaffen, und das nur aus Abfall.",
+    "von": 116.084,
+    "bis": 119.776
+   }
+  ]
+ },
+ {
+  "id": "anfang",
+  "karte": "Der Haken am Anfang",
+  "von": 120.176,
+  "saetze": [
+   {
+    "text": "Einen Haken gibt es. Die Generatoren musst du erst freischalten.",
+    "von": 120.176,
+    "bis": 123.466
+   },
+   {
+    "text": "Der Meilenstein Petrolenergie kostet unter anderem 200 Kunststoff und 200 Gummi.",
+    "von": 123.716,
+    "bis": 128.87
+   },
+   {
+    "text": "Und jeder Generator braucht nochmal 50 Gummi, und Turbodraht aus Caterium.",
+    "von": 129.12,
+    "bis": 133.547
+   },
+   {
+    "text": "Bis dahin stellst du einen Flüssigkeitspuffer hinter die fünfte Raffinerie.",
+    "von": 133.797,
+    "bis": 137.569
+   },
+   {
+    "text": "Er fasst 400 Treibstoff, das reicht für zehn Minuten.",
+    "von": 137.819,
+    "bis": 140.883
+   },
+   {
+    "text": "In dieser Zeit hast du 400 Kunststoff und 400 Gummi, also genug für beides!",
+    "von": 141.133,
+    "bis": 146.055
+   }
+  ]
+ },
+ {
+  "id": "start",
+  "karte": "Richtig starten",
+  "von": 146.455,
+  "saetze": [
+   {
+    "text": "Beim Start hilft dir eine feste Reihenfolge.",
+    "von": 146.455,
+    "bis": 148.341
+   },
+   {
+    "text": "Erst alle Rohre verbinden, dann den Strom anschließen.",
+    "von": 148.591,
+    "bis": 151.131
+   },
+   {
+    "text": "Prüf bei jeder Raffinerie, ob das richtige Rezept eingestellt ist.",
+    "von": 151.381,
+    "bis": 154.867
+   },
+   {
+    "text": "Und achte darauf, dass Rohöl und Rückstand nie im selben Rohr landen.",
+    "von": 155.117,
+    "bis": 158.866
+   },
+   {
+    "text": "Denn ein Rohr verträgt immer nur eine Flüssigkeit.",
+    "von": 159.116,
+    "bis": 161.412
+   }
+  ]
+ },
+ {
+  "id": "nutzen",
+  "karte": "Wofür das alles?",
+  "von": 161.812,
+  "saetze": [
+   {
+    "text": "Und was machst du mit dem ganzen Zeug?",
+    "von": 161.812,
+    "bis": 163.449
+   },
+   {
+    "text": "Aus Kunststoff werden Platinen, und später Computer.",
+    "von": 163.699,
+    "bis": 166.415
+   },
+   {
+    "text": "Gummi brauchst du für die Generatoren, und für den Meilenstein Logistik Mk.4.",
+    "von": 166.665,
+    "bis": 171.181
+   },
+   {
+    "text": "Stell hinter beide Bänder ein Lager, dann hast du immer genug.",
+    "von": 171.431,
+    "bis": 174.518
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "Deine Ölfabrik",
+  "von": 174.918,
+  "saetze": [
+   {
+    "text": "Fassen wir zusammen.",
+    "von": 174.918,
+    "bis": 175.84
+   },
+   {
+    "text": "Eine Ölpumpe, 120 Rohöl, vier Raffinerien für Kunststoff und Gummi.",
+    "von": 176.09,
+    "bis": 180.839
+   },
+   {
+    "text": "Die fünfte macht aus dem Rückstand Treibstoff, und zwei Generatoren verbrennen ihn.",
+    "von": 181.089,
+    "bis": 185.708
+   },
+   {
+    "text": "So läuft alles durch, und du bekommst 310 Megawatt obendrauf.",
+    "von": 185.958,
+    "bis": 189.935
+   },
+   {
+    "text": "Was fehlt dir gerade mehr, Kunststoff oder Gummi? Schreib es in die Kommentare!",
+    "von": 190.185,
+    "bis": 194.399
+   },
+   {
+    "text": "Und wenn dir das geholfen hat, abonnier Fließbandwissen. Bis zum nächsten Mal!",
+    "von": 194.649,
+    "bis": 199.07
+   }
+  ]
+ }
+]

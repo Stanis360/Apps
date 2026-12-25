@@ -12,11 +12,11 @@ const SONNE = '#FFC94A';
 const FOLIE = '#A9E4F5';
 
 const Sterne = () => <g>{Array.from({length: 60}, (_, i) => <circle key={i} cx={(i * 397) % 1080} cy={(i * 653) % 1920} r={2 + (i % 4)} fill={F.hell} opacity={0.35 + (i % 3) * 0.2} />)}</g>;
-const Sonne = ({t, x, y, r}: {t: number; x: number; y: number; r: number}) => (
+export const Sonne = ({t, x, y, r}: {t: number; x: number; y: number; r: number}) => (
   <g transform={`translate(${x} ${y})`}><circle r={r * (1.45 + 0.04 * Math.sin(t * 3))} fill={SONNE} opacity={0.14} /><circle r={r * 1.2} fill={SONNE} opacity={0.25} /><circle r={r} fill={SONNE} /><circle r={r * 0.78} fill="#FFE08A" /></g>
 );
 /** Sechseckiges Sonnensegel. */
-const Folie = ({x, y, g = 1, w = 0}: {x: number; y: number; g?: number; w?: number}) => (
+export const Folie = ({x, y, g = 1, w = 0}: {x: number; y: number; g?: number; w?: number}) => (
   <Ort x={x} y={y} g={g} w={w}><path d="M0 -100L87 -50V50L0 100L-87 50V-50Z" fill={FOLIE} {...LINIE} /><path d="M0 -100V100M-87 -50L87 50M87 -50L-87 50" stroke="#4C9DB8" strokeWidth={6} /><circle r={20} fill={F.gelb} {...LINIE} strokeWidth={6} /></Ort>
 );
 /** Werfer: Schienenkanone auf einem Sockel, Fuß bei x/y, w ist die Neigung nach rechts. */

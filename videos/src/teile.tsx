@@ -1,6 +1,6 @@
 import {F, Text, plopp, weg} from './basis';
 
-export type Ware = 'erz' | 'barren' | 'platte' | 'stange' | 'schraube' | 'verstaerkt' | 'kohle' | 'kalkstein' | 'draht' | 'rahmen' | 'kabel' | 'beton' | 'wasser' | 'geschenk' | 'zweig' | 'kugelrot' | 'kugelblau' | 'kupfererz' | 'kupferbarren' | 'stahl' | 'rotor' | 'magnet' | 'spule' | 'leiterplatte' | 'wuerfel';
+export type Ware = 'erz' | 'barren' | 'platte' | 'stange' | 'schraube' | 'verstaerkt' | 'kohle' | 'kunststoff' | 'gummi' | 'rohoel' | 'rueckstand' | 'treibstoff' | 'kalkstein' | 'draht' | 'rahmen' | 'kabel' | 'beton' | 'wasser' | 'geschenk' | 'zweig' | 'kugelrot' | 'kugelblau' | 'kupfererz' | 'kupferbarren' | 'stahl' | 'rotor' | 'magnet' | 'spule' | 'leiterplatte' | 'wuerfel';
 
 /** Kleines Symbol einer Ware, Kantenlänge etwa g. */
 export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: number}) => {
@@ -8,6 +8,11 @@ export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: 
   const formen = {
     erz: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#A8593F" {...r} />,
     kohle: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#4A4F55" {...r} />,
+    kunststoff: <g><path d="M-16 -6L0 -15L16 -6V8L0 16L-16 8Z" fill="#3E9BD6" {...r} /><path d="M-16 -6L0 2L16 -6M0 2V16" fill="none" {...r} /></g>,
+    gummi: <g><circle r={15} fill="#3A3F45" {...r} /><circle r={6} fill={F.hell} {...r} /></g>,
+    rohoel: <path d="M0 -17 C10 -4 13 2 13 6 A13 11 0 0 1 -13 6 C-13 2 -10 -4 0 -17Z" fill="#17131C" stroke={F.hell} strokeWidth={3} />,
+    rueckstand: <path d="M0 -17 C10 -4 13 2 13 6 A13 11 0 0 1 -13 6 C-13 2 -10 -4 0 -17Z" fill="#8A4FA0" stroke={F.hell} strokeWidth={3} />,
+    treibstoff: <path d="M0 -17 C10 -4 13 2 13 6 A13 11 0 0 1 -13 6 C-13 2 -10 -4 0 -17Z" fill="#F08A24" stroke={F.hell} strokeWidth={3} />,
     kalkstein: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#F1EBDC" {...r} />,
     barren: <path d="M-17 9 L-11 -9 H11 L17 9Z" fill="#C3CBD1" {...r} />,
     platte: <rect x={-16} y={-12} width={32} height={24} rx={2} fill="#DCE2E6" {...r} />,
@@ -52,7 +57,7 @@ export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: 
   return <g transform={`translate(${x} ${y}) scale(${g / 34})`}>{formen[art]}</g>;
 };
 
-const FARBE = {miner: F.gruen, ofen: F.rot, konstruktor: F.gelb, fabrikator: F.blau, manufaktor: F.lila, generator: '#5B636A', schredder: F.lila, lager: '#B08F5F', wasser: '#4B9CB5', giesserei: '#A8593F', labor: '#2F86E8', montage: '#C98A2B'};
+const FARBE = {miner: F.gruen, ofen: F.rot, konstruktor: F.gelb, fabrikator: F.blau, manufaktor: F.lila, generator: '#5B636A', schredder: F.lila, lager: '#B08F5F', wasser: '#4B9CB5', giesserei: '#A8593F', labor: '#2F86E8', montage: '#C98A2B', raffinerie: '#B4532F', pumpe: '#4A4356', puffer: '#7D8A93'};
 export type Art = keyof typeof FARBE;
 
 /** Maschine von oben. ab = Zeitpunkt des Aufbaus, laeuft = Zeitpunkt, ab dem sie arbeitet. */
@@ -152,7 +157,7 @@ export const spielschildBreite = (name: string, gr: number) => name.length * gr 
 /** Zahlenschild, z. B. „60/min“. */
 export const Schild = ({t, x, y, text, ab = -9, bis = 1e9, farbe = F.tinte, gr = 38}: {t: number; x: number; y: number; text: string; ab?: number; bis?: number; farbe?: string; gr?: number}) => {
   if (t < ab || t > bis) return null;
-  const b = text.length * gr * 0.56 + gr * 0.9;
+  const b = text.length * gr * 0.57 + gr * 1.1;
   return (
     <g transform={`translate(${x} ${y}) scale(${plopp(t, ab)})`}>
       <rect x={-b / 2} y={-gr * 0.8} width={b} height={gr * 1.6} rx={gr * 0.8} fill={farbe} stroke={F.hell} strokeWidth={5} />

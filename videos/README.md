@@ -10,6 +10,8 @@ Animierte Erklärvideos zu Fabrikspielen, gebaut mit [Remotion](https://www.remo
 | `Start`: Fahrplan von der Landung bis zur Kohle | `texte/start.json` | `src/Start.tsx` |
 | 4 Reels für 24. bis 27.12., Kennungen in `src/advent/liste.tsx` | siehe dort | `src/advent/` |
 | 7 Reels für Woche 2, Kennungen in `src/woche2/liste.tsx` | `texte/oel.json` und weitere | `src/woche2/` |
+| `Wuerfelweg`: alle sechs Würfel in Dyson Sphere Program | `texte/wuerfelweg.json` | `src/Wuerfelweg.tsx`, `src/dyson.tsx` |
+| `Oelfabrik`: erste Ölfabrik in Satisfactory | `texte/oelfabrik.json` | `src/Oelfabrik.tsx` |
 | 7 Reels für Woche 1, Kennungen in `src/woche1/liste.ts` | `texte/geschenke.json` und weitere | `src/woche1/` |
 | `Tipps`: 10 Satisfactory-Tipps | `texte/tipps.json` | `src/Tipps.tsx` |
 
