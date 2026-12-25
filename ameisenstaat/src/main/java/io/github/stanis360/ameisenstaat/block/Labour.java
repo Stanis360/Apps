@@ -143,6 +143,10 @@ final class Labour {
             return;
         }
         List<Store> sources = new ArrayList<>(List.of(input));
+        if (nest.food() < limit * AntMath.RESERVE) {
+            // An die eigene Ernte gehen sie nur in der Not.
+            sources.add(output);
+        }
         depots.stream().filter(d -> d.mode.takes()).forEach(d -> sources.add(d.store));
         for (Store source : sources) {
             source.visit(stack -> {
@@ -175,44 +179,50 @@ final class Labour {
     private void smelt(Cell cell) {
         spendOnJobs(cell, true);
         boolean[] found = new boolean[2];
-        List<Depot> places = new ArrayList<>();
-        places.add(null);
-        depots.stream().filter(d -> d.mode.takes()).forEach(places::add);
-        for (Depot place : places) {
-            Store source = place == null ? input : place.store;
-            source.visit(stack -> {
-                if (place != null && place.mode == Depot.Mode.TAKE && place.filtered() && !place.wants(stack)) {
-                    return true;
-                }
-                Ovens.Melt melt = accepts(cell, stack, place != null && place.mode == Depot.Mode.BOTH);
-                if (melt == null) {
-                    return true;
-                }
-                found[0] = true;
-                int amount = (int) Math.min(stack.getCount(), cell.work / melt.effort());
-                if (amount == 0) {
-                    return false;
-                }
-                ItemStack made = melt.result().copyWithCount(amount * melt.result().getCount());
-                int homeless = deliver(made, true).getCount();
-                amount -= (homeless + melt.result().getCount() - 1) / melt.result().getCount();
-                if (amount <= 0) {
-                    found[1] = true;
-                    return true;
-                }
-                int taken = source.extract(stack.copy(), amount, false);
-                if (taken > 0) {
-                    cell.work -= taken * melt.effort();
-                    ItemStack done = melt.result().copyWithCount(taken * melt.result().getCount());
-                    cell.last = done.copyWithCount(1);
-                    nest.made(done, taken);
-                    nest.award("first_smelt");
-                    deliverOrDrop(done);
-                }
-                return cell.work >= 0.05;
-            });
+        smeltFrom(cell, input, null, false, found);
+        // Gesammeltes Erz liegt ohne Kiste in der Ausgabe, zusammen mit Fertigem.
+        smeltFrom(cell, output, null, true, found);
+        for (Depot depot : depots) {
+            if (depot.mode.takes()) {
+                smeltFrom(cell, depot.store, depot.mode == Depot.Mode.TAKE && depot.filtered() ? depot : null, depot.mode == Depot.Mode.BOTH, found);
+            }
         }
         cell.state = found[0] ? found[1] ? Cell.State.FULL : Cell.State.WORKING : nest.hasJob(true) ? Cell.State.WORKING : Cell.State.NOTHING_TO_DO;
+    }
+
+    /** {@code shared} heißt, dass hier auch Fertiges liegt. {@code found}: es gab etwas, es fehlte Platz. */
+    private void smeltFrom(Cell cell, Store source, @Nullable Depot only, boolean shared, boolean[] found) {
+        source.visit(stack -> {
+            if (only != null && !only.wants(stack)) {
+                return true;
+            }
+            Ovens.Melt melt = accepts(cell, stack, shared);
+            if (melt == null) {
+                return true;
+            }
+            found[0] = true;
+            int amount = (int) Math.min(stack.getCount(), cell.work / melt.effort());
+            if (amount == 0) {
+                return false;
+            }
+            ItemStack made = melt.result().copyWithCount(amount * melt.result().getCount());
+            int homeless = deliver(made, true).getCount();
+            amount -= (homeless + melt.result().getCount() - 1) / melt.result().getCount();
+            if (amount <= 0) {
+                found[1] = true;
+                return true;
+            }
+            int taken = source.extract(stack.copy(), amount, false);
+            if (taken > 0) {
+                cell.work -= taken * melt.effort();
+                ItemStack done = melt.result().copyWithCount(taken * melt.result().getCount());
+                cell.last = done.copyWithCount(1);
+                nest.made(done, taken);
+                nest.award("first_smelt");
+                deliverOrDrop(done);
+            }
+            return cell.work >= 0.05;
+        });
     }
 
     // ---------------------------------------------------------------- Bauen

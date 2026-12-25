@@ -247,6 +247,19 @@ public final class AntGameTests {
         helper.succeed();
     }
 
+    /** Ohne Kiste landet Gesammeltes in der Ausgabe. Auch von dort muss es in den Ofen kommen. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void smeltsGatheredOreWithoutChest(GameTestHelper helper) {
+        NestBlockEntity nest = colony(helper, 2, 20, 1, 0, Chamber.SMELT);
+        nest.items().setStackInSlot(NestBlockEntity.INPUTS, new ItemStack(Items.RAW_IRON, 20));
+        nest.items().setStackInSlot(NestBlockEntity.INPUTS + 1, new ItemStack(Items.COBBLESTONE, 10));
+        act(nest, helper, Op.SMELT_MODE, RIGHT, 1, null);
+        steps(helper, nest, 100);
+        helper.assertTrue(count(nest.items(), Items.IRON_INGOT) == 20 && count(nest.items(), Items.STONE) == 10
+                && count(nest.items(), Items.SMOOTH_STONE) == 0, dump(nest));
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 600)
     public static void hoppersWorkAtTheGlass(GameTestHelper helper) {
         colony(helper, 2, 8, 1, 0, Chamber.SMELT);
