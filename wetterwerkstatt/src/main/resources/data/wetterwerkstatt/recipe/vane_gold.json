@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GWG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "W": {
+      "item": "wetterwerkstatt:bottle_wind"
+    }
+  },
+  "result": {
+    "id": "wetterwerkstatt:vane_gold",
+    "count": 1
+  }
+}

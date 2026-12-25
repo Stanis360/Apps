@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:wet_sponge"
+  },
+  "weather": "sun",
+  "result": {
+    "id": "minecraft:sponge",
+    "count": 1
+  },
+  "ticks": 200
+}

@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:catcher"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.root"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.root.description"
+    },
+    "frame": "task",
+    "background": "wetterwerkstatt:textures/block/copper.png"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "wetterwerkstatt:catcher"
+          }
+        ]
+      }
+    }
+  }
+}

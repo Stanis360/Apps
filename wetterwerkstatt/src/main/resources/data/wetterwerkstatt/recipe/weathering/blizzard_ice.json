@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:ice"
+  },
+  "weather": "blizzard",
+  "result": {
+    "id": "minecraft:blue_ice",
+    "count": 1
+  },
+  "ticks": 100
+}

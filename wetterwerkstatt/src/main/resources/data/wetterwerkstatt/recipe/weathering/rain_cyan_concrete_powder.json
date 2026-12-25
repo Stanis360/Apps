@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:cyan_concrete_powder"
+  },
+  "weather": "rain",
+  "result": {
+    "id": "minecraft:cyan_concrete",
+    "count": 1
+  },
+  "ticks": 40
+}

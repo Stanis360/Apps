@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "klangkraftwerk:heart",
+      "required": false
+    },
+    {
+      "id": "inselfang:winch",
+      "required": false
+    }
+  ]
+}

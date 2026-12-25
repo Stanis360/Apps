@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:stone_bricks"
+  },
+  "weather": "rain",
+  "result": {
+    "id": "minecraft:mossy_stone_bricks",
+    "count": 1
+  },
+  "ticks": 200
+}

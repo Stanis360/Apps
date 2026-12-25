@@ -4,6 +4,7 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Wetterwerkstatt** (`wetterwerkstatt/`): Minecraft-Mod für NeoForge 1.21.1, Wetter in Flaschen fangen, mischen und freilassen.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 

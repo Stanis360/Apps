@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "DVD",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "V": {
+      "item": "wetterwerkstatt:vane_gold"
+    }
+  },
+  "result": {
+    "id": "wetterwerkstatt:vane_diamond",
+    "count": 1
+  }
+}

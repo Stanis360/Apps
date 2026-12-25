@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:glass_bottle"
+  },
+  "weather": "aurora",
+  "result": {
+    "id": "minecraft:experience_bottle",
+    "count": 1
+  },
+  "ticks": 400
+}

@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:redstone"
+  },
+  "weather": "thunder",
+  "result": {
+    "id": "minecraft:glowstone_dust",
+    "count": 1
+  },
+  "ticks": 200
+}

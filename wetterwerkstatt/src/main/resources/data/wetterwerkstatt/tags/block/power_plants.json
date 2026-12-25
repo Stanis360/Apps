@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "sturmzucht:kettle",
+      "required": false
+    },
+    {
+      "id": "klangkraftwerk:heart",
+      "required": false
+    },
+    {
+      "id": "vulkanzucht:core",
+      "required": false
+    }
+  ]
+}

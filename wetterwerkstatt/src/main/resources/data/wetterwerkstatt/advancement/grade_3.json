@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:bottle_ghost"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.grade_3"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.grade_3.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:stronger"
+}

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:cannon"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.cannon"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.cannon.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:first_weather"
+}

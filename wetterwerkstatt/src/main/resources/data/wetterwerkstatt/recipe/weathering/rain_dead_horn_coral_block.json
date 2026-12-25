@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:dead_horn_coral_block"
+  },
+  "weather": "rain",
+  "result": {
+    "id": "minecraft:horn_coral_block",
+    "count": 1
+  },
+  "ticks": 200
+}

@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:blue_concrete_powder"
+  },
+  "weather": "rain",
+  "result": {
+    "id": "minecraft:blue_concrete",
+    "count": 1
+  },
+  "ticks": 40
+}

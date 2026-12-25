@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "weather": "fog",
+  "result": {
+    "id": "minecraft:soul_sand",
+    "count": 1
+  },
+  "ticks": 200
+}

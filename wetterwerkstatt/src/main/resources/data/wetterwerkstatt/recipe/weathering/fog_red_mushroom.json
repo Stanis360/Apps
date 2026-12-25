@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:red_mushroom"
+  },
+  "weather": "fog",
+  "result": {
+    "id": "minecraft:crimson_fungus",
+    "count": 1
+  },
+  "ticks": 400
+}

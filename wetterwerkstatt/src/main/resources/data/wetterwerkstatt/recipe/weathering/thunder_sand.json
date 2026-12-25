@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "weather": "thunder",
+  "result": {
+    "id": "minecraft:glass",
+    "count": 1
+  },
+  "ticks": 60
+}

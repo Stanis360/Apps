@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:brown_mushroom"
+  },
+  "weather": "fog",
+  "result": {
+    "id": "minecraft:warped_fungus",
+    "count": 1
+  },
+  "ticks": 400
+}

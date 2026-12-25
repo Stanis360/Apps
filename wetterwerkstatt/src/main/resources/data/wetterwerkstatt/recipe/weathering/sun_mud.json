@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:mud"
+  },
+  "weather": "sun",
+  "result": {
+    "id": "minecraft:clay",
+    "count": 1
+  },
+  "ticks": 200
+}

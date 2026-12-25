@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:carrot"
+  },
+  "weather": "gold",
+  "result": {
+    "id": "minecraft:golden_carrot",
+    "count": 1
+  },
+  "ticks": 300
+}
