@@ -1,0 +1,113 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Bei dieser Maschine gewinnt nur einer von hundert!",
+    "von": 0.15,
+    "bis": 2.409
+   }
+  ]
+ },
+ {
+  "id": "was",
+  "karte": "",
+  "von": 2.809,
+  "saetze": [
+   {
+    "text": "Der Fraktionator macht aus Wasserstoff Deuterium, aber nur mit einem Prozent Chance.",
+    "von": 2.809,
+    "bis": 7.326
+   }
+  ]
+ },
+ {
+  "id": "rest",
+  "karte": "",
+  "von": 7.726,
+  "saetze": [
+   {
+    "text": "Und die anderen 99? Die laufen einfach hinten wieder raus.",
+    "von": 7.726,
+    "bis": 11.202
+   }
+  ]
+ },
+ {
+  "id": "kreis",
+  "karte": "",
+  "von": 11.602,
+  "saetze": [
+   {
+    "text": "Darum baust du einen Kreis: Was übrig bleibt, fährt nochmal durch.",
+    "von": 11.602,
+    "bis": 15.317
+   },
+   {
+    "text": "Und nochmal, und nochmal, bis es klappt.",
+    "von": 15.567,
+    "bis": 17.137
+   }
+  ]
+ },
+ {
+  "id": "tempo",
+  "karte": "",
+  "von": 17.537,
+  "saetze": [
+   {
+    "text": "Dabei zählt nur das Tempo: Ein langsames Band bringt knapp vier Deuterium pro Minute, das schnellste 18!",
+    "von": 17.537,
+    "bis": 23.931
+   }
+  ]
+ },
+ {
+  "id": "tipp",
+  "karte": "",
+  "von": 24.331,
+  "saetze": [
+   {
+    "text": "Wichtig: Der Kreis hat Vorfahrt, frischer Wasserstoff füllt nur die Lücken.",
+    "von": 24.331,
+    "bis": 28.498
+   },
+   {
+    "text": "Sonst staut sich alles.",
+    "von": 28.748,
+    "bis": 29.873
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 30.273,
+  "saetze": [
+   {
+    "text": "Und das Deuterium? Das wird später dein Fusionsstrom.",
+    "von": 30.273,
+    "bis": 33.372
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "karte": "",
+  "von": 33.772,
+  "saetze": [
+   {
+    "text": "Like und folge Fließbandwissen für mehr.",
+    "von": 33.772,
+    "bis": 35.574
+   },
+   {
+    "text": "Videos in voller Länge findest du auf unserem YouTube-Kanal.",
+    "von": 35.824,
+    "bis": 38.788
+   }
+  ]
+ }
+]

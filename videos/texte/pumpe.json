@@ -1,0 +1,72 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Zwei Pumpen direkt hintereinander, und oben kommt trotzdem kein Wasser an. Warum?"
+   }
+  ]
+ },
+ {
+  "id": "zehn",
+  "saetze": [
+   {
+    "text": "Der Wasserextraktor drückt das Wasser nur zehn Meter hoch. Dann ist Schluss."
+   }
+  ]
+ },
+ {
+  "id": "pumpe",
+  "saetze": [
+   {
+    "text": "Eine Pumpe Mk.1 schafft 20 Meter, aber gezählt ab der Stelle, wo sie steht!"
+   }
+  ]
+ },
+ {
+  "id": "falsch",
+  "saetze": [
+   {
+    "text": "Zwei Pumpen am selben Fleck schaffen also zusammen auch nur 20."
+   }
+  ]
+ },
+ {
+  "id": "richtig",
+  "saetze": [
+   {
+    "text": "Besser: Die erste Pumpe auf zehn Meter, dann kommt das Wasser auf 30."
+   },
+   {
+    "text": "Dort die zweite, und du bist bei 50!"
+   }
+  ]
+ },
+ {
+  "id": "quer",
+  "saetze": [
+   {
+    "text": "Waagerechte Rohre zählen nicht mit, nur die Höhe."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Wie hoch ist dein höchster Turm?"
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "saetze": [
+   {
+    "text": "Hat's geholfen? Like und folge Fließbandwissen."
+   },
+   {
+    "text": "Lange Videos findest du auf unserem YouTube-Kanal."
+   }
+  ]
+ }
+]

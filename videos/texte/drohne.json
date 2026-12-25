@@ -1,0 +1,75 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Hör auf, Förderbänder um den ganzen Planeten zu legen!"
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "saetze": [
+   {
+    "text": "Bau lieber zwei Logistikstationen, und Drohnen fliegen für dich."
+   }
+  ]
+ },
+ {
+  "id": "wie",
+  "saetze": [
+   {
+    "text": "An der ersten Station stellst du die Ware auf Anbieten."
+   },
+   {
+    "text": "An der zweiten auf Anfordern. Fertig!"
+   }
+  ]
+ },
+ {
+  "id": "zahl",
+  "saetze": [
+   {
+    "text": "Jede Drohne trägt am Anfang 25 Teile, und in jede Station passen 50 Drohnen."
+   },
+   {
+    "text": "Macht 1250 Teile auf einen Schlag!"
+   }
+  ]
+ },
+ {
+  "id": "sorten",
+  "saetze": [
+   {
+    "text": "Und eine Station schafft vier Sorten gleichzeitig."
+   }
+  ]
+ },
+ {
+  "id": "fehler",
+  "saetze": [
+   {
+    "text": "Der häufigste Fehler: Am Ausgang fehlt der Filter. Ohne den kommt nichts aufs Band."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Was würdest du als Erstes fliegen lassen?"
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "saetze": [
+   {
+    "text": "Mehr davon? Folge Fließbandwissen und gib ein Like."
+   },
+   {
+    "text": "Videos in voller Länge findest du auf unserem YouTube-Kanal."
+   }
+  ]
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Dieser Werfer schießt Kraftwerke ins All!",
+    "von": 0.15,
+    "bis": 1.977
+   }
+  ]
+ },
+ {
+  "id": "segel",
+  "karte": "",
+  "von": 2.377,
+  "saetze": [
+   {
+    "text": "Jedes Sonnensegel bringt 36 Kilowatt, und hält anderthalb Stunden.",
+    "von": 2.377,
+    "bis": 6.681
+   }
+  ]
+ },
+ {
+  "id": "rechnung",
+  "karte": "",
+  "von": 7.081,
+  "saetze": [
+   {
+    "text": "Ein Werfer schafft 20 Segel pro Minute.",
+    "von": 7.081,
+    "bis": 9.265
+   },
+   {
+    "text": "Lässt du ihn durchlaufen, fliegen irgendwann 1800 gleichzeitig, das sind fast 65 Megawatt!",
+    "von": 9.515,
+    "bis": 15.992
+   }
+  ]
+ },
+ {
+  "id": "boden",
+  "karte": "",
+  "von": 16.392,
+  "saetze": [
+   {
+    "text": "Unten fängst du den Strom mit dem Strahlenempfänger auf.",
+    "von": 16.392,
+    "bis": 18.992
+   },
+   {
+    "text": "Am Anfang kommen aber nur etwa 30 Prozent an. Mit Forschung wird das besser.",
+    "von": 19.242,
+    "bis": 23.73
+   }
+  ]
+ },
+ {
+  "id": "pol",
+  "karte": "",
+  "von": 24.13,
+  "saetze": [
+   {
+    "text": "Und der beste Platz für den Werfer? Am Pol! Da hat er fast immer freie Sicht zur Sonne.",
+    "von": 24.13,
+    "bis": 29.655
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 30.055,
+  "saetze": [
+   {
+    "text": "So fängt deine Dyson-Sphäre an.",
+    "von": 30.055,
+    "bis": 31.711
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "karte": "",
+  "von": 32.111,
+  "saetze": [
+   {
+    "text": "Lust auf mehr? Like und folge Fließbandwissen.",
+    "von": 32.111,
+    "bis": 34.411
+   },
+   {
+    "text": "Videos in voller Länge gibt es auf unserem YouTube-Kanal.",
+    "von": 34.661,
+    "bis": 37.545
+   }
+  ]
+ }
+]

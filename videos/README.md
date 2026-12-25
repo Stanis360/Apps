@@ -9,6 +9,7 @@ Animierte Erklärvideos zu Fabrikspielen, gebaut mit [Remotion](https://www.remo
 | `Stahlfabrik`: Die erste Stahlfabrik | `texte/stahlfabrik.json` | `src/Stahlfabrik.tsx` |
 | `Start`: Fahrplan von der Landung bis zur Kohle | `texte/start.json` | `src/Start.tsx` |
 | 4 Reels für 24. bis 27.12., Kennungen in `src/advent/liste.tsx` | siehe dort | `src/advent/` |
+| 7 Reels für Woche 2, Kennungen in `src/woche2/liste.tsx` | `texte/oel.json` und weitere | `src/woche2/` |
 | 7 Reels für Woche 1, Kennungen in `src/woche1/liste.ts` | `texte/geschenke.json` und weitere | `src/woche1/` |
 | `Tipps`: 10 Satisfactory-Tipps | `texte/tipps.json` | `src/Tipps.tsx` |
 
@@ -28,6 +29,8 @@ scripts/fertig.sh Reel out/reel.mp4                                             
 Prüfbilder für jeden Satz eines Videos: `python scripts/standbilder.py Kohle kohle`. Bausteine: `src/Rahmen.tsx` für Reels, `src/Lang.tsx` für lange Videos mit Kapiteln.
 
 Neue Videos bekommen immer den Namen des Spiels: `<ReelRahmen spiel="Satisfactory" …>` oder `<LangRahmen spiel="Dyson Sphere Program" …>`. Er steht dann vom ersten Bild an im Video. Die Videos bis 3.1.2027 haben das Schild noch nicht.
+
+Reels enden mit einer Szene `abspann` im Drehbuch (Like, Folgen, lange Videos auf YouTube). Das Bild dazu zeichnet `src/Abspann.tsx` von selbst.
 
 `CHROME` setzt den Browser fürs Rendern, Standard ist `/opt/pw-browsers/chromium` in der Claude-Umgebung.
 

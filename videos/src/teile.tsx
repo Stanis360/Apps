@@ -1,6 +1,6 @@
 import {F, Text, plopp, weg} from './basis';
 
-export type Ware = 'erz' | 'barren' | 'platte' | 'stange' | 'schraube' | 'verstaerkt' | 'kohle' | 'draht' | 'rahmen' | 'kabel' | 'beton' | 'wasser' | 'geschenk' | 'zweig' | 'kugelrot' | 'kugelblau' | 'kupfererz' | 'kupferbarren' | 'stahl' | 'rotor' | 'magnet' | 'spule' | 'leiterplatte' | 'wuerfel';
+export type Ware = 'erz' | 'barren' | 'platte' | 'stange' | 'schraube' | 'verstaerkt' | 'kohle' | 'kalkstein' | 'draht' | 'rahmen' | 'kabel' | 'beton' | 'wasser' | 'geschenk' | 'zweig' | 'kugelrot' | 'kugelblau' | 'kupfererz' | 'kupferbarren' | 'stahl' | 'rotor' | 'magnet' | 'spule' | 'leiterplatte' | 'wuerfel';
 
 /** Kleines Symbol einer Ware, Kantenlänge etwa g. */
 export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: number}) => {
@@ -8,6 +8,7 @@ export const Ding = ({art, x, y, g = 34}: {art: Ware; x: number; y: number; g?: 
   const formen = {
     erz: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#A8593F" {...r} />,
     kohle: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#4A4F55" {...r} />,
+    kalkstein: <path d="M-15 6 L-10 -11 L4 -15 L15 -4 L12 11 L-4 15Z" fill="#F1EBDC" {...r} />,
     barren: <path d="M-17 9 L-11 -9 H11 L17 9Z" fill="#C3CBD1" {...r} />,
     platte: <rect x={-16} y={-12} width={32} height={24} rx={2} fill="#DCE2E6" {...r} />,
     stange: <rect x={-18} y={-5} width={36} height={10} rx={4} fill="#AEB8BF" {...r} transform="rotate(-35)" />,
