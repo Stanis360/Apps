@@ -135,6 +135,19 @@ export const Knoten = ({t, x, y, art, ab = -9}: {t: number; x: number; y: number
     </g>
   );
 
+/** Name des Spiels, vom ersten Bild an sichtbar, damit sofort klar ist, worum es geht. x und y sind die Mitte. */
+export const Spielschild = ({t, x, y, name, bis, gr}: {t: number; x: number; y: number; name: string; bis: number; gr: number}) => {
+  const an = weg(t, bis - 0.35, bis, 1, 0);
+  const b = spielschildBreite(name, gr);
+  return an <= 0 ? null : (
+    <g transform={`translate(${x} ${y}) scale(${an})`}>
+      <rect x={-b / 2} y={-gr * 0.8} width={b} height={gr * 1.6} rx={gr * 0.3} fill={F.gelb} stroke={F.tinte} strokeWidth={8} />
+      <Text x={0} y={gr * 0.34} gr={gr}>{name}</Text>
+    </g>
+  );
+};
+export const spielschildBreite = (name: string, gr: number) => name.length * gr * 0.54 + gr;
+
 /** Zahlenschild, z. B. „60/min“. */
 export const Schild = ({t, x, y, text, ab = -9, bis = 1e9, farbe = F.tinte, gr = 38}: {t: number; x: number; y: number; text: string; ab?: number; bis?: number; farbe?: string; gr?: number}) => {
   if (t < ab || t > bis) return null;

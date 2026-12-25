@@ -2,6 +2,7 @@ import {Audio} from '@remotion/media';
 import type {ReactNode} from 'react';
 import {AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {F, FPS, Text, plopp, rund, weg, type Satz, type Szene} from './basis';
+import {Spielschild, spielschildBreite} from './teile';
 import {Haken, Tafel} from './zeichen';
 
 export type Kapitel = Szene & {karte: string};
@@ -10,8 +11,8 @@ const FARBEN = [F.rot, F.blau, F.gruen, F.gelb, F.lila];
 const ABSPANN = 4;
 export const langDauer = (szenen: Kapitel[]) => szenen[szenen.length - 1].saetze.slice(-1)[0].bis + ABSPANN;
 
-/** Hülle der langen Videos im Querformat: Kapitelbanner, Fortschritt, Stimme und Musik. */
-export const LangRahmen = ({name, szenen, bilder}: {name: string; szenen: Kapitel[]; bilder: Bilder}) => {
+/** Hülle der langen Videos im Querformat: Kapitelbanner, Fortschritt, Stimme und Musik. `spiel` zeigt im Vorspann oben links den Namen des Spiels. */
+export const LangRahmen = ({name, spiel, szenen, bilder}: {name: string; spiel?: string; szenen: Kapitel[]; bilder: Bilder}) => {
   const t = useCurrentFrame() / FPS;
   const dauer = langDauer(szenen);
   let i = 0;
@@ -32,6 +33,7 @@ export const LangRahmen = ({name, szenen, bilder}: {name: string; szenen: Kapite
             <Text x={96} y={52} gr={42} farbe={F.hell} anker="start">{z.karte}</Text>
           </g>
         ) : null}
+        {spiel ? <Spielschild t={t} x={50 + spielschildBreite(spiel, 84) / 2} y={115} name={spiel} bis={szenen[1].von - 0.7} gr={84} /> : null}
         {w ? (
           <g transform={`translate(${-2200 * (1 - weg(t, w.von - 0.7, w.von - 0.3, 0, 1, rund)) + 2200 * weg(t, w.von + 0.65, w.von + 1.05, 0, 1, rund)} 0)`}>
             <path d="M-120 0H2040L1920 1080H-240Z" fill={farbe} stroke={F.tinte} strokeWidth={16} />

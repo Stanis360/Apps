@@ -27,6 +27,8 @@ scripts/fertig.sh Reel out/reel.mp4                                             
 
 Prüfbilder für jeden Satz eines Videos: `python scripts/standbilder.py Kohle kohle`. Bausteine: `src/Rahmen.tsx` für Reels, `src/Lang.tsx` für lange Videos mit Kapiteln.
 
+Neue Videos bekommen immer den Namen des Spiels: `<ReelRahmen spiel="Satisfactory" …>` oder `<LangRahmen spiel="Dyson Sphere Program" …>`. Er steht dann vom ersten Bild an im Video. Die Videos bis 3.1.2027 haben das Schild noch nicht.
+
 `CHROME` setzt den Browser fürs Rendern, Standard ist `/opt/pw-browsers/chromium` in der Claude-Umgebung.
 
 Die Bilder richten sich nach `src/*-zeiten.json`. Wer Text ändert, spricht neu ein und prüft danach die Bilder.
