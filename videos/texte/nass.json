@@ -1,0 +1,72 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Doppelt so viel Beton, aus demselben Stein. Du brauchst nur Wasser!"
+   }
+  ]
+ },
+ {
+  "id": "normal",
+  "saetze": [
+   {
+    "text": "Normal werden aus 120 Kalkstein 40 Beton."
+   }
+  ]
+ },
+ {
+  "id": "nass",
+  "saetze": [
+   {
+    "text": "Mit dem Rezept Nasser Beton sind es 80!"
+   }
+  ]
+ },
+ {
+  "id": "wie",
+  "saetze": [
+   {
+    "text": "Dafür kippst du 120 Kalkstein und 100 Wasser pro Minute in eine Raffinerie."
+   },
+   {
+    "text": "Ein einziger Wasserextraktor reicht."
+   }
+  ]
+ },
+ {
+  "id": "platte",
+  "saetze": [
+   {
+    "text": "Das Rezept steckt in den Festplatten an den Absturzstellen. Mit etwas Glück ist es dabei."
+   }
+  ]
+ },
+ {
+  "id": "haken2",
+  "saetze": [
+   {
+    "text": "Der Haken: Die Raffinerie zieht 30 Megawatt, und 120 Stein brauchen ein Band Mk.2."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Für große Hallen lohnt sich das aber richtig!"
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "saetze": [
+   {
+    "text": "Mehr Tipps? Folge Fließbandwissen und lass ein Like da."
+   },
+   {
+    "text": "Die ganz langen Videos sind auf unserem YouTube-Kanal."
+   }
+  ]
+ }
+]

@@ -1,0 +1,239 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "saetze": [
+   {
+    "text": "Kunststoff, Gummi, und Strom gibt's gratis dazu!"
+   },
+   {
+    "text": "Heute bauen wir deine erste Ölfabrik in Satisfactory."
+   },
+   {
+    "text": "40 Kunststoff und 40 Gummi pro Minute, aus einem einzigen Ölknoten."
+   },
+   {
+    "text": "Und das Beste: Am Ende bleibt kein Tropfen übrig."
+   }
+  ]
+ },
+ {
+  "id": "vorher",
+  "karte": "Was du brauchst",
+  "saetze": [
+   {
+    "text": "Öl gibt es ab Stufe 5, mit dem Meilenstein Ölaufbereitung."
+   },
+   {
+    "text": "Der schaltet die Ölpumpe und die Raffinerie frei."
+   },
+   {
+    "text": "Für diese Fabrik brauchst du eine Pumpe und fünf Raffinerien."
+   },
+   {
+    "text": "Pack dafür 65 Motoren und 70 Stahlbetonträger ein."
+   },
+   {
+    "text": "Dazu kommen 150 Stahlrohre, 100 Kupferbleche und 60 Kabel."
+   }
+  ]
+ },
+ {
+  "id": "oel",
+  "karte": "Der Ölknoten",
+  "saetze": [
+   {
+    "text": "Such dir einen normalen Ölknoten, und stell die Ölpumpe drauf."
+   },
+   {
+    "text": "Sie holt 120 Rohöl pro Minute heraus. Das passt locker in ein Rohr Mk.1."
+   },
+   {
+    "text": "Die Pumpe drückt das Öl aber nur zehn Meter hoch."
+   },
+   {
+    "text": "Bau deine Raffinerien also am besten auf derselben Höhe."
+   }
+  ]
+ },
+ {
+  "id": "rezepte",
+  "karte": "Zwei Rezepte",
+  "saetze": [
+   {
+    "text": "Jetzt zu den Rezepten. Eine Raffinerie nimmt immer 30 Rohöl pro Minute."
+   },
+   {
+    "text": "Beim Kunststoff kommen 20 Kunststoff raus, und zehn Schwerölrückstand."
+   },
+   {
+    "text": "Beim Gummi kommen 20 Gummi raus, aber gleich 20 Rückstand."
+   },
+   {
+    "text": "Merk dir diesen Rückstand, der wird gleich wichtig."
+   }
+  ]
+ },
+ {
+  "id": "teilen",
+  "karte": "Vier Raffinerien",
+  "saetze": [
+   {
+    "text": "120 Öl geteilt durch 30, das sind genau vier Raffinerien."
+   },
+   {
+    "text": "Zwei machen Kunststoff, zwei machen Gummi."
+   },
+   {
+    "text": "Das ergibt 40 Kunststoff und 40 Gummi pro Minute."
+   },
+   {
+    "text": "Und dazu 60 Schwerölrückstand: 20 vom Kunststoff, und 40 vom Gummi."
+   }
+  ]
+ },
+ {
+  "id": "falle",
+  "karte": "Die große Falle",
+  "saetze": [
+   {
+    "text": "Und genau hier bleiben viele Fabriken stehen."
+   },
+   {
+    "text": "Der Rückstand ist flüssig und muss irgendwo hin."
+   },
+   {
+    "text": "Läuft er voll, hört die Raffinerie auf. Dann gibt es auch keinen Kunststoff und keinen Gummi mehr!"
+   },
+   {
+    "text": "Du kannst ihn nicht einfach ignorieren."
+   }
+  ]
+ },
+ {
+  "id": "loesung",
+  "karte": "Aus Abfall wird Treibstoff",
+  "saetze": [
+   {
+    "text": "Die Lösung ist Raffinerie Nummer fünf."
+   },
+   {
+    "text": "Sie macht aus 60 Rückstand 40 Treibstoff, und das passt genau!"
+   },
+   {
+    "text": "Ein Treibstoffgenerator verbrennt 20 pro Minute."
+   },
+   {
+    "text": "Also stellst du zwei davon hin, und der Treibstoff ist komplett weg."
+   }
+  ]
+ },
+ {
+  "id": "strom",
+  "karte": "Gratis Strom",
+  "saetze": [
+   {
+    "text": "Und jetzt wird es richtig gut."
+   },
+   {
+    "text": "Jeder Generator bringt 250 Megawatt, zusammen sind das 500!"
+   },
+   {
+    "text": "Die fünf Raffinerien brauchen 150, die Ölpumpe 40."
+   },
+   {
+    "text": "Bleiben 310 Megawatt für den Rest deiner Fabrik."
+   },
+   {
+    "text": "Das ist mehr als vier Kohlegeneratoren schaffen, und das nur aus Abfall."
+   }
+  ]
+ },
+ {
+  "id": "anfang",
+  "karte": "Der Haken am Anfang",
+  "saetze": [
+   {
+    "text": "Einen Haken gibt es. Die Generatoren musst du erst freischalten."
+   },
+   {
+    "text": "Der Meilenstein Petrolenergie kostet unter anderem 200 Kunststoff und 200 Gummi."
+   },
+   {
+    "text": "Und jeder Generator braucht nochmal 50 Gummi, und Turbodraht aus Caterium."
+   },
+   {
+    "text": "Bis dahin stellst du einen Flüssigkeitspuffer hinter die fünfte Raffinerie."
+   },
+   {
+    "text": "Er fasst 400 Treibstoff, das reicht für zehn Minuten."
+   },
+   {
+    "text": "In dieser Zeit hast du 400 Kunststoff und 400 Gummi, also genug für beides!"
+   }
+  ]
+ },
+ {
+  "id": "start",
+  "karte": "Richtig starten",
+  "saetze": [
+   {
+    "text": "Beim Start hilft dir eine feste Reihenfolge."
+   },
+   {
+    "text": "Erst alle Rohre verbinden, dann den Strom anschließen."
+   },
+   {
+    "text": "Prüf bei jeder Raffinerie, ob das richtige Rezept eingestellt ist."
+   },
+   {
+    "text": "Und achte darauf, dass Rohöl und Rückstand nie im selben Rohr landen."
+   },
+   {
+    "text": "Denn ein Rohr verträgt immer nur eine Flüssigkeit."
+   }
+  ]
+ },
+ {
+  "id": "nutzen",
+  "karte": "Wofür das alles?",
+  "saetze": [
+   {
+    "text": "Und was machst du mit dem ganzen Zeug?"
+   },
+   {
+    "text": "Aus Kunststoff werden Platinen, und später Computer."
+   },
+   {
+    "text": "Gummi brauchst du für die Generatoren, und für den Meilenstein Logistik Mk.4."
+   },
+   {
+    "text": "Stell hinter beide Bänder ein Lager, dann hast du immer genug."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "Deine Ölfabrik",
+  "saetze": [
+   {
+    "text": "Fassen wir zusammen."
+   },
+   {
+    "text": "Eine Ölpumpe, 120 Rohöl, vier Raffinerien für Kunststoff und Gummi."
+   },
+   {
+    "text": "Die fünfte macht aus dem Rückstand Treibstoff, und zwei Generatoren verbrennen ihn."
+   },
+   {
+    "text": "So läuft alles durch, und du bekommst 310 Megawatt obendrauf."
+   },
+   {
+    "text": "Was fehlt dir gerade mehr, Kunststoff oder Gummi? Schreib es in die Kommentare!"
+   },
+   {
+    "text": "Und wenn dir das geholfen hat, abonnier Fließbandwissen. Bis zum nächsten Mal!"
+   }
+  ]
+ }
+]

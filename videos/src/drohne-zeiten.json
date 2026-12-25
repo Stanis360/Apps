@@ -1,0 +1,113 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Hör auf, Förderbänder um den ganzen Planeten zu legen!",
+    "von": 0.15,
+    "bis": 3.081
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "karte": "",
+  "von": 3.481,
+  "saetze": [
+   {
+    "text": "Bau lieber zwei Logistikstationen, und Drohnen fliegen für dich.",
+    "von": 3.481,
+    "bis": 6.836
+   }
+  ]
+ },
+ {
+  "id": "wie",
+  "karte": "",
+  "von": 7.236,
+  "saetze": [
+   {
+    "text": "An der ersten Station stellst du die Ware auf Anbieten.",
+    "von": 7.236,
+    "bis": 10.027
+   },
+   {
+    "text": "An der zweiten auf Anfordern. Fertig!",
+    "von": 10.277,
+    "bis": 12.338
+   }
+  ]
+ },
+ {
+  "id": "zahl",
+  "karte": "",
+  "von": 12.738,
+  "saetze": [
+   {
+    "text": "Jede Drohne trägt am Anfang 25 Teile, und in jede Station passen 50 Drohnen.",
+    "von": 12.738,
+    "bis": 17.956
+   },
+   {
+    "text": "Macht 1250 Teile auf einen Schlag!",
+    "von": 18.206,
+    "bis": 21.028
+   }
+  ]
+ },
+ {
+  "id": "sorten",
+  "karte": "",
+  "von": 21.428,
+  "saetze": [
+   {
+    "text": "Und eine Station schafft vier Sorten gleichzeitig.",
+    "von": 21.428,
+    "bis": 23.947
+   }
+  ]
+ },
+ {
+  "id": "fehler",
+  "karte": "",
+  "von": 24.347,
+  "saetze": [
+   {
+    "text": "Der häufigste Fehler: Am Ausgang fehlt der Filter. Ohne den kommt nichts aufs Band.",
+    "von": 24.347,
+    "bis": 29.213
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 29.613,
+  "saetze": [
+   {
+    "text": "Was würdest du als Erstes fliegen lassen?",
+    "von": 29.613,
+    "bis": 31.32
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "karte": "",
+  "von": 31.72,
+  "saetze": [
+   {
+    "text": "Mehr davon? Folge Fließbandwissen und gib ein Like.",
+    "von": 31.72,
+    "bis": 34.414
+   },
+   {
+    "text": "Videos in voller Länge findest du auf unserem YouTube-Kanal.",
+    "von": 34.664,
+    "bis": 37.628
+   }
+  ]
+ }
+]

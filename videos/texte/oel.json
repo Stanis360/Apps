@@ -1,0 +1,70 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Deine Raffinerie steht still, obwohl genug Öl ankommt? Dann liegt es am Ausgang!"
+   }
+  ]
+ },
+ {
+  "id": "wie",
+  "saetze": [
+   {
+    "text": "Aus zwei Rohöl macht sie zwei raffiniertes Öl und einen Wasserstoff, immer beides zugleich."
+   }
+  ]
+ },
+ {
+  "id": "stau",
+  "saetze": [
+   {
+    "text": "Für die roten Würfel holst du nur den Wasserstoff ab."
+   },
+   {
+    "text": "Das Öl bleibt liegen, der Ausgang läuft voll, und alles stoppt!"
+   }
+  ]
+ },
+ {
+  "id": "feuer",
+  "saetze": [
+   {
+    "text": "Lösung eins: Verbrenn das Öl im Wärmekraftwerk."
+   },
+   {
+    "text": "Eine Raffinerie liefert so bis zu 1,8 Megawatt, und braucht selbst nur knapp eins."
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "saetze": [
+   {
+    "text": "Lösung zwei: Eine zweite Raffinerie macht aus dem Öl Graphit, und noch mehr Wasserstoff."
+   },
+   {
+    "text": "Genau die zwei Zutaten für rote Würfel!"
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Also: Immer beide Ausgänge leer halten."
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "saetze": [
+   {
+    "text": "Mehr davon? Like und folge Fließbandwissen."
+   },
+   {
+    "text": "Videos in voller Länge gibt es auf unserem YouTube-Kanal."
+   }
+  ]
+ }
+]

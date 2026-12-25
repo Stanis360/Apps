@@ -1,0 +1,116 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Drei Greifarme, ein Rennen!",
+    "von": 0.15,
+    "bis": 1.464
+   },
+   {
+    "text": "Und einer davon bremst deine ganze Fabrik.",
+    "von": 1.714,
+    "bis": 3.73
+   }
+  ]
+ },
+ {
+  "id": "regel",
+  "karte": "",
+  "von": 4.13,
+  "saetze": [
+   {
+    "text": "In Dyson Sphere Program zählt beim Sortierer der Abstand.",
+    "von": 4.13,
+    "bis": 7.053
+   }
+  ]
+ },
+ {
+  "id": "zahlen",
+  "karte": "",
+  "von": 7.453,
+  "saetze": [
+   {
+    "text": "Ein Feld weit: eineinhalb Teile pro Sekunde.",
+    "von": 7.453,
+    "bis": 9.621
+   },
+   {
+    "text": "Zwei Felder: nur noch die Hälfte.",
+    "von": 9.871,
+    "bis": 11.425
+   },
+   {
+    "text": "Drei Felder: ein Drittel!",
+    "von": 11.675,
+    "bis": 12.875
+   }
+  ]
+ },
+ {
+  "id": "folge",
+  "karte": "",
+  "von": 13.275,
+  "saetze": [
+   {
+    "text": "Ein Schmelzofen für Eisen frisst ein Erz pro Sekunde.",
+    "von": 13.275,
+    "bis": 16.064
+   },
+   {
+    "text": "Mit dem langen Arm läuft er nur halb so schnell.",
+    "von": 16.314,
+    "bis": 18.393
+   }
+  ]
+ },
+ {
+  "id": "nah",
+  "karte": "",
+  "von": 18.793,
+  "saetze": [
+   {
+    "text": "Also rück das Förderband direkt an die Maschine.",
+    "von": 18.793,
+    "bis": 21.047
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "karte": "",
+  "von": 21.447,
+  "saetze": [
+   {
+    "text": "Kein Platz? Dann setz zwei Sortierer nebeneinander.",
+    "von": 21.447,
+    "bis": 24.07
+   },
+   {
+    "text": "Zwei lange Arme schaffen zusammen genau ein Erz pro Sekunde.",
+    "von": 24.32,
+    "bis": 27.479
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 27.879,
+  "saetze": [
+   {
+    "text": "Oder nimm Sortierer Mk.2, die sind doppelt so schnell.",
+    "von": 27.879,
+    "bis": 30.857
+   },
+   {
+    "text": "Kurze Arme, schnelle Fabrik!",
+    "von": 31.107,
+    "bis": 32.519
+   }
+  ]
+ }
+]

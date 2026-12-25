@@ -1,0 +1,361 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Neu in Satisfactory? Dann ist das hier dein Fahrplan!",
+    "von": 0.15,
+    "bis": 3.144
+   },
+   {
+    "text": "Von der Landung bis zum ersten Kohlestrom, Schritt für Schritt.",
+    "von": 3.394,
+    "bis": 6.59
+   },
+   {
+    "text": "Ohne Umwege, und mit allen Zahlen, die du brauchst.",
+    "von": 6.84,
+    "bis": 9.143
+   }
+  ]
+ },
+ {
+  "id": "ort",
+  "karte": "Das Startgebiet",
+  "von": 9.543,
+  "saetze": [
+   {
+    "text": "Ganz am Anfang wählst du dein Startgebiet, und davon gibt es vier.",
+    "von": 9.543,
+    "bis": 12.966
+   },
+   {
+    "text": "Die Grasfelder sind flach und offen, ideal zum Lernen.",
+    "von": 13.216,
+    "bis": 15.932
+   },
+   {
+    "text": "In der Felsenwüste liegt das Meer in der Nähe, die geht auch gut.",
+    "von": 16.182,
+    "bis": 19.18
+   },
+   {
+    "text": "Der Nördliche Wald hat viele Rohstoffe, aber kaum ebenen Platz.",
+    "von": 19.43,
+    "bis": 22.722
+   },
+   {
+    "text": "Und in der Dünenwüste fehlen dir Blätter und Wasser.",
+    "von": 22.972,
+    "bis": 25.348
+   },
+   {
+    "text": "Mein Rat: Nimm beim ersten Mal die Grasfelder.",
+    "von": 25.598,
+    "bis": 27.893
+   }
+  ]
+ },
+ {
+  "id": "hub",
+  "karte": "Das HUB",
+  "von": 28.293,
+  "saetze": [
+   {
+    "text": "Dein Zuhause ist das HUB. Hier schaltest du alles frei.",
+    "von": 28.293,
+    "bis": 31.202
+   },
+   {
+    "text": "Es gibt sechs Verbesserungen, eine nach der anderen.",
+    "von": 31.452,
+    "bis": 33.716
+   },
+   {
+    "text": "Nummer 2 bringt den Schmelzofen, Nummer 3 den Konstruktor, Nummer 4 die Förderbänder.",
+    "von": 33.966,
+    "bis": 38.988
+   },
+   {
+    "text": "Und mit Nummer 5 kommt endlich der Miner!",
+    "von": 39.238,
+    "bis": 41.366
+   },
+   {
+    "text": "Bis dahin ist Handarbeit ganz normal. Bau also nur das Nötigste.",
+    "von": 41.616,
+    "bis": 45.257
+   }
+  ]
+ },
+ {
+  "id": "eisen",
+  "karte": "Eisen läuft von allein",
+  "von": 45.657,
+  "saetze": [
+   {
+    "text": "Ab dem Miner arbeitet die Fabrik für dich.",
+    "von": 45.657,
+    "bis": 47.628
+   },
+   {
+    "text": "Ein normaler Eisenknoten bringt 60 Erz pro Minute. Das reicht für zwei Schmelzöfen.",
+    "von": 47.878,
+    "bis": 52.924
+   },
+   {
+    "text": "30 Barren gehen in einen Konstruktor für Platten, je 15 in zwei Konstruktoren für Stangen.",
+    "von": 53.174,
+    "bis": 58.808
+   },
+   {
+    "text": "Das ergibt 20 Platten und 30 Stangen pro Minute, und nichts bleibt übrig.",
+    "von": 59.058,
+    "bis": 63.486
+   },
+   {
+    "text": "Die Splitter dafür bekommst du in Stufe 1, mit dem Meilenstein Logistik.",
+    "von": 63.736,
+    "bis": 67.658
+   }
+  ]
+ },
+ {
+  "id": "draht",
+  "karte": "Draht und Beton",
+  "von": 68.058,
+  "saetze": [
+   {
+    "text": "Daneben baust du Kupfer auf.",
+    "von": 68.058,
+    "bis": 69.445
+   },
+   {
+    "text": "Ein Schmelzofen und zwei Konstruktoren machen 60 Draht pro Minute.",
+    "von": 69.695,
+    "bis": 73.249
+   },
+   {
+    "text": "Und denk früh an den Beton! Ein Konstruktor macht 15 Stück aus 45 Kalkstein.",
+    "von": 73.499,
+    "bis": 79.378
+   },
+   {
+    "text": "Ans Ende kommt jeweils ein Lagercontainer. Der füllt sich, während du weiterbaust.",
+    "von": 79.628,
+    "bis": 83.861
+   }
+  ]
+ },
+ {
+  "id": "strom",
+  "karte": "Der Strom wird knapp",
+  "von": 84.261,
+  "saetze": [
+   {
+    "text": "Jetzt kommt der Moment, an dem oft die Sicherung fliegt.",
+    "von": 84.261,
+    "bis": 86.959
+   },
+   {
+    "text": "Die beiden Biomassegeneratoren am HUB liefern zusammen 40 Megawatt.",
+    "von": 87.209,
+    "bis": 91.081
+   },
+   {
+    "text": "Eisen, Kupfer und Beton brauchen aber 51!",
+    "von": 91.331,
+    "bis": 94.108
+   },
+   {
+    "text": "Stell also einen eigenen Generator dazu, der bringt 30 extra.",
+    "von": 94.358,
+    "bis": 97.793
+   },
+   {
+    "text": "Und füttere ihn mit Biomasse. Blätter verbrennen bei voller Last in einer halben Sekunde, Biomasse hält sechs.",
+    "von": 98.043,
+    "bis": 104.083
+   }
+  ]
+ },
+ {
+  "id": "reihe",
+  "karte": "Die richtige Reihenfolge",
+  "von": 104.483,
+  "saetze": [
+   {
+    "text": "In den Stufen 1 und 2 warten acht Meilensteine. Aber welcher zuerst?",
+    "von": 104.483,
+    "bis": 108.531
+   },
+   {
+    "text": "Erstens: Logistik, wegen der Splitter.",
+    "von": 108.781,
+    "bis": 110.912
+   },
+   {
+    "text": "Zweitens: Basisaufbau, damit bekommst du Fundamente.",
+    "von": 111.162,
+    "bis": 114.428
+   },
+   {
+    "text": "Drittens: Teilemontage, die bringt den Fabrikator.",
+    "von": 114.678,
+    "bis": 117.405
+   },
+   {
+    "text": "Die Sprungflächen machen Spaß, können aber warten.",
+    "von": 117.655,
+    "bis": 119.973
+   }
+  ]
+ },
+ {
+  "id": "teile",
+  "karte": "Der Fabrikator",
+  "von": 120.373,
+  "saetze": [
+   {
+    "text": "Der Fabrikator setzt zwei verschiedene Teile zusammen.",
+    "von": 120.373,
+    "bis": 123.109
+   },
+   {
+    "text": "Du brauchst einen für verstärkte Eisenplatten und einen für Rotoren.",
+    "von": 123.359,
+    "bis": 126.714
+   },
+   {
+    "text": "Ein dritter macht aus beiden die Intelligente Beschichtung, zwei Stück pro Minute.",
+    "von": 126.964,
+    "bis": 131.306
+   },
+   {
+    "text": "Klingt komisch, ist aber deine Eintrittskarte für die nächste Stufe.",
+    "von": 131.556,
+    "bis": 134.835
+   }
+  ]
+ },
+ {
+  "id": "lift",
+  "karte": "Der Weltraumlift",
+  "von": 135.235,
+  "saetze": [
+   {
+    "text": "Denn jetzt kommt der Weltraumlift.",
+    "von": 135.235,
+    "bis": 136.643
+   },
+   {
+    "text": "Er kostet 500 Beton, 1500 Draht, 400 Stangen und 250 Platten.",
+    "von": 136.893,
+    "bis": 142.68
+   },
+   {
+    "text": "Allein der Beton dauert mit einem Konstruktor 33 Minuten. Deshalb solltest du früh anfangen!",
+    "von": 142.93,
+    "bis": 148.633
+   },
+   {
+    "text": "Dann schickst du 50 Intelligente Beschichtungen nach oben. Bei zwei pro Minute sind das 25 Minuten.",
+    "von": 148.883,
+    "bis": 155.405
+   }
+  ]
+ },
+ {
+  "id": "kohle",
+  "karte": "Endlich Kohle",
+  "von": 155.805,
+  "saetze": [
+   {
+    "text": "Damit öffnen sich die Stufen 3 und 4.",
+    "von": 155.805,
+    "bis": 157.81
+   },
+   {
+    "text": "Dein erstes Ziel dort heißt Kohleenergie.",
+    "von": 158.06,
+    "bis": 160.152
+   },
+   {
+    "text": "Der Meilenstein kostet 150 verstärkte Platten, 50 Rotoren und 500 Kabel.",
+    "von": 160.402,
+    "bis": 165.527
+   },
+   {
+    "text": "Und ab dann musst du nie wieder Blätter sammeln!",
+    "von": 165.777,
+    "bis": 167.925
+   },
+   {
+    "text": "Wie du das Kraftwerk baust, siehst du in meinem Video zum Kohlestrom.",
+    "von": 168.175,
+    "bis": 171.757
+   }
+  ]
+ },
+ {
+  "id": "fehler",
+  "karte": "Drei Anfängerfehler",
+  "von": 172.157,
+  "saetze": [
+   {
+    "text": "Zum Schluss noch drei typische Anfängerfehler.",
+    "von": 172.157,
+    "bis": 174.385
+   },
+   {
+    "text": "Erstens: zu lange alles von Hand herstellen. Sobald du es automatisch bauen kannst, tu es.",
+    "von": 174.635,
+    "bis": 180.125
+   },
+   {
+    "text": "Zweitens: alles eng zusammenquetschen. Lass Platz, du baust später noch an.",
+    "von": 180.375,
+    "bis": 184.829
+   },
+   {
+    "text": "Drittens: keine Lager bauen. Dann rennst du für jede Platte einzeln los.",
+    "von": 185.079,
+    "bis": 189.235
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "Dein Fahrplan",
+  "von": 189.635,
+  "saetze": [
+   {
+    "text": "Hier nochmal dein Fahrplan.",
+    "von": 189.635,
+    "bis": 190.802
+   },
+   {
+    "text": "Grasfelder, HUB ausbauen, Eisen, Draht und Beton automatisch.",
+    "von": 191.052,
+    "bis": 194.497
+   },
+   {
+    "text": "Dann Logistik, Basisaufbau und Teilemontage.",
+    "von": 194.747,
+    "bis": 197.139
+   },
+   {
+    "text": "Weltraumlift füllen, und ab zur Kohle!",
+    "von": 197.389,
+    "bis": 199.273
+   },
+   {
+    "text": "In welchem Startgebiet spielst du? Schreib es in die Kommentare, und bis zum nächsten Mal!",
+    "von": 199.523,
+    "bis": 204.765
+   }
+  ]
+ }
+]

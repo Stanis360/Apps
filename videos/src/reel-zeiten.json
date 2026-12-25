@@ -1,0 +1,125 @@
+[
+ {
+  "id": "haken",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Fünf verstärkte Eisenplatten pro Minute, aus nur einem einzigen Erzknoten!",
+    "von": 0.15,
+    "bis": 4.388
+   },
+   {
+    "text": "Und nichts staut sich.",
+    "von": 4.608,
+    "bis": 5.666
+   }
+  ]
+ },
+ {
+  "id": "miner",
+  "von": 6.066,
+  "saetze": [
+   {
+    "text": "Los geht's: Miner auf normales Eisenerz.",
+    "von": 6.066,
+    "bis": 8.186
+   },
+   {
+    "text": "Das bringt 60 Erz pro Minute.",
+    "von": 8.406,
+    "bis": 10.044
+   }
+  ]
+ },
+ {
+  "id": "ofen",
+  "von": 10.444,
+  "saetze": [
+   {
+    "text": "Ein Splitter teilt auf zwei Schmelzöfen auf.",
+    "von": 10.444,
+    "bis": 12.537
+   },
+   {
+    "text": "Dahinter führst du die Eisenbarren wieder zusammen.",
+    "von": 12.757,
+    "bis": 14.971
+   }
+  ]
+ },
+ {
+  "id": "linie",
+  "von": 15.371,
+  "saetze": [
+   {
+    "text": "Jetzt kommt der Trick!",
+    "von": 15.371,
+    "bis": 16.325
+   },
+   {
+    "text": "Drei Konstruktoren an eine Linie: Platten, Platten, Stangen.",
+    "von": 16.545,
+    "bis": 19.886
+   },
+   {
+    "text": "Genau in dieser Reihenfolge!",
+    "von": 20.106,
+    "bis": 21.446
+   }
+  ]
+ },
+ {
+  "id": "teilen",
+  "von": 21.846,
+  "saetze": [
+   {
+    "text": "Denn jeder Splitter halbiert: 30 Eisenbarren, 15, und nochmal 15.",
+    "von": 21.846,
+    "bis": 26.238
+   },
+   {
+    "text": "Das passt exakt!",
+    "von": 26.458,
+    "bis": 27.364
+   }
+  ]
+ },
+ {
+  "id": "schrauben",
+  "von": 27.764,
+  "saetze": [
+   {
+    "text": "Aus den Stangen machen zwei Konstruktoren Schrauben.",
+    "von": 27.764,
+    "bis": 30.179
+   }
+  ]
+ },
+ {
+  "id": "fabrikator",
+  "von": 30.579,
+  "saetze": [
+   {
+    "text": "30 Platten und 60 Schrauben in den Fabrikator, fertig!",
+    "von": 30.579,
+    "bis": 33.866
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "von": 34.266,
+  "saetze": [
+   {
+    "text": "Acht Maschinen, 48 Megawatt, und überall reicht das einfachste Förderband.",
+    "von": 34.266,
+    "bis": 38.968
+   },
+   {
+    "text": "Bau's nach!",
+    "von": 39.188,
+    "bis": 39.868
+   }
+  ]
+ }
+]

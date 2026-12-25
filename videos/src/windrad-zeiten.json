@@ -1,0 +1,99 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Sieben Windräder gegen ein einziges Kraftwerk!",
+    "von": 0.15,
+    "bis": 2.6
+   },
+   {
+    "text": "Was glaubst du, wer gewinnt?",
+    "von": 2.85,
+    "bis": 4.087
+   }
+  ]
+ },
+ {
+  "id": "wind",
+  "karte": "",
+  "von": 4.487,
+  "saetze": [
+   {
+    "text": "In Dyson Sphere Program bringt ein Windrad bei normalem Wind 300 Kilowatt.",
+    "von": 4.487,
+    "bis": 8.732
+   },
+   {
+    "text": "Sieben davon schaffen 2,1 Megawatt.",
+    "von": 8.982,
+    "bis": 11.271
+   }
+  ]
+ },
+ {
+  "id": "kraft",
+  "karte": "",
+  "von": 11.671,
+  "saetze": [
+   {
+    "text": "Ein Wärmekraftwerk schafft 2,16. Ganz allein!",
+    "von": 11.671,
+    "bis": 15.146
+   }
+  ]
+ },
+ {
+  "id": "kosten",
+  "karte": "",
+  "von": 15.546,
+  "saetze": [
+   {
+    "text": "Und jetzt der Preis: Sieben Windräder kosten 42 Eisenbarren, dazu Zahnräder und Spulen.",
+    "von": 15.546,
+    "bis": 21.855
+   },
+   {
+    "text": "Das Kraftwerk nur 10, plus vier Steinziegel.",
+    "von": 22.105,
+    "bis": 24.322
+   }
+  ]
+ },
+ {
+  "id": "kohle",
+  "karte": "",
+  "von": 24.722,
+  "saetze": [
+   {
+    "text": "Der Haken: Bei voller Last frisst es eine Kohle pro Sekunde.",
+    "von": 24.722,
+    "bis": 27.875
+   },
+   {
+    "text": "Braucht deine Fabrik weniger Strom, verbrennt es auch weniger.",
+    "von": 28.125,
+    "bis": 31.188
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 31.588,
+  "saetze": [
+   {
+    "text": "Also: Ganz am Anfang Windräder.",
+    "von": 31.588,
+    "bis": 33.287
+   },
+   {
+    "text": "Und sobald Kohle auf dem Band liegt: Kraftwerke!",
+    "von": 33.537,
+    "bis": 35.778
+   }
+  ]
+ }
+]

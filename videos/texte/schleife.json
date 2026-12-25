@@ -1,0 +1,67 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Doppelt so viel aus deiner Fabrik, ohne ein einziges Erz mehr!"
+   }
+  ]
+ },
+ {
+  "id": "ding",
+  "saetze": [
+   {
+    "text": "Das geht mit dem Somersloop."
+   },
+   {
+    "text": "Diese Schleife liegt überall auf der Karte versteckt."
+   }
+  ]
+ },
+ {
+  "id": "mam",
+  "saetze": [
+   {
+    "text": "Erforsche damit im MAM den Produktionsverstärker."
+   }
+  ]
+ },
+ {
+  "id": "wirkung",
+  "saetze": [
+   {
+    "text": "Ein Somersloop im Konstruktor, und er macht aus denselben Zutaten doppelt so viel."
+   },
+   {
+    "text": "Der Preis: viermal so viel Strom."
+   }
+  ]
+ },
+ {
+  "id": "zahl",
+  "saetze": [
+   {
+    "text": "Der Fabrikator braucht zwei, der Manufaktor vier Stück."
+   }
+  ]
+ },
+ {
+  "id": "trick",
+  "saetze": [
+   {
+    "text": "Jetzt der Trick: Steck sie nicht in die Schrauben, sondern in die letzte Maschine."
+   },
+   {
+    "text": "Dann verdoppelt sich das fertige Teil, und damit alles, was vorher drinsteckt!"
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Wie viele Somersloops hast du schon gefunden?"
+   }
+  ]
+ }
+]

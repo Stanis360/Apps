@@ -1,0 +1,106 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Ein Band genau durch fünf teilen? Geht nicht, denn ein Splitter hat nur drei Ausgänge.",
+    "von": 0.15,
+    "bis": 4.909
+   }
+  ]
+ },
+ {
+  "id": "doch",
+  "karte": "",
+  "von": 5.309,
+  "saetze": [
+   {
+    "text": "Geht doch! Mit einem kleinen Trick.",
+    "von": 5.309,
+    "bis": 7.075
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "karte": "",
+  "von": 7.475,
+  "saetze": [
+   {
+    "text": "Teil das Band erst durch zwei, und dann jede Hälfte durch drei.",
+    "von": 7.475,
+    "bis": 10.601
+   },
+   {
+    "text": "Das macht sechs gleiche Bänder. Eins zu viel!",
+    "von": 10.851,
+    "bis": 13.045
+   }
+  ]
+ },
+ {
+  "id": "trick",
+  "karte": "",
+  "von": 13.445,
+  "saetze": [
+   {
+    "text": "Also schickst du das sechste wieder nach vorne zurück.",
+    "von": 13.445,
+    "bis": 15.907
+   },
+   {
+    "text": "Es wird nochmal verteilt, und übrig bleiben genau fünf.",
+    "von": 16.157,
+    "bis": 18.781
+   }
+  ]
+ },
+ {
+  "id": "zahl",
+  "karte": "",
+  "von": 19.181,
+  "saetze": [
+   {
+    "text": "Aber Achtung: Der Rücklauf braucht Platz auf dem ersten Band.",
+    "von": 19.181,
+    "bis": 22.307
+   },
+   {
+    "text": "Bei Mk.1 gehen vorne nur 50 rein, das sind zehn pro Ausgang.",
+    "von": 22.557,
+    "bis": 26.124
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 26.524,
+  "saetze": [
+   {
+    "text": "Und wie teilst du durch sieben? Schreib es in die Kommentare!",
+    "von": 26.524,
+    "bis": 29.706
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "karte": "",
+  "von": 30.106,
+  "saetze": [
+   {
+    "text": "Und wenn's geholfen hat: Like und folge Fließbandwissen.",
+    "von": 30.106,
+    "bis": 32.681
+   },
+   {
+    "text": "Die langen Videos findest du auf unserem YouTube-Kanal.",
+    "von": 32.931,
+    "bis": 35.56
+   }
+  ]
+ }
+]

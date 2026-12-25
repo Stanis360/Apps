@@ -1,0 +1,94 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Ein Kupferknoten, ein Rätsel: Wie viele Kabel holst du da raus?",
+    "von": 0.15,
+    "bis": 3.611
+   }
+  ]
+ },
+ {
+  "id": "erz",
+  "karte": "",
+  "von": 4.011,
+  "saetze": [
+   {
+    "text": "Der Miner bringt 60 Kupfererz pro Minute.",
+    "von": 4.011,
+    "bis": 6.203
+   },
+   {
+    "text": "Ein Schmelzofen schafft 30, also brauchst du zwei.",
+    "von": 6.453,
+    "bis": 9.31
+   }
+  ]
+ },
+ {
+  "id": "draht",
+  "karte": "",
+  "von": 9.71,
+  "saetze": [
+   {
+    "text": "Ein Konstruktor macht aus 15 Barren 30 Draht.",
+    "von": 9.71,
+    "bis": 12.377
+   },
+   {
+    "text": "60 durch 15, das sind vier Konstruktoren.",
+    "von": 12.627,
+    "bis": 15.305
+   }
+  ]
+ },
+ {
+  "id": "falle",
+  "karte": "",
+  "von": 15.705,
+  "saetze": [
+   {
+    "text": "Jetzt die Falle: Das ergibt 120 Draht, aber ein einfaches Förderband trägt nur 60!",
+    "von": 15.705,
+    "bis": 21.49
+   }
+  ]
+ },
+ {
+  "id": "loesung",
+  "karte": "",
+  "von": 21.89,
+  "saetze": [
+   {
+    "text": "Also nimm zwei Bänder.",
+    "von": 21.89,
+    "bis": 22.982
+   },
+   {
+    "text": "Je zwei Drahtmaschinen füttern einen Konstruktor für Kabel.",
+    "von": 23.232,
+    "bis": 26.14
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 26.54,
+  "saetze": [
+   {
+    "text": "Zweimal 30, macht 60 Kabel pro Minute.",
+    "von": 26.54,
+    "bis": 28.872
+   },
+   {
+    "text": "Und kein einziger Barren bleibt übrig!",
+    "von": 29.122,
+    "bis": 30.701
+   }
+  ]
+ }
+]

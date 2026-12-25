@@ -1,0 +1,106 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Dieser Baum macht Geschenke, und zwar ganz ohne Strom!",
+    "von": 0.15,
+    "bis": 2.895
+   }
+  ]
+ },
+ {
+  "id": "rate",
+  "karte": "",
+  "von": 3.295,
+  "saetze": [
+   {
+    "text": "15 Stück pro Minute.",
+    "von": 3.295,
+    "bis": 4.705
+   },
+   {
+    "text": "Nach einer Stunde sind das 900!",
+    "von": 4.955,
+    "bis": 6.638
+   }
+  ]
+ },
+ {
+  "id": "mam",
+  "karte": "",
+  "von": 7.038,
+  "saetze": [
+   {
+    "text": "Du schaltest ihn im MAM frei, beim FICSMAS-Event.",
+    "von": 7.038,
+    "bis": 9.515
+   }
+  ]
+ },
+ {
+  "id": "kosten",
+  "karte": "",
+  "von": 9.915,
+  "saetze": [
+   {
+    "text": "Ein Baum kostet 50 Geschenke, 100 Zweige, 30 rote und 30 blaue Kugeln.",
+    "von": 9.915,
+    "bis": 15.072
+   },
+   {
+    "text": "Klingt viel?",
+    "von": 15.322,
+    "bis": 15.962
+   },
+   {
+    "text": "Alles zusammen steckt da drin nur der Wert von 195 Geschenken.",
+    "von": 16.212,
+    "bis": 20.497
+   }
+  ]
+ },
+ {
+  "id": "rechnung",
+  "karte": "",
+  "von": 20.897,
+  "saetze": [
+   {
+    "text": "Und jetzt kommt's: Nach 13 Minuten hat sich der Baum selbst bezahlt!",
+    "von": 20.897,
+    "bis": 24.934
+   }
+  ]
+ },
+ {
+  "id": "bauen",
+  "karte": "",
+  "von": 25.334,
+  "saetze": [
+   {
+    "text": "Wichtig: Er liefert nur, wenn ein Förderband dranhängt.",
+    "von": 25.334,
+    "bis": 28.22
+   },
+   {
+    "text": "Also Band dran, Lagercontainer dahinter, fertig.",
+    "von": 28.47,
+    "bis": 30.971
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 31.371,
+  "saetze": [
+   {
+    "text": "Aber beeil dich: Mitte Januar ist Schluss, dann stehen alle Bäume still.",
+    "von": 31.371,
+    "bis": 35.431
+   }
+  ]
+ }
+]

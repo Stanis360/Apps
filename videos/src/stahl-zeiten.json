@@ -1,0 +1,94 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Dein erster Stahl? Dann mach bitte nicht diesen Anfängerfehler!",
+    "von": 0.15,
+    "bis": 3.278
+   }
+  ]
+ },
+ {
+  "id": "fehler",
+  "karte": "",
+  "von": 3.678,
+  "saetze": [
+   {
+    "text": "Eisenerz zuerst in den Schmelzofen?",
+    "von": 3.678,
+    "bis": 5.38
+   },
+   {
+    "text": "Nein! Stahl braucht rohes Erz.",
+    "von": 5.63,
+    "bis": 7.596
+   }
+  ]
+ },
+ {
+  "id": "rezept",
+  "karte": "",
+  "von": 7.996,
+  "saetze": [
+   {
+    "text": "Erz auf die eine Seite, Kohle auf die andere, und beides direkt in die Gießerei.",
+    "von": 7.996,
+    "bis": 12.321
+   },
+   {
+    "text": "Von jedem 45, und heraus kommen 45 Stahlbarren pro Minute.",
+    "von": 12.571,
+    "bis": 16.991
+   }
+  ]
+ },
+ {
+  "id": "rest",
+  "karte": "",
+  "von": 17.391,
+  "saetze": [
+   {
+    "text": "Zwei normale Knoten liefern aber je 60.",
+    "von": 17.391,
+    "bis": 19.658
+   },
+   {
+    "text": "Für eine Gießerei ist das zu viel.",
+    "von": 19.908,
+    "bis": 21.468
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "karte": "",
+  "von": 21.868,
+  "saetze": [
+   {
+    "text": "Also bau zwei Gießereien, und teil beide Bänder mit je einem Splitter.",
+    "von": 21.868,
+    "bis": 25.537
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 25.937,
+  "saetze": [
+   {
+    "text": "Jetzt wird alles verbraucht: 60 Stahlbarren pro Minute.",
+    "von": 25.937,
+    "bis": 29.036
+   },
+   {
+    "text": "Daraus baust du Stahlträger und Stahlrohre. Viel Spaß!",
+    "von": 29.286,
+    "bis": 32.591
+   }
+  ]
+ }
+]

@@ -1,0 +1,297 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "saetze": [
+   {
+    "text": "Deine Fabrik wächst, und die Biomasse reicht hinten und vorne nicht?"
+   },
+   {
+    "text": "Dann wird es Zeit für Kohle!"
+   },
+   {
+    "text": "In diesem Video bauen wir zusammen ein Kraftwerk mit 600 Megawatt."
+   },
+   {
+    "text": "Schritt für Schritt, und so, dass es beim ersten Mal läuft."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "zahlen",
+  "karte": "Der Plan",
+  "saetze": [
+   {
+    "text": "Zuerst der Plan, denn bei Kohle ist alles eine Frage der Zahlen."
+   },
+   {
+    "text": "Ein Kohlegenerator liefert 75 Megawatt."
+   },
+   {
+    "text": "Dafür frisst er jede Minute 15 Kohle und trinkt 45 Wasser."
+   },
+   {
+    "text": "Wir bauen acht Stück. Das macht 600 Megawatt."
+   },
+   {
+    "text": "Zusammen brauchen sie 120 Kohle und 360 Wasser pro Minute."
+   },
+   {
+    "text": "Und 360 Wasser, das sind genau drei Wasserextraktoren, denn jeder pumpt 120."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "kosten",
+  "karte": "Das Material",
+  "saetze": [
+   {
+    "text": "Bevor du losläufst, pack genug Material ein."
+   },
+   {
+    "text": "Ein Generator kostet 20 verstärkte Eisenplatten, 10 Rotoren und 30 Kabel."
+   },
+   {
+    "text": "Für alle acht sind das 160 Platten, 80 Rotoren und 240 Kabel."
+   },
+   {
+    "text": "Lass das am besten automatisch herstellen, während du den Platz aussuchst."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "platz",
+  "karte": "Der Platz",
+  "saetze": [
+   {
+    "text": "Wo baust du? Such dir Kohle, die nah am Wasser liegt."
+   },
+   {
+    "text": "Wasser ist nämlich viel nerviger zu transportieren als Kohle."
+   },
+   {
+    "text": "Also stellst du die Generatoren ans Ufer, und bringst die Kohle per Förderband dorthin."
+   },
+   {
+    "text": "Stell alle acht in eine Reihe, und lass zwischen ihnen etwas Platz."
+   },
+   {
+    "text": "Ein Generator ist zehn Meter breit und 26 Meter lang."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "wasser",
+  "karte": "Das Wasser",
+  "saetze": [
+   {
+    "text": "Jetzt das Wasser. Hier lauert die größte Falle!"
+   },
+   {
+    "text": "Drei Extraktoren liefern 360 Wasser, aber ein Rohr Mk.1 schafft nur 300."
+   },
+   {
+    "text": "Schließt du alle drei an einem Ende an, bekommen die letzten Generatoren zu wenig."
+   },
+   {
+    "text": "Der Trick: Speise das Rohr von beiden Seiten!"
+   },
+   {
+    "text": "Zwei Extraktoren kommen links an die Leitung, einer kommt rechts dran."
+   },
+   {
+    "text": "Von links fließen dann höchstens 240, von rechts 120."
+   },
+   {
+    "text": "So ist kein Stück Rohr überlastet, und alle acht bekommen genug."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "hoehe",
+  "karte": "Die Höhe",
+  "saetze": [
+   {
+    "text": "Achte auch auf die Höhe."
+   },
+   {
+    "text": "Ein Wasserextraktor drückt das Wasser zehn Meter nach oben, mehr nicht."
+   },
+   {
+    "text": "Stehen deine Generatoren höher, brauchst du eine Pumpe."
+   },
+   {
+    "text": "Eine Pumpe Mk.1 schafft noch einmal 20 Meter."
+   },
+   {
+    "text": "Dabei zählt nur der Höhenunterschied, nicht wie lang das Rohr ist."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "kohle",
+  "karte": "Die Kohle",
+  "saetze": [
+   {
+    "text": "Weiter mit der Kohle: Wir brauchen 120 pro Minute."
+   },
+   {
+    "text": "Ein Miner Mk.1 holt aus einem normalen Knoten 60, also nimmst du zwei Knoten."
+   },
+   {
+    "text": "Ist der Knoten rein, reicht sogar einer."
+   },
+   {
+    "text": "Aber Achtung: Ein Förderband Mk.1 trägt nur 60!"
+   },
+   {
+    "text": "Nimm also ein Band Mk.2, das schafft genau die 120."
+   },
+   {
+    "text": "Hast du noch kein Mk.2? Dann bau zwei Bänder, und jedes versorgt vier Generatoren."
+   },
+   {
+    "text": "Vor jeden Generator kommt ein Splitter, so füllt sich die Reihe von vorne nach hinten."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "start",
+  "karte": "Der erste Start",
+  "saetze": [
+   {
+    "text": "Alles steht? Dann kommt der wichtigste Moment, der Start."
+   },
+   {
+    "text": "Extraktoren und Miner brauchen selbst Strom: dreimal 20, und zweimal 5 Megawatt."
+   },
+   {
+    "text": "Diese 70 Megawatt holst du am Anfang aus drei Biomassegeneratoren."
+   },
+   {
+    "text": "Lass jetzt erst alles volllaufen: das Rohr, das Förderband und die Generatoren."
+   },
+   {
+    "text": "Hab hier ein paar Minuten Geduld."
+   },
+   {
+    "text": "Erst wenn alle acht Generatoren laufen, schließt du deine Fabrik an."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "rechnung",
+  "karte": "Was bleibt übrig?",
+  "saetze": [
+   {
+    "text": "Wie viel Strom bleibt am Ende wirklich übrig?"
+   },
+   {
+    "text": "600 Megawatt kommen raus. Hängst du Wasser und Kohle mit dran, gehen 70 davon ab."
+   },
+   {
+    "text": "Bleiben 530 Megawatt für deine Fabrik."
+   },
+   {
+    "text": "Zum Vergleich: Damit laufen mehr als 130 Konstruktoren gleichzeitig!"
+   },
+   {
+    "text": "Lass aber immer etwas Reserve, sonst fliegt die Sicherung."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "fehler",
+  "karte": "Fehler finden",
+  "saetze": [
+   {
+    "text": "Es läuft trotzdem nicht rund? Dann geh diese drei Fragen durch."
+   },
+   {
+    "text": "Erstens: Fehlt Wasser oder fehlt Kohle? Klick den Generator an, dort siehst du es sofort."
+   },
+   {
+    "text": "Zweitens: Fehlt Wasser nur bei den hinteren? Dann ist das Rohr überlastet, oder es liegt zu hoch."
+   },
+   {
+    "text": "Drittens: Fehlt dort die Kohle? Dann schau, ob irgendwo noch ein Stück Mk.1 im Band steckt."
+   },
+   {
+    "text": "Ein einziges langsames Stück bremst nämlich die ganze Reihe aus."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "sicher",
+  "karte": "Schutz vor Stromausfall",
+  "saetze": [
+   {
+    "text": "Noch ein Tipp, der dir später viel Ärger erspart."
+   },
+   {
+    "text": "Lass die Extraktoren und die Kohle-Miner dauerhaft am eigenen kleinen Netz."
+   },
+   {
+    "text": "Fällt in der Fabrik der Strom aus, laufen Wasser und Kohle einfach weiter."
+   },
+   {
+    "text": "Du musst nur ab und zu Biomasse nachlegen."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "ausbau",
+  "karte": "Größer bauen",
+  "saetze": [
+   {
+    "text": "Und wenn 600 Megawatt nicht mehr reichen?"
+   },
+   {
+    "text": "Dann bau denselben Block einfach noch einmal daneben."
+   },
+   {
+    "text": "Mit eigenem Rohr und eigenem Band, so bleibt alles übersichtlich."
+   },
+   {
+    "text": "Zwei Blöcke sind 1200 Megawatt, drei sind 1800."
+   },
+   {
+    "text": "In Stufe 4 kommt der Miner Mk.2. Dann reicht für einen Block ein einziger normaler Knoten."
+   }
+  ],
+  "pause": 0.9
+ },
+ {
+  "id": "ende",
+  "karte": "Alles auf einen Blick",
+  "saetze": [
+   {
+    "text": "Hier nochmal alles auf einen Blick."
+   },
+   {
+    "text": "Acht Generatoren, drei Extraktoren, 120 Kohle."
+   },
+   {
+    "text": "Wasser von beiden Seiten, und ein Band Mk.2 für die Kohle."
+   },
+   {
+    "text": "Erst volllaufen lassen, dann die Fabrik anschließen."
+   },
+   {
+    "text": "Wie viel Strom braucht deine Fabrik gerade? Schreib es in die Kommentare, und bis zum nächsten Mal!"
+   }
+  ],
+  "pause": 0.9
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "60 blaue Würfel pro Minute, mit nur neun Maschinen!",
+    "von": 0.15,
+    "bis": 3.182
+   },
+   {
+    "text": "So geht's in Dyson Sphere Program.",
+    "von": 3.432,
+    "bis": 4.891
+   }
+  ]
+ },
+ {
+  "id": "teile",
+  "karte": "",
+  "von": 5.291,
+  "saetze": [
+   {
+    "text": "Wir nehmen den Würfel auseinander: Er braucht eine Magnetspule und eine Leiterplatte.",
+    "von": 5.291,
+    "bis": 10.16
+   }
+  ]
+ },
+ {
+  "id": "labor",
+  "karte": "",
+  "von": 10.56,
+  "saetze": [
+   {
+    "text": "Ein Matrixlabor macht 20 Würfel pro Minute.",
+    "von": 10.56,
+    "bis": 12.983
+   },
+   {
+    "text": "Also stapelst du drei übereinander.",
+    "von": 13.233,
+    "bis": 14.983
+   }
+  ]
+ },
+ {
+  "id": "montage",
+  "karte": "",
+  "von": 15.383,
+  "saetze": [
+   {
+    "text": "Für die Spulen reicht eine Montagemaschine, für die Leiterplatten auch.",
+    "von": 15.383,
+    "bis": 18.977
+   }
+  ]
+ },
+ {
+  "id": "ofen",
+  "karte": "",
+  "von": 19.377,
+  "saetze": [
+   {
+    "text": "Davor stehen vier Schmelzöfen: einer für Kupfer, einer für Eisen, und zwei für Magnete.",
+    "von": 19.377,
+    "bis": 24.502
+   }
+  ]
+ },
+ {
+  "id": "falle",
+  "karte": "",
+  "von": 24.902,
+  "saetze": [
+   {
+    "text": "Achtung: Magnete entstehen direkt aus Eisenerz, nicht aus Eisenbarren!",
+    "von": 24.902,
+    "bis": 28.71
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 29.11,
+  "saetze": [
+   {
+    "text": "Rein gehen 120 Eisenerz und 60 Kupfererz.",
+    "von": 29.11,
+    "bis": 32.11
+   },
+   {
+    "text": "Raus kommen 60 blaue Würfel, jede Minute!",
+    "von": 32.36,
+    "bis": 34.733
+   }
+  ]
+ }
+]

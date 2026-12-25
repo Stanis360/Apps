@@ -1,0 +1,76 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Drei Greifarme, ein Rennen!"
+   },
+   {
+    "text": "Und einer davon bremst deine ganze Fabrik."
+   }
+  ]
+ },
+ {
+  "id": "regel",
+  "saetze": [
+   {
+    "text": "In Dyson Sphere Program zählt beim Sortierer der Abstand."
+   }
+  ]
+ },
+ {
+  "id": "zahlen",
+  "saetze": [
+   {
+    "text": "Ein Feld weit: eineinhalb Teile pro Sekunde."
+   },
+   {
+    "text": "Zwei Felder: nur noch die Hälfte."
+   },
+   {
+    "text": "Drei Felder: ein Drittel!"
+   }
+  ]
+ },
+ {
+  "id": "folge",
+  "saetze": [
+   {
+    "text": "Ein Schmelzofen für Eisen frisst ein Erz pro Sekunde."
+   },
+   {
+    "text": "Mit dem langen Arm läuft er nur halb so schnell."
+   }
+  ]
+ },
+ {
+  "id": "nah",
+  "saetze": [
+   {
+    "text": "Also rück das Förderband direkt an die Maschine."
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "saetze": [
+   {
+    "text": "Kein Platz? Dann setz zwei Sortierer nebeneinander."
+   },
+   {
+    "text": "Zwei lange Arme schaffen zusammen genau ein Erz pro Sekunde."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Oder nimm Sortierer Mk.2, die sind doppelt so schnell."
+   },
+   {
+    "text": "Kurze Arme, schnelle Fabrik!"
+   }
+  ]
+ }
+]

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "intro",
+  "karte": "",
+  "saetze": [
+   {
+    "text": "Blau, rot, gelb, lila, grün und weiß."
+   },
+   {
+    "text": "Sechs Würfel, und du brauchst sie alle, wenn du Dyson Sphere Program durchspielen willst!"
+   },
+   {
+    "text": "Ich zeig dir, was in jedem Würfel steckt, und wie viele Labore du dafür brauchst."
+   },
+   {
+    "text": "Am Ende geht die Rechnung genau auf."
+   }
+  ]
+ },
+ {
+  "id": "labor",
+  "karte": "Das Matrixlabor",
+  "saetze": [
+   {
+    "text": "Alle Würfel entstehen in derselben Maschine, im Matrixlabor."
+   },
+   {
+    "text": "Und dasselbe Labor forscht auch damit, du stellst einfach um, was es tun soll."
+   },
+   {
+    "text": "Das Beste: Labore kannst du übereinander stapeln. Das spart richtig viel Platz."
+   },
+   {
+    "text": "Unser Ziel für heute: von jeder Farbe ein Würfel pro Sekunde, also 60 pro Minute."
+   }
+  ]
+ },
+ {
+  "id": "blau",
+  "karte": "Blau",
+  "saetze": [
+   {
+    "text": "Los geht's mit Blau, dem einfachsten."
+   },
+   {
+    "text": "Er braucht eine Magnetspule und eine Leiterplatte. Dafür reichen Eisen und Kupfer."
+   },
+   {
+    "text": "Ein Labor ist nach drei Sekunden fertig."
+   },
+   {
+    "text": "Für 60 pro Minute stapelst du also drei Labore."
+   }
+  ]
+ },
+ {
+  "id": "rot",
+  "karte": "Rot",
+  "saetze": [
+   {
+    "text": "Bei Rot kommen Kohle und Öl dazu."
+   },
+   {
+    "text": "Zwei Energiegraphit und zwei Wasserstoff, und das dauert sechs Sekunden."
+   },
+   {
+    "text": "Du brauchst also sechs Labore."
+   },
+   {
+    "text": "Unterschätz die Kohle nicht: Für ein Graphit gehen zwei Kohle drauf."
+   },
+   {
+    "text": "Für 60 rote Würfel sind das 240 Kohle pro Minute!"
+   }
+  ]
+ },
+ {
+  "id": "gelb",
+  "karte": "Gelb",
+  "saetze": [
+   {
+    "text": "Gelb schickt dich auf Reisen."
+   },
+   {
+    "text": "Denn du brauchst Titan, und das gibt es auf deinem Startplaneten nicht."
+   },
+   {
+    "text": "In den Würfel kommen ein Diamant und ein Titankristall."
+   },
+   {
+    "text": "Den Diamanten presst du aus Graphit. Der Kristall frisst drei Titanbarren und einen organischen Kristall."
+   },
+   {
+    "text": "Acht Sekunden pro Würfel, also acht Labore."
+   }
+  ]
+ },
+ {
+  "id": "lila",
+  "karte": "Lila",
+  "saetze": [
+   {
+    "text": "Lila ist der Moment, in dem deine Fabrik richtig groß wird."
+   },
+   {
+    "text": "Zwei Prozessoren und ein Partikelbreitband, zehn Sekunden, zehn Labore."
+   },
+   {
+    "text": "Klingt harmlos, aber dahinter steckt eine lange Kette."
+   },
+   {
+    "text": "In jedem Prozessor stecken zwei Leiterplatten und zwei mikrokristalline Bauteile."
+   },
+   {
+    "text": "Und im Partikelbreitband Nanoröhren, Siliziumkristalle und Kunststoff."
+   },
+   {
+    "text": "Mein Tipp: Bau für jedes Zwischenteil einen eigenen Bereich, und lass Logistikstationen liefern."
+   }
+  ]
+ },
+ {
+  "id": "gruen",
+  "karte": "Grün",
+  "saetze": [
+   {
+    "text": "Grün hat eine schöne Überraschung."
+   },
+   {
+    "text": "Aus einer Gravitonlinse und einem Quantenchip werden gleich zwei Würfel!"
+   },
+   {
+    "text": "Dafür dauert es 24 Sekunden. Für 60 pro Minute brauchst du zwölf Labore."
+   },
+   {
+    "text": "Das Schwierige ist die Linse: vier Diamanten und eine seltsame Materie."
+   },
+   {
+    "text": "Und die seltsame Materie braucht zehn Deuterium. Fang also früh an, welches zu sammeln."
+   }
+  ]
+ },
+ {
+  "id": "weiss",
+  "karte": "Weiß",
+  "saetze": [
+   {
+    "text": "Und dann kommt der letzte Würfel: Weiß."
+   },
+   {
+    "text": "Er besteht aus allen fünf anderen, von jeder Farbe einer."
+   },
+   {
+    "text": "Dazu kommt eine Antimaterie. Und die bekommst du nur mit einer Dyson-Sphäre!"
+   },
+   {
+    "text": "Der Strahlenempfänger macht aus ihrem Licht kritische Photonen, und ein Teilchenbeschleuniger macht daraus Antimaterie."
+   },
+   {
+    "text": "15 Sekunden pro Würfel, also 15 Labore."
+   }
+  ]
+ },
+ {
+  "id": "rechnung",
+  "karte": "Die ganze Rechnung",
+  "saetze": [
+   {
+    "text": "Jetzt siehst du auch den Trick mit den Zahlen."
+   },
+   {
+    "text": "3, 6, 8, 10, 12 und 15 Labore. Das sind zusammen 54."
+   },
+   {
+    "text": "Jede Farbe liefert 60 pro Minute, und Weiß verbraucht genau 60 von jeder."
+   },
+   {
+    "text": "Nichts staut sich, und nichts fehlt."
+   },
+   {
+    "text": "Ist dir das zu groß? Dann nimm von allem die Hälfte, und runde bei Blau und Weiß auf."
+   }
+  ]
+ },
+ {
+  "id": "ziel",
+  "karte": "Das große Ziel",
+  "saetze": [
+   {
+    "text": "Und wofür das Ganze?"
+   },
+   {
+    "text": "Für die letzte Forschung brauchst du 4000 weiße Würfel."
+   },
+   {
+    "text": "Bei einem Würfel pro Sekunde dauert das ungefähr 67 Minuten."
+   },
+   {
+    "text": "Dann hast du das Spiel geschafft!"
+   }
+  ]
+ },
+ {
+  "id": "tipps",
+  "karte": "Drei Tipps",
+  "saetze": [
+   {
+    "text": "Noch drei Tipps, die dir viel Zeit sparen."
+   },
+   {
+    "text": "Erstens: Warte nicht, bis eine Farbe perfekt ist. Fang klein an, und bau später aus."
+   },
+   {
+    "text": "Zweitens: Lass neben jeder Fabrik Platz, denn du baust sie garantiert noch größer."
+   },
+   {
+    "text": "Drittens: Sprüh deine Würfel mit dem Proliferator ein. Am Ende der Kette lohnt sich das am meisten."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "Alles auf einen Blick",
+  "saetze": [
+   {
+    "text": "Hier nochmal alle sechs."
+   },
+   {
+    "text": "Blau aus Eisen und Kupfer, Rot aus Kohle und Öl, Gelb mit Titan."
+   },
+   {
+    "text": "Lila mit Prozessoren, Grün mit seltsamer Materie, und Weiß aus allem zusammen."
+   },
+   {
+    "text": "Bei welcher Farbe hängst du gerade? Schreib es in die Kommentare!"
+   },
+   {
+    "text": "Und wenn dir das geholfen hat, abonnier Fließbandwissen. Bis zum nächsten Mal!"
+   }
+  ]
+ }
+]

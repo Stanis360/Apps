@@ -1,0 +1,67 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "60 blaue Würfel pro Minute, mit nur neun Maschinen!"
+   },
+   {
+    "text": "So geht's in Dyson Sphere Program."
+   }
+  ]
+ },
+ {
+  "id": "teile",
+  "saetze": [
+   {
+    "text": "Wir nehmen den Würfel auseinander: Er braucht eine Magnetspule und eine Leiterplatte."
+   }
+  ]
+ },
+ {
+  "id": "labor",
+  "saetze": [
+   {
+    "text": "Ein Matrixlabor macht 20 Würfel pro Minute."
+   },
+   {
+    "text": "Also stapelst du drei übereinander."
+   }
+  ]
+ },
+ {
+  "id": "montage",
+  "saetze": [
+   {
+    "text": "Für die Spulen reicht eine Montagemaschine, für die Leiterplatten auch."
+   }
+  ]
+ },
+ {
+  "id": "ofen",
+  "saetze": [
+   {
+    "text": "Davor stehen vier Schmelzöfen: einer für Kupfer, einer für Eisen, und zwei für Magnete."
+   }
+  ]
+ },
+ {
+  "id": "falle",
+  "saetze": [
+   {
+    "text": "Achtung: Magnete entstehen direkt aus Eisenerz, nicht aus Eisenbarren!"
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Rein gehen 120 Eisenerz und 60 Kupfererz."
+   },
+   {
+    "text": "Raus kommen 60 blaue Würfel, jede Minute!"
+   }
+  ]
+ }
+]

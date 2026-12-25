@@ -1,0 +1,87 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Fünf verstärkte Eisenplatten pro Minute, aus nur einem einzigen Erzknoten!"
+   },
+   {
+    "text": "Und nichts staut sich."
+   }
+  ]
+ },
+ {
+  "id": "miner",
+  "saetze": [
+   {
+    "text": "Los geht's: Miner auf normales Eisenerz."
+   },
+   {
+    "text": "Das bringt 60 Erz pro Minute."
+   }
+  ]
+ },
+ {
+  "id": "ofen",
+  "saetze": [
+   {
+    "text": "Ein Splitter teilt auf zwei Schmelzöfen auf."
+   },
+   {
+    "text": "Dahinter führst du die Eisenbarren wieder zusammen."
+   }
+  ]
+ },
+ {
+  "id": "linie",
+  "saetze": [
+   {
+    "text": "Jetzt kommt der Trick!"
+   },
+   {
+    "text": "Drei Konstruktoren an eine Linie: Platten, Platten, Stangen."
+   },
+   {
+    "text": "Genau in dieser Reihenfolge!"
+   }
+  ]
+ },
+ {
+  "id": "teilen",
+  "saetze": [
+   {
+    "text": "Denn jeder Splitter halbiert: 30 Eisenbarren, 15, und nochmal 15."
+   },
+   {
+    "text": "Das passt exakt!"
+   }
+  ]
+ },
+ {
+  "id": "schrauben",
+  "saetze": [
+   {
+    "text": "Aus den Stangen machen zwei Konstruktoren Schrauben."
+   }
+  ]
+ },
+ {
+  "id": "fabrikator",
+  "saetze": [
+   {
+    "text": "30 Platten und 60 Schrauben in den Fabrikator, fertig!"
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Acht Maschinen, 48 Megawatt, und überall reicht das einfachste Förderband."
+   },
+   {
+    "text": "Bau's nach!"
+   }
+  ]
+ }
+]

@@ -1,0 +1,75 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Bei dieser Maschine gewinnt nur einer von hundert!"
+   }
+  ]
+ },
+ {
+  "id": "was",
+  "saetze": [
+   {
+    "text": "Der Fraktionator macht aus Wasserstoff Deuterium, aber nur mit einem Prozent Chance."
+   }
+  ]
+ },
+ {
+  "id": "rest",
+  "saetze": [
+   {
+    "text": "Und die anderen 99? Die laufen einfach hinten wieder raus."
+   }
+  ]
+ },
+ {
+  "id": "kreis",
+  "saetze": [
+   {
+    "text": "Darum baust du einen Kreis: Was übrig bleibt, fährt nochmal durch."
+   },
+   {
+    "text": "Und nochmal, und nochmal, bis es klappt."
+   }
+  ]
+ },
+ {
+  "id": "tempo",
+  "saetze": [
+   {
+    "text": "Dabei zählt nur das Tempo: Ein langsames Band bringt knapp vier Deuterium pro Minute, das schnellste 18!"
+   }
+  ]
+ },
+ {
+  "id": "tipp",
+  "saetze": [
+   {
+    "text": "Wichtig: Der Kreis hat Vorfahrt, frischer Wasserstoff füllt nur die Lücken."
+   },
+   {
+    "text": "Sonst staut sich alles."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Und das Deuterium? Das wird später dein Fusionsstrom."
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "saetze": [
+   {
+    "text": "Like und folge Fließbandwissen für mehr."
+   },
+   {
+    "text": "Videos in voller Länge findest du auf unserem YouTube-Kanal."
+   }
+  ]
+ }
+]

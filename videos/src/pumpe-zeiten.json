@@ -1,0 +1,108 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Zwei Pumpen direkt hintereinander, und oben kommt trotzdem kein Wasser an. Warum?",
+    "von": 0.15,
+    "bis": 4.681
+   }
+  ]
+ },
+ {
+  "id": "zehn",
+  "karte": "",
+  "von": 5.081,
+  "saetze": [
+   {
+    "text": "Der Wasserextraktor drückt das Wasser nur zehn Meter hoch. Dann ist Schluss.",
+    "von": 5.081,
+    "bis": 9.065
+   }
+  ]
+ },
+ {
+  "id": "pumpe",
+  "karte": "",
+  "von": 9.465,
+  "saetze": [
+   {
+    "text": "Eine Pumpe Mk.1 schafft 20 Meter, aber gezählt ab der Stelle, wo sie steht!",
+    "von": 9.465,
+    "bis": 14.04
+   }
+  ]
+ },
+ {
+  "id": "falsch",
+  "karte": "",
+  "von": 14.44,
+  "saetze": [
+   {
+    "text": "Zwei Pumpen am selben Fleck schaffen also zusammen auch nur 20.",
+    "von": 14.44,
+    "bis": 18.104
+   }
+  ]
+ },
+ {
+  "id": "richtig",
+  "karte": "",
+  "von": 18.504,
+  "saetze": [
+   {
+    "text": "Besser: Die erste Pumpe auf zehn Meter, dann kommt das Wasser auf 30.",
+    "von": 18.504,
+    "bis": 22.575
+   },
+   {
+    "text": "Dort die zweite, und du bist bei 50!",
+    "von": 22.825,
+    "bis": 24.798
+   }
+  ]
+ },
+ {
+  "id": "quer",
+  "karte": "",
+  "von": 25.198,
+  "saetze": [
+   {
+    "text": "Waagerechte Rohre zählen nicht mit, nur die Höhe.",
+    "von": 25.198,
+    "bis": 27.38
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 27.78,
+  "saetze": [
+   {
+    "text": "Wie hoch ist dein höchster Turm?",
+    "von": 27.78,
+    "bis": 29.009
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "karte": "",
+  "von": 29.409,
+  "saetze": [
+   {
+    "text": "Hat's geholfen? Like und folge Fließbandwissen.",
+    "von": 29.409,
+    "bis": 31.849
+   },
+   {
+    "text": "Lange Videos findest du auf unserem YouTube-Kanal.",
+    "von": 32.099,
+    "bis": 34.571
+   }
+  ]
+ }
+]

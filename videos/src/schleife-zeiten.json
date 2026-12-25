@@ -1,0 +1,101 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Doppelt so viel aus deiner Fabrik, ohne ein einziges Erz mehr!",
+    "von": 0.15,
+    "bis": 3.351
+   }
+  ]
+ },
+ {
+  "id": "ding",
+  "karte": "",
+  "von": 3.751,
+  "saetze": [
+   {
+    "text": "Das geht mit dem Somersloop.",
+    "von": 3.751,
+    "bis": 4.989
+   },
+   {
+    "text": "Diese Schleife liegt überall auf der Karte versteckt.",
+    "von": 5.239,
+    "bis": 7.746
+   }
+  ]
+ },
+ {
+  "id": "mam",
+  "karte": "",
+  "von": 8.146,
+  "saetze": [
+   {
+    "text": "Erforsche damit im MAM den Produktionsverstärker.",
+    "von": 8.146,
+    "bis": 10.676
+   }
+  ]
+ },
+ {
+  "id": "wirkung",
+  "karte": "",
+  "von": 11.076,
+  "saetze": [
+   {
+    "text": "Ein Somersloop im Konstruktor, und er macht aus denselben Zutaten doppelt so viel.",
+    "von": 11.076,
+    "bis": 15.619
+   },
+   {
+    "text": "Der Preis: viermal so viel Strom.",
+    "von": 15.869,
+    "bis": 17.534
+   }
+  ]
+ },
+ {
+  "id": "zahl",
+  "karte": "",
+  "von": 17.934,
+  "saetze": [
+   {
+    "text": "Der Fabrikator braucht zwei, der Manufaktor vier Stück.",
+    "von": 17.934,
+    "bis": 20.68
+   }
+  ]
+ },
+ {
+  "id": "trick",
+  "karte": "",
+  "von": 21.08,
+  "saetze": [
+   {
+    "text": "Jetzt der Trick: Steck sie nicht in die Schrauben, sondern in die letzte Maschine.",
+    "von": 21.08,
+    "bis": 25.27
+   },
+   {
+    "text": "Dann verdoppelt sich das fertige Teil, und damit alles, was vorher drinsteckt!",
+    "von": 25.52,
+    "bis": 29.517
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 29.917,
+  "saetze": [
+   {
+    "text": "Wie viele Somersloops hast du schon gefunden?",
+    "von": 29.917,
+    "bis": 31.878
+   }
+  ]
+ }
+]

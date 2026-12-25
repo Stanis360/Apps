@@ -1,0 +1,70 @@
+[
+ {
+  "id": "haken",
+  "saetze": [
+   {
+    "text": "Ein Band genau durch fünf teilen? Geht nicht, denn ein Splitter hat nur drei Ausgänge."
+   }
+  ]
+ },
+ {
+  "id": "doch",
+  "saetze": [
+   {
+    "text": "Geht doch! Mit einem kleinen Trick."
+   }
+  ]
+ },
+ {
+  "id": "zwei",
+  "saetze": [
+   {
+    "text": "Teil das Band erst durch zwei, und dann jede Hälfte durch drei."
+   },
+   {
+    "text": "Das macht sechs gleiche Bänder. Eins zu viel!"
+   }
+  ]
+ },
+ {
+  "id": "trick",
+  "saetze": [
+   {
+    "text": "Also schickst du das sechste wieder nach vorne zurück."
+   },
+   {
+    "text": "Es wird nochmal verteilt, und übrig bleiben genau fünf."
+   }
+  ]
+ },
+ {
+  "id": "zahl",
+  "saetze": [
+   {
+    "text": "Aber Achtung: Der Rücklauf braucht Platz auf dem ersten Band."
+   },
+   {
+    "text": "Bei Mk.1 gehen vorne nur 50 rein, das sind zehn pro Ausgang."
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "saetze": [
+   {
+    "text": "Und wie teilst du durch sieben? Schreib es in die Kommentare!"
+   }
+  ]
+ },
+ {
+  "id": "abspann",
+  "saetze": [
+   {
+    "text": "Und wenn's geholfen hat: Like und folge Fließbandwissen."
+   },
+   {
+    "text": "Die langen Videos findest du auf unserem YouTube-Kanal."
+   }
+  ]
+ }
+]

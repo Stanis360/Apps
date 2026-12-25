@@ -1,0 +1,106 @@
+[
+ {
+  "id": "haken",
+  "karte": "",
+  "von": 0.15,
+  "saetze": [
+   {
+    "text": "Dein Fabrikator für Rotoren steht ständig still?",
+    "von": 0.15,
+    "bis": 2.372
+   },
+   {
+    "text": "Wir suchen den Täter!",
+    "von": 2.622,
+    "bis": 3.575
+   }
+  ]
+ },
+ {
+  "id": "spur1",
+  "karte": "",
+  "von": 3.975,
+  "saetze": [
+   {
+    "text": "Spur eins, die Eisenstangen: 20 pro Minute. Alles in Ordnung.",
+    "von": 3.975,
+    "bis": 7.976
+   }
+  ]
+ },
+ {
+  "id": "spur2",
+  "karte": "",
+  "von": 8.376,
+  "saetze": [
+   {
+    "text": "Spur zwei, die Schrauben: Davon will er 100 pro Minute!",
+    "von": 8.376,
+    "bis": 11.795
+   }
+  ]
+ },
+ {
+  "id": "taeter",
+  "karte": "",
+  "von": 12.195,
+  "saetze": [
+   {
+    "text": "Aber ein Förderband Mk.1 schafft nur 60. Erwischt!",
+    "von": 12.195,
+    "bis": 15.555
+   },
+   {
+    "text": "Statt 4 Rotoren bekommst du nur 2,4.",
+    "von": 15.805,
+    "bis": 18.295
+   }
+  ]
+ },
+ {
+  "id": "loesung",
+  "karte": "",
+  "von": 18.695,
+  "saetze": [
+   {
+    "text": "Die Lösung: Das Schraubenband wird Mk.2, das trägt 120.",
+    "von": 18.695,
+    "bis": 22.705
+   }
+  ]
+ },
+ {
+  "id": "dahinter",
+  "karte": "",
+  "von": 23.105,
+  "saetze": [
+   {
+    "text": "Dahinter brauchst du drei Konstruktoren, denn einer macht nur 40 Schrauben.",
+    "von": 23.105,
+    "bis": 27.136
+   },
+   {
+    "text": "Dazu drei für Stangen, und zwei Schmelzöfen.",
+    "von": 27.386,
+    "bis": 29.665
+   }
+  ]
+ },
+ {
+  "id": "ende",
+  "karte": "",
+  "von": 30.065,
+  "saetze": [
+   {
+    "text": "Ein normaler Eisenknoten reicht dafür locker.",
+    "von": 30.065,
+    "bis": 32.171
+   },
+   {
+    "text": "Fall gelöst: Vier Rotoren pro Minute!",
+    "von": 32.421,
+    "bis": 34.204
+   }
+  ]
+ }
+]
