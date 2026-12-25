@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS",
+    "NDN",
+    "SNS"
+  ],
+  "key": {
+    "N": {
+      "item": "traumaquarium:pearl_necklace"
+    },
+    "S": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "traumaquarium:heart_shell_4",
+    "count": 1
+  }
+}

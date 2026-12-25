@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DND",
+    "EGE",
+    "DND"
+  ],
+  "key": {
+    "N": {
+      "item": "traumaquarium:pearl_necklace"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "result": {
+    "id": "traumaquarium:heart_shell_3",
+    "count": 1
+  }
+}

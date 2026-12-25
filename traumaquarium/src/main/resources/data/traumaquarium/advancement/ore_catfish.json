@@ -1,0 +1,20 @@
+{
+  "parent": "traumaquarium:first_cross",
+  "display": {
+    "icon": {
+      "id": "traumaquarium:erzwels"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.ore_catfish"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.ore_catfish.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

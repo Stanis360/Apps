@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "traumaquarium:aehrling"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.root"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.root.text"
+    },
+    "background": "traumaquarium:textures/block/dream_sand.png",
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

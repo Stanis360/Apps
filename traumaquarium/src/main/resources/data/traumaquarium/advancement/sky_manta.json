@@ -1,0 +1,20 @@
+{
+  "parent": "traumaquarium:ore_catfish",
+  "display": {
+    "icon": {
+      "id": "traumaquarium:himmelsmanta"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.sky_manta"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.sky_manta.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

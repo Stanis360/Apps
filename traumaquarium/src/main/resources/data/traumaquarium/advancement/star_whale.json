@@ -1,0 +1,20 @@
+{
+  "parent": "traumaquarium:ore_catfish",
+  "display": {
+    "icon": {
+      "id": "traumaquarium:sternenwal"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.star_whale"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.star_whale.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

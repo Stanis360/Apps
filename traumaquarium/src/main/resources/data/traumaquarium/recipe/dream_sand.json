@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SFS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:sand"
+    },
+    "F": {
+      "item": "traumaquarium:dream_food"
+    }
+  },
+  "result": {
+    "id": "traumaquarium:dream_sand",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "traumaquarium:dream_pearl"
+    }
+  },
+  "result": {
+    "id": "traumaquarium:pearl_necklace",
+    "count": 1
+  }
+}

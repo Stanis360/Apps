@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "traumaquarium:item/pearl_necklace"
+  }
+}
