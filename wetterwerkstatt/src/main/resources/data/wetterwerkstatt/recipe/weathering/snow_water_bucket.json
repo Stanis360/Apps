@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:water_bucket"
+  },
+  "weather": "snow",
+  "result": {
+    "id": "minecraft:powder_snow_bucket",
+    "count": 1
+  },
+  "ticks": 300
+}

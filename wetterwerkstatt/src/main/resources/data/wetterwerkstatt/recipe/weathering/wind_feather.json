@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:feather"
+  },
+  "weather": "wind",
+  "result": {
+    "id": "minecraft:phantom_membrane",
+    "count": 1
+  },
+  "ticks": 1200
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CBC",
+    "BEB",
+    "CBC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/gold"
+    },
+    "B": {
+      "item": "wetterwerkstatt:bottle_rain"
+    },
+    "E": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "result": {
+    "id": "wetterwerkstatt:saving_upgrade",
+    "count": 1
+  }
+}

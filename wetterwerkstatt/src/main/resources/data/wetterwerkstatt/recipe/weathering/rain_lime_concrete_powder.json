@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:lime_concrete_powder"
+  },
+  "weather": "rain",
+  "result": {
+    "id": "minecraft:lime_concrete",
+    "count": 1
+  },
+  "ticks": 40
+}

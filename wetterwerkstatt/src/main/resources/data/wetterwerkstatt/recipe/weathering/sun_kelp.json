@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:kelp"
+  },
+  "weather": "sun",
+  "result": {
+    "id": "minecraft:dried_kelp",
+    "count": 1
+  },
+  "ticks": 100
+}

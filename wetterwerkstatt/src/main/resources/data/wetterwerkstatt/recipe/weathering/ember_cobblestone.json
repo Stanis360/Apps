@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:cobblestone"
+  },
+  "weather": "ember",
+  "result": {
+    "id": "minecraft:magma_block",
+    "count": 1
+  },
+  "ticks": 200
+}

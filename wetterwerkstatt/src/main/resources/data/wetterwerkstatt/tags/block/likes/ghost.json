@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:spawner",
+    {
+      "id": "schwarzesloch:hole",
+      "required": false
+    }
+  ]
+}

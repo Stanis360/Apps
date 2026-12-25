@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:ink_sac"
+  },
+  "weather": "fog",
+  "result": {
+    "id": "minecraft:glow_ink_sac",
+    "count": 1
+  },
+  "ticks": 200
+}

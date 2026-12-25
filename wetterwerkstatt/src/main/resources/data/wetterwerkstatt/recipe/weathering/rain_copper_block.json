@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:copper_block"
+  },
+  "weather": "rain",
+  "result": {
+    "id": "minecraft:exposed_copper",
+    "count": 1
+  },
+  "ticks": 200
+}

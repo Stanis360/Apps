@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:bottle_meteor"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.meteor"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.meteor.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:master"
+}

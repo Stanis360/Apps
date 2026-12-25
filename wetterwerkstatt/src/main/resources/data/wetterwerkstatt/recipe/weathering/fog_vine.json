@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:vine"
+  },
+  "weather": "fog",
+  "result": {
+    "id": "minecraft:glow_lichen",
+    "count": 1
+  },
+  "ticks": 200
+}

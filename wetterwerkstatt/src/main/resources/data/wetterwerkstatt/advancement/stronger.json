@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:bottle_thunder"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.stronger"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.stronger.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:mixed_bottle"
+}

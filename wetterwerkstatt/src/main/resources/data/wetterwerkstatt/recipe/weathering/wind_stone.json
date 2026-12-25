@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "weather": "wind",
+  "result": {
+    "id": "minecraft:cobblestone",
+    "count": 1
+  },
+  "ticks": 100
+}

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:bottle_sun"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.first_bottle"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.first_bottle.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:root"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:magma_block"
+  },
+  "weather": "snow",
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 1
+  },
+  "ticks": 300
+}

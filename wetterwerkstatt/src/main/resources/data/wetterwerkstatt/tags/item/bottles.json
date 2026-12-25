@@ -1,0 +1,19 @@
+{
+  "values": [
+    "wetterwerkstatt:bottle_sun",
+    "wetterwerkstatt:bottle_rain",
+    "wetterwerkstatt:bottle_wind",
+    "wetterwerkstatt:bottle_snow",
+    "wetterwerkstatt:bottle_fog",
+    "wetterwerkstatt:bottle_thunder",
+    "wetterwerkstatt:bottle_rainbow",
+    "wetterwerkstatt:bottle_monsoon",
+    "wetterwerkstatt:bottle_blizzard",
+    "wetterwerkstatt:bottle_aurora",
+    "wetterwerkstatt:bottle_ghost",
+    "wetterwerkstatt:bottle_ember",
+    "wetterwerkstatt:bottle_gold",
+    "wetterwerkstatt:bottle_meteor",
+    "wetterwerkstatt:bottle_solar"
+  ]
+}

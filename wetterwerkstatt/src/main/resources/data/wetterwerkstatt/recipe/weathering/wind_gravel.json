@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:gravel"
+  },
+  "weather": "wind",
+  "result": {
+    "id": "minecraft:sand",
+    "count": 1
+  },
+  "ticks": 100
+}

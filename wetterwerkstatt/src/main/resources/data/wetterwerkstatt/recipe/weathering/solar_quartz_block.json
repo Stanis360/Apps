@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:quartz_block"
+  },
+  "weather": "solar",
+  "result": {
+    "id": "minecraft:glowstone",
+    "count": 1
+  },
+  "ticks": 200
+}

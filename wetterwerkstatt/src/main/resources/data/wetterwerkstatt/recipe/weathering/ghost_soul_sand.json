@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:soul_sand"
+  },
+  "weather": "ghost",
+  "result": {
+    "id": "minecraft:soul_lantern",
+    "count": 1
+  },
+  "ticks": 200
+}

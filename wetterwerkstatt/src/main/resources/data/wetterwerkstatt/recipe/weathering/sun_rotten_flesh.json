@@ -1,0 +1,12 @@
+{
+  "type": "wetterwerkstatt:weathering",
+  "ingredient": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "weather": "sun",
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  },
+  "ticks": 300
+}

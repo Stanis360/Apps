@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "zeitriss:anchor",
+      "required": false
+    },
+    {
+      "id": "albtraumfaenger:catcher",
+      "required": false
+    },
+    {
+      "id": "spiegelinsel:mirror",
+      "required": false
+    }
+  ]
+}

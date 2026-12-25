@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "weltenbaum:root_heart",
+      "required": false
+    },
+    {
+      "id": "leviathan:crane",
+      "required": false
+    },
+    {
+      "id": "leviathan:dock",
+      "required": false
+    },
+    {
+      "id": "leviathan:nest",
+      "required": false
+    },
+    {
+      "id": "leviathan:harpoon_tower_mk1",
+      "required": false
+    },
+    {
+      "id": "leviathan:harpoon_tower_mk2",
+      "required": false
+    },
+    {
+      "id": "leviathan:harpoon_tower_mk3",
+      "required": false
+    },
+    {
+      "id": "leviathan:harpoon_tower_mk4",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:almanac"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.all_weathers"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.all_weathers.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "sun": {
+      "trigger": "minecraft:impossible"
+    },
+    "rain": {
+      "trigger": "minecraft:impossible"
+    },
+    "wind": {
+      "trigger": "minecraft:impossible"
+    },
+    "snow": {
+      "trigger": "minecraft:impossible"
+    },
+    "fog": {
+      "trigger": "minecraft:impossible"
+    },
+    "thunder": {
+      "trigger": "minecraft:impossible"
+    },
+    "rainbow": {
+      "trigger": "minecraft:impossible"
+    },
+    "monsoon": {
+      "trigger": "minecraft:impossible"
+    },
+    "blizzard": {
+      "trigger": "minecraft:impossible"
+    },
+    "aurora": {
+      "trigger": "minecraft:impossible"
+    },
+    "ghost": {
+      "trigger": "minecraft:impossible"
+    },
+    "ember": {
+      "trigger": "minecraft:impossible"
+    },
+    "gold": {
+      "trigger": "minecraft:impossible"
+    },
+    "meteor": {
+      "trigger": "minecraft:impossible"
+    },
+    "solar": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:master"
+}

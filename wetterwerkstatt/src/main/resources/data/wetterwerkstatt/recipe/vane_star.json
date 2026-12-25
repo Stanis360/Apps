@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ANA",
+    "DVD",
+    "ADA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "V": {
+      "item": "wetterwerkstatt:vane_diamond"
+    }
+  },
+  "result": {
+    "id": "wetterwerkstatt:vane_star",
+    "count": 1
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "values": [
+    {
+      "id": "miniplanet:anchor",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk1",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk2",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk3",
+      "required": false
+    },
+    {
+      "id": "miniplanet:laser_mk4",
+      "required": false
+    },
+    {
+      "id": "mekanism:enrichment_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:crusher",
+      "required": false
+    },
+    {
+      "id": "mekanism:osmium_compressor",
+      "required": false
+    },
+    {
+      "id": "mekanism:combiner",
+      "required": false
+    },
+    {
+      "id": "mekanism:metallurgic_infuser",
+      "required": false
+    },
+    {
+      "id": "mekanism:precision_sawmill",
+      "required": false
+    },
+    {
+      "id": "mekanism:purification_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_injection_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:electrolytic_separator",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_oxidizer",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_infuser",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_crystallizer",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_dissolution_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:chemical_washer",
+      "required": false
+    },
+    {
+      "id": "mekanism:pressurized_reaction_chamber",
+      "required": false
+    },
+    {
+      "id": "mekanism:isotopic_centrifuge",
+      "required": false
+    },
+    {
+      "id": "mekanism:antiprotonic_nucleosynthesizer",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_enriching_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_crushing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_compressing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_combining_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_purifying_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_injecting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_infusing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:basic_sawing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_enriching_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_crushing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_compressing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_combining_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_purifying_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_injecting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_infusing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:advanced_sawing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_enriching_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_crushing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_compressing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_combining_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_purifying_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_injecting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_infusing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:elite_sawing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_enriching_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_crushing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_compressing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_combining_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_purifying_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_injecting_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_infusing_factory",
+      "required": false
+    },
+    {
+      "id": "mekanism:ultimate_sawing_factory",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:dissolution_chamber",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:material_stonework_factory",
+      "required": false
+    },
+    {
+      "id": "industrialforegoing:latex_processing_unit",
+      "required": false
+    }
+  ]
+}

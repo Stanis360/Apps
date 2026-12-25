@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "wetterwerkstatt:bottle_solar"
+    },
+    "title": {
+      "translate": "advancements.wetterwerkstatt.all_masters"
+    },
+    "description": {
+      "translate": "advancements.wetterwerkstatt.all_masters.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "gold": {
+      "trigger": "minecraft:impossible"
+    },
+    "meteor": {
+      "trigger": "minecraft:impossible"
+    },
+    "solar": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "wetterwerkstatt:master"
+}

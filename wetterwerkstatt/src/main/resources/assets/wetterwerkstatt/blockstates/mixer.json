@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "wetterwerkstatt:block/mixer"
+    }
+  }
+}
