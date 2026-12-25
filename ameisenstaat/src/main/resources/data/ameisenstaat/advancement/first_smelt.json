@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:first_chamber",
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.first_smelt"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.first_smelt.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

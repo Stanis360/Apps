@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:first_smelt",
+  "display": {
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.first_craft"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.first_craft.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:daughter",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.empress"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.empress.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:first_queen",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_shovel"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.first_chamber"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.first_chamber.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

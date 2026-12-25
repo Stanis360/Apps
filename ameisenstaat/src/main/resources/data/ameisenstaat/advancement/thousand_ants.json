@@ -1,0 +1,20 @@
+{
+  "parent": "ameisenstaat:hundred_ants",
+  "display": {
+    "icon": {
+      "id": "minecraft:turtle_egg"
+    },
+    "title": {
+      "translate": "advancement.ameisenstaat.thousand_ants"
+    },
+    "description": {
+      "translate": "advancement.ameisenstaat.thousand_ants.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
