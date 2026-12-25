@@ -99,7 +99,7 @@ ServerEvents.tags('item', event => {
 
 // Der Spiegelkern bringt seine eigenen Tempo-Upgrades mit.
 ServerEvents.tags('block', event => {
-  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@albtraumfaenger', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht', '@beutegolem'])
+  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@albtraumfaenger', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht', '@beutegolem', '@wetterwerkstatt', '@traumaquarium', '@ameisenstaat'])
   // Dieselbe Sperre gilt für die Zeit in der Flasche und den Zeitstab von Just Dire Things.
   event.add('tiab:un_acceleratable', '#sternweber:not_accelerated')
   event.add('justdirethings:tick_speed_deny', '#sternweber:not_accelerated')

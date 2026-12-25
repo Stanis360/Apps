@@ -1,0 +1,688 @@
+{
+	autofocus_id: "0B3987A709D154AF"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "traumaquarium"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "traumaquarium:reef_heart"
+	}
+	id: "37D4C28CCF1BD1E5"
+	order_index: 16
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0B3987A709D154AF"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7560FE7304223263"
+					item: {
+						count: 1
+						id: "traumaquarium:reef_heart"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4E70DB8B17921001"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "406357CF9C8CE5D3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"0932484D6E9944ED"
+				"3403D37ECB57ADD9"
+			]
+		}
+		{
+			id: "7544682522882245"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "01BED2779F02D8C3"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_food"
+					}
+					type: "item"
+				}
+				{
+					id: "698D07F85E5EF58F"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_jar"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "763E126EEFE245D7"
+					item: {
+						count: 1
+						id: "minecraft:wheat_seeds"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4B0079D474605C2D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"0B3987A709D154AF"
+			]
+			optional: true
+		}
+		{
+			id: "71F6BD73F80CDB0B"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:root"
+					criterion: ""
+					id: "0A4A283B1F150425"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2FE098E43CDD7975"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_food"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "7462BBABCDA28E61"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"0B3987A709D154AF"
+				"7544682522882245"
+			]
+			icon: {
+				id: "traumaquarium:aehrling"
+			}
+		}
+		{
+			id: "2E5BBC0AF92E4D0D"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6ED4E7EFE9054EFD"
+					item: {
+						count: 1
+						id: "traumaquarium:aehrling"
+					}
+					type: "item"
+				}
+				{
+					id: "0F56FFC4A2DC1573"
+					item: {
+						count: 1
+						id: "traumaquarium:kieselbeisser"
+					}
+					type: "item"
+				}
+				{
+					id: "62B1D77DEAF6603F"
+					item: {
+						count: 1
+						id: "traumaquarium:laternenfisch"
+					}
+					type: "item"
+				}
+				{
+					id: "593F278CC4AE28A7"
+					item: {
+						count: 1
+						id: "traumaquarium:federflosser"
+					}
+					type: "item"
+				}
+				{
+					id: "3D1FA02D9D288175"
+					item: {
+						count: 1
+						id: "traumaquarium:wunschkarpfen"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3D7BC606938E4B85"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_jar"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "43E5B554AD3ADBB1"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"71F6BD73F80CDB0B"
+			]
+			optional: true
+		}
+		{
+			id: "7FDAF3092EF56693"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "491DA908C5041787"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_coral_yellow"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "259647288DD30D2B"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_sand"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "27B0FEB4524117A1"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"71F6BD73F80CDB0B"
+			]
+			optional: true
+		}
+		{
+			id: "088EE1D93BEF5BC3"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:all_corals"
+					criterion: ""
+					id: "5BD65370E2ACD299"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "79304DFE1C430157"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "37C7C5B489602431"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"7FDAF3092EF56693"
+			]
+			icon: {
+				id: "traumaquarium:dream_coral_pink"
+			}
+			optional: true
+		}
+		{
+			id: "291A4FE2004623D5"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:first_cross"
+					criterion: ""
+					id: "11D9CB2B9643D107"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "157D94C47FB46A4F"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_food"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "1BFB677F3F31303F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"71F6BD73F80CDB0B"
+			]
+			icon: {
+				id: "traumaquarium:lapisbarsch"
+			}
+		}
+		{
+			id: "55A8ADD768099B91"
+			shape: "diamond"
+			size: 1.25d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:perfect_fish"
+					criterion: ""
+					id: "403CF5E093A14DBF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "14C4229B3EC5988B"
+					item: {
+						count: 1
+						id: "traumaquarium:dream_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "44B146888F33102F"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"291A4FE2004623D5"
+			]
+			icon: {
+				id: "traumaquarium:wunschkarpfen"
+			}
+			optional: true
+		}
+		{
+			id: "04754ED655CC16F9"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3899CD1D7DD7C6B7"
+					item: {
+						count: 1
+						id: "traumaquarium:heart_shell_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5835B2D3A389E529"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "053F1DB99D7E4579"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"291A4FE2004623D5"
+			]
+		}
+		{
+			id: "577FFAD6199EEC89"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6180EB6AA8306981"
+					item: {
+						count: 1
+						id: "traumaquarium:heart_shell_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2FE524ACD006F3E1"
+					item: {
+						count: 1
+						id: "traumaquarium:reef_glass"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "68AE7675A905E639"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"04754ED655CC16F9"
+				"7BAA88D576E93C5D"
+			]
+		}
+		{
+			id: "5F5E1C0311182B5D"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:ore_catfish"
+					criterion: ""
+					id: "1227E715CCF40481"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "14D23257C1B783A3"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "088E6953D666C7DD"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"04754ED655CC16F9"
+			]
+			icon: {
+				id: "traumaquarium:erzwels"
+			}
+			optional: true
+		}
+		{
+			id: "071216898867AB1F"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "409CCC1680B1B735"
+					item: {
+						count: 1
+						id: "traumaquarium:zitterrochen"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2CD6722D5399460B"
+					item: {
+						count: 1
+						id: "minecraft:redstone_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "24059A38627317CF"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"04754ED655CC16F9"
+			]
+			optional: true
+		}
+		{
+			id: "5EF1746D94D00359"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "34A3F16C45077527"
+					item: {
+						count: 1
+						id: "traumaquarium:heart_shell_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5381E3578B7124DD"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "300853F009AFEF11"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"577FFAD6199EEC89"
+				"3A97F325EF1A5E47"
+			]
+		}
+		{
+			id: "7786B036D37DA0A7"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:sky_manta"
+					criterion: ""
+					id: "2DF0765F250FE92D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "691054371FDD8DB5"
+					item: {
+						count: 1
+						id: "traumaquarium:pearl_necklace"
+					}
+					type: "item"
+				}
+				{
+					id: "6C1245CCF1EBAAED"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"5EF1746D94D00359"
+			]
+			icon: {
+				id: "traumaquarium:himmelsmanta"
+			}
+			optional: true
+		}
+		{
+			id: "55D28E7A659ABDED"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:great_reef"
+					criterion: ""
+					id: "061283A0A6FE0BC3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5D4D2EDC9D861E8D"
+					item: {
+						count: 1
+						id: "traumaquarium:reef_glass"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "3CABAF8FBB1B28CB"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"5EF1746D94D00359"
+				"4CE2287965E612AB"
+			]
+			icon: {
+				id: "traumaquarium:heart_shell_5"
+			}
+		}
+		{
+			id: "5D757C257C3CE467"
+			shape: "circle"
+			size: 1.0d
+			x: 14.0d
+			y: -1.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:star_whale"
+					criterion: ""
+					id: "2E9034A849F5DFB3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7A1057FC7772A463"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "3B0B4393A94B853D"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"55D28E7A659ABDED"
+			]
+			icon: {
+				id: "traumaquarium:sternenwal"
+			}
+			optional: true
+		}
+		{
+			id: "3034ECF71F80BFC9"
+			shape: "diamond"
+			size: 1.25d
+			x: 14.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "traumaquarium:full_book"
+					criterion: ""
+					id: "2983CBD781A19A87"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3083F123BF76A457"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "3583CF77A148BF41"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"55D28E7A659ABDED"
+			]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+		}
+	]
+}

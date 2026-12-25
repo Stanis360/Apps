@@ -41,6 +41,9 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Sturmzucht | Strom-Weg: Züchte ein Gewitter und fang seine Blitze | 16 |
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |
 | Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
+| Wetter in Flaschen | freiwillig: Wetter fangen, mischen und freilassen, damit Felder und Maschinen schneller laufen | 22 |
+| Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
+| Träume hinter Glas | freiwillig: Fische züchten, die der ganzen Insel Boni geben | 17 |
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
@@ -85,6 +88,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Lichtanzeige** (Lighty): **F8** färbt den Boden ein. Grün ist hell genug, Orange nur am Tag sicher, auf Rot können jederzeit Monster entstehen. **F7** öffnet das Menü dazu.
 - **Werkbank am Stock** (Crafting on a stick): Werkbank und Stock, dann Rechtsklick oder Taste **I**. Das gibt es auch mit Amboss, Steinsäge, Schleifstein und mehr.
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
+- **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.

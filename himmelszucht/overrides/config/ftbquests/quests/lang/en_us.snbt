@@ -23,6 +23,10 @@
 		"From the first tree to the first diamond"
 	]
 	"chapter.273614A337D42AA9.title": "Chapter 1: Alone in the Void"
+	"chapter.2B370D49EBA48C1D.chapter_subtitle": [
+		"A colony behind glass takes work off your hands, all optional"
+	]
+	"chapter.2B370D49EBA48C1D.title": "Many Little Helpers"
 	"chapter.2B4C8F1E4335B917.chapter_subtitle": [
 		"Catch, explore and keep foreign islands, all optional"
 	]
@@ -39,10 +43,18 @@
 		"Comfort, kitchen and decoration, all optional"
 	]
 	"chapter.2F79AD730CB3E28D.title": "A Nicer Home in the Void"
+	"chapter.37D4C28CCF1BD1E5.chapter_subtitle": [
+		"Every fish in the tank helps your island, all optional"
+	]
+	"chapter.37D4C28CCF1BD1E5.title": "Dreams Behind Glass"
 	"chapter.3D08428856EAD911.chapter_subtitle": [
 		"Let a mountain grow and catch what it spits out"
 	]
 	"chapter.3D08428856EAD911.title": "Volcano Breeding"
+	"chapter.45D9AB7CE7393DF5.chapter_subtitle": [
+		"Bottle up the sky and mix it anew, all optional"
+	]
+	"chapter.45D9AB7CE7393DF5.title": "Weather in Bottles"
 	"chapter.47F762D827D4109F.chapter_subtitle": [
 		"Raise a thunderstorm and catch its lightning"
 	]
@@ -135,6 +147,11 @@
 		"This also works by day, and then no time passes."
 	]
 	"quest.01ECFCCE7D2E0579.title": "Sleep Well"
+	"quest.020F5F540DA71745.quest_desc": [
+		"Put something into the &bWeathering Tray&r and place it in the right weather. Concrete powder turns to concrete in Rain, sand to glass in a Thunderstorm."
+		"By day the real sun is enough: it turns rotten flesh into leather."
+	]
+	"quest.020F5F540DA71745.title": "Weathered"
 	"quest.021EEE1F9AEF8D9B.quest_desc": [
 		"With a power plant the people work four times as fast. A Flux Point on the dome is all the connection it needs."
 		""
@@ -172,6 +189,10 @@
 		"&6Only turns green after:&r “Hot Goods” and “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.0305BE1E03B04EA1.title": "All the Way to the End"
+	"quest.036149BB6DE4F3ED.quest_desc": [
+		"Place the catcher above &bwater&r or a filled cauldron. Under Rain, crops and saplings grow at least twice as fast."
+	]
+	"quest.036149BB6DE4F3ED.title": "Watering from Above"
 	"quest.038971045B40642B.quest_desc": [
 		"Click the nightmare and strike back the shadows it throws. Every hit counts the same, even with an empty hand."
 		"Once it is exhausted, a left-click dissolves it into Dream Shards. A right-click tames it."
@@ -215,6 +236,11 @@
 		"&6Only turns green after:&r “Ember Shards” and “Power Without Cables” (Chapter 2: Power and Steel)."
 	]
 	"quest.04277F37989FD7DD.title": "Ember Heart: Cinder Cone"
+	"quest.04754ED655CC16F9.quest_desc": [
+		"Four Dream Pearls, four gold ingots and a lapis block. Click the Reef Heart with it and it holds ten spaces instead of six."
+		"Then choose the next size in the menu and have the tank built again."
+	]
+	"quest.04754ED655CC16F9.title": "More Room in the Water"
 	"quest.04D5C5D2FE2F849D.quest_desc": [
 		"Six colors run together in the heart. Hardly anyone has seen this much."
 	]
@@ -278,6 +304,11 @@
 		"Place it at the edge of the island, facing outward. Its arm has to hang over the &bvoid&r."
 	]
 	"quest.062AF718DE3AFB0F.title": "A Hook Into the Void"
+	"quest.06467BACB9444535.quest_desc": [
+		"Click the wall, then a piece of earth next to the queen on the left, and choose a chamber on the right."
+		"Good for the start: &bFungus&r as food, &bBrood&r for more ants and then &bSmelting&r."
+	]
+	"quest.06467BACB9444535.title": "First Crumbs"
 	"quest.0670D8CE24A5299F.quest_desc": [
 		"Zombies come at night. Their rotten flesh turns into leather in a &bsmoker&r or over a &bcampfire&r."
 	]
@@ -292,6 +323,10 @@
 		"Two accelerators always make the next larger one. That way a whole computer fits into a few blocks."
 	]
 	"quest.06B506F15B14D83F.title": "Computing at Full Speed"
+	"quest.071216898867AB1F.quest_desc": [
+		"Heart Jelly and Lapis Perch, both of quality 3. It does the same for your power path."
+	]
+	"quest.071216898867AB1F.title": "It Tingles"
 	"quest.07BB049FC4B57287.quest_desc": [
 		"The Blank Rune becomes seven others, for haste, luck or protection, for example."
 		"The first slot is free right away, more come at levels 10, 25 and 50."
@@ -308,6 +343,10 @@
 		"25% more ore per catch, and eight of them fit into the crane."
 	]
 	"quest.086B9B12E4AAF6A7.title": "Barbs"
+	"quest.088EE1D93BEF5BC3.quest_desc": [
+		"All five colours in one tank. Each fish tells you which colour it likes."
+	]
+	"quest.088EE1D93BEF5BC3.title": "Colourful Garden"
 	"quest.08D225781C53B71D.quest_desc": [
 		"Both only exist after the big bang at the end of your resource path. One ingot of each is enough for the alloy."
 	]
@@ -397,6 +436,13 @@
 		"256,000 items onto a single point, with a 256k component in the condenser. Or 64 Matter Balls in the Reaction Chamber."
 	]
 	"quest.0B358CB0E38F8711.title": "Singularity"
+	"quest.0B3987A709D154AF.quest_desc": [
+		"Five copper ingots, two glass, a gold ingot and a water bucket."
+		"It needs 5 x 5 blocks of space and three blocks of height. Have 73 glass ready, click the heart and then &bBuild tank&r."
+		""
+		"&6Only turns green after:&r “Nice and Shiny” (Chapter 1: Alone in the Void) and “Clear View” (Chapter 1: Alone in the Void)."
+	]
+	"quest.0B3987A709D154AF.title": "A Heart Under Water"
 	"quest.0B4826037E06DF83.quest_desc": [
 		"A storage in the network covers breaks, for example when the kettle runs out of water."
 	]
@@ -450,6 +496,11 @@
 		"Only the last tier of your resource path brings it forth, and even then only rarely."
 	]
 	"quest.0DF45A37E7DA48B1.title": "Allthemodium"
+	"quest.0E17398EF7B7F477.quest_desc": [
+		"The &bWeather Cannon&r fires nine bottles one after another, with &bRepeat: on&r always as soon as a weather ends."
+		"Refill the bottles with pipes and you always have the weather you need."
+	]
+	"quest.0E17398EF7B7F477.title": "Weather with a Bang"
 	"quest.0E1E48CAA55F468F.quest_desc": [
 		"Hang the screen on the wall and click it with the other panels to make it grow."
 		"It shows all the machines from our own mods: green is running, yellow is running low, red has stopped."
@@ -641,6 +692,14 @@
 		"Defeat a nightmare made of three fears at depth 100. After that you will sleep like a log."
 	]
 	"quest.153D3691AD77CBE3.title": "At the Bottom of the Night"
+	"quest.1585507116EF49D9.quest_desc": [
+		"To the ants, an &bME Interface&r on the glass is a chest with the whole network inside. Set it to &bBoth&r in the menu."
+		"A &bPattern Provider&r on the glass has them craft and smelt jobs from the network."
+		""
+		"&6Only turns green after:&r “Every Chest in Its Place” and “Your First ME Network” (Chapter 3: The Little City)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy ants work for the ME network&r."
+	]
+	"quest.1585507116EF49D9.title": "The Network Is Crawling"
 	"quest.159AB7372EDDAB0D.quest_desc": [
 		"Elsewhere you would have to defeat the Wilden Chimera for this. Here horn, spike and wing grow on the World Tree."
 		""
@@ -651,6 +710,12 @@
 		"The Dock's menu has a button called &bRide&r. Nothing more needs to be said about it."
 	]
 	"quest.15B8DEC2B1647CC3.title": "Whale Riding"
+	"quest.15D082DA1B56A3AB.quest_desc": [
+		"Four diamonds around the golden vane, and the catcher is four times as fast as without one."
+		""
+		"&6Only turns green after:&r “The Wind Is Turning” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+	]
+	"quest.15D082DA1B56A3AB.title": "Four at a Stroke"
 	"quest.163732675499C8ED.quest_desc": [
 		"The experience collects in the socket. Every click on XP gives you up to ten levels."
 		""
@@ -718,6 +783,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA leviathan from the Primal Deep is at my dock&r."
 	]
 	"quest.176DCA4B5CB16339.title": "A Giant for a Pet"
+	"quest.177D69EF5D59E5B5.quest_desc": [
+		"Click the nest with &bsugar&r. After a few seconds a queen moves in and brings four ants along."
+	]
+	"quest.177D69EF5D59E5B5.title": "Long Live the Queen"
 	"quest.17B582834DB1E3C7.quest_desc": [
 		"Several lasers share the planet between them. Make sure the food can keep up."
 	]
@@ -766,6 +835,12 @@
 		"The shards come from Hunger and Silence. You wake those with rotten flesh and white wool."
 	]
 	"quest.19761906D85C68E5.title": "Hold Me Tight"
+	"quest.197B42B56C9CBC35.quest_desc": [
+		"With &bblaze powder&r or magma cream you lure a fire ant. Under her rule the colony smelts 50% faster."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bFire ants smelt for me&r."
+	]
+	"quest.197B42B56C9CBC35.title": "Running Hot"
 	"quest.198727BDB9603AF3.quest_desc": [
 		"The rift gets bigger and yields twice as much. &bDiamond, osmium and uranium&r now lie in its depths."
 		""
@@ -773,6 +848,11 @@
 		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.198727BDB9603AF3.title": "The Stone Frame"
+	"quest.19DAB69D549994B7.quest_desc": [
+		"During a Meteor Shower, ore falls from the sky every few seconds. Nothing gets broken."
+		"If a Weathering Tray stands in the open, it all lands in there, and a pipe takes it to your storage."
+	]
+	"quest.19DAB69D549994B7.title": "Make a Wish"
 	"quest.19EED401216D2003.quest_desc": [
 		"Faster, more shimmer, less power. With a Flux Networks Point on the core everything runs four times as fast."
 	]
@@ -788,6 +868,10 @@
 		"A whole stack of diamonds, and you didn't mine a single one of them yourself."
 	]
 	"quest.1A3DE265E2221471.title": "Lots of Ore, Little Work"
+	"quest.1AD0ADA4D35F220F.quest_desc": [
+		"Two bottles of strength II and a whole glowstone block. That is &bstrength III&r, there is no more."
+	]
+	"quest.1AD0ADA4D35F220F.title": "Full Force"
 	"quest.1AD7C318B1A0A7D3.quest_desc": [
 		"There is some under the pond, the rest comes from your resource path."
 	]
@@ -834,6 +918,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSet off two supernovas&r."
 	]
 	"quest.1C539B38E443805F.title": "Once More"
+	"quest.1C93DE2945216563.quest_desc": [
+		"Click the catcher with the golden vane and it catches twice as fast."
+		"Release the matching weather above it and it gets four times faster again."
+	]
+	"quest.1C93DE2945216563.title": "The Wind Is Turning"
 	"quest.1CF3BD28C312E333.quest_desc": [
 		"Below you the island, above you nothing but stars. From up here they look close, almost like something you could light yourself."
 	]
@@ -975,6 +1064,14 @@
 		"One places blocks, one breaks them. The breaker also collects the cobblestone from the water and lava machine for you."
 	]
 	"quest.22B1500891E4A13D.title": "Placing and Breaking"
+	"quest.22F138603F631A51.quest_desc": [
+		"Planks, glass and dirt, an ant colony needs nothing more. Certainly no power."
+		"Place the nest and put Ant Glass next to it, above and below, all with the same side facing forward."
+		"At the start at most &b12 tiles&r belong to it, and the nest counts too."
+		""
+		"&6Only turns green after:&r “Clear View” (Chapter 1: Alone in the Void)."
+	]
+	"quest.22F138603F631A51.title": "A House for Many"
 	"quest.22F595CB9BAA2141.quest_desc": [
 		"Click the loom with it and you can take your constellations anywhere. Sneak and scroll to change the spell."
 	]
@@ -1046,6 +1143,10 @@
 		"Chests and barrels from Sophisticated Storage can be upgraded later without emptying them."
 	]
 	"quest.25155F7EECE4E0AB.title": "Big Barrels"
+	"quest.2537EF65485CCC4D.quest_desc": [
+		"A campfire or moss block under the catcher brings Fog. No monsters appear in it, and the others do not notice you."
+	]
+	"quest.2537EF65485CCC4D.title": "Nobody Sees You"
 	"quest.257F1B990C017823.quest_desc": [
 		"The last tier of your power source once more, four lightning rods and four dense energy cells."
 	]
@@ -1126,6 +1227,10 @@
 		"Your first chain already reaches that far. The &bCopperhump&r carries copper and gold, the &bRedbell&r carries redstone."
 	]
 	"quest.27481D83F2075805.title": "The Deep Sky"
+	"quest.27C01598EF36977D.quest_desc": [
+		"Four of each kind fit into the cannon. Fully upgraded, the weather reaches 72 blocks and lasts 18 minutes."
+	]
+	"quest.27C01598EF36977D.title": "Farther, Longer, Thriftier"
 	"quest.27DC715388D67A83.quest_desc": [
 		"Defeat a nightmare at depth 50 or below. Three Teddy Bears won't hurt."
 	]
@@ -1153,6 +1258,11 @@
 		"Reach the solar system with Mini Planet and Volcano Breeding."
 	]
 	"quest.288FC51CCCECB4CD.title": "Mini Planet + Volcano Breeding"
+	"quest.291A4FE2004623D5.quest_desc": [
+		"In the &bBreeding&r tab two equal fish get better and better, and two different ones sometimes make a new species."
+		"Pebble Biter and Wishing Carp of quality 2, for example. The &bBook&r in the menu shows every pair."
+	]
+	"quest.291A4FE2004623D5.title": "Love Under Water"
 	"quest.29407FF0D11E3C47.quest_desc": [
 		"The last tower gets three times as much as the one before and shoots faster. It needs a good deal of power for that."
 	]
@@ -1257,6 +1367,12 @@
 		"A million FE per tick, and all of it from music."
 	]
 	"quest.2D76515A0E7DDFE1.title": "Earworm"
+	"quest.2DABBA39018D4F6D.quest_desc": [
+		"A smelting chamber costs 16 cobblestone and needs no fuel. It works fastest at the very bottom of the wall."
+		"Put a chest against the glass and raw ore inside. The ingots end up in the same chest."
+		"By itself it only smelts ores. Set sand or food in the menu."
+	]
+	"quest.2DABBA39018D4F6D.title": "Who Needs Furnaces?"
 	"quest.2DC79C8324FEF997.quest_desc": [
 		"Four Ember Hearts, four polished blackstone and the old body. With it the golem gets deep into the Nether Fortress."
 	]
@@ -1282,10 +1398,20 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried it out&r."
 	]
 	"quest.2E4B86475DAB4F17.title": "Water Against Heat"
+	"quest.2E56D14325964CBD.quest_desc": [
+		"Lure a second queen with something else: leaves, string, a feather, blaze powder or a honeycomb."
+		"Send both on a nuptial flight in the &bQueen&r tab. The daughter inherits from both and often turns out a little better."
+	]
+	"quest.2E56D14325964CBD.title": "Nuptial Flight"
 	"quest.2E577B6EF47631AB.quest_desc": [
 		"Lure Glow brings faster bites and more often a &btrophy&r with 2.5 times the yield."
 	]
 	"quest.2E577B6EF47631AB.title": "Something Glitters"
+	"quest.2E5BBC0AF92E4D0D.quest_desc": [
+		"Crops, mining, fewer monsters, walking and breeding: each of the five helps with something else."
+		"If you do need monsters for once, switch off the Lantern Fish in the &bReef&r tab."
+	]
+	"quest.2E5BBC0AF92E4D0D.title": "Five Friends"
 	"quest.2E7733377C079959.quest_desc": [
 		"Upgrades go into the end that extracts. From this tier on you can also filter there."
 	]
@@ -1335,6 +1461,10 @@
 		"A drawer holds 32 stacks of one kind. Right-click puts items in, left-click takes them out."
 	]
 	"quest.301A7BCD032C50B5.title": "One Kind, One Drawer"
+	"quest.3034ECF71F80BFC9.quest_desc": [
+		"Eighteen species, and every one of them has swum in your tank once."
+	]
+	"quest.3034ECF71F80BFC9.title": "All Dreams Counted"
 	"quest.30428846A465BAD1.quest_desc": [
 		"Click a wall or a floor with the construction wand and it builds the whole surface one block further. It needs no power."
 		"It takes the blocks from your inventory, from backpacks and, through the wireless terminal, even from your ME network."
@@ -1345,6 +1475,11 @@
 		"Sixteen diamonds, each one mined by yourself. From chapter 2 on, machines do that."
 	]
 	"quest.30D27E038CDE0455.title": "Heavily Loaded"
+	"quest.30DA98295AC320BF.quest_desc": [
+		"Brood chambers bring more ants and &broyal jelly&r. Use it to upgrade first the nest and then the chambers."
+		"From level 2 on, 24 tiles belong to the colony, so add more glass to the wall."
+	]
+	"quest.30DA98295AC320BF.title": "It Is Teeming"
 	"quest.31658FFFDFBAE57D.quest_desc": [
 		"The third Ember Heart allows 13 layers. Turbine Mk3 contains a &bTiny Gearbox&r and handles 300,000 FE per tick."
 		"From now on you sometimes find &bVolcanic Glass&r in the bombs."
@@ -1507,6 +1642,11 @@
 		"Amethyst and emerald, from tree size 4. The fruits contain source gems, fluix, Entro and Flux Dust."
 	]
 	"quest.3624B5C26A2C871B.title": "Spell Branch"
+	"quest.36533916AF9760BD.quest_desc": [
+		"Release a mixture. It does everything its two parts can do, plus something of its own."
+		"The Monsoon harvests your crops, Blazing Heat smelts everything you mine."
+	]
+	"quest.36533916AF9760BD.title": "A Sky of Your Own"
 	"quest.36833BAFC7E50389.quest_desc": [
 		"Brew in this order: &bAwkward Potion&r, then phantom membrane, then fermented spider eye, then popped chorus fruit."
 		"Add redstone twice and the potion lasts half an hour. Phantoms come from zombie and chicken in the Black Hole."
@@ -1574,6 +1714,10 @@
 		"Iron with coal makes enriched iron. Do the same again, and after the furnace you have steel."
 	]
 	"quest.38B03FFC94829FC3.title": "Steel"
+	"quest.392345D854C94B87.quest_desc": [
+		"Six basic weathers, six mixtures and three master weathers. Once you have released all 15, you no longer need a forecast."
+	]
+	"quest.392345D854C94B87.title": "Weather Expert"
 	"quest.394DD6DB1AAB49A7.quest_desc": [
 		"Later you will need hundreds of all three. Four inscribers and a few laser nodes do that without you."
 	]
@@ -1628,6 +1772,10 @@
 		"Twelve of them, a good song and full resonance give around 290,000 FE per tick."
 	]
 	"quest.3B4980FAC151EDB5.title": "Clear as Diamond"
+	"quest.3B641E3F915D8DB1.quest_desc": [
+		"A book and a glass bottle. The almanac shows every kind, how to get it and what it does."
+	]
+	"quest.3B641E3F915D8DB1.title": "Every Weather at a Glance"
 	"quest.3B825DFE24E4D2A3.quest_desc": [
 		"Each better furnace is made from the one before. With an &bupgrade&r in your hand this also works on a placed furnace: sneak and click it."
 	]
@@ -1656,6 +1804,11 @@
 		"A whole pile of it will go into cables and machines later."
 	]
 	"quest.3D065731AEAABF31.title": "The First Metal"
+	"quest.3D3A6322A85BAD29.quest_desc": [
+		"Four copper ingots, three glass, a cauldron and any weather bottle."
+		"Two bottles in, one ingredient added, and a new weather is made."
+	]
+	"quest.3D3A6322A85BAD29.title": "Give It a Stir"
 	"quest.3D3AC06BC547424B.quest_desc": [
 		"{image:himmelszucht:textures/bild/himmelsherz.png width:192 height:108 align:center}"
 		""
@@ -1730,6 +1883,10 @@
 		"Copper fruits, iron fruits and a log from the tree. With it the tree grows to 500 blocks and gets a third branch."
 	]
 	"quest.40707CF4066FD0AB.title": "Growth Ring 2"
+	"quest.409FD88A83D6D775.quest_desc": [
+		"The crafting chamber makes one recipe over and over, only up to a stock if you like. It is faster next to a smelting chamber."
+	]
+	"quest.409FD88A83D6D775.title": "Six Legs, a Thousand Jobs"
 	"quest.40E6A361B15BD929.quest_desc": [
 		"&bSand&r 50 / 4, &bgravel&r 4 / 40, &bclay&r 8 and almost no pressure. Sand and gravel stick to the planet until you mine them."
 		""
@@ -1782,6 +1939,10 @@
 		"Bone meal on grass gives you flowers and seeds."
 	]
 	"quest.42E1418EB63F7409.title": "Fertilizer from Scraps"
+	"quest.43350AEFED8D4EE5.quest_desc": [
+		"A thousand ants in one colony. Hungry ones only work at a quarter of their strength, so dig enough fungus chambers."
+	]
+	"quest.43350AEFED8D4EE5.title": "Empire Behind Glass"
 	"quest.43587ABC53FB5C77.quest_desc": [
 		"The tribute becomes five marks of mastery. Each one turns a lesser focus into a greater one."
 	]
@@ -1846,6 +2007,12 @@
 		"Sparks and gold. Five branches are enough to run two crossings side by side."
 	]
 	"quest.458857A1133CA21D.title": "Growth Ring 3"
+	"quest.45A39219D6398B4F.quest_desc": [
+		"There is a nether star in this vane. It makes the catcher eight times as fast as at the very beginning."
+		""
+		"&6Only turns green after:&r “Four at a Stroke” and “The Nether Star” (Chapter 4: The Black Hole)."
+	]
+	"quest.45A39219D6398B4F.title": "Faster than the Wind"
 	"quest.45F0ABD61DD4B341.quest_desc": [
 		"Wild and gold make emerald, ender and emerald make star. Star fruits ripen slowly, but they contain nether stars."
 	]
@@ -2040,6 +2207,21 @@
 		"&bTime Rift Mine:&r “The Stone Frame”. Build the Stone Frame."
 	]
 	"quest.4D154854AAE805BD.title": "One Step Further"
+	"quest.4D2157AD859A9EED.quest_desc": [
+		"Dig a sorting chamber and set a chest to &bTake&r under &bChests&r in the menu. It gets emptied."
+		"Everything goes to the chests that already hold the same item. Pipes and hoppers may touch the glass too."
+		"Chests and pipes must touch glass that &bshows earth behind it&r."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy ants are sorting&r."
+	]
+	"quest.4D2157AD859A9EED.title": "Every Chest in Its Place"
+	"quest.4D4C4005514CF2DD.quest_desc": [
+		"Two different basic weathers and an &bamethyst shard&r. Amethyst comes from the second tier of your resource path."
+		"Sunshine and Rain make a Rainbow: ores and ripe crops often drop double under it."
+		""
+		"&6Only turns green after:&r “Give It a Stir” and “One Step Further” (Chapter 1: Alone in the Void)."
+	]
+	"quest.4D4C4005514CF2DD.title": "Well Stirred"
 	"quest.4D4FFD4BF1722937.quest_desc": [
 		"It handles ten million FE per tick. Your mountain may try as hard as it likes."
 	]
@@ -2100,6 +2282,11 @@
 		"&bAlt + V&r turns it on, &bAlt + H&r makes you hover. The Flux Controller charges it while you fly."
 	]
 	"quest.4EE80A9A02F562CB.title": "Please Fasten Your Seatbelt"
+	"quest.4F298D640186D107.quest_desc": [
+		"A harvest chamber at the very top of the wall brings in ripe plants from around the nest, and one seed stays in the field."
+		"No ant leaves the glass for this."
+	]
+	"quest.4F298D640186D107.title": "Farm Hands"
 	"quest.4F2E47DEEEEC9805.quest_desc": [
 		"&bPlants&r: Mossback (sand, clay, coal), deeper Copperhump (copper, gold, nickel)"
 		"&bMeat&r: Frost Ray (lapis, tin, aluminum), deeper Ember Eel (quartz, glowstone, magma)"
@@ -2225,6 +2412,10 @@
 		"An augment makes the furnace twice as fast or more economical. Two others turn it into a blast furnace or a smoker."
 	]
 	"quest.53D3129CC55E78C3.title": "Built In"
+	"quest.53EF591EDCADE02F.quest_desc": [
+		"A level 5 nest has 96 tiles. One full smelting chamber in it handles around 720 items per minute."
+	]
+	"quest.53EF591EDCADE02F.title": "Full House"
 	"quest.5420AB07CF55A4B7.quest_desc": [
 		"A leviathan at the dock can molt at &blevel 10&r. It starts small again and in return brings 25% more ore forever."
 		"What remains is a mountain of ore and at least two &bElder Scales&r. This works up to eight times."
@@ -2241,6 +2432,11 @@
 		"&6This also unlocks:&r “Power in Abundance” (Chapter 3: The Little City)."
 	]
 	"quest.54B27752BF772E19.title": "The Supercell"
+	"quest.54FDAA134689A845.quest_desc": [
+		"Click the catcher with empty &bglass bottles&r. One is full every 90 seconds, take it out with an empty hand."
+		"By day you catch Sunshine, at night Tailwind. For everything else, the &bblock under the catcher&r counts."
+	]
+	"quest.54FDAA134689A845.title": "Sky in a Bottle"
 	"quest.550FBDC77D44120B.quest_desc": [
 		"One sapling, one amethyst shard and one fruit. Frost Fruits give blue archwood, Ember Fruits red."
 	]
@@ -2253,6 +2449,16 @@
 		"Reach the solar system with Leviathan Fishing and Storm Breeding."
 	]
 	"quest.5586C2D080911B4D.title": "Leviathan Fishing + Storm Breeding"
+	"quest.55A8ADD768099B91.quest_desc": [
+		"With &bRefine: on&r the two keep breeding by themselves until they reach quality 10. Pipes may bring the food."
+	]
+	"quest.55A8ADD768099B91.title": "Prize Specimen"
+	"quest.55D28E7A659ABDED.quest_desc": [
+		"There is a nether star in the Golden Heart Shell. With 36 spaces and a reach of 128 blocks, the reef is complete."
+		""
+		"&6Only turns green after:&r “Deep Water” and “The Nether Star” (Chapter 4: The Black Hole)."
+	]
+	"quest.55D28E7A659ABDED.title": "The Great Reef"
 	"quest.55F4EBCAC9000A0F.quest_desc": [
 		"Ores drop as if with one more level of Fortune. Five fit in."
 	]
@@ -2280,6 +2486,12 @@
 		"This tool can learn abilities. You add them at the smithing table."
 	]
 	"quest.576D08034BF04525.title": "A Clever Pickaxe"
+	"quest.577FFAD6199EEC89.quest_desc": [
+		"Two Pearl Necklaces, four diamonds, two ender pearls and a gold block. 16 spaces, and the boons reach 64 blocks."
+		""
+		"&6Only turns green after:&r “More Room in the Water” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+	]
+	"quest.577FFAD6199EEC89.title": "One Size Bigger"
 	"quest.5786EDEF46B3D553.quest_desc": [
 		"Right-click the heart to see a wheel with twelve tones. Click some of them. If they fit together, the chord goes into your &bChords&r book."
 		"You can take the power from the heart or from any crystal."
@@ -2368,6 +2580,11 @@
 		"Brings blaze powder, glowstone and nether wart, all without the Nether."
 	]
 	"quest.5BCECFC5C98CA881.title": "The Ember Moon"
+	"quest.5BEB09793F3BE743.quest_desc": [
+		"Right-click to throw the full bottle on the ground and stay under it."
+		"The weather lasts three minutes and reaches 16 blocks."
+	]
+	"quest.5BEB09793F3BE743.title": "Homemade for Once"
 	"quest.5BFFE3C04F65C71F.quest_desc": [
 		"Every kind of island has three landmarks. The Logbook shows you which ones are still missing."
 	]
@@ -2391,6 +2608,13 @@
 		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.5C8C345DB1B9A82F.title": "A Little More Pressure"
+	"quest.5CDD2E4B5C342195.quest_desc": [
+		"Two mixtures and a diamond. Rainbow and Monsoon make &bGolden Rain&r, which repairs your gear."
+		"Blizzard and Aurora make a &bMeteor Shower&r, Ghost Storm and Blazing Heat a &bSolar Storm&r."
+		""
+		"&6Only turns green after:&r “Weather with a Bang” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+	]
+	"quest.5CDD2E4B5C342195.title": "Master Weather"
 	"quest.5D35BCA23D90138B.quest_desc": [
 		"Ripe fruits glow. Pick them one by one, or sneak and click the heart and they all fall at once."
 		"With the fruit in your hand, right-click to open it."
@@ -2402,6 +2626,10 @@
 		"&6Only turns green after:&r “Deep Glass” and “Dark Matter” (Chapter 4: The Black Hole)."
 	]
 	"quest.5D496ED4383042B7.title": "World Mirror"
+	"quest.5D757C257C3CE467.quest_desc": [
+		"Clockwork Crab and Lucky Turtle of quality 5. Under its gaze all other boons are up to 30% stronger."
+	]
+	"quest.5D757C257C3CE467.title": "A Whale Full of Stars"
 	"quest.5DDF4B40A117E185.quest_desc": [
 		"Every &bother species&r at a dock makes all the rest 5% more productive. Stagger the docks, they get bigger than you think."
 	]
@@ -2434,6 +2662,12 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAll bright&r."
 	]
 	"quest.5EE303EDBAC11A65.title": "Where It Is Too Dark"
+	"quest.5EF1746D94D00359.quest_desc": [
+		"It takes four netherite scrap, a diamond block and four Pearl Necklaces. Scrap comes from the fourth resource tier."
+		""
+		"&6Only turns green after:&r “One Size Bigger” and “What the Depths Hold” (Chapter 3: The Little City)."
+	]
+	"quest.5EF1746D94D00359.title": "Deep Water"
 	"quest.5F1BA00F4934F38B.quest_desc": [
 		"Each one solves a third of the time knots for you, three solve them all. The recipe contains a relic of the Green Age."
 	]
@@ -2443,6 +2677,10 @@
 		"The menu tells you how many bowls you need for a full eruption."
 	]
 	"quest.5F4EAC0FA8B02E6F.title": "Catch the Lava Bombs"
+	"quest.5F5E1C0311182B5D.quest_desc": [
+		"Grasping Octopus and Pebble Biter, both of quality 3. It brings up to 30% more from your resource path."
+	]
+	"quest.5F5E1C0311182B5D.title": "Bearded Prospector"
 	"quest.5F8CD73375618FDD.quest_desc": [
 		"The same thing for fluids. With the Ender Pouch you carry your chest in your pocket."
 	]
@@ -2475,6 +2713,10 @@
 		"Eruptions come 15% faster. The power stays the same, but the mountain grows quicker."
 	]
 	"quest.6063F1E271864FC1.title": "Blowing Helps"
+	"quest.609AEE74CFBF0A49.quest_desc": [
+		"Two equal bottles and glowstone dust make &bstrength II&r. Everything then works twice as well."
+	]
+	"quest.609AEE74CFBF0A49.title": "Double Strength"
 	"quest.60DC5FEC2C535D71.quest_desc": [
 		"{image:himmelszucht:textures/bild/wohnen.png width:192 height:108 align:center}"
 		""
@@ -2493,6 +2735,10 @@
 		"Quartz, gold, redstone, glowstone and magma blocks, all without the Nether. You need this relic for the first frame."
 	]
 	"quest.613BE177FE5D6C15.title": "The Ember Age"
+	"quest.6220DA907CD1EA73.quest_desc": [
+		"Golden Rain, a Meteor Shower and a Solar Storm, each of them once above your island."
+	]
+	"quest.6220DA907CD1EA73.title": "Ruler of the Skies"
 	"quest.62305936A839FA21.quest_desc": [
 		"Coal is no lasting solution. Up here there is something better: weather."
 		"The Storm Kettle grows a cloud above itself. It needs &bwater&r and &bheat&r."
@@ -2512,6 +2758,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.6265C64DCDCEC089.title": "Little Helpers"
+	"quest.62D0CEF2E98A41A3.quest_desc": [
+		"Ice or a snow block under the catcher. In Snowfall, Mekanism machines run faster, and so do your planet and its lasers."
+		"Each of our own machines has a favourite weather. The almanac tells you which."
+	]
+	"quest.62D0CEF2E98A41A3.title": "Keep a Cool Head"
 	"quest.62DEB2F1F105B1A7.quest_desc": [
 		"All 24 chords. Your song then sounds almost twice as strong, even if you only play eight of them."
 	]
@@ -2565,6 +2816,11 @@
 		"&6Only turns green after:&r “Three Skulls” and “Six Furnaces in One” (Chapter 2: Power and Steel)."
 	]
 	"quest.64F40386173221DF.title": "One Second"
+	"quest.6506DFD8EEC4029B.quest_desc": [
+		"Once a daughter has a 10 in all four traits she becomes the empress, and everything gets another 25% faster."
+		"That takes a good 30 flights on average."
+	]
+	"quest.6506DFD8EEC4029B.title": "The Empress"
 	"quest.651FB551EC6C959F.quest_desc": [
 		"All six fears overcome: you see in the dark, breathe underwater, bathe in lava, land softly, go unnoticed and are never hungry."
 	]
@@ -2653,6 +2909,12 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA nightmare keeps the night watch&r."
 	]
 	"quest.68B55603B9B950D9.title": "It Watches Over You"
+	"quest.68F92470BCC5C815.quest_desc": [
+		"Five copper ingots, a stick and a glass bottle. Place it under the open sky, it needs no power."
+		""
+		"&6Only turns green after:&r “The First Metal” (Chapter 1: Alone in the Void)."
+	]
+	"quest.68F92470BCC5C815.title": "The Weather Catcher"
 	"quest.690758419D849281.quest_desc": [
 		"Open the crane, choose a species on the &bCatch Map&r and cast. When something bites, quickly click the crane."
 		"If you strike in time you get 30% more ore. Even if you are too slow, you still pull something up."
@@ -2897,6 +3159,11 @@
 		"Give it some free space. It sucks in blocks you throw at it, but leaves your gear alone."
 	]
 	"quest.71AF6702D2A4332D.title": "The Black Hole Socket"
+	"quest.71F6BD73F80CDB0B.quest_desc": [
+		"Dream Jar, Dream Food and four of the same thing: wheat, cobblestone, torches, feathers or gold nuggets."
+		"Click the Reef Heart with the fish. It swims off, and its &bboon&r works at once for everyone nearby."
+	]
+	"quest.71F6BD73F80CDB0B.title": "A Fish Moves In"
 	"quest.72306B02AE43CBB7.quest_desc": [
 		"Open the anchor and put &bcobblestone or dirt&r into the feeding slots on the left."
 		"Block by block a sphere now grows above you. If you mine something off, it grows back as long as there is food."
@@ -2950,6 +3217,10 @@
 		"Creeper and chicken make a ghast. Don't ask how."
 	]
 	"quest.74EEFCD162413B21.title": "Tears Without Tears"
+	"quest.7544682522882245.quest_desc": [
+		"Two seeds and one bone meal make four food, seven glass and one plank make four Dream Jars. You need both for every new fish."
+	]
+	"quest.7544682522882245.title": "Fish Food"
 	"quest.75792E093BFD466F.quest_desc": [
 		"No machine can make gears this fine. The city builds them under &bOrders&r from iron, copper, gold and redstone."
 		"Without them your power source won't get past its second tier."
@@ -2997,6 +3268,10 @@
 		"Once you have touched it, the island delivers into the winch's store from then on."
 	]
 	"quest.77439F3BB00798C7.title": "Heartbeat"
+	"quest.7786B036D37DA0A7.quest_desc": [
+		"Electric Ray and Thrifty Seahorse of quality 5. As long as it swims in the tank, you can fly freely nearby."
+	]
+	"quest.7786B036D37DA0A7.title": "Fly like a Manta"
 	"quest.77ACA06E669385A9.quest_desc": [
 		"Put the backpack in the middle of the recipe when upgrading. Its contents stay inside."
 	]
@@ -3196,6 +3471,11 @@
 		"Usually it hides in meteorites. Here your resource path delivers it."
 	]
 	"quest.7EDF77A88C517E69.title": "Stone From the Sky"
+	"quest.7FDAF3092EF56693.quest_desc": [
+		"Bone meal, two dyes and three Dream Sand. It grows by itself and strengthens all fish that like its colour."
+		"It also drops &bDream Pearls&r. You need those for bigger tanks."
+	]
+	"quest.7FDAF3092EF56693.title": "Something Is Growing"
 	"task.005BFBAD847E6503.title": "This is my path"
 	"task.005C562E108D5335.title": "Grew into a town"
 	"task.007734DF9780E42D.title": "Unburned something"
@@ -3211,6 +3491,7 @@
 	"task.0F3F03E85EBD57EB.title": "My house is finished"
 	"task.0F65CE4F7B6A9E85.title": "Your own solar system"
 	"task.106F0D595C55F5E7.title": "Put in repair material"
+	"task.10D665EB6AA342BF.title": "Fire ants smelt for me"
 	"task.10E2F7EBC61430BB.title": "Comes from the chapter of your path"
 	"task.1178F150DBE90DD1.title": "A leviathan from the Primal Deep is at my dock"
 	"task.12419751189C9643.title": "Refreshed something"
@@ -3219,6 +3500,7 @@
 	"task.17AFBBE9F4438957.title": "Took something apart"
 	"task.19F792B7D8054F0D.title": "Took experience out of the socket"
 	"task.1B6D40F575843871.title": "My World Tree is standing"
+	"task.1B7C78F43753AA65.title": "My ants are sorting"
 	"task.1C5F58C262AEABD3.title": "Noted"
 	"task.1EB8EAA0C6795A33.title": "My ME network fills the pedestal"
 	"task.20B4EC4A11D35A93.title": "Your own solar system"
@@ -3259,6 +3541,7 @@
 	"task.45106923AAF02CB3.title": "A Micro Hole floats above the socket"
 	"task.451F34D196BF9ECF.title": "Also good to know"
 	"task.46647C53F03A7E61.title": "Comes from the chapter of your path"
+	"task.48CB1E3D26619329.title": "My ants work for the ME network"
 	"task.4AEC34C5A00697F3.title": "Your own solar system"
 	"task.4E07323619D89F83.title": "Comes from the chapter of your path"
 	"task.4EC565263323F829.title": "Your own solar system"

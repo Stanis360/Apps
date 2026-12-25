@@ -38,7 +38,13 @@
     "zeitriss:anchor",
     "zeitriss:stabilizer",
     "beutegolem:gate",
-    "himmelszentrale:screen"
+    "himmelszentrale:screen",
+    "wetterwerkstatt:catcher",
+    "wetterwerkstatt:mixer",
+    "wetterwerkstatt:tray",
+    "wetterwerkstatt:cannon",
+    "traumaquarium:reef_heart",
+    "ameisenstaat:nest"
   ],
   "entityWhitelist": [
     "botania:mana_burst",

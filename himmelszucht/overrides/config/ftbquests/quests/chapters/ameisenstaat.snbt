@@ -1,0 +1,539 @@
+{
+	autofocus_id: "22F138603F631A51"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ameisenstaat"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "ameisenstaat:nest"
+	}
+	id: "2B370D49EBA48C1D"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			id: "22F138603F631A51"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "631777C17D36E8D9"
+					item: {
+						count: 1
+						id: "ameisenstaat:nest"
+					}
+					type: "item"
+				}
+				{
+					id: "41D4975EA6697E3B"
+					item: {
+						count: 1
+						id: "ameisenstaat:ant_glass"
+					}
+					type: "item"
+					count: 11L
+				}
+			]
+			rewards: [
+				{
+					id: "0115F85ADCCF3A33"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "607243A7F4F5750F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"3403D37ECB57ADD9"
+			]
+		}
+		{
+			id: "177D69EF5D59E5B5"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:first_queen"
+					criterion: ""
+					id: "525FF4C948C0CB33"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "711BD78EABC1373B"
+					item: {
+						count: 1
+						id: "minecraft:oak_leaves"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "04DDDBD005C55385"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"22F138603F631A51"
+			]
+			icon: {
+				id: "minecraft:sugar"
+			}
+		}
+		{
+			id: "06467BACB9444535"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:first_chamber"
+					criterion: ""
+					id: "2CA8159C0ED5E659"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1A72A90B536F7D8D"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "7E81FA76D9F26DA3"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"177D69EF5D59E5B5"
+			]
+			icon: {
+				id: "minecraft:brown_mushroom"
+			}
+		}
+		{
+			id: "2DABBA39018D4F6D"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:first_smelt"
+					criterion: ""
+					id: "59B2A8CB7098F4EB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1F371E0F57F958E3"
+					item: {
+						count: 1
+						id: "minecraft:raw_iron"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2CB0F12BF4831B9D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"06467BACB9444535"
+			]
+			icon: {
+				id: "minecraft:furnace"
+			}
+		}
+		{
+			id: "4F298D640186D107"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:first_harvest"
+					criterion: ""
+					id: "0CA8FFBBC426F6E9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "78FF98F4736C7A7F"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2A944749C04C64F7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"06467BACB9444535"
+			]
+			icon: {
+				id: "minecraft:wheat"
+			}
+			optional: true
+		}
+		{
+			id: "409FD88A83D6D775"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:first_craft"
+					criterion: ""
+					id: "245FBFDD71C576FB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5D5187DBB0B11A83"
+					item: {
+						count: 1
+						id: "minecraft:crafting_table"
+					}
+					type: "item"
+				}
+				{
+					id: "01B4FBF3A9923271"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"06467BACB9444535"
+			]
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+			optional: true
+		}
+		{
+			id: "4D2157AD859A9EED"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "1B7C78F43753AA65"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "68FBDEE8C1F8E715"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "06A2363C7C82F9FD"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"2DABBA39018D4F6D"
+			]
+			icon: {
+				id: "minecraft:chest"
+			}
+			optional: true
+		}
+		{
+			id: "30DA98295AC320BF"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:hundred_ants"
+					criterion: ""
+					id: "1EA5D41FB5D3D19F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "40CDFB68FE3AAE7D"
+					item: {
+						count: 1
+						id: "minecraft:sugar"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "0C9916A6CCEDD4E9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"2DABBA39018D4F6D"
+			]
+			icon: {
+				id: "ameisenstaat:ant_glass"
+			}
+		}
+		{
+			id: "2E56D14325964CBD"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:daughter"
+					criterion: ""
+					id: "613FD461AFD8E2D3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "13EE35982AD3411F"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "73A9A108BCE2D66B"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"30DA98295AC320BF"
+			]
+			icon: {
+				id: "minecraft:honeycomb"
+			}
+		}
+		{
+			id: "197B42B56C9CBC35"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "10D665EB6AA342BF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4DE2D0B910F600F9"
+					item: {
+						count: 1
+						id: "minecraft:magma_cream"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3F5252B58C77A023"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"30DA98295AC320BF"
+			]
+			icon: {
+				id: "minecraft:magma_cream"
+			}
+			optional: true
+		}
+		{
+			id: "1585507116EF49D9"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "48CB1E3D26619329"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "341B0E2B8487B97B"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "522FD4EADEEF7855"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"4D2157AD859A9EED"
+				"3743AEB2D5AB8F57"
+			]
+			icon: {
+				id: "ae2:interface"
+			}
+			optional: true
+		}
+		{
+			id: "43350AEFED8D4EE5"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:thousand_ants"
+					criterion: ""
+					id: "1AF6C02DDE87CCFB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6279D82984AEFE11"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "7BAF4CE65F923D8F"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"2E56D14325964CBD"
+			]
+			icon: {
+				id: "minecraft:red_mushroom"
+			}
+		}
+		{
+			id: "53EF591EDCADE02F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: -1.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:full_nest"
+					criterion: ""
+					id: "50173C2A77ABB21D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3DF6BA9BA6C042B5"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "0C6B9E7036F2B0E5"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"43350AEFED8D4EE5"
+			]
+			icon: {
+				id: "ameisenstaat:nest"
+			}
+		}
+		{
+			id: "6506DFD8EEC4029B"
+			shape: "diamond"
+			size: 1.25d
+			x: 14.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "ameisenstaat:empress"
+					criterion: ""
+					id: "71AFE72FA243F1EB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7914FAC1498CB76D"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "59497BE6A8B92071"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"43350AEFED8D4EE5"
+			]
+			icon: {
+				id: "minecraft:honey_block"
+			}
+			optional: true
+		}
+	]
+}

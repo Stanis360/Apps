@@ -109,6 +109,35 @@ EIGENE += [("beutegolem:gate beutegolem:golem_core", "beutegolem:wild_heart"), (
 EIGENE += [("albtraumfaenger:catcher " + womit, f"albtraumfaenger:shard_{angst}") for angst, womit in dict(
     dark="coal", deep="kelp", fire="torch", height="ladder", silence="white_wool", hunger="rotten_flesh").items()]
 EIGENE += [("albtraumfaenger:net_3", "albtraumfaenger:pearl")]
+# Wetterwerkstatt: Flaschen aus Fänger und Mischkessel, Verwandlungen in der Wetterschale
+GRUND = dict(sun="glass_bottle", wind="glass_bottle", rain="water_bucket", fog="campfire", snow="snow_block", thunder="redstone_block")
+MISCHUNG = dict(rainbow="sun rain", monsoon="rain wind", blizzard="wind snow", aurora="snow fog", ghost="fog thunder", ember="thunder sun")
+MEISTER = dict(gold="rainbow monsoon", meteor="blizzard aurora", solar="ghost ember")
+EIGENE += [(f"wetterwerkstatt:catcher glass_bottle {unten}", f"wetterwerkstatt:bottle_{wetter}") for wetter, unten in GRUND.items()]
+for sorten, zutat in ((MISCHUNG, "amethyst_shard"), (MEISTER, "diamond")):
+    for wetter, teile in sorten.items():
+        EIGENE.append((" ".join(f"wetterwerkstatt:bottle_{t}" for t in teile.split()) + f" wetterwerkstatt:mixer {zutat}",
+                       f"wetterwerkstatt:bottle_{wetter}"))
+# Traumaquarium: Kreuzungen im Riffherz, Perlen von den Korallen
+KREUZUNGEN = {
+    "lapisbarsch": "kieselbeisser wunschkarpfen",
+    "greifkrake": "kieselbeisser federflosser",
+    "herzqualle": "federflosser laternenfisch",
+    "honigkarpfen": "aehrling wunschkarpfen",
+    "erzwels": "greifkrake kieselbeisser",
+    "zitterrochen": "herzqualle lapisbarsch",
+    "schattenaal": "herzqualle laternenfisch",
+    "fruchtsegler": "honigkarpfen aehrling",
+    "uhrwerkskrabbe": "erzwels greifkrake",
+    "sparseepferd": "fruchtsegler honigkarpfen",
+    "glueckskroete": "schattenaal lapisbarsch",
+    "himmelsmanta": "zitterrochen sparseepferd",
+    "sternenwal": "uhrwerkskrabbe glueckskroete",
+}
+for jung, eltern in KREUZUNGEN.items():
+    EIGENE.append(("traumaquarium:reef_heart traumaquarium:dream_food " + " ".join("traumaquarium:" + e for e in eltern.split()),
+                   "traumaquarium:" + jung))
+EIGENE += [("traumaquarium:reef_heart traumaquarium:dream_coral_yellow", "traumaquarium:dream_pearl")]
 # 80_neue_mods.js und Weltabläufe der neuen Mods
 EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten_flesh", "brown_mushroom"),
            ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass chicken_spawn_egg", "phantom_membrane"),
