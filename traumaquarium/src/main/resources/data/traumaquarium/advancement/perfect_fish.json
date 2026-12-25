@@ -1,0 +1,20 @@
+{
+  "parent": "traumaquarium:root",
+  "display": {
+    "icon": {
+      "id": "traumaquarium:lapisbarsch"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.perfect_fish"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.perfect_fish.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "traumaquarium:root",
+  "display": {
+    "icon": {
+      "id": "traumaquarium:dream_coral_red"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.all_corals"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.all_corals.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

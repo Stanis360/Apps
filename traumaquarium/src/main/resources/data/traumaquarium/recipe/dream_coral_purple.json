@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "BDB",
+    "SSS"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:dyes/purple"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "S": {
+      "item": "traumaquarium:dream_sand"
+    }
+  },
+  "result": {
+    "id": "traumaquarium:dream_coral_purple",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "traumaquarium:all_corals",
+  "display": {
+    "icon": {
+      "id": "traumaquarium:heart_shell_5"
+    },
+    "title": {
+      "translate": "advancement.traumaquarium.great_reef"
+    },
+    "description": {
+      "translate": "advancement.traumaquarium.great_reef.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
