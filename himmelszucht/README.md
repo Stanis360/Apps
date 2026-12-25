@@ -107,7 +107,8 @@ python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 ### Einen Weg dazunehmen
 
 1. In `werkzeuge/wege/` eine Datei `rohstoff_<name>.py` oder `strom_<name>.py` anlegen. `WEG` beschreibt den Weg, `kapitel(q)` seine Quests. Die erste Quest erscheint, sobald der Weg gewählt ist.
-2. In `WEG["meilensteine"]` steht, welche Quest welchen Meilenstein im Hauptweg erfüllt: `roh1`, `auto`, `roh2` bis `roh5` und `stern`, oder `strom1` bis `strom5`.
+2. In `WEG["meilensteine"]` steht, welche Quest welchen Meilenstein im Hauptweg erfüllt: `roh1`, `auto`, `roh2` bis `roh5` und `stern`, oder `strom1` bis `strom5`. Dazu gehört in `WEG["so_gehts"]` je ein Satz, was dafür zu tun ist. Er steht im Hauptweg beim Meilenstein.
+   Hinweise zum Abhaken und auf Quests aus anderen Kapiteln schreibt `questbuch.py` selbst unter den Text.
 3. `WEG["items"]` nennt die Ausbaustufen. Daraus schreibt `questbuch.py` die Tags `himmelszucht:rohstoff_stufe_5`, `himmelsrest` und `strom_stufe_5`. Rezepte des Packs benutzen nur diese Tags.
 4. Ein Bild 384 x 216 unter `textures/bild/<name>.png` ablegen (`werkzeuge/bild.sh`).
 5. Rezepte mit Teilen aus der Stadt kommen nach `overrides/kubejs/server_scripts/5x_weg_*.js` (Rohstoffe) oder `6x_weg_*.js` (Strom).

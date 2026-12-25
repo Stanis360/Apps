@@ -95,6 +95,8 @@
 	"quest.011F758F6984249F.quest_desc": [
 		"The Matter Condenser eats what you don't need and presses 256 items into one Matter Ball."
 		"It needs a 1k storage component inside. An export bus with cobblestone does the rest."
+		""
+		"&6Only turns green after:&r “Something Pulls You In” (Chapter 3: The Little City)."
 	]
 	"quest.011F758F6984249F.title": "Too Much of Everything"
 	"quest.012F33D45E0FF8B7.quest_desc": [
@@ -116,6 +118,8 @@
 	"quest.017FFA56781706F9.title": "An Anchor in Time"
 	"quest.018B30BCA63DEA33.quest_desc": [
 		"It opens the &bOrigin&r. From now on you also find ancient debris."
+		""
+		"&6This also unlocks:&r “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.018B30BCA63DEA33.title": "The Crystal Frame"
 	"quest.019FCB7EEE88AE53.quest_desc": [
@@ -133,14 +137,23 @@
 	"quest.01ECFCCE7D2E0579.title": "Sleep Well"
 	"quest.021EEE1F9AEF8D9B.quest_desc": [
 		"With a power plant the people work four times as fast. A Flux Point on the dome is all the connection it needs."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe city has power&r."
 	]
 	"quest.021EEE1F9AEF8D9B.title": "A Light in Every Window"
 	"quest.0255ED41E4A15D5B.quest_desc": [
 		"80 residents. From here on the smelter gets half again as much out of raw ore, and one slot holds over 16,000 items."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bGrew into a city&r."
 	]
 	"quest.0255ED41E4A15D5B.title": "A Real City"
 	"quest.02B1D5D0B60E9ED1.quest_desc": [
 		"Fourth tier, up to 290,000 FE per tick. A large hole eats a good part of that."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bSound Power Plant:&r “The Symphony”. Build the Resonance Core 4."
+		"&bStorm Breeding:&r “The Hurricane”. Build the Storm Heart 4."
+		"&bVolcano Breeding:&r “Ember Heart: Giant Volcano”. Build the Ember Heart Giant Volcano."
 	]
 	"quest.02B1D5D0B60E9ED1.title": "A Quarter of a Million"
 	"quest.02DB1DE1622385AB.quest_desc": [
@@ -155,6 +168,8 @@
 	"quest.02F782AB5880CF2B.title": "Ender and Ancient"
 	"quest.0305BE1E03B04EA1.quest_desc": [
 		"Every resource path has ancient debris from tier 4 on. End islands bring ender pearls, chorus fruit and shulker shells."
+		""
+		"&6Only turns green after:&r “Hot Goods” and “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.0305BE1E03B04EA1.title": "All the Way to the End"
 	"quest.038971045B40642B.quest_desc": [
@@ -164,6 +179,8 @@
 	"quest.038971045B40642B.title": "Not So Bad After All"
 	"quest.039E190A02DE26E5.quest_desc": [
 		"Five relics, one from each age from the Ice Age on, plus Time Shards. So you will be dropping in everywhere once more."
+		""
+		"&6Only turns green after:&r “The Clockwork Frame” and “Allthemodium” (Chapter 6: Lighting Stars)."
 	]
 	"quest.039E190A02DE26E5.title": "The Turning Igniter"
 	"quest.039E93CDFCA26F8D.quest_desc": [
@@ -188,10 +205,14 @@
 		"Heat first, then pressure. It doesn't have to be exact, closer is just better."
 		"&bCopper&r 25 / 14, &btin&r 20 / 32, &biron&r 35 / 26, &bgold&r 60 / 34, &bredstone&r 60 / 50, &blapis&r 8 / 58"
 		"&bNether quartz&r 84 / 20. From heat 65 on the whole planet is made of netherrack. Watch your feet."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.041B152C4A6A8FAD.title": "Cheat Sheet: Metals"
 	"quest.04277F37989FD7DD.quest_desc": [
 		"Put it into the Vent Core and the mountain may carry twice as many layers."
+		""
+		"&6Only turns green after:&r “Ember Shards” and “Power Without Cables” (Chapter 2: Power and Steel)."
 	]
 	"quest.04277F37989FD7DD.title": "Ember Heart: Cinder Cone"
 	"quest.04D5C5D2FE2F849D.quest_desc": [
@@ -206,15 +227,22 @@
 	"quest.05190671D9CB71A7.quest_desc": [
 		"Nine cores make a World Core. From this drum on come mesas and nether islands, lava included."
 		"There are guards in the ruins. Take a sword along and a bit of warm food."
+		""
+		"&6Only turns green after:&r “Sea and Crystal” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.05190671D9CB71A7.title": "Hot Goods"
 	"quest.052D7A2E23EFD557.quest_desc": [
 		"Your planet is gone. In the anchor lies the loot of 20,000 ores, plus four Star Remnants."
 		"The core survived and from now on grows 25% faster forever."
+		""
+		"&6This also unlocks:&r “Back to the Beginning” (Chapter 6: Lighting Stars)."
 	]
 	"quest.052D7A2E23EFD557.title": "Supernova"
 	"quest.0533C4019A1CE15D.quest_desc": [
 		"The nether star goes into the last Ember Heart. 26 layers high, and at night you won't need torches anymore."
+		""
+		"&6Only turns green after:&r “Ember Heart: Giant Volcano” and “The Nether Star” (Chapter 4: The Black Hole)."
+		"&6This also unlocks:&r “The Last Tier” (Chapter 4: The Black Hole)."
 	]
 	"quest.0533C4019A1CE15D.title": "The World Forge"
 	"quest.05368FA7750C58C9.quest_desc": [
@@ -232,6 +260,8 @@
 	"quest.0598B9ED1312802D.title": "Leviathan Fishing + Sound Power Plant"
 	"quest.05D0E61535C98A71.quest_desc": [
 		"Redstone attracts red, saplings green, quartz white. Fruits from the World Tree work too, even better in fact."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAttracted a color with bait&r."
 	]
 	"quest.05D0E61535C98A71.title": "Bait"
 	"quest.05F7EE0BB26C07DF.quest_desc": [
@@ -254,6 +284,8 @@
 	"quest.0670D8CE24A5299F.title": "Leather Without a Cow"
 	"quest.0675114D55524419.quest_desc": [
 		"Choose nine resources in the pedestal's menu. An ME Storage Bus then sees them in infinite amounts, and there is endless power as well."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bNine resources flow without end&r."
 	]
 	"quest.0675114D55524419.title": "Without End"
 	"quest.06B506F15B14D83F.quest_desc": [
@@ -268,6 +300,8 @@
 	"quest.08009B02316D2BF1.quest_desc": [
 		"Each different chord gives a 20% bonus. If two bars in a row share a tone, you get up to 50% more on top."
 		"A chord with five tones also needs five crystals."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.08009B02316D2BF1.title": "What Makes a Good Song"
 	"quest.086B9B12E4AAF6A7.quest_desc": [
@@ -285,11 +319,15 @@
 	"quest.0921FE28E1C47965.quest_desc": [
 		"Machines stop when you are too far away. Press &bM&r for the map, then &bC&r for the chunks."
 		"Drag across your island with the left mouse button to claim it. Drag across it again with &bShift&r and it always keeps running. You have 100 chunks."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy island always keeps running&r."
 	]
 	"quest.0921FE28E1C47965.title": "It Keeps Running Here"
 	"quest.0929C51341834A7F.quest_desc": [
 		"Put the material into a chest, then sneak and click it with the Blueprint. One right-click pins the preview, the next one builds."
 		"If something is missing, the construction site waits for you. &cEverything in the way except chests and machines is replaced&r, so keep your distance."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy hall is standing&r."
 	]
 	"quest.0929C51341834A7F.title": "The First Hall"
 	"quest.0932484D6E9944ED.quest_desc": [
@@ -307,11 +345,15 @@
 	"quest.0A15FDE6455FDD2F.title": "The Next Press"
 	"quest.0A43496F825C1D1D.quest_desc": [
 		"The pylon gives you potion effects, no matter how far away you are. The filter tells it which ones."
+		""
+		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.0A43496F825C1D1D.title": "A Pillar Full of Effects"
 	"quest.0A4D661AD6F71643.quest_desc": [
 		"Stone, copper and iron in the &bRepairs&r field heal the golem. With diamonds it also repairs diamond armor."
 		"Pipes fill in repair material from above."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bPut in repair material&r."
 	]
 	"quest.0A4D661AD6F71643.title": "Band-Aids of Stone"
 	"quest.0A8DE16E9BCDCAA9.quest_desc": [
@@ -324,6 +366,9 @@
 		"Crystals around a &bSound Heart&r play your song. The better the tones fit together, the more power comes out."
 		"No fuel, no upkeep, nothing breaks. What you need instead is a good ear or a bit of curiosity."
 		"The quiet path: discover chords, write songs, let things grow."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.0AB5DAD755C8E2BF.quest_subtitle": "Write a song and crystals turn it into power"
 	"quest.0AB5DAD755C8E2BF.title": "Sound Power Plant"
@@ -376,11 +421,16 @@
 	"quest.0C5F1D8B5369DC8B.quest_desc": [
 		"Netherite, gold and two relics of the Origin. The largest rift, six Time Loops and the rare Allthemodium."
 		"It now needs 21 blocks of room above."
+		""
+		"&6Only turns green after:&r “Before Everything Else” and “Up to the Crown” (Chapter 5: The World Tree)."
+		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.0C5F1D8B5369DC8B.title": "The Clockwork Frame"
 	"quest.0C9C8C6F0FDB815B.quest_desc": [
 		"Power and ore are under control. What is missing are people who can make something of them."
 		"In chapter 3 a small city moves in."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bReady for neighbors&r."
 	]
 	"quest.0C9C8C6F0FDB815B.title": "There Is Still Room for a Village in the Sky"
 	"quest.0CB595F22C43D063.quest_desc": [
@@ -435,12 +485,16 @@
 		"When a planet orbits your sun for the first time, you get a trophy. It shows which resource path and which power path you did it with."
 		"If you have completed several paths by then, every combination of them counts."
 		"&bYour trophies come with you into every new world.&r They are waiting right here in the book from the start."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI'm building myself a hall&r."
 	]
 	"quest.0F1F54E56C45ADDB.title": "A Hall for Your Victories"
 	"quest.0F6B772CE1F35441.quest_desc": [
 		"Put something into the layer slot before it erupts. Left empty, it becomes slag."
 		"&bRedstone&r 20% more steam, &bquartz&r 20% more force, &bobsidian&r 18% more heat, &bgold&r saves food."
 		"Once the mountain is fully grown, &bRestack&r replaces the weakest layers."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bChose a layer myself&r."
 	]
 	"quest.0F6B772CE1F35441.title": "What Will You Build Your Mountain From?"
 	"quest.0F6CD09748D81867.quest_desc": [
@@ -459,6 +513,8 @@
 	"quest.0F95BC9FF53488F5.quest_desc": [
 		"One right-click places whole rows and walls, the blocks come from your pockets. The gadget needs power."
 		"With the Flux Controller it charges in your hand."
+		""
+		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Steel)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Ten Blocks at Once"
 	"quest.0FE77A12AE184AF1.quest_desc": [
@@ -483,6 +539,8 @@
 		""
 		"Glass on top, a bed in the middle, at the bottom a steel casing between two circuits."
 		"Place the dome on a free area of 3 x 3 blocks. Two houses and a workshop are already inside."
+		""
+		"&6Only turns green after:&r “There Is Still Room for a Village in the Sky” (Chapter 2: Power and Steel)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "City in a Glass"
 	"quest.10A48A58952599A7.quest_desc": [
@@ -504,6 +562,8 @@
 		"&bPrimal Sea&r: osmium, uranium, fluorite, certus quartz, sky stone, diamond"
 		"&bCrystal Age&r: amethyst, diamond, emerald, platinum, iridium, end stone"
 		"&bOrigin&r: ancient debris, platinum, iridium, very deep down Allthemodium"
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.119F1DA9291CB4C1.title": "Cheat Sheet: Deep Ages"
 	"quest.11DD10E44E027935.quest_desc": [
@@ -517,6 +577,8 @@
 	"quest.126344B9A7D76427.quest_desc": [
 		"250 residents under 9 x 9 blocks of glass. The view from above is worth it at night."
 		"Only a big city can later build the Clockwork Heart that tames your Black Hole."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bGrew into a big city&r."
 	]
 	"quest.126344B9A7D76427.title": "Big City"
 	"quest.12B1AAD262EC47C3.quest_desc": [
@@ -529,6 +591,8 @@
 	"quest.12C8EC0A9A3747E5.title": "Don't Blink"
 	"quest.1308CA272BD1C6CB.quest_desc": [
 		"The table shows three values: Eterna, Quanta and Arcana. The shelves around it determine them."
+		""
+		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.1308CA272BD1C6CB.title": "A Table for Magic"
 	"quest.1319466B08A8FEBF.quest_desc": [
@@ -541,8 +605,12 @@
 	"quest.1337E3783CB338BB.title": "The Longest Chain"
 	"quest.13A3AF1E3CCA6837.quest_desc": [
 		"&bSquare&r quests are the main path, &bround&r ones are optional, &bdiamond-shaped&r ones are challenges."
+		"A &7grey tick&r with a lock means: done, but a quest before it is still missing. You can already use everything anyway."
+		"Which one is missing is written at the bottom of the quest text, or behind the arrow at the top left."
 		"You collect rewards right here in the book. None of them replaces a machine, they just save you some running around."
 		"If you fall off the island, you land back on top. That costs three hearts, but never your life."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.13A3AF1E3CCA6837.title": "How to Read This Book"
 	"quest.14B708061EBE6131.quest_desc": [
@@ -575,6 +643,8 @@
 	"quest.153D3691AD77CBE3.title": "At the Bottom of the Night"
 	"quest.159AB7372EDDAB0D.quest_desc": [
 		"Elsewhere you would have to defeat the Wilden Chimera for this. Here horn, spike and wing grow on the World Tree."
+		""
+		"&6Only turns green after:&r “The Enchanting Apparatus” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.159AB7372EDDAB0D.title": "No Boss, Promise"
 	"quest.15B8DEC2B1647CC3.quest_desc": [
@@ -583,14 +653,21 @@
 	"quest.15B8DEC2B1647CC3.title": "Whale Riding"
 	"quest.163732675499C8ED.quest_desc": [
 		"The experience collects in the socket. Every click on XP gives you up to ten levels."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTook experience out of the socket&r."
 	]
 	"quest.163732675499C8ED.title": "Levels to Take Away"
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Double the yield once more. Beyond it lies the &bCrystal Age&r with platinum, iridium and end stone."
+		""
+		"&6Only turns green after:&r “The Primal Sea”, “More of It” (Chapter 2: Power and Steel) and “The Ore Line” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Steel)."
 	]
 	"quest.164B59A8055B90C3.title": "The Brass Frame"
 	"quest.16607D6D3874E509.quest_desc": [
 		"Every Twin Mirror makes everything one and a half times as fast again. There is a nether star in each."
+		""
+		"&6Only turns green after:&r “World Mirror” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.16607D6D3874E509.title": "Two Mirrors, One Picture"
 	"quest.16624158705A1A9B.quest_desc": [
@@ -623,6 +700,8 @@
 	"quest.1730817C7552CC79.title": "Growing Up Faster"
 	"quest.17497100D06E1F85.quest_desc": [
 		"It smelts without fuel, but it makes soot. Build it far away from the homes."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSmelter built&r."
 	]
 	"quest.17497100D06E1F85.title": "Smoking Chimneys"
 	"quest.174D8A5C27996809.quest_desc": [
@@ -635,6 +714,8 @@
 	"quest.1767ADAC9C636EE1.title": "More Pull"
 	"quest.176DCA4B5CB16339.quest_desc": [
 		"Tame one of the three largest and cross it with your best breeding animal. After that you will need new chests."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA leviathan from the Primal Deep is at my dock&r."
 	]
 	"quest.176DCA4B5CB16339.title": "A Giant for a Pet"
 	"quest.17B582834DB1E3C7.quest_desc": [
@@ -647,6 +728,8 @@
 	"quest.1816AFDD52A7A3AF.title": "Far Sight"
 	"quest.181E18CF2763007B.quest_desc": [
 		"Glow Scales, diamonds, obsidian and a &bTiny Lens&r from your city. With it the tower hits even in the dark."
+		""
+		"&6Only turns green after:&r “Chain Tier 3: Silence”, “Bigger Harpoons” and “Tiny Lenses” (Chapter 3: The Little City)."
 	]
 	"quest.181E18CF2763007B.title": "Harpoons With a Scope"
 	"quest.186ADF4F9369D7E5.quest_desc": [
@@ -659,10 +742,14 @@
 	"quest.18BAE78FD43E22D1.title": "Room Without End"
 	"quest.18EBDA0B5E67D1CB.quest_desc": [
 		"Allthemodium, Vibranium, Unobtainium, netherite blocks, a block of Quantum Alloy and a Star Prism from your loom."
+		""
+		"&6Only turns green after:&r “Vibranium and Unobtainium”, “Quantum Alloy” and “Six Colors in One Stone” (Chapter 5: The World Tree)."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Part 6: Star Alloy"
 	"quest.1919B9EEE8F943ED.quest_desc": [
 		"Click the socket with a stack of cobblestone. At 64 pieces the lights go out and the hole comes on."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA Micro Hole floats above the socket&r."
 	]
 	"quest.1919B9EEE8F943ED.title": "It Is Hungry"
 	"quest.193F9EC140785D31.quest_desc": [
@@ -681,6 +768,9 @@
 	"quest.19761906D85C68E5.title": "Hold Me Tight"
 	"quest.198727BDB9603AF3.quest_desc": [
 		"The rift gets bigger and yields twice as much. &bDiamond, osmium and uranium&r now lie in its depths."
+		""
+		"&6Only turns green after:&r “The Ember Age” and “Red Dust” (Chapter 1: Alone in the Void)."
+		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.198727BDB9603AF3.title": "The Stone Frame"
 	"quest.19EED401216D2003.quest_desc": [
@@ -713,6 +803,8 @@
 	"quest.1B5C81CD579E8933.quest_desc": [
 		"Drink the potion of flying and click with the filter in your hand. It soaks up the effect, two of the long bottles fill it."
 		"Then put it into the pylon. Jump twice and you fly like in creative mode."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI'm flying!&r."
 	]
 	"quest.1B5C81CD579E8933.title": "Flying Without End"
 	"quest.1BD62F128C4C965F.quest_desc": [
@@ -725,14 +817,21 @@
 	"quest.1C0FDDBFE3077035.title": "It Doesn't Get Any Hotter"
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"You hear nothing at this depth anymore. Down here they carry platinum, iridium and end stone."
+		""
+		"&6Only turns green after:&r “Harpoon Tower”, “More of It” (Chapter 2: Power and Steel) and “The Ore Line” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Steel)."
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Chain Tier 3: Silence"
 	"quest.1C405E545E46F3B7.quest_desc": [
 		"Four blocks and four ingots of Allthemodium around a netherite furnace. It always smelts sixteen items at the same time."
+		""
+		"&6Only turns green after:&r “Allthemodium” and “Don't Blink” (Chapter 4: The Black Hole)."
 	]
 	"quest.1C405E545E46F3B7.title": "Sixteen in One Go"
 	"quest.1C539B38E443805F.quest_desc": [
 		"Each further one brings 10,000 more ores and another four Star Remnants. The core keeps getting faster up to the eighth."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSet off two supernovas&r."
 	]
 	"quest.1C539B38E443805F.title": "Once More"
 	"quest.1CF3BD28C312E333.quest_desc": [
@@ -746,6 +845,8 @@
 	"quest.1D28574F5B6956B3.quest_desc": [
 		"Put a &bcrafting table&r at most eight blocks from the core. Down there it then takes apart whatever you put into the core."
 		"Six out of ten ingredients come back, the rest turns into shimmer."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTook something apart&r."
 	]
 	"quest.1D28574F5B6956B3.title": "Built Backwards"
 	"quest.1D5BD5059DA9BFCF.quest_desc": [
@@ -763,6 +864,8 @@
 	"quest.1DD3D485C5EDF561.quest_desc": [
 		"Turbines at 100% give steady power, but the mountain stays small. At 0% there is an eruption every few minutes,"
 		"and it yields a quarter more if you catch all the bombs. In the beginning the bang pays off."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried it out&r."
 	]
 	"quest.1DD3D485C5EDF561.title": "Steam or Bang"
 	"quest.1E34FB3B473BBA4F.quest_desc": [
@@ -770,10 +873,14 @@
 		""
 		"Place the core on your island. After a few seconds the island hangs below itself once more, upside down and in inverted colors."
 		"If you fall down there, the mirror throws you back. If you sneak, you fall through."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.1E34FB3B473BBA4F.title": "Upside Down"
 	"quest.1E47888CF47ACF51.quest_desc": [
 		"A circle with a tail. Aim into the void with the wand and there is new land."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCreated an island with the kite&r."
 	]
 	"quest.1E47888CF47ACF51.title": "An Island Out of Nowhere"
 	"quest.1EDAC42E73E5B4A1.quest_desc": [
@@ -783,10 +890,14 @@
 	"quest.1EF20647D8007EAB.quest_desc": [
 		"Every chord is a &bshape&r on the wheel. Turned around, it is still the same chord."
 		"The wheel tells you when only one tone is off. And every new chord gives 4% more power forever, even if you never play it again."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bFound three chords&r."
 	]
 	"quest.1EF20647D8007EAB.title": "Shapes on the Wheel"
 	"quest.1F3FE54C6163BF09.quest_desc": [
 		"This wand never breaks and places up to 1,024 blocks at once. Have enough material ready."
+		""
+		"&6Only turns green after:&r “Building in the Void” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.1F3FE54C6163BF09.title": "A Thousand Blocks, One Click"
 	"quest.1F9851DC799647EF.quest_desc": [
@@ -796,6 +907,8 @@
 	"quest.1FAEBE52E572AC99.quest_desc": [
 		"Catch a zombie, a skeleton or a spider and click its shadow into the socket."
 		"The socket needs power now, 5 FE per tick from a Flux Point is enough at first."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA shadow orbits my hole&r."
 	]
 	"quest.1FAEBE52E572AC99.title": "The First Shadow"
 	"quest.2033204DD6FEE5FB.quest_desc": [
@@ -804,6 +917,9 @@
 	"quest.2033204DD6FEE5FB.title": "Infinite Cobblestone"
 	"quest.207096AC0915F783.quest_desc": [
 		"The final stage of the City in a Glass. Put it where you like to sit at night."
+		""
+		"&6Only turns green after:&r “Big City” (Chapter 3: The Little City)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy city is a metropolis&r."
 	]
 	"quest.207096AC0915F783.title": "Metropolis"
 	"quest.20C1D7D230D1FAE3.quest_desc": [
@@ -813,6 +929,8 @@
 	"quest.217874FB0A963F5B.quest_desc": [
 		"Let the planet grow out completely and set heat and pressure to at least 95. Collect 1.5 million FE in the anchor."
 		"Then the igniter goes into the single slot in the middle. It won't wait for you."
+		""
+		"&6Only turns green after:&r “Core Tier 5” and “Allthemodium” (Chapter 6: Lighting Stars)."
 	]
 	"quest.217874FB0A963F5B.title": "The Igniter"
 	"quest.2187CA0D5AA91A8F.quest_desc": [
@@ -822,14 +940,20 @@
 	"quest.2192B9F51C639DC3.quest_desc": [
 		"The potion of regeneration needs a ghast tear. The Black Hole from chapter 4 delivers it."
 		"Hellshelves lift enchantments far beyond what normal bookshelves can do."
+		""
+		"&6Only turns green after:&r “A Table for Magic” and “Tears Without Tears” (Chapter 4: The Black Hole)."
 	]
 	"quest.2192B9F51C639DC3.title": "Hot Books"
 	"quest.219D37FB56D682E5.quest_desc": [
 		"Below a &bfurnace&r the fire runs backwards: stone becomes cobblestone, glass becomes sand again."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bUnburned something&r."
 	]
 	"quest.219D37FB56D682E5.title": "Glass to Sand"
 	"quest.21BCFD913AD4718F.quest_desc": [
 		"Compost and water you pipe into the basket are passed on to the tree. You have plenty of leaves from the Moss Moon."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCompost arrives automatically&r."
 	]
 	"quest.21BCFD913AD4718F.title": "The Tree Joins the Meal"
 	"quest.21F51D2A1FA2E591.quest_desc": [
@@ -839,6 +963,8 @@
 	"quest.21F51D2A1FA2E591.title": "Harder Than Iron"
 	"quest.222B547B4B5E4D27.quest_desc": [
 		"With the shrinking device you fit into a block that contains a whole room."
+		""
+		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.222B547B4B5E4D27.title": "Small Enough for the Door"
 	"quest.226CA36A11303733.quest_desc": [
@@ -859,6 +985,9 @@
 		"A cloud rises from a kettle, and water, heat and dust turn it into a storm. &bLightning Masts&r catch its power."
 		"Too few masts and the bolts strike your island. Blocks won't break, but you might."
 		"The loud path: feed it, upgrade it, take cover."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.22F6FAB6110116C7.quest_subtitle": "Raise a thunderstorm and catch its lightning"
 	"quest.22F6FAB6110116C7.title": "Storm Breeding"
@@ -890,6 +1019,8 @@
 	"quest.23F3795A674526CD.title": "Sea and Crystal"
 	"quest.2494560D81287BD9.quest_desc": [
 		"It transforms blocks placed right next to it. At first it is asleep: wake it by right-clicking with some food, JEI shows you what it likes."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.2494560D81287BD9.title": "Living Goo"
 	"quest.249739FADC813E35.quest_desc": [
@@ -898,6 +1029,8 @@
 	"quest.249739FADC813E35.title": "Black and Useful"
 	"quest.24C51BF1007E4731.quest_desc": [
 		"A market brings in emeralds. If two cities have a market, they trade missing materials with each other."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMarket built&r."
 	]
 	"quest.24C51BF1007E4731.title": "Market Day"
 	"quest.24FAC3B772FF382B.quest_desc": [
@@ -924,16 +1057,26 @@
 	"quest.2608F12C37D84E51.quest_desc": [
 		"&bChain Tier 2&r reaches into the Crystal Current. Diamond, osmium, uranium and certus quartz are waiting there."
 		"The catches down there also lose &bGlow Scales&r."
+		""
+		"&6Only turns green after:&r “The Deep Sky” and “Red Dust” (Chapter 1: Alone in the Void)."
+		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.2608F12C37D84E51.title": "A Longer Chain"
 	"quest.2631753045CAF8AF.quest_desc": [
 		"Can't make up your mind, or already playing for the third time?"
 		"Take the &bSky Die&r in your hand and right-click. It draws one resource path and one power path for you."
 		"Whether you listen to it is up to you."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bRolled&r."
 	]
 	"quest.2631753045CAF8AF.title": "Let the Sky Decide"
 	"quest.268BAE55CD284083.quest_desc": [
 		"Your resource path now works without you. Put a chest next to it and watch it fill up."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “The Crane Fishes Alone”. Build the Helmsman and the Harvest Claw for your crane."
+		"&bMini Planet:&r “Mining Laser”. Build a Mining Laser Mk1."
+		"&bTime Rift Mine:&r “It Ticks by Itself”. Build the Clockwork."
 	]
 	"quest.268BAE55CD284083.title": "Never by Hand Again"
 	"quest.269683DBEBB92E3F.quest_desc": [
@@ -946,6 +1089,8 @@
 	"quest.26C55DD1EBF52ACF.title": "Collecting Enchanted Books"
 	"quest.26C6274E9E530A2D.quest_desc": [
 		"&bLightning rods&r turn surplus power into shimmer. You surely have some to spare."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCondensed power into shimmer&r."
 	]
 	"quest.26C6274E9E530A2D.title": "Lightning Into Shimmer"
 	"quest.26EB45BC07A1823F.quest_desc": [
@@ -956,14 +1101,24 @@
 	"quest.26EC27CCE397FEF3.quest_desc": [
 		"A water bucket on the heart, compost into the menu. After a good half minute the little tree is standing."
 		"Water nearby waters it automatically, and so does a Storm Kettle."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy World Tree is standing&r."
 	]
 	"quest.26EC27CCE397FEF3.title": "Water It and Wait"
 	"quest.26F9DDA26C661C93.quest_desc": [
 		"45 blocks in every direction, and all of it inside a single block. The ingredient for that is Dark Matter."
+		""
+		"&6Only turns green after:&r “Bigger on the Inside” and “Dark Matter” (Chapter 4: The Black Hole)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy palace is standing&r."
 	]
 	"quest.26F9DDA26C661C93.title": "A Palace in Your Pocket"
 	"quest.270250E7774687AD.quest_desc": [
 		"Third tier. Platinum, iridium and end stone join in."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “Chain Tier 3: Silence”. Build Chain Tier 3."
+		"&bMini Planet:&r “Core Tier 3: Ember”. Build Core Tier 3."
+		"&bTime Rift Mine:&r “The Brass Frame”. Build the Brass Frame."
 	]
 	"quest.270250E7774687AD.title": "Deeper In"
 	"quest.27481D83F2075805.quest_desc": [
@@ -982,6 +1137,8 @@
 	"quest.27F1688F9BBF4815.quest_desc": [
 		"Igniter into the anchor, choose the Origin, reach at least &bdepth 150&r and then let everything collapse on purpose, just this once."
 		"You get five times the loot, four &bEternal Moments&r and 25% more forever."
+		""
+		"&6This also unlocks:&r “Back to the Beginning” (Chapter 6: Lighting Stars)."
 	]
 	"quest.27F1688F9BBF4815.title": "The Turning"
 	"quest.27F19F5D5A19099F.quest_desc": [
@@ -1041,6 +1198,8 @@
 	"quest.2A6D7CFCD1EFC9D5.quest_desc": [
 		"From core tier 2: &bdiamond&r 52 / 92, &bosmium&r 36 / 70, &bcertus quartz&r 8 / 72, &bsky stone&r 4 / 90, &bobsidian&r 96 / 58"
 		"Pressure eats fuel, so fill up first. Later on, power takes over."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.2A6D7CFCD1EFC9D5.title": "Cheat Sheet: Treasures"
 	"quest.2A84394484DB2255.quest_desc": [
@@ -1050,15 +1209,22 @@
 	"quest.2ADD13D436950009.quest_desc": [
 		"The &bHelmsman&r casts and strikes, the &bHarvest Claw&r clears the back. Together they no longer need you."
 		"Turn on the output in the menu and put a chest next to the crane."
+		""
+		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Steel)."
 	]
 	"quest.2ADD13D436950009.title": "The Crane Fishes Alone"
 	"quest.2AFB227A64C3BE13.quest_desc": [
 		"The nether star goes into the last Storm Heart. After that a storm stands above your island that never ends."
+		""
+		"&6Only turns green after:&r “The Hurricane” and “The Nether Star” (Chapter 4: The Black Hole)."
+		"&6This also unlocks:&r “The Last Tier” (Chapter 4: The Black Hole)."
 	]
 	"quest.2AFB227A64C3BE13.title": "The Eternal Storm"
 	"quest.2B08F421676CC26F.quest_desc": [
 		"Plants, meat or stone: bait and depth together decide &bwho&r bites."
 		"You surely have saplings and wheat lying around in your chest already. Without bait it just takes longer."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried all three baits&r."
 	]
 	"quest.2B08F421676CC26F.title": "Who Likes What?"
 	"quest.2BAD28F5DD699D69.quest_desc": [
@@ -1072,10 +1238,15 @@
 	"quest.2C1E2E10185C888D.title": "More Ore, Less Stone"
 	"quest.2C2538C3A7E20313.quest_desc": [
 		"Set up six crystals and fill all three bars. With quartz and full resonance you reach around 1,500 FE per tick."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy song has three different chords&r."
+		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
 	]
 	"quest.2C2538C3A7E20313.title": "Six Crystals, One Song"
 	"quest.2CF6C7FFD0414605.quest_desc": [
 		"100,000 mass, then it ignites. Compressed cobblestone counts many times over."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA sun burns above my island&r."
 	]
 	"quest.2CF6C7FFD0414605.title": "Let There Be Light"
 	"quest.2D564F1DA4D9CB2B.quest_desc": [
@@ -1096,6 +1267,8 @@
 	"quest.2DD24ECC277CCA75.title": "Foreign Branches"
 	"quest.2DD9EB47CB6A3C89.quest_desc": [
 		"Since the Turning, two metals lie in the Origin that exist nowhere else. Rare and very deep down."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTwo metals I had never seen&r."
 	]
 	"quest.2DD9EB47CB6A3C89.title": "What Was Not There Before"
 	"quest.2E35C8523DA02A7B.quest_desc": [
@@ -1105,6 +1278,8 @@
 	"quest.2E4B86475DAB4F17.quest_desc": [
 		"More water gives a few strong bolts, more heat gives many weak ones. Together they decide the size."
 		"Mast Mk1 catches 20,000 FE per bolt and one bolt every two seconds. Anything above that is lost."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried it out&r."
 	]
 	"quest.2E4B86475DAB4F17.title": "Water Against Heat"
 	"quest.2E577B6EF47631AB.quest_desc": [
@@ -1125,6 +1300,11 @@
 	"quest.2E9EB975354D1C79.title": "Red Dust"
 	"quest.2EA929CCBD2E5B81.quest_desc": [
 		"Your first nether star goes into the last tier of your power source. Fully built out it delivers 20 million FE per tick."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bSound Power Plant:&r “Music of the Spheres”. Build the Resonance Core 5."
+		"&bStorm Breeding:&r “The Eternal Storm”. Build the Storm Heart 5."
+		"&bVolcano Breeding:&r “The World Forge”. Build the Ember Heart World Forge."
 	]
 	"quest.2EA929CCBD2E5B81.title": "The Last Tier"
 	"quest.2EB40FEB4E1ADE47.quest_desc": [
@@ -1143,6 +1323,8 @@
 	"quest.2FD4987871114BB5.quest_desc": [
 		"Under &bWhere to?&r choose the Green Meadow and click &bSet out&r. You can watch it through the gate."
 		"After about a minute it is back. What it brought home is under &bHaul&r."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe golem is back&r."
 	]
 	"quest.2FD4987871114BB5.title": "To the Meadow and Back"
 	"quest.300E22017A53AFBF.quest_desc": [
@@ -1166,14 +1348,26 @@
 	"quest.31658FFFDFBAE57D.quest_desc": [
 		"The third Ember Heart allows 13 layers. Turbine Mk3 contains a &bTiny Gearbox&r and handles 300,000 FE per tick."
 		"From now on you sometimes find &bVolcanic Glass&r in the bombs."
+		""
+		"&6Only turns green after:&r “A Real Mountain” and “Tiny Gearboxes” (Chapter 3: The Little City)."
+		"&6This also unlocks:&r “Power in Abundance” (Chapter 3: The Little City)."
 	]
 	"quest.31658FFFDFBAE57D.title": "The Stratovolcano"
 	"quest.316B16F603B2E853.quest_desc": [
 		"Every Winch Motor pulls the chain 50% faster. If the power fails, everything carries on at its old speed."
+		""
+		"&6Only turns green after:&r “The Crane Fishes Alone” and “The First Power” (Chapter 2: Power and Steel)."
 	]
 	"quest.316B16F603B2E853.title": "Power Makes It Faster"
 	"quest.319F327C781CE7EB.quest_desc": [
 		"Your power source is running. That is enough for the first machines."
+		""
+		"&6First:&r Tick off one of these paths: “Sound Power Plant”, “Storm Breeding” or “Volcano Breeding”. Its chapter then appears on the left of the book."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bSound Power Plant:&r “The First Song”. Place three Glass Crystals around the Sound Heart and find the first chord that fits."
+		"&bStorm Breeding:&r “The Little Cloud”. Build the Storm Kettle and two Lightning Masts. Add water and heat and wait for the first lightning bolt. Then tick the quest off there."
+		"&bVolcano Breeding:&r “Steam in the Line”. Build the Vent Core and a Steam Turbine Mk1."
 	]
 	"quest.319F327C781CE7EB.title": "The First Power"
 	"quest.31AD64C55D638D59.quest_desc": [
@@ -1182,6 +1376,8 @@
 	"quest.31AD64C55D638D59.title": "It Rains Stardust"
 	"quest.31E7FC68F97D711B.quest_desc": [
 		"Put the crystal into the crafting table together with the wand. After that it places blocks in midair or on the far side of a wall."
+		""
+		"&6Only turns green after:&r “Extend Instead of Place” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.31E7FC68F97D711B.title": "Building in the Void"
 	"quest.32000BC2BA511223.quest_desc": [
@@ -1190,6 +1386,8 @@
 		"A planet grows above an anchor, block by block. &bHeat and pressure&r decide which ores end up in its crust."
 		"You feed it cobblestone, surround it with lasers, moons and rings, and in the end you blow it up."
 		"The calm path: set it up, watch it, build it out."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.32000BC2BA511223.quest_subtitle": "Grow a little planet and drill into it"
 	"quest.32000BC2BA511223.title": "Mini Planet"
@@ -1201,6 +1399,11 @@
 	"quest.3220DD71D9BEDBE3.quest_desc": [
 		"You have pushed your resource path to its very limit once and received something unique for it."
 		"From now on there are two metals that were nowhere to be found before."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “Out of Its Skin”. Raise a leviathan at the Dock to level 10 and let it shed its skin. You need two Elder Scales."
+		"&bMini Planet:&r “Supernova”. Ignite a supernova and take the four Star Remnants out of the anchor."
+		"&bTime Rift Mine:&r “The Turning”. Let the rift collapse with the Turning Igniter and collect the four Eternal Moments."
 	]
 	"quest.3220DD71D9BEDBE3.title": "Back to the Beginning"
 	"quest.32EE76BA0B43CF0F.quest_desc": [
@@ -1221,6 +1424,8 @@
 	"quest.332A02EE4A739A19.title": "Deep Glass"
 	"quest.332D8817E9DFF555.quest_desc": [
 		"Right-click a kind of loot in the menu and the hole swallows it again right away. That way rotten flesh feeds the next zombie."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe hole eats its own loot&r."
 	]
 	"quest.332D8817E9DFF555.title": "Second Helping"
 	"quest.334CEF576F20D783.quest_desc": [
@@ -1278,6 +1483,8 @@
 	"quest.35E5FB421E17F7C7.quest_desc": [
 		"Two circles that share a star. Golden hourglasses speed up machines, violet ones monster spawners."
 		"The city and your power and resource paths won't be rushed by them."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAn hourglass makes time run faster&r."
 	]
 	"quest.35E5FB421E17F7C7.title": "The Hourglass"
 	"quest.35F38A5FEB6ED5A5.quest_desc": [
@@ -1286,10 +1493,14 @@
 	"quest.35F38A5FEB6ED5A5.title": "The Ring Transforms"
 	"quest.35F39B780A2737E5.quest_desc": [
 		"Put food into the &bStore&r tab, fastest with a shift-click. Where there is food and beds, people move in."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSomeone lives in my city&r."
 	]
 	"quest.35F39B780A2737E5.title": "The First Ones Move In"
 	"quest.360E100011474585.quest_desc": [
 		"Diamond, amethyst, glowstone and a Tiny Lens from your city."
+		""
+		"&6Only turns green after:&r “A Moon Rises” and “Tiny Lenses” (Chapter 3: The Little City)."
 	]
 	"quest.360E100011474585.title": "Mining Laser Mk3"
 	"quest.3624B5C26A2C871B.quest_desc": [
@@ -1299,6 +1510,8 @@
 	"quest.36833BAFC7E50389.quest_desc": [
 		"Brew in this order: &bAwkward Potion&r, then phantom membrane, then fermented spider eye, then popped chorus fruit."
 		"Add redstone twice and the potion lasts half an hour. Phantoms come from zombie and chicken in the Black Hole."
+		""
+		"&6Only turns green after:&r “A Pillar Full of Effects” and “Shadows Collide” (Chapter 4: The Black Hole)."
 	]
 	"quest.36833BAFC7E50389.title": "Wings From a Bottle"
 	"quest.3689A2F26F313DF5.quest_desc": [
@@ -1312,6 +1525,8 @@
 	"quest.372D7C3F503BCB7F.quest_desc": [
 		"Sneak and right-click with an empty hand to open and secure right away, no menu needed."
 		"From 75% unrest on, weak monsters come out. They vanish as soon as the rift closes."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.372D7C3F503BCB7F.title": "A Quick Grab"
 	"quest.3743AEB2D5AB8F57.quest_desc": [
@@ -1324,6 +1539,8 @@
 		"Leviathans swim below the islands, and ore grows on their backs. You haul them up with a &bChain Crane&r."
 		"The deeper the chain reaches, the bigger the catch. Later you tame them, breed them and ride them."
 		"The living path: choose bait, strike at the right moment, make friends."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.37E8B8ABAA2593D1.quest_subtitle": "Pull giants out of the void that carry ore on their backs"
 	"quest.37E8B8ABAA2593D1.title": "Leviathan Fishing"
@@ -1340,6 +1557,8 @@
 	"quest.385CCDFF227B9BFB.title": "The Star Loom"
 	"quest.3874034B466EF041.quest_desc": [
 		"16 residents, 32 glass, 64 planks and 16 iron. After that the dome needs 5 x 5 blocks, so make room first."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bGrew into a town&r."
 	]
 	"quest.3874034B466EF041.title": "Town"
 	"quest.3897746A631C8381.quest_desc": [
@@ -1347,6 +1566,8 @@
 		""
 		"A Chain Winch at the edge of the island, facing outward. In front of it you need about 40 blocks of open air."
 		"Don't put it where something else is already floating above your island."
+		""
+		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
 	]
 	"quest.3897746A631C8381.title": "Something Is Drifting Out There"
 	"quest.38B03FFC94829FC3.quest_desc": [
@@ -1368,10 +1589,14 @@
 	"quest.398C205B4EEE46BF.title": "More Chain"
 	"quest.39954A64CE7CDF43.quest_desc": [
 		"Build yourself a spot with a view of everything floating above your island."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI have a viewing platform&r."
 	]
 	"quest.39954A64CE7CDF43.title": "Box Seat"
 	"quest.39B3BFCE51C2C25B.quest_desc": [
 		"One for iron, one for diamonds, one just to look at. You choose which."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSix planets orbit my sun&r."
 	]
 	"quest.39B3BFCE51C2C25B.title": "Six Worlds"
 	"quest.39EF12484CCBA22D.quest_desc": [
@@ -1392,6 +1617,11 @@
 	"quest.3A88FF9A0FD43209.title": "Finely Chopped"
 	"quest.3A97F325EF1A5E47.quest_desc": [
 		"Fourth tier. From now on you also find ancient debris."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “Chain Tier 4: Abyss”. Build Chain Tier 4."
+		"&bMini Planet:&r “Core Tier 4: Crystal”. Build Core Tier 4."
+		"&bTime Rift Mine:&r “The Crystal Frame”. Build the Crystal Frame."
 	]
 	"quest.3A97F325EF1A5E47.title": "What the Depths Hold"
 	"quest.3B4980FAC151EDB5.quest_desc": [
@@ -1408,6 +1638,9 @@
 		"A volcano grows next to your island. Its pressure drives &bturbines&r, or it builds up until the mountain erupts."
 		"Every eruption adds a layer to the mountain. You decide &bwhat&r it is made of, and that stays forever."
 		"The heavy path: stack layers, build up pressure, let it blow."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.3BE53C61AD328A0B.quest_subtitle": "Let a mountain grow and catch what it spits out"
 	"quest.3BE53C61AD328A0B.title": "Volcano Breeding"
@@ -1428,6 +1661,8 @@
 		""
 		"The solar system was only the run-up. Now you raise a Heart of the Sky, and that takes the best from every corner of your island."
 		"Put the pedestal where there is a lot of open sky above. Right-click shows what is still missing. You can pick it up at any time, it keeps everything."
+		""
+		"&6Only turns green after:&r “The First Orbit” (Chapter 6: Lighting Stars)."
 	]
 	"quest.3D3AC06BC547424B.title": "An Empty Pedestal"
 	"quest.3D539C15F5058599.quest_desc": [
@@ -1482,6 +1717,9 @@
 	"quest.3FBE97CA2D907C41.title": "Concrete by the Ton"
 	"quest.40263FF7E6DDDB61.quest_desc": [
 		"Netherite and diamond blocks. The planet now measures 15 blocks, so you should have made room below it."
+		""
+		"&6Only turns green after:&r “Core Tier 4: Crystal” and “Up to the Crown” (Chapter 5: The World Tree)."
+		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.40263FF7E6DDDB61.title": "Core Tier 5"
 	"quest.406B9EC9EB5F551D.quest_desc": [
@@ -1494,6 +1732,8 @@
 	"quest.40707CF4066FD0AB.title": "Growth Ring 2"
 	"quest.40E6A361B15BD929.quest_desc": [
 		"&bSand&r 50 / 4, &bgravel&r 4 / 40, &bclay&r 8 and almost no pressure. Sand and gravel stick to the planet until you mine them."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.40E6A361B15BD929.title": "Cheat Sheet: Sand and Soil"
 	"quest.415A7E875DAFF96D.quest_desc": [
@@ -1511,16 +1751,22 @@
 	"quest.4195DF8F749967E3.title": "Three Become One"
 	"quest.41B4B4B50998B955.quest_desc": [
 		"A &blectern&r copies rare things for shimmer: enchanted books, totems, smithing templates. You keep the original."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCopied something&r."
 	]
 	"quest.41B4B4B50998B955.title": "A Fair Copy"
 	"quest.4204BC15481BD7A9.quest_desc": [
 		"Crystal Current, from chain 2. &bPlants&r: Crystal Whale (diamond, emerald, fluorite, amethyst)"
 		"&bMeat&r: Obsidiback (osmium, uranium, obsidian), &bstone&r: Skybell (certus quartz, sky stone, redstone)"
 		"Silence, from chain 3. &bPlants&r: End Nautilus (end stone), &bmeat&r: Lanternmaw (platinum, iridium), &bstone&r: Silver Manta (silver, lead)"
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4204BC15481BD7A9.title": "Cheat Sheet: Middle Zones"
 	"quest.420E7B0C5F3AE127.quest_desc": [
 		"Next to the pond stands a chest with emergency supplies. The wheat seeds and sugar cane in it exist only once, so plant them."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bChest emptied&r."
 	]
 	"quest.420E7B0C5F3AE127.title": "The Old Chest"
 	"quest.421E4526E605C585.quest_desc": [
@@ -1546,6 +1792,8 @@
 	"quest.435BA1E960B9D629.title": "Lucky You"
 	"quest.43623ABE1F4DBB31.quest_desc": [
 		"Two mirrors looking at each other. Somewhere far in the back you are waving at yourself."
+		""
+		"&6Only turns green after:&r “World Mirror” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.43623ABE1F4DBB31.title": "Endless Mirror"
 	"quest.436FDCFC4D3AA8A7.quest_desc": [
@@ -1555,6 +1803,8 @@
 	"quest.437C264B6AA43A5F.quest_desc": [
 		"With &bRepeat: on&r it sets out again and again, with &bChest: on&r it puts the haul into chests next to the gate."
 		"Pipes or an ME Storage Bus can also take it out at the sides and from below."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bIt sets out on its own&r."
 	]
 	"quest.437C264B6AA43A5F.title": "Go Ahead and Sleep"
 	"quest.439DA954904555A9.quest_desc": [
@@ -1563,6 +1813,9 @@
 	"quest.439DA954904555A9.title": "Faster and Thriftier"
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"The planet gets even bigger. Platinum, iridium and end stone become possible."
+		""
+		"&6Only turns green after:&r “Mining Laser Mk2”, “More of It” (Chapter 2: Power and Steel) and “The Ore Line” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Steel)."
 	]
 	"quest.43A42D86BB23A88D.title": "Core Tier 3: Ember"
 	"quest.43FB74F87E54FC23.quest_desc": [
@@ -1575,6 +1828,8 @@
 	"quest.44B22EC22E09AB07.title": "More Channels"
 	"quest.44CB069A6DC784F5.quest_desc": [
 		"Four gearboxes, two lenses, gold, redstone, emeralds and a clock. Your big city will be busy with it for quite a while."
+		""
+		"&6Only turns green after:&r “Big City” (Chapter 3: The Little City)."
 	]
 	"quest.44CB069A6DC784F5.title": "A Heart Made of Gears"
 	"quest.44F6FBC7C9868603.quest_desc": [
@@ -1611,6 +1866,8 @@
 		"Right-click opens the device, where you set the size: minus makes you smaller, plus makes you bigger."
 		"Sneak and right-click to transform, and again to change back. It costs a little power each time."
 		"Tiny, you fit through any gap. Giant, you can see across the whole island."
+		""
+		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Steel)."
 	]
 	"quest.46BFEC18BDD41F1F.title": "Two Blocks Are Too Tall"
 	"quest.46DCDD7257478279.quest_desc": [
@@ -1623,12 +1880,16 @@
 		"Behind the &bTime Rift&r lies an ancient world, and its blocks come flying over to you. The longer it stays open, the deeper it reaches."
 		"But it also grows more and more restless. Secure too late and it collapses, and part of the loot is gone."
 		"The daring path: wait a little longer, or secure it now?"
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.474CFD81283D09E9.quest_subtitle": "Tear a hole into the past and pull out whatever lies there"
 	"quest.474CFD81283D09E9.title": "Time Rift Mine"
 	"quest.4758B8BE4EB75CB5.quest_desc": [
 		"Wreck Whale, Sculk Drake and Abyss Bell. From here on you also find ancient debris."
 		"Make room before you haul it up. The Sculk Drake is longer than your first island."
+		""
+		"&6This also unlocks:&r “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.4758B8BE4EB75CB5.title": "Chain Tier 4: Abyss"
 	"quest.475B98776D3791F5.quest_desc": [
@@ -1687,10 +1948,14 @@
 	"quest.4A570C10568AD025.title": "Stronger Masts"
 	"quest.4AD22E8B1F00B2BD.quest_desc": [
 		"Diamonds, obsidian, Time Shards and a &bTiny Lens&r from your city. Four of them, and even the Crystal Age settles down."
+		""
+		"&6Only turns green after:&r “The Brass Frame”, “Stronger Pylons” and “Tiny Lenses” (Chapter 3: The Little City)."
 	]
 	"quest.4AD22E8B1F00B2BD.title": "Pylons With an Eye for It"
 	"quest.4B22298704FF476F.quest_desc": [
 		"A bed, chests, a window to the west. Whatever you carve out stays open until you press &bHeal&r."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI live in the tree&r."
 	]
 	"quest.4B22298704FF476F.title": "Moving In"
 	"quest.4B5EE76E8E4F7343.quest_desc": [
@@ -1698,6 +1963,8 @@
 		"Pick &bone&r of the paths on the right. Each of them leads all the way to the end, and each plays differently."
 		"Click a path and check it off. Its own chapter then appears on the left side of the book."
 		"You are not choosing forever. You can start a second path at any time."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4B5EE76E8E4F7343.title": "Where Does the Ore Come From?"
 	"quest.4B8042203BAD6A35.quest_desc": [
@@ -1709,6 +1976,8 @@
 		"&bDied?&r Your things are in a gravestone. The obituary in your inventory tells you where it is."
 		"&bTwo recipes from the same ingredients?&r Then a small button appears next to the result, and you pick one."
 		"&bToo dark?&r The button at the bottom left of the inventory toggles the dark menus."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4B874F03777B1FA1.title": "Even More Little Helpers"
 	"quest.4BA0323BA564C225.quest_desc": [
@@ -1721,7 +1990,14 @@
 	]
 	"quest.4BA806095CBE5031.title": "Something Pulls You In"
 	"quest.4BF7D647B9C10D97.quest_desc": [
-		"Your resource path is running. This quest completes itself as soon as you get far enough in the chapter of your path."
+		"Your resource path is running. This quest completes itself, you do not need copper for it."
+		""
+		"&6First:&r Tick off one of these paths: “Leviathan Fishing”, “Mini Planet” or “Time Rift Mine”. Its chapter then appears on the left of the book."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “It's Biting!”. Build the Chain Crane, cast it and bring up your first catch."
+		"&bMini Planet:&r “Feeding Time”. Build the Planet Anchor and put cobblestone into the feed slots on the left. Then tick the quest off there."
+		"&bTime Rift Mine:&r “The First Look Back”. Build the Time Anchor, open the rift and secure the harvest from depth 25 on."
 	]
 	"quest.4BF7D647B9C10D97.title": "The Sky Provides"
 	"quest.4BFB1C2612EDF90B.quest_desc": [
@@ -1736,10 +2012,14 @@
 	"quest.4C45220A41779E7F.title": "Milk From a Tree"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Put the Storm Heart into the kettle. The cloud gets darker, wider and louder."
+		""
+		"&6Only turns green after:&r “The Little Cloud” and “Power Without Cables” (Chapter 2: Power and Steel)."
 	]
 	"quest.4C80CFBB435F029D.title": "The Heart of the Thunderstorm"
 	"quest.4CD230ADD8C39B5F.quest_desc": [
 		"Hang three shooting stars in the sky and draw lines between them. The shape decides the spell, the color its kind."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bConnected three stars in a circle&r."
 	]
 	"quest.4CD230ADD8C39B5F.title": "The First Constellation"
 	"quest.4CE2287965E612AB.quest_desc": [
@@ -1753,6 +2033,11 @@
 	"quest.4CFA1C9CEAA0AC83.title": "Core of the Foreign Islands"
 	"quest.4D154854AAE805BD.quest_desc": [
 		"Your resource path has reached its second tier. Diamond, osmium, uranium and certus quartz join in now."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “A Longer Chain”. Build Chain Tier 2."
+		"&bMini Planet:&r “A Little More Pressure”. Build Core Tier 2."
+		"&bTime Rift Mine:&r “The Stone Frame”. Build the Stone Frame."
 	]
 	"quest.4D154854AAE805BD.title": "One Step Further"
 	"quest.4D4FFD4BF1722937.quest_desc": [
@@ -1766,15 +2051,23 @@
 	"quest.4D9938D6332B5397.quest_desc": [
 		"The slot at the bottom left of the winch is for lures. Sand attracts deserts, snow the cold islands."
 		"Meadows, deserts and snowy islands drift by. The other kinds need a better drum."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAttracted an island with a lure&r."
 	]
 	"quest.4D9938D6332B5397.title": "The Right Lure"
 	"quest.4DBDC7198DFDA847.quest_desc": [
 		"Netherite and diamond blocks can hold even a Star Whale. It carries a garden and the rare Allthemodium."
+		""
+		"&6Only turns green after:&r “Chain Tier 4: Abyss” and “Up to the Crown” (Chapter 5: The World Tree)."
+		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.4DBDC7198DFDA847.title": "Chain Tier 5: Star Floor"
 	"quest.4E37384183F7ABC9.quest_desc": [
 		"The giant bases have room for your ME system in the middle and halls for every theme around it. They need 15,000 to 40,000 blocks."
 		"So click a device of your ME network instead of a chest, then the material comes straight from there."
+		""
+		"&6Only turns green after:&r “The First Hall” and “Your First ME Network” (Chapter 3: The Little City)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy base is standing&r."
 	]
 	"quest.4E37384183F7ABC9.title": "Everything Under One Roof"
 	"quest.4E74172DBF3E90F3.quest_desc": [
@@ -1785,6 +2078,9 @@
 	"quest.4E774F1F95B6AAC9.quest_desc": [
 		"Coal is no lasting solution. Pick &bone&r power source."
 		"All paths give roughly the same amount at the same tier. They just look completely different and want to be treated differently."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4E774F1F95B6AAC9.title": "Where Does the Power Come From?"
 	"quest.4EA65814621734C5.quest_desc": [
@@ -1808,6 +2104,8 @@
 		"&bPlants&r: Mossback (sand, clay, coal), deeper Copperhump (copper, gold, nickel)"
 		"&bMeat&r: Frost Ray (lapis, tin, aluminum), deeper Ember Eel (quartz, glowstone, magma)"
 		"&bStone&r: Pebblefin (iron, coal, gravel), deeper Redbell (redstone, lead, silver)"
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4F2E47DEEEEC9805.title": "Cheat Sheet: Upper Zones"
 	"quest.4F3466948D06DD1F.quest_desc": [
@@ -1828,18 +2126,26 @@
 	"quest.4FAF24218AE5452D.title": "Diamond Threads"
 	"quest.4FB8AA2469BF0917.quest_desc": [
 		"Four walls, a roof and a bed. The rest is a matter of taste."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy house is finished&r."
 	]
 	"quest.4FB8AA2469BF0917.title": "A House at Last"
 	"quest.4FC9ED8876B48277.quest_desc": [
 		"Six crystals, four tones per bar and three bars. Now it is worth writing a real song."
+		""
+		"&6Only turns green after:&r “They Grow” and “Power Without Cables” (Chapter 2: Power and Steel)."
 	]
 	"quest.4FC9ED8876B48277.title": "Resonance Core: Ringing"
 	"quest.50219247A96EB5F9.quest_desc": [
 		"Twelve crystals, six bars and a glow in the sky. Sit down next to it some night."
+		""
+		"&6This also unlocks:&r “A Quarter of a Million” (Chapter 4: The Black Hole)."
 	]
 	"quest.50219247A96EB5F9.title": "The Symphony"
 	"quest.506B9751BE48942F.quest_desc": [
 		"Even more surface, even rarer ores. From now on you also find ancient debris."
+		""
+		"&6This also unlocks:&r “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.506B9751BE48942F.title": "Core Tier 4: Crystal"
 	"quest.50C90253C3F1D8C3.quest_desc": [
@@ -1859,6 +2165,8 @@
 	"quest.51AF7BF4899164CF.quest_desc": [
 		"The ritual needs 40 million FE per tick for ten minutes. One power plant manages 20 million, so plan on all three."
 		"If the power fails, the heart grows weaker. If it returns, it carries on. You can't lose anything."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSound, storm and volcano run at the same time&r."
 	]
 	"quest.51AF7BF4899164CF.title": "All Three Power Plants"
 	"quest.51BC61D6C8BBCD95.quest_desc": [
@@ -1867,6 +2175,8 @@
 	"quest.51BC61D6C8BBCD95.title": "More Voltage"
 	"quest.51BE4CC07D675EFD.quest_desc": [
 		"From core tier 3 on you can give your planet moons. The Orbit Station goes near the anchor, with a chest next to it."
+		""
+		"&6Only turns green after:&r “Core Tier 3: Ember” and “A Real City” (Chapter 3: The Little City)."
 	]
 	"quest.51BE4CC07D675EFD.title": "A Moon Rises"
 	"quest.51CFCBA8973E5249.quest_desc": [
@@ -1897,6 +2207,8 @@
 	"quest.531BA92981D1E0FF.title": "Patterns and Commands"
 	"quest.5334E5E52F727825.quest_desc": [
 		"Below an &banvil&r worn things become whole again. It only costs a little shimmer."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bRefreshed something&r."
 	]
 	"quest.5334E5E52F727825.title": "As Good as New"
 	"quest.5338BED35304EE5F.quest_desc": [
@@ -1905,6 +2217,8 @@
 	"quest.5338BED35304EE5F.title": "A Good Scrub Helps"
 	"quest.53A92464E6B172B5.quest_desc": [
 		"Two nether stars, all three hearts and its best body. That is as much golem as you can get."
+		""
+		"&6Only turns green after:&r “As if Cast in One Piece” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.53A92464E6B172B5.title": "A Golem of Stars"
 	"quest.53D3129CC55E78C3.quest_desc": [
@@ -1914,11 +2228,17 @@
 	"quest.5420AB07CF55A4B7.quest_desc": [
 		"A leviathan at the dock can molt at &blevel 10&r. It starts small again and in return brings 25% more ore forever."
 		"What remains is a mountain of ore and at least two &bElder Scales&r. This works up to eight times."
+		""
+		"&6Only turns green after:&r “Chain Tier 5: Star Floor” and “Allthemodium” (Chapter 6: Lighting Stars)."
+		"&6This also unlocks:&r “Back to the Beginning” (Chapter 6: Lighting Stars)."
 	]
 	"quest.5420AB07CF55A4B7.title": "Out of Its Skin"
 	"quest.54B27752BF772E19.quest_desc": [
 		"Insert the third Storm Heart and add masts Mk3, there is a Tiny Gearbox in each. They withstand 20 million FE per bolt."
 		"With quartz in the kettle you reach around 25,000 FE per tick."
+		""
+		"&6Only turns green after:&r “No Bolt Goes Astray” and “Tiny Gearboxes” (Chapter 3: The Little City)."
+		"&6This also unlocks:&r “Power in Abundance” (Chapter 3: The Little City)."
 	]
 	"quest.54B27752BF772E19.title": "The Supercell"
 	"quest.550FBDC77D44120B.quest_desc": [
@@ -1952,6 +2272,8 @@
 	"quest.5729F764ECF6E4EB.quest_desc": [
 		"Diamond blocks and amethyst around the old heart. With diamonds in the kettle you can get up to 290,000 FE per tick."
 		"The hurricane is wide. Check in the menu whether your masts still catch everything."
+		""
+		"&6This also unlocks:&r “A Quarter of a Million” (Chapter 4: The Black Hole)."
 	]
 	"quest.5729F764ECF6E4EB.title": "The Hurricane"
 	"quest.576D08034BF04525.quest_desc": [
@@ -1961,18 +2283,26 @@
 	"quest.5786EDEF46B3D553.quest_desc": [
 		"Right-click the heart to see a wheel with twelve tones. Click some of them. If they fit together, the chord goes into your &bChords&r book."
 		"You can take the power from the heart or from any crystal."
+		""
+		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
 	]
 	"quest.5786EDEF46B3D553.title": "The First Song"
 	"quest.578F2D26EFD0C589.quest_desc": [
 		"19 layers. Its shadow now reaches your island. Diamond as a layer gives 30% more heat."
+		""
+		"&6This also unlocks:&r “A Quarter of a Million” (Chapter 4: The Black Hole)."
 	]
 	"quest.578F2D26EFD0C589.title": "Ember Heart: Giant Volcano"
 	"quest.58501B30156664DF.quest_desc": [
 		"A small button in the inventory opens the cosmetic armor. What you put there is what people see, the real armor still protects you."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI look good&r."
 	]
 	"quest.58501B30156664DF.title": "Pretty Instead of Heavy"
 	"quest.588B02E72C31A4CD.quest_desc": [
 		"The Star Cradle needs the best of every chapter. This one you only get at the end of your resource path."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI have one to spare&r."
 	]
 	"quest.588B02E72C31A4CD.title": "Part 1: The Unique One"
 	"quest.588D6E34EDD5E48F.quest_desc": [
@@ -1990,6 +2320,9 @@
 	"quest.592226C47BAC099F.quest_desc": [
 		"Below the cloud in the kettle's menu you see what percentage is caught. Grow the thunderstorm to full size and hold the 100."
 		"If it doesn't work out: more masts, or move the slider towards water."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThunderstorm fully grown, 100% caught&r."
+		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
 	]
 	"quest.592226C47BAC099F.title": "No Bolt Goes Astray"
 	"quest.59A819FFCCAE7617.quest_desc": [
@@ -1998,6 +2331,8 @@
 	"quest.59A819FFCCAE7617.title": "Light of the Star Weavers"
 	"quest.59C667BC82097119.quest_desc": [
 		"Four seconds per item instead of ten. In the menu you choose which side pulls in and which side pushes out on its own."
+		""
+		"&6Only turns green after:&r “Gold Runs Hotter” (Chapter 1: Alone in the Void) and “The First Power”."
 	]
 	"quest.59C667BC82097119.title": "Diamonds in the Fire"
 	"quest.5A1E5FC4740909B5.quest_desc": [
@@ -2044,11 +2379,16 @@
 	"quest.5C819AAB24ADF43B.quest_desc": [
 		"In the beginning there was a bit of dirt and a single tree. Now a solar system circles above your island."
 		"Thank you for playing. The tree keeps bearing fruit, the power won't stop, and there is always room for more planets."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI took a good look at the sky&r."
 	]
 	"quest.5C819AAB24ADF43B.title": "Sky Breeder"
 	"quest.5C8C345DB1B9A82F.quest_desc": [
 		"&bCore Tier 2: Rock&r makes the planet bigger and faster. And only now can diamond, osmium, uranium and certus quartz grow."
 		"Put it into the core tier slot of the anchor."
+		""
+		"&6Only turns green after:&r “Now It Gets Warm” and “Red Dust” (Chapter 1: Alone in the Void)."
+		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.5C8C345DB1B9A82F.title": "A Little More Pressure"
 	"quest.5D35BCA23D90138B.quest_desc": [
@@ -2058,6 +2398,8 @@
 	"quest.5D35BCA23D90138B.title": "Ripe"
 	"quest.5D496ED4383042B7.quest_desc": [
 		"Framed with Dark Matter, 32 blocks of range and almost 7,000 reversals per minute. Now your whole factory hall fits under the island too."
+		""
+		"&6Only turns green after:&r “Deep Glass” and “Dark Matter” (Chapter 4: The Black Hole)."
 	]
 	"quest.5D496ED4383042B7.title": "World Mirror"
 	"quest.5DDF4B40A117E185.quest_desc": [
@@ -2088,6 +2430,8 @@
 		"Press &bF8&r and the ground lights up in color. &aGreen&r is bright enough, no monster will spawn there."
 		"&6Orange&r is only safe by day, &cred&r never is. Place torches until everything is green."
 		"&bF8&r also turns the colors off again. &bF7&r opens the menu, where you can switch to numbers."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAll bright&r."
 	]
 	"quest.5EE303EDBAC11A65.title": "Where It Is Too Dark"
 	"quest.5F1BA00F4934F38B.quest_desc": [
@@ -2105,6 +2449,9 @@
 	"quest.5F8CD73375618FDD.title": "Lava From Afar"
 	"quest.5FF23C6E496BEA7F.quest_desc": [
 		"The nether star goes into the last Resonance Core. After that twelve sound spheres circle around it, one for every tone."
+		""
+		"&6Only turns green after:&r “The Symphony” and “The Nether Star” (Chapter 4: The Black Hole)."
+		"&6This also unlocks:&r “The Last Tier” (Chapter 4: The Black Hole)."
 	]
 	"quest.5FF23C6E496BEA7F.title": "Music of the Spheres"
 	"quest.601B6EC34753417B.quest_desc": [
@@ -2161,6 +2508,8 @@
 		"&bWorried about your world?&r Every two hours the game saves a backup in the simplebackups folder."
 		"&bTrash?&r The TrashSlot next to the inventory takes anything, and you can still get back the last thing you threw away."
 		"&bWhat does it do?&r Hold Shift on an enchanted book and it tells you."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.6265C64DCDCEC089.title": "Little Helpers"
 	"quest.62DEB2F1F105B1A7.quest_desc": [
@@ -2172,6 +2521,8 @@
 		""
 		"Saplings in the corners, bone blocks top and bottom, Dark Matter on the sides and a moss block in the middle."
 		"Find it a spot with plenty of air above. The tree gets very big."
+		""
+		"&6Only turns green after:&r “Something Wants to Grow” (Chapter 4: The Black Hole)."
 	]
 	"quest.62F544F1C308989D.title": "The Root Heart"
 	"quest.6316FA338776050B.quest_desc": [
@@ -2204,10 +2555,14 @@
 		"&bGreen Age&r: coal, copper, iron, tin, zinc, sand, clay, deeper down also gold and redstone, plus saplings and seeds"
 		"&bIce Age&r: lead, silver, nickel, aluminum, lapis, ice"
 		"&bEmber Age&r: quartz, gold, redstone, sulfur, glowstone, magma blocks"
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.64E84F00C15B4C4B.title": "Cheat Sheet: Early Ages"
 	"quest.64F40386173221DF.quest_desc": [
 		"Blaze rods and obsidian around an emerald furnace. After that every item takes just one second."
+		""
+		"&6Only turns green after:&r “Three Skulls” and “Six Furnaces in One” (Chapter 2: Power and Steel)."
 	]
 	"quest.64F40386173221DF.title": "One Second"
 	"quest.651FB551EC6C959F.quest_desc": [
@@ -2217,6 +2572,8 @@
 	"quest.655564DA5D6789F5.quest_desc": [
 		"Right-click opens the menu, where it says &bOpen rift&r. Coal, copper and iron come flying over from the Green Age."
 		"Wait until at least &bdepth 25&r and press &bSecure harvest&r before the unrest reaches 100%. Only then is the loot yours."
+		""
+		"&6This also unlocks:&r “The Sky Provides” (Chapter 1: Alone in the Void)."
 	]
 	"quest.655564DA5D6789F5.title": "The First Look Back"
 	"quest.6556A03968D8955B.quest_desc": [
@@ -2229,6 +2586,8 @@
 		""
 		"Put the Dream Catcher at most eight blocks from your bed. It needs some open floor in front, that is where you fight."
 		"Armor and weapons don't count here. You never lose health, only courage."
+		""
+		"&6Only turns green after:&r “Leather Without a Cow” (Chapter 1: Alone in the Void)."
 	]
 	"quest.6590BE7426A2E787.title": "Good Night"
 	"quest.65D10D2C0579B24D.quest_desc": [
@@ -2290,11 +2649,15 @@
 	"quest.68B524D7664FA5D9.title": "Fortune in the Beam"
 	"quest.68B55603B9B950D9.quest_desc": [
 		"Put a tamed nightmare into the Dream Catcher. Every two minutes it brings shards, without any fight."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA nightmare keeps the night watch&r."
 	]
 	"quest.68B55603B9B950D9.title": "It Watches Over You"
 	"quest.690758419D849281.quest_desc": [
 		"Open the crane, choose a species on the &bCatch Map&r and cast. When something bites, quickly click the crane."
 		"If you strike in time you get 30% more ore. Even if you are too slow, you still pull something up."
+		""
+		"&6This also unlocks:&r “The Sky Provides” (Chapter 1: Alone in the Void)."
 	]
 	"quest.690758419D849281.title": "It's Biting!"
 	"quest.692263AC1BF124F5.quest_desc": [
@@ -2314,6 +2677,8 @@
 	"quest.69BD697374A75107.quest_desc": [
 		"With the Linking Tool, click the controller first and then your drawers. After that, everything is one storage."
 		"With a storage bus on the controller, your ME network can look inside later too."
+		""
+		"&6Only turns green after:&r “One Big Storage” and “One Kind, One Drawer” (Chapter 1: Alone in the Void)."
 	]
 	"quest.69BD697374A75107.title": "A Wall Full of Drawers"
 	"quest.69C309A425B92F5F.quest_desc": [
@@ -2331,10 +2696,16 @@
 	"quest.6A38DCD1F2C6DE81.title": "Glass Without Edges"
 	"quest.6A46C778D4D624E5.quest_desc": [
 		"A small opening costs nothing. Opened wider there is more loot, more depth and more unrest, and the anchor needs &bpower&r."
+		""
+		"&6Only turns green after:&r “More Pull” and “The First Power” (Chapter 2: Power and Steel)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSet the opening to more than 25%&r."
 	]
 	"quest.6A46C778D4D624E5.title": "Wide Open"
 	"quest.6A7ED208B562DBA9.quest_desc": [
 		"Nothing rushes you here. Pick whatever you like, the rows are independent of each other."
+		""
+		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI'm settling in&r."
 	]
 	"quest.6A7ED208B562DBA9.title": "More Than a Rock"
 	"quest.6A97B03CEF6FE949.quest_desc": [
@@ -2362,10 +2733,14 @@
 	"quest.6B118A306D94F5E7.quest_desc": [
 		"Everyone near the ritual can now fly forever, in every world and even after death."
 		"Was someone not there? Take the heart out for a moment and use it with a right-click, then it counts for them too."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI fly wherever I want&r."
 	]
 	"quest.6B118A306D94F5E7.title": "The Sky Is Yours"
 	"quest.6B4779C397D28365.quest_desc": [
 		"All paths, all combinations. There are no more skies to breed."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe hall is full&r."
 	]
 	"quest.6B4779C397D28365.title": "Every Sky There Is"
 	"quest.6B61F27487DFFAA7.quest_desc": [
@@ -2375,6 +2750,8 @@
 	"quest.6B6CDA82EBD656F5.quest_desc": [
 		"The &bClockwork&r opens and secures on its own. In the menu you set at which unrest it steps in."
 		"Stay a bit below 100, because one quake adds up to 12% at once. A chest at the anchor then fills up without you."
+		""
+		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Steel)."
 	]
 	"quest.6B6CDA82EBD656F5.title": "It Ticks by Itself"
 	"quest.6B79DE8A9287398D.quest_desc": [
@@ -2410,6 +2787,8 @@
 	"quest.6D5CFB31EC267F39.quest_desc": [
 		"Five stone bricks, two iron ingots and a copper ingot. Above the gate you need three blocks of room for the stone ring."
 		"Behind it lie places that don't exist up here: graveyards, fortresses and the end of the world."
+		""
+		"&6Only turns green after:&r “Red Dust” (Chapter 1: Alone in the Void)."
 	]
 	"quest.6D5CFB31EC267F39.title": "A Gate Without a Wall"
 	"quest.6D67CD17FBC222B3.quest_desc": [
@@ -2423,10 +2802,17 @@
 	"quest.6DA4FBE43DEC5179.title": "Masts Mk4"
 	"quest.6DEBD745CCAF6F89.quest_desc": [
 		"Every now and then the people wish for something. You get a gift in return, and everyone celebrates for 20 minutes."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bGranted a wish&r."
 	]
 	"quest.6DEBD745CCAF6F89.title": "A Wish Comes True"
 	"quest.6E1D30B4EBE116B7.quest_desc": [
 		"The second tier delivers around 1,500 FE per tick. Enough for a whole row of machines."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bSound Power Plant:&r “Six Crystals, One Song”. Place six crystals and write a song from three different chords. Then tick the quest off there."
+		"&bStorm Breeding:&r “No Bolt Goes Astray”. Bring the thunderstorm to full size and catch 100% of its bolts. Then tick the quest off there."
+		"&bVolcano Breeding:&r “A Real Mountain”. Let the mountain grow to five layers."
 	]
 	"quest.6E1D30B4EBE116B7.title": "More of It"
 	"quest.6E2ADB54BB06E6AF.quest_desc": [
@@ -2445,6 +2831,11 @@
 	"quest.6EA2E6501A02A3B3.title": "Away With It"
 	"quest.6EC2EF18718BC481.quest_desc": [
 		"Third tier, around 25,000 FE per tick. The next upgrade contains a Tiny Gearbox from your city."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bSound Power Plant:&r “The Choir”. Build the Resonance Core 3 and three Lapis Crystals."
+		"&bStorm Breeding:&r “The Supercell”. Build the Storm Heart 3 and two Lightning Masts Mk3."
+		"&bVolcano Breeding:&r “The Stratovolcano”. Build the Ember Heart Stratovolcano and a Steam Turbine Mk3."
 	]
 	"quest.6EC2EF18718BC481.title": "Power in Abundance"
 	"quest.6ECD8AE29165A399.quest_desc": [
@@ -2462,6 +2853,8 @@
 	"quest.6EF56606B59F5635.quest_desc": [
 		"A full capsule into the cradle, plus 50 mass per second. It delivers ore and you never have to aim a laser again."
 		"Afterwards, take a look at the Hall of Trophies at the very bottom of the book."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA planet orbits my sun&r."
 	]
 	"quest.6EF56606B59F5635.title": "The First Orbit"
 	"quest.6F8C30000EB2F273.quest_desc": [
@@ -2508,11 +2901,17 @@
 		"Open the anchor and put &bcobblestone or dirt&r into the feeding slots on the left."
 		"Block by block a sphere now grows above you. If you mine something off, it grows back as long as there is food."
 		"Heat and pressure are both set to 10. Up to there they cost nothing."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe planet is growing&r."
+		"&6This also unlocks:&r “The Sky Provides” (Chapter 1: Alone in the Void)."
 	]
 	"quest.72306B02AE43CBB7.title": "Feeding Time"
 	"quest.7239E19CBF14F781.quest_desc": [
 		"Nine crystals, four bars. A &bTiny Gearbox&r turns inside every Lapis Crystal, otherwise it would lose the beat."
 		"From this tier on you can also see your song: it plays with bars of light."
+		""
+		"&6Only turns green after:&r “Six Crystals, One Song” and “Tiny Gearboxes” (Chapter 3: The Little City)."
+		"&6This also unlocks:&r “Power in Abundance” (Chapter 3: The Little City)."
 	]
 	"quest.7239E19CBF14F781.title": "The Choir"
 	"quest.729748C3547A14F5.quest_desc": [
@@ -2543,6 +2942,8 @@
 	"quest.74B17403B2AB2201.quest_desc": [
 		"Put an ME Storage Bus on the pedestal and give it a high priority. The pedestal only takes what is still missing, and never too much of it."
 		"Careful: it grabs things right away. Set aside what you still need yourself."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy ME network fills the pedestal&r."
 	]
 	"quest.74B17403B2AB2201.title": "The Network Helps Out"
 	"quest.74EEFCD162413B21.quest_desc": [
@@ -2557,10 +2958,15 @@
 	"quest.7589D80ED8161137.quest_desc": [
 		"Water bucket into the kettle, wait, watch. After a good three minutes the little cloud is fully grown."
 		"The power is the same at every mast and at the kettle."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy first lightning went into the mast&r."
+		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
 	]
 	"quest.7589D80ED8161137.title": "The Little Cloud"
 	"quest.75B29C6739D3F8F5.quest_desc": [
 		"Below an &benchanting table&r every enchantment comes off into a book of its own. You keep the item."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bDisenchanted something&r."
 	]
 	"quest.75B29C6739D3F8F5.title": "Magic Off, Helmet Stays"
 	"quest.75C386B7656D81E5.quest_desc": [
@@ -2577,6 +2983,13 @@
 	"quest.76472F6292DA596B.title": "Two Ends of One Path"
 	"quest.7653E210D0CF73F5.quest_desc": [
 		"This is as far as it goes. Almost. The chapter of your path tells you what comes after."
+		""
+		"&6Only turns green after:&r “Up to the Crown” (Chapter 5: The World Tree)."
+		""
+		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
+		"&bLeviathan Fishing:&r “Chain Tier 5: Star Floor”. Build Chain Tier 5."
+		"&bMini Planet:&r “Core Tier 5”. Build Core Tier 5."
+		"&bTime Rift Mine:&r “The Clockwork Frame”. Build the Clockwork Frame."
 	]
 	"quest.7653E210D0CF73F5.title": "The Last Resource Tier"
 	"quest.77439F3BB00798C7.quest_desc": [
@@ -2628,6 +3041,8 @@
 	"quest.79F1A527D82CE9DB.title": "A Modest Mountain"
 	"quest.7A3326F1B2DB4AE9.quest_desc": [
 		"From 50 million light on you can start over. You keep the origin light and it makes everything stronger forever."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bStarted the sky anew&r."
 	]
 	"quest.7A3326F1B2DB4AE9.title": "A New Sky"
 	"quest.7A6001F8F51830DD.quest_desc": [
@@ -2688,6 +3103,9 @@
 	"quest.7C5A313BFF4BC785.title": "Moon Net"
 	"quest.7C61C3CD083CF28D.quest_desc": [
 		"Click the Planet Anchor with a Star Fruit or a Dawn Fruit. After that it brings 3% more ore forever, up to ten times."
+		""
+		"&6Only turns green after:&r “Core Tier 4: Crystal” and “Emerald and Star” (Chapter 5: The World Tree)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe planet got a star fruit&r."
 	]
 	"quest.7C61C3CD083CF28D.title": "The Planet Has a Taste"
 	"quest.7C70355CBC240951.quest_desc": [
@@ -2705,11 +3123,15 @@
 	"quest.7D08481504232F53.title": "Ember Shards"
 	"quest.7D3103B8B8972E1B.quest_desc": [
 		"Three violet stars in a circle, and the sky carries you while you are in range of the loom."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI'm flying&r."
 	]
 	"quest.7D3103B8B8972E1B.title": "Lift-Off"
 	"quest.7D4B7D51CB1D53BB.quest_desc": [
 		"A Steam Turbine within 16 blocks turns pressure into steady power."
 		"You can tap it at the turbine, at the bowl and at the Vent Core."
+		""
+		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
 	]
 	"quest.7D4B7D51CB1D53BB.title": "Steam in the Line"
 	"quest.7D7C8A61DEA0446F.quest_desc": [
@@ -2724,6 +3146,8 @@
 	"quest.7D7CB5A9D628EF3B.title": "A Shell Around the Planet"
 	"quest.7DA1650D506F7D3F.quest_desc": [
 		"Happy people work faster. A park affects houses up to two plots away."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bPark next to homes&r."
 	]
 	"quest.7DA1650D506F7D3F.title": "A Bit of Green"
 	"quest.7DB5F3314513813D.quest_desc": [
@@ -2734,11 +3158,17 @@
 	"quest.7DC52224F509575B.quest_desc": [
 		"From this tier on Deep Glass forms on the side, one piece per 10,000 shimmer."
 		"Two Tiny Lenses from your city go into this frame."
+		""
+		"&6Only turns green after:&r “Clear Mirror” and “Tiny Lenses” (Chapter 3: The Little City)."
 	]
 	"quest.7DC52224F509575B.title": "Deep Mirror"
 	"quest.7E2A9054939B07B1.quest_desc": [
 		"Never climb again. Place the laser within 16 blocks of the anchor and a chest right next to it."
-		"It draws its power from the anchor."
+		"It draws its power from the anchor. Coal in the fuel slot is enough for that."
+		"You can use it right away, even if the quest does not turn green yet."
+		""
+		"&6Only turns green after:&r “A Little More Pressure” and “The First Power” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Steel)."
 	]
 	"quest.7E2A9054939B07B1.title": "Mining Laser"
 	"quest.7E3249D036100F51.quest_desc": [
@@ -2747,6 +3177,8 @@
 	"quest.7E3249D036100F51.title": "Basic Control Circuit"
 	"quest.7E9C37793FA77811.quest_desc": [
 		"From five layers on, the smoking hole has become a cinder cone. Add a few more bowls."
+		""
+		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
 	]
 	"quest.7E9C37793FA77811.title": "A Real Mountain"
 	"quest.7E9F583430E467A7.quest_desc": [
@@ -2756,6 +3188,8 @@
 	"quest.7E9F583430E467A7.title": "A Village in a Glass Case"
 	"quest.7EC2441224973F67.quest_desc": [
 		"With a tower next to the crane and power in it, it takes ore from everything that swims by. Up to four fit on one crane."
+		""
+		"&6Only turns green after:&r “The Crane Fishes Alone” and “The First Power” (Chapter 2: Power and Steel)."
 	]
 	"quest.7EC2441224973F67.title": "Harpoon Tower"
 	"quest.7EDF77A88C517E69.quest_desc": [

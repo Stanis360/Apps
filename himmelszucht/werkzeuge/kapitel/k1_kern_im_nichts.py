@@ -46,7 +46,7 @@ def kapitel(Kapitel):
         Ob du auf ihn hörst, ist deine Sache.
         """, "glut", [10], "info", "himmelszucht:himmelswuerfel")
     k.meilenstein("roh1", "Der Himmel gibt etwas her", 12, 0, """
-        Dein Rohstoff-Weg läuft. Diese Quest erledigt sich von selbst, sobald du im Kapitel deines Wegs so weit bist.
+        Dein Rohstoff-Weg läuft. Diese Quest erledigt sich von selbst, Kupfer brauchst du dafür nicht.
         """, "rohstoff", ["minecraft:stone_pickaxe", ("minecraft:torch", 16), 30], "minecraft:raw_copper")
     q("kohle", "Schwarz und nützlich", 14, 0, [("minecraft:coal", 8)], """
         Ab jetzt brennt dein Ofen ohne Holz.
@@ -76,6 +76,8 @@ def kapitel(Kapitel):
     # --- Insel und Garten -------------------------------------------------
     q("questbuch", "So liest du dieses Buch", 0, -2, [("haken", "Verstanden")], """
         &bEckige&r Quests sind der Hauptweg, &brunde&r sind freiwillig, &bRauten&r sind Herausforderungen.
+        Ein &7grauer Haken&r mit Schloss heißt: geschafft, aber eine Quest davor fehlt noch. Benutzen kannst du alles trotzdem schon.
+        Welche fehlt, steht unten im Text der Quest oder hinter dem Pfeil oben links.
         Belohnungen holst du dir hier im Buch ab. Keine davon ersetzt eine Maschine, sie sparen dir nur Lauferei.
         Fällst du von der Insel, landest du wieder oben. Das kostet drei Herzen, aber nie das Leben.
         """, lohn=[("minecraft:bread", 3)], art="info", symbol="ftbquests:book")

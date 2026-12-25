@@ -10,6 +10,16 @@ WEG = {
     "lohn": [("minecraft:oak_log", 8)],
     "meilensteine": {"roh1": "erste_ernte", "auto": "zeit_uhrwerk", "roh2": "rahmen_stein", "roh3": "rahmen_messing",
                      "roh4": "rahmen_kristall", "roh5": "rahmen_uhrwerk", "stern": "zeitenwende"},
+    # Steht bei jedem Meilenstein im Hauptweg, damit man nicht suchen muss.
+    "so_gehts": {
+        "roh1": "Bau den Zeitanker, öffne den Riss und sichere die Ernte ab Tiefe 25.",
+        "auto": "Bau das Uhrwerk.",
+        "roh2": "Bau den Steinrahmen.",
+        "roh3": "Bau den Messingrahmen.",
+        "roh4": "Bau den Kristallrahmen.",
+        "roh5": "Bau den Uhrwerksrahmen.",
+        "stern": "Lass den Riss mit dem Wendezünder zusammenbrechen und hol die vier Ewigen Augenblicke.",
+    },
     "items": {"kern_1": "zeitriss:anchor", "kern_2": "zeitriss:frame_tier_2", "kern_3": "zeitriss:frame_tier_3",
               "kern_4": "zeitriss:frame_tier_4", "kern_5": "zeitriss:frame_tier_5",
               "kern_6": "zeitriss:eternal_moment", "stern": "zeitriss:eternal_moment"},

@@ -151,6 +151,71 @@ def lade_kapitel():
     return haupt + [wegkapitel(w) for w in lade_wege()] + [k for k in alle if k not in haupt]
 
 
+# Zeilen, die unter jedem Questtext stehen, der sie braucht: was selbst abzuhaken ist, welche Quest aus einem
+# anderen Kapitel noch fehlt und was genau zu tun ist, damit ein Meilenstein grün wird.
+HINWEISE = {
+    "de": {
+        "haken": "&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &b{0}&r.",
+        "gelesen": "&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken.",
+        "vorher": "&6Wird erst grün nach:&r {0}.",
+        "wahl": "&6Vorher:&r Hak einen dieser Wege ab: {0}. Links im Buch erscheint dann sein Kapitel.",
+        "so_gehts": "&6So wird die Quest grün:&r Erledige im Kapitel deines Wegs die passende Quest.",
+        "weg": "&b{0}:&r „{1}“. {2}",
+        "weg_haken": "&b{0}:&r „{1}“. {2} Hak die Quest dann dort ab.",
+        "danach": "&6Danach geht es weiter mit:&r {0}.",
+        "ort": "„{0}“ ({1})", "hier": "„{0}“", "und": " und ", "oder": " oder ",
+    },
+    "en": {
+        "haken": "&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &b{0}&r.",
+        "gelesen": "&6Tick this off yourself:&r Click the grey tick under “Tasks” above.",
+        "vorher": "&6Only turns green after:&r {0}.",
+        "wahl": "&6First:&r Tick off one of these paths: {0}. Its chapter then appears on the left of the book.",
+        "so_gehts": "&6How to turn this quest green:&r Complete the matching quest in the chapter of your path.",
+        "weg": "&b{0}:&r “{1}”. {2}",
+        "weg_haken": "&b{0}:&r “{1}”. {2} Then tick the quest off there.",
+        "danach": "&6This also unlocks:&r {0}.",
+        "ort": "“{0}” ({1})", "hier": "“{0}”", "und": " and ", "oder": " or ",
+    },
+}
+
+
+# Bei diesen Haken gibt es nichts zu tun außer lesen.
+GELESEN = ("Verstanden", "Gemerkt", "Gut zu wissen", "Auch gut zu wissen")
+
+
+def hinweise(kap, quest, orte, satz, t):
+    """Die Zusatzzeilen einer Quest. orte: Name -> (Kapitel, Quest), satz: Vorlagen, t: Übersetzung eines Textes."""
+    def ort(name):
+        anderes, q = orte[name]
+        return satz["hier"].format(t(q["titel"])) if anderes is kap else satz["ort"].format(t(q["titel"]), t(anderes.titel))
+
+    def liste(namen, wort):
+        teile = [ort(n) for n in namen]
+        return wort.join([", ".join(teile[:-1]), teile[-1]]) if len(teile) > 1 else teile[0]
+
+    zeilen = []
+    # Bei der ersten Quest eines Wegs ist die Wahl schon getroffen, sonst wäre sie nicht zu sehen.
+    if quest["eine_reicht"]:
+        zeilen.append(satz["wahl"].format(liste(quest["nach"], satz["oder"])))
+    elif any(orte[n][0] is not kap for n in quest["nach"]) and not (kap.weg and quest is kap.quests[0]):
+        zeilen.append(satz["vorher"].format(liste(quest["nach"], satz["und"])))
+    if quest["art"] == "meilenstein":
+        zeilen += ["", satz["so_gehts"]]
+        for weg in lade_wege():
+            if quest["name"] in weg["meilensteine"]:
+                ziel = orte[weg["meilensteine"][quest["name"]]][1]
+                vorlage = "weg_haken" if any(a[0] == "haken" for a in ziel["aufgaben"]) else "weg"
+                zeilen.append(satz[vorlage].format(t(weg["titel"]), t(ziel["titel"]), t(weg["so_gehts"][quest["name"]])))
+    for a in quest["aufgaben"]:
+        if a[0] == "haken":
+            zeilen.append(satz["gelesen" if quest["art"] == "wahl" or a[1] in GELESEN else "haken"].format(t(a[1])))
+    if kap.weg:
+        stufen = [s for s, name in kap.weg["meilensteine"].items() if name == quest["name"]]
+        if stufen:
+            zeilen.append(satz["danach"].format(liste(stufen, satz["und"])))
+    return [""] + zeilen if zeilen and zeilen[0] else zeilen
+
+
 WEGE = []
 
 
@@ -219,6 +284,8 @@ def pruefe(alle, items):
             if kap.weg and q is not kap.quests[0] and not {p["name"] for p in kap.quests} & set(q["nach"]):
                 fehler.append(f"{q['name']}: wäre auch ohne Wahl des Wegs zu sehen")
             if q["art"] == "meilenstein":
+                fehler += [f"{w['name']}: so_gehts für {q['name']} fehlt" for w in lade_wege()
+                           if q["name"] in w["meilensteine"] and q["name"] not in w["so_gehts"]]
                 art = "strom" if q["name"].startswith("strom") else "rohstoff"
                 fehler += [f"{w['name']}: Meilenstein {q['name']} fehlt" for w in lade_wege()
                            if w["art"] == art and q["name"] not in w["meilensteine"]]
@@ -227,8 +294,11 @@ def pruefe(alle, items):
         raise SystemExit("\n".join(fehler))
 
 
-def uebersetze(sprache):
-    """Ersetzt jede deutsche Zeile durch die englische. Fehlt eine oder ist eine übrig, bricht das Skript ab."""
+def uebersetze(sprache, alle):
+    """Ersetzt jede deutsche Zeile durch die englische und hängt an beide Sprachen die Hinweise an.
+
+    Fehlt eine Übersetzung oder ist eine übrig, bricht das Skript ab.
+    """
     tabelle = json.loads((HIER / "englisch.json").read_text())
     benutzt, fehlt = set(), []
 
@@ -241,6 +311,12 @@ def uebersetze(sprache):
         return tabelle.get(text, text)
 
     ergebnis = {k: [zeile(z) for z in v] if isinstance(v, list) else zeile(v) for k, v in sprache.items()}
+    orte = {q["name"]: (kap, q) for kap in alle for q in kap.quests}
+    for kap in alle:
+        for q in kap.quests:
+            text = f"quest.{kennung('quest', q['name'])}.quest_desc"
+            ergebnis[text] += hinweise(kap, q, orte, HINWEISE["en"], zeile)
+            sprache[text] = sprache[text] + hinweise(kap, q, orte, HINWEISE["de"], lambda z: z)
     if fehlt or set(tabelle) - benutzt:
         raise SystemExit("\n".join([f"ohne Übersetzung: {z}" for z in fehlt]
                                    + [f"Übersetzung ohne Text: {z}" for z in tabelle if z not in benutzt]))
@@ -312,7 +388,7 @@ def main():
         print(f"{kap.titel}: {len(kap.quests)} Quests")
 
     # Geschrieben wird das Questbuch auf Deutsch. Die Übersetzung steht Zeile für Zeile in englisch.json.
-    englisch = uebersetze(sprache)
+    englisch = uebersetze(sprache, alle)
     for code, texte in (("de_de", sprache), ("de_at", sprache), ("de_ch", sprache), ("en_us", englisch)):
         (ZIEL / f"lang/{code}.snbt").write_text(snbt(dict(sorted(texte.items()))) + "\n")
 

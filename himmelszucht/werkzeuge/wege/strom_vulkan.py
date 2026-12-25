@@ -10,6 +10,14 @@ WEG = {
     "lohn": [("minecraft:copper_ingot", 6)],
     "meilensteine": {"strom1": "turbine", "strom2": "kegel", "strom3": "schichtvulkan", "strom4": "glutherz4",
                      "strom5": "glutherz5"},
+    # Steht bei jedem Meilenstein im Hauptweg, damit man nicht suchen muss.
+    "so_gehts": {
+        "strom1": "Bau den Schlotkern und eine Dampfturbine Mk1.",
+        "strom2": "Lass den Berg auf fünf Schichten wachsen.",
+        "strom3": "Bau das Glutherz Schichtvulkan und eine Dampfturbine Mk3.",
+        "strom4": "Bau das Glutherz Riesenvulkan.",
+        "strom5": "Bau das Glutherz Weltenschmelze.",
+    },
     "items": {"herz_1": "vulkanzucht:core", "herz_2": "vulkanzucht:heart_tier_2", "herz_3": "vulkanzucht:heart_tier_3",
               "herz_4": "vulkanzucht:heart_tier_4", "herz_5": "vulkanzucht:heart_tier_5"},
     "rezepte": [("vulkanzucht:core vulkanzucht:bowl", "vulkanzucht:ember"),

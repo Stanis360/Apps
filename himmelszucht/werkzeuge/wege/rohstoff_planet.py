@@ -10,6 +10,16 @@ WEG = {
     "lohn": [("minecraft:scaffolding", 16)],
     "meilensteine": {"roh1": "futter", "auto": "laser", "roh2": "kern2", "roh3": "kern3", "roh4": "kern4",
                      "roh5": "kern5", "stern": "supernova"},
+    # Steht bei jedem Meilenstein im Hauptweg, damit man nicht suchen muss.
+    "so_gehts": {
+        "roh1": "Bau den Planeten-Anker und leg Bruchstein in die Futterplätze links.",
+        "auto": "Bau einen Bohrlaser Mk1.",
+        "roh2": "Bau die Kernstufe 2.",
+        "roh3": "Bau die Kernstufe 3.",
+        "roh4": "Bau die Kernstufe 4.",
+        "roh5": "Bau die Kernstufe 5.",
+        "stern": "Zünde eine Supernova und hol die vier Sternenreste aus dem Anker.",
+    },
     "items": {"kern_1": "miniplanet:anchor", "kern_2": "miniplanet:core_tier_2", "kern_3": "miniplanet:core_tier_3",
               "kern_4": "miniplanet:core_tier_4", "kern_5": "miniplanet:core_tier_5", "stern": "miniplanet:star_remnant"},
     "erze": ("miniplanet", "planet_ores"),
@@ -54,7 +64,8 @@ def kapitel(q):
         """, "futter", [("minecraft:cobblestone", 64), 15])
     q("laser", "Bohrlaser", 10, 0, ["miniplanet:laser_mk1"], """
         Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben.
-        Den Strom holt er sich aus dem Anker.
+        Den Strom holt er sich aus dem Anker. Dafür genügt Kohle im Brennstoffplatz.
+        Benutzen kannst du ihn sofort, auch wenn die Quest noch nicht grün wird.
         """, ["kern2", "strom1"], [("minecraft:glass", 8), ("minecraft:redstone", 16), 50], "ziel")
     q("vier_laser", "Viermal so viel Licht", 10, 2, [("miniplanet:laser_mk1", 4)], """
         Mehrere Laser teilen sich den Planeten auf. Achte darauf, dass das Futter hinterherkommt.

@@ -10,6 +10,14 @@ WEG = {
     "lohn": [("minecraft:copper_ingot", 6)],
     "meilensteine": {"strom1": "erstes_lied", "strom2": "klingen", "strom3": "chor", "strom4": "sinfonie",
                      "strom5": "sphaerenklang"},
+    # Steht bei jedem Meilenstein im Hauptweg, damit man nicht suchen muss.
+    "so_gehts": {
+        "strom1": "Stell drei Glaskristalle um das Klangherz und finde den ersten Klang, der passt.",
+        "strom2": "Stell sechs Kristalle auf und schreib ein Lied aus drei verschiedenen Klängen.",
+        "strom3": "Bau den Resonanzkern 3 und drei Lapiskristalle.",
+        "strom4": "Bau den Resonanzkern 4.",
+        "strom5": "Bau den Resonanzkern 5.",
+    },
     "items": {"herz_1": "klangkraftwerk:heart", "herz_2": "klangkraftwerk:heart_tier_2",
               "herz_3": "klangkraftwerk:heart_tier_3", "herz_4": "klangkraftwerk:heart_tier_4",
               "herz_5": "klangkraftwerk:heart_tier_5"},

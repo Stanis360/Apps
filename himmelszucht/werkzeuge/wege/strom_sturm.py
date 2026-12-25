@@ -10,6 +10,14 @@ WEG = {
     "lohn": [("minecraft:copper_ingot", 6)],
     "meilensteine": {"strom1": "woelkchen", "strom2": "gewitter", "strom3": "superzelle", "strom4": "herz4",
                      "strom5": "herz5"},
+    # Steht bei jedem Meilenstein im Hauptweg, damit man nicht suchen muss.
+    "so_gehts": {
+        "strom1": "Bau den Sturmkessel und zwei Blitzmasten. Gib Wasser und Wärme dazu und warte auf den ersten Blitz.",
+        "strom2": "Bring das Gewitter auf volle Größe und fang 100 % seiner Blitze.",
+        "strom3": "Bau das Sturmherz 3 und zwei Blitzmasten Mk3.",
+        "strom4": "Bau das Sturmherz 4.",
+        "strom5": "Bau das Sturmherz 5.",
+    },
     "items": {"herz_1": "sturmzucht:kettle", "herz_2": "sturmzucht:heart_tier_2", "herz_3": "sturmzucht:heart_tier_3",
               "herz_4": "sturmzucht:heart_tier_4", "herz_5": "sturmzucht:heart_tier_5"},
     "rezepte": [("diamond lightning_rod sturmzucht:mast_mk2 stadtimglas:gearbox", "sturmzucht:mast_mk3")],

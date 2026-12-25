@@ -10,6 +10,16 @@ WEG = {
     "lohn": [("minecraft:oak_log", 8)],
     "meilensteine": {"roh1": "erster_fang", "auto": "kran_allein", "roh2": "kette2", "roh3": "kette3", "roh4": "kette4",
                      "roh5": "kette5", "stern": "haeutung"},
+    # Steht bei jedem Meilenstein im Hauptweg, damit man nicht suchen muss.
+    "so_gehts": {
+        "roh1": "Bau den Kettenkran, wirf ihn aus und hol deinen ersten Fang hoch.",
+        "auto": "Bau den Steuermann und die Ernteklaue für deinen Kran.",
+        "roh2": "Bau die Kette Stufe 2.",
+        "roh3": "Bau die Kette Stufe 3.",
+        "roh4": "Bau die Kette Stufe 4.",
+        "roh5": "Bau die Kette Stufe 5.",
+        "stern": "Zieh einen Leviathan am Liegeplatz bis Stufe 10 groß und lass ihn sich häuten. Du brauchst zwei Urschuppen.",
+    },
     "items": {"kern_1": "leviathan:crane", "kern_2": "leviathan:chain_tier_2", "kern_3": "leviathan:chain_tier_3",
               "kern_4": "leviathan:chain_tier_4", "kern_5": "leviathan:chain_tier_5",
               "kern_6": "leviathan:chain_tier_6", "stern": "leviathan:elder_scale"},
