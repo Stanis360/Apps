@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "sternengiesserei:item/star_steel_shovel"
+  }
+}

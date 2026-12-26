@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "B B",
+    "B B"
+  ],
+  "key": {
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:casting_table",
+    "count": 1
+  }
+}

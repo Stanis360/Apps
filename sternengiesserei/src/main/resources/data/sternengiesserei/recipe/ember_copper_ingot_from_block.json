@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/ember_copper"
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:ember_copper_ingot",
+    "count": 9
+  }
+}

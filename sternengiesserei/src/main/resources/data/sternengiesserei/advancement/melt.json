@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:crucible",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:casting_table"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.melt"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.melt.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

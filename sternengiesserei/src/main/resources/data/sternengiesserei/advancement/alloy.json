@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:melt",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:channel"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.alloy"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.alloy.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

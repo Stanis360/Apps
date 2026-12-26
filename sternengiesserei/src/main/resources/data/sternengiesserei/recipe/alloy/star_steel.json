@@ -1,0 +1,22 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_iron",
+      "amount": 180
+    },
+    {
+      "id": "sternengiesserei:molten_ember_copper",
+      "amount": 90
+    },
+    {
+      "id": "sternengiesserei:liquid_starlight",
+      "amount": 50
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_star_steel",
+    "amount": 180
+  },
+  "level": 2
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:star_steel",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:comet_gold_ingot"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.comet_gold"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.comet_gold.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

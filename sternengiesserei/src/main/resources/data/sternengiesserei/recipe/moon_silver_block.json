@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:ingots/moon_silver"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:moon_silver_block",
+    "count": 1
+  }
+}

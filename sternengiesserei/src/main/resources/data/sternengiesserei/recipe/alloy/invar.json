@@ -1,0 +1,18 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_iron",
+      "amount": 180
+    },
+    {
+      "id": "sternengiesserei:molten_nickel",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_invar",
+    "amount": 270
+  },
+  "level": 1
+}

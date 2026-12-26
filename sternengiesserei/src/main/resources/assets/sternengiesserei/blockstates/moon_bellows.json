@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "sternengiesserei:block/moon_bellows"
+    },
+    "facing=east": {
+      "model": "sternengiesserei:block/moon_bellows",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sternengiesserei:block/moon_bellows",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sternengiesserei:block/moon_bellows",
+      "y": 270
+    }
+  }
+}

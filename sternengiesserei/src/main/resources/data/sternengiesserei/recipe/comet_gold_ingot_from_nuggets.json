@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/comet_gold"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:comet_gold_ingot",
+    "count": 1
+  }
+}

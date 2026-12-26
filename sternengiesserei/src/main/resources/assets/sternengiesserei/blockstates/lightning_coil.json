@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "sternengiesserei:block/lightning_coil"
+    },
+    "lit=true": {
+      "model": "sternengiesserei:block/lightning_coil_lit"
+    }
+  }
+}

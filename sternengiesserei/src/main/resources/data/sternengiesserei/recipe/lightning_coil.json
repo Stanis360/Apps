@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " R ",
+    "MCM",
+    "BSB"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "M": {
+      "tag": "c:ingots/moon_silver"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "S": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:lightning_coil",
+    "count": 1
+  }
+}

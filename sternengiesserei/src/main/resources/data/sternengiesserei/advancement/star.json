@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:crucible",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:comet_gold_nugget"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.star"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.star.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

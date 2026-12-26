@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:star_bricks"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.root"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.root.text"
+    },
+    "frame": "task",
+    "background": "sternengiesserei:textures/block/star_bricks.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sternengiesserei:star_bricks"
+          }
+        ]
+      }
+    }
+  }
+}

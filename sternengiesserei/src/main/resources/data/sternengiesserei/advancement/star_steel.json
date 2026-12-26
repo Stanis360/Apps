@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:ember_copper",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:star_steel_ingot"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.star_steel"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.star_steel.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

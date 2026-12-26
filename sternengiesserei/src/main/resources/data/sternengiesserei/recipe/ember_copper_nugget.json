@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/ember_copper"
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:ember_copper_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_netherite",
+      "amount": 90
+    },
+    {
+      "id": "sternengiesserei:molten_comet_gold",
+      "amount": 180
+    },
+    {
+      "id": "sternengiesserei:liquid_starlight",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_nova",
+    "amount": 90
+  },
+  "level": 4
+}

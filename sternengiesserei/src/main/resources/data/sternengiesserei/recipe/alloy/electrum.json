@@ -1,0 +1,18 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_gold",
+      "amount": 90
+    },
+    {
+      "id": "sternengiesserei:molten_silver",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_electrum",
+    "amount": 180
+  },
+  "level": 1
+}

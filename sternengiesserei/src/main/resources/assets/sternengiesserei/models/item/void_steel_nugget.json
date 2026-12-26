@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "sternengiesserei:item/void_steel_nugget"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RSR",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/lightning_gold"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "S": {
+      "item": "sternengiesserei:star_glass"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:lightning_cell",
+    "count": 1
+  }
+}

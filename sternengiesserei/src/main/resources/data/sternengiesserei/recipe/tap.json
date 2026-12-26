@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I ",
+    "BI"
+  ],
+  "key": {
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:tap",
+    "count": 1
+  }
+}

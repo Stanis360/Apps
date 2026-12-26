@@ -1,0 +1,18 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_netherite_scrap",
+      "amount": 360
+    },
+    {
+      "id": "sternengiesserei:molten_gold",
+      "amount": 360
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_netherite",
+    "amount": 90
+  },
+  "level": 3
+}

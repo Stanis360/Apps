@@ -1,0 +1,23 @@
+{
+  "values": [
+    "sternengiesserei:star_bricks",
+    "sternengiesserei:star_glass",
+    "sternengiesserei:bellows",
+    "sternengiesserei:moon_bellows",
+    "sternengiesserei:lightning_coil",
+    "sternengiesserei:tap",
+    "sternengiesserei:channel",
+    "sternengiesserei:casting_table",
+    "sternengiesserei:casting_basin",
+    "sternengiesserei:crucible",
+    "sternengiesserei:casting_wheel",
+    "sternengiesserei:lightning_cell",
+    "sternengiesserei:ember_copper_block",
+    "sternengiesserei:star_steel_block",
+    "sternengiesserei:comet_gold_block",
+    "sternengiesserei:nova_block",
+    "sternengiesserei:moon_silver_block",
+    "sternengiesserei:lightning_gold_block",
+    "sternengiesserei:void_steel_block"
+  ]
+}
