@@ -114,7 +114,7 @@ def kapitel(Kapitel):
     q("haus5", "Ein richtiges Anwesen", 24, 0, [("fort", "lebendeswerk:stage_5")], """
         32 lebender Netherit machen aus der Villa eine &bResidenz&r mit 33 Räumen. Sie braucht nicht mehr Platz als die Villa.
         Räum vorher die Terrassen leer, dort entstehen neue Zimmer.
-        """, "haus_netherit", [("minecraft:netherite_ingot", 4), 800], "ziel", "lebendeswerk:nest")
+        """, "haus_netherit", [("minecraft:netherite_ingot", 4), 800], "haupt", "minecraft:deepslate_tile_stairs")
 
     # --- Der lebende Anzug ------------------------------------------------
     q("haus_arme", "Eine helfende Hand", 20, -4, ["lebendeswerk:arms"], """
@@ -139,4 +139,30 @@ def kapitel(Kapitel):
         Mit dem Modul &bFlügel&r in der Brustplatte fliegst du wie im Kreativmodus, solange der Strom reicht.
         Es kostet vier lebenden Netherit, vier Chitinplatten, 32 Federn und 4000 mB Wasserstoff aus der Lunge.
         """, "anzug_brust", [("minecraft:firework_rocket", 64), 600], "ziel", "lebendeswerk:graft_flight")
+
+    # --- Wohnen -----------------------------------------------------------
+    q("haus_stil", "Tapetenwechsel", 2, -2, [("fort", "lebendeswerk:style")], """
+        Öffne das Menü mit einem Rechtsklick auf ein Auge und klick auf eines der Bilder unter &bStil des Hauses&r: Modern, Holz, Kristall oder Kirschblüte.
+        Umziehen darf sich das Haus, so oft du willst. Das Dach vom Holzhaus ist sieben Blöcke höher.
+        """, "haus_organe", [("minecraft:cherry_sapling", 2), 30], symbol="minecraft:cherry_leaves")
+    q("haus_wohnen", "Trautes Heim", 6, -2, [("fort", "lebendeswerk:home")], """
+        Klick im Menü auf einen Raum ohne Organ und mach daraus ein Schlafzimmer, eine Küche, eine Bibliothek oder etwas anderes. Das kostet nichts.
+        Klickst du dieselbe Art noch einmal an, drehen sich die Möbel. Setzen kannst du dich auch.
+        """, "haus_barren", [("minecraft:painting", 4), 40], symbol="minecraft:red_bed")
+
+    # --- Das Haus am ME-Netz ----------------------------------------------
+    q("haus_me", "Bestellen ohne Muster", 10, 6, [("haken", "Im ME-Terminal beim Haus bestellt")], """
+        Leg ein ME-Kabel &baußen an irgendeine Hauswand&r. Im Terminal steht dann zum Bestellen bereit, was deine Organe können. Muster brauchst du nicht, aber einen Crafting-Speicher.
+        Das geht schon mit der Hütte. Bestell zum Beispiel Eisenbarren aus Roheisen im ME-Lager.
+        &bDucken und mit leerer Hand an eine Wand klicken&r öffnet dein ME-Lager, überall im Haus. Nur nicht auf ein Auge, das streichelst du damit.
+        """, ["haus_barren", "me_netz"], [("ae2:fluix_glass_cable", 16), 80], symbol="ae2:crafting_terminal", ohne_linie=True)
+    q("haus_ueberfluss", "Nie mehr satt", 12, 6, [("fort", "lebendeswerk:feast")], """
+        Das Haus frisst, was im ME-Lager zu viel ist, und wird davon für immer besser. Anfangs ist das aus.
+        Stell im Menü unter &bÜberfluss&r ein, wie viel von jeder Sorte bleiben muss. Bei 10.000 reichen 11.000 Stück einer Sorte für die erste Stufe.
+        &cWas darüber liegt, ist weg.&r Werkzeug, Verzaubertes und Rucksäcke rührt es nie an.
+        """, "haus_me", [("minecraft:experience_bottle", 16), 200], symbol="minecraft:cake")
+    q("haus6", "Rechenzentrum", 26, 0, [("fort", "lebendeswerk:stage_6")], """
+        64 lebender Netherit bauen rechts einen Flügel für dein AE2 an: 270 Fächer für Maschinen, 27 für Terminals und zwei Nischen für Quantencomputer und Montagematrix.
+        Platz: &e51 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, ein Kabel außen am Haus genügt.
+        """, "haus5", [("minecraft:netherite_block", 1), 1200], "ziel", "ae2:controller")
     return k

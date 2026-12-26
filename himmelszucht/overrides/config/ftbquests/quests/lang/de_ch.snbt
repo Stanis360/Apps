@@ -286,6 +286,11 @@
 		"Danach wählst du im Menü die nächste Größe und lässt das Becken neu bauen."
 	]
 	"quest.04754ED655CC16F9.title": "Mehr Platz im Wasser"
+	"quest.047551FED07625E1.quest_desc": [
+		"64 lebender Netherit bauen rechts einen Flügel für dein AE2 an: 270 Fächer für Maschinen, 27 für Terminals und zwei Nischen für Quantencomputer und Montagematrix."
+		"Platz: &e51 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, ein Kabel außen am Haus genügt."
+	]
+	"quest.047551FED07625E1.title": "Rechenzentrum"
 	"quest.0479204F708BAA45.quest_desc": [
 		"&bMuskeln&r machen dich schneller, &bSprungsehnen&r lassen dich höher springen. Die Arme bauen beide."
 		"Zieh das passende Anzugteil an, nimm das Modul in die Hand und klick rechts. Die Taste &bK&r zeigt alle Module und schaltet sie an und aus."
@@ -2112,6 +2117,15 @@
 		"&6Wird erst grün nach:&r „Der Blitz schlägt ein“ und „Stellares Loch“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.3B8A35955A2F19DD.title": "Einmal Leere und zurück"
+	"quest.3B9520D4A25FD765.quest_desc": [
+		"Leg ein ME-Kabel &baußen an irgendeine Hauswand&r. Im Terminal steht dann zum Bestellen bereit, was deine Organe können. Muster brauchst du nicht, aber einen Crafting-Speicher."
+		"Das geht schon mit der Hütte. Bestell zum Beispiel Eisenbarren aus Roheisen im ME-Lager."
+		"&bDucken und mit leerer Hand an eine Wand klicken&r öffnet dein ME-Lager, überall im Haus. Nur nicht auf ein Auge, das streichelst du damit."
+		""
+		"&6Wird erst grün nach:&r „Gut verdaut“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bIm ME-Terminal beim Haus bestellt&r."
+	]
+	"quest.3B9520D4A25FD765.title": "Bestellen ohne Muster"
 	"quest.3BD6E170DFF01AFD.quest_desc": [
 		"Rohre dürfen an jeden Stein der Wand und bringen Erz und Brennstoff hinein."
 		"Stell unter das Gießrad eine Kiste oder eine &bME-Schnittstelle&r, dann landen die Barren direkt in deinem Lager."
@@ -3103,6 +3117,12 @@
 		"Regale, in denen man die Bücher wirklich sieht. Eine Standuhr passt immer dazu."
 	]
 	"quest.5C35A52CC8C60A5D.title": "Ein Zimmer zum Lesen"
+	"quest.5C7B65F762825AE7.quest_desc": [
+		"Das Haus frisst, was im ME-Lager zu viel ist, und wird davon für immer besser. Anfangs ist das aus."
+		"Stell im Menü unter &bÜberfluss&r ein, wie viel von jeder Sorte bleiben muss. Bei 10.000 reichen 11.000 Stück einer Sorte für die erste Stufe."
+		"&cWas darüber liegt, ist weg.&r Werkzeug, Verzaubertes und Rucksäcke rührt es nie an."
+	]
+	"quest.5C7B65F762825AE7.title": "Nie mehr satt"
 	"quest.5C819AAB24ADF43B.quest_desc": [
 		"Am Anfang war da ein bisschen Erde und ein einziger Baum. Jetzt kreist über deiner Insel ein Sonnensystem."
 		"Danke fürs Spielen. Der Baum trägt weiter, der Strom hört nicht auf, und Platz für mehr Planeten ist immer."
@@ -3130,6 +3150,11 @@
 		"&6Wird erst grün nach:&r „Wetter mit Knall“ und „Funkeln im Dunkeln“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.5CDD2E4B5C342195.title": "Meisterwetter"
+	"quest.5D0D837933017921.quest_desc": [
+		"Öffne das Menü mit einem Rechtsklick auf ein Auge und klick auf eines der Bilder unter &bStil des Hauses&r: Modern, Holz, Kristall oder Kirschblüte."
+		"Umziehen darf sich das Haus, so oft du willst. Das Dach vom Holzhaus ist sieben Blöcke höher."
+	]
+	"quest.5D0D837933017921.title": "Tapetenwechsel"
 	"quest.5D35BCA23D90138B.quest_desc": [
 		"Reife Früchte leuchten. Pflück sie einzeln oder klick schleichend auf das Herz, dann fallen alle auf einmal."
 		"Mit der Frucht in der Hand öffnest du sie per Rechtsklick."
@@ -3551,6 +3576,11 @@
 		"Es tauscht Blöcke aus, die schon stehen. Aus der Bruchsteinwand wird in einem Zug eine schöne."
 	]
 	"quest.6AF2C1CBAB9040A1.title": "Tapetenwechsel"
+	"quest.6B07824E4C37AF57.quest_desc": [
+		"Klick im Menü auf einen Raum ohne Organ und mach daraus ein Schlafzimmer, eine Küche, eine Bibliothek oder etwas anderes. Das kostet nichts."
+		"Klickst du dieselbe Art noch einmal an, drehen sich die Möbel. Setzen kannst du dich auch."
+	]
+	"quest.6B07824E4C37AF57.title": "Trautes Heim"
 	"quest.6B118A306D94F5E7.quest_desc": [
 		"Alle in der Nähe des Rituals können jetzt für immer fliegen, in jeder Welt und auch nach dem Tod."
 		"War jemand nicht dabei? Das Herz kurz herausnehmen und mit Rechtsklick benutzen, dann gilt es auch für sie."
@@ -4246,6 +4276,7 @@
 	"task.594F03C939936635.title": "Kompost kommt automatisch"
 	"task.5952A18ED0203C8D.title": "Er zieht allein los"
 	"task.59FF8D5FAD46E663.title": "Mein Riese hat ein neues Laubkleid"
+	"task.5AE51D08C04B12AD.title": "Im ME-Terminal beim Haus bestellt"
 	"task.5B4AA1F59AADB735.title": "Mein Palast steht"
 	"task.5BA0F407D95ED1F9.title": "Gemerkt"
 	"task.5C77F0EA1C03A2F3.title": "Kommt aus dem Kapitel deines Wegs"

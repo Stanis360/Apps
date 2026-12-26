@@ -1143,8 +1143,8 @@
 		}
 		{
 			id: "210A890FBAC9F09B"
-			shape: "hexagon"
-			size: 2.0d
+			shape: "square"
+			size: 1.25d
 			x: 24.0d
 			y: 0.0d
 			tasks: [
@@ -1175,7 +1175,7 @@
 				"36D8668313EB34C9"
 			]
 			icon: {
-				id: "lebendeswerk:nest"
+				id: "minecraft:deepslate_tile_stairs"
 			}
 		}
 		{
@@ -1411,6 +1411,194 @@
 			]
 			icon: {
 				id: "lebendeswerk:graft_flight"
+			}
+		}
+		{
+			id: "5D0D837933017921"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:style"
+					criterion: ""
+					id: "6F1844965D3FAF27"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3EF623665BE60541"
+					item: {
+						count: 1
+						id: "minecraft:cherry_sapling"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "72F0C301FB07E0A9"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"62A10C540700A33D"
+			]
+			icon: {
+				id: "minecraft:cherry_leaves"
+			}
+			optional: true
+		}
+		{
+			id: "6B07824E4C37AF57"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:home"
+					criterion: ""
+					id: "0C0E593DA9D91E8D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7ECDA3A48626E91B"
+					item: {
+						count: 1
+						id: "minecraft:painting"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "024958B5AB93D5BB"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"460868C6E37AAC0D"
+			]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+			optional: true
+		}
+		{
+			id: "3B9520D4A25FD765"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 6.0d
+			tasks: [
+				{
+					id: "5AE51D08C04B12AD"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "69A71322246F3C45"
+					item: {
+						count: 1
+						id: "ae2:fluix_glass_cable"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "09EBDF16FBE5F73F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"460868C6E37AAC0D"
+				"3743AEB2D5AB8F57"
+			]
+			icon: {
+				id: "ae2:crafting_terminal"
+			}
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "5C7B65F762825AE7"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 6.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:feast"
+					criterion: ""
+					id: "74EFC3434EAA39A7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "48AEF08249302C45"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2F8EDF37292D0C0F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"3B9520D4A25FD765"
+			]
+			icon: {
+				id: "minecraft:cake"
+			}
+			optional: true
+		}
+		{
+			id: "047551FED07625E1"
+			shape: "hexagon"
+			size: 2.0d
+			x: 26.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:stage_6"
+					criterion: ""
+					id: "7A9D3B2F64784C61"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5035AC51CDBA78C7"
+					item: {
+						count: 1
+						id: "minecraft:netherite_block"
+					}
+					type: "item"
+				}
+				{
+					id: "4A465548A65003EF"
+					type: "xp"
+					xp: 1200
+				}
+			]
+			dependencies: [
+				"210A890FBAC9F09B"
+			]
+			icon: {
+				id: "ae2:controller"
 			}
 		}
 	]

@@ -62,7 +62,9 @@
     "lebendeswerk:nest",
     "lebendeswerk:room",
     "lebendeswerk:wall",
-    "lebendeswerk:glass"
+    "lebendeswerk:glass",
+    "lebendeswerk:furniture",
+    "lebendeswerk:bed"
   ],
   "entityWhitelist": [
     "botania:mana_burst",
@@ -74,7 +76,8 @@
     "inselfang:chain_ride",
     "leviathan:leviathan",
     "zeitriss:knot",
-    "waldriese:giant"
+    "waldriese:giant",
+    "lebendeswerk:seat"
   ],
   "tracingDistance": 128,
   "debugMode": false,
@@ -134,7 +137,8 @@
     "inselfang:chain_ride",
     "leviathan:leviathan",
     "zeitriss:knot",
-    "waldriese:giant"
+    "waldriese:giant",
+    "lebendeswerk:seat"
   ],
   "disableF3": false,
   "skipEntityCulling": false,

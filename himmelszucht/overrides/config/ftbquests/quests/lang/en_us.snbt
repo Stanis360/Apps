@@ -286,6 +286,11 @@
 		"Then choose the next size in the menu and have the tank built again."
 	]
 	"quest.04754ED655CC16F9.title": "More Room in the Water"
+	"quest.047551FED07625E1.quest_desc": [
+		"64 living netherite add a wing for your AE2 on the right: 270 slots for machines, 27 for terminals and two alcoves for quantum computer and assembler matrix."
+		"Space: &e51 wide, 28 deep, 17 high&r. The ME network runs unseen in the walls, one cable on the outside of the house is enough."
+	]
+	"quest.047551FED07625E1.title": "Data center"
 	"quest.0479204F708BAA45.quest_desc": [
 		"&bMuscles&r make you faster, &bspring tendons&r let you jump higher. The arms build both."
 		"Put on the matching suit piece, hold the module and right-click. The &bK&r key shows all modules and turns them on and off."
@@ -2112,6 +2117,15 @@
 		"&6Only turns green after:&r “Lightning Strikes” and “Stellar Hole” (Chapter 4: The Black Hole)."
 	]
 	"quest.3B8A35955A2F19DD.title": "To the Void and Back"
+	"quest.3B9520D4A25FD765.quest_desc": [
+		"Run an ME cable &bto the outside of any house wall&r. The terminal then offers everything your organs can make. You need no patterns, but you do need a crafting storage."
+		"Even the hut can do it. Order iron ingots from raw iron in your ME storage, for example."
+		"&bSneak and click a wall with an empty hand&r to open your ME storage anywhere in the house. Just not an eye, that only pets the house."
+		""
+		"&6Only turns green after:&r “Well digested” and “Your First ME Network” (AE2: The Digital Storage)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bOrdered from the house in the ME terminal&r."
+	]
+	"quest.3B9520D4A25FD765.title": "Ordering without patterns"
 	"quest.3BD6E170DFF01AFD.quest_desc": [
 		"Pipes can connect to any brick of the wall and bring in ore and fuel."
 		"Put a chest or an &bME Interface&r below the Casting Wheel, then the ingots go straight into your storage."
@@ -3103,6 +3117,12 @@
 		"Shelves where you can really see the books. A grandfather clock always goes well with them."
 	]
 	"quest.5C35A52CC8C60A5D.title": "A Room for Reading"
+	"quest.5C7B65F762825AE7.quest_desc": [
+		"The house eats the surplus in your ME storage and gets better forever. This is off at first."
+		"In the menu under &bsurplus&r, set how much of each kind must stay. At 10,000, having 11,000 of one kind is enough for the first level."
+		"&cAnything above that is gone.&r It never touches tools, enchanted items or backpacks."
+	]
+	"quest.5C7B65F762825AE7.title": "Never full"
 	"quest.5C819AAB24ADF43B.quest_desc": [
 		"In the beginning there was a bit of dirt and a single tree. Now a solar system circles above your island."
 		"Thank you for playing. The tree keeps bearing fruit, the power won't stop, and there is always room for more planets."
@@ -3130,6 +3150,11 @@
 		"&6Only turns green after:&r “Weather with a Bang” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.5CDD2E4B5C342195.title": "Master Weather"
+	"quest.5D0D837933017921.quest_desc": [
+		"Open the menu by right-clicking an eye and click one of the pictures under &bhouse style&r: modern, wood, crystal or cherry blossom."
+		"The house may change as often as you like. The roof of the wooden house is seven blocks higher."
+	]
+	"quest.5D0D837933017921.title": "Change of scenery"
 	"quest.5D35BCA23D90138B.quest_desc": [
 		"Ripe fruits glow. Pick them one by one, or sneak and click the heart and they all fall at once."
 		"With the fruit in your hand, right-click to open it."
@@ -3550,7 +3575,12 @@
 	"quest.6AF2C1CBAB9040A1.quest_desc": [
 		"It swaps blocks that are already standing. A cobblestone wall turns into a pretty one in a single go."
 	]
-	"quest.6AF2C1CBAB9040A1.title": "New Wallpaper"
+	"quest.6AF2C1CBAB9040A1.title": "Change of scenery"
+	"quest.6B07824E4C37AF57.quest_desc": [
+		"In the menu, click a room without an organ and turn it into a bedroom, a kitchen, a library or something else. It costs nothing."
+		"Click the same kind again and the furniture turns. You can sit down, too."
+	]
+	"quest.6B07824E4C37AF57.title": "Home sweet home"
 	"quest.6B118A306D94F5E7.quest_desc": [
 		"Everyone near the ritual can now fly forever, in every world and even after death."
 		"Was someone not there? Take the heart out for a moment and use it with a right-click, then it counts for them too."
@@ -4246,6 +4276,7 @@
 	"task.594F03C939936635.title": "Compost arrives automatically"
 	"task.5952A18ED0203C8D.title": "It sets out on its own"
 	"task.59FF8D5FAD46E663.title": "My giant wears new leaves"
+	"task.5AE51D08C04B12AD.title": "Ordered from the house in the ME terminal"
 	"task.5B4AA1F59AADB735.title": "My palace is standing"
 	"task.5BA0F407D95ED1F9.title": "Noted"
 	"task.5C77F0EA1C03A2F3.title": "Comes from the chapter of your path"
