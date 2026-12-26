@@ -3,9 +3,9 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
+    "cloth": "lebendeswerk:block/cloth",
     "body": "lebendeswerk:block/body",
     "linen": "lebendeswerk:block/linen",
-    "cloth": "lebendeswerk:block/cloth",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

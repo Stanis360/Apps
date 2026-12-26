@@ -3,9 +3,9 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "soil": "lebendeswerk:block/soil",
     "pot": "lebendeswerk:block/pot",
     "leaf": "lebendeswerk:block/leaf",
+    "soil": "lebendeswerk:block/soil",
     "body": "lebendeswerk:block/body",
     "particle": "lebendeswerk:block/body"
   },

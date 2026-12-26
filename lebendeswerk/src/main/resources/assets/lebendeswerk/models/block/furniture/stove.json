@@ -5,9 +5,9 @@
   "textures": {
     "metal": "lebendeswerk:block/metal",
     "ceramic": "lebendeswerk:block/ceramic",
+    "coal": "lebendeswerk:block/coal",
     "pot": "lebendeswerk:block/pot",
     "body": "lebendeswerk:block/body",
-    "coal": "lebendeswerk:block/coal",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

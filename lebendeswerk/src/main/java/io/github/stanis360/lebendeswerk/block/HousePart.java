@@ -146,6 +146,14 @@ public final class HousePart {
         }
 
         @Override
+        protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moved) {
+            NestBlockEntity nest = level.isClientSide ? null : Creatures.at(level, pos);
+            if (nest != null) {
+                nest.touched();
+            }
+        }
+
+        @Override
         protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
             return progress(player, level, pos);
         }

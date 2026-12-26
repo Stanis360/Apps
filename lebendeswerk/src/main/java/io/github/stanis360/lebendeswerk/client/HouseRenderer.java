@@ -104,8 +104,8 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
                     room(nest, body, c, pen);
                 }
             }
-            if (nest.stage() >= Plan.HALL) {
-                hall(body, pen);
+            if (nest.stage() >= Plan.WING) {
+                wing(pen);
             }
         }
         pose.popPose();
@@ -117,7 +117,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
     private static void roof(NestBlockEntity nest, Body body, Pen pen) {
         Plan plan = body.plan();
         double y = plan.max.y() + 1;
-        int right = nest.stage() >= Plan.HALL ? 4 * Plan.PITCH : 3 * Plan.PITCH;
+        int right = 3 * Plan.PITCH;
         int depth = nest.stage() == 2 || nest.stage() == 3 ? 2 * Plan.PITCH : plan.back;
         if (pen.style == Style.CRYSTAL) {
             int light = LevelRenderer.getLightColor(nest.getLevel(), body.at(8, plan.max.y() + 1, depth - 1));
@@ -152,23 +152,26 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
         }
     }
 
-    /** Die Adern laufen in der Halle an den Pfosten der Gestelle hinauf und unter der Decke zusammen. */
-    private static void hall(Body body, Pen pen) {
-        double y = 3 * Plan.PITCH + 1;
-        double back = -body.plan().back;
-        double top = y + Plan.HALL_HEIGHT - 0.12;
-        for (int x = 4; x < 4 * Plan.PITCH; x += 4) {
-            pen.vein(x + 0.5, y, back + 2.02, 0, 1, 0, 7, 0.12);
-        }
-        for (int d = 2; d < body.plan().back - 1; d += 4) {
-            if (d != 10) {
-                pen.vein(2.02, y, 0.5 - d, 0, 1, 0, 7, 0.12);
+    /** Im Rechenzentrum laufen die Adern an den Pfosten der Regale hinauf, um die Nischen und unter der Decke zusammen. */
+    private static void wing(Pen pen) {
+        double ceiling = Plan.WING_HEIGHT + 0.88;
+        for (int x : Plan.AISLE_RACKS) {
+            for (int d = 4; d <= 12; d += 4) {
+                pen.vein(x - 0.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+                pen.vein(x + 3.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
             }
-            pen.vein(4 * Plan.PITCH - 1.02, y, 0.5 - d, 0, 1, 0, 7, 0.12);
+            pen.vein(x + 1.5, ceiling, -Plan.NICHE_FRONT + 1, 0, 0, 1, Plan.NICHE_FRONT - 1, 0.2);
         }
-        pen.vein(1, top, back / 2 + 0.5, 1, 0, 0, 4 * Plan.PITCH - 1, 0.24);
-        for (int[] place : Plan.HALL_PLACES) {
-            pen.vein(place[0] + Plan.HALL_PLACE / 2.0, top, back + 1, 0, 0, 1, -back - 1, 0.18);
+        for (int d = 1; d <= 13; d += 4) {
+            pen.vein(Plan.WING_LEFT + 2.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+            pen.vein(Plan.WING_RIGHT - 1.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+        }
+        double front = 1.02 - Plan.NICHE_FRONT;
+        pen.vein(Plan.WING_LEFT + 1, ceiling, front + 0.1, 1, 0, 0, Plan.WING_RIGHT - Plan.WING_LEFT - 1, 0.24);
+        for (int x : Plan.NICHES) {
+            pen.vein(x - 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
+            pen.vein(x + Plan.NICHE + 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
+            pen.vein(x - 0.3, Plan.NICHE + 1.3, front, 1, 0, 0, Plan.NICHE + 0.6, 0.14);
         }
     }
 

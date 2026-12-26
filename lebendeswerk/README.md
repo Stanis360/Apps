@@ -8,7 +8,7 @@ Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.5.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.6.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -170,10 +170,11 @@ In einem Wohnraum hängt kein Organ. War dort eins, bekommst du es zurück. Eige
 | Großes Haus | 18, zwei Stockwerke und Dachterrasse | 27 × 19 × 12 | 48 lebender Stahl |
 | Villa | 27, drei Stockwerke und Dachterrasse | 27 × 19 × 17 | 64 lebende Diamanten |
 | Residenz | 33, drei Stockwerke, Terrasse ganz oben | 27 × 19 × 17 | 32 lebender Netherit |
+| Residenz mit Rechenzentrum | 33 und der Flügel für AE2 | 51 × 28 × 17 | 64 lebender Netherit |
 
 Das gilt für die Stile Modern und Kristall. Das Dach vom Holzhaus ist 7 Blöcke höher, das vom Kirschblütenhaus 3 bis 4.
 
-Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht. Auf den Terrassen schon, weil dort später Räume stehen: Räum sie vor der Residenz ab.
+Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau und das Rechenzentrum rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht. Auf den Terrassen schon, weil dort später Räume stehen: Räum sie vor der Residenz ab.
 
 | Stufe eines Organs | Vorgänge pro Sekunde | kostet |
 |---|---|---|
@@ -186,6 +187,22 @@ Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. 
 Ein Vorgang kostet 1000 FE, Magen und Leber brauchen für große Brocken mehr. Ohne Fettpolster fasst das Werk 200 000 FE, 4000 mB von jedem Saft und 256 Stück von jeder Sache.
 
 Wände, Glas und Treppen lassen sich nicht einzeln abbauen. Baust du den **Grundstein** in der Türschwelle ab, verschwindet das ganze Haus und alles steckt im Grundstein: Größe, Organe, Vorrat und Strom. So kannst du umziehen.
+
+## Das Rechenzentrum für AE2
+
+Die letzte Größe baut rechts einen Flügel an. Hinein geht es von vorn, durch die Tür in der Mitte der rechten Hauswand oder über die Terrasse auf den Dachgarten.
+
+| Platz | wofür |
+|---|---|
+| 18 Regalfelder mit je 15 Fächern, zusammen 270 | Laufwerke, Schnittstellen, Musteranbieter, Molekularassembler und jede andere Maschine, die ein Block groß ist |
+| 3 Stirnseiten mit je 9 Fächern | Terminals |
+| 2 Nischen mit 7 × 7 × 7 Blöcken | Quantencomputer (Advanced AE) und Montagematrix (Extended AE) in voller Größe |
+
+**Das ME-Netz läuft unsichtbar in den Wänden.** Leg ein ME-Kabel oder den Controller **außen an eine Wand des Flügels**. Mehr ist nicht nötig: Was in einem Fach oder einer Nische steht, hängt nach spätestens fünf Sekunden im Netz. Jedes Feld bekommt eine eigene Leitung zum Controller mit 32 Kanälen. Ohne Controller gilt wie immer die Grenze von 8 Geräten. Der Controller darf auch selbst in einem Fach stehen.
+
+Ein Terminal braucht ein Stück Kabel hinter sich: erst Kabel ins Fach, dann das Terminal vorn darauf. Mit einer Kabelfassade sieht man vom Kabel nichts mehr. Kleine Nebennetze bau besser im Gang oder in einem freien Raum auf, denn in den Fächern gehört alles zum großen Netz.
+
+Baust du den Grundstein ab, bleiben deine Maschinen stehen. Räum sie vorher aus.
 
 ## Rohre, Kabel, AE2
 
@@ -216,7 +233,7 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `living_chestplate` | die Arme haben die lebende Brustplatte gebaut |
 | `suit` | alle vier Teile des Anzugs getragen |
 | `graft_shield`, `graft_flight` | das Modul Panzer oder Flügel gebaut |
-| `stage_2` bis `stage_5` | auf diese Größe gewachsen |
+| `stage_2` bis `stage_6` | auf diese Größe gewachsen |
 | `organ_2` bis `organ_5` | ein Organ auf diese Stufe gebracht |
 | `style` | dem Haus einen anderen Stil gegeben |
 | `home` | einen Wohnraum eingerichtet |

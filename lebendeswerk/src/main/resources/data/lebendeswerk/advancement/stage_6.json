@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:stage_5",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:nest"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.stage_6"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.stage_6.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

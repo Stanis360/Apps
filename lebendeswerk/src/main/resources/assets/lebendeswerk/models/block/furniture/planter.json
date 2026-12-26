@@ -3,11 +3,11 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
+    "leaf": "lebendeswerk:block/leaf",
+    "body": "lebendeswerk:block/body",
+    "soil": "lebendeswerk:block/soil",
     "bloom": "lebendeswerk:block/bloom",
     "top": "lebendeswerk:block/top",
-    "soil": "lebendeswerk:block/soil",
-    "body": "lebendeswerk:block/body",
-    "leaf": "lebendeswerk:block/leaf",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

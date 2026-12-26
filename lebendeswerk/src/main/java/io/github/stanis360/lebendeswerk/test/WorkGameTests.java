@@ -61,12 +61,12 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @PrefixGameTestTemplate(false)
 public final class WorkGameTests {
     /** Der Grundstein, das Haus wächst nach Süden. Rechts vor der Tür ist dann Westen. */
-    private static final BlockPos NEST = new BlockPos(17, 2, 4);
+    private static final BlockPos NEST = new BlockPos(40, 2, 4);
 
     private WorkGameTests() {}
 
     private static NestBlockEntity nest(GameTestHelper helper) {
-        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 32, 1, 28)) {
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 53, 1, 30)) {
             helper.setBlock(pos, Blocks.STONE);
         }
         helper.setBlock(NEST, Content.NEST.get().defaultBlockState().setValue(NestBlock.FACING, Direction.SOUTH));
@@ -126,7 +126,7 @@ public final class WorkGameTests {
         player.getInventory().clearContent();
         player.setGameMode(GameType.SURVIVAL);
         player.setShiftKeyDown(false);
-        Vec3 at = helper.absoluteVec(new Vec3(17.5, 2, 1.5));
+        Vec3 at = helper.absoluteVec(new Vec3(40.5, 2, 1.5));
         player.setPos(at.x, at.y, at.z);
         return player;
     }
@@ -154,13 +154,13 @@ public final class WorkGameTests {
             body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), "Hier fehlt Wand: " + spot));
             body.plan().hollow.forEach(spot -> helper.assertTrue(state(helper, body.at(spot)).isAir(), "Hier ist nicht frei: " + spot));
             int house = 0;
-            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 33, 40, 29)) {
+            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 54, 40, 31)) {
                 house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
             }
             equal(helper, body.plan().pieces.size(), house, "Blöcke des Hauses, Größe " + stage);
         }
         helper.setBlock(NEST, Blocks.AIR);
-        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 33, 40, 29)) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 54, 40, 31)) {
             helper.assertBlockPresent(Blocks.AIR, pos);
         }
         helper.succeed();
@@ -283,6 +283,12 @@ public final class WorkGameTests {
                     BlockPos corner = body.at(WorkMath.column(c) * 5 + 1, WorkMath.floor(c) * 5 + 1, WorkMath.row(c) * 5 + 1);
                     helper.assertTrue(seen.contains(corner), "Größe " + stage + ": Raum " + c + " ist nicht erreichbar");
                 }
+            }
+            if (stage >= Plan.WING) {
+                for (int x : new int[] {23, 29, 35, 41}) {
+                    helper.assertTrue(seen.contains(body.at(x, 1, 15)), "Gang bei " + x);
+                }
+                helper.assertTrue(seen.contains(body.at(32, 1, 0)) && seen.contains(body.at(42, 11, 22)), "Eingang vorn oder Dachgarten");
             }
             helper.assertTrue(seen.contains(body.at(8, 1, body.plan().back)), "Hintertür, Größe " + stage);
             helper.assertTrue(stage < 3 || seen.contains(body.at(18, stage >= 5 ? 11 : 6, 8)), "Terrasse, Größe " + stage);
@@ -760,7 +766,7 @@ public final class WorkGameTests {
         Body body = nest.body();
         body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), what + ": Hier fehlt etwas: " + spot));
         int house = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 33, 40, 29)) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 54, 40, 31)) {
             house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
         }
         equal(helper, body.plan().pieces.size(), house, what + ": Blöcke des Hauses");

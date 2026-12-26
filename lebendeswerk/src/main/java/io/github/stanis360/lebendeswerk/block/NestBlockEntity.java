@@ -124,6 +124,9 @@ public final class NestBlockEntity extends BlockEntity {
     @Nullable
     public Object view;
 
+    @Nullable
+    private Nerves nerves;
+
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(Content.NEST_ENTITY.get(), pos, state);
         metabolism.listener = this::done;
@@ -289,9 +292,18 @@ public final class NestBlockEntity extends BlockEntity {
         placed = null;
     }
 
+    void touched() {
+        if (nerves != null) {
+            nerves.touch();
+        }
+    }
+
     @Override
     public void setRemoved() {
         super.setRemoved();
+        if (nerves != null) {
+            nerves.close();
+        }
         if (level != null && placed != null) {
             Body body = placed;
             body.plan().pieces.keySet().forEach(spot -> Creatures.unlink(this, body.at(spot)));
@@ -355,6 +367,12 @@ public final class NestBlockEntity extends BlockEntity {
         long time = level.getGameTime() + worldPosition.hashCode();
         if (!body().equals(placed) || time % 200 == 0) {
             apply();
+        }
+        if (nerves == null && Nerves.Source.create != null) {
+            nerves = Nerves.Source.create.apply(this);
+        }
+        if (nerves != null) {
+            nerves.tick();
         }
         Ways now = Ways.of(level);
         if (dirty || now != ways) {

@@ -1,9 +1,9 @@
 {
   "parent": "lebendeswerk:block/furniture/tree",
   "textures": {
-    "dark": "lebendeswerk:block/wood/dark",
     "green": "lebendeswerk:block/wood/green",
     "stone": "lebendeswerk:block/wood/stone",
+    "dark": "lebendeswerk:block/wood/dark",
     "particle": "lebendeswerk:block/wood/body"
   }
 }

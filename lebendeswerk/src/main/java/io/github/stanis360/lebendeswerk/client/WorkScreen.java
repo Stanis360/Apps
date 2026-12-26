@@ -554,7 +554,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             text(g, Component.translatable("gui.lebendeswerk.grown"), x, topPos + BUTTON_Y + 6, GOOD);
             return;
         }
-        text(g, stage + 1 == Plan.HALL ? Component.translatable("gui.lebendeswerk.next_hall") : Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
+        text(g, stage + 1 == Plan.WING ? Component.translatable("gui.lebendeswerk.next_wing") : Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
         button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), mouseX, mouseY, () -> press(Op.GROW, 0, ""));
     }
 

@@ -3,11 +3,11 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
+    "stone": "lebendeswerk:block/stone",
+    "coal": "lebendeswerk:block/coal",
+    "body": "lebendeswerk:block/body",
     "bloom": "lebendeswerk:block/bloom",
     "top": "lebendeswerk:block/top",
-    "body": "lebendeswerk:block/body",
-    "coal": "lebendeswerk:block/coal",
-    "stone": "lebendeswerk:block/stone",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

@@ -3,10 +3,10 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "dark": "lebendeswerk:block/dark",
-    "green": "lebendeswerk:block/green",
     "bloom": "lebendeswerk:block/bloom",
+    "green": "lebendeswerk:block/green",
     "stone": "lebendeswerk:block/stone",
+    "dark": "lebendeswerk:block/dark",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

@@ -2,8 +2,10 @@ package io.github.stanis360.lebendeswerk;
 
 import com.mojang.logging.LogUtils;
 import io.github.stanis360.lebendeswerk.block.Creatures;
+import io.github.stanis360.lebendeswerk.block.Nerves;
 import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.item.SuitEvents;
+import io.github.stanis360.lebendeswerk.me.MeNerves;
 import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkState;
@@ -12,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -36,6 +39,9 @@ public final class Lebendeswerk {
                 .playToServer(WorkAction.TYPE, WorkAction.CODEC, WorkAction::handle)
                 .playToServer(GraftAction.TYPE, GraftAction.CODEC, GraftAction::handle)
                 .playToClient(WorkState.TYPE, WorkState.CODEC, WorkState::handle));
+        if (ModList.get().isLoaded("ae2")) {
+            Nerves.Source.create = MeNerves::new;
+        }
         SuitEvents.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> Creatures.forget(event.getLevel()));
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Ways.clear());

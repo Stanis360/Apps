@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "lung": "lebendeswerk:part/lung",
     "brass": "lebendeswerk:part/brass",
+    "lung": "lebendeswerk:part/lung",
     "particle": "lebendeswerk:part/shell"
   },
   "elements": [

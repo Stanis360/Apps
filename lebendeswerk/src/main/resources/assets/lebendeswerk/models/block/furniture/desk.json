@@ -3,11 +3,11 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "top": "lebendeswerk:block/top",
     "metal": "lebendeswerk:block/metal",
     "shine": "lebendeswerk:block/shine",
     "body": "lebendeswerk:block/body",
     "books": "lebendeswerk:block/books",
+    "top": "lebendeswerk:block/top",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

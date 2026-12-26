@@ -2,7 +2,7 @@ package io.github.stanis360.lebendeswerk.logic;
 
 /** Alle Zahlen an einer Stelle. Kennt nichts von Minecraft. */
 public final class WorkMath {
-    public static final int MAX_STAGE = 5;
+    public static final int MAX_STAGE = 6;
     public static final int MAX_LEVEL = 5;
     /** Raster der Räume: Stockwerke, Reihen von vorn nach hinten, Spalten von links nach rechts. Ein Raum behält beim Wachsen seinen Platz. */
     public static final int FLOORS = 3;
@@ -16,7 +16,7 @@ public final class WorkMath {
     public static final int RESERVE = 64;
     public static final int JUICE_RESERVE = 1000;
 
-    private static final int[] GROW = {32, 48, 64, 32};
+    private static final int[] GROW = {32, 48, 64, 32, 64};
     private static final int[] UPGRADE = {4, 8, 16, 8};
 
     private WorkMath() {}

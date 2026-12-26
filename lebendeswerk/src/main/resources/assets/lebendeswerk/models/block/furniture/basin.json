@@ -4,9 +4,9 @@
   "ambientocclusion": false,
   "textures": {
     "metal": "lebendeswerk:block/metal",
-    "screen": "lebendeswerk:block/screen",
     "ceramic": "lebendeswerk:block/ceramic",
     "body": "lebendeswerk:block/body",
+    "screen": "lebendeswerk:block/screen",
     "water": "lebendeswerk:block/water",
     "particle": "lebendeswerk:block/body"
   },

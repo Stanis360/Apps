@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "kidney": "lebendeswerk:part/kidney",
     "brass": "lebendeswerk:part/brass",
+    "kidney": "lebendeswerk:part/kidney",
     "particle": "lebendeswerk:part/shell"
   },
   "elements": [
