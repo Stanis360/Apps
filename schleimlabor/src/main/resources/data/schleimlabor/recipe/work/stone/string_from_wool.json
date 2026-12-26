@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "tag": "minecraft:wool",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:string",
+    "count": 4
+  },
+  "time": 60
+}

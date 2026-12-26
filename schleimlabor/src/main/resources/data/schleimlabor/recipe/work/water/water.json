@@ -1,0 +1,10 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "water",
+  "result_fluid": {
+    "id": "minecraft:water",
+    "amount": 1000
+  },
+  "time": 20,
+  "bonus": true
+}

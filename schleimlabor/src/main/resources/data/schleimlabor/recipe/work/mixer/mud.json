@@ -1,0 +1,22 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "item": "minecraft:dirt",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "minecraft:mud",
+    "count": 1
+  },
+  "time": 40,
+  "manual": true
+}

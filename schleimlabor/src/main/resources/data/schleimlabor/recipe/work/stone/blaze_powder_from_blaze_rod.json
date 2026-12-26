@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 4
+  },
+  "time": 60
+}

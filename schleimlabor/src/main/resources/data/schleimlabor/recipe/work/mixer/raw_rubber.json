@@ -1,0 +1,26 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "tag": "minecraft:coals",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "tag": "c:latex",
+      "amount": 500
+    },
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "schleimlabor:raw_rubber",
+    "count": 2
+  },
+  "time": 100,
+  "bonus": true
+}

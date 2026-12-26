@@ -1,0 +1,16 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "frost",
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "minecraft:snowball",
+    "count": 4
+  },
+  "time": 40,
+  "manual": true
+}

@@ -1,0 +1,25 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "tag": "c:cobblestones/normal",
+      "count": 2
+    },
+    {
+      "item": "schleimlabor:fertilizer",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "minecraft:moss_block",
+    "count": 2
+  },
+  "time": 80
+}

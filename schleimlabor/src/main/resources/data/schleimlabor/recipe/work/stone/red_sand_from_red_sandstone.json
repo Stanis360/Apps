@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:red_sandstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:red_sand",
+    "count": 4
+  },
+  "time": 60
+}

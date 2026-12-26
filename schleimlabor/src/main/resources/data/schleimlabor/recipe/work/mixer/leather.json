@@ -1,0 +1,20 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "item": "schleimlabor:raw_rubber",
+      "count": 1
+    },
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  },
+  "time": 80,
+  "bonus": true
+}

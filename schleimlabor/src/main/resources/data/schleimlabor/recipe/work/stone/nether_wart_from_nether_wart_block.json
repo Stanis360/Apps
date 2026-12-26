@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:nether_wart_block",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:nether_wart",
+    "count": 9
+  },
+  "time": 60
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "PIP"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:slime_balls"
+    },
+    "P": {
+      "tag": "c:plastics"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "result": {
+    "id": "schleimlabor:bounce_pad",
+    "count": 2
+  }
+}

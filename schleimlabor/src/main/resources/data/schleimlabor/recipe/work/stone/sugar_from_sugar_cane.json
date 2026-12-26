@@ -1,0 +1,16 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:sugar_cane",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:sugar",
+    "count": 2
+  },
+  "time": 60,
+  "bonus": true
+}

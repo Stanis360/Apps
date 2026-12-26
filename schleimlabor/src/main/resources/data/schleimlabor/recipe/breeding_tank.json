@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "JGJ",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "J": {
+      "item": "schleimlabor:slime_jar"
+    },
+    "G": {
+      "item": "schleimlabor:nutrient_gel"
+    }
+  },
+  "result": {
+    "id": "schleimlabor:breeding_tank",
+    "count": 1
+  }
+}

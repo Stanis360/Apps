@@ -1,0 +1,16 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:gravel",
+    "count": 1
+  },
+  "time": 60,
+  "bonus": true
+}

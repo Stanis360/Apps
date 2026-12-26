@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:hatched",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:fertilizer"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.fertilizer"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.fertilizer.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

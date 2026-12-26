@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "ember",
+  "items": [
+    {
+      "tag": "c:stones",
+      "count": 1
+    }
+  ],
+  "result_fluid": {
+    "id": "minecraft:lava",
+    "amount": 250
+  },
+  "time": 100
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:hatched",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:breeding_tank"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.child"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.child.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

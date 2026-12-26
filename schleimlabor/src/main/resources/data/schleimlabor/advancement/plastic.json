@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:passed",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:plastic"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.plastic"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.plastic.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

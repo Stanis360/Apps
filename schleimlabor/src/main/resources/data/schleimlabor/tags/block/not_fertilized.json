@@ -1,0 +1,24 @@
+{
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:moss_block",
+    "#minecraft:nylium",
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:rooted_dirt",
+    "minecraft:netherrack",
+    "minecraft:glow_lichen",
+    "minecraft:big_dripleaf",
+    "minecraft:big_dripleaf_stem",
+    "minecraft:seagrass",
+    "#minecraft:tall_flowers",
+    {
+      "id": "weltenbaum:root_heart",
+      "required": false
+    },
+    {
+      "id": "weltenbaum:crown_bud",
+      "required": false
+    }
+  ]
+}
