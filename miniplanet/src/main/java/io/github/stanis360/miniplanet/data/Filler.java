@@ -31,6 +31,24 @@ public final class Filler {
         };
     }
 
+    /** Violette Wolkenbänder und Schneekappen, damit man den Mischplaneten schon von weitem erkennt. */
+    public static Block pickMixed(PlanetShape.Cell cell, int radius, RandomSource random) {
+        if (radius - cell.distance() >= 1.5) {
+            return random.nextInt(4) == 0 ? Blocks.TUFF : Blocks.DEEPSLATE;
+        }
+        return Math.abs(cell.y()) >= radius - 1 ? Blocks.SNOW_BLOCK : mixedBand(cell.x(), cell.y(), cell.z());
+    }
+
+    /** Auch der gezeichnete Mischplanet im Sonnensystem nutzt diese Bänder. */
+    public static Block mixedBand(int x, int y, int z) {
+        double wave = y * 0.8 + 1.1 * Math.sin(Math.atan2(z, x) * 3);
+        return switch (Math.floorMod((int) Math.round(wave), 4)) {
+            case 0 -> Blocks.BLUE_TERRACOTTA;
+            case 2 -> Blocks.MAGENTA_TERRACOTTA;
+            default -> Blocks.PURPLE_TERRACOTTA;
+        };
+    }
+
     private static Block surface(PlanetShape.Cell cell, int radius, int heat, int pressure, RandomSource random) {
         boolean openSky = cell.y() > 0 && !PlanetShape.isInside(cell.x(), cell.y() + 1, cell.z(), radius);
         if (heat >= 85) {

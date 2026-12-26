@@ -9,6 +9,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -64,7 +66,21 @@ public final class AnchorBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModContent.PLANET_FRUIT) || !(level.getBlockEntity(pos) instanceof AnchorBlockEntity anchor)) {
+        if (!(level.getBlockEntity(pos) instanceof AnchorBlockEntity anchor)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (stack.is(ModContent.BLEND_CRYSTAL)) {
+            if (!level.isClientSide) {
+                boolean fresh = anchor.unlockMixed();
+                if (fresh) {
+                    stack.consume(1, player);
+                    level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 2, 1);
+                }
+                player.displayClientMessage(Component.translatable(fresh ? "message.miniplanet.mixed" : "message.miniplanet.mixed.known"), true);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (!stack.is(ModContent.PLANET_FRUIT)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {

@@ -14,6 +14,9 @@
     "minecraft:blackstone",
     "minecraft:basalt",
     "minecraft:snow_block",
-    "minecraft:packed_ice"
+    "minecraft:packed_ice",
+    "minecraft:blue_terracotta",
+    "minecraft:purple_terracotta",
+    "minecraft:magenta_terracotta"
   ]
 }

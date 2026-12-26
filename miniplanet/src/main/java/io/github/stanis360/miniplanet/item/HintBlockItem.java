@@ -28,6 +28,9 @@ public final class HintBlockItem extends BlockItem {
             if (nova > 0 || vitality > 0) {
                 lines.add(Component.translatable("tooltip.miniplanet.anchor_power", nova, vitality).withStyle(ChatFormatting.AQUA));
             }
+            if (kept.copyTag().getBoolean("mixed_unlocked")) {
+                lines.add(Component.translatable("tooltip.miniplanet.anchor_mixed").withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
             if (kept.contains("loot") || kept.contains("ignition") || kept.contains("energy")) {
                 lines.add(Component.translatable("tooltip.miniplanet.keeps_loot").withStyle(ChatFormatting.DARK_GRAY));
             }

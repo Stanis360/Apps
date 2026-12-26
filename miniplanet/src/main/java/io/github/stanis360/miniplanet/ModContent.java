@@ -104,6 +104,7 @@ public final class ModContent {
     public static final DeferredItem<HintItem> RING_SEGMENT = hint("ring_segment", 64);
     public static final DeferredItem<HintItem> NOVA_IGNITER = hint("nova_igniter", 16);
     public static final DeferredItem<HintItem> STAR_REMNANT = hint("star_remnant", 64);
+    public static final DeferredItem<HintItem> BLEND_CRYSTAL = hint("blend_crystal", 16);
     public static final DeferredItem<CapsuleItem> CAPSULE =
             ITEMS.registerItem("planet_capsule", CapsuleItem::new, new Item.Properties().stacksTo(1));
     /** Von Kupfer bis Stern, die Reihenfolge entspricht den Stärken in OrbitMath. */

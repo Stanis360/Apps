@@ -142,19 +142,40 @@ public final class PlanetOres extends SimpleJsonResourceReloadListener {
         return pick(ores, weights, random);
     }
 
+    /** Wie {@link #roll}, aber für den Mischplaneten: jedes Erz bis zu dieser Kernstufe, egal bei welcher Einstellung. */
+    @Nullable
+    public Resolved rollMixed(int tier, double maxChance, RandomSource random) {
+        List<Resolved> ores = all();
+        return random.nextDouble() < maxChance * PlanetMath.MIXED_YIELD ? pick(ores, mixedWeights(ores, tier), random) : null;
+    }
+
+    public List<Share> mixedShares(int tier, double maxChance) {
+        List<Resolved> ores = all();
+        return toShares(ores, mixedWeights(ores, tier), Math.min(1, maxChance * PlanetMath.MIXED_YIELD), 0);
+    }
+
+    private static double[] mixedWeights(List<Resolved> ores, int tier) {
+        return ores.stream().map(Resolved::entry)
+                .mapToDouble(e -> e.minTier() <= tier ? PlanetMath.mixedWeight(e.weight()) : 0).toArray();
+    }
+
     /** Anteile aller Erze bei dieser Einstellung, das häufigste zuerst. Die Summe ist höchstens {@code maxChance}. */
     public List<Share> shares(int tier, double maxChance, int heat, int pressure) {
         List<Resolved> ores = all();
         double[] weights = new double[ores.size()];
         double best = weigh(ores, tier, heat, pressure, weights);
+        return toShares(ores, weights, Math.min(1, maxChance * Math.min(1, best * 1.4)), 0.0005);
+    }
+
+    private static List<Share> toShares(List<Resolved> ores, double[] weights, double total, double smallest) {
         double sum = Arrays.stream(weights).sum();
         if (sum <= 0) {
             return List.of();
         }
-        double scale = Math.min(1, maxChance * Math.min(1, best * 1.4)) / sum;
+        double scale = total / sum;
         List<Share> shares = new ArrayList<>();
         for (int i = 0; i < weights.length; i++) {
-            if (weights[i] * scale >= 0.0005) {
+            if (weights[i] > 0 && weights[i] * scale >= smallest) {
                 shares.add(new Share(ores.get(i).block(), weights[i] * scale));
             }
         }

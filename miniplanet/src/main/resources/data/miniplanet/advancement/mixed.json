@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:blend_crystal"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.mixed.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.mixed.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "blend_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:blend_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:nova"
+}

@@ -6,6 +6,7 @@ import io.github.stanis360.miniplanet.menu.AnchorMenu;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -21,6 +22,10 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
     private static final int ORES_Y = 105;
     private static final String[] SLOT_HINTS = {"feed", "feed", "feed", "fuel", "core", "growth", "richness", "density", "special"};
 
+    private static final int PAGE_MILLIS = 2000;
+    /** Kupfer, Gold, Smaragd, Diamant, Lapis, Amethyst, Redstone, Eisen. */
+    private static final int[] GEM_COLORS = {0xFFE77C56, 0xFFFCD34B, 0xFF35D670, 0xFF5DECF5, 0xFF4B78E8, 0xFFB48CF5, 0xFFFF5548, 0xFFE3BFA6};
+
     private static final int MAP_X = 9;
     private static final int MAP_Y = 20;
     private static final int MAP_WIDTH = 194;
@@ -30,6 +35,8 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
     private SettingSlider heat;
     private SettingSlider pressure;
     private boolean showMap;
+    @Nullable
+    private PanelButton mode;
 
     public AnchorScreen(AnchorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, AnchorMenu.WIDTH, AnchorMenu.HEIGHT);
@@ -39,8 +46,11 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
     @Override
     protected void init() {
         super.init();
-        heat = addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, 95, "gui.miniplanet.heat", anchor.heat(), AnchorMenu::heatButton));
-        pressure = addRenderableWidget(new SettingSlider(leftPos + 108, topPos + 85, 95, "gui.miniplanet.pressure", anchor.pressure(), AnchorMenu::pressureButton));
+        // Nach dem Mischkristall rücken die Regler zusammen und machen Platz für den Umschalter.
+        int slider = anchor.isMixedUnlocked() ? 69 : 95;
+        mode = anchor.isMixedUnlocked() ? addRenderableWidget(new PanelButton(leftPos + 153, topPos + 85, 50, 16, modeLabel(), () -> setMixed(!anchor.isMixed()))) : null;
+        heat = addRenderableWidget(new SettingSlider(leftPos + 9, topPos + 85, slider, "gui.miniplanet.heat", anchor.heat(), AnchorMenu::heatButton));
+        pressure = addRenderableWidget(new SettingSlider(leftPos + 12 + slider, topPos + 85, slider, "gui.miniplanet.pressure", anchor.pressure(), AnchorMenu::pressureButton));
         addRenderableWidget(new PanelButton(leftPos + 88, topPos + 4, 34, 13, Component.translatable("gui.miniplanet.map"), () -> setShowMap(!showMap)));
         setShowMap(showMap);
     }
@@ -49,6 +59,29 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
         showMap = show;
         heat.visible = !show;
         pressure.visible = !show;
+        if (mode != null) {
+            mode.visible = !show;
+        }
+    }
+
+    private Component modeLabel() {
+        return Component.translatable(anchor.isMixed() ? "gui.miniplanet.mode.mixed" : "gui.miniplanet.mode.targeted");
+    }
+
+    private void setMixed(boolean mixed) {
+        if (minecraft != null && minecraft.gameMode != null) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, mixed ? AnchorMenu.MIXED_BUTTON : AnchorMenu.TARGETED_BUTTON);
+        }
+    }
+
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        if (mode == null && anchor.isMixedUnlocked()) {
+            rebuildWidgets();
+        } else if (mode != null) {
+            mode.setMessage(modeLabel());
+        }
     }
 
     private int mapX(int heatValue) {
@@ -59,11 +92,14 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
         return topPos + MAP_Y + MAP_HEIGHT - 5 - pressureValue * (MAP_HEIGHT - 10) / 100;
     }
 
-    /** Ein Klick auf die Karte stellt Hitze und Druck genau dort ein. */
+    /** Ein Klick auf die Karte stellt Hitze und Druck genau dort ein. Wer ein Erz auswählt, will es auch gezielt züchten. */
     @Override
     public boolean mouseClicked(double x, double y, int button) {
         if (showMap && x >= leftPos + MAP_X && x < leftPos + MAP_X + MAP_WIDTH && y >= topPos + MAP_Y && y < topPos + MAP_Y + MAP_HEIGHT) {
             AnchorMenu.MapOre hovered = hoveredMapOre(x, y);
+            if (hovered != null && anchor.isMixed()) {
+                setMixed(false);
+            }
             heat.set(hovered != null ? hovered.heat() : (int) Math.round((x - leftPos - MAP_X - 5) * 100 / (MAP_WIDTH - 10)));
             pressure.set(hovered != null ? hovered.pressure() : (int) Math.round((topPos + MAP_Y + MAP_HEIGHT - 5 - y) * 100 / (MAP_HEIGHT - 10)));
             return true;
@@ -157,6 +193,8 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
         double full = 4 + anchor.coreTier();
         double radius = full * Math.cbrt(anchor.grownCells() / (double) anchor.cellCount());
         float heat = anchor.heat() / 100f;
+        boolean mixed = anchor.isGrownMixed();
+        int shift = (int) (Util.getMillis() / 1200);
         for (int py = 0; py < grid; py++) {
             for (int px = 0; px < grid; px++) {
                 double dx = px - grid / 2.0 + 0.5;
@@ -169,13 +207,15 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
                 int color;
                 if (d < 1.6) {
                     color = 0xFFFFD166;
+                } else if (mixed && noise <= 1) {
+                    color = GEM_COLORS[Math.floorMod(px * 5 + py * 11 + shift, GEM_COLORS.length)];
                 } else if (noise == 0) {
                     color = heat > 0.6f ? 0xFFFF9A3C : 0xFFD9B98C;
                 } else {
-                    int cool = d > radius - 1.4 ? 0x5FA843 : 0x7D7D86;
+                    int cool = mixed ? 0x6A4A6E : d > radius - 1.4 ? 0x5FA843 : 0x7D7D86;
                     int hot = d > radius - 1.4 ? 0x7A2F2B : 0x4A3B44;
                     float shade = 1 - (float) (dx + dy + 10) / 60;
-                    color = 0xFF000000 | mix(cool, hot, heat, shade);
+                    color = 0xFF000000 | mix(cool, hot, mixed ? 0 : heat, shade);
                 }
                 g.fill(x0 + px * pixel, y0 + py * pixel, x0 + (px + 1) * pixel, y0 + (py + 1) * pixel, color);
             }
@@ -184,7 +224,7 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
 
     private void renderOres(GuiGraphics g) {
         g.fill(leftPos + 9, topPos + ORES_Y - 1, leftPos + 203, topPos + ORES_Y + 26, PANEL);
-        List<AnchorBlockEntity.Preview> ores = anchor.preview();
+        List<AnchorBlockEntity.Preview> ores = visibleOres();
         if (ores.isEmpty()) {
             g.drawCenteredString(font, Component.translatable("gui.miniplanet.no_ores"), leftPos + imageWidth / 2, topPos + ORES_Y + 8, MUTED);
             return;
@@ -198,6 +238,17 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
             g.drawCenteredString(font, percent(ores.get(i).permille()), 0, 0, TEXT);
             g.pose().popPose();
         }
+    }
+
+    /** Der Mischplanet hat mehr Erze, als nebeneinander passen. Alle zwei Sekunden kommt die nächste Seite. */
+    private List<AnchorBlockEntity.Preview> visibleOres() {
+        List<AnchorBlockEntity.Preview> all = anchor.preview();
+        int pages = Mth.positiveCeilDiv(all.size(), AnchorBlockEntity.PREVIEW_SIZE);
+        if (pages <= 1) {
+            return all;
+        }
+        int from = (int) (Util.getMillis() / PAGE_MILLIS % pages) * AnchorBlockEntity.PREVIEW_SIZE;
+        return all.subList(from, Math.min(all.size(), from + AnchorBlockEntity.PREVIEW_SIZE));
     }
 
     private int oreX(int index) {
@@ -230,6 +281,9 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
             if (ore != null) {
                 lines.add(ore.block().getName());
                 lines.add(Component.translatable("gui.miniplanet.map.ore", ore.heat(), ore.pressure()).withColor(MUTED));
+                if (anchor.isMixed()) {
+                    lines.add(Component.translatable("gui.miniplanet.map.targeted").withColor(BORDER));
+                }
                 if (ore.minTier() > PlanetMath.MAX_TIER) {
                     lines.add(Component.translatable("gui.miniplanet.map.star").withColor(BORDER));
                 } else if (ore.minTier() > anchor.coreTier()) {
@@ -238,10 +292,14 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
             }
         } else if (anchor.grownCells() > 0 && mouseX >= leftPos + PLANET_X && mouseX < leftPos + PLANET_X + PLANET_SIZE
                 && mouseY >= topPos + PLANET_Y && mouseY < topPos + PLANET_Y + PLANET_SIZE) {
-            lines.add(Component.translatable("gui.miniplanet.grown_with"));
+            lines.add(Component.translatable(anchor.isGrownMixed() ? "gui.miniplanet.grown_mixed" : "gui.miniplanet.grown_with"));
             lines.add(Component.translatable("gui.miniplanet.map.ore", Math.round(anchor.grownHeat()), Math.round(anchor.grownPressure())).withColor(MUTED));
         } else {
-            List<AnchorBlockEntity.Preview> ores = anchor.preview();
+            if (mode != null && mode.isHovered()) {
+                g.renderTooltip(font, font.split(Component.translatable(anchor.isMixed() ? "gui.miniplanet.mode.mixed.hint" : "gui.miniplanet.mode.targeted.hint"), 190), mouseX, mouseY);
+                return;
+            }
+            List<AnchorBlockEntity.Preview> ores = visibleOres();
             for (int i = 0; i < ores.size(); i++) {
                 if (mouseX >= oreX(i) && mouseX < oreX(i) + 16 && mouseY >= topPos + ORES_Y && mouseY < topPos + ORES_Y + 16) {
                     lines.add(ores.get(i).block().getName());

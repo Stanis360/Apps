@@ -51,6 +51,14 @@ class PlanetLogicTest {
         assertTrue(near < exact && far < 0.001);
     }
 
+    @Test
+    void mixingIsNeverFreeAndKeepsRareOresRare() {
+        assertEquals(PlanetMath.energyPerBlock(5, 60, 60), PlanetMath.mixedEnergyPerBlock(5, 0, 0));
+        assertEquals(PlanetMath.energyPerBlock(5, 100, 100), PlanetMath.mixedEnergyPerBlock(5, 100, 100));
+        double ironToDiamond = PlanetMath.mixedWeight(12) / PlanetMath.mixedWeight(3);
+        assertTrue(ironToDiamond > 1.5 && ironToDiamond < 4, "Eisen zu Diamant: " + ironToDiamond);
+    }
+
     /**
      * Ein Sieb von Hand schafft höchstens 1800 Kies pro Stunde und liefert mit Fadennetz etwa 0,55 Erzbrocken pro Kies
      * (4 Brocken = 1 Erz) plus rund 0,16 Kohle und Edelsteine, zusammen etwa 540 Erze pro Stunde.

@@ -24,6 +24,9 @@ public final class AnchorMenu extends AbstractContainerMenu {
     public static final int INVENTORY_Y = 158;
     private static final int PRESSURE_OFFSET = PlanetMath.MAX_SETTING + 1;
 
+    public static final int TARGETED_BUTTON = 2 * PRESSURE_OFFSET;
+    public static final int MIXED_BUTTON = TARGETED_BUTTON + 1;
+
     /** Ein Punkt auf der Erzkarte. */
     public record MapOre(Block block, int heat, int pressure, int minTier) {}
 
@@ -88,10 +91,12 @@ public final class AnchorMenu extends AbstractContainerMenu {
     /** Die Regler schicken ihren Wert als Knopfnummer, das erspart ein eigenes Netzwerkpaket. */
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (id < 0 || id >= 2 * PRESSURE_OFFSET) {
+        if (id < 0 || id > MIXED_BUTTON) {
             return false;
         }
-        if (id < PRESSURE_OFFSET) {
+        if (id >= TARGETED_BUTTON) {
+            anchor.setMixed(id == MIXED_BUTTON);
+        } else if (id < PRESSURE_OFFSET) {
             anchor.setSettings(id, anchor.pressure());
         } else {
             anchor.setSettings(anchor.heat(), id - PRESSURE_OFFSET);

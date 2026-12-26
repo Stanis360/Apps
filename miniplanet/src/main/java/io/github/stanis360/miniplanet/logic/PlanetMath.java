@@ -10,6 +10,11 @@ public final class PlanetMath {
     private static final double[] BLOCKS_PER_TICK = {1 / 30.0, 0.1, 0.25, 0.4, 0.6};
     private static final double BASE_MASS_PER_BLOCK = 2.0;
 
+    /** Ein Mischplanet trägt etwas weniger Erz als ein gezielt eingestellter. */
+    public static final double MIXED_YIELD = 0.8;
+    /** Alles auf einmal zu züchten kostet mindestens so viel Energie wie Hitze und Druck auf diesem Wert. */
+    private static final int MIXED_MIN_SETTING = 60;
+
     private PlanetMath() {}
 
     public static int clampTier(int tier) {
@@ -53,5 +58,14 @@ public final class PlanetMath {
         int h = Math.max(0, heat - FREE_SETTING);
         int p = Math.max(0, pressure - FREE_SETTING);
         return (h * h + p * p) * clampTier(tier) / 40;
+    }
+
+    public static int mixedEnergyPerBlock(int tier, int heat, int pressure) {
+        return Math.max(energyPerBlock(tier, heat, pressure), energyPerBlock(tier, MIXED_MIN_SETTING, MIXED_MIN_SETTING));
+    }
+
+    /** Im Mischplaneten rücken häufige und seltene Erze näher zusammen, sonst bestünde er fast nur aus Eisen und Kohle. */
+    public static double mixedWeight(double weight) {
+        return Math.sqrt(weight);
     }
 }

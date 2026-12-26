@@ -35,6 +35,9 @@ public final class CapsuleItem extends Item {
             lines.add(Component.translatable(getDescriptionId() + (PlanetConfig.SPEC.isLoaded() && !PlanetConfig.CAPSULE_NEEDS_NOVA.get() ? ".hint_any" : ".hint")).withStyle(ChatFormatting.GRAY));
         } else {
             lines.add(Component.translatable("tooltip.miniplanet.capsule", data.heat(), data.pressure()).withStyle(ChatFormatting.AQUA));
+            if (data.mixed()) {
+                lines.add(Component.translatable("tooltip.miniplanet.capsule.mixed").withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
             lines.add(Component.translatable("tooltip.miniplanet.capsule.power", data.richness(), data.nova()).withStyle(ChatFormatting.GRAY));
             lines.add(Component.translatable(getDescriptionId() + ".full.hint").withStyle(ChatFormatting.GRAY));
         }

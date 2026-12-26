@@ -73,7 +73,7 @@ final class StarRenderer implements BlockEntityRenderer<StarBlockEntity> {
             pose.mulPose(Axis.YP.rotation((float) angle));
             pose.translate(distance, 0, 0);
             Vector3f light = new Vector3f(sun).sub(pose.last().pose().transformPosition(new Vector3f())).normalize();
-            Glow.halo(pose, buffers, GlowTypes.HAZE, size, size * 1.6f, AIR[climate.ordinal()], 0.5f);
+            Glow.halo(pose, buffers, GlowTypes.HAZE, size, size * 1.6f, planet.mixed() ? Landscapes.shimmer(time + 150 * i) : AIR[climate.ordinal()], 0.5f);
             if (planet.nova() >= RINGED_FROM_NOVA) {
                 pose.pushPose();
                 pose.mulPose(Axis.XP.rotationDegrees(24));

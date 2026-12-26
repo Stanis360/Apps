@@ -38,14 +38,14 @@ final class AnchorRenderer implements BlockEntityRenderer<AnchorBlockEntity> {
 
     /** Dunstrand in der Farbe des Klimas und Wolken, sobald der Planet fast ausgewachsen ist. */
     private static void renderAir(AnchorBlockEntity anchor, float partialTick, PoseStack pose, MultiBufferSource buffers, float radius) {
-        double heat = anchor.grownHeat();
+        double time = anchor.getLevel().getGameTime() % 1_728_000 + partialTick;
+        double heat = anchor.isGrownMixed() ? 0 : anchor.grownHeat();
         float daylight = Glow.daylight(anchor.getLevel(), partialTick);
-        int air = heat < 15 ? 0xCFEAFF : heat < 45 ? 0x7CC0FF : heat < 70 ? 0xFFC890 : 0xFF6A2A;
+        int air = anchor.isGrownMixed() ? Landscapes.shimmer(time) : heat < 15 ? 0xCFEAFF : heat < 45 ? 0x7CC0FF : heat < 70 ? 0xFFC890 : 0xFF6A2A;
         float grown = anchor.grownCells() / (float) anchor.cellCount();
         Glow.halo(pose, buffers, GlowTypes.HAZE, radius + 0.4f, radius + 1 + 3 * grown, heat < 70 ? VoxelBall.shade(air, daylight) : air, 0.5f * grown);
         float density = Math.clamp((grown - CLOUDS_FROM) / 0.2f, 0, 1);
         if (density > 0 && !Clouds.isCovered(anchor.getBlockPos()) && anchor.radius() >= CLOUDS_MIN_RADIUS) {
-            double time = anchor.getLevel().getGameTime() % 1_728_000 + partialTick;
             pose.mulPose(Axis.YP.rotationDegrees((float) (time * 0.06 % 360)));
             Clouds.draw(pose, buffers, anchor.radius(), VoxelBall.shade(heat < 70 ? 0xFFFFFF : 0x5A4A48, daylight * daylight), density * (heat < 70 ? 0.6f : 0.7f));
         }

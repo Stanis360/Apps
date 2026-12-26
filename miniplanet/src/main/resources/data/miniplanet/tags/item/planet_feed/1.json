@@ -11,6 +11,9 @@
     "minecraft:basalt",
     "minecraft:tuff",
     "minecraft:terracotta",
+    "minecraft:blue_terracotta",
+    "minecraft:purple_terracotta",
+    "minecraft:magenta_terracotta",
     {
       "id": "exdeorum:dust",
       "required": false

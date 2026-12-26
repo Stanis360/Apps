@@ -68,6 +68,13 @@ abstract class PanelScreen<M extends AbstractContainerMenu> extends AbstractCont
             applyValue();
         }
 
+        /** Das Mausrad verstellt um genau eins, das trifft man mit dem Ziehen kaum. */
+        @Override
+        public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+            set(setting() + (int) Math.signum(scrollY));
+            return true;
+        }
+
         private int setting() {
             return (int) Math.round(value * SLIDER_MAX);
         }

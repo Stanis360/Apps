@@ -82,7 +82,7 @@ public final class MachineScreen extends PanelScreen<MachineMenu> {
     private static VoxelBall.Mesh planetOf(MachineBlockEntity machine, @Nullable BlockPos anchorPos) {
         boolean known = machine.getLevel() != null && anchorPos != null;
         return known && machine.getLevel().getBlockEntity(anchorPos) instanceof AnchorBlockEntity anchor
-                ? Landscapes.planet(Landscapes.climate(anchor.grownHeat(), anchor.grownPressure()))
+                ? Landscapes.planet(Landscapes.climate(anchor))
                 : Landscapes.planet(Landscapes.Climate.EARTH);
     }
 

@@ -1,5 +1,7 @@
 package io.github.stanis360.miniplanet.client;
 
+import io.github.stanis360.miniplanet.block.AnchorBlockEntity;
+import io.github.stanis360.miniplanet.data.Filler;
 import io.github.stanis360.miniplanet.item.MoonType;
 import io.github.stanis360.miniplanet.item.PlanetData;
 import java.util.EnumMap;
@@ -10,9 +12,12 @@ import net.minecraft.world.level.block.Blocks;
 
 /** Oberflächen der gezeichneten Himmelskörper: Meere, Risse, Krater und Polkappen statt zufälliger Punkte. */
 final class Landscapes {
-    enum Climate { ICE, EARTH, DEEP, DESERT, LAVA }
+    enum Climate { ICE, EARTH, DEEP, DESERT, LAVA, MIXED }
 
     private static final int RADIUS = 5;
+    private static final double SHIMMER_TICKS = 900;
+    private static final Block[] GEMS = {Blocks.RAW_COPPER_BLOCK, Blocks.RAW_GOLD_BLOCK, Blocks.EMERALD_BLOCK, Blocks.DIAMOND_BLOCK,
+            Blocks.LAPIS_BLOCK, Blocks.AMETHYST_BLOCK, Blocks.REDSTONE_BLOCK, Blocks.RAW_IRON_BLOCK};
     private static final Map<MoonType, VoxelBall.Mesh> MOONS = new EnumMap<>(MoonType.class);
     private static final Map<Climate, VoxelBall.Mesh> PLANETS = new EnumMap<>(Climate.class);
     private static VoxelBall.Mesh sun;
@@ -38,7 +43,16 @@ final class Landscapes {
     }
 
     static Climate climate(PlanetData planet) {
-        return climate(planet.heat(), planet.pressure());
+        return planet.mixed() ? Climate.MIXED : climate(planet.heat(), planet.pressure());
+    }
+
+    static Climate climate(AnchorBlockEntity anchor) {
+        return anchor.isGrownMixed() ? Climate.MIXED : climate(anchor.grownHeat(), anchor.grownPressure());
+    }
+
+    /** Der Dunst des Mischplaneten wandert langsam durch alle Farben. */
+    static int shimmer(double time) {
+        return Mth.hsvToRgb((float) (time / SHIMMER_TICKS % 1), 0.5f, 1) & 0xFFFFFF;
     }
 
     static Climate climate(double heat, double pressure) {
@@ -81,6 +95,12 @@ final class Landscapes {
                 default -> Blocks.TERRACOTTA;
             };
             case LAVA -> vein < 0.055 ? Blocks.MAGMA_BLOCK : n > 0.55 ? Blocks.NETHERRACK : Blocks.BLACKSTONE;
+            // Adern aus allen Erzen ziehen sich durch die violetten Bänder.
+            case MIXED -> {
+                double swirl = Math.atan2(z, x) / (2 * Math.PI) + y * 0.09 + n * 0.8;
+                yield vein < 0.085 ? GEMS[Math.floorMod((int) Math.floor(swirl * GEMS.length), GEMS.length)]
+                        : pole ? Blocks.SNOW_BLOCK : Filler.mixedBand(x, y, z);
+            }
         };
     }
 

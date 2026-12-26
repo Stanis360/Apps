@@ -117,7 +117,9 @@ public final class StarBlockEntity extends MachineBlockEntity {
         double blocks = OrbitMath.starBlocksPerSecond(planet.nova(), planet.richness(), planet.tier(), speedUpgrades()) * PlanetConfig.STAR_SPEED.get();
         // Nur ausgewachsene Planeten der höchsten Stufe geben die Erze, die es allein im Sonnensystem gibt.
         int oreTier = planet.tier() >= PlanetMath.MAX_TIER ? STAR_TIER : planet.tier();
-        for (PlanetOres.Share share : PlanetOres.INSTANCE.shares(oreTier, 1, planet.heat(), planet.pressure())) {
+        List<PlanetOres.Share> shares = planet.mixed() ? PlanetOres.INSTANCE.mixedShares(oreTier, 1)
+                : PlanetOres.INSTANCE.shares(oreTier, 1, planet.heat(), planet.pressure());
+        for (PlanetOres.Share share : shares) {
             double amount = fractions.getOrDefault(share.block(), 0.0) + blocks * share.chance();
             int whole = (int) amount;
             fractions.put(share.block(), amount - whole);

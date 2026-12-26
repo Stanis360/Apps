@@ -80,6 +80,18 @@ Nur hier wachsen Erze von Vibranium (Hitze 100, Druck 88) und Unobtainium (88 / 
 
 Die Kapsel merkt sich die Hitze und den Druck, mit denen der Planet **gewachsen** ist. Stell beide Regler also ein, bevor er wächst. Den Wert siehst du, wenn du im Anker-Menü auf den Planeten zeigst.
 
+## Mischplanet: von jedem Erz etwas (nach der ersten Supernova)
+
+1. **Mischkristall** bauen: Sternenrest in die Mitte, ringsum je ein Block Eisen, Gold, Diamant, Smaragd, Redstone, Kupfer und Lapis, dazu ein Amethystblock.
+2. Mit dem Kristall in der Hand den Anker **rechtsklicken**. Er wird verbraucht, der Anker kann ab jetzt für immer mischen, auch nach dem Abbauen.
+3. Im Anker-Menü schaltet der Knopf neben den Reglern zwischen **Gezielt** und **Gemischt** um. Die Vorschau blättert dann durch alle Erze. Ein Klick auf ein Erz in der Karte stellt wieder gezielt ein.
+
+- Gemischt wächst jedes Erz, das die Kernstufe hergibt, egal wie Hitze und Druck stehen. Seltene Erze sind dabei etwas häufiger, als es ihr Gewicht vorgibt.
+- Dafür trägt der Planet nur 80 % so viel Erz, und von jedem einzelnen kommt viel weniger als auf einem gezielt eingestellten: bei Eisen etwa ein Zehntel.
+- Jeder Block kostet mindestens so viel Energie wie bei Hitze 60 und Druck 60.
+- Umschalten verändert nur neue Blöcke. Ein fertiger Planet wird erst bunt, wenn die Laser die alten Blöcke abgebaut haben.
+- In der Planetenkapsel bleibt ein Mischplanet gemischt und liefert im Sonnensystem jedes Erz, auch ein wenig Vibranium und Unobtainium.
+
 ## Balance
 
 | Ausbau | Neue Blöcke pro Stunde | davon Erz |
@@ -88,6 +100,7 @@ Die Kapsel merkt sich die Hitze und den Druck, mit denen der Planet **gewachsen*
 | Kernstufe 3, je 4 Upgrades | 36.000 | 18.000 |
 | Kernstufe 5, alles voll | 130.000 | 101.000 |
 | dasselbe nach 8 Supernovas | 389.000 | 303.000 |
+| dasselbe als Mischplanet, nach 8 Supernovas | 389.000 | 243.000, verteilt auf alle Erze |
 | Sonnensystem, 6 Planeten ohne Upgrades (Nova 1) | 1.080.000 | alles Erz |
 | Sonnensystem, alles voll | 13.997.000 | alles Erz |
 
@@ -98,6 +111,7 @@ Tempo, Erzanteil, Kosten, Strom und Ausbeute der Monde stehen in `config/minipla
 ## Für Modpacks
 
 - `miniplanet:planet_fruit` (Gegenstands-Tag, von Haus aus leer): Rechtsklick damit auf den Anker erhöht den Erzanteil dauerhaft um 3 %, höchstens zehnmal.
+- `miniplanet:blend_crystal` schaltet den Mischplaneten frei. Das Rezept braucht einen Sternenrest, kommt also von selbst erst im Endspiel.
 - `miniplanet:star_remnant` gibt es nur aus Supernovas und eignet sich als Zutat für das Endspiel.
 - Mondbeute: `data/miniplanet/loot_table/moon/`, mit dem Zusatz `_nova` erst nach einer Supernova.
 

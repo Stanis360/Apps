@@ -14,19 +14,17 @@ import io.github.stanis360.miniplanet.logic.PlanetMath;
 import io.github.stanis360.miniplanet.logic.PlanetShape;
 import io.github.stanis360.miniplanet.menu.AnchorMenu;
 import java.util.List;
+import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -100,6 +98,11 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
     private boolean dirtyForClient = true;
     private int nova;
     private int vitality;
+    /** Mit einem Mischkristall freigeschaltet, danach lässt sich der Mischplanet im Menü an- und ausschalten. */
+    private boolean mixedUnlocked;
+    private boolean mixed;
+    /** Anteil der Blöcke, die gemischt gewachsen sind. Umschalten allein ändert einen fertigen Planeten nicht. */
+    private double grownMixed;
     private boolean novaActive;
     /**
      * Ticks bis zum Blitz, danach negativ. Zählt nur, wenn der Anker läuft: Verlässt der Spieler die Gegend, geht es
@@ -314,7 +317,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         int scansLeft = SCAN_LIMIT;
         while (growthProgress >= 1) {
             double massCost = PlanetMath.massPerBlock(upgrades(UpgradeType.DENSITY));
-            int energyCost = energyCost(PlanetMath.energyPerBlock(coreTier(), heat, pressure));
+            int energyCost = energyCost(mixed ? PlanetMath.mixedEnergyPerBlock(coreTier(), heat, pressure)
+                    : PlanetMath.energyPerBlock(coreTier(), heat, pressure));
             if (mass < massCost) {
                 setStatus(Status.NO_MASS);
                 return;
@@ -362,6 +366,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         double weight = 1.0 / Math.min(grownCells() + 1, Math.max(1, cellCount() / 2));
         grownHeat += (heat - grownHeat) * weight;
         grownPressure += (pressure - grownPressure) * weight;
+        grownMixed += ((mixed ? 1 : 0) - grownMixed) * weight;
         grown.set(index, block);
         server.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 2, 0.4, 0.4, 0.4, 0.01);
     }
@@ -385,11 +390,12 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             return ModContent.PLANET_CORE.get();
         }
         PlanetShape.Cell cell = PlanetShape.cell(index);
-        PlanetOres.Resolved ore = PlanetOres.INSTANCE.roll(coreTier(), maxOreChance(), heat, pressure, server.random);
+        PlanetOres.Resolved ore = mixed ? PlanetOres.INSTANCE.rollMixed(coreTier(), maxOreChance(), server.random)
+                : PlanetOres.INSTANCE.roll(coreTier(), maxOreChance(), heat, pressure, server.random);
         if (ore != null) {
             return pressure >= 60 || cell.distance() < radius() / 2.0 ? ore.deep() : ore.block();
         }
-        return Filler.pick(cell, radius(), heat, pressure, server.random);
+        return mixed ? Filler.pickMixed(cell, radius(), server.random) : Filler.pick(cell, radius(), heat, pressure, server.random);
     }
 
     // ---------------------------------------------------------------- Supernova und Kapsel
@@ -449,7 +455,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             }
         } else {
             ItemStack capsule = ModContent.CAPSULE.toStack();
-            capsule.set(ModContent.PLANET_DATA, new PlanetData((int) Math.round(grownHeat), (int) Math.round(grownPressure), upgrades(UpgradeType.RICHNESS), nova, coreTier()));
+            capsule.set(ModContent.PLANET_DATA, new PlanetData((int) Math.round(grownHeat), (int) Math.round(grownPressure),
+                    upgrades(UpgradeType.RICHNESS), nova, coreTier(), isGrownMixed()));
             items.extractItem(SPECIAL_SLOT, 1, false);
             loot.add(capsule, 1);
             removeCells(server, 0);
@@ -521,6 +528,16 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         vitality++;
         refreshPreview();
         setChanged();
+        return true;
+    }
+
+    /** Schaltet den Mischplaneten dauerhaft frei und gleich ein. {@code false}, wenn er es schon war. */
+    public boolean unlockMixed() {
+        if (mixedUnlocked) {
+            return false;
+        }
+        mixedUnlocked = true;
+        setMixed(true);
         return true;
     }
 
@@ -671,12 +688,22 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         syncIfNeeded();
     }
 
+    public void setMixed(boolean newMixed) {
+        mixed = newMixed && mixedUnlocked;
+        refreshPreview();
+        setChanged();
+        syncIfNeeded();
+    }
+
+    /** Gezielt reichen die häufigsten Erze, beim Mischplaneten blättert das Menü durch alle. */
     private void refreshPreview() {
         if (level == null || level.isClientSide) {
             return;
         }
-        preview = PlanetOres.INSTANCE.shares(coreTier(), maxOreChance(), heat, pressure).stream()
-                .limit(PREVIEW_SIZE)
+        List<PlanetOres.Share> shares = mixed ? PlanetOres.INSTANCE.mixedShares(coreTier(), maxOreChance())
+                : PlanetOres.INSTANCE.shares(coreTier(), maxOreChance(), heat, pressure);
+        preview = shares.stream()
+                .limit(mixed ? Integer.MAX_VALUE : PREVIEW_SIZE)
                 .map(s -> new Preview(s.block(), (int) Math.round(s.chance() * 1000)))
                 .toList();
         dirtyForClient = true;
@@ -733,6 +760,19 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
 
     public double grownPressure() {
         return grownPressure;
+    }
+
+    public boolean isMixedUnlocked() {
+        return mixedUnlocked;
+    }
+
+    public boolean isMixed() {
+        return mixed;
+    }
+
+    /** Ob der Planet, der gerade am Himmel hängt, überwiegend gemischt gewachsen ist. */
+    public boolean isGrownMixed() {
+        return grownMixed > 0.5;
     }
 
     public int mass() {
@@ -811,7 +851,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (level == null || level.isClientSide) {
             return;
         }
-        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaActive ? novaTicks : 0, (int) grownHeat, (int) grownPressure, loot.total());
+        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaActive ? novaTicks : 0, (int) grownHeat, (int) grownPressure, loot.total(), mixed, mixedUnlocked, isGrownMixed());
         if (dirtyForClient || hash != lastSyncHash) {
             dirtyForClient = false;
             lastSyncHash = hash;
@@ -827,6 +867,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         tag.putInt("status", status.ordinal());
         tag.putInt("nova", nova);
         tag.putInt("vitality", vitality);
+        tag.putBoolean("mixed_unlocked", mixedUnlocked);
+        tag.putBoolean("mixed", mixed);
+        tag.putDouble("grown_mixed", grownMixed);
         tag.putBoolean("nova_active", novaActive);
         tag.putInt("nova_ticks", novaTicks);
         tag.putDouble("grown_heat", grownHeat);
@@ -855,6 +898,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         loadItems(tag.getCompound("items"), registries);
         nova = tag.getInt("nova");
         vitality = tag.getInt("vitality");
+        mixedUnlocked = tag.getBoolean("mixed_unlocked");
+        mixed = tag.getBoolean("mixed");
+        grownMixed = tag.getDouble("grown_mixed");
         novaActive = tag.getBoolean("nova_active");
         novaTicks = tag.getInt("nova_ticks");
         syncedAt = level == null ? 0 : level.getGameTime();
@@ -866,9 +912,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (tag.contains("preview")) {
             syncedCells = tag.getInt("cells");
             syncedLoot = tag.getLong("loot_total");
-            preview = tag.getList("preview", Tag.TAG_COMPOUND).stream().map(CompoundTag.class::cast)
-                    .map(p -> new Preview(BuiltInRegistries.BLOCK.get(ResourceLocation.parse(p.getString("id"))), p.getInt("n")))
-                    .toList();
+            int[] pairs = tag.getIntArray("preview");
+            preview = IntStream.range(0, pairs.length / 2)
+                    .mapToObj(i -> new Preview(BuiltInRegistries.BLOCK.byId(pairs[2 * i]), pairs[2 * i + 1])).toList();
         } else {
             loot.load(tag, "loot", registries);
         }
@@ -891,6 +937,10 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (vitality > 0) {
             kept.putInt("vitality", vitality);
         }
+        if (mixedUnlocked) {
+            kept.putBoolean("mixed_unlocked", true);
+            kept.putBoolean("mixed", mixed);
+        }
         if (level != null && loot.total() > 0) {
             kept.put("loot", loot.save(level.registryAccess()));
         }
@@ -907,6 +957,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             CompoundTag tag = kept.copyTag();
             nova = tag.getInt("nova");
             vitality = tag.getInt("vitality");
+            mixedUnlocked = tag.getBoolean("mixed_unlocked");
+            mixed = tag.getBoolean("mixed");
             if (level != null) {
                 loot.load(tag, "loot", level.registryAccess());
             }
@@ -919,14 +971,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         saveShared(tag, registries);
         tag.putInt("cells", grownCells());
         tag.putLong("loot_total", loot.total());
-        ListTag list = new ListTag();
-        for (Preview p : preview) {
-            CompoundTag entry = new CompoundTag();
-            entry.putString("id", BuiltInRegistries.BLOCK.getKey(p.block()).toString());
-            entry.putInt("n", p.permille());
-            list.add(entry);
-        }
-        tag.put("preview", list);
+        // Kurz gehalten, weil der Mischplanet jedes Erz auflistet und das mehrmals pro Sekunde zum Client geht.
+        tag.putIntArray("preview", preview.stream().flatMapToInt(p -> IntStream.of(BuiltInRegistries.BLOCK.getId(p.block()), p.permille())).toArray());
         return tag;
     }
 

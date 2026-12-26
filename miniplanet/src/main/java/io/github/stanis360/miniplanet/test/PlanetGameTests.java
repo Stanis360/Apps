@@ -15,15 +15,22 @@ import io.github.stanis360.miniplanet.item.MoonItem;
 import io.github.stanis360.miniplanet.item.MoonType;
 import io.github.stanis360.miniplanet.item.PlanetData;
 import io.github.stanis360.miniplanet.item.UpgradeType;
+import io.github.stanis360.miniplanet.logic.PlanetMath;
 import io.github.stanis360.miniplanet.menu.AnchorMenu;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -144,7 +151,7 @@ public final class PlanetGameTests {
     public static void everyItemHasARecipe(GameTestHelper helper) {
         long recipes = helper.getLevel().getRecipeManager().getRecipes().stream()
                 .map(RecipeHolder::id).filter(id -> id.getNamespace().equals(MiniPlanet.ID)).count();
-        helper.assertTrue(recipes == 29, "29 Rezepte erwartet, geladen: " + recipes);
+        helper.assertTrue(recipes == 30, "30 Rezepte erwartet, geladen: " + recipes);
         helper.succeed();
     }
 
@@ -338,13 +345,14 @@ public final class PlanetGameTests {
     public static void anchorFromFirstVersionStillLoads(GameTestHelper helper) {
         AnchorBlockEntity anchor = placeAnchor(helper, 3);
         CompoundTag tag = anchor.saveWithFullMetadata(helper.getLevel().registryAccess());
-        for (String key : java.util.List.of("nova", "vitality", "nova_flash", "loot")) {
+        for (String key : List.of("nova", "vitality", "nova_flash", "loot", "mixed", "mixed_unlocked", "grown_mixed")) {
             tag.remove(key);
         }
         tag.getCompound("items").putInt("Size", 8);
         AnchorBlockEntity loaded = (AnchorBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(
                 anchor.getBlockPos(), anchor.getBlockState(), tag, helper.getLevel().registryAccess());
         helper.assertTrue(loaded != null && loaded.coreTier() == 3, "Kernstufe verloren");
+        helper.assertTrue(!loaded.isMixed() && !loaded.isMixedUnlocked() && !loaded.isGrownMixed(), "Alter Planet darf nicht mischen");
         loaded.items().insertItem(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack(), false);
         helper.assertTrue(!loaded.items().getStackInSlot(AnchorBlockEntity.SPECIAL_SLOT).isEmpty(), "Neuer Platz fehlt");
         helper.succeed();
@@ -369,6 +377,95 @@ public final class PlanetGameTests {
                     "Schalen: " + a.status() + ", " + b.status());
             helper.assertTrue((c.status() == OrbitBlockEntity.Status.OCCUPIED) != (d.status() == OrbitBlockEntity.Status.OCCUPIED),
                     "Stationen: " + c.status() + ", " + d.status());
+            helper.succeed();
+        });
+    }
+
+    // ---------------------------------------------------------------- Mischplanet
+
+    /** Jedes Erz kommt vor, aber keines so oft wie auf einem Planeten, der genau darauf eingestellt ist. */
+    @GameTest(template = "empty")
+    public static void mixedPlanetHasEverythingButLessOfEach(GameTestHelper helper) {
+        List<PlanetOres.Resolved> ores = PlanetOres.INSTANCE.all();
+        for (int tier : new int[] {1, 3, 5, 6}) {
+            Map<Block, Double> mixed = new HashMap<>();
+            PlanetOres.INSTANCE.mixedShares(tier, 0.7).forEach(s -> mixed.put(s.block(), s.chance()));
+            for (PlanetOres.Resolved ore : ores) {
+                if (ore.entry().minTier() > tier) {
+                    helper.assertTrue(!mixed.containsKey(ore.block()), ore.block() + " ist für Stufe " + tier + " zu früh");
+                    continue;
+                }
+                double targeted = PlanetOres.INSTANCE.shares(tier, 0.7, (int) ore.entry().heat(), (int) ore.entry().pressure()).stream()
+                        .filter(s -> s.block() == ore.block()).mapToDouble(PlanetOres.Share::chance).findFirst().orElse(0);
+                double share = mixed.getOrDefault(ore.block(), 0.0);
+                helper.assertTrue(share > 0 && share < targeted, ore.block() + " Stufe " + tier + ": " + share + " gegen " + targeted);
+            }
+            double sum = mixed.values().stream().mapToDouble(d -> d).sum();
+            helper.assertTrue(Math.abs(sum - 0.7 * PlanetMath.MIXED_YIELD) < 1e-6, "Summe " + sum);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blendCrystalUnlocksTheMixForever(GameTestHelper helper) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 5);
+        anchor.setMixed(true);
+        helper.assertTrue(!anchor.isMixed(), "Ohne Kristall darf nichts gemischt werden");
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setItemInHand(InteractionHand.MAIN_HAND, ModContent.BLEND_CRYSTAL.toStack(2));
+        helper.useBlock(ANCHOR, player);
+        helper.useBlock(ANCHOR, player);
+        helper.assertTrue(player.getMainHandItem().getCount() == 1, "Genau ein Kristall, übrig: " + player.getMainHandItem().getCount());
+        helper.assertTrue(anchor.isMixed() && anchor.preview().size() > AnchorBlockEntity.PREVIEW_SIZE, "Vorschau zeigt nicht alles");
+
+        AnchorMenu menu = new AnchorMenu(1, player.getInventory(), anchor);
+        menu.clickMenuButton(player, AnchorMenu.TARGETED_BUTTON);
+        helper.assertTrue(!anchor.isMixed() && anchor.isMixedUnlocked(), "Umschalten auf gezielt");
+        menu.clickMenuButton(player, AnchorMenu.MIXED_BUTTON);
+        helper.assertTrue(anchor.isMixed() && !menu.clickMenuButton(player, AnchorMenu.MIXED_BUTTON + 1), "Umschalten auf gemischt");
+
+        ItemStack dropped = Block.getDrops(anchor.getBlockState(), helper.getLevel(), anchor.getBlockPos(), anchor).getFirst();
+        BlockPos other = new BlockPos(1, 1, 1);
+        helper.setBlock(other, ModContent.ANCHOR.get());
+        AnchorBlockEntity copy = helper.getBlockEntity(other);
+        copy.applyComponentsFromItemStack(dropped);
+        helper.assertTrue(copy.isMixedUnlocked() && copy.isMixed(), "Anker vergisst den Mischkristall beim Abbauen");
+        AnchorBlockEntity loaded = (AnchorBlockEntity) net.minecraft.world.level.block.entity.BlockEntity.loadStatic(anchor.getBlockPos(),
+                anchor.getBlockState(), anchor.saveWithFullMetadata(helper.getLevel().registryAccess()), helper.getLevel().registryAccess());
+        helper.assertTrue(loaded != null && loaded.isMixedUnlocked() && loaded.isMixed(), "Speichern vergisst den Mischkristall");
+        helper.succeed();
+    }
+
+    /** Die Kapsel merkt sich, wie der Planet gewachsen ist, nicht wie der Umschalter gerade steht. */
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void mixedPlanetShinesInTheSolarSystem(GameTestHelper helper) {
+        AnchorBlockEntity anchor = placeAnchor(helper, 5);
+        anchor.unlockMixed();
+        anchor.setPower(8, 0);
+        anchor.growFully(helper.getLevel());
+        long kinds = BlockPos.betweenClosedStream(0, 6, 0, 16, 22, 16).map(p -> helper.getBlockState(p).getBlock()).distinct()
+                .filter(b -> PlanetOres.INSTANCE.all().stream().anyMatch(o -> o.block() == b || o.deep() == b)).count();
+        helper.assertTrue(kinds >= 18, "Nur " + kinds + " Erze im Planeten");
+        anchor.setMixed(false);
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.CAPSULE.toStack());
+        BlockPos pos = new BlockPos(2, 1, 2);
+        helper.setBlock(pos, ModContent.STAR_CRADLE.get());
+        StarBlockEntity star = helper.getBlockEntity(pos);
+        star.addMass(StarBlockEntity.MASS_CAPACITY);
+        helper.runAfterDelay(25, () -> {
+            IItemHandler out = anchor.automationItems();
+            ItemStack capsule = ItemStack.EMPTY;
+            for (int i = 0; i < out.getSlots(); i++) {
+                capsule = out.getStackInSlot(i).has(ModContent.PLANET_DATA) ? out.getStackInSlot(i).copy() : capsule;
+            }
+            PlanetData data = capsule.get(ModContent.PLANET_DATA);
+            helper.assertTrue(data != null && data.mixed(), "Kapsel: " + data);
+            star.items().setStackInSlot(StarBlockEntity.FIRST_PLANET_SLOT, capsule);
+        });
+        helper.runAfterDelay(400, () -> {
+            for (Item item : List.of(Items.RAW_IRON, Items.RAW_GOLD, Items.RAW_COPPER, Items.DIAMOND, Items.EMERALD, Items.LAPIS_LAZULI, Items.REDSTONE, Items.COAL, Items.QUARTZ, Items.ANCIENT_DEBRIS)) {
+                helper.assertTrue(count(star.automationItems(), item) > 0, item + " fehlt im Sonnensystem");
+            }
             helper.succeed();
         });
     }
