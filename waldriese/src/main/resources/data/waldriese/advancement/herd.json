@@ -1,0 +1,20 @@
+{
+  "parent": "waldriese:stage_2",
+  "display": {
+    "icon": {
+      "id": "waldriese:nest"
+    },
+    "title": {
+      "translate": "advancement.waldriese.herd"
+    },
+    "description": {
+      "translate": "advancement.waldriese.herd.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

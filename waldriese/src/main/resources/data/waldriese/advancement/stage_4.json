@@ -1,0 +1,20 @@
+{
+  "parent": "waldriese:stage_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:mossy_cobblestone"
+    },
+    "title": {
+      "translate": "advancement.waldriese.stage_4"
+    },
+    "description": {
+      "translate": "advancement.waldriese.stage_4.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

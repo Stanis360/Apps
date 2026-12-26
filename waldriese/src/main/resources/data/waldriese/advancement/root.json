@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "waldriese:forest_soil"
+    },
+    "title": {
+      "translate": "advancement.waldriese.root"
+    },
+    "description": {
+      "translate": "advancement.waldriese.root.text"
+    },
+    "frame": "task",
+    "background": "waldriese:textures/block/forest_soil_side.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "waldriese:forest_soil"
+          }
+        ]
+      }
+    }
+  }
+}
