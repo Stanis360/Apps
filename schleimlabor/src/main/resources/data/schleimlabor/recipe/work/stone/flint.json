@@ -1,0 +1,17 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:flint",
+    "count": 1
+  },
+  "time": 60,
+  "bonus": true,
+  "manual": true
+}

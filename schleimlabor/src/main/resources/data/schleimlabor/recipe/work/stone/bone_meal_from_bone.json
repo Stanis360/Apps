@@ -1,0 +1,16 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:bone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 6
+  },
+  "time": 60,
+  "bonus": true
+}

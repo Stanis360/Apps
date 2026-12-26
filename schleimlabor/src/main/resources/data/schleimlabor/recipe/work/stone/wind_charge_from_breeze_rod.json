@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:breeze_rod",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:wind_charge",
+    "count": 6
+  },
+  "time": 60
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:root",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:sample_water"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.sample"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.sample.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

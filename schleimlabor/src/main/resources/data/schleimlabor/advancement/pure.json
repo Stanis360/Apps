@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:child",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:slime_brew"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.pure"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.pure.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:new_species",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:slime_gardener"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.garden"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.garden.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "tree",
+  "items": [
+    {
+      "tag": "minecraft:logs_that_burn",
+      "count": 1
+    }
+  ],
+  "result_fluid": {
+    "id": "schleimlabor:latex",
+    "amount": 250
+  },
+  "time": 100,
+  "bonus": true
+}

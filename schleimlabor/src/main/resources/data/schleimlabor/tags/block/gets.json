@@ -1,0 +1,35 @@
+{
+  "values": [
+    "schleimlabor:slime_jar",
+    "schleimlabor:breeding_tank",
+    "minecraft:hopper",
+    {
+      "id": "ae2:pattern_provider",
+      "required": false
+    },
+    {
+      "id": "ae2:interface",
+      "required": false
+    },
+    {
+      "id": "ae2:cable_bus",
+      "required": false
+    },
+    {
+      "id": "extendedae:ex_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "extendedae:ex_interface",
+      "required": false
+    },
+    {
+      "id": "advanced_ae:adv_pattern_provider",
+      "required": false
+    },
+    {
+      "id": "advanced_ae:small_adv_pattern_provider",
+      "required": false
+    }
+  ]
+}

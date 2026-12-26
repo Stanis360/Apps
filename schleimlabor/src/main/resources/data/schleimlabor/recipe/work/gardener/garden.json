@@ -1,0 +1,11 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "gardener",
+  "items": [
+    {
+      "tag": "c:fertilizers",
+      "count": 1
+    }
+  ],
+  "time": 20
+}

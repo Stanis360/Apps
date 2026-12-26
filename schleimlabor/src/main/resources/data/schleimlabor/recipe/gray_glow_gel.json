@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "DLN",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/cheap"
+    },
+    "D": {
+      "tag": "c:dyes/gray"
+    },
+    "L": {
+      "tag": "c:dusts/glowstone"
+    },
+    "N": {
+      "item": "schleimlabor:nutrient_gel"
+    }
+  },
+  "result": {
+    "id": "schleimlabor:gray_glow_gel",
+    "count": 6
+  }
+}

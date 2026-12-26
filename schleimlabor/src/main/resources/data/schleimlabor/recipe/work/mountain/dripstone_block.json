@@ -1,0 +1,22 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mountain",
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 1000
+    },
+    {
+      "fluid": "minecraft:lava",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "id": "minecraft:dripstone_block",
+    "count": 1
+  },
+  "time": 40,
+  "keep_fluids": true,
+  "manual": true,
+  "bonus": true
+}

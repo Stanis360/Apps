@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BDB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "tag": "schleimlabor:plastic_blocks"
+    },
+    "D": {
+      "tag": "c:dyes/lime"
+    }
+  },
+  "result": {
+    "id": "schleimlabor:lime_plastic",
+    "count": 8
+  }
+}

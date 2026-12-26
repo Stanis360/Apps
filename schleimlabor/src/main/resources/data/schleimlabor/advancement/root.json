@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "schleimlabor:petri_dish"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.root"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.root.text"
+    },
+    "frame": "task",
+    "background": "schleimlabor:textures/block/lab_floor.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "schleimlabor:petri_dish"
+          }
+        ]
+      }
+    }
+  }
+}

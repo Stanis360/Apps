@@ -1,0 +1,16 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "frost",
+  "fluids": [
+    {
+      "fluid": "minecraft:lava",
+      "amount": 500
+    }
+  ],
+  "result": {
+    "id": "minecraft:magma_block",
+    "count": 1
+  },
+  "time": 60,
+  "manual": true
+}

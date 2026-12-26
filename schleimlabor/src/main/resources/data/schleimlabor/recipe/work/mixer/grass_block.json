@@ -1,0 +1,25 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "item": "minecraft:dirt",
+      "count": 4
+    },
+    {
+      "item": "schleimlabor:fertilizer",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "minecraft:grass_block",
+    "count": 4
+  },
+  "time": 80
+}

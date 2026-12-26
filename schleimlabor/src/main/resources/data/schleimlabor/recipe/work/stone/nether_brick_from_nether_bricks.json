@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "stone",
+  "items": [
+    {
+      "item": "minecraft:nether_bricks",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:nether_brick",
+    "count": 4
+  },
+  "time": 60
+}

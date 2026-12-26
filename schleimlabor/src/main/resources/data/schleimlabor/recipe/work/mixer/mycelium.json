@@ -1,0 +1,23 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "item": "minecraft:dirt",
+      "count": 1
+    },
+    {
+      "item": "minecraft:brown_mushroom",
+      "count": 1
+    },
+    {
+      "item": "schleimlabor:fertilizer",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "minecraft:mycelium",
+    "count": 1
+  },
+  "time": 80
+}

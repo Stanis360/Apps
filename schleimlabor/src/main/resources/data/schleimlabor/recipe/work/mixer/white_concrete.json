@@ -1,0 +1,21 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "item": "minecraft:white_concrete_powder",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "fluid": "minecraft:water",
+      "amount": 50
+    }
+  ],
+  "result": {
+    "id": "minecraft:white_concrete",
+    "count": 1
+  },
+  "time": 20
+}

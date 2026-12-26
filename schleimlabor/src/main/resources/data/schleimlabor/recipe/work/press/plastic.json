@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "press",
+  "items": [
+    {
+      "item": "schleimlabor:raw_rubber",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "schleimlabor:plastic",
+    "count": 1
+  },
+  "time": 60
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "schleimlabor:hatched",
+  "display": {
+    "icon": {
+      "id": "schleimlabor:slime_tree"
+    },
+    "title": {
+      "translate": "advancement.schleimlabor.latex"
+    },
+    "description": {
+      "translate": "advancement.schleimlabor.latex.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

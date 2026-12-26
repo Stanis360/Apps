@@ -1,0 +1,15 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "frost",
+  "fluids": [
+    {
+      "fluid": "minecraft:lava",
+      "amount": 1000
+    }
+  ],
+  "result": {
+    "id": "minecraft:obsidian",
+    "count": 1
+  },
+  "time": 60
+}

@@ -1,0 +1,22 @@
+{
+  "type": "schleimlabor:work",
+  "slime": "mixer",
+  "items": [
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    }
+  ],
+  "fluids": [
+    {
+      "tag": "c:latex",
+      "amount": 250
+    }
+  ],
+  "result": {
+    "id": "minecraft:slime_ball",
+    "count": 2
+  },
+  "time": 100,
+  "bonus": true
+}
