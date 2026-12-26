@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:star_remnant"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.nova.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.nova.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "star_remnant": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:star_remnant"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:core"
+}

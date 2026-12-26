@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GAG",
+    "ASA",
+    "GAG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "S": {
+      "item": "miniplanet:star_remnant"
+    }
+  },
+  "result": {
+    "id": "miniplanet:planet_capsule",
+    "count": 1
+  }
+}

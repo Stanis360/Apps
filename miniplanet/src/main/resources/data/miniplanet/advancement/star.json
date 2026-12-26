@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:star_cradle"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.star.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.star.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "star_cradle": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:star_cradle"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:nova"
+}

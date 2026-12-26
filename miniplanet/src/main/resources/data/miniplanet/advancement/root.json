@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:anchor"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.root.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/deepslate.png",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "anchor": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:anchor"
+          }
+        ]
+      }
+    }
+  }
+}

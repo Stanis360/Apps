@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NBN",
+    "BKB",
+    "NBN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "B": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "K": {
+      "item": "miniplanet:core_tier_4"
+    }
+  },
+  "result": {
+    "id": "miniplanet:core_tier_5",
+    "count": 1
+  }
+}

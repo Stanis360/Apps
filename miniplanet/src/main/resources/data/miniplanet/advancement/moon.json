@@ -1,0 +1,65 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:moon_moss"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.moon.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.moon.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "moon_ice": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:moon_ice"
+          }
+        ]
+      }
+    },
+    "moon_ember": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:moon_ember"
+          }
+        ]
+      }
+    },
+    "moon_moss": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:moon_moss"
+          }
+        ]
+      }
+    },
+    "moon_crystal": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:moon_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:core",
+  "requirements": [
+    [
+      "moon_ice",
+      "moon_ember",
+      "moon_moss",
+      "moon_crystal"
+    ]
+  ]
+}

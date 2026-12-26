@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NEN",
+    "DLD",
+    "NEN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "E": {
+      "tag": "c:storage_blocks/emerald"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "L": {
+      "item": "miniplanet:laser_mk3"
+    }
+  },
+  "result": {
+    "id": "miniplanet:laser_mk4",
+    "count": 1
+  }
+}
