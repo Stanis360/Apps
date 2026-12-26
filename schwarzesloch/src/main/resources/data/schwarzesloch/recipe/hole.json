@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OPO",
+    "IRI",
+    "OOO"
+  ],
+  "key": {
+    "O": {
+      "tag": "c:obsidians"
+    },
+    "P": {
+      "tag": "c:ender_pearls"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "result": {
+    "id": "schwarzesloch:hole",
+    "count": 1
+  }
+}

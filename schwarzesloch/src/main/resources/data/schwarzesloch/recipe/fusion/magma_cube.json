@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:blaze",
+  "second": "minecraft:slime",
+  "result": "minecraft:magma_cube",
+  "level": 3,
+  "stage": 2,
+  "energy": 600000
+}

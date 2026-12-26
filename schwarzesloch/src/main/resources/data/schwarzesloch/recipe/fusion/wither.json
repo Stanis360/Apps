@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:wither_skeleton",
+  "second": "minecraft:ghast",
+  "result": "minecraft:wither",
+  "level": 6,
+  "stage": 4,
+  "energy": 250000000
+}

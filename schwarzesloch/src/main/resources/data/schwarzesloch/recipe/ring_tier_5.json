@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MNM",
+    "SHS",
+    "MNM"
+  ],
+  "key": {
+    "M": {
+      "item": "schwarzesloch:dark_matter"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "S": {
+      "tag": "c:nether_stars"
+    },
+    "H": {
+      "item": "schwarzesloch:ring_tier_4"
+    }
+  },
+  "result": {
+    "id": "schwarzesloch:ring_tier_5",
+    "count": 1
+  }
+}

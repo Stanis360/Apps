@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GIG",
+    "IPI",
+    "GIG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:gunpowders"
+    },
+    "I": {
+      "tag": "c:ingots/gold"
+    },
+    "P": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "result": {
+    "id": "schwarzesloch:pull_upgrade",
+    "count": 1
+  }
+}

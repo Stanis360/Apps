@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:drowned",
+  "second": "minecraft:squid",
+  "result": "minecraft:guardian",
+  "level": 3,
+  "stage": 2,
+  "energy": 600000
+}

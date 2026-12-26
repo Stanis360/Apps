@@ -1,0 +1,9 @@
+{
+  "type": "schwarzesloch:fusion",
+  "first": "minecraft:shulker",
+  "second": "minecraft:wither",
+  "result": "minecraft:ender_dragon",
+  "level": 7,
+  "stage": 5,
+  "energy": 6000000000
+}
