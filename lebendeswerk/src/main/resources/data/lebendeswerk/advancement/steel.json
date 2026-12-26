@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:living_iron",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:liver"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.steel"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.steel.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "marrow",
+  "program": "build",
+  "items": [
+    {
+      "ingredient": {
+        "tag": "c:sands"
+      },
+      "count": 1
+    }
+  ],
+  "drinks": {
+    "water": 250
+  },
+  "makes": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 2
+    }
+  ],
+  "work": 0.5
+}

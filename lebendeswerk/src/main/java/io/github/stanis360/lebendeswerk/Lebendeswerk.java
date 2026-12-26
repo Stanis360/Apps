@@ -1,0 +1,59 @@
+package io.github.stanis360.lebendeswerk;
+
+import com.mojang.logging.LogUtils;
+import io.github.stanis360.lebendeswerk.block.Creatures;
+import io.github.stanis360.lebendeswerk.net.WorkAction;
+import io.github.stanis360.lebendeswerk.net.WorkState;
+import io.github.stanis360.lebendeswerk.work.Ways;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import org.slf4j.Logger;
+
+@Mod(Lebendeswerk.ID)
+public final class Lebendeswerk {
+    public static final String ID = "lebendeswerk";
+    public static final Logger LOG = LogUtils.getLogger();
+
+    public Lebendeswerk(IEventBus modBus, ModContainer container) {
+        Content.register(modBus);
+        container.registerConfig(ModConfig.Type.SERVER, WorkConfig.SPEC);
+        modBus.addListener(Lebendeswerk::capabilities);
+        modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+                .playToServer(WorkAction.TYPE, WorkAction.CODEC, WorkAction::handle)
+                .playToClient(WorkState.TYPE, WorkState.CODEC, WorkState::handle));
+        NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> Creatures.forget(event.getLevel()));
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Ways.clear());
+    }
+
+    private static void capabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.automation());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.fluids());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.power());
+        // Der ganze Körper nimmt Rohre und Kabel an.
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
+            var nest = Creatures.at(level, pos);
+            return nest == null ? null : nest.automation();
+        }, Content.BODY.get());
+        event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, be, side) -> {
+            var nest = Creatures.at(level, pos);
+            return nest == null ? null : nest.fluids();
+        }, Content.BODY.get());
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, be, side) -> {
+            var nest = Creatures.at(level, pos);
+            return nest == null ? null : nest.power();
+        }, Content.BODY.get());
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(ID, path);
+    }
+}

@@ -1,0 +1,231 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glow": "lebendeswerk:part/glow",
+    "particle": "lebendeswerk:part/shell"
+  },
+  "elements": [
+    {
+      "from": [
+        6.5,
+        9,
+        7.4
+      ],
+      "to": [
+        8.5,
+        10.2,
+        8.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            7.5,
+            5.800000000000001,
+            9.5,
+            7
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#glow",
+          "uv": [
+            7.4,
+            5.800000000000001,
+            8.6,
+            7
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#glow",
+          "uv": [
+            6.5,
+            5.800000000000001,
+            8.5,
+            7
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#glow",
+          "uv": [
+            7.4,
+            5.800000000000001,
+            8.6,
+            7
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#glow",
+          "uv": [
+            6.5,
+            7.4,
+            8.5,
+            8.6
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#glow",
+          "uv": [
+            6.5,
+            7.4,
+            8.5,
+            8.6
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3.4,
+        11.4
+      ],
+      "to": [
+        12,
+        3.9,
+        12.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            4,
+            12.1,
+            13,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#glow",
+          "uv": [
+            3.5999999999999996,
+            12.1,
+            4.6,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#glow",
+          "uv": [
+            3,
+            12.1,
+            12,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#glow",
+          "uv": [
+            11.4,
+            12.1,
+            12.4,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#glow",
+          "uv": [
+            3,
+            11.4,
+            12,
+            12.4
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#glow",
+          "uv": [
+            3,
+            3.5999999999999996,
+            12,
+            4.6
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        3.4,
+        3.5999999999999996
+      ],
+      "to": [
+        12,
+        3.9,
+        4.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            4,
+            12.1,
+            13,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#glow",
+          "uv": [
+            11.4,
+            12.1,
+            12.4,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#glow",
+          "uv": [
+            3,
+            12.1,
+            12,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#glow",
+          "uv": [
+            3.5999999999999996,
+            12.1,
+            4.6,
+            12.6
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#glow",
+          "uv": [
+            3,
+            3.5999999999999996,
+            12,
+            4.6
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#glow",
+          "uv": [
+            3,
+            11.4,
+            12,
+            12.4
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

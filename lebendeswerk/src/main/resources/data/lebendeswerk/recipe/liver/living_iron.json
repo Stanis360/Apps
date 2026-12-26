@@ -1,0 +1,22 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "liver",
+  "items": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/iron"
+      },
+      "count": 1
+    }
+  ],
+  "drinks": {
+    "bile": 50
+  },
+  "makes": [
+    {
+      "item": "lebendeswerk:living_iron",
+      "count": 1
+    }
+  ],
+  "work": 1.0
+}

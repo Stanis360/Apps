@@ -1,0 +1,34 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "liver",
+  "near": [
+    "ember"
+  ],
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_iron"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "minecraft:coals"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "c:dusts/redstone"
+      },
+      "count": 2
+    }
+  ],
+  "makes": [
+    {
+      "item": "lebendeswerk:living_steel",
+      "count": 1
+    }
+  ],
+  "work": 2
+}

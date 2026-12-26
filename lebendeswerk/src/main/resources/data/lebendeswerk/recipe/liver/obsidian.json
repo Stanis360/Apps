@@ -1,0 +1,27 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "liver",
+  "items": [
+    {
+      "ingredient": [
+        {
+          "item": "minecraft:cobblestone"
+        },
+        {
+          "item": "minecraft:cobbled_deepslate"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "drinks": {
+    "water": 500
+  },
+  "makes": [
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    }
+  ],
+  "work": 2
+}

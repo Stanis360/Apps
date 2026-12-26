@@ -1,0 +1,157 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "glow": "lebendeswerk:part/glow",
+    "particle": "lebendeswerk:part/shell"
+  },
+  "elements": [
+    {
+      "from": [
+        5.6,
+        5,
+        12.4
+      ],
+      "to": [
+        9,
+        8,
+        12.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            7.0,
+            8,
+            10.4,
+            11
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#glow",
+          "uv": [
+            3.1999999999999993,
+            8,
+            3.5999999999999996,
+            11
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#glow",
+          "uv": [
+            5.6,
+            8,
+            9.0,
+            11
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#glow",
+          "uv": [
+            12.4,
+            8,
+            12.8,
+            11
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#glow",
+          "uv": [
+            5.6,
+            12.4,
+            9.0,
+            12.8
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#glow",
+          "uv": [
+            5.6,
+            3.1999999999999993,
+            9.0,
+            3.5999999999999996
+          ],
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        5.6,
+        5,
+        3.1999999999999993
+      ],
+      "to": [
+        9,
+        8,
+        3.5999999999999996
+      ],
+      "faces": {
+        "north": {
+          "texture": "#glow",
+          "uv": [
+            7.0,
+            8,
+            10.4,
+            11
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#glow",
+          "uv": [
+            12.4,
+            8,
+            12.8,
+            11
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#glow",
+          "uv": [
+            5.6,
+            8,
+            9.0,
+            11
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#glow",
+          "uv": [
+            3.1999999999999993,
+            8,
+            3.5999999999999996,
+            11
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#glow",
+          "uv": [
+            5.6,
+            3.1999999999999993,
+            9.0,
+            3.5999999999999996
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#glow",
+          "uv": [
+            5.6,
+            12.4,
+            9.0,
+            12.8
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

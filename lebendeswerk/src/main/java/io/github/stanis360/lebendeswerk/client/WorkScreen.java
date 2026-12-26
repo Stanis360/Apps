@@ -1,0 +1,657 @@
+package io.github.stanis360.lebendeswerk.client;
+
+import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
+import io.github.stanis360.lebendeswerk.item.OrganItem;
+import io.github.stanis360.lebendeswerk.logic.Organ;
+import io.github.stanis360.lebendeswerk.logic.WorkMath;
+import io.github.stanis360.lebendeswerk.menu.WorkMenu;
+import io.github.stanis360.lebendeswerk.net.WorkAction;
+import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
+import io.github.stanis360.lebendeswerk.net.WorkState;
+import io.github.stanis360.lebendeswerk.work.Juices;
+import io.github.stanis360.lebendeswerk.work.Metabolism;
+import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
+import io.github.stanis360.lebendeswerk.work.Way;
+import io.github.stanis360.lebendeswerk.work.Ways;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
+
+/** Links der Körper von der Seite mit allen Kammern, darunter Vorrat und Säfte, rechts das angeklickte Organ. */
+public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
+    private static final int BODY_X = 8;
+    private static final int BODY_Y = 18;
+    private static final int BODY_W = 222;
+    private static final int BODY_H = 92;
+    private static final int STOCK_X = 9;
+    private static final int STOCK_Y = 116;
+    private static final int STOCK_COLS = 9;
+    private static final int STOCK_ROWS = 2;
+    private static final int TANK_X = 176;
+    private static final int SIDE_X = 236;
+    private static final int SIDE_W = 132;
+    private static final int BUTTON_Y = 208;
+
+    private static final int TEXT = 0xFFF2E2D0;
+    private static final int SOFT = 0xFFB89C88;
+    private static final int GOOD = 0xFF9BE070;
+    private static final int BAD = 0xFFFF7A5A;
+    private static final int GOLD = 0xFFFFC95A;
+
+    private record Button(int x, int y, int w, int h, List<Component> tip, @Nullable Runnable click) {}
+
+    private final List<Button> buttons = new ArrayList<>();
+    private int selected;
+    private int pressed = -1;
+    private int scroll;
+
+    public WorkScreen(WorkMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
+        imageWidth = WorkMenu.WIDTH;
+        imageHeight = WorkMenu.HEIGHT;
+        titleLabelX = 9;
+        titleLabelY = 7;
+        selected = menu.first;
+    }
+
+    private NestBlockEntity nest() {
+        return menu.nest;
+    }
+
+    private ItemStack organ(int chamber) {
+        return WorkMath.open(nest().stage(), chamber) ? menu.slots.get(chamber).getItem() : ItemStack.EMPTY;
+    }
+
+    @Nullable
+    private WorkState.Report report(int chamber) {
+        for (WorkState.Report report : menu.state.reports()) {
+            if (report.chamber() == chamber) {
+                return report;
+            }
+        }
+        return null;
+    }
+
+    private void send(Op op, int index, String program, ItemStack stack) {
+        PacketDistributor.sendToServer(new WorkAction(menu.containerId, op, index, program, stack));
+    }
+
+    private void press(Op op, int index, String program) {
+        send(op, index, program, ItemStack.EMPTY);
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1));
+    }
+
+    // ---------------------------------------------------------------- Zeichnen
+
+    private static void panel(GuiGraphics g, int x, int y, int w, int h, int fill) {
+        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF120B0A);
+        g.fill(x, y, x + w, y + h, fill);
+        g.fill(x, y, x + w, y + 1, 0x30000000);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
+        buttons.clear();
+        int x = leftPos;
+        int y = topPos;
+        // Kupferner Rahmen mit Nieten
+        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF1A0F0C);
+        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFFB4623F);
+        g.fill(x + 1, y + 1, x + imageWidth - 1, y + 2, 0xFFE39A6C);
+        g.fill(x + 1, y + 1, x + 2, y + imageHeight - 1, 0xFFE39A6C);
+        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, 0xFF2E1D19);
+        for (int[] c : new int[][] {{4, 4}, {imageWidth - 7, 4}, {4, imageHeight - 7}, {imageWidth - 7, imageHeight - 7}}) {
+            g.fill(x + c[0], y + c[1], x + c[0] + 3, y + c[1] + 3, 0xFFC8923E);
+            g.fill(x + c[0], y + c[1], x + c[0] + 1, y + c[1] + 1, 0xFFF6D283);
+        }
+        float time = Minecraft.getInstance().level.getGameTime() % 72000 + partialTick;
+        anatomy(g, x, y, time, mouseX, mouseY);
+        stock(g, x, y, mouseX, mouseY);
+        tanks(g, x, y);
+        for (int i = WorkMath.CHAMBERS; i < menu.slots.size(); i++) {
+            Slot slot = menu.slots.get(i);
+            panel(g, x + slot.x, y + slot.y, 16, 16, 0xFF4A332B);
+        }
+        side(g, x + SIDE_X, y + BODY_Y, mouseX, mouseY);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
+        int stage = nest().stage();
+        g.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
+        Component size = Component.translatable("stage.lebendeswerk." + stage);
+        g.drawString(font, size, BODY_X + BODY_W - font.width(size), titleLabelY, GOLD, false);
+    }
+
+    /** Der Körper von der Seite: Beine, Rücken, Kopf rechts, dazwischen die Kammern. */
+    private void anatomy(GuiGraphics g, int left, int top, float time, int mouseX, int mouseY) {
+        int stage = nest().stage();
+        int cols = WorkMath.columns(stage);
+        int rows = WorkMath.rows(stage);
+        int p = WorkMenu.PITCH;
+        panel(g, left + BODY_X, top + BODY_Y, BODY_W, BODY_H, 0xFF1C1413);
+        int x0 = left + WorkMenu.CHAMBER_X - 3;
+        int y1 = top + WorkMenu.CHAMBER_Y + 18;
+        int x1 = x0 + cols * p + 1;
+        int y0 = y1 - rows * p - 1;
+        boolean alive = nest().anyWorking();
+        // Schwanz, Beine, Rückenplatten
+        for (int i = 0; i < 3; i++) {
+            g.fill(x0 - 2 - i * 2, y1 - 14 - i * 4, x0 - i * 2, y1 - 6 - i * 4, 0xFF8C4A3C);
+        }
+        for (int c = 0; c < cols; c++) {
+            int cx = x0 + c * p;
+            g.fill(cx + 1, y0 - 3, cx + p, y0, 0xFFB4623F);
+            g.fill(cx + 1, y0 - 3, cx + p, y0 - 2, 0xFFE39A6C);
+            g.fill(cx + 7, y0 - 5, cx + 14, y0 - 3, 0xFF3C4252);
+        }
+        for (int c : cols >= 5 ? new int[] {0, cols / 2, cols - 1} : new int[] {0, cols - 1}) {
+            g.fill(x0 + c * p + 7, y1, x0 + c * p + 14, y1 + 2, 0xFF3C4252);
+            g.fill(x0 + c * p + 5, y1 + 2, x0 + c * p + 17, y1 + 3, 0xFFB4623F);
+        }
+        // Kopf
+        int hx = x1 + 1;
+        int hy = y0 + 1;
+        g.fill(hx - 1, hy + 2, hx + 2, hy + 14, 0xFF8C4A3C);
+        g.fill(hx + 2, hy - 1, hx + 15, hy + 11, 0xFFB4623F);
+        g.fill(hx + 2, hy - 1, hx + 15, hy, 0xFFE39A6C);
+        g.fill(hx + 15, hy + 4, hx + 22, hy + 11, 0xFFA05636);
+        g.fill(hx + 4, hy + 13, hx + 21, hy + 16, 0xFF9A5234);
+        g.fill(hx + 6, hy + 11, hx + 21, hy + 13, 0xFF15171D);
+        g.fill(hx + 4, hy - 5, hx + 6, hy - 1, 0xFFC8923E);
+        g.fill(hx + 10, hy + 3, hx + 13, hy + (alive ? 6 : 4), alive ? 0xFFFFD060 : 0xFF6A3A28);
+        // Kammern, dahinter blass die der nächsten Größe
+        if (stage < WorkMath.MAX_STAGE) {
+            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+                if (WorkMath.open(stage + 1, c) && !WorkMath.open(stage, c)) {
+                    g.renderOutline(left + menu.slots.get(c).x - 2, top + menu.slots.get(c).y - 2, 20, 20, 0x30E39A6C);
+                }
+            }
+        }
+        g.fill(x0, y0, x1, y1, 0xFF3C4252);
+        ItemStack carried = menu.getCarried();
+        Organ held = OrganItem.organ(carried);
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            if (!WorkMath.open(stage, c)) {
+                continue;
+            }
+            int cx = left + menu.slots.get(c).x;
+            int cy = top + menu.slots.get(c).y;
+            double pulse = Metabolism.pulse(this::organ, stage, c);
+            // Je wärmer der Hintergrund, desto mehr Blut kommt an.
+            int fill = Parts.mix(0x1A1518, 0x6A241C, (float) Math.min(1, pulse) * 0.8f);
+            g.fill(cx - 2, cy - 2, cx + 18, cy + 18, 0xFF000000 | fill);
+            if (held != null && organ(c).isEmpty()) {
+                // Beim Umbauen zeigt jede freie Kammer, wie gut das Organ dort sitzt.
+                double fit = held.works ? pulse * Math.max(0.1, 1 + Metabolism.influence(this::organ, stage, c, held) / 100.0) : 1;
+                g.fill(cx - 2, cy - 2, cx + 18, cy + 18, fit >= 1.15 ? 0x5060FF40 : fit >= 0.85 ? 0x30FFFFFF : 0x50FF3020);
+            }
+        }
+        links(g, left, top, stage, time);
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            WorkState.Report report = report(c);
+            if (report == null || organ(c).isEmpty()) {
+                continue;
+            }
+            int cx = left + menu.slots.get(c).x;
+            int cy = top + menu.slots.get(c).y;
+            int color = color(report.status());
+            if (report.status() == Status.WORKING) {
+                int a = (int) (110 + 90 * Mth.sin(time * 0.25f + c));
+                g.fill(cx - 1, cy + 16, cx + 17, cy + 18, a << 24 | color & 0xFFFFFF);
+            } else if (report.status() != Status.PASSIVE) {
+                g.fill(cx + 13, cy - 2, cx + 18, cy + 3, 0xFF120B0A);
+                g.fill(cx + 14, cy - 1, cx + 17, cy + 2, color);
+            }
+        }
+        if (WorkMath.open(stage, selected)) {
+            int cx = left + menu.slots.get(selected).x - 2;
+            int cy = top + menu.slots.get(selected).y - 2;
+            g.renderOutline(cx, cy, 20, 20, GOLD);
+        }
+        if (menu.state != WorkState.EMPTY && menu.state.reports().isEmpty()) {
+            g.drawString(font, Component.translatable("gui.lebendeswerk.no_heart"), left + BODY_X + 4, top + BODY_Y + 4, GOLD, false);
+        }
+    }
+
+    private static int color(Status status) {
+        return switch (status) {
+            case WORKING, PASSIVE -> GOOD;
+            case MISSING, FULL -> GOLD;
+            case ENERGY, BLOODLESS -> BAD;
+            default -> SOFT;
+        };
+    }
+
+    /** Striche zwischen Nachbarn: golden, wenn ein Organ das andere braucht, grün oder rot für schneller und langsamer. */
+    private void links(GuiGraphics g, int left, int top, int stage, float time) {
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            Organ a = OrganItem.organ(organ(c));
+            if (a == null) {
+                continue;
+            }
+            int[] next = WorkMath.neighbours(stage, c);
+            for (int i = 1; i < 4; i += 2) {
+                Organ b = next[i] < 0 ? null : OrganItem.organ(organ(next[i]));
+                if (b == null) {
+                    continue;
+                }
+                int sum = a.influence(b, 1) + b.influence(a, 1);
+                boolean needs = needs(stage, c, a, b) || needs(stage, next[i], b, a);
+                int color = sum < 0 ? BAD : needs ? GOLD : sum > 0 ? GOOD : 0xFF7A2A20;
+                int cx = left + menu.slots.get(c).x;
+                int cy = top + menu.slots.get(c).y;
+                if (i == 1) {
+                    g.fill(cx + 16, cy + 6, cx + 21, cy + 10, 0xFF120B0A);
+                    g.fill(cx + 16, cy + 7, cx + 21, cy + 9, color);
+                } else {
+                    g.fill(cx + 6, cy - 5, cx + 10, cy, 0xFF120B0A);
+                    g.fill(cx + 7, cy - 5, cx + 9, cy, color);
+                }
+            }
+        }
+    }
+
+    /** Ob das Organ für einen seiner eingeschalteten Wege genau diesen Nachbarn nutzt. */
+    private boolean needs(int stage, int chamber, Organ self, Organ neighbour) {
+        Set<Organ> near = Metabolism.neighbours(this::organ, stage, chamber);
+        for (Ways.Program program : ways().programs(self)) {
+            if (OrganItem.enabled(organ(chamber), program)) {
+                Way way = Metabolism.best(program.ways, near);
+                if (way != null && way.near().contains(neighbour)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static Ways ways() {
+        return Ways.of(Minecraft.getInstance().level);
+    }
+
+    private void stock(GuiGraphics g, int left, int top, int mouseX, int mouseY) {
+        List<WorkState.Thing> things = menu.state.stock();
+        scroll = Mth.clamp(scroll, 0, Math.max(0, (things.size() - 1) / STOCK_COLS - STOCK_ROWS + 1));
+        for (int i = 0; i < STOCK_COLS * STOCK_ROWS; i++) {
+            int x = left + STOCK_X + i % STOCK_COLS * 18;
+            int y = top + STOCK_Y + i / STOCK_COLS * 18;
+            panel(g, x, y, 16, 16, 0xFF3A2620);
+            int at = i + scroll * STOCK_COLS;
+            if (at >= things.size()) {
+                continue;
+            }
+            WorkState.Thing thing = things.get(at);
+            g.renderItem(thing.item(), x, y);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            String count = shorten(thing.count());
+            float s = count.length() > 2 ? 0.6f : 1;
+            g.pose().translate(x + 17, y + 17, 0);
+            g.pose().scale(s, s, 1);
+            g.drawString(font, count, -font.width(count), -8, thing.spare() > 0 ? 0xFFFFFFFF : 0xFFD8B8A0);
+            g.pose().popPose();
+        }
+        if (things.size() > STOCK_COLS * STOCK_ROWS) {
+            int max = (things.size() - 1) / STOCK_COLS - STOCK_ROWS + 1;
+            int y = top + STOCK_Y + (max == 0 ? 0 : scroll * 24 / max);
+            g.fill(left + STOCK_X + STOCK_COLS * 18 - 1, y, left + STOCK_X + STOCK_COLS * 18 + 1, y + 10, 0xFFC8923E);
+        }
+    }
+
+    /** Links der Strom, daneben die vollsten Säfte. */
+    private void tanks(GuiGraphics g, int left, int top) {
+        int x = left + TANK_X;
+        int y = top + STOCK_Y;
+        int h = 34;
+        WorkState state = menu.state;
+        panel(g, x, y, 8, h, 0xFF1C1413);
+        int full = (int) Math.ceil(h * Math.min(1, state.energy() / (double) Math.max(1, state.energyCap())));
+        g.fillGradient(x, y + h - full, x + 8, y + h, 0xFFFFE070, 0xFFE0702A);
+        buttons.add(new Button(x, y, 8, h, List.of(Component.translatable("gui.lebendeswerk.energy", shorten(state.energy()), shorten(state.energyCap())),
+                Component.translatable("gui.lebendeswerk.usage", shorten(Math.round(state.usage()))).withStyle(ChatFormatting.GRAY)), null));
+        List<Map.Entry<String, Integer>> juices = new ArrayList<>(state.juices().entrySet());
+        juices.sort(Comparator.comparing((Map.Entry<String, Integer> e) -> e.getKey().contains(":")).thenComparing(e -> -e.getValue()));
+        for (int i = 0; i < 4; i++) {
+            int tx = x + 11 + i * 11;
+            panel(g, tx, y, 8, h, 0xFF1C1413);
+            if (i >= juices.size()) {
+                continue;
+            }
+            var juice = juices.get(i);
+            int level = (int) Math.ceil(h * Math.min(1, juice.getValue() / (double) Math.max(1, state.juiceCap())));
+            int color = 0xFF000000 | Juices.color(juice.getKey());
+            g.fill(tx, y + h - level, tx + 8, y + h, color);
+            g.fill(tx + 1, y + h - level, tx + 3, y + h, 0x40FFFFFF);
+        }
+        List<Component> tip = new ArrayList<>();
+        for (var juice : juices.subList(0, Math.min(14, juices.size()))) {
+            tip.add(Component.empty().append(Component.literal("■ ").withColor(Juices.color(juice.getKey()))).append(Juices.name(juice.getKey()))
+                    .append(Component.literal("  ").append(Component.translatable("gui.lebendeswerk.juice", shorten(juice.getValue()), shorten(state.juiceCap()))).withStyle(ChatFormatting.GRAY)));
+        }
+        if (tip.isEmpty()) {
+            tip.add(Component.translatable("gui.lebendeswerk.no_juice"));
+        }
+        buttons.add(new Button(x + 11, y, 43, h, tip, null));
+    }
+
+    // ---------------------------------------------------------------- Rechte Seite
+
+    private int text(GuiGraphics g, Component text, int x, int y, int color) {
+        for (FormattedCharSequence line : font.split(text, SIDE_W - 8)) {
+            g.drawString(font, line, x, y, color, false);
+            y += 10;
+        }
+        return y;
+    }
+
+    private void side(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        panel(g, x, y, SIDE_W, topPos + imageHeight - 8 - y, 0xFF231715);
+        ItemStack stack = organ(selected);
+        Organ organ = OrganItem.organ(stack);
+        if (organ == null) {
+            overview(g, x + 4, y + 5, mouseX, mouseY);
+            return;
+        }
+        int stage = nest().stage();
+        int level = OrganItem.level(stack);
+        x += 4;
+        y += 5;
+        y = text(g, Component.translatable(stack.getDescriptionId()), x, y, GOLD);
+        y = text(g, Component.translatable("gui.lebendeswerk.level", level), x, y, SOFT) + 2;
+        WorkState.Report report = report(selected);
+        if (report != null && report.status() != Status.EMPTY) {
+            String key = "status.lebendeswerk." + report.status().name().toLowerCase(java.util.Locale.ROOT);
+            Component status = report.missing().isPresent() ? Component.translatable(key, report.missing().get()) : Component.translatable(key);
+            y = text(g, status, x, y, color(report.status())) + 2;
+        }
+        if (organ.works) {
+            double speed = Metabolism.speed(this::organ, stage, selected, organ, level);
+            y = text(g, Component.translatable("gui.lebendeswerk.speed", number(speed)), x, y, TEXT);
+            y = text(g, Component.translatable("gui.lebendeswerk.pulse", Math.round(Metabolism.pulse(this::organ, stage, selected) * 100)), x, y, SOFT);
+            Map<Organ, Integer> sums = new LinkedHashMap<>();
+            for (int n : WorkMath.neighbours(stage, selected)) {
+                Organ other = n < 0 ? null : OrganItem.organ(organ(n));
+                int percent = other == null ? 0 : organ.influence(other, OrganItem.level(organ(n)));
+                if (percent != 0) {
+                    sums.merge(other, percent, Integer::sum);
+                }
+            }
+            for (var sum : sums.entrySet()) {
+                y = text(g, Component.translatable("gui.lebendeswerk.influence", (sum.getValue() > 0 ? "+" : "−") + Math.abs(sum.getValue()),
+                        Component.translatable("item.lebendeswerk." + sum.getKey().id())), x, y, sum.getValue() > 0 ? GOOD : BAD);
+            }
+            y += 3;
+            programs(g, stack, organ, x, y, mouseX, mouseY);
+        } else {
+            y = text(g, Component.translatable("organ.lebendeswerk." + organ.id() + ".does"), x, y, TEXT) + 3;
+            text(g, Component.translatable("organ.lebendeswerk." + organ.id() + ".near"), x, y, SOFT);
+        }
+        if (level >= WorkMath.MAX_LEVEL) {
+            text(g, Component.translatable("gui.lebendeswerk.best"), x, topPos + BUTTON_Y + 6, GOOD);
+        } else {
+            button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.upgrade"), NestBlockEntity.upgradePrice(level), mouseX, mouseY, () -> press(Op.UPGRADE, selected, ""));
+        }
+    }
+
+    private void programs(GuiGraphics g, ItemStack stack, Organ organ, int x, int y, int mouseX, int mouseY) {
+        Set<Organ> near = Metabolism.neighbours(this::organ, nest().stage(), selected);
+        for (Ways.Program program : ways().programs(organ)) {
+            if (y + 11 > topPos + BUTTON_Y - 2) {
+                break;
+            }
+            boolean on = OrganItem.enabled(stack, program);
+            boolean possible = Metabolism.best(program.ways, near) != null;
+            boolean over = inside(mouseX, mouseY, x - 1, y, SIDE_W - 6, 11);
+            if (over) {
+                g.fill(x - 1, y, x + SIDE_W - 7, y + 11, 0x30FFFFFF);
+            }
+            g.fill(x, y + 1, x + 9, y + 10, 0xFF120B0A);
+            g.fill(x + 1, y + 2, x + 8, y + 9, on ? possible ? 0xFF6AB04A : 0xFFB0702A : 0xFF4A332B);
+            if (on) {
+                g.fill(x + 3, y + 4, x + 6, y + 7, 0xFFFFFFFF);
+            }
+            Component name = name(program);
+            String shown = font.plainSubstrByWidth(name.getString(), SIDE_W - 21);
+            g.drawString(font, shown, x + 12, y + 2, possible ? TEXT : SOFT, false);
+            buttons.add(new Button(x - 1, y, SIDE_W - 6, 11, explain(program, name, possible), () -> press(Op.TOGGLE, selected, program.id)));
+            y += 12;
+        }
+    }
+
+    /** Schalter aus festen Gruppen haben einen eigenen Namen, einzelne Rezepte heißen wie ihr Ergebnis. */
+    private static Component name(Ways.Program program) {
+        Way way = program.ways.getFirst();
+        return program.id.contains(":") && !way.makes().isEmpty() ? way.makes().getFirst().getHoverName() : Component.translatable("program.lebendeswerk." + program.id);
+    }
+
+    private static List<Component> explain(Ways.Program program, Component name, boolean possible) {
+        List<Component> tip = new ArrayList<>();
+        tip.add(name);
+        if (program.ways.size() == 1) {
+            Way way = program.ways.getFirst();
+            for (Way.Need need : way.items()) {
+                tip.add(Component.literal(need.count() + " × ").append(need.ingredient().getItems()[0].getHoverName()).withStyle(ChatFormatting.GRAY));
+            }
+            way.drinks().forEach((juice, amount) -> tip.add(Component.literal(amount + " mB ").append(Juices.name(juice)).withStyle(ChatFormatting.GRAY)));
+            if (!way.near().isEmpty()) {
+                tip.add(Component.translatable("gui.lebendeswerk.near", organs(way.near())).withStyle(possible ? ChatFormatting.GREEN : ChatFormatting.RED));
+            }
+        }
+        return tip;
+    }
+
+    static Component organs(Set<Organ> organs) {
+        MutableComponent out = Component.empty();
+        for (Organ organ : organs) {
+            out.append(out.getSiblings().isEmpty() ? "" : ", ").append(Component.translatable("item.lebendeswerk." + organ.id()));
+        }
+        return out;
+    }
+
+    /** Nichts ausgewählt: Größe, Wachsen und zwei Hinweise. */
+    private void overview(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        int stage = nest().stage();
+        y = text(g, Component.translatable("gui.lebendeswerk.stage", stage, Component.translatable("stage.lebendeswerk." + stage)), x, y, GOLD) + 4;
+        y = text(g, Component.translatable("gui.lebendeswerk.empty_1"), x, y, TEXT) + 4;
+        y = text(g, Component.translatable("gui.lebendeswerk.empty_2"), x, y, SOFT) + 6;
+        if (stage >= 3) {
+            boolean small = nest().small();
+            g.fill(x, y, x + 9, y + 9, 0xFF120B0A);
+            g.fill(x + 1, y + 1, x + 8, y + 8, small ? 0xFF6AB04A : 0xFF4A332B);
+            g.drawString(font, Component.translatable("gui.lebendeswerk.small"), x + 12, y + 1, TEXT, false);
+            buttons.add(new Button(x, y, SIDE_W - 8, 10, List.of(Component.translatable("gui.lebendeswerk.small.tip")), () -> press(Op.SMALL, 0, "")));
+        }
+        if (stage >= WorkMath.MAX_STAGE) {
+            text(g, Component.translatable("gui.lebendeswerk.grown"), x, topPos + BUTTON_Y + 6, GOOD);
+            return;
+        }
+        text(g, Component.translatable("gui.lebendeswerk.next", WorkMath.columns(stage + 1) * WorkMath.rows(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
+        button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), mouseX, mouseY, () -> press(Op.GROW, 0, ""));
+    }
+
+    private void button(GuiGraphics g, int x, int y, Component label, ItemStack price, int mouseX, int mouseY, Runnable click) {
+        int w = SIDE_W - 8;
+        int have = minecraft.player.getInventory().countItem(price.getItem());
+        for (WorkState.Thing thing : menu.state.stock()) {
+            have += thing.item().is(price.getItem()) ? thing.count() : 0;
+        }
+        boolean enough = have >= price.getCount() || minecraft.player.hasInfiniteMaterials();
+        boolean over = inside(mouseX, mouseY, x, y, w, 21);
+        g.fill(x, y, x + w, y + 21, 0xFF120B0A);
+        g.fill(x + 1, y + 1, x + w - 1, y + 20, enough ? over ? 0xFFC87850 : 0xFFA05636 : 0xFF4A332B);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, enough ? 0xFFE39A6C : 0xFF5E443A);
+        g.renderItem(price, x + w - 19, y + 2);
+        g.renderItemDecorations(font, price, x + w - 19, y + 2);
+        List<FormattedCharSequence> lines = font.split(label, w - 24);
+        for (int i = 0; i < Math.min(2, lines.size()); i++) {
+            g.drawString(font, lines.get(i), x + 4, y + (lines.size() == 1 ? 7 : 2 + i * 9), enough ? 0xFFFFFFFF : SOFT, false);
+        }
+        List<Component> tip = List.of(label, Component.literal(have + " / " + price.getCount() + " ").append(price.getHoverName()).withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.RED));
+        buttons.add(new Button(x, y, w, 21, tip, enough ? click : null));
+    }
+
+    @Override
+    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.render(g, mouseX, mouseY, partialTick);
+        if (menu.getCarried().isEmpty()) {
+            for (Button button : buttons) {
+                if (inside(mouseX, mouseY, button.x, button.y, button.w, button.h)) {
+                    List<FormattedCharSequence> lines = new ArrayList<>();
+                    button.tip.forEach(t -> lines.addAll(font.split(t, 200)));
+                    g.renderTooltip(font, lines, mouseX, mouseY);
+                }
+            }
+            WorkState.Thing thing = thing(mouseX, mouseY);
+            if (thing != null) {
+                List<Component> tip = new ArrayList<>(getTooltipFromItem(minecraft, thing.item()));
+                tip.add(Component.translatable("gui.lebendeswerk.stock", thing.count(), thing.spare()).withStyle(ChatFormatting.GOLD));
+                tip.add(Component.translatable("gui.lebendeswerk.stock.tip").withStyle(ChatFormatting.GRAY));
+                g.renderTooltip(font, tip, thing.item().getTooltipImage(), thing.item(), mouseX, mouseY);
+            } else if (overStock(mouseX, mouseY)) {
+                g.renderTooltip(font, Component.translatable("gui.lebendeswerk.feed"), mouseX, mouseY);
+            }
+        }
+        renderTooltip(g, mouseX, mouseY);
+    }
+
+    private static boolean inside(double mx, double my, int x, int y, int w, int h) {
+        return mx >= x && my >= y && mx < x + w && my < y + h;
+    }
+
+    private boolean overStock(double x, double y) {
+        return inside(x, y, leftPos + STOCK_X, topPos + STOCK_Y, STOCK_COLS * 18, STOCK_ROWS * 18);
+    }
+
+    @Nullable
+    private WorkState.Thing thing(double x, double y) {
+        if (!overStock(x, y)) {
+            return null;
+        }
+        int at = (int) (x - leftPos - STOCK_X) / 18 + ((int) (y - topPos - STOCK_Y) / 18 + scroll) * STOCK_COLS;
+        return at < menu.state.stock().size() ? menu.state.stock().get(at) : null;
+    }
+
+    /** Für JEI: was im Vorrat gerade unter der Maus liegt. */
+    @Nullable
+    public ItemStack stockUnderMouse(double x, double y) {
+        WorkState.Thing thing = thing(x, y);
+        return thing == null ? null : thing.item();
+    }
+
+    static String number(double value) {
+        return String.format(Minecraft.getInstance().getLocale(), value < 10 ? "%.1f" : "%.0f", value);
+    }
+
+    static String shorten(long value) {
+        String[] units = {"", "k", "M", "G", "T"};
+        double v = value;
+        int unit = 0;
+        while (v >= 1000 && unit < units.length - 1) {
+            v /= 1000;
+            unit++;
+        }
+        return unit == 0 ? Long.toString(value) : number(v) + units[unit];
+    }
+
+    // ---------------------------------------------------------------- Maus
+
+    private int chamberAt(double x, double y) {
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            if (WorkMath.open(nest().stage(), c) && inside(x, y, leftPos + menu.slots.get(c).x - 2, topPos + menu.slots.get(c).y - 2, 20, 20)) {
+                return c;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean mouseClicked(double x, double y, int key) {
+        for (Button button : buttons) {
+            if (button.click != null && key == 0 && inside(x, y, button.x, button.y, button.w, button.h)) {
+                button.click.run();
+                return true;
+            }
+        }
+        if (overStock(x, y)) {
+            WorkState.Thing thing = thing(x, y);
+            if (!menu.getCarried().isEmpty()) {
+                send(Op.PUT, 0, "", ItemStack.EMPTY);
+            } else if (thing != null) {
+                send(Op.TAKE, hasShiftDown() ? 1 : 0, "", thing.item());
+            }
+            return true;
+        }
+        int chamber = chamberAt(x, y);
+        if (chamber >= 0 && key == 0 && menu.getCarried().isEmpty() && !hasShiftDown()) {
+            // Ein Klick wählt aus, erst Ziehen hebt das Organ hoch.
+            selected = chamber;
+            pressed = organ(chamber).isEmpty() ? -1 : chamber;
+            return true;
+        }
+        if (chamber < 0 && inside(x, y, leftPos + BODY_X, topPos + BODY_Y, BODY_W, BODY_H)) {
+            selected = -1;
+        }
+        return super.mouseClicked(x, y, key);
+    }
+
+    @Override
+    public boolean mouseDragged(double x, double y, int key, double dx, double dy) {
+        if (pressed >= 0) {
+            if (chamberAt(x, y) != pressed && menu.getCarried().isEmpty()) {
+                slotClicked(menu.slots.get(pressed), pressed, 0, ClickType.PICKUP);
+            }
+            return true;
+        }
+        return super.mouseDragged(x, y, key, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double x, double y, int key) {
+        if (pressed >= 0) {
+            int from = pressed;
+            pressed = -1;
+            if (!menu.getCarried().isEmpty()) {
+                int to = chamberAt(x, y);
+                if (to >= 0) {
+                    slotClicked(menu.slots.get(to), to, 0, ClickType.PICKUP);
+                    selected = to;
+                    if (!menu.getCarried().isEmpty()) {
+                        // Zwei Organe tauschen die Plätze.
+                        slotClicked(menu.slots.get(from), from, 0, ClickType.PICKUP);
+                    }
+                }
+            }
+            return true;
+        }
+        return super.mouseReleased(x, y, key);
+    }
+
+    @Override
+    public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (overStock(x, y)) {
+            scroll -= (int) Math.signum(dy);
+            return true;
+        }
+        return super.mouseScrolled(x, y, dx, dy);
+    }
+}

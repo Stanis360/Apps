@@ -1,0 +1,850 @@
+package io.github.stanis360.lebendeswerk.block;
+
+import io.github.stanis360.lebendeswerk.Content;
+import io.github.stanis360.lebendeswerk.Lebendeswerk;
+import io.github.stanis360.lebendeswerk.WorkConfig;
+import io.github.stanis360.lebendeswerk.item.OrganItem;
+import io.github.stanis360.lebendeswerk.logic.Body;
+import io.github.stanis360.lebendeswerk.logic.Organ;
+import io.github.stanis360.lebendeswerk.logic.WorkMath;
+import io.github.stanis360.lebendeswerk.menu.WorkMenu;
+import io.github.stanis360.lebendeswerk.net.WorkAction;
+import io.github.stanis360.lebendeswerk.net.WorkState;
+import io.github.stanis360.lebendeswerk.work.Juices;
+import io.github.stanis360.lebendeswerk.work.Metabolism;
+import io.github.stanis360.lebendeswerk.work.Stock;
+import io.github.stanis360.lebendeswerk.work.Way;
+import io.github.stanis360.lebendeswerk.work.Ways;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.ChatFormatting;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.RegistryOps;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+/** Das Gehirn des Werks: Körper, Organe, Fressen, Trinken und Abgeben. Gerechnet wird in {@link Metabolism}. */
+public final class NestBlockEntity extends BlockEntity {
+    private static final int EVENT_BITE = 1;
+    /** So lange dauert das sichtbare Wachsen in Ticks. */
+    public static final int GROW_TIME = 80;
+
+    public final ItemStackHandler organs = new ItemStackHandler(WorkMath.CHAMBERS) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return stack.getItem() instanceof OrganItem && WorkMath.open(stage, slot);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            dirty = true;
+            setChanged();
+        }
+    };
+    public final Metabolism metabolism = new Metabolism();
+    private int stage = 1;
+    private boolean small;
+    @Nullable
+    private UUID owner;
+
+    private boolean dirty = true;
+    private boolean shifting;
+    @Nullable
+    private Body placed;
+    @Nullable
+    private Ways ways;
+    private long active;
+    private long sentActive;
+    private boolean sync;
+    private final Set<String> awarded = new HashSet<>();
+
+    // Nur auf dem Client
+    public long grownAt = -1000;
+    public int stageBefore = 1;
+    public float scaleBefore = 1;
+    public long bitAt = -1000;
+    /** Gemerktes des Zeichners. */
+    @Nullable
+    public Object view;
+
+    public NestBlockEntity(BlockPos pos, BlockState state) {
+        super(Content.NEST_ENTITY.get(), pos, state);
+        metabolism.listener = this::done;
+    }
+
+    public int stage() {
+        return stage;
+    }
+
+    public boolean small() {
+        return small;
+    }
+
+    public Body body() {
+        return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), stage, small);
+    }
+
+    public boolean working(int chamber) {
+        return (active >> chamber & 1) != 0;
+    }
+
+    public boolean anyWorking() {
+        return active != 0;
+    }
+
+    boolean shifting() {
+        return shifting;
+    }
+
+    public void owner(Player player) {
+        owner = player.getUUID();
+        setChanged();
+    }
+
+    boolean worthKeeping() {
+        if (stage > 1 || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.juices.isEmpty()) {
+            return true;
+        }
+        for (int i = 0; i < organs.getSlots(); i++) {
+            if (!organs.getStackInSlot(i).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // ---------------------------------------------------------------- Körper
+
+    /** Der erste Block, der dem Körper im Weg ist, oder {@code null}. */
+    @Nullable
+    public static BlockPos blocked(Level level, Body body, @Nullable NestBlockEntity self) {
+        for (BlockPos pos : body.blocks()) {
+            NestBlockEntity other = Creatures.at(level, pos);
+            if (other != null && other == self) {
+                continue;
+            }
+            BlockState state = level.getBlockState(pos);
+            boolean free = other == null && (state.canBeReplaced() || state.is(Content.BODY));
+            if (!free || !level.isInWorldBounds(pos)) {
+                return pos;
+            }
+        }
+        return null;
+    }
+
+    public static Component needsRoom(Body body) {
+        int s = body.scale();
+        return Component.translatable("gui.lebendeswerk.no_room", (body.columns() + 1) * s, body.width(), (body.rows() + 1) * s).withStyle(ChatFormatting.RED);
+    }
+
+    private void apply() {
+        Body body = body();
+        shifting = true;
+        try {
+            Set<BlockPos> wanted = new HashSet<>(body.blocks());
+            if (placed != null) {
+                for (BlockPos pos : placed.blocks()) {
+                    if (!wanted.contains(pos)) {
+                        Creatures.unlink(this, pos);
+                        if (!level.isClientSide && level.getBlockState(pos).is(Content.BODY)) {
+                            level.removeBlock(pos, false);
+                        }
+                    }
+                }
+            }
+            placed = body;
+            for (BlockPos pos : wanted) {
+                BlockState there = level.getBlockState(pos);
+                if (!level.isClientSide && !there.is(Content.BODY) && there.canBeReplaced()) {
+                    level.setBlockAndUpdate(pos, Content.BODY.get().defaultBlockState());
+                }
+                Creatures.link(this, pos);
+                level.invalidateCapabilities(pos);
+            }
+        } finally {
+            shifting = false;
+        }
+    }
+
+    /** Beim Abbauen verschwindet der ganze Körper. */
+    void vanish() {
+        if (placed == null) {
+            return;
+        }
+        shifting = true;
+        for (BlockPos pos : placed.blocks()) {
+            Creatures.unlink(this, pos);
+            if (!level.isClientSide && level.getBlockState(pos).is(Content.BODY)) {
+                level.removeBlock(pos, false);
+            }
+        }
+        placed = null;
+        shifting = false;
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && placed != null) {
+            placed.blocks().forEach(pos -> Creatures.unlink(this, pos));
+        }
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        placed = null;
+    }
+
+    // ---------------------------------------------------------------- Takt
+
+    static void clientTick(Level level, BlockPos pos, BlockState state, NestBlockEntity nest) {
+        if (!nest.body().equals(nest.placed)) {
+            nest.apply();
+        }
+        long time = level.getGameTime() + pos.hashCode();
+        if (nest.anyWorking() && time % 32 == 0) {
+            Vec3 at = nest.placed.bounds().getCenter();
+            level.playLocalSound(at.x, at.y, at.z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.35f, 1.1f, false);
+        }
+        long grown = level.getGameTime() - nest.grownAt;
+        if (grown >= 0 && grown < GROW_TIME) {
+            var box = nest.placed.bounds().deflate(nest.placed.scale());
+            for (int i = 0; i < 4; i++) {
+                level.addParticle(ParticleTypes.ELECTRIC_SPARK, box.minX + level.random.nextDouble() * box.getXsize(), box.minY + level.random.nextDouble() * box.getYsize(),
+                        box.minZ + level.random.nextDouble() * box.getZsize(), 0, 0.2, 0);
+            }
+        }
+    }
+
+    static void serverTick(Level level, BlockPos pos, BlockState state, NestBlockEntity nest) {
+        nest.tick();
+    }
+
+    private void tick() {
+        long time = level.getGameTime() + worldPosition.hashCode();
+        if (!body().equals(placed) || time % 100 == 0) {
+            apply();
+        }
+        Ways now = Ways.of(level);
+        if (dirty || now != ways) {
+            ways = now;
+            metabolism.rebuild(level, organs::getStackInSlot, stage);
+            sync = true;
+            dirty = false;
+        }
+        int version = metabolism.stock.version;
+        metabolism.tick();
+        if (time % 5 == 0) {
+            give();
+        }
+        if (time % 10 == 0) {
+            eat();
+            drink();
+            active = 0;
+            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+                Metabolism.Cell cell = metabolism.cell(c);
+                if (cell != null && (cell.busy > 0 || !cell.organ.works && cell.organ != Organ.HEART && metabolism.usage > 0)) {
+                    active |= 1L << c;
+                }
+            }
+            if (active != sentActive) {
+                sentActive = active;
+                sync = true;
+            }
+        }
+        if (time % 600 == 0) {
+            awarded.clear();
+        }
+        if (version != metabolism.stock.version) {
+            setChanged();
+        }
+        if (sync) {
+            sync = false;
+            setChanged();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
+    }
+
+    private void eat() {
+        if (!WorkConfig.EATS.get()) {
+            return;
+        }
+        boolean bite = false;
+        Body body = body();
+        for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, body.mouth().inflate(0.6))) {
+            int n = entity.isAlive() ? metabolism.insert(entity.getItem(), false) : 0;
+            if (n > 0) {
+                ItemStack rest = entity.getItem().copy();
+                rest.shrink(n);
+                entity.setItem(rest);
+                if (rest.isEmpty()) {
+                    entity.discard();
+                }
+                bite = true;
+            }
+        }
+        for (BlockPos pos : front()) {
+            IItemHandler chest = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, body.facing().getOpposite());
+            for (int i = 0; chest != null && i < chest.getSlots(); i++) {
+                ItemStack offer = chest.getStackInSlot(i);
+                int n = metabolism.insert(offer, true);
+                if (n > 0) {
+                    ItemStack got = chest.extractItem(i, Math.min(n, offer.getMaxStackSize()), false);
+                    bite |= !got.isEmpty();
+                    int in = metabolism.insert(got, false);
+                    if (in < got.getCount()) {
+                        // Kommt nur vor, wenn die Kiste etwas anderes herausgibt, als sie zeigt.
+                        metabolism.stock.add(got, got.getCount() - in, false);
+                    }
+                }
+            }
+        }
+        if (bite) {
+            level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_BITE, 0);
+            award("eats");
+        }
+    }
+
+    /** Die Blöcke direkt vor dem Maul. */
+    private List<BlockPos> front() {
+        Body body = body();
+        int s = body.scale();
+        List<BlockPos> out = new ArrayList<>();
+        for (int u = body.rows() * s - 1; u < (body.rows() + 1) * s; u++) {
+            for (int r = -(body.width() / 2); r <= body.width() / 2; r++) {
+                BlockPos pos = body.at((body.columns() + 1) * s, u, r);
+                if (level.isLoaded(pos) && Creatures.at(level, pos) != this) {
+                    out.add(pos);
+                }
+            }
+        }
+        return out;
+    }
+
+    private void drink() {
+        if (!WorkConfig.DRINKS.get()) {
+            return;
+        }
+        for (BlockPos pos : front()) {
+            var fluid = level.getFluidState(pos);
+            if (fluid.isSource() && fluid.is(Fluids.WATER)) {
+                metabolism.pour(Juices.WATER, 1000, false);
+            }
+        }
+    }
+
+    /** Legt Fertiges in alles, was das Nest berührt. */
+    private void give() {
+        if (metabolism.stock.entries.isEmpty()) {
+            return;
+        }
+        for (Direction side : Direction.values()) {
+            BlockPos pos = worldPosition.relative(side);
+            if (side == Direction.UP || Creatures.at(level, pos) != null) {
+                continue;
+            }
+            IItemHandler chest = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side.getOpposite());
+            if (chest == null) {
+                continue;
+            }
+            for (Stock.Entry entry : List.copyOf(metabolism.stock.entries)) {
+                int spare = metabolism.spare(entry);
+                while (spare > 0) {
+                    ItemStack offer = entry.item.copyWithCount(Math.min(spare, entry.item.getMaxStackSize()));
+                    int moved = offer.getCount() - ItemHandlerHelper.insertItemStacked(chest, offer.copy(), false).getCount();
+                    if (moved == 0) {
+                        break;
+                    }
+                    metabolism.stock.give(entry, moved);
+                    spare -= moved;
+                }
+            }
+        }
+    }
+
+    private void done(Way way) {
+        String name = way.id().contains("lebendeswerk:") ? way.id().substring(way.id().lastIndexOf('/') + 1)
+                : way.id().endsWith("/alone") ? "digest" : way.id().endsWith("/washed") ? "washed" : way.program().equals(Ways.CRYSTAL) ? "crystal"
+                : way.program().equals(Ways.INGOTS) ? "ingot" : null;
+        if (name != null && awarded.add(name)) {
+            award(name);
+        }
+    }
+
+    /** Vergibt einen Fortschritt an den Besitzer und alle in der Nähe. */
+    private void award(String name) {
+        if (!(level instanceof ServerLevel server)) {
+            return;
+        }
+        AdvancementHolder advancement = server.getServer().getAdvancements().get(Lebendeswerk.id(name));
+        if (advancement == null) {
+            return;
+        }
+        for (ServerPlayer player : server.getServer().getPlayerList().getPlayers()) {
+            if (player.getUUID().equals(owner) || player.level() == level && player.blockPosition().closerThan(worldPosition, 48)) {
+                player.getAdvancements().award(advancement, "done");
+            }
+        }
+    }
+
+    @Override
+    public boolean triggerEvent(int id, int value) {
+        if (id == EVENT_BITE) {
+            if (level.isClientSide) {
+                bitAt = level.getGameTime();
+                Vec3 at = body().mouthCenter();
+                level.playLocalSound(at.x, at.y, at.z, SoundEvents.GENERIC_EAT, SoundSource.BLOCKS, 0.4f, 0.6f, false);
+            }
+            return true;
+        }
+        return super.triggerEvent(id, value);
+    }
+
+    // ---------------------------------------------------------------- Bedienen
+
+    public void open(Player player, int chamber) {
+        if (!level.isClientSide) {
+            player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WorkMenu(id, inventory, this, chamber), Component.translatable("block.lebendeswerk.body")), buf -> {
+                buf.writeBlockPos(worldPosition);
+                buf.writeVarInt(Math.max(-1, chamber) + 1);
+            });
+        }
+    }
+
+    public void pet(Player player) {
+        Vec3 at = body().mouthCenter();
+        if (level instanceof ServerLevel server) {
+            server.sendParticles(ParticleTypes.HEART, at.x, at.y + 0.6, at.z, 5, 0.4, 0.3, 0.4, 0);
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.CAT_PURREOW, SoundSource.BLOCKS, 0.9f, 0.5f);
+            award("pet");
+        }
+        player.swing(InteractionHand.MAIN_HAND);
+    }
+
+    public ItemInteractionResult useItem(ItemStack stack, Player player, InteractionHand hand, int chamber) {
+        if (stack.getItem() instanceof OrganItem) {
+            if (!WorkMath.open(stage, chamber)) {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (!level.isClientSide) {
+                ItemStack old = organs.getStackInSlot(chamber).copy();
+                organs.setStackInSlot(chamber, stack.copyWithCount(1));
+                stack.consume(1, player);
+                if (!old.isEmpty()) {
+                    player.getInventory().placeItemBackInInventory(old);
+                }
+                level.playSound(null, player.blockPosition(), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 0.8f, 0.8f);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (stack.getCapability(Capabilities.FluidHandler.ITEM) != null && FluidUtil.interactWithFluidHandler(player, hand, fluids())) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    /** Was der nächste Ausbau kostet. {@code level} ist die jetzige Stufe des Organs. */
+    public static ItemStack upgradePrice(int level) {
+        return new ItemStack(Content.LIVING.get(level - 1).get(), WorkMath.upgradeCost(level));
+    }
+
+    public static ItemStack growPrice(int stage) {
+        return new ItemStack(Content.LIVING.get(stage - 1).get(), WorkMath.growCost(stage));
+    }
+
+    /** Zahlt aus dem Inventar und danach aus dem Vorrat des Werks. */
+    private boolean pay(Player player, ItemStack price) {
+        if (player.hasInfiniteMaterials()) {
+            return true;
+        }
+        Item item = price.getItem();
+        int left = price.getCount();
+        if (player.getInventory().countItem(item) + metabolism.stock.count(item) < left) {
+            return false;
+        }
+        for (int i = 0; i < player.getInventory().getContainerSize() && left > 0; i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            if (stack.is(item)) {
+                int n = Math.min(left, stack.getCount());
+                stack.shrink(n);
+                left -= n;
+            }
+        }
+        for (Stock.Entry entry : List.copyOf(metabolism.stock.entries)) {
+            if (left > 0 && entry.item.is(item)) {
+                int n = Math.min(left, entry.count);
+                metabolism.stock.give(entry, n);
+                left -= n;
+            }
+        }
+        return true;
+    }
+
+    public void act(Player player, WorkMenu menu, WorkAction action) {
+        switch (action.op()) {
+            case TOGGLE -> {
+                ItemStack stack = organ(action.index());
+                Organ organ = OrganItem.organ(stack);
+                if (organ != null && Ways.of(level).program(organ, action.program()) != null) {
+                    ItemStack changed = stack.copy();
+                    OrganItem.toggle(changed, action.program());
+                    organs.setStackInSlot(action.index(), changed);
+                }
+            }
+            case UPGRADE -> {
+                ItemStack stack = organ(action.index());
+                int now = OrganItem.level(stack);
+                if (!stack.isEmpty() && now < WorkMath.MAX_LEVEL && pay(player, upgradePrice(now))) {
+                    ItemStack changed = stack.copy();
+                    changed.set(Content.LEVEL.get(), now + 1);
+                    organs.setStackInSlot(action.index(), changed);
+                    level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1, 0.7f + now * 0.15f);
+                    award("organ_" + (now + 1));
+                }
+            }
+            case GROW -> grow(player);
+            case SMALL -> reshape(player, stage, !small);
+            case TAKE -> {
+                Stock.Entry entry = metabolism.stock.find(action.stack());
+                if (entry != null) {
+                    // Ein Klick gibt einen Stapel, mit Umschalt alles, was ins Inventar passt.
+                    int max = entry.item.getMaxStackSize();
+                    for (int i = 0; i < (action.index() == 1 ? 36 : 1) && entry.count > 0; i++) {
+                        ItemStack out = entry.item.copyWithCount(Math.min(max, entry.count));
+                        int before = out.getCount();
+                        player.getInventory().add(out);
+                        int moved = before - out.getCount();
+                        if (moved == 0) {
+                            break;
+                        }
+                        metabolism.stock.give(entry, moved);
+                    }
+                }
+            }
+            case PUT -> {
+                ItemStack carried = menu.getCarried();
+                int n = metabolism.insert(carried, false);
+                if (n > 0) {
+                    carried.shrink(n);
+                } else if (!carried.isEmpty()) {
+                    player.displayClientMessage(Component.translatable("gui.lebendeswerk.not_edible").withStyle(ChatFormatting.RED), true);
+                }
+            }
+        }
+    }
+
+    private ItemStack organ(int chamber) {
+        return WorkMath.open(stage, chamber) ? organs.getStackInSlot(chamber) : ItemStack.EMPTY;
+    }
+
+    private void grow(Player player) {
+        if (stage >= WorkMath.MAX_STAGE) {
+            return;
+        }
+        Body next = new Body(worldPosition, body().facing(), stage + 1, small);
+        if (blocked(level, next, this) != null) {
+            player.displayClientMessage(needsRoom(next), true);
+        } else if (pay(player, growPrice(stage))) {
+            reshape(player, stage + 1, small);
+            award("stage_" + stage);
+        }
+    }
+
+    private void reshape(Player player, int stage, boolean small) {
+        Body next = new Body(worldPosition, body().facing(), stage, small);
+        if (blocked(level, next, this) != null) {
+            player.displayClientMessage(needsRoom(next), true);
+            return;
+        }
+        this.stage = stage;
+        this.small = small;
+        dirty = true;
+        apply();
+        Vec3 at = next.bounds().getCenter();
+        level.playSound(null, at.x, at.y, at.z, SoundEvents.RAVAGER_ROAR, SoundSource.BLOCKS, 0.7f, 1.5f - stage * 0.2f);
+        setChanged();
+    }
+
+    /** Nur für Tests und Bilder: setzt die Größe ohne Kosten. */
+    public void cheat(int stage, boolean small, long energy) {
+        this.stage = stage;
+        this.small = small;
+        metabolism.energy = energy;
+        dirty = true;
+        apply();
+    }
+
+    public WorkState report(int containerId) {
+        List<WorkState.Thing> things = new ArrayList<>();
+        for (Stock.Entry entry : metabolism.stock.entries) {
+            things.add(new WorkState.Thing(entry.item.copy(), entry.count, metabolism.spare(entry)));
+        }
+        List<WorkState.Report> reports = new ArrayList<>();
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            Metabolism.Cell cell = metabolism.cell(c);
+            if (cell != null) {
+                Metabolism.Status status = cell.busy > 0 && cell.status == Metabolism.Status.IDLE ? Metabolism.Status.WORKING : cell.status;
+                reports.add(new WorkState.Report(c, status, Optional.ofNullable(status == Metabolism.Status.WORKING ? null : cell.missing)));
+            }
+        }
+        // Kopie, weil das Paket erst später in einem anderen Faden verschickt wird.
+        return new WorkState(containerId, metabolism.energy, metabolism.energyCap(), metabolism.usage, metabolism.itemCap(), metabolism.juiceCap(), things, new LinkedHashMap<>(metabolism.juices), reports);
+    }
+
+    // ---------------------------------------------------------------- Rohre und Kabel
+
+    private final IItemHandler automation = new IItemHandler() {
+        @Nullable
+        private Stock.Entry entry(int slot) {
+            List<Stock.Entry> list = metabolism.stock.entries;
+            return slot >= 0 && slot < list.size() ? list.get(slot) : null;
+        }
+
+        @Override
+        public int getSlots() {
+            return WorkMath.KINDS + 1;
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            Stock.Entry entry = entry(slot);
+            int spare = entry == null ? 0 : metabolism.spare(entry);
+            return spare == 0 ? ItemStack.EMPTY : entry.item.copyWithCount(spare);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            int n = metabolism.insert(stack, simulate);
+            if (n == 0) {
+                return stack;
+            }
+            setChanged();
+            return stack.copyWithCount(stack.getCount() - n);
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            Stock.Entry entry = entry(slot);
+            int n = entry == null ? 0 : Math.min(Math.min(amount, metabolism.spare(entry)), entry.item.getMaxStackSize());
+            if (n <= 0) {
+                return ItemStack.EMPTY;
+            }
+            ItemStack out = entry.item.copyWithCount(n);
+            if (!simulate) {
+                metabolism.stock.give(entry, n);
+                setChanged();
+            }
+            return out;
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return metabolism.itemCap();
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return metabolism.accepts(stack);
+        }
+    };
+
+    private final IFluidHandler fluids = new IFluidHandler() {
+        @Override
+        public int getTanks() {
+            return 1;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            int water = metabolism.juice(Juices.WATER);
+            return water == 0 ? FluidStack.EMPTY : new FluidStack(Fluids.WATER, water);
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return metabolism.juiceCap();
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return stack.is(Fluids.WATER);
+        }
+
+        @Override
+        public int fill(FluidStack stack, FluidAction action) {
+            return stack.is(Fluids.WATER) ? metabolism.pour(Juices.WATER, stack.getAmount(), action.simulate()) : 0;
+        }
+
+        @Override
+        public FluidStack drain(FluidStack stack, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int amount, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+    };
+
+    private final IEnergyStorage power = new IEnergyStorage() {
+        @Override
+        public int receiveEnergy(int amount, boolean simulate) {
+            int n = (int) Math.max(0, Math.min(amount, metabolism.energyCap() - metabolism.energy));
+            if (!simulate && n > 0) {
+                metabolism.energy += n;
+                metabolism.stock.version++;
+                setChanged();
+            }
+            return n;
+        }
+
+        @Override
+        public int extractEnergy(int amount, boolean simulate) {
+            return 0;
+        }
+
+        @Override
+        public int getEnergyStored() {
+            return (int) Math.min(Integer.MAX_VALUE, metabolism.energy);
+        }
+
+        @Override
+        public int getMaxEnergyStored() {
+            return (int) Math.min(Integer.MAX_VALUE, metabolism.energyCap());
+        }
+
+        @Override
+        public boolean canExtract() {
+            return false;
+        }
+
+        @Override
+        public boolean canReceive() {
+            return true;
+        }
+    };
+
+    public IItemHandler automation() {
+        return automation;
+    }
+
+    public IFluidHandler fluids() {
+        return fluids;
+    }
+
+    public IEnergyStorage power() {
+        return power;
+    }
+
+    // ---------------------------------------------------------------- Speichern
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        shape(tag, registries);
+        tag.putLong("energy", metabolism.energy);
+        CompoundTag juices = new CompoundTag();
+        metabolism.juices.forEach(juices::putInt);
+        tag.put("juices", juices);
+        Stock.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), metabolism.stock.entries)
+                .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("stock", t));
+        if (owner != null) {
+            tag.putUUID("owner", owner);
+        }
+    }
+
+    private void shape(CompoundTag tag, HolderLookup.Provider registries) {
+        tag.putInt("stage", stage);
+        tag.putBoolean("small", small);
+        tag.put("organs", organs.serializeNBT(registries));
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        int oldStage = stage;
+        float oldScale = WorkMath.scale(stage, small);
+        stage = Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE);
+        small = tag.getBoolean("small");
+        organs.deserializeNBT(registries, tag.getCompound("organs"));
+        dirty = true;
+        if (tag.contains("active")) {
+            // Vom Server an den Client
+            active = tag.getLong("active");
+            if (level != null && placed != null && (stage != oldStage || WorkMath.scale(stage, small) != oldScale)) {
+                stageBefore = oldStage;
+                scaleBefore = oldScale;
+                grownAt = level.getGameTime();
+            }
+            return;
+        }
+        metabolism.energy = tag.getLong("energy");
+        metabolism.juices.clear();
+        CompoundTag juices = tag.getCompound("juices");
+        juices.getAllKeys().forEach(key -> metabolism.juices.put(key, juices.getInt(key)));
+        metabolism.stock.entries.clear();
+        Tag stock = tag.get("stock");
+        if (stock != null) {
+            Stock.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), stock).resultOrPartial(Lebendeswerk.LOG::error).ifPresent(metabolism.stock.entries::addAll);
+        }
+        owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        shape(tag, registries);
+        tag.putLong("active", active);
+        return tag;
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+}
