@@ -51,6 +51,10 @@
 		"Let a mountain grow and catch what it spits out"
 	]
 	"chapter.3D08428856EAD911.title": "Volcano Breeding"
+	"chapter.4363C8405D638021.chapter_subtitle": [
+		"One raw ore becomes up to four ingots, all optional"
+	]
+	"chapter.4363C8405D638021.title": "Metal Under the Stars"
 	"chapter.45D9AB7CE7393DF5.chapter_subtitle": [
 		"Bottle up the sky and mix it anew, all optional"
 	]
@@ -345,6 +349,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.08009B02316D2BF1.title": "What Makes a Good Song"
+	"quest.0820D9A4D52D2649.quest_desc": [
+		"A Channel below the tap brings the metal to several tables at once. It branches by itself."
+		"The &bCasting Basin&r casts whole metal blocks and needs no mold."
+	]
+	"quest.0820D9A4D52D2649.title": "Downhill"
 	"quest.086B9B12E4AAF6A7.quest_desc": [
 		"25% more ore per catch, and eight of them fit into the crane."
 	]
@@ -829,6 +838,11 @@
 		"&6Only turns green after:&r “Vibranium and Unobtainium”, “Quantum Alloy” and “Six Colors in One Stone” (Chapter 5: The World Tree)."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Part 6: Star Alloy"
+	"quest.18FAC9F6AA16D777.quest_desc": [
+		"32 ingots of Star Steel in the crucible, then &bUpgrade&r. From now on every raw ore gives two ingots, with Starlight even more."
+		"At this stage the crucible also mixes &bNetherite&r from four netherite scrap and four gold."
+	]
+	"quest.18FAC9F6AA16D777.title": "Even Hotter"
 	"quest.1919B9EEE8F943ED.quest_desc": [
 		"Click the socket with a stack of cobblestone. At 64 pieces the lights go out and the hole comes on."
 		""
@@ -971,6 +985,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried it out&r."
 	]
 	"quest.1DD3D485C5EDF561.title": "Steam or Bang"
+	"quest.1DE8DE963228A9FB.quest_desc": [
+		"Place Bellows on the outside of the crucible wall. Each makes the crucible 50% faster, and up to eight count."
+	]
+	"quest.1DE8DE963228A9FB.title": "Fresh Air"
 	"quest.1E34FB3B473BBA4F.quest_desc": [
 		"{image:himmelszucht:textures/bild/spiegel.png width:192 height:108 align:center}"
 		""
@@ -1204,6 +1222,10 @@
 		"A focus makes spells of its element stronger. Take fire for practice, the other three work just the same."
 	]
 	"quest.269683DBEBB92E3F.title": "Four Elements"
+	"quest.2698B68A4D268889.quest_desc": [
+		"Star Glass can replace any brick of the wall, and you see the metal glow behind it."
+	]
+	"quest.2698B68A4D268889.title": "With a View"
 	"quest.26C55DD1EBF52ACF.quest_desc": [
 		"Books go onto tools at the anvil. The Black Hole can also supply experience."
 	]
@@ -1242,6 +1264,13 @@
 		"&bTime Rift Mine:&r “The Brass Frame”. Build the Brass Frame."
 	]
 	"quest.270250E7774687AD.title": "Deeper In"
+	"quest.271D64ADD5DAE185.quest_desc": [
+		"Eight stone bricks around one coal make eight &bStar Bricks&r. You need about 48 of them to get started."
+		"This foundry turns one raw ore into &b1.5 ingots&r, fully upgraded even four. It needs no power."
+		""
+		"&6Only turns green after:&r “A Bucket and a Pickaxe” (Chapter 1: Alone in the Void)."
+	]
+	"quest.271D64ADD5DAE185.title": "Bricks That Won't Melt"
 	"quest.27481D83F2075805.quest_desc": [
 		"One zone deeper swim the Copperhump (plants), the Ember Eel (meat) and the Redbell (stone)."
 		"Your first chain already reaches that far. The &bCopperhump&r carries copper and gold, the &bRedbell&r carries redstone."
@@ -1384,6 +1413,10 @@
 		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
 	]
 	"quest.2C2538C3A7E20313.title": "Six Crystals, One Song"
+	"quest.2C4EBC799426DCE3.quest_desc": [
+		"One netherite, two Comet Gold and lots of Starlight make a single ingot of &bNova Metal&r."
+	]
+	"quest.2C4EBC799426DCE3.title": "Supernova in a Pot"
 	"quest.2CF6C7FFD0414605.quest_desc": [
 		"100,000 mass, then it ignites. Compressed cobblestone counts many times over."
 		""
@@ -1492,6 +1525,10 @@
 		"A drawer holds 32 stacks of one kind. Right-click puts items in, left-click takes them out."
 	]
 	"quest.301A7BCD032C50B5.title": "One Kind, One Drawer"
+	"quest.301D221A2770E021.quest_desc": [
+		"It burns, it hits the monsters next to its target too, and it strikes even harder at night."
+	]
+	"quest.301D221A2770E021.title": "One Sword for Everything"
 	"quest.3034ECF71F80BFC9.quest_desc": [
 		"Eighteen species, and every one of them has swum in your tank once."
 	]
@@ -1811,6 +1848,14 @@
 		"Each better furnace is made from the one before. With an &bupgrade&r in your hand this also works on a placed furnace: sneak and click it."
 	]
 	"quest.3B825DFE24E4D2A3.title": "Gold Runs Hotter"
+	"quest.3BD6E170DFF01AFD.quest_desc": [
+		"Pipes can connect to any brick of the wall and bring in ore and fuel."
+		"Put a chest or an &bME Interface&r below the Casting Wheel, then the ingots go straight into your storage."
+		""
+		"&6Only turns green after:&r “On the Conveyor” and “Your First ME Network” (Chapter 3: The Little City)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy foundry runs on its own&r."
+	]
+	"quest.3BD6E170DFF01AFD.title": "Ore In, Ingots Out"
 	"quest.3BE53C61AD328A0B.quest_desc": [
 		"{image:himmelszucht:textures/bild/vulkan.png width:192 height:108 align:center}"
 		""
@@ -1862,6 +1907,11 @@
 		"Shards become bricks, glass, clouds and lights in six colors. You land softly on clouds."
 	]
 	"quest.3DCA4CD479CACB03.title": "Building With Dreams"
+	"quest.3E34355268034ECB.quest_desc": [
+		"Turn a mold into a &bPickaxe Mold&r at the stonecutter and pour Ember Copper into it."
+		"Whatever you mine with it comes out already smelted."
+	]
+	"quest.3E34355268034ECB.title": "Already Smelted"
 	"quest.3E3D8620645C5C5D.quest_desc": [
 		"Place them in a circle around the pedestal, at most ten blocks away. A faint beam shows that a pillar counts."
 	]
@@ -1918,6 +1968,11 @@
 		"The crafting chamber makes one recipe over and over, only up to a stock if you like. It is faster next to a smelting chamber."
 	]
 	"quest.409FD88A83D6D775.title": "Six Legs, a Thousand Jobs"
+	"quest.40B8A46BC234B671.quest_desc": [
+		"Two iron, one Ember Copper and a little Starlight make two ingots of &bStar Steel&r. Switch it on under &bAlloys&r in the menu."
+		"If you run out of Starlight, set &bRefine ore&r to off. Then all of it goes into the alloy."
+	]
+	"quest.40B8A46BC234B671.title": "Light in the Steel"
 	"quest.40E6A361B15BD929.quest_desc": [
 		"&bSand&r 50 / 4, &bgravel&r 4 / 40, &bclay&r 8 and almost no pressure. Sand and gravel stick to the planet until you mine them."
 		""
@@ -2048,6 +2103,17 @@
 		"Wild and gold make emerald, ender and emerald make star. Star fruits ripen slowly, but they contain nether stars."
 	]
 	"quest.45F0ABD61DD4B341.title": "Emerald and Star"
+	"quest.460C4FB0F32C1515.quest_desc": [
+		"Place the &bTap&r on the outside of the crucible wall and the &bCasting Table&r right below it."
+		"Craft Blank Molds at the crafting table and turn one into an &bIngot Mold&r at the &bstonecutter&r. Put it on the table and click the tap."
+		"With a chest below the table, the ingots drop into it by themselves. Molds never wear out."
+	]
+	"quest.460C4FB0F32C1515.title": "Getting Into Shape"
+	"quest.4611F48FE749A0A1.quest_desc": [
+		"Place the Casting Wheel below a tap and right-click it with a mold. It casts four parts per second."
+		"Click it with eight Star Steel ingots in your hand and it gets five times as fast. Comet Gold and Nova Metal come after that."
+	]
+	"quest.4611F48FE749A0A1.title": "On the Conveyor"
 	"quest.46491A3D3ECE5F05.quest_desc": [
 		"A Blank Rune, two leather and a chest. Up to five equal ones fit in one slot."
 	]
@@ -2234,6 +2300,10 @@
 		"128 World Cores and 4,096 Sky Crystals. Only the sky island yields the crystals, the cores you press from shards."
 	]
 	"quest.4CFA1C9CEAA0AC83.title": "Core of the Foreign Islands"
+	"quest.4D0C8C630EAC6D4B.quest_desc": [
+		"24 ingots of Nova Metal, and the crucible manages 256 ingots per second. Every raw ore becomes three, four with Starlight."
+	]
+	"quest.4D0C8C630EAC6D4B.title": "Hot as a Star"
 	"quest.4D154854AAE805BD.quest_desc": [
 		"Your resource path has reached its second tier. Diamond, osmium, uranium and certus quartz join in now."
 		""
@@ -2371,6 +2441,12 @@
 		"&6This also unlocks:&r “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.506B9751BE48942F.title": "Core Tier 4: Crystal"
+	"quest.50A02DED28B6FC5B.quest_desc": [
+		"Craft the &bCrucible Heart&r from five Star Bricks, three iron ingots and a furnace and place it on solid ground."
+		"Then keep clicking it with Star Bricks in your hand until the crucible behind it is done. That takes 23 bricks and some room."
+		"Leave the top open, otherwise no shooting stars can fall in later."
+	]
+	"quest.50A02DED28B6FC5B.title": "Watertight!"
 	"quest.50C90253C3F1D8C3.quest_desc": [
 		"Water on a lava source. From its second tier on, your resource path also delivers it ready-made."
 		"Better not use the lava from your cobblestone machine."
@@ -2547,6 +2623,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI look good&r."
 	]
 	"quest.58501B30156664DF.title": "Pretty Instead of Heavy"
+	"quest.587D1D38BF56887D.quest_desc": [
+		"The upgrade costs molten metal. Leave &b16 ingots of Ember Copper&r in the crucible and click &bUpgrade&r in the menu."
+		"Stage 2 melts four times as fast. Some metals only work at higher stages, they have a red border in the menu."
+	]
+	"quest.587D1D38BF56887D.title": "Hotter"
 	"quest.588B02E72C31A4CD.quest_desc": [
 		"The Star Cradle needs the best of every chapter. This one you only get at the end of your resource path."
 		""
@@ -2608,6 +2689,11 @@
 		"Place one node on the chest and one on the target. Connect the two with the wrench."
 	]
 	"quest.5B2187B0F7394023.title": "Nodes in the Network"
+	"quest.5B32FD4B19410C2D.quest_desc": [
+		"Wait for the night and stay close. Shooting stars fall into every crucible with an open top and become &bStarlight&r."
+		"With it, ore gives a third more metal, and you need it for the special alloys."
+	]
+	"quest.5B32FD4B19410C2D.title": "Fallen From the Sky"
 	"quest.5B81A1D984ABD4B3.quest_desc": [
 		"A dark corner, a sword and a shield will do. This chapter asks for no more fighting than that."
 	]
@@ -3129,10 +3215,20 @@
 		"When it is empty, you let it go. Every catch loses scales, and you need those for everything else."
 	]
 	"quest.6E616D2C1A00AEE1.title": "Harvest on Its Back"
+	"quest.6E96A1D9DCEF2759.quest_desc": [
+		"Three gold, one Star Steel and twice as much Starlight as before. Out come two ingots of Comet Gold."
+		"A bigger crucible brings more Starlight: inside it may be 5 by 5 blocks."
+	]
+	"quest.6E96A1D9DCEF2759.title": "Gold With a Tail"
 	"quest.6EA2E6501A02A3B3.quest_desc": [
 		"A barrel with this upgrade destroys whatever no longer fits. Handy against mountains of cobblestone."
 	]
 	"quest.6EA2E6501A02A3B3.title": "Away With It"
+	"quest.6EBD395BEEC3089F.quest_desc": [
+		"Melt &btwo parts copper&r and &bone part iron&r. Click Ember Copper under &bAlloys&r in the menu, then it mixes by itself."
+		"Bronze, brass, electrum, invar and constantan work the same way. Only steel still comes from Mekanism."
+	]
+	"quest.6EBD395BEEC3089F.title": "Stir Well"
 	"quest.6EC2EF18718BC481.quest_desc": [
 		"Third tier, around 25,000 FE per tick. The next upgrade contains a Tiny Gearbox from your city."
 		""
@@ -3402,6 +3498,12 @@
 		"Eight iron around a furnace, and it smelts a quarter faster. Copper works too, but gains you less."
 	]
 	"quest.7BC4BAC34007DD0B.title": "A Furnace in Armor"
+	"quest.7BCCBF7D99DCA42F.quest_desc": [
+		"Right-click the crucible to open its menu. Put in raw ore and coal."
+		"Anything a furnace burns works as fuel, and so does lava. A whole ore block counts as two raw ore."
+		"Don't fall in, the metal is hot."
+	]
+	"quest.7BCCBF7D99DCA42F.title": "Nice and Runny"
 	"quest.7BCDBACDE6A006A1.quest_desc": [
 		"It takes about 40 minutes. You choose in the menu what ripens next, take the heart first."
 		"Eating it works forever, even after death. Save a second one for later, the stars will ask for it."
@@ -3439,6 +3541,10 @@
 		"If you stay awake for long, you dream more wildly and get more shards."
 	]
 	"quest.7C86D407BA2D8F93.title": "What Lies at the Bottom"
+	"quest.7CCE95D97A7A5541.quest_desc": [
+		"48 ingots of Comet Gold in the crucible, then &bUpgrade&r. It now melts 64 ingots per second, 320 with eight bellows."
+	]
+	"quest.7CCE95D97A7A5541.title": "White Heat"
 	"quest.7D08481504232F53.quest_desc": [
 		"They are inside caught lava bombs and end up in the Vent Core. Without them the mountain never gets bigger."
 	]
@@ -3456,6 +3562,10 @@
 		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
 	]
 	"quest.7D4B7D51CB1D53BB.title": "Steam in the Line"
+	"quest.7D79B8C01118BC4B.quest_desc": [
+		"This pickaxe digs three by three blocks at once, only one while sneaking."
+	]
+	"quest.7D79B8C01118BC4B.title": "Nine at One Blow"
 	"quest.7D7C8A61DEA0446F.quest_desc": [
 		"The body comes from the first parent, the ores from &bboth&r. A family tree can hold up to three species."
 		"A big body with the ores you are missing: that is the art of it."
@@ -3590,6 +3700,7 @@
 	"task.46647C53F03A7E61.title": "Comes from the chapter of your path"
 	"task.48CB1E3D26619329.title": "My ants work for the ME network"
 	"task.4AEC34C5A00697F3.title": "Your own solar system"
+	"task.4BC63AF395891949.title": "My foundry runs on its own"
 	"task.4E07323619D89F83.title": "Comes from the chapter of your path"
 	"task.4EC565263323F829.title": "Your own solar system"
 	"task.5040FB407F124B93.title": "Tried it out"

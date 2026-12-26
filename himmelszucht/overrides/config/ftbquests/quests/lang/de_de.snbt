@@ -51,6 +51,10 @@
 		"Lass einen Berg wachsen und fang auf, was er ausspuckt"
 	]
 	"chapter.3D08428856EAD911.title": "Vulkanzucht"
+	"chapter.4363C8405D638021.chapter_subtitle": [
+		"Aus einem Roherz werden bis zu vier Barren, alles freiwillig"
+	]
+	"chapter.4363C8405D638021.title": "Metall unter Sternen"
 	"chapter.45D9AB7CE7393DF5.chapter_subtitle": [
 		"Fang dir den Himmel ab und misch ihn neu, alles freiwillig"
 	]
@@ -345,6 +349,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.08009B02316D2BF1.title": "Was ein gutes Lied ausmacht"
+	"quest.0820D9A4D52D2649.quest_desc": [
+		"Eine Rinne unter dem Hahn bringt das Metall zu mehreren Tischen auf einmal. Sie verzweigt sich von selbst."
+		"Das &bGießbecken&r gießt ganze Metallblöcke und braucht keine Form."
+	]
+	"quest.0820D9A4D52D2649.title": "Bergab"
 	"quest.086B9B12E4AAF6A7.quest_desc": [
 		"25 % mehr Erz pro Fang, und acht davon passen in den Kran."
 	]
@@ -829,6 +838,11 @@
 		"&6Wird erst grün nach:&r „Vibranium und Unobtainium“, „Quantenlegierung“ und „Sechs Farben in einem Stein“ (Kapitel 5: Der Weltenbaum)."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Teil 6: Sternenlegierung"
+	"quest.18FAC9F6AA16D777.quest_desc": [
+		"32 Barren Sternenstahl im Tiegel, dann auf &bAusbauen&r. Ab jetzt gibt jedes Roherz zwei Barren, mit Sternenlicht noch mehr."
+		"Auf dieser Stufe mischt der Tiegel auch &bNetherit&r aus vier Netheritplatten und vier Gold."
+	]
+	"quest.18FAC9F6AA16D777.title": "Noch heißer"
 	"quest.1919B9EEE8F943ED.quest_desc": [
 		"Klick mit einem Stapel Bruchstein auf den Sockel. Ab 64 Stück geht das Licht aus und das Loch an."
 		""
@@ -971,6 +985,10 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bAusprobiert&r."
 	]
 	"quest.1DD3D485C5EDF561.title": "Dampf oder Knall"
+	"quest.1DE8DE963228A9FB.quest_desc": [
+		"Setz Blasebälge außen an die Tiegelwand. Jeder macht den Tiegel 50 % schneller, und bis zu acht zählen."
+	]
+	"quest.1DE8DE963228A9FB.title": "Frische Luft"
 	"quest.1E34FB3B473BBA4F.quest_desc": [
 		"{image:himmelszucht:textures/bild/spiegel.png width:192 height:108 align:center}"
 		""
@@ -1204,6 +1222,10 @@
 		"Ein Fokus macht Zauber seines Elements stärker. Nimm Feuer zum Üben, die anderen drei gehen genauso."
 	]
 	"quest.269683DBEBB92E3F.title": "Vier Elemente"
+	"quest.2698B68A4D268889.quest_desc": [
+		"Schmelzglas ersetzt jeden Stein der Wand, und du siehst das Metall dahinter leuchten."
+	]
+	"quest.2698B68A4D268889.title": "Mit Aussicht"
 	"quest.26C55DD1EBF52ACF.quest_desc": [
 		"Am Amboss kommen Bücher auf Werkzeuge. Erfahrung in Flaschen bringt auch das Schwarze Loch."
 	]
@@ -1242,6 +1264,13 @@
 		"&bZeitriss-Mine:&r „Der Messingrahmen“. Bau den Messingrahmen."
 	]
 	"quest.270250E7774687AD.title": "Tiefer hinein"
+	"quest.271D64ADD5DAE185.quest_desc": [
+		"Acht Steinziegel um eine Kohle ergeben acht &bSchmelzziegel&r. Für den ganzen Anfang brauchst du rund 48 Stück."
+		"Diese Gießerei macht aus einem Roherz &b1,5 Barren&r, voll ausgebaut sogar vier. Strom braucht sie nicht."
+		""
+		"&6Wird erst grün nach:&r „Ein Eimer und eine Spitzhacke“ (Kapitel 1: Allein im Nichts)."
+	]
+	"quest.271D64ADD5DAE185.title": "Ziegel, die nicht schmelzen"
 	"quest.27481D83F2075805.quest_desc": [
 		"Eine Zone tiefer schwimmen der Kupferbuckel (Pflanzen), der Glutaal (Fleisch) und die Rotglocke (Stein)."
 		"Deine erste Kette reicht dafür schon. Kupfer und Gold trägt der &bKupferbuckel&r, Redstone die &bRotglocke&r."
@@ -1384,6 +1413,10 @@
 		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Stahl)."
 	]
 	"quest.2C2538C3A7E20313.title": "Sechs Kristalle, ein Lied"
+	"quest.2C4EBC799426DCE3.quest_desc": [
+		"Ein Netherit, zwei Kometengold und viel Sternenlicht ergeben einen einzigen Barren &bNovametall&r."
+	]
+	"quest.2C4EBC799426DCE3.title": "Supernova im Topf"
 	"quest.2CF6C7FFD0414605.quest_desc": [
 		"100.000 Masse, dann zündet sie. Komprimierter Bruchstein zählt vielfach."
 		""
@@ -1492,6 +1525,10 @@
 		"Eine Schublade fasst 32 Stapel einer Sorte. Rechtsklick legt hinein, Linksklick holt heraus."
 	]
 	"quest.301A7BCD032C50B5.title": "Eine Sorte, ein Fach"
+	"quest.301D221A2770E021.quest_desc": [
+		"Es brennt, es trifft auch die Monster daneben, und nachts schlägt es noch härter zu."
+	]
+	"quest.301D221A2770E021.title": "Ein Schwert für alles"
 	"quest.3034ECF71F80BFC9.quest_desc": [
 		"Achtzehn Arten, und jede davon ist einmal bei dir geschwommen."
 	]
@@ -1811,6 +1848,14 @@
 		"Jeder bessere Ofen entsteht aus dem vorigen. Mit einer &bAufwertung&r in der Hand geht das auch am stehenden Ofen: schleichen und anklicken."
 	]
 	"quest.3B825DFE24E4D2A3.title": "Gold heizt besser"
+	"quest.3BD6E170DFF01AFD.quest_desc": [
+		"Rohre dürfen an jeden Stein der Wand und bringen Erz und Brennstoff hinein."
+		"Stell unter das Gießrad eine Kiste oder eine &bME-Schnittstelle&r, dann landen die Barren direkt in deinem Lager."
+		""
+		"&6Wird erst grün nach:&r „Am laufenden Band“ und „Dein erstes ME-Netz“ (Kapitel 3: Die kleine Stadt)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Gießerei läuft allein&r."
+	]
+	"quest.3BD6E170DFF01AFD.title": "Erz hinein, Barren hinaus"
 	"quest.3BE53C61AD328A0B.quest_desc": [
 		"{image:himmelszucht:textures/bild/vulkan.png width:192 height:108 align:center}"
 		""
@@ -1862,6 +1907,11 @@
 		"Aus Splittern werden Ziegel, Glas, Wolken und Lichter in sechs Farben. Auf Wolken landest du weich."
 	]
 	"quest.3DCA4CD479CACB03.title": "Bauen mit Träumen"
+	"quest.3E34355268034ECB.quest_desc": [
+		"Mach an der Steinsäge aus einer Form eine &bSpitzhackenform&r und gieß Glutkupfer hinein."
+		"Was du damit abbaust, kommt schon geschmolzen heraus."
+	]
+	"quest.3E34355268034ECB.title": "Gleich geschmolzen"
 	"quest.3E3D8620645C5C5D.quest_desc": [
 		"Stell sie im Kreis um den Sockel, höchstens zehn Blöcke entfernt. Ein schwacher Strahl zeigt, dass eine Säule zählt."
 	]
@@ -1918,6 +1968,11 @@
 		"Die Werkkammer baut ein Rezept immer wieder, auf Wunsch nur bis zu einem Vorrat. Neben einer Schmelzkammer ist sie schneller."
 	]
 	"quest.409FD88A83D6D775.title": "Sechs Beine, tausend Handgriffe"
+	"quest.40B8A46BC234B671.quest_desc": [
+		"Zwei Eisen, ein Glutkupfer und etwas Sternenlicht ergeben zwei Barren &bSternenstahl&r. Schalte ihn im Menü unter &bMischen&r ein."
+		"Geht das Sternenlicht aus, stell &bErz veredeln&r auf aus. Dann bleibt alles für die Legierung."
+	]
+	"quest.40B8A46BC234B671.title": "Licht im Stahl"
 	"quest.40E6A361B15BD929.quest_desc": [
 		"&bSand&r 50 / 4, &bKies&r 4 / 40, &bTon&r 8 und fast kein Druck. Sand und Kies bleiben am Planeten hängen, bis du sie abbaust."
 		""
@@ -2048,6 +2103,17 @@
 		"Wild und Gold ergeben Smaragd, Ender und Smaragd ergeben Stern. Sternfrüchte reifen langsam, aber in ihnen stecken Nethersterne."
 	]
 	"quest.45F0ABD61DD4B341.title": "Smaragd und Stern"
+	"quest.460C4FB0F32C1515.quest_desc": [
+		"Setz den &bZapfhahn&r außen an die Tiegelwand und den &bGießtisch&r direkt darunter."
+		"Leere Formen baust du an der Werkbank, die &bBarrenform&r daraus an der &bSteinsäge&r. Leg sie auf den Tisch und klick auf den Hahn."
+		"Steht eine Kiste unter dem Tisch, fallen die Barren von selbst hinein. Formen nutzen sich nie ab."
+	]
+	"quest.460C4FB0F32C1515.title": "In Form gebracht"
+	"quest.4611F48FE749A0A1.quest_desc": [
+		"Setz das Gießrad unter einen Hahn und gib ihm mit Rechtsklick eine Form. Es gießt vier Teile pro Sekunde."
+		"Mit acht Barren Sternenstahl in der Hand angeklickt, wird es fünfmal so schnell. Danach kommen Kometengold und Novametall."
+	]
+	"quest.4611F48FE749A0A1.title": "Am laufenden Band"
 	"quest.46491A3D3ECE5F05.quest_desc": [
 		"Leere Rune, zwei Leder und eine Kiste. Bis zu fünf gleiche passen auf einen Platz."
 	]
@@ -2234,6 +2300,10 @@
 		"128 Weltkerne und 4.096 Himmelskristalle. Die Kristalle liefert nur die Himmelsinsel, Kerne presst du aus Splittern."
 	]
 	"quest.4CFA1C9CEAA0AC83.title": "Kern der fremden Inseln"
+	"quest.4D0C8C630EAC6D4B.quest_desc": [
+		"24 Barren Novametall, und der Tiegel schafft 256 Barren pro Sekunde. Aus jedem Roherz werden drei, mit Sternenlicht vier."
+	]
+	"quest.4D0C8C630EAC6D4B.title": "Heiß wie ein Stern"
 	"quest.4D154854AAE805BD.quest_desc": [
 		"Dein Rohstoff-Weg hat die zweite Stufe erreicht. Jetzt kommen Diamant, Osmium, Uran und Certusquarz dazu."
 		""
@@ -2371,6 +2441,12 @@
 		"&6Danach geht es weiter mit:&r „Was die Tiefe hergibt“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.506B9751BE48942F.title": "Kernstufe 4: Kristall"
+	"quest.50A02DED28B6FC5B.quest_desc": [
+		"Bau das &bTiegelherz&r aus fünf Schmelzziegeln, drei Eisenbarren und einem Ofen und stell es auf festen Boden."
+		"Klick es dann mit Schmelzziegeln in der Hand so lange an, bis der Tiegel dahinter fertig ist. Dafür brauchst du 23 Ziegel und etwas Platz."
+		"Oben muss er offen bleiben, sonst fallen später keine Sternschnuppen hinein."
+	]
+	"quest.50A02DED28B6FC5B.title": "Dicht!"
 	"quest.50C90253C3F1D8C3.quest_desc": [
 		"Wasser auf eine Lavaquelle. Dein Rohstoff-Weg bringt ihn ab der zweiten Stufe auch fertig."
 		"Nimm lieber nicht die Lava aus deiner Bruchstein-Maschine."
@@ -2547,6 +2623,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bIch sehe gut aus&r."
 	]
 	"quest.58501B30156664DF.title": "Schön statt schwer"
+	"quest.587D1D38BF56887D.quest_desc": [
+		"Der Ausbau kostet flüssiges Metall. Lass &b16 Barren Glutkupfer&r im Tiegel und klick im Menü auf &bAusbauen&r."
+		"Stufe 2 schmilzt viermal so schnell. Manche Metalle gehen erst auf höheren Stufen, sie haben im Menü einen roten Rand."
+	]
+	"quest.587D1D38BF56887D.title": "Heißer"
 	"quest.588B02E72C31A4CD.quest_desc": [
 		"Die Sonnenwiege braucht aus jedem Kapitel das Beste. Das hier bekommst du nur am Ende deines Rohstoff-Wegs."
 		""
@@ -2608,6 +2689,11 @@
 		"Setz je einen Knoten an die Kiste und an das Ziel. Verbinde beide mit dem Schraubenschlüssel."
 	]
 	"quest.5B2187B0F7394023.title": "Knoten im Netz"
+	"quest.5B32FD4B19410C2D.quest_desc": [
+		"Warte bis zur Nacht und bleib in der Nähe. In jeden Tiegel, der oben offen ist, fallen Sternschnuppen und werden zu &bSternenlicht&r."
+		"Damit gibt Erz ein Drittel mehr Metall, und du brauchst es für die besonderen Legierungen."
+	]
+	"quest.5B32FD4B19410C2D.title": "Vom Himmel gefallen"
 	"quest.5B81A1D984ABD4B3.quest_desc": [
 		"Eine dunkle Ecke, ein Schwert und ein Schild reichen. Mehr Kämpfe verlangt dieses Kapitel nicht."
 	]
@@ -3129,10 +3215,20 @@
 		"Ist er leer, lässt du ihn frei. Jeder Fang verliert Schuppen, die brauchst du für alles Weitere."
 	]
 	"quest.6E616D2C1A00AEE1.title": "Rückenernte"
+	"quest.6E96A1D9DCEF2759.quest_desc": [
+		"Drei Gold, ein Sternenstahl und doppelt so viel Sternenlicht wie eben. Heraus kommen zwei Barren Kometengold."
+		"Mehr Sternenlicht bringt ein größerer Tiegel: Innen darf er 5 mal 5 Blöcke groß sein."
+	]
+	"quest.6E96A1D9DCEF2759.title": "Gold mit Schweif"
 	"quest.6EA2E6501A02A3B3.quest_desc": [
 		"Ein Fass mit dieser Erweiterung vernichtet, was nicht mehr hineinpasst. Praktisch gegen Berge von Bruchstein."
 	]
 	"quest.6EA2E6501A02A3B3.title": "Weg damit"
+	"quest.6EBD395BEEC3089F.quest_desc": [
+		"Schmilz &bzwei Teile Kupfer&r und &bein Teil Eisen&r. Klick im Menü unter &bMischen&r auf Glutkupfer, dann mischt es sich von selbst."
+		"Bronze, Messing, Elektrum, Invar und Konstantan gehen genauso. Nur Stahl kommt weiter aus Mekanism."
+	]
+	"quest.6EBD395BEEC3089F.title": "Gut umrühren"
 	"quest.6EC2EF18718BC481.quest_desc": [
 		"Dritte Stufe, rund 25.000 FE pro Tick. In der nächsten Ausbaustufe steckt ein Winzgetriebe aus deiner Stadt."
 		""
@@ -3402,6 +3498,12 @@
 		"Acht Eisen um einen Ofen, und er schmilzt ein Viertel schneller. Kupfer geht auch, bringt aber weniger."
 	]
 	"quest.7BC4BAC34007DD0B.title": "Ein Ofen mit Rüstung"
+	"quest.7BCCBF7D99DCA42F.quest_desc": [
+		"Rechtsklick auf den Tiegel öffnet das Menü. Leg Roherz und Kohle hinein."
+		"Als Brennstoff geht alles, was im Ofen brennt, und Lava. Ein ganzer Erzblock zählt wie zwei Roherz."
+		"Fall nicht hinein, das Metall ist heiß."
+	]
+	"quest.7BCCBF7D99DCA42F.title": "Schön flüssig"
 	"quest.7BCDBACDE6A006A1.quest_desc": [
 		"Sie braucht etwa 40 Minuten. Was als Nächstes reift, wählst du im Menü, nimm zuerst das Herz."
 		"Essen wirkt für immer, auch nach dem Tod. Heb dir später eine zweite auf, die Sterne verlangen danach."
@@ -3439,6 +3541,10 @@
 		"Wer lange wach bleibt, träumt heftiger und bekommt mehr Splitter."
 	]
 	"quest.7C86D407BA2D8F93.title": "Was unten liegt"
+	"quest.7CCE95D97A7A5541.quest_desc": [
+		"48 Barren Kometengold im Tiegel, dann &bAusbauen&r. Er schmilzt jetzt 64 Barren pro Sekunde, mit acht Blasebälgen 320."
+	]
+	"quest.7CCE95D97A7A5541.title": "Weißglut"
 	"quest.7D08481504232F53.quest_desc": [
 		"Sie stecken in gefangenen Lavabomben und liegen danach im Schlotkern. Ohne sie wird der Berg nie größer."
 	]
@@ -3456,6 +3562,10 @@
 		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
 	]
 	"quest.7D4B7D51CB1D53BB.title": "Dampf in der Leitung"
+	"quest.7D79B8C01118BC4B.quest_desc": [
+		"Diese Spitzhacke gräbt drei mal drei Blöcke auf einmal, beim Schleichen nur einen."
+	]
+	"quest.7D79B8C01118BC4B.title": "Neun auf einen Schlag"
 	"quest.7D7C8A61DEA0446F.quest_desc": [
 		"Der Körper kommt vom ersten Elternteil, die Erze von &bbeiden&r. Bis zu drei Arten passen in einen Stammbaum."
 		"Ein großer Körper mit den Erzen, die dir fehlen: Das ist die Kunst."
@@ -3590,6 +3700,7 @@
 	"task.46647C53F03A7E61.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.48CB1E3D26619329.title": "Meine Ameisen arbeiten für das ME-Netz"
 	"task.4AEC34C5A00697F3.title": "Dein eigenes Sonnensystem"
+	"task.4BC63AF395891949.title": "Meine Gießerei läuft allein"
 	"task.4E07323619D89F83.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.4EC565263323F829.title": "Dein eigenes Sonnensystem"
 	"task.5040FB407F124B93.title": "Ausprobiert"

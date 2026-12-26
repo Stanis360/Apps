@@ -44,6 +44,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Wetter in Flaschen | freiwillig: Wetter fangen, mischen und freilassen, damit Felder und Maschinen schneller laufen | 22 |
 | Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
 | Träume hinter Glas | freiwillig: Fische züchten, die der ganzen Insel Boni geben | 17 |
+| Metall unter Sternen | freiwillig: Erz im Tiegel schmelzen, Barren gießen, Legierungen aus Sternenlicht mischen | 21 |
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
@@ -91,6 +92,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
 - **Lagerkrake**: Ein Fass mit Krake verbindet ab Kapitel 1 deine Kisten zu einem Lager mit Suche und bastelt jedes Werkbankrezept, das du ihr zeigst. Strom braucht sie nicht. Schmelzen und Maschinen bleiben Aufgabe von Öfen, Ameisen und AE2.
 - **Mischplanet**: Nach der ersten Supernova macht der Mischkristall den Mini-Planeten bunt. Er trägt dann von jedem Erz etwas, aber von jedem einzelnen weniger.
+- **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der kommt weiter aus Mekanism.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.

@@ -162,6 +162,13 @@ EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten
 EIGENE += [("ironjetpacks:strap ironjetpacks:basic_coil oak_planks redstone", "ironjetpacks:jetpack"),
            ("diamond netherrack netherite_scrap", "netherite_upgrade_smithing_template")]
 EIGENE += [("smooth_stone oak_log", "cobblegengalore:block_gen_stone")]  # 45_steingenerator.js
+# Sternengießerei: Schmelzen, Mischen und Gießen sind eigene Rezeptarten
+SG = "sternengiesserei:"
+EIGENE += [(f"{SG}crucible {SG}tap {SG}casting_table {SG}mold_ingot {zutat}", f"{SG}{metall}_ingot") for metall, zutat in dict(
+    ember_copper="copper_ingot iron_ingot", star_steel=f"iron_ingot {SG}ember_copper_ingot",
+    comet_gold=f"gold_ingot {SG}star_steel_ingot", nova=f"netherite_ingot {SG}comet_gold_ingot").items()]
+EIGENE += [(f"{SG}{metall}_ingot {SG}mold_{teil}", f"{SG}{metall}_{teil}") for metall in ("ember_copper", "star_steel", "comet_gold", "nova")
+           for teil in ("pickaxe", "axe", "shovel", "sword")]
 # 90_luftschloss.js: Baumaterial, das sonst fehlt
 EIGENE += [("cobblestone black_dye", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
 EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(

@@ -45,7 +45,12 @@
     "wetterwerkstatt:cannon",
     "traumaquarium:reef_heart",
     "ameisenstaat:nest",
-    "lagerkrake:kraken_barrel"
+    "lagerkrake:kraken_barrel",
+    "sternengiesserei:crucible",
+    "sternengiesserei:tap",
+    "sternengiesserei:channel",
+    "sternengiesserei:caster",
+    "sternengiesserei:casting_wheel"
   ],
   "entityWhitelist": [
     "botania:mana_burst",
