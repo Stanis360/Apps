@@ -171,6 +171,17 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
             case LIVER -> x = 1 + (working ? 0.05f : 0.015f) * Mth.sin(phase * 0.18f);
             case KIDNEY -> turn = working ? 4 * Mth.sin(phase * 0.4f) : 0;
             case MARROW -> turn = working ? phase * 3 % 360 : 0;
+            case LUNG -> {
+                // Ein tiefer Atemzug: breit und wieder schmal.
+                float air = Mth.sin(phase * (working ? 0.14f : 0.05f));
+                x = 1 + (working ? 0.12f : 0.05f) * air;
+                y = 1 + 0.04f * air;
+                bright = 0.55f + 0.35f * air;
+            }
+            case ACID -> {
+                y = 1 + 0.03f * Mth.sin(phase * 0.2f);
+                bright = working ? 0.75f + 0.25f * Mth.sin(phase * 0.45f) * Mth.sin(phase * 0.17f) : 0.4f;
+            }
             case NERVE -> bright = working ? (Mth.sin(phase * 0.7f) + Mth.sin(phase * 1.13f) > 0.6f ? 1 : 0.45f) : 0.2f;
         }
         float size = 1.85f + 0.07f * level;

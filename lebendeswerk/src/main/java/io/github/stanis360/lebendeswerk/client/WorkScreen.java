@@ -40,14 +40,14 @@ import org.jetbrains.annotations.Nullable;
 public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private static final int BODY_X = 8;
     private static final int BODY_Y = 18;
-    private static final int BODY_W = 222;
+    private static final int BODY_W = 234;
     private static final int BODY_H = 92;
     private static final int STOCK_X = 9;
     private static final int STOCK_Y = 116;
     private static final int STOCK_COLS = 9;
     private static final int STOCK_ROWS = 2;
     private static final int TANK_X = 176;
-    private static final int SIDE_X = 236;
+    private static final int SIDE_X = 248;
     private static final int SIDE_W = 132;
     private static final int BUTTON_Y = 208;
 
@@ -152,7 +152,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             Slot corner = menu.slots.get(WorkMath.chamber(f, 0, 0));
             int x = left + corner.x;
             int y = top + corner.y;
-            boolean there = WorkMath.open(stage, f, f == 2 ? 1 : 0, 0);
+            boolean there = WorkMath.open(stage, f, 1, 0);
             g.drawString(font, Component.translatable("gui.lebendeswerk.floor." + f), x - 2, y - 2 * p - 14, there ? TEXT : 0xFF5C6068, false);
             // Das Gesicht: in der Hütte sitzen die Augen unten, sonst im ersten Stock.
             if (f == 0) {
@@ -343,7 +343,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
                 Component.translatable("gui.lebendeswerk.usage", shorten(Math.round(state.usage()))).withStyle(ChatFormatting.GRAY)), null));
         List<Map.Entry<String, Integer>> juices = new ArrayList<>(state.juices().entrySet());
         juices.sort(Comparator.comparing((Map.Entry<String, Integer> e) -> e.getKey().contains(":")).thenComparing(e -> -e.getValue()));
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < 5; i++) {
             int tx = x + 11 + i * 11;
             panel(g, tx, y, 8, h, 0xFF1B1D21);
             if (i >= juices.size()) {
@@ -363,7 +363,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         if (tip.isEmpty()) {
             tip.add(Component.translatable("gui.lebendeswerk.no_juice"));
         }
-        buttons.add(new Button(x + 11, y, 43, h, tip, null));
+        buttons.add(new Button(x + 11, y, 54, h, tip, null));
     }
 
     // ---------------------------------------------------------------- Rechte Seite

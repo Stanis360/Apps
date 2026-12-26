@@ -275,7 +275,7 @@ public final class WorkGameTests {
                 }
             }
             helper.assertTrue(seen.contains(body.at(8, 1, body.plan().back)), "Hintertür, Größe " + stage);
-            helper.assertTrue(stage < 3 || seen.contains(body.at(18, 6, 8)), "Terrasse, Größe " + stage);
+            helper.assertTrue(stage < 3 || seen.contains(body.at(18, stage == 5 ? 11 : 6, 8)), "Terrasse, Größe " + stage);
         }
         helper.succeed();
     }
@@ -351,14 +351,89 @@ public final class WorkGameTests {
         // Acht Staub werden in manchen Maschinen wieder zu einem Erzblock. Darüber gäbe es unendlich viel.
         for (Ways.Program program : Ways.of(helper.getLevel()).programs(Organ.STOMACH)) {
             for (Way way : program.ways) {
-                if (way.id().endsWith("ore/alone") || way.id().endsWith("ore/washed") || way.id().endsWith("ore/pulp")) {
-                    int made = way.makes().isEmpty() ? way.juices().values().iterator().next() / 100 : way.makes().getFirst().getCount();
+                if (way.id().endsWith("ore/alone") || way.id().endsWith("ore/washed") || way.id().endsWith("ore/pulp") || way.id().endsWith("ore/acid")) {
+                    // Mit Chlor gewaschen wird aus 100 Erzbrei ein Viertel mehr.
+                    double made = way.makes().isEmpty() ? way.juices().values().iterator().next() / 100.0 * 1.25 : way.makes().getFirst().getCount();
                     boolean rich = way.id().contains("/redstone/") || way.id().contains("/lapis/");
                     helper.assertTrue(made < (rich ? 16 : 8), way.id() + " gibt " + made);
                 }
             }
         }
         helper.succeed();
+    }
+
+    /** Säuredrüse am Magen, Lunge an den Nieren: fünf Staub je Roherz. */
+    @GameTest(template = "lot", timeoutTicks = 900)
+    public static void acidAndChlorineGiveFive(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        nest.cheat(3, 2_000_000);
+        helper.getLevel().setBlockAndUpdate(chest(nest), Blocks.CHEST.defaultBlockState());
+        put(nest, 1, 1, Organ.HEART, 4);
+        put(nest, 0, 0, Organ.STOMACH, 2);
+        put(nest, 1, 0, Organ.ACID, 2);
+        put(nest, 2, 0, Organ.LUNG, 3);
+        put(nest, 2, 1, Organ.KIDNEY, 3);
+        put(nest, 2, 2, Organ.MARROW, 3);
+        put(nest, 0, 1, Organ.FAT, 1);
+        helper.runAfterDelay(2, () -> {
+            water(nest);
+            nest.metabolism.energy = 2_000_000;
+            equal(helper, 0, feed(nest, Items.GUNPOWDER, 4), "Abgelehntes Schwarzpulver");
+        });
+        helper.onEachTick(() -> water(nest));
+        // Erst wenn Säure und Chlor da sind, kommt das Erz.
+        helper.runAfterDelay(200, () -> {
+            helper.assertTrue(nest.metabolism.juice("acid") >= 1000, "Zu wenig Säure: " + nest.metabolism.juices);
+            helper.assertTrue(nest.metabolism.juice("chlorine") >= 1000, "Zu wenig Chlor: " + nest.metabolism.juices);
+            water(nest);
+            nest.metabolism.energy = 2_000_000;
+            feed(nest, Items.RAW_COPPER, 12);
+            feed(nest, Items.IRON_ORE, 2);
+        });
+        helper.succeedWhen(() -> {
+            equal(helper, 60, inChest(helper, dust(helper, "copper")), "Kupferstaub");
+            equal(helper, 15, inChest(helper, dust(helper, "iron")), "Eisenstaub");
+        });
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 300)
+    public static void excessGasEscapes(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 1);
+        put(nest, 0, 0, Organ.LUNG, 3);
+        nest.metabolism.pour("hydrogen", 100_000, false);
+        // Der volle Wasserstoff darf den Sauerstoff nicht aufhalten. Ist beides voll, ruht die Lunge.
+        helper.onEachTick(() -> water(nest));
+        helper.succeedWhen(() -> {
+            equal(helper, 4000, nest.metabolism.juice("oxygen"), "Sauerstoff");
+            equal(helper, 4000, nest.metabolism.juice("hydrogen"), "Wasserstoff");
+            equal(helper, Status.FULL.ordinal(), nest.metabolism.cell(at(0, 0)).status.ordinal(), "Lunge ruht");
+        });
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 300)
+    public static void copperRustsAndNetheriteLives(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 4);
+        put(nest, 0, 0, Organ.LUNG, 3);
+        put(nest, 2, 0, Organ.LIVER, 3);
+        put(nest, 2, 1, Organ.ACID, 1);
+        put(nest, 1, 1, Organ.MARROW, 3);
+        toggle(nest, 0, 0, Ways.OXIDIZE);
+        toggle(nest, 2, 0, "lebendeswerk:liver/living_netherite");
+        toggle(nest, 1, 1, "lebendeswerk:marrow/chitin");
+        for (String juice : new String[] {"oxygen", "hydrogen", "bile", "acid"}) {
+            nest.metabolism.pour(juice, 4000, false);
+        }
+        helper.runAfterDelay(3, () -> {
+            equal(helper, 0, feed(nest, Items.COPPER_BLOCK, 5) + feed(nest, Items.EXPOSED_CUT_COPPER_STAIRS, 3) + feed(nest, Items.BONE_MEAL, 4), "Abgelehnt");
+            equal(helper, 0, feed(nest, Content.LIVING.get(2).get(), 2) + feed(nest, Items.NETHERITE_INGOT, 2), "Abgelehnt für lebenden Netherit");
+        });
+        helper.succeedWhen(() -> {
+            equal(helper, 5, inChest(helper, Items.OXIDIZED_COPPER), "Oxidierte Blöcke");
+            equal(helper, 3, inChest(helper, Items.OXIDIZED_CUT_COPPER_STAIRS), "Oxidierte Treppen");
+            equal(helper, 2, inChest(helper, Content.LIVING.get(3).get()), "Lebender Netherit");
+        });
     }
 
     // ---------------------------------------------------------------- Mischen

@@ -191,7 +191,7 @@ public final class Plan {
         }
         if (side == Side.FRONT) {
             // Wo die Augen sitzen, bleibt die Wand zu.
-            return f == 1 ? c == 1 : c == 3 || stage > 1 && low && middle;
+            return f == 1 ? c % 2 == 1 : c == 3 || stage > 1 && low && middle;
         }
         return f == 0 ? low : middle;
     }
@@ -206,21 +206,22 @@ public final class Plan {
             return;
         }
         if (stage >= 3) {
-            // Der Anbau rechts trägt eine Terrasse.
+            // Der Anbau rechts trägt eine Terrasse, in der Residenz ein Stockwerk höher.
             int x = right + PITCH;
-            box(right + 1, PITCH, 0, x, PITCH, back, Look.BLACK);
-            box(x + 1, PITCH, -1, x + 1, PITCH, back + 1, Look.BLACK);
-            box(right + 1, PITCH, -1, x, PITCH, -1, Look.BLACK);
-            box(right + 1, PITCH, back + 1, x, PITCH, back + 1, Look.BLACK);
-            lamps(3 * PITCH, PITCH, back);
-            fence(right + 1, PITCH + 1, 0, x, back, false);
-            clear(right, PITCH + 1, 7, right, PITCH + 3, 8);
+            int y = stage == 5 ? 2 * PITCH : PITCH;
+            box(right + 1, y, 0, x, y, back, Look.BLACK);
+            box(x + 1, y, -1, x + 1, y, back + 1, Look.BLACK);
+            box(right + 1, y, -1, x, y, -1, Look.BLACK);
+            box(right + 1, y, back + 1, x, y, back + 1, Look.BLACK);
+            lamps(right, y, back);
+            fence(right + 1, y + 1, 0, x, back, false);
+            clear(right, y + 1, 7, right, y + 3, 8);
         }
         if (stage == 3) {
             // Hinten auf dem Erdgeschoss liegt ein Garten.
             garden(0, PITCH + 1, 2 * PITCH + 1, right, back);
         }
-        int depth = stage == 4 ? back : 2 * PITCH;
+        int depth = stage >= 4 ? back : 2 * PITCH;
         // Der weiße Rahmen um das Gesicht
         for (int d = -2; d < 0; d++) {
             box(-1, PITCH, d, right + 1, PITCH, d, Look.WHITE);
@@ -231,6 +232,11 @@ public final class Plan {
         if (stage < 4) {
             rim(0, 2 * PITCH, 0, right + 1, depth + 1, 0, right, 0, depth);
             garden(0, 2 * PITCH + 1, 0, right, depth);
+            return;
+        }
+        if (stage == 5) {
+            rim(0, 3 * PITCH, -1, right + 1, back + 1, 0, right, 0, back);
+            garden(0, 3 * PITCH + 1, 0, right, back);
             return;
         }
         fence(0, 2 * PITCH + 1, -2, right, PITCH - 1, true);
@@ -276,9 +282,9 @@ public final class Plan {
         }
     }
 
-    /** Links neben dem Haus: eine Treppe nach hinten hinauf, in der Villa eine zweite wieder nach vorn. */
+    /** Links neben dem Haus: eine Treppe nach hinten hinauf, ab der Villa eine zweite wieder nach vorn. */
     private void tower() {
-        int top = (stage == 4 ? 3 : 2) * PITCH;
+        int top = (stage >= 4 ? 3 : 2) * PITCH;
         int depth = 2 * PITCH;
         box(-5, 0, 0, -1, 0, depth, Look.STONE);
         clear(-4, 1, 1, -1, top - 1, depth - 1);
@@ -293,7 +299,7 @@ public final class Plan {
         for (int i = 0; i < PITCH; i++) {
             for (int k = 0; k < 2; k++) {
                 step(-4 + k, 1 + i, 3 + i, Side.BACK, false);
-                if (stage == 4) {
+                if (stage >= 4) {
                     step(-2 + k, PITCH + 1 + i, 7 - i, Side.FRONT, false);
                 }
             }
@@ -302,10 +308,12 @@ public final class Plan {
         put(-1, PITCH, 9, Look.LAMP);
         clear(0, 1, 1, 0, 3, 2);
         clear(0, PITCH + 1, 8, 0, PITCH + 3, 9);
-        if (stage == 4) {
-            // Neben der Terrasse bekommt der Turm eine eigene Wand mit Tür.
-            box(0, 2 * PITCH + 1, 0, 0, top - 1, PITCH - 1, Look.DARK);
-            box(0, top, 0, 0, top, PITCH - 1, Look.BLACK);
+        if (stage >= 4) {
+            if (stage == 4) {
+                // Neben der Terrasse bekommt der Turm eine eigene Wand mit Tür.
+                box(0, 2 * PITCH + 1, 0, 0, top - 1, PITCH - 1, Look.DARK);
+                box(0, top, 0, 0, top, PITCH - 1, Look.BLACK);
+            }
             clear(0, 2 * PITCH + 1, 1, 0, 2 * PITCH + 3, 2);
             box(-4, 2 * PITCH, 1, -1, 2 * PITCH, 2, Look.FLOOR);
             put(-4, 2 * PITCH, 1, Look.LAMP);

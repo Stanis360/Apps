@@ -2,6 +2,7 @@
   "values": [
     "#c:ingots/living_iron",
     "#c:ingots/living_steel",
-    "#c:ingots/living_diamond"
+    "#c:ingots/living_diamond",
+    "#c:ingots/living_netherite"
   ]
 }

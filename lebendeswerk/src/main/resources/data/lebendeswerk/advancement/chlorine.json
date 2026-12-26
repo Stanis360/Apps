@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:breath",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:lung"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.chlorine"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.chlorine.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

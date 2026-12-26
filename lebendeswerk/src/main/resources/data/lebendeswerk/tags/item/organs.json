@@ -8,6 +8,8 @@
     "lebendeswerk:kidney",
     "lebendeswerk:marrow",
     "lebendeswerk:fat",
-    "lebendeswerk:nerve"
+    "lebendeswerk:nerve",
+    "lebendeswerk:lung",
+    "lebendeswerk:acid"
   ]
 }

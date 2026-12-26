@@ -16,13 +16,13 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class WorkMenu extends AbstractContainerMenu {
-    public static final int WIDTH = 376;
+    public static final int WIDTH = 388;
     public static final int HEIGHT = 240;
     /** Links unten im Grundriss des Erdgeschosses. Die anderen Stockwerke liegen rechts daneben. */
     public static final int CHAMBER_X = 13;
     public static final int CHAMBER_Y = 77;
     public static final int PITCH = 20;
-    private static final int[] FLOOR_X = {0, 88, 156};
+    private static final int[] FLOOR_X = {0, 84, 168};
     public static final int INVENTORY_X = 9;
     public static final int INVENTORY_Y = 158;
 

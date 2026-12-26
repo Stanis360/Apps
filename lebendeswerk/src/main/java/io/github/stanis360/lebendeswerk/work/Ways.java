@@ -29,6 +29,8 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.WeatheringCopper;
 import org.jetbrains.annotations.Nullable;
 
 /** Alles, was die Organe können, aus Datenpaketen, Tags und Ofenrezepten zusammengesucht. */
@@ -39,6 +41,7 @@ public final class Ways {
     public static final String SMELT = "smelt";
     public static final String WASH = "wash";
     public static final String CRYSTAL = "crystal";
+    public static final String OXIDIZE = "oxidize";
 
     /** Ein Schalter im Menü mit allen Wegen dahinter, sortiert vom besten zum einfachsten. */
     public static final class Program {
@@ -70,6 +73,7 @@ public final class Ways {
         List<Way> all = new ArrayList<>();
         Set<Item> ores = new HashSet<>();
         materials(all, ores);
+        oxidize(all);
         for (RecipeHolder<OrganRecipe> holder : recipes.getAllRecipesFor(Content.ORGAN_RECIPE.get())) {
             Way way = holder.value().way(holder.id().toString());
             if (way != null) {
@@ -230,6 +234,11 @@ public final class Ways {
             digest(all, name, "raw_block", blocks, 1, 13, 18, 2700, 9, product);
             all.add(new Way("wash/" + name, Organ.KIDNEY, WASH, true, Set.of(), 0, List.of(), map(Juices.PULP + name, 100, Juices.WATER, 100), List.of(),
                     Map.of(Juices.ESSENCE + name, 100), 1 / 3.0));
+            // Neben der Lunge löst Chlor auch den Rest: ein Viertel mehr.
+            Map<String, Integer> chlorinated = map(Juices.PULP + name, 100, Juices.WATER, 100);
+            chlorinated.put(Juices.CHLORINE, 20);
+            all.add(new Way("wash/" + name + "/chlorine", Organ.KIDNEY, WASH, true, Set.of(Organ.LUNG), 1, List.of(), chlorinated, List.of(),
+                    Map.of(Juices.ESSENCE + name, 125), 1 / 3.0));
             all.add(new Way("crystal/" + name, Organ.MARROW, CRYSTAL, true, Set.of(), 0, List.of(), Map.of(Juices.ESSENCE + name, 100), List.of(new ItemStack(product)), Map.of(), 1 / 3.0));
         }
         for (String name : dusts) {
@@ -250,7 +259,7 @@ public final class Ways {
         }
     }
 
-    /** Die drei Wege vom Erz: Magen allein, mit Niere daneben, mit Gallenblase daneben. */
+    /** Die Wege vom Erz: Magen allein, mit Nieren, Gallenblase oder Säuredrüse daneben. */
     private static void digest(List<Way> all, String name, String kind, List<Item> from, int count, int alone, int washed, int pulp, double work, Item product) {
         if (from.isEmpty()) {
             return;
@@ -261,6 +270,23 @@ public final class Ways {
                 List.of(new ItemStack(product, washed)), Map.of(), work));
         all.add(new Way(id + "pulp", Organ.STOMACH, ORE, true, Set.of(Organ.GALL), 2, List.of(need(from, 1)), Map.of(Juices.BILE, (int) (50 * work)), List.of(),
                 Map.of(Juices.PULP + name, pulp), work));
+        all.add(new Way(id + "acid", Organ.STOMACH, ORE, true, Set.of(Organ.ACID), 3, List.of(need(from, 1)), Map.of(Juices.ACID, (int) (50 * work)), List.of(),
+                Map.of(Juices.PULP + name, pulp / 3 * 4), work));
+    }
+
+    /** Kupferblöcke rosten in Sauerstoff sofort ganz durch. */
+    private static void oxidize(List<Way> all) {
+        Map<Block, List<Item>> from = new LinkedHashMap<>();
+        Map<Block, Block> next = WeatheringCopper.NEXT_BY_BLOCK.get();
+        for (Block block : next.keySet()) {
+            Block last = block;
+            while (next.containsKey(last)) {
+                last = next.get(last);
+            }
+            from.computeIfAbsent(last, k -> new ArrayList<>()).add(block.asItem());
+        }
+        from.forEach((last, items) -> all.add(new Way("oxidize/" + BuiltInRegistries.BLOCK.getKey(last).getPath(), Organ.LUNG, OXIDIZE, false, Set.of(), 0,
+                List.of(need(items, 1)), Map.of(Juices.OXYGEN, 20), List.of(new ItemStack(last)), Map.of(), 0.5)));
     }
 
     private static Map<String, Integer> map(String a, int x, String b, int y) {

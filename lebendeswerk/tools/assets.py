@@ -85,6 +85,7 @@ ORGANS = {
     'heart': ('#c03028', '#6e1420', '#f07a5a'), 'stomach': ('#d98a7a', '#8e4a48', '#f8c0a8'), 'ember': ('#6a4038', '#33201f', '#a86a4a'),
     'gall': ('#5c9a32', '#2f5a1e', '#a8dc62'), 'liver': ('#8a3a30', '#4c1c1c', '#c0705a'), 'kidney': ('#3f78b8', '#1f3f70', '#86bdf0'),
     'marrow': ('#e6d9bc', '#a08c68', '#fffaea'), 'fat': ('#e8c25a', '#a87a28', '#fff0a8'), 'nerve': ('#7a4ab0', '#40246a', '#bc92f0'),
+    'lung': ('#c98a9c', '#7c4a62', '#f2c4d0'), 'acid': ('#b0a02c', '#5c5414', '#ece070'),
 }
 for name, (mid, dark, light) in ORGANS.items():
     t = solid(mid) * grain(.1)
@@ -173,6 +174,14 @@ organ('nerve', [cube((5.4, 5.4, 5.4), (10.6, 10.6, 10.6), 'nerve'), cube((7, 1, 
                 *[cube(a, b, 'nerve', rotation=([8, 8, 8], 'z', w)) for w in (-22.5, 22.5) for a, b in (((1.6, 7.3, 7.3), (5.4, 8.7, 8.7)), ((10.6, 7.3, 7.3), (14.4, 8.7, 8.7)))]],
       [*pair((6.4, 6.4, 10.4), (9.6, 9.6, 11), 'glow'), cube((6.8, 13.8, 6.8), (9.2, 15.2, 9.2), 'glow'),
        *[cube(a, b, 'glow', rotation=([8, 8, 8], 'z', w)) for w in (-22.5, 22.5) for a, b in (((.6, 7, 7), (2.4, 9, 9)), ((13.6, 7, 7), (15.4, 9, 9)))]])
+
+organ('lung', [c for x0, x1, tip in ((2, 6.8, 3.4), (9.2, 14, 9.2)) for c in (cube((x0, 2.6, 4.4), (x1, 8, 11.6), 'lung'), cube((x0 + .5, 8, 5), (x1 - .3, 11, 11), 'lung'), cube((tip, 11, 6), (tip + 3.4, 12.6, 10), 'lung'))]
+      + [cube((7.2, 8, 7.2), (8.8, 15, 8.8), 'brass'), cube((5.6, 8.6, 7.3), (10.4, 10, 8.7), 'brass'), *[cube((6.8, y, 6.8), (9.2, y + .8, 9.2), 'brass') for y in (11, 12.6, 14.2)]],
+      [c for x, w in ((2.9, 3), (10.1, 3)) for y in (3.6, 5.4, 7.2) for c in pair((x, y, 11.4), (x + w, y + .7, 11.9), 'glow')])
+organ('acid', [cube((4, 3, 4), (12, 9.4, 12), 'acid'), cube((5, 2, 5), (11, 3, 11), 'acid'), cube((5.2, 9.4, 5.2), (10.8, 11.4, 10.8), 'acid'), cube((6.6, 11.4, 6.6), (9.4, 14.6, 9.4), 'bone'),
+               *[cube((x, 5, z), (x + 2, 7, z + 2), 'bone') for x, z in ((2.4, 7), (11.6, 7))], *pair((7, 5, 11.6), (9, 7, 13.4), 'bone')],
+      [c for x, y, s in ((4.8, 6.6, 1.6), (9.6, 7, 1.4), (5.4, 3.8, 1.2), (9.2, 4, 1.8)) for c in pair((x, y, 11.8), (x + s, y + s, 12.4), 'glow')]
+      + [cube((3.6, 6, 5), (4.2, 8, 7), 'glow'), cube((11.8, 4, 9), (12.4, 6, 11), 'glow'), cube((7, 14.4, 7), (9, 15, 9), 'glow')])
 
 # ------------------------------------------------------------------ Haus: Wände, Glas, Stufen, Grundstein
 
@@ -315,8 +324,20 @@ for dx, dy in ((-5, -4), (5, -5), (-5, 5), (5, 4), (0, -6), (1, 6)):
         nerve |= box(round(7.5 + dx * k / 9), round(7.5 + dy * k / 9), round(7.5 + dx * k / 9), round(7.5 + dy * k / 9))
 icon('nerve', dots(tinted('nerve', nerve, '#1e0e38'), '#fff0ff', (7, 7), (8, 7), (7, 8), (2, 3), (3, 4), (12, 2), (13, 3), (2, 13), (3, 12), (12, 12), (7, 1), (8, 14)))
 
+lung = ball(4, 9, 3.2, 5) | ball(11, 9, 3.2, 5)
+icon('lung', dots(layered(tinted('lung', lung, '#3a1c2a'), shade(box(7, 1, 8, 7) | box(5, 7, 10, 7), *BRASS)), '#dff4ff', (3, 7), (3, 9), (3, 11), (12, 7), (12, 9), (12, 11), (4, 8), (11, 8)))
+acid = ball(7.5, 9.6, 5, 4.6) | ball(7.5, 5, 2, 2.6)
+icon('acid', dots(layered(shade(box(7, 1, 8, 4), *BRASS), tinted('acid', acid, '#2c2808')), '#fbff8a', (5, 8), (5, 9), (6, 8), (9, 11), (10, 11), (9, 10), (6, 12), (10, 7)))
+chitin = ball(7.5, 8, 5.4, 5.8) & (Y > 2)
+t = shade(chitin, '#1c1430', '#4a3a6a', '#7a68a0', '#c4b6e6')
+for y in (6, 9, 12):
+    t[chitin & (Y == y)] = (*rgb('#3a2c58'), 255)
+    t[chitin & (Y == y + 1)] = (*rgb('#a898cc'), 255)
+icon('chitin', t)
+
 LIVING = {'living_iron': ('#3c2a28', '#8a7a78', '#c8bcb8', '#f4ecea', '#ff6a4a'), 'living_steel': ('#10151f', '#39445a', '#64738f', '#a8b8d4', '#ff9a30'),
-          'living_diamond': ('#0c3a48', '#2a98a8', '#5ce0dc', '#d0fff8', '#ff5a8a')}
+          'living_diamond': ('#0c3a48', '#2a98a8', '#5ce0dc', '#d0fff8', '#ff5a8a'),
+          'living_netherite': ('#120e10', '#3a3236', '#5c5054', '#94848a', '#c8f03a')}
 for name, (outline, dark, mid, light, blood) in LIVING.items():
     ingot = np.zeros((16, 16), bool)
     for y in range(5, 12):
@@ -357,6 +378,9 @@ shaped('fat', ['CRC', 'RGR', 'CRC'], C=COPPER, R=RED, G='#c:storage_blocks/gold'
 shaped('kidney', ['LSL', 'SBS', 'LSL'], L=LIVE, S='#c:gems/lapis', B='bucket')
 shaped('marrow', ['LSL', 'SBS', 'LSL'], L=LIVE, S='#c:gems/quartz', B='bone_block')
 shaped('nerve', ['LSL', 'SBS', 'LSL'], L=LIVE, S=GOLD, B='#c:storage_blocks/redstone')
+LIVE_STEEL = f'{MOD}:living_steel'
+shaped('lung', ['LSL', 'SBS', 'LSL'], L=LIVE_STEEL, S='#c:glass_panes', B='#c:leathers')
+shaped('acid', ['LSL', 'SBS', 'LSL'], L=LIVE_STEEL, S=f'#{MOD}:sulfur', B='glass_bottle')
 
 
 def work(name, organ, near=(), items=(), drinks=None, makes=(), juices=None, amount=1.0, program=None, auto=False):
@@ -379,6 +403,15 @@ work('living_steel', 'liver', near=['ember'], items=[LIVE, ('#minecraft:coals', 
 work('living_diamond', 'liver', near=['kidney'], items=[f'{MOD}:living_steel', '#c:gems/diamond'], drinks={'essence:gold': 300}, makes=[f'{MOD}:living_diamond'], amount=4)
 work('steel', 'liver', near=['ember'], items=[IRON, '#minecraft:coals'], makes=['#c:ingots/steel'])
 work('obsidian', 'liver', items=[(['cobblestone', 'cobbled_deepslate'], 4)], drinks={'water': 500}, makes=['obsidian'], amount=2)
+# Gase und Chemie: Die Lunge trennt, die Säuredrüse verbindet.
+work('breath', 'lung', drinks={'water': 100}, juices={'oxygen': 50, 'hydrogen': 100}, program='breath', auto=True)
+work('chlorine', 'lung', drinks={'brine': 100}, juices={'chlorine': 50, 'hydrogen': 50}, program='chlorine', auto=True)
+work('brine', 'kidney', near=['lung'], drinks={'water': 200}, juices={'brine': 50}, program='brine', auto=True, amount=.5)
+work('acid', 'acid', items=[f'#{MOD}:sulfur'], drinks={'oxygen': 100, 'water': 100}, juices={'acid': 500}, program='acid', auto=True)
+work('chitin', 'marrow', items=['bone_meal'], drinks={'bile': 100, 'hydrogen': 100}, makes=[(f'{MOD}:chitin', 2)])
+work('living_netherite', 'liver', near=['acid'], items=[f'{MOD}:living_diamond', '#c:ingots/netherite', (f'{MOD}:chitin', 4)], drinks={'acid': 500}, makes=[f'{MOD}:living_netherite'], amount=8)
+work('bronze', 'liver', near=['ember'], items=[('#c:ingots/copper', 3), '#c:ingots/tin'], makes=[('#c:ingots/bronze', 4)], amount=2)
+work('enchanted_apple', 'liver', near=['acid'], items=['golden_apple', ('gold_block', 8), (f'{MOD}:living_diamond', 2)], drinks={'hydrogen': 1000}, makes=['enchanted_golden_apple'], amount=16)
 GRIND = {'gravel': ('cobblestone', 1), 'sand': ('gravel', 1), 'cobblestone': ('stone', 1), 'bone_meal': ('bone', 6), 'blaze_powder': ('#c:rods/blaze', 4), 'glowstone_dust': ('glowstone', 4),
          'quartz': ('quartz_block', 4), 'amethyst_shard': ('amethyst_block', 4), 'string': ('#minecraft:wool', 4), 'sugar': ('sugar_cane', 2), 'red_sand': ('red_sandstone', 4),
          'clay_ball': ('clay', 4), 'cobbled_deepslate': ('deepslate', 1)}
@@ -403,6 +436,8 @@ def tag(path, *values, namespace=MOD):
 tag('item/greens', '#minecraft:saplings', '#minecraft:leaves', '#minecraft:flowers', '#c:crops', '#c:seeds', '#c:mushrooms', 'minecraft:kelp', 'minecraft:cactus', 'minecraft:sugar_cane',
     'minecraft:bamboo', 'minecraft:vine', 'minecraft:moss_block', 'minecraft:short_grass', 'minecraft:fern', 'minecraft:lily_pad', 'minecraft:melon_slice', 'minecraft:pumpkin', 'minecraft:seagrass',
     'minecraft:apple', 'minecraft:sweet_berries', 'minecraft:glow_berries')
+tag('item/sulfur', 'minecraft:gunpowder', '?#c:dusts/sulfur')
+tag('item/plates/chitin', f'{MOD}:chitin', namespace='c')
 for name in ('iron', 'copper', 'gold'):
     tag(f'item/dusts/{name}', f'{MOD}:{name}_dust', namespace='c')
 tag('item/dusts', *[f'#c:dusts/{n}' for n in ('iron', 'copper', 'gold')], namespace='c')
@@ -421,7 +456,9 @@ for name in ('wither_immune', 'dragon_immune'):
 TREE = [('root', None, 'nest', 'task'), ('eats', 'root', 'stomach', 'task'), ('digest', 'eats', 'iron_dust', 'task'), ('ingot', 'digest', 'ember', 'task'), ('washed', 'digest', 'kidney', 'task'),
         ('bile', 'eats', 'gall', 'task'), ('crystal', 'bile', 'marrow', 'goal'), ('living_iron', 'bile', 'living_iron', 'task'), ('living_steel', 'living_iron', 'living_steel', 'goal'),
         ('living_diamond', 'living_steel', 'living_diamond', 'challenge'), ('steel', 'living_iron', 'liver', 'task'), ('stage_2', 'living_iron', 'nest', 'task'), ('stage_3', 'stage_2', 'nest', 'goal'),
-        ('stage_4', 'stage_3', 'nest', 'challenge'), ('organ_2', 'living_iron', 'nerve', 'task'), ('organ_3', 'organ_2', 'nerve', 'goal'), ('organ_4', 'organ_3', 'nerve', 'challenge'), ('pet', 'root', 'heart', 'task')]
+        ('stage_4', 'stage_3', 'nest', 'challenge'), ('organ_2', 'living_iron', 'nerve', 'task'), ('organ_3', 'organ_2', 'nerve', 'goal'), ('organ_4', 'organ_3', 'nerve', 'challenge'), ('pet', 'root', 'heart', 'task'),
+        ('breath', 'living_steel', 'lung', 'task'), ('acid', 'breath', 'acid', 'task'), ('acid_ore', 'acid', 'stomach', 'goal'), ('chlorine', 'breath', 'lung', 'task'), ('pure_ore', 'chlorine', 'kidney', 'challenge'),
+        ('chitin', 'breath', 'chitin', 'task'), ('living_netherite', 'living_diamond', 'living_netherite', 'challenge'), ('stage_5', 'stage_4', 'nest', 'challenge'), ('organ_5', 'organ_4', 'nerve', 'challenge')]
 for name, parent, symbol, frame in TREE:
     key = f'advancement.{MOD}.{name}'
     display = {'icon': {'id': f'{MOD}:{symbol}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}

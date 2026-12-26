@@ -19,7 +19,7 @@ class WorkMathTest {
         }
         assertFalse(WorkMath.open(1, 3));
         assertFalse(WorkMath.open(4, -1));
-        assertEquals(List.of(6, 12, 18, 27), IntStream.rangeClosed(1, 4).mapToObj(WorkMath::rooms).toList());
+        assertEquals(List.of(6, 12, 18, 27, 33), IntStream.rangeClosed(1, 5).mapToObj(WorkMath::rooms).toList());
     }
 
     @Test

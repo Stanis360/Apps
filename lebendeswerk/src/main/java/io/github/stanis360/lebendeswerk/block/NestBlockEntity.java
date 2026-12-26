@@ -313,6 +313,12 @@ public final class NestBlockEntity extends BlockEntity {
             give();
         }
         if (time % 10 == 0) {
+            if (metabolism.vented && level instanceof ServerLevel server) {
+                // Überschüssiges Gas pustet das Haus durch das Dach.
+                metabolism.vented = false;
+                Vec3 roof = body().at(12, body().plan().max.y() + 1, body().plan().back - 3).getBottomCenter();
+                server.sendParticles(ParticleTypes.CLOUD, roof.x, roof.y, roof.z, 4, 0.2, 0.1, 0.2, 0.03);
+            }
             eat();
             drink();
             active = 0;
@@ -429,7 +435,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     private void done(Way way) {
         String name = way.id().contains("lebendeswerk:") ? way.id().substring(way.id().lastIndexOf('/') + 1)
-                : way.id().endsWith("/alone") ? "digest" : way.id().endsWith("/washed") ? "washed" : way.program().equals(Ways.CRYSTAL) ? "crystal"
+                : way.id().endsWith("/alone") ? "digest" : way.id().endsWith("/washed") ? "washed" : way.id().endsWith("/acid") ? "acid_ore" : way.id().endsWith("/chlorine") ? "pure_ore" : way.program().equals(Ways.CRYSTAL) ? "crystal"
                 : way.program().equals(Ways.INGOTS) ? "ingot" : null;
         if (name != null && awarded.add(name)) {
             award(name);

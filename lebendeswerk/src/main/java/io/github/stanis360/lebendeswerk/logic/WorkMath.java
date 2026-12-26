@@ -2,8 +2,8 @@ package io.github.stanis360.lebendeswerk.logic;
 
 /** Alle Zahlen an einer Stelle. Kennt nichts von Minecraft. */
 public final class WorkMath {
-    public static final int MAX_STAGE = 4;
-    public static final int MAX_LEVEL = 4;
+    public static final int MAX_STAGE = 5;
+    public static final int MAX_LEVEL = 5;
     /** Raster der Räume: Stockwerke, Reihen von vorn nach hinten, Spalten von links nach rechts. Ein Raum behält beim Wachsen seinen Platz. */
     public static final int FLOORS = 3;
     public static final int ROWS = 3;
@@ -16,8 +16,8 @@ public final class WorkMath {
     public static final int RESERVE = 64;
     public static final int JUICE_RESERVE = 1000;
 
-    private static final int[] GROW = {32, 48, 64};
-    private static final int[] UPGRADE = {4, 8, 16};
+    private static final int[] GROW = {32, 48, 64, 32};
+    private static final int[] UPGRADE = {4, 8, 16, 8};
 
     private WorkMath() {}
 
@@ -38,15 +38,15 @@ public final class WorkMath {
         return (floor * ROWS + row) * COLUMNS + column;
     }
 
-    /** Hütte: ein Stockwerk. Haus: ein zweites darauf. Großes Haus: unten breiter und tiefer. Villa: oben alles und ein drittes hinten. */
+    /** Hütte: ein Stockwerk. Haus: ein zweites darauf. Großes Haus: unten breiter und tiefer. Villa: oben alles und ein drittes hinten. Residenz: der Anbau wächst mit, oben ist alles voll. */
     public static boolean open(int stage, int floor, int row, int column) {
         if (floor < 0 || row < 0 || column < 0 || floor >= FLOORS || row >= ROWS || column >= COLUMNS) {
             return false;
         }
         return switch (floor) {
             case 0 -> stage >= 3 || row < 2 && column < 3;
-            case 1 -> column < 3 && (stage >= 4 || stage >= 2 && row < 2);
-            default -> stage >= 4 && column < 3 && row >= 1;
+            case 1 -> stage >= 5 || column < 3 && (stage >= 4 || stage >= 2 && row < 2);
+            default -> stage >= 4 && column < 3 && (stage >= 5 || row >= 1);
         };
     }
 

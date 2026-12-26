@@ -1,0 +1,16 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "kidney",
+  "program": "brine",
+  "auto": true,
+  "near": [
+    "lung"
+  ],
+  "drinks": {
+    "water": 200
+  },
+  "juices": {
+    "brine": 50
+  },
+  "work": 0.5
+}

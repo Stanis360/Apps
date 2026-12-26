@@ -67,6 +67,8 @@ public final class Metabolism {
     private final Map<Item, Boolean> accepted = new IdentityHashMap<>();
     private final Set<String> reserved = new HashSet<>();
     private double fat;
+    /** Ob seit dem letzten Nachsehen Gas entwichen ist. */
+    public boolean vented;
 
     public int itemCap() {
         return WorkMath.itemCap(fat);
@@ -348,14 +350,16 @@ public final class Metabolism {
             }
             n = Math.min(n, space);
         }
+        // Entstehen zwei Säfte auf einmal, reicht Platz für einen. Der Rest des anderen entweicht, sonst stünde alles still.
+        int most = way.juices().isEmpty() ? n : 0;
         for (Map.Entry<String, Integer> made : way.juices().entrySet()) {
-            int space = (juiceCap() - juice(made.getKey())) / made.getValue();
-            if (space == 0) {
-                blocked(cell, Status.FULL, Juices.name(made.getKey()));
-                return 0;
-            }
-            n = Math.min(n, space);
+            most = Math.max(most, (juiceCap() - juice(made.getKey())) / made.getValue());
         }
+        if (most == 0) {
+            blocked(cell, Status.FULL, Juices.name(way.juices().keySet().iterator().next()));
+            return 0;
+        }
+        n = Math.min(n, most);
         double cost = cost(way);
         if (cost > 0) {
             n = (int) Math.min(n, energy / cost);
@@ -380,7 +384,10 @@ public final class Metabolism {
         for (ItemStack made : way.makes()) {
             stock.add(made, made.getCount() * n, true);
         }
-        way.juices().forEach((juice, amount) -> juices.merge(juice, amount * n, Integer::sum));
+        way.juices().forEach((juice, amount) -> {
+            int kept = pour(juice, amount * n, false);
+            vented |= kept < amount * n;
+        });
         stock.version++;
         if (listener != null) {
             listener.accept(way);

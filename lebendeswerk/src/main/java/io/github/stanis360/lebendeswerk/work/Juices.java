@@ -4,7 +4,7 @@ import io.github.stanis360.lebendeswerk.logic.Material;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 
-/** Säfte gibt es nur im Körper. Der Schlüssel ist ein Name oder ein Name mit Stoff, etwa {@code pulp:iron}. */
+/** Säfte und Gase gibt es nur im Haus. Der Schlüssel ist ein Name oder ein Name mit Stoff, etwa {@code pulp:iron}. */
 public final class Juices {
     public static final String WATER = "water";
     public static final String BILE = "bile";
@@ -12,6 +12,12 @@ public final class Juices {
     public static final String PULP = "pulp:";
     /** Von der Niere gereinigt. */
     public static final String ESSENCE = "essence:";
+
+    public static final String OXYGEN = "oxygen";
+    public static final String HYDROGEN = "hydrogen";
+    public static final String CHLORINE = "chlorine";
+    public static final String BRINE = "brine";
+    public static final String ACID = "acid";
 
     private Juices() {}
 
@@ -39,7 +45,15 @@ public final class Juices {
     public static int color(String juice) {
         int at = juice.indexOf(':');
         if (at < 0) {
-            return juice.equals(BILE) ? 0x9BE83C : 0x3F76E4;
+            return switch (juice) {
+                case BILE -> 0x7FC832;
+                case OXYGEN -> 0xA6E4FF;
+                case HYDROGEN -> 0xFFC2DC;
+                case CHLORINE -> 0xDDF5A0;
+                case BRINE -> 0xB9C9C4;
+                case ACID -> 0xE8D820;
+                default -> 0x3F76E4;
+            };
         }
         int color = Material.color(juice.substring(at + 1));
         // Schmutziges ist dunkler.

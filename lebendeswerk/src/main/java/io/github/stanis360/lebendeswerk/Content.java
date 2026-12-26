@@ -77,13 +77,16 @@ public final class Content {
         for (Organ organ : Organ.values()) {
             ORGANS.put(organ, ITEMS.registerItem(organ.id(), p -> new OrganItem(organ, p)));
         }
-        for (String name : new String[] {"living_iron", "living_steel", "living_diamond"}) {
+        for (String name : new String[] {"living_iron", "living_steel", "living_diamond", "living_netherite"}) {
             LIVING.add(ITEMS.registerSimpleItem(name));
         }
         for (String name : new String[] {"iron", "copper", "gold"}) {
             DUSTS.add(ITEMS.registerSimpleItem(name + "_dust"));
         }
     }
+
+    /** Leichte, zähe Platten, der Kunststoff des Hauses. */
+    public static final DeferredItem<Item> CHITIN = ITEMS.registerSimpleItem("chitin");
 
     public static final Supplier<BlockEntityType<NestBlockEntity>> NEST_ENTITY = BLOCK_ENTITIES.register("nest",
             () -> BlockEntityType.Builder.of(NestBlockEntity::new, NEST.get()).build(null));
@@ -99,6 +102,7 @@ public final class Content {
                     out.accept(NEST_ITEM);
                     ORGANS.values().forEach(out::accept);
                     LIVING.forEach(out::accept);
+                    out.accept(CHITIN);
                     DUSTS.forEach(out::accept);
                 })
                 .build());
