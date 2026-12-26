@@ -103,6 +103,15 @@ public final class LootStore {
         return entry;
     }
 
+    /** So viele Stück fänden noch Platz. Soll das Loch die Sorte fressen, ist es keiner. */
+    long room(ItemStack stack, long limit) {
+        Entry entry = find(stack);
+        if (entry != null) {
+            return entry.eaten ? 0 : Math.max(0, limit - entry.count);
+        }
+        return entries.size() < MAX_TYPES || entries.stream().anyMatch(e -> e.count == 0 && !e.eaten) ? limit : 0;
+    }
+
     public ItemStack take(Entry entry, long amount, boolean simulate) {
         int taken = (int) Math.min(Math.min(amount, entry.item.getMaxStackSize()), entry.count);
         if (taken <= 0) {

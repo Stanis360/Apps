@@ -3,6 +3,7 @@ package io.github.stanis360.schwarzesloch;
 import io.github.stanis360.schwarzesloch.block.HoleBlock;
 import io.github.stanis360.schwarzesloch.block.HoleBlockEntity;
 import io.github.stanis360.schwarzesloch.fusion.FusionRecipe;
+import io.github.stanis360.schwarzesloch.fusion.TransformRecipe;
 import io.github.stanis360.schwarzesloch.item.HintItem;
 import io.github.stanis360.schwarzesloch.item.HoleBlockItem;
 import io.github.stanis360.schwarzesloch.item.ShadowData;
@@ -91,6 +92,8 @@ public final class ModContent {
     public static final Supplier<MenuType<HoleMenu>> HOLE_MENU = MENUS.register("hole", () -> IMenuTypeExtension.create(HoleMenu::new));
     public static final Supplier<RecipeType<FusionRecipe>> FUSION_TYPE = RECIPE_TYPES.register("fusion", RecipeType::simple);
     public static final Supplier<RecipeSerializer<FusionRecipe>> FUSION_SERIALIZER = SERIALIZERS.register("fusion", FusionRecipe.Serializer::new);
+    public static final Supplier<RecipeType<TransformRecipe>> TRANSFORM_TYPE = RECIPE_TYPES.register("transform", RecipeType::simple);
+    public static final Supplier<RecipeSerializer<TransformRecipe>> TRANSFORM_SERIALIZER = SERIALIZERS.register("transform", TransformRecipe.Serializer::new);
 
     static {
         TABS.register("main", () -> CreativeModeTab.builder()

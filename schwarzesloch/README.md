@@ -41,6 +41,8 @@ Eisengolems lassen sich nicht einfangen. Metalle in großen Mengen sind die Aufg
 - **Zeitlinse** (bis 4): Maschinen in der Nähe laufen schneller, beim Quasar mit vier Linsen 21 Mal so schnell. Kostet 25 FE pro zusätzlichem Tick. Kraftwerke und AE2 beschleunigt sie nicht.
 - **Dunkle Materie** entsteht ab dem Stellaren Loch, 1 Stück pro 2.500 gefressener Masse. Sie steckt in den großen Halteringen und Upgrades. Mit Mekanism wird daraus auch Polonium und Plutonium, ganz ohne Reaktor.
 
+- **Verwandlungen**: Manches frisst das Loch nicht, sondern gibt es verwandelt als Beute zurück. Mit der Sternengießerei wird so aus Blitzgold **Leerenstahl**, ab dem Stellaren Loch und für 10 Mio. FE je Barren. Reicht der Strom nicht, nimmt das Loch das Blitzgold gar nicht erst an.
+
 ## Beute sortieren
 
 - Linksklick nimmt einen Stapel, Umschalt-Klick legt ihn ins Inventar.
@@ -61,7 +63,7 @@ Zwei Schatten ergeben einen neuen, beide bleiben dir erhalten. So kommst du ohne
 
 - `config/schwarzesloch-server.toml`: Beute, Strom, Masseverbrauch, Erfahrung, Zeitlinse
 - `config/schwarzesloch-client.toml`: Loch, Mobs und Brummen ausschalten
-- Datenpaket: Masse je Gegenstand in `data/schwarzesloch/data_maps/item/masse.json`, Kollisionen als Rezepte vom Typ `schwarzesloch:fusion`, zusätzliche Beute in `loot_table/extra/<mod>/<mob>.json`, gesperrte Mobs im Tag `schwarzesloch:kein_schatten`
+- Datenpaket: Masse je Gegenstand in `data/schwarzesloch/data_maps/item/masse.json`, Kollisionen als Rezepte vom Typ `schwarzesloch:fusion`, Verwandlungen als Rezepte vom Typ `schwarzesloch:transform` (`ingredient`, `result`, `stage`, `energy`), zusätzliche Beute in `loot_table/extra/<mod>/<mob>.json`, gesperrte Mobs im Tag `schwarzesloch:kein_schatten`
 
 ## Entwickeln
 

@@ -5,12 +5,14 @@ import io.github.stanis360.schwarzesloch.SchwarzesLoch;
 import io.github.stanis360.schwarzesloch.block.HoleBlockEntity;
 import io.github.stanis360.schwarzesloch.block.LootStore;
 import io.github.stanis360.schwarzesloch.fusion.FusionRecipe;
+import io.github.stanis360.schwarzesloch.fusion.TransformRecipe;
 import io.github.stanis360.schwarzesloch.item.ShadowData;
 import io.github.stanis360.schwarzesloch.item.ShadowItem;
 import io.github.stanis360.schwarzesloch.item.UpgradeType;
 import io.github.stanis360.schwarzesloch.logic.HoleMath;
 import io.github.stanis360.schwarzesloch.menu.HoleMenu;
 import io.github.stanis360.schwarzesloch.net.LootClickPayload;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,6 +26,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -86,6 +89,30 @@ public final class HoleGameTests {
         helper.assertTrue(pipe.insertItem(0, new ItemStack(Items.COBBLESTONE, 64), false).getCount() == 64, "Ein volles kleines Loch muss ablehnen");
         helper.assertTrue(pipe.insertItem(0, ModContent.DARK_MATTER.toStack(), false).getCount() == 1, "Dunkle Materie darf nicht gefressen werden");
         helper.succeed();
+    }
+
+    /** Ein Rezept vom Typ transform verwandelt, statt zu fressen, und nimmt nur an, wofür Strom, Größe und Platz reichen. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void transformsInsteadOfEating(GameTestHelper helper) {
+        var recipes = helper.getLevel().getRecipeManager();
+        var all = new ArrayList<>(recipes.getRecipes());
+        all.add(new RecipeHolder<>(SchwarzesLoch.id("test_transform"), new TransformRecipe(Ingredient.of(Items.HEART_OF_THE_SEA), new ItemStack(Items.CONDUIT), 3, 10_000_000)));
+        recipes.replaceRecipes(all);
+        HoleBlockEntity hole = place(helper, 3);
+        IItemHandler pipe = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, helper.absolutePos(HOLE), Direction.UP);
+        ItemStack hearts = new ItemStack(Items.HEART_OF_THE_SEA, 10);
+        long mass = hole.mass();
+        helper.assertTrue(pipe.insertItem(0, hearts, true).getCount() == 6 && hole.energy() == 40_000_000, "Simulieren darf nichts ändern");
+        helper.assertTrue(pipe.insertItem(0, hearts, false).getCount() == 6, "Strom reicht für genau vier");
+        helper.assertTrue(count(hole, Items.CONDUIT) == 4 && hole.energy() == 0 && hole.mass() == mass, "Verwandelt: " + count(hole, Items.CONDUIT));
+        helper.assertTrue(pipe.insertItem(0, hearts, false).getCount() == 10 && !hole.accepts(hearts), "Ohne Strom muss das Loch ablehnen");
+        hole.setEnergy(20_000_000);
+        helper.spawnItem(Items.HEART_OF_THE_SEA, new Vec3(11, 3, 8.5)).setItem(hearts.copyWithCount(2));
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(count(hole, Items.CONDUIT) == 6, "Hingeworfenes wird nicht verwandelt")).thenExecute(() -> {
+            hole.items().setStackInSlot(HoleBlockEntity.FIRST_UPGRADE_SLOT, ModContent.RINGS.get(0).toStack());
+            hole.setEnergy(hole.energyCapacity());
+            helper.assertTrue(pipe.insertItem(0, hearts, false).getCount() == 10, "Ein zu kleines Loch muss ablehnen");
+        }).thenSucceed();
     }
 
     @GameTest(template = "empty", timeoutTicks = 200)

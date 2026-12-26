@@ -3,6 +3,7 @@ package io.github.stanis360.schwarzesloch.block;
 import io.github.stanis360.schwarzesloch.HoleConfig;
 import io.github.stanis360.schwarzesloch.ModContent;
 import io.github.stanis360.schwarzesloch.fusion.FusionRecipe;
+import io.github.stanis360.schwarzesloch.fusion.TransformRecipe;
 import io.github.stanis360.schwarzesloch.item.ShadowData;
 import io.github.stanis360.schwarzesloch.item.ShadowItem;
 import io.github.stanis360.schwarzesloch.item.UpgradeItem;
@@ -163,7 +164,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return ModContent.mass(stack) > 0;
+            return ModContent.mass(stack) > 0 || transform(stack) != null;
         }
     };
 
@@ -436,6 +437,10 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Nimmt Futter in den Schlund und gibt den Rest zurück. */
     public ItemStack feed(ItemStack stack, boolean simulate) {
+        TransformRecipe transform = transform(stack);
+        if (transform != null) {
+            return transform(transform, stack, simulate);
+        }
         long each = ModContent.mass(stack);
         if (stack.isEmpty() || each <= 0) {
             return stack;
@@ -456,6 +461,33 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
             }
         }
         return stack.copyWithCount(stack.getCount() - taken);
+    }
+
+    @Nullable
+    private TransformRecipe transform(ItemStack stack) {
+        return level == null || stack.isEmpty() ? null : TransformRecipe.find(level, stack);
+    }
+
+    /** Verwandelt, so viel Strom und Platz da sind. Den Rest nimmt das Loch nicht an, gefressen wird davon nie etwas. */
+    private ItemStack transform(TransformRecipe recipe, ItemStack stack, boolean simulate) {
+        if (stage() < recipe.stage()) {
+            return stack;
+        }
+        long limit = HoleMath.lootLimit(ringTier());
+        long count = Math.min(stack.getCount(), loot.room(recipe.result(), limit) / recipe.result().getCount());
+        count = recipe.energy() <= 0 ? count : Math.min(count, energy / recipe.energy());
+        if (count <= 0) {
+            return stack;
+        }
+        if (!simulate) {
+            energy -= recipe.energy() * count;
+            loot.add(recipe.result(), count * recipe.result().getCount(), limit);
+            lastFed = level.getGameTime();
+            level.blockEvent(worldPosition, getBlockState().getBlock(), FLASH_EVENT, 0);
+            level.playSound(null, worldPosition, SoundEvents.BEACON_POWER_SELECT, SoundSource.BLOCKS, 0.4f, 0.6f);
+            setChanged();
+        }
+        return stack.copyWithCount(stack.getCount() - (int) count);
     }
 
     private void swallow(long each, long amount) {
@@ -479,7 +511,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
     private void suckItems(ServerLevel server) {
         Vec3 center = Vec3.atBottomCenterOf(worldPosition).add(0, 1, 0);
         for (ItemEntity item : server.getEntitiesOfClass(ItemEntity.class, new AABB(worldPosition).inflate(SUCK_RADIUS),
-                e -> e.getItem().is(ModContent.FOOD) && !e.hasPickUpDelay())) {
+                e -> !e.hasPickUpDelay() && (e.getItem().is(ModContent.FOOD) || transform(e.getItem()) != null))) {
             if (item.position().distanceTo(center) < SWALLOW_DISTANCE) {
                 ItemStack rest = feed(item.getItem(), false);
                 if (rest.isEmpty()) {
@@ -487,7 +519,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
                 } else {
                     item.setItem(rest.copy());
                 }
-            } else if (mass < massCapacity() || stage() >= HoleMath.DARK_MATTER_STAGE) {
+            } else if (feed(item.getItem(), true).getCount() < item.getItem().getCount()) {
                 item.setDeltaMovement(item.getDeltaMovement().scale(0.8).add(center.subtract(item.position()).normalize().scale(0.12)));
                 item.hasImpulse = true;
             }
@@ -500,7 +532,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
 
     /** Passt der Gegenstand per Rechtsklick direkt hinein? Sonst öffnet sich das Menü. */
     public boolean accepts(ItemStack stack) {
-        if (stack.is(ModContent.FOOD)) {
+        if (stack.is(ModContent.FOOD) || transform(stack) != null) {
             return feed(stack, true).getCount() < stack.getCount();
         }
         return isBetterRing(stack) || (stack.is(ModContent.SHADOW) || stack.getItem() instanceof UpgradeItem)
@@ -508,7 +540,7 @@ public final class HoleBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public ItemStack insertByHand(ItemStack stack) {
-        if (stack.is(ModContent.FOOD)) {
+        if (stack.is(ModContent.FOOD) || transform(stack) != null) {
             return feed(stack, false);
         }
         if (isBetterRing(stack)) {
