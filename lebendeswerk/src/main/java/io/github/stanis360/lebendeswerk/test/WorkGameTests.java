@@ -15,6 +15,7 @@ import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.RoomKind;
 import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
+import io.github.stanis360.lebendeswerk.block.Furniture;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
@@ -981,5 +982,39 @@ public final class WorkGameTests {
         });
         // Angenommene Aufträge laufen trotzdem zu Ende.
         helper.runAfterDelay(9, () -> helper.succeedWhen(() -> equal(helper, 0, (int) nest.metabolism.orders.pending(), "Offen")));
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 200)
+    public static void shelvesShowTheStock(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 1);
+        put(nest, 0, 0, Organ.STOMACH, 1);
+        nest.furnish(player(helper), at(1, 1), new RoomKind.Use(RoomKind.STORE, 0));
+        nest.metabolism.stock.add(new ItemStack(Items.DIRT), 2_345, true);
+        nest.metabolism.stock.add(new ItemStack(Items.STICK), 40, true);
+        nest.metabolism.stock.add(new ItemStack(Items.BRICK), 7, true);
+        helper.getLevel().removeBlock(chest(nest), false);
+        helper.runAfterDelay(50, () -> {
+            var racks = nest.body().plan().racks;
+            helper.assertTrue(racks.size() >= 12 && racks.size() % 3 == 0, "Regale: " + racks.size());
+            helper.assertTrue(nest.good(0).item().is(Items.DIRT) && nest.good(0).label().equals("2.3k") && nest.good(1).item().is(Items.STICK) && nest.good(2).item().is(Items.BRICK), "Regale zeigen " + nest.good(0));
+            BlockPos first = nest.body().at(racks.keySet().iterator().next());
+            helper.assertTrue(state(helper, first).getValue(Furniture.KIND) == Furniture.Kind.RACK, "Kein Regal");
+            FakePlayer player = player(helper);
+            BlockHitResult hit = new BlockHitResult(first.getCenter(), Direction.NORTH, first, false);
+            state(helper, first).useWithoutItem(helper.getLevel(), player, hit);
+            equal(helper, 64, player.getInventory().countItem(Items.DIRT), "Stapel aus dem Regal");
+            equal(helper, 2_281, nest.metabolism.stock.count(Items.DIRT), "Rest");
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.RAW_IRON, 20));
+            state(helper, first).useItemOn(player.getMainHandItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+            equal(helper, 0, player.getInventory().countItem(Items.RAW_IRON), "Noch in der Hand");
+            helper.assertTrue(nest.good(3).item().is(Items.RAW_IRON), "Neues steht hinten");
+            // Was nun am häufigsten ist, tauscht trotzdem nicht den Platz.
+            nest.metabolism.stock.add(new ItemStack(Items.BRICK), 50_000, true);
+        });
+        helper.runAfterDelay(95, () -> {
+            helper.assertTrue(nest.good(2).item().is(Items.BRICK) && nest.good(2).label().equals("50k"), "Platz behalten: " + nest.good(2));
+            helper.succeed();
+        });
     }
 }

@@ -3,11 +3,11 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "metal": "lebendeswerk:block/metal",
+    "body": "lebendeswerk:block/body",
     "ceramic": "lebendeswerk:block/ceramic",
     "coal": "lebendeswerk:block/coal",
+    "metal": "lebendeswerk:block/metal",
     "pot": "lebendeswerk:block/pot",
-    "body": "lebendeswerk:block/body",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

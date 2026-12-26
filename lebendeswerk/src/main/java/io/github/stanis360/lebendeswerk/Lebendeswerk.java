@@ -2,7 +2,6 @@ package io.github.stanis360.lebendeswerk;
 
 import com.mojang.logging.LogUtils;
 import io.github.stanis360.lebendeswerk.block.Creatures;
-import io.github.stanis360.lebendeswerk.block.Nerves;
 import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.item.SuitEvents;
 import io.github.stanis360.lebendeswerk.me.MeNerves;
@@ -40,7 +39,7 @@ public final class Lebendeswerk {
                 .playToServer(GraftAction.TYPE, GraftAction.CODEC, GraftAction::handle)
                 .playToClient(WorkState.TYPE, WorkState.CODEC, WorkState::handle));
         if (ModList.get().isLoaded("ae2")) {
-            Nerves.Source.create = MeNerves::new;
+            MeNerves.register();
         }
         SuitEvents.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> Creatures.forget(event.getLevel()));

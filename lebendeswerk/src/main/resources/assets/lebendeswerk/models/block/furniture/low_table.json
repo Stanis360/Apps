@@ -4,8 +4,8 @@
   "ambientocclusion": false,
   "textures": {
     "body": "lebendeswerk:block/body",
-    "top": "lebendeswerk:block/top",
     "books": "lebendeswerk:block/books",
+    "top": "lebendeswerk:block/top",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

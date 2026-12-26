@@ -1,8 +1,8 @@
 {
   "parent": "lebendeswerk:block/furniture/fireplace",
   "textures": {
-    "stone": "lebendeswerk:block/crystal/stone",
     "body": "lebendeswerk:block/crystal/body",
+    "stone": "lebendeswerk:block/crystal/stone",
     "top": "lebendeswerk:block/crystal/top",
     "particle": "lebendeswerk:block/crystal/body"
   }

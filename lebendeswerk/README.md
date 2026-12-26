@@ -217,7 +217,7 @@ Im Menü schaltest du unter dem Stil um, was das Haus annimmt:
 
 | Schalter | im ME-Netz bestellbar |
 |---|---|
-| Hauptaufgaben (von allein an) | Erz, Barren, Legierungen, Bauen mit Mark und Armen |
+| Wichtiges (von allein an) | Erz, Barren, Legierungen, Bauen mit Mark und Armen |
 | alles | zusätzlich alle Ofenrezepte, Mahlen und Rosten |
 | keine Aufträge | nichts |
 

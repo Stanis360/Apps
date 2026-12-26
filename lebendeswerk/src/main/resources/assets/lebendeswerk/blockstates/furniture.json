@@ -1320,6 +1320,66 @@
       "model": "lebendeswerk:block/furniture/cherry/crate",
       "y": 270
     },
+    "facing=north,kind=rack,style=modern": {
+      "model": "lebendeswerk:block/furniture/rack"
+    },
+    "facing=east,kind=rack,style=modern": {
+      "model": "lebendeswerk:block/furniture/rack",
+      "y": 90
+    },
+    "facing=south,kind=rack,style=modern": {
+      "model": "lebendeswerk:block/furniture/rack",
+      "y": 180
+    },
+    "facing=west,kind=rack,style=modern": {
+      "model": "lebendeswerk:block/furniture/rack",
+      "y": 270
+    },
+    "facing=north,kind=rack,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/rack"
+    },
+    "facing=east,kind=rack,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/rack",
+      "y": 90
+    },
+    "facing=south,kind=rack,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/rack",
+      "y": 180
+    },
+    "facing=west,kind=rack,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/rack",
+      "y": 270
+    },
+    "facing=north,kind=rack,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/rack"
+    },
+    "facing=east,kind=rack,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/rack",
+      "y": 90
+    },
+    "facing=south,kind=rack,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/rack",
+      "y": 180
+    },
+    "facing=west,kind=rack,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/rack",
+      "y": 270
+    },
+    "facing=north,kind=rack,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/rack"
+    },
+    "facing=east,kind=rack,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/rack",
+      "y": 90
+    },
+    "facing=south,kind=rack,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/rack",
+      "y": 180
+    },
+    "facing=west,kind=rack,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/rack",
+      "y": 270
+    },
     "facing=north,kind=planter,style=modern": {
       "model": "lebendeswerk:block/furniture/planter"
     },

@@ -39,6 +39,7 @@ public final class Plan {
     public record Spot(int x, int y, int d) {}
 
     public static final int PITCH = 5;
+    private static final int RACK_HEIGHT = 3;
     /** Der Grundstein liegt in der Türschwelle. */
     public static final Spot STONE = new Spot(7, 0, 0);
     /** Wo es aus dem Dach raucht. */
@@ -72,6 +73,8 @@ public final class Plan {
     public final Set<Spot> hollow = new HashSet<>();
     /** Im Rechenzentrum: was zusammen an einem Nerv hängt, also ein Regalfeld, die Terminals an einer Stirnseite oder eine Nische. */
     public final List<List<Spot>> bays = new ArrayList<>();
+    /** Regale der Lagerräume mit ihrer Nummer. In jedem Raum zählt die Reihe auf Augenhöhe zuerst. */
+    public final Map<Spot, Integer> racks = new LinkedHashMap<>();
     public final Spot min;
     public final Spot max;
     /** Die Rückwand. */
@@ -225,7 +228,19 @@ public final class Plan {
                 case LEFT -> item.u();
             };
             if (keepsWayFree(x0, y, d0, x, d)) {
-                put(x0 + x, y, d0 + d, new Piece(item.look(), chamber, head.turn(item.turn()), false, 0, item.fitting()));
+                for (int up = 0; up < (item.fitting() == Fitting.RACK ? RACK_HEIGHT : 1); up++) {
+                    put(x0 + x, y + up, d0 + d, new Piece(item.look(), chamber, head.turn(item.turn()), false, 0, item.fitting()));
+                }
+            }
+        }
+        for (int up : new int[] {1, 0, 2}) {
+            for (int d = 3; d >= 0; d--) {
+                for (int x = 0; x < 4; x++) {
+                    Spot spot = new Spot(x0 + x, y + up, d0 + d);
+                    if (pieces.containsKey(spot) && pieces.get(spot).fitting() == Fitting.RACK) {
+                        racks.put(spot, racks.size());
+                    }
+                }
             }
         }
     }

@@ -12,22 +12,27 @@ import appeng.api.networking.IManagedGridNode;
 import appeng.api.networking.crafting.ICraftingProvider;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.blockentity.networking.ControllerBlockEntity;
 import io.github.stanis360.lebendeswerk.Content;
+import io.github.stanis360.lebendeswerk.block.Good;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.block.Nerves;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Plan;
+import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Set;
 import io.github.stanis360.lebendeswerk.work.Metabolism;
 import io.github.stanis360.lebendeswerk.work.Recipe;
@@ -35,6 +40,7 @@ import io.github.stanis360.lebendeswerk.work.Stock;
 import io.github.stanis360.lebendeswerk.work.Way;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -62,9 +68,11 @@ public final class MeNerves implements Nerves {
     private Body wired;
     private int soon;
     private final Jobs jobs = new Jobs();
+    final HouseTerminal terminal;
 
     public MeNerves(NestBlockEntity nest) {
         this.nest = nest;
+        terminal = new HouseTerminal(nest, this);
     }
 
     @Override
@@ -96,6 +104,62 @@ public final class MeNerves implements Nerves {
     @Override
     public boolean linked() {
         return hub != null && hub.isPowered() && hub.getNode().getGrid().size() > bays.size() + 1;
+    }
+
+    /** Einmal beim Start der Mod. */
+    public static void register() {
+        Source.create = MeNerves::new;
+        HouseTerminal.register();
+    }
+
+    @Nullable
+    IGridNode node() {
+        return hub == null ? null : hub.getNode();
+    }
+
+    @Nullable
+    MEStorage storage() {
+        return linked() ? hub.getGrid().getStorageService().getInventory() : null;
+    }
+
+    @Override
+    public boolean open(Player player) {
+        return linked() && terminal.open(player);
+    }
+
+    @Override
+    public List<Good> goods(int most) {
+        if (!linked()) {
+            return List.of();
+        }
+        // Ein großes Lager hat tausende Sorten, darum bleibt beim Durchgehen nur eine kleine Auswahl übrig.
+        PriorityQueue<Object2LongMap.Entry<AEKey>> best = new PriorityQueue<>(Comparator.comparingLong(Object2LongMap.Entry::getLongValue));
+        for (Object2LongMap.Entry<AEKey> entry : hub.getGrid().getStorageService().getCachedInventory()) {
+            if (entry.getKey() instanceof AEItemKey && entry.getLongValue() > 0 && (best.size() < most || entry.getLongValue() > best.peek().getLongValue())) {
+                best.add(entry);
+                if (best.size() > most) {
+                    best.poll();
+                }
+            }
+        }
+        List<Good> out = new ArrayList<>();
+        while (!best.isEmpty()) {
+            Object2LongMap.Entry<AEKey> entry = best.poll();
+            out.add(new Good(((AEItemKey) entry.getKey()).toStack(), entry.getLongValue()));
+        }
+        return out.reversed();
+    }
+
+    @Override
+    public int put(ItemStack stack, Player player) {
+        MEStorage storage = storage();
+        return storage == null || stack.isEmpty() ? 0 : (int) storage.insert(AEItemKey.of(stack), stack.getCount(), Actionable.MODULATE, IActionSource.ofPlayer(player, terminal));
+    }
+
+    @Override
+    public int take(ItemStack item, int count, Player player) {
+        MEStorage storage = storage();
+        return storage == null || item.isEmpty() ? 0 : (int) storage.extract(AEItemKey.of(item), count, Actionable.MODULATE, IActionSource.ofPlayer(player, terminal));
     }
 
     private void open(Body body) {

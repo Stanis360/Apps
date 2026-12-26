@@ -76,7 +76,14 @@ public final class HousePart {
         NestBlockEntity nest = Creatures.at(level, pos);
         int chamber = nest == null ? Body.NONE : nest.body().chamberAt(pos);
         if (chamber == Body.NONE) {
-            return InteractionResult.PASS;
+            // Jede Wand ist auch ein Terminal, sobald das Haus am ME-Netz hängt.
+            if (nest == null || !nest.linked() || !player.isSecondaryUseActive()) {
+                return InteractionResult.PASS;
+            }
+            if (!level.isClientSide) {
+                nest.openStore(player);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (chamber == Body.FACE && player.isSecondaryUseActive()) {
             nest.pet(player);

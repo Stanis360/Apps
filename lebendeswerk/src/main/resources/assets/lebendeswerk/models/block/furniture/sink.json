@@ -3,10 +3,10 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "metal": "lebendeswerk:block/metal",
-    "water": "lebendeswerk:block/water",
     "body": "lebendeswerk:block/body",
+    "metal": "lebendeswerk:block/metal",
     "top": "lebendeswerk:block/top",
+    "water": "lebendeswerk:block/water",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

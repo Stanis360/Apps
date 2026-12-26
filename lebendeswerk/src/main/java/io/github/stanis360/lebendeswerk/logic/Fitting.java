@@ -9,7 +9,9 @@ public enum Fitting {
     CHAIR("Ch", 8, 8, 0), TABLE("Ta", 14, 0, 0), LOW_TABLE("Lt", 7, 0, 0), SOFA_LEFT("Sl", 8, 8, 0), SOFA_RIGHT("Sr", 8, 8, 0),
     SHELF("Sh", 16, 0, 0), FIREPLACE("Fi", 16, 0, 14), DESK("De", 14, 0, 8),
     TOILET("To", 8, 8, 0), BASIN("Ba", 14, 0, 0), TUB("Tu", 9, 4, 0),
-    WORKBENCH("Wb", 16, 0, 0), SAW("Sa", 14, 0, 0), CRATE("Cr", 14, 0, 0), PLANTER("Pn", 12, 0, 0), TREE("Tr", 8, 0, 0);
+    WORKBENCH("Wb", 16, 0, 0), SAW("Sa", 14, 0, 0), CRATE("Cr", 14, 0, 0), PLANTER("Pn", 12, 0, 0), TREE("Tr", 8, 0, 0),
+    /** Ein Regal, das zeigt, was im Lager ist. Steht immer zu dritt übereinander. */
+    RACK("Rk", 16, 0, 0);
 
     final String code;
     public final int height;

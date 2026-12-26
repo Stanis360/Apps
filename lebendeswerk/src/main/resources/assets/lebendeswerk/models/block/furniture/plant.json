@@ -3,10 +3,10 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
-    "pot": "lebendeswerk:block/pot",
-    "leaf": "lebendeswerk:block/leaf",
-    "soil": "lebendeswerk:block/soil",
     "body": "lebendeswerk:block/body",
+    "leaf": "lebendeswerk:block/leaf",
+    "pot": "lebendeswerk:block/pot",
+    "soil": "lebendeswerk:block/soil",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

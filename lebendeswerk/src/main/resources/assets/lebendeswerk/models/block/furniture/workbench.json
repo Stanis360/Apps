@@ -3,9 +3,9 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
+    "body": "lebendeswerk:block/body",
     "metal": "lebendeswerk:block/metal",
     "tools": "lebendeswerk:block/tools",
-    "body": "lebendeswerk:block/body",
     "top": "lebendeswerk:block/top",
     "particle": "lebendeswerk:block/body"
   },

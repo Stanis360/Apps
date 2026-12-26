@@ -20,7 +20,9 @@ public enum RoomKind {
     LIBRARY("ShS ShS ShS ShS | . ChS . . | . DeW DeE . | ShN . . LaN", "ShS . . ShS | . ChS . . | . DeW DeE . | ShN . . LaN"),
     BATH("ToS BaS BaS PlS | . . . . | . TuW TuE . | LaE . . PlW", "ToS . . BaS | . TuW TuE . | . . . . | LaE . . PlW"),
     WORKSHOP("CrS WbS SaS CrS | . . . . | . TaW TaE . | ShN . . CrN", "CrS . . ShS | . WbS SaS . | . . . . | CrN . . LaN"),
-    GARDEN("PlS PnS PnS PlS | . TrN TrE . | . TrW TrS . | PnN . . PnN", "PlS . . PnS | . TrN TrE . | . TrW TrS . | PnN . . PlN");
+    GARDEN("PlS PnS PnS PlS | . TrN TrE . | . TrW TrS . | PnN . . PnN", "PlS . . PnS | . TrN TrE . | . TrW TrS . | PnN . . PlN"),
+    /** Zeigt das Lager vom ME-Netz oder den eigenen Vorrat. */
+    STORE("RkS RkS RkS RkS | . . . . | . . . . | RkN . . RkN", "RkS . . RkS | . RkN RkN . | . RkS RkS . | RkN . . RkN");
 
     /** {@code u} zählt von links nach rechts, wenn man zum Kopfende schaut, {@code v} vom Eingang zum Kopfende. {@code turn} sind Vierteldrehungen im Uhrzeigersinn. */
     record Item(Plan.Look look, Fitting fitting, int u, int v, int turn) {}

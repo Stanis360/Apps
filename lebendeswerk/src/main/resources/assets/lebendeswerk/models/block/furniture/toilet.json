@@ -3,9 +3,9 @@
   "render_type": "minecraft:cutout",
   "ambientocclusion": false,
   "textures": {
+    "ceramic": "lebendeswerk:block/ceramic",
     "metal": "lebendeswerk:block/metal",
     "water": "lebendeswerk:block/water",
-    "ceramic": "lebendeswerk:block/ceramic",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

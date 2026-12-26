@@ -2,6 +2,7 @@ package io.github.stanis360.lebendeswerk.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import io.github.stanis360.lebendeswerk.block.Good;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
@@ -10,12 +11,15 @@ import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -30,6 +34,8 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
     private static final int GLOW = LightTexture.FULL_BRIGHT;
     /** Weiter weg sieht man durch die Fenster nichts mehr. */
     private static final double INSIDE = 40;
+    private static final double SHELF_VIEW = 24;
+    private static final double LABEL_VIEW = 12;
 
     /** Weiche Bewegungen, je Haus. */
     private static final class View {
@@ -107,6 +113,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
             if (nest.stage() >= Plan.WING) {
                 wing(pen);
             }
+            body.plan().racks.forEach((spot, rack) -> rack(nest, body, spot, nest.good(rack), pen, camera));
         }
         pose.popPose();
     }
@@ -173,6 +180,42 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
             pen.vein(x + Plan.NICHE + 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
             pen.vein(x - 0.3, Plan.NICHE + 1.3, front, 1, 0, 0, Plan.NICHE + 0.6, 0.14);
         }
+    }
+
+    /** Ein Regal vom Lagerraum mit dem, was darin steht, und der Menge darunter. */
+    private static void rack(NestBlockEntity nest, Body body, Plan.Spot spot, Good good, Pen pen, Vec3 camera) {
+        if (good.item().isEmpty()) {
+            return;
+        }
+        BlockPos pos = body.at(spot);
+        double far = pos.getCenter().distanceToSqr(camera);
+        if (far > SHELF_VIEW * SHELF_VIEW) {
+            return;
+        }
+        float turn = switch (body.plan().pieces.get(spot).side()) {
+            case FRONT -> 0;
+            case RIGHT -> 90;
+            case BACK -> 180;
+            case LEFT -> -90;
+        };
+        int light = LevelRenderer.getLightColor(nest.getLevel(), pos);
+        PoseStack pose = pen.pose;
+        pose.pushPose();
+        pose.translate(spot.x() + 0.5, spot.y(), 0.5 - spot.d());
+        pose.mulPose(Axis.YP.rotationDegrees(turn));
+        pose.pushPose();
+        pose.translate(0, 0.6, 0.02);
+        pose.scale(0.56f, 0.56f, 0.12f);
+        Minecraft.getInstance().getItemRenderer().renderStatic(good.item(), ItemDisplayContext.GUI, light, OverlayTexture.NO_OVERLAY, pose, pen.buffers, nest.getLevel(), 0);
+        pose.popPose();
+        if (far < LABEL_VIEW * LABEL_VIEW) {
+            Font font = Minecraft.getInstance().font;
+            String label = good.label();
+            pose.translate(0, 0.21, 0.26);
+            pose.scale(0.018f, -0.018f, 0.018f);
+            font.drawInBatch(label, -font.width(label) / 2f, 0, 0xFFFFFFFF, false, pose.last().pose(), pen.buffers, Font.DisplayMode.POLYGON_OFFSET, 0, GLOW);
+        }
+        pose.popPose();
     }
 
     // ---------------------------------------------------------------- Räume

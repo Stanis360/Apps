@@ -127,7 +127,7 @@ def cube(a, b, texture='a', rotation=None, only=FACES):
 
 
 def part(name, *cubes, **extra):
-    used = {f['texture'][1:] for c in cubes for f in c['faces'].values()}
+    used = sorted({f['texture'][1:] for c in cubes for f in c['faces'].values()})
     textures = {t: f'{MOD}:part/{t}' for t in used}
     asset(f'models/{name}', {'parent': 'minecraft:block/block', 'textures': {**textures, 'particle': f'{MOD}:part/shell'}, 'elements': list(cubes), **extra})
 
@@ -395,7 +395,8 @@ for x, top, c in ((3, 3, '#c4c9d0'), (7, 2, '#d8a03c'), (11, 4, '#c4c9d0')):
     tools_[top:top + 3, x - 1:x + 2] = rgb(c)
     tools_[top + 3:13, x] = rgb('#a87848')
 png('block/tools', tools_)
-COMMON = ('linen', 'metal', 'ceramic', 'pot', 'soil', 'water', 'coal', 'shine', 'screen', 'books', 'leaf', 'bloom', 'tools')
+png('block/dark_back', panel('#1b1c20', .06, .3))
+COMMON = ('dark_back', 'linen', 'metal', 'ceramic', 'pot', 'soil', 'water', 'coal', 'shine', 'screen', 'books', 'leaf', 'bloom', 'tools')
 
 
 def legs(x0, z0, x1, z1, h, t='body', w=2):
@@ -431,6 +432,7 @@ FURNITURE = {
     'workbench': [*legs(0, 1, 16, 16, 13, 'body', 3), cube((0, 13, 0), (16, 16, 16), 'top'), cube((3, 3, 3), (13, 4, 14), 'body'), cube((0, 18, 15), (16, 32, 16), 'tools'), cube((2, 16, 4), (7, 17, 9), 'metal')],
     'saw': [*legs(1, 1, 15, 15, 12, 'body', 2), cube((0, 12, 0), (16, 14, 16), 'top'), cube((7.5, 11, 3), (8.5, 19, 13), 'metal'), cube((2, 2, 2), (14, 8, 14), 'body'), cube((10, 14, 3), (14, 16, 13), 'body')],
     'crate': [cube((1, 0, 1), (15, 13, 15), 'top'), cube((.5, 0, .5), (15.5, 2, 15.5), 'body'), cube((.5, 11, .5), (15.5, 13.5, 15.5), 'body'), cube((3, 13.5, 4), (12, 21, 13), 'top'), cube((2.6, 13.5, 3.6), (12.4, 15, 13.4), 'body')],
+    'rack': [cube((0, 0, 9), (16, 16, 16), 'body'), cube((1, 5, 8.6), (15, 15, 9), 'dark_back'), cube((0, 0, 3), (1, 16, 9), 'body'), cube((15, 0, 3), (16, 16, 9), 'body'), cube((1, 15, 3), (15, 16, 9), 'top'), cube((1, 0, 4), (15, 5, 9), 'top'), cube((3, 1, 3.8), (13, 4, 4), 'dark_back')],
     'planter': [cube((0, 0, 2), (16, 9, 16), 'body'), cube((1, 8.5, 3), (15, 9.4, 15), 'soil'), cube((0, 9, 2), (16, 10, 3), 'top'), bush(1, 9, 4, 7, 17, 10, 'bloom'), bush(7, 9, 6, 15, 15, 14, 'bloom'), bush(2, 9, 10, 9, 19, 15)],
     # Ein Viertel vom Baum in der Mitte, die äußere Ecke liegt links vorn.
     'tree': [cube((0, 0, 0), (16, 7, 2), 'stone'), cube((0, 0, 2), (2, 7, 16), 'stone'), cube((2, 0, 2), (16, 6, 16), 'green'), cube((13.5, 6, 13.5), (16, 22, 16), 'dark'), bush(4, 20, 4, 16, 32, 16, 'bloom'), bush(0, 23, 8, 16, 29, 16, 'bloom'), bush(8, 23, 0, 16, 29, 16, 'bloom')],
@@ -442,7 +444,7 @@ BEDS = {
 TURN = dict(north=0, east=90, south=180, west=270)
 variants, sleep = {}, {}
 for name, cubes in {**FURNITURE, **BEDS}.items():
-    used = {f['texture'][1:] for c in cubes for f in c['faces'].values()}
+    used = sorted({f['texture'][1:] for c in cubes for f in c['faces'].values()})
     asset(f'models/block/furniture/{name}', {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'ambientocclusion': False,
                                              'textures': {**{t: f'{MOD}:block/{t}' for t in used}, 'particle': f'{MOD}:block/body'}, 'elements': cubes})
     for style in STYLES:
@@ -495,6 +497,8 @@ sign('room_lounge', INK, '.rrrrrrrrrr.|.rrrrrrrrrr.|.rrrrrrrrrr.|rr.rrrrrr.rr|rr
 sign('room_library', INK, 'dddddddddddd|drcwylorcbld|drcwylorcbld|drcwylorcbld|dddddddddddd|dlwcrboywcrd|dlwcrboywcrd|dlwcrboywcrd|dddddddddddd')
 sign('room_bath', INK, '..gg........|.g..........|.g..c.c.c...|.g.c.c.c.c..|wwwwwwwwwwww|wccccccccccw|.wwwwwwwwww.|.wwwwwwwwww.|..g......g..')
 sign('room_workshop', INK, '.....gggggg.|....ggggggg.|.....ggbgg..|......bb....|.....bb.....|....bb......|...bb.......|..bb........|.bb.........|.b..........')
+sign('room_store', INK, 'dddddddddddd|d.rr.dd.oo.d|d.rr.dd.oo.d|dddddddddddd|d.cc.dd.ll.d|d.cc.dd.ll.d|dddddddddddd|d.yy.dd.ww.d|d.yy.dd.ww.d|dddddddddddd')
+sign('store', INK, 'gggggggggggg|gwwwwwwwwwwg|gwrrwooowccg|gwrrwooowccg|gwwwwwwwwwwg|gwllwyyywddg|gwllwyyywddg|gwwwwwwwwwwg|gggggggggggg|....gggg....|...gggggg...')
 sign('room_garden', INK, '....llll....|..llllllll..|.lllrlllyll.|.llllllllll.|..llyllrll..|.....dd.....|.....dd.....|..rrrrrrrr..|...rrrrrr...|...rrrrrr...')
 HOUSES = {'modern': '................|................|................|................|kkkkkkkkkkkkkkkk|wwwwwwwwwwwwwwww|weeewwwwwwweeeww|weoewwwwwwweoeww|weeewwwwwwweeeww|wwwwwwwwwwwwwwww|ddddddddddddddd.|dddddkkkkkdddddd|dccddkrrrkddccdd|dccddkrrrkddccdd|dddddkrrrkdddddd|ssssssssssssssss',
           'wood': '............ss..|.......kk...ss..|......kkkk..ss..|....kkkwwkkkss..|..kkkwwwwwwkkk..|kkkwwwwccwwwwkkk|kwwwwwwwwwwwwwwk|.weeewwwwwweeew.|.weoewwwwwweoew.|.wwwwwwwwwwwwww.|.dddddddddddddd.|.ddddkkkkkddddd.|.dccdkrrrkdccdd.|.dccdkrrrkdccdd.|.ddddkrrrkddddd.|ssssssssssssssss',

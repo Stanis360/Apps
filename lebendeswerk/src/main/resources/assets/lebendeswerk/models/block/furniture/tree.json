@@ -4,9 +4,9 @@
   "ambientocclusion": false,
   "textures": {
     "bloom": "lebendeswerk:block/bloom",
+    "dark": "lebendeswerk:block/dark",
     "green": "lebendeswerk:block/green",
     "stone": "lebendeswerk:block/stone",
-    "dark": "lebendeswerk:block/dark",
     "particle": "lebendeswerk:block/body"
   },
   "elements": [

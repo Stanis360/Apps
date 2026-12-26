@@ -127,7 +127,12 @@ public final class NestBlockEntity extends BlockEntity {
 
     @Nullable
     private Nerves nerves;
+    /** Was die Nerven sich merken. Bleibt auch erhalten, wenn AE2 einmal fehlt. */
+    public CompoundTag nerveData = new CompoundTag();
     private Orders.Mode jobs = Orders.Mode.MAIN;
+    /** Was in den Regalen steht, nach ihrer Nummer. */
+    private List<Good> goods = List.of();
+    private boolean linked;
 
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(Content.NEST_ENTITY.get(), pos, state);
@@ -415,6 +420,9 @@ public final class NestBlockEntity extends BlockEntity {
                 sync = true;
             }
         }
+        if (time % 40 == 0) {
+            stockShelves();
+        }
         if (time % 600 == 0) {
             awarded.clear();
         }
@@ -659,6 +667,7 @@ public final class NestBlockEntity extends BlockEntity {
                 sync = true;
                 setChanged();
             }
+            case STORE -> openStore(player);
             case STYLE -> restyle(player, Style.of(action.program()));
             case ROOM -> furnish(player, action.index(), RoomKind.Use.of(action.program()));
             case TAKE -> {
@@ -804,6 +813,103 @@ public final class NestBlockEntity extends BlockEntity {
     public void cheat(int stage, long energy) {
         metabolism.energy = energy;
         resize(stage);
+    }
+
+    // ---------------------------------------------------------------- Lager
+
+    /** Mehr Regale füllt das Haus nicht, sonst wird es für die Leitung zu viel. */
+    private static final int SHELVES = 240;
+
+    @Nullable
+    public Nerves nerves() {
+        return nerves;
+    }
+
+    /** Ob das Haus an einem ME-Netz hängt. Gilt auf beiden Seiten. */
+    public boolean linked() {
+        return linked;
+    }
+
+    public Good good(int rack) {
+        return rack < goods.size() ? goods.get(rack) : Good.NONE;
+    }
+
+    /** Räumt die Regale ein. Was schon irgendwo steht, bleibt an seinem Platz, damit man nicht danebengreift. */
+    private void stockShelves() {
+        boolean now = nerves != null && nerves.linked();
+        int size = Math.min(SHELVES, body().plan().racks.size());
+        List<Good> wanted = size == 0 ? List.of() : now ? nerves.goods(size) : metabolism.stock.entries.stream()
+                .sorted(java.util.Comparator.comparingInt((Stock.Entry e) -> -e.count)).limit(size).map(e -> new Good(e.item, e.count)).toList();
+        Good[] shelves = new Good[size];
+        List<Good> fresh = new ArrayList<>();
+        for (Good good : wanted) {
+            int at = 0;
+            while (at < Math.min(size, goods.size()) && !ItemStack.isSameItemSameComponents(goods.get(at).item(), good.item())) {
+                at++;
+            }
+            if (at < Math.min(size, goods.size())) {
+                shelves[at] = good;
+            } else {
+                fresh.add(good);
+            }
+        }
+        boolean changed = now != linked || size != goods.size();
+        int next = 0;
+        for (int i = 0; i < size; i++) {
+            if (shelves[i] == null) {
+                shelves[i] = next < fresh.size() ? fresh.get(next++) : Good.NONE;
+            }
+            changed |= i >= goods.size() || !shelves[i].looksLike(goods.get(i));
+        }
+        if (changed) {
+            linked = now;
+            goods = List.of(shelves);
+            sync = true;
+        }
+    }
+
+    /** Das Lager vom ME-Netz, ohne Netz das Menü vom Haus. */
+    void openStore(Player player) {
+        if (nerves == null || !nerves.open(player)) {
+            open(player, Body.NONE);
+        }
+    }
+
+    /** Holt einen Stapel von dem, was im Regal steht. */
+    void fetch(Player player, BlockPos pos) {
+        Integer rack = body().plan().racks.get(body().spot(pos));
+        ItemStack item = rack == null ? ItemStack.EMPTY : good(rack).item();
+        if (item.isEmpty()) {
+            openStore(player);
+            return;
+        }
+        int count = item.getMaxStackSize();
+        if (nerves != null && nerves.linked()) {
+            count = nerves.take(item, count, player);
+        } else {
+            Stock.Entry entry = metabolism.stock.find(item);
+            count = entry == null ? 0 : Math.min(count, entry.count);
+            if (count > 0) {
+                metabolism.stock.give(entry, count);
+            }
+        }
+        if (count > 0) {
+            player.getInventory().placeItemBackInInventory(item.copyWithCount(count));
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.4f, 1.2f);
+            stockShelves();
+        }
+    }
+
+    /** Legt ab, was in der Hand ist. */
+    void stow(Player player, ItemStack stack) {
+        int in = nerves != null && nerves.linked() ? nerves.put(stack, player) : metabolism.insert(stack, false);
+        if (in > 0) {
+            stack.shrink(in);
+            level.playSound(null, player.blockPosition(), SoundEvents.BUNDLE_INSERT, SoundSource.BLOCKS, 0.8f, 1);
+            stockShelves();
+        } else {
+            player.displayClientMessage(Component.translatable(linked ? "gui.lebendeswerk.store_full" : "gui.lebendeswerk.not_edible").withStyle(ChatFormatting.RED), true);
+        }
     }
 
     public WorkState report(int containerId) {
@@ -983,6 +1089,7 @@ public final class NestBlockEntity extends BlockEntity {
         Stock.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), metabolism.stock.entries)
                 .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("stock", t));
         tag.put("orders", metabolism.orders.save());
+        tag.put("nerves", nerveData);
         Stock.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), metabolism.orders.out.entries)
                 .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("ordered", t));
         if (owner != null) {
@@ -1022,6 +1129,8 @@ public final class NestBlockEntity extends BlockEntity {
         if (tag.contains("active")) {
             // Vom Server an den Client
             active = tag.getLong("active");
+            linked = tag.getBoolean("linked");
+            goods = tag.contains("goods") ? Good.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), tag.get("goods")).resultOrPartial(Lebendeswerk.LOG::error).orElse(List.of()) : List.of();
             if (level != null && placed != null && (stage != oldStage || style != oldStyle)) {
                 grownAt = level.getGameTime();
             }
@@ -1037,14 +1146,13 @@ public final class NestBlockEntity extends BlockEntity {
         if (stock != null) {
             Stock.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), stock).resultOrPartial(Lebendeswerk.LOG::error).ifPresent(metabolism.stock.entries::addAll);
         }
+        nerveData = tag.getCompound("nerves");
         metabolism.orders.load(tag.getList("orders", Tag.TAG_COMPOUND));
         metabolism.orders.out.entries.clear();
         if (tag.contains("ordered")) {
             Stock.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), tag.get("ordered")).resultOrPartial(Lebendeswerk.LOG::error)
                     .ifPresent(metabolism.orders.out.entries::addAll);
         }
-        // Die Rezepte dazu sucht der nächste Tick heraus.
-        dirty = true;
         owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
     }
 
@@ -1053,6 +1161,10 @@ public final class NestBlockEntity extends BlockEntity {
         CompoundTag tag = new CompoundTag();
         shape(tag, registries);
         tag.putLong("active", active);
+        tag.putBoolean("linked", linked);
+        if (!goods.isEmpty()) {
+            Good.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), goods).resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("goods", t));
+        }
         return tag;
     }
 

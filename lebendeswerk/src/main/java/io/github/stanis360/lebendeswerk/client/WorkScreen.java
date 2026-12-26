@@ -510,22 +510,22 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private void rooms(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
         RoomKind.Use now = nest().room(selected);
         y = text(g, Component.translatable("gui.lebendeswerk.room"), x, y, GOLD);
-        y = text(g, Component.translatable("gui.lebendeswerk.room.tip"), x, y, SOFT) + 3;
+        y = text(g, Component.translatable("gui.lebendeswerk.room.tip"), x, y, SOFT) + 1;
         for (RoomKind kind : RoomKind.values()) {
             boolean on = now.kind() == kind;
-            boolean over = inside(mouseX, mouseY, x - 1, y, SIDE_W - 6, 17);
-            g.fill(x - 1, y, x + SIDE_W - 7, y + 17, on ? 0xFF6A4326 : over ? 0xFF43464D : 0xFF2A2C31);
+            boolean over = inside(mouseX, mouseY, x - 1, y, SIDE_W - 6, 16);
+            g.fill(x - 1, y, x + SIDE_W - 7, y + 16, on ? 0xFF6A4326 : over ? 0xFF43464D : 0xFF2A2C31);
             g.blit(icon("room_" + kind.id()), x, y, 0, 0, 16, 16, 16, 16);
             Component name = Component.translatable("room.lebendeswerk." + kind.id());
-            g.drawString(font, name, x + 20, y + 5, on ? 0xFFFFFFFF : TEXT, false);
+            g.drawString(font, name, x + 20, y + 4, on ? 0xFFFFFFFF : TEXT, false);
             List<Component> tip = new ArrayList<>(List.of(name, Component.translatable("room.lebendeswerk." + kind.id() + ".tip").withStyle(ChatFormatting.GRAY)));
             if (on && kind.furnished()) {
                 tip.add(Component.translatable("gui.lebendeswerk.room.turn").withStyle(ChatFormatting.GOLD));
             }
             // Noch ein Klick auf denselben Raum dreht die Möbel.
             String next = new RoomKind.Use(kind, on && kind.furnished() ? (now.turn() + 1) % 4 : 0).toString();
-            buttons.add(new Button(x - 1, y, SIDE_W - 6, 17, tip, () -> press(Op.ROOM, selected, next)));
-            y += 18;
+            buttons.add(new Button(x - 1, y, SIDE_W - 6, 16, tip, () -> press(Op.ROOM, selected, next)));
+            y += 17;
         }
     }
 
@@ -563,7 +563,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
 
     /** Welche Aufträge aus AE2 das Haus annimmt. Der Punkt leuchtet, wenn ein ME-Netz anliegt. */
     private void jobs(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        int w = SIDE_W - 8;
+        int w = SIDE_W - 25;
         String mode = "gui.lebendeswerk.jobs." + menu.state.jobs();
         boolean linked = menu.state.orders() >= 0;
         boolean over = inside(mouseX, mouseY, x, y, w, 14);
@@ -574,6 +574,13 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         buttons.add(new Button(x, y, w, 14, List.of(Component.translatable(mode), Component.translatable(mode + ".tip").withStyle(ChatFormatting.GRAY),
                 linked ? Component.translatable("gui.lebendeswerk.jobs.open", menu.state.orders()).withStyle(ChatFormatting.GREEN)
                         : Component.translatable("gui.lebendeswerk.jobs.unlinked").withStyle(ChatFormatting.RED)), () -> press(Op.JOBS, 0, "")));
+        int bx = x + w + 2;
+        boolean overStore = linked && inside(mouseX, mouseY, bx, y, 15, 14);
+        g.fill(bx, y, bx + 15, y + 14, 0xFF0C0D0F);
+        g.fill(bx + 1, y + 1, bx + 14, y + 13, overStore ? 0xFF7C818B : 0xFF43464D);
+        g.blit(icon("store"), bx + 2, y + 1, 12, 12, 0, 0, 16, 16, 16, 16);
+        buttons.add(new Button(bx, y, 15, 14, List.of(Component.translatable("gui.lebendeswerk.store"), Component.translatable("gui.lebendeswerk.store.tip").withStyle(ChatFormatting.GRAY)),
+                linked ? () -> press(Op.STORE, 0, "") : null));
     }
 
     private void button(GuiGraphics g, int x, int y, Component label, ItemStack price, int mouseX, int mouseY, Runnable click) {

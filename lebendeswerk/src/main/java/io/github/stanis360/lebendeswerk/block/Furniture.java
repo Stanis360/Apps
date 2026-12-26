@@ -15,7 +15,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,7 +46,7 @@ import org.jetbrains.annotations.Nullable;
 public final class Furniture extends HorizontalDirectionalBlock {
     public enum Kind implements StringRepresentable {
         NIGHTSTAND, WARDROBE, LAMP, PLANT, FRIDGE, STOVE, COUNTER, SINK, CHAIR, TABLE, LOW_TABLE, SOFA_LEFT, SOFA_RIGHT, SHELF, FIREPLACE, DESK, TOILET, BASIN, TUB, WORKBENCH, SAW, CRATE,
-        PLANTER, TREE;
+        PLANTER, TREE, RACK;
 
         public final Fitting fitting = Fitting.valueOf(name());
 
@@ -122,6 +124,17 @@ public final class Furniture extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         Kind kind = state.getValue(KIND);
+        if (kind == Kind.RACK) {
+            NestBlockEntity nest = Creatures.at(level, pos);
+            if (nest != null && !level.isClientSide) {
+                if (player.isSecondaryUseActive()) {
+                    nest.openStore(player);
+                } else {
+                    nest.fetch(player, pos);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (player.isSecondaryUseActive()) {
             return HousePart.use(level, pos, player);
         }
@@ -140,6 +153,19 @@ public final class Furniture extends HorizontalDirectionalBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         return HousePart.use(level, pos, player);
+    }
+
+    /** Am Regal legt man ab, was man in der Hand hat. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        NestBlockEntity nest = state.getValue(KIND) == Kind.RACK && !player.isSecondaryUseActive() ? Creatures.at(level, pos) : null;
+        if (nest == null || stack.isEmpty()) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!level.isClientSide) {
+            nest.stow(player, stack);
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
     private static boolean near(ContainerLevelAccess access, Player player) {
