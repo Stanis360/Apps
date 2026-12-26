@@ -10,6 +10,7 @@ import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Graft;
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.RoomKind;
@@ -1015,6 +1016,50 @@ public final class WorkGameTests {
         helper.runAfterDelay(95, () -> {
             helper.assertTrue(nest.good(2).item().is(Items.BRICK) && nest.good(2).label().equals("50k"), "Platz behalten: " + nest.good(2));
             helper.succeed();
+        });
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 300)
+    public static void surplusMakesTheHouseBetterForGood(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 1);
+        put(nest, 0, 0, Organ.EMBER, 1);
+        helper.getLevel().removeBlock(chest(nest), false);
+        Growth growth = nest.metabolism.growth;
+        int cap = nest.metabolism.itemCap();
+        for (int i = 0; i < 400; i++) {
+            growth.eat("test:" + i, 1_000_000);
+        }
+        for (int i = 0; i < 50; i++) {
+            growth.spend(Growth.Branch.YIELD, true);
+            if (i < 20) {
+                growth.spend(Growth.Branch.HOUSE, true);
+                growth.spend(Growth.Branch.SUIT, true);
+            }
+        }
+        equal(helper, 3 * cap, nest.metabolism.itemCap(), "Vorrat");
+        FakePlayer player = player(helper);
+        ItemStack chestplate = Content.SUIT.get(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE).toStack();
+        int battery = Living.capacity(chestplate);
+        Living.bond(chestplate, 20);
+        equal(helper, 3 * battery, Living.capacity(chestplate), "Akku");
+        chestplate.set(Content.CHARGE.get(), 1000);
+        Living.drain(chestplate, 100, player);
+        equal(helper, 950, Living.energy(chestplate), "Verbrauch");
+        // Sand zu Glas darf mehr werden, Kupferstaub zu Barren nicht.
+        Item dust = dust(helper, "copper");
+        toggle(nest, 0, 0, Ways.SMELT);
+        toggle(nest, 0, 0, Ways.SMELT);
+        nest.metabolism.stock.add(new ItemStack(Items.SAND), 10, false);
+        nest.metabolism.stock.add(new ItemStack(dust), 10, false);
+        var registries = helper.getLevel().registryAccess();
+        NestBlockEntity copy = new NestBlockEntity(nest.getBlockPos(), nest.getBlockState());
+        copy.loadWithComponents(nest.saveWithFullMetadata(registries), registries);
+        equal(helper, growth.level(), copy.metabolism.growth.level(), "Stufe nach dem Laden");
+        helper.succeedWhen(() -> {
+            equal(helper, 0, nest.metabolism.stock.count(Items.SAND) + nest.metabolism.stock.count(dust), "Noch übrig");
+            equal(helper, 15, nest.metabolism.stock.count(Items.GLASS), "Glas");
+            equal(helper, 10, nest.metabolism.stock.count(Items.COPPER_INGOT), "Kupferbarren");
         });
     }
 }

@@ -3,6 +3,7 @@ package io.github.stanis360.lebendeswerk.client;
 import io.github.stanis360.lebendeswerk.Lebendeswerk;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.RoomKind;
@@ -68,6 +69,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private int selected;
     private int pressed = -1;
     private int scroll;
+    /** Ob rechts der Überfluss aufgeschlagen ist. */
+    private boolean feast;
     private int first;
 
     public WorkScreen(WorkMenu menu, Inventory inventory, Component title) {
@@ -395,7 +398,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             if (WorkMath.open(nest().stage(), selected)) {
                 rooms(g, x + 4, y + 5, mouseX, mouseY);
             } else {
-                overview(g, x + 4, y + 5, mouseX, mouseY);
+                if (feast && menu.state.orders() != -1) {
+                    feast(g, x + 4, y + 5, mouseX, mouseY);
+                } else {
+                    overview(g, x + 4, y + 5, mouseX, mouseY);
+                }
             }
             return;
         }
@@ -412,7 +419,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             y = text(g, status, x, y, color(report.status())) + 2;
         }
         if (organ.works) {
-            double speed = Metabolism.speed(this::organ, stage, selected, organ, level);
+            double speed = Metabolism.speed(this::organ, stage, selected, organ, level) * Growth.pace(menu.state.growth().spent()[Growth.Branch.PACE.ordinal()]);
             y = text(g, Component.translatable("gui.lebendeswerk.speed", number(speed)), x, y, TEXT);
             y = text(g, Component.translatable("gui.lebendeswerk.pulse", Math.round(Metabolism.pulse(this::organ, stage, selected) * 100)), x, y, SOFT);
             Map<Organ, Integer> sums = new LinkedHashMap<>();
@@ -551,7 +558,10 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         y = text(g, Component.translatable("gui.lebendeswerk.empty_2"), x, y, SOFT) + 6;
         y = styles(g, x, y, mouseX, mouseY);
         if (menu.state.orders() != -1) {
-            jobs(g, x, y + 1, mouseX, mouseY);
+            jobs(g, x, y, mouseX, mouseY);
+            Growth.View growth = menu.state.growth();
+            Component label = Component.translatable("gui.lebendeswerk.feast.row", growth.level());
+            row(g, x, y + 15, SIDE_W - 8, label, growth.free() > 0 ? 0xFFFFC23A : 0xFFFFFFFF, List.of(label, Component.translatable("gui.lebendeswerk.feast.tip").withStyle(ChatFormatting.GRAY)), mouseX, mouseY, () -> feast = true);
         }
         if (stage >= WorkMath.MAX_STAGE) {
             text(g, Component.translatable("gui.lebendeswerk.grown"), x, topPos + BUTTON_Y + 6, GOOD);
@@ -559,6 +569,55 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         }
         text(g, stage + 1 == Plan.WING ? Component.translatable("gui.lebendeswerk.next_wing") : Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
         button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), mouseX, mouseY, () -> press(Op.GROW, 0, ""));
+    }
+
+    /** Ein flacher Knopf mit einer Zeile Text. */
+    private void row(GuiGraphics g, int x, int y, int w, Component text, int color, List<Component> tip, int mouseX, int mouseY, @Nullable Runnable click) {
+        boolean over = click != null && inside(mouseX, mouseY, x, y, w, 14);
+        g.fill(x, y, x + w, y + 14, 0xFF0C0D0F);
+        g.fill(x + 1, y + 1, x + w - 1, y + 13, over ? 0xFF7C818B : 0xFF43464D);
+        g.drawString(font, text, x + (w < 20 ? (w - font.width(text) + 1) / 2 : 5), y + 3, click == null ? SOFT : color, false);
+        buttons.add(new Button(x, y, w, 14, tip, click));
+    }
+
+    /** Der Überfluss: was das Haus fressen darf und wofür es die Stufen nutzt. */
+    private void feast(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        Growth.View growth = menu.state.growth();
+        int w = SIDE_W - 8;
+        y = text(g, Component.translatable("gui.lebendeswerk.feast.row", growth.level()), x, y, GOLD) + 1;
+        g.fill(x, y, x + w, y + 6, 0xFF0C0D0F);
+        g.fill(x + 1, y + 1, x + 1 + (int) ((w - 2) * Mth.clamp(growth.progress(), 0, 1)), y + 5, 0xFFFF9A4A);
+        y = text(g, Component.translatable("gui.lebendeswerk.feast.sorts", growth.sorts()), x, y + 9, SOFT) + 2;
+        long limit = Growth.limit(growth.limit());
+        Component keep = limit == 0 ? Component.translatable("gui.lebendeswerk.feast.off") : Component.translatable("gui.lebendeswerk.feast.limit", shorten(limit));
+        row(g, x, y, w, keep, 0xFFFFFFFF, List.of(keep, Component.translatable("gui.lebendeswerk.feast.limit.tip").withStyle(ChatFormatting.GRAY)), mouseX, mouseY,
+                () -> press(Op.GROWTH, 2 * Growth.Branch.values().length, ""));
+        y = text(g, Component.translatable("gui.lebendeswerk.feast.free", growth.free()), x, y + 18, growth.free() > 0 ? GOLD : SOFT) + 1;
+        for (Growth.Branch branch : Growth.Branch.values()) {
+            int i = branch.ordinal();
+            int spent = growth.spent()[i];
+            String key = "gui.lebendeswerk.feast." + branch.name().toLowerCase(java.util.Locale.ROOT);
+            Component name = Component.translatable(key, spent);
+            List<Component> tip = List.of(name, effect(branch, spent, key).withStyle(ChatFormatting.GREEN), Component.translatable(key + ".tip").withStyle(ChatFormatting.GRAY));
+            row(g, x, y, 14, Component.literal("−"), 0xFFFFFFFF, tip, mouseX, mouseY, spent > 0 ? () -> press(Op.GROWTH, i + Growth.Branch.values().length, "") : null);
+            row(g, x + w - 14, y, 14, Component.literal("+"), 0xFFFFC23A, tip, mouseX, mouseY, growth.free() > 0 ? () -> press(Op.GROWTH, i, "") : null);
+            g.drawCenteredString(font, name, x + w / 2, y + 3, spent > 0 ? TEXT : SOFT);
+            buttons.add(new Button(x + 15, y, w - 30, 14, tip, null));
+            y += 16;
+        }
+        row(g, x, topPos + BUTTON_Y + 7, w, Component.translatable("gui.back"), 0xFFFFFFFF, List.of(Component.translatable("gui.back")), mouseX, mouseY, () -> feast = false);
+    }
+
+    private static MutableComponent effect(Growth.Branch branch, int level, String key) {
+        return switch (branch) {
+            case PACE -> Component.translatable(key + ".now", percent(Growth.pace(level) - 1));
+            case YIELD -> Component.translatable(key + ".now", percent(Growth.yield(level)), percent(Growth.oreYield(level)));
+            case SUIT, HOUSE -> Component.translatable(key + ".now", percent(Growth.room(level) - 1), percent(1 - Growth.thrift(level)));
+        };
+    }
+
+    private static String percent(double part) {
+        return part < 0.1 ? String.format("%.1f", part * 100) : Long.toString(Math.round(part * 100));
     }
 
     /** Welche Aufträge aus AE2 das Haus annimmt. Der Punkt leuchtet, wenn ein ME-Netz anliegt. */

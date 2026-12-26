@@ -1,5 +1,6 @@
 package io.github.stanis360.lebendeswerk.block;
 
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import java.util.List;
 import java.util.function.Function;
 import net.minecraft.world.entity.player.Player;
@@ -28,6 +29,9 @@ public interface Nerves {
 
     /** Die {@code most} häufigsten Dinge im Lager, das Häufigste zuerst. */
     List<Good> goods(int most);
+
+    /** Lässt das Haus einmal vom Überfluss abbeißen. Wahr, wenn es etwas gefressen hat. */
+    boolean feast(Growth growth);
 
     /** Legt etwas ins Lager und gibt zurück, wie viel hineinging. */
     int put(ItemStack stack, Player player);

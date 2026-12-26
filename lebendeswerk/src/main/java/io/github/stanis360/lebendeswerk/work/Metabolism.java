@@ -3,11 +3,13 @@ package io.github.stanis360.lebendeswerk.work;
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.WorkConfig;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.LinkedHashMap;
@@ -65,6 +67,8 @@ public final class Metabolism {
     public double usage;
 
     public final Orders orders = new Orders();
+    public final Growth growth = new Growth();
+    private final Map<String, Double> rests = new HashMap<>();
     /** Was von außen bestellt werden kann. Die Zahl ändert sich mit jedem Umbau. */
     public List<Recipe> offers = List.of();
     public int offered;
@@ -76,16 +80,20 @@ public final class Metabolism {
     /** Ob seit dem letzten Nachsehen Gas entwichen ist. */
     public boolean vented;
 
+    private int roomy(int cap) {
+        return (int) Math.min(Integer.MAX_VALUE / 2, cap * Growth.room(growth.spent(Growth.Branch.HOUSE)));
+    }
+
     public int itemCap() {
-        return WorkMath.itemCap(fat);
+        return roomy(WorkMath.itemCap(fat));
     }
 
     public int juiceCap() {
-        return WorkMath.juiceCap(fat);
+        return roomy(WorkMath.juiceCap(fat));
     }
 
     public long energyCap() {
-        return WorkMath.energyCap(fat);
+        return (long) (WorkMath.energyCap(fat) * Growth.room(growth.spent(Growth.Branch.HOUSE)));
     }
 
     @Nullable
@@ -305,6 +313,7 @@ public final class Metabolism {
 
     public void tick() {
         double used = 0;
+        double pace = WorkConfig.speed() * Growth.pace(growth.spent(Growth.Branch.PACE));
         for (Cell cell : cells) {
             if (cell == null) {
                 continue;
@@ -318,7 +327,7 @@ public final class Metabolism {
                 cell.status = Status.BLOODLESS;
                 continue;
             }
-            cell.charge = Math.min(cell.charge + cell.speed * WorkConfig.speed() / 20, Math.max(cell.wanted, cell.speed * WorkConfig.speed() / 10));
+            cell.charge = Math.min(cell.charge + cell.speed * pace / 20, Math.max(cell.wanted, cell.speed * pace / 10));
             if (cell.sleep > 0 && cell.seen == stock.version) {
                 cell.sleep--;
                 continue;
@@ -438,7 +447,7 @@ public final class Metabolism {
                 n = Math.min(n, here);
             }
         }
-        double cost = cost(way);
+        double cost = price(way);
         if (cost > 0) {
             n = (long) Math.min(n, energy / cost);
             if (n == 0) {
@@ -450,7 +459,7 @@ public final class Metabolism {
 
     private void finish(Cell cell, Way way, int n, Orders.Order order, int step) {
         cell.charge -= n * way.work();
-        energy = Math.max(0, energy - (long) Math.ceil(cost(way) * n));
+        energy = Math.max(0, energy - (long) Math.ceil(price(way) * n));
         way.drinks().forEach((juice, amount) -> {
             if (!juice.equals(order.recipe.handed(step))) {
                 juices.computeIfPresent(juice, (k, v) -> v - amount * n <= 0 ? null : v - amount * n);
@@ -463,7 +472,7 @@ public final class Metabolism {
             }
         });
         for (ItemStack made : way.makes()) {
-            orders.out.add(made, made.getCount() * n, true);
+            orders.out.add(made, made.getCount() * n + extra(way, made.getCount() * n), true);
         }
         order.done[step] += n;
         if (order.finished()) {
@@ -521,7 +530,7 @@ public final class Metabolism {
         if (cell.organ == Organ.ARMS) {
             n = Math.min(n, 1);
         }
-        double cost = cost(way);
+        double cost = price(way);
         if (cost > 0) {
             n = (int) Math.min(n, energy / cost);
             if (n == 0) {
@@ -531,19 +540,41 @@ public final class Metabolism {
         return n;
     }
 
+    /** Was ein Vorgang in diesem Haus kostet. */
+    private double price(Way way) {
+        return cost(way) * Growth.thrift(growth.spent(Growth.Branch.HOUSE));
+    }
+
+    /** Was die Ausbeute an ganzen Stücken dazugibt. Der Rest zählt beim nächsten Mal mit. */
+    private int extra(Way way, int count) {
+        int level = growth.spent(Growth.Branch.YIELD);
+        double bonus = level == 0 ? 0 : switch (way.gain()) {
+            case NONE -> 0;
+            case ORE -> Growth.oreYield(level);
+            case FULL -> Growth.yield(level);
+        };
+        if (bonus == 0) {
+            return 0;
+        }
+        double sum = rests.getOrDefault(way.id(), 0.0) + count * bonus;
+        int whole = (int) (sum + 1e-9);
+        rests.put(way.id(), sum - whole);
+        return whole;
+    }
+
     public static double cost(Way way) {
         return way.work() * WorkConfig.energy();
     }
 
     private void finish(Cell cell, Way way, int n) {
         cell.charge -= n * way.work();
-        energy = Math.max(0, energy - (long) Math.ceil(cost(way) * n));
+        energy = Math.max(0, energy - (long) Math.ceil(price(way) * n));
         for (Way.Need need : way.items()) {
             stock.take(need.ingredient(), need.count() * n);
         }
         way.drinks().forEach((juice, amount) -> juices.computeIfPresent(juice, (k, v) -> v - amount * n <= 0 ? null : v - amount * n));
         for (ItemStack made : way.makes()) {
-            stock.add(made, made.getCount() * n, true);
+            stock.add(made, made.getCount() * n + extra(way, made.getCount() * n), true);
         }
         way.juices().forEach((juice, amount) -> {
             int kept = pour(juice, amount * n, false);

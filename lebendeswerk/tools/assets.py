@@ -858,7 +858,7 @@ TREE = [('root', None, 'nest', 'task'), ('eats', 'root', 'stomach', 'task'), ('d
         ('breath', 'living_steel', 'lung', 'task'), ('acid', 'breath', 'acid', 'task'), ('acid_ore', 'acid', 'stomach', 'goal'), ('chlorine', 'breath', 'lung', 'task'), ('pure_ore', 'chlorine', 'kidney', 'challenge'),
         ('chitin', 'breath', 'chitin', 'task'), ('living_netherite', 'living_diamond', 'living_netherite', 'challenge'), ('stage_5', 'stage_4', 'nest', 'challenge'), ('organ_5', 'organ_4', 'nerve', 'challenge'),
         ('living_chestplate', 'living_netherite', 'living_chestplate', 'goal'), ('suit', 'living_chestplate', 'living_helmet', 'challenge'), ('graft_shield', 'living_chestplate', 'graft_shield', 'task'),
-        ('graft_flight', 'living_chestplate', 'graft_flight', 'challenge'), ('style', 'root', 'nest', 'task'), ('home', 'root', 'nest', 'task'), ('stage_6', 'stage_5', 'nest', 'challenge')]
+        ('graft_flight', 'living_chestplate', 'graft_flight', 'challenge'), ('style', 'root', 'nest', 'task'), ('home', 'root', 'nest', 'task'), ('stage_6', 'stage_5', 'nest', 'challenge'), ('feast', 'root', 'nest', 'goal')]
 for name, parent, symbol, frame in TREE:
     key = f'advancement.{MOD}.{name}'
     display = {'icon': {'id': f'{MOD}:{symbol}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}

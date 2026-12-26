@@ -22,6 +22,7 @@ import io.github.stanis360.lebendeswerk.block.Good;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.block.Nerves;
 import io.github.stanis360.lebendeswerk.logic.Body;
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import io.github.stanis360.lebendeswerk.logic.Plan;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import java.util.ArrayDeque;
@@ -148,6 +149,33 @@ public final class MeNerves implements Nerves {
             out.add(new Good(((AEItemKey) entry.getKey()).toStack(), entry.getLongValue()));
         }
         return out.reversed();
+    }
+
+    @Override
+    public boolean feast(Growth growth) {
+        if (growth.limit() == 0 || !linked()) {
+            return false;
+        }
+        AEItemKey best = null;
+        double most = 0;
+        long bite = 0;
+        for (Object2LongMap.Entry<AEKey> entry : hub.getGrid().getStorageService().getCachedInventory()) {
+            // AEItemKey.hasComponents antwortet in AE2 19.2 verkehrt herum, darum zählt hier der Gegenstand selbst. Besonderes wie Verzaubertes oder volle Rucksäcke rührt das Haus nie an.
+            if (entry.getLongValue() > growth.limit() && entry.getKey() instanceof AEItemKey key && key.getReadOnlyStack().isComponentsPatchEmpty()
+                    && key.getReadOnlyStack().getMaxStackSize() > 1) {
+                double gain = growth.gain(key.getId().toString(), entry.getLongValue());
+                if (gain > most) {
+                    best = key;
+                    most = gain;
+                    bite = growth.bite(entry.getLongValue());
+                }
+            }
+        }
+        long eaten = best == null ? 0 : hub.getGrid().getStorageService().getInventory().extract(best, bite, Actionable.MODULATE, IActionSource.empty());
+        if (eaten > 0) {
+            growth.eat(best.getId().toString(), eaten);
+        }
+        return eaten > 0;
     }
 
     @Override

@@ -70,6 +70,9 @@ public final class Content {
     /** Strom in einem Anzugteil, in FE. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGE = COMPONENTS.registerComponentType("charge",
             b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Wie viele Stufen vom Überfluss das Haus an diesen Anzug weitergegeben hat. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> BOND = COMPONENTS.registerComponentType("bond",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
     /** Eingesetzte Module mit ihrer Stufe. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<String, Integer>>> GRAFTS = COMPONENTS.registerComponentType("grafts",
             b -> b.persistent(Codec.unboundedMap(Codec.STRING, Codec.INT)).networkSynchronized(ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)));

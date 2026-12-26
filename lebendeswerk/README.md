@@ -225,6 +225,33 @@ Der Punkt daneben leuchtet grün, wenn ein ME-Netz mit Strom anliegt.
 
 Baust du Organe um, während ein Auftrag läuft, kann sich der Weg ändern. Bleibt der Auftrag in AE2 dann stehen, brich ihn ab und bestell neu. Zwei getrennte ME-Netze dürfen nicht beide am Haus anliegen, sonst werden sie eins.
 
+### Lagerraum und Terminal in jeder Wand
+
+Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Dasselbe macht der kleine Knopf im Menü. Was in der Werkbank liegt, bleibt dort.
+
+Der Wohnraum **Lager** hat bis zu 24 Regale. Sie zeigen, wovon am meisten da ist, und wie viel. Eine Sorte behält ihren Platz, solange sie dazugehört.
+
+- Klick mit leerer Hand holt einen Stapel.
+- Klick mit etwas in der Hand legt es ab.
+- Ducken und klicken öffnet das ganze Lager.
+
+Ohne AE2 zeigen die Regale den Vorrat vom Haus.
+
+### Überfluss
+
+Das Haus frisst, was im ME-Lager zu viel ist, und wird davon **für immer** besser. Ein Ende gibt es nicht. Von allein frisst es nichts. Im Menü unter „Überfluss“ stellst du ein, wie viel von jeder Sorte immer bleiben muss: 10 000 bis 100 Millionen. Nur was darüber liegt, verschwindet, alle zwei Sekunden ein Happen. Werkzeug, Verzaubertes, volle Rucksäcke und alles, was sich nicht stapeln lässt, rührt es nie an.
+
+Jede Sorte sättigt. Die ersten 1000 Stück bringen so viel wie die nächsten 2000 und die 4000 danach. **Viele Sorten bringen also mehr als sehr viel von einer.** Stufe 1 gibt es nach 1000 Stück einer Sorte, 50 Sorten zu je einer Million reichen für etwa Stufe 47.
+
+Jede Stufe gibst du für eines davon aus und kannst sie jederzeit kostenlos umlegen:
+
+| Zweig | Wirkung |
+|---|---|
+| Tempo | alle Organe 5 % schneller je Stufe |
+| Ausbeute | mehr aus Leber und Ofen, nähert sich dem Doppelten (Stufe 10: 17 %, Stufe 50: 50 %). Bei Erz höchstens 6 %, bei Barren, Staub und Edelsteinen aus dem Ofen nichts, sonst gäbe es Endlosschleifen |
+| Anzug | Akku 10 % größer je Stufe, Module brauchen weniger. Der Anzug übernimmt es, wenn du damit im Haus stehst, und behält es überall |
+| Haus | 10 % mehr Platz für Vorrat, Säfte und Strom je Stufe, weniger Verbrauch |
+
 ## Rohre, Kabel, AE2
 
 Jede Wand nimmt Items, Flüssigkeiten und Strom an. Herausziehen lassen sich nur Dinge, die das Werk selbst gemacht hat, und nur, was es nicht mehr braucht. Es nimmt nur an, womit ein Organ etwas anfangen kann, es kann sich also nicht mit falschen Sachen vollstopfen.
@@ -258,6 +285,7 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `organ_2` bis `organ_5` | ein Organ auf diese Stufe gebracht |
 | `style` | dem Haus einen anderen Stil gegeben |
 | `home` | einen Wohnraum eingerichtet |
+| `feast` | eine Stufe durch Überfluss erreicht |
 | `pet` | ein Auge gestreichelt |
 
 ## Anpassen

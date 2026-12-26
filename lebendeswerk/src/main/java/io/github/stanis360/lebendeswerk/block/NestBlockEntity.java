@@ -4,7 +4,9 @@ import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.Lebendeswerk;
 import io.github.stanis360.lebendeswerk.WorkConfig;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
+import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.logic.Body;
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.RoomKind;
@@ -133,6 +135,8 @@ public final class NestBlockEntity extends BlockEntity {
     /** Was in den Regalen steht, nach ihrer Nummer. */
     private List<Good> goods = List.of();
     private boolean linked;
+    /** Stufe beim letzten Happen. */
+    private int grown;
 
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(Content.NEST_ENTITY.get(), pos, state);
@@ -184,7 +188,7 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     boolean worthKeeping() {
-        if (stage > 1 || style != Style.MODERN || !rooms.isEmpty() || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.orders.isEmpty() || !metabolism.juices.isEmpty()) {
+        if (stage > 1 || style != Style.MODERN || !rooms.isEmpty() || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.orders.isEmpty() || !metabolism.growth.eaten.isEmpty() || !metabolism.juices.isEmpty()) {
             return true;
         }
         for (int i = 0; i < organs.getSlots(); i++) {
@@ -422,6 +426,9 @@ public final class NestBlockEntity extends BlockEntity {
         }
         if (time % 40 == 0) {
             stockShelves();
+            if (nerves != null && nerves.feast(metabolism.growth)) {
+                bite();
+            }
         }
         if (time % 600 == 0) {
             awarded.clear();
@@ -668,6 +675,15 @@ public final class NestBlockEntity extends BlockEntity {
                 setChanged();
             }
             case STORE -> openStore(player);
+            case GROWTH -> {
+                int branches = Growth.Branch.values().length;
+                if (action.index() == 2 * branches) {
+                    metabolism.growth.nextLimit();
+                } else if (action.index() >= 0 && action.index() < 2 * branches) {
+                    metabolism.growth.spend(Growth.Branch.values()[action.index() % branches], action.index() < branches);
+                }
+                setChanged();
+            }
             case STYLE -> restyle(player, Style.of(action.program()));
             case ROOM -> furnish(player, action.index(), RoomKind.Use.of(action.program()));
             case TAKE -> {
@@ -709,6 +725,7 @@ public final class NestBlockEntity extends BlockEntity {
     public void nurse() {
         for (Player player : level.getEntitiesOfClass(Player.class, body().bounds())) {
             for (EquipmentSlot slot : EquipmentSlot.values()) {
+                Living.bond(player.getItemBySlot(slot), metabolism.growth.spent(Growth.Branch.SUIT));
                 IEnergyStorage battery = player.getItemBySlot(slot).getCapability(Capabilities.EnergyStorage.ITEM);
                 // Ein Rest bleibt für die Organe.
                 long spare = metabolism.energy - NURSE_KEEPS;
@@ -834,6 +851,19 @@ public final class NestBlockEntity extends BlockEntity {
         return rack < goods.size() ? goods.get(rack) : Good.NONE;
     }
 
+    /** Ein Happen vom Überfluss. Man hört ihn, wenn man in der Nähe ist. */
+    private void bite() {
+        setChanged();
+        int now = metabolism.growth.level();
+        if (now > grown) {
+            level.playSound(null, worldPosition, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.6f, 0.7f);
+            award("feast");
+        } else if (level.random.nextInt(8) == 0) {
+            level.playSound(null, worldPosition, SoundEvents.GENERIC_EAT, SoundSource.BLOCKS, 0.4f, 0.6f);
+        }
+        grown = now;
+    }
+
     /** Räumt die Regale ein. Was schon irgendwo steht, bleibt an seinem Platz, damit man nicht danebengreift. */
     private void stockShelves() {
         boolean now = nerves != null && nerves.linked();
@@ -927,7 +957,7 @@ public final class NestBlockEntity extends BlockEntity {
         }
         // Kopie, weil das Paket erst später in einem anderen Faden verschickt wird.
         return new WorkState(containerId, metabolism.energy, metabolism.energyCap(), metabolism.usage, metabolism.itemCap(), metabolism.juiceCap(), things, new LinkedHashMap<>(metabolism.juices), reports,
-                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2);
+                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2, metabolism.growth.view());
     }
 
     // ---------------------------------------------------------------- Rohre und Kabel
@@ -1090,6 +1120,10 @@ public final class NestBlockEntity extends BlockEntity {
                 .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("stock", t));
         tag.put("orders", metabolism.orders.save());
         tag.put("nerves", nerveData);
+        CompoundTag eaten = new CompoundTag();
+        metabolism.growth.eaten.forEach(eaten::putLong);
+        tag.put("eaten", eaten);
+        tag.putIntArray("growth", metabolism.growth.saved());
         Stock.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), metabolism.orders.out.entries)
                 .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("ordered", t));
         if (owner != null) {
@@ -1147,6 +1181,11 @@ public final class NestBlockEntity extends BlockEntity {
             Stock.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), stock).resultOrPartial(Lebendeswerk.LOG::error).ifPresent(metabolism.stock.entries::addAll);
         }
         nerveData = tag.getCompound("nerves");
+        CompoundTag eaten = tag.getCompound("eaten");
+        Map<String, Long> sorts = new java.util.HashMap<>();
+        eaten.getAllKeys().forEach(key -> sorts.put(key, eaten.getLong(key)));
+        metabolism.growth.load(sorts, tag.getIntArray("growth"));
+        grown = metabolism.growth.level();
         metabolism.orders.load(tag.getList("orders", Tag.TAG_COMPOUND));
         metabolism.orders.out.entries.clear();
         if (tag.contains("ordered")) {

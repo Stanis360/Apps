@@ -2,6 +2,7 @@ package io.github.stanis360.lebendeswerk.item;
 
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.logic.Graft;
+import io.github.stanis360.lebendeswerk.logic.Growth;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -82,13 +83,25 @@ public interface Living {
     }
 
     static int capacity(ItemStack stack) {
-        return Graft.capacity(Math.min(Graft.STORE.max, installed(stack, Graft.STORE)));
+        return (int) Math.min(Integer.MAX_VALUE, Graft.capacity(Math.min(Graft.STORE.max, installed(stack, Graft.STORE))) * Growth.room(bond(stack)));
+    }
+
+    /** Was der Überfluss im Haus dem Anzug gebracht hat. Er behält es überall. */
+    static int bond(ItemStack stack) {
+        return stack.getOrDefault(Content.BOND.get(), 0);
+    }
+
+    static void bond(ItemStack stack, int level) {
+        if (is(stack) && bond(stack) != level) {
+            stack.set(Content.BOND.get(), level);
+            stack.set(Content.CHARGE.get(), Math.min(energy(stack), capacity(stack)));
+        }
     }
 
     /** Verbraucht Strom. Reicht er nicht ganz, ist danach alles leer. Wer im Kreativmodus ist, zahlt nichts. */
     static void drain(ItemStack stack, long amount, Player player) {
         if (!player.hasInfiniteMaterials() && amount > 0) {
-            stack.set(Content.CHARGE.get(), (int) Math.max(0, energy(stack) - amount));
+            stack.set(Content.CHARGE.get(), (int) Math.max(0, energy(stack) - Math.ceil(amount * Growth.thrift(bond(stack)))));
         }
     }
 
@@ -111,6 +124,9 @@ public interface Living {
 
     static void describe(ItemStack stack, List<Component> lines) {
         lines.add(Component.translatable("gui.lebendeswerk.energy", String.format("%,d", energy(stack)), String.format("%,d", capacity(stack))).withStyle(ChatFormatting.GOLD));
+        if (bond(stack) > 0) {
+            lines.add(Component.translatable("gui.lebendeswerk.bond", bond(stack), Math.round((Growth.room(bond(stack)) - 1) * 100), Math.round((1 - Growth.thrift(bond(stack))) * 100)).withStyle(ChatFormatting.GREEN));
+        }
         List<Component> found = new ArrayList<>();
         for (Graft graft : Graft.values()) {
             int level = installed(stack, graft);
