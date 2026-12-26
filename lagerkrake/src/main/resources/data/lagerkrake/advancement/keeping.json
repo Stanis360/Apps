@@ -1,0 +1,20 @@
+{
+  "parent": "lagerkrake:crafted",
+  "display": {
+    "icon": {
+      "id": "minecraft:torch"
+    },
+    "title": {
+      "translate": "advancement.lagerkrake.keeping"
+    },
+    "description": {
+      "translate": "advancement.lagerkrake.keeping.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

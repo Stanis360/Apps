@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "lagerkrake:kraken_barrel"
+    },
+    "title": {
+      "translate": "advancement.lagerkrake.root"
+    },
+    "description": {
+      "translate": "advancement.lagerkrake.root.text"
+    },
+    "frame": "task",
+    "background": "lagerkrake:textures/block/barrel_side.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "lagerkrake:kraken_barrel"
+          }
+        ]
+      }
+    }
+  }
+}

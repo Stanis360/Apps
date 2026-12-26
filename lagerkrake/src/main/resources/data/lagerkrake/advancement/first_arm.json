@@ -1,0 +1,20 @@
+{
+  "parent": "lagerkrake:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancement.lagerkrake.first_arm"
+    },
+    "description": {
+      "translate": "advancement.lagerkrake.first_arm.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

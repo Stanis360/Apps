@@ -1,0 +1,20 @@
+{
+  "parent": "lagerkrake:first_arm",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancement.lagerkrake.learned"
+    },
+    "description": {
+      "translate": "advancement.lagerkrake.learned.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "lagerkrake:first_arm",
+  "display": {
+    "icon": {
+      "id": "minecraft:cod"
+    },
+    "title": {
+      "translate": "advancement.lagerkrake.grown"
+    },
+    "description": {
+      "translate": "advancement.lagerkrake.grown.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
