@@ -86,6 +86,7 @@ ORGANS = {
     'gall': ('#5c9a32', '#2f5a1e', '#a8dc62'), 'liver': ('#8a3a30', '#4c1c1c', '#c0705a'), 'kidney': ('#3f78b8', '#1f3f70', '#86bdf0'),
     'marrow': ('#e6d9bc', '#a08c68', '#fffaea'), 'fat': ('#e8c25a', '#a87a28', '#fff0a8'), 'nerve': ('#7a4ab0', '#40246a', '#bc92f0'),
     'lung': ('#c98a9c', '#7c4a62', '#f2c4d0'), 'acid': ('#b0a02c', '#5c5414', '#ece070'),
+    'arms': ('#d8dade', '#7a7e86', '#ffffff'),
 }
 for name, (mid, dark, light) in ORGANS.items():
     t = solid(mid) * grain(.1)
@@ -182,6 +183,13 @@ organ('acid', [cube((4, 3, 4), (12, 9.4, 12), 'acid'), cube((5, 2, 5), (11, 3, 1
                *[cube((x, 5, z), (x + 2, 7, z + 2), 'bone') for x, z in ((2.4, 7), (11.6, 7))], *pair((7, 5, 11.6), (9, 7, 13.4), 'bone')],
       [c for x, y, s in ((4.8, 6.6, 1.6), (9.6, 7, 1.4), (5.4, 3.8, 1.2), (9.2, 4, 1.8)) for c in pair((x, y, 11.8), (x + s, y + s, 12.4), 'glow')]
       + [cube((3.6, 6, 5), (4.2, 8, 7), 'glow'), cube((11.8, 4, 9), (12.4, 6, 11), 'glow'), cube((7, 14.4, 7), (9, 15, 9), 'glow')])
+
+organ('arms', [cube((5.6, 12, 5.6), (10.4, 14.8, 10.4), 'bone'), cube((6.6, 9.6, 6.6), (9.4, 12, 9.4), 'arms'),
+               *[c for m in (0, 1) for c in (lambda f: [f((9.4, 9.8, 7), (12.8, 11.4, 9), 'arms'), f((11.8, 6, 6.8), (13.8, 11.8, 9.2), 'bone'), f((12, 2.8, 7), (13.6, 6, 9), 'arms'),
+                                                       f((10.6, 1.6, 6.8), (13.8, 3, 9.2), 'bone'), f((10.2, .2, 7.4), (11.2, 1.8, 8.6), 'arms'), f((12.8, .2, 7.4), (13.8, 1.8, 8.6), 'arms')])
+                 (lambda a, b, t, m=m: cube(a, b, t) if m == 0 else cube((16 - b[0], a[1], a[2]), (16 - a[0], b[1], b[2]), t))]],
+      [cube((7, 9, 7), (9, 9.7, 9), 'glow'), *[cube((x, 7, z), (x + .8, 10.4, z + .5), 'glow') for x in (12.4, 2.8) for z in (6.5, 9)], *[cube((x, 3.6, z), (x + .8, 5.4, z + .4), 'glow') for x in (12.4, 2.8) for z in (6.8, 8.8)],
+       cube((5.2, 13, 7), (5.8, 14, 9), 'glow'), cube((10.2, 13, 7), (10.8, 14, 9), 'glow')])
 
 # ------------------------------------------------------------------ Haus: Wände, Glas, Stufen, Grundstein
 
@@ -335,6 +343,115 @@ for y in (6, 9, 12):
     t[chitin & (Y == y + 1)] = (*rgb('#a898cc'), 255)
 icon('chitin', t)
 
+claw = np.zeros((16, 16), bool)
+for k in range(2):
+    m = (lambda x: x) if k == 0 else (lambda x: 15 - x)
+    for x, y in ((6, 3), (5, 3), (4, 4), (3, 5), (3, 6), (3, 7), (4, 8), (4, 9), (3, 10), (2, 11), (2, 12), (3, 13), (5, 10), (6, 11), (6, 12), (5, 13), (4, 3), (4, 5), (4, 6), (4, 7)):
+        claw[y, m(x)] = True
+claw |= box(6, 1, 9, 4)
+icon('arms', dots(tinted('arms', claw, '#1b1c20'), '#ff8038', (7, 3), (8, 3), (3, 6), (12, 6), (4, 9), (11, 9)))
+
+# --- Anzug: Rüstungstextur 64 × 32 nach dem Plan von Minecraft, dazu eine Lage nur mit leuchtenden Adern
+SUIT_WHITE, SUIT_DARK, SUIT_LINE, SUIT_VEIN = '#dcdfe3', '#33363c', '#17181b', '#ff8038'
+
+
+def armor(paint):
+    base, light = np.zeros((32, 64, 4)), np.zeros((32, 64, 4))
+    noise = 1 - .03 + .06 * rng.rand(32, 64)
+
+    def fill(x, y, w, h, color):
+        base[y:y + h, x:x + w, :3] = rgb(color) * noise[y:y + h, x:x + w, None]
+        base[y:y + h, x:x + w, 3] = 255
+
+    def vein(*points):
+        for x, y in points:
+            base[y, x] = (*rgb(SUIT_VEIN), 255)
+            light[y, x] = (*rgb(SUIT_VEIN), 255)
+    paint(fill, vein)
+    return base, light
+
+
+def outer(fill, vein):
+    # Helm: weiße Schale, dunkles Visier rundum, glühende Augen
+    fill(8, 0, 8, 8, SUIT_WHITE)
+    fill(11, 0, 2, 8, SUIT_DARK)
+    fill(0, 8, 32, 8, SUIT_WHITE)
+    fill(8, 8, 8, 8, SUIT_DARK)
+    fill(8, 8, 8, 2, SUIT_WHITE)
+    fill(8, 14, 8, 2, SUIT_WHITE)
+    fill(10, 13, 4, 3, SUIT_LINE)
+    fill(2, 11, 4, 3, SUIT_DARK)
+    fill(18, 11, 4, 3, SUIT_DARK)
+    fill(24, 14, 8, 2, SUIT_DARK)
+    vein((9, 11), (10, 11), (13, 11), (14, 11), (10, 12), (13, 12), (3, 12), (4, 12), (19, 12), (20, 12), (27, 9), (28, 9), (27, 10), (28, 11), (27, 12), (28, 13), (11, 1), (12, 3), (11, 5), (12, 7))
+    # Brust: weiße Platten über dunklem Gewebe, Herz in der Mitte
+    fill(20, 16, 8, 4, SUIT_WHITE)
+    fill(16, 20, 24, 12, SUIT_DARK)
+    fill(20, 20, 3, 6, SUIT_WHITE)
+    fill(25, 20, 3, 6, SUIT_WHITE)
+    fill(21, 28, 6, 4, SUIT_WHITE)
+    fill(23, 28, 2, 4, SUIT_DARK)
+    fill(32, 20, 8, 4, SUIT_WHITE)
+    fill(33, 27, 6, 3, SUIT_WHITE)
+    vein((23, 22), (24, 22), (23, 23), (24, 23), (23, 24), (24, 24), (23, 21), (24, 25), (22, 26), (21, 27), (25, 26), (26, 27), (23, 26), (24, 27), (35, 24), (36, 24), (35, 25), (36, 26), (35, 30), (36, 31), (17, 23), (18, 25), (17, 27),
+         (29, 23), (30, 25), (29, 27))
+    # Arme: helle Schulter, dunkler Ärmel, heller Handschuh
+    fill(44, 16, 8, 4, SUIT_WHITE)
+    fill(40, 20, 16, 12, SUIT_DARK)
+    fill(40, 20, 16, 4, SUIT_WHITE)
+    fill(40, 28, 16, 3, SUIT_WHITE)
+    fill(48, 16, 4, 4, SUIT_LINE)
+    vein((45, 24), (46, 25), (45, 26), (46, 27), (41, 25), (42, 26), (53, 24), (54, 25), (53, 26), (49, 25), (50, 26), (45, 21), (46, 21))
+    # Stiefel
+    fill(8, 16, 4, 4, SUIT_LINE)
+    fill(0, 26, 16, 6, SUIT_WHITE)
+    fill(0, 30, 16, 2, SUIT_DARK)
+    vein(*[(x, 29) for x in range(16)], (5, 27), (6, 28), (1, 27), (9, 27), (13, 27))
+
+
+def inner(fill, vein):
+    fill(16, 27, 24, 5, SUIT_DARK)
+    fill(20, 28, 8, 2, SUIT_WHITE)
+    fill(4, 16, 4, 4, SUIT_DARK)
+    fill(0, 20, 16, 12, SUIT_DARK)
+    fill(4, 21, 4, 4, SUIT_WHITE)
+    fill(0, 21, 3, 6, SUIT_WHITE)
+    fill(12, 21, 4, 3, SUIT_WHITE)
+    fill(4, 27, 4, 2, SUIT_WHITE)
+    vein((23, 28), (24, 29), (5, 25), (6, 26), (5, 29), (6, 30), (1, 27), (1, 28), (2, 29), (13, 24), (14, 25), (13, 26), (14, 27), (9, 23), (10, 24), (9, 25))
+
+
+for number, paint in ((1, outer), (2, inner)):
+    base, light = armor(paint)
+    png(f'models/armor/living_layer_{number}', base)
+    png(f'models/armor/living_glow_{number}', light)
+SHAPES = {'helmet': box(3, 3, 12, 11) & ~box(5, 9, 10, 11), 'chestplate': box(4, 3, 11, 13) | box(1, 3, 14, 7) & ~box(6, 2, 9, 4), 'leggings': box(3, 2, 12, 13) & ~box(7, 6, 8, 13), 'boots': (box(2, 5, 6, 12) | box(9, 5, 13, 12)) & ~box(20, 0, 20, 0)}
+SHAPES['chestplate'] &= ~box(6, 2, 9, 4)
+DARKS = {'helmet': box(4, 6, 11, 8), 'chestplate': box(5, 9, 10, 10) | box(1, 6, 2, 7) | box(13, 6, 14, 7), 'leggings': box(3, 6, 12, 7), 'boots': box(2, 11, 13, 12)}
+LIGHTS = {'helmet': ((5, 7), (6, 7), (9, 7), (10, 7)), 'chestplate': ((7, 6), (8, 6), (7, 7), (8, 7), (7, 8), (6, 9), (9, 10), (8, 11)), 'leggings': ((5, 4), (10, 4), (5, 8), (4, 9), (10, 8), (11, 9), (5, 11)), 'boots': ((3, 9), (4, 9), (5, 9), (10, 9), (11, 9), (12, 9))}
+for name, mask in SHAPES.items():
+    t = shade(mask, '#17181b', '#9da2aa', SUIT_WHITE, '#ffffff')
+    t[mask & DARKS[name]] = (*rgb(SUIT_DARK), 255)
+    icon(f'living_{name}', dots(t, SUIT_VEIN, *LIGHTS[name]))
+
+# Module: eine dunkle Kapsel mit weißem Rand, darin ein farbiges Zeichen aus 8 × 8 Pixeln
+GRAFTS = {
+    'sight': ('#9be8ff', '........|..####..|.#....#.|#..##..#|#..##..#|.#....#.|..####..|........'), 'breath': ('#a6e4ff', '....##..|...#..#.|......#.|######..|........|#####...|.....#..|...##...'),
+    'feed': ('#ffb050', '......##|...#..#.|..####..|.######.|.######.|.######.|..####..|........'), 'flight': ('#ffffff', '#......#|##....##|###..###|########|.######.|..#..#..|........|........'),
+    'heal': ('#ff5a6a', '........|.##..##.|########|########|.######.|..####..|...##...|........'), 'stride': ('#9be83c', '........|#..#....|.#..#...|..#..#..|..#..#..|.#..#...|#..#....|........'),
+    'jump': ('#ffd75a', '...##...|..####..|.######.|########|...##...|...##...|........|.######.'), 'soft': ('#d8c8ff', '......#.|....##..|...###..|..####..|.####...|.###....|.#......|#.......'),
+    'magnet': ('#ff5040', '.##..##.|.##..##.|........|.##..##.|.##..##.|.######.|..####..|........'), 'shield': ('#c4cad4', '.######.|########|########|########|.######.|.######.|..####..|...##...'),
+    'store': ('#ff8038', '....##..|...##...|..##....|.######.|...###..|...##...|..##....|..#.....')}
+for name, (color, sign) in GRAFTS.items():
+    t = shade(box(2, 2, 13, 13), '#17181b', '#8a8e96', '#c9cdd3', '#ffffff')
+    t[box(3, 3, 12, 12)] = (*rgb('#26282d'), 255)
+    for y, line in enumerate(sign.split('|')):
+        for x, c in enumerate(line):
+            if c == '#':
+                t[y + 4, x + 4] = (*rgb(color) * (1.1 - .05 * y), 255)
+    t = np.clip(t, 0, 255)
+    icon(f'graft_{name}', t)
+
 LIVING = {'living_iron': ('#3c2a28', '#8a7a78', '#c8bcb8', '#f4ecea', '#ff6a4a'), 'living_steel': ('#10151f', '#39445a', '#64738f', '#a8b8d4', '#ff9a30'),
           'living_diamond': ('#0c3a48', '#2a98a8', '#5ce0dc', '#d0fff8', '#ff5a8a'),
           'living_netherite': ('#120e10', '#3a3236', '#5c5054', '#94848a', '#c8f03a')}
@@ -381,6 +498,7 @@ shaped('nerve', ['LSL', 'SBS', 'LSL'], L=LIVE, S=GOLD, B='#c:storage_blocks/reds
 LIVE_STEEL = f'{MOD}:living_steel'
 shaped('lung', ['LSL', 'SBS', 'LSL'], L=LIVE_STEEL, S='#c:glass_panes', B='#c:leathers')
 shaped('acid', ['LSL', 'SBS', 'LSL'], L=LIVE_STEEL, S=f'#{MOD}:sulfur', B='glass_bottle')
+shaped('arms', ['LSL', 'SBS', 'LSL'], L=f'{MOD}:living_diamond', S=f'{MOD}:chitin', B='piston')
 
 
 def work(name, organ, near=(), items=(), drinks=None, makes=(), juices=None, amount=1.0, program=None, auto=False):
@@ -412,6 +530,15 @@ work('chitin', 'marrow', items=['bone_meal'], drinks={'bile': 100, 'hydrogen': 1
 work('living_netherite', 'liver', near=['acid'], items=[f'{MOD}:living_diamond', '#c:ingots/netherite', (f'{MOD}:chitin', 4)], drinks={'acid': 500}, makes=[f'{MOD}:living_netherite'], amount=8)
 work('bronze', 'liver', near=['ember'], items=[('#c:ingots/copper', 3), '#c:ingots/tin'], makes=[('#c:ingots/bronze', 4)], amount=2)
 work('enchanted_apple', 'liver', near=['acid'], items=['golden_apple', ('gold_block', 8), (f'{MOD}:living_diamond', 2)], drinks={'hydrogen': 1000}, makes=['enchanted_golden_apple'], amount=16)
+# Die Arme bauen Anzug und Module, immer ein Stück je Auftrag.
+DIAMOND, NETHERITE, CHITIN = (f'{MOD}:{n}' for n in ('living_diamond', 'living_netherite', 'chitin'))
+for name, diamonds, plates in (('helmet', 5, 10), ('chestplate', 8, 16), ('leggings', 7, 14), ('boots', 4, 8)):
+    work(f'living_{name}', 'arms', items=[NETHERITE, (DIAMOND, diamonds), (CHITIN, plates)], makes=[f'{MOD}:living_{name}'], amount=8)
+for name, extra, metal, gas in (('sight', ('golden_carrot', 4), (LIVE_STEEL, 2), None), ('breath', ('glass_bottle', 4), (LIVE_STEEL, 2), {'oxygen': 2000}), ('feed', ('golden_carrot', 16), (DIAMOND, 1), None),
+                                ('flight', ('#c:feathers', 32), (NETHERITE, 4), {'hydrogen': 4000}), ('heal', ('glistering_melon_slice', 8), (DIAMOND, 2), {'oxygen': 1000}), ('stride', ('sugar', 32), (LIVE_STEEL, 4), None),
+                                ('jump', ('#c:slime_balls', 16), (LIVE_STEEL, 2), None), ('soft', ('#minecraft:wool', 16), (LIVE_STEEL, 2), None), ('magnet', ('#c:ender_pearls', 2), (LIVE_STEEL, 4), None),
+                                ('shield', ('#c:obsidians', 4), (DIAMOND, 1), None), ('store', ('#c:storage_blocks/redstone', 4), (LIVE_STEEL, 4), None)):
+    work(f'graft_{name}', 'arms', items=[metal, (CHITIN, 4), extra], drinks=gas, makes=[f'{MOD}:graft_{name}'], amount=16)
 GRIND = {'gravel': ('cobblestone', 1), 'sand': ('gravel', 1), 'cobblestone': ('stone', 1), 'bone_meal': ('bone', 6), 'blaze_powder': ('#c:rods/blaze', 4), 'glowstone_dust': ('glowstone', 4),
          'quartz': ('quartz_block', 4), 'amethyst_shard': ('amethyst_block', 4), 'string': ('#minecraft:wool', 4), 'sugar': ('sugar_cane', 2), 'red_sand': ('red_sandstone', 4),
          'clay_ball': ('clay', 4), 'cobbled_deepslate': ('deepslate', 1)}
@@ -437,6 +564,10 @@ tag('item/greens', '#minecraft:saplings', '#minecraft:leaves', '#minecraft:flowe
     'minecraft:bamboo', 'minecraft:vine', 'minecraft:moss_block', 'minecraft:short_grass', 'minecraft:fern', 'minecraft:lily_pad', 'minecraft:melon_slice', 'minecraft:pumpkin', 'minecraft:seagrass',
     'minecraft:apple', 'minecraft:sweet_berries', 'minecraft:glow_berries')
 tag('item/sulfur', 'minecraft:gunpowder', '?#c:dusts/sulfur')
+SUIT = {'helmet': 'head', 'chestplate': 'chest', 'leggings': 'leg', 'boots': 'foot'}
+for name, slot in SUIT.items():
+    tag(f'item/{slot}_armor', f'{MOD}:living_{name}', namespace='minecraft')
+tag('item/grafts', *[f'{MOD}:graft_{n}' for n in GRAFTS])
 tag('item/plates/chitin', f'{MOD}:chitin', namespace='c')
 for name in ('iron', 'copper', 'gold'):
     tag(f'item/dusts/{name}', f'{MOD}:{name}_dust', namespace='c')
@@ -458,7 +589,9 @@ TREE = [('root', None, 'nest', 'task'), ('eats', 'root', 'stomach', 'task'), ('d
         ('living_diamond', 'living_steel', 'living_diamond', 'challenge'), ('steel', 'living_iron', 'liver', 'task'), ('stage_2', 'living_iron', 'nest', 'task'), ('stage_3', 'stage_2', 'nest', 'goal'),
         ('stage_4', 'stage_3', 'nest', 'challenge'), ('organ_2', 'living_iron', 'nerve', 'task'), ('organ_3', 'organ_2', 'nerve', 'goal'), ('organ_4', 'organ_3', 'nerve', 'challenge'), ('pet', 'root', 'heart', 'task'),
         ('breath', 'living_steel', 'lung', 'task'), ('acid', 'breath', 'acid', 'task'), ('acid_ore', 'acid', 'stomach', 'goal'), ('chlorine', 'breath', 'lung', 'task'), ('pure_ore', 'chlorine', 'kidney', 'challenge'),
-        ('chitin', 'breath', 'chitin', 'task'), ('living_netherite', 'living_diamond', 'living_netherite', 'challenge'), ('stage_5', 'stage_4', 'nest', 'challenge'), ('organ_5', 'organ_4', 'nerve', 'challenge')]
+        ('chitin', 'breath', 'chitin', 'task'), ('living_netherite', 'living_diamond', 'living_netherite', 'challenge'), ('stage_5', 'stage_4', 'nest', 'challenge'), ('organ_5', 'organ_4', 'nerve', 'challenge'),
+        ('living_chestplate', 'living_netherite', 'living_chestplate', 'goal'), ('suit', 'living_chestplate', 'living_helmet', 'challenge'), ('graft_shield', 'living_chestplate', 'graft_shield', 'task'),
+        ('graft_flight', 'living_chestplate', 'graft_flight', 'challenge')]
 for name, parent, symbol, frame in TREE:
     key = f'advancement.{MOD}.{name}'
     display = {'icon': {'id': f'{MOD}:{symbol}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}

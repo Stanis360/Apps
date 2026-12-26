@@ -44,6 +44,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -67,6 +68,9 @@ import org.jetbrains.annotations.Nullable;
 /** Das Gehirn des Werks: Körper, Organe, Fressen, Trinken und Abgeben. Gerechnet wird in {@link Metabolism}. */
 public final class NestBlockEntity extends BlockEntity {
     private static final int EVENT_BITE = 1;
+    /** So viel FE lädt das Haus je halber Sekunde in ein Teil, und so viel behält es für sich. */
+    private static final int NURSE_RATE = 500_000;
+    private static final int NURSE_KEEPS = 50_000;
     /** So lange dauert das sichtbare Wachsen in Ticks. */
     public static final int GROW_TIME = 80;
 
@@ -114,6 +118,7 @@ public final class NestBlockEntity extends BlockEntity {
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(Content.NEST_ENTITY.get(), pos, state);
         metabolism.listener = this::done;
+        metabolism.once = this::toggle;
     }
 
     public int stage() {
@@ -320,6 +325,7 @@ public final class NestBlockEntity extends BlockEntity {
                 server.sendParticles(ParticleTypes.CLOUD, roof.x, roof.y, roof.z, 4, 0.2, 0.1, 0.2, 0.03);
             }
             eat();
+            nurse();
             drink();
             active = 0;
             for (int c = 0; c < WorkMath.CHAMBERS; c++) {
@@ -554,12 +560,9 @@ public final class NestBlockEntity extends BlockEntity {
     public void act(Player player, WorkMenu menu, WorkAction action) {
         switch (action.op()) {
             case TOGGLE -> {
-                ItemStack stack = organ(action.index());
-                Organ organ = OrganItem.organ(stack);
+                Organ organ = OrganItem.organ(organ(action.index()));
                 if (organ != null && Ways.of(level).program(organ, action.program()) != null) {
-                    ItemStack changed = stack.copy();
-                    OrganItem.toggle(changed, action.program());
-                    organs.setStackInSlot(action.index(), changed);
+                    toggle(action.index(), action.program());
                 }
             }
             case UPGRADE -> {
@@ -598,6 +601,30 @@ public final class NestBlockEntity extends BlockEntity {
                     carried.shrink(n);
                 } else if (!carried.isEmpty()) {
                     player.displayClientMessage(Component.translatable("gui.lebendeswerk.not_edible").withStyle(ChatFormatting.RED), true);
+                }
+            }
+        }
+    }
+
+    private void toggle(int chamber, String program) {
+        ItemStack changed = organ(chamber).copy();
+        OrganItem.toggle(changed, program);
+        organs.setStackInSlot(chamber, changed);
+    }
+
+    /** Wer im Haus ist, dem lädt es den Anzug und alles in den Händen auf. */
+    public void nurse() {
+        for (Player player : level.getEntitiesOfClass(Player.class, body().bounds())) {
+            for (EquipmentSlot slot : EquipmentSlot.values()) {
+                IEnergyStorage battery = player.getItemBySlot(slot).getCapability(Capabilities.EnergyStorage.ITEM);
+                // Ein Rest bleibt für die Organe.
+                long spare = metabolism.energy - NURSE_KEEPS;
+                if (battery != null && spare > 0) {
+                    int got = battery.receiveEnergy((int) Math.min(spare, NURSE_RATE), false);
+                    if (got > 0) {
+                        metabolism.energy -= got;
+                        setChanged();
+                    }
                 }
             }
         }

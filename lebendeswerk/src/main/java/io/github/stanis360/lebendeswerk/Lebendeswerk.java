@@ -2,6 +2,9 @@ package io.github.stanis360.lebendeswerk;
 
 import com.mojang.logging.LogUtils;
 import io.github.stanis360.lebendeswerk.block.Creatures;
+import io.github.stanis360.lebendeswerk.item.Living;
+import io.github.stanis360.lebendeswerk.item.SuitEvents;
+import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkState;
 import io.github.stanis360.lebendeswerk.work.Ways;
@@ -14,6 +17,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -30,7 +34,9 @@ public final class Lebendeswerk {
         modBus.addListener(Lebendeswerk::capabilities);
         modBus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playToServer(WorkAction.TYPE, WorkAction.CODEC, WorkAction::handle)
+                .playToServer(GraftAction.TYPE, GraftAction.CODEC, GraftAction::handle)
                 .playToClient(WorkState.TYPE, WorkState.CODEC, WorkState::handle));
+        SuitEvents.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> Creatures.forget(event.getLevel()));
         NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Ways.clear());
     }
@@ -39,6 +45,8 @@ public final class Lebendeswerk {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.automation());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.fluids());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.power());
+        Content.SUIT.values().forEach(item -> event.registerItem(Capabilities.EnergyStorage.ITEM,
+                (stack, context) -> new ComponentEnergyStorage(stack, Content.CHARGE.get(), Living.capacity(stack), Living.capacity(stack), 0), item));
         // Jede Wand nimmt Rohre und Kabel an.
         Block[] house = {Content.WALL.get(), Content.GLASS.get(), Content.STEP.get(), Content.ROOM.get()};
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {

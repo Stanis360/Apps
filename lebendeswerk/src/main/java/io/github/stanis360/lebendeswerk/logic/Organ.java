@@ -14,7 +14,8 @@ public enum Organ {
     FAT(0xFFD75A, false),
     NERVE(0xC48BFF, false),
     LUNG(0xBFE6FF, true),
-    ACID(0xE8E03A, true);
+    ACID(0xE8E03A, true),
+    ARMS(0xFF8038, true);
 
     /** Farbe, in der das Organ leuchtet. */
     public final int glow;
@@ -42,7 +43,7 @@ public enum Organ {
             return 20;
         }
         return switch (neighbour) {
-            case EMBER -> this == STOMACH || this == LIVER ? 30 : -30;
+            case EMBER -> this == ARMS ? 0 : this == STOMACH || this == LIVER ? 30 : -30;
             case KIDNEY -> this == MARROW || this == GALL ? 30 : this == EMBER ? -30 : 0;
             case LUNG -> this == EMBER || this == ACID ? 30 : 0;
             case ACID -> this == KIDNEY || this == MARROW ? -30 : 0;

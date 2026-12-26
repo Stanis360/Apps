@@ -5,12 +5,15 @@ import io.github.stanis360.lebendeswerk.Lebendeswerk;
 import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
+import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
+import io.github.stanis360.lebendeswerk.logic.Graft;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
+import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
@@ -25,8 +28,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -38,6 +44,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -434,6 +441,131 @@ public final class WorkGameTests {
             equal(helper, 3, inChest(helper, Items.OXIDIZED_CUT_COPPER_STAIRS), "Oxidierte Treppen");
             equal(helper, 2, inChest(helper, Content.LIVING.get(3).get()), "Lebender Netherit");
         });
+    }
+
+    // ---------------------------------------------------------------- Anzug
+
+    @GameTest(template = "lot", timeoutTicks = 300)
+    public static void armsBuildOnePieceAndStop(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 4);
+        put(nest, 0, 0, Organ.ARMS, 3);
+        toggle(nest, 0, 0, "lebendeswerk:arms/living_boots");
+        toggle(nest, 0, 0, "lebendeswerk:arms/graft_jump");
+        helper.runAfterDelay(3, () -> {
+            equal(helper, 0, feed(nest, Content.LIVING.get(3).get(), 5) + feed(nest, Content.LIVING.get(2).get(), 20) + feed(nest, Content.CHITIN.get(), 60) + feed(nest, Items.SLIME_BALL, 40)
+                    + feed(nest, Content.LIVING.get(1).get(), 10), "Abgelehnt");
+        });
+        helper.runAfterDelay(150, () -> {
+            equal(helper, 1, inChest(helper, Content.SUIT.get(ArmorItem.Type.BOOTS).get()), "Stiefel");
+            equal(helper, 1, inChest(helper, Content.GRAFT_ITEMS.get(Graft.JUMP).get()), "Module");
+            equal(helper, Status.OFF.ordinal(), nest.metabolism.cell(at(0, 0)).status.ordinal(), "Arme ruhen");
+            helper.succeed();
+        });
+    }
+
+    private static ItemStack suit(FakePlayer player, ArmorItem.Type type, int energy, Graft... grafts) {
+        ItemStack stack = Content.SUIT.get(type).toStack();
+        stack.set(Content.CHARGE.get(), energy);
+        for (Graft graft : grafts) {
+            while (Living.install(stack, graft, player)) {
+                // bis es voll ist
+            }
+        }
+        player.setItemSlot(type.getSlot(), stack);
+        return stack;
+    }
+
+    @GameTest(template = "lot")
+    public static void shellBlocksDamageForPower(GameTestHelper helper) {
+        FakePlayer player = player(helper);
+        ServerPlayer victim = victim(helper);
+        List<ItemStack> worn = List.of(suit(player, ArmorItem.Type.HELMET, 1_000_000, Graft.SHIELD), suit(player, ArmorItem.Type.CHESTPLATE, 1_000_000, Graft.SHIELD),
+                suit(player, ArmorItem.Type.LEGGINGS, 1_000_000, Graft.SHIELD), suit(player, ArmorItem.Type.BOOTS, 1_000_000, Graft.SHIELD));
+        worn.forEach(stack -> victim.setItemSlot(((ArmorItem) stack.getItem()).getEquipmentSlot(), stack));
+        victim.setHealth(20);
+        // Magischer Schaden geht an gewöhnlicher Rüstung vorbei, der Panzer hält 90 % ab.
+        victim.hurt(helper.getLevel().damageSources().magic(), 10);
+        equal(helper, 190, Math.round(victim.getHealth() * 10), "Zehntel Leben nach zehn Schaden");
+        equal(helper, 1_000_000 - 2250, Living.energy(worn.getFirst()), "Strom im Helm");
+        worn.forEach(stack -> stack.set(Content.CHARGE.get(), 0));
+        victim.invulnerableTime = 0;
+        victim.hurt(helper.getLevel().damageSources().magic(), 10);
+        equal(helper, 90, Math.round(victim.getHealth() * 10), "Ohne Strom");
+        victim.discard();
+        helper.succeed();
+    }
+
+    private static ServerPlayer victim(GameTestHelper helper) {
+        ServerPlayer player = new ServerPlayer(helper.getLevel().getServer(), helper.getLevel(), new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "probe"), net.minecraft.server.level.ClientInformation.createDefault()) {
+            @Override
+            public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
+                return false;
+            }
+        };
+        player.connection = player(helper).connection;
+        player.setGameMode(GameType.SURVIVAL);
+        try {
+            // Frisch erschienene Spieler sind drei Sekunden lang unverwundbar.
+            var field = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+            field.setAccessible(true);
+            field.setInt(player, 0);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
+        return player;
+    }
+
+    @GameTest(template = "lot")
+    public static void modulesGoInAndOut(GameTestHelper helper) {
+        FakePlayer player = player(helper);
+        ItemStack chest = suit(player, ArmorItem.Type.CHESTPLATE, 1000);
+        ItemStack held = Content.GRAFT_ITEMS.get(Graft.FLIGHT).toStack(2);
+        player.setItemInHand(InteractionHand.MAIN_HAND, held);
+        held.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        held.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+        equal(helper, 1, held.getCount(), "Das zweite Modul passt nicht mehr");
+        helper.assertTrue(flies(chest), "Die Flügel tragen nicht");
+        new GraftAction(EquipmentSlot.CHEST.ordinal(), Graft.FLIGHT.ordinal(), false).apply(player);
+        helper.assertTrue(!flies(chest), "Ausgeschaltet darf es nicht fliegen");
+        new GraftAction(EquipmentSlot.CHEST.ordinal(), Graft.FLIGHT.ordinal(), false).apply(player);
+        chest.set(Content.CHARGE.get(), 0);
+        helper.assertTrue(!flies(chest), "Ohne Strom darf es nicht fliegen");
+        new GraftAction(EquipmentSlot.CHEST.ordinal(), Graft.FLIGHT.ordinal(), true).apply(player);
+        equal(helper, 0, Living.installed(chest, Graft.FLIGHT), "Herausgenommen");
+        equal(helper, 2, player.getInventory().countItem(Content.GRAFT_ITEMS.get(Graft.FLIGHT).get()), "Module zurück");
+        // Speicher vergrößert den Platz, beim Herausnehmen geht Überschuss verloren.
+        while (Living.install(chest, Graft.STORE, player)) {
+            // bis es voll ist
+        }
+        equal(helper, 256_000_000, Living.capacity(chest), "Platz mit vier Speichern");
+        var battery = chest.getCapability(Capabilities.EnergyStorage.ITEM);
+        equal(helper, 200_000_000, battery.receiveEnergy(200_000_000, false), "Geladen");
+        new GraftAction(EquipmentSlot.CHEST.ordinal(), Graft.STORE.ordinal(), true).apply(player);
+        equal(helper, 64_000_000, Living.energy(chest), "Strom nach dem Herausnehmen");
+        helper.succeed();
+    }
+
+    @GameTest(template = "lot")
+    public static void houseChargesWornSuit(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        nest.metabolism.energy = 150_000;
+        ServerPlayer guest = victim(helper);
+        ItemStack chest = suit(player(helper), ArmorItem.Type.CHESTPLATE, 0);
+        guest.setItemSlot(EquipmentSlot.CHEST, chest);
+        Vec3 inside = nest.body().bounds().getCenter();
+        guest.setPos(inside.x, inside.y, inside.z);
+        helper.getLevel().addNewPlayer(guest);
+        // Im selben Tick wieder weg, denn manche Mods vertragen keinen Spieler ohne echte Verbindung.
+        nest.nurse();
+        helper.getLevel().removePlayerImmediately(guest, net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+        equal(helper, 100_000, Living.energy(guest.getItemBySlot(EquipmentSlot.CHEST)), "Strom im Anzug");
+        equal(helper, 50_000, (int) nest.metabolism.energy, "Rest für die Organe");
+        helper.succeed();
+    }
+
+    private static boolean flies(ItemStack stack) {
+        return stack.getAttributeModifiers().modifiers().stream().anyMatch(m -> m.attribute().equals(NeoForgeMod.CREATIVE_FLIGHT));
     }
 
     // ---------------------------------------------------------------- Mischen

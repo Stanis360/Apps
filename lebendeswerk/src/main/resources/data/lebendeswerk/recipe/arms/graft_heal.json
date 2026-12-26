@@ -1,0 +1,34 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "arms",
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_diamond"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:chitin"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:glistering_melon_slice"
+      },
+      "count": 8
+    }
+  ],
+  "drinks": {
+    "oxygen": 1000
+  },
+  "makes": [
+    {
+      "item": "lebendeswerk:graft_heal",
+      "count": 1
+    }
+  ],
+  "work": 16
+}

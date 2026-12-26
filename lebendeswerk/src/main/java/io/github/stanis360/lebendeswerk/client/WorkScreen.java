@@ -63,6 +63,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private int selected;
     private int pressed = -1;
     private int scroll;
+    private int first;
 
     public WorkScreen(WorkMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -427,10 +428,17 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
 
     private void programs(GuiGraphics g, ItemStack stack, Organ organ, int x, int y, int mouseX, int mouseY) {
         Set<Organ> near = Metabolism.neighbours(this::organ, nest().stage(), selected);
-        for (Ways.Program program : ways().programs(organ)) {
-            if (y + 11 > topPos + BUTTON_Y - 2) {
-                break;
-            }
+        List<Ways.Program> all = List.copyOf(ways().programs(organ));
+        int room = Math.max(1, (topPos + BUTTON_Y - 2 - y) / 12);
+        first = Mth.clamp(first, 0, Math.max(0, all.size() - room));
+        if (all.size() > room) {
+            int h = room * 12 - 1;
+            int bar = Math.max(6, h * room / all.size());
+            int at = y + (h - bar) * first / (all.size() - room);
+            g.fill(x + SIDE_W - 7, y, x + SIDE_W - 5, y + h, 0xFF0C0D0F);
+            g.fill(x + SIDE_W - 7, at, x + SIDE_W - 5, at + bar, 0xFFE0702A);
+        }
+        for (Ways.Program program : all.subList(first, Math.min(all.size(), first + room))) {
             boolean on = OrganItem.enabled(stack, program);
             boolean possible = Metabolism.best(program.ways, near) != null;
             boolean over = inside(mouseX, mouseY, x - 1, y, SIDE_W - 6, 11);
@@ -655,6 +663,10 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     public boolean mouseScrolled(double x, double y, double dx, double dy) {
         if (overStock(x, y)) {
             scroll -= (int) Math.signum(dy);
+            return true;
+        }
+        if (inside(x, y, leftPos + SIDE_X, topPos + BODY_Y, SIDE_W, BUTTON_Y - BODY_Y)) {
+            first -= (int) Math.signum(dy);
             return true;
         }
         return super.mouseScrolled(x, y, dx, dy);

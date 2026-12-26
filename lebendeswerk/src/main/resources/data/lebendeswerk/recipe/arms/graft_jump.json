@@ -1,0 +1,31 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "arms",
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:chitin"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "c:slime_balls"
+      },
+      "count": 16
+    }
+  ],
+  "makes": [
+    {
+      "item": "lebendeswerk:graft_jump",
+      "count": 1
+    }
+  ],
+  "work": 16
+}

@@ -182,13 +182,19 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
                 y = 1 + 0.03f * Mth.sin(phase * 0.2f);
                 bright = working ? 0.75f + 0.25f * Mth.sin(phase * 0.45f) * Mth.sin(phase * 0.17f) : 0.4f;
             }
+            case ARMS -> {
+                // Greifen: hin und her drehen und dabei kurz zupacken
+                turn = (working ? 40 : 6) * Mth.sin(phase * (working ? 0.16f : 0.03f));
+                y = 1 + (working ? 0.07f : 0.01f) * Mth.sin(phase * 0.5f);
+                bright = working ? 0.75f + 0.25f * Mth.sin(phase * 0.5f) : 0.4f;
+            }
             case NERVE -> bright = working ? (Mth.sin(phase * 0.7f) + Mth.sin(phase * 1.13f) > 0.6f ? 1 : 0.45f) : 0.2f;
         }
         float size = 1.85f + 0.07f * level;
         PoseStack pose = pen.pose;
         pose.pushPose();
         pose.translate(cx, cy + 1.42, cz);
-        pose.mulPose(organ == Organ.MARROW ? Axis.YP.rotationDegrees(turn) : Axis.ZP.rotationDegrees(turn));
+        pose.mulPose(organ == Organ.MARROW || organ == Organ.ARMS ? Axis.YP.rotationDegrees(turn) : Axis.ZP.rotationDegrees(turn));
         pose.scale(x * size, y * size, x * size);
         pose.translate(-0.5, -0.5, -0.5);
         Parts.draw(Parts.ORGAN[organ.ordinal()], pose, pen.buffers, light);

@@ -4,11 +4,11 @@ Ein Haus, das lebt. Es fängt als kleine Hütte an und wächst zu einer modernen
 
 Mod für Minecraft 1.21.1 mit NeoForge ab 21.1. JEI wird unterstützt, ist aber nicht nötig.
 
-Fertig sind zwei von drei Etappen: Erz und Grundmaschinen, dazu Gase und Chemie. Als Letztes kommen Arme, die Werkzeug und Anzug bauen.
+Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen. Der Anzug lädt sich auf, während du im Haus bist, und bekommt Module: fliegen, heilen, schneller laufen und mehr.
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.3.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.4.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -37,6 +37,7 @@ Rechtsklick auf ein Auge öffnet das Menü mit den Grundrissen aller Stockwerke.
 | Nervenknoten | macht seine Nachbarn schneller | 4 lebendes Eisen, 4 Goldbarren, 1 Redstoneblock |
 | Lunge | zerlegt Wasser in Sauerstoff und Wasserstoff, macht Chlor, lässt Kupfer rosten | 4 lebender Stahl, 4 Glasscheiben, 1 Leder |
 | Säuredrüse | macht aus Schwefel, Sauerstoff und Wasser Säure | 4 lebender Stahl, 4 Schwefel oder Schwarzpulver, 1 Glasflasche |
+| Arme | bauen den lebenden Anzug und seine Module | 4 lebende Diamanten, 4 Chitinplatten, 1 Kolben |
 
 ## Mehr aus dem Erz holen
 
@@ -104,6 +105,38 @@ Reinen Goldbrei machen die Nieren aus Golderz. Ist lebender Diamant eingeschalte
 
 Auch zum Einschalten: Der Magen macht Barren und Edelsteine zu Staub und zerkleinert zum Beispiel Bruchstein zu Kies, Kies zu Sand und Knochen zu 6 Knochenmehl. Das Knochenmark baut Glowstone, Quarz-, Amethyst- und Knochenblöcke, Ton und Feuerstein.
 
+## Der lebende Anzug
+
+Häng die **Arme** in einen Raum und schalte im Menü ein, was sie bauen sollen. Jeder Schalter ist ein Auftrag für **ein Stück**, danach geht er von selbst aus. Fertiges landet wie alles andere hinten in der Kiste.
+
+| Teil | Rüstung | Lebende Diamanten | Lebender Netherit | Chitinplatten |
+|---|---|---|---|---|
+| Lebender Helm | 4 | 5 | 1 | 10 |
+| Lebende Brustplatte | 9 | 8 | 1 | 16 |
+| Lebende Beinschützer | 7 | 7 | 1 | 14 |
+| Lebende Stiefel | 4 | 4 | 1 | 8 |
+
+Der Anzug geht nie kaputt. Jedes Teil hat einen eigenen Akku mit 1 Mio. FE. **Bist du im Haus, lädt es alles auf, was du trägst oder in der Hand hältst.** Unterwegs geht jedes Ladegerät für Items. Ohne Strom schützt der Anzug wie normale Rüstung, nur die Module ruhen.
+
+| Modul | passt in | Stufen | Wirkung | Strom | kostet neben 4 Chitinplatten |
+|---|---|---|---|---|---|
+| Nachtauge | Helm | 1 | im Dunkeln sehen | 100 FE je Sekunde | 2 lebender Stahl, 4 goldene Karotten |
+| Kiemen | Helm | 1 | unter Wasser atmen | 100 FE je Sekunde unter Wasser | 2 lebender Stahl, 4 Glasflaschen, 2000 mB Sauerstoff |
+| Sattmacher | Helm | 1 | macht satt | 2000 FE je halber Keule | 1 lebender Diamant, 16 goldene Karotten |
+| Flügel | Brustplatte | 1 | fliegen wie im Kreativmodus | 4000 FE je Sekunde im Flug | 4 lebender Netherit, 32 Federn, 4000 mB Wasserstoff |
+| Zweites Herz | Brustplatte | 3 | heilt ein halbes Herz pro Sekunde je Stufe | 2000 FE je halbem Herz | 2 lebende Diamanten, 8 glitzernde Melonenscheiben, 1000 mB Sauerstoff |
+| Muskeln | Beinschützer | 3 | je Stufe 25 % schneller laufen und 50 % schneller schwimmen, steigt ganze Blöcke hinauf | | 4 lebender Stahl, 32 Zucker |
+| Sprungsehnen | Stiefel | 3 | höher springen | | 2 lebender Stahl, 16 Schleimbälle |
+| Weiche Sohlen | Stiefel | 1 | kein Fallschaden | | 2 lebender Stahl, 16 Wolle |
+| Magnet | Stiefel | 1 | zieht Gegenstände und Erfahrung aus 7 Blöcken an, ruht beim Schleichen | | 4 lebender Stahl, 2 Enderperlen |
+| Panzer | jedes Teil | 4 | hält Schaden ab, mit allen 16 Stück 90 % | 1000 FE je halbem Herz, auf die Teile verteilt | 1 lebender Diamant, 4 Obsidian |
+| Speicher | jedes Teil | 4 | viermal so viel Platz für Strom je Stufe | | 4 lebender Stahl, 4 Redstoneblöcke |
+
+**Einsetzen:** Zieh das Teil an, nimm das Modul in die Hand und klick rechts. Oder klick im Inventar mit dem Modul am Mauszeiger rechts auf das Teil.
+**Umschalten und herausnehmen:** Die Taste **K** zeigt alle Teile mit ihren Modulen. Ein Klick schaltet ein Modul an oder aus, mit Umschalt-Klick kommt es zurück ins Inventar. Die Taste lässt sich in den Minecraft-Einstellungen unter „Das lebende Werk“ ändern.
+
+Ein eigenes Werkzeug baut das Haus nicht.
+
 ## Wachsen und verbessern
 
 | Größe | Räume | Platz (breit × tief × hoch) | kostet |
@@ -154,6 +187,9 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `pure_ore` | Erzbrei mit Chlor gewaschen, mit Säure 5 Staub je Roherz |
 | `chitin` | Chitinplatten gemacht |
 | `living_netherite` | lebenden Netherit gemischt |
+| `living_chestplate` | die Arme haben die lebende Brustplatte gebaut |
+| `suit` | alle vier Teile des Anzugs getragen |
+| `graft_shield`, `graft_flight` | das Modul Panzer oder Flügel gebaut |
 | `stage_2` bis `stage_5` | auf diese Größe gewachsen |
 | `organ_2` bis `organ_5` | ein Organ auf diese Stufe gebracht |
 | `pet` | ein Auge gestreichelt |
@@ -162,7 +198,7 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 
 - `config/lebendeswerk-server.toml`: Tempo, Strom je Vorgang, ob das Werk selbst frisst und trinkt, und aus welcher Mod Staub und Barren kommen, wenn es sie mehrfach gibt
 - Die Blöcke heißen `lebendeswerk:nest` (Grundstein), `wall`, `glass`, `step` und `room` (unsichtbarer Platz für ein Organ). Mods, die Blöcke versetzen oder ausblenden, sollten sie in Ruhe lassen
-- Datenpaket: Rezepte der Art `lebendeswerk:organ`, Vorlagen liegen in `data/lebendeswerk/recipe/liver/`. Welche Pflanzen Galle geben, steht im Tag `lebendeswerk:greens`, was als Schwefel zählt, in `lebendeswerk:sulfur`
+- Datenpaket: Rezepte der Art `lebendeswerk:organ`, Vorlagen liegen in `data/lebendeswerk/recipe/liver/` und `arms/`. Welche Pflanzen Galle geben, steht im Tag `lebendeswerk:greens`, was als Schwefel zählt, in `lebendeswerk:sulfur`
 
 ## Entwickeln
 
@@ -173,4 +209,4 @@ python3 tools/assets.py       # Texturen, Modelle, Rezepte und Texte erzeugen
 ./gradlew runClient           # Spiel mit der Mod starten
 ```
 
-Alles, was `tools/assets.py` erzeugt, dort ändern und nicht von Hand. Die Texte stehen in `tools/lang.py`, alle Zahlen in `logic/WorkMath.java`, der Bauplan des Hauses in `logic/Plan.java`.
+Alles, was `tools/assets.py` erzeugt, dort ändern und nicht von Hand. Die Texte stehen in `tools/lang.py`, alle Zahlen in `logic/WorkMath.java` und `logic/Graft.java`, der Bauplan des Hauses in `logic/Plan.java`.

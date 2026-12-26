@@ -360,6 +360,9 @@ public final class Metabolism {
             return 0;
         }
         n = Math.min(n, most);
+        if (cell.organ == Organ.ARMS) {
+            n = Math.min(n, 1);
+        }
         double cost = cost(way);
         if (cost > 0) {
             n = (int) Math.min(n, energy / cost);
@@ -389,10 +392,19 @@ public final class Metabolism {
             vented |= kept < amount * n;
         });
         stock.version++;
+        if (cell.organ == Organ.ARMS && once != null) {
+            // Die Arme bauen ein Stück und hören auf, sonst wäre bald alles Material verbaut.
+            cell.programs.removeIf(p -> p.id.equals(way.program()));
+            once.accept(cell.chamber, way.program());
+        }
         if (listener != null) {
             listener.accept(way);
         }
     }
+
+    /** Erfährt, in welchem Raum ein Auftrag erledigt ist, der nicht wiederholt wird. */
+    @Nullable
+    public java.util.function.BiConsumer<Integer, String> once;
 
     /** Erfährt von jedem fertigen Vorgang, für die Fortschritte. */
     @Nullable

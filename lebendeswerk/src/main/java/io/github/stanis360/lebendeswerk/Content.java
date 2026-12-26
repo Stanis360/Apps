@@ -4,8 +4,11 @@ import com.mojang.serialization.Codec;
 import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
+import io.github.stanis360.lebendeswerk.item.GraftItem;
 import io.github.stanis360.lebendeswerk.item.NestItem;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
+import io.github.stanis360.lebendeswerk.item.SuitItem;
+import io.github.stanis360.lebendeswerk.logic.Graft;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.work.OrganRecipe;
@@ -19,9 +22,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.SoundType;
@@ -44,6 +51,7 @@ public final class Content {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, Lebendeswerk.ID);
     private static final DeferredRegister<RecipeType<?>> RECIPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, Lebendeswerk.ID);
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, Lebendeswerk.ID);
+    private static final DeferredRegister<ArmorMaterial> MATERIALS = DeferredRegister.create(Registries.ARMOR_MATERIAL, Lebendeswerk.ID);
     private static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Lebendeswerk.ID);
 
     /** Stufe eines Organs. Fehlt sie, ist es Stufe 1. */
@@ -52,6 +60,13 @@ public final class Content {
     /** Schalter, die anders stehen als von allein. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> TOGGLED = COMPONENTS.registerComponentType("toggled",
             b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
+
+    /** Strom in einem Anzugteil, in FE. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGE = COMPONENTS.registerComponentType("charge",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Eingesetzte Module mit ihrer Stufe. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<String, Integer>>> GRAFTS = COMPONENTS.registerComponentType("grafts",
+            b -> b.persistent(Codec.unboundedMap(Codec.STRING, Codec.INT)).networkSynchronized(ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)));
 
     public static final DeferredBlock<NestBlock> NEST = BLOCKS.registerBlock("nest", NestBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
             .strength(2, 3_600_000).sound(SoundType.DEEPSLATE_TILES).lightLevel(s -> 8).pushReaction(PushReaction.BLOCK));
@@ -88,6 +103,21 @@ public final class Content {
     /** Leichte, zähe Platten, der Kunststoff des Hauses. */
     public static final DeferredItem<Item> CHITIN = ITEMS.registerSimpleItem("chitin");
 
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SUIT_MATERIAL = MATERIALS.register("living", () -> new ArmorMaterial(
+            Map.of(ArmorItem.Type.HELMET, 4, ArmorItem.Type.CHESTPLATE, 9, ArmorItem.Type.LEGGINGS, 7, ArmorItem.Type.BOOTS, 4), 15, SoundEvents.ARMOR_EQUIP_NETHERITE,
+            () -> Ingredient.EMPTY, List.of(new ArmorMaterial.Layer(Lebendeswerk.id("living"))), 4, 0.1f));
+    public static final Map<ArmorItem.Type, DeferredItem<SuitItem>> SUIT = new EnumMap<>(ArmorItem.Type.class);
+    public static final Map<Graft, DeferredItem<GraftItem>> GRAFT_ITEMS = new EnumMap<>(Graft.class);
+
+    static {
+        for (ArmorItem.Type type : new ArmorItem.Type[] {ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS}) {
+            SUIT.put(type, ITEMS.registerItem("living_" + type.getName(), p -> new SuitItem(SUIT_MATERIAL, type, p)));
+        }
+        for (Graft graft : Graft.values()) {
+            GRAFT_ITEMS.put(graft, ITEMS.registerItem("graft_" + graft.id(), p -> new GraftItem(graft, p)));
+        }
+    }
+
     public static final Supplier<BlockEntityType<NestBlockEntity>> NEST_ENTITY = BLOCK_ENTITIES.register("nest",
             () -> BlockEntityType.Builder.of(NestBlockEntity::new, NEST.get()).build(null));
     public static final Supplier<MenuType<WorkMenu>> WORK_MENU = MENUS.register("work", () -> IMenuTypeExtension.create(WorkMenu::new));
@@ -103,6 +133,8 @@ public final class Content {
                     ORGANS.values().forEach(out::accept);
                     LIVING.forEach(out::accept);
                     out.accept(CHITIN);
+                    SUIT.values().forEach(out::accept);
+                    GRAFT_ITEMS.values().forEach(out::accept);
                     DUSTS.forEach(out::accept);
                 })
                 .build());
@@ -112,6 +144,7 @@ public final class Content {
 
     public static void register(IEventBus bus) {
         COMPONENTS.register(bus);
+        MATERIALS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);

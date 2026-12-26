@@ -1,0 +1,31 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "arms",
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:chitin"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 32
+    }
+  ],
+  "makes": [
+    {
+      "item": "lebendeswerk:graft_stride",
+      "count": 1
+    }
+  ],
+  "work": 16
+}

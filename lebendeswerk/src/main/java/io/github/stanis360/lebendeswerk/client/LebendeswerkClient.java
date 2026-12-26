@@ -11,6 +11,8 @@ import io.github.stanis360.lebendeswerk.logic.Plan;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -21,6 +23,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
@@ -35,7 +39,25 @@ public final class LebendeswerkClient {
         modBus.addListener((RegisterMenuScreensEvent event) -> event.register(Content.WORK_MENU.get(), WorkScreen::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerBlockEntityRenderer(Content.NEST_ENTITY.get(), context -> new HouseRenderer()));
+        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(GraftScreen.KEY));
+        modBus.addListener(LebendeswerkClient::layers);
         NeoForge.EVENT_BUS.addListener(LebendeswerkClient::highlight);
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> {
+            Minecraft mc = Minecraft.getInstance();
+            while (GraftScreen.KEY.consumeClick()) {
+                if (mc.player != null && mc.screen == null) {
+                    mc.setScreen(new GraftScreen());
+                }
+            }
+        });
+    }
+
+    private static void layers(EntityRenderersEvent.AddLayers event) {
+        for (PlayerSkin.Model skin : event.getSkins()) {
+            if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
+                renderer.addLayer(new SuitGlow<>(renderer, event.getEntityModels(), skin == PlayerSkin.Model.SLIM));
+            }
+        }
     }
 
     /** Umrandet beim Zielen das ganze Organ und zeigt mit dem Grundstein in der Hand, wie viel Platz das Haus braucht und was im Weg ist. */
