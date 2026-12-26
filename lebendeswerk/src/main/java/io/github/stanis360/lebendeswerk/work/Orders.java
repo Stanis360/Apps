@@ -2,7 +2,9 @@ package io.github.stanis360.lebendeswerk.work;
 
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -10,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Aufträge von außen. Ihre Zutaten liegen nicht im Vorrat, sonst nähme sie ein anderes Organ. Auch der Saft zwischen zwei Schritten gehört nur dem
- * Auftrag. Beides steckt in den Zählern: Was ein Schritt fertig hat, darf der nächste verbrauchen.
+ * Auftrag und bleibt in seinem Topf.
  */
 public final class Orders {
     /** Welche Aufträge das Haus annimmt. */
@@ -27,23 +29,14 @@ public final class Orders {
         /** Fehlt, wenn es das Rezept nicht mehr gibt. Der Auftrag wartet dann. */
         @Nullable
         Recipe recipe;
-        long portions;
-        long[] done;
+        /** Portionen, die noch niemand angefangen hat. */
+        long left;
+        final Map<String, Integer> pot = new LinkedHashMap<>();
 
-        Order(String id, @Nullable Recipe recipe) {
+        Order(String id, @Nullable Recipe recipe, long left) {
             this.id = id;
             this.recipe = recipe;
-            done = new long[id.split(">").length];
-        }
-
-        long ready(int step) {
-            long all = step == 0 ? portions * recipe.times()[0] : done[step - 1] * recipe.times()[step] / recipe.times()[step - 1];
-            return all - done[step];
-        }
-
-        boolean finished() {
-            int last = done.length - 1;
-            return done[last] >= portions * recipe.times()[last];
+            this.left = left;
         }
     }
 
@@ -65,8 +58,7 @@ public final class Orders {
     public long pending() {
         long n = 0;
         for (Order order : list) {
-            int last = order.done.length - 1;
-            n += order.recipe == null ? order.portions : order.portions - order.done[last] / order.recipe.times()[last];
+            n += order.left + (order.pot.isEmpty() ? 0 : 1);
         }
         return n;
     }
@@ -74,13 +66,11 @@ public final class Orders {
     void add(Recipe recipe) {
         for (Order order : list) {
             if (order.id.equals(recipe.id())) {
-                order.portions++;
+                order.left++;
                 return;
             }
         }
-        Order order = new Order(recipe.id(), recipe);
-        order.portions = 1;
-        list.add(order);
+        list.add(new Order(recipe.id(), recipe, 1));
     }
 
     /** Nach dem Laden der Welt oder neuer Rezepte. */
@@ -95,8 +85,10 @@ public final class Orders {
         for (Order order : list) {
             CompoundTag one = new CompoundTag();
             one.putString("id", order.id);
-            one.putLong("portions", order.portions);
-            one.putLongArray("done", order.done);
+            one.putLong("left", order.left);
+            CompoundTag pot = new CompoundTag();
+            order.pot.forEach(pot::putInt);
+            one.put("pot", pot);
             tag.add(one);
         }
         return tag;
@@ -106,13 +98,22 @@ public final class Orders {
         list.clear();
         for (Tag entry : tag) {
             CompoundTag one = (CompoundTag) entry;
-            Order order = new Order(one.getString("id"), null);
-            order.portions = one.getLong("portions");
-            long[] done = one.getLongArray("done");
-            if (done.length == order.done.length) {
-                order.done = done;
+            if (one.contains("portions")) {
+                list.add(old(one));
+                continue;
             }
+            Order order = new Order(one.getString("id"), null, one.getLong("left"));
+            CompoundTag pot = one.getCompound("pot");
+            pot.getAllKeys().forEach(juice -> order.pot.put(juice, pot.getInt(juice)));
             list.add(order);
         }
+    }
+
+    /** Aufträge aus 0.7.0 hatten eine feste Kette von Wegen. Halb fertige fangen von vorn an, damit nichts fehlt. */
+    private static Order old(CompoundTag one) {
+        String[] chain = one.getString("id").split(">");
+        long[] done = one.getLongArray("done");
+        long left = one.getLong("portions") - (chain.length == 1 && done.length == 1 ? done[0] : 0);
+        return new Order(chain[0].replaceFirst("/(pulp|acid)$", "/alone"), null, left);
     }
 }

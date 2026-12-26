@@ -354,16 +354,16 @@ public final class MeNerves implements Nerves {
             recipes.clear();
             List<IPatternDetails> found = new ArrayList<>();
             for (Recipe recipe : offers) {
-                List<Way.Need> needs = recipe.ways().getFirst().items();
+                List<Way.Need> needs = recipe.promise().items();
                 List<GenericStack> out = new ArrayList<>();
-                for (ItemStack made : recipe.ways().getLast().makes()) {
-                    out.add(new GenericStack(AEItemKey.of(made), (long) made.getCount() * recipe.times()[recipe.times().length - 1]));
+                for (ItemStack made : recipe.promise().makes()) {
+                    out.add(new GenericStack(AEItemKey.of(made), made.getCount()));
                 }
                 List<GenericStack> plain = new ArrayList<>();
                 for (Way.Need need : needs) {
                     ItemStack[] items = need.ingredient().getItems();
                     if (items.length > 0) {
-                        plain.add(new GenericStack(AEItemKey.of(items[0]), (long) need.count() * recipe.times()[0]));
+                        plain.add(new GenericStack(AEItemKey.of(items[0]), need.count()));
                     }
                 }
                 if (plain.size() < needs.size()) {

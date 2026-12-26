@@ -2,6 +2,7 @@ package io.github.stanis360.lebendeswerk.test;
 
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.Lebendeswerk;
+import io.github.stanis360.lebendeswerk.block.Furniture;
 import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
@@ -16,24 +17,28 @@ import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.RoomKind;
 import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
-import io.github.stanis360.lebendeswerk.block.Furniture;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.GraftAction;
-import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
+import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
 import io.github.stanis360.lebendeswerk.work.Recipe;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -924,15 +929,13 @@ public final class WorkGameTests {
         water(nest);
         Item dust = dust(helper, "iron");
         helper.runAfterDelay(2, () -> {
-            helper.assertTrue(offer(nest, "ore/iron/raw/").id().equals("ore/iron/raw/alone"), "Ohne Nieren und Mark nur der einfache Weg");
+            helper.assertTrue(offer(nest, "ore/iron/raw/").id().equals("ore/iron/raw/alone"), "Verspricht den einfachen Weg");
             put(nest, 1, 1, Organ.KIDNEY, 1);
             put(nest, 2, 1, Organ.MARROW, 1);
         });
         helper.runAfterDelay(4, () -> {
             Recipe recipe = offer(nest, "ore/iron/raw/");
-            equal(helper, 3, recipe.ways().size(), "Schritte");
             nest.metabolism.pour("bile", 1000, false);
-            // Fremder Brei und eigenes Roheisen bleiben, der Auftrag rührt sie nicht an.
             for (int i = 0; i < 5; i++) {
                 nest.metabolism.order(recipe);
             }
@@ -940,7 +943,8 @@ public final class WorkGameTests {
         });
         helper.succeedWhen(() -> {
             helper.assertTrue(nest.getLevel().getGameTime() > 0 && nest.metabolism.orders.pending() == 0, "Noch offen: " + nest.metabolism.orders.pending());
-            equal(helper, 15, ordered(helper, nest, dust), "Eisenstaub");
+            // Fünf Portionen zu zwei Stück Roherz, auf dem besten Weg gibt jedes drei.
+            equal(helper, 30, ordered(helper, nest, dust), "Eisenstaub");
             equal(helper, 0, nest.metabolism.juice("pulp:iron"), "Brei im Haus");
         });
     }
@@ -953,14 +957,6 @@ public final class WorkGameTests {
         put(nest, 1, 1, Organ.EMBER, 1);
         helper.runAfterDelay(2, () -> {
             helper.assertTrue(offer(nest, "ore/iron/raw/") != null && offer(nest, "powder/") == null && offer(nest, "smelt/") == null, "Hauptaufgaben");
-            // Aus mehr als 7 Staub baut Mekanism wieder einen Erzblock.
-            for (Recipe recipe : nest.metabolism.offers) {
-                if (recipe.id().contains("/ore/")) {
-                    int made = recipe.ways().getLast().makes().getFirst().getCount() * recipe.times()[recipe.times().length - 1];
-                    boolean rich = recipe.id().contains("redstone") || recipe.id().contains("lapis");
-                    helper.assertTrue(made < (rich ? 16 : 8) * recipe.times()[0], recipe.id() + " gibt " + made);
-                }
-            }
             nest.metabolism.energy = 0;
             nest.metabolism.order(offer(nest, "ore/iron/raw/"));
             nest.metabolism.orders.out.add(new ItemStack(Items.BRICK), 7, true);
@@ -1061,5 +1057,106 @@ public final class WorkGameTests {
             equal(helper, 15, nest.metabolism.stock.count(Items.GLASS), "Glas");
             equal(helper, 10, nest.metabolism.stock.count(Items.COPPER_INGOT), "Kupferbarren");
         });
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 900)
+    public static void ordersGoOnWhenAcidRunsOut(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 2);
+        put(nest, 0, 0, Organ.STOMACH, 2);
+        put(nest, 0, 1, Organ.ACID, 2);
+        put(nest, 1, 1, Organ.KIDNEY, 2);
+        put(nest, 2, 1, Organ.MARROW, 2);
+        water(nest);
+        Item dust = dust(helper, "iron");
+        helper.runAfterDelay(4, () -> {
+            Recipe recipe = offer(nest, "ore/iron/raw/");
+            helper.assertTrue(recipe.id().equals("ore/iron/raw/alone"), "Verspricht " + recipe.id());
+            // Säure für vier Stück Roherz, bestellt sind zehnmal zwei.
+            nest.metabolism.pour("acid", 200, false);
+            for (int i = 0; i < 10; i++) {
+                nest.metabolism.order(recipe);
+            }
+        });
+        helper.runAfterDelay(8, () -> helper.succeedWhen(() -> {
+            equal(helper, 0, (int) nest.metabolism.orders.pending(), "Offen");
+            equal(helper, 4 * 4 + 8 * 3, ordered(helper, nest, dust), "Eisenstaub");
+        }));
+    }
+
+    /** Jeder Weg hält, was AE2 versprochen wurde, und keiner gibt so viel, dass Mekanism aus dem Staub wieder einen Erzblock baut. */
+    @GameTest(template = "lot")
+    public static void everyOreRouteKeepsItsPromise(GameTestHelper helper) {
+        Ways ways = Ways.of(helper.getLevel());
+        Map<String, List<Way>> next = new HashMap<>();
+        for (Organ organ : Organ.values()) {
+            for (Ways.Program program : ways.programs(organ)) {
+                program.ways.stream().filter(way -> way.items().isEmpty()).forEach(way -> next.computeIfAbsent(way.mainJuice(), k -> new ArrayList<>()).add(way));
+            }
+        }
+        List<Way> ores = ways.program(Organ.STOMACH, Ways.ORE).ways;
+        int blocks = 0;
+        for (Way promise : ores) {
+            if (promise.makes().isEmpty()) {
+                continue;
+            }
+            String goal = promise.id().substring(0, promise.id().lastIndexOf('/') + 1);
+            for (Way route : ores) {
+                if (!route.id().startsWith(goal) || route.rank() < promise.rank()) {
+                    continue;
+                }
+                int times = promise.items().getFirst().count() / route.items().getFirst().count();
+                double[] range = range(route, times, next, 0);
+                int promised = promise.makes().getFirst().getCount();
+                helper.assertTrue(range[0] >= promised, route.id() + " gibt nur " + range[0] + " statt " + promised);
+                if (goal.endsWith("/ore/")) {
+                    blocks++;
+                    double most = range[1] / promise.items().getFirst().count();
+                    boolean rich = goal.contains("redstone") || goal.contains("lapis");
+                    helper.assertTrue(most < (rich ? 16 : 8), route.id() + " gibt " + most);
+                }
+            }
+        }
+        helper.assertTrue(blocks > 10, "Nur " + blocks + " Wege für Erzblöcke geprüft");
+        helper.succeed();
+    }
+
+    /** Wie viel am Ende herauskommt: mindestens, wenn Reste liegen bleiben, und höchstens ohne Reste. */
+    private static double[] range(Way way, double times, Map<String, List<Way>> next, int depth) {
+        if (!way.makes().isEmpty()) {
+            int made = way.makes().getFirst().getCount();
+            return new double[] {Math.floor(times + 1e-6) * made, times * made};
+        }
+        double[] range = {Double.MAX_VALUE, 0};
+        for (Map.Entry<String, Integer> juice : way.juices().entrySet()) {
+            for (Way after : depth < 6 ? next.getOrDefault(juice.getKey(), List.of()) : List.<Way>of()) {
+                double[] one = range(after, times * juice.getValue() / after.drinks().get(juice.getKey()), next, depth + 1);
+                if (one[1] > 0) {
+                    range[0] = Math.min(range[0], one[0]);
+                    range[1] = Math.max(range[1], one[1]);
+                }
+            }
+        }
+        return range;
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 900)
+    public static void oldOrdersGoOn(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 1);
+        put(nest, 0, 0, Organ.STOMACH, 1);
+        ListTag old = new ListTag();
+        CompoundTag one = new CompoundTag();
+        one.putString("id", "ore/iron/raw/acid>wash/iron>crystal/iron");
+        one.putLong("portions", 4);
+        one.putLongArray("done", new long[] {2, 3, 0});
+        old.add(one);
+        nest.metabolism.orders.load(old);
+        equal(helper, 4, (int) nest.metabolism.orders.pending(), "Geladen");
+        Item dust = dust(helper, "iron");
+        helper.runAfterDelay(4, () -> helper.succeedWhen(() -> {
+            equal(helper, 0, (int) nest.metabolism.orders.pending(), "Offen");
+            equal(helper, 12, ordered(helper, nest, dust), "Eisenstaub");
+        }));
     }
 }

@@ -208,7 +208,7 @@ Baust du den Grundstein ab, bleiben deine Maschinen stehen. Räum sie vorher aus
 
 Das geht mit **jeder Größe**, auch mit der Hütte. Leg ein ME-Kabel **außen an eine beliebige Wand**. Im ME-Terminal steht dann alles zum Bestellen bereit, was deine Organe können. Muster brauchst du dafür keine.
 
-- Ein Auftrag geht den ganzen Weg: Stehen Magen, Gallenblase, Nieren und Mark richtig, wird aus Roheisen in einem Zug dreifacher Staub. Fehlt ein Organ, nimmt das Haus den besten Weg, der noch bis zum Ende führt.
+- AE2 rechnet bei Erz mit dem einfachen Weg, der nur Wasser braucht. Das Haus nimmt aber für jedes Stück den besten, der gerade geht. Mit Galle, Säure und Mark kommt darum **mehr zurück als bestellt**, der Rest landet im ME-Lager. Geht die Säure aus, bleibt der Auftrag nicht stehen.
 - Die Zutaten kommen aus dem ME-Lager und das Ergebnis geht dorthin zurück. Wasser, Galle, Säure und Strom stellt das Haus selbst. Es braucht also weiter Wasser vor der Tür.
 - Aufträge kommen vor allem anderen dran. Alle passenden Organe arbeiten gleichzeitig daran.
 - Bei AE2 brauchst du wie immer einen Crafting-Speicher. Für große Mengen helfen Co-Prozessoren.
@@ -227,7 +227,7 @@ Baust du Organe um, während ein Auftrag läuft, kann sich der Weg ändern. Blei
 
 ### Lagerraum und Terminal in jeder Wand
 
-Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Dasselbe macht der kleine Knopf im Menü. Was in der Werkbank liegt, bleibt dort.
+Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Nur an den Augen streichelst du damit das Haus. Dasselbe macht der kleine Knopf im Menü. Was in der Werkbank liegt, bleibt dort.
 
 Der Wohnraum **Lager** hat bis zu 24 Regale. Sie zeigen, wovon am meisten da ist, und wie viel. Eine Sorte behält ihren Platz, solange sie dazugehört.
 

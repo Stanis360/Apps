@@ -7,7 +7,6 @@ import io.github.stanis360.lebendeswerk.logic.Growth;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -68,6 +67,8 @@ public final class Metabolism {
 
     public final Orders orders = new Orders();
     public final Growth growth = new Growth();
+    /** Säfte, aus denen die Organe hier am Ende einen Gegenstand machen, mit den Wegen dorthin. */
+    private final Map<String, List<Way>> useful = new HashMap<>();
     private final Map<String, Double> rests = new HashMap<>();
     /** Was von außen bestellt werden kann. Die Zahl ändert sich mit jedem Umbau. */
     public List<Recipe> offers = List.of();
@@ -195,13 +196,10 @@ public final class Metabolism {
         stock.version++;
     }
 
-    /** Alle Aufträge, für die jedes nötige Organ da ist. Gibt es mehrere Wege zum selben Ziel, zählt der beste, der bis zum Ende führt. */
+    /** Alles, was die Organe herstellen können. Gibt es mehrere Wege zum selben Ziel, gilt der beste, der mit Wasser auskommt. */
     private List<Recipe> offers(Ways ways, Orders.Mode mode) {
-        Map<String, List<Way>> starts = new LinkedHashMap<>();
-        Map<String, Way> byJuice = new LinkedHashMap<>();
-        if (mode == Orders.Mode.OFF) {
-            return List.of();
-        }
+        useful.clear();
+        Map<String, Way> promises = new LinkedHashMap<>();
         for (Cell cell : cells) {
             if (cell == null || !cell.organ.works || cell.pulse <= 0) {
                 continue;
@@ -213,49 +211,23 @@ public final class Metabolism {
                         continue;
                     }
                     if (way.items().isEmpty()) {
-                        byJuice.merge(way.mainJuice(), way, Metabolism::better);
-                    } else if (main || mode == Orders.Mode.ALL) {
-                        String goal = program.id.equals(Ways.ORE) ? way.id().substring(0, way.id().lastIndexOf('/')) : way.id();
-                        List<Way> rivals = starts.computeIfAbsent(goal, k -> new ArrayList<>());
-                        if (!rivals.contains(way)) {
-                            rivals.add(way);
-                        }
+                        useful.computeIfAbsent(way.mainJuice(), k -> new ArrayList<>()).add(way);
+                    } else if (!way.makes().isEmpty() && (mode == Orders.Mode.ALL || main && mode == Orders.Mode.MAIN)) {
+                        promises.merge(Recipe.goal(way), way, (x, y) -> y.rank() > x.rank() ? y : x);
                     }
                 }
             }
         }
+        // Saft hilft nur weiter, wenn am Ende ein Organ einen Gegenstand daraus macht.
+        boolean less = true;
+        while (less) {
+            less = useful.values().removeIf(list -> list.stream().noneMatch(way -> !way.makes().isEmpty() || way.juices().keySet().stream().anyMatch(useful::containsKey)));
+        }
         List<Recipe> out = new ArrayList<>();
-        for (List<Way> rivals : starts.values()) {
-            rivals.sort(Comparator.comparingInt((Way w) -> -w.rank()));
-            for (Way start : rivals) {
-                Recipe recipe = Recipe.of(chain(start, byJuice));
-                if (recipe != null) {
-                    out.add(recipe);
-                    break;
-                }
-            }
+        for (Way promise : promises.values()) {
+            out.add(Recipe.find(ways, promise.id()));
         }
         return List.copyOf(out);
-    }
-
-    /** Folgt dem Saft, bis ein Organ einen Gegenstand daraus macht. */
-    private static List<Way> chain(Way start, Map<String, Way> byJuice) {
-        List<Way> chain = new ArrayList<>(List.of(start));
-        while (chain.getLast().makes().isEmpty() && chain.size() < 5) {
-            Way next = null;
-            for (String juice : chain.getLast().juices().keySet()) {
-                next = next == null ? byJuice.get(juice) : next;
-            }
-            if (next == null) {
-                break;
-            }
-            chain.add(next);
-        }
-        return chain;
-    }
-
-    private static Way better(Way a, Way b) {
-        return b.rank() > a.rank() ? b : a;
     }
 
     /** Nimmt eine Portion an. Ihre Zutaten sind schon bezahlt. */
@@ -361,26 +333,26 @@ public final class Metabolism {
             if (order.recipe == null) {
                 continue;
             }
-            // Der letzte Schritt zuerst, damit Angefangenes fertig wird.
-            for (int step = order.done.length - 1; step >= 0; step--) {
-                Way way = order.recipe.ways().get(step);
-                if (way.organ() != cell.organ || !way.allowed(cell.neighbours)) {
-                    continue;
+            // Was im Topf ist zuerst, damit Angefangenes fertig wird.
+            for (String juice : List.copyOf(order.pot.keySet())) {
+                Way best = null;
+                for (Way way : useful.getOrDefault(juice, List.of())) {
+                    if (way.organ() == cell.organ && way.allowed(cell.neighbours) && (best == null || way.rank() > best.rank()) && possible(cell, way, order) > 0) {
+                        best = way;
+                    }
                 }
-                int possible = possible(cell, way, order, step);
-                if (possible <= 0) {
-                    continue;
+                if (best != null) {
+                    return work(cell, best, possible(cell, best, order), 1, order);
                 }
-                cell.status = Status.WORKING;
-                cell.missing = null;
-                int n = (int) Math.min(possible, cell.charge / way.work() + 1e-6);
-                if (n == 0) {
-                    cell.wanted = way.work();
-                    cell.busy = Math.max(cell.busy, 5);
-                    return false;
+            }
+            for (Way way : order.left > 0 && order.recipe.promise().organ() == cell.organ ? order.recipe.routes() : List.<Way>of()) {
+                if (way.allowed(cell.neighbours) && (!way.makes().isEmpty() || way.juices().keySet().stream().anyMatch(useful::containsKey))) {
+                    int times = order.recipe.times(way);
+                    int possible = possible(cell, way, order) / times;
+                    if (possible > 0) {
+                        return work(cell, way, possible, times, order);
+                    }
                 }
-                finish(cell, way, n, order, step);
-                return true;
             }
         }
         List<Way> tasks = new ArrayList<>();
@@ -431,21 +403,38 @@ public final class Metabolism {
         }
     }
 
-    /** Ein Schritt eines Auftrags: Zutaten und der Saft vom Schritt davor sind da, alles andere kommt aus dem Haus. */
-    private int possible(Cell cell, Way way, Orders.Order order, int step) {
-        long n = order.ready(step);
-        if (n <= 0) {
-            return 0;
+    /** Macht von {@code possible} Portionen so viele, wie das Organ schafft. Jede braucht {@code times} Vorgänge. */
+    private boolean work(Cell cell, Way way, int possible, int times, Orders.Order order) {
+        cell.status = Status.WORKING;
+        cell.missing = null;
+        double work = way.work() * times;
+        int n = (int) Math.min(possible, cell.charge / work + 1e-6);
+        if (n == 0) {
+            cell.wanted = work;
+            cell.busy = Math.max(cell.busy, 5);
+            return false;
         }
+        if (!way.items().isEmpty()) {
+            order.left -= n;
+        }
+        finish(cell, way, n * times, order);
+        return true;
+    }
+
+    /** Wie oft der Vorgang für diesen Auftrag geht. Saft aus dem Topf gehört dem Auftrag, alles andere kommt aus dem Haus. */
+    private int possible(Cell cell, Way way, Orders.Order order) {
+        long n = way.items().isEmpty() ? 1 << 18 : order.left * order.recipe.times(way);
+        String own = way.items().isEmpty() ? way.mainJuice() : null;
         for (Map.Entry<String, Integer> drink : way.drinks().entrySet()) {
-            if (!drink.getKey().equals(order.recipe.handed(step))) {
-                int here = juice(drink.getKey()) / drink.getValue();
-                if (here == 0) {
+            boolean mine = drink.getKey().equals(own);
+            int here = (mine ? order.pot.getOrDefault(own, 0) : juice(drink.getKey())) / drink.getValue();
+            if (here == 0) {
+                if (!mine) {
                     blocked(cell, Status.MISSING, Juices.name(drink.getKey()));
-                    return 0;
                 }
-                n = Math.min(n, here);
+                return 0;
             }
+            n = Math.min(n, here);
         }
         double cost = price(way);
         if (cost > 0) {
@@ -457,26 +446,34 @@ public final class Metabolism {
         return (int) Math.min(n, 1 << 18);
     }
 
-    private void finish(Cell cell, Way way, int n, Orders.Order order, int step) {
+    private void finish(Cell cell, Way way, int n, Orders.Order order) {
         cell.charge -= n * way.work();
         energy = Math.max(0, energy - (long) Math.ceil(price(way) * n));
-        way.drinks().forEach((juice, amount) -> {
-            if (!juice.equals(order.recipe.handed(step))) {
-                juices.computeIfPresent(juice, (k, v) -> v - amount * n <= 0 ? null : v - amount * n);
-            }
-        });
-        String handed = step + 1 < order.done.length ? order.recipe.handed(step + 1) : null;
+        String own = way.items().isEmpty() ? way.mainJuice() : null;
+        way.drinks().forEach((juice, amount) -> (juice.equals(own) ? order.pot : juices).computeIfPresent(juice, (k, v) -> v - amount * n <= 0 ? null : v - amount * n));
         way.juices().forEach((juice, amount) -> {
-            if (!juice.equals(handed)) {
+            if (useful.containsKey(juice)) {
+                order.pot.merge(juice, amount * n, Integer::sum);
+            } else {
                 vented |= pour(juice, amount * n, false) < amount * n;
             }
         });
         for (ItemStack made : way.makes()) {
             orders.out.add(made, made.getCount() * n + extra(way, made.getCount() * n), true);
         }
-        order.done[step] += n;
-        if (order.finished()) {
-            orders.list.remove(order);
+        if (order.left == 0) {
+            // Ein Rest, der für nichts mehr reicht, geht ins Haus.
+            order.pot.entrySet().removeIf(rest -> {
+                boolean small = useful.getOrDefault(rest.getKey(), List.of()).stream().allMatch(next -> next.drinks().get(rest.getKey()) > rest.getValue());
+                if (small && useful.containsKey(rest.getKey())) {
+                    pour(rest.getKey(), rest.getValue(), false);
+                    return true;
+                }
+                return false;
+            });
+            if (order.pot.isEmpty()) {
+                orders.list.remove(order);
+            }
         }
         stock.version++;
         if (listener != null) {

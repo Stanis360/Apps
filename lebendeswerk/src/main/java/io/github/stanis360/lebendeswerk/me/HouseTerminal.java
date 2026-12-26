@@ -19,6 +19,7 @@ import appeng.api.storage.ITerminalHost;
 import appeng.api.storage.MEStorage;
 import appeng.api.util.AECableType;
 import appeng.api.util.IConfigManager;
+import appeng.core.definitions.AEParts;
 import appeng.menu.ISubMenu;
 import appeng.menu.MenuOpener;
 import appeng.menu.locator.MenuHostLocator;
@@ -179,9 +180,10 @@ final class HouseTerminal implements IPart, ITerminalHost, ISegmentedInventory, 
 
     // ---------------------------------------------------------------- Kabelteil, nur dem Namen nach
 
+    /** AE2 schlägt damit in seinen Fenstern die passende Hilfeseite nach. */
     @Override
     public IPartItem<?> getPartItem() {
-        throw new UnsupportedOperationException("Das Terminal im Haus ist kein Gegenstand");
+        return AEParts.CRAFTING_TERMINAL.asItem();
     }
 
     @Nullable
