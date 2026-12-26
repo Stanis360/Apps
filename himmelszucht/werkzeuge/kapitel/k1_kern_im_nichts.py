@@ -174,6 +174,40 @@ def kapitel(Kapitel):
         Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin.
         """, "rucksack", ["sophisticatedbackpacks:crafting_upgrade", 40])
 
+    # --- Lagerkrake -------------------------------------------------------
+    q("krake", "Etwas im Fass", 2, 4.5, ["lagerkrake:kraken_barrel", "lagerkrake:pointer"], """
+        In diesem Fass wohnt eine Krake, die deine Kisten verbindet. Strom braucht sie nicht.
+        Fass in die Mitte, Truhe darunter, ein Köder darüber, links und rechts je drei Holzstufen. Als Köder gehen Samen, ein Apfel, Brot oder Fisch.
+        Dazu baust du den &bZeigestock&r aus einem Brett und zwei Stöcken.
+        """, "kiste", [("minecraft:chest", 2), 20])
+    q("krake_arm", "Darf ich mal?", 4, 4.5, [("fort", "lagerkrake:first_arm")], """
+        Stell das Fass zwischen deine Kisten. Nimm den Zeigestock und klick mit rechts auf eine Kiste, dann legt die Krake einen Arm hinein.
+        Kisten, die sich berühren, sind gleich mit dabei. Noch ein Klick, und sie lässt wieder los.
+        Rechtsklick auf das Fass zeigt dir alles aus allen Kisten auf einmal, mit Suche.
+        """, "krake", [("minecraft:cod", 4), 20], symbol="lagerkrake:pointer")
+    q("krake_rezept", "Gelehrig", 6, 4.5, [("fort", "lagerkrake:learned")], """
+        Öffne das Fass und leg rechts oben ein Rezept auf die Werkbank, zum Beispiel Fackeln. Am schnellsten geht das mit dem Plus in JEI.
+        Klick dann auf &bRezept merken&r. Die Zutaten dürfen dabei noch fehlen.
+        """, "krake_arm", [("minecraft:torch", 16), 20], symbol="minecraft:writable_book")
+    q("krake_basteln", "Acht Arme an der Werkbank", 8, 4.5, [("fort", "lagerkrake:crafted")], """
+        Stell eine normale &bWerkbank&r höchstens zwei Blöcke neben das Fass. Klick im Fenster unten auf ein gelerntes Rezept und dann auf &bBasteln&r.
+        Zeig ihr auch die Zwischenteile, also Bretter und Stöcke. Dann macht sie aus Stämmen und Kohle ganz allein Fackeln.
+        Sie kann jedes Werkbankrezept, nur schmelzen kann sie nicht.
+        """, "krake_rezept", [("minecraft:cod", 4), 30], symbol="minecraft:crafting_table")
+    q("krake_vorrat", "Immer genug da", 10, 4.5, [("fort", "lagerkrake:keeping")], """
+        Klick auf ein gelerntes Rezept und stell bei &bVorrat&r ein, wie viel immer da sein soll. Mit Strg geht es in 16er-Schritten.
+        Nimmst du etwas heraus, bastelt die Krake es nach.
+        """, "krake_basteln", [("minecraft:chest", 4), 30], symbol="minecraft:torch")
+    q("krake_futter", "Wer gut frisst, wird groß", 12, 4.5, [("fort", "lagerkrake:grown")], """
+        Klick mit Fisch in der Hand auf das Fass, beim Schleichen gibst du den ganzen Stapel. Fisch holst du mit einer Angel aus dem Teich.
+        Ab &b40 Futter&r wächst die Krake. Kabeljau und Lachs zählen 4, gebraten 5. Verrottetes Fleisch zählt nur 1.
+        Größer hat sie mehr Arme, reicht weiter und bastelt doppelt so schnell.
+        """, "krake_vorrat", [("minecraft:cooked_cod", 8), 40], symbol="minecraft:cod")
+    q("krake_kapitaen", "Käpt’n Krake", 14, 4.5, [("fort", "lagerkrake:captain")], """
+        Mit insgesamt &b800 Futter&r ist sie ausgewachsen: 32 Arme, bis zu 256 Kisten und fünf Handgriffe pro Sekunde.
+        Auf der dritten Stufe ist sie ab 200 Futter. Baust du das Fass ab, behält sie Größe und Rezepte.
+        """, "krake_futter", [("minecraft:diamond", 2), 100], "probe", "lagerkrake:kraken_barrel")
+
     # --- Planet ausbauen --------------------------------------------------
 
     # --- Herausforderungen ------------------------------------------------

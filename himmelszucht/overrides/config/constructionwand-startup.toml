@@ -1,4 +1,4 @@
 # Der Baustab setzt keine Maschinen unserer eigenen Mods. Den Rest füllt die Mod mit ihren Vorgaben.
 [tileentity]
-	TEList = ["chiselsandbits", "miniplanet", "sturmzucht", "stadtimglas", "weltenbaum", "schwarzesloch", "sternweber", "inselfang", "spiegelinsel", "vulkanzucht", "leviathan", "zeitriss", "klangkraftwerk", "albtraumfaenger", "luftschloss", "himmelsherz", "beutegolem", "himmelszentrale", "wetterwerkstatt", "traumaquarium", "ameisenstaat"]
+	TEList = ["chiselsandbits", "miniplanet", "sturmzucht", "stadtimglas", "weltenbaum", "schwarzesloch", "sternweber", "inselfang", "spiegelinsel", "vulkanzucht", "leviathan", "zeitriss", "klangkraftwerk", "albtraumfaenger", "luftschloss", "himmelsherz", "beutegolem", "himmelszentrale", "wetterwerkstatt", "traumaquarium", "ameisenstaat", "lagerkrake"]
 	TEWhitelist = false

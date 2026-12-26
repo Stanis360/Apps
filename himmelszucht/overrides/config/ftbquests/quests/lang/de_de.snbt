@@ -309,6 +309,12 @@
 		"Gut für den Anfang sind &bPilze&r als Futter, &bBrut&r für mehr Ameisen und danach &bSchmelzen&r."
 	]
 	"quest.06467BACB9444535.title": "Die ersten Krümel"
+	"quest.064D3FB3B6778B77.quest_desc": [
+		"Klick mit Fisch in der Hand auf das Fass, beim Schleichen gibst du den ganzen Stapel. Fisch holst du mit einer Angel aus dem Teich."
+		"Ab &b40 Futter&r wächst die Krake. Kabeljau und Lachs zählen 4, gebraten 5. Verrottetes Fleisch zählt nur 1."
+		"Größer hat sie mehr Arme, reicht weiter und bastelt doppelt so schnell."
+	]
+	"quest.064D3FB3B6778B77.title": "Wer gut frisst, wird groß"
 	"quest.0670D8CE24A5299F.quest_desc": [
 		"Nachts kommen Zombies. Ihr verrottetes Fleisch wird im &bRäucherofen&r oder über dem &bLagerfeuer&r zu Leder."
 	]
@@ -568,6 +574,14 @@
 		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Stahl)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Zehn Blöcke auf einmal"
+	"quest.0FAECFD160CFE201.quest_desc": [
+		"Bau den Mischkristall: ein Sternenrest in der Mitte, außen herum Blöcke aus Eisen, Gold, Diamant, Smaragd, Redstone, Kupfer, Lapis und Amethyst."
+		"Nimm ihn in die Hand und klick mit rechts auf den Planeten-Anker. Im Anker-Menü steht der Knopf neben Hitze und Druck danach auf &bGemischt&r."
+		"Der Planet trägt ab jetzt von jedem Erz etwas, aber von jedem einzelnen weniger. Bunt wird er nach und nach, wenn die Laser die alten Blöcke abbauen."
+		"Schließ die Laser vorher an dein ME-System an. Es kommen über 40 Sorten, damit ist eine einzelne Kiste sofort voll."
+		"Du kannst jederzeit zurück auf &bGezielt&r stellen. In der Planetenkapsel bleibt er gemischt und liefert im Sonnensystem jedes Erz."
+	]
+	"quest.0FAECFD160CFE201.title": "Von allem etwas"
 	"quest.0FE77A12AE184AF1.quest_desc": [
 		"Ohne Meteoriten baust du die Pressen selbst: Himmelsstein in die Mitte, Eisen in die Ecken, dazu Silizium, Gold, Diamant oder Certusquarz."
 	]
@@ -1015,6 +1029,12 @@
 		"Extended AE macht die Bausteine größer. Dieser Verteiler fasst viermal so viele Muster wie der normale."
 	]
 	"quest.20C1D7D230D1FAE3.title": "36 Muster auf einmal"
+	"quest.2107EF60A7EC953F.quest_desc": [
+		"In diesem Fass wohnt eine Krake, die deine Kisten verbindet. Strom braucht sie nicht."
+		"Fass in die Mitte, Truhe darunter, ein Köder darüber, links und rechts je drei Holzstufen. Als Köder gehen Samen, ein Apfel, Brot oder Fisch."
+		"Dazu baust du den &bZeigestock&r aus einem Brett und zwei Stöcken."
+	]
+	"quest.2107EF60A7EC953F.title": "Etwas im Fass"
 	"quest.217874FB0A963F5B.quest_desc": [
 		"Lass den Planeten ganz auswachsen und stell Hitze und Druck auf mindestens 95. Sammle 1,5 Mio. FE im Anker."
 		"Dann kommt der Zünder in den mittleren Einzelplatz. Er wartet nicht auf dich."
@@ -1227,6 +1247,11 @@
 		"Deine erste Kette reicht dafür schon. Kupfer und Gold trägt der &bKupferbuckel&r, Redstone die &bRotglocke&r."
 	]
 	"quest.27481D83F2075805.title": "Der tiefe Himmel"
+	"quest.27534901EE5378A5.quest_desc": [
+		"Mit insgesamt &b800 Futter&r ist sie ausgewachsen: 32 Arme, bis zu 256 Kisten und fünf Handgriffe pro Sekunde."
+		"Auf der dritten Stufe ist sie ab 200 Futter. Baust du das Fass ab, behält sie Größe und Rezepte."
+	]
+	"quest.27534901EE5378A5.title": "Käpt’n Krake"
 	"quest.27C01598EF36977D.quest_desc": [
 		"Von jeder Sorte passen vier in die Kanone. Voll ausgebaut reicht das Wetter 72 Blöcke weit und hält 18 Minuten."
 	]
@@ -1263,6 +1288,12 @@
 		"Kieselbeißer und Wunschkarpfen mit Güte 2 zum Beispiel. Das &bBuch&r im Menü zeigt alle Paare."
 	]
 	"quest.291A4FE2004623D5.title": "Liebe unter Wasser"
+	"quest.291B5FAA8451C82F.quest_desc": [
+		"Stell eine normale &bWerkbank&r höchstens zwei Blöcke neben das Fass. Klick im Fenster unten auf ein gelerntes Rezept und dann auf &bBasteln&r."
+		"Zeig ihr auch die Zwischenteile, also Bretter und Stöcke. Dann macht sie aus Stämmen und Kohle ganz allein Fackeln."
+		"Sie kann jedes Werkbankrezept, nur schmelzen kann sie nicht."
+	]
+	"quest.291B5FAA8451C82F.title": "Acht Arme an der Werkbank"
 	"quest.29407FF0D11E3C47.quest_desc": [
 		"Der letzte Turm holt dreimal so viel wie sein Vorgänger und schießt schneller. Er braucht dafür ordentlich Strom."
 	]
@@ -2083,6 +2114,11 @@
 		"Mindestens sechs Tafeln zusammen. Je größer der Bildschirm, desto mehr Anlagen passen darauf."
 	]
 	"quest.47D8A6E7419D32B5.title": "Kino"
+	"quest.4894844C0432D8A1.quest_desc": [
+		"Klick auf ein gelerntes Rezept und stell bei &bVorrat&r ein, wie viel immer da sein soll. Mit Strg geht es in 16er-Schritten."
+		"Nimmst du etwas heraus, bastelt die Krake es nach."
+	]
+	"quest.4894844C0432D8A1.title": "Immer genug da"
 	"quest.48A738174F0BB8F9.quest_desc": [
 		"Fast 14.000 Blöcke. Auf der Plattform ganz oben beginnt etwas zu blühen."
 	]
@@ -3053,6 +3089,12 @@
 		"&6Wird erst grün nach:&r „Rotes Pulver“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.6D5CFB31EC267F39.title": "Ein Tor ohne Wand"
+	"quest.6D64BB9048EC315F.quest_desc": [
+		"Stell das Fass zwischen deine Kisten. Nimm den Zeigestock und klick mit rechts auf eine Kiste, dann legt die Krake einen Arm hinein."
+		"Kisten, die sich berühren, sind gleich mit dabei. Noch ein Klick, und sie lässt wieder los."
+		"Rechtsklick auf das Fass zeigt dir alles aus allen Kisten auf einmal, mit Suche."
+	]
+	"quest.6D64BB9048EC315F.title": "Darf ich mal?"
 	"quest.6D67CD17FBC222B3.quest_desc": [
 		"Dieselbe Übersicht für unterwegs. Bleibt etwas stehen, sagt dir das Tablet nach zehn Sekunden Bescheid."
 		"Mit &bZeigen&r siehst du die Anlage sogar durch Wände."
@@ -3194,6 +3236,11 @@
 		"25 % mehr Druck und damit Strom. Acht passen in den Schlotkern."
 	]
 	"quest.73AAFE1C4FD26643.title": "Mehr Hitze"
+	"quest.73AD871A7CF04ED5.quest_desc": [
+		"Öffne das Fass und leg rechts oben ein Rezept auf die Werkbank, zum Beispiel Fackeln. Am schnellsten geht das mit dem Plus in JEI."
+		"Klick dann auf &bRezept merken&r. Die Zutaten dürfen dabei noch fehlen."
+	]
+	"quest.73AD871A7CF04ED5.title": "Gelehrig"
 	"quest.73DFD4D50DF2938B.quest_desc": [
 		"Osmium gibt es ab der zweiten Rohstoff-Stufe. Mekanism braucht es überall."
 	]

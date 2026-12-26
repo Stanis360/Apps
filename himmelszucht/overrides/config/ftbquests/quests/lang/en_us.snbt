@@ -309,6 +309,12 @@
 		"Good for the start: &bFungus&r as food, &bBrood&r for more ants and then &bSmelting&r."
 	]
 	"quest.06467BACB9444535.title": "First Crumbs"
+	"quest.064D3FB3B6778B77.quest_desc": [
+		"Click the barrel with fish in your hand, sneak to give the whole stack. Catch fish in the pond with a fishing rod."
+		"At &b40 food&r the kraken grows. Cod and salmon count 4, cooked 5. Rotten flesh only counts 1."
+		"Once bigger it has more arms, reaches further and crafts twice as fast."
+	]
+	"quest.064D3FB3B6778B77.title": "Eat Well, Grow Big"
 	"quest.0670D8CE24A5299F.quest_desc": [
 		"Zombies come at night. Their rotten flesh turns into leather in a &bsmoker&r or over a &bcampfire&r."
 	]
@@ -568,6 +574,14 @@
 		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Steel)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Ten Blocks at Once"
+	"quest.0FAECFD160CFE201.quest_desc": [
+		"Craft the Blend Crystal: a Star Remnant in the middle, surrounded by blocks of iron, gold, diamond, emerald, redstone, copper, lapis and amethyst."
+		"Hold it and right-click the Planet Anchor. The button next to heat and pressure in the anchor menu then shows &bMixed&r."
+		"From now on the planet carries some of every ore, but less of each one. It turns colourful bit by bit as the lasers mine the old blocks."
+		"Connect the lasers to your ME system first. More than 40 kinds of items arrive, so a single chest is full right away."
+		"You can switch back to &bTargeted&r at any time. In the Planet Capsule it stays mixed and delivers every ore in the solar system."
+	]
+	"quest.0FAECFD160CFE201.title": "A Bit of Everything"
 	"quest.0FE77A12AE184AF1.quest_desc": [
 		"Without meteorites you make the presses yourself: sky stone in the middle, iron in the corners, plus silicon, gold, diamond or certus quartz."
 	]
@@ -1015,6 +1029,12 @@
 		"Extended AE makes the building blocks bigger. This provider holds four times as many patterns as the normal one."
 	]
 	"quest.20C1D7D230D1FAE3.title": "36 Patterns at Once"
+	"quest.2107EF60A7EC953F.quest_desc": [
+		"A kraken lives in this barrel and connects your chests. It needs no power."
+		"Barrel in the middle, chest below, a lure above, three wooden slabs each on the left and right. Seeds, an apple, bread or fish work as the lure."
+		"Also craft the &bPointing Stick&r from one plank and two sticks."
+	]
+	"quest.2107EF60A7EC953F.title": "Something in the Barrel"
 	"quest.217874FB0A963F5B.quest_desc": [
 		"Let the planet grow out completely and set heat and pressure to at least 95. Collect 1.5 million FE in the anchor."
 		"Then the igniter goes into the single slot in the middle. It won't wait for you."
@@ -1227,6 +1247,11 @@
 		"Your first chain already reaches that far. The &bCopperhump&r carries copper and gold, the &bRedbell&r carries redstone."
 	]
 	"quest.27481D83F2075805.title": "The Deep Sky"
+	"quest.27534901EE5378A5.quest_desc": [
+		"With &b800 food&r in total it is fully grown: 32 arms, up to 256 chests and five moves per second."
+		"It reaches stage three at 200 food. If you break the barrel, it keeps its size and recipes."
+	]
+	"quest.27534901EE5378A5.title": "Captain Kraken"
 	"quest.27C01598EF36977D.quest_desc": [
 		"Four of each kind fit into the cannon. Fully upgraded, the weather reaches 72 blocks and lasts 18 minutes."
 	]
@@ -1263,6 +1288,12 @@
 		"Pebble Biter and Wishing Carp of quality 2, for example. The &bBook&r in the menu shows every pair."
 	]
 	"quest.291A4FE2004623D5.title": "Love Under Water"
+	"quest.291B5FAA8451C82F.quest_desc": [
+		"Place a normal &bCrafting Table&r at most two blocks from the barrel. In the window, click a learned recipe at the bottom and then &bCraft&r."
+		"Teach it the parts in between too, meaning planks and sticks. Then it turns logs and coal into torches all by itself."
+		"It can do every crafting table recipe, it just can't smelt."
+	]
+	"quest.291B5FAA8451C82F.title": "Eight Arms at the Table"
 	"quest.29407FF0D11E3C47.quest_desc": [
 		"The last tower gets three times as much as the one before and shoots faster. It needs a good deal of power for that."
 	]
@@ -2083,6 +2114,11 @@
 		"At least six panels together. The bigger the screen, the more machines fit on it."
 	]
 	"quest.47D8A6E7419D32B5.title": "Cinema"
+	"quest.4894844C0432D8A1.quest_desc": [
+		"Click a learned recipe and set under &bKeep&r how many should always be there. Hold Ctrl for steps of 16."
+		"When you take some out, the kraken crafts more."
+	]
+	"quest.4894844C0432D8A1.title": "Always Enough"
 	"quest.48A738174F0BB8F9.quest_desc": [
 		"Almost 14,000 blocks. On the platform at the very top, something begins to bloom."
 	]
@@ -3053,6 +3089,12 @@
 		"&6Only turns green after:&r “Red Dust” (Chapter 1: Alone in the Void)."
 	]
 	"quest.6D5CFB31EC267F39.title": "A Gate Without a Wall"
+	"quest.6D64BB9048EC315F.quest_desc": [
+		"Place the barrel between your chests. Take the Pointing Stick and right-click a chest, then the kraken puts an arm into it."
+		"Chests that touch are included right away. Click again and it lets go."
+		"Right-click the barrel to see everything from all chests at once, with a search."
+	]
+	"quest.6D64BB9048EC315F.title": "May I?"
 	"quest.6D67CD17FBC222B3.quest_desc": [
 		"The same overview on the go. If something stops, the tablet tells you after ten seconds."
 		"With &bShow&r you can even see the machine through walls."
@@ -3194,6 +3236,11 @@
 		"25% more pressure and therefore power. Eight fit into the Vent Core."
 	]
 	"quest.73AAFE1C4FD26643.title": "More Heat"
+	"quest.73AD871A7CF04ED5.quest_desc": [
+		"Open the barrel and lay out a recipe on the crafting grid at the top right, torches for example. The plus in JEI is the fastest way."
+		"Then click &bRemember&r. The ingredients may still be missing."
+	]
+	"quest.73AD871A7CF04ED5.title": "Quick Learner"
 	"quest.73DFD4D50DF2938B.quest_desc": [
 		"Osmium is available from the second resource tier. Mekanism needs it everywhere."
 	]

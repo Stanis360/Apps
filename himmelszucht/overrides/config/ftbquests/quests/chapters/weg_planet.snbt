@@ -1221,6 +1221,44 @@
 			hide_until_deps_visible: true
 		}
 		{
+			id: "0FAECFD160CFE201"
+			shape: "circle"
+			size: 1.0d
+			x: 28.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "3538F5B258F3C3DF"
+					item: {
+						count: 1
+						id: "miniplanet:blend_crystal"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6ABB38A16DBAF929"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2E3FB3D36C718DFB"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"052D7A2E23EFD557"
+			]
+			optional: true
+			hide_until_deps_visible: true
+		}
+		{
 			id: "041B152C4A6A8FAD"
 			shape: "gear"
 			size: 1.0d

@@ -27,7 +27,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 
 | Kapitel | Inhalt | Quests |
 |---|---|---|
-| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 51 |
+| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 58 |
 | 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 56 |
 | 3. Die kleine Stadt | Stadt im Glas, AE2 mit Strom im Netz, Extended AE, Industrial Foregoing | 52 |
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 43 |
@@ -35,7 +35,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 29 |
 | 7. Das Himmelsherz | nach dem Sonnensystem: alle sechs Wege, Meisterstücke, Ritual, dein eigener Stern | 25 |
 | Leviathan-Angeln | Rohstoff-Weg: Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen | 33 |
-| Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 33 |
+| Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 34 |
 | Zeitriss-Mine | Rohstoff-Weg: Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt | 31 |
 | Klangkraftwerk | Strom-Weg: Schreib ein Lied, und Kristalle machen daraus Strom | 23 |
 | Sturmzucht | Strom-Weg: Züchte ein Gewitter und fang seine Blitze | 16 |
@@ -89,6 +89,8 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Werkbank am Stock** (Crafting on a stick): Werkbank und Stock, dann Rechtsklick oder Taste **I**. Das gibt es auch mit Amboss, Steinsäge, Schleifstein und mehr.
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
 - **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
+- **Lagerkrake**: Ein Fass mit Krake verbindet ab Kapitel 1 deine Kisten zu einem Lager mit Suche und bastelt jedes Werkbankrezept, das du ihr zeigst. Strom braucht sie nicht. Schmelzen und Maschinen bleiben Aufgabe von Öfen, Ameisen und AE2.
+- **Mischplanet**: Nach der ersten Supernova macht der Mischkristall den Mini-Planeten bunt. Er trägt dann von jedem Erz etwas, aber von jedem einzelnen weniger.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.

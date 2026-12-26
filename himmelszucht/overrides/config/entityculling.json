@@ -44,7 +44,8 @@
     "wetterwerkstatt:tray",
     "wetterwerkstatt:cannon",
     "traumaquarium:reef_heart",
-    "ameisenstaat:nest"
+    "ameisenstaat:nest",
+    "lagerkrake:kraken_barrel"
   ],
   "entityWhitelist": [
     "botania:mana_burst",

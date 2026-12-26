@@ -133,6 +133,13 @@ def kapitel(q):
     q("sternplatten", "Eine Schale aus Sternen", 30, 2, [("miniplanet:star_plate", 8)], """
         Sternenplatten sind 120-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick.
         """, "zweite_nova", [("miniplanet:shell_cooler", 2), 200], "probe")
+    q("mischkristall", "Von allem etwas", 28, -2, ["miniplanet:blend_crystal"], """
+        Bau den Mischkristall: ein Sternenrest in der Mitte, außen herum Blöcke aus Eisen, Gold, Diamant, Smaragd, Redstone, Kupfer, Lapis und Amethyst.
+        Nimm ihn in die Hand und klick mit rechts auf den Planeten-Anker. Im Anker-Menü steht der Knopf neben Hitze und Druck danach auf &bGemischt&r.
+        Der Planet trägt ab jetzt von jedem Erz etwas, aber von jedem einzelnen weniger. Bunt wird er nach und nach, wenn die Laser die alten Blöcke abbauen.
+        Schließ die Laser vorher an dein ME-System an. Es kommen über 40 Sorten, damit ist eine einzelne Kiste sofort voll.
+        Du kannst jederzeit zurück auf &bGezielt&r stellen. In der Planetenkapsel bleibt er gemischt und liefert im Sonnensystem jedes Erz.
+        """, "supernova", [("minecraft:amethyst_block", 16), 300])
     q("karte1", "Spickzettel: Metalle", 6, -2, [("haken", "Gemerkt")], """
         Hitze zuerst, dann Druck. Es muss nicht genau stimmen, näher ist nur besser.
         &bKupfer&r 25 / 14, &bZinn&r 20 / 32, &bEisen&r 35 / 26, &bGold&r 60 / 34, &bRedstone&r 60 / 50, &bLapis&r 8 / 58

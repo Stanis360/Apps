@@ -1889,6 +1889,279 @@
 			optional: true
 		}
 		{
+			id: "2107EF60A7EC953F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "031471365A6C7479"
+					item: {
+						count: 1
+						id: "lagerkrake:kraken_barrel"
+					}
+					type: "item"
+				}
+				{
+					id: "57ECF752AB87C0E1"
+					item: {
+						count: 1
+						id: "lagerkrake:pointer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "44EE299A4796D293"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "44341854FFFFE0C3"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"420E7B0C5F3AE127"
+			]
+			optional: true
+		}
+		{
+			id: "6D64BB9048EC315F"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "lagerkrake:first_arm"
+					criterion: ""
+					id: "4D68949F3B54F39B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0F2D6D0AF455D845"
+					item: {
+						count: 1
+						id: "minecraft:cod"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4285BC8676BEA9A5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"2107EF60A7EC953F"
+			]
+			icon: {
+				id: "lagerkrake:pointer"
+			}
+			optional: true
+		}
+		{
+			id: "73AD871A7CF04ED5"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "lagerkrake:learned"
+					criterion: ""
+					id: "1784714099FCA0CD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0E54454E86AF67C1"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0A00390F707C73F7"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6D64BB9048EC315F"
+			]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			optional: true
+		}
+		{
+			id: "291B5FAA8451C82F"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "lagerkrake:crafted"
+					criterion: ""
+					id: "1EF82F82FBFD4079"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "09EF8A84326E6CC3"
+					item: {
+						count: 1
+						id: "minecraft:cod"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "0FCEEEEE3035AF79"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"73AD871A7CF04ED5"
+			]
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+			optional: true
+		}
+		{
+			id: "4894844C0432D8A1"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "lagerkrake:keeping"
+					criterion: ""
+					id: "6A1196313DA0ED29"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2BE0BAB867CC435F"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6E8CAD1E5566F35D"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"291B5FAA8451C82F"
+			]
+			icon: {
+				id: "minecraft:torch"
+			}
+			optional: true
+		}
+		{
+			id: "064D3FB3B6778B77"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "lagerkrake:grown"
+					criterion: ""
+					id: "382FAF898DDCD903"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "62E91BFBBBD8F313"
+					item: {
+						count: 1
+						id: "minecraft:cooked_cod"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3B7044DB2EADFD5D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"4894844C0432D8A1"
+			]
+			icon: {
+				id: "minecraft:cod"
+			}
+			optional: true
+		}
+		{
+			id: "27534901EE5378A5"
+			shape: "diamond"
+			size: 1.25d
+			x: 14.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "lagerkrake:captain"
+					criterion: ""
+					id: "5591A8393012F5B3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "254F54062FE9D329"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "04E4BD94922BA7DD"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"064D3FB3B6778B77"
+			]
+			icon: {
+				id: "lagerkrake:kraken_barrel"
+			}
+			optional: true
+		}
+		{
 			id: "7ACC2E8EBEDD78E5"
 			shape: "diamond"
 			size: 1.25d
