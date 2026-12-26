@@ -210,6 +210,22 @@ public final class FoundryGameTests {
         }).thenExecuteAfter(10, () -> equal(helper, 180, amount(crucible, Metal.NETHERITE_SCRAP), "Netheritschrott")).thenSucceed();
     }
 
+    /** Wer den Tiegel kleiner umbaut, behält sein Metall, und es schmilzt nichts nach. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void overfullCrucibleJustWaits(GameTestHelper helper) {
+        CrucibleBlockEntity crucible = crucible(helper, 5);
+        crucible.add(Content.molten(Metal.IRON, crucible.capacity()));
+        int before = crucible.total();
+        crucible.cheat(1, 1e9);
+        crucible.items().setStackInSlot(0, new ItemStack(Items.RAW_IRON, 64));
+        helper.startSequence().thenExecuteAfter(30, () -> {
+            helper.assertTrue(crucible.status() == CrucibleBlockEntity.Status.FULL, "Der Tiegel ist übervoll");
+            equal(helper, 64, crucible.items().getStackInSlot(0).getCount(), "Roheisen");
+            equal(helper, before, crucible.total(), "Metall");
+            equal(helper, 0, crucible.fluids().fill(Content.molten(Metal.IRON, 100), FluidAction.EXECUTE), "Nachfüllen");
+        }).thenSucceed();
+    }
+
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void stageFiveWithBellowsIsVeryFast(GameTestHelper helper) {
         CrucibleBlockEntity crucible = crucible(helper, 5);

@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "a": "sternengiesserei:block/star_glass_frame",
     "p": "sternengiesserei:block/star_glass_pane"

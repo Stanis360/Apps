@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
@@ -347,7 +348,7 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
         Metal metal = Metal.forUpgrade(stage);
         int cost = FoundryMath.upgradeCost(stage);
         int have = crucible.amount(Content.molten(metal));
-        Component name = Content.molten(metal, 1).getHoverName();
+        Component name = name(Content.molten(metal, 1));
         boolean ready = crucible.canUpgrade();
         List<Component> tip = List.of(text("upgrade", stage + 1), text("upgrade.cost", cost / FoundryMath.INGOT, name).withStyle(ready ? ChatFormatting.GREEN : ChatFormatting.GOLD),
                 text("upgrade.gain", number(FoundryMath.speed(stage + 1, 0) / FoundryMath.speed(stage, 0))).withStyle(ChatFormatting.GRAY),
@@ -382,13 +383,13 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
             tip.add(result.getHoverName().copy().append(" ").append(amount(result.getAmount(), false).withStyle(ChatFormatting.GRAY)));
             for (FluidStack input : recipe.value().inputs()) {
                 boolean enough = crucible.amount(input.getFluid()) >= input.getAmount();
-                tip.add(text("alloy.input", amount(input.getAmount(), input.is(Content.molten(Metal.STARLIGHT))), input.getHoverName())
+                tip.add(text("alloy.input", amount(input.getAmount(), input.is(Content.molten(Metal.STARLIGHT))), name(input))
                         .withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.GOLD));
             }
             tip.add(locked ? text("alloy.locked", recipe.value().level()).withStyle(ChatFormatting.RED) : text(on ? "alloy.on" : "alloy.off").withStyle(ChatFormatting.GRAY));
             button(g, x, y, SIDE_W - 5, ROW, Component.empty(), on, !locked, mouseX, mouseY, tip, b -> send(Op.ALLOY, 0, recipe.id()));
             fluid(g, result.getFluid(), x + 3, y + 3, 10, 10);
-            small(g, result.getHoverName(), x + 17, y + 5, locked ? 0xFF6E7AA0 : TEXT, SIDE_W - 36);
+            small(g, name(result), x + 17, y + 5, locked ? 0xFF6E7AA0 : TEXT, SIDE_W - 36);
             g.fill(x + SIDE_W - 15, y + 5, x + SIDE_W - 9, y + 11, DARK);
             g.fill(x + SIDE_W - 14, y + 6, x + SIDE_W - 10, y + 10, locked ? BAD : on ? GOOD : 0xFF55608A);
         }
@@ -403,6 +404,12 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
 
     // ---------------------------------------------------------------- Zahlen
 
+    /** Der Name ohne „Flüssiges“ davor. */
+    private static Component name(FluidStack fluid) {
+        Metal metal = Content.metal(fluid.getFluid());
+        return metal == null ? fluid.getHoverName() : Component.translatable("metal.sternengiesserei." + metal.id());
+    }
+
     static String number(double value) {
         if (value >= 1_000_000) {
             return String.format(Locale.GERMANY, "%.1f Mio.", value / 1_000_000);
@@ -414,7 +421,7 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
     }
 
     /** Metall in Barren, weil sich niemand mB vorstellen kann. */
-    static MutableComponent amount(int amount, boolean plain) {
+    public static MutableComponent amount(int amount, boolean plain) {
         return plain || amount < FoundryMath.INGOT ? text("mb", number(amount)) : amount % FoundryMath.INGOT == 0 ? text("ingots", number(amount / (double) FoundryMath.INGOT))
                 : text("ingots", number(Math.floor(amount * 10.0 / FoundryMath.INGOT) / 10));
     }
@@ -435,6 +442,16 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
                 }
             }
         }
+    }
+
+    @Override
+    protected List<Component> getTooltipFromContainerItem(ItemStack stack) {
+        List<Component> lines = new ArrayList<>(super.getTooltipFromContainerItem(stack));
+        Melting.Melt melt = Melting.of(crucible.getLevel(), stack);
+        if (melt != null && melt.level() > crucible.stage()) {
+            lines.add(text("alloy.locked", melt.level()).withStyle(ChatFormatting.RED));
+        }
+        return lines;
     }
 
     @Override

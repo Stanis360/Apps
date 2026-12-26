@@ -147,12 +147,14 @@ def texte(sprache):
         assert zeile[1].count('%s') == zeile[2].count('%s') and schluessel not in out, schluessel
         out[schluessel] = zeile[spalte]
     for name, *worte in METALLE:
+        out[f'metal.{M}.{name}'] = worte[spalte - 1]
         out[f'fluid.{M}.{name}'] = f'{"Flüssiges" if sprache == "de" else "Molten"} {worte[spalte - 1]}'
     besonders = {'steel': ('Flüssiger Stahl', 'Molten Steel'), 'star_steel': ('Flüssiger Sternenstahl', 'Molten Star Steel'), 'starlight': ('Flüssiges Sternenlicht', 'Liquid Starlight'),
                  'netherite': ('Flüssiger Netherit', 'Molten Netherite'), 'netherite_scrap': ('Flüssiger Netheritschrott', 'Molten Netherite Scrap'),
                  'bronze': ('Flüssige Bronze', 'Molten Bronze')}
     for name, worte in besonders.items():
         out[f'fluid.{M}.{name}'] = worte[spalte - 1]
+        out[f'metal.{M}.{name}'] = worte[spalte - 1].split(' ', 1)[1]
     for name, *worte in EIGENE:
         wort = worte[spalte - 1]
         deutsch = sprache == 'de'

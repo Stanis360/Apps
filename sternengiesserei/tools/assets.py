@@ -167,20 +167,21 @@ def cube(a, b, texture='#a', only=FACES, rotation=None, cull=False, shade=True):
     return out
 
 
-def model(name, textures, *elements, parent='block/block', kind='block'):
+def model(name, textures, *elements, parent='block/block', kind='block', **extra):
     textures = {k: f'{MOD}:block/{v}' for k, v in textures.items()}
     textures.setdefault('particle', textures['a'])
-    asset(f'models/{kind}/{name}', {'parent': f'minecraft:{parent}', 'textures': textures, 'elements': list(elements)})
+    asset(f'models/{kind}/{name}', {'parent': f'minecraft:{parent}', 'textures': textures, 'elements': list(elements), **extra})
 
 
 # ------------------------------------------------------------------ Schmelzglas: benachbarte Scheiben verschmelzen
 
+CUTOUT = {'render_type': 'minecraft:cutout'}
 pane = np.zeros((16, 16, 4))
 for x, y in [(3, 6), (4, 5), (5, 4), (6, 3), (3, 8), (4, 7), (5, 6), (10, 12), (11, 11), (12, 10)]:
     pane[y, x] = (*rgb('#c9dcff'), 255)
 png('block/star_glass_pane', pane)
 png('block/star_glass_frame', plate('#5a689c', '#8b9bd2', '#39436a'))
-model('star_glass_pane', {'a': 'star_glass_pane', 'particle': 'star_glass_frame'}, cube((0, 0, 0), (16, 16, 16), cull=True))
+model('star_glass_pane', {'a': 'star_glass_pane', 'particle': 'star_glass_frame'}, cube((0, 0, 0), (16, 16, 16), cull=True), **CUTOUT)
 SPAN = dict(west=(0, 0, 1), east=(0, 15, 16), down=(1, 0, 1), up=(1, 15, 16), north=(2, 0, 1), south=(2, 15, 16))
 parts = [{'apply': turned('star_glass_pane', 0)}]
 names = list(SPAN)
@@ -196,11 +197,11 @@ for i, a in enumerate(names):
         element = cube(lo, hi, cull=True)
         frames.append(element)
         name = f'star_glass_{a}_{b}'
-        model(name, {'a': 'star_glass_frame'}, element)
+        model(name, {'a': 'star_glass_frame'}, element, **CUTOUT)
         # Der Rahmen erscheint nur an Kanten, an denen die Scheibe wirklich aufhört.
         parts.append({'when': {a: 'false', b: 'false'}, 'apply': turned(name, 0)})
 asset('blockstates/star_glass', {'multipart': parts})
-asset('models/item/star_glass', {'parent': 'minecraft:block/block', 'textures': {'a': f'{MOD}:block/star_glass_frame', 'p': f'{MOD}:block/star_glass_pane'},
+asset('models/item/star_glass', {'parent': 'minecraft:block/block', **CUTOUT, 'textures': {'a': f'{MOD}:block/star_glass_frame', 'p': f'{MOD}:block/star_glass_pane'},
                                  'elements': [cube((0, 0, 0), (16, 16, 16), '#p')] + frames})
 
 # ------------------------------------------------------------------ Zapfhahn (Tiegel liegt bei z = 16)

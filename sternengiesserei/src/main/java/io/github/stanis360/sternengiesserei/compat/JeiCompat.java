@@ -38,9 +38,11 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IClickableIngredient;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -98,6 +100,12 @@ public final class JeiCompat implements IModPlugin {
             @Override
             protected void lines(Mixed recipe, List<Component> out) {
                 out.add(Component.translatable("gui.sternengiesserei.stage", recipe.recipe.level()));
+                // Die Zutaten in derselben Reihenfolge wie oben, damit man die Mengen ohne Zeigen sieht.
+                MutableComponent amounts = Component.empty();
+                for (FluidStack input : recipe.recipe.inputs()) {
+                    amounts.append(amounts.getSiblings().isEmpty() ? "" : " + ").append(measure(input));
+                }
+                out.add(amounts.append(" = ").append(measure(recipe.recipe.result())));
             }
         }, new Category<>(gui, CASTING, Content.TABLE) {
             @Override
@@ -111,6 +119,10 @@ public final class JeiCompat implements IModPlugin {
                 layout.addOutputSlot(98, 6).setStandardSlotBackground().addItemStack(recipe.result);
             }
         });
+    }
+
+    private static Component measure(FluidStack fluid) {
+        return CrucibleScreen.amount(fluid.getAmount(), fluid.is(Content.molten(Metal.STARLIGHT)));
     }
 
     private static void fluid(IRecipeLayoutBuilder layout, RecipeIngredientRole role, int x, int y, FluidStack fluid) {
@@ -216,7 +228,7 @@ public final class JeiCompat implements IModPlugin {
 
         @Override
         public int getHeight() {
-            return 40;
+            return type == CASTING ? 28 : 50;
         }
 
         @Override
@@ -231,8 +243,14 @@ public final class JeiCompat implements IModPlugin {
             arrow.draw(g, type == MELTING ? 32 : 69, 6);
             List<Component> lines = new ArrayList<>();
             lines(recipe, lines);
+            Font font = Minecraft.getInstance().font;
             for (int i = 0; i < lines.size(); i++) {
-                g.drawString(Minecraft.getInstance().font, lines.get(i), i == 0 ? 4 : 44, 29, 0xFF606A88, false);
+                float scale = Math.min(1, (getWidth() - 8) / (float) font.width(lines.get(i)));
+                g.pose().pushPose();
+                g.pose().translate(4, 28 + i * 11, 0);
+                g.pose().scale(scale, scale, 1);
+                g.drawString(font, lines.get(i), 0, 0, 0xFF606A88, false);
+                g.pose().popPose();
             }
         }
     }

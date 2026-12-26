@@ -400,7 +400,8 @@ public final class CrucibleBlockEntity extends BlockEntity {
             boolean light = refining && melt.ore() && amount(Content.molten(Metal.STARLIGHT)) >= starlight(melt, stack.getCount());
             int out = melt.output(stage, light);
             int room = (capacity() - total()) / Math.max(1, out);
-            if (room == 0) {
+            // Wer den Tiegel kleiner umbaut, hat danach mehr Metall darin, als hineinpasst.
+            if (room <= 0) {
                 next = Status.FULL;
                 continue;
             }
