@@ -1,0 +1,83 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = mod_version
+group = 'io.github.stanis360'
+
+base {
+    archivesName = "lebendeswerk-neoforge-${minecraft_version}"
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+    }
+
+    mods {
+        lebendeswerk {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // Nur die Schnittstelle von JEI. Die Mod läuft auch ohne.
+    compileOnly "maven.modrinth:jei:${jei_version}"
+    compileOnly "maven.modrinth:ae2:${ae2_version}"
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+repositories {
+    mavenCentral()
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+def expandProps = [
+        mod_id           : mod_id,
+        mod_name         : mod_name,
+        mod_version      : mod_version,
+        minecraft_version: minecraft_version,
+]
+
+tasks.named('processResources', ProcessResources) {
+    inputs.properties expandProps
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand expandProps
+    }
+}

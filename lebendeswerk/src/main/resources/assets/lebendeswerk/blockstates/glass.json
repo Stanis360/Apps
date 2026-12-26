@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "smoked=false,style=modern": {
+      "model": "lebendeswerk:block/glass"
+    },
+    "smoked=true,style=modern": {
+      "model": "lebendeswerk:block/smoked"
+    },
+    "smoked=false,style=wood": {
+      "model": "lebendeswerk:block/wood/glass"
+    },
+    "smoked=true,style=wood": {
+      "model": "lebendeswerk:block/wood/smoked"
+    },
+    "smoked=false,style=crystal": {
+      "model": "lebendeswerk:block/crystal/glass"
+    },
+    "smoked=true,style=crystal": {
+      "model": "lebendeswerk:block/crystal/smoked"
+    },
+    "smoked=false,style=cherry": {
+      "model": "lebendeswerk:block/cherry/glass"
+    },
+    "smoked=true,style=cherry": {
+      "model": "lebendeswerk:block/cherry/smoked"
+    }
+  }
+}

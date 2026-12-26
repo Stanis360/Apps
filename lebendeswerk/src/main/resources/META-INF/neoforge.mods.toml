@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Stanis360"
+description = '''
+Ein Haus, das lebt: Häng ihm Organe in die Räume, füttere es mit Erz und lass es zur Villa wachsen.
+'''
+
+[[dependencies.lebendeswerk]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.lebendeswerk]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.lebendeswerk]]
+modId = "ae2"
+type = "optional"
+versionRange = "[19.2,)"
+ordering = "NONE"
+side = "BOTH"

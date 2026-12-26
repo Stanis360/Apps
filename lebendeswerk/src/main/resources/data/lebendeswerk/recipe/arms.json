@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "SBS",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "item": "lebendeswerk:living_diamond"
+    },
+    "S": {
+      "item": "lebendeswerk:chitin"
+    },
+    "B": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "id": "lebendeswerk:arms",
+    "count": 1
+  }
+}

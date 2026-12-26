@@ -1,0 +1,1684 @@
+{
+  "variants": {
+    "facing=east,half=bottom,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=bottom,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=east,half=top,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=east,half=top,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=east,half=top,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=bottom,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    },
+    "facing=south,half=top,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=south,half=top,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "y": 90
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=bottom,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "facing=west,half=top,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=west,half=top,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "y": 180
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=bottom,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=straight,style=modern": {
+      "model": "lebendeswerk:block/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=straight,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=straight,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=straight,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=inner_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=inner_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=inner_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=inner_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=inner_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=inner_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=inner_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=inner_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_inner",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=outer_left,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=outer_left,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=outer_left,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=true,shape=outer_left,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "facing=north,half=top,roof=false,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=outer_right,style=modern": {
+      "model": "lebendeswerk:block/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=outer_right,style=wood": {
+      "model": "lebendeswerk:block/wood/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=outer_right,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=false,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/step_outer",
+      "uvlock": true,
+      "x": 180
+    },
+    "facing=north,half=top,roof=true,shape=outer_right,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof_step_outer",
+      "uvlock": true,
+      "x": 180
+    }
+  }
+}

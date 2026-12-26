@@ -1,0 +1,37 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "liver",
+  "near": [
+    "acid"
+  ],
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_diamond"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "c:ingots/netherite"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:chitin"
+      },
+      "count": 4
+    }
+  ],
+  "drinks": {
+    "acid": 500
+  },
+  "makes": [
+    {
+      "item": "lebendeswerk:living_netherite",
+      "count": 1
+    }
+  ],
+  "work": 8
+}

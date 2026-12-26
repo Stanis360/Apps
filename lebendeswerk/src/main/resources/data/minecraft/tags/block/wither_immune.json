@@ -1,0 +1,11 @@
+{
+  "values": [
+    "lebendeswerk:nest",
+    "lebendeswerk:wall",
+    "lebendeswerk:glass",
+    "lebendeswerk:step",
+    "lebendeswerk:room",
+    "lebendeswerk:furniture",
+    "lebendeswerk:bed"
+  ]
+}

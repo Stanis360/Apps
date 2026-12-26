@@ -1,0 +1,25 @@
+{
+  "values": [
+    "#minecraft:saplings",
+    "#minecraft:leaves",
+    "#minecraft:flowers",
+    "#c:crops",
+    "#c:seeds",
+    "#c:mushrooms",
+    "minecraft:kelp",
+    "minecraft:cactus",
+    "minecraft:sugar_cane",
+    "minecraft:bamboo",
+    "minecraft:vine",
+    "minecraft:moss_block",
+    "minecraft:short_grass",
+    "minecraft:fern",
+    "minecraft:lily_pad",
+    "minecraft:melon_slice",
+    "minecraft:pumpkin",
+    "minecraft:seagrass",
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries"
+  ]
+}

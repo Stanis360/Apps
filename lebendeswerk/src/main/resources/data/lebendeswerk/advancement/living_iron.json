@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:bile",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:living_iron"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.living_iron"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.living_iron.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

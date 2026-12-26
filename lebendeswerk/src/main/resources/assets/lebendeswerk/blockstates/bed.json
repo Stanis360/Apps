@@ -1,0 +1,244 @@
+{
+  "variants": {
+    "facing=north,occupied=false,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot"
+    },
+    "facing=south,occupied=true,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot"
+    },
+    "facing=west,occupied=false,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=foot,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_foot",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot"
+    },
+    "facing=south,occupied=true,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot"
+    },
+    "facing=west,occupied=false,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=foot,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_foot",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot"
+    },
+    "facing=south,occupied=true,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot"
+    },
+    "facing=west,occupied=false,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=foot,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_foot",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot"
+    },
+    "facing=south,occupied=true,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot"
+    },
+    "facing=west,occupied=false,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=foot,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_foot",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head"
+    },
+    "facing=south,occupied=true,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head"
+    },
+    "facing=west,occupied=false,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=head,style=modern": {
+      "model": "lebendeswerk:block/furniture/bed_head",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head"
+    },
+    "facing=south,occupied=true,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head"
+    },
+    "facing=west,occupied=false,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=head,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/bed_head",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head"
+    },
+    "facing=south,occupied=true,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head"
+    },
+    "facing=west,occupied=false,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=head,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/bed_head",
+      "y": 90
+    },
+    "facing=north,occupied=false,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head",
+      "y": 180
+    },
+    "facing=north,occupied=true,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head",
+      "y": 180
+    },
+    "facing=east,occupied=false,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head",
+      "y": 270
+    },
+    "facing=east,occupied=true,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head",
+      "y": 270
+    },
+    "facing=south,occupied=false,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head"
+    },
+    "facing=south,occupied=true,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head"
+    },
+    "facing=west,occupied=false,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head",
+      "y": 90
+    },
+    "facing=west,occupied=true,part=head,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/bed_head",
+      "y": 90
+    }
+  }
+}

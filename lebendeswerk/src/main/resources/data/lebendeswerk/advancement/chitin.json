@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:breath",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:chitin"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.chitin"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.chitin.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

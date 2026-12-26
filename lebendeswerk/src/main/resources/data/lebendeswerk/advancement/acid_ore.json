@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:acid",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:stomach"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.acid_ore"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.acid_ore.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

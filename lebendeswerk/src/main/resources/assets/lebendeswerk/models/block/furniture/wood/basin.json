@@ -1,0 +1,7 @@
+{
+  "parent": "lebendeswerk:block/furniture/basin",
+  "textures": {
+    "body": "lebendeswerk:block/wood/body",
+    "particle": "lebendeswerk:block/wood/body"
+  }
+}

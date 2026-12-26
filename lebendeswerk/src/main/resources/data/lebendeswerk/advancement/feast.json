@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:root",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:nest"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.feast"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.feast.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
