@@ -179,6 +179,14 @@ public final class Ways {
         if (name.equals("coal")) {
             return Items.COAL;
         }
+        // Was es ohne Mods gibt, geht vor: Applied Flux nennt seinen Redstone-Kristall sonst auch einen Edelstein aus Redstone.
+        for (String folder : new String[] {"gems", "dusts"}) {
+            for (Item item : items(folder, name)) {
+                if (BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE)) {
+                    return item;
+                }
+            }
+        }
         for (String folder : new String[] {"gems", "dusts", "ingots"}) {
             Item found = preferred(tag(folder, name));
             if (found != null) {
