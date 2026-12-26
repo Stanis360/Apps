@@ -1,5 +1,19 @@
 // Anpassungen an die Mods, die mit 0.6 dazugekommen sind.
 ServerEvents.recipes(event => {
+  // Die drei letzten Öfen von Iron Furnaces bauen auf den Sternenmetallen auf, ihre eigenen Rezepte verlangen die Mod Allthemodium.
+  const oefen = [
+    ['allthemodium', 'moon_silver', '#c:furnaces/netherite', '#ironfurnaces:netherite_upgrade_crafting'],
+    ['vibranium', 'lightning_gold', 'ironfurnaces:allthemodium_furnace', '#c:ingots/moon_silver'],
+    ['unobtainium', 'void_steel', 'ironfurnaces:vibranium_furnace', '#c:ingots/lightning_gold']
+  ]
+  oefen.forEach(ofen => {
+    const muster = { B: '#c:storage_blocks/' + ofen[1], I: '#c:ingots/' + ofen[1] }
+    event.shaped('ironfurnaces:' + ofen[0] + '_furnace', ['BIB', 'IXI', 'BIB'], Object.assign({ X: ofen[2] }, muster))
+      .id('himmelszucht:ofen_' + ofen[1])
+    event.shaped('ironfurnaces:upgrade_' + ofen[0], ['BIB', 'IXI', 'BIB'], Object.assign({ X: ofen[3] }, muster))
+      .id('himmelszucht:aufwertung_' + ofen[1])
+  })
+
   // Compact Machines bringt ab Version 7 keine fertigen Räume mit. Die Größen stehen in data/himmelszucht/compactmachines.
   const raeume = [
     ['kammer', '#C9D6DF', { tag: 'c:ingots/iron' }],

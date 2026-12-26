@@ -118,7 +118,7 @@ def kapitel(q):
         Der Anbeginn ist fast fünfmal so unruhig wie die Grünzeit. Nimm alles mit, was den Riss beruhigt.
         """, "rahmen_kristall", [("zeitriss:time_shard", 16), 150], "haupt")
     q("rahmen_uhrwerk", "Der Uhrwerksrahmen", 22, 0, ["zeitriss:frame_tier_5"], """
-        Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Allthemodium.
+        Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Mondsilber.
         Er braucht jetzt 21 Blöcke Platz nach oben.
         """, ["relikt6", "ende5"], [("minecraft:diamond_block", 2), 300], "ziel")
     q("wendezuender", "Der Wendezünder", 24, 0, ["zeitriss:turning_igniter"], """
@@ -129,7 +129,7 @@ def kapitel(q):
         Du bekommst die fünffache Beute, vier &bEwige Augenblicke&r und für immer 25 % mehr.
         """, "wendezuender", [("minecraft:firework_rocket", 32), 1000], "ziel")
     q("nach_der_wende", "Was vorher nicht da war", 28, 0, [("haken", "Zwei Metalle, die ich nicht kannte")], """
-        Seit der Wende liegen im Anbeginn zwei Metalle, die es sonst nirgends gibt. Selten und sehr tief unten.
+        Seit der Wende liegen im Anbeginn Blöcke aus Blitzgold und Leerenstahl. Selten und sehr tief unten.
         """, "zeitenwende", [("minecraft:amethyst_block", 16), 200], "haupt", "zeitriss:eternal_moment")
     q("alle_epochen", "Einmal durch die Zeit", 24, 2, [("fort", "zeitriss:all_epochs")], """
         Sechs Epochen, sechs Relikte. Stell sie in Rahmen an die Wand, du hast es dir verdient.
@@ -142,5 +142,5 @@ def kapitel(q):
     q("epochen2", "Spickzettel: Tiefe Zeiten", 16, -2, [("haken", "Gemerkt")], """
         &bUrmeer&r: Osmium, Uran, Fluorit, Certusquarz, Himmelsstein, Diamant
         &bKristallzeit&r: Amethyst, Diamant, Smaragd, Platin, Iridium, Endstein
-        &bAnbeginn&r: antiker Schrott, Platin, Iridium, ganz tief Allthemodium
+        &bAnbeginn&r: antiker Schrott, Platin, Iridium, ganz tief Mondsilber
         """, "rahmen_messing", [10], "info", "minecraft:filled_map")

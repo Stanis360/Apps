@@ -96,7 +96,7 @@
 					id: "2C49EE00445D28E1"
 					item: {
 						count: 1
-						id: "allthemodium:allthemodium_ingot"
+						id: "sternengiesserei:moon_silver_ingot"
 					}
 					type: "item"
 					count: 4L
@@ -107,7 +107,7 @@
 					id: "2F7EFD2F9729EDA3"
 					item: {
 						count: 1
-						id: "allthemodium:allthemodium_ingot"
+						id: "sternengiesserei:moon_silver_ingot"
 					}
 					type: "item"
 				}
@@ -132,7 +132,7 @@
 					id: "04CB34171936FBF3"
 					item: {
 						count: 1
-						id: "allthemodium:vibranium_ingot"
+						id: "sternengiesserei:lightning_gold_ingot"
 					}
 					type: "item"
 				}
@@ -140,7 +140,7 @@
 					id: "784FDA3093C1B569"
 					item: {
 						count: 1
-						id: "allthemodium:unobtainium_ingot"
+						id: "sternengiesserei:void_steel_ingot"
 					}
 					type: "item"
 				}
@@ -150,7 +150,7 @@
 					id: "12BEB43F5975E5E9"
 					item: {
 						count: 1
-						id: "allthemodium:allthemodium_ingot"
+						id: "sternengiesserei:moon_silver_ingot"
 					}
 					type: "item"
 					count: 2
@@ -573,7 +573,7 @@
 					id: "012B166642080A75"
 					item: {
 						count: 1
-						id: "allthemodium:vibranium_ingot"
+						id: "sternengiesserei:lightning_gold_ingot"
 					}
 					type: "item"
 					count: 64L
@@ -584,7 +584,7 @@
 					id: "258B93A9566B6669"
 					item: {
 						count: 1
-						id: "allthemodium:unobtainium_ingot"
+						id: "sternengiesserei:void_steel_ingot"
 					}
 					type: "item"
 					count: 4

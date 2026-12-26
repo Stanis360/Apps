@@ -54,7 +54,15 @@
     "wolkenweide:cloud_anchor",
     "schleimlabor:slime_jar",
     "schleimlabor:breeding_tank",
-    "waldriese:nest"
+    "waldriese:nest",
+    "sternengiesserei:lightning_coil",
+    "sternengiesserei:lightning_cell",
+    "lebendeswerkzeug:metal_egg",
+    "lebendeswerkzeug:offshoot",
+    "lebendeswerk:nest",
+    "lebendeswerk:room",
+    "lebendeswerk:wall",
+    "lebendeswerk:glass"
   ],
   "entityWhitelist": [
     "botania:mana_burst",

@@ -49,13 +49,6 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/allthecompressed"
  },
  {
-  "name": "Allthemodium",
-  "projekt": 364466,
-  "datei": 9143638,
-  "jar": "allthemodium-3.2.1_mc_1.21.1.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/allthemodium"
- },
- {
   "name": "Almost Unified",
   "projekt": 633823,
   "datei": 8127603,
@@ -593,13 +586,6 @@
   "datei": 8591319,
   "jar": "Jade-1.21.1-NeoForge-15.10.6.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/jade"
- },
- {
-  "name": "Just Dire Things",
-  "projekt": 1002348,
-  "datei": 7463040,
-  "jar": "justdirethings-1.5.7.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/just-dire-things"
  },
  {
   "name": "Just Enough Items (JEI)",

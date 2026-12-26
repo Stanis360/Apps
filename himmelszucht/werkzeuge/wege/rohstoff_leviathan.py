@@ -119,7 +119,7 @@ def kapitel(q):
         Mach vor dem Hochziehen Platz. Der Sculkdrache ist länger als deine erste Insel.
         """, "turm3", [("minecraft:diamond_block", 1), 200], "ziel")
     q("kette5", "Kette Stufe 5: Sternengrund", 20, 0, ["leviathan:chain_tier_5"], """
-        Netherit und Diamantblöcke halten auch einen Sternenwal. Er trägt einen Garten und das seltene Allthemodium.
+        Netherit und Diamantblöcke halten auch einen Sternenwal. Er trägt einen Garten und das seltene Mondsilber.
         """, ["kette4", "ende5"], [("minecraft:diamond_block", 2), 300], "ziel")
     q("turm4", "Harpunenturm Mk4", 20, -2, ["leviathan:harpoon_tower_mk4"], """
         Der letzte Turm holt dreimal so viel wie sein Vorgänger und schießt schneller. Er braucht dafür ordentlich Strom.
@@ -130,7 +130,7 @@ def kapitel(q):
         """, ["kette5", "allthemodium"], [("minecraft:firework_rocket", 32), 1000], "ziel")
     q("kette6", "Die Urtiefe", 24, 0, ["leviathan:chain_tier_6"], """
         Zwei Urschuppen machen die letzte Kette. Unten warten Weltenschildkröte, Urdrache und Urnautilus.
-        Nur sie tragen zwei Metalle, die es sonst nirgends gibt.
+        Nur sie tragen ganze Blöcke aus Blitzgold und Leerenstahl.
         """, "haeutung", [("minecraft:amethyst_block", 16), 200], "haupt")
     q("alle_arten", "Meister der Leere", 26, 0, [("fort", "leviathan:all_species")], """
         21 Arten gibt es. Die Fangkarte zeigt, welche dir noch fehlt.

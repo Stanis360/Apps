@@ -91,6 +91,10 @@
 		"Little workers in jars press, mix and fertilize, all optional"
 	]
 	"chapter.5220AE9B249E2B3D.title": "A Lab Full of Slimes"
+	"chapter.56687967923885D3.chapter_subtitle": [
+		"It eats metal, learns from you and never breaks, all optional"
+	]
+	"chapter.56687967923885D3.title": "A Tool for Life"
 	"chapter.5837E29B109F8EA9.chapter_subtitle": [
 		"Catch, defeat or tame nightmares, all optional"
 	]
@@ -99,6 +103,10 @@
 		"Everything you have ever built, for one single star"
 	]
 	"chapter.5C1CB278C931295B.title": "Chapter 7: The Heart of the Sky"
+	"chapter.5D09EDFB7A3C0827.chapter_subtitle": [
+		"Organs instead of machines: it eats ore and grows into a residence, all optional"
+	]
+	"chapter.5D09EDFB7A3C0827.title": "The house that lives"
 	"chapter.6333817C22D2F635.chapter_subtitle": [
 		"It fights, you unpack the loot, all optional"
 	]
@@ -221,6 +229,11 @@
 		"&6Only turns green after:&r “Hot Goods” and “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.0305BE1E03B04EA1.title": "All the Way to the End"
+	"quest.035621F54B144FDB.quest_desc": [
+		"64 living diamonds, and your house has three floors with 27 rooms. Space: &e27 wide, 19 deep, 17 high&r."
+		"To move house, break the cornerstone in the doorstep. The whole house is then inside it, with organs and supplies."
+	]
+	"quest.035621F54B144FDB.title": "The villa"
 	"quest.036149BB6DE4F3ED.quest_desc": [
 		"Place the catcher above &bwater&r or a filled cauldron. Under Rain, crops and saplings grow at least twice as fast."
 	]
@@ -233,7 +246,7 @@
 	"quest.039E190A02DE26E5.quest_desc": [
 		"Five relics, one from each age from the Ice Age on, plus Time Shards. So you will be dropping in everywhere once more."
 		""
-		"&6Only turns green after:&r “The Clockwork Frame” and “Allthemodium” (Chapter 6: Lighting Stars)."
+		"&6Only turns green after:&r “The Clockwork Frame” and “Moon Silver” (Chapter 6: Lighting Stars)."
 	]
 	"quest.039E190A02DE26E5.title": "The Turning Igniter"
 	"quest.039E93CDFCA26F8D.quest_desc": [
@@ -243,7 +256,7 @@
 	"quest.039E93CDFCA26F8D.title": "Taking Aim"
 	"quest.03C929CFF484514D.quest_desc": [
 		"Two Elder Scales make the last chain. World Turtle, Elder Drake and Elder Nautilus are waiting below."
-		"Only they carry two metals that exist nowhere else."
+		"Only they carry whole blocks of lightning gold and void steel."
 	]
 	"quest.03C929CFF484514D.title": "The Primal Deep"
 	"quest.03D0823053D361ED.quest_desc": [
@@ -322,6 +335,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAttracted a color with bait&r."
 	]
 	"quest.05D0E61535C98A71.title": "Bait"
+	"quest.05F35C143DF76EA9.quest_desc": [
+		"The &blung&r splits water into oxygen and hydrogen. Hang it in a free room. You need no pipes for the gases."
+		"It drinks a lot. Put more water sources against the front wall or connect a pipe."
+	]
+	"quest.05F35C143DF76EA9.title": "Take a deep breath"
 	"quest.05F7EE0BB26C07DF.quest_desc": [
 		"Charge the terminal in the charger and link it in the access point. Then you always have your storage with you."
 	]
@@ -391,9 +409,10 @@
 	]
 	"quest.088EE1D93BEF5BC3.title": "Colourful Garden"
 	"quest.08D225781C53B71D.quest_desc": [
-		"Both only exist after the big bang at the end of your resource path. One ingot of each is enough for the alloy."
+		"Your resource path only brings them forth after its grand finale. One ingot of each is enough for the alloy."
+		"The foundry works too: cast moon silver next to a charged lightning coil, then throw the lightning gold into your black hole."
 	]
-	"quest.08D225781C53B71D.title": "Vibranium and Unobtainium"
+	"quest.08D225781C53B71D.title": "Lightning Gold and Void Steel"
 	"quest.0919BB3709488069.quest_desc": [
 		"A hundred shimmer make a Mirror Shard. It goes into almost everything that improves the mirror."
 	]
@@ -402,6 +421,7 @@
 		"Machines stop when you are too far away. Press &bM&r for the map, then &bC&r for the chunks."
 		"Drag across your island with the left mouse button to claim it. Drag across it again with &bShift&r and it always keeps running. You have 100 chunks."
 		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy island always keeps running&r."
 	]
 	"quest.0921FE28E1C47965.title": "It Keeps Running Here"
@@ -521,19 +541,30 @@
 		"Your own storm may stay. Build the heart and the masts a second time."
 	]
 	"quest.0BB12D712FE8AA7F.title": "Ray of the Storm"
+	"quest.0C0170D8A582BAF1.quest_desc": [
+		"Hold it, then &bsneak and right-click the air&r. In the menu it eats a metal when you click it."
+		"When hungry it only mines at a quarter of its speed. With &bSnacks by itself&r it takes metal from your inventory."
+	]
+	"quest.0C0170D8A582BAF1.title": "Iron for Breakfast"
 	"quest.0C1AF41E3EADF935.quest_desc": [
 		"The bottle collects time as long as you carry it. Sneak and right-click a machine or a plant and everything there goes faster."
 		"Each further click doubles the speed. Our own mods, like planet, storm or World Tree, keep their pace."
+		""
+		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.0C1AF41E3EADF935.title": "Saving Time"
 	"quest.0C5F1D8B5369DC8B.quest_desc": [
-		"Netherite, gold and two relics of the Origin. The largest rift, six Time Loops and the rare Allthemodium."
+		"Netherite, gold and two relics of the Origin. The largest rift, six Time Loops and the rare moon silver."
 		"It now needs 21 blocks of room above."
 		""
 		"&6Only turns green after:&r “Before Everything Else” and “Up to the Crown” (Chapter 5: The World Tree)."
 		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.0C5F1D8B5369DC8B.title": "The Clockwork Frame"
+	"quest.0C842F8B7B505473.quest_desc": [
+		"Eight living steel bring an organ from level 2 to level 3. That is 16 operations per second."
+	]
+	"quest.0C842F8B7B505473.title": "Strongly built"
 	"quest.0C9C8C6F0FDB815B.quest_desc": [
 		"Power and ore are under control. What is missing are people who can make something of them."
 		"In chapter 3 a small city moves in."
@@ -561,9 +592,10 @@
 	]
 	"quest.0DC56E23FFD56519.title": "Quasar"
 	"quest.0DF45A37E7DA48B1.quest_desc": [
-		"Only the last tier of your resource path brings it forth, and even then only rarely."
+		"The last stage of your resource path brings it forth, rare, but as a whole block."
+		"Or cast it yourself: nova metal turns into moon silver at night under the open sky. The chapter \"Metal Under the Stars\" shows how."
 	]
-	"quest.0DF45A37E7DA48B1.title": "Allthemodium"
+	"quest.0DF45A37E7DA48B1.title": "Moon Silver"
 	"quest.0E17398EF7B7F477.quest_desc": [
 		"The &bWeather Cannon&r fires nine bottles one after another, with &bRepeat: on&r always as soon as a weather ends."
 		"Refill the bottles with pipes and you always have the weather you need."
@@ -588,6 +620,11 @@
 		"This also works with stairs, slopes and many other shapes."
 	]
 	"quest.0EB034E2A5B870BD.title": "Blocks in Disguise"
+	"quest.0ED1CD2E48243D4D.quest_desc": [
+		"Six moon silver, a bellows and two leather. Moon bellows count as four bellows."
+		"Eight of them make the crucible 17 times as fast. The casting wheel now also takes 16 moon silver and manages 2,000 parts per second."
+	]
+	"quest.0ED1CD2E48243D4D.title": "Take a deep breath"
 	"quest.0EEE7C41EBFD1AAD.quest_desc": [
 		"Brings ice, lapis, diamonds and treasures from the sea. Your lasers get faster with every tier."
 	]
@@ -622,7 +659,7 @@
 	]
 	"quest.0F6CD09748D81867.title": "Six Colors in One Stone"
 	"quest.0F8262EB625CFE3B.quest_desc": [
-		"Star and ancient, the last crossing. The fruits contain Allthemodium."
+		"Star and ancient, the last crossing. The fruits contain moon silver."
 	]
 	"quest.0F8262EB625CFE3B.title": "Dawn"
 	"quest.0F83693569A750F5.quest_desc": [
@@ -663,6 +700,10 @@
 		"Once you have done it, your very own star burns above your island."
 	]
 	"quest.101E0DB4F0633B97.title": "Heart of the Sky"
+	"quest.103CA193C4965B75.quest_desc": [
+		"16 living diamonds bring an organ to level 4: 64 operations per second."
+	]
+	"quest.103CA193C4965B75.title": "In top form"
 	"quest.1057F0F94FD7E2D9.quest_desc": [
 		"{image:himmelszucht:textures/bild/stadt.png width:192 height:108 align:center}"
 		""
@@ -689,10 +730,15 @@
 		"You can also put the Planet Anchor on top. Then your planet feeds itself."
 	]
 	"quest.11219B849DB3A65B.title": "Stone at the Push of a Button"
+	"quest.114AE6699FBB5C3D.quest_desc": [
+		"&bLiving diamond&r: hang a liver next to the kidneys. Each one takes one living steel, one diamond and 300 mB of pure gold slurry."
+		"The kidneys make the gold slurry from gold ore when a gallbladder hangs next to the stomach."
+	]
+	"quest.114AE6699FBB5C3D.title": "Sparkling life"
 	"quest.119F1DA9291CB4C1.quest_desc": [
 		"&bPrimal Sea&r: osmium, uranium, fluorite, certus quartz, sky stone, diamond"
 		"&bCrystal Age&r: amethyst, diamond, emerald, platinum, iridium, end stone"
-		"&bOrigin&r: ancient debris, platinum, iridium, very deep down Allthemodium"
+		"&bOrigin&r: ancient debris, platinum, iridium, very deep down moon silver"
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
@@ -705,6 +751,10 @@
 		"Press on top, material in the middle. A printed circuit, redstone and printed silicon make a processor."
 	]
 	"quest.11F36718DA637857.title": "Inscribing"
+	"quest.1209CB609769B397.quest_desc": [
+		"Switch on &bchitin plates&r in the bone marrow. It makes two from one bone meal, bile and hydrogen."
+	]
+	"quest.1209CB609769B397.title": "Hard shell"
 	"quest.126344B9A7D76427.quest_desc": [
 		"250 residents under 9 x 9 blocks of glass. The view from above is worth it at night."
 		"Only a big city can later build the Clockwork Heart that tames your Black Hole."
@@ -718,6 +768,11 @@
 		"&6Only turns green after:&r “Bright Metal” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.12B1AAD262EC47C3.title": "Metallurgic Infuser"
+	"quest.12C6B77C3839917B.quest_desc": [
+		"Cast nova metal &bat night under the open sky&r, on a table, basin or wheel. It becomes &bmoon silver&r, one to one."
+		"If you want pure nova metal at night, cast it under a roof."
+	]
+	"quest.12C6B77C3839917B.title": "Kissed by the Moon"
 	"quest.12C8EC0A9A3747E5.quest_desc": [
 		"Four items per second, and with the factory augment in six slots at once."
 	]
@@ -746,6 +801,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.13A3AF1E3CCA6837.title": "How to Read This Book"
+	"quest.14003CE53CAF133F.quest_desc": [
+		"Hang a &bgallbladder&r next to the stomach. It needs plants, such as leaves or saplings, and water."
+		"The house takes both at the front: plants in the chest, water by bucket, pipe or as a source block at the wall."
+	]
+	"quest.14003CE53CAF133F.title": "It makes your bile rise"
 	"quest.146F6DAE739C2AE5.quest_desc": [
 		"Build the &bCloud Anchor&r from a string on top, wool, string and wool in the middle and three logs at the bottom."
 		"Put it on a chest. Ten blocks above, a small cloud appears, hanging on a rope. It needs no power."
@@ -753,6 +813,11 @@
 		"&6Only turns green after:&r “Clear View” (Chapter 1: Alone in the Void)."
 	]
 	"quest.146F6DAE739C2AE5.title": "A Cloud on a Rope"
+	"quest.1489FD4CF2693593.quest_desc": [
+		"The &bTapping Offshoot&r keeps clicking the same spot, left or right, with any item or with an empty hand."
+		"Whatever stands behind its back is its storage."
+	]
+	"quest.1489FD4CF2693593.title": "Taps for You"
 	"quest.14B708061EBE6131.quest_desc": [
 		"It happens to everyone. You keep 40% of the loot, and after 45 seconds you can go on. Your island stays intact."
 	]
@@ -901,10 +966,10 @@
 	]
 	"quest.18BAE78FD43E22D1.title": "Room Without End"
 	"quest.18EBDA0B5E67D1CB.quest_desc": [
-		"Allthemodium, Vibranium, Unobtainium, netherite blocks, a Star Prism from your loom and in the middle a block of Nova Metal or Quantum Alloy."
+		"Moon silver, lightning gold, void steel, netherite blocks, a Star Prism from your loom and in the middle a block of Nova Metal or Quantum Alloy."
 		"You cast Nova Metal in the chapter “Metal Under the Stars”, Quantum Alloy comes from Advanced AE in the chapter “AE2: The Digital Storage”. One of the two is enough."
 		""
-		"&6Only turns green after:&r “Vibranium and Unobtainium” and “Six Colors in One Stone” (Chapter 5: The World Tree)."
+		"&6Only turns green after:&r “Lightning Gold and Void Steel” and “Six Colors in One Stone” (Chapter 5: The World Tree)."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Part 6: Star Alloy"
 	"quest.18FAC9F6AA16D777.quest_desc": [
@@ -965,6 +1030,17 @@
 		"A whole stack of diamonds, and you didn't mine a single one of them yourself."
 	]
 	"quest.1A3DE265E2221471.title": "Lots of Ore, Little Work"
+	"quest.1A76B0AD90769CCD.quest_desc": [
+		"Craft the &bcornerstone of the living works&r. It grows into a house you can walk through."
+		"It needs a clear, level spot: &e18 blocks wide, 14 deep and 7 high&r. The later villa takes 27 by 19, and 17 in height."
+		""
+		"&6Only turns green after:&r “The First Power” (Chapter 2: Power and Storage)."
+	]
+	"quest.1A76B0AD90769CCD.title": "Looking for a plot"
+	"quest.1A8B1C3A45BEF3AF.quest_desc": [
+		"A &bnerve node&r makes all its neighbours half as fast again. Hang it between the organs that cannot keep up."
+	]
+	"quest.1A8B1C3A45BEF3AF.title": "A matter of nerves"
 	"quest.1AD0ADA4D35F220F.quest_desc": [
 		"Two bottles of strength II and a whole glowstone block. That is &bstrength III&r, there is no more."
 	]
@@ -993,7 +1069,7 @@
 	]
 	"quest.1BD62F128C4C965F.title": "Part 3: Masterpiece of the City"
 	"quest.1C0FDDBFE3077035.quest_desc": [
-		"The road to the last furnace leads through Vibranium. A whole stack in a single tick."
+		"The road to the last furnace leads through lightning gold. A whole stack in a single tick."
 	]
 	"quest.1C0FDDBFE3077035.title": "It Doesn't Get Any Hotter"
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
@@ -1004,9 +1080,9 @@
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Chain Tier 3: Silence"
 	"quest.1C405E545E46F3B7.quest_desc": [
-		"Four blocks and four ingots of Allthemodium around a netherite furnace. It always smelts sixteen items at the same time."
+		"Four blocks and four ingots of moon silver around a netherite furnace. It always smelts sixteen items at the same time."
 		""
-		"&6Only turns green after:&r “Allthemodium” and “Don't Blink” (Chapter 4: The Black Hole)."
+		"&6Only turns green after:&r “Moon Silver” and “Don't Blink” (Chapter 4: The Black Hole)."
 	]
 	"quest.1C405E545E46F3B7.title": "Sixteen in One Go"
 	"quest.1C539B38E443805F.quest_desc": [
@@ -1067,6 +1143,10 @@
 		"Place Bellows on the outside of the crucible wall. Each makes the crucible 50% faster, and up to eight count."
 	]
 	"quest.1DE8DE963228A9FB.title": "Fresh Air"
+	"quest.1E27D42431625C05.quest_desc": [
+		"4,000 uses and 16 netherite or nova metal. All talents may now learn up to the third level."
+	]
+	"quest.1E27D42431625C05.title": "The Bigmouth"
 	"quest.1E34FB3B473BBA4F.quest_desc": [
 		"{image:himmelszucht:textures/bild/spiegel.png width:192 height:108 align:center}"
 		""
@@ -1136,11 +1216,16 @@
 		"Also craft the &bPointing Stick&r from one plank and two sticks."
 	]
 	"quest.2107EF60A7EC953F.title": "Something in the Barrel"
+	"quest.210A890FBAC9F09B.quest_desc": [
+		"32 living netherite turn the villa into a &bresidence&r with 33 rooms. It needs no more space than the villa."
+		"Clear the terraces first, new rooms will appear there."
+	]
+	"quest.210A890FBAC9F09B.title": "A proper estate"
 	"quest.217874FB0A963F5B.quest_desc": [
 		"Let the planet grow out completely and set heat and pressure to at least 95. Collect 1.5 million FE in the anchor."
 		"Then the igniter goes into the single slot in the middle. It won't wait for you."
 		""
-		"&6Only turns green after:&r “Core Tier 5” and “Allthemodium” (Chapter 6: Lighting Stars)."
+		"&6Only turns green after:&r “Core Tier 5” and “Moon Silver” (Chapter 6: Lighting Stars)."
 	]
 	"quest.217874FB0A963F5B.title": "The Igniter"
 	"quest.2187CA0D5AA91A8F.quest_desc": [
@@ -1166,6 +1251,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCompost arrives automatically&r."
 	]
 	"quest.21BCFD913AD4718F.title": "The Tree Joins the Meal"
+	"quest.21D1BC682B40FA1F.quest_desc": [
+		"A &bfat reserve&r makes room for more power, juices and supplies. It gets along with everyone and separates hot from cold."
+	]
+	"quest.21D1BC682B40FA1F.title": "Some meat on its bones"
 	"quest.21F51D2A1FA2E591.quest_desc": [
 		"Every new body makes it 30% stronger. Click the gate with it."
 		"Give it a torch or a lantern for the caves, otherwise hits hurt much more in the dark."
@@ -1181,10 +1270,6 @@
 		"Stores power and keeps its contents when you pick it up."
 	]
 	"quest.226CA36A11303733.title": "Energy Cube"
-	"quest.22B1500891E4A13D.quest_desc": [
-		"One places blocks, one breaks them. The breaker also collects the cobblestone from the water and lava machine for you."
-	]
-	"quest.22B1500891E4A13D.title": "Placing and Breaking"
 	"quest.22F138603F631A51.quest_desc": [
 		"Planks, glass and dirt, an ant colony needs nothing more. Certainly no power."
 		"Place the nest and put Ant Glass next to it, above and below, all with the same side facing forward."
@@ -1232,20 +1317,10 @@
 		"At heat 10 and pressure 10 the crust holds mostly coal."
 	]
 	"quest.23C5E5E0B11FE1DD.title": "The Planet Bears Fruit"
-	"quest.23DCB00AE1C2A3B5.quest_desc": [
-		"Place iron blocks against the goo. Over time they become Ferricore ore."
-	]
-	"quest.23DCB00AE1C2A3B5.title": "Iron, but Different"
 	"quest.23F3795A674526CD.quest_desc": [
 		"Now oceans, crystal islands and villages drift by. An ocean island also gives endless water on the side."
 	]
 	"quest.23F3795A674526CD.title": "Sea and Crystal"
-	"quest.2494560D81287BD9.quest_desc": [
-		"It transforms blocks placed right next to it. At first it is asleep: wake it by right-clicking with some food, JEI shows you what it likes."
-		""
-		"&6Only turns green after:&r “A Glint in the Dark” (Chapter 1: Alone in the Void)."
-	]
-	"quest.2494560D81287BD9.title": "Living Goo"
 	"quest.249739FADC813E35.quest_desc": [
 		"From now on your furnace burns without wood."
 	]
@@ -1281,6 +1356,11 @@
 		"Five machines are running and none of them wants anything from you. Lean back for a moment."
 	]
 	"quest.25B147A0CC3A0735.title": "Nothing to Do"
+	"quest.25BB14C309BB1CC1.quest_desc": [
+		"Craft a &bliver&r and switch on &bliving iron&r in the menu. It mixes it from one iron ingot and 50 mB of bile."
+		"The house keeps the first 64 iron ingots as a reserve, so feed it plenty."
+	]
+	"quest.25BB14C309BB1CC1.title": "It twitches"
 	"quest.2608F12C37D84E51.quest_desc": [
 		"&bChain Tier 2&r reaches into the Crystal Current. Diamond, osmium, uranium and certus quartz are waiting there."
 		"The catches down there also lose &bGlow Scales&r."
@@ -1397,8 +1477,13 @@
 		"Reach the solar system with Leviathan Fishing and Volcano Breeding."
 	]
 	"quest.27F19F5D5A19099F.title": "Leviathan Fishing + Volcano Breeding"
+	"quest.27FD20C35B37AD65.quest_desc": [
+		"12,000 uses and 16 ingots of &bVoid Steel&r from the star foundry. No tool gets any bigger."
+		"With &bStar Heart&r it never gets hungry again."
+	]
+	"quest.27FD20C35B37AD65.title": "Star Eater"
 	"quest.281382652DFF94EF.quest_desc": [
-		"The fourth moon needs a Star Remnant. It brings amethyst and ender pearls, and very rarely two metals that exist nowhere else."
+		"The fourth moon needs a star remnant. It brings amethyst and ender pearls, and very rarely an ingot of star metal."
 	]
 	"quest.281382652DFF94EF.title": "The Crystal Moon"
 	"quest.281BA3C755C7BD29.quest_desc": [
@@ -1537,6 +1622,11 @@
 		"A million FE per tick, and all of it from music."
 	]
 	"quest.2D76515A0E7DDFE1.title": "Earworm"
+	"quest.2D887B2BCE29D081.quest_desc": [
+		"Use it 150 times, then click &bGrow&r in the menu. It eats 32 iron ingots for that."
+		"From now on you may also choose between Ember Belly, Gentle Bite and Lucky Bite."
+	]
+	"quest.2D887B2BCE29D081.title": "Look How Big You Are"
 	"quest.2DABBA39018D4F6D.quest_desc": [
 		"A smelting chamber costs 16 cobblestone and needs no fuel. It works fastest at the very bottom of the wall."
 		"Put a chest against the glass and raw ore inside. The ingots end up in the same chest."
@@ -1552,7 +1642,7 @@
 	]
 	"quest.2DD24ECC277CCA75.title": "Foreign Branches"
 	"quest.2DD9EB47CB6A3C89.quest_desc": [
-		"Since the Turning, two metals lie in the Origin that exist nowhere else. Rare and very deep down."
+		"Since the turn, blocks of lightning gold and void steel lie in the Origin. Rare and very deep down."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTwo metals I had never seen&r."
 	]
@@ -1568,6 +1658,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried it out&r."
 	]
 	"quest.2E4B86475DAB4F17.title": "Water Against Heat"
+	"quest.2E505973657F9C87.quest_desc": [
+		"Four living iron bring an organ to level 2. It then works four times as fast. Select it in the menu and upgrade it there."
+	]
+	"quest.2E505973657F9C87.title": "Well developed"
 	"quest.2E56D14325964CBD.quest_desc": [
 		"Lure a second queen with something else: leaves, string, a feather, blaze powder or a honeycomb."
 		"Send both on a nuptial flight in the &bQueen&r tab. The daughter inherits from both and often turns out a little better."
@@ -1612,6 +1706,10 @@
 		"The induction cell needs lithium, which comes from water in the Thermal Evaporation Tower."
 	]
 	"quest.2F532F3C16B26BD7.title": "The One Tool"
+	"quest.2F949B4EEB2B6945.quest_desc": [
+		"It mines five by five blocks, everything jumps into your inventory, and it never breaks. While sneaking it mines only one."
+	]
+	"quest.2F949B4EEB2B6945.title": "Twenty-Five at a Stroke"
 	"quest.2FA59DF438FAC713.quest_desc": [
 		"A small stock never hurts, together with copper it becomes bronze later."
 	]
@@ -1623,6 +1721,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe golem is back&r."
 	]
 	"quest.2FD4987871114BB5.title": "To the Meadow and Back"
+	"quest.300CB299364BA541.quest_desc": [
+		"Three dust from one raw ore: the gallbladder must hang next to the stomach. Kidneys and &bbone marrow&r may go in any other room."
+	]
+	"quest.300CB299364BA541.title": "Everything out of the ore"
 	"quest.300E22017A53AFBF.quest_desc": [
 		"The Origin is almost five times as restless as the Green Age. Bring everything that calms the rift."
 	]
@@ -1709,7 +1811,7 @@
 	"quest.322027FB50527DA3.title": "The City on the Wire"
 	"quest.3220DD71D9BEDBE3.quest_desc": [
 		"You have pushed your resource path to its very limit once and received something unique for it."
-		"From now on there are two metals that were nowhere to be found before."
+		"From now on you also find Lightning Gold and Void Steel there, rare, but as whole blocks."
 		""
 		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
 		"&bLeviathan Fishing:&r “Out of Its Skin”. Raise a leviathan at the Dock to level 10 and let it shed its skin. You need two Elder Scales."
@@ -1791,6 +1893,11 @@
 		"15% more, and it multiplies with the amplifier. So both together pay off the most."
 	]
 	"quest.34C79FFE787866EB.title": "Echo"
+	"quest.34FA204CF9F4FDB3.quest_desc": [
+		"All lightning cells that touch are one single storage and pass power on."
+		"Sneak and right-click a side to make it give off power, you can tell by the orange frame."
+	]
+	"quest.34FA204CF9F4FDB3.title": "Fifty Billion"
 	"quest.3573085E14E89C63.quest_desc": [
 		"Cross a water slime with a meadow slime. The &bgardener slime&r fertilizes all plants within three blocks of its jar."
 		"Put a jar with a meadow slime next to it and it gets the fertilizer by itself."
@@ -1843,10 +1950,19 @@
 		"Four glass around a piece of coal. Click a mob with it and you take only its shadow. The mob lives on."
 	]
 	"quest.3689A2F26F313DF5.title": "Shadow Jar"
+	"quest.3689AAA07119E087.quest_desc": [
+		"The &bacid gland&r makes acid from oxygen, water and one sulfur or gunpowder. A lung must hang in the house."
+		"Put the gunpowder in the chest by the front door."
+	]
+	"quest.3689AAA07119E087.title": "Sour but happy"
 	"quest.369C5F5231F1826D.quest_desc": [
 		"1,024 Deep Glass appear as a by-product while the mirror makes shimmer. Lightning rods under the island speed that up enormously."
 	]
 	"quest.369C5F5231F1826D.title": "Depth of the Mirror"
+	"quest.36D8668313EB34C9.quest_desc": [
+		"&bLiving netherite&r: hang a liver next to the acid gland. Each one takes one living diamond, one netherite ingot, four chitin plates and 500 mB of acid."
+	]
+	"quest.36D8668313EB34C9.title": "Indestructible"
 	"quest.372D7C3F503BCB7F.quest_desc": [
 		"Sneak and right-click with an empty hand to open and secure right away, no menu needed."
 		"From 75% unrest on, weak monsters come out. They vanish as soon as the rift closes."
@@ -1980,6 +2096,13 @@
 		"Each better furnace is made from the one before. With an &bupgrade&r in your hand this also works on a placed furnace: sneak and click it."
 	]
 	"quest.3B825DFE24E4D2A3.title": "Gold Runs Hotter"
+	"quest.3B8A35955A2F19DD.quest_desc": [
+		"Throw lightning gold into your black hole. It must be at least a &bStellar Hole&r, that is size 3, and each ingot costs 10 million FE."
+		"Out comes &bvoid steel&r. If size or power is missing, the hole does not accept the lightning gold."
+		""
+		"&6Only turns green after:&r “Lightning Strikes” and “Stellar Hole” (Chapter 4: The Black Hole)."
+	]
+	"quest.3B8A35955A2F19DD.title": "To the Void and Back"
 	"quest.3BD6E170DFF01AFD.quest_desc": [
 		"Pipes can connect to any brick of the wall and bring in ore and fuel."
 		"Put a chest or an &bME Interface&r below the Casting Wheel, then the ingots go straight into your storage."
@@ -2063,6 +2186,11 @@
 		"One of the colorful saplings and an essence of air make the fifth kind. Its leaves even glow."
 	]
 	"quest.3ED533159F059031.title": "Golden Leaves"
+	"quest.3EF4475190B5D3B5.quest_desc": [
+		"Build a &bLightning Coil&r, put it right next to a casting table, basin or wheel and give it power."
+		"Melt moon silver and cast it there. Each ingot of &blightning gold&r costs 2 million FE. Without power the casting simply waits."
+	]
+	"quest.3EF4475190B5D3B5.title": "Lightning Strikes"
 	"quest.3EFC74D731BDF385.quest_desc": [
 		"The dragon's shadow spits no flames, only loot. Put its shadow into the Quasar and wait for the dragon's breath."
 	]
@@ -2088,6 +2216,10 @@
 		"Mekanism's Chemical Injection Chamber does that with water vapor on the assembly line. You don't have to chisel patterns yourself, the construction site does. Blackstone is made from eight cobblestone around a piece of coal or black dye."
 	]
 	"quest.3FBE97CA2D907C41.title": "Concrete by the Ton"
+	"quest.3FCD7C7B9A5C42C7.quest_desc": [
+		"&bLiving steel&r: the liver must hang next to the ember gland. Each ingot takes one living iron, two coal and two redstone."
+	]
+	"quest.3FCD7C7B9A5C42C7.title": "Hard core"
 	"quest.40241D0D3BBC0337.quest_desc": [
 		"First a gold hen from two chickens and 16 gold ingots, then a pearl hen from two gold hens and 16 ender pearls."
 		"It lays ender pearls for you, slowly but forever."
@@ -2128,6 +2260,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.40E6A361B15BD929.title": "Cheat Sheet: Sand and Soil"
+	"quest.410536244A90D40B.quest_desc": [
+		"48 living steel turn it into a &blarge house&r with 18 rooms and a roof terrace. Space: &e27 wide, 19 deep, 12 high&r."
+	]
+	"quest.410536244A90D40B.title": "Room for everyone"
 	"quest.415A7E875DAFF96D.quest_desc": [
 		"Nine cobblestone pressed together also count nine times. That way much more food fits into the anchor."
 	]
@@ -2214,6 +2350,11 @@
 		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.43A42D86BB23A88D.title": "Core Tier 3: Ember"
+	"quest.43FB586D4C558649.quest_desc": [
+		"The windows are eyes. &bSneak and right-click&r one of them and the house is happy."
+		"Without sneaking, the same click opens the menu with the floor plans."
+	]
+	"quest.43FB586D4C558649.title": "Look me in the eyes"
 	"quest.44B22EC22E09AB07.quest_desc": [
 		"Without a controller a network handles eight devices. With one it is 32 on every free side."
 	]
@@ -2258,6 +2399,11 @@
 		"Each size handles four times as much as the one before."
 	]
 	"quest.46024386E8C272EB.title": "All Grown Up"
+	"quest.460868C6E37AAC0D.quest_desc": [
+		"The stomach turns two raw ore into three dust, the ember gland smelts it into ingots."
+		"Put a second chest &bagainst the back wall&r beside the back door. The ingots come out there."
+	]
+	"quest.460868C6E37AAC0D.title": "Well digested"
 	"quest.460C4FB0F32C1515.quest_desc": [
 		"Place the &bTap&r on the outside of the crucible wall and the &bCasting Table&r right below it."
 		"Craft Blank Molds at the crafting table and turn one into an &bIngot Mold&r at the &bstonecutter&r. Put it on the table and click the tap."
@@ -2351,6 +2497,11 @@
 		"At least six panels together. The bigger the screen, the more machines fit on it."
 	]
 	"quest.47D8A6E7419D32B5.title": "Cinema"
+	"quest.47EBC8662DB1BE93.quest_desc": [
+		"At stage 3 choose the ability &bWay Home&r. Then sneak and right-click a chest or an ME interface."
+		"Whatever you mine is there right away from now on."
+	]
+	"quest.47EBC8662DB1BE93.title": "Straight Home"
 	"quest.4894844C0432D8A1.quest_desc": [
 		"Click a learned recipe and set under &bKeep&r how many should always be there. Hold Ctrl for steps of 16."
 		"When you take some out, the kraken crafts more."
@@ -2411,6 +2562,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4B5EE76E8E4F7343.title": "Where Does the Ore Come From?"
+	"quest.4B6AC277126B976F.quest_desc": [
+		"With 32 living iron, the menu grows a second floor with a stairwell. Space: &e22 wide, 14 deep, 12 high&r."
+		"If something is in the way, the menu names the spot. Your furniture in the rooms stays put."
+	]
+	"quest.4B6AC277126B976F.title": "One more floor"
 	"quest.4B8042203BAD6A35.quest_desc": [
 		"Sixteen Masterpieces. A Pattern Provider on the dome orders them in the ME network, a metropolis with power spends hours on them."
 	]
@@ -2519,7 +2675,7 @@
 	]
 	"quest.4D9938D6332B5397.title": "The Right Lure"
 	"quest.4DBDC7198DFDA847.quest_desc": [
-		"Netherite and diamond blocks can hold even a Star Whale. It carries a garden and the rare Allthemodium."
+		"Netherite and diamond blocks can hold even a Star Whale. It carries a garden and the rare moon silver."
 		""
 		"&6Only turns green after:&r “Chain Tier 4: Abyss” and “Up to the Crown” (Chapter 5: The World Tree)."
 		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
@@ -2604,6 +2760,11 @@
 		"&6Only turns green after:&r “They Grow” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.4FC9ED8876B48277.title": "Resonance Core: Ringing"
+	"quest.5018E8D5C7B3D67D.quest_desc": [
+		"It learns what you do often. After 60 logs it fells whole trees, after 30 ores it clears veins, after 150 stones it mines three by three."
+		"While sneaking it stays at one block. In the menu you can turn off each talent."
+	]
+	"quest.5018E8D5C7B3D67D.title": "Learned by Watching"
 	"quest.50219247A96EB5F9.quest_desc": [
 		"Twelve crystals, six bars and a glow in the sky. Sit down next to it some night."
 		""
@@ -2713,7 +2874,7 @@
 		"A leviathan at the dock can molt at &blevel 10&r. It starts small again and in return brings 25% more ore forever."
 		"What remains is a mountain of ore and at least two &bElder Scales&r. This works up to eight times."
 		""
-		"&6Only turns green after:&r “Chain Tier 5: Star Floor” and “Allthemodium” (Chapter 6: Lighting Stars)."
+		"&6Only turns green after:&r “Chain Tier 5: Star Floor” and “Moon Silver” (Chapter 6: Lighting Stars)."
 		"&6This also unlocks:&r “Back to the Beginning” (Chapter 6: Lighting Stars)."
 	]
 	"quest.5420AB07CF55A4B7.title": "Out of Its Skin"
@@ -2784,10 +2945,6 @@
 		"&6This also unlocks:&r “A Quarter of a Million” (Chapter 4: The Black Hole)."
 	]
 	"quest.5729F764ECF6E4EB.title": "The Hurricane"
-	"quest.576D08034BF04525.quest_desc": [
-		"This tool can learn abilities. You add them at the smithing table."
-	]
-	"quest.576D08034BF04525.title": "A Clever Pickaxe"
 	"quest.577FFAD6199EEC89.quest_desc": [
 		"Two Pearl Necklaces, four diamonds, two ender pearls and a gold block. 16 spaces, and the boons reach 64 blocks."
 		""
@@ -2866,6 +3023,11 @@
 		"&6Only turns green after:&r “Gold Runs Hotter” (Chapter 1: Alone in the Void) and “The First Power”."
 	]
 	"quest.59C667BC82097119.title": "Diamonds in the Fire"
+	"quest.5A082B4F923C8DE7.quest_desc": [
+		"Connect power. A flux point or a cable on any wall is enough."
+		"Then put a chest &bagainst the front wall&r beside the steps and fill it with raw ore. The house eats it empty."
+	]
+	"quest.5A082B4F923C8DE7.title": "The front door is the mouth"
 	"quest.5A1E5FC4740909B5.quest_desc": [
 		"You can actually sit on chairs and sofas. There are cushions in every color."
 	]
@@ -2924,6 +3086,10 @@
 		"Every kind of island has three landmarks. The Logbook shows you which ones are still missing."
 	]
 	"quest.5BFFE3C04F65C71F.title": "All 42"
+	"quest.5C16BDA05BCE1841.quest_desc": [
+		"If your tool is ahead of an offshoot, right-click the offshoot with it. It catches up, gets faster and handles larger areas."
+	]
+	"quest.5C16BDA05BCE1841.title": "Just Like Its Mother"
 	"quest.5C35A52CC8C60A5D.quest_desc": [
 		"Shelves where you can really see the books. A grandfather clock always goes well with them."
 	]
@@ -2943,6 +3109,11 @@
 		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.5C8C345DB1B9A82F.title": "A Little More Pressure"
+	"quest.5CADFB307C088A4D.quest_desc": [
+		"Put the egg next to something hot: a lit campfire, lava, a magma block or a running furnace. After 90 seconds your tool hatches."
+		"It is a pickaxe, axe, shovel, hoe and sword in one and takes the right shape by itself."
+	]
+	"quest.5CADFB307C088A4D.title": "It Looked at Me"
 	"quest.5CDD2E4B5C342195.quest_desc": [
 		"Two mixtures and a diamond. Rainbow and Monsoon make &bGolden Rain&r, which repairs your gear."
 		"Blizzard and Aurora make a &bMeteor Shower&r, Ghost Storm and Blazing Heat a &bSolar Storm&r."
@@ -3009,6 +3180,10 @@
 		"Each one solves a third of the time knots for you, three solve them all. The recipe contains a relic of the Green Age."
 	]
 	"quest.5F1BA00F4934F38B.title": "Knot Catcher"
+	"quest.5F36870284D731A5.quest_desc": [
+		"1,000 uses and 16 star steel or diamonds. After that it mines almost twice as fast as a diamond pickaxe."
+	]
+	"quest.5F36870284D731A5.title": "The Glutton"
 	"quest.5F4EAC0FA8B02E6F.quest_desc": [
 		"An eruption hurls glowing chunks into the air. A &bLava Bowl&r catches them and turns them into power."
 		"The menu tells you how many bowls you need for a full eruption."
@@ -3055,6 +3230,11 @@
 		"Two equal bottles and glowstone dust make &bstrength II&r. Everything then works twice as well."
 	]
 	"quest.609AEE74CFBF0A49.title": "Double Strength"
+	"quest.60AD72D31DB2EA05.quest_desc": [
+		"Hang the acid gland right next to the stomach. With lung, kidneys and bone marrow in the house, one raw ore now gives four dust."
+		"Kidneys and bone marrow do not take acid well, so do not put them next to it."
+	]
+	"quest.60AD72D31DB2EA05.title": "Four from one"
 	"quest.60DC5FEC2C535D71.quest_desc": [
 		"{image:himmelszucht:textures/bild/wohnen.png width:192 height:108 align:center}"
 		""
@@ -3096,6 +3276,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.6265C64DCDCEC089.title": "Little Helpers"
+	"quest.62A10C540700A33D.quest_desc": [
+		"Place the cornerstone where the front door should be. The house grows away from you. A green frame means there is enough room."
+		"Go inside and click a pedestal with each organ: the &bheart&r in the middle room, &bstomach&r and &bember gland&r right next to it."
+	]
+	"quest.62A10C540700A33D.title": "Heart, stomach, ember"
 	"quest.62D0CEF2E98A41A3.quest_desc": [
 		"Ice or a snow block under the catcher. In Snowfall, Mekanism machines run faster, and so do your planet and its lasers."
 		"Each of our own machines has a favourite weather. The almanac tells you which."
@@ -3109,6 +3294,10 @@
 		"The &btree slime&r from a log sample makes latex from logs. Later that becomes plastic."
 	]
 	"quest.62E97D69919FD1ED.title": "White Gold"
+	"quest.62EF100CCE7C59E7.quest_desc": [
+		"Stone, ore, wood, earth, combat and harvest, each talent learned at least once. Harvest ripe crops with a right-click."
+	]
+	"quest.62EF100CCE7C59E7.title": "Star Pupil"
 	"quest.62F544F1C308989D.quest_desc": [
 		"{image:himmelszucht:textures/bild/baum.png width:192 height:108 align:center}"
 		""
@@ -3146,6 +3335,10 @@
 		"Bone meal on moss makes more moss, and azaleas too. A single block is enough to start."
 	]
 	"quest.646619AF29BA95E7.title": "Everything So Nice and Green"
+	"quest.64BEBD3336AE6907.quest_desc": [
+		"From stage 2 on, an &boffshoot&r grows on the handle after every 150 uses. Pick it in the menu and decide what it becomes."
+	]
+	"quest.64BEBD3336AE6907.title": "Offspring on the Handle"
 	"quest.64E84F00C15B4C4B.quest_desc": [
 		"&bGreen Age&r: coal, copper, iron, tin, zinc, sand, clay, deeper down also gold and redstone, plus saplings and seeds"
 		"&bIce Age&r: lead, silver, nickel, aluminum, lapis, ice"
@@ -3404,10 +3597,19 @@
 		"A storage bus on the storage controller, and all your barrels show up in the terminal."
 	]
 	"quest.6CCB380DBFEE6C25.title": "Old Chests, New Network"
+	"quest.6D14BFD7D946AC7D.quest_desc": [
+		"The &bNibbling Offshoot&r breaks what is in front of it and replants ripe crops. The &bPlacing Offshoot&r places blocks in front of itself."
+		"Put a chest behind each of them. Neither needs power."
+	]
+	"quest.6D14BFD7D946AC7D.title": "Placing and Nibbling"
 	"quest.6D57B8AA2380DE17.quest_desc": [
 		"The vacuum module picks up everything lying around. Speed upgrades make the router work more often."
 	]
 	"quest.6D57B8AA2380DE17.title": "The Hardest-Working Block on the Island"
+	"quest.6D5975143CBC9959.quest_desc": [
+		"Eight living netherite bring an organ to its final level: 256 operations per second."
+	]
+	"quest.6D5975143CBC9959.title": "Superhuman"
 	"quest.6D5CFB31EC267F39.quest_desc": [
 		"Five stone bricks, two iron ingots and a copper ingot. Above the gate you need three blocks of room for the stone ring."
 		"Behind it lie places that don't exist up here: graveyards, fortresses and the end of the world."
@@ -3478,10 +3680,6 @@
 		"&bVolcano Breeding:&r “The Stratovolcano”. Build the Ember Heart Stratovolcano and a Steam Turbine Mk3."
 	]
 	"quest.6EC2EF18718BC481.title": "Power in Abundance"
-	"quest.6ECD8AE29165A399.quest_desc": [
-		"Keeps clicking the same spot, left or right, with any item."
-	]
-	"quest.6ECD8AE29165A399.title": "Clicks for You"
 	"quest.6ED07914A09C066B.quest_desc": [
 		"The sourcelink collects power when plants grow nearby. Put it next to your largest field."
 	]
@@ -3613,6 +3811,11 @@
 		"The charger takes power straight from the Flux Point. Put a crystal in, wait a moment, take it out charged."
 	]
 	"quest.73F95564F7E82033.title": "Charged Up"
+	"quest.74574068E5A318F5.quest_desc": [
+		"Hang &bkidneys&r next to the stomach and give the house water. One raw ore now becomes two dust."
+		"Do not put them next to the ember gland, it is too hot for them."
+	]
+	"quest.74574068E5A318F5.title": "Well rinsed"
 	"quest.7473899AA0B66867.quest_desc": [
 		"Copper and ember make spark, wild and ember make soot. The soot fruits also contain uranium."
 	]
@@ -3628,6 +3831,10 @@
 		"Creeper and chicken make a ghast. Don't ask how."
 	]
 	"quest.74EEFCD162413B21.title": "Tears Without Tears"
+	"quest.74F31CBC7DC3E797.quest_desc": [
+		"Switch on &bsteel&r in the liver next to the ember gland. One iron ingot and one coal make one steel ingot, without any Mekanism."
+	]
+	"quest.74F31CBC7DC3E797.title": "Steel from the liver"
 	"quest.7544682522882245.quest_desc": [
 		"Two seeds and one bone meal make four food, seven glass and one plank make four Dream Jars. You need both for every new fish."
 	]
@@ -3670,6 +3877,10 @@
 		"&bTime Rift Mine:&r “The Clockwork Frame”. Build the Clockwork Frame."
 	]
 	"quest.7653E210D0CF73F5.title": "The Last Resource Tier"
+	"quest.770B4C5DF3DFA6CF.quest_desc": [
+		"With chlorine the kidneys wash more thoroughly. Together with the acid that is &bfive dust from one raw ore&r, and nobody gets more out of it."
+	]
+	"quest.770B4C5DF3DFA6CF.title": "Squeaky clean"
 	"quest.77439F3BB00798C7.quest_desc": [
 		"Sneak and click the winch, and you glide across along the chain. The thread of light leads to the Island Heart."
 		"Once you have touched it, the island delivers into the winch's store from then on."
@@ -3683,6 +3894,10 @@
 		"All seven pieces stand on the cloud at once. It needs the last upgrade for that."
 	]
 	"quest.779BFBA44DA35793.title": "Everything in Its Place"
+	"quest.77A9B41FBCBE9589.quest_desc": [
+		"Hang the kidneys next to the lung. They turn water into brine, and the lung turns that into chlorine."
+	]
+	"quest.77A9B41FBCBE9589.title": "Smells like a swimming pool"
 	"quest.77ACA06E669385A9.quest_desc": [
 		"Put the backpack in the middle of the recipe when upgrading. Its contents stay inside."
 	]
@@ -3700,9 +3915,9 @@
 	]
 	"quest.7821CC166878CEF3.title": "Tiny Lenses"
 	"quest.783CD59AD813B593.quest_desc": [
-		"Heat 100, pressure 88. Vibranium only grows as ore in the solar system, at 88 and 100 it is Unobtainium."
+		"Heat 100, pressure 88. Blocks of lightning gold only grow in the solar system, at 88 and 100 they are void steel."
 	]
-	"quest.783CD59AD813B593.title": "A World of Vibranium"
+	"quest.783CD59AD813B593.title": "A World of Lightning Gold"
 	"quest.7844A47BE5B4DD05.quest_desc": [
 		"Put the pearl into the Dock. The leviathan now floats next to your island and delivers ore as long as it is fed."
 		"When hungry it brings only a tenth. A hopper with food solves that."
@@ -3719,6 +3934,12 @@
 		"Use an Entro Seed on a Fluix Block. Entro Crystals then grow on the block, and you can harvest them."
 	]
 	"quest.78D186789554DE9B.title": "Entro"
+	"quest.79599E8A500B8DCD.quest_desc": [
+		"Eight copper ingots around a coal or charcoal make a &bMetal Egg&r."
+		""
+		"&6Only turns green after:&r “The First Metal” (Chapter 1: Alone in the Void)."
+	]
+	"quest.79599E8A500B8DCD.title": "An Egg of Copper"
 	"quest.796E0B78CB6F5D7F.quest_desc": [
 		"Put two jars with matching slimes side by side. They pass everything on by themselves, without any pipes."
 	]
@@ -3828,6 +4049,11 @@
 		"They are inside caught lava bombs and end up in the Vent Core. Without them the mountain never gets bigger."
 	]
 	"quest.7D08481504232F53.title": "Ember Shards"
+	"quest.7D08BCD32702642F.quest_desc": [
+		"In the menu under &bYour choice&r pick the first ability: place light, pull everything into your inventory or mine faster."
+		"Every stage adds another choice. Relearning works any time and costs four pieces of metal."
+	]
+	"quest.7D08BCD32702642F.title": "It Has a Mind of Its Own"
 	"quest.7D3103B8B8972E1B.quest_desc": [
 		"Three violet stars in a circle, and the sky carries you while you are in range of the loom."
 		""

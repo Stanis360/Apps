@@ -726,208 +726,6 @@
 			optional: true
 		}
 		{
-			id: "2494560D81287BD9"
-			shape: "circle"
-			size: 1.0d
-			x: 0.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "5D6F626EC3CF0D6B"
-					item: {
-						count: 1
-						id: "justdirethings:gooblock_tier1"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "1BDF723BA16BF1B7"
-					item: {
-						count: 1
-						id: "minecraft:sugar"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "260736BBD337BE45"
-					item: {
-						count: 1
-						id: "minecraft:rotten_flesh"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "6E9C590567A5F0C1"
-					type: "xp"
-					xp: 20
-				}
-			]
-			dependencies: [
-				"7BAA88D576E93C5D"
-			]
-			optional: true
-		}
-		{
-			id: "23DCB00AE1C2A3B5"
-			shape: "circle"
-			size: 1.0d
-			x: 2.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "64C9F63DB9BE9009"
-					item: {
-						count: 1
-						id: "justdirethings:ferricore_ingot"
-					}
-					type: "item"
-					count: 8L
-				}
-			]
-			rewards: [
-				{
-					id: "4C699E71F8A466B5"
-					item: {
-						count: 1
-						id: "minecraft:iron_block"
-					}
-					type: "item"
-				}
-				{
-					id: "55ABA85B8D8DCE73"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"2494560D81287BD9"
-			]
-			optional: true
-		}
-		{
-			id: "576D08034BF04525"
-			shape: "circle"
-			size: 1.0d
-			x: 4.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "79C3845447DF6C41"
-					item: {
-						count: 1
-						id: "justdirethings:ferricore_pickaxe"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "78127B3B41908777"
-					item: {
-						count: 1
-						id: "minecraft:lapis_lazuli"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "0936C5A4A72F3C3B"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"23DCB00AE1C2A3B5"
-			]
-			optional: true
-		}
-		{
-			id: "6ECD8AE29165A399"
-			shape: "circle"
-			size: 1.0d
-			x: 2.0d
-			y: 6.0d
-			tasks: [
-				{
-					id: "1B955A00F21A4275"
-					item: {
-						count: 1
-						id: "justdirethings:clickert1"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "6D6648641346FCA3"
-					item: {
-						count: 1
-						id: "justdirethings:ferricore_ingot"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "4C863F2FFFBD3781"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"23DCB00AE1C2A3B5"
-			]
-			optional: true
-		}
-		{
-			id: "22B1500891E4A13D"
-			shape: "circle"
-			size: 1.0d
-			x: 4.0d
-			y: 6.0d
-			tasks: [
-				{
-					id: "3956A4B157726E17"
-					item: {
-						count: 1
-						id: "justdirethings:blockbreakert1"
-					}
-					type: "item"
-				}
-				{
-					id: "4BDB14A9E5B87F0D"
-					item: {
-						count: 1
-						id: "justdirethings:blockplacert1"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "24D6A29C2BA77A63"
-					item: {
-						count: 1
-						id: "justdirethings:ferricore_ingot"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "7F85557F8918550D"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"23DCB00AE1C2A3B5"
-			]
-			optional: true
-		}
-		{
 			id: "012F33D45E0FF8B7"
 			shape: "square"
 			size: 1.25d
@@ -1423,8 +1221,8 @@
 			id: "0C1AF41E3EADF935"
 			shape: "circle"
 			size: 1.0d
-			x: 2.0d
-			y: 8.0d
+			x: 0.0d
+			y: 4.0d
 			tasks: [
 				{
 					id: "010EE92BEB1E98FD"
@@ -1451,7 +1249,7 @@
 				}
 			]
 			dependencies: [
-				"6ECD8AE29165A399"
+				"7BAA88D576E93C5D"
 			]
 			optional: true
 		}
@@ -1459,8 +1257,8 @@
 			id: "0921FE28E1C47965"
 			shape: "gear"
 			size: 1.0d
-			x: 4.0d
-			y: 8.0d
+			x: 2.0d
+			y: 4.0d
 			tasks: [
 				{
 					id: "7A0F29328980FD2B"
@@ -1483,7 +1281,7 @@
 				}
 			]
 			dependencies: [
-				"22B1500891E4A13D"
+				"7BAA88D576E93C5D"
 			]
 			icon: {
 				id: "minecraft:filled_map"

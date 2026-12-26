@@ -125,7 +125,7 @@ def kapitel(q):
         Der Kern hat überlebt und wächst ab jetzt für immer 25 % schneller.
         """, "novazuender", [("minecraft:firework_rocket", 32), 1000], "ziel")
     q("kristallmond", "Der Kristallmond", 28, 0, ["miniplanet:moon_crystal"], """
-        Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten zwei Metalle, die es sonst nirgends gibt.
+        Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten einen Barren Sternenmetall.
         """, "supernova", [("minecraft:amethyst_block", 16), 200], "haupt")
     q("zweite_nova", "Noch einmal", 28, 2, [("haken", "Zwei Supernovas gezündet")], """
         Jede weitere bringt 10.000 Erze mehr und wieder vier Sternenreste. Bis zur achten wird der Kern schneller.

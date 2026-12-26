@@ -65,23 +65,6 @@ def kapitel(Kapitel):
         Ein Fass mit dieser Erweiterung vernichtet, was nicht mehr hineinpasst. Praktisch gegen Berge von Bruchstein.
         """, "lagersteuerung", [("minecraft:hopper", 1), 20])
 
-    # --- Just Dire Things -------------------------------------------------
-    q("glibber", "Lebendiger Glibber", 0, 4, ["justdirethings:gooblock_tier1"], """
-        Er verwandelt Blöcke, die direkt neben ihm liegen. Am Anfang schläft er: Weck ihn mit einem Rechtsklick und etwas Futter auf, JEI zeigt dir, was er mag.
-        """, "diamant", [("minecraft:sugar", 8), ("minecraft:rotten_flesh", 4), 20])
-    q("ferricore", "Eisen, aber anders", 2, 4, [("justdirethings:ferricore_ingot", 8)], """
-        Leg Eisenblöcke an den Glibber. Mit der Zeit werden sie zu Ferricore-Erz.
-        """, "glibber", [("minecraft:iron_block", 1), 40])
-    q("ferrihacke", "Eine kluge Spitzhacke", 4, 4, ["justdirethings:ferricore_pickaxe"], """
-        Dieses Werkzeug kann Fähigkeiten lernen. Du setzt sie am Schmiedetisch ein.
-        """, "ferricore", [("minecraft:lapis_lazuli", 16), 40])
-    q("klicker", "Klickt für dich", 2, 6, ["justdirethings:clickert1"], """
-        Klickt immer wieder dieselbe Stelle an, links oder rechts, mit jedem Gegenstand.
-        """, "ferricore", [("justdirethings:ferricore_ingot", 4), 40])
-    q("brecher_platzierer", "Setzen und Brechen", 4, 6, ["justdirethings:blockbreakert1", "justdirethings:blockplacert1"], """
-        Einer setzt Blöcke, einer baut sie ab. Der Brecher holt dir auch den Bruchstein aus der Wasser-Lava-Maschine.
-        """, "ferricore", [("justdirethings:ferricore_ingot", 4), 40])
-
     # --- Abschluss --------------------------------------------------------
     q("erzstrasse", "Die Erzstraße", 14, 1, [("minecraft:gold_ingot", 64), ("minecraft:iron_ingot", 256), ("minecraft:copper_ingot", 256)], """
         Rohstoffe, Kiste, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet.
@@ -126,12 +109,12 @@ def kapitel(Kapitel):
         Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen.
         &bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst.
         """, "fluxsteuerung", [("minecraft:leather", 8), 60])
-    q("zeitflasche", "Zeit sparen", 2, 8, ["tiab:time_in_a_bottle"], """
+    q("zeitflasche", "Zeit sparen", 0, 4, ["tiab:time_in_a_bottle"], """
         Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller.
         Jeder weitere Klick verdoppelt das Tempo. Unsere eigenen Mods wie Planet, Sturm oder Weltenbaum behalten ihr Tempo.
-        """, "klicker", [("minecraft:clock", 1), 50])
-    q("immer_an", "Hier läuft es weiter", 4, 8, [("haken", "Meine Insel läuft immer")], """
+        """, "diamant", [("minecraft:clock", 1), 50])
+    q("immer_an", "Hier läuft es weiter", 2, 4, [("haken", "Meine Insel läuft immer")], """
         Maschinen stehen still, wenn du zu weit weg bist. Drück &bM&r für die Karte, dann &bC&r für die Chunks.
         Zieh mit der linken Maustaste über deine Insel, dann gehört sie dir. Zieh mit &bUmschalt&r noch einmal darüber, dann läuft sie immer. 100 Chunks sind frei.
-        """, "brecher_platzierer", [("minecraft:map", 1), 30], "info", "minecraft:filled_map")
+        """, "diamant", [("minecraft:map", 1), 30], "info", "minecraft:filled_map")
     return k

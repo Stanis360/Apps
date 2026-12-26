@@ -67,7 +67,7 @@ def kapitel(Kapitel):
         28.000 Blöcke, zwölf Äste. Von der Krone aus siehst du alles, was du gebaut hast.
         """, "sternfrucht", [("weltenbaum:fruit_star", 4), 400], "probe")
     q("morgenrot", "Morgenrot", 22, 4, [("weltenbaum:fruit_dawn", 4)], """
-        Stern und Ur, die letzte Kreuzung. In den Früchten steckt Allthemodium.
+        Stern und Ur, die letzte Kreuzung. In den Früchten steckt Mondsilber.
         """, "jahresring6", [("minecraft:totem_of_undying", 1), 400], "probe")
 
     q("felsblueten", "Steine und Blumen", 10, 4, [("weltenbaum:fruit_crag", 4), ("weltenbaum:fruit_bloom", 4)], """

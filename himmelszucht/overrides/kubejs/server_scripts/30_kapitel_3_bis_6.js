@@ -61,9 +61,9 @@ ServerEvents.recipes(event => {
   }).id('himmelszucht:ewiger_funke')
 
   event.shaped('himmelszucht:sternenlegierung', ['APA', 'VQU', 'NAN'], {
-    A: '#c:ingots/allthemodium',
-    V: '#c:ingots/vibranium',
-    U: '#c:ingots/unobtainium',
+    A: '#c:ingots/moon_silver',
+    V: '#c:ingots/lightning_gold',
+    U: '#c:ingots/void_steel',
     N: '#c:storage_blocks/netherite',
     Q: ['sternengiesserei:nova_block', 'advanced_ae:quantum_alloy_block'],
     P: 'sternweber:star_prism'
@@ -89,8 +89,7 @@ ServerEvents.tags('item', event => {
 
 // Der Spiegelkern bringt seine eigenen Tempo-Upgrades mit.
 ServerEvents.tags('block', event => {
-  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@albtraumfaenger', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht', '@beutegolem', '@wetterwerkstatt', '@traumaquarium', '@ameisenstaat', '@lagerkrake', '@sternengiesserei', '@wolkenweide', '@schleimlabor', '@waldriese'])
-  // Dieselbe Sperre gilt für die Zeit in der Flasche und den Zeitstab von Just Dire Things.
+  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@albtraumfaenger', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht', '@beutegolem', '@wetterwerkstatt', '@traumaquarium', '@ameisenstaat', '@lagerkrake', '@sternengiesserei', '@wolkenweide', '@schleimlabor', '@waldriese', '@lebendeswerkzeug', '@lebendeswerk'])
+  // Dieselbe Sperre gilt für die Zeit in der Flasche.
   event.add('tiab:un_acceleratable', '#sternweber:not_accelerated')
-  event.add('justdirethings:tick_speed_deny', '#sternweber:not_accelerated')
 })

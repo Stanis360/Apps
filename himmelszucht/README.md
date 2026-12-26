@@ -28,7 +28,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Kapitel | Inhalt | Quests |
 |---|---|---|
 | 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 62 |
-| 2. Strom und Vorrat | Wahl des Strom-Wegs, Flux Networks, Himmelszentrale, Lager, Just Dire Things | 36 |
+| 2. Strom und Vorrat | Wahl des Strom-Wegs, Flux Networks, Himmelszentrale, Lager | 31 |
 | 3. Die kleine Stadt | Stadt im Glas, Winzgetriebe und Winzlinsen | 18 |
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 34 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber | 40 |
@@ -44,14 +44,16 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Mekanism, wenn du magst | freiwillig: Erz verdoppeln, Maschinen, Fabriken und das Meka-Werkzeug | 16 |
 | Ars Nouveau | freiwillig: Ars Nouveau und Ars Elemental | 13 |
 | Laser, Rohre und Router | freiwillig: LaserIO, Pipez, Modular Routers | 9 |
+| Ein Werkzeug fürs Leben | freiwillig: ein Werkzeug, das Metall frisst, von dir lernt und Ableger zum Abbauen, Setzen und Klicken treibt | 15 |
 | Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
 | Wetter in Flaschen | freiwillig: Wetter fangen, mischen und freilassen, damit Felder und Maschinen schneller laufen | 22 |
 | Riesen im Garten | freiwillig: ein Baumriese pflanzt, erntet und füllt deine Kisten, ohne im Weg zu stehen | 13 |
 | Weide am Himmel | freiwillig: Tiere auf einer Wolke liefern Wolle, Leder, Milch und mehr am Seil in die Kiste | 17 |
 | Labor voller Schleime | freiwillig: Schleime im Glas pressen, mischen, sägen und düngen, ohne Strom und Rohre | 16 |
+| Das Haus, das lebt | freiwillig: ein begehbares Haus mit Organen, das Erz frisst und zur Residenz wächst | 29 |
 | Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
 | Träume hinter Glas | freiwillig: Fische züchten, die der ganzen Insel Boni geben | 17 |
-| Metall unter Sternen | freiwillig: Erz im Tiegel schmelzen, Barren gießen, Legierungen aus Sternenlicht mischen | 21 |
+| Metall unter Sternen | freiwillig: Erz im Tiegel schmelzen, Barren gießen, Legierungen aus Sternenlicht mischen | 27 |
 | Inseln am Haken | freiwillig: fremde Inseln fangen, erkunden und behalten | 21 |
 | Die Insel unter der Insel | freiwillig: zerlegen, entzaubern, auffrischen, abschreiben | 17 |
 | Was nachts im Netz zappelt | freiwillig: Ängste besiegen, Gaben behalten, Albträume zähmen | 17 |
@@ -72,8 +74,8 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Zauberholz und die Helfer von Ars Nouveau** entstehen aus Früchten vom Weltenbaum.
 - **Polonium und Plutonium** kommen aus Dunkler Materie. Spalt- und Fusionsreaktor gibt es nicht.
 - **Flux Networks** überträgt bis zu 50 Mio. FE/t pro Anschluss.
-- Generatoren aus Just Dire Things und Iron Furnaces fehlen, Strom kommt aus deinem Strom-Weg.
-- Iron Furnaces: vom Kupferofen bis zum Unobtainium-Ofen, dazu Einsätze für Tempo, Sparen und Fabrik. Der Regenbogenofen fehlt, weil er nur Strom machen soll.
+- Generatoren aus Iron Furnaces fehlen, Strom kommt aus deinem Strom-Weg.
+- Iron Furnaces: vom Kupferofen bis zum Leerenstahlofen, dazu Einsätze für Tempo, Sparen und Fabrik. Der Regenbogenofen fehlt, weil er nur Strom machen soll.
 - **Dauerhaft fliegen**: Der Infusion Pylon hält den Flugtrank aus Apothic Attributes am Laufen. Zwei der langen Flaschen füllen den Filter, die Quests dazu stehen in „Schöner wohnen im Nichts“.
 - **Ganze Gebäude** baut dir der Bauplan aus Luftschloss: 101 Vorlagen, vor allem Fabriken und riesige Basen, oder ein eingetippter Wunsch. Das Material kommt aus Inventar, Kiste oder ME-Netz. Lichtblöcke aus Simply Light und Luminax und 52 Betonmuster stehen zur Wahl, gemusterter Beton kostet nur normalen Beton.
 - **Schwarzstein** gibt es an der Werkbank: acht Bruchsteine um einen schwarzen Farbstoff ergeben acht Stück. Blumen entstehen aus Gras und Farbstoff.
@@ -96,12 +98,15 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Werkbank am Stock** (Crafting on a stick): Werkbank und Stock, dann Rechtsklick oder Taste **I**. Das gibt es auch mit Amboss, Steinsäge, Schleifstein und mehr.
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
 - **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
+- **Lebendes Werkzeug** (freiwillig): Aus einem Metall-Ei schlüpft dein Werkzeug für alles. Es frisst Metall, lernt, was du oft tust, geht nie kaputt und treibt Ableger, die abbauen, setzen und klicken. Es ersetzt Just Dire Things.
+- **Das Haus, das lebt** (freiwillig): Ein begehbares Haus, in dem Organe hängen statt Maschinen. Es frisst Erz aus der Kiste neben der Haustür, holt bis zu fünf Barren aus jedem Roherz, macht Stahl, Säure und Gase und wächst von der Hütte zur Residenz. Halte 18 × 14 Blöcke Platz frei, später 27 × 19. Mekanism bleibt vorerst daneben im Pack.
+- **Sternenmetalle**: Mondsilber, Blitzgold und Leerenstahl ersetzen Allthemodium, Vibranium und Unobtainium. Du gießt sie in der Sternengießerei oder findest sie am Ende deines Rohstoff-Wegs. Alte Barren und Blöcke wandeln sich beim Laden der Welt um.
 - **Waldriese** (freiwillig): Ein kleiner Baumriese pflanzt Setzlinge, reißt ganze Bäume aus und trägt Holz und Feldfrüchte in deine Kisten. Er läuft nur auf Waldboden und wächst mit der Ernte.
 - **Schleimlabor** (freiwillig): Mit der Petrischale nimmst du Proben, daraus schlüpfen Schleime. Gekreuzt pressen, mischen, sägen und düngen sie, und Gläser nebeneinander werden zur Fabrik ohne Strom und Rohre.
 - **Wolkenweide** (freiwillig): Tiere leben auf einer Wolke über der Insel. Wolle, Eier, Leder und Milch kommen am Seil herunter in die Kiste, und oben züchtest du Arten, die es unten nicht gibt.
 - **Lagerkrake**: Ein Fass mit Krake verbindet ab Kapitel 1 deine Kisten zu einem Lager mit Suche und bastelt jedes Werkbankrezept, das du ihr zeigst. Strom braucht sie nicht. Schmelzen und Maschinen bleiben Aufgabe von Öfen, Ameisen und AE2.
 - **Mischplanet**: Nach der ersten Supernova macht der Mischkristall den Mini-Planeten bunt. Er trägt dann von jedem Erz etwas, aber von jedem einzelnen weniger.
-- **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der kommt weiter aus Mekanism.
+- **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der kommt aus Mekanism oder aus der Leber des lebenden Hauses.
 - **Reparieren**: Ein beschädigtes Teil und sein Material zusammen in die Werkbank oder ins 2×2-Feld im Inventar, zum Beispiel Diamantspitzhacke und Diamanten. Jedes Stück repariert ein Drittel, Verzauberungen und Name bleiben. Dazu gibt es Reparatur-Talismane in drei Stufen, die alles reparieren, was du dabeihast. Werte in `flickwerk-server.toml` im Ordner `serverconfig` deiner Welt.
 - **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Mekanism, Ars Nouveau und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2- oder Mekanism-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
@@ -120,6 +125,8 @@ python3 werkzeuge/trophaeen.py   # die neun Trophäen zeichnen
 python3 werkzeuge/questbuch.py   # Questbuch aus werkzeuge/kapitel/ und werkzeuge/wege/ erzeugen
 python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 ```
+
+`werkzeuge/sternenmetalle.py mods-ordner` setzt die Sternenmetalle in die Fundorte unserer Mods ein. Nach jeder neuen Fassung von Mini-Planet, Leviathan, Zeitriss, Weltenbaum oder Himmelsherz einmal aufrufen.
 
 `werkzeuge/erreichbar.py` rechnet nach, ob sich jeder Gegenstand aus den Quests auf der Insel herstellen lässt, und zwar für jede Kombination der Wege. Es braucht einen Export aller Rezepte aus einem laufenden Server, das Skript dafür liegt in `werkzeuge/export.js`. Mit `--ohne-ae2 --ohne-mekanism` prüft es, dass der Hauptweg ohne diese Mods geht. Fehlen dürfen dann nur Quests, die ausdrücklich ein ME-Netz wollen.
 

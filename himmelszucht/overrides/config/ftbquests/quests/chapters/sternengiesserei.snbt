@@ -8,7 +8,7 @@
 		id: "sternengiesserei:crucible"
 	}
 	id: "4363C8405D638021"
-	order_index: 24
+	order_index: 26
 	quest_links: [ ]
 	quests: [
 		{
@@ -813,6 +813,229 @@
 			]
 			dependencies: [
 				"2C4EBC799426DCE3"
+			]
+			optional: true
+		}
+		{
+			id: "12C6B77C3839917B"
+			shape: "square"
+			size: 1.25d
+			x: 24.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternengiesserei:moon_silver"
+					criterion: ""
+					id: "10DCB43FFDEBA855"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7E03B0FBD3D377EB"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "01A332B66E7460FF"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"2C4EBC799426DCE3"
+			]
+			icon: {
+				id: "sternengiesserei:moon_silver_ingot"
+			}
+		}
+		{
+			id: "0ED1CD2E48243D4D"
+			shape: "circle"
+			size: 1.0d
+			x: 24.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "60D1029DD5C97C7B"
+					item: {
+						count: 1
+						id: "sternengiesserei:moon_bellows"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "02547CCB94AE19C5"
+					item: {
+						count: 1
+						id: "minecraft:leather"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "3B5042361B9904B1"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"12C6B77C3839917B"
+			]
+			optional: true
+		}
+		{
+			id: "3EF4475190B5D3B5"
+			shape: "square"
+			size: 1.25d
+			x: 26.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternengiesserei:lightning_gold"
+					criterion: ""
+					id: "4F6D302053E3BFE1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1F474717FD9F7BD5"
+					item: {
+						count: 1
+						id: "minecraft:lightning_rod"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3054054B01D4B823"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"12C6B77C3839917B"
+			]
+			icon: {
+				id: "sternengiesserei:lightning_coil"
+			}
+		}
+		{
+			id: "34FA204CF9F4FDB3"
+			shape: "circle"
+			size: 1.0d
+			x: 26.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "22EDDF466E497611"
+					item: {
+						count: 1
+						id: "sternengiesserei:lightning_cell"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3E4B263AD3C516E7"
+					item: {
+						count: 1
+						id: "minecraft:redstone_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3A477D6994326F23"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"3EF4475190B5D3B5"
+			]
+			optional: true
+		}
+		{
+			id: "3B8A35955A2F19DD"
+			shape: "hexagon"
+			size: 2.0d
+			x: 28.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "sternengiesserei:void_steel"
+					criterion: ""
+					id: "40EED16640324C59"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "472988F45C028EE5"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6F76BE7C4CAF2EF1"
+					type: "xp"
+					xp: 600
+				}
+			]
+			dependencies: [
+				"3EF4475190B5D3B5"
+				"1664A20C6161C3BB"
+			]
+			icon: {
+				id: "sternengiesserei:void_steel_ingot"
+			}
+		}
+		{
+			id: "2F949B4EEB2B6945"
+			shape: "diamond"
+			size: 1.25d
+			x: 28.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "65E809463CC1B4D3"
+					item: {
+						count: 1
+						id: "sternengiesserei:void_steel_pickaxe"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5515BD671E130A95"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "1B4CC634DE41C77F"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"3B8A35955A2F19DD"
 			]
 			optional: true
 		}

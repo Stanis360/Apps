@@ -90,4 +90,29 @@ def kapitel(Kapitel):
     q("novaschwert", "Ein Schwert für alles", 22, 2, ["sternengiesserei:nova_sword"], """
         Es brennt, es trifft auch die Monster daneben, und nachts schlägt es noch härter zu.
         """, "novametall", [("minecraft:experience_bottle", 32), 200], "probe")
+
+    # --- Die drei Sternenmetalle ------------------------------------------
+    q("mondguss", "Vom Mond geküsst", 24, 0, [("fort", "sternengiesserei:moon_silver")], """
+        Gieß Novametall &bnachts unter freiem Himmel&r, auf Tisch, Becken oder Rad. Es wird zu &bMondsilber&r, eins zu eins.
+        Willst du nachts reines Novametall, gieß unter einem Dach.
+        """, "novametall", [("minecraft:netherite_scrap", 4), 300], "haupt", "sternengiesserei:moon_silver_ingot")
+    q("mondbalg", "Tief durchatmen", 24, 2, ["sternengiesserei:moon_bellows"], """
+        Sechs Mondsilber, ein Blasebalg und zwei Leder. Ein Mondbalg zählt wie vier Blasebälge.
+        Acht davon machen den Tiegel 17-mal so schnell. Das Gießrad nimmt jetzt auch 16 Mondsilber und schafft 2.000 Teile pro Sekunde.
+        """, "mondguss", [("minecraft:leather", 16), 200])
+    q("blitzguss", "Der Blitz schlägt ein", 26, 0, [("fort", "sternengiesserei:lightning_gold")], """
+        Bau eine &bBlitzspule&r, stell sie direkt neben Gießtisch, Becken oder Rad und gib ihr Strom.
+        Schmilz Mondsilber ein und gieß es dort. Jeder Barren &bBlitzgold&r kostet 2 Millionen FE. Fehlt Strom, wartet der Guss einfach.
+        """, "mondguss", [("minecraft:lightning_rod", 4), 400], "haupt", "sternengiesserei:lightning_coil")
+    q("blitzspeicher", "Fünfzig Milliarden", 26, 2, ["sternengiesserei:lightning_cell"], """
+        Alle Blitzspeicher, die sich berühren, sind ein einziger Speicher und leiten Strom weiter.
+        Schleichen und Rechtsklick auf eine Seite lässt sie dort Strom abgeben, du erkennst sie am orangen Rahmen.
+        """, "blitzguss", [("minecraft:redstone_block", 8), 300])
+    q("leerenstahl", "Einmal Leere und zurück", 28, 0, [("fort", "sternengiesserei:void_steel")], """
+        Wirf Blitzgold in dein Schwarzes Loch. Es muss mindestens ein &bStellares Loch&r sein, also Größe 3, und jeder Barren kostet 10 Millionen FE.
+        Heraus kommt &bLeerenstahl&r. Fehlt Größe oder Strom, nimmt das Loch das Blitzgold nicht an.
+        """, ["blitzguss", "haltering3"], [("minecraft:netherite_ingot", 4), 600], "ziel", "sternengiesserei:void_steel_ingot")
+    q("leerenspitzhacke", "Fünfundzwanzig auf einen Schlag", 28, 2, ["sternengiesserei:void_steel_pickaxe"], """
+        Sie gräbt fünf mal fünf Blöcke, alles springt ins Inventar, und kaputt geht sie nie. Beim Schleichen gräbt sie nur einen.
+        """, "leerenstahl", [("minecraft:experience_bottle", 64), 400], "probe")
     return k

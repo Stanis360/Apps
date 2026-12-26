@@ -1,8 +1,6 @@
 // Strom und Erz kommen aus den gewählten Wegen. Was beides überflüssig machen würde, fällt weg.
 ServerEvents.recipes(event => {
   const entfernt = [
-    'justdirethings:generatort1',
-    'justdirethings:generatorfluidt1',
     // Öfen dürfen schmelzen, aber keinen Strom machen. Der Regenbogenofen ist nur dafür da.
     'ironfurnaces:augments/augment_generator',
     'ironfurnaces:rainbow_core',

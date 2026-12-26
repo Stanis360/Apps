@@ -46,7 +46,6 @@ EIGENE = [
     ("glass white_bed iron_block fluxnetworks:flux_core", "stadtimglas:city"),
     ("rotten_flesh campfire", "leather"),
     ("cobblestone", "gravel"),
-    ("justdirethings:raw_ferricore_ore", "justdirethings:raw_ferricore"),
     ("extendedae:entro_seed ae2:fluix_block", "extendedae:entro_crystal"),
     ("mekanism:thermal_evaporation_controller mekanism:thermal_evaporation_block mekanism:chemical_crystallizer",
      "mekanism:dust_lithium"),
@@ -88,16 +87,16 @@ EIGENE = [
     ("fluxnetworks:herculean_flux_storage lightning_rod STROM", "himmelszucht:ewiger_funke"),
     ("schwarzesloch:dark_matter diamond_block ghast_tear schwarzesloch:ring_tier_3 stadtimglas:clockwork_heart",
      "schwarzesloch:ring_tier_4"),
-    ("allthemodium:allthemodium_ingot allthemodium:vibranium_ingot allthemodium:unobtainium_ingot netherite_block "
+    ("sternengiesserei:moon_silver_ingot sternengiesserei:lightning_gold_ingot sternengiesserei:void_steel_ingot netherite_block "
      "sternengiesserei:nova_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
     ("schwarzesloch:dark_matter REST himmelszucht:ewiger_funke ROHSTOFF "
      "stadtimglas:masterpiece himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
     ("glass amethyst_block REST", "miniplanet:planet_capsule"),
 ]
 # Kapitel 7: Für das Himmelsherz geht man alle sechs Wege.
-EIGENE += [("himmelszucht:sternenlegierung himmelszucht:ewiger_funke allthemodium:vibranium_block allthemodium:unobtainium_block "
-            "allthemodium:allthemodium_block miniplanet:planet_capsule schwarzesloch:dark_matter", "himmelsherz:pedestal"),
-           ("quartz_block sternweber:star_prism quartz_pillar allthemodium:unobtainium_ingot", "himmelsherz:pillar")]
+EIGENE += [("himmelszucht:sternenlegierung himmelszucht:ewiger_funke sternengiesserei:lightning_gold_block sternengiesserei:void_steel_block "
+            "sternengiesserei:moon_silver_block miniplanet:planet_capsule schwarzesloch:dark_matter", "himmelsherz:pedestal"),
+           ("quartz_block sternweber:star_prism quartz_pillar sternengiesserei:void_steel_ingot", "himmelsherz:pillar")]
 EIGENE += [("inselfang:harpoon", "inselfang:shard"), ("inselfang:drum_tier_6", "inselfang:sky_crystal"),
            ("inselfang:drum_tier_3", "prismarine_shard"), ("inselfang:drum_tier_5", "shulker_shell"),
            ("spiegelinsel:mirror", "spiegelinsel:shard"), ("spiegelinsel:frame_tier_3", "spiegelinsel:deep_glass")]
@@ -170,6 +169,22 @@ EIGENE += [(f"{SG}{metall}_ingot {SG}mold_{teil}", f"{SG}{metall}_{teil}") for m
            for teil in ("pickaxe", "axe", "shovel", "sword")]
 EIGENE += [("wolkenweide:cloud_anchor feather white_wool", "wolkenweide:cloud_fluff"),
            ("wolkenweide:cloud_anchor wolkenweide:cloud_fluff amethyst_shard", "wolkenweide:crystal_wool")]  # Tiere auf der Wolke
+# Lebendes Werkzeug und Sternenmetalle entstehen nicht an der Werkbank
+EIGENE += [("lebendeswerkzeug:metal_egg campfire", "lebendeswerkzeug:living_tool"),
+           ("sternengiesserei:nova_ingot sternengiesserei:casting_table", "sternengiesserei:moon_silver_ingot"),
+           ("sternengiesserei:moon_silver_ingot sternengiesserei:lightning_coil", "sternengiesserei:lightning_gold_ingot"),
+           ("sternengiesserei:lightning_gold_ingot schwarzesloch:ring_tier_3", "sternengiesserei:void_steel_ingot"),
+           ("sternengiesserei:void_steel_ingot sternengiesserei:casting_table", "sternengiesserei:void_steel_pickaxe"),
+           ("sternengiesserei:moon_silver_block sternengiesserei:moon_silver_ingot ironfurnaces:netherite_furnace", "ironfurnaces:allthemodium_furnace"),
+           ("sternengiesserei:lightning_gold_block ironfurnaces:allthemodium_furnace", "ironfurnaces:vibranium_furnace"),
+           ("sternengiesserei:void_steel_block ironfurnaces:vibranium_furnace", "ironfurnaces:unobtainium_furnace")]
+# Lebendes Werk: Leber und Nachbarn mischen die lebenden Metalle
+LW = "lebendeswerk:"
+EIGENE += [(f"{LW}nest {LW}heart {LW}liver {LW}gall iron_ingot", f"{LW}living_iron"),
+           (f"{LW}living_iron {LW}ember coal redstone", f"{LW}living_steel"),
+           (f"{LW}living_steel {LW}kidney diamond", f"{LW}living_diamond"),
+           (f"{LW}marrow {LW}lung {LW}gall bone_meal", f"{LW}chitin"),
+           (f"{LW}living_diamond {LW}acid {LW}chitin netherite_ingot", f"{LW}living_netherite")]
 # 90_luftschloss.js: Baumaterial, das sonst fehlt
 EIGENE += [("cobblestone coal", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
 EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(
@@ -190,7 +205,7 @@ MONDE = {
     "moon_ice": "ice packed_ice blue_ice lapis_lazuli diamond prismarine_shard prismarine_crystals",
     "moon_ember": "blaze_powder blaze_rod glowstone_dust quartz nether_wart magma_cream",
     "moon_moss": "slime_ball clay_ball sugar_cane cocoa_beans bamboo",
-    "moon_crystal": "amethyst_shard ender_pearl emerald allthemodium:raw_vibranium allthemodium:raw_unobtainium",
+    "moon_crystal": "amethyst_shard ender_pearl emerald sternengiesserei:lightning_gold_ingot sternengiesserei:void_steel_ingot",
 }
 
 

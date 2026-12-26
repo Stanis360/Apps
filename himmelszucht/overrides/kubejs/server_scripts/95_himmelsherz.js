@@ -6,10 +6,10 @@ if (Platform.isLoaded('himmelsherz')) {
     event.shaped('himmelsherz:pedestal', ['LFL', 'VKU', 'DAD'], {
       L: 'himmelszucht:sternenlegierung',
       F: 'himmelszucht:ewiger_funke',
-      V: '#c:storage_blocks/vibranium',
-      U: '#c:storage_blocks/unobtainium',
+      V: '#c:storage_blocks/lightning_gold',
+      U: '#c:storage_blocks/void_steel',
       K: 'miniplanet:planet_capsule',
-      A: '#c:storage_blocks/allthemodium',
+      A: '#c:storage_blocks/moon_silver',
       D: 'schwarzesloch:dark_matter'
     }).id('himmelszucht:herzsockel')
 
@@ -18,7 +18,7 @@ if (Platform.isLoaded('himmelsherz')) {
       Q: '#c:storage_blocks/quartz',
       P: 'sternweber:star_prism',
       S: 'minecraft:quartz_pillar',
-      U: '#c:ingots/unobtainium'
+      U: '#c:ingots/void_steel'
     }).id('himmelszucht:himmelssaeule')
   })
 

@@ -9,14 +9,16 @@ def kapitel(Kapitel):
         """, "ende5", [("minecraft:diamond_block", 2), 300], "minecraft:netherite_block")
     k.meilenstein("stern", "Alles auf Anfang", 6, 0, """
         Du hast deinen Rohstoff-Weg einmal bis zum Äußersten getrieben und etwas Einzigartiges dafür bekommen.
-        Ab jetzt gibt es zwei Metalle, die vorher nirgends zu finden waren.
+        Ab jetzt findest du dort auch Blitzgold und Leerenstahl, selten, aber gleich als ganzen Block.
         """, "allthemodium", [("minecraft:firework_rocket", 32), 1000], "minecraft:nether_star")
-    q("allthemodium", "Allthemodium", 2, 0, [("allthemodium:allthemodium_ingot", 4)], """
-        Nur die letzte Stufe deines Rohstoff-Wegs bringt es hervor, und auch die nur selten.
-        """, "roh5", [("allthemodium:allthemodium_ingot", 1), 200], "haupt")
-    q("sternmetalle", "Vibranium und Unobtainium", 10, 0, ["allthemodium:vibranium_ingot", "allthemodium:unobtainium_ingot"], """
-        Beide gibt es erst nach dem großen Knall am Ende deines Rohstoff-Wegs. Für die Legierung reicht je ein Barren.
-        """, "stern", [("allthemodium:allthemodium_ingot", 2), 400], "haupt")
+    q("allthemodium", "Mondsilber", 2, 0, [("sternengiesserei:moon_silver_ingot", 4)], """
+        Die letzte Stufe deines Rohstoff-Wegs bringt es hervor, selten, aber gleich als ganzen Block.
+        Oder du gießt es selbst: Novametall wird nachts unter freiem Himmel zu Mondsilber. Wie das geht, steht im Kapitel „Metall unter Sternen“.
+        """, "roh5", [("sternengiesserei:moon_silver_ingot", 1), 200], "haupt")
+    q("sternmetalle", "Blitzgold und Leerenstahl", 10, 0, ["sternengiesserei:lightning_gold_ingot", "sternengiesserei:void_steel_ingot"], """
+        Dein Rohstoff-Weg bringt sie erst nach seinem großen Ende hervor. Für die Legierung reicht je ein Barren.
+        In der Gießerei geht es auch: Mondsilber neben einer geladenen Blitzspule gießen, dann das Blitzgold in dein Schwarzes Loch werfen.
+        """, "stern", [("sternengiesserei:moon_silver_ingot", 2), 400], "haupt")
 
     # --- Die sechs Teile --------------------------------------------------
     q("teil_rest", "Teil 1: Das Einzigartige", 14, -2.5, [("haken", "Ich habe eins übrig")], """
@@ -41,7 +43,7 @@ def kapitel(Kapitel):
         Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei.
         """, "stern", [200], "haupt", ohne_linie=True)
     q("teil_legierung", "Teil 6: Sternenlegierung", 18, -2.5, [("himmelszucht:sternenlegierung", 2)], """
-        Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Sternenprisma aus deinem Webstuhl und in der Mitte ein Block Novametall oder Quantenlegierung.
+        Mondsilber, Blitzgold, Leerenstahl, Netheritblöcke, ein Sternenprisma aus deinem Webstuhl und in der Mitte ein Block Novametall oder Quantenlegierung.
         Novametall gießt du im Kapitel „Metall unter Sternen“, Quantenlegierung kommt aus Advanced AE im Kapitel „AE2: Das digitale Lager“. Eins von beiden reicht.
         """, ["sternmetalle", "sternenprisma"], [400], "haupt", ohne_linie=True)
 
@@ -62,9 +64,9 @@ def kapitel(Kapitel):
         Volle Kapsel in die Wiege, 50 Masse pro Sekunde dazu. Er liefert Erz, ohne dass du je wieder einen Laser ausrichten musst.
         Schau danach in die Trophäenhalle ganz unten im Buch.
         """, ["sonne", "planetenkapsel"], [("minecraft:nether_star", 4), 1000, ("stufe", "umlauf")], "ziel", "miniplanet:planet_capsule")
-    q("vibranium_welt", "Eine Welt aus Vibranium", 23, 1, [("allthemodium:vibranium_ingot", 64)], """
-        Hitze 100, Druck 88. Nur im Sonnensystem wächst Vibranium als Erz, bei 88 und 100 ist es Unobtainium.
-        """, "erster_umlauf", [("allthemodium:unobtainium_ingot", 4), 500], "probe")
+    q("vibranium_welt", "Eine Welt aus Blitzgold", 23, 1, [("sternengiesserei:lightning_gold_ingot", 64)], """
+        Hitze 100, Druck 88. Nur im Sonnensystem wachsen Blöcke aus Blitzgold, bei 88 und 100 sind sie aus Leerenstahl.
+        """, "erster_umlauf", [("sternengiesserei:void_steel_ingot", 4), 500], "probe")
     q("sechs_welten", "Sechs Welten", 25, 1, [("haken", "Sechs Planeten kreisen um meine Sonne")], """
         Eine für Eisen, eine für Diamanten, eine nur zum Anschauen. Such dir aus, welche.
         """, "erster_umlauf", [("minecraft:nether_star", 8), 2000], "probe", "miniplanet:star_cradle")
@@ -74,9 +76,9 @@ def kapitel(Kapitel):
         """, "erster_umlauf", [("minecraft:firework_rocket", 64), ("minecraft:dragon_egg", 1), 5000], "ziel", "minecraft:spyglass")
 
     q("allthemodiumofen", "Sechzehn auf einen Schlag", 2, 2, ["ironfurnaces:allthemodium_furnace"], """
-        Vier Blöcke und vier Barren Allthemodium um einen Netheritofen. Er schmilzt immer sechzehn Stück gleichzeitig.
+        Vier Blöcke und vier Barren Mondsilber um einen Netheritofen. Er schmilzt immer sechzehn Stück gleichzeitig.
         """, ["allthemodium", "netheritofen"], [("minecraft:netherite_ingot", 2), 300])
     q("unobtainiumofen", "Heißer geht es nicht", 23, 3, ["ironfurnaces:unobtainium_furnace"], """
-        Über Vibranium führt der Weg zum letzten Ofen. Ein ganzer Stapel in einem einzigen Tick.
+        Über Blitzgold führt der Weg zum letzten Ofen. Ein ganzer Stapel in einem einzigen Tick.
         """, "vibranium_welt", [("minecraft:netherite_block", 1), 800], "probe")
     return k

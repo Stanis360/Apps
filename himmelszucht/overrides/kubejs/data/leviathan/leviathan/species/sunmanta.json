@@ -1,0 +1,46 @@
+{
+ "ores": [
+  {
+   "blocks": [
+    "sternengiesserei:moon_silver_block"
+   ],
+   "weight": 0.2,
+   "min_tier": 5
+  },
+  {
+   "blocks": [
+    "minecraft:ancient_debris"
+   ],
+   "weight": 3,
+   "min_tier": 5
+  },
+  {
+   "blocks": [
+    "minecraft:glowstone"
+   ],
+   "weight": 8,
+   "min_tier": 5
+  },
+  {
+   "blocks": [
+    "minecraft:nether_quartz_ore"
+   ],
+   "weight": 9,
+   "min_tier": 5
+  },
+  {
+   "blocks": [
+    "minecraft:deepslate_redstone_ore"
+   ],
+   "weight": 8,
+   "min_tier": 5
+  },
+  {
+   "blocks": [
+    "#c:ores/uranium"
+   ],
+   "weight": 5,
+   "min_tier": 5
+  }
+ ]
+}
