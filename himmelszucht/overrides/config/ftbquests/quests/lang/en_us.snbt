@@ -71,6 +71,10 @@
 		"Raise a thunderstorm and catch its lightning"
 	]
 	"chapter.47F762D827D4109F.title": "Storm Breeding"
+	"chapter.497D2AF3A0DDD413.chapter_subtitle": [
+		"Wool, eggs, leather and milk slide down a rope into your chest, all optional"
+	]
+	"chapter.497D2AF3A0DDD413.title": "Pasture in the Sky"
 	"chapter.4AF769C6A398A19D.chapter_subtitle": [
 		"Applied Energistics with all its add-ons, playable any time once you have power"
 	]
@@ -79,6 +83,10 @@
 		"Take apart, disenchant and renew, all optional"
 	]
 	"chapter.4DDD9065098243E5.title": "The Island Below the Island"
+	"chapter.5220AE9B249E2B3D.chapter_subtitle": [
+		"Little workers in jars press, mix and fertilize, all optional"
+	]
+	"chapter.5220AE9B249E2B3D.title": "A Lab Full of Slimes"
 	"chapter.5837E29B109F8EA9.chapter_subtitle": [
 		"Catch, defeat or tame nightmares, all optional"
 	]
@@ -430,6 +438,11 @@
 		"From size 4 on the tree is hollow inside. A spiral stair leads up, and a balcony waits at every branch."
 	]
 	"quest.0A8DE16E9BCDCAA9.title": "The Trunk Opens Up"
+	"quest.0AAFB37E4AEB5F7D.quest_desc": [
+		"Build a &bbreeding tank&r, put in two slimes and some nutrient gel and press &bCross&r. You keep the parents."
+		"One sugar and one bone meal make two nutrient gel. Sneak and click with an empty hand to take a slime out of its jar."
+	]
+	"quest.0AAFB37E4AEB5F7D.title": "Offspring in the Tank"
 	"quest.0AB5DAD755C8E2BF.quest_desc": [
 		"{image:himmelszucht:textures/bild/klang.png width:192 height:108 align:center}"
 		""
@@ -480,6 +493,11 @@
 		"A storage in the network covers breaks, for example when the kettle runs out of water."
 	]
 	"quest.0B4826037E06DF83.title": "For Hard Times"
+	"quest.0B6062F26746E145.quest_desc": [
+		"Right-click the anchor, pick a species in the &bAnimals&r tab and lure two animals. Sheep cost 12 wheat, chickens 16 wheat seeds."
+		"This works even if not a single animal lives on your island. Wool and eggs slide down the rope into the chest."
+	]
+	"quest.0B6062F26746E145.title": "Come On Up!"
 	"quest.0B71E3B0FF482457.quest_desc": [
 		"Sky Crystals only exist on sky islands."
 	]
@@ -519,6 +537,10 @@
 		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.0CB595F22C43D063.title": "Just a Pipe"
+	"quest.0D079AD8C6FB3BB3.quest_desc": [
+		"Right-clicking an animal packs it into a little cloud. Click the anchor with that, and it moves in."
+	]
+	"quest.0D079AD8C6FB3BB3.title": "Caught"
 	"quest.0D58F879B8A442E9.quest_desc": [
 		"The stonecutter turns &bone&r cobblestone into &bone&r gravel. At the crafting table you lose half."
 	]
@@ -713,6 +735,13 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.13A3AF1E3CCA6837.title": "How to Read This Book"
+	"quest.146F6DAE739C2AE5.quest_desc": [
+		"Build the &bCloud Anchor&r from a string on top, wool, string and wool in the middle and three logs at the bottom."
+		"Put it on a chest. Ten blocks above, a small cloud appears, hanging on a rope. It needs no power."
+		""
+		"&6Only turns green after:&r “Clear View” (Chapter 1: Alone in the Void)."
+	]
+	"quest.146F6DAE739C2AE5.title": "A Cloud on a Rope"
 	"quest.14B708061EBE6131.quest_desc": [
 		"It happens to everyone. You keep 40% of the loot, and after 45 seconds you can go on. Your island stays intact."
 	]
@@ -984,6 +1013,10 @@
 		"Below you the island, above you nothing but stars. From up here they look close, almost like something you could light yourself."
 	]
 	"quest.1CF3BD28C312E333.title": "Up to the Crown"
+	"quest.1D1D00FDA7C5FD6D.quest_desc": [
+		"Plastic and glow gel come in all 16 colors. The gel gives light."
+	]
+	"quest.1D1D00FDA7C5FD6D.title": "A Colorful Mix"
 	"quest.1D282F10C63CE561.quest_desc": [
 		"More range, more machines and eight times as fast. Put the frame into the core."
 	]
@@ -1014,6 +1047,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTried it out&r."
 	]
 	"quest.1DD3D485C5EDF561.title": "Steam or Bang"
+	"quest.1DE5D6F655A98977.quest_desc": [
+		"The &bking slime&r comes from brew slime and mountain slime. It can do every job of the others, four times as fast, but only on order."
+		"Brew comes from mixer and ember, mountain from frost and ember, frost from water and stone."
+	]
+	"quest.1DE5D6F655A98977.title": "Long Live the King"
 	"quest.1DE8DE963228A9FB.quest_desc": [
 		"Place Bellows on the outside of the crucible wall. Each makes the crucible 50% faster, and up to eight count."
 	]
@@ -1255,6 +1293,11 @@
 		"Star Glass can replace any brick of the wall, and you see the metal glow behind it."
 	]
 	"quest.2698B68A4D268889.title": "With a View"
+	"quest.26A2030EB763C245.quest_desc": [
+		"The &bmeadow slime&r from a dirt sample makes fertilizer from anything a composter accepts."
+		"Fertilizer works like bone meal, but on 3 by 3 blocks at once."
+	]
+	"quest.26A2030EB763C245.title": "Smells, but Helps"
 	"quest.26C55DD1EBF52ACF.quest_desc": [
 		"Books go onto tools at the anvil. The Black Hole can also supply experience."
 	]
@@ -1702,10 +1745,19 @@
 		"You will need nine of these later for the star alloy, so let the pattern run in the ME system."
 	]
 	"quest.346DFA2D79BFB875.title": "Quantum Alloy"
+	"quest.347820DD2D882CBF.quest_desc": [
+		"A gigantic slime handles 256 items at once. The last step costs 64 nutrient gel and 64 plastic."
+	]
+	"quest.347820DD2D882CBF.title": "Barely Fits"
 	"quest.34C79FFE787866EB.quest_desc": [
 		"15% more, and it multiplies with the amplifier. So both together pay off the most."
 	]
 	"quest.34C79FFE787866EB.title": "Echo"
+	"quest.3573085E14E89C63.quest_desc": [
+		"Cross a water slime with a meadow slime. The &bgardener slime&r fertilizes all plants within three blocks of its jar."
+		"Put a jar with a meadow slime next to it and it gets the fertilizer by itself."
+	]
+	"quest.3573085E14E89C63.title": "Green Thumb, No Thumbs"
 	"quest.357B8CB2AE92E8ED.quest_desc": [
 		"28,000 blocks, twelve branches. From the crown you can see everything you have built."
 	]
@@ -1783,6 +1835,10 @@
 		"With a controller in the network your tools charge themselves, wherever you are."
 	]
 	"quest.37F14005B90A59C5.title": "Power in Your Pocket"
+	"quest.3828B75C7CD394A9.quest_desc": [
+		"Four cloud blocks, two crystal wool, two diamonds and an ender pearl. After that, 48 animals live on the cloud."
+	]
+	"quest.3828B75C7CD394A9.title": "Cloud Bank"
 	"quest.385CCDFF227B9BFB.quest_desc": [
 		"{image:himmelszucht:textures/bild/webstuhl.png width:192 height:108 align:center}"
 		""
@@ -1846,6 +1902,11 @@
 		"It harvests the fields around it and puts everything into the chest above it. Give it a hoe."
 	]
 	"quest.39F7C897BEBA622B.title": "The Pylon With the Hoe"
+	"quest.39FC0A908A9F6BF7.quest_desc": [
+		"Cross slimes of the same species until speed, yield and stamina are at 10. The &bbreeding program&r in the tank does that by itself."
+		"Put in enough nutrient gel, on average it takes about 130."
+	]
+	"quest.39FC0A908A9F6BF7.title": "Purebred"
 	"quest.3A590B70915EC45D.quest_desc": [
 		"Volcanic Glass is a rare find in caught bombs, from the stratovolcano on. You need 128 pieces, so build many bowls."
 	]
@@ -1983,6 +2044,11 @@
 		"Mekanism's Chemical Injection Chamber does that with water vapor on the assembly line. You don't have to chisel patterns yourself, the construction site does. Blackstone is made from eight cobblestone around a piece of coal or black dye."
 	]
 	"quest.3FBE97CA2D907C41.title": "Concrete by the Ton"
+	"quest.40241D0D3BBC0337.quest_desc": [
+		"First a gold hen from two chickens and 16 gold ingots, then a pearl hen from two gold hens and 16 ender pearls."
+		"It lays ender pearls for you, slowly but forever."
+	]
+	"quest.40241D0D3BBC0337.title": "Eggs from the End"
 	"quest.40263FF7E6DDDB61.quest_desc": [
 		"Netherite and diamond blocks. The planet now measures 15 blocks, so you should have made room below it."
 		""
@@ -1990,6 +2056,11 @@
 		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.40263FF7E6DDDB61.title": "Core Tier 5"
+	"quest.4053AE5EBCA04C8F.quest_desc": [
+		"For the last cloud heart you need four cloud blocks, two crystal wool, two phantom membranes and a netherite ingot."
+		"96 animals, five times as fast as at the start. Even more? Then build a second anchor."
+	]
+	"quest.4053AE5EBCA04C8F.title": "Sky Pasture"
 	"quest.406B9EC9EB5F551D.quest_desc": [
 		"Lead, silver, nickel, aluminum and lapis lie here. The rift is a little more restless than before."
 	]
@@ -2119,6 +2190,11 @@
 		"The planet grows &b13 blocks above the anchor&r. There has to be room for it."
 	]
 	"quest.451506915460647B.title": "A Core Awakens"
+	"quest.452A7ACBCC04D797.quest_desc": [
+		"Every furnishing gives its favorite animals 50 % more yield. Place it in the menu under &bCloud&r."
+		"Bees and rabbits need a flower bed, squids need a rain pond."
+	]
+	"quest.452A7ACBCC04D797.title": "Home Improvement for Animals"
 	"quest.458857A1133CA21D.quest_desc": [
 		"Sparks and gold. Five branches are enough to run two crossings side by side."
 	]
@@ -2133,6 +2209,11 @@
 		"Wild and gold make emerald, ender and emerald make star. Star fruits ripen slowly, but they contain nether stars."
 	]
 	"quest.45F0ABD61DD4B341.title": "Emerald and Star"
+	"quest.46024386E8C272EB.quest_desc": [
+		"In the menu, one click makes a slime grow. That costs nutrient gel, later also plastic."
+		"Each size handles four times as much as the one before."
+	]
+	"quest.46024386E8C272EB.title": "All Grown Up"
 	"quest.460C4FB0F32C1515.quest_desc": [
 		"Place the &bTap&r on the outside of the crucible wall and the &bCasting Table&r right below it."
 		"Craft Blank Molds at the crafting table and turn one into an &bIngot Mold&r at the &bstonecutter&r. Put it on the table and click the tap."
@@ -2168,6 +2249,18 @@
 		"Bridge pieces connect with their neighbors. The old wooden bridge to the neighboring island has had its day."
 	]
 	"quest.46DCDD7257478279.title": "Across the Abyss"
+	"quest.46EB328FE4C094E9.quest_desc": [
+		"Build the first &bcloud heart&r from four fluff, four iron ingots and white wool and click the anchor with it."
+		"Now twelve animals fit up there, and everything runs one and a half times as fast."
+	]
+	"quest.46EB328FE4C094E9.title": "More Room Up There"
+	"quest.473C87FDEF1B9C89.quest_desc": [
+		"Click the anchor with wheat, hay, seeds, fruit or vegetables. Fed animals give twice as much and have young."
+		"A hopper or pipe on the anchor feeds them by itself. Set how many animals you want in the menu under &bHerd&r."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy cloud has feed&r."
+	]
+	"quest.473C87FDEF1B9C89.title": "Well Fed"
 	"quest.474CFD81283D09E9.quest_desc": [
 		"{image:himmelszucht:textures/bild/zeitriss.png width:192 height:108 align:center}"
 		""
@@ -2527,6 +2620,10 @@
 		"Frost and emerald make tide. Prismarine, salt and sometimes a sponge, all without a sea."
 	]
 	"quest.5295AA7CD1FAB915.title": "The Sea on a Branch"
+	"quest.52C4A2CCA08CE87D.quest_desc": [
+		"Two cows and 16 magma blocks. The anchor collects the lava, take it with a bucket or pipe or put a tank next to it."
+	]
+	"quest.52C4A2CCA08CE87D.title": "Please Do Not Milk"
 	"quest.531BA92981D1E0FF.quest_desc": [
 		"Write a recipe onto a blank pattern, put it in the Pattern Provider, with a Molecular Assembler next to it. Add a crafting storage as the brain."
 		"From now on, one click in the terminal is enough."
@@ -2591,6 +2688,13 @@
 		"Reach the solar system with Leviathan Fishing and Storm Breeding."
 	]
 	"quest.5586C2D080911B4D.title": "Leviathan Fishing + Storm Breeding"
+	"quest.558767D7EE017CEF.quest_desc": [
+		"Two rainbow sheep, 32 gold blocks and a nether star. Rainbow sheep come from crystal sheep and 64 dyes."
+		"With it, all animals on the cloud give 50 % more, and very rarely it drops a &bGolden Fleece&r."
+		""
+		"&6Only turns green after:&r “Sky Pasture” and “The Nether Star” (Chapter 4: The Black Hole)."
+	]
+	"quest.558767D7EE017CEF.title": "The Golden Ram"
 	"quest.55A8ADD768099B91.quest_desc": [
 		"With &bRefine: on&r the two keep breeding by themselves until they reach quality 10. Pipes may bring the food."
 	]
@@ -2678,6 +2782,12 @@
 		"If 36 patterns are not enough, here is the next size."
 	]
 	"quest.588E987A88D2106D.title": "Even More Patterns"
+	"quest.58A20AB996AE9F3D.quest_desc": [
+		"Three glass panes make three &bpetri dishes&r. That is all it takes to open a lab."
+		""
+		"&6Only turns green after:&r “Clear View” (Chapter 1: Alone in the Void)."
+	]
+	"quest.58A20AB996AE9F3D.title": "Please Do Not Stir"
 	"quest.59187B16E9B5E36B.quest_desc": [
 		"Throw a redstone block, fluix and glowstone dust into water together. Then charge the crystal in the charger."
 	]
@@ -2828,6 +2938,12 @@
 		"&6Only turns green after:&r “One Size Bigger” and “What the Depths Hold” (Chapter 3: The Little City)."
 	]
 	"quest.5EF1746D94D00359.title": "Deep Water"
+	"quest.5F19B33B63538EAF.quest_desc": [
+		"Put three jars in a row: tree slime, mixer slime, press slime. The mixer slime also gets a neighboring jar with a water slime."
+		"The tree slime gets a chest with logs, the mixer slime one with coal, and an empty one stands next to the press slime."
+		"Click &bRaw Rubber&r at the mixer slime so it does not start anything else."
+	]
+	"quest.5F19B33B63538EAF.title": "Plastic from Trees"
 	"quest.5F1BA00F4934F38B.quest_desc": [
 		"Each one solves a third of the time knots for you, three solve them all. The recipe contains a relic of the Green Age."
 	]
@@ -2845,6 +2961,11 @@
 		"The same thing for fluids. With the Ender Pouch you carry your chest in your pocket."
 	]
 	"quest.5F8CD73375618FDD.title": "Lava From Afar"
+	"quest.5FEBEB6A453AD88D.quest_desc": [
+		"Two sheep on the cloud and 16 feathers in your inventory, then breed the cloud sheep in the &bAnimals&r tab. You keep the parents."
+		"It gives &bcloud fluff&r, and everything else is built from that."
+	]
+	"quest.5FEBEB6A453AD88D.title": "As Soft as It Gets"
 	"quest.5FF23C6E496BEA7F.quest_desc": [
 		"The nether star goes into the last Resonance Core. After that twelve sound spheres circle around it, one for every tone."
 		""
@@ -2923,6 +3044,10 @@
 		"All 24 chords. Your song then sounds almost twice as strong, even if you only play eight of them."
 	]
 	"quest.62DEB2F1F105B1A7.title": "The Whole Book of Chords"
+	"quest.62E97D69919FD1ED.quest_desc": [
+		"The &btree slime&r from a log sample makes latex from logs. Later that becomes plastic."
+	]
+	"quest.62E97D69919FD1ED.title": "White Gold"
 	"quest.62F544F1C308989D.quest_desc": [
 		"{image:himmelszucht:textures/bild/baum.png width:192 height:108 align:center}"
 		""
@@ -3053,6 +3178,11 @@
 		"Macaw's roofs, windows, doors and fences come in every wood. They connect by themselves."
 	]
 	"quest.686E9EC5DAE407FB.title": "A Roof Over Your Head"
+	"quest.68756E34113C4D21.quest_desc": [
+		"Build a &bslime jar&r from glass, smooth stone and an iron ingot, put it down and click it with the sample."
+		"After 15 seconds a slime hatches. Put a chest next to the jar, it takes what it needs from there."
+	]
+	"quest.68756E34113C4D21.title": "It's Alive!"
 	"quest.688AD095E53C308F.quest_desc": [
 		"Four inscribers in one block. Your processors will thank you."
 	]
@@ -3089,6 +3219,10 @@
 		"The last laser. With netherite, emeralds and diamonds it peels the planet faster than you can watch."
 	]
 	"quest.69326B9353295D3F.title": "Mining Laser Mk4"
+	"quest.697B9FDEBE00B0FF.quest_desc": [
+		"Two cloud sheep and 16 amethyst shards. The crystal sheep gives amethyst and &bcrystal wool&r, which you need for the big clouds."
+	]
+	"quest.697B9FDEBE00B0FF.title": "Wool That Glows"
 	"quest.6999EBA92158CAAB.quest_desc": [
 		"Place the Vent Core at the edge of your island. The volcano grows &bin the direction you are facing when you place it&r."
 		"It eats cobblestone. You have more than enough of that."
@@ -3178,6 +3312,11 @@
 		"It sends every ingredient to the right side of the machine. That saves you half of your pipes."
 	]
 	"quest.6B79DE8A9287398D.title": "The Smarter Provider"
+	"quest.6B8B4F719E65C79B.quest_desc": [
+		"If the parents match, there is a 35 % chance of a new species. Stone and tree make the &bpress slime&r, water and tree the &bmixer slime&r."
+		"JEI shows you all pairs when you click a slime."
+	]
+	"quest.6B8B4F719E65C79B.title": "That Is New"
 	"quest.6BD1C8998082A53F.quest_desc": [
 		"Put the small talisman in the middle, add four diamonds and four gold ingots. The new one repairs four times as fast."
 	]
@@ -3309,6 +3448,10 @@
 		"With the second Containment Ring the hole may grow to 1,500 mass. It becomes seven times as fast and holds two shadows."
 	]
 	"quest.6FC8785C5E9EAF0D.title": "A Ring Holds It Tight"
+	"quest.700DC58E51513C55.quest_desc": [
+		"All 25 species have been on your cloud. The &bAnimals&r tab shows what you are still missing."
+	]
+	"quest.700DC58E51513C55.title": "The Animal Book Is Full"
 	"quest.707C86A9601AE4B1.quest_desc": [
 		"The finest thing from every corner of your island now circles your heart."
 	]
@@ -3330,6 +3473,10 @@
 		"When you order something, AE2 now also shows you a tree with all the steps in between."
 	]
 	"quest.7161682DB51382A5.title": "Never Empty Again"
+	"quest.716635102E1FC099.quest_desc": [
+		"Click water, a log, stone, dirt or lava with the dish. The block stays, you get a sample."
+	]
+	"quest.716635102E1FC099.title": "Pure Science"
 	"quest.71AF6702D2A4332D.quest_desc": [
 		"{image:himmelszucht:textures/bild/loch.png width:192 height:108 align:center}"
 		""
@@ -3361,6 +3508,10 @@
 		"&6This also unlocks:&r “Power in Abundance” (Chapter 3: The Little City)."
 	]
 	"quest.7239E19CBF14F781.title": "The Choir"
+	"quest.728D00968A633D71.quest_desc": [
+		"The next cloud heart needs four cloud blocks, four gold ingots and a diamond. Four fluff make one cloud block."
+	]
+	"quest.728D00968A633D71.title": "Cumulus"
 	"quest.729748C3547A14F5.quest_desc": [
 		"Counters, wall cabinets and a sink. Terracotta is made from clay in the furnace."
 	]
@@ -3370,6 +3521,10 @@
 		"Every extra tick costs power, so keep an eye on your storage."
 	]
 	"quest.72C27DFE1AA7EBC5.title": "The Time Lens"
+	"quest.737C31E7CB362421.quest_desc": [
+		"The bounce pad throws you into the air and catches every fall. Right-click sets the height, while sneaking it stays calm."
+	]
+	"quest.737C31E7CB362421.title": "Boing!"
 	"quest.73AAFE1C4FD26643.quest_desc": [
 		"25% more pressure and therefore power. Eight fit into the Vent Core."
 	]
@@ -3379,6 +3534,10 @@
 		"Then click &bRemember&r. The ingredients may still be missing."
 	]
 	"quest.73AD871A7CF04ED5.title": "Quick Learner"
+	"quest.73C5B8731AF1D227.quest_desc": [
+		"Four feathers, four fluff and a gold ingot. If you fall into the void with it in your inventory, it brings you back to solid ground once."
+	]
+	"quest.73C5B8731AF1D227.title": "Didn't Fall After All"
 	"quest.73DFD4D50DF2938B.quest_desc": [
 		"Osmium is available from the second resource tier. Mekanism needs it everywhere."
 		""
@@ -3455,6 +3614,10 @@
 		"Electric Ray and Thrifty Seahorse of quality 5. As long as it swims in the tank, you can fly freely nearby."
 	]
 	"quest.7786B036D37DA0A7.title": "Fly like a Manta"
+	"quest.779BFBA44DA35793.quest_desc": [
+		"All seven pieces stand on the cloud at once. It needs the last upgrade for that."
+	]
+	"quest.779BFBA44DA35793.title": "Everything in Its Place"
 	"quest.77ACA06E669385A9.quest_desc": [
 		"Put the backpack in the middle of the recipe when upgrading. Its contents stay inside."
 	]
@@ -3484,6 +3647,10 @@
 		"Use an Entro Seed on a Fluix Block. Entro Crystals then grow on the block, and you can harvest them."
 	]
 	"quest.78D186789554DE9B.title": "Entro"
+	"quest.796E0B78CB6F5D7F.quest_desc": [
+		"Put two jars with matching slimes side by side. They pass everything on by themselves, without any pipes."
+	]
+	"quest.796E0B78CB6F5D7F.title": "From Jar to Jar"
 	"quest.79820BDC9C75CD4F.quest_desc": [
 		"There is no beach up here. Like everything else, sand comes from your resource path."
 		"Gravel you can also make from cobblestone."
@@ -3724,6 +3891,7 @@
 	"task.32BB6E3A90C11855.title": "Got it"
 	"task.32CB95B52F5FF0B3.title": "Started the sky anew"
 	"task.34B1C589B34B0347.title": "An hourglass makes time run faster"
+	"task.34C28DCAACF0590D.title": "My cloud has feed"
 	"task.354D5BD742D53189.title": "Six planets orbit my sun"
 	"task.354E8D2A969BA909.title": "Someone lives in my city"
 	"task.360B8757AB6F9C69.title": "The hole eats its own loot"

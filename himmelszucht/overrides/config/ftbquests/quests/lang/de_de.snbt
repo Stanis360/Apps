@@ -71,6 +71,10 @@
 		"Züchte ein Gewitter und fang seine Blitze"
 	]
 	"chapter.47F762D827D4109F.title": "Sturmzucht"
+	"chapter.497D2AF3A0DDD413.chapter_subtitle": [
+		"Wolle, Eier, Leder und Milch rutschen am Seil in deine Kiste, alles freiwillig"
+	]
+	"chapter.497D2AF3A0DDD413.title": "Weide am Himmel"
 	"chapter.4AF769C6A398A19D.chapter_subtitle": [
 		"Applied Energistics mit allen Zusätzen, jederzeit spielbar, sobald du Strom hast"
 	]
@@ -79,6 +83,10 @@
 		"Zerlegen, entzaubern und erneuern, alles freiwillig"
 	]
 	"chapter.4DDD9065098243E5.title": "Die Insel unter der Insel"
+	"chapter.5220AE9B249E2B3D.chapter_subtitle": [
+		"Kleine Arbeiter im Glas pressen, mischen und düngen, alles freiwillig"
+	]
+	"chapter.5220AE9B249E2B3D.title": "Labor voller Schleime"
 	"chapter.5837E29B109F8EA9.chapter_subtitle": [
 		"Albträume fangen, besiegen oder zähmen, alles freiwillig"
 	]
@@ -430,6 +438,11 @@
 		"Ab Größe 4 ist der Baum innen hohl. Eine Wendeltreppe führt hinauf, an jedem Ast wartet ein Balkon."
 	]
 	"quest.0A8DE16E9BCDCAA9.title": "Der Stamm geht auf"
+	"quest.0AAFB37E4AEB5F7D.quest_desc": [
+		"Bau ein &bZuchtbecken&r, setz zwei Schleime und etwas Nährgel hinein und drück auf &bKreuzen&r. Die Eltern behältst du."
+		"Ein Zucker und ein Knochenmehl ergeben zwei Nährgel. Mit leerer Hand schleichen und klicken holt einen Schleim aus dem Glas."
+	]
+	"quest.0AAFB37E4AEB5F7D.title": "Nachwuchs im Becken"
 	"quest.0AB5DAD755C8E2BF.quest_desc": [
 		"{image:himmelszucht:textures/bild/klang.png width:192 height:108 align:center}"
 		""
@@ -480,6 +493,11 @@
 		"Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht."
 	]
 	"quest.0B4826037E06DF83.title": "Für schlechte Zeiten"
+	"quest.0B6062F26746E145.quest_desc": [
+		"Rechtsklick auf den Anker, dann im &bTierbuch&r eine Art wählen und zwei Tiere anlocken. Schafe kosten 12 Weizen, Hühner 16 Weizenkörner."
+		"Das klappt auch, wenn auf deiner Insel kein einziges Tier lebt. Wolle und Eier rutschen am Seil in die Kiste."
+	]
+	"quest.0B6062F26746E145.title": "Kommt rauf!"
 	"quest.0B71E3B0FF482457.quest_desc": [
 		"Himmelskristalle gibt es nur auf Himmelsinseln."
 	]
@@ -519,6 +537,10 @@
 		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.0CB595F22C43D063.title": "Einfach ein Rohr"
+	"quest.0D079AD8C6FB3BB3.quest_desc": [
+		"Rechtsklick auf ein Tier packt es in ein Wölkchen. Klick damit auf den Anker, und es zieht um."
+	]
+	"quest.0D079AD8C6FB3BB3.title": "Eingefangen"
 	"quest.0D58F879B8A442E9.quest_desc": [
 		"An der Steinsäge wird aus &beinem&r Bruchstein &bein&r Kies. An der Werkbank verlierst du die Hälfte."
 	]
@@ -713,6 +735,13 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.13A3AF1E3CCA6837.title": "So liest du dieses Buch"
+	"quest.146F6DAE739C2AE5.quest_desc": [
+		"Bau den &bWolkenanker&r aus einem Faden oben, Wolle, Faden und Wolle in der Mitte und drei Stämmen unten."
+		"Stell ihn auf eine Kiste. Zehn Blöcke darüber erscheint eine kleine Wolke, die am Seil hängt. Strom braucht sie nicht."
+		""
+		"&6Wird erst grün nach:&r „Durchblick“ (Kapitel 1: Allein im Nichts)."
+	]
+	"quest.146F6DAE739C2AE5.title": "Eine Wolke am Seil"
 	"quest.14B708061EBE6131.quest_desc": [
 		"Es passiert jedem. 40 % der Beute bleiben dir, und nach 45 Sekunden geht es weiter. Deine Insel bleibt heil."
 	]
@@ -984,6 +1013,10 @@
 		"Unter dir die Insel, über dir nur noch Sterne. Von hier oben sehen sie nah aus, fast wie etwas, das man selbst anzünden könnte."
 	]
 	"quest.1CF3BD28C312E333.title": "Bis zur Krone"
+	"quest.1D1D00FDA7C5FD6D.quest_desc": [
+		"Kunststoff und Leuchtgel gibt es in allen 16 Farben. Das Gel macht Licht."
+	]
+	"quest.1D1D00FDA7C5FD6D.title": "Bunt gemischt"
 	"quest.1D282F10C63CE561.quest_desc": [
 		"Mehr Reichweite, mehr Maschinen und achtmal so schnell. Leg den Rahmen in den Kern."
 	]
@@ -1014,6 +1047,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bAusprobiert&r."
 	]
 	"quest.1DD3D485C5EDF561.title": "Dampf oder Knall"
+	"quest.1DE5D6F655A98977.quest_desc": [
+		"Der &bKönigsschleim&r entsteht aus Brauschleim und Bergschleim. Er kann jede Arbeit der anderen, viermal so schnell, aber nur auf Auftrag."
+		"Brau kommt aus Misch und Glut, Berg aus Frost und Glut, Frost aus Wasser und Stein."
+	]
+	"quest.1DE5D6F655A98977.title": "Lang lebe der König"
 	"quest.1DE8DE963228A9FB.quest_desc": [
 		"Setz Blasebälge außen an die Tiegelwand. Jeder macht den Tiegel 50 % schneller, und bis zu acht zählen."
 	]
@@ -1255,6 +1293,11 @@
 		"Schmelzglas ersetzt jeden Stein der Wand, und du siehst das Metall dahinter leuchten."
 	]
 	"quest.2698B68A4D268889.title": "Mit Aussicht"
+	"quest.26A2030EB763C245.quest_desc": [
+		"Der &bWiesenschleim&r aus einer Erdprobe macht Dünger aus allem, was in den Komposter darf."
+		"Dünger wirkt wie Knochenmehl, aber auf 3 mal 3 Blöcke zugleich."
+	]
+	"quest.26A2030EB763C245.title": "Stinkt, hilft aber"
 	"quest.26C55DD1EBF52ACF.quest_desc": [
 		"Am Amboss kommen Bücher auf Werkzeuge. Erfahrung in Flaschen bringt auch das Schwarze Loch."
 	]
@@ -1702,10 +1745,19 @@
 		"Neun davon brauchst du später für die Sternenlegierung, also lass das Muster im ME-System laufen."
 	]
 	"quest.346DFA2D79BFB875.title": "Quantenlegierung"
+	"quest.347820DD2D882CBF.quest_desc": [
+		"Ein gigantischer Schleim schafft 256 Stück auf einmal. Der letzte Schritt kostet 64 Nährgel und 64 Plastik."
+	]
+	"quest.347820DD2D882CBF.title": "Passt gerade noch"
 	"quest.34C79FFE787866EB.quest_desc": [
 		"15 % mehr, und das wird mit dem Verstärker malgenommen. Beides zusammen lohnt sich also am meisten."
 	]
 	"quest.34C79FFE787866EB.title": "Echo"
+	"quest.3573085E14E89C63.quest_desc": [
+		"Kreuz einen Wasserschleim mit einem Wiesenschleim. Der &bGärtnerschleim&r düngt alle Pflanzen drei Blöcke weit um sein Glas."
+		"Stell ein Glas mit einem Wiesenschleim daneben, dann bekommt er den Dünger von selbst."
+	]
+	"quest.3573085E14E89C63.title": "Grüner Daumen, ohne Daumen"
 	"quest.357B8CB2AE92E8ED.quest_desc": [
 		"28.000 Blöcke, zwölf Äste. Von der Krone aus siehst du alles, was du gebaut hast."
 	]
@@ -1783,6 +1835,10 @@
 		"Mit einer Steuerung im Netz lädt sich dein Werkzeug auf, egal wo du bist."
 	]
 	"quest.37F14005B90A59C5.title": "Strom in der Tasche"
+	"quest.3828B75C7CD394A9.quest_desc": [
+		"Vier Wolkenblöcke, zwei Kristallwolle, zwei Diamanten und eine Enderperle. Danach leben 48 Tiere auf der Wolke."
+	]
+	"quest.3828B75C7CD394A9.title": "Wolkenbank"
 	"quest.385CCDFF227B9BFB.quest_desc": [
 		"{image:himmelszucht:textures/bild/webstuhl.png width:192 height:108 align:center}"
 		""
@@ -1846,6 +1902,11 @@
 		"Er erntet die Felder um sich herum und legt alles in die Kiste über ihm. Gib ihm eine Hacke mit."
 	]
 	"quest.39F7C897BEBA622B.title": "Der Pylon mit der Hacke"
+	"quest.39FC0A908A9F6BF7.quest_desc": [
+		"Kreuz Schleime der gleichen Art, bis Tempo, Ertrag und Ausdauer auf 10 stehen. Das &bZuchtprogramm&r im Becken macht das von allein."
+		"Leg genug Nährgel hinein, im Schnitt sind es gut 130."
+	]
+	"quest.39FC0A908A9F6BF7.title": "Reinrassig"
 	"quest.3A590B70915EC45D.quest_desc": [
 		"Vulkanglas steckt selten in gefangenen Bomben, ab dem Schichtvulkan. Du brauchst 128 Stück, also bau viele Kelche."
 	]
@@ -1983,6 +2044,11 @@
 		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus acht Bruchstein um eine Kohle oder schwarzen Farbstoff."
 	]
 	"quest.3FBE97CA2D907C41.title": "Beton in Massen"
+	"quest.40241D0D3BBC0337.quest_desc": [
+		"Erst ein Goldhuhn aus zwei Hühnern und 16 Goldbarren, dann aus zwei Goldhühnern und 16 Enderperlen ein Perlhuhn."
+		"Es legt dir Enderperlen, langsam, aber für immer."
+	]
+	"quest.40241D0D3BBC0337.title": "Eier aus dem Ende"
 	"quest.40263FF7E6DDDB61.quest_desc": [
 		"Netherit und Diamantblöcke. Der Planet misst jetzt 15 Blöcke, darunter solltest du Platz gemacht haben."
 		""
@@ -1990,6 +2056,11 @@
 		"&6Danach geht es weiter mit:&r „Die letzte Rohstoff-Stufe“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.40263FF7E6DDDB61.title": "Kernstufe 5"
+	"quest.4053AE5EBCA04C8F.quest_desc": [
+		"Für das letzte Wolkenherz brauchst du vier Wolkenblöcke, zwei Kristallwolle, zwei Phantomhäute und einen Netheritbarren."
+		"96 Tiere, fünfmal so schnell wie am Anfang. Noch mehr? Dann bau einen zweiten Anker."
+	]
+	"quest.4053AE5EBCA04C8F.title": "Himmelsweide"
 	"quest.406B9EC9EB5F551D.quest_desc": [
 		"Hier liegen Blei, Silber, Nickel, Aluminium und Lapis. Der Riss ist etwas unruhiger als vorher."
 	]
@@ -2119,6 +2190,11 @@
 		"Der Planet wächst &b13 Blöcke über dem Anker&r. Dort muss Platz sein."
 	]
 	"quest.451506915460647B.title": "Ein Kern erwacht"
+	"quest.452A7ACBCC04D797.quest_desc": [
+		"Jede Einrichtung gibt ihren Lieblingstieren 50 % mehr Ertrag. Stell sie im Menü unter &bWolke&r auf."
+		"Für Bienen und Kaninchen muss ein Blumenbeet stehen, für Tintenfische ein Regenteich."
+	]
+	"quest.452A7ACBCC04D797.title": "Schöner wohnen für Tiere"
 	"quest.458857A1133CA21D.quest_desc": [
 		"Funken und Gold. Fünf Äste reichen, um zwei Kreuzungen nebeneinander laufen zu lassen."
 	]
@@ -2133,6 +2209,11 @@
 		"Wild und Gold ergeben Smaragd, Ender und Smaragd ergeben Stern. Sternfrüchte reifen langsam, aber in ihnen stecken Nethersterne."
 	]
 	"quest.45F0ABD61DD4B341.title": "Smaragd und Stern"
+	"quest.46024386E8C272EB.quest_desc": [
+		"Im Menü lässt du einen Schleim mit einem Klick wachsen. Das kostet Nährgel, später auch Plastik."
+		"Jede Größe schafft viermal so viel wie die davor."
+	]
+	"quest.46024386E8C272EB.title": "Groß geworden"
 	"quest.460C4FB0F32C1515.quest_desc": [
 		"Setz den &bZapfhahn&r außen an die Tiegelwand und den &bGießtisch&r direkt darunter."
 		"Leere Formen baust du an der Werkbank, die &bBarrenform&r daraus an der &bSteinsäge&r. Leg sie auf den Tisch und klick auf den Hahn."
@@ -2168,6 +2249,18 @@
 		"Brückenteile verbinden sich mit ihren Nachbarn. Die alte Holzbrücke zur Nachbarinsel hat ihre Zeit hinter sich."
 	]
 	"quest.46DCDD7257478279.title": "Über den Abgrund"
+	"quest.46EB328FE4C094E9.quest_desc": [
+		"Bau das erste &bWolkenherz&r aus vier Flaum, vier Eisenbarren und weißer Wolle und klick damit auf den Anker."
+		"Jetzt passen zwölf Tiere hinauf, und alles geht anderthalbmal so schnell."
+	]
+	"quest.46EB328FE4C094E9.title": "Mehr Platz da oben"
+	"quest.473C87FDEF1B9C89.quest_desc": [
+		"Klick mit Weizen, Heu, Samen, Obst oder Gemüse auf den Anker. Satte Tiere liefern doppelt so viel und bekommen Junge."
+		"Ein Trichter oder Rohr am Anker füttert von allein. Wie viele Tiere du willst, stellst du im Menü unter &bHerde&r ein."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Wolke hat Futter&r."
+	]
+	"quest.473C87FDEF1B9C89.title": "Satt und zufrieden"
 	"quest.474CFD81283D09E9.quest_desc": [
 		"{image:himmelszucht:textures/bild/zeitriss.png width:192 height:108 align:center}"
 		""
@@ -2527,6 +2620,10 @@
 		"Frost und Smaragd ergeben Gezeiten. Prismarin, Salz und manchmal ein Schwamm, ganz ohne Meer."
 	]
 	"quest.5295AA7CD1FAB915.title": "Das Meer am Ast"
+	"quest.52C4A2CCA08CE87D.quest_desc": [
+		"Zwei Kühe und 16 Magmablöcke. Die Lava sammelt der Anker, hol sie mit einem Eimer oder Rohr oder stell einen Tank daneben."
+	]
+	"quest.52C4A2CCA08CE87D.title": "Bitte nicht melken"
 	"quest.531BA92981D1E0FF.quest_desc": [
 		"Rezept auf ein leeres Muster schreiben, in den Musterverteiler legen, Montagekammer daneben. Dazu ein Handwerksspeicher als Gehirn."
 		"Ab jetzt reicht ein Klick im Terminal."
@@ -2591,6 +2688,13 @@
 		"Schaff das Sonnensystem mit Leviathan-Angeln und Sturmzucht."
 	]
 	"quest.5586C2D080911B4D.title": "Leviathan-Angeln + Sturmzucht"
+	"quest.558767D7EE017CEF.quest_desc": [
+		"Zwei Regenbogenschafe, 32 Goldblöcke und ein Netherstern. Regenbogenschafe entstehen aus Kristallschafen und 64 Farbstoffen."
+		"Mit ihm liefern alle Tiere der Wolke 50 % mehr, und ganz selten lässt er ein &bGoldenes Vlies&r fallen."
+		""
+		"&6Wird erst grün nach:&r „Himmelsweide“ und „Der Netherstern“ (Kapitel 4: Das Schwarze Loch)."
+	]
+	"quest.558767D7EE017CEF.title": "Der Goldwidder"
 	"quest.55A8ADD768099B91.quest_desc": [
 		"Mit &bVeredeln: an&r züchten die beiden von allein weiter, bis sie Güte 10 haben. Futter dürfen Rohre bringen."
 	]
@@ -2678,6 +2782,12 @@
 		"Wenn 36 Muster nicht reichen, kommt hier die nächste Größe."
 	]
 	"quest.588E987A88D2106D.title": "Noch mehr Muster"
+	"quest.58A20AB996AE9F3D.quest_desc": [
+		"Drei Glasscheiben ergeben drei &bPetrischalen&r. Mehr brauchst du nicht, um ein Labor zu eröffnen."
+		""
+		"&6Wird erst grün nach:&r „Durchblick“ (Kapitel 1: Allein im Nichts)."
+	]
+	"quest.58A20AB996AE9F3D.title": "Bitte nicht umrühren"
 	"quest.59187B16E9B5E36B.quest_desc": [
 		"Wirf Redstoneblock, Fluix und Leuchtsteinstaub zusammen ins Wasser. Den Kristall lädst du im Lader auf."
 	]
@@ -2828,6 +2938,12 @@
 		"&6Wird erst grün nach:&r „Noch eine Nummer größer“ und „Was die Tiefe hergibt“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.5EF1746D94D00359.title": "Tiefes Wasser"
+	"quest.5F19B33B63538EAF.quest_desc": [
+		"Stell drei Gläser in eine Reihe: Baumschleim, Mischschleim, Pressschleim. An den Mischschleim kommt noch ein Glas mit einem Wasserschleim."
+		"Der Baumschleim bekommt eine Kiste mit Stämmen, der Mischschleim eine mit Kohle, und neben dem Pressschleim steht eine leere."
+		"Klick beim Mischschleim auf &bRohgummi&r, damit er nichts anderes anfängt."
+	]
+	"quest.5F19B33B63538EAF.title": "Plastik aus Bäumen"
 	"quest.5F1BA00F4934F38B.quest_desc": [
 		"Jeder löst ein Drittel der Zeitknoten für dich, drei lösen alle. Im Rezept steckt ein Relikt der Grünzeit."
 	]
@@ -2845,6 +2961,11 @@
 		"Das Gleiche für Flüssigkeiten. Mit dem Enderbeutel trägst du deine Truhe in der Tasche."
 	]
 	"quest.5F8CD73375618FDD.title": "Lava aus der Ferne"
+	"quest.5FEBEB6A453AD88D.quest_desc": [
+		"Zwei Schafe auf der Wolke und 16 Federn in deinem Inventar, dann im &bTierbuch&r das Wolkenschaf züchten. Die Eltern bleiben dir."
+		"Es gibt &bWolkenflaum&r, und daraus baust du alles Weitere."
+	]
+	"quest.5FEBEB6A453AD88D.title": "Weicher geht es nicht"
 	"quest.5FF23C6E496BEA7F.quest_desc": [
 		"Der Netherstern gehört ins letzte Klangherz. Danach kreisen zwölf Klangsphären darum, eine für jeden Ton."
 		""
@@ -2923,6 +3044,10 @@
 		"Alle 24 Klänge. Dein Lied klingt damit fast doppelt so stark, auch wenn du nur acht davon spielst."
 	]
 	"quest.62DEB2F1F105B1A7.title": "Das ganze Klangbuch"
+	"quest.62E97D69919FD1ED.quest_desc": [
+		"Der &bBaumschleim&r aus einer Stammprobe macht Latex aus Baumstämmen. Daraus wird später Plastik."
+	]
+	"quest.62E97D69919FD1ED.title": "Weißes Gold"
 	"quest.62F544F1C308989D.quest_desc": [
 		"{image:himmelszucht:textures/bild/baum.png width:192 height:108 align:center}"
 		""
@@ -3053,6 +3178,11 @@
 		"Macaws Dächer, Fenster, Türen und Zäune gibt es aus jedem Holz. Sie verbinden sich von selbst."
 	]
 	"quest.686E9EC5DAE407FB.title": "Ein Dach über dem Kopf"
+	"quest.68756E34113C4D21.quest_desc": [
+		"Bau ein &bSchleimglas&r aus Glas, glattem Stein und einem Eisenbarren, stell es hin und klick es mit der Probe an."
+		"Nach 15 Sekunden schlüpft ein Schleim. Stell eine Kiste neben das Glas, daraus holt er sich, was er braucht."
+	]
+	"quest.68756E34113C4D21.title": "Es lebt!"
 	"quest.688AD095E53C308F.quest_desc": [
 		"Vier Graviermaschinen in einem Block. Deine Prozessoren danken es dir."
 	]
@@ -3089,6 +3219,10 @@
 		"Der letzte Laser. Mit Netherit, Smaragden und Diamanten schält er den Planeten schneller, als du zusehen kannst."
 	]
 	"quest.69326B9353295D3F.title": "Bohrlaser Mk4"
+	"quest.697B9FDEBE00B0FF.quest_desc": [
+		"Zwei Wolkenschafe und 16 Amethystscherben. Das Kristallschaf gibt Amethyst und &bKristallwolle&r, die du für die großen Wolken brauchst."
+	]
+	"quest.697B9FDEBE00B0FF.title": "Wolle, die leuchtet"
 	"quest.6999EBA92158CAAB.quest_desc": [
 		"Stell den Schlotkern an den Rand deiner Insel. Der Vulkan wächst &bdort, wohin du beim Setzen schaust&r."
 		"Er frisst Bruchstein. Davon hast du mehr als genug."
@@ -3178,6 +3312,11 @@
 		"Er schickt jede Zutat an die richtige Seite der Maschine. Damit entfällt die Hälfte deiner Rohre."
 	]
 	"quest.6B79DE8A9287398D.title": "Der klügere Versorger"
+	"quest.6B8B4F719E65C79B.quest_desc": [
+		"Passen die Eltern zusammen, entsteht mit 35 % Chance eine neue Art. Stein und Baum ergeben den &bPressschleim&r, Wasser und Baum den &bMischschleim&r."
+		"Alle Paare zeigt dir JEI, wenn du auf einen Schleim klickst."
+	]
+	"quest.6B8B4F719E65C79B.title": "Das ist neu"
 	"quest.6BD1C8998082A53F.quest_desc": [
 		"Leg den kleinen Talisman in die Mitte, dazu vier Diamanten und vier Goldbarren. Der neue repariert viermal so schnell."
 	]
@@ -3309,6 +3448,10 @@
 		"Mit dem zweiten Haltering darf das Loch auf 1.500 Masse wachsen. Es wird siebenmal so schnell und hält zwei Schatten."
 	]
 	"quest.6FC8785C5E9EAF0D.title": "Ein Ring hält es fest"
+	"quest.700DC58E51513C55.quest_desc": [
+		"Alle 25 Arten waren auf deiner Wolke. Was dir noch fehlt, steht im &bTierbuch&r."
+	]
+	"quest.700DC58E51513C55.title": "Das Tierbuch ist voll"
 	"quest.707C86A9601AE4B1.quest_desc": [
 		"Um dein Herz kreist jetzt aus jeder Ecke deiner Insel das Schönste."
 	]
@@ -3330,6 +3473,10 @@
 		"Beim Bestellen zeigt dir AE2 jetzt auch einen Baum mit allen Zwischenschritten."
 	]
 	"quest.7161682DB51382A5.title": "Nie wieder leer"
+	"quest.716635102E1FC099.quest_desc": [
+		"Klick mit der Schale auf Wasser, einen Baumstamm, Stein, Erde oder Lava. Der Block bleibt stehen, du bekommst eine Probe."
+	]
+	"quest.716635102E1FC099.title": "Reine Wissenschaft"
 	"quest.71AF6702D2A4332D.quest_desc": [
 		"{image:himmelszucht:textures/bild/loch.png width:192 height:108 align:center}"
 		""
@@ -3361,6 +3508,10 @@
 		"&6Danach geht es weiter mit:&r „Strom im Überfluss“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.7239E19CBF14F781.title": "Der Chor"
+	"quest.728D00968A633D71.quest_desc": [
+		"Das nächste Wolkenherz braucht vier Wolkenblöcke, vier Goldbarren und einen Diamanten. Vier Flaum ergeben einen Wolkenblock."
+	]
+	"quest.728D00968A633D71.title": "Haufenwolke"
 	"quest.729748C3547A14F5.quest_desc": [
 		"Unterschränke, Hängeschränke und eine Spüle. Terrakotta entsteht aus Ton im Ofen."
 	]
@@ -3370,6 +3521,10 @@
 		"Jeder zusätzliche Tick kostet Strom, behalte also deinen Speicher im Blick."
 	]
 	"quest.72C27DFE1AA7EBC5.title": "Die Zeitlinse"
+	"quest.737C31E7CB362421.quest_desc": [
+		"Das Sprungkissen wirft dich in die Luft und fängt jeden Sturz auf. Rechtsklick stellt die Höhe ein, beim Schleichen bleibt es ruhig."
+	]
+	"quest.737C31E7CB362421.title": "Boing!"
 	"quest.73AAFE1C4FD26643.quest_desc": [
 		"25 % mehr Druck und damit Strom. Acht passen in den Schlotkern."
 	]
@@ -3379,6 +3534,10 @@
 		"Klick dann auf &bRezept merken&r. Die Zutaten dürfen dabei noch fehlen."
 	]
 	"quest.73AD871A7CF04ED5.title": "Gelehrig"
+	"quest.73C5B8731AF1D227.quest_desc": [
+		"Vier Federn, vier Flaum und ein Goldbarren. Fällst du damit im Inventar in die Leere, bringt sie dich einmal zurück auf festen Boden."
+	]
+	"quest.73C5B8731AF1D227.title": "Doch nicht gefallen"
 	"quest.73DFD4D50DF2938B.quest_desc": [
 		"Osmium gibt es ab der zweiten Rohstoff-Stufe. Mekanism braucht es überall."
 		""
@@ -3455,6 +3614,10 @@
 		"Zitterrochen und Sparseepferd mit Güte 5. Solange er im Becken schwimmt, kannst du in der Nähe frei fliegen."
 	]
 	"quest.7786B036D37DA0A7.title": "Fliegen wie ein Manta"
+	"quest.779BFBA44DA35793.quest_desc": [
+		"Alle sieben Stücke stehen zugleich auf der Wolke. Dafür braucht sie die letzte Ausbaustufe."
+	]
+	"quest.779BFBA44DA35793.title": "Alles an seinem Platz"
 	"quest.77ACA06E669385A9.quest_desc": [
 		"Lege den Rucksack beim Aufwerten mitten ins Rezept. Der Inhalt bleibt drin."
 	]
@@ -3484,6 +3647,10 @@
 		"Setz einen Entro-Samen auf einen Fluixblock. Auf dem Block wachsen dann Entro-Kristalle, die du abbauen kannst."
 	]
 	"quest.78D186789554DE9B.title": "Entro"
+	"quest.796E0B78CB6F5D7F.quest_desc": [
+		"Stell zwei Gläser nebeneinander, deren Schleime zusammenpassen. Sie reichen sich alles von selbst weiter, ganz ohne Rohre."
+	]
+	"quest.796E0B78CB6F5D7F.title": "Von Glas zu Glas"
 	"quest.79820BDC9C75CD4F.quest_desc": [
 		"Strand gibt es hier oben keinen. Sand kommt wie alles andere von deinem Rohstoff-Weg."
 		"Kies machst du auch aus Bruchstein."
@@ -3724,6 +3891,7 @@
 	"task.32BB6E3A90C11855.title": "Verstanden"
 	"task.32CB95B52F5FF0B3.title": "Den Himmel neu begonnen"
 	"task.34B1C589B34B0347.title": "Eine Sanduhr dreht die Zeit schneller"
+	"task.34C28DCAACF0590D.title": "Meine Wolke hat Futter"
 	"task.354D5BD742D53189.title": "Sechs Planeten kreisen um meine Sonne"
 	"task.354E8D2A969BA909.title": "In meiner Stadt wohnt jemand"
 	"task.360B8757AB6F9C69.title": "Das Loch frisst eigene Beute"

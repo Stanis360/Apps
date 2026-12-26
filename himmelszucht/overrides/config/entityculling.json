@@ -50,7 +50,10 @@
     "sternengiesserei:tap",
     "sternengiesserei:channel",
     "sternengiesserei:caster",
-    "sternengiesserei:casting_wheel"
+    "sternengiesserei:casting_wheel",
+    "wolkenweide:cloud_anchor",
+    "schleimlabor:slime_jar",
+    "schleimlabor:breeding_tank"
   ],
   "entityWhitelist": [
     "botania:mana_burst",

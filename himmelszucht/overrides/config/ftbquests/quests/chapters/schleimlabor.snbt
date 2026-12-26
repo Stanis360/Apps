@@ -1,0 +1,622 @@
+{
+	autofocus_id: "58A20AB996AE9F3D"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "schleimlabor"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "schleimlabor:slime_jar"
+	}
+	id: "5220AE9B249E2B3D"
+	order_index: 20
+	quest_links: [ ]
+	quests: [
+		{
+			id: "58A20AB996AE9F3D"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:root"
+					criterion: ""
+					id: "59E095186606DB47"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "33642A0593425197"
+					item: {
+						count: 1
+						id: "minecraft:glass_pane"
+					}
+					type: "item"
+					count: 6
+				}
+				{
+					id: "42AD4087D3643251"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"3403D37ECB57ADD9"
+			]
+			icon: {
+				id: "schleimlabor:petri_dish"
+			}
+		}
+		{
+			id: "716635102E1FC099"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:sample"
+					criterion: ""
+					id: "21B862526EC8A459"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "595E1E9F63150987"
+					item: {
+						count: 1
+						id: "schleimlabor:petri_dish"
+					}
+					type: "item"
+					count: 3
+				}
+				{
+					id: "53C2244CAF9BAEFB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"58A20AB996AE9F3D"
+			]
+			icon: {
+				id: "schleimlabor:sample_water"
+			}
+		}
+		{
+			id: "68756E34113C4D21"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:hatched"
+					criterion: ""
+					id: "2821EDAC185875D3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "71760591B9685DAB"
+					item: {
+						count: 1
+						id: "schleimlabor:nutrient_gel"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0FB3A8A3E2703F87"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"716635102E1FC099"
+			]
+			icon: {
+				id: "schleimlabor:slime_jar"
+			}
+		}
+		{
+			id: "26A2030EB763C245"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:fertilizer"
+					criterion: ""
+					id: "55E04D8B0D9C50A7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5FC39C37D1350A27"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "02A07A202ED98F81"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"716635102E1FC099"
+			]
+			icon: {
+				id: "schleimlabor:fertilizer"
+			}
+			optional: true
+		}
+		{
+			id: "62E97D69919FD1ED"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:latex"
+					criterion: ""
+					id: "36ECD08ABF88E2F5"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "596C509DE33EC61F"
+					item: {
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "3954DE3DAEF09259"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"716635102E1FC099"
+			]
+			icon: {
+				id: "schleimlabor:slime_tree"
+			}
+			optional: true
+		}
+		{
+			id: "0AAFB37E4AEB5F7D"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:child"
+					criterion: ""
+					id: "14FB6A00F4B1439F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6B1D0F54AF2C6D27"
+					item: {
+						count: 1
+						id: "schleimlabor:nutrient_gel"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7DBB2FBDF8B71D3D"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"68756E34113C4D21"
+			]
+			icon: {
+				id: "schleimlabor:breeding_tank"
+			}
+		}
+		{
+			id: "6B8B4F719E65C79B"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:new_species"
+					criterion: ""
+					id: "7B133802E9767A69"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "420DAC2CEDF48E2D"
+					item: {
+						count: 1
+						id: "schleimlabor:nutrient_gel"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "4E879A2C533FE997"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"0AAFB37E4AEB5F7D"
+			]
+			icon: {
+				id: "schleimlabor:slime_press"
+			}
+		}
+		{
+			id: "796E0B78CB6F5D7F"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:passed"
+					criterion: ""
+					id: "1B204E202E4A6225"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "567BF9BD998FF5B5"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6EE787126C0FBA77"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"0AAFB37E4AEB5F7D"
+			]
+			icon: {
+				id: "schleimlabor:slime_mixer"
+			}
+			optional: true
+		}
+		{
+			id: "3573085E14E89C63"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:garden"
+					criterion: ""
+					id: "087C4AD4734C19A5"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7B42219B32DE1C57"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "7CB15E167693E611"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"0AAFB37E4AEB5F7D"
+				"26A2030EB763C245"
+			]
+			icon: {
+				id: "schleimlabor:slime_gardener"
+			}
+			optional: true
+		}
+		{
+			id: "5F19B33B63538EAF"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:plastic"
+					criterion: ""
+					id: "33D215CF46C691AF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "456C1AE58BAF24A3"
+					item: {
+						count: 1
+						id: "schleimlabor:plastic"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7B3A4616ED714F87"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"6B8B4F719E65C79B"
+				"796E0B78CB6F5D7F"
+				"62E97D69919FD1ED"
+			]
+			icon: {
+				id: "schleimlabor:plastic"
+			}
+		}
+		{
+			id: "737C31E7CB362421"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "3A66A53205FC8F99"
+					item: {
+						count: 1
+						id: "schleimlabor:bounce_pad"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0392D509CF19E641"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "53AC02110AA5BEE7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5F19B33B63538EAF"
+			]
+			optional: true
+		}
+		{
+			id: "1D1D00FDA7C5FD6D"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "52A40E3087B0BB0D"
+					item: {
+						count: 1
+						id: "schleimlabor:cyan_plastic_block"
+					}
+					type: "item"
+				}
+				{
+					id: "7A0D7C589AD442DF"
+					item: {
+						count: 1
+						id: "schleimlabor:lime_glow_gel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "043BFCDDAF3BF2A1"
+					item: {
+						count: 1
+						id: "schleimlabor:magenta_glow_gel"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "374EFC1893C2874F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5F19B33B63538EAF"
+			]
+			optional: true
+		}
+		{
+			id: "46024386E8C272EB"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:grown"
+					criterion: ""
+					id: "6F656D5BDF675957"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "18B71B64CD0A9D4D"
+					item: {
+						count: 1
+						id: "schleimlabor:nutrient_gel"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "51862937896BA9EF"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"5F19B33B63538EAF"
+			]
+			icon: {
+				id: "schleimlabor:nutrient_gel"
+			}
+		}
+		{
+			id: "347820DD2D882CBF"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:giant"
+					criterion: ""
+					id: "00443415ABDBF0B3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1D221D124461CAF9"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "4FD2B14D8AC88CCF"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"46024386E8C272EB"
+			]
+			icon: {
+				id: "schleimlabor:slime_saw"
+			}
+		}
+		{
+			id: "39FC0A908A9F6BF7"
+			shape: "diamond"
+			size: 1.25d
+			x: 14.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:pure"
+					criterion: ""
+					id: "6FBEFCD3EA0FF477"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "012FB9A8DE68B287"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "39423513DE95B799"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"46024386E8C272EB"
+			]
+			icon: {
+				id: "schleimlabor:breeding_tank"
+			}
+			optional: true
+		}
+		{
+			id: "1DE5D6F655A98977"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "schleimlabor:king"
+					criterion: ""
+					id: "5220EB39D744B34B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4663A7F2CECE445F"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "1BFBD35975D56DF5"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"347820DD2D882CBF"
+			]
+			icon: {
+				id: "schleimlabor:slime_king"
+			}
+		}
+	]
+}

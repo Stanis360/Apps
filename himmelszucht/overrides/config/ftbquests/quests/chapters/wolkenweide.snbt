@@ -1,0 +1,665 @@
+{
+	autofocus_id: "146F6DAE739C2AE5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "wolkenweide"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "wolkenweide:cloud_anchor"
+	}
+	id: "497D2AF3A0DDD413"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			id: "146F6DAE739C2AE5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:root"
+					criterion: ""
+					id: "48BB10538B12F1A1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4F6C250ABCE926B5"
+					item: {
+						count: 1
+						id: "minecraft:wheat"
+					}
+					type: "item"
+					count: 24
+				}
+				{
+					id: "1035A7253EDA038B"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"3403D37ECB57ADD9"
+			]
+			icon: {
+				id: "wolkenweide:cloud_anchor"
+			}
+		}
+		{
+			id: "0B6062F26746E145"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "4C469AC0A7E9CD95"
+					item: {
+						count: 1
+						id: "minecraft:white_wool"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "0640C71DE35FB843"
+					item: {
+						count: 1
+						id: "minecraft:egg"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "6CBE523C77E70F9B"
+					item: {
+						count: 1
+						id: "minecraft:wheat_seeds"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "4F654CF810028D4F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"146F6DAE739C2AE5"
+			]
+		}
+		{
+			id: "0D079AD8C6FB3BB3"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "2C182B344D8A918B"
+					item: {
+						count: 1
+						id: "wolkenweide:lasso"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2BBB6A024BE9B42D"
+					item: {
+						count: 1
+						id: "minecraft:string"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "372BB9791803203F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"146F6DAE739C2AE5"
+			]
+			optional: true
+		}
+		{
+			id: "473C87FDEF1B9C89"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "34C28DCAACF0590D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "150913CC447CF5D3"
+					item: {
+						count: 1
+						id: "minecraft:hay_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "115177FFBA8B9B15"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"146F6DAE739C2AE5"
+			]
+			icon: {
+				id: "minecraft:hay_block"
+			}
+			optional: true
+		}
+		{
+			id: "5FEBEB6A453AD88D"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:cloud_sheep"
+					criterion: ""
+					id: "7C303354560FF0C3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6FF31112E588F27B"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "064F23C02C621309"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"0B6062F26746E145"
+			]
+			icon: {
+				id: "wolkenweide:cloud_fluff"
+			}
+		}
+		{
+			id: "46EB328FE4C094E9"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:tier_2"
+					criterion: ""
+					id: "35C1885E2E859541"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "7AE57F2669B24993"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5F46BF9B80263C8D"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5FEBEB6A453AD88D"
+			]
+			icon: {
+				id: "wolkenweide:cloud_heart_2"
+			}
+		}
+		{
+			id: "452A7ACBCC04D797"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "0C2F30D31891029B"
+					item: {
+						count: 1
+						id: "wolkenweide:decor_salt"
+					}
+					type: "item"
+				}
+				{
+					id: "088E3AB37673F407"
+					item: {
+						count: 1
+						id: "wolkenweide:decor_flowers"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "77A58A66D47C6D7F"
+					item: {
+						count: 1
+						id: "minecraft:honeycomb"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6D2769D42A99117D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"46EB328FE4C094E9"
+			]
+			optional: true
+		}
+		{
+			id: "779BFBA44DA35793"
+			shape: "diamond"
+			size: 1.25d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:all_decor"
+					criterion: ""
+					id: "10A9B5EE5A5D0A35"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "686E7AA7B355DB83"
+					item: {
+						count: 1
+						id: "minecraft:flowering_azalea"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2B81200842109E4D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"452A7ACBCC04D797"
+				"4053AE5EBCA04C8F"
+			]
+			icon: {
+				id: "wolkenweide:decor_tree"
+			}
+			optional: true
+		}
+		{
+			id: "73C5B8731AF1D227"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7041836B03618C8D"
+					item: {
+						count: 1
+						id: "wolkenweide:rescue_cloud"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "56701B03CF5D733F"
+					item: {
+						count: 1
+						id: "wolkenweide:rescue_cloud"
+					}
+					type: "item"
+				}
+				{
+					id: "3232F156E13EC3B3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5FEBEB6A453AD88D"
+			]
+			optional: true
+		}
+		{
+			id: "728D00968A633D71"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:tier_3"
+					criterion: ""
+					id: "2BD35355E364AC5D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5F6191B5711FB457"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "764FC96A1D8D889F"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"46EB328FE4C094E9"
+			]
+			icon: {
+				id: "wolkenweide:cloud_heart_3"
+			}
+		}
+		{
+			id: "697B9FDEBE00B0FF"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:crystal_sheep"
+					criterion: ""
+					id: "61D163EAA84010D3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "066B36E77A250D81"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6F8BE915B474B7EB"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"728D00968A633D71"
+			]
+			icon: {
+				id: "wolkenweide:crystal_wool"
+			}
+		}
+		{
+			id: "40241D0D3BBC0337"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:pearl_hen"
+					criterion: ""
+					id: "2E455BC108BD45A3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "514371D230FD3CB7"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "494D1B61B8FA2073"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"728D00968A633D71"
+			]
+			icon: {
+				id: "minecraft:ender_pearl"
+			}
+			optional: true
+		}
+		{
+			id: "52C4A2CCA08CE87D"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:lava_cow"
+					criterion: ""
+					id: "64BC1C8963E66309"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "353A7A71C26D59A5"
+					item: {
+						count: 1
+						id: "minecraft:magma_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3EA94BFB4FDB6587"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"728D00968A633D71"
+			]
+			icon: {
+				id: "minecraft:lava_bucket"
+			}
+			optional: true
+		}
+		{
+			id: "3828B75C7CD394A9"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:tier_4"
+					criterion: ""
+					id: "2266089807C53DFB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "26735C40710317A3"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "1CF3C4DC777EAEBB"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"697B9FDEBE00B0FF"
+			]
+			icon: {
+				id: "wolkenweide:cloud_heart_4"
+			}
+		}
+		{
+			id: "4053AE5EBCA04C8F"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:tier_5"
+					criterion: ""
+					id: "1A6E02919227781D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1BD6ABE1CEFF48AF"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "74AEE86372F789FD"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"3828B75C7CD394A9"
+			]
+			icon: {
+				id: "wolkenweide:cloud_heart_5"
+			}
+		}
+		{
+			id: "558767D7EE017CEF"
+			shape: "diamond"
+			size: 1.25d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:golden_ram"
+					criterion: ""
+					id: "1C547B4D8A72CAD7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1B135D9AED24708B"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "298FADF1E6B4BDC9"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"4053AE5EBCA04C8F"
+				"4CE2287965E612AB"
+			]
+			icon: {
+				id: "wolkenweide:golden_fleece"
+			}
+			optional: true
+		}
+		{
+			id: "700DC58E51513C55"
+			shape: "diamond"
+			size: 1.25d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "wolkenweide:all_species"
+					criterion: ""
+					id: "2E27424BEFAD1C09"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "33A9BD409EB083BB"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "687677704D141587"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"4053AE5EBCA04C8F"
+			]
+			icon: {
+				id: "minecraft:book"
+			}
+			optional: true
+		}
+	]
+}

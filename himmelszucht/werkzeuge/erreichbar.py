@@ -168,6 +168,8 @@ EIGENE += [(f"{SG}crucible {SG}tap {SG}casting_table {SG}mold_ingot {zutat}", f"
     comet_gold=f"gold_ingot {SG}star_steel_ingot", nova=f"netherite_ingot {SG}comet_gold_ingot").items()]
 EIGENE += [(f"{SG}{metall}_ingot {SG}mold_{teil}", f"{SG}{metall}_{teil}") for metall in ("ember_copper", "star_steel", "comet_gold", "nova")
            for teil in ("pickaxe", "axe", "shovel", "sword")]
+EIGENE += [("wolkenweide:cloud_anchor feather white_wool", "wolkenweide:cloud_fluff"),
+           ("wolkenweide:cloud_anchor wolkenweide:cloud_fluff amethyst_shard", "wolkenweide:crystal_wool")]  # Tiere auf der Wolke
 # 90_luftschloss.js: Baumaterial, das sonst fehlt
 EIGENE += [("cobblestone coal", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
 EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(
