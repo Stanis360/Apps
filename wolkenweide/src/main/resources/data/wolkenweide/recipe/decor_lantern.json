@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "GLG",
+    "CIC"
+  ],
+  "key": {
+    "C": {
+      "item": "wolkenweide:cloud_fluff"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "L": {
+      "item": "minecraft:lantern"
+    }
+  },
+  "result": {
+    "id": "wolkenweide:decor_lantern",
+    "count": 1
+  }
+}

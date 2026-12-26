@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:crystal_sheep",
+  "display": {
+    "icon": {
+      "id": "minecraft:magenta_wool"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.rainbow_sheep"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.rainbow_sheep.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

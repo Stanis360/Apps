@@ -1,0 +1,21 @@
+{
+  "display": {
+    "icon": {
+      "id": "wolkenweide:cloud_anchor"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.root"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.root.text"
+    },
+    "background": "wolkenweide:textures/block/cloud_block.png",
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

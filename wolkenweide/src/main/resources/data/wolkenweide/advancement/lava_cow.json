@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:first_special",
+  "display": {
+    "icon": {
+      "id": "minecraft:lava_bucket"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.lava_cow"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.lava_cow.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

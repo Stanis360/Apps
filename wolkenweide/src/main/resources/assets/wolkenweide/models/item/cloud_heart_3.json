@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wolkenweide:item/cloud_heart_3"
+  }
+}

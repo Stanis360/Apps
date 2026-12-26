@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:first_special",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:cloud_fluff"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.cloud_sheep"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.cloud_sheep.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
