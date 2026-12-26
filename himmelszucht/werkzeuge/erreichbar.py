@@ -184,7 +184,9 @@ EIGENE += [(f"{LW}nest {LW}heart {LW}liver {LW}gall iron_ingot", f"{LW}living_ir
            (f"{LW}living_iron {LW}ember coal redstone", f"{LW}living_steel"),
            (f"{LW}living_steel {LW}kidney diamond", f"{LW}living_diamond"),
            (f"{LW}marrow {LW}lung {LW}gall bone_meal", f"{LW}chitin"),
-           (f"{LW}living_diamond {LW}acid {LW}chitin netherite_ingot", f"{LW}living_netherite")]
+           (f"{LW}living_diamond {LW}acid {LW}chitin netherite_ingot", f"{LW}living_netherite"),
+           (f"{LW}arms {LW}living_steel {LW}chitin sugar", f"{LW}graft_stride"),
+           (f"{LW}arms {LW}living_steel {LW}chitin slime_ball", f"{LW}graft_jump")]
 # 90_luftschloss.js: Baumaterial, das sonst fehlt
 EIGENE += [("cobblestone coal", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
 EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(

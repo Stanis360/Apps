@@ -115,4 +115,28 @@ def kapitel(Kapitel):
         32 lebender Netherit machen aus der Villa eine &bResidenz&r mit 33 Räumen. Sie braucht nicht mehr Platz als die Villa.
         Räum vorher die Terrassen leer, dort entstehen neue Zimmer.
         """, "haus_netherit", [("minecraft:netherite_ingot", 4), 800], "ziel", "lebendeswerk:nest")
+
+    # --- Der lebende Anzug ------------------------------------------------
+    q("haus_arme", "Eine helfende Hand", 20, -4, ["lebendeswerk:arms"], """
+        Die &bArme&r bauen dir einen Anzug und Module dafür. Du brauchst vier lebende Diamanten, vier Chitinplatten und einen Kolben. Häng sie in einen freien Raum.
+        Jeder Schalter in ihrem Menü ist ein Auftrag für &bein Stück&r, danach geht er von selbst aus. Fertiges landet in der Kiste an der Hintertür.
+        """, "haus_diamant", [("minecraft:piston", 2), 150], "haupt", "lebendeswerk:arms")
+    q("anzug_brust", "Maßgeschneidert", 22, -4, [("fort", "lebendeswerk:living_chestplate")], """
+        Gib bei den Armen die &bLebende Brustplatte&r in Auftrag: ein lebender Netherit, acht lebende Diamanten und 16 Chitinplatten.
+        Der Anzug geht nie kaputt. Er lädt sich auf, solange du ihn &bim Haus&r trägst.
+        """, "haus_arme", [("minecraft:diamond", 8), 250], "haupt", "lebendeswerk:living_chestplate")
+    q("anzug_ganz", "Zweite Haut", 24, -4, [("fort", "lebendeswerk:suit")], """
+        Lass auch Helm, Beinschützer und Stiefel bauen und zieh alle vier Teile zugleich an.
+        """, "anzug_brust", [("minecraft:netherite_ingot", 1), 400], "ziel", "lebendeswerk:living_helmet")
+    q("anzug_module", "Muskeln und Sehnen", 20, -6, ["lebendeswerk:graft_stride", "lebendeswerk:graft_jump"], """
+        &bMuskeln&r machen dich schneller, &bSprungsehnen&r lassen dich höher springen. Die Arme bauen beide.
+        Zieh das passende Anzugteil an, nimm das Modul in die Hand und klick rechts. Die Taste &bK&r zeigt alle Module und schaltet sie an und aus.
+        """, "haus_arme", [("minecraft:slime_ball", 16), 120], symbol="lebendeswerk:graft_stride")
+    q("anzug_panzer", "Dickes Fell", 22, -6, [("fort", "lebendeswerk:graft_shield")], """
+        Das Modul &bPanzer&r fängt Schaden ab und zahlt mit Strom. Es braucht einen lebenden Diamanten, vier Chitinplatten und vier Obsidian.
+        """, "anzug_brust", [("minecraft:obsidian", 16), 200], symbol="lebendeswerk:graft_shield")
+    q("anzug_fluegel", "Flügge", 24, -6, [("fort", "lebendeswerk:graft_flight")], """
+        Mit dem Modul &bFlügel&r in der Brustplatte fliegst du wie im Kreativmodus, solange der Strom reicht.
+        Es kostet vier lebenden Netherit, vier Chitinplatten, 32 Federn und 4000 mB Wasserstoff aus der Lunge.
+        """, "anzug_brust", [("minecraft:firework_rocket", 64), 600], "ziel", "lebendeswerk:graft_flight")
     return k

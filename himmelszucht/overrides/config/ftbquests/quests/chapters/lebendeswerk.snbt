@@ -1178,5 +1178,240 @@
 				id: "lebendeswerk:nest"
 			}
 		}
+		{
+			id: "7DF6815806CE418D"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "40CCE129FC3BAC07"
+					item: {
+						count: 1
+						id: "lebendeswerk:arms"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "632A7E84BE7AF219"
+					item: {
+						count: 1
+						id: "minecraft:piston"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "54BDA1649D31CD77"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"114AE6699FBB5C3D"
+			]
+			icon: {
+				id: "lebendeswerk:arms"
+			}
+		}
+		{
+			id: "7664302CFFCCC4D5"
+			shape: "square"
+			size: 1.25d
+			x: 22.0d
+			y: -4.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:living_chestplate"
+					criterion: ""
+					id: "0AB223A90F2ECA9D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "65095BD1DA2A6163"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0D99549841712ED7"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"7DF6815806CE418D"
+			]
+			icon: {
+				id: "lebendeswerk:living_chestplate"
+			}
+		}
+		{
+			id: "0649A85E8465BB37"
+			shape: "hexagon"
+			size: 2.0d
+			x: 24.0d
+			y: -4.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:suit"
+					criterion: ""
+					id: "6BCB67F55EB20667"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "37E489A90318FFED"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "49DFA081E7C7AB51"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"7664302CFFCCC4D5"
+			]
+			icon: {
+				id: "lebendeswerk:living_helmet"
+			}
+		}
+		{
+			id: "0479204F708BAA45"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: -6.0d
+			tasks: [
+				{
+					id: "2ADB996AF1AAA905"
+					item: {
+						count: 1
+						id: "lebendeswerk:graft_stride"
+					}
+					type: "item"
+				}
+				{
+					id: "659B1C51FEC9F1F7"
+					item: {
+						count: 1
+						id: "lebendeswerk:graft_jump"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "47B9C0E6A6793E5D"
+					item: {
+						count: 1
+						id: "minecraft:slime_ball"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0FD9A5769740FF4B"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"7DF6815806CE418D"
+			]
+			icon: {
+				id: "lebendeswerk:graft_stride"
+			}
+			optional: true
+		}
+		{
+			id: "629A011F39B8D7A3"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: -6.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:graft_shield"
+					criterion: ""
+					id: "7FFBB2652F2EEF05"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "742645933CE5B909"
+					item: {
+						count: 1
+						id: "minecraft:obsidian"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2EF35E2119F7BB3B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"7664302CFFCCC4D5"
+			]
+			icon: {
+				id: "lebendeswerk:graft_shield"
+			}
+			optional: true
+		}
+		{
+			id: "6FB49C8307D72109"
+			shape: "hexagon"
+			size: 2.0d
+			x: 24.0d
+			y: -6.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:graft_flight"
+					criterion: ""
+					id: "39DF9B714034E5A1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1A3FDFCBAB8B9D4B"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "608315F001EC9641"
+					type: "xp"
+					xp: 600
+				}
+			]
+			dependencies: [
+				"7664302CFFCCC4D5"
+			]
+			icon: {
+				id: "lebendeswerk:graft_flight"
+			}
+		}
 	]
 }

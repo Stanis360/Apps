@@ -286,6 +286,11 @@
 		"Then choose the next size in the menu and have the tank built again."
 	]
 	"quest.04754ED655CC16F9.title": "More Room in the Water"
+	"quest.0479204F708BAA45.quest_desc": [
+		"&bMuscles&r make you faster, &bspring tendons&r let you jump higher. The arms build both."
+		"Put on the matching suit piece, hold the module and right-click. The &bK&r key shows all modules and turns them on and off."
+	]
+	"quest.0479204F708BAA45.title": "Muscles and tendons"
 	"quest.04D5C5D2FE2F849D.quest_desc": [
 		"Six colors run together in the heart. Hardly anyone has seen this much."
 	]
@@ -359,6 +364,10 @@
 		"Good for the start: &bFungus&r as food, &bBrood&r for more ants and then &bSmelting&r."
 	]
 	"quest.06467BACB9444535.title": "First Crumbs"
+	"quest.0649A85E8465BB37.quest_desc": [
+		"Have the helmet, leggings and boots built too, and wear all four pieces at once."
+	]
+	"quest.0649A85E8465BB37.title": "Second skin"
 	"quest.064D3FB3B6778B77.quest_desc": [
 		"Click the barrel with fish in your hand, sneak to give the whole stack. Catch fish in the pond with a fishing rod."
 		"At &b40 food&r the kraken grows. Cod and salmon count 4, cooked 5. Rotten flesh only counts 1."
@@ -3276,6 +3285,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.6265C64DCDCEC089.title": "Little Helpers"
+	"quest.629A011F39B8D7A3.quest_desc": [
+		"The &bshell&r module absorbs damage and pays with power. It takes one living diamond, four chitin plates and four obsidian."
+	]
+	"quest.629A011F39B8D7A3.title": "Thick skin"
 	"quest.62A10C540700A33D.quest_desc": [
 		"Place the cornerstone where the front door should be. The house grows away from you. A green frame means there is enough room."
 		"Go inside and click a pedestal with each organ: the &bheart&r in the middle room, &bstomach&r and &bember gland&r right next to it."
@@ -3703,6 +3716,11 @@
 		"Twelve of 24 chords. The Chords book has a hint for each of them, and some are mean."
 	]
 	"quest.6FB2BC7B2215CD3B.title": "Half Full"
+	"quest.6FB49C8307D72109.quest_desc": [
+		"With the &bwings&r module in the chestplate you fly as in creative mode, as long as the power lasts."
+		"It costs four living netherite, four chitin plates, 32 feathers and 4000 mB of hydrogen from the lung."
+	]
+	"quest.6FB49C8307D72109.title": "Fledged"
 	"quest.6FC8785C5E9EAF0D.quest_desc": [
 		"With the second Containment Ring the hole may grow to 1,500 mass. It becomes seven times as fast and holds two shadows."
 	]
@@ -3877,6 +3895,11 @@
 		"&bTime Rift Mine:&r “The Clockwork Frame”. Build the Clockwork Frame."
 	]
 	"quest.7653E210D0CF73F5.title": "The Last Resource Tier"
+	"quest.7664302CFFCCC4D5.quest_desc": [
+		"Order the &bliving chestplate&r from the arms: one living netherite, eight living diamonds and 16 chitin plates."
+		"The suit never breaks. It charges while you wear it &binside the house&r."
+	]
+	"quest.7664302CFFCCC4D5.title": "Tailor-made"
 	"quest.770B4C5DF3DFA6CF.quest_desc": [
 		"With chlorine the kidneys wash more thoroughly. Together with the acid that is &bfive dust from one raw ore&r, and nobody gets more out of it."
 	]
@@ -4101,6 +4124,11 @@
 		"&6Only turns green after:&r “Clear Mirror” and “Tiny Lenses” (Chapter 3: The Little City)."
 	]
 	"quest.7DC52224F509575B.title": "Deep Mirror"
+	"quest.7DF6815806CE418D.quest_desc": [
+		"The &barms&r build you a suit and modules for it. You need four living diamonds, four chitin plates and a piston. Hang them in a free room."
+		"Each switch in their menu is an order for &bone piece&r and turns itself off afterwards. Finished pieces land in the chest by the back door."
+	]
+	"quest.7DF6815806CE418D.title": "A helping hand"
 	"quest.7E2A9054939B07B1.quest_desc": [
 		"Never climb again. Place the laser within 16 blocks of the anchor and a chest right next to it."
 		"It draws its power from the anchor. Coal in the fuel slot is enough for that."

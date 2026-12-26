@@ -50,7 +50,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Riesen im Garten | freiwillig: ein Baumriese pflanzt, erntet und füllt deine Kisten, ohne im Weg zu stehen | 13 |
 | Weide am Himmel | freiwillig: Tiere auf einer Wolke liefern Wolle, Leder, Milch und mehr am Seil in die Kiste | 17 |
 | Labor voller Schleime | freiwillig: Schleime im Glas pressen, mischen, sägen und düngen, ohne Strom und Rohre | 16 |
-| Das Haus, das lebt | freiwillig: ein begehbares Haus mit Organen, das Erz frisst und zur Residenz wächst | 29 |
+| Das Haus, das lebt | freiwillig: ein begehbares Haus mit Organen, das Erz frisst und zur Residenz wächst | 35 |
 | Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
 | Träume hinter Glas | freiwillig: Fische züchten, die der ganzen Insel Boni geben | 17 |
 | Metall unter Sternen | freiwillig: Erz im Tiegel schmelzen, Barren gießen, Legierungen aus Sternenlicht mischen | 27 |
@@ -99,7 +99,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
 - **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
 - **Lebendes Werkzeug** (freiwillig): Aus einem Metall-Ei schlüpft dein Werkzeug für alles. Es frisst Metall, lernt, was du oft tust, geht nie kaputt und treibt Ableger, die abbauen, setzen und klicken. Es ersetzt Just Dire Things.
-- **Das Haus, das lebt** (freiwillig): Ein begehbares Haus, in dem Organe hängen statt Maschinen. Es frisst Erz aus der Kiste neben der Haustür, holt bis zu fünf Barren aus jedem Roherz, macht Stahl, Säure und Gase und wächst von der Hütte zur Residenz. Halte 18 × 14 Blöcke Platz frei, später 27 × 19. Mekanism bleibt vorerst daneben im Pack.
+- **Das Haus, das lebt** (freiwillig): Ein begehbares Haus, in dem Organe hängen statt Maschinen. Es frisst Erz aus der Kiste neben der Haustür, holt bis zu fünf Barren aus jedem Roherz, macht Stahl, Säure und Gase und wächst von der Hütte zur Residenz. Am Ende bauen seine Arme dir einen Anzug, der im Haus lädt und mit Modulen läuft, springt, heilt und fliegt (Taste K). Halte 18 × 14 Blöcke Platz frei, später 27 × 19. Mekanism bleibt vorerst daneben im Pack.
 - **Sternenmetalle**: Mondsilber, Blitzgold und Leerenstahl ersetzen Allthemodium, Vibranium und Unobtainium. Du gießt sie in der Sternengießerei oder findest sie am Ende deines Rohstoff-Wegs. Alte Barren und Blöcke wandeln sich beim Laden der Welt um.
 - **Waldriese** (freiwillig): Ein kleiner Baumriese pflanzt Setzlinge, reißt ganze Bäume aus und trägt Holz und Feldfrüchte in deine Kisten. Er läuft nur auf Waldboden und wächst mit der Ernte.
 - **Schleimlabor** (freiwillig): Mit der Petrischale nimmst du Proben, daraus schlüpfen Schleime. Gekreuzt pressen, mischen, sägen und düngen sie, und Gläser nebeneinander werden zur Fabrik ohne Strom und Rohre.

@@ -286,6 +286,11 @@
 		"Danach wählst du im Menü die nächste Größe und lässt das Becken neu bauen."
 	]
 	"quest.04754ED655CC16F9.title": "Mehr Platz im Wasser"
+	"quest.0479204F708BAA45.quest_desc": [
+		"&bMuskeln&r machen dich schneller, &bSprungsehnen&r lassen dich höher springen. Die Arme bauen beide."
+		"Zieh das passende Anzugteil an, nimm das Modul in die Hand und klick rechts. Die Taste &bK&r zeigt alle Module und schaltet sie an und aus."
+	]
+	"quest.0479204F708BAA45.title": "Muskeln und Sehnen"
 	"quest.04D5C5D2FE2F849D.quest_desc": [
 		"Sechs Farben laufen im Herz zusammen. So viel hat kaum jemand gesehen."
 	]
@@ -359,6 +364,10 @@
 		"Gut für den Anfang sind &bPilze&r als Futter, &bBrut&r für mehr Ameisen und danach &bSchmelzen&r."
 	]
 	"quest.06467BACB9444535.title": "Die ersten Krümel"
+	"quest.0649A85E8465BB37.quest_desc": [
+		"Lass auch Helm, Beinschützer und Stiefel bauen und zieh alle vier Teile zugleich an."
+	]
+	"quest.0649A85E8465BB37.title": "Zweite Haut"
 	"quest.064D3FB3B6778B77.quest_desc": [
 		"Klick mit Fisch in der Hand auf das Fass, beim Schleichen gibst du den ganzen Stapel. Fisch holst du mit einer Angel aus dem Teich."
 		"Ab &b40 Futter&r wächst die Krake. Kabeljau und Lachs zählen 4, gebraten 5. Verrottetes Fleisch zählt nur 1."
@@ -3276,6 +3285,10 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.6265C64DCDCEC089.title": "Kleine Helfer"
+	"quest.629A011F39B8D7A3.quest_desc": [
+		"Das Modul &bPanzer&r fängt Schaden ab und zahlt mit Strom. Es braucht einen lebenden Diamanten, vier Chitinplatten und vier Obsidian."
+	]
+	"quest.629A011F39B8D7A3.title": "Dickes Fell"
 	"quest.62A10C540700A33D.quest_desc": [
 		"Setz den Grundstein dort hin, wo die Haustür sein soll. Das Haus wächst von dir weg. Ein grüner Rahmen heißt, dass der Platz reicht."
 		"Geh hinein und klick mit jedem Organ auf einen Sockel: das &bHerz&r in den mittleren Raum, &bMagen&r und &bGlutdrüse&r direkt daneben."
@@ -3703,6 +3716,11 @@
 		"Zwölf von 24 Klängen. Im Klangbuch steht zu jedem ein Hinweis, manche sind fies."
 	]
 	"quest.6FB2BC7B2215CD3B.title": "Halb voll"
+	"quest.6FB49C8307D72109.quest_desc": [
+		"Mit dem Modul &bFlügel&r in der Brustplatte fliegst du wie im Kreativmodus, solange der Strom reicht."
+		"Es kostet vier lebenden Netherit, vier Chitinplatten, 32 Federn und 4000 mB Wasserstoff aus der Lunge."
+	]
+	"quest.6FB49C8307D72109.title": "Flügge"
 	"quest.6FC8785C5E9EAF0D.quest_desc": [
 		"Mit dem zweiten Haltering darf das Loch auf 1.500 Masse wachsen. Es wird siebenmal so schnell und hält zwei Schatten."
 	]
@@ -3877,6 +3895,11 @@
 		"&bZeitriss-Mine:&r „Der Uhrwerksrahmen“. Bau den Uhrwerksrahmen."
 	]
 	"quest.7653E210D0CF73F5.title": "Die letzte Rohstoff-Stufe"
+	"quest.7664302CFFCCC4D5.quest_desc": [
+		"Gib bei den Armen die &bLebende Brustplatte&r in Auftrag: ein lebender Netherit, acht lebende Diamanten und 16 Chitinplatten."
+		"Der Anzug geht nie kaputt. Er lädt sich auf, solange du ihn &bim Haus&r trägst."
+	]
+	"quest.7664302CFFCCC4D5.title": "Maßgeschneidert"
 	"quest.770B4C5DF3DFA6CF.quest_desc": [
 		"Mit Chlor waschen die Nieren gründlicher. Zusammen mit der Säure sind das &bfünf Staub aus einem Roherz&r, mehr holt niemand heraus."
 	]
@@ -4101,6 +4124,11 @@
 		"&6Wird erst grün nach:&r „Klarer Spiegel“ und „Winzlinsen“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.7DC52224F509575B.title": "Tiefer Spiegel"
+	"quest.7DF6815806CE418D.quest_desc": [
+		"Die &bArme&r bauen dir einen Anzug und Module dafür. Du brauchst vier lebende Diamanten, vier Chitinplatten und einen Kolben. Häng sie in einen freien Raum."
+		"Jeder Schalter in ihrem Menü ist ein Auftrag für &bein Stück&r, danach geht er von selbst aus. Fertiges landet in der Kiste an der Hintertür."
+	]
+	"quest.7DF6815806CE418D.title": "Eine helfende Hand"
 	"quest.7E2A9054939B07B1.quest_desc": [
 		"Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben."
 		"Den Strom holt er sich aus dem Anker. Dafür genügt Kohle im Brennstoffplatz."
