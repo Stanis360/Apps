@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:stage_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_block"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.stage_3"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.stage_3.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

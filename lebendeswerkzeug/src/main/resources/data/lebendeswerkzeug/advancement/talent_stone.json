@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:learned",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.talent_stone"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.talent_stone.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

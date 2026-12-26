@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/star_steel",
+      "required": false
+    },
+    "minecraft:diamond"
+  ]
+}

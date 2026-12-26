@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:learned",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.talent_harvest"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.talent_harvest.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

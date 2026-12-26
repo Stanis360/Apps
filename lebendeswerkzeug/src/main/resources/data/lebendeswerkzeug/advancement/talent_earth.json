@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:learned",
+  "display": {
+    "icon": {
+      "id": "minecraft:dirt"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.talent_earth"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.talent_earth.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

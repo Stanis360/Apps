@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:hatched",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.fed"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.fed.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
