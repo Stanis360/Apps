@@ -1,5 +1,6 @@
 package io.github.stanis360.lagerkrake;
 
+import io.github.stanis360.lagerkrake.block.KrakenBlock;
 import io.github.stanis360.lagerkrake.block.Krakens;
 import io.github.stanis360.lagerkrake.net.ArmPacket;
 import io.github.stanis360.lagerkrake.net.AnswerPacket;
@@ -37,6 +38,7 @@ public final class Lagerkrake {
                 .playToClient(AnswerPacket.TYPE, AnswerPacket.CODEC, AnswerPacket::handle)
                 .playToClient(ArmPacket.TYPE, ArmPacket.CODEC, ArmPacket::handle));
         NeoForge.EVENT_BUS.addListener((LevelEvent.Unload event) -> Krakens.forget(event.getLevel()));
+        NeoForge.EVENT_BUS.addListener(KrakenBlock::allowSneaking);
     }
 
     public static ResourceLocation id(String path) {

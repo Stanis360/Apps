@@ -26,6 +26,8 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.util.TriState;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jetbrains.annotations.Nullable;
 
 /** Das Fass, in dem die Krake sitzt. */
@@ -61,6 +63,15 @@ public final class KrakenBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         return level.isClientSide ? null : createTickerHelper(type, KrakenContent.KRAKEN_ENTITY.get(), (l, p, s, kraken) -> kraken.serverTick());
+    }
+
+    /** Beim Schleichen mit etwas in der Hand fragt Minecraft den Block nicht. Futter und Farbe soll er trotzdem bekommen. */
+    public static void allowSneaking(PlayerInteractEvent.RightClickBlock event) {
+        ItemStack stack = event.getItemStack();
+        if (event.getLevel().getBlockState(event.getPos()).getBlock() instanceof KrakenBlock
+                && (KrakenContent.food(stack) > 0 || stack.getItem() instanceof DyeItem)) {
+            event.setUseBlock(TriState.TRUE);
+        }
     }
 
     @Override

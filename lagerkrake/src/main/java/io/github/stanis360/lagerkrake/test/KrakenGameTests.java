@@ -7,18 +7,20 @@ import io.github.stanis360.lagerkrake.block.KrakenBlockEntity;
 import io.github.stanis360.lagerkrake.craft.Known;
 import io.github.stanis360.lagerkrake.logic.KrakenMath;
 import io.github.stanis360.lagerkrake.menu.KrakenMenu;
-import io.github.stanis360.lagerkrake.net.KrakenAction;
 import io.github.stanis360.lagerkrake.net.KrakenAction.Op;
+import io.github.stanis360.lagerkrake.net.KrakenAction;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.Item;
@@ -28,6 +30,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -155,6 +158,30 @@ public final class KrakenGameTests {
         kraken.point(helper.absolutePos(far));
         helper.assertValueEqual(kraken.arms().size(), 1, "Größere Krake reicht weiter");
         helper.succeed();
+    }
+
+    /** Über denselben Weg wie ein echter Rechtsklick, denn beim Schleichen fragt Minecraft den Block sonst gar nicht. */
+    @GameTest(template = "empty")
+    public static void sneakingFeedsTheWholeStack(GameTestHelper helper) {
+        KrakenBlockEntity kraken = kraken(helper);
+        ServerPlayer player = player(helper);
+        click(helper, player, new ItemStack(Items.COD, 5));
+        helper.assertValueEqual(player.getMainHandItem().getCount(), 4, "Stehend geht nur einer weg, übrig");
+        player.setShiftKeyDown(true);
+        click(helper, player, new ItemStack(Items.COD, 9));
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "Schleichend geht nicht der ganze Stapel weg");
+        helper.assertValueEqual(kraken.stage(), 2, "Stufe nach 40 Futter");
+        click(helper, player, new ItemStack(Items.STONE));
+        helper.assertBlockPresent(Blocks.STONE, BARREL.above());
+        player.setShiftKeyDown(false);
+        helper.succeed();
+    }
+
+    private static void click(GameTestHelper helper, ServerPlayer player, ItemStack stack) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockPos pos = helper.absolutePos(BARREL);
+        BlockHitResult hit = new BlockHitResult(pos.getCenter().add(0, 0.5, 0), Direction.UP, pos, false);
+        player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
     }
 
     @GameTest(template = "empty")
