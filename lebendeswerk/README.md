@@ -1,14 +1,14 @@
 # Das lebende Werk
 
-Ein Haus, das lebt. Es fängt als kleine Hütte an und wächst zu einer modernen Villa mit drei Stockwerken, durch die du laufen kannst. In jedem Raum hängt ein Organ: Der Magen verdaut Erz, die Glutdrüse schmilzt, die Nieren waschen, das Herz treibt alles an. Welche Organe in benachbarten Räumen hängen, entscheidet, was herauskommt und wie schnell. Die Fenster sind Augen und schauen dir nach, die Haustür ist das Maul, die Adern leuchten im Herzschlag.
+Ein Haus, das lebt. Es fängt als kleine Hütte an und wächst zu einer modernen Residenz mit drei Stockwerken, durch die du laufen kannst. In jedem Raum hängt ein Organ: Der Magen verdaut Erz, die Glutdrüse schmilzt, die Nieren waschen, das Herz treibt alles an. Welche Organe in benachbarten Räumen hängen, entscheidet, was herauskommt und wie schnell. Die Fenster sind Augen und schauen dir nach, die Haustür ist das Maul, die Adern leuchten im Herzschlag.
 
 Mod für Minecraft 1.21.1 mit NeoForge ab 21.1. JEI wird unterstützt, ist aber nicht nötig.
 
-Das ist die erste von drei Etappen: Erz und Grundmaschinen. Später kommen Gase und Chemie dazu, danach Arme, die Werkzeug und Anzug bauen.
+Fertig sind zwei von drei Etappen: Erz und Grundmaschinen, dazu Gase und Chemie. Als Letztes kommen Arme, die Werkzeug und Anzug bauen.
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.2.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.3.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -35,6 +35,8 @@ Rechtsklick auf ein Auge öffnet das Menü mit den Grundrissen aller Stockwerke.
 | Nieren | waschen Erzbrei mit Wasser | 4 lebendes Eisen, 4 Lapislazuli, 1 Eimer |
 | Knochenmark | lässt Erzbrei zu Staub kristallisieren, setzt Dinge zusammen | 4 lebendes Eisen, 4 Quarz, 1 Knochenblock |
 | Nervenknoten | macht seine Nachbarn schneller | 4 lebendes Eisen, 4 Goldbarren, 1 Redstoneblock |
+| Lunge | zerlegt Wasser in Sauerstoff und Wasserstoff, macht Chlor, lässt Kupfer rosten | 4 lebender Stahl, 4 Glasscheiben, 1 Leder |
+| Säuredrüse | macht aus Schwefel, Sauerstoff und Wasser Säure | 4 lebender Stahl, 4 Schwefel oder Schwarzpulver, 1 Glasflasche |
 
 ## Mehr aus dem Erz holen
 
@@ -43,10 +45,29 @@ Rechtsklick auf ein Auge öffnet das Menü mit den Grundrissen aller Stockwerke.
 | Magen allein | 1,5 Staub | 2 | 13 |
 | Nieren neben dem Magen (Wasser) | 2 Staub | 3 | 18 |
 | Gallenblase neben dem Magen, dazu Nieren und Knochenmark irgendwo im Haus | 3 Staub | 4,5 | 27 |
+| Säuredrüse neben dem Magen, dazu Lunge, Nieren und Knochenmark irgendwo im Haus | 4 Staub | 6 | 36 |
+| dasselbe, und die Lunge hängt neben den Nieren | 5 Staub | 7,5 | 45 |
 
-Aus einem Erzblock Redstone oder Lapislazuli kommen 5, 6 und 9 Stück. Beim dritten Weg macht der Magen aus Erz und 50 mB Galle Erzbrei, die Nieren waschen ihn mit Wasser und das Knochenmark macht Staub daraus. Alles läuft von allein, die Säfte fließen durch die Adern zu jedem Organ. Das Werk erkennt die Erze aller Mods.
+Aus einem Erzblock Redstone oder Lapislazuli kommen 5, 6, 9, 12 und 15 Stück. Beim dritten Weg macht der Magen aus Erz und 50 mB Galle Erzbrei, die Nieren waschen ihn mit Wasser und das Knochenmark macht Staub daraus. Alles läuft von allein, die Säfte fließen durch die Adern zu jedem Organ. Das Werk erkennt die Erze aller Mods.
+
+Mit Säure statt Galle läuft es genauso, nur wird aus dem Erz mehr Brei. Waschen die Nieren zusätzlich mit Chlor, geben 100 mB Brei 125 statt 100. Das hilft auch beim Weg mit Galle.
 
 Wasser kommt aus einem Rohr, einem Eimer oder aus einer Wasserquelle vorn an der Hauswand.
+
+## Gase und Chemie
+
+| Was | Woraus | Wer es macht |
+|---|---|---|
+| 50 mB Sauerstoff und 100 mB Wasserstoff | 100 mB Wasser | Lunge |
+| 50 mB Sole | 200 mB Wasser | Nieren neben einer Lunge |
+| 50 mB Chlor und 50 mB Wasserstoff | 100 mB Sole | Lunge |
+| 500 mB Säure | 1 Schwefel oder Schwarzpulver, 100 mB Sauerstoff, 100 mB Wasser | Säuredrüse |
+| 2 Chitinplatten | 1 Knochenmehl, 100 mB Galle, 100 mB Wasserstoff | Knochenmark, im Menü einschalten |
+| ganz oxidiertes Kupfer | 1 Kupferblock jeder Form, 20 mB Sauerstoff | Lunge, im Menü einschalten |
+
+Alles bis zur Säure läuft von allein. Gase bleiben im Haus, du brauchst keine Rohre und Tanks. Ist von einem Gas zu viel da, pustet das Haus den Rest als Wolke aus dem Dach. Die Lunge steht also nicht still, nur weil niemand Wasserstoff braucht.
+
+Lunge und Nieren trinken viel. Wird das Wasser knapp, stell mehr Wasserquellen vorn an die Hauswand oder schließ ein Rohr an.
 
 ## Wer neben wem sitzen will
 
@@ -56,8 +77,10 @@ Nur Räume direkt daneben zählen: links, rechts, davor und dahinter, dazu der R
 |---|---|
 | Nervenknoten | alle +50 %, je Stufe 25 % mehr |
 | gleiches Organ | +20 % |
-| Glutdrüse | Magen und Leber +30 %, aber Gallenblase, Nieren und Knochenmark −30 % |
+| Glutdrüse | Magen und Leber +30 %, aber Gallenblase, Nieren, Knochenmark, Lunge und Säuredrüse −30 % |
 | Nieren | Gallenblase und Knochenmark +30 %, aber Glutdrüse −30 % |
+| Lunge | Glutdrüse und Säuredrüse +30 % |
+| Säuredrüse | Nieren und Knochenmark −30 % |
 | Fettpolster | keine, trennt also Heißes von Kaltem |
 
 **Herzschlag:** Ein Herz auf Stufe 1 versorgt die Räume direkt daneben voll, jeder Raum weiter weg bekommt 15 % weniger. Jede Stufe reicht einen Raum weiter. Ein Stockwerk zählt wie ein Raum. Mehrere Herzen zählen zusammen, bis höchstens 200 %.
@@ -71,6 +94,9 @@ Die Leber macht nur, was du im Menü einschaltest.
 | Lebendes Eisen | 1 Eisenbarren, 50 mB Galle | |
 | Lebender Stahl | 1 lebendes Eisen, 2 Kohle, 2 Redstone | Glutdrüse |
 | Lebender Diamant | 1 lebender Stahl, 1 Diamant, 300 mB reiner Goldbrei | Nieren |
+| Lebender Netherit | 1 lebender Diamant, 1 Netheritbarren, 4 Chitinplatten, 500 mB Säure | Säuredrüse |
+| Bronze | 3 Kupferbarren, 1 Zinnbarren, ergibt 4 (nur mit einer Mod, die Bronze mitbringt) | Glutdrüse |
+| Verzauberter goldener Apfel | 1 goldener Apfel, 8 Goldblöcke, 2 lebende Diamanten, 1000 mB Wasserstoff | Säuredrüse |
 | Stahl | 1 Eisenbarren, 1 Kohle (nur wenn eine andere Mod Stahl mitbringt) | Glutdrüse |
 | Obsidian | 4 Bruchstein, 500 mB Wasser | |
 
@@ -86,8 +112,9 @@ Auch zum Einschalten: Der Magen macht Barren und Edelsteine zu Staub und zerklei
 | Haus | 12, zwei Stockwerke mit Treppenhaus | 22 × 14 × 12 | 32 lebendes Eisen |
 | Großes Haus | 18, zwei Stockwerke und Dachterrasse | 27 × 19 × 12 | 48 lebender Stahl |
 | Villa | 27, drei Stockwerke und Dachterrasse | 27 × 19 × 17 | 64 lebende Diamanten |
+| Residenz | 33, drei Stockwerke, Terrasse ganz oben | 27 × 19 × 17 | 32 lebender Netherit |
 
-Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht.
+Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht. Auf den Terrassen schon, weil dort später Räume stehen: Räum sie vor der Residenz ab.
 
 | Stufe eines Organs | Vorgänge pro Sekunde | kostet |
 |---|---|---|
@@ -95,6 +122,7 @@ Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. 
 | 2 | 4 | 4 lebendes Eisen |
 | 3 | 16 | 8 lebender Stahl |
 | 4 | 64 | 16 lebende Diamanten |
+| 5 | 256 | 8 lebender Netherit |
 
 Ein Vorgang kostet 1000 FE, Magen und Leber brauchen für große Brocken mehr. Ohne Fettpolster fasst das Werk 200 000 FE, 4000 mB von jedem Saft und 256 Stück von jeder Sache.
 
@@ -119,15 +147,22 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `crystal` | 3 Staub je Roherz |
 | `living_iron`, `living_steel`, `living_diamond` | lebendes Metall gemischt |
 | `steel` | Stahl gemacht |
-| `stage_2`, `stage_3`, `stage_4` | auf diese Größe gewachsen |
-| `organ_2`, `organ_3`, `organ_4` | ein Organ auf diese Stufe gebracht |
+| `breath` | Wasser in der Lunge zerlegt |
+| `acid` | Säure gemacht |
+| `acid_ore` | Erz mit Säure verdaut, 4 Staub je Roherz |
+| `chlorine` | Chlor gemacht |
+| `pure_ore` | Erzbrei mit Chlor gewaschen, mit Säure 5 Staub je Roherz |
+| `chitin` | Chitinplatten gemacht |
+| `living_netherite` | lebenden Netherit gemischt |
+| `stage_2` bis `stage_5` | auf diese Größe gewachsen |
+| `organ_2` bis `organ_5` | ein Organ auf diese Stufe gebracht |
 | `pet` | ein Auge gestreichelt |
 
 ## Anpassen
 
 - `config/lebendeswerk-server.toml`: Tempo, Strom je Vorgang, ob das Werk selbst frisst und trinkt, und aus welcher Mod Staub und Barren kommen, wenn es sie mehrfach gibt
 - Die Blöcke heißen `lebendeswerk:nest` (Grundstein), `wall`, `glass`, `step` und `room` (unsichtbarer Platz für ein Organ). Mods, die Blöcke versetzen oder ausblenden, sollten sie in Ruhe lassen
-- Datenpaket: Rezepte der Art `lebendeswerk:organ`, Vorlagen liegen in `data/lebendeswerk/recipe/liver/`. Welche Pflanzen Galle geben, steht im Tag `lebendeswerk:greens`
+- Datenpaket: Rezepte der Art `lebendeswerk:organ`, Vorlagen liegen in `data/lebendeswerk/recipe/liver/`. Welche Pflanzen Galle geben, steht im Tag `lebendeswerk:greens`, was als Schwefel zählt, in `lebendeswerk:sulfur`
 
 ## Entwickeln
 
