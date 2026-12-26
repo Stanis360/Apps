@@ -151,7 +151,7 @@ public final class Content {
             SLIMES.put(species, ITEMS.registerItem("slime_" + species.id(), p -> new SlimeItem(species, p)));
         }
         for (DyeColor color : DyeColor.values()) {
-            PLASTIC_BLOCKS.put(color, ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(color.getName() + "_plastic",
+            PLASTIC_BLOCKS.put(color, ITEMS.registerSimpleBlockItem(BLOCKS.registerSimpleBlock(color.getName() + "_plastic_block",
                     BlockBehaviour.Properties.of().mapColor(color).strength(1, 6).sound(SoundType.BAMBOO_WOOD))));
             GLOW_GEL.put(color, ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(color.getName() + "_glow_gel", HalfTransparentBlock::new,
                     BlockBehaviour.Properties.of().mapColor(color).strength(0.4f).sound(SoundType.SLIME_BLOCK).noOcclusion().lightLevel(state -> 13)

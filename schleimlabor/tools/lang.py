@@ -143,6 +143,6 @@ def texte(sprache):
         out[f'item.{M}.sample_{name}'] = de if deutsch else en
         out[f'sample.{M}.{name}'] = wo if deutsch else where
     for name, de, en in FARBEN:
-        out[f'block.{M}.{name}_plastic'] = f'{BEUGUNG.get(de, de + "er")} Kunststoff' if deutsch else f'{en} Plastic Block'
+        out[f'block.{M}.{name}_plastic_block'] = f'{BEUGUNG.get(de, de + "er")} Kunststoff' if deutsch else f'{en} Plastic Block'
         out[f'block.{M}.{name}_glow_gel'] = f'{BEUGUNG.get(de, de + "er")[:-1]}s Leuchtgel' if deutsch else f'{en} Glow Gel'
     return out

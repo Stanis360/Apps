@@ -363,7 +363,7 @@ for color, code in DYES.items():
     t[(edge == 1) & ((X == 14) | (Y == 14)), :3] = c * .86
     shine = (np.abs(X + Y - 9) < 1) & (edge > 2) & (X < 8) & (Y < 8)
     t[shine, :3] = np.minimum(255, c * .7 + 85)
-    png(f'block/{color}_plastic', t)
+    png(f'block/{color}_plastic_block', t)
     # Leuchtgel: durchsichtig, zur Mitte hin heller
     glow = np.exp(-((X - 7.5) ** 2 + (Y - 7.5) ** 2) / 40)
     t = solid(code)
@@ -373,7 +373,7 @@ for color, code in DYES.items():
     for x, y in ((4, 5), (11, 4), (6, 11), (12, 10), (9, 7)):
         t[y, x] = (*np.minimum(255, c * .5 + 140), 220)
     png(f'block/{color}_glow_gel', t)
-    for kind, render in (('plastic', None), ('glow_gel', 'minecraft:translucent')):
+    for kind, render in (('plastic_block', None), ('glow_gel', 'minecraft:translucent')):
         name = f'{color}_{kind}'
         asset(f'blockstates/{name}', {'variants': {'': {'model': f'{MOD}:block/{name}'}}})
         asset(f'models/block/{name}', {'parent': 'minecraft:block/cube_all', **({'render_type': render} if render else {}), 'textures': {'all': f'{MOD}:block/{name}'}})
@@ -405,9 +405,9 @@ shaped('slime_jar', ['G G', 'G G', 'SIS'], {'G': '#c:glass_blocks/cheap', 'S': '
 shaped('breeding_tank', ['C C', 'JGJ', 'CCC'], {'C': '#c:ingots/copper', 'J': own('slime_jar'), 'G': GEL})
 shapeless('nutrient_gel', ['sugar', 'bone_meal'], 2)
 shaped('bounce_pad', ['SSS', 'PIP'], {'S': '#c:slime_balls', 'P': PLASTIC, 'I': '#c:ingots/iron'}, 2)
-shaped('white_plastic', ['PP', 'PP'], {'P': PLASTIC}, 8, 'white_plastic_from_plastic')
+shaped('white_plastic_block', ['PP', 'PP'], {'P': PLASTIC}, 8, 'white_plastic_block_from_plastic')
 for color in DYES:
-    shaped(f'{color}_plastic', ['BBB', 'BDB', 'BBB'], {'B': f'#{MOD}:plastic_blocks', 'D': f'#c:dyes/{color}'}, 8)
+    shaped(f'{color}_plastic_block', ['BBB', 'BDB', 'BBB'], {'B': f'#{MOD}:plastic_blocks', 'D': f'#c:dyes/{color}'}, 8)
     shaped(f'{color}_glow_gel', ['GGG', 'DLN', 'GGG'], {'G': '#c:glass_blocks/cheap', 'D': f'#c:dyes/{color}', 'L': '#c:dusts/glowstone', 'N': GEL}, 6)
 
 # ------------------------------------------------------------------ Arbeiten
@@ -477,7 +477,7 @@ work('saw', 'sticks', 'stick', 6, [('#minecraft:planks', 2)], time=20, manual=Tr
 
 # ------------------------------------------------------------------ Beute und Tags
 
-SELF = ['breeding_tank', 'bounce_pad', *[f'{c}_plastic' for c in DYES], *[f'{c}_glow_gel' for c in DYES]]
+SELF = ['breeding_tank', 'bounce_pad', *[f'{c}_plastic_block' for c in DYES], *[f'{c}_glow_gel' for c in DYES]]
 for name in SELF:
     data(f'{MOD}/loot_table/blocks/{name}', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': own(name)}]}]})
 
@@ -500,12 +500,12 @@ tag('block/gets', own('slime_jar'), own('breeding_tank'), 'minecraft:hopper', '?
 tag('block/not_fertilized', 'minecraft:grass_block', 'minecraft:moss_block', '#minecraft:nylium', 'minecraft:short_grass', 'minecraft:fern', 'minecraft:rooted_dirt', 'minecraft:netherrack',
     'minecraft:glow_lichen', 'minecraft:big_dripleaf', 'minecraft:big_dripleaf_stem', 'minecraft:seagrass', '#minecraft:tall_flowers', '?weltenbaum:root_heart', '?weltenbaum:crown_bud')
 tag('block/hurried', 'minecraft:sugar_cane', 'minecraft:cactus', 'minecraft:nether_wart', 'minecraft:chorus_flower', 'minecraft:budding_amethyst')
-tag('item/plastic_blocks', *[own(f'{c}_plastic') for c in DYES])
+tag('item/plastic_blocks', *[own(f'{c}_plastic_block') for c in DYES])
 tag('item/plastics', own('plastic'), namespace='c')
 tag('item/fertilizers', own('fertilizer'), namespace='c')
 tag('item/slimes', *[own(f'slime_{n}') for n, _, _ in SPECIES])
 tag('fluid/latex', own('latex'), namespace='c')
-tag('block/mineable/pickaxe', own('slime_jar'), own('breeding_tank'), *[own(f'{c}_plastic') for c in DYES], namespace='minecraft')
+tag('block/mineable/pickaxe', own('slime_jar'), own('breeding_tank'), *[own(f'{c}_plastic_block') for c in DYES], namespace='minecraft')
 
 # ------------------------------------------------------------------ Fortschritte
 

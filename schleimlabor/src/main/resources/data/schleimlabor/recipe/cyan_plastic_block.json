@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BDB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "tag": "schleimlabor:plastic_blocks"
+    },
+    "D": {
+      "tag": "c:dyes/cyan"
+    }
+  },
+  "result": {
+    "id": "schleimlabor:cyan_plastic_block",
+    "count": 8
+  }
+}

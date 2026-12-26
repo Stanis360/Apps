@@ -135,7 +135,7 @@ public final class JeiCompat implements IModPlugin {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(scale, scale, 1);
-        g.drawString(font, text, 0, 0, 0xFF505050, false);
+        g.drawString(font, text, 0, 0, 0xFF7A7A7A, false);
         g.pose().popPose();
     }
 

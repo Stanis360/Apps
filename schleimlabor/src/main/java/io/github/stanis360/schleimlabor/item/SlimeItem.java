@@ -30,6 +30,12 @@ public final class SlimeItem extends Item {
         return Content.genes(stack).pure();
     }
 
+    /** Ein Schleim ist ein Lebewesen und kein Werkzeug, auch wenn andere Mods Verzauberungen für alles mitbringen. */
+    @Override
+    public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
+        return false;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         Genes genes = Content.genes(stack);
