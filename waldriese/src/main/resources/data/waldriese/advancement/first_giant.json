@@ -1,0 +1,20 @@
+{
+  "parent": "waldriese:root",
+  "display": {
+    "icon": {
+      "id": "waldriese:giant_sprout"
+    },
+    "title": {
+      "translate": "advancement.waldriese.first_giant"
+    },
+    "description": {
+      "translate": "advancement.waldriese.first_giant.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "waldriese:stage_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_leaves"
+    },
+    "title": {
+      "translate": "advancement.waldriese.stage_3"
+    },
+    "description": {
+      "translate": "advancement.waldriese.stage_3.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

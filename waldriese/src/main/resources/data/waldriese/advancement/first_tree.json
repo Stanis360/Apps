@@ -1,0 +1,20 @@
+{
+  "parent": "waldriese:first_giant",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_log"
+    },
+    "title": {
+      "translate": "advancement.waldriese.first_tree"
+    },
+    "description": {
+      "translate": "advancement.waldriese.first_tree.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

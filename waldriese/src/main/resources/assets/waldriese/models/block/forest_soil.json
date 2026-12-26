@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "top": "waldriese:block/forest_soil_top",
+    "side": "waldriese:block/forest_soil_side",
+    "bottom": "waldriese:block/forest_soil_bottom"
+  }
+}
