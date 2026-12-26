@@ -944,7 +944,6 @@
 			]
 			dependencies: [
 				"3689AAA07119E087"
-				"300CB299364BA541"
 			]
 			icon: {
 				id: "minecraft:raw_gold"
@@ -983,7 +982,6 @@
 			]
 			dependencies: [
 				"05F35C143DF76EA9"
-				"74574068E5A318F5"
 			]
 			icon: {
 				id: "lebendeswerk:kidney"
@@ -1060,7 +1058,6 @@
 			]
 			dependencies: [
 				"05F35C143DF76EA9"
-				"300CB299364BA541"
 			]
 			icon: {
 				id: "lebendeswerk:chitin"

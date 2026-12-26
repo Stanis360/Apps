@@ -17,7 +17,7 @@ def kapitel(Kapitel):
         """, "haus_grundstein", [("minecraft:raw_iron", 16), 40], "haupt", "lebendeswerk:heart")
     q("haus_frisst", "Das Maul ist die Haustür", 4, 0, [("fort", "lebendeswerk:eats")], """
         Schließ Strom an, ein Flux-Stecker oder Kabel an irgendeiner Wand genügt.
-        Stell dann eine Kiste &bvorn an die Hauswand&r neben die Treppe und leg Roherz hinein. Das Haus frisst sie leer.
+        Stell dann eine Kiste auf den Boden direkt &bneben die rote Treppe&r, mit dem Rücken an der Hauswand. Leg Roherz hinein, das Haus frisst sie leer.
         """, "haus_organe", [("minecraft:chest", 4), 40], "haupt", "minecraft:chest")
     q("haus_streicheln", "Schau mir in die Augen", 4, -2, [("fort", "lebendeswerk:pet")], """
         Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich.
@@ -95,16 +95,16 @@ def kapitel(Kapitel):
     q("haus_saeureerz", "Vier aus einem", 20, 2, [("fort", "lebendeswerk:acid_ore")], """
         Häng die Säuredrüse direkt neben den Magen. Mit Lunge, Nieren und Knochenmark im Haus gibt ein Roherz jetzt vier Staub.
         Nieren und Knochenmark vertragen die Säure schlecht, setz sie nicht daneben.
-        """, ["haus_saeure", "haus_kristall"], [("minecraft:raw_gold", 64), 200], symbol="minecraft:raw_gold")
+        """, "haus_saeure", [("minecraft:raw_gold", 64), 200], symbol="minecraft:raw_gold")
     q("haus_chlor", "Riecht nach Schwimmbad", 18, 4, [("fort", "lebendeswerk:chlorine")], """
         Häng die Nieren neben die Lunge. Sie machen aus Wasser Sole, und die Lunge macht daraus Chlor.
-        """, ["haus_lunge", "haus_nieren"], [("minecraft:lapis_lazuli", 32), 120], symbol="lebendeswerk:kidney")
+        """, "haus_lunge", [("minecraft:lapis_lazuli", 32), 120], symbol="lebendeswerk:kidney")
     q("haus_rein", "Porentief rein", 20, 4, [("fort", "lebendeswerk:pure_ore")], """
         Mit Chlor waschen die Nieren gründlicher. Zusammen mit der Säure sind das &bfünf Staub aus einem Roherz&r, mehr holt niemand heraus.
         """, ["haus_chlor", "haus_saeureerz"], [("minecraft:raw_iron_block", 16), 300], "ziel", "lebendeswerk:lung")
     q("haus_chitin", "Harte Schale", 16, 4, [("fort", "lebendeswerk:chitin")], """
         Schalte im Knochenmark &bChitinplatten&r ein. Es macht zwei Stück aus einem Knochenmehl, Galle und Wasserstoff.
-        """, ["haus_lunge", "haus_kristall"], [("minecraft:bone_block", 8), 100], symbol="lebendeswerk:chitin")
+        """, "haus_lunge", [("minecraft:bone_block", 8), 100], symbol="lebendeswerk:chitin")
     q("haus_netherit", "Unverwüstlich", 22, 0, [("fort", "lebendeswerk:living_netherite")], """
         &bLebender Netherit&r: Häng eine Leber neben die Säuredrüse. Je Stück braucht sie einen lebenden Diamanten, einen Netheritbarren, vier Chitinplatten und 500 mB Säure.
         """, ["haus4", "haus_saeure", "haus_chitin"], [("minecraft:netherite_scrap", 4), 300], "haupt", "lebendeswerk:living_netherite")

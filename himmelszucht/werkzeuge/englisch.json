@@ -2015,7 +2015,6 @@
  "Geh hinein und klick mit jedem Organ auf einen Sockel: das &bHerz&r in den mittleren Raum, &bMagen&r und &bGlutdrüse&r direkt daneben.": "Go inside and click a pedestal with each organ: the &bheart&r in the middle room, &bstomach&r and &bember gland&r right next to it.",
  "Das Maul ist die Haustür": "The front door is the mouth",
  "Schließ Strom an, ein Flux-Stecker oder Kabel an irgendeiner Wand genügt.": "Connect power. A flux point or a cable on any wall is enough.",
- "Stell dann eine Kiste &bvorn an die Hauswand&r neben die Treppe und leg Roherz hinein. Das Haus frisst sie leer.": "Then put a chest &bagainst the front wall&r beside the steps and fill it with raw ore. The house eats it empty.",
  "Schau mir in die Augen": "Look me in the eyes",
  "Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich.": "The windows are eyes. &bSneak and right-click&r one of them and the house is happy.",
  "Ohne Schleichen öffnet derselbe Klick das Menü mit den Grundrissen.": "Without sneaking, the same click opens the menu with the floor plans.",
@@ -2079,5 +2078,6 @@
  "Acht lebender Netherit bringen ein Organ auf die letzte Stufe: 256 Vorgänge in der Sekunde.": "Eight living netherite bring an organ to its final level: 256 operations per second.",
  "Ein richtiges Anwesen": "A proper estate",
  "32 lebender Netherit machen aus der Villa eine &bResidenz&r mit 33 Räumen. Sie braucht nicht mehr Platz als die Villa.": "32 living netherite turn the villa into a &bresidence&r with 33 rooms. It needs no more space than the villa.",
- "Räum vorher die Terrassen leer, dort entstehen neue Zimmer.": "Clear the terraces first, new rooms will appear there."
+ "Räum vorher die Terrassen leer, dort entstehen neue Zimmer.": "Clear the terraces first, new rooms will appear there.",
+ "Stell dann eine Kiste auf den Boden direkt &bneben die rote Treppe&r, mit dem Rücken an der Hauswand. Leg Roherz hinein, das Haus frisst sie leer.": "Then put a chest on the ground right &bbeside the red steps&r, its back against the wall. Fill it with raw ore and the house eats it empty."
 }
