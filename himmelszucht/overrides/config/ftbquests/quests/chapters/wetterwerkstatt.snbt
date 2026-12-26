@@ -1,0 +1,849 @@
+{
+	autofocus_id: "68F92470BCC5C815"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "wetterwerkstatt"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "wetterwerkstatt:catcher"
+	}
+	id: "45D9AB7CE7393DF5"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			id: "68F92470BCC5C815"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "45C231DDE9929C5D"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:catcher"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "094F09738187AE9F"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 6
+				}
+				{
+					id: "6801549813874A75"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"3D065731AEAABF31"
+			]
+		}
+		{
+			id: "54FDAA134689A845"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:first_bottle"
+					criterion: ""
+					id: "2CF8989D1924AB3D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "77332EA79968199D"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0BB04C1E5BFD20CB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"68F92470BCC5C815"
+			]
+			icon: {
+				id: "minecraft:glass_bottle"
+			}
+		}
+		{
+			id: "3B641E3F915D8DB1"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "040665CCDDC97785"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:almanac"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "01C5D1D2D59C6E35"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "7B2D60B93701F6E7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"68F92470BCC5C815"
+			]
+			optional: true
+		}
+		{
+			id: "5BEB09793F3BE743"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:first_weather"
+					criterion: ""
+					id: "560B7579746098F3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "76E65F79DC51436D"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5FF26F36397991EB"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"54FDAA134689A845"
+			]
+			icon: {
+				id: "wetterwerkstatt:bottle_sun"
+			}
+		}
+		{
+			id: "036149BB6DE4F3ED"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6FF4DEC9805DFAAB"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:bottle_rain"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "34B567AD36CCFC67"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "75DBC8E331DEA26F"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"54FDAA134689A845"
+			]
+			optional: true
+		}
+		{
+			id: "2537EF65485CCC4D"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "2B951E5C19203771"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:bottle_fog"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "56BD47C156F6CEBD"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7120EEFA546309D5"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"54FDAA134689A845"
+			]
+			optional: true
+		}
+		{
+			id: "62D0CEF2E98A41A3"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "20697388BE2CE0B7"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:bottle_snow"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2F940A6D130C5071"
+					item: {
+						count: 1
+						id: "minecraft:packed_ice"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "1591C9D610C082A1"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"5BEB09793F3BE743"
+			]
+			optional: true
+		}
+		{
+			id: "020F5F540DA71745"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:weathering"
+					criterion: ""
+					id: "18AA60D2EF27B2CB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "14C9FD698D78C6BB"
+					item: {
+						count: 1
+						id: "minecraft:white_concrete_powder"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5A430255CD8B0057"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"5BEB09793F3BE743"
+			]
+			icon: {
+				id: "wetterwerkstatt:tray"
+			}
+			optional: true
+		}
+		{
+			id: "3D3A6322A85BAD29"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "597AA3F01B0A8D49"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:mixer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2DD22496EADB7373"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0025216FF06A0AF9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5BEB09793F3BE743"
+			]
+		}
+		{
+			id: "1C93DE2945216563"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7116D52E8AF1F1BB"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:vane_gold"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "77BAAACF9AD31E75"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6CD6C18C3D3F8313"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"3D3A6322A85BAD29"
+			]
+			optional: true
+		}
+		{
+			id: "609AEE74CFBF0A49"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:stronger"
+					criterion: ""
+					id: "699565448CF9F733"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "68916406367240C7"
+					item: {
+						count: 1
+						id: "minecraft:glowstone_dust"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "14BCBF6C0DEFF26F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"3D3A6322A85BAD29"
+			]
+			icon: {
+				id: "minecraft:glowstone_dust"
+			}
+			optional: true
+		}
+		{
+			id: "4D4C4005514CF2DD"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:mixed_bottle"
+					criterion: ""
+					id: "114A09B5C9B0B239"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2CA712DD7C67EEDF"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "47A0B1F98AE55925"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"3D3A6322A85BAD29"
+				"4D154854AAE805BD"
+			]
+			icon: {
+				id: "wetterwerkstatt:bottle_rainbow"
+			}
+		}
+		{
+			id: "36533916AF9760BD"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:mix"
+					criterion: ""
+					id: "6A0A353C1A1EEA0F"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0ED7C52E226D0305"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "4B6AB5558E204679"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"4D4C4005514CF2DD"
+			]
+			icon: {
+				id: "minecraft:amethyst_shard"
+			}
+		}
+		{
+			id: "0E17398EF7B7F477"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:cannon"
+					criterion: ""
+					id: "2070ACBB07BAAD13"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5C9B5B8006EF9E91"
+					item: {
+						count: 1
+						id: "minecraft:copper_block"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3B0D7F8A7E212735"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"36533916AF9760BD"
+			]
+			icon: {
+				id: "wetterwerkstatt:cannon"
+			}
+		}
+		{
+			id: "27C01598EF36977D"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "3DDDAE3B25C4E057"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:range_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "4074A3EAEF525857"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:duration_upgrade"
+					}
+					type: "item"
+				}
+				{
+					id: "0101A6A82C38923F"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:saving_upgrade"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7B2C46835C143323"
+					item: {
+						count: 1
+						id: "minecraft:gold_block"
+					}
+					type: "item"
+				}
+				{
+					id: "2A3251A7A7B15B7B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"0E17398EF7B7F477"
+			]
+			optional: true
+		}
+		{
+			id: "15D082DA1B56A3AB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "023030CC5047984F"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:vane_diamond"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "69388F25E0A80FA9"
+					item: {
+						count: 1
+						id: "minecraft:glass_bottle"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "39F2E1493E8B396B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"1C93DE2945216563"
+				"7BAA88D576E93C5D"
+			]
+			optional: true
+		}
+		{
+			id: "1AD0ADA4D35F220F"
+			shape: "diamond"
+			size: 1.25d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:grade_3"
+					criterion: ""
+					id: "381AB287C92A3A95"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "752CBF55AB741235"
+					item: {
+						count: 1
+						id: "minecraft:glowstone"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2F0216121F467C85"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"609AEE74CFBF0A49"
+			]
+			icon: {
+				id: "minecraft:glowstone"
+			}
+			optional: true
+		}
+		{
+			id: "5CDD2E4B5C342195"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:master"
+					criterion: ""
+					id: "484CFDE0BF49AC43"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6906D195FE873FBF"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "13D8EC17B2F556AD"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"0E17398EF7B7F477"
+				"7BAA88D576E93C5D"
+			]
+			icon: {
+				id: "wetterwerkstatt:bottle_gold"
+			}
+		}
+		{
+			id: "19DAB69D549994B7"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: -1.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:meteor"
+					criterion: ""
+					id: "4D814BB93F2A2ABD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6B7162B1091822D5"
+					item: {
+						count: 1
+						id: "minecraft:raw_gold"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "26E0EBF1FD4D8BE7"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"5CDD2E4B5C342195"
+			]
+			icon: {
+				id: "wetterwerkstatt:bottle_meteor"
+			}
+			optional: true
+		}
+		{
+			id: "6220DA907CD1EA73"
+			shape: "diamond"
+			size: 1.25d
+			x: 16.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:all_masters"
+					criterion: ""
+					id: "0C852BDA0773FB1B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5E4505DADBF030D3"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+				}
+				{
+					id: "14FB507DDE7B860F"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"5CDD2E4B5C342195"
+			]
+			icon: {
+				id: "wetterwerkstatt:bottle_solar"
+			}
+			optional: true
+		}
+		{
+			id: "45A39219D6398B4F"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "2277668C34DD1B6B"
+					item: {
+						count: 1
+						id: "wetterwerkstatt:vane_star"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "62147D731A4DFA8D"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6C90E1AC2DD11467"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"15D082DA1B56A3AB"
+				"4CE2287965E612AB"
+			]
+			optional: true
+		}
+		{
+			id: "392345D854C94B87"
+			shape: "hexagon"
+			size: 2.0d
+			x: 18.0d
+			y: 1.0d
+			tasks: [
+				{
+					advancement: "wetterwerkstatt:all_weathers"
+					criterion: ""
+					id: "4A9B080DF27F208B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5BB4500FC6BA3EB7"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "0807C5FC2516A857"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"6220DA907CD1EA73"
+			]
+			icon: {
+				id: "minecraft:frogspawn"
+			}
+		}
+	]
+}

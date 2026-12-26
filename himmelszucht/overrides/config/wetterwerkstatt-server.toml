@@ -1,0 +1,3 @@
+# Nur die Abweichung vom Standard, den Rest ergänzt das Spiel.
+# Strom kommt in diesem Pack von deinem Strom-Weg. Gewitter laden Akkus deshalb nur ein Viertel so schnell.
+charge = 0.25

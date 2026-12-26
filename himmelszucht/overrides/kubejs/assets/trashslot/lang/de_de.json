@@ -1,0 +1,16 @@
+{
+  "trashslot.serverNotInstalled": "Auf dem Server fehlt TrashSlot. Die Mod wird abgeschaltet.",
+  "key.trashslot.toggle": "Müllplatz zeigen/verstecken",
+  "key.trashslot.toggle_lock": "Müllplatz sperren/entsperren",
+  "key.trashslot.delete": "Gegenstand wegwerfen",
+  "key.trashslot.delete_all": "Alle Gegenstände dieser Art wegwerfen",
+  "key.categories.trashslot": "Müllplatz",
+  "trashslot.hint.toggleOn": "Drück %s, um hier den Müllplatz zu zeigen!",
+  "trashslot.hint.toggledOff": "Müllplatz versteckt. Mit %s kommt er zurück.",
+  "trashslot.hint.deletedWhileHidden": "Weggeworfen!",
+  "trashslot.hint.deletionDenied": "Das lässt sich nicht wegwerfen!",
+  "trashslot.hint.locked": "Müllplatz gesperrt. %s entsperrt ihn.",
+  "trashslot.hint.unlocked": "Müllplatz entsperrt. %s sperrt ihn.",
+  "tooltip.trashslot.destroy_item": "Gegenstand vernichten",
+  "tooltip.trashslot.trash_item": "Gegenstand wegwerfen"
+}

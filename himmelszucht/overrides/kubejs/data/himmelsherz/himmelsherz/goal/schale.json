@@ -1,0 +1,44 @@
+{
+ "kind": "shell",
+ "order": 13,
+ "color": 12575999,
+ "icon": "advanced_ae:quantum_alloy_block",
+ "needs": [
+  {
+   "item": "ae2:singularity",
+   "count": 512
+  },
+  {
+   "item": "advanced_ae:quantum_alloy",
+   "count": 256
+  },
+  {
+   "item": "advanced_ae:quantum_processor",
+   "count": 4096
+  },
+  {
+   "item": "megacells:accumulation_processor",
+   "count": 4096
+  },
+  {
+   "item": "extendedae:concurrent_processor",
+   "count": 4096
+  },
+  {
+   "item": "sternengiesserei:moon_silver_block",
+   "count": 64
+  },
+  {
+   "item": "sternengiesserei:lightning_gold_block",
+   "count": 64
+  },
+  {
+   "item": "sternengiesserei:void_steel_block",
+   "count": 64
+  },
+  {
+   "item": "minecraft:netherite_block",
+   "count": 256
+  }
+ ]
+}

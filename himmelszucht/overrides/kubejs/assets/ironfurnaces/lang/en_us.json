@@ -1,0 +1,11 @@
+{
+  "block.ironfurnaces.allthemodium_furnace": "Moon Silver Furnace",
+  "block.ironfurnaces.vibranium_furnace": "Lightning Gold Furnace",
+  "block.ironfurnaces.unobtainium_furnace": "Void Steel Furnace",
+  "container.ironfurnaces.allthemodium_furnace": "Moon Silver Furnace",
+  "container.ironfurnaces.vibranium_furnace": "Lightning Gold Furnace",
+  "container.ironfurnaces.unobtainium_furnace": "Void Steel Furnace",
+  "item.ironfurnaces.upgrade_allthemodium": "Netherite to Moon Silver Furnace Upgrade",
+  "item.ironfurnaces.upgrade_vibranium": "Moon Silver to Lightning Gold Furnace Upgrade",
+  "item.ironfurnaces.upgrade_unobtainium": "Lightning Gold to Void Steel Furnace Upgrade"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GDG",
+    "DTD",
+    "GDG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "T": {
+      "item": "flickwerk:small_talisman"
+    }
+  },
+  "result": {
+    "id": "flickwerk:talisman",
+    "count": 1
+  }
+}

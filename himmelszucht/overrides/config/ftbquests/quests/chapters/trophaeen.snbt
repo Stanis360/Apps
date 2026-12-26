@@ -1,0 +1,354 @@
+{
+	autofocus_id: "0F1F54E56C45ADDB"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "trophaeen"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "himmelszucht:trophaee_leviathan_klang"
+	}
+	id: "14E3211914265B4D"
+	order_index: 31
+	quest_links: [ ]
+	quests: [
+		{
+			id: "0F1F54E56C45ADDB"
+			shape: "hexagon"
+			size: 2.0d
+			x: -2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "62AED3117B7925A7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "740E0135467EE3DD"
+					item: {
+						count: 1
+						id: "minecraft:item_frame"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			icon: {
+				id: "minecraft:quartz_pillar"
+			}
+		}
+		{
+			id: "0598B9ED1312802D"
+			shape: "diamond"
+			size: 1.25d
+			x: 0.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "701A606F7E38ABB9"
+					stage: "himmelszucht_trophaee_leviathan_klang"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "09C89E3AB73B1A25"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_leviathan_klang"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_leviathan_klang"
+			}
+			optional: true
+		}
+		{
+			id: "5586C2D080911B4D"
+			shape: "diamond"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7C1EFDAD90FCD1F1"
+					stage: "himmelszucht_trophaee_leviathan_sturm"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "5E398EBB82D8CB33"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_leviathan_sturm"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_leviathan_sturm"
+			}
+			optional: true
+		}
+		{
+			id: "27F19F5D5A19099F"
+			shape: "diamond"
+			size: 1.25d
+			x: 0.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6F3571C197A58C6D"
+					stage: "himmelszucht_trophaee_leviathan_vulkan"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "2973DD901AD9747B"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_leviathan_vulkan"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_leviathan_vulkan"
+			}
+			optional: true
+		}
+		{
+			id: "70ADE179C81F5769"
+			shape: "diamond"
+			size: 1.25d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "4AEC34C5A00697F3"
+					stage: "himmelszucht_trophaee_planet_klang"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "1F6A368D95AFBC37"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_planet_klang"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_planet_klang"
+			}
+			optional: true
+		}
+		{
+			id: "00FCA85A1E1E0A73"
+			shape: "diamond"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "63CAA0F6F00BEA83"
+					stage: "himmelszucht_trophaee_planet_sturm"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "3612AE81A1CAF663"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_planet_sturm"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_planet_sturm"
+			}
+			optional: true
+		}
+		{
+			id: "288FC51CCCECB4CD"
+			shape: "diamond"
+			size: 1.25d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "4EC565263323F829"
+					stage: "himmelszucht_trophaee_planet_vulkan"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "56D4CD84EBD0C871"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_planet_vulkan"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_planet_vulkan"
+			}
+			optional: true
+		}
+		{
+			id: "1DACAD2FC3C48725"
+			shape: "diamond"
+			size: 1.25d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "20B4EC4A11D35A93"
+					stage: "himmelszucht_trophaee_zeitriss_klang"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "4D34F08EB44EE5B7"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_zeitriss_klang"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_zeitriss_klang"
+			}
+			optional: true
+		}
+		{
+			id: "5705C523B945E8C5"
+			shape: "diamond"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0F65CE4F7B6A9E85"
+					stage: "himmelszucht_trophaee_zeitriss_sturm"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "75C16EF499784687"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_zeitriss_sturm"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_zeitriss_sturm"
+			}
+			optional: true
+		}
+		{
+			id: "7A9C852F901414BB"
+			shape: "diamond"
+			size: 1.25d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "71373FF2353FE6C9"
+					stage: "himmelszucht_trophaee_zeitriss_vulkan"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "63343096CFF27D3B"
+					item: {
+						count: 1
+						id: "himmelszucht:trophaee_zeitriss_vulkan"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "himmelszucht:trophaee_zeitriss_vulkan"
+			}
+			optional: true
+		}
+		{
+			id: "6B4779C397D28365"
+			shape: "hexagon"
+			size: 2.0d
+			x: 7.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "67398A84A2ACA2C1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3F05ABEBAAC9F5E9"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "5984DA258A9E8F1F"
+					item: {
+						count: 1
+						id: "minecraft:dragon_egg"
+					}
+					type: "item"
+				}
+				{
+					id: "058197145A0BD2AD"
+					type: "xp"
+					xp: 10000
+				}
+			]
+			dependencies: [
+				"0598B9ED1312802D"
+				"5586C2D080911B4D"
+				"27F19F5D5A19099F"
+				"70ADE179C81F5769"
+				"00FCA85A1E1E0A73"
+				"288FC51CCCECB4CD"
+				"1DACAD2FC3C48725"
+				"5705C523B945E8C5"
+				"7A9C852F901414BB"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+		}
+	]
+}

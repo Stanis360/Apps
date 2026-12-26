@@ -1,0 +1,120 @@
+def kapitel(Kapitel):
+    k = Kapitel("blitz_und_laser", "Kapitel 2: Strom und Vorrat", "Eine eigene Stromquelle und Maschinen, die für dich arbeiten",
+                "minecraft:lightning_rod", "Himmelszucht")
+    q = k.quest
+
+    # --- Die Stromquelle --------------------------------------------------
+    k.wahl("strom", "Woher kommt der Strom?", 0, 0, """
+        Kohle ist keine Lösung auf Dauer. Such dir &beine&r Stromquelle aus.
+        Alle Wege liefern auf gleicher Stufe ungefähr gleich viel. Sie sehen nur ganz anders aus und wollen anders behandelt werden.
+        """, "diamant", 2)
+    k.meilenstein("strom1", "Der erste Strom", 4, 0, """
+        Deine Stromquelle läuft. Für die ersten Maschinen reicht das schon.
+        """, "strom", [("minecraft:redstone", 16), 30], "minecraft:lightning_rod")
+    k.meilenstein("auto", "Nie wieder von Hand", 6, 0, """
+        Dein Rohstoff-Weg arbeitet jetzt ohne dich. Stell eine Kiste daneben und schau zu, wie sie sich füllt.
+        """, "strom1", [("minecraft:raw_gold", 16), 50], "minecraft:hopper")
+    k.meilenstein("strom2", "Mehr davon", 16, -1, """
+        Die zweite Stufe liefert rund 1.500 FE pro Tick. Genug für eine ganze Reihe Maschinen.
+        """, "fluxnetz", [("minecraft:gold_ingot", 8), 100], "minecraft:copper_block")
+
+    # --- Stromnetz --------------------------------------------------------
+    q("obsidian", "Kaltes Feuer", 6, -2, [("minecraft:obsidian", 8)], """
+        Wasser auf eine Lavaquelle. Dein Rohstoff-Weg bringt ihn ab der zweiten Stufe auch fertig.
+        Nimm lieber nicht die Lava aus deiner Bruchstein-Maschine.
+        """, "strom1", ["minecraft:lava_bucket", ("minecraft:obsidian", 4), 20])
+    q("fluxstaub", "Roter Staub", 8, -2, [("fluxnetworks:flux_dust", 16)], """
+        Acht Redstone um einen Obsidian herum. Das andere Rezept mit Grundgestein gibt es hier oben nicht.
+        """, "obsidian", [("minecraft:ender_eye", 2), 20])
+    q("fluxkern", "Der Kern des Netzes", 10, -2, [("fluxnetworks:flux_core", 8)], """
+        Dafür brauchst du Enderaugen. Zwei hast du gerade bekommen, zusammen reichen sie für acht Kerne.
+        """, "fluxstaub", [("minecraft:ender_pearl", 4), ("minecraft:blaze_powder", 4), 30])
+    q("fluxnetz", "Strom ohne Kabel", 12, -2, ["fluxnetworks:flux_plug", "fluxnetworks:flux_point"], """
+        Der &bStecker&r kommt an deine Stromquelle, der &bPunkt&r an die Maschine. Klick einen davon an und lege ein Netz an, dann wähle es im anderen aus.
+        Die Entfernung ist egal. So bekommt auch die Nachbarinsel Strom, ganz ohne Kabel über den Abgrund.
+        """, ["fluxkern", "strom1"], [("fluxnetworks:flux_dust", 16), ("fluxnetworks:flux_core", 2), 60], "ziel")
+    q("fluxsteuerung", "Strom in der Tasche", 12, -4, ["fluxnetworks:flux_controller"], """
+        Mit einer Steuerung im Netz lädt sich dein Werkzeug auf, egal wo du bist.
+        """, "fluxnetz", [("fluxnetworks:flux_core", 2), 40])
+    q("fluxspeicher", "Für schlechte Zeiten", 14, -4, ["fluxnetworks:basic_flux_storage"], """
+        Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht.
+        """, "fluxnetz", [("minecraft:redstone_block", 2), 40])
+
+    # --- Himmelszentrale --------------------------------------------------
+    q("zentralbildschirm", "Alles im Blick", 8, 2, [("himmelszentrale:screen", 4)], """
+        Häng den Bildschirm an die Wand und klick mit den anderen Tafeln darauf, dann wächst er.
+        Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Gelb wird bald knapp, Rot steht still.
+        """, "auto", [("minecraft:glowstone_dust", 8), 30])
+    q("himmelstablet", "Die Insel in der Hand", 10, 2, ["himmelszentrale:tablet"], """
+        Dieselbe Übersicht für unterwegs. Bleibt etwas stehen, sagt dir das Tablet nach zehn Sekunden Bescheid.
+        Mit &bZeigen&r siehst du die Anlage sogar durch Wände.
+        """, "zentralbildschirm", [("minecraft:redstone", 16), 30])
+    q("kinoleinwand", "Kino", 10, 4, [("fort", "himmelszentrale:big_screen")], """
+        Mindestens sechs Tafeln zusammen. Je größer der Bildschirm, desto mehr Anlagen passen darauf.
+        """, "himmelstablet", [("himmelszentrale:screen", 4), 40], symbol="himmelszentrale:screen")
+    q("alles_gruen", "Nichts zu tun", 12, 4, [("fort", "himmelszentrale:all_well")], """
+        Fünf Anlagen laufen, und keine will etwas von dir. Lehn dich kurz zurück.
+        """, "kinoleinwand", [("minecraft:cake", 1), 150], "probe", "minecraft:clock")
+
+    # --- Sammeln und sortieren --------------------------------------------
+    q("lagersteuerung", "Ein großes Lager", 10, 0, ["sophisticatedstorage:controller"], """
+        Die Steuerung verbindet alle Fässer und Kisten, die sie berühren, zu einem Lager.
+        Leg hinein, was du willst. Es landet dort, wo schon etwas Gleiches liegt.
+        """, "auto", ["sophisticatedstorage:compacting_upgrade", 50], "haupt")
+    q("leerer_schacht", "Weg damit", 14, 3, ["sophisticatedstorage:void_upgrade"], """
+        Ein Fass mit dieser Erweiterung vernichtet, was nicht mehr hineinpasst. Praktisch gegen Berge von Bruchstein.
+        """, "lagersteuerung", [("minecraft:hopper", 1), 20])
+
+    # --- Abschluss --------------------------------------------------------
+    q("erzstrasse", "Die Erzstraße", 14, 1, [("minecraft:gold_ingot", 64), ("minecraft:iron_ingot", 256), ("minecraft:copper_ingot", 256)], """
+        Rohstoffe, Kiste, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet.
+        Womit du schmilzt, ist egal: ein paar schnelle Öfen reichen. Mehr Barren aus jedem Erz bringen die Sternengießerei und Mekanism, beide haben ihr eigenes freiwilliges Kapitel.
+        """, "lagersteuerung", [("minecraft:iron_block", 8), 100], "haupt",
+      symbol="minecraft:iron_ingot")
+    k.meilenstein("roh3", "Tiefer hinein", 18, 0, """
+        Dritte Stufe. Platin, Iridium und Endstein kommen dazu.
+        """, ["strom2", "erzstrasse"], [("minecraft:gold_block", 2), 150], "minecraft:end_stone")
+    q("ende2", "Ein Dorf passt noch in den Himmel", 20, 0, [("haken", "Bereit für Nachbarn")], """
+        Strom und Erz hast du im Griff. Was fehlt, sind Leute, die etwas damit anfangen können.
+        In Kapitel 3 zieht eine kleine Stadt ein.
+        """, "roh3", [("minecraft:emerald", 16), ("minecraft:experience_bottle", 32), 300], "ziel", "minecraft:bell")
+
+    # --- Herausforderungen ------------------------------------------------
+    q("millionen", "Viel Erz, wenig Arbeit", 16, 2.5, [("minecraft:diamond", 64), ("minecraft:gold_ingot", 256)], """
+        Ein ganzer Stapel Diamanten, und du hast keinen einzigen davon selbst geschlagen.
+        """, "erzstrasse", [("minecraft:enchanted_golden_apple", 1), 200], "probe")
+    q("alle_metalle", "Metallsammlung", 20, -2,
+      ["alltheores:tin_ingot", "alltheores:lead_ingot", "alltheores:silver_ingot", "alltheores:nickel_ingot",
+       "alltheores:aluminum_ingot", "alltheores:zinc_ingot", "alltheores:uranium_ingot", "alltheores:osmium_ingot"], """
+        Von jedem eins. Im Kapitel deines Rohstoff-Wegs steht, wie du an die seltenen kommst.
+        """, "auto", [("minecraft:diamond", 4), 150], "probe", ohne_linie=True)
+
+    # --- Bessere Öfen -----------------------------------------------------
+    q("diamantofen", "Diamanten im Feuer", 8, 6, ["ironfurnaces:diamond_furnace"], """
+        Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft.
+        """, ["goldofen", "strom1"], [("minecraft:diamond", 2), 50], ohne_linie=True)
+    q("ofeneinsatz", "Eingebaut", 10, 6, ["ironfurnaces:augment_speed", "ironfurnaces:augment_fuel"], """
+        Ein Einsatz macht den Ofen doppelt so schnell oder sparsam. Zwei weitere machen aus ihm einen Schmelzofen oder Räucherofen.
+        """, "diamantofen", [("minecraft:charcoal", 32), 40])
+    q("ofenfabrik", "Sechs Öfen in einem", 12, 6, ["ironfurnaces:augment_factory", "ironfurnaces:emerald_furnace"], """
+        Der Fabrik-Einsatz heizt mit Strom und schmilzt ab dem Diamantofen sechs Stapel gleichzeitig. Kohle brauchst du dann nicht mehr.
+        """, "ofeneinsatz", [("minecraft:emerald", 4), 80])
+
+    q("schubladensteuerung", "Eine Wand voller Schubladen", 14, 5,
+      ["functionalstorage:storage_controller", "functionalstorage:linking_tool"], """
+        Klick mit dem Verbindungswerkzeug erst die Steuerung an, dann deine Schubladen. Danach ist alles ein Lager.
+        Mit einem Speicherbus an der Steuerung sieht später auch dein ME-Netz hinein.
+        """, ["lagersteuerung", "schublade"], [("minecraft:quartz", 16), 50])
+    q("jetpack", "Bitte anschnallen", 12, -6, ["ironjetpacks:jetpack"], """
+        Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen.
+        &bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst.
+        """, "fluxsteuerung", [("minecraft:leather", 8), 60])
+    q("zeitflasche", "Zeit sparen", 0, 4, ["tiab:time_in_a_bottle"], """
+        Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller.
+        Jeder weitere Klick verdoppelt das Tempo. Unsere eigenen Mods wie Planet, Sturm oder Weltenbaum behalten ihr Tempo.
+        """, "diamant", [("minecraft:clock", 1), 50])
+    q("immer_an", "Hier läuft es weiter", 2, 4, [("haken", "Meine Insel läuft immer")], """
+        Maschinen stehen still, wenn du zu weit weg bist. Drück &bM&r für die Karte, dann &bC&r für die Chunks.
+        Zieh mit der linken Maustaste über deine Insel, dann gehört sie dir. Zieh mit &bUmschalt&r noch einmal darüber, dann läuft sie immer. 100 Chunks sind frei.
+        """, "diamant", [("minecraft:map", 1), 30], "info", "minecraft:filled_map")
+    return k

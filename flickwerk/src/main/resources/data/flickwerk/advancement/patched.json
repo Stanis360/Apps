@@ -1,0 +1,19 @@
+{
+  "parent": "flickwerk:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:crafting_table"
+    },
+    "title": {
+      "translate": "advancement.flickwerk.patched"
+    },
+    "description": {
+      "translate": "advancement.flickwerk.patched.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

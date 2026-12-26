@@ -1,0 +1,1052 @@
+[
+ {
+  "name": "AdvancedAE",
+  "projekt": 1084104,
+  "datei": 7668664,
+  "jar": "AdvancedAE-1.6.10-1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/advancedae"
+ },
+ {
+  "name": "AE2 Import Export Card",
+  "projekt": 982512,
+  "datei": 8755248,
+  "jar": "ae2importexportcard-1.21.1-1.6.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ae2-import-export-card"
+ },
+ {
+  "name": "AE2 JEI Integration",
+  "projekt": 1074338,
+  "datei": 7727898,
+  "jar": "ae2jeiintegration-1.2.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ae2-jei-integration"
+ },
+ {
+  "name": "AE2 Things [Forge]",
+  "projekt": 609977,
+  "datei": 5637783,
+  "jar": "AE2-Things-1.4.2-beta.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ae2-things-forge"
+ },
+ {
+  "name": "AE2: Crafting Tree",
+  "projekt": 1086241,
+  "datei": 7182163,
+  "jar": "ae2ct-1.21.1-1.1.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ae2-crafting-tree"
+ },
+ {
+  "name": "AEInfinityBooster",
+  "projekt": 559313,
+  "datei": 8377914,
+  "jar": "aeinfinitybooster-neoforge-1.21.1-1.0.0.58.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/aeinfinitybooster"
+ },
+ {
+  "name": "AllTheCompressed",
+  "projekt": 514045,
+  "datei": 7361502,
+  "jar": "allthecompressed-1.21.1-4.4.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/allthecompressed"
+ },
+ {
+  "name": "Almost Unified",
+  "projekt": 633823,
+  "datei": 8127603,
+  "jar": "almostunified-neoforge-1.21.1-1.4.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/almostunified"
+ },
+ {
+  "name": "Apothic Attributes",
+  "projekt": 898963,
+  "datei": 9006294,
+  "jar": "ApothicAttributes-1.21.1-2.11.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/apothic-attributes"
+ },
+ {
+  "name": "Apothic Enchanting",
+  "projekt": 1063926,
+  "datei": 9095862,
+  "jar": "ApothicEnchanting-1.21.1-1.6.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/apothic-enchanting"
+ },
+ {
+  "name": "AppleSkin",
+  "projekt": 248787,
+  "datei": 7854442,
+  "jar": "appleskin-neoforge-mc1.21-3.0.9.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/appleskin"
+ },
+ {
+  "name": "Applied Energistics 2",
+  "projekt": 223794,
+  "datei": 7027323,
+  "jar": "appliedenergistics2-19.2.17.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2"
+ },
+ {
+  "name": "Applied Energistics 2 Wireless Terminals",
+  "projekt": 459929,
+  "datei": 8450398,
+  "jar": "ae2wtlib-19.5.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2-wireless-terminals"
+ },
+ {
+  "name": "Applied Flux",
+  "projekt": 965012,
+  "datei": 8204513,
+  "jar": "AppliedFlux-1.21-2.1.5-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/applied-flux"
+ },
+ {
+  "name": "Applied Mekanistics",
+  "projekt": 574300,
+  "datei": 7096962,
+  "jar": "Applied-Mekanistics-1.6.3.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/applied-mekanistics"
+ },
+ {
+  "name": "Architectury API",
+  "projekt": 419699,
+  "datei": 9608861,
+  "jar": "architectury-13.0.12-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/architectury-api"
+ },
+ {
+  "name": "Ars Elemental",
+  "projekt": 561470,
+  "datei": 9057244,
+  "jar": "ars_elemental-1.21.1-0.7.10.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ars-elemental"
+ },
+ {
+  "name": "Ars Nouveau",
+  "projekt": 401955,
+  "datei": 9924713,
+  "jar": "ars_nouveau-1.21.1-5.14.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ars-nouveau"
+ },
+ {
+  "name": "Ars Énergistique",
+  "projekt": 905641,
+  "datei": 6203425,
+  "jar": "arseng-2.1.1-beta.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ars-energistique"
+ },
+ {
+  "name": "Athena",
+  "projekt": 841890,
+  "datei": 8061947,
+  "jar": "athena-neoforge-1.21.1-4.0.6.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/athena"
+ },
+ {
+  "name": "ATO - All the Ores",
+  "projekt": 405593,
+  "datei": 7825464,
+  "jar": "alltheores-3.2.0_neoforge_1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ato"
+ },
+ {
+  "name": "Balm",
+  "projekt": 531761,
+  "datei": 9406246,
+  "jar": "balm-neoforge-1.21.1-21.0.67.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/balm"
+ },
+ {
+  "name": "Bibliocraft Legacy",
+  "projekt": 1122260,
+  "datei": 8898574,
+  "jar": "bibliocraft-1.21.1-1.6.6.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/bibliocraft-legacy"
+ },
+ {
+  "name": "Bookshelf",
+  "projekt": 228525,
+  "datei": 7606240,
+  "jar": "bookshelf-neoforge-1.21.1-21.1.81.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/bookshelf"
+ },
+ {
+  "name": "Building Gadgets",
+  "projekt": 298187,
+  "datei": 6850515,
+  "jar": "buildinggadgets2-1.3.9.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/building-gadgets"
+ },
+ {
+  "name": "Carry On",
+  "projekt": 274259,
+  "datei": 8512888,
+  "jar": "carryon-neoforge-1.21.1-2.2.6.13.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/carry-on"
+ },
+ {
+  "name": "Chipped",
+  "projekt": 456956,
+  "datei": 5813117,
+  "jar": "chipped-neoforge-1.21.1-4.0.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/chipped"
+ },
+ {
+  "name": "Chisel Chipped Integration",
+  "projekt": 971089,
+  "datei": 6693853,
+  "jar": "chisel_chipped_integration-v1.3.9-1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/chisel-chipped-integration"
+ },
+ {
+  "name": "Chisel Reborn [Forge/Fabric/NeoForge]",
+  "projekt": 551763,
+  "datei": 8288925,
+  "jar": "chisel-neoforge-2.0.1+mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/chisel-reborn"
+ },
+ {
+  "name": "Clumps",
+  "projekt": 256717,
+  "datei": 5623731,
+  "jar": "Clumps-neoforge-1.21.1-19.0.0.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/clumps"
+ },
+ {
+  "name": "Cobblegen Galore",
+  "projekt": 1108467,
+  "datei": 8523192,
+  "jar": "cobblegengalore-1.21.1-0.2.9.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cobblegen-galore"
+ },
+ {
+  "name": "CodeChicken Lib 1.8.+",
+  "projekt": 242818,
+  "datei": 8491811,
+  "jar": "CodeChickenLib-1.21.1-4.6.1.529.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/codechicken-lib-1-8"
+ },
+ {
+  "name": "Compact Machines",
+  "projekt": 224218,
+  "datei": 7621553,
+  "jar": "compactmachines-neoforge-7.0.81.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/compact-machines"
+ },
+ {
+  "name": "Connected Glass",
+  "projekt": 383129,
+  "datei": 6811960,
+  "jar": "connectedglass-1.1.14-neoforge-mc1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/connected-glass"
+ },
+ {
+  "name": "ConnectedTexturesMod",
+  "projekt": 267602,
+  "datei": 5587515,
+  "jar": "CTM-1.21-1.2.1+3.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ctm"
+ },
+ {
+  "name": "Construction Wand - KOTS",
+  "projekt": 1382688,
+  "datei": 9746167,
+  "jar": "constructionwand-kots-1.21.1-2.16.14.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/construction-wand-kots"
+ },
+ {
+  "name": "Controlling",
+  "projekt": 250398,
+  "datei": 9874881,
+  "jar": "Controlling-neoforge-1.21.1-19.0.7.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/controlling"
+ },
+ {
+  "name": "Cooking for Blockheads",
+  "projekt": 231484,
+  "datei": 9647375,
+  "jar": "cookingforblockheads-neoforge-1.21.1-21.1.25.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cooking-for-blockheads"
+ },
+ {
+  "name": "Cosmetic Armor Reworked",
+  "projekt": 237307,
+  "datei": 5610814,
+  "jar": "cosmeticarmorreworked-1.21.1-v1-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cosmetic-armor-reworked"
+ },
+ {
+  "name": "Crafting on a stick",
+  "projekt": 577850,
+  "datei": 8382581,
+  "jar": "crafting_on_a_stick-1.21.0.6.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick"
+ },
+ {
+  "name": "Crafting Tweaks",
+  "projekt": 233071,
+  "datei": 8697050,
+  "jar": "craftingtweaks-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/crafting-tweaks"
+ },
+ {
+  "name": "Cryonic Config",
+  "projekt": 1208896,
+  "datei": 7344729,
+  "jar": "cryonicconfig-neoforge-1.0.0+mc1.21.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cryonicconfig"
+ },
+ {
+  "name": "Crystalix",
+  "projekt": 1187033,
+  "datei": 9251153,
+  "jar": "crystalix-3.0.3.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/crystalix"
+ },
+ {
+  "name": "Cucumber Library",
+  "projekt": 272335,
+  "datei": 8035802,
+  "jar": "Cucumber-1.21.1-8.0.16.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/cucumber"
+ },
+ {
+  "name": "Curios API",
+  "projekt": 309927,
+  "datei": 9806453,
+  "jar": "curios-neoforge-9.6.1-1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/curios"
+ },
+ {
+  "name": "Dark Mode Everywhere",
+  "projekt": 574123,
+  "datei": 6470153,
+  "jar": "darkmodeeverywhere-1.21-1.3.5.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/dark-mode-everywhere"
+ },
+ {
+  "name": "Default Options",
+  "projekt": 232131,
+  "datei": 8498229,
+  "jar": "defaultoptions-neoforge-1.21.1-21.1.8.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/default-options"
+ },
+ {
+  "name": "Dyenamics",
+  "projekt": 509276,
+  "datei": 9011797,
+  "jar": "dyenamics-1.21.1-3.5.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/dyenamics"
+ },
+ {
+  "name": "Dyenamics and Friends",
+  "projekt": 709617,
+  "datei": 7204108,
+  "jar": "dyenamicsandfriends-1.21.1-2.2.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/dyenamicsandfriends"
+ },
+ {
+  "name": "Easy Villagers",
+  "projekt": 400514,
+  "datei": 9289481,
+  "jar": "easy-villagers-neoforge-1.21.1-1.1.49.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers"
+ },
+ {
+  "name": "Enchantment Descriptions",
+  "projekt": 250419,
+  "datei": 8693034,
+  "jar": "enchdesc-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/enchantment-descriptions"
+ },
+ {
+  "name": "Ender Storage 1.8.+",
+  "projekt": 245174,
+  "datei": 6159037,
+  "jar": "EnderStorage-1.21.1-2.13.0.191.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ender-storage-1-8"
+ },
+ {
+  "name": "Entity Culling",
+  "projekt": 448233,
+  "datei": 9100286,
+  "jar": "entityculling-neoforge-1.11.3-mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/entityculling"
+ },
+ {
+  "name": "Expanded AE",
+  "projekt": 1213351,
+  "datei": 6910849,
+  "jar": "expandedae-2.1.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/expanded-ae"
+ },
+ {
+  "name": "ExtendedAE",
+  "projekt": 892005,
+  "datei": 7727948,
+  "jar": "ExtendedAE-1.21-2.2.30-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider"
+ },
+ {
+  "name": "Extreme sound muffler - (Neo)Forge",
+  "projekt": 363363,
+  "datei": 9039351,
+  "jar": "ExtremeSoundMuffler-3.57_NeoForge-1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/extreme-sound-muffler"
+ },
+ {
+  "name": "Farmer&#39;s Delight",
+  "projekt": 398521,
+  "datei": 8765184,
+  "jar": "FarmersDelight-1.21.1-1.3.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/farmers-delight"
+ },
+ {
+  "name": "FerriteCore ((Neo)Forge)",
+  "projekt": 429235,
+  "datei": 7524151,
+  "jar": "ferritecore-7.0.3-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ferritecore"
+ },
+ {
+  "name": "FindMe",
+  "projekt": 291936,
+  "datei": 9617696,
+  "jar": "findme-3.3.5-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/findme"
+ },
+ {
+  "name": "Flux Networks",
+  "projekt": 248020,
+  "datei": 6089446,
+  "jar": "FluxNetworks-1.21.1-8.0.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/flux-networks"
+ },
+ {
+  "name": "Forgiving Void",
+  "projekt": 271009,
+  "datei": 7966159,
+  "jar": "forgivingvoid-neoforge-1.21.1-21.1.7.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/forgiving-void"
+ },
+ {
+  "name": "FramedBlocks",
+  "projekt": 441647,
+  "datei": 9137677,
+  "jar": "FramedBlocks-10.6.3.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/framedblocks"
+ },
+ {
+  "name": "FTB Chunks (NeoForge)",
+  "projekt": 314906,
+  "datei": 8791113,
+  "jar": "ftb-chunks-neoforge-2101.1.22.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge"
+ },
+ {
+  "name": "FTB Essentials (Forge &amp; Fabric)",
+  "projekt": 410811,
+  "datei": 8442866,
+  "jar": "ftb-essentials-neoforge-2101.1.10.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-essentials"
+ },
+ {
+  "name": "FTB Library (NeoForge)",
+  "projekt": 404465,
+  "datei": 8569579,
+  "jar": "ftb-library-neoforge-2101.1.35.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-library-forge"
+ },
+ {
+  "name": "FTB Quests (NeoForge)",
+  "projekt": 289412,
+  "datei": 8589821,
+  "jar": "ftb-quests-neoforge-2101.1.30.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-quests-forge"
+ },
+ {
+  "name": "FTB Teams (NeoForge)",
+  "projekt": 404468,
+  "datei": 7878281,
+  "jar": "ftb-teams-neoforge-2101.1.10.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-teams-forge"
+ },
+ {
+  "name": "FTB Ultimine (NeoForge)",
+  "projekt": 386134,
+  "datei": 8231400,
+  "jar": "ftb-ultimine-neoforge-2101.1.15.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-ultimine-forge"
+ },
+ {
+  "name": "FTB XMod Compat",
+  "projekt": 889915,
+  "datei": 8520191,
+  "jar": "ftb-xmod-compat-neoforge-21.1.10.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/ftb-xmod-compat"
+ },
+ {
+  "name": "Functional Storage",
+  "projekt": 556861,
+  "datei": 8459097,
+  "jar": "functionalstorage-1.21.1-1.5.8.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/functional-storage"
+ },
+ {
+  "name": "Fusion (Connected Textures)",
+  "projekt": 854949,
+  "datei": 9070353,
+  "jar": "fusion-1.3.16-neoforge-mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/fusion-connected-textures"
+ },
+ {
+  "name": "GeckoLib",
+  "projekt": 388172,
+  "datei": 9939003,
+  "jar": "geckolib-neoforge-1.21.1-4.9.6.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/geckolib"
+ },
+ {
+  "name": "Glassential Renewed",
+  "projekt": 945149,
+  "datei": 9967397,
+  "jar": "Glassential-renewed-1.21.1-3.4.8.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/glassential-renewed"
+ },
+ {
+  "name": "Glodium",
+  "projekt": 957920,
+  "datei": 5821676,
+  "jar": "Glodium-1.21-2.2-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/glodium"
+ },
+ {
+  "name": "GraveStone Mod",
+  "projekt": 238551,
+  "datei": 8671622,
+  "jar": "gravestone-neoforge-1.21.1-1.0.40.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/gravestone-mod"
+ },
+ {
+  "name": "GuideME",
+  "projekt": 1173950,
+  "datei": 9366366,
+  "jar": "guideme-21.1.22.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/guideme"
+ },
+ {
+  "name": "Handcrafted",
+  "projekt": 538214,
+  "datei": 6330030,
+  "jar": "handcrafted-neoforge-1.21.1-4.0.3.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/handcrafted"
+ },
+ {
+  "name": "ImmediatelyFast",
+  "projekt": 686911,
+  "datei": 8875640,
+  "jar": "ImmediatelyFast-NeoForge-1.6.14+1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/immediatelyfast"
+ },
+ {
+  "name": "Inventory Tweaks - ReFoxed",
+  "projekt": 976858,
+  "datei": 9488021,
+  "jar": "invtweaks-1.21.1-1.4.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/inventory-tweaks-refoxed"
+ },
+ {
+  "name": "Iris Shaders",
+  "projekt": 455508,
+  "datei": 6661598,
+  "jar": "iris-neoforge-1.8.12+mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/irisshaders"
+ },
+ {
+  "name": "Iron Furnaces",
+  "projekt": 237664,
+  "datei": 7034259,
+  "jar": "ironfurnaces-neoforge-1.21.1-4.3.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/iron-furnaces"
+ },
+ {
+  "name": "Iron Jetpacks",
+  "projekt": 284497,
+  "datei": 7105279,
+  "jar": "IronJetpacks-1.21.1-8.0.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/iron-jetpacks"
+ },
+ {
+  "name": "Jade Addons (Neo/Forge)",
+  "projekt": 583345,
+  "datei": 9056575,
+  "jar": "JadeAddons-1.21.1-NeoForge-6.1.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/jade-addons"
+ },
+ {
+  "name": "Jade 🔍",
+  "projekt": 324717,
+  "datei": 8591319,
+  "jar": "Jade-1.21.1-NeoForge-15.10.6.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/jade"
+ },
+ {
+  "name": "Just Enough Items (JEI)",
+  "projekt": 238222,
+  "datei": 9205121,
+  "jar": "jei-1.21.1-neoforge-19.64.0.455.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/jei"
+ },
+ {
+  "name": "KleeSlabs",
+  "projekt": 241895,
+  "datei": 8163148,
+  "jar": "kleeslabs-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/kleeslabs"
+ },
+ {
+  "name": "KubeJS",
+  "projekt": 238086,
+  "datei": 8715199,
+  "jar": "kubejs-neoforge-2101.7.2-build.374.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/kubejs"
+ },
+ {
+  "name": "LaserIO",
+  "projekt": 626839,
+  "datei": 5730007,
+  "jar": "laserio-1.9.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/laserio"
+ },
+ {
+  "name": "LibX",
+  "projekt": 412525,
+  "datei": 7446147,
+  "jar": "LibX-1.21.1-6.0.9.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/libx"
+ },
+ {
+  "name": "Lighty",
+  "projekt": 986380,
+  "datei": 6016053,
+  "jar": "lighty-neoforge-3.0.0-beta.8+1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/lighty"
+ },
+ {
+  "name": "Lithium (Fabric/NeoForge)",
+  "projekt": 360438,
+  "datei": 8330365,
+  "jar": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/lithium"
+ },
+ {
+  "name": "Luminax",
+  "projekt": 1165932,
+  "datei": 6924618,
+  "jar": "luminax-1.3.1_neoforge_1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/luminax"
+ },
+ {
+  "name": "Macaw&#39;s Bridges",
+  "projekt": 351725,
+  "datei": 7627896,
+  "jar": "mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-bridges"
+ },
+ {
+  "name": "Macaw&#39;s Doors",
+  "projekt": 378646,
+  "datei": 7618651,
+  "jar": "mcw-doors-1.1.5-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-doors"
+ },
+ {
+  "name": "Macaw&#39;s Fences and Walls",
+  "projekt": 453925,
+  "datei": 7308338,
+  "jar": "mcw-mcwfences-1.2.1-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-fences-and-walls"
+ },
+ {
+  "name": "Macaw&#39;s Furniture",
+  "projekt": 359540,
+  "datei": 7255584,
+  "jar": "mcw-furniture-3.4.1-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-furniture"
+ },
+ {
+  "name": "Macaw&#39;s Lights and Lamps",
+  "projekt": 502372,
+  "datei": 7304075,
+  "jar": "mcw-lights-1.1.5-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-lights-and-lamps"
+ },
+ {
+  "name": "Macaw&#39;s Paintings",
+  "projekt": 438116,
+  "datei": 7845033,
+  "jar": "mcw-paintings-1.1.0-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-paintings"
+ },
+ {
+  "name": "Macaw&#39;s Paths and Pavings",
+  "projekt": 629153,
+  "datei": 7029451,
+  "jar": "mcw-mcwpaths-1.1.1-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-paths-and-pavings"
+ },
+ {
+  "name": "Macaw&#39;s Roofs",
+  "projekt": 352039,
+  "datei": 6494399,
+  "jar": "mcw-roofs-2.3.2-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-roofs"
+ },
+ {
+  "name": "Macaw&#39;s Trapdoors",
+  "projekt": 400933,
+  "datei": 7256148,
+  "jar": "mcw-trapdoors-1.1.5-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-trapdoors"
+ },
+ {
+  "name": "Macaw&#39;s Windows",
+  "projekt": 363569,
+  "datei": 7317672,
+  "jar": "mcw-mcwwindows-2.4.2-mc1.21.1neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/macaws-windows"
+ },
+ {
+  "name": "Mama&#39;s Happy Hallows",
+  "projekt": 1334974,
+  "datei": 9834697,
+  "jar": "happyhallows-1.21.1-5.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mamas-happy-hallows"
+ },
+ {
+  "name": "Mama&#39;s Herbs and Harvest",
+  "projekt": 1130473,
+  "datei": 9837799,
+  "jar": "herbsandharvest-1.21.1-26.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mamas-herbs-and-harvest"
+ },
+ {
+  "name": "ME Requester",
+  "projekt": 688367,
+  "datei": 9714170,
+  "jar": "merequester-neoforge-1.21.1-1.5.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/merequester"
+ },
+ {
+  "name": "MEGA Cells",
+  "projekt": 622112,
+  "datei": 7952621,
+  "jar": "megacells-4.11.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mega-cells"
+ },
+ {
+  "name": "Mekanism",
+  "projekt": 268560,
+  "datei": 7904058,
+  "jar": "Mekanism-1.21.1-10.7.19.85.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mekanism"
+ },
+ {
+  "name": "Mekanism Tools",
+  "projekt": 268567,
+  "datei": 7904062,
+  "jar": "MekanismTools-1.21.1-10.7.19.85.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mekanism-tools"
+ },
+ {
+  "name": "MezzConfig",
+  "projekt": 1689768,
+  "datei": 9527937,
+  "jar": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mezzconfig"
+ },
+ {
+  "name": "ModernFix",
+  "projekt": 790626,
+  "datei": 9861439,
+  "jar": "modernfix-neoforge-5.28.0-mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/modernfix"
+ },
+ {
+  "name": "Modular Routers",
+  "projekt": 250294,
+  "datei": 9119568,
+  "jar": "modular-routers-13.2.7+mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/modular-routers"
+ },
+ {
+  "name": "Moonlight Lib",
+  "projekt": 499980,
+  "datei": 9960768,
+  "jar": "moonlight-1.21.1-3.9.2-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/selene"
+ },
+ {
+  "name": "Mouse Tweaks",
+  "projekt": 60089,
+  "datei": 5637846,
+  "jar": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/mouse-tweaks"
+ },
+ {
+  "name": "OpenBlocks Elevator",
+  "projekt": 250832,
+  "datei": 6199696,
+  "jar": "elevatorid-neoforge-1.21.1-1.11.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/openblocks-elevator"
+ },
+ {
+  "name": "Patchouli",
+  "projekt": 306770,
+  "datei": 7730942,
+  "jar": "Patchouli-1.21.1-93-NEOFORGE.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/patchouli"
+ },
+ {
+  "name": "Pipez",
+  "projekt": 443900,
+  "datei": 8351631,
+  "jar": "pipez-neoforge-1.21.1-1.2.31.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/pipez"
+ },
+ {
+  "name": "Pipez Lag Fix",
+  "projekt": 1446489,
+  "datei": 8113984,
+  "jar": "pipezlagfix-1.21.1-1.1.0.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/pipez-lag-fix"
+ },
+ {
+  "name": "Placebo",
+  "projekt": 283644,
+  "datei": 9153039,
+  "jar": "Placebo-1.21.1-9.9.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/placebo"
+ },
+ {
+  "name": "PolyLib",
+  "projekt": 576589,
+  "datei": 7140477,
+  "jar": "polylib-2100.1.0-build.183-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/polylib"
+ },
+ {
+  "name": "Polymorph",
+  "projekt": 388800,
+  "datei": 6794589,
+  "jar": "polymorph-neoforge-1.1.0+1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/polymorph"
+ },
+ {
+  "name": "Prickle",
+  "projekt": 1023259,
+  "datei": 6961457,
+  "jar": "prickle-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/prickle"
+ },
+ {
+  "name": "Pylons",
+  "projekt": 518211,
+  "datei": 7589396,
+  "jar": "pylons-1.21.1-5.4.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/pylons"
+ },
+ {
+  "name": "Rechiseled",
+  "projekt": 558998,
+  "datei": 8875899,
+  "jar": "rechiseled-1.2.6-neoforge-mc1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/rechiseled"
+ },
+ {
+  "name": "Rechiseled: Chipped",
+  "projekt": 1007578,
+  "datei": 7524185,
+  "jar": "rechiseled_chipped-2.0-1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/rechiseled-chipped"
+ },
+ {
+  "name": "Resourceful Lib",
+  "projekt": 570073,
+  "datei": 5973188,
+  "jar": "resourcefullib-neoforge-1.21-3.0.12.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/resourceful-lib"
+ },
+ {
+  "name": "Rhino",
+  "projekt": 416294,
+  "datei": 8463898,
+  "jar": "rhino-2101.2.8-build.91.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/rhino"
+ },
+ {
+  "name": "Searchables",
+  "projekt": 858542,
+  "datei": 5831692,
+  "jar": "Searchables-neoforge-1.21.1-1.0.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/searchables"
+ },
+ {
+  "name": "Shrink.",
+  "projekt": 426386,
+  "datei": 6194054,
+  "jar": "shrink-2.0.1.47-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/shrink_"
+ },
+ {
+  "name": "Simple Backups",
+  "projekt": 583228,
+  "datei": 7151913,
+  "jar": "SimpleBackups-1.21-4.0.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/simple-backups"
+ },
+ {
+  "name": "Simple Magnets",
+  "projekt": 394140,
+  "datei": 6316527,
+  "jar": "simplemagnets-1.1.12c-neoforge-mc1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/simple-magnets"
+ },
+ {
+  "name": "Simply Light",
+  "projekt": 300331,
+  "datei": 6219029,
+  "jar": "simplylight-1.5.3+1.21.1-b4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/simply-light"
+ },
+ {
+  "name": "Sky GUIs",
+  "projekt": 557696,
+  "datei": 8799977,
+  "jar": "SkyGUIs-21.1.10.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/sky-guis"
+ },
+ {
+  "name": "Skyblock Builder",
+  "projekt": 446691,
+  "datei": 9908304,
+  "jar": "SkyblockBuilder-21.1.39.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/skyblock-builder"
+ },
+ {
+  "name": "Sodium",
+  "projekt": 394468,
+  "datei": 6382651,
+  "jar": "sodium-neoforge-0.6.13+mc1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/sodium"
+ },
+ {
+  "name": "Sophisticated Backpacks",
+  "projekt": 422301,
+  "datei": 9758733,
+  "jar": "sophisticatedbackpacks-1.21.1-3.26.23.2263.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks"
+ },
+ {
+  "name": "Sophisticated Core",
+  "projekt": 618298,
+  "datei": 9893448,
+  "jar": "sophisticatedcore-1.21.1-1.5.44.2506.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-core"
+ },
+ {
+  "name": "Sophisticated Storage",
+  "projekt": 619320,
+  "datei": 9922514,
+  "jar": "sophisticatedstorage-1.21.1-1.6.24.2256.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage"
+ },
+ {
+  "name": "Sound Physics Remastered",
+  "projekt": 535489,
+  "datei": 9279974,
+  "jar": "sound-physics-remastered-neoforge-1.21.1-1.5.2.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/sound-physics-remastered"
+ },
+ {
+  "name": "spark",
+  "projekt": 361579,
+  "datei": 6225208,
+  "jar": "spark-1.10.124-neoforge.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/spark"
+ },
+ {
+  "name": "SuperMartijn642&#39;s Config Lib",
+  "projekt": 438332,
+  "datei": 5546996,
+  "jar": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-config-lib"
+ },
+ {
+  "name": "SuperMartijn642&#39;s Core Lib",
+  "projekt": 454372,
+  "datei": 9689805,
+  "jar": "supermartijn642corelib-1.1.26b-neoforge-mc1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/supermartijn642s-core-lib"
+ },
+ {
+  "name": "Supplementaries",
+  "projekt": 412082,
+  "datei": 8194573,
+  "jar": "supplementaries-neoforge-1.21.1-3.6.7.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/supplementaries"
+ },
+ {
+  "name": "Time in a Bottle",
+  "projekt": 895919,
+  "datei": 7555622,
+  "jar": "tiab-neoforge-6.5.4.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/time-in-a-bottle"
+ },
+ {
+  "name": "Titanium",
+  "projekt": 287342,
+  "datei": 9627555,
+  "jar": "titanium-1.21-4.0.56.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/titanium"
+ },
+ {
+  "name": "Toast Control",
+  "projekt": 271740,
+  "datei": 6751464,
+  "jar": "ToastControl-1.21.1-9.0.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/toast-control"
+ },
+ {
+  "name": "Torchmaster",
+  "projekt": 254268,
+  "datei": 8949981,
+  "jar": "torchmaster-neoforge-1.21.1-21.1.13.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/torchmaster"
+ },
+ {
+  "name": "Trash Cans",
+  "projekt": 394535,
+  "datei": 9289326,
+  "jar": "trashcans-1.1.2-neoforge-mc1.21.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/trash-cans"
+ },
+ {
+  "name": "TrashSlot",
+  "projekt": 235577,
+  "datei": 8163135,
+  "jar": "trashslot-neoforge-1.21.1-21.1.11.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/trashslot"
+ },
+ {
+  "name": "Waystones",
+  "projekt": 245755,
+  "datei": 9626089,
+  "jar": "waystones-neoforge-1.21.1-21.1.47.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/waystones"
+ },
+ {
+  "name": "Xtones Reworked",
+  "projekt": 694231,
+  "datei": 7032490,
+  "jar": "xtonesreworked-1.1.1-1.21.1.jar",
+  "seite": "https://www.curseforge.com/minecraft/mc-mods/xtones-reworked"
+ }
+]

@@ -1,0 +1,3 @@
+[general]
+	# Das Startbuch ist unser Questbuch, siehe kubejs/server_scripts/40_startbuch.js.
+	spawnBook = false

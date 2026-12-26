@@ -1,0 +1,757 @@
+{
+	autofocus_id: "7653E210D0CF73F5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "sterne"
+	group: "12EA299E79B3C753"
+	icon: {
+		id: "miniplanet:star_cradle"
+	}
+	id: "2D0345FEFE0263B7"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7653E210D0CF73F5"
+			shape: "pentagon"
+			size: 1.75d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3D9C53F4C17D2FA3"
+					stage: "himmelszucht_roh5"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "1F46F241D5321D33"
+					item: {
+						count: 1
+						id: "minecraft:diamond_block"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "3A79E2B6A1305157"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"1CF3BD28C312E333"
+			]
+			icon: {
+				id: "minecraft:netherite_block"
+			}
+		}
+		{
+			id: "3220DD71D9BEDBE3"
+			shape: "pentagon"
+			size: 1.75d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7505DBFBDD640FDF"
+					stage: "himmelszucht_stern"
+					team_stage: true
+					type: "gamestage"
+				}
+			]
+			rewards: [
+				{
+					id: "021CAD81275279D7"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "6E1CC8EB242E9CB1"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"0DF45A37E7DA48B1"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+		}
+		{
+			id: "0DF45A37E7DA48B1"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2C49EE00445D28E1"
+					item: {
+						count: 1
+						id: "sternengiesserei:moon_silver_ingot"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2F7EFD2F9729EDA3"
+					item: {
+						count: 1
+						id: "sternengiesserei:moon_silver_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "306DEFDD24AC1729"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"7653E210D0CF73F5"
+			]
+		}
+		{
+			id: "08D225781C53B71D"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "04CB34171936FBF3"
+					item: {
+						count: 1
+						id: "sternengiesserei:lightning_gold_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "784FDA3093C1B569"
+					item: {
+						count: 1
+						id: "sternengiesserei:void_steel_ingot"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "12BEB43F5975E5E9"
+					item: {
+						count: 1
+						id: "sternengiesserei:moon_silver_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "76A153D5200D9243"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"3220DD71D9BEDBE3"
+			]
+		}
+		{
+			id: "588B02E72C31A4CD"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "73A98B1952AA7539"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3C3B5C0360DCAEC9"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"3220DD71D9BEDBE3"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			hide_dependency_lines: true
+		}
+		{
+			id: "257F1B990C017823"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "04D43341B9EAA2D3"
+					item: {
+						count: 1
+						id: "himmelszucht:ewiger_funke"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "497749C9B068EA0B"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"3220DD71D9BEDBE3"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "207096AC0915F783"
+			shape: "square"
+			size: 1.25d
+			x: 11.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "09797A17F763D25D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "447DAEBEC7739FAD"
+					item: {
+						count: 1
+						id: "minecraft:cake"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3A069705F626373F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"126344B9A7D76427"
+			]
+			icon: {
+				id: "stadtimglas:city"
+			}
+		}
+		{
+			id: "588D6E34EDD5E48F"
+			shape: "square"
+			size: 1.25d
+			x: 13.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "0961F3E22D9A2833"
+					item: {
+						count: 1
+						id: "stadtimglas:clockwork_heart"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "4CBD090DD663B9B9"
+					item: {
+						count: 1
+						id: "stadtimglas:lens"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "39912EDB33D24A65"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"207096AC0915F783"
+			]
+		}
+		{
+			id: "1BD62F128C4C965F"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "6EF9F2D57091ED8B"
+					item: {
+						count: 1
+						id: "stadtimglas:masterpiece"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "317E5885BD96BE1F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"588D6E34EDD5E48F"
+			]
+		}
+		{
+			id: "5ABA5F4C35EB4A55"
+			shape: "square"
+			size: 1.25d
+			x: 16.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "405C31B3CBFB3209"
+					item: {
+						count: 1
+						id: "schwarzesloch:dark_matter"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "22F03D6F0FF3863F"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"3220DD71D9BEDBE3"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "2187CA0D5AA91A8F"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "2C19EE95FEDDD1D7"
+					item: {
+						count: 1
+						id: "weltenbaum:crown_fruit_sky"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "467ECC3BB7943D15"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"3220DD71D9BEDBE3"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "18EBDA0B5E67D1CB"
+			shape: "square"
+			size: 1.25d
+			x: 18.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "3CFC9FA5CE7E3B0B"
+					item: {
+						count: 1
+						id: "himmelszucht:sternenlegierung"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "7239BB5CF87F3CF7"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"08D225781C53B71D"
+				"0F6CD09748D81867"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "4BFB1C2612EDF90B"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "5D66647BDD7C7637"
+					item: {
+						count: 1
+						id: "miniplanet:star_cradle"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "589EA00F4A78F581"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "64F8A22CFFFC4B47"
+					type: "xp"
+					xp: 1500
+				}
+			]
+			dependencies: [
+				"588B02E72C31A4CD"
+				"257F1B990C017823"
+				"1BD62F128C4C965F"
+				"5ABA5F4C35EB4A55"
+				"2187CA0D5AA91A8F"
+				"18EBDA0B5E67D1CB"
+			]
+		}
+		{
+			id: "2CF6C7FFD0414605"
+			shape: "square"
+			size: 1.25d
+			x: 21.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "7DF3789CBD025CF1"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "2BA4D861AAEAB77F"
+					item: {
+						count: 1
+						id: "minecraft:glowstone"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "39B155288E79E865"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"4BFB1C2612EDF90B"
+			]
+			icon: {
+				id: "minecraft:glowstone"
+			}
+		}
+		{
+			id: "3F5591004CE4D3AF"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "6C883C92C83BA3C1"
+					item: {
+						count: 1
+						id: "miniplanet:planet_capsule"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2C0078EFDD9DED21"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "292EEF98BC0AF02D"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"3220DD71D9BEDBE3"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "6EF56606B59F5635"
+			shape: "hexagon"
+			size: 2.0d
+			x: 23.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6232D3892809D693"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "317BC4DEEA3EF931"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "5F11149A119B3127"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					auto: "invisible"
+					id: "710F4EF357050731"
+					stage: "himmelszucht_umlauf"
+					team_reward: true
+					type: "gamestage"
+				}
+			]
+			dependencies: [
+				"2CF6C7FFD0414605"
+				"3F5591004CE4D3AF"
+			]
+			icon: {
+				id: "miniplanet:planet_capsule"
+			}
+		}
+		{
+			id: "783CD59AD813B593"
+			shape: "diamond"
+			size: 1.25d
+			x: 23.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "012B166642080A75"
+					item: {
+						count: 1
+						id: "sternengiesserei:lightning_gold_ingot"
+					}
+					type: "item"
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "258B93A9566B6669"
+					item: {
+						count: 1
+						id: "sternengiesserei:void_steel_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "22A64517F151015D"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			optional: true
+		}
+		{
+			id: "39B3BFCE51C2C25B"
+			shape: "diamond"
+			size: 1.25d
+			x: 25.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "354D5BD742D53189"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "356465F7E51039EB"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6AF039EDA600B799"
+					type: "xp"
+					xp: 2000
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			icon: {
+				id: "miniplanet:star_cradle"
+			}
+			optional: true
+		}
+		{
+			id: "5C819AAB24ADF43B"
+			shape: "hexagon"
+			size: 2.0d
+			x: 25.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "52EDA7686C782B17"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "31B48DF1F3072091"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "52D0047D51606B97"
+					item: {
+						count: 1
+						id: "minecraft:dragon_egg"
+					}
+					type: "item"
+				}
+				{
+					id: "546EEE2F2F22941D"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			dependencies: [
+				"6EF56606B59F5635"
+			]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+		}
+		{
+			id: "1C405E545E46F3B7"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "1F189895784B0619"
+					item: {
+						count: 1
+						id: "ironfurnaces:allthemodium_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "28EA4F8F8A40974B"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "73735105C3968F73"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"0DF45A37E7DA48B1"
+				"12C8EC0A9A3747E5"
+			]
+			optional: true
+		}
+		{
+			id: "1C0FDDBFE3077035"
+			shape: "diamond"
+			size: 1.25d
+			x: 23.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "086E5809CB4EE619"
+					item: {
+						count: 1
+						id: "ironfurnaces:unobtainium_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2D50837E8FFB5615"
+					item: {
+						count: 1
+						id: "minecraft:netherite_block"
+					}
+					type: "item"
+				}
+				{
+					id: "73823BD6D7A9124B"
+					type: "xp"
+					xp: 800
+				}
+			]
+			dependencies: [
+				"783CD59AD813B593"
+			]
+			optional: true
+		}
+	]
+}

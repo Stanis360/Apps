@@ -1,0 +1,26 @@
+{
+  "parent": "flickwerk:root",
+  "display": {
+    "icon": {
+      "id": "flickwerk:large_talisman"
+    },
+    "title": {
+      "translate": "advancement.flickwerk.large"
+    },
+    "description": {
+      "translate": "advancement.flickwerk.large.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "flickwerk:large_talisman"
+          }
+        ]
+      }
+    }
+  }
+}

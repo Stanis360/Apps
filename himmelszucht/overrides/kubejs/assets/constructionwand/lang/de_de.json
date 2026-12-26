@@ -1,0 +1,8 @@
+{
+  "item.constructionwand.stone_wand": "Baustab aus Stein",
+  "item.constructionwand.iron_wand": "Baustab aus Eisen",
+  "item.constructionwand.diamond_wand": "Baustab aus Diamant",
+  "item.constructionwand.infinity_wand": "Baustab der Unendlichkeit",
+  "constructionwand.tooltip.shift": "Drücke [UMSCHALT]",
+  "constructionwand.tooltip.core_tip": "Leg den Kristall mit dem Stab in die Werkbank"
+}

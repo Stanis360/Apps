@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "leviathan:elder_scale",
+      "required": false
+    },
+    {
+      "id": "miniplanet:star_remnant",
+      "required": false
+    },
+    {
+      "id": "zeitriss:eternal_moment",
+      "required": false
+    }
+  ]
+}

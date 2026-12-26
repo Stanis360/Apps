@@ -1,0 +1,674 @@
+{
+	autofocus_id: "6590BE7426A2E787"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "albtraumfaenger"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "albtraumfaenger:catcher"
+	}
+	id: "5837E29B109F8EA9"
+	order_index: 29
+	quest_links: [ ]
+	quests: [
+		{
+			id: "6590BE7426A2E787"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "225C446C8E0BF771"
+					item: {
+						count: 1
+						id: "albtraumfaenger:catcher"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "554CA6753FB18CEB"
+					item: {
+						count: 1
+						id: "minecraft:white_bed"
+					}
+					type: "item"
+				}
+				{
+					id: "77D2A42C36225931"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"0670D8CE24A5299F"
+			]
+		}
+		{
+			id: "01ECFCCE7D2E0579"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:first_dream"
+					criterion: ""
+					id: "545DC5CEAAFE4CB7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3A6F108FB641AC21"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "23E54A47E41065A9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6590BE7426A2E787"
+			]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+		}
+		{
+			id: "038971045B40642B"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:first_win"
+					criterion: ""
+					id: "384E81AFEB64DED3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2AE4E23FD0E6E36D"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2A72996F3EFAE553"
+					item: {
+						count: 1
+						id: "minecraft:kelp"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "322A31C9A6405A9B"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "767ADCE073762A3D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"01ECFCCE7D2E0579"
+			]
+			icon: {
+				id: "albtraumfaenger:shard_dark"
+			}
+		}
+		{
+			id: "19761906D85C68E5"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "61FF6FAF925BE6B1"
+					item: {
+						count: 1
+						id: "albtraumfaenger:plush"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "20335DA0AE5D6B27"
+					item: {
+						count: 1
+						id: "minecraft:white_wool"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "72CD05839237927D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"038971045B40642B"
+			]
+			optional: true
+		}
+		{
+			id: "3DCA4CD479CACB03"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "388594A25ECC39FF"
+					item: {
+						count: 1
+						id: "albtraumfaenger:dream_bricks"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "7D69B3088DF08CFB"
+					item: {
+						count: 1
+						id: "albtraumfaenger:dream_glass"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "2CB507C6DCA114DF"
+					item: {
+						count: 1
+						id: "albtraumfaenger:cloud"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "027DB89966C50199"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"038971045B40642B"
+			]
+			optional: true
+		}
+		{
+			id: "4BA0323BA564C225"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2FD3D899F76C472F"
+					item: {
+						count: 1
+						id: "albtraumfaenger:net_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5EE5A4683B363E31"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6541D03760A5736F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"038971045B40642B"
+			]
+		}
+		{
+			id: "231A60BD91F17253"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:first_tamed"
+					criterion: ""
+					id: "48876D84EFCE5AC5"
+					type: "advancement"
+				}
+				{
+					id: "38B5EC1D8BD959C5"
+					item: {
+						count: 1
+						id: "albtraumfaenger:cushion"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "54E82950480AB161"
+					item: {
+						count: 1
+						id: "minecraft:hay_block"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "542ED572B0DF2D39"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"4BA0323BA564C225"
+			]
+			optional: true
+		}
+		{
+			id: "344355D2FBC901AF"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:first_gift"
+					criterion: ""
+					id: "75A90ABBB99E6351"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "40BEE134653ADAD3"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2E8C9D3B206A916D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"4BA0323BA564C225"
+			]
+			icon: {
+				id: "minecraft:golden_carrot"
+			}
+		}
+		{
+			id: "68B55603B9B950D9"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "0BDF9990E8027ACB"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0DB0C0037366A1EF"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "2B4918EA6333967B"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"231A60BD91F17253"
+			]
+			icon: {
+				id: "minecraft:clock"
+			}
+			optional: true
+		}
+		{
+			id: "46954FA05E0D5175"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "26BBF503BC3F0A35"
+					item: {
+						count: 1
+						id: "albtraumfaenger:thread"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "68FCDC7374228275"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "08F55BC5E389208B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"231A60BD91F17253"
+			]
+			optional: true
+		}
+		{
+			id: "6F8C30000EB2F273"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7A993D9F76462BB3"
+					item: {
+						count: 1
+						id: "albtraumfaenger:net_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7446364FB7BCF183"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "3D8CA3A3D74285B1"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"344355D2FBC901AF"
+			]
+		}
+		{
+			id: "7C86D407BA2D8F93"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "6D4C068BB2E86505"
+					item: {
+						count: 1
+						id: "albtraumfaenger:pearl"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "5CDE62D2EF541953"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0B88106F39F8442D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"6F8C30000EB2F273"
+			]
+		}
+		{
+			id: "651FB551EC6C959F"
+			shape: "diamond"
+			size: 1.25d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:all_gifts"
+					criterion: ""
+					id: "4503CB8B897BBBC7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6D4DBA02B827FD25"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "1FCB09F2CDB08279"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"6F8C30000EB2F273"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+			optional: true
+		}
+		{
+			id: "4FAF24218AE5452D"
+			shape: "square"
+			size: 1.25d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "09C852E1F7BEB457"
+					item: {
+						count: 1
+						id: "albtraumfaenger:net_4"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "50FDBA2F5E4D00CB"
+					item: {
+						count: 1
+						id: "albtraumfaenger:pearl"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "312FE3D632C97BC5"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"7C86D407BA2D8F93"
+			]
+		}
+		{
+			id: "27DC715388D67A83"
+			shape: "circle"
+			size: 1.0d
+			x: 16.0d
+			y: 1.5d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:deep_50"
+					criterion: ""
+					id: "4B1AC891BC4C83C5"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2A2172665CC3C74D"
+					item: {
+						count: 1
+						id: "albtraumfaenger:pearl"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "2784591B987D6B95"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"4FAF24218AE5452D"
+			]
+			icon: {
+				id: "albtraumfaenger:pearl"
+			}
+			optional: true
+		}
+		{
+			id: "7C5A313BFF4BC785"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7EA1D95D04B2A5DF"
+					item: {
+						count: 1
+						id: "albtraumfaenger:net_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2CE8984D0A8C9F07"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "09F1B4D6E0B456E3"
+					type: "xp"
+					xp: 400
+				}
+			]
+			dependencies: [
+				"4FAF24218AE5452D"
+			]
+		}
+		{
+			id: "153D3691AD77CBE3"
+			shape: "diamond"
+			size: 1.25d
+			x: 18.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "albtraumfaenger:deep_100"
+					criterion: ""
+					id: "1EE6A7D5F7EAF4B1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3B371D2EFF9E518B"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "202CAAE69F3C9EFB"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"7C5A313BFF4BC785"
+			]
+			icon: {
+				id: "minecraft:black_bed"
+			}
+			optional: true
+		}
+	]
+}

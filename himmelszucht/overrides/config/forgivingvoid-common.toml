@@ -1,0 +1,4 @@
+#Wer ins Nichts fällt, landet mit drei Herzen weniger wieder auf der Insel, stirbt daran aber nicht.
+damageOnFall = 6.0
+damageOnFallMode = "ABSOLUTE"
+preventDeath = true

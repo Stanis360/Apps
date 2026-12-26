@@ -1,0 +1,67 @@
+{
+ "ores": [
+  {
+   "blocks": [
+    "sternengiesserei:void_steel_block"
+   ],
+   "weight": 0.1,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "sternengiesserei:moon_silver_block"
+   ],
+   "weight": 0.3,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:deepslate_redstone_ore"
+   ],
+   "weight": 8,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:deepslate_lapis_ore"
+   ],
+   "weight": 8,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:amethyst_block"
+   ],
+   "weight": 8,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "minecraft:nether_quartz_ore"
+   ],
+   "weight": 8,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "#c:ores/uranium"
+   ],
+   "weight": 6,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "ae2:quartz_block"
+   ],
+   "weight": 5,
+   "min_tier": 6
+  },
+  {
+   "blocks": [
+    "ae2:sky_stone_block"
+   ],
+   "weight": 4,
+   "min_tier": 6
+  }
+ ]
+}
