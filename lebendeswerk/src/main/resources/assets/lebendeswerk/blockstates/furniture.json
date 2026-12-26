@@ -1,0 +1,1444 @@
+{
+  "variants": {
+    "facing=north,kind=nightstand,style=modern": {
+      "model": "lebendeswerk:block/furniture/nightstand"
+    },
+    "facing=east,kind=nightstand,style=modern": {
+      "model": "lebendeswerk:block/furniture/nightstand",
+      "y": 90
+    },
+    "facing=south,kind=nightstand,style=modern": {
+      "model": "lebendeswerk:block/furniture/nightstand",
+      "y": 180
+    },
+    "facing=west,kind=nightstand,style=modern": {
+      "model": "lebendeswerk:block/furniture/nightstand",
+      "y": 270
+    },
+    "facing=north,kind=nightstand,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/nightstand"
+    },
+    "facing=east,kind=nightstand,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/nightstand",
+      "y": 90
+    },
+    "facing=south,kind=nightstand,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/nightstand",
+      "y": 180
+    },
+    "facing=west,kind=nightstand,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/nightstand",
+      "y": 270
+    },
+    "facing=north,kind=nightstand,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/nightstand"
+    },
+    "facing=east,kind=nightstand,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/nightstand",
+      "y": 90
+    },
+    "facing=south,kind=nightstand,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/nightstand",
+      "y": 180
+    },
+    "facing=west,kind=nightstand,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/nightstand",
+      "y": 270
+    },
+    "facing=north,kind=nightstand,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/nightstand"
+    },
+    "facing=east,kind=nightstand,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/nightstand",
+      "y": 90
+    },
+    "facing=south,kind=nightstand,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/nightstand",
+      "y": 180
+    },
+    "facing=west,kind=nightstand,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/nightstand",
+      "y": 270
+    },
+    "facing=north,kind=wardrobe,style=modern": {
+      "model": "lebendeswerk:block/furniture/wardrobe"
+    },
+    "facing=east,kind=wardrobe,style=modern": {
+      "model": "lebendeswerk:block/furniture/wardrobe",
+      "y": 90
+    },
+    "facing=south,kind=wardrobe,style=modern": {
+      "model": "lebendeswerk:block/furniture/wardrobe",
+      "y": 180
+    },
+    "facing=west,kind=wardrobe,style=modern": {
+      "model": "lebendeswerk:block/furniture/wardrobe",
+      "y": 270
+    },
+    "facing=north,kind=wardrobe,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/wardrobe"
+    },
+    "facing=east,kind=wardrobe,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/wardrobe",
+      "y": 90
+    },
+    "facing=south,kind=wardrobe,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/wardrobe",
+      "y": 180
+    },
+    "facing=west,kind=wardrobe,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/wardrobe",
+      "y": 270
+    },
+    "facing=north,kind=wardrobe,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/wardrobe"
+    },
+    "facing=east,kind=wardrobe,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/wardrobe",
+      "y": 90
+    },
+    "facing=south,kind=wardrobe,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/wardrobe",
+      "y": 180
+    },
+    "facing=west,kind=wardrobe,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/wardrobe",
+      "y": 270
+    },
+    "facing=north,kind=wardrobe,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/wardrobe"
+    },
+    "facing=east,kind=wardrobe,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/wardrobe",
+      "y": 90
+    },
+    "facing=south,kind=wardrobe,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/wardrobe",
+      "y": 180
+    },
+    "facing=west,kind=wardrobe,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/wardrobe",
+      "y": 270
+    },
+    "facing=north,kind=lamp,style=modern": {
+      "model": "lebendeswerk:block/furniture/lamp"
+    },
+    "facing=east,kind=lamp,style=modern": {
+      "model": "lebendeswerk:block/furniture/lamp",
+      "y": 90
+    },
+    "facing=south,kind=lamp,style=modern": {
+      "model": "lebendeswerk:block/furniture/lamp",
+      "y": 180
+    },
+    "facing=west,kind=lamp,style=modern": {
+      "model": "lebendeswerk:block/furniture/lamp",
+      "y": 270
+    },
+    "facing=north,kind=lamp,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/lamp"
+    },
+    "facing=east,kind=lamp,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/lamp",
+      "y": 90
+    },
+    "facing=south,kind=lamp,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/lamp",
+      "y": 180
+    },
+    "facing=west,kind=lamp,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/lamp",
+      "y": 270
+    },
+    "facing=north,kind=lamp,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/lamp"
+    },
+    "facing=east,kind=lamp,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/lamp",
+      "y": 90
+    },
+    "facing=south,kind=lamp,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/lamp",
+      "y": 180
+    },
+    "facing=west,kind=lamp,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/lamp",
+      "y": 270
+    },
+    "facing=north,kind=lamp,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/lamp"
+    },
+    "facing=east,kind=lamp,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/lamp",
+      "y": 90
+    },
+    "facing=south,kind=lamp,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/lamp",
+      "y": 180
+    },
+    "facing=west,kind=lamp,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/lamp",
+      "y": 270
+    },
+    "facing=north,kind=plant,style=modern": {
+      "model": "lebendeswerk:block/furniture/plant"
+    },
+    "facing=east,kind=plant,style=modern": {
+      "model": "lebendeswerk:block/furniture/plant",
+      "y": 90
+    },
+    "facing=south,kind=plant,style=modern": {
+      "model": "lebendeswerk:block/furniture/plant",
+      "y": 180
+    },
+    "facing=west,kind=plant,style=modern": {
+      "model": "lebendeswerk:block/furniture/plant",
+      "y": 270
+    },
+    "facing=north,kind=plant,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/plant"
+    },
+    "facing=east,kind=plant,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/plant",
+      "y": 90
+    },
+    "facing=south,kind=plant,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/plant",
+      "y": 180
+    },
+    "facing=west,kind=plant,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/plant",
+      "y": 270
+    },
+    "facing=north,kind=plant,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/plant"
+    },
+    "facing=east,kind=plant,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/plant",
+      "y": 90
+    },
+    "facing=south,kind=plant,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/plant",
+      "y": 180
+    },
+    "facing=west,kind=plant,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/plant",
+      "y": 270
+    },
+    "facing=north,kind=plant,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/plant"
+    },
+    "facing=east,kind=plant,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/plant",
+      "y": 90
+    },
+    "facing=south,kind=plant,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/plant",
+      "y": 180
+    },
+    "facing=west,kind=plant,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/plant",
+      "y": 270
+    },
+    "facing=north,kind=fridge,style=modern": {
+      "model": "lebendeswerk:block/furniture/fridge"
+    },
+    "facing=east,kind=fridge,style=modern": {
+      "model": "lebendeswerk:block/furniture/fridge",
+      "y": 90
+    },
+    "facing=south,kind=fridge,style=modern": {
+      "model": "lebendeswerk:block/furniture/fridge",
+      "y": 180
+    },
+    "facing=west,kind=fridge,style=modern": {
+      "model": "lebendeswerk:block/furniture/fridge",
+      "y": 270
+    },
+    "facing=north,kind=fridge,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fridge"
+    },
+    "facing=east,kind=fridge,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fridge",
+      "y": 90
+    },
+    "facing=south,kind=fridge,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fridge",
+      "y": 180
+    },
+    "facing=west,kind=fridge,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fridge",
+      "y": 270
+    },
+    "facing=north,kind=fridge,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fridge"
+    },
+    "facing=east,kind=fridge,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fridge",
+      "y": 90
+    },
+    "facing=south,kind=fridge,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fridge",
+      "y": 180
+    },
+    "facing=west,kind=fridge,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fridge",
+      "y": 270
+    },
+    "facing=north,kind=fridge,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fridge"
+    },
+    "facing=east,kind=fridge,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fridge",
+      "y": 90
+    },
+    "facing=south,kind=fridge,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fridge",
+      "y": 180
+    },
+    "facing=west,kind=fridge,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fridge",
+      "y": 270
+    },
+    "facing=north,kind=stove,style=modern": {
+      "model": "lebendeswerk:block/furniture/stove"
+    },
+    "facing=east,kind=stove,style=modern": {
+      "model": "lebendeswerk:block/furniture/stove",
+      "y": 90
+    },
+    "facing=south,kind=stove,style=modern": {
+      "model": "lebendeswerk:block/furniture/stove",
+      "y": 180
+    },
+    "facing=west,kind=stove,style=modern": {
+      "model": "lebendeswerk:block/furniture/stove",
+      "y": 270
+    },
+    "facing=north,kind=stove,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/stove"
+    },
+    "facing=east,kind=stove,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/stove",
+      "y": 90
+    },
+    "facing=south,kind=stove,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/stove",
+      "y": 180
+    },
+    "facing=west,kind=stove,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/stove",
+      "y": 270
+    },
+    "facing=north,kind=stove,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/stove"
+    },
+    "facing=east,kind=stove,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/stove",
+      "y": 90
+    },
+    "facing=south,kind=stove,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/stove",
+      "y": 180
+    },
+    "facing=west,kind=stove,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/stove",
+      "y": 270
+    },
+    "facing=north,kind=stove,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/stove"
+    },
+    "facing=east,kind=stove,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/stove",
+      "y": 90
+    },
+    "facing=south,kind=stove,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/stove",
+      "y": 180
+    },
+    "facing=west,kind=stove,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/stove",
+      "y": 270
+    },
+    "facing=north,kind=counter,style=modern": {
+      "model": "lebendeswerk:block/furniture/counter"
+    },
+    "facing=east,kind=counter,style=modern": {
+      "model": "lebendeswerk:block/furniture/counter",
+      "y": 90
+    },
+    "facing=south,kind=counter,style=modern": {
+      "model": "lebendeswerk:block/furniture/counter",
+      "y": 180
+    },
+    "facing=west,kind=counter,style=modern": {
+      "model": "lebendeswerk:block/furniture/counter",
+      "y": 270
+    },
+    "facing=north,kind=counter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/counter"
+    },
+    "facing=east,kind=counter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/counter",
+      "y": 90
+    },
+    "facing=south,kind=counter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/counter",
+      "y": 180
+    },
+    "facing=west,kind=counter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/counter",
+      "y": 270
+    },
+    "facing=north,kind=counter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/counter"
+    },
+    "facing=east,kind=counter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/counter",
+      "y": 90
+    },
+    "facing=south,kind=counter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/counter",
+      "y": 180
+    },
+    "facing=west,kind=counter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/counter",
+      "y": 270
+    },
+    "facing=north,kind=counter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/counter"
+    },
+    "facing=east,kind=counter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/counter",
+      "y": 90
+    },
+    "facing=south,kind=counter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/counter",
+      "y": 180
+    },
+    "facing=west,kind=counter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/counter",
+      "y": 270
+    },
+    "facing=north,kind=sink,style=modern": {
+      "model": "lebendeswerk:block/furniture/sink"
+    },
+    "facing=east,kind=sink,style=modern": {
+      "model": "lebendeswerk:block/furniture/sink",
+      "y": 90
+    },
+    "facing=south,kind=sink,style=modern": {
+      "model": "lebendeswerk:block/furniture/sink",
+      "y": 180
+    },
+    "facing=west,kind=sink,style=modern": {
+      "model": "lebendeswerk:block/furniture/sink",
+      "y": 270
+    },
+    "facing=north,kind=sink,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sink"
+    },
+    "facing=east,kind=sink,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sink",
+      "y": 90
+    },
+    "facing=south,kind=sink,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sink",
+      "y": 180
+    },
+    "facing=west,kind=sink,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sink",
+      "y": 270
+    },
+    "facing=north,kind=sink,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sink"
+    },
+    "facing=east,kind=sink,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sink",
+      "y": 90
+    },
+    "facing=south,kind=sink,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sink",
+      "y": 180
+    },
+    "facing=west,kind=sink,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sink",
+      "y": 270
+    },
+    "facing=north,kind=sink,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sink"
+    },
+    "facing=east,kind=sink,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sink",
+      "y": 90
+    },
+    "facing=south,kind=sink,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sink",
+      "y": 180
+    },
+    "facing=west,kind=sink,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sink",
+      "y": 270
+    },
+    "facing=north,kind=chair,style=modern": {
+      "model": "lebendeswerk:block/furniture/chair"
+    },
+    "facing=east,kind=chair,style=modern": {
+      "model": "lebendeswerk:block/furniture/chair",
+      "y": 90
+    },
+    "facing=south,kind=chair,style=modern": {
+      "model": "lebendeswerk:block/furniture/chair",
+      "y": 180
+    },
+    "facing=west,kind=chair,style=modern": {
+      "model": "lebendeswerk:block/furniture/chair",
+      "y": 270
+    },
+    "facing=north,kind=chair,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/chair"
+    },
+    "facing=east,kind=chair,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/chair",
+      "y": 90
+    },
+    "facing=south,kind=chair,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/chair",
+      "y": 180
+    },
+    "facing=west,kind=chair,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/chair",
+      "y": 270
+    },
+    "facing=north,kind=chair,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/chair"
+    },
+    "facing=east,kind=chair,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/chair",
+      "y": 90
+    },
+    "facing=south,kind=chair,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/chair",
+      "y": 180
+    },
+    "facing=west,kind=chair,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/chair",
+      "y": 270
+    },
+    "facing=north,kind=chair,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/chair"
+    },
+    "facing=east,kind=chair,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/chair",
+      "y": 90
+    },
+    "facing=south,kind=chair,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/chair",
+      "y": 180
+    },
+    "facing=west,kind=chair,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/chair",
+      "y": 270
+    },
+    "facing=north,kind=table,style=modern": {
+      "model": "lebendeswerk:block/furniture/table"
+    },
+    "facing=east,kind=table,style=modern": {
+      "model": "lebendeswerk:block/furniture/table",
+      "y": 90
+    },
+    "facing=south,kind=table,style=modern": {
+      "model": "lebendeswerk:block/furniture/table",
+      "y": 180
+    },
+    "facing=west,kind=table,style=modern": {
+      "model": "lebendeswerk:block/furniture/table",
+      "y": 270
+    },
+    "facing=north,kind=table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/table"
+    },
+    "facing=east,kind=table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/table",
+      "y": 90
+    },
+    "facing=south,kind=table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/table",
+      "y": 180
+    },
+    "facing=west,kind=table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/table",
+      "y": 270
+    },
+    "facing=north,kind=table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/table"
+    },
+    "facing=east,kind=table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/table",
+      "y": 90
+    },
+    "facing=south,kind=table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/table",
+      "y": 180
+    },
+    "facing=west,kind=table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/table",
+      "y": 270
+    },
+    "facing=north,kind=table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/table"
+    },
+    "facing=east,kind=table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/table",
+      "y": 90
+    },
+    "facing=south,kind=table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/table",
+      "y": 180
+    },
+    "facing=west,kind=table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/table",
+      "y": 270
+    },
+    "facing=north,kind=low_table,style=modern": {
+      "model": "lebendeswerk:block/furniture/low_table"
+    },
+    "facing=east,kind=low_table,style=modern": {
+      "model": "lebendeswerk:block/furniture/low_table",
+      "y": 90
+    },
+    "facing=south,kind=low_table,style=modern": {
+      "model": "lebendeswerk:block/furniture/low_table",
+      "y": 180
+    },
+    "facing=west,kind=low_table,style=modern": {
+      "model": "lebendeswerk:block/furniture/low_table",
+      "y": 270
+    },
+    "facing=north,kind=low_table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/low_table"
+    },
+    "facing=east,kind=low_table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/low_table",
+      "y": 90
+    },
+    "facing=south,kind=low_table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/low_table",
+      "y": 180
+    },
+    "facing=west,kind=low_table,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/low_table",
+      "y": 270
+    },
+    "facing=north,kind=low_table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/low_table"
+    },
+    "facing=east,kind=low_table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/low_table",
+      "y": 90
+    },
+    "facing=south,kind=low_table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/low_table",
+      "y": 180
+    },
+    "facing=west,kind=low_table,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/low_table",
+      "y": 270
+    },
+    "facing=north,kind=low_table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/low_table"
+    },
+    "facing=east,kind=low_table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/low_table",
+      "y": 90
+    },
+    "facing=south,kind=low_table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/low_table",
+      "y": 180
+    },
+    "facing=west,kind=low_table,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/low_table",
+      "y": 270
+    },
+    "facing=north,kind=sofa_left,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_left"
+    },
+    "facing=east,kind=sofa_left,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_left",
+      "y": 90
+    },
+    "facing=south,kind=sofa_left,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_left",
+      "y": 180
+    },
+    "facing=west,kind=sofa_left,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_left",
+      "y": 270
+    },
+    "facing=north,kind=sofa_left,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_left"
+    },
+    "facing=east,kind=sofa_left,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_left",
+      "y": 90
+    },
+    "facing=south,kind=sofa_left,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_left",
+      "y": 180
+    },
+    "facing=west,kind=sofa_left,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_left",
+      "y": 270
+    },
+    "facing=north,kind=sofa_left,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_left"
+    },
+    "facing=east,kind=sofa_left,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_left",
+      "y": 90
+    },
+    "facing=south,kind=sofa_left,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_left",
+      "y": 180
+    },
+    "facing=west,kind=sofa_left,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_left",
+      "y": 270
+    },
+    "facing=north,kind=sofa_left,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_left"
+    },
+    "facing=east,kind=sofa_left,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_left",
+      "y": 90
+    },
+    "facing=south,kind=sofa_left,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_left",
+      "y": 180
+    },
+    "facing=west,kind=sofa_left,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_left",
+      "y": 270
+    },
+    "facing=north,kind=sofa_right,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_right"
+    },
+    "facing=east,kind=sofa_right,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_right",
+      "y": 90
+    },
+    "facing=south,kind=sofa_right,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_right",
+      "y": 180
+    },
+    "facing=west,kind=sofa_right,style=modern": {
+      "model": "lebendeswerk:block/furniture/sofa_right",
+      "y": 270
+    },
+    "facing=north,kind=sofa_right,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_right"
+    },
+    "facing=east,kind=sofa_right,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_right",
+      "y": 90
+    },
+    "facing=south,kind=sofa_right,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_right",
+      "y": 180
+    },
+    "facing=west,kind=sofa_right,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/sofa_right",
+      "y": 270
+    },
+    "facing=north,kind=sofa_right,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_right"
+    },
+    "facing=east,kind=sofa_right,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_right",
+      "y": 90
+    },
+    "facing=south,kind=sofa_right,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_right",
+      "y": 180
+    },
+    "facing=west,kind=sofa_right,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/sofa_right",
+      "y": 270
+    },
+    "facing=north,kind=sofa_right,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_right"
+    },
+    "facing=east,kind=sofa_right,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_right",
+      "y": 90
+    },
+    "facing=south,kind=sofa_right,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_right",
+      "y": 180
+    },
+    "facing=west,kind=sofa_right,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/sofa_right",
+      "y": 270
+    },
+    "facing=north,kind=shelf,style=modern": {
+      "model": "lebendeswerk:block/furniture/shelf"
+    },
+    "facing=east,kind=shelf,style=modern": {
+      "model": "lebendeswerk:block/furniture/shelf",
+      "y": 90
+    },
+    "facing=south,kind=shelf,style=modern": {
+      "model": "lebendeswerk:block/furniture/shelf",
+      "y": 180
+    },
+    "facing=west,kind=shelf,style=modern": {
+      "model": "lebendeswerk:block/furniture/shelf",
+      "y": 270
+    },
+    "facing=north,kind=shelf,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/shelf"
+    },
+    "facing=east,kind=shelf,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/shelf",
+      "y": 90
+    },
+    "facing=south,kind=shelf,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/shelf",
+      "y": 180
+    },
+    "facing=west,kind=shelf,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/shelf",
+      "y": 270
+    },
+    "facing=north,kind=shelf,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/shelf"
+    },
+    "facing=east,kind=shelf,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/shelf",
+      "y": 90
+    },
+    "facing=south,kind=shelf,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/shelf",
+      "y": 180
+    },
+    "facing=west,kind=shelf,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/shelf",
+      "y": 270
+    },
+    "facing=north,kind=shelf,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/shelf"
+    },
+    "facing=east,kind=shelf,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/shelf",
+      "y": 90
+    },
+    "facing=south,kind=shelf,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/shelf",
+      "y": 180
+    },
+    "facing=west,kind=shelf,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/shelf",
+      "y": 270
+    },
+    "facing=north,kind=fireplace,style=modern": {
+      "model": "lebendeswerk:block/furniture/fireplace"
+    },
+    "facing=east,kind=fireplace,style=modern": {
+      "model": "lebendeswerk:block/furniture/fireplace",
+      "y": 90
+    },
+    "facing=south,kind=fireplace,style=modern": {
+      "model": "lebendeswerk:block/furniture/fireplace",
+      "y": 180
+    },
+    "facing=west,kind=fireplace,style=modern": {
+      "model": "lebendeswerk:block/furniture/fireplace",
+      "y": 270
+    },
+    "facing=north,kind=fireplace,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fireplace"
+    },
+    "facing=east,kind=fireplace,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fireplace",
+      "y": 90
+    },
+    "facing=south,kind=fireplace,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fireplace",
+      "y": 180
+    },
+    "facing=west,kind=fireplace,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/fireplace",
+      "y": 270
+    },
+    "facing=north,kind=fireplace,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fireplace"
+    },
+    "facing=east,kind=fireplace,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fireplace",
+      "y": 90
+    },
+    "facing=south,kind=fireplace,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fireplace",
+      "y": 180
+    },
+    "facing=west,kind=fireplace,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/fireplace",
+      "y": 270
+    },
+    "facing=north,kind=fireplace,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fireplace"
+    },
+    "facing=east,kind=fireplace,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fireplace",
+      "y": 90
+    },
+    "facing=south,kind=fireplace,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fireplace",
+      "y": 180
+    },
+    "facing=west,kind=fireplace,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/fireplace",
+      "y": 270
+    },
+    "facing=north,kind=desk,style=modern": {
+      "model": "lebendeswerk:block/furniture/desk"
+    },
+    "facing=east,kind=desk,style=modern": {
+      "model": "lebendeswerk:block/furniture/desk",
+      "y": 90
+    },
+    "facing=south,kind=desk,style=modern": {
+      "model": "lebendeswerk:block/furniture/desk",
+      "y": 180
+    },
+    "facing=west,kind=desk,style=modern": {
+      "model": "lebendeswerk:block/furniture/desk",
+      "y": 270
+    },
+    "facing=north,kind=desk,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/desk"
+    },
+    "facing=east,kind=desk,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/desk",
+      "y": 90
+    },
+    "facing=south,kind=desk,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/desk",
+      "y": 180
+    },
+    "facing=west,kind=desk,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/desk",
+      "y": 270
+    },
+    "facing=north,kind=desk,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/desk"
+    },
+    "facing=east,kind=desk,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/desk",
+      "y": 90
+    },
+    "facing=south,kind=desk,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/desk",
+      "y": 180
+    },
+    "facing=west,kind=desk,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/desk",
+      "y": 270
+    },
+    "facing=north,kind=desk,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/desk"
+    },
+    "facing=east,kind=desk,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/desk",
+      "y": 90
+    },
+    "facing=south,kind=desk,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/desk",
+      "y": 180
+    },
+    "facing=west,kind=desk,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/desk",
+      "y": 270
+    },
+    "facing=north,kind=toilet,style=modern": {
+      "model": "lebendeswerk:block/furniture/toilet"
+    },
+    "facing=east,kind=toilet,style=modern": {
+      "model": "lebendeswerk:block/furniture/toilet",
+      "y": 90
+    },
+    "facing=south,kind=toilet,style=modern": {
+      "model": "lebendeswerk:block/furniture/toilet",
+      "y": 180
+    },
+    "facing=west,kind=toilet,style=modern": {
+      "model": "lebendeswerk:block/furniture/toilet",
+      "y": 270
+    },
+    "facing=north,kind=toilet,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/toilet"
+    },
+    "facing=east,kind=toilet,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/toilet",
+      "y": 90
+    },
+    "facing=south,kind=toilet,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/toilet",
+      "y": 180
+    },
+    "facing=west,kind=toilet,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/toilet",
+      "y": 270
+    },
+    "facing=north,kind=toilet,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/toilet"
+    },
+    "facing=east,kind=toilet,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/toilet",
+      "y": 90
+    },
+    "facing=south,kind=toilet,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/toilet",
+      "y": 180
+    },
+    "facing=west,kind=toilet,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/toilet",
+      "y": 270
+    },
+    "facing=north,kind=toilet,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/toilet"
+    },
+    "facing=east,kind=toilet,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/toilet",
+      "y": 90
+    },
+    "facing=south,kind=toilet,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/toilet",
+      "y": 180
+    },
+    "facing=west,kind=toilet,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/toilet",
+      "y": 270
+    },
+    "facing=north,kind=basin,style=modern": {
+      "model": "lebendeswerk:block/furniture/basin"
+    },
+    "facing=east,kind=basin,style=modern": {
+      "model": "lebendeswerk:block/furniture/basin",
+      "y": 90
+    },
+    "facing=south,kind=basin,style=modern": {
+      "model": "lebendeswerk:block/furniture/basin",
+      "y": 180
+    },
+    "facing=west,kind=basin,style=modern": {
+      "model": "lebendeswerk:block/furniture/basin",
+      "y": 270
+    },
+    "facing=north,kind=basin,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/basin"
+    },
+    "facing=east,kind=basin,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/basin",
+      "y": 90
+    },
+    "facing=south,kind=basin,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/basin",
+      "y": 180
+    },
+    "facing=west,kind=basin,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/basin",
+      "y": 270
+    },
+    "facing=north,kind=basin,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/basin"
+    },
+    "facing=east,kind=basin,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/basin",
+      "y": 90
+    },
+    "facing=south,kind=basin,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/basin",
+      "y": 180
+    },
+    "facing=west,kind=basin,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/basin",
+      "y": 270
+    },
+    "facing=north,kind=basin,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/basin"
+    },
+    "facing=east,kind=basin,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/basin",
+      "y": 90
+    },
+    "facing=south,kind=basin,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/basin",
+      "y": 180
+    },
+    "facing=west,kind=basin,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/basin",
+      "y": 270
+    },
+    "facing=north,kind=tub,style=modern": {
+      "model": "lebendeswerk:block/furniture/tub"
+    },
+    "facing=east,kind=tub,style=modern": {
+      "model": "lebendeswerk:block/furniture/tub",
+      "y": 90
+    },
+    "facing=south,kind=tub,style=modern": {
+      "model": "lebendeswerk:block/furniture/tub",
+      "y": 180
+    },
+    "facing=west,kind=tub,style=modern": {
+      "model": "lebendeswerk:block/furniture/tub",
+      "y": 270
+    },
+    "facing=north,kind=tub,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tub"
+    },
+    "facing=east,kind=tub,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tub",
+      "y": 90
+    },
+    "facing=south,kind=tub,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tub",
+      "y": 180
+    },
+    "facing=west,kind=tub,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tub",
+      "y": 270
+    },
+    "facing=north,kind=tub,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tub"
+    },
+    "facing=east,kind=tub,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tub",
+      "y": 90
+    },
+    "facing=south,kind=tub,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tub",
+      "y": 180
+    },
+    "facing=west,kind=tub,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tub",
+      "y": 270
+    },
+    "facing=north,kind=tub,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tub"
+    },
+    "facing=east,kind=tub,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tub",
+      "y": 90
+    },
+    "facing=south,kind=tub,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tub",
+      "y": 180
+    },
+    "facing=west,kind=tub,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tub",
+      "y": 270
+    },
+    "facing=north,kind=workbench,style=modern": {
+      "model": "lebendeswerk:block/furniture/workbench"
+    },
+    "facing=east,kind=workbench,style=modern": {
+      "model": "lebendeswerk:block/furniture/workbench",
+      "y": 90
+    },
+    "facing=south,kind=workbench,style=modern": {
+      "model": "lebendeswerk:block/furniture/workbench",
+      "y": 180
+    },
+    "facing=west,kind=workbench,style=modern": {
+      "model": "lebendeswerk:block/furniture/workbench",
+      "y": 270
+    },
+    "facing=north,kind=workbench,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/workbench"
+    },
+    "facing=east,kind=workbench,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/workbench",
+      "y": 90
+    },
+    "facing=south,kind=workbench,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/workbench",
+      "y": 180
+    },
+    "facing=west,kind=workbench,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/workbench",
+      "y": 270
+    },
+    "facing=north,kind=workbench,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/workbench"
+    },
+    "facing=east,kind=workbench,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/workbench",
+      "y": 90
+    },
+    "facing=south,kind=workbench,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/workbench",
+      "y": 180
+    },
+    "facing=west,kind=workbench,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/workbench",
+      "y": 270
+    },
+    "facing=north,kind=workbench,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/workbench"
+    },
+    "facing=east,kind=workbench,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/workbench",
+      "y": 90
+    },
+    "facing=south,kind=workbench,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/workbench",
+      "y": 180
+    },
+    "facing=west,kind=workbench,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/workbench",
+      "y": 270
+    },
+    "facing=north,kind=saw,style=modern": {
+      "model": "lebendeswerk:block/furniture/saw"
+    },
+    "facing=east,kind=saw,style=modern": {
+      "model": "lebendeswerk:block/furniture/saw",
+      "y": 90
+    },
+    "facing=south,kind=saw,style=modern": {
+      "model": "lebendeswerk:block/furniture/saw",
+      "y": 180
+    },
+    "facing=west,kind=saw,style=modern": {
+      "model": "lebendeswerk:block/furniture/saw",
+      "y": 270
+    },
+    "facing=north,kind=saw,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/saw"
+    },
+    "facing=east,kind=saw,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/saw",
+      "y": 90
+    },
+    "facing=south,kind=saw,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/saw",
+      "y": 180
+    },
+    "facing=west,kind=saw,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/saw",
+      "y": 270
+    },
+    "facing=north,kind=saw,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/saw"
+    },
+    "facing=east,kind=saw,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/saw",
+      "y": 90
+    },
+    "facing=south,kind=saw,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/saw",
+      "y": 180
+    },
+    "facing=west,kind=saw,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/saw",
+      "y": 270
+    },
+    "facing=north,kind=saw,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/saw"
+    },
+    "facing=east,kind=saw,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/saw",
+      "y": 90
+    },
+    "facing=south,kind=saw,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/saw",
+      "y": 180
+    },
+    "facing=west,kind=saw,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/saw",
+      "y": 270
+    },
+    "facing=north,kind=crate,style=modern": {
+      "model": "lebendeswerk:block/furniture/crate"
+    },
+    "facing=east,kind=crate,style=modern": {
+      "model": "lebendeswerk:block/furniture/crate",
+      "y": 90
+    },
+    "facing=south,kind=crate,style=modern": {
+      "model": "lebendeswerk:block/furniture/crate",
+      "y": 180
+    },
+    "facing=west,kind=crate,style=modern": {
+      "model": "lebendeswerk:block/furniture/crate",
+      "y": 270
+    },
+    "facing=north,kind=crate,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/crate"
+    },
+    "facing=east,kind=crate,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/crate",
+      "y": 90
+    },
+    "facing=south,kind=crate,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/crate",
+      "y": 180
+    },
+    "facing=west,kind=crate,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/crate",
+      "y": 270
+    },
+    "facing=north,kind=crate,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/crate"
+    },
+    "facing=east,kind=crate,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/crate",
+      "y": 90
+    },
+    "facing=south,kind=crate,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/crate",
+      "y": 180
+    },
+    "facing=west,kind=crate,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/crate",
+      "y": 270
+    },
+    "facing=north,kind=crate,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/crate"
+    },
+    "facing=east,kind=crate,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/crate",
+      "y": 90
+    },
+    "facing=south,kind=crate,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/crate",
+      "y": 180
+    },
+    "facing=west,kind=crate,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/crate",
+      "y": 270
+    },
+    "facing=north,kind=planter,style=modern": {
+      "model": "lebendeswerk:block/furniture/planter"
+    },
+    "facing=east,kind=planter,style=modern": {
+      "model": "lebendeswerk:block/furniture/planter",
+      "y": 90
+    },
+    "facing=south,kind=planter,style=modern": {
+      "model": "lebendeswerk:block/furniture/planter",
+      "y": 180
+    },
+    "facing=west,kind=planter,style=modern": {
+      "model": "lebendeswerk:block/furniture/planter",
+      "y": 270
+    },
+    "facing=north,kind=planter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/planter"
+    },
+    "facing=east,kind=planter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/planter",
+      "y": 90
+    },
+    "facing=south,kind=planter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/planter",
+      "y": 180
+    },
+    "facing=west,kind=planter,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/planter",
+      "y": 270
+    },
+    "facing=north,kind=planter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/planter"
+    },
+    "facing=east,kind=planter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/planter",
+      "y": 90
+    },
+    "facing=south,kind=planter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/planter",
+      "y": 180
+    },
+    "facing=west,kind=planter,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/planter",
+      "y": 270
+    },
+    "facing=north,kind=planter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/planter"
+    },
+    "facing=east,kind=planter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/planter",
+      "y": 90
+    },
+    "facing=south,kind=planter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/planter",
+      "y": 180
+    },
+    "facing=west,kind=planter,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/planter",
+      "y": 270
+    },
+    "facing=north,kind=tree,style=modern": {
+      "model": "lebendeswerk:block/furniture/tree"
+    },
+    "facing=east,kind=tree,style=modern": {
+      "model": "lebendeswerk:block/furniture/tree",
+      "y": 90
+    },
+    "facing=south,kind=tree,style=modern": {
+      "model": "lebendeswerk:block/furniture/tree",
+      "y": 180
+    },
+    "facing=west,kind=tree,style=modern": {
+      "model": "lebendeswerk:block/furniture/tree",
+      "y": 270
+    },
+    "facing=north,kind=tree,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tree"
+    },
+    "facing=east,kind=tree,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tree",
+      "y": 90
+    },
+    "facing=south,kind=tree,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tree",
+      "y": 180
+    },
+    "facing=west,kind=tree,style=wood": {
+      "model": "lebendeswerk:block/furniture/wood/tree",
+      "y": 270
+    },
+    "facing=north,kind=tree,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tree"
+    },
+    "facing=east,kind=tree,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tree",
+      "y": 90
+    },
+    "facing=south,kind=tree,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tree",
+      "y": 180
+    },
+    "facing=west,kind=tree,style=crystal": {
+      "model": "lebendeswerk:block/furniture/crystal/tree",
+      "y": 270
+    },
+    "facing=north,kind=tree,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tree"
+    },
+    "facing=east,kind=tree,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tree",
+      "y": 90
+    },
+    "facing=south,kind=tree,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tree",
+      "y": 180
+    },
+    "facing=west,kind=tree,style=cherry": {
+      "model": "lebendeswerk:block/furniture/cherry/tree",
+      "y": 270
+    }
+  }
+}

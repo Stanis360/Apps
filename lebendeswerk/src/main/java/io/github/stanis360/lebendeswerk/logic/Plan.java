@@ -1,7 +1,9 @@
 package io.github.stanis360.lebendeswerk.logic;
 
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -10,22 +12,53 @@ import java.util.Set;
  * y nach oben, d von der Vorderwand nach hinten. Ein Raum ist innen 4 × 4 × 4, dazwischen liegt je ein Block Wand.
  */
 public final class Plan {
-    public enum Look { DARK, WHITE, BLACK, STONE, FLOOR, LAMP, GREEN, GLASS, SMOKED, STEP, ROOM }
+    public enum Look { DARK, WHITE, BLACK, STONE, FLOOR, LAMP, GREEN, ROOF, GLASS, SMOKED, STEP, ROOF_STEP, ROOM, FITTING, BED_HEAD, BED_FOOT }
 
-    public enum Side { BACK, FRONT, LEFT, RIGHT }
+    public enum Side {
+        BACK, FRONT, LEFT, RIGHT;
 
-    /** {@code chamber} gilt nur für ROOM, {@code side} und {@code top} nur für STEP: die hohe Seite und ob die Stufe unter der Decke hängt. */
-    public record Piece(Look look, int chamber, Side side, boolean top) {}
+        /** Vierteldrehungen im Uhrzeigersinn, von oben gesehen. */
+        public Side turn(int quarters) {
+            List<Side> round = List.of(BACK, RIGHT, FRONT, LEFT);
+            return round.get((round.indexOf(this) + quarters) % 4);
+        }
+    }
+
+    /**
+     * {@code chamber} gilt für alles, was in einem Raum steht. {@code side} ist bei Stufen die hohe Seite, bei Möbeln die Vorderseite. {@code top}: Die
+     * Stufe hängt unter der Decke. {@code corner}: äußere Ecke einer Dachstufe, -1 links, 1 rechts.
+     */
+    public record Piece(Look look, int chamber, Side side, boolean top, int corner, Fitting fitting) {
+        Piece(Look look, int chamber, Side side, boolean top) {
+            this(look, chamber, side, top, 0, null);
+        }
+    }
+
+    private record Key(int stage, Style style, Map<Integer, RoomKind.Use> rooms) {}
 
     public record Spot(int x, int y, int d) {}
 
     public static final int PITCH = 5;
     /** Der Grundstein liegt in der Türschwelle. */
     public static final Spot STONE = new Spot(7, 0, 0);
+    /** Wo es aus dem Dach raucht. */
+    public static final int CHIMNEY_X = 12;
+    /** Ab dieser Größe trägt das Haus oben die Halle. */
+    public static final int HALL = 6;
     public static final int DOOR_LEFT = 6;
     public static final int DOOR_RIGHT = 9;
 
-    private static final Plan[] PLANS = new Plan[WorkMath.MAX_STAGE];
+    public static final int HALL_HEIGHT = 9;
+    /** So groß darf ein Bauwerk von AE2 und seinen Zusätzen werden, und wo links vorn die beiden Plätze dafür anfangen. */
+    public static final int HALL_PLACE = 7;
+    public static final int[][] HALL_PLACES = {{3, 6}, {11, 6}};
+    private static final int REMEMBERED = 64;
+    private static final Map<Key, Plan> PLANS = new LinkedHashMap<>(16, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Key, Plan> eldest) {
+            return size() > REMEMBERED;
+        }
+    };
 
     public final Map<Spot, Piece> pieces = new LinkedHashMap<>();
     /** Platz, der beim Bauen frei sein muss und in dem man später herumläuft. */
@@ -34,18 +67,31 @@ public final class Plan {
     public final Spot max;
     /** Die Rückwand. */
     public final int back;
-    private final int stage;
+    /** Oberster Block des Kamins, 0 ohne Kamin. */
+    public int chimney;
+    public final int stage;
+    public final Style style;
+    /** Wohnräume. Wo nichts steht, ist Platz für ein Organ. */
+    public final Map<Integer, RoomKind.Use> rooms;
 
-    public static synchronized Plan of(int stage) {
-        Plan plan = PLANS[stage - 1];
+    public static Plan of(int stage) {
+        return of(stage, Style.MODERN, Map.of());
+    }
+
+    public static synchronized Plan of(int stage, Style style, Map<Integer, RoomKind.Use> rooms) {
+        Key key = new Key(stage, style, Map.copyOf(rooms));
+        Plan plan = PLANS.get(key);
         if (plan == null) {
-            plan = PLANS[stage - 1] = new Plan(stage);
+            plan = new Plan(key);
+            PLANS.put(key, plan);
         }
         return plan;
     }
 
-    private Plan(int stage) {
-        this.stage = stage;
+    private Plan(Key key) {
+        stage = key.stage;
+        style = key.style;
+        rooms = key.rooms;
         back = (stage >= 3 ? 3 : 2) * PITCH;
         for (int c = 0; c < WorkMath.CHAMBERS; c++) {
             if (WorkMath.open(stage, c)) {
@@ -73,6 +119,11 @@ public final class Plan {
                 }
             }
         }
+        rooms.forEach((chamber, use) -> {
+            if (WorkMath.open(stage, chamber)) {
+                furnish(chamber, use);
+            }
+        });
         pieces.remove(STONE);
         int[] a = {99, 99, 99};
         int[] b = {-99, -99, -99};
@@ -100,6 +151,10 @@ public final class Plan {
         put(x, y, d, new Piece(Look.STEP, -1, side, top));
     }
 
+    private void step(int x, int y, int d, Side side, Look look, int corner) {
+        put(x, y, d, new Piece(look, -1, side, false, corner, null));
+    }
+
     private void box(int x0, int y0, int d0, int x1, int y1, int d1, Look look) {
         for (int x = x0; x <= x1; x++) {
             for (int y = y0; y <= y1; y++) {
@@ -124,6 +179,81 @@ public final class Plan {
 
     private boolean open(int floor, int row, int column) {
         return WorkMath.open(stage, floor, row, column);
+    }
+
+    // ---------------------------------------------------------------- Wohnräume
+
+    public RoomKind.Use use(int chamber) {
+        return rooms.getOrDefault(chamber, RoomKind.Use.DEFAULT);
+    }
+
+    private void furnish(int chamber, RoomKind.Use use) {
+        if (use.kind() == RoomKind.ORGAN) {
+            return;
+        }
+        int x0 = WorkMath.column(chamber) * PITCH + 1;
+        int y = WorkMath.floor(chamber) * PITCH + 1;
+        int d0 = WorkMath.row(chamber) * PITCH + 1;
+        clear(x0 + 1, y, d0 + 1, x0 + 2, y + 1, d0 + 2);
+        // Das Kopfende sucht sich eine geschlossene Wand.
+        List<Side> heads = new ArrayList<>();
+        for (Side side : new Side[] {Side.BACK, Side.RIGHT, Side.LEFT, Side.FRONT}) {
+            heads.add(gaps(x0, y, d0, side) == 0 ? (int) heads.stream().filter(s -> gaps(x0, y, d0, s) == 0).count() : heads.size(), side);
+        }
+        Side head = heads.get(use.turn());
+        boolean wall = gaps(x0, y, d0, head) == 0;
+        for (RoomKind.Item item : wall ? use.kind().wall : use.kind().island) {
+            int x = switch (head) {
+                case BACK -> item.u();
+                case RIGHT -> item.v();
+                case FRONT -> 3 - item.u();
+                case LEFT -> 3 - item.v();
+            };
+            int d = switch (head) {
+                case BACK -> item.v();
+                case RIGHT -> 3 - item.u();
+                case FRONT -> 3 - item.v();
+                case LEFT -> item.u();
+            };
+            if (keepsWayFree(x0, y, d0, x, d)) {
+                put(x0 + x, y, d0 + d, new Piece(item.look(), chamber, head.turn(item.turn()), false, 0, item.fitting()));
+            }
+        }
+    }
+
+    /** Vor einem Durchgang steht nichts. Nur in die Ecken eines breiten Bogens passt noch etwas. */
+    private boolean keepsWayFree(int x0, int y, int d0, int x, int d) {
+        boolean corner = (x == 0 || x == 3) && (d == 0 || d == 3);
+        for (Side side : Side.values()) {
+            boolean edge = switch (side) {
+                case BACK -> d == 3;
+                case FRONT -> d == 0;
+                case LEFT -> x == 0;
+                case RIGHT -> x == 3;
+            };
+            if (edge && gap(x0, y, d0, side, side == Side.BACK || side == Side.FRONT ? x : d) && !(corner && gaps(x0, y, d0, side) == 4)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private int gaps(int x0, int y, int d0, Side side) {
+        int n = 0;
+        for (int i = 0; i < 4; i++) {
+            n += gap(x0, y, d0, side, i) ? 1 : 0;
+        }
+        return n;
+    }
+
+    /** Ob in dieser Wand an der Stelle {@code i} ein Durchgang ist. */
+    private boolean gap(int x0, int y, int d0, Side side, int i) {
+        return hollow.contains(switch (side) {
+            case BACK -> new Spot(x0 + i, y, d0 + 4);
+            case FRONT -> new Spot(x0 + i, y, d0 - 1);
+            case LEFT -> new Spot(x0 - 1, y, d0 + i);
+            case RIGHT -> new Spot(x0 + 4, y, d0 + i);
+        });
     }
 
     // ---------------------------------------------------------------- Räume
@@ -202,13 +332,13 @@ public final class Plan {
         int right = 3 * PITCH;
         if (stage == 1) {
             rim(-1, PITCH, -2, right + 1, back + 1, 0, right, 0, back);
-            garden(0, PITCH + 1, 0, right, back);
+            top(PITCH + 1, right, 0, back, -2);
             return;
         }
         if (stage >= 3) {
             // Der Anbau rechts trägt eine Terrasse, in der Residenz ein Stockwerk höher.
             int x = right + PITCH;
-            int y = stage == 5 ? 2 * PITCH : PITCH;
+            int y = stage >= 5 ? 2 * PITCH : PITCH;
             box(right + 1, y, 0, x, y, back, Look.BLACK);
             box(x + 1, y, -1, x + 1, y, back + 1, Look.BLACK);
             box(right + 1, y, -1, x, y, -1, Look.BLACK);
@@ -231,19 +361,88 @@ public final class Plan {
         }
         if (stage < 4) {
             rim(0, 2 * PITCH, 0, right + 1, depth + 1, 0, right, 0, depth);
-            garden(0, 2 * PITCH + 1, 0, right, depth);
+            top(2 * PITCH + 1, right, 0, depth, -2);
+            return;
+        }
+        if (stage >= HALL) {
+            hall();
             return;
         }
         if (stage == 5) {
             rim(0, 3 * PITCH, -1, right + 1, back + 1, 0, right, 0, back);
-            garden(0, 3 * PITCH + 1, 0, right, back);
+            top(3 * PITCH + 1, right, 0, back, -1);
             return;
         }
         fence(0, 2 * PITCH + 1, -2, right, PITCH - 1, true);
         box(10, 2 * PITCH + 1, 0, 14, 2 * PITCH + 1, 1, Look.GREEN);
         clear(7, 2 * PITCH + 1, PITCH, 8, 2 * PITCH + 3, PITCH);
         rim(0, 3 * PITCH, PITCH - 1, right + 1, back + 1, 0, right, PITCH, back);
-        garden(0, 3 * PITCH + 1, PITCH, right, back);
+        top(3 * PITCH + 1, right, PITCH, back, PITCH - 1);
+    }
+
+    /** Was oben auf dem Haus liegt: ein Garten, ein Giebeldach oder ein Walmdach. {@code front} ist die vorderste Kante. */
+    private void top(int y, int right, int d0, int d1, int front) {
+        switch (style) {
+            case MODERN, CRYSTAL -> garden(0, y, d0, right, d1);
+            case WOOD -> {
+                gable(y, right, d0, d1, front);
+                // Der Kamin
+                chimney = Math.max(y + 5, y + CHIMNEY_X / 2 + 1);
+                box(CHIMNEY_X, y, back - 3, CHIMNEY_X, chimney, back - 3, Look.STONE);
+                put(CHIMNEY_X, chimney, back - 3, Look.DARK);
+            }
+            case CHERRY -> hip(-1, y, front, right + 1, d1 + 1);
+        }
+    }
+
+    private void gable(int y, int right, int d0, int d1, int front) {
+        int a = -1;
+        int b = right + 1;
+        for (int h = y; a <= b; h++, a += 2, b -= 2) {
+            for (int d = front; d <= d1 + 1; d++) {
+                if (a == b) {
+                    put(a, h, d, Look.ROOF);
+                    continue;
+                }
+                step(a, h, d, Side.RIGHT, Look.ROOF_STEP, 0);
+                step(b, h, d, Side.LEFT, Look.ROOF_STEP, 0);
+                if (a + 1 < b) {
+                    put(a + 1, h, d, Look.ROOF);
+                    put(b - 1, h, d, Look.ROOF);
+                }
+            }
+            for (int x = a + 2; x <= b - 2; x++) {
+                Look wall = h > y && h < y + 3 && Math.abs(2 * x - right) <= 6 - 2 * (h - y) ? Look.SMOKED : Look.WHITE;
+                put(x, h, d0, wall);
+                put(x, h, d1, wall);
+            }
+        }
+    }
+
+    private void hip(int x0, int y, int d0, int x1, int d1) {
+        for (int k = 0; x0 + 2 * k <= x1 - 2 * k && d0 + 2 * k <= d1 - 2 * k; k++) {
+            int a = x0 + 2 * k;
+            int b = x1 - 2 * k;
+            int c = d0 + 2 * k;
+            int e = d1 - 2 * k;
+            if (b - a < 2 || e - c < 2) {
+                // Der First
+                box(a, y + k, c, b, y + k, e, Look.ROOF);
+                return;
+            }
+            for (int x = a; x <= b; x++) {
+                step(x, y + k, c, Side.BACK, Look.ROOF_STEP, x == a ? 1 : x == b ? -1 : 0);
+                step(x, y + k, e, Side.FRONT, Look.ROOF_STEP, x == a ? -1 : x == b ? 1 : 0);
+            }
+            for (int d = c + 1; d < e; d++) {
+                step(a, y + k, d, Side.RIGHT, Look.ROOF_STEP, 0);
+                step(b, y + k, d, Side.LEFT, Look.ROOF_STEP, 0);
+            }
+            box(a + 1, y + k, c + 1, b - 1, y + k, c + 1, Look.ROOF);
+            box(a + 1, y + k, e - 1, b - 1, y + k, e - 1, Look.ROOF);
+            box(a + 1, y + k, c + 1, a + 1, y + k, e - 1, Look.ROOF);
+            box(b - 1, y + k, c + 1, b - 1, y + k, e - 1, Look.ROOF);
+        }
     }
 
     /** Schwarze Dachkante, die über die Wände hinausragt. */
@@ -282,9 +481,71 @@ public final class Plan {
         }
     }
 
+    /**
+     * Die Halle über dem ganzen Haus, innen 19 × 14 × 9. Am Boden sind zwei Plätze von 7 × 7 markiert, so groß werden Quantencomputer und
+     * Montagematrix höchstens. Hinten, links und rechts stehen Gestelle mit freien Fächern für einzelne Maschinen.
+     */
+    private void hall() {
+        int right = 4 * PITCH;
+        int y = 3 * PITCH;
+        int top = y + HALL_HEIGHT + 1;
+        box(0, y, 0, right, y, back, Look.FLOOR);
+        clear(1, y + 1, 1, right - 1, top - 1, back - 1);
+        // Pfeiler unter dem Teil, der über die Terrasse ragt
+        for (int d : new int[] {0, PITCH, 2 * PITCH, back}) {
+            box(right, 2 * PITCH + 1, d, right, y - 1, d, Look.BLACK);
+        }
+        for (int x = 0; x <= right; x++) {
+            boolean post = x % PITCH == 0;
+            box(x, y + 1, 0, x, top - 1, 0, post ? Look.BLACK : Look.SMOKED);
+            box(x, y + 1, back, x, y + 6, back, Look.DARK);
+            box(x, y + 7, back, x, top - 1, back, post ? Look.BLACK : Look.SMOKED);
+        }
+        for (int d = 1; d < back; d++) {
+            for (int x : new int[] {0, right}) {
+                box(x, y + 1, d, x, y + 6, d, Look.DARK);
+                box(x, y + 7, d, x, top - 1, d, d % PITCH == 0 ? Look.BLACK : Look.SMOKED);
+            }
+        }
+        for (int[] place : HALL_PLACES) {
+            for (int i = 0; i < HALL_PLACE; i++) {
+                for (int k = 0; k < HALL_PLACE; k++) {
+                    boolean edge = i == 0 || k == 0 || i == HALL_PLACE - 1 || k == HALL_PLACE - 1;
+                    boolean corner = (i == 0 || i == HALL_PLACE - 1) && (k == 0 || k == HALL_PLACE - 1);
+                    put(place[0] + i, y, place[1] + k, corner ? Look.LAMP : edge ? Look.BLACK : Look.STONE);
+                }
+            }
+        }
+        // Gestelle: Pfosten und Böden, dazwischen Fächer, drei breit
+        for (int h = 1; h <= 7; h++) {
+            boolean board = h == 4 || h == 7;
+            for (int x = 1; x < right; x++) {
+                if (board || x % 4 == 0) {
+                    put(x, y + h, back - 1, board && x % 4 == 2 ? Look.LAMP : Look.BLACK);
+                }
+            }
+            for (int d = 1; d < back - 1; d++) {
+                for (int x : new int[] {1, right - 1}) {
+                    boolean door = x == 1 && d >= 7 && d <= 10;
+                    if ((board || d % 4 == 2) && !(door && h < 4)) {
+                        put(x, y + h, d, board && d % 4 == 0 ? Look.LAMP : Look.BLACK);
+                    }
+                }
+            }
+        }
+        box(0, top, 0, right, top, back, Look.FLOOR);
+        for (int x = 2; x < right; x += 4) {
+            for (int d = 3; d < back; d += 4) {
+                put(x, top, d, Look.LAMP);
+            }
+        }
+        rim(-1, top, -1, right + 1, back + 1, 0, right, 0, back);
+        top(top + 1, right, 0, back, -1);
+    }
+
     /** Links neben dem Haus: eine Treppe nach hinten hinauf, ab der Villa eine zweite wieder nach vorn. */
     private void tower() {
-        int top = (stage >= 4 ? 3 : 2) * PITCH;
+        int top = (stage >= HALL ? 4 : stage >= 4 ? 3 : 2) * PITCH;
         int depth = 2 * PITCH;
         box(-5, 0, 0, -1, 0, depth, Look.STONE);
         clear(-4, 1, 1, -1, top - 1, depth - 1);
@@ -317,6 +578,15 @@ public final class Plan {
             clear(0, 2 * PITCH + 1, 1, 0, 2 * PITCH + 3, 2);
             box(-4, 2 * PITCH, 1, -1, 2 * PITCH, 2, Look.FLOOR);
             put(-4, 2 * PITCH, 1, Look.LAMP);
+            if (stage >= HALL) {
+                for (int i = 0; i < PITCH; i++) {
+                    step(-4, 2 * PITCH + 1 + i, 3 + i, Side.BACK, false);
+                    step(-3, 2 * PITCH + 1 + i, 3 + i, Side.BACK, false);
+                }
+                box(-4, 3 * PITCH, 8, -1, 3 * PITCH, 9, Look.FLOOR);
+                put(-1, 3 * PITCH, 9, Look.LAMP);
+                clear(0, 3 * PITCH + 1, 8, 0, 3 * PITCH + 3, 9);
+            }
         }
     }
 

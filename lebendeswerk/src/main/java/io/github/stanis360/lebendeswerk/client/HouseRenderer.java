@@ -7,6 +7,7 @@ import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
+import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
@@ -24,8 +25,6 @@ import net.minecraft.world.phys.Vec3;
  * Gerechnet wird wie im {@link Plan}, nur zeigt z nach vorn zur Straße: Die Vorderwand endet bei z = 1.
  */
 final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
-    private static final int BLOOD = 0xFF8038;
-    private static final int VEIN = 0xB02418;
     private static final int DIM = 0x4A1E18;
     private static final int INK = 0x17181B;
     private static final int GLOW = LightTexture.FULL_BRIGHT;
@@ -41,7 +40,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
     }
 
     /** Was beim Zeichnen eines Hauses überall gebraucht wird. */
-    private record Pen(PoseStack pose, MultiBufferSource buffers, float time, boolean awake) {
+    private record Pen(PoseStack pose, MultiBufferSource buffers, float time, boolean awake, Style style) {
         void cube(double x, double y, double z, double w, double h, double d, int color, int light) {
             pose.pushPose();
             pose.translate(x, y, z);
@@ -52,7 +51,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
 
         int blood(double way) {
             float wave = 0.5f + 0.5f * Mth.sin(time * 0.2f - (float) way * 0.9f);
-            return awake ? Parts.mix(VEIN, BLOOD, wave * wave) : DIM;
+            return awake ? Parts.mix(style.vein, style.blood, wave * wave) : DIM;
         }
 
         /** Eine Ader entlang einer Achse, in Stücken, durch die das Blut läuft. */
@@ -90,13 +89,14 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
         float time = (level.getGameTime() + (nest.getBlockPos().hashCode() & 1023)) % 72000 + partialTick;
         View view = nest.view instanceof View known ? known : new View();
         nest.view = view;
-        Pen pen = new Pen(pose, buffers, time, nest.anyWorking());
+        Pen pen = new Pen(pose, buffers, time, nest.anyWorking(), nest.style());
 
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(180 - body.facing().toYRot()));
         pose.translate(-0.5 - Plan.STONE.x(), 0, -0.5);
         face(nest, view, body, pen);
+        roof(nest, body, pen);
         Vec3 camera = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         if (body.bounds().distanceToSqr(camera) < INSIDE * INSIDE) {
             for (int c = 0; c < WorkMath.CHAMBERS; c++) {
@@ -104,8 +104,72 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
                     room(nest, body, c, pen);
                 }
             }
+            if (nest.stage() >= Plan.HALL) {
+                hall(body, pen);
+            }
         }
         pose.popPose();
+    }
+
+    // ---------------------------------------------------------------- Dach und Halle
+
+    /** Was der Stil dem Dach aufsetzt. Nur Zierde, ohne Kollision. */
+    private static void roof(NestBlockEntity nest, Body body, Pen pen) {
+        Plan plan = body.plan();
+        double y = plan.max.y() + 1;
+        int right = nest.stage() >= Plan.HALL ? 4 * Plan.PITCH : 3 * Plan.PITCH;
+        int depth = nest.stage() == 2 || nest.stage() == 3 ? 2 * Plan.PITCH : plan.back;
+        if (pen.style == Style.CRYSTAL) {
+            int light = LevelRenderer.getLightColor(nest.getLevel(), body.at(8, plan.max.y() + 1, depth - 1));
+            // Zackige Gruppen vorn an den Ecken und eine große hinten
+            crystals(pen, 1.6, y, nest.stage() == 4 ? -5 : 0, 1, 1, light);
+            crystals(pen, right - 0.6, y, nest.stage() == 4 ? -5 : 0, 0.8, 2, light);
+            crystals(pen, right * 0.68, y, 2 - depth, 1.5, 3, light);
+            crystals(pen, 2, y, 1 - depth, 0.7, 4, light);
+        }
+    }
+
+    private static void crystals(Pen pen, double x, double y, double z, double size, int seed, int light) {
+        for (int i = 0; i < 6; i++) {
+            double turn = i * 1.05 + seed;
+            double lean = i == 0 ? 0 : 16 + 9 * ((i * 7 + seed) % 3);
+            double h = size * (i == 0 ? 4.2 : 1.5 + 0.6 * ((i * 5 + seed) % 3));
+            double w = size * (i == 0 ? 0.95 : 0.6);
+            float beat = 0.5f + 0.5f * Mth.sin(pen.time * 0.08f - i - seed);
+            PoseStack pose = pen.pose;
+            pose.pushPose();
+            pose.translate(x + (i == 0 ? 0 : Math.cos(turn) * size * 0.7), y - 0.3, z + (i == 0 ? 0 : Math.sin(turn) * size * 0.7));
+            pose.mulPose(Axis.YP.rotation((float) -turn));
+            pose.mulPose(Axis.ZP.rotationDegrees((float) -lean));
+            pose.mulPose(Axis.YP.rotationDegrees(45));
+            int base = Parts.mix(0x8E6AD8, 0xD8C4FF, i % 3 / 2f);
+            pen.cube(-w / 2, 0, -w / 2, w, h, w, base, light);
+            pen.cube(-w * 0.36, h, -w * 0.36, w * 0.72, h * 0.14, w * 0.72, Parts.mix(base, 0xFFFFFF, 0.25f), light);
+            pen.cube(-w * 0.2, h * 1.14, -w * 0.2, w * 0.4, h * 0.12, w * 0.4, Parts.mix(base, 0xFFFFFF, 0.5f), light);
+            // Innen läuft das Blut des Hauses als heller Streifen nach oben.
+            pen.cube(-w * 0.12, h * 0.08, -w / 2 - 0.02, w * 0.24, h * 0.8, w + 0.04, Parts.mix(pen.style.vein, pen.style.blood, pen.awake ? beat : 0.1f), GLOW);
+            pose.popPose();
+        }
+    }
+
+    /** Die Adern laufen in der Halle an den Pfosten der Gestelle hinauf und unter der Decke zusammen. */
+    private static void hall(Body body, Pen pen) {
+        double y = 3 * Plan.PITCH + 1;
+        double back = -body.plan().back;
+        double top = y + Plan.HALL_HEIGHT - 0.12;
+        for (int x = 4; x < 4 * Plan.PITCH; x += 4) {
+            pen.vein(x + 0.5, y, back + 2.02, 0, 1, 0, 7, 0.12);
+        }
+        for (int d = 2; d < body.plan().back - 1; d += 4) {
+            if (d != 10) {
+                pen.vein(2.02, y, 0.5 - d, 0, 1, 0, 7, 0.12);
+            }
+            pen.vein(4 * Plan.PITCH - 1.02, y, 0.5 - d, 0, 1, 0, 7, 0.12);
+        }
+        pen.vein(1, top, back / 2 + 0.5, 1, 0, 0, 4 * Plan.PITCH - 1, 0.24);
+        for (int[] place : Plan.HALL_PLACES) {
+            pen.vein(place[0] + Plan.HALL_PLACE / 2.0, top, back + 1, 0, 0, 1, -back - 1, 0.18);
+        }
     }
 
     // ---------------------------------------------------------------- Räume
@@ -127,6 +191,9 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
             pen.vein(x - 1.2, y + 3.93, z - 1.9, 1, 0, 0, 1.2, 0.12);
             pen.vein(x, y + 3.93, z - 3.3, 1, 0, 0, 1.3, 0.12);
         }
+        if (!nest.hosts(chamber)) {
+            return;
+        }
         // Nach unten geht die Ader durch den Sockel weiter, nach oben durch die Decke.
         int light = LevelRenderer.getLightColor(nest.getLevel(), body.at((int) x, (int) y + 1, (int) -z));
         light = LightTexture.pack(Math.max(11, LightTexture.block(light)), LightTexture.sky(light));
@@ -135,7 +202,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
         Organ organ = OrganItem.organ(nest.organs.getStackInSlot(chamber));
         if (organ == null) {
             float wait = 0.3f + 0.3f * Mth.sin(pen.time * 0.05f + chamber);
-            pen.cube(x - 0.9, y + 0.1, z - 0.9, 1.8, 0.05, 1.8, Parts.mix(DIM, BLOOD, wait), GLOW);
+            pen.cube(x - 0.9, y + 0.1, z - 0.9, 1.8, 0.05, 1.8, Parts.mix(DIM, pen.style.blood, wait), GLOW);
             return;
         }
         pen.cube(x - 0.9, y + 0.1, z - 0.9, 1.8, 0.05, 1.8, Parts.mix(0x20140F, organ.glow, 0.9f), GLOW);
@@ -241,7 +308,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
         for (int side = 0; side < 2; side++) {
             double x = side * 10;
             int light = LevelRenderer.getLightColor(level, body.at(side * 10 + 3, floor + 2, -1));
-            int skin = hut ? 0x3B3E44 : 0xE4E6E8;
+            int skin = hut ? pen.style.ground : pen.style.upper;
             pen.cube(x + 0.75, floor + 1.2, 1, 4.5, 3.6, breath, skin, light);
             eye(x + 3, floor + 3, 1 + breath, hut ? 0.95 : 1.2, view, light, pen, hut);
         }
@@ -265,7 +332,7 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
         // Das Lid hängt immer ein wenig und fällt beim Blinzeln und Schlafen ganz herunter.
         double edge = Mth.lerp(open, -1, 0.62);
         pen.disc(x, y, z + 0.15, 1.56 * s, 1.26 * s, INK, light, edge);
-        pen.disc(x, y + 0.13, z + 0.17, 1.5 * s, 1.2 * s, hut ? 0x5A5E66 : 0xB4B8BF, light, Math.max(-0.9, edge));
+        pen.disc(x, y + 0.13, z + 0.17, 1.5 * s, 1.2 * s, Parts.mix(hut ? pen.style.ground : pen.style.upper, hut ? 0xFFFFFF : 0x202228, 0.22f), light, Math.max(-0.9, edge));
     }
 
     private static void mouth(NestBlockEntity nest, Body body, Pen pen) {

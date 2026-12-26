@@ -1,9 +1,12 @@
 package io.github.stanis360.lebendeswerk;
 
 import com.mojang.serialization.Codec;
+import io.github.stanis360.lebendeswerk.block.Furniture;
+import io.github.stanis360.lebendeswerk.block.HouseBed;
 import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
+import io.github.stanis360.lebendeswerk.block.Seat;
 import io.github.stanis360.lebendeswerk.item.GraftItem;
 import io.github.stanis360.lebendeswerk.item.NestItem;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
@@ -23,6 +26,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
@@ -48,6 +53,7 @@ public final class Content {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Lebendeswerk.ID);
     private static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Lebendeswerk.ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Lebendeswerk.ID);
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Lebendeswerk.ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, Lebendeswerk.ID);
     private static final DeferredRegister<RecipeType<?>> RECIPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, Lebendeswerk.ID);
     private static final DeferredRegister<RecipeSerializer<?>> SERIALIZERS = DeferredRegister.create(BuiltInRegistries.RECIPE_SERIALIZER, Lebendeswerk.ID);
@@ -77,6 +83,11 @@ public final class Content {
     public static final DeferredBlock<HousePart.Step> STEP = BLOCKS.registerBlock("step", HousePart.Step::new, house(MapColor.SNOW).sound(SoundType.STONE));
     public static final DeferredBlock<HousePart.Room> ROOM = BLOCKS.registerBlock("room", HousePart.Room::new, house(MapColor.COLOR_RED).sound(SoundType.SLIME_BLOCK).noOcclusion().dynamicShape()
             .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+
+    public static final DeferredBlock<Furniture> FURNITURE = BLOCKS.registerBlock("furniture", Furniture::new, house(MapColor.WOOD).sound(SoundType.WOOD).noOcclusion()
+            .lightLevel(s -> s.getValue(Furniture.KIND).fitting.light)
+            .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+    public static final DeferredBlock<HouseBed> BED = BLOCKS.registerBlock("bed", HouseBed::new, house(MapColor.WOOL).sound(SoundType.WOOL).noOcclusion());
 
     private static BlockBehaviour.Properties house(MapColor color) {
         return BlockBehaviour.Properties.of().mapColor(color).strength(-1, 3_600_000).noLootTable().pushReaction(PushReaction.BLOCK).isValidSpawn((s, l, p, e) -> false);
@@ -118,6 +129,10 @@ public final class Content {
         }
     }
 
+    /** Unsichtbar. Hält Spieler fest, die auf einem Möbel sitzen. */
+    public static final Supplier<EntityType<Seat>> SEAT = ENTITIES.register("seat", () -> EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC)
+            .sized(0.3f, 0.1f).noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(20).build("seat"));
+
     public static final Supplier<BlockEntityType<NestBlockEntity>> NEST_ENTITY = BLOCK_ENTITIES.register("nest",
             () -> BlockEntityType.Builder.of(NestBlockEntity::new, NEST.get()).build(null));
     public static final Supplier<MenuType<WorkMenu>> WORK_MENU = MENUS.register("work", () -> IMenuTypeExtension.create(WorkMenu::new));
@@ -148,6 +163,7 @@ public final class Content {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
+        ENTITIES.register(bus);
         MENUS.register(bus);
         RECIPES.register(bus);
         SERIALIZERS.register(bus);

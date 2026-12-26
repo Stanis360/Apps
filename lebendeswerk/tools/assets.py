@@ -202,37 +202,264 @@ def panel(color, amount=.04, seam=.94):
     return t
 
 
-WALLS = {'dark': panel('#3b3e44'), 'white': panel('#e4e6e8', .025, .965), 'black': panel('#1b1c20', .08), 'floor': panel('#eceded', .02, .97)}
+PAINTS = ('dark', 'white', 'black', 'stone', 'floor', 'lamp', 'green', 'roof')
+
+
+def planks(color, seam, rows=4, offset=5, amount=.1):
+    """Bretter quer, die Stöße versetzt."""
+    t = solid(color)
+    h = 16 // rows
+    for r in range(rows):
+        shade = 1 - amount / 2 + amount * rng.rand()
+        wave = 1 + .05 * np.sin(X[:h] * .9 + r * 2.1 + rng.rand() * 6) + .04 * rng.rand(h, 16)
+        t[r * h:(r + 1) * h] *= (shade * wave)[..., None]
+        t[(r + 1) * h - 1] = rgb(seam)
+        t[r * h] *= 1.07
+        x = (r * offset + 3) % 16
+        t[r * h:(r + 1) * h, x] = t[r * h:(r + 1) * h, x] * .45 + rgb(seam) * .55
+    return t
+
+
+def stones(color, seam, count, amount=.14):
+    """Unregelmäßige Steine mit Fugen, kachelbar."""
+    points = rng.rand(count, 2) * 16
+    d = np.array([np.hypot((X - x + 8) % 16 - 8, (Y - y + 8) % 16 - 8) for x, y in points])
+    order = np.sort(d, axis=0)
+    tone = (1 - amount / 2 + amount * rng.rand(count))[np.argmin(d, axis=0)]
+    t = solid(color) * tone[..., None] * grain(.06)
+    joint = order[1] - order[0] < 1.0
+    t[joint] = rgb(seam)
+    return t
+
+
+def facets(color, light, dark, count=5):
+    """Geschliffener Kristall: jede Fläche fängt das Licht anders."""
+    points = rng.rand(count, 2) * 16
+    d = np.array([np.hypot((X - x + 8) % 16 - 8, (Y - y + 8) % 16 - 8) for x, y in points])
+    near, order = np.argmin(d, axis=0), np.sort(d, axis=0)
+    mix = np.linspace(0, 1, count)[near][..., None]
+    t = rgb(dark) * (1 - mix) * .5 + rgb(light) * mix * .5 + rgb(color) * .5
+    t = t * (1.05 - .012 * ((X + Y) % 9))[..., None]
+    edge = order[1] - order[0] < .7
+    t[edge] = t[edge] * .5 + rgb(light) * .5
+    return t
+
+
+def shingles(color, dark, light, wave=False):
+    """Dachziegel in vier Reihen, jede zweite versetzt."""
+    t = solid(color) * grain(.12)
+    for r in range(4):
+        shift = 0 if r % 2 else 2
+        for x in range(16):
+            k = (x + shift) % 4
+            t[r * 4:(r + 1) * 4, x] *= (1.12, 1.0, .95, .8)[k] if wave else (1.05, 1, 1, .78)[k]
+        t[r * 4 + 3] = rgb(dark)
+        t[r * 4] = t[r * 4] * .5 + rgb(light) * .5
+    return t
+
+
+def glowing(color, rim, line=None):
+    t = solid(color) * (1 - .05 * np.hypot((X - 7.5) / 8, (Y - 7.5) / 8))[..., None]
+    t[[0, 15]], t[:, [0, 15]] = rgb(rim), rgb(rim)
+    if line:
+        t[[5, 10]], t[:, [5, 10]] = rgb(line), rgb(line)
+    return t
+
+
+def moss(color, bright, flower, amount=.28):
+    t = solid(color) * grain(amount)
+    for _ in range(16):
+        y, x = rng.randint(0, 16, 2)
+        t[y, x] = rgb(bright if rng.rand() < .7 else flower)
+    return t
+
+
 stone = panel('#b4b7bc', .07, .8)
 stone[0] *= 1.05
-WALLS['stone'] = stone
-lamp = solid('#fff2d6') * (1 - .05 * np.hypot((X - 7.5) / 8, (Y - 7.5) / 8))[..., None]
-lamp[[0, 15]], lamp[:, [0, 15]] = rgb('#d6d8dc'), rgb('#d6d8dc')
-WALLS['lamp'] = lamp
-green = solid('#5f7f38') * grain(.28)
-for _ in range(16):
-    y, x = rng.randint(0, 16, 2)
-    green[y, x] = rgb('#86a850' if rng.rand() < .7 else '#e8ecdc')
-WALLS['green'] = green
-for name, t in WALLS.items():
-    png(f'block/{name}', t)
-    asset(f'models/block/{name}', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MOD}:block/{name}'}})
-asset('blockstates/wall', {'variants': {f'look={name}': {'model': f'{MOD}:block/{name}'} for name in WALLS}})
-for name, color, alpha in (('glass', '#dfe8ee', 34), ('smoked', '#2a2e35', 118)):
-    t = np.concatenate([solid(color), np.full((16, 16, 1), float(alpha))], axis=2)
-    png(f'block/{name}', t)
-    asset(f'models/block/{name}', {'parent': 'minecraft:block/cube_all', 'render_type': 'minecraft:translucent', 'textures': {'all': f'{MOD}:block/{name}'}})
-asset('blockstates/glass', {'variants': {'smoked=false': {'model': f'{MOD}:block/glass'}, 'smoked=true': {'model': f'{MOD}:block/smoked'}}})
-for name, parent in (('step', 'stairs'), ('step_inner', 'inner_stairs'), ('step_outer', 'outer_stairs')):
-    asset(f'models/block/{name}', {'parent': f'minecraft:block/{parent}', 'textures': {k: f'{MOD}:block/floor' for k in ('bottom', 'top', 'side')}})
+logs = solid('#6b4a2e')
+for r in range(2):
+    round_ = np.array([.62, .86, 1.04, 1.14, 1.12, 1.02, .88, .66])
+    logs[r * 8:(r + 1) * 8] *= (round_[:, None] * (1 + .07 * np.sin(X[:8] * .7 + r * 3) + .05 * rng.rand(8, 16)))[..., None]
+lacquer = solid('#8e3028') * grain(.06)
+lacquer[:, ::4] = rgb('#5e1c18')
+lacquer[:, 1::4] *= 1.12
+tatami = solid('#b9b672') * (1 + .05 * (X % 2))[..., None] * grain(.05)
+tatami[[0, 15]] = rgb('#3a4632')
+STYLES = {
+    'modern': dict(dark=panel('#3b3e44'), white=panel('#e4e6e8', .025, .965), black=panel('#1b1c20', .08), floor=panel('#eceded', .02, .97), stone=stone, lamp=glowing('#fff2d6', '#d6d8dc'),
+                   green=moss('#5f7f38', '#86a850', '#e8ecdc'), roof=panel('#2a2c31', .08)),
+    'wood': dict(dark=logs, white=planks('#c99a5e', '#8a6236'), black=planks('#4a3222', '#2c1d13', amount=.14), floor=planks('#b5834c', '#7c5530', offset=7), stone=stones('#8e8a80', '#5c574e', 9),
+                 lamp=glowing('#ffdf9c', '#5a3c24', '#7a5432'), green=moss('#5f7f38', '#86a850', '#f0d060'), roof=shingles('#7a3a2a', '#451c14', '#a05a40')),
+    'crystal': dict(dark=facets('#4a3a78', '#7a62b8', '#2c2050'), white=facets('#dcd2f4', '#ffffff', '#b09ad8'), black=facets('#2c2350', '#5a4694', '#161030'), floor=facets('#ebe6fa', '#ffffff', '#cfc2ee', 4),
+                    stone=facets('#9a84c8', '#c8b4f0', '#6a5498', 7), lamp=glowing('#e4fbff', '#8a6ad0'), green=moss('#3a6a80', '#66e8ff', '#e0d0ff'), roof=facets('#8a68d0', '#c0a8ff', '#4a3088')),
+    'cherry': dict(dark=lacquer, white=solid('#f2eada') * grain(.035), black=planks('#33211c', '#1c110e', rows=2, amount=.08), floor=tatami, stone=stones('#9a9c9a', '#686c68', 7),
+                   lamp=glowing('#fff0d0', '#33211c', '#5a3a30'), green=moss('#6a8a4a', '#8fae62', '#f8b8d0'), roof=shingles('#3a5a62', '#182a30', '#6a929a', True)),
+}
+
+
+def styled(style, name):
+    return name if style == 'modern' else f'{style}/{name}'
+
+
+variants = {}
+for style, walls in STYLES.items():
+    for name in PAINTS:
+        path = styled(style, name)
+        png(f'block/{path}', walls[name])
+        asset(f'models/block/{path}', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MOD}:block/{path}'}})
+        variants[f'look={name},style={style}'] = {'model': f'{MOD}:block/{path}'}
+asset('blockstates/wall', {'variants': variants})
+
+# Glas: klar und getönt. In der Kirschblüte ist das klare Glas Papier in einem Holzgitter.
+paper = np.concatenate([solid('#fbf4e2'), np.full((16, 16, 1), 150.)], axis=2)
+for k in (0, 7, 15):
+    paper[k], paper[:, k] = (*rgb('#33211c'), 255), (*rgb('#33211c'), 255)
+timber = np.concatenate([solid('#e8f0f4'), np.full((16, 16, 1), 30.)], axis=2)
+for k in (0, 15):
+    timber[k], timber[:, k] = (*rgb('#5a3c24'), 255), (*rgb('#5a3c24'), 255)
+GLASS = {'modern': (('#dfe8ee', 34), ('#2a2e35', 118)), 'wood': (timber, ('#5a4028', 104)), 'crystal': (('#c8b4ff', 70), ('#4a2a90', 128)), 'cherry': (paper, ('#4a2028', 104))}
+variants = {}
+for style, both in GLASS.items():
+    for name, t in zip(('glass', 'smoked'), both):
+        path = styled(style, name)
+        if isinstance(t, tuple):
+            t = np.concatenate([solid(t[0]), np.full((16, 16, 1), float(t[1]))], axis=2)
+            if style == 'crystal':
+                for x in range(16):
+                    t[(20 - x) % 16, x, 3] += 60
+        png(f'block/{path}', t)
+        asset(f'models/block/{path}', {'parent': 'minecraft:block/cube_all', 'render_type': 'minecraft:translucent', 'textures': {'all': f'{MOD}:block/{path}'}})
+        variants[f'smoked={str(name == "smoked").lower()},style={style}'] = {'model': f'{MOD}:block/{path}'}
+asset('blockstates/glass', {'variants': variants})
+
+for style in STYLES:
+    for prefix, texture in (('', 'floor'), ('roof_', 'roof')):
+        for name, parent in (('step', 'stairs'), ('step_inner', 'inner_stairs'), ('step_outer', 'outer_stairs')):
+            asset(f'models/block/{styled(style, prefix + name)}', {'parent': f'minecraft:block/{parent}', 'textures': {k: f'{MOD}:block/{styled(style, texture)}' for k in ('bottom', 'top', 'side')}})
 steps = {}
 for facing, turn in dict(east=0, south=90, west=180, north=270).items():
     for half in ('bottom', 'top'):
         for shape in ('straight', 'inner_left', 'inner_right', 'outer_left', 'outer_right'):
             y = turn + (270 if half == 'bottom' and shape.endswith('left') else 90 if half == 'top' and shape.endswith('right') else 0)
             model = {'straight': 'step', 'inner': 'step_inner', 'outer': 'step_outer'}[shape.split('_')[0]]
-            steps[f'facing={facing},half={half},shape={shape}'] = {'model': f'{MOD}:block/{model}', 'uvlock': True, **({'x': 180} if half == 'top' else {}), **({'y': y % 360} if y % 360 else {})}
+            for style in STYLES:
+                for roof in (False, True):
+                    path = styled(style, ('roof_' if roof else '') + model)
+                    steps[f'facing={facing},half={half},roof={str(roof).lower()},shape={shape},style={style}'] = {
+                        'model': f'{MOD}:block/{path}', 'uvlock': True, **({'x': 180} if half == 'top' else {}), **({'y': y % 360} if y % 360 else {})}
 asset('blockstates/step', {'variants': steps})
+
+# ------------------------------------------------------------------ Möbel
+
+# Drei Stoffe wechseln mit dem Stil: Gestell, Platte und Polster. Alles andere ist überall gleich.
+WOODS = {'modern': ('#3a3d44', '#e9eaec', '#8f959e'), 'wood': ('#7a5230', '#c08c52', '#a8402c'), 'crystal': ('#5a4694', '#d8ccf6', '#4ab8d8'), 'cherry': ('#4a2c22', '#a86a48', '#e08aa8')}
+for style, (body, top, cloth) in WOODS.items():
+    rough = style in ('wood', 'cherry')
+    edge = lambda c: '#%02x%02x%02x' % tuple(int(v * .7) for v in rgb(c))
+    png(f'block/{styled(style, "body")}', facets(body, '#8a72c8', '#3a2a68', 4) if style == 'crystal' else planks(body, edge(body), 2) if rough else panel(body, .06, .85))
+    png(f'block/{styled(style, "top")}', facets(top, '#ffffff', '#b8a4e0', 4) if style == 'crystal' else planks(top, edge(top), 4) if rough else panel(top, .03, .93))
+    weave = solid(cloth) * (1 + .06 * ((X + Y) % 2) - .03)[..., None] * grain(.05)
+    weave[15] *= .8
+    png(f'block/{styled(style, "cloth")}', weave)
+png('block/linen', solid('#f4f2ec') * grain(.05))
+png('block/metal', panel('#c4c9d0', .05, .8))
+png('block/ceramic', panel('#f6f7f8', .02, .93))
+png('block/pot', panel('#b8694a', .08, .8))
+png('block/soil', solid('#4a3424') * grain(.3))
+png('block/water', solid('#5ab4e0') * (1 + .08 * np.sin(X * .8 + Y * .5))[..., None])
+png('block/coal', stones('#2c2624', '#ff7a28', 6))
+png('block/shine', solid('#ffe9b8'))
+png('block/screen', glowing('#7ae0d8', '#20242a'))
+books = solid('#2a1c14')
+for row in (1, 9):
+    x = 1
+    while x < 15:
+        w = rng.randint(1, 3)
+        h = rng.randint(5, 7)
+        c = rgb(('#a83c32', '#3c6aa8', '#4a8a4a', '#c89a3c', '#7a4a98', '#d8ccb0')[rng.randint(6)])
+        books[row + 6 - h:row + 6, x:min(15, x + w)] = c
+        books[row + 6 - h + 1, x:min(15, x + w)] = c * 1.25
+        x += w
+png('block/books', books)
+leaf = np.zeros((16, 16, 4))
+spots = rng.rand(16, 16) < .72
+leaf[spots] = np.concatenate([(solid('#4c8a3a') * grain(.4)), np.full((16, 16, 1), 255.)], axis=2)[spots]
+png('block/leaf', leaf)
+bloom = leaf.copy()
+for _ in range(26):
+    y, x = rng.randint(0, 16, 2)
+    bloom[y, x] = (*rgb(('#f8a8c8', '#f0d060', '#ffffff')[rng.randint(3)]), 255)
+png('block/bloom', bloom)
+tools_ = planks('#6a4a30', '#463020', 4)
+for x, top, c in ((3, 3, '#c4c9d0'), (7, 2, '#d8a03c'), (11, 4, '#c4c9d0')):
+    tools_[top:top + 3, x - 1:x + 2] = rgb(c)
+    tools_[top + 3:13, x] = rgb('#a87848')
+png('block/tools', tools_)
+COMMON = ('linen', 'metal', 'ceramic', 'pot', 'soil', 'water', 'coal', 'shine', 'screen', 'books', 'leaf', 'bloom', 'tools')
+
+
+def legs(x0, z0, x1, z1, h, t='body', w=2):
+    return [cube((x, 0, z), (x + w, h, z + w), t) for x in (x0, x1 - w) for z in (z0, z1 - w)]
+
+
+def bush(x0, y0, z0, x1, y1, z1, t='leaf'):
+    return cube((x0, y0, z0), (x1, y1, z1), t)
+
+
+# Vorn ist Norden (z = 0). Hohe Möbel ragen in den Block darüber.
+FURNITURE = {
+    'nightstand': [cube((2, 0, 3), (14, 10, 16), 'body'), cube((1, 10, 2), (15, 11, 16), 'top'), cube((3, 2, 2.5), (13, 5, 3), 'top'), cube((3, 6, 2.5), (13, 9, 3), 'top'), cube((7, 11, 9), (9, 15, 11), 'metal'), cube((5, 14, 7), (11, 19, 13), 'shine')],
+    'wardrobe': [cube((0, 0, 2), (16, 31, 16), 'body'), cube((.5, 1, 1.4), (7.7, 30, 2), 'top'), cube((8.3, 1, 1.4), (15.5, 30, 2), 'top'), cube((6, 14, .8), (7, 18, 1.4), 'metal'), cube((9, 14, .8), (10, 18, 1.4), 'metal')],
+    'lamp': [cube((4, 0, 4), (12, 1, 12), 'body'), cube((7.3, 1, 7.3), (8.7, 22, 8.7), 'metal'), cube((3.5, 20, 3.5), (12.5, 28, 12.5), 'shine'), cube((3, 28, 3), (13, 29, 13), 'body')],
+    'plant': [cube((4, 0, 4), (12, 8, 12), 'pot'), cube((3.5, 7, 3.5), (12.5, 9, 12.5), 'pot'), cube((5, 8.5, 5), (11, 9.2, 11), 'soil'), cube((7.4, 9, 7.4), (8.6, 14, 8.6), 'body'), bush(3, 13, 3, 13, 21, 13), bush(5, 20, 5, 11, 25, 11), bush(1.5, 14, 6, 14.5, 18, 10)],
+    'fridge': [cube((1, 0, 2), (15, 30, 16), 'metal'), cube((1.5, 11, 1), (14.5, 29.5, 2), 'ceramic'), cube((1.5, .5, 1), (14.5, 10.5, 2), 'ceramic'), cube((2.5, 13, .3), (3.5, 21, 1), 'metal'), cube((2.5, 5, .3), (3.5, 9, 1), 'metal')],
+    'stove': [cube((0, 0, 1), (16, 15, 16), 'metal'), cube((0, 15, 0), (16, 16, 16), 'body'), cube((2, 2, .4), (14, 10, 1), 'coal'), cube((2, 11, 0), (14, 12, 1), 'ceramic'), *[cube((x, 16, z), (x + 5, 16.4, z + 5), 'coal') for x in (2, 9) for z in (2, 9)], cube((9.5, 16.4, 9.5), (13.5, 19, 13.5), 'pot')],
+    'counter': [cube((0, 0, 1), (16, 14, 16), 'body'), cube((0, 14, 0), (16, 16, 16), 'top'), cube((.6, 1.5, .5), (7.6, 13, 1), 'top'), cube((8.4, 1.5, .5), (15.4, 13, 1), 'top'), cube((0, 24, 8), (16, 32, 16), 'body'), cube((.6, 24.6, 7.5), (15.4, 31.4, 8), 'top'), cube((3, 16, 8), (7, 20, 12), 'pot')],
+    'sink': [cube((0, 0, 1), (16, 14, 16), 'body'), cube((0, 14, 0), (16, 16, 3), 'top'), cube((0, 14, 12), (16, 16, 16), 'top'), cube((0, 14, 3), (2, 16, 12), 'top'), cube((14, 14, 3), (16, 16, 12), 'top'), cube((2, 14, 3), (14, 14.6, 12), 'water'), cube((.6, 1.5, .5), (15.4, 13, 1), 'top'), cube((7, 16, 13), (9, 22, 15), 'metal'), cube((7, 20.5, 8), (9, 22, 13), 'metal')],
+    'chair': [*legs(3, 3, 13, 13, 7), cube((2.5, 7, 2.5), (13.5, 8.5, 13.5), 'cloth'), cube((3, 8.5, 11.5), (13, 19, 13.2), 'body'), cube((4, 11, 11.2), (12, 18, 11.5), 'cloth')],
+    # Halbe Tische und Wannen: Das äußere Ende zeigt nach vorn.
+    'table': [*[cube((x, 0, 2), (x + 2, 13, 4), 'body') for x in (2, 12)], cube((1, 13, 1), (15, 15, 16), 'top'), cube((2, 11.5, 2), (14, 13, 16), 'body'), cube((5, 15, 6), (11, 15.6, 12), 'ceramic')],
+    'low_table': [*[cube((x, 0, 2), (x + 2, 6, 4), 'body') for x in (3, 11)], cube((2, 6, 1), (14, 7.5, 16), 'top'), cube((5, 7.5, 6), (10, 8.6, 13), 'books')],
+    'sofa_left': [cube((0, 0, 1), (16, 4, 15), 'body'), cube((3, 4, 0), (16, 8.5, 12), 'cloth'), cube((0, 4, 0), (3, 12, 15), 'cloth'), cube((3, 4, 12), (16, 18, 16), 'cloth'), cube((4, 9, 10), (10, 15, 12.2), 'linen')],
+    'sofa_right': [cube((0, 0, 1), (16, 4, 15), 'body'), cube((0, 4, 0), (13, 8.5, 12), 'cloth'), cube((13, 4, 0), (16, 12, 15), 'cloth'), cube((0, 4, 12), (13, 18, 16), 'cloth')],
+    'shelf': [cube((0, 0, 4), (16, 32, 16), 'body'), cube((1, 1, 3.4), (15, 15, 4), 'books'), cube((1, 17, 3.4), (15, 31, 4), 'books'), cube((0, 0, 3), (1, 32, 4), 'body'), cube((15, 0, 3), (16, 32, 4), 'body'), cube((1, 15, 2.8), (15, 17, 4), 'top'), cube((0, 31, 2.8), (16, 32, 4), 'top')],
+    'fireplace': [cube((0, 0, 11), (16, 32, 16), 'stone'), cube((0, 0, 3), (2, 13, 11), 'stone'), cube((14, 0, 3), (16, 13, 11), 'stone'), cube((0, 13, 2), (16, 16, 11), 'top'), cube((2, 0, 3), (14, 1.5, 11), 'stone'), cube((3, 1.5, 5), (13, 4, 10), 'coal'), cube((3, 18, 10.2), (13, 27, 11), 'body'), cube((4, 19, 9.8), (12, 26, 10.2), 'bloom')],
+    'desk': [cube((2, 0, 2), (14, 13, 6), 'body'), cube((1, 13, 1), (15, 15, 16), 'top'), cube((3, 15, 9), (9, 16, 14), 'books'), cube((10, 15, 4), (12, 20, 6), 'metal'), cube((8.5, 19, 2.5), (13.5, 23, 7.5), 'shine')],
+    'toilet': [cube((5, 0, 5), (11, 5, 14), 'ceramic'), cube((3.5, 5, 2), (12.5, 8, 13), 'ceramic'), cube((5, 7.6, 3.5), (11, 8.2, 10), 'water'), cube((3, 7, 12), (13, 18, 16), 'ceramic'), cube((7, 18, 13), (9, 18.8, 15), 'metal')],
+    'basin': [cube((1, 0, 5), (15, 11, 16), 'body'), cube((0, 11, 3), (16, 14, 16), 'ceramic'), cube((3, 13.6, 5), (13, 14.3, 12), 'water'), cube((7, 14, 13), (9, 18, 15), 'metal'), cube((1.5, 20, 15), (14.5, 31, 16), 'body'), cube((2.5, 21, 14.7), (13.5, 30, 15), 'screen')],
+    'tub': [cube((0, 0, 1), (16, 2, 16), 'ceramic'), cube((0, 2, 0), (16, 10, 2), 'ceramic'), cube((0, 2, 2), (2, 10, 16), 'ceramic'), cube((14, 2, 2), (16, 10, 16), 'ceramic'), cube((2, 2, 2), (14, 8, 16), 'water'), cube((7, 10, 0), (9, 14, 1.6), 'metal'), cube((7, 13, 1.6), (9, 14, 4), 'metal')],
+    'workbench': [*legs(0, 1, 16, 16, 13, 'body', 3), cube((0, 13, 0), (16, 16, 16), 'top'), cube((3, 3, 3), (13, 4, 14), 'body'), cube((0, 18, 15), (16, 32, 16), 'tools'), cube((2, 16, 4), (7, 17, 9), 'metal')],
+    'saw': [*legs(1, 1, 15, 15, 12, 'body', 2), cube((0, 12, 0), (16, 14, 16), 'top'), cube((7.5, 11, 3), (8.5, 19, 13), 'metal'), cube((2, 2, 2), (14, 8, 14), 'body'), cube((10, 14, 3), (14, 16, 13), 'body')],
+    'crate': [cube((1, 0, 1), (15, 13, 15), 'top'), cube((.5, 0, .5), (15.5, 2, 15.5), 'body'), cube((.5, 11, .5), (15.5, 13.5, 15.5), 'body'), cube((3, 13.5, 4), (12, 21, 13), 'top'), cube((2.6, 13.5, 3.6), (12.4, 15, 13.4), 'body')],
+    'planter': [cube((0, 0, 2), (16, 9, 16), 'body'), cube((1, 8.5, 3), (15, 9.4, 15), 'soil'), cube((0, 9, 2), (16, 10, 3), 'top'), bush(1, 9, 4, 7, 17, 10, 'bloom'), bush(7, 9, 6, 15, 15, 14, 'bloom'), bush(2, 9, 10, 9, 19, 15)],
+    # Ein Viertel vom Baum in der Mitte, die äußere Ecke liegt links vorn.
+    'tree': [cube((0, 0, 0), (16, 7, 2), 'stone'), cube((0, 0, 2), (2, 7, 16), 'stone'), cube((2, 0, 2), (16, 6, 16), 'green'), cube((13.5, 6, 13.5), (16, 22, 16), 'dark'), bush(4, 20, 4, 16, 32, 16, 'bloom'), bush(0, 23, 8, 16, 29, 16, 'bloom'), bush(8, 23, 0, 16, 29, 16, 'bloom')],
+}
+BEDS = {
+    'bed_foot': [cube((0, 0, 0), (16, 3, 16), 'body'), cube((.5, 3, 1), (15.5, 7, 16), 'linen'), cube((0, 5, .8), (16, 9, 16), 'cloth'), cube((0, 0, 0), (16, 10, 1), 'body')],
+    'bed_head': [cube((0, 0, 0), (16, 3, 16), 'body'), cube((.5, 3, 0), (15.5, 8, 15), 'linen'), cube((0, 5, 0), (16, 9, 5), 'cloth'), cube((2, 8, 7), (14, 11, 14), 'linen'), cube((0, 0, 14.6), (16, 19, 16), 'body')],
+}
+TURN = dict(north=0, east=90, south=180, west=270)
+variants, sleep = {}, {}
+for name, cubes in {**FURNITURE, **BEDS}.items():
+    used = {f['texture'][1:] for c in cubes for f in c['faces'].values()}
+    asset(f'models/block/furniture/{name}', {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'ambientocclusion': False,
+                                             'textures': {**{t: f'{MOD}:block/{t}' for t in used}, 'particle': f'{MOD}:block/body'}, 'elements': cubes})
+    for style in STYLES:
+        path = f'furniture/{styled(style, name)}'
+        if style != 'modern':
+            asset(f'models/block/{path}', {'parent': f'{MOD}:block/furniture/{name}', 'textures': {t: f'{MOD}:block/{style}/{t if t != "particle" else "body"}' for t in [*used, 'particle'] if t not in COMMON}})
+        for facing, turn in TURN.items():
+            model = {'model': f'{MOD}:block/{path}', **({'y': turn} if turn else {})}
+            if name in FURNITURE:
+                variants[f'facing={facing},kind={name},style={style}'] = model
+            else:
+                # Beim Bett zeigt die Richtung zum Kopfende, das Modell schaut mit dem Fußende nach vorn.
+                model = {'model': f'{MOD}:block/{path}', **({'y': (turn + 180) % 360} if (turn + 180) % 360 else {})}
+                for occupied in ('false', 'true'):
+                    sleep[f'facing={facing},occupied={occupied},part={name[4:]},style={style}'] = model
+asset('blockstates/furniture', {'variants': variants})
+asset('blockstates/bed', {'variants': sleep})
 asset('models/block/room', {'textures': {'particle': f'{MOD}:block/black'}})
 asset('blockstates/room', {'variants': {'': {'model': f'{MOD}:block/room'}}})
 # Der Grundstein: dunkler Stein mit einem glühenden Herz und Adern bis an die Kanten
@@ -246,6 +473,42 @@ png('block/nest', base)
 asset('models/block/nest', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MOD}:block/nest'}})
 asset('blockstates/nest', {'variants': {'': {'model': f'{MOD}:block/nest'}}})
 asset('models/item/nest', {'parent': f'{MOD}:block/nest'})
+
+# ------------------------------------------------------------------ Zeichen im Menü
+
+
+def sign(name, colors, art):
+    t = np.zeros((16, 16, 4))
+    for y, line in enumerate(art.split('|')):
+        for x, c in enumerate(line):
+            if c in colors:
+                t[y + (16 - art.count('|')) // 2, x + (16 - len(line)) // 2] = (*rgb(colors[c]), 255)
+    png(f'gui/{name}', t)
+
+
+INK = {'w': '#f1f2f4', 'g': '#9a9ea8', 'o': '#ff9a4a', 'r': '#c8483c', 'b': '#a8733e', 'd': '#6a4626', 'l': '#6ab04a', 'c': '#66c8ee', 'y': '#ffd75a'}
+sign('room_organ', INK, '...rr..rr...|..rrrrrrrr..|..rrorrrrr..|..rrrrrrrr..|...rrrrrr...|....rrrr....|.....rr.....|............|.gggggggggg.|gggggggggggg')
+sign('room_empty', INK, 'gg.gg.gg.gg|g.........g|...........|g.........g|g.........g|...........|g.........g|g.........g|...........|g.........g|gg.gg.gg.gg')
+sign('room_bedroom', INK, 'b...........|b...........|bwwwoooooooo|bwwwoooooooo|bbbbbbbbbbbb|b..........b|b..........b')
+sign('room_kitchen', INK, '...w....w...|..w....w....|...w....w...|............|.gggggggggg.|ggggggggggg.|.gggggggggg.|.gggggggggg.|..gggggggg..|............|..o.oooo.o..')
+sign('room_lounge', INK, '.rrrrrrrrrr.|.rrrrrrrrrr.|.rrrrrrrrrr.|rr.rrrrrr.rr|rrrrrrrrrrrr|rrrrrrrrrrrr|rrrrrrrrrrrr|.d........d.')
+sign('room_library', INK, 'dddddddddddd|drcwylorcbld|drcwylorcbld|drcwylorcbld|dddddddddddd|dlwcrboywcrd|dlwcrboywcrd|dlwcrboywcrd|dddddddddddd')
+sign('room_bath', INK, '..gg........|.g..........|.g..c.c.c...|.g.c.c.c.c..|wwwwwwwwwwww|wccccccccccw|.wwwwwwwwww.|.wwwwwwwwww.|..g......g..')
+sign('room_workshop', INK, '.....gggggg.|....ggggggg.|.....ggbgg..|......bb....|.....bb.....|....bb......|...bb.......|..bb........|.bb.........|.b..........')
+sign('room_garden', INK, '....llll....|..llllllll..|.lllrlllyll.|.llllllllll.|..llyllrll..|.....dd.....|.....dd.....|..rrrrrrrr..|...rrrrrr...|...rrrrrr...')
+HOUSES = {'modern': '................|................|................|................|kkkkkkkkkkkkkkkk|wwwwwwwwwwwwwwww|weeewwwwwwweeeww|weoewwwwwwweoeww|weeewwwwwwweeeww|wwwwwwwwwwwwwwww|ddddddddddddddd.|dddddkkkkkdddddd|dccddkrrrkddccdd|dccddkrrrkddccdd|dddddkrrrkdddddd|ssssssssssssssss',
+          'wood': '............ss..|.......kk...ss..|......kkkk..ss..|....kkkwwkkkss..|..kkkwwwwwwkkk..|kkkwwwwccwwwwkkk|kwwwwwwwwwwwwwwk|.weeewwwwwweeew.|.weoewwwwwweoew.|.wwwwwwwwwwwwww.|.dddddddddddddd.|.ddddkkkkkddddd.|.dccdkrrrkdccdd.|.dccdkrrrkdccdd.|.ddddkrrrkddddd.|ssssssssssssssss',
+          'crystal': '..........c.....|...c.....ccc....|..cc.....ccc.c..|..ccc.c..cccccc.|..ccccc..cccccc.|kkkkkkkkkkkkkkkk|weeewwwwwwweeeww|weoewwwwwwweoeww|weeewwwwwwweeeww|wwwwwwwwwwwwwwww|dddddddddddddddd|dddddkkkkkdddddd|dccddkrrrkddccdd|dccddkrrrkddccdd|dddddkrrrkdddddd|ssssssssssssssss',
+          'cherry': '................|......kkkk......|....kkkkkkkk....|k.kkkkkkkkkkkk.k|kkkkkkkkkkkkkkkk|.wwwwwwwwwwwwww.|.weeewwwwwweeew.|.weoewwwwwweoew.|.wwwwwwwwwwwwww.|kkkkkkkkkkkkkkkk|.dddddddddddddd.|.dccdkkkkkdccdd.|.dccdkrrrkdccdd.|.ddddkrrrkddddd.|.ddddkrrrkddddd.|ssssssssssssssss'}
+TONES = {'modern': dict(k='#1b1c20', w='#e4e6e8', d='#4b4e56', c='#a8c0d0', s='#b4b7bc'), 'wood': dict(k='#7a3a2a', w='#c99a5e', d='#6b4a2e', c='#ffdf9c', s='#8e8a80'),
+         'crystal': dict(k='#5a4694', w='#dcd2f4', d='#4a3a78', c='#9a78e8', s='#9a84c8'), 'cherry': dict(k='#3a5a62', w='#f2eada', d='#8e3028', c='#fbf4e2', s='#9a9c9a')}
+for name, art in HOUSES.items():
+    t = np.concatenate([solid('#7ab0dc') * (1 + .015 * Y)[..., None], np.full((16, 16, 1), 255.)], axis=2)
+    for y, line in enumerate(art.split('|')):
+        for x, c in enumerate(line):
+            if c != '.':
+                t[y, x, :3] = rgb({**TONES[name], 'e': '#17181b', 'o': '#ffb040', 'r': '#b23a44'}[c])
+    png(f'gui/style_{name}', t)
 
 # ------------------------------------------------------------------ Gegenstände
 
@@ -576,7 +839,7 @@ for name in LIVING:
     tag(f'item/ingots/{name}', f'{MOD}:{name}', namespace='c')
 tag('item/ingots', *[f'#c:ingots/{n}' for n in LIVING], namespace='c')
 tag('item/organs', *[f'{MOD}:{n}' for n in ORGANS])
-HOUSE = [f'{MOD}:{n}' for n in ('nest', 'wall', 'glass', 'step', 'room')]
+HOUSE = [f'{MOD}:{n}' for n in ('nest', 'wall', 'glass', 'step', 'room', 'furniture', 'bed')]
 tag('block/mineable/pickaxe', f'{MOD}:nest', namespace='minecraft')
 tag('block/relocation_not_supported', *HOUSE, namespace='c')
 for name in ('wither_immune', 'dragon_immune'):
@@ -591,7 +854,7 @@ TREE = [('root', None, 'nest', 'task'), ('eats', 'root', 'stomach', 'task'), ('d
         ('breath', 'living_steel', 'lung', 'task'), ('acid', 'breath', 'acid', 'task'), ('acid_ore', 'acid', 'stomach', 'goal'), ('chlorine', 'breath', 'lung', 'task'), ('pure_ore', 'chlorine', 'kidney', 'challenge'),
         ('chitin', 'breath', 'chitin', 'task'), ('living_netherite', 'living_diamond', 'living_netherite', 'challenge'), ('stage_5', 'stage_4', 'nest', 'challenge'), ('organ_5', 'organ_4', 'nerve', 'challenge'),
         ('living_chestplate', 'living_netherite', 'living_chestplate', 'goal'), ('suit', 'living_chestplate', 'living_helmet', 'challenge'), ('graft_shield', 'living_chestplate', 'graft_shield', 'task'),
-        ('graft_flight', 'living_chestplate', 'graft_flight', 'challenge')]
+        ('graft_flight', 'living_chestplate', 'graft_flight', 'challenge'), ('style', 'root', 'nest', 'task'), ('home', 'root', 'nest', 'task')]
 for name, parent, symbol, frame in TREE:
     key = f'advancement.{MOD}.{name}'
     display = {'icon': {'id': f'{MOD}:{symbol}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}

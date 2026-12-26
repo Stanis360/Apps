@@ -2,8 +2,11 @@ package io.github.stanis360.lebendeswerk.item;
 
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.logic.Body;
+import io.github.stanis360.lebendeswerk.logic.Plan;
+import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -30,7 +33,7 @@ public final class NestItem extends BlockItem {
     /** Wo das Werk stünde, wenn man das Nest hier hinstellt. */
     public static Body body(BlockPlaceContext context) {
         CompoundTag tag = data(context.getItemInHand());
-        return new Body(context.getClickedPos(), context.getHorizontalDirection(), Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE));
+        return new Body(context.getClickedPos(), context.getHorizontalDirection(), Plan.of(Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE), Style.of(tag.getString("style")), Map.of()));
     }
 
     @Override

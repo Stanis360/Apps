@@ -45,7 +45,7 @@ public final class WorkMenu extends AbstractContainerMenu {
             addSlot(new SlotItemHandler(nest.organs, i, slotX(i), CHAMBER_Y - WorkMath.row(i) * PITCH) {
                 @Override
                 public boolean isActive() {
-                    return WorkMath.open(nest.stage(), chamber);
+                    return nest.hosts(chamber);
                 }
 
                 @Override

@@ -7,6 +7,8 @@ import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
+import io.github.stanis360.lebendeswerk.logic.RoomKind;
+import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
@@ -20,8 +22,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.AdvancementHolder;
@@ -77,7 +81,7 @@ public final class NestBlockEntity extends BlockEntity {
     public final ItemStackHandler organs = new ItemStackHandler(WorkMath.CHAMBERS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            return stack.getItem() instanceof OrganItem && WorkMath.open(stage, slot);
+            return stack.getItem() instanceof OrganItem && hosts(slot);
         }
 
         @Override
@@ -93,6 +97,11 @@ public final class NestBlockEntity extends BlockEntity {
     };
     public final Metabolism metabolism = new Metabolism();
     private int stage = 1;
+    private Style style = Style.MODERN;
+    /** Wohnräume. Fehlt einer, ist er für ein Organ da. */
+    private final Map<Integer, RoomKind.Use> rooms = new TreeMap<>();
+    @Nullable
+    private Plan plan;
     @Nullable
     private UUID owner;
 
@@ -126,7 +135,23 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     public Body body() {
-        return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), stage);
+        if (plan == null) {
+            plan = Plan.of(stage, style, rooms);
+        }
+        return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), plan);
+    }
+
+    public Style style() {
+        return style;
+    }
+
+    public RoomKind.Use room(int chamber) {
+        return rooms.getOrDefault(chamber, RoomKind.Use.DEFAULT);
+    }
+
+    /** Ob in diesen Raum ein Organ passt. */
+    public boolean hosts(int chamber) {
+        return WorkMath.open(stage, chamber) && room(chamber).kind() == RoomKind.ORGAN;
     }
 
     public boolean working(int chamber) {
@@ -149,7 +174,7 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     boolean worthKeeping() {
-        if (stage > 1 || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.juices.isEmpty()) {
+        if (stage > 1 || style != Style.MODERN || !rooms.isEmpty() || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.juices.isEmpty()) {
             return true;
         }
         for (int i = 0; i < organs.getSlots(); i++) {
@@ -166,6 +191,10 @@ public final class NestBlockEntity extends BlockEntity {
     @Nullable
     public static BlockPos blocked(Level level, Body body, @Nullable NestBlockEntity self) {
         for (Plan.Spot spot : body.plan().pieces.keySet()) {
+            int chamber = body.plan().pieces.get(spot).chamber();
+            if (chamber >= 0 && self != null && WorkMath.open(self.stage, chamber)) {
+                continue;
+            }
             if (!free(level, body.at(spot), self)) {
                 return body.at(spot);
             }
@@ -195,7 +224,7 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     private BlockState wanted(Plan.Piece piece, Body body) {
-        return HousePart.state(piece, body.facing(), piece.chamber() >= 0 && !organs.getStackInSlot(piece.chamber()).isEmpty());
+        return HousePart.state(piece, body.facing(), piece.chamber() >= 0 && !organs.getStackInSlot(piece.chamber()).isEmpty(), body.plan().style);
     }
 
     /** Baut das Haus oder bessert es aus. */
@@ -213,7 +242,7 @@ public final class NestBlockEntity extends BlockEntity {
         boolean moved = !body.equals(placed);
         placed = body;
         if (fresh) {
-            Plan before = built == 0 ? null : Plan.of(built);
+            Plan before = built == 0 ? null : Plan.of(built, style, rooms);
             for (Plan.Spot spot : plan.hollow) {
                 BlockPos pos = body.at(spot);
                 if ((before == null || !before.hollow.contains(spot)) && !level.getBlockState(pos).isAir() && free(level, pos, this)) {
@@ -285,6 +314,7 @@ public final class NestBlockEntity extends BlockEntity {
         if (nest.anyWorking() && time % 32 == 0) {
             level.playLocalSound(pos.getX() + 0.5, pos.getY() + 2, pos.getZ() + 0.5, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.2f, 1.1f, false);
         }
+        nest.breathe(level);
         long grown = level.getGameTime() - nest.grownAt;
         if (grown >= 0 && grown < GROW_TIME) {
             var box = nest.placed.bounds();
@@ -292,6 +322,28 @@ public final class NestBlockEntity extends BlockEntity {
                 level.addParticle(ParticleTypes.ELECTRIC_SPARK, box.minX + level.random.nextDouble() * box.getXsize(), box.minY + level.random.nextDouble() * box.getYsize(),
                         box.minZ + level.random.nextDouble() * box.getZsize(), 0, 0.2, 0);
             }
+        }
+    }
+
+    /** Was aus dem Dach kommt: Rauch, Funken oder Blütenblätter. */
+    private void breathe(Level level) {
+        Body body = placed;
+        if (body == null || level.random.nextInt(style == Style.CHERRY ? 3 : 6) != 0) {
+            return;
+        }
+        int back = body.plan().back;
+        switch (style) {
+            case WOOD -> {
+                if (anyWorking()) {
+                    Vec3 at = body.at(Plan.CHIMNEY_X, 0, back - 3).getBottomCenter();
+                    level.addAlwaysVisibleParticle(ParticleTypes.CAMPFIRE_COSY_SMOKE, true, at.x, body.nest().getY() + body.plan().chimney + 1, at.z, 0, 0.06, 0);
+                }
+            }
+            case CRYSTAL, CHERRY -> {
+                Vec3 at = body.at(level.random.nextInt(18) - 1, body.plan().max.y() - (style == Style.CHERRY ? 5 : 0), level.random.nextInt(back + 3) - 2).getBottomCenter();
+                level.addParticle(style == Style.CHERRY ? ParticleTypes.CHERRY_LEAVES : ParticleTypes.END_ROD, at.x, at.y + 1, at.z, 0, style == Style.CHERRY ? 0 : 0.02, 0);
+            }
+            default -> { }
         }
     }
 
@@ -321,7 +373,7 @@ public final class NestBlockEntity extends BlockEntity {
             if (metabolism.vented && level instanceof ServerLevel server) {
                 // Überschüssiges Gas pustet das Haus durch das Dach.
                 metabolism.vented = false;
-                Vec3 roof = body().at(12, body().plan().max.y() + 1, body().plan().back - 3).getBottomCenter();
+                Vec3 roof = body().at(Plan.CHIMNEY_X, body().plan().max.y() + 1, body().plan().back - 3).getBottomCenter();
                 server.sendParticles(ParticleTypes.CLOUD, roof.x, roof.y, roof.z, 4, 0.2, 0.1, 0.2, 0.03);
             }
             eat();
@@ -500,7 +552,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     public ItemInteractionResult useItem(ItemStack stack, Player player, InteractionHand hand, int chamber) {
         if (stack.getItem() instanceof OrganItem) {
-            if (!WorkMath.open(stage, chamber)) {
+            if (!hosts(chamber)) {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
             if (!level.isClientSide) {
@@ -526,7 +578,7 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     public static ItemStack growPrice(int stage) {
-        return new ItemStack(Content.LIVING.get(stage - 1).get(), WorkMath.growCost(stage));
+        return new ItemStack(Content.LIVING.get(Math.min(stage, Content.LIVING.size()) - 1).get(), WorkMath.growCost(stage));
     }
 
     /** Zahlt aus dem Inventar und danach aus dem Vorrat des Werks. */
@@ -577,6 +629,8 @@ public final class NestBlockEntity extends BlockEntity {
                 }
             }
             case GROW -> grow(player);
+            case STYLE -> restyle(player, Style.of(action.program()));
+            case ROOM -> furnish(player, action.index(), RoomKind.Use.of(action.program()));
             case TAKE -> {
                 Stock.Entry entry = metabolism.stock.find(action.stack());
                 if (entry != null) {
@@ -634,11 +688,68 @@ public final class NestBlockEntity extends BlockEntity {
         return WorkMath.open(stage, chamber) ? organs.getStackInSlot(chamber) : ItemStack.EMPTY;
     }
 
+    /** Ein neuer Stil kostet nichts, nur sein Dach muss Platz haben. */
+    public void restyle(Player player, Style next) {
+        if (next == style) {
+            return;
+        }
+        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, next, rooms));
+        BlockPos wall = blocked(level, body, this);
+        if (wall != null) {
+            player.displayClientMessage(needsRoom(level, body, wall), true);
+            return;
+        }
+        style = next;
+        rebuild();
+        level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1, 0.8f);
+        award("style");
+    }
+
+    /** Richtet einen Raum ein oder macht wieder Platz für ein Organ. Ein Organ, das noch dort hängt, bekommt der Spieler zurück. */
+    public void furnish(Player player, int chamber, RoomKind.Use next) {
+        if (!WorkMath.open(stage, chamber) || next.equals(room(chamber))) {
+            return;
+        }
+        Map<Integer, RoomKind.Use> changed = new TreeMap<>(rooms);
+        if (next.kind() == RoomKind.ORGAN) {
+            changed.remove(chamber);
+        } else {
+            changed.put(chamber, next);
+        }
+        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, style, changed));
+        for (Map.Entry<Plan.Spot, Plan.Piece> entry : body.plan().pieces.entrySet()) {
+            BlockPos pos = body.at(entry.getKey());
+            if (entry.getValue().chamber() == chamber && !free(level, pos, this)) {
+                player.displayClientMessage(Component.translatable("gui.lebendeswerk.room_blocked", level.getBlockState(pos).getBlock().getName(), pos.toShortString()).withStyle(ChatFormatting.RED), true);
+                return;
+            }
+        }
+        ItemStack organ = organs.getStackInSlot(chamber).copy();
+        if (!organ.isEmpty()) {
+            organs.setStackInSlot(chamber, ItemStack.EMPTY);
+            player.getInventory().placeItemBackInInventory(organ);
+        }
+        rooms.clear();
+        rooms.putAll(changed);
+        rebuild();
+        level.playSound(null, player.blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1, 0.8f);
+        if (next.kind().furnished()) {
+            award("home");
+        }
+    }
+
+    private void rebuild() {
+        plan = null;
+        apply();
+        sync = true;
+        setChanged();
+    }
+
     private void grow(Player player) {
         if (stage >= WorkMath.MAX_STAGE) {
             return;
         }
-        Body next = new Body(worldPosition, body().facing(), stage + 1);
+        Body next = new Body(worldPosition, body().facing(), Plan.of(stage + 1, style, rooms));
         BlockPos wall = blocked(level, next, this);
         if (wall != null) {
             player.displayClientMessage(needsRoom(level, next, wall), true);
@@ -652,6 +763,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     private void resize(int stage) {
         this.stage = stage;
+        plan = null;
         dirty = true;
         apply();
         sync = true;
@@ -846,6 +958,10 @@ public final class NestBlockEntity extends BlockEntity {
 
     private void shape(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("stage", stage);
+        tag.putString("style", style.id());
+        CompoundTag list = new CompoundTag();
+        rooms.forEach((chamber, use) -> list.putString(chamber.toString(), use.toString()));
+        tag.put("rooms", list);
         tag.put("organs", organs.serializeNBT(registries));
     }
 
@@ -854,12 +970,23 @@ public final class NestBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         int oldStage = stage;
         stage = Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE);
+        Style oldStyle = style;
+        style = Style.of(tag.getString("style"));
+        rooms.clear();
+        CompoundTag list = tag.getCompound("rooms");
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            RoomKind.Use use = RoomKind.Use.of(list.getString(Integer.toString(c)));
+            if (use.kind() != RoomKind.ORGAN) {
+                rooms.put(c, use);
+            }
+        }
+        plan = null;
         organs.deserializeNBT(registries, tag.getCompound("organs"));
         dirty = true;
         if (tag.contains("active")) {
             // Vom Server an den Client
             active = tag.getLong("active");
-            if (level != null && placed != null && stage != oldStage) {
+            if (level != null && placed != null && (stage != oldStage || style != oldStyle)) {
                 grownAt = level.getGameTime();
             }
             return;

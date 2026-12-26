@@ -4,6 +4,8 @@
     "lebendeswerk:wall",
     "lebendeswerk:glass",
     "lebendeswerk:step",
-    "lebendeswerk:room"
+    "lebendeswerk:room",
+    "lebendeswerk:furniture",
+    "lebendeswerk:bed"
   ]
 }

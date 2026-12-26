@@ -1,25 +1,100 @@
 {
   "variants": {
-    "look=dark": {
+    "look=dark,style=modern": {
       "model": "lebendeswerk:block/dark"
     },
-    "look=white": {
+    "look=white,style=modern": {
       "model": "lebendeswerk:block/white"
     },
-    "look=black": {
+    "look=black,style=modern": {
       "model": "lebendeswerk:block/black"
     },
-    "look=floor": {
-      "model": "lebendeswerk:block/floor"
-    },
-    "look=stone": {
+    "look=stone,style=modern": {
       "model": "lebendeswerk:block/stone"
     },
-    "look=lamp": {
+    "look=floor,style=modern": {
+      "model": "lebendeswerk:block/floor"
+    },
+    "look=lamp,style=modern": {
       "model": "lebendeswerk:block/lamp"
     },
-    "look=green": {
+    "look=green,style=modern": {
       "model": "lebendeswerk:block/green"
+    },
+    "look=roof,style=modern": {
+      "model": "lebendeswerk:block/roof"
+    },
+    "look=dark,style=wood": {
+      "model": "lebendeswerk:block/wood/dark"
+    },
+    "look=white,style=wood": {
+      "model": "lebendeswerk:block/wood/white"
+    },
+    "look=black,style=wood": {
+      "model": "lebendeswerk:block/wood/black"
+    },
+    "look=stone,style=wood": {
+      "model": "lebendeswerk:block/wood/stone"
+    },
+    "look=floor,style=wood": {
+      "model": "lebendeswerk:block/wood/floor"
+    },
+    "look=lamp,style=wood": {
+      "model": "lebendeswerk:block/wood/lamp"
+    },
+    "look=green,style=wood": {
+      "model": "lebendeswerk:block/wood/green"
+    },
+    "look=roof,style=wood": {
+      "model": "lebendeswerk:block/wood/roof"
+    },
+    "look=dark,style=crystal": {
+      "model": "lebendeswerk:block/crystal/dark"
+    },
+    "look=white,style=crystal": {
+      "model": "lebendeswerk:block/crystal/white"
+    },
+    "look=black,style=crystal": {
+      "model": "lebendeswerk:block/crystal/black"
+    },
+    "look=stone,style=crystal": {
+      "model": "lebendeswerk:block/crystal/stone"
+    },
+    "look=floor,style=crystal": {
+      "model": "lebendeswerk:block/crystal/floor"
+    },
+    "look=lamp,style=crystal": {
+      "model": "lebendeswerk:block/crystal/lamp"
+    },
+    "look=green,style=crystal": {
+      "model": "lebendeswerk:block/crystal/green"
+    },
+    "look=roof,style=crystal": {
+      "model": "lebendeswerk:block/crystal/roof"
+    },
+    "look=dark,style=cherry": {
+      "model": "lebendeswerk:block/cherry/dark"
+    },
+    "look=white,style=cherry": {
+      "model": "lebendeswerk:block/cherry/white"
+    },
+    "look=black,style=cherry": {
+      "model": "lebendeswerk:block/cherry/black"
+    },
+    "look=stone,style=cherry": {
+      "model": "lebendeswerk:block/cherry/stone"
+    },
+    "look=floor,style=cherry": {
+      "model": "lebendeswerk:block/cherry/floor"
+    },
+    "look=lamp,style=cherry": {
+      "model": "lebendeswerk:block/cherry/lamp"
+    },
+    "look=green,style=cherry": {
+      "model": "lebendeswerk:block/cherry/green"
+    },
+    "look=roof,style=cherry": {
+      "model": "lebendeswerk:block/cherry/roof"
     }
   }
 }

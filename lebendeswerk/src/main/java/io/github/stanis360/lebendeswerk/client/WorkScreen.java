@@ -1,8 +1,12 @@
 package io.github.stanis360.lebendeswerk.client;
 
+import io.github.stanis360.lebendeswerk.Lebendeswerk;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Organ;
+import io.github.stanis360.lebendeswerk.logic.Plan;
+import io.github.stanis360.lebendeswerk.logic.RoomKind;
+import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
@@ -26,6 +30,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
@@ -195,6 +200,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             int cy = top + menu.slots.get(c).y;
             double pulse = Metabolism.pulse(this::organ, stage, c);
             // Je wärmer der Hintergrund, desto mehr Blut kommt an.
+            if (!nest().hosts(c)) {
+                g.fill(cx - 2, cy - 2, cx + 18, cy + 18, 0xFF3A3228);
+                g.blit(icon("room_" + nest().room(c).kind().id()), cx, cy, 0, 0, 16, 16, 16, 16);
+                continue;
+            }
             int fill = Parts.mix(0x1A1518, 0x6A241C, (float) Math.min(1, pulse) * 0.8f);
             g.fill(cx - 2, cy - 2, cx + 18, cy + 18, 0xFF000000 | fill);
             if (held != null && organ(c).isEmpty()) {
@@ -382,7 +392,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         ItemStack stack = organ(selected);
         Organ organ = OrganItem.organ(stack);
         if (organ == null) {
-            overview(g, x + 4, y + 5, mouseX, mouseY);
+            if (WorkMath.open(nest().stage(), selected)) {
+                rooms(g, x + 4, y + 5, mouseX, mouseY);
+            } else {
+                overview(g, x + 4, y + 5, mouseX, mouseY);
+            }
             return;
         }
         int stage = nest().stage();
@@ -488,17 +502,59 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         return out;
     }
 
+    private static ResourceLocation icon(String name) {
+        return Lebendeswerk.id("textures/gui/" + name + ".png");
+    }
+
+    /** Ein Raum ohne Organ: was daraus werden soll. */
+    private void rooms(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        RoomKind.Use now = nest().room(selected);
+        y = text(g, Component.translatable("gui.lebendeswerk.room"), x, y, GOLD);
+        y = text(g, Component.translatable("gui.lebendeswerk.room.tip"), x, y, SOFT) + 3;
+        for (RoomKind kind : RoomKind.values()) {
+            boolean on = now.kind() == kind;
+            boolean over = inside(mouseX, mouseY, x - 1, y, SIDE_W - 6, 17);
+            g.fill(x - 1, y, x + SIDE_W - 7, y + 17, on ? 0xFF6A4326 : over ? 0xFF43464D : 0xFF2A2C31);
+            g.blit(icon("room_" + kind.id()), x, y, 0, 0, 16, 16, 16, 16);
+            Component name = Component.translatable("room.lebendeswerk." + kind.id());
+            g.drawString(font, name, x + 20, y + 5, on ? 0xFFFFFFFF : TEXT, false);
+            List<Component> tip = new ArrayList<>(List.of(name, Component.translatable("room.lebendeswerk." + kind.id() + ".tip").withStyle(ChatFormatting.GRAY)));
+            if (on && kind.furnished()) {
+                tip.add(Component.translatable("gui.lebendeswerk.room.turn").withStyle(ChatFormatting.GOLD));
+            }
+            // Noch ein Klick auf denselben Raum dreht die Möbel.
+            String next = new RoomKind.Use(kind, on && kind.furnished() ? (now.turn() + 1) % 4 : 0).toString();
+            buttons.add(new Button(x - 1, y, SIDE_W - 6, 17, tip, () -> press(Op.ROOM, selected, next)));
+            y += 18;
+        }
+    }
+
+    private int styles(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        y = text(g, Component.translatable("gui.lebendeswerk.style"), x, y, GOLD) + 1;
+        for (Style style : Style.values()) {
+            boolean on = nest().style() == style;
+            boolean over = inside(mouseX, mouseY, x, y, 26, 26);
+            g.fill(x, y, x + 26, y + 26, on ? 0xFFFF9A4A : over ? 0xFFFFFFFF : 0xFF0C0D0F);
+            g.blit(icon("style_" + style.id()), x + 1, y + 1, 24, 24, 0, 0, 16, 16, 16, 16);
+            buttons.add(new Button(x, y, 26, 26, List.of(Component.translatable("style.lebendeswerk." + style.id()), Component.translatable("gui.lebendeswerk.style.tip").withStyle(ChatFormatting.GRAY)),
+                    () -> press(Op.STYLE, 0, style.id())));
+            x += 31;
+        }
+        return y + 30;
+    }
+
     /** Nichts ausgewählt: Größe, Wachsen und zwei Hinweise. */
     private void overview(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
         int stage = nest().stage();
         y = text(g, Component.translatable("gui.lebendeswerk.stage", stage, Component.translatable("stage.lebendeswerk." + stage)), x, y, GOLD) + 4;
         y = text(g, Component.translatable("gui.lebendeswerk.empty_1"), x, y, TEXT) + 4;
         y = text(g, Component.translatable("gui.lebendeswerk.empty_2"), x, y, SOFT) + 6;
+        styles(g, x, y, mouseX, mouseY);
         if (stage >= WorkMath.MAX_STAGE) {
             text(g, Component.translatable("gui.lebendeswerk.grown"), x, topPos + BUTTON_Y + 6, GOOD);
             return;
         }
-        text(g, Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
+        text(g, stage + 1 == Plan.HALL ? Component.translatable("gui.lebendeswerk.next_hall") : Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
         button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), mouseX, mouseY, () -> press(Op.GROW, 0, ""));
     }
 

@@ -5,12 +5,15 @@ import io.github.stanis360.lebendeswerk.Lebendeswerk;
 import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
+import io.github.stanis360.lebendeswerk.block.Seat;
 import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Graft;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.Plan;
+import io.github.stanis360.lebendeswerk.logic.RoomKind;
+import io.github.stanis360.lebendeswerk.logic.Style;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.GraftAction;
@@ -151,13 +154,13 @@ public final class WorkGameTests {
             body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), "Hier fehlt Wand: " + spot));
             body.plan().hollow.forEach(spot -> helper.assertTrue(state(helper, body.at(spot)).isAir(), "Hier ist nicht frei: " + spot));
             int house = 0;
-            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 33, 23, 29)) {
+            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 33, 40, 29)) {
                 house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
             }
             equal(helper, body.plan().pieces.size(), house, "Blöcke des Hauses, Größe " + stage);
         }
         helper.setBlock(NEST, Blocks.AIR);
-        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 33, 23, 29)) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 33, 40, 29)) {
             helper.assertBlockPresent(Blocks.AIR, pos);
         }
         helper.succeed();
@@ -282,7 +285,7 @@ public final class WorkGameTests {
                 }
             }
             helper.assertTrue(seen.contains(body.at(8, 1, body.plan().back)), "Hintertür, Größe " + stage);
-            helper.assertTrue(stage < 3 || seen.contains(body.at(18, stage == 5 ? 11 : 6, 8)), "Terrasse, Größe " + stage);
+            helper.assertTrue(stage < 3 || seen.contains(body.at(18, stage >= 5 ? 11 : 6, 8)), "Terrasse, Größe " + stage);
         }
         helper.succeed();
     }
@@ -749,6 +752,148 @@ public final class WorkGameTests {
         equal(helper, 300, copy.metabolism.stock.find(new ItemStack(Items.IRON_INGOT)).made, "Fertige Barren");
         equal(helper, 777, copy.metabolism.juice("pulp:iron"), "Erzbrei");
         helper.assertTrue(ItemStack.matches(nest.organs.getStackInSlot(at(0, 0)), copy.organs.getStackInSlot(at(0, 0))), "Organ mit Schalter");
+        helper.succeed();
+    }
+
+    /** Alles steht genau nach Plan, und außerhalb des Plans steht nichts vom Haus. */
+    private static void standsAsPlanned(GameTestHelper helper, NestBlockEntity nest, String what) {
+        Body body = nest.body();
+        body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), what + ": Hier fehlt etwas: " + spot));
+        int house = 0;
+        for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 33, 40, 29)) {
+            house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
+        }
+        equal(helper, body.plan().pieces.size(), house, what + ": Blöcke des Hauses");
+    }
+
+    @GameTest(template = "lot")
+    public static void everyStyleReplacesTheLast(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        FakePlayer player = player(helper);
+        helper.getLevel().removeBlock(chest(nest), false);
+        for (int stage = 1; stage <= WorkMath.MAX_STAGE; stage++) {
+            nest.cheat(stage, 0);
+            for (Style style : new Style[] {Style.WOOD, Style.CRYSTAL, Style.CHERRY, Style.MODERN}) {
+                nest.restyle(player, style);
+                helper.assertTrue(nest.style() == style, "Stil " + style.id() + ", Größe " + stage);
+                standsAsPlanned(helper, nest, style.id() + " " + stage);
+                BlockState wall = state(helper, nest.body().at(0, 1, 0));
+                helper.assertTrue(wall.getValue(HousePart.STYLE).getSerializedName().equals(style.id()), "Die Wand hat den falschen Stil");
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "lot")
+    public static void roofNeedsRoom(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        FakePlayer player = player(helper);
+        Plan modern = nest.body().plan();
+        Plan wood = Plan.of(1, Style.WOOD, java.util.Map.of());
+        Plan.Spot ridge = wood.pieces.keySet().stream().filter(spot -> spot.y() > modern.max.y()).findFirst().orElseThrow();
+        BlockPos stone = nest.body().at(ridge);
+        helper.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());
+        nest.restyle(player, Style.WOOD);
+        helper.assertTrue(nest.style() == Style.MODERN && state(helper, stone).is(Blocks.STONE), "Das Dach hat den Stein verdrängt");
+        helper.getLevel().removeBlock(stone, false);
+        nest.restyle(player, Style.WOOD);
+        helper.assertTrue(nest.style() == Style.WOOD && HousePart.is(state(helper, stone)), "Das Dach fehlt");
+        helper.succeed();
+    }
+
+    @GameTest(template = "lot")
+    public static void roomsCanBeFurnishedTurnedAndEmptied(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        FakePlayer player = player(helper);
+        helper.getLevel().removeBlock(chest(nest), false);
+        nest.cheat(5, 0);
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            if (!WorkMath.open(5, c)) {
+                continue;
+            }
+            for (RoomKind kind : RoomKind.values()) {
+                for (int turn = 0; turn < (kind.furnished() ? 4 : 1); turn++) {
+                    nest.furnish(player, c, new RoomKind.Use(kind, turn));
+                    Body body = nest.body();
+                    int chamber = c;
+                    body.plan().pieces.forEach((spot, piece) -> {
+                        if (piece.chamber() == chamber) {
+                            helper.assertTrue(HousePart.is(state(helper, body.at(spot))), kind.id() + " in Raum " + chamber + ": Hier fehlt etwas: " + spot);
+                        }
+                    });
+                }
+            }
+            nest.furnish(player, c, RoomKind.Use.DEFAULT);
+        }
+        standsAsPlanned(helper, nest, "Wieder für Organe");
+        helper.succeed();
+    }
+
+    @GameTest(template = "lot")
+    public static void livingRoomsGiveTheOrganBackAndKeepOwnBlocks(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        FakePlayer player = player(helper);
+        put(nest, 0, 0, Organ.HEART, 3);
+        nest.furnish(player, at(0, 0), new RoomKind.Use(RoomKind.EMPTY, 0));
+        equal(helper, 1, player.getInventory().countItem(Content.ORGANS.get(Organ.HEART).get()), "Herz zurück");
+        helper.assertTrue(nest.organs.getStackInSlot(at(0, 0)).isEmpty() && !nest.hosts(at(0, 0)), "Hier darf kein Organ mehr hängen");
+        equal(helper, 5, WorkMath.CHAMBERS - (int) java.util.stream.IntStream.range(0, WorkMath.CHAMBERS).filter(c -> !(WorkMath.open(1, c) && nest.hosts(c))).count(), "Räume für Organe");
+        for (int x = 1; x < 5; x++) {
+            for (int d = 1; d < 5; d++) {
+                helper.getLevel().setBlockAndUpdate(nest.body().at(x, 1, d), Blocks.GOLD_BLOCK.defaultBlockState());
+            }
+        }
+        nest.furnish(player, at(0, 0), new RoomKind.Use(RoomKind.KITCHEN, 0));
+        helper.assertTrue(nest.room(at(0, 0)).kind() == RoomKind.EMPTY, "Die Küche hat Gold verdrängt");
+        nest.restyle(player, Style.CHERRY);
+        nest.cheat(2, 0);
+        nest.cheat(5, 0);
+        for (int x = 1; x < 5; x++) {
+            helper.assertTrue(state(helper, nest.body().at(x, 1, 2)).is(Blocks.GOLD_BLOCK), "Eigene Möbel sind weg");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "lot")
+    public static void chairsCanBeSatOn(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        FakePlayer player = player(helper);
+        nest.furnish(player, at(0, 0), new RoomKind.Use(RoomKind.KITCHEN, 0));
+        Body body = nest.body();
+        Plan.Spot chair = body.plan().pieces.entrySet().stream().filter(e -> e.getValue().fitting() != null && e.getValue().fitting().seat > 0).findFirst().orElseThrow().getKey();
+        BlockPos pos = body.at(chair);
+        ServerPlayer guest = victim(helper);
+        Vec3 near = pos.getCenter();
+        guest.setPos(near.x, near.y + 1, near.z);
+        guest.gameMode.useItemOn(guest, helper.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(near, Direction.UP, pos, false));
+        helper.assertTrue(guest.getVehicle() instanceof Seat, "Niemand sitzt");
+        guest.stopRiding();
+        guest.discard();
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(helper.getLevel().getEntitiesOfClass(Seat.class, new net.minecraft.world.phys.AABB(pos)).isEmpty(), "Der Sitz bleibt zurück");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "lot")
+    public static void housesFromOlderVersionsStayAsTheyAre(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 2);
+        FakePlayer player = player(helper);
+        nest.restyle(player, Style.WOOD);
+        nest.furnish(player, at(0, 0), new RoomKind.Use(RoomKind.BATH, 2));
+        var registries = helper.getLevel().registryAccess();
+        var tag = nest.saveWithFullMetadata(registries);
+        NestBlockEntity copy = new NestBlockEntity(nest.getBlockPos(), nest.getBlockState());
+        copy.loadWithComponents(tag, registries);
+        helper.assertTrue(copy.style() == Style.WOOD && copy.room(at(0, 0)).equals(new RoomKind.Use(RoomKind.BATH, 2)), "Stil oder Raum nicht gespeichert");
+        // So sah der Speicherstand von 0.4.0 aus
+        tag.remove("style");
+        tag.remove("rooms");
+        NestBlockEntity old = new NestBlockEntity(nest.getBlockPos(), nest.getBlockState());
+        old.loadWithComponents(tag, registries);
+        helper.assertTrue(old.style() == Style.MODERN && old.room(at(0, 0)).equals(RoomKind.Use.DEFAULT) && old.hosts(at(0, 0)), "Altes Haus");
+        equal(helper, 2, OrganItem.level(old.organs.getStackInSlot(at(1, 0))), "Altes Herz");
         helper.succeed();
     }
 }

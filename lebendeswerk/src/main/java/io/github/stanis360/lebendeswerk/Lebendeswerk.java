@@ -48,7 +48,7 @@ public final class Lebendeswerk {
         Content.SUIT.values().forEach(item -> event.registerItem(Capabilities.EnergyStorage.ITEM,
                 (stack, context) -> new ComponentEnergyStorage(stack, Content.CHARGE.get(), Living.capacity(stack), Living.capacity(stack), 0), item));
         // Jede Wand nimmt Rohre und Kabel an.
-        Block[] house = {Content.WALL.get(), Content.GLASS.get(), Content.STEP.get(), Content.ROOM.get()};
+        Block[] house = {Content.WALL.get(), Content.GLASS.get(), Content.STEP.get(), Content.ROOM.get(), Content.FURNITURE.get(), Content.BED.get()};
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
             var nest = Creatures.at(level, pos);
             return nest == null ? null : nest.automation();

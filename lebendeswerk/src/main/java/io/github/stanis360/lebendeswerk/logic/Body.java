@@ -8,13 +8,17 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /** Wo das Haus in der Welt steht. Der Grundstein liegt in der Türschwelle, {@code facing} zeigt von der Tür nach hinten. */
-public record Body(BlockPos nest, Direction facing, int stage) {
+public record Body(BlockPos nest, Direction facing, Plan plan) {
     /** Rückgabe von {@link #chamberAt}, wenn ein Auge getroffen wurde. */
     public static final int FACE = -2;
     public static final int NONE = -1;
 
-    public Plan plan() {
-        return Plan.of(stage);
+    public Body(BlockPos nest, Direction facing, int stage) {
+        this(nest, facing, Plan.of(stage));
+    }
+
+    public int stage() {
+        return plan.stage;
     }
 
     public BlockPos at(int x, int y, int d) {
@@ -31,14 +35,14 @@ public record Body(BlockPos nest, Direction facing, int stage) {
         return new Plan.Spot(off.getX() * right.getStepX() + off.getZ() * right.getStepZ() + Plan.STONE.x(), off.getY(), off.getX() * facing.getStepX() + off.getZ() * facing.getStepZ());
     }
 
-    /** Welcher Raum zu diesem Block gehört. Nur der Platz des Organs in der Mitte zählt, Wände gehören zu keinem Raum. */
+    /** Welcher Raum zu diesem Block gehört. Nur der Platz in der Mitte und Möbel zählen, Wände gehören zu keinem Raum. */
     public int chamberAt(BlockPos pos) {
         Plan.Spot spot = spot(pos);
-        Plan.Piece piece = plan().pieces.get(spot);
+        Plan.Piece piece = plan.pieces.get(spot);
         if (piece == null) {
             return NONE;
         }
-        int eyes = stage == 1 ? 0 : Plan.PITCH;
+        int eyes = plan.stage == 1 ? 0 : Plan.PITCH;
         boolean face = spot.d() == 0 && spot.y() > eyes && spot.y() < eyes + Plan.PITCH && (spot.x() > 0 && spot.x() < 5 || spot.x() > 10 && spot.x() < 15);
         return face ? FACE : piece.chamber();
     }
@@ -59,14 +63,14 @@ public record Body(BlockPos nest, Direction facing, int stage) {
 
     /** An der Rückwand neben der Hintertür: hier stellt das Haus Fertiges ab. */
     public List<BlockPos> rear() {
-        return strip(plan().back + 1);
+        return strip(plan.back + 1);
     }
 
     private List<BlockPos> strip(int d) {
         List<BlockPos> out = new ArrayList<>();
         for (int y = 0; y < 2; y++) {
             for (int x = 3; x <= 12; x++) {
-                if (!plan().pieces.containsKey(new Plan.Spot(x, y, d))) {
+                if (!plan.pieces.containsKey(new Plan.Spot(x, y, d))) {
                     out.add(at(x, y, d));
                 }
             }
@@ -75,6 +79,6 @@ public record Body(BlockPos nest, Direction facing, int stage) {
     }
 
     public AABB bounds() {
-        return AABB.encapsulatingFullBlocks(at(plan().min), at(plan().max));
+        return AABB.encapsulatingFullBlocks(at(plan.min), at(plan.max));
     }
 }

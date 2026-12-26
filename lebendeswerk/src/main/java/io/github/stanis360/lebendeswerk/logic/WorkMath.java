@@ -38,7 +38,7 @@ public final class WorkMath {
         return (floor * ROWS + row) * COLUMNS + column;
     }
 
-    /** Hütte: ein Stockwerk. Haus: ein zweites darauf. Großes Haus: unten breiter und tiefer. Villa: oben alles und ein drittes hinten. Residenz: der Anbau wächst mit, oben ist alles voll. */
+    /** Hütte: ein Stockwerk. Haus: ein zweites darauf. Großes Haus: unten breiter und tiefer. Villa: oben alles und ein drittes hinten. Residenz: der Anbau wächst mit, oben ist alles voll. Mit der Halle darüber kommen keine Räume dazu. */
     public static boolean open(int stage, int floor, int row, int column) {
         if (floor < 0 || row < 0 || column < 0 || floor >= FLOORS || row >= ROWS || column >= COLUMNS) {
             return false;

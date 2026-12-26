@@ -1,0 +1,7 @@
+{
+  "parent": "lebendeswerk:block/furniture/lamp",
+  "textures": {
+    "body": "lebendeswerk:block/cherry/body",
+    "particle": "lebendeswerk:block/cherry/body"
+  }
+}

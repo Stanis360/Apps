@@ -11,6 +11,7 @@ import io.github.stanis360.lebendeswerk.logic.Plan;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.NoopRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.core.BlockPos;
@@ -39,6 +40,7 @@ public final class LebendeswerkClient {
         modBus.addListener((RegisterMenuScreensEvent event) -> event.register(Content.WORK_MENU.get(), WorkScreen::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
                 event.registerBlockEntityRenderer(Content.NEST_ENTITY.get(), context -> new HouseRenderer()));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(Content.SEAT.get(), NoopRenderer::new));
         modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(GraftScreen.KEY));
         modBus.addListener(LebendeswerkClient::layers);
         NeoForge.EVENT_BUS.addListener(LebendeswerkClient::highlight);
@@ -67,7 +69,7 @@ public final class LebendeswerkClient {
         NestBlockEntity nest = Creatures.at(mc.level, pos);
         if (nest != null) {
             int chamber = nest.body().chamberAt(pos);
-            if (chamber >= 0) {
+            if (chamber >= 0 && mc.level.getBlockState(pos).is(Content.ROOM)) {
                 outline(event, HouseRenderer.chamberBox(nest.body(), chamber).inflate(0.03), 1, 0.7f, 0.35f);
                 event.setCanceled(true);
             }

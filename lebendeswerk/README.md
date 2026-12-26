@@ -8,7 +8,7 @@ Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.4.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.5.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -137,6 +137,30 @@ Der Anzug geht nie kaputt. Jedes Teil hat einen eigenen Akku mit 1 Mio. FE. **Bi
 
 Ein eigenes Werkzeug baut das Haus nicht.
 
+## Stil und Wohnräume
+
+**Stil:** Öffne das Menü und klick auf eines der vier Bilder unter „Stil des Hauses“. Das ganze Haus zieht sich um, so oft du willst und kostenlos.
+
+| Stil | Aussehen |
+|---|---|
+| Modern | Weiß, Grau und Schwarz mit Flachdach, so sah das Haus bisher aus |
+| Holz | Blockhaus mit Giebeldach und rauchendem Kamin |
+| Kristall | Amethyst mit leuchtenden Kristallen auf dem Dach |
+| Kirschblüte | Rotes Teehaus mit geschwungenem Dach, Papierfenstern und fallenden Blüten |
+
+**Wohnräume:** Klick im Menü auf einen Raum ohne Organ und wähl, was er sein soll. Das ist kostenlos und gibt keinen Bonus, du kannst also jeden Raum nehmen. Klickst du dieselbe Art noch einmal an, drehen sich die Möbel.
+
+| Raum | Was darin steht |
+|---|---|
+| Für ein Organ | der Sockel wie bisher |
+| Frei | nichts, hier stellst du eigene Blöcke auf |
+| Schlafzimmer | Doppelbett, in dem du schlafen kannst |
+| Küche, Wohnzimmer, Bibliothek, Badezimmer | Möbel, auf Stühle, Sofa, Toilette und in die Wanne kannst du dich setzen |
+| Werkstatt | Werkbank und Säge, beide funktionieren |
+| Wintergarten | Baum, Beete und Pflanzen |
+
+In einem Wohnraum hängt kein Organ. War dort eins, bekommst du es zurück. Eigene Blöcke in einem Raum verdrängt das Haus nie.
+
 ## Wachsen und verbessern
 
 | Größe | Räume | Platz (breit × tief × hoch) | kostet |
@@ -146,6 +170,8 @@ Ein eigenes Werkzeug baut das Haus nicht.
 | Großes Haus | 18, zwei Stockwerke und Dachterrasse | 27 × 19 × 12 | 48 lebender Stahl |
 | Villa | 27, drei Stockwerke und Dachterrasse | 27 × 19 × 17 | 64 lebende Diamanten |
 | Residenz | 33, drei Stockwerke, Terrasse ganz oben | 27 × 19 × 17 | 32 lebender Netherit |
+
+Das gilt für die Stile Modern und Kristall. Das Dach vom Holzhaus ist 7 Blöcke höher, das vom Kirschblütenhaus 3 bis 4.
 
 Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht. Auf den Terrassen schon, weil dort später Räume stehen: Räum sie vor der Residenz ab.
 
@@ -192,12 +218,14 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `graft_shield`, `graft_flight` | das Modul Panzer oder Flügel gebaut |
 | `stage_2` bis `stage_5` | auf diese Größe gewachsen |
 | `organ_2` bis `organ_5` | ein Organ auf diese Stufe gebracht |
+| `style` | dem Haus einen anderen Stil gegeben |
+| `home` | einen Wohnraum eingerichtet |
 | `pet` | ein Auge gestreichelt |
 
 ## Anpassen
 
 - `config/lebendeswerk-server.toml`: Tempo, Strom je Vorgang, ob das Werk selbst frisst und trinkt, und aus welcher Mod Staub und Barren kommen, wenn es sie mehrfach gibt
-- Die Blöcke heißen `lebendeswerk:nest` (Grundstein), `wall`, `glass`, `step` und `room` (unsichtbarer Platz für ein Organ). Mods, die Blöcke versetzen oder ausblenden, sollten sie in Ruhe lassen
+- Die Blöcke heißen `lebendeswerk:nest` (Grundstein), `wall`, `glass`, `step`, `room` (unsichtbarer Platz für ein Organ), `furniture` und `bed`. Wer sitzt, sitzt auf dem unsichtbaren Wesen `lebendeswerk:seat`. Mods, die Blöcke versetzen oder ausblenden, sollten sie in Ruhe lassen
 - Datenpaket: Rezepte der Art `lebendeswerk:organ`, Vorlagen liegen in `data/lebendeswerk/recipe/liver/` und `arms/`. Welche Pflanzen Galle geben, steht im Tag `lebendeswerk:greens`, was als Schwefel zählt, in `lebendeswerk:sulfur`
 
 ## Entwickeln

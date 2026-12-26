@@ -1,0 +1,8 @@
+{
+  "parent": "lebendeswerk:block/furniture/sofa_right",
+  "textures": {
+    "body": "lebendeswerk:block/cherry/body",
+    "cloth": "lebendeswerk:block/cherry/cloth",
+    "particle": "lebendeswerk:block/cherry/body"
+  }
+}
