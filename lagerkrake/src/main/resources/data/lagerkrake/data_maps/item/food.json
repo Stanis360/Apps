@@ -1,0 +1,13 @@
+{
+  "values": {
+    "#c:foods/raw_fish": 4,
+    "#c:foods/cooked_fish": 5,
+    "minecraft:cod": 4,
+    "minecraft:salmon": 4,
+    "minecraft:tropical_fish": 8,
+    "minecraft:pufferfish": 8,
+    "minecraft:cooked_cod": 5,
+    "minecraft:cooked_salmon": 5,
+    "minecraft:rotten_flesh": 1
+  }
+}

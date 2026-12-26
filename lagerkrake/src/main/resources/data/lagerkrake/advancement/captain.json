@@ -1,0 +1,20 @@
+{
+  "parent": "lagerkrake:grown",
+  "display": {
+    "icon": {
+      "id": "minecraft:tropical_fish"
+    },
+    "title": {
+      "translate": "advancement.lagerkrake.captain"
+    },
+    "description": {
+      "translate": "advancement.lagerkrake.captain.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

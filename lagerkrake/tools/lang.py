@@ -1,0 +1,100 @@
+"""Alle Texte der Mod, deutsch und englisch nebeneinander."""
+
+T = {
+    'itemGroup.lagerkrake': ('Lagerkrake', 'Storage Kraken'),
+    'block.lagerkrake.kraken_barrel': ('Lagerkrake', 'Storage Kraken'),
+    'item.lagerkrake.pointer': ('Zeigestock', 'Pointing Stick'),
+    'tooltip.lagerkrake.kraken_barrel': ('Greift in deine Kisten und bastelt für dich', 'Reaches into your chests and crafts for you'),
+    'tooltip.lagerkrake.saved': ('Stufe %s, kennt %s Rezepte', 'Stage %s, knows %s recipes'),
+    'tooltip.lagerkrake.pointer': ('Rechtsklick auf eine Kiste: Die Krake greift hinein', 'Right-click a chest: the kraken reaches inside'),
+    'tooltip.lagerkrake.pointer.again': ('Noch einmal: Sie lässt wieder los', 'Again: it lets go'),
+    'message.lagerkrake.bound': ('Der Zeigestock gehört jetzt zu dieser Krake', 'The stick now belongs to this kraken'),
+    'message.lagerkrake.no_kraken': ('Keine Lagerkrake kommt bis hierher', 'No storage kraken can reach this far'),
+    'message.lagerkrake.too_far': ('Zu weit weg, ihre Arme reichen %s Blöcke', 'Too far away, its arms reach %s blocks'),
+    'message.lagerkrake.no_chest': ('Da kann sie nicht hineingreifen', 'It cannot reach into that'),
+    'message.lagerkrake.linked': ('Verbunden: 1 Kiste (Arm %s von %s)', 'Connected: 1 chest (arm %s of %s)'),
+    'message.lagerkrake.linked_many': ('Verbunden: %s Kisten (Arm %s von %s)', 'Connected: %s chests (arm %s of %s)'),
+    'message.lagerkrake.released': ('Losgelassen', 'Released'),
+    'message.lagerkrake.arms_full': ('Alle %s Arme sind belegt. Mit Fisch wächst sie und bekommt mehr', 'All %s arms are busy. Feed it fish to grow more'),
+    'message.lagerkrake.arms_full_max': ('Alle %s Arme sind belegt', 'All %s arms are busy'),
+    'message.lagerkrake.boxes_full': ('Mehr als %s Kisten kann sie sich noch nicht merken', 'It cannot remember more than %s chests yet'),
+    'message.lagerkrake.not_hungry': ('Sie ist ausgewachsen und satt', 'It is fully grown and full'),
+    'message.lagerkrake.no_recipe': ('Daraus lässt sich nichts bauen', 'That does not make anything'),
+    'message.lagerkrake.known_already': ('Das kennt sie schon: %s', 'It already knows: %s'),
+    'message.lagerkrake.recipes_full': ('Mehr als %s Rezepte kann sie sich nicht merken', 'It cannot remember more than %s recipes'),
+    'message.lagerkrake.learned': ('Gelernt: %s', 'Learned: %s'),
+    'message.lagerkrake.no_table': ('Stell eine Werkbank neben das Fass, höchstens 2 Blöcke entfernt', 'Place a crafting table next to the barrel, at most 2 blocks away'),
+    'message.lagerkrake.orders_full': ('Sie hat schon genug zu tun', 'It already has enough to do'),
+    'message.lagerkrake.ordered': ('Sie bastelt: %s %s', 'Crafting: %s %s'),
+    'message.lagerkrake.missing': ('Es fehlt: %s', 'Missing: %s'),
+    'gui.lagerkrake.search': ('Suchen', 'Search'),
+    'gui.lagerkrake.by_name': ('Nach Name sortiert', 'Sorted by name'),
+    'gui.lagerkrake.by_count': ('Nach Menge sortiert', 'Sorted by amount'),
+    'gui.lagerkrake.deposit': ('Inventar wegräumen: alles, wovon schon etwas im Lager liegt. Die Schnellleiste bleibt.',
+                               'Tidy inventory: everything already found in storage. Your hotbar stays.'),
+    'gui.lagerkrake.hint.point': ('Nimm den Zeigestock und klick damit auf eine Kiste in der Nähe', 'Take the pointing stick and right-click a chest nearby'),
+    'gui.lagerkrake.hint.empty': ('Die Kisten sind leer', 'The chests are empty'),
+    'gui.lagerkrake.hint.nothing': ('Nichts gefunden', 'Nothing found'),
+    'gui.lagerkrake.hint.learn': ('Leg oben ein Rezept und klick auf Merken', 'Lay out a recipe above and click Remember'),
+    'gui.lagerkrake.learn': ('Rezept merken', 'Remember'),
+    'gui.lagerkrake.learn.tip': ('Die Krake lernt dieses Rezept und kann es dann selbst basteln. Die Zutaten müssen dafür noch nicht da sein.',
+                                 'The kraken learns this recipe and can then craft it on its own. The ingredients can still be missing.'),
+    'gui.lagerkrake.clear': ('Werkbank leeren', 'Clear the grid'),
+    'gui.lagerkrake.recipes': ('Rezepte: %s', 'Recipes: %s'),
+    'gui.lagerkrake.craft': ('Basteln', 'Craft'),
+    'gui.lagerkrake.craft.tip': ('%s Stück basteln, mit Umschalttaste %s. Fehlende Zwischenteile macht sie zuerst, wenn sie das Rezept kennt.',
+                                 'Craft %s, or %s while holding Shift. It makes missing parts first if it knows their recipe.'),
+    'gui.lagerkrake.keep': ('Vorrat', 'Keep'),
+    'gui.lagerkrake.keep.tip': ('So viele hält sie immer bereit. Strg: 16er-Schritte, Umschalttaste: 64er-Schritte.', 'It always keeps this many ready. Ctrl: steps of 16, Shift: steps of 64.'),
+    'gui.lagerkrake.off': ('aus', 'off'),
+    'gui.lagerkrake.stop': ('Stopp', 'Stop'),
+    'gui.lagerkrake.stop.tip': ('Bricht den laufenden Auftrag ab. Ein eingestellter Vorrat fängt wieder von vorn an.', 'Cancels the running order. A keep amount starts over.'),
+    'gui.lagerkrake.forget': ('Vergessen', 'Forget'),
+    'gui.lagerkrake.forget.tip': ('Die Krake vergisst dieses Rezept.', 'The kraken forgets this recipe.'),
+    'gui.lagerkrake.status.table': ('Stell eine Werkbank neben das Fass', 'Place a crafting table next to the barrel'),
+    'gui.lagerkrake.status.full': ('Kein Platz mehr in den Kisten', 'No room left in the chests'),
+    'gui.lagerkrake.status.idle': ('Kein Auftrag', 'No order'),
+    'gui.lagerkrake.status.waiting': ('Wartet auf Zutaten', 'Waiting for ingredients'),
+    'gui.lagerkrake.status.working': ('Schritt %s von %s', 'Step %s of %s'),
+    'gui.lagerkrake.stage': ('Stufe %s von %s', 'Stage %s of %s'),
+    'gui.lagerkrake.food': ('Futter: %s von %s', 'Food: %s of %s'),
+    'gui.lagerkrake.grown': ('Ausgewachsen', 'Fully grown'),
+    'gui.lagerkrake.arms': ('Arme: %s von %s', 'Arms: %s of %s'),
+    'gui.lagerkrake.boxes': ('Kisten: %s von %s', 'Chests: %s of %s'),
+    'gui.lagerkrake.none': ('Nichts da', 'None left'),
+    'gui.lagerkrake.count': ('%s im Lager', '%s in storage'),
+    'gui.lagerkrake.click': ('Klick: basteln lassen', 'Click: have it crafted'),
+    'gui.lagerkrake.middle_click': ('Mittlere Maustaste: basteln lassen', 'Middle click: have it crafted'),
+    'gui.lagerkrake.ghost': ('Fehlt noch', 'Still missing'),
+    'gui.lagerkrake.jei.lay': ('Auf die Werkbank legen', 'Put on the crafting grid'),
+    'gui.lagerkrake.jei.missing': ('Es fehlen Zutaten. Merken geht trotzdem.', 'Ingredients are missing. You can still remember it.'),
+    'jei.lagerkrake.kraken_barrel': (
+        'Zeig der Krake mit dem Zeigestock deine Kisten. Kisten, die sich berühren, gehören zusammen. Ein Rechtsklick auf das Fass zeigt alles, was darin liegt.\n\n'
+        'Steht eine Werkbank neben dem Fass, bastelt sie jedes Werkbankrezept, das du ihr zeigst. Mit Fisch oder verrottetem Fleisch wächst sie, mit Farbstoff färbst du sie um.',
+        'Show the kraken your chests with the pointing stick. Chests that touch belong together. Right-click the barrel to see everything inside them.\n\n'
+        'With a crafting table next to the barrel it crafts any crafting recipe you show it. Fish or rotten flesh make it grow, dye changes its colour.'),
+    'jei.lagerkrake.pointer': ('Rechtsklick auf eine Kiste verbindet sie mit der nächsten Lagerkrake, ein zweiter Klick löst sie wieder. Bei mehreren Kraken klick zuerst auf die, die gemeint ist.',
+                               'Right-click a chest to connect it to the nearest storage kraken, click again to release it. With several krakens, click the one you mean first.'),
+    'lagerkrake.configuration.title': ('Lagerkrake', 'Storage Kraken'),
+    'lagerkrake.configuration.speed': ('Tempo beim Basteln', 'Crafting speed'),
+    'lagerkrake.configuration.growth': ('Wachstum durch Futter', 'Growth from food'),
+}
+
+ADVANCEMENTS = {
+    'root': ('Etwas im Fass', 'Something in the Barrel', 'Bau eine Lagerkrake', 'Craft a storage kraken'),
+    'first_arm': ('Darf ich mal?', 'May I?', 'Zeig der Krake eine Kiste', 'Show the kraken a chest'),
+    'learned': ('Gelehrig', 'Quick Learner', 'Bring der Krake ein Rezept bei', 'Teach the kraken a recipe'),
+    'crafted': ('Acht Hände', 'Eight Hands', 'Lass die Krake etwas basteln', 'Let the kraken craft something'),
+    'keeping': ('Nie wieder leer', 'Never Empty Again', 'Lass die Krake einen Vorrat halten', 'Let the kraken keep a supply'),
+    'grown': ('Fischfutter', 'Fish Food', 'Füttere die Krake, bis sie wächst', 'Feed the kraken until it grows'),
+    'captain': ('Käpt’n Krake', 'Captain Kraken', 'Zieh eine Krake ganz groß', 'Raise a fully grown kraken'),
+}
+
+
+def texte(language):
+    i = 0 if language == 'de' else 1
+    out = {key: value[i] for key, value in T.items()}
+    for name, value in ADVANCEMENTS.items():
+        out[f'advancement.lagerkrake.{name}'] = value[i]
+        out[f'advancement.lagerkrake.{name}.text'] = value[2 + i]
+    return dict(sorted(out.items()))

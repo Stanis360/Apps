@@ -1,0 +1,34 @@
+{
+  "values": [
+    "minecraft:hopper",
+    "minecraft:composter",
+    "minecraft:brewing_stand",
+    "minecraft:crafter",
+    "minecraft:decorated_pot",
+    "minecraft:chiseled_bookshelf",
+    {
+      "id": "pipez:item_pipe",
+      "required": false
+    },
+    {
+      "id": "pipez:universal_pipe",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_node",
+      "required": false
+    },
+    {
+      "id": "laserio:laser_connector",
+      "required": false
+    },
+    {
+      "id": "ameisenstaat:nest",
+      "required": false
+    },
+    {
+      "id": "ameisenstaat:ant_glass",
+      "required": false
+    }
+  ]
+}
