@@ -3,19 +3,13 @@ ServerEvents.recipes(event => {
   const entfernt = [
     'justdirethings:generatort1',
     'justdirethings:generatorfluidt1',
-    'industrialforegoing:pitiful_generator',
-    'industrialforegoing:biofuel_generator',
-    'industrialforegoing:dissolution_chamber/mycelial_reactor',
     // Öfen dürfen schmelzen, aber keinen Strom machen. Der Regenbogenofen ist nur dafür da.
     'ironfurnaces:augments/augment_generator',
     'ironfurnaces:rainbow_core',
     'ironfurnaces:rainbow_plating',
-    'ironfurnaces:furnaces/million_furnace',
-    // Der Erz-Bohrlaser bekommt in 30_kapitel_3_bis_6.js ein Rezept mit Sternenrest.
-    'industrialforegoing:ore_laser_base'
+    'ironfurnaces:furnaces/million_furnace'
   ]
   entfernt.forEach(id => event.remove({ id: id }))
-  event.remove({ id: /^industrialforegoing:mycelial_/ })
 
   // Das Originalrezept braucht Reaktorglas aus "Mekanism: Generators", das im Pack fehlt.
   event.shaped('megacells:radioactive_chemical_cell', ['GSG', 'SCS', 'HPH'], {

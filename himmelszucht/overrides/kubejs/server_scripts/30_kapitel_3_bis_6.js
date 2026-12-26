@@ -69,16 +69,6 @@ ServerEvents.recipes(event => {
     P: 'sternweber:star_prism'
   }).id('himmelszucht:sternenlegierung')
 
-  // Der Erz-Bohrlaser kommt zurück, sobald ein Rohstoff-Weg ganz zu Ende gespielt ist.
-  event.shaped('industrialforegoing:ore_laser_base', ['PSP', 'EME', 'GRG'], {
-    P: '#c:plastics',
-    S: '#himmelszucht:himmelsrest',
-    E: '#c:ores/iron',
-    M: '#industrialforegoing:machine_frame/advanced',
-    G: '#c:gears/diamond',
-    R: '#c:dusts/redstone'
-  }).id('himmelszucht:erz_bohrlaser')
-
   event.remove({ id: 'miniplanet:star_cradle' })
   event.shaped('miniplanet:star_cradle', ['DSD', 'FKM', 'LCL'], {
     D: 'schwarzesloch:dark_matter',

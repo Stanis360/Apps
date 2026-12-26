@@ -48,7 +48,6 @@ EIGENE = [
     ("cobblestone", "gravel"),
     ("justdirethings:raw_ferricore_ore", "justdirethings:raw_ferricore"),
     ("extendedae:entro_seed ae2:fluix_block", "extendedae:entro_crystal"),
-    ("industrialforegoing:fluid_extractor industrialforegoing:latex_processing_unit", "industrialforegoing:dryrubber"),
     ("mekanism:thermal_evaporation_controller mekanism:thermal_evaporation_block mekanism:chemical_crystallizer",
      "mekanism:dust_lithium"),
     # Kapitel 4: Kondensator und Schatten im Loch, die Zahl am Haltering ist die nötige Lochstufe
@@ -94,8 +93,6 @@ EIGENE = [
     ("schwarzesloch:dark_matter REST himmelszucht:ewiger_funke ROHSTOFF "
      "stadtimglas:masterpiece himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
     ("glass amethyst_block REST", "miniplanet:planet_capsule"),
-    ("industrialforegoing:plastic REST iron_ore industrialforegoing:machine_frame_advanced "
-     "alltheores:diamond_gear", "industrialforegoing:ore_laser_base"),
 ]
 # Kapitel 7: Für das Himmelsherz geht man alle sechs Wege.
 EIGENE += [("himmelszucht:sternenlegierung himmelszucht:ewiger_funke allthemodium:vibranium_block allthemodium:unobtainium_block "

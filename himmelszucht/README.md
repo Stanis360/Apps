@@ -1,6 +1,6 @@
 # Himmelszucht
 
-Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, bei dem sich jeder Durchgang anders spielt. Du wählst am Anfang eine Startinsel, einen Weg zu Rohstoffen und einen Weg zu Strom. Danach kommen eine winzige Stadt, die für dich baut, ein Schwarzes Loch für Mob-Beute und ein Baum, der fast alles trägt. Nebenbei fängst du fremde Inseln mit der Harpune, und unter deiner Insel hängt ein Spiegelbild, das alles rückwärts macht. Technik kommt aus AE2, Mekanism und Industrial Foregoing.
+Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, bei dem sich jeder Durchgang anders spielt. Du wählst am Anfang eine Startinsel, einen Weg zu Rohstoffen und einen Weg zu Strom. Danach kommen eine winzige Stadt, die für dich baut, ein Schwarzes Loch für Mob-Beute und ein Baum, der fast alles trägt. Nebenbei fängst du fremde Inseln mit der Harpune, und unter deiner Insel hängt ein Spiegelbild, das alles rückwärts macht. Technik kommt aus AE2 und Mekanism.
 
 ## Spielen
 
@@ -42,7 +42,6 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |
 | AE2: Das digitale Lager | freiwillig: AE2, Extended AE, Advanced AE, MEGA Cells, Applied Flux und die anderen Zusätze | 40 |
 | Mekanism, wenn du magst | freiwillig: Erz verdoppeln, Maschinen, Fabriken und das Meka-Werkzeug | 16 |
-| Industrial Foregoing | freiwillig: Industrial Foregoing | 6 |
 | Ars Nouveau | freiwillig: Ars Nouveau und Ars Elemental | 13 |
 | Laser, Rohre und Router | freiwillig: LaserIO, Pipez, Modular Routers | 9 |
 | Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
@@ -70,9 +69,8 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Zauberholz und die Helfer von Ars Nouveau** entstehen aus Früchten vom Weltenbaum.
 - **Polonium und Plutonium** kommen aus Dunkler Materie. Spalt- und Fusionsreaktor gibt es nicht.
 - **Flux Networks** überträgt bis zu 50 Mio. FE/t pro Anschluss.
-- Generatoren aus Just Dire Things, Industrial Foregoing und Iron Furnaces fehlen, Strom kommt aus deinem Strom-Weg.
+- Generatoren aus Just Dire Things und Iron Furnaces fehlen, Strom kommt aus deinem Strom-Weg.
 - Iron Furnaces: vom Kupferofen bis zum Unobtainium-Ofen, dazu Einsätze für Tempo, Sparen und Fabrik. Der Regenbogenofen fehlt, weil er nur Strom machen soll.
-- Der Erz-Bohrlaser von Industrial Foregoing braucht das Einzigartige vom Ende deines Rohstoff-Wegs.
 - **Dauerhaft fliegen**: Der Infusion Pylon hält den Flugtrank aus Apothic Attributes am Laufen. Zwei der langen Flaschen füllen den Filter, die Quests dazu stehen in „Schöner wohnen im Nichts“.
 - **Ganze Gebäude** baut dir der Bauplan aus Luftschloss: 101 Vorlagen, vor allem Fabriken und riesige Basen, oder ein eingetippter Wunsch. Das Material kommt aus Inventar, Kiste oder ME-Netz. Lichtblöcke aus Simply Light und Luminax und 52 Betonmuster stehen zur Wahl, gemusterter Beton kostet nur normalen Beton.
 - **Schwarzstein** gibt es an der Werkbank: acht Bruchsteine um einen schwarzen Farbstoff ergeben acht Stück. Blumen entstehen aus Gras und Farbstoff.
@@ -99,7 +97,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Mischplanet**: Nach der ersten Supernova macht der Mischkristall den Mini-Planeten bunt. Er trägt dann von jedem Erz etwas, aber von jedem einzelnen weniger.
 - **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der kommt weiter aus Mekanism.
 - **Reparieren**: Ein beschädigtes Teil und sein Material zusammen in die Werkbank oder ins 2×2-Feld im Inventar, zum Beispiel Diamantspitzhacke und Diamanten. Jedes Stück repariert ein Drittel, Verzauberungen und Name bleiben. Dazu gibt es Reparatur-Talismane in drei Stufen, die alles reparieren, was du dabeihast. Werte in `flickwerk-server.toml` im Ordner `serverconfig` deiner Welt.
-- **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Mekanism, Industrial Foregoing, Ars Nouveau und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2- oder Mekanism-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
+- **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Mekanism, Ars Nouveau und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2- oder Mekanism-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.

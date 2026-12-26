@@ -51,10 +51,6 @@
 		"Comfort, kitchen and decoration, all optional"
 	]
 	"chapter.2F79AD730CB3E28D.title": "A Nicer Home in the Void"
-	"chapter.365FF2CE89515841.chapter_subtitle": [
-		"Rubber, plastic and machines that harvest and grind"
-	]
-	"chapter.365FF2CE89515841.title": "Industrial Foregoing"
 	"chapter.37D4C28CCF1BD1E5.chapter_subtitle": [
 		"Every fish in the tank helps your island, all optional"
 	]
@@ -1372,12 +1368,6 @@
 		"No machine will do this one for you. A deep dream of three fears brings seven pearls, ten good nights are enough."
 	]
 	"quest.2949359C5A84A513.title": "Pearls of the Night"
-	"quest.298257D25297D977.quest_desc": [
-		"It was locked until now because it would have put your resource path out of work. Now it may join in."
-		""
-		"&6Only turns green after:&r “The Dissolution Chamber” and “Back to the Beginning” (Chapter 6: Lighting Stars)."
-	]
-	"quest.298257D25297D977.title": "The Forbidden Laser"
 	"quest.29A3BFF648500C1B.quest_desc": [
 		"That is how much power the heart drinks before it burns. With one fully built power plant that takes more than a day, with all three around nine hours."
 		"A Flux Point on the pedestal transfers 50 million FE per tick. Set it up first, then this runs on the side."
@@ -2109,10 +2099,6 @@
 		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.43A42D86BB23A88D.title": "Core Tier 3: Ember"
-	"quest.43FB74F87E54FC23.quest_desc": [
-		"Together they turn a field into a factory. If you already have a City in Glass, the harvest fills its pantry."
-	]
-	"quest.43FB74F87E54FC23.title": "Sow and Reap"
 	"quest.44B22EC22E09AB07.quest_desc": [
 		"Without a controller a network handles eight devices. With one it is 32 on every free side."
 	]
@@ -2319,12 +2305,6 @@
 		"All six parts around the last tier of your resource path. Put it far outside, with 26 blocks of air above and plenty of room all around."
 	]
 	"quest.4BFB1C2612EDF90B.title": "The Star Cradle"
-	"quest.4C45220A41779E7F.quest_desc": [
-		"The extractor taps logs, the processing unit turns latex into rubber. The furnace makes plastic out of it."
-		""
-		"&6Only turns green after:&r “Power Without Cables” (Chapter 2: Power and Storage)."
-	]
-	"quest.4C45220A41779E7F.title": "Milk From a Tree"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Put the Storm Heart into the kettle. The cloud gets darker, wider and louder."
 		""
@@ -2834,10 +2814,6 @@
 		"Let a song play until the resonance is full. Every change costs a little of it, while a &bnew&r chord adds a lot."
 	]
 	"quest.5E962E6B11083A25.title": "It Resonates"
-	"quest.5E971DD342C0E767.quest_desc": [
-		"Almost every machine from Industrial Foregoing needs a few pieces of it."
-	]
-	"quest.5E971DD342C0E767.title": "Plastic"
 	"quest.5EE303EDBAC11A65.quest_desc": [
 		"Press &bF8&r and the ground lights up in color. &aGreen&r is bright enough, no monster will spawn there."
 		"&6Orange&r is only safe by day, &cred&r never is. Place torches until everything is green."
@@ -2884,10 +2860,6 @@
 		"Zombie and spider make a witch. She drops redstone, glowstone, sugar and glass bottles."
 	]
 	"quest.601F9B54F17E39AB.title": "Witch's Kitchen"
-	"quest.6036EE57EF61B185.quest_desc": [
-		"Makes cobblestone from water and lava and grinds it straight on into gravel and sand."
-	]
-	"quest.6036EE57EF61B185.title": "Stone Factory"
 	"quest.60558A3D800D0D41.quest_desc": [
 		"Loot, power and ore now come by themselves. But on the island itself there is still nothing growing but an oak."
 		"A bit of Dark Matter and a handful of moss could change that."
@@ -3459,10 +3431,6 @@
 		"After level 2 of the Nether Fortress the End is open. An ender pearl or Feather Falling protects the golem from the void there."
 	]
 	"quest.75C386B7656D81E5.title": "On the Edge of Everything"
-	"quest.761CA1D18B572A0B.quest_desc": [
-		"This is where better machine frames and speed addons are made."
-	]
-	"quest.761CA1D18B572A0B.title": "The Dissolution Chamber"
 	"quest.76472F6292DA596B.quest_desc": [
 		"Put one at home and one where you often need to go. Click it once and you know it."
 	]

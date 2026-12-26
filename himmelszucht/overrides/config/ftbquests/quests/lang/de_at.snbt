@@ -51,10 +51,6 @@
 		"Komfort, Küche und Dekoration, alles freiwillig"
 	]
 	"chapter.2F79AD730CB3E28D.title": "Schöner wohnen im Nichts"
-	"chapter.365FF2CE89515841.chapter_subtitle": [
-		"Gummi, Plastik und Maschinen, die ernten und mahlen"
-	]
-	"chapter.365FF2CE89515841.title": "Industrial Foregoing"
 	"chapter.37D4C28CCF1BD1E5.chapter_subtitle": [
 		"Jeder Fisch im Becken hilft deiner Insel, alles freiwillig"
 	]
@@ -1372,12 +1368,6 @@
 		"Die nimmt dir keine Maschine ab. Ein tiefer Traum aus drei Ängsten bringt sieben Perlen, zehn gute Nächte reichen."
 	]
 	"quest.2949359C5A84A513.title": "Perlen der Nacht"
-	"quest.298257D25297D977.quest_desc": [
-		"Bis hierher war er gesperrt, weil er deinen Rohstoff-Weg arbeitslos gemacht hätte. Jetzt darf er mitspielen."
-		""
-		"&6Wird erst grün nach:&r „Die Auflösungskammer“ und „Alles auf Anfang“ (Kapitel 6: Sterne zünden)."
-	]
-	"quest.298257D25297D977.title": "Der verbotene Laser"
 	"quest.29A3BFF648500C1B.quest_desc": [
 		"So viel Strom trinkt das Herz, bevor es brennt. Mit einem voll ausgebauten Kraftwerk dauert das über einen Tag, mit allen dreien rund neun Stunden."
 		"Ein Flux-Punkt am Sockel überträgt 50 Millionen FE pro Tick. Stell ihn zuerst auf, dann läuft das nebenher."
@@ -2109,10 +2099,6 @@
 		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
-	"quest.43FB74F87E54FC23.quest_desc": [
-		"Beide zusammen machen aus einem Feld eine Fabrik. Hast du schon eine Stadt im Glas, füllt die Ernte dort die Speisekammer."
-	]
-	"quest.43FB74F87E54FC23.title": "Säen und ernten"
 	"quest.44B22EC22E09AB07.quest_desc": [
 		"Ohne Controller verträgt ein Netz acht Geräte. Mit ihm sind es 32 auf jeder freien Seite."
 	]
@@ -2319,12 +2305,6 @@
 		"Alle sechs Teile um die letzte Stufe deines Rohstoff-Wegs. Stell sie weit draußen auf, mit 26 Blöcken Luft nach oben und viel Platz ringsum."
 	]
 	"quest.4BFB1C2612EDF90B.title": "Die Sonnenwiege"
-	"quest.4C45220A41779E7F.quest_desc": [
-		"Der Extraktor zapft Stämme an, die Verarbeitung macht aus Latex Gummi. Im Ofen wird daraus Plastik."
-		""
-		"&6Wird erst grün nach:&r „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
-	]
-	"quest.4C45220A41779E7F.title": "Milch vom Baum"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter."
 		""
@@ -2834,10 +2814,6 @@
 		"Lass ein Lied laufen, bis die Resonanz voll ist. Jede Änderung kostet ein wenig davon, ein &bneuer&r Klang bringt dagegen viel."
 	]
 	"quest.5E962E6B11083A25.title": "Es schwingt"
-	"quest.5E971DD342C0E767.quest_desc": [
-		"Fast jede Maschine von Industrial Foregoing braucht davon ein paar Stück."
-	]
-	"quest.5E971DD342C0E767.title": "Plastik"
 	"quest.5EE303EDBAC11A65.quest_desc": [
 		"Drück &bF8&r, dann färbt sich der Boden. &aGrün&r ist hell genug, dort entsteht kein Monster."
 		"&6Orange&r ist nur am Tag sicher, &cRot&r nie. Stell Fackeln auf, bis alles grün ist."
@@ -2884,10 +2860,6 @@
 		"Zombie und Spinne ergeben eine Hexe. Sie lässt Redstone, Glowstone, Zucker und Glasflaschen fallen."
 	]
 	"quest.601F9B54F17E39AB.title": "Hexenküche"
-	"quest.6036EE57EF61B185.quest_desc": [
-		"Macht Bruchstein aus Wasser und Lava und mahlt ihn gleich weiter zu Kies und Sand."
-	]
-	"quest.6036EE57EF61B185.title": "Steinfabrik"
 	"quest.60558A3D800D0D41.quest_desc": [
 		"Beute, Strom und Erz kommen jetzt von allein. Nur auf der Insel selbst wächst immer noch bloß eine Eiche."
 		"Ein bisschen Dunkle Materie und eine Handvoll Moos könnten das ändern."
@@ -3459,10 +3431,6 @@
 		"Nach Stufe 2 der Netherfestung steht das Ende offen. Eine Enderperle oder Federfall schützt ihn dort vor der Leere."
 	]
 	"quest.75C386B7656D81E5.title": "Am Rand von allem"
-	"quest.761CA1D18B572A0B.quest_desc": [
-		"Hier entstehen bessere Maschinenrahmen und Tempoerweiterungen."
-	]
-	"quest.761CA1D18B572A0B.title": "Die Auflösungskammer"
 	"quest.76472F6292DA596B.quest_desc": [
 		"Stell einen zu Hause auf und einen dort, wo du oft hinmusst. Einmal anklicken, dann kennst du ihn."
 	]
