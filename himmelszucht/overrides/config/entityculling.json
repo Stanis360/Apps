@@ -53,7 +53,8 @@
     "sternengiesserei:casting_wheel",
     "wolkenweide:cloud_anchor",
     "schleimlabor:slime_jar",
-    "schleimlabor:breeding_tank"
+    "schleimlabor:breeding_tank",
+    "waldriese:nest"
   ],
   "entityWhitelist": [
     "botania:mana_burst",
@@ -64,7 +65,8 @@
     "albtraumfaenger:orb",
     "inselfang:chain_ride",
     "leviathan:leviathan",
-    "zeitriss:knot"
+    "zeitriss:knot",
+    "waldriese:giant"
   ],
   "tracingDistance": 128,
   "debugMode": false,
@@ -123,7 +125,8 @@
     "albtraumfaenger:orb",
     "inselfang:chain_ride",
     "leviathan:leviathan",
-    "zeitriss:knot"
+    "zeitriss:knot",
+    "waldriese:giant"
   ],
   "disableF3": false,
   "skipEntityCulling": false,

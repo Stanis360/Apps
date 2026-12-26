@@ -27,6 +27,10 @@
 		"Tear a hole into the past and pull out whatever lies there"
 	]
 	"chapter.15F46731B70B9E67.title": "Time Rift Mine"
+	"chapter.22B3D8C0713C0B7F.chapter_subtitle": [
+		"Wood and crops grow right into your chests, all optional"
+	]
+	"chapter.22B3D8C0713C0B7F.title": "Giants in the Garden"
 	"chapter.273614A337D42AA9.chapter_subtitle": [
 		"From the first tree to the first diamond"
 	]
@@ -416,6 +420,13 @@
 		"A card set to &bExtract&r in the node on the chest, one set to &bInsert&r in the other. And off goes the ore."
 	]
 	"quest.09417CA7CFC2998B.title": "What Goes Where"
+	"quest.09723D947E701F87.quest_desc": [
+		"The seed slots also take wheat seeds, carrots, pumpkin seeds, sugar cane, cactus, bamboo and nether wart."
+		"They grow between the trees, without any water. The giant cannot grow rice, tomatoes and grapes."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy giant harvests crops too&r."
+	]
+	"quest.09723D947E701F87.title": "Vegetables Too"
 	"quest.0A15FDE6455FDD2F.quest_desc": [
 		"In the Crystal Assembler, eyes of ender, Entro and a silicon press become the press for the Concurrent Processor."
 		"All devices from Extended AE need it."
@@ -1082,6 +1093,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bFound three chords&r."
 	]
 	"quest.1EF20647D8007EAB.title": "Shapes on the Wheel"
+	"quest.1F214DCA2EDC0F53.quest_desc": [
+		"Build the &bGiant Sprout&r: an iron ingot in the middle, four saplings in the corners, bone meal in between."
+		"Click the nest with it and a forest giant hatches."
+	]
+	"quest.1F214DCA2EDC0F53.title": "Something Stirs"
 	"quest.1F3FE54C6163BF09.quest_desc": [
 		"This wand never breaks and places up to 1,024 blocks at once. Have enough material ready."
 		""
@@ -1206,6 +1222,11 @@
 		"Items, power, fluids and gases all run through the same line here. That saves a lot of space."
 	]
 	"quest.232A72B7B4CFEC5D.title": "One Pipe for Everything"
+	"quest.23A2554E48A006C3.quest_desc": [
+		"There are four boosts, each fits into the nest up to four times."
+		"&bRain Song&r makes everything grow faster, &bNimble Roots&r make the giants faster, &bFull Basket&r brings more harvest and &bWide Forest&r more soil."
+	]
+	"quest.23A2554E48A006C3.title": "Rain on Demand"
 	"quest.23C5E5E0B11FE1DD.quest_desc": [
 		"Build some scaffolding or a stair up there and take your pickaxe along."
 		"At heat 10 and pressure 10 the crust holds mostly coal."
@@ -1380,6 +1401,11 @@
 		"The fourth moon needs a Star Remnant. It brings amethyst and ender pearls, and very rarely two metals that exist nowhere else."
 	]
 	"quest.281382652DFF94EF.title": "The Crystal Moon"
+	"quest.281BA3C755C7BD29.quest_desc": [
+		"Click the nest and put saplings into the seed slots. The giant plants them, waits and rips out the whole tree."
+		"It finds enough saplings along the way, the forest never runs out. If something stops, the bottom of the window tells you what is missing."
+	]
+	"quest.281BA3C755C7BD29.title": "Root and Branch"
 	"quest.288FC51CCCECB4CD.quest_desc": [
 		"Reach the solar system with Mini Planet and Volcano Breeding."
 	]
@@ -1433,6 +1459,11 @@
 		"With your solar system behind you it goes much faster than the first time. Choose the paths in chapters 1 and 2, then their chapters appear."
 	]
 	"quest.2A1D8D9B1CC1F06F.title": "Six Rays"
+	"quest.2A5AE8890A1D404D.quest_desc": [
+		"A chest in the middle, a sapling below, logs left and right. Put the nest right next to the forest soil."
+		"A chest next to the nest fills up with the harvest."
+	]
+	"quest.2A5AE8890A1D404D.title": "Someone Will Live Here Soon"
 	"quest.2A6D7CFCD1EFC9D5.quest_desc": [
 		"From core tier 2: &bdiamond&r 52 / 92, &bosmium&r 36 / 70, &bcertus quartz&r 8 / 72, &bsky stone&r 4 / 90, &bobsidian&r 96 / 58"
 		"Pressure eats fuel, so fill up first. Later on, power takes over."
@@ -1491,6 +1522,13 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA sun burns above my island&r."
 	]
 	"quest.2CF6C7FFD0414605.title": "Let There Be Light"
+	"quest.2D0ABE2DACB33593.quest_desc": [
+		"Click the giant with a sapling and it looks like that tree. There are eight kinds."
+		"A name tag gives it a name."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy giant wears new leaves&r."
+	]
+	"quest.2D0ABE2DACB33593.title": "Clothes Make the Tree"
 	"quest.2D564F1DA4D9CB2B.quest_desc": [
 		"Sculk, echo shards and lots of redstone. Touch the heart and leave before someone wakes up."
 	]
@@ -1861,6 +1899,12 @@
 		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
 	]
 	"quest.3897746A631C8381.title": "Something Is Drifting Out There"
+	"quest.389813AC48C9ADAB.quest_desc": [
+		"Turn on &bThick trees&r in the window. Spruce and jungle trees then grow from four saplings in a square and give much more wood."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI grow thick spruces&r."
+	]
+	"quest.389813AC48C9ADAB.title": "The Really Thick Ones"
 	"quest.38B03FFC94829FC3.quest_desc": [
 		"Iron with coal makes enriched iron. Do the same again, and after the furnace you have steel."
 	]
@@ -2283,6 +2327,10 @@
 		"Put light and dark side by side and any island looks better right away."
 	]
 	"quest.475B98776D3791F5.title": "Foreign Wood"
+	"quest.4762801706E22BA7.quest_desc": [
+		"80,000 harvested items for &bsize 5&r. Six of them fit into one nest, and with all boosts they manage over 300,000 logs per hour."
+	]
+	"quest.4762801706E22BA7.title": "Older Than the Forest"
 	"quest.47716797708AA6EB.quest_desc": [
 		"You never need a nether portal in this pack. Everything from there comes to you."
 	]
@@ -2350,6 +2398,10 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI live in the tree&r."
 	]
 	"quest.4B22298704FF476F.title": "Moving In"
+	"quest.4B4401E5AC76F9C9.quest_desc": [
+		"15,000 harvested items bring it to &bsize 4&r. It clears 25 blocks at once."
+	]
+	"quest.4B4401E5AC76F9C9.title": "The Ground Shakes"
 	"quest.4B5EE76E8E4F7343.quest_desc": [
 		"There are no caves up here. You need a source of your own for everything others dig out of the ground."
 		"Pick &bone&r of the paths on the right. Each of them leads all the way to the end, and each plays differently."
@@ -2398,6 +2450,10 @@
 		"All six parts around the last tier of your resource path. Put it far outside, with 26 blocks of air above and plenty of room all around."
 	]
 	"quest.4BFB1C2612EDF90B.title": "The Star Cradle"
+	"quest.4C73AB4C352101B9.quest_desc": [
+		"2,500 harvested items, and it reaches &bsize 3&r. The nest now holds three, and the forest soil may grow to 225 blocks."
+	]
+	"quest.4C73AB4C352101B9.title": "Taller Than a House"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Put the Storm Heart into the kettle. The cloud gets darker, wider and louder."
 		""
@@ -2850,6 +2906,11 @@
 		"A dark corner, a sword and a shield will do. This chapter asks for no more fighting than that."
 	]
 	"quest.5B81A1D984ABD4B3.title": "Night Watch"
+	"quest.5BC348D6D6152E83.quest_desc": [
+		"The giant grows with every item it harvests. At 300 it reaches &bsize 2&r."
+		"Bone meal helps: right-click the giant, while sneaking it takes the whole stack."
+	]
+	"quest.5BC348D6D6152E83.title": "Growing Up"
 	"quest.5BCECFC5C98CA881.quest_desc": [
 		"Brings blaze powder, glowstone and nether wart, all without the Nether."
 	]
@@ -3491,6 +3552,10 @@
 		"Click the Reef Heart with the fish. It swims off, and its &bboon&r works at once for everyone nearby."
 	]
 	"quest.71F6BD73F80CDB0B.title": "A Fish Moves In"
+	"quest.721C4716EEFB6A3B.quest_desc": [
+		"From size 2 on, the nest has room for a second giant. Click the nest with another giant sprout."
+	]
+	"quest.721C4716EEFB6A3B.title": "No Longer Alone"
 	"quest.72306B02AE43CBB7.quest_desc": [
 		"Open the anchor and put &bcobblestone or dirt&r into the feeding slots on the left."
 		"Block by block a sphere now grows above you. If you mine something off, it grows back as long as there is food."
@@ -3643,6 +3708,13 @@
 		"When hungry it brings only a tenth. A hopper with food solves that."
 	]
 	"quest.7844A47BE5B4DD05.title": "It Stays"
+	"quest.787AF79D37E334C9.quest_desc": [
+		"Eight dirt around a sapling make eight &bForest Soil&r. Giants only walk on it, so they never get in your way."
+		"To start, lay out an area of 9 by 9 blocks, that is 81 pieces."
+		""
+		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
+	]
+	"quest.787AF79D37E334C9.title": "Among Trees"
 	"quest.78D186789554DE9B.quest_desc": [
 		"Use an Entro Seed on a Fluix Block. Entro Crystals then grow on the block, and you can harvest them."
 	]
@@ -3846,6 +3918,7 @@
 	"task.005C562E108D5335.title": "Grew into a town"
 	"task.007734DF9780E42D.title": "Unburned something"
 	"task.02EE5A80160BD697.title": "My hall is standing"
+	"task.03366ED61D24DB71.title": "My giant harvests crops too"
 	"task.03D720820DD4C7C5.title": "This is my path"
 	"task.04D6FC593B38E087.title": "Connected three stars in a circle"
 	"task.06E71F3DAAA69017.title": "Got it"
@@ -3918,6 +3991,7 @@
 	"task.57936125F1FAAE2D.title": "Good to know"
 	"task.594F03C939936635.title": "Compost arrives automatically"
 	"task.5952A18ED0203C8D.title": "It sets out on its own"
+	"task.59FF8D5FAD46E663.title": "My giant wears new leaves"
 	"task.5B4AA1F59AADB735.title": "My palace is standing"
 	"task.5BA0F407D95ED1F9.title": "Noted"
 	"task.5C77F0EA1C03A2F3.title": "Comes from the chapter of your path"
@@ -3944,6 +4018,7 @@
 	"task.6F3571C197A58C6D.title": "Your own solar system"
 	"task.701A606F7E38ABB9.title": "Your own solar system"
 	"task.71373FF2353FE6C9.title": "Your own solar system"
+	"task.71A1782DEB9686F9.title": "I grow thick spruces"
 	"task.71DB33C831B0B735.title": "Noted"
 	"task.739E6EF55C61F609.title": "Noted"
 	"task.73A98B1952AA7539.title": "I have one to spare"

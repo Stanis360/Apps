@@ -27,6 +27,10 @@
 		"Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt"
 	]
 	"chapter.15F46731B70B9E67.title": "Zeitriss-Mine"
+	"chapter.22B3D8C0713C0B7F.chapter_subtitle": [
+		"Holz und Ernte wachsen in deine Kisten, alles freiwillig"
+	]
+	"chapter.22B3D8C0713C0B7F.title": "Riesen im Garten"
 	"chapter.273614A337D42AA9.chapter_subtitle": [
 		"Vom ersten Baum zum ersten Diamanten"
 	]
@@ -416,6 +420,13 @@
 		"Eine Karte auf &bEntnehmen&r in den Knoten an der Kiste, eine auf &bEinlagern&r in den anderen. Schon wandert das Erz."
 	]
 	"quest.09417CA7CFC2998B.title": "Was wohin"
+	"quest.09723D947E701F87.quest_desc": [
+		"In die Saatfächer passen auch Weizen, Karotten, Kürbiskerne, Zuckerrohr, Kaktus, Bambus und Netherwarzen."
+		"Sie wachsen zwischen den Bäumen, ganz ohne Wasser. Reis, Tomaten und Trauben kann der Riese nicht."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Riese erntet auch Feldfrüchte&r."
+	]
+	"quest.09723D947E701F87.title": "Auch fürs Gemüse"
 	"quest.0A15FDE6455FDD2F.quest_desc": [
 		"In der Kristallmontage entsteht aus Enderaugen, Entro und einer Siliziumpresse die Presse für den Parallelprozessor."
 		"Alle Geräte von Extended AE brauchen ihn."
@@ -1082,6 +1093,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDrei Klänge gefunden&r."
 	]
 	"quest.1EF20647D8007EAB.title": "Figuren auf dem Rad"
+	"quest.1F214DCA2EDC0F53.quest_desc": [
+		"Bau den &bRiesensetzling&r: ein Eisenbarren in die Mitte, vier Setzlinge in die Ecken, Knochenmehl dazwischen."
+		"Klick damit auf das Nest, und ein Waldriese schlüpft."
+	]
+	"quest.1F214DCA2EDC0F53.title": "Da rührt sich was"
 	"quest.1F3FE54C6163BF09.quest_desc": [
 		"Dieser Stab geht nie kaputt und setzt bis zu 1.024 Blöcke auf einmal. Halt genug Material bereit."
 		""
@@ -1206,6 +1222,11 @@
 		"Gegenstände, Strom, Flüssigkeiten und Gase laufen hier durch dieselbe Leitung. Das spart eine Menge Platz."
 	]
 	"quest.232A72B7B4CFEC5D.title": "Ein Rohr für alles"
+	"quest.23A2554E48A006C3.quest_desc": [
+		"Vier Ausbauten gibt es, jeder geht bis zu viermal ins Nest."
+		"&bRegenlied&r lässt alles schneller wachsen, &bFlinke Wurzeln&r machen die Riesen schneller, &bVoller Korb&r bringt mehr Ernte und &bWeiter Wald&r mehr Boden."
+	]
+	"quest.23A2554E48A006C3.title": "Regen auf Bestellung"
 	"quest.23C5E5E0B11FE1DD.quest_desc": [
 		"Bau dir Gerüste oder eine Treppe nach oben und nimm die Spitzhacke mit."
 		"Bei Hitze 10 und Druck 10 steckt vor allem Kohle in der Kruste."
@@ -1380,6 +1401,11 @@
 		"Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten zwei Metalle, die es sonst nirgends gibt."
 	]
 	"quest.281382652DFF94EF.title": "Der Kristallmond"
+	"quest.281BA3C755C7BD29.quest_desc": [
+		"Klick auf das Nest und leg Setzlinge in die Saatfächer. Der Riese pflanzt sie, wartet und reißt den ganzen Baum aus."
+		"Setzlinge findet er dabei genug, der Wald geht nie aus. Steht etwas still, sagt dir das Fenster unten, was fehlt."
+	]
+	"quest.281BA3C755C7BD29.title": "Mit Stumpf und Stiel"
 	"quest.288FC51CCCECB4CD.quest_desc": [
 		"Schaff das Sonnensystem mit Mini-Planet und Vulkanzucht."
 	]
@@ -1433,6 +1459,11 @@
 		"Mit deinem Sonnensystem im Rücken geht das viel schneller als beim ersten Mal. Wähl die Wege in Kapitel 1 und 2, dann erscheinen ihre Kapitel."
 	]
 	"quest.2A1D8D9B1CC1F06F.title": "Sechs Strahlen"
+	"quest.2A5AE8890A1D404D.quest_desc": [
+		"Eine Truhe in die Mitte, einen Setzling darunter, Stämme links und rechts. Stell das Nest direkt neben den Waldboden."
+		"Eine Kiste neben dem Nest füllt sich mit der Ernte."
+	]
+	"quest.2A5AE8890A1D404D.title": "Hier wohnt bald jemand"
 	"quest.2A6D7CFCD1EFC9D5.quest_desc": [
 		"Ab Kernstufe 2: &bDiamant&r 52 / 92, &bOsmium&r 36 / 70, &bCertusquarz&r 8 / 72, &bHimmelsstein&r 4 / 90, &bObsidian&r 96 / 58"
 		"Druck frisst Brennstoff, also vorher auffüllen. Später übernimmt das der Strom."
@@ -1491,6 +1522,13 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bÜber meiner Insel brennt eine Sonne&r."
 	]
 	"quest.2CF6C7FFD0414605.title": "Es werde Licht"
+	"quest.2D0ABE2DACB33593.quest_desc": [
+		"Klick mit einem Setzling auf den Riesen, und er sieht aus wie dieser Baum. Acht Arten gibt es."
+		"Ein Namensschild gibt ihm einen Namen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Riese hat ein neues Laubkleid&r."
+	]
+	"quest.2D0ABE2DACB33593.title": "Kleider machen Bäume"
 	"quest.2D564F1DA4D9CB2B.quest_desc": [
 		"Sculk, Echoscherben und viel Redstone. Berühr das Herz und geh wieder, bevor jemand aufwacht."
 	]
@@ -1861,6 +1899,12 @@
 		"&6Wird erst grün nach:&r „Eisenzeit“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.3897746A631C8381.title": "Da draußen treibt etwas"
+	"quest.389813AC48C9ADAB.quest_desc": [
+		"Schalte im Fenster &bDicke Bäume&r ein. Fichten und Tropenbäume wachsen dann aus vier Setzlingen im Quadrat und geben viel mehr Holz."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bBei mir wachsen dicke Fichten&r."
+	]
+	"quest.389813AC48C9ADAB.title": "Die ganz dicken"
 	"quest.38B03FFC94829FC3.quest_desc": [
 		"Eisen mit Kohle ergibt angereichertes Eisen. Dasselbe noch einmal, und nach dem Ofen hast du Stahl."
 	]
@@ -2283,6 +2327,10 @@
 		"Hell und dunkel nebeneinander sieht jede Insel gleich besser aus."
 	]
 	"quest.475B98776D3791F5.title": "Fremdes Holz"
+	"quest.4762801706E22BA7.quest_desc": [
+		"80.000 geerntete Stücke. Sechs &bUralte&r passen in ein Nest, und mit allen Ausbauten schaffen sie über 300.000 Stämme pro Stunde."
+	]
+	"quest.4762801706E22BA7.title": "Älter als der Wald"
 	"quest.47716797708AA6EB.quest_desc": [
 		"Ein Netherportal brauchst du in diesem Pack nirgends. Alles von dort kommt zu dir."
 	]
@@ -2350,6 +2398,10 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bIch wohne im Baum&r."
 	]
 	"quest.4B22298704FF476F.title": "Einziehen"
+	"quest.4B4401E5AC76F9C9.quest_desc": [
+		"15.000 geerntete Stücke machen ihn zum &bBaumvater&r. Er greift 25 Felder auf einmal ab."
+	]
+	"quest.4B4401E5AC76F9C9.title": "Der Boden bebt"
 	"quest.4B5EE76E8E4F7343.quest_desc": [
 		"Hier oben gibt es keine Höhlen. Du brauchst eine eigene Quelle für alles, was andere aus der Erde graben."
 		"Nimm &beinen&r der Wege rechts. Jeder führt bis ans Ende, und jeder spielt sich anders."
@@ -2398,6 +2450,10 @@
 		"Alle sechs Teile um die letzte Stufe deines Rohstoff-Wegs. Stell sie weit draußen auf, mit 26 Blöcken Luft nach oben und viel Platz ringsum."
 	]
 	"quest.4BFB1C2612EDF90B.title": "Die Sonnenwiege"
+	"quest.4C73AB4C352101B9.quest_desc": [
+		"2.500 geerntete Stücke, und ein &bWaldriese&r steht vor dir. Drei passen jetzt ins Nest, und der Waldboden darf auf 225 Felder wachsen."
+	]
+	"quest.4C73AB4C352101B9.title": "Höher als das Haus"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter."
 		""
@@ -2850,6 +2906,11 @@
 		"Eine dunkle Ecke, ein Schwert und ein Schild reichen. Mehr Kämpfe verlangt dieses Kapitel nicht."
 	]
 	"quest.5B81A1D984ABD4B3.title": "Nachtwache"
+	"quest.5BC348D6D6152E83.quest_desc": [
+		"Mit jedem geernteten Stück wächst der Riese. Bei 300 wird er zum &bJungriesen&r."
+		"Knochenmehl hilft nach: Rechtsklick auf den Riesen, beim Schleichen nimmt er den ganzen Stapel."
+	]
+	"quest.5BC348D6D6152E83.title": "Halbstark"
 	"quest.5BCECFC5C98CA881.quest_desc": [
 		"Bringt Lohenstaub, Glowstone und Netherwarzen, ganz ohne Nether."
 	]
@@ -3491,6 +3552,10 @@
 		"Klick mit dem Fisch auf das Riffherz. Er schwimmt los, und sein &bBonus&r gilt sofort für alle in der Nähe."
 	]
 	"quest.71F6BD73F80CDB0B.title": "Ein Fisch zieht ein"
+	"quest.721C4716EEFB6A3B.quest_desc": [
+		"Ab Größe 2 ist im Nest Platz für einen zweiten Riesen. Klick mit einem weiteren Riesensetzling auf das Nest."
+	]
+	"quest.721C4716EEFB6A3B.title": "Nicht mehr allein"
 	"quest.72306B02AE43CBB7.quest_desc": [
 		"Öffne den Anker und lege &bBruchstein oder Erde&r in die Futterplätze links."
 		"Block für Block wächst jetzt eine Kugel über dir. Baust du etwas ab, wächst es nach, solange Futter da ist."
@@ -3643,6 +3708,13 @@
 		"Hungrig bringt er nur noch ein Zehntel. Ein Trichter mit Futter löst das."
 	]
 	"quest.7844A47BE5B4DD05.title": "Er bleibt"
+	"quest.787AF79D37E334C9.quest_desc": [
+		"Acht Erde um einen Setzling ergeben acht &bWaldboden&r. Riesen laufen nur darauf, also stehen sie dir nie im Weg."
+		"Leg für den Anfang eine Fläche von 9 mal 9 Feldern aus, das sind 81 Stück."
+		""
+		"&6Wird erst grün nach:&r „Eisenzeit“ (Kapitel 1: Allein im Nichts)."
+	]
+	"quest.787AF79D37E334C9.title": "Unter Bäumen"
 	"quest.78D186789554DE9B.quest_desc": [
 		"Setz einen Entro-Samen auf einen Fluixblock. Auf dem Block wachsen dann Entro-Kristalle, die du abbauen kannst."
 	]
@@ -3846,6 +3918,7 @@
 	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
 	"task.007734DF9780E42D.title": "Etwas entbrannt"
 	"task.02EE5A80160BD697.title": "Meine Halle steht"
+	"task.03366ED61D24DB71.title": "Mein Riese erntet auch Feldfrüchte"
 	"task.03D720820DD4C7C5.title": "Diesen Weg gehe ich"
 	"task.04D6FC593B38E087.title": "Drei Sterne im Kreis verbunden"
 	"task.06E71F3DAAA69017.title": "Verstanden"
@@ -3918,6 +3991,7 @@
 	"task.57936125F1FAAE2D.title": "Gut zu wissen"
 	"task.594F03C939936635.title": "Kompost kommt automatisch"
 	"task.5952A18ED0203C8D.title": "Er zieht allein los"
+	"task.59FF8D5FAD46E663.title": "Mein Riese hat ein neues Laubkleid"
 	"task.5B4AA1F59AADB735.title": "Mein Palast steht"
 	"task.5BA0F407D95ED1F9.title": "Gemerkt"
 	"task.5C77F0EA1C03A2F3.title": "Kommt aus dem Kapitel deines Wegs"
@@ -3944,6 +4018,7 @@
 	"task.6F3571C197A58C6D.title": "Dein eigenes Sonnensystem"
 	"task.701A606F7E38ABB9.title": "Dein eigenes Sonnensystem"
 	"task.71373FF2353FE6C9.title": "Dein eigenes Sonnensystem"
+	"task.71A1782DEB9686F9.title": "Bei mir wachsen dicke Fichten"
 	"task.71DB33C831B0B735.title": "Gemerkt"
 	"task.739E6EF55C61F609.title": "Gemerkt"
 	"task.73A98B1952AA7539.title": "Ich habe eins übrig"

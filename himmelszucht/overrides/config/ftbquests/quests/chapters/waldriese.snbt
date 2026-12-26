@@ -1,0 +1,499 @@
+{
+	autofocus_id: "787AF79D37E334C9"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "waldriese"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "waldriese:nest"
+	}
+	id: "22B3D8C0713C0B7F"
+	order_index: 19
+	quest_links: [ ]
+	quests: [
+		{
+			id: "787AF79D37E334C9"
+			shape: "hexagon"
+			size: 2.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "437754ECD2FBA033"
+					item: {
+						count: 1
+						id: "waldriese:forest_soil"
+					}
+					type: "item"
+					count: 32L
+				}
+			]
+			rewards: [
+				{
+					id: "0E591C743C9DBDA5"
+					item: {
+						count: 1
+						id: "minecraft:dirt"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "70FEA0690020CA03"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"6703FE821B8AA94D"
+			]
+		}
+		{
+			id: "2A5AE8890A1D404D"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "16EA0831A6633555"
+					item: {
+						count: 1
+						id: "waldriese:nest"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "65373284B4507D21"
+					item: {
+						count: 1
+						id: "minecraft:oak_sapling"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2028A702C12AF665"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"787AF79D37E334C9"
+			]
+		}
+		{
+			id: "1F214DCA2EDC0F53"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "waldriese:first_giant"
+					criterion: ""
+					id: "2C5036A0CDDF8AAB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5F56F0717986F85B"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "0EBB74438D679CF3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"2A5AE8890A1D404D"
+			]
+			icon: {
+				id: "waldriese:giant_sprout"
+			}
+		}
+		{
+			id: "281BA3C755C7BD29"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "waldriese:first_tree"
+					criterion: ""
+					id: "6EDDDDEAA05A5FB9"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6C468C6E43C2B195"
+					item: {
+						count: 1
+						id: "minecraft:spruce_sapling"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0B94AD3D9C8B481B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"1F214DCA2EDC0F53"
+			]
+			icon: {
+				id: "minecraft:oak_log"
+			}
+		}
+		{
+			id: "09723D947E701F87"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "03366ED61D24DB71"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "78F2256E3D9DEDE7"
+					item: {
+						count: 1
+						id: "minecraft:carrot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "79B8604E8BF327D1"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"1F214DCA2EDC0F53"
+			]
+			icon: {
+				id: "minecraft:wheat"
+			}
+			optional: true
+		}
+		{
+			id: "2D0ABE2DACB33593"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "59FF8D5FAD46E663"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4F9F98E2C5112107"
+					item: {
+						count: 1
+						id: "minecraft:name_tag"
+					}
+					type: "item"
+				}
+				{
+					id: "3AFE7FF24D4D9269"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"1F214DCA2EDC0F53"
+			]
+			icon: {
+				id: "minecraft:cherry_sapling"
+			}
+			optional: true
+		}
+		{
+			id: "5BC348D6D6152E83"
+			shape: "square"
+			size: 1.25d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "waldriese:stage_2"
+					criterion: ""
+					id: "00CE0A07D220C4FD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "24B2AFC1FC3E78CF"
+					item: {
+						count: 1
+						id: "minecraft:bone_block"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "16E21D0AF858B995"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"281BA3C755C7BD29"
+			]
+			icon: {
+				id: "minecraft:bone_meal"
+			}
+		}
+		{
+			id: "721C4716EEFB6A3B"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: 2.0d
+			tasks: [
+				{
+					advancement: "waldriese:herd"
+					criterion: ""
+					id: "66996B19B58221FB"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "548BA1E4B8EDBD9B"
+					item: {
+						count: 1
+						id: "minecraft:oak_sapling"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "129321706FFF5715"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5BC348D6D6152E83"
+			]
+			icon: {
+				id: "waldriese:giant_sprout"
+			}
+			optional: true
+		}
+		{
+			id: "23A2554E48A006C3"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "488831B007605663"
+					item: {
+						count: 1
+						id: "waldriese:upgrade_rain"
+					}
+					type: "item"
+				}
+				{
+					id: "10AF166ADB61BF4D"
+					item: {
+						count: 1
+						id: "waldriese:upgrade_swift"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2B146A5570371DAB"
+					item: {
+						count: 1
+						id: "minecraft:lapis_lazuli"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "724A97E56C8A0305"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"5BC348D6D6152E83"
+			]
+			optional: true
+		}
+		{
+			id: "4C73AB4C352101B9"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "waldriese:stage_3"
+					criterion: ""
+					id: "4577E20F46271621"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3821CB6C5A9E125B"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "2B05A3402E909D1D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"5BC348D6D6152E83"
+			]
+			icon: {
+				id: "minecraft:spruce_log"
+			}
+		}
+		{
+			id: "389813AC48C9ADAB"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "71A1782DEB9686F9"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7822E44DE8CB9FE5"
+					item: {
+						count: 1
+						id: "minecraft:spruce_sapling"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "79DF6D7E4F44F417"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"4C73AB4C352101B9"
+			]
+			icon: {
+				id: "minecraft:spruce_sapling"
+			}
+			optional: true
+		}
+		{
+			id: "4B4401E5AC76F9C9"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "waldriese:stage_4"
+					criterion: ""
+					id: "3E5A8861CFC3714B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6DAE1AC6278CE81F"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "24FF26E4F9911001"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"4C73AB4C352101B9"
+			]
+			icon: {
+				id: "minecraft:dark_oak_log"
+			}
+		}
+		{
+			id: "4762801706E22BA7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 14.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "waldriese:stage_5"
+					criterion: ""
+					id: "565C7D72289AF913"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "54907452C3974F19"
+					item: {
+						count: 1
+						id: "minecraft:enchanted_golden_apple"
+					}
+					type: "item"
+				}
+				{
+					id: "51F628017935F5D7"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"4B4401E5AC76F9C9"
+			]
+			icon: {
+				id: "waldriese:nest"
+			}
+		}
+	]
+}

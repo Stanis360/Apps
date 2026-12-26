@@ -46,6 +46,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Laser, Rohre und Router | freiwillig: LaserIO, Pipez, Modular Routers | 9 |
 | Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
 | Wetter in Flaschen | freiwillig: Wetter fangen, mischen und freilassen, damit Felder und Maschinen schneller laufen | 22 |
+| Riesen im Garten | freiwillig: ein Baumriese pflanzt, erntet und füllt deine Kisten, ohne im Weg zu stehen | 13 |
 | Weide am Himmel | freiwillig: Tiere auf einer Wolke liefern Wolle, Leder, Milch und mehr am Seil in die Kiste | 17 |
 | Labor voller Schleime | freiwillig: Schleime im Glas pressen, mischen, sägen und düngen, ohne Strom und Rohre | 16 |
 | Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
@@ -95,6 +96,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Werkbank am Stock** (Crafting on a stick): Werkbank und Stock, dann Rechtsklick oder Taste **I**. Das gibt es auch mit Amboss, Steinsäge, Schleifstein und mehr.
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
 - **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
+- **Waldriese** (freiwillig): Ein kleiner Baumriese pflanzt Setzlinge, reißt ganze Bäume aus und trägt Holz und Feldfrüchte in deine Kisten. Er läuft nur auf Waldboden und wächst mit der Ernte.
 - **Schleimlabor** (freiwillig): Mit der Petrischale nimmst du Proben, daraus schlüpfen Schleime. Gekreuzt pressen, mischen, sägen und düngen sie, und Gläser nebeneinander werden zur Fabrik ohne Strom und Rohre.
 - **Wolkenweide** (freiwillig): Tiere leben auf einer Wolke über der Insel. Wolle, Eier, Leder und Milch kommen am Seil herunter in die Kiste, und oben züchtest du Arten, die es unten nicht gibt.
 - **Lagerkrake**: Ein Fass mit Krake verbindet ab Kapitel 1 deine Kisten zu einem Lager mit Suche und bastelt jedes Werkbankrezept, das du ihr zeigst. Strom braucht sie nicht. Schmelzen und Maschinen bleiben Aufgabe von Öfen, Ameisen und AE2.
