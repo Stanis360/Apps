@@ -7,84 +7,74 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-/**
- * Wo der Körper im Raum steht. Das Nest liegt hinten unten in der Mitte, von dort wächst das Werk in Blickrichtung und nach oben.
- * Darunter bleibt eine Kammerhöhe frei für die Beine.
- */
-public record Body(BlockPos nest, Direction facing, int stage, boolean small) {
-    /** Rückgabe von {@link #chamberAt}, wenn der Kopf getroffen wurde. */
-    public static final int HEAD = -2;
+/** Wo das Haus in der Welt steht. Der Grundstein liegt in der Türschwelle, {@code facing} zeigt von der Tür nach hinten. */
+public record Body(BlockPos nest, Direction facing, int stage) {
+    /** Rückgabe von {@link #chamberAt}, wenn ein Auge getroffen wurde. */
+    public static final int FACE = -2;
     public static final int NONE = -1;
 
-    public int scale() {
-        return WorkMath.scale(stage, small);
+    public Plan plan() {
+        return Plan.of(stage);
     }
 
-    public int columns() {
-        return WorkMath.columns(stage);
+    public BlockPos at(int x, int y, int d) {
+        return nest.relative(facing, d).above(y).relative(facing.getClockWise(), x - Plan.STONE.x());
     }
 
-    public int rows() {
-        return WorkMath.rows(stage);
+    public BlockPos at(Plan.Spot spot) {
+        return at(spot.x(), spot.y(), spot.d());
     }
 
-    /** Breite in Blöcken, immer ungerade. */
-    public int width() {
-        return scale() == 1 ? 1 : 3;
+    public Plan.Spot spot(BlockPos pos) {
+        BlockPos off = pos.subtract(nest);
+        Direction right = facing.getClockWise();
+        return new Plan.Spot(off.getX() * right.getStepX() + off.getZ() * right.getStepZ() + Plan.STONE.x(), off.getY(), off.getX() * facing.getStepX() + off.getZ() * facing.getStepZ());
     }
 
-    public BlockPos at(int forward, int up, int right) {
-        return nest.relative(facing, forward).above(up).relative(facing.getClockWise(), right);
+    /** Welcher Raum zu diesem Block gehört. Nur der Platz des Organs in der Mitte zählt, Wände gehören zu keinem Raum. */
+    public int chamberAt(BlockPos pos) {
+        Plan.Spot spot = spot(pos);
+        Plan.Piece piece = plan().pieces.get(spot);
+        if (piece == null) {
+            return NONE;
+        }
+        int eyes = stage == 1 ? 0 : Plan.PITCH;
+        boolean face = spot.d() == 0 && spot.y() > eyes && spot.y() < eyes + Plan.PITCH && (spot.x() > 0 && spot.x() < 5 || spot.x() > 10 && spot.x() < 15);
+        return face ? FACE : piece.chamber();
     }
 
-    public List<BlockPos> blocks() {
+    /** Die Türöffnung und die Stufe davor. Was hier liegt, wird gefressen. */
+    public AABB mouth() {
+        return AABB.encapsulatingFullBlocks(at(Plan.DOOR_LEFT, 0, -2), at(Plan.DOOR_RIGHT, 3, 0));
+    }
+
+    public Vec3 mouthCenter() {
+        return AABB.encapsulatingFullBlocks(at(Plan.DOOR_LEFT, 3, -1), at(Plan.DOOR_RIGHT, 3, -1)).getCenter();
+    }
+
+    /** An der Vorderwand neben der Tür: hier stehen Kisten, aus denen das Haus frisst, und Wasser, das es trinkt. */
+    public List<BlockPos> front() {
+        return strip(-1);
+    }
+
+    /** An der Rückwand neben der Hintertür: hier stellt das Haus Fertiges ab. */
+    public List<BlockPos> rear() {
+        return strip(plan().back + 1);
+    }
+
+    private List<BlockPos> strip(int d) {
         List<BlockPos> out = new ArrayList<>();
-        int s = scale();
-        int side = width() / 2;
-        for (int r = -side; r <= side; r++) {
-            for (int f = 0; f < columns() * s; f++) {
-                for (int u = 0; u < rows() * s; u++) {
-                    out.add(at(f, s + u, r));
-                }
-            }
-            for (int f = 0; f < s; f++) {
-                for (int u = 0; u < s; u++) {
-                    out.add(at(columns() * s + f, rows() * s + u, r));
+        for (int y = 0; y < 2; y++) {
+            for (int x = 3; x <= 12; x++) {
+                if (!plan().pieces.containsKey(new Plan.Spot(x, y, d))) {
+                    out.add(at(x, y, d));
                 }
             }
         }
         return out;
     }
 
-    /** Welche Kammer an dieser Stelle liegt. {@code point} liegt auf der Oberfläche eines Körperblocks {@code block}. */
-    public int chamberAt(BlockPos block, Vec3 point) {
-        // Ein Stück in den Block hinein, damit die Oberfläche zum richtigen Block zählt.
-        Vec3 in = point.lerp(block.getCenter(), 0.01);
-        Direction.Axis axis = facing.getAxis();
-        double f = (axis.choose(in.x, 0, in.z) - axis.choose(nest.getX() + 0.5, 0, nest.getZ() + 0.5)) * facing.getAxisDirection().getStep() + 0.5;
-        double u = in.y - nest.getY() - scale();
-        int column = (int) Math.floor(f / scale());
-        int row = (int) Math.floor(u / scale());
-        if (column == columns()) {
-            return HEAD;
-        }
-        return column < 0 || column > columns() || row < 0 || row >= rows() ? NONE : WorkMath.chamber(column, row);
-    }
-
-    /** Der Raum vor dem Maul, aus dem das Werk frisst und trinkt. */
-    public AABB mouth() {
-        int s = scale();
-        int side = width() / 2;
-        int front = (columns() + 1) * s;
-        return AABB.encapsulatingFullBlocks(at(front, rows() * s - 1, -side), at(front + s - 1, (rows() + 1) * s - 1, side));
-    }
-
-    public Vec3 mouthCenter() {
-        return mouth().getCenter();
-    }
-
     public AABB bounds() {
-        int s = scale();
-        return AABB.encapsulatingFullBlocks(at(-2 * s, 0, -width()), at((columns() + 3) * s, (rows() + 2) * s, width()));
+        return AABB.encapsulatingFullBlocks(at(plan().min), at(plan().max));
     }
 }

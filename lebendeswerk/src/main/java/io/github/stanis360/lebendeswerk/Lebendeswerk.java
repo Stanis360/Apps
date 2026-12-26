@@ -6,6 +6,7 @@ import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkState;
 import io.github.stanis360.lebendeswerk.work.Ways;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -38,19 +39,20 @@ public final class Lebendeswerk {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.automation());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.fluids());
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Content.NEST_ENTITY.get(), (nest, side) -> nest.power());
-        // Der ganze Körper nimmt Rohre und Kabel an.
+        // Jede Wand nimmt Rohre und Kabel an.
+        Block[] house = {Content.WALL.get(), Content.GLASS.get(), Content.STEP.get(), Content.ROOM.get()};
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
             var nest = Creatures.at(level, pos);
             return nest == null ? null : nest.automation();
-        }, Content.BODY.get());
+        }, house);
         event.registerBlock(Capabilities.FluidHandler.BLOCK, (level, pos, state, be, side) -> {
             var nest = Creatures.at(level, pos);
             return nest == null ? null : nest.fluids();
-        }, Content.BODY.get());
+        }, house);
         event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, be, side) -> {
             var nest = Creatures.at(level, pos);
             return nest == null ? null : nest.power();
-        }, Content.BODY.get());
+        }, house);
     }
 
     public static ResourceLocation id(String path) {

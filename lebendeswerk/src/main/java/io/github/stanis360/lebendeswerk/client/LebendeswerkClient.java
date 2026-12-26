@@ -7,6 +7,7 @@ import io.github.stanis360.lebendeswerk.block.Creatures;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.NestItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
+import io.github.stanis360.lebendeswerk.logic.Plan;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
@@ -33,33 +34,34 @@ public final class LebendeswerkClient {
         modBus.addListener(Parts::register);
         modBus.addListener((RegisterMenuScreensEvent event) -> event.register(Content.WORK_MENU.get(), WorkScreen::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
-                event.registerBlockEntityRenderer(Content.NEST_ENTITY.get(), context -> new CreatureRenderer()));
+                event.registerBlockEntityRenderer(Content.NEST_ENTITY.get(), context -> new HouseRenderer()));
         NeoForge.EVENT_BUS.addListener(LebendeswerkClient::highlight);
     }
 
-    /** Umrandet beim Zielen die ganze Kammer und zeigt mit dem Nest in der Hand, wie viel Platz das Werk braucht. */
+    /** Umrandet beim Zielen das ganze Organ und zeigt mit dem Grundstein in der Hand, wie viel Platz das Haus braucht und was im Weg ist. */
     private static void highlight(RenderHighlightEvent.Block event) {
         var mc = Minecraft.getInstance();
         BlockPos pos = event.getTarget().getBlockPos();
         NestBlockEntity nest = Creatures.at(mc.level, pos);
         if (nest != null) {
-            int chamber = nest.body().chamberAt(pos, event.getTarget().getLocation());
+            int chamber = nest.body().chamberAt(pos);
             if (chamber >= 0) {
-                outline(event, CreatureRenderer.chamberBox(nest.body(), chamber).inflate(0.03), 1, 0.7f, 0.35f);
+                outline(event, HouseRenderer.chamberBox(nest.body(), chamber).inflate(0.03), 1, 0.7f, 0.35f);
+                event.setCanceled(true);
             }
-            event.setCanceled(true);
             return;
         }
         ItemStack held = mc.player.getMainHandItem();
         if (held.getItem() instanceof NestItem) {
             Body body = NestItem.body(new BlockPlaceContext(mc.player, InteractionHand.MAIN_HAND, held, event.getTarget()));
-            boolean free = NestBlockEntity.blocked(mc.level, body, null) == null;
-            int s = body.scale();
-            AABB box = AABB.encapsulatingFullBlocks(body.at(0, 0, -(body.width() / 2)), body.at(body.columns() * s - 1, (body.rows() + 1) * s - 1, body.width() / 2));
-            AABB head = AABB.encapsulatingFullBlocks(body.at(body.columns() * s, body.rows() * s, -(body.width() / 2)),
-                    body.at((body.columns() + 1) * s - 1, (body.rows() + 1) * s - 1, body.width() / 2));
-            outline(event, box, free ? 0.4f : 1, free ? 1 : 0.25f, 0.3f);
-            outline(event, head, free ? 0.4f : 1, free ? 1 : 0.25f, 0.3f);
+            BlockPos wall = NestBlockEntity.blocked(mc.level, body, null);
+            boolean free = wall == null;
+            outline(event, body.bounds(), free ? 0.4f : 1, free ? 1 : 0.6f, 0.3f);
+            // Die Tür, damit man sieht, wohin das Haus schaut
+            outline(event, AABB.encapsulatingFullBlocks(body.at(Plan.DOOR_LEFT, 1, 0), body.at(Plan.DOOR_RIGHT, 3, 0)), 1, 1, 1);
+            if (!free) {
+                outline(event, new AABB(wall).inflate(0.02), 1, 0.15f, 0.1f);
+            }
         }
     }
 

@@ -9,9 +9,9 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Ein Knopfdruck im Menü. {@code index} ist eine Kammer, {@code program} ein Schalter, {@code stack} etwas aus dem Vorrat. */
+/** Ein Knopfdruck im Menü. {@code index} ist ein Raum, {@code program} ein Schalter, {@code stack} etwas aus dem Vorrat. */
 public record WorkAction(int containerId, Op op, int index, String program, ItemStack stack) implements CustomPacketPayload {
-    public enum Op { TOGGLE, UPGRADE, GROW, SMALL, TAKE, PUT }
+    public enum Op { TOGGLE, UPGRADE, GROW, TAKE, PUT }
 
     public static final Type<WorkAction> TYPE = new Type<>(Lebendeswerk.id("action"));
     public static final StreamCodec<RegistryFriendlyByteBuf, WorkAction> CODEC = StreamCodec.composite(

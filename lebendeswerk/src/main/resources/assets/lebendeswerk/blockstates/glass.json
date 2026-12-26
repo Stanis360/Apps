@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "smoked=false": {
+      "model": "lebendeswerk:block/glass"
+    },
+    "smoked=true": {
+      "model": "lebendeswerk:block/smoked"
+    }
+  }
+}

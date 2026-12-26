@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "look=dark": {
+      "model": "lebendeswerk:block/dark"
+    },
+    "look=white": {
+      "model": "lebendeswerk:block/white"
+    },
+    "look=black": {
+      "model": "lebendeswerk:block/black"
+    },
+    "look=floor": {
+      "model": "lebendeswerk:block/floor"
+    },
+    "look=stone": {
+      "model": "lebendeswerk:block/stone"
+    },
+    "look=lamp": {
+      "model": "lebendeswerk:block/lamp"
+    },
+    "look=green": {
+      "model": "lebendeswerk:block/green"
+    }
+  }
+}

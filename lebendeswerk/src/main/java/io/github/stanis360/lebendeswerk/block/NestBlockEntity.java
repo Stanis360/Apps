@@ -6,6 +6,7 @@ import io.github.stanis360.lebendeswerk.WorkConfig;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Organ;
+import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
@@ -48,6 +49,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
@@ -87,14 +89,14 @@ public final class NestBlockEntity extends BlockEntity {
     };
     public final Metabolism metabolism = new Metabolism();
     private int stage = 1;
-    private boolean small;
     @Nullable
     private UUID owner;
 
     private boolean dirty = true;
-    private boolean shifting;
     @Nullable
     private Body placed;
+    /** Für welche Größe zuletzt gebaut wurde, 0 nach dem Hinstellen. Danach gehört der Platz in den Räumen den Spielern. */
+    private int built;
     @Nullable
     private Ways ways;
     private long active;
@@ -104,8 +106,6 @@ public final class NestBlockEntity extends BlockEntity {
 
     // Nur auf dem Client
     public long grownAt = -1000;
-    public int stageBefore = 1;
-    public float scaleBefore = 1;
     public long bitAt = -1000;
     /** Gemerktes des Zeichners. */
     @Nullable
@@ -120,12 +120,8 @@ public final class NestBlockEntity extends BlockEntity {
         return stage;
     }
 
-    public boolean small() {
-        return small;
-    }
-
     public Body body() {
-        return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), stage, small);
+        return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), stage);
     }
 
     public boolean working(int chamber) {
@@ -136,8 +132,10 @@ public final class NestBlockEntity extends BlockEntity {
         return active != 0;
     }
 
-    boolean shifting() {
-        return shifting;
+    /** Frisch hingestellt: Das ganze Haus wird neu gebaut. */
+    void moved() {
+        built = 0;
+        setChanged();
     }
 
     public void owner(Player player) {
@@ -159,78 +157,110 @@ public final class NestBlockEntity extends BlockEntity {
 
     // ---------------------------------------------------------------- Körper
 
-    /** Der erste Block, der dem Körper im Weg ist, oder {@code null}. */
+    /** Der erste Block, der dem Haus im Weg ist, oder {@code null}. Was in den Räumen steht, die es schon gibt, stört nicht. */
     @Nullable
     public static BlockPos blocked(Level level, Body body, @Nullable NestBlockEntity self) {
-        for (BlockPos pos : body.blocks()) {
-            NestBlockEntity other = Creatures.at(level, pos);
-            if (other != null && other == self) {
-                continue;
+        for (Plan.Spot spot : body.plan().pieces.keySet()) {
+            if (!free(level, body.at(spot), self)) {
+                return body.at(spot);
             }
-            BlockState state = level.getBlockState(pos);
-            boolean free = other == null && (state.canBeReplaced() || state.is(Content.BODY));
-            if (!free || !level.isInWorldBounds(pos)) {
-                return pos;
+        }
+        Plan now = self == null ? null : self.body().plan();
+        for (Plan.Spot spot : body.plan().hollow) {
+            if ((now == null || !now.hollow.contains(spot)) && !free(level, body.at(spot), self)) {
+                return body.at(spot);
             }
         }
         return null;
     }
 
-    public static Component needsRoom(Body body) {
-        int s = body.scale();
-        return Component.translatable("gui.lebendeswerk.no_room", (body.columns() + 1) * s, body.width(), (body.rows() + 1) * s).withStyle(ChatFormatting.RED);
+    private static boolean free(Level level, BlockPos pos, @Nullable NestBlockEntity self) {
+        NestBlockEntity other = Creatures.at(level, pos);
+        if (other != null) {
+            return other == self;
+        }
+        BlockState state = level.getBlockState(pos);
+        return level.isInWorldBounds(pos) && (state.canBeReplaced() || HousePart.is(state));
     }
 
+    public static Component needsRoom(Level level, Body body, BlockPos wall) {
+        Plan plan = body.plan();
+        return Component.translatable("gui.lebendeswerk.no_room", plan.max.x() - plan.min.x() + 1, plan.max.d() - plan.min.d() + 1, plan.max.y() + 1,
+                level.getBlockState(wall).getBlock().getName(), wall.toShortString()).withStyle(ChatFormatting.RED);
+    }
+
+    private BlockState wanted(Plan.Piece piece, Body body) {
+        return HousePart.state(piece, body.facing(), piece.chamber() >= 0 && !organs.getStackInSlot(piece.chamber()).isEmpty());
+    }
+
+    /** Baut das Haus oder bessert es aus. */
     private void apply() {
         Body body = body();
-        shifting = true;
-        try {
-            Set<BlockPos> wanted = new HashSet<>(body.blocks());
-            if (placed != null) {
-                for (BlockPos pos : placed.blocks()) {
-                    if (!wanted.contains(pos)) {
-                        Creatures.unlink(this, pos);
-                        if (!level.isClientSide && level.getBlockState(pos).is(Content.BODY)) {
-                            level.removeBlock(pos, false);
-                        }
-                    }
+        Plan plan = body.plan();
+        boolean fresh = !level.isClientSide && built != stage;
+        if (placed != null && !placed.equals(body)) {
+            for (Plan.Spot spot : placed.plan().pieces.keySet()) {
+                if (!plan.pieces.containsKey(spot)) {
+                    remove(placed.at(spot));
                 }
             }
-            placed = body;
-            for (BlockPos pos : wanted) {
-                BlockState there = level.getBlockState(pos);
-                if (!level.isClientSide && !there.is(Content.BODY) && there.canBeReplaced()) {
-                    level.setBlockAndUpdate(pos, Content.BODY.get().defaultBlockState());
+        }
+        boolean moved = !body.equals(placed);
+        placed = body;
+        if (fresh) {
+            Plan before = built == 0 ? null : Plan.of(built);
+            for (Plan.Spot spot : plan.hollow) {
+                BlockPos pos = body.at(spot);
+                if ((before == null || !before.hollow.contains(spot)) && !level.getBlockState(pos).isAir() && free(level, pos, this)) {
+                    level.removeBlock(pos, false);
                 }
+            }
+            built = stage;
+            setChanged();
+        }
+        plan.pieces.forEach((spot, piece) -> {
+            BlockPos pos = body.at(spot);
+            if (!level.isLoaded(pos)) {
+                return;
+            }
+            if (!level.isClientSide) {
+                BlockState there = level.getBlockState(pos);
+                BlockState want = wanted(piece, body);
+                if (there != want && (there.canBeReplaced() || HousePart.is(there))) {
+                    level.setBlock(pos, want, Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
+                }
+            }
+            if (Creatures.at(level, pos) != this) {
                 Creatures.link(this, pos);
                 level.invalidateCapabilities(pos);
+            } else if (moved) {
+                level.invalidateCapabilities(pos);
             }
-        } finally {
-            shifting = false;
+        });
+    }
+
+    private void remove(BlockPos pos) {
+        Creatures.unlink(this, pos);
+        if (!level.isClientSide && HousePart.is(level.getBlockState(pos))) {
+            level.removeBlock(pos, false);
         }
     }
 
-    /** Beim Abbauen verschwindet der ganze Körper. */
+    /** Mit dem Grundstein verschwindet das ganze Haus. */
     void vanish() {
-        if (placed == null) {
-            return;
-        }
-        shifting = true;
-        for (BlockPos pos : placed.blocks()) {
-            Creatures.unlink(this, pos);
-            if (!level.isClientSide && level.getBlockState(pos).is(Content.BODY)) {
-                level.removeBlock(pos, false);
-            }
+        Body body = placed == null ? body() : placed;
+        if (placed != null || built > 0) {
+            body.plan().pieces.keySet().forEach(spot -> remove(body.at(spot)));
         }
         placed = null;
-        shifting = false;
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
         if (level != null && placed != null) {
-            placed.blocks().forEach(pos -> Creatures.unlink(this, pos));
+            Body body = placed;
+            body.plan().pieces.keySet().forEach(spot -> Creatures.unlink(this, body.at(spot)));
         }
     }
 
@@ -248,13 +278,12 @@ public final class NestBlockEntity extends BlockEntity {
         }
         long time = level.getGameTime() + pos.hashCode();
         if (nest.anyWorking() && time % 32 == 0) {
-            Vec3 at = nest.placed.bounds().getCenter();
-            level.playLocalSound(at.x, at.y, at.z, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.35f, 1.1f, false);
+            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 2, pos.getZ() + 0.5, SoundEvents.WARDEN_HEARTBEAT, SoundSource.BLOCKS, 0.2f, 1.1f, false);
         }
         long grown = level.getGameTime() - nest.grownAt;
         if (grown >= 0 && grown < GROW_TIME) {
-            var box = nest.placed.bounds().deflate(nest.placed.scale());
-            for (int i = 0; i < 4; i++) {
+            var box = nest.placed.bounds();
+            for (int i = 0; i < 14; i++) {
                 level.addParticle(ParticleTypes.ELECTRIC_SPARK, box.minX + level.random.nextDouble() * box.getXsize(), box.minY + level.random.nextDouble() * box.getYsize(),
                         box.minZ + level.random.nextDouble() * box.getZsize(), 0, 0.2, 0);
             }
@@ -267,13 +296,14 @@ public final class NestBlockEntity extends BlockEntity {
 
     private void tick() {
         long time = level.getGameTime() + worldPosition.hashCode();
-        if (!body().equals(placed) || time % 100 == 0) {
+        if (!body().equals(placed) || time % 200 == 0) {
             apply();
         }
         Ways now = Ways.of(level);
         if (dirty || now != ways) {
             ways = now;
             metabolism.rebuild(level, organs::getStackInSlot, stage);
+            apply();
             sync = true;
             dirty = false;
         }
@@ -316,7 +346,7 @@ public final class NestBlockEntity extends BlockEntity {
         }
         boolean bite = false;
         Body body = body();
-        for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, body.mouth().inflate(0.6))) {
+        for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, body.mouth())) {
             int n = entity.isAlive() ? metabolism.insert(entity.getItem(), false) : 0;
             if (n > 0) {
                 ItemStack rest = entity.getItem().copy();
@@ -328,7 +358,10 @@ public final class NestBlockEntity extends BlockEntity {
                 bite = true;
             }
         }
-        for (BlockPos pos : front()) {
+        for (BlockPos pos : body.front()) {
+            if (!level.isLoaded(pos)) {
+                continue;
+            }
             IItemHandler chest = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, body.facing().getOpposite());
             for (int i = 0; chest != null && i < chest.getSlots(); i++) {
                 ItemStack offer = chest.getStackInSlot(i);
@@ -350,27 +383,14 @@ public final class NestBlockEntity extends BlockEntity {
         }
     }
 
-    /** Die Blöcke direkt vor dem Maul. */
-    private List<BlockPos> front() {
-        Body body = body();
-        int s = body.scale();
-        List<BlockPos> out = new ArrayList<>();
-        for (int u = body.rows() * s - 1; u < (body.rows() + 1) * s; u++) {
-            for (int r = -(body.width() / 2); r <= body.width() / 2; r++) {
-                BlockPos pos = body.at((body.columns() + 1) * s, u, r);
-                if (level.isLoaded(pos) && Creatures.at(level, pos) != this) {
-                    out.add(pos);
-                }
-            }
-        }
-        return out;
-    }
-
     private void drink() {
         if (!WorkConfig.DRINKS.get()) {
             return;
         }
-        for (BlockPos pos : front()) {
+        for (BlockPos pos : body().front()) {
+            if (!level.isLoaded(pos)) {
+                continue;
+            }
             var fluid = level.getFluidState(pos);
             if (fluid.isSource() && fluid.is(Fluids.WATER)) {
                 metabolism.pour(Juices.WATER, 1000, false);
@@ -378,17 +398,17 @@ public final class NestBlockEntity extends BlockEntity {
         }
     }
 
-    /** Legt Fertiges in alles, was das Nest berührt. */
+    /** Legt Fertiges in alles, was an der Rückwand steht. */
     private void give() {
         if (metabolism.stock.entries.isEmpty()) {
             return;
         }
-        for (Direction side : Direction.values()) {
-            BlockPos pos = worldPosition.relative(side);
-            if (side == Direction.UP || Creatures.at(level, pos) != null) {
+        Body body = body();
+        for (BlockPos pos : body.rear()) {
+            if (!level.isLoaded(pos) || Creatures.at(level, pos) != null) {
                 continue;
             }
-            IItemHandler chest = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side.getOpposite());
+            IItemHandler chest = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, body.facing().getOpposite());
             if (chest == null) {
                 continue;
             }
@@ -449,7 +469,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     public void open(Player player, int chamber) {
         if (!level.isClientSide) {
-            player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WorkMenu(id, inventory, this, chamber), Component.translatable("block.lebendeswerk.body")), buf -> {
+            player.openMenu(new SimpleMenuProvider((id, inventory, p) -> new WorkMenu(id, inventory, this, chamber), Component.translatable("block.lebendeswerk.house")), buf -> {
                 buf.writeBlockPos(worldPosition);
                 buf.writeVarInt(Math.max(-1, chamber) + 1);
             });
@@ -548,7 +568,6 @@ public final class NestBlockEntity extends BlockEntity {
                 }
             }
             case GROW -> grow(player);
-            case SMALL -> reshape(player, stage, !small);
             case TAKE -> {
                 Stock.Entry entry = metabolism.stock.find(action.stack());
                 if (entry != null) {
@@ -586,37 +605,30 @@ public final class NestBlockEntity extends BlockEntity {
         if (stage >= WorkMath.MAX_STAGE) {
             return;
         }
-        Body next = new Body(worldPosition, body().facing(), stage + 1, small);
-        if (blocked(level, next, this) != null) {
-            player.displayClientMessage(needsRoom(next), true);
+        Body next = new Body(worldPosition, body().facing(), stage + 1);
+        BlockPos wall = blocked(level, next, this);
+        if (wall != null) {
+            player.displayClientMessage(needsRoom(level, next, wall), true);
         } else if (pay(player, growPrice(stage))) {
-            reshape(player, stage + 1, small);
+            resize(stage + 1);
+            Vec3 at = next.mouthCenter();
+            level.playSound(null, at.x, at.y, at.z, SoundEvents.RAVAGER_ROAR, SoundSource.BLOCKS, 0.7f, 1.5f - stage * 0.2f);
             award("stage_" + stage);
         }
     }
 
-    private void reshape(Player player, int stage, boolean small) {
-        Body next = new Body(worldPosition, body().facing(), stage, small);
-        if (blocked(level, next, this) != null) {
-            player.displayClientMessage(needsRoom(next), true);
-            return;
-        }
+    private void resize(int stage) {
         this.stage = stage;
-        this.small = small;
         dirty = true;
         apply();
-        Vec3 at = next.bounds().getCenter();
-        level.playSound(null, at.x, at.y, at.z, SoundEvents.RAVAGER_ROAR, SoundSource.BLOCKS, 0.7f, 1.5f - stage * 0.2f);
+        sync = true;
         setChanged();
     }
 
     /** Nur für Tests und Bilder: setzt die Größe ohne Kosten. */
-    public void cheat(int stage, boolean small, long energy) {
-        this.stage = stage;
-        this.small = small;
+    public void cheat(int stage, long energy) {
         metabolism.energy = energy;
-        dirty = true;
-        apply();
+        resize(stage);
     }
 
     public WorkState report(int containerId) {
@@ -787,6 +799,7 @@ public final class NestBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         shape(tag, registries);
+        tag.putInt("built", built);
         tag.putLong("energy", metabolism.energy);
         CompoundTag juices = new CompoundTag();
         metabolism.juices.forEach(juices::putInt);
@@ -800,7 +813,6 @@ public final class NestBlockEntity extends BlockEntity {
 
     private void shape(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("stage", stage);
-        tag.putBoolean("small", small);
         tag.put("organs", organs.serializeNBT(registries));
     }
 
@@ -808,21 +820,18 @@ public final class NestBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         int oldStage = stage;
-        float oldScale = WorkMath.scale(stage, small);
         stage = Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE);
-        small = tag.getBoolean("small");
         organs.deserializeNBT(registries, tag.getCompound("organs"));
         dirty = true;
         if (tag.contains("active")) {
             // Vom Server an den Client
             active = tag.getLong("active");
-            if (level != null && placed != null && (stage != oldStage || WorkMath.scale(stage, small) != oldScale)) {
-                stageBefore = oldStage;
-                scaleBefore = oldScale;
+            if (level != null && placed != null && stage != oldStage) {
                 grownAt = level.getGameTime();
             }
             return;
         }
+        built = tag.getInt("built");
         metabolism.energy = tag.getLong("energy");
         metabolism.juices.clear();
         CompoundTag juices = tag.getCompound("juices");

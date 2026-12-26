@@ -78,8 +78,6 @@ png('part/dark', solid('#15171d') * grain(.2))
 png('part/tooth', plate('#efe4cc', '#fffaf0', '#b8a888', amount=.04))
 glow = np.full((16, 16, 3), 255.) * (.86 + .14 * np.cos((X - 7.5) / 9) * np.cos((Y - 7.5) / 9))[..., None]
 png('part/glow', glow)
-vein = np.full((16, 16, 3), 255.) * (.72 + .28 * np.exp(-((X - 4) / 3.) ** 2))[..., None]
-png('part/vein', vein)
 
 # ------------------------------------------------------------------ Organe: Farbe, dunkle Seite, Glut
 
@@ -138,34 +136,7 @@ def pair(a, b, *rest, **kw):
     return [cube(a, b, *rest, **kw), cube((x0, y0, 16 - z1), (x1, y1, 16 - z0), *rest, **kw)]
 
 
-# Eine Kammer ist 16 lang, 16 hoch, die Mitte liegt bei z = 8. Rippen sitzen auf der Kante x = 0.
-part('part/rib', *pair((-1.5, 0, 14), (1.5, 16, 16.2), 'bone'), *pair((-1, 3, 16.2), (1, 13, 17), 'brass'), *pair((-2, 6, 13.6), (2, 10, 16.8), 'bone'))
-part('part/deck', cube((0, -.8, 2), (16, .8, 14), 'bone'), *pair((0, -1.3, 13), (16, 1.3, 15.4), 'shell'), *pair((0, -.6, 15.2), (16, .6, 16), 'brass'))
-part('part/back', cube((-1.5, 0, 2), (0, 16, 14), 'skin'), cube((-2.5, 3, 4), (-1.5, 13, 12), 'shell'))
-part('part/shell', cube((-1, 0, 3), (16.5, 3.4, 13), 'shell'), *pair((-1.4, -.6, 12), (16, 2.4, 17), 'shell'), cube((0, 3.4, 5), (15, 4.8, 11), 'shell'),
-     cube((3, 4.8, 7), (12, 7, 9), 'bone'), cube((5, 7, 7.2), (10, 9, 8.8), 'bone'), *pair((-1.6, -.9, 14.6), (.6, 2.8, 17.4), 'brass'))
-part('part/fin_glow', cube((6.5, 9, 7.4), (8.5, 10.2, 8.6), 'glow'), *pair((3, 3.4, 11.4), (12, 3.9, 12.4), 'glow'))
-part('part/belly', cube((.4, -3, 3.5), (15.6, -.8, 12.5), 'skin'), cube((2, -4, 5.5), (14, -3, 10.5), 'skin'), *pair((0, -2, 12.5), (16, -.6, 15), 'shell'))
-LEG = [cube((3.5, -6, 11.5), (12.5, 3, 18), 'shell'), cube((4.5, -7, 12.5), (11.5, 1, 18.8), 'bone'), cube((5.5, -13, 13), (10.5, -6, 17.4), 'bone'), cube((3.5, -16, 12), (12.5, -13, 18.4), 'shell')]
-for name, x in (('leg', 12.5), ('leg_back', 1.5)):
-    part(f'part/{name}', *LEG, *[cube((x, -16, z), (x + 2, -14, z + 1.6), 'tooth') for z in (12.6, 14.6, 16.4)])
-part('part/leg_glow', cube((6.5, -4.5, 18.6), (9.5, -1.5, 19.2), 'glow'))
-part('part/neck', cube((0, 0, 2), (1.6, 16, 14), 'skin'), cube((1.6, 1, 3.4), (2.8, 7.4, 12.6), 'shell'), cube((1.6, 8.6, 3.4), (2.8, 15, 12.6), 'shell'))
-part('part/head', cube((2, 4, 2), (12, 13, 14), 'shell'), cube((1, 5, 3), (2, 12, 13), 'bone'), cube((3, 13, 3.5), (11, 14.6, 12.5), 'shell'), cube((12, 4.4, 3), (19, 9, 13), 'shell'),
-     cube((12, 9, 4), (17, 10.4, 12), 'shell'), *pair((8.5, 11.4, 12), (14, 13.4, 15), 'bone'), *pair((17.6, 7, 10), (19.4, 8.4, 11.4), 'dark'), cube((3, 4, 3), (18, 5, 13), 'dark'),
-     *[c for x in (13.4, 15.4, 17.4) for c in pair((x, 2.8, 11.6), (x + 1.2, 4.6, 12.8), 'tooth')], cube((18, 2.8, 5), (18.8, 4.6, 6.2), 'tooth'), cube((18, 2.8, 9.8), (18.8, 4.6, 11), 'tooth'),
-     *pair((3, 13, 11), (5.4, 19, 12.8), 'brass', rotation=([4, 13, 8], 'z', 22.5)), *pair((3.4, 4, 13.6), (7.4, 9, 15), 'brass'))
-part('part/eyes', *pair((9.6, 8.6, 13.8), (12.6, 11.4, 14.5), 'glow'))
-part('part/pupils', *pair((10.7, 8.8, 14.3), (11.7, 11.2, 14.8), 'dark'))
-part('part/lids', *pair((9.4, 8.4, 13.7), (12.8, 11.6, 14.9), 'shell'))
-part('part/jaw', cube((3, 0, 3), (18, 2.4, 13), 'shell'), cube((3.4, 2.4, 4), (17.4, 3, 12), 'skin'), cube((4, -1, 5), (15, 0, 11), 'skin'),
-     *[c for x in (12.4, 14.4, 16.4) for c in pair((x, 2.4, 11.4), (x + 1.2, 4, 12.6), 'tooth')])
-part('part/tail', cube((-9, 2.5, 2.5), (1, 13.5, 13.5), 'skin'), cube((-7, 1.5, 1.5), (-2, 14.5, 14.5), 'shell'), cube((-6, 14.5, 7), (-3, 17, 9), 'bone'))
-part('part/plug', cube((-7, 2, 2), (0, 14, 14), 'bone'), cube((-9, 4, 4), (-7, 12, 12), 'brass'), *pair((-15, 6.5, 10), (-9, 9.5, 11.6), 'tooth'))
 part('part/unit', cube((0, 0, 0), (16, 16, 16), 'glow'))
-part('part/bud', cube((5.5, .8, 5.5), (10.5, 2, 10.5), 'bone'), cube((6.6, 2, 6.6), (9.4, 4.4, 9.4), 'skin'))
-part('part/bud_glow', cube((7.3, 4.4, 7.3), (8.7, 5.4, 8.7), 'glow'))
-part('part/stem', *pair((7, .8, 9.6), (9, 3.4, 11.2), 'brass'), cube((4, .8, 4), (12, 1.6, 12), 'bone'))
 
 # --- Organe, alle zwischen 2 und 14
 
@@ -203,21 +174,61 @@ organ('nerve', [cube((5.4, 5.4, 5.4), (10.6, 10.6, 10.6), 'nerve'), cube((7, 1, 
       [*pair((6.4, 6.4, 10.4), (9.6, 9.6, 11), 'glow'), cube((6.8, 13.8, 6.8), (9.2, 15.2, 9.2), 'glow'),
        *[cube(a, b, 'glow', rotation=([8, 8, 8], 'z', w)) for w in (-22.5, 22.5) for a, b in (((.6, 7, 7), (2.4, 9, 9)), ((13.6, 7, 7), (15.4, 9, 9)))]])
 
-# ------------------------------------------------------------------ Nest: Schale aus Blech, darin Glut
+# ------------------------------------------------------------------ Haus: Wände, Glas, Stufen, Grundstein
 
-nest = [cube((1, 0, 1), (15, 3, 15), 'bone'), cube((2, 3, 2), (14, 4, 14), 'dark')]
-for i in range(4):
-    a = i * 4
-    nest += [cube((a, 1, 0), (a + 4, 7 + i % 2 * 1.6, 2.4), 'shell'), cube((a, 1, 13.6), (a + 4, 8.6 - i % 2 * 1.6, 16), 'shell'), cube((0, 1, a), (2.4, 8.6 - i % 2 * 1.6, a + 4), 'shell'),
-             cube((13.6, 1, a), (16, 7 + i % 2 * 1.6, a + 4), 'shell')]
-nest += [cube((5, 4, 5), (11, 6.4, 11), 'skin'), cube((6.4, 6.4, 6.4), (9.6, 9, 9.6), 'brass')]
-heat = [cube((x, 3.6, z), (x + 2.4, 4.6, z + 2.4), 'ember_light') for x, z in ((3, 3), (10.6, 3), (3, 10.6), (10.6, 10.6), (6.8, 2.6), (6.8, 11))]
-png('part/ember_light', solid('#ffb042') * grain(.2))
-part('block/nest', *nest, *heat)
-asset('blockstates/nest', {'variants': {f'facing={d}': {'model': f'{MOD}:block/nest', **({'y': r} if r else {})} for d, r in dict(north=0, east=90, south=180, west=270).items()}})
+
+def panel(color, amount=.04, seam=.94):
+    """Glatte Fläche, unten und rechts eine kaum sichtbare Fuge."""
+    t = solid(color) * grain(amount)
+    t[15] *= seam
+    t[:, 15] *= seam
+    return t
+
+
+WALLS = {'dark': panel('#3b3e44'), 'white': panel('#e4e6e8', .025, .965), 'black': panel('#1b1c20', .08), 'floor': panel('#eceded', .02, .97)}
+stone = panel('#b4b7bc', .07, .8)
+stone[0] *= 1.05
+WALLS['stone'] = stone
+lamp = solid('#fff2d6') * (1 - .05 * np.hypot((X - 7.5) / 8, (Y - 7.5) / 8))[..., None]
+lamp[[0, 15]], lamp[:, [0, 15]] = rgb('#d6d8dc'), rgb('#d6d8dc')
+WALLS['lamp'] = lamp
+green = solid('#5f7f38') * grain(.28)
+for _ in range(16):
+    y, x = rng.randint(0, 16, 2)
+    green[y, x] = rgb('#86a850' if rng.rand() < .7 else '#e8ecdc')
+WALLS['green'] = green
+for name, t in WALLS.items():
+    png(f'block/{name}', t)
+    asset(f'models/block/{name}', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MOD}:block/{name}'}})
+asset('blockstates/wall', {'variants': {f'look={name}': {'model': f'{MOD}:block/{name}'} for name in WALLS}})
+for name, color, alpha in (('glass', '#dfe8ee', 34), ('smoked', '#2a2e35', 118)):
+    t = np.concatenate([solid(color), np.full((16, 16, 1), float(alpha))], axis=2)
+    png(f'block/{name}', t)
+    asset(f'models/block/{name}', {'parent': 'minecraft:block/cube_all', 'render_type': 'minecraft:translucent', 'textures': {'all': f'{MOD}:block/{name}'}})
+asset('blockstates/glass', {'variants': {'smoked=false': {'model': f'{MOD}:block/glass'}, 'smoked=true': {'model': f'{MOD}:block/smoked'}}})
+for name, parent in (('step', 'stairs'), ('step_inner', 'inner_stairs'), ('step_outer', 'outer_stairs')):
+    asset(f'models/block/{name}', {'parent': f'minecraft:block/{parent}', 'textures': {k: f'{MOD}:block/floor' for k in ('bottom', 'top', 'side')}})
+steps = {}
+for facing, turn in dict(east=0, south=90, west=180, north=270).items():
+    for half in ('bottom', 'top'):
+        for shape in ('straight', 'inner_left', 'inner_right', 'outer_left', 'outer_right'):
+            y = turn + (270 if half == 'bottom' and shape.endswith('left') else 90 if half == 'top' and shape.endswith('right') else 0)
+            model = {'straight': 'step', 'inner': 'step_inner', 'outer': 'step_outer'}[shape.split('_')[0]]
+            steps[f'facing={facing},half={half},shape={shape}'] = {'model': f'{MOD}:block/{model}', 'uvlock': True, **({'x': 180} if half == 'top' else {}), **({'y': y % 360} if y % 360 else {})}
+asset('blockstates/step', {'variants': steps})
+asset('models/block/room', {'textures': {'particle': f'{MOD}:block/black'}})
+asset('blockstates/room', {'variants': {'': {'model': f'{MOD}:block/room'}}})
+# Der Grundstein: dunkler Stein mit einem glühenden Herz und Adern bis an die Kanten
+base = panel('#24262b', .12, .7)
+heart_px = [(5, 5), (6, 5), (9, 5), (10, 5), *[(x, 6) for x in range(4, 12)], *[(x, 7) for x in range(4, 12)], *[(x, 8) for x in range(5, 11)], *[(x, 9) for x in range(6, 10)], (7, 10), (8, 10)]
+for x, y in heart_px:
+    base[y, x] = rgb('#ff8038') if 6 <= y <= 8 and 5 < x < 10 else rgb('#d0401e')
+for x, y in ((3, 7), (2, 7), (1, 6), (0, 6), (12, 7), (13, 8), (14, 8), (15, 8), (7, 11), (7, 12), (8, 13), (8, 14), (8, 15), (7, 4), (7, 3), (6, 2), (6, 1), (6, 0)):
+    base[y, x] = rgb('#c03a1c')
+png('block/nest', base)
+asset('models/block/nest', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MOD}:block/nest'}})
+asset('blockstates/nest', {'variants': {'': {'model': f'{MOD}:block/nest'}}})
 asset('models/item/nest', {'parent': f'{MOD}:block/nest'})
-asset('models/block/body', {'textures': {'particle': f'{MOD}:part/shell'}})
-asset('blockstates/body', {'variants': {'': {'model': f'{MOD}:block/body'}}})
 
 # ------------------------------------------------------------------ Gegenstände
 
@@ -399,9 +410,11 @@ for name in LIVING:
     tag(f'item/ingots/{name}', f'{MOD}:{name}', namespace='c')
 tag('item/ingots', *[f'#c:ingots/{n}' for n in LIVING], namespace='c')
 tag('item/organs', *[f'{MOD}:{n}' for n in ORGANS])
-tag('block/mineable/pickaxe', f'{MOD}:nest', f'{MOD}:body', namespace='minecraft')
-tag('block/relocation_not_supported', f'{MOD}:nest', f'{MOD}:body', namespace='c')
-tag('block/wither_immune', f'{MOD}:nest', f'{MOD}:body', namespace='minecraft')
+HOUSE = [f'{MOD}:{n}' for n in ('nest', 'wall', 'glass', 'step', 'room')]
+tag('block/mineable/pickaxe', f'{MOD}:nest', namespace='minecraft')
+tag('block/relocation_not_supported', *HOUSE, namespace='c')
+for name in ('wither_immune', 'dragon_immune'):
+    tag(f'block/{name}', *HOUSE, namespace='minecraft')
 
 # ------------------------------------------------------------------ Fortschritte
 
@@ -413,7 +426,7 @@ for name, parent, symbol, frame in TREE:
     key = f'advancement.{MOD}.{name}'
     display = {'icon': {'id': f'{MOD}:{symbol}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}
     if parent is None:
-        display['background'] = f'{MOD}:textures/part/skin.png'
+        display['background'] = f'{MOD}:textures/block/dark.png'
         criteria = {'done': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': f'{MOD}:nest'}]}}}
     else:
         criteria = {'done': {'trigger': 'minecraft:impossible'}}

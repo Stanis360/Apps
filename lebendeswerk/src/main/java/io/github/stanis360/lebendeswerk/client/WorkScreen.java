@@ -36,7 +36,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
-/** Links der Körper von der Seite mit allen Kammern, darunter Vorrat und Säfte, rechts das angeklickte Organ. */
+/** Links die Grundrisse aller Stockwerke, darunter Vorrat und Säfte, rechts das angeklickte Organ. */
 public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private static final int BODY_X = 8;
     private static final int BODY_Y = 18;
@@ -51,8 +51,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private static final int SIDE_W = 132;
     private static final int BUTTON_Y = 208;
 
-    private static final int TEXT = 0xFFF2E2D0;
-    private static final int SOFT = 0xFFB89C88;
+    private static final int TEXT = 0xFFF1F2F4;
+    private static final int SOFT = 0xFFA9ADB6;
     private static final int GOOD = 0xFF9BE070;
     private static final int BAD = 0xFFFF7A5A;
     private static final int GOLD = 0xFFFFC95A;
@@ -103,7 +103,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     // ---------------------------------------------------------------- Zeichnen
 
     private static void panel(GuiGraphics g, int x, int y, int w, int h, int fill) {
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF120B0A);
+        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF0C0D0F);
         g.fill(x, y, x + w, y + h, fill);
         g.fill(x, y, x + w, y + 1, 0x30000000);
     }
@@ -113,15 +113,15 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         buttons.clear();
         int x = leftPos;
         int y = topPos;
-        // Kupferner Rahmen mit Nieten
-        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF1A0F0C);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFFB4623F);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + 2, 0xFFE39A6C);
-        g.fill(x + 1, y + 1, x + 2, y + imageHeight - 1, 0xFFE39A6C);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, 0xFF2E1D19);
+        // Weißer Rahmen mit glühenden Ecken
+        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF0E0F11);
+        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, 0xFFC9CBD0);
+        g.fill(x + 1, y + 1, x + imageWidth - 1, y + 2, 0xFFFFFFFF);
+        g.fill(x + 1, y + 1, x + 2, y + imageHeight - 1, 0xFFFFFFFF);
+        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, 0xFF2A2C31);
         for (int[] c : new int[][] {{4, 4}, {imageWidth - 7, 4}, {4, imageHeight - 7}, {imageWidth - 7, imageHeight - 7}}) {
-            g.fill(x + c[0], y + c[1], x + c[0] + 3, y + c[1] + 3, 0xFFC8923E);
-            g.fill(x + c[0], y + c[1], x + c[0] + 1, y + c[1] + 1, 0xFFF6D283);
+            g.fill(x + c[0], y + c[1], x + c[0] + 3, y + c[1] + 3, 0xFFE0702A);
+            g.fill(x + c[0], y + c[1], x + c[0] + 1, y + c[1] + 1, 0xFFFFB070);
         }
         float time = Minecraft.getInstance().level.getGameTime() % 72000 + partialTick;
         anatomy(g, x, y, time, mouseX, mouseY);
@@ -129,7 +129,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         tanks(g, x, y);
         for (int i = WorkMath.CHAMBERS; i < menu.slots.size(); i++) {
             Slot slot = menu.slots.get(i);
-            panel(g, x + slot.x, y + slot.y, 16, 16, 0xFF4A332B);
+            panel(g, x + slot.x, y + slot.y, 16, 16, 0xFF43464D);
         }
         side(g, x + SIDE_X, y + BODY_Y, mouseX, mouseY);
     }
@@ -142,52 +142,48 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         g.drawString(font, size, BODY_X + BODY_W - font.width(size), titleLabelY, GOLD, false);
     }
 
-    /** Der Körper von der Seite: Beine, Rücken, Kopf rechts, dazwischen die Kammern. */
+    /** Die Stockwerke nebeneinander, unten die Straßenseite mit dem Gesicht. */
     private void anatomy(GuiGraphics g, int left, int top, float time, int mouseX, int mouseY) {
         int stage = nest().stage();
-        int cols = WorkMath.columns(stage);
-        int rows = WorkMath.rows(stage);
         int p = WorkMenu.PITCH;
-        panel(g, left + BODY_X, top + BODY_Y, BODY_W, BODY_H, 0xFF1C1413);
-        int x0 = left + WorkMenu.CHAMBER_X - 3;
-        int y1 = top + WorkMenu.CHAMBER_Y + 18;
-        int x1 = x0 + cols * p + 1;
-        int y0 = y1 - rows * p - 1;
+        panel(g, left + BODY_X, top + BODY_Y, BODY_W, BODY_H, 0xFF1B1D21);
         boolean alive = nest().anyWorking();
-        // Schwanz, Beine, Rückenplatten
-        for (int i = 0; i < 3; i++) {
-            g.fill(x0 - 2 - i * 2, y1 - 14 - i * 4, x0 - i * 2, y1 - 6 - i * 4, 0xFF8C4A3C);
-        }
-        for (int c = 0; c < cols; c++) {
-            int cx = x0 + c * p;
-            g.fill(cx + 1, y0 - 3, cx + p, y0, 0xFFB4623F);
-            g.fill(cx + 1, y0 - 3, cx + p, y0 - 2, 0xFFE39A6C);
-            g.fill(cx + 7, y0 - 5, cx + 14, y0 - 3, 0xFF3C4252);
-        }
-        for (int c : cols >= 5 ? new int[] {0, cols / 2, cols - 1} : new int[] {0, cols - 1}) {
-            g.fill(x0 + c * p + 7, y1, x0 + c * p + 14, y1 + 2, 0xFF3C4252);
-            g.fill(x0 + c * p + 5, y1 + 2, x0 + c * p + 17, y1 + 3, 0xFFB4623F);
-        }
-        // Kopf
-        int hx = x1 + 1;
-        int hy = y0 + 1;
-        g.fill(hx - 1, hy + 2, hx + 2, hy + 14, 0xFF8C4A3C);
-        g.fill(hx + 2, hy - 1, hx + 15, hy + 11, 0xFFB4623F);
-        g.fill(hx + 2, hy - 1, hx + 15, hy, 0xFFE39A6C);
-        g.fill(hx + 15, hy + 4, hx + 22, hy + 11, 0xFFA05636);
-        g.fill(hx + 4, hy + 13, hx + 21, hy + 16, 0xFF9A5234);
-        g.fill(hx + 6, hy + 11, hx + 21, hy + 13, 0xFF15171D);
-        g.fill(hx + 4, hy - 5, hx + 6, hy - 1, 0xFFC8923E);
-        g.fill(hx + 10, hy + 3, hx + 13, hy + (alive ? 6 : 4), alive ? 0xFFFFD060 : 0xFF6A3A28);
-        // Kammern, dahinter blass die der nächsten Größe
-        if (stage < WorkMath.MAX_STAGE) {
-            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
-                if (WorkMath.open(stage + 1, c) && !WorkMath.open(stage, c)) {
-                    g.renderOutline(left + menu.slots.get(c).x - 2, top + menu.slots.get(c).y - 2, 20, 20, 0x30E39A6C);
+        for (int f = 0; f < WorkMath.FLOORS; f++) {
+            Slot corner = menu.slots.get(WorkMath.chamber(f, 0, 0));
+            int x = left + corner.x;
+            int y = top + corner.y;
+            boolean there = WorkMath.open(stage, f, f == 2 ? 1 : 0, 0);
+            g.drawString(font, Component.translatable("gui.lebendeswerk.floor." + f), x - 2, y - 2 * p - 14, there ? TEXT : 0xFF5C6068, false);
+            // Das Gesicht: in der Hütte sitzen die Augen unten, sonst im ersten Stock.
+            if (f == 0) {
+                g.fill(x + p, y + 20, x + p + 16, y + 22, 0xFFB23A44);
+                for (int i = 0; i < 4; i++) {
+                    g.fill(x + p + i * 4 + 1, y + 19, x + p + i * 4 + 3, y + 21, 0xFFF4F1E8);
+                }
+            }
+            if (f == (stage == 1 ? 0 : 1)) {
+                for (int i = 0; i < 2; i++) {
+                    int ex = x + 4 + i * 2 * p;
+                    g.fill(ex, y + 20, ex + 8, y + (alive ? 24 : 22), 0xFFE9EAEC);
+                    g.fill(ex + 3, y + 20, ex + 6, y + (alive ? 23 : 21), alive ? 0xFFF0A030 : 0xFF6A5030);
                 }
             }
         }
-        g.fill(x0, y0, x1, y1, 0xFF3C4252);
+        // Blass die Räume der nächsten Größe
+        if (stage < WorkMath.MAX_STAGE) {
+            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+                if (WorkMath.open(stage + 1, c) && !WorkMath.open(stage, c)) {
+                    g.renderOutline(left + menu.slots.get(c).x - 1, top + menu.slots.get(c).y - 1, 18, 18, 0x40FFFFFF);
+                }
+            }
+        }
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            if (WorkMath.open(stage, c)) {
+                int cx = left + menu.slots.get(c).x;
+                int cy = top + menu.slots.get(c).y;
+                g.fill(cx - 3, cy - 3, cx + 19, cy + 19, 0xFFE8E9EB);
+            }
+        }
         ItemStack carried = menu.getCarried();
         Organ held = OrganItem.organ(carried);
         for (int c = 0; c < WorkMath.CHAMBERS; c++) {
@@ -201,12 +197,12 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             int fill = Parts.mix(0x1A1518, 0x6A241C, (float) Math.min(1, pulse) * 0.8f);
             g.fill(cx - 2, cy - 2, cx + 18, cy + 18, 0xFF000000 | fill);
             if (held != null && organ(c).isEmpty()) {
-                // Beim Umbauen zeigt jede freie Kammer, wie gut das Organ dort sitzt.
+                // Beim Umbauen zeigt jeder freie Raum, wie gut das Organ dort sitzt.
                 double fit = held.works ? pulse * Math.max(0.1, 1 + Metabolism.influence(this::organ, stage, c, held) / 100.0) : 1;
                 g.fill(cx - 2, cy - 2, cx + 18, cy + 18, fit >= 1.15 ? 0x5060FF40 : fit >= 0.85 ? 0x30FFFFFF : 0x50FF3020);
             }
         }
-        links(g, left, top, stage, time);
+        links(g, left, top, stage);
         for (int c = 0; c < WorkMath.CHAMBERS; c++) {
             WorkState.Report report = report(c);
             if (report == null || organ(c).isEmpty()) {
@@ -219,17 +215,22 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
                 int a = (int) (110 + 90 * Mth.sin(time * 0.25f + c));
                 g.fill(cx - 1, cy + 16, cx + 17, cy + 18, a << 24 | color & 0xFFFFFF);
             } else if (report.status() != Status.PASSIVE) {
-                g.fill(cx + 13, cy - 2, cx + 18, cy + 3, 0xFF120B0A);
+                g.fill(cx + 13, cy - 2, cx + 18, cy + 3, 0xFF0C0D0F);
                 g.fill(cx + 14, cy - 1, cx + 17, cy + 2, color);
             }
         }
         if (WorkMath.open(stage, selected)) {
             int cx = left + menu.slots.get(selected).x - 2;
             int cy = top + menu.slots.get(selected).y - 2;
+            for (int n : WorkMath.neighbours(stage, selected)) {
+                if (n >= 0) {
+                    g.renderOutline(left + menu.slots.get(n).x - 2, top + menu.slots.get(n).y - 2, 20, 20, 0x90FFC95A);
+                }
+            }
             g.renderOutline(cx, cy, 20, 20, GOLD);
         }
         if (menu.state != WorkState.EMPTY && menu.state.reports().isEmpty()) {
-            g.drawString(font, Component.translatable("gui.lebendeswerk.no_heart"), left + BODY_X + 4, top + BODY_Y + 4, GOLD, false);
+            g.drawString(font, Component.translatable("gui.lebendeswerk.no_heart"), left + BODY_X + 100, top + BODY_Y + 80, GOLD, false);
         }
     }
 
@@ -243,14 +244,14 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     }
 
     /** Striche zwischen Nachbarn: golden, wenn ein Organ das andere braucht, grün oder rot für schneller und langsamer. */
-    private void links(GuiGraphics g, int left, int top, int stage, float time) {
+    private void links(GuiGraphics g, int left, int top, int stage) {
         for (int c = 0; c < WorkMath.CHAMBERS; c++) {
             Organ a = OrganItem.organ(organ(c));
             if (a == null) {
                 continue;
             }
             int[] next = WorkMath.neighbours(stage, c);
-            for (int i = 1; i < 4; i += 2) {
+            for (int i = 1; i < 6; i += 2) {
                 Organ b = next[i] < 0 ? null : OrganItem.organ(organ(next[i]));
                 if (b == null) {
                     continue;
@@ -261,14 +262,25 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
                 int cx = left + menu.slots.get(c).x;
                 int cy = top + menu.slots.get(c).y;
                 if (i == 1) {
-                    g.fill(cx + 16, cy + 6, cx + 21, cy + 10, 0xFF120B0A);
-                    g.fill(cx + 16, cy + 7, cx + 21, cy + 9, color);
+                    g.fill(cx + 16, cy + 6, cx + 20, cy + 10, 0xFF0C0D0F);
+                    g.fill(cx + 16, cy + 7, cx + 20, cy + 9, color);
+                } else if (i == 3) {
+                    g.fill(cx + 6, cy - 4, cx + 10, cy, 0xFF0C0D0F);
+                    g.fill(cx + 7, cy - 4, cx + 9, cy, color);
                 } else {
-                    g.fill(cx + 6, cy - 5, cx + 10, cy, 0xFF120B0A);
-                    g.fill(cx + 7, cy - 5, cx + 9, cy, color);
+                    // Nach oben und unten: ein Pfeil an beiden Enden
+                    arrow(g, cx - 2, cy - 2, true, color);
+                    arrow(g, left + menu.slots.get(next[i]).x - 2, top + menu.slots.get(next[i]).y + 14, false, color);
                 }
             }
         }
+    }
+
+    private static void arrow(GuiGraphics g, int x, int y, boolean up, int color) {
+        g.fill(x, y, x + 5, y + 4, 0xFF0C0D0F);
+        g.fill(x + 2, y + (up ? 0 : 3), x + 3, y + (up ? 1 : 4), color);
+        g.fill(x + 1, y + (up ? 1 : 2), x + 4, y + (up ? 2 : 3), color);
+        g.fill(x, y + (up ? 2 : 0), x + 5, y + (up ? 4 : 2), color);
     }
 
     /** Ob das Organ für einen seiner eingeschalteten Wege genau diesen Nachbarn nutzt. */
@@ -295,7 +307,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         for (int i = 0; i < STOCK_COLS * STOCK_ROWS; i++) {
             int x = left + STOCK_X + i % STOCK_COLS * 18;
             int y = top + STOCK_Y + i / STOCK_COLS * 18;
-            panel(g, x, y, 16, 16, 0xFF3A2620);
+            panel(g, x, y, 16, 16, 0xFF383B41);
             int at = i + scroll * STOCK_COLS;
             if (at >= things.size()) {
                 continue;
@@ -308,13 +320,13 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             float s = count.length() > 2 ? 0.6f : 1;
             g.pose().translate(x + 17, y + 17, 0);
             g.pose().scale(s, s, 1);
-            g.drawString(font, count, -font.width(count), -8, thing.spare() > 0 ? 0xFFFFFFFF : 0xFFD8B8A0);
+            g.drawString(font, count, -font.width(count), -8, thing.spare() > 0 ? 0xFFFFFFFF : 0xFFB4B8C0);
             g.pose().popPose();
         }
         if (things.size() > STOCK_COLS * STOCK_ROWS) {
             int max = (things.size() - 1) / STOCK_COLS - STOCK_ROWS + 1;
             int y = top + STOCK_Y + (max == 0 ? 0 : scroll * 24 / max);
-            g.fill(left + STOCK_X + STOCK_COLS * 18 - 1, y, left + STOCK_X + STOCK_COLS * 18 + 1, y + 10, 0xFFC8923E);
+            g.fill(left + STOCK_X + STOCK_COLS * 18 - 1, y, left + STOCK_X + STOCK_COLS * 18 + 1, y + 10, 0xFFE0702A);
         }
     }
 
@@ -324,7 +336,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         int y = top + STOCK_Y;
         int h = 34;
         WorkState state = menu.state;
-        panel(g, x, y, 8, h, 0xFF1C1413);
+        panel(g, x, y, 8, h, 0xFF1B1D21);
         int full = (int) Math.ceil(h * Math.min(1, state.energy() / (double) Math.max(1, state.energyCap())));
         g.fillGradient(x, y + h - full, x + 8, y + h, 0xFFFFE070, 0xFFE0702A);
         buttons.add(new Button(x, y, 8, h, List.of(Component.translatable("gui.lebendeswerk.energy", shorten(state.energy()), shorten(state.energyCap())),
@@ -333,7 +345,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         juices.sort(Comparator.comparing((Map.Entry<String, Integer> e) -> e.getKey().contains(":")).thenComparing(e -> -e.getValue()));
         for (int i = 0; i < 4; i++) {
             int tx = x + 11 + i * 11;
-            panel(g, tx, y, 8, h, 0xFF1C1413);
+            panel(g, tx, y, 8, h, 0xFF1B1D21);
             if (i >= juices.size()) {
                 continue;
             }
@@ -365,7 +377,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     }
 
     private void side(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
-        panel(g, x, y, SIDE_W, topPos + imageHeight - 8 - y, 0xFF231715);
+        panel(g, x, y, SIDE_W, topPos + imageHeight - 8 - y, 0xFF1F2125);
         ItemStack stack = organ(selected);
         Organ organ = OrganItem.organ(stack);
         if (organ == null) {
@@ -425,8 +437,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             if (over) {
                 g.fill(x - 1, y, x + SIDE_W - 7, y + 11, 0x30FFFFFF);
             }
-            g.fill(x, y + 1, x + 9, y + 10, 0xFF120B0A);
-            g.fill(x + 1, y + 2, x + 8, y + 9, on ? possible ? 0xFF6AB04A : 0xFFB0702A : 0xFF4A332B);
+            g.fill(x, y + 1, x + 9, y + 10, 0xFF0C0D0F);
+            g.fill(x + 1, y + 2, x + 8, y + 9, on ? possible ? 0xFF6AB04A : 0xFFB0702A : 0xFF43464D);
             if (on) {
                 g.fill(x + 3, y + 4, x + 6, y + 7, 0xFFFFFFFF);
             }
@@ -474,18 +486,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         y = text(g, Component.translatable("gui.lebendeswerk.stage", stage, Component.translatable("stage.lebendeswerk." + stage)), x, y, GOLD) + 4;
         y = text(g, Component.translatable("gui.lebendeswerk.empty_1"), x, y, TEXT) + 4;
         y = text(g, Component.translatable("gui.lebendeswerk.empty_2"), x, y, SOFT) + 6;
-        if (stage >= 3) {
-            boolean small = nest().small();
-            g.fill(x, y, x + 9, y + 9, 0xFF120B0A);
-            g.fill(x + 1, y + 1, x + 8, y + 8, small ? 0xFF6AB04A : 0xFF4A332B);
-            g.drawString(font, Component.translatable("gui.lebendeswerk.small"), x + 12, y + 1, TEXT, false);
-            buttons.add(new Button(x, y, SIDE_W - 8, 10, List.of(Component.translatable("gui.lebendeswerk.small.tip")), () -> press(Op.SMALL, 0, "")));
-        }
         if (stage >= WorkMath.MAX_STAGE) {
             text(g, Component.translatable("gui.lebendeswerk.grown"), x, topPos + BUTTON_Y + 6, GOOD);
             return;
         }
-        text(g, Component.translatable("gui.lebendeswerk.next", WorkMath.columns(stage + 1) * WorkMath.rows(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
+        text(g, Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
         button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), mouseX, mouseY, () -> press(Op.GROW, 0, ""));
     }
 
@@ -497,9 +502,9 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         }
         boolean enough = have >= price.getCount() || minecraft.player.hasInfiniteMaterials();
         boolean over = inside(mouseX, mouseY, x, y, w, 21);
-        g.fill(x, y, x + w, y + 21, 0xFF120B0A);
-        g.fill(x + 1, y + 1, x + w - 1, y + 20, enough ? over ? 0xFFC87850 : 0xFFA05636 : 0xFF4A332B);
-        g.fill(x + 1, y + 1, x + w - 1, y + 2, enough ? 0xFFE39A6C : 0xFF5E443A);
+        g.fill(x, y, x + w, y + 21, 0xFF0C0D0F);
+        g.fill(x + 1, y + 1, x + w - 1, y + 20, enough ? over ? 0xFF7C818B : 0xFF5C6069 : 0xFF43464D);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, enough ? 0xFFFFFFFF : 0xFF55585F);
         g.renderItem(price, x + w - 19, y + 2);
         g.renderItemDecorations(font, price, x + w - 19, y + 2);
         List<FormattedCharSequence> lines = font.split(label, w - 24);

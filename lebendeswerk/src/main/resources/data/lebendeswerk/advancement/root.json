@@ -10,7 +10,7 @@
       "translate": "advancement.lebendeswerk.root.text"
     },
     "frame": "task",
-    "background": "lebendeswerk:textures/part/skin.png"
+    "background": "lebendeswerk:textures/block/dark.png"
   },
   "criteria": {
     "done": {

@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
+import java.util.List;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 class WorkMathTest {
@@ -17,6 +19,7 @@ class WorkMathTest {
         }
         assertFalse(WorkMath.open(1, 3));
         assertFalse(WorkMath.open(4, -1));
+        assertEquals(List.of(6, 12, 18, 27), IntStream.rangeClosed(1, 4).mapToObj(WorkMath::rooms).toList());
     }
 
     @Test

@@ -15,29 +15,9 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.data.ModelData;
 
-/** Die Einzelteile des Körpers. Jedes ist ein Blockmodell unter {@code models/part}. */
+/** Alles, was am Haus lebt. Jedes Teil ist ein Blockmodell unter {@code models/part}. */
 final class Parts {
     private static final List<ModelResourceLocation> ALL = new ArrayList<>();
-    static final ModelResourceLocation RIB = part("rib");
-    static final ModelResourceLocation DECK = part("deck");
-    static final ModelResourceLocation BACK = part("back");
-    static final ModelResourceLocation SHELL = part("shell");
-    static final ModelResourceLocation FIN_GLOW = part("fin_glow");
-    static final ModelResourceLocation BELLY = part("belly");
-    static final ModelResourceLocation LEG = part("leg");
-    static final ModelResourceLocation LEG_BACK = part("leg_back");
-    static final ModelResourceLocation LEG_GLOW = part("leg_glow");
-    static final ModelResourceLocation NECK = part("neck");
-    static final ModelResourceLocation HEAD = part("head");
-    static final ModelResourceLocation EYES = part("eyes");
-    static final ModelResourceLocation PUPILS = part("pupils");
-    static final ModelResourceLocation LIDS = part("lids");
-    static final ModelResourceLocation JAW = part("jaw");
-    static final ModelResourceLocation TAIL = part("tail");
-    static final ModelResourceLocation PLUG = part("plug");
-    static final ModelResourceLocation BUD = part("bud");
-    static final ModelResourceLocation BUD_GLOW = part("bud_glow");
-    static final ModelResourceLocation STEM = part("stem");
     static final ModelResourceLocation UNIT = part("unit");
     static final ModelResourceLocation[] ORGAN = new ModelResourceLocation[Organ.values().length];
     static final ModelResourceLocation[] ORGAN_GLOW = new ModelResourceLocation[Organ.values().length];
@@ -63,6 +43,10 @@ final class Parts {
 
     static void draw(ModelResourceLocation part, PoseStack pose, MultiBufferSource buffers, int light) {
         draw(part, pose, buffers, light, 0xFFFFFF);
+    }
+
+    static void tinted(ModelResourceLocation part, PoseStack pose, MultiBufferSource buffers, int light, int color) {
+        draw(part, pose, buffers, light, color);
     }
 
     static void glow(ModelResourceLocation part, PoseStack pose, MultiBufferSource buffers, int color) {

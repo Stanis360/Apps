@@ -1,7 +1,7 @@
 package io.github.stanis360.lebendeswerk;
 
 import com.mojang.serialization.Codec;
-import io.github.stanis360.lebendeswerk.block.BodyBlock;
+import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.NestItem;
@@ -53,11 +53,19 @@ public final class Content {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<List<String>>> TOGGLED = COMPONENTS.registerComponentType("toggled",
             b -> b.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list())));
 
-    public static final DeferredBlock<NestBlock> NEST = BLOCKS.registerBlock("nest", NestBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
-            .strength(2, 1200).sound(SoundType.COPPER).noOcclusion().lightLevel(s -> 8).pushReaction(PushReaction.BLOCK));
-    public static final DeferredBlock<BodyBlock> BODY = BLOCKS.registerBlock("body", BodyBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
-            .strength(3, 1200).sound(SoundType.COPPER).noOcclusion().noLootTable().lightLevel(s -> 6).pushReaction(PushReaction.BLOCK)
-            .isValidSpawn((s, l, p, e) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+    public static final DeferredBlock<NestBlock> NEST = BLOCKS.registerBlock("nest", NestBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+            .strength(2, 3_600_000).sound(SoundType.DEEPSLATE_TILES).lightLevel(s -> 8).pushReaction(PushReaction.BLOCK));
+    public static final DeferredBlock<HousePart.Wall> WALL = BLOCKS.registerBlock("wall", HousePart.Wall::new, house(MapColor.SNOW).sound(SoundType.STONE)
+            .lightLevel(s -> s.getValue(HousePart.Wall.LOOK) == HousePart.Paint.LAMP ? 15 : 0));
+    public static final DeferredBlock<HousePart.Glass> GLASS = BLOCKS.registerBlock("glass", HousePart.Glass::new, house(MapColor.NONE).sound(SoundType.GLASS).noOcclusion()
+            .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+    public static final DeferredBlock<HousePart.Step> STEP = BLOCKS.registerBlock("step", HousePart.Step::new, house(MapColor.SNOW).sound(SoundType.STONE));
+    public static final DeferredBlock<HousePart.Room> ROOM = BLOCKS.registerBlock("room", HousePart.Room::new, house(MapColor.COLOR_RED).sound(SoundType.SLIME_BLOCK).noOcclusion().dynamicShape()
+            .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false));
+
+    private static BlockBehaviour.Properties house(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(-1, 3_600_000).noLootTable().pushReaction(PushReaction.BLOCK).isValidSpawn((s, l, p, e) -> false);
+    }
 
     public static final DeferredItem<NestItem> NEST_ITEM = ITEMS.registerItem("nest", p -> new NestItem(NEST.get(), p));
     public static final Map<Organ, DeferredItem<OrganItem>> ORGANS = new EnumMap<>(Organ.class);

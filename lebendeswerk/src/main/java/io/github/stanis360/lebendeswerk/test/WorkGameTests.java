@@ -2,11 +2,13 @@ package io.github.stanis360.lebendeswerk.test;
 
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.Lebendeswerk;
+import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Body;
 import io.github.stanis360.lebendeswerk.logic.Organ;
+import io.github.stanis360.lebendeswerk.logic.Plan;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
@@ -14,7 +16,11 @@ import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -27,6 +33,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -43,25 +50,33 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @GameTestHolder(Lebendeswerk.ID)
 @PrefixGameTestTemplate(false)
 public final class WorkGameTests {
-    /** Das Nest, das Werk wächst nach Süden. */
-    private static final BlockPos NEST = new BlockPos(7, 4, 3);
-    private static final BlockPos CHEST = NEST.below();
+    /** Der Grundstein, das Haus wächst nach Süden. Rechts vor der Tür ist dann Westen. */
+    private static final BlockPos NEST = new BlockPos(17, 2, 4);
 
     private WorkGameTests() {}
 
     private static NestBlockEntity nest(GameTestHelper helper) {
-        for (BlockPos pos : BlockPos.betweenClosed(1, 3, 1, 14, 3, 14)) {
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 32, 1, 28)) {
             helper.setBlock(pos, Blocks.STONE);
         }
-        helper.setBlock(CHEST, Blocks.CHEST);
         helper.setBlock(NEST, Content.NEST.get().defaultBlockState().setValue(NestBlock.FACING, Direction.SOUTH));
         NestBlockEntity nest = helper.getBlockEntity(NEST);
-        nest.cheat(1, false, 200_000);
+        nest.cheat(1, 200_000);
+        helper.getLevel().setBlockAndUpdate(chest(nest), Blocks.CHEST.defaultBlockState());
         return nest;
     }
 
+    /** Die Kiste hinten neben der Hintertür. */
+    private static BlockPos chest(NestBlockEntity nest) {
+        return nest.body().at(5, 0, nest.body().plan().back + 1);
+    }
+
+    private static BlockState state(GameTestHelper helper, BlockPos pos) {
+        return helper.getLevel().getBlockState(pos);
+    }
+
     private static int at(int column, int row) {
-        return WorkMath.chamber(column, row);
+        return WorkMath.chamber(0, row, column);
     }
 
     private static void put(NestBlockEntity nest, int column, int row, Organ organ, int level) {
@@ -88,8 +103,8 @@ public final class WorkGameTests {
     }
 
     private static int inChest(GameTestHelper helper, Item item) {
-        ChestBlockEntity chest = helper.getBlockEntity(CHEST);
-        return chest.countItem(item);
+        NestBlockEntity nest = helper.getBlockEntity(NEST);
+        return ((ChestBlockEntity) helper.getLevel().getBlockEntity(chest(nest))).countItem(item);
     }
 
     private static void equal(GameTestHelper helper, int wanted, int got, String what) {
@@ -101,7 +116,7 @@ public final class WorkGameTests {
         player.getInventory().clearContent();
         player.setGameMode(GameType.SURVIVAL);
         player.setShiftKeyDown(false);
-        Vec3 at = helper.absoluteVec(new Vec3(5.5, 4, 4.5));
+        Vec3 at = helper.absoluteVec(new Vec3(17.5, 2, 1.5));
         player.setPos(at.x, at.y, at.z);
         return player;
     }
@@ -119,110 +134,171 @@ public final class WorkGameTests {
 
     // ---------------------------------------------------------------- Körper
 
-    @GameTest(template = "empty")
-    public static void hatchesAndLeavesNothingBehind(GameTestHelper helper) {
+    @GameTest(template = "lot")
+    public static void everySizeStandsAndLeavesNothingBehind(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
-        List<BlockPos> blocks = nest.body().blocks();
-        equal(helper, 7, blocks.size(), "Körperblöcke der Larve");
-        helper.runAfterDelay(3, () -> {
-            blocks.forEach(pos -> helper.assertTrue(helper.getLevel().getBlockState(pos).is(Content.BODY), "Hier fehlt Körper: " + pos));
-            helper.setBlock(NEST, Blocks.AIR);
-            blocks.forEach(pos -> helper.assertTrue(helper.getLevel().getBlockState(pos).isAir(), "Hier blieb Körper stehen: " + pos));
-            helper.succeed();
-        });
+        helper.getLevel().removeBlock(chest(nest), false);
+        for (int stage = 1; stage <= WorkMath.MAX_STAGE; stage++) {
+            nest.cheat(stage, 0);
+            Body body = nest.body();
+            body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), "Hier fehlt Wand: " + spot));
+            body.plan().hollow.forEach(spot -> helper.assertTrue(state(helper, body.at(spot)).isAir(), "Hier ist nicht frei: " + spot));
+            int house = 0;
+            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 33, 23, 29)) {
+                house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
+            }
+            equal(helper, body.plan().pieces.size(), house, "Blöcke des Hauses, Größe " + stage);
+        }
+        helper.setBlock(NEST, Blocks.AIR);
+        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 33, 23, 29)) {
+            helper.assertBlockPresent(Blocks.AIR, pos);
+        }
+        helper.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void breakingTheBodyPacksEverything(GameTestHelper helper) {
+    @GameTest(template = "lot")
+    public static void theCornerstonePacksEverything(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
-        helper.setBlock(CHEST, Blocks.STONE);
         put(nest, 0, 0, Organ.HEART, 3);
         nest.metabolism.stock.add(new ItemStack(Items.DIAMOND), 5000, true);
-        nest.cheat(2, false, 1234);
+        helper.getLevel().removeBlock(chest(nest), false);
+        nest.cheat(2, 1234);
         helper.runAfterDelay(3, () -> {
-            BlockPos body = nest.body().at(1, 1, 0);
-            helper.getLevel().destroyBlock(body, true);
-            helper.assertBlockPresent(Blocks.AIR, NEST);
+            FakePlayer player = player(helper);
+            BlockPos wall = nest.body().at(0, 1, 0);
+            equal(helper, 0, (int) (1000 * state(helper, wall).getDestroyProgress(player, helper.getLevel(), wall)), "Abbau einer Wand");
+            helper.getLevel().destroyBlock(nest.getBlockPos(), true);
+            helper.assertTrue(state(helper, wall).isAir(), "Die Wand steht noch");
             List<ItemEntity> drops = helper.getEntities(net.minecraft.world.entity.EntityType.ITEM, NEST, 3);
             equal(helper, 1, drops.size(), "Gegenstände am Boden");
             ItemStack packed = drops.getFirst().getItem().copy();
             drops.getFirst().discard();
-            FakePlayer player = player(helper);
             player.setYRot(0);
             player.setItemInHand(InteractionHand.MAIN_HAND, packed);
-            BlockPos floor = helper.absolutePos(NEST.below().east(2));
-            player.gameMode.useItemOn(player, helper.getLevel(), packed, InteractionHand.MAIN_HAND, new BlockHitResult(floor.getCenter().add(0, 0.5, 0), Direction.UP, floor, false));
-            NestBlockEntity again = helper.getBlockEntity(NEST.east(2));
+            BlockPos floor = helper.absolutePos(NEST.below().south());
+            BlockHitResult hit = new BlockHitResult(floor.getCenter().add(0, 0.5, 0), Direction.UP, floor, false);
+            // Was im Weg steht, verhindert das Aufstellen. Gras verschwindet.
+            helper.setBlock(NEST.south(5).above(2), Blocks.STONE);
+            player.gameMode.useItemOn(player, helper.getLevel(), packed, InteractionHand.MAIN_HAND, hit);
+            helper.assertBlockPresent(Blocks.AIR, NEST.south());
+            helper.setBlock(NEST.south(5).above(2), Blocks.AIR);
+            helper.setBlock(NEST.south(4).above(0), Blocks.SHORT_GRASS);
+            player.gameMode.useItemOn(player, helper.getLevel(), packed, InteractionHand.MAIN_HAND, hit);
+            NestBlockEntity again = helper.getBlockEntity(NEST.south());
             equal(helper, 2, again.stage(), "Größe");
             equal(helper, 3, OrganItem.level(again.organs.getStackInSlot(at(0, 0))), "Stufe des Herzens");
             equal(helper, 5000, again.metabolism.stock.count(Items.DIAMOND), "Diamanten");
             equal(helper, 1234, (int) again.metabolism.energy, "Strom");
-            helper.succeed();
+            helper.runAfterDelay(3, () -> {
+                helper.assertTrue(HousePart.is(state(helper, again.body().at(0, 1, 0))), "Das Haus steht nicht");
+                helper.succeed();
+            });
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "lot")
     public static void growsOnlyWithRoomAndPayment(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         FakePlayer player = player(helper);
         WorkMenu menu = new WorkMenu(1, player.getInventory(), nest, -1);
         WorkAction grow = new WorkAction(1, Op.GROW, 0, "", ItemStack.EMPTY);
+        // Möbel in einem Raum, den es schon gibt
+        BlockPos table = nest.body().at(1, 1, 1);
+        helper.getLevel().setBlockAndUpdate(table, Blocks.CRAFTING_TABLE.defaultBlockState());
         nest.act(player, menu, grow);
         equal(helper, 1, nest.stage(), "Ohne Material");
         player.getInventory().add(new ItemStack(Content.LIVING.get(0).get(), 20));
         nest.metabolism.stock.add(new ItemStack(Content.LIVING.get(0).get()), 20, true);
-        BlockPos stone = new Body(nest.getBlockPos(), Direction.SOUTH, 2, false).at(3, 1, 0);
+        BlockPos stone = new Body(nest.getBlockPos(), Direction.SOUTH, 2).at(2, 8, 3);
         helper.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());
         nest.act(player, menu, grow);
-        equal(helper, 1, nest.stage(), "Mit Stein im Weg");
-        helper.assertTrue(helper.getLevel().getBlockState(stone).is(Blocks.STONE), "Der Stein bleibt stehen");
+        equal(helper, 1, nest.stage(), "Mit Stein im neuen Raum");
+        helper.assertTrue(state(helper, stone).is(Blocks.STONE), "Der Stein bleibt stehen");
         helper.getLevel().removeBlock(stone, false);
         nest.act(player, menu, grow);
         equal(helper, 2, nest.stage(), "Mit Platz und Material");
         equal(helper, 8, player.getInventory().countItem(Content.LIVING.get(0).get()) + nest.metabolism.stock.count(Content.LIVING.get(0).get()), "Rest");
+        helper.assertTrue(state(helper, table).is(Blocks.CRAFTING_TABLE), "Die Werkbank ist weg");
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void clickingAChamberInsertsTheOrgan(GameTestHelper helper) {
+    @GameTest(template = "lot")
+    public static void clickingAPlinthInsertsTheOrgan(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         helper.runAfterDelay(3, () -> {
             FakePlayer player = player(helper);
             ItemStack held = Content.ORGANS.get(Organ.STOMACH).toStack(3);
             player.setItemInHand(InteractionHand.MAIN_HAND, held);
-            BlockPos pos = nest.body().at(2, 2, 0);
-            Vec3 west = pos.getCenter().add(-0.5, 0.2, 0.1);
-            player.gameMode.useItemOn(player, helper.getLevel(), held, InteractionHand.MAIN_HAND, new BlockHitResult(west, Direction.WEST, pos, false));
-            helper.assertTrue(OrganItem.organ(nest.organs.getStackInSlot(at(2, 1))) == Organ.STOMACH, "Das Organ sitzt nicht in der angeklickten Kammer");
+            BlockPos pos = nest.body().at(12, 1, 8);
+            player.gameMode.useItemOn(player, helper.getLevel(), held, InteractionHand.MAIN_HAND, new BlockHitResult(pos.getCenter(), Direction.UP, pos, false));
+            helper.assertTrue(OrganItem.organ(nest.organs.getStackInSlot(at(2, 1))) == Organ.STOMACH, "Das Organ sitzt nicht im angeklickten Raum");
             equal(helper, 2, held.getCount(), "Übrige Organe");
-            equal(helper, Body.HEAD, nest.body().chamberAt(nest.body().at(3, 2, 0), nest.body().at(3, 2, 0).getCenter()), "Kopf");
+            equal(helper, Body.FACE, nest.body().chamberAt(nest.body().at(3, 3, 0)), "Auge");
+            equal(helper, Body.NONE, nest.body().chamberAt(nest.body().at(0, 2, 5)), "Seitenwand");
+        });
+        helper.runAfterDelay(6, () -> {
+            helper.assertTrue(state(helper, nest.body().at(12, 2, 8)).getValue(HousePart.Room.FILLED), "Das Organ hat keinen Körper");
             helper.succeed();
         });
     }
 
-    @GameTest(template = "empty")
-    public static void chambersMatchBlocksInAllDirections(GameTestHelper helper) {
-        for (Direction facing : Direction.Plane.HORIZONTAL) {
-            for (int stage = 1; stage <= WorkMath.MAX_STAGE; stage++) {
-                Body body = new Body(helper.absolutePos(NEST), facing, stage, false);
-                int s = body.scale();
-                for (int f = 0; f < body.columns() * s; f++) {
-                    for (int u = 0; u < body.rows() * s; u++) {
-                        BlockPos pos = body.at(f, s + u, 0);
-                        for (Direction side : Direction.values()) {
-                            Vec3 hit = pos.getCenter().relative(side, 0.5);
-                            equal(helper, at(f / s, u / s), body.chamberAt(pos, hit), facing + " Größe " + stage + " Block " + f + "/" + u + " von " + side);
+    /** Läuft Wege durch das Haus ab, wie ein Spieler sie geht: zwei hoch, eine Stufe hinauf ist erlaubt. */
+    @GameTest(template = "lot")
+    public static void everyRoomCanBeReachedOnFoot(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        helper.getLevel().removeBlock(chest(nest), false);
+        for (int stage = 1; stage <= WorkMath.MAX_STAGE; stage++) {
+            nest.cheat(stage, 0);
+            Body body = nest.body();
+            Set<BlockPos> seen = new HashSet<>();
+            Deque<BlockPos> open = new ArrayDeque<>(List.of(body.at(8, 0, -2)));
+            while (!open.isEmpty()) {
+                BlockPos pos = open.poll();
+                if (!seen.add(pos)) {
+                    continue;
+                }
+                for (Direction side : Direction.Plane.HORIZONTAL) {
+                    for (int up = -1; up <= 1; up++) {
+                        BlockPos next = pos.relative(side).above(up);
+                        BlockPos headroom = up > 0 ? pos.above(2) : next.above(2);
+                        if (body.bounds().inflate(1).contains(next.getCenter()) && passable(helper, next) && passable(helper, next.above()) && (up == 0 || passable(helper, headroom))
+                                && !passable(helper, next.below()) && (up <= 0 || state(helper, next.below()).is(Content.STEP))) {
+                            open.add(next);
                         }
                     }
                 }
             }
+            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+                if (WorkMath.open(stage, c)) {
+                    BlockPos corner = body.at(WorkMath.column(c) * 5 + 1, WorkMath.floor(c) * 5 + 1, WorkMath.row(c) * 5 + 1);
+                    helper.assertTrue(seen.contains(corner), "Größe " + stage + ": Raum " + c + " ist nicht erreichbar");
+                }
+            }
+            helper.assertTrue(seen.contains(body.at(8, 1, body.plan().back)), "Hintertür, Größe " + stage);
+            helper.assertTrue(stage < 3 || seen.contains(body.at(18, 6, 8)), "Terrasse, Größe " + stage);
+        }
+        helper.succeed();
+    }
+
+    private static boolean passable(GameTestHelper helper, BlockPos pos) {
+        return state(helper, pos).getCollisionShape(helper.getLevel(), pos).isEmpty();
+    }
+
+    @GameTest(template = "lot")
+    public static void spotsMatchBlocksInAllDirections(GameTestHelper helper) {
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            Body body = new Body(helper.absolutePos(NEST), facing, 4);
+            for (Plan.Spot spot : body.plan().pieces.keySet()) {
+                helper.assertTrue(body.spot(body.at(spot)).equals(spot), facing + ": " + spot);
+            }
+            helper.assertTrue(body.at(Plan.STONE).equals(body.nest()), "Grundstein");
         }
         helper.succeed();
     }
 
     // ---------------------------------------------------------------- Erz
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "lot", timeoutTicks = 400)
     public static void stomachAloneMakesThreeFromTwo(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 1, 0, Organ.HEART, 1);
@@ -232,7 +308,7 @@ public final class WorkGameTests {
         helper.succeedWhen(() -> equal(helper, 15, inChest(helper, Items.IRON_INGOT), "Barren in der Kiste"));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 400)
+    @GameTest(template = "lot", timeoutTicks = 400)
     public static void kidneyNextDoorDoubles(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 1, 0, Organ.HEART, 1);
@@ -244,7 +320,7 @@ public final class WorkGameTests {
         helper.succeedWhen(() -> equal(helper, 16, inChest(helper, dust), "Goldstaub"));
     }
 
-    @GameTest(template = "empty", timeoutTicks = 900)
+    @GameTest(template = "lot", timeoutTicks = 900)
     public static void wholeChainTriples(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 1, 0, Organ.HEART, 1);
@@ -270,7 +346,7 @@ public final class WorkGameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "lot")
     public static void oreNeverGivesBackMoreThanEight(GameTestHelper helper) {
         // Acht Staub werden in manchen Maschinen wieder zu einem Erzblock. Darüber gäbe es unendlich viel.
         for (Ways.Program program : Ways.of(helper.getLevel()).programs(Organ.STOMACH)) {
@@ -287,7 +363,7 @@ public final class WorkGameTests {
 
     // ---------------------------------------------------------------- Mischen
 
-    @GameTest(template = "empty", timeoutTicks = 600)
+    @GameTest(template = "lot", timeoutTicks = 600)
     public static void liverOnlyMixesWhatIsSwitchedOn(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 1, 0, Organ.HEART, 1);
@@ -310,7 +386,7 @@ public final class WorkGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 600)
+    @GameTest(template = "lot", timeoutTicks = 600)
     public static void livingDiamondNeedsPureGoldPulp(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 1, 0, Organ.HEART, 1);
@@ -333,28 +409,29 @@ public final class WorkGameTests {
 
     // ---------------------------------------------------------------- Körperfunktionen
 
-    @GameTest(template = "empty", timeoutTicks = 200)
+    @GameTest(template = "lot", timeoutTicks = 200)
     public static void eatsFromChestAndFloorAndDrinks(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 1, 0, Organ.HEART, 1);
         put(nest, 0, 0, Organ.STOMACH, 1);
-        BlockPos front = NEST.south(4).above(2);
-        helper.setBlock(front, Blocks.CHEST);
-        ((ChestBlockEntity) helper.getBlockEntity(front)).setItem(5, new ItemStack(Items.RAW_IRON, 6));
-        ((ChestBlockEntity) helper.getBlockEntity(front)).setItem(6, new ItemStack(Items.DIRT, 6));
-        helper.setBlock(front.below(), Blocks.WATER);
-        helper.runAfterDelay(4, () -> helper.spawnItem(Items.RAW_COPPER, Vec3.atCenterOf(front.above()).add(0, 0, 0)).getItem().setCount(2));
+        BlockPos front = nest.body().at(11, 0, -1);
+        helper.getLevel().setBlockAndUpdate(front, Blocks.CHEST.defaultBlockState());
+        ChestBlockEntity food = (ChestBlockEntity) helper.getLevel().getBlockEntity(front);
+        food.setItem(5, new ItemStack(Items.RAW_IRON, 6));
+        food.setItem(6, new ItemStack(Items.DIRT, 6));
+        helper.getLevel().setBlockAndUpdate(nest.body().at(4, 0, -1), Blocks.WATER.defaultBlockState());
+        helper.runAfterDelay(4, () -> helper.spawnItem(Items.RAW_COPPER, Vec3.atCenterOf(NEST.above())).getItem().setCount(2));
         Item iron = dust(helper, "iron");
         Item copper = dust(helper, "copper");
         helper.succeedWhen(() -> {
             equal(helper, 9, inChest(helper, iron), "Eisenstaub");
             equal(helper, 3, inChest(helper, copper), "Kupferstaub");
-            equal(helper, 6, ((ChestBlockEntity) helper.getBlockEntity(front)).countItem(Items.DIRT), "Erde bleibt liegen");
+            equal(helper, 6, food.countItem(Items.DIRT), "Erde bleibt liegen");
             helper.assertTrue(nest.metabolism.juice("water") > 0, "Kein Wasser getrunken");
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 100)
+    @GameTest(template = "lot", timeoutTicks = 100)
     public static void reportsWhatIsWrong(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 0, 0, Organ.STOMACH, 1);
@@ -379,10 +456,10 @@ public final class WorkGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 300)
+    @GameTest(template = "lot", timeoutTicks = 300)
     public static void highLevelsAndNeighboursAreFast(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
-        nest.cheat(2, false, 0);
+        nest.cheat(3, 0);
         put(nest, 1, 1, Organ.HEART, 1);
         put(nest, 0, 1, Organ.STOMACH, 4);
         put(nest, 0, 2, Organ.NERVE, 1);
@@ -403,10 +480,10 @@ public final class WorkGameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "lot")
     public static void pipesOnlyTakeWhatIsFinished(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
-        helper.setBlock(CHEST, Blocks.STONE);
+        helper.getLevel().removeBlock(chest(nest), false);
         put(nest, 1, 0, Organ.HEART, 1);
         put(nest, 0, 0, Organ.STOMACH, 1);
         nest.metabolism.energy = 0;
@@ -429,7 +506,7 @@ public final class WorkGameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "lot")
     public static void upgradesCostLivingMetal(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 0, 0, Organ.HEART, 1);
@@ -449,7 +526,7 @@ public final class WorkGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "lot")
     public static void survivesSavingAndLoading(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         put(nest, 0, 0, Organ.LIVER, 2);
