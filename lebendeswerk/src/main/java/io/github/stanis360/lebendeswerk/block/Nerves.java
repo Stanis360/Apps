@@ -19,4 +19,7 @@ public interface Nerves {
     void touch();
 
     void close();
+
+    /** Ob ein ME-Netz mit Strom angeschlossen ist. */
+    boolean linked();
 }

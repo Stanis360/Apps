@@ -6,6 +6,7 @@ import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.IdentityHashMap;
@@ -62,6 +63,11 @@ public final class Metabolism {
     public long energy;
     /** Verbrauch, über die letzte Sekunde gemittelt, in FE pro Tick. */
     public double usage;
+
+    public final Orders orders = new Orders();
+    /** Was von außen bestellt werden kann. Die Zahl ändert sich mit jedem Umbau. */
+    public List<Recipe> offers = List.of();
+    public int offered;
 
     private Cell[] cells = new Cell[WorkMath.CHAMBERS];
     private final Map<Item, Boolean> accepted = new IdentityHashMap<>();
@@ -128,7 +134,7 @@ public final class Metabolism {
     }
 
     /** Nach jedem Umbau, Wachsen, Umschalten und Neuladen der Rezepte. */
-    public void rebuild(Level level, IntFunction<ItemStack> organs, int stage) {
+    public void rebuild(Level level, IntFunction<ItemStack> organs, int stage, Orders.Mode mode) {
         Ways ways = Ways.of(level);
         Cell[] old = cells;
         cells = new Cell[WorkMath.CHAMBERS];
@@ -175,6 +181,78 @@ public final class Metabolism {
                 });
             }
         }
+        orders.resolve(ways);
+        offers = offers(ways, mode);
+        offered++;
+        stock.version++;
+    }
+
+    /** Alle Aufträge, für die jedes nötige Organ da ist. Gibt es mehrere Wege zum selben Ziel, zählt der beste, der bis zum Ende führt. */
+    private List<Recipe> offers(Ways ways, Orders.Mode mode) {
+        Map<String, List<Way>> starts = new LinkedHashMap<>();
+        Map<String, Way> byJuice = new LinkedHashMap<>();
+        if (mode == Orders.Mode.OFF) {
+            return List.of();
+        }
+        for (Cell cell : cells) {
+            if (cell == null || !cell.organ.works || cell.pulse <= 0) {
+                continue;
+            }
+            for (Ways.Program program : ways.programs(cell.organ)) {
+                boolean main = cell.organ == Organ.LIVER || cell.organ == Organ.ARMS || cell.organ == Organ.MARROW || program.id.equals(Ways.ORE) || program.id.equals(Ways.INGOTS);
+                for (Way way : program.ways) {
+                    if (!way.allowed(cell.neighbours)) {
+                        continue;
+                    }
+                    if (way.items().isEmpty()) {
+                        byJuice.merge(way.mainJuice(), way, Metabolism::better);
+                    } else if (main || mode == Orders.Mode.ALL) {
+                        String goal = program.id.equals(Ways.ORE) ? way.id().substring(0, way.id().lastIndexOf('/')) : way.id();
+                        List<Way> rivals = starts.computeIfAbsent(goal, k -> new ArrayList<>());
+                        if (!rivals.contains(way)) {
+                            rivals.add(way);
+                        }
+                    }
+                }
+            }
+        }
+        List<Recipe> out = new ArrayList<>();
+        for (List<Way> rivals : starts.values()) {
+            rivals.sort(Comparator.comparingInt((Way w) -> -w.rank()));
+            for (Way start : rivals) {
+                Recipe recipe = Recipe.of(chain(start, byJuice));
+                if (recipe != null) {
+                    out.add(recipe);
+                    break;
+                }
+            }
+        }
+        return List.copyOf(out);
+    }
+
+    /** Folgt dem Saft, bis ein Organ einen Gegenstand daraus macht. */
+    private static List<Way> chain(Way start, Map<String, Way> byJuice) {
+        List<Way> chain = new ArrayList<>(List.of(start));
+        while (chain.getLast().makes().isEmpty() && chain.size() < 5) {
+            Way next = null;
+            for (String juice : chain.getLast().juices().keySet()) {
+                next = next == null ? byJuice.get(juice) : next;
+            }
+            if (next == null) {
+                break;
+            }
+            chain.add(next);
+        }
+        return chain;
+    }
+
+    private static Way better(Way a, Way b) {
+        return b.rank() > a.rank() ? b : a;
+    }
+
+    /** Nimmt eine Portion an. Ihre Zutaten sind schon bezahlt. */
+    public void order(Recipe recipe) {
+        orders.add(recipe);
         stock.version++;
     }
 
@@ -269,6 +347,33 @@ public final class Metabolism {
     private boolean run(Cell cell) {
         cell.status = cell.programs.isEmpty() ? Status.OFF : Status.IDLE;
         cell.missing = null;
+        for (int i = 0; i < orders.list.size(); i++) {
+            Orders.Order order = orders.list.get(i);
+            if (order.recipe == null) {
+                continue;
+            }
+            // Der letzte Schritt zuerst, damit Angefangenes fertig wird.
+            for (int step = order.done.length - 1; step >= 0; step--) {
+                Way way = order.recipe.ways().get(step);
+                if (way.organ() != cell.organ || !way.allowed(cell.neighbours)) {
+                    continue;
+                }
+                int possible = possible(cell, way, order, step);
+                if (possible <= 0) {
+                    continue;
+                }
+                cell.status = Status.WORKING;
+                cell.missing = null;
+                int n = (int) Math.min(possible, cell.charge / way.work() + 1e-6);
+                if (n == 0) {
+                    cell.wanted = way.work();
+                    cell.busy = Math.max(cell.busy, 5);
+                    return false;
+                }
+                finish(cell, way, n, order, step);
+                return true;
+            }
+        }
         List<Way> tasks = new ArrayList<>();
         for (Ways.Program program : cell.programs) {
             if (!program.byItem.isEmpty()) {
@@ -314,6 +419,59 @@ public final class Metabolism {
         if (status.ordinal() > cell.status.ordinal()) {
             cell.status = status;
             cell.missing = missing;
+        }
+    }
+
+    /** Ein Schritt eines Auftrags: Zutaten und der Saft vom Schritt davor sind da, alles andere kommt aus dem Haus. */
+    private int possible(Cell cell, Way way, Orders.Order order, int step) {
+        long n = order.ready(step);
+        if (n <= 0) {
+            return 0;
+        }
+        for (Map.Entry<String, Integer> drink : way.drinks().entrySet()) {
+            if (!drink.getKey().equals(order.recipe.handed(step))) {
+                int here = juice(drink.getKey()) / drink.getValue();
+                if (here == 0) {
+                    blocked(cell, Status.MISSING, Juices.name(drink.getKey()));
+                    return 0;
+                }
+                n = Math.min(n, here);
+            }
+        }
+        double cost = cost(way);
+        if (cost > 0) {
+            n = (long) Math.min(n, energy / cost);
+            if (n == 0) {
+                blocked(cell, Status.ENERGY, null);
+            }
+        }
+        return (int) Math.min(n, 1 << 18);
+    }
+
+    private void finish(Cell cell, Way way, int n, Orders.Order order, int step) {
+        cell.charge -= n * way.work();
+        energy = Math.max(0, energy - (long) Math.ceil(cost(way) * n));
+        way.drinks().forEach((juice, amount) -> {
+            if (!juice.equals(order.recipe.handed(step))) {
+                juices.computeIfPresent(juice, (k, v) -> v - amount * n <= 0 ? null : v - amount * n);
+            }
+        });
+        String handed = step + 1 < order.done.length ? order.recipe.handed(step + 1) : null;
+        way.juices().forEach((juice, amount) -> {
+            if (!juice.equals(handed)) {
+                vented |= pour(juice, amount * n, false) < amount * n;
+            }
+        });
+        for (ItemStack made : way.makes()) {
+            orders.out.add(made, made.getCount() * n, true);
+        }
+        order.done[step] += n;
+        if (order.finished()) {
+            orders.list.remove(order);
+        }
+        stock.version++;
+        if (listener != null) {
+            listener.accept(way);
         }
     }
 

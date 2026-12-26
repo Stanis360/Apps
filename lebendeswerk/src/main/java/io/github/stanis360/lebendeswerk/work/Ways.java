@@ -68,6 +68,7 @@ public final class Ways {
     private static final Map<RecipeManager, Ways> CACHE = new java.util.WeakHashMap<>();
 
     private final Map<Organ, Map<String, Program>> programs = new EnumMap<>(Organ.class);
+    private final Map<String, Way> byId = new HashMap<>();
 
     private Ways(RecipeManager recipes, Level level) {
         List<Way> all = new ArrayList<>();
@@ -103,6 +104,7 @@ public final class Ways {
             programs.get(way.organ()).computeIfAbsent(way.program(), id -> new Program(id, way.auto()));
         }
         for (Way way : all) {
+            byId.put(way.id(), way);
             Program program = programs.get(way.organ()).get(way.program());
             program.ways.add(way);
             if (way.items().isEmpty()) {
@@ -131,6 +133,11 @@ public final class Ways {
     /** Nach dem Laden von Rezepten oder Tags. */
     public static synchronized void clear() {
         CACHE.clear();
+    }
+
+    @Nullable
+    public Way byId(String id) {
+        return byId.get(id);
     }
 
     public Collection<Program> programs(Organ organ) {

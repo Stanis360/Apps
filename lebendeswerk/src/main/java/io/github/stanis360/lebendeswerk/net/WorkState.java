@@ -17,10 +17,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
-/** Was das offene Menü anzeigt und sich ständig ändert. */
+/** Was das offene Menü anzeigt und sich ständig ändert. {@code orders} sind offene Aufträge aus AE2, -1 ohne AE2 und -2 ohne Verbindung. */
 public record WorkState(int containerId, long energy, long energyCap, double usage, int itemCap, int juiceCap, List<Thing> stock, Map<String, Integer> juices,
-        List<Report> reports) implements CustomPacketPayload {
-    public static final WorkState EMPTY = new WorkState(0, 0, 1, 0, 1, 1, List.of(), Map.of(), List.of());
+        List<Report> reports, int jobs, long orders) implements CustomPacketPayload {
+    public static final WorkState EMPTY = new WorkState(0, 0, 1, 0, 1, 1, List.of(), Map.of(), List.of(), 1, -1);
 
     public record Thing(ItemStack item, int count, int spare) {
         static final StreamCodec<RegistryFriendlyByteBuf, Thing> CODEC = StreamCodec.composite(ItemStack.STREAM_CODEC, Thing::item, ByteBufCodecs.VAR_INT, Thing::count,
@@ -48,8 +48,10 @@ public record WorkState(int containerId, long energy, long energyCap, double usa
         THINGS.encode(buf, s.stock);
         JUICES.encode(buf, s.juices);
         REPORTS.encode(buf, s.reports);
+        buf.writeVarInt(s.jobs);
+        buf.writeVarLong(s.orders);
     }, buf -> new WorkState(buf.readVarInt(), buf.readVarLong(), buf.readVarLong(), buf.readDouble(), buf.readVarInt(), buf.readVarInt(), THINGS.decode(buf), JUICES.decode(buf),
-            REPORTS.decode(buf)));
+            REPORTS.decode(buf), buf.readVarInt(), buf.readVarLong()));
 
     @Override
     public Type<WorkState> type() {

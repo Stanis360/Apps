@@ -1,11 +1,20 @@
 package io.github.stanis360.lebendeswerk.me;
 
+import appeng.api.config.Actionable;
+import appeng.api.crafting.IPatternDetails;
+import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.GridHelper;
 import appeng.api.networking.IGridConnection;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridNodeListener;
 import appeng.api.networking.IManagedGridNode;
+import appeng.api.networking.crafting.ICraftingProvider;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
+import appeng.api.storage.MEStorage;
 import appeng.blockentity.networking.ControllerBlockEntity;
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
@@ -16,16 +25,23 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import io.github.stanis360.lebendeswerk.work.Metabolism;
+import io.github.stanis360.lebendeswerk.work.Recipe;
+import io.github.stanis360.lebendeswerk.work.Stock;
+import io.github.stanis360.lebendeswerk.work.Way;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Das ME-Netz in den Wänden. Jedes Regalfeld hat einen eigenen Knoten, der alle Maschinen darin verbindet. Ein weiterer Knoten nimmt, was außen
- * am Flügel anliegt. Findet sich im Netz ein Controller, bekommt jedes Feld eine eigene dichte Leitung dorthin, also 32 Kanäle.
+ * Das ME-Netz in den Wänden. Ein Knoten nimmt, was außen am Haus anliegt, und bietet dem Netz an, was die Organe herstellen können. Im Rechenzentrum hat jedes Regalfeld
+ * einen eigenen Knoten, der alle Maschinen darin verbindet. Findet sich im Netz ein Controller, bekommt jedes Feld eine eigene dichte Leitung dorthin, also 32 Kanäle.
  *
  * <p>Alle Verbindungen baut diese Klasse selbst. Würden die Wände sich den Maschinen als Nachbar anbieten, bauten beide Seiten dieselbe Verbindung
  * und AE2 bräche mit einem Fehler ab.
@@ -45,6 +61,7 @@ public final class MeNerves implements Nerves {
     @Nullable
     private Body wired;
     private int soon;
+    private final Jobs jobs = new Jobs();
 
     public MeNerves(NestBlockEntity nest) {
         this.nest = nest;
@@ -58,9 +75,8 @@ public final class MeNerves implements Nerves {
     @Override
     public void tick() {
         Body body = nest.body();
-        if (body.plan().bays.isEmpty()) {
+        if (hub != null && bays.size() != body.plan().bays.size()) {
             close();
-            return;
         }
         if (hub == null) {
             open(body);
@@ -74,19 +90,28 @@ public final class MeNerves implements Nerves {
         if (soon > 0 && (--soon == SOON - 2 || soon == 0) || (nest.getLevel().getGameTime() + nest.getBlockPos().hashCode()) % LOOK_AGAIN == 0) {
             connect(body);
         }
+        jobs.tick();
+    }
+
+    @Override
+    public boolean linked() {
+        return hub != null && hub.isPowered() && hub.getNode().getGrid().size() > bays.size() + 1;
     }
 
     private void open(Body body) {
-        hub = node();
+        hub = node(true);
         for (int i = 0; i < body.plan().bays.size(); i++) {
-            IManagedGridNode bay = node();
+            IManagedGridNode bay = node(false);
             GridHelper.createConnection(hub.getNode(), bay.getNode());
             bays.add(bay);
         }
     }
 
-    private IManagedGridNode node() {
+    private IManagedGridNode node(boolean crafts) {
         IManagedGridNode node = GridHelper.createManagedNode(nest, LISTENER).setInWorldNode(false).setFlags(GridFlags.DENSE_CAPACITY).setVisualRepresentation(Content.NEST.get());
+        if (crafts) {
+            node.addService(ICraftingProvider.class, jobs);
+        }
         node.create(nest.getLevel(), nest.getBlockPos());
         return node;
     }
@@ -101,20 +126,21 @@ public final class MeNerves implements Nerves {
         bays.clear();
         hub.destroy();
         hub = null;
+        jobs.known = -1;
         wired = null;
     }
 
-    /** Alle Plätze, die außen an einer Wand des Flügels liegen. */
+    /** Alle Plätze, die außen an einer Wand liegen. */
     private void outside(Body body) {
-        for (int y = 0; y <= Plan.WING_HEIGHT + 1; y++) {
-            for (int x = Plan.WING_LEFT + 2; x <= Plan.WING_RIGHT; x++) {
-                outside.add(body.at(x, y, -1));
-                outside.add(body.at(x, y, Plan.WING_BACK + 1));
-            }
-            for (int d = 0; d <= Plan.WING_BACK; d++) {
-                outside.add(body.at(Plan.WING_RIGHT + 1, y, d));
-                if (d > body.plan().back + 1) {
-                    outside.add(body.at(Plan.WING_LEFT - 1, y, d));
+        Plan plan = body.plan();
+        Set<BlockPos> seen = new HashSet<>();
+        for (Plan.Spot spot : plan.pieces.keySet()) {
+            BlockPos pos = body.at(spot);
+            for (Direction side : Direction.values()) {
+                BlockPos next = pos.relative(side);
+                Plan.Spot there = body.spot(next);
+                if (!plan.pieces.containsKey(there) && !plan.hollow.contains(there) && seen.add(next)) {
+                    outside.add(next);
                 }
             }
         }
@@ -202,5 +228,90 @@ public final class MeNerves implements Nerves {
             }
         }
         return null;
+    }
+
+    /** Was das Haus dem Netz anbietet, und die Aufträge, die zurückkommen. */
+    private final class Jobs implements ICraftingProvider {
+        /** So viele Zutaten kann ein Rezept zur Auswahl haben, bevor der Rest wegfällt. */
+        private static final int CHOICES = 64;
+        /** Der Stand von {@link Metabolism#offered}, zu dem die Muster gehören. */
+        private int known = -1;
+        private final Map<AEItemKey, Recipe> recipes = new LinkedHashMap<>();
+        private List<IPatternDetails> patterns = List.of();
+
+        void tick() {
+            Metabolism metabolism = nest.metabolism;
+            if (known != metabolism.offered) {
+                known = metabolism.offered;
+                learn(metabolism.offers);
+                ICraftingProvider.requestUpdate(hub);
+            }
+            if (!metabolism.orders.out.entries.isEmpty() && linked()) {
+                MEStorage storage = hub.getGrid().getStorageService().getInventory();
+                for (Stock.Entry entry : List.copyOf(metabolism.orders.out.entries)) {
+                    long moved = storage.insert(AEItemKey.of(entry.item), entry.count, Actionable.MODULATE, IActionSource.empty());
+                    if (moved > 0) {
+                        metabolism.orders.out.take(entry, (int) moved);
+                        nest.setChanged();
+                    }
+                }
+            }
+        }
+
+        private void learn(List<Recipe> offers) {
+            recipes.clear();
+            List<IPatternDetails> found = new ArrayList<>();
+            for (Recipe recipe : offers) {
+                List<Way.Need> needs = recipe.ways().getFirst().items();
+                List<GenericStack> out = new ArrayList<>();
+                for (ItemStack made : recipe.ways().getLast().makes()) {
+                    out.add(new GenericStack(AEItemKey.of(made), (long) made.getCount() * recipe.times()[recipe.times().length - 1]));
+                }
+                List<GenericStack> plain = new ArrayList<>();
+                for (Way.Need need : needs) {
+                    ItemStack[] items = need.ingredient().getItems();
+                    if (items.length > 0) {
+                        plain.add(new GenericStack(AEItemKey.of(items[0]), (long) need.count() * recipe.times()[0]));
+                    }
+                }
+                if (plain.size() < needs.size()) {
+                    continue;
+                }
+                // Ein Muster nennt genau einen Gegenstand je Zutat. Darum gibt es für jede Möglichkeit ein eigenes.
+                for (int i = 0; i < needs.size(); i++) {
+                    ItemStack[] items = needs.get(i).ingredient().getItems();
+                    for (int c = i == 0 ? 0 : 1; c < Math.min(CHOICES, items.length); c++) {
+                        List<GenericStack> in = new ArrayList<>(plain);
+                        in.set(i, new GenericStack(AEItemKey.of(items[c]), plain.get(i).amount()));
+                        IPatternDetails pattern = PatternDetailsHelper.decodePattern(PatternDetailsHelper.encodeProcessingPattern(in, out), nest.getLevel());
+                        if (pattern != null && recipes.putIfAbsent(pattern.getDefinition(), recipe) == null) {
+                            found.add(pattern);
+                        }
+                    }
+                }
+            }
+            patterns = List.copyOf(found);
+        }
+
+        @Override
+        public List<IPatternDetails> getAvailablePatterns() {
+            return patterns;
+        }
+
+        @Override
+        public boolean pushPattern(IPatternDetails pattern, KeyCounter[] inputs) {
+            Recipe recipe = recipes.get(pattern.getDefinition());
+            if (recipe == null || isBusy()) {
+                return false;
+            }
+            nest.metabolism.order(recipe);
+            nest.setChanged();
+            return true;
+        }
+
+        @Override
+        public boolean isBusy() {
+            return nest.metabolism.orders.busy();
+        }
     }
 }

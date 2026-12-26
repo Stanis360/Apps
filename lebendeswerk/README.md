@@ -198,11 +198,32 @@ Die letzte Größe baut rechts einen Flügel an. Hinein geht es von vorn, durch 
 | 3 Stirnseiten mit je 9 Fächern | Terminals |
 | 2 Nischen mit 7 × 7 × 7 Blöcken | Quantencomputer (Advanced AE) und Montagematrix (Extended AE) in voller Größe |
 
-**Das ME-Netz läuft unsichtbar in den Wänden.** Leg ein ME-Kabel oder den Controller **außen an eine Wand des Flügels**. Mehr ist nicht nötig: Was in einem Fach oder einer Nische steht, hängt nach spätestens fünf Sekunden im Netz. Jedes Feld bekommt eine eigene Leitung zum Controller mit 32 Kanälen. Ohne Controller gilt wie immer die Grenze von 8 Geräten. Der Controller darf auch selbst in einem Fach stehen.
+**Das ME-Netz läuft unsichtbar in den Wänden.** Leg ein ME-Kabel oder den Controller **außen an eine Wand des Hauses**. Mehr ist nicht nötig: Was in einem Fach oder einer Nische steht, hängt nach spätestens fünf Sekunden im Netz. Jedes Feld bekommt eine eigene Leitung zum Controller mit 32 Kanälen. Ohne Controller gilt wie immer die Grenze von 8 Geräten. Der Controller darf auch selbst in einem Fach stehen.
 
 Ein Terminal braucht ein Stück Kabel hinter sich: erst Kabel ins Fach, dann das Terminal vorn darauf. Mit einer Kabelfassade sieht man vom Kabel nichts mehr. Kleine Nebennetze bau besser im Gang oder in einem freien Raum auf, denn in den Fächern gehört alles zum großen Netz.
 
 Baust du den Grundstein ab, bleiben deine Maschinen stehen. Räum sie vorher aus.
+
+## Das Haus als Fabrik für AE2
+
+Das geht mit **jeder Größe**, auch mit der Hütte. Leg ein ME-Kabel **außen an eine beliebige Wand**. Im ME-Terminal steht dann alles zum Bestellen bereit, was deine Organe können. Muster brauchst du dafür keine.
+
+- Ein Auftrag geht den ganzen Weg: Stehen Magen, Gallenblase, Nieren und Mark richtig, wird aus Roheisen in einem Zug dreifacher Staub. Fehlt ein Organ, nimmt das Haus den besten Weg, der noch bis zum Ende führt.
+- Die Zutaten kommen aus dem ME-Lager und das Ergebnis geht dorthin zurück. Wasser, Galle, Säure und Strom stellt das Haus selbst. Es braucht also weiter Wasser vor der Tür.
+- Aufträge kommen vor allem anderen dran. Alle passenden Organe arbeiten gleichzeitig daran.
+- Bei AE2 brauchst du wie immer einen Crafting-Speicher. Für große Mengen helfen Co-Prozessoren.
+
+Im Menü schaltest du unter dem Stil um, was das Haus annimmt:
+
+| Schalter | im ME-Netz bestellbar |
+|---|---|
+| Hauptaufgaben (von allein an) | Erz, Barren, Legierungen, Bauen mit Mark und Armen |
+| alles | zusätzlich alle Ofenrezepte, Mahlen und Rosten |
+| keine Aufträge | nichts |
+
+Der Punkt daneben leuchtet grün, wenn ein ME-Netz mit Strom anliegt.
+
+Baust du Organe um, während ein Auftrag läuft, kann sich der Weg ändern. Bleibt der Auftrag in AE2 dann stehen, brich ihn ab und bestell neu. Zwei getrennte ME-Netze dürfen nicht beide am Haus anliegen, sonst werden sie eins.
 
 ## Rohre, Kabel, AE2
 

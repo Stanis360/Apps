@@ -549,13 +549,31 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         y = text(g, Component.translatable("gui.lebendeswerk.stage", stage, Component.translatable("stage.lebendeswerk." + stage)), x, y, GOLD) + 4;
         y = text(g, Component.translatable("gui.lebendeswerk.empty_1"), x, y, TEXT) + 4;
         y = text(g, Component.translatable("gui.lebendeswerk.empty_2"), x, y, SOFT) + 6;
-        styles(g, x, y, mouseX, mouseY);
+        y = styles(g, x, y, mouseX, mouseY);
+        if (menu.state.orders() != -1) {
+            jobs(g, x, y + 1, mouseX, mouseY);
+        }
         if (stage >= WorkMath.MAX_STAGE) {
             text(g, Component.translatable("gui.lebendeswerk.grown"), x, topPos + BUTTON_Y + 6, GOOD);
             return;
         }
         text(g, stage + 1 == Plan.WING ? Component.translatable("gui.lebendeswerk.next_wing") : Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1)), x, topPos + BUTTON_Y - 22, SOFT);
         button(g, x, topPos + BUTTON_Y, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), mouseX, mouseY, () -> press(Op.GROW, 0, ""));
+    }
+
+    /** Welche Aufträge aus AE2 das Haus annimmt. Der Punkt leuchtet, wenn ein ME-Netz anliegt. */
+    private void jobs(GuiGraphics g, int x, int y, int mouseX, int mouseY) {
+        int w = SIDE_W - 8;
+        String mode = "gui.lebendeswerk.jobs." + menu.state.jobs();
+        boolean linked = menu.state.orders() >= 0;
+        boolean over = inside(mouseX, mouseY, x, y, w, 14);
+        g.fill(x, y, x + w, y + 14, 0xFF0C0D0F);
+        g.fill(x + 1, y + 1, x + w - 1, y + 13, over ? 0xFF7C818B : 0xFF43464D);
+        g.fill(x + 5, y + 5, x + 9, y + 9, linked ? 0xFF7BE07B : 0xFFB04040);
+        g.drawString(font, Component.translatable(mode), x + 13, y + 3, 0xFFFFFFFF, false);
+        buttons.add(new Button(x, y, w, 14, List.of(Component.translatable(mode), Component.translatable(mode + ".tip").withStyle(ChatFormatting.GRAY),
+                linked ? Component.translatable("gui.lebendeswerk.jobs.open", menu.state.orders()).withStyle(ChatFormatting.GREEN)
+                        : Component.translatable("gui.lebendeswerk.jobs.unlinked").withStyle(ChatFormatting.RED)), () -> press(Op.JOBS, 0, "")));
     }
 
     private void button(GuiGraphics g, int x, int y, Component label, ItemStack price, int mouseX, int mouseY, Runnable click) {

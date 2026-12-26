@@ -20,6 +20,7 @@ import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
+import io.github.stanis360.lebendeswerk.work.Recipe;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
 import java.util.ArrayDeque;
@@ -901,5 +902,84 @@ public final class WorkGameTests {
         helper.assertTrue(old.style() == Style.MODERN && old.room(at(0, 0)).equals(RoomKind.Use.DEFAULT) && old.hosts(at(0, 0)), "Altes Haus");
         equal(helper, 2, OrganItem.level(old.organs.getStackInSlot(at(1, 0))), "Altes Herz");
         helper.succeed();
+    }
+
+    private static Recipe offer(NestBlockEntity nest, String start) {
+        return nest.metabolism.offers.stream().filter(r -> r.id().startsWith(start)).findFirst().orElse(null);
+    }
+
+    /** Fertiges aus Aufträgen: ohne AE2 in der Kiste, mit AE2 wartet es auf ein Netz. */
+    private static int ordered(GameTestHelper helper, NestBlockEntity nest, Item item) {
+        return inChest(helper, item) + nest.metabolism.orders.out.count(item);
+    }
+
+    @GameTest(template = "lot", timeoutTicks = 900)
+    public static void ordersRunThroughTheWholeChain(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 1);
+        put(nest, 0, 0, Organ.STOMACH, 1);
+        put(nest, 0, 1, Organ.GALL, 1);
+        water(nest);
+        Item dust = dust(helper, "iron");
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(offer(nest, "ore/iron/raw/").id().equals("ore/iron/raw/alone"), "Ohne Nieren und Mark nur der einfache Weg");
+            put(nest, 1, 1, Organ.KIDNEY, 1);
+            put(nest, 2, 1, Organ.MARROW, 1);
+        });
+        helper.runAfterDelay(4, () -> {
+            Recipe recipe = offer(nest, "ore/iron/raw/");
+            equal(helper, 3, recipe.ways().size(), "Schritte");
+            nest.metabolism.pour("bile", 1000, false);
+            // Fremder Brei und eigenes Roheisen bleiben, der Auftrag rührt sie nicht an.
+            for (int i = 0; i < 5; i++) {
+                nest.metabolism.order(recipe);
+            }
+            equal(helper, 5, (int) nest.metabolism.orders.pending(), "Offen");
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(nest.getLevel().getGameTime() > 0 && nest.metabolism.orders.pending() == 0, "Noch offen: " + nest.metabolism.orders.pending());
+            equal(helper, 15, ordered(helper, nest, dust), "Eisenstaub");
+            equal(helper, 0, nest.metabolism.juice("pulp:iron"), "Brei im Haus");
+        });
+    }
+
+    @GameTest(template = "lot")
+    public static void ordersFollowTheSwitchAndSurviveSaving(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 1, 0, Organ.HEART, 1);
+        put(nest, 0, 0, Organ.STOMACH, 1);
+        put(nest, 1, 1, Organ.EMBER, 1);
+        helper.runAfterDelay(2, () -> {
+            helper.assertTrue(offer(nest, "ore/iron/raw/") != null && offer(nest, "powder/") == null && offer(nest, "smelt/") == null, "Hauptaufgaben");
+            // Aus mehr als 7 Staub baut Mekanism wieder einen Erzblock.
+            for (Recipe recipe : nest.metabolism.offers) {
+                if (recipe.id().contains("/ore/")) {
+                    int made = recipe.ways().getLast().makes().getFirst().getCount() * recipe.times()[recipe.times().length - 1];
+                    boolean rich = recipe.id().contains("redstone") || recipe.id().contains("lapis");
+                    helper.assertTrue(made < (rich ? 16 : 8) * recipe.times()[0], recipe.id() + " gibt " + made);
+                }
+            }
+            nest.metabolism.energy = 0;
+            nest.metabolism.order(offer(nest, "ore/iron/raw/"));
+            nest.metabolism.orders.out.add(new ItemStack(Items.BRICK), 7, true);
+            var registries = helper.getLevel().registryAccess();
+            NestBlockEntity copy = new NestBlockEntity(nest.getBlockPos(), nest.getBlockState());
+            copy.loadWithComponents(nest.saveWithFullMetadata(registries), registries);
+            equal(helper, 1, (int) copy.metabolism.orders.pending(), "Auftrag nach dem Laden");
+            equal(helper, 7, copy.metabolism.orders.out.count(Items.BRICK), "Fertiges nach dem Laden");
+            WorkMenu menu = new WorkMenu(1, player(helper).getInventory(), nest, -1);
+            nest.act(player(helper), menu, new WorkAction(1, WorkAction.Op.JOBS, 0, "", ItemStack.EMPTY));
+        });
+        helper.runAfterDelay(4, () -> {
+            helper.assertTrue(offer(nest, "powder/") != null && offer(nest, "smelt/") != null, "Alles");
+            WorkMenu menu = new WorkMenu(1, player(helper).getInventory(), nest, -1);
+            nest.act(player(helper), menu, new WorkAction(1, WorkAction.Op.JOBS, 0, "", ItemStack.EMPTY));
+        });
+        helper.runAfterDelay(6, () -> {
+            helper.assertTrue(nest.metabolism.offers.isEmpty(), "Aus");
+            nest.metabolism.energy = 200_000;
+        });
+        // Angenommene Aufträge laufen trotzdem zu Ende.
+        helper.runAfterDelay(9, () -> helper.succeedWhen(() -> equal(helper, 0, (int) nest.metabolism.orders.pending(), "Offen")));
     }
 }

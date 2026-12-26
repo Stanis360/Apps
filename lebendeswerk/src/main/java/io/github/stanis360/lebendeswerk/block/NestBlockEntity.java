@@ -15,6 +15,7 @@ import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkState;
 import io.github.stanis360.lebendeswerk.work.Juices;
 import io.github.stanis360.lebendeswerk.work.Metabolism;
+import io.github.stanis360.lebendeswerk.work.Orders;
 import io.github.stanis360.lebendeswerk.work.Stock;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
@@ -126,6 +127,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     @Nullable
     private Nerves nerves;
+    private Orders.Mode jobs = Orders.Mode.MAIN;
 
     public NestBlockEntity(BlockPos pos, BlockState state) {
         super(Content.NEST_ENTITY.get(), pos, state);
@@ -177,7 +179,7 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     boolean worthKeeping() {
-        if (stage > 1 || style != Style.MODERN || !rooms.isEmpty() || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.juices.isEmpty()) {
+        if (stage > 1 || style != Style.MODERN || !rooms.isEmpty() || metabolism.energy > 0 || !metabolism.stock.entries.isEmpty() || !metabolism.orders.isEmpty() || !metabolism.juices.isEmpty()) {
             return true;
         }
         for (int i = 0; i < organs.getSlots(); i++) {
@@ -373,11 +375,15 @@ public final class NestBlockEntity extends BlockEntity {
         }
         if (nerves != null) {
             nerves.tick();
+        } else if (!metabolism.orders.out.entries.isEmpty()) {
+            // AE2 ist nicht mehr da: Fertiges kommt in den Vorrat.
+            metabolism.orders.out.entries.forEach(entry -> metabolism.stock.add(entry.item, entry.count, true));
+            metabolism.orders.out.entries.clear();
         }
         Ways now = Ways.of(level);
         if (dirty || now != ways) {
             ways = now;
-            metabolism.rebuild(level, organs::getStackInSlot, stage);
+            metabolism.rebuild(level, organs::getStackInSlot, stage, jobs);
             apply();
             sync = true;
             dirty = false;
@@ -647,6 +653,12 @@ public final class NestBlockEntity extends BlockEntity {
                 }
             }
             case GROW -> grow(player);
+            case JOBS -> {
+                jobs = jobs.next();
+                dirty = true;
+                sync = true;
+                setChanged();
+            }
             case STYLE -> restyle(player, Style.of(action.program()));
             case ROOM -> furnish(player, action.index(), RoomKind.Use.of(action.program()));
             case TAKE -> {
@@ -808,7 +820,8 @@ public final class NestBlockEntity extends BlockEntity {
             }
         }
         // Kopie, weil das Paket erst später in einem anderen Faden verschickt wird.
-        return new WorkState(containerId, metabolism.energy, metabolism.energyCap(), metabolism.usage, metabolism.itemCap(), metabolism.juiceCap(), things, new LinkedHashMap<>(metabolism.juices), reports);
+        return new WorkState(containerId, metabolism.energy, metabolism.energyCap(), metabolism.usage, metabolism.itemCap(), metabolism.juiceCap(), things, new LinkedHashMap<>(metabolism.juices), reports,
+                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2);
     }
 
     // ---------------------------------------------------------------- Rohre und Kabel
@@ -969,6 +982,9 @@ public final class NestBlockEntity extends BlockEntity {
         tag.put("juices", juices);
         Stock.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), metabolism.stock.entries)
                 .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("stock", t));
+        tag.put("orders", metabolism.orders.save());
+        Stock.CODEC.encodeStart(RegistryOps.create(NbtOps.INSTANCE, registries), metabolism.orders.out.entries)
+                .resultOrPartial(Lebendeswerk.LOG::error).ifPresent(t -> tag.put("ordered", t));
         if (owner != null) {
             tag.putUUID("owner", owner);
         }
@@ -977,6 +993,7 @@ public final class NestBlockEntity extends BlockEntity {
     private void shape(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("stage", stage);
         tag.putString("style", style.id());
+        tag.putInt("jobs", jobs.ordinal());
         CompoundTag list = new CompoundTag();
         rooms.forEach((chamber, use) -> list.putString(chamber.toString(), use.toString()));
         tag.put("rooms", list);
@@ -990,6 +1007,7 @@ public final class NestBlockEntity extends BlockEntity {
         stage = Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE);
         Style oldStyle = style;
         style = Style.of(tag.getString("style"));
+        jobs = tag.contains("jobs") ? Orders.Mode.values()[Math.clamp(tag.getInt("jobs"), 0, 2)] : Orders.Mode.MAIN;
         rooms.clear();
         CompoundTag list = tag.getCompound("rooms");
         for (int c = 0; c < WorkMath.CHAMBERS; c++) {
@@ -1019,6 +1037,14 @@ public final class NestBlockEntity extends BlockEntity {
         if (stock != null) {
             Stock.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), stock).resultOrPartial(Lebendeswerk.LOG::error).ifPresent(metabolism.stock.entries::addAll);
         }
+        metabolism.orders.load(tag.getList("orders", Tag.TAG_COMPOUND));
+        metabolism.orders.out.entries.clear();
+        if (tag.contains("ordered")) {
+            Stock.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), tag.get("ordered")).resultOrPartial(Lebendeswerk.LOG::error)
+                    .ifPresent(metabolism.orders.out.entries::addAll);
+        }
+        // Die Rezepte dazu sucht der nächste Tick heraus.
+        dirty = true;
         owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
     }
 
