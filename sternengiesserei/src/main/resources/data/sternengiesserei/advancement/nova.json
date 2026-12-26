@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:comet_gold",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:nova_ingot"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.nova"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.nova.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

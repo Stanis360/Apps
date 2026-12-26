@@ -1,0 +1,78 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "a": "sternengiesserei:block/trough",
+    "i": "sternengiesserei:block/trough_inside",
+    "particle": "sternengiesserei:block/trough"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        12,
+        3
+      ],
+      "to": [
+        11.5,
+        15,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#a",
+          "uv": [
+            4.5,
+            1,
+            11.5,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#a",
+          "uv": [
+            11.5,
+            1,
+            13,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#a",
+          "uv": [
+            4.5,
+            1,
+            11.5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#a",
+          "uv": [
+            3,
+            1,
+            4.5,
+            4
+          ]
+        },
+        "up": {
+          "texture": "#a",
+          "uv": [
+            4.5,
+            3,
+            11.5,
+            4.5
+          ]
+        },
+        "down": {
+          "texture": "#a",
+          "uv": [
+            4.5,
+            11.5,
+            11.5,
+            13
+          ]
+        }
+      }
+    }
+  ]
+}

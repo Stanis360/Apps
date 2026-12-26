@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:root",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:crucible"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.crucible"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.crucible.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

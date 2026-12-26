@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:stage_3",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:comet_gold_block"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.stage_4"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.stage_4.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

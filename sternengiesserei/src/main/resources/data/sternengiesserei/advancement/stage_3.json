@@ -1,0 +1,20 @@
+{
+  "parent": "sternengiesserei:stage_2",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:casting_wheel"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.stage_3"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.stage_3.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "sternengiesserei:melting",
+  "ingredient": {
+    "item": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "sternengiesserei:liquid_starlight",
+    "amount": 4000
+  }
+}

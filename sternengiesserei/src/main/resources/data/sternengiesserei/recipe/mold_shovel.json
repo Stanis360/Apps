@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "tag": "sternengiesserei:molds"
+  },
+  "result": {
+    "id": "sternengiesserei:mold_shovel",
+    "count": 1
+  }
+}

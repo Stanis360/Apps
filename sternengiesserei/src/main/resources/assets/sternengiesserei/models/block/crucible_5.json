@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "sternengiesserei:block/crucible_5",
+    "side": "sternengiesserei:block/star_bricks",
+    "top": "sternengiesserei:block/star_bricks"
+  }
+}

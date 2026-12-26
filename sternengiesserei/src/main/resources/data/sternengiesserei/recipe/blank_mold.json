@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BB",
+    "BB"
+  ],
+  "key": {
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:blank_mold",
+    "count": 4
+  }
+}

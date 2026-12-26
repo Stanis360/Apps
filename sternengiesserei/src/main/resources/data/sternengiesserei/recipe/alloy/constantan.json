@@ -1,0 +1,18 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_copper",
+      "amount": 90
+    },
+    {
+      "id": "sternengiesserei:molten_nickel",
+      "amount": 90
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_constantan",
+    "amount": 180
+  },
+  "level": 1
+}

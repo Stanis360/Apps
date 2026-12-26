@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/star_steel"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:star_steel_ingot",
+    "count": 1
+  }
+}

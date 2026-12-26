@@ -1,0 +1,10 @@
+{
+  "type": "sternengiesserei:melting",
+  "ingredient": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "result": {
+    "id": "sternengiesserei:liquid_starlight",
+    "amount": 5
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "sternengiesserei:alloying",
+  "inputs": [
+    {
+      "id": "sternengiesserei:molten_gold",
+      "amount": 270
+    },
+    {
+      "id": "sternengiesserei:molten_star_steel",
+      "amount": 90
+    },
+    {
+      "id": "sternengiesserei:liquid_starlight",
+      "amount": 100
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:molten_comet_gold",
+    "amount": 180
+  },
+  "level": 3
+}

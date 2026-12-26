@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SES",
+    "ETE",
+    "BHB"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:ingots/star_steel"
+    },
+    "E": {
+      "tag": "c:ingots/ember_copper"
+    },
+    "T": {
+      "item": "sternengiesserei:casting_table"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:casting_wheel",
+    "count": 1
+  }
+}

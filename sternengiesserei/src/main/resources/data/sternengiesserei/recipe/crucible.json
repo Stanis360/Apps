@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BIB",
+    "IFI",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:crucible",
+    "count": 1
+  }
+}

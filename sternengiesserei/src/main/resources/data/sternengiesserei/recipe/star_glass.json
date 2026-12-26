@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GBG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/cheap"
+    },
+    "B": {
+      "item": "sternengiesserei:star_bricks"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:star_glass",
+    "count": 8
+  }
+}
