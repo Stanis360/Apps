@@ -1,6 +1,6 @@
 # Das lebende Werk
 
-Eine einzige große Maschine, die lebt. Aus einem Nest schlüpft eine kupferne Larve, und statt Kästen aufzustellen setzt du ihr Organe ein: Der Magen verdaut Erz, die Glutdrüse schmilzt, die Nieren waschen, das Herz treibt alles an. Welche Organe nebeneinander sitzen, entscheidet, was herauskommt und wie schnell. Mit der Zeit wächst die Larve zu einem Riesen mit 28 Kammern.
+Ein Haus, das lebt. Es fängt als kleine Hütte an und wächst zu einer modernen Villa mit drei Stockwerken, durch die du laufen kannst. In jedem Raum hängt ein Organ: Der Magen verdaut Erz, die Glutdrüse schmilzt, die Nieren waschen, das Herz treibt alles an. Welche Organe in benachbarten Räumen hängen, entscheidet, was herauskommt und wie schnell. Die Fenster sind Augen und schauen dir nach, die Haustür ist das Maul, die Adern leuchten im Herzschlag.
 
 Mod für Minecraft 1.21.1 mit NeoForge ab 21.1. JEI wird unterstützt, ist aber nicht nötig.
 
@@ -8,24 +8,24 @@ Das ist die erste von drei Etappen: Erz und Grundmaschinen. Später kommen Gase 
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.1.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.2.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
-1. Bau ein **Nest**, ein **Herz**, einen **Magen** und eine **Glutdrüse** (Rezepte unten).
-2. Stell das Nest auf festen Boden. Das Werk wächst **von dir weg** und braucht 4 Blöcke nach vorn und 3 nach oben. Solange du das Nest in der Hand hältst, zeigt ein Rahmen den Platz: grün passt, rot nicht.
-3. Klick mit einem Organ in der Hand auf eine Kammer. Setz das Herz in die Mitte, Magen und Glutdrüse daneben.
-4. Schließ **Strom** an. Kabel gehen an jede Stelle des Körpers.
-5. Stell eine **Kiste vor das Maul** und leg Roherz hinein, das Werk frisst sie leer. Du kannst ihm Erz auch vor das Maul werfen oder es im Menü füttern.
-6. Stell eine zweite Kiste **neben oder unter das Nest** am Schwanzende. Dort landen die fertigen Barren.
+1. Bau den **Grundstein**, ein **Herz**, einen **Magen** und eine **Glutdrüse** (Rezepte unten).
+2. Such einen ebenen Platz und stell dich dorthin, wo später die Straße sein soll. Setz den Grundstein auf den Boden: Er wird zur Türschwelle, das Haus wächst **von dir weg** und die Haustür zeigt zu dir. Die Hütte braucht 18 Blöcke in der Breite, 14 in der Tiefe und 7 in der Höhe. Solange du den Grundstein in der Hand hältst, zeigt ein Rahmen den Platz: Grün passt, Rot nicht, und der störende Block leuchtet rot.
+3. Geh hinein und klick mit einem Organ in der Hand auf einen Sockel. Häng das Herz in den mittleren Raum, Magen und Glutdrüse daneben.
+4. Schließ **Strom** an. Kabel gehen an jede Wand.
+5. Stell eine **Kiste vorn an die Hauswand**, neben die Treppe zur Haustür, und leg Roherz hinein. Das Haus frisst sie leer. Du kannst Erz auch in die Haustür werfen oder im Menü füttern.
+6. Stell eine zweite Kiste **hinten an die Hauswand**, neben die Hintertür. Dort landen die fertigen Barren.
 
-Rechtsklick mit leerer Hand öffnet das Menü. Dort ziehst du Organe mit der Maus an einen anderen Platz und siehst, warum eines nicht arbeitet. Schleichen und Rechtsklick auf den Kopf streichelt das Werk.
+Rechtsklick auf ein Auge öffnet das Menü mit den Grundrissen aller Stockwerke. Dort ziehst du Organe mit der Maus in einen anderen Raum und siehst, warum eines nicht arbeitet. Rechtsklick auf einen Sockel mit leerer Hand zeigt gleich dieses Organ. Schleichen und Rechtsklick auf ein Auge streichelt das Haus.
 
 ## Die Organe
 
 | Organ | Was es tut | Rezept (Werkbank) |
 |---|---|---|
-| Nest | daraus schlüpft das Werk | 3 Eisenbarren, 2 Kupferbarren, 1 Ei, 2 Kupferblöcke, 1 Redstoneblock |
+| Grundstein | daraus wächst das Haus | 3 Eisenbarren, 2 Kupferbarren, 1 Ei, 2 Kupferblöcke, 1 Redstoneblock |
 | Herz | treibt alle anderen an | 4 Kupferbarren, 4 Redstone, 1 Eisenblock |
 | Magen | verdaut Erz, zerkleinert, macht Barren zu Staub | 4 Kupferbarren, 2 Eisenbarren, 2 Feuerstein |
 | Glutdrüse | schmilzt Staub und alles, was in den Ofen passt | 6 Kupferbarren, 1 Ofen, 1 Kohle |
@@ -42,15 +42,15 @@ Rechtsklick mit leerer Hand öffnet das Menü. Dort ziehst du Organe mit der Mau
 |---|---|---|---|
 | Magen allein | 1,5 Staub | 2 | 13 |
 | Nieren neben dem Magen (Wasser) | 2 Staub | 3 | 18 |
-| Gallenblase neben dem Magen, dazu Nieren und Knochenmark irgendwo im Körper | 3 Staub | 4,5 | 27 |
+| Gallenblase neben dem Magen, dazu Nieren und Knochenmark irgendwo im Haus | 3 Staub | 4,5 | 27 |
 
 Aus einem Erzblock Redstone oder Lapislazuli kommen 5, 6 und 9 Stück. Beim dritten Weg macht der Magen aus Erz und 50 mB Galle Erzbrei, die Nieren waschen ihn mit Wasser und das Knochenmark macht Staub daraus. Alles läuft von allein, die Säfte fließen durch die Adern zu jedem Organ. Das Werk erkennt die Erze aller Mods.
 
-Wasser kommt aus einem Rohr, einem Eimer oder aus einer Wasserquelle vor dem Maul.
+Wasser kommt aus einem Rohr, einem Eimer oder aus einer Wasserquelle vorn an der Hauswand.
 
 ## Wer neben wem sitzen will
 
-Nur direkte Nachbarn zählen: oben, unten, davor und dahinter.
+Nur Räume direkt daneben zählen: links, rechts, davor und dahinter, dazu der Raum darüber und der darunter. Das Menü umrandet die Nachbarn des gewählten Raums.
 
 | Organ | Wirkung auf die Nachbarn |
 |---|---|
@@ -60,7 +60,7 @@ Nur direkte Nachbarn zählen: oben, unten, davor und dahinter.
 | Nieren | Gallenblase und Knochenmark +30 %, aber Glutdrüse −30 % |
 | Fettpolster | keine, trennt also Heißes von Kaltem |
 
-**Herzschlag:** Ein Herz auf Stufe 1 versorgt die Kammern direkt daneben voll, jede Kammer weiter weg bekommt 15 % weniger. Jede Stufe reicht eine Kammer weiter. Mehrere Herzen zählen zusammen, bis höchstens 200 %.
+**Herzschlag:** Ein Herz auf Stufe 1 versorgt die Räume direkt daneben voll, jeder Raum weiter weg bekommt 15 % weniger. Jede Stufe reicht einen Raum weiter. Ein Stockwerk zählt wie ein Raum. Mehrere Herzen zählen zusammen, bis höchstens 200 %.
 
 ## Lebende Metalle
 
@@ -74,20 +74,20 @@ Die Leber macht nur, was du im Menü einschaltest.
 | Stahl | 1 Eisenbarren, 1 Kohle (nur wenn eine andere Mod Stahl mitbringt) | Glutdrüse |
 | Obsidian | 4 Bruchstein, 500 mB Wasser | |
 
-Reinen Goldbrei machen die Nieren aus Golderz. Ist lebender Diamant eingeschaltet, hebt das Werk genug davon auf. Dasselbe gilt für alle anderen Zutaten: 64 Stück bleiben im Bauch.
+Reinen Goldbrei machen die Nieren aus Golderz. Ist lebender Diamant eingeschaltet, hebt das Werk genug davon auf. Dasselbe gilt für alle anderen Zutaten: 64 Stück bleiben im Haus.
 
 Auch zum Einschalten: Der Magen macht Barren und Edelsteine zu Staub und zerkleinert zum Beispiel Bruchstein zu Kies, Kies zu Sand und Knochen zu 6 Knochenmehl. Das Knochenmark baut Glowstone, Quarz-, Amethyst- und Knochenblöcke, Ton und Feuerstein.
 
 ## Wachsen und verbessern
 
-| Größe | Kammern | Platz (vorwärts × breit × hoch) | kostet |
+| Größe | Räume | Platz (breit × tief × hoch) | kostet |
 |---|---|---|---|
-| Larve | 3 × 2 | 4 × 1 × 3 | |
-| Jungtier | 4 × 3 | 5 × 1 × 4 | 32 lebendes Eisen |
-| Ausgewachsen | 5 × 3 | 12 × 3 × 8 | 48 lebender Stahl |
-| Riese | 7 × 4 | 16 × 3 × 10 | 64 lebende Diamanten |
+| Hütte | 6, ein Stockwerk | 18 × 14 × 7 | |
+| Haus | 12, zwei Stockwerke mit Treppenhaus | 22 × 14 × 12 | 32 lebendes Eisen |
+| Großes Haus | 18, zwei Stockwerke und Dachterrasse | 27 × 19 × 12 | 48 lebender Stahl |
+| Villa | 27, drei Stockwerke und Dachterrasse | 27 × 19 × 17 | 64 lebende Diamanten |
 
-Mit **Klein halten** im Menü passt der Riese in 8 × 1 × 5 Blöcke, am Tempo ändert das nichts.
+Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht.
 
 | Stufe eines Organs | Vorgänge pro Sekunde | kostet |
 |---|---|---|
@@ -98,11 +98,11 @@ Mit **Klein halten** im Menü passt der Riese in 8 × 1 × 5 Blöcke, am Tempo �
 
 Ein Vorgang kostet 1000 FE, Magen und Leber brauchen für große Brocken mehr. Ohne Fettpolster fasst das Werk 200 000 FE, 4000 mB von jedem Saft und 256 Stück von jeder Sache.
 
-Baust du das Nest oder irgendeine Stelle des Körpers ab, packt sich alles in das Nest: Größe, Organe, Vorrat und Strom.
+Wände, Glas und Treppen lassen sich nicht einzeln abbauen. Baust du den **Grundstein** in der Türschwelle ab, verschwindet das ganze Haus und alles steckt im Grundstein: Größe, Organe, Vorrat und Strom. So kannst du umziehen.
 
 ## Rohre, Kabel, AE2
 
-Jede Stelle des Körpers nimmt Items, Flüssigkeiten und Strom an. Herausziehen lassen sich nur Dinge, die das Werk selbst gemacht hat, und nur, was es nicht mehr braucht. Es nimmt nur an, womit ein Organ etwas anfangen kann, ein vollgestopfter Bauch mit falschen Sachen ist also nicht möglich.
+Jede Wand nimmt Items, Flüssigkeiten und Strom an. Herausziehen lassen sich nur Dinge, die das Werk selbst gemacht hat, und nur, was es nicht mehr braucht. Es nimmt nur an, womit ein Organ etwas anfangen kann, es kann sich also nicht mit falschen Sachen vollstopfen.
 
 ## Fortschritte
 
@@ -110,8 +110,8 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 
 | Name | wofür |
 |---|---|
-| `root` | Nest gebaut |
-| `eats` | aus einer Kiste vor dem Maul gefressen |
+| `root` | Grundstein gebaut |
+| `eats` | vor der Haustür gefressen, aus einer Kiste oder vom Boden |
 | `digest` | 2 Roherz zu 3 Staub |
 | `ingot` | Staub in der Glutdrüse geschmolzen |
 | `washed` | 2 Staub je Roherz |
@@ -121,11 +121,12 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `steel` | Stahl gemacht |
 | `stage_2`, `stage_3`, `stage_4` | auf diese Größe gewachsen |
 | `organ_2`, `organ_3`, `organ_4` | ein Organ auf diese Stufe gebracht |
-| `pet` | Kopf gestreichelt |
+| `pet` | ein Auge gestreichelt |
 
 ## Anpassen
 
 - `config/lebendeswerk-server.toml`: Tempo, Strom je Vorgang, ob das Werk selbst frisst und trinkt, und aus welcher Mod Staub und Barren kommen, wenn es sie mehrfach gibt
+- Die Blöcke heißen `lebendeswerk:nest` (Grundstein), `wall`, `glass`, `step` und `room` (unsichtbarer Platz für ein Organ). Mods, die Blöcke versetzen oder ausblenden, sollten sie in Ruhe lassen
 - Datenpaket: Rezepte der Art `lebendeswerk:organ`, Vorlagen liegen in `data/lebendeswerk/recipe/liver/`. Welche Pflanzen Galle geben, steht im Tag `lebendeswerk:greens`
 
 ## Entwickeln
@@ -137,4 +138,4 @@ python3 tools/assets.py       # Texturen, Modelle, Rezepte und Texte erzeugen
 ./gradlew runClient           # Spiel mit der Mod starten
 ```
 
-Alles, was `tools/assets.py` erzeugt, dort ändern und nicht von Hand. Die Texte stehen in `tools/lang.py`, alle Zahlen in `logic/WorkMath.java`.
+Alles, was `tools/assets.py` erzeugt, dort ändern und nicht von Hand. Die Texte stehen in `tools/lang.py`, alle Zahlen in `logic/WorkMath.java`, der Bauplan des Hauses in `logic/Plan.java`.

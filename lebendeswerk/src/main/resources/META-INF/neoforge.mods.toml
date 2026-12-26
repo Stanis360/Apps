@@ -8,7 +8,7 @@ version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "Stanis360"
 description = '''
-Eine Maschine, die lebt: Setz ihr Organe ein, füttere sie mit Erz und lass sie wachsen.
+Ein Haus, das lebt: Häng ihm Organe in die Räume, füttere es mit Erz und lass es zur Villa wachsen.
 '''
 
 [[dependencies.lebendeswerk]]
