@@ -6,7 +6,7 @@ Mod für Minecraft 1.21.1 mit NeoForge ab 21.1. JEI wird unterstützt, ist aber 
 
 ## Installieren
 
-`sternengiesserei-neoforge-1.21.1-0.1.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`sternengiesserei-neoforge-1.21.1-0.2.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler. Für den Leerenstahl gehört das **Schwarze Loch ab 0.2.0** dazu. Ohne diese Mod mischt ihn der Tiegel.
 
 ## So geht's los
 
@@ -34,7 +34,7 @@ Innen darf er 1 × 1 bis 5 × 5 groß und bis zu 6 Blöcke hoch sein. Die Ecken 
 Bezahlt wird mit flüssigem Metall aus dem Tiegel, ein Klick im Menü genügt. Ein ganzer Erzblock zählt wie zwei Stück Roherz. Barren, Staub, Platten, Zahnräder und Metallblöcke lassen sich ebenfalls einschmelzen und geben genau das zurück, was in ihnen steckt.
 
 - **Brennstoff** ist alles, was im Ofen brennt, und Lava aus Eimer oder Rohr.
-- **Blasebälge** setzt du außen an die Wand. Jeder macht den Tiegel 50 % schneller, bis zu acht zählen.
+- **Blasebälge** setzt du außen an die Wand. Jeder macht den Tiegel 50 % schneller, bis zu acht zählen. Ein **Mondbalg** zählt wie vier.
 - **Trichter und Rohre** gehen an jeden Stein der Wand: Erz und Brennstoff hinein, flüssiges Metall hinein und heraus.
 - **Reihenfolge**: Ein Klick auf eine Metallschicht im Menü legt sie nach unten. Ein Zapfhahn ohne Einstellung nimmt immer die unterste.
 - Manche Metalle brauchen einen heißeren Tiegel. Was noch nicht geht, bekommt im Menü einen roten Rand.
@@ -49,9 +49,9 @@ Bezahlt wird mit flüssigem Metall aus dem Tiegel, ein Klick im Menü genügt. E
 | Rinne | leitet Metall zu allem, was daneben oder darunter steht, und verzweigt sich von allein. Es bleibt nie etwas darin stehen |
 | Gießtisch | gießt ein Teil nach dem anderen in die aufgelegte Form |
 | Gießbecken | gießt ganze Metallblöcke, ohne Form |
-| Gießrad | gießt am laufenden Band mit einer einzigen Form: 4 Teile pro Sekunde, ausgebaut 20, 100 und 500 |
+| Gießrad | gießt am laufenden Band mit einer einzigen Form: 4 Teile pro Sekunde, ausgebaut 20, 100, 500 und 2000 |
 
-Tisch, Becken und Rad legen Fertiges in die Kiste direkt darunter. Das Rad baust du aus, indem du es mit 8 Barren Sternenstahl, dann Kometengold, dann Novametall in der Hand anklickst.
+Tisch, Becken und Rad legen Fertiges in die Kiste direkt darunter. Das Rad baust du aus, indem du es mit 8 Barren Sternenstahl, dann 8 Kometengold, dann 8 Novametall und zuletzt 16 Mondsilber in der Hand anklickst.
 
 Formen gibt es für Barren, Klumpen, Platten, Zahnräder, Stäbe, Blöcke und vier Werkzeuge. Der Steinsäger macht aus jeder Form jede andere, sie nutzen sich nicht ab.
 
@@ -70,10 +70,41 @@ Im Menü schaltest du jede Legierung einzeln ein. Sie mischt sich dann, sobald a
 
 Spitzhacke, Axt, Schaufel und Schwert gießt du fertig auf dem Gießtisch.
 
+## Die drei Sternenmetalle
+
+Nach dem Novametall geht es weiter. Keines der drei wird gemischt, jedes entsteht auf seine eigene Art, immer eins zu eins.
+
+| Metall | So entsteht es | Werkzeug daraus |
+|---|---|---|
+| **Mondsilber** | Novametall nachts unter freiem Himmel gießen, auf Tisch, Becken oder Rad | gräbt schneller als alles andere, das Schwert schlägt doppelt so schnell |
+| **Blitzgold** | Mondsilber einschmelzen und direkt neben einer geladenen **Blitzspule** gießen, 2 Mio. FE je Barren | gräbt 3 × 3, alles springt ins Inventar, Blitze treffen Monster in der Nähe |
+| **Leerenstahl** | Blitzgold in ein Schwarzes Loch werfen oder von oben hineinleiten, ab dem Stellaren Loch (Größe 3), 10 Mio. FE je Barren | gräbt 5 × 5, alles springt ins Inventar, das Schwert nimmt zusätzlich ein Zehntel des Lebens |
+
+- Das gilt für Barren, Klumpen und Blöcke. Werkzeug und Bauteile bleiben beim Gießen, was sie sind.
+- Willst du nachts reines Novametall, gieß unter einem Dach. Hahn und Rinne darüber stören den Mond nicht.
+- Fehlt der Blitzspule Strom, wartet der Guss einfach. Das Schwarze Loch nimmt Blitzgold nur an, wenn Größe und Strom reichen, gefressen wird davon nichts.
+- **Von allein**: Zapfhahn auf Novametall, Gießrad mit Kiste unter freiem Himmel. Das Mondsilber per Rohr zurück in den Tiegel, ein zweiter Hahn auf Mondsilber, Rad mit Blitzspule daneben. Von dort per Rohr oben ins Schwarze Loch, der Leerenstahl kommt an der Seite heraus.
+- Alle Werkzeuge aus Sternenmetall sind unzerbrechlich.
+
+Wofür sie gut sind:
+
+| Block | Was er macht |
+|---|---|
+| Mondbalg | 6 Mondsilber, 1 Blasebalg, 2 Leder. Zählt wie vier Blasebälge, acht davon machen den Tiegel 17-mal so schnell |
+| Gießrad Stufe 5 | 16 Mondsilber, 2000 Teile pro Sekunde |
+| Blitzspule | 2 Mondsilber, Blitzableiter, Kupferblock, Redstoneblock, 2 Schmelzziegel. Fasst 200 Mio. FE |
+| Blitzspeicher | 4 Blitzgold, 4 Redstoneblöcke, 1 Schmelzglas. Fasst 50 Mrd. FE |
+
+**Blitzspeicher**, die sich berühren, sind ein einziger Speicher. Strom, der an einem Ende hineingeht, kommt am anderen sofort heraus, darum taugen sie auch als Leitung. Schleichen und Rechtsklick auf eine Seite lässt sie dort Strom abgeben, erkennbar am orangen Rahmen. Beim Abbauen bleibt der Strom darin.
+
+### Wenn du Allthemodium aus einem Modpack nimmst
+
+Ist die Mod Allthemodium nicht mehr installiert, werden ihre Sachen beim Laden der Welt von selbst zu Sternenmetall, in Kisten, im Inventar und als gesetzter Block: Allthemodium zu Mondsilber, Vibranium zu Blitzgold, Unobtainium zu Leerenstahl. Rohmetall, Staub, Platten, Stäbe und Zahnräder werden je zu einem Barren, Blöcke bleiben Blöcke, Werkzeug behält seine Verzauberungen. Rüstung und Hacken werden zu Netherit. Gesetzte Erzblöcke und die Pflanzen und Steine aus den Welten von Allthemodium verschwinden. Solange Allthemodium installiert ist, passiert nichts davon.
+
 ## Anpassen
 
 - `config/sternengiesserei-server.toml`: Tempo, Brennstoff, Ausbeute, Zahl der Sternschnuppen, Schaden durch flüssiges Metall, und aus welcher Mod ein Barren kommt, wenn es ihn mehrfach gibt
-- Datenpaket: Rezepte der Arten `sternengiesserei:melting` und `sternengiesserei:alloying`. Vorlagen liegen in `data/sternengiesserei/recipe/`
+- Datenpaket: Rezepte der Arten `sternengiesserei:melting` und `sternengiesserei:alloying`. Leerenstahl ist ein Rezept der Art `schwarzesloch:transform`. Vorlagen liegen in `data/sternengiesserei/recipe/`
 - Erze, Barren, Staub, Platten, Zahnräder und Blöcke anderer Mods erkennt die Gießerei über die üblichen Tags (`c:ores/…`, `c:ingots/…` und so weiter) von selbst
 
 ## Entwickeln

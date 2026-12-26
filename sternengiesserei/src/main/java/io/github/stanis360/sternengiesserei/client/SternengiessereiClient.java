@@ -27,6 +27,7 @@ public final class SternengiessereiClient {
             event.registerBlockEntityRenderer(Content.CASTER_ENTITY.get(), context -> new CasterRenderer());
             event.registerBlockEntityRenderer(Content.WHEEL_ENTITY.get(), context -> new WheelRenderer());
             event.registerBlockEntityRenderer(Content.BELLOWS_ENTITY.get(), context -> new BellowsRenderer());
+            event.registerBlockEntityRenderer(Content.COIL_ENTITY.get(), context -> new CoilRenderer());
         });
         modBus.addListener((RegisterClientExtensionsEvent event) -> {
             for (Metal metal : Metal.values()) {

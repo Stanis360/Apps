@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/moon_silver"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:moon_silver_ingot",
+    "count": 1
+  }
+}

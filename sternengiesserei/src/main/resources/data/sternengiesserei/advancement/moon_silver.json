@@ -1,0 +1,31 @@
+{
+  "parent": "sternengiesserei:nova",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:moon_silver_ingot"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.moon_silver"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.moon_silver.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sternengiesserei:moon_silver_ingot",
+              "sternengiesserei:moon_silver_nugget",
+              "sternengiesserei:moon_silver_block"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

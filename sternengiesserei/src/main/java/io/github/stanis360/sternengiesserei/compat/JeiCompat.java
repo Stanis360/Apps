@@ -41,6 +41,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.Rect2i;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
@@ -50,7 +51,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/** Drei Rezeptseiten: Schmelzen, Mischen und Gießen. */
+/** Vier Rezeptseiten: Schmelzen, Mischen, Gießen und die drei Sternenmetalle. */
 @JeiPlugin
 public final class JeiCompat implements IModPlugin {
     record Melted(List<ItemStack> items, FluidStack result, int level, boolean ore) {}
@@ -59,9 +60,13 @@ public final class JeiCompat implements IModPlugin {
 
     record Cast(Shape shape, FluidStack metal, ItemStack result) {}
 
+    /** Ein Sternenmetall. Entweder {@code metal} oder {@code item} ist die Zutat, {@code place} der Block, bei dem es passiert. */
+    record Stellar(FluidStack metal, ItemStack item, List<ItemStack> place, ItemStack result, List<Component> how) {}
+
     private static final RecipeType<Melted> MELTING = RecipeType.create(Sternengiesserei.ID, "melting", Melted.class);
     private static final RecipeType<Mixed> ALLOYING = RecipeType.create(Sternengiesserei.ID, "alloying", Mixed.class);
     private static final RecipeType<Cast> CASTING = RecipeType.create(Sternengiesserei.ID, "casting", Cast.class);
+    private static final RecipeType<Stellar> STELLAR = RecipeType.create(Sternengiesserei.ID, "stellar", Stellar.class);
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -118,6 +123,24 @@ public final class JeiCompat implements IModPlugin {
                 }
                 layout.addOutputSlot(98, 6).setStandardSlotBackground().addItemStack(recipe.result);
             }
+        }, new Category<>(gui, STELLAR, Content.COIL) {
+            @Override
+            public void setRecipe(IRecipeLayoutBuilder layout, Stellar recipe, IFocusGroup focuses) {
+                if (recipe.item.isEmpty()) {
+                    fluid(layout, RecipeIngredientRole.INPUT, 4, 6, recipe.metal);
+                } else {
+                    layout.addInputSlot(4, 6).setStandardSlotBackground().addItemStack(recipe.item);
+                }
+                for (int i = 0; i < recipe.place.size(); i++) {
+                    layout.addSlot(RecipeIngredientRole.CATALYST, 26 + i * 19, 6).setStandardSlotBackground().addItemStack(recipe.place.get(i));
+                }
+                layout.addOutputSlot(98, 6).setStandardSlotBackground().addItemStack(recipe.result);
+            }
+
+            @Override
+            protected void lines(Stellar recipe, List<Component> out) {
+                out.addAll(recipe.how);
+            }
         });
     }
 
@@ -152,6 +175,10 @@ public final class JeiCompat implements IModPlugin {
         registration.addRecipes(ALLOYING, recipes.getAllRecipesFor(Content.ALLOYING.get()).stream().map(RecipeHolder::value).filter(AlloyRecipe::useful).map(Mixed::new).toList());
         List<Cast> casts = new ArrayList<>();
         for (Metal metal : Metal.values()) {
+            // Ohne Allthemodium gibt es dessen flüssiges Metall höchstens noch als Rest in alten Tiegeln.
+            if (metal.heir() != null && Casts.result(metal, Shape.INGOT).is(Content.INGOTS.get(metal.heir()))) {
+                continue;
+            }
             for (Shape shape : Shape.values()) {
                 ItemStack result = Casts.result(metal, shape);
                 if (!result.isEmpty()) {
@@ -160,11 +187,31 @@ public final class JeiCompat implements IModPlugin {
             }
         }
         registration.addRecipes(CASTING, casts);
-        for (ItemLike block : List.of(Content.CRUCIBLE, Content.TAP, Content.CHANNEL, Content.BELLOWS, Content.WHEEL)) {
+        registration.addRecipes(STELLAR, stellar());
+        for (ItemLike block : List.of(Content.CRUCIBLE, Content.TAP, Content.CHANNEL, Content.BELLOWS, Content.MOON_BELLOWS, Content.WHEEL, Content.COIL, Content.CELL)) {
             String name = Content.id(block);
             registration.addIngredientInfo(new ItemStack(block), VanillaTypes.ITEM_STACK, Component.translatable("jei.sternengiesserei." + name));
         }
         registration.addIngredientInfo(Content.molten(Metal.STARLIGHT, 1000), NeoForgeTypes.FLUID_STACK, Component.translatable("jei.sternengiesserei.starlight"));
+    }
+
+    private static List<Stellar> stellar() {
+        List<Stellar> out = new ArrayList<>();
+        for (Shape shape : new Shape[] {Shape.INGOT, Shape.BLOCK}) {
+            ItemStack caster = new ItemStack(shape == Shape.BLOCK ? Content.BASIN : Content.TABLE);
+            out.add(new Stellar(Content.molten(Metal.NOVA, shape.cost), ItemStack.EMPTY, List.of(caster), Casts.result(Metal.MOON_SILVER, shape).copy(),
+                    List.of(how("moon_silver"), how("moon_silver.2"))));
+            out.add(new Stellar(Content.molten(Metal.MOON_SILVER, shape.cost), ItemStack.EMPTY, List.of(caster, new ItemStack(Content.COIL)),
+                    Casts.result(Metal.LIGHTNING_GOLD, shape).copy(), List.of(how("lightning_gold"), how("lightning_gold.2", FoundryMath.power(FoundryMath.surge(shape.cost))))));
+            BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("schwarzesloch", "hole")).ifPresent(hole -> out.add(new Stellar(FluidStack.EMPTY,
+                    Casts.result(Metal.LIGHTNING_GOLD, shape).copy(), List.of(new ItemStack(hole)), Casts.result(Metal.VOID_STEEL, shape).copy(),
+                    List.of(how("void_steel", FoundryMath.VOID_STAGE), how("void_steel.2", FoundryMath.power(FoundryMath.VOID_ENERGY * shape.cost / FoundryMath.INGOT))))));
+        }
+        return out;
+    }
+
+    private static Component how(String key, Object... args) {
+        return Component.translatable("jei.sternengiesserei.how." + key, args);
     }
 
     @Override
@@ -173,6 +220,7 @@ public final class JeiCompat implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(Content.TABLE), CASTING);
         registration.addRecipeCatalyst(new ItemStack(Content.BASIN), CASTING);
         registration.addRecipeCatalyst(new ItemStack(Content.WHEEL), CASTING);
+        registration.addRecipeCatalyst(new ItemStack(Content.COIL), STELLAR);
     }
 
     @Override

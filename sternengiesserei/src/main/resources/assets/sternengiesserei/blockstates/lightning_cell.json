@@ -1,0 +1,92 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "charge": "0"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_0"
+      }
+    },
+    {
+      "when": {
+        "charge": "1"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_1"
+      }
+    },
+    {
+      "when": {
+        "charge": "2"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_2"
+      }
+    },
+    {
+      "when": {
+        "charge": "3"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_3"
+      }
+    },
+    {
+      "when": {
+        "charge": "4"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_4"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_out_north"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_out_east"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_out_south"
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_out_west"
+      }
+    },
+    {
+      "when": {
+        "up": "true"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_out_up"
+      }
+    },
+    {
+      "when": {
+        "down": "true"
+      },
+      "apply": {
+        "model": "sternengiesserei:block/lightning_cell_out_down"
+      }
+    }
+  ]
+}

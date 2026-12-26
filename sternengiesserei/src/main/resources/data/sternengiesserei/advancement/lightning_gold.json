@@ -1,0 +1,31 @@
+{
+  "parent": "sternengiesserei:moon_silver",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:lightning_gold_ingot"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.lightning_gold"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.lightning_gold.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sternengiesserei:lightning_gold_ingot",
+              "sternengiesserei:lightning_gold_nugget",
+              "sternengiesserei:lightning_gold_block"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "sternengiesserei:lightning_gold",
+  "display": {
+    "icon": {
+      "id": "sternengiesserei:void_steel_ingot"
+    },
+    "title": {
+      "translate": "advancement.sternengiesserei.void_steel"
+    },
+    "description": {
+      "translate": "advancement.sternengiesserei.void_steel.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sternengiesserei:void_steel_ingot",
+              "sternengiesserei:void_steel_nugget",
+              "sternengiesserei:void_steel_block"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

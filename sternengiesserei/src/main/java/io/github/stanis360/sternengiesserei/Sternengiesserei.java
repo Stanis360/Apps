@@ -10,6 +10,7 @@ import io.github.stanis360.sternengiesserei.item.Gifts;
 import io.github.stanis360.sternengiesserei.net.CrucibleAction;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -38,11 +39,14 @@ public final class Sternengiesserei {
         });
         NeoForge.EVENT_BUS.addListener(Gifts::smeltDrops);
         NeoForge.EVENT_BUS.addListener(Gifts::digWide);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, Gifts::collectDrops);
     }
 
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, Content.CRUCIBLE_ENTITY.get(), (crucible, side) -> crucible.automation());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, Content.CRUCIBLE_ENTITY.get(), (crucible, side) -> crucible.fluids());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Content.COIL_ENTITY.get(), (coil, side) -> coil.input);
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, Content.CELL_ENTITY.get(), (cell, side) -> cell.storage);
         // Jeder Block der Wand nimmt Erz an und gibt Metall ab.
         event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, be, side) -> {
             var crucible = Crucibles.at(level, pos);

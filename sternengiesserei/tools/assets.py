@@ -50,6 +50,12 @@ def rgba(t, mask=None):
     return np.dstack([t, alpha])
 
 
+def line(x0, y0, x1, y1, width):
+    dx, dy = x1 - x0, y1 - y0
+    t = np.clip(((X - x0) * dx + (Y - y0) * dy) / (dx * dx + dy * dy), 0, 1)
+    return np.hypot(X - x0 - t * dx, Y - y0 - t * dy) <= width
+
+
 # ------------------------------------------------------------------ Schmelzziegel und Metallteile
 
 def bricks():
@@ -272,12 +278,64 @@ for y in range(16):
 for x, y in ((2, 1), (13, 1), (2, 13), (13, 13)):
     wood[y:y + 2, x:x + 1] = rgb('#c9a25a')
 png('block/bellows_wood', wood)
-BELLOWS = {'a': 'bellows_wood', 'b': 'brass', 'l': 'bellows_leather'}
+# Mondbalg: dasselbe in Silber und Nachtblau
+grey = leather.mean(axis=2, keepdims=True) / 110
+png('block/moon_bellows_leather', rgb('#5a6cab') * grey)
+png('block/moon_bellows_wood', plate('#c3d2ee', '#f4f8ff', '#7f93c0', '#ffffff'))
 FIXED = [cube((5.5, 5.5, 14), (10.5, 10.5, 16), '#b'), cube((1, 1, 11.5), (15, 15, 13)), cube((4.5, 4.5, 13), (11.5, 11.5, 14), '#b')]
-model('bellows', BELLOWS, *FIXED)
-model('bellows', BELLOWS, *FIXED, *[cube((2 + i % 2, 2 + i % 2, 4 + i * 1.5), (14 - i % 2, 14 - i % 2, 5.5 + i * 1.5), '#l') for i in range(5)],
-      cube((1, 1, 2.5), (15, 15, 4)), cube((7, 6, 1.5), (9, 10, 2.5)), kind='item')
-asset('blockstates/bellows', {'variants': {f'facing={d}': turned('bellows', r) for d, r in TURN.items()}})
+for kind in ('bellows', 'moon_bellows'):
+    BELLOWS = {'a': f'{kind}_wood', 'b': 'brass', 'l': f'{kind}_leather'}
+    model(kind, BELLOWS, *FIXED)
+    model(kind, BELLOWS, *FIXED, *[cube((2 + i % 2, 2 + i % 2, 4 + i * 1.5), (14 - i % 2, 14 - i % 2, 5.5 + i * 1.5), '#l') for i in range(5)],
+          cube((1, 1, 2.5), (15, 15, 4)), cube((7, 6, 1.5), (9, 10, 2.5)), kind='item')
+    asset(f'blockstates/{kind}', {'variants': {f'facing={d}': turned(kind, turn) for d, turn in TURN.items()}})
+
+# ------------------------------------------------------------------ Blitzspule und Blitzspeicher
+
+for state, base, hi, lo in (('', '#8d6a2c', '#c79a48', '#5a3f16'), ('_lit', '#ffd028', '#fff6b0', '#d08a10')):
+    t = solid(base) * (.95 + .1 * rng.rand(16, 16))[..., None]
+    t[::3], t[2::3] = rgb(hi), rgb(lo)
+    png(f'block/coil_wire{state}', t)
+    ball = solid(base)
+    d = np.hypot(X - 5, Y - 5)
+    ball[d < 4] = rgb(hi)
+    ball[d > 9] = rgb(lo)
+    png(f'block/coil_ball{state}', ball)
+    rings = [cube((4, y, 4), (12, y + 1.5, 12), '#w', shade=not state) for y in (3, 5.5, 8)]
+    model(f'lightning_coil{state}', {'a': 'trough', 'b': 'moon_silver_block', 'w': f'coil_wire{state}', 'k': f'coil_ball{state}', 'i': 'iron'},
+          cube((2, 0, 2), (14, 3, 14)), cube((6, 3, 6), (10, 12, 10), '#i'), *rings, cube((5, 10.5, 5), (11, 11.5, 11), '#b'),
+          cube((5.5, 11.5, 5.5), (10.5, 16, 10.5), '#k', shade=not state))
+asset('blockstates/lightning_coil', {'variants': {'lit=false': turned('lightning_coil', 0), 'lit=true': turned('lightning_coil_lit', 0)}})
+asset('models/item/lightning_coil', {'parent': f'{MOD}:block/lightning_coil_lit'})
+for charge in range(5):
+    t = plate('#39416b', '#6472a6', '#1d2138', '#ffd028')
+    window = (np.abs(X - 7.5) < 5) & (np.abs(Y - 7.5) < 5)
+    t[window] = rgb('#c08a3e')
+    inside = (np.abs(X - 7.5) < 4) & (np.abs(Y - 7.5) < 4)
+    t[inside] = rgb('#14172a')
+    filled = inside & (Y >= 12 - charge * 2)
+    t[filled] = rgb('#e8a818')
+    t[filled & ((X + Y) % 5 < 2)] = rgb('#ffd848')
+    t[filled & (Y < 13 - charge * 2)] = rgb('#fff6b0')
+    if charge:
+        for x0, y0, x1, y1 in ((9, 4, 6.5, 7.5), (6.5, 7.5, 9, 8), (9, 8, 6.5, 11)):
+            t[line(x0, y0, x1, y1, .5) & inside] = rgb('#ffffff')
+    png(f'block/cell_{charge}', t)
+    asset(f'models/block/lightning_cell_{charge}', {'parent': 'minecraft:block/cube_all', 'textures': {'all': f'{MOD}:block/cell_{charge}'}})
+out = np.zeros((16, 16, 4))
+ring = np.maximum(np.abs(X - 7.5), np.abs(Y - 7.5))
+out[(ring > 5) & (ring < 7)] = (*rgb('#ff8a2a'), 255)
+out[(ring > 5) & (ring < 6)] = (*rgb('#ffd0a0'), 255)
+for x in (7, 8):
+    out[1:3, x] = out[13:15, x] = out[x, 1:3] = out[x, 13:15] = (*rgb('#ffffff'), 255)
+png('block/cell_out', out)
+faces = {f: cube((-.02,) * 3, (16.02,) * 3, only=(f,)) for f in FACES}
+for f, element in faces.items():
+    element['faces'][f]['uv'] = [0, 0, 16, 16]
+    model(f'lightning_cell_out_{f}', {'a': 'cell_out'}, element, **CUTOUT)
+asset('blockstates/lightning_cell', {'multipart': [{'when': {'charge': str(c)}, 'apply': turned(f'lightning_cell_{c}', 0)} for c in range(5)]
+                                     + [{'when': {f: 'true'}, 'apply': turned(f'lightning_cell_out_{f}', 0)} for f in FACES]})
+asset('models/item/lightning_cell', {'parent': f'{MOD}:block/lightning_cell_3'})
 for name in ('casting_table', 'casting_basin', 'casting_wheel'):
     asset(f'blockstates/{name}', {'variants': {'': turned(name, 0)}})
     if name != 'casting_wheel':
@@ -324,12 +382,6 @@ png('block/molten_flow', np.dstack([(172 + 75 * flow).reshape(-1, 16)] * 3 + [np
 png('block/molten_flow_veins', np.dstack([np.full((256, 16), 255.)] * 3 + [(np.clip((flow - .55) / .3, 0, 1) * 200).reshape(-1, 16)]), 1)
 
 # ------------------------------------------------------------------ Formen
-
-
-def line(x0, y0, x1, y1, width):
-    dx, dy = x1 - x0, y1 - y0
-    t = np.clip(((X - x0) * dx + (Y - y0) * dy) / (dx * dx + dy * dy), 0, 1)
-    return np.hypot(X - x0 - t * dx, Y - y0 - t * dy) <= width
 
 
 def handle(x, y):
@@ -394,6 +446,9 @@ PALETTE = {  # Umriss, dunkel, mittel, hell, Glanz, Griff
     'star_steel': ('#1e2a56', '#4560b0', '#7f9be0', '#b4ccff', '#f2f8ff', '#2c3148'),
     'comet_gold': ('#7a5216', '#c89428', '#ffd860', '#fff0a8', '#ffffff', '#5a3a6a'),
     'nova': ('#4a1658', '#a83ab0', '#e77fd0', '#ffb8e8', '#ffffff', '#2a1c48'),
+    'moon_silver': ('#3a4a78', '#8fa6d2', '#cfdcf4', '#f0f6ff', '#ffffff', '#35406a'),
+    'lightning_gold': ('#6a3a08', '#e09a10', '#ffd028', '#fff27a', '#ffffff', '#4a2c14'),
+    'void_steel': ('#0a0618', '#1e1440', '#3a2a66', '#7a56d8', '#c8a8ff', '#141020'),
 }
 
 
@@ -414,7 +469,8 @@ def shade(mask, colors, thick=True):
     return t
 
 
-SPARKS = {'ember_copper': [(5, 5), (9, 8)], 'star_steel': [(4, 4), (10, 6), (7, 10)], 'comet_gold': [(4, 5), (9, 4), (11, 9)], 'nova': [(4, 4), (9, 5), (6, 9), (11, 10)]}
+SPARKS = {'ember_copper': [(5, 5), (9, 8)], 'star_steel': [(4, 4), (10, 6), (7, 10)], 'comet_gold': [(4, 5), (9, 4), (11, 9)], 'nova': [(4, 4), (9, 5), (6, 9), (11, 10)],
+          'moon_silver': [(4, 9), (10, 4), (11, 10)], 'lightning_gold': [(3, 4), (11, 5), (4, 11), (10, 11)], 'void_steel': [(4, 4), (11, 4), (4, 11), (11, 11)]}
 for name, colors in PALETTE.items():
     outline, dark, mid, light, shine, grip = [rgb(c) for c in colors]
     ingot = np.zeros((16, 16), bool)
@@ -438,9 +494,19 @@ for name, colors in PALETTE.items():
             ring = min(x, y, 15 - x, 15 - y)
             c = dark if ring == 0 else light if ring == 1 and (x == 1 or y == 1) else dark if ring == 1 else mid * (1 + .1 * np.sin((x + y) * .9))
             block[y, x] = c * (.97 + .06 * rng.rand())
-    star = (np.abs(X - 7.5) * np.abs(Y - 7.5) < 1.3) & (r < 5)
-    block[star] = light
-    block[7:9, 7:9] = shine
+    if name == 'moon_silver':  # Mondsichel
+        block[(r < 5) & (np.hypot(X - 9.8, Y - 6.2) >= 4.2)] = shine
+    elif name == 'lightning_gold':  # Blitz
+        for x0, y0, x1, y1 in ((9, 2, 6, 7), (6, 7, 9.5, 7.5), (9.5, 7.5, 6, 13)):
+            block[line(x0 + 1, y0, x1 + 1, y1, .8)] = dark
+            block[line(x0, y0, x1, y1, .8)] = shine
+    elif name == 'void_steel':  # Loch mit leuchtendem Rand
+        block[r < 5] = light
+        block[(r < 5) & (r > 4) & (Y < 7)] = shine
+        block[r < 3.6] = outline * .5
+    else:
+        block[(np.abs(X - 7.5) * np.abs(Y - 7.5) < 1.3) & (r < 5)] = light
+        block[7:9, 7:9] = shine
     for x, y in SPARKS[name]:
         block[y, x] = shine
     png(f'block/{name}_block', block)
@@ -488,6 +554,9 @@ shaped('casting_table', ['BBB', 'B B', 'B B'], {'B': BRICK})
 shaped('casting_basin', ['B B', 'B B', 'BBB'], {'B': BRICK})
 shaped('bellows', ['PPP', 'LIL', 'PPP'], {'P': '#minecraft:planks', 'L': '#c:leathers', 'I': '#c:ingots/iron'})
 shaped('casting_wheel', ['SES', 'ETE', 'BHB'], {'S': f'#c:ingots/star_steel', 'E': f'#c:ingots/ember_copper', 'T': f'{MOD}:casting_table', 'H': 'hopper', 'B': BRICK})
+shaped('moon_bellows', ['MMM', 'LBL', 'MMM'], {'M': '#c:ingots/moon_silver', 'B': f'{MOD}:bellows', 'L': '#c:leathers'})
+shaped('lightning_coil', [' R ', 'MCM', 'BSB'], {'R': 'lightning_rod', 'M': '#c:ingots/moon_silver', 'C': '#c:storage_blocks/copper', 'S': '#c:storage_blocks/redstone', 'B': BRICK})
+shaped('lightning_cell', ['GRG', 'RSR', 'GRG'], {'G': '#c:ingots/lightning_gold', 'R': '#c:storage_blocks/redstone', 'S': f'{MOD}:star_glass'})
 shaped('blank_mold', ['BB', 'BB'], {'B': BRICK}, 4)
 for name in CAVITY:
     data(f'{MOD}/recipe/mold_{name}', {'type': 'minecraft:stonecutting', 'ingredient': {'tag': f'{MOD}:molds'}, 'result': {'id': f'{MOD}:mold_{name}', 'count': 1}})
@@ -503,14 +572,20 @@ def fluid(name, amount):
     return {'id': f'{MOD}:' + ('liquid_starlight' if name == 'starlight' else f'molten_{name}'), 'amount': amount}
 
 
-def alloy(result, amount, level, **inputs):
-    data(f'{MOD}/recipe/alloy/{result}', {'type': f'{MOD}:alloying', 'inputs': [fluid(k, v) for k, v in inputs.items()], 'result': fluid(result, amount), 'level': level})
+def alloy(result, amount, level, conditions=(), **inputs):
+    data(f'{MOD}/recipe/alloy/{result}', {**({'neoforge:conditions': list(conditions)} if conditions else {}), 'type': f'{MOD}:alloying', 'inputs': [fluid(k, v) for k, v in inputs.items()], 'result': fluid(result, amount), 'level': level})
 
 
 alloy('ember_copper', 270, 1, copper=180, iron=90)
 alloy('star_steel', 180, 2, iron=180, ember_copper=90, starlight=50)
 alloy('comet_gold', 180, 3, gold=270, star_steel=90, starlight=100)
 alloy('nova', 90, 4, netherite=90, comet_gold=180, starlight=250)
+# Leerenstahl entsteht im Schwarzen Loch (ab Version 0.2.0). Ohne diese Mod mischt ihn der Tiegel. Die Zahlen stehen auch in FoundryMath.
+HOLE = {'type': 'neoforge:mod_loaded', 'modid': 'schwarzesloch'}
+for part, ingots in (('ingot', 1), ('block', 9)):
+    data(f'{MOD}/recipe/void_steel_{part}_from_hole', {'neoforge:conditions': [HOLE], 'type': 'schwarzesloch:transform', 'ingredient': ingredient(
+        f'#c:{"ingots" if part == "ingot" else "storage_blocks"}/lightning_gold'), 'result': {'id': f'{MOD}:void_steel_{part}', 'count': 1}, 'stage': 3, 'energy': 10_000_000 * ingots})
+alloy('void_steel', 90, 5, [{'type': 'neoforge:not', 'value': HOLE}], lightning_gold=90, netherite=180, starlight=2000)
 alloy('netherite', 90, 3, netherite_scrap=360, gold=360)
 alloy('bronze', 360, 1, copper=270, tin=90)
 alloy('brass', 360, 1, copper=270, zinc=90)
@@ -522,7 +597,7 @@ for item, amount in (('glowstone_dust', 5), ('glowstone', 20), ('nether_star', 4
 
 # ------------------------------------------------------------------ Beute und Tags
 
-MACHINES = ('star_bricks', 'star_glass', 'bellows', 'tap', 'channel', 'casting_table', 'casting_basin')
+MACHINES = ('star_bricks', 'star_glass', 'bellows', 'moon_bellows', 'lightning_coil', 'tap', 'channel', 'casting_table', 'casting_basin')
 METAL_BLOCKS = [f'{m}_block' for m in PALETTE]
 for name in (*MACHINES, *METAL_BLOCKS):
     data(f'{MOD}/loot_table/blocks/{name}', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:{name}'}]}]})
@@ -534,7 +609,7 @@ def tag(path, *values, namespace=MOD):
 
 
 own = lambda names: [f'{MOD}:{n}' for n in names]
-tag('block/mineable/pickaxe', *own([*MACHINES, 'crucible', 'casting_wheel', *METAL_BLOCKS]), namespace='minecraft')
+tag('block/mineable/pickaxe', *own([*MACHINES, 'crucible', 'casting_wheel', 'lightning_cell', *METAL_BLOCKS]), namespace='minecraft')
 tag('block/needs_iron_tool', *own(METAL_BLOCKS), namespace='minecraft')
 tag('block/beacon_base_blocks', *own(METAL_BLOCKS), namespace='minecraft')
 tag('block/crucible_walls', *own(['star_bricks', 'star_glass']))
@@ -556,13 +631,17 @@ for folder, tool in (('pickaxes', 'pickaxe'), ('axes', 'axe'), ('shovels', 'shov
 TREE = [('root', None, 'star_bricks', 'task'), ('crucible', 'root', 'crucible', 'task'), ('melt', 'crucible', 'casting_table', 'task'), ('star', 'crucible', 'comet_gold_nugget', 'task'),
         ('alloy', 'melt', 'channel', 'task'), ('ember_copper', 'alloy', 'ember_copper_ingot', 'task'), ('star_steel', 'ember_copper', 'star_steel_ingot', 'goal'),
         ('comet_gold', 'star_steel', 'comet_gold_ingot', 'goal'), ('nova', 'comet_gold', 'nova_ingot', 'challenge'), ('stage_2', 'ember_copper', 'bellows', 'task'),
-        ('stage_3', 'stage_2', 'casting_wheel', 'goal'), ('stage_4', 'stage_3', 'comet_gold_block', 'goal'), ('stage_5', 'stage_4', 'nova_block', 'challenge')]
+        ('stage_3', 'stage_2', 'casting_wheel', 'goal'), ('stage_4', 'stage_3', 'comet_gold_block', 'goal'), ('stage_5', 'stage_4', 'nova_block', 'challenge'),
+        ('moon_silver', 'nova', 'moon_silver_ingot', 'goal'), ('lightning_gold', 'moon_silver', 'lightning_gold_ingot', 'goal'), ('void_steel', 'lightning_gold', 'void_steel_ingot', 'challenge')]
+STELLAR = ('moon_silver', 'lightning_gold', 'void_steel')
 for name, parent, icon, frame in TREE:
     key = f'advancement.{MOD}.{name}'
     display = {'icon': {'id': f'{MOD}:{icon}'}, 'title': {'translate': key}, 'description': {'translate': key + '.text'}, 'frame': frame}
     if parent is None:
         display['background'] = f'{MOD}:textures/block/star_bricks.png'
         criteria = {'done': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': f'{MOD}:star_bricks'}]}}}
+    elif name in STELLAR:
+        criteria = {'done': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': [f'{MOD}:{name}_{part}' for part in ('ingot', 'nugget', 'block')]}]}}}
     else:
         criteria = {'done': {'trigger': 'minecraft:impossible'}}
     data(f'{MOD}/advancement/{name}', {**({'parent': f'{MOD}:{parent}'} if parent else {}), 'display': display, 'criteria': criteria})

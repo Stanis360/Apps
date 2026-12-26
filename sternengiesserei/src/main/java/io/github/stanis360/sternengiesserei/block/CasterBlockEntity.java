@@ -2,6 +2,7 @@ package io.github.stanis360.sternengiesserei.block;
 
 import io.github.stanis360.sternengiesserei.Content;
 import io.github.stanis360.sternengiesserei.cast.Casts;
+import io.github.stanis360.sternengiesserei.cast.Refining;
 import io.github.stanis360.sternengiesserei.item.MoldItem;
 import io.github.stanis360.sternengiesserei.logic.FoundryMath;
 import io.github.stanis360.sternengiesserei.logic.Metal;
@@ -122,7 +123,19 @@ public final class CasterBlockEntity extends BlockEntity implements FlowTarget {
     }
 
     private void finish() {
-        output = result().copy();
+        Shape shape = shape();
+        Metal metal = Content.metal(fluid.getFluid());
+        if (shape != null && metal != null) {
+            Metal target = Refining.target(level, worldPosition, metal, shape);
+            if (Refining.affordable(level, worldPosition, target, shape, 1) < 1) {
+                // Das Mondsilber bleibt heiß, bis die Blitzspule genug Strom für ihren Schlag hat.
+                return;
+            }
+            Refining.pay(level, worldPosition, target, shape, 1);
+            output = Casts.result(target, shape).copy();
+        } else {
+            output = ItemStack.EMPTY;
+        }
         fluid = FluidStack.EMPTY;
         cooled = 0;
         coolTime = 0;
@@ -192,7 +205,8 @@ public final class CasterBlockEntity extends BlockEntity implements FlowTarget {
             if (player.isSecondaryUseActive() && coolTime == 0) {
                 crumble();
             } else {
-                player.displayClientMessage(Component.translatable("message.sternengiesserei.table.busy"), true);
+                // Wer fertig abgekühlt ist und trotzdem noch hier liegt, wartet auf Strom.
+                player.displayClientMessage(Component.translatable("message.sternengiesserei." + (coolTime > 0 && cooled >= coolTime ? "coil.waits" : "table.busy")), true);
             }
         } else if (!mold.isEmpty()) {
             give(player, mold);

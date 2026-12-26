@@ -35,10 +35,10 @@ class FoundryMathTest {
     @Test
     void everyLevelIsBetter() {
         for (int level = 1; level < FoundryMath.MAX_LEVEL; level++) {
-            assertTrue(FoundryMath.speed(level + 1, 0) >= 4 * FoundryMath.speed(level, 0));
+            assertTrue(FoundryMath.speed(level + 1, 0, 0) >= 4 * FoundryMath.speed(level, 0, 0));
             assertTrue(FoundryMath.yield(level + 1, false) > FoundryMath.yield(level, false));
             assertTrue(FoundryMath.fuel(level + 1) < FoundryMath.fuel(level));
-            assertTrue(FoundryMath.tap(level) * 20 >= FoundryMath.speed(level, FoundryMath.MAX_BELLOWS) * FoundryMath.yield(level, true) / 3);
+            assertTrue(FoundryMath.tap(level) * 20 >= FoundryMath.speed(level, FoundryMath.MAX_BELLOWS, 0) * FoundryMath.yield(level, true) / 3);
         }
     }
 

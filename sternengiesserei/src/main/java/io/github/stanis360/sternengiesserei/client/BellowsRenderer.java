@@ -3,6 +3,7 @@ package io.github.stanis360.sternengiesserei.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import io.github.stanis360.sternengiesserei.Content;
 import io.github.stanis360.sternengiesserei.Sternengiesserei;
 import io.github.stanis360.sternengiesserei.block.BellowsBlock;
 import io.github.stanis360.sternengiesserei.block.BellowsBlockEntity;
@@ -27,8 +28,9 @@ final class BellowsRenderer implements BlockEntityRenderer<BellowsBlockEntity> {
         pose.mulPose(Axis.YP.rotationDegrees(-bellows.getBlockState().getValue(BellowsBlock.FACING).toYRot()));
         pose.translate(-0.5f, 0, -0.5f);
         VertexConsumer out = buffers.getBuffer(Paint.SOLID);
-        var leather = Paint.sprite(Sternengiesserei.id("block/bellows_leather"));
-        var wood = Paint.sprite(Sternengiesserei.id("block/bellows_wood"));
+        String kind = Content.id(bellows.getBlockState().getBlock());
+        var leather = Paint.sprite(Sternengiesserei.id("block/" + kind + "_leather"));
+        var wood = Paint.sprite(Sternengiesserei.id("block/" + kind + "_wood"));
         float from = 4.5f;
         float length = 3 + 6 * stroke;
         for (int i = 0; i < FOLDS; i++) {

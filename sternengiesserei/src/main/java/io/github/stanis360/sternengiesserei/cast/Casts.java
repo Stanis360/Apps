@@ -59,6 +59,7 @@ public final class Casts {
                 rank = at;
             }
         }
-        return best == null ? ItemStack.EMPTY : new ItemStack(best);
+        // Metall aus der Zeit vor den Sternenmetallen, zu dem es keinen Barren mehr gibt, wird zu seinem Nachfolger.
+        return best != null ? new ItemStack(best) : metal.heir() != null ? find(metal.heir(), shape) : ItemStack.EMPTY;
     }
 }

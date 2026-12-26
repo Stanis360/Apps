@@ -1,0 +1,18 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "schwarzesloch"
+    }
+  ],
+  "type": "schwarzesloch:transform",
+  "ingredient": {
+    "tag": "c:storage_blocks/lightning_gold"
+  },
+  "result": {
+    "id": "sternengiesserei:void_steel_block",
+    "count": 1
+  },
+  "stage": 3,
+  "energy": 90000000
+}

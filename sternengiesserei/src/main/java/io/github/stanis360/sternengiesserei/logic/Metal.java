@@ -36,6 +36,9 @@ public enum Metal {
     STAR_STEEL(2, 0x5C8CFF, 0x7F9BE0, true),
     COMET_GOLD(3, 0xFFF3A8, 0xFFE58A, true),
     NOVA(4, 0xFF6AD5, 0xE77FD0, true),
+    MOON_SILVER(4, 0x9FD8FF, 0xCFE4F8, true),
+    LIGHTNING_GOLD(5, 0xFFE23C, 0xFFD028, true),
+    VOID_STEEL(5, 0x7A3CFF, 0x3A2A66, true),
     /** Kein Metall, aber genauso flüssig: was Sternschnuppen mitbringen. */
     STARLIGHT(1, 0xA9E8FF, 0xA9E8FF);
 
@@ -71,6 +74,22 @@ public enum Metal {
             }
         }
         return null;
+    }
+
+    /** Eines der drei Sternenmetalle, die nach dem Novametall kommen. */
+    public boolean stellar() {
+        return this == MOON_SILVER || this == LIGHTNING_GOLD || this == VOID_STEEL;
+    }
+
+    /** In welches Sternenmetall sich ein Metall aus Allthemodium verwandelt, wenn die Mod nicht mehr da ist. */
+    @Nullable
+    public Metal heir() {
+        return switch (this) {
+            case ALLTHEMODIUM -> MOON_SILVER;
+            case VIBRANIUM -> LIGHTNING_GOLD;
+            case UNOBTAINIUM -> VOID_STEEL;
+            default -> null;
+        };
     }
 
     /** Das Metall, das der Ausbau auf die nächste Stufe kostet. */

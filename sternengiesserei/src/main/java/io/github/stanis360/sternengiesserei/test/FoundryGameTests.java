@@ -6,6 +6,8 @@ import io.github.stanis360.sternengiesserei.block.BellowsBlock;
 import io.github.stanis360.sternengiesserei.block.CasterBlockEntity;
 import io.github.stanis360.sternengiesserei.block.CrucibleBlock;
 import io.github.stanis360.sternengiesserei.block.CrucibleBlockEntity;
+import io.github.stanis360.sternengiesserei.block.LightningCellBlockEntity;
+import io.github.stanis360.sternengiesserei.block.LightningCoilBlockEntity;
 import io.github.stanis360.sternengiesserei.block.TapBlock;
 import io.github.stanis360.sternengiesserei.block.TapBlockEntity;
 import io.github.stanis360.sternengiesserei.block.WheelBlockEntity;
@@ -18,8 +20,12 @@ import io.github.stanis360.sternengiesserei.net.CrucibleAction.Op;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -34,6 +40,7 @@ import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
@@ -451,11 +458,167 @@ public final class FoundryGameTests {
         }
         helper.assertTrue(parts >= 20, "Nur " + parts + " Teile gefunden");
         var recipes = helper.getLevel().getRecipeManager().getAllRecipesFor(Content.ALLOYING.get());
-        equal(helper, 10, recipes.size(), "Mischrezepte");
+        equal(helper, ModList.get().isLoaded("schwarzesloch") ? 10 : 11, recipes.size(), "Mischrezepte");
         for (var recipe : recipes) {
             int in = recipe.value().inputs().stream().mapToInt(FluidStack::getAmount).sum();
             helper.assertTrue(recipe.value().result().getAmount() <= in, recipe.id() + " gibt mehr, als hineingeht");
         }
+        helper.succeed();
+    }
+
+    // ---------------------------------------------------------------- Sternenmetalle
+
+    private static Item ingot(Metal metal) {
+        return Content.INGOTS.get(metal).get();
+    }
+
+    private static Item block(Metal metal) {
+        return Content.METAL_BLOCKS.get(metal).get();
+    }
+
+    private static CasterBlockEntity cast(GameTestHelper helper, BlockPos pos, boolean basin, Metal metal) {
+        helper.setBlock(pos, basin ? Content.BASIN.get() : Content.TABLE.get());
+        CasterBlockEntity caster = helper.getBlockEntity(pos);
+        if (!basin) {
+            click(helper, player(helper), pos, new ItemStack(Content.MOLDS.get(Shape.INGOT).get()));
+        }
+        for (int i = 0; i < 30; i++) {
+            caster.fluids().fill(Content.molten(metal, 810), FluidAction.EXECUTE);
+        }
+        helper.assertTrue(caster.cooling(), "Der Guss ist nicht voll");
+        return caster;
+    }
+
+    private static void output(GameTestHelper helper, CasterBlockEntity caster, Item item) {
+        helper.assertTrue(caster.output().is(item) && caster.output().getCount() == 1, "Erwartet " + item + ", ist " + caster.output());
+    }
+
+    @GameTest(template = "empty", batch = "night", timeoutTicks = 200)
+    public static void novaTurnsToMoonSilverAtNight(GameTestHelper helper) {
+        helper.setDayTime(18000);
+        CasterBlockEntity open = cast(helper, new BlockPos(2, 3, 2), false, Metal.NOVA);
+        CasterBlockEntity basin = cast(helper, new BlockPos(5, 3, 2), true, Metal.NOVA);
+        CasterBlockEntity covered = cast(helper, new BlockPos(8, 3, 2), false, Metal.NOVA);
+        CasterBlockEntity gold = cast(helper, new BlockPos(11, 3, 2), false, Metal.COMET_GOLD);
+        for (BlockPos pos : BlockPos.betweenClosed(7, 6, 1, 9, 6, 3)) {
+            helper.setBlock(pos, Blocks.STONE);
+        }
+        // Ein Gießrad unter einem Hahn darf den Himmel nicht verlieren.
+        BlockPos at = new BlockPos(5, 3, 8);
+        helper.setBlock(at, Content.WHEEL.get());
+        helper.setBlock(at.above(), Content.CHANNEL.get());
+        click(helper, player(helper), at, new ItemStack(Content.MOLDS.get(Shape.INGOT).get()));
+        WheelBlockEntity wheel = helper.getBlockEntity(at);
+        wheel.fluids().fill(Content.molten(Metal.NOVA, 360), FluidAction.EXECUTE);
+        helper.startSequence().thenExecuteAfter(90, () -> {
+            output(helper, open, ingot(Metal.MOON_SILVER));
+            output(helper, basin, block(Metal.MOON_SILVER));
+            output(helper, covered, ingot(Metal.NOVA));
+            output(helper, gold, ingot(Metal.COMET_GOLD));
+            equal(helper, 4, count(wheel.automation(), ingot(Metal.MOON_SILVER)), "Mondsilber aus dem Rad");
+        }).thenExecute(() -> helper.setDayTime(3000)).thenSucceed();
+    }
+
+    @GameTest(template = "empty", batch = "day", timeoutTicks = 200)
+    public static void novaStaysNovaByDay(GameTestHelper helper) {
+        helper.setDayTime(3000);
+        CasterBlockEntity caster = cast(helper, new BlockPos(2, 3, 2), false, Metal.NOVA);
+        helper.startSequence().thenExecuteAfter(60, () -> output(helper, caster, ingot(Metal.NOVA))).thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 300)
+    public static void coilTurnsMoonSilverIntoLightningGold(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 3, 3);
+        helper.setBlock(at.east(), Content.COIL.get());
+        CasterBlockEntity caster = cast(helper, at, false, Metal.MOON_SILVER);
+        CasterBlockEntity plain = cast(helper, new BlockPos(9, 3, 3), false, Metal.MOON_SILVER);
+        var power = helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(at.east()), Direction.UP);
+        LightningCoilBlockEntity coil = helper.getBlockEntity(at.east());
+        // Das Rad daneben nimmt den Strom von derselben Spule.
+        BlockPos beside = at.east(2);
+        helper.setBlock(beside, Content.WHEEL.get());
+        click(helper, player(helper), beside, new ItemStack(Content.MOLDS.get(Shape.INGOT).get()));
+        WheelBlockEntity wheel = helper.getBlockEntity(beside);
+        helper.startSequence().thenExecuteAfter(80, () -> {
+            helper.assertTrue(caster.output().isEmpty(), "Ohne Strom darf nichts fertig werden");
+            output(helper, plain, ingot(Metal.MOON_SILVER));
+            equal(helper, 2_000_000, power.receiveEnergy(2_000_000, false), "Strom");
+        }).thenExecuteAfter(3, () -> {
+            output(helper, caster, ingot(Metal.LIGHTNING_GOLD));
+            equal(helper, 0, (int) coil.energy(), "Rest in der Spule");
+            wheel.fluids().fill(Content.molten(Metal.MOON_SILVER, 360), FluidAction.EXECUTE);
+            power.receiveEnergy(6_500_000, false);
+        }).thenExecuteAfter(40, () -> {
+            equal(helper, 3, count(wheel.automation(), ingot(Metal.LIGHTNING_GOLD)), "Blitzgold aus dem Rad");
+            equal(helper, 0, count(wheel.automation(), ingot(Metal.MOON_SILVER)), "Mondsilber aus dem Rad");
+            equal(helper, 500_000, (int) coil.energy(), "Rest in der Spule");
+            equal(helper, 90, wheel.fluid().getAmount(), "Rest im Rad");
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void cellsShareAndConductPower(GameTestHelper helper) {
+        for (int x = 1; x <= 12; x++) {
+            helper.setBlock(new BlockPos(x, 3, 3), Content.CELL.get());
+        }
+        helper.setBlock(new BlockPos(1, 4, 3), Content.CELL.get());
+        BlockPos end = new BlockPos(12, 3, 3);
+        helper.setBlock(end.above(), Content.COIL.get());
+        LightningCellBlockEntity first = helper.getBlockEntity(new BlockPos(1, 3, 3));
+        LightningCoilBlockEntity coil = helper.getBlockEntity(end.above());
+        var in = helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, helper.absolutePos(new BlockPos(1, 3, 3)), Direction.WEST);
+        equal(helper, 13, first.group().size(), "Größe der Gruppe");
+        equal(helper, Integer.MAX_VALUE, in.receiveEnergy(Integer.MAX_VALUE, false), "Strom auf einmal");
+        FakePlayer player = player(helper);
+        player.setShiftKeyDown(true);
+        BlockPos at = helper.absolutePos(end);
+        player.gameMode.useItemOn(player, helper.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, new BlockHitResult(at.getCenter(), Direction.UP, at, false));
+        player.setShiftKeyDown(false);
+        helper.startSequence().thenExecuteAfter(3, () -> {
+            equal(helper, 200_000_000, (int) coil.energy(), "Strom in der Spule am anderen Ende");
+            equal(helper, Integer.MAX_VALUE - 200_000_000, (int) LightningCellBlockEntity.stored(first.group()), "Rest im Speicher");
+            helper.setBlock(new BlockPos(6, 3, 3), Blocks.AIR);
+            equal(helper, 6, first.group().size(), "Größe nach dem Trennen");
+            // Ein abgebauter Speicher behält seinen Strom.
+            long held = first.energy();
+            var drops = Block.getDrops(first.getBlockState(), helper.getLevel(), first.getBlockPos(), first);
+            helper.assertTrue(held > 0 && drops.size() == 1 && drops.get(0).getOrDefault(Content.CELL_ENERGY, 0L) == held, "Der Strom geht beim Abbauen verloren: " + drops);
+        }).thenSucceed();
+    }
+
+    @GameTest(template = "empty")
+    public static void moonBellowsCountFourfold(GameTestHelper helper) {
+        CrucibleBlockEntity crucible = crucible(helper, 5);
+        double before = crucible.speed();
+        for (int y = 0; y < 2; y++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(HEART.offset(3, y, z), Content.MOON_BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.EAST));
+                helper.setBlock(HEART.offset(-3, y, z), Content.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, Direction.WEST));
+            }
+        }
+        helper.startSequence().thenWaitUntil(() -> helper.assertTrue(crucible.moonBellows() == 6 && crucible.bellows() == 8, "Mondbälge zählen nicht")).thenExecute(() ->
+                helper.assertTrue(Math.abs(crucible.speed() / before - 14) < 0.01, "Tempo: " + crucible.speed() / before)).thenSucceed();
+    }
+
+    /** Ohne Allthemodium werden dessen Sachen beim Laden zu Sternenmetallen, mit Verzauberung und Menge. */
+    @GameTest(template = "empty")
+    public static void oldMetalsBecomeStellarOnes(GameTestHelper helper) {
+        boolean there = ModList.get().isLoaded("allthemodium");
+        String[][] pairs = {{"allthemodium_ingot", "moon_silver_ingot"}, {"vibranium_block", "lightning_gold_block"}, {"unobtainium_nugget", "void_steel_nugget"},
+                {"raw_vibranium", "lightning_gold_ingot"}, {"unobtainium_vibranium_alloy_ingot", "void_steel_ingot"}, {"allthemodium_pickaxe", "moon_silver_pickaxe"}};
+        for (String[] pair : pairs) {
+            CompoundTag tag = new CompoundTag();
+            tag.putString("id", "allthemodium:" + pair[0]);
+            tag.putInt("count", 1);
+            ItemStack loaded = ItemStack.parseOptional(helper.getLevel().registryAccess(), tag);
+            String wanted = there ? "allthemodium:" + pair[0] : "sternengiesserei:" + pair[1];
+            helper.assertTrue(BuiltInRegistries.ITEM.getKey(loaded.getItem()).toString().equals(wanted), pair[0] + " wird zu " + loaded);
+        }
+        CompoundTag placed = new CompoundTag();
+        placed.putString("Name", "allthemodium:unobtainium_block");
+        Block block = NbtUtils.readBlockState(helper.getLevel().holderLookup(Registries.BLOCK), placed).getBlock();
+        helper.assertTrue(there || block.asItem() == block(Metal.VOID_STEEL), "Der alte Block wird zu " + block);
+        helper.assertTrue(!Casts.result(Metal.VIBRANIUM, Shape.INGOT).isEmpty(), "Altes flüssiges Metall steckt im Tiegel fest");
         helper.succeed();
     }
 
@@ -479,6 +642,22 @@ public final class FoundryGameTests {
         }
         equal(helper, 9, gone, "Abgebaute Blöcke");
         equal(helper, 9, pickaxe.getDamageValue(), "Abnutzung");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void voidPickaxeDigsFiveWideIntoTheInventory(GameTestHelper helper) {
+        for (BlockPos pos : BlockPos.betweenClosed(4, 4, 5, 10, 9, 6)) {
+            helper.setBlock(pos, Blocks.STONE);
+        }
+        FakePlayer player = player(helper);
+        player.setGameMode(GameType.SURVIVAL);
+        player.setYRot(0);
+        player.setXRot(0);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Content.TOOLS.get(Metal.VOID_STEEL).get(Shape.PICKAXE).get()));
+        helper.assertTrue(player.gameMode.destroyBlock(helper.absolutePos(new BlockPos(7, 6, 5))), "Abbauen geht nicht");
+        equal(helper, 25, player.getInventory().countItem(Items.COBBLESTONE), "Bruchstein im Inventar");
+        helper.assertItemEntityNotPresent(Items.COBBLESTONE, new BlockPos(7, 6, 5), 6);
         helper.succeed();
     }
 

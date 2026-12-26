@@ -320,7 +320,7 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
         Component[] lines = {
                 text("speed", number(crucible.speed())),
                 text("yield", String.format(Locale.GERMANY, "%.2f", FoundryMath.yield(stage, refined) / (double) FoundryMath.INGOT)),
-                text("bellows", crucible.bellows(), FoundryMath.MAX_BELLOWS),
+                text(crucible.moonBellows() > 0 ? "bellows.moon" : "bellows", crucible.bellows(), FoundryMath.MAX_BELLOWS),
                 text("sky", crucible.openColumns(), crucible.room() == null ? 0 : crucible.room().columns())};
         String[] tips = {"speed.tip", "yield.tip", "bellows.tip", "sky.tip"};
         for (int i = 0; i < lines.length; i++) {
@@ -351,7 +351,7 @@ public final class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> 
         Component name = name(Content.molten(metal, 1));
         boolean ready = crucible.canUpgrade();
         List<Component> tip = List.of(text("upgrade", stage + 1), text("upgrade.cost", cost / FoundryMath.INGOT, name).withStyle(ready ? ChatFormatting.GREEN : ChatFormatting.GOLD),
-                text("upgrade.gain", number(FoundryMath.speed(stage + 1, 0) / FoundryMath.speed(stage, 0))).withStyle(ChatFormatting.GRAY),
+                text("upgrade.gain", number(FoundryMath.speed(stage + 1, 0, 0) / FoundryMath.speed(stage, 0, 0))).withStyle(ChatFormatting.GRAY),
                 text("upgrade.tip").withStyle(ChatFormatting.GRAY));
         button(g, x, y, SIDE_W, 18, text("upgrade", stage + 1), ready, ready, mouseX, mouseY, tip, b -> send(Op.UPGRADE, 0));
         g.fill(x, y + 20, x + SIDE_W, y + 24, DARK);

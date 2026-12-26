@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MMM",
+    "LBL",
+    "MMM"
+  ],
+  "key": {
+    "M": {
+      "tag": "c:ingots/moon_silver"
+    },
+    "B": {
+      "item": "sternengiesserei:bellows"
+    },
+    "L": {
+      "tag": "c:leathers"
+    }
+  },
+  "result": {
+    "id": "sternengiesserei:moon_bellows",
+    "count": 1
+  }
+}

@@ -2,6 +2,7 @@ package io.github.stanis360.sternengiesserei.block;
 
 import io.github.stanis360.sternengiesserei.Content;
 import io.github.stanis360.sternengiesserei.cast.Casts;
+import io.github.stanis360.sternengiesserei.cast.Refining;
 import io.github.stanis360.sternengiesserei.item.MoldItem;
 import io.github.stanis360.sternengiesserei.logic.FoundryMath;
 import io.github.stanis360.sternengiesserei.logic.Metal;
@@ -44,6 +45,8 @@ public final class WheelBlockEntity extends BlockEntity implements FlowTarget {
     private int stage = 1;
     private double work;
     private boolean turning;
+    /** Mondsilber ist da, aber der Blitzspule fehlt Strom. */
+    private boolean waiting;
     private long lastCast;
     private boolean dirty;
 
@@ -107,15 +110,20 @@ public final class WheelBlockEntity extends BlockEntity implements FlowTarget {
     void serverTick() {
         long time = level.getGameTime();
         Shape shape = shape();
-        ItemStack result = result();
+        Metal metal = Content.metal(fluid.getFluid());
+        Metal target = shape == null || metal == null ? metal : Refining.target(level, worldPosition, metal, shape);
+        ItemStack result = shape == null || target == null ? ItemStack.EMPTY : Casts.result(target, shape);
         if (shape != null && !result.isEmpty() && fluid.getAmount() >= shape.cost) {
             work = Math.min(work + FoundryMath.wheel(stage) / 20.0, Math.max(1, FoundryMath.wheel(stage) / 5.0));
             int count = Math.min((int) work, fluid.getAmount() / shape.cost);
+            count = Refining.affordable(level, worldPosition, target, shape, count);
+            waiting = count == 0 && work >= 1;
             while (count > 0) {
                 int batch = Math.min(count, result.getMaxStackSize());
                 ItemStack rest = ItemHandlerHelper.insertItemStacked(items, result.copyWithCount(batch), false);
                 int done = batch - rest.getCount();
                 fluid.shrink(done * shape.cost);
+                Refining.pay(level, worldPosition, target, shape, done);
                 work -= done;
                 count -= done;
                 if (done > 0) {
@@ -205,7 +213,8 @@ public final class WheelBlockEntity extends BlockEntity implements FlowTarget {
         return Content.INGOTS.get(switch (stage) {
             case 1 -> Metal.STAR_STEEL;
             case 2 -> Metal.COMET_GOLD;
-            default -> Metal.NOVA;
+            case 3 -> Metal.NOVA;
+            default -> Metal.MOON_SILVER;
         }).get();
     }
 
@@ -221,7 +230,7 @@ public final class WheelBlockEntity extends BlockEntity implements FlowTarget {
     }
 
     private void info(Player player) {
-        player.displayClientMessage(mold.isEmpty() ? Component.translatable("message.sternengiesserei.wheel.needs_mold")
+        player.displayClientMessage(waiting ? Component.translatable("message.sternengiesserei.coil.waits") : mold.isEmpty() ? Component.translatable("message.sternengiesserei.wheel.needs_mold")
                 : Component.translatable("message.sternengiesserei.wheel.info", stage, FoundryMath.wheel(stage)), true);
     }
 

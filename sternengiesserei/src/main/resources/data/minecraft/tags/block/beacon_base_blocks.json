@@ -3,6 +3,9 @@
     "sternengiesserei:ember_copper_block",
     "sternengiesserei:star_steel_block",
     "sternengiesserei:comet_gold_block",
-    "sternengiesserei:nova_block"
+    "sternengiesserei:nova_block",
+    "sternengiesserei:moon_silver_block",
+    "sternengiesserei:lightning_gold_block",
+    "sternengiesserei:void_steel_block"
   ]
 }

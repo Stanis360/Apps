@@ -24,7 +24,7 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.neoforge.event.level.BlockDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
-/** Die Gaben der Legierungen: Glut schmilzt, Sternenstahl heilt nachts, Kometengold gräbt breit, Nova kann mehr als alle. */
+/** Die Gaben der Legierungen: Glut schmilzt, Sternenstahl heilt nachts, Kometengold gräbt breit, Nova kann alles davon. Die Sternenmetalle gehen darüber hinaus. */
 public final class Gifts {
     private static boolean digging;
 
@@ -50,14 +50,37 @@ public final class Gifts {
         }
     }
 
-    /** Kometengold und Nova: 3 x 3 auf einmal, beim Schleichen nur ein Block. */
+    /** Blitzgold und Leerenstahl: Abgebautes springt gleich ins Inventar. */
+    public static void collectDrops(BlockDropsEvent event) {
+        if (event.isCanceled() || !(event.getBreaker() instanceof Player player) || !(event.getTool().getItem() instanceof AlloyTools.Alloyed tool)
+                || tool.metal() != Metal.LIGHTNING_GOLD && tool.metal() != Metal.VOID_STEEL) {
+            return;
+        }
+        event.getDrops().removeIf(drop -> {
+            ItemStack rest = drop.getItem().copy();
+            player.getInventory().add(rest);
+            drop.setItem(rest);
+            return rest.isEmpty();
+        });
+    }
+
+    /** Wie weit ein Werkzeug um den abgebauten Block herum gräbt. */
+    private static int reach(Metal metal) {
+        return switch (metal) {
+            case COMET_GOLD, NOVA, LIGHTNING_GOLD -> 1;
+            case VOID_STEEL -> 2;
+            default -> 0;
+        };
+    }
+
+    /** Kometengold, Nova und Blitzgold 3 x 3, Leerenstahl 5 x 5 auf einmal, beim Schleichen nur ein Block. */
     public static void digWide(BlockEvent.BreakEvent event) {
         if (digging || !(event.getPlayer() instanceof ServerPlayer player) || player.isShiftKeyDown() || player.isCreative()) {
             return;
         }
         ItemStack held = player.getMainHandItem();
         if (!(held.getItem() instanceof AlloyTools.Alloyed tool) || tool instanceof AlloyTools.Sword
-                || tool.metal() != Metal.COMET_GOLD && tool.metal() != Metal.NOVA || !held.isCorrectToolForDrops(event.getState())) {
+                || reach(tool.metal()) == 0 || !held.isCorrectToolForDrops(event.getState())) {
             return;
         }
         Level level = player.level();
@@ -65,10 +88,11 @@ public final class Gifts {
         HitResult hit = player.pick(player.blockInteractionRange() + 1, 1, false);
         Direction face = hit instanceof BlockHitResult block && block.getType() == HitResult.Type.BLOCK ? block.getDirection() : Direction.getNearest(player.getLookAngle());
         float hardness = event.getState().getDestroySpeed(level, center);
+        int reach = reach(tool.metal());
         digging = true;
         try {
-            for (int a = -1; a <= 1; a++) {
-                for (int b = -1; b <= 1; b++) {
+            for (int a = -reach; a <= reach; a++) {
+                for (int b = -reach; b <= reach; b++) {
                     BlockPos pos = switch (face.getAxis()) {
                         case X -> center.offset(0, a, b);
                         case Y -> center.offset(a, 0, b);
@@ -102,7 +126,12 @@ public final class Gifts {
     }
 
     static float nightBonus(Metal metal, Level level) {
-        return (metal == Metal.STAR_STEEL || metal == Metal.NOVA) && isNight(level) ? 4 : 0;
+        return (metal == Metal.STAR_STEEL || metal == Metal.NOVA || metal == Metal.MOON_SILVER) && isNight(level) ? 4 : 0;
+    }
+
+    /** Leerenstahl: reißt dem Gegner zusätzlich ein Zehntel seines ganzen Lebens weg, höchstens 200. */
+    static float voidBonus(Metal metal, Entity target) {
+        return metal == Metal.VOID_STEEL && target instanceof LivingEntity living ? Math.min(200, living.getMaxHealth() * 0.1f) : 0;
     }
 
     static void strike(Metal metal, LivingEntity target, LivingEntity attacker) {
@@ -119,5 +148,27 @@ public final class Gifts {
             level.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY(0.5), target.getZ(), 14, 0.6, 0.3, 0.6, 0.08);
             level.playSound(null, target.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8f, 1.5f);
         }
+        if ((metal == Metal.LIGHTNING_GOLD || metal == Metal.VOID_STEEL) && attacker instanceof Player player && target.level() instanceof ServerLevel level) {
+            chain(metal == Metal.VOID_STEEL ? 24 : 14, target, player, level);
+        }
+    }
+
+    /** Der Schlag springt auf bis zu acht Monster in der Nähe über. */
+    private static void chain(float damage, LivingEntity target, Player player, ServerLevel level) {
+        int left = 8;
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(6))) {
+            if (left == 0) {
+                break;
+            }
+            if (near != target && near instanceof Enemy && near.isAlive()) {
+                near.hurt(level.damageSources().playerAttack(player), damage);
+                left--;
+                for (int i = 0; i <= 8; i++) {
+                    var at = target.getBoundingBox().getCenter().lerp(near.getBoundingBox().getCenter(), i / 8.0);
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 2, 0.08, 0.08, 0.08, 0.02);
+                }
+            }
+        }
+        level.playSound(null, target.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.25f, 1.7f);
     }
 }

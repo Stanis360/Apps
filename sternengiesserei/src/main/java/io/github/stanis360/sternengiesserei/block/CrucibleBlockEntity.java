@@ -5,6 +5,7 @@ import io.github.stanis360.sternengiesserei.FoundryConfig;
 import io.github.stanis360.sternengiesserei.Sternengiesserei;
 import io.github.stanis360.sternengiesserei.cast.AlloyRecipe;
 import io.github.stanis360.sternengiesserei.cast.Melting;
+import io.github.stanis360.sternengiesserei.cast.Refining;
 import io.github.stanis360.sternengiesserei.logic.FoundryMath;
 import io.github.stanis360.sternengiesserei.logic.Metal;
 import io.github.stanis360.sternengiesserei.menu.CrucibleMenu;
@@ -89,6 +90,7 @@ public final class CrucibleBlockEntity extends BlockEntity {
     private Room room;
     private List<BlockPos> shell = List.of();
     private int bellows;
+    private int moonBellows;
     private int openColumns;
     private boolean recheck = true;
 
@@ -129,6 +131,10 @@ public final class CrucibleBlockEntity extends BlockEntity {
 
     public int bellows() {
         return bellows;
+    }
+
+    public int moonBellows() {
+        return moonBellows;
     }
 
     public int openColumns() {
@@ -192,7 +198,7 @@ public final class CrucibleBlockEntity extends BlockEntity {
 
     /** Barren-Portionen pro Sekunde. */
     public double speed() {
-        return FoundryMath.speed(stage, bellows) * FoundryConfig.SPEED.get();
+        return FoundryMath.speed(stage, bellows - moonBellows, moonBellows) * FoundryConfig.SPEED.get();
     }
 
     public double fuelPerPortion() {
@@ -257,21 +263,27 @@ public final class CrucibleBlockEntity extends BlockEntity {
             return;
         }
         int pumps = 0;
+        int moon = 0;
         for (BlockPos pos : shell) {
             for (Direction side : Direction.Plane.HORIZONTAL) {
                 BlockState state = level.getBlockState(pos.relative(side));
-                pumps += state.is(Content.BELLOWS) && state.getValue(BellowsBlock.FACING) == side ? 1 : 0;
+                if (state.getBlock() instanceof BellowsBlock && state.getValue(BellowsBlock.FACING) == side) {
+                    pumps++;
+                    moon += state.is(Content.MOON_BELLOWS) ? 1 : 0;
+                }
             }
         }
         pumps = Math.min(pumps, FoundryMath.MAX_BELLOWS);
+        moon = Math.min(moon, pumps);
         int open = 0;
         for (int x = room.min().getX(); x <= room.max().getX(); x++) {
             for (int z = room.min().getZ(); z <= room.max().getZ(); z++) {
                 open += level.canSeeSky(new BlockPos(x, room.max().getY() + 1, z)) ? 1 : 0;
             }
         }
-        if (pumps != bellows || open != openColumns) {
+        if (pumps != bellows || moon != moonBellows || open != openColumns) {
             bellows = pumps;
+            moonBellows = moon;
             openColumns = open;
             touch();
         }
@@ -523,17 +535,12 @@ public final class CrucibleBlockEntity extends BlockEntity {
 
     // ---------------------------------------------------------------- Sternschnuppen
 
-    static boolean isStarry(Level level) {
-        long time = level.getDayTime() % 24000;
-        return level.dimensionType().hasSkyLight() && (level.dimensionType().hasFixedTime() ? level.isNight() : time > 13000 && time < 23000);
-    }
-
     private void stars(long time) {
         if (star >= 0) {
             if (time >= starLands) {
                 land();
             }
-        } else if (openColumns > 0 && isStarry(level)) {
+        } else if (openColumns > 0 && Refining.isStarry(level)) {
             double chance = FoundryConfig.STARS.get() / FoundryMath.starInterval(openColumns);
             if (level.random.nextDouble() < chance) {
                 throwStar();
@@ -980,6 +987,7 @@ public final class CrucibleBlockEntity extends BlockEntity {
             work = tag.getDouble("work");
             needed = Math.max(0.01, tag.getDouble("needed"));
             bellows = tag.getInt("bellows");
+            moonBellows = tag.getInt("moon_bellows");
             openColumns = tag.getInt("open");
             Room next = tag.contains("room") ? new Room(corner(tag.getIntArray("room"), 0), corner(tag.getIntArray("room"), 3)) : null;
             if (level != null && level.isClientSide && (next == null ? room != null : !next.equals(room))) {
@@ -1003,6 +1011,7 @@ public final class CrucibleBlockEntity extends BlockEntity {
         tag.putDouble("work", work);
         tag.putDouble("needed", needed);
         tag.putInt("bellows", bellows);
+        tag.putInt("moon_bellows", moonBellows);
         tag.putInt("open", openColumns);
         if (room != null) {
             tag.putIntArray("room", new int[] {room.min().getX(), room.min().getY(), room.min().getZ(), room.max().getX(), room.max().getY(), room.max().getZ()});

@@ -10,6 +10,10 @@ import io.github.stanis360.sternengiesserei.block.ChannelBlockEntity;
 import io.github.stanis360.sternengiesserei.block.CrucibleBlock;
 import io.github.stanis360.sternengiesserei.block.CrucibleBlockEntity;
 import io.github.stanis360.sternengiesserei.block.FoundryGlassBlock;
+import io.github.stanis360.sternengiesserei.block.LightningCellBlock;
+import io.github.stanis360.sternengiesserei.block.LightningCellBlockEntity;
+import io.github.stanis360.sternengiesserei.block.LightningCoilBlock;
+import io.github.stanis360.sternengiesserei.block.LightningCoilBlockEntity;
 import io.github.stanis360.sternengiesserei.block.TapBlock;
 import io.github.stanis360.sternengiesserei.block.TapBlockEntity;
 import io.github.stanis360.sternengiesserei.block.WallBlock;
@@ -20,6 +24,7 @@ import io.github.stanis360.sternengiesserei.cast.MeltRecipe;
 import io.github.stanis360.sternengiesserei.item.AlloyTools;
 import io.github.stanis360.sternengiesserei.item.HintBlockItem;
 import io.github.stanis360.sternengiesserei.item.MoldItem;
+import io.github.stanis360.sternengiesserei.logic.FoundryMath;
 import io.github.stanis360.sternengiesserei.logic.Metal;
 import io.github.stanis360.sternengiesserei.logic.Shape;
 import io.github.stanis360.sternengiesserei.menu.CrucibleMenu;
@@ -144,16 +149,22 @@ public final class Content {
             brick().sound(SoundType.GLASS).noOcclusion().lightLevel(s -> s.getValue(FoundryGlassBlock.LIT) ? 11 : 0)
                     .isViewBlocking((state, level, pos) -> false).isSuffocating((state, level, pos) -> false));
     public static final DeferredBlock<BellowsBlock> BELLOWS = block("bellows", BellowsBlock::new, metal().sound(SoundType.WOOD));
+    /** Zählt wie vier Blasebälge. */
+    public static final DeferredBlock<BellowsBlock> MOON_BELLOWS = block("moon_bellows", BellowsBlock::new, metal().sound(SoundType.WOOD));
     public static final DeferredBlock<TapBlock> TAP = block("tap", TapBlock::new, metal());
     public static final DeferredBlock<ChannelBlock> CHANNEL = block("channel", ChannelBlock::new, metal());
     public static final DeferredBlock<CasterBlock> TABLE = block("casting_table", p -> new CasterBlock(p, false), metal());
     public static final DeferredBlock<CasterBlock> BASIN = block("casting_basin", p -> new CasterBlock(p, true), metal());
     public static final DeferredBlock<WheelBlock> WHEEL = block("casting_wheel", WheelBlock::new, metal());
+    public static final DeferredBlock<LightningCoilBlock> COIL = block("lightning_coil", LightningCoilBlock::new,
+            metal().sound(SoundType.COPPER).lightLevel(s -> s.getValue(LightningCoilBlock.LIT) ? 9 : 0));
+    public static final DeferredBlock<LightningCellBlock> CELL = block("lightning_cell", LightningCellBlock::new,
+            brick().sound(SoundType.COPPER_BULB).lightLevel(s -> s.getValue(LightningCellBlock.CHARGE) * 3));
 
     public static final Supplier<BlockEntityType<CrucibleBlockEntity>> CRUCIBLE_ENTITY = BLOCK_ENTITIES.register("crucible",
             () -> BlockEntityType.Builder.of(CrucibleBlockEntity::new, CRUCIBLE.get()).build(null));
     public static final Supplier<BlockEntityType<BellowsBlockEntity>> BELLOWS_ENTITY = BLOCK_ENTITIES.register("bellows",
-            () -> BlockEntityType.Builder.of(BellowsBlockEntity::new, BELLOWS.get()).build(null));
+            () -> BlockEntityType.Builder.of(BellowsBlockEntity::new, BELLOWS.get(), MOON_BELLOWS.get()).build(null));
     public static final Supplier<BlockEntityType<TapBlockEntity>> TAP_ENTITY = BLOCK_ENTITIES.register("tap",
             () -> BlockEntityType.Builder.of(TapBlockEntity::new, TAP.get()).build(null));
     public static final Supplier<BlockEntityType<ChannelBlockEntity>> CHANNEL_ENTITY = BLOCK_ENTITIES.register("channel",
@@ -162,6 +173,10 @@ public final class Content {
             () -> BlockEntityType.Builder.of(CasterBlockEntity::new, TABLE.get(), BASIN.get()).build(null));
     public static final Supplier<BlockEntityType<WheelBlockEntity>> WHEEL_ENTITY = BLOCK_ENTITIES.register("casting_wheel",
             () -> BlockEntityType.Builder.of(WheelBlockEntity::new, WHEEL.get()).build(null));
+    public static final Supplier<BlockEntityType<LightningCoilBlockEntity>> COIL_ENTITY = BLOCK_ENTITIES.register("lightning_coil",
+            () -> BlockEntityType.Builder.of(LightningCoilBlockEntity::new, COIL.get()).build(null));
+    public static final Supplier<BlockEntityType<LightningCellBlockEntity>> CELL_ENTITY = BLOCK_ENTITIES.register("lightning_cell",
+            () -> BlockEntityType.Builder.of(LightningCellBlockEntity::new, CELL.get()).build(null));
 
     public static final Supplier<MenuType<CrucibleMenu>> CRUCIBLE_MENU = MENUS.register("crucible", () -> IMenuTypeExtension.create(CrucibleMenu::new));
 
@@ -176,7 +191,10 @@ public final class Content {
 
     /** Welche Stufe ein abgebautes Gießrad hatte. */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WHEEL_LEVEL = COMPONENTS.registerComponentType("wheel_level",
-            b -> b.persistent(Codec.intRange(1, 4)).networkSynchronized(ByteBufCodecs.VAR_INT));
+            b -> b.persistent(Codec.intRange(1, FoundryMath.WHEEL_LEVELS)).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Der Strom in einem abgebauten Blitzspeicher. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Long>> CELL_ENERGY = COMPONENTS.registerComponentType("cell_energy",
+            b -> b.persistent(Codec.LONG).networkSynchronized(ByteBufCodecs.VAR_LONG));
 
     public static final DeferredItem<Item> BLANK_MOLD = ITEMS.registerSimpleItem("blank_mold");
     public static final Map<Shape, DeferredItem<MoldItem>> MOLDS = new EnumMap<>(Shape.class);
@@ -193,11 +211,11 @@ public final class Content {
             if (!metal.own) {
                 continue;
             }
-            Item.Properties properties = metal == Metal.NOVA ? new Item.Properties().fireResistant() : new Item.Properties();
+            Item.Properties properties = metal == Metal.NOVA || metal.stellar() ? new Item.Properties().fireResistant() : new Item.Properties();
             INGOTS.put(metal, ITEMS.registerSimpleItem(metal.id() + "_ingot", properties));
             NUGGETS.put(metal, ITEMS.registerSimpleItem(metal.id() + "_nugget", properties));
             var block = BLOCKS.registerSimpleBlock(metal.id() + "_block", BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(5, 8)
-                    .sound(SoundType.METAL).requiresCorrectToolForDrops().lightLevel(s -> metal == Metal.EMBER_COPPER ? 4 : metal == Metal.NOVA ? 10 : 6));
+                    .sound(SoundType.METAL).requiresCorrectToolForDrops().lightLevel(s -> metal == Metal.EMBER_COPPER ? 4 : metal == Metal.NOVA || metal.stellar() ? 10 : 6));
             METAL_BLOCKS.put(metal, ITEMS.registerSimpleBlockItem(block, properties));
             Map<Shape, DeferredItem<? extends Item>> tools = new EnumMap<>(Shape.class);
             tools.put(Shape.PICKAXE, ITEMS.registerItem(metal.id() + "_pickaxe", p -> new AlloyTools.Pickaxe(metal, p)));
@@ -228,6 +246,7 @@ public final class Content {
     public static void register(IEventBus bus) {
         COMPONENTS.register(bus);
         FLUID_TYPES.register(bus);
+        Heirlooms.register(ITEMS, BLOCKS);
         FLUIDS.register(bus);
         BLOCKS.register(bus);
         ITEMS.register(bus);

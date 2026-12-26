@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/lightning_gold"
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:lightning_gold_ingot",
+    "count": 9
+  }
+}

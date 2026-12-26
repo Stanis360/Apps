@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "c:ingots/void_steel"
+    }
+  ],
+  "result": {
+    "id": "sternengiesserei:void_steel_nugget",
+    "count": 9
+  }
+}

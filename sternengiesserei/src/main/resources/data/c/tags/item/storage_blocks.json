@@ -3,6 +3,9 @@
     "#c:storage_blocks/ember_copper",
     "#c:storage_blocks/star_steel",
     "#c:storage_blocks/comet_gold",
-    "#c:storage_blocks/nova"
+    "#c:storage_blocks/nova",
+    "#c:storage_blocks/moon_silver",
+    "#c:storage_blocks/lightning_gold",
+    "#c:storage_blocks/void_steel"
   ]
 }
