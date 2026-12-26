@@ -57,7 +57,7 @@
   "gui.lebendeswerk.suit_hint": "Click: on or off. Shift-click: remove. To install: hold a module and right-click.",
   "gui.lebendeswerk.not_worn": "%s not worn",
   "gui.lebendeswerk.no_grafts": "No modules yet",
-  "gui.lebendeswerk.graft_menu": "Switch modules: wear it and press K",
+  "gui.lebendeswerk.graft_menu": "Switch modules: wear it and press %s",
   "gui.lebendeswerk.graft_level": "%s, level %s of %s",
   "gui.lebendeswerk.installed": "%s is now in: %s",
   "gui.lebendeswerk.no_fit": "Wear the matching suit part first. It may also be full already.",

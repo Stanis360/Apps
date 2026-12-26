@@ -119,7 +119,7 @@ public interface Living {
             }
         }
         lines.addAll(found);
-        lines.add(Component.translatable(found.isEmpty() ? "gui.lebendeswerk.no_grafts" : "gui.lebendeswerk.graft_menu").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add((found.isEmpty() ? Component.translatable("gui.lebendeswerk.no_grafts") : Component.translatable("gui.lebendeswerk.graft_menu", Component.keybind("key.lebendeswerk.suit"))).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     static Component name(Graft graft, int level) {

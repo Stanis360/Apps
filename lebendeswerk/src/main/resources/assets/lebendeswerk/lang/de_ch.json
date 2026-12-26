@@ -57,7 +57,7 @@
   "gui.lebendeswerk.suit_hint": "Klick: an oder aus. Umschalt-Klick: herausnehmen. Einsetzen: Modul in die Hand und Rechtsklick.",
   "gui.lebendeswerk.not_worn": "%s nicht angezogen",
   "gui.lebendeswerk.no_grafts": "Noch keine Module",
-  "gui.lebendeswerk.graft_menu": "Module schalten: Anzug anziehen und Taste K",
+  "gui.lebendeswerk.graft_menu": "Module schalten: Anzug anziehen und Taste %s",
   "gui.lebendeswerk.graft_level": "%s, Stufe %s von %s",
   "gui.lebendeswerk.installed": "%s sitzt jetzt in: %s",
   "gui.lebendeswerk.no_fit": "Zieh zuerst das passende Anzugteil an. Vielleicht ist es auch schon voll.",

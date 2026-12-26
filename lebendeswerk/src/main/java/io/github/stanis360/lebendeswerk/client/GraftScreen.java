@@ -1,5 +1,6 @@
 package io.github.stanis360.lebendeswerk.client;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.logic.Graft;
@@ -16,12 +17,13 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
 /** Alle Module des getragenen Anzugs auf einen Blick. Klick schaltet um, Umschalt-Klick nimmt heraus. */
 public final class GraftScreen extends Screen {
-    static final KeyMapping KEY = new KeyMapping("key.lebendeswerk.suit", GLFW.GLFW_KEY_K, "itemGroup.lebendeswerk");
+    static final KeyMapping KEY = new KeyMapping("key.lebendeswerk.suit", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_K, "itemGroup.lebendeswerk");
     private static final EquipmentSlot[] ROWS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final int WIDTH = 236;
     private static final int ROW = 44;
