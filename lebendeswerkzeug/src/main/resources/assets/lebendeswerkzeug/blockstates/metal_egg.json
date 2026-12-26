@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "cracks=0": {
+      "model": "lebendeswerkzeug:block/metal_egg_0"
+    },
+    "cracks=1": {
+      "model": "lebendeswerkzeug:block/metal_egg_1"
+    },
+    "cracks=2": {
+      "model": "lebendeswerkzeug:block/metal_egg_2"
+    },
+    "cracks=3": {
+      "model": "lebendeswerkzeug:block/metal_egg_3"
+    }
+  }
+}

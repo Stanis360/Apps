@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:stage_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_chest"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.sent_home"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.sent_home.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerkzeug:offshoot",
+  "display": {
+    "icon": {
+      "id": "minecraft:bone_meal"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerkzeug.offshoot_grown"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerkzeug.offshoot_grown.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
