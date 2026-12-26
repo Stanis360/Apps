@@ -4,14 +4,10 @@ def kapitel(Kapitel):
     q = k.quest
 
     # --- Das Loch ---------------------------------------------------------
-    q("kondensator", "Zu viel von allem", 0, 0, ["ae2:condenser", ("ae2:matter_ball", 2)], """
-        Der Materiekondensator frisst, was du nicht brauchst, und presst 256 Gegenstände zu einer Materiekugel.
-        Dafür muss eine 1k-Speicherkomponente in ihm stecken. Ein Exportbus mit Bruchstein erledigt den Rest.
-        """, "ende3", [("minecraft:obsidian", 16), 60], "haupt")
     q("loch", "Der Loch-Sockel", 2, 0, ["schwarzesloch:hole"], """
-        Obsidian außen, oben eine Enderperle, in der Mitte ein Stahlgehäuse zwischen zwei Materiekugeln.
-        Stell ihn frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen.
-        """, "kondensator", [("minecraft:cobblestone", 64), 100], "ziel", bild="loch")
+        Obsidian außen, oben eine Enderperle, in der Mitte ein Winzgetriebe zwischen zwei Stück dreifach komprimiertem Bruchstein (Cobblestone 3x).
+        Komprimieren heißt: neunmal dasselbe in die Werkbank, und das dreimal hintereinander. Materiekugeln aus AE2 gehen auch. Stell den Sockel frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen.
+        """, "ende3", [("minecraft:cobblestone", 64), 100], "ziel", bild="loch")
     q("mikroloch", "Es hat Hunger", 4, 0, [("haken", "Über dem Sockel schwebt ein Mikroloch")], """
         Klick mit einem Stapel Bruchstein auf den Sockel. Ab 64 Stück geht das Licht aus und das Loch an.
         """, "loch", [("minecraft:glass", 16), 30], "haupt", "minecraft:cobblestone")
@@ -60,7 +56,7 @@ def kapitel(Kapitel):
         Seltene Beute fällt öfter. Das lohnt sich, sobald du Schädel von Witherskeletten sammelst.
         """, "pluenderung", [("minecraft:emerald", 16), 60])
     q("haltering3", "Stellares Loch", 16, 0, ["schwarzesloch:ring_tier_3"], """
-        Goldblöcke und Lohenruten. Danach braucht das Loch 15.000 Masse, also häng einen Exportbus mit Bruchstein darüber.
+        Goldblöcke und Lohenruten. Danach braucht das Loch 15.000 Masse, also häng ein Rohr oder einen Trichter mit Bruchstein darüber.
         Metallblöcke zählen dreißigfach.
         """, "kollision", [("minecraft:gold_block", 2), 150], "ziel")
     q("dunkle_materie", "Dunkle Materie", 18, 0, [("schwarzesloch:dark_matter", 4)], """
@@ -101,27 +97,6 @@ def kapitel(Kapitel):
         Der Schatten des Drachen spuckt keine Flammen, nur Beute. Leg seinen Schatten in den Quasar und warte auf den Drachenatem.
         """, "quasar", [("minecraft:dragon_head", 1), 300], "probe")
 
-    # --- Mekanism und AE2 -------------------------------------------------
-    q("chemiezelle", "Gase im Netz", 2, -6, ["appmek:chemical_cell_housing", "appmek:chemical_storage_cell_4k"], """
-        Applied Mekanistics legt Sauerstoff, Chlor und alles andere aus Mekanism in dein ME-Netz. Schluss mit Tankreihen.
-        """, "loch", [("ae2:fluix_crystal", 16), 60])
-    q("ultimativ", "Ultimative Schaltkreise", 4, -6, [("mekanism:ultimate_control_circuit", 4)], """
-        Atomlegierung statt Diamant. Der Legierung hilft raffinierter Obsidian im Infusor.
-        """, "chemiezelle", [("mekanism:alloy_atomic", 4), 80])
-    q("speicher_mega", "Eine Million Bytes", 2, -8, ["megacells:item_storage_cell_1m"], """
-        Das Loch liefert mehr, als eine 64k-Zelle fasst. MEGA Cells macht dort weiter, wo AE2 aufhört.
-        """, "chemiezelle", [("megacells:sky_steel_ingot", 8), 150])
-    q("teleport", "Von Insel zu Insel", 4, -8, ["mekanism:teleporter", ("mekanism:teleporter_frame", 9)], """
-        Neun Rahmen bilden ein Tor, der Teleporter kommt dazu, zwei Tore mit gleichem Namen finden sich.
-        """, "ultimativ", [("mekanism:teleporter_frame", 9), 80])
-    q("polonium", "Polonium ohne Reaktor", 18, -6, [("mekanism:pellet_polonium", 2), ("mekanism:pellet_plutonium", 1)], """
-        Dunkle Materie mit Fluorit ergibt Polonium, mit Uran Plutonium. Kein Spaltreaktor, keine Strahlung, keine Eile.
-        """, ["dunkle_materie", "ultimativ"], [("mekanism:hdpe_sheet", 16), 150])
-    q("mekatool", "Das eine Werkzeug", 20, -6, ["mekanism:meka_tool"], """
-        Schaufel, Axt, Spitzhacke und mehr in einem. Module baust du an der Umbaustation ein.
-        Für die Induktionszelle brauchst du Lithium, das kommt aus Wasser im Verdunstungsturm.
-        """, "polonium", [("mekanism:module_base", 2), 150], "probe")
-
     # --- Die Stromquelle wird fertig --------------------------------------
     k.meilenstein("strom4", "Eine Viertelmillion", 24, -4, """
         Vierte Stufe, bis zu 290.000 FE pro Tick. Ein großes Loch frisst einen guten Teil davon.
@@ -135,13 +110,6 @@ def kapitel(Kapitel):
         """, ["strom5", "zwilling"], [("minecraft:bone_block", 16), ("minecraft:oak_sapling", 16), 500], "ziel")
 
     # --- AE2 am Limit -----------------------------------------------------
-    q("beschleuniger", "Rechnen im Akkord", 2, -10, ["expandedae:exp_crafting_accelerator_16"], """
-        Zwei Beschleuniger ergeben immer den nächstgrößeren. So passt ein ganzer Rechner in wenige Blöcke.
-        """, "speicher_mega", [("ae2:engineering_processor", 8), 150])
-    q("funk_unendlich", "Empfang überall", 22, -2, ["aeinfinitybooster:infinity_card"], """
-        Steck die Karte in deinen drahtlosen Zugriffspunkt. Danach reicht das Lager so weit wie die Welt.
-        Eine zweite Karte schafft es sogar in andere Dimensionen.
-        """, "netherstern", [("minecraft:ender_eye", 8), 200])
 
     q("obsidianofen", "Eine Sekunde", 20, 4, ["ironfurnaces:obsidian_furnace"], """
         Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde.

@@ -1,0 +1,19 @@
+{
+  "item.flickwerk.small_talisman": "Kleiner Reparatur-Talisman",
+  "item.flickwerk.talisman": "Reparatur-Talisman",
+  "item.flickwerk.large_talisman": "Großer Reparatur-Talisman",
+  "tooltip.flickwerk.talisman": "Repariert von selbst alles, was du dabeihast. Es reicht, ihn im Inventar zu haben.",
+  "tooltip.flickwerk.rate": "Haltbarkeit pro Sekunde: %s je Gegenstand",
+  "jei.flickwerk.talisman": "Im Inventar oder im Anhänger-Platz repariert er Werkzeug, Waffen und Rüstung von selbst. Mehrere zählen nicht zusammen, der beste gilt.\n\nWas du gerade in der Hand hältst, ist dran, sobald du kurz pausierst.\n\nSchneller geht es von Hand: Leg das beschädigte Teil mit seinem Material in irgendein Crafting-Feld, zum Beispiel Diamantspitzhacke und Diamanten. Jedes Stück repariert ein Drittel, und Verzauberungen bleiben.",
+  "advancement.flickwerk.root": "Wie neu",
+  "advancement.flickwerk.root.text": "Bau einen Reparatur-Talisman",
+  "advancement.flickwerk.patched": "Selbst geflickt",
+  "advancement.flickwerk.patched.text": "Reparier etwas im Crafting-Feld mit seinem Material",
+  "advancement.flickwerk.large": "Für die Ewigkeit",
+  "advancement.flickwerk.large.text": "Bau den großen Reparatur-Talisman",
+  "flickwerk.configuration.title": "Flickwerk",
+  "flickwerk.configuration.small_per_second": "Kleiner Talisman, Haltbarkeit pro Sekunde",
+  "flickwerk.configuration.medium_per_second": "Mittlerer Talisman, Haltbarkeit pro Sekunde",
+  "flickwerk.configuration.large_per_second": "Großer Talisman, Haltbarkeit pro Sekunde",
+  "flickwerk.configuration.per_material": "Reparatur je Material"
+}

@@ -1,9 +1,11 @@
 """Prüft, ob sich jeder Gegenstand aus den Quests ohne Schummeln herstellen lässt.
 
-Aufruf: python3 werkzeuge/erreichbar.py export_recipes.json mods-ordner
+Aufruf: python3 werkzeuge/erreichbar.py export_recipes.json mods-ordner [-v] [--ohne-mekanism] [--ohne-ae2]
 
 Startet mit dem, was Insel, Tiere, Monster und Planet liefern, und wendet alle Rezepte so lange an, bis
 nichts Neues mehr dazukommt, und zwar einmal für jede Kombination aus Rohstoff- und Strom-Weg. Mengen, Strom, Flüssigkeiten und Gase werden nicht geprüft.
+Mit --ohne-mekanism oder --ohne-ae2 fehlen alle Rezepte dieser Mods samt Zusätzen und ihr Kapitel wird nicht mitgezählt.
+Im Hauptweg darf dann nichts fehlen, sonst ist die Mod doch wieder Pflicht.
 """
 import json
 import re
@@ -41,7 +43,7 @@ EIGENE = [
     ("ae2:sky_stone_block iron_ingot diamond", "ae2:engineering_processor_press"),
     ("ae2:sky_stone_block iron_ingot ae2:certus_quartz_crystal", "ae2:calculation_processor_press"),
     ("ae2:sky_stone_block iron_ingot ae2:silicon", "ae2:silicon_press"),
-    ("glass white_bed mekanism:steel_casing mekanism:basic_control_circuit", "stadtimglas:city"),
+    ("glass white_bed iron_block fluxnetworks:flux_core", "stadtimglas:city"),
     ("rotten_flesh campfire", "leather"),
     ("cobblestone", "gravel"),
     ("justdirethings:raw_ferricore_ore", "justdirethings:raw_ferricore"),
@@ -52,7 +54,7 @@ EIGENE = [
     # Kapitel 4: Kondensator und Schatten im Loch, die Zahl am Haltering ist die nötige Lochstufe
     ("ae2:condenser ae2:cell_component_1k", "ae2:matter_ball"),
     ("ae2:condenser ae2:cell_component_256k", "ae2:singularity"),
-    ("obsidian ender_pearl ae2:matter_ball mekanism:steel_casing", "schwarzesloch:hole"),
+    ("obsidian ender_pearl allthecompressed:cobblestone_3x stadtimglas:gearbox", "schwarzesloch:hole"),
     ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "blaze_rod"),
     ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "ghast_tear"),
     ("schwarzesloch:ring_tier_2 schwarzesloch:shadow_glass", "glowstone_dust"),
@@ -84,11 +86,11 @@ EIGENE = [
     ("ars_nouveau:blue_archwood_sapling", "ars_nouveau:blue_archwood_log"),
     ("weltenbaum:fruit_gold ars_nouveau:source_gem amethyst_shard", "ars_nouveau:starbuncle_shards"),
     # Kapitel 6
-    ("ae2:dense_energy_cell lightning_rod STROM", "himmelszucht:ewiger_funke"),
+    ("fluxnetworks:herculean_flux_storage lightning_rod STROM", "himmelszucht:ewiger_funke"),
     ("schwarzesloch:dark_matter diamond_block ghast_tear schwarzesloch:ring_tier_3 stadtimglas:clockwork_heart",
      "schwarzesloch:ring_tier_4"),
     ("allthemodium:allthemodium_ingot allthemodium:vibranium_ingot allthemodium:unobtainium_ingot netherite_block "
-     "advanced_ae:quantum_alloy_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
+     "sternengiesserei:nova_block sternweber:star_prism", "himmelszucht:sternenlegierung"),
     ("schwarzesloch:dark_matter REST himmelszucht:ewiger_funke ROHSTOFF "
      "stadtimglas:masterpiece himmelszucht:sternenlegierung weltenbaum:crown_fruit_sky", "miniplanet:star_cradle"),
     ("glass amethyst_block REST", "miniplanet:planet_capsule"),
@@ -170,7 +172,7 @@ EIGENE += [(f"{SG}crucible {SG}tap {SG}casting_table {SG}mold_ingot {zutat}", f"
 EIGENE += [(f"{SG}{metall}_ingot {SG}mold_{teil}", f"{SG}{metall}_{teil}") for metall in ("ember_copper", "star_steel", "comet_gold", "nova")
            for teil in ("pickaxe", "axe", "shovel", "sword")]
 # 90_luftschloss.js: Baumaterial, das sonst fehlt
-EIGENE += [("cobblestone black_dye", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
+EIGENE += [("cobblestone coal", "blackstone"), ("blackstone", "basalt"), ("vine moss_carpet", "lily_pad")]
 EIGENE += [(f"short_grass {farbe}_dye", blume) for blume, farbe in dict(
     poppy="red", white_tulip="white", orange_tulip="orange", pink_tulip="pink", allium="magenta", blue_orchid="light_blue").items()]
 EIGENE += [("poppy bone_meal", "red_tulip"), ("white_tulip bone_meal", "lily_of_the_valley"), ("pink_tulip bone_meal", "peony")]
@@ -191,6 +193,11 @@ MONDE = {
     "moon_moss": "slime_ball clay_ball sugar_cane cocoa_beans bamboo",
     "moon_crystal": "amethyst_shard ender_pearl emerald allthemodium:raw_vibranium allthemodium:raw_unobtainium",
 }
+
+
+OHNE = {"mekanism": re.compile(r"(mekanism|mekanismtools|appmek):"),
+        "ae2": re.compile(r"(ae2|appflux|appmek|megacells|extendedae|advanced_ae|expandedae|merequester|ae2things|ae2importexportcard|aeinfinitybooster|arseng):")}
+OHNE = {k: v for k, v in OHNE.items() if f"--ohne-{k}" in sys.argv}
 
 
 def voll(name):
@@ -316,6 +323,8 @@ def spiele(roh, strom, rezepte, stufen, laut):
     namen = {"STROM": strom["items"]["herz_5"], "ROHSTOFF": roh["items"]["kern_5"], "REST": roh["items"]["stern"]}
     eigene = EIGENE + roh.get("rezepte", []) + strom.get("rezepte", [])
     alle = rezepte + [([{voll(namen.get(x, x))} for x in e.split()], {voll(a)}) for e, a in eigene]
+    for mod in OHNE.values():
+        alle = [(e, a) for e, a in alle if not any(map(mod.match, a)) and not any(all(map(mod.match, s)) for s in e)]
     habe = set(map(voll, INSEL + MONSTER)) | {"minecraft:gravel"}
     ergebnis = []
     for kap in lade_kapitel():
@@ -348,6 +357,8 @@ def spiele(roh, strom, rezepte, stufen, laut):
     fehlt = 0
     for kap, offen in ergebnis:
         offen = [q for q in offen if not q["name"].startswith("weg_")]
+        if kap.name in OHNE:
+            continue
         fehlt += len(offen)
         if laut or offen:
             print(f"  {kap.titel}: {len(offen)} von {len(kap.quests)} fehlen")

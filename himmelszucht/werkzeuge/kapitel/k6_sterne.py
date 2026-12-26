@@ -1,5 +1,5 @@
 def kapitel(Kapitel):
-    k = Kapitel("sterne", "Kapitel 6: Sterne zünden", "Sternenreste, Quanten und ein eigenes Sonnensystem",
+    k = Kapitel("sterne", "Kapitel 6: Sterne zünden", "Sternenreste und ein eigenes Sonnensystem",
                 "miniplanet:star_cradle", "Himmelszucht")
     q = k.quest
 
@@ -17,46 +17,19 @@ def kapitel(Kapitel):
     q("sternmetalle", "Vibranium und Unobtainium", 10, 0, ["allthemodium:vibranium_ingot", "allthemodium:unobtainium_ingot"], """
         Beide gibt es erst nach dem großen Knall am Ende deines Rohstoff-Wegs. Für die Legierung reicht je ein Barren.
         """, "stern", [("allthemodium:allthemodium_ingot", 2), 400], "haupt")
-    q("erzbohrlaser", "Der verbotene Laser", 8, -2, ["industrialforegoing:ore_laser_base", ("industrialforegoing:laser_drill", 4)], """
-        Bis hierher war er gesperrt, weil er deinen Rohstoff-Weg arbeitslos gemacht hätte. Jetzt darf er mitspielen.
-        """, "stern", [("industrialforegoing:plastic", 32), 150])
-
-    # --- Quanten ----------------------------------------------------------
-    q("reaktionskammer", "Die Reaktionskammer", 0, -4, ["advanced_ae:reaction_chamber"], """
-        Der Anfang von Advanced AE. Sie braucht viel Strom und je nach Rezept Wasser oder Lava.
-        """, "roh5", [("ae2:fluix_block", 8), 100], "haupt")
-    q("singularitaet", "Singularität", 2, -4, ["ae2:singularity"], """
-        256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer.
-        """, "reaktionskammer", [("ae2:matter_ball", 64), 150], "haupt")
-    q("splitter", "Zersplittert", 4, -4, [("advanced_ae:shattered_singularity", 4)], """
-        Singularität, Enderperlenstaub, Himmelssteinstaub und Lava. Aus einer werden zwei halbe.
-        """, "singularitaet", [("ae2:sky_dust", 16), 100], "haupt")
-    q("quantenlegierung", "Quantenlegierung", 6, -4, ["advanced_ae:quantum_alloy"], """
-        Kupfer, vier Splitter und vier Singularitäten in Quanteninfusion. Die Flüssigkeit entsteht aus Staub von Splittern und Wasser.
-        Neun davon brauchst du später für die Sternenlegierung, also lass das Muster im ME-System laufen.
-        """, "splitter", [("ae2:singularity", 4), 250], "haupt")
-    q("quantenprozessor", "Quantenprozessoren", 6, -6, ["advanced_ae:quantum_processor_press", ("advanced_ae:quantum_processor", 4)], """
-        Die Presse entsteht aus der Logik- und der Technikpresse mit einem Splitter dazwischen. Beide gehen dabei drauf, mach vorher Kopien.
-        """, "quantenlegierung", [("ae2:printed_silicon", 16), 150])
-    q("musterversorger", "Der klügere Versorger", 2, -6, ["advanced_ae:adv_pattern_provider", "advanced_ae:adv_pattern_encoder"], """
-        Er schickt jede Zutat an die richtige Seite der Maschine. Damit entfällt die Hälfte deiner Rohre.
-        """, "reaktionskammer", [("ae2:blank_pattern", 32), 80])
-    q("quantencomputer", "Der Quantencomputer", 8, -6, ["advanced_ae:quantum_core", ("advanced_ae:quantum_structure", 26)], """
-        Ein einziger Rechner für alle Aufträge gleichzeitig. Er wird bis zu 7 Blöcke groß, für den Anfang reicht 3 x 3 x 3.
-        """, "quantenprozessor", [("advanced_ae:quantum_unit", 4), 500], "probe")
 
     # --- Die sechs Teile --------------------------------------------------
     q("teil_rest", "Teil 1: Das Einzigartige", 14, -2.5, [("haken", "Ich habe eins übrig")], """
         Die Sonnenwiege braucht aus jedem Kapitel das Beste. Das hier bekommst du nur am Ende deines Rohstoff-Wegs.
         """, "stern", [100], "haupt", "minecraft:nether_star", ohne_linie=True)
     q("teil_funke", "Teil 2: Ewiger Funke", 16, -4, ["himmelszucht:ewiger_funke"], """
-        Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier dichte Energiezellen.
+        Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier Herkulische Flux Lager. Dichte Energiezellen aus AE2 gehen genauso.
         """, "stern", [200], "haupt", ohne_linie=True)
     q("metropole", "Metropole", 11, 3, [("haken", "Meine Stadt ist eine Metropole")], """
         Die letzte Ausbaustufe der Stadt im Glas. Stell sie dorthin, wo du nachts am liebsten sitzt.
         """, "grossstadt", [("minecraft:cake", 8), 500], "haupt", "stadtimglas:city")
     q("herzen", "Sechzehn Herzen", 13, 3, [("stadtimglas:clockwork_heart", 16)], """
-        Häng einen Musterverteiler an die Kuppel, dann bestellst du sie im ME-Netz und die Stadt arbeitet durch.
+        Bestell sie unter &bAufträge&r und sorg dafür, dass das Material nicht ausgeht. Mit einem Musterverteiler an der Kuppel geht das auch aus dem ME-Netz.
         """, "metropole", [("stadtimglas:lens", 8), 200], "haupt")
     q("teil_meisterwerk", "Teil 3: Meisterwerk der Stadt", 14, 0.5, ["stadtimglas:masterpiece"], """
         Zwei Millionen Handgriffe, acht Kuchen und ein Netherstern. Leg Stoff ins Lager und schau zu, wie eine ganze Metropole daran baut.
@@ -68,8 +41,9 @@ def kapitel(Kapitel):
         Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei.
         """, "stern", [200], "haupt", ohne_linie=True)
     q("teil_legierung", "Teil 6: Sternenlegierung", 18, -2.5, [("himmelszucht:sternenlegierung", 2)], """
-        Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Block Quantenlegierung und ein Sternenprisma aus deinem Webstuhl.
-        """, ["sternmetalle", "quantenlegierung", "sternenprisma"], [400], "haupt", ohne_linie=True)
+        Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Sternenprisma aus deinem Webstuhl und in der Mitte ein Block Novametall oder Quantenlegierung.
+        Novametall gießt du im Kapitel „Metall unter Sternen“, Quantenlegierung kommt aus Advanced AE im Kapitel „AE2: Das digitale Lager“. Eins von beiden reicht.
+        """, ["sternmetalle", "sternenprisma"], [400], "haupt", ohne_linie=True)
 
     # --- Das Sonnensystem -------------------------------------------------
     q("sonnenwiege", "Die Sonnenwiege", 16, -1, ["miniplanet:star_cradle"], """

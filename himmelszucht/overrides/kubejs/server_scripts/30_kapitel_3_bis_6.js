@@ -1,13 +1,13 @@
 // Jede eigene Mod gehört zu einem Kapitel. Ihre Einstiegsblöcke brauchen deshalb etwas aus dem Kapitel davor.
 // Was von den gewählten Wegen kommt, steht hier nur als Tag, siehe werkzeuge/wege/.
 ServerEvents.recipes(event => {
-  // Kapitel 4: Das Loch braucht Materie, die ein ME-System zusammengepresst hat.
+  // Kapitel 4: Das Loch braucht zusammengepresste Materie. AE2 ist freiwillig, darum geht auch komprimierter Bruchstein.
   event.remove({ id: 'schwarzesloch:hole' })
   event.shaped('schwarzesloch:hole', ['OPO', 'MGM', 'OOO'], {
     O: '#c:obsidians',
     P: '#c:ender_pearls',
-    M: 'ae2:matter_ball',
-    G: 'mekanism:steel_casing'
+    M: ['allthecompressed:cobblestone_3x', 'ae2:matter_ball'],
+    G: ['stadtimglas:gearbox', 'mekanism:steel_casing']
   }).id('himmelszucht:loch_sockel')
 
   event.remove({ id: 'schwarzesloch:ring_tier_4' })
@@ -55,7 +55,7 @@ ServerEvents.recipes(event => {
 
   // Kapitel 6: die sechs Teile der Sonnenwiege.
   event.shaped('himmelszucht:ewiger_funke', ['EBE', 'BHB', 'EBE'], {
-    E: 'ae2:dense_energy_cell',
+    E: ['fluxnetworks:herculean_flux_storage', 'ae2:dense_energy_cell'],
     B: 'minecraft:lightning_rod',
     H: '#himmelszucht:strom_stufe_5'
   }).id('himmelszucht:ewiger_funke')
@@ -65,7 +65,7 @@ ServerEvents.recipes(event => {
     V: '#c:ingots/vibranium',
     U: '#c:ingots/unobtainium',
     N: '#c:storage_blocks/netherite',
-    Q: 'advanced_ae:quantum_alloy_block',
+    Q: ['sternengiesserei:nova_block', 'advanced_ae:quantum_alloy_block'],
     P: 'sternweber:star_prism'
   }).id('himmelszucht:sternenlegierung')
 

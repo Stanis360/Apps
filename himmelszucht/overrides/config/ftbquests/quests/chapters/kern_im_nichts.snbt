@@ -2162,6 +2162,160 @@
 			optional: true
 		}
 		{
+			id: "5B7258E4A91CC537"
+			shape: "circle"
+			size: 1.0d
+			x: 18.0d
+			y: 4.5d
+			tasks: [
+				{
+					advancement: "flickwerk:patched"
+					criterion: ""
+					id: "08760388F07937B3"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "14E56F06350B4B41"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 6
+				}
+				{
+					id: "5CA8EEC31045000D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6703FE821B8AA94D"
+			]
+			icon: {
+				id: "minecraft:iron_pickaxe"
+			}
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "580171EC04CC4739"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "026ADBC26B28C6D7"
+					item: {
+						count: 1
+						id: "flickwerk:small_talisman"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "62BD0B1F11E54A1F"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "249D5617DB3BFDB1"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"5B7258E4A91CC537"
+			]
+			optional: true
+		}
+		{
+			id: "6BD1C8998082A53F"
+			shape: "circle"
+			size: 1.0d
+			x: 22.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "09559D432DBDBF5B"
+					item: {
+						count: 1
+						id: "flickwerk:talisman"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "180D21415C4516C3"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "6820E873631E90A3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"580171EC04CC4739"
+				"7BAA88D576E93C5D"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "3E838ADE476150C7"
+			shape: "diamond"
+			size: 1.25d
+			x: 24.0d
+			y: 4.5d
+			tasks: [
+				{
+					id: "00791FB85CAEF615"
+					item: {
+						count: 1
+						id: "flickwerk:large_talisman"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5E477688491D995D"
+					item: {
+						count: 1
+						id: "minecraft:experience_bottle"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "23515F5369A316ED"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"6BD1C8998082A53F"
+				"4CE2287965E612AB"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
 			id: "7ACC2E8EBEDD78E5"
 			shape: "diamond"
 			size: 1.25d

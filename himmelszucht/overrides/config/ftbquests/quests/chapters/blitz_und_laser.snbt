@@ -5,7 +5,7 @@
 	filename: "blitz_und_laser"
 	group: "12EA299E79B3C753"
 	icon: {
-		id: "mekanism:metallurgic_infuser"
+		id: "minecraft:lightning_rod"
 	}
 	id: "15DC0D7E7A00C2C5"
 	order_index: 1
@@ -213,7 +213,7 @@
 			shape: "pentagon"
 			size: 1.75d
 			x: 16.0d
-			y: 0.0d
+			y: -1.0d
 			tasks: [
 				{
 					id: "2D3510B5197576D5"
@@ -655,132 +655,11 @@
 			optional: true
 		}
 		{
-			id: "10A48A58952599A7"
-			shape: "circle"
-			size: 1.0d
-			x: 8.0d
-			y: 6.0d
-			tasks: [
-				{
-					id: "02E136BC6C9C858B"
-					item: {
-						count: 1
-						id: "laserio:logic_chip"
-					}
-					type: "item"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "72571304F13BBACB"
-					item: {
-						count: 1
-						id: "laserio:logic_chip"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "5BCA2EE10D607E51"
-					type: "xp"
-					xp: 20
-				}
-			]
-			dependencies: [
-				"268BAE55CD284083"
-			]
-			optional: true
-		}
-		{
-			id: "5B2187B0F7394023"
-			shape: "circle"
-			size: 1.0d
-			x: 10.0d
-			y: 6.0d
-			tasks: [
-				{
-					id: "08C77E29C4703A79"
-					item: {
-						count: 1
-						id: "laserio:laser_node"
-					}
-					type: "item"
-					count: 2L
-				}
-				{
-					id: "02366742DCBA728B"
-					item: {
-						count: 1
-						id: "laserio:laser_wrench"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "4165BB92186FCAA3"
-					item: {
-						count: 1
-						id: "laserio:laser_node"
-					}
-					type: "item"
-				}
-				{
-					id: "1732E8F757F8F837"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"10A48A58952599A7"
-			]
-			optional: true
-		}
-		{
-			id: "09417CA7CFC2998B"
-			shape: "circle"
-			size: 1.0d
-			x: 12.0d
-			y: 6.0d
-			tasks: [
-				{
-					id: "37EA4566EC693DEB"
-					item: {
-						count: 1
-						id: "laserio:card_item"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "57942C17D4BD2631"
-					item: {
-						count: 1
-						id: "laserio:filter_basic"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "264EE03F749B818B"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"5B2187B0F7394023"
-			]
-			optional: true
-		}
-		{
 			id: "4E74172DBF3E90F3"
-			shape: "circle"
-			size: 1.0d
-			x: 14.0d
-			y: 6.0d
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.0d
 			tasks: [
 				{
 					id: "65E6CCE8AC858659"
@@ -807,16 +686,15 @@
 				}
 			]
 			dependencies: [
-				"09417CA7CFC2998B"
+				"268BAE55CD284083"
 			]
-			optional: true
 		}
 		{
 			id: "6EA2E6501A02A3B3"
 			shape: "circle"
 			size: 1.0d
 			x: 14.0d
-			y: 8.0d
+			y: 3.0d
 			tasks: [
 				{
 					id: "2C1C3B9A27B3FBE7"
@@ -844,427 +722,6 @@
 			]
 			dependencies: [
 				"4E74172DBF3E90F3"
-			]
-			optional: true
-		}
-		{
-			id: "73DFD4D50DF2938B"
-			shape: "square"
-			size: 1.25d
-			x: 14.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "456767E7F3D5413D"
-					item: {
-						count: 1
-						id: "alltheores:osmium_ingot"
-					}
-					type: "item"
-					count: 16L
-				}
-			]
-			rewards: [
-				{
-					id: "5877399377CEE957"
-					item: {
-						count: 1
-						id: "alltheores:osmium_ingot"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "65F995CBB1B68A6F"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"268BAE55CD284083"
-			]
-		}
-		{
-			id: "12B1AAD262EC47C3"
-			shape: "square"
-			size: 1.25d
-			x: 16.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "4CF68C3D86684A61"
-					item: {
-						count: 1
-						id: "mekanism:metallurgic_infuser"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "1BD17608A20CDCA3"
-					item: {
-						count: 1
-						id: "minecraft:coal"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "73B85B3C826D0DFD"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"73DFD4D50DF2938B"
-				"04F216D69346FCE1"
-			]
-		}
-		{
-			id: "38B03FFC94829FC3"
-			shape: "square"
-			size: 1.25d
-			x: 18.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "1A85BA2C94216B73"
-					item: {
-						count: 1
-						id: "alltheores:steel_ingot"
-					}
-					type: "item"
-					count: 8L
-				}
-			]
-			rewards: [
-				{
-					id: "74BC20229A52A7C7"
-					item: {
-						count: 1
-						id: "alltheores:steel_ingot"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "0AAC3C0F07652429"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"12B1AAD262EC47C3"
-			]
-		}
-		{
-			id: "7E3249D036100F51"
-			shape: "circle"
-			size: 1.0d
-			x: 18.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "4D5286EF6E1D4BED"
-					item: {
-						count: 1
-						id: "mekanism:basic_control_circuit"
-					}
-					type: "item"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "629B8DF0440CCE51"
-					item: {
-						count: 1
-						id: "mekanism:alloy_infused"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "1F0FA3C139FEA8ED"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"12B1AAD262EC47C3"
-			]
-			optional: true
-		}
-		{
-			id: "1F9851DC799647EF"
-			shape: "square"
-			size: 1.25d
-			x: 20.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "654A464A2F010A2D"
-					item: {
-						count: 1
-						id: "mekanism:steel_casing"
-					}
-					type: "item"
-					count: 2L
-				}
-			]
-			rewards: [
-				{
-					id: "599EA4C3142DCCA5"
-					item: {
-						count: 1
-						id: "mekanism:steel_casing"
-					}
-					type: "item"
-				}
-				{
-					id: "6A7AE188D51274E1"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"38B03FFC94829FC3"
-			]
-		}
-		{
-			id: "4905C569B83195C3"
-			shape: "square"
-			size: 1.25d
-			x: 22.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "19EE96CA1D639085"
-					item: {
-						count: 1
-						id: "mekanism:enrichment_chamber"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "55ED2B4CFE4B9A0D"
-					item: {
-						count: 1
-						id: "minecraft:raw_iron"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "4EAE7E8F0DAADEC1"
-					type: "xp"
-					xp: 50
-				}
-			]
-			dependencies: [
-				"1F9851DC799647EF"
-				"7E3249D036100F51"
-			]
-		}
-		{
-			id: "3E5C158A1100EF21"
-			shape: "square"
-			size: 1.25d
-			x: 24.0d
-			y: 2.0d
-			tasks: [
-				{
-					id: "41E1CE920471BE6D"
-					item: {
-						count: 1
-						id: "mekanism:energized_smelter"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "6C61F9C7BEAAF6F3"
-					item: {
-						count: 1
-						id: "minecraft:raw_copper"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "1BBA0D0DE63BAF69"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"1F9851DC799647EF"
-			]
-		}
-		{
-			id: "685CC81BDCF8A3D7"
-			shape: "circle"
-			size: 1.0d
-			x: 22.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "33D7BC16537012A3"
-					item: {
-						count: 1
-						id: "mekanism:crusher"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "3124575AE7893CFB"
-					item: {
-						count: 1
-						id: "minecraft:gravel"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "429E5B0D941E7B01"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"1F9851DC799647EF"
-			]
-			optional: true
-		}
-		{
-			id: "439DA954904555A9"
-			shape: "circle"
-			size: 1.0d
-			x: 24.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "7EE1B0D751D84DA5"
-					item: {
-						count: 1
-						id: "mekanism:upgrade_speed"
-					}
-					type: "item"
-				}
-				{
-					id: "7E7E9D35B7B50453"
-					item: {
-						count: 1
-						id: "mekanism:upgrade_energy"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "2FD1D88010852F81"
-					item: {
-						count: 1
-						id: "mekanism:upgrade_speed"
-					}
-					type: "item"
-				}
-				{
-					id: "7E2D22A9F7BDB35F"
-					item: {
-						count: 1
-						id: "mekanism:upgrade_energy"
-					}
-					type: "item"
-				}
-				{
-					id: "5E4C9008F98510D5"
-					type: "xp"
-					xp: 50
-				}
-			]
-			dependencies: [
-				"4905C569B83195C3"
-			]
-			optional: true
-		}
-		{
-			id: "7C70355CBC240951"
-			shape: "circle"
-			size: 1.0d
-			x: 26.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "21F756125B7D8105"
-					item: {
-						count: 1
-						id: "mekanism:basic_smelting_factory"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "13375F68BD73D879"
-					item: {
-						count: 1
-						id: "mekanism:basic_tier_installer"
-					}
-					type: "item"
-				}
-				{
-					id: "7150A61B25DE73C9"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"3E5C158A1100EF21"
-				"439DA954904555A9"
-			]
-			optional: true
-		}
-		{
-			id: "226CA36A11303733"
-			shape: "circle"
-			size: 1.0d
-			x: 20.0d
-			y: 4.0d
-			tasks: [
-				{
-					id: "03AD21F2B85FED39"
-					item: {
-						count: 1
-						id: "mekanism:basic_energy_cube"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "234BF64FC7E8F7B1"
-					item: {
-						count: 1
-						id: "minecraft:redstone"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "51BEFF1E231E368F"
-					type: "xp"
-					xp: 30
-				}
-			]
-			dependencies: [
-				"12B1AAD262EC47C3"
 			]
 			optional: true
 		}
@@ -1474,14 +931,14 @@
 			id: "012F33D45E0FF8B7"
 			shape: "square"
 			size: 1.25d
-			x: 26.0d
+			x: 14.0d
 			y: 1.0d
 			tasks: [
 				{
 					id: "5BC07CE7E0D1964D"
 					item: {
 						count: 1
-						id: "alltheores:iron_dust"
+						id: "minecraft:gold_ingot"
 					}
 					type: "item"
 					count: 64L
@@ -1522,20 +979,18 @@
 				}
 			]
 			dependencies: [
-				"4905C569B83195C3"
-				"3E5C158A1100EF21"
 				"4E74172DBF3E90F3"
 			]
 			icon: {
-				id: "alltheores:iron_dust"
+				id: "minecraft:iron_ingot"
 			}
 		}
 		{
 			id: "270250E7774687AD"
 			shape: "pentagon"
 			size: 1.75d
-			x: 28.0d
-			y: -1.0d
+			x: 18.0d
+			y: 0.0d
 			tasks: [
 				{
 					id: "10E2F7EBC61430BB"
@@ -1572,7 +1027,7 @@
 			id: "0C9C8C6F0FDB815B"
 			shape: "hexagon"
 			size: 2.0d
-			x: 30.0d
+			x: 20.0d
 			y: 0.0d
 			tasks: [
 				{
@@ -1606,8 +1061,6 @@
 				}
 			]
 			dependencies: [
-				"6E1D30B4EBE116B7"
-				"012F33D45E0FF8B7"
 				"270250E7774687AD"
 			]
 			icon: {
@@ -1618,8 +1071,8 @@
 			id: "1A3DE265E2221471"
 			shape: "diamond"
 			size: 1.25d
-			x: 28.0d
-			y: 3.0d
+			x: 16.0d
+			y: 2.5d
 			tasks: [
 				{
 					id: "72FFEE64EC3981DF"
@@ -1664,8 +1117,8 @@
 			id: "6C9FDB7E7CDE1347"
 			shape: "diamond"
 			size: 1.25d
-			x: 26.0d
-			y: -1.5d
+			x: 20.0d
+			y: -2.0d
 			tasks: [
 				{
 					id: "380664FFF477680D"
@@ -1752,269 +1205,13 @@
 				"268BAE55CD284083"
 			]
 			optional: true
-		}
-		{
-			id: "0CB595F22C43D063"
-			shape: "circle"
-			size: 1.0d
-			x: 8.0d
-			y: 8.0d
-			tasks: [
-				{
-					id: "1950A51C9BE3C36F"
-					item: {
-						count: 1
-						id: "pipez:item_pipe"
-					}
-					type: "item"
-					count: 16L
-				}
-				{
-					id: "75C54E23E9178341"
-					item: {
-						count: 1
-						id: "pipez:wrench"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "645FA7CCB8F34CB3"
-					item: {
-						count: 1
-						id: "minecraft:iron_ingot"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "0F1336BFA751DDBB"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"10A48A58952599A7"
-			]
-			optional: true
-		}
-		{
-			id: "232A72B7B4CFEC5D"
-			shape: "circle"
-			size: 1.0d
-			x: 10.0d
-			y: 8.0d
-			tasks: [
-				{
-					id: "4ADCF1531FBA1931"
-					item: {
-						count: 1
-						id: "pipez:universal_pipe"
-					}
-					type: "item"
-					count: 6L
-				}
-			]
-			rewards: [
-				{
-					id: "05938C097178DD41"
-					item: {
-						count: 1
-						id: "minecraft:redstone"
-					}
-					type: "item"
-					count: 32
-				}
-				{
-					id: "04434DECD99105BD"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"0CB595F22C43D063"
-			]
-			optional: true
-		}
-		{
-			id: "2E7733377C079959"
-			shape: "circle"
-			size: 1.0d
-			x: 12.0d
-			y: 8.0d
-			tasks: [
-				{
-					id: "6240E489A55C3B25"
-					item: {
-						count: 1
-						id: "pipez:improved_upgrade"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "2A8DE3E15092332F"
-					item: {
-						count: 1
-						id: "minecraft:gold_ingot"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "2188B92019D13CBB"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"232A72B7B4CFEC5D"
-			]
-			optional: true
-		}
-		{
-			id: "52338AF8263FFA57"
-			shape: "circle"
-			size: 1.0d
-			x: 8.0d
-			y: 10.0d
-			tasks: [
-				{
-					id: "71228F8C19F4EB29"
-					item: {
-						count: 1
-						id: "modularrouters:modular_router"
-					}
-					type: "item"
-				}
-				{
-					id: "30BF2BC7C445D3EB"
-					item: {
-						count: 1
-						id: "modularrouters:blank_module"
-					}
-					type: "item"
-					count: 4L
-				}
-			]
-			rewards: [
-				{
-					id: "5E5C6F89A559B8FB"
-					item: {
-						count: 1
-						id: "minecraft:iron_ingot"
-					}
-					type: "item"
-					count: 16
-				}
-				{
-					id: "4B3FD0A5AAFF86B5"
-					type: "xp"
-					xp: 40
-				}
-			]
-			dependencies: [
-				"10A48A58952599A7"
-			]
-			optional: true
-		}
-		{
-			id: "7BA36592DBC8CC4F"
-			shape: "circle"
-			size: 1.0d
-			x: 10.0d
-			y: 10.0d
-			tasks: [
-				{
-					id: "6167652F2EA3BB07"
-					item: {
-						count: 1
-						id: "modularrouters:puller_module_1"
-					}
-					type: "item"
-				}
-				{
-					id: "2B875F3CB4F386BF"
-					item: {
-						count: 1
-						id: "modularrouters:sender_module_1"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "4EBC733F7EDC4A87"
-					item: {
-						count: 1
-						id: "minecraft:ender_pearl"
-					}
-					type: "item"
-					count: 4
-				}
-				{
-					id: "1D1D22213772D7F9"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"52338AF8263FFA57"
-			]
-			optional: true
-		}
-		{
-			id: "6D57B8AA2380DE17"
-			shape: "circle"
-			size: 1.0d
-			x: 12.0d
-			y: 10.0d
-			tasks: [
-				{
-					id: "33517E0D934511BF"
-					item: {
-						count: 1
-						id: "modularrouters:vacuum_module"
-					}
-					type: "item"
-				}
-				{
-					id: "38D61BA3B05D89AB"
-					item: {
-						count: 1
-						id: "modularrouters:speed_upgrade"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "5CE1BE0AEB75B603"
-					item: {
-						count: 1
-						id: "minecraft:hopper"
-					}
-					type: "item"
-					count: 2
-				}
-				{
-					id: "74FAB228F78425A3"
-					type: "xp"
-					xp: 80
-				}
-			]
-			dependencies: [
-				"7BA36592DBC8CC4F"
-			]
-			optional: true
+			hide_dependency_lines: true
 		}
 		{
 			id: "59C667BC82097119"
 			shape: "circle"
 			size: 1.0d
-			x: 18.0d
+			x: 8.0d
 			y: 6.0d
 			tasks: [
 				{
@@ -2053,7 +1250,7 @@
 			id: "53D3129CC55E78C3"
 			shape: "circle"
 			size: 1.0d
-			x: 20.0d
+			x: 10.0d
 			y: 6.0d
 			tasks: [
 				{
@@ -2098,7 +1295,7 @@
 			id: "60E62D134084D717"
 			shape: "circle"
 			size: 1.0d
-			x: 22.0d
+			x: 12.0d
 			y: 6.0d
 			tasks: [
 				{
@@ -2143,8 +1340,8 @@
 			id: "69BD697374A75107"
 			shape: "circle"
 			size: 1.0d
-			x: 16.0d
-			y: 8.0d
+			x: 14.0d
+			y: 5.0d
 			tasks: [
 				{
 					id: "6F45060B8027DCA1"

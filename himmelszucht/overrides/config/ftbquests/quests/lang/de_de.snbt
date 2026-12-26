@@ -1,4 +1,8 @@
 {
+	"chapter.01D6082C0B90705F.chapter_subtitle": [
+		"Mehr Barren aus jedem Erz und das Meka-Werkzeug, alles freiwillig"
+	]
+	"chapter.01D6082C0B90705F.title": "Mekanism, wenn du magst"
 	"chapter.0336406C98168D11.chapter_subtitle": [
 		"Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen"
 	]
@@ -7,6 +11,10 @@
 		"Züchte einen kleinen Planeten und bohr ihn an"
 	]
 	"chapter.0A1D4B3623947F43.title": "Mini-Planet"
+	"chapter.0E6C1780A2130FC3.chapter_subtitle": [
+		"Drei Arten, Sachen von A nach B zu bringen. Such dir eine aus"
+	]
+	"chapter.0E6C1780A2130FC3.title": "Laser, Rohre und Router"
 	"chapter.14E3211914265B4D.chapter_subtitle": [
 		"Jeder Durchgang hinterlässt etwas"
 	]
@@ -14,7 +22,7 @@
 	"chapter.15DC0D7E7A00C2C5.chapter_subtitle": [
 		"Eine eigene Stromquelle und Maschinen, die für dich arbeiten"
 	]
-	"chapter.15DC0D7E7A00C2C5.title": "Kapitel 2: Strom und Stahl"
+	"chapter.15DC0D7E7A00C2C5.title": "Kapitel 2: Strom und Vorrat"
 	"chapter.15F46731B70B9E67.chapter_subtitle": [
 		"Reiß ein Loch in die Vergangenheit und zieh heraus, was dort liegt"
 	]
@@ -32,17 +40,21 @@
 	]
 	"chapter.2B4C8F1E4335B917.title": "Inseln am Haken"
 	"chapter.2BDCBDB66263307B.chapter_subtitle": [
-		"Winzlinge, Aufträge und ein digitales Lager"
+		"Winzlinge, die für dich bauen"
 	]
 	"chapter.2BDCBDB66263307B.title": "Kapitel 3: Die kleine Stadt"
 	"chapter.2D0345FEFE0263B7.chapter_subtitle": [
-		"Sternenreste, Quanten und ein eigenes Sonnensystem"
+		"Sternenreste und ein eigenes Sonnensystem"
 	]
 	"chapter.2D0345FEFE0263B7.title": "Kapitel 6: Sterne zünden"
 	"chapter.2F79AD730CB3E28D.chapter_subtitle": [
 		"Komfort, Küche und Dekoration, alles freiwillig"
 	]
 	"chapter.2F79AD730CB3E28D.title": "Schöner wohnen im Nichts"
+	"chapter.365FF2CE89515841.chapter_subtitle": [
+		"Gummi, Plastik und Maschinen, die ernten und mahlen"
+	]
+	"chapter.365FF2CE89515841.title": "Industrial Foregoing"
 	"chapter.37D4C28CCF1BD1E5.chapter_subtitle": [
 		"Jeder Fisch im Becken hilft deiner Insel, alles freiwillig"
 	]
@@ -63,6 +75,10 @@
 		"Züchte ein Gewitter und fang seine Blitze"
 	]
 	"chapter.47F762D827D4109F.title": "Sturmzucht"
+	"chapter.4AF769C6A398A19D.chapter_subtitle": [
+		"Applied Energistics mit allen Zusätzen, jederzeit spielbar, sobald du Strom hast"
+	]
+	"chapter.4AF769C6A398A19D.title": "AE2: Das digitale Lager"
 	"chapter.4DDD9065098243E5.chapter_subtitle": [
 		"Zerlegen, entzaubern und erneuern, alles freiwillig"
 	]
@@ -91,8 +107,13 @@
 		"Schreib ein Lied, und Kristalle machen daraus Strom"
 	]
 	"chapter.75312A15A09F2A73.title": "Klangkraftwerk"
+	"chapter.7C2B3FBD8462E1B3.chapter_subtitle": [
+		"Zauber, Quelle und kleine Helfer, sobald dein Weltenbaum die ersten Früchte trägt"
+	]
+	"chapter.7C2B3FBD8462E1B3.title": "Ars Nouveau"
 	"chapter_group.12EA299E79B3C753.title": "Himmelszucht"
 	"chapter_group.41B925FF36B8108D.title": "Nebenbei"
+	"chapter_group.5E587A27281132BD.title": "Große Mods"
 	"chapter_group.5EAA43F5B0D80BFB.title": "Dein Weg zu Strom"
 	"chapter_group.77CCFADFD5909293.title": "Dein Weg zu Rohstoffen"
 	"file.0000000000000001.title": "Himmelszucht"
@@ -111,12 +132,11 @@
 	"quest.011F758F6984249F.quest_desc": [
 		"Der Materiekondensator frisst, was du nicht brauchst, und presst 256 Gegenstände zu einer Materiekugel."
 		"Dafür muss eine 1k-Speicherkomponente in ihm stecken. Ein Exportbus mit Bruchstein erledigt den Rest."
-		""
-		"&6Wird erst grün nach:&r „Etwas zieht dich an“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.011F758F6984249F.title": "Zu viel von allem"
 	"quest.012F33D45E0FF8B7.quest_desc": [
-		"Rohstoffe, Kiste, Anreicherung, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet."
+		"Rohstoffe, Kiste, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet."
+		"Womit du schmilzt, ist egal: ein paar schnelle Öfen reichen. Mehr Barren aus jedem Erz bringen die Sternengießerei und Mekanism, beide haben ihr eigenes freiwilliges Kapitel."
 	]
 	"quest.012F33D45E0FF8B7.title": "Die Erzstraße"
 	"quest.0151DBE7E9CD882B.quest_desc": [
@@ -237,7 +257,7 @@
 	"quest.04277F37989FD7DD.quest_desc": [
 		"Setz es in den Schlotkern, und der Berg darf doppelt so viele Schichten tragen."
 		""
-		"&6Wird erst grün nach:&r „Glutsplitter“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Glutsplitter“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.04277F37989FD7DD.title": "Glutherz: Schlackenkegel"
 	"quest.04754ED655CC16F9.quest_desc": [
@@ -436,6 +456,8 @@
 	"quest.0AD151FF642FD1E3.title": "Dunkelheit des Lochs"
 	"quest.0AD44C5ABCC872C3.quest_desc": [
 		"Applied Mekanistics legt Sauerstoff, Chlor und alles andere aus Mekanism in dein ME-Netz. Schluss mit Tankreihen."
+		""
+		"&6Wird erst grün nach:&r „Dein erstes ME-Netz“ (AE2: Das digitale Lager) und „Einfacher Schaltkreis“."
 	]
 	"quest.0AD44C5ABCC872C3.title": "Gase im Netz"
 	"quest.0B17E1DB4B0B95B5.quest_desc": [
@@ -497,6 +519,8 @@
 	"quest.0CB595F22C43D063.quest_desc": [
 		"Rohr an die Kiste, Rohr an die Maschine, fertig. Klick mit dem Schraubenschlüssel auf das Ende an der Kiste, dann zieht es Sachen heraus."
 		"Dieselben Rohre gibt es für Strom, Flüssigkeiten und Gase."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.0CB595F22C43D063.title": "Einfach ein Rohr"
 	"quest.0D58F879B8A442E9.quest_desc": [
@@ -580,7 +604,7 @@
 		"Ein Rechtsklick setzt ganze Reihen und Wände, die Blöcke kommen aus deinen Taschen. Das Gerät braucht Strom."
 		"Mit dem Flux-Regler lädt es sich in deiner Hand auf."
 		""
-		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Zehn Blöcke auf einmal"
 	"quest.0FAECFD160CFE201.quest_desc": [
@@ -601,6 +625,8 @@
 	"quest.100163BE0C6EE77D.title": "Alles auf dem Rücken"
 	"quest.100D39FD2FE57425.quest_desc": [
 		"Dein Rohstoff-Weg bringt Certusquarz ab der zweiten Stufe als ganze Blöcke. Ein Block ergibt vier Kristalle."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.100D39FD2FE57425.title": "Kristalle für den Speicher"
 	"quest.101E0DB4F0633B97.quest_desc": [
@@ -611,15 +637,17 @@
 	"quest.1057F0F94FD7E2D9.quest_desc": [
 		"{image:himmelszucht:textures/bild/stadt.png width:192 height:108 align:center}"
 		""
-		"Oben Glas, in der Mitte ein Bett, unten ein Stahlgehäuse zwischen zwei Schaltkreisen."
+		"Oben Glas, in der Mitte ein Bett, unten ein Eisenblock zwischen zwei Flux-Kernen."
 		"Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin."
 		""
-		"&6Wird erst grün nach:&r „Ein Dorf passt noch in den Himmel“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Ein Dorf passt noch in den Himmel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "Stadt im Glas"
 	"quest.10A48A58952599A7.quest_desc": [
 		"LaserIO bewegt Gegenstände, Flüssigkeiten und Strom durch Laserstrahlen. Fast alles beginnt mit diesem Chip."
 		"Du brauchst Netherquarz und Gold dafür."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.10A48A58952599A7.title": "Kleine graue Zellen"
 	"quest.11174F98FCF7841B.quest_desc": [
@@ -657,6 +685,8 @@
 	"quest.126344B9A7D76427.title": "Großstadt"
 	"quest.12B1AAD262EC47C3.quest_desc": [
 		"Die erste Maschine von Mekanism. Mit Kohle macht sie aus Eisen Stahl, mit Redstone Legierung."
+		""
+		"&6Wird erst grün nach:&r „Helles Metall“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.12B1AAD262EC47C3.title": "Metallinfusor"
 	"quest.12C8EC0A9A3747E5.quest_desc": [
@@ -719,7 +749,7 @@
 		"Eine &bME-Schnittstelle&r am Glas ist für die Ameisen eine Kiste mit dem ganzen Netz darin. Stell sie im Menü auf &bBeides&r."
 		"Ein &bMusterverteiler&r am Glas lässt sie Aufträge aus dem Netz bauen und schmelzen."
 		""
-		"&6Wird erst grün nach:&r „Jede Kiste an ihrem Platz“ und „Dein erstes ME-Netz“ (Kapitel 3: Die kleine Stadt)."
+		"&6Wird erst grün nach:&r „Jede Kiste an ihrem Platz“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Ameisen arbeiten für das ME-Netz&r."
 	]
 	"quest.1585507116EF49D9.title": "Das Netz krabbelt"
@@ -748,8 +778,8 @@
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Noch einmal doppelte Ausbeute. Dahinter liegt die &bKristallzeit&r mit Platin, Iridium und Endstein."
 		""
-		"&6Wird erst grün nach:&r „Das Urmeer“, „Mehr davon“ (Kapitel 2: Strom und Stahl) und „Die Erzstraße“ (Kapitel 2: Strom und Stahl)."
-		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Das Urmeer“, „Mehr davon“ (Kapitel 2: Strom und Vorrat) und „Die Erzstraße“ (Kapitel 2: Strom und Vorrat)."
+		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.164B59A8055B90C3.title": "Der Messingrahmen"
 	"quest.16607D6D3874E509.quest_desc": [
@@ -764,7 +794,7 @@
 	]
 	"quest.16624158705A1A9B.title": "Ein kleiner Wald"
 	"quest.1664A20C6161C3BB.quest_desc": [
-		"Goldblöcke und Lohenruten. Danach braucht das Loch 15.000 Masse, also häng einen Exportbus mit Bruchstein darüber."
+		"Goldblöcke und Lohenruten. Danach braucht das Loch 15.000 Masse, also häng ein Rohr oder einen Trichter mit Bruchstein darüber."
 		"Metallblöcke zählen dreißigfach."
 	]
 	"quest.1664A20C6161C3BB.title": "Stellares Loch"
@@ -794,6 +824,8 @@
 	"quest.17497100D06E1F85.title": "Rauchende Schlote"
 	"quest.174D8A5C27996809.quest_desc": [
 		"Ars Énergistique lagert Quelle neben Eisen und Sauerstoff. Damit hängt auch die Magie an deinem Netz."
+		""
+		"&6Wird erst grün nach:&r „Der Verzauberungsapparat“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
 	]
 	"quest.174D8A5C27996809.title": "Quelle im ME-Netz"
 	"quest.1767ADAC9C636EE1.quest_desc": [
@@ -833,9 +865,10 @@
 	]
 	"quest.18BAE78FD43E22D1.title": "Platz ohne Ende"
 	"quest.18EBDA0B5E67D1CB.quest_desc": [
-		"Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Block Quantenlegierung und ein Sternenprisma aus deinem Webstuhl."
+		"Allthemodium, Vibranium, Unobtainium, Netheritblöcke, ein Sternenprisma aus deinem Webstuhl und in der Mitte ein Block Novametall oder Quantenlegierung."
+		"Novametall gießt du im Kapitel „Metall unter Sternen“, Quantenlegierung kommt aus Advanced AE im Kapitel „AE2: Das digitale Lager“. Eins von beiden reicht."
 		""
-		"&6Wird erst grün nach:&r „Vibranium und Unobtainium“, „Quantenlegierung“ und „Sechs Farben in einem Stein“ (Kapitel 5: Der Weltenbaum)."
+		"&6Wird erst grün nach:&r „Vibranium und Unobtainium“ und „Sechs Farben in einem Stein“ (Kapitel 5: Der Weltenbaum)."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Teil 6: Sternenlegierung"
 	"quest.18FAC9F6AA16D777.quest_desc": [
@@ -930,8 +963,8 @@
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"In dieser Tiefe hört man nichts mehr. Hier tragen sie Platin, Iridium und Endstein."
 		""
-		"&6Wird erst grün nach:&r „Harpunenturm“, „Mehr davon“ (Kapitel 2: Strom und Stahl) und „Die Erzstraße“ (Kapitel 2: Strom und Stahl)."
-		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Harpunenturm“, „Mehr davon“ (Kapitel 2: Strom und Vorrat) und „Die Erzstraße“ (Kapitel 2: Strom und Vorrat)."
+		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Kette Stufe 3: Stille"
 	"quest.1C405E545E46F3B7.quest_desc": [
@@ -1186,7 +1219,7 @@
 	]
 	"quest.2537EF65485CCC4D.title": "Keiner sieht dich"
 	"quest.257F1B990C017823.quest_desc": [
-		"Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier dichte Energiezellen."
+		"Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier Herkulische Flux Lager. Dichte Energiezellen aus AE2 gehen genauso."
 	]
 	"quest.257F1B990C017823.title": "Teil 2: Ewiger Funke"
 	"quest.25B147A0CC3A0735.quest_desc": [
@@ -1341,6 +1374,8 @@
 	"quest.2949359C5A84A513.title": "Perlen der Nacht"
 	"quest.298257D25297D977.quest_desc": [
 		"Bis hierher war er gesperrt, weil er deinen Rohstoff-Weg arbeitslos gemacht hätte. Jetzt darf er mitspielen."
+		""
+		"&6Wird erst grün nach:&r „Die Auflösungskammer“ und „Alles auf Anfang“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.298257D25297D977.title": "Der verbotene Laser"
 	"quest.29A3BFF648500C1B.quest_desc": [
@@ -1380,7 +1415,7 @@
 		"Der &bSteuermann&r wirft aus und schlägt an, die &bErnteklaue&r räumt den Rücken ab. Zusammen brauchen sie dich nicht mehr."
 		"Schalte im Menü die Ausgabe an und stell eine Kiste neben den Kran."
 		""
-		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.2ADD13D436950009.title": "Der Kran angelt allein"
 	"quest.2AFB227A64C3BE13.quest_desc": [
@@ -1410,7 +1445,7 @@
 		"Stell sechs Kristalle auf und füll alle drei Takte. Mit Quarz und voller Resonanz kommst du auf rund 1.500 FE pro Tick."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Lied hat drei verschiedene Klänge&r."
-		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.2C2538C3A7E20313.title": "Sechs Kristalle, ein Lied"
 	"quest.2C4EBC799426DCE3.quest_desc": [
@@ -1559,7 +1594,7 @@
 	"quest.316B16F603B2E853.quest_desc": [
 		"Jeder Windenmotor zieht die Kette 50 % schneller. Fällt der Strom aus, läuft alles im alten Tempo weiter."
 		""
-		"&6Wird erst grün nach:&r „Der Kran angelt allein“ und „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Der Kran angelt allein“ und „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.316B16F603B2E853.title": "Mit Strom geht es schneller"
 	"quest.319F327C781CE7EB.quest_desc": [
@@ -1595,8 +1630,10 @@
 	"quest.32000BC2BA511223.quest_subtitle": "Züchte einen kleinen Planeten und bohr ihn an"
 	"quest.32000BC2BA511223.title": "Mini-Planet"
 	"quest.322027FB50527DA3.quest_desc": [
-		"Ein Musterverteiler direkt an der Kuppel genügt: Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen."
+		"Freiwillig, falls du schon ein ME-Netz hast: Ein Musterverteiler direkt an der Kuppel genügt. Muster hinein, im Terminal bestellen, und die Stadt baut es. Auch Getriebe und Linsen."
 		"Für Daueraufträge bringt ein Exportbus Material und ein Importbus holt Fertiges ab."
+		""
+		"&6Wird erst grün nach:&r „Eine richtige Stadt“ und „Muster und Befehle“ (AE2: Das digitale Lager)."
 	]
 	"quest.322027FB50527DA3.title": "Die Stadt am Draht"
 	"quest.3220DD71D9BEDBE3.quest_desc": [
@@ -1852,7 +1889,7 @@
 		"Rohre dürfen an jeden Stein der Wand und bringen Erz und Brennstoff hinein."
 		"Stell unter das Gießrad eine Kiste oder eine &bME-Schnittstelle&r, dann landen die Barren direkt in deinem Lager."
 		""
-		"&6Wird erst grün nach:&r „Am laufenden Band“ und „Dein erstes ME-Netz“ (Kapitel 3: Die kleine Stadt)."
+		"&6Wird erst grün nach:&r „Am laufenden Band“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Gießerei läuft allein&r."
 	]
 	"quest.3BD6E170DFF01AFD.title": "Erz hinein, Barren hinaus"
@@ -1901,6 +1938,7 @@
 	"quest.3D8D5D93B7EF329D.quest_desc": [
 		"512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
 		"Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst."
+		"Erst hier, ganz am Ende, brauchst du AE2 wirklich: Singularitäten, Quantenlegierung und Prozessoren kommen aus dem Kapitel „AE2: Das digitale Lager“."
 	]
 	"quest.3D8D5D93B7EF329D.title": "Unter Glas"
 	"quest.3DCA4CD479CACB03.quest_desc": [
@@ -1920,6 +1958,12 @@
 		"Kein Brennstoff, kein Nachlegen. Stell ihn neben die Anreicherungskammer."
 	]
 	"quest.3E5C158A1100EF21.title": "Schmelzen mit Strom"
+	"quest.3E838ADE476150C7.quest_desc": [
+		"Vier Netheritbarren, drei Amethystblöcke und ein Netherstern um den mittleren Talisman. Er repariert zehn Haltbarkeit pro Sekunde an jedem Teil, das du trägst."
+		""
+		"&6Wird erst grün nach:&r „Schneller heil“ und „Der Netherstern“ (Kapitel 4: Das Schwarze Loch)."
+	]
+	"quest.3E838ADE476150C7.title": "Für die Ewigkeit"
 	"quest.3ED533159F059031.quest_desc": [
 		"Einer der bunten Setzlinge und eine Essenz der Luft ergeben die fünfte Sorte. Die Blätter leuchten sogar."
 	]
@@ -1946,7 +1990,7 @@
 	"quest.3F9433BC123A73BF.title": "Lava ohne Ende"
 	"quest.3FBE97CA2D907C41.quest_desc": [
 		"Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart."
-		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff."
+		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus acht Bruchstein um eine Kohle oder schwarzen Farbstoff."
 	]
 	"quest.3FBE97CA2D907C41.title": "Beton in Massen"
 	"quest.40263FF7E6DDDB61.quest_desc": [
@@ -2061,12 +2105,12 @@
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"Der Planet wird noch einmal größer. Platin, Iridium und Endstein werden möglich."
 		""
-		"&6Wird erst grün nach:&r „Bohrlaser Mk2“, „Mehr davon“ (Kapitel 2: Strom und Stahl) und „Die Erzstraße“ (Kapitel 2: Strom und Stahl)."
-		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Bohrlaser Mk2“, „Mehr davon“ (Kapitel 2: Strom und Vorrat) und „Die Erzstraße“ (Kapitel 2: Strom und Vorrat)."
+		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
 	"quest.43FB74F87E54FC23.quest_desc": [
-		"Beide zusammen machen aus einem Feld eine Fabrik. Die Ernte kommt direkt in die Speisekammer der Stadt."
+		"Beide zusammen machen aus einem Feld eine Fabrik. Hast du schon eine Stadt im Glas, füllt die Ernte dort die Speisekammer."
 	]
 	"quest.43FB74F87E54FC23.title": "Säen und ernten"
 	"quest.44B22EC22E09AB07.quest_desc": [
@@ -2131,7 +2175,7 @@
 		"Schleichen und Rechtsklick verwandelt dich und auch wieder zurück. Jedes Mal kostet etwas Strom."
 		"Winzig passt du in jede Lücke, riesig siehst du über die ganze Insel."
 		""
-		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.46BFEC18BDD41F1F.title": "Zwei Blöcke sind zu groß"
 	"quest.46DCDD7257478279.quest_desc": [
@@ -2254,7 +2298,7 @@
 	]
 	"quest.4BA0323BA564C225.title": "Silberne Fäden"
 	"quest.4BA806095CBE5031.quest_desc": [
-		"Die Stadt baut, das Netz merkt sich alles, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand."
+		"Die Stadt baut, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand."
 		"Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon."
 	]
 	"quest.4BA806095CBE5031.title": "Etwas zieht dich an"
@@ -2277,12 +2321,14 @@
 	"quest.4BFB1C2612EDF90B.title": "Die Sonnenwiege"
 	"quest.4C45220A41779E7F.quest_desc": [
 		"Der Extraktor zapft Stämme an, die Verarbeitung macht aus Latex Gummi. Im Ofen wird daraus Plastik."
+		""
+		"&6Wird erst grün nach:&r „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.4C45220A41779E7F.title": "Milch vom Baum"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter."
 		""
-		"&6Wird erst grün nach:&r „Das Wölkchen“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Das Wölkchen“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.4C80CFBB435F029D.title": "Das Herz des Gewitters"
 	"quest.4CD230ADD8C39B5F.quest_desc": [
@@ -2354,7 +2400,7 @@
 		"Die riesigen Basen haben in der Mitte Platz für dein ME-System und ringsum Hallen für jedes Thema. Sie brauchen 15.000 bis 40.000 Blöcke."
 		"Klick deshalb statt einer Kiste ein Gerät deines ME-Netzes an, dann kommt das Material direkt von dort."
 		""
-		"&6Wird erst grün nach:&r „Die erste Halle“ und „Dein erstes ME-Netz“ (Kapitel 3: Die kleine Stadt)."
+		"&6Wird erst grün nach:&r „Die erste Halle“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Basis steht&r."
 	]
 	"quest.4E37384183F7ABC9.title": "Alles unter einem Dach"
@@ -2426,7 +2472,7 @@
 	"quest.4FC9ED8876B48277.quest_desc": [
 		"Sechs Kristalle, vier Töne je Takt und drei Takte. Jetzt lohnt es sich, ein richtiges Lied zu schreiben."
 		""
-		"&6Wird erst grün nach:&r „Sie wachsen“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Sie wachsen“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.4FC9ED8876B48277.title": "Resonanzkern: Klingen"
 	"quest.50219247A96EB5F9.quest_desc": [
@@ -2493,6 +2539,8 @@
 	"quest.5207040FC04595D5.title": "Die Reaktionskammer"
 	"quest.52338AF8263FFA57.quest_desc": [
 		"Ein Router hat ein einziges Fach für Waren und neun für Module. Die Module arbeiten der Reihe nach und sagen ihm, was er tun soll."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.52338AF8263FFA57.title": "Ein Block, viele Berufe"
 	"quest.5295AA7CD1FAB915.quest_desc": [
@@ -2551,6 +2599,8 @@
 	"quest.54FDAA134689A845.title": "Himmel in der Flasche"
 	"quest.550FBDC77D44120B.quest_desc": [
 		"Ein Setzling, ein Amethystsplitter und eine Frucht. Frostfrüchte geben blaues Zauberholz, Glutfrüchte rotes."
+		""
+		"&6Wird erst grün nach:&r „Glut, Gold und Kristall“ (Kapitel 5: Der Weltenbaum)."
 	]
 	"quest.550FBDC77D44120B.title": "Setzlinge mit Eigenleben"
 	"quest.555D66204435229B.quest_desc": [
@@ -2608,7 +2658,7 @@
 		"Rechtsklick auf das Herz zeigt ein Rad mit zwölf Tönen. Klick welche an. Passen sie zusammen, landet der Klang im &bKlangbuch&r."
 		"Den Strom holst du am Herz oder an einem beliebigen Kristall ab."
 		""
-		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.5786EDEF46B3D553.title": "Das erste Lied"
 	"quest.578F2D26EFD0C589.quest_desc": [
@@ -2617,6 +2667,12 @@
 		"&6Danach geht es weiter mit:&r „Eine Viertelmillion“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.578F2D26EFD0C589.title": "Glutherz: Riesenvulkan"
+	"quest.580171EC04CC4739.quest_desc": [
+		"Ein Faden oben, drei Kupferbarren und in die Mitte ein Lapislazuli."
+		"Lass den Talisman einfach im Inventar oder leg ihn in den Anhänger-Platz. Er repariert von selbst alles, was du dabeihast."
+		"Was du gerade benutzt, ist dran, sobald du kurz Pause machst."
+	]
+	"quest.580171EC04CC4739.title": "Nie wieder Kratzer"
 	"quest.58501B30156664DF.quest_desc": [
 		"Im Inventar öffnet ein kleiner Knopf die kosmetische Rüstung. Was dort liegt, sieht man, geschützt wirst du von der echten."
 		""
@@ -2635,7 +2691,7 @@
 	]
 	"quest.588B02E72C31A4CD.title": "Teil 1: Das Einzigartige"
 	"quest.588D6E34EDD5E48F.quest_desc": [
-		"Häng einen Musterverteiler an die Kuppel, dann bestellst du sie im ME-Netz und die Stadt arbeitet durch."
+		"Bestell sie unter &bAufträge&r und sorg dafür, dass das Material nicht ausgeht. Mit einem Musterverteiler an der Kuppel geht das auch aus dem ME-Netz."
 	]
 	"quest.588D6E34EDD5E48F.title": "Sechzehn Herzen"
 	"quest.588E987A88D2106D.quest_desc": [
@@ -2651,7 +2707,7 @@
 		"Klappt es nicht: mehr Masten, oder den Regler Richtung Wasser schieben."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGewitter ausgewachsen, 100 % gefangen&r."
-		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.592226C47BAC099F.title": "Kein Blitz geht daneben"
 	"quest.59A819FFCCAE7617.quest_desc": [
@@ -2694,6 +2750,12 @@
 		"Damit gibt Erz ein Drittel mehr Metall, und du brauchst es für die besonderen Legierungen."
 	]
 	"quest.5B32FD4B19410C2D.title": "Vom Himmel gefallen"
+	"quest.5B7258E4A91CC537.quest_desc": [
+		"Leg ein beschädigtes Teil zusammen mit seinem Material in die Werkbank oder in das kleine Feld im Inventar, zum Beispiel Eisenspitzhacke und Eisenbarren."
+		"Jedes Stück repariert &bein Drittel&r. Verzauberungen und Name bleiben, und was zu viel im Feld liegt, wird nicht verbraucht."
+		"Das geht genauso mit Diamant, Netherit und Rüstung. Bogen und Angel nehmen Faden."
+	]
+	"quest.5B7258E4A91CC537.title": "Selbst geflickt"
 	"quest.5B81A1D984ABD4B3.quest_desc": [
 		"Eine dunkle Ecke, ein Schwert und ein Schild reichen. Mehr Kämpfe verlangt dieses Kapitel nicht."
 	]
@@ -2904,6 +2966,8 @@
 	"quest.6316FA338776050B.title": "Drei Schädel"
 	"quest.6359DD58A07A3B59.quest_desc": [
 		"Dunkle Materie mit Fluorit ergibt Polonium, mit Uran Plutonium. Kein Spaltreaktor, keine Strahlung, keine Eile."
+		""
+		"&6Wird erst grün nach:&r „Dunkle Materie“ (Kapitel 4: Das Schwarze Loch) und „Ultimative Schaltkreise“."
 	]
 	"quest.6359DD58A07A3B59.title": "Polonium ohne Reaktor"
 	"quest.63831290E149D94B.quest_desc": [
@@ -2935,7 +2999,7 @@
 	"quest.64F40386173221DF.quest_desc": [
 		"Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde."
 		""
-		"&6Wird erst grün nach:&r „Drei Schädel“ und „Sechs Öfen in einem“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Drei Schädel“ und „Sechs Öfen in einem“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.64F40386173221DF.title": "Eine Sekunde"
 	"quest.6506DFD8EEC4029B.quest_desc": [
@@ -3081,7 +3145,7 @@
 	"quest.6A46C778D4D624E5.quest_desc": [
 		"Eine kleine Öffnung kostet nichts. Weiter offen gibt es mehr Beute, mehr Tiefe und mehr Unruhe, und der Anker braucht &bStrom&r."
 		""
-		"&6Wird erst grün nach:&r „Mehr Sog“ und „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Mehr Sog“ und „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDie Öffnung auf mehr als 25 % gestellt&r."
 	]
 	"quest.6A46C778D4D624E5.title": "Weit offen"
@@ -3135,13 +3199,17 @@
 		"Das &bUhrwerk&r öffnet und sichert von selbst. Im Menü stellst du ein, bei welcher Unruhe es zugreift."
 		"Bleib etwas unter 100, denn ein Beben bringt bis zu 12 % auf einmal. Eine Kiste am Anker füllt sich dann ohne dich."
 		""
-		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.6B6CDA82EBD656F5.title": "Es tickt von allein"
 	"quest.6B79DE8A9287398D.quest_desc": [
 		"Er schickt jede Zutat an die richtige Seite der Maschine. Damit entfällt die Hälfte deiner Rohre."
 	]
 	"quest.6B79DE8A9287398D.title": "Der klügere Versorger"
+	"quest.6BD1C8998082A53F.quest_desc": [
+		"Leg den kleinen Talisman in die Mitte, dazu vier Diamanten und vier Goldbarren. Der neue repariert viermal so schnell."
+	]
+	"quest.6BD1C8998082A53F.title": "Schneller heil"
 	"quest.6C3133B776F869AF.quest_desc": [
 		"Stell drei Glaskristalle im Umkreis von 8 Blöcken auf. Boden, Wand oder Decke, das ist ihnen egal."
 		"Das Herz spielt sofort los."
@@ -3161,7 +3229,7 @@
 	]
 	"quest.6C9FDB7E7CDE1347.title": "Metallsammlung"
 	"quest.6CCB380DBFEE6C25.quest_desc": [
-		"Ein Lagerbus an der Lagersteuerung, und alle Fässer aus Kapitel 2 erscheinen im Terminal."
+		"Ein Lagerbus an der Lagersteuerung, und alle deine Fässer erscheinen im Terminal."
 	]
 	"quest.6CCB380DBFEE6C25.title": "Alte Kisten, neues Netz"
 	"quest.6D57B8AA2380DE17.quest_desc": [
@@ -3293,8 +3361,10 @@
 	"quest.71AF6702D2A4332D.quest_desc": [
 		"{image:himmelszucht:textures/bild/loch.png width:192 height:108 align:center}"
 		""
-		"Obsidian außen, oben eine Enderperle, in der Mitte ein Stahlgehäuse zwischen zwei Materiekugeln."
-		"Stell ihn frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen."
+		"Obsidian außen, oben eine Enderperle, in der Mitte ein Winzgetriebe zwischen zwei Stück dreifach komprimiertem Bruchstein (Cobblestone 3x)."
+		"Komprimieren heißt: neunmal dasselbe in die Werkbank, und das dreimal hintereinander. Materiekugeln aus AE2 gehen auch. Stell den Sockel frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen."
+		""
+		"&6Wird erst grün nach:&r „Etwas zieht dich an“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.71AF6702D2A4332D.title": "Der Loch-Sockel"
 	"quest.71F6BD73F80CDB0B.quest_desc": [
@@ -3339,6 +3409,8 @@
 	"quest.73AD871A7CF04ED5.title": "Gelehrig"
 	"quest.73DFD4D50DF2938B.quest_desc": [
 		"Osmium gibt es ab der zweiten Rohstoff-Stufe. Mekanism braucht es überall."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.73DFD4D50DF2938B.title": "Helles Metall"
 	"quest.73F95564F7E82033.quest_desc": [
@@ -3374,7 +3446,7 @@
 		"Der Strom ist an jedem Mast und am Kessel derselbe."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein erster Blitz ist im Mast&r."
-		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7589D80ED8161137.title": "Das Wölkchen"
 	"quest.75B29C6739D3F8F5.quest_desc": [
@@ -3559,7 +3631,7 @@
 		"Eine Dampfturbine im Umkreis von 16 Blöcken macht aus Druck stetig Strom."
 		"Anzapfen kannst du ihn an der Turbine, am Kelch und am Schlotkern."
 		""
-		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7D4B7D51CB1D53BB.title": "Dampf in der Leitung"
 	"quest.7D79B8C01118BC4B.quest_desc": [
@@ -3585,6 +3657,8 @@
 	"quest.7DB5F3314513813D.quest_desc": [
 		"Steck die Karte in deinen drahtlosen Zugriffspunkt. Danach reicht das Lager so weit wie die Welt."
 		"Eine zweite Karte schafft es sogar in andere Dimensionen."
+		""
+		"&6Wird erst grün nach:&r „Lager für unterwegs“ und „Der Netherstern“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.7DB5F3314513813D.title": "Empfang überall"
 	"quest.7DC52224F509575B.quest_desc": [
@@ -3599,8 +3673,8 @@
 		"Den Strom holt er sich aus dem Anker. Dafür genügt Kohle im Brennstoffplatz."
 		"Benutzen kannst du ihn sofort, auch wenn die Quest noch nicht grün wird."
 		""
-		"&6Wird erst grün nach:&r „Etwas mehr Druck“ und „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
-		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Etwas mehr Druck“ und „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
+		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7E2A9054939B07B1.title": "Bohrlaser"
 	"quest.7E3249D036100F51.quest_desc": [
@@ -3610,7 +3684,7 @@
 	"quest.7E9C37793FA77811.quest_desc": [
 		"Ab fünf Schichten ist aus dem qualmenden Loch ein Schlackenkegel geworden. Stell noch ein paar Kelche dazu."
 		""
-		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Stahl)."
+		"&6Danach geht es weiter mit:&r „Mehr davon“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7E9C37793FA77811.title": "Ein richtiger Berg"
 	"quest.7E9F583430E467A7.quest_desc": [
@@ -3621,7 +3695,7 @@
 	"quest.7EC2441224973F67.quest_desc": [
 		"Steht ein Turm neben dem Kran und hat Strom, holt er sich Erz von allem, was vorbeischwimmt. Bis zu vier passen an einen Kran."
 		""
-		"&6Wird erst grün nach:&r „Der Kran angelt allein“ und „Der erste Strom“ (Kapitel 2: Strom und Stahl)."
+		"&6Wird erst grün nach:&r „Der Kran angelt allein“ und „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7EC2441224973F67.title": "Harpunenturm"
 	"quest.7EDF77A88C517E69.quest_desc": [

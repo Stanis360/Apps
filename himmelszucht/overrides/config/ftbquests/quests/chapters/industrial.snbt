@@ -1,0 +1,263 @@
+{
+	autofocus_id: "4C45220A41779E7F"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "industrial"
+	group: "5E587A27281132BD"
+	icon: {
+		id: "industrialforegoing:machine_frame_simple"
+	}
+	id: "365FF2CE89515841"
+	order_index: 15
+	quest_links: [ ]
+	quests: [
+		{
+			id: "4C45220A41779E7F"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "2A39E5A4107211E1"
+					item: {
+						count: 1
+						id: "industrialforegoing:fluid_extractor"
+					}
+					type: "item"
+				}
+				{
+					id: "7A8A9E03409FC7DD"
+					item: {
+						count: 1
+						id: "industrialforegoing:latex_processing_unit"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "40B5B0B8DF283F7F"
+					item: {
+						count: 1
+						id: "minecraft:acacia_log"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "12417AEA239CF7CD"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"04F216D69346FCE1"
+			]
+			optional: true
+		}
+		{
+			id: "5E971DD342C0E767"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "646A6D06EE10FFEB"
+					item: {
+						count: 1
+						id: "industrialforegoing:plastic"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "6C6290397987B487"
+					item: {
+						count: 1
+						id: "industrialforegoing:plastic"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "1C1AEEDA1C071A3F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"4C45220A41779E7F"
+			]
+			optional: true
+		}
+		{
+			id: "43FB74F87E54FC23"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6F37C12AECD09E9D"
+					item: {
+						count: 1
+						id: "industrialforegoing:plant_sower"
+					}
+					type: "item"
+				}
+				{
+					id: "7DBFF50A782E1C79"
+					item: {
+						count: 1
+						id: "industrialforegoing:plant_gatherer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "79BDC58DA58A54B9"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "026C41DA47C1A595"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5E971DD342C0E767"
+			]
+			optional: true
+		}
+		{
+			id: "761CA1D18B572A0B"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "366E6F09F4F0FA33"
+					item: {
+						count: 1
+						id: "industrialforegoing:dissolution_chamber"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "30EE6284781C243D"
+					item: {
+						count: 1
+						id: "industrialforegoing:machine_frame_simple"
+					}
+					type: "item"
+				}
+				{
+					id: "5857B4F6913BFF61"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"5E971DD342C0E767"
+			]
+			optional: true
+		}
+		{
+			id: "6036EE57EF61B185"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "1FB2E44EE8C64DF5"
+					item: {
+						count: 1
+						id: "industrialforegoing:material_stonework_factory"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "65AB364EC92E71C3"
+					item: {
+						count: 1
+						id: "minecraft:glass"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "7E4D23D192E7556F"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"761CA1D18B572A0B"
+			]
+			optional: true
+		}
+		{
+			id: "298257D25297D977"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "015663FDE3659F7D"
+					item: {
+						count: 1
+						id: "industrialforegoing:ore_laser_base"
+					}
+					type: "item"
+				}
+				{
+					id: "13CFF95A56509721"
+					item: {
+						count: 1
+						id: "industrialforegoing:laser_drill"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "6754D6645CB44DB3"
+					item: {
+						count: 1
+						id: "industrialforegoing:plastic"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "0F4F64C62EF13B5D"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"761CA1D18B572A0B"
+				"3220DD71D9BEDBE3"
+			]
+			optional: true
+		}
+	]
+}

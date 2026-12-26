@@ -65,15 +65,16 @@ class Kapitel:
                    eine_reicht=nach is not wege)
 
     def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
-              eine_reicht=False, versteckt=False, ohne_linie=False, bild=None):
+              eine_reicht=False, versteckt=False, ohne_linie=False, bild=None, heimat=None):
         """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt), ("jagd", wesen, anzahl), ("welt", dimension).
 
         bild: Name einer Datei in assets/himmelszucht/textures/bild (16:9), sie steht dann über dem Text.
+        heimat: Kapitel, in dem die Quest früher stand. Aufgaben und Belohnungen behalten damit ihre Kennung.
         """
         self.quests.append(dict(name=name, titel=titel, x=x, y=y, aufgaben=aufgaben, text=text,
                                 nach=[nach] if isinstance(nach, str) else list(nach), lohn=list(lohn), art=art,
                                 symbol=symbol, unter=unter, eine_reicht=eine_reicht, versteckt=versteckt,
-                                ohne_linie=ohne_linie, bild=bild))
+                                ohne_linie=ohne_linie, bild=bild, heimat=heimat))
 
 
 def snbt(wert, tiefe=0):
@@ -98,7 +99,7 @@ def snbt(wert, tiefe=0):
 
 
 def aufgabe(kap, quest, nr, roh, sprache):
-    ident = kennung("aufgabe", kap.name, quest["name"], str(nr))
+    ident = kennung("aufgabe", quest["heimat"] or kap.name, quest["name"], str(nr))
     if isinstance(roh, str):
         roh = (roh, 1)
     if roh[0] == "haken":
@@ -125,7 +126,7 @@ class Lang(int):
 
 
 def belohnung(kap, quest, nr, roh):
-    ident = kennung("lohn", kap.name, quest["name"], str(nr))
+    ident = kennung("lohn", quest["heimat"] or kap.name, quest["name"], str(nr))
     if isinstance(roh, int):
         return {"id": ident, "type": "xp", "xp": roh}
     if isinstance(roh, str):

@@ -27,12 +27,12 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 
 | Kapitel | Inhalt | Quests |
 |---|---|---|
-| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 58 |
-| 2. Strom und Stahl | Wahl des Strom-Wegs, Flux Networks, Rohre und Router, LaserIO, Mekanism | 56 |
-| 3. Die kleine Stadt | Stadt im Glas, AE2 mit Strom im Netz, Extended AE, Industrial Foregoing | 52 |
-| 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 43 |
-| 5. Der Weltenbaum | Früchte kreuzen, Sternweber, Ars Nouveau und Ars Elemental | 53 |
-| 6. Sterne zünden | Advanced AE, die sechs Teile, Sonnensystem | 29 |
+| 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 62 |
+| 2. Strom und Vorrat | Wahl des Strom-Wegs, Flux Networks, Himmelszentrale, Lager, Just Dire Things | 36 |
+| 3. Die kleine Stadt | Stadt im Glas, Winzgetriebe und Winzlinsen | 18 |
+| 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 34 |
+| 5. Der Weltenbaum | Früchte kreuzen, Sternweber | 40 |
+| 6. Sterne zünden | die letzten Stufen, die sechs Teile, Sonnensystem | 21 |
 | 7. Das Himmelsherz | nach dem Sonnensystem: alle sechs Wege, Meisterstücke, Ritual, dein eigener Stern | 25 |
 | Leviathan-Angeln | Rohstoff-Weg: Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen | 33 |
 | Mini-Planet | Rohstoff-Weg: Züchte einen kleinen Planeten und bohr ihn an | 34 |
@@ -40,6 +40,11 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Klangkraftwerk | Strom-Weg: Schreib ein Lied, und Kristalle machen daraus Strom | 23 |
 | Sturmzucht | Strom-Weg: Züchte ein Gewitter und fang seine Blitze | 16 |
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |
+| AE2: Das digitale Lager | freiwillig: AE2, Extended AE, Advanced AE, MEGA Cells, Applied Flux und die anderen Zusätze | 40 |
+| Mekanism, wenn du magst | freiwillig: Erz verdoppeln, Maschinen, Fabriken und das Meka-Werkzeug | 16 |
+| Industrial Foregoing | freiwillig: Industrial Foregoing | 6 |
+| Ars Nouveau | freiwillig: Ars Nouveau und Ars Elemental | 13 |
+| Laser, Rohre und Router | freiwillig: LaserIO, Pipez, Modular Routers | 9 |
 | Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
 | Wetter in Flaschen | freiwillig: Wetter fangen, mischen und freilassen, damit Felder und Maschinen schneller laufen | 22 |
 | Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
@@ -57,7 +62,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 
 ## Was im Pack anders ist
 
-- **Unsere eigenen Mods** brauchen jeweils etwas aus dem Kapitel davor: Die Stadt ein Stahlgehäuse, das Loch zwei Materiekugeln, der Baum Dunkle Materie, der Sternwebstuhl eine Kristallfrucht.
+- **Unsere eigenen Mods** brauchen jeweils etwas aus dem Kapitel davor: Die Stadt zwei Flux-Kerne, das Loch komprimierten Bruchstein und ein Winzgetriebe, der Baum Dunkle Materie, der Sternwebstuhl eine Kristallfrucht.
 - **Vier Teile kann nur die Stadt bauen**: Winzgetriebe für die dritte Stufe deiner Stromquelle, Winzlinsen für deinen Rohstoff-Weg, das Uhrwerksherz für den Haltering 4 und das Meisterwerk für die Sonnenwiege.
 - **Flux-Staub** gibt es an der Werkbank: acht Redstone um einen Obsidian.
 - **AE2-Pressen** haben Rezepte, weil es keine Meteoriten gibt.
@@ -93,6 +98,8 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Lagerkrake**: Ein Fass mit Krake verbindet ab Kapitel 1 deine Kisten zu einem Lager mit Suche und bastelt jedes Werkbankrezept, das du ihr zeigst. Strom braucht sie nicht. Schmelzen und Maschinen bleiben Aufgabe von Öfen, Ameisen und AE2.
 - **Mischplanet**: Nach der ersten Supernova macht der Mischkristall den Mini-Planeten bunt. Er trägt dann von jedem Erz etwas, aber von jedem einzelnen weniger.
 - **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der kommt weiter aus Mekanism.
+- **Reparieren**: Ein beschädigtes Teil und sein Material zusammen in die Werkbank oder ins 2×2-Feld im Inventar, zum Beispiel Diamantspitzhacke und Diamanten. Jedes Stück repariert ein Drittel, Verzauberungen und Name bleiben. Dazu gibt es Reparatur-Talismane in drei Stufen, die alles reparieren, was du dabeihast. Werte in `flickwerk-server.toml` im Ordner `serverconfig` deiner Welt.
+- **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Mekanism, Industrial Foregoing, Ars Nouveau und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2- oder Mekanism-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.
@@ -110,7 +117,7 @@ python3 werkzeuge/questbuch.py   # Questbuch aus werkzeuge/kapitel/ und werkzeug
 python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 ```
 
-`werkzeuge/erreichbar.py` rechnet nach, ob sich jeder Gegenstand aus den Quests auf der Insel herstellen lässt, und zwar für jede Kombination der Wege. Es braucht einen Export aller Rezepte aus einem laufenden Server, das Skript dafür liegt in `werkzeuge/export.js`.
+`werkzeuge/erreichbar.py` rechnet nach, ob sich jeder Gegenstand aus den Quests auf der Insel herstellen lässt, und zwar für jede Kombination der Wege. Es braucht einen Export aller Rezepte aus einem laufenden Server, das Skript dafür liegt in `werkzeuge/export.js`. Mit `--ohne-ae2 --ohne-mekanism` prüft es, dass der Hauptweg ohne diese Mods geht. Fehlen dürfen dann nur Quests, die ausdrücklich ein ME-Netz wollen.
 
 ### Einen Weg dazunehmen
 

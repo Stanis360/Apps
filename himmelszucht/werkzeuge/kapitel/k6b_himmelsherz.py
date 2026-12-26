@@ -75,6 +75,7 @@ def kapitel(Kapitel):
     q("herz_schale", "Unter Glas", 5, 1, [("fort", "himmelsherz:shell")], """
         512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke.
         Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst.
+        Erst hier, ganz am Ende, brauchst du AE2 wirklich: Singularitäten, Quantenlegierung und Prozessoren kommen aus dem Kapitel „AE2: Das digitale Lager“.
         """, "herzsockel", [("ae2:singularity", 16), 2000], "haupt", "advanced_ae:quantum_alloy_block")
     q("herz_strom", "Vierzig Billionen", 7.5, 1, [("fort", "himmelsherz:charged")], """
         So viel Strom trinkt das Herz, bevor es brennt. Mit einem voll ausgebauten Kraftwerk dauert das über einen Tag, mit allen dreien rund neun Stunden.

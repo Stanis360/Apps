@@ -143,7 +143,7 @@ def kapitel(Kapitel):
         """, "zuhause", [("minecraft:paper", 16), 20], ohne_linie=True)
     q("beton", "Beton in Massen", 4, 14, [("minecraft:white_concrete", 64), ("minecraft:polished_blackstone", 16)], """
         Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart.
-        Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus Bruchstein und schwarzem Farbstoff.
+        Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus acht Bruchstein um eine Kohle oder schwarzen Farbstoff.
         """, "bauplan", [("minecraft:light_gray_concrete", 64), ("minecraft:black_concrete", 64), 60])
     q("erste_halle", "Die erste Halle", 6, 14, [("haken", "Meine Halle steht")], """
         Leg das Material in eine Kiste und klick sie schleichend mit dem Bauplan an. Ein Rechtsklick hält die Vorschau fest, der nächste baut.

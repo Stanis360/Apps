@@ -208,6 +208,24 @@ def kapitel(Kapitel):
         Auf der dritten Stufe ist sie ab 200 Futter. Baust du das Fass ab, behält sie Größe und Rezepte.
         """, "krake_futter", [("minecraft:diamond", 2), 100], "probe", "lagerkrake:kraken_barrel")
 
+    # --- Reparieren -------------------------------------------------------
+    q("flicken", "Selbst geflickt", 18, 4.5, [("fort", "flickwerk:patched")], """
+        Leg ein beschädigtes Teil zusammen mit seinem Material in die Werkbank oder in das kleine Feld im Inventar, zum Beispiel Eisenspitzhacke und Eisenbarren.
+        Jedes Stück repariert &bein Drittel&r. Verzauberungen und Name bleiben, und was zu viel im Feld liegt, wird nicht verbraucht.
+        Das geht genauso mit Diamant, Netherit und Rüstung. Bogen und Angel nehmen Faden.
+        """, "eisen", [("minecraft:iron_ingot", 6), 20], symbol="minecraft:iron_pickaxe", ohne_linie=True)
+    q("talisman1", "Nie wieder Kratzer", 20, 4.5, ["flickwerk:small_talisman"], """
+        Ein Faden oben, drei Kupferbarren und in die Mitte ein Lapislazuli.
+        Lass den Talisman einfach im Inventar oder leg ihn in den Anhänger-Platz. Er repariert von selbst alles, was du dabeihast.
+        Was du gerade benutzt, ist dran, sobald du kurz Pause machst.
+        """, "flicken", [("minecraft:experience_bottle", 4), 30])
+    q("talisman2", "Schneller heil", 22, 4.5, ["flickwerk:talisman"], """
+        Leg den kleinen Talisman in die Mitte, dazu vier Diamanten und vier Goldbarren. Der neue repariert viermal so schnell.
+        """, ["talisman1", "diamant"], [("minecraft:experience_bottle", 8), 60], ohne_linie=True)
+    q("talisman3", "Für die Ewigkeit", 24, 4.5, ["flickwerk:large_talisman"], """
+        Vier Netheritbarren, drei Amethystblöcke und ein Netherstern um den mittleren Talisman. Er repariert zehn Haltbarkeit pro Sekunde an jedem Teil, das du trägst.
+        """, ["talisman2", "netherstern"], [("minecraft:experience_bottle", 32), 200], "probe", ohne_linie=True)
+
     # --- Planet ausbauen --------------------------------------------------
 
     # --- Herausforderungen ------------------------------------------------

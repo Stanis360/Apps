@@ -31,8 +31,9 @@ ServerEvents.recipes(event => {
   event.shaped('stadtimglas:city', ['GGG', 'GBG', 'CSC'], {
     G: '#c:glass_blocks',
     B: '#minecraft:beds',
-    C: 'mekanism:basic_control_circuit',
-    S: 'mekanism:steel_casing'
+    // Mekanism ist freiwillig. Wer schon Gehäuse und Schaltkreise hat, darf sie trotzdem nehmen.
+    C: ['fluxnetworks:flux_core', 'mekanism:basic_control_circuit'],
+    S: ['minecraft:iron_block', 'mekanism:steel_casing']
   }).id('himmelszucht:stadt_im_glas')
 })
 

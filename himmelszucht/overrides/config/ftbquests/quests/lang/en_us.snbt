@@ -1,4 +1,8 @@
 {
+	"chapter.01D6082C0B90705F.chapter_subtitle": [
+		"More ingots from every ore and the Meka-Tool, all optional"
+	]
+	"chapter.01D6082C0B90705F.title": "Mekanism, If You Like"
 	"chapter.0336406C98168D11.chapter_subtitle": [
 		"Pull giants out of the void that carry ore on their backs"
 	]
@@ -7,6 +11,10 @@
 		"Grow a little planet and drill into it"
 	]
 	"chapter.0A1D4B3623947F43.title": "Mini Planet"
+	"chapter.0E6C1780A2130FC3.chapter_subtitle": [
+		"Three ways to move things from A to B. Pick one"
+	]
+	"chapter.0E6C1780A2130FC3.title": "Lasers, Pipes and Routers"
 	"chapter.14E3211914265B4D.chapter_subtitle": [
 		"Every playthrough leaves something behind"
 	]
@@ -14,7 +22,7 @@
 	"chapter.15DC0D7E7A00C2C5.chapter_subtitle": [
 		"A power source of your own and machines that work for you"
 	]
-	"chapter.15DC0D7E7A00C2C5.title": "Chapter 2: Power and Steel"
+	"chapter.15DC0D7E7A00C2C5.title": "Chapter 2: Power and Storage"
 	"chapter.15F46731B70B9E67.chapter_subtitle": [
 		"Tear a hole into the past and pull out whatever lies there"
 	]
@@ -32,17 +40,21 @@
 	]
 	"chapter.2B4C8F1E4335B917.title": "Islands on the Hook"
 	"chapter.2BDCBDB66263307B.chapter_subtitle": [
-		"Tiny people, orders and a digital storage"
+		"Tiny people who build for you"
 	]
 	"chapter.2BDCBDB66263307B.title": "Chapter 3: The Little City"
 	"chapter.2D0345FEFE0263B7.chapter_subtitle": [
-		"Star remnants, quanta and a solar system of your own"
+		"Star remnants and a solar system of your own"
 	]
 	"chapter.2D0345FEFE0263B7.title": "Chapter 6: Lighting Stars"
 	"chapter.2F79AD730CB3E28D.chapter_subtitle": [
 		"Comfort, kitchen and decoration, all optional"
 	]
 	"chapter.2F79AD730CB3E28D.title": "A Nicer Home in the Void"
+	"chapter.365FF2CE89515841.chapter_subtitle": [
+		"Rubber, plastic and machines that harvest and grind"
+	]
+	"chapter.365FF2CE89515841.title": "Industrial Foregoing"
 	"chapter.37D4C28CCF1BD1E5.chapter_subtitle": [
 		"Every fish in the tank helps your island, all optional"
 	]
@@ -63,6 +75,10 @@
 		"Raise a thunderstorm and catch its lightning"
 	]
 	"chapter.47F762D827D4109F.title": "Storm Breeding"
+	"chapter.4AF769C6A398A19D.chapter_subtitle": [
+		"Applied Energistics with all its add-ons, playable any time once you have power"
+	]
+	"chapter.4AF769C6A398A19D.title": "AE2: The Digital Storage"
 	"chapter.4DDD9065098243E5.chapter_subtitle": [
 		"Take apart, disenchant and renew, all optional"
 	]
@@ -91,8 +107,13 @@
 		"Write a song and crystals turn it into power"
 	]
 	"chapter.75312A15A09F2A73.title": "Sound Power Plant"
+	"chapter.7C2B3FBD8462E1B3.chapter_subtitle": [
+		"Spells, Source and little helpers, once your World Tree bears its first fruit"
+	]
+	"chapter.7C2B3FBD8462E1B3.title": "Ars Nouveau"
 	"chapter_group.12EA299E79B3C753.title": "Himmelszucht"
 	"chapter_group.41B925FF36B8108D.title": "On the Side"
+	"chapter_group.5E587A27281132BD.title": "Big Mods"
 	"chapter_group.5EAA43F5B0D80BFB.title": "Your Path to Power"
 	"chapter_group.77CCFADFD5909293.title": "Your Path to Resources"
 	"file.0000000000000001.title": "Himmelszucht"
@@ -111,12 +132,11 @@
 	"quest.011F758F6984249F.quest_desc": [
 		"The Matter Condenser eats what you don't need and presses 256 items into one Matter Ball."
 		"It needs a 1k storage component inside. An export bus with cobblestone does the rest."
-		""
-		"&6Only turns green after:&r “Something Pulls You In” (Chapter 3: The Little City)."
 	]
 	"quest.011F758F6984249F.title": "Too Much of Everything"
 	"quest.012F33D45E0FF8B7.quest_desc": [
-		"Resources, chest, enriching, smelting, storage, and you don't touch any of it. This is the moment your island starts working for you."
+		"Resources, chest, smelting, storage, and you don't touch any of it. This is the moment your island starts working for you."
+		"It doesn't matter what you smelt with: a few fast furnaces are enough. The Star Foundry and Mekanism get more ingots out of every ore, and each has its own optional chapter."
 	]
 	"quest.012F33D45E0FF8B7.title": "The Ore Line"
 	"quest.0151DBE7E9CD882B.quest_desc": [
@@ -237,7 +257,7 @@
 	"quest.04277F37989FD7DD.quest_desc": [
 		"Put it into the Vent Core and the mountain may carry twice as many layers."
 		""
-		"&6Only turns green after:&r “Ember Shards” and “Power Without Cables” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “Ember Shards” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.04277F37989FD7DD.title": "Ember Heart: Cinder Cone"
 	"quest.04754ED655CC16F9.quest_desc": [
@@ -436,6 +456,8 @@
 	"quest.0AD151FF642FD1E3.title": "Darkness of the Hole"
 	"quest.0AD44C5ABCC872C3.quest_desc": [
 		"Applied Mekanistics puts oxygen, chlorine and everything else from Mekanism into your ME network. No more rows of tanks."
+		""
+		"&6Only turns green after:&r “Your First ME Network” (AE2: The Digital Storage) and “Basic Control Circuit”."
 	]
 	"quest.0AD44C5ABCC872C3.title": "Gases in the Network"
 	"quest.0B17E1DB4B0B95B5.quest_desc": [
@@ -497,6 +519,8 @@
 	"quest.0CB595F22C43D063.quest_desc": [
 		"Pipe on the chest, pipe on the machine, done. Click the end at the chest with the wrench and it starts pulling items out."
 		"The same pipes exist for power, fluids and gases."
+		""
+		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.0CB595F22C43D063.title": "Just a Pipe"
 	"quest.0D58F879B8A442E9.quest_desc": [
@@ -580,7 +604,7 @@
 		"One right-click places whole rows and walls, the blocks come from your pockets. The gadget needs power."
 		"With the Flux Controller it charges in your hand."
 		""
-		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Storage)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Ten Blocks at Once"
 	"quest.0FAECFD160CFE201.quest_desc": [
@@ -601,6 +625,8 @@
 	"quest.100163BE0C6EE77D.title": "Everything on Your Back"
 	"quest.100D39FD2FE57425.quest_desc": [
 		"From its second tier your resource path delivers certus quartz as whole blocks. One block makes four crystals."
+		""
+		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.100D39FD2FE57425.title": "Crystals for Storage"
 	"quest.101E0DB4F0633B97.quest_desc": [
@@ -611,15 +637,17 @@
 	"quest.1057F0F94FD7E2D9.quest_desc": [
 		"{image:himmelszucht:textures/bild/stadt.png width:192 height:108 align:center}"
 		""
-		"Glass on top, a bed in the middle, at the bottom a steel casing between two circuits."
+		"Glass on top, a bed in the middle, at the bottom an iron block between two Flux Cores."
 		"Place the dome on a free area of 3 x 3 blocks. Two houses and a workshop are already inside."
 		""
-		"&6Only turns green after:&r “There Is Still Room for a Village in the Sky” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “There Is Still Room for a Village in the Sky” (Chapter 2: Power and Storage)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "City in a Glass"
 	"quest.10A48A58952599A7.quest_desc": [
 		"LaserIO moves items, fluids and power through laser beams. Almost everything starts with this chip."
 		"You need nether quartz and gold for it."
+		""
+		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.10A48A58952599A7.title": "Little Gray Cells"
 	"quest.11174F98FCF7841B.quest_desc": [
@@ -657,6 +685,8 @@
 	"quest.126344B9A7D76427.title": "Big City"
 	"quest.12B1AAD262EC47C3.quest_desc": [
 		"The first Mekanism machine. With coal it turns iron into steel, with redstone it makes alloy."
+		""
+		"&6Only turns green after:&r “Bright Metal” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.12B1AAD262EC47C3.title": "Metallurgic Infuser"
 	"quest.12C8EC0A9A3747E5.quest_desc": [
@@ -719,7 +749,7 @@
 		"To the ants, an &bME Interface&r on the glass is a chest with the whole network inside. Set it to &bBoth&r in the menu."
 		"A &bPattern Provider&r on the glass has them craft and smelt jobs from the network."
 		""
-		"&6Only turns green after:&r “Every Chest in Its Place” and “Your First ME Network” (Chapter 3: The Little City)."
+		"&6Only turns green after:&r “Every Chest in Its Place” and “Your First ME Network” (AE2: The Digital Storage)."
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy ants work for the ME network&r."
 	]
 	"quest.1585507116EF49D9.title": "The Network Is Crawling"
@@ -748,8 +778,8 @@
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Double the yield once more. Beyond it lies the &bCrystal Age&r with platinum, iridium and end stone."
 		""
-		"&6Only turns green after:&r “The Primal Sea”, “More of It” (Chapter 2: Power and Steel) and “The Ore Line” (Chapter 2: Power and Steel)."
-		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “The Primal Sea”, “More of It” (Chapter 2: Power and Storage) and “The Ore Line” (Chapter 2: Power and Storage)."
+		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.164B59A8055B90C3.title": "The Brass Frame"
 	"quest.16607D6D3874E509.quest_desc": [
@@ -764,7 +794,7 @@
 	]
 	"quest.16624158705A1A9B.title": "A Little Forest"
 	"quest.1664A20C6161C3BB.quest_desc": [
-		"Gold blocks and blaze rods. After that the hole needs 15,000 mass, so hang an export bus with cobblestone above it."
+		"Gold blocks and blaze rods. After that the hole needs 15,000 mass, so hang a pipe or hopper with cobblestone above it."
 		"Metal blocks count thirty times over."
 	]
 	"quest.1664A20C6161C3BB.title": "Stellar Hole"
@@ -794,6 +824,8 @@
 	"quest.17497100D06E1F85.title": "Smoking Chimneys"
 	"quest.174D8A5C27996809.quest_desc": [
 		"Ars Énergistique stores source next to iron and oxygen. That connects your magic to the network too."
+		""
+		"&6Only turns green after:&r “The Enchanting Apparatus” and “Your First ME Network” (AE2: The Digital Storage)."
 	]
 	"quest.174D8A5C27996809.title": "Source in the ME Network"
 	"quest.1767ADAC9C636EE1.quest_desc": [
@@ -833,9 +865,10 @@
 	]
 	"quest.18BAE78FD43E22D1.title": "Room Without End"
 	"quest.18EBDA0B5E67D1CB.quest_desc": [
-		"Allthemodium, Vibranium, Unobtainium, netherite blocks, a block of Quantum Alloy and a Star Prism from your loom."
+		"Allthemodium, Vibranium, Unobtainium, netherite blocks, a Star Prism from your loom and in the middle a block of Nova Metal or Quantum Alloy."
+		"You cast Nova Metal in the chapter “Metal Under the Stars”, Quantum Alloy comes from Advanced AE in the chapter “AE2: The Digital Storage”. One of the two is enough."
 		""
-		"&6Only turns green after:&r “Vibranium and Unobtainium”, “Quantum Alloy” and “Six Colors in One Stone” (Chapter 5: The World Tree)."
+		"&6Only turns green after:&r “Vibranium and Unobtainium” and “Six Colors in One Stone” (Chapter 5: The World Tree)."
 	]
 	"quest.18EBDA0B5E67D1CB.title": "Part 6: Star Alloy"
 	"quest.18FAC9F6AA16D777.quest_desc": [
@@ -930,8 +963,8 @@
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"You hear nothing at this depth anymore. Down here they carry platinum, iridium and end stone."
 		""
-		"&6Only turns green after:&r “Harpoon Tower”, “More of It” (Chapter 2: Power and Steel) and “The Ore Line” (Chapter 2: Power and Steel)."
-		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “Harpoon Tower”, “More of It” (Chapter 2: Power and Storage) and “The Ore Line” (Chapter 2: Power and Storage)."
+		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Chain Tier 3: Silence"
 	"quest.1C405E545E46F3B7.quest_desc": [
@@ -1186,7 +1219,7 @@
 	]
 	"quest.2537EF65485CCC4D.title": "Nobody Sees You"
 	"quest.257F1B990C017823.quest_desc": [
-		"The last tier of your power source once more, four lightning rods and four dense energy cells."
+		"The last tier of your power source once more, four lightning rods and four Herculean Flux Storages. Dense Energy Cells from AE2 work just as well."
 	]
 	"quest.257F1B990C017823.title": "Part 2: Eternal Spark"
 	"quest.25B147A0CC3A0735.quest_desc": [
@@ -1341,6 +1374,8 @@
 	"quest.2949359C5A84A513.title": "Pearls of the Night"
 	"quest.298257D25297D977.quest_desc": [
 		"It was locked until now because it would have put your resource path out of work. Now it may join in."
+		""
+		"&6Only turns green after:&r “The Dissolution Chamber” and “Back to the Beginning” (Chapter 6: Lighting Stars)."
 	]
 	"quest.298257D25297D977.title": "The Forbidden Laser"
 	"quest.29A3BFF648500C1B.quest_desc": [
@@ -1380,7 +1415,7 @@
 		"The &bHelmsman&r casts and strikes, the &bHarvest Claw&r clears the back. Together they no longer need you."
 		"Turn on the output in the menu and put a chest next to the crane."
 		""
-		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.2ADD13D436950009.title": "The Crane Fishes Alone"
 	"quest.2AFB227A64C3BE13.quest_desc": [
@@ -1410,7 +1445,7 @@
 		"Set up six crystals and fill all three bars. With quartz and full resonance you reach around 1,500 FE per tick."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy song has three different chords&r."
-		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Storage)."
 	]
 	"quest.2C2538C3A7E20313.title": "Six Crystals, One Song"
 	"quest.2C4EBC799426DCE3.quest_desc": [
@@ -1559,7 +1594,7 @@
 	"quest.316B16F603B2E853.quest_desc": [
 		"Every Winch Motor pulls the chain 50% faster. If the power fails, everything carries on at its old speed."
 		""
-		"&6Only turns green after:&r “The Crane Fishes Alone” and “The First Power” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “The Crane Fishes Alone” and “The First Power” (Chapter 2: Power and Storage)."
 	]
 	"quest.316B16F603B2E853.title": "Power Makes It Faster"
 	"quest.319F327C781CE7EB.quest_desc": [
@@ -1595,8 +1630,10 @@
 	"quest.32000BC2BA511223.quest_subtitle": "Grow a little planet and drill into it"
 	"quest.32000BC2BA511223.title": "Mini Planet"
 	"quest.322027FB50527DA3.quest_desc": [
-		"A Pattern Provider right on the dome is enough: put patterns in, order in the terminal, and the city builds it. Gearboxes and lenses too."
+		"Optional, if you already have an ME network: a Pattern Provider right on the dome is enough. Put patterns in, order in the terminal, and the city builds it. Gearboxes and lenses too."
 		"For standing orders, an export bus brings the materials and an import bus picks up what is finished."
+		""
+		"&6Only turns green after:&r “A Real City” and “Patterns and Commands” (AE2: The Digital Storage)."
 	]
 	"quest.322027FB50527DA3.title": "The City on the Wire"
 	"quest.3220DD71D9BEDBE3.quest_desc": [
@@ -1852,7 +1889,7 @@
 		"Pipes can connect to any brick of the wall and bring in ore and fuel."
 		"Put a chest or an &bME Interface&r below the Casting Wheel, then the ingots go straight into your storage."
 		""
-		"&6Only turns green after:&r “On the Conveyor” and “Your First ME Network” (Chapter 3: The Little City)."
+		"&6Only turns green after:&r “On the Conveyor” and “Your First ME Network” (AE2: The Digital Storage)."
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy foundry runs on its own&r."
 	]
 	"quest.3BD6E170DFF01AFD.title": "Ore In, Ingots Out"
@@ -1901,6 +1938,7 @@
 	"quest.3D8D5D93B7EF329D.quest_desc": [
 		"512 Singularities, 256 Quantum Alloy, 4,096 each of the three best processors, 64 blocks each of the three star metals and 256 netherite blocks."
 		"Set up the jobs early and let them run while you collect the rays."
+		"Only here, at the very end, do you really need AE2: singularities, Quantum Alloy and processors come from the chapter “AE2: The Digital Storage”."
 	]
 	"quest.3D8D5D93B7EF329D.title": "Under Glass"
 	"quest.3DCA4CD479CACB03.quest_desc": [
@@ -1920,6 +1958,12 @@
 		"No fuel, no refilling. Put it next to the Enrichment Chamber."
 	]
 	"quest.3E5C158A1100EF21.title": "Smelting With Power"
+	"quest.3E838ADE476150C7.quest_desc": [
+		"Four netherite ingots, three amethyst blocks and a nether star around the last talisman. It repairs ten durability per second on everything you carry."
+		""
+		"&6Only turns green after:&r “Faster Fixes” and “The Nether Star” (Chapter 4: The Black Hole)."
+	]
+	"quest.3E838ADE476150C7.title": "Built to Last"
 	"quest.3ED533159F059031.quest_desc": [
 		"One of the colorful saplings and an essence of air make the fifth kind. Its leaves even glow."
 	]
@@ -1946,7 +1990,7 @@
 	"quest.3F9433BC123A73BF.title": "Lava Without End"
 	"quest.3FBE97CA2D907C41.quest_desc": [
 		"Modern halls need a lot of concrete. Sand, gravel and dye become powder, and water makes it hard."
-		"Mekanism's Chemical Injection Chamber does that with water vapor on the assembly line. You don't have to chisel patterns yourself, the construction site does. Blackstone is made from cobblestone and black dye."
+		"Mekanism's Chemical Injection Chamber does that with water vapor on the assembly line. You don't have to chisel patterns yourself, the construction site does. Blackstone is made from eight cobblestone around a piece of coal or black dye."
 	]
 	"quest.3FBE97CA2D907C41.title": "Concrete by the Ton"
 	"quest.40263FF7E6DDDB61.quest_desc": [
@@ -2061,12 +2105,12 @@
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"The planet gets even bigger. Platinum, iridium and end stone become possible."
 		""
-		"&6Only turns green after:&r “Mining Laser Mk2”, “More of It” (Chapter 2: Power and Steel) and “The Ore Line” (Chapter 2: Power and Steel)."
-		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “Mining Laser Mk2”, “More of It” (Chapter 2: Power and Storage) and “The Ore Line” (Chapter 2: Power and Storage)."
+		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.43A42D86BB23A88D.title": "Core Tier 3: Ember"
 	"quest.43FB74F87E54FC23.quest_desc": [
-		"Together, the two turn a field into a factory. The harvest goes straight into the city's pantry."
+		"Together they turn a field into a factory. If you already have a City in Glass, the harvest fills its pantry."
 	]
 	"quest.43FB74F87E54FC23.title": "Sow and Reap"
 	"quest.44B22EC22E09AB07.quest_desc": [
@@ -2131,7 +2175,7 @@
 		"Sneak and right-click to transform, and again to change back. It costs a little power each time."
 		"Tiny, you fit through any gap. Giant, you can see across the whole island."
 		""
-		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Storage)."
 	]
 	"quest.46BFEC18BDD41F1F.title": "Two Blocks Are Too Tall"
 	"quest.46DCDD7257478279.quest_desc": [
@@ -2254,7 +2298,7 @@
 	]
 	"quest.4BA0323BA564C225.title": "Silver Threads"
 	"quest.4BA806095CBE5031.quest_desc": [
-		"The city builds, the network remembers everything, and ore comes by itself. Only the loot from monsters you still collect by hand."
+		"The city builds, and ore comes in by itself. Only monster loot is still collected by hand."
 		"The next structure changes that. Keep a little distance from it."
 	]
 	"quest.4BA806095CBE5031.title": "Something Pulls You In"
@@ -2277,12 +2321,14 @@
 	"quest.4BFB1C2612EDF90B.title": "The Star Cradle"
 	"quest.4C45220A41779E7F.quest_desc": [
 		"The extractor taps logs, the processing unit turns latex into rubber. The furnace makes plastic out of it."
+		""
+		"&6Only turns green after:&r “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.4C45220A41779E7F.title": "Milk From a Tree"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Put the Storm Heart into the kettle. The cloud gets darker, wider and louder."
 		""
-		"&6Only turns green after:&r “The Little Cloud” and “Power Without Cables” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “The Little Cloud” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.4C80CFBB435F029D.title": "The Heart of the Thunderstorm"
 	"quest.4CD230ADD8C39B5F.quest_desc": [
@@ -2354,7 +2400,7 @@
 		"The giant bases have room for your ME system in the middle and halls for every theme around it. They need 15,000 to 40,000 blocks."
 		"So click a device of your ME network instead of a chest, then the material comes straight from there."
 		""
-		"&6Only turns green after:&r “The First Hall” and “Your First ME Network” (Chapter 3: The Little City)."
+		"&6Only turns green after:&r “The First Hall” and “Your First ME Network” (AE2: The Digital Storage)."
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy base is standing&r."
 	]
 	"quest.4E37384183F7ABC9.title": "Everything Under One Roof"
@@ -2426,7 +2472,7 @@
 	"quest.4FC9ED8876B48277.quest_desc": [
 		"Six crystals, four tones per bar and three bars. Now it is worth writing a real song."
 		""
-		"&6Only turns green after:&r “They Grow” and “Power Without Cables” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “They Grow” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.4FC9ED8876B48277.title": "Resonance Core: Ringing"
 	"quest.50219247A96EB5F9.quest_desc": [
@@ -2493,6 +2539,8 @@
 	"quest.5207040FC04595D5.title": "The Reaction Chamber"
 	"quest.52338AF8263FFA57.quest_desc": [
 		"A router has a single slot for goods and nine for modules. The modules work in order and tell it what to do."
+		""
+		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.52338AF8263FFA57.title": "One Block, Many Jobs"
 	"quest.5295AA7CD1FAB915.quest_desc": [
@@ -2551,6 +2599,8 @@
 	"quest.54FDAA134689A845.title": "Sky in a Bottle"
 	"quest.550FBDC77D44120B.quest_desc": [
 		"One sapling, one amethyst shard and one fruit. Frost Fruits give blue archwood, Ember Fruits red."
+		""
+		"&6Only turns green after:&r “Ember, Gold and Amethyst” (Chapter 5: The World Tree)."
 	]
 	"quest.550FBDC77D44120B.title": "Saplings With a Life of Their Own"
 	"quest.555D66204435229B.quest_desc": [
@@ -2608,7 +2658,7 @@
 		"Right-click the heart to see a wheel with twelve tones. Click some of them. If they fit together, the chord goes into your &bChords&r book."
 		"You can take the power from the heart or from any crystal."
 		""
-		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Storage)."
 	]
 	"quest.5786EDEF46B3D553.title": "The First Song"
 	"quest.578F2D26EFD0C589.quest_desc": [
@@ -2617,6 +2667,12 @@
 		"&6This also unlocks:&r “A Quarter of a Million” (Chapter 4: The Black Hole)."
 	]
 	"quest.578F2D26EFD0C589.title": "Ember Heart: Giant Volcano"
+	"quest.580171EC04CC4739.quest_desc": [
+		"A string at the top, three copper ingots and a lapis lazuli in the middle."
+		"Just keep the talisman in your inventory or put it in the charm slot. It repairs everything you carry by itself."
+		"Whatever you are using gets its turn as soon as you pause for a moment."
+	]
+	"quest.580171EC04CC4739.title": "No More Scratches"
 	"quest.58501B30156664DF.quest_desc": [
 		"A small button in the inventory opens the cosmetic armor. What you put there is what people see, the real armor still protects you."
 		""
@@ -2635,7 +2691,7 @@
 	]
 	"quest.588B02E72C31A4CD.title": "Part 1: The Unique One"
 	"quest.588D6E34EDD5E48F.quest_desc": [
-		"Put a Pattern Provider on the dome, then you order them in the ME network and the city works through the list."
+		"Order them under &bOrders&r and make sure the material doesn't run out. With a Pattern Provider on the dome you can also do it from the ME network."
 	]
 	"quest.588D6E34EDD5E48F.title": "Sixteen Hearts"
 	"quest.588E987A88D2106D.quest_desc": [
@@ -2651,7 +2707,7 @@
 		"If it doesn't work out: more masts, or move the slider towards water."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThunderstorm fully grown, 100% caught&r."
-		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Storage)."
 	]
 	"quest.592226C47BAC099F.title": "No Bolt Goes Astray"
 	"quest.59A819FFCCAE7617.quest_desc": [
@@ -2694,6 +2750,12 @@
 		"With it, ore gives a third more metal, and you need it for the special alloys."
 	]
 	"quest.5B32FD4B19410C2D.title": "Fallen From the Sky"
+	"quest.5B7258E4A91CC537.quest_desc": [
+		"Put a damaged item together with its material into the crafting table or the small grid in your inventory, for example an iron pickaxe and iron ingots."
+		"Each piece repairs &ba third&r. Enchantments and name stay, and anything extra in the grid is not used up."
+		"It works the same with diamond, netherite and armor. Bows and fishing rods take string."
+	]
+	"quest.5B7258E4A91CC537.title": "Patched Up"
 	"quest.5B81A1D984ABD4B3.quest_desc": [
 		"A dark corner, a sword and a shield will do. This chapter asks for no more fighting than that."
 	]
@@ -2904,6 +2966,8 @@
 	"quest.6316FA338776050B.title": "Three Skulls"
 	"quest.6359DD58A07A3B59.quest_desc": [
 		"Dark Matter with fluorite makes polonium, with uranium it makes plutonium. No fission reactor, no radiation, no rush."
+		""
+		"&6Only turns green after:&r “Dark Matter” (Chapter 4: The Black Hole) and “Ultimate Circuits”."
 	]
 	"quest.6359DD58A07A3B59.title": "Polonium Without a Reactor"
 	"quest.63831290E149D94B.quest_desc": [
@@ -2935,7 +2999,7 @@
 	"quest.64F40386173221DF.quest_desc": [
 		"Blaze rods and obsidian around an emerald furnace. After that every item takes just one second."
 		""
-		"&6Only turns green after:&r “Three Skulls” and “Six Furnaces in One” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “Three Skulls” and “Six Furnaces in One” (Chapter 2: Power and Storage)."
 	]
 	"quest.64F40386173221DF.title": "One Second"
 	"quest.6506DFD8EEC4029B.quest_desc": [
@@ -3081,7 +3145,7 @@
 	"quest.6A46C778D4D624E5.quest_desc": [
 		"A small opening costs nothing. Opened wider there is more loot, more depth and more unrest, and the anchor needs &bpower&r."
 		""
-		"&6Only turns green after:&r “More Pull” and “The First Power” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “More Pull” and “The First Power” (Chapter 2: Power and Storage)."
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSet the opening to more than 25%&r."
 	]
 	"quest.6A46C778D4D624E5.title": "Wide Open"
@@ -3135,13 +3199,17 @@
 		"The &bClockwork&r opens and secures on its own. In the menu you set at which unrest it steps in."
 		"Stay a bit below 100, because one quake adds up to 12% at once. A chest at the anchor then fills up without you."
 		""
-		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.6B6CDA82EBD656F5.title": "It Ticks by Itself"
 	"quest.6B79DE8A9287398D.quest_desc": [
 		"It sends every ingredient to the right side of the machine. That saves you half of your pipes."
 	]
 	"quest.6B79DE8A9287398D.title": "The Smarter Provider"
+	"quest.6BD1C8998082A53F.quest_desc": [
+		"Put the small talisman in the middle, add four diamonds and four gold ingots. The new one repairs four times as fast."
+	]
+	"quest.6BD1C8998082A53F.title": "Faster Fixes"
 	"quest.6C3133B776F869AF.quest_desc": [
 		"Place three Glass Crystals within 8 blocks. Floor, wall or ceiling, they don't mind."
 		"The heart starts playing right away."
@@ -3161,7 +3229,7 @@
 	]
 	"quest.6C9FDB7E7CDE1347.title": "Metal Collection"
 	"quest.6CCB380DBFEE6C25.quest_desc": [
-		"One storage bus on the storage controller, and all the barrels from chapter 2 show up in the terminal."
+		"A storage bus on the storage controller, and all your barrels show up in the terminal."
 	]
 	"quest.6CCB380DBFEE6C25.title": "Old Chests, New Network"
 	"quest.6D57B8AA2380DE17.quest_desc": [
@@ -3293,8 +3361,10 @@
 	"quest.71AF6702D2A4332D.quest_desc": [
 		"{image:himmelszucht:textures/bild/loch.png width:192 height:108 align:center}"
 		""
-		"Obsidian around the outside, an ender pearl on top, a steel casing between two Matter Balls in the middle."
-		"Give it some free space. It sucks in blocks you throw at it, but leaves your gear alone."
+		"Obsidian around the outside, an ender pearl on top, a Tiny Gearbox between two pieces of triple compressed cobblestone (Cobblestone 3x) in the middle."
+		"Compressing means putting nine of the same into the crafting table, three times over. Matter Balls from AE2 work too. Place the pedestal in the open. It pulls in blocks you throw down and leaves your gear alone."
+		""
+		"&6Only turns green after:&r “Something Pulls You In” (Chapter 3: The Little City)."
 	]
 	"quest.71AF6702D2A4332D.title": "The Black Hole Socket"
 	"quest.71F6BD73F80CDB0B.quest_desc": [
@@ -3339,6 +3409,8 @@
 	"quest.73AD871A7CF04ED5.title": "Quick Learner"
 	"quest.73DFD4D50DF2938B.quest_desc": [
 		"Osmium is available from the second resource tier. Mekanism needs it everywhere."
+		""
+		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.73DFD4D50DF2938B.title": "Bright Metal"
 	"quest.73F95564F7E82033.quest_desc": [
@@ -3374,7 +3446,7 @@
 		"The power is the same at every mast and at the kettle."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy first lightning went into the mast&r."
-		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Storage)."
 	]
 	"quest.7589D80ED8161137.title": "The Little Cloud"
 	"quest.75B29C6739D3F8F5.quest_desc": [
@@ -3559,7 +3631,7 @@
 		"A Steam Turbine within 16 blocks turns pressure into steady power."
 		"You can tap it at the turbine, at the bowl and at the Vent Core."
 		""
-		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “The First Power” (Chapter 2: Power and Storage)."
 	]
 	"quest.7D4B7D51CB1D53BB.title": "Steam in the Line"
 	"quest.7D79B8C01118BC4B.quest_desc": [
@@ -3585,6 +3657,8 @@
 	"quest.7DB5F3314513813D.quest_desc": [
 		"Put the card into your wireless access point. After that your storage reaches as far as the world does."
 		"A second card even makes it into other dimensions."
+		""
+		"&6Only turns green after:&r “Storage on the Go” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.7DB5F3314513813D.title": "Reception Everywhere"
 	"quest.7DC52224F509575B.quest_desc": [
@@ -3599,8 +3673,8 @@
 		"It draws its power from the anchor. Coal in the fuel slot is enough for that."
 		"You can use it right away, even if the quest does not turn green yet."
 		""
-		"&6Only turns green after:&r “A Little More Pressure” and “The First Power” (Chapter 2: Power and Steel)."
-		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “A Little More Pressure” and “The First Power” (Chapter 2: Power and Storage)."
+		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.7E2A9054939B07B1.title": "Mining Laser"
 	"quest.7E3249D036100F51.quest_desc": [
@@ -3610,7 +3684,7 @@
 	"quest.7E9C37793FA77811.quest_desc": [
 		"From five layers on, the smoking hole has become a cinder cone. Add a few more bowls."
 		""
-		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Steel)."
+		"&6This also unlocks:&r “More of It” (Chapter 2: Power and Storage)."
 	]
 	"quest.7E9C37793FA77811.title": "A Real Mountain"
 	"quest.7E9F583430E467A7.quest_desc": [
@@ -3621,7 +3695,7 @@
 	"quest.7EC2441224973F67.quest_desc": [
 		"With a tower next to the crane and power in it, it takes ore from everything that swims by. Up to four fit on one crane."
 		""
-		"&6Only turns green after:&r “The Crane Fishes Alone” and “The First Power” (Chapter 2: Power and Steel)."
+		"&6Only turns green after:&r “The Crane Fishes Alone” and “The First Power” (Chapter 2: Power and Storage)."
 	]
 	"quest.7EC2441224973F67.title": "Harpoon Tower"
 	"quest.7EDF77A88C517E69.quest_desc": [
