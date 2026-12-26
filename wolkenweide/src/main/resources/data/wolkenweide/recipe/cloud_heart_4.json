@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BKB",
+    "DPD",
+    "BKB"
+  ],
+  "key": {
+    "B": {
+      "item": "wolkenweide:cloud_block"
+    },
+    "K": {
+      "item": "wolkenweide:crystal_wool"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "result": {
+    "id": "wolkenweide:cloud_heart_4",
+    "count": 1
+  }
+}

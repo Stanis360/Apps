@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:first_special",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.pearl_hen"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.pearl_hen.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

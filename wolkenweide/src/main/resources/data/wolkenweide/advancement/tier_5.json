@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:tier_4",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:cloud_heart_5"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.tier_5"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.tier_5.text"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SWS",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:stones"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "result": {
+    "id": "wolkenweide:decor_pond",
+    "count": 1
+  }
+}

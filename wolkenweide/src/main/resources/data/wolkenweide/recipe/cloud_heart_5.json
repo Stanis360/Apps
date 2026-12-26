@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "KNK",
+    "BMB"
+  ],
+  "key": {
+    "B": {
+      "item": "wolkenweide:cloud_block"
+    },
+    "K": {
+      "item": "wolkenweide:crystal_wool"
+    },
+    "M": {
+      "item": "minecraft:phantom_membrane"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    }
+  },
+  "result": {
+    "id": "wolkenweide:cloud_heart_5",
+    "count": 1
+  }
+}

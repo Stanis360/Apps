@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:tier_5",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:decor_bell"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.all_decor"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.all_decor.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

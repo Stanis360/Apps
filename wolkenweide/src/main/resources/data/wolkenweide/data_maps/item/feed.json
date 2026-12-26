@@ -1,0 +1,24 @@
+{
+  "values": {
+    "#c:seeds": 1,
+    "#c:crops": 2,
+    "minecraft:wheat": 3,
+    "minecraft:carrot": 3,
+    "minecraft:potato": 3,
+    "minecraft:beetroot": 3,
+    "minecraft:apple": 4,
+    "minecraft:hay_block": 27,
+    "minecraft:melon_slice": 1,
+    "minecraft:melon": 9,
+    "minecraft:pumpkin": 8,
+    "minecraft:bread": 10,
+    "minecraft:sweet_berries": 2,
+    "minecraft:glow_berries": 2,
+    "minecraft:kelp": 1,
+    "minecraft:dried_kelp": 1,
+    "minecraft:dried_kelp_block": 9,
+    "minecraft:seagrass": 1,
+    "minecraft:short_grass": 1,
+    "minecraft:tall_grass": 2
+  }
+}

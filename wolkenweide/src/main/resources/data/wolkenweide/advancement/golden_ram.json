@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:rainbow_sheep",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:golden_fleece"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.golden_ram"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.golden_ram.text"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

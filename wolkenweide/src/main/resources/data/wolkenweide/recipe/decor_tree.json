@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    " G ",
+    " D "
+  ],
+  "key": {
+    "S": {
+      "tag": "minecraft:saplings"
+    },
+    "L": {
+      "tag": "minecraft:leaves"
+    },
+    "G": {
+      "tag": "minecraft:logs"
+    },
+    "D": {
+      "item": "minecraft:dirt"
+    }
+  },
+  "result": {
+    "id": "wolkenweide:decor_tree",
+    "count": 1
+  }
+}

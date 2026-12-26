@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:root",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:rescue_cloud"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.rescued"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.rescued.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

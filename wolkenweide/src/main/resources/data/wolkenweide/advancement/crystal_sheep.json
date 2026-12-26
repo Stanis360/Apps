@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:cloud_sheep",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:crystal_wool"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.crystal_sheep"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.crystal_sheep.text"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

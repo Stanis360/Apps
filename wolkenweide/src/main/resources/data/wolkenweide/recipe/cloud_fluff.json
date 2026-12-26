@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "wolkenweide:cloud_block"
+    }
+  ],
+  "result": {
+    "id": "wolkenweide:cloud_fluff",
+    "count": 4
+  }
+}

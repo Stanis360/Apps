@@ -1,0 +1,21 @@
+{
+  "parent": "wolkenweide:golden_ram",
+  "display": {
+    "icon": {
+      "id": "wolkenweide:lasso"
+    },
+    "title": {
+      "translate": "advancement.wolkenweide.all_species"
+    },
+    "description": {
+      "translate": "advancement.wolkenweide.all_species.text"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
