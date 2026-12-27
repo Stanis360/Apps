@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "sternweber:block/night_planks",
+    "top": "sternweber:block/night_planks",
+    "side": "sternweber:block/night_planks"
+  }
+}

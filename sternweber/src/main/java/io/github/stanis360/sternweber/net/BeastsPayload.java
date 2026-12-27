@@ -40,7 +40,7 @@ public record BeastsPayload(CompoundTag beasts, List<Integer> stars, double ligh
             stars.add(loom.pouch().best(color));
         }
         if (player.connection.hasChannel(TYPE)) {
-            PacketDistributor.sendToPlayer(player, new BeastsPayload(tag, stars, loom.light()));
+            PacketDistributor.sendToPlayer(player, new BeastsPayload(tag, stars, loom.allLight()));
         }
     }
 

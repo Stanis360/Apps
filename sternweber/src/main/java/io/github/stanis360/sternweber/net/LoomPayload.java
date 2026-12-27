@@ -20,7 +20,9 @@ public record LoomPayload(Action action, int a, int b) implements CustomPacketPa
         /** a = eine Zelle des Sternbilds. */
         TOGGLE,
         /** a = Kraft. */
-        BUY, AUTO, NEW_SKY
+        BUY, AUTO, NEW_SKY,
+        /** a kleiner 0 = eine Stufe zurück. */
+        KEEP
     }
 
     public static final Type<LoomPayload> TYPE = new Type<>(Sternweber.id("loom"));

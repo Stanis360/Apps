@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "sternweber:block/sea_planks",
+    "top": "sternweber:block/sea_planks",
+    "side": "sternweber:block/sea_planks"
+  }
+}

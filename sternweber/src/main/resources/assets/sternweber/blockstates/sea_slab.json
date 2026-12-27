@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sternweber:block/sea_slab"
+    },
+    "type=top": {
+      "model": "sternweber:block/sea_slab_top"
+    },
+    "type=double": {
+      "model": "sternweber:block/sea_planks"
+    }
+  }
+}

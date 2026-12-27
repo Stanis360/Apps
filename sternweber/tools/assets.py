@@ -234,7 +234,17 @@ opt = lambda i: {'id': i, 'required': False}
 tag = lambda path, values: write(f'data/{path}.json', {'values': values})
 m = lambda s: 'minecraft:' + s
 tag(f'{MOD}/tags/item/star_dusts', [f'{MOD}:star_dust_{c}' for c in ('red', 'gold', 'green', 'blue', 'violet', 'white')])
-tag('minecraft/tags/block/mineable/axe', [f'{MOD}:star_loom', f'{MOD}:star_eye'])
+WOODS = ('ember', 'forest', 'sea', 'night')
+WOOD_PARTS = ('log', 'planks', 'stairs', 'slab', 'fence', 'fence_gate', 'door', 'trapdoor')
+tag('minecraft/tags/block/mineable/axe', [f'{MOD}:star_loom', f'{MOD}:star_eye', f'{MOD}:star_gate', *(f'{MOD}:{w}_{p}' for w in WOODS for p in WOOD_PARTS)])
+tag('minecraft/tags/block/mineable/hoe', [f'{MOD}:{w}_leaves' for w in WOODS])
+for part, name in (('log', 'logs'), ('planks', 'planks'), ('stairs', 'wooden_stairs'), ('slab', 'wooden_slabs'), ('fence', 'wooden_fences'), ('fence_gate', 'fence_gates'),
+                   ('door', 'wooden_doors'), ('trapdoor', 'wooden_trapdoors')):
+    for kind in ('block', 'item'):
+        tag(f'minecraft/tags/{kind}/{name}', [f'{MOD}:{w}_{part}' for w in WOODS])
+for part, name in (('fence', 'fences/wooden'), ('fence_gate', 'fence_gates/wooden')):
+    for kind in ('block', 'item'):
+        tag(f'c/tags/{kind}/{name}', [f'{MOD}:{w}_{part}' for w in WOODS])
 tag(f'{MOD}/tags/block/not_accelerated', [m('spawner'), m('trial_spawner'), m('moving_piston'), opt(f'{MOD}:star_loom'), opt(f'{MOD}:star_eye'),
     # Die anderen eigenen Mods haben ein eigenes Tempo, das sonst um ein Vielfaches zu hoch wäre.
     *(opt(f'miniplanet:{i}') for i in ('anchor', 'orbit_station', 'shell_controller', 'star_cradle')), opt('sturmzucht:kettle'), *(opt(f'miniplanet:laser_mk{i}') for i in range(1, 5)),
@@ -317,6 +327,11 @@ shaped('star_wand', [' GA', ' SG', 'S  '], dict(G='#c:ingots/gold', A='#c:gems/l
 
 shaped('star_eye', [' G ', 'GAG', 'PLP'], dict(G='#c:ingots/gold', A='#c:gems/amethyst', L='#c:gems/lapis', P='#minecraft:planks'))
 
+shaped('star_gate', ['GVG', 'PEP', 'PLP'], dict(G='#c:storage_blocks/gold', V=f'{MOD}:star_dust_violet', E='#c:ender_pearls', L=f'{MOD}:star_dust_white', P='#minecraft:planks'))
+gate_recipe = json.load(open(os.path.join(ROOT, f'data/{MOD}/recipe/star_gate.json'), encoding='utf-8'))
+gate_recipe['result']['count'] = 2
+write(f'data/{MOD}/recipe/star_gate.json', gate_recipe)
+
 COLOR_HEX = dict(red='#ff5a48', gold='#ffc83c', green='#5ce070', blue='#48a8ff', violet='#b868ff', white='#dcebff')
 NAMES = list(COLOR_HEX)
 write(f'data/{MOD}/recipe/star_prism.json', {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['RAG', 'VDL', 'BAW'],
@@ -362,6 +377,248 @@ for color, hexa in COLOR_HEX.items():
 item('star_prism', ['       kk', '      kwwk', '     kwrrwk', '     krrook', '    kwrooyyk', '    kvwooyyk', '   kvvwwyyggk', '   kvvvwwgggk', '  kvvvbwwwgggk', '  kvvbbbwwwggk', '   kbbbbbwwck',
     '    kbbbcccck', '     kbbccck', '      kbcck', '       kkk', ''], dict(k='#1a1430', w='#ffffff', r='#ff5a48', o='#ff9a48', y='#ffc83c', g='#5ce070', c='#8fe8ff', b='#48a8ff', v='#b868ff'))
 glowing('star_prism', 'minecraft:item/generated')
+
+# ---- Sternentor: den großen Ring zeichnet das Spiel, hier steht nur das kleine Bild für die Hand
+write(f'assets/{MOD}/blockstates/star_gate.json', {'variants': {'': {'model': f'{MOD}:block/star_gate'}}})
+write(f'assets/{MOD}/models/block/star_gate.json', {'textures': {'particle': f'{MOD}:block/loom_wood'}})
+vortex = np.zeros((16, 16, 4))
+for y in range(16):
+    for x in range(16):
+        dx, dy = x - 7.5, y - 7.5
+        d = np.hypot(dx, dy)
+        wave = 0.5 + 0.5 * np.sin(np.arctan2(dy, dx) * 3 + d * 0.9)
+        vortex[y, x] = [*(rgb('#241040') * (1 - wave) + rgb('#b868ff') * wave), 255 if d < 7.6 else 0]
+for x, y in ((4, 5), (10, 3), (11, 10), (6, 11), (8, 7)):
+    vortex[y, x, :3] = 255
+png('block/gate_vortex', vortex)
+GATE = [box([1, 0, 5], [15, 1.4, 11], 'wood', uv=[0, 0, 14, 2]), box([2.5, 1.4, 5.6], [13.5, 1.9, 10.4], 'gold', uv=[0, 0, 11, 1]), box([2.6, 2.6, 7.9], [13.4, 13.4, 8.1], 'vortex', True, [0, 0, 16, 16])]
+for angle in (-22.5, 0, 22.5, 45):
+    for a, b in (([6.6, 13.2, 6.8], [9.4, 15, 9.2]), ([6.6, 1, 6.8], [9.4, 2.8, 9.2]), ([1, 6.6, 6.8], [2.8, 9.4, 9.2]), ([13.2, 6.6, 6.8], [15, 9.4, 9.2])):
+        part = ring_part(angle, a, b, 'gold' if angle == 0 else 'wood')
+        if angle:
+            part['rotation']['origin'] = [8, 8, 8]
+        GATE.append(part)
+write(f'assets/{MOD}/models/item/star_gate.json', {'parent': 'minecraft:block/block', 'render_type': 'minecraft:cutout', 'textures': {'particle': f'{MOD}:block/loom_wood', 'wood': f'{MOD}:block/loom_wood',
+    'gold': f'{MOD}:block/loom_gold', 'vortex': f'{MOD}:block/gate_vortex'}, 'elements': GATE,
+    'display': {'gui': {'rotation': [12, 205, 0], 'translation': [0, 0, 0], 'scale': [0.85] * 3}}})
+SURVIVES = [{'condition': 'minecraft:survives_explosion'}]
+drop = lambda name, functions=None, conditions=None: write(f'data/{MOD}/loot_table/blocks/{name}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [
+    {'type': 'minecraft:item', 'name': f'{MOD}:{name}', **({'functions': functions} if functions else {}), **({'conditions': conditions} if conditions else {})}], 'conditions': SURVIVES}]})
+drop('star_gate')
+
+# ---- Sternenlicht als Flüssigkeit
+frames = np.zeros((16 * 16, 16, 3))
+for f in range(16):
+    for y in range(16):
+        for x in range(16):
+            u, v, w = x / 16 * 2 * np.pi, y / 16 * 2 * np.pi, f / 16 * 2 * np.pi
+            wave = 0.5 + 0.25 * np.sin(u + 2 * v + w) + 0.25 * np.cos(2 * u - v - w)
+            c = rgb('#3a48b8') * (1 - wave) + rgb('#a9c4ff') * wave
+            frames[f * 16 + y, x] = c
+    for x, y, phase in ((3, 4, 0), (11, 2, 5), (7, 9, 10), (13, 12, 3), (2, 13, 8)):
+        k = max(0, np.cos((f - phase) / 16 * 2 * np.pi))
+        for dx, dy, power in ((0, 0, 1), (1, 0, .45), (-1, 0, .45), (0, 1, .45), (0, -1, .45)):
+            frames[f * 16 + (y + dy) % 16, (x + dx) % 16] = frames[f * 16 + (y + dy) % 16, (x + dx) % 16] * (1 - k * power) + 255 * k * power
+png('block/starlight', frames)
+write(f'assets/{MOD}/textures/block/starlight.png.mcmeta', {'animation': {'frametime': 4, 'interpolate': True}})
+
+# ---- Sternenholz: Bretter, Stamm mit leuchtenden Adern, Tür, Falltür und Laub in vier Farben
+WOOD_HEX = dict(ember=('#4a1f2c', '#73303a', '#96463f', '#ff8a5a', 'red'), forest=('#1c3a33', '#2b5a48', '#3f7a5a', '#8cf0a0', 'green'),
+                sea=('#1a2f55', '#27487e', '#3a68a6', '#8fd4ff', 'blue'), night=('#2c1d50', '#44307a', '#6148a0', '#d2a0ff', 'violet'))
+wr = np.random.RandomState(11)
+
+
+def variants(name, states):
+    write(f'assets/{MOD}/blockstates/{name}.json', {'variants': states})
+
+
+def model(name, parent, textures, folder='block', **more):
+    write(f'assets/{MOD}/models/{folder}/{name}.json', {'parent': parent, **({'textures': {k: f'{MOD}:{v}' for k, v in textures.items()}} if textures else {}), **more})
+
+
+def recipe(name, pattern, key, count):
+    write(f'data/{MOD}/recipe/{name}.json', {'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern,
+        'key': {k: {'tag': v[1:]} if v[0] == '#' else {'item': v} for k, v in key.items()}, 'result': {'id': f'{MOD}:{name}', 'count': count}})
+
+
+def planks_texture(dark, mid, light):
+    a = np.zeros((16, 16, 3))
+    for y in range(16):
+        board = y // 4
+        for x in range(16):
+            tone = 0.5 + 0.28 * np.sin(x * 0.55 + board * 2.3 + np.sin(y * 1.7) * 0.6) + 0.16 * (wr.rand() - 0.5)
+            c = rgb(dark) * (1 - tone) + rgb(light) * tone
+            a[y, x] = c * 0.55 + rgb(mid) * 0.45
+        if y % 4 == 3:
+            a[y] = rgb(dark) * 0.72
+        if y % 4 == 0:
+            a[y] = a[y] * 1.14
+    for board, x in enumerate((5, 12, 2, 9)):
+        a[board * 4:board * 4 + 3, x] = rgb(dark) * 0.85
+    return a
+
+
+for w, (dark, mid, light, glow, color) in WOOD_HEX.items():
+    planks = planks_texture(dark, mid, light)
+    png(f'block/{w}_planks', planks)
+    # Rinde: senkrechte Furchen, darin fließt Sternenlicht nach oben
+    bark = np.zeros((16, 16, 3))
+    for x in range(16):
+        for y in range(16):
+            groove = np.sin(x * 1.25 + np.sin(y * 2 * np.pi / 16) * 0.9)
+            bark[y, x] = rgb(dark) * (0.62 + 0.24 * groove + 0.12 * wr.rand())
+    veins = np.zeros((16, 16, 4))
+    for start, sway in ((3, 0), (11, 2.4)):
+        for y in range(16):
+            x = int(round(start + 1.5 * np.sin(y * 2 * np.pi / 16 + sway))) % 16
+            k = 0.62 + 0.38 * np.sin(y * 2 * np.pi / 8 + sway)
+            bark[y, x] = rgb(glow) * (0.45 + 0.3 * k)
+            if k > 0.45:
+                veins[y, x] = [*(rgb(glow) * (0.7 + 0.3 * k)), 255]
+    for x, y in ((7, 3), (14, 9), (6, 12)):
+        veins[y, x] = [255, 255, 255, 255]
+    png(f'block/{w}_log', bark)
+    png(f'block/{w}_log_glow', veins)
+    top = np.zeros((16, 16, 3))
+    topglow = np.zeros((16, 16, 4))
+    for y in range(16):
+        for x in range(16):
+            dx, dy = abs(x - 7.5), abs(y - 7.5)
+            ring = max(dx, dy)
+            tone = 0.5 + 0.5 * np.sin(np.hypot(dx, dy) * 2.1)
+            top[y, x] = bark[y, x] if ring > 7 else (rgb(mid) * (1 - tone) + rgb(light) * tone) * 1.08
+            if min(dx, dy) < 1 and dx + dy < 5 or dx + dy < 2.2:
+                topglow[y, x] = [*(rgb(glow) if dx + dy > 2 else np.array([255.] * 3)), 255]
+    png(f'block/{w}_log_top', top)
+    png(f'block/{w}_log_top_glow', topglow)
+    # Laub mit kleinen Lichtern
+    leaves = np.zeros((16, 16, 4))
+    lights = np.zeros((16, 16, 4))
+    for y in range(16):
+        for x in range(16):
+            n = wr.rand()
+            shade = 0.5 + 0.5 * np.sin(x * 1.1 + y * 0.7) * np.cos(y * 1.3 - x * 0.4)
+            c = (rgb(mid) * (1 - shade) + rgb(light) * shade) * (0.85 + 0.35 * n)
+            leaves[y, x] = [*(c * 0.8 + rgb(glow) * 0.2), 0 if n < 0.13 else 255]
+    for x, y in ((2, 3), (9, 1), (13, 6), (5, 8), (11, 11), (3, 13), (14, 14), (8, 5)):
+        leaves[y, x, 3] = 255
+        lights[y, x] = [*(rgb(glow) * 0.5 + 127), 255]
+        for dx, dy in ((1, 0), (0, 1)):
+            leaves[(y + dy) % 16, (x + dx) % 16] = [*(rgb(glow) * 0.8), 255]
+    png(f'block/{w}_leaves', leaves)
+    png(f'block/{w}_leaves_glow', lights)
+    # Tür und Falltür mit einem Fenster aus Sternenlicht
+    door = np.zeros((32, 16, 4))
+    door[..., 3] = 255
+    door[:16, :, :3] = planks[:, :] * 0.95
+    door[16:, :, :3] = planks[:, :] * 0.95
+    for y in range(32):
+        for x in (0, 1, 14, 15):
+            door[y, x, :3] = rgb(mid) * (1.1 if x in (0, 14) else 0.85)
+    for y in (0, 1, 15, 16, 30, 31):
+        door[y, :, :3] = rgb(mid) * (1.15 if y in (0, 15, 30) else 0.8)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = abs(x - 7.5), abs(y - 8)
+            if dx + dy < 6 and dx < 5:
+                door[y, x] = [*(rgb(glow) if dx + dy < 4.6 else rgb('#e9c069')), 255]
+                if min(dx, dy) < 1 and dx + dy < 4.5:
+                    door[y, x, :3] = 255
+    door[17:20, 12, :3] = rgb('#e9c069')
+    door[20, 12, :3] = rgb('#a87a2c')
+    png(f'block/{w}_door_top', door[:16])
+    png(f'block/{w}_door_bottom', door[16:])
+    icon_ = np.zeros((16, 16, 4))
+    icon_[:, 4:12] = door[::2, ::2]
+    png(f'item/{w}_door', icon_)
+    trap = np.zeros((16, 16, 4))
+    trap[..., :3], trap[..., 3] = planks, 255
+    for i in range(16):
+        for e in (0, 1, 14, 15):
+            trap[e, i, :3] = trap[i, e, :3] = rgb(mid) * (1.15 if e in (0, 14) else 0.82)
+    for y in range(16):
+        for x in range(16):
+            dx, dy = abs(x - 7.5), abs(y - 7.5)
+            if dx + dy < 6:
+                trap[y, x] = [*(np.array([255.] * 3) if min(dx, dy) < 1 and dx + dy < 4.5 else rgb(glow) if dx + dy < 4.8 else rgb('#e9c069')), 255]
+    png(f'block/{w}_trapdoor', trap)
+
+    n = lambda part: f'{w}_{part}'
+    b = lambda part: f'{MOD}:block/{w}_{part}'
+    pl = f'block/{w}_planks'
+    # Ein zweiter, leuchtender Würfel liegt genau auf dem ersten
+    cube = lambda side, end, glowing_: {'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {f: {'texture': '#' + (end if f in ('up', 'down') else side), 'cullface': f} for f in FACES},
+        **({'shade': False, 'neoforge_data': {'block_light': 15, 'sky_light': 15}} if glowing_ else {})}
+    model(n('log'), 'minecraft:block/block', dict(particle=f'block/{w}_log', side=f'block/{w}_log', end=f'block/{w}_log_top', side_glow=f'block/{w}_log_glow', end_glow=f'block/{w}_log_top_glow'),
+          render_type='minecraft:cutout', elements=[cube('side', 'end', False), cube('side_glow', 'end_glow', True)])
+    variants(n('log'), {'axis=y': {'model': b('log')}, 'axis=x': {'model': b('log'), 'x': 90, 'y': 90}, 'axis=z': {'model': b('log'), 'x': 90}})
+    model(n('leaves'), 'minecraft:block/block', dict(particle=f'block/{w}_leaves', side=f'block/{w}_leaves', side_glow=f'block/{w}_leaves_glow'), render_type='minecraft:cutout_mipped',
+          elements=[cube('side', 'side', False), cube('side_glow', 'side_glow', True)])
+    variants(n('leaves'), {'': {'model': b('leaves')}})
+    model(n('planks'), 'minecraft:block/cube_all', dict(all=pl))
+    variants(n('planks'), {'': {'model': b('planks')}})
+    for suffix, parent in (('', 'stairs'), ('_inner', 'inner_stairs'), ('_outer', 'outer_stairs')):
+        model(n('stairs') + suffix, f'minecraft:block/{parent}', dict(bottom=pl, top=pl, side=pl))
+    stairs = {}
+    for facing, turn in (('east', 0), ('south', 90), ('west', 180), ('north', 270)):
+        for half in ('bottom', 'top'):
+            for shape, suffix, left in (('straight', '', 0), ('inner_left', '_inner', 1), ('inner_right', '_inner', 0), ('outer_left', '_outer', 1), ('outer_right', '_outer', 0)):
+                y = turn - 90 * left if half == 'bottom' else turn + (90 if shape.endswith('right') else 0)
+                entry = {'model': b('stairs') + suffix, **({'x': 180} if half == 'top' else {}), **({'y': y % 360} if y % 360 else {})}
+                stairs[f'facing={facing},half={half},shape={shape}'] = {**entry, **({'uvlock': True} if len(entry) > 1 else {})}
+    variants(n('stairs'), stairs)
+    model(n('slab'), 'minecraft:block/slab', dict(bottom=pl, top=pl, side=pl))
+    model(n('slab_top'), 'minecraft:block/slab_top', dict(bottom=pl, top=pl, side=pl))
+    variants(n('slab'), {'type=bottom': {'model': b('slab')}, 'type=top': {'model': b('slab_top')}, 'type=double': {'model': b('planks')}})
+    for suffix, parent in (('_post', 'fence_post'), ('_side', 'fence_side')):
+        model(n('fence') + suffix, f'minecraft:block/{parent}', dict(texture=pl))
+    write(f'assets/{MOD}/blockstates/{n("fence")}.json', {'multipart': [{'apply': {'model': b('fence_post')}}] + [
+        {'when': {d: 'true'}, 'apply': {'model': b('fence_side'), 'uvlock': True, **({'y': y} if y else {})}} for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))]})
+    for suffix, parent in (('', ''), ('_open', '_open'), ('_wall', '_wall'), ('_wall_open', '_wall_open')):
+        model(n('fence_gate') + suffix, f'minecraft:block/template_fence_gate{parent}', dict(texture=pl))
+    variants(n('fence_gate'), {f'facing={d},in_wall={wall},open={open_}': {'model': b('fence_gate') + ('_wall' if wall == 'true' else '') + ('_open' if open_ == 'true' else ''), 'uvlock': True, 'y': y}
+        for d, y in (('south', 0), ('west', 90), ('north', 180), ('east', 270)) for wall in ('false', 'true') for open_ in ('false', 'true')})
+    for half in ('bottom', 'top'):
+        for side in ('left', 'left_open', 'right', 'right_open'):
+            model(f'{w}_door_{half}_{side}', f'minecraft:block/door_{half}_{side}', dict(bottom=f'block/{w}_door_bottom', top=f'block/{w}_door_top'))
+    doors = {}
+    for i, facing in enumerate(('east', 'south', 'west', 'north')):
+        for half in ('lower', 'upper'):
+            for hinge in ('left', 'right'):
+                for open_ in ('false', 'true'):
+                    y = (i * 90 + (0 if open_ == 'false' else 90 if hinge == 'left' else 270)) % 360
+                    doors[f'facing={facing},half={half},hinge={hinge},open={open_}'] = {'model': b('door') + f"_{'bottom' if half == 'lower' else 'top'}_{hinge}{'_open' if open_ == 'true' else ''}", **({'y': y} if y else {})}
+    variants(n('door'), doors)
+    for suffix in ('bottom', 'top', 'open'):
+        model(f'{w}_trapdoor_{suffix}', f'minecraft:block/template_orientable_trapdoor_{suffix}', dict(texture=f'block/{w}_trapdoor'))
+    traps = {}
+    for i, facing in enumerate(('north', 'east', 'south', 'west')):
+        for half in ('bottom', 'top'):
+            traps[f'facing={facing},half={half},open=false'] = {'model': b(f'trapdoor_{half}'), **({'y': i * 90} if i else {})}
+            traps[f'facing={facing},half={half},open=true'] = {'model': b('trapdoor_open'), **({'x': 180, 'y': (i * 90 + 180) % 360} if half == 'top' else {'y': i * 90} if i else {})}
+    variants(n('trapdoor'), traps)
+    for part in ('log', 'planks', 'stairs', 'slab', 'leaves', 'fence_gate'):
+        model(n(part), b(part), {}, 'item')
+    model(n('trapdoor'), b('trapdoor_bottom'), {}, 'item')
+    model(n('fence'), 'minecraft:block/fence_inventory', dict(texture=pl), 'item')
+    model(n('door'), 'minecraft:item/generated', dict(layer0=f'item/{w}_door'), 'item')
+    for part in (*WOOD_PARTS, 'leaves'):
+        if part == 'slab':
+            drop(n(part), [{'function': 'minecraft:set_count', 'count': 2, 'conditions': [{'condition': 'minecraft:block_state_property', 'block': f'{MOD}:{n(part)}', 'properties': {'type': 'double'}}]}])
+        elif part == 'door':
+            drop(n(part), None, [{'condition': 'minecraft:block_state_property', 'block': f'{MOD}:{n(part)}', 'properties': {'half': 'lower'}}])
+        else:
+            drop(n(part))
+    P, dust = f'{MOD}:{w}_planks', f'{MOD}:star_dust_{color}'
+    recipe(n('log'), ['LLL', 'LSL', 'LLL'], dict(L='#minecraft:logs', S=dust), 8)
+    recipe(n('leaves'), ['LLL', 'LSL', 'LLL'], dict(L='#minecraft:leaves', S=dust), 8)
+    write(f'data/{MOD}/recipe/{n("planks")}.json', {'type': 'minecraft:crafting_shapeless', 'category': 'building', 'ingredients': [{'item': f'{MOD}:{w}_log'}], 'result': {'id': P, 'count': 4}})
+    recipe(n('stairs'), ['P  ', 'PP ', 'PPP'], dict(P=P), 4)
+    recipe(n('slab'), ['PPP'], dict(P=P), 6)
+    recipe(n('fence'), ['PSP', 'PSP'], dict(P=P, S='#c:rods/wooden'), 3)
+    recipe(n('fence_gate'), ['SPS', 'SPS'], dict(P=P, S='#c:rods/wooden'), 1)
+    recipe(n('door'), ['PP', 'PP', 'PP'], dict(P=P), 3)
+    recipe(n('trapdoor'), ['PPP', 'PPP'], dict(P=P), 2)
 
 # ---- Texte
 T = {}
@@ -427,8 +684,8 @@ for k, de, en in (
     ('kind.whale', 'Wal', 'Whale'), ('kind.lion', 'Löwe', 'Lion'), ('kind.swan', 'Schwan', 'Swan'),
     ('color.red', 'roten', 'red'), ('color.gold', 'goldenen', 'golden'), ('color.green', 'grünen', 'green'),
     ('color.blue', 'blauen', 'blue'), ('color.violet', 'violetten', 'violet'), ('color.white', 'weißen', 'white'),
-    ('job.fox', 'Trägt Dinge von einer Kiste zur anderen.', 'Carries items from one chest to another.'),
-    ('job.owl', 'Hält in einer Kiste immer die Mengen vorrätig, die du dir wünschst.', 'Keeps the amounts you wish for in stock in a chest.'),
+    ('job.fox', 'Trägt Dinge von einer Kiste zur anderen, auch durch ein Sternentor.', 'Carries items from one chest to another, even through a star gate.'),
+    ('job.owl', 'Hält in einer Kiste immer die Mengen vorrätig, die du dir wünschst. Hängt der Webstuhl am ME-Netz, holt und bestellt sie dort.', 'Keeps the amounts you wish for in stock in a chest. With the loom on an ME network it fetches and orders there.'),
     ('job.hare', 'Hüpft von Maschine zu Maschine. Wo er sitzt, läuft sie viel schneller.', 'Hops from machine to machine. The one it sits on runs much faster.'),
     ('job.whale', 'Füllt Tanks endlos mit Wasser und legt Fische in Kisten.', 'Fills tanks with endless water and puts fish into chests.'),
     ('job.lion', 'Jagt Monster rund um seine Plätze. Sie zerfallen zu Licht, ohne Beute.', 'Hunts monsters around its places. They turn into light and drop nothing.'),
@@ -450,6 +707,7 @@ for k, de, en in (
     ('release', 'Freilassen', 'Release'), ('release.sure', 'Wirklich?', 'Sure?'), ('release.hint', 'Lässt das Tier für immer gehen. Die gefressenen Sterne kommen nicht zurück.', 'Lets the beast go forever. The stars it has eaten do not come back.'),
     ('status.works', 'arbeitet', 'working'), ('status.waits', 'nichts zu tun', 'nothing to do'), ('status.rests', 'ruht sich aus', 'resting'),
     ('status.no_places', 'kennt keinen Platz', 'needs places'), ('status.no_light', 'zu wenig Licht', 'not enough light'), ('status.full', 'Kiste ist voll', 'chest is full'),
+    ('status.ordered', 'bestellt im ME-Netz', 'ordered from ME'), ('status.no_cpu', 'kein Crafting-Speicher', 'no crafting CPU'),
     ('status.no_wishes', 'wähl etwas aus', 'choose something'), ('status.missing', 'Nachschub fehlt', 'supply missing'), ('status.no_ingredients', 'Zutaten fehlen', 'no ingredients'),
     ('how.hare', 'Zeig ihm Öfen und Maschinen. Mit mehreren wechselt er alle zwei Sekunden. Deine Himmelszucht-Mods haben ihr eigenes Tempo und bleiben davon unberührt.', 'Show it furnaces and machines. With several it switches every two seconds. The Himmelszucht mods keep their own pace.'),
     ('how.whale', 'Zeig ihm Tanks oder Maschinen, die Wasser brauchen, und Kisten für die Fische.', 'Show it tanks or machines that need water, and chests for the fish.'),
@@ -468,7 +726,8 @@ for k, de, en in (
     ('lion.work', 'Löwe: Hier hält er Wache', 'Lion: guards this place'), ('lion.wrong', 'Hier kann der Löwe nicht wachen', 'The lion cannot guard this'),
     ('swan.take', 'Schwan: Hier liegen Zutaten und Glasflaschen', 'Swan: ingredients and glass bottles are here'), ('swan.give', 'Schwan: Hierher kommen Tränke', 'Swan: potions go here'), ('swan.wrong', 'Der Schwan braucht Kisten', 'The swan needs chests'),
     ('forgotten', 'Platz vergessen', 'Place forgotten'), ('full', 'Mehr Plätze merkt es sich noch nicht. Füttere es, damit es wächst.', 'It cannot remember more places yet. Feed it to make it grow.'),
-    ('far', 'Das ist zu weit vom Webstuhl entfernt', 'That is too far from the loom'), ('done', 'Fertig gezeigt', 'Done showing')):
+    ('far', 'Das ist zu weit vom Webstuhl entfernt', 'That is too far from the loom'),
+    ('far_gate', 'Zu weit weg. Der Fuchs braucht ein Sternentor am Webstuhl und das andere bei der Kiste.', 'Too far away. The fox needs a star gate near the loom and the other one near the chest.'), ('done', 'Fertig gezeigt', 'Done showing')):
     t(f'message.{MOD}.beast.{k}', de, en)
 t(f'effect.{MOD}.star_flight', 'Sternenflug', 'Star Flight')
 for k, de, en in (('prism', 'Prisma eingewebt (%s von %s)', 'Prism woven in (%s of %s)'), ('prism_full', 'Dieser Webstuhl hat schon alle Prismen', 'This loom already has all prisms'), ('bound', 'Stab verbunden', 'Wand bound'), ('unbound', 'Klicke zuerst auf einen Sternwebstuhl', 'Click a star loom first'),
@@ -511,6 +770,29 @@ for k, de, en in (
 for k, de, en in (('light', 'Sternenlicht', 'Starlight'), ('fall_speed', 'Tempo der Sternschnuppen', 'Shooting star speed'), ('items', 'Menge der Gegenstände', 'Item amount'), ('max_extra_ticks', 'Höchste Beschleunigung', 'Highest acceleration'),
                   ('max_islet_radius', 'Größter Inselradius', 'Largest islet radius'), ('show_sky', 'Sterne zeichnen', 'Show stars'), ('show_cloth', 'Nachthimmel zeichnen', 'Show night sky')):
     t(f'{MOD}.configuration.{k}', de, en)
+# ---- Tore, ME-Netz und Sternenholz
+t(f'block.{MOD}.star_gate', 'Sternentor', 'Star Gate')
+t(f'block.{MOD}.star_gate.hint', 'Verbindet zwei Orte, auch zwischen den Welten. Mit dem Stab erst das eine, dann das andere Tor anklicken.', 'Connects two places, even between worlds. Click one gate with the wand, then the other.')
+t(f'block.{MOD}.star_gate.hint2', 'Der Ring ist fünf Blöcke breit und hoch. Monster kommen nicht hindurch.', 'The ring is five blocks wide and tall. Monsters cannot pass.')
+for k, de, en in (('first', 'Tor gemerkt. Klicke jetzt mit dem Stab auf das zweite Tor.', 'Gate remembered. Now click the second gate with the wand.'), ('linked', 'Die Tore sind verbunden', 'The gates are connected'),
+                  ('cut', 'Verbindung gelöst', 'Connection cut'), ('open', 'Noch nicht verbunden. Klicke mit dem Sternenstab auf dieses Tor und dann auf ein zweites.', 'Not connected yet. Click this gate with the star wand, then a second one.'),
+                  ('leads', 'Führt nach: %s, %s %s %s', 'Leads to: %s, %s %s %s')):
+    t(f'message.{MOD}.gate.{k}', de, en)
+for k, de, en in (('overworld', 'Oberwelt', 'Overworld'), ('the_nether', 'Nether', 'Nether'), ('the_end', 'Ende', 'The End')):
+    t(f'dimension.{MOD}.{k}', de, en)
+t(f'fluid_type.{MOD}.starlight', 'Sternenlicht', 'Starlight')
+for k, de, en in (('net', 'ME-Netz', 'ME network'), ('net.all', 'Licht bleibt', 'Keeps light'), ('net.keep', 'behält', 'keeps'),
+                  ('net.all.hint', 'Alles Licht bleibt im Webstuhl. Fehlt welches, holt er es aus dem ME-Netz.', 'All light stays in the loom. If it runs short, it takes some from the ME network.'),
+                  ('net.keep.hint', 'Behält %s Licht. Der Rest lagert als Flüssigkeit im ME-Netz und kommt von dort zurück, sobald er gebraucht wird. Das Netz braucht dafür Flüssigkeitszellen.',
+                   'Keeps %s light. The rest is stored as a fluid in the ME network and comes back when needed. The network needs fluid cells for it.'),
+                  ('net.click', 'Klicken: mehr, Rechtsklick: weniger', 'Click: more, right-click: less')):
+    t(g + k, de, en)
+WOOD_NAMES = dict(ember=('Glut', 'Ember'), forest=('Wald', 'Forest'), sea=('Meer', 'Sea'), night=('Nacht', 'Night'))
+WOOD_PART_NAMES = dict(log=('holzstamm', 'Star Log'), planks=('holzbretter', 'Star Planks'), stairs=('holztreppe', 'Star Stairs'), slab=('holzstufe', 'Star Slab'), fence=('holzzaun', 'Star Fence'),
+                       fence_gate=('holzzauntor', 'Star Fence Gate'), door=('holztür', 'Star Door'), trapdoor=('holzfalltür', 'Star Trapdoor'), leaves=('laub', 'Star Leaves'))
+for w, (de, en) in WOOD_NAMES.items():
+    for part, (de_part, en_part) in WOOD_PART_NAMES.items():
+        t(f'block.{MOD}.{w}_{part}', de + de_part, en + ' ' + en_part)
 # ---- Eigene Zauber
 t(f'block.{MOD}.star_eye', 'Sternenauge', 'Star Eye')
 t(f'block.{MOD}.star_eye.hint', 'Wirkt einen eigenen Zauber von selbst. Mit dem Stab anklicken, um ihn einzusetzen.', 'Casts one of your own spells by itself. Click it with the wand to insert the spell.')
@@ -527,7 +809,7 @@ for k, de, en in (
     ('start', 'Wähle links eine Form und klicke dann unten auf Farben. Bis zu fünf Sterne passen hinein. Fertige Zauber stehen unter Vorlagen.', 'Pick a shape on the left, then click colors below. Up to five stars fit. Ready-made spells are under Templates.'),
     ('remove', 'Klicken: Stern entfernen', 'Click: remove star'), ('full', 'Mehr als fünf Sterne passen nicht. Klicke einen Stern an, um ihn zu entfernen.', 'No more than five stars fit. Click a star to remove it.'), ('next', 'Als Nächstes:', 'Next:'),
     ('focus', 'Diese Farbe überwiegt an deinem Himmel: 2 Stufen stärker', 'This color dominates your sky: 2 levels stronger'), ('info', '%s Licht, Stufe %s, %s Blöcke weit', '%s light, level %s, reach %s'),
-    ('storage', 'Lager gewählt', 'Storage chosen'), ('no_storage', 'Kein Lager', 'No storage'), ('storage.hint', 'Hier lagern violette Sterne ein. Mit dem Stab schleichen und eine Kiste anklicken. Ohne Lager kommt alles in dein Inventar.', 'Violet stars store items here. Sneak and click a chest with the wand. Without storage everything goes to your inventory.'),
+    ('storage', 'Lager gewählt', 'Storage chosen'), ('no_storage', 'Kein Lager', 'No storage'), ('storage.hint', 'Hier lagern violette Sterne ein. Mit dem Stab schleichen und eine Kiste anklicken. Ein ME-Terminal oder Kabel geht auch. Ohne Lager kommt alles ins ME-Netz am Webstuhl oder in dein Inventar.', 'Violet stars store items here. Sneak and click a chest or an ME terminal with the wand. Without storage everything goes to the ME network of the loom or to your inventory.'),
     ('take', 'Klicken: auf Platz %s legen', 'Click: put in slot %s'), ('slot', 'Klicken: auswählen. Rechtsklick: leeren.', 'Click: select. Right-click: clear.'), ('slot_empty', 'Klicken und einen Zauber zusammensetzen', 'Click and compose a spell')):
     t(g + 'own.' + k, de, en)
 for c, de, en in (('red', 'Hitze', 'Heat'), ('gold', 'Kraft', 'Force'), ('green', 'Leben', 'Life'), ('blue', 'Wasser', 'Water'), ('violet', 'Raum', 'Space'), ('white', 'Schutz', 'Guard')):

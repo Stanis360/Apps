@@ -4,6 +4,9 @@ import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.logic.BeastKind;
 import io.github.stanis360.sternweber.logic.BeastMath;
 import io.github.stanis360.sternweber.logic.BeastRole;
+import io.github.stanis360.sternweber.magic.Net;
+import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
@@ -11,7 +14,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.jetbrains.annotations.Nullable;
 
-/** Hält in ihren Kisten immer die gewünschte Menge vorrätig. */
+/** Hält in ihren Kisten immer die gewünschte Menge vorrätig und bestellt im ME-Netz, was fehlt. */
 final class Owl extends Beast {
     @Nullable
     private Place source;
@@ -19,6 +22,8 @@ final class Owl extends Beast {
     private Place target;
     @Nullable
     private Wish wish;
+    /** Der Nachschub kommt aus dem ME-Netz am Webstuhl. */
+    private boolean fromNet;
 
     Owl() {
         super(BeastKind.OWL);
@@ -43,7 +48,9 @@ final class Owl extends Beast {
             status = "full";
             return fly(server, target);
         }
-        if (places(BeastRole.GIVE).isEmpty() || places(BeastRole.TAKE).isEmpty()) {
+        Net.Items net = loom.netItems();
+        fromNet = false;
+        if (places(BeastRole.GIVE).isEmpty() || net == null && places(BeastRole.TAKE).isEmpty()) {
             status = "no_places";
             return null;
         }
@@ -63,6 +70,21 @@ final class Owl extends Beast {
                         wish = each;
                         return fly(server, from);
                     }
+                }
+                if (net != null && count(net, each::matches) > 0) {
+                    source = new Place(GlobalPos.of(level.dimension(), loom.getBlockPos()), Direction.UP, BeastRole.TAKE);
+                    fromNet = true;
+                    target = place;
+                    wish = each;
+                    return fly(server, source);
+                }
+                if (net != null) {
+                    status = switch (loom.net().order(level, each.stack(), missing(items, each))) {
+                        case ORDERED -> "ordered";
+                        case NO_PATTERN -> "missing";
+                        case NO_INGREDIENTS -> "no_ingredients";
+                        case NO_CPU -> "no_cpu";
+                    };
                 }
             }
         }
@@ -85,7 +107,7 @@ final class Owl extends Beast {
             target = null;
             return true;
         }
-        IItemHandler store = source == null ? null : source.items(server);
+        IItemHandler store = fromNet ? loom.netItems() : source == null ? null : source.items(server);
         IItemHandler goal = target == null ? null : target.items(server);
         if (store != null && goal != null && wish != null) {
             int amount = Math.min(missing(goal, wish), BeastMath.load(level()));

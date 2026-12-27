@@ -1,29 +1,34 @@
 package io.github.stanis360.sternweber.beast;
 
 import io.github.stanis360.sternweber.ModContent;
+import io.github.stanis360.sternweber.block.GateBlockEntity;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.logic.BeastKind;
 import io.github.stanis360.sternweber.logic.BeastMath;
 import io.github.stanis360.sternweber.logic.BeastRole;
 import io.github.stanis360.sternweber.logic.SkyDome;
+import io.github.stanis360.sternweber.magic.Storage;
 import io.github.stanis360.sternweber.net.FxPayload;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -37,6 +42,8 @@ public abstract class Beast {
     private static final int THINK_TICKS = 10;
     private static final int IDLE_TICKS = 100;
     private static final double SKY_SPEED = 1.4;
+    private static final int AWAKE_TICKS = 200;
+    private static final TicketType<BlockPos> AWAKE = TicketType.create("sternweber_beast", Vec3i::compareTo, AWAKE_TICKS);
 
     private final BeastKind kind;
     private int id;
@@ -52,6 +59,12 @@ public abstract class Beast {
     @Nullable
     private Vec3 pos;
     private boolean rising;
+    /** Das Tor, hinter dem das Tier gerade ist, null auf der Seite des Webstuhls. */
+    @Nullable
+    private GlobalPos beyond;
+    /** Das Tor, hinter dem das Ziel liegt. */
+    @Nullable
+    private GlobalPos goalBeyond;
     private Vec3 legStart = Vec3.ZERO;
     @Nullable
     private Vec3 goal;
@@ -86,6 +99,16 @@ public abstract class Beast {
 
     /** Läuft jeden Tick, solange das Tier am Ziel ist. @return true, wenn es dort fertig ist */
     abstract boolean arrived(ServerLevel level, LoomBlockEntity loom);
+
+    /** Der Platz, zu dem {@link #plan} führt, nur für Tiere, die durch ein Sternentor laufen. */
+    @Nullable
+    Place destination() {
+        return null;
+    }
+
+    boolean usesGates() {
+        return false;
+    }
 
     /** Arbeit, für die das Tier nirgends hingehen muss. */
     void always(ServerLevel level, LoomBlockEntity loom) {}
@@ -188,16 +211,44 @@ public abstract class Beast {
         if (places.size() >= BeastMath.maxPlaces(level())) {
             return "full";
         }
-        if (!level.dimension().equals(loom.getLevel().dimension()) || !pos.closerThan(loom.getBlockPos(), BeastMath.reach(level()))) {
-            return "far";
+        if (!near(loom, at) && gateTo(loom, at) == null) {
+            return usesGates() ? "far_gate" : "far";
         }
         places.add(new Place(at, side, fitting.getFirst()));
         return kind.id() + "." + fitting.getFirst().id();
     }
 
+    private boolean near(LoomBlockEntity loom, GlobalPos at) {
+        return at.dimension().equals(loom.getLevel().dimension()) && at.pos().closerThan(loom.getBlockPos(), BeastMath.reach(level()));
+    }
+
+    /** Das nahe Tor auf dem Weg zu einem fernen Platz. */
+    @Nullable
+    private GateBlockEntity gateTo(LoomBlockEntity loom, GlobalPos at) {
+        double reach = BeastMath.reach(level());
+        return !usesGates() ? null : GateBlockEntity.near((ServerLevel) loom.getLevel(), loom.getBlockPos(), reach).stream()
+                .filter(gate -> gate.link().dimension().equals(at.dimension()) && gate.link().pos().closerThan(at.pos(), reach)).findFirst().orElse(null);
+    }
+
+    /** Hält die Kisten hinter einem Tor geladen, solange das Tier dort arbeitet. */
+    private void keepAwake(ServerLevel level, LoomBlockEntity loom) {
+        if (!usesGates() || (level.getGameTime() + id) % (AWAKE_TICKS / 2) != 0) {
+            return;
+        }
+        for (Place place : places) {
+            GateBlockEntity gate = near(loom, place.at()) ? null : gateTo(loom, place.at());
+            ServerLevel there = gate == null ? null : level.getServer().getLevel(place.at().dimension());
+            if (there != null) {
+                for (BlockPos pos : List.of(place.pos(), gate.link().pos())) {
+                    there.getChunkSource().addRegionTicket(AWAKE, new ChunkPos(pos), 2, pos);
+                }
+            }
+        }
+    }
+
     /** Ob dieser Block zu der Aufgabe passt. */
     boolean fits(ServerLevel level, BlockPos pos, Direction side, BeastRole role) {
-        return io.github.stanis360.sternweber.magic.Storage.at(level, pos, side) != null;
+        return Storage.at(level, pos, side) != null;
     }
 
     void wish(int slot, ItemStack stack, int count, boolean hold) {
@@ -217,6 +268,7 @@ public abstract class Beast {
 
     void tick(ServerLevel level, LoomBlockEntity loom, int index) {
         if (!resting) {
+            keepAwake(level, loom);
             always(level, loom);
             work(level, loom);
         } else {
@@ -234,10 +286,13 @@ public abstract class Beast {
         }
         if (pos != null) {
             Vec3 target = rising ? skyPlace(loom, index) : goal;
-            if (target != null) {
-                move(level, target);
+            GlobalPos side = rising ? null : goalBeyond;
+            if (target != null && !Objects.equals(beyond, side)) {
+                throughGate(level, loom, beyond != null ? beyond : side);
+            } else if (target != null) {
+                move(world(level), target);
             }
-            if (rising && pos.closerThan(target, 0.1)) {
+            if (pos != null && rising && beyond == null && pos.closerThan(target, 0.1)) {
                 pos = null;
                 rising = false;
             }
@@ -245,8 +300,45 @@ public abstract class Beast {
         show(level, loom, index);
     }
 
+    /** Die Welt, in der das Tier gerade läuft. */
+    private ServerLevel world(ServerLevel home) {
+        ServerLevel there = beyond == null ? home : home.getServer().getLevel(beyond.dimension());
+        return there == null ? home : there;
+    }
+
+    /** Läuft zum Tor und auf der anderen Seite wieder heraus. */
+    private void throughGate(ServerLevel level, LoomBlockEntity loom, GlobalPos far) {
+        GateBlockEntity home = GateBlockEntity.near(level, loom.getBlockPos(), BeastMath.reach(level())).stream()
+                .filter(gate -> far.equals(gate.link())).findFirst().orElse(null);
+        ServerLevel there = level.getServer().getLevel(far.dimension());
+        GateBlockEntity away = home == null || there == null || !there.isLoaded(far.pos()) ? null : GateBlockEntity.at(level.getServer(), far);
+        if (away == null) {
+            // Das Tor ist fort. Das Tier kehrt mit seiner Ladung an den Himmel zurück.
+            hide();
+            pos = null;
+            beyond = null;
+            goal = null;
+            return;
+        }
+        GateBlockEntity from = beyond == null ? home : away;
+        GateBlockEntity to = beyond == null ? away : home;
+        if (!pos.closerThan(from.step(), 0.3)) {
+            move(world(level), from.step());
+            return;
+        }
+        GateBlockEntity.flash(List.of(from, to));
+        hide();
+        beyond = beyond == null ? far : null;
+        pos = to.step();
+        legStart = pos;
+    }
+
+    private boolean atGoal() {
+        return goal != null && pos != null && Objects.equals(beyond, goalBeyond) && pos.closerThan(goal, 0.3);
+    }
+
     private void work(ServerLevel level, LoomBlockEntity loom) {
-        if (goal != null && pos != null && pos.closerThan(goal, 0.3)) {
+        if (atGoal()) {
             if (arrived(level, loom)) {
                 goal = null;
                 thinkIn = 0;
@@ -261,12 +353,18 @@ public abstract class Beast {
         if (goal != null && gait() != Gait.FLOAT && !chases()) {
             return;
         }
-        if (loom.light() < BeastMath.cost(level())) {
+        if (!loom.hasLight(BeastMath.cost(level()))) {
             status = "no_light";
             goal = null;
             return;
         }
         Vec3 next = plan(level, loom);
+        goalBeyond = null;
+        if (next != null && destination() != null && !near(loom, destination().at())) {
+            GateBlockEntity gate = gateTo(loom, destination().at());
+            goalBeyond = gate == null ? null : gate.link();
+            next = gate == null ? null : next;
+        }
         if (next != null && goal == null && pos != null) {
             legStart = pos;
         }
@@ -340,7 +438,8 @@ public abstract class Beast {
         return Vec3.atCenterOf(loom.getBlockPos()).add(p[0], p[1], p[2]);
     }
 
-    private void show(ServerLevel level, LoomBlockEntity loom, int index) {
+    private void show(ServerLevel home, LoomBlockEntity loom, int index) {
+        ServerLevel level = world(home);
         Vec3 at = pos != null ? pos : skyPlace(loom, index);
         if (!level.isLoaded(BlockPos.containing(at))) {
             hide();
@@ -356,13 +455,13 @@ public abstract class Beast {
             level.addFreshEntity(body);
         }
         body.follow(at, pos == null ? StarBeast.FIGURE : rising || at.y > highest(loom) ? StarBeast.COMET : StarBeast.BODY,
-                goal != null && pos != null && pos.closerThan(goal, 0.3));
+                atGoal());
         body.look(level(), cargo.isEmpty() ? ItemStack.EMPTY : cargo.getFirst());
     }
 
     /** Oberhalb davon kommt das Tier gerade vom Himmel oder steigt hinauf. */
     private double highest(LoomBlockEntity loom) {
-        double y = Math.max(loom.getBlockPos().getY(), goal == null ? pos.y - 1 : goal.y);
+        double y = beyond != null ? pos.y : Math.max(loom.getBlockPos().getY(), goal == null ? pos.y - 1 : goal.y);
         return y + 12;
     }
 
@@ -450,7 +549,7 @@ public abstract class Beast {
         ItemStack rest = stack.copy();
         while (!rest.isEmpty()) {
             ItemStack part = rest.copyWithCount(Math.min(rest.getCount(), rest.getMaxStackSize()));
-            int left = ItemHandlerHelper.insertItemStacked(into, part.copy(), false).getCount();
+            int left = Storage.insert(into, part.copy(), false).getCount();
             rest.shrink(part.getCount() - left);
             if (left > 0) {
                 break;
@@ -460,7 +559,7 @@ public abstract class Beast {
     }
 
     protected static boolean accepts(@Nullable IItemHandler into, ItemStack stack) {
-        return into != null && ItemHandlerHelper.insertItemStacked(into, stack.copyWithCount(1), true).isEmpty();
+        return into != null && Storage.insert(into, stack.copyWithCount(1), true).isEmpty();
     }
 
     protected static int count(IItemHandler in, Predicate<ItemStack> wanted) {

@@ -52,6 +52,9 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
     private static final int LIST_ROW = 23;
     private static final int LIST_ROWS = 7;
     private static final int AUTO_Y = 186;
+    private static final int NET_Y = 136;
+    private static final int NET_W = 64;
+    private static final int NET_H = 42;
     private static final int POWER_Y = 38;
     private static final int POWER_ROW = 24;
     private static final int NEW_SKY_Y = 186;
@@ -164,7 +167,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
             case SKY -> clickSky(mouseX, mouseY, x, y, button);
             case POWERS -> clickPowers(x, y);
             case BOOK -> clickBook(x, y);
-            case STORE -> false;
+            case STORE -> clickStore(x, y, button);
         };
         return used || super.mouseClicked(mouseX, mouseY, button);
     }
@@ -230,6 +233,15 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
                 confirmUntil = System.currentTimeMillis() + CONFIRM_MILLIS;
                 click(0.7f);
             }
+            return true;
+        }
+        return false;
+    }
+
+    private boolean clickStore(double x, double y, int button) {
+        if (loom.linked() && inside(x, y, MAP_X, NET_Y, NET_W, NET_H)) {
+            send(LoomPayload.Action.KEEP, button == 1 ? -1 : 1, 0);
+            click(1.2f);
             return true;
         }
         return false;
@@ -326,7 +338,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         switch (tab) {
             case SKY -> drawSky(g, mouseX, mouseY, x, y, partialTick);
             case POWERS -> drawPowers(g, x, y);
-            case STORE -> drawStore(g);
+            case STORE -> drawStore(g, x, y);
             case BOOK -> drawBook(g, x, y);
         }
         g.pose().popPose();
@@ -550,7 +562,7 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         };
     }
 
-    private void drawStore(GuiGraphics g) {
+    private void drawStore(GuiGraphics g, int x, int y) {
         for (Slot slot : menu.slots) {
             g.fill(slot.x - 1, slot.y - 1, slot.x + 17, slot.y + 17, Ui.EDGE);
             g.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, Ui.PANEL);
@@ -562,6 +574,19 @@ public final class LoomScreen extends AbstractContainerScreen<LoomMenu> {
         Component hint = bait == null ? text("store.bait_none") : text("store.bait_active", text("color." + bait.id()));
         g.drawWordWrap(font, hint, MAP_X + 4, 94, 296, bait == null ? Ui.MUTED : Draw.argb(Draw.mix(bait.rgb, Draw.WHITE, 0.3f), 1));
         g.drawWordWrap(font, text("store.pipes"), MAP_X + 4, 94 + font.wordWrapHeight(hint, 296) + 4, 296, Ui.MUTED);
+        if (loom.linked()) {
+            boolean hover = inside(x, y, MAP_X, NET_Y, NET_W, NET_H);
+            Ui.frame(g, MAP_X, NET_Y, NET_W, NET_H, hover ? Ui.BORDER : Ui.EDGE, hover ? Ui.PANEL_HOVER : Ui.PANEL);
+            center(g, text("net"), MAP_X + NET_W / 2, NET_Y + 5, Ui.GOLD);
+            center(g, text(loom.keep() == 0 ? "net.all" : "net.keep"), MAP_X + NET_W / 2, NET_Y + 17, Ui.TEXT);
+            if (loom.keep() > 0) {
+                center(g, text("cost", Ui.number(loom.keep())), MAP_X + NET_W / 2, NET_Y + 28, Ui.TEXT);
+            }
+            if (hover) {
+                tooltip.add(loom.keep() == 0 ? text("net.all.hint") : text("net.keep.hint", Ui.number(loom.keep())));
+                tooltip.add(text("net.click").withStyle(ChatFormatting.GRAY));
+            }
+        }
     }
 
     private int bookRow(double x, double y) {

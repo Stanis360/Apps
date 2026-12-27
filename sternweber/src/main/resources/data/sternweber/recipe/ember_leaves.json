@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL",
+    "LSL",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:leaves"
+    },
+    "S": {
+      "item": "sternweber:star_dust_red"
+    }
+  },
+  "result": {
+    "id": "sternweber:ember_leaves",
+    "count": 8
+  }
+}

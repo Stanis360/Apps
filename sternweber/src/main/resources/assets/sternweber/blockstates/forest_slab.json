@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sternweber:block/forest_slab"
+    },
+    "type=top": {
+      "model": "sternweber:block/forest_slab_top"
+    },
+    "type=double": {
+      "model": "sternweber:block/forest_planks"
+    }
+  }
+}

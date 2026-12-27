@@ -4,6 +4,7 @@ import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.logic.BeastKind;
 import io.github.stanis360.sternweber.logic.BeastMath;
 import io.github.stanis360.sternweber.logic.BeastRole;
+import io.github.stanis360.sternweber.magic.Net;
 import java.util.List;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -25,6 +26,16 @@ final class Fox extends Beast {
     @Override
     Gait gait() {
         return Gait.WALK;
+    }
+
+    @Override
+    boolean usesGates() {
+        return true;
+    }
+
+    @Override
+    Place destination() {
+        return target;
     }
 
     private boolean wanted(ItemStack stack) {
@@ -66,6 +77,11 @@ final class Fox extends Beast {
             if (items == null) {
                 continue;
             }
+            // Ohne Auswahl trüge er sonst das ganze ME-Netz davon.
+            if (cargo.isEmpty() && wishes().isEmpty() && items instanceof Net.Items) {
+                status = "no_wishes";
+                continue;
+            }
             // Was nirgends mehr hineinpasst, kommt zurück, damit der Fuchs nicht darauf sitzen bleibt.
             if (!cargo.isEmpty() ? accepts(items, cargo.getFirst()) : count(items, stack -> wanted(stack) && taker(server, stack) != null) > 0) {
                 target = place;
@@ -93,7 +109,7 @@ final class Fox extends Beast {
                     && pay(loom);
         }
         if (moved) {
-            sparkle(level, Vec3.atCenterOf(target.pos()));
+            sparkle(target.level(server), Vec3.atCenterOf(target.pos()));
         }
         next++;
         return true;

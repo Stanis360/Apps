@@ -131,7 +131,7 @@ public final class EyeBlockEntity extends BlockEntity {
         if (home == null || !home.isLoaded(loom.pos()) || !(home.getBlockEntity(loom.pos()) instanceof LoomBlockEntity found)) {
             return "loom_gone";
         }
-        if (found.light() < spell.cost()) {
+        if (!found.hasLight(spell.cost())) {
             return "no_light";
         }
         Direction facing = getBlockState().getValue(EyeBlock.FACING);
@@ -143,16 +143,16 @@ public final class EyeBlockEntity extends BlockEntity {
         player.setPos(origin.x, origin.y - player.getEyeHeight(), origin.z);
         player.setYRot(facing.getAxis().isHorizontal() ? facing.toYRot() : 0);
         player.setXRot(facing == Direction.UP ? -90 : facing == Direction.DOWN ? 90 : 0);
-        String result = OwnCasting.cast(new OwnCasting.Caster(server, player, true, origin, look, found, () -> storage(server)), spell);
+        String result = OwnCasting.cast(new OwnCasting.Caster(server, player, true, origin, look, found, () -> storage(server, found)), spell);
         if (result == null) {
             found.spendLight(spell.cost());
         }
         return result;
     }
 
-    /** Die mit dem Stab gewählte Kiste, sonst eine direkt daneben. */
+    /** Die mit dem Stab gewählte Kiste, sonst eine direkt daneben, sonst das ME-Netz am Webstuhl. */
     @Nullable
-    private IItemHandler storage(ServerLevel server) {
+    private IItemHandler storage(ServerLevel server, LoomBlockEntity found) {
         if (storage != null) {
             return Storage.at(server.getServer(), storage);
         }
@@ -162,7 +162,7 @@ public final class EyeBlockEntity extends BlockEntity {
                 return Storage.at(server, next);
             }
         }
-        return null;
+        return found.netItems();
     }
 
     private void write(CompoundTag tag) {

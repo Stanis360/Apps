@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "sternweber:forest_planks"
+    }
+  },
+  "result": {
+    "id": "sternweber:forest_trapdoor",
+    "count": 2
+  }
+}

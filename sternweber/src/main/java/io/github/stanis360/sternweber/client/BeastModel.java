@@ -26,7 +26,7 @@ final class BeastModel {
     /** Was sich zusammen bewegt. */
     enum Part { BODY, HEAD, LEG_A, LEG_B, TAIL, WING_LEFT, WING_RIGHT }
 
-    enum Skin { NIGHT, GOLD, PALE, LEATHER }
+    enum Skin { NIGHT, GOLD, PALE, LEATHER, WOOD }
 
     private static final int TEXTURE = 256;
     /** Je Fläche: Achse für u, Achse für v, Achse in die Tiefe. */
@@ -36,6 +36,8 @@ final class BeastModel {
     private record Box(Part part, Skin skin, float[] min, float[] max, Matrix4f turn, int[] u, int[] v) {}
 
     record Point(Part part, Vector3f at, float size) {}
+
+    private static BeastModel gate;
 
     private final int rgb;
     private final int glint;
@@ -61,9 +63,26 @@ final class BeastModel {
                 case LION -> lion();
                 case SWAN -> swan();
             };
-            model.paint(k);
+            model.paint(k.id());
             return model;
         });
+    }
+
+    /** Der Ring eines Sternentors besteht aus denselben Quadern. */
+    static BeastModel gate() {
+        if (gate == null) {
+            BeastModel m = new BeastModel(0x6B5790, 40);
+            for (int i = 0; i < 20; i++) {
+                m.turned(i % 5 == 0 ? Skin.GOLD : Skin.WOOD, 0, 38, 0, 0, 0, i * 18, -6.6, -40, -4, 6.6, -33, 4);
+                if (i % 5 == 0) {
+                    m.turned(Skin.GOLD, 0, 38, 0, 0, 0, i * 18, -3, -43, -5, 3, -32, 5);
+                }
+            }
+            m.box(Skin.WOOD, -24, 0, -7, 24, 4, 7).box(Skin.GOLD, -20, 4, -6, 20, 5, 6);
+            m.paint("gate");
+            gate = m;
+        }
+        return gate;
     }
 
     int rgb() {
@@ -127,7 +146,7 @@ final class BeastModel {
 
     // ---- Malen
 
-    private void paint(BeastKind kind) {
+    private void paint(String name) {
         NativeImage image = new NativeImage(TEXTURE, TEXTURE, true);
         int x = 0;
         int y = 0;
@@ -155,7 +174,7 @@ final class BeastModel {
                 row = Math.max(row, h);
             }
         }
-        texture = Sternweber.id("beast/" + kind.id());
+        texture = Sternweber.id("beast/" + name);
         Minecraft.getInstance().getTextureManager().register(texture, new DynamicTexture(image));
     }
 
@@ -173,6 +192,10 @@ final class BeastModel {
         int n = hash(u + seed * 31, v + f * 57, seed);
         return switch (skin) {
             case GOLD -> new int[] {0xE9C069, 0xD6A64B, 0xF4D68C, 0xC08F3A}[(u + v) / 2 + (n % 5 == 0 ? 1 : 0) & 3];
+            case WOOD -> {
+                int c = new int[] {0x3F3155, 0x3A2C50, 0x4C3C66, 0x35284A, 0x45365E}[(v / 2 + n % 3) % 5];
+                yield v == 0 ? Draw.mix(c, rgb, 0.4f) : v == h - 1 ? Draw.mix(c, 0, 0.3f) : c;
+            }
             case LEATHER -> new int[] {0x8A5A34, 0x7A4E2C, 0x9A6840}[n % 3];
             case PALE -> Draw.mix(Draw.mix(rgb, Draw.WHITE, 0.55f), 0x9DB0E0, n % 10 / 22f);
             case NIGHT -> {

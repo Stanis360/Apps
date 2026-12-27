@@ -19,7 +19,8 @@ public final class Storage {
     @Nullable
     public static IItemHandler at(ServerLevel level, BlockPos pos) {
         IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null);
-        return handler != null ? handler : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
+        handler = handler != null ? handler : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
+        return handler != null ? handler : Net.Access.block.apply(level, pos);
     }
 
     /** Bevorzugt die angeklickte Seite, etwa die Oberseite eines Ofens für Zutaten. */
@@ -29,15 +30,25 @@ public final class Storage {
         return handler != null ? handler : at(level, pos);
     }
 
+    /** Das Lager für Zauber. Bei ME-Blöcken ist das ganze Netz gemeint und nicht nur die Fächer eines Laufwerks oder Interfaces. */
     @Nullable
     public static IItemHandler at(MinecraftServer server, @Nullable GlobalPos pos) {
         ServerLevel level = pos == null ? null : server.getLevel(pos.dimension());
-        return level != null && level.isLoaded(pos.pos()) ? at(level, pos.pos()) : null;
+        if (level == null || !level.isLoaded(pos.pos())) {
+            return null;
+        }
+        Net.Items net = Net.Access.block.apply(level, pos.pos());
+        return net != null ? net : at(level, pos.pos());
     }
 
     /** @return was nicht mehr hineinpasst */
     public static ItemStack put(@Nullable IItemHandler handler, ItemStack stack) {
-        return handler == null ? stack : ItemHandlerHelper.insertItemStacked(handler, stack, false);
+        return handler == null ? stack : insert(handler, stack, false);
+    }
+
+    /** @return der Rest */
+    public static ItemStack insert(IItemHandler handler, ItemStack stack, boolean simulate) {
+        return handler instanceof Net.Items net ? stack.copyWithCount(net.put(stack, simulate)) : ItemHandlerHelper.insertItemStacked(handler, stack, simulate);
     }
 
     /** Nimmt einen passenden Gegenstand heraus, leer wenn es keinen gibt. */

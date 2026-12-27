@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "sternweber:sea_log"
+    }
+  ],
+  "result": {
+    "id": "sternweber:sea_planks",
+    "count": 4
+  }
+}

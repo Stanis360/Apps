@@ -5,6 +5,7 @@ import io.github.stanis360.sternweber.Sternweber;
 import io.github.stanis360.sternweber.item.WandItem;
 import io.github.stanis360.sternweber.net.CyclePayload;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -17,6 +18,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.common.NeoForge;
@@ -30,10 +32,24 @@ public final class SternweberClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
             event.registerBlockEntityRenderer(ModContent.LOOM_ENTITY.get(), context -> new SkyRenderer());
             event.registerBlockEntityRenderer(ModContent.EYE_ENTITY.get(), context -> new EyeRenderer());
+            event.registerBlockEntityRenderer(ModContent.GATE_ENTITY.get(), context -> new GateRenderer());
         });
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(ModContent.STAR_BEAST.get(), BeastRenderer::new));
         modBus.addListener((ModelEvent.RegisterAdditional event) -> event.register(WandRenderer.STAFF));
-        modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new WandRenderer(), ModContent.WAND.get()));
+        modBus.addListener((RegisterClientExtensionsEvent event) -> {
+            event.registerItem(new WandRenderer(), ModContent.WAND.get());
+            event.registerFluidType(new IClientFluidTypeExtensions() {
+                @Override
+                public ResourceLocation getStillTexture() {
+                    return Sternweber.id("block/starlight");
+                }
+
+                @Override
+                public ResourceLocation getFlowingTexture() {
+                    return Sternweber.id("block/starlight");
+                }
+            }, ModContent.STARLIGHT_TYPE.get());
+        });
         modBus.addListener((RegisterGuiLayersEvent event) ->
                 event.registerAbove(VanillaGuiLayers.HOTBAR, Sternweber.id("wand"), WandHud::render));
         NeoForge.EVENT_BUS.addListener(SkyFx::render);

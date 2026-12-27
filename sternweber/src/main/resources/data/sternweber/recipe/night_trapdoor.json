@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "sternweber:night_planks"
+    }
+  },
+  "result": {
+    "id": "sternweber:night_trapdoor",
+    "count": 2
+  }
+}

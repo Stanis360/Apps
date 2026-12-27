@@ -15,6 +15,8 @@ import io.github.stanis360.sternweber.logic.StarMath;
 import io.github.stanis360.sternweber.logic.Upgrade;
 import io.github.stanis360.sternweber.magic.Accelerator;
 import io.github.stanis360.sternweber.magic.Blessing;
+import io.github.stanis360.sternweber.magic.Net;
+import io.github.stanis360.sternweber.magic.Orders;
 import io.github.stanis360.sternweber.magic.Rain;
 import io.github.stanis360.sternweber.magic.Weaving;
 import io.github.stanis360.sternweber.magic.Zap;
@@ -53,6 +55,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
@@ -67,6 +71,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     public static final int OUTPUTS = 14;
     public static final int SLOTS = FIRST_OUTPUT + OUTPUTS;
     public static final int FALL_TICKS = 30;
+    public static final double[] KEEPS = {0, 1_000, 10_000, 100_000, 1_000_000, 10_000_000};
     static final String STARS_TAG = "stars";
 
     /** So oft wirken die Sternbilder, in Ticks. */
@@ -82,6 +87,12 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     private final Pouch pouch = new Pouch();
     private final int[] upgrades = new int[Upgrade.COUNT];
     private final Beasts beasts = new Beasts(this);
+    @Nullable
+    private final Net net = Net.Access.loom == null ? null : Net.Access.loom.apply(this);
+    private final Orders orders = new Orders();
+    /** So viel Licht bleibt im Webstuhl, der Rest wandert ins ME-Netz. Der erste Wert behält alles. */
+    private int keep;
+    private boolean linked;
     private double light;
     /** Alles Licht seit dem letzten neuen Himmel, danach richtet sich das Urlicht. */
     private double gathered;
@@ -147,6 +158,59 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         }
     };
 
+    private final IFluidHandler lightTank = new IFluidHandler() {
+        @Override
+        public int getTanks() {
+            return 1;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            return stack((int) Math.min(Integer.MAX_VALUE, light));
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            return Integer.MAX_VALUE;
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            return stack.is(ModContent.STARLIGHT.get());
+        }
+
+        @Override
+        public int fill(FluidStack stack, FluidAction action) {
+            if (stack.isEmpty() || !isFluidValid(0, stack)) {
+                return 0;
+            }
+            if (action.execute()) {
+                light += stack.getAmount();
+                setChanged();
+            }
+            return stack.getAmount();
+        }
+
+        @Override
+        public FluidStack drain(FluidStack stack, FluidAction action) {
+            return isFluidValid(0, stack) ? drain(stack.getAmount(), action) : FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int most, FluidAction action) {
+            int amount = (int) Math.min(most, light);
+            if (amount > 0 && action.execute()) {
+                light -= amount;
+                setChanged();
+            }
+            return stack(amount);
+        }
+
+        private static FluidStack stack(int amount) {
+            return amount <= 0 ? FluidStack.EMPTY : new FluidStack(ModContent.STARLIGHT.get(), amount);
+        }
+    };
+
     public LoomBlockEntity(BlockPos pos, BlockState state) {
         super(ModContent.LOOM_ENTITY.get(), pos, state);
     }
@@ -185,6 +249,47 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
 
     public double light() {
         return light;
+    }
+
+    /** Auch das Licht, das im ME-Netz liegt. */
+    public double allLight() {
+        return light + (net == null ? 0 : net.light());
+    }
+
+    /** Holt fehlendes Licht aus dem ME-Netz. */
+    public boolean hasLight(double amount) {
+        if (light < amount && net != null) {
+            light += net.takeLight((long) Math.ceil(amount - light));
+        }
+        return light >= amount;
+    }
+
+    @Nullable
+    public Net net() {
+        return net;
+    }
+
+    @Nullable
+    public Net.Items netItems() {
+        return net == null ? null : net.items();
+    }
+
+    public Orders orders() {
+        return orders;
+    }
+
+    /** Ob ein ME-Netz angeschlossen ist, auch auf der Seite des Spielers bekannt. */
+    public boolean linked() {
+        return linked;
+    }
+
+    public double keep() {
+        return KEEPS[keep];
+    }
+
+    /** Sternenlicht als Flüssigkeit für Tanks und Rohre, ein Millieimer je Licht. */
+    public IFluidHandler lightTank() {
+        return lightTank;
     }
 
     public double gathered() {
@@ -290,6 +395,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
             case TOGGLE -> sky.toggleConstellation(payload.a());
             case BUY -> buy(Upgrade.values()[Math.floorMod(payload.a(), Upgrade.COUNT)]);
             case AUTO -> auto = !auto;
+            case KEEP -> keep = Math.floorMod(keep + (payload.a() < 0 ? -1 : 1), KEEPS.length);
             case NEW_SKY -> newSky();
         }
         changed();
@@ -319,7 +425,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public boolean spendLight(double amount) {
-        if (light < amount) {
+        if (!hasLight(amount)) {
             return false;
         }
         light -= amount;
@@ -371,6 +477,9 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         gathered += gain;
         catchStars(server);
         beasts.tick(server);
+        if (net != null) {
+            tickNet(server, net);
+        }
         long time = server.getGameTime();
         if ((time + worldPosition.asLong()) % PULSE == 0) {
             pulse(server);
@@ -381,6 +490,25 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         }
         // Licht wächst jeden Tick, darum muss der Chunk immer als geändert gelten.
         if (gain > 0 && time % 100 == 0) {
+            setChanged();
+        }
+    }
+
+    private void tickNet(ServerLevel server, Net net) {
+        net.tick(server);
+        if ((server.getGameTime() + worldPosition.asLong()) % 20 != 0) {
+            return;
+        }
+        if (linked != net.linked()) {
+            linked = net.linked();
+            dirty = true;
+        }
+        if (keep > 0) {
+            double target = keep();
+            light += light > target ? -net.putLight((long) (light - target)) : net.takeLight((long) (target - light));
+        }
+        orders.dropWithout(sky.constellations().stream().filter(c -> c.shape() == Shape.RING && c.enabled()).map(Constellation::color).toList());
+        if (orders.deliver(net)) {
             setChanged();
         }
     }
@@ -488,7 +616,8 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
 
     private void weave(ServerLevel server, Constellation c, int index) {
         int level = level(c);
-        boolean any = false;
+        boolean ordered = orders.has(c.color());
+        boolean any = ordered;
         for (int slot = FIRST_INPUT; slot < FIRST_OUTPUT && !any; slot++) {
             any = Weaving.find(server, items.getStackInSlot(slot), c.color(), level) != null;
         }
@@ -496,7 +625,13 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
             return;
         }
         double steps = Math.min(100_000, progress.getOrDefault(index, 0.0) + StarMath.weavesPerTick(power(c)) * PULSE * Config.ITEMS.get());
-        boolean saving = false;
+        if (ordered) {
+            steps = orders.work(c.color(), steps);
+            orders.deliver(net);
+            setChanged();
+        }
+        // Bestellungen gehen vor, danach kommt der Vorrat an die Reihe.
+        boolean saving = orders.has(c.color());
         for (int slot = FIRST_INPUT; slot < FIRST_OUTPUT && !saving; slot++) {
             ItemStack input = items.getStackInSlot(slot);
             Weaving.Result result = Weaving.find(server, input, c.color(), level);
@@ -636,6 +771,19 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     public void setRemoved() {
         super.setRemoved();
         beasts.hide();
+        closeNet();
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        closeNet();
+    }
+
+    private void closeNet() {
+        if (net != null) {
+            net.close();
+        }
     }
 
     // ---- Menü
@@ -672,6 +820,8 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         tag.putInt("prisms", prisms);
         tag.putBoolean("auto", auto);
         tag.putBoolean("blocked", outputBlocked);
+        tag.putInt("keep", keep);
+        tag.putBoolean("linked", linked);
     }
 
     @Override
@@ -680,6 +830,9 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         write(tag);
         tag.put("items", items.serializeNBT(registries));
         beasts.save(tag, registries);
+        if (!orders.isEmpty()) {
+            tag.put("orders", orders.save(registries));
+        }
     }
 
     @Override
@@ -695,6 +848,11 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         prisms = tag.getInt("prisms");
         auto = !tag.contains("auto") || tag.getBoolean("auto");
         outputBlocked = tag.getBoolean("blocked");
+        keep = Math.clamp(tag.getInt("keep"), 0, KEEPS.length - 1);
+        linked = tag.getBoolean("linked");
+        if (tag.contains("orders")) {
+            orders.load(tag.getCompound("orders"), registries);
+        }
         beasts.load(tag, registries);
         if (tag.contains("items", Tag.TAG_COMPOUND)) {
             items.deserializeNBT(registries, tag.getCompound("items"));

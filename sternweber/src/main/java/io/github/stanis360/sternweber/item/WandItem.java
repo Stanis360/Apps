@@ -2,6 +2,7 @@ package io.github.stanis360.sternweber.item;
 
 import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.block.EyeBlockEntity;
+import io.github.stanis360.sternweber.block.GateBlockEntity;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.client.WandScreens;
 import io.github.stanis360.sternweber.logic.Constellation;
@@ -54,6 +55,12 @@ public final class WandItem extends Item {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (level.getBlockEntity(context.getClickedPos()) instanceof GateBlockEntity gate) {
+            if (level instanceof ServerLevel server && context.getPlayer() != null) {
+                linkGate(server, context.getPlayer(), stack, gate);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (level.getBlockEntity(context.getClickedPos()) instanceof EyeBlockEntity eye) {
             if (!level.isClientSide && context.getPlayer() != null) {
                 teach(context.getPlayer(), stack, eye);
@@ -69,6 +76,27 @@ public final class WandItem extends Item {
             server.playSound(null, context.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.2f);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    /** Erst das eine Tor anklicken, dann das andere. Zweimal dasselbe trennt die Verbindung. */
+    private static void linkGate(ServerLevel level, Player player, ItemStack stack, GateBlockEntity gate) {
+        GlobalPos here = GlobalPos.of(level.dimension(), gate.getBlockPos());
+        GlobalPos first = stack.get(ModContent.FIRST_GATE.get());
+        String result;
+        if (here.equals(first)) {
+            gate.unlink(level);
+            stack.remove(ModContent.FIRST_GATE.get());
+            result = "gate.cut";
+        } else if (GateBlockEntity.at(level.getServer(), first) instanceof GateBlockEntity other) {
+            other.linkWith(level, gate);
+            stack.remove(ModContent.FIRST_GATE.get());
+            result = "gate.linked";
+        } else {
+            stack.set(ModContent.FIRST_GATE.get(), here);
+            result = "gate.first";
+        }
+        player.displayClientMessage(Component.translatable("message.sternweber." + result).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        level.playSound(null, gate.getBlockPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.1f);
     }
 
     /** Schleichen und Rechtsklick auf eine Kiste: Dort lagern violette Sterne ein. */
@@ -207,7 +235,7 @@ public final class WandItem extends Item {
             return;
         }
         double cost = StarMath.castCost(constellation.shape(), spell.level());
-        if (loom.light() < cost && !player.hasInfiniteMaterials()) {
+        if (!loom.hasLight(cost) && !player.hasInfiniteMaterials()) {
             fail(player, "no_light");
             return;
         }
@@ -228,12 +256,12 @@ public final class WandItem extends Item {
         if (!(player instanceof ServerPlayer caster) || spell == null) {
             return;
         }
-        if (loom.light() < spell.cost() && !player.hasInfiniteMaterials()) {
+        if (!loom.hasLight(spell.cost()) && !player.hasInfiniteMaterials()) {
             fail(player, "no_light");
             return;
         }
         String problem = OwnCasting.cast(new OwnCasting.Caster(level, caster, false, player.getEyePosition(), player.getLookAngle(), loom,
-                () -> Storage.at(level.getServer(), data.own().storage().orElse(null))), spell);
+                () -> data.own().storage().isPresent() ? Storage.at(level.getServer(), data.own().storage().get()) : loom.netItems()), spell);
         if (problem != null) {
             fail(player, problem);
             return;
@@ -260,7 +288,7 @@ public final class WandItem extends Item {
                         c.stars().stream().map(s -> s.cell()).toList(),
                         c.links().stream().flatMap(link -> java.util.stream.Stream.of(link[0], link[1])).toList())).toList();
         StarColor focus = loom.sky().focus();
-        WandData fresh = new WandData(pos, 0, Math.floor(loom.light()), spells,
+        WandData fresh = new WandData(pos, 0, Math.floor(loom.allLight()), spells,
                 (old == null ? OwnSpells.NONE : old.own()).withSky(loom.ownLevel(), focus == null ? -1 : focus.ordinal()), old == null ? -1 : old.guide());
         if (old == null) {
             return fresh;

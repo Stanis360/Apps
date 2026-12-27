@@ -100,7 +100,7 @@ final class Whale extends Beast {
     @Override
     void always(ServerLevel level, LoomBlockEntity loom) {
         Vec3 from = position();
-        if (from == null || loom.light() < BeastMath.cost(level())) {
+        if (from == null || !loom.hasLight(BeastMath.cost(level()))) {
             return;
         }
         time++;
