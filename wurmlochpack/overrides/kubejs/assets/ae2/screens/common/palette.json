@@ -1,0 +1,13 @@
+{
+  "$schema": "../schema.json",
+  "palette": {
+    "DEFAULT_TEXT_COLOR": "#2b2b2f",
+    "MUTED_TEXT_COLOR": "#8b919f",
+    "SELECTION_COLOR": "#ace9ff",
+    "TEXTFIELD_PLACEHOLDER": "#dedfe3",
+    "TEXTFIELD_SELECTION": "#FF0000FF",
+    "TEXTFIELD_ERROR": "#FF1900",
+    "TEXTFIELD_TEXT": "#f2f2f2",
+    "ERROR": "#CE2401"
+  }
+}

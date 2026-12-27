@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "mekanism:pellet_polonium",
+      "count": 8
+    },
+    {
+      "item": "mekanism:pellet_plutonium",
+      "count": 8
+    },
+    {
+      "item": "wurmloch:exotic_matter",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:pellet_antimatter",
+    "count": 1
+  },
+  "energy": 200000000,
+  "time": 800,
+  "tier": 6
+}

@@ -1,0 +1,293 @@
+{
+	autofocus_id: "766BF8BCC160BC5B"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w3_kleine_loecher"
+	group: "2FFE71BC63798E2F"
+	icon: {
+		id: "wurmloch:suction_hole"
+	}
+	id: "7C98A2C1E6749BCF"
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			id: "766BF8BCC160BC5B"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "486752867A37C343"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "1F16CBC5890C8C81"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6736738E36D36233"
+			]
+			icon: {
+				id: "minecraft:book"
+			}
+		}
+		{
+			id: "755D4F2051EBDE3D"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -6.0d
+			tasks: [
+				{
+					id: "48699EDECF44C06D"
+					item: {
+						count: 1
+						id: "wurmloch:garden_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "34E770AEFC867705"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			optional: true
+		}
+		{
+			id: "20EC9B35FC36D89B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -4.0d
+			tasks: [
+				{
+					id: "3C8CEBFAFC158059"
+					item: {
+						count: 1
+						id: "wurmloch:echo_sphere"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "23CC38155A191A05"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			optional: true
+		}
+		{
+			id: "701DBB0DA7D5FBFD"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "592F15928CC037AD"
+					item: {
+						count: 1
+						id: "wurmloch:prey_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "355702B4E8B12F57"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"20EC9B35FC36D89B"
+			]
+			optional: true
+		}
+		{
+			id: "3560ADC934B326B5"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "42C7D6D5DB50F32D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "77313E86BD48DE27"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			icon: {
+				id: "minecraft:cow_spawn_egg"
+			}
+			optional: true
+		}
+		{
+			id: "77B7BBE19F7B13E5"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "640DF0A39882331B"
+					item: {
+						count: 1
+						id: "wurmloch:suction_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "283EC7A4429ACA5F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			optional: true
+		}
+		{
+			id: "1B4D1E96AB5231DD"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "5ABB7D0B0EE5B207"
+					item: {
+						count: 1
+						id: "wurmloch:break_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "639E738D435321B5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			optional: true
+		}
+		{
+			id: "7B6BC1356FBB46D1"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "07ACCAFD8FC0E5A7"
+					item: {
+						count: 1
+						id: "wurmloch:place_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "54448D1CD246964F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"1B4D1E96AB5231DD"
+			]
+			optional: true
+		}
+		{
+			id: "201510882850C96B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 4.0d
+			tasks: [
+				{
+					id: "4FCE44856C759A35"
+					item: {
+						count: 1
+						id: "wurmloch:spring_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "67633C01C1128F97"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			optional: true
+		}
+		{
+			id: "5C2AC75E946B72A1"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 6.0d
+			tasks: [
+				{
+					id: "3394853422AA02DB"
+					item: {
+						count: 1
+						id: "wurmloch:link_hole"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "366B0FB6FC0A8963"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"766BF8BCC160BC5B"
+			]
+			optional: true
+		}
+	]
+}

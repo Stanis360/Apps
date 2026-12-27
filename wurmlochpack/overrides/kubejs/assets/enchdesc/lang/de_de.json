@@ -1,0 +1,11 @@
+{
+  "enchantment.minecraft.soul_speed.desc": "Lässt dich auf Seelensand und Seelenerde schneller laufen.",
+  "enchantment.minecraft.swift_sneak.desc": "Lässt dich beim Schleichen schneller laufen.",
+  "enchantment.minecraft.breach.desc": "Schläge wirken stärker gegen gerüstete Gegner.",
+  "enchantment.minecraft.density.desc": "Je tiefer du fällst, desto härter der Schlag.",
+  "enchantment.minecraft.wind_burst.desc": "Ein Schlag aus dem Fall wirft dich zurück in die Luft.",
+  "enchdesc.activate.message": "Umschalt halten zeigt, was die Verzauberungen tun.",
+  "enchdesc.jei.compatible_items.title": "Passende Gegenstände",
+  "enchantment.ars_elemental.soulbound.desc": "Der Gegenstand bleibt nach dem Tod bei dir.",
+  "enchantment.farmersdelight.backstabbing.desc": "Mehr Schaden, wenn du von hinten zustichst."
+}

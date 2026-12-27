@@ -1,0 +1,406 @@
+{
+	autofocus_id: "06D5C32478FD2C27"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "f1_zuhause"
+	group: "14BAD64ADAE715D9"
+	icon: {
+		id: "waystones:waystone"
+	}
+	id: "5AEA0677E6F4F911"
+	order_index: 8
+	quest_links: [ ]
+	quests: [
+		{
+			id: "06D5C32478FD2C27"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "17FF44E157DB90FF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0AD5D160D97BCED7"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"7A368F50AA9AE8BB"
+			]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+		}
+		{
+			id: "47326ECCBA28D483"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -9.0d
+			tasks: [
+				{
+					id: "308477E870BE0FDD"
+					item: {
+						count: 1
+						id: "sophisticatedbackpacks:backpack"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "427CBD255AD4BA7D"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "21D50D6C9A21FDCD"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -7.0d
+			tasks: [
+				{
+					id: "57CF51B9AD1A378B"
+					item: {
+						count: 1
+						id: "sophisticatedstorage:iron_chest"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "33FEA359B9B620EB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "16E715DA92752793"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -7.0d
+			tasks: [
+				{
+					id: "76A3F21F29989B0B"
+					item: {
+						count: 1
+						id: "functionalstorage:storage_controller"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6C321822FD5E4A53"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"21D50D6C9A21FDCD"
+			]
+			optional: true
+		}
+		{
+			id: "2BD98E79F0F4A63B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -5.0d
+			tasks: [
+				{
+					id: "41422A8E5153399B"
+					item: {
+						count: 1
+						id: "schleichrohre:pipe"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "5127B50C6A3C9DB5"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "194CBCFE27D53B8B"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -5.0d
+			tasks: [
+				{
+					id: "77BC6376FE3CB9F9"
+					item: {
+						count: 1
+						id: "laserio:laser_node"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "03038A04C55B58D9"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"2BD98E79F0F4A63B"
+			]
+			optional: true
+		}
+		{
+			id: "6C49EADE3AAD1E37"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "237AE4495C2AEB2F"
+					item: {
+						count: 1
+						id: "buildinggadgets2:gadget_building"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "485A371A7F3F2B4F"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "2201C3FE459883D3"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "1E282A22238507C5"
+					item: {
+						count: 1
+						id: "farmersdelight:cooking_pot"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "01180AFA81320D97"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "4566233ADA7E8247"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "55105CA0BB58B9C7"
+					item: {
+						count: 1
+						id: "compactmachines:new_machine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4DF7296CE2B48FB3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "00B5CA9F0AB3BF29"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "39A22217C3BFEF17"
+					item: {
+						count: 1
+						id: "waystones:waystone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3BBF877E3462F6CF"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "7756C1D99CC89649"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 5.0d
+			tasks: [
+				{
+					id: "20ADF49260F95DC1"
+					item: {
+						count: 1
+						id: "chisel:chisel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "66BDEA008474102B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "043F52B96247B803"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 7.0d
+			tasks: [
+				{
+					id: "3B13B5E781065503"
+					item: {
+						count: 1
+						id: "ironfurnaces:iron_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "12F89E0BE9BD74C9"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+		{
+			id: "5799AE251866FB07"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 7.0d
+			tasks: [
+				{
+					id: "6DA531A2D8B09177"
+					item: {
+						count: 1
+						id: "ironfurnaces:unobtainium_furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "21BAD050209471F5"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"043F52B96247B803"
+			]
+			optional: true
+		}
+		{
+			id: "50BE8896554E2957"
+			shape: "diamond"
+			size: 1.25d
+			x: 2.5d
+			y: 9.0d
+			tasks: [
+				{
+					id: "0F8FC6E8F5303353"
+					item: {
+						count: 1
+						id: "mekanism:jetpack"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "37AC96DF412C0811"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"06D5C32478FD2C27"
+			]
+			optional: true
+		}
+	]
+}

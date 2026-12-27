@@ -1,0 +1,36 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 4
+    },
+    {
+      "item": "ae2:logic_processor",
+      "count": 8
+    },
+    {
+      "item": "ae2:calculation_processor",
+      "count": 8
+    },
+    {
+      "item": "ae2:engineering_processor",
+      "count": 8
+    },
+    {
+      "item": "ae2:fluix_crystal",
+      "count": 32
+    },
+    {
+      "item": "mekanism:advanced_control_circuit",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "wurmloch:curvature_chip",
+    "count": 1
+  },
+  "energy": 1500000,
+  "time": 400,
+  "tier": 3
+}

@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "fluxnetworks:gargantuan_flux_storage",
+      "count": 4
+    },
+    {
+      "item": "mekanism:ultimate_induction_cell",
+      "count": 4
+    },
+    {
+      "item": "mekanism:ultimate_induction_provider",
+      "count": 4
+    },
+    {
+      "item": "appflux:core_4m",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_power",
+    "count": 1
+  },
+  "energy": 2000000000,
+  "time": 1200,
+  "tier": 6
+}

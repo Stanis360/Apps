@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:curvature_chip",
+      "count": 8
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 2
+    },
+    {
+      "item": "mekanism:alloy_atomic",
+      "count": 16
+    },
+    {
+      "item": "mekanism:hdpe_sheet",
+      "count": 32
+    },
+    {
+      "item": "ae2:matter_ball",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "wurmloch:exotic_matter",
+    "count": 1
+  },
+  "energy": 30000000,
+  "time": 600,
+  "tier": 4
+}

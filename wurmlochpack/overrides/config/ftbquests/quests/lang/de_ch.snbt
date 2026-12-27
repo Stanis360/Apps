@@ -1,0 +1,572 @@
+{
+	"chapter.0F4995A5B159A8E1.chapter_subtitle": [
+		"Stufe 1: Alles beginnt mit einem Griff ins Nichts"
+	]
+	"chapter.0F4995A5B159A8E1.title": "Das winzige Loch"
+	"chapter.12ABE18BAB9E93DF.chapter_subtitle": [
+		"Stufe 4 und 5: Deine Fabrik läuft allein"
+	]
+	"chapter.12ABE18BAB9E93DF.title": "Riesige Löcher"
+	"chapter.220EBA777684E207.chapter_subtitle": [
+		"Stufe 2: Mekanism kommt dazu"
+	]
+	"chapter.220EBA777684E207.title": "Stahl und Chemie"
+	"chapter.4979C0E67BB15083.chapter_subtitle": [
+		"Stufe 3: AE2 übernimmt"
+	]
+	"chapter.4979C0E67BB15083.title": "Das digitale Lager"
+	"chapter.4C19CC40CFBA28D1.chapter_subtitle": [
+		"Stufe 6: Acht Segmente und ein letzter großer Stromstoß"
+	]
+	"chapter.4C19CC40CFBA28D1.title": "Das Ewige Wurmloch"
+	"chapter.4D66BA4E019976BB.chapter_subtitle": [
+		"Turbine, Sonnenfenster und Kollaps-Generator"
+	]
+	"chapter.4D66BA4E019976BB.title": "Drei Stromwege"
+	"chapter.5A40351BA3F8B8E5.chapter_subtitle": [
+		"Bagger, Endlosfall und Tauschtor: nimm einen oder alle"
+	]
+	"chapter.5A40351BA3F8B8E5.title": "Drei Rohstoffwege"
+	"chapter.5AEA0677E6F4F911.chapter_subtitle": [
+		"Alles, was das Leben auf der Insel schöner macht"
+	]
+	"chapter.5AEA0677E6F4F911.title": "Zuhause"
+	"chapter.7C98A2C1E6749BCF.chapter_subtitle": [
+		"Acht Helfer, die dir die Arbeit abnehmen"
+	]
+	"chapter.7C98A2C1E6749BCF.title": "Kleine Löcher"
+	"chapter_group.14BAD64ADAE715D9.title": "Freiwillig"
+	"chapter_group.2FFE71BC63798E2F.title": "Wege und Maschinen"
+	"chapter_group.519CD3AEB7C09B17.title": "Der Weg zum Ewigen Wurmloch"
+	"file.0000000000000001.title": "Wurmlochpack"
+	"quest.00B5CA9F0AB3BF29.quest_desc": [
+		"Springe zwischen deinen Inseln hin und her."
+	]
+	"quest.00B5CA9F0AB3BF29.title": "Wegsteine"
+	"quest.043F52B96247B803.quest_desc": [
+		"Bis hinauf zu Öfen aus Krümmungschips und Exotischer Materie."
+	]
+	"quest.043F52B96247B803.title": "Schnellere Öfen"
+	"quest.058580FA1D602923.quest_desc": [
+		"Alles hat hier einen Wert, auch Kram. Leg es links hinein, wähl rechts eine Ware."
+		"Holz, Ernte und Beute von Monstern bringen am meisten. Mit Gartenloch und Beuteloch daneben läuft es allein."
+	]
+	"quest.058580FA1D602923.title": "Tauschtor"
+	"quest.05F7EE0BB26C07DF.quest_desc": [
+		"Ein Terminal für die Hosentasche. Lager, Bauen und Muster von überall auf der Insel."
+	]
+	"quest.05F7EE0BB26C07DF.title": "Drahtlos bauen"
+	"quest.06D5C32478FD2C27.quest_desc": [
+		"Nichts hier ist Pflicht. Such dir aus, was dir gefällt."
+		""
+		"&6Vorher nötig:&r „Holz und Werkbank“ (Das winzige Loch)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.06D5C32478FD2C27.title": "Mach es dir schön"
+	"quest.0F83693569A750F5.quest_desc": [
+		"Strom ohne Kabel. Ein Stecker an den Generator, ein Punkt an jede Maschine. Flux-Staub stellst du aus Redstone und Obsidian her."
+	]
+	"quest.0F83693569A750F5.title": "Flux-Netz"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"Meteoriten gibt es hier nicht. Dafür kannst du die Pressen aus Himmelsstein und Eisen einfach herstellen."
+	]
+	"quest.0FE77A12AE184AF1.title": "Die vier Pressen"
+	"quest.100D39FD2FE57425.quest_desc": [
+		"Beides kommt mit der Linse für die &dKristallwelt&r aus dem Bagger."
+		""
+		"&6Vorher nötig:&r „Linse: Kristallwelt“ (Stahl und Chemie)."
+	]
+	"quest.100D39FD2FE57425.title": "Certusquarz"
+	"quest.112EEE1A45DB5715.quest_desc": [
+		"Ohne Controller gehen nur acht Geräte. Mit ihm hat dein Netz Platz zum Wachsen."
+	]
+	"quest.112EEE1A45DB5715.title": "Controller"
+	"quest.13CEFA47CC271E75.quest_desc": [
+		"Ab jetzt lohnt es sich, Ringe auf Vorrat zu pressen. Die Raumpresse ist wieder zuerst dran."
+	]
+	"quest.13CEFA47CC271E75.title": "Ring für Stufe 3"
+	"quest.13EDE12BEA5DFB4F.quest_desc": [
+		"Klick das Winzige Wurmloch mit leerer Hand &bschleichend&r mit rechts an. Bei jedem Griff bekommst du ein Item."
+		"Das geht viermal pro Sekunde. Von selbst arbeitet das Loch auch, nur langsamer. Normaler Rechtsklick öffnet das Menü."
+	]
+	"quest.13EDE12BEA5DFB4F.title": "Greif hinein"
+	"quest.16E715DA92752793.quest_desc": [
+		"Gut für Dinge, von denen du sehr viel hast. AE2 kann den Controller direkt lesen."
+	]
+	"quest.16E715DA92752793.title": "Schubladen"
+	"quest.179E2A6FA616FA03.quest_desc": [
+		"Mekanism ist hungrig. Gib deinem Generator auch einen Ring oder stell einen zweiten auf. Das Kapitel &eDrei Stromwege&r zeigt dir die Auswahl."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Generator läuft auf Stufe 2&r."
+	]
+	"quest.179E2A6FA616FA03.title": "Mehr Strom"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"Wirf je einen geladenen Certus, Redstone und Quarz zusammen ins Wasser. Kurz warten, einsammeln."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluixkristalle"
+	"quest.194CBCFE27D53B8B.quest_desc": [
+		"Laser IO schickt Items, Flüssigkeiten und Strom als Strahl."
+	]
+	"quest.194CBCFE27D53B8B.title": "Laser statt Rohre"
+	"quest.1950ECA838145C6D.quest_desc": [
+		"Stell sie bis zu sechs Blöcke um das Fenster herum auf. Pro Stufe zählen zwei Spiegel, das Menü zeigt dir, wie viele noch fehlen."
+	]
+	"quest.1950ECA838145C6D.title": "Sonnenspiegel"
+	"quest.1B4D1E96AB5231DD.quest_desc": [
+		"Baut den Block vor sich ab."
+	]
+	"quest.1B4D1E96AB5231DD.title": "Greifloch"
+	"quest.1B553F3CE8CEBABB.quest_desc": [
+		"Der größte Flux-Speicher und die besten Induktionszellen."
+	]
+	"quest.1B553F3CE8CEBABB.title": "Segment: Strom"
+	"quest.1CAA3627032A9557.quest_desc": [
+		"Fünf Bagger mit fünf Linsen, und dein Lager füllt sich mit allem."
+	]
+	"quest.1CAA3627032A9557.title": "Alle fünf Linsen"
+	"quest.1D8768523113EFDB.quest_desc": [
+		"Ein Bruchstein fällt oben aus einem Loch und unten in das andere, immer im Kreis. Jede Runde macht ihn wertvoller."
+		"Im Menü stellst du ein, nach welcher Runde er herausdarf: Runde 1 ist Kohle, Runde 3 Eisen, Runde 17 Netheritschrott."
+	]
+	"quest.1D8768523113EFDB.title": "Endlosfall"
+	"quest.1EC2FFFC8D448C6B.quest_desc": [
+		"Es schaut direkt auf eine Sonne auf der anderen Seite. Glowstone bekommst du am Tauschtor oder mit der Nether-Linse."
+	]
+	"quest.1EC2FFFC8D448C6B.title": "Sonnenfenster"
+	"quest.1F03D18CADAF312B.quest_desc": [
+		"Größere Musteranbieter, größere Laufwerke. Alles, was in AE2 zu klein war."
+	]
+	"quest.1F03D18CADAF312B.title": "Extended AE"
+	"quest.1FB50CF93743718B.quest_desc": [
+		"Öffne das Menü des Winzigen Wurmlochs. Rechts wählst du, woher die Items kommen:"
+		"&7Stein:&r Bruchstein, Kies, Sand, Erde, Ton"
+		"&6Erz:&r Kohle, Kupfer, Eisen, Gold und Raumscherben"
+		"&aLeben:&r Setzlinge, Samen, Faden, Knochen"
+		"&cFeuer und Eis:&r Magma, Schnee, Eis, Obsidian"
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin anderes Fach gewählt&r."
+	]
+	"quest.1FB50CF93743718B.title": "Vier Fächer"
+	"quest.201510882850C96B.quest_desc": [
+		"Wasser oder Lava ohne Ende, direkt in Tanks und Rohre."
+	]
+	"quest.201510882850C96B.title": "Quellloch"
+	"quest.20EC9B35FC36D89B.quest_desc": [
+		"Rechtsklick auf ein Tier oder Monster, und es steckt in der Kugel."
+	]
+	"quest.20EC9B35FC36D89B.title": "Echokugel"
+	"quest.21D50D6C9A21FDCD.quest_desc": [
+		"Lassen sich aufrüsten, ohne sie auszuräumen."
+	]
+	"quest.21D50D6C9A21FDCD.title": "Bessere Kisten"
+	"quest.2201C3FE459883D3.quest_desc": [
+		"Gutes Essen hält länger satt als Brot."
+	]
+	"quest.2201C3FE459883D3.title": "Kochen"
+	"quest.226CA36A11303733.quest_desc": [
+		"Ein Akku für die Zeit, in der gerade kein Strom kommt."
+	]
+	"quest.226CA36A11303733.title": "Energiewürfel"
+	"quest.227E1F0CCE6431CD.quest_desc": [
+		"Antimaterie ohne Reaktor: Polonium und Plutonium kommen aus der Raumpresse, Antimaterie auch."
+	]
+	"quest.227E1F0CCE6431CD.title": "Segment: Chemie"
+	"quest.23C4EB80C6FD7793.quest_desc": [
+		"Alles, was Orte verbindet: Verbindungslöcher, Teleporterkerne, Laserknoten, Warpstein und Quantenringe."
+	]
+	"quest.23C4EB80C6FD7793.title": "Segment: Verbindung"
+	"quest.28EE89D3B2122F25.quest_desc": [
+		"&dRaumscherben&r sind Splitter aus dem Rand eines Wurmlochs. Du brauchst sie für jede Maschine in diesem Pack."
+		"Sie kommen aus dem Fach &6Erz&r. Wenn sie knapp werden, bau ein zweites Loch."
+	]
+	"quest.28EE89D3B2122F25.title": "Raumscherben"
+	"quest.2980B96F978B81DF.quest_desc": [
+		"Controller, Singularitäten und das Beste aus Advanced AE, Extended AE und MEGA Cells."
+	]
+	"quest.2980B96F978B81DF.title": "Segment: Netz"
+	"quest.29E8C22A7A5E06FB.quest_desc": [
+		"Der beste Schaltkreis von Mekanism."
+	]
+	"quest.29E8C22A7A5E06FB.title": "Ultimativer Schaltkreis"
+	"quest.2A8C4C1AFB8E748F.quest_desc": [
+		"Certusquarz, Himmelsstein, Quarz und Amethyst. Damit öffnet sich im nächsten Kapitel &bAE2&r."
+		"Du kannst mit AE2 sofort anfangen, du musst nicht auf Stufe 3 warten."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 2“ (Das winzige Loch)."
+	]
+	"quest.2A8C4C1AFB8E748F.title": "Linse: Kristallwelt"
+	"quest.2BD98E79F0F4A63B.quest_desc": [
+		"Rohre, die sich in Wänden verstecken. Auf der Insel siehst du davon fast nichts."
+	]
+	"quest.2BD98E79F0F4A63B.title": "Schleichrohre"
+	"quest.2EB5EE9873FFFBDD.quest_desc": [
+		"Der Prozessor von Extended AE. Seine Kristalle wachsen aus Entro-Samen, JEI zeigt den Weg."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+	]
+	"quest.2EB5EE9873FFFBDD.title": "Nebenläufiger Prozessor"
+	"quest.2FA58D7DA278C6F5.quest_desc": [
+		"Ab Stufe 4 fällt Bruchstein so lange, bis er zum Diamanten wird."
+	]
+	"quest.2FA58D7DA278C6F5.title": "Fünfzehn Runden"
+	"quest.30FEC6BB81A098C9.quest_desc": [
+		"Das Ewige Wurmloch braucht irgendwann sehr viel auf einmal. Ein großer Speicher hilft."
+	]
+	"quest.30FEC6BB81A098C9.title": "Großer Speicher"
+	"quest.316074431EC8A07D.quest_desc": [
+		"Der engste Teil eines Wurmlochs. Mit vier davon wächst eine Maschine auf Stufe 2."
+	]
+	"quest.316074431EC8A07D.title": "Schlund"
+	"quest.3220DD71D9BEDBE3.quest_desc": [
+		"Das &6Tauschtor&r auf Stufe 5 gibt dir einen für 40.000 Punkte. Leg hinein, wovon du zu viel hast."
+		"Du musst keinen Wither besiegen, darfst aber."
+	]
+	"quest.3220DD71D9BEDBE3.title": "Netherstern"
+	"quest.3311630FF45A76B5.quest_desc": [
+		"Aus einem Rohmetall werden mit der Anreicherungskammer mehr Barren als im Ofen. Später gehen Drei-, Vier- und Fünffach-Ketten."
+	]
+	"quest.3311630FF45A76B5.title": "Mehr aus jedem Erz"
+	"quest.3560ADC934B326B5.quest_desc": [
+		"Eine Raumscherbe in der Mitte, acht Mal Futter außen herum: Weizen ruft eine Kuh, Samen ein Huhn, eine Karotte ein Schwein. JEI zeigt alle zehn."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Tier aus Futter und Raumscherbe gerufen&r."
+	]
+	"quest.3560ADC934B326B5.title": "Tiere rufen"
+	"quest.356CC8925ED2D4F3.quest_desc": [
+		"Mit jeder Stufe geht eine Tiefe weiter auf. Tiefer heißt: mehr Seltenes, weniger Bruchstein, mehr Strom."
+		""
+		"&6Vorher nötig:&r „Wurmloch-Bagger“ (Das winzige Loch)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Bagger läuft in Tiefe 2&r."
+	]
+	"quest.356CC8925ED2D4F3.title": "Bagger auf Stufe 2"
+	"quest.3743AEB2D5AB8F57.quest_desc": [
+		"Laufwerk, Energieannahme und Terminal nebeneinander, Speicherzelle ins Laufwerk, Strom dran. Fertig."
+		"Ab jetzt liegt alles an einem Ort, und du baust direkt aus dem Terminal."
+	]
+	"quest.3743AEB2D5AB8F57.title": "Dein erstes ME-Netz"
+	"quest.3814D28D302343E3.quest_desc": [
+		"Er reichert Metalle an. Mit Redstone wird Eisen zu angereicherter Legierung, mit Kohle zu Stahl."
+	]
+	"quest.3814D28D302343E3.title": "Metallurgischer Infusor"
+	"quest.3867A6EAAEB6842B.quest_desc": [
+		"Sie presst Teile so eng zusammen, dass sich der Raum verbiegt. Hier entstehen alle wichtigen Bauteile."
+		"&6Tipp:&r Drück im Menü in JEI auf das Pluszeichen, dann legt JEI die Zutaten für dich hinein. Strom fehlt noch, der kommt gleich."
+	]
+	"quest.3867A6EAAEB6842B.title": "Raumpresse"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"Eisen und Kohle in den Infusor, das Ergebnis noch einmal mit Kohle, dann den Staub schmelzen."
+	]
+	"quest.38B03FFC94829FC3.title": "Stahl"
+	"quest.3996F21DFCFE4881.quest_desc": [
+		"Er füttert ein kleines Loch mit Blöcken, bis es zusammenbricht. Bruchstein reicht. Drei Größen: größer heißt mehr Strom, aber auch mehr Blöcke."
+	]
+	"quest.3996F21DFCFE4881.title": "Kollaps-Generator"
+	"quest.3A28E0FD0B014BE1.quest_desc": [
+		"Wenn 256k nicht mehr reichen, geht es hier mit Millionen weiter."
+	]
+	"quest.3A28E0FD0B014BE1.title": "MEGA Cells"
+	"quest.3ACC42B969A312B5.quest_desc": [
+		"Drei Prozessoren, die du von nun an ständig brauchst. Stell am besten gleich mehrere Gravierer auf."
+	]
+	"quest.3ACC42B969A312B5.title": "Gravierer und Prozessoren"
+	"quest.416407D2F2496EE1.quest_desc": [
+		"Große Stapel-Aufwertungen, Netherit-Aufwertungen und viele 256k-Komponenten."
+	]
+	"quest.416407D2F2496EE1.title": "Segment: Lager"
+	"quest.423DCA364BBC21C3.quest_desc": [
+		"Klick eine Maschine mit dem Ring an, und sie steigt eine Stufe auf. Sie wird schneller, ihr Wurmloch größer, und im Menü gehen neue Dinge auf."
+		"Jede Maschine braucht ihren eigenen Ring. &6Fang mit der Raumpresse an&r, denn nur sie öffnet das nächste Kapitel."
+	]
+	"quest.423DCA364BBC21C3.title": "Ring für Stufe 2"
+	"quest.434D7799B48208B5.quest_desc": [
+		"Ein Bagger auf Stufe 5 bringt 64 Funde pro Sekunde. Schau vorher, ob dein Lager das aushält."
+	]
+	"quest.434D7799B48208B5.title": "Ring für Stufe 5"
+	"quest.4566233ADA7E8247.quest_desc": [
+		"Ein kleiner Würfel mit einem großen Zimmer darin. Fünf Größen, gut für laute Fabriken."
+	]
+	"quest.4566233ADA7E8247.title": "Raum im Raum"
+	"quest.469D1BE5147A817B.quest_desc": [
+		"Macht aus Barren wieder Staub, aus Bruchstein Kies und aus Kies Sand."
+	]
+	"quest.469D1BE5147A817B.title": "Zerkleinerer"
+	"quest.47326ECCBA28D483.quest_desc": [
+		"Passt auf den Rücken und wächst mit."
+	]
+	"quest.47326ECCBA28D483.title": "Rucksack"
+	"quest.481994253C2145CF.quest_desc": [
+		"Ein Punkt ohne Größe, durch den trotzdem alles passt. Davon brauchst du bis zum Ende rund sechzig."
+	]
+	"quest.481994253C2145CF.title": "Nullpunkt"
+	"quest.48D7C68DC63F1961.quest_desc": [
+		"Angereicherte Legierung und Diamantstaub in den Infusor."
+		""
+		"&6Vorher nötig:&r „Stabilisator“ (Stahl und Chemie)."
+	]
+	"quest.48D7C68DC63F1961.title": "Verstärkte Legierung"
+	"quest.4955E2C649EEFE8B.quest_desc": [
+		"AE2 rechnet aus, wie stark sich der Raum biegen darf. Die Raumpresse muss auf &6Stufe 3&r sein."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 3“ (Stahl und Chemie)."
+	]
+	"quest.4955E2C649EEFE8B.title": "Krümmungschip"
+	"quest.4A7BB8D1BA7EC5DB.quest_desc": [
+		"Zwei Löcher bringen doppelt so viel, und jedes kann ein anderes Fach bedienen."
+		"Stell eine Kiste direkt daneben: Alle Wurmloch-Maschinen legen ihre Beute in Kisten und Rohre, wenn &bAuswurf&r an ist."
+	]
+	"quest.4A7BB8D1BA7EC5DB.title": "Noch ein Loch"
+	"quest.4BE2F3E4D08D89A3.quest_desc": [
+		"Sie hat weniger als nichts Gewicht. Genau das hält große Wurmlöcher offen."
+		"Jetzt greifen Mekanism, AE2 und Wurmlöcher ineinander. Wenn noch etwas von Hand läuft: Jetzt automatisieren!"
+	]
+	"quest.4BE2F3E4D08D89A3.title": "Exotische Materie"
+	"quest.4E0D8473B2CD926D.quest_desc": [
+		"Enderperlen, Obsidian, Drachenatem und Shulkerschalen."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+	]
+	"quest.4E0D8473B2CD926D.title": "Linse: Ende"
+	"quest.50BE8896554E2957.quest_desc": [
+		"Das Jetpack von Mekanism läuft mit Wasserstoff. Eine Elytra holt dir später das Ewige Wurmloch."
+	]
+	"quest.50BE8896554E2957.title": "Fliegen"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"Deine Insel ist klein, aber auf ihr steht ein &bWinziges Wurmloch&r. Daraus kommt alles, was du am Anfang brauchst."
+		"Dein Ziel: Baue Wurmlöcher, die immer größer werden, bis du das &dEwige Wurmloch&r öffnest. Es holt dir jedes Item, das du willst."
+		"&6Tipp:&r Quests in diesem Kapitel führen dich Schritt für Schritt. Mit JEI siehst du zu jedem Item das Rezept."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.516A4FC831844AC5.title": "Willkommen"
+	"quest.531B250286377E11.quest_desc": [
+		"Ab Stufe 3 verkauft das Tor Diamanten für 500 Punkte."
+	]
+	"quest.531B250286377E11.title": "Gutes Geschäft"
+	"quest.555BFE8DDE2BA66F.quest_desc": [
+		"&bWurmloch-Bagger:&r Bringt viel und bunt gemischt. Braucht Linsen und Strom."
+		"&dEndlosfall:&r Du bestimmst genau ein Erz. Braucht Bruchstein und Strom, seltene Dinge dauern länger."
+		"&6Tauschtor:&r Überschuss gegen Wunschware. Braucht keinen Strom, aber Nachschub."
+		"Alle drei gehen bis Stufe 6. Du kannst jederzeit wechseln oder mischen."
+		""
+		"&6Vorher nötig:&r „Krummlegierung“ (Das winzige Loch)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.555BFE8DDE2BA66F.title": "Welcher Weg passt zu dir?"
+	"quest.5590B6D707F876A7.quest_desc": [
+		"Das Ewige Wurmloch besteht aus einem Tor und &dacht Segmenten&r. Jedes Segment kommt aus einem anderen Teil deiner Fabrik."
+		"Danach braucht es &c2 Billionen FE&r. Mit einem einzigen Generator auf Stufe 6 sind das gut neun Stunden, also bau mehrere."
+		"Die Reihenfolge ist egal. Such dir das aus, was du schon am besten kannst."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 6“ (Riesige Löcher)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.5590B6D707F876A7.title": "Der große Plan"
+	"quest.55F30B6CC902ECFD.quest_desc": [
+		"Acht Bruchsteine ergeben einen Ofen. Kohle findest du im Fach &6Erz&r, Holzkohle geht auch."
+	]
+	"quest.55F30B6CC902ECFD.title": "Ofen"
+	"quest.565F70607BCED911.quest_desc": [
+		"Der letzte und größte Ring. Über deiner Insel hängt jetzt ein Loch von acht Blöcken Breite."
+	]
+	"quest.565F70607BCED911.title": "Ring für Stufe 6"
+	"quest.5799AE251866FB07.quest_desc": [
+		"Er braucht Exotische Materie."
+	]
+	"quest.5799AE251866FB07.title": "Der schnellste Ofen"
+	"quest.58A410A689A71F85.quest_desc": [
+		"&6Gefälle-Turbine:&r Gleichmäßig. Braucht Heißes und Kaltes."
+		"&eSonnenfenster:&r Braucht nichts, muss aber fünf Minuten warm werden und will Spiegel um sich haben."
+		"&5Kollaps-Generator:&r Frisst Blöcke und gibt den Strom in Stößen ab. Am stärksten, wenn du ihn gut fütterst."
+		"Auf jeder Stufe liefern alle drei ähnlich viel. Es zählt, was zu deiner Fabrik passt."
+		""
+		"&6Vorher nötig:&r „Krummlegierung“ (Das winzige Loch)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.58A410A689A71F85.title": "Woher kommt dein Strom?"
+	"quest.59F445258981B6B7.quest_desc": [
+		"Vier Ringe der Stufe 6 und jede Sorte Rahmen. Stell es dorthin, wo über und um das Tor herum viel Platz ist."
+	]
+	"quest.59F445258981B6B7.title": "Das Tor"
+	"quest.5A5E9654B62DEB0D.quest_desc": [
+		"Eisen mit Redstone ergibt die Legierung, Osmium mit Redstone den einfachen Schaltkreis."
+	]
+	"quest.5A5E9654B62DEB0D.title": "Angereicherte Legierung"
+	"quest.5AB52509FF1567BD.quest_desc": [
+		"Alle acht Segmente hinein, Strom anschließen und zusehen."
+		"Danach suchst du im Menü ein Item aus, und das Wurmloch holt es dir, so oft du willst. &dDu hast es geschafft!&r"
+	]
+	"quest.5AB52509FF1567BD.title": "Es ist offen"
+	"quest.5C143FF95CCA8561.quest_desc": [
+		"Kunststoff aus Pflanzen: Biobrennstoff mit Wasser und Wasserstoff wird in der Druckreaktionskammer zu Substrat, mit Ethen und Sauerstoff zu HDPE."
+		"Pflanzen liefert das &aGartenloch&r ohne Ende."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+	]
+	"quest.5C143FF95CCA8561.title": "HDPE-Platten"
+	"quest.5C2AC75E946B72A1.quest_desc": [
+		"Zwei Stück, die zusammengehören: Was du in das eine leitest, kommt aus dem anderen, egal wie weit weg."
+		"Items, Flüssigkeiten und Strom gleichzeitig."
+	]
+	"quest.5C2AC75E946B72A1.title": "Verbindungsloch"
+	"quest.5D2D4D2EC9F10559.quest_desc": [
+		"Er greift von allein durch das Loch in eine andere Welt. Die &bLinse&r bestimmt in welche, die &bTiefe&r wie selten die Funde sind."
+		"Das ist einer von drei Rohstoffwegen. Mehr dazu steht im Kapitel &eDrei Rohstoffwege&r."
+	]
+	"quest.5D2D4D2EC9F10559.title": "Wurmloch-Bagger"
+	"quest.5D313E76907B12E3.quest_desc": [
+		"Stell das Loch auf &6Erz&r und schmilz, was herauskommt. Jedes vierte Item ist Kupfer, jedes vierte Eisen."
+	]
+	"quest.5D313E76907B12E3.title": "Kupfer und Eisen"
+	"quest.5D95BF57DEC33685.quest_desc": [
+		"Er hält ein Wurmloch offen, das sonst sofort zuschnappt. Dafür muss die Raumpresse auf &6Stufe 2&r sein."
+	]
+	"quest.5D95BF57DEC33685.title": "Stabilisator"
+	"quest.5FB399933558DD33.quest_desc": [
+		"Dafür muss er auf Stufe 3 sein und braucht 72 Blöcke alle 20 Sekunden."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Generator läuft auf Größe 3&r."
+	]
+	"quest.5FB399933558DD33.title": "Großer Kollaps"
+	"quest.5FC1F24FFAED390F.quest_desc": [
+		"Der Steingenerator füttert den Endlosfall. Ein Winziges Wurmloch mit dem Fach Stein tut es am Anfang auch."
+	]
+	"quest.5FC1F24FFAED390F.title": "Bruchstein ohne Ende"
+	"quest.61571FCB16B278EB.quest_desc": [
+		"Hier hinein kommt ein Winziges Wurmloch. So hat alles angefangen."
+	]
+	"quest.61571FCB16B278EB.title": "Segment: Ursprung"
+	"quest.61D508F59837F84B.quest_desc": [
+		"Der Materiekondensator presst alles, was du zu viel hast, zu Materiebällen. Leg eine Speicherkomponente hinein und schick Bruchstein durch."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+	]
+	"quest.61D508F59837F84B.title": "Materiebälle"
+	"quest.64979D3B1DADFEFB.quest_desc": [
+		"Schreib ein Rezept auf ein Muster, steck es in den Musteranbieter, und dein Lager baut auf Knopfdruck."
+		"&6Tipp:&r Ein Musteranbieter direkt an der &bRaumpresse&r presst dir alle Wurmloch-Teile automatisch. Die Presse gibt die fertigen Teile über den Auswurf zurück."
+	]
+	"quest.64979D3B1DADFEFB.title": "Es baut sich selbst"
+	"quest.66AEB3E0C4899025.quest_desc": [
+		"Verstärkte Legierung und Staub aus veredeltem Obsidian."
+		""
+		"&6Vorher nötig:&r „Verstärkte Legierung“ (Das digitale Lager), „Ring für Stufe 4“ (Das digitale Lager)."
+	]
+	"quest.66AEB3E0C4899025.title": "Atomare Legierung"
+	"quest.6736738E36D36233.quest_desc": [
+		"Kupfer, Eisen und eine Raumscherbe in die Raumpresse. Das Metall ist danach überall gleichzeitig ein bisschen verbogen."
+	]
+	"quest.6736738E36D36233.title": "Krummlegierung"
+	"quest.68CA499D83E189F9.quest_desc": [
+		"Antiken Schrott bringt der Bagger mit der Nether-Linse in Tiefe 3 und 4. Der Endlosfall macht ihn in der 17. Runde aus Bruchstein."
+		""
+		"&6Vorher nötig:&r „Linse: Nether“ (Das digitale Lager), „Ring für Stufe 4“ (Das digitale Lager)."
+	]
+	"quest.68CA499D83E189F9.title": "Netherit"
+	"quest.6C49EADE3AAD1E37.quest_desc": [
+		"Baut ganze Wände auf einen Klick."
+	]
+	"quest.6C49EADE3AAD1E37.title": "Schneller bauen"
+	"quest.6CE00720DABAC2FF.quest_desc": [
+		"Mit dem Quellloch bekommst du Wasser und Lava ohne Ende, hier lagerst du sie."
+	]
+	"quest.6CE00720DABAC2FF.title": "Flüssigkeiten lagern"
+	"quest.701DBB0DA7D5FBFD.quest_desc": [
+		"Gefüllte Echokugel hinein, Beute und Erfahrungsflaschen heraus. Auf der Insel steht kein einziges Monster, deshalb ruckelt nichts."
+	]
+	"quest.701DBB0DA7D5FBFD.title": "Beuteloch"
+	"quest.7227A0DC99D10ADD.quest_desc": [
+		"Aus Rahmen baust du alle Maschinen: Messing aus Kupfer, dunkel aus Bruchstein, hell aus Stein."
+		"Die Rahmen sehen auch als Bausteine gut aus."
+	]
+	"quest.7227A0DC99D10ADD.title": "Rahmen"
+	"quest.727D473EBCB5889F.quest_desc": [
+		"Auf Stufe 4 verarbeiten deine Maschinen ganze Haufen auf einmal. Lagerplatz ist jetzt wichtiger als Tempo."
+	]
+	"quest.727D473EBCB5889F.title": "Ring für Stufe 4"
+	"quest.737B64D71864BE8F.quest_desc": [
+		"Lohenrute links, blaues Eis rechts: Das ist der größte Unterschied, den die Turbine kennt. Sie liefert damit doppelt so viel wie auf der Anzeige als Grundwert steht."
+	]
+	"quest.737B64D71864BE8F.title": "Heißer, kälter"
+	"quest.73DFD4D50DF2938B.quest_desc": [
+		"Mekanism baut fast alles auf Osmium auf. Lass den Bagger ruhig eine Weile laufen."
+	]
+	"quest.73DFD4D50DF2938B.title": "Osmium und Zinn"
+	"quest.73F95564F7E82033.quest_desc": [
+		"Es lädt Certusquarz auf. Aus geladenem Certus, Redstone und Quarz wird im Wasser Fluix."
+	]
+	"quest.73F95564F7E82033.title": "Ladegerät"
+	"quest.73FD407BD6282679.quest_desc": [
+		"Verzauberte Goldäpfel, Honig, Schleim, goldene Karotten und Erfahrung. Gartenloch und Beuteloch liefern."
+	]
+	"quest.73FD407BD6282679.title": "Segment: Leben"
+	"quest.755D4F2051EBDE3D.quest_desc": [
+		"Leg einen Setzling, Samen oder eine Blume hinein. Hinter dem Loch wächst ein ganzes Feld davon, der Setzling bleibt dir."
+	]
+	"quest.755D4F2051EBDE3D.title": "Gartenloch"
+	"quest.756A4113B057A95B.quest_desc": [
+		"Quarz, Glowstone, Lohenruten und in großer Tiefe antiker Schrott. Ganz ohne Reise."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 3“ (Stahl und Chemie)."
+	]
+	"quest.756A4113B057A95B.title": "Linse: Nether"
+	"quest.766BF8BCC160BC5B.quest_desc": [
+		"Diese Maschinen machen alles, was sonst Hände bräuchte. Alle steigen mit den gleichen Ringen auf wie die großen."
+		"&6Tipp:&r Im Menü zeigt die Zeile oben immer, was gerade fehlt."
+		""
+		"&6Vorher nötig:&r „Krummlegierung“ (Das winzige Loch)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.766BF8BCC160BC5B.title": "Kleine Helfer"
+	"quest.7756C1D99CC89649.quest_desc": [
+		"Aus jedem Stein werden viele Muster."
+	]
+	"quest.7756C1D99CC89649.title": "Meißeln"
+	"quest.77B7BBE19F7B13E5.quest_desc": [
+		"Saugt alles ein, was auf dem Boden liegt."
+	]
+	"quest.77B7BBE19F7B13E5.title": "Saugloch"
+	"quest.7A368F50AA9AE8BB.quest_desc": [
+		"Der Baum auf deiner Insel reicht für den Anfang. Setzlinge fallen aus den Blättern, viele weitere Sorten stecken im Fach &aLeben&r."
+	]
+	"quest.7A368F50AA9AE8BB.title": "Holz und Werkbank"
+	"quest.7A48015B1C90B459.quest_desc": [
+		"Setz diese Linse in den Bagger. Sie bringt Osmium, Zinn, Blei, Flussspat, Uran und Schwefel, also alles für &bMekanism&r."
+		""
+		"&6Vorher nötig:&r „Ring für Stufe 2“ (Das winzige Loch)."
+	]
+	"quest.7A48015B1C90B459.title": "Linse: Industriewelt"
+	"quest.7B6BC1356FBB46D1.quest_desc": [
+		"Setzt Blöcke vor sich hin. Zusammen mit dem Greifloch ist das ein Kreislauf."
+	]
+	"quest.7B6BC1356FBB46D1.title": "Setzloch"
+	"quest.7BE7B9F314A06597.quest_desc": [
+		"Je acht Polonium- und Plutoniumpellets und etwas Exotische Materie in die Raumpresse."
+	]
+	"quest.7BE7B9F314A06597.title": "Antimaterie"
+	"quest.7C70355CBC240951.quest_desc": [
+		"Klick eine Mekanism-Maschine damit an, und sie arbeitet an drei Dingen gleichzeitig."
+	]
+	"quest.7C70355CBC240951.title": "Mehrere auf einmal"
+	"quest.7D4B7D51CB1D53BB.quest_desc": [
+		"Die &6Gefälle-Turbine&r hat eine heiße und eine kalte Seite. Je größer der Unterschied, desto mehr Strom."
+		"Links kommt Kohle oder Magma hinein, rechts Schnee oder Eis. Beides liefert das Fach &cFeuer und Eis&r."
+		"Stell sie direkt neben die Raumpresse oder verbinde beide mit einem Energierohr von Pipez."
+	]
+	"quest.7D4B7D51CB1D53BB.title": "Dein erster Strom"
+	"quest.7E8F05646D0F4891.quest_desc": [
+		"Diamant, Smaragd, Netherit und Osmium in ganzen Stapeln. Hier zeigen deine Rohstoffwege, was sie können."
+	]
+	"quest.7E8F05646D0F4891.title": "Segment: Erz"
+	"task.0897F40412003835.title": "Ein anderes Fach gewählt"
+	"task.09A7CCE53470E9BD.title": "Öffne das Ewige Wurmloch"
+	"task.10344D146EDE9C9B.title": "Verstanden"
+	"task.15EFA24FAD43A8AD.title": "Ein Generator läuft auf Stufe 2"
+	"task.17FF44E157DB90FF.title": "Verstanden"
+	"task.1CA623C2F2D18F6B.title": "Verstanden"
+	"task.2840608AAB94D20D.title": "Der Generator läuft auf Größe 3"
+	"task.42C7D6D5DB50F32D.title": "Ein Tier aus Futter und Raumscherbe gerufen"
+	"task.46000A1BA0E52B8D.title": "Verstanden"
+	"task.486752867A37C343.title": "Verstanden"
+	"task.48C7F58DDD579F95.title": "Verstanden"
+	"task.6F613E2C33ADC593.title": "Der Bagger läuft in Tiefe 2"
+}

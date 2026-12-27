@@ -1,0 +1,567 @@
+{
+	autofocus_id: "516A4FC831844AC5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k1_winziges_loch"
+	group: "519CD3AEB7C09B17"
+	icon: {
+		id: "wurmloch:tiny_hole"
+	}
+	id: "0F4995A5B159A8E1"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "516A4FC831844AC5"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "10344D146EDE9C9B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3E118F9B8C6E65DD"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "59F83B8615A15DFD"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+				}
+			]
+			icon: {
+				id: "wurmloch:eternal_wormhole"
+			}
+		}
+		{
+			id: "13EDE12BEA5DFB4F"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "76B2E4D2E7C291FD"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "7A66E7282FA50AA1"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "2394DB85516CC77B"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"516A4FC831844AC5"
+			]
+		}
+		{
+			id: "1FB50CF93743718B"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "0897F40412003835"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "69324F4B1C75396F"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"13EDE12BEA5DFB4F"
+			]
+			icon: {
+				id: "minecraft:spyglass"
+			}
+		}
+		{
+			id: "7A368F50AA9AE8BB"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "7EFB98F05D3F3BF5"
+					item: {
+						count: 1
+						id: "minecraft:oak_log"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "46CDC7F303733B33"
+					item: {
+						count: 1
+						id: "minecraft:crafting_table"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "57FAC265A293975F"
+					type: "xp"
+					xp: 10
+				}
+				{
+					id: "4B926E5D28303E49"
+					item: {
+						count: 1
+						id: "minecraft:bone_meal"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"13EDE12BEA5DFB4F"
+			]
+		}
+		{
+			id: "55F30B6CC902ECFD"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "330B62541F08A6ED"
+					item: {
+						count: 1
+						id: "minecraft:furnace"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "461F4326D938315D"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"7A368F50AA9AE8BB"
+			]
+		}
+		{
+			id: "5D313E76907B12E3"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "1535C21350457CD1"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "170A4E36F427B325"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "769191938DAC2E9F"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "20FCE0D079391607"
+					item: {
+						count: 1
+						id: "minecraft:torch"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"1FB50CF93743718B"
+				"55F30B6CC902ECFD"
+			]
+		}
+		{
+			id: "28EE89D3B2122F25"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "24D46A88B3D9F06B"
+					item: {
+						count: 1
+						id: "wurmloch:shard"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "72CC3D666B1EC7D3"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "0DE5653F073F893B"
+					item: {
+						count: 1
+						id: "wurmloch:shard"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"1FB50CF93743718B"
+			]
+		}
+		{
+			id: "4A7BB8D1BA7EC5DB"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -1.5d
+			tasks: [
+				{
+					id: "26F66D8C7FFCA90F"
+					item: {
+						count: 1
+						id: "wurmloch:tiny_hole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0B60889D464076AF"
+					type: "xp"
+					xp: 20
+				}
+				{
+					id: "74AD3714777C26CF"
+					item: {
+						count: 1
+						id: "minecraft:chest"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"28EE89D3B2122F25"
+			]
+			optional: true
+		}
+		{
+			id: "7227A0DC99D10ADD"
+			shape: "square"
+			size: 1.25d
+			x: 12.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "32E20B6FA2CD5283"
+					item: {
+						count: 1
+						id: "wurmloch:frame_brass"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "3E4482357C2BE607"
+					item: {
+						count: 1
+						id: "wurmloch:frame_dark"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "7FA0DCAC5247F4C5"
+					item: {
+						count: 1
+						id: "wurmloch:frame_light"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "0555107A77EE5F21"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"5D313E76907B12E3"
+				"28EE89D3B2122F25"
+			]
+		}
+		{
+			id: "3867A6EAAEB6842B"
+			shape: "square"
+			size: 1.25d
+			x: 15.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "63940E81302A29AB"
+					item: {
+						count: 1
+						id: "wurmloch:space_press"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "35082D8E0EF6B667"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "533BEA526CB087FF"
+					item: {
+						count: 1
+						id: "wurmloch:shard"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"7227A0DC99D10ADD"
+			]
+		}
+		{
+			id: "7D4B7D51CB1D53BB"
+			shape: "square"
+			size: 1.25d
+			x: 15.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "6857B8CA3B538251"
+					item: {
+						count: 1
+						id: "wurmloch:gradient_turbine"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0DBF8967BBC7B121"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "4D4AF5CDFC4D7D67"
+					item: {
+						count: 1
+						id: "minecraft:magma_block"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "3C8F436DE36BEA51"
+					item: {
+						count: 1
+						id: "minecraft:snow_block"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"7227A0DC99D10ADD"
+			]
+		}
+		{
+			id: "6736738E36D36233"
+			shape: "square"
+			size: 1.25d
+			x: 17.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "52EBEBC97B1F4BEF"
+					item: {
+						count: 1
+						id: "wurmloch:warped_alloy"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "4D6C5B803DC15DCF"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"3867A6EAAEB6842B"
+				"7D4B7D51CB1D53BB"
+			]
+		}
+		{
+			id: "316074431EC8A07D"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "39D91877B9A0718F"
+					item: {
+						count: 1
+						id: "wurmloch:throat"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2D5E595151DF0F71"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"6736738E36D36233"
+			]
+		}
+		{
+			id: "5D2D4D2EC9F10559"
+			shape: "square"
+			size: 1.25d
+			x: 20.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "5F2977E5632481AB"
+					item: {
+						count: 1
+						id: "wurmloch:excavator"
+					}
+					type: "item"
+				}
+				{
+					id: "0E821FC028C7A16D"
+					item: {
+						count: 1
+						id: "wurmloch:lens_overworld"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7CFF585628A088C7"
+					type: "xp"
+					xp: 50
+				}
+				{
+					id: "615FEA14258DC635"
+					item: {
+						count: 1
+						id: "wurmloch:frame_brass"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"6736738E36D36233"
+			]
+		}
+		{
+			id: "423DCA364BBC21C3"
+			shape: "hexagon"
+			size: 2.0d
+			x: 22.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "587A7D6F69AE698F"
+					item: {
+						count: 1
+						id: "wurmloch:ring_2"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "12285FFB6AE6B87F"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "384EE9D797600BD7"
+					item: {
+						count: 1
+						id: "wurmloch:throat"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"316074431EC8A07D"
+			]
+		}
+	]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "ae2:controller",
+      "count": 32
+    },
+    {
+      "item": "ae2:singularity",
+      "count": 4
+    },
+    {
+      "item": "megacells:cell_component_16m",
+      "count": 4
+    },
+    {
+      "item": "advanced_ae:quantum_processor",
+      "count": 32
+    },
+    {
+      "item": "extendedae:assembler_matrix_crafter",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_network",
+    "count": 1
+  },
+  "energy": 2000000000,
+  "time": 1200,
+  "tier": 6
+}

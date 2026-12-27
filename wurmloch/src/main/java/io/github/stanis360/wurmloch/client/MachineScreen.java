@@ -137,7 +137,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         ItemStack ring = ModContent.ring(machine.tier() + 1).toStack();
         boolean ready = hasRing();
         Rect2i r = upgradeArea();
-        boolean hover = r.contains(mouseX, mouseY);
+        boolean hover = inside(r, mouseX, mouseY);
         box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), ready ? hover ? 0xFFA88420 : 0xFF8A6D14 : 0xFF38335A, ready ? BRASS : EDGE_LIGHT, ready ? BRASS : EDGE_DARK);
         g.renderItem(ring, r.getX() + 2, r.getY() + 1);
         Component text = Component.translatable(ready ? "gui.wurmloch.upgrade" : "gui.wurmloch.next", ring.getHoverName());
@@ -164,9 +164,15 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         Status status = menu.status();
         boolean good = status == Status.RUNNING || status == Status.DONE;
-        fit(g, statusText(status), 12, 22, imageWidth - 24, good ? GOOD : BAD);
         Component detail = machine.detail();
         Component flow = flowText();
+        var wrapped = font.split(statusText(status), imageWidth - 24);
+        if (wrapped.size() == 2 && detail.getString().isEmpty() && flow.getString().isEmpty()) {
+            g.drawString(font, wrapped.get(0), 12, 22, good ? GOOD : BAD, false);
+            g.drawString(font, wrapped.get(1), 12, 34, good ? GOOD : BAD, false);
+            return;
+        }
+        fit(g, statusText(status), 12, 22, imageWidth - 24, good ? GOOD : BAD);
         int flowWidth = font.width(flow);
         fit(g, detail, 12, 34, imageWidth - 30 - flowWidth, SOFT);
         g.drawString(font, flow, imageWidth - 12 - flowWidth, 34, SOFT, false);
@@ -198,7 +204,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         List<Component> lines = new ArrayList<>();
         List<Option> options = machine.options();
         for (int i = 0; i < options.size(); i++) {
-            if (optionArea(i).contains(x, y)) {
+            if (inside(optionArea(i), x, y)) {
                 Option option = options.get(i);
                 lines.add(option.name().copy().withStyle(ChatFormatting.WHITE));
                 lines.add(option.detail().copy().withStyle(ChatFormatting.GRAY));
@@ -207,10 +213,10 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 }
             }
         }
-        if (machine.kind.power != Kind.Power.NONE && energyArea().contains(x, y)) {
+        if (machine.kind.power != Kind.Power.NONE && inside(energyArea(), x, y)) {
             lines.add(Component.literal(Numbers.format(menu.energy()) + " / " + Numbers.format(machine.energyCapacity()) + " FE"));
         }
-        if (machine.kind.maxTier > machine.tier() && upgradeArea().contains(x, y)) {
+        if (machine.kind.maxTier > machine.tier() && inside(upgradeArea(), x, y)) {
             ItemStack ring = ModContent.ring(machine.tier() + 1).toStack();
             lines.addAll(getTooltipFromItem(minecraft, ring));
             lines.add(Component.translatable(hasRing() ? "gui.wurmloch.click" : "gui.wurmloch.missing").withStyle(ChatFormatting.GOLD));
@@ -220,7 +226,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
         }
         if (machine instanceof EternalWormhole hole) {
-            if (hole.isOpen() && wishArea().contains(x, y)) {
+            if (hole.isOpen() && inside(wishArea(), x, y)) {
                 lines.add(Component.translatable("gui.wurmloch.wish"));
             }
             for (int i = 0; i < ModContent.SEGMENTS.size() && !hole.isOpen(); i++) {
@@ -242,16 +248,16 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int x = (int) mouseX - leftPos;
         int y = (int) mouseY - topPos;
         for (int i = 0; i < machine.options().size(); i++) {
-            if (optionArea(i).contains(x, y)) {
+            if (inside(optionArea(i), x, y)) {
                 press(i);
                 return true;
             }
         }
-        if (machine.kind.maxTier > machine.tier() && upgradeArea().contains(x, y)) {
+        if (machine.kind.maxTier > machine.tier() && inside(upgradeArea(), x, y)) {
             press(MachineMenu.BUTTON_UPGRADE);
             return true;
         }
-        if (machine instanceof EternalWormhole hole && hole.isOpen() && wishArea().contains(x, y)) {
+        if (machine instanceof EternalWormhole hole && hole.isOpen() && inside(wishArea(), x, y)) {
             wish(button == 1 ? ItemStack.EMPTY : menu.getCarried());
             return true;
         }
@@ -301,6 +307,11 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     public Machine machine() {
         return machine;
+    }
+
+    /** Rect2i zählt die Kante rechts und unten mit, dann läge der Zeiger zwischen zwei Feldern auf beiden. */
+    private static boolean inside(Rect2i r, int x, int y) {
+        return x >= r.getX() && y >= r.getY() && x < r.getX() + r.getWidth() && y < r.getY() + r.getHeight();
     }
 
     private Rect2i optionArea(int index) {

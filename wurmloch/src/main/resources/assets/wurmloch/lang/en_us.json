@@ -116,7 +116,7 @@
   "status.wurmloch.need.place_hole": "No block to place or no room in front",
   "status.wurmloch.need.spring_hole": "Waiting",
   "status.wurmloch.need.link_hole": "No partner: same colour, other direction",
-  "status.wurmloch.need.eternal_wormhole": "Segments missing. The faded slots show which",
+  "status.wurmloch.need.eternal_wormhole": "Segments missing, see below",
   "status.wurmloch.need.eternal_wormhole.open": "Make a wish: put an item on the purple field",
   "gui.wurmloch.tier": "Tier %s/%s",
   "gui.wurmloch.max": "Highest tier reached",

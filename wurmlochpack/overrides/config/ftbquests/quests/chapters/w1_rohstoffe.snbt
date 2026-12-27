@@ -1,0 +1,289 @@
+{
+	autofocus_id: "555BFE8DDE2BA66F"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w1_rohstoffe"
+	group: "2FFE71BC63798E2F"
+	icon: {
+		id: "wurmloch:excavator"
+	}
+	id: "5A40351BA3F8B8E5"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			id: "555BFE8DDE2BA66F"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "46000A1BA0E52B8D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "76DD51C0E2A83A3B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6736738E36D36233"
+			]
+			icon: {
+				id: "minecraft:compass"
+			}
+		}
+		{
+			id: "356CC8925ED2D4F3"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6F613E2C33ADC593"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4BEBB04034F1ABF9"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+				"5D2D4D2EC9F10559"
+			]
+			icon: {
+				id: "wurmloch:excavator"
+			}
+			optional: true
+		}
+		{
+			id: "1CAA3627032A9557"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "26959D9EBB758025"
+					item: {
+						count: 1
+						id: "wurmloch:lens_overworld"
+					}
+					type: "item"
+				}
+				{
+					id: "13D480FBA13A39BD"
+					item: {
+						count: 1
+						id: "wurmloch:lens_industry"
+					}
+					type: "item"
+				}
+				{
+					id: "7AF2AE82FDEDF0B3"
+					item: {
+						count: 1
+						id: "wurmloch:lens_crystal"
+					}
+					type: "item"
+				}
+				{
+					id: "7E25AEF06EED10E5"
+					item: {
+						count: 1
+						id: "wurmloch:lens_nether"
+					}
+					type: "item"
+				}
+				{
+					id: "2D8F1557FCD892C9"
+					item: {
+						count: 1
+						id: "wurmloch:lens_end"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "31C9589595F5B3A5"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "32AC93C8B9E74357"
+					item: {
+						count: 1
+						id: "wurmloch:stabilizer"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"356CC8925ED2D4F3"
+			]
+			optional: true
+		}
+		{
+			id: "1D8768523113EFDB"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3E70B6F17423FCA3"
+					item: {
+						count: 1
+						id: "wurmloch:endless_fall"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "005DC83C814D59A1"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "48E8DD321F9F6135"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+			]
+			optional: true
+		}
+		{
+			id: "5FC1F24FFAED390F"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "216640B59E7814BD"
+					item: {
+						count: 1
+						id: "cobblegengalore:block_gen_stone"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1B1A57F3B7C57055"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"1D8768523113EFDB"
+			]
+			optional: true
+		}
+		{
+			id: "2FA58D7DA278C6F5"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "56AE6EEDC73C48C9"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "6BFC7899E2A6D257"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"1D8768523113EFDB"
+			]
+			optional: true
+		}
+		{
+			id: "058580FA1D602923"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 2.0d
+			tasks: [
+				{
+					id: "43E6923151DAACC9"
+					item: {
+						count: 1
+						id: "wurmloch:trade_gate"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1F63D8933D3D70C3"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"555BFE8DDE2BA66F"
+			]
+			optional: true
+		}
+		{
+			id: "531B250286377E11"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "762203E843AEE133"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "5F5E38070EDC4F0D"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"058580FA1D602923"
+			]
+			optional: true
+		}
+	]
+}

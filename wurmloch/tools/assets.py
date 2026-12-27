@@ -388,7 +388,8 @@ def rezepte():
     # Große Maschinen: gleicher Aufbau, in der Mitte steckt, was sie ausmacht.
     for name, kern in (("excavator", "iron_pickaxe"), ("endless_fall", "hopper"), ("trade_gate", "#c:chests/wooden"),
                        ("gradient_turbine", "bucket"), ("sun_window", "glowstone"), ("collapse_generator", "piston")):
-        werkbank(name, ["HLH", "MKM", "DLD"], {"H": h, "L": legierung, "M": m, "K": kern, "D": d})
+        # Die Turbine muss vor dem ersten Strom baubar sein, die Legierung kommt aber erst aus der Presse.
+        werkbank(name, ["HLH", "MKM", "DLD"], {"H": h, "L": "iron_ingot" if name == "gradient_turbine" else legierung, "M": m, "K": kern, "D": d})
     for name, kern in (("garden_hole", "composter"), ("prey_hole", "iron_sword"), ("suction_hole", "hopper"), ("break_hole", "iron_pickaxe"),
                        ("place_hole", "dispenser"), ("spring_hole", "cauldron"), ("link_hole", "ender_pearl")):
         werkbank(name, ["DLD", "RKR", "DMD"], {"D": d, "L": legierung, "R": "redstone", "K": kern, "M": m})

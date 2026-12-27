@@ -4,6 +4,8 @@ Sammlung kleiner eigener Apps. Jede liegt in ihrem eigenen Ordner und funktionie
 
 Apps hier:
 - **Tiefenkolonie** (`tiefenkolonie/`): eigenes Survivors-Spiel mit Fabrik-Twist, läuft im Browser.
+- **Wurmloch** (`wurmloch/`): Minecraft-Mod mit Maschinen, die durch Wurmlöcher greifen.
+- **Wurmlochpack** (`wurmlochpack/`): Skyblock-Modpack rund um diese Mod.
 
 Unter `.claude/skills/` liegen die Claude-Skills für dieses Repository.
 

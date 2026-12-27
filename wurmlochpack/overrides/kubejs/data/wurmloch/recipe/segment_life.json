@@ -1,0 +1,36 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "minecraft:enchanted_golden_apple",
+      "count": 8
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    },
+    {
+      "item": "minecraft:golden_carrot",
+      "count": 64
+    },
+    {
+      "item": "minecraft:honey_block",
+      "count": 32
+    },
+    {
+      "item": "minecraft:slime_block",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_life",
+    "count": 1
+  },
+  "energy": 2000000000,
+  "time": 1200,
+  "tier": 6
+}

@@ -1,0 +1,219 @@
+{
+	autofocus_id: "58A410A689A71F85"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w2_strom"
+	group: "2FFE71BC63798E2F"
+	icon: {
+		id: "wurmloch:sun_window"
+	}
+	id: "4D66BA4E019976BB"
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			id: "58A410A689A71F85"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "48C7F58DDD579F95"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4852890EAE18564B"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"6736738E36D36233"
+			]
+			icon: {
+				id: "minecraft:lightning_rod"
+			}
+		}
+		{
+			id: "737B64D71864BE8F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "1EBA3E7F0FA50C87"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "5B89351E1011FA8F"
+					item: {
+						count: 1
+						id: "minecraft:blue_ice"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "763637B678BD63A3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			optional: true
+		}
+		{
+			id: "1EC2FFFC8D448C6B"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "7C99D79A3F88783F"
+					item: {
+						count: 1
+						id: "wurmloch:sun_window"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4A92A4E2ECB108BF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			optional: true
+		}
+		{
+			id: "1950ECA838145C6D"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "790B4B9D82B5DAE9"
+					item: {
+						count: 1
+						id: "wurmloch:mirror"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "1C80F6D7AE4CDB0F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"1EC2FFFC8D448C6B"
+			]
+			optional: true
+		}
+		{
+			id: "3996F21DFCFE4881"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "1BD20D55ABE259FD"
+					item: {
+						count: 1
+						id: "wurmloch:collapse_generator"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7634DEA322EE95FD"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			optional: true
+		}
+		{
+			id: "5FB399933558DD33"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "2840608AAB94D20D"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "7984C06CE823E661"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"3996F21DFCFE4881"
+			]
+			icon: {
+				id: "minecraft:tnt"
+			}
+			optional: true
+		}
+		{
+			id: "30FEC6BB81A098C9"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "11B02052C5792707"
+					item: {
+						count: 1
+						id: "fluxnetworks:herculean_flux_storage"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3317AF1A15869DD9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"58A410A689A71F85"
+			]
+			optional: true
+		}
+	]
+}

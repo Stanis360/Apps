@@ -1,0 +1,195 @@
+"""Der Inhalt des Questbuchs. Eine Quest: q(name, Titel, Aufgaben, Text, nach, Lohn, Art, Symbol).
+
+Aufgaben: "item", ("item", anzahl), ("haken", Text) oder ("fort", Fortschritt, Text). Lohn: Zahl = Erfahrung, sonst Items.
+Die Plätze im Buch rechnet questbuch.py aus der Reihenfolge der Quests aus.
+"""
+W, M, MEK = "wurmloch:", "minecraft:", "mekanism:"
+KAPITEL = []
+
+
+def kapitel(name, titel, unter, symbol, gruppe):
+    quests = []
+    KAPITEL.append(dict(name=name, titel=titel, unter=unter, symbol=symbol, gruppe=gruppe, quests=quests))
+
+    def q(name, titel, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None):
+        quests.append(dict(name=name, titel=titel, aufgaben=aufgaben if isinstance(aufgaben, list) else [aufgaben], text=text,
+                           nach=[nach] if isinstance(nach, str) else list(nach), lohn=list(lohn) if isinstance(lohn, (list, tuple)) else [lohn],
+                           art=art, symbol=symbol))
+    return q
+
+
+HAUPT, WEGE, FREI = "Der Weg zum Ewigen Wurmloch", "Wege und Maschinen", "Freiwillig"
+
+# ---------------------------------------------------------------- 1
+q = kapitel("k1_winziges_loch", "Das winzige Loch", "Stufe 1: Alles beginnt mit einem Griff ins Nichts", W + "tiny_hole", HAUPT)
+q("willkommen", "Willkommen", ("haken", "Verstanden"), """Deine Insel ist klein, aber auf ihr steht ein &bWinziges Wurmloch&r. Daraus kommt alles, was du am Anfang brauchst.
+Dein Ziel: Baue Wurmlöcher, die immer größer werden, bis du das &dEwige Wurmloch&r öffnest. Es holt dir jedes Item, das du willst.
+&6Tipp:&r Quests in diesem Kapitel führen dich Schritt für Schritt. Mit JEI siehst du zu jedem Item das Rezept.""", (), [10, M + "bread"], "info", W + "eternal_wormhole")
+q("griff", "Greif hinein", (M + "cobblestone", 16), """Klick das Winzige Wurmloch mit leerer Hand &bschleichend&r mit rechts an. Bei jedem Griff bekommst du ein Item.
+Das geht viermal pro Sekunde. Von selbst arbeitet das Loch auch, nur langsamer. Normaler Rechtsklick öffnet das Menü.""", "willkommen", [10, (M + "bread", 4)], "haupt")
+q("faecher", "Vier Fächer", ("haken", "Ein anderes Fach gewählt"), """Öffne das Menü des Winzigen Wurmlochs. Rechts wählst du, woher die Items kommen:
+&7Stein:&r Bruchstein, Kies, Sand, Erde, Ton
+&6Erz:&r Kohle, Kupfer, Eisen, Gold und Raumscherben
+&aLeben:&r Setzlinge, Samen, Faden, Knochen
+&cFeuer und Eis:&r Magma, Schnee, Eis, Obsidian""", "griff", 10, "haupt", M + "spyglass")
+q("holz", "Holz und Werkbank", [(M + "oak_log", 4), M + "crafting_table"], """Der Baum auf deiner Insel reicht für den Anfang. Setzlinge fallen aus den Blättern, viele weitere Sorten stecken im Fach &aLeben&r.""", "griff", [10, (M + "bone_meal", 8)], "haupt")
+q("ofen", "Ofen", M + "furnace", "Acht Bruchsteine ergeben einen Ofen. Kohle findest du im Fach &6Erz&r, Holzkohle geht auch.", "holz", 10, "haupt")
+q("metall", "Kupfer und Eisen", [(M + "copper_ingot", 16), (M + "iron_ingot", 8)], """Stell das Loch auf &6Erz&r und schmilz, was herauskommt. Jedes vierte Item ist Kupfer, jedes vierte Eisen.""", ("faecher", "ofen"), [20, (M + "torch", 16)], "haupt")
+q("scherbe", "Raumscherben", (W + "shard", 8), """&dRaumscherben&r sind Splitter aus dem Rand eines Wurmlochs. Du brauchst sie für jede Maschine in diesem Pack.
+Sie kommen aus dem Fach &6Erz&r. Wenn sie knapp werden, bau ein zweites Loch.""", "faecher", [20, (W + "shard", 2)], "haupt")
+q("zweites_loch", "Noch ein Loch", (W + "tiny_hole", 1), """Zwei Löcher bringen doppelt so viel, und jedes kann ein anderes Fach bedienen.
+Stell eine Kiste direkt daneben: Alle Wurmloch-Maschinen legen ihre Beute in Kisten und Rohre, wenn &bAuswurf&r an ist.""", "scherbe", [20, (M + "chest", 2)])
+q("messing", "Rahmen", [(W + "frame_brass", 8), (W + "frame_dark", 16), (W + "frame_light", 8)], """Aus Rahmen baust du alle Maschinen: Messing aus Kupfer, dunkel aus Bruchstein, hell aus Stein.
+Die Rahmen sehen auch als Bausteine gut aus.""", ("metall", "scherbe"), 20, "haupt")
+q("presse", "Raumpresse", W + "space_press", """Sie presst Teile so eng zusammen, dass sich der Raum verbiegt. Hier entstehen alle wichtigen Bauteile.
+&6Tipp:&r Drück im Menü in JEI auf das Pluszeichen, dann legt JEI die Zutaten für dich hinein. Strom fehlt noch, der kommt gleich.""", "messing", [30, (W + "shard", 4)], "haupt")
+q("turbine", "Dein erster Strom", W + "gradient_turbine", """Die &6Gefälle-Turbine&r hat eine heiße und eine kalte Seite. Je größer der Unterschied, desto mehr Strom.
+Links kommt Kohle oder Magma hinein, rechts Schnee oder Eis. Beides liefert das Fach &cFeuer und Eis&r.
+Stell sie direkt neben die Raumpresse oder verbinde beide mit einem Energierohr von Pipez.""", "messing", [30, (M + "magma_block", 16), (M + "snow_block", 16)], "haupt")
+q("legierung", "Krummlegierung", (W + "warped_alloy", 8), """Kupfer, Eisen und eine Raumscherbe in die Raumpresse. Das Metall ist danach überall gleichzeitig ein bisschen verbogen.""", ("presse", "turbine"), 30, "haupt")
+q("schlund", "Schlund", (W + "throat", 4), "Der engste Teil eines Wurmlochs. Mit vier davon wächst eine Maschine auf Stufe 2.", "legierung", 40, "haupt")
+q("bagger", "Wurmloch-Bagger", [W + "excavator", W + "lens_overworld"], """Er greift von allein durch das Loch in eine andere Welt. Die &bLinse&r bestimmt in welche, die &bTiefe&r wie selten die Funde sind.
+Das ist einer von drei Rohstoffwegen. Mehr dazu steht im Kapitel &eDrei Rohstoffwege&r.""", "legierung", [50, (W + "frame_brass", 4)], "haupt")
+q("ring2", "Ring für Stufe 2", W + "ring_2", """Klick eine Maschine mit dem Ring an, und sie steigt eine Stufe auf. Sie wird schneller, ihr Wurmloch größer, und im Menü gehen neue Dinge auf.
+Jede Maschine braucht ihren eigenen Ring. &6Fang mit der Raumpresse an&r, denn nur sie öffnet das nächste Kapitel.""", "schlund", [100, (W + "throat", 2)], "ziel")
+
+# ---------------------------------------------------------------- 2
+q = kapitel("k2_strom_und_stahl", "Stahl und Chemie", "Stufe 2: Mekanism kommt dazu", MEK + "steel_casing", HAUPT)
+q("linse_industrie", "Linse: Industriewelt", W + "lens_industry", """Setz diese Linse in den Bagger. Sie bringt Osmium, Zinn, Blei, Flussspat, Uran und Schwefel, also alles für &bMekanism&r.""", "ring2", 30, "haupt")
+q("osmium", "Osmium und Zinn", [(MEK + "ingot_osmium", 16), (MEK + "ingot_tin", 8)], "Mekanism baut fast alles auf Osmium auf. Lass den Bagger ruhig eine Weile laufen.", "linse_industrie", 30, "haupt")
+q("infusion", "Metallurgischer Infusor", MEK + "metallurgic_infuser", "Er reichert Metalle an. Mit Redstone wird Eisen zu angereicherter Legierung, mit Kohle zu Stahl.", "osmium", 40, "haupt")
+q("stahl", "Stahl", (MEK + "ingot_steel", 16), "Eisen und Kohle in den Infusor, das Ergebnis noch einmal mit Kohle, dann den Staub schmelzen.", "infusion", [40, (M + "coal", 32)], "haupt")
+q("alloy1", "Angereicherte Legierung", [(MEK + "alloy_infused", 8), (MEK + "basic_control_circuit", 4)], "Eisen mit Redstone ergibt die Legierung, Osmium mit Redstone den einfachen Schaltkreis.", "infusion", 40, "haupt")
+q("stabilisator", "Stabilisator", (W + "stabilizer", 8), """Er hält ein Wurmloch offen, das sonst sofort zuschnappt. Dafür muss die Raumpresse auf &6Stufe 2&r sein.""", ("stahl", "alloy1"), [60, W + "stabilizer"], "haupt")
+q("anreicherung", "Mehr aus jedem Erz", MEK + "enrichment_chamber", "Aus einem Rohmetall werden mit der Anreicherungskammer mehr Barren als im Ofen. Später gehen Drei-, Vier- und Fünffach-Ketten.", "osmium", 40)
+q("zerkleinerer", "Zerkleinerer", MEK + "crusher", "Macht aus Barren wieder Staub, aus Bruchstein Kies und aus Kies Sand.", "anreicherung", 30)
+q("wuerfel", "Energiewürfel", MEK + "basic_energy_cube", "Ein Akku für die Zeit, in der gerade kein Strom kommt.", "alloy1", 30)
+q("tank", "Flüssigkeiten lagern", MEK + "basic_fluid_tank", "Mit dem Quellloch bekommst du Wasser und Lava ohne Ende, hier lagerst du sie.", "alloy1", 30)
+q("fabrik", "Mehrere auf einmal", MEK + "basic_tier_installer", "Klick eine Mekanism-Maschine damit an, und sie arbeitet an drei Dingen gleichzeitig.", "zerkleinerer", 40)
+q("generator2", "Mehr Strom", ("haken", "Ein Generator läuft auf Stufe 2"), "Mekanism ist hungrig. Gib deinem Generator auch einen Ring oder stell einen zweiten auf. Das Kapitel &eDrei Stromwege&r zeigt dir die Auswahl.", "linse_industrie", 40, "haupt", W + "gradient_turbine")
+q("linse_kristall", "Linse: Kristallwelt", W + "lens_crystal", """Certusquarz, Himmelsstein, Quarz und Amethyst. Damit öffnet sich im nächsten Kapitel &bAE2&r.
+Du kannst mit AE2 sofort anfangen, du musst nicht auf Stufe 3 warten.""", "ring2", [40, (M + "amethyst_shard", 8)], "haupt")
+q("ring3", "Ring für Stufe 3", W + "ring_3", "Ab jetzt lohnt es sich, Ringe auf Vorrat zu pressen. Die Raumpresse ist wieder zuerst dran.", "stabilisator", [150, (W + "stabilizer", 2)], "ziel")
+
+# ---------------------------------------------------------------- 3
+q = kapitel("k3_digitales_lager", "Das digitale Lager", "Stufe 3: AE2 übernimmt", "ae2:controller", HAUPT)
+q("certus", "Certusquarz", [("ae2:certus_quartz_crystal", 32), ("ae2:sky_stone_block", 16)], "Beides kommt mit der Linse für die &dKristallwelt&r aus dem Bagger.", "linse_kristall", 30, "haupt")
+q("lader", "Ladegerät", ["ae2:charger", "ae2:charged_certus_quartz_crystal"], "Es lädt Certusquarz auf. Aus geladenem Certus, Redstone und Quarz wird im Wasser Fluix.", "certus", 30, "haupt")
+q("fluix", "Fluixkristalle", ("ae2:fluix_crystal", 16), "Wirf je einen geladenen Certus, Redstone und Quarz zusammen ins Wasser. Kurz warten, einsammeln.", "lader", 40, "haupt")
+q("pressen", "Die vier Pressen", ["ae2:logic_processor_press", "ae2:calculation_processor_press", "ae2:engineering_processor_press", "ae2:silicon_press"],
+  "Meteoriten gibt es hier nicht. Dafür kannst du die Pressen aus Himmelsstein und Eisen einfach herstellen.", "certus", 50, "haupt")
+q("gravierer", "Gravierer und Prozessoren", ["ae2:inscriber", ("ae2:logic_processor", 4), ("ae2:calculation_processor", 4), ("ae2:engineering_processor", 4)],
+  "Drei Prozessoren, die du von nun an ständig brauchst. Stell am besten gleich mehrere Gravierer auf.", ("fluix", "pressen"), 60, "haupt")
+q("me_netz", "Dein erstes ME-Netz", ["ae2:drive", "ae2:energy_acceptor", "ae2:item_storage_cell_4k", "ae2:crafting_terminal"], """Laufwerk, Energieannahme und Terminal nebeneinander, Speicherzelle ins Laufwerk, Strom dran. Fertig.
+Ab jetzt liegt alles an einem Ort, und du baust direkt aus dem Terminal.""", "gravierer", [80, "ae2:item_storage_cell_1k"], "haupt")
+q("me_controller", "Controller", "ae2:controller", "Ohne Controller gehen nur acht Geräte. Mit ihm hat dein Netz Platz zum Wachsen.", "me_netz", 50)
+q("autocraft", "Es baut sich selbst", ["ae2:pattern_provider", "ae2:molecular_assembler", "ae2:1k_crafting_storage", "ae2:pattern_encoding_terminal"], """Schreib ein Rezept auf ein Muster, steck es in den Musteranbieter, und dein Lager baut auf Knopfdruck.
+&6Tipp:&r Ein Musteranbieter direkt an der &bRaumpresse&r presst dir alle Wurmloch-Teile automatisch. Die Presse gibt die fertigen Teile über den Auswurf zurück.""", "me_netz", 100, "haupt")
+q("extended", "Extended AE", "extendedae:ex_pattern_provider", "Größere Musteranbieter, größere Laufwerke. Alles, was in AE2 zu klein war.", "autocraft", 50)
+q("drahtlos", "Drahtlos bauen", "ae2wtlib:wireless_universal_terminal", "Ein Terminal für die Hosentasche. Lager, Bauen und Muster von überall auf der Insel.", "autocraft", 50)
+q("mega", "MEGA Cells", "megacells:cell_component_1m", "Wenn 256k nicht mehr reichen, geht es hier mit Millionen weiter.", "extended", 60)
+q("netherlinse", "Linse: Nether", W + "lens_nether", "Quarz, Glowstone, Lohenruten und in großer Tiefe antiker Schrott. Ganz ohne Reise.", "ring3", 40, "haupt")
+q("alloy2", "Verstärkte Legierung", [(MEK + "alloy_reinforced", 8), (MEK + "advanced_control_circuit", 2)], "Angereicherte Legierung und Diamantstaub in den Infusor.", "stabilisator", 50, "haupt")
+q("chip", "Krümmungschip", (W + "curvature_chip", 8), "AE2 rechnet aus, wie stark sich der Raum biegen darf. Die Raumpresse muss auf &6Stufe 3&r sein.", ("gravierer", "alloy2", "ring3"), [80, W + "curvature_chip"], "haupt")
+q("ring4", "Ring für Stufe 4", W + "ring_4", "Auf Stufe 4 verarbeiten deine Maschinen ganze Haufen auf einmal. Lagerplatz ist jetzt wichtiger als Tempo.", ("chip", "autocraft"), [250, (W + "curvature_chip", 2)], "ziel")
+
+# ---------------------------------------------------------------- 4
+q = kapitel("k4_riesige_loecher", "Riesige Löcher", "Stufe 4 und 5: Deine Fabrik läuft allein", W + "exotic_matter", HAUPT)
+q("netherit", "Netherit", (M + "netherite_ingot", 4), """Antiken Schrott bringt der Bagger mit der Nether-Linse in Tiefe 3 und 4. Der Endlosfall macht ihn in der 17. Runde aus Bruchstein.""", ("netherlinse", "ring4"), 80, "haupt")
+q("alloy3", "Atomare Legierung", [(MEK + "alloy_atomic", 8), (MEK + "elite_control_circuit", 2)], "Verstärkte Legierung und Staub aus veredeltem Obsidian.", ("alloy2", "ring4"), 80, "haupt")
+q("hdpe", "HDPE-Platten", (MEK + "hdpe_sheet", 16), """Kunststoff aus Pflanzen: Biobrennstoff mit Wasser und Wasserstoff wird in der Druckreaktionskammer zu Substrat, mit Ethen und Sauerstoff zu HDPE.
+Pflanzen liefert das &aGartenloch&r ohne Ende.""", "ring4", [80, (MEK + "bio_fuel", 64)], "haupt")
+q("materie", "Materiebälle", ("ae2:matter_ball", 16), "Der Materiekondensator presst alles, was du zu viel hast, zu Materiebällen. Leg eine Speicherkomponente hinein und schick Bruchstein durch.", "ring4", 60, "haupt")
+q("exotisch", "Exotische Materie", (W + "exotic_matter", 8), """Sie hat weniger als nichts Gewicht. Genau das hält große Wurmlöcher offen.
+Jetzt greifen Mekanism, AE2 und Wurmlöcher ineinander. Wenn noch etwas von Hand läuft: Jetzt automatisieren!""", ("netherit", "alloy3", "hdpe", "materie"), [150, W + "exotic_matter"], "haupt")
+q("endlinse", "Linse: Ende", W + "lens_end", "Enderperlen, Obsidian, Drachenatem und Shulkerschalen.", "ring4", 60, "haupt")
+q("ring5", "Ring für Stufe 5", W + "ring_5", "Ein Bagger auf Stufe 5 bringt 64 Funde pro Sekunde. Schau vorher, ob dein Lager das aushält.", "exotisch", [400, W + "exotic_matter"], "ziel")
+q("fluxkern", "Flux-Netz", ["fluxnetworks:flux_controller", "fluxnetworks:flux_plug", "fluxnetworks:flux_point"], "Strom ohne Kabel. Ein Stecker an den Generator, ein Punkt an jede Maschine. Flux-Staub stellst du aus Redstone und Obsidian her.", "endlinse", 80, "haupt")
+q("ultimativ", "Ultimativer Schaltkreis", (MEK + "ultimate_control_circuit", 4), "Der beste Schaltkreis von Mekanism.", "alloy3", 80, "haupt")
+q("stern", "Netherstern", M + "nether_star", """Das &6Tauschtor&r auf Stufe 5 gibt dir einen für 40.000 Punkte. Leg hinein, wovon du zu viel hast.
+Du musst keinen Wither besiegen, darfst aber.""", "ring5", 100, "haupt")
+q("gleichzeitig", "Nebenläufiger Prozessor", ("extendedae:concurrent_processor", 8), "Der Prozessor von Extended AE. Seine Kristalle wachsen aus Entro-Samen, JEI zeigt den Weg.", "ring4", 80, "haupt")
+q("nullpunkt", "Nullpunkt", (W + "nullpoint", 2), "Ein Punkt ohne Größe, durch den trotzdem alles passt. Davon brauchst du bis zum Ende rund sechzig.", ("ring5", "stern", "fluxkern", "ultimativ", "gleichzeitig"), [300, W + "nullpoint"], "haupt")
+q("ring6", "Ring für Stufe 6", W + "ring_6", "Der letzte und größte Ring. Über deiner Insel hängt jetzt ein Loch von acht Blöcken Breite.", "nullpunkt", [800, W + "nullpoint"], "ziel")
+
+# ---------------------------------------------------------------- 5
+q = kapitel("k5_ewiges_wurmloch", "Das Ewige Wurmloch", "Stufe 6: Acht Segmente und ein letzter großer Stromstoß", W + "eternal_wormhole", HAUPT)
+q("plan", "Der große Plan", ("haken", "Verstanden"), """Das Ewige Wurmloch besteht aus einem Tor und &dacht Segmenten&r. Jedes Segment kommt aus einem anderen Teil deiner Fabrik.
+Danach braucht es &c2 Billionen FE&r. Mit einem einzigen Generator auf Stufe 6 sind das gut neun Stunden, also bau mehrere.
+Die Reihenfolge ist egal. Such dir das aus, was du schon am besten kannst.""", "ring6", 100, "info", M + "map")
+SEGMENTE = [
+    ("ore", "Segment: Erz", "Diamant, Smaragd, Netherit und Osmium in ganzen Stapeln. Hier zeigen deine Rohstoffwege, was sie können."),
+    ("power", "Segment: Strom", "Der größte Flux-Speicher und die besten Induktionszellen."),
+    ("network", "Segment: Netz", "Controller, Singularitäten und das Beste aus Advanced AE, Extended AE und MEGA Cells."),
+    ("chemistry", "Segment: Chemie", "Antimaterie ohne Reaktor: Polonium und Plutonium kommen aus der Raumpresse, Antimaterie auch."),
+    ("storage", "Segment: Lager", "Große Stapel-Aufwertungen, Netherit-Aufwertungen und viele 256k-Komponenten."),
+    ("life", "Segment: Leben", "Verzauberte Goldäpfel, Honig, Schleim, goldene Karotten und Erfahrung. Gartenloch und Beuteloch liefern."),
+    ("links", "Segment: Verbindung", "Alles, was Orte verbindet: Verbindungslöcher, Teleporterkerne, Laserknoten, Warpstein und Quantenringe."),
+    ("origin", "Segment: Ursprung", "Hier hinein kommt ein Winziges Wurmloch. So hat alles angefangen."),
+]
+for name, titel, text in SEGMENTE:
+    q("segment_" + name, titel, W + "segment_" + name, text, "plan", [300, W + "nullpoint"] if name in ("ore", "life") else 300, "haupt")
+q("antimaterie", "Antimaterie", (MEK + "pellet_antimatter", 4), "Je acht Polonium- und Plutoniumpellets und etwas Exotische Materie in die Raumpresse.", "plan", 200)
+q("tor", "Das Tor", W + "eternal_wormhole", "Vier Ringe der Stufe 6 und jede Sorte Rahmen. Stell es dorthin, wo über und um das Tor herum viel Platz ist.", "plan", 500, "haupt")
+q("offen", "Es ist offen", [("fort", "wurmloch:opened", "Öffne das Ewige Wurmloch")], """Alle acht Segmente hinein, Strom anschließen und zusehen.
+Danach suchst du im Menü ein Item aus, und das Wurmloch holt es dir, so oft du willst. &dDu hast es geschafft!&r""",
+  ["segment_" + s[0] for s in SEGMENTE] + ["tor"], [5000, (M + "firework_rocket", 64)], "ziel", W + "eternal_wormhole")
+
+# ---------------------------------------------------------------- Wege
+q = kapitel("w1_rohstoffe", "Drei Rohstoffwege", "Bagger, Endlosfall und Tauschtor: nimm einen oder alle", W + "excavator", WEGE)
+q("r_wahl", "Welcher Weg passt zu dir?", ("haken", "Verstanden"), """&bWurmloch-Bagger:&r Bringt viel und bunt gemischt. Braucht Linsen und Strom.
+&dEndlosfall:&r Du bestimmst genau ein Erz. Braucht Bruchstein und Strom, seltene Dinge dauern länger.
+&6Tauschtor:&r Überschuss gegen Wunschware. Braucht keinen Strom, aber Nachschub.
+Alle drei gehen bis Stufe 6. Du kannst jederzeit wechseln oder mischen.""", "legierung", 20, "info", M + "compass")
+q("r_bagger", "Bagger auf Stufe 2", ("haken", "Der Bagger läuft in Tiefe 2"), "Mit jeder Stufe geht eine Tiefe weiter auf. Tiefer heißt: mehr Seltenes, weniger Bruchstein, mehr Strom.", ("r_wahl", "bagger"), 40, "neben", W + "excavator")
+q("r_linsen", "Alle fünf Linsen", [W + "lens_overworld", W + "lens_industry", W + "lens_crystal", W + "lens_nether", W + "lens_end"], "Fünf Bagger mit fünf Linsen, und dein Lager füllt sich mit allem.", "r_bagger", [200, (W + "stabilizer", 4)], "probe")
+q("r_fall", "Endlosfall", W + "endless_fall", """Ein Bruchstein fällt oben aus einem Loch und unten in das andere, immer im Kreis. Jede Runde macht ihn wertvoller.
+Im Menü stellst du ein, nach welcher Runde er herausdarf: Runde 1 ist Kohle, Runde 3 Eisen, Runde 17 Netheritschrott.""", "r_wahl", [40, (M + "cobblestone", 64)])
+q("r_steine", "Bruchstein ohne Ende", "cobblegengalore:block_gen_stone", "Der Steingenerator füttert den Endlosfall. Ein Winziges Wurmloch mit dem Fach Stein tut es am Anfang auch.", "r_fall", 40)
+q("r_diamant", "Fünfzehn Runden", (M + "diamond", 16), "Ab Stufe 4 fällt Bruchstein so lange, bis er zum Diamanten wird.", "r_fall", 100, "probe")
+q("r_tor", "Tauschtor", W + "trade_gate", """Alles hat hier einen Wert, auch Kram. Leg es links hinein, wähl rechts eine Ware.
+Holz, Ernte und Beute von Monstern bringen am meisten. Mit Gartenloch und Beuteloch daneben läuft es allein.""", "r_wahl", 40)
+q("r_handel", "Gutes Geschäft", (M + "diamond", 8), "Ab Stufe 3 verkauft das Tor Diamanten für 500 Punkte.", "r_tor", 80, "probe")
+
+q = kapitel("w2_strom", "Drei Stromwege", "Turbine, Sonnenfenster und Kollaps-Generator", W + "sun_window", WEGE)
+q("s_wahl", "Woher kommt dein Strom?", ("haken", "Verstanden"), """&6Gefälle-Turbine:&r Gleichmäßig. Braucht Heißes und Kaltes.
+&eSonnenfenster:&r Braucht nichts, muss aber fünf Minuten warm werden und will Spiegel um sich haben.
+&5Kollaps-Generator:&r Frisst Blöcke und gibt den Strom in Stößen ab. Am stärksten, wenn du ihn gut fütterst.
+Auf jeder Stufe liefern alle drei ähnlich viel. Es zählt, was zu deiner Fabrik passt.""", "legierung", 20, "info", M + "lightning_rod")
+q("s_eis", "Heißer, kälter", [(M + "blaze_rod", 16), (M + "blue_ice", 8)], "Lohenrute links, blaues Eis rechts: Das ist der größte Unterschied, den die Turbine kennt. Sie liefert damit doppelt so viel wie auf der Anzeige als Grundwert steht.", "s_wahl", 60)
+q("s_sonne", "Sonnenfenster", W + "sun_window", "Es schaut direkt auf eine Sonne auf der anderen Seite. Glowstone bekommst du am Tauschtor oder mit der Nether-Linse.", "s_wahl", 40)
+q("s_spiegel", "Sonnenspiegel", (W + "mirror", 4), "Stell sie bis zu sechs Blöcke um das Fenster herum auf. Pro Stufe zählen zwei Spiegel, das Menü zeigt dir, wie viele noch fehlen.", "s_sonne", 40)
+q("s_kollaps", "Kollaps-Generator", W + "collapse_generator", "Er füttert ein kleines Loch mit Blöcken, bis es zusammenbricht. Bruchstein reicht. Drei Größen: größer heißt mehr Strom, aber auch mehr Blöcke.", "s_wahl", 40)
+q("s_dauer", "Großer Kollaps", ("haken", "Der Generator läuft auf Größe 3"), "Dafür muss er auf Stufe 3 sein und braucht 72 Blöcke alle 20 Sekunden.", "s_kollaps", 100, "probe", M + "tnt")
+q("s_speicher", "Großer Speicher", "fluxnetworks:herculean_flux_storage", "Das Ewige Wurmloch braucht irgendwann sehr viel auf einmal. Ein großer Speicher hilft.", "s_wahl", 80)
+
+q = kapitel("w3_kleine_loecher", "Kleine Löcher", "Acht Helfer, die dir die Arbeit abnehmen", W + "suction_hole", WEGE)
+q("h_start", "Kleine Helfer", ("haken", "Verstanden"), """Diese Maschinen machen alles, was sonst Hände bräuchte. Alle steigen mit den gleichen Ringen auf wie die großen.
+&6Tipp:&r Im Menü zeigt die Zeile oben immer, was gerade fehlt.""", "legierung", 20, "info", M + "book")
+q("h_garten", "Gartenloch", W + "garden_hole", "Leg einen Setzling, Samen oder eine Blume hinein. Hinter dem Loch wächst ein ganzes Feld davon, der Setzling bleibt dir.", "h_start", 40)
+q("h_echo", "Echokugel", W + "echo_sphere", "Rechtsklick auf ein Tier oder Monster, und es steckt in der Kugel.", "h_start", 30)
+q("h_beute", "Beuteloch", W + "prey_hole", "Gefüllte Echokugel hinein, Beute und Erfahrungsflaschen heraus. Auf der Insel steht kein einziges Monster, deshalb ruckelt nichts.", "h_echo", 50)
+q("h_tiere", "Tiere rufen", ("haken", "Ein Tier aus Futter und Raumscherbe gerufen"), "Eine Raumscherbe in der Mitte, acht Mal Futter außen herum: Weizen ruft eine Kuh, Samen ein Huhn, eine Karotte ein Schwein. JEI zeigt alle zehn.", "h_start", 40, "neben", M + "cow_spawn_egg")
+q("h_saug", "Saugloch", W + "suction_hole", "Saugt alles ein, was auf dem Boden liegt.", "h_start", 40)
+q("h_greif", "Greifloch", W + "break_hole", "Baut den Block vor sich ab.", "h_start", 40)
+q("h_setz", "Setzloch", W + "place_hole", "Setzt Blöcke vor sich hin. Zusammen mit dem Greifloch ist das ein Kreislauf.", "h_greif", 40)
+q("h_quell", "Quellloch", W + "spring_hole", "Wasser oder Lava ohne Ende, direkt in Tanks und Rohre.", "h_start", 40)
+q("h_link", "Verbindungsloch", (W + "link_hole", 2), """Zwei Stück, die zusammengehören: Was du in das eine leitest, kommt aus dem anderen, egal wie weit weg.
+Items, Flüssigkeiten und Strom gleichzeitig.""", "h_start", 60)
+
+# ---------------------------------------------------------------- Freiwillig
+q = kapitel("f1_zuhause", "Zuhause", "Alles, was das Leben auf der Insel schöner macht", "waystones:waystone", FREI)
+q("z_start", "Mach es dir schön", ("haken", "Verstanden"), "Nichts hier ist Pflicht. Such dir aus, was dir gefällt.", "holz", 10, "info", M + "red_bed")
+q("z_rucksack", "Rucksack", "sophisticatedbackpacks:backpack", "Passt auf den Rücken und wächst mit.", "z_start", 20)
+q("z_kisten", "Bessere Kisten", "sophisticatedstorage:iron_chest", "Lassen sich aufrüsten, ohne sie auszuräumen.", "z_start", 20)
+q("z_schublade", "Schubladen", "functionalstorage:storage_controller", "Gut für Dinge, von denen du sehr viel hast. AE2 kann den Controller direkt lesen.", "z_kisten", 30)
+q("z_rohre", "Schleichrohre", ("schleichrohre:pipe", 16), "Rohre, die sich in Wänden verstecken. Auf der Insel siehst du davon fast nichts.", "z_start", 30)
+q("z_laser", "Laser statt Rohre", "laserio:laser_node", "Laser IO schickt Items, Flüssigkeiten und Strom als Strahl.", "z_rohre", 30)
+q("z_gadgets", "Schneller bauen", "buildinggadgets2:gadget_building", "Baut ganze Wände auf einen Klick.", "z_start", 30)
+q("z_kochen", "Kochen", "farmersdelight:cooking_pot", "Gutes Essen hält länger satt als Brot.", "z_start", 20)
+q("z_raum", "Raum im Raum", "compactmachines:new_machine", "Ein kleiner Würfel mit einem großen Zimmer darin. Fünf Größen, gut für laute Fabriken.", "z_start", 40)
+q("z_waystone", "Wegsteine", "waystones:waystone", "Springe zwischen deinen Inseln hin und her.", "z_start", 30)
+q("z_meissel", "Meißeln", "chisel:chisel", "Aus jedem Stein werden viele Muster.", "z_start", 20)
+q("z_oefen", "Schnellere Öfen", "ironfurnaces:iron_furnace", "Bis hinauf zu Öfen aus Krümmungschips und Exotischer Materie.", "z_start", 20)
+q("z_ultimofen", "Der schnellste Ofen", "ironfurnaces:unobtainium_furnace", "Er braucht Exotische Materie.", "z_oefen", 200, "probe")
+q("z_fliegen", "Fliegen", MEK + "jetpack", "Das Jetpack von Mekanism läuft mit Wasserstoff. Eine Elytra holt dir später das Ewige Wurmloch.", "z_start", 50, "probe")
