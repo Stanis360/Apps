@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DRD",
+    "DMD",
+    "DED"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "R": {
+      "item": "minecraft:lightning_rod"
+    },
+    "M": {
+      "item": "sturmzucht:mast_mk2"
+    },
+    "E": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "result": {
+    "id": "sturmzucht:mast_mk3",
+    "count": 1
+  }
+}

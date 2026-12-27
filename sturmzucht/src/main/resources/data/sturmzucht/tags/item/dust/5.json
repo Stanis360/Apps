@@ -1,0 +1,21 @@
+{
+  "values": [
+    "minecraft:nether_star",
+    {
+      "id": "#c:dusts/nether_star",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/allthemodium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/vibranium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/unobtainium",
+      "required": false
+    }
+  ]
+}
