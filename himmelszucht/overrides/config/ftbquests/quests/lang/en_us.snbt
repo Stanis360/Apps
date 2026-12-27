@@ -341,7 +341,7 @@
 	]
 	"quest.05368FA7750C58C9.title": "It Wears That Now"
 	"quest.055EDEF54A8ABDFB.quest_desc": [
-		"Star Shell Plates are 120 times as strong as copper. A full shell gives 2 million FE per tick."
+		"Star Shell Plates are 500 times as strong as copper. A full shell gives 2 million FE per tick."
 	]
 	"quest.055EDEF54A8ABDFB.title": "A Shell of Stars"
 	"quest.0598B9ED1312802D.quest_desc": [
@@ -540,7 +540,8 @@
 	]
 	"quest.0B2603D300D9E1F5.title": "Singing by the Pond"
 	"quest.0B358CB0E38F8711.quest_desc": [
-		"256,000 items onto a single point, with a 256k component in the condenser. Or 64 Matter Balls in the Reaction Chamber."
+		"256,000 items onto a single point, with a 256k component in the condenser. Or 64 Matter Balls in the Reaction Chamber, which takes only a sixteenth."
+		"The condenser eats water too: an Infinity Water Cell with an export bus feeds it all by itself."
 	]
 	"quest.0B358CB0E38F8711.title": "Singularity"
 	"quest.0B3987A709D154AF.quest_desc": [
@@ -1167,7 +1168,8 @@
 	]
 	"quest.1C405E545E46F3B7.title": "Sixteen in One Go"
 	"quest.1C539B38E443805F.quest_desc": [
-		"Each further one brings 10,000 more ores and another four Star Remnants. The core keeps getting faster up to the eighth."
+		"Each one brings 10,000 more ores and two more Star Remnants than the one before, so the second gives six. The core keeps getting faster up to the eighth."
+		"After every supernova the core cools down for 20 minutes. The planet keeps growing meanwhile, and an igniter in the slot simply waits."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bSet off two supernovas&r."
 	]
@@ -1680,7 +1682,7 @@
 	]
 	"quest.2BAD28F5DD699D69.title": "The First Stone"
 	"quest.2C1E2E10185C888D.quest_desc": [
-		"Every Ore Vein Upgrade adds 2.5 percentage points of ore. Eight of these fit in as well."
+		"Every Ore Vein Upgrade adds 3 percentage points of ore. Eight of these fit in as well."
 	]
 	"quest.2C1E2E10185C888D.title": "More Ore, Less Stone"
 	"quest.2C2538C3A7E20313.quest_desc": [
@@ -2216,8 +2218,9 @@
 	]
 	"quest.3B8A35955A2F19DD.title": "To the Void and Back"
 	"quest.3B9520D4A25FD765.quest_desc": [
-		"Run an ME cable &bto the outside of any house wall&r. The terminal then offers everything your organs can make. You need no patterns, but you do need a crafting storage."
-		"Even the hut can do it. Order iron ingots from raw iron in your ME storage, for example."
+		"Run a powered ME cable &bto the outside of any house wall&r, you do not need a storage bus. The ME terminal then shows what the house has in stock and everything your organs can make. You need no patterns."
+		"&cTo place orders, the ME network needs a crafting storage.&r The smallest one with 1k is enough. If it is missing, the menu shows a yellow note under &bStyle, AE2, extras&r."
+		"This works with the hut already. With a &bstomach and an ember gland&r you can order iron ingots from raw iron, for example. The &bShopping list&r takes what it needs from there, too."
 		"&bSneak and click a wall with an empty hand&r to open your ME storage anywhere in the house. Just not an eye, that only pets the house."
 		""
 		"&6Only turns green after:&r “Well digested” and “Your First ME Network” (AE2: The Digital Storage)."
@@ -2275,7 +2278,7 @@
 	]
 	"quest.3D539C15F5058599.title": "It Heats Itself"
 	"quest.3D8D5D93B7EF329D.quest_desc": [
-		"512 Singularities, 256 Quantum Alloy, 4,096 each of the three best processors, 64 blocks each of the three star metals and 256 netherite blocks."
+		"512 Singularities, 256 Quantum Alloy, 512 Quantum Processors, 4,096 each of Accumulation and Concurrent Processors, 64 blocks each of the three star metals and 256 netherite blocks."
 		"Set up the jobs early and let them run while you collect the rays."
 		"Only here, at the very end, do you really need AE2: singularities, Quantum Alloy and processors come from the chapter “AE2: The Digital Storage”."
 	]
@@ -2476,7 +2479,7 @@
 	"quest.43FB586D4C558649.quest_desc": [
 		"The windows are eyes. &bSneak and right-click&r one of them and the house is happy."
 		"Without sneaking, the same click opens the menu with the &bShopping list&r. Pick a goal on the left, and the right side shows what to bring and which organ is still missing."
-		"The green button starts it: the house takes what it needs from your inventory and sets all switches by itself. At the bottom you get to &bRooms&r, &bStorage&r and &bStyle, AE2, extras&r."
+		"The green button starts it: the house takes what it needs from your inventory and your ME storage and sets all switches by itself. At the bottom you get to &bRooms&r, &bStorage&r and &bStyle, AE2, extras&r."
 	]
 	"quest.43FB586D4C558649.title": "Look me in the eyes"
 	"quest.44B22EC22E09AB07.quest_desc": [

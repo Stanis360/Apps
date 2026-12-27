@@ -130,7 +130,8 @@ def kapitel(Kapitel):
         Der Anfang von Advanced AE. Sie braucht viel Strom und je nach Rezept Wasser oder Lava.
         """, "muster", [("ae2:fluix_block", 8), 100], "haupt", ohne_linie=True, heimat="sterne")
     q("singularitaet", "Singularität", 2, 7, ["ae2:singularity"], """
-        256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer.
+        256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer, das braucht nur ein Sechzehntel.
+        Der Kondensator frisst auch Wasser: Eine Endloszelle Wasser mit Exportbus füttert ihn von selbst.
         """, "reaktionskammer", [("ae2:matter_ball", 64), 150], "haupt", heimat="sterne")
     q("splitter", "Zersplittert", 4, 7, [("advanced_ae:shattered_singularity", 4)], """
         Singularität, Enderperlenstaub, Himmelssteinstaub und Lava. Aus einer werden zwei halbe.

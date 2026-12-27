@@ -23,7 +23,7 @@ def kapitel(Kapitel):
     q("haus_streicheln", "Schau mir in die Augen", 4, -2, [("fort", "lebendeswerk:pet")], """
         Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich.
         Ohne Schleichen öffnet derselbe Klick das Menü mit dem &bEinkaufszettel&r. Links wählst du ein Ziel, rechts steht, was du bringen musst und welches Organ noch fehlt.
-        Der grüne Knopf startet: Das Haus nimmt aus deinem Inventar, was es braucht, und stellt alle Schalter selbst. Unten geht es zu &bRäume&r, &bLager&r und &bStil, AE2, Extras&r.
+        Der grüne Knopf startet: Das Haus nimmt aus deinem Inventar und dem ME-Lager, was es braucht, und stellt alle Schalter selbst. Unten geht es zu &bRäume&r, &bLager&r und &bStil, AE2, Extras&r.
         """, "haus_organe", [("minecraft:cookie", 8), 20], symbol="minecraft:ender_eye")
     q("haus_barren", "Gut verdaut", 6, 0, [("fort", "lebendeswerk:digest"), ("fort", "lebendeswerk:ingot")], """
         Der Magen macht aus zwei Roherz drei Staub, die Glutdrüse schmilzt ihn zu Barren.
@@ -167,8 +167,9 @@ def kapitel(Kapitel):
 
     # --- Das Haus am ME-Netz ----------------------------------------------
     q("haus_me", "Bestellen ohne Muster", 10, 6, [("haken", "Im ME-Terminal beim Haus bestellt")], """
-        Leg ein ME-Kabel &baußen an irgendeine Hauswand&r. Im Terminal steht dann zum Bestellen bereit, was deine Organe können. Muster brauchst du nicht, aber einen Crafting-Speicher.
-        Das geht schon mit der Hütte. Bestell zum Beispiel Eisenbarren aus Roheisen im ME-Lager.
+        Leg ein ME-Kabel mit Strom &baußen an irgendeine Hauswand&r, einen Storage Bus brauchst du nicht. Im ME-Terminal steht dann der Vorrat des Hauses und alles, was deine Organe machen können. Muster brauchst du dafür nicht.
+        &cZum Bestellen muss ein Crafting Storage im ME-Netz hängen.&r Der kleinste mit 1k reicht. Fehlt er, steht im Menü unter &bStil, AE2, Extras&r ein gelber Hinweis.
+        Das geht schon mit der Hütte. Mit &bMagen und Glutdrüse&r bestellst du zum Beispiel Eisenbarren aus Roheisen. Auch der &bEinkaufszettel&r holt sich von dort, was er braucht.
         &bDucken und mit leerer Hand an eine Wand klicken&r öffnet dein ME-Lager, überall im Haus. Nur nicht auf ein Auge, das streichelst du damit.
         """, ["haus_barren", "me_netz"], [("ae2:fluix_glass_cable", 16), 80], symbol="ae2:crafting_terminal", ohne_linie=True)
     q("haus_ueberfluss", "Nie mehr satt", 12, 6, [("fort", "lebendeswerk:feast")], """

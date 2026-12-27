@@ -23,7 +23,7 @@ def kapitel(Kapitel):
     q("strahl_planet", "Strahl des Planeten", 5, -6.5, [("miniplanet:star_remnant", 64)], """
         Jede Supernova bringt mehr Sternenreste als die davor. Nach sieben sind es genug.
         """, "strahlen", [("minecraft:nether_star", 2), 500], "haupt")
-    q("strahl_tiefe", "Strahl der Tiefe", 5, -5.5, [("leviathan:elder_scale", 64), "leviathan:chain_tier_6"], """
+    q("strahl_tiefe", "Strahl der Tiefe", 5, -5.5, [("leviathan:elder_scale", 44), "leviathan:chain_tier_6"], """
         Urschuppen gibt es nur beim Häuten. Mehrere Tiere an mehreren Liegeplätzen häuten sich nebeneinander.
         """, "strahlen", [("minecraft:nether_star", 2), 500], "haupt")
     q("strahl_zeit", "Strahl der Zeit", 5, -4.5, [("zeitriss:eternal_moment", 32)], """
@@ -73,7 +73,7 @@ def kapitel(Kapitel):
 
     # --- Schale und Strom -------------------------------------------------
     q("herz_schale", "Unter Glas", 5, 1, [("fort", "himmelsherz:shell")], """
-        512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke.
+        512 Singularitäten, 256 Quantenlegierungen, 512 Quantenprozessoren, je 4.096 Akkumulations- und Parallelprozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke.
         Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst.
         Erst hier, ganz am Ende, brauchst du AE2 wirklich: Singularitäten, Quantenlegierung und Prozessoren kommen aus dem Kapitel „AE2: Das digitale Lager“.
         """, "herzsockel", [("ae2:singularity", 16), 2000], "haupt", "advanced_ae:quantum_alloy_block")

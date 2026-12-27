@@ -341,7 +341,7 @@
 	]
 	"quest.05368FA7750C58C9.title": "Der trägt das jetzt"
 	"quest.055EDEF54A8ABDFB.quest_desc": [
-		"Sternenplatten sind 120-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick."
+		"Sternenplatten sind 500-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick."
 	]
 	"quest.055EDEF54A8ABDFB.title": "Eine Schale aus Sternen"
 	"quest.0598B9ED1312802D.quest_desc": [
@@ -540,7 +540,8 @@
 	]
 	"quest.0B2603D300D9E1F5.title": "Gesang am Teich"
 	"quest.0B358CB0E38F8711.quest_desc": [
-		"256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer."
+		"256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer, das braucht nur ein Sechzehntel."
+		"Der Kondensator frisst auch Wasser: Eine Endloszelle Wasser mit Exportbus füttert ihn von selbst."
 	]
 	"quest.0B358CB0E38F8711.title": "Singularität"
 	"quest.0B3987A709D154AF.quest_desc": [
@@ -1167,7 +1168,8 @@
 	]
 	"quest.1C405E545E46F3B7.title": "Sechzehn auf einen Schlag"
 	"quest.1C539B38E443805F.quest_desc": [
-		"Jede weitere bringt 10.000 Erze mehr und wieder vier Sternenreste. Bis zur achten wird der Kern schneller."
+		"Jede weitere bringt 10.000 Erze und zwei Sternenreste mehr als die davor, die zweite also sechs Reste. Bis zur achten wird der Kern schneller."
+		"Nach jeder Supernova kühlt der Kern 20 Minuten ab. Der Planet wächst so lange weiter, und ein eingelegter Zünder wartet."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bZwei Supernovas gezündet&r."
 	]
@@ -1680,7 +1682,7 @@
 	]
 	"quest.2BAD28F5DD699D69.title": "Der erste Stein"
 	"quest.2C1E2E10185C888D.quest_desc": [
-		"Jede Erzader bringt 2,5 Prozentpunkte mehr Erz. Auch hier gehen acht Stück."
+		"Jede Erzader bringt 3 Prozentpunkte mehr Erz. Auch hier gehen acht Stück."
 	]
 	"quest.2C1E2E10185C888D.title": "Mehr Erz, weniger Stein"
 	"quest.2C2538C3A7E20313.quest_desc": [
@@ -2216,8 +2218,9 @@
 	]
 	"quest.3B8A35955A2F19DD.title": "Einmal Leere und zurück"
 	"quest.3B9520D4A25FD765.quest_desc": [
-		"Leg ein ME-Kabel &baußen an irgendeine Hauswand&r. Im Terminal steht dann zum Bestellen bereit, was deine Organe können. Muster brauchst du nicht, aber einen Crafting-Speicher."
-		"Das geht schon mit der Hütte. Bestell zum Beispiel Eisenbarren aus Roheisen im ME-Lager."
+		"Leg ein ME-Kabel mit Strom &baußen an irgendeine Hauswand&r, einen Storage Bus brauchst du nicht. Im ME-Terminal steht dann der Vorrat des Hauses und alles, was deine Organe machen können. Muster brauchst du dafür nicht."
+		"&cZum Bestellen muss ein Crafting Storage im ME-Netz hängen.&r Der kleinste mit 1k reicht. Fehlt er, steht im Menü unter &bStil, AE2, Extras&r ein gelber Hinweis."
+		"Das geht schon mit der Hütte. Mit &bMagen und Glutdrüse&r bestellst du zum Beispiel Eisenbarren aus Roheisen. Auch der &bEinkaufszettel&r holt sich von dort, was er braucht."
 		"&bDucken und mit leerer Hand an eine Wand klicken&r öffnet dein ME-Lager, überall im Haus. Nur nicht auf ein Auge, das streichelst du damit."
 		""
 		"&6Wird erst grün nach:&r „Gut verdaut“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
@@ -2275,7 +2278,7 @@
 	]
 	"quest.3D539C15F5058599.title": "Heizt sich selbst"
 	"quest.3D8D5D93B7EF329D.quest_desc": [
-		"512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
+		"512 Singularitäten, 256 Quantenlegierungen, 512 Quantenprozessoren, je 4.096 Akkumulations- und Parallelprozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
 		"Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst."
 		"Erst hier, ganz am Ende, brauchst du AE2 wirklich: Singularitäten, Quantenlegierung und Prozessoren kommen aus dem Kapitel „AE2: Das digitale Lager“."
 	]
@@ -2476,7 +2479,7 @@
 	"quest.43FB586D4C558649.quest_desc": [
 		"Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich."
 		"Ohne Schleichen öffnet derselbe Klick das Menü mit dem &bEinkaufszettel&r. Links wählst du ein Ziel, rechts steht, was du bringen musst und welches Organ noch fehlt."
-		"Der grüne Knopf startet: Das Haus nimmt aus deinem Inventar, was es braucht, und stellt alle Schalter selbst. Unten geht es zu &bRäume&r, &bLager&r und &bStil, AE2, Extras&r."
+		"Der grüne Knopf startet: Das Haus nimmt aus deinem Inventar und dem ME-Lager, was es braucht, und stellt alle Schalter selbst. Unten geht es zu &bRäume&r, &bLager&r und &bStil, AE2, Extras&r."
 	]
 	"quest.43FB586D4C558649.title": "Schau mir in die Augen"
 	"quest.44B22EC22E09AB07.quest_desc": [
