@@ -154,9 +154,7 @@ EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten
            ("minecraft:stick copper_ingot", "chisel:chisel"), ("smooth_quartz", "herbsandharvest:dinner_plate"),
            ("emerald_block polished_deepslate quartz_slab iron_bars", "pylons:infusion_pylon"),
            ("hay_block polished_deepslate quartz_slab iron_bars", "pylons:harvester_pylon")]
-# Iron Jetpacks baut seine Rezepte erst im Spiel, sie stehen nicht in der Ausgabe von export.js
-EIGENE += [("ironjetpacks:strap ironjetpacks:basic_coil oak_planks redstone", "ironjetpacks:jetpack"),
-           ("diamond netherrack netherite_scrap", "netherite_upgrade_smithing_template")]
+EIGENE += [("diamond netherrack netherite_scrap", "netherite_upgrade_smithing_template")]
 EIGENE += [("smooth_stone oak_log", "cobblegengalore:block_gen_stone")]  # 45_steingenerator.js
 # 47_naturbloecke.js
 EIGENE += [("dirt hanging_roots", "rooted_dirt"), ("netherrack crimson_fungus", "crimson_nylium"), ("netherrack warped_fungus", "warped_nylium"),

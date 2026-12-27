@@ -106,10 +106,6 @@ def kapitel(Kapitel):
         Klick mit dem Verbindungswerkzeug erst die Steuerung an, dann deine Schubladen. Danach ist alles ein Lager.
         Mit einem Speicherbus an der Steuerung sieht später auch dein ME-Netz hinein.
         """, ["lagersteuerung", "schublade"], [("minecraft:quartz", 16), 50])
-    q("jetpack", "Bitte anschnallen", 12, -6, ["ironjetpacks:jetpack"], """
-        Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen.
-        &bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst.
-        """, "fluxsteuerung", [("minecraft:leather", 8), 60])
     q("zeitflasche", "Zeit sparen", 0, 4, ["tiab:time_in_a_bottle"], """
         Die Flasche sammelt Zeit, solange du sie bei dir trägst. Schleichen und Rechtsklick auf eine Maschine oder Pflanze, und dort vergeht alles schneller.
         Jeder weitere Klick verdoppelt das Tempo. Unsere eigenen Mods wie Planet, Sturm oder Weltenbaum behalten ihr Tempo.

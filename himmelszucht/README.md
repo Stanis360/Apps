@@ -28,7 +28,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Kapitel | Inhalt | Quests |
 |---|---|---|
 | 1. Allein im Nichts | Insel, Garten, Wahl des Rohstoff-Wegs, erster Diamant | 62 |
-| 2. Strom und Vorrat | Wahl des Strom-Wegs, Flux Networks, Himmelszentrale, Lager | 31 |
+| 2. Strom und Vorrat | Wahl des Strom-Wegs, Flux Networks, Himmelszentrale, Lager | 30 |
 | 3. Die kleine Stadt | Stadt im Glas, Winzgetriebe und Winzlinsen | 18 |
 | 4. Das Schwarze Loch | Mob-Beute aus Schatten, Netherstern | 34 |
 | 5. Der Weltenbaum | Früchte kreuzen, Sternweber | 40 |
@@ -51,6 +51,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Weide am Himmel | freiwillig: Tiere auf einer Wolke liefern Wolle, Leder, Milch und mehr am Seil in die Kiste | 17 |
 | Labor voller Schleime | freiwillig: Schleime im Glas pressen, mischen, sägen und düngen, ohne Strom und Rohre | 16 |
 | Das Haus, das lebt | freiwillig: ein begehbares Haus mit Organen, das Erz frisst und zur Residenz wächst | 41 |
+| Flügel, die wachsen | freiwillig: Flügel, die mit jedem Kilometer stärker werden, ganz ohne Strom | 10 |
 | Viele kleine Helfer | freiwillig: Ameisen hinter Glas schmelzen, sortieren, bauen und ernten | 14 |
 | Träume hinter Glas | freiwillig: Fische züchten, die der ganzen Insel Boni geben | 17 |
 | Metall unter Sternen | freiwillig: Erz im Tiegel schmelzen, Barren gießen, Legierungen aus Sternenlicht mischen | 27 |
@@ -84,7 +85,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - Der **Geist aus Happy Hallows** ist abgeschaltet, er würde das Spiel abstürzen lassen.
 - **Zwei Meißel**: Der von Rechiseled ist aus Eisen, der von Chisel Reborn aus Kupfer.
 - **Maschinen laufen weiter**, auch wenn du weit weg bist: **M** öffnet die Karte, **C** die Chunks. Erst mit der Maus über die Insel ziehen, dann mit gehaltener Umschalttaste noch einmal. 100 Chunks sind frei. Die Minikarte ist aus, weil sie über dem Nichts schwarz bleibt; die Taste dafür lässt sich in den Optionen festlegen.
-- **Jetpacks** gibt es schon aus Holz. **Alt + V** schaltet sie ein, **Alt + H** lässt dich schweben.
+- **Wachsende Flügel** baust du aus sechs Federn, einem Faden und einem Kupferbarren. **N** tippen öffnet ihr Menü, **N** halten fliegt ab Stufe 5 heim. Je mehr du fliegst, desto mehr können sie: frei fliegen, auffangen, Boost, Schweben, Sturzflug. Sie ersetzen Iron Jetpacks, alte Jetpacks werden zu Flügeln der Stufe 2.
 - **Zeit in der Flasche** und das **Schrumpfgerät** wirken mit Schleichen und Rechtsklick. Unsere eigenen Mods lassen sich nicht beschleunigen, sie behalten ihr Tempo. Das Gerät für die Kompakträume heißt zur Unterscheidung Raumschrumpfer.
 - **Schubladen** von Functional Storage fassen 32 Stapel einer Sorte, **Endertruhen** teilen ihren Inhalt überall.
 - **Netherit-Vorlagen** gibt es an der Werkbank: sieben Diamanten, ein Netherrack und ein Netheritschrott.

@@ -1181,43 +1181,6 @@
 			optional: true
 		}
 		{
-			id: "4EE80A9A02F562CB"
-			shape: "circle"
-			size: 1.0d
-			x: 12.0d
-			y: -6.0d
-			tasks: [
-				{
-					id: "1096B1A627DE20F3"
-					item: {
-						count: 1
-						id: "ironjetpacks:jetpack"
-					}
-					type: "item"
-				}
-			]
-			rewards: [
-				{
-					id: "7CA22EB7A407759B"
-					item: {
-						count: 1
-						id: "minecraft:leather"
-					}
-					type: "item"
-					count: 8
-				}
-				{
-					id: "3C6FCFCB6B6BD61B"
-					type: "xp"
-					xp: 60
-				}
-			]
-			dependencies: [
-				"37F14005B90A59C5"
-			]
-			optional: true
-		}
-		{
 			id: "0C1AF41E3EADF935"
 			shape: "circle"
 			size: 1.0d

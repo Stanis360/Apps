@@ -99,6 +99,10 @@
 		"Catch, defeat or tame nightmares, all optional"
 	]
 	"chapter.5837E29B109F8EA9.title": "What Wriggles in the Net at Night"
+	"chapter.58FC8453F003C8E3.chapter_subtitle": [
+		"From fluff to star flight: the more you fly, the more they can do"
+	]
+	"chapter.58FC8453F003C8E3.title": "Wings That Grow"
 	"chapter.5C1CB278C931295B.chapter_subtitle": [
 		"Everything you have ever built, for one single star"
 	]
@@ -451,6 +455,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy hall is standing&r."
 	]
 	"quest.0929C51341834A7F.title": "The First Hall"
+	"quest.092F3B48963847A5.quest_desc": [
+		"&bRoll&r: double-tap left or right in flight. Nothing can hit you while you roll."
+		"&bDive&r: press sneak while boosting and fly into the ground. The shockwave hits monsters, blocks stay intact."
+	]
+	"quest.092F3B48963847A5.title": "Impact"
 	"quest.0932484D6E9944ED.quest_desc": [
 		"Soft, rare and needed for every better circuit."
 	]
@@ -700,6 +709,11 @@
 		"You can switch back to &bTargeted&r at any time. In the Planet Capsule it stays mixed and delivers every ore in the solar system."
 	]
 	"quest.0FAECFD160CFE201.title": "A Bit of Everything"
+	"quest.0FC69439D60F3F7F.quest_desc": [
+		"From level 2, the wings catch you when you fall into the void and take you back to where you last stood safely."
+		"To try it out: jump off the island and press nothing."
+	]
+	"quest.0FC69439D60F3F7F.title": "Got You!"
 	"quest.0FE77A12AE184AF1.quest_desc": [
 		"Without meteorites you make the presses yourself: sky stone in the middle, iron in the corners, plus silicon, gold, diamond or certus quartz."
 	]
@@ -924,6 +938,11 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bTook experience out of the socket&r."
 	]
 	"quest.163732675499C8ED.title": "Levels to Take Away"
+	"quest.16389545C0A8D845.quest_desc": [
+		"&bBoost&r: hold forward and the sprint key in flight and you shoot off at 40 blocks per second to where you look. The wind for it refills by itself."
+		"&bHover&r: sneak and jump together. You stand still and dig at full speed in mid-air."
+	]
+	"quest.16389545C0A8D845.title": "Full Throttle"
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Double the yield once more. Beyond it lies the &bCrystal Age&r with platinum, iridium and end stone."
 		""
@@ -1369,6 +1388,11 @@
 		"At heat 10 and pressure 10 the crust holds mostly coal."
 	]
 	"quest.23C5E5E0B11FE1DD.title": "The Planet Bears Fruit"
+	"quest.23E1F232F693EFF9.quest_desc": [
+		"After &e15 kilometres&r in the air, level 3 costs 16 diamonds or 16 star steel ingots in the menu."
+		"The distance counts from the last level. Flying with the pylon counts too."
+	]
+	"quest.23E1F232F693EFF9.title": "Updraft"
 	"quest.23F3795A674526CD.quest_desc": [
 		"Now oceans, crystal islands and villages drift by. An ocean island also gives endless water on the side."
 	]
@@ -1601,6 +1625,10 @@
 		"With your solar system behind you it goes much faster than the first time. Choose the paths in chapters 1 and 2, then their chapters appear."
 	]
 	"quest.2A1D8D9B1CC1F06F.title": "Six Rays"
+	"quest.2A5A1C2FFEDCFD8D.quest_desc": [
+		"Hold &bN&r until the ring is full. The wings take you from any dimension to your bed, or to a place you chose in the menu."
+	]
+	"quest.2A5A1C2FFEDCFD8D.title": "Homesick"
 	"quest.2A5AE8890A1D404D.quest_desc": [
 		"A chest in the middle, a sapling below, logs left and right. Put the nest right next to the forest soil."
 		"A chest next to the nest fills up with the harvest."
@@ -1881,6 +1909,11 @@
 		"&bTime Rift Mine:&r “The Turning”. Let the rift collapse with the Turning Igniter and collect the four Eternal Moments."
 	]
 	"quest.3220DD71D9BEDBE3.title": "Back to the Beginning"
+	"quest.32A6EA8D495E49A5.quest_desc": [
+		"Fly &e500 metres&r, then the wings want to grow. Tap &bN&r for their menu and click &bGrow&r. It costs 16 iron ingots."
+		"From now on you fly freely as in creative mode: press jump twice quickly. There is no limit."
+	]
+	"quest.32A6EA8D495E49A5.title": "Leaving the Nest"
 	"quest.32EE76BA0B43CF0F.quest_desc": [
 		"If the rift does collapse, every net saves 15% more. The recipe contains a relic of the Ice Age."
 	]
@@ -2816,11 +2849,6 @@
 		"12% less power and mass each. If you are short on power right now, start with this."
 	]
 	"quest.4EAF4E947DBFE043.title": "Less Hunger"
-	"quest.4EE80A9A02F562CB.quest_desc": [
-		"Straps, energy cell, thrusters: the first jetpack is made of wood and flies already. Each better tier is made from the one before."
-		"&bAlt + V&r turns it on, &bAlt + H&r makes you hover. The Flux Controller charges it while you fly."
-	]
-	"quest.4EE80A9A02F562CB.title": "Please Fasten Your Seatbelt"
 	"quest.4F298D640186D107.quest_desc": [
 		"A harvest chamber at the very top of the wall brings in ripe plants from around the nest, and one seed stays in the field."
 		"No ant leaves the glass for this."
@@ -2916,6 +2944,14 @@
 		"&6Only turns green after:&r “Core Tier 3: Ember” and “A Real City” (Chapter 3: The Little City)."
 	]
 	"quest.51BE4CC07D675EFD.title": "A Moon Rises"
+	"quest.51C5C4D5F52CDAC7.quest_desc": [
+		"Craft the &bGrowing Wings&r from six feathers, one string and one copper ingot, then right-click to put them on your back."
+		"They go with any armour, need no power and stay on even after death. You no longer take fall damage."
+		"In the air you can flap three times with the jump key. Hold it to glide."
+		""
+		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+	]
+	"quest.51C5C4D5F52CDAC7.title": "Fluff on Your Back"
 	"quest.51CFCBA8973E5249.quest_desc": [
 		"Singularity, ender pearl dust, sky stone dust and lava. One turns into two halves."
 	]
@@ -3277,6 +3313,10 @@
 		"Less water, less heat, less dust."
 	]
 	"quest.5E2AE4584191CDBD.title": "Thrifty Weather"
+	"quest.5E86FE03E8998375.quest_desc": [
+		"Level 4 waits &e60 kilometres&r further on. It costs four netherite ingots or four nova ingots. Boost then reaches 60 blocks per second."
+	]
+	"quest.5E86FE03E8998375.title": "Storm Bird"
 	"quest.5E962E6B11083A25.quest_desc": [
 		"Let a song play until the resonance is full. Every change costs a little of it, while a &bnew&r chord adds a lot."
 	]
@@ -3925,6 +3965,11 @@
 		"Counters, wall cabinets and a sink. Terracotta is made from clay in the furnace."
 	]
 	"quest.729748C3547A14F5.title": "A Whole Row of Kitchen"
+	"quest.72C24455B6A8C8F3.quest_desc": [
+		"The menu on &bN&r offers three looks: Feather, Star and Living. Switching is free. Wear each of them once."
+		"If they bother you on the ground, you can hide them there."
+	]
+	"quest.72C24455B6A8C8F3.title": "Three Times Pretty"
 	"quest.72C27DFE1AA7EBC5.quest_desc": [
 		"Time runs faster close to the hole, and the lens directs that onto your machines."
 		"Every extra tick costs power, so keep an eye on your storage."
@@ -4079,6 +4124,10 @@
 		"Use an Entro Seed on a Fluix Block. Entro Crystals then grow on the block, and you can harvest them."
 	]
 	"quest.78D186789554DE9B.title": "Entro"
+	"quest.78D2F8DF22DB27A5.quest_desc": [
+		"The last level: &e200 kilometres&r and four nether stars or four void steel ingots. Boost takes you to 90 blocks per second for 30 seconds."
+	]
+	"quest.78D2F8DF22DB27A5.title": "Star Flight"
 	"quest.79599E8A500B8DCD.quest_desc": [
 		"Eight copper ingots around a coal or charcoal make a &bMetal Egg&r."
 		""

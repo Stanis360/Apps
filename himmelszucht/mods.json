@@ -294,13 +294,6 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/crystalix"
  },
  {
-  "name": "Cucumber Library",
-  "projekt": 272335,
-  "datei": 8035802,
-  "jar": "Cucumber-1.21.1-8.0.16.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/cucumber"
- },
- {
   "name": "Curios API",
   "projekt": 309927,
   "datei": 9806453,
@@ -558,13 +551,6 @@
   "datei": 7034259,
   "jar": "ironfurnaces-neoforge-1.21.1-4.3.2.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/iron-furnaces"
- },
- {
-  "name": "Iron Jetpacks",
-  "projekt": 284497,
-  "datei": 7105279,
-  "jar": "IronJetpacks-1.21.1-8.0.11.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/iron-jetpacks"
  },
  {
   "name": "Jade Addons (Neo/Forge)",

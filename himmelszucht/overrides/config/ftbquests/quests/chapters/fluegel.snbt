@@ -1,0 +1,407 @@
+{
+	autofocus_id: "51C5C4D5F52CDAC7"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "fluegel"
+	group: "41B925FF36B8108D"
+	icon: {
+		id: "himmelsfluegel:wings"
+	}
+	id: "58FC8453F003C8E3"
+	order_index: 24
+	quest_links: [ ]
+	quests: [
+		{
+			id: "51C5C4D5F52CDAC7"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:root"
+					criterion: ""
+					id: "390156911470829F"
+					type: "advancement"
+				}
+				{
+					advancement: "himmelsfluegel:worn"
+					criterion: ""
+					id: "6F8AFBA05CAA6DEF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "5BB97980094AFD35"
+					item: {
+						count: 1
+						id: "minecraft:feather"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "647DC5598FC98379"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"268BAE55CD284083"
+			]
+			icon: {
+				id: "himmelsfluegel:wings"
+			}
+		}
+		{
+			id: "32A6EA8D495E49A5"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_2"
+					criterion: ""
+					id: "489E01234B2745DF"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "6F60AC15A741F001"
+					item: {
+						count: 1
+						id: "minecraft:golden_carrot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "34C968D2C2BABD13"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"51C5C4D5F52CDAC7"
+			]
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+		}
+		{
+			id: "0FC69439D60F3F7F"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:caught"
+					criterion: ""
+					id: "2839519052CD5293"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "2F7B14F28C94A997"
+					item: {
+						count: 1
+						id: "minecraft:cookie"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "3E5FC8D1CF21773B"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"32A6EA8D495E49A5"
+			]
+			icon: {
+				id: "minecraft:slime_ball"
+			}
+			optional: true
+		}
+		{
+			id: "72C24455B6A8C8F3"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:all_looks"
+					criterion: ""
+					id: "6161581566A9A539"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "43D912F489186A33"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "58240959D3B7FA3F"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"51C5C4D5F52CDAC7"
+			]
+			icon: {
+				id: "minecraft:amethyst_shard"
+			}
+			optional: true
+		}
+		{
+			id: "23E1F232F693EFF9"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_3"
+					criterion: ""
+					id: "6F336CB82CE46F65"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "3368B4521C57996B"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "0845AF36523E3FA3"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"32A6EA8D495E49A5"
+			]
+			icon: {
+				id: "minecraft:diamond"
+			}
+		}
+		{
+			id: "16389545C0A8D845"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:boosted"
+					criterion: ""
+					id: "41EE7E8181A3AD6D"
+					type: "advancement"
+				}
+				{
+					advancement: "himmelsfluegel:hovered"
+					criterion: ""
+					id: "44B2258D0C7CFF11"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "72017CB2E5CFCAAF"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "53163EE506AC25A9"
+					type: "xp"
+					xp: 80
+				}
+			]
+			dependencies: [
+				"23E1F232F693EFF9"
+			]
+			icon: {
+				id: "minecraft:firework_rocket"
+			}
+			optional: true
+		}
+		{
+			id: "5E86FE03E8998375"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_4"
+					criterion: ""
+					id: "26D8240A924AA7D1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "141D62D1BCF68C55"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6ACC093B7D372CBD"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"23E1F232F693EFF9"
+			]
+			icon: {
+				id: "minecraft:netherite_ingot"
+			}
+		}
+		{
+			id: "092F3B48963847A5"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:rolled"
+					criterion: ""
+					id: "0DD344E5E6D265EB"
+					type: "advancement"
+				}
+				{
+					advancement: "himmelsfluegel:shockwave"
+					criterion: ""
+					id: "4D82251213A4A5D7"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "26F4DA877568C02D"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "64EB55B2E4278B4F"
+					type: "xp"
+					xp: 120
+				}
+			]
+			dependencies: [
+				"5E86FE03E8998375"
+			]
+			icon: {
+				id: "minecraft:mace"
+			}
+			optional: true
+		}
+		{
+			id: "78D2F8DF22DB27A5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 8.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:stage_5"
+					criterion: ""
+					id: "6939E8D80937362D"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0FDA715BC9624073"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "306162BE2D6ABCDB"
+					type: "xp"
+					xp: 600
+				}
+			]
+			dependencies: [
+				"5E86FE03E8998375"
+			]
+			icon: {
+				id: "minecraft:nether_star"
+			}
+		}
+		{
+			id: "2A5A1C2FFEDCFD8D"
+			shape: "circle"
+			size: 1.0d
+			x: 8.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "himmelsfluegel:home"
+					criterion: ""
+					id: "5D5592CE358F63E1"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1F44C166ABE8DC2F"
+					item: {
+						count: 1
+						id: "minecraft:cake"
+					}
+					type: "item"
+				}
+				{
+					id: "584D390B069116F9"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"78D2F8DF22DB27A5"
+			]
+			icon: {
+				id: "minecraft:red_bed"
+			}
+			optional: true
+		}
+	]
+}

@@ -99,6 +99,10 @@
 		"Albträume fangen, besiegen oder zähmen, alles freiwillig"
 	]
 	"chapter.5837E29B109F8EA9.title": "Was nachts im Netz zappelt"
+	"chapter.58FC8453F003C8E3.chapter_subtitle": [
+		"Vom Flaum zum Sternenflug: Je mehr du fliegst, desto mehr können sie"
+	]
+	"chapter.58FC8453F003C8E3.title": "Flügel, die wachsen"
 	"chapter.5C1CB278C931295B.chapter_subtitle": [
 		"Alles, was du je gebaut hast, für einen einzigen Stern"
 	]
@@ -451,6 +455,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Halle steht&r."
 	]
 	"quest.0929C51341834A7F.title": "Die erste Halle"
+	"quest.092F3B48963847A5.quest_desc": [
+		"&bRolle&r: Tipp im Flug zweimal schnell nach links oder rechts. Solange du rollst, trifft dich nichts."
+		"&bSturzflug&r: Drück beim Boost zusätzlich die Taste zum Ducken und flieg in den Boden. Die Druckwelle trifft Monster, Blöcke bleiben heil."
+	]
+	"quest.092F3B48963847A5.title": "Einschlag"
 	"quest.0932484D6E9944ED.quest_desc": [
 		"Weich, selten und für jede bessere Schaltung nötig."
 	]
@@ -700,6 +709,11 @@
 		"Du kannst jederzeit zurück auf &bGezielt&r stellen. In der Planetenkapsel bleibt er gemischt und liefert im Sonnensystem jedes Erz."
 	]
 	"quest.0FAECFD160CFE201.title": "Von allem etwas"
+	"quest.0FC69439D60F3F7F.quest_desc": [
+		"Ab Stufe 2 fangen dich die Flügel auf, wenn du ins Nichts fällst, und bringen dich dorthin zurück, wo du zuletzt sicher gestanden hast."
+		"Zum Ausprobieren: Spring von der Insel und drück nichts."
+	]
+	"quest.0FC69439D60F3F7F.title": "Hab dich!"
 	"quest.0FE77A12AE184AF1.quest_desc": [
 		"Ohne Meteoriten baust du die Pressen selbst: Himmelsstein in die Mitte, Eisen in die Ecken, dazu Silizium, Gold, Diamant oder Certusquarz."
 	]
@@ -924,6 +938,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bErfahrung aus dem Sockel geholt&r."
 	]
 	"quest.163732675499C8ED.title": "Level zum Mitnehmen"
+	"quest.16389545C0A8D845.quest_desc": [
+		"&bBoost&r: Halte im Flug vorwärts und die Sprinttaste, dann schießt du mit 40 Blöcken pro Sekunde dorthin, wohin du schaust. Der Wind dafür füllt sich von selbst."
+		"&bSchweben&r: Ducken und Leertaste zusammen. So stehst du still und gräbst in der Luft mit vollem Tempo."
+	]
+	"quest.16389545C0A8D845.title": "Vollgas in der Luft"
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Noch einmal doppelte Ausbeute. Dahinter liegt die &bKristallzeit&r mit Platin, Iridium und Endstein."
 		""
@@ -1369,6 +1388,11 @@
 		"Bei Hitze 10 und Druck 10 steckt vor allem Kohle in der Kruste."
 	]
 	"quest.23C5E5E0B11FE1DD.title": "Der Planet trägt Früchte"
+	"quest.23E1F232F693EFF9.quest_desc": [
+		"Nach &e15 Kilometern&r in der Luft kostet Stufe 3 im Menü 16 Diamanten oder 16 Barren Sternenstahl."
+		"Gezählt wird ab der letzten Stufe. Der Flug mit dem Pylon zählt auch."
+	]
+	"quest.23E1F232F693EFF9.title": "Aufwind"
 	"quest.23F3795A674526CD.quest_desc": [
 		"Jetzt treiben Ozeane, Kristallinseln und Dörfer vorbei. Eine Ozeaninsel liefert nebenbei endlos Wasser."
 	]
@@ -1601,6 +1625,10 @@
 		"Mit deinem Sonnensystem im Rücken geht das viel schneller als beim ersten Mal. Wähl die Wege in Kapitel 1 und 2, dann erscheinen ihre Kapitel."
 	]
 	"quest.2A1D8D9B1CC1F06F.title": "Sechs Strahlen"
+	"quest.2A5A1C2FFEDCFD8D.quest_desc": [
+		"Halte &bN&r, bis der Ring voll ist. Die Flügel bringen dich aus jeder Dimension zu deinem Bett oder zu einem Ort, den du dir im Menü gemerkt hast."
+	]
+	"quest.2A5A1C2FFEDCFD8D.title": "Heimweh"
 	"quest.2A5AE8890A1D404D.quest_desc": [
 		"Eine Truhe in die Mitte, einen Setzling darunter, Stämme links und rechts. Stell das Nest direkt neben den Waldboden."
 		"Eine Kiste neben dem Nest füllt sich mit der Ernte."
@@ -1881,6 +1909,11 @@
 		"&bZeitriss-Mine:&r „Zeitenwende“. Lass den Riss mit dem Wendezünder zusammenbrechen und hol die vier Ewigen Augenblicke."
 	]
 	"quest.3220DD71D9BEDBE3.title": "Alles auf Anfang"
+	"quest.32A6EA8D495E49A5.quest_desc": [
+		"Flieg &e500 Meter&r, dann wollen die Flügel wachsen. Tipp &bN&r für ihr Menü und klick auf &bWachsen&r. Es kostet 16 Eisenbarren."
+		"Ab jetzt fliegst du frei wie im Kreativmodus: zweimal schnell die Leertaste. Eine Grenze gibt es nicht."
+	]
+	"quest.32A6EA8D495E49A5.title": "Raus aus dem Nest"
 	"quest.32EE76BA0B43CF0F.quest_desc": [
 		"Bricht der Riss doch einmal zusammen, rettet jedes Netz 15 % mehr. Im Rezept steckt ein Relikt der Eiszeit."
 	]
@@ -2816,11 +2849,6 @@
 		"Pro Stück 12 % weniger Strom und Masse. Wenn dein Strom gerade knapp ist, fang hiermit an."
 	]
 	"quest.4EAF4E947DBFE043.title": "Weniger Hunger"
-	"quest.4EE80A9A02F562CB.quest_desc": [
-		"Riemen, Energiezelle, Triebwerke: das erste Jetpack ist aus Holz und fliegt schon. Jede bessere Stufe entsteht aus der vorigen."
-		"&bAlt + V&r schaltet es ein, &bAlt + H&r lässt dich schweben. Die Flux-Steuerung lädt es auf, während du fliegst."
-	]
-	"quest.4EE80A9A02F562CB.title": "Bitte anschnallen"
 	"quest.4F298D640186D107.quest_desc": [
 		"Eine Erntekammer ganz oben in der Wand holt reife Pflanzen rund um das Nest, und ein Samen bleibt im Feld."
 		"Keine Ameise verlässt dafür das Glas."
@@ -2916,6 +2944,14 @@
 		"&6Wird erst grün nach:&r „Kernstufe 3: Glut“ und „Eine richtige Stadt“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.51BE4CC07D675EFD.title": "Ein Mond geht auf"
+	"quest.51C5C4D5F52CDAC7.quest_desc": [
+		"Bau die &bWachsenden Flügel&r aus sechs Federn, einem Faden und einem Kupferbarren und setz sie mit einem Rechtsklick auf den Rücken."
+		"Sie passen zu jeder Rüstung, brauchen keinen Strom und bleiben auch nach dem Tod dran. Fallschaden bekommst du damit nicht mehr."
+		"In der Luft kannst du dreimal mit der Leertaste flattern. Hältst du sie, gleitest du."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+	]
+	"quest.51C5C4D5F52CDAC7.title": "Flaum am Rücken"
 	"quest.51CFCBA8973E5249.quest_desc": [
 		"Singularität, Enderperlenstaub, Himmelssteinstaub und Lava. Aus einer werden zwei halbe."
 	]
@@ -3277,6 +3313,10 @@
 		"Weniger Wasser, weniger Wärme, weniger Staub."
 	]
 	"quest.5E2AE4584191CDBD.title": "Sparsames Wetter"
+	"quest.5E86FE03E8998375.quest_desc": [
+		"&e60 Kilometer&r weiter wartet Stufe 4. Sie kostet vier Netheritbarren oder vier Barren Nova. Der Boost schafft danach 60 Blöcke pro Sekunde."
+	]
+	"quest.5E86FE03E8998375.title": "Sturmvogel"
 	"quest.5E962E6B11083A25.quest_desc": [
 		"Lass ein Lied laufen, bis die Resonanz voll ist. Jede Änderung kostet ein wenig davon, ein &bneuer&r Klang bringt dagegen viel."
 	]
@@ -3925,6 +3965,11 @@
 		"Unterschränke, Hängeschränke und eine Spüle. Terrakotta entsteht aus Ton im Ofen."
 	]
 	"quest.729748C3547A14F5.title": "Eine ganze Küchenzeile"
+	"quest.72C24455B6A8C8F3.quest_desc": [
+		"Im Menü auf &bN&r gibt es drei Arten: Federn, Sterne und Lebend. Der Wechsel kostet nichts. Trag jede einmal."
+		"Stören sie dich am Boden, kannst du sie dort verstecken."
+	]
+	"quest.72C24455B6A8C8F3.title": "Dreimal schön"
 	"quest.72C27DFE1AA7EBC5.quest_desc": [
 		"Nahe am Loch läuft die Zeit schneller, und die Linse lenkt das auf deine Maschinen."
 		"Jeder zusätzliche Tick kostet Strom, behalte also deinen Speicher im Blick."
@@ -4079,6 +4124,10 @@
 		"Setz einen Entro-Samen auf einen Fluixblock. Auf dem Block wachsen dann Entro-Kristalle, die du abbauen kannst."
 	]
 	"quest.78D186789554DE9B.title": "Entro"
+	"quest.78D2F8DF22DB27A5.quest_desc": [
+		"Die letzte Stufe: &e200 Kilometer&r und vier Nethersterne oder vier Barren Leerenstahl. Mit Boost fliegst du 90 Blöcke pro Sekunde, 30 Sekunden lang."
+	]
+	"quest.78D2F8DF22DB27A5.title": "Sternenflug"
 	"quest.79599E8A500B8DCD.quest_desc": [
 		"Acht Kupferbarren um eine Kohle oder Holzkohle ergeben ein &bMetall-Ei&r."
 		""
