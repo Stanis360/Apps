@@ -8,7 +8,7 @@ Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.6.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.10.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -23,14 +23,24 @@ Rechtsklick auf ein Auge öffnet das Menü. Rechtsklick auf einen Sockel mit lee
 
 ## Das Menü
 
-| Reiter | Was du dort machst |
-|---|---|
-| **Räume** (Rooms) | Organe einsetzen und umziehen, ein Stockwerk nach dem anderen. Zieh ein Organ auf den Namen eines anderen Stockwerks, um es dorthin zu bringen. Klick auf ein Organ zeigt, was es tut und was ihm fehlt, dort sind auch seine Schalter |
-| **Rezepte** (Recipes) | Such ein Ding oder einen Saft, zum Beispiel „Living Diamond“ oder „Pure Gold Pulp“. Du siehst jeden Schritt durch das Haus und kannst ausgeschaltete Schritte gleich einschalten. Klick auf eine Zutat zeigt, wie man sie macht, Klick auf einen Schritt führt zum Raum |
-| **Lager** (Storage) | Vorrat und Säfte. Klick holt einen Stapel, Umschalt-Klick alles, mit etwas in der Hand fütterst du |
-| **Haus** (House) | Wachsen, AE2-Raum, Stil, Aufträge aus AE2 und Überfluss |
+Das Menü öffnet mit dem **Einkaufszettel** (Shopping list):
 
-Ist kein Raum gewählt, steht bei den Räumen rechts, **was dem Haus gerade fehlt**, mit einem Knopf zum passenden Rezept. Die rote Zahl am Reiter sagt, wie viele Dinge fehlen. In den Rezepten heißt Grün: läuft. Gelb: nur ein Schalter ist aus. Rot: es fehlt ein Raum oder ein Nachbar.
+1. **Links ein Ziel wählen:** die nächste Größe, den AE2-Raum, eines der lebenden Metalle, ein Teil vom Anzug oder über „Search...“ alles andere, was das Haus machen kann. Bei Dingen stellst du oben mit − und + ein, wie viele du haben willst.
+2. **Rechts sehen, was du bringst.** Unter „You bring“ stehen alle normalen Zutaten zusammen, auch die für die Zwischenschritte, und jedes Organ, das dein Haus dafür noch nicht hat. Gezählt wird, was im Haus liegt und was du dabeihast. Grüner Haken: genug da. Rot mit Kreuz: Das fehlt noch.
+3. **Fehlende Organe einsetzen.** Unter „In the house“ steht, welches Organ fehlt oder neben welchem es sitzen muss. Hast du es dabei, setzt es „Put it in“ an den besten Platz. Hängt es nur am falschen Ort, zieht es mit „Move it“ um. Ist kein Raum frei, kommt mit „Swap it in“ ein doppeltes Organ dafür heraus und in dein Inventar.
+4. **Auf den grünen Knopf drücken.** Das Haus nimmt aus deinem Inventar, was es braucht, und arbeitet, bis das Ziel fertig ist. Zutaten darfst du auch später bringen, per Hand, Kiste oder Rohr.
+
+Schalter musst du dafür keine stellen. Das Haus macht jeden Zwischenschritt genau so oft, wie es nötig ist, und was der Zettel braucht, geht solange weder in die Kiste hinten noch in Rohre. Ist alles fertig, bekommst du eine Nachricht. Wachsen lässt du das Haus dann selbst mit „Grow now“. Es arbeitet immer an einem Zettel, ein neuer ersetzt den alten. „How“ zeigt die einzelnen Schritte durch das Haus.
+
+Unten geht es zu den anderen Seiten:
+
+| Seite | Was du dort machst |
+|---|---|
+| **Räume** (Rooms) | Organe einsetzen, umziehen und verbessern, ein Stockwerk nach dem anderen. Zieh ein Organ auf den Namen eines anderen Stockwerks, um es dorthin zu bringen. Klick auf ein Organ zeigt, was es tut und was ihm fehlt. Dort sind auch seine Schalter für alles, was **dauernd** laufen soll |
+| **Lager** (Storage) | Vorrat und Säfte. Klick holt einen Stapel, Umschalt-Klick alles, mit etwas in der Hand fütterst du |
+| **Stil, AE2, Extras** (Style, AE2, extras) | Stil, Aufträge aus AE2, Überfluss, Wachsen und AE2-Raum |
+
+Ist kein Raum gewählt, steht bei den Räumen rechts, **was dem Haus gerade fehlt**. Die rote Zahl am Knopf „Rooms“ sagt, wie viele Dinge das sind.
 
 ## Die Organe
 
@@ -74,8 +84,8 @@ Wasser kommt aus einem Rohr, einem Eimer oder aus einer Wasserquelle vorn an der
 | 50 mB Sole | 200 mB Wasser | Nieren neben einer Lunge |
 | 50 mB Chlor und 50 mB Wasserstoff | 100 mB Sole | Lunge |
 | 500 mB Säure | 1 Schwefel oder Schwarzpulver, 100 mB Sauerstoff, 100 mB Wasser | Säuredrüse |
-| 2 Chitinplatten | 1 Knochenmehl, 100 mB Galle, 100 mB Wasserstoff | Knochenmark, im Menü einschalten |
-| ganz oxidiertes Kupfer | 1 Kupferblock jeder Form, 20 mB Sauerstoff | Lunge, im Menü einschalten |
+| 2 Chitinplatten | 1 Knochenmehl, 100 mB Galle, 100 mB Wasserstoff | Knochenmark, über den Einkaufszettel oder mit seinem Schalter |
+| ganz oxidiertes Kupfer | 1 Kupferblock jeder Form, 20 mB Sauerstoff | Lunge, über den Einkaufszettel oder mit ihrem Schalter |
 
 Alles bis zur Säure läuft von allein. Gase bleiben im Haus, du brauchst keine Rohre und Tanks. Ist von einem Gas zu viel da, pustet das Haus den Rest als Wolke aus dem Dach. Die Lunge steht also nicht still, nur weil niemand Wasserstoff braucht.
 
@@ -99,7 +109,7 @@ Nur Räume direkt daneben zählen: links, rechts, davor und dahinter, dazu der R
 
 ## Lebende Metalle
 
-Die Leber macht nur, was du im Menü einschaltest.
+Die Leber macht nur, was auf dem Einkaufszettel steht oder was du mit ihren Schaltern dauernd laufen lässt.
 
 | Ergebnis | Zutaten | muss daneben sitzen |
 |---|---|---|
@@ -118,7 +128,7 @@ Auch zum Einschalten: Der Magen macht Barren und Edelsteine zu Staub und zerklei
 
 ## Der lebende Anzug
 
-Häng die **Arme** in einen Raum und schalte im Menü ein, was sie bauen sollen. Jeder Schalter ist ein Auftrag für **ein Stück**, danach geht er von selbst aus. Fertiges landet wie alles andere hinten in der Kiste.
+Häng die **Arme** in einen Raum und wähl auf dem Einkaufszettel unter „Living Suit“, was sie bauen sollen. Auch ihre Schalter gehen noch, jeder ist ein Auftrag für **ein Stück** und danach von selbst wieder aus. Fertiges landet wie alles andere hinten in der Kiste.
 
 | Teil | Rüstung | Lebende Diamanten | Lebender Netherit | Chitinplatten |
 |---|---|---|---|---|
@@ -150,7 +160,7 @@ Ein eigenes Werkzeug baut das Haus nicht.
 
 ## Stil und Wohnräume
 
-**Stil:** Klick im Menü unter „Haus“ auf eines der vier Bilder. Das ganze Haus zieht sich um, so oft du willst und kostenlos.
+**Stil:** Klick im Menü unter „Style, AE2, extras“ auf eines der vier Bilder. Das ganze Haus zieht sich um, so oft du willst und kostenlos.
 
 | Stil | Aussehen |
 |---|---|
@@ -201,7 +211,7 @@ Wände, Glas und Treppen lassen sich nicht einzeln abbauen. Baust du den **Grund
 
 ## Der AE2-Raum
 
-Ab der zweiten Größe baust du ihn im Menü unter „Haus“ für **16 lebendes Eisen** rechts an. Du kannst das auch später machen, bei der letzten Größe gehört er von selbst dazu. Von da an wächst er mit dem Haus. **Was in einem Fach steht, bleibt dabei an seinem Platz** und hängt danach gleich wieder im Netz.
+Ab der zweiten Größe baust du ihn im Menü unter „Style, AE2, extras“ für **16 lebendes Eisen** rechts an. Du kannst das auch später machen, bei der letzten Größe gehört er von selbst dazu. Von da an wächst er mit dem Haus. **Was in einem Fach steht, bleibt dabei an seinem Platz** und hängt danach gleich wieder im Netz.
 
 | Größe | Fächer | große Nischen | Platz mit dem Haus (breit × tief) |
 |---|---|---|---|
@@ -211,7 +221,7 @@ Ab der zweiten Größe baust du ihn im Menü unter „Haus“ für **16 lebendes
 | Residenz | 216 | 2 | 51 × 28 |
 | letzte Größe | 297 | 3 | 60 × 28 |
 
-Steht dein AE2-Raum schon seit Version 0.8, ändert er sich nicht von selbst. Im Menü unter „Haus“ baust du die neuen Nischen mit **einem Klick kostenlos** an, oder sie kommen beim nächsten Wachsen dazu.
+Steht dein AE2-Raum schon seit Version 0.8, ändert er sich nicht von selbst. Im Menü unter „Style, AE2, extras“ baust du die neuen Nischen mit **einem Klick kostenlos** an, oder sie kommen beim nächsten Wachsen dazu.
 
 Hinein geht es durch die Tür in der Mitte der rechten Hauswand, ab der Residenz auch von vorn und über die Terrasse auf den Dachgarten. Er wächst nach rechts und nach hinten. Leg Kabel, Controller und Flux Point darum lieber **vorn oder links** ans Haus, sonst stehen sie beim nächsten Wachsen im Weg.
 
@@ -235,7 +245,7 @@ Das geht mit **jeder Größe**, auch mit der Hütte. Leg ein ME-Kabel **außen a
 - Aufträge kommen vor allem anderen dran. Alle passenden Organe arbeiten gleichzeitig daran.
 - Bei AE2 brauchst du wie immer einen Crafting-Speicher. Für große Mengen helfen Co-Prozessoren.
 
-Im Menü unter „Haus“ schaltest du um, was das Haus annimmt:
+Im Menü unter „Style, AE2, extras“ schaltest du um, was das Haus annimmt:
 
 | Schalter | im ME-Netz bestellbar |
 |---|---|
@@ -249,7 +259,7 @@ Baust du Organe um, während ein Auftrag läuft, kann sich der Weg ändern. Blei
 
 ### Lagerraum und Terminal in jeder Wand
 
-Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Nur an den Augen streichelst du damit das Haus. Dasselbe macht der Knopf im Menü unter „Haus“. Was in der Werkbank liegt, bleibt dort.
+Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Nur an den Augen streichelst du damit das Haus. Dasselbe macht der Knopf im Menü unter „Style, AE2, extras“. Was in der Werkbank liegt, bleibt dort.
 
 Der Wohnraum **Lager** hat bis zu 24 Regale. Sie zeigen, wovon am meisten da ist, und wie viel. Eine Sorte behält ihren Platz, solange sie dazugehört.
 
@@ -261,7 +271,7 @@ Ohne AE2 zeigen die Regale den Vorrat vom Haus.
 
 ### Überfluss
 
-Das Haus frisst, was im ME-Lager zu viel ist, und wird davon **für immer** besser. Ein Ende gibt es nicht. Von allein frisst es nichts. Im Menü unter „Haus“ stellst du ein, wie viel von jeder Sorte immer bleiben muss: 10 000 bis 100 Millionen. Nur was darüber liegt, verschwindet, alle zwei Sekunden ein Happen. Werkzeug, Verzaubertes, volle Rucksäcke und alles, was sich nicht stapeln lässt, rührt es nie an.
+Das Haus frisst, was im ME-Lager zu viel ist, und wird davon **für immer** besser. Ein Ende gibt es nicht. Von allein frisst es nichts. Im Menü unter „Style, AE2, extras“ stellst du ein, wie viel von jeder Sorte immer bleiben muss: 10 000 bis 100 Millionen. Nur was darüber liegt, verschwindet, alle zwei Sekunden ein Happen. Werkzeug, Verzaubertes, volle Rucksäcke und alles, was sich nicht stapeln lässt, rührt es nie an.
 
 Jede Sorte sättigt. Die ersten 1000 Stück bringen so viel wie die nächsten 2000 und die 4000 danach. **Viele Sorten bringen also mehr als sehr viel von einer.** Stufe 1 gibt es nach 1000 Stück einer Sorte, 50 Sorten zu je einer Million reichen für etwa Stufe 47.
 

@@ -18,16 +18,20 @@ import io.github.stanis360.lebendeswerk.work.Guide;
 import io.github.stanis360.lebendeswerk.work.Juices;
 import io.github.stanis360.lebendeswerk.work.Metabolism;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
+import io.github.stanis360.lebendeswerk.work.Seating;
+import io.github.stanis360.lebendeswerk.work.Shopping;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -45,17 +49,22 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Das Menü vom Haus mit vier Seiten: Räume mit den Organen, Rezepte mit dem Weg durch das Haus, Lager und das Haus selbst. Ist kein Raum gewählt,
- * steht rechts neben den Räumen, was dem Haus gerade fehlt.
+ * Das Menü vom Haus. Es öffnet mit dem Einkaufszettel: links ein Ziel, rechts alles, was man dafür bringt und was im Haus noch fehlt. Unten geht es zu den
+ * Räumen, zum Lager und zu Stil, AE2 und Überfluss. Ist kein Raum gewählt, steht rechts neben den Räumen, was dem Haus gerade fehlt.
  */
 public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
-    private enum Tab { ROOMS, RECIPES, STORAGE, HOUSE }
+    private enum Tab { LIST, ROOMS, STORAGE, HOUSE }
+
+    /** Was links vom Einkaufszettel steht: die großen Ziele, alles rund um den Anzug oder die Suche. */
+    private enum Pick { GOALS, SUIT, SEARCH }
 
     private static final int PAGE_X = 8;
     private static final int PAGE_Y = 28;
@@ -71,15 +80,17 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private static final int STOCK_Y = 34;
     private static final int STOCK_COLS = 13;
     private static final int STOCK_ROWS = 6;
+    /** Die Karten vom Einkaufszettel, darunter bleibt Platz für die Knöpfe zu den anderen Seiten. */
     private static final int LIST_X = 12;
     private static final int LIST_Y = 49;
-    private static final int LIST_W = 110;
-    private static final int LIST_ROW = 20;
+    private static final int LIST_W = 104;
+    private static final int LIST_H = 174;
+    private static final int LIST_ROW = 19;
     private static final int LIST_ROWS = 8;
-    private static final int WAY_X = 127;
-    private static final int WAY_W = 249;
+    private static final int WAY_X = 122;
+    private static final int WAY_W = 254;
     private static final int STEP_Y = 59;
-    private static final int STEP_H = 47;
+    private static final int STEP_H = 45;
     private static final int STEPS = 3;
 
     private static final int TEXT = 0xFFF1F2F4;
@@ -93,13 +104,18 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private static final int KEY = 0xFF43464D;
     private static final int KEY_OVER = 0xFF7C818B;
     private static final int CHOSEN = 0xFF6A4326;
+    private static final int GREEN = 0xFF5B9A3C;
+    private static final int ALARM = 0xFF4A2A26;
 
     /** Eine Fläche mit Hinweis. {@code item} ist das Ding darauf, für JEI. */
     private record Button(int x, int y, int w, int h, List<Component> tip, @Nullable ItemStack item, @Nullable Runnable click) {}
 
     private final List<Button> buttons = new ArrayList<>();
     private final List<AbstractWidget> hidden = new ArrayList<>();
-    private Tab tab = Tab.ROOMS;
+    private Tab tab = Tab.LIST;
+    private Pick pick = Pick.GOALS;
+    /** Statt des Zettels die einzelnen Schritte durch das Haus. */
+    private boolean steps;
     private int floor;
     private int selected;
     private int pressed = -1;
@@ -114,12 +130,22 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private EditBox search;
     private String searched = "";
     @Nullable
-    private Guide guide;
-    @Nullable
     private Ways guided;
     private List<Guide.Goal> found = List.of();
+    /** Das gewählte Ziel: der Schlüssel von einem Ding oder Saft, {@link NestBlockEntity#GROW} oder {@link NestBlockEntity#WING}. */
+    private String target = "";
     @Nullable
     private Guide.Goal goal;
+    private int amount = 1;
+    private int lineScroll;
+    @Nullable
+    private Shopping list;
+    private List<Shopping.Fix> fixes = List.of();
+    /** Wie die Organe nach dem Einsetzen säßen, oder null, wenn es nicht geht. */
+    private ItemStack @Nullable [] seats;
+    private ItemStack leftover = ItemStack.EMPTY;
+    /** Ob dafür nur Organe umziehen, die schon im Haus sind. */
+    private boolean moved;
     private final Map<Guide.Goal, Guide.Plan> plans = new HashMap<>();
     private long planned;
     private int mouseX;
@@ -131,13 +157,16 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         imageHeight = WorkMenu.HEIGHT;
         selected = menu.first;
         floor = selected >= 0 ? WorkMath.floor(selected) : 0;
+        if (selected >= 0) {
+            tab = Tab.ROOMS;
+        }
     }
 
     @Override
     protected void init() {
         super.init();
         hidden.clear();
-        search = new EditBox(font, leftPos + LIST_X + 4, topPos + 35, LIST_W - 8, 10, Component.translatable("gui.lebendeswerk.search"));
+        search = new EditBox(font, leftPos + LIST_X + 4, topPos + 36, LIST_W - 26, 10, Component.translatable("gui.lebendeswerk.search"));
         search.setBordered(false);
         search.setMaxLength(40);
         search.setHint(Component.translatable("gui.lebendeswerk.search").withStyle(ChatFormatting.DARK_GRAY));
@@ -168,8 +197,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
 
     private void open(Tab next) {
         tab = next;
-        search.visible = next == Tab.RECIPES;
-        if (next != Tab.RECIPES) {
+        search.visible = next == Tab.LIST && pick == Pick.SEARCH;
+        if (!search.visible) {
             setFocused(null);
         }
         menu.shownFloor = next == Tab.ROOMS ? floor : WorkMenu.NONE;
@@ -184,9 +213,28 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     }
 
     private void show(Guide.Goal next) {
-        goal = next;
+        show(next.key(), next.juice() != null ? 1000 : ways().guide().single(next) ? 1 : 8);
+    }
+
+    /** Öffnet den Einkaufszettel für ein Ziel. */
+    private void show(String next, int count) {
+        WorkState.Wish wish = menu.state.wish();
+        target = next;
+        amount = wish.id().equals(next) ? wish.count() : count;
         stepScroll = 0;
-        open(Tab.RECIPES);
+        lineScroll = 0;
+        list = null;
+        open(Tab.LIST);
+    }
+
+    private void pick(Pick next) {
+        pick = next;
+        listScroll = 0;
+        find();
+        open(Tab.LIST);
+        if (next == Pick.SEARCH) {
+            setFocused(search);
+        }
     }
 
     private NestBlockEntity nest() {
@@ -418,22 +466,20 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
 
     private Guide guide() {
         Ways now = ways();
-        if (guide == null || guided != now) {
-            guide = new Guide(now);
+        if (guided != now) {
             guided = now;
             plans.clear();
+            list = null;
             find();
         }
-        return guide;
+        return now.guide();
     }
 
     private void find() {
         String text = searched.toLowerCase(Locale.ROOT).strip();
-        Guide all = guide;
-        found = all == null ? List.of() : text.isEmpty() ? all.goals : all.goals.stream().filter(g -> g.name().getString().toLowerCase(Locale.ROOT).contains(text)).toList();
-        if (goal == null && !found.isEmpty()) {
-            goal = found.getFirst();
-        }
+        Guide all = ways().guide();
+        found = pick == Pick.SUIT ? all.goals.stream().filter(all::single).toList()
+                : text.isEmpty() ? all.goals : all.goals.stream().filter(g -> g.name().getString().toLowerCase(Locale.ROOT).contains(text)).toList();
     }
 
     @Nullable
@@ -442,6 +488,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         if (planned != now) {
             planned = now;
             plans.clear();
+            list = null;
         }
         if (!plans.containsKey(of)) {
             plans.put(of, guide().plan(of, this::organ, nest().stage()));
@@ -470,8 +517,10 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             g.fill(x + c[0], y + c[1], x + c[0] + 3, y + c[1] + 3, 0xFFE0702A);
             g.fill(x + c[0], y + c[1], x + c[0] + 1, y + c[1] + 1, 0xFFFFB070);
         }
-        panel(g, x + PAGE_X, y + PAGE_Y, PAGE_W, PAGE_H, PAGE);
-        tabs(g, x + 9, y + 6);
+        if (tab != Tab.LIST) {
+            panel(g, x + PAGE_X, y + PAGE_Y, PAGE_W, PAGE_H, PAGE);
+        }
+        head(g, x + 12, y + 7);
         power(g, x + 312, y + 8, 66);
         if (menu.shownInventory) {
             for (int i = WorkMath.CHAMBERS; i < menu.slots.size(); i++) {
@@ -480,8 +529,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             }
         }
         switch (tab) {
+            case LIST -> list(g, x, y);
             case ROOMS -> rooms(g, x, y);
-            case RECIPES -> recipes(g, x, y);
             case STORAGE -> storage(g, x, y);
             case HOUSE -> house(g, x, y);
         }
@@ -490,39 +539,50 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {}
 
-    private void tabs(GuiGraphics g, int x, int y) {
+    /** Der Name der Seite. Von den anderen Seiten geht es hier zurück zum Einkaufszettel. */
+    private void head(GuiGraphics g, int x, int y) {
+        String key = "gui.lebendeswerk.tab." + tab.name().toLowerCase(Locale.ROOT);
+        if (tab != Tab.LIST) {
+            Component back = Component.translatable("gui.lebendeswerk.tab.list");
+            button(g, x - 3, y - 1, 100, 17, Component.literal("< ").append(back), GREEN, 0xFFFFFFFF, List.of(back), () -> open(Tab.LIST));
+            x += 106;
+        }
+        float scale = 1.25f;
+        g.pose().pushPose();
+        g.pose().translate(x, y + 2, 0);
+        g.pose().scale(scale, scale, 1);
+        g.drawString(font, Component.translatable(key), 0, 0, TEXT, false);
+        g.pose().popPose();
+    }
+
+    /** Die drei anderen Seiten. */
+    private void foot(GuiGraphics g, int x, int y) {
         int needs = needs().size();
-        for (Tab next : Tab.values()) {
-            boolean on = next == tab;
-            int w = 72;
-            g.fill(x, y, x + w, y + (on ? 22 : 20), DARK);
-            g.fill(x + 1, y + 1, x + w - 1, y + (on ? 22 : 19), on ? PAGE : over(x, y, w, 20) ? 0xFF53575F : 0xFF3A3D44);
-            if (on) {
-                g.fill(x + 1, y + 1, x + w - 1, y + 3, 0xFFE0702A);
-            }
+        int w = 120;
+        for (Tab next : new Tab[] {Tab.ROOMS, Tab.STORAGE, Tab.HOUSE}) {
+            String key = "gui.lebendeswerk.tab." + next.name().toLowerCase(Locale.ROOT);
+            Component name = Component.translatable(key);
+            g.fill(x, y, x + w, y + 20, DARK);
+            g.fill(x + 1, y + 1, x + w - 1, y + 19, over(x, y, w, 20) ? 0xFF53575F : 0xFF3A3D44);
+            g.fill(x + 1, y + 1, x + w - 1, y + 2, 0x60FFFFFF);
             switch (next) {
-                case ROOMS -> g.renderItem(Content.ORGANS.get(Organ.HEART).toStack(), x + 3, y + 3);
-                case RECIPES -> g.renderItem(Content.LIVING.get(2).toStack(), x + 3, y + 3);
-                case STORAGE -> g.blit(icon("store"), x + 4, y + 4, 14, 14, 0, 0, 16, 16, 16, 16);
-                case HOUSE -> g.blit(icon("style_" + nest().style().id()), x + 4, y + 4, 14, 14, 0, 0, 16, 16, 16, 16);
+                case ROOMS -> g.renderItem(Content.ORGANS.get(Organ.HEART).toStack(), x + 4, y + 2);
+                case STORAGE -> g.blit(icon("store"), x + 4, y + 2, 16, 16, 0, 0, 16, 16, 16, 16);
+                default -> g.blit(icon("style_" + nest().style().id()), x + 4, y + 2, 16, 16, 0, 0, 16, 16, 16, 16);
             }
-            Component name = Component.translatable("gui.lebendeswerk.tab." + next.name().toLowerCase(Locale.ROOT));
-            line(g, name, x + 21, y + 8, w - 23, on ? TEXT : SOFT);
+            line(g, name, x + 24, y + 7, w - 28, TEXT);
             if (next == Tab.ROOMS && needs > 0) {
-                g.pose().pushPose();
-                g.pose().translate(0, 0, 200);
-                g.fill(x + w - 11, y - 1, x + w + 1, y + 9, DARK);
-                g.fill(x + w - 10, y, x + w, y + 8, 0xFFD0482C);
-                small(g, Component.literal(Integer.toString(needs)), x + w - 5, y + 2, 10, 1, 0xFFFFFFFF);
-                g.pose().popPose();
+                g.fill(x + w - 15, y + 5, x + w - 4, y + 15, DARK);
+                g.fill(x + w - 14, y + 6, x + w - 5, y + 14, 0xFFD0482C);
+                small(g, Component.literal(Integer.toString(needs)), x + w - 9, y + 8, 9, 1, 0xFFFFFFFF);
             }
-            area(x, y, w, 20, List.of(name, Component.translatable("gui.lebendeswerk.tab." + next.name().toLowerCase(Locale.ROOT) + ".tip").withStyle(ChatFormatting.GRAY)), () -> {
-                if (next == Tab.ROOMS && tab == Tab.ROOMS) {
+            area(x, y, w, 20, List.of(name, Component.translatable(key + ".tip").withStyle(ChatFormatting.GRAY)), () -> {
+                if (next == Tab.ROOMS) {
                     selected = -1;
                 }
                 open(next);
             });
-            x += w + 2;
+            x += w + 6;
         }
     }
 
@@ -724,7 +784,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         if (level >= WorkMath.MAX_LEVEL) {
             small(g, Component.translatable("gui.lebendeswerk.best"), x + SIDE_W / 2, y + SIDE_H - 14, w, 1, GOOD);
         } else {
-            price(g, x + 4, y + SIDE_H - 23, w, Component.translatable("gui.lebendeswerk.upgrade"), NestBlockEntity.upgradePrice(level), () -> press(Op.UPGRADE, selected, ""));
+            price(g, x + 4, y + SIDE_H - 23, w, Component.translatable("gui.lebendeswerk.upgrade"), NestBlockEntity.upgradePrice(level), "", () -> press(Op.UPGRADE, selected, ""));
         }
     }
 
@@ -925,46 +985,407 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         }
     }
 
-    // ---------------------------------------------------------------- Rezepte
+    // ---------------------------------------------------------------- Einkaufszettel
 
-    private static int color(@Nullable Guide.Plan plan) {
-        return plan == null ? BAD : switch (plan.worst()) {
-            case ON -> GOOD;
-            case OFF -> GOLD;
-            default -> BAD;
-        };
+    /** Alles, was man bei sich hat und was im Haus liegt. */
+    private int have(Predicate<ItemStack> what) {
+        int n = 0;
+        for (WorkState.Thing thing : menu.state.stock()) {
+            n += what.test(thing.item()) ? thing.count() : 0;
+        }
+        return n + carried(what);
     }
 
-    private void recipes(GuiGraphics g, int left, int top) {
-        panel(g, left + LIST_X + 1, top + 33, LIST_W - 2, 12, 0xFF101114);
+    private int carried(Predicate<ItemStack> what) {
+        int n = 0;
+        Inventory inventory = minecraft.player.getInventory();
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            n += what.test(inventory.getItem(i)) ? inventory.getItem(i).getCount() : 0;
+        }
+        return n;
+    }
+
+    private static boolean build(String id) {
+        return NestBlockEntity.build(id);
+    }
+
+    /** Sorgt dafür, dass immer etwas gewählt ist, das es gibt, und rechnet seinen Zettel aus. */
+    private void choose() {
+        WorkState.Wish wish = menu.state.wish();
+        if (target.isEmpty() || build(target) && nest().price(target).isEmpty()) {
+            boolean grows = !nest().price(NestBlockEntity.GROW).isEmpty();
+            target = !wish.id().isEmpty() ? wish.id() : grows ? NestBlockEntity.GROW : Guide.Goal.of(Content.LIVING.get(3).toStack()).key();
+            amount = wish.id().isEmpty() ? 8 : wish.count();
+            list = null;
+        }
+        ItemStack price = nest().price(target);
+        goal = build(target) ? Guide.Goal.of(price) : Guide.Goal.parse(target);
+        if (build(target)) {
+            amount = price.getCount();
+        }
+        if (list == null && goal != null) {
+            // Vom Ziel selbst zählt nur, was im Haus liegt. Einen Preis kann man auch in der Tasche haben.
+            ItemStack made = build(target) || goal.item() == null ? ItemStack.EMPTY : new ItemStack(goal.item());
+            list = guide().shop(goal, amount, ingredient -> have(ingredient::test) - (!made.isEmpty() && ingredient.test(made) ? carried(ingredient::test) : 0), juice -> menu.state.juices().getOrDefault(juice, 0), this::organ, nest().stage());
+            fixes = list.fixes(this::organ, nest().stage());
+            seat();
+        }
+    }
+
+    /** Probiert aus, was der Knopf für das erste fehlende Organ tun würde. */
+    private void seat() {
+        seats = null;
+        leftover = ItemStack.EMPTY;
+        if (fixes.isEmpty()) {
+            return;
+        }
+        Shopping.Fix fix = fixes.getFirst();
+        ItemStack[] now = new ItemStack[WorkMath.CHAMBERS];
+        for (int c = 0; c < now.length; c++) {
+            now[c] = organ(c);
+        }
+        moved = false;
+        if (moves(fix)) {
+            seats = Seating.seat(now, nest().stage(), nest()::hosts, ways(), fix.organ(), fix.beside(), ItemStack.EMPTY);
+        }
+        if (seats == null) {
+            seats = Seating.seat(now, nest().stage(), nest()::hosts, ways(), fix.organ(), fix.beside(), Content.ORGANS.get(fix.organ()).toStack());
+            leftover = seats == null ? leftover : Seating.leftover(now, seats);
+        } else {
+            moved = true;
+        }
+    }
+
+    private boolean moves(Shopping.Fix fix) {
+        for (int c = 0; c < WorkMath.CHAMBERS && fix.beside() != null; c++) {
+            if (OrganItem.organ(organ(c)) == fix.organ()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void list(GuiGraphics g, int left, int top) {
+        if (planned != minecraft.level.getGameTime() / 5) {
+            planned = minecraft.level.getGameTime() / 5;
+            plans.clear();
+            list = null;
+        }
+        choose();
+        panel(g, left + LIST_X, top + 29, LIST_W, LIST_H, PAGE);
+        panel(g, left + WAY_X, top + 29, WAY_W, LIST_H, CARD);
+        if (pick == Pick.GOALS) {
+            goals(g, left + LIST_X + 2, top + 31);
+        } else {
+            search(g, left, top);
+        }
+        if (goal != null && steps) {
+            way(g, goal, plan(goal), left + WAY_X, top - 2);
+        } else if (goal != null && list != null) {
+            card(g, list, left + WAY_X, top + 29);
+        }
+        foot(g, left + 11, top + 210);
+    }
+
+    /** Die großen Ziele, eines unter dem anderen. */
+    private void goals(GuiGraphics g, int x, int y) {
+        record Entry(String id, Component name, @Nullable ItemStack item, @Nullable String icon, Runnable click) {}
+        List<Entry> all = new ArrayList<>();
+        int stage = nest().stage();
+        if (!nest().price(NestBlockEntity.GROW).isEmpty()) {
+            all.add(new Entry(NestBlockEntity.GROW, Component.translatable(stage + 1 == WorkMath.MAX_STAGE ? "gui.lebendeswerk.wish.last" : "stage.lebendeswerk." + (stage + 1)), null, "style_" + nest().style().id(), () -> show(NestBlockEntity.GROW, 1)));
+        }
+        if (!nest().price(NestBlockEntity.WING).isEmpty()) {
+            all.add(new Entry(NestBlockEntity.WING, Component.translatable("gui.lebendeswerk.wing"), null, "store", () -> show(NestBlockEntity.WING, 1)));
+        }
+        Content.LIVING.forEach(item -> {
+            Guide.Goal next = Guide.Goal.of(item.toStack());
+            all.add(new Entry(next.key(), next.name(), item.toStack(), null, () -> show(next)));
+        });
+        all.add(new Entry("", Component.translatable("gui.lebendeswerk.wish.suit"), Content.SUIT.get(ArmorItem.Type.CHESTPLATE).toStack(), null, () -> pick(Pick.SUIT)));
+        all.add(new Entry("", Component.translatable("gui.lebendeswerk.wish.search"), new ItemStack(Items.SPYGLASS), null, () -> pick(Pick.SEARCH)));
+        int h = Math.min(24, (LIST_H - 4) / all.size());
+        int w = LIST_W - 4;
+        for (Entry entry : all) {
+            boolean on = entry.id.equals(target);
+            g.fill(x, y, x + w, y + h - 1, on ? 0xFFFFC95A : DARK);
+            g.fill(x + 1, y + 1, x + w - 1, y + h - 2, on ? CHOSEN : over(x, y, w, h - 1) ? KEY : CARD);
+            int iy = y + (h - 17) / 2;
+            if (entry.icon != null) {
+                g.blit(icon(entry.icon), x + 4, iy, 16, 16, 0, 0, 16, 16, 16, 16);
+            } else {
+                g.renderItem(entry.item, x + 4, iy);
+            }
+            boolean busy = !entry.id.isEmpty() && entry.id.equals(menu.state.wish().id());
+            line(g, entry.name, x + 23, y + (h - 8) / 2, w - (busy ? 34 : 26), TEXT);
+            if (busy) {
+                dot(g, x + w - 8, y + (h - 5) / 2, GOOD);
+            }
+            buttons.add(new Button(x, y, w, h - 1, List.of(entry.name), entry.item, entry.click));
+            y += h;
+        }
+    }
+
+    private void search(GuiGraphics g, int left, int top) {
         int x = left + LIST_X;
         int y = top + LIST_Y;
-        listScroll = bar(g, x + LIST_W + 1, y, LIST_ROWS * LIST_ROW - 1, listScroll, LIST_ROWS, found.size());
+        Component back = Component.translatable("gui.lebendeswerk.wish.back");
+        button(g, x + LIST_W - 16, top + 32, 14, 14, Component.literal("x"), KEY, TEXT, List.of(back), () -> pick(Pick.GOALS));
+        if (pick == Pick.SEARCH) {
+            panel(g, x + 3, top + 33, LIST_W - 21, 12, 0xFF101114);
+        } else {
+            line(g, Component.translatable("gui.lebendeswerk.wish.suit"), x + 4, top + 36, LIST_W - 22, GOLD);
+        }
+        listScroll = bar(g, x + LIST_W - 3, y, LIST_ROWS * LIST_ROW - 1, listScroll, LIST_ROWS, found.size());
+        int w = LIST_W - 6;
+        x += 2;
         for (Guide.Goal next : found.subList(listScroll, Math.min(found.size(), listScroll + LIST_ROWS))) {
-            g.fill(x, y, x + LIST_W, y + LIST_ROW - 1, next.equals(goal) ? CHOSEN : over(x, y, LIST_W, LIST_ROW - 1) ? KEY : CARD);
+            g.fill(x, y, x + w, y + LIST_ROW - 1, next.key().equals(target) ? CHOSEN : over(x, y, w, LIST_ROW - 1) ? KEY : CARD);
             ItemStack stack = next.item() == null ? null : new ItemStack(next.item());
             if (stack == null) {
-                drop(g, x + 2, y + 1, Juices.color(next.juice()));
+                drop(g, x + 1, y + 1, Juices.color(next.juice()));
             } else {
-                g.renderItem(stack, x + 2, y + 1);
+                g.renderItem(stack, x + 1, y + 1);
             }
-            small(g, next.name(), x + 21, y + 7, LIST_W - 32, 0, TEXT);
-            dot(g, x + LIST_W - 8, y + 7, color(plan(next)));
-            buttons.add(new Button(x, y, LIST_W, LIST_ROW - 1, List.of(next.name()), stack, () -> {
-                goal = next;
-                stepScroll = 0;
-            }));
+            small(g, next.name(), x + 20, y + 6, w - 22, 0, TEXT);
+            buttons.add(new Button(x, y, w, LIST_ROW - 1, List.of(next.name()), stack, () -> show(next)));
             y += LIST_ROW;
         }
         if (found.isEmpty()) {
-            lines(g, Component.translatable("gui.lebendeswerk.nothing"), x + 3, y + 4, LIST_W - 6, SOFT, 4);
+            lines(g, Component.translatable("gui.lebendeswerk.nothing"), x + 3, y + 4, w - 6, SOFT, 4);
         }
-        small(g, Component.translatable("gui.lebendeswerk.guide.legend_1"), x, top + 212, LIST_W + 3, 0, SOFT);
-        small(g, Component.translatable("gui.lebendeswerk.guide.legend_2"), x, top + 221, LIST_W + 3, 0, SOFT);
-        panel(g, left + WAY_X, top + SIDE_Y, WAY_W, SIDE_H, CARD);
-        if (goal != null) {
-            way(g, goal, plan(goal), left + WAY_X, top);
+    }
+
+    private static void tick(GuiGraphics g, int x, int y) {
+        for (int i = 0; i < 8; i++) {
+            int up = i < 3 ? 3 + i : 8 - i;
+            g.fill(x + i, y + up, x + i + 1, y + up + 2, GOOD);
         }
+    }
+
+    private static void cross(GuiGraphics g, int x, int y) {
+        for (int i = 0; i < 7; i++) {
+            g.fill(x + i, y + i, x + i + 2, y + i + 1, BAD);
+            g.fill(x + 6 - i, y + i, x + 8 - i, y + i + 1, BAD);
+        }
+    }
+
+    private void heading(GuiGraphics g, String key, int x, int y) {
+        g.drawString(font, Component.translatable("gui.lebendeswerk.wish." + key), x, y, SOFT, false);
+        g.fill(x, y + 10, x + WAY_W - 12, y + 11, 0x30FFFFFF);
+    }
+
+    /** Der Zettel: oben das Ziel, dann was man bringt, was im Haus fehlt und der große Knopf. */
+    private void card(GuiGraphics g, Shopping list, int x, int y) {
+        boolean build = build(target);
+        ItemStack stack = goal.item() == null ? null : new ItemStack(goal.item());
+        int in = x + 6;
+        if (build) {
+            g.blit(icon(target.equals(NestBlockEntity.GROW) ? "style_" + nest().style().id() : "store"), in, y + 5, 22, 22, 0, 0, 16, 16, 16, 16);
+        } else if (stack == null) {
+            drop(g, in + 2, y + 7, Juices.color(goal.juice()));
+        } else {
+            big(g, stack, in, y + 5, 1.375f);
+            buttons.add(new Button(in, y + 5, 22, 22, List.of(goal.name()), stack, null));
+        }
+        int next = nest().stage() + 1;
+        Component name = !build ? goal.name() : target.equals(NestBlockEntity.WING) ? Component.translatable("gui.lebendeswerk.wing") : next == Plan.WING ? Component.translatable("stage.lebendeswerk." + next)
+                : Component.translatable("gui.lebendeswerk.wish.rooms", Component.translatable("stage.lebendeswerk." + next), WorkMath.rooms(next));
+        int right = x + WAY_W - 6;
+        line(g, name, in + 28, y + 7, WAY_W - (build ? 74 : 128), GOLD);
+        String unit = goal.juice() != null ? " mB" : "";
+        small(g, build ? Component.translatable("gui.lebendeswerk.wish.costs", amount, goal.name(), list.ready) : Component.translatable("gui.lebendeswerk.wish.ready_now", list.ready + unit), in + 28, y + 18,
+                WAY_W - (build ? 76 : 128), 0, SOFT);
+        if (!build) {
+            int step = goal.juice() != null ? 1000 : 1;
+            int max = goal.juice() != null ? Math.min(64000, menu.state.juiceCap()) : 256;
+            Component how = Component.translatable("gui.lebendeswerk.wish.amount");
+            button(g, right - 90, y + 7, 14, 14, Component.literal("−"), KEY, TEXT, List.of(how), () -> amount(Math.max(step, amount / 2)));
+            small(g, Component.literal(amount + unit), right - 62, y + 12, 26, 1, TEXT);
+            button(g, right - 48, y + 7, 14, 14, Component.literal("+"), KEY, TEXT, List.of(how), () -> amount(Math.min(Math.max(step, max), amount * 2)));
+        }
+        Component how = Component.translatable("gui.lebendeswerk.wish.steps");
+        button(g, right - 30, y + 7, 30, 14, how, KEY, TEXT, List.of(Component.translatable("gui.lebendeswerk.wish.steps.tip")), () -> steps = true);
+
+        if (!list.possible) {
+            lines(g, Component.translatable("gui.lebendeswerk.guide.never"), in, y + 36, WAY_W - 12, BAD, 3);
+            return;
+        }
+        heading(g, "bring", in, y + 33);
+        List<Row> rows = rows(list);
+        if (rows.isEmpty()) {
+            lines(g, Component.translatable("gui.lebendeswerk.wish.nothing"), in, y + 49, WAY_W - 12, GOOD, 2);
+        }
+        lineScroll = bar(g, x + WAY_W - 3, y + 46, 71, lineScroll, 4, (rows.size() + 1) / 2);
+        int w = (WAY_W - 14) / 2;
+        for (int i = lineScroll * 2; i < Math.min(rows.size(), lineScroll * 2 + 8); i++) {
+            row(g, rows.get(i), in - 2 + i % 2 * (w + 2), y + 46 + (i / 2 - lineScroll) * 18, w);
+        }
+
+        heading(g, "house", in, y + 120);
+        house(g, list, in, y + 133);
+        boolean all = rows.stream().allMatch(Row::enough);
+        act(g, list, all && fixes.isEmpty() && !list.dry && menu.state.energy() > 0, in, y + 154);
+    }
+
+    /** Eine Zeile unter „Das bringst du“. {@code kinds} ist, wie viele verschiedene Dinge dafür gehen. */
+    private record Row(ItemStack picture, int have, int need, int kinds) {
+        boolean enough() {
+            return have >= need;
+        }
+    }
+
+    /** Alle Zutaten und die Organe, die es im Haus noch gar nicht gibt. Was fehlt, steht oben. */
+    private List<Row> rows(Shopping list) {
+        List<Row> rows = new ArrayList<>();
+        Set<Organ> asked = new LinkedHashSet<>();
+        for (Shopping.Fix fix : fixes) {
+            if (!moves(fix) && asked.add(fix.organ())) {
+                rows.add(new Row(Content.ORGANS.get(fix.organ()).toStack(), carried(stack -> OrganItem.organ(stack) == fix.organ()), 1, 1));
+            }
+        }
+        for (Shopping.Line line : list.lines) {
+            rows.add(new Row(line.picture(one -> have(own -> own.is(one.getItem())) > 0), have(line.ingredient::test), line.need, line.ingredient.getItems().length));
+        }
+        rows.sort(Comparator.comparing(Row::enough));
+        return rows;
+    }
+
+    private void row(GuiGraphics g, Row row, int x, int y, int w) {
+        Component name = row.kinds > 3 ? Component.translatable("gui.lebendeswerk.wish.or", row.picture.getHoverName()) : row.picture.getHoverName();
+        if (!row.enough()) {
+            g.fill(x, y, x + w, y + 17, ALARM);
+        }
+        g.renderItem(row.picture, x + 2, y);
+        small(g, name, x + 21, y + 2, w - 36, 0, TEXT);
+        small(g, Component.literal(row.have + " / " + row.need), x + 21, y + 10, w - 36, 0, row.enough() ? SOFT : BAD);
+        List<Component> tip = new ArrayList<>(List.of(row.picture.getHoverName()));
+        if (row.enough()) {
+            tick(g, x + w - 12, y + 4);
+        } else {
+            cross(g, x + w - 12, y + 5);
+            tip.add(Component.translatable("gui.lebendeswerk.wish.more", row.need - row.have).withStyle(ChatFormatting.RED));
+        }
+        if (row.kinds > 1) {
+            tip.add(Component.translatable("gui.lebendeswerk.wish.similar").withStyle(ChatFormatting.GRAY));
+        }
+        buttons.add(new Button(x, y, w, 17, tip, row.picture, null));
+    }
+
+    private void amount(int next) {
+        amount = next;
+        list = null;
+    }
+
+    /** Was im Haus dafür arbeitet und das Erste, das noch fehlt. */
+    private void house(GuiGraphics g, Shopping list, int x, int y) {
+        int w = WAY_W - 12;
+        Set<Organ> used = new LinkedHashSet<>();
+        for (Guide.Step step : list.steps) {
+            if (step.state().compareTo(Guide.State.NEAR) < 0) {
+                used.add(step.way().organ());
+                used.addAll(step.way().near());
+            }
+        }
+        boolean power = menu.state.energy() <= 0;
+        boolean trouble = !fixes.isEmpty() || power || list.dry;
+        int most = trouble ? 2 : 9;
+        int at = x;
+        int n = 0;
+        for (Organ organ : used) {
+            if (n++ == most) {
+                small(g, Component.literal("..."), at, y + 6, 10, 0, SOFT);
+                break;
+            }
+            ItemStack stack = Content.ORGANS.get(organ).toStack();
+            g.renderItem(stack, at, y);
+            tick(g, at + 15, y + 5);
+            buttons.add(new Button(at, y, 24, 16, List.of(stack.getHoverName()), stack, null));
+            at += 26;
+        }
+        if (used.isEmpty() && !trouble) {
+            tick(g, x, y + 4);
+            small(g, Component.translatable("gui.lebendeswerk.wish.fine"), x + 12, y + 6, w - 12, 0, SOFT);
+        }
+        if (!trouble) {
+            return;
+        }
+        int from = Math.min(at + 9, x + 62);
+        w -= from - x;
+        g.fill(from, y - 1, from + w, y + 17, ALARM);
+        if (fixes.isEmpty()) {
+            small(g, Component.translatable(power ? "gui.lebendeswerk.wish.no_power" : "gui.lebendeswerk.wish.no_water"), from + 4, y + 1, w - 8, 0, BAD);
+            small(g, Component.translatable(power ? "gui.lebendeswerk.power.tip" : "gui.lebendeswerk.water"), from + 4, y + 9, w - 8, 0, TEXT);
+            return;
+        }
+        Shopping.Fix fix = fixes.getFirst();
+        ItemStack stack = Content.ORGANS.get(fix.organ()).toStack();
+        g.renderItem(stack, from + 2, y);
+        boolean carried = carried(s -> OrganItem.organ(s) == fix.organ()) > 0;
+        int tw = w - 82;
+        small(g, stack.getHoverName(), from + 21, y + 1, tw, 0, TEXT);
+        Component why = fix.beside() == null ? Component.translatable("gui.lebendeswerk.wish.missing") : Component.translatable("gui.lebendeswerk.wish.beside", Component.translatable("item.lebendeswerk." + fix.beside().id()));
+        small(g, why, from + 21, y + 9, tw, 0, BAD);
+        List<Component> tip = new ArrayList<>(List.of(stack.getHoverName(), why));
+        if (fixes.size() > 1) {
+            tip.add(Component.translatable("gui.lebendeswerk.wish.others", fixes.size() - 1).withStyle(ChatFormatting.GRAY));
+        }
+        buttons.add(new Button(from, y - 1, w, 18, tip, stack, null));
+        String who = fix.organ().id() + (fix.beside() == null ? "" : "/" + fix.beside().id());
+        boolean can = seats != null && (carried || moved);
+        String what = seats == null ? "full" : moved ? "move" : !carried ? "craft" : leftover.isEmpty() ? "put" : "swap";
+        Component text = Component.translatable("gui.lebendeswerk.wish." + what);
+        List<Component> about = new ArrayList<>(List.of(text));
+        if (seats == null) {
+            about.add(Component.translatable("gui.lebendeswerk.seat.no").withStyle(ChatFormatting.GRAY));
+        } else if (!can) {
+            about.set(0, Component.translatable("gui.lebendeswerk.wish.craft.tip", stack.getHoverName()));
+        }
+        if (!leftover.isEmpty()) {
+            about.add(Component.translatable("gui.lebendeswerk.wish.swap.tip", Component.translatable(leftover.getDescriptionId())).withStyle(ChatFormatting.GRAY));
+        }
+        button(g, from + w - 58, y + 1, 56, 14, text, can ? GREEN : KEY, can ? 0xFFFFFFFF : SOFT, about, can ? () -> press(Op.SEAT, 0, who) : null);
+    }
+
+    /** Der große Knopf tut immer das Nächste, das sinnvoll ist. */
+    private void act(GuiGraphics g, Shopping list, boolean all, int x, int y) {
+        int w = WAY_W - 12;
+        WorkState.Wish wish = menu.state.wish();
+        boolean mine = wish.id().equals(target) && wish.count() == amount;
+        boolean rich = minecraft.player.hasInfiniteMaterials();
+        if (list.ready >= amount || build(target) && rich) {
+            if (build(target)) {
+                boolean grow = target.equals(NestBlockEntity.GROW);
+                Component text = Component.translatable(grow ? "gui.lebendeswerk.wish.grow" : "gui.lebendeswerk.wing.add");
+                button(g, x, y, w, 17, text, GREEN, 0xFFFFFFFF, List.of(text), () -> press(grow ? Op.GROW : Op.WING, 0, ""));
+                return;
+            }
+            boolean inside = goal.item() != null && menu.state.stock().stream().anyMatch(thing -> thing.item().is(goal.item()));
+            Component text = Component.translatable(inside ? "gui.lebendeswerk.wish.take" : "gui.lebendeswerk.wish.done");
+            button(g, x, y, w, 17, text, inside ? GREEN : KEY, inside ? 0xFFFFFFFF : GOOD, List.of(text), inside ? () -> {
+                menu.state.stock().stream().filter(thing -> thing.item().is(goal.item())).findFirst().ifPresent(thing -> send(Op.TAKE, 1, "", thing.item()));
+            } : null);
+            return;
+        }
+        if (!mine) {
+            Component text = Component.translatable(all ? "gui.lebendeswerk.wish.start" : "gui.lebendeswerk.wish.start_later");
+            button(g, x, y, w, 17, text, GREEN, 0xFFFFFFFF, List.of(text, Component.translatable("gui.lebendeswerk.wish.start.tip").withStyle(ChatFormatting.GRAY)), () -> press(Op.WISH, amount, target));
+            return;
+        }
+        Component stop = Component.translatable("gui.lebendeswerk.wish.stop");
+        button(g, x + w - 50, y, 50, 17, stop, KEY, TEXT, List.of(stop), () -> press(Op.WISH, 0, ""));
+        w -= 54;
+        boolean bring = list.lines.stream().anyMatch(line -> carried(line.ingredient::test) > 0 && have(line.ingredient::test) - carried(line.ingredient::test) < line.need);
+        if (bring) {
+            Component text = Component.translatable("gui.lebendeswerk.wish.bring_in");
+            button(g, x, y, w, 17, text, GREEN, 0xFFFFFFFF, List.of(text), () -> press(Op.WISH, amount, target));
+            return;
+        }
+        g.fill(x, y, x + w, y + 17, DARK);
+        g.fill(x + 1, y + 1, x + w - 1, y + 16, 0xFF24262B);
+        g.fill(x + 1, y + 1, x + 1 + (w - 2) * list.ready / Math.max(1, amount), y + 16, 0xFF3F6A2C);
+        Component text = Component.translatable(all ? "gui.lebendeswerk.wish.working" : "gui.lebendeswerk.wish.waiting", list.ready, amount);
+        small(g, text, x + w / 2, y + 6, w - 6, 1, TEXT);
     }
 
     private void way(GuiGraphics g, Guide.Goal of, @Nullable Guide.Plan plan, int x, int top) {
@@ -975,33 +1396,26 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             buttons.add(new Button(x + 4, top + 34, 20, 20, List.of(of.name()), new ItemStack(of.item()), null));
         }
         line(g, of.name(), x + 28, top + 37, WAY_W - 92, GOLD);
+        button(g, x + WAY_W - 62, top + 37, 58, 14, Component.translatable("gui.lebendeswerk.tab.list"), KEY, TEXT, List.of(Component.translatable("gui.lebendeswerk.tab.list")), () -> steps = false);
         if (plan == null) {
             small(g, Component.translatable("gui.lebendeswerk.guide.never"), x + 28, top + 48, WAY_W - 32, 0, BAD);
             return;
         }
-        List<Guide.Step> off = plan.steps().stream().filter(step -> step.state() == Guide.State.OFF).toList();
-        long rooms = plan.steps().stream().filter(step -> step.state().compareTo(Guide.State.OFF) > 0).count();
-        Component how = rooms > 0 ? Component.translatable("gui.lebendeswerk.guide.rooms", rooms) : off.isEmpty() ? Component.translatable("gui.lebendeswerk.guide.ready")
-                : Component.translatable("gui.lebendeswerk.guide.switches", off.size());
-        small(g, how, x + 28, top + 48, WAY_W - 92, 0, color(plan));
-        if (!off.isEmpty()) {
-            button(g, x + WAY_W - 62, top + 37, 58, 14, Component.translatable("gui.lebendeswerk.guide.turn_all"), 0xFFB0601F, TEXT, List.of(Component.translatable("gui.lebendeswerk.guide.turn_all")),
-                    () -> off.forEach(this::turnOn));
-        }
-        List<Guide.Step> steps = plan.steps();
-        stepScroll = bar(g, x + WAY_W - 3, top + STEP_Y, STEPS * (STEP_H + 4) - 4, stepScroll, STEPS, steps.size());
+        // Der Zettel kennt auch die Schritte für die Zutaten. Liegt schon alles bereit, bleibt nur der eigene Weg.
+        List<Guide.Step> all = list == null || list.steps.isEmpty() ? plan.steps() : list.steps.reversed();
+        long rooms = all.stream().filter(step -> step.state().compareTo(Guide.State.OFF) > 0).count();
+        small(g, rooms > 0 ? Component.translatable("gui.lebendeswerk.guide.rooms", rooms) : Component.translatable("gui.lebendeswerk.guide.ready"), x + 28, top + 48, WAY_W - 92, 0, rooms > 0 ? BAD : GOOD);
+        stepScroll = bar(g, x + WAY_W - 3, top + STEP_Y, STEPS * (STEP_H + 4) - 4, stepScroll, STEPS, all.size());
         int y = top + STEP_Y;
-        for (int i = stepScroll; i < Math.min(steps.size(), stepScroll + STEPS); i++) {
-            step(g, i + 1, steps.get(i), x + 4, y, WAY_W - 9);
+        for (int i = stepScroll; i < Math.min(all.size(), stepScroll + STEPS); i++) {
+            step(g, i + 1, all.get(i), x + 4, y, WAY_W - 9);
             y += STEP_H + 4;
-            if (i + 1 < Math.min(steps.size(), stepScroll + STEPS)) {
+            if (i + 1 < Math.min(all.size(), stepScroll + STEPS)) {
                 g.fill(x + 16, y - 4, x + 18, y - 2, SOFT);
                 g.fill(x + 14, y - 2, x + 20, y - 1, SOFT);
                 g.fill(x + 16, y - 1, x + 18, y, SOFT);
             }
         }
-        small(g, Component.translatable("gui.lebendeswerk.guide.hint_1"), x + 4, top + 212, WAY_W - 8, 0, SOFT);
-        small(g, Component.translatable("gui.lebendeswerk.guide.hint_2"), x + 4, top + 220, WAY_W - 8, 0, SOFT);
     }
 
     private void turnOn(Guide.Step step) {
@@ -1146,7 +1560,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         } else {
             Component next = stage + 1 == Plan.WING ? Component.translatable("gui.lebendeswerk.next_wing") : Component.translatable("gui.lebendeswerk.next", WorkMath.rooms(stage + 1));
             lines(g, next, x + 5, cy, w - 10, SOFT, 2);
-            price(g, x + 5, cy + 12, w - 10, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), () -> press(Op.GROW, 0, ""));
+            price(g, x + 5, cy + 12, w - 10, Component.translatable("gui.lebendeswerk.grow"), NestBlockEntity.growPrice(stage), NestBlockEntity.GROW, () -> press(Op.GROW, 0, ""));
         }
         cy = y + 82;
         line(g, Component.translatable("gui.lebendeswerk.wing"), x + 5, cy, w - 10, GOLD);
@@ -1156,14 +1570,14 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             int niches = (int) plan.bays.stream().filter(bay -> bay.size() > Plan.NICHE * Plan.NICHE).count();
             lines(g, Component.translatable("gui.lebendeswerk.wing.has", slots, niches), x + 5, cy + 11, w - 10, TEXT, 1);
             if (nest().lacksNiches()) {
-                price(g, x + 5, cy + 19, w - 10, Component.translatable("gui.lebendeswerk.wing.niches"), ItemStack.EMPTY, () -> press(Op.WING, 0, ""));
+                price(g, x + 5, cy + 19, w - 10, Component.translatable("gui.lebendeswerk.wing.niches"), ItemStack.EMPTY, "", () -> press(Op.WING, 0, ""));
             } else {
                 lines(g, Component.translatable(stage < Plan.WING ? "gui.lebendeswerk.wing.grows" : "gui.lebendeswerk.wing.full"), x + 5, cy + 19, w - 10, SOFT, 2);
             }
         } else if (stage < Plan.FIRST_WING) {
             lines(g, Component.translatable("gui.lebendeswerk.wing.later"), x + 5, cy + 11, w - 10, SOFT, 2);
         } else {
-            price(g, x + 5, cy + 11, w - 10, Component.translatable("gui.lebendeswerk.wing.add"), NestBlockEntity.wingPrice(), () -> press(Op.WING, 0, ""));
+            price(g, x + 5, cy + 11, w - 10, Component.translatable("gui.lebendeswerk.wing.add"), NestBlockEntity.wingPrice(), NestBlockEntity.WING, () -> press(Op.WING, 0, ""));
         }
         cy = y + 124;
         line(g, Component.translatable("gui.lebendeswerk.style"), x + 5, cy, w - 10, GOLD);
@@ -1242,7 +1656,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         return part < 0.1 ? String.format("%.1f", part * 100) : Long.toString(Math.round(part * 100));
     }
 
-    private void price(GuiGraphics g, int x, int y, int w, Component label, ItemStack price, Runnable click) {
+    private void price(GuiGraphics g, int x, int y, int w, Component label, ItemStack price, String build, Runnable click) {
         int have = minecraft.player.getInventory().countItem(price.getItem());
         for (WorkState.Thing thing : menu.state.stock()) {
             have += thing.item().is(price.getItem()) ? thing.count() : 0;
@@ -1264,8 +1678,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         if (!enough) {
             tip.add(Component.translatable("gui.lebendeswerk.how").withStyle(ChatFormatting.GOLD));
         }
-        // Reicht es nicht, führt der Knopf zum Rezept.
-        buttons.add(new Button(x, y, w, 20, tip, price, enough ? click : () -> show(of)));
+        // Reicht es nicht, führt der Knopf zum Einkaufszettel.
+        buttons.add(new Button(x, y, w, 20, tip, price, enough ? click : () -> show(build.isEmpty() ? of.key() : build, price.getCount())));
     }
 
     // ---------------------------------------------------------------- Maus
@@ -1420,7 +1834,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     @Override
     public boolean mouseScrolled(double x, double y, double dx, double dy) {
         int by = -(int) Math.signum(dy);
-        boolean right = x >= leftPos + (tab == Tab.RECIPES ? WAY_X : SIDE_X);
+        boolean right = x >= leftPos + (tab == Tab.LIST ? WAY_X : SIDE_X);
         if (!inside(x, y, leftPos + PAGE_X, topPos + PAGE_Y, PAGE_W, PAGE_H)) {
             return super.mouseScrolled(x, y, dx, dy);
         }
@@ -1434,9 +1848,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
                     climb(Mth.clamp(floor - by, 0, WorkMath.FLOORS - 1));
                 }
             }
-            case RECIPES -> {
-                if (right) {
+            case LIST -> {
+                if (right && steps) {
                     stepScroll += by;
+                } else if (right) {
+                    lineScroll += by;
                 } else {
                     listScroll += by * 2;
                 }

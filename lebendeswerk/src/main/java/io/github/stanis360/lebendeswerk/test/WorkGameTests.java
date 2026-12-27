@@ -22,8 +22,11 @@ import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.work.Guide;
+import io.github.stanis360.lebendeswerk.work.Juices;
+import io.github.stanis360.lebendeswerk.work.Metabolism;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
 import io.github.stanis360.lebendeswerk.work.Recipe;
+import io.github.stanis360.lebendeswerk.work.Shopping;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
 import java.util.ArrayDeque;
@@ -422,6 +425,111 @@ public final class WorkGameTests {
             }
         }
         helper.assertTrue(plan.get().worst() == Guide.State.ON, "Nach dem Einschalten: " + plan.get());
+        helper.succeed();
+    }
+
+    /** Der Fall, an dem man früher hängen blieb: alle Schalter aus, nur normale Zutaten, lebendes Netherit für den Ausbau. */
+    @GameTest(template = "lot", timeoutTicks = 3000)
+    public static void theShoppingListMakesLivingNetherite(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        nest.cheat(4, 200_000);
+        ServerPlayer player = player(helper);
+        WorkMenu menu = new WorkMenu(1, player.getInventory(), nest, -1);
+        Guide guide = Ways.of(helper.getLevel()).guide();
+        Guide.Goal netherite = Guide.Goal.of(Content.LIVING.get(3).toStack());
+        java.util.function.Supplier<Shopping> list = () -> guide.shop(netherite, 2, nest.metabolism.stock::count, nest.metabolism::juice, nest.organs::getStackInSlot, nest.stage());
+        // Ein Klick nach dem anderen setzt jedes fehlende Organ an den richtigen Platz.
+        int clicks = 0;
+        for (List<Shopping.Fix> fixes = list.get().fixes(nest.organs::getStackInSlot, nest.stage()); !fixes.isEmpty(); fixes = list.get().fixes(nest.organs::getStackInSlot, nest.stage())) {
+            Shopping.Fix fix = fixes.getFirst();
+            helper.assertTrue(clicks++ < 14, "Es fehlt immer noch: " + fix);
+            boolean here = false;
+            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+                here |= OrganItem.organ(nest.organs.getStackInSlot(c)) == fix.organ();
+            }
+            if (!here) {
+                player.getInventory().add(Content.ORGANS.get(fix.organ()).toStack());
+            }
+            nest.act(player, menu, new WorkAction(1, Op.SEAT, 0, fix.organ().id() + (fix.beside() == null ? "" : "/" + fix.beside().id()), ItemStack.EMPTY));
+        }
+        for (Item organ : Content.ORGANS.values().stream().map(o -> (Item) o.get()).toList()) {
+            equal(helper, 0, player.getInventory().countItem(organ), "Übrige Organe");
+        }
+        nest.metabolism.energy = nest.metabolism.energyCap();
+        for (Shopping.Line line : list.get().lines) {
+            player.getInventory().add(line.picture(stack -> false).copyWithCount(line.need));
+        }
+        player.getInventory().add(new ItemStack(Items.DIRT, 5));
+        nest.act(player, menu, new WorkAction(1, Op.WISH, 2, netherite.key(), ItemStack.EMPTY));
+        equal(helper, 5, player.getInventory().countItem(Items.DIRT), "Was nicht auf dem Zettel steht, bleibt beim Spieler");
+        equal(helper, 0, player.getInventory().countItem(Items.NETHERITE_INGOT), "Netherit ist im Haus");
+        helper.onEachTick(() -> {
+            nest.metabolism.energy = nest.metabolism.energyCap();
+            nest.metabolism.pour(Juices.WATER, 1000, false);
+        });
+        helper.succeedWhen(() -> {
+            helper.assertTrue(nest.metabolism.stock.count(Content.LIVING.get(3).get()) == 2, "Lebendes Netherit: " + nest.metabolism.stock.count(Content.LIVING.get(3).get()) + ", " + list.get().times + " " + nest.report(1).reports());
+            helper.assertTrue(nest.report(1).wish().done(), "Der Zettel ist abgehakt");
+            for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+                ItemStack organ = nest.organs.getStackInSlot(c);
+                Organ self = OrganItem.organ(organ);
+                if (self == Organ.LIVER) {
+                    helper.assertTrue(Ways.of(helper.getLevel()).programs(self).stream().noneMatch(p -> OrganItem.enabled(organ, p)), "Die Schalter von Hand bleiben, wie sie waren");
+                }
+            }
+        });
+    }
+
+    /** Ist jeder Raum besetzt, macht ein doppeltes Organ Platz und kommt zum Spieler zurück. */
+    @GameTest(template = "lot")
+    public static void aFullHouseSwapsASpareOrgan(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        put(nest, 0, 0, Organ.HEART, 1);
+        put(nest, 1, 0, Organ.STOMACH, 1);
+        put(nest, 2, 0, Organ.FAT, 1);
+        put(nest, 0, 1, Organ.FAT, 1);
+        put(nest, 1, 1, Organ.LIVER, 1);
+        put(nest, 2, 1, Organ.GALL, 1);
+        ServerPlayer player = player(helper);
+        player.getInventory().add(Content.ORGANS.get(Organ.EMBER).toStack());
+        nest.act(player, new WorkMenu(1, player.getInventory(), nest, -1), new WorkAction(1, Op.SEAT, 0, "ember/liver", ItemStack.EMPTY));
+        equal(helper, 0, player.getInventory().countItem(Content.ORGANS.get(Organ.EMBER).get()), "Glutdrüse beim Spieler");
+        equal(helper, 1, player.getInventory().countItem(Content.ORGANS.get(Organ.FAT).get()), "Fett beim Spieler");
+        Map<Organ, Integer> inside = new HashMap<>();
+        boolean beside = false;
+        for (int c = 0; c < WorkMath.CHAMBERS; c++) {
+            Organ organ = OrganItem.organ(nest.organs.getStackInSlot(c));
+            if (organ != null) {
+                inside.merge(organ, 1, Integer::sum);
+                beside |= organ == Organ.LIVER && Metabolism.neighbours(nest.organs::getStackInSlot, nest.stage(), c).contains(Organ.EMBER);
+            }
+        }
+        helper.assertTrue(beside && inside.size() == 6 && inside.values().stream().allMatch(n -> n == 1), "Im Haus: " + inside);
+        // Ohne doppeltes Organ bleibt alles, wie es ist.
+        player.getInventory().add(Content.ORGANS.get(Organ.KIDNEY).toStack());
+        nest.act(player, new WorkMenu(1, player.getInventory(), nest, -1), new WorkAction(1, Op.SEAT, 0, "kidney/liver", ItemStack.EMPTY));
+        equal(helper, 1, player.getInventory().countItem(Content.ORGANS.get(Organ.KIDNEY).get()), "Nieren beim Spieler");
+        helper.succeed();
+    }
+
+    /** Rohr und Kiste holen nichts weg, was auf dem Zettel gebraucht wird, und das Haus vergisst ihn beim Laden nicht. */
+    @GameTest(template = "lot")
+    public static void theShoppingListKeepsWhatItNeeds(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        ServerPlayer player = player(helper);
+        WorkMenu menu = new WorkMenu(1, player.getInventory(), nest, -1);
+        nest.metabolism.stock.add(Content.LIVING.get(0).toStack(), 40, true);
+        equal(helper, 40, nest.metabolism.spare(nest.metabolism.stock.find(Content.LIVING.get(0).toStack())), "Ohne Zettel darf alles hinaus");
+        int cost = NestBlockEntity.growPrice(nest.stage()).getCount();
+        nest.act(player, menu, new WorkAction(1, Op.WISH, 1, NestBlockEntity.GROW, ItemStack.EMPTY));
+        equal(helper, Math.max(0, 40 - cost), nest.metabolism.spare(nest.metabolism.stock.find(Content.LIVING.get(0).toStack())), "Der Preis bleibt liegen");
+        CompoundTag tag = nest.saveWithoutMetadata(helper.getLevel().registryAccess());
+        NestBlockEntity copy = new NestBlockEntity(nest.getBlockPos(), nest.getBlockState());
+        copy.loadWithComponents(tag, helper.getLevel().registryAccess());
+        copy.setLevel(helper.getLevel());
+        helper.assertTrue(copy.report(1).wish().id().equals(NestBlockEntity.GROW) && copy.report(1).wish().count() == cost, "Nach dem Laden: " + copy.report(1).wish());
+        nest.act(player, menu, new WorkAction(1, Op.WISH, 0, "", ItemStack.EMPTY));
+        equal(helper, 40, nest.metabolism.spare(nest.metabolism.stock.find(Content.LIVING.get(0).toStack())), "Angehalten");
         helper.succeed();
     }
 

@@ -20,8 +20,13 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Was das offene Menü anzeigt und sich ständig ändert. {@code orders} sind offene Aufträge aus AE2, -1 ohne AE2 und -2 ohne Verbindung. */
 public record WorkState(int containerId, long energy, long energyCap, double usage, int itemCap, int juiceCap, List<Thing> stock, Map<String, Integer> juices,
-        List<Report> reports, int jobs, long orders, Growth.View growth) implements CustomPacketPayload {
-    public static final WorkState EMPTY = new WorkState(0, 0, 1, 0, 1, 1, List.of(), Map.of(), List.of(), 1, -1, Growth.View.NONE);
+        List<Report> reports, int jobs, long orders, Growth.View growth, Wish wish) implements CustomPacketPayload {
+    public static final WorkState EMPTY = new WorkState(0, 0, 1, 0, 1, 1, List.of(), Map.of(), List.of(), 1, -1, Growth.View.NONE, Wish.NONE);
+
+    /** Der Einkaufszettel, an dem das Haus gerade arbeitet. {@code id} ist leer, wenn es keinen gibt. */
+    public record Wish(String id, int count, boolean done) {
+        public static final Wish NONE = new Wish("", 0, false);
+    }
 
     public record Thing(ItemStack item, int count, int spare) {
         static final StreamCodec<RegistryFriendlyByteBuf, Thing> CODEC = StreamCodec.composite(ItemStack.STREAM_CODEC, Thing::item, ByteBufCodecs.VAR_INT, Thing::count,
@@ -56,9 +61,13 @@ public record WorkState(int containerId, long energy, long energyCap, double usa
         buf.writeDouble(s.growth.progress());
         buf.writeVarInt(s.growth.sorts());
         buf.writeVarIntArray(s.growth.spent());
+        buf.writeUtf(s.wish.id());
+        buf.writeVarInt(s.wish.count());
+        buf.writeBoolean(s.wish.done());
     }, buf -> new WorkState(buf.readVarInt(), buf.readVarLong(), buf.readVarLong(), buf.readDouble(), buf.readVarInt(), buf.readVarInt(), THINGS.decode(buf), JUICES.decode(buf),
             REPORTS.decode(buf), buf.readVarInt(), buf.readVarLong(),
-            new Growth.View(buf.readVarInt(), buf.readVarInt(), buf.readDouble(), buf.readVarInt(), buf.readVarIntArray(Growth.Branch.values().length))));
+            new Growth.View(buf.readVarInt(), buf.readVarInt(), buf.readDouble(), buf.readVarInt(), buf.readVarIntArray(Growth.Branch.values().length)),
+            new Wish(buf.readUtf(), buf.readVarInt(), buf.readBoolean())));
 
     @Override
     public Type<WorkState> type() {

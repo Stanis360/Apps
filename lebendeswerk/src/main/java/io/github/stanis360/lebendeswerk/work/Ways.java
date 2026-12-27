@@ -130,6 +130,16 @@ public final class Ways {
         return ways;
     }
 
+    @Nullable
+    private Guide guide;
+
+    public synchronized Guide guide() {
+        if (guide == null) {
+            guide = new Guide(this);
+        }
+        return guide;
+    }
+
     /** Nach dem Laden von Rezepten oder Tags. */
     public static synchronized void clear() {
         CACHE.clear();

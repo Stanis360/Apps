@@ -19,6 +19,7 @@ import java.util.function.IntFunction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,6 +37,8 @@ public final class Metabolism {
         public final double speed;
         public final Set<Organ> neighbours;
         final List<Ways.Program> programs;
+        /** Schalter, die nur für den Einkaufszettel an sind. */
+        final Set<String> lent = new HashSet<>();
         double charge;
         /** Wie viel Arbeit der angefangene Vorgang braucht. */
         double wanted = 1;
@@ -80,6 +83,16 @@ public final class Metabolism {
     private final Map<Item, Boolean> accepted = new IdentityHashMap<>();
     private final Set<String> reserved = new HashSet<>();
     private double fat;
+
+    // Der Einkaufszettel: wie oft welcher Weg noch läuft, was dafür im Haus bleibt und was es dafür annimmt.
+    private final Set<String> wished = new HashSet<>();
+    private final Map<String, Integer> left = new HashMap<>();
+    private final Map<Item, Integer> keep = new HashMap<>();
+    private final Map<String, Integer> keepJuices = new HashMap<>();
+    private final List<Shopping.Line> wanted = new ArrayList<>();
+    /** Das Ziel selbst nimmt das Haus nicht von außen an, sonst wäre es im Nu erreicht. */
+    @Nullable
+    private Item shut;
     /** Ob seit dem letzten Nachsehen Gas entwichen ist. */
     public boolean vented;
 
@@ -164,7 +177,8 @@ public final class Metabolism {
             }
             List<Ways.Program> on = new ArrayList<>();
             for (Ways.Program program : ways.programs(organ)) {
-                if (OrganItem.enabled(stack, program)) {
+                boolean own = OrganItem.enabled(stack, program);
+                if (own || program.ways.stream().anyMatch(way -> wished.contains(way.id()))) {
                     on.add(program);
                 }
             }
@@ -176,6 +190,10 @@ public final class Metabolism {
             }
             cells[c] = cell;
             for (Ways.Program program : on) {
+                if (!OrganItem.enabled(stack, program)) {
+                    cell.lent.add(program.id);
+                    continue;
+                }
                 program.byItem.forEach((item, list) -> {
                     Way way = best(list, near);
                     if (way != null) {
@@ -248,15 +266,63 @@ public final class Metabolism {
         return null;
     }
 
+    /** Übernimmt den Einkaufszettel, null heißt keiner. Wahr, wenn sich dadurch Schalter ändern. */
+    public boolean wish(@Nullable Shopping list, @Nullable Item shut) {
+        left.clear();
+        keep.clear();
+        keepJuices.clear();
+        wanted.clear();
+        this.shut = shut;
+        if (list == null) {
+            boolean had = !wished.isEmpty();
+            wished.clear();
+            return had;
+        }
+        left.putAll(list.times);
+        keep.putAll(list.keep);
+        keepJuices.putAll(list.keepJuices);
+        wanted.addAll(list.lines);
+        return wished.addAll(list.times.keySet());
+    }
+
+    /** Wie viel davon noch auf dem Einkaufszettel steht. */
+    public int wanted(ItemStack stack) {
+        if (keep.isEmpty() || stack.is(shut)) {
+            return 0;
+        }
+        for (Shopping.Line line : wanted) {
+            if (line.ingredient.test(stack)) {
+                return Math.max(0, line.need - stock.count(line.ingredient));
+            }
+        }
+        return Math.max(0, keep.getOrDefault(stack.getItem(), 0) - stock.count(stack.getItem()));
+    }
+
+    /** Was für den Einkaufszettel liegen bleibt. */
+    private int kept(Ingredient ingredient) {
+        int most = 0;
+        if (!keep.isEmpty()) {
+            for (ItemStack stack : ingredient.getItems()) {
+                most = Math.max(most, keep.getOrDefault(stack.getItem(), 0));
+            }
+        }
+        return most;
+    }
+
+    private boolean wished(Way way) {
+        return left.getOrDefault(way.id(), 0) > 0;
+    }
+
     /** Ob irgendein Organ das gerade gebrauchen kann. */
     public boolean accepts(ItemStack stack) {
-        return accepted.containsKey(stack.getItem());
+        return accepted.containsKey(stack.getItem()) || wanted(stack) > 0;
     }
 
     /** Wie viel von einem Eintrag nach draußen darf. */
     public int spare(Stock.Entry entry) {
         Boolean auto = accepted.get(entry.item.getItem());
-        return auto == null ? entry.made : auto ? 0 : Math.min(entry.made, Math.max(0, entry.count - WorkMath.RESERVE));
+        int free = auto == null ? entry.made : auto ? 0 : Math.min(entry.made, Math.max(0, entry.count - WorkMath.RESERVE));
+        return Math.min(free, Math.max(0, entry.count - keep.getOrDefault(entry.item.getItem(), 0)));
     }
 
     public int insert(ItemStack stack, boolean simulate) {
@@ -264,6 +330,9 @@ public final class Metabolism {
             return 0;
         }
         int n = Math.min(stack.getCount(), stock.space(stack, itemCap(), WorkMath.KINDS_IN));
+        if (!accepted.containsKey(stack.getItem())) {
+            n = Math.min(n, wanted(stack));
+        }
         if (!simulate) {
             stock.add(stack, n, false);
         }
@@ -363,7 +432,7 @@ public final class Metabolism {
             if (!program.byItem.isEmpty()) {
                 for (Stock.Entry entry : stock.entries) {
                     Way way = best(program.of(entry.item.getItem()), cell.neighbours);
-                    if (way != null && !tasks.contains(way)) {
+                    if (way != null && !tasks.contains(way) && (!cell.lent.contains(program.id) || wished(way))) {
                         tasks.add(way);
                     }
                 }
@@ -371,7 +440,7 @@ public final class Metabolism {
             if (!program.byJuice.isEmpty()) {
                 for (String juice : juices.keySet()) {
                     Way way = best(program.of(juice), cell.neighbours);
-                    if (way != null) {
+                    if (way != null && (!cell.lent.contains(program.id) || wished(way))) {
                         tasks.add(way);
                     }
                 }
@@ -488,10 +557,11 @@ public final class Metabolism {
     }
 
     private int possible(Cell cell, Way way) {
-        int n = Integer.MAX_VALUE;
+        boolean wished = wished(way);
+        int n = cell.lent.contains(way.program()) ? left.getOrDefault(way.id(), 0) : Integer.MAX_VALUE;
         for (int i = 0; i < way.items().size(); i++) {
             Way.Need need = way.items().get(i);
-            int here = stock.count(need.ingredient()) / need.count();
+            int here = Math.max(0, stock.count(need.ingredient()) - (wished ? 0 : kept(need.ingredient()))) / need.count();
             if (here == 0) {
                 // Ein halbes erstes Stück ist kein Mangel, sondern nur ein Rest.
                 if (i > 0) {
@@ -503,6 +573,7 @@ public final class Metabolism {
         }
         for (Map.Entry<String, Integer> drink : way.drinks().entrySet()) {
             int spare = way.auto() && reserved.contains(drink.getKey()) ? WorkMath.JUICE_RESERVE : 0;
+            spare = Math.max(spare, wished ? 0 : keepJuices.getOrDefault(drink.getKey(), 0));
             int here = Math.max(0, juice(drink.getKey()) - spare) / drink.getValue();
             if (here == 0) {
                 if (!way.items().isEmpty() || !drink.getKey().equals(way.mainJuice())) {
@@ -584,7 +655,17 @@ public final class Metabolism {
             vented |= kept < amount * n;
         });
         stock.version++;
-        if (cell.organ == Organ.ARMS && once != null) {
+        if (wished(way)) {
+            left.merge(way.id(), -n, Integer::sum);
+            for (Way.Need need : way.items()) {
+                int used = need.count() * n;
+                wanted.stream().filter(line -> line.ingredient.equals(need.ingredient())).forEach(line -> line.need -= used);
+                for (ItemStack stack : need.ingredient().getItems()) {
+                    keep.computeIfPresent(stack.getItem(), (k, v) -> Math.max(0, v - used));
+                }
+            }
+        }
+        if (cell.organ == Organ.ARMS && once != null && !cell.lent.contains(way.program())) {
             // Die Arme bauen ein Stück und hören auf, sonst wäre bald alles Material verbaut.
             cell.programs.removeIf(p -> p.id.equals(way.program()));
             once.accept(cell.chamber, way.program());

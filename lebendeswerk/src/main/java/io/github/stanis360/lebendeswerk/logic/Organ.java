@@ -31,6 +31,16 @@ public enum Organ {
         return name().toLowerCase(Locale.ROOT);
     }
 
+    /** Null, wenn es das Organ nicht gibt. */
+    public static Organ byId(String id) {
+        for (Organ organ : values()) {
+            if (organ.id().equals(id)) {
+                return organ;
+            }
+        }
+        return null;
+    }
+
     /** Wie viel Prozent schneller oder langsamer dieses Organ durch einen Nachbarn wird. */
     public int influence(Organ neighbour, int neighbourLevel) {
         if (!works) {

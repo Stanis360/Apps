@@ -15,9 +15,12 @@ import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
 import io.github.stanis360.lebendeswerk.net.WorkState;
+import io.github.stanis360.lebendeswerk.work.Guide;
 import io.github.stanis360.lebendeswerk.work.Juices;
 import io.github.stanis360.lebendeswerk.work.Metabolism;
 import io.github.stanis360.lebendeswerk.work.Orders;
+import io.github.stanis360.lebendeswerk.work.Seating;
+import io.github.stanis360.lebendeswerk.work.Shopping;
 import io.github.stanis360.lebendeswerk.work.Stock;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
@@ -53,6 +56,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -115,6 +119,7 @@ public final class NestBlockEntity extends BlockEntity {
     private int built;
     /** Ob der AE2-Raum angebaut ist und ob er schon in der Welt steht. */
     private boolean wing;
+    private WorkState.Wish wish = WorkState.Wish.NONE;
     private boolean builtWing;
     /** Ob der AE2-Raum ab der Villa den breiten Quergang hat, siehe {@link Plan#of}. */
     private boolean hall;
@@ -405,6 +410,9 @@ public final class NestBlockEntity extends BlockEntity {
             sync = true;
             dirty = false;
         }
+        if (time % 20 == 0) {
+            think();
+        }
         int version = metabolism.stock.version;
         metabolism.tick();
         if (time % 5 == 0) {
@@ -448,6 +456,123 @@ public final class NestBlockEntity extends BlockEntity {
             sync = false;
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
+    }
+
+    // ---------------------------------------------------------------- Einkaufszettel
+
+    /** Ziele, die keine Dinge sind, sondern ein Ausbau. */
+    public static final String GROW = "grow";
+    public static final String WING = "wing";
+
+    /** Was ein Ausbau kostet, oder leer, wenn es ihn gerade nicht gibt. */
+    public ItemStack price(String id) {
+        return switch (id) {
+            case GROW -> stage < WorkMath.MAX_STAGE ? growPrice(stage) : ItemStack.EMPTY;
+            case WING -> stage >= Plan.FIRST_WING && !body().plan().wing ? wingPrice() : ItemStack.EMPTY;
+            default -> ItemStack.EMPTY;
+        };
+    }
+
+    public static boolean build(String id) {
+        return id.equals(GROW) || id.equals(WING);
+    }
+
+    /** Vergleicht den Einkaufszettel mit dem Vorrat. Die Organe bekommen, was sie dafür tun sollen. */
+    private void think() {
+        if (wish.id().isEmpty()) {
+            return;
+        }
+        boolean build = build(wish.id());
+        ItemStack price = price(wish.id());
+        Guide.Goal goal = !build ? Guide.Goal.parse(wish.id()) : price.isEmpty() ? null : Guide.Goal.of(price);
+        Guide guide = Ways.of(level).guide();
+        if (goal == null || !guide.knows(goal)) {
+            forget();
+            return;
+        }
+        int count = build ? price.getCount() : wish.count();
+        Shopping list = guide.shop(goal, count, metabolism.stock::count, metabolism::juice, this::organ, stage);
+        boolean done = list.ready >= count;
+        if (wish.done() && !done) {
+            // Fertig und herausgenommen
+            forget();
+            return;
+        }
+        if (done && !wish.done()) {
+            level.playSound(null, worldPosition, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.6f, 1.4f);
+            Component text = build ? Component.translatable("gui.lebendeswerk.wish.ready." + wish.id()) : Component.translatable("gui.lebendeswerk.wish.ready", count, goal.name());
+            for (Player player : level.players()) {
+                if (player.getUUID().equals(owner) || body().bounds().inflate(16).contains(player.position())) {
+                    player.displayClientMessage(text.copy().withStyle(ChatFormatting.GOLD), false);
+                }
+            }
+        }
+        wish = new WorkState.Wish(wish.id(), count, done);
+        // Fertige Dinge darf auch eine Kiste oder ein Rohr abholen, ein Preis bleibt liegen, bis er bezahlt ist.
+        dirty |= done && !build ? metabolism.wish(null, null) : metabolism.wish(list, build ? null : goal.item());
+        setChanged();
+    }
+
+    private void forget() {
+        wish = WorkState.Wish.NONE;
+        dirty |= metabolism.wish(null, null);
+        setChanged();
+    }
+
+    private void wish(Player player, String id, int count) {
+        Guide.Goal goal = build(id) ? null : Guide.Goal.parse(id);
+        if (build(id) ? price(id).isEmpty() : goal == null || !Ways.of(level).guide().knows(goal)) {
+            forget();
+            return;
+        }
+        if (!wish.id().equals(id) || wish.count() != count) {
+            metabolism.wish(null, null);
+            dirty = true;
+            wish = new WorkState.Wish(id, Math.clamp(count, 1, 1000), false);
+        }
+        think();
+        // Was man bei sich hat und auf dem Zettel steht, kommt gleich hinein.
+        for (int i = 0; i < Inventory.INVENTORY_SIZE; i++) {
+            ItemStack stack = player.getInventory().getItem(i);
+            int n = Math.min(stack.getCount(), metabolism.wanted(stack));
+            if (n > 0) {
+                stack.shrink(metabolism.insert(stack.copyWithCount(n), false));
+            }
+        }
+        think();
+    }
+
+    /** Setzt ein Organ, das auf dem Zettel fehlt, an den besten Platz. Ist das Haus voll, bekommt der Spieler dafür ein doppeltes zurück. */
+    private void seat(Player player, Organ organ, @Nullable Organ beside) {
+        ItemStack[] now = new ItemStack[WorkMath.CHAMBERS];
+        boolean here = false;
+        for (int c = 0; c < now.length; c++) {
+            now[c] = organ(c);
+            here |= OrganItem.organ(now[c]) == organ;
+        }
+        ItemStack[] next = here && beside != null ? Seating.seat(now, stage, this::hosts, Ways.of(level), organ, beside, ItemStack.EMPTY) : null;
+        ItemStack held = ItemStack.EMPTY;
+        for (int i = 0; next == null && held.isEmpty() && i < Inventory.INVENTORY_SIZE; i++) {
+            if (OrganItem.organ(player.getInventory().getItem(i)) == organ) {
+                held = player.getInventory().getItem(i);
+                next = Seating.seat(now, stage, this::hosts, Ways.of(level), organ, beside, held.copyWithCount(1));
+            }
+        }
+        if (next == null) {
+            player.displayClientMessage(Component.translatable("gui.lebendeswerk.seat.no").withStyle(ChatFormatting.RED), false);
+            return;
+        }
+        held.shrink(1);
+        ItemStack out = Seating.leftover(now, next).copy();
+        for (int c = 0; c < now.length; c++) {
+            if (now[c] != next[c]) {
+                organs.setStackInSlot(c, next[c]);
+            }
+        }
+        level.playSound(null, player.blockPosition(), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.BLOCKS, 1, 0.9f);
+        if (!out.isEmpty()) {
+            player.getInventory().placeItemBackInInventory(out);
         }
     }
 
@@ -677,6 +802,14 @@ public final class NestBlockEntity extends BlockEntity {
             }
             case GROW -> grow(player);
             case WING -> addWing(player);
+            case WISH -> wish(player, action.program(), action.index());
+            case SEAT -> {
+                String[] who = action.program().split("/");
+                Organ organ = Organ.byId(who[0]);
+                if (organ != null) {
+                    seat(player, organ, who.length > 1 ? Organ.byId(who[1]) : null);
+                }
+            }
             case JOBS -> {
                 jobs = jobs.next();
                 dirty = true;
@@ -1000,7 +1133,7 @@ public final class NestBlockEntity extends BlockEntity {
         }
         // Kopie, weil das Paket erst später in einem anderen Faden verschickt wird.
         return new WorkState(containerId, metabolism.energy, metabolism.energyCap(), metabolism.usage, metabolism.itemCap(), metabolism.juiceCap(), things, new LinkedHashMap<>(metabolism.juices), reports,
-                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2, metabolism.growth.view());
+                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2, metabolism.growth.view(), wish);
     }
 
     // ---------------------------------------------------------------- Rohre und Kabel
@@ -1158,6 +1291,9 @@ public final class NestBlockEntity extends BlockEntity {
         tag.putBoolean("built_wing", builtWing);
         tag.putBoolean("built_hall", builtHall);
         tag.putLong("energy", metabolism.energy);
+        tag.putString("wish", wish.id());
+        tag.putInt("wish_count", wish.count());
+        tag.putBoolean("wish_done", wish.done());
         CompoundTag juices = new CompoundTag();
         metabolism.juices.forEach(juices::putInt);
         tag.put("juices", juices);
@@ -1226,6 +1362,7 @@ public final class NestBlockEntity extends BlockEntity {
         builtWing = built >= Plan.WING || tag.getBoolean("built_wing");
         builtHall = tag.getBoolean("built_hall");
         metabolism.energy = tag.getLong("energy");
+        wish = new WorkState.Wish(tag.getString("wish"), tag.getInt("wish_count"), tag.getBoolean("wish_done"));
         metabolism.juices.clear();
         CompoundTag juices = tag.getCompound("juices");
         juices.getAllKeys().forEach(key -> metabolism.juices.put(key, juices.getInt(key)));

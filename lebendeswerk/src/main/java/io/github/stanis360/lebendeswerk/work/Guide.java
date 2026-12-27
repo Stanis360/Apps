@@ -1,5 +1,6 @@
 package io.github.stanis360.lebendeswerk.work;
 
+import io.github.stanis360.lebendeswerk.Lebendeswerk;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.Organ;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
@@ -13,11 +14,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.IntFunction;
+import java.util.function.ToIntFunction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
 /** Findet zu jedem Ding und jedem Saft den Weg durch das Haus und sagt, was dafür noch fehlt. */
@@ -113,6 +116,11 @@ public final class Guide {
         order.merge(goal, group * 1000 + (group == 0 ? (int) (way.work() * 10) : 0), Math::min);
     }
 
+    /** Ob es ein Teil vom Anzug ist. Davon macht das Haus immer nur eines. */
+    public boolean single(Goal goal) {
+        return sources.getOrDefault(goal, List.of()).stream().anyMatch(way -> way.organ() == Organ.ARMS);
+    }
+
     public boolean knows(Goal goal) {
         return sources.containsKey(goal);
     }
@@ -164,6 +172,107 @@ public final class Guide {
             known.put(goal, best);
         }
         return best;
+    }
+
+    // ---------------------------------------------------------------- Einkaufszettel
+
+    /** Was noch fehlt, bis {@code count} Stück da sind. {@code items} und {@code juices} sagen, was schon da ist. */
+    public Shopping shop(Goal goal, int count, ToIntFunction<Ingredient> items, ToIntFunction<String> juices, IntFunction<ItemStack> organs, int stage) {
+        Shopping list = new Shopping();
+        Shopper shopper = new Shopper(list, items, juices, organs, stage);
+        shopper.want(goal, count);
+        list.ready = Math.min(count, shopper.had);
+        return list;
+    }
+
+    private final class Shopper {
+        private final Shopping list;
+        private final ToIntFunction<Ingredient> items;
+        private final ToIntFunction<String> juices;
+        private final IntFunction<ItemStack> organs;
+        private final int stage;
+        private final Map<Goal, Integer> pool = new HashMap<>();
+        private final Map<Goal, Plan> known = new HashMap<>();
+        private final Set<Goal> open = new HashSet<>();
+        private int had = -1;
+
+        Shopper(Shopping list, ToIntFunction<Ingredient> items, ToIntFunction<String> juices, IntFunction<ItemStack> organs, int stage) {
+            this.list = list;
+            this.items = items;
+            this.juices = juices;
+            this.organs = organs;
+            this.stage = stage;
+        }
+
+        void want(Goal goal, int count) {
+            int here = pool.computeIfAbsent(goal, g -> g.item != null ? items.applyAsInt(Ingredient.of(g.item)) : juices.applyAsInt(g.juice));
+            had = had < 0 ? here : had;
+            pool.put(goal, Math.max(0, here - count));
+            if (Juices.WATER.equals(goal.juice)) {
+                list.dry |= here < Math.min(count, 100);
+                return;
+            }
+            if (goal.item != null) {
+                list.keep.merge(goal.item, count, Integer::sum);
+            } else {
+                list.keepJuices.merge(goal.juice, count, Integer::sum);
+            }
+            int left = count - here;
+            if (left <= 0) {
+                return;
+            }
+            Plan plan = plan(goal, organs, stage, known, new HashSet<>());
+            if (plan == null || !open.add(goal)) {
+                list.possible = false;
+                return;
+            }
+            Step step = plan.steps.getLast();
+            Way way = step.way;
+            int each = goal.item == null ? way.juices().get(goal.juice) : way.makes().stream().filter(made -> made.is(goal.item)).mapToInt(ItemStack::getCount).sum();
+            int times = (left + each - 1) / each;
+            pool.put(goal, times * each - left);
+            list.times.merge(way.id(), times, Integer::sum);
+            if (!list.steps.contains(step)) {
+                list.steps.add(step);
+            }
+            for (Way.Need need : way.items()) {
+                Goal made = makes(need.ingredient(), way);
+                if (made != null) {
+                    want(made, need.count() * times);
+                } else {
+                    bring(need.ingredient(), need.count() * times);
+                }
+            }
+            way.drinks().forEach((juice, amount) -> want(Goal.of(juice), amount * times));
+            open.remove(goal);
+        }
+
+        /** Was es nur aus dem Haus gibt, macht das Haus selbst, ebenso Staub für Barren. Alles andere bringt man mit. */
+        @Nullable
+        private Goal makes(Ingredient ingredient, Way way) {
+            for (ItemStack stack : ingredient.getItems()) {
+                Goal goal = Goal.of(stack);
+                boolean own = ingredient.getItems().length == 1 && BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals(Lebendeswerk.ID);
+                boolean dust = way.program().equals(Ways.INGOTS) && sources.getOrDefault(goal, List.of()).stream().anyMatch(w -> w.program().equals(Ways.ORE));
+                if ((own || dust) && knows(goal)) {
+                    return goal;
+                }
+            }
+            return null;
+        }
+
+        private void bring(Ingredient ingredient, int count) {
+            for (ItemStack stack : ingredient.getItems()) {
+                list.keep.merge(stack.getItem(), count, Integer::sum);
+            }
+            for (Shopping.Line line : list.lines) {
+                if (line.ingredient.equals(ingredient)) {
+                    line.need += count;
+                    return;
+                }
+            }
+            list.lines.add(new Shopping.Line(ingredient, count));
+        }
     }
 
     private static boolean better(Plan a, Plan b) {
