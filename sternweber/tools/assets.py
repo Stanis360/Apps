@@ -201,6 +201,32 @@ write(f'assets/{MOD}/models/item/star_wand_staff.json', {'textures': {'particle'
     # Vier goldene Zinken halten den Stern
     *(box([8 + x * 1.9 - .5, 13.2, 8 + z * 1.9 - .5], [8 + x * 1.9 + .5, 16.6, 8 + z * 1.9 + .5], 'gold', uv=[0, 0, 1, 4]) for x, z in ((1, 0), (-1, 0), (0, 1), (0, -1))),
     box([5.6, 12.6, 7.5], [10.4, 13.6, 8.5], 'gold', uv=[0, 0, 5, 1]), box([7.5, 12.6, 5.6], [8.5, 13.6, 10.4], 'gold', uv=[0, 0, 1, 1])]})
+# Das Sternenauge: ein goldener Ring auf einem Fuß, der Stern darin wird im Spiel gezeichnet
+def ring_part(angle, a, b, texture):
+    e = box(a, b, texture, uv=[0, 0, 4, 4])
+    for face in e['faces'].values():
+        face['uv'] = [0, 0, 4, 4]
+    if angle:
+        e['rotation'] = {'origin': [8, 10.5, 8], 'axis': 'z', 'angle': angle}
+    return e
+
+
+EYE = [box([2, 0, 2], [14, 2, 14], 'wood'), box([3.5, 2, 3.5], [12.5, 3, 12.5], 'gold'), box([6.5, 3, 6.5], [9.5, 5, 9.5], 'wood')]
+for angle in (0, 45):
+    for a, b in (([5.9, 14.2, 6.8], [10.1, 15.8, 9.2]), ([5.9, 5.2, 6.8], [10.1, 6.8, 9.2]), ([2.7, 8.4, 6.8], [4.3, 12.6, 9.2]), ([11.7, 8.4, 6.8], [13.3, 12.6, 9.2])):
+        EYE.append(ring_part(angle, a, b, 'gold' if angle else 'wood'))
+for angle in (-22.5, 22.5):
+    for a, b in (([7.4, 14, 6.4], [8.6, 16.2, 9.6]), ([7.4, 4.8, 6.4], [8.6, 7, 9.6]), ([2.3, 9.9, 6.4], [4.5, 11.1, 9.6]), ([11.5, 9.9, 6.4], [13.7, 11.1, 9.6])):
+        EYE.append(ring_part(angle, a, b, 'gold'))
+EYE_MODEL = {'parent': 'minecraft:block/block', 'textures': {'particle': f'{MOD}:block/loom_wood', 'wood': f'{MOD}:block/loom_wood', 'gold': f'{MOD}:block/loom_gold', 'star': f'{MOD}:block/loom_star'}, 'elements': EYE}
+write(f'assets/{MOD}/models/block/star_eye.json', EYE_MODEL)
+write(f'assets/{MOD}/models/item/star_eye.json', {**EYE_MODEL, 'elements': EYE + [
+    box([7, 9.5, 7], [9, 11.5, 9], 'star', True), box([5.8, 10.1, 7.6], [10.2, 10.9, 8.4], 'star', True), box([7.6, 8.3, 7.6], [8.4, 12.7, 8.4], 'star', True)],
+    'display': {'gui': {'rotation': [20, 205, 0], 'translation': [0, 0, 0], 'scale': [0.8] * 3}}})
+write(f'assets/{MOD}/blockstates/star_eye.json', {'variants': {f'facing={d}': {'model': f'{MOD}:block/star_eye', 'x': x, 'y': y} for d, x, y in (
+    ('north', 0, 0), ('east', 0, 90), ('south', 0, 180), ('west', 0, 270), ('up', 0, 0), ('down', 180, 0))}})
+write(f'data/{MOD}/loot_table/blocks/star_eye.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{MOD}:star_eye'}],
+    'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 write('pack.mcmeta', {'pack': {'description': 'Sternweber', 'pack_format': 34}})
 
 # ---- Tags
@@ -208,8 +234,8 @@ opt = lambda i: {'id': i, 'required': False}
 tag = lambda path, values: write(f'data/{path}.json', {'values': values})
 m = lambda s: 'minecraft:' + s
 tag(f'{MOD}/tags/item/star_dusts', [f'{MOD}:star_dust_{c}' for c in ('red', 'gold', 'green', 'blue', 'violet', 'white')])
-tag('minecraft/tags/block/mineable/axe', [f'{MOD}:star_loom'])
-tag(f'{MOD}/tags/block/not_accelerated', [m('spawner'), m('trial_spawner'), m('moving_piston'), opt(f'{MOD}:star_loom'),
+tag('minecraft/tags/block/mineable/axe', [f'{MOD}:star_loom', f'{MOD}:star_eye'])
+tag(f'{MOD}/tags/block/not_accelerated', [m('spawner'), m('trial_spawner'), m('moving_piston'), opt(f'{MOD}:star_loom'), opt(f'{MOD}:star_eye'),
     # Die anderen eigenen Mods haben ein eigenes Tempo, das sonst um ein Vielfaches zu hoch wäre.
     *(opt(f'miniplanet:{i}') for i in ('anchor', 'orbit_station', 'shell_controller', 'star_cradle')), opt('sturmzucht:kettle'), *(opt(f'miniplanet:laser_mk{i}') for i in range(1, 5)),
     opt('weltenbaum:root_heart'), opt('stadtimglas:city'), opt('schwarzesloch:hole')])
@@ -288,6 +314,8 @@ def shaped(name, pattern, key):
 
 shaped('star_loom', ['CGC', 'SLS', 'PPP'], dict(C='#c:ingots/copper', G='#c:glass_blocks', S='#c:strings', L=m('loom'), P='#minecraft:planks'))
 shaped('star_wand', [' GA', ' SG', 'S  '], dict(G='#c:ingots/gold', A='#c:gems/lapis', S='#c:rods/wooden'))
+
+shaped('star_eye', [' G ', 'GAG', 'PLP'], dict(G='#c:ingots/gold', A='#c:gems/amethyst', L='#c:gems/lapis', P='#minecraft:planks'))
 
 COLOR_HEX = dict(red='#ff5a48', gold='#ffc83c', green='#5ce070', blue='#48a8ff', violet='#b868ff', white='#dcebff')
 NAMES = list(COLOR_HEX)
@@ -389,8 +417,10 @@ t(f'block.{MOD}.star_loom.hint', 'Fängt Sternschnuppen. Zeichne damit Sternbild
 t(f'block.{MOD}.star_loom.stored', 'Behält seinen Himmel mit %s Sternen', 'Keeps its sky with %s stars')
 t(f'item.{MOD}.star_wand', 'Sternenstab', 'Star Wand')
 t(f'item.{MOD}.star_wand.bind', 'Rechtsklick auf einen Sternwebstuhl verbindet ihn', 'Right-click a star loom to bind it')
-t(f'item.{MOD}.star_wand.use', 'Rechtsklick wirkt das gewählte Sternbild', 'Right-click casts the selected constellation')
+t(f'item.{MOD}.star_wand.use', 'Rechtsklick wirkt den gewählten Zauber', 'Right-click casts the selected spell')
 t(f'item.{MOD}.star_wand.cycle', 'Schleichen und Mausrad wechselt den Zauber', 'Sneak and scroll to switch spells')
+t(f'item.{MOD}.star_wand.menu', 'Schleichen und Rechtsklick öffnet das Menü für eigene Zauber', 'Sneak and right-click opens the menu for your own spells')
+t(f'item.{MOD}.star_wand.storage', 'Auf einer Kiste: Dort lagern violette Sterne ein', 'On a chest: violet stars store items there')
 t(f'effect.{MOD}.star_flight', 'Sternenflug', 'Star Flight')
 for k, de, en in (('prism', 'Prisma eingewebt (%s von %s)', 'Prism woven in (%s of %s)'), ('prism_full', 'Dieser Webstuhl hat schon alle Prismen', 'This loom already has all prisms'), ('bound', 'Stab verbunden', 'Wand bound'), ('unbound', 'Klicke zuerst auf einen Sternwebstuhl', 'Click a star loom first'),
                   ('no_spell', 'Am Himmel ist noch kein Sternbild', 'There is no constellation in the sky yet'), ('no_light', 'Zu wenig Sternenlicht im Webstuhl', 'Not enough starlight in the loom'),
@@ -432,5 +462,67 @@ for k, de, en in (
 for k, de, en in (('light', 'Sternenlicht', 'Starlight'), ('fall_speed', 'Tempo der Sternschnuppen', 'Shooting star speed'), ('items', 'Menge der Gegenstände', 'Item amount'), ('max_extra_ticks', 'Höchste Beschleunigung', 'Highest acceleration'),
                   ('max_islet_radius', 'Größter Inselradius', 'Largest islet radius'), ('show_sky', 'Sterne zeichnen', 'Show stars'), ('show_cloth', 'Nachthimmel zeichnen', 'Show night sky')):
     t(f'{MOD}.configuration.{k}', de, en)
+# ---- Eigene Zauber
+t(f'block.{MOD}.star_eye', 'Sternenauge', 'Star Eye')
+t(f'block.{MOD}.star_eye.hint', 'Wirkt einen eigenen Zauber von selbst. Mit dem Stab anklicken, um ihn einzusetzen.', 'Casts one of your own spells by itself. Click it with the wand to insert the spell.')
+t(f'block.{MOD}.star_eye.hint2', 'Rechtsklick ändert das Tempo. Ein Redstone-Signal hält es an.', 'Right-click changes the pace. A redstone signal pauses it.')
+for k, de, en in (('empty_spell', 'Dieser Zauber hat noch keine Sterne', 'This spell has no stars yet'), ('nothing_happened', 'Hier gibt es für den Zauber nichts zu tun', 'Nothing here for this spell to do'),
+                  ('protected', 'Dieses Gebiet ist geschützt', 'This area is protected'), ('no_room', 'Dort ist kein Platz', 'There is no room there'), ('no_blocks', 'Keine Bausteine dabei oder im Lager', 'No building blocks with you or in storage'),
+                  ('storage', 'Violette Sterne lagern jetzt hier ein: %s', 'Violet stars now store items here: %s'), ('choose_own', 'Wähle zuerst einen eigenen Zauber: Schleichen und Rechtsklick', 'Pick one of your own spells first: sneak and right-click'),
+                  ('eye', 'Sternenauge: %s, %s.', 'Star Eye: %s, %s.'), ('not_for_eye', 'Ein Sternenauge kann niemanden versetzen. Wähle einen anderen Zauber.', 'A star eye cannot teleport anyone. Choose another spell.'), ('eye_empty', 'Noch kein Zauber. Klicke mit dem Sternenstab darauf.', 'No spell yet. Click it with the star wand.'),
+                  ('eye_every', 'alle %s s', 'every %s s'), ('eye_redstone', 'bei Redstone-Signal', 'on redstone signal')):
+    t(f'message.{MOD}.{k}', de, en)
+o = f'own.{MOD}.'
+for k, de, en in (
+    ('tab', 'Zauber', 'Spell'), ('templates', 'Vorlagen', 'Templates'), ('empty', 'Leerer Platz', 'Empty slot'),
+    ('start', 'Wähle links eine Form und klicke dann unten auf Farben. Bis zu fünf Sterne passen hinein. Fertige Zauber stehen unter Vorlagen.', 'Pick a shape on the left, then click colors below. Up to five stars fit. Ready-made spells are under Templates.'),
+    ('remove', 'Klicken: Stern entfernen', 'Click: remove star'), ('full', 'Mehr als fünf Sterne passen nicht. Klicke einen Stern an, um ihn zu entfernen.', 'No more than five stars fit. Click a star to remove it.'), ('next', 'Als Nächstes:', 'Next:'),
+    ('focus', 'Diese Farbe überwiegt an deinem Himmel: 2 Stufen stärker', 'This color dominates your sky: 2 levels stronger'), ('info', '%s Licht, Stufe %s, %s Blöcke weit', '%s light, level %s, reach %s'),
+    ('storage', 'Lager gewählt', 'Storage chosen'), ('no_storage', 'Kein Lager', 'No storage'), ('storage.hint', 'Hier lagern violette Sterne ein. Mit dem Stab schleichen und eine Kiste anklicken. Ohne Lager kommt alles in dein Inventar.', 'Violet stars store items here. Sneak and click a chest with the wand. Without storage everything goes to your inventory.'),
+    ('take', 'Klicken: auf Platz %s legen', 'Click: put in slot %s'), ('slot', 'Klicken: auswählen. Rechtsklick: leeren.', 'Click: select. Right-click: clear.'), ('slot_empty', 'Klicken und einen Zauber zusammensetzen', 'Click and compose a spell')):
+    t(g + 'own.' + k, de, en)
+for c, de, en in (('red', 'Hitze', 'Heat'), ('gold', 'Kraft', 'Force'), ('green', 'Leben', 'Life'), ('blue', 'Wasser', 'Water'), ('violet', 'Raum', 'Space'), ('white', 'Schutz', 'Guard')):
+    t(g + 'own.color.' + c, de, en)
+for s, de, en in (('triangle', 'Wirkt auf dich', 'Affects you'), ('ring', 'Wirkt rund um dich', 'Affects the area around you'), ('crown', 'Springt auf alles Gleiche', 'Jumps to everything alike'),
+                  ('hourglass', 'Bleibt 30 Sekunden liegen', 'Stays for 30 seconds'), ('chain', 'Strahl geradeaus', 'Straight beam'), ('kite', 'Fliegt und zerplatzt am Ziel', 'Flies and bursts at the target')):
+    t(o + 'form.' + s, de, en)
+OWN_NAMES = dict(triangle=('segen', 'Blessing'), ring=('kreis', 'Circle'), crown=('sprung', 'Leap'), hourglass=('falle', 'Trap'), chain=('strahl', 'Beam'), kite=('geschoss', 'Bolt'))
+for s, (de, en) in OWN_NAMES.items():
+    for c, (_, _, de_prefix, en_prefix) in COLORS.items():
+        t(o + f'{s}.{c}', de_prefix + de, en_prefix + ' ' + en)
+AREA = dict(red=('verbrennt Monster', 'burns monsters'), gold=('erntet Reifes, trifft Monster', 'harvests ripe plants, hits monsters'), green=('lässt wachsen und heilt', 'makes things grow and heals'),
+            blue=('löscht, bremst Monster', 'puts out fire, slows monsters'), violet=('sammelt alles ein', 'collects all items'))
+DOES = dict(
+    triangle=dict(red=('Feuerschutz und Stärke', 'fire resistance and strength'), gold=('schneller abbauen', 'mine faster'), green=('heilt dich', 'heals you'), blue=('schnell, atmet unter Wasser', 'speed, water breathing'),
+                  violet=('bringt dich heim', 'takes you home'), white=('Schild aus Licht', 'shield of light')),
+    ring={**AREA, 'white': ('Schild für alle', 'shield for everyone')}, hourglass={**AREA, 'white': ('Licht und Schild für alle', 'light and shield for everyone')},
+    chain=dict(red=('schmilzt Blöcke, zündet an', 'smelts blocks, ignites'), gold=('baut ab, trifft Monster', 'breaks blocks, hits monsters'), green=('lässt wachsen und heilt', 'makes things grow and heals'),
+               blue=('setzt Wasser, füllt Tanks', 'places water, fills tanks'), violet=('bringt dich dorthin', 'takes you there'), white=('baut eine Brücke', 'builds a bridge')),
+    crown=dict(red=('schmilzt die ganze Ader', 'smelts the whole vein'), gold=('baut die ganze Ader ab', 'breaks the whole vein'), green=('lässt alles davon wachsen', 'makes all of it grow'),
+               blue=('bremst eine Gruppe', 'slows a group'), violet=('bringt dich dorthin', 'takes you there'), white=('Schild für die Gruppe', 'shield for the group')),
+    kite=dict(red=('schmilzt eine Kugel', 'smelts a sphere'), gold=('sprengt eine Kugel heraus', 'blasts out a sphere'), green=('lässt wachsen und heilt', 'makes things grow and heals'),
+              blue=('kühlt Lava, löscht Feuer', 'cools lava, puts out fire'), violet=('sammelt alles ein', 'collects all items'), white=('hinterlässt Licht', 'leaves light behind')))
+for s, colors in DOES.items():
+    for c, texts in colors.items():
+        t(o + f'does.{s}.{c}', *texts)
+for k, de, en in (('after_gold.red', 'schmilzt die Beute', 'smelts the loot'), ('after_gold.violet', 'lagert die Beute ein', 'stores the loot'), ('after_gold.green', 'sät nach', 'replants'),
+                  ('after_violet.white', 'Schild, sanfte Landung', 'shield, soft landing'), ('after_white.violet', 'Blöcke aus dem Lager', 'takes blocks from storage'),
+                  ('again.red', 'noch heißer', 'even hotter'), ('again.gold', 'größer und stärker', 'larger and stronger'), ('again.green', 'mehr und länger', 'more and longer'),
+                  ('again.blue', 'friert ein', 'freezes'), ('again.violet', 'verstärkt nichts mehr', 'adds nothing more'), ('again.white', 'stärker und länger', 'stronger and longer')):
+    t(o + 'does.' + k, de, en)
+for k, de, en, short_de, short_en, hint_de, hint_en in (
+    ('melt', 'Schmelzstrahl', 'Melting Beam', 'holt Erz und schmilzt', 'mines and smelts', 'Baut 3 mal 3 Blöcke ab, schmilzt sie und lagert sie ein.', 'Breaks 3 by 3 blocks, smelts them and stores them.'),
+    ('vein', 'Aderlauf', 'Vein Runner', 'ganze Erzadern', 'whole ore veins', 'Baut alles ab, was gleich ist und zusammenhängt, etwa eine Erzader oder einen Baumstamm.', 'Breaks everything alike and connected, such as an ore vein or a trunk.'),
+    ('harvest', 'Erntekreis', 'Harvest Circle', 'ernten und nachsäen', 'harvest and replant', 'Erntet Reifes rund um dich, sät nach und lagert die Ernte ein. Gut für ein Sternenauge.', 'Harvests ripe plants around you, replants and stores the crop. Great for a star eye.'),
+    ('grow', 'Wachstumskreis', 'Growth Circle', 'Pflanzen wachsen', 'plants grow', 'Lässt alles rund um dich wachsen. Gut für ein Sternenauge neben dem Erntekreis.', 'Makes everything around you grow. Great for a star eye next to a harvest circle.'),
+    ('home', 'Heimweg', 'Way Home', 'zurück zum Webstuhl', 'back to the loom', 'Bringt dich von überall zurück zum Webstuhl, auch aus Nether und End.', 'Takes you back to the loom from anywhere, even from the Nether and the End.'),
+    ('blink', 'Sternensprung', 'Star Step', 'springt ans Ziel', 'jumps to the target', 'Bringt dich zu dem Block, auf den du schaust.', 'Takes you to the block you are looking at.'),
+    ('bridge', 'Brückenbauer', 'Bridge Builder', 'Weg über die Leere', 'path across the void', 'Baut einen Weg in Blickrichtung. Der Block in der zweiten Hand bestimmt das Material.', 'Builds a path where you look. The block in your off hand picks the material.'),
+    ('shield', 'Schutzsegen', 'Guardian Blessing', 'Schild und Heilung', 'shield and healing', 'Gibt dir ein Schild und heilt dich eine Weile.', 'Gives you a shield and heals you for a while.'),
+    ('frost', 'Eisfalle', 'Frost Trap', 'friert Monster ein', 'freezes monsters', 'Bleibt 30 Sekunden liegen und friert alle Monster in der Nähe ein.', 'Stays for 30 seconds and freezes all monsters nearby.'),
+    ('collect', 'Sammelstern', 'Gathering Star', 'hebt alles auf', 'picks up everything', 'Bleibt 30 Sekunden liegen und lagert alles ein, was am Boden liegt.', 'Stays for 30 seconds and stores everything on the ground.')):
+    t(o + 'template.' + k, de, en)
+    t(o + 'template.' + k + '.short', short_de, short_en)
+    t(o + 'template.' + k + '.hint', hint_de, hint_en)
 for i, lang in enumerate(('de_de', 'en_us')):
     write(f'assets/{MOD}/lang/{lang}.json', {k: v[i] for k, v in T.items()})

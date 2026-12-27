@@ -27,8 +27,10 @@ public final class SternweberClient {
     public SternweberClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
         modBus.addListener((RegisterMenuScreensEvent event) -> event.register(ModContent.LOOM_MENU.get(), LoomScreen::new));
-        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) ->
-                event.registerBlockEntityRenderer(ModContent.LOOM_ENTITY.get(), context -> new SkyRenderer()));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
+            event.registerBlockEntityRenderer(ModContent.LOOM_ENTITY.get(), context -> new SkyRenderer());
+            event.registerBlockEntityRenderer(ModContent.EYE_ENTITY.get(), context -> new EyeRenderer());
+        });
         modBus.addListener((ModelEvent.RegisterAdditional event) -> event.register(WandRenderer.STAFF));
         modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new WandRenderer(), ModContent.WAND.get()));
         modBus.addListener((RegisterGuiLayersEvent event) ->

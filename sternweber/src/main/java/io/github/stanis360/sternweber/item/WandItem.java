@@ -1,16 +1,23 @@
 package io.github.stanis360.sternweber.item;
 
 import io.github.stanis360.sternweber.ModContent;
+import io.github.stanis360.sternweber.block.EyeBlockEntity;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
+import io.github.stanis360.sternweber.client.WandScreens;
 import io.github.stanis360.sternweber.logic.Constellation;
+import io.github.stanis360.sternweber.logic.OwnSpell;
+import io.github.stanis360.sternweber.logic.StarColor;
 import io.github.stanis360.sternweber.logic.StarMath;
 import io.github.stanis360.sternweber.magic.Casting;
+import io.github.stanis360.sternweber.magic.OwnCasting;
+import io.github.stanis360.sternweber.magic.Storage;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -36,23 +43,76 @@ public final class WandItem extends Item {
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
+        if (level.getBlockEntity(context.getClickedPos()) instanceof EyeBlockEntity eye) {
+            if (!level.isClientSide && context.getPlayer() != null) {
+                teach(context.getPlayer(), stack, eye);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!(level.getBlockEntity(context.getClickedPos()) instanceof LoomBlockEntity loom)) {
-            return InteractionResult.PASS;
+            return context.getPlayer() != null && context.getPlayer().isSecondaryUseActive() ? chooseStorage(stack, context) : InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server && context.getPlayer() != null) {
-            stack.set(ModContent.WAND_DATA.get(), read(loom, GlobalPos.of(server.dimension(), context.getClickedPos()), 0));
+            stack.set(ModContent.WAND_DATA.get(), read(loom, GlobalPos.of(server.dimension(), context.getClickedPos()), stack.get(ModContent.WAND_DATA.get())));
             context.getPlayer().displayClientMessage(Component.translatable("message.sternweber.bound").withStyle(ChatFormatting.LIGHT_PURPLE), true);
             server.playSound(null, context.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.2f);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    /** Schleichen und Rechtsklick auf eine Kiste: Dort lagern violette Sterne ein. */
+    private static InteractionResult chooseStorage(ItemStack stack, UseOnContext context) {
+        WandData data = stack.get(ModContent.WAND_DATA.get());
+        Level level = context.getLevel();
+        if (level.isClientSide) {
+            // Ob es wirklich eine Kiste ist, entscheidet der Server. Ohne Blockdaten öffnet sich wie gewohnt das Menü.
+            return level.getBlockEntity(context.getClickedPos()) != null ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        }
+        if (data == null || Storage.at((ServerLevel) level, context.getClickedPos()) == null) {
+            return InteractionResult.PASS;
+        }
+        stack.set(ModContent.WAND_DATA.get(), data.withOwn(data.own().withStorage(GlobalPos.of(level.dimension(), context.getClickedPos()))));
+        context.getPlayer().displayClientMessage(Component.translatable("message.sternweber.storage",
+                level.getBlockState(context.getClickedPos()).getBlock().getName()).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        level.playSound(null, context.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.5f);
+        return InteractionResult.CONSUME;
+    }
+
+    private static void teach(Player player, ItemStack stack, EyeBlockEntity eye) {
+        WandData data = stack.get(ModContent.WAND_DATA.get());
+        OwnSpell spell = data == null ? null : data.currentOwn();
+        if (spell == null) {
+            fail(player, data == null ? "unbound" : "choose_own");
+            return;
+        }
+        if (!spell.suitsEye()) {
+            fail(player, "not_for_eye");
+            return;
+        }
+        eye.setOwner(player);
+        eye.teach(spell, data.loom(), data.own().storage());
+        player.displayClientMessage(eye.describe(), true);
+        player.level().playSound(null, eye.getBlockPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 0.9f);
+    }
+
+    /** Legt einen eigenen Zauber auf einen Platz und wählt ihn aus. */
+    public static void setOwn(ItemStack stack, int slot, OwnSpell spell) {
+        WandData data = stack.getItem() instanceof WandItem ? stack.get(ModContent.WAND_DATA.get()) : null;
+        if (data != null && slot >= 0 && slot < OwnSpell.SLOTS) {
+            stack.set(ModContent.WAND_DATA.get(), data.withOwn(data.own().with(slot, spell)).selectSlot(slot));
+        }
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isSecondaryUseActive()) {
-            if (!level.isClientSide) {
-                cycle(player, stack, true);
+            if (!stack.has(ModContent.WAND_DATA.get())) {
+                if (!level.isClientSide) {
+                    fail(player, "unbound");
+                }
+            } else if (level.isClientSide && hand == InteractionHand.MAIN_HAND) {
+                WandScreens.open();
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
@@ -64,7 +124,7 @@ public final class WandItem extends Item {
 
     public static void cycle(Player player, ItemStack stack, boolean forward) {
         WandData data = stack.get(ModContent.WAND_DATA.get());
-        if (data == null || data.spells().isEmpty()) {
+        if (data == null || data.size() == 0) {
             fail(player, data == null ? "unbound" : "no_spell");
             return;
         }
@@ -85,7 +145,11 @@ public final class WandItem extends Item {
             fail(player, "loom_gone");
             return;
         }
-        WandData fresh = read(loom, data.loom(), data.selected());
+        WandData fresh = read(loom, data.loom(), data);
+        if (fresh.currentOwn() != null) {
+            castOwn(level, player, stack, loom, fresh);
+            return;
+        }
         WandData.Spell spell = fresh.current();
         Constellation constellation = spell == null ? null : find(loom, spell);
         if (constellation == null) {
@@ -106,7 +170,29 @@ public final class WandItem extends Item {
             loom.spendLight(cost);
         }
         player.getCooldowns().addCooldown(stack.getItem(), Casting.cooldown(constellation.shape()));
-        stack.set(ModContent.WAND_DATA.get(), read(loom, data.loom(), fresh.selected()));
+        stack.set(ModContent.WAND_DATA.get(), read(loom, data.loom(), fresh));
+    }
+
+    private static void castOwn(ServerLevel level, Player player, ItemStack stack, LoomBlockEntity loom, WandData data) {
+        OwnSpell spell = data.currentOwn();
+        if (!(player instanceof ServerPlayer caster) || spell == null) {
+            return;
+        }
+        if (loom.light() < spell.cost() && !player.hasInfiniteMaterials()) {
+            fail(player, "no_light");
+            return;
+        }
+        String problem = OwnCasting.cast(new OwnCasting.Caster(level, caster, false, player.getEyePosition(), player.getLookAngle(), loom,
+                () -> Storage.at(level.getServer(), data.own().storage().orElse(null))), spell);
+        if (problem != null) {
+            fail(player, problem);
+            return;
+        }
+        if (!player.hasInfiniteMaterials()) {
+            loom.spendLight(spell.cost());
+        }
+        player.getCooldowns().addCooldown(stack.getItem(), OwnCasting.cooldown(spell.shape()));
+        stack.set(ModContent.WAND_DATA.get(), read(loom, data.loom(), data));
     }
 
     private static void fail(Player player, String reason) {
@@ -118,12 +204,19 @@ public final class WandItem extends Item {
         return loom.sky().constellations().stream().filter(c -> c.stars().getFirst().cell() == spell.cells().getFirst()).findAny().orElse(null);
     }
 
-    private static WandData read(LoomBlockEntity loom, GlobalPos pos, int selected) {
+    private static WandData read(LoomBlockEntity loom, GlobalPos pos, @Nullable WandData old) {
         List<WandData.Spell> spells = loom.sky().constellations().stream().filter(c -> c.shape() != null)
                 .map(c -> new WandData.Spell(c.shape().ordinal(), c.color().ordinal(), loom.level(c),
                         c.stars().stream().map(s -> s.cell()).toList(),
                         c.links().stream().flatMap(link -> java.util.stream.Stream.of(link[0], link[1])).toList())).toList();
-        return new WandData(pos, 0, Math.floor(loom.light()), spells).select(selected);
+        StarColor focus = loom.sky().focus();
+        WandData fresh = new WandData(pos, 0, Math.floor(loom.light()), spells,
+                (old == null ? OwnSpells.NONE : old.own()).withSky(loom.ownLevel(), focus == null ? -1 : focus.ordinal()));
+        if (old == null) {
+            return fresh;
+        }
+        // Neue Sternbilder verschieben die Reihenfolge, ein gewählter eigener Zauber soll gewählt bleiben.
+        return old.currentSlot() >= 0 ? fresh.selectSlot(old.currentSlot()) : fresh.select(old.selected());
     }
 
     @Override
@@ -134,7 +227,7 @@ public final class WandItem extends Item {
         WandData data = stack.get(ModContent.WAND_DATA.get());
         ServerLevel home = data == null ? null : server.getServer().getLevel(data.loom().dimension());
         if (home != null && home.isLoaded(data.loom().pos()) && home.getBlockEntity(data.loom().pos()) instanceof LoomBlockEntity loom) {
-            WandData fresh = read(loom, data.loom(), data.selected());
+            WandData fresh = read(loom, data.loom(), data);
             if (!Objects.equals(fresh, data)) {
                 stack.set(ModContent.WAND_DATA.get(), fresh);
             }
@@ -150,6 +243,8 @@ public final class WandItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatable(stack.has(ModContent.WAND_DATA.get()) ? "item.sternweber.star_wand.use" : "item.sternweber.star_wand.bind")
                 .withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.sternweber.star_wand.menu").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.sternweber.star_wand.storage").withStyle(ChatFormatting.DARK_GRAY));
         lines.add(Component.translatable("item.sternweber.star_wand.cycle").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

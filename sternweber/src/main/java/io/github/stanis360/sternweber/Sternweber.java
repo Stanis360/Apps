@@ -4,6 +4,7 @@ import io.github.stanis360.sternweber.magic.Tasks;
 import io.github.stanis360.sternweber.net.CyclePayload;
 import io.github.stanis360.sternweber.net.FxPayload;
 import io.github.stanis360.sternweber.net.LoomPayload;
+import io.github.stanis360.sternweber.net.WandPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -42,9 +43,10 @@ public final class Sternweber {
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar("2");
         registrar.playToClient(FxPayload.TYPE, FxPayload.CODEC, FxPayload::handle);
         registrar.playToServer(LoomPayload.TYPE, LoomPayload.CODEC, LoomPayload::handle);
+        registrar.playToServer(WandPayload.TYPE, WandPayload.CODEC, WandPayload::handle);
         registrar.playToServer(CyclePayload.TYPE, CyclePayload.CODEC, CyclePayload::handle);
     }
 

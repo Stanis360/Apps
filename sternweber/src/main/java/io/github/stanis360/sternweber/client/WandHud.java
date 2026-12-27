@@ -3,8 +3,10 @@ package io.github.stanis360.sternweber.client;
 import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.item.WandData;
 import io.github.stanis360.sternweber.item.WandItem;
+import io.github.stanis360.sternweber.logic.OwnSpell;
 import io.github.stanis360.sternweber.logic.Sky;
 import io.github.stanis360.sternweber.logic.StarMath;
+import io.github.stanis360.sternweber.net.SpellText;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -13,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 /** Zeigt neben der Schnellleiste, welches Sternbild der Stab gerade wirkt. */
 final class WandHud {
-    private static final int WIDTH = 118;
+    private static final int WIDTH = 128;
     private static final int HEIGHT = 34;
     private static final int PICTURE = 30;
 
@@ -34,6 +36,18 @@ final class WandHud {
         WandData.Spell spell = data.current();
         g.fill(x - 1, y - 1, x + WIDTH + 1, y + HEIGHT + 1, 0xC0C9A45C);
         g.fill(x, y, x + WIDTH, y + HEIGHT, 0xF00C1022);
+        OwnSpell own = data.currentOwn();
+        if (own != null) {
+            g.fill(x + 2, y + 2, x + 2 + PICTURE, y + 2 + PICTURE, 0xFF141A3C);
+            SpellPicture.draw(g, own, x + 2, y + 2, PICTURE, PICTURE, false);
+            int textX = x + PICTURE + 6;
+            g.drawString(mc.font, SpellText.name(own), textX, y + 3, Ui.GOLD, false);
+            int level = data.own().levelOf(own);
+            g.drawString(mc.font, Component.translatable("gui.sternweber.level", level), textX, y + 13, Ui.TEXT, false);
+            g.drawString(mc.font, Component.translatable("gui.sternweber.wand_light", Ui.number(own.cost()), Ui.number(data.light())), textX, y + 23,
+                    data.light() >= own.cost() ? Ui.MUTED : Ui.WARN, false);
+            return;
+        }
         if (spell == null) {
             g.drawWordWrap(mc.font, Component.translatable("message.sternweber.no_spell"), x + 4, y + 4, WIDTH - 8, Ui.MUTED);
             return;

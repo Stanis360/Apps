@@ -7,6 +7,8 @@ public final class StarMath {
     public static final int MERGE = 3;
     public static final int START_PLACES = 6;
     public static final int MAX_PRISMS = 20;
+    /** So viele Stufen stärker ist die Farbe, die am Himmel überwiegt. */
+    public static final int FOCUS_BONUS = 2;
 
     private static final double SIZE_FACTOR = 3.2;
     private static final double NEW_SKY_LIGHT = 5e7;
@@ -53,6 +55,26 @@ public final class StarMath {
     /** Zusätzliche Ticks pro Tick, 0,5 heißt also anderthalbmal so schnell. */
     public static double extraTicks(int level) {
         return 0.5 * level;
+    }
+
+    /** Stufe der eigenen Zauber, sie wächst mit allen Sternen am Himmel. */
+    public static int ownLevel(double starPower, double bonus) {
+        return level(Math.max(starPower, 1) * bonus);
+    }
+
+    /** Reichweite der eigenen Zauber in Blöcken. */
+    public static int ownReach(int level) {
+        return Math.min(48, 16 + 2 * level);
+    }
+
+    /** Radius der Flächenzauber. */
+    public static int ownRadius(int level, int gold) {
+        return Math.min(9, 3 + Math.max(0, gold - 1) + level / 4);
+    }
+
+    /** So viele zusammenhängende Blöcke nimmt eine Krone auf einmal. */
+    public static int veinSize(int level, int gold) {
+        return Math.min(128, (8 + 4 * level) * Math.max(1, gold));
     }
 
     public static float zapDamage(int level) {

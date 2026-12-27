@@ -61,6 +61,7 @@ public final class SkyFx {
             switch (fx.data.kind()) {
                 case BOLT -> bolt(pose.last(), buffers.getBuffer(Draw.GLOW), camera, fx, t);
                 case STAR -> fallingStar(pose, buffers, camera, fx.data, t, time + now);
+                case BEAM -> beam(pose.last(), buffers.getBuffer(Draw.GLOW), camera, fx.data, t);
                 case NOVA -> nova(pose.last(), buffers.getBuffer(Draw.GLOW), camera, fx.data, t);
             }
         }
@@ -83,6 +84,23 @@ public final class SkyFx {
             Draw.ribbon(pose, out, from, to, eye, i == 1 ? 0.04 : 0.22, 0.22, SkyRenderer.glowColor(fx.data.color()), fade * 0.8f, fade * 0.8f);
             Draw.ribbon(pose, out, from, to, eye, i == 1 ? 0.01 : 0.07, 0.07, Draw.WHITE, fade, fade);
             from = to;
+        }
+    }
+
+    /** Gerader Strahl, dessen Farbe von einem Stern des Zaubers zum nächsten wechselt. */
+    private static void beam(PoseStack.Pose pose, VertexConsumer out, Vec3 eye, FxPayload data, float t) {
+        int parts = 8;
+        float fade = 1 - t * t;
+        double width = 0.3 * (1 - 0.5 * t);
+        for (int i = 0; i < parts; i++) {
+            Vec3 a = data.from().lerp(data.to(), i / (double) parts);
+            Vec3 b = data.from().lerp(data.to(), (i + 1) / (double) parts);
+            int rgb = Draw.mix(SkyRenderer.glowColor(data.color()), SkyRenderer.glowColor(data.end()), i / (float) parts);
+            // Direkt vor dem Auge wäre der Strahl sonst ein breiter Keil.
+            double start = width * Math.clamp(a.distanceTo(eye) / 6 - 0.15, 0.02, 1);
+            double end = width * Math.clamp(b.distanceTo(eye) / 6 - 0.15, 0.02, 1);
+            Draw.ribbon(pose, out, a, b, eye, start, end, rgb, fade * 0.9f, fade * 0.9f);
+            Draw.ribbon(pose, out, a, b, eye, start * 0.28, end * 0.28, Draw.WHITE, fade * 0.8f, fade * 0.8f);
         }
     }
 

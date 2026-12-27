@@ -84,6 +84,21 @@ public final class Sky {
         return links.stream().sorted().map(link -> new int[] {link / CELLS, link % CELLS}).toList();
     }
 
+    /** Farbe, die mindestens die Hälfte der Kraft am Himmel stellt, sonst null. Sie macht eigene Zauber dieser Farbe stärker. */
+    @Nullable
+    public StarColor focus() {
+        double[] power = new double[StarColor.COUNT];
+        for (Star star : stars()) {
+            power[star.color().ordinal()] += StarMath.starPower(star.size());
+        }
+        for (StarColor color : StarColor.values()) {
+            if (power[color.ordinal()] > 0 && power[color.ordinal()] * 2 >= starPower()) {
+                return color;
+            }
+        }
+        return null;
+    }
+
     public double starPower() {
         return stars.values().stream().mapToDouble(s -> StarMath.starPower(s.size())).sum();
     }

@@ -1,6 +1,6 @@
 # Sternweber
 
-Magie-Mod für Minecraft 1.21.1 mit NeoForge. Du fängst Sternschnuppen, hängst sie als Sterne über deine Insel und verbindest sie zu Sternbildern. Form und Farbe des Sternbilds ergeben den Zauber. Es gibt nur einen Block und einen Stab, keine Rituale und keine Aufbauten.
+Magie-Mod für Minecraft 1.21.1 mit NeoForge. Du fängst Sternschnuppen, hängst sie als Sterne über deine Insel und verbindest sie zu Sternbildern. Form und Farbe des Sternbilds ergeben den Zauber. Dazu setzt du eigene Zauber zusammen und lässt sie von Sternenaugen wirken. Es gibt keine Rituale und keine Aufbauten.
 
 ## Installieren
 
@@ -46,6 +46,44 @@ Es zählt nur, wie die Sterne verbunden sind. Wo sie stehen, ist egal.
 | Weiß | Quarz, Eisen, Wolle | Nachtsicht, Schutz | verzaubert | Calcit, Glas, Quarzblöcke | Kristalle | hart gegen Untote |
 
 Seltene Köder wie Lohenruten, Enderperlen oder Goldblöcke locken Sterne an, die zwei Größen größer sind. Auch Früchte vom Weltenbaum sind Köder, etwa Enderfrüchte für große violette Sterne. Alle Verwandlungen stehen im Buch: Ring wählen und auf eine Farbe klicken. Bessere Beute der Kronen gibt es ab Stufe 4 und 8.
+
+## Eigene Zauber
+
+Schleichen und Rechtsklick mit dem Sternenstab öffnet das Menü. Dort wählst du eine Form und klickst bis zu fünf Farben an. Jede Änderung gilt sofort. Der Stab merkt sich sechs Zauber, Schleichen und Mausrad wechselt zwischen ihnen und den Sternbildern. Zehn fertige Zauber stehen unter „Vorlagen“.
+
+| Form | So wirkt der Zauber |
+|---|---|
+| Dreieck | auf dich |
+| Kette | Strahl geradeaus |
+| Krone | springt auf alles Gleiche, etwa eine ganze Erzader |
+| Ring | rund um dich |
+| Drachen | fliegt und zerplatzt am Ziel |
+| Sanduhr | bleibt 30 Sekunden liegen und wiederholt sich |
+
+| Farbe | Das tut sie |
+|---|---|
+| Rot, Hitze | schmilzt, zündet Monster an |
+| Gold, Kraft | baut ab, trifft Monster, mehrfach gesetzt größer |
+| Grün, Leben | lässt wachsen, heilt, sät nach Gold wieder aus |
+| Blau, Wasser | setzt Wasser, füllt Tanks, löscht, doppelt friert es ein |
+| Violett, Raum | bringt dich ans Ziel oder heim, lagert Beute ein |
+| Weiß, Schutz | Schild, Licht, Brücken aus deinen Blöcken |
+
+- Die Farben arbeiten der Reihe nach. Gold, Rot, Violett heißt: abbauen, schmelzen, einlagern.
+- **Lager wählen:** Mit dem Stab schleichen und eine Kiste anklicken. Auch Fässer und ME-Interfaces gehen. Ohne Lager kommt alles ins Inventar.
+- Ring und Sanduhr ernten mit Gold nur reife Pflanzen und bauen nie deine Insel ab. Blöcke mit Inhalt wie Kisten und Maschinen baut kein Zauber ab.
+- Alle Sterne am Himmel zusammen bestimmen die Stufe. Die Farbe, die mindestens die Hälfte der Kraft stellt, wirkt zwei Stufen stärker.
+- Zauber, die nichts bewirken, kosten nichts. Ein Stern kostet je nach Form 10 bis 18 Licht, bei der Sanduhr 50.
+
+## Sternenauge
+
+Das Sternenauge wirkt einen eigenen Zauber von selbst, in die Richtung, in die du beim Aufstellen schaust. Rezept: oben Gold, Mitte Gold, Amethyst, Gold, unten Brett, Lapis, Brett.
+
+1. Mit dem Stab einen eigenen Zauber wählen und das Auge anklicken.
+2. Rechtsklick ohne Stab ändert das Tempo: 1, 2, 5, 10 oder 30 Sekunden oder nur bei Redstone-Signal. Mit Zeittakt hält ein Signal das Auge an.
+3. Violette Sterne lagern in die gewählte Kiste ein, sonst in eine direkt daneben.
+
+Das Licht kommt ohne Kabel vom Webstuhl. Er muss geladen sein. Ein Auge mit „Erntekreis“ und eines mit „Wachstumskreis“ ergeben eine Farm.
 
 ## Sternenstaub
 

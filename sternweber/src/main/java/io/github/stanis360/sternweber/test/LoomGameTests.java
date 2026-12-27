@@ -4,6 +4,7 @@ import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.Sternweber;
 import io.github.stanis360.sternweber.block.LoomBlock;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
+import io.github.stanis360.sternweber.item.OwnSpells;
 import io.github.stanis360.sternweber.item.WandData;
 import io.github.stanis360.sternweber.logic.Constellation;
 import io.github.stanis360.sternweber.logic.Shape;
@@ -327,7 +328,7 @@ public final class LoomGameTests {
         player.moveTo(helper.absoluteVec(new Vec3(5, 2, 5)));
         ItemStack wand = ModContent.WAND.toStack();
         player.setItemInHand(InteractionHand.MAIN_HAND, wand);
-        wand.set(ModContent.WAND_DATA.get(), new WandData(GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(LOOM)), 0, 0, java.util.List.of()));
+        wand.set(ModContent.WAND_DATA.get(), new WandData(GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(LOOM)), 0, 0, java.util.List.of(), OwnSpells.NONE));
         wand.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertFalse(player.hasEffect(MobEffects.REGENERATION), "Zauber ohne Licht");
         loom.addLight(100);

@@ -230,6 +230,11 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         return StarMath.level(power(constellation));
     }
 
+    /** Stufe der eigenen Zauber aus Stab und Sternenauge. */
+    public int ownLevel() {
+        return StarMath.ownLevel(sky.starPower(), bonus());
+    }
+
     public double lightPerTick() {
         double config = level == null || level.isClientSide ? 1 : Config.LIGHT.get();
         return StarMath.lightPerTick(sky.starPower(), upgrade(Upgrade.GLOW), bonus(), isNight()) * config;

@@ -1,5 +1,7 @@
 package io.github.stanis360.sternweber;
 
+import io.github.stanis360.sternweber.block.EyeBlock;
+import io.github.stanis360.sternweber.block.EyeBlockEntity;
 import io.github.stanis360.sternweber.block.LoomBlock;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.item.PrismItem;
@@ -19,6 +21,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -55,6 +58,9 @@ public final class ModContent {
                     .lightLevel(s -> 10).noOcclusion());
     public static final DeferredItem<LoomBlock.Item> LOOM_ITEM =
             ITEMS.registerItem("star_loom", p -> new LoomBlock.Item(LOOM.get(), p), new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+    public static final DeferredBlock<EyeBlock> EYE = BLOCKS.registerBlock("star_eye", EyeBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(2, 1200).sound(SoundType.WOOD).lightLevel(s -> 8).noOcclusion());
+    public static final DeferredItem<BlockItem> EYE_ITEM = ITEMS.registerSimpleBlockItem(EYE);
     public static final DeferredItem<WandItem> WAND =
             ITEMS.registerItem("star_wand", WandItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
@@ -76,6 +82,8 @@ public final class ModContent {
             b -> b.persistent(WandData.CODEC).networkSynchronized(WandData.STREAM_CODEC));
     public static final Supplier<BlockEntityType<LoomBlockEntity>> LOOM_ENTITY = ENTITIES.register("star_loom",
             () -> BlockEntityType.Builder.of(LoomBlockEntity::new, LOOM.get()).build(null));
+    public static final Supplier<BlockEntityType<EyeBlockEntity>> EYE_ENTITY = ENTITIES.register("star_eye",
+            () -> BlockEntityType.Builder.of(EyeBlockEntity::new, EYE.get()).build(null));
     public static final Supplier<MenuType<LoomMenu>> LOOM_MENU = MENUS.register("star_loom", () -> IMenuTypeExtension.create(LoomMenu::new));
     public static final DeferredHolder<MobEffect, MobEffect> STAR_FLIGHT = EFFECTS.register("star_flight",
             () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xB868FF) {}.addAttributeModifier(NeoForgeMod.CREATIVE_FLIGHT,

@@ -2,6 +2,7 @@ package io.github.stanis360.sternweber.item;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.stanis360.sternweber.logic.OwnSpell;
 import io.github.stanis360.sternweber.logic.Shape;
 import io.github.stanis360.sternweber.logic.StarColor;
 import java.util.List;
@@ -9,9 +10,15 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import org.jetbrains.annotations.Nullable;
 
-/** Woran der Stab gebunden ist und was er wirken kann. Die Liste ist eine Kopie vom Webstuhl für die Anzeige. */
-public record WandData(GlobalPos loom, int selected, double light, List<Spell> spells) {
+/**
+ * Woran der Stab gebunden ist und was er wirken kann.
+ *
+ * @param selected erst zählen die Sternbilder, danach die eigenen Zauber
+ * @param spells   Kopie der Sternbilder vom Webstuhl für die Anzeige
+ */
+public record WandData(GlobalPos loom, int selected, double light, List<Spell> spells, OwnSpells own) {
     /**
      * @param cells Zellen der Sterne auf der Himmelskarte
      * @param links je zwei Nummern aus cells hintereinander
@@ -44,19 +51,51 @@ public record WandData(GlobalPos loom, int selected, double light, List<Spell> s
             GlobalPos.CODEC.fieldOf("loom").forGetter(WandData::loom),
             Codec.INT.fieldOf("selected").forGetter(WandData::selected),
             Codec.DOUBLE.fieldOf("light").forGetter(WandData::light),
-            Spell.CODEC.listOf().fieldOf("spells").forGetter(WandData::spells)).apply(i, WandData::new));
+            Spell.CODEC.listOf().fieldOf("spells").forGetter(WandData::spells),
+            OwnSpells.CODEC.optionalFieldOf("own", OwnSpells.NONE).forGetter(WandData::own)).apply(i, WandData::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, WandData> STREAM_CODEC = StreamCodec.composite(
             GlobalPos.STREAM_CODEC, WandData::loom,
             ByteBufCodecs.VAR_INT, WandData::selected,
             ByteBufCodecs.DOUBLE, WandData::light,
             Spell.STREAM_CODEC.apply(ByteBufCodecs.list()), WandData::spells,
+            OwnSpells.STREAM_CODEC, WandData::own,
             WandData::new);
 
+    /** Zahl aller Zauber, zwischen denen das Mausrad wechselt. */
+    public int size() {
+        return spells.size() + own.filled().size();
+    }
+
+    /** Das gewählte Sternbild, null bei einem eigenen Zauber. */
+    @Nullable
     public Spell current() {
-        return spells.isEmpty() ? null : spells.get(Math.floorMod(selected, spells.size()));
+        return selected < spells.size() ? spells.get(selected) : null;
+    }
+
+    /** Platz des gewählten eigenen Zaubers, sonst -1. */
+    public int currentSlot() {
+        int index = selected - spells.size();
+        List<Integer> filled = own.filled();
+        return index >= 0 && index < filled.size() ? filled.get(index) : -1;
+    }
+
+    @Nullable
+    public OwnSpell currentOwn() {
+        int slot = currentSlot();
+        return slot < 0 ? null : own.spells().get(slot);
     }
 
     WandData select(int index) {
-        return new WandData(loom, spells.isEmpty() ? 0 : Math.floorMod(index, spells.size()), light, spells);
+        return new WandData(loom, size() == 0 ? 0 : Math.floorMod(index, size()), light, spells, own);
+    }
+
+    /** Wählt den eigenen Zauber auf diesem Platz, falls dort einer liegt. */
+    WandData selectSlot(int slot) {
+        int index = own.filled().indexOf(slot);
+        return index < 0 ? select(selected) : select(spells.size() + index);
+    }
+
+    WandData withOwn(OwnSpells newOwn) {
+        return new WandData(loom, selected, light, spells, newOwn);
     }
 }

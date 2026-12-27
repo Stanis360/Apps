@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.Sternweber;
 import io.github.stanis360.sternweber.item.WandData;
+import io.github.stanis360.sternweber.logic.OwnSpell;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -36,7 +37,8 @@ final class WandRenderer extends BlockEntityWithoutLevelRenderer implements ICli
 
         WandData data = stack.get(ModContent.WAND_DATA.get());
         WandData.Spell spell = data == null ? null : data.current();
-        int rgb = spell == null ? 0xFFD77A : SkyRenderer.glowColor(spell.starColor());
+        OwnSpell own = data == null ? null : data.currentOwn();
+        int rgb = own != null ? SkyRenderer.glowColor(own.colors().getFirst()) : spell == null ? 0xFFD77A : SkyRenderer.glowColor(spell.starColor());
         float time = mc.level == null ? 0 : mc.level.getGameTime() % 24000 + mc.getTimer().getGameTimeDeltaPartialTick(true);
         pose.pushPose();
         pose.translate(0.5, STAR_Y + 0.02 * Math.sin(time * 0.1), 0.5);

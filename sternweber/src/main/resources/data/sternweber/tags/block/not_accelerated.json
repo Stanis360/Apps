@@ -8,6 +8,10 @@
       "required": false
     },
     {
+      "id": "sternweber:star_eye",
+      "required": false
+    },
+    {
       "id": "miniplanet:anchor",
       "required": false
     },
