@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "vulkanzucht:core"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.root"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/blackstone.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "vulkanzucht:core"
+          }
+        ]
+      }
+    }
+  }
+}

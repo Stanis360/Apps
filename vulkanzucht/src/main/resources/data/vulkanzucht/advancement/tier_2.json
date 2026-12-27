@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "vulkanzucht:heart_tier_2"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.tier_2"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.tier_2.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "vulkanzucht:first_eruption"
+}

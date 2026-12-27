@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "EVE",
+    "VHV",
+    "ERE"
+  ],
+  "key": {
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "V": {
+      "item": "vulkanzucht:glass"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:self_feeding",
+    "count": 1
+  }
+}

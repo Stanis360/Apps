@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PEP",
+    "EHE",
+    "PEP"
+  ],
+  "key": {
+    "P": {
+      "tag": "c:glass_blocks"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:saving_upgrade",
+    "count": 1
+  }
+}

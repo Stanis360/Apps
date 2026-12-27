@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GEG",
+    "QHQ",
+    "GEG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "H": {
+      "item": "vulkanzucht:heart_tier_2"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:heart_tier_3",
+    "count": 1
+  }
+}

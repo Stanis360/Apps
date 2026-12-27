@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PIP",
+    "EKE",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "K": {
+      "item": "minecraft:piston"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:bellows_upgrade",
+    "count": 1
+  }
+}

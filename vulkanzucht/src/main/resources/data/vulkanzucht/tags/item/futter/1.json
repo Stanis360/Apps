@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:cobblestones",
+    "#c:stones",
+    "#c:sands",
+    "#c:gravels",
+    "#c:netherracks",
+    "#c:sandstone/blocks",
+    "#minecraft:dirt"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "vulkanzucht:glass"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.first_caldera"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.first_caldera.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "vulkanzucht:tier_3"
+}

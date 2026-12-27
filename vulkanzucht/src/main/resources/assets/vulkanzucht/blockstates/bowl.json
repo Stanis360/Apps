@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "vulkanzucht:block/bowl"
+    },
+    "lit=true": {
+      "model": "vulkanzucht:block/bowl_lit"
+    }
+  }
+}

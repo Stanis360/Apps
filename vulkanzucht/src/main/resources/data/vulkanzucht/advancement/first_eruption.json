@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:magma_block"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.first_eruption"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.first_eruption.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "vulkanzucht:root"
+}

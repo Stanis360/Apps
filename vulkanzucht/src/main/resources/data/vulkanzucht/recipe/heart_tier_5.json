@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NVN",
+    "VHV",
+    "NSN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "V": {
+      "item": "vulkanzucht:glass"
+    },
+    "H": {
+      "item": "vulkanzucht:heart_tier_4"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:heart_tier_5",
+    "count": 1
+  }
+}

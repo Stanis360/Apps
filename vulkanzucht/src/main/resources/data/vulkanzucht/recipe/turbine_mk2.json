@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GEG",
+    "RTR",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "E": {
+      "item": "vulkanzucht:ember"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "T": {
+      "item": "vulkanzucht:turbine_mk1"
+    }
+  },
+  "result": {
+    "id": "vulkanzucht:turbine_mk2",
+    "count": 1
+  }
+}

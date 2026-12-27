@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "vulkanzucht:bowl"
+    },
+    "title": {
+      "translate": "advancement.vulkanzucht.first_bomb"
+    },
+    "description": {
+      "translate": "advancement.vulkanzucht.first_bomb.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "vulkanzucht:first_eruption"
+}
