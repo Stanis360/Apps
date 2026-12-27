@@ -1,0 +1,20 @@
+{
+  "parent": "himmelsfluegel:stage_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.stage_5"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.stage_5.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

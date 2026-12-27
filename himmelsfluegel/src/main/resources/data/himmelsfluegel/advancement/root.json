@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "himmelsfluegel:wings"
+    },
+    "title": {
+      "translate": "advancement.himmelsfluegel.root"
+    },
+    "description": {
+      "translate": "advancement.himmelsfluegel.root.text"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/block/light_blue_concrete_powder.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "himmelsfluegel:wings"
+          }
+        ]
+      }
+    }
+  }
+}

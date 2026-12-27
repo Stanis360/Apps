@@ -1,0 +1,111 @@
+"""Alle Texte der Mod, deutsch und englisch nebeneinander."""
+
+M = 'himmelsfluegel'
+T = {
+    f'itemGroup.{M}': ('Himmelsflügel', 'Sky Wings'),
+    f'item.{M}.wings': ('Wachsende Flügel', 'Growing Wings'),
+    f'key.{M}.menu': ('Menü der Flügel', 'Wings menu'),
+    f'key.{M}.home': ('Heimflug (halten)', 'Fly home (hold)'),
+
+    f'tooltip.{M}.stage': ('Stufe %s: %s', 'Level %s: %s'),
+    f'tooltip.{M}.flown': ('Geflogen: %s von %s km', 'Flown: %s of %s km'),
+    f'tooltip.{M}.wear': ('Rechtsklick: auf den Rücken setzen. Rüstung geht zusammen damit', 'Right-click: put them on your back. Armour can be worn as well'),
+
+    f'message.{M}.worn': ('Die Flügel sitzen. %s öffnet ihr Menü', 'Your wings are on. %s opens their menu'),
+    f'message.{M}.grown': ('Deine Flügel sind gewachsen: %s!', 'Your wings have grown: %s!'),
+    f'message.{M}.ready': ('Deine Flügel wollen wachsen! Öffne ihr Menü mit %s', 'Your wings want to grow! Open their menu with %s'),
+    f'message.{M}.caught': ('Deine Flügel haben dich aufgefangen', 'Your wings caught you'),
+
+    f'gui.{M}.title.feather': ('Federflügel', 'Feather Wings'),
+    f'gui.{M}.title.star': ('Sternenflügel', 'Star Wings'),
+    f'gui.{M}.title.living': ('Lebende Flügel', 'Living Wings'),
+    f'gui.{M}.level': ('Stufe %s', 'Level %s'),
+    f'gui.{M}.stage.1': ('Flaum', 'Fluff'),
+    f'gui.{M}.stage.2': ('Küken', 'Fledgling'),
+    f'gui.{M}.stage.3': ('Schwinge', 'Swift'),
+    f'gui.{M}.stage.4': ('Sturm', 'Storm'),
+    f'gui.{M}.stage.5': ('Stern', 'Star'),
+    f'gui.{M}.wind': ('Wind', 'Wind'),
+    f'gui.{M}.wind.tip': ('Reicht für %s Sekunden Boost und füllt sich von selbst', 'Lasts for %s seconds of boost and refills by itself'),
+    f'gui.{M}.tailwind.on': ('Rückenwind: Dein Anzug fliegt mit, der Wind hält doppelt so lange', 'Tailwind: your suit helps, the wind lasts twice as long'),
+    f'gui.{M}.tailwind.off': ('Mit dem Flügel-Modul im lebenden Anzug hält er doppelt so lange', 'With the wings module in the living suit it lasts twice as long'),
+    f'gui.{M}.speed': ('%s m/s', '%s m/s'),
+    f'gui.{M}.homeward': ('Heimflug', 'Flying home'),
+    f'gui.{M}.next': ('Nächste Stufe: %s', 'Next level: %s'),
+    f'gui.{M}.flown': ('%s von %s km geflogen', 'Flown %s of %s km'),
+    f'gui.{M}.flown_total': ('%s km auf dieser Stufe', '%s km on this level'),
+    f'gui.{M}.grown_up': ('Ausgewachsen!', 'All grown up!'),
+    f'gui.{M}.fully_grown': ('Höchste Stufe', 'Highest level'),
+    f'gui.{M}.grow': ('Wachsen', 'Grow'),
+    f'gui.{M}.grow.tip': ('Kostet einmal %s × %s. Du hast %s', 'Costs %s × %s once. You have %s'),
+    f'gui.{M}.ready': ('Bereit zum Wachsen!', 'Ready to grow!'),
+    f'gui.{M}.needs_metal': ('Jetzt fehlt nur noch das Metall', 'Now they only need the metal'),
+    f'gui.{M}.fly_more': ('Noch %s km fliegen', 'Fly %s km more to grow'),
+    f'gui.{M}.tricks': ('Tricks', 'Tricks'),
+    f'gui.{M}.click': ('Klick schaltet an und aus', 'Click to switch on or off'),
+    f'gui.{M}.lock': ('St. %s', 'Lv %s'),
+    f'gui.{M}.key.twice': ('2x %s', '2x %s'),
+    f'gui.{M}.key.both': ('%s + %s', '%s + %s'),
+    f'gui.{M}.key.sides': ('2x %s / %s', '2x %s / %s'),
+    f'gui.{M}.key.hold': ('%s halten', 'Hold %s'),
+    f'gui.{M}.hidden.on': ('Versteckt', 'Hidden'),
+    f'gui.{M}.hidden.off': ('Sichtbar', 'Visible'),
+    f'gui.{M}.hidden.tip': ('Am Boden unsichtbar machen. In der Luft sieht man sie immer', 'Hide them on the ground. In the air they always show'),
+    f'gui.{M}.take_off': ('Ablegen', 'Take off'),
+    f'gui.{M}.take_off.tip': ('Die Flügel kommen ins Inventar und behalten ihre Stufe', 'The wings go to your inventory and keep their level'),
+    f'gui.{M}.look': ('Art', 'Look'),
+    f'gui.{M}.look.feather': ('Federn', 'Feather'),
+    f'gui.{M}.look.star': ('Sterne', 'Star'),
+    f'gui.{M}.look.living': ('Lebend', 'Living'),
+    f'gui.{M}.home.set': ('Klick: ab jetzt hierher heimfliegen, wo du gerade stehst', 'Click: fly home to where you are standing now'),
+    f'gui.{M}.home.forget': ('Klick: vergessen und wieder zu deinem Einstiegspunkt fliegen', 'Click: forget it and use your spawn point again'),
+    f'gui.{M}.home.here': ('Ziel: dein gemerkter Ort', 'Target: your chosen place'),
+    f'gui.{M}.home.spawn': ('Ziel: dein Bett oder Einstieg', 'Target: your bed or spawn'),
+
+    f'gui.{M}.trick.free': ('Freier Flug', 'Free flight'),
+    f'gui.{M}.trick.free.text': ('Ohne Ende, ohne Strom', 'No time limit, no power needed'),
+    f'gui.{M}.trick.free.tip': ('Zweimal springen, und du fliegst wie im Kreativmodus. Ausgeschaltet flatterst und gleitest du wie auf Stufe 1', 'Jump twice to fly like in creative mode. Switched off, you flap and glide like on level 1'),
+    f'gui.{M}.trick.catch': ('Auffangen', 'Catch'),
+    f'gui.{M}.trick.catch.text': ('Holt dich zurück, wenn du fällst', 'Pulls you back when you fall off'),
+    f'gui.{M}.trick.catch.tip': ('Fällst du ins Nichts, bringen dich die Flügel dorthin zurück, wo du zuletzt sicher gestanden hast', 'When you fall into the void, the wings take you back to where you last stood safely'),
+    f'gui.{M}.trick.boost': ('Boost', 'Boost'),
+    f'gui.{M}.trick.boost.text': ('Bis zu %s Blöcke pro Sekunde', 'Up to %s blocks a second'),
+    f'gui.{M}.trick.boost.tip': ('Halte im Flug die Sprinttaste und flieg nach vorn. Du fliegst dorthin, wohin du schaust', 'Hold the sprint key while flying forward. You fly where you look'),
+    f'gui.{M}.trick.hover': ('Schweben', 'Hover'),
+    f'gui.{M}.trick.hover.text': ('Still stehen, mit vollem Tempo graben', 'Stand still, dig at full speed'),
+    f'gui.{M}.trick.hover.tip': ('Drück im Flug beide Tasten zusammen: Du bewegst dich langsam und genau, ohne nachzurutschen. Noch einmal, und es geht normal weiter. Volles Grabtempo hast du bei jedem Flug', 'Press both keys together in flight: you move slowly and precisely without drifting. Press again to go back to normal. You dig at full speed whenever you fly'),
+    f'gui.{M}.trick.roll': ('Rolle', 'Roll'),
+    f'gui.{M}.trick.roll.text': ('Ausweichen, nichts trifft dich', 'Dodge, nothing hits you'),
+    f'gui.{M}.trick.roll.tip': ('Tipp im Flug zweimal schnell zur Seite', 'Double-tap left or right in flight'),
+    f'gui.{M}.trick.dive': ('Sturzflug', 'Dive'),
+    f'gui.{M}.trick.dive.text': ('Landet mit einer Druckwelle', 'Land with a shockwave'),
+    f'gui.{M}.trick.dive.tip': ('Drück beim Boost die Taste zum Ducken. Der Aufprall trifft Monster ringsum, Blöcke bleiben heil', 'Press sneak while boosting. The impact hits monsters around you, blocks stay intact'),
+    f'gui.{M}.trick.home': ('Heimflug', 'Fly home'),
+    f'gui.{M}.trick.home.text': ('Aus jeder Dimension', 'From any dimension'),
+    f'gui.{M}.trick.home.tip': ('Halte die Taste, bis der Ring voll ist. Das geht aus jeder Dimension', 'Hold the key until the ring is full. Works from any dimension'),
+}
+
+# Fortschritte: Titel und Text
+A = {
+    'root': (('Flaum am Rücken', 'Bau die wachsenden Flügel'), ('Fluff on Your Back', 'Craft the growing wings')),
+    'worn': (('Sitzt!', 'Setz die Flügel auf den Rücken'), ('Perfect Fit', 'Put the wings on your back')),
+    'stage_2': (('Flügge', 'Lass die Flügel auf Stufe 2 wachsen und flieg frei'), ('Leaving the Nest', 'Grow the wings to level 2 and fly freely')),
+    'caught': (('Hab dich!', 'Lass dich von den Flügeln auffangen'), ('Got You!', 'Let the wings catch you')),
+    'stage_3': (('Aufwind', 'Lass die Flügel auf Stufe 3 wachsen'), ('Updraft', 'Grow the wings to level 3')),
+    'boosted': (('Volle Kraft', 'Flieg mit Boost'), ('Full Power', 'Fly with boost')),
+    'hovered': (('Wie ein Kolibri', 'Schwebe in der Luft'), ('Like a Hummingbird', 'Hover in the air')),
+    'stage_4': (('Sturmvogel', 'Lass die Flügel auf Stufe 4 wachsen'), ('Storm Bird', 'Grow the wings to level 4')),
+    'rolled': (('Rolle seitwärts', 'Weich im Flug mit einer Rolle aus'), ('Barrel Roll', 'Dodge with a roll in flight')),
+    'shockwave': (('Einschlag', 'Lande nach einem Sturzflug mit einer Druckwelle'), ('Impact', 'Land a dive with a shockwave')),
+    'stage_5': (('Sternenflug', 'Lass die Flügel ganz auswachsen'), ('Star Flight', 'Let the wings grow up completely')),
+    'home': (('Heimweh', 'Lass dich von den Flügeln nach Hause bringen'), ('Homesick', 'Let the wings take you home')),
+    'all_looks': (('Dreimal schön', 'Trag alle drei Arten von Flügeln'), ('Three Times Pretty', 'Wear all three looks')),
+}
+
+
+def texte(language):
+    i = 0 if language == 'de' else 1
+    out = {k: v[i] for k, v in T.items()}
+    for name, both in A.items():
+        out[f'advancement.{M}.{name}'], out[f'advancement.{M}.{name}.text'] = both[i]
+    return out

@@ -1,0 +1,9 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots/nova",
+      "required": false
+    },
+    "minecraft:netherite_ingot"
+  ]
+}
