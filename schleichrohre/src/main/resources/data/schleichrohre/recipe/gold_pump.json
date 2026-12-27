@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "gpg",
+    "prp",
+    "gpg"
+  ],
+  "key": {
+    "g": {
+      "tag": "c:ingots/gold"
+    },
+    "p": {
+      "item": "schleichrohre:pipe"
+    },
+    "r": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "schleichrohre:gold_pump",
+    "count": 1
+  }
+}

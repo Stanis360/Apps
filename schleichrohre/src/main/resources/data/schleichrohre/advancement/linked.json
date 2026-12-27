@@ -1,0 +1,19 @@
+{
+  "parent": "schleichrohre:root",
+  "display": {
+    "icon": {
+      "id": "schleichrohre:relay"
+    },
+    "title": {
+      "translate": "advancement.schleichrohre.linked"
+    },
+    "description": {
+      "translate": "advancement.schleichrohre.linked.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

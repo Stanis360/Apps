@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "linked=false": {
+      "model": "schleichrohre:block/relay_off"
+    },
+    "linked=true": {
+      "model": "schleichrohre:block/relay_on"
+    }
+  }
+}

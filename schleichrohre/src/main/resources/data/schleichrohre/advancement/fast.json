@@ -1,0 +1,26 @@
+{
+  "parent": "schleichrohre:root",
+  "display": {
+    "icon": {
+      "id": "schleichrohre:netherite_pump"
+    },
+    "title": {
+      "translate": "advancement.schleichrohre.fast"
+    },
+    "description": {
+      "translate": "advancement.schleichrohre.fast.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "schleichrohre:netherite_pump"
+          }
+        ]
+      }
+    }
+  }
+}

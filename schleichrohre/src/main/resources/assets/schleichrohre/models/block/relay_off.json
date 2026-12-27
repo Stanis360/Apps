@@ -1,0 +1,493 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "schleichrohre:block/relay_off",
+    "flange": "schleichrohre:block/flange",
+    "particle": "schleichrohre:block/flange"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        2,
+        2
+      ],
+      "to": [
+        14,
+        14,
+        14
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        11,
+        2
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#flange",
+          "uv": [
+            14,
+            5,
+            16,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#flange",
+          "uv": [
+            0,
+            5,
+            2,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        14
+      ],
+      "to": [
+        11,
+        11,
+        16
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#flange",
+          "uv": [
+            0,
+            5,
+            2,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#flange",
+          "uv": [
+            14,
+            5,
+            16,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        5
+      ],
+      "to": [
+        2,
+        11,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#flange",
+          "uv": [
+            14,
+            5,
+            16,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#flange",
+          "uv": [
+            0,
+            5,
+            2,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#flange",
+          "uv": [
+            0,
+            5,
+            2,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#flange",
+          "uv": [
+            0,
+            5,
+            2,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        5,
+        5
+      ],
+      "to": [
+        16,
+        11,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#flange",
+          "uv": [
+            0,
+            5,
+            2,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#flange",
+          "uv": [
+            14,
+            5,
+            16,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "west": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "up": {
+          "texture": "#flange",
+          "uv": [
+            14,
+            5,
+            16,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#flange",
+          "uv": [
+            14,
+            5,
+            16,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        0,
+        5
+      ],
+      "to": [
+        11,
+        2,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        14,
+        5
+      ],
+      "to": [
+        11,
+        16,
+        11
+      ],
+      "shade": true,
+      "faces": {
+        "north": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#flange",
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}
