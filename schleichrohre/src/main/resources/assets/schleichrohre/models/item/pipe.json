@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "schleichrohre:item/pipe",
+    "layer1": "schleichrohre:item/pipe_stripe"
+  }
+}

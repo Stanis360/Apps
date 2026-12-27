@@ -1,0 +1,8 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "schleichrohre:block/pipe",
+    "all": "schleichrohre:block/pipe"
+  },
+  "elements": []
+}

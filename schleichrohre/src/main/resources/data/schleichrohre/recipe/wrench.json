@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "i i",
+    " p ",
+    " c "
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "p": {
+      "item": "schleichrohre:pipe"
+    },
+    "c": {
+      "tag": "c:ingots/copper"
+    }
+  },
+  "result": {
+    "id": "schleichrohre:wrench",
+    "count": 1
+  }
+}

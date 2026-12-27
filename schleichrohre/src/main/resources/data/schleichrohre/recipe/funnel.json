@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "i i",
+    "ehe",
+    " p "
+  ],
+  "key": {
+    "i": {
+      "tag": "c:ingots/iron"
+    },
+    "e": {
+      "tag": "c:ender_pearls"
+    },
+    "h": {
+      "item": "minecraft:hopper"
+    },
+    "p": {
+      "item": "schleichrohre:pipe"
+    }
+  },
+  "result": {
+    "id": "schleichrohre:funnel",
+    "count": 1
+  }
+}

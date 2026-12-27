@@ -1,0 +1,19 @@
+{
+  "parent": "schleichrohre:root",
+  "display": {
+    "icon": {
+      "id": "schleichrohre:wrench"
+    },
+    "title": {
+      "translate": "advancement.schleichrohre.hidden"
+    },
+    "description": {
+      "translate": "advancement.schleichrohre.hidden.text"
+    }
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

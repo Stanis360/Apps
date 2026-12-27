@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " d ",
+    "ene",
+    " d "
+  ],
+  "key": {
+    "d": {
+      "item": "schleichrohre:diamond_pump"
+    },
+    "n": {
+      "tag": "c:ingots/netherite"
+    },
+    "e": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "result": {
+    "id": "schleichrohre:netherite_pump",
+    "count": 1
+  }
+}

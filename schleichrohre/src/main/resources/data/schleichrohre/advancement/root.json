@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "id": "schleichrohre:pipe"
+    },
+    "title": {
+      "translate": "advancement.schleichrohre.root"
+    },
+    "description": {
+      "translate": "advancement.schleichrohre.root.text"
+    },
+    "background": "minecraft:textures/block/stone_bricks.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "schleichrohre:pipe"
+          }
+        ]
+      }
+    }
+  }
+}

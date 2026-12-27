@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "dpd",
+    "pgp",
+    "dpd"
+  ],
+  "key": {
+    "d": {
+      "tag": "c:gems/diamond"
+    },
+    "p": {
+      "item": "schleichrohre:pipe"
+    },
+    "g": {
+      "item": "schleichrohre:gold_pump"
+    }
+  },
+  "result": {
+    "id": "schleichrohre:diamond_pump",
+    "count": 1
+  }
+}
