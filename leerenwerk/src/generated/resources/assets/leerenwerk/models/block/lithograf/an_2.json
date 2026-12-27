@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","loader":"neoforge:composite","textures":{"particle":"leerenwerk:block/m/huelle"},"children":{"fest":{"parent":"leerenwerk:block/lithograf/an","textures":{"akzent":"leerenwerk:block/m/akzent_2"}},"glas":{"parent":"leerenwerk:block/lithograf/an_glas"}},"item_render_order":["fest","glas"]}

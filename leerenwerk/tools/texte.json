@@ -1,1 +1,463 @@
-{"itemGroup.leerenwerk": ["Leerenwerk", "Leerenwerk"]}
+{
+"itemGroup.leerenwerk": [
+"Leerenwerk",
+"Leerenwerk"
+],
+"leerenwerk.alle": [
+"Alle",
+"All"
+],
+"leerenwerk.keine": [
+"Keine",
+"None"
+],
+"leerenwerk.ausbau.fertig": [
+"Ausgebaut auf Stufe %s",
+"Upgraded to tier %s"
+],
+"leerenwerk.ausbau.hinweis": [
+"Rechtsklick auf eine Maschine der Stufe %s hebt sie auf Stufe %s.",
+"Right-click a tier %s machine to raise it to tier %s."
+],
+"leerenwerk.ausbau.schon": [
+"Diese Maschine hat schon Stufe %s.",
+"This machine is already tier %s."
+],
+"leerenwerk.ausbau.zuerst": [
+"Diese Maschine hat Stufe %s. Für diesen Satz braucht sie Stufe %s.",
+"This machine is tier %s. This kit needs tier %s."
+],
+"leerenwerk.buendel": [
+"Bündelung",
+"Batch size"
+],
+"leerenwerk.buendel.hinweis": [
+"So oft steckt das Rezept in einem Muster. Große Bündel entlasten das Netz bei riesigen Aufträgen. Rechtsklick verkleinert.",
+"How many crafts go into one pattern. Large batches relieve the network on huge jobs. Right-click to lower."
+],
+"leerenwerk.fest": [
+"Nur dieses Rezept",
+"Only this recipe"
+],
+"leerenwerk.fest.hinweis": [
+"Die Maschine verarbeitet aus ihren Fächern nur noch dieses Rezept. Aufträge aus dem Netz gehen weiter.",
+"The machine only runs this recipe from its slots. Network jobs keep working."
+],
+"leerenwerk.fest.loesen": [
+"Klicken löst die Festlegung.",
+"Click to clear."
+],
+"leerenwerk.fest.nur": [
+"Nur: %s",
+"Only: %s"
+],
+"leerenwerk.haken": [
+"Im ME-Netz anbieten",
+"Offer to the ME network"
+],
+"leerenwerk.haken.hinweis": [
+"Mit Haken kannst du das Ergebnis im ME-Terminal bestellen. Das Muster schreibt die Maschine selbst.",
+"When ticked you can order this in the ME terminal. The machine writes the pattern itself."
+],
+"leerenwerk.inhalt_bleibt": [
+"Behält Inhalt und Einstellungen",
+"Keeps contents and settings"
+],
+"leerenwerk.insnetz.an": [
+"Ergebnisse gehen ins ME-Netz",
+"Results go to the ME network"
+],
+"leerenwerk.insnetz.aus": [
+"Ergebnisse bleiben in der Maschine",
+"Results stay in the machine"
+],
+"leerenwerk.insnetz.hinweis": [
+"Gilt, sobald ein ME-Kabel oder eine verbundene Maschine angrenzt.",
+"Applies once an ME cable or a connected machine is adjacent."
+],
+"leerenwerk.karte.alles": [
+"Alle Einstellungen übertragen",
+"All settings applied"
+],
+"leerenwerk.karte.hinweis": [
+"Schleichen und klicken kopiert, klicken überträgt.",
+"Sneak-click copies, click applies."
+],
+"leerenwerk.karte.kopiert": [
+"Einstellungen kopiert: %s",
+"Settings copied: %s"
+],
+"leerenwerk.karte.leer": [
+"Die Karte ist leer.",
+"The card is empty."
+],
+"leerenwerk.karte.seiten": [
+"Andere Maschinenart: Seiten und Netzanschluss übertragen",
+"Different machine: sides and network settings applied"
+],
+"leerenwerk.karte.von": [
+"Einstellungen von: %s",
+"Settings from: %s"
+],
+"leerenwerk.lage.wartet": [
+"Wartet auf Zutaten",
+"Waiting for ingredients"
+],
+"leerenwerk.lage.laeuft": [
+"Läuft",
+"Running"
+],
+"leerenwerk.lage.strom": [
+"Zu wenig Strom",
+"Not enough power"
+],
+"leerenwerk.lage.voll": [
+"Kein Platz für das Ergebnis",
+"No room for the result"
+],
+"leerenwerk.lage.probe": [
+"Die Probe für den Auftrag fehlt",
+"The sample for this job is missing"
+],
+"leerenwerk.module": [
+"Module",
+"Modules"
+],
+"leerenwerk.muster.auto": [
+"Automatisch",
+"Automatic"
+],
+"leerenwerk.muster.auto.hinweis": [
+"Haken an ein Rezept genügt. Du brauchst keine Muster.",
+"Just tick a recipe. No patterns needed."
+],
+"leerenwerk.muster.eigene": [
+"Eigene Muster",
+"Own patterns"
+],
+"leerenwerk.muster.eigene.hinweis": [
+"Lege kodierte Muster in die Maschine. Ein Pattern Provider ist nicht nötig.",
+"Put encoded patterns into the machine. No pattern provider needed."
+],
+"leerenwerk.muster.provider": [
+"Provider",
+"Provider"
+],
+"leerenwerk.muster.provider.hinweis": [
+"Klassisch: Stelle einen Pattern Provider daneben.",
+"Classic: place a pattern provider next to it."
+],
+"leerenwerk.muster.eigene.text": [
+"Kodierte Muster hier einlegen:",
+"Put encoded patterns here:"
+],
+"leerenwerk.muster.provider.text": [
+"Ein Pattern Provider daneben beliefert die Maschine.",
+"An adjacent pattern provider feeds this machine."
+],
+"leerenwerk.muster.falsch": [
+"%s Muster passen zu keinem Rezept dieser Maschine",
+"%s patterns match no recipe of this machine"
+],
+"leerenwerk.muster.gut": [
+"%s Muster im Netz angeboten",
+"%s patterns offered to the network"
+],
+"leerenwerk.netz.an": [
+"ME-Netz: %s Muster angeboten, %s Aufträge offen",
+"ME network: %s patterns offered, %s jobs open"
+],
+"leerenwerk.netz.aus": [
+"Kein ME-Netz angeschlossen",
+"No ME network connected"
+],
+"leerenwerk.probe": [
+"Probe",
+"Sample"
+],
+"leerenwerk.probe.hinweis": [
+"Die Probe bestimmt, was entsteht. Sie wird nicht verbraucht.",
+"The sample decides what is made. It is not used up."
+],
+"leerenwerk.probe.braucht": [
+"  Probe: %s",
+"  Sample: %s"
+],
+"leerenwerk.reiter.arbeit": [
+"Arbeit",
+"Work"
+],
+"leerenwerk.reiter.rezepte": [
+"Rezepte und ME",
+"Recipes and ME"
+],
+"leerenwerk.reiter.seiten": [
+"Seiten",
+"Sides"
+],
+"leerenwerk.strom": [
+"%s / %s FE",
+"%s / %s FE"
+],
+"leerenwerk.stufe": [
+"Stufe %s, %s gleichzeitig",
+"Tier %s, %s at once"
+],
+"leerenwerk.stufe.hinweis": [
+"Ausbausatz in die Hand nehmen und auf die Maschine klicken.",
+"Hold an upgrade kit and click the machine."
+],
+"leerenwerk.suche": [
+"Suchen",
+"Search"
+],
+"leerenwerk.tank.leer": [
+"Leer",
+"Empty"
+],
+"leerenwerk.tank.leeren": [
+"Umschalt und Rechtsklick leert den Tank.",
+"Shift right-click empties the tank."
+],
+"leerenwerk.vorrat": [
+"Vorrat halten",
+"Keep in stock"
+],
+"leerenwerk.vorrat.hinweis": [
+"Liegt im Netz weniger als diese Menge, holt sich die Maschine die Zutaten selbst und stellt nach. Rechtsklick verkleinert.",
+"If the network holds less than this, the machine fetches ingredients and refills on its own. Right-click to lower."
+],
+"leerenwerk.werte": [
+"Tempo %s %%, Strom je Vorgang %s %%",
+"Speed %s%%, power per craft %s%%"
+],
+"leerenwerk.jei.zeit": [
+"%s s, %s FE/t",
+"%s s, %s FE/t"
+],
+"leerenwerk.jei.chance": [
+"Chance: %s %%",
+"Chance: %s%%"
+],
+"leerenwerk.jei.probe": [
+"Probe, wird nicht verbraucht",
+"Sample, not consumed"
+],
+"leerenwerk.jei.falsch": [
+"Das ist ein Rezept für eine andere Maschine.",
+"This recipe belongs to another machine."
+],
+"leerenwerk.jei.bohrer": [
+"Leerenbohrer: Schichten",
+"Void Drill: Layers"
+],
+"leerenwerk.jei.kran": [
+"Magnetkran: Funde",
+"Magnet Crane: Finds"
+],
+"leerenwerk.jei.schicht": [
+"Schicht %s, ab %s Gestängen",
+"Layer %s, from %s rods"
+],
+"leerenwerk.seite.unten": [
+"Unten",
+"Bottom"
+],
+"leerenwerk.seite.kurz.unten": [
+"U",
+"Bo"
+],
+"leerenwerk.seite.oben": [
+"Oben",
+"Top"
+],
+"leerenwerk.seite.kurz.oben": [
+"O",
+"T"
+],
+"leerenwerk.seite.vorne": [
+"Vorne",
+"Front"
+],
+"leerenwerk.seite.kurz.vorne": [
+"V",
+"F"
+],
+"leerenwerk.seite.hinten": [
+"Hinten",
+"Back"
+],
+"leerenwerk.seite.kurz.hinten": [
+"H",
+"B"
+],
+"leerenwerk.seite.links": [
+"Links",
+"Left"
+],
+"leerenwerk.seite.kurz.links": [
+"L",
+"L"
+],
+"leerenwerk.seite.rechts": [
+"Rechts",
+"Right"
+],
+"leerenwerk.seite.kurz.rechts": [
+"R",
+"R"
+],
+"leerenwerk.seite.name.passiv": [
+"Passiv",
+"Passive"
+],
+"leerenwerk.seite.art.passiv": [
+"Passiv: Rohre dürfen hinein und heraus, von selbst passiert nichts.",
+"Passive: Pipes may insert and extract, nothing moves by itself."
+],
+"leerenwerk.seite.name.ziehen": [
+"Ziehen",
+"Pull"
+],
+"leerenwerk.seite.art.ziehen": [
+"Ziehen: Holt passende Zutaten aus dem Nachbarblock.",
+"Pull: Pulls matching ingredients from the neighbour."
+],
+"leerenwerk.seite.name.auswerfen": [
+"Auswerfen",
+"Eject"
+],
+"leerenwerk.seite.art.auswerfen": [
+"Auswerfen: Schiebt Ergebnisse in den Nachbarblock, auch direkt in die nächste Maschine.",
+"Eject: Pushes results into the neighbour, even straight into the next machine."
+],
+"leerenwerk.seite.name.zu": [
+"Zu",
+"Closed"
+],
+"leerenwerk.seite.art.zu": [
+"Zu: Hier geht nichts hinein und nichts heraus.",
+"Closed: Nothing passes here."
+],
+"block.leerenwerk.brecher.info": [
+"Bricht Rohmetall in Brocken und verdoppelt so die Ausbeute.",
+"Breaks raw metal into chunks and doubles the yield."
+],
+"block.leerenwerk.muehle.info": [
+"Mahlt Brocken, Barren und Minerale zu Staub.",
+"Grinds chunks, ingots and minerals to dust."
+],
+"block.leerenwerk.magnetabscheider.info": [
+"Trennt reinen Metallstaub vom Gestein. Ausbeute: drei Barren je Erz.",
+"Separates pure metal dust. Yield: three ingots per ore."
+],
+"block.leerenwerk.saeurebad.info": [
+"Löst Metallstaub in Säure zu Salz. Ausbeute: fünf Barren je Erz.",
+"Dissolves dust into salt. Yield: five ingots per ore."
+],
+"block.leerenwerk.zentrifuge.info": [
+"Schleudert Salze zu Konzentrat und zerlegt Altelektronik. Ausbeute: acht Barren je Erz.",
+"Spins salts into concentrate and splits old electronics. Yield: eight ingots per ore."
+],
+"block.leerenwerk.lichtbogenofen.info": [
+"Schmilzt Erze, Stäube, Silizium und Graphit.",
+"Smelts ores, dusts and silicon."
+],
+"block.leerenwerk.legierungsofen.info": [
+"Schmilzt mehrere Metalle zu Bronze, Stahl und stärkeren Legierungen zusammen.",
+"Melts metals together into bronze, steel and stronger alloys."
+],
+"block.leerenwerk.giesserei.info": [
+"Gießt Rahmen, Linsen, Gummi und Kunststoffplatten.",
+"Casts frames, lenses, rubber and plastic sheets."
+],
+"block.leerenwerk.walzwerk.info": [
+"Walzt Barren zu Platten und prägt die Pressen für AE2.",
+"Rolls ingots into plates and stamps the AE2 presses."
+],
+"block.leerenwerk.drahtzieher.info": [
+"Zieht aus jedem Barren zwei Drähte.",
+"Draws two wires from each ingot."
+],
+"block.leerenwerk.mischreaktor.info": [
+"Mischt Stoffe und Flüssigkeiten zu Säuren, Kunststoff und Lack.",
+"Mixes materials and fluids into acids, plastic and resist."
+],
+"block.leerenwerk.trennsaeule.info": [
+"Trennt Wasser, Leerennebel und Bioöl in ihre Bestandteile.",
+"Separates water, void mist and bio oil."
+],
+"block.leerenwerk.elektrolysebad.info": [
+"Spaltet Wasser, Sole und Aluminium mit Strom.",
+"Splits water, brine and aluminum with power."
+],
+"block.leerenwerk.kristallzuechter.info": [
+"Züchtet Kristalle aus Staub, auch Certus, Fluix und Diamanten.",
+"Grows crystals from dust, including certus, fluix and diamonds."
+],
+"block.leerenwerk.gasverfluessiger.info": [
+"Kühlt Gase, bis sie flüssig sind.",
+"Cools gases until they are liquid."
+],
+"block.leerenwerk.waferschneider.info": [
+"Sägt Siliziumstäbe zu Wafern und Wafer zu Chips.",
+"Cuts silicon rods into wafers and wafers into chips."
+],
+"block.leerenwerk.lithograf.info": [
+"Belichtet Wafer. Jede Chipstufe braucht hier andere Stoffe.",
+"Exposes wafers. Every chip tier needs different materials."
+],
+"block.leerenwerk.bestuecker.info": [
+"Baut Platinen, Motoren, Pumpen und andere Bauteile.",
+"Builds boards, motors, pumps and other parts."
+],
+"block.leerenwerk.chipfertigung.info": [
+"Setzt Schaltkreise zusammen und macht AE2-Prozessoren.",
+"Assembles circuits and makes AE2 processors."
+],
+"block.leerenwerk.pruefstand.info": [
+"Prüft hohe Schaltkreise und eicht Sensoren.",
+"Tests high circuits and calibrates sensors."
+],
+"block.leerenwerk.laserschneider.info": [
+"Schneidet Kohlefaser, Laserdioden und ganze Eisenblöcke.",
+"Cuts carbon fiber, laser diodes and whole iron blocks."
+],
+"block.leerenwerk.vakuumkammer.info": [
+"Fertigt ohne Luft: Röhren, Strahlrohre und reines Silizium.",
+"Builds without air: tubes, beam pipes and pure silicon."
+],
+"block.leerenwerk.kaeltekammer.info": [
+"Macht Supraleiter und Quantenkerne nahe am absoluten Nullpunkt.",
+"Makes superconductors and quantum cores near absolute zero."
+],
+"block.leerenwerk.teilchenring.info": [
+"Beschleunigt Teilchen zu Plasma, Iridium und Leerenkristallen.",
+"Accelerates particles into plasma, iridium and void crystals."
+],
+"block.leerenwerk.materiedrucker.info": [
+"Druckt Rohstoffe aus Plasma. Eine Probe bestimmt, welche.",
+"Prints resources from plasma. A sample decides which."
+],
+"block.leerenwerk.pflanzenkammer.info": [
+"Zieht Pflanzen aus einer Saat, die nicht verbraucht wird.",
+"Grows crops from a seed that is not used up."
+],
+"block.leerenwerk.baumkammer.info": [
+"Zieht Bäume aus einem Setzling, der nicht verbraucht wird.",
+"Grows trees from a sapling that is not used up."
+],
+"block.leerenwerk.naehrstoffmischer.info": [
+"Macht Biomasse, Nährlösung und Bioöl.",
+"Makes biomass, nutrient solution and bio oil."
+],
+"block.leerenwerk.zelltank.info": [
+"Züchtet tierische Stoffe ganz ohne Tiere.",
+"Grows animal products without animals."
+],
+"block.leerenwerk.beutesimulator.info": [
+"Berechnet die Beute von Monstern, ohne dass du kämpfen musst.",
+"Computes monster loot so you never have to fight."
+],
+"leerenwerk.jei.stufe": ["ab Stufe %s", "tier %s or higher"]
+}

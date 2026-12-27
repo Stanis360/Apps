@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.stanis360.leerenwerk.Register;
+import io.github.stanis360.leerenwerk.Stufe;
 import java.util.List;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -52,6 +53,22 @@ public record Rezept(String maschine, List<Zutat> eingaben, List<Ingredient> pro
 
     public int zutaten() {
         return eingaben.size() + proben.size() + fluessigEin.size();
+    }
+
+    /** Ab dieser Ausbaustufe passen die Zutaten in die Fächer. */
+    public int mindestStufe() {
+        int n = 1;
+        for (Zutat z : eingaben) {
+            while (n < Stufe.HOECHSTE && z.anzahl() > Stufe.fach(n)) {
+                n++;
+            }
+        }
+        for (Menge m : fluessigEin) {
+            while (n < Stufe.HOECHSTE && m.menge() > Stufe.tank(n)) {
+                n++;
+            }
+        }
+        return n;
     }
 
     /** Das Ding, unter dem das Rezept im Menü und im ME-Netz steht. */

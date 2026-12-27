@@ -159,7 +159,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
 
     // ------------------------------------------------------------ Arbeit
 
-    void tick() {
+    public void tick() {
         me.tick();
         if (unterwegs || !fertig.isEmpty() || !fertigFluessig.isEmpty()) {
             liefern();

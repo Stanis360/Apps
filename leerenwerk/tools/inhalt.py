@@ -98,7 +98,7 @@ FLUESSIG = [
     ("plasma", "Plasma", "Plasma", 0xFF66E0, 1), ("nullfluid", "Nullfluid", "Null Fluid", 0x7A3CFF, 0),
 ]
 # Heizwert für die Gasturbine in FE je mb
-BRENNWERT = {"wasserstoff": 60, "methan": 120, "ethylen": 160, "biooel": 90, "saeurerest": 4, "chlor": 2}
+BRENNWERT = {"wasserstoff": 1, "methan": 120, "ethylen": 160, "biooel": 90, "saeurerest": 4, "chlor": 2}
 
 # ---------------------------------------------------------------- Maschinen: id, deutsch, englisch, Familie, FE je Tick
 FAMILIEN = [("zerlegen", "Zerlegen", "Breaking"), ("schmelzen", "Schmelzen", "Smelting"), ("chemie", "Chemie", "Chemistry"),
@@ -130,6 +130,19 @@ ANLAGEN = [
     ("gasturbine", "Gasturbine", "Gas Turbine"), ("plasmakraftwerk", "Plasmakraftwerk", "Plasma Reactor"),
     ("akku", "Akku", "Battery"), ("tank", "Tank", "Tank"), ("weltmaschine", "Weltmaschine", "World Machine"),
 ]
+# Leerenbohrer: ab welcher Tiefe eine Schicht beginnt und was dort liegt, mit Gewicht
+BOHRER = [
+    (0, [("minecraft:raw_iron", 30), ("minecraft:raw_copper", 22), ("minecraft:coal", 18), ("roh_zinn", 12), ("minecraft:redstone", 10), ("minecraft:cobblestone", 12)]),
+    (16, [("roh_blei", 16), ("roh_nickel", 14), ("roh_silber", 11), ("minecraft:raw_gold", 11), ("minecraft:quartz", 14), ("ae2:certus_quartz_crystal", 14),
+          ("minecraft:lapis_lazuli", 7), ("schwefel", 11), ("steinsalz", 10)]),
+    (48, [("roh_aluminium", 26), ("minecraft:diamond", 10), ("roh_lithium", 16), ("minecraft:emerald", 6), ("ae2:sky_stone_block", 14), ("roh_kobalt", 14), ("fluorit", 14)]),
+    (96, [("roh_titan", 45), ("roh_wolfram", 32), ("roh_niob", 23)]),
+    (192, [("roh_iridium", 60), ("minecraft:ancient_debris", 30), ("leerenkristall", 10)]),
+]
+# Magnetkran: was durch die Leere treibt, mit Gewicht
+KRAN = [("schrott", 50), ("wrackteil", 14), ("altelektronik", 6), ("minecraft:bone", 5), ("minecraft:string", 5), ("minecraft:glass", 4), ("minecraft:dirt", 5), ("minecraft:oak_sapling", 2),
+        ("minecraft:spruce_sapling", 1), ("minecraft:birch_sapling", 1), ("minecraft:wheat_seeds", 2), ("minecraft:sugar_cane", 1), ("minecraft:leather", 1.5), ("minecraft:rotten_flesh", 2), ("minecraft:gunpowder", 1), ("minecraft:ender_pearl", 0.5), ("minecraft:blaze_rod", 0.1)]
+
 # ---------------------------------------------------------------- einfache Blöcke: id, deutsch, englisch, Art (platte, glas, licht, gitter), Leuchten
 BLOECKE = [
     ("reinraumplatte", "Reinraumplatte", "Cleanroom Panel", "platte", 0), ("reinraumfliese", "Reinraumfliese", "Cleanroom Tile", "platte", 0),

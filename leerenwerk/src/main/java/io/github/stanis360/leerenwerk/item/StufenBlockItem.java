@@ -25,7 +25,7 @@ public final class StufenBlockItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> text, TooltipFlag flag) {
         int stufe = stack.getOrDefault(Register.STUFE.get(), 1);
-        text.add(Component.translatable("leerenwerk.stufe", stufe, Stufe.gleichzeitig(stufe)).withStyle(ChatFormatting.AQUA));
+        text.add(Component.translatable(getBlock() instanceof io.github.stanis360.leerenwerk.maschine.MaschinenBlock ? "leerenwerk.stufe" : "leerenwerk.anlage.stufe", stufe, Stufe.gleichzeitig(stufe)).withStyle(ChatFormatting.AQUA));
         text.add(Component.translatable(getDescriptionId() + ".info").withStyle(ChatFormatting.GRAY));
         if (stack.has(DataComponents.BLOCK_ENTITY_DATA)) {
             text.add(Component.translatable("leerenwerk.inhalt_bleibt").withStyle(ChatFormatting.DARK_AQUA));

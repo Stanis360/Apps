@@ -46,7 +46,7 @@ public final class Transport {
     }
 
     /** Eine Sorte belegt nur ein Fach, damit für die anderen Zutaten Platz bleibt. */
-    static ItemStack hinein(Lager nach, int faecher, ItemStack s, boolean probe) {
+    public static ItemStack hinein(Lager nach, int faecher, ItemStack s, boolean probe) {
         int frei = -1;
         for (int i = 0; i < faecher; i++) {
             ItemStack da = nach.getStackInSlot(i);
@@ -74,7 +74,7 @@ public final class Transport {
     }
 
     /** Was Rohre von der Maschine sehen: vorne die Eingänge, dahinter die Ausgänge. */
-    record Aussen(Lager rein, int eingaenge, Lager raus) implements IItemHandler {
+    public record Aussen(Lager rein, int eingaenge, Lager raus) implements IItemHandler {
         @Override
         public int getSlots() {
             return eingaenge + raus.getSlots();
@@ -114,7 +114,7 @@ public final class Transport {
         }
     }
 
-    record FluidAussen(Tanks rein, Tanks raus) implements IFluidHandler {
+    public record FluidAussen(Tanks rein, Tanks raus) implements IFluidHandler {
         @Override
         public int getTanks() {
             return rein.getTanks() + raus.getTanks();

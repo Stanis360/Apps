@@ -154,13 +154,15 @@ def main():
     for b in metallbloecke() + [(x[0],) for x in I.BLOECKE]:
         schreibe(DATEN / f"loot_table/blocks/{b[0]}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": voll(b[0])}],
                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    funde = [voll(f) for f, _ in I.KRAN] + [voll(f) for _, s in I.BOHRER for f, _ in s]
     # Jede verwendete Id muss es geben
     bekannt = {voll(i) for i in ids} | {voll(f[0]) for f in I.FLUESSIG}
     text = "\n".join(p.read_text() for p in DATEN.rglob("*.json"))
-    fehlt = {x for x in re.findall(r'"(leerenwerk:[a-z0-9_]+)"', text)} - bekannt - {"leerenwerk:verarbeitung"}
+    fehlt = ({x for x in re.findall(r'"(leerenwerk:[a-z0-9_]+)"', text)} | {f for f in funde if f.startswith("leerenwerk:")}) - bekannt - {"leerenwerk:verarbeitung"}
     if fehlt:
         raise SystemExit(f"Unbekannt: {sorted(fehlt)}")
     schreibe(ZIEL / "leerenwerk/inhalt.json", {
+        "bohrer": [{"tiefe": t, "funde": [{"id": voll(f), "gewicht": g} for f, g in s]} for t, s in I.BOHRER], "kran": [{"id": voll(f), "gewicht": g} for f, g in I.KRAN],
         "items": [d[0] for d in dinge], "gruppen": {d[0]: d[3] for d in dinge},
         "bloecke": [{"id": b[0], "art": b[3], "licht": b[4]} for b in I.BLOECKE] + [{"id": b[0], "art": "metall", "licht": 0} for b in metallbloecke()],
         "fluessig": [{"id": f[0], "farbe": f[3], "gas": bool(f[4]), "brennwert": I.BRENNWERT.get(f[0], 0)} for f in I.FLUESSIG],
@@ -170,7 +172,9 @@ def main():
                        "aus": max(len([e for e in r[3] if "mb " not in e]) for r in I.REZEPTE if r[0] == m[0]),
                        "fluessig_ein": max(len([e for e in r[2] if "mb " in e]) for r in I.REZEPTE if r[0] == m[0]),
                        "fluessig_aus": max(len([e for e in r[3] if "mb " in e]) for r in I.REZEPTE if r[0] == m[0])} for m in I.MASCHINEN]})
-    extra = json.loads((Path(__file__).parent / "texte.json").read_text())
+    extra = {}
+    for datei in sorted(Path(__file__).parent.glob("texte*.json")):
+        extra |= json.loads(datei.read_text())
     de, en = {}, {}
     for ident, d, e, _ in dinge:
         de[f"item.leerenwerk.{ident}"], en[f"item.leerenwerk.{ident}"] = d, e

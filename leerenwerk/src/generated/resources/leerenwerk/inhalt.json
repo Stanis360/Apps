@@ -1,4 +1,213 @@
 {
+ "bohrer": [
+  {
+   "tiefe": 0,
+   "funde": [
+    {
+     "id": "minecraft:raw_iron",
+     "gewicht": 30
+    },
+    {
+     "id": "minecraft:raw_copper",
+     "gewicht": 22
+    },
+    {
+     "id": "minecraft:coal",
+     "gewicht": 18
+    },
+    {
+     "id": "leerenwerk:roh_zinn",
+     "gewicht": 12
+    },
+    {
+     "id": "minecraft:redstone",
+     "gewicht": 10
+    },
+    {
+     "id": "minecraft:cobblestone",
+     "gewicht": 12
+    }
+   ]
+  },
+  {
+   "tiefe": 16,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_blei",
+     "gewicht": 16
+    },
+    {
+     "id": "leerenwerk:roh_nickel",
+     "gewicht": 14
+    },
+    {
+     "id": "leerenwerk:roh_silber",
+     "gewicht": 11
+    },
+    {
+     "id": "minecraft:raw_gold",
+     "gewicht": 11
+    },
+    {
+     "id": "minecraft:quartz",
+     "gewicht": 14
+    },
+    {
+     "id": "ae2:certus_quartz_crystal",
+     "gewicht": 14
+    },
+    {
+     "id": "minecraft:lapis_lazuli",
+     "gewicht": 7
+    },
+    {
+     "id": "leerenwerk:schwefel",
+     "gewicht": 11
+    },
+    {
+     "id": "leerenwerk:steinsalz",
+     "gewicht": 10
+    }
+   ]
+  },
+  {
+   "tiefe": 48,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_aluminium",
+     "gewicht": 26
+    },
+    {
+     "id": "minecraft:diamond",
+     "gewicht": 10
+    },
+    {
+     "id": "leerenwerk:roh_lithium",
+     "gewicht": 16
+    },
+    {
+     "id": "minecraft:emerald",
+     "gewicht": 6
+    },
+    {
+     "id": "ae2:sky_stone_block",
+     "gewicht": 14
+    },
+    {
+     "id": "leerenwerk:roh_kobalt",
+     "gewicht": 14
+    },
+    {
+     "id": "leerenwerk:fluorit",
+     "gewicht": 14
+    }
+   ]
+  },
+  {
+   "tiefe": 96,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_titan",
+     "gewicht": 45
+    },
+    {
+     "id": "leerenwerk:roh_wolfram",
+     "gewicht": 32
+    },
+    {
+     "id": "leerenwerk:roh_niob",
+     "gewicht": 23
+    }
+   ]
+  },
+  {
+   "tiefe": 192,
+   "funde": [
+    {
+     "id": "leerenwerk:roh_iridium",
+     "gewicht": 60
+    },
+    {
+     "id": "minecraft:ancient_debris",
+     "gewicht": 30
+    },
+    {
+     "id": "leerenwerk:leerenkristall",
+     "gewicht": 10
+    }
+   ]
+  }
+ ],
+ "kran": [
+  {
+   "id": "leerenwerk:schrott",
+   "gewicht": 50
+  },
+  {
+   "id": "leerenwerk:wrackteil",
+   "gewicht": 14
+  },
+  {
+   "id": "leerenwerk:altelektronik",
+   "gewicht": 6
+  },
+  {
+   "id": "minecraft:bone",
+   "gewicht": 5
+  },
+  {
+   "id": "minecraft:string",
+   "gewicht": 5
+  },
+  {
+   "id": "minecraft:glass",
+   "gewicht": 4
+  },
+  {
+   "id": "minecraft:dirt",
+   "gewicht": 5
+  },
+  {
+   "id": "minecraft:oak_sapling",
+   "gewicht": 2
+  },
+  {
+   "id": "minecraft:spruce_sapling",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:birch_sapling",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:wheat_seeds",
+   "gewicht": 2
+  },
+  {
+   "id": "minecraft:sugar_cane",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:leather",
+   "gewicht": 1.5
+  },
+  {
+   "id": "minecraft:rotten_flesh",
+   "gewicht": 2
+  },
+  {
+   "id": "minecraft:gunpowder",
+   "gewicht": 1
+  },
+  {
+   "id": "minecraft:ender_pearl",
+   "gewicht": 0.5
+  },
+  {
+   "id": "minecraft:blaze_rod",
+   "gewicht": 0.1
+  }
+ ],
  "items": [
   "bruch_eisen",
   "rohstaub_eisen",
@@ -710,7 +919,7 @@
    "id": "wasserstoff",
    "farbe": 15004415,
    "gas": true,
-   "brennwert": 60
+   "brennwert": 1
   },
   {
    "id": "stickstoff",
