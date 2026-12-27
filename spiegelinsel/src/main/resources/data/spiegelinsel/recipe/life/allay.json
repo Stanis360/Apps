@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:amethyst_shard"
+  },
+  "count": 64,
+  "result": {
+    "id": "minecraft:allay_spawn_egg",
+    "count": 1
+  }
+}

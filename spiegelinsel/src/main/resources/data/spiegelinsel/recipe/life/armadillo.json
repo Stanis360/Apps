@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:armadillo_scute"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:armadillo_spawn_egg",
+    "count": 1
+  }
+}

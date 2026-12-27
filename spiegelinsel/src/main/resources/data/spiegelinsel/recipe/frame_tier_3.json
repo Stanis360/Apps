@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "EFE",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "spiegelinsel:shard"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "E": {
+      "tag": "c:ender_pearls"
+    },
+    "F": {
+      "item": "spiegelinsel:frame_tier_2"
+    }
+  },
+  "result": {
+    "id": "spiegelinsel:frame_tier_3",
+    "count": 1
+  }
+}

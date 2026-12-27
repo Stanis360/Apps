@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CSC",
+    "SBS",
+    "CSC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "S": {
+      "item": "spiegelinsel:shard"
+    },
+    "B": {
+      "tag": "c:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "id": "spiegelinsel:saving_upgrade",
+    "count": 1
+  }
+}

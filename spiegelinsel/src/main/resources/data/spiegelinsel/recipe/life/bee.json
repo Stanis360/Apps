@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:honeycomb"
+  },
+  "count": 16,
+  "result": {
+    "id": "minecraft:bee_spawn_egg",
+    "count": 1
+  }
+}

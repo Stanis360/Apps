@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:red_mushroom"
+  },
+  "count": 64,
+  "result": {
+    "id": "minecraft:mooshroom_spawn_egg",
+    "count": 1
+  }
+}

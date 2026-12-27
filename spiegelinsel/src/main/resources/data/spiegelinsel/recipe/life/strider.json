@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:warped_fungus"
+  },
+  "count": 32,
+  "result": {
+    "id": "minecraft:strider_spawn_egg",
+    "count": 1
+  }
+}

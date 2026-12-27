@@ -1,0 +1,11 @@
+{
+  "type": "spiegelinsel:life",
+  "ingredient": {
+    "item": "minecraft:bone"
+  },
+  "count": 64,
+  "result": {
+    "id": "minecraft:wolf_spawn_egg",
+    "count": 1
+  }
+}
