@@ -1,0 +1,62 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "#c:ores/unobtainium",
+        "allthemodium:unobtainium_ore"
+      ],
+      "weight": 0.1,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "#c:ores/vibranium",
+        "allthemodium:vibranium_ore"
+      ],
+      "weight": 0.12,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "minecraft:ancient_debris"
+      ],
+      "weight": 5,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "weight": 9,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_emerald_ore"
+      ],
+      "weight": 6,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "#c:ores/iridium"
+      ],
+      "weight": 5,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "#c:ores/platinum"
+      ],
+      "weight": 5,
+      "min_tier": 6
+    },
+    {
+      "blocks": [
+        "#c:ores/draconium"
+      ],
+      "weight": 3,
+      "min_tier": 6
+    }
+  ]
+}

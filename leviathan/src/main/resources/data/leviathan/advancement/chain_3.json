@@ -1,0 +1,20 @@
+{
+  "parent": "leviathan:chain_2",
+  "display": {
+    "icon": {
+      "id": "leviathan:chain_tier_3"
+    },
+    "title": {
+      "translate": "advancement.leviathan.chain_3"
+    },
+    "description": {
+      "translate": "advancement.leviathan.chain_3.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SLS",
+    "LDL",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:glow_scale"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "result": {
+    "id": "leviathan:charm",
+    "count": 1
+  }
+}

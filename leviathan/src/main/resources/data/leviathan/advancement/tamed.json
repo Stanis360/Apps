@@ -1,0 +1,20 @@
+{
+  "parent": "leviathan:first_catch",
+  "display": {
+    "icon": {
+      "id": "leviathan:glow_scale"
+    },
+    "title": {
+      "translate": "advancement.leviathan.tamed"
+    },
+    "description": {
+      "translate": "advancement.leviathan.tamed.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

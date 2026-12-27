@@ -1,0 +1,47 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "#c:ores/allthemodium",
+        "allthemodium:allthemodium_ore"
+      ],
+      "weight": 0.2,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_gold_ore"
+      ],
+      "weight": 12,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:ancient_debris"
+      ],
+      "weight": 3,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "#c:ores/platinum"
+      ],
+      "weight": 5,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_copper_ore"
+      ],
+      "weight": 8,
+      "min_tier": 5
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_iron_ore"
+      ],
+      "weight": 8,
+      "min_tier": 5
+    }
+  ]
+}

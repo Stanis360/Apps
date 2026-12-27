@@ -1,0 +1,60 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:diamond_ore"
+      ],
+      "weight": 6,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:emerald_ore"
+      ],
+      "weight": 5,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:amethyst_block"
+      ],
+      "weight": 6,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/fluorite"
+      ],
+      "weight": 5,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_lapis_ore"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/ruby"
+      ],
+      "weight": 2,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/sapphire"
+      ],
+      "weight": 2,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/peridot"
+      ],
+      "weight": 2,
+      "min_tier": 2
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SIS",
+    "CKC",
+    "SIS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:scale"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "K": {
+      "tag": "c:storage_blocks/coal"
+    }
+  },
+  "result": {
+    "id": "leviathan:chain_tier_2",
+    "count": 1
+  }
+}

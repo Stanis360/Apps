@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "MHM",
+    "BBB"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:scale"
+    },
+    "M": {
+      "item": "minecraft:moss_block"
+    },
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "B": {
+      "item": "minecraft:cobblestone"
+    }
+  },
+  "result": {
+    "id": "leviathan:nest",
+    "count": 1
+  }
+}

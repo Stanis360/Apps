@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "leviathan:scale"
+    }
+  },
+  "result": {
+    "id": "leviathan:scales_sky",
+    "count": 8
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "leviathan:block/nest"
+    },
+    "facing=east": {
+      "model": "leviathan:block/nest",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "leviathan:block/nest",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "leviathan:block/nest",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "ores": [
+    {
+      "blocks": [
+        "minecraft:obsidian"
+      ],
+      "weight": 6,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/osmium"
+      ],
+      "weight": 7,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/uranium"
+      ],
+      "weight": 5,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/cobalt"
+      ],
+      "weight": 4,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate_iron_ore"
+      ],
+      "weight": 8,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/black_quartz"
+      ],
+      "weight": 3,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "silentgear:bort_ore"
+      ],
+      "weight": 2,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:crying_obsidian"
+      ],
+      "weight": 2,
+      "min_tier": 2
+    }
+  ]
+}

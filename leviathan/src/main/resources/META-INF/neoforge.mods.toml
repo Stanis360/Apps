@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Stanis360"
+description = '''
+Fische nach riesigen Wesen in der Leere, ernte die Erze auf ihrem Rücken, zähme und züchte sie.
+'''
+
+[[dependencies.leviathan]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.leviathan]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+# Lithium groups entities by class when it looks for collisions and then misses the parts of a multipart entity:
+# players would fall straight through a hooked leviathan. This switches only that grouping off.
+["lithium:options"]
+"mixin.chunk.entity_class_groups" = false

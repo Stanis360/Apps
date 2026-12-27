@@ -1,0 +1,20 @@
+{
+  "parent": "leviathan:root",
+  "display": {
+    "icon": {
+      "id": "leviathan:scale"
+    },
+    "title": {
+      "translate": "advancement.leviathan.first_catch"
+    },
+    "description": {
+      "translate": "advancement.leviathan.first_catch.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

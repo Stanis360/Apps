@@ -1,0 +1,25 @@
+{
+  "song": {
+    "subtitle": "subtitles.leviathan.song",
+    "sounds": [
+      {
+        "name": "leviathan:song1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "leviathan:song2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "leviathan:song3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "bite": {
+    "subtitle": "subtitles.leviathan.bite",
+    "sounds": [
+      "leviathan:bite"
+    ]
+  }
+}
