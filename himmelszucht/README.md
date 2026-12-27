@@ -43,7 +43,7 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | AE2: Das digitale Lager | freiwillig: AE2, Extended AE, Advanced AE, MEGA Cells, Applied Flux und die anderen Zusätze | 40 |
 | Ars Nouveau | freiwillig: Ars Nouveau und Ars Elemental | 13 |
 | Sternweber: Deine Magie | freiwillig: eigene Zauber, Sternenaugen, sechs Sternentiere, Tore zwischen den Welten, Licht im ME-Netz | 19 |
-| Laser, Rohre und Router | freiwillig: LaserIO, Pipez, Modular Routers | 9 |
+| Laser, Rohre und Router | freiwillig: unsere kleinen Schleichrohre, dazu LaserIO, Pipez, Modular Routers | 16 |
 | Ein Werkzeug fürs Leben | freiwillig: ein Werkzeug, das Metall frisst, von dir lernt und Ableger zum Abbauen, Setzen und Klicken treibt | 15 |
 | Ein Golem fürs Grobe | freiwillig: ein Golem kämpft in Oberwelt, Nether und Ende und bringt Mob-Beute | 19 |
 | Wetter in Flaschen | freiwillig: Wetter fangen, mischen und freilassen, damit Felder und Maschinen schneller laufen | 22 |
@@ -110,6 +110,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Reparieren**: Ein beschädigtes Teil und sein Material zusammen in die Werkbank oder ins 2×2-Feld im Inventar, zum Beispiel Diamantspitzhacke und Diamanten. Jedes Stück repariert ein Drittel, Verzauberungen und Name bleiben. Dazu gibt es Reparatur-Talismane in drei Stufen, die alles reparieren, was du dabeihast. Werte in `flickwerk-server.toml` im Ordner `serverconfig` deiner Welt.
 - **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Ars Nouveau, der Ausbau von Sternweber und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
+- **Schleichrohre**: Ein kleines Rohr für Gegenstände, Flüssigkeiten und Strom. Es liegt flach an der Wand oder verschwindet mit Schleichen und Rechtsklick ganz im Block. Fünf Farben laufen nebeneinander, Funkstücke reichen in andere Dimensionen.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht. Ab 4 × 2 Tafeln zeigt der Bildschirm deine Insel von oben, mit jeder Anlage an ihrem Platz.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.
 - **Baustab** verlängert Wände und Böden mit einem Klick, das Material kommt auch aus dem ME-Netz. Strg und Rechtsklick auf die neuen Blöcke nimmt sie zurück, in die Luft öffnet es die Einstellungen.

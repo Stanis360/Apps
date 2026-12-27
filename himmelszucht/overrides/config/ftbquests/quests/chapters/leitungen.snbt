@@ -1,16 +1,293 @@
 {
-	autofocus_id: "10A48A58952599A7"
+	autofocus_id: "120642037C8143FD"
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "leitungen"
 	group: "5E587A27281132BD"
 	icon: {
-		id: "laserio:laser_node"
+		id: "schleichrohre:wrench"
 	}
 	id: "0E6C1780A2130FC3"
 	order_index: 16
 	quest_links: [ ]
 	quests: [
+		{
+			id: "120642037C8143FD"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "11EA6C2BD398419D"
+					item: {
+						count: 1
+						id: "schleichrohre:pipe"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "1529B51BFF640653"
+					item: {
+						count: 1
+						id: "schleichrohre:wrench"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "695AF4695C270E91"
+					item: {
+						count: 1
+						id: "schleichrohre:pipe"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "2BCCB396210911BF"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"268BAE55CD284083"
+			]
+			icon: {
+				id: "schleichrohre:pipe"
+			}
+		}
+		{
+			id: "43CB91ECCCF5EABD"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -4.0d
+			tasks: [
+				{
+					advancement: "schleichrohre:hidden"
+					criterion: ""
+					id: "376CB5802E21CF41"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "763A2790DA6ED341"
+					item: {
+						count: 1
+						id: "minecraft:stone_bricks"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "1AFF9E1757660737"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"120642037C8143FD"
+			]
+			icon: {
+				id: "minecraft:stone_bricks"
+			}
+			optional: true
+		}
+		{
+			id: "1C1B2C737352D849"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -4.0d
+			tasks: [
+				{
+					id: "2BD6BFE733DD2E69"
+					item: {
+						count: 1
+						id: "schleichrohre:gold_pump"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "048CF4F4E0519D95"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2D4F50DD9E16B065"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"43CB91ECCCF5EABD"
+			]
+			icon: {
+				id: "schleichrohre:gold_pump"
+			}
+			optional: true
+		}
+		{
+			id: "45F02ADB3D5B85BD"
+			shape: "circle"
+			size: 1.0d
+			x: 2.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "7F1FBC9C6CB028E7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4A283F750D75E5B1"
+					item: {
+						count: 1
+						id: "minecraft:orange_dye"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "5F887555CA558431"
+					type: "xp"
+					xp: 30
+				}
+			]
+			dependencies: [
+				"120642037C8143FD"
+			]
+			icon: {
+				id: "minecraft:orange_dye"
+			}
+			optional: true
+		}
+		{
+			id: "30C636538F650B1D"
+			shape: "circle"
+			size: 1.0d
+			x: 4.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "4F482E2CDF7573DF"
+					item: {
+						count: 1
+						id: "schleichrohre:funnel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0ABF0878475F8A89"
+					item: {
+						count: 1
+						id: "minecraft:hopper"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "59C9127BEF8970BF"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"120642037C8143FD"
+			]
+			icon: {
+				id: "schleichrohre:funnel"
+			}
+			optional: true
+		}
+		{
+			id: "4D31FB9F24D7C0BF"
+			shape: "circle"
+			size: 1.0d
+			x: 6.0d
+			y: -4.0d
+			tasks: [
+				{
+					advancement: "schleichrohre:linked"
+					criterion: ""
+					id: "161ED5477D5BB16B"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "358EF12CE06FB27B"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0C2A5F15BEA14461"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"1C1B2C737352D849"
+			]
+			icon: {
+				id: "schleichrohre:relay"
+			}
+			optional: true
+		}
+		{
+			id: "6DCB2F2C386DD8D7"
+			shape: "hexagon"
+			size: 2.0d
+			x: 8.0d
+			y: -4.0d
+			tasks: [
+				{
+					advancement: "schleichrohre:fast"
+					criterion: ""
+					id: "0E5C25B6720160DD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "73242C275F068FFF"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "6BC924BC0CF134D5"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"4D31FB9F24D7C0BF"
+			]
+			icon: {
+				id: "schleichrohre:netherite_pump"
+			}
+		}
 		{
 			id: "10A48A58952599A7"
 			shape: "circle"

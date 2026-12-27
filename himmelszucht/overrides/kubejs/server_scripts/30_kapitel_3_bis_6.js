@@ -89,7 +89,7 @@ ServerEvents.tags('item', event => {
 
 // Der Spiegelkern bringt seine eigenen Tempo-Upgrades mit.
 ServerEvents.tags('block', event => {
-  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@albtraumfaenger', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht', '@beutegolem', '@wetterwerkstatt', '@traumaquarium', '@ameisenstaat', '@lagerkrake', '@sternengiesserei', '@wolkenweide', '@schleimlabor', '@waldriese', '@lebendeswerkzeug', '@lebendeswerk'])
+  event.add('sternweber:not_accelerated', ['spiegelinsel:mirror', '@albtraumfaenger', '@leviathan', '@zeitriss', '@klangkraftwerk', '@vulkanzucht', '@beutegolem', '@wetterwerkstatt', '@traumaquarium', '@ameisenstaat', '@lagerkrake', '@sternengiesserei', '@wolkenweide', '@schleimlabor', '@waldriese', '@lebendeswerkzeug', '@lebendeswerk', '@schleichrohre'])
   // Dieselbe Sperre gilt für die Zeit in der Flasche.
   event.add('tiab:un_acceleratable', '#sternweber:not_accelerated')
 })

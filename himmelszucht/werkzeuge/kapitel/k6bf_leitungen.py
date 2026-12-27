@@ -1,10 +1,40 @@
-"""LaserIO, Pipez und Modular Routers als eigenes, freiwilliges Kapitel."""
+"""Schleichrohre, LaserIO, Pipez und Modular Routers als eigenes, freiwilliges Kapitel."""
 
 
 def kapitel(Kapitel):
-    k = Kapitel("leitungen", "Laser, Rohre und Router", "Drei Arten, Sachen von A nach B zu bringen. Such dir eine aus",
-                "laserio:laser_node", "Große Mods")
+    k = Kapitel("leitungen", "Laser, Rohre und Router", "Oben unsere kleinen Schleichrohre, darunter drei andere Arten. Such dir eine aus",
+                "schleichrohre:wrench", "Große Mods")
     q = k.quest
+
+    # --- Schleichrohre ----------------------------------------------------
+    q("schleichrohr", "Kaum zu sehen", 0, -4, [("schleichrohre:pipe", 16), "schleichrohre:wrench"], """
+        Unsere eigenen Rohre: Gegenstände, Flüssigkeiten und Strom laufen durch dasselbe kleine Rohr.
+        Leg es mit Rechtsklick an Wand oder Boden, von einer Kiste zur anderen. Wo es ein Gerät berührt, legt es hinein.
+        Klick mit dem &bRohrschlüssel&r auf das Ende an der ersten Kiste und stell &bHerausholen&r ein. Schon läuft es.
+        """, "auto", [("schleichrohre:pipe", 16), 30], "haupt", "schleichrohre:pipe")
+    q("rohr_versteckt", "Hier war nie ein Rohr", 2, -4, [("fort", "schleichrohre:hidden")], """
+        &bSchleichen und Rechtsklick&r mit einem Rohr auf einen vollen Block wie Stein, Holz oder Ziegel legt es in den Block hinein. Der sieht aus wie vorher.
+        Hältst du den Rohrschlüssel, leuchten versteckte Rohre durch die Wand. Schleichen und Rechtsklick damit holt sie wieder heraus.
+        """, "schleichrohr", [("minecraft:stone_bricks", 32), 40], symbol="minecraft:stone_bricks")
+    q("rohr_pumpe", "Unter Druck", 4, -4, ["schleichrohre:gold_pump"], """
+        Setz die &bGoldpumpe&r ins Feld &bTempo&r an dem Ende, das herausholt. Statt 16 schafft es dann 128 Gegenstände pro Sekunde.
+        Im selben Menü sitzt der Filter. Strom ist anfangs aus, schalte ihn bei Bedarf an beiden Enden ein.
+        """, "rohr_versteckt", [("minecraft:gold_ingot", 8), 60], symbol="schleichrohre:gold_pump")
+    q("rohr_farben", "Fünf Leitungen, ein Platz", 2, -2, [("haken", "Zwei Farben nebeneinander verlegt")], """
+        Rechtsklick in die Luft wechselt die Farbe des Rohrs. Nur gleiche Farben verbinden sich, und alle fünf passen in einen Block.
+        So liegen Erz, Wasser und Strom dicht an dicht, ohne sich zu mischen.
+        """, "schleichrohr", [("minecraft:orange_dye", 4), 30], symbol="minecraft:orange_dye")
+    q("rohr_trichter", "Bitte nichts liegen lassen", 4, -2, ["schleichrohre:funnel"], """
+        Der &bSaugtrichter&r sammelt alles ein, was im Umkreis von vier Blöcken herumliegt. Ein Rohr daran holt es von selbst ab.
+        Ein Redstone-Signal hält ihn an.
+        """, "schleichrohr", [("minecraft:hopper", 2), 60], symbol="schleichrohre:funnel")
+    q("rohr_funk", "Bitte kommen", 6, -4, [("fort", "schleichrohre:linked")], """
+        Zwei &bFunkstücke&r ersetzen ein beliebig langes Rohr, sogar in eine andere Dimension. Klick mit dem Rohrschlüssel nacheinander auf beide.
+        Alle fünf Farben gehen hindurch. Beide Seiten müssen geladen sein.
+        """, "rohr_pumpe", [("minecraft:ender_pearl", 8), 100], symbol="schleichrohre:relay")
+    q("rohr_schnell", "Volles Rohr", 8, -4, [("fort", "schleichrohre:fast")], """
+        Die &bNetheritpumpe&r schafft 5.120 Gegenstände pro Sekunde. Du brauchst zwei Diamantpumpen, zwei Enderperlen und einen Netheritbarren.
+        """, "rohr_funk", [("minecraft:netherite_scrap", 2), 200], "ziel", "schleichrohre:netherite_pump")
 
     # --- LaserIO ----------------------------------------------------------
     q("logikchip", "Kleine graue Zellen", 0, 0, [("laserio:logic_chip", 4)], """

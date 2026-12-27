@@ -8,7 +8,7 @@
 	]
 	"chapter.0A1D4B3623947F43.title": "Mini-Planet"
 	"chapter.0E6C1780A2130FC3.chapter_subtitle": [
-		"Drei Arten, Sachen von A nach B zu bringen. Such dir eine aus"
+		"Oben unsere kleinen Schleichrohre, darunter drei andere Arten. Such dir eine aus"
 	]
 	"chapter.0E6C1780A2130FC3.title": "Laser, Rohre und Router"
 	"chapter.13799B3C4465F123.chapter_subtitle": [
@@ -783,6 +783,14 @@
 		"Presse oben hinein, Material in die Mitte. Aus gedrucktem Kern, Redstone und gedrucktem Silizium wird ein Prozessor."
 	]
 	"quest.11F36718DA637857.title": "Gravieren"
+	"quest.120642037C8143FD.quest_desc": [
+		"Unsere eigenen Rohre: Gegenstände, Flüssigkeiten und Strom laufen durch dasselbe kleine Rohr."
+		"Leg es mit Rechtsklick an Wand oder Boden, von einer Kiste zur anderen. Wo es ein Gerät berührt, legt es hinein."
+		"Klick mit dem &bRohrschlüssel&r auf das Ende an der ersten Kiste und stell &bHerausholen&r ein. Schon läuft es."
+		""
+		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+	]
+	"quest.120642037C8143FD.title": "Kaum zu sehen"
 	"quest.1209CB609769B397.quest_desc": [
 		"Klick im Menü unter &bRäume&r auf das Knochenmark und schalte &bChitinplatten&r ein. Es macht zwei Stück aus einem Knochenmehl, Galle und Wasserstoff."
 	]
@@ -1113,6 +1121,11 @@
 		"Über Blitzgold führt der Weg zum letzten Ofen. Ein ganzer Stapel in einem einzigen Tick."
 	]
 	"quest.1C0FDDBFE3077035.title": "Heißer geht es nicht"
+	"quest.1C1B2C737352D849.quest_desc": [
+		"Setz die &bGoldpumpe&r ins Feld &bTempo&r an dem Ende, das herausholt. Statt 16 schafft es dann 128 Gegenstände pro Sekunde."
+		"Im selben Menü sitzt der Filter. Strom ist anfangs aus, schalte ihn bei Bedarf an beiden Enden ein."
+	]
+	"quest.1C1B2C737352D849.title": "Unter Druck"
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"In dieser Tiefe hört man nichts mehr. Hier tragen sie Platin, Iridium und Endstein."
 		""
@@ -1791,6 +1804,11 @@
 		"Leg sie auf einen eigenen Platz, dann hast du sie immer dabei."
 	]
 	"quest.30A538517F662A67.title": "Nach Hause, bitte"
+	"quest.30C636538F650B1D.quest_desc": [
+		"Der &bSaugtrichter&r sammelt alles ein, was im Umkreis von vier Blöcken herumliegt. Ein Rohr daran holt es von selbst ab."
+		"Ein Redstone-Signal hält ihn an."
+	]
+	"quest.30C636538F650B1D.title": "Bitte nichts liegen lassen"
 	"quest.30D27E038CDE0455.quest_desc": [
 		"Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen."
 	]
@@ -2409,6 +2427,11 @@
 		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
+	"quest.43CB91ECCCF5EABD.quest_desc": [
+		"&bSchleichen und Rechtsklick&r mit einem Rohr auf einen vollen Block wie Stein, Holz oder Ziegel legt es in den Block hinein. Der sieht aus wie vorher."
+		"Hältst du den Rohrschlüssel, leuchten versteckte Rohre durch die Wand. Schleichen und Rechtsklick damit holt sie wieder heraus."
+	]
+	"quest.43CB91ECCCF5EABD.title": "Hier war nie ein Rohr"
 	"quest.43FB586D4C558649.quest_desc": [
 		"Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich."
 		"Ohne Schleichen öffnet derselbe Klick das Menü mit vier Reitern: &bRäume&r, &bRezepte&r, &bLager&r und &bHaus&r."
@@ -2450,6 +2473,13 @@
 		"&6Wird erst grün nach:&r „Vier auf einen Streich“ und „Der Netherstern“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.45A39219D6398B4F.title": "Schneller als der Wind"
+	"quest.45F02ADB3D5B85BD.quest_desc": [
+		"Rechtsklick in die Luft wechselt die Farbe des Rohrs. Nur gleiche Farben verbinden sich, und alle fünf passen in einen Block."
+		"So liegen Erz, Wasser und Strom dicht an dicht, ohne sich zu mischen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bZwei Farben nebeneinander verlegt&r."
+	]
+	"quest.45F02ADB3D5B85BD.title": "Fünf Leitungen, ein Platz"
 	"quest.45F0ABD61DD4B341.quest_desc": [
 		"Wild und Gold ergeben Smaragd, Ender und Smaragd ergeben Stern. Sternfrüchte reifen langsam, aber in ihnen stecken Nethersterne."
 	]
@@ -2714,6 +2744,11 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Ameisen sortieren&r."
 	]
 	"quest.4D2157AD859A9EED.title": "Jede Kiste an ihrem Platz"
+	"quest.4D31FB9F24D7C0BF.quest_desc": [
+		"Zwei &bFunkstücke&r ersetzen ein beliebig langes Rohr, sogar in eine andere Dimension. Klick mit dem Rohrschlüssel nacheinander auf beide."
+		"Alle fünf Farben gehen hindurch. Beide Seiten müssen geladen sein."
+	]
+	"quest.4D31FB9F24D7C0BF.title": "Bitte kommen"
 	"quest.4D4C4005514CF2DD.quest_desc": [
 		"Zwei verschiedene Grundsorten und eine &bAmethystscherbe&r. Amethyst gibt es ab der zweiten Stufe deines Rohstoff-Wegs."
 		"Sonnenschein und Regen ergeben einen Regenbogen: Erze und reife Felder geben darunter oft doppelt."
@@ -3726,6 +3761,10 @@
 		"Der Ewige Sturm schlägt härter zu als alles davor. Stell die neuen Masten hin, bevor du das Herz einsetzt."
 	]
 	"quest.6DA4FBE43DEC5179.title": "Masten Mk4"
+	"quest.6DCB2F2C386DD8D7.quest_desc": [
+		"Die &bNetheritpumpe&r schafft 5.120 Gegenstände pro Sekunde. Du brauchst zwei Diamantpumpen, zwei Enderperlen und einen Netheritbarren."
+	]
+	"quest.6DCB2F2C386DD8D7.title": "Volles Rohr"
 	"quest.6DEBD745CCAF6F89.quest_desc": [
 		"Ab und zu wünschen sich die Leute etwas. Dafür bekommst du ein Geschenk, und alle feiern 20 Minuten lang."
 		""
@@ -4375,4 +4414,5 @@
 	"task.7D8BFE9CF855EBB9.title": "Zur Großstadt ausgebaut"
 	"task.7DB2653B08143739.title": "Der Planet wächst"
 	"task.7DF3789CBD025CF1.title": "Über meiner Insel brennt eine Sonne"
+	"task.7F1FBC9C6CB028E7.title": "Zwei Farben nebeneinander verlegt"
 }
