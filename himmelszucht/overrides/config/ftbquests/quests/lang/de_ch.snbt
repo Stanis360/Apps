@@ -296,8 +296,8 @@
 	]
 	"quest.04754ED655CC16F9.title": "Mehr Platz im Wasser"
 	"quest.047551FED07625E1.quest_desc": [
-		"64 lebender Netherit bringen den AE2-Raum auf volle Größe: 297 Fächer und zwei große Nischen für Quantencomputer und Montagematrix. Fehlt er noch, baut das Haus ihn jetzt mit an."
-		"Platz: &e51 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, ein Kabel außen am Haus genügt."
+		"64 lebender Netherit bringen den AE2-Raum auf volle Größe: 297 Fächer und drei große Nischen für Controller, Quantencomputer und Montagematrix. Fehlt er noch, baut das Haus ihn jetzt mit an."
+		"Platz: &e60 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, jedes Kabel außen am Haus bekommt eigene 32 Kanäle."
 	]
 	"quest.047551FED07625E1.title": "Rechenzentrum"
 	"quest.0479204F708BAA45.quest_desc": [
@@ -431,6 +431,14 @@
 		"Alle fünf Farben in einem Becken. Welche Farbe ein Fisch mag, steht bei ihm dabei."
 	]
 	"quest.088EE1D93BEF5BC3.title": "Bunter Garten"
+	"quest.08BB6A93C6CC5795.quest_desc": [
+		"Ab der &bVilla&r hat der AE2-Raum zwei große Nischen, je 7 mal 7 mal 7 Blöcke, zum Beispiel für einen großen Controller. Platz mit dem Haus: &e51 breit, 28 tief&r."
+		"AE2 erlaubt nur &beinen zusammenhängenden Controller&r je Netz. Bau den alten also ab, bevor du den neuen in der Nische aufstellst."
+		"Steht deine Villa mit AE2-Raum schon länger, klick im Menü unter &bHaus&r auf &bNeue Nischen anbauen&r. Das kostet nichts."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bGroßer Controller steht in der Nische&r."
+	]
+	"quest.08BB6A93C6CC5795.title": "Platz für den großen Controller"
 	"quest.08D225781C53B71D.quest_desc": [
 		"Dein Rohstoff-Weg bringt sie erst nach seinem großen Ende hervor. Für die Legierung reicht je ein Barren."
 		"In der Gießerei geht es auch: Mondsilber neben einer geladenen Blitzspule gießen, dann das Blitzgold in dein Schwarzes Loch werfen."
@@ -1100,7 +1108,7 @@
 	"quest.1A76B0AD90769CCD.quest_desc": [
 		"Bau den &bGrundstein des lebenden Werks&r. Daraus wächst ein Haus, durch das du laufen kannst."
 		"Es braucht eine freie, ebene Fläche: &e18 Blöcke breit, 14 tief und 7 hoch&r. Für die spätere Villa sind es 27 mal 19 und 17 in der Höhe."
-		"Willst du später auch den Raum für AE2, lass rechts und hinten mehr frei: Ganz ausgebaut sind es &e51 mal 28&r."
+		"Willst du später auch den Raum für AE2, lass rechts und hinten mehr frei: Ganz ausgebaut sind es &e60 mal 28&r."
 		""
 		"&6Wird erst grün nach:&r „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
@@ -4424,6 +4432,7 @@
 	"task.5D46CC6D8806D465.title": "Mit Heimweg zum Webstuhl gesprungen"
 	"task.5EC4F66966417DF9.title": "Die Öffnung auf mehr als 25 % gestellt"
 	"task.5F9C1487A21AAD75.title": "Zur Stadt ausgebaut"
+	"task.6186D879E623B42F.title": "Großer Controller steht in der Nische"
 	"task.61BE4A81B9252CB7.title": "Eine Farbe mit Köder angelockt"
 	"task.6232D3892809D693.title": "Ein Planet kreist um meine Sonne"
 	"task.62AED3117B7925A7.title": "Ich baue mir eine Halle"

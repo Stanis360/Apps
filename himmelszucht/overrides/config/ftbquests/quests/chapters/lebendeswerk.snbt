@@ -860,6 +860,44 @@
 			}
 		}
 		{
+			id: "08BB6A93C6CC5795"
+			shape: "circle"
+			size: 1.0d
+			x: 20.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "6186D879E623B42F"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "66D23EE70F78CABB"
+					item: {
+						count: 1
+						id: "ae2:fluix_block"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "3A0195F053919DCF"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"035621F54B144FDB"
+				"22CDCC4FD0316139"
+			]
+			icon: {
+				id: "ae2:controller"
+			}
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
 			id: "05F35C143DF76EA9"
 			shape: "circle"
 			size: 1.0d

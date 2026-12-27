@@ -10,7 +10,7 @@ def kapitel(Kapitel):
     q("haus_grundstein", "Bauland gesucht", 0, 0, [("fort", "lebendeswerk:root")], """
         Bau den &bGrundstein des lebenden Werks&r. Daraus wächst ein Haus, durch das du laufen kannst.
         Es braucht eine freie, ebene Fläche: &e18 Blöcke breit, 14 tief und 7 hoch&r. Für die spätere Villa sind es 27 mal 19 und 17 in der Höhe.
-        Willst du später auch den Raum für AE2, lass rechts und hinten mehr frei: Ganz ausgebaut sind es &e51 mal 28&r.
+        Willst du später auch den Raum für AE2, lass rechts und hinten mehr frei: Ganz ausgebaut sind es &e60 mal 28&r.
         """, "strom1", [("minecraft:copper_ingot", 16), 30], "ziel", "lebendeswerk:nest")
     q("haus_organe", "Herz, Magen, Glut", 2, 0, ["lebendeswerk:heart", "lebendeswerk:stomach", "lebendeswerk:ember"], """
         Setz den Grundstein dort hin, wo die Haustür sein soll. Das Haus wächst von dir weg. Ein grüner Rahmen heißt, dass der Platz reicht.
@@ -91,6 +91,12 @@ def kapitel(Kapitel):
         Willst du umziehen, bau den Grundstein in der Türschwelle ab. Das ganze Haus steckt dann darin, mit Organen und Vorrat.
         """, "haus_diamant", [("minecraft:diamond_block", 4), 400], "haupt", "minecraft:blackstone_stairs")
 
+    q("haus_nische", "Platz für den großen Controller", 20, -2, [("haken", "Großer Controller steht in der Nische")], """
+        Ab der &bVilla&r hat der AE2-Raum zwei große Nischen, je 7 mal 7 mal 7 Blöcke, zum Beispiel für einen großen Controller. Platz mit dem Haus: &e51 breit, 28 tief&r.
+        AE2 erlaubt nur &beinen zusammenhängenden Controller&r je Netz. Bau den alten also ab, bevor du den neuen in der Nische aufstellst.
+        Steht deine Villa mit AE2-Raum schon länger, klick im Menü unter &bHaus&r auf &bNeue Nischen anbauen&r. Das kostet nichts.
+        """, ["haus4", "haus_ae2raum"], [("ae2:fluix_block", 4), 200], symbol="ae2:controller", ohne_linie=True)
+
     # --- Gase und Chemie --------------------------------------------------
     q("haus_lunge", "Tief durchatmen", 16, 2, ["lebendeswerk:lung", ("fort", "lebendeswerk:breath")], """
         Die &bLunge&r zerlegt Wasser in Sauerstoff und Wasserstoff. Häng sie in einen freien Raum, Rohre brauchst du für die Gase nicht.
@@ -170,7 +176,7 @@ def kapitel(Kapitel):
         &cWas darüber liegt, ist weg.&r Werkzeug, Verzaubertes und Rucksäcke rührt es nie an.
         """, "haus_me", [("minecraft:experience_bottle", 16), 200], symbol="minecraft:cake")
     q("haus6", "Rechenzentrum", 26, 0, [("fort", "lebendeswerk:stage_6")], """
-        64 lebender Netherit bringen den AE2-Raum auf volle Größe: 297 Fächer und zwei große Nischen für Quantencomputer und Montagematrix. Fehlt er noch, baut das Haus ihn jetzt mit an.
-        Platz: &e51 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, ein Kabel außen am Haus genügt.
+        64 lebender Netherit bringen den AE2-Raum auf volle Größe: 297 Fächer und drei große Nischen für Controller, Quantencomputer und Montagematrix. Fehlt er noch, baut das Haus ihn jetzt mit an.
+        Platz: &e60 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, jedes Kabel außen am Haus bekommt eigene 32 Kanäle.
         """, "haus5", [("minecraft:netherite_block", 1), 1200], "ziel", "ae2:controller")
     return k

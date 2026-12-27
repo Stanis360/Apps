@@ -296,8 +296,8 @@
 	]
 	"quest.04754ED655CC16F9.title": "More Room in the Water"
 	"quest.047551FED07625E1.quest_desc": [
-		"64 living netherite bring the AE2 room to full size: 297 slots and two large niches for quantum computer and assembler matrix. If you skipped it so far, the house adds it now."
-		"Space: &e51 wide, 28 deep, 17 high&r. The ME network runs unseen in the walls, one cable on the outside of the house is enough."
+		"64 living netherite bring the AE2 room to full size: 297 slots and three large niches for controller, quantum computer and assembler matrix. If you skipped it so far, the house adds it now."
+		"Space: &e60 wide, 28 deep, 17 high&r. The ME network runs unseen in the walls, and every cable on the outside of the house gets its own 32 channels."
 	]
 	"quest.047551FED07625E1.title": "Data center"
 	"quest.0479204F708BAA45.quest_desc": [
@@ -431,6 +431,14 @@
 		"All five colours in one tank. Each fish tells you which colour it likes."
 	]
 	"quest.088EE1D93BEF5BC3.title": "Colourful Garden"
+	"quest.08BB6A93C6CC5795.quest_desc": [
+		"From the &bvilla&r on, the AE2 room has two large niches of 7 by 7 by 7 blocks, for a big controller for example. Space including the house: &e51 wide, 28 deep&r."
+		"AE2 allows only &bone connected controller&r per network. So take the old one down before you build the new one in the niche."
+		"If your villa with its AE2 room has been standing for a while, click &bAdd the new niches&r in the menu under &bHouse&r. It is free."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBig controller stands in the niche&r."
+	]
+	"quest.08BB6A93C6CC5795.title": "Room for the Big Controller"
 	"quest.08D225781C53B71D.quest_desc": [
 		"Your resource path only brings them forth after its grand finale. One ingot of each is enough for the alloy."
 		"The foundry works too: cast moon silver next to a charged lightning coil, then throw the lightning gold into your black hole."
@@ -1100,7 +1108,7 @@
 	"quest.1A76B0AD90769CCD.quest_desc": [
 		"Craft the &bcornerstone of the living works&r. It grows into a house you can walk through."
 		"It needs a clear, level spot: &e18 blocks wide, 14 deep and 7 high&r. The later villa takes 27 by 19, and 17 in height."
-		"If you want the AE2 room later, leave more space to the right and behind: fully grown it takes &e51 by 28&r."
+		"If you want the AE2 room later, leave more space to the right and behind: fully grown it takes &e60 by 28&r."
 		""
 		"&6Only turns green after:&r “The First Power” (Chapter 2: Power and Storage)."
 	]
@@ -4424,6 +4432,7 @@
 	"task.5D46CC6D8806D465.title": "Jumped to the loom with Way Home"
 	"task.5EC4F66966417DF9.title": "Set the opening to more than 25%"
 	"task.5F9C1487A21AAD75.title": "Grew into a city"
+	"task.6186D879E623B42F.title": "Big controller stands in the niche"
 	"task.61BE4A81B9252CB7.title": "Attracted a color with bait"
 	"task.6232D3892809D693.title": "A planet orbits my sun"
 	"task.62AED3117B7925A7.title": "I'm building myself a hall"
