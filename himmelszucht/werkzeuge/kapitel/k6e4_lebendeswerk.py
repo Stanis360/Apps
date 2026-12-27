@@ -16,7 +16,7 @@ def kapitel(Kapitel):
         Geh hinein und klick mit jedem Organ auf einen Sockel: das &bHerz&r in den mittleren Raum, &bMagen&r und &bGlutdrüse&r direkt daneben.
         """, "haus_grundstein", [("minecraft:raw_iron", 16), 40], "haupt", "lebendeswerk:heart")
     q("haus_frisst", "Das Maul ist die Haustür", 4, 0, [("fort", "lebendeswerk:eats")], """
-        Schließ Strom an, ein Flux-Stecker oder Kabel an irgendeiner Wand genügt.
+        Schließ Strom an: Setz einen &bFlux-Punkt&r (keinen Flux-Stecker) außen an irgendeine Wand und wähl darin dein Netz. Ein Kabel geht auch.
         Stell dann eine Kiste auf den Boden direkt &bneben die rote Treppe&r, mit dem Rücken an der Hauswand. Leg Roherz hinein, das Haus frisst sie leer.
         """, "haus_organe", [("minecraft:chest", 4), 40], "haupt", "minecraft:chest")
     q("haus_streicheln", "Schau mir in die Augen", 4, -2, [("fort", "lebendeswerk:pet")], """

@@ -2014,7 +2014,6 @@
  "Setz den Grundstein dort hin, wo die Haustür sein soll. Das Haus wächst von dir weg. Ein grüner Rahmen heißt, dass der Platz reicht.": "Place the cornerstone where the front door should be. The house grows away from you. A green frame means there is enough room.",
  "Geh hinein und klick mit jedem Organ auf einen Sockel: das &bHerz&r in den mittleren Raum, &bMagen&r und &bGlutdrüse&r direkt daneben.": "Go inside and click a pedestal with each organ: the &bheart&r in the middle room, &bstomach&r and &bember gland&r right next to it.",
  "Das Maul ist die Haustür": "The front door is the mouth",
- "Schließ Strom an, ein Flux-Stecker oder Kabel an irgendeiner Wand genügt.": "Connect power. A flux point or a cable on any wall is enough.",
  "Schau mir in die Augen": "Look me in the eyes",
  "Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich.": "The windows are eyes. &bSneak and right-click&r one of them and the house is happy.",
  "Ohne Schleichen öffnet derselbe Klick das Menü mit den Grundrissen.": "Without sneaking, the same click opens the menu with the floor plans.",
@@ -2112,5 +2111,6 @@
  "Rechenzentrum": "Data center",
  "64 lebender Netherit bauen rechts einen Flügel für dein AE2 an: 270 Fächer für Maschinen, 27 für Terminals und zwei Nischen für Quantencomputer und Montagematrix.": "64 living netherite add a wing for your AE2 on the right: 270 slots for machines, 27 for terminals and two alcoves for quantum computer and assembler matrix.",
  "Platz: &e51 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, ein Kabel außen am Haus genügt.": "Space: &e51 wide, 28 deep, 17 high&r. The ME network runs unseen in the walls, one cable on the outside of the house is enough.",
- "&bDucken und mit leerer Hand an eine Wand klicken&r öffnet dein ME-Lager, überall im Haus. Nur nicht auf ein Auge, das streichelst du damit.": "&bSneak and click a wall with an empty hand&r to open your ME storage anywhere in the house. Just not an eye, that only pets the house."
+ "&bDucken und mit leerer Hand an eine Wand klicken&r öffnet dein ME-Lager, überall im Haus. Nur nicht auf ein Auge, das streichelst du damit.": "&bSneak and click a wall with an empty hand&r to open your ME storage anywhere in the house. Just not an eye, that only pets the house.",
+ "Schließ Strom an: Setz einen &bFlux-Punkt&r (keinen Flux-Stecker) außen an irgendeine Wand und wähl darin dein Netz. Ein Kabel geht auch.": "Connect power: put a &bflux point&r (not a flux plug) on the outside of any wall and choose your network in it. A cable works too."
 }
