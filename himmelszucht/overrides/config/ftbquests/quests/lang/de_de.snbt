@@ -292,7 +292,7 @@
 	]
 	"quest.04754ED655CC16F9.title": "Mehr Platz im Wasser"
 	"quest.047551FED07625E1.quest_desc": [
-		"64 lebender Netherit bauen rechts einen Flügel für dein AE2 an: 270 Fächer für Maschinen, 27 für Terminals und zwei Nischen für Quantencomputer und Montagematrix."
+		"64 lebender Netherit bringen den AE2-Raum auf volle Größe: 297 Fächer und zwei große Nischen für Quantencomputer und Montagematrix. Fehlt er noch, baut das Haus ihn jetzt mit an."
 		"Platz: &e51 breit, 28 tief, 17 hoch&r. Das ME-Netz läuft unsichtbar in den Wänden, ein Kabel außen am Haus genügt."
 	]
 	"quest.047551FED07625E1.title": "Rechenzentrum"
@@ -784,7 +784,7 @@
 	]
 	"quest.11F36718DA637857.title": "Gravieren"
 	"quest.1209CB609769B397.quest_desc": [
-		"Schalte im Knochenmark &bChitinplatten&r ein. Es macht zwei Stück aus einem Knochenmehl, Galle und Wasserstoff."
+		"Klick im Menü unter &bRäume&r auf das Knochenmark und schalte &bChitinplatten&r ein. Es macht zwei Stück aus einem Knochenmehl, Galle und Wasserstoff."
 	]
 	"quest.1209CB609769B397.title": "Harte Schale"
 	"quest.126344B9A7D76427.quest_desc": [
@@ -1073,6 +1073,7 @@
 	"quest.1A76B0AD90769CCD.quest_desc": [
 		"Bau den &bGrundstein des lebenden Werks&r. Daraus wächst ein Haus, durch das du laufen kannst."
 		"Es braucht eine freie, ebene Fläche: &e18 Blöcke breit, 14 tief und 7 hoch&r. Für die spätere Villa sind es 27 mal 19 und 17 in der Höhe."
+		"Willst du später auch den Raum für AE2, lass rechts und hinten mehr frei: Ganz ausgebaut sind es &e51 mal 28&r."
 		""
 		"&6Wird erst grün nach:&r „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 	]
@@ -1302,6 +1303,12 @@
 		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Funkeln im Dunkeln“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.222B547B4B5E4D27.title": "Klein genug für die Tür"
+	"quest.22CDCC4FD0316139.quest_desc": [
+		"Freiwillig: Klick im Menü unter &bHaus&r auf &bAE2-Raum anbauen&r. Für 16 lebendes Eisen wächst rechts ein Raum mit 63 Fächern. Platz mit dem Haus: &e33 breit, 18 tief&r."
+		"Stell Laufwerke, Schnittstellen und andere AE2-Maschinen in die Fächer. Ein ME-Kabel außen am Haus verbindet sie alle, in den Wänden läuft das Netz unsichtbar."
+		"Der Raum wächst mit dem Haus nach &erechts und hinten&r, deine Maschinen bleiben stehen. Leg Kabel und Controller darum vorn oder links an."
+	]
+	"quest.22CDCC4FD0316139.title": "Ein Zimmer für AE2"
 	"quest.22F138603F631A51.quest_desc": [
 		"Bretter, Glas und Erde, mehr braucht ein Ameisenstaat nicht. Strom schon gar nicht."
 		"Stell das Nest hin und setz das Ameisenglas daneben, darüber und darunter, alles mit der gleichen Seite nach vorne."
@@ -1397,7 +1404,8 @@
 	]
 	"quest.25B147A0CC3A0735.title": "Nichts zu tun"
 	"quest.25BB14C309BB1CC1.quest_desc": [
-		"Bau eine &bLeber&r und schalte im Menü &bLebendes Eisen&r ein. Sie mischt es aus einem Eisenbarren und 50 mB Galle."
+		"Bau eine &bLeber&r, häng sie in einen freien Raum und klick sie im Menü unter &bRäume&r an. Schalte dort &bLebendes Eisen&r ein."
+		"Sie mischt es aus einem Eisenbarren und 50 mB Galle."
 		"Die ersten 64 Eisenbarren behält das Haus als Vorrat, leg also genug nach."
 	]
 	"quest.25BB14C309BB1CC1.title": "Es zuckt"
@@ -1695,7 +1703,7 @@
 	]
 	"quest.2E4B86475DAB4F17.title": "Wasser gegen Wärme"
 	"quest.2E505973657F9C87.quest_desc": [
-		"Vier lebendes Eisen bringen ein Organ auf Stufe 2. Es arbeitet dann viermal so schnell. Wähl es im Menü aus und verbessere es dort."
+		"Vier lebendes Eisen bringen ein Organ auf Stufe 2. Es arbeitet dann viermal so schnell. Klick es im Menü unter &bRäume&r an und dann auf &bOrgan verbessern&r."
 	]
 	"quest.2E505973657F9C87.title": "Gut entwickelt"
 	"quest.2E56D14325964CBD.quest_desc": [
@@ -2403,7 +2411,8 @@
 	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
 	"quest.43FB586D4C558649.quest_desc": [
 		"Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich."
-		"Ohne Schleichen öffnet derselbe Klick das Menü mit den Grundrissen."
+		"Ohne Schleichen öffnet derselbe Klick das Menü mit vier Reitern: &bRäume&r, &bRezepte&r, &bLager&r und &bHaus&r."
+		"Steht am Reiter eine rote Zahl, fehlt dem Haus etwas. Unter Räume steht rechts, was es ist. Unter Rezepte suchst du ein Ding und siehst jeden Schritt dorthin."
 	]
 	"quest.43FB586D4C558649.title": "Schau mir in die Augen"
 	"quest.44B22EC22E09AB07.quest_desc": [
@@ -2610,7 +2619,7 @@
 	]
 	"quest.4B5EE76E8E4F7343.title": "Woher kommt das Erz?"
 	"quest.4B6AC277126B976F.quest_desc": [
-		"Mit 32 lebendem Eisen wächst im Menü ein zweites Stockwerk samt Treppenhaus. Platz: &e22 breit, 14 tief, 12 hoch&r."
+		"Klick im Menü unter &bHaus&r auf &bWachsen lassen&r. Für 32 lebendes Eisen kommt ein zweites Stockwerk samt Treppenhaus. Platz: &e22 breit, 14 tief, 12 hoch&r."
 		"Ist etwas im Weg, nennt dir das Menü die Stelle. Deine Möbel in den Räumen bleiben stehen."
 	]
 	"quest.4B6AC277126B976F.title": "Ein Stock mehr"
@@ -3165,7 +3174,7 @@
 	"quest.5C35A52CC8C60A5D.title": "Ein Zimmer zum Lesen"
 	"quest.5C7B65F762825AE7.quest_desc": [
 		"Das Haus frisst, was im ME-Lager zu viel ist, und wird davon für immer besser. Anfangs ist das aus."
-		"Stell im Menü unter &bÜberfluss&r ein, wie viel von jeder Sorte bleiben muss. Bei 10.000 reichen 11.000 Stück einer Sorte für die erste Stufe."
+		"Stell im Menü unter &bHaus&r beim Überfluss ein, wie viel von jeder Sorte bleiben muss. Bei 10.000 reichen 11.000 Stück einer Sorte für die erste Stufe."
 		"&cWas darüber liegt, ist weg.&r Werkzeug, Verzaubertes und Rucksäcke rührt es nie an."
 	]
 	"quest.5C7B65F762825AE7.title": "Nie mehr satt"
@@ -3197,7 +3206,7 @@
 	]
 	"quest.5CDD2E4B5C342195.title": "Meisterwetter"
 	"quest.5D0D837933017921.quest_desc": [
-		"Öffne das Menü mit einem Rechtsklick auf ein Auge und klick auf eines der Bilder unter &bStil des Hauses&r: Modern, Holz, Kristall oder Kirschblüte."
+		"Öffne das Menü mit einem Rechtsklick auf ein Auge und geh auf den Reiter &bHaus&r. Klick dort auf eines der vier Bilder: Modern, Holz, Kristall oder Kirschblüte."
 		"Umziehen darf sich das Haus, so oft du willst. Das Dach vom Holzhaus ist sieben Blöcke höher."
 	]
 	"quest.5D0D837933017921.title": "Tapetenwechsel"
@@ -3613,7 +3622,7 @@
 	]
 	"quest.6AF2C1CBAB9040A1.title": "Tapetenwechsel"
 	"quest.6B07824E4C37AF57.quest_desc": [
-		"Klick im Menü auf einen Raum ohne Organ und mach daraus ein Schlafzimmer, eine Küche, eine Bibliothek oder etwas anderes. Das kostet nichts."
+		"Klick im Menü unter &bRäume&r auf einen Raum ohne Organ und mach daraus ein Schlafzimmer, eine Küche, eine Bibliothek oder etwas anderes. Das kostet nichts."
 		"Klickst du dieselbe Art noch einmal an, drehen sich die Möbel. Setzen kannst du dich auch."
 	]
 	"quest.6B07824E4C37AF57.title": "Trautes Heim"
@@ -3923,7 +3932,7 @@
 	]
 	"quest.74EEFCD162413B21.title": "Tränen ohne Tränen"
 	"quest.74F31CBC7DC3E797.quest_desc": [
-		"Schalte in der Leber neben der Glutdrüse &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl."
+		"Klick im Menü unter &bRäume&r auf die Leber neben der Glutdrüse und schalte &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl."
 	]
 	"quest.74F31CBC7DC3E797.title": "Stahl aus der Leber"
 	"quest.7544682522882245.quest_desc": [

@@ -558,6 +558,44 @@
 			}
 		}
 		{
+			id: "22CDCC4FD0316139"
+			shape: "circle"
+			size: 1.0d
+			x: 12.0d
+			y: -2.0d
+			tasks: [
+				{
+					advancement: "lebendeswerk:wing"
+					criterion: ""
+					id: "1B6493645A3EB287"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "0517FFAACDB8F195"
+					item: {
+						count: 1
+						id: "ae2:fluix_glass_cable"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "151699D0E585FCBB"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"4B6AC277126B976F"
+			]
+			icon: {
+				id: "ae2:drive"
+			}
+			optional: true
+		}
+		{
 			id: "3FCD7C7B9A5C42C7"
 			shape: "square"
 			size: 1.25d

@@ -292,7 +292,7 @@
 	]
 	"quest.04754ED655CC16F9.title": "More Room in the Water"
 	"quest.047551FED07625E1.quest_desc": [
-		"64 living netherite add a wing for your AE2 on the right: 270 slots for machines, 27 for terminals and two alcoves for quantum computer and assembler matrix."
+		"64 living netherite bring the AE2 room to full size: 297 slots and two large niches for quantum computer and assembler matrix. If you skipped it so far, the house adds it now."
 		"Space: &e51 wide, 28 deep, 17 high&r. The ME network runs unseen in the walls, one cable on the outside of the house is enough."
 	]
 	"quest.047551FED07625E1.title": "Data center"
@@ -784,7 +784,7 @@
 	]
 	"quest.11F36718DA637857.title": "Inscribing"
 	"quest.1209CB609769B397.quest_desc": [
-		"Switch on &bchitin plates&r in the bone marrow. It makes two from one bone meal, bile and hydrogen."
+		"In the menu under &bRooms&r, click the bone marrow and switch on &bchitin plates&r. It makes two from one bone meal, bile and hydrogen."
 	]
 	"quest.1209CB609769B397.title": "Hard shell"
 	"quest.126344B9A7D76427.quest_desc": [
@@ -1073,6 +1073,7 @@
 	"quest.1A76B0AD90769CCD.quest_desc": [
 		"Craft the &bcornerstone of the living works&r. It grows into a house you can walk through."
 		"It needs a clear, level spot: &e18 blocks wide, 14 deep and 7 high&r. The later villa takes 27 by 19, and 17 in height."
+		"If you want the AE2 room later, leave more space to the right and behind: fully grown it takes &e51 by 28&r."
 		""
 		"&6Only turns green after:&r “The First Power” (Chapter 2: Power and Storage)."
 	]
@@ -1302,6 +1303,12 @@
 		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.222B547B4B5E4D27.title": "Small Enough for the Door"
+	"quest.22CDCC4FD0316139.quest_desc": [
+		"Optional: in the menu under &bHouse&r, click &bAdd the AE2 room&r. For 16 living iron, a room with 63 slots grows on the right. Space including the house: &e33 wide, 18 deep&r."
+		"Put drives, interfaces and other AE2 machines into the slots. One ME cable on the outside of the house connects them all, the network runs unseen in the walls."
+		"The room grows with the house to the &eright and the back&r, your machines stay in place. So put cables and controller at the front or on the left."
+	]
+	"quest.22CDCC4FD0316139.title": "A Room for AE2"
 	"quest.22F138603F631A51.quest_desc": [
 		"Planks, glass and dirt, an ant colony needs nothing more. Certainly no power."
 		"Place the nest and put Ant Glass next to it, above and below, all with the same side facing forward."
@@ -1397,7 +1404,8 @@
 	]
 	"quest.25B147A0CC3A0735.title": "Nothing to Do"
 	"quest.25BB14C309BB1CC1.quest_desc": [
-		"Craft a &bliver&r and switch on &bliving iron&r in the menu. It mixes it from one iron ingot and 50 mB of bile."
+		"Craft a &bliver&r, put it in a free room and click it in the menu under &bRooms&r. Switch on &bliving iron&r there."
+		"It mixes it from one iron ingot and 50 mB of bile."
 		"The house keeps the first 64 iron ingots as a reserve, so feed it plenty."
 	]
 	"quest.25BB14C309BB1CC1.title": "It twitches"
@@ -1695,7 +1703,7 @@
 	]
 	"quest.2E4B86475DAB4F17.title": "Water Against Heat"
 	"quest.2E505973657F9C87.quest_desc": [
-		"Four living iron bring an organ to level 2. It then works four times as fast. Select it in the menu and upgrade it there."
+		"Four living iron bring an organ to level 2. It then works four times as fast. Click it in the menu under &bRooms&r, then click &bImprove organ&r."
 	]
 	"quest.2E505973657F9C87.title": "Well developed"
 	"quest.2E56D14325964CBD.quest_desc": [
@@ -2403,7 +2411,8 @@
 	"quest.43A42D86BB23A88D.title": "Core Tier 3: Ember"
 	"quest.43FB586D4C558649.quest_desc": [
 		"The windows are eyes. &bSneak and right-click&r one of them and the house is happy."
-		"Without sneaking, the same click opens the menu with the floor plans."
+		"Without sneaking, the same click opens the menu with four tabs: &bRooms&r, &bRecipes&r, &bStorage&r and &bHouse&r."
+		"A red number on the tab means the house is missing something. Under Rooms, the right side says what. Under Recipes, search for anything and see every step to it."
 	]
 	"quest.43FB586D4C558649.title": "Look me in the eyes"
 	"quest.44B22EC22E09AB07.quest_desc": [
@@ -2610,7 +2619,7 @@
 	]
 	"quest.4B5EE76E8E4F7343.title": "Where Does the Ore Come From?"
 	"quest.4B6AC277126B976F.quest_desc": [
-		"With 32 living iron, the menu grows a second floor with a stairwell. Space: &e22 wide, 14 deep, 12 high&r."
+		"In the menu under &bHouse&r, click &bLet it grow&r. For 32 living iron you get a second floor with a stairwell. Space: &e22 wide, 14 deep, 12 high&r."
 		"If something is in the way, the menu names the spot. Your furniture in the rooms stays put."
 	]
 	"quest.4B6AC277126B976F.title": "One more floor"
@@ -3165,7 +3174,7 @@
 	"quest.5C35A52CC8C60A5D.title": "A Room for Reading"
 	"quest.5C7B65F762825AE7.quest_desc": [
 		"The house eats the surplus in your ME storage and gets better forever. This is off at first."
-		"In the menu under &bsurplus&r, set how much of each kind must stay. At 10,000, having 11,000 of one kind is enough for the first level."
+		"In the menu under &bHouse&r, set at surplus how much of each kind must stay. At 10,000, having 11,000 of one kind is enough for the first level."
 		"&cAnything above that is gone.&r It never touches tools, enchanted items or backpacks."
 	]
 	"quest.5C7B65F762825AE7.title": "Never full"
@@ -3197,7 +3206,7 @@
 	]
 	"quest.5CDD2E4B5C342195.title": "Master Weather"
 	"quest.5D0D837933017921.quest_desc": [
-		"Open the menu by right-clicking an eye and click one of the pictures under &bhouse style&r: modern, wood, crystal or cherry blossom."
+		"Open the menu by right-clicking an eye and go to the &bHouse&r tab. Click one of the four pictures there: modern, wood, crystal or cherry blossom."
 		"The house may change as often as you like. The roof of the wooden house is seven blocks higher."
 	]
 	"quest.5D0D837933017921.title": "Change of scenery"
@@ -3613,7 +3622,7 @@
 	]
 	"quest.6AF2C1CBAB9040A1.title": "Change of scenery"
 	"quest.6B07824E4C37AF57.quest_desc": [
-		"In the menu, click a room without an organ and turn it into a bedroom, a kitchen, a library or something else. It costs nothing."
+		"In the menu under &bRooms&r, click a room without an organ and turn it into a bedroom, a kitchen, a library or something else. It costs nothing."
 		"Click the same kind again and the furniture turns. You can sit down, too."
 	]
 	"quest.6B07824E4C37AF57.title": "Home sweet home"
@@ -3923,7 +3932,7 @@
 	]
 	"quest.74EEFCD162413B21.title": "Tears Without Tears"
 	"quest.74F31CBC7DC3E797.quest_desc": [
-		"Switch on &bsteel&r in the liver next to the ember gland. One iron ingot and one coal make one steel ingot."
+		"In the menu under &bRooms&r, click the liver next to the ember gland and switch on &bsteel&r. One iron ingot and one coal make one steel ingot."
 	]
 	"quest.74F31CBC7DC3E797.title": "Steel from the liver"
 	"quest.7544682522882245.quest_desc": [
