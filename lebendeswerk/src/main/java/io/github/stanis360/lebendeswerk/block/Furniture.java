@@ -43,7 +43,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /** Alle Möbel der Wohnräume. {@code FACING} zeigt zur Vorderseite. Auf manche kann man sich setzen, an der Werkbank kann man werken. */
-public final class Furniture extends HorizontalDirectionalBlock {
+public final class Furniture extends HorizontalDirectionalBlock implements Socket.Holder {
     public enum Kind implements StringRepresentable {
         NIGHTSTAND, WARDROBE, LAMP, PLANT, FRIDGE, STOVE, COUNTER, SINK, CHAIR, TABLE, LOW_TABLE, SOFA_LEFT, SOFA_RIGHT, SHELF, FIREPLACE, DESK, TOILET, BASIN, TUB, WORKBENCH, SAW, CRATE,
         PLANTER, TREE, RACK;

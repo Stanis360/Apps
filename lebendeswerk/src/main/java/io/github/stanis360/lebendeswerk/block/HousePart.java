@@ -128,7 +128,7 @@ public final class HousePart {
         }
     }
 
-    public static final class Wall extends Block {
+    public static final class Wall extends Block implements Socket.Holder {
         public static final MapCodec<Wall> CODEC = simpleCodec(Wall::new);
         public static final EnumProperty<Paint> LOOK = EnumProperty.create("look", Paint.class);
 
@@ -176,7 +176,7 @@ public final class HousePart {
         }
     }
 
-    public static final class Glass extends Block {
+    public static final class Glass extends Block implements Socket.Holder {
         public static final MapCodec<Glass> CODEC = simpleCodec(Glass::new);
         public static final BooleanProperty SMOKED = BooleanProperty.create("smoked");
 
@@ -226,7 +226,7 @@ public final class HousePart {
         }
     }
 
-    public static final class Step extends StairBlock {
+    public static final class Step extends StairBlock implements Socket.Holder {
         public static final BooleanProperty ROOF = BooleanProperty.create("roof");
 
         public Step(Properties properties) {
@@ -257,7 +257,7 @@ public final class HousePart {
     }
 
     /** Der Platz in der Mitte eines Raums, zwei mal zwei mal zwei. Unsichtbar, denn Sockel und Organ zeichnet das Haus selbst. */
-    public static final class Room extends Block {
+    public static final class Room extends Block implements Socket.Holder {
         public static final MapCodec<Room> CODEC = simpleCodec(Room::new);
         public static final BooleanProperty FILLED = BooleanProperty.create("filled");
         private static final VoxelShape PLINTH = Block.box(0, 0, 0, 16, 3.5, 16);

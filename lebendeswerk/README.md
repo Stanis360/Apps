@@ -254,7 +254,7 @@ Jede Stufe gibst du für eines davon aus und kannst sie jederzeit kostenlos umle
 
 ## Rohre, Kabel, AE2
 
-Jede Wand nimmt Items, Flüssigkeiten und Strom an. Herausziehen lassen sich nur Dinge, die das Werk selbst gemacht hat, und nur, was es nicht mehr braucht. Es nimmt nur an, womit ein Organ etwas anfangen kann, es kann sich also nicht mit falschen Sachen vollstopfen.
+Jede Wand nimmt Items, Flüssigkeiten und Strom an. Das gilt auch für einen **Flux Point** aus Flux Networks: an eine beliebige Außenwand setzen und mit deinem Netz verbinden. Dort, wo ein Klick sonst ein Menü öffnet, duck dich beim Setzen. Herausziehen lassen sich nur Dinge, die das Werk selbst gemacht hat, und nur, was es nicht mehr braucht. Es nimmt nur an, womit ein Organ etwas anfangen kann, es kann sich also nicht mit falschen Sachen vollstopfen.
 
 ## Fortschritte
 

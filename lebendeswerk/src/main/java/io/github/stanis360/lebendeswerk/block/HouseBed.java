@@ -80,7 +80,7 @@ public final class HouseBed extends BedBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return null;
+        return new Socket(pos, state);
     }
 
     @Override

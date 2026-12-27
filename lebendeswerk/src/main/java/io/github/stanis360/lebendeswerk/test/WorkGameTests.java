@@ -58,6 +58,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -1158,5 +1159,29 @@ public final class WorkGameTests {
             equal(helper, 0, (int) nest.metabolism.orders.pending(), "Offen");
             equal(helper, 12, ordered(helper, nest, dust), "Eisenstaub");
         }));
+    }
+
+    /** Flux Networks schließt nur an Blöcke mit Block Entity an, und es sieht nur einmal nach, vielleicht bevor der Grundstein geladen ist. */
+    @GameTest(template = "lot", timeoutTicks = 200)
+    public static void everyPartIsASocket(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        helper.runAfterDelay(4, () -> {
+            var level = helper.getLevel();
+            List<BlockPos> parts = nest.body().plan().pieces.keySet().stream().map(nest.body()::at).filter(pos -> HousePart.is(level.getBlockState(pos))).toList();
+            helper.assertTrue(parts.size() > 100, "Nur " + parts.size() + " Teile");
+            nest.metabolism.energy = 0;
+            for (BlockPos pos : parts) {
+                // So sehen Häuser aus älteren Fassungen nach dem Laden aus.
+                level.removeBlockEntity(pos);
+                helper.assertTrue(level.getBlockEntity(pos) != null, "Ohne Block Entity: " + level.getBlockState(pos));
+                IEnergyStorage power = level.getCapability(Capabilities.EnergyStorage.BLOCK, pos, Direction.UP);
+                helper.assertTrue(power != null && power.canReceive() && power.receiveEnergy(1, false) == 1, "Kein Strom: " + level.getBlockState(pos));
+            }
+            nest.setRemoved();
+            IEnergyStorage early = level.getCapability(Capabilities.EnergyStorage.BLOCK, parts.getFirst(), Direction.UP);
+            helper.assertTrue(early != null && early.canReceive() && early.receiveEnergy(1, false) == 0, "Vor dem Grundstein");
+            nest.clearRemoved();
+            helper.succeed();
+        });
     }
 }

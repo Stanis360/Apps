@@ -7,6 +7,7 @@ import io.github.stanis360.lebendeswerk.block.HousePart;
 import io.github.stanis360.lebendeswerk.block.NestBlock;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.block.Seat;
+import io.github.stanis360.lebendeswerk.block.Socket;
 import io.github.stanis360.lebendeswerk.item.GraftItem;
 import io.github.stanis360.lebendeswerk.item.NestItem;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
@@ -138,6 +139,8 @@ public final class Content {
 
     public static final Supplier<BlockEntityType<NestBlockEntity>> NEST_ENTITY = BLOCK_ENTITIES.register("nest",
             () -> BlockEntityType.Builder.of(NestBlockEntity::new, NEST.get()).build(null));
+    public static final Supplier<BlockEntityType<Socket>> SOCKET = BLOCK_ENTITIES.register("socket",
+            () -> BlockEntityType.Builder.of(Socket::new, WALL.get(), GLASS.get(), STEP.get(), ROOM.get(), FURNITURE.get(), BED.get()).build(null));
     public static final Supplier<MenuType<WorkMenu>> WORK_MENU = MENUS.register("work", () -> IMenuTypeExtension.create(WorkMenu::new));
     public static final Supplier<RecipeType<OrganRecipe>> ORGAN_RECIPE = RECIPES.register("organ", () -> RecipeType.simple(Lebendeswerk.id("organ")));
     public static final Supplier<RecipeSerializer<OrganRecipe>> ORGAN_SERIALIZER = SERIALIZERS.register("organ", OrganRecipe.Serializer::new);

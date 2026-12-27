@@ -2,6 +2,7 @@ package io.github.stanis360.lebendeswerk;
 
 import com.mojang.logging.LogUtils;
 import io.github.stanis360.lebendeswerk.block.Creatures;
+import io.github.stanis360.lebendeswerk.block.Socket;
 import io.github.stanis360.lebendeswerk.item.Living;
 import io.github.stanis360.lebendeswerk.item.SuitEvents;
 import io.github.stanis360.lebendeswerk.me.MeNerves;
@@ -64,7 +65,7 @@ public final class Lebendeswerk {
         }, house);
         event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, be, side) -> {
             var nest = Creatures.at(level, pos);
-            return nest == null ? null : nest.power();
+            return nest == null ? Socket.WAITING : nest.power();
         }, house);
     }
 
