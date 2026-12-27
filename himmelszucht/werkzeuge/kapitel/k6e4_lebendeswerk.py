@@ -22,8 +22,8 @@ def kapitel(Kapitel):
         """, "haus_organe", [("minecraft:chest", 4), 40], "haupt", "minecraft:chest")
     q("haus_streicheln", "Schau mir in die Augen", 4, -2, [("fort", "lebendeswerk:pet")], """
         Die Fenster sind Augen. &bSchleichen und Rechtsklick&r auf eines davon, und das Haus freut sich.
-        Ohne Schleichen öffnet derselbe Klick das Menü mit vier Reitern: &bRäume&r, &bRezepte&r, &bLager&r und &bHaus&r.
-        Steht am Reiter eine rote Zahl, fehlt dem Haus etwas. Unter Räume steht rechts, was es ist. Unter Rezepte suchst du ein Ding und siehst jeden Schritt dorthin.
+        Ohne Schleichen öffnet derselbe Klick das Menü mit dem &bEinkaufszettel&r. Links wählst du ein Ziel, rechts steht, was du bringen musst und welches Organ noch fehlt.
+        Der grüne Knopf startet: Das Haus nimmt aus deinem Inventar, was es braucht, und stellt alle Schalter selbst. Unten geht es zu &bRäume&r, &bLager&r und &bStil, AE2, Extras&r.
         """, "haus_organe", [("minecraft:cookie", 8), 20], symbol="minecraft:ender_eye")
     q("haus_barren", "Gut verdaut", 6, 0, [("fort", "lebendeswerk:digest"), ("fort", "lebendeswerk:ingot")], """
         Der Magen macht aus zwei Roherz drei Staub, die Glutdrüse schmilzt ihn zu Barren.
@@ -36,7 +36,7 @@ def kapitel(Kapitel):
         Beides nimmt das Haus vorn an: Pflanzen in die Kiste, Wasser per Eimer, Rohr oder als Quelle an der Hauswand.
         """, "haus_barren", [("minecraft:bone_meal", 16), 50], "haupt", "lebendeswerk:gall")
     q("haus_lebeisen", "Es zuckt", 10, 0, ["lebendeswerk:liver", ("fort", "lebendeswerk:living_iron")], """
-        Bau eine &bLeber&r, häng sie in einen freien Raum und klick sie im Menü unter &bRäume&r an. Schalte dort &bLebendes Eisen&r ein.
+        Bau eine &bLeber&r und nimm sie mit zum Haus. Wähl auf dem &bEinkaufszettel&r &bLebendes Eisen&r, setz die Leber mit &bEinsetzen&r an ihren Platz und drück den grünen Knopf.
         Sie mischt es aus einem Eisenbarren und 50 mB Galle.
         Die ersten 64 Eisenbarren behält das Haus als Vorrat, leg also genug nach.
         """, "haus_galle", [("minecraft:iron_ingot", 32), 60], "haupt", "lebendeswerk:living_iron")
@@ -59,11 +59,11 @@ def kapitel(Kapitel):
 
     # --- Wachsen ----------------------------------------------------------
     q("haus2", "Ein Stock mehr", 12, 0, [("fort", "lebendeswerk:stage_2")], """
-        Klick im Menü unter &bHaus&r auf &bWachsen lassen&r. Für 32 lebendes Eisen kommt ein zweites Stockwerk samt Treppenhaus. Platz: &e22 breit, 14 tief, 12 hoch&r.
+        Wähl auf dem &bEinkaufszettel&r die nächste Größe. Sind die 32 lebenden Eisen da, klick auf &bJetzt wachsen&r. Du bekommst ein zweites Stockwerk samt Treppenhaus. Platz: &e22 breit, 14 tief, 12 hoch&r.
         Ist etwas im Weg, nennt dir das Menü die Stelle. Deine Möbel in den Räumen bleiben stehen.
         """, "haus_lebeisen", [("minecraft:raw_iron", 64), 120], "haupt", "minecraft:oak_stairs")
     q("haus_ae2raum", "Ein Zimmer für AE2", 12, -2, [("fort", "lebendeswerk:wing")], """
-        Freiwillig: Klick im Menü unter &bHaus&r auf &bAE2-Raum anbauen&r. Für 16 lebendes Eisen wächst rechts ein Raum mit 63 Fächern. Platz mit dem Haus: &e33 breit, 18 tief&r.
+        Freiwillig: Wähl auf dem &bEinkaufszettel&r den AE2-Raum und klick auf &bAE2-Raum anbauen&r. Für 16 lebendes Eisen wächst rechts ein Raum mit 63 Fächern. Platz mit dem Haus: &e33 breit, 18 tief&r.
         Stell Laufwerke, Schnittstellen und andere AE2-Maschinen in die Fächer. Ein ME-Kabel außen am Haus verbindet sie alle, in den Wänden läuft das Netz unsichtbar.
         Der Raum wächst mit dem Haus nach &erechts und hinten&r, deine Maschinen bleiben stehen. Leg Kabel und Controller darum vorn oder links an.
         """, "haus2", [("ae2:fluix_glass_cable", 16), 100], symbol="ae2:drive")
@@ -71,7 +71,8 @@ def kapitel(Kapitel):
         &bLebender Stahl&r: Die Leber muss neben der Glutdrüse hängen. Je Barren braucht sie ein lebendes Eisen, zwei Kohle und zwei Redstone.
         """, "haus2", [("minecraft:coal_block", 8), 100], "haupt", "lebendeswerk:living_steel")
     q("haus_leberstahl", "Stahl aus der Leber", 14, 2, [("fort", "lebendeswerk:steel")], """
-        Klick im Menü unter &bRäume&r auf die Leber neben der Glutdrüse und schalte &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl.
+        Such auf dem &bEinkaufszettel&r nach &bStahl&r und stell ein, wie viel du willst. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl.
+        Soll die Leber immer Stahl machen, klick sie unter &bRäume&r an und schalte ihn dort ein.
         """, "haus_stahl", [("alltheores:steel_ingot", 8), 60], symbol="alltheores:steel_ingot")
     q("haus_organ3", "Kräftig gebaut", 14, -2, [("fort", "lebendeswerk:organ_3")], """
         Acht lebender Stahl bringen ein Organ von Stufe 2 auf Stufe 3. Das sind 16 Vorgänge in der Sekunde.
@@ -94,7 +95,7 @@ def kapitel(Kapitel):
     q("haus_nische", "Platz für den großen Controller", 20, -2, [("haken", "Großer Controller steht in der Nische")], """
         Ab der &bVilla&r hat der AE2-Raum zwei große Nischen, je 7 mal 7 mal 7 Blöcke, zum Beispiel für einen großen Controller. Platz mit dem Haus: &e51 breit, 28 tief&r.
         AE2 erlaubt nur &beinen zusammenhängenden Controller&r je Netz. Bau den alten also ab, bevor du den neuen in der Nische aufstellst.
-        Steht deine Villa mit AE2-Raum schon länger, klick im Menü unter &bHaus&r auf &bNeue Nischen anbauen&r. Das kostet nichts.
+        Steht deine Villa mit AE2-Raum schon länger, klick im Menü unter &bStil, AE2, Extras&r auf &bNeue Nischen anbauen&r. Das kostet nichts.
         """, ["haus4", "haus_ae2raum"], [("ae2:fluix_block", 4), 200], symbol="ae2:controller", ohne_linie=True)
 
     # --- Gase und Chemie --------------------------------------------------
@@ -117,7 +118,7 @@ def kapitel(Kapitel):
         Mit Chlor waschen die Nieren gründlicher. Zusammen mit der Säure sind das &bfünf Staub aus einem Roherz&r, mehr holt niemand heraus.
         """, ["haus_chlor", "haus_saeureerz"], [("minecraft:raw_iron_block", 16), 300], "ziel", "lebendeswerk:lung")
     q("haus_chitin", "Harte Schale", 16, 4, [("fort", "lebendeswerk:chitin")], """
-        Klick im Menü unter &bRäume&r auf das Knochenmark und schalte &bChitinplatten&r ein. Es macht zwei Stück aus einem Knochenmehl, Galle und Wasserstoff.
+        Wähl &bChitinplatten&r auf dem &bEinkaufszettel&r. Das Knochenmark macht zwei Stück aus einem Knochenmehl, Galle und Wasserstoff.
         """, "haus_lunge", [("minecraft:bone_block", 8), 100], symbol="lebendeswerk:chitin")
     q("haus_netherit", "Unverwüstlich", 22, 0, [("fort", "lebendeswerk:living_netherite")], """
         &bLebender Netherit&r: Häng eine Leber neben die Säuredrüse. Je Stück braucht sie einen lebenden Diamanten, einen Netheritbarren, vier Chitinplatten und 500 mB Säure.
@@ -133,7 +134,7 @@ def kapitel(Kapitel):
     # --- Der lebende Anzug ------------------------------------------------
     q("haus_arme", "Eine helfende Hand", 20, -4, ["lebendeswerk:arms"], """
         Die &bArme&r bauen dir einen Anzug und Module dafür. Du brauchst vier lebende Diamanten, vier Chitinplatten und einen Kolben. Häng sie in einen freien Raum.
-        Jeder Schalter in ihrem Menü ist ein Auftrag für &bein Stück&r, danach geht er von selbst aus. Fertiges landet in der Kiste an der Hintertür.
+        Was sie bauen sollen, wählst du auf dem &bEinkaufszettel&r unter &bLebender Anzug&r. Fertiges landet in der Kiste an der Hintertür.
         """, "haus_diamant", [("minecraft:piston", 2), 150], "haupt", "lebendeswerk:arms")
     q("anzug_brust", "Maßgeschneidert", 22, -4, [("fort", "lebendeswerk:living_chestplate")], """
         Gib bei den Armen die &bLebende Brustplatte&r in Auftrag: ein lebender Netherit, acht lebende Diamanten und 16 Chitinplatten.
@@ -156,7 +157,7 @@ def kapitel(Kapitel):
 
     # --- Wohnen -----------------------------------------------------------
     q("haus_stil", "Tapetenwechsel", 2, -2, [("fort", "lebendeswerk:style")], """
-        Öffne das Menü mit einem Rechtsklick auf ein Auge und geh auf den Reiter &bHaus&r. Klick dort auf eines der vier Bilder: Modern, Holz, Kristall oder Kirschblüte.
+        Öffne das Menü mit einem Rechtsklick auf ein Auge und geh unten auf &bStil, AE2, Extras&r. Klick dort auf eines der vier Bilder: Modern, Holz, Kristall oder Kirschblüte.
         Umziehen darf sich das Haus, so oft du willst. Das Dach vom Holzhaus ist sieben Blöcke höher.
         """, "haus_organe", [("minecraft:cherry_sapling", 2), 30], symbol="minecraft:cherry_leaves")
     q("haus_wohnen", "Trautes Heim", 6, -2, [("fort", "lebendeswerk:home")], """
@@ -172,7 +173,7 @@ def kapitel(Kapitel):
         """, ["haus_barren", "me_netz"], [("ae2:fluix_glass_cable", 16), 80], symbol="ae2:crafting_terminal", ohne_linie=True)
     q("haus_ueberfluss", "Nie mehr satt", 12, 6, [("fort", "lebendeswerk:feast")], """
         Das Haus frisst, was im ME-Lager zu viel ist, und wird davon für immer besser. Anfangs ist das aus.
-        Stell im Menü unter &bHaus&r beim Überfluss ein, wie viel von jeder Sorte bleiben muss. Bei 10.000 reichen 11.000 Stück einer Sorte für die erste Stufe.
+        Stell im Menü unter &bStil, AE2, Extras&r beim Überfluss ein, wie viel von jeder Sorte bleiben muss. Bei 10.000 reichen 11.000 Stück einer Sorte für die erste Stufe.
         &cWas darüber liegt, ist weg.&r Werkzeug, Verzaubertes und Rucksäcke rührt es nie an.
         """, "haus_me", [("minecraft:experience_bottle", 16), 200], symbol="minecraft:cake")
     q("haus6", "Rechenzentrum", 26, 0, [("fort", "lebendeswerk:stage_6")], """

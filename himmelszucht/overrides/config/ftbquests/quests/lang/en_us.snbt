@@ -434,7 +434,7 @@
 	"quest.08BB6A93C6CC5795.quest_desc": [
 		"From the &bvilla&r on, the AE2 room has two large niches of 7 by 7 by 7 blocks, for a big controller for example. Space including the house: &e51 wide, 28 deep&r."
 		"AE2 allows only &bone connected controller&r per network. So take the old one down before you build the new one in the niche."
-		"If your villa with its AE2 room has been standing for a while, click &bAdd the new niches&r in the menu under &bHouse&r. It is free."
+		"If your villa with its AE2 room has been standing for a while, click &bAdd the new niches&r in the menu under &bStyle, AE2, extras&r. It is free."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBig controller stands in the niche&r."
 	]
@@ -814,7 +814,7 @@
 	]
 	"quest.120642037C8143FD.title": "Barely There"
 	"quest.1209CB609769B397.quest_desc": [
-		"In the menu under &bRooms&r, click the bone marrow and switch on &bchitin plates&r. It makes two from one bone meal, bile and hydrogen."
+		"Choose &bchitin plates&r on the &bShopping list&r. The bone marrow makes two from one bone meal, bile and hydrogen."
 	]
 	"quest.1209CB609769B397.title": "Hard shell"
 	"quest.126344B9A7D76427.quest_desc": [
@@ -1344,7 +1344,7 @@
 	]
 	"quest.222B547B4B5E4D27.title": "Small Enough for the Door"
 	"quest.22CDCC4FD0316139.quest_desc": [
-		"Optional: in the menu under &bHouse&r, click &bAdd the AE2 room&r. For 16 living iron, a room with 63 slots grows on the right. Space including the house: &e33 wide, 18 deep&r."
+		"Optional: choose the AE2 room on the &bShopping list&r and click &bAdd the AE2 room&r. For 16 living iron, a room with 63 slots grows on the right. Space including the house: &e33 wide, 18 deep&r."
 		"Put drives, interfaces and other AE2 machines into the slots. One ME cable on the outside of the house connects them all, the network runs unseen in the walls."
 		"The room grows with the house to the &eright and the back&r, your machines stay in place. So put cables and controller at the front or on the left."
 	]
@@ -1449,7 +1449,7 @@
 	]
 	"quest.25B147A0CC3A0735.title": "Nothing to Do"
 	"quest.25BB14C309BB1CC1.quest_desc": [
-		"Craft a &bliver&r, put it in a free room and click it in the menu under &bRooms&r. Switch on &bliving iron&r there."
+		"Craft a &bliver&r and take it to the house. Choose &bLiving Iron&r on the &bShopping list&r, place the liver with &bPut it in&r and press the green button."
 		"It mixes it from one iron ingot and 50 mB of bile."
 		"The house keeps the first 64 iron ingots as a reserve, so feed it plenty."
 	]
@@ -2475,8 +2475,8 @@
 	"quest.43CB91ECCCF5EABD.title": "There Was Never a Pipe Here"
 	"quest.43FB586D4C558649.quest_desc": [
 		"The windows are eyes. &bSneak and right-click&r one of them and the house is happy."
-		"Without sneaking, the same click opens the menu with four tabs: &bRooms&r, &bRecipes&r, &bStorage&r and &bHouse&r."
-		"A red number on the tab means the house is missing something. Under Rooms, the right side says what. Under Recipes, search for anything and see every step to it."
+		"Without sneaking, the same click opens the menu with the &bShopping list&r. Pick a goal on the left, and the right side shows what to bring and which organ is still missing."
+		"The green button starts it: the house takes what it needs from your inventory and sets all switches by itself. At the bottom you get to &bRooms&r, &bStorage&r and &bStyle, AE2, extras&r."
 	]
 	"quest.43FB586D4C558649.title": "Look me in the eyes"
 	"quest.44B22EC22E09AB07.quest_desc": [
@@ -2691,7 +2691,7 @@
 	]
 	"quest.4B5EE76E8E4F7343.title": "Where Does the Ore Come From?"
 	"quest.4B6AC277126B976F.quest_desc": [
-		"In the menu under &bHouse&r, click &bLet it grow&r. For 32 living iron you get a second floor with a stairwell. Space: &e22 wide, 14 deep, 12 high&r."
+		"Choose the next size on the &bShopping list&r. Once the 32 living iron are there, click &bGrow now&r. You get a second floor with a stairwell. Space: &e22 wide, 14 deep, 12 high&r."
 		"If something is in the way, the menu names the spot. Your furniture in the rooms stays put."
 	]
 	"quest.4B6AC277126B976F.title": "One more floor"
@@ -3254,7 +3254,7 @@
 	"quest.5C35A52CC8C60A5D.title": "A Room for Reading"
 	"quest.5C7B65F762825AE7.quest_desc": [
 		"The house eats the surplus in your ME storage and gets better forever. This is off at first."
-		"In the menu under &bHouse&r, set at surplus how much of each kind must stay. At 10,000, having 11,000 of one kind is enough for the first level."
+		"In the menu under &bStyle, AE2, extras&r, set at surplus how much of each kind must stay. At 10,000, having 11,000 of one kind is enough for the first level."
 		"&cAnything above that is gone.&r It never touches tools, enchanted items or backpacks."
 	]
 	"quest.5C7B65F762825AE7.title": "Never full"
@@ -3286,7 +3286,7 @@
 	]
 	"quest.5CDD2E4B5C342195.title": "Master Weather"
 	"quest.5D0D837933017921.quest_desc": [
-		"Open the menu by right-clicking an eye and go to the &bHouse&r tab. Click one of the four pictures there: modern, wood, crystal or cherry blossom."
+		"Open the menu by right-clicking an eye and go to &bStyle, AE2, extras&r at the bottom. Click one of the four pictures there: modern, wood, crystal or cherry blossom."
 		"The house may change as often as you like. The roof of the wooden house is seven blocks higher."
 	]
 	"quest.5D0D837933017921.title": "Change of scenery"
@@ -4025,7 +4025,8 @@
 	]
 	"quest.74EEFCD162413B21.title": "Tears Without Tears"
 	"quest.74F31CBC7DC3E797.quest_desc": [
-		"In the menu under &bRooms&r, click the liver next to the ember gland and switch on &bsteel&r. One iron ingot and one coal make one steel ingot."
+		"Search for &bsteel&r on the &bShopping list&r and set how much you want. One iron ingot and one coal make one steel ingot."
+		"If the liver should always make steel, click it under &bRooms&r and switch it on there."
 	]
 	"quest.74F31CBC7DC3E797.title": "Steel from the liver"
 	"quest.7544682522882245.quest_desc": [
@@ -4306,7 +4307,7 @@
 	"quest.7DC52224F509575B.title": "Deep Mirror"
 	"quest.7DF6815806CE418D.quest_desc": [
 		"The &barms&r build you a suit and modules for it. You need four living diamonds, four chitin plates and a piston. Hang them in a free room."
-		"Each switch in their menu is an order for &bone piece&r and turns itself off afterwards. Finished pieces land in the chest by the back door."
+		"Choose what they should build on the &bShopping list&r under &bLiving Suit&r. Finished pieces land in the chest by the back door."
 	]
 	"quest.7DF6815806CE418D.title": "A helping hand"
 	"quest.7E2A9054939B07B1.quest_desc": [
