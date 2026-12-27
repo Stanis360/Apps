@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KGK",
+    "LDL",
+    "KGK"
+  ],
+  "key": {
+    "K": {
+      "item": "inselfang:core"
+    },
+    "G": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "L": {
+      "tag": "c:slime_balls"
+    },
+    "D": {
+      "item": "inselfang:drum_tier_2"
+    }
+  },
+  "result": {
+    "id": "inselfang:drum_tier_3",
+    "count": 1
+  }
+}

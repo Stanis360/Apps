@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KHK",
+    "EKE",
+    "KHK"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:hay_block"
+    },
+    "E": {
+      "tag": "c:gems/diamond"
+    },
+    "K": {
+      "item": "inselfang:core"
+    }
+  },
+  "result": {
+    "id": "inselfang:harvest",
+    "count": 1
+  }
+}

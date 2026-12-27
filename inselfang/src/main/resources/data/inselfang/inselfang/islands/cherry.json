@@ -1,0 +1,61 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:cherry_log"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:pink_petals"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:honeycomb"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:string"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:pink_dye"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:paper"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:honey_bottle"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:emerald"
+      ],
+      "weight": 0.5,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:ominous_bottle"
+      ],
+      "weight": 0.1,
+      "level": 5
+    }
+  ]
+}

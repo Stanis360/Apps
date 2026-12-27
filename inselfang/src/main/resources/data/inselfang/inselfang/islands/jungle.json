@@ -1,0 +1,67 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:jungle_log"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:bamboo"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:cocoa_beans"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:melon_slice"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:vine"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:slime_ball"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:mud"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:pumpkin"
+      ],
+      "weight": 1,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:torchflower_seeds"
+      ],
+      "weight": 0.1,
+      "level": 4
+    },
+    {
+      "items": [
+        "minecraft:pitcher_pod"
+      ],
+      "weight": 0.1,
+      "level": 4
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KWK",
+    "ADA",
+    "PWP"
+  ],
+  "key": {
+    "K": {
+      "item": "inselfang:core"
+    },
+    "W": {
+      "item": "inselfang:world_core"
+    },
+    "P": {
+      "tag": "c:gems/prismarine"
+    },
+    "A": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "D": {
+      "item": "inselfang:drum_tier_3"
+    }
+  },
+  "result": {
+    "id": "inselfang:drum_tier_4",
+    "count": 1
+  }
+}

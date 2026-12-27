@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "inselfang:hooks"
+    },
+    "title": {
+      "translate": "advancement.inselfang.merged"
+    },
+    "description": {
+      "translate": "advancement.inselfang.merged.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "inselfang:claimed"
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KCK",
+    "CBC",
+    "SCS"
+  ],
+  "key": {
+    "K": {
+      "item": "inselfang:core"
+    },
+    "S": {
+      "item": "inselfang:shard"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "B": {
+      "tag": "c:storage_blocks/iron"
+    }
+  },
+  "result": {
+    "id": "inselfang:drum_tier_2",
+    "count": 1
+  }
+}

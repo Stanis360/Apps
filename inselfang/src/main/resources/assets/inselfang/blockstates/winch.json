@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "inselfang:block/winch"
+    },
+    "facing=east": {
+      "model": "inselfang:block/winch",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "inselfang:block/winch",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "inselfang:block/winch",
+      "y": 270
+    }
+  }
+}

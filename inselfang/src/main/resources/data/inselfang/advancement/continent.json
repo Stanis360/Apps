@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "inselfang:core"
+    },
+    "title": {
+      "translate": "advancement.inselfang.continent"
+    },
+    "description": {
+      "translate": "advancement.inselfang.continent.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "inselfang:merged"
+}

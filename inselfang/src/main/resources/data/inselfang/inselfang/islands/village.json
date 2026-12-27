@@ -1,0 +1,80 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:bread"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:emerald"
+      ],
+      "weight": 0.8
+    },
+    {
+      "items": [
+        "minecraft:paper"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:book"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:bricks"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:stone_bricks"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:glass"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:iron_nugget"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:experience_bottle"
+      ],
+      "weight": 0.4,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:ender_pearl"
+      ],
+      "weight": 0.3,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:name_tag"
+      ],
+      "weight": 0.1,
+      "level": 4
+    },
+    {
+      "items": [
+        "minecraft:emerald_block"
+      ],
+      "weight": 0.03,
+      "level": 5
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WNW",
+    "WDW",
+    "WHW"
+  ],
+  "key": {
+    "W": {
+      "item": "inselfang:world_core"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    },
+    "H": {
+      "item": "minecraft:shulker_shell"
+    },
+    "D": {
+      "item": "inselfang:drum_tier_5"
+    }
+  },
+  "result": {
+    "id": "inselfang:drum_tier_6",
+    "count": 1
+  }
+}

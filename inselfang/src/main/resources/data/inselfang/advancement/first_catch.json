@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "inselfang:harpoon"
+    },
+    "title": {
+      "translate": "advancement.inselfang.first_catch"
+    },
+    "description": {
+      "translate": "advancement.inselfang.first_catch.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "inselfang:root"
+}

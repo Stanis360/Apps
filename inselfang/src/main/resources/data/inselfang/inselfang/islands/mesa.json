@@ -1,0 +1,72 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:terracotta"
+      ],
+      "weight": 7
+    },
+    {
+      "items": [
+        "minecraft:red_sand"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:raw_gold"
+      ],
+      "weight": 0.5
+    },
+    {
+      "items": [
+        "minecraft:raw_copper"
+      ],
+      "weight": 0.5
+    },
+    {
+      "items": [
+        "minecraft:coal"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:white_terracotta"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:orange_terracotta"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:red_sandstone"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:acacia_log"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:armadillo_scute"
+      ],
+      "weight": 0.3,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:gold_block"
+      ],
+      "weight": 0.01,
+      "level": 5
+    }
+  ]
+}

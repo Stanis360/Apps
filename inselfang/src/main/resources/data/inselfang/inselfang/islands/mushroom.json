@@ -1,0 +1,60 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:red_mushroom"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:brown_mushroom"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:mycelium"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:red_mushroom_block"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:brown_mushroom_block"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:mushroom_stem"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:leather"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:milk_bucket"
+      ],
+      "weight": 0.2,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:fermented_spider_eye"
+      ],
+      "weight": 0.6,
+      "level": 3
+    }
+  ]
+}

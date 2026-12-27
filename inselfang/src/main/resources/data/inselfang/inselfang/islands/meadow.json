@@ -1,0 +1,92 @@
+{
+  "yields": [
+    {
+      "items": [
+        "minecraft:oak_log"
+      ],
+      "weight": 6
+    },
+    {
+      "items": [
+        "minecraft:wheat"
+      ],
+      "weight": 5
+    },
+    {
+      "items": [
+        "minecraft:leather"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:white_wool"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:feather"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:beef"
+      ],
+      "weight": 3
+    },
+    {
+      "items": [
+        "minecraft:egg"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:apple"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:carrot"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:potato"
+      ],
+      "weight": 2
+    },
+    {
+      "items": [
+        "minecraft:honeycomb"
+      ],
+      "weight": 1.5,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:sugar_cane"
+      ],
+      "weight": 2,
+      "level": 2
+    },
+    {
+      "items": [
+        "minecraft:honey_block"
+      ],
+      "weight": 0.6,
+      "level": 3
+    },
+    {
+      "items": [
+        "minecraft:golden_apple"
+      ],
+      "weight": 0.1,
+      "level": 5
+    }
+  ]
+}
