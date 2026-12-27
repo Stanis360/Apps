@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PGP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "miniplanet:copper_plate"
+    },
+    "G": {
+      "tag": "c:storage_blocks/gold"
+    }
+  },
+  "result": {
+    "id": "miniplanet:gold_plate",
+    "count": 8
+  }
+}

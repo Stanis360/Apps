@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:moon_crystal"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.all_moons.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.all_moons.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "all": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:moon_ice"
+          },
+          {
+            "items": "miniplanet:moon_ember"
+          },
+          {
+            "items": "miniplanet:moon_moss"
+          },
+          {
+            "items": "miniplanet:moon_crystal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:moon"
+}

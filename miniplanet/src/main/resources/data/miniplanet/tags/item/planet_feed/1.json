@@ -1,0 +1,38 @@
+{
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#c:cobblestones",
+    "#c:gravels",
+    "#c:stones",
+    "#c:netherracks",
+    "#c:end_stones",
+    "minecraft:blackstone",
+    "minecraft:basalt",
+    "minecraft:tuff",
+    "minecraft:terracotta",
+    "minecraft:blue_terracotta",
+    "minecraft:purple_terracotta",
+    "minecraft:magenta_terracotta",
+    {
+      "id": "exdeorum:dust",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_netherrack",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_end_stone",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_deepslate",
+      "required": false
+    },
+    {
+      "id": "exdeorum:crushed_blackstone",
+      "required": false
+    }
+  ]
+}

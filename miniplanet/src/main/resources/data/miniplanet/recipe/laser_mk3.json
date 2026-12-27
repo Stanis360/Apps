@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DAD",
+    "ELE",
+    "DAD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "E": {
+      "item": "minecraft:glowstone"
+    },
+    "L": {
+      "item": "miniplanet:laser_mk2"
+    }
+  },
+  "result": {
+    "id": "miniplanet:laser_mk3",
+    "count": 1
+  }
+}

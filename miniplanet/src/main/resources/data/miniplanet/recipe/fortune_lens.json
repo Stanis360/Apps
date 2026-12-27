@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LEL",
+    "GDG",
+    "LEL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "E": {
+      "tag": "c:gems/emerald"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "result": {
+    "id": "miniplanet:fortune_lens",
+    "count": 1
+  }
+}

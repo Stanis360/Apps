@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:laser_mk1"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.laser.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.laser.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "laser_mk1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:laser_mk1"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:root"
+}

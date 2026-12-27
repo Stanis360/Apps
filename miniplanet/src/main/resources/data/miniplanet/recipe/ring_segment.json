@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TIT",
+    "IDI",
+    "TIT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:cobblestones/deepslate"
+    },
+    "I": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "result": {
+    "id": "miniplanet:ring_segment",
+    "count": 2
+  }
+}

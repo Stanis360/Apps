@@ -1,0 +1,88 @@
+{
+  "values": [
+    {
+      "id": "allthecompressed:cobblestone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:cobbled_deepslate_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dirt_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:gravel_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:sand_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:red_sand_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:netherrack_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:blackstone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:basalt_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:andesite_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:diorite_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:granite_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:deepslate_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:stone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:tuff_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:end_stone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:dust_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:crushed_netherrack_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:crushed_end_stone_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:crushed_deepslate_1x",
+      "required": false
+    },
+    {
+      "id": "allthecompressed:crushed_blackstone_1x",
+      "required": false
+    }
+  ]
+}

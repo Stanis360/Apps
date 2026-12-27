@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "NKN",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "miniplanet:star_remnant"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "N": {
+      "tag": "c:storage_blocks/netherite"
+    },
+    "K": {
+      "item": "miniplanet:core_tier_5"
+    }
+  },
+  "result": {
+    "id": "miniplanet:star_cradle",
+    "count": 1
+  }
+}
