@@ -616,7 +616,7 @@
 	"quest.0E17398EF7B7F477.title": "Weather with a Bang"
 	"quest.0E1E48CAA55F468F.quest_desc": [
 		"Hang the screen on the wall and click it with the other panels to make it grow."
-		"It shows all the machines from our own mods: green is running, yellow is running low, red has stopped."
+		"It shows every machine from our mods: green is running, blue is waiting for you, yellow will run low soon, red has stopped."
 	]
 	"quest.0E1E48CAA55F468F.title": "Everything in View"
 	"quest.0E9025CBC24CEFF7.quest_desc": [
@@ -2554,7 +2554,8 @@
 	]
 	"quest.47BBD6C9D31A77D1.title": "It's Getting Hot"
 	"quest.47D8A6E7419D32B5.quest_desc": [
-		"At least six panels together. The bigger the screen, the more machines fit on it."
+		"Join panels into a screen at least &efour wide and two high&r. It then shows &byour island from above&r, with every machine in its place. Eight by four looks best."
+		"Whatever needs you is bigger, glows and is listed on the right with the reason. Far-away machines and Flux networks are listed at the bottom right."
 	]
 	"quest.47D8A6E7419D32B5.title": "Cinema"
 	"quest.47EBC8662DB1BE93.quest_desc": [

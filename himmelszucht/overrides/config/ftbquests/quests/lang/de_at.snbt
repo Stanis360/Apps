@@ -616,7 +616,7 @@
 	"quest.0E17398EF7B7F477.title": "Wetter mit Knall"
 	"quest.0E1E48CAA55F468F.quest_desc": [
 		"Häng den Bildschirm an die Wand und klick mit den anderen Tafeln darauf, dann wächst er."
-		"Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Gelb wird bald knapp, Rot steht still."
+		"Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Blau wartet auf dich, Gelb wird bald knapp, Rot steht still."
 	]
 	"quest.0E1E48CAA55F468F.title": "Alles im Blick"
 	"quest.0E9025CBC24CEFF7.quest_desc": [
@@ -2554,7 +2554,8 @@
 	]
 	"quest.47BBD6C9D31A77D1.title": "Es wird heiß"
 	"quest.47D8A6E7419D32B5.quest_desc": [
-		"Mindestens sechs Tafeln zusammen. Je größer der Bildschirm, desto mehr Anlagen passen darauf."
+		"Häng Tafeln zu einem Bildschirm zusammen, der mindestens &evier breit und zwei hoch&r ist. Dann zeigt er deine &bInsel von oben&r, mit jeder Anlage an ihrem Platz. Am schönsten sind acht mal vier."
+		"Was dich braucht, ist größer, leuchtet und steht rechts mit dem Grund daneben. Weit entfernte Anlagen und Flux-Netze stehen unten rechts."
 	]
 	"quest.47D8A6E7419D32B5.title": "Kino"
 	"quest.47EBC8662DB1BE93.quest_desc": [

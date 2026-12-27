@@ -509,12 +509,10 @@
  "Ein Speicher im Netz fängt Pausen ab, zum Beispiel wenn das Wasser im Kessel ausgeht.": "A storage in the network covers breaks, for example when the kettle runs out of water.",
  "Alles im Blick": "Everything in View",
  "Häng den Bildschirm an die Wand und klick mit den anderen Tafeln darauf, dann wächst er.": "Hang the screen on the wall and click it with the other panels to make it grow.",
- "Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Gelb wird bald knapp, Rot steht still.": "It shows all the machines from our own mods: green is running, yellow is running low, red has stopped.",
  "Die Insel in der Hand": "The Island in Your Hand",
  "Dieselbe Übersicht für unterwegs. Bleibt etwas stehen, sagt dir das Tablet nach zehn Sekunden Bescheid.": "The same overview on the go. If something stops, the tablet tells you after ten seconds.",
  "Mit &bZeigen&r siehst du die Anlage sogar durch Wände.": "With &bShow&r you can even see the machine through walls.",
  "Kino": "Cinema",
- "Mindestens sechs Tafeln zusammen. Je größer der Bildschirm, desto mehr Anlagen passen darauf.": "At least six panels together. The bigger the screen, the more machines fit on it.",
  "Nichts zu tun": "Nothing to Do",
  "Fünf Anlagen laufen, und keine will etwas von dir. Lehn dich kurz zurück.": "Five machines are running and none of them wants anything from you. Lean back for a moment.",
  "Kleine graue Zellen": "Little Gray Cells",
@@ -2153,5 +2151,8 @@
  "Ein Zimmer für AE2": "A Room for AE2",
  "Freiwillig: Klick im Menü unter &bHaus&r auf &bAE2-Raum anbauen&r. Für 16 lebendes Eisen wächst rechts ein Raum mit 63 Fächern. Platz mit dem Haus: &e33 breit, 18 tief&r.": "Optional: in the menu under &bHouse&r, click &bAdd the AE2 room&r. For 16 living iron, a room with 63 slots grows on the right. Space including the house: &e33 wide, 18 deep&r.",
  "Stell Laufwerke, Schnittstellen und andere AE2-Maschinen in die Fächer. Ein ME-Kabel außen am Haus verbindet sie alle, in den Wänden läuft das Netz unsichtbar.": "Put drives, interfaces and other AE2 machines into the slots. One ME cable on the outside of the house connects them all, the network runs unseen in the walls.",
- "Der Raum wächst mit dem Haus nach &erechts und hinten&r, deine Maschinen bleiben stehen. Leg Kabel und Controller darum vorn oder links an.": "The room grows with the house to the &eright and the back&r, your machines stay in place. So put cables and controller at the front or on the left."
+ "Der Raum wächst mit dem Haus nach &erechts und hinten&r, deine Maschinen bleiben stehen. Leg Kabel und Controller darum vorn oder links an.": "The room grows with the house to the &eright and the back&r, your machines stay in place. So put cables and controller at the front or on the left.",
+ "Häng Tafeln zu einem Bildschirm zusammen, der mindestens &evier breit und zwei hoch&r ist. Dann zeigt er deine &bInsel von oben&r, mit jeder Anlage an ihrem Platz. Am schönsten sind acht mal vier.": "Join panels into a screen at least &efour wide and two high&r. It then shows &byour island from above&r, with every machine in its place. Eight by four looks best.",
+ "Was dich braucht, ist größer, leuchtet und steht rechts mit dem Grund daneben. Weit entfernte Anlagen und Flux-Netze stehen unten rechts.": "Whatever needs you is bigger, glows and is listed on the right with the reason. Far-away machines and Flux networks are listed at the bottom right.",
+ "Er zeigt alle Anlagen aus unseren Mods: Grün läuft, Blau wartet auf dich, Gelb wird bald knapp, Rot steht still.": "It shows every machine from our mods: green is running, blue is waiting for you, yellow will run low soon, red has stopped."
 }
