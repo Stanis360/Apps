@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:time_shard"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.first_harvest"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.first_harvest.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:root"
+}

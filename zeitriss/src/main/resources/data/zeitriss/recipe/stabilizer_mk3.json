@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "DMD",
+    "NBN"
+  ],
+  "key": {
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "M": {
+      "item": "zeitriss:stabilizer_mk2"
+    },
+    "N": {
+      "tag": "c:obsidians"
+    },
+    "B": {
+      "tag": "c:storage_blocks/gold"
+    }
+  },
+  "result": {
+    "id": "zeitriss:stabilizer_mk3",
+    "count": 1
+  }
+}

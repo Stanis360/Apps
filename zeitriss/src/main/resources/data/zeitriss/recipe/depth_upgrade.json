@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "SPS",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:gems/lapis"
+    },
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "P": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "id": "zeitriss:depth_upgrade",
+    "count": 1
+  }
+}

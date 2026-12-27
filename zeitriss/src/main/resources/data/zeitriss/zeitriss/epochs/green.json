@@ -1,0 +1,368 @@
+{
+  "order": 1,
+  "min_tier": 1,
+  "danger": 1.0,
+  "color": "#7ccb5a",
+  "relic": "zeitriss:relic_green",
+  "echoes": [
+    "minecraft:zombie",
+    "minecraft:skeleton",
+    "minecraft:spider"
+  ],
+  "entries": [
+    {
+      "blocks": [
+        "minecraft:stone"
+      ],
+      "weight": 8,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:dirt"
+      ],
+      "weight": 5,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:andesite"
+      ],
+      "weight": 2,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:diorite"
+      ],
+      "weight": 2,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:granite"
+      ],
+      "weight": 2,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate"
+      ],
+      "weight": 5,
+      "depth": 60,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:oak_log"
+      ],
+      "weight": 2,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:birch_log"
+      ],
+      "weight": 1,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:coal_ore"
+      ],
+      "weight": 10
+    },
+    {
+      "blocks": [
+        "minecraft:copper_ore"
+      ],
+      "weight": 10
+    },
+    {
+      "blocks": [
+        "minecraft:iron_ore"
+      ],
+      "weight": 8,
+      "depth": 10
+    },
+    {
+      "blocks": [
+        "#c:ores/tin"
+      ],
+      "weight": 7,
+      "depth": 15
+    },
+    {
+      "blocks": [
+        "#c:ores/zinc"
+      ],
+      "weight": 5,
+      "depth": 25
+    },
+    {
+      "items": [
+        "minecraft:sand"
+      ],
+      "weight": 5,
+      "count": 2
+    },
+    {
+      "items": [
+        "minecraft:gravel"
+      ],
+      "weight": 5,
+      "count": 2
+    },
+    {
+      "blocks": [
+        "minecraft:clay"
+      ],
+      "weight": 4
+    },
+    {
+      "blocks": [
+        "minecraft:moss_block"
+      ],
+      "weight": 2
+    },
+    {
+      "blocks": [
+        "minecraft:gold_ore"
+      ],
+      "weight": 4,
+      "depth": 50
+    },
+    {
+      "blocks": [
+        "minecraft:redstone_ore"
+      ],
+      "weight": 5,
+      "depth": 60
+    },
+    {
+      "blocks": [
+        "minecraft:lapis_ore"
+      ],
+      "weight": 2,
+      "depth": 70
+    },
+    {
+      "blocks": [
+        "minecraft:emerald_ore"
+      ],
+      "weight": 2,
+      "depth": 90,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:diamond_ore"
+      ],
+      "weight": 1.2,
+      "depth": 110,
+      "min_tier": 2
+    },
+    {
+      "items": [
+        "minecraft:oak_sapling"
+      ],
+      "weight": 0.5
+    },
+    {
+      "items": [
+        "minecraft:birch_sapling"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:spruce_sapling"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:jungle_sapling"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:acacia_sapling"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:dark_oak_sapling"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:cherry_sapling"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:mangrove_propagule"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:wheat_seeds"
+      ],
+      "weight": 0.6
+    },
+    {
+      "items": [
+        "minecraft:carrot"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:potato"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:beetroot_seeds"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:melon_seeds"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:pumpkin_seeds"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:sugar_cane"
+      ],
+      "weight": 0.4
+    },
+    {
+      "items": [
+        "minecraft:bamboo"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:sweet_berries"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:cactus"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:cocoa_beans"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:vine"
+      ],
+      "weight": 0.2
+    },
+    {
+      "items": [
+        "minecraft:brown_mushroom"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:red_mushroom"
+      ],
+      "weight": 0.3
+    },
+    {
+      "items": [
+        "minecraft:honeycomb"
+      ],
+      "weight": 0.3,
+      "depth": 40
+    },
+    {
+      "items": [
+        "minecraft:slime_ball"
+      ],
+      "weight": 0.8,
+      "depth": 40,
+      "count": 2
+    },
+    {
+      "items": [
+        "minecraft:torchflower_seeds"
+      ],
+      "weight": 0.1,
+      "depth": 80,
+      "min_tier": 2
+    },
+    {
+      "items": [
+        "minecraft:pitcher_pod"
+      ],
+      "weight": 0.1,
+      "depth": 80,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/inferium",
+        "mysticalagriculture:inferium_ore"
+      ],
+      "weight": 3,
+      "depth": 40,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/prosperity",
+        "mysticalagriculture:prosperity_ore"
+      ],
+      "weight": 3,
+      "depth": 40,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "forcecraft:power_ore"
+      ],
+      "weight": 3,
+      "depth": 60,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/arcane_crystal",
+        "forbidden_arcanus:arcane_crystal_ore"
+      ],
+      "weight": 2,
+      "depth": 80,
+      "min_tier": 3
+    }
+  ]
+}

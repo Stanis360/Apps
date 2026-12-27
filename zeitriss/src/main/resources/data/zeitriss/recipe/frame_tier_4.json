@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DAD",
+    "XFX",
+    "DOD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "X": {
+      "item": "zeitriss:relic_crystal"
+    },
+    "F": {
+      "item": "zeitriss:frame_tier_3"
+    },
+    "O": {
+      "tag": "c:ender_pearls"
+    }
+  },
+  "result": {
+    "id": "zeitriss:frame_tier_4",
+    "count": 1
+  }
+}

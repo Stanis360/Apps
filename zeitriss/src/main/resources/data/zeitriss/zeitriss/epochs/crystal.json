@@ -1,0 +1,166 @@
+{
+  "order": 5,
+  "min_tier": 3,
+  "danger": 3.2,
+  "color": "#c77dff",
+  "relic": "zeitriss:relic_crystal",
+  "echoes": [
+    "minecraft:endermite"
+  ],
+  "entries": [
+    {
+      "blocks": [
+        "minecraft:end_stone"
+      ],
+      "weight": 9,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:calcite"
+      ],
+      "weight": 4,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:obsidian"
+      ],
+      "weight": 2,
+      "depth": 30,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:purpur_block"
+      ],
+      "weight": 2,
+      "depth": 20,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:amethyst_block"
+      ],
+      "weight": 8
+    },
+    {
+      "blocks": [
+        "minecraft:diamond_ore"
+      ],
+      "weight": 5,
+      "depth": 20
+    },
+    {
+      "blocks": [
+        "minecraft:emerald_ore"
+      ],
+      "weight": 4,
+      "depth": 20
+    },
+    {
+      "blocks": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "weight": 5
+    },
+    {
+      "blocks": [
+        "#c:ores/platinum"
+      ],
+      "weight": 4,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/iridium"
+      ],
+      "weight": 3,
+      "depth": 50
+    },
+    {
+      "blocks": [
+        "#c:ores/dimensional_shard"
+      ],
+      "weight": 2.5,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/arcane_crystal",
+        "forbidden_arcanus:arcane_crystal_ore"
+      ],
+      "weight": 2,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "#c:ores/azure_silver",
+        "silentgear:azure_silver_ore"
+      ],
+      "weight": 2,
+      "depth": 40
+    },
+    {
+      "blocks": [
+        "ae2:quartz_block"
+      ],
+      "weight": 4
+    },
+    {
+      "blocks": [
+        "#c:ores/fluorite"
+      ],
+      "weight": 4
+    },
+    {
+      "items": [
+        "minecraft:ender_pearl"
+      ],
+      "weight": 3,
+      "depth": 10
+    },
+    {
+      "items": [
+        "minecraft:chorus_fruit"
+      ],
+      "weight": 1
+    },
+    {
+      "items": [
+        "minecraft:echo_shard"
+      ],
+      "weight": 0.4,
+      "depth": 80
+    },
+    {
+      "items": [
+        "minecraft:shulker_shell"
+      ],
+      "weight": 0.25,
+      "depth": 100
+    },
+    {
+      "items": [
+        "minecraft:dragon_breath"
+      ],
+      "weight": 0.4,
+      "depth": 90
+    },
+    {
+      "items": [
+        "minecraft:phantom_membrane"
+      ],
+      "weight": 0.3,
+      "depth": 40
+    },
+    {
+      "items": [
+        "minecraft:experience_bottle"
+      ],
+      "weight": 1,
+      "depth": 50,
+      "count": 4
+    }
+  ]
+}

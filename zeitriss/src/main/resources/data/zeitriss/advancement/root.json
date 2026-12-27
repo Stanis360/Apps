@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:anchor"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.root"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.root.text"
+    },
+    "frame": "task",
+    "background": "zeitriss:textures/block/rift_bricks.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

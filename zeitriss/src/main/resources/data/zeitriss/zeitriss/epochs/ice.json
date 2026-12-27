@@ -1,0 +1,212 @@
+{
+  "order": 2,
+  "min_tier": 1,
+  "danger": 1.2,
+  "color": "#7fd6ff",
+  "relic": "zeitriss:relic_ice",
+  "echoes": [
+    "minecraft:stray",
+    "minecraft:zombie"
+  ],
+  "entries": [
+    {
+      "blocks": [
+        "minecraft:stone"
+      ],
+      "weight": 6,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:deepslate"
+      ],
+      "weight": 5,
+      "depth": 50,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:tuff"
+      ],
+      "weight": 3,
+      "depth": 30,
+      "filler": true
+    },
+    {
+      "items": [
+        "minecraft:snowball"
+      ],
+      "weight": 3,
+      "count": 4,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:spruce_log"
+      ],
+      "weight": 1.5,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:calcite"
+      ],
+      "weight": 1.5,
+      "depth": 30,
+      "filler": true
+    },
+    {
+      "blocks": [
+        "minecraft:packed_ice"
+      ],
+      "weight": 5
+    },
+    {
+      "blocks": [
+        "minecraft:blue_ice"
+      ],
+      "weight": 1.5,
+      "depth": 40
+    },
+    {
+      "blocks": [
+        "#c:ores/salt",
+        "#c:storage_blocks/salt"
+      ],
+      "weight": 3
+    },
+    {
+      "blocks": [
+        "minecraft:coal_ore"
+      ],
+      "weight": 3
+    },
+    {
+      "blocks": [
+        "minecraft:iron_ore"
+      ],
+      "weight": 6
+    },
+    {
+      "blocks": [
+        "#c:ores/lead"
+      ],
+      "weight": 7,
+      "depth": 10
+    },
+    {
+      "blocks": [
+        "#c:ores/silver"
+      ],
+      "weight": 7,
+      "depth": 20
+    },
+    {
+      "blocks": [
+        "#c:ores/nickel"
+      ],
+      "weight": 7,
+      "depth": 25
+    },
+    {
+      "blocks": [
+        "#c:ores/aluminum"
+      ],
+      "weight": 7
+    },
+    {
+      "blocks": [
+        "minecraft:lapis_ore"
+      ],
+      "weight": 6,
+      "depth": 30
+    },
+    {
+      "blocks": [
+        "minecraft:redstone_ore"
+      ],
+      "weight": 3,
+      "depth": 50
+    },
+    {
+      "blocks": [
+        "#c:ores/osmium"
+      ],
+      "weight": 6,
+      "depth": 30,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "minecraft:diamond_ore"
+      ],
+      "weight": 3.5,
+      "depth": 75,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/sapphire"
+      ],
+      "weight": 2,
+      "depth": 60,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/dimensional_shard"
+      ],
+      "weight": 1.5,
+      "depth": 90,
+      "min_tier": 3
+    },
+    {
+      "blocks": [
+        "#c:ores/bort",
+        "silentgear:bort_ore"
+      ],
+      "weight": 1.2,
+      "depth": 80,
+      "min_tier": 2
+    },
+    {
+      "blocks": [
+        "#c:ores/azure_silver",
+        "silentgear:azure_silver_ore"
+      ],
+      "weight": 1.5,
+      "depth": 90,
+      "min_tier": 3
+    },
+    {
+      "items": [
+        "minecraft:bone"
+      ],
+      "weight": 1,
+      "depth": 10,
+      "count": 2
+    },
+    {
+      "items": [
+        "minecraft:leather"
+      ],
+      "weight": 0.8,
+      "depth": 20
+    },
+    {
+      "items": [
+        "minecraft:white_wool"
+      ],
+      "weight": 0.6,
+      "depth": 20
+    },
+    {
+      "items": [
+        "minecraft:armadillo_scute"
+      ],
+      "weight": 0.1,
+      "depth": 80,
+      "min_tier": 2
+    }
+  ]
+}

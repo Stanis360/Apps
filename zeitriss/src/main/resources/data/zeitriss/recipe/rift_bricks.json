@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "BSB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:stones"
+    },
+    "S": {
+      "item": "zeitriss:time_shard"
+    }
+  },
+  "result": {
+    "id": "zeitriss:rift_bricks",
+    "count": 8
+  }
+}

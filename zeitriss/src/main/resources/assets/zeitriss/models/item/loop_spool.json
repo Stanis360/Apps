@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "zeitriss:item/loop_spool"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "zeitriss:recorded": 1
+      },
+      "model": "zeitriss:item/loop_spool_recorded"
+    }
+  ]
+}

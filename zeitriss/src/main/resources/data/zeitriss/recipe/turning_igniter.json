@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ISE",
+    "SOS",
+    "ASC"
+  ],
+  "key": {
+    "I": {
+      "item": "zeitriss:relic_ice"
+    },
+    "E": {
+      "item": "zeitriss:relic_ember"
+    },
+    "A": {
+      "item": "zeitriss:relic_sea"
+    },
+    "C": {
+      "item": "zeitriss:relic_crystal"
+    },
+    "O": {
+      "item": "zeitriss:relic_origin"
+    },
+    "S": {
+      "item": "zeitriss:time_shard"
+    }
+  },
+  "result": {
+    "id": "zeitriss:turning_igniter",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "zeitriss:relic_origin"
+    },
+    "title": {
+      "translate": "advancement.zeitriss.all_epochs"
+    },
+    "description": {
+      "translate": "advancement.zeitriss.all_epochs.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "zeitriss:frame"
+}

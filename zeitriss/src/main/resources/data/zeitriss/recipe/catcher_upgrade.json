@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ASA",
+    "SXS",
+    "ASA"
+  ],
+  "key": {
+    "A": {
+      "tag": "c:gems/amethyst"
+    },
+    "S": {
+      "item": "zeitriss:time_shard"
+    },
+    "X": {
+      "item": "zeitriss:relic_green"
+    }
+  },
+  "result": {
+    "id": "zeitriss:catcher_upgrade",
+    "count": 1
+  }
+}
