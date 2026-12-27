@@ -34,7 +34,7 @@ public final class Plan {
         }
     }
 
-    private record Key(int stage, Style style, Map<Integer, RoomKind.Use> rooms) {}
+    private record Key(int stage, Style style, Map<Integer, RoomKind.Use> rooms, boolean wing) {}
 
     public record Spot(int x, int y, int d) {}
 
@@ -44,11 +44,15 @@ public final class Plan {
     public static final Spot STONE = new Spot(7, 0, 0);
     /** Wo es aus dem Dach raucht. */
     public static final int CHIMNEY_X = 12;
-    /** Ab dieser Größe steht rechts am Haus der Flügel mit dem Rechenzentrum. Er teilt sich die Wand mit dem Haus. */
+    /** Ab dieser Größe gehört der AE2-Raum rechts am Haus immer dazu. Er teilt sich die Wand mit dem Haus. */
     public static final int WING = 6;
+    /** Ab dieser Größe lässt er sich anbauen. */
+    public static final int FIRST_WING = 2;
+    /** Wie weit er in jeder Größe nach rechts und nach hinten reicht. */
+    private static final int[] WING_RIGHTS = {0, 0, 26, 32, 32, 38, 44};
+    private static final int[] WING_BACKS = {0, 0, 14, 14, 24, 24, 24};
     public static final int WING_LEFT = 4 * 5;
     public static final int WING_RIGHT = WING_LEFT + 24;
-    public static final int WING_BACK = 24;
     /** Lichte Höhe im Flügel. Darüber liegen Decke und Dachgarten. */
     public static final int WING_HEIGHT = 8;
     /** Linke Kante der drei Doppelregale, jedes drei breit: Fächer, Rückgrat, Fächer. */
@@ -82,16 +86,20 @@ public final class Plan {
     /** Oberster Block des Kamins, 0 ohne Kamin. */
     public int chimney;
     public final int stage;
+    /** Ob der AE2-Raum steht, und seine rechte und hintere Wand. */
+    public final boolean wing;
+    public final int wingRight;
+    public final int wingBack;
     public final Style style;
     /** Wohnräume. Wo nichts steht, ist Platz für ein Organ. */
     public final Map<Integer, RoomKind.Use> rooms;
 
     public static Plan of(int stage) {
-        return of(stage, Style.MODERN, Map.of());
+        return of(stage, Style.MODERN, Map.of(), false);
     }
 
-    public static synchronized Plan of(int stage, Style style, Map<Integer, RoomKind.Use> rooms) {
-        Key key = new Key(stage, style, Map.copyOf(rooms));
+    public static synchronized Plan of(int stage, Style style, Map<Integer, RoomKind.Use> rooms, boolean wing) {
+        Key key = new Key(stage, style, Map.copyOf(rooms), stage >= WING || wing && stage >= FIRST_WING);
         Plan plan = PLANS.get(key);
         if (plan == null) {
             plan = new Plan(key);
@@ -104,6 +112,9 @@ public final class Plan {
         stage = key.stage;
         style = key.style;
         rooms = key.rooms;
+        wing = key.wing;
+        wingRight = wing ? WING_RIGHTS[stage] : 0;
+        wingBack = wing ? WING_BACKS[stage] : 0;
         back = (stage >= 3 ? 3 : 2) * PITCH;
         for (int c = 0; c < WorkMath.CHAMBERS; c++) {
             if (WorkMath.open(stage, c)) {
@@ -383,13 +394,13 @@ public final class Plan {
             box(-1, PITCH, d, -1, 2 * PITCH, d, Look.WHITE);
             box(right + 1, PITCH, d, right + 1, 2 * PITCH, d, Look.WHITE);
         }
+        if (wing) {
+            wing();
+        }
         if (stage < 4) {
             rim(0, 2 * PITCH, 0, right + 1, depth + 1, 0, right, 0, depth);
             top(2 * PITCH + 1, right, 0, depth, -2);
             return;
-        }
-        if (stage >= WING) {
-            wing();
         }
         if (stage >= 5) {
             rim(0, 3 * PITCH, -1, right + 1, back + 1, 0, right, 0, back);
@@ -505,68 +516,88 @@ public final class Plan {
     }
 
     /**
-     * Das Rechenzentrum rechts am Haus: drei Doppelregale und zwei Wandregale mit Fächern für einzelne Maschinen, Terminals an den Stirnseiten,
-     * hinten zwei Nischen für Quantencomputer und Montagematrix. Oben liegt ein Garten auf Höhe der Terrasse.
+     * Der AE2-Raum rechts am Haus. Voll ausgebaut sind es drei Doppelregale und zwei Wandregale mit Fächern für einzelne Maschinen, Terminals an den Stirnseiten und
+     * hinten zwei Nischen für Quantencomputer und Montagematrix. Ein kleineres Haus hat davon den linken vorderen Teil. Kein Fach zieht beim Wachsen um.
      */
     private void wing() {
         int left = WING_LEFT;
-        int right = WING_RIGHT;
+        int right = wingRight;
+        int deep = wingBack;
         int roof = 2 * PITCH;
-        box(left + 1, 0, 0, right, 0, WING_BACK, Look.STONE);
-        box(left, 0, back + 1, left, 0, WING_BACK, Look.STONE);
-        box(left + 1, 0, 1, right - 1, 0, WING_BACK - 1, Look.FLOOR);
-        clear(left + 1, 1, 1, right - 1, WING_HEIGHT, WING_BACK - 1);
+        // Neben einem niedrigen Haus steht der Raum höher und braucht seine linke Wand ganz.
+        boolean tall = stage >= 5;
+        boolean niches = deep > NICHE_FRONT;
+        int aisle = Math.min(NICHE_FRONT, deep);
+        if (stage < 3) {
+            passage();
+        }
+        box(left + 1, 0, 0, right, 0, deep, Look.STONE);
+        box(left, 0, stage < 3 ? 0 : back + 1, left, 0, deep, Look.STONE);
+        box(left + 1, 0, 1, right - 1, 0, deep - 1, Look.FLOOR);
+        clear(left + 1, 1, 1, right - 1, WING_HEIGHT, deep - 1);
         for (int x = left + 1; x <= right; x++) {
             boolean post = x == right || x == 25 || x == 30 || x == 34 || x == 39;
             box(x, 1, 0, x, WING_HEIGHT, 0, post ? Look.BLACK : Look.GLASS);
-            box(x, 1, WING_BACK, x, WING_HEIGHT, WING_BACK, Look.DARK);
+            box(x, 1, deep, x, WING_HEIGHT, deep, Look.DARK);
         }
-        for (int d = 1; d < WING_BACK; d++) {
+        for (int d = 1; d < deep; d++) {
             box(right, 1, d, right, WING_HEIGHT, d, Look.DARK);
-            if (d < NICHE_FRONT && d % 4 != 1) {
+            if (d < aisle && d % 4 != 1) {
                 box(right, 7, d, right, WING_HEIGHT, d, Look.SMOKED);
             }
         }
-        box(left, 1, 1, left, 4, back, Look.DARK);
-        box(left, 1, back + 1, left, WING_HEIGHT + 1, WING_BACK, Look.DARK);
+        if (tall) {
+            box(left, 1, 1, left, 4, back, Look.DARK);
+            box(left, 1, back + 1, left, WING_HEIGHT + 1, deep, Look.DARK);
+        } else {
+            box(left, 1, 0, left, WING_HEIGHT + 1, deep, Look.DARK);
+        }
         // Decke und Dachgarten
-        box(left + 1, WING_HEIGHT + 1, 0, right, WING_HEIGHT + 1, WING_BACK, Look.FLOOR);
+        box(left + 1, WING_HEIGHT + 1, 0, right, WING_HEIGHT + 1, deep, Look.FLOOR);
         box(left + 1, WING_HEIGHT + 1, 0, right, WING_HEIGHT + 1, 0, Look.WHITE);
-        box(left, roof, back + 1, right + 1, roof, WING_BACK + 1, Look.BLACK);
-        box(left - 1, roof, back + 1, left - 1, roof, WING_BACK + 1, Look.BLACK);
-        box(left + 1, roof, -1, right + 1, roof, back, Look.BLACK);
-        box(left + 2, roof, 1, right - 1, roof, WING_BACK - 1, Look.GREEN);
+        box(left + 1, roof, -1, right + 1, roof, deep + 1, Look.BLACK);
+        box(left - 1, roof, tall ? back + 1 : -1, left, roof, deep + 1, Look.BLACK);
+        box(left + 2, roof, 1, right - 1, roof, deep - 1, Look.GREEN);
         for (int x = left + 4; x < right; x += 6) {
-            for (int d = 3; d < WING_BACK; d += 6) {
+            for (int d = 3; d < deep; d += 6) {
                 put(x, roof, d, Look.LAMP);
             }
         }
-        box(left + 1, roof + 1, 0, right, roof + 1, 0, Look.GLASS);
-        box(right, roof + 1, 0, right, roof + 1, WING_BACK, Look.GLASS);
-        box(left, roof + 1, WING_BACK, right, roof + 1, WING_BACK, Look.GLASS);
-        box(left, roof + 1, back, left, roof + 1, WING_BACK, Look.GLASS);
-        clear(left, roof + 1, 1, left, roof + 3, back - 1);
+        if (tall) {
+            // Von der Terrasse geht es auf den Dachgarten.
+            box(left + 1, roof + 1, 0, right, roof + 1, 0, Look.GLASS);
+            box(right, roof + 1, 0, right, roof + 1, deep, Look.GLASS);
+            box(left, roof + 1, deep, right, roof + 1, deep, Look.GLASS);
+            box(left, roof + 1, back, left, roof + 1, deep, Look.GLASS);
+            clear(left, roof + 1, 1, left, roof + 3, back - 1);
+        }
         // Licht in den Gängen
         for (int x = left + 3; x < right; x += 6) {
-            for (int d = 2; d < NICHE_FRONT; d += 2) {
+            for (int d = 2; d < aisle; d += 2) {
                 put(x, 0, d, Look.LAMP);
             }
-            for (int d = 2; d < NICHE_FRONT; d += 3) {
+            for (int d = 2; d < aisle; d += 3) {
                 box(x - 1, WING_HEIGHT + 1, d, x + 1, WING_HEIGHT + 1, d, Look.LAMP);
             }
         }
-        // Doppelregale
+        // Doppelregale. Vom letzten steht beim kleinen Raum nur die linke Hälfte.
         for (int x : AISLE_RACKS) {
-            box(x, 1, 3, x + 2, 6, 12, Look.BLACK);
-            bay(x, 2, 3, x + 2, 4, 3);
+            if (x >= right) {
+                break;
+            }
+            boolean both = x + 2 < right;
+            box(x, 1, 3, both ? x + 2 : x, 6, 12, Look.BLACK);
+            bay(x, 2, 3, both ? x + 2 : x, 4, 3);
             for (int d = 5; d < 12; d += 4) {
                 bay(x, 1, d, x, 5, d + 2);
-                bay(x + 2, 1, d, x + 2, 5, d + 2);
-                box(x, 6, d + 1, x + 2, 6, d + 1, Look.LAMP);
+                if (both) {
+                    bay(x + 2, 1, d, x + 2, 5, d + 2);
+                }
+                box(x, 6, d + 1, both ? x + 2 : x, 6, d + 1, Look.LAMP);
             }
         }
         // Wandregale, links in der Mitte die Tür zum Haus
-        for (int x : new int[] {left + 1, right - 1}) {
+        for (int x : right == WING_RIGHT ? new int[] {left + 1, right - 1} : new int[] {left + 1}) {
             box(x, 1, 1, x, 6, 13, Look.BLACK);
             for (int d = 2; d < 13; d += 4) {
                 if (x == left + 1 && d == 6) {
@@ -577,23 +608,47 @@ public final class Plan {
                 put(x, 6, d + 1, Look.LAMP);
             }
         }
-        // Rückwand mit den Nischen
-        box(left + 1, 1, NICHE_FRONT, right - 1, WING_HEIGHT, WING_BACK - 1, Look.BLACK);
-        for (int x : NICHES) {
-            box(x, 0, NICHE_FRONT, x + NICHE - 1, 0, WING_BACK - 1, Look.STONE);
-            bay(x, 1, NICHE_FRONT, x + NICHE - 1, NICHE, WING_BACK - 1);
-            box(x + 3, 2, WING_BACK, x + 3, 6, WING_BACK, Look.LAMP);
-            box(x, 0, NICHE_FRONT - 1, x + NICHE - 1, 0, NICHE_FRONT - 1, Look.BLACK);
+        if (niches) {
+            // Rückwand mit den Nischen
+            box(left + 1, 1, NICHE_FRONT, right - 1, WING_HEIGHT, deep - 1, Look.BLACK);
+            for (int x : NICHES) {
+                if (x + NICHE > right) {
+                    break;
+                }
+                box(x, 0, NICHE_FRONT, x + NICHE - 1, 0, deep - 1, Look.STONE);
+                bay(x, 1, NICHE_FRONT, x + NICHE - 1, NICHE, deep - 1);
+                box(x + 3, 2, deep, x + 3, 6, deep, Look.LAMP);
+                box(x, 0, NICHE_FRONT - 1, x + NICHE - 1, 0, NICHE_FRONT - 1, Look.BLACK);
+            }
+            if (right > 34) {
+                bay(31, 1, NICHE_FRONT, 33, 5, NICHE_FRONT);
+                put(32, 6, NICHE_FRONT, Look.LAMP);
+            }
         }
-        bay(31, 1, NICHE_FRONT, 33, 5, NICHE_FRONT);
-        put(32, 6, NICHE_FRONT, Look.LAMP);
-        // Eigener Eingang von vorn
-        clear(31, 1, 0, 33, 3, 0);
-        box(31, 4, 0, 33, 4, 0, Look.BLACK);
-        clear(31, 1, -2, 33, 3, -1);
-        for (int x = 31; x <= 33; x++) {
-            step(x, 0, -1, Side.BACK, false);
+        if (right > 34) {
+            // Eigener Eingang von vorn
+            clear(31, 1, 0, 33, 3, 0);
+            box(31, 4, 0, 33, 4, 0, Look.BLACK);
+            clear(31, 1, -2, 33, 3, -1);
+            for (int x = 31; x <= 33; x++) {
+                step(x, 0, -1, Side.BACK, false);
+            }
         }
+    }
+
+    /** Beim zweistöckigen Haus fehlt der Anbau noch, dort führt ein verglaster Gang hinüber. Später steht an seiner Stelle ein Raum. */
+    private void passage() {
+        int x0 = 3 * PITCH + 1;
+        int x1 = WING_LEFT;
+        box(x0, 0, PITCH, x1, 0, 2 * PITCH, Look.FLOOR);
+        box(x0, PITCH, PITCH, x1, PITCH, 2 * PITCH, Look.BLACK);
+        for (int d : new int[] {PITCH, 2 * PITCH}) {
+            box(x0, 1, d, x1, PITCH - 1, d, Look.GLASS);
+        }
+        put(x0 + 1, 0, PITCH + 1, Look.LAMP);
+        put(x1 - 1, 0, 2 * PITCH - 1, Look.LAMP);
+        clear(x0, 1, PITCH + 1, x1 - 1, PITCH - 1, 2 * PITCH - 1);
+        clear(x0 - 1, 1, 6, x0 - 1, 3, 8);
     }
 
     private void bay(int x0, int y0, int d0, int x1, int y1, int d1) {

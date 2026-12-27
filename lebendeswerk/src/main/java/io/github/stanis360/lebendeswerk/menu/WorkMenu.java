@@ -18,18 +18,26 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class WorkMenu extends AbstractContainerMenu {
     public static final int WIDTH = 388;
     public static final int HEIGHT = 240;
-    /** Links unten im Grundriss des Erdgeschosses. Die anderen Stockwerke liegen rechts daneben. */
-    public static final int CHAMBER_X = 13;
-    public static final int CHAMBER_Y = 77;
-    public static final int PITCH = 20;
-    private static final int[] FLOOR_X = {0, 84, 168};
-    public static final int INVENTORY_X = 9;
-    public static final int INVENTORY_Y = 158;
+    /** Der Raum links unten. Alle Stockwerke liegen übereinander, zu sehen ist immer nur eines. */
+    public static final int CHAMBER_X = 12;
+    public static final int CHAMBER_Y = 117;
+    public static final int CHAMBER_W = 58;
+    public static final int CHAMBER_H = 35;
+    /** Wo in einem Raum das Fach mit dem Organ sitzt. */
+    public static final int SLOT_X = 20;
+    public static final int SLOT_Y = 4;
+    public static final int INVENTORY_X = 13;
+    public static final int INVENTORY_Y = 155;
+    public static final int ALL = -1;
+    public static final int NONE = -2;
 
     public final NestBlockEntity nest;
     /** Der Raum, mit dem das Menü aufgeht, oder -1. */
     public final int first;
     public WorkState state = WorkState.EMPTY;
+    /** Nur am Bildschirm: welches Stockwerk zu sehen ist und ob das Inventar da ist. Auf dem Server ist immer alles erreichbar. */
+    public int shownFloor = ALL;
+    public boolean shownInventory = true;
     private int age;
 
     public WorkMenu(int id, Inventory inventory, RegistryFriendlyByteBuf data) {
@@ -42,30 +50,38 @@ public final class WorkMenu extends AbstractContainerMenu {
         this.first = first;
         for (int i = 0; i < WorkMath.CHAMBERS; i++) {
             int chamber = i;
-            addSlot(new SlotItemHandler(nest.organs, i, slotX(i), CHAMBER_Y - WorkMath.row(i) * PITCH) {
+            addSlot(new SlotItemHandler(nest.organs, i, CHAMBER_X + WorkMath.column(i) * CHAMBER_W + SLOT_X, CHAMBER_Y - WorkMath.row(i) * CHAMBER_H + SLOT_Y) {
                 @Override
                 public boolean isActive() {
-                    return nest.hosts(chamber);
+                    return nest.hosts(chamber) && (shownFloor == ALL || shownFloor == WorkMath.floor(chamber));
                 }
 
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return isActive() && super.mayPlace(stack);
+                    return nest.hosts(chamber) && super.mayPlace(stack);
                 }
             });
         }
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
-                addSlot(new Slot(inventory, 9 + row * 9 + col, INVENTORY_X + col * 18, INVENTORY_Y + row * 18));
+                addSlot(new Pocket(inventory, 9 + row * 9 + col, INVENTORY_X + col * 18, INVENTORY_Y + row * 18));
             }
         }
         for (int col = 0; col < 9; col++) {
-            addSlot(new Slot(inventory, col, INVENTORY_X + col * 18, INVENTORY_Y + 57));
+            addSlot(new Pocket(inventory, col, INVENTORY_X + col * 18, INVENTORY_Y + 57));
         }
     }
 
-    private static int slotX(int chamber) {
-        return CHAMBER_X + FLOOR_X[WorkMath.floor(chamber)] + WorkMath.column(chamber) * PITCH;
+    /** Ein Fach vom Inventar. Manche Seiten zeigen es nicht. */
+    private final class Pocket extends Slot {
+        Pocket(Inventory inventory, int index, int x, int y) {
+            super(inventory, index, x, y);
+        }
+
+        @Override
+        public boolean isActive() {
+            return shownInventory;
+        }
     }
 
     @Override

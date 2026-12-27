@@ -21,6 +21,7 @@ import io.github.stanis360.lebendeswerk.menu.WorkMenu;
 import io.github.stanis360.lebendeswerk.net.GraftAction;
 import io.github.stanis360.lebendeswerk.net.WorkAction.Op;
 import io.github.stanis360.lebendeswerk.net.WorkAction;
+import io.github.stanis360.lebendeswerk.work.Guide;
 import io.github.stanis360.lebendeswerk.work.Metabolism.Status;
 import io.github.stanis360.lebendeswerk.work.Recipe;
 import io.github.stanis360.lebendeswerk.work.Way;
@@ -157,8 +158,10 @@ public final class WorkGameTests {
     public static void everySizeStandsAndLeavesNothingBehind(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         helper.getLevel().removeBlock(chest(nest), false);
-        for (int stage = 1; stage <= WorkMath.MAX_STAGE; stage++) {
-            nest.cheat(stage, 0);
+        for (int step = 1; step < 2 * WorkMath.MAX_STAGE; step++) {
+            // Erst das Haus allein, dann noch einmal von klein an mit dem AE2-Raum
+            int stage = step <= WorkMath.MAX_STAGE ? step : step - WorkMath.MAX_STAGE;
+            nest.cheat(stage, 0, step > WorkMath.MAX_STAGE);
             Body body = nest.body();
             body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), "Hier fehlt Wand: " + spot));
             body.plan().hollow.forEach(spot -> helper.assertTrue(state(helper, body.at(spot)).isAir(), "Hier ist nicht frei: " + spot));
@@ -266,8 +269,9 @@ public final class WorkGameTests {
     public static void everyRoomCanBeReachedOnFoot(GameTestHelper helper) {
         NestBlockEntity nest = nest(helper);
         helper.getLevel().removeBlock(chest(nest), false);
-        for (int stage = 1; stage <= WorkMath.MAX_STAGE; stage++) {
-            nest.cheat(stage, 0);
+        for (int step = 1; step < 2 * WorkMath.MAX_STAGE; step++) {
+            int stage = step <= WorkMath.MAX_STAGE ? step : step - WorkMath.MAX_STAGE;
+            nest.cheat(stage, 0, step > WorkMath.MAX_STAGE);
             Body body = nest.body();
             Set<BlockPos> seen = new HashSet<>();
             Deque<BlockPos> open = new ArrayDeque<>(List.of(body.at(8, 0, -2)));
@@ -293,15 +297,89 @@ public final class WorkGameTests {
                     helper.assertTrue(seen.contains(corner), "Größe " + stage + ": Raum " + c + " ist nicht erreichbar");
                 }
             }
-            if (stage >= Plan.WING) {
-                for (int x : new int[] {23, 29, 35, 41}) {
-                    helper.assertTrue(seen.contains(body.at(x, 1, 15)), "Gang bei " + x);
+            if (body.plan().wing) {
+                for (int x = 23; x < body.plan().wingRight; x += 6) {
+                    helper.assertTrue(seen.contains(body.at(x, 1, 13)), "Gang bei " + x + ", Größe " + stage);
                 }
+            }
+            if (stage >= Plan.WING) {
                 helper.assertTrue(seen.contains(body.at(32, 1, 0)) && seen.contains(body.at(42, 11, 22)), "Eingang vorn oder Dachgarten");
             }
             helper.assertTrue(seen.contains(body.at(8, 1, body.plan().back)), "Hintertür, Größe " + stage);
             helper.assertTrue(stage < 3 || seen.contains(body.at(18, stage >= 5 ? 11 : 6, 8)), "Terrasse, Größe " + stage);
         }
+        helper.succeed();
+    }
+
+    /** Der AE2-Raum fängt klein an. Was in einem Fach steht, bleibt beim Wachsen an seinem Platz und in einem Fach. */
+    @GameTest(template = "lot")
+    public static void theMachineRoomGrowsAroundTheMachines(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        helper.getLevel().removeBlock(chest(nest), false);
+        FakePlayer player = player(helper);
+        WorkMenu menu = new WorkMenu(1, player.getInventory(), nest, -1);
+        WorkAction add = new WorkAction(1, Op.WING, 0, "", ItemStack.EMPTY);
+        ItemStack price = NestBlockEntity.wingPrice();
+        player.getInventory().add(price.copy());
+        nest.act(player, menu, add);
+        helper.assertTrue(!nest.body().plan().wing && player.getInventory().countItem(price.getItem()) == price.getCount(), "Die Hütte hat keinen AE2-Raum");
+        nest.cheat(2, 0);
+        BlockPos stone = new Body(nest.getBlockPos(), Direction.SOUTH, Plan.of(2, Style.MODERN, java.util.Map.of(), true)).at(24, 3, 7);
+        helper.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());
+        nest.act(player, menu, add);
+        helper.assertTrue(!nest.body().plan().wing, "Der Stein steht im Weg");
+        helper.getLevel().removeBlock(stone, false);
+        nest.act(player, menu, add);
+        helper.assertTrue(nest.body().plan().wing, "Der AE2-Raum fehlt");
+        equal(helper, 0, player.getInventory().countItem(price.getItem()), "bezahlt");
+        Set<BlockPos> used = new HashSet<>();
+        for (int stage = 2; stage <= WorkMath.MAX_STAGE; stage++) {
+            Body body = nest.body();
+            for (List<Plan.Spot> bay : body.plan().bays) {
+                for (Plan.Spot spot : List.of(bay.getFirst(), bay.getLast())) {
+                    if (used.add(body.at(spot))) {
+                        helper.getLevel().setBlock(body.at(spot), Blocks.BARREL.defaultBlockState(), 2);
+                    }
+                }
+            }
+            if (stage < WorkMath.MAX_STAGE) {
+                Body next = new Body(nest.getBlockPos(), body.facing(), Plan.of(stage + 1, Style.MODERN, java.util.Map.of(), true));
+                helper.assertTrue(NestBlockEntity.blocked(helper.getLevel(), next, nest) == null, "Maschinen stehen im Weg, Größe " + stage);
+                nest.cheat(stage + 1, 0);
+            }
+            Set<BlockPos> slots = new HashSet<>();
+            nest.body().plan().bays.forEach(bay -> bay.forEach(spot -> slots.add(nest.body().at(spot))));
+            for (BlockPos pos : used) {
+                helper.assertTrue(state(helper, pos).is(Blocks.BARREL) && slots.contains(pos), "Die Maschine ist weg, Größe " + stage + ": " + nest.body().spot(pos));
+            }
+        }
+        used.forEach(pos -> helper.getLevel().removeBlock(pos, false));
+        helper.succeed();
+    }
+
+    /** Das Menü kennt zu einem Ding alle Schritte und weiß, was davon noch fehlt. */
+    @GameTest(template = "lot")
+    public static void theGuideKnowsTheWay(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        Ways ways = Ways.of(helper.getLevel());
+        Guide guide = new Guide(ways);
+        Guide.Goal diamond = Guide.Goal.of(Content.LIVING.get(2).toStack());
+        helper.assertTrue(guide.goals.contains(diamond) && diamond.equals(Guide.Goal.parse(diamond.key())), "Lebender Diamant fehlt in der Liste");
+        java.util.function.Supplier<Guide.Plan> plan = () -> guide.plan(diamond, nest.organs::getStackInSlot, nest.stage());
+        helper.assertTrue(plan.get().worst() == Guide.State.NO_ORGAN, "Ohne Organe fehlt alles");
+        put(nest, 0, 0, Organ.STOMACH, 1);
+        put(nest, 1, 0, Organ.GALL, 1);
+        put(nest, 0, 1, Organ.KIDNEY, 1);
+        put(nest, 1, 1, Organ.LIVER, 1);
+        Guide.Plan now = plan.get();
+        helper.assertTrue(now.worst().compareTo(Guide.State.OFF) <= 0, "Alle Räume sind da: " + now);
+        equal(helper, 1, (int) now.steps().stream().filter(s -> s.way().organ() == Organ.LIVER && s.way().makes().stream().anyMatch(m -> m.is(diamond.item()))).count(), "Schritte der Leber für den Diamanten");
+        for (Guide.Step step : now.steps()) {
+            if (step.state() == Guide.State.OFF) {
+                nest.act(player(helper), new WorkMenu(1, player(helper).getInventory(), nest, -1), new WorkAction(1, Op.TOGGLE, step.chamber(), step.way().program(), ItemStack.EMPTY));
+            }
+        }
+        helper.assertTrue(plan.get().worst() == Guide.State.ON, "Nach dem Einschalten: " + plan.get());
         helper.succeed();
     }
 
@@ -804,7 +882,7 @@ public final class WorkGameTests {
         NestBlockEntity nest = nest(helper);
         FakePlayer player = player(helper);
         Plan modern = nest.body().plan();
-        Plan wood = Plan.of(1, Style.WOOD, java.util.Map.of());
+        Plan wood = Plan.of(1, Style.WOOD, java.util.Map.of(), false);
         Plan.Spot ridge = wood.pieces.keySet().stream().filter(spot -> spot.y() > modern.max.y()).findFirst().orElseThrow();
         BlockPos stone = nest.body().at(ridge);
         helper.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());

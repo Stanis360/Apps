@@ -113,6 +113,9 @@ public final class NestBlockEntity extends BlockEntity {
     private Body placed;
     /** Für welche Größe zuletzt gebaut wurde, 0 nach dem Hinstellen. Danach gehört der Platz in den Räumen den Spielern. */
     private int built;
+    /** Ob der AE2-Raum angebaut ist und ob er schon in der Welt steht. */
+    private boolean wing;
+    private boolean builtWing;
     @Nullable
     private Ways ways;
     private long active;
@@ -150,7 +153,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     public Body body() {
         if (plan == null) {
-            plan = Plan.of(stage, style, rooms);
+            plan = Plan.of(stage, style, rooms, wing);
         }
         return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), plan);
     }
@@ -245,7 +248,7 @@ public final class NestBlockEntity extends BlockEntity {
     private void apply() {
         Body body = body();
         Plan plan = body.plan();
-        boolean fresh = !level.isClientSide && built != stage;
+        boolean fresh = !level.isClientSide && (built != stage || builtWing != wing);
         if (placed != null && !placed.equals(body)) {
             for (Plan.Spot spot : placed.plan().pieces.keySet()) {
                 if (!plan.pieces.containsKey(spot)) {
@@ -256,7 +259,7 @@ public final class NestBlockEntity extends BlockEntity {
         boolean moved = !body.equals(placed);
         placed = body;
         if (fresh) {
-            Plan before = built == 0 ? null : Plan.of(built, style, rooms);
+            Plan before = built == 0 ? null : Plan.of(built, style, rooms, builtWing);
             for (Plan.Spot spot : plan.hollow) {
                 BlockPos pos = body.at(spot);
                 if ((before == null || !before.hollow.contains(spot)) && !level.getBlockState(pos).isAir() && free(level, pos, this)) {
@@ -264,6 +267,7 @@ public final class NestBlockEntity extends BlockEntity {
                 }
             }
             built = stage;
+            builtWing = wing;
             setChanged();
         }
         plan.pieces.forEach((spot, piece) -> {
@@ -668,6 +672,7 @@ public final class NestBlockEntity extends BlockEntity {
                 }
             }
             case GROW -> grow(player);
+            case WING -> addWing(player);
             case JOBS -> {
                 jobs = jobs.next();
                 dirty = true;
@@ -749,7 +754,7 @@ public final class NestBlockEntity extends BlockEntity {
         if (next == style) {
             return;
         }
-        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, next, rooms));
+        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, next, rooms, wing));
         BlockPos wall = blocked(level, body, this);
         if (wall != null) {
             player.displayClientMessage(needsRoom(level, body, wall), true);
@@ -772,7 +777,7 @@ public final class NestBlockEntity extends BlockEntity {
         } else {
             changed.put(chamber, next);
         }
-        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, style, changed));
+        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, style, changed, wing));
         for (Map.Entry<Plan.Spot, Plan.Piece> entry : body.plan().pieces.entrySet()) {
             BlockPos pos = body.at(entry.getKey());
             if (entry.getValue().chamber() == chamber && !free(level, pos, this)) {
@@ -805,7 +810,7 @@ public final class NestBlockEntity extends BlockEntity {
         if (stage >= WorkMath.MAX_STAGE) {
             return;
         }
-        Body next = new Body(worldPosition, body().facing(), Plan.of(stage + 1, style, rooms));
+        Body next = new Body(worldPosition, body().facing(), Plan.of(stage + 1, style, rooms, wing));
         BlockPos wall = blocked(level, next, this);
         if (wall != null) {
             player.displayClientMessage(needsRoom(level, next, wall), true);
@@ -817,8 +822,30 @@ public final class NestBlockEntity extends BlockEntity {
         }
     }
 
+    /** Baut den AE2-Raum an. Von da an wächst er mit dem Haus mit. */
+    private void addWing(Player player) {
+        if (body().plan().wing || stage < Plan.FIRST_WING) {
+            return;
+        }
+        Body next = new Body(worldPosition, body().facing(), Plan.of(stage, style, rooms, true));
+        BlockPos wall = blocked(level, next, this);
+        if (wall != null) {
+            player.displayClientMessage(needsRoom(level, next, wall), true);
+        } else if (pay(player, wingPrice())) {
+            wing = true;
+            resize(stage);
+            level.playSound(null, player.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.BLOCKS, 0.7f, 1.3f);
+            award("wing");
+        }
+    }
+
+    public static ItemStack wingPrice() {
+        return new ItemStack(Content.LIVING.getFirst().get(), WorkMath.WING_COST);
+    }
+
     private void resize(int stage) {
         this.stage = stage;
+        wing |= stage >= Plan.WING;
         plan = null;
         dirty = true;
         apply();
@@ -827,6 +854,11 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     /** Nur für Tests und Bilder: setzt die Größe ohne Kosten. */
+    public void cheat(int stage, long energy, boolean wing) {
+        this.wing = wing;
+        cheat(stage, energy);
+    }
+
     public void cheat(int stage, long energy) {
         metabolism.energy = energy;
         resize(stage);
@@ -952,7 +984,7 @@ public final class NestBlockEntity extends BlockEntity {
             Metabolism.Cell cell = metabolism.cell(c);
             if (cell != null) {
                 Metabolism.Status status = cell.busy > 0 && cell.status == Metabolism.Status.IDLE ? Metabolism.Status.WORKING : cell.status;
-                reports.add(new WorkState.Report(c, status, Optional.ofNullable(status == Metabolism.Status.WORKING ? null : cell.missing)));
+                reports.add(new WorkState.Report(c, status, Optional.ofNullable(status == Metabolism.Status.WORKING ? null : cell.missing), cell.missingKey));
             }
         }
         // Kopie, weil das Paket erst später in einem anderen Faden verschickt wird.
@@ -1112,6 +1144,7 @@ public final class NestBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         shape(tag, registries);
         tag.putInt("built", built);
+        tag.putBoolean("built_wing", builtWing);
         tag.putLong("energy", metabolism.energy);
         CompoundTag juices = new CompoundTag();
         metabolism.juices.forEach(juices::putInt);
@@ -1133,6 +1166,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     private void shape(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("stage", stage);
+        tag.putBoolean("wing", wing);
         tag.putString("style", style.id());
         tag.putInt("jobs", jobs.ordinal());
         CompoundTag list = new CompoundTag();
@@ -1146,6 +1180,8 @@ public final class NestBlockEntity extends BlockEntity {
         super.loadAdditional(tag, registries);
         int oldStage = stage;
         stage = Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE);
+        boolean oldWing = wing;
+        wing = stage >= Plan.WING || tag.getBoolean("wing");
         Style oldStyle = style;
         style = Style.of(tag.getString("style"));
         jobs = tag.contains("jobs") ? Orders.Mode.values()[Math.clamp(tag.getInt("jobs"), 0, 2)] : Orders.Mode.MAIN;
@@ -1165,12 +1201,13 @@ public final class NestBlockEntity extends BlockEntity {
             active = tag.getLong("active");
             linked = tag.getBoolean("linked");
             goods = tag.contains("goods") ? Good.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), tag.get("goods")).resultOrPartial(Lebendeswerk.LOG::error).orElse(List.of()) : List.of();
-            if (level != null && placed != null && (stage != oldStage || style != oldStyle)) {
+            if (level != null && placed != null && (stage != oldStage || style != oldStyle || wing != oldWing)) {
                 grownAt = level.getGameTime();
             }
             return;
         }
         built = tag.getInt("built");
+        builtWing = built >= Plan.WING || tag.getBoolean("built_wing");
         metabolism.energy = tag.getLong("energy");
         metabolism.juices.clear();
         CompoundTag juices = tag.getCompound("juices");

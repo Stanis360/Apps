@@ -47,6 +47,8 @@ public final class Metabolism {
         public Status status = Status.IDLE;
         @Nullable
         public Component missing;
+        /** Dasselbe als {@link Guide.Goal#key}, damit das Menü zeigen kann, wie man es macht. */
+        public String missingKey = "";
 
         Cell(int chamber, Organ organ, int level, double pulse, double speed, Set<Organ> neighbours, List<Ways.Program> programs) {
             this.chamber = chamber;
@@ -328,6 +330,7 @@ public final class Metabolism {
     private boolean run(Cell cell) {
         cell.status = cell.programs.isEmpty() ? Status.OFF : Status.IDLE;
         cell.missing = null;
+        cell.missingKey = "";
         for (int i = 0; i < orders.list.size(); i++) {
             Orders.Order order = orders.list.get(i);
             if (order.recipe == null) {
@@ -383,6 +386,7 @@ public final class Metabolism {
             // Ab hier hat das Organ zu tun, auch wenn der Vorgang noch nicht fertig ist.
             cell.status = Status.WORKING;
             cell.missing = null;
+            cell.missingKey = "";
             int n = (int) Math.min(possible, cell.charge / way.work() + 1e-6);
             if (n > 0) {
                 finish(cell, way, n);
@@ -396,10 +400,11 @@ public final class Metabolism {
         return false;
     }
 
-    private void blocked(Cell cell, Status status, @Nullable Component missing) {
+    private void blocked(Cell cell, Status status, @Nullable Guide.Goal missing) {
         if (status.ordinal() > cell.status.ordinal()) {
             cell.status = status;
-            cell.missing = missing;
+            cell.missing = missing == null ? null : missing.name();
+            cell.missingKey = missing == null ? "" : missing.key();
         }
     }
 
@@ -407,6 +412,7 @@ public final class Metabolism {
     private boolean work(Cell cell, Way way, int possible, int times, Orders.Order order) {
         cell.status = Status.WORKING;
         cell.missing = null;
+        cell.missingKey = "";
         double work = way.work() * times;
         int n = (int) Math.min(possible, cell.charge / work + 1e-6);
         if (n == 0) {
@@ -430,7 +436,7 @@ public final class Metabolism {
             int here = (mine ? order.pot.getOrDefault(own, 0) : juice(drink.getKey())) / drink.getValue();
             if (here == 0) {
                 if (!mine) {
-                    blocked(cell, Status.MISSING, Juices.name(drink.getKey()));
+                    blocked(cell, Status.MISSING, Guide.Goal.of(drink.getKey()));
                 }
                 return 0;
             }
@@ -489,7 +495,7 @@ public final class Metabolism {
             if (here == 0) {
                 // Ein halbes erstes Stück ist kein Mangel, sondern nur ein Rest.
                 if (i > 0) {
-                    blocked(cell, Status.MISSING, need.ingredient().getItems()[0].getHoverName());
+                    blocked(cell, Status.MISSING, Guide.Goal.of(need.ingredient().getItems()[0]));
                 }
                 return 0;
             }
@@ -500,7 +506,7 @@ public final class Metabolism {
             int here = Math.max(0, juice(drink.getKey()) - spare) / drink.getValue();
             if (here == 0) {
                 if (!way.items().isEmpty() || !drink.getKey().equals(way.mainJuice())) {
-                    blocked(cell, Status.MISSING, Juices.name(drink.getKey()));
+                    blocked(cell, Status.MISSING, Guide.Goal.of(drink.getKey()));
                 }
                 return 0;
             }
@@ -509,7 +515,7 @@ public final class Metabolism {
         for (ItemStack made : way.makes()) {
             int space = stock.space(made, itemCap(), WorkMath.KINDS) / made.getCount();
             if (space == 0) {
-                blocked(cell, Status.FULL, made.getHoverName());
+                blocked(cell, Status.FULL, Guide.Goal.of(made));
                 return 0;
             }
             n = Math.min(n, space);
@@ -520,7 +526,7 @@ public final class Metabolism {
             most = Math.max(most, (juiceCap() - juice(made.getKey())) / made.getValue());
         }
         if (most == 0) {
-            blocked(cell, Status.FULL, Juices.name(way.juices().keySet().iterator().next()));
+            blocked(cell, Status.FULL, Guide.Goal.of(way.juices().keySet().iterator().next()));
             return 0;
         }
         n = Math.min(n, most);

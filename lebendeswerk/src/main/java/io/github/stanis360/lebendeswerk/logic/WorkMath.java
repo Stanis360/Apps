@@ -89,6 +89,9 @@ public final class WorkMath {
         return Math.pow(4, level - 1);
     }
 
+    /** So viel lebendes Eisen kostet der Anbau für AE2. */
+    public static final int WING_COST = 16;
+
     /** Material zum Wachsen auf die nächste Stufe. Welches, entscheidet dieselbe Stufe. */
     public static int growCost(int stage) {
         return GROW[stage - 1];

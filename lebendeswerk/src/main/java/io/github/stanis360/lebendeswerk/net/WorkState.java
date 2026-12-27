@@ -28,11 +28,11 @@ public record WorkState(int containerId, long energy, long energyCap, double usa
                 ByteBufCodecs.VAR_INT, Thing::spare, Thing::new);
     }
 
-    /** Wie es einem Organ geht. */
-    public record Report(int chamber, Status status, Optional<Component> missing) {
+    /** Wie es einem Organ geht. {@code key} nennt das Fehlende so, dass das Menü den Weg dorthin zeigen kann. */
+    public record Report(int chamber, Status status, Optional<Component> missing, String key) {
         static final StreamCodec<RegistryFriendlyByteBuf, Report> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Report::chamber,
                 ByteBufCodecs.idMapper(i -> Status.values()[Math.clamp(i, 0, Status.values().length - 1)], Status::ordinal), Report::status,
-                ByteBufCodecs.optional(ComponentSerialization.STREAM_CODEC), Report::missing, Report::new);
+                ByteBufCodecs.optional(ComponentSerialization.STREAM_CODEC), Report::missing, ByteBufCodecs.STRING_UTF8, Report::key, Report::new);
     }
 
     public static final Type<WorkState> TYPE = new Type<>(Lebendeswerk.id("state"));

@@ -110,8 +110,8 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
                     room(nest, body, c, pen);
                 }
             }
-            if (nest.stage() >= Plan.WING) {
-                wing(pen);
+            if (body.plan().wing) {
+                wing(body.plan(), pen);
             }
             body.plan().racks.forEach((spot, rack) -> rack(nest, body, spot, nest.good(rack), pen, camera));
         }
@@ -159,23 +159,36 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
         }
     }
 
-    /** Im Rechenzentrum laufen die Adern an den Pfosten der Regale hinauf, um die Nischen und unter der Decke zusammen. */
-    private static void wing(Pen pen) {
+    /** Im AE2-Raum laufen die Adern an den Pfosten der Regale hinauf, um die Nischen und unter der Decke zusammen. */
+    private static void wing(Plan plan, Pen pen) {
         double ceiling = Plan.WING_HEIGHT + 0.88;
+        boolean niches = plan.wingBack > Plan.NICHE_FRONT;
+        int deep = niches ? Plan.NICHE_FRONT : plan.wingBack;
         for (int x : Plan.AISLE_RACKS) {
+            if (x >= plan.wingRight) {
+                break;
+            }
+            boolean both = x + 2 < plan.wingRight;
             for (int d = 4; d <= 12; d += 4) {
                 pen.vein(x - 0.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
-                pen.vein(x + 3.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+                if (both) {
+                    pen.vein(x + 3.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+                }
             }
-            pen.vein(x + 1.5, ceiling, -Plan.NICHE_FRONT + 1, 0, 0, 1, Plan.NICHE_FRONT - 1, 0.2);
+            pen.vein(both ? x + 1.5 : x - 0.2, ceiling, 1 - deep, 0, 0, 1, deep - 1, 0.2);
         }
         for (int d = 1; d <= 13; d += 4) {
             pen.vein(Plan.WING_LEFT + 2.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
-            pen.vein(Plan.WING_RIGHT - 1.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+            if (plan.wingRight == Plan.WING_RIGHT) {
+                pen.vein(Plan.WING_RIGHT - 1.02, 1, 0.5 - d, 0, 1, 0, 5.9, 0.12);
+            }
         }
-        double front = 1.02 - Plan.NICHE_FRONT;
-        pen.vein(Plan.WING_LEFT + 1, ceiling, front + 0.1, 1, 0, 0, Plan.WING_RIGHT - Plan.WING_LEFT - 1, 0.24);
+        double front = 1.02 - deep;
+        pen.vein(Plan.WING_LEFT + 1, ceiling, front + 0.1, 1, 0, 0, plan.wingRight - Plan.WING_LEFT - 1, 0.24);
         for (int x : Plan.NICHES) {
+            if (!niches || x + Plan.NICHE > plan.wingRight) {
+                break;
+            }
             pen.vein(x - 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
             pen.vein(x + Plan.NICHE + 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
             pen.vein(x - 0.3, Plan.NICHE + 1.3, front, 1, 0, 0, Plan.NICHE + 0.6, 0.14);

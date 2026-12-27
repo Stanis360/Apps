@@ -19,7 +19,18 @@ Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen
 5. Stell eine **Kiste vorn an die Hauswand**, neben die Treppe zur Haustür, und leg Roherz hinein. Das Haus frisst sie leer. Du kannst Erz auch in die Haustür werfen oder im Menü füttern.
 6. Stell eine zweite Kiste **hinten an die Hauswand**, neben die Hintertür. Dort landen die fertigen Barren.
 
-Rechtsklick auf ein Auge öffnet das Menü mit den Grundrissen aller Stockwerke. Dort ziehst du Organe mit der Maus in einen anderen Raum und siehst, warum eines nicht arbeitet. Rechtsklick auf einen Sockel mit leerer Hand zeigt gleich dieses Organ. Schleichen und Rechtsklick auf ein Auge streichelt das Haus.
+Rechtsklick auf ein Auge öffnet das Menü. Rechtsklick auf einen Sockel mit leerer Hand zeigt gleich dieses Organ. Schleichen und Rechtsklick auf ein Auge streichelt das Haus.
+
+## Das Menü
+
+| Reiter | Was du dort machst |
+|---|---|
+| **Räume** (Rooms) | Organe einsetzen und umziehen, ein Stockwerk nach dem anderen. Zieh ein Organ auf den Namen eines anderen Stockwerks, um es dorthin zu bringen. Klick auf ein Organ zeigt, was es tut und was ihm fehlt, dort sind auch seine Schalter |
+| **Rezepte** (Recipes) | Such ein Ding oder einen Saft, zum Beispiel „Living Diamond“ oder „Pure Gold Pulp“. Du siehst jeden Schritt durch das Haus und kannst ausgeschaltete Schritte gleich einschalten. Klick auf eine Zutat zeigt, wie man sie macht, Klick auf einen Schritt führt zum Raum |
+| **Lager** (Storage) | Vorrat und Säfte. Klick holt einen Stapel, Umschalt-Klick alles, mit etwas in der Hand fütterst du |
+| **Haus** (House) | Wachsen, AE2-Raum, Stil, Aufträge aus AE2 und Überfluss |
+
+Ist kein Raum gewählt, steht bei den Räumen rechts, **was dem Haus gerade fehlt**, mit einem Knopf zum passenden Rezept. Die rote Zahl am Reiter sagt, wie viele Dinge fehlen. In den Rezepten heißt Grün: läuft. Gelb: nur ein Schalter ist aus. Rot: es fehlt ein Raum oder ein Nachbar.
 
 ## Die Organe
 
@@ -72,7 +83,7 @@ Lunge und Nieren trinken viel. Wird das Wasser knapp, stell mehr Wasserquellen v
 
 ## Wer neben wem sitzen will
 
-Nur Räume direkt daneben zählen: links, rechts, davor und dahinter, dazu der Raum darüber und der darunter. Das Menü umrandet die Nachbarn des gewählten Raums.
+Nur Räume direkt daneben zählen: links, rechts, davor und dahinter, dazu der Raum darüber und der darunter. Das Menü umrandet die Nachbarn des gewählten Raums: Grün tun sie sich gut, Gold braucht einer den anderen, Rot stören sie sich.
 
 | Organ | Wirkung auf die Nachbarn |
 |---|---|
@@ -139,7 +150,7 @@ Ein eigenes Werkzeug baut das Haus nicht.
 
 ## Stil und Wohnräume
 
-**Stil:** Öffne das Menü und klick auf eines der vier Bilder unter „Stil des Hauses“. Das ganze Haus zieht sich um, so oft du willst und kostenlos.
+**Stil:** Klick im Menü unter „Haus“ auf eines der vier Bilder. Das ganze Haus zieht sich um, so oft du willst und kostenlos.
 
 | Stil | Aussehen |
 |---|---|
@@ -170,11 +181,11 @@ In einem Wohnraum hängt kein Organ. War dort eins, bekommst du es zurück. Eige
 | Großes Haus | 18, zwei Stockwerke und Dachterrasse | 27 × 19 × 12 | 48 lebender Stahl |
 | Villa | 27, drei Stockwerke und Dachterrasse | 27 × 19 × 17 | 64 lebende Diamanten |
 | Residenz | 33, drei Stockwerke, Terrasse ganz oben | 27 × 19 × 17 | 32 lebender Netherit |
-| Residenz mit Rechenzentrum | 33 und der Flügel für AE2 | 51 × 28 × 17 | 64 lebender Netherit |
+| Residenz mit vollem AE2-Raum | 33 und beide Nischen | 51 × 28 × 17 | 64 lebender Netherit |
 
 Das gilt für die Stile Modern und Kristall. Das Dach vom Holzhaus ist 7 Blöcke höher, das vom Kirschblütenhaus 3 bis 4.
 
-Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau und das Rechenzentrum rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht. Auf den Terrassen schon, weil dort später Räume stehen: Räum sie vor der Residenz ab.
+Das Treppenhaus wächst von der Straße aus gesehen links an, der Anbau und der AE2-Raum rechts. Fehlt Platz, nennt das Menü die Stelle, die im Weg ist. Möbel, Kisten und Lampen in den Räumen stören beim Wachsen nicht. Auf den Terrassen schon, weil dort später Räume stehen: Räum sie vor der Residenz ab.
 
 | Stufe eines Organs | Vorgänge pro Sekunde | kostet |
 |---|---|---|
@@ -188,15 +199,22 @@ Ein Vorgang kostet 1000 FE, Magen und Leber brauchen für große Brocken mehr. O
 
 Wände, Glas und Treppen lassen sich nicht einzeln abbauen. Baust du den **Grundstein** in der Türschwelle ab, verschwindet das ganze Haus und alles steckt im Grundstein: Größe, Organe, Vorrat und Strom. So kannst du umziehen.
 
-## Das Rechenzentrum für AE2
+## Der AE2-Raum
 
-Die letzte Größe baut rechts einen Flügel an. Hinein geht es von vorn, durch die Tür in der Mitte der rechten Hauswand oder über die Terrasse auf den Dachgarten.
+Ab der zweiten Größe baust du ihn im Menü unter „Haus“ für **16 lebendes Eisen** rechts an. Du kannst das auch später machen, bei der letzten Größe gehört er von selbst dazu. Von da an wächst er mit dem Haus. **Was in einem Fach steht, bleibt dabei an seinem Platz** und hängt danach gleich wieder im Netz.
 
-| Platz | wofür |
-|---|---|
-| 18 Regalfelder mit je 15 Fächern, zusammen 270 | Laufwerke, Schnittstellen, Musteranbieter, Molekularassembler und jede andere Maschine, die ein Block groß ist |
-| 3 Stirnseiten mit je 9 Fächern | Terminals |
-| 2 Nischen mit 7 × 7 × 7 Blöcken | Quantencomputer (Advanced AE) und Montagematrix (Extended AE) in voller Größe |
+| Größe | Fächer | große Nischen | Platz mit dem Haus (breit × tief) |
+|---|---|---|---|
+| Haus | 63 | | 33 × 18 |
+| Großes Haus | 132 | | 39 × 19 |
+| Villa | 132 | 1 | 39 × 28 |
+| Residenz | 216 | 1 | 45 × 28 |
+| letzte Größe | 297 | 2 | 51 × 28 |
+
+Hinein geht es durch die Tür in der Mitte der rechten Hauswand, ab der Residenz auch von vorn und über die Terrasse auf den Dachgarten. Er wächst nach rechts und nach hinten. Leg Kabel, Controller und Flux Point darum lieber **vorn oder links** ans Haus, sonst stehen sie beim nächsten Wachsen im Weg.
+
+- **Fächer** sind für Laufwerke, Schnittstellen, Musteranbieter, Molekularassembler und jede andere Maschine, die ein Block groß ist. Je 15 bilden ein Regalfeld. An den Stirnseiten sind Fächer für Terminals.
+- **Nischen** haben 7 × 7 × 7 Blöcke für Quantencomputer (Advanced AE) und Montagematrix (Extended AE) in voller Größe.
 
 **Das ME-Netz läuft unsichtbar in den Wänden.** Leg ein ME-Kabel oder den Controller **außen an eine Wand des Hauses**. Mehr ist nicht nötig: Was in einem Fach oder einer Nische steht, hängt nach spätestens fünf Sekunden im Netz. Jedes Feld bekommt eine eigene Leitung zum Controller mit 32 Kanälen. Ohne Controller gilt wie immer die Grenze von 8 Geräten. Der Controller darf auch selbst in einem Fach stehen.
 
@@ -213,7 +231,7 @@ Das geht mit **jeder Größe**, auch mit der Hütte. Leg ein ME-Kabel **außen a
 - Aufträge kommen vor allem anderen dran. Alle passenden Organe arbeiten gleichzeitig daran.
 - Bei AE2 brauchst du wie immer einen Crafting-Speicher. Für große Mengen helfen Co-Prozessoren.
 
-Im Menü schaltest du unter dem Stil um, was das Haus annimmt:
+Im Menü unter „Haus“ schaltest du um, was das Haus annimmt:
 
 | Schalter | im ME-Netz bestellbar |
 |---|---|
@@ -227,7 +245,7 @@ Baust du Organe um, während ein Auftrag läuft, kann sich der Weg ändern. Blei
 
 ### Lagerraum und Terminal in jeder Wand
 
-Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Nur an den Augen streichelst du damit das Haus. Dasselbe macht der kleine Knopf im Menü. Was in der Werkbank liegt, bleibt dort.
+Jede Wand ist ein Terminal, sobald das Haus am ME-Netz hängt: **Ducken und mit leerer Hand klicken** öffnet das Lager mit Werkbank. Nur an den Augen streichelst du damit das Haus. Dasselbe macht der Knopf im Menü unter „Haus“. Was in der Werkbank liegt, bleibt dort.
 
 Der Wohnraum **Lager** hat bis zu 24 Regale. Sie zeigen, wovon am meisten da ist, und wie viel. Eine Sorte behält ihren Platz, solange sie dazugehört.
 
@@ -239,7 +257,7 @@ Ohne AE2 zeigen die Regale den Vorrat vom Haus.
 
 ### Überfluss
 
-Das Haus frisst, was im ME-Lager zu viel ist, und wird davon **für immer** besser. Ein Ende gibt es nicht. Von allein frisst es nichts. Im Menü unter „Überfluss“ stellst du ein, wie viel von jeder Sorte immer bleiben muss: 10 000 bis 100 Millionen. Nur was darüber liegt, verschwindet, alle zwei Sekunden ein Happen. Werkzeug, Verzaubertes, volle Rucksäcke und alles, was sich nicht stapeln lässt, rührt es nie an.
+Das Haus frisst, was im ME-Lager zu viel ist, und wird davon **für immer** besser. Ein Ende gibt es nicht. Von allein frisst es nichts. Im Menü unter „Haus“ stellst du ein, wie viel von jeder Sorte immer bleiben muss: 10 000 bis 100 Millionen. Nur was darüber liegt, verschwindet, alle zwei Sekunden ein Happen. Werkzeug, Verzaubertes, volle Rucksäcke und alles, was sich nicht stapeln lässt, rührt es nie an.
 
 Jede Sorte sättigt. Die ersten 1000 Stück bringen so viel wie die nächsten 2000 und die 4000 danach. **Viele Sorten bringen also mehr als sehr viel von einer.** Stufe 1 gibt es nach 1000 Stück einer Sorte, 50 Sorten zu je einer Million reichen für etwa Stufe 47.
 
@@ -284,6 +302,7 @@ Für Questbücher: Alle heißen `lebendeswerk:<Name>`.
 | `stage_2` bis `stage_6` | auf diese Größe gewachsen |
 | `organ_2` bis `organ_5` | ein Organ auf diese Stufe gebracht |
 | `style` | dem Haus einen anderen Stil gegeben |
+| `wing` | den AE2-Raum angebaut |
 | `home` | einen Wohnraum eingerichtet |
 | `feast` | eine Stufe durch Überfluss erreicht |
 | `pet` | ein Auge gestreichelt |

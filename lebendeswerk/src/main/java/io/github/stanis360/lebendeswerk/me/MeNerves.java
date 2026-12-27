@@ -67,6 +67,8 @@ public final class MeNerves implements Nerves {
     private IManagedGridNode hub;
     @Nullable
     private Body wired;
+    /** Zu welchen Fächern die Knoten in {@link #bays} gehören. */
+    private List<List<Plan.Spot>> shelves = List.of();
     private int soon;
     private final Jobs jobs = new Jobs();
     final HouseTerminal terminal;
@@ -84,7 +86,7 @@ public final class MeNerves implements Nerves {
     @Override
     public void tick() {
         Body body = nest.body();
-        if (hub != null && bays.size() != body.plan().bays.size()) {
+        if (hub != null && !body.plan().bays.equals(shelves)) {
             close();
         }
         if (hub == null) {
@@ -192,6 +194,7 @@ public final class MeNerves implements Nerves {
 
     private void open(Body body) {
         hub = node(true);
+        shelves = body.plan().bays;
         for (int i = 0; i < body.plan().bays.size(); i++) {
             IManagedGridNode bay = node(false);
             GridHelper.createConnection(hub.getNode(), bay.getNode());
