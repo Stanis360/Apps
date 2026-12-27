@@ -298,6 +298,10 @@ public final class Metabolism {
         return Math.max(0, keep.getOrDefault(stack.getItem(), 0) - stock.count(stack.getItem()));
     }
 
+    public int kept(ItemStack stack) {
+        return keep.getOrDefault(stack.getItem(), 0);
+    }
+
     /** Was für den Einkaufszettel liegen bleibt. */
     private int kept(Ingredient ingredient) {
         int most = 0;

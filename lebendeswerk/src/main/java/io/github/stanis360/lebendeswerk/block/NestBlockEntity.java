@@ -25,6 +25,7 @@ import io.github.stanis360.lebendeswerk.work.Stock;
 import io.github.stanis360.lebendeswerk.work.Way;
 import io.github.stanis360.lebendeswerk.work.Ways;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -119,6 +120,8 @@ public final class NestBlockEntity extends BlockEntity {
     private int built;
     /** Ob der AE2-Raum angebaut ist und ob er schon in der Welt steht. */
     private boolean wing;
+    /** Wahr, solange das Haus für sich selbst etwas aus dem ME-Lager holt. */
+    public boolean fetching;
     private WorkState.Wish wish = WorkState.Wish.NONE;
     private boolean builtWing;
     /** Ob der AE2-Raum ab der Villa den breiten Quergang hat, siehe {@link Plan#of}. */
@@ -492,6 +495,7 @@ public final class NestBlockEntity extends BlockEntity {
             return;
         }
         int count = build ? price.getCount() : wish.count();
+        fetch(guide, goal, count, build);
         Shopping list = guide.shop(goal, count, metabolism.stock::count, metabolism::juice, this::organ, stage);
         boolean done = list.ready >= count;
         if (wish.done() && !done) {
@@ -512,6 +516,63 @@ public final class NestBlockEntity extends BlockEntity {
         // Fertige Dinge darf auch eine Kiste oder ein Rohr abholen, ein Preis bleibt liegen, bis er bezahlt ist.
         dirty |= done && !build ? metabolism.wish(null, null) : metabolism.wish(list, build ? null : goal.item());
         setChanged();
+    }
+
+    /** Holt aus dem ME-Lager, was der Zettel braucht: zuerst fertige Zwischenstufen, dann Zutaten nur noch für den Rest. */
+    private void fetch(Guide guide, Guide.Goal goal, int count, boolean build) {
+        if (nerves == null || !nerves.linked() || wish.done()) {
+            return;
+        }
+        // Erst muss das Haus wissen, was es annehmen soll.
+        dirty |= metabolism.wish(guide.shop(goal, count, metabolism.stock::count, metabolism::juice, this::organ, stage), build ? null : goal.item());
+        Item made = build ? null : goal.item();
+        Shopping list = guide.shop(goal, count, ingredient -> {
+            int n = metabolism.stock.count(ingredient);
+            for (ItemStack stack : ingredient.getItems()) {
+                n += stack.is(made) ? 0 : nerves.count(stack.getItem());
+            }
+            return n;
+        }, metabolism::juice, this::organ, stage);
+        Set<Item> brought = new HashSet<>();
+        for (Shopping.Line line : list.lines) {
+            for (ItemStack stack : line.ingredient.getItems()) {
+                brought.add(stack.getItem());
+                fetch(stack.getItem(), line.need - metabolism.stock.count(line.ingredient));
+            }
+        }
+        list.keep.forEach((item, wanted) -> {
+            if (item != made && !brought.contains(item)) {
+                fetch(item, wanted - metabolism.stock.count(item));
+            }
+        });
+    }
+
+    private void fetch(Item item, int most) {
+        int n = most <= 0 ? 0 : Math.min(most, nerves.count(item));
+        while (n > 0) {
+            ItemStack stack = new ItemStack(item, Math.min(n, item.getDefaultMaxStackSize()));
+            int fits = metabolism.insert(stack, true);
+            int got = nerves.take(stack, fits, null);
+            if (got <= 0) {
+                return;
+            }
+            metabolism.insert(stack.copyWithCount(got), false);
+            n -= got;
+        }
+    }
+
+    /** Alles, was für ein Ziel eine Rolle spielen kann, dazu die Organe und was Ausbauten kosten. */
+    public Set<Item> things(String target) {
+        Set<Item> out = new HashSet<>();
+        Content.LIVING.forEach(item -> out.add(item.get()));
+        Content.ORGANS.values().forEach(item -> out.add(item.get()));
+        ItemStack price = price(target);
+        Guide.Goal goal = build(target) ? price.isEmpty() ? null : Guide.Goal.of(price) : Guide.Goal.parse(target);
+        Guide guide = Ways.of(level).guide();
+        if (goal != null && guide.knows(goal)) {
+            out.addAll(guide.shop(goal, 1, ingredient -> 0, juice -> 0, this::organ, stage).keep.keySet());
+        }
+        return out;
     }
 
     private void forget() {
@@ -557,6 +618,13 @@ public final class NestBlockEntity extends BlockEntity {
             if (OrganItem.organ(player.getInventory().getItem(i)) == organ) {
                 held = player.getInventory().getItem(i);
                 next = Seating.seat(now, stage, this::hosts, Ways.of(level), organ, beside, held.copyWithCount(1));
+            }
+        }
+        ItemStack fresh = Content.ORGANS.get(organ).toStack();
+        if (next == null && nerves != null && nerves.count(fresh.getItem()) > 0) {
+            next = Seating.seat(now, stage, this::hosts, Ways.of(level), organ, beside, fresh);
+            if (next != null && nerves.take(fresh, 1, player) == 0) {
+                return;
             }
         }
         if (next == null) {
@@ -760,8 +828,17 @@ public final class NestBlockEntity extends BlockEntity {
         }
         Item item = price.getItem();
         int left = price.getCount();
-        if (player.getInventory().countItem(item) + metabolism.stock.count(item) < left) {
-            return false;
+        int missing = left - player.getInventory().countItem(item) - metabolism.stock.count(item);
+        if (missing > 0) {
+            // Der Rest kommt aus dem ME-Lager. Reicht es auch dort nicht, bekommt der Spieler, was schon herausgenommen war.
+            int got = nerves == null || nerves.count(item) < missing ? 0 : nerves.take(new ItemStack(item), missing, null);
+            if (got < missing) {
+                if (got > 0) {
+                    player.getInventory().placeItemBackInInventory(new ItemStack(item, got));
+                }
+                return false;
+            }
+            left -= got;
         }
         for (int i = 0; i < player.getInventory().getContainerSize() && left > 0; i++) {
             ItemStack stack = player.getInventory().getItem(i);
@@ -802,6 +879,7 @@ public final class NestBlockEntity extends BlockEntity {
             }
             case GROW -> grow(player);
             case WING -> addWing(player);
+            case LOOK -> menu.look(action.program());
             case WISH -> wish(player, action.program(), action.index());
             case SEAT -> {
                 String[] who = action.program().split("/");
@@ -1119,6 +1197,20 @@ public final class NestBlockEntity extends BlockEntity {
     }
 
     public WorkState report(int containerId) {
+        return report(containerId, Set.of());
+    }
+
+    /** {@code watched} sind die Dinge, von denen das Menü wissen will, wie viele im ME-Lager liegen. */
+    public WorkState report(int containerId, Set<Item> watched) {
+        Map<Item, Integer> net = new HashMap<>();
+        if (nerves != null && nerves.linked()) {
+            for (Item item : watched) {
+                int n = nerves.count(item);
+                if (n > 0) {
+                    net.put(item, n);
+                }
+            }
+        }
         List<WorkState.Thing> things = new ArrayList<>();
         for (Stock.Entry entry : metabolism.stock.entries) {
             things.add(new WorkState.Thing(entry.item.copy(), entry.count, metabolism.spare(entry)));
@@ -1133,7 +1225,7 @@ public final class NestBlockEntity extends BlockEntity {
         }
         // Kopie, weil das Paket erst später in einem anderen Faden verschickt wird.
         return new WorkState(containerId, metabolism.energy, metabolism.energyCap(), metabolism.usage, metabolism.itemCap(), metabolism.juiceCap(), things, new LinkedHashMap<>(metabolism.juices), reports,
-                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2, metabolism.growth.view(), wish);
+                jobs.ordinal(), nerves == null ? -1 : nerves.linked() ? metabolism.orders.pending() : -2, metabolism.growth.view(), wish, net, nerves != null && nerves.crafts());
     }
 
     // ---------------------------------------------------------------- Rohre und Kabel
@@ -1170,7 +1262,7 @@ public final class NestBlockEntity extends BlockEntity {
         @Override
         public ItemStack extractItem(int slot, int amount, boolean simulate) {
             Stock.Entry entry = entry(slot);
-            int n = entry == null ? 0 : Math.min(Math.min(amount, metabolism.spare(entry)), entry.item.getMaxStackSize());
+            int n = entry == null || fetching ? 0 : Math.min(Math.min(amount, metabolism.spare(entry)), entry.item.getMaxStackSize());
             if (n <= 0) {
                 return ItemStack.EMPTY;
             }

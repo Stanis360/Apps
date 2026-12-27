@@ -11,7 +11,7 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /** Ein Knopfdruck im Menü. {@code index} ist ein Raum, {@code program} ein Schalter, ein Stil, ein Wohnraum oder ein Ziel, {@code stack} etwas aus dem Vorrat. */
 public record WorkAction(int containerId, Op op, int index, String program, ItemStack stack) implements CustomPacketPayload {
-    public enum Op { TOGGLE, UPGRADE, GROW, TAKE, PUT, STYLE, ROOM, JOBS, STORE, GROWTH, WING, WISH, SEAT }
+    public enum Op { TOGGLE, UPGRADE, GROW, TAKE, PUT, STYLE, ROOM, JOBS, STORE, GROWTH, WING, WISH, SEAT, LOOK }
 
     public static final Type<WorkAction> TYPE = new Type<>(Lebendeswerk.id("action"));
     public static final StreamCodec<RegistryFriendlyByteBuf, WorkAction> CODEC = StreamCodec.composite(

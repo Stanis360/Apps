@@ -5,12 +5,14 @@ import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
 import io.github.stanis360.lebendeswerk.item.OrganItem;
 import io.github.stanis360.lebendeswerk.logic.WorkMath;
 import io.github.stanis360.lebendeswerk.net.WorkState;
+import java.util.Set;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -39,6 +41,9 @@ public final class WorkMenu extends AbstractContainerMenu {
     public int shownFloor = ALL;
     public boolean shownInventory = true;
     private int age;
+    /** Welches Ziel der Spieler gerade ansieht und welche Dinge dafür zählen, damit das Menü weiß, was davon im ME-Lager liegt. */
+    private String target = "";
+    private Set<Item> things = Set.of();
 
     public WorkMenu(int id, Inventory inventory, RegistryFriendlyByteBuf data) {
         this(id, inventory, (NestBlockEntity) inventory.player.level().getBlockEntity(data.readBlockPos()), data.readVarInt() - 1);
@@ -88,8 +93,20 @@ public final class WorkMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         super.broadcastChanges();
         if (age++ % 4 == 0 && slots.get(WorkMath.CHAMBERS).container instanceof Inventory inventory && inventory.player instanceof ServerPlayer player) {
-            PacketDistributor.sendToPlayer(player, nest.report(containerId));
+            PacketDistributor.sendToPlayer(player, nest.report(containerId, things()));
         }
+    }
+
+    public void look(String next) {
+        target = next;
+        things = Set.of();
+    }
+
+    private Set<Item> things() {
+        if (things.isEmpty() || age % 40 == 1) {
+            things = nest.things(target);
+        }
+        return things;
     }
 
     @Override

@@ -15,8 +15,10 @@ import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
+import appeng.api.storage.IStorageProvider;
 import appeng.api.storage.MEStorage;
 import appeng.blockentity.networking.ControllerBlockEntity;
+import appeng.parts.storagebus.StorageBusPart;
 import io.github.stanis360.lebendeswerk.Content;
 import io.github.stanis360.lebendeswerk.block.Good;
 import io.github.stanis360.lebendeswerk.block.NestBlockEntity;
@@ -43,6 +45,7 @@ import io.github.stanis360.lebendeswerk.work.Way;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
@@ -58,6 +61,8 @@ public final class MeNerves implements Nerves {
     private static final int LOOK_AGAIN = 100;
     /** Eine frisch gesetzte Maschine hat erst im nächsten Tick einen Knoten, ein großes Bauwerk braucht etwas länger. */
     private static final int SOON = 12;
+    /** So hoch, dass das Netz zuerst aus den anderen Lagern nimmt. */
+    private static final int PRIORITY = 1_000_000;
     private static final IGridNodeListener<NestBlockEntity> LISTENER = (nest, node) -> {};
 
     private final NestBlockEntity nest;
@@ -74,10 +79,12 @@ public final class MeNerves implements Nerves {
     private List<List<Plan.Spot>> shelves = List.of();
     private int soon;
     private final Jobs jobs = new Jobs();
+    private final HouseStorage own;
     final HouseTerminal terminal;
 
     public MeNerves(NestBlockEntity nest) {
         this.nest = nest;
+        own = new HouseStorage(nest);
         terminal = new HouseTerminal(nest, this);
     }
 
@@ -168,15 +175,17 @@ public final class MeNerves implements Nerves {
             // AEItemKey.hasComponents antwortet in AE2 19.2 verkehrt herum, darum zählt hier der Gegenstand selbst. Besonderes wie Verzaubertes oder volle Rucksäcke rührt das Haus nie an.
             if (entry.getLongValue() > growth.limit() && entry.getKey() instanceof AEItemKey key && key.getReadOnlyStack().isComponentsPatchEmpty()
                     && key.getReadOnlyStack().getMaxStackSize() > 1) {
-                double gain = growth.gain(key.getId().toString(), entry.getLongValue());
+                // Der eigene Vorrat ist kein Überfluss.
+                long there = entry.getLongValue() - own.shown(key);
+                double gain = there > growth.limit() ? growth.gain(key.getId().toString(), there) : 0;
                 if (gain > most) {
                     best = key;
                     most = gain;
-                    bite = growth.bite(entry.getLongValue());
+                    bite = growth.bite(there);
                 }
             }
         }
-        long eaten = best == null ? 0 : hub.getGrid().getStorageService().getInventory().extract(best, bite, Actionable.MODULATE, IActionSource.empty());
+        long eaten = best == null ? 0 : fetch(best, bite);
         if (eaten > 0) {
             growth.eat(best.getId().toString(), eaten);
         }
@@ -190,9 +199,36 @@ public final class MeNerves implements Nerves {
     }
 
     @Override
-    public int take(ItemStack item, int count, Player player) {
+    public int take(ItemStack item, int count, @Nullable Player player) {
         MEStorage storage = storage();
-        return storage == null || item.isEmpty() ? 0 : (int) storage.extract(AEItemKey.of(item), count, Actionable.MODULATE, IActionSource.ofPlayer(player, terminal));
+        if (storage == null || item.isEmpty() || count <= 0) {
+            return 0;
+        }
+        return (int) (player == null ? fetch(AEItemKey.of(item), count) : storage.extract(AEItemKey.of(item), count, Actionable.MODULATE, IActionSource.ofPlayer(player, terminal)));
+    }
+
+    /** Das Haus holt für sich selbst, also nur aus den anderen Lagern. */
+    private long fetch(AEItemKey key, long count) {
+        nest.fetching = true;
+        try {
+            return hub.getGrid().getStorageService().getInventory().extract(key, count, Actionable.MODULATE, IActionSource.empty());
+        } finally {
+            nest.fetching = false;
+        }
+    }
+
+    @Override
+    public boolean crafts() {
+        return linked() && !hub.getGrid().getCraftingService().getCpus().isEmpty();
+    }
+
+    @Override
+    public int count(Item item) {
+        if (!linked()) {
+            return 0;
+        }
+        AEItemKey key = AEItemKey.of(item);
+        return (int) Math.clamp(hub.getGrid().getStorageService().getCachedInventory().get(key) - own.shown(key), 0, Integer.MAX_VALUE / 4);
     }
 
     private void open(Body body) {
@@ -209,6 +245,7 @@ public final class MeNerves implements Nerves {
         IManagedGridNode node = GridHelper.createManagedNode(nest, LISTENER).setInWorldNode(false).setFlags(GridFlags.DENSE_CAPACITY).setVisualRepresentation(Content.NEST.get());
         if (crafts) {
             node.addService(ICraftingProvider.class, jobs);
+            node.addService(IStorageProvider.class, mounts -> mounts.mount(own, PRIORITY));
         }
         node.create(nest.getLevel(), nest.getBlockPos());
         return node;
@@ -270,7 +307,23 @@ public final class MeNerves implements Nerves {
             join(port.getNode(), pos, false);
         }
         gone.forEach(pos -> ports.remove(pos).destroy());
+        own.bus = bus(body);
         lines();
+    }
+
+    /** Ob im Netz ein Storage Bus an der Hauswand hängt. */
+    private boolean bus(Body body) {
+        for (Class<?> type : hub.getGrid().getMachineClasses()) {
+            if (StorageBusPart.class.isAssignableFrom(type)) {
+                for (Object machine : hub.getGrid().getMachines(type)) {
+                    StorageBusPart part = (StorageBusPart) machine;
+                    if (part.getSide() != null && part.getBlockEntity().getLevel() == nest.getLevel() && body.plan().pieces.containsKey(body.spot(part.getBlockEntity().getBlockPos().relative(part.getSide())))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private void join(IGridNode node, BlockPos pos, boolean once) {

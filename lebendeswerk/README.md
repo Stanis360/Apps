@@ -8,7 +8,7 @@ Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.10.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.11.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -29,6 +29,8 @@ Das Menü öffnet mit dem **Einkaufszettel** (Shopping list):
 2. **Rechts sehen, was du bringst.** Unter „You bring“ stehen alle normalen Zutaten zusammen, auch die für die Zwischenschritte, und jedes Organ, das dein Haus dafür noch nicht hat. Gezählt wird, was im Haus liegt und was du dabeihast. Grüner Haken: genug da. Rot mit Kreuz: Das fehlt noch.
 3. **Fehlende Organe einsetzen.** Unter „In the house“ steht, welches Organ fehlt oder neben welchem es sitzen muss. Hast du es dabei, setzt es „Put it in“ an den besten Platz. Hängt es nur am falschen Ort, zieht es mit „Move it“ um. Ist kein Raum frei, kommt mit „Swap it in“ ein doppeltes Organ dafür heraus und in dein Inventar.
 4. **Auf den grünen Knopf drücken.** Das Haus nimmt aus deinem Inventar, was es braucht, und arbeitet, bis das Ziel fertig ist. Zutaten darfst du auch später bringen, per Hand, Kiste oder Rohr.
+
+**Das ME-Lager zählt mit.** Hängt das Haus am ME-Netz, rechnet der Zettel alles ein, was dort liegt, und holt es sich nach dem Start selbst: Zutaten, fertige Zwischenstufen, fehlende Organe und den Preis fürs Wachsen. Fährst du mit der Maus über eine Zutat, steht da, wie viel im ME-Lager liegt.
 
 Schalter musst du dafür keine stellen. Das Haus macht jeden Zwischenschritt genau so oft, wie es nötig ist, und was der Zettel braucht, geht solange weder in die Kiste hinten noch in Rohre. Ist alles fertig, bekommst du eine Nachricht. Wachsen lässt du das Haus dann selbst mit „Grow now“. Es arbeitet immer an einem Zettel, ein neuer ersetzt den alten. „How“ zeigt die einzelnen Schritte durch das Haus.
 
@@ -240,10 +242,11 @@ Baust du den Grundstein ab, bleiben deine Maschinen stehen. Räum sie vorher aus
 
 Das geht mit **jeder Größe**, auch mit der Hütte. Leg ein ME-Kabel **außen an eine beliebige Wand**. Im ME-Terminal steht dann alles zum Bestellen bereit, was deine Organe können. Muster brauchst du dafür keine.
 
+- **Der Vorrat vom Haus steht im ME-Terminal**, und du kannst ihn dort herausnehmen. Einen Storage Bus brauchst du nicht. Hängt schon einer an der Hauswand, wird nichts doppelt gezählt. Was der Einkaufszettel gerade braucht, zeigt das Terminal nicht an, damit es dir niemand wegnimmt. Hineinlegen geht so nicht: Was du ins Terminal legst, landet in deinen Laufwerken.
 - AE2 rechnet bei Erz mit dem einfachen Weg, der nur Wasser braucht. Das Haus nimmt aber für jedes Stück den besten, der gerade geht. Mit Galle, Säure und Mark kommt darum **mehr zurück als bestellt**, der Rest landet im ME-Lager. Geht die Säure aus, bleibt der Auftrag nicht stehen.
 - Die Zutaten kommen aus dem ME-Lager und das Ergebnis geht dorthin zurück. Wasser, Galle, Säure und Strom stellt das Haus selbst. Es braucht also weiter Wasser vor der Tür.
 - Aufträge kommen vor allem anderen dran. Alle passenden Organe arbeiten gleichzeitig daran.
-- Bei AE2 brauchst du wie immer einen Crafting-Speicher. Für große Mengen helfen Co-Prozessoren.
+- Bestellen geht nur mit einem **Crafting Storage** im ME-Netz, der kleinste (1k) reicht. Fehlt er, steht im Menü unter „Style, AE2, extras“ in Gelb: „Cannot order: no Crafting Storage“. Für große Mengen helfen Co-Prozessoren.
 
 Im Menü unter „Style, AE2, extras“ schaltest du um, was das Haus annimmt:
 
@@ -253,7 +256,7 @@ Im Menü unter „Style, AE2, extras“ schaltest du um, was das Haus annimmt:
 | alles | zusätzlich alle Ofenrezepte, Mahlen und Rosten |
 | keine Aufträge | nichts |
 
-Der Punkt daneben leuchtet grün, wenn ein ME-Netz mit Strom anliegt.
+Der Punkt daneben leuchtet grün, wenn ein ME-Netz mit Strom anliegt, und gelb, wenn darin der Crafting Storage fehlt.
 
 Baust du Organe um, während ein Auftrag läuft, kann sich der Weg ändern. Bleibt der Auftrag in AE2 dann stehen, brich ihn ab und bestell neu. Zwei getrennte ME-Netze dürfen nicht beide am Haus anliegen, sonst werden sie eins.
 

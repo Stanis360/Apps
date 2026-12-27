@@ -50,6 +50,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -137,6 +138,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     @Nullable
     private Guide.Goal goal;
     private int amount = 1;
+    /** Das Ziel, von dem der Server schon weiß. */
+    private String looked = "";
     private int lineScroll;
     @Nullable
     private Shopping list;
@@ -993,7 +996,16 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         for (WorkState.Thing thing : menu.state.stock()) {
             n += what.test(thing.item()) ? thing.count() : 0;
         }
-        return n + carried(what);
+        return n + carried(what) + stored(what);
+    }
+
+    /** Was davon im ME-Lager liegt. Das Haus holt es sich selbst. */
+    private int stored(Predicate<ItemStack> what) {
+        int n = 0;
+        for (Map.Entry<Item, Integer> entry : menu.state.net().entrySet()) {
+            n += what.test(new ItemStack(entry.getKey())) ? entry.getValue() : 0;
+        }
+        return n;
     }
 
     private int carried(Predicate<ItemStack> what) {
@@ -1018,6 +1030,10 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             amount = wish.id().isEmpty() ? 8 : wish.count();
             list = null;
         }
+        if (!target.equals(looked)) {
+            looked = target;
+            press(Op.LOOK, 0, target);
+        }
         ItemStack price = nest().price(target);
         goal = build(target) ? Guide.Goal.of(price) : Guide.Goal.parse(target);
         if (build(target)) {
@@ -1026,7 +1042,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         if (list == null && goal != null) {
             // Vom Ziel selbst zählt nur, was im Haus liegt. Einen Preis kann man auch in der Tasche haben.
             ItemStack made = build(target) || goal.item() == null ? ItemStack.EMPTY : new ItemStack(goal.item());
-            list = guide().shop(goal, amount, ingredient -> have(ingredient::test) - (!made.isEmpty() && ingredient.test(made) ? carried(ingredient::test) : 0), juice -> menu.state.juices().getOrDefault(juice, 0), this::organ, nest().stage());
+            list = guide().shop(goal, amount, ingredient -> have(ingredient::test) - (!made.isEmpty() && ingredient.test(made) ? carried(ingredient::test) + stored(ingredient::test) : 0), juice -> menu.state.juices().getOrDefault(juice, 0), this::organ, nest().stage());
             fixes = list.fixes(this::organ, nest().stage());
             seat();
         }
@@ -1212,6 +1228,12 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             return;
         }
         heading(g, "bring", in, y + 33);
+        if (menu.state.orders() != -1) {
+            boolean linked = menu.state.orders() >= 0;
+            Component net = Component.translatable(linked ? "gui.lebendeswerk.wish.net" : "gui.lebendeswerk.wish.no_net");
+            small(g, net, right, y + 35, 110, 2, linked ? GOOD : SOFT);
+            area(right - 110, y + 33, 110, 9, List.of(net, Component.translatable(linked ? "gui.lebendeswerk.wish.net.tip" : "gui.lebendeswerk.wish.no_net.tip").withStyle(ChatFormatting.GRAY)), null);
+        }
         List<Row> rows = rows(list);
         if (rows.isEmpty()) {
             lines(g, Component.translatable("gui.lebendeswerk.wish.nothing"), in, y + 49, WAY_W - 12, GOOD, 2);
@@ -1228,8 +1250,8 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         act(g, list, all && fixes.isEmpty() && !list.dry && menu.state.energy() > 0, in, y + 154);
     }
 
-    /** Eine Zeile unter „Das bringst du“. {@code kinds} ist, wie viele verschiedene Dinge dafür gehen. */
-    private record Row(ItemStack picture, int have, int need, int kinds) {
+    /** Eine Zeile unter „Das bringst du“. {@code kinds} ist, wie viele verschiedene Dinge dafür gehen, {@code stored} der Anteil im ME-Lager. */
+    private record Row(ItemStack picture, int have, int need, int kinds, int stored) {
         boolean enough() {
             return have >= need;
         }
@@ -1241,11 +1263,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         Set<Organ> asked = new LinkedHashSet<>();
         for (Shopping.Fix fix : fixes) {
             if (!moves(fix) && asked.add(fix.organ())) {
-                rows.add(new Row(Content.ORGANS.get(fix.organ()).toStack(), carried(stack -> OrganItem.organ(stack) == fix.organ()), 1, 1));
+                rows.add(new Row(Content.ORGANS.get(fix.organ()).toStack(), carried(stack -> OrganItem.organ(stack) == fix.organ()) + stored(stack -> OrganItem.organ(stack) == fix.organ()), 1, 1, stored(stack -> OrganItem.organ(stack) == fix.organ())));
             }
         }
         for (Shopping.Line line : list.lines) {
-            rows.add(new Row(line.picture(one -> have(own -> own.is(one.getItem())) > 0), have(line.ingredient::test), line.need, line.ingredient.getItems().length));
+            rows.add(new Row(line.picture(one -> have(own -> own.is(one.getItem())) > 0), have(line.ingredient::test), line.need, line.ingredient.getItems().length, stored(line.ingredient::test)));
         }
         rows.sort(Comparator.comparing(Row::enough));
         return rows;
@@ -1265,6 +1287,9 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         } else {
             cross(g, x + w - 12, y + 5);
             tip.add(Component.translatable("gui.lebendeswerk.wish.more", row.need - row.have).withStyle(ChatFormatting.RED));
+        }
+        if (row.stored > 0) {
+            tip.add(Component.translatable("gui.lebendeswerk.wish.stored", row.stored).withStyle(ChatFormatting.AQUA));
         }
         if (row.kinds > 1) {
             tip.add(Component.translatable("gui.lebendeswerk.wish.similar").withStyle(ChatFormatting.GRAY));
@@ -1321,7 +1346,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         Shopping.Fix fix = fixes.getFirst();
         ItemStack stack = Content.ORGANS.get(fix.organ()).toStack();
         g.renderItem(stack, from + 2, y);
-        boolean carried = carried(s -> OrganItem.organ(s) == fix.organ()) > 0;
+        boolean carried = carried(s -> OrganItem.organ(s) == fix.organ()) + stored(s -> OrganItem.organ(s) == fix.organ()) > 0;
         int tw = w - 82;
         small(g, stack.getHoverName(), from + 21, y + 1, tw, 0, TEXT);
         Component why = fix.beside() == null ? Component.translatable("gui.lebendeswerk.wish.missing") : Component.translatable("gui.lebendeswerk.wish.beside", Component.translatable("item.lebendeswerk." + fix.beside().id()));
@@ -1607,8 +1632,15 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     private void network(GuiGraphics g, int x, int y, int w) {
         boolean linked = menu.state.orders() >= 0;
         line(g, Component.translatable("gui.lebendeswerk.network"), x, y, w, GOLD);
-        dot(g, x, y + 12, linked ? GOOD : BAD);
-        small(g, linked ? Component.translatable("gui.lebendeswerk.jobs.open", menu.state.orders()) : Component.translatable("gui.lebendeswerk.jobs.unlinked"), x + 8, y + 12, w - 8, 0, linked ? TEXT : SOFT);
+        boolean lame = linked && !menu.state.crafts();
+        dot(g, x, y + 12, lame ? GOLD : linked ? GOOD : BAD);
+        if (lame) {
+            Component text = Component.translatable("gui.lebendeswerk.jobs.no_cpu");
+            small(g, text, x + 8, y + 12, w - 8, 0, GOLD);
+            area(x, y + 10, w, 10, List.of(text, Component.translatable("gui.lebendeswerk.jobs.no_cpu.tip").withStyle(ChatFormatting.GRAY)), null);
+        } else {
+            small(g, linked ? Component.translatable("gui.lebendeswerk.jobs.open", menu.state.orders()) : Component.translatable("gui.lebendeswerk.jobs.unlinked"), x + 8, y + 12, w - 8, 0, linked ? TEXT : SOFT);
+        }
         String mode = "gui.lebendeswerk.jobs." + menu.state.jobs();
         button(g, x, y + 22, w, 15, Component.translatable(mode), KEY, TEXT, List.of(Component.translatable(mode), Component.translatable(mode + ".tip").withStyle(ChatFormatting.GRAY)), () -> press(Op.JOBS, 0, ""));
         button(g, x, y + 39, w, 15, Component.translatable("gui.lebendeswerk.store"), KEY, linked ? TEXT : SOFT, List.of(Component.translatable("gui.lebendeswerk.store"),
@@ -1661,6 +1693,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         for (WorkState.Thing thing : menu.state.stock()) {
             have += thing.item().is(price.getItem()) ? thing.count() : 0;
         }
+        have += menu.state.net().getOrDefault(price.getItem(), 0);
         boolean free = price.isEmpty();
         boolean enough = free || have >= price.getCount() || minecraft.player.hasInfiniteMaterials();
         g.fill(x, y, x + w, y + 20, DARK);
