@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "sternweber:block/ember_log"
+    },
+    "axis=x": {
+      "model": "sternweber:block/ember_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "sternweber:block/ember_log",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "tag": "minecraft:coals"
+  },
+  "count": 32,
+  "result": {
+    "id": "minecraft:diamond",
+    "count": 1
+  },
+  "level": 5,
+  "effort": 64
+}

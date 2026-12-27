@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "tag": "c:dusts/redstone"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:glowstone_dust",
+    "count": 1
+  },
+  "level": 1
+}

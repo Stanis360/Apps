@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sternweber:block/night_slab"
+    },
+    "type=top": {
+      "model": "sternweber:block/night_slab_top"
+    },
+    "type=double": {
+      "model": "sternweber:block/night_planks"
+    }
+  }
+}

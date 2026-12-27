@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "sternweber:block/sea_log"
+    },
+    "axis=x": {
+      "model": "sternweber:block/sea_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "sternweber:block/sea_log",
+      "x": 90
+    }
+  }
+}

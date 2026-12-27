@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "sternweber:sea_planks"
+    }
+  },
+  "result": {
+    "id": "sternweber:sea_trapdoor",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "blue",
+  "ingredient": {
+    "item": "minecraft:clay_ball"
+  },
+  "count": 4,
+  "result": {
+    "id": "minecraft:prismarine_shard",
+    "count": 1
+  },
+  "level": 2
+}

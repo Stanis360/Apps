@@ -1,0 +1,14 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "item": "minecraft:carrot"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:golden_carrot",
+    "count": 1
+  },
+  "level": 3,
+  "effort": 4
+}

@@ -1,0 +1,14 @@
+{
+  "type": "sternweber:weaving",
+  "color": "white",
+  "ingredient": {
+    "item": "minecraft:wither_skeleton_skull"
+  },
+  "count": 2,
+  "result": {
+    "id": "minecraft:nether_star",
+    "count": 1
+  },
+  "level": 7,
+  "effort": 200
+}

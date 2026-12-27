@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:root",
+  "display": {
+    "icon": {
+      "id": "sternweber:star_gate"
+    },
+    "title": {
+      "translate": "advancements.sternweber.gate.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.gate.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

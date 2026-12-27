@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "sternweber:ember_log"
+    }
+  ],
+  "result": {
+    "id": "sternweber:ember_planks",
+    "count": 4
+  }
+}

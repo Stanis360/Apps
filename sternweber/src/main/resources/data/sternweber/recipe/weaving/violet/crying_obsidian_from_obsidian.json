@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "item": "minecraft:obsidian"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:crying_obsidian",
+    "count": 1
+  },
+  "level": 2
+}

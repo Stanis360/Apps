@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LLL",
+    "LSL",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "S": {
+      "item": "sternweber:star_dust_violet"
+    }
+  },
+  "result": {
+    "id": "sternweber:night_log",
+    "count": 8
+  }
+}

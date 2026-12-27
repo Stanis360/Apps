@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "red",
+  "ingredient": {
+    "tag": "c:dusts/glowstone"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:blaze_powder",
+    "count": 1
+  },
+  "level": 2
+}

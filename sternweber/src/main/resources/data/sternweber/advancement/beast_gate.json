@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:gate",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye"
+    },
+    "title": {
+      "translate": "advancements.sternweber.beast_gate.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.beast_gate.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

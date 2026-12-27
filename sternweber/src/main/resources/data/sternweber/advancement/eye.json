@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:own_spell",
+  "display": {
+    "icon": {
+      "id": "sternweber:star_eye"
+    },
+    "title": {
+      "translate": "advancements.sternweber.eye.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.eye.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

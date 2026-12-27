@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sternweber:block/ember_slab"
+    },
+    "type=top": {
+      "model": "sternweber:block/ember_slab_top"
+    },
+    "type=double": {
+      "model": "sternweber:block/ember_planks"
+    }
+  }
+}

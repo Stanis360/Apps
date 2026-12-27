@@ -1,0 +1,14 @@
+{
+  "type": "sternweber:weaving",
+  "color": "gold",
+  "ingredient": {
+    "tag": "c:ingots/gold"
+  },
+  "count": 32,
+  "result": {
+    "id": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "level": 6,
+  "effort": 128
+}

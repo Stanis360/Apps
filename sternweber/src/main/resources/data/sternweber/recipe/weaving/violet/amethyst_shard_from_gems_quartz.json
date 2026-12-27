@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "tag": "c:gems/quartz"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:amethyst_shard",
+    "count": 1
+  },
+  "level": 1
+}

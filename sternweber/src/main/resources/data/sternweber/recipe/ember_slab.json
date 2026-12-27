@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "sternweber:ember_planks"
+    }
+  },
+  "result": {
+    "id": "sternweber:ember_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "#c:storage_blocks/gold",
+    "minecraft:golden_apple",
+    "minecraft:glowstone",
+    "sternweber:star_dust_gold",
+    {
+      "id": "weltenbaum:fruit_dawn",
+      "required": false
+    }
+  ]
+}

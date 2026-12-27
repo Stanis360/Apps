@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:root",
+  "display": {
+    "icon": {
+      "id": "sternweber:star_dust_blue"
+    },
+    "title": {
+      "translate": "advancements.sternweber.net_light.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.net_light.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

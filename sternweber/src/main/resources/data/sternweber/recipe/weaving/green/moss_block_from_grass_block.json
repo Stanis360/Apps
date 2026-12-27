@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "green",
+  "ingredient": {
+    "item": "minecraft:grass_block"
+  },
+  "count": 1,
+  "result": {
+    "id": "minecraft:moss_block",
+    "count": 1
+  },
+  "level": 2
+}

@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "harvest": {
+      "trigger": "minecraft:impossible"
+    },
+    "grow": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:eye",
+  "display": {
+    "icon": {
+      "id": "minecraft:wheat"
+    },
+    "title": {
+      "translate": "advancements.sternweber.farm.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.farm.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

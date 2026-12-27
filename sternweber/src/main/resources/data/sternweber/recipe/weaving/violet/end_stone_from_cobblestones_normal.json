@@ -1,0 +1,13 @@
+{
+  "type": "sternweber:weaving",
+  "color": "violet",
+  "ingredient": {
+    "tag": "c:cobblestones/normal"
+  },
+  "count": 2,
+  "result": {
+    "id": "minecraft:end_stone",
+    "count": 1
+  },
+  "level": 1
+}
