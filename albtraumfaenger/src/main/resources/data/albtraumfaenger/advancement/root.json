@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "albtraumfaenger:catcher"
+    },
+    "title": {
+      "translate": "advancement.albtraumfaenger.root"
+    },
+    "description": {
+      "translate": "advancement.albtraumfaenger.root.text"
+    },
+    "frame": "task",
+    "background": "albtraumfaenger:textures/block/dream_bricks.png"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "albtraumfaenger:catcher"
+          }
+        ]
+      }
+    }
+  }
+}

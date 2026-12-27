@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GXG",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    },
+    "X": {
+      "tag": "albtraumfaenger:splitter"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:dream_glass",
+    "count": 16
+  }
+}

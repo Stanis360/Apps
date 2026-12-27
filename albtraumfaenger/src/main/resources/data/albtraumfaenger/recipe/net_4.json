@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DPD",
+    "SNH",
+    "DPD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "P": {
+      "item": "albtraumfaenger:pearl"
+    },
+    "N": {
+      "item": "albtraumfaenger:net_3"
+    },
+    "S": {
+      "item": "albtraumfaenger:shard_silence"
+    },
+    "H": {
+      "item": "albtraumfaenger:shard_height"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:net_4",
+    "count": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "minecraft:torch",
+    "minecraft:campfire",
+    "minecraft:magma_block",
+    "minecraft:fire_charge",
+    "minecraft:blaze_powder",
+    "#c:rods/blaze",
+    "minecraft:magma_cream"
+  ]
+}

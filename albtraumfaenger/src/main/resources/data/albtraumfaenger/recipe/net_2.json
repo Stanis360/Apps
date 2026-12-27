@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FAF",
+    "BIC",
+    "FDF"
+  ],
+  "key": {
+    "F": {
+      "tag": "c:strings"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "A": {
+      "item": "albtraumfaenger:shard_dark"
+    },
+    "B": {
+      "item": "albtraumfaenger:shard_deep"
+    },
+    "C": {
+      "item": "albtraumfaenger:shard_fire"
+    },
+    "D": {
+      "item": "albtraumfaenger:shard_hunger"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:net_2",
+    "count": 1
+  }
+}

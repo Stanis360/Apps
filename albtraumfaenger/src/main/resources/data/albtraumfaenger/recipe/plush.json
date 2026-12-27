@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WHW",
+    "SWS",
+    "WHW"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "H": {
+      "item": "albtraumfaenger:shard_hunger"
+    },
+    "S": {
+      "item": "albtraumfaenger:shard_silence"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:plush",
+    "count": 1
+  }
+}

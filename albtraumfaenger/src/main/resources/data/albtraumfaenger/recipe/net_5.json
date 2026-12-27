@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "PNP",
+    "TPT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:ingots/netherite"
+    },
+    "P": {
+      "item": "albtraumfaenger:pearl"
+    },
+    "N": {
+      "item": "albtraumfaenger:net_4"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:net_5",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WXW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:wool"
+    },
+    "X": {
+      "tag": "albtraumfaenger:splitter"
+    }
+  },
+  "result": {
+    "id": "albtraumfaenger:cloud",
+    "count": 16
+  }
+}

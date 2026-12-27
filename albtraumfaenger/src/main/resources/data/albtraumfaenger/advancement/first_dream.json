@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:red_bed"
+    },
+    "title": {
+      "translate": "advancement.albtraumfaenger.first_dream"
+    },
+    "description": {
+      "translate": "advancement.albtraumfaenger.first_dream.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "albtraumfaenger:root"
+}
