@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:own_spell",
+  "display": {
+    "icon": {
+      "id": "minecraft:carrot"
+    },
+    "title": {
+      "translate": "advancements.sternweber.beast.hare.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.beast.hare.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

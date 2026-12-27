@@ -8,6 +8,7 @@ import io.github.stanis360.sternweber.block.LoomBlockEntity;
 import io.github.stanis360.sternweber.item.WandData;
 import io.github.stanis360.sternweber.item.WandItem;
 import io.github.stanis360.sternweber.logic.BeastKind;
+import io.github.stanis360.sternweber.magic.Progress;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -60,7 +61,11 @@ public record BeastPayload(Action action, int beast, int slot, int count, boolea
             beasts.call(BeastKind.byIndex(payload.beast), player);
         } else if (beast != null) {
             switch (payload.action) {
-                case FEED -> beasts.feed(beast);
+                case FEED -> {
+                    if (beasts.feed(beast)) {
+                        Progress.award(player, "beast_fed");
+                    }
+                }
                 case REST -> beasts.rest(beast);
                 case RELEASE -> beasts.release(beast, player);
                 case GUIDE -> wand.set(ModContent.WAND_DATA.get(), data.withGuide(beast.id()));

@@ -17,6 +17,7 @@ import io.github.stanis360.sternweber.magic.Accelerator;
 import io.github.stanis360.sternweber.magic.Blessing;
 import io.github.stanis360.sternweber.magic.Net;
 import io.github.stanis360.sternweber.magic.Orders;
+import io.github.stanis360.sternweber.magic.Progress;
 import io.github.stanis360.sternweber.magic.Rain;
 import io.github.stanis360.sternweber.magic.Weaving;
 import io.github.stanis360.sternweber.magic.Zap;
@@ -27,6 +28,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -92,6 +94,9 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     private final Orders orders = new Orders();
     /** So viel Licht bleibt im Webstuhl, der Rest wandert ins ME-Netz. Der erste Wert behält alles. */
     private int keep;
+    /** Wer den Webstuhl zuletzt geöffnet hat, bekommt die Fortschritte für das ME-Netz. */
+    @Nullable
+    private UUID user;
     private boolean linked;
     private double light;
     /** Alles Licht seit dem letzten neuen Himmel, danach richtet sich das Urlicht. */
@@ -505,10 +510,23 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         }
         if (keep > 0) {
             double target = keep();
-            light += light > target ? -net.putLight((long) (light - target)) : net.takeLight((long) (target - light));
+            if (light > target) {
+                double stored = net.putLight((long) (light - target));
+                light -= stored;
+                if (stored > 0) {
+                    Progress.award(level.getServer(), user, "net_light");
+                }
+            } else {
+                light += net.takeLight((long) (target - light));
+            }
         }
         orders.dropWithout(sky.constellations().stream().filter(c -> c.shape() == Shape.RING && c.enabled()).map(Constellation::color).toList());
+        deliverOrders();
+    }
+
+    private void deliverOrders() {
         if (orders.deliver(net)) {
+            Progress.award(level.getServer(), user, "net_order");
             setChanged();
         }
     }
@@ -627,7 +645,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         double steps = Math.min(100_000, progress.getOrDefault(index, 0.0) + StarMath.weavesPerTick(power(c)) * PULSE * Config.ITEMS.get());
         if (ordered) {
             steps = orders.work(c.color(), steps);
-            orders.deliver(net);
+            deliverOrders();
             setChanged();
         }
         // Bestellungen gehen vor, danach kommt der Vorrat an die Reihe.
@@ -803,6 +821,11 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         return new LoomMenu(id, inventory, this);
     }
 
+    void setUser(Player player) {
+        user = player.getUUID();
+        setChanged();
+    }
+
     public boolean stillValid(Player player) {
         return Container.stillValidBlockEntity(this, player);
     }
@@ -830,6 +853,9 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         write(tag);
         tag.put("items", items.serializeNBT(registries));
         beasts.save(tag, registries);
+        if (user != null) {
+            tag.putUUID("user", user);
+        }
         if (!orders.isEmpty()) {
             tag.put("orders", orders.save(registries));
         }
@@ -850,6 +876,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         outputBlocked = tag.getBoolean("blocked");
         keep = Math.clamp(tag.getInt("keep"), 0, KEEPS.length - 1);
         linked = tag.getBoolean("linked");
+        user = tag.hasUUID("user") ? tag.getUUID("user") : null;
         if (tag.contains("orders")) {
             orders.load(tag.getCompound("orders"), registries);
         }

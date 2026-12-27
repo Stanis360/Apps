@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "sternweber:ember_log",
+              "sternweber:forest_log",
+              "sternweber:sea_log",
+              "sternweber:night_log"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "sternweber:root",
+  "display": {
+    "icon": {
+      "id": "sternweber:night_log"
+    },
+    "title": {
+      "translate": "advancements.sternweber.wood.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.wood.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

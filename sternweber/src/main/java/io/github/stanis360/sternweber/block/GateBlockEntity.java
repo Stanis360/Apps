@@ -3,6 +3,7 @@ package io.github.stanis360.sternweber.block;
 import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.beast.StarBeast;
 import io.github.stanis360.sternweber.logic.StarColor;
+import io.github.stanis360.sternweber.magic.Progress;
 import io.github.stanis360.sternweber.magic.Zap;
 import io.github.stanis360.sternweber.net.FxPayload;
 import java.util.ArrayList;
@@ -26,6 +27,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -206,6 +208,9 @@ public final class GateBlockEntity extends BlockEntity {
                 DimensionTransition.PLACE_PORTAL_TICKET));
         if (moved != null) {
             moved.resetFallDistance();
+            if (moved instanceof ServerPlayer player) {
+                Progress.award(player, "gate");
+            }
             flash(from, start, there);
             flash(to, exit, other.color());
         }

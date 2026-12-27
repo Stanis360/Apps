@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:own_spell",
+  "display": {
+    "icon": {
+      "id": "minecraft:gold_ingot"
+    },
+    "title": {
+      "translate": "advancements.sternweber.beast.lion.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.beast.lion.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

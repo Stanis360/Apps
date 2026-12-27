@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:beast/fox",
+  "display": {
+    "icon": {
+      "id": "minecraft:glowstone_dust"
+    },
+    "title": {
+      "translate": "advancements.sternweber.beast_fed.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.beast_fed.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

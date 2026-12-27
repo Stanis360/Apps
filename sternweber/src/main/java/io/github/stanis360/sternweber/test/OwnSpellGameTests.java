@@ -6,6 +6,7 @@ import io.github.stanis360.sternweber.Sternweber;
 import io.github.stanis360.sternweber.block.EyeBlock;
 import io.github.stanis360.sternweber.block.EyeBlockEntity;
 import io.github.stanis360.sternweber.block.LoomBlockEntity;
+import io.github.stanis360.sternweber.logic.BeastKind;
 import io.github.stanis360.sternweber.logic.OwnSpell;
 import io.github.stanis360.sternweber.logic.Shape;
 import io.github.stanis360.sternweber.logic.StarColor;
@@ -13,6 +14,7 @@ import io.github.stanis360.sternweber.magic.OwnCasting;
 import io.github.stanis360.sternweber.magic.Storage;
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -104,6 +106,39 @@ public final class OwnSpellGameTests {
         helper.assertTrue(stored(helper, Items.OAK_LOG) == 6, "Stämme: " + stored(helper, Items.OAK_LOG));
         helper.assertBlockPresent(Blocks.OAK_PLANKS, new BlockPos(7, 2, 4));
         finish(helper);
+    }
+
+    @GameTest(batch = "own2b", template = "empty")
+    public static void crownSparesTheGround(GameTestHelper helper) {
+        LoomBlockEntity loom = setUp(helper);
+        for (BlockPos pos : BlockPos.betweenClosed(4, 2, 4, 8, 6, 4)) {
+            helper.setBlock(pos, Blocks.GRASS_BLOCK);
+        }
+        cast(helper, caster(helper, loom, new Vec3(6.5, 4.5, 9), new Vec3(0, 0, -1)), OwnSpell.Template.VEIN.spell);
+        helper.assertTrue(stored(helper, Items.DIRT) == 1, "Erde: " + stored(helper, Items.DIRT));
+        helper.assertBlockPresent(Blocks.GRASS_BLOCK, new BlockPos(5, 4, 4));
+        finish(helper);
+    }
+
+    /** Jeder Fortschritt, den der Code vergibt, muss auch in den Daten stehen. */
+    @GameTest(batch = "own2b", template = "empty")
+    public static void advancementsExist(GameTestHelper helper) {
+        List<String> names = new ArrayList<>(List.of("root", "own_spell", "storage", "eye", "farm", "all_beasts", "beast_fed", "gate", "beast_gate",
+                "net_light", "net_order", "wood", "swan_effect"));
+        for (OwnSpell.Template template : OwnSpell.Template.values()) {
+            names.add("spell/" + template.id());
+        }
+        for (BeastKind kind : BeastKind.values()) {
+            names.add("beast/" + kind.id());
+        }
+        var manager = helper.getLevel().getServer().getAdvancements();
+        for (String name : names) {
+            helper.assertTrue(manager.get(Sternweber.id(name)) != null, "Fortschritt fehlt: " + name);
+        }
+        for (BeastKind kind : BeastKind.values()) {
+            helper.assertTrue(manager.get(Sternweber.id("all_beasts")).value().criteria().containsKey(kind.id()), "Bedingung fehlt: " + kind);
+        }
+        helper.succeed();
     }
 
     @GameTest(batch = "own3", template = "empty", timeoutTicks = 200)

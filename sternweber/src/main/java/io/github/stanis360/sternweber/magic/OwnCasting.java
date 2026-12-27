@@ -68,6 +68,8 @@ import org.jetbrains.annotations.Nullable;
  */
 public final class OwnCasting {
     private static final TagKey<Block> GROWS = TagKey.create(Registries.BLOCK, Sternweber.id("grows"));
+    /** Boden, auf dem man steht. Eine Ader daraus risse ein Loch in die Insel. */
+    private static final TagKey<Block> GROUND = TagKey.create(Registries.BLOCK, Sternweber.id("ground"));
     private static final int KITE_RADIUS = 2;
     private static final int TRAP_TICKS = 600;
     private static final int TRAP_PULSE = 40;
@@ -158,7 +160,8 @@ public final class OwnCasting {
         } else if (hit instanceof BlockHitResult block && hitSomething) {
             face = block.getDirection();
             if (spell.shape() == Shape.CROWN) {
-                vein(block.getBlockPos(), StarMath.veinSize(caster.power(StarColor.GOLD), gold));
+                vein(block.getBlockPos(), gold > 0 && level.getBlockState(block.getBlockPos()).is(GROUND) ? 1
+                        : StarMath.veinSize(caster.power(StarColor.GOLD), gold));
             } else {
                 square(block.getBlockPos(), Math.max(0, gold - 1));
             }

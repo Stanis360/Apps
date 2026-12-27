@@ -97,6 +97,7 @@ public final class LoomBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof LoomBlockEntity loom) {
+            loom.setUser(player);
             player.openMenu(loom, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

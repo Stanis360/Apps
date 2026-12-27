@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "fox": {
+      "trigger": "minecraft:impossible"
+    },
+    "hare": {
+      "trigger": "minecraft:impossible"
+    },
+    "whale": {
+      "trigger": "minecraft:impossible"
+    },
+    "lion": {
+      "trigger": "minecraft:impossible"
+    },
+    "owl": {
+      "trigger": "minecraft:impossible"
+    },
+    "swan": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:beast/fox",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancements.sternweber.all_beasts.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.all_beasts.description"
+    },
+    "frame": "challenge",
+    "announce_to_chat": false
+  }
+}

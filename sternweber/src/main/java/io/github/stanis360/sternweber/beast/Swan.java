@@ -6,6 +6,7 @@ import io.github.stanis360.sternweber.logic.BeastMath;
 import io.github.stanis360.sternweber.logic.BeastRole;
 import io.github.stanis360.sternweber.logic.StarColor;
 import io.github.stanis360.sternweber.net.FxPayload;
+import io.github.stanis360.sternweber.magic.Progress;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -202,6 +203,7 @@ final class Swan extends Beast {
                         (int) (effect.getDuration() * longer), effect.getAmplifier(), true, false, true)));
                 Vec3 at = player.position().add(0, 1, 0);
                 FxPayload.send(player.serverLevel(), FxPayload.Kind.NOVA, StarColor.WHITE, at, at.add(0, 0.2, 0), 10);
+                Progress.award(player, "swan_effect");
             }
         }
     }

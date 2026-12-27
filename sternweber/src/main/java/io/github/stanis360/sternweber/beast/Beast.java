@@ -7,6 +7,7 @@ import io.github.stanis360.sternweber.logic.BeastKind;
 import io.github.stanis360.sternweber.logic.BeastMath;
 import io.github.stanis360.sternweber.logic.BeastRole;
 import io.github.stanis360.sternweber.logic.SkyDome;
+import io.github.stanis360.sternweber.magic.Progress;
 import io.github.stanis360.sternweber.magic.Storage;
 import io.github.stanis360.sternweber.net.FxPayload;
 import java.util.ArrayList;
@@ -22,6 +23,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.Mth;
@@ -327,6 +329,7 @@ public abstract class Beast {
             return;
         }
         GateBlockEntity.flash(List.of(from, to));
+        Progress.award(level.getServer(), owner, "beast_gate");
         hide();
         beyond = beyond == null ? far : null;
         pos = to.step();
@@ -379,7 +382,13 @@ public abstract class Beast {
 
     /** Bezahlt eine Runde Arbeit mit Sternenlicht. */
     protected boolean pay(LoomBlockEntity loom) {
-        return loom.spendLight(BeastMath.cost(level()));
+        boolean paid = loom.spendLight(BeastMath.cost(level()));
+        if (paid) {
+            MinecraftServer server = loom.getLevel().getServer();
+            Progress.award(server, owner, "beast/" + kind.id());
+            Progress.award(server, owner, "all_beasts", kind.id());
+        }
+        return paid;
     }
 
     private void move(ServerLevel level, Vec3 target) {

@@ -257,6 +257,10 @@ tag(f'{MOD}/tags/block/crystals', [*map(m, ('budding_amethyst', 'pointed_dripsto
     'exposed_cut_copper', 'weathered_cut_copper')), *map(opt, ('ae2:flawless_budding_quartz', 'ae2:flawed_budding_quartz', 'ae2:chipped_budding_quartz',
     'ae2:damaged_budding_quartz', 'extendedae:entro_budding_fully', 'extendedae:entro_budding_mostly', 'extendedae:entro_budding_half',
     'extendedae:entro_budding_hardly', '#c:budding_blocks'))])
+# Hiervon nimmt der Aderlauf nur den einen Block, sonst reißt ein Fehlschuss ein Loch in die Insel.
+tag(f'{MOD}/tags/block/ground', ['#minecraft:dirt', '#minecraft:sand', '#minecraft:base_stone_overworld', '#minecraft:base_stone_nether', '#minecraft:planks', '#minecraft:wooden_slabs',
+    '#minecraft:stone_bricks', *map(m, ('farmland', 'dirt_path', 'gravel', 'cobblestone', 'mossy_cobblestone', 'cobbled_deepslate', 'smooth_stone', 'sandstone', 'end_stone',
+                                        'end_stone_bricks', 'crimson_nylium', 'warped_nylium', 'soul_sand', 'soul_soil', 'snow_block', 'bricks'))])
 BAIT = dict(
     red=(['#c:dusts/redstone', m('blaze_powder'), m('magma_cream'), '#minecraft:coals', opt('#c:ingots/copper')], [m('blaze_rod'), m('netherite_scrap'), '#c:storage_blocks/redstone']),
     gold=(['#c:dusts/glowstone', '#c:ingots/gold', '#c:raw_materials/gold', m('honeycomb'), '#c:crops/wheat'], ['#c:storage_blocks/gold', m('golden_apple'), m('glowstone')]),
@@ -843,7 +847,7 @@ for k, de, en in (('after_gold.red', 'schmilzt die Beute', 'smelts the loot'), (
     t(o + 'does.' + k, de, en)
 for k, de, en, short_de, short_en, hint_de, hint_en in (
     ('melt', 'Schmelzstrahl', 'Melting Beam', 'holt Erz und schmilzt', 'mines and smelts', 'Baut 3 mal 3 Blöcke ab, schmilzt sie und lagert sie ein.', 'Breaks 3 by 3 blocks, smelts them and stores them.'),
-    ('vein', 'Aderlauf', 'Vein Runner', 'ganze Erzadern', 'whole ore veins', 'Baut alles ab, was gleich ist und zusammenhängt, etwa eine Erzader oder einen Baumstamm.', 'Breaks everything alike and connected, such as an ore vein or a trunk.'),
+    ('vein', 'Aderlauf', 'Vein Runner', 'ganze Erzadern', 'whole ore veins', 'Baut alles ab, was gleich ist und zusammenhängt, etwa eine Erzader oder einen Baumstamm. Vom Boden nimmt es nur einen Block.', 'Breaks everything alike and connected, such as an ore vein or a trunk. Takes only one block of plain ground.'),
     ('harvest', 'Erntekreis', 'Harvest Circle', 'ernten und nachsäen', 'harvest and replant', 'Erntet Reifes rund um dich, sät nach und lagert die Ernte ein. Gut für ein Sternenauge.', 'Harvests ripe plants around you, replants and stores the crop. Great for a star eye.'),
     ('grow', 'Wachstumskreis', 'Growth Circle', 'Pflanzen wachsen', 'plants grow', 'Lässt alles rund um dich wachsen. Gut für ein Sternenauge neben dem Erntekreis.', 'Makes everything around you grow. Great for a star eye next to a harvest circle.'),
     ('home', 'Heimweg', 'Way Home', 'zurück zum Webstuhl', 'back to the loom', 'Bringt dich von überall zurück zum Webstuhl, auch aus Nether und End.', 'Takes you back to the loom from anywhere, even from the Nether and the End.'),
@@ -855,5 +859,46 @@ for k, de, en, short_de, short_en, hint_de, hint_en in (
     t(o + 'template.' + k, de, en)
     t(o + 'template.' + k + '.short', short_de, short_en)
     t(o + 'template.' + k + '.hint', hint_de, hint_en)
+
+# ---- Fortschritte, vergeben von magic/Progress
+def advancement(name, parent=None, texts=None, item=None, criteria=('done',), frame='task', trigger=None):
+    data = {'criteria': trigger or {c: {'trigger': 'minecraft:impossible'} for c in criteria}}
+    if parent:
+        data['parent'] = f'{MOD}:{parent}'
+    if texts:
+        key = f'advancements.{MOD}.' + name.replace('/', '.')
+        t(key + '.title', *texts[0])
+        t(key + '.description', *texts[1])
+        data['display'] = {'icon': {'id': item if ':' in item else f'{MOD}:{item}'}, 'title': {'translate': key + '.title'}, 'description': {'translate': key + '.description'},
+                           'frame': frame, 'announce_to_chat': False, **({} if parent else {'background': f'{MOD}:textures/block/night_planks.png', 'show_toast': False})}
+    write(f'data/{MOD}/advancement/{name}.json', data)
+
+
+owns = lambda *items: {'done': {'trigger': 'minecraft:inventory_changed', 'conditions': {'items': [{'items': list(items) if len(items) > 1 else items[0]}]}}}
+advancement('root', None, (('Sternweber', 'Starweaver'), ('Stell einen Sternwebstuhl her', 'Craft a star loom')), 'star_loom', trigger=owns(f'{MOD}:star_loom'))
+advancement('own_spell', 'root', (('Selbst ausgedacht', 'My Own Magic'), ('Wirke einen eigenen Zauber', 'Cast a spell of your own')), 'star_wand')
+advancement('storage', 'own_spell', (('Wohin damit?', 'Where Does It Go?'), ('Wähle mit dem Stab eine Kiste als Lager', 'Pick a chest as storage with the wand')), 'minecraft:chest')
+advancement('eye', 'own_spell', (('Es zaubert von allein', 'It Casts by Itself'), ('Bring einem Sternenauge einen Zauber bei', 'Teach a star eye a spell')), 'star_eye')
+advancement('farm', 'eye', (('Zwei Augen, eine Farm', 'Two Eyes, One Farm'), ('Lass ein Auge ernten und eines wachsen', 'Let one eye harvest and another one grow')), 'minecraft:wheat', ('harvest', 'grow'))
+BEASTS = (('fox', 'Der Fuchs trägt', 'The Fox Carries', 'Dein Fuchs hat etwas abgeholt', 'Your fox picked something up', 'sweet_berries'),
+          ('hare', 'Der Hase hetzt', 'The Hare Hurries', 'Dein Hase macht eine Maschine schneller', 'Your hare speeds up a machine', 'carrot'),
+          ('whale', 'Der Wal gießt ein', 'The Whale Pours', 'Dein Wal hat Wasser oder Fische gebracht', 'Your whale brought water or fish', 'cod'),
+          ('lion', 'Der Löwe wacht', 'The Lion Guards', 'Dein Löwe hat ein Monster angegriffen', 'Your lion attacked a monster', 'gold_ingot'),
+          ('owl', 'Die Eule merkt sich alles', 'The Owl Remembers', 'Deine Eule hat einen Vorrat aufgefüllt', 'Your owl restocked a supply', 'amethyst_shard'),
+          ('swan', 'Der Schwan braut', 'The Swan Brews', 'Dein Schwan hat einen Trank gebraut', 'Your swan brewed a potion', 'glass_bottle'))
+for k, de, en, does_de, does_en, item in BEASTS:
+    advancement('beast/' + k, 'own_spell', ((de, en), (does_de, does_en)), m(item))
+advancement('all_beasts', 'beast/fox', (('Der ganze Himmel hilft', 'The Whole Sky Helps'), ('Lass alle sechs Sternentiere für dich arbeiten', 'Have all six star beasts work for you')), 'minecraft:nether_star',
+            [b[0] for b in BEASTS], 'challenge')
+advancement('beast_fed', 'beast/fox', (('Gut gefüttert', 'Well Fed'), ('Füttere ein Sternentier mit einem Stern', 'Feed a star to a star beast')), 'minecraft:glowstone_dust')
+advancement('gate', 'root', (('Ein Schritt, eine andere Welt', 'One Step, Another World'), ('Geh durch ein Sternentor', 'Walk through a star gate')), 'star_gate')
+advancement('beast_gate', 'gate', (('Fuchs auf Reisen', 'Travelling Fox'), ('Dein Fuchs läuft durch ein Sternentor', 'Your fox runs through a star gate')), 'minecraft:ender_eye')
+advancement('net_light', 'root', (('Licht im ME-Netz', 'Light in the ME Network'), ('Lagere Sternenlicht in AE2', 'Store starlight in AE2')), 'star_dust_blue')
+advancement('net_order', 'net_light', (('Ring auf Bestellung', 'Ring on Demand'), ('Lass den Webstuhl eine Bestellung aus dem ME-Netz erledigen', 'Have the loom complete an order from the ME network')), 'star_dust_violet')
+advancement('wood', 'root', (('Holz, das leuchtet', 'Glowing Wood'), ('Stell Sternenholz her', 'Craft star wood')), 'night_log', trigger=owns(*(f'{MOD}:{w}_log' for w in WOODS)))
+# Ohne Anzeige, nur zum Abfragen
+advancement('swan_effect')
+for k in ('melt', 'vein', 'harvest', 'grow', 'home', 'blink', 'bridge', 'shield', 'frost', 'collect'):
+    advancement('spell/' + k)
 for i, lang in enumerate(('de_de', 'en_us')):
     write(f'assets/{MOD}/lang/{lang}.json', {k: v[i] for k, v in T.items()})

@@ -11,6 +11,7 @@ import io.github.stanis360.sternweber.logic.StarColor;
 import io.github.stanis360.sternweber.logic.StarMath;
 import io.github.stanis360.sternweber.magic.Casting;
 import io.github.stanis360.sternweber.magic.OwnCasting;
+import io.github.stanis360.sternweber.magic.Progress;
 import io.github.stanis360.sternweber.magic.Storage;
 import io.github.stanis360.sternweber.net.BeastsPayload;
 import java.util.List;
@@ -114,6 +115,9 @@ public final class WandItem extends Item {
         context.getPlayer().displayClientMessage(Component.translatable("message.sternweber.storage",
                 level.getBlockState(context.getClickedPos()).getBlock().getName()).withStyle(ChatFormatting.LIGHT_PURPLE), true);
         level.playSound(null, context.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.5f);
+        if (context.getPlayer() instanceof ServerPlayer player) {
+            Progress.award(player, "storage");
+        }
         return InteractionResult.CONSUME;
     }
 
@@ -158,6 +162,9 @@ public final class WandItem extends Item {
         }
         eye.setOwner(player);
         eye.teach(spell, data.loom(), data.own().storage());
+        if (player instanceof ServerPlayer teacher) {
+            Progress.eye(teacher, spell);
+        }
         player.displayClientMessage(eye.describe(), true);
         player.level().playSound(null, eye.getBlockPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 0.9f);
     }
@@ -269,6 +276,7 @@ public final class WandItem extends Item {
         if (!player.hasInfiniteMaterials()) {
             loom.spendLight(spell.cost());
         }
+        Progress.spell(caster, spell);
         player.getCooldowns().addCooldown(stack.getItem(), OwnCasting.cooldown(spell.shape()));
         stack.set(ModContent.WAND_DATA.get(), read(loom, data.loom(), data));
     }

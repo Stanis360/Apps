@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:own_spell",
+  "display": {
+    "icon": {
+      "id": "minecraft:glass_bottle"
+    },
+    "title": {
+      "translate": "advancements.sternweber.beast.swan.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.beast.swan.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

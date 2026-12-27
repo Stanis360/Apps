@@ -49,7 +49,7 @@ Seltene Köder wie Lohenruten, Enderperlen oder Goldblöcke locken Sterne an, di
 
 ## Eigene Zauber
 
-Schleichen und Rechtsklick mit dem Sternenstab öffnet das Menü. Dort wählst du eine Form und klickst bis zu fünf Farben an. Jede Änderung gilt sofort. Der Stab merkt sich sechs Zauber, Schleichen und Mausrad wechselt zwischen ihnen und den Sternbildern. Zehn fertige Zauber stehen unter „Vorlagen“.
+Schleichen und Rechtsklick mit dem Sternenstab öffnet das Menü. Dort wählst du eine Form und klickst bis zu fünf Farben an. Jede Änderung gilt sofort. Der Stab merkt sich sechs Zauber, Schleichen und Mausrad wechselt zwischen ihnen und den Sternbildern. Zehn fertige Zauber stehen unter „Vorlagen“. Der Aderlauf baut ganze Erzadern und Bäume ab, von Boden wie Gras, Stein oder Brettern nimmt er aber nur einen Block, damit die Insel heil bleibt.
 
 | Form | So wirkt der Zauber |
 |---|---|

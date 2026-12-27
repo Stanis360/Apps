@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "sternweber:own_spell",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": {
+      "translate": "advancements.sternweber.storage.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.storage.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false
+  }
+}

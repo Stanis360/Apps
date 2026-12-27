@@ -1,0 +1,29 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "sternweber:star_loom"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "sternweber:star_loom"
+    },
+    "title": {
+      "translate": "advancements.sternweber.root.title"
+    },
+    "description": {
+      "translate": "advancements.sternweber.root.description"
+    },
+    "frame": "task",
+    "announce_to_chat": false,
+    "background": "sternweber:textures/block/night_planks.png",
+    "show_toast": false
+  }
+}
