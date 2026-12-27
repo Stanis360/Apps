@@ -558,7 +558,7 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
     /** Die drei anderen Seiten. */
     private void foot(GuiGraphics g, int x, int y) {
         int needs = needs().size();
-        int w = 120;
+        int w = 118;
         for (Tab next : new Tab[] {Tab.ROOMS, Tab.STORAGE, Tab.HOUSE}) {
             String key = "gui.lebendeswerk.tab." + next.name().toLowerCase(Locale.ROOT);
             Component name = Component.translatable(key);
