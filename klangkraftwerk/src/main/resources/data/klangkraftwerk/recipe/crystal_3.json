@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "LXL",
+    "GSG"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:gems/lapis"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "X": {
+      "item": "klangkraftwerk:crystal_2"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:crystal_3",
+    "count": 1
+  }
+}

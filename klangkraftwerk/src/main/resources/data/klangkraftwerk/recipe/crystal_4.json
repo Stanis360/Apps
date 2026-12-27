@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DSD",
+    "SXS",
+    "DSD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "X": {
+      "item": "klangkraftwerk:crystal_3"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:crystal_4",
+    "count": 1
+  }
+}

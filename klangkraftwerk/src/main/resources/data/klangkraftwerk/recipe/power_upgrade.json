@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RGR",
+    "GSG",
+    "RGR"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:power_upgrade",
+    "count": 1
+  }
+}

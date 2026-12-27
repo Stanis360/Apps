@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "klangkraftwerk:item/heart_tier_2"
+  }
+}

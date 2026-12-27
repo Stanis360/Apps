@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "QXQ",
+    "SGS"
+  ],
+  "key": {
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "G": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "X": {
+      "item": "klangkraftwerk:heart_tier_2"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:heart_tier_3",
+    "count": 1
+  }
+}

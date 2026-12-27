@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS",
+    "RBR",
+    "SCS"
+  ],
+  "key": {
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "C": {
+      "tag": "c:ingots/copper"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    },
+    "B": {
+      "tag": "c:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:heart_tier_2",
+    "count": 1
+  }
+}

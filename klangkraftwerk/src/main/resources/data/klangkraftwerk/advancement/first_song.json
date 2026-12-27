@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "klangkraftwerk:crystal_1"
+    },
+    "title": {
+      "translate": "advancements.klangkraftwerk.first_song"
+    },
+    "description": {
+      "translate": "advancements.klangkraftwerk.first_song.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "klangkraftwerk:root"
+}

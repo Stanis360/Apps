@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SGS",
+    "SXS",
+    "SNS"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "X": {
+      "item": "klangkraftwerk:crystal_4"
+    },
+    "N": {
+      "tag": "c:ingots/netherite"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:crystal_5",
+    "count": 1
+  }
+}

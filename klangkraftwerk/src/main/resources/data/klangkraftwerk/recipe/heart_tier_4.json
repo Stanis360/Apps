@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SDS",
+    "LXL",
+    "SDS"
+  ],
+  "key": {
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "X": {
+      "item": "klangkraftwerk:heart_tier_3"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:heart_tier_4",
+    "count": 1
+  }
+}

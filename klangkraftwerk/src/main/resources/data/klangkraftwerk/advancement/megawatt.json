@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "klangkraftwerk:power_upgrade"
+    },
+    "title": {
+      "translate": "advancements.klangkraftwerk.megawatt"
+    },
+    "description": {
+      "translate": "advancements.klangkraftwerk.megawatt.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "klangkraftwerk:resonance"
+}

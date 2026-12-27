@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "klangkraftwerk:echo_upgrade"
+    },
+    "title": {
+      "translate": "advancements.klangkraftwerk.book_half"
+    },
+    "description": {
+      "translate": "advancements.klangkraftwerk.book_half.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "klangkraftwerk:first_song"
+}

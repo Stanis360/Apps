@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GBG",
+    "BSB",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:dusts/glowstone"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "S": {
+      "item": "klangkraftwerk:sound_shard"
+    }
+  },
+  "result": {
+    "id": "klangkraftwerk:growth_upgrade",
+    "count": 1
+  }
+}

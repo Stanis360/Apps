@@ -1,0 +1,20 @@
+{
+  "display": {
+    "icon": {
+      "id": "klangkraftwerk:heart_tier_5"
+    },
+    "title": {
+      "translate": "advancements.klangkraftwerk.sphere"
+    },
+    "description": {
+      "translate": "advancements.klangkraftwerk.sphere.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "reached": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "klangkraftwerk:megawatt"
+}
