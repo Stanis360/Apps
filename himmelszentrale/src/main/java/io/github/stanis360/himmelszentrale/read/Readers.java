@@ -55,6 +55,17 @@ public final class Readers {
         readers.add("sternweber", () -> new LoomReader());
         readers.add("albtraumfaenger", () -> new DreamReader());
         readers.add("himmelsherz", () -> new HeartReader());
+        readers.add("sternengiesserei", () -> new FoundryReader());
+        readers.add("lebendeswerk", () -> new HouseReader());
+        readers.add("lebendeswerkzeug", () -> new OffshootReader());
+        readers.add("ameisenstaat", () -> new AntReader());
+        readers.add("lagerkrake", () -> new KrakenReader());
+        readers.add("beutegolem", () -> new GolemReader());
+        readers.add("waldriese", () -> new GiantReader());
+        readers.add("wolkenweide", () -> new PastureReader());
+        readers.add("schleimlabor", () -> new SlimeReader());
+        readers.add("traumaquarium", () -> new ReefReader());
+        readers.add("wetterwerkstatt", () -> new WeatherReader());
         return readers;
     }
 
@@ -70,7 +81,17 @@ public final class Readers {
     }
 
     <T extends BlockEntity> void kind(String id, Group group, Class<T> type, Kind.Reader<T> reader) {
-        Kind<T> kind = new Kind<>(id, group, type, reader);
+        kind(id, group, type, "", reader);
+    }
+
+    /** Mit eigenem Namen, wenn der Block nur ein Teil vom Ganzen ist, etwa der Grundstein vom lebenden Haus. */
+    <T extends BlockEntity> void kind(String id, Group group, Class<T> type, String title, Kind.Reader<T> reader) {
+        swarm(id, group, type, 0, title, reader);
+    }
+
+    /** Viele gleiche kleine Anlagen nah beieinander, die nur zusammen eine Kachel bekommen. */
+    <T extends BlockEntity> void swarm(String id, Group group, Class<T> type, int range, String title, Kind.Reader<T> reader) {
+        Kind<T> kind = new Kind<>(id, group, type, range, title, reader);
         BuiltInRegistries.BLOCK_ENTITY_TYPE.getOptional(ResourceLocation.parse(id)).ifPresent(entity -> {
             kinds.put(entity, kind);
             byId.put(id, kind);
@@ -113,6 +134,13 @@ public final class Readers {
 
     interface Worth {
         double of(ItemStack stack);
+    }
+
+    /** Die Anlage selbst und alle gleichen, die mit ihr zusammengehören. */
+    static <T extends BlockEntity> List<T> all(T first, List<BlockEntity> helpers, Class<T> type) {
+        List<T> all = new ArrayList<>(List.of(first));
+        helpers.stream().filter(type::isInstance).map(type::cast).forEach(all::add);
+        return all;
     }
 
     /** Was in diesen Plätzen liegt, zusammengezählt. */

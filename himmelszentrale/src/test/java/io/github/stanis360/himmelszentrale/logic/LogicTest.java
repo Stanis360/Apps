@@ -2,6 +2,7 @@ package io.github.stanis360.himmelszentrale.logic;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.stanis360.himmelszentrale.logic.Tiling.Cell;
@@ -177,5 +178,61 @@ class LogicTest {
         assertEquals("1.5M", Numbers.shorten(1_500_000, false));
         assertEquals("-12,3 Tsd", Numbers.shorten(-12_345, true));
         assertEquals("9,2 Trill", Numbers.shorten(Long.MAX_VALUE, true));
+    }
+
+    // ---------------------------------------------------------------- Inselkarte
+
+    @Test
+    void onlyLargeScreensGetAMap() {
+        assertNull(MapLayout.fit(3, 9, 5));
+        assertNull(MapLayout.fit(16, 1, 5));
+        for (int width = 1; width <= 16; width++) {
+            for (int height = 1; height <= 9; height++) {
+                MapLayout layout = MapLayout.fit(width, height, 27);
+                assertEquals(MapLayout.isLarge(width, height), layout != null, width + "x" + height);
+                if (layout != null) {
+                    assertTrue(layout.mapWidth() > 100 && layout.sideX() > layout.mapWidth(), width + "x" + height);
+                    assertTrue(MapLayout.TOP + layout.cards(52) * (MapLayout.CARD + MapLayout.GAP) < layout.height(), width + "x" + height);
+                }
+            }
+        }
+        assertTrue(MapLayout.fit(8, 4, 5).units() < MapLayout.fit(8, 4, 40).units());
+    }
+
+    @Test
+    void mapShowsEveryMachine() {
+        MapLayout layout = MapLayout.fit(8, 4, 3);
+        List<int[]> places = List.of(new int[] {-120, 5}, new int[] {-3, -60}, new int[] {40, 77});
+        MapLayout.Area area = layout.area(places);
+        for (int[] place : places) {
+            assertTrue(place[0] > area.x() && place[0] < area.x() + area.width(), "X " + place[0]);
+            assertTrue(place[1] > area.z() && place[1] < area.z() + area.depth(), "Z " + place[1]);
+        }
+        MapLayout.Area single = layout.area(List.of(new int[] {7, 7}));
+        assertTrue(single.width() >= 48 && single.depth() >= 32);
+    }
+
+    @Test
+    void crowdedIconsMoveApart() {
+        MapLayout layout = MapLayout.fit(8, 4, 27);
+        int count = 27;
+        float[] x = new float[count];
+        float[] y = new float[count];
+        float[] radius = new float[count];
+        for (int i = 0; i < count; i++) {
+            x[i] = 3 + i % 4 * 2;
+            y[i] = 100 + i % 3;
+            radius[i] = i < 5 ? MapLayout.BIG_ICON : MapLayout.ICON;
+        }
+        layout.spread(x, y, radius);
+        double worst = 0;
+        for (int a = 0; a < count; a++) {
+            assertTrue(x[a] >= radius[a] && x[a] <= layout.mapWidth() - radius[a] && y[a] >= radius[a] && y[a] <= layout.mapHeight() - radius[a]);
+            for (int b = a + 1; b < count; b++) {
+                float space = radius[a] + radius[b];
+                worst = Math.max(worst, Math.min(space - Math.abs(x[a] - x[b]), space - Math.abs(y[a] - y[b])));
+            }
+        }
+        assertTrue(worst < 6, "Zwei Bilder verdecken sich um " + worst);
     }
 }

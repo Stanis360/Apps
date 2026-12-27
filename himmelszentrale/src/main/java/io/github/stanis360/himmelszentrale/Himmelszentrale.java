@@ -6,6 +6,7 @@ import io.github.stanis360.himmelszentrale.net.BoardPayload;
 import io.github.stanis360.himmelszentrale.net.EditPayload;
 import io.github.stanis360.himmelszentrale.net.OpenPayload;
 import io.github.stanis360.himmelszentrale.net.RequestPayload;
+import io.github.stanis360.himmelszentrale.net.TerrainPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -33,6 +34,7 @@ public final class Himmelszentrale {
         modBus.addListener((RegisterPayloadHandlersEvent event) -> {
             PayloadRegistrar registrar = event.registrar("1");
             registrar.playToClient(BoardPayload.TYPE, BoardPayload.STREAM_CODEC, BoardPayload::handle);
+            registrar.playToClient(TerrainPayload.TYPE, TerrainPayload.STREAM_CODEC, TerrainPayload::handle);
             registrar.playToClient(OpenPayload.TYPE, OpenPayload.STREAM_CODEC, OpenPayload::handle);
             registrar.playToClient(AlertPayload.TYPE, AlertPayload.STREAM_CODEC, AlertPayload::handle);
             registrar.playToServer(RequestPayload.TYPE, RequestPayload.STREAM_CODEC, RequestPayload::handle);

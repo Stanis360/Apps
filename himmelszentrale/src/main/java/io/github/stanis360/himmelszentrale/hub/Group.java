@@ -5,7 +5,7 @@ import net.minecraft.network.chat.Component;
 
 /** Die Reiter der Zentrale. */
 public enum Group {
-    RESOURCES, POWER, WORK;
+    RESOURCES, POWER, NATURE, WORK;
 
     public Component title() {
         return Component.translatable("gui.himmelszentrale.group." + name().toLowerCase(Locale.ROOT));

@@ -36,6 +36,7 @@ public final class ClientHub {
     static void clear() {
         board = EMPTY;
         receivedAt = 0;
+        ClientTerrain.clear();
         Marker.clear();
     }
 

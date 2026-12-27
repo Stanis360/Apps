@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.joml.Matrix4f;
@@ -61,6 +62,17 @@ final class WorldCanvas extends Canvas {
         pose.scale(scale, scale, 1);
         font.drawInBatch(text, 0, 0, argb, false, pose.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LIGHT);
         pose.popPose();
+    }
+
+    @Override
+    void image(ResourceLocation texture, float x, float y, float width, float height) {
+        Matrix4f matrix = pose.last().pose();
+        VertexConsumer out = buffers.getBuffer(RenderType.text(texture));
+        float z = depth * step;
+        out.addVertex(matrix, x, y + height, z).setColor(-1).setUv(0, 1).setLight(LIGHT);
+        out.addVertex(matrix, x + width, y + height, z).setColor(-1).setUv(1, 1).setLight(LIGHT);
+        out.addVertex(matrix, x + width, y, z).setColor(-1).setUv(1, 0).setLight(LIGHT);
+        out.addVertex(matrix, x, y, z).setColor(-1).setUv(0, 0).setLight(LIGHT);
     }
 
     @Override

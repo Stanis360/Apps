@@ -136,6 +136,7 @@ public final class HubGameTests {
             helper.assertTrue(!(view.headline().getContents() instanceof TranslatableContents c && c.getKey().endsWith("unreadable")), name + " ist nicht lesbar");
             helper.assertTrue(view.state() != State.ASLEEP, name + " schläft");
             helper.assertTrue(!view.icon().isEmpty(), name + " hat kein Bild");
+            assertTranslated(helper, name, view.name());
             assertTranslated(helper, name, view.headline());
             view.notes().forEach(note -> assertTranslated(helper, name, note));
             view.gauges().forEach(gauge -> assertTranslated(helper, name, gauge.label()));
@@ -147,6 +148,27 @@ public final class HubGameTests {
         }
         List<ResourceLocation> kinds = BuiltInRegistries.BLOCK_ENTITY_TYPE.stream().filter(t -> readers.kind(t) != null).map(BuiltInRegistries.BLOCK_ENTITY_TYPE::getKey).toList();
         helper.assertTrue(read >= kinds.size(), "Nur " + read + " von " + kinds);
+        helper.succeed();
+    }
+
+    /** Viele Schleimgläser nebeneinander sind eine Kachel, und die bleibt, wenn das erste Glas verschwindet. */
+    @GameTest(template = "empty", batch = "schwarm", timeoutTicks = 400)
+    public static void neighbouringJarsShareOneCard(GameTestHelper helper) {
+        Block jar = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("schleimlabor:slime_jar"));
+        if (jar == Blocks.AIR) {
+            helper.succeed();
+            return;
+        }
+        List<BlockPos> places = List.of(new BlockPos(4, 1, 4), new BlockPos(5, 1, 4), new BlockPos(9, 1, 9));
+        places.forEach(pos -> helper.setBlock(pos, jar));
+        for (int left = places.size(); left > 0; left--) {
+            Hub.get().refresh();
+            List<BlockPos> shown = places.stream().filter(pos -> station(helper, pos).isPresent()).toList();
+            helper.assertTrue(shown.size() == 1, left + " Gläser ergeben " + shown.size() + " Kacheln");
+            helper.setBlock(shown.getFirst(), Blocks.AIR);
+        }
+        Hub.get().refresh();
+        helper.assertTrue(places.stream().noneMatch(pos -> station(helper, pos).isPresent()), "Ohne Gläser bleibt eine Kachel stehen");
         helper.succeed();
     }
 

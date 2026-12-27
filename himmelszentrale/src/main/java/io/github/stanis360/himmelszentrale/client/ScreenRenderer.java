@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import io.github.stanis360.himmelszentrale.HubConfig;
 import io.github.stanis360.himmelszentrale.hub.StationView;
 import io.github.stanis360.himmelszentrale.logic.CardGrid;
+import io.github.stanis360.himmelszentrale.logic.MapLayout;
 import io.github.stanis360.himmelszentrale.logic.State;
 import io.github.stanis360.himmelszentrale.net.BoardPayload;
 import io.github.stanis360.himmelszentrale.screen.ScreenBlock;
@@ -33,8 +34,9 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
             return;
         }
         List<StationView> stations = ClientHub.board().stations();
+        MapLayout map = IslandMap.layout(screen, stations);
         CardGrid grid = CardGrid.fit(screen.width(), screen.height(), stations.size());
-        int units = grid == null ? SMALL_UNITS : grid.units();
+        int units = map != null ? map.units() : grid == null ? SMALL_UNITS : grid.units();
         Direction facing = screen.getBlockState().getValue(ScreenBlock.FACING);
 
         pose.pushPose();
@@ -52,6 +54,9 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
         WorldCanvas canvas = new WorldCanvas(pose, buffers, screen.getLevel(), units);
         if (!ClientHub.isFresh()) {
             canvas.textCentered(Component.literal("…"), width / 2, height / 2 - 4, 1, Style.MUTED);
+        } else if (map != null) {
+            pose.translate((width - map.width()) / 2, 0, 0);
+            IslandMap.draw(canvas, map, screen);
         } else if (grid == null) {
             summary(canvas, width, height);
         } else {
@@ -75,15 +80,18 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
         return stations.stream().filter(StationView::isProblem).map(StationView::state).max(State::compareTo).orElse(State.GOOD);
     }
 
-    private static void board(Canvas canvas, CardGrid grid) {
+    /** Welche von mehreren Seiten gerade dran ist. */
+    static int page(int pages) {
+        return (int) (Util.getMillis() / 1000 / HubConfig.PAGE_SECONDS.get() % pages);
+    }
+
+    /** Oben links, ob alles gut ist, oben rechts der Strom. */
+    static void header(Canvas canvas, float width) {
         BoardPayload board = ClientHub.board();
         List<StationView> stations = board.stations();
         long problems = stations.stream().filter(StationView::isProblem).count();
-        int pages = grid.pages(stations.size());
-        int page = (int) (Util.getMillis() / 1000 / HubConfig.PAGE_SECONDS.get() % pages);
-
         State worst = worst(stations);
-        float right = grid.width() - CardGrid.GAP;
+        float right = width - CardGrid.GAP;
         if (board.power() > 0) {
             Component power = Style.rate(board.power());
             canvas.textRight(power, right, 5, 1, Style.POWER);
@@ -96,6 +104,13 @@ final class ScreenRenderer implements BlockEntityRenderer<ScreenBlockEntity> {
                 : problems == 0 ? Component.translatable("gui.himmelszentrale.fine")
                 : problems == 1 ? Component.translatable("gui.himmelszentrale.problem") : Component.translatable("gui.himmelszentrale.problems", problems);
         canvas.fitted(title, CardGrid.GAP + 13, 5, right - CardGrid.GAP - 13, 1, problems == 0 ? Style.GOLD : Style.color(worst));
+    }
+
+    private static void board(Canvas canvas, CardGrid grid) {
+        List<StationView> stations = ClientHub.board().stations();
+        int pages = grid.pages(stations.size());
+        int page = page(pages);
+        header(canvas, grid.width());
 
         if (stations.isEmpty()) {
             int y = CardGrid.HEADER + 6;

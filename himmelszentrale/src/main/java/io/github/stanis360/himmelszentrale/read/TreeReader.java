@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 final class TreeReader implements Readers.ModReader {
     @Override
     public void register(Readers readers) {
-        readers.kind("weltenbaum:root_heart", Group.RESOURCES, HeartBlockEntity.class, TreeReader::tree);
+        readers.kind("weltenbaum:root_heart", Group.NATURE, HeartBlockEntity.class, TreeReader::tree);
         readers.helper("weltenbaum:harvest_basket", "weltenbaum:root_heart", 32);
     }
 

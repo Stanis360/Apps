@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 ZIEL = Path(__file__).parent.parent / "libs/schnittstellen.jar"
-START = re.compile(r"(/block/\w*(Entity|Store|Docked|Haul)|/(ModContent|craft/Order|logic/CityStats|logic/Bait|world/Timeline))(\$\w+)?\.class$"
+START = re.compile(r"(/(block|offshoot)/\w*(Entity|Store|Docked|Haul)|/(ModContent|craft/Order|logic/CityStats|logic/Bait|world/Timeline))(\$\w+)?\.class$"
                    r"|^sonar/fluxnetworks/common/connection/(FluxNetworkData|FluxNetwork|NetworkStatistics)\.class$"
                    r"|^sonar/fluxnetworks/register/RegistryItems\.class$")
 EIGEN = re.compile(r"((?:io/github/stanis360|sonar/fluxnetworks)/[\w/$]+)")

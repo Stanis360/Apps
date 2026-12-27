@@ -10,6 +10,7 @@ public final class HubConfig {
     public static final ModConfigSpec.DoubleValue ALERT_VOLUME;
     public static final ModConfigSpec.IntValue PAGE_SECONDS;
     public static final ModConfigSpec.IntValue VIEW_DISTANCE;
+    public static final ModConfigSpec.BooleanValue ISLAND_MAP;
 
     static {
         ModConfigSpec.Builder server = new ModConfigSpec.Builder();
@@ -25,6 +26,7 @@ public final class HubConfig {
                 .defineInRange("page_seconds", 8, 2, 120);
         VIEW_DISTANCE = client.comment("Bis zu dieser Entfernung in Blöcken zeigen Bildschirme etwas an")
                 .defineInRange("view_distance", 64, 8, 128);
+        ISLAND_MAP = client.comment("Große Bildschirme zeigen die Insel von oben. Ausgeschaltet zeigen sie nur Kacheln.").define("island_map", true);
         CLIENT = client.build();
     }
 

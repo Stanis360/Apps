@@ -6,6 +6,7 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Eine Fläche zum Zeichnen: das Menü oder ein Bildschirm in der Welt. So sehen beide gleich aus. */
@@ -19,6 +20,9 @@ abstract class Canvas {
     abstract void text(FormattedCharSequence text, float x, float y, float scale, int argb);
 
     abstract void item(ItemStack stack, float x, float y, float size);
+
+    /** Ein ganzes Bild, auf diese Fläche gezogen. */
+    abstract void image(ResourceLocation texture, float x, float y, float width, float height);
 
     /** Alles danach liegt über dem, was schon da ist. In der Welt braucht das einen kleinen Abstand. */
     void raise() {}

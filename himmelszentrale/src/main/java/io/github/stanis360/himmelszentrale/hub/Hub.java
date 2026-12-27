@@ -35,6 +35,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -89,6 +90,7 @@ public final class Hub {
     private final Map<ResourceKey<Level>, Set<Long>> chunks = new HashMap<>();
     private final Map<Integer, Station> stations = new HashMap<>();
     private final Set<ScreenBlockEntity> screens = new HashSet<>();
+    private final Terrain terrain;
     private final Set<UUID> watchers = new HashSet<>();
     private final Map<UUID, Integer> greetings = new HashMap<>();
     private final long[] history = new long[HISTORY];
@@ -102,6 +104,7 @@ public final class Hub {
     private Hub(MinecraftServer server) {
         this.server = server;
         known = Known.of(server);
+        terrain = new Terrain(server);
     }
 
     // ---------------------------------------------------------------- Anfang und Ende
@@ -167,7 +170,9 @@ public final class Hub {
         if (ticks % SECOND == 0) {
             sample(readers);
             publish();
+            terrain.publish(screens);
         }
+        terrain.tick();
         ticks++;
     }
 
@@ -209,6 +214,10 @@ public final class Hub {
             Kind<?> kind = readers.kind(entity.getType());
             if (kind != null) {
                 Known.Entry entry = known.placed.get(pos);
+                if (kind.swarm() > 0 && (entry == null || !entry.kind.equals(kind.id())) && joinsSwarm(kind, pos, found)) {
+                    helpers.put(pos, new Kind.Helper(kind.id(), kind.id(), kind.swarm()));
+                    return;
+                }
                 if (entry == null || !entry.kind.equals(kind.id())) {
                     known.placed.put(pos, known.create(kind.id()));
                 }
@@ -233,18 +242,27 @@ public final class Hub {
         });
     }
 
+    /** Ob in der Nähe schon eine gleiche Anlage steht, die für beide spricht. */
+    private boolean joinsSwarm(Kind<?> kind, GlobalPos pos, Map<GlobalPos, BlockEntity> found) {
+        return known.placed.entrySet().stream().anyMatch(e -> e.getValue().kind.equals(kind.id()) && within(e.getKey(), pos, kind.swarm())
+                && (found.containsKey(e.getKey()) || !isLoaded(e.getKey())));
+    }
+
+    private static boolean within(GlobalPos a, GlobalPos b, int range) {
+        BlockPos offset = a.pos().subtract(b.pos());
+        return a.dimension() == b.dimension() && Math.max(Math.abs(offset.getX()), Math.max(Math.abs(offset.getY()), Math.abs(offset.getZ()))) <= range;
+    }
+
     @Nullable
     private Station nearest(GlobalPos pos, Kind.Helper helper) {
         Station best = null;
         double distance = Double.MAX_VALUE;
         for (Station station : stations.values()) {
-            if (station.pos == null || !station.entry.kind.equals(helper.owner()) || station.pos.dimension() != pos.dimension()) {
+            if (station.pos == null || !station.entry.kind.equals(helper.owner()) || !within(station.pos, pos, helper.range())) {
                 continue;
             }
-            BlockPos offset = station.pos.pos().subtract(pos.pos());
-            boolean near = Math.max(Math.abs(offset.getX()), Math.max(Math.abs(offset.getY()), Math.abs(offset.getZ()))) <= helper.range();
             double d = station.pos.pos().distSqr(pos.pos());
-            if (near && d < distance) {
+            if (d < distance) {
                 best = station;
                 distance = d;
             }
@@ -272,14 +290,14 @@ public final class Hub {
             ServerLevel level = server.getLevel(station.pos.dimension());
             BlockEntity entity = isLoaded(station.pos) ? level.getBlockEntity(station.pos.pos()) : null;
             if (entity == null || !kind.type().isInstance(entity)) {
-                sleep(station);
+                sleep(station, kind);
                 continue;
             }
             Item item = entity.getBlockState().getBlock().asItem();
             station.icon = new ItemStack(item);
-            station.title = entity.getBlockState().getBlock().getName();
+            station.title = title(kind, entity.getBlockState().getBlock());
             if (!level.shouldTickBlocksAt(station.pos.pos())) {
-                sleep(station);
+                sleep(station, kind);
                 continue;
             }
             station.helpers.removeIf(BlockEntity::isRemoved);
@@ -330,14 +348,19 @@ public final class Hub {
         }
     }
 
-    private static void sleep(Station station) {
+    private static Component title(Kind<?> kind, Block block) {
+        return kind.title().isEmpty() ? block.getName() : Component.translatable(kind.title());
+    }
+
+    private static void sleep(Station station, Kind<?> kind) {
         if (station.title.getString().isEmpty()) {
             // Nach einem Neustart weiß noch niemand, welcher Block dort steht.
-            ResourceLocation id = ResourceLocation.parse(station.entry.kind);
-            BuiltInRegistries.BLOCK.getOptional(id).ifPresent(block -> {
-                station.icon = new ItemStack(block);
-                station.title = block.getName();
-            });
+            BuiltInRegistries.BLOCK_ENTITY_TYPE.getOptional(ResourceLocation.parse(kind.id()))
+                    .flatMap(type -> BuiltInRegistries.BLOCK.stream().filter(block -> type.isValid(block.defaultBlockState())).findFirst())
+                    .ifPresent(block -> {
+                        station.icon = new ItemStack(block);
+                        station.title = title(kind, block);
+                    });
         }
         station.state = State.ASLEEP;
         station.headline = Report.text("asleep");
@@ -415,13 +438,11 @@ public final class Hub {
     }
 
     private boolean nearScreen(ServerPlayer player) {
-        for (ScreenBlockEntity screen : screens) {
-            if (screen.isController() && screen.getLevel() == player.level()
-                    && screen.getBlockPos().closerToCenterThan(player.position(), SCREEN_RANGE)) {
-                return true;
-            }
-        }
-        return false;
+        return screens.stream().anyMatch(screen -> sees(player, screen));
+    }
+
+    static boolean sees(ServerPlayer player, ScreenBlockEntity screen) {
+        return screen.isController() && screen.getLevel() == player.level() && screen.getBlockPos().closerToCenterThan(player.position(), SCREEN_RANGE);
     }
 
     private List<StationView> views() {
@@ -471,6 +492,7 @@ public final class Hub {
     /** Wer sich anmeldet, erfährt nach ein paar Sekunden, ob in der Zwischenzeit etwas liegen geblieben ist. */
     public void joined(ServerPlayer player) {
         greetings.put(player.getUUID(), GREETING_SECONDS);
+        terrain.forget(player);
     }
 
     private void greet() {
