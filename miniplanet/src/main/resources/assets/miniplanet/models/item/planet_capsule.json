@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "miniplanet:item/planet_capsule"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "miniplanet:full": 1
+      },
+      "model": "miniplanet:item/planet_capsule_full"
+    }
+  ]
+}

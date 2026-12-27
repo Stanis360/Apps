@@ -1,0 +1,42 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "IGD",
+    "ESR",
+    "CLQ"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "G": {
+      "tag": "c:storage_blocks/gold"
+    },
+    "D": {
+      "tag": "c:storage_blocks/diamond"
+    },
+    "E": {
+      "tag": "c:storage_blocks/emerald"
+    },
+    "S": {
+      "item": "miniplanet:star_remnant"
+    },
+    "R": {
+      "tag": "c:storage_blocks/redstone"
+    },
+    "C": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lapis"
+    },
+    "Q": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "id": "miniplanet:blend_crystal",
+    "count": 1
+  }
+}

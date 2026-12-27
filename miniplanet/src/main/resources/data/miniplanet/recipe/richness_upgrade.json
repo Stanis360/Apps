@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    "GQG",
+    "LGL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:gems/lapis"
+    },
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "Q": {
+      "tag": "c:gems/quartz"
+    }
+  },
+  "result": {
+    "id": "miniplanet:richness_upgrade",
+    "count": 1
+  }
+}

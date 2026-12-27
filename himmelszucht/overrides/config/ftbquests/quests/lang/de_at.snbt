@@ -341,7 +341,7 @@
 	]
 	"quest.05368FA7750C58C9.title": "Der trägt das jetzt"
 	"quest.055EDEF54A8ABDFB.quest_desc": [
-		"Sternenplatten sind 120-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick."
+		"Sternenplatten sind 500-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick."
 	]
 	"quest.055EDEF54A8ABDFB.title": "Eine Schale aus Sternen"
 	"quest.0598B9ED1312802D.quest_desc": [
@@ -540,7 +540,8 @@
 	]
 	"quest.0B2603D300D9E1F5.title": "Gesang am Teich"
 	"quest.0B358CB0E38F8711.quest_desc": [
-		"256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer."
+		"256.000 Gegenstände auf einen Punkt, mit einer 256k-Komponente im Kondensator. Oder 64 Materiekugeln in der Reaktionskammer, das braucht nur ein Sechzehntel."
+		"Der Kondensator frisst auch Wasser: Eine Endloszelle Wasser mit Exportbus füttert ihn von selbst."
 	]
 	"quest.0B358CB0E38F8711.title": "Singularität"
 	"quest.0B3987A709D154AF.quest_desc": [
@@ -1167,7 +1168,8 @@
 	]
 	"quest.1C405E545E46F3B7.title": "Sechzehn auf einen Schlag"
 	"quest.1C539B38E443805F.quest_desc": [
-		"Jede weitere bringt 10.000 Erze mehr und wieder vier Sternenreste. Bis zur achten wird der Kern schneller."
+		"Jede weitere bringt 10.000 Erze und zwei Sternenreste mehr als die davor, die zweite also sechs Reste. Bis zur achten wird der Kern schneller."
+		"Nach jeder Supernova kühlt der Kern 20 Minuten ab. Der Planet wächst so lange weiter, und ein eingelegter Zünder wartet."
 		""
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bZwei Supernovas gezündet&r."
 	]
@@ -1680,7 +1682,7 @@
 	]
 	"quest.2BAD28F5DD699D69.title": "Der erste Stein"
 	"quest.2C1E2E10185C888D.quest_desc": [
-		"Jede Erzader bringt 2,5 Prozentpunkte mehr Erz. Auch hier gehen acht Stück."
+		"Jede Erzader bringt 3 Prozentpunkte mehr Erz. Auch hier gehen acht Stück."
 	]
 	"quest.2C1E2E10185C888D.title": "Mehr Erz, weniger Stein"
 	"quest.2C2538C3A7E20313.quest_desc": [
@@ -2275,7 +2277,7 @@
 	]
 	"quest.3D539C15F5058599.title": "Heizt sich selbst"
 	"quest.3D8D5D93B7EF329D.quest_desc": [
-		"512 Singularitäten, 256 Quantenlegierungen, je 4.096 der drei besten Prozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
+		"512 Singularitäten, 256 Quantenlegierungen, 512 Quantenprozessoren, je 4.096 Akkumulations- und Parallelprozessoren, je 64 Blöcke der drei Sternmetalle und 256 Netheritblöcke."
 		"Stell die Aufträge früh ein und lass sie laufen, während du die Strahlen sammelst."
 		"Erst hier, ganz am Ende, brauchst du AE2 wirklich: Singularitäten, Quantenlegierung und Prozessoren kommen aus dem Kapitel „AE2: Das digitale Lager“."
 	]

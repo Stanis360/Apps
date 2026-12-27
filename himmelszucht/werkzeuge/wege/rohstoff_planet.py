@@ -57,7 +57,7 @@ def kapitel(q):
         Jedes Wachstums-Upgrade macht den Planeten 25 % schneller. Bis zu acht passen in den Anker.
         """, "kern2", [("minecraft:coal_block", 4), 30])
     q("erzader", "Mehr Erz, weniger Stein", 8, 3.5, ["miniplanet:richness_upgrade"], """
-        Jede Erzader bringt 2,5 Prozentpunkte mehr Erz. Auch hier gehen acht Stück.
+        Jede Erzader bringt 3 Prozentpunkte mehr Erz. Auch hier gehen acht Stück.
         """, "wachstum", [("minecraft:raw_iron", 16), 30])
     q("verdichtet", "Kompaktes Futter", 2, 2, [("allthecompressed:cobblestone_1x", 2)], """
         Neun Bruchstein zusammengepresst zählen auch neunfach. So passt viel mehr Futter in den Anker.
@@ -128,10 +128,11 @@ def kapitel(q):
         Der vierte Mond braucht einen Sternenrest. Er bringt Amethyst und Enderperlen, und ganz selten einen Barren Sternenmetall.
         """, "supernova", [("minecraft:amethyst_block", 16), 200], "haupt")
     q("zweite_nova", "Noch einmal", 28, 2, [("haken", "Zwei Supernovas gezündet")], """
-        Jede weitere bringt 10.000 Erze mehr und wieder vier Sternenreste. Bis zur achten wird der Kern schneller.
+        Jede weitere bringt 10.000 Erze und zwei Sternenreste mehr als die davor, die zweite also sechs Reste. Bis zur achten wird der Kern schneller.
+        Nach jeder Supernova kühlt der Kern 20 Minuten ab. Der Planet wächst so lange weiter, und ein eingelegter Zünder wartet.
         """, "supernova", [("miniplanet:star_remnant", 1), 400], symbol="miniplanet:nova_igniter")
     q("sternplatten", "Eine Schale aus Sternen", 30, 2, [("miniplanet:star_plate", 8)], """
-        Sternenplatten sind 120-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick.
+        Sternenplatten sind 500-mal so stark wie Kupfer. Eine volle Schale gibt 2 Millionen FE pro Tick.
         """, "zweite_nova", [("miniplanet:shell_cooler", 2), 200], "probe")
     q("mischkristall", "Von allem etwas", 28, -2, ["miniplanet:blend_crystal"], """
         Bau den Mischkristall: ein Sternenrest in der Mitte, außen herum Blöcke aus Eisen, Gold, Diamant, Smaragd, Redstone, Kupfer, Lapis und Amethyst.

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "miniplanet:block/orbit_station"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MEM",
+    "EAE",
+    "MEM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:moss_block"
+    },
+    "E": {
+      "tag": "c:gems/emerald"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    }
+  },
+  "result": {
+    "id": "miniplanet:moon_moss",
+    "count": 1
+  }
+}

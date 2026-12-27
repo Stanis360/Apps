@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "miniplanet:shell_controller"
+    },
+    "title": {
+      "translate": "advancements.miniplanet.shell.title"
+    },
+    "description": {
+      "translate": "advancements.miniplanet.shell.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "shell_controller": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "miniplanet:shell_controller"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "miniplanet:root"
+}

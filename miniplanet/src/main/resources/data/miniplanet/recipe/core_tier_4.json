@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DAD",
+    "EKE",
+    "DAD"
+  ],
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "A": {
+      "item": "minecraft:amethyst_block"
+    },
+    "E": {
+      "tag": "c:gems/emerald"
+    },
+    "K": {
+      "item": "miniplanet:core_tier_3"
+    }
+  },
+  "result": {
+    "id": "miniplanet:core_tier_4",
+    "count": 1
+  }
+}
