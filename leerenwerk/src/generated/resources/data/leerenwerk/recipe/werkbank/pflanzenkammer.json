@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GRG",
+  "DCD"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "D": {
+   "item": "minecraft:dirt"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:pflanzenkammer",
+  "count": 1
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:iron_block"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:platte_eisen",
+   "anzahl": 10,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 200
+}

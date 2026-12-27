@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "muehle",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:gems/fluix"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "ae2:fluix_dust",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 30
+}

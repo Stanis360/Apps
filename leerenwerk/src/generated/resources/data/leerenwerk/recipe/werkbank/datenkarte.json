@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PC",
+  "KP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  },
+  "K": {
+   "item": "leerenwerk:kunststoff"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:datenkarte",
+  "count": 1
+ }
+}

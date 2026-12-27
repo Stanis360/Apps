@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " C ",
+  "CRC",
+  "III"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:leerenbohrer",
+  "count": 1
+ }
+}

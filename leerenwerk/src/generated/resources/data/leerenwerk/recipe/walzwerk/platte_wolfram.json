@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "walzwerk",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:platte_wolfram",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 180,
+ "fe": 20
+}

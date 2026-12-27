@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zelltank",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:bone"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:skeleton_skull",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 60
+}

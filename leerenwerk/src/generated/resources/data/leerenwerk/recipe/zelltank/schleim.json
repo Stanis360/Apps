@@ -1,0 +1,33 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zelltank",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:slime_ball"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:slime_ball",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 60
+}

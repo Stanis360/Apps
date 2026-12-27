@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GUG",
+  "GRG",
+  "PCP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "U": {
+   "item": "leerenwerk:pumpe"
+  },
+  "P": {
+   "tag": "c:plates/aluminum"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_2"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:zelltank",
+  "count": 1
+ }
+}

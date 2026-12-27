@@ -1,0 +1,48 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "chipfertigung",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:platine_1"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:chip_2"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_1"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:widerstand"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:nuggets/solder"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:schaltkreis_2",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 80
+}

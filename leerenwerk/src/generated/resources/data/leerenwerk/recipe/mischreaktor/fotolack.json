@@ -1,0 +1,32 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:magenta_dye"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:harz",
+   "menge": 200
+  },
+  {
+   "fluid": "leerenwerk:reinstwasser",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:fotolack",
+   "menge": 300
+  }
+ ],
+ "ticks": 120,
+ "fe": 60
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PUP",
+  "TRT",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "U": {
+   "item": "leerenwerk:pumpe"
+  },
+  "T": {
+   "item": "leerenwerk:tank"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_2"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:trennsaeule",
+  "count": 1
+ }
+}

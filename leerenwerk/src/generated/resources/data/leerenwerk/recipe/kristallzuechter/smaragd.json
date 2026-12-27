@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:staub_aluminium"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:quarzstaub"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:reinstwasser",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:emerald",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 40
+}

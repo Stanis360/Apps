@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  " R ",
+  "DDD"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "M": {
+   "item": "leerenwerk:magnetspule"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "D": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:magnetkran",
+  "count": 1
+ }
+}

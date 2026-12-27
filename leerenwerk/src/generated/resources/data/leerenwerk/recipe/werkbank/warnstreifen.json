@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PYP",
+  "BPB",
+  "PYP"
+ ],
+ "key": {
+  "P": {
+   "item": "leerenwerk:reinraumplatte"
+  },
+  "Y": {
+   "item": "minecraft:yellow_dye"
+  },
+  "B": {
+   "item": "minecraft:black_dye"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:warnstreifen",
+  "count": 16
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zelltank",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:blaze_rod"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:phantom_membrane"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:staub_silber"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:ghast_tear",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 60
+}

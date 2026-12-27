@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:barren_hartmetall"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:klumpen_hartmetall",
+  "count": 9
+ }
+}

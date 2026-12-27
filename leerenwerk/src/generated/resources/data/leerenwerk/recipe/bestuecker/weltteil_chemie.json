@@ -1,0 +1,53 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:kunststoffplatte"
+   },
+   "anzahl": 512
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:nullkern"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:pumpe"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenkristall"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_4"
+   },
+   "anzahl": 128
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:nullfluid",
+   "menge": 8000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:weltteil_chemie",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 2400,
+ "fe": 20000
+}

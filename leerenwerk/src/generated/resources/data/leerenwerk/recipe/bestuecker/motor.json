@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/copper"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/redstone"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:motor",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 60
+}

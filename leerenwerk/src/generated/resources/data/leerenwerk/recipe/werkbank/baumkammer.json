@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GRG",
+  "LCL"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "L": {
+   "tag": "minecraft:logs"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:baumkammer",
+  "count": 1
+ }
+}

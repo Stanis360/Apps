@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "gasverfluessiger",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:helium",
+   "menge": 500
+  },
+  {
+   "fluid": "leerenwerk:fluessigstickstoff",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:fluessighelium",
+   "menge": 250
+  },
+  {
+   "fluid": "leerenwerk:stickstoff",
+   "menge": 80
+  }
+ ],
+ "ticks": 160,
+ "fe": 300
+}

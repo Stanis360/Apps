@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:rohstaub_eisen"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:iron_ingot",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 30
+}

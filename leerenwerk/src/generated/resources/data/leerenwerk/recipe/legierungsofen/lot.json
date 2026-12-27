@@ -1,0 +1,30 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tin"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/lead"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_lot",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 40
+}

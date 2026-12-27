@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PKP",
+  "KRK",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/bronze"
+  },
+  "K": {
+   "tag": "c:wires/copper"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:magnetabscheider",
+  "count": 1
+ }
+}

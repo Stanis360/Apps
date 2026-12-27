@@ -1,0 +1,31 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:biooel",
+   "menge": 1000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:schwefel",
+   "anzahl": 1,
+   "chance": 0.3
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:ethylen",
+   "menge": 400
+  },
+  {
+   "fluid": "leerenwerk:methan",
+   "menge": 400
+  }
+ ],
+ "ticks": 120,
+ "fe": 60
+}

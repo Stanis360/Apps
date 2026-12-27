@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  "AAA",
+  "AAA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:nuggets/titanium"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:barren_titan",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "DRD",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "L": {
+   "item": "leerenwerk:linse"
+  },
+  "D": {
+   "tag": "c:wires/copper"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:lithograf",
+  "count": 1
+ }
+}

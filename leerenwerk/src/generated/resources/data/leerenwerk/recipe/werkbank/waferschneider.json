@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "DRD",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "D": {
+   "tag": "c:gems/quartz"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:waferschneider",
+  "count": 1
+ }
+}

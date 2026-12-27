@@ -1,0 +1,30 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:netherite_scrap"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/gold"
+   },
+   "anzahl": 4
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:netherite_ingot",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 40
+}

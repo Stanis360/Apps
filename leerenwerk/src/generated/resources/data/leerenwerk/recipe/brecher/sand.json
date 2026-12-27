@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "brecher",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:gravels"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:sand",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "id": "minecraft:flint",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 20
+}

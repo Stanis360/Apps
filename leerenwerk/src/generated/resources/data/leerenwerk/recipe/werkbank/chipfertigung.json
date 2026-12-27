@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "DRD",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "D": {
+   "tag": "c:wires/gold"
+  },
+  "S": {
+   "tag": "c:storage_blocks/redstone"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:chipfertigung",
+  "count": 1
+ }
+}

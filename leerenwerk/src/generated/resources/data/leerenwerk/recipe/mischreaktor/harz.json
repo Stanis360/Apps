@@ -1,0 +1,32 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:steinsalz"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:ethylen",
+   "menge": 250
+  },
+  {
+   "fluid": "leerenwerk:chlor",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:harz",
+   "menge": 400
+  }
+ ],
+ "ticks": 120,
+ "fe": 60
+}

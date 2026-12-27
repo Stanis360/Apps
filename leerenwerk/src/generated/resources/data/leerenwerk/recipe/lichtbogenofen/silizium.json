@@ -1,0 +1,30 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:quarzstaub"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:kohlenstaub"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "ae2:silicon",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 120,
+ "fe": 30
+}

@@ -1,0 +1,30 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:graphit"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:kunststoff"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:kohlefaser",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 120,
+ "fe": 200
+}

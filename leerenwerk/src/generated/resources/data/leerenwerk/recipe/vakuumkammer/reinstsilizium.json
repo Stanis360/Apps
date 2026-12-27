@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:silicon"
+   },
+   "anzahl": 8
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:argon",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:siliziumstab",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 160
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "P P",
+  "GRG",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/lead"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:saeurebad",
+  "count": 1
+ }
+}

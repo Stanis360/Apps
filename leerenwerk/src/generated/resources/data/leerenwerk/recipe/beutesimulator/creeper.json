@@ -1,0 +1,28 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:zellkultur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [
+  {
+   "item": "minecraft:gunpowder"
+  }
+ ],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:gunpowder",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 120
+}

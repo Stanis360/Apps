@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PKP",
+  "URU",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/aluminum"
+  },
+  "K": {
+   "item": "leerenwerk:kuehlspirale"
+  },
+  "U": {
+   "item": "leerenwerk:pumpe"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_3"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:gasverfluessiger",
+  "count": 1
+ }
+}

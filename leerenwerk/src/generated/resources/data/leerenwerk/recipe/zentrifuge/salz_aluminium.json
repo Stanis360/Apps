@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:salz_aluminium"
+   },
+   "anzahl": 5
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:konzentrat_aluminium",
+   "anzahl": 8,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:salz_titan",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 80
+}

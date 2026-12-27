@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:vakuumroehre"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:magnetspule"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/titanium_steel"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:strahlrohr",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 240,
+ "fe": 160
+}

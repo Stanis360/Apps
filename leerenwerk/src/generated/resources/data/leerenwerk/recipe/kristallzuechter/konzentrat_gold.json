@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:konzentrat_gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:reinstwasser",
+   "menge": 20
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:kristall_gold",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 40,
+ "fe": 40
+}

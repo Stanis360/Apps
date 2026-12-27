@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "lithograf",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:wafer"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:nuggets/gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:schwefelsaeure",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:wafer_2",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 80
+}

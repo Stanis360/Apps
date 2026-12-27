@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:salz_iridium"
+   },
+   "anzahl": 5
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:konzentrat_iridium",
+   "anzahl": 8,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:salz_niob",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 800,
+ "fe": 80
+}

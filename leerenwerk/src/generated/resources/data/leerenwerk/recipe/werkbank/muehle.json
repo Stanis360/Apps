@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "PRP",
+  "SPS"
+ ],
+ "key": {
+  "S": {
+   "tag": "c:stones"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:muehle",
+  "count": 1
+ }
+}

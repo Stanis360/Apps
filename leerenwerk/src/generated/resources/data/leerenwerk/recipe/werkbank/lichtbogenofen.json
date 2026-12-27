@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "CCC",
+  "GRG",
+  "BBB"
+ ],
+ "key": {
+  "C": {
+   "tag": "c:ingots/copper"
+  },
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "B": {
+   "item": "minecraft:brick"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:lichtbogenofen",
+  "count": 1
+ }
+}

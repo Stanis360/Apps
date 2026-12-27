@@ -1,0 +1,34 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "naehrstoffmischer",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:biomasse"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 1000
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:naehrloesung",
+   "menge": 1000
+  }
+ ],
+ "ticks": 80,
+ "fe": 20
+}

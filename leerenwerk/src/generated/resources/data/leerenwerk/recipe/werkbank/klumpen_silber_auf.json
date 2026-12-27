@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:barren_silber"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:klumpen_silber",
+  "count": 9
+ }
+}

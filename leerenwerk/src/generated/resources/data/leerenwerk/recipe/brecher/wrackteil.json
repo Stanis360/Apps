@@ -1,0 +1,34 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "brecher",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:wrackteil"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:staub_stahl",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:staub_aluminium",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "id": "leerenwerk:staub_titan",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 120,
+ "fe": 20
+}

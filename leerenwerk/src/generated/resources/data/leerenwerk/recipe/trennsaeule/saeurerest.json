@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:saeurerest",
+   "menge": 1000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:staub_kupfer",
+   "anzahl": 1,
+   "chance": 0.1
+  },
+  {
+   "id": "leerenwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.03
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:schwefelsaeure",
+   "menge": 400
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 400
+  }
+ ],
+ "ticks": 160,
+ "fe": 60
+}

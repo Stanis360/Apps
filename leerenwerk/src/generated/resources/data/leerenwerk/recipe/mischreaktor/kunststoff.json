@@ -1,0 +1,26 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:ethylen",
+   "menge": 500
+  },
+  {
+   "fluid": "leerenwerk:sauerstoff",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:kunststoff",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 120,
+ "fe": 60
+}

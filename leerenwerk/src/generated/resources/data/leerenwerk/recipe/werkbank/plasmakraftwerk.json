@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "PRP",
+  "CPC"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:supraspule"
+  },
+  "P": {
+   "tag": "c:plates/tungsten_carbide"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_4"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_4"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:plasmakraftwerk",
+  "count": 1
+ }
+}

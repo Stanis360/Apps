@@ -1,0 +1,39 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "brecher",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:schrott"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:iron_nugget",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:klumpen_kupfer",
+   "anzahl": 1,
+   "chance": 0.6
+  },
+  {
+   "id": "leerenwerk:klumpen_zinn",
+   "anzahl": 1,
+   "chance": 0.4
+  },
+  {
+   "id": "leerenwerk:klumpen_blei",
+   "anzahl": 1,
+   "chance": 0.3
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 20
+}

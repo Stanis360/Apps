@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:salz_niob"
+   },
+   "anzahl": 5
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:konzentrat_niob",
+   "anzahl": 8,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:salz_wolfram",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 480,
+ "fe": 80
+}

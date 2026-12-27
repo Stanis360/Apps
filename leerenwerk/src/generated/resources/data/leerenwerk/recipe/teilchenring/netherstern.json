@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenkristall"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:diamond_block"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:plasma",
+   "menge": 1000
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:nether_star",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 800,
+ "fe": 6000
+}

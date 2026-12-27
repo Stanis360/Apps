@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "magnetabscheider",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:rohstaub_gold"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:staub_gold",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.08
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 40
+}

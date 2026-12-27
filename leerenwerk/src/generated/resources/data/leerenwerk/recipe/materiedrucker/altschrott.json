@@ -1,0 +1,26 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "minecraft:ancient_debris"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:plasma",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "minecraft:ancient_debris",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 1500
+}

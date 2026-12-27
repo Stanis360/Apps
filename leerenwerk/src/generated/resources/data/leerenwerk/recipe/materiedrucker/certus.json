@@ -1,0 +1,26 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "eingaben": [],
+ "proben": [
+  {
+   "item": "ae2:certus_quartz_crystal"
+  }
+ ],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:plasma",
+   "menge": 100
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "ae2:certus_quartz_crystal",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 1500
+}

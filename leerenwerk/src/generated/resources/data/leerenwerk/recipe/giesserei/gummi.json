@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "giesserei",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:kohlenstaub"
+   },
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:schwefel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:biooel",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:gummi",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 100,
+ "fe": 40
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PKP",
+  "KRK",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium_steel"
+  },
+  "K": {
+   "item": "leerenwerk:kuehlspirale"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_3"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:kaeltekammer",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PSP",
+  "MCM",
+  "PSP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "S": {
+   "item": "minecraft:lava_bucket"
+  },
+  "M": {
+   "item": "minecraft:cactus"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:modul_ueberlauf",
+  "count": 1
+ }
+}

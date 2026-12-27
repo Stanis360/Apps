@@ -1,0 +1,39 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABC",
+  "NKN",
+  "DEF"
+ ],
+ "key": {
+  "A": {
+   "item": "leerenwerk:weltteil_zerlegen"
+  },
+  "B": {
+   "item": "leerenwerk:weltteil_schmelzen"
+  },
+  "C": {
+   "item": "leerenwerk:weltteil_chemie"
+  },
+  "D": {
+   "item": "leerenwerk:weltteil_elektronik"
+  },
+  "E": {
+   "item": "leerenwerk:weltteil_hochtechnik"
+  },
+  "F": {
+   "item": "leerenwerk:weltteil_leben"
+  },
+  "N": {
+   "item": "leerenwerk:nullkern"
+  },
+  "K": {
+   "item": "leerenwerk:rahmen_5"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:weltmaschine",
+  "count": 1
+ }
+}

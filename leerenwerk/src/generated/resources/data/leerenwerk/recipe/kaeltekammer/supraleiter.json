@@ -1,0 +1,46 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "kaeltekammer",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:wires/niobium"
+   },
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/silver"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/tin"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessighelium",
+   "menge": 250
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:barren_supraleiter",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:helium",
+   "menge": 150
+  }
+ ],
+ "ticks": 300,
+ "fe": 200
+}

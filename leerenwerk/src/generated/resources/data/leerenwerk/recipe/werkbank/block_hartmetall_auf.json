@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "leerenwerk:block_hartmetall"
+  }
+ ],
+ "result": {
+  "id": "leerenwerk:barren_hartmetall",
+  "count": 9
+ }
+}

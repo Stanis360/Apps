@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PDP",
+  "SRS",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium_steel"
+  },
+  "D": {
+   "item": "minecraft:diamond_block"
+  },
+  "S": {
+   "item": "leerenwerk:sensor"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_3"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:laserschneider",
+  "count": 1
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "ORO",
+  "BBB"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "C": {
+   "tag": "c:plates/copper"
+  },
+  "O": {
+   "item": "minecraft:furnace"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "B": {
+   "item": "minecraft:brick"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:legierungsofen",
+  "count": 1
+ }
+}

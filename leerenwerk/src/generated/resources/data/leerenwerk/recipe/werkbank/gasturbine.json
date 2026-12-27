@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "HRH",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/invar"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "H": {
+   "item": "leerenwerk:heizspule"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_2"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:gasturbine",
+  "count": 1
+ }
+}

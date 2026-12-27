@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SS",
+  "SS"
+ ],
+ "key": {
+  "S": {
+   "item": "leerenwerk:reinraumplatte"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumfliese",
+  "count": 4
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PCP",
+  "MRM",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/tungsten_carbide"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_4"
+  },
+  "M": {
+   "item": "leerenwerk:laserdiode"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_4"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:ausbau_4",
+  "count": 1
+ }
+}

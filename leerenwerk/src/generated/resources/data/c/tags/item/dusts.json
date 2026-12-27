@@ -1,0 +1,27 @@
+{
+ "values": [
+  "#c:dusts/iron",
+  "#c:dusts/copper",
+  "#c:dusts/gold",
+  "#c:dusts/tin",
+  "#c:dusts/lead",
+  "#c:dusts/silver",
+  "#c:dusts/nickel",
+  "#c:dusts/aluminum",
+  "#c:dusts/lithium",
+  "#c:dusts/cobalt",
+  "#c:dusts/titanium",
+  "#c:dusts/tungsten",
+  "#c:dusts/niobium",
+  "#c:dusts/iridium",
+  "#c:dusts/bronze",
+  "#c:dusts/steel",
+  "#c:dusts/solder",
+  "#c:dusts/electrum",
+  "#c:dusts/invar",
+  "#c:dusts/titanium_steel",
+  "#c:dusts/tungsten_carbide",
+  "#c:dusts/superconductor",
+  "#c:dusts/void_steel"
+ ]
+}

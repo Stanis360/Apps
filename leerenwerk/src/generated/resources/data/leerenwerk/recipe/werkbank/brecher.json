@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "FIF",
+  " R ",
+  "CIC"
+ ],
+ "key": {
+  "F": {
+   "item": "minecraft:flint"
+  },
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "C": {
+   "tag": "c:ingots/copper"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:brecher",
+  "count": 1
+ }
+}

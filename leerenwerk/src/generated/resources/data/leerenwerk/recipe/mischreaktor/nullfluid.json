@@ -1,0 +1,32 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenkristall"
+   },
+   "anzahl": 2
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fluessighelium",
+   "menge": 500
+  },
+  {
+   "fluid": "leerenwerk:leerennebel",
+   "menge": 500
+  }
+ ],
+ "ausgaben": [],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:nullfluid",
+   "menge": 500
+  }
+ ],
+ "ticks": 400,
+ "fe": 1000
+}

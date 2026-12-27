@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "giesserei",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:plates/steel"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:gummi"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:rahmen_1"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:rahmen_2",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 40
+}

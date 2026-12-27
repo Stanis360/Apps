@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "ERE",
+  "PCP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/tin"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "E": {
+   "item": "minecraft:bucket"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:naehrstoffmischer",
+  "count": 1
+ }
+}

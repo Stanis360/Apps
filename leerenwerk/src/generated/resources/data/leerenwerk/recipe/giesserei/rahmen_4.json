@@ -1,0 +1,36 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "giesserei",
+ "eingaben": [
+  {
+   "zutat": {
+    "tag": "c:plates/tungsten_carbide"
+   },
+   "anzahl": 6
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:kohlefaser"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:rahmen_3"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:rahmen_4",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 320,
+ "fe": 400
+}

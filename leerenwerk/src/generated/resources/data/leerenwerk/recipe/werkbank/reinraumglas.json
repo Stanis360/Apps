@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "GEG",
+  "GGG"
+ ],
+ "key": {
+  "G": {
+   "tag": "c:glass_blocks/colorless"
+  },
+  "E": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumglas",
+  "count": 16
+ }
+}

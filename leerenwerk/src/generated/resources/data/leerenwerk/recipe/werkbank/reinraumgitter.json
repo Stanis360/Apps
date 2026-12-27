@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "E E",
+  " E ",
+  "E E"
+ ],
+ "key": {
+  "E": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumgitter",
+  "count": 16
+ }
+}

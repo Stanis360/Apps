@@ -1,0 +1,35 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:leerenstaub"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:strahlrohr"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:leerenkristall",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:strahlrohr",
+   "anzahl": 1,
+   "chance": 0.95
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 300,
+ "fe": 2000
+}

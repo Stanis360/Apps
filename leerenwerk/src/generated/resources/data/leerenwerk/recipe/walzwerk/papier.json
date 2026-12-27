@@ -1,0 +1,24 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "walzwerk",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "minecraft:sugar_cane"
+   },
+   "anzahl": 3
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "minecraft:paper",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 60,
+ "fe": 20
+}

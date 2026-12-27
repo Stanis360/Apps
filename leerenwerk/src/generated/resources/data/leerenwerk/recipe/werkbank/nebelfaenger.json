@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "SRS",
+  "PUP"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "P": {
+   "tag": "c:plates/bronze"
+  },
+  "U": {
+   "item": "minecraft:bucket"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:nebelfaenger",
+  "count": 1
+ }
+}

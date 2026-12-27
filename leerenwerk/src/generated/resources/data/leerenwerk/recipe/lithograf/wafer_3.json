@@ -1,0 +1,39 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "lithograf",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:wafer"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:fotolack",
+   "menge": 50
+  },
+  {
+   "fluid": "leerenwerk:aetzmittel",
+   "menge": 50
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:wafer_3",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 200,
+ "fe": 160
+}

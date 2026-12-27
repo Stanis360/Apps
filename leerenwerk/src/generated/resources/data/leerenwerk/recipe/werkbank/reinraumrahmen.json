@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "SES",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:light_gray_concrete"
+  },
+  "E": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumrahmen",
+  "count": 16
+ }
+}

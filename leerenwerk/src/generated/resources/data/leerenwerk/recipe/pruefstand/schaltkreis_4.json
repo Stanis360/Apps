@@ -1,0 +1,29 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "pruefstand",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:schaltkreis_4_roh"
+   },
+   "anzahl": 1
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:schaltkreis_4",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "id": "leerenwerk:chip_4",
+   "anzahl": 1,
+   "chance": 0.2
+  }
+ ],
+ "fluessig_aus": [],
+ "ticks": 160,
+ "fe": 400
+}
