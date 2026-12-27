@@ -7,7 +7,7 @@ ServerEvents.recipes(event => {
     O: '#c:obsidians',
     P: '#c:ender_pearls',
     M: ['allthecompressed:cobblestone_3x', 'ae2:matter_ball'],
-    G: ['stadtimglas:gearbox', 'mekanism:steel_casing']
+    G: 'stadtimglas:gearbox'
   }).id('himmelszucht:loch_sockel')
 
   event.remove({ id: 'schwarzesloch:ring_tier_4' })

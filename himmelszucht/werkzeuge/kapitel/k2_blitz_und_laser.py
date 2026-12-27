@@ -68,7 +68,7 @@ def kapitel(Kapitel):
     # --- Abschluss --------------------------------------------------------
     q("erzstrasse", "Die Erzstraße", 14, 1, [("minecraft:gold_ingot", 64), ("minecraft:iron_ingot", 256), ("minecraft:copper_ingot", 256)], """
         Rohstoffe, Kiste, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet.
-        Womit du schmilzt, ist egal: ein paar schnelle Öfen reichen. Mehr Barren aus jedem Erz bringen die Sternengießerei und Mekanism, beide haben ihr eigenes freiwilliges Kapitel.
+        Womit du schmilzt, ist egal: ein paar schnelle Öfen reichen. Mehr Barren aus jedem Erz bringen die Sternengießerei und das lebende Haus, beide haben ihr eigenes freiwilliges Kapitel.
         """, "lagersteuerung", [("minecraft:iron_block", 8), 100], "haupt",
       symbol="minecraft:iron_ingot")
     k.meilenstein("roh3", "Tiefer hinein", 18, 0, """

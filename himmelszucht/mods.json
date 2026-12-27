@@ -98,13 +98,6 @@
   "seite": "https://www.curseforge.com/minecraft/mc-mods/applied-flux"
  },
  {
-  "name": "Applied Mekanistics",
-  "projekt": 574300,
-  "datei": 7096962,
-  "jar": "Applied-Mekanistics-1.6.3.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/applied-mekanistics"
- },
- {
   "name": "Architectury API",
   "projekt": 419699,
   "datei": 9608861,
@@ -740,20 +733,6 @@
   "datei": 7952621,
   "jar": "megacells-4.11.0.jar",
   "seite": "https://www.curseforge.com/minecraft/mc-mods/mega-cells"
- },
- {
-  "name": "Mekanism",
-  "projekt": 268560,
-  "datei": 7904058,
-  "jar": "Mekanism-1.21.1-10.7.19.85.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/mekanism"
- },
- {
-  "name": "Mekanism Tools",
-  "projekt": 268567,
-  "datei": 7904062,
-  "jar": "MekanismTools-1.21.1-10.7.19.85.jar",
-  "seite": "https://www.curseforge.com/minecraft/mc-mods/mekanism-tools"
  },
  {
   "name": "MezzConfig",

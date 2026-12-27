@@ -1,6 +1,6 @@
 # Himmelszucht
 
-Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, bei dem sich jeder Durchgang anders spielt. Du wählst am Anfang eine Startinsel, einen Weg zu Rohstoffen und einen Weg zu Strom. Danach kommen eine winzige Stadt, die für dich baut, ein Schwarzes Loch für Mob-Beute und ein Baum, der fast alles trägt. Nebenbei fängst du fremde Inseln mit der Harpune, und unter deiner Insel hängt ein Spiegelbild, das alles rückwärts macht. Technik kommt aus AE2 und Mekanism.
+Skyblock-Modpack für Minecraft 1.21.1 mit NeoForge 21.1.265, bei dem sich jeder Durchgang anders spielt. Du wählst am Anfang eine Startinsel, einen Weg zu Rohstoffen und einen Weg zu Strom. Danach kommen eine winzige Stadt, die für dich baut, ein Schwarzes Loch für Mob-Beute und ein Baum, der fast alles trägt. Nebenbei fängst du fremde Inseln mit der Harpune, und unter deiner Insel hängt ein Spiegelbild, das alles rückwärts macht. Technik kommt aus AE2 und einem Haus, das lebt.
 
 ## Spielen
 
@@ -41,7 +41,6 @@ Startinseln: Allein im Nichts, Kirschhain, Vergessene Oase, Eisscholle, Pilzgart
 | Sturmzucht | Strom-Weg: Züchte ein Gewitter und fang seine Blitze | 16 |
 | Vulkanzucht | Strom-Weg: Lass einen Berg wachsen und fang auf, was er ausspuckt | 22 |
 | AE2: Das digitale Lager | freiwillig: AE2, Extended AE, Advanced AE, MEGA Cells, Applied Flux und die anderen Zusätze | 40 |
-| Mekanism, wenn du magst | freiwillig: Erz verdoppeln, Maschinen, Fabriken und das Meka-Werkzeug | 16 |
 | Ars Nouveau | freiwillig: Ars Nouveau und Ars Elemental | 13 |
 | Sternweber: Deine Magie | freiwillig: eigene Zauber, Sternenaugen, sechs Sternentiere, Tore zwischen den Welten, Licht im ME-Netz | 19 |
 | Laser, Rohre und Router | freiwillig: LaserIO, Pipez, Modular Routers | 9 |
@@ -100,16 +99,16 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 - **Steingenerator** (Cobblegen Galore): Wasser auf eine Seite, Lava gegenüber, und er macht von selbst Bruchstein. Er gibt ihn nach oben ab, in eine Truhe oder direkt in den Planeten-Anker. Der erste kostet nur glatten Stein und Stämme, sechs schnellere gibt es dazu.
 - **Wetterwerkstatt**: Gewitter und Sonnensturm laden Akkus nur ein Viertel so schnell wie in der Mod allein, weil Strom hier von deinem Strom-Weg kommen soll.
 - **Lebendes Werkzeug** (freiwillig): Aus einem Metall-Ei schlüpft dein Werkzeug für alles. Es frisst Metall, lernt, was du oft tust, geht nie kaputt und treibt Ableger, die abbauen, setzen und klicken. Es ersetzt Just Dire Things.
-- **Das Haus, das lebt** (freiwillig): Ein begehbares Haus, in dem Organe hängen statt Maschinen. Es frisst Erz aus der Kiste neben der Haustür, holt bis zu fünf Barren aus jedem Roherz, macht Stahl, Säure und Gase und wächst von der Hütte zur Residenz. Am Ende bauen seine Arme dir einen Anzug, der im Haus lädt und mit Modulen läuft, springt, heilt und fliegt (Taste K). Vier Stile und Wohnräume gibt es kostenlos. Mit einem ME-Kabel an der Wand bestellst du bei ihm über AE2 ohne Muster, und die letzte Größe baut ein Rechenzentrum für dein ME-Netz an. Halte 18 × 14 Blöcke Platz frei, später 27 × 19, ganz am Ende 51 × 28. Mekanism bleibt vorerst daneben im Pack.
+- **Das Haus, das lebt** (freiwillig): Ein begehbares Haus, in dem Organe hängen statt Maschinen. Es frisst Erz aus der Kiste neben der Haustür, holt bis zu fünf Barren aus jedem Roherz, macht Stahl, Säure und Gase und wächst von der Hütte zur Residenz. Am Ende bauen seine Arme dir einen Anzug, der im Haus lädt und mit Modulen läuft, springt, heilt und fliegt (Taste K). Vier Stile und Wohnräume gibt es kostenlos. Mit einem ME-Kabel an der Wand bestellst du bei ihm über AE2 ohne Muster, und die letzte Größe baut ein Rechenzentrum für dein ME-Netz an. Halte 18 × 14 Blöcke Platz frei, später 27 × 19, ganz am Ende 51 × 28. Seit 0.24.0 ersetzt es Mekanism.
 - **Sternenmetalle**: Mondsilber, Blitzgold und Leerenstahl ersetzen Allthemodium, Vibranium und Unobtainium. Du gießt sie in der Sternengießerei oder findest sie am Ende deines Rohstoff-Wegs. Alte Barren und Blöcke wandeln sich beim Laden der Welt um.
 - **Waldriese** (freiwillig): Ein kleiner Baumriese pflanzt Setzlinge, reißt ganze Bäume aus und trägt Holz und Feldfrüchte in deine Kisten. Er läuft nur auf Waldboden und wächst mit der Ernte.
 - **Schleimlabor** (freiwillig): Mit der Petrischale nimmst du Proben, daraus schlüpfen Schleime. Gekreuzt pressen, mischen, sägen und düngen sie, und Gläser nebeneinander werden zur Fabrik ohne Strom und Rohre.
 - **Wolkenweide** (freiwillig): Tiere leben auf einer Wolke über der Insel. Wolle, Eier, Leder und Milch kommen am Seil herunter in die Kiste, und oben züchtest du Arten, die es unten nicht gibt.
 - **Lagerkrake**: Ein Fass mit Krake verbindet ab Kapitel 1 deine Kisten zu einem Lager mit Suche und bastelt jedes Werkbankrezept, das du ihr zeigst. Strom braucht sie nicht. Schmelzen und Maschinen bleiben Aufgabe von Öfen, Ameisen und AE2.
 - **Mischplanet**: Nach der ersten Supernova macht der Mischkristall den Mini-Planeten bunt. Er trägt dann von jedem Erz etwas, aber von jedem einzelnen weniger.
-- **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der kommt aus Mekanism oder aus der Leber des lebenden Hauses.
+- **Sternengießerei**: Macht ab dem ersten Eisen mehr Barren aus deinem Roherz, von 1,5 bis zu 4 je Stück. Fünf Stufen, die letzte schmilzt 256 Barren pro Sekunde. Stahl mischt sie nicht, der entsteht an der Werkbank aus Eisenstaub, vier Kohle und einem Erzhammer oder in der Leber des lebenden Hauses.
 - **Reparieren**: Ein beschädigtes Teil und sein Material zusammen in die Werkbank oder ins 2×2-Feld im Inventar, zum Beispiel Diamantspitzhacke und Diamanten. Jedes Stück repariert ein Drittel, Verzauberungen und Name bleiben. Dazu gibt es Reparatur-Talismane in drei Stufen, die alles reparieren, was du dabeihast. Werte in `flickwerk-server.toml` im Ordner `serverconfig` deiner Welt.
-- **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Mekanism, Ars Nouveau, der Ausbau von Sternweber und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2- oder Mekanism-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
+- **Die großen Mods sind freiwillig**: AE2 mit allen Zusätzen, Ars Nouveau, der Ausbau von Sternweber und Rohre, Laser und Router haben eigene Kapitel unter „Große Mods“. Bis zum Sonnensystem hält dich keines davon auf, AE2 kannst du spielen, sobald du die zweite Rohstoff-Stufe hast. Wo Rezepte früher AE2-Teile wollten, gehen jetzt auch andere, und die alten gelten weiter. Nur das Himmelsherz ganz am Ende braucht AE2.
 - **Beutegolem und Schwarzes Loch**: Beide bringen Mob-Beute, der Golem schon ab Kapitel 1. Netherstern gibt es bei ihm erst am Rand der Leere, vorher kommt der Stern aus dem Loch.
 - **Himmelszentrale**: Ein Bildschirm für die Wand und ein Tablet zeigen, wie es allen Anlagen unserer eigenen Mods geht, und melden sich, wenn etwas stillsteht.
 - **Tragen**: Mit Schleichen, leeren Händen und Rechtsklick hebst du volle Kisten und Öfen hoch. Unsere eigenen Mods bleiben stehen.
@@ -129,7 +128,7 @@ python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 
 `werkzeuge/sternenmetalle.py mods-ordner` setzt die Sternenmetalle in die Fundorte unserer Mods ein. Nach jeder neuen Fassung von Mini-Planet, Leviathan, Zeitriss, Weltenbaum oder Himmelsherz einmal aufrufen.
 
-`werkzeuge/erreichbar.py` rechnet nach, ob sich jeder Gegenstand aus den Quests auf der Insel herstellen lässt, und zwar für jede Kombination der Wege. Es braucht einen Export aller Rezepte aus einem laufenden Server, das Skript dafür liegt in `werkzeuge/export.js`. Mit `--ohne-ae2 --ohne-mekanism` prüft es, dass der Hauptweg ohne diese Mods geht. Fehlen dürfen dann nur Quests, die ausdrücklich ein ME-Netz wollen.
+`werkzeuge/erreichbar.py` rechnet nach, ob sich jeder Gegenstand aus den Quests auf der Insel herstellen lässt, und zwar für jede Kombination der Wege. Es braucht einen Export aller Rezepte aus einem laufenden Server, das Skript dafür liegt in `werkzeuge/export.js`. Mit `--ohne-ae2` prüft es, dass der Hauptweg ohne AE2 geht. Fehlen dürfen dann nur Quests, die ausdrücklich ein ME-Netz wollen.
 
 ### Einen Weg dazunehmen
 

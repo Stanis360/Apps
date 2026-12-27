@@ -9,23 +9,13 @@ ServerEvents.recipes(event => {
   ]
   entfernt.forEach(id => event.remove({ id: id }))
 
-  // Das Originalrezept braucht Reaktorglas aus "Mekanism: Generators", das im Pack fehlt.
-  event.shaped('megacells:radioactive_chemical_cell', ['GSG', 'SCS', 'HPH'], {
-    G: 'mekanism:structural_glass',
-    S: 'ae2:sky_dust',
-    C: 'megacells:radioactive_cell_component',
-    H: 'mekanism:hdpe_sheet',
-    P: 'mekanism:pellet_polonium'
-  }).id('himmelszucht:radioaktive_zelle')
-
   // Die Stadt baut fast alles selbst. Ihr Rezept führt deshalb erst durch Kapitel 2.
   event.remove({ id: 'stadtimglas:city' })
   event.shaped('stadtimglas:city', ['GGG', 'GBG', 'CSC'], {
     G: '#c:glass_blocks',
     B: '#minecraft:beds',
-    // Mekanism ist freiwillig. Wer schon Gehäuse und Schaltkreise hat, darf sie trotzdem nehmen.
-    C: ['fluxnetworks:flux_core', 'mekanism:basic_control_circuit'],
-    S: ['minecraft:iron_block', 'mekanism:steel_casing']
+    C: 'fluxnetworks:flux_core',
+    S: 'minecraft:iron_block'
   }).id('himmelszucht:stadt_im_glas')
 })
 

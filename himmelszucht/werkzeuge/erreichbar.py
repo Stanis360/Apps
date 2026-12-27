@@ -1,10 +1,10 @@
 """Prüft, ob sich jeder Gegenstand aus den Quests ohne Schummeln herstellen lässt.
 
-Aufruf: python3 werkzeuge/erreichbar.py export_recipes.json mods-ordner [-v] [--ohne-mekanism] [--ohne-ae2]
+Aufruf: python3 werkzeuge/erreichbar.py export_recipes.json mods-ordner [-v] [--ohne-ae2]
 
 Startet mit dem, was Insel, Tiere, Monster und Planet liefern, und wendet alle Rezepte so lange an, bis
 nichts Neues mehr dazukommt, und zwar einmal für jede Kombination aus Rohstoff- und Strom-Weg. Mengen, Strom, Flüssigkeiten und Gase werden nicht geprüft.
-Mit --ohne-mekanism oder --ohne-ae2 fehlen alle Rezepte dieser Mods samt Zusätzen und ihr Kapitel wird nicht mitgezählt.
+Mit --ohne-ae2 fehlen alle Rezepte von AE2 samt Zusätzen und das Kapitel wird nicht mitgezählt.
 Im Hauptweg darf dann nichts fehlen, sonst ist die Mod doch wieder Pflicht.
 """
 import json
@@ -47,8 +47,6 @@ EIGENE = [
     ("rotten_flesh campfire", "leather"),
     ("cobblestone", "gravel"),
     ("extendedae:entro_seed ae2:fluix_block", "extendedae:entro_crystal"),
-    ("mekanism:thermal_evaporation_controller mekanism:thermal_evaporation_block mekanism:chemical_crystallizer",
-     "mekanism:dust_lithium"),
     # Kapitel 4: Kondensator und Schatten im Loch, die Zahl am Haltering ist die nötige Lochstufe
     ("ae2:condenser ae2:cell_component_1k", "ae2:matter_ball"),
     ("ae2:condenser ae2:cell_component_256k", "ae2:singularity"),
@@ -160,6 +158,11 @@ EIGENE += [("moss_block bone_meal red_dye", "red_mushroom"), ("moss_block rotten
 EIGENE += [("ironjetpacks:strap ironjetpacks:basic_coil oak_planks redstone", "ironjetpacks:jetpack"),
            ("diamond netherrack netherite_scrap", "netherite_upgrade_smithing_template")]
 EIGENE += [("smooth_stone oak_log", "cobblegengalore:block_gen_stone")]  # 45_steingenerator.js
+# 47_naturbloecke.js
+EIGENE += [("dirt hanging_roots", "rooted_dirt"), ("netherrack crimson_fungus", "crimson_nylium"), ("netherrack warped_fungus", "warped_nylium"),
+           ("sweet_berries glowstone_dust", "glow_berries"), ("chorus_fruit end_stone", "chorus_flower"), ("pumpkin shears", "carved_pumpkin"),
+           ("dirt spruce_leaves", "podzol"), ("gold_block golden_apple", "enchanted_golden_apple")]
+EIGENE += [(f"{alter}_copper", f"{alter}_copper_{teil}") for alter in ("exposed", "weathered", "oxidized") for teil in ("door", "trapdoor")]
 # Sternengießerei: Schmelzen, Mischen und Gießen sind eigene Rezeptarten
 SG = "sternengiesserei:"
 EIGENE += [(f"{SG}crucible {SG}tap {SG}casting_table {SG}mold_ingot {zutat}", f"{SG}{metall}_ingot") for metall, zutat in dict(
@@ -211,8 +214,7 @@ MONDE = {
 }
 
 
-OHNE = {"mekanism": re.compile(r"(mekanism|mekanismtools|appmek):"),
-        "ae2": re.compile(r"(ae2|appflux|appmek|megacells|extendedae|advanced_ae|expandedae|merequester|ae2things|ae2importexportcard|aeinfinitybooster|arseng):")}
+OHNE = {"ae2": re.compile(r"(ae2|appflux|megacells|extendedae|advanced_ae|expandedae|merequester|ae2things|ae2importexportcard|aeinfinitybooster|arseng):")}
 OHNE = {k: v for k, v in OHNE.items() if f"--ohne-{k}" in sys.argv}
 
 

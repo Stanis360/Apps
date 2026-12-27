@@ -30,7 +30,7 @@ def kapitel(Kapitel):
         Ein Lagerfeuer oder Moosblock unter dem Fänger bringt Nebel. Darin entstehen keine Monster, und die anderen bemerken dich nicht.
         """, "wetterflasche", [("minecraft:torch", 16), 20])
     q("schneeflasche", "Kühler Kopf", 6, -2, ["wetterwerkstatt:bottle_snow"], """
-        Eis oder ein Schneeblock unter dem Fänger. Im Schneefall laufen Maschinen von Mekanism schneller, dein Planet und seine Laser auch.
+        Eis oder ein Schneeblock unter dem Fänger. Im Schneefall laufen dein Planet und seine Laser schneller.
         Jede unserer Anlagen hat ein Lieblingswetter. Welches, steht im Almanach.
         """, "erstes_wetter", [("minecraft:packed_ice", 4), 30])
     q("wetterschale", "Vom Wetter gezeichnet", 6, 2, [("fort", "wetterwerkstatt:weathering")], """

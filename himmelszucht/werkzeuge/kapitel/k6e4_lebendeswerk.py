@@ -63,7 +63,7 @@ def kapitel(Kapitel):
         &bLebender Stahl&r: Die Leber muss neben der Glutdrüse hängen. Je Barren braucht sie ein lebendes Eisen, zwei Kohle und zwei Redstone.
         """, "haus2", [("minecraft:coal_block", 8), 100], "haupt", "lebendeswerk:living_steel")
     q("haus_leberstahl", "Stahl aus der Leber", 14, 2, [("fort", "lebendeswerk:steel")], """
-        Schalte in der Leber neben der Glutdrüse &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl, ganz ohne Mekanism.
+        Schalte in der Leber neben der Glutdrüse &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl.
         """, "haus_stahl", [("alltheores:steel_ingot", 8), 60], symbol="alltheores:steel_ingot")
     q("haus_organ3", "Kräftig gebaut", 14, -2, [("fort", "lebendeswerk:organ_3")], """
         Acht lebender Stahl bringen ein Organ von Stufe 2 auf Stufe 3. Das sind 16 Vorgänge in der Sekunde.

@@ -1,8 +1,4 @@
 {
-	"chapter.01D6082C0B90705F.chapter_subtitle": [
-		"More ingots from every ore and the Meka-Tool, all optional"
-	]
-	"chapter.01D6082C0B90705F.title": "Mekanism, If You Like"
 	"chapter.0336406C98168D11.chapter_subtitle": [
 		"Pull giants out of the void that carry ore on their backs"
 	]
@@ -156,7 +152,7 @@
 	"quest.011F758F6984249F.title": "Too Much of Everything"
 	"quest.012F33D45E0FF8B7.quest_desc": [
 		"Resources, chest, smelting, storage, and you don't touch any of it. This is the moment your island starts working for you."
-		"It doesn't matter what you smelt with: a few fast furnaces are enough. The Star Foundry and Mekanism get more ingots out of every ore, and each has its own optional chapter."
+		"It doesn't matter what you smelt with: a few fast furnaces are enough. The Star Foundry and the living house get more ingots out of every ore, and each has its own optional chapter."
 	]
 	"quest.012F33D45E0FF8B7.title": "The Ore Line"
 	"quest.0151DBE7E9CD882B.quest_desc": [
@@ -517,12 +513,6 @@
 		"The heart wants 2,048 pieces, that is a good five million mass. Compressed cobblestone counts many times over."
 	]
 	"quest.0AD151FF642FD1E3.title": "Darkness of the Hole"
-	"quest.0AD44C5ABCC872C3.quest_desc": [
-		"Applied Mekanistics puts oxygen, chlorine and everything else from Mekanism into your ME network. No more rows of tanks."
-		""
-		"&6Only turns green after:&r “Your First ME Network” (AE2: The Digital Storage) and “Basic Control Circuit”."
-	]
-	"quest.0AD44C5ABCC872C3.title": "Gases in the Network"
 	"quest.0B17E1DB4B0B95B5.quest_desc": [
 		"The iron pickaxe gets you redstone, gold and diamond."
 		"With two buckets of water you can build an endless source anywhere."
@@ -804,12 +794,6 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bGrew into a big city&r."
 	]
 	"quest.126344B9A7D76427.title": "Big City"
-	"quest.12B1AAD262EC47C3.quest_desc": [
-		"The first Mekanism machine. With coal it turns iron into steel, with redstone it makes alloy."
-		""
-		"&6Only turns green after:&r “Bright Metal” and “Power Without Cables” (Chapter 2: Power and Storage)."
-	]
-	"quest.12B1AAD262EC47C3.title": "Metallurgic Infuser"
 	"quest.12C6B77C3839917B.quest_desc": [
 		"Cast nova metal &bat night under the open sky&r, on a table, basin or wheel. It becomes &bmoon silver&r, one to one."
 		"If you want pure nova metal at night, cast it under a roof."
@@ -830,10 +814,6 @@
 		"The network needs crafting storage for this. If an owl belongs to the loom, it orders missing things by itself."
 	]
 	"quest.130F4E80A5047233.title": "A ring made to order"
-	"quest.1319466B08A8FEBF.quest_desc": [
-		"Nine frames form a gate, add the Teleporter, and two gates with the same name find each other."
-	]
-	"quest.1319466B08A8FEBF.title": "From Island to Island"
 	"quest.1337E3783CB338BB.quest_desc": [
 		"The deep at the very bottom, the clouds at the very top. Better keep your voice down on the deep islands."
 	]
@@ -1244,10 +1224,6 @@
 		"&6Only turns green after:&r “Building in the Void” and “The Nether Star” (Chapter 4: The Black Hole)."
 	]
 	"quest.1F3FE54C6163BF09.title": "A Thousand Blocks, One Click"
-	"quest.1F9851DC799647EF.quest_desc": [
-		"All larger machines are built from this casing."
-	]
-	"quest.1F9851DC799647EF.title": "Steel Casing"
 	"quest.1FAEBE52E572AC99.quest_desc": [
 		"Catch a zombie, a skeleton or a spider and click its shadow into the socket."
 		"The socket needs power now, 5 FE per tick from a Flux Point is enough at first."
@@ -1326,10 +1302,6 @@
 		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.222B547B4B5E4D27.title": "Small Enough for the Door"
-	"quest.226CA36A11303733.quest_desc": [
-		"Stores power and keeps its contents when you pick it up."
-	]
-	"quest.226CA36A11303733.title": "Energy Cube"
 	"quest.22F138603F631A51.quest_desc": [
 		"Planks, glass and dirt, an ant colony needs nothing more. Certainly no power."
 		"Place the nest and put Ant Glass next to it, above and below, all with the same side facing forward."
@@ -1603,10 +1575,6 @@
 		"The Flux Accessor draws power from the cells. With the card in a Pattern Provider, a machine gets ingredients and power from the same block."
 	]
 	"quest.29BE18ED507C75EB.title": "A Socket in the Network"
-	"quest.29E8C22A7A5E06FB.quest_desc": [
-		"Atomic Alloy instead of diamond. Refined obsidian in the infuser helps the alloy along."
-	]
-	"quest.29E8C22A7A5E06FB.title": "Ultimate Circuits"
 	"quest.2A1D8D9B1CC1F06F.quest_desc": [
 		"Every path to resources and power becomes a ray. You already know two of them, now you walk the other four as well."
 		"With your solar system behind you it goes much faster than the first time. Choose the paths in chapters 1 and 2, then their chapters appear."
@@ -1769,11 +1737,6 @@
 		"A book in the furnace becomes a cookbook. It shows you what you can cook with what you have."
 	]
 	"quest.2EB40FEB4E1ADE47.title": "What's Cooking Today?"
-	"quest.2F532F3C16B26BD7.quest_desc": [
-		"Shovel, axe, pickaxe and more in one. You install modules at the Modification Station."
-		"The induction cell needs lithium, which comes from water in the Thermal Evaporation Tower."
-	]
-	"quest.2F532F3C16B26BD7.title": "The One Tool"
 	"quest.2F949B4EEB2B6945.quest_desc": [
 		"It mines five by five blocks, everything jumps into your inventory, and it never breaks. While sneaking it mines only one."
 	]
@@ -2099,10 +2062,6 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI grow thick spruces&r."
 	]
 	"quest.389813AC48C9ADAB.title": "The Really Thick Ones"
-	"quest.38B03FFC94829FC3.quest_desc": [
-		"Iron with coal makes enriched iron. Do the same again, and after the furnace you have steel."
-	]
-	"quest.38B03FFC94829FC3.title": "Steel"
 	"quest.392345D854C94B87.quest_desc": [
 		"Six basic weathers, six mixtures and three master weathers. Once you have released all 15, you no longer need a forecast."
 	]
@@ -2267,10 +2226,6 @@
 		"Place them in a circle around the pedestal, at most ten blocks away. A faint beam shows that a pillar counts."
 	]
 	"quest.3E3D8620645C5C5D.title": "Six Pillars"
-	"quest.3E5C158A1100EF21.quest_desc": [
-		"No fuel, no refilling. Put it next to the Enrichment Chamber."
-	]
-	"quest.3E5C158A1100EF21.title": "Smelting With Power"
 	"quest.3E838ADE476150C7.quest_desc": [
 		"Four netherite ingots, three amethyst blocks and a nether star around the last talisman. It repairs ten durability per second on everything you carry."
 		""
@@ -2308,7 +2263,7 @@
 	"quest.3F9433BC123A73BF.title": "Lava Without End"
 	"quest.3FBE97CA2D907C41.quest_desc": [
 		"Modern halls need a lot of concrete. Sand, gravel and dye become powder, and water makes it hard."
-		"Mekanism's Chemical Injection Chamber does that with water vapor on the assembly line. You don't have to chisel patterns yourself, the construction site does. Blackstone is made from eight cobblestone around a piece of coal or black dye."
+		"You don't have to chisel patterns yourself, the construction site does. Blackstone is made from eight cobblestone around a piece of coal or black dye."
 	]
 	"quest.3FBE97CA2D907C41.title": "Concrete by the Ton"
 	"quest.3FCD7C7B9A5C42C7.quest_desc": [
@@ -2439,10 +2394,6 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bIt sets out on its own&r."
 	]
 	"quest.437C264B6AA43A5F.title": "Go Ahead and Sleep"
-	"quest.439DA954904555A9.quest_desc": [
-		"Eight of each kind fit into a machine. Speed costs power, the second one makes up for it."
-	]
-	"quest.439DA954904555A9.title": "Faster and Thriftier"
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"The planet gets even bigger. Platinum, iridium and end stone become possible."
 		""
@@ -2615,10 +2566,6 @@
 		"Chipped makes many variants out of every block. Put a block in, choose a pattern, done."
 	]
 	"quest.48C5E759739897B3.title": "A Hundred Kinds of Stone"
-	"quest.4905C569B83195C3.quest_desc": [
-		"The Enrichment Chamber makes more dust from a raw ore than the furnace would have given you ingots."
-	]
-	"quest.4905C569B83195C3.title": "More From Every Ore"
 	"quest.490E729D5BFD5B1F.quest_desc": [
 		"For enchanting, for dyeing and for the first lenses."
 	]
@@ -3419,7 +3366,7 @@
 	]
 	"quest.62A10C540700A33D.title": "Heart, stomach, ember"
 	"quest.62D0CEF2E98A41A3.quest_desc": [
-		"Ice or a snow block under the catcher. In Snowfall, Mekanism machines run faster, and so do your planet and its lasers."
+		"Ice or a snow block under the catcher. In Snowfall, your planet and its lasers run faster."
 		"Each of our own machines has a favourite weather. The almanac tells you which."
 	]
 	"quest.62D0CEF2E98A41A3.title": "Keep a Cool Head"
@@ -3448,12 +3395,6 @@
 		"Skeleton and blaze make a wither skeleton, but it takes a Stellar Hole."
 	]
 	"quest.6316FA338776050B.title": "Three Skulls"
-	"quest.6359DD58A07A3B59.quest_desc": [
-		"Dark Matter with fluorite makes polonium, with uranium it makes plutonium. No fission reactor, no radiation, no rush."
-		""
-		"&6Only turns green after:&r “Dark Matter” (Chapter 4: The Black Hole) and “Ultimate Circuits”."
-	]
-	"quest.6359DD58A07A3B59.title": "Polonium Without a Reactor"
 	"quest.63831290E149D94B.quest_desc": [
 		"When the food runs out, the volcano keeps itself alive with part of its power."
 	]
@@ -3561,10 +3502,6 @@
 		"The lantern spreads invisible lights around itself. After that there are no dark corners left."
 	]
 	"quest.6841D05F4545AD4D.title": "Light Into Every Corner"
-	"quest.685CC81BDCF8A3D7.quest_desc": [
-		"Cobblestone becomes gravel, gravel becomes sand. From plants it makes bio fuel."
-	]
-	"quest.685CC81BDCF8A3D7.title": "The Crusher"
 	"quest.686E9EC5DAE407FB.quest_desc": [
 		"Macaw's roofs, windows, doors and fences come in every wood. They connect by themselves."
 	]
@@ -3815,7 +3752,7 @@
 	"quest.6EA2E6501A02A3B3.title": "Away With It"
 	"quest.6EBD395BEEC3089F.quest_desc": [
 		"Melt &btwo parts copper&r and &bone part iron&r. Click Ember Copper under &bAlloys&r in the menu, then it mixes by itself."
-		"Bronze, brass, electrum, invar and constantan work the same way. Only steel still comes from Mekanism."
+		"Bronze, brass, electrum, invar and constantan work the same way. Not steel: make it at the crafting table from iron dust, four coal and an ore hammer, or in the liver of the living house."
 	]
 	"quest.6EBD395BEEC3089F.title": "Stir Well"
 	"quest.6EC2EF18718BC481.quest_desc": [
@@ -3961,12 +3898,6 @@
 		"Four feathers, four fluff and a gold ingot. If you fall into the void with it in your inventory, it brings you back to solid ground once."
 	]
 	"quest.73C5B8731AF1D227.title": "Didn't Fall After All"
-	"quest.73DFD4D50DF2938B.quest_desc": [
-		"Osmium is available from the second resource tier. Mekanism needs it everywhere."
-		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
-	]
-	"quest.73DFD4D50DF2938B.title": "Bright Metal"
 	"quest.73F95564F7E82033.quest_desc": [
 		"The charger takes power straight from the Flux Point. Put a crystal in, wait a moment, take it out charged."
 	]
@@ -3992,7 +3923,7 @@
 	]
 	"quest.74EEFCD162413B21.title": "Tears Without Tears"
 	"quest.74F31CBC7DC3E797.quest_desc": [
-		"Switch on &bsteel&r in the liver next to the ember gland. One iron ingot and one coal make one steel ingot, without any Mekanism."
+		"Switch on &bsteel&r in the liver next to the ember gland. One iron ingot and one coal make one steel ingot."
 	]
 	"quest.74F31CBC7DC3E797.title": "Steel from the liver"
 	"quest.7544682522882245.quest_desc": [
@@ -4197,10 +4128,6 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe planet got a star fruit&r."
 	]
 	"quest.7C61C3CD083CF28D.title": "The Planet Has a Taste"
-	"quest.7C70355CBC240951.quest_desc": [
-		"A factory is a machine with several slots. You can also use the installer directly on a placed machine."
-	]
-	"quest.7C70355CBC240951.title": "Three at Once"
 	"quest.7C86D407BA2D8F93.quest_desc": [
 		"From depth 20 on every nightmare leaves at least one pearl. You need them for the two best nets."
 		"If you stay awake for long, you dream more wildly and get more shards."
@@ -4285,10 +4212,6 @@
 		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.7E2A9054939B07B1.title": "Mining Laser"
-	"quest.7E3249D036100F51.quest_desc": [
-		"Osmium and redstone into the infuser. You will need lots of these."
-	]
-	"quest.7E3249D036100F51.title": "Basic Control Circuit"
 	"quest.7E9C37793FA77811.quest_desc": [
 		"From five layers on, the smoking hole has become a cinder cone. Add a few more bowls."
 		""

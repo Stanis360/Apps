@@ -1,8 +1,4 @@
 {
-	"chapter.01D6082C0B90705F.chapter_subtitle": [
-		"Mehr Barren aus jedem Erz und das Meka-Werkzeug, alles freiwillig"
-	]
-	"chapter.01D6082C0B90705F.title": "Mekanism, wenn du magst"
 	"chapter.0336406C98168D11.chapter_subtitle": [
 		"Zieh Riesen aus der Leere, die Erze auf dem Rücken tragen"
 	]
@@ -156,7 +152,7 @@
 	"quest.011F758F6984249F.title": "Zu viel von allem"
 	"quest.012F33D45E0FF8B7.quest_desc": [
 		"Rohstoffe, Kiste, Schmelze, Lager, und du fasst nichts mehr davon an. Das ist der Moment, ab dem deine Insel für dich arbeitet."
-		"Womit du schmilzt, ist egal: ein paar schnelle Öfen reichen. Mehr Barren aus jedem Erz bringen die Sternengießerei und Mekanism, beide haben ihr eigenes freiwilliges Kapitel."
+		"Womit du schmilzt, ist egal: ein paar schnelle Öfen reichen. Mehr Barren aus jedem Erz bringen die Sternengießerei und das lebende Haus, beide haben ihr eigenes freiwilliges Kapitel."
 	]
 	"quest.012F33D45E0FF8B7.title": "Die Erzstraße"
 	"quest.0151DBE7E9CD882B.quest_desc": [
@@ -517,12 +513,6 @@
 		"2.048 Stück will das Herz haben, das sind gut fünf Millionen Masse. Komprimierter Bruchstein zählt vielfach."
 	]
 	"quest.0AD151FF642FD1E3.title": "Dunkelheit des Lochs"
-	"quest.0AD44C5ABCC872C3.quest_desc": [
-		"Applied Mekanistics legt Sauerstoff, Chlor und alles andere aus Mekanism in dein ME-Netz. Schluss mit Tankreihen."
-		""
-		"&6Wird erst grün nach:&r „Dein erstes ME-Netz“ (AE2: Das digitale Lager) und „Einfacher Schaltkreis“."
-	]
-	"quest.0AD44C5ABCC872C3.title": "Gase im Netz"
 	"quest.0B17E1DB4B0B95B5.quest_desc": [
 		"Mit der Eisenspitzhacke kommst du an Redstone, Gold und Diamant heran."
 		"Mit zwei Eimern Wasser baust du dir überall eine endlose Quelle."
@@ -804,12 +794,6 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bZur Großstadt ausgebaut&r."
 	]
 	"quest.126344B9A7D76427.title": "Großstadt"
-	"quest.12B1AAD262EC47C3.quest_desc": [
-		"Die erste Maschine von Mekanism. Mit Kohle macht sie aus Eisen Stahl, mit Redstone Legierung."
-		""
-		"&6Wird erst grün nach:&r „Helles Metall“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
-	]
-	"quest.12B1AAD262EC47C3.title": "Metallinfusor"
 	"quest.12C6B77C3839917B.quest_desc": [
 		"Gieß Novametall &bnachts unter freiem Himmel&r, auf Tisch, Becken oder Rad. Es wird zu &bMondsilber&r, eins zu eins."
 		"Willst du nachts reines Novametall, gieß unter einem Dach."
@@ -830,10 +814,6 @@
 		"Das Netz braucht dafür einen Crafting-Speicher. Hängt eine Eule am Webstuhl, bestellt sie Fehlendes von selbst."
 	]
 	"quest.130F4E80A5047233.title": "Ring auf Bestellung"
-	"quest.1319466B08A8FEBF.quest_desc": [
-		"Neun Rahmen bilden ein Tor, der Teleporter kommt dazu, zwei Tore mit gleichem Namen finden sich."
-	]
-	"quest.1319466B08A8FEBF.title": "Von Insel zu Insel"
 	"quest.1337E3783CB338BB.quest_desc": [
 		"Ganz unten die Tiefe, ganz oben die Wolken. Sprich auf den Tiefeninseln lieber leise."
 	]
@@ -1244,10 +1224,6 @@
 		"&6Wird erst grün nach:&r „Bauen im Nichts“ und „Der Netherstern“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.1F3FE54C6163BF09.title": "Tausend Blöcke, ein Klick"
-	"quest.1F9851DC799647EF.quest_desc": [
-		"Aus diesem Gehäuse entstehen alle größeren Maschinen."
-	]
-	"quest.1F9851DC799647EF.title": "Stahlgehäuse"
 	"quest.1FAEBE52E572AC99.quest_desc": [
 		"Fang einen Zombie, ein Skelett oder eine Spinne und klick den Schatten in den Sockel."
 		"Der Sockel braucht jetzt Strom, am Anfang reichen 5 FE pro Tick aus einem Flux-Punkt."
@@ -1326,10 +1302,6 @@
 		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Funkeln im Dunkeln“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.222B547B4B5E4D27.title": "Klein genug für die Tür"
-	"quest.226CA36A11303733.quest_desc": [
-		"Speichert Strom und nimmt den Inhalt mit, wenn du ihn abbaust."
-	]
-	"quest.226CA36A11303733.title": "Energiewürfel"
 	"quest.22F138603F631A51.quest_desc": [
 		"Bretter, Glas und Erde, mehr braucht ein Ameisenstaat nicht. Strom schon gar nicht."
 		"Stell das Nest hin und setz das Ameisenglas daneben, darüber und darunter, alles mit der gleichen Seite nach vorne."
@@ -1603,10 +1575,6 @@
 		"Der Anschluss holt Strom aus den Zellen. Mit der Karte im Musterverteiler bekommt eine Maschine Zutaten und Strom aus demselben Block."
 	]
 	"quest.29BE18ED507C75EB.title": "Steckdose im Netz"
-	"quest.29E8C22A7A5E06FB.quest_desc": [
-		"Atomlegierung statt Diamant. Der Legierung hilft raffinierter Obsidian im Infusor."
-	]
-	"quest.29E8C22A7A5E06FB.title": "Ultimative Schaltkreise"
 	"quest.2A1D8D9B1CC1F06F.quest_desc": [
 		"Jeder Weg zu Rohstoffen und Strom wird ein Strahl. Zwei davon kennst du schon, die vier anderen gehst du jetzt auch noch."
 		"Mit deinem Sonnensystem im Rücken geht das viel schneller als beim ersten Mal. Wähl die Wege in Kapitel 1 und 2, dann erscheinen ihre Kapitel."
@@ -1769,11 +1737,6 @@
 		"Ein Buch im Ofen wird zum Kochbuch. Es zeigt dir, was du mit deinem Vorrat kochen kannst."
 	]
 	"quest.2EB40FEB4E1ADE47.title": "Was koche ich heute?"
-	"quest.2F532F3C16B26BD7.quest_desc": [
-		"Schaufel, Axt, Spitzhacke und mehr in einem. Module baust du an der Umbaustation ein."
-		"Für die Induktionszelle brauchst du Lithium, das kommt aus Wasser im Verdunstungsturm."
-	]
-	"quest.2F532F3C16B26BD7.title": "Das eine Werkzeug"
 	"quest.2F949B4EEB2B6945.quest_desc": [
 		"Sie gräbt fünf mal fünf Blöcke, alles springt ins Inventar, und kaputt geht sie nie. Beim Schleichen gräbt sie nur einen."
 	]
@@ -2099,10 +2062,6 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bBei mir wachsen dicke Fichten&r."
 	]
 	"quest.389813AC48C9ADAB.title": "Die ganz dicken"
-	"quest.38B03FFC94829FC3.quest_desc": [
-		"Eisen mit Kohle ergibt angereichertes Eisen. Dasselbe noch einmal, und nach dem Ofen hast du Stahl."
-	]
-	"quest.38B03FFC94829FC3.title": "Stahl"
 	"quest.392345D854C94B87.quest_desc": [
 		"Sechs Grundsorten, sechs Mischungen und drei Meisterwetter. Wer alle 15 freigelassen hat, braucht keinen Wetterbericht mehr."
 	]
@@ -2267,10 +2226,6 @@
 		"Stell sie im Kreis um den Sockel, höchstens zehn Blöcke entfernt. Ein schwacher Strahl zeigt, dass eine Säule zählt."
 	]
 	"quest.3E3D8620645C5C5D.title": "Sechs Säulen"
-	"quest.3E5C158A1100EF21.quest_desc": [
-		"Kein Brennstoff, kein Nachlegen. Stell ihn neben die Anreicherungskammer."
-	]
-	"quest.3E5C158A1100EF21.title": "Schmelzen mit Strom"
 	"quest.3E838ADE476150C7.quest_desc": [
 		"Vier Netheritbarren, drei Amethystblöcke und ein Netherstern um den mittleren Talisman. Er repariert zehn Haltbarkeit pro Sekunde an jedem Teil, das du trägst."
 		""
@@ -2308,7 +2263,7 @@
 	"quest.3F9433BC123A73BF.title": "Lava ohne Ende"
 	"quest.3FBE97CA2D907C41.quest_desc": [
 		"Moderne Hallen brauchen viel Beton. Sand, Kies und Farbstoff werden zu Pulver, und Wasser macht es hart."
-		"Die Injektionskammer von Mekanism erledigt das mit Wasserdampf am Fließband. Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus acht Bruchstein um eine Kohle oder schwarzen Farbstoff."
+		"Muster musst du nicht selbst meißeln, das macht die Baustelle. Schwarzstein entsteht aus acht Bruchstein um eine Kohle oder schwarzen Farbstoff."
 	]
 	"quest.3FBE97CA2D907C41.title": "Beton in Massen"
 	"quest.3FCD7C7B9A5C42C7.quest_desc": [
@@ -2439,10 +2394,6 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEr zieht allein los&r."
 	]
 	"quest.437C264B6AA43A5F.title": "Geh ruhig schlafen"
-	"quest.439DA954904555A9.quest_desc": [
-		"Acht von jeder Sorte passen in eine Maschine. Tempo kostet Strom, das zweite gleicht es aus."
-	]
-	"quest.439DA954904555A9.title": "Schneller und sparsamer"
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"Der Planet wird noch einmal größer. Platin, Iridium und Endstein werden möglich."
 		""
@@ -2615,10 +2566,6 @@
 		"Chipped macht aus jedem Block viele Varianten. Block hineinlegen, Muster aussuchen, fertig."
 	]
 	"quest.48C5E759739897B3.title": "Hundert Sorten Stein"
-	"quest.4905C569B83195C3.quest_desc": [
-		"Die Anreicherungskammer macht aus einem Roherz mehr Staub, als du im Ofen Barren bekommen hättest."
-	]
-	"quest.4905C569B83195C3.title": "Mehr aus jedem Erz"
 	"quest.490E729D5BFD5B1F.quest_desc": [
 		"Zum Verzaubern, zum Färben und für die ersten Linsen."
 	]
@@ -3419,7 +3366,7 @@
 	]
 	"quest.62A10C540700A33D.title": "Herz, Magen, Glut"
 	"quest.62D0CEF2E98A41A3.quest_desc": [
-		"Eis oder ein Schneeblock unter dem Fänger. Im Schneefall laufen Maschinen von Mekanism schneller, dein Planet und seine Laser auch."
+		"Eis oder ein Schneeblock unter dem Fänger. Im Schneefall laufen dein Planet und seine Laser schneller."
 		"Jede unserer Anlagen hat ein Lieblingswetter. Welches, steht im Almanach."
 	]
 	"quest.62D0CEF2E98A41A3.title": "Kühler Kopf"
@@ -3448,12 +3395,6 @@
 		"Skelett und Lohe ergeben ein Witherskelett, dafür braucht es ein Stellares Loch."
 	]
 	"quest.6316FA338776050B.title": "Drei Schädel"
-	"quest.6359DD58A07A3B59.quest_desc": [
-		"Dunkle Materie mit Fluorit ergibt Polonium, mit Uran Plutonium. Kein Spaltreaktor, keine Strahlung, keine Eile."
-		""
-		"&6Wird erst grün nach:&r „Dunkle Materie“ (Kapitel 4: Das Schwarze Loch) und „Ultimative Schaltkreise“."
-	]
-	"quest.6359DD58A07A3B59.title": "Polonium ohne Reaktor"
 	"quest.63831290E149D94B.quest_desc": [
 		"Geht das Futter aus, hält sich der Vulkan mit einem Teil seines Stroms am Leben."
 	]
@@ -3561,10 +3502,6 @@
 		"Die Laterne verteilt unsichtbare Lichter um sich herum. Dunkle Ecken gibt es danach nicht mehr."
 	]
 	"quest.6841D05F4545AD4D.title": "Licht bis in die Ecken"
-	"quest.685CC81BDCF8A3D7.quest_desc": [
-		"Bruchstein wird zu Kies, Kies zu Sand. Aus Pflanzen macht er Biotreibstoff."
-	]
-	"quest.685CC81BDCF8A3D7.title": "Der Brecher"
 	"quest.686E9EC5DAE407FB.quest_desc": [
 		"Macaws Dächer, Fenster, Türen und Zäune gibt es aus jedem Holz. Sie verbinden sich von selbst."
 	]
@@ -3815,7 +3752,7 @@
 	"quest.6EA2E6501A02A3B3.title": "Weg damit"
 	"quest.6EBD395BEEC3089F.quest_desc": [
 		"Schmilz &bzwei Teile Kupfer&r und &bein Teil Eisen&r. Klick im Menü unter &bMischen&r auf Glutkupfer, dann mischt es sich von selbst."
-		"Bronze, Messing, Elektrum, Invar und Konstantan gehen genauso. Nur Stahl kommt weiter aus Mekanism."
+		"Bronze, Messing, Elektrum, Invar und Konstantan gehen genauso. Nur Stahl nicht: Den machst du an der Werkbank aus Eisenstaub, vier Kohle und einem Erzhammer, oder in der Leber des lebenden Hauses."
 	]
 	"quest.6EBD395BEEC3089F.title": "Gut umrühren"
 	"quest.6EC2EF18718BC481.quest_desc": [
@@ -3961,12 +3898,6 @@
 		"Vier Federn, vier Flaum und ein Goldbarren. Fällst du damit im Inventar in die Leere, bringt sie dich einmal zurück auf festen Boden."
 	]
 	"quest.73C5B8731AF1D227.title": "Doch nicht gefallen"
-	"quest.73DFD4D50DF2938B.quest_desc": [
-		"Osmium gibt es ab der zweiten Rohstoff-Stufe. Mekanism braucht es überall."
-		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
-	]
-	"quest.73DFD4D50DF2938B.title": "Helles Metall"
 	"quest.73F95564F7E82033.quest_desc": [
 		"Der Lader nimmt Strom direkt vom Flux-Punkt. Ein Kristall hinein, kurz warten, geladen heraus."
 	]
@@ -3992,7 +3923,7 @@
 	]
 	"quest.74EEFCD162413B21.title": "Tränen ohne Tränen"
 	"quest.74F31CBC7DC3E797.quest_desc": [
-		"Schalte in der Leber neben der Glutdrüse &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl, ganz ohne Mekanism."
+		"Schalte in der Leber neben der Glutdrüse &bStahl&r ein. Ein Eisenbarren und eine Kohle ergeben einen Barren Stahl."
 	]
 	"quest.74F31CBC7DC3E797.title": "Stahl aus der Leber"
 	"quest.7544682522882245.quest_desc": [
@@ -4197,10 +4128,6 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Planet hat eine Sternfrucht bekommen&r."
 	]
 	"quest.7C61C3CD083CF28D.title": "Der Planet kostet"
-	"quest.7C70355CBC240951.quest_desc": [
-		"Eine Fabrik ist eine Maschine mit mehreren Plätzen. Der Bausatz lässt sich auch direkt auf die stehende Maschine setzen."
-	]
-	"quest.7C70355CBC240951.title": "Drei auf einmal"
 	"quest.7C86D407BA2D8F93.quest_desc": [
 		"Ab Tiefe 20 bleibt von jedem Albtraum mindestens eine Perle übrig. Du brauchst sie für die beiden besten Netze."
 		"Wer lange wach bleibt, träumt heftiger und bekommt mehr Splitter."
@@ -4285,10 +4212,6 @@
 		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7E2A9054939B07B1.title": "Bohrlaser"
-	"quest.7E3249D036100F51.quest_desc": [
-		"Osmium und Redstone in den Infusor. Davon brauchst du viele."
-	]
-	"quest.7E3249D036100F51.title": "Einfacher Schaltkreis"
 	"quest.7E9C37793FA77811.quest_desc": [
 		"Ab fünf Schichten ist aus dem qualmenden Loch ein Schlackenkegel geworden. Stell noch ein paar Kelche dazu."
 		""

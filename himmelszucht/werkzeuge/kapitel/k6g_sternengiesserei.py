@@ -45,7 +45,7 @@ def kapitel(Kapitel):
     # --- Legierungen und Stufen -------------------------------------------
     q("glutkupfer", "Gut umrühren", 8, 0, [("fort", "sternengiesserei:ember_copper")], """
         Schmilz &bzwei Teile Kupfer&r und &bein Teil Eisen&r. Klick im Menü unter &bMischen&r auf Glutkupfer, dann mischt es sich von selbst.
-        Bronze, Messing, Elektrum, Invar und Konstantan gehen genauso. Nur Stahl kommt weiter aus Mekanism.
+        Bronze, Messing, Elektrum, Invar und Konstantan gehen genauso. Nur Stahl nicht: Den machst du an der Werkbank aus Eisenstaub, vier Kohle und einem Erzhammer, oder in der Leber des lebenden Hauses.
         """, "erster_guss", [("minecraft:raw_copper", 32), 50], "haupt", "sternengiesserei:ember_copper_ingot")
     q("tiegel2", "Heißer", 10, 0, [("fort", "sternengiesserei:stage_2")], """
         Der Ausbau kostet flüssiges Metall. Lass &b16 Barren Glutkupfer&r im Tiegel und klick im Menü auf &bAusbauen&r.
