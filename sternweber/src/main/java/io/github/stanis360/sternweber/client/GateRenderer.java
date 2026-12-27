@@ -59,12 +59,6 @@ final class GateRenderer implements BlockEntityRenderer<GateBlockEntity> {
             }
             pose.popPose();
         }
-        if (color != null) {
-            pose.pushPose();
-            pose.translate(0, GateBlockEntity.CENTER, 0);
-            Draw.halo(pose, buffers.getBuffer(Draw.GLOW), camera, 2.2f, rgb, 0.4f);
-            pose.popPose();
-        }
         pose.popPose();
     }
 
@@ -74,7 +68,8 @@ final class GateRenderer implements BlockEntityRenderer<GateBlockEntity> {
         double pixel = GateBlockEntity.RADIUS / half;
         double detail = coarse ? 2 : 1;
         int dark = Draw.mix(0x120A24, color.rgb, 0.12f);
-        int bright = Draw.mix(color.rgb, 0xFFE8C0, 0.35f);
+        int bright = Draw.mix(color.rgb, 0xFFD890, 0.5f);
+        int middle = Draw.mix(color.rgb, 0, 0.12f);
         int star = Draw.mix(color.rgb, Draw.WHITE, 0.8f);
         PoseStack.Pose last = pose.last();
         for (int x = -half; x < half; x++) {
@@ -88,10 +83,12 @@ final class GateRenderer implements BlockEntityRenderer<GateBlockEntity> {
                 int hash = hash((int) (x * detail), (int) (y * detail));
                 double wave = 0.5 + 0.5 * Math.sin((Math.atan2(cy, cx) + distance * 1.6) * 3 + time * 0.03 + Math.sin(distance * 4) * 0.7);
                 wave = wave * 0.7 + 0.3 * (hash % 100 / 100.0);
-                int rgb = Draw.mix(dark, color.rgb, (float) Math.min(1, wave * (0.35 + distance * 0.33)));
+                int rgb = Draw.mix(dark, middle, (float) Math.min(1, wave * (0.35 + distance * 0.33)));
                 if (wave > 0.8) {
                     rgb = Draw.mix(rgb, bright, 0.5f);
                 }
+                // In der Mitte leuchtet es, als käme von drüben Licht.
+                rgb = Draw.mix(rgb, bright, (float) (0.75 * Math.exp(-distance * distance * 2.2)));
                 if (hash / 100 % 41 == 0) {
                     rgb = Draw.mix(rgb, star, 0.65f + 0.35f * (float) Math.sin(time * 0.08 + hash % 63));
                 }

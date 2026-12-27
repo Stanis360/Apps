@@ -73,7 +73,9 @@ final class BeastModel {
         if (gate == null) {
             BeastModel m = new BeastModel(0x6B5790, 40);
             for (int i = 0; i < 20; i++) {
-                m.turned(i % 5 == 0 ? Skin.GOLD : Skin.WOOD, 0, 38, 0, 0, 0, i * 18, -6.6, -40, -4, 6.6, -33, 4);
+                // Leicht verschieden tief, damit sich überlappende Flächen nicht flimmern.
+                double depth = i % 5 == 0 ? 4.3 : 4 - i % 2 * 0.15;
+                m.turned(i % 5 == 0 ? Skin.GOLD : Skin.WOOD, 0, 38, 0, 0, 0, i * 18, -6.6, -40 - i % 2 * 0.1, -depth, 6.6, -33, depth);
                 if (i % 5 == 0) {
                     m.turned(Skin.GOLD, 0, 38, 0, 0, 0, i * 18, -3, -43, -5, 3, -32, 5);
                 }

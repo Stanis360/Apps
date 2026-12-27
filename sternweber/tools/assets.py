@@ -448,13 +448,13 @@ def planks_texture(dark, mid, light):
         for x in range(16):
             tone = 0.5 + 0.28 * np.sin(x * 0.55 + board * 2.3 + np.sin(y * 1.7) * 0.6) + 0.16 * (wr.rand() - 0.5)
             c = rgb(dark) * (1 - tone) + rgb(light) * tone
-            a[y, x] = c * 0.55 + rgb(mid) * 0.45
+            a[y, x] = (c * 0.6 + rgb(mid) * 0.4) * 1.14
         if y % 4 == 3:
-            a[y] = rgb(dark) * 0.72
+            a[y] = rgb(dark) * 0.6 + rgb(mid) * 0.42
         if y % 4 == 0:
             a[y] = a[y] * 1.14
     for board, x in enumerate((5, 12, 2, 9)):
-        a[board * 4:board * 4 + 3, x] = rgb(dark) * 0.85
+        a[board * 4:board * 4 + 3, x] = rgb(dark) * 0.6 + rgb(mid) * 0.42
     return a
 
 

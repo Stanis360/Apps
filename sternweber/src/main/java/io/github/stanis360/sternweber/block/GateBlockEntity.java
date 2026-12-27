@@ -44,7 +44,7 @@ public final class GateBlockEntity extends BlockEntity {
     /** Mitte und Halbmesser der Öffnung in Blöcken. */
     public static final double CENTER = 2.45;
     public static final double RADIUS = 2.12;
-    private static final double HALF_DEPTH = 0.35;
+    private static final double HALF_DEPTH = 0.5;
     private static final String LINK = "link";
     /** Alle geladenen Tore, damit ein Sternentier einen Weg findet. */
     private static final Map<ResourceKey<Level>, Set<GateBlockEntity>> LOADED = new HashMap<>();

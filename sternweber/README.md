@@ -91,8 +91,8 @@ Sechs Helfer aus Sternenlicht, für jede Farbe einer. Man kann durch sie hindurc
 
 | Tier | Farbe | Plätze | Aufgabe |
 |---|---|---|---|
-| Fuchs | Rot | Kisten: Abholen, Bringen | trägt Dinge, alles oder nur Ausgewähltes |
-| Eule | Violett | Kisten: Vorrat, Nachschub | hält die gewünschte Menge im Vorrat |
+| Fuchs | Rot | Kisten: Abholen, Bringen | trägt Dinge, alles oder nur Ausgewähltes, auch durch ein Sternentor |
+| Eule | Violett | Kisten: Vorrat, Nachschub | hält die gewünschte Menge im Vorrat und bestellt Fehlendes bei AE2 |
 | Hase | Grün | Öfen und Maschinen | macht die Maschine schneller, auf der er sitzt |
 | Wal | Blau | Tanks, Kisten | füllt endlos Wasser ein und bringt Fische |
 | Löwe | Gold | beliebige Blöcke | jagt Monster im Umkreis, ohne Beute |
@@ -109,6 +109,33 @@ Sechs Helfer aus Sternenlicht, für jede Farbe einer. Man kann durch sie hindurc
 - Monster mit Namensschild lässt der Löwe in Ruhe. Zeig ihm keinen Platz neben deiner Monsterfarm.
 - Der Hase beschleunigt die eigenen Himmelszucht-Mods nicht, sie haben ihr eigenes Tempo.
 - Jede Runde Arbeit kostet etwas Licht. Ein neuer Himmel nimmt dir die Tiere nicht weg.
+
+## Sternentor
+
+Zwei Tore verbinden zwei Orte, auch zwischen Oberwelt, Nether und End. Das Rezept gibt gleich zwei: oben Goldblock, Nachtstaub, Goldblock, in der Mitte Bretter, Enderperle, Bretter, unten Bretter, Mondstaub, Bretter.
+
+- **Verbinden:** Mit dem Sternenstab erst das eine Tor anklicken, dann das andere. Zweimal dasselbe Tor trennt die Verbindung.
+- **Reisen:** Einfach hindurchgehen. Das kostet nichts. Du kommst vor dem anderen Tor heraus.
+- **Platz:** Gebaut wird nur der Fuß. Der Ring darüber ist fünf Blöcke breit und hoch.
+- **Farbe:** Sie zeigt das Ziel: Grün für die Oberwelt, Rot für den Nether, Violett für das End.
+- Hineingeworfene Gegenstände und Tiere reisen mit, Monster nicht.
+- **Fuchs:** Steht ein Tor nahe am Webstuhl und das andere nahe an einer Kiste, darf der Fuchs dort arbeiten. Die Kiste bleibt dabei geladen, auch wenn du nicht in der Nähe bist.
+
+## Mit AE2
+
+Leg ein ME-Kabel an den Webstuhl, mehr ist nicht nötig. Er braucht keinen Kanal.
+
+- **Licht lagern:** Im Reiter „Vorrat“ erscheint links das Feld „ME-Netz“. Dort stellst du ein, wie viel Licht im Webstuhl bleibt. Der Rest liegt als Flüssigkeit im Netz, dafür brauchst du Flüssigkeitszellen. Fehlt Licht, holt der Webstuhl es von selbst zurück. Mehrere Webstühle teilen sich so ein Lager.
+- **Verwandlungen bestellen:** Alles, was deine Ringe können, steht ohne Muster im Terminal zum Bestellen, bei Rot auch alles Schmelzbare. Es dauert so lange wie sonst auch.
+- **Zauber:** Violette Sterne lagern direkt ins Netz ein und holen Baublöcke daraus. Hast du eine Kiste gewählt, gilt weiter die Kiste. Mit dem Stab schleichen und ein ME-Terminal anklicken wählt dieses Netz.
+- **Eule:** Sie holt Nachschub aus dem Netz und bestellt, was fehlt. Dafür braucht das Netz wie immer einen Crafting-Speicher.
+- **Fuchs:** Ein ME-Terminal oder Kabel kann auch sein Platz sein. Zum Abholen musst du dann auswählen, was er tragen soll.
+
+Ohne AE2 läuft die Mod genauso. Sternenlicht lässt sich dann mit Rohren in Tanks abfüllen, ein Eimer sind 1000 Licht.
+
+## Sternenholz
+
+Vier Farben zum Bauen: Glut, Wald, Meer und Nacht. Acht Baumstämme um einen Staub der passenden Farbe ergeben acht leuchtende Stämme, mit Laub geht es genauso. Aus den Stämmen werden Bretter, Treppen, Stufen, Zäune, Zauntore, Türen und Falltüren. Das Laub verwelkt nicht.
 
 ## Sternenstaub
 
@@ -151,7 +178,7 @@ Licht, Tempo, Mengen und Grenzen stehen in `config/sternweber-server.toml`, die 
 
 ```sh
 ./gradlew build               # Mod bauen, liegt danach in build/libs/
-./gradlew runGameTestServer   # Tests in einem echten Minecraft-Server
+./gradlew runGameTestServer   # Tests in einem echten Minecraft-Server, mit -Pae2 auch die für AE2
 ./gradlew runClient           # Spiel mit der Mod starten
 python3 tools/assets.py       # Texturen, Modelle, Rezepte und Texte neu erzeugen
 ```
