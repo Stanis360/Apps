@@ -1,5 +1,6 @@
 package io.github.stanis360.sternweber;
 
+import io.github.stanis360.sternweber.beast.StarBeast;
 import io.github.stanis360.sternweber.block.EyeBlock;
 import io.github.stanis360.sternweber.block.EyeBlockEntity;
 import io.github.stanis360.sternweber.block.LoomBlock;
@@ -19,6 +20,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -46,6 +49,7 @@ public final class ModContent {
             DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Sternweber.ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES =
             DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Sternweber.ID);
+    private static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, Sternweber.ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, Sternweber.ID);
     private static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(BuiltInRegistries.MOB_EFFECT, Sternweber.ID);
     private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(BuiltInRegistries.RECIPE_TYPE, Sternweber.ID);
@@ -84,6 +88,9 @@ public final class ModContent {
             () -> BlockEntityType.Builder.of(LoomBlockEntity::new, LOOM.get()).build(null));
     public static final Supplier<BlockEntityType<EyeBlockEntity>> EYE_ENTITY = ENTITIES.register("star_eye",
             () -> BlockEntityType.Builder.of(EyeBlockEntity::new, EYE.get()).build(null));
+    public static final Supplier<EntityType<StarBeast>> STAR_BEAST = ENTITY_TYPES.register("star_beast",
+            () -> EntityType.Builder.<StarBeast>of(StarBeast::new, MobCategory.MISC).sized(1, 1).noSave().noSummon().fireImmune()
+                    .clientTrackingRange(12).updateInterval(2).build("star_beast"));
     public static final Supplier<MenuType<LoomMenu>> LOOM_MENU = MENUS.register("star_loom", () -> IMenuTypeExtension.create(LoomMenu::new));
     public static final DeferredHolder<MobEffect, MobEffect> STAR_FLIGHT = EFFECTS.register("star_flight",
             () -> new MobEffect(MobEffectCategory.BENEFICIAL, 0xB868FF) {}.addAttributeModifier(NeoForgeMod.CREATIVE_FLIGHT,
@@ -108,6 +115,7 @@ public final class ModContent {
         ITEMS.register(bus);
         COMPONENTS.register(bus);
         ENTITIES.register(bus);
+        ENTITY_TYPES.register(bus);
         MENUS.register(bus);
         EFFECTS.register(bus);
         RECIPE_TYPES.register(bus);

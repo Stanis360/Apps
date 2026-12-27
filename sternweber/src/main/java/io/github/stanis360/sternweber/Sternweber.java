@@ -1,6 +1,8 @@
 package io.github.stanis360.sternweber;
 
 import io.github.stanis360.sternweber.magic.Tasks;
+import io.github.stanis360.sternweber.net.BeastPayload;
+import io.github.stanis360.sternweber.net.BeastsPayload;
 import io.github.stanis360.sternweber.net.CyclePayload;
 import io.github.stanis360.sternweber.net.FxPayload;
 import io.github.stanis360.sternweber.net.LoomPayload;
@@ -43,9 +45,11 @@ public final class Sternweber {
     }
 
     private static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("2");
+        PayloadRegistrar registrar = event.registrar("3");
         registrar.playToClient(FxPayload.TYPE, FxPayload.CODEC, FxPayload::handle);
         registrar.playToServer(LoomPayload.TYPE, LoomPayload.CODEC, LoomPayload::handle);
+        registrar.playToClient(BeastsPayload.TYPE, BeastsPayload.CODEC, BeastsPayload::handle);
+        registrar.playToServer(BeastPayload.TYPE, BeastPayload.CODEC, BeastPayload::handle);
         registrar.playToServer(WandPayload.TYPE, WandPayload.CODEC, WandPayload::handle);
         registrar.playToServer(CyclePayload.TYPE, CyclePayload.CODEC, CyclePayload::handle);
     }

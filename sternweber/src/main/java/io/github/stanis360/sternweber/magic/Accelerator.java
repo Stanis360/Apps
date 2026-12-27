@@ -157,9 +157,25 @@ public final class Accelerator {
         targets = result;
     }
 
-    private boolean wants(BlockEntity machine) {
+    private static boolean isAllowed(BlockEntity machine) {
         BlockState state = machine.getBlockState();
-        if (machine.getType() == ModContent.LOOM_ENTITY.get() || state.is(NOT_ACCELERATED) || !state.hasBlockEntity()) {
+        return machine.getType() != ModContent.LOOM_ENTITY.get() && !state.is(NOT_ACCELERATED) && state.hasBlockEntity();
+    }
+
+    /** Ob ein einzelner Block schneller laufen kann, für den Hasen. */
+    public static boolean canSpeedUp(ServerLevel level, BlockEntity machine) {
+        return isAllowed(machine) && machine.getBlockState().getTicker(level, machine.getType()) != null;
+    }
+
+    public static void speedUp(ServerLevel level, BlockPos pos, int times) {
+        BlockEntity machine = level.getBlockEntity(pos);
+        if (machine != null && isAllowed(machine)) {
+            tickMachine(level, pos, machine, times);
+        }
+    }
+
+    private boolean wants(BlockEntity machine) {
+        if (!isAllowed(machine)) {
             return false;
         }
         return switch (color) {

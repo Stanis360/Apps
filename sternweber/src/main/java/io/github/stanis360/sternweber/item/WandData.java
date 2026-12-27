@@ -16,9 +16,10 @@ import org.jetbrains.annotations.Nullable;
  * Woran der Stab gebunden ist und was er wirken kann.
  *
  * @param selected erst zählen die Sternbilder, danach die eigenen Zauber
+ * @param guide    Nummer des Sternentiers, dem man gerade seine Plätze zeigt, sonst -1
  * @param spells   Kopie der Sternbilder vom Webstuhl für die Anzeige
  */
-public record WandData(GlobalPos loom, int selected, double light, List<Spell> spells, OwnSpells own) {
+public record WandData(GlobalPos loom, int selected, double light, List<Spell> spells, OwnSpells own, int guide) {
     /**
      * @param cells Zellen der Sterne auf der Himmelskarte
      * @param links je zwei Nummern aus cells hintereinander
@@ -52,13 +53,15 @@ public record WandData(GlobalPos loom, int selected, double light, List<Spell> s
             Codec.INT.fieldOf("selected").forGetter(WandData::selected),
             Codec.DOUBLE.fieldOf("light").forGetter(WandData::light),
             Spell.CODEC.listOf().fieldOf("spells").forGetter(WandData::spells),
-            OwnSpells.CODEC.optionalFieldOf("own", OwnSpells.NONE).forGetter(WandData::own)).apply(i, WandData::new));
+            OwnSpells.CODEC.optionalFieldOf("own", OwnSpells.NONE).forGetter(WandData::own),
+            Codec.INT.optionalFieldOf("guide", -1).forGetter(WandData::guide)).apply(i, WandData::new));
     public static final StreamCodec<RegistryFriendlyByteBuf, WandData> STREAM_CODEC = StreamCodec.composite(
             GlobalPos.STREAM_CODEC, WandData::loom,
             ByteBufCodecs.VAR_INT, WandData::selected,
             ByteBufCodecs.DOUBLE, WandData::light,
             Spell.STREAM_CODEC.apply(ByteBufCodecs.list()), WandData::spells,
             OwnSpells.STREAM_CODEC, WandData::own,
+            ByteBufCodecs.INT, WandData::guide,
             WandData::new);
 
     /** Zahl aller Zauber, zwischen denen das Mausrad wechselt. */
@@ -86,7 +89,7 @@ public record WandData(GlobalPos loom, int selected, double light, List<Spell> s
     }
 
     WandData select(int index) {
-        return new WandData(loom, size() == 0 ? 0 : Math.floorMod(index, size()), light, spells, own);
+        return new WandData(loom, size() == 0 ? 0 : Math.floorMod(index, size()), light, spells, own, guide);
     }
 
     /** Wählt den eigenen Zauber auf diesem Platz, falls dort einer liegt. */
@@ -96,6 +99,10 @@ public record WandData(GlobalPos loom, int selected, double light, List<Spell> s
     }
 
     WandData withOwn(OwnSpells newOwn) {
-        return new WandData(loom, selected, light, spells, newOwn);
+        return new WandData(loom, selected, light, spells, newOwn, guide);
+    }
+
+    public WandData withGuide(int beast) {
+        return new WandData(loom, selected, light, spells, own, beast);
     }
 }

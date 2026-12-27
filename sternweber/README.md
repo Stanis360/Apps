@@ -85,6 +85,31 @@ Das Sternenauge wirkt einen eigenen Zauber von selbst, in die Richtung, in die d
 
 Das Licht kommt ohne Kabel vom Webstuhl. Er muss geladen sein. Ein Auge mit „Erntekreis“ und eines mit „Wachstumskreis“ ergeben eine Farm.
 
+## Sternentiere
+
+Sechs Helfer aus Sternenlicht, für jede Farbe einer. Man kann durch sie hindurchlaufen. Ohne Arbeit stehen sie als Sternbild am Himmel.
+
+| Tier | Farbe | Plätze | Aufgabe |
+|---|---|---|---|
+| Fuchs | Rot | Kisten: Abholen, Bringen | trägt Dinge, alles oder nur Ausgewähltes |
+| Eule | Violett | Kisten: Vorrat, Nachschub | hält die gewünschte Menge im Vorrat |
+| Hase | Grün | Öfen und Maschinen | macht die Maschine schneller, auf der er sitzt |
+| Wal | Blau | Tanks, Kisten | füllt endlos Wasser ein und bringt Fische |
+| Löwe | Gold | beliebige Blöcke | jagt Monster im Umkreis, ohne Beute |
+| Schwan | Weiß | Kisten: Zutaten, Tränke | braut Tränke und hält Wirkungen auf dir |
+
+1. **Rufen:** Stab-Menü, Reiter „Tiere“. Das kostet einen Stern der passenden Farbe ab Größe 2 aus dem Beutel und 200 Licht.
+2. **Plätze zeigen:** „Zeigen“ drücken und mit dem Stab die Blöcke anklicken. Noch ein Klick ändert die Aufgabe, der nächste löscht den Platz. Ein Klick in die Luft beendet es.
+3. **Auswählen:** Fuchs, Eule und Schwan haben eine Auswahl im Menü. Das Mausrad ändert dort die Menge.
+4. **Füttern:** Mit Sternen ihrer Farbe werden sie schneller und stärker, tragen mehr, merken sich mehr Plätze und dürfen weiter weg. Höchste Stufe ist 15.
+
+- Du darfst mehrere von einer Art haben, zusammen bis zu 24 je Webstuhl.
+- Bei Öfen zählt die angeklickte Seite: oben Zutat, seitlich Brennstoff, unten Fertiges.
+- Der Schwan braucht Glasflaschen und die üblichen Brauzutaten in der Zutatenkiste, aber kein Wasser und kein Lohenpulver.
+- Monster mit Namensschild lässt der Löwe in Ruhe. Zeig ihm keinen Platz neben deiner Monsterfarm.
+- Der Hase beschleunigt die eigenen Himmelszucht-Mods nicht, sie haben ihr eigenes Tempo.
+- Jede Runde Arbeit kostet etwas Licht. Ein neuer Himmel nimmt dir die Tiere nicht weg.
+
 ## Sternenstaub
 
 Jede Krone bringt Sternenstaub in ihrer Farbe. Erze, Mob-Beute und Ernte bringt sie nicht, dafür sind andere Mods da. Aus dem Staub wird:

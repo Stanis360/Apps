@@ -28,7 +28,8 @@ public final class SkyFx {
         if (level != null && RUNNING.size() < LIMIT) {
             RUNNING.add(new Fx(payload, level.getGameTime(), level.random.nextLong()));
             if (payload.kind() == FxPayload.Kind.NOVA) {
-                sparks(payload, 24, 0.16, true);
+                // Kleine Ringe der Sternentiere kommen oft, die sprühen nur ein bisschen.
+                sparks(payload, payload.ticks() < 8 ? 4 : 24, payload.ticks() < 8 ? 0.05 : 0.16, true);
             }
         }
     }

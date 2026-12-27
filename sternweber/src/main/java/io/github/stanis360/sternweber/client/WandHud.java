@@ -1,8 +1,10 @@
 package io.github.stanis360.sternweber.client;
 
 import io.github.stanis360.sternweber.ModContent;
+import io.github.stanis360.sternweber.beast.Beast;
 import io.github.stanis360.sternweber.item.WandData;
 import io.github.stanis360.sternweber.item.WandItem;
+import io.github.stanis360.sternweber.logic.BeastMath;
 import io.github.stanis360.sternweber.logic.OwnSpell;
 import io.github.stanis360.sternweber.logic.Sky;
 import io.github.stanis360.sternweber.logic.StarMath;
@@ -36,6 +38,10 @@ final class WandHud {
         WandData.Spell spell = data.current();
         g.fill(x - 1, y - 1, x + WIDTH + 1, y + HEIGHT + 1, 0xC0C9A45C);
         g.fill(x, y, x + WIDTH, y + HEIGHT, 0xF00C1022);
+        if (data.guide() >= 0) {
+            guide(g, mc, x, y);
+            return;
+        }
         OwnSpell own = data.currentOwn();
         if (own != null) {
             g.fill(x + 2, y + 2, x + 2 + PICTURE, y + 2 + PICTURE, 0xFF141A3C);
@@ -59,6 +65,20 @@ final class WandHud {
         g.drawString(mc.font, Component.translatable("gui.sternweber.level", spell.level()), textX, y + 13, Ui.TEXT, false);
         g.drawString(mc.font, Component.translatable("gui.sternweber.wand_light", Ui.number(cost), Ui.number(data.light())), textX, y + 23,
                 data.light() >= cost ? Ui.MUTED : Ui.WARN, false);
+    }
+
+    /** Solange der Spieler einem Sternentier seine Plätze zeigt. */
+    private static void guide(GuiGraphics g, Minecraft mc, int x, int y) {
+        Beast beast = BeastBook.guided();
+        if (beast == null) {
+            return;
+        }
+        g.fill(x + 2, y + 2, x + 2 + PICTURE, y + 2 + PICTURE, 0xFF141A3C);
+        BeastFigure.draw(g, beast.kind(), x + 5, y + 5, PICTURE - 6, 1);
+        int textX = x + PICTURE + 6;
+        g.drawString(mc.font, BeastTab.name(beast.kind()), textX, y + 3, Ui.GOLD, false);
+        g.drawString(mc.font, Component.translatable("gui.sternweber.beast.places", beast.places().size(), BeastMath.maxPlaces(beast.level())), textX, y + 13, Ui.TEXT, false);
+        g.drawString(mc.font, Component.translatable("gui.sternweber.beast.finish"), textX, y + 23, Ui.MUTED, false);
     }
 
     private static void picture(GuiGraphics g, int x, int y, WandData.Spell spell) {

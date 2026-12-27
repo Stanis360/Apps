@@ -42,7 +42,14 @@ final class WandScreen extends Screen {
     private static final int SLOT_H = 32;
     private static final int TEMPLATE_H = 30;
 
-    private static boolean templates;
+    private static final int TAB_W = 52;
+    private static final String[] TABS = {"own.tab", "own.templates", "beast.tab"};
+    private static final int TEMPLATES = 1;
+    private static final int BEASTS = 2;
+
+    private static int tab;
+
+    private BeastTab beasts;
 
     private int slot;
     private int left;
@@ -57,6 +64,7 @@ final class WandScreen extends Screen {
     protected void init() {
         left = (width - WIDTH) / 2;
         top = (height - HEIGHT) / 2;
+        beasts = new BeastTab(font);
         WandData data = data();
         if (data != null && data.currentSlot() >= 0) {
             slot = data.currentSlot();
@@ -106,7 +114,15 @@ final class WandScreen extends Screen {
     public void tick() {
         if (data() == null) {
             onClose();
+        } else if (tab == BEASTS) {
+            beasts.tick();
         }
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        return tab == BEASTS && scrollY != 0 && beasts.scroll(mouseX - left, mouseY - top, scrollY)
+                || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override
@@ -124,12 +140,19 @@ final class WandScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         double x = mouseX - left;
         double y = mouseY - top;
-        for (int i = 0; i < 2; i++) {
-            if (inside(x, y, tabX(i), 4, 70, 14)) {
-                templates = i == 1;
+        for (int i = 0; i < TABS.length; i++) {
+            if (inside(x, y, tabX(i), 4, TAB_W, 14)) {
+                tab = i;
                 click(1.2f);
                 return true;
             }
+        }
+        if (tab == BEASTS) {
+            float pitch = beasts.click(x, y, button);
+            if (pitch > 0) {
+                click(pitch);
+            }
+            return pitch > 0 || super.mouseClicked(mouseX, mouseY, button);
         }
         for (int i = 0; i < OwnSpell.SLOTS; i++) {
             if (inside(x, y, slotX(i), SLOT_Y, COLOR_W, SLOT_H)) {
@@ -142,11 +165,11 @@ final class WandScreen extends Screen {
                 return true;
             }
         }
-        if (templates) {
+        if (tab == TEMPLATES) {
             for (OwnSpell.Template template : OwnSpell.Template.values()) {
                 if (inside(x, y, templateX(template), templateY(template), 148, TEMPLATE_H)) {
                     change(template.spell, 1.4f);
-                    templates = false;
+                    tab = 0;
                     return true;
                 }
             }
@@ -189,7 +212,7 @@ final class WandScreen extends Screen {
     // ---- Zeichnen
 
     private static int tabX(int tab) {
-        return WIDTH - 8 - (2 - tab) * 72 + 2;
+        return WIDTH - 8 - (TABS.length - tab) * (TAB_W + 2) + 2;
     }
 
     private static int slotX(int i) {
@@ -222,17 +245,19 @@ final class WandScreen extends Screen {
         g.pose().translate(left, top, 0);
         Ui.window(g, WIDTH, HEIGHT);
         g.drawString(font, title, LEFT + 1, 7, Ui.GOLD, false);
-        for (int i = 0; i < 2; i++) {
-            boolean active = templates == (i == 1);
-            g.fill(tabX(i), 4, tabX(i) + 70, 18, active ? Ui.BORDER : inside(x, y, tabX(i), 4, 70, 14) ? Ui.PANEL_HOVER : Ui.PANEL);
-            center(g, text(i == 0 ? "own.tab" : "own.templates"), tabX(i) + 35, 7, active ? 0xFF1A1530 : Ui.TEXT);
+        for (int i = 0; i < TABS.length; i++) {
+            boolean active = tab == i;
+            g.fill(tabX(i), 4, tabX(i) + TAB_W, 18, active ? Ui.BORDER : inside(x, y, tabX(i), 4, TAB_W, 14) ? Ui.PANEL_HOVER : Ui.PANEL);
+            center(g, text(TABS[i]), tabX(i) + TAB_W / 2, 7, active ? 0xFF1A1530 : Ui.TEXT);
         }
-        if (templates) {
-            drawTemplates(g, x, y);
-        } else {
-            drawSpell(g, data, x, y);
+        switch (tab) {
+            case TEMPLATES -> drawTemplates(g, x, y);
+            case BEASTS -> beasts.draw(g, x, y, tooltip);
+            default -> drawSpell(g, data, x, y);
         }
-        drawSlots(g, data, x, y);
+        if (tab != BEASTS) {
+            drawSlots(g, data, x, y);
+        }
         g.pose().popPose();
         if (!tooltip.isEmpty()) {
             g.renderTooltip(font, tooltip.stream().flatMap(line -> font.split(line, 200).stream()).toList(), mouseX, mouseY);

@@ -22,6 +22,13 @@ public final class Storage {
         return handler != null ? handler : level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.UP);
     }
 
+    /** Bevorzugt die angeklickte Seite, etwa die Oberseite eines Ofens für Zutaten. */
+    @Nullable
+    public static IItemHandler at(ServerLevel level, BlockPos pos, Direction side) {
+        IItemHandler handler = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side);
+        return handler != null ? handler : at(level, pos);
+    }
+
     @Nullable
     public static IItemHandler at(MinecraftServer server, @Nullable GlobalPos pos) {
         ServerLevel level = pos == null ? null : server.getLevel(pos.dimension());

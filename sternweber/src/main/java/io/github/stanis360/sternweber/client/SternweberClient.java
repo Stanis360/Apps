@@ -31,12 +31,17 @@ public final class SternweberClient {
             event.registerBlockEntityRenderer(ModContent.LOOM_ENTITY.get(), context -> new SkyRenderer());
             event.registerBlockEntityRenderer(ModContent.EYE_ENTITY.get(), context -> new EyeRenderer());
         });
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> event.registerEntityRenderer(ModContent.STAR_BEAST.get(), BeastRenderer::new));
         modBus.addListener((ModelEvent.RegisterAdditional event) -> event.register(WandRenderer.STAFF));
         modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new WandRenderer(), ModContent.WAND.get()));
         modBus.addListener((RegisterGuiLayersEvent event) ->
                 event.registerAbove(VanillaGuiLayers.HOTBAR, Sternweber.id("wand"), WandHud::render));
         NeoForge.EVENT_BUS.addListener(SkyFx::render);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> SkyFx.clear());
+        NeoForge.EVENT_BUS.addListener(BeastBook::renderPlaces);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
+            SkyFx.clear();
+            BeastBook.clear();
+        });
         NeoForge.EVENT_BUS.addListener(SternweberClient::scroll);
     }
 

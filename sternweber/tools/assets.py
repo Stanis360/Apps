@@ -421,6 +421,55 @@ t(f'item.{MOD}.star_wand.use', 'Rechtsklick wirkt den gewählten Zauber', 'Right
 t(f'item.{MOD}.star_wand.cycle', 'Schleichen und Mausrad wechselt den Zauber', 'Sneak and scroll to switch spells')
 t(f'item.{MOD}.star_wand.menu', 'Schleichen und Rechtsklick öffnet das Menü für eigene Zauber', 'Sneak and right-click opens the menu for your own spells')
 t(f'item.{MOD}.star_wand.storage', 'Auf einer Kiste: Dort lagern violette Sterne ein', 'On a chest: violet stars store items there')
+t(f'entity.{MOD}.star_beast', 'Sternentier', 'Star beast')
+for k, de, en in (
+    ('tab', 'Tiere', 'Beasts'), ('kind.fox', 'Fuchs', 'Fox'), ('kind.owl', 'Eule', 'Owl'), ('kind.hare', 'Hase', 'Hare'),
+    ('kind.whale', 'Wal', 'Whale'), ('kind.lion', 'Löwe', 'Lion'), ('kind.swan', 'Schwan', 'Swan'),
+    ('color.red', 'roten', 'red'), ('color.gold', 'goldenen', 'golden'), ('color.green', 'grünen', 'green'),
+    ('color.blue', 'blauen', 'blue'), ('color.violet', 'violetten', 'violet'), ('color.white', 'weißen', 'white'),
+    ('job.fox', 'Trägt Dinge von einer Kiste zur anderen.', 'Carries items from one chest to another.'),
+    ('job.owl', 'Hält in einer Kiste immer die Mengen vorrätig, die du dir wünschst.', 'Keeps the amounts you wish for in stock in a chest.'),
+    ('job.hare', 'Hüpft von Maschine zu Maschine. Wo er sitzt, läuft sie viel schneller.', 'Hops from machine to machine. The one it sits on runs much faster.'),
+    ('job.whale', 'Füllt Tanks endlos mit Wasser und legt Fische in Kisten.', 'Fills tanks with endless water and puts fish into chests.'),
+    ('job.lion', 'Jagt Monster rund um seine Plätze. Sie zerfallen zu Licht, ohne Beute.', 'Hunts monsters around its places. They turn into light and drop nothing.'),
+    ('job.swan', 'Braut Tränke und hält gewählte Wirkungen auf dir.', 'Brews potions and keeps chosen effects on you.'),
+    ('none', 'Noch keines da. Sterne ab Größe 2 findest du im Beutel des Webstuhls, sobald drei gleiche gefallen sind.', 'None yet. Stars of size 2 appear in the pouch of the loom once three equal ones have fallen.'),
+    ('call', '%s rufen', 'Call %s'), ('call.cost', 'Kostet einen %s Stern ab Größe %s und %s Licht', 'Costs a %s star of size %s or more and %s light'),
+    ('call.have', 'Im Beutel: Größe %s, Licht: %s', 'In the pouch: size %s, light: %s'),
+    ('title', '%s %s, Stufe %s', '%s %s, level %s'), ('places', '%s/%s Plätze', '%s/%s places'), ('finish', 'Fertig: Luftklick', 'Done: click air'),
+    ('reach', 'Plätze dürfen bis %s Blöcke vom Webstuhl entfernt sein', 'Places may be up to %s blocks away from the loom'),
+    ('power.fox', 'trägt %s auf einmal', 'carries %s at once'), ('power.owl', 'trägt %s auf einmal', 'carries %s at once'),
+    ('power.hare', '%s-mal so schnell', '%s times as fast'), ('power.whale', '%s Eimer pro Sekunde', '%s buckets per second'),
+    ('power.lion', 'wacht %s Blöcke weit', 'guards %s blocks around'), ('power.swan', 'Wirkung hält %s %% so lang', 'effects last %s %% as long'),
+    ('feed', 'Füttern', 'Feed'), ('feed.need', 'Bis Stufe %s fehlt noch %s Sternenkraft', 'Level %s needs %s more star power'),
+    ('feed.star', 'Frisst den größten freien Stern dieser Farbe, jetzt Größe %s', 'Eats the largest free star of this color, now size %s'),
+    ('feed.none', 'Im Beutel des Webstuhls ist kein Stern dieser Farbe', 'No star of this color in the pouch of the loom'),
+    ('grown', 'Ausgewachsen', 'Fully grown'),
+    ('guide', 'Zeigen', 'Show'), ('guide.hint', 'Danach klickst du mit dem Stab auf die Blöcke, an denen es arbeiten soll. Noch ein Klick ändert die Aufgabe oder löscht den Platz.', 'Then click the blocks where it should work with the wand. Another click changes the task or removes the place.'),
+    ('rest', 'Ausruhen', 'Rest'), ('work', 'Aufwecken', 'Wake up'), ('rest.hint', 'Schickt das Tier an den Himmel oder zurück an die Arbeit', 'Sends the beast into the sky or back to work'),
+    ('release', 'Freilassen', 'Release'), ('release.sure', 'Wirklich?', 'Sure?'), ('release.hint', 'Lässt das Tier für immer gehen. Die gefressenen Sterne kommen nicht zurück.', 'Lets the beast go forever. The stars it has eaten do not come back.'),
+    ('status.works', 'arbeitet', 'working'), ('status.waits', 'nichts zu tun', 'nothing to do'), ('status.rests', 'ruht sich aus', 'resting'),
+    ('status.no_places', 'kennt keinen Platz', 'needs places'), ('status.no_light', 'zu wenig Licht', 'not enough light'), ('status.full', 'Kiste ist voll', 'chest is full'),
+    ('status.no_wishes', 'wähl etwas aus', 'choose something'), ('status.missing', 'Nachschub fehlt', 'supply missing'), ('status.no_ingredients', 'Zutaten fehlen', 'no ingredients'),
+    ('how.hare', 'Zeig ihm Öfen und Maschinen. Mit mehreren wechselt er alle zwei Sekunden. Deine Himmelszucht-Mods haben ihr eigenes Tempo und bleiben davon unberührt.', 'Show it furnaces and machines. With several it switches every two seconds. The Himmelszucht mods keep their own pace.'),
+    ('how.whale', 'Zeig ihm Tanks oder Maschinen, die Wasser brauchen, und Kisten für die Fische.', 'Show it tanks or machines that need water, and chests for the fish.'),
+    ('how.lion', 'Zeig ihm Blöcke, um die er wachen soll. Monster mit Namensschild lässt er in Ruhe. Halte ihn von deinen Monsterfarmen fern.', 'Show it blocks to guard. It leaves monsters with a name tag alone. Keep it away from your mob farms.'),
+    ('wish.empty.fox', 'Leer: trägt alles', 'Empty: carries everything'), ('wish.empty.owl', 'Wähle unten Vorräte', 'Choose supplies below'), ('wish.empty.swan', 'Wähle unten Tränke', 'Choose potions below'),
+    ('wish.count', 'Vorrat: %s', 'Stock: %s'), ('wish.scroll', 'Mausrad ändert die Menge, mit Umschalt oder Strg schneller', 'Scroll to change the amount, faster with Shift or Ctrl'),
+    ('wish.hold', 'Hält diese Wirkung auf dir', 'Keeps this effect on you'), ('wish.no_hold', 'Braut nur auf Vorrat', 'Only brews for the stock'), ('wish.right', 'Rechtsklick wechselt', 'Right-click to switch'),
+    ('wish.remove', 'Klicken: entfernen', 'Click: remove'),
+    ('pick.fox', 'Klicken: nur Ausgewähltes tragen', 'Click: carry only chosen items'), ('pick.owl', 'Klicken: davon einen Vorrat halten', 'Click: keep a stock of this'), ('pick.swan', 'Klicken: brauen und auf dir halten', 'Click: brew and keep on you')):
+    t(f'gui.{MOD}.beast.{k}', de, en)
+for k, de, en in (
+    ('fox.take', 'Fuchs: Hier holt er ab', 'Fox: takes from here'), ('fox.give', 'Fuchs: Hierher bringt er', 'Fox: brings here'), ('fox.wrong', 'Der Fuchs braucht Kisten', 'The fox needs chests'),
+    ('owl.give', 'Eule: Hier hält sie Vorrat', 'Owl: keeps stock here'), ('owl.take', 'Eule: Hier holt sie Nachschub', 'Owl: takes supplies here'), ('owl.wrong', 'Die Eule braucht Kisten', 'The owl needs chests'),
+    ('hare.work', 'Hase: Hier macht er schneller', 'Hare: speeds this up'), ('hare.wrong', 'Das kann der Hase nicht beschleunigen', 'The hare cannot speed this up'),
+    ('whale.work', 'Wal: Hier füllt er Wasser ein', 'Whale: fills in water here'), ('whale.give', 'Wal: Hierher kommen Fische', 'Whale: brings fish here'), ('whale.wrong', 'Der Wal braucht einen Tank oder eine Kiste', 'The whale needs a tank or a chest'),
+    ('lion.work', 'Löwe: Hier hält er Wache', 'Lion: guards this place'), ('lion.wrong', 'Hier kann der Löwe nicht wachen', 'The lion cannot guard this'),
+    ('swan.take', 'Schwan: Hier liegen Zutaten und Glasflaschen', 'Swan: ingredients and glass bottles are here'), ('swan.give', 'Schwan: Hierher kommen Tränke', 'Swan: potions go here'), ('swan.wrong', 'Der Schwan braucht Kisten', 'The swan needs chests'),
+    ('forgotten', 'Platz vergessen', 'Place forgotten'), ('full', 'Mehr Plätze merkt es sich noch nicht. Füttere es, damit es wächst.', 'It cannot remember more places yet. Feed it to make it grow.'),
+    ('far', 'Das ist zu weit vom Webstuhl entfernt', 'That is too far from the loom'), ('done', 'Fertig gezeigt', 'Done showing')):
+    t(f'message.{MOD}.beast.{k}', de, en)
 t(f'effect.{MOD}.star_flight', 'Sternenflug', 'Star Flight')
 for k, de, en in (('prism', 'Prisma eingewebt (%s von %s)', 'Prism woven in (%s of %s)'), ('prism_full', 'Dieser Webstuhl hat schon alle Prismen', 'This loom already has all prisms'), ('bound', 'Stab verbunden', 'Wand bound'), ('unbound', 'Klicke zuerst auf einen Sternwebstuhl', 'Click a star loom first'),
                   ('no_spell', 'Am Himmel ist noch kein Sternbild', 'There is no constellation in the sky yet'), ('no_light', 'Zu wenig Sternenlicht im Webstuhl', 'Not enough starlight in the loom'),

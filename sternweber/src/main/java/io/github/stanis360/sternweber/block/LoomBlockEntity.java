@@ -3,6 +3,7 @@ package io.github.stanis360.sternweber.block;
 import io.github.stanis360.sternweber.Config;
 import io.github.stanis360.sternweber.ModContent;
 import io.github.stanis360.sternweber.Sternweber;
+import io.github.stanis360.sternweber.beast.Beasts;
 import io.github.stanis360.sternweber.logic.Constellation;
 import io.github.stanis360.sternweber.logic.Pouch;
 import io.github.stanis360.sternweber.logic.Shape;
@@ -80,6 +81,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     private final Sky sky = new Sky();
     private final Pouch pouch = new Pouch();
     private final int[] upgrades = new int[Upgrade.COUNT];
+    private final Beasts beasts = new Beasts(this);
     private double light;
     /** Alles Licht seit dem letzten neuen Himmel, danach richtet sich das Urlicht. */
     private double gathered;
@@ -177,6 +179,10 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         return pouch;
     }
 
+    public Beasts beasts() {
+        return beasts;
+    }
+
     public double light() {
         return light;
     }
@@ -265,7 +271,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public boolean isUntouched() {
-        return sky.stars().isEmpty() && gathered == 0 && origin == 0 && prisms == 0;
+        return sky.stars().isEmpty() && beasts.all().isEmpty() && gathered == 0 && origin == 0 && prisms == 0;
     }
 
     /** Wo ein Stern in der Welt steht. */
@@ -364,6 +370,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         light += gain;
         gathered += gain;
         catchStars(server);
+        beasts.tick(server);
         long time = server.getGameTime();
         if ((time + worldPosition.asLong()) % PULSE == 0) {
             pulse(server);
@@ -625,6 +632,12 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         return stack;
     }
 
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        beasts.hide();
+    }
+
     // ---- Menü
 
     public void addViewer(int change) {
@@ -666,6 +679,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         super.saveAdditional(tag, registries);
         write(tag);
         tag.put("items", items.serializeNBT(registries));
+        beasts.save(tag, registries);
     }
 
     @Override
@@ -681,6 +695,7 @@ public final class LoomBlockEntity extends BlockEntity implements MenuProvider {
         prisms = tag.getInt("prisms");
         auto = !tag.contains("auto") || tag.getBoolean("auto");
         outputBlocked = tag.getBoolean("blocked");
+        beasts.load(tag, registries);
         if (tag.contains("items", Tag.TAG_COMPOUND)) {
             items.deserializeNBT(registries, tag.getCompound("items"));
         }

@@ -11,6 +11,7 @@ import io.github.stanis360.sternweber.logic.StarMath;
 import io.github.stanis360.sternweber.magic.Casting;
 import io.github.stanis360.sternweber.magic.OwnCasting;
 import io.github.stanis360.sternweber.magic.Storage;
+import io.github.stanis360.sternweber.net.BeastsPayload;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.ChatFormatting;
@@ -43,6 +44,16 @@ public final class WandItem extends Item {
     @Override
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
+        WandData guiding = stack.get(ModContent.WAND_DATA.get());
+        if (guiding != null && guiding.guide() >= 0) {
+            if (context.getPlayer() == null || context.getPlayer().isSecondaryUseActive()) {
+                return InteractionResult.PASS;
+            }
+            if (context.getPlayer() instanceof ServerPlayer player) {
+                showPlace(player, stack, guiding, context);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (level.getBlockEntity(context.getClickedPos()) instanceof EyeBlockEntity eye) {
             if (!level.isClientSide && context.getPlayer() != null) {
                 teach(context.getPlayer(), stack, eye);
@@ -76,6 +87,34 @@ public final class WandItem extends Item {
                 level.getBlockState(context.getClickedPos()).getBlock().getName()).withStyle(ChatFormatting.LIGHT_PURPLE), true);
         level.playSound(null, context.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.5f);
         return InteractionResult.CONSUME;
+    }
+
+    /** Zeigt dem gewählten Sternentier einen Platz. */
+    private static void showPlace(ServerPlayer player, ItemStack stack, WandData data, UseOnContext context) {
+        LoomBlockEntity loom = loom(player, data);
+        String result = loom == null ? "loom_gone"
+                : loom.beasts().show(player.serverLevel(), data.guide(), context.getClickedPos(), context.getClickedFace());
+        if (result == null) {
+            stopGuiding(player, stack, data);
+            return;
+        }
+        if (loom != null) {
+            BeastsPayload.send(player, loom);
+        }
+        player.displayClientMessage(Component.translatable("message.sternweber." + (loom == null ? result : "beast." + result)).withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        player.serverLevel().playSound(null, context.getClickedPos(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.PLAYERS, 1, 1.5f);
+    }
+
+    private static void stopGuiding(Player player, ItemStack stack, WandData data) {
+        stack.set(ModContent.WAND_DATA.get(), data.withGuide(-1));
+        player.displayClientMessage(Component.translatable("message.sternweber.beast.done").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+    }
+
+    /** Der Webstuhl des Stabs. Lädt ihn kurz, falls er weit weg steht. */
+    @Nullable
+    public static LoomBlockEntity loom(ServerPlayer player, WandData data) {
+        ServerLevel home = player.server.getLevel(data.loom().dimension());
+        return home != null && home.getBlockEntity(data.loom().pos()) instanceof LoomBlockEntity found ? found : null;
     }
 
     private static void teach(Player player, ItemStack stack, EyeBlockEntity eye) {
@@ -116,6 +155,13 @@ public final class WandItem extends Item {
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
         }
+        WandData data = stack.get(ModContent.WAND_DATA.get());
+        if (data != null && data.guide() >= 0) {
+            if (!level.isClientSide) {
+                stopGuiding(player, stack, data);
+            }
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (level instanceof ServerLevel server) {
             cast(server, player, stack);
         }
@@ -126,6 +172,10 @@ public final class WandItem extends Item {
         WandData data = stack.get(ModContent.WAND_DATA.get());
         if (data == null || data.size() == 0) {
             fail(player, data == null ? "unbound" : "no_spell");
+            return;
+        }
+        if (data.guide() >= 0) {
+            stopGuiding(player, stack, data);
             return;
         }
         stack.set(ModContent.WAND_DATA.get(), data.select(data.selected() + (forward ? 1 : -1)));
@@ -211,7 +261,7 @@ public final class WandItem extends Item {
                         c.links().stream().flatMap(link -> java.util.stream.Stream.of(link[0], link[1])).toList())).toList();
         StarColor focus = loom.sky().focus();
         WandData fresh = new WandData(pos, 0, Math.floor(loom.light()), spells,
-                (old == null ? OwnSpells.NONE : old.own()).withSky(loom.ownLevel(), focus == null ? -1 : focus.ordinal()));
+                (old == null ? OwnSpells.NONE : old.own()).withSky(loom.ownLevel(), focus == null ? -1 : focus.ordinal()), old == null ? -1 : old.guide());
         if (old == null) {
             return fresh;
         }
@@ -230,6 +280,9 @@ public final class WandItem extends Item {
             WandData fresh = read(loom, data.loom(), data);
             if (!Objects.equals(fresh, data)) {
                 stack.set(ModContent.WAND_DATA.get(), fresh);
+            }
+            if (data.guide() >= 0 && entity instanceof ServerPlayer player) {
+                BeastsPayload.send(player, loom);
             }
         }
     }
