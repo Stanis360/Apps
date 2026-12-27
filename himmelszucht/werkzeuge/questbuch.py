@@ -66,7 +66,7 @@ class Kapitel:
 
     def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
               eine_reicht=False, versteckt=False, ohne_linie=False, bild=None, heimat=None):
-        """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt), ("jagd", wesen, anzahl), ("welt", dimension).
+        """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt[, titel]), ("jagd", wesen, anzahl), ("welt", dimension).
 
         bild: Name einer Datei in assets/himmelszucht/textures/bild (16:9), sie steht dann über dem Text.
         heimat: Kapitel, in dem die Quest früher stand. Aufgaben und Belohnungen behalten damit ihre Kennung.
@@ -106,6 +106,8 @@ def aufgabe(kap, quest, nr, roh, sprache):
         sprache[f"task.{ident}.title"] = roh[1]
         return {"id": ident, "type": "checkmark"}
     if roh[0] == "fort":
+        if len(roh) > 2:
+            sprache[f"task.{ident}.title"] = roh[2]
         return {"advancement": roh[1], "criterion": "", "id": ident, "type": "advancement"}
     if roh[0] == "jagd":
         return {"entity": roh[1], "id": ident, "type": "kill", "value": Lang(roh[2])}

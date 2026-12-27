@@ -19,8 +19,10 @@
 			y: 0.0d
 			tasks: [
 				{
+					advancement: "sternweber:spell/vein"
+					criterion: ""
 					id: "786878C50F4D4731"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -89,8 +91,10 @@
 			y: -2.0d
 			tasks: [
 				{
+					advancement: "sternweber:storage"
+					criterion: ""
 					id: "6FE01EF264FD102B"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -125,8 +129,10 @@
 			y: -2.0d
 			tasks: [
 				{
+					advancement: "sternweber:spell/home"
+					criterion: ""
 					id: "5D46CC6D8806D465"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -209,8 +215,10 @@
 					count: 2L
 				}
 				{
+					advancement: "sternweber:farm"
+					criterion: ""
 					id: "280C7FA2FC9528CF"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -281,8 +289,10 @@
 			y: 0.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast/fox"
+					criterion: ""
 					id: "73040C5759F5FD65"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -316,8 +326,10 @@
 			y: -2.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast/hare"
+					criterion: ""
 					id: "4744F22188651CD1"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -352,8 +364,10 @@
 			y: 2.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast/whale"
+					criterion: ""
 					id: "782CF381E5FC21D3"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -388,8 +402,10 @@
 			y: 2.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast/lion"
+					criterion: ""
 					id: "701BC3682E56D99F"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -424,8 +440,10 @@
 			y: 0.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast/owl"
+					criterion: ""
 					id: "5EDB2B155BC6739B"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -459,8 +477,10 @@
 			y: 2.0d
 			tasks: [
 				{
+					advancement: "sternweber:swan_effect"
+					criterion: ""
 					id: "5C4DCC33B01BCD37"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -495,8 +515,10 @@
 			y: -2.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast_fed"
+					criterion: ""
 					id: "5C3C83DB07B0F137"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -540,8 +562,10 @@
 					count: 2L
 				}
 				{
+					advancement: "sternweber:gate"
+					criterion: ""
 					id: "3CCD519762FF5429"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -577,8 +601,10 @@
 			y: 0.0d
 			tasks: [
 				{
+					advancement: "sternweber:beast_gate"
+					criterion: ""
 					id: "5D3EE19CD735AEC3"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -615,8 +641,10 @@
 			y: -2.0d
 			tasks: [
 				{
+					advancement: "sternweber:net_light"
+					criterion: ""
 					id: "7008B9A6141B11DB"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
@@ -652,8 +680,10 @@
 			y: -2.0d
 			tasks: [
 				{
+					advancement: "sternweber:net_order"
+					criterion: ""
 					id: "00EEA051D6CF3FB1"
-					type: "checkmark"
+					type: "advancement"
 				}
 			]
 			rewards: [
