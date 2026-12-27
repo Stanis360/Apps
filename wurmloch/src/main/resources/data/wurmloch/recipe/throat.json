@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:warped_alloy",
+      "count": 4
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 8
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "wurmloch:throat",
+    "count": 1
+  },
+  "energy": 8000,
+  "time": 200,
+  "tier": 1
+}

@@ -1,0 +1,28 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:lens_blank",
+      "count": 1
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 16
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:lens_end",
+    "count": 1
+  },
+  "energy": 400000,
+  "time": 300,
+  "tier": 3
+}

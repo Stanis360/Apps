@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/endless_fall"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/endless_fall",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/endless_fall",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/endless_fall",
+      "y": 270
+    }
+  }
+}

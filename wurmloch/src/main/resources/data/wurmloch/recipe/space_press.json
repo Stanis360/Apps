@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DKD",
+    "MPM",
+    "DFD"
+  ],
+  "key": {
+    "D": {
+      "item": "wurmloch:frame_dark"
+    },
+    "K": {
+      "item": "minecraft:copper_block"
+    },
+    "M": {
+      "item": "wurmloch:frame_brass"
+    },
+    "P": {
+      "item": "wurmloch:shard"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "result": {
+    "id": "wurmloch:space_press",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:link_hole",
+      "count": 8
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_links",
+    "count": 1
+  },
+  "energy": 500000000,
+  "time": 1200,
+  "tier": 6
+}

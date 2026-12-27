@@ -1,0 +1,28 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 2
+    },
+    {
+      "item": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 4
+    },
+    {
+      "item": "minecraft:redstone_block",
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "wurmloch:curvature_chip",
+    "count": 1
+  },
+  "energy": 600000,
+  "time": 400,
+  "tier": 3
+}

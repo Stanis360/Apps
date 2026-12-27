@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/garden_hole"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/garden_hole",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/garden_hole",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/garden_hole",
+      "y": 270
+    }
+  }
+}

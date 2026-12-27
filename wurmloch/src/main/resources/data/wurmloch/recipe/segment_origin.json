@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 8
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 8
+    },
+    {
+      "item": "wurmloch:exotic_matter",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_origin",
+    "count": 1
+  },
+  "energy": 500000000,
+  "time": 1200,
+  "tier": 6
+}

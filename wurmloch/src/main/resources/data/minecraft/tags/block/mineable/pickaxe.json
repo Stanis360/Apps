@@ -1,0 +1,25 @@
+{
+  "values": [
+    "wurmloch:tiny_hole",
+    "wurmloch:space_press",
+    "wurmloch:garden_hole",
+    "wurmloch:prey_hole",
+    "wurmloch:suction_hole",
+    "wurmloch:break_hole",
+    "wurmloch:place_hole",
+    "wurmloch:spring_hole",
+    "wurmloch:link_hole",
+    "wurmloch:excavator",
+    "wurmloch:endless_fall",
+    "wurmloch:trade_gate",
+    "wurmloch:gradient_turbine",
+    "wurmloch:sun_window",
+    "wurmloch:collapse_generator",
+    "wurmloch:eternal_wormhole",
+    "wurmloch:mirror",
+    "wurmloch:frame_dark",
+    "wurmloch:frame_light",
+    "wurmloch:frame_brass",
+    "wurmloch:frame_lamp"
+  ]
+}

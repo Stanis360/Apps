@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "K K",
+    " S ",
+    "K K"
+  ],
+  "key": {
+    "K": {
+      "item": "minecraft:copper_ingot"
+    },
+    "S": {
+      "item": "wurmloch:shard"
+    }
+  },
+  "result": {
+    "id": "wurmloch:frame_brass",
+    "count": 4
+  }
+}

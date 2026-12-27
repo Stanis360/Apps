@@ -1,0 +1,28 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:throat",
+      "count": 2
+    },
+    {
+      "item": "minecraft:iron_block",
+      "count": 1
+    },
+    {
+      "item": "minecraft:quartz",
+      "count": 8
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "wurmloch:stabilizer",
+    "count": 1
+  },
+  "energy": 60000,
+  "time": 300,
+  "tier": 2
+}

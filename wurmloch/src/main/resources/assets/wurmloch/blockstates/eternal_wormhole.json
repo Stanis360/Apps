@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/eternal_wormhole"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/eternal_wormhole",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/eternal_wormhole",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/eternal_wormhole",
+      "y": 270
+    }
+  }
+}

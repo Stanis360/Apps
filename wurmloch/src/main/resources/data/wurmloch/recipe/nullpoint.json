@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:exotic_matter",
+      "count": 4
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "minecraft:shulker_shell",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "wurmloch:nullpoint",
+    "count": 1
+  },
+  "energy": 80000000,
+  "time": 800,
+  "tier": 5
+}
