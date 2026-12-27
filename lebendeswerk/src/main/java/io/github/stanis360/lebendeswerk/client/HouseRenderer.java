@@ -184,14 +184,21 @@ final class HouseRenderer implements BlockEntityRenderer<NestBlockEntity> {
             }
         }
         double front = 1.02 - deep;
-        pen.vein(Plan.WING_LEFT + 1, ceiling, front + 0.1, 1, 0, 0, plan.wingRight - Plan.WING_LEFT - 1, 0.24);
+        pen.vein(Plan.WING_LEFT + 1, ceiling, front + 0.1, 1, 0, 0, plan.hallRight - Plan.WING_LEFT - 1, 0.24);
         for (int x : Plan.NICHES) {
-            if (!niches || x + Plan.NICHE > plan.wingRight) {
+            if (!niches || x + Plan.NICHE > plan.hallRight) {
                 break;
             }
             pen.vein(x - 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
             pen.vein(x + Plan.NICHE + 0.3, 1, front, 0, 1, 0, Plan.NICHE + 0.3, 0.14);
             pen.vein(x - 0.3, Plan.NICHE + 1.3, front, 1, 0, 0, Plan.NICHE + 0.6, 0.14);
+        }
+        if (plan.annex) {
+            // Innen um den Durchgang zur dritten Nische
+            double x = Plan.WING_RIGHT + 0.2;
+            pen.vein(x, 1, -Plan.HALL_FRONT - 0.02, 0, 1, 0, Plan.NICHE, 0.14);
+            pen.vein(x, 1, 1.02 - Plan.NICHE_FRONT, 0, 1, 0, Plan.NICHE, 0.14);
+            pen.vein(x, Plan.NICHE + 0.98, 1 - Plan.NICHE_FRONT, 0, 0, 1, Plan.NICHE_FRONT - Plan.HALL_FRONT - 1, 0.14);
         }
     }
 

@@ -33,7 +33,7 @@ public final class NestItem extends BlockItem {
     /** Wo das Werk stünde, wenn man das Nest hier hinstellt. */
     public static Body body(BlockPlaceContext context) {
         CompoundTag tag = data(context.getItemInHand());
-        return new Body(context.getClickedPos(), context.getHorizontalDirection(), Plan.of(Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE), Style.of(tag.getString("style")), Map.of(), tag.getBoolean("wing")));
+        return new Body(context.getClickedPos(), context.getHorizontalDirection(), Plan.of(Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE), Style.of(tag.getString("style")), Map.of(), tag.getBoolean("wing"), true));
     }
 
     @Override

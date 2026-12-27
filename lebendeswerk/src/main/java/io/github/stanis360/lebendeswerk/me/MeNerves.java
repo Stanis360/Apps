@@ -29,6 +29,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -47,8 +48,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Das ME-Netz in den Wänden. Ein Knoten nimmt, was außen am Haus anliegt, und bietet dem Netz an, was die Organe herstellen können. Im Rechenzentrum hat jedes Regalfeld
- * einen eigenen Knoten, der alle Maschinen darin verbindet. Findet sich im Netz ein Controller, bekommt jedes Feld eine eigene dichte Leitung dorthin, also 32 Kanäle.
+ * Das ME-Netz in den Wänden. Ein Knoten in der Mitte bietet dem Netz an, was die Organe herstellen können. An ihm hängt für jedes Regalfeld im Rechenzentrum und für jedes
+ * Kabel außen am Haus ein eigener Knoten. Findet sich im Netz ein Controller, bekommt jeder davon eine eigene dichte Leitung dorthin, also 32 Kanäle.
  *
  * <p>Alle Verbindungen baut diese Klasse selbst. Würden die Wände sich den Maschinen als Nachbar anbieten, bauten beide Seiten dieselbe Verbindung
  * und AE2 bräche mit einem Fehler ab.
@@ -61,6 +62,8 @@ public final class MeNerves implements Nerves {
 
     private final NestBlockEntity nest;
     private final List<IManagedGridNode> bays = new ArrayList<>();
+    /** Ein Knoten für jedes Kabel, das außen an einer Wand liegt. So bekommt auch dort jedes seine eigene Leitung. */
+    private final Map<BlockPos, IManagedGridNode> ports = new HashMap<>();
     private final List<IGridConnection> lines = new ArrayList<>();
     private final List<BlockPos> outside = new ArrayList<>();
     @Nullable
@@ -106,7 +109,7 @@ public final class MeNerves implements Nerves {
 
     @Override
     public boolean linked() {
-        return hub != null && hub.isPowered() && hub.getNode().getGrid().size() > bays.size() + 1;
+        return hub != null && hub.isPowered() && hub.getNode().getGrid().size() > bays.size() + ports.size() + 1;
     }
 
     /** Einmal beim Start der Mod. */
@@ -219,6 +222,8 @@ public final class MeNerves implements Nerves {
         lines.clear();
         bays.forEach(IManagedGridNode::destroy);
         bays.clear();
+        ports.values().forEach(IManagedGridNode::destroy);
+        ports.clear();
         hub.destroy();
         hub = null;
         jobs.known = -1;
@@ -250,26 +255,45 @@ public final class MeNerves implements Nerves {
                 join(bays.get(i).getNode(), body.at(spot), once);
             }
         }
+        Set<BlockPos> gone = new HashSet<>(ports.keySet());
         for (BlockPos pos : outside) {
-            join(hub.getNode(), pos, false);
+            if (exposed(pos) == null) {
+                continue;
+            }
+            gone.remove(pos);
+            IManagedGridNode port = ports.get(pos);
+            if (port == null) {
+                port = node(false);
+                GridHelper.createConnection(hub.getNode(), port.getNode());
+                ports.put(pos, port);
+            }
+            join(port.getNode(), pos, false);
         }
+        gone.forEach(pos -> ports.remove(pos).destroy());
         lines();
     }
 
     private void join(IGridNode node, BlockPos pos, boolean once) {
+        IGridNode other = exposed(pos);
+        if (other != null && other != node && !(once && other.getGrid() == node.getGrid()) && !connected(node, other)) {
+            GridHelper.createConnection(node, other);
+        }
+    }
+
+    /** Der Knoten der Maschine oder des Kabels an dieser Stelle. */
+    @Nullable
+    private IGridNode exposed(BlockPos pos) {
         Level level = nest.getLevel();
         if (!level.isLoaded(pos) || !level.getBlockState(pos).hasBlockEntity() || GridHelper.getNodeHost(level, pos) == null) {
-            return;
+            return null;
         }
         for (Direction side : Direction.values()) {
-            IGridNode other = GridHelper.getExposedNode(level, pos, side);
-            if (other != null) {
-                if (other != node && !(once && other.getGrid() == node.getGrid()) && !connected(node, other)) {
-                    GridHelper.createConnection(node, other);
-                }
-                return;
+            IGridNode node = GridHelper.getExposedNode(level, pos, side);
+            if (node != null) {
+                return node;
             }
         }
+        return null;
     }
 
     private static boolean connected(IGridNode a, IGridNode b) {
@@ -290,8 +314,10 @@ public final class MeNerves implements Nerves {
             lines.clear();
             return;
         }
-        for (IManagedGridNode bay : bays) {
-            IGridNode node = bay.getNode();
+        List<IManagedGridNode> ends = new ArrayList<>(bays);
+        ends.addAll(ports.values());
+        for (IManagedGridNode end : ends) {
+            IGridNode node = end.getNode();
             boolean linked = false;
             for (IGridConnection connection : node.getConnections()) {
                 linked |= connection.getOtherSide(node).getOwner() instanceof ControllerBlockEntity;

@@ -303,6 +303,7 @@
   "advancement.lebendeswerk.pet.text": "Streichle dem Haus ein Auge (schleichen und Rechtsklick)",
   "gui.lebendeswerk.wing": "AE2-Raum",
   "gui.lebendeswerk.wing.add": "AE2-Raum anbauen",
+  "gui.lebendeswerk.wing.niches": "Neue Nischen anbauen (kostenlos)",
   "gui.lebendeswerk.wing.has": "%s Fächer für Maschinen, große Nischen: %s",
   "gui.lebendeswerk.wing.grows": "Wächst mit dem Haus. Deine Maschinen bleiben stehen.",
   "gui.lebendeswerk.wing.full": "Voll ausgebaut",

@@ -303,6 +303,7 @@
   "advancement.lebendeswerk.pet.text": "Pet one of its eyes (sneak and right-click)",
   "gui.lebendeswerk.wing": "AE2 room",
   "gui.lebendeswerk.wing.add": "Add the AE2 room",
+  "gui.lebendeswerk.wing.niches": "Add the new niches (free)",
   "gui.lebendeswerk.wing.has": "%s slots for machines, large niches: %s",
   "gui.lebendeswerk.wing.grows": "Grows with the house. Your machines stay in place.",
   "gui.lebendeswerk.wing.full": "Fully grown",

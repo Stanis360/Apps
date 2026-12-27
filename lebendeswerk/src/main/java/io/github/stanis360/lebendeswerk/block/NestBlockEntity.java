@@ -116,6 +116,9 @@ public final class NestBlockEntity extends BlockEntity {
     /** Ob der AE2-Raum angebaut ist und ob er schon in der Welt steht. */
     private boolean wing;
     private boolean builtWing;
+    /** Ob der AE2-Raum ab der Villa den breiten Quergang hat, siehe {@link Plan#of}. */
+    private boolean hall;
+    private boolean builtHall;
     @Nullable
     private Ways ways;
     private long active;
@@ -153,7 +156,7 @@ public final class NestBlockEntity extends BlockEntity {
 
     public Body body() {
         if (plan == null) {
-            plan = Plan.of(stage, style, rooms, wing);
+            plan = Plan.of(stage, style, rooms, wing, hall);
         }
         return new Body(worldPosition, getBlockState().getValue(NestBlock.FACING), plan);
     }
@@ -248,7 +251,7 @@ public final class NestBlockEntity extends BlockEntity {
     private void apply() {
         Body body = body();
         Plan plan = body.plan();
-        boolean fresh = !level.isClientSide && (built != stage || builtWing != wing);
+        boolean fresh = !level.isClientSide && (built != stage || builtWing != wing || builtHall != hall);
         if (placed != null && !placed.equals(body)) {
             for (Plan.Spot spot : placed.plan().pieces.keySet()) {
                 if (!plan.pieces.containsKey(spot)) {
@@ -259,7 +262,7 @@ public final class NestBlockEntity extends BlockEntity {
         boolean moved = !body.equals(placed);
         placed = body;
         if (fresh) {
-            Plan before = built == 0 ? null : Plan.of(built, style, rooms, builtWing);
+            Plan before = built == 0 ? null : Plan.of(built, style, rooms, builtWing, builtHall);
             for (Plan.Spot spot : plan.hollow) {
                 BlockPos pos = body.at(spot);
                 if ((before == null || !before.hollow.contains(spot)) && !level.getBlockState(pos).isAir() && free(level, pos, this)) {
@@ -268,6 +271,7 @@ public final class NestBlockEntity extends BlockEntity {
             }
             built = stage;
             builtWing = wing;
+            builtHall = hall;
             setChanged();
         }
         plan.pieces.forEach((spot, piece) -> {
@@ -754,7 +758,7 @@ public final class NestBlockEntity extends BlockEntity {
         if (next == style) {
             return;
         }
-        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, next, rooms, wing));
+        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, next, rooms, wing, hall));
         BlockPos wall = blocked(level, body, this);
         if (wall != null) {
             player.displayClientMessage(needsRoom(level, body, wall), true);
@@ -777,7 +781,7 @@ public final class NestBlockEntity extends BlockEntity {
         } else {
             changed.put(chamber, next);
         }
-        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, style, changed, wing));
+        Body body = new Body(worldPosition, body().facing(), Plan.of(stage, style, changed, wing, hall));
         for (Map.Entry<Plan.Spot, Plan.Piece> entry : body.plan().pieces.entrySet()) {
             BlockPos pos = body.at(entry.getKey());
             if (entry.getValue().chamber() == chamber && !free(level, pos, this)) {
@@ -810,7 +814,7 @@ public final class NestBlockEntity extends BlockEntity {
         if (stage >= WorkMath.MAX_STAGE) {
             return;
         }
-        Body next = new Body(worldPosition, body().facing(), Plan.of(stage + 1, style, rooms, wing));
+        Body next = new Body(worldPosition, body().facing(), Plan.of(stage + 1, style, rooms, wing, true));
         BlockPos wall = blocked(level, next, this);
         if (wall != null) {
             player.displayClientMessage(needsRoom(level, next, wall), true);
@@ -822,16 +826,22 @@ public final class NestBlockEntity extends BlockEntity {
         }
     }
 
-    /** Baut den AE2-Raum an. Von da an wächst er mit dem Haus mit. */
+    /** Ein AE2-Raum aus 0.8, dem die neuen Nischen fehlen. */
+    public boolean lacksNiches() {
+        return body().plan().wing && stage >= Plan.NICHE_STAGE && !hall;
+    }
+
+    /** Baut den AE2-Raum an. Von da an wächst er mit dem Haus mit. Fehlen einem älteren Raum nur Nischen, kosten die nichts. */
     private void addWing(Player player) {
-        if (body().plan().wing || stage < Plan.FIRST_WING) {
+        boolean free = lacksNiches();
+        if (body().plan().wing && !free || stage < Plan.FIRST_WING) {
             return;
         }
-        Body next = new Body(worldPosition, body().facing(), Plan.of(stage, style, rooms, true));
+        Body next = new Body(worldPosition, body().facing(), Plan.of(stage, style, rooms, true, true));
         BlockPos wall = blocked(level, next, this);
         if (wall != null) {
             player.displayClientMessage(needsRoom(level, next, wall), true);
-        } else if (pay(player, wingPrice())) {
+        } else if (free || pay(player, wingPrice())) {
             wing = true;
             resize(stage);
             level.playSound(null, player.blockPosition(), SoundEvents.RAVAGER_ROAR, SoundSource.BLOCKS, 0.7f, 1.3f);
@@ -846,6 +856,7 @@ public final class NestBlockEntity extends BlockEntity {
     private void resize(int stage) {
         this.stage = stage;
         wing |= stage >= Plan.WING;
+        hall = true;
         plan = null;
         dirty = true;
         apply();
@@ -1145,6 +1156,7 @@ public final class NestBlockEntity extends BlockEntity {
         shape(tag, registries);
         tag.putInt("built", built);
         tag.putBoolean("built_wing", builtWing);
+        tag.putBoolean("built_hall", builtHall);
         tag.putLong("energy", metabolism.energy);
         CompoundTag juices = new CompoundTag();
         metabolism.juices.forEach(juices::putInt);
@@ -1167,6 +1179,7 @@ public final class NestBlockEntity extends BlockEntity {
     private void shape(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putInt("stage", stage);
         tag.putBoolean("wing", wing);
+        tag.putBoolean("hall", hall);
         tag.putString("style", style.id());
         tag.putInt("jobs", jobs.ordinal());
         CompoundTag list = new CompoundTag();
@@ -1182,6 +1195,9 @@ public final class NestBlockEntity extends BlockEntity {
         stage = Math.clamp(tag.getInt("stage"), 1, WorkMath.MAX_STAGE);
         boolean oldWing = wing;
         wing = stage >= Plan.WING || tag.getBoolean("wing");
+        boolean oldHall = hall;
+        // Ein fertiges Haus aus 0.8 bleibt, wie es ist. Eines, das erst noch gebaut wird, bekommt gleich alle Nischen.
+        hall = tag.getBoolean("hall") || !tag.contains("active") && tag.getInt("built") != stage;
         Style oldStyle = style;
         style = Style.of(tag.getString("style"));
         jobs = tag.contains("jobs") ? Orders.Mode.values()[Math.clamp(tag.getInt("jobs"), 0, 2)] : Orders.Mode.MAIN;
@@ -1201,13 +1217,14 @@ public final class NestBlockEntity extends BlockEntity {
             active = tag.getLong("active");
             linked = tag.getBoolean("linked");
             goods = tag.contains("goods") ? Good.CODEC.parse(RegistryOps.create(NbtOps.INSTANCE, registries), tag.get("goods")).resultOrPartial(Lebendeswerk.LOG::error).orElse(List.of()) : List.of();
-            if (level != null && placed != null && (stage != oldStage || style != oldStyle || wing != oldWing)) {
+            if (level != null && placed != null && (stage != oldStage || style != oldStyle || wing != oldWing || hall != oldHall)) {
                 grownAt = level.getGameTime();
             }
             return;
         }
         built = tag.getInt("built");
         builtWing = built >= Plan.WING || tag.getBoolean("built_wing");
+        builtHall = tag.getBoolean("built_hall");
         metabolism.energy = tag.getLong("energy");
         metabolism.juices.clear();
         CompoundTag juices = tag.getCompound("juices");

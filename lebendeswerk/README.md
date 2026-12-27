@@ -181,7 +181,7 @@ In einem Wohnraum hängt kein Organ. War dort eins, bekommst du es zurück. Eige
 | Großes Haus | 18, zwei Stockwerke und Dachterrasse | 27 × 19 × 12 | 48 lebender Stahl |
 | Villa | 27, drei Stockwerke und Dachterrasse | 27 × 19 × 17 | 64 lebende Diamanten |
 | Residenz | 33, drei Stockwerke, Terrasse ganz oben | 27 × 19 × 17 | 32 lebender Netherit |
-| Residenz mit vollem AE2-Raum | 33 und beide Nischen | 51 × 28 × 17 | 64 lebender Netherit |
+| Residenz mit vollem AE2-Raum | 33 und drei Nischen | 60 × 28 × 17 | 64 lebender Netherit |
 
 Das gilt für die Stile Modern und Kristall. Das Dach vom Holzhaus ist 7 Blöcke höher, das vom Kirschblütenhaus 3 bis 4.
 
@@ -207,16 +207,20 @@ Ab der zweiten Größe baust du ihn im Menü unter „Haus“ für **16 lebendes
 |---|---|---|---|
 | Haus | 63 | | 33 × 18 |
 | Großes Haus | 132 | | 39 × 19 |
-| Villa | 132 | 1 | 39 × 28 |
-| Residenz | 216 | 1 | 45 × 28 |
-| letzte Größe | 297 | 2 | 51 × 28 |
+| Villa | 147 | 2 | 51 × 28 |
+| Residenz | 216 | 2 | 51 × 28 |
+| letzte Größe | 297 | 3 | 60 × 28 |
+
+Steht dein AE2-Raum schon seit Version 0.8, ändert er sich nicht von selbst. Im Menü unter „Haus“ baust du die neuen Nischen mit **einem Klick kostenlos** an, oder sie kommen beim nächsten Wachsen dazu.
 
 Hinein geht es durch die Tür in der Mitte der rechten Hauswand, ab der Residenz auch von vorn und über die Terrasse auf den Dachgarten. Er wächst nach rechts und nach hinten. Leg Kabel, Controller und Flux Point darum lieber **vorn oder links** ans Haus, sonst stehen sie beim nächsten Wachsen im Weg.
 
 - **Fächer** sind für Laufwerke, Schnittstellen, Musteranbieter, Molekularassembler und jede andere Maschine, die ein Block groß ist. Je 15 bilden ein Regalfeld. An den Stirnseiten sind Fächer für Terminals.
-- **Nischen** haben 7 × 7 × 7 Blöcke für Quantencomputer (Advanced AE) und Montagematrix (Extended AE) in voller Größe.
+- **Nischen** haben 7 × 7 × 7 Blöcke für den großen Controller, den Quantencomputer (Advanced AE) und die Montagematrix (Extended AE) in voller Größe. Was in welche Nische kommt, ist egal. Ab der Villa sind es zwei, bei der letzten Größe liegt die dritte am rechten Ende vom Quergang.
 
-**Das ME-Netz läuft unsichtbar in den Wänden.** Leg ein ME-Kabel oder den Controller **außen an eine Wand des Hauses**. Mehr ist nicht nötig: Was in einem Fach oder einer Nische steht, hängt nach spätestens fünf Sekunden im Netz. Jedes Feld bekommt eine eigene Leitung zum Controller mit 32 Kanälen. Ohne Controller gilt wie immer die Grenze von 8 Geräten. Der Controller darf auch selbst in einem Fach stehen.
+**Das ME-Netz läuft unsichtbar in den Wänden.** Leg ein ME-Kabel oder den Controller **außen an eine Wand des Hauses**. Mehr ist nicht nötig: Was in einem Fach oder einer Nische steht, hängt nach spätestens fünf Sekunden im Netz. Jedes Feld bekommt eine eigene Leitung zum Controller mit 32 Kanälen, und jedes Kabel, das außen an einer Wand liegt, auch. Dichte Kabel nutzen davon alle 32, normale wie immer 8. Ohne Controller gilt wie immer die Grenze von 8 Geräten. Der Controller darf auch selbst in einem Fach stehen.
+
+**Auf den großen Controller umziehen:** AE2 erlaubt je Netz nur einen zusammenhängenden Controller. Bau darum zuerst den alten ab und setz an seine Stelle einen Energy Acceptor, dann hat ein Flux Point daneben weiter Anschluss. Danach baust du den neuen in der Nische auf. Er muss keine Leitung berühren und darf klein anfangen, solange alle Blöcke zusammenhängen.
 
 Ein Terminal braucht ein Stück Kabel hinter sich: erst Kabel ins Fach, dann das Terminal vorn darauf. Mit einer Kabelfassade sieht man vom Kabel nichts mehr. Kleine Nebennetze bau besser im Gang oder in einem freien Raum auf, denn in den Fächern gehört alles zum großen Netz.
 

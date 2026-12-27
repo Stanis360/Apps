@@ -160,6 +160,7 @@ ZEILEN = [
     # Das Menü mit vier Seiten
     ('gui.wing', 'AE2-Raum', 'AE2 room'),
     ('gui.wing.add', 'AE2-Raum anbauen', 'Add the AE2 room'),
+    ('gui.wing.niches', 'Neue Nischen anbauen (kostenlos)', 'Add the new niches (free)'),
     ('gui.wing.has', '%s Fächer für Maschinen, große Nischen: %s', '%s slots for machines, large niches: %s'),
     ('gui.wing.grows', 'Wächst mit dem Haus. Deine Maschinen bleiben stehen.', 'Grows with the house. Your machines stay in place.'),
     ('gui.wing.full', 'Voll ausgebaut', 'Fully grown'),

@@ -1155,7 +1155,11 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
             int slots = plan.bays.stream().mapToInt(List::size).filter(size -> size < Plan.NICHE * Plan.NICHE).sum();
             int niches = (int) plan.bays.stream().filter(bay -> bay.size() > Plan.NICHE * Plan.NICHE).count();
             lines(g, Component.translatable("gui.lebendeswerk.wing.has", slots, niches), x + 5, cy + 11, w - 10, TEXT, 1);
-            lines(g, Component.translatable(stage < Plan.WING ? "gui.lebendeswerk.wing.grows" : "gui.lebendeswerk.wing.full"), x + 5, cy + 19, w - 10, SOFT, 2);
+            if (nest().lacksNiches()) {
+                price(g, x + 5, cy + 19, w - 10, Component.translatable("gui.lebendeswerk.wing.niches"), ItemStack.EMPTY, () -> press(Op.WING, 0, ""));
+            } else {
+                lines(g, Component.translatable(stage < Plan.WING ? "gui.lebendeswerk.wing.grows" : "gui.lebendeswerk.wing.full"), x + 5, cy + 19, w - 10, SOFT, 2);
+            }
         } else if (stage < Plan.FIRST_WING) {
             lines(g, Component.translatable("gui.lebendeswerk.wing.later"), x + 5, cy + 11, w - 10, SOFT, 2);
         } else {
@@ -1243,13 +1247,18 @@ public final class WorkScreen extends AbstractContainerScreen<WorkMenu> {
         for (WorkState.Thing thing : menu.state.stock()) {
             have += thing.item().is(price.getItem()) ? thing.count() : 0;
         }
-        boolean enough = have >= price.getCount() || minecraft.player.hasInfiniteMaterials();
+        boolean free = price.isEmpty();
+        boolean enough = free || have >= price.getCount() || minecraft.player.hasInfiniteMaterials();
         g.fill(x, y, x + w, y + 20, DARK);
         g.fill(x + 1, y + 1, x + w - 1, y + 19, enough ? over(x, y, w, 20) ? KEY_OVER : 0xFF5C6069 : KEY);
         g.fill(x + 1, y + 1, x + w - 1, y + 2, enough ? 0xFFFFFFFF : 0xFF55585F);
         g.renderItem(price, x + w - 19, y + 2);
         g.renderItemDecorations(font, price, x + w - 19, y + 2);
         line(g, label, x + 5, y + 7, w - 28, enough ? 0xFFFFFFFF : SOFT);
+        if (free) {
+            buttons.add(new Button(x, y, w, 20, List.of(label), price, click));
+            return;
+        }
         Guide.Goal of = Guide.Goal.of(price);
         List<Component> tip = new ArrayList<>(List.of(label, Component.literal(have + " / " + price.getCount() + " ").append(price.getHoverName()).withStyle(enough ? ChatFormatting.GREEN : ChatFormatting.RED)));
         if (!enough) {

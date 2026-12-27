@@ -71,12 +71,12 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 @PrefixGameTestTemplate(false)
 public final class WorkGameTests {
     /** Der Grundstein, das Haus wächst nach Süden. Rechts vor der Tür ist dann Westen. */
-    private static final BlockPos NEST = new BlockPos(40, 2, 4);
+    private static final BlockPos NEST = new BlockPos(50, 2, 4);
 
     private WorkGameTests() {}
 
     private static NestBlockEntity nest(GameTestHelper helper) {
-        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 53, 1, 30)) {
+        for (BlockPos pos : BlockPos.betweenClosed(1, 1, 1, 63, 1, 30)) {
             helper.setBlock(pos, Blocks.STONE);
         }
         helper.setBlock(NEST, Content.NEST.get().defaultBlockState().setValue(NestBlock.FACING, Direction.SOUTH));
@@ -166,13 +166,13 @@ public final class WorkGameTests {
             body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), "Hier fehlt Wand: " + spot));
             body.plan().hollow.forEach(spot -> helper.assertTrue(state(helper, body.at(spot)).isAir(), "Hier ist nicht frei: " + spot));
             int house = 0;
-            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 54, 40, 31)) {
+            for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 64, 40, 31)) {
                 house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
             }
             equal(helper, body.plan().pieces.size(), house, "Blöcke des Hauses, Größe " + stage);
         }
         helper.setBlock(NEST, Blocks.AIR);
-        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 54, 40, 31)) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 2, 0, 64, 40, 31)) {
             helper.assertBlockPresent(Blocks.AIR, pos);
         }
         helper.succeed();
@@ -301,6 +301,11 @@ public final class WorkGameTests {
                 for (int x = 23; x < body.plan().wingRight; x += 6) {
                     helper.assertTrue(seen.contains(body.at(x, 1, 13)), "Gang bei " + x + ", Größe " + stage);
                 }
+                for (List<Plan.Spot> bay : body.plan().bays) {
+                    if (bay.size() > Plan.NICHE * Plan.NICHE) {
+                        helper.assertTrue(seen.contains(body.at(bay.get(bay.size() / 2).x(), 1, bay.get(bay.size() / 2).d())), "Nische " + bay.getFirst() + ", Größe " + stage);
+                    }
+                }
             }
             if (stage >= Plan.WING) {
                 helper.assertTrue(seen.contains(body.at(32, 1, 0)) && seen.contains(body.at(42, 11, 22)), "Eingang vorn oder Dachgarten");
@@ -324,7 +329,7 @@ public final class WorkGameTests {
         nest.act(player, menu, add);
         helper.assertTrue(!nest.body().plan().wing && player.getInventory().countItem(price.getItem()) == price.getCount(), "Die Hütte hat keinen AE2-Raum");
         nest.cheat(2, 0);
-        BlockPos stone = new Body(nest.getBlockPos(), Direction.SOUTH, Plan.of(2, Style.MODERN, java.util.Map.of(), true)).at(24, 3, 7);
+        BlockPos stone = new Body(nest.getBlockPos(), Direction.SOUTH, Plan.of(2, Style.MODERN, java.util.Map.of(), true, true)).at(24, 3, 7);
         helper.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());
         nest.act(player, menu, add);
         helper.assertTrue(!nest.body().plan().wing, "Der Stein steht im Weg");
@@ -343,7 +348,7 @@ public final class WorkGameTests {
                 }
             }
             if (stage < WorkMath.MAX_STAGE) {
-                Body next = new Body(nest.getBlockPos(), body.facing(), Plan.of(stage + 1, Style.MODERN, java.util.Map.of(), true));
+                Body next = new Body(nest.getBlockPos(), body.facing(), Plan.of(stage + 1, Style.MODERN, java.util.Map.of(), true, true));
                 helper.assertTrue(NestBlockEntity.blocked(helper.getLevel(), next, nest) == null, "Maschinen stehen im Weg, Größe " + stage);
                 nest.cheat(stage + 1, 0);
             }
@@ -355,6 +360,43 @@ public final class WorkGameTests {
         }
         used.forEach(pos -> helper.getLevel().removeBlock(pos, false));
         helper.succeed();
+    }
+
+    /** Ein AE2-Raum aus 0.8 ändert sich nicht von selbst. Die neuen Nischen gibt es kostenlos auf Knopfdruck, und auch dabei bleibt alles stehen. */
+    @GameTest(template = "lot")
+    public static void anOlderMachineRoomGetsItsNichesOnRequest(GameTestHelper helper) {
+        NestBlockEntity nest = nest(helper);
+        helper.getLevel().removeBlock(chest(nest), false);
+        FakePlayer player = player(helper);
+        WorkMenu menu = new WorkMenu(1, player.getInventory(), nest, -1);
+        WorkAction add = new WorkAction(1, Op.WING, 0, "", ItemStack.EMPTY);
+        int[] before = {0, 0, 0, 0, 1, 1, 2};
+        int[] after = {0, 0, 0, 0, 2, 2, 3};
+        for (int stage = Plan.NICHE_STAGE; stage <= WorkMath.MAX_STAGE; stage++) {
+            nest.cheat(stage, 0, true);
+            var tag = nest.saveWithoutMetadata(helper.getLevel().registryAccess());
+            tag.remove("hall");
+            tag.remove("built_hall");
+            // So stand das Haus unter 0.8 in der Welt.
+            nest.loadWithComponents(tag, helper.getLevel().registryAccess());
+            helper.assertTrue(nest.lacksNiches(), "Der Raum hat sich von selbst geändert, Größe " + stage);
+            equal(helper, before[stage], niches(nest), "Nischen vorher, Größe " + stage);
+            Set<BlockPos> used = new HashSet<>();
+            nest.body().plan().bays.forEach(bay -> used.add(nest.body().at(bay.getLast())));
+            used.forEach(pos -> helper.getLevel().setBlock(pos, Blocks.BARREL.defaultBlockState(), 2));
+            nest.act(player, menu, add);
+            helper.assertTrue(!nest.lacksNiches(), "Der Knopf tut nichts, Größe " + stage);
+            equal(helper, after[stage], niches(nest), "Nischen nachher, Größe " + stage);
+            Set<BlockPos> slots = new HashSet<>();
+            nest.body().plan().bays.forEach(bay -> bay.forEach(spot -> slots.add(nest.body().at(spot))));
+            used.forEach(pos -> helper.assertTrue(state(helper, pos).is(Blocks.BARREL) && slots.contains(pos), "Die Maschine ist weg: " + nest.body().spot(pos)));
+            used.forEach(pos -> helper.getLevel().removeBlock(pos, false));
+        }
+        helper.succeed();
+    }
+
+    private static int niches(NestBlockEntity nest) {
+        return (int) nest.body().plan().bays.stream().filter(bay -> bay.size() > Plan.NICHE * Plan.NICHE).count();
     }
 
     /** Das Menü kennt zu einem Ding alle Schritte und weiß, was davon noch fehlt. */
@@ -853,7 +895,7 @@ public final class WorkGameTests {
         Body body = nest.body();
         body.plan().pieces.keySet().forEach(spot -> helper.assertTrue(HousePart.is(state(helper, body.at(spot))), what + ": Hier fehlt etwas: " + spot));
         int house = 0;
-        for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 54, 40, 31)) {
+        for (BlockPos pos : BlockPos.betweenClosed(0, 0, 0, 64, 40, 31)) {
             house += HousePart.is(helper.getBlockState(pos)) ? 1 : 0;
         }
         equal(helper, body.plan().pieces.size(), house, what + ": Blöcke des Hauses");
@@ -882,7 +924,7 @@ public final class WorkGameTests {
         NestBlockEntity nest = nest(helper);
         FakePlayer player = player(helper);
         Plan modern = nest.body().plan();
-        Plan wood = Plan.of(1, Style.WOOD, java.util.Map.of(), false);
+        Plan wood = Plan.of(1, Style.WOOD, java.util.Map.of(), false, false);
         Plan.Spot ridge = wood.pieces.keySet().stream().filter(spot -> spot.y() > modern.max.y()).findFirst().orElseThrow();
         BlockPos stone = nest.body().at(ridge);
         helper.getLevel().setBlockAndUpdate(stone, Blocks.STONE.defaultBlockState());
