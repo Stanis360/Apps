@@ -1,0 +1,104 @@
+{
+	autofocus_id: "516A4FC831844AC5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "beispiel"
+	group: "31B206639D21F9AB"
+	icon: {
+		id: "minecraft:white_concrete"
+	}
+	id: "7C91B3D501A011C7"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			id: "516A4FC831844AC5"
+			shape: "gear"
+			size: 1.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "393162969BB0333B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "3FAABAEADE332E47"
+					type: "xp"
+					xp: 10
+				}
+			]
+			icon: {
+				id: "minecraft:compass"
+			}
+			optional: true
+		}
+		{
+			id: "7A368F50AA9AE8BB"
+			shape: "square"
+			size: 1.25d
+			x: 2.0d
+			y: 0.0d
+			tasks: [
+				{
+					advancement: "leerenwerkpack:erstes_holz"
+					criterion: ""
+					id: "706265D48CAD5365"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "4A8FC97F6573BB9F"
+					item: {
+						count: 1
+						id: "minecraft:bread"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6520B7FD2F44E687"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"516A4FC831844AC5"
+			]
+			icon: {
+				id: "minecraft:oak_log"
+			}
+		}
+		{
+			id: "6B29233C349E91C9"
+			shape: "square"
+			size: 1.25d
+			x: 4.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "3A54B2A38D7AC017"
+					item: {
+						count: 1
+						id: "minecraft:cobblestone"
+					}
+					type: "item"
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "5BF06E26DF8974AD"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"7A368F50AA9AE8BB"
+			]
+		}
+	]
+}
