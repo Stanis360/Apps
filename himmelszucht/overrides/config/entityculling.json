@@ -29,6 +29,8 @@
     "spiegelinsel:mirror",
     "stadtimglas:city",
     "sternweber:star_loom",
+    "sternweber:star_gate",
+    "sternweber:star_eye",
     "sturmzucht:kettle",
     "sturmzucht:mast",
     "vulkanzucht:core",
@@ -77,7 +79,8 @@
     "leviathan:leviathan",
     "zeitriss:knot",
     "waldriese:giant",
-    "lebendeswerk:seat"
+    "lebendeswerk:seat",
+    "sternweber:star_beast"
   ],
   "tracingDistance": 128,
   "debugMode": false,
@@ -138,7 +141,8 @@
     "leviathan:leviathan",
     "zeitriss:knot",
     "waldriese:giant",
-    "lebendeswerk:seat"
+    "lebendeswerk:seat",
+    "sternweber:star_beast"
   ],
   "disableF3": false,
   "skipEntityCulling": false,

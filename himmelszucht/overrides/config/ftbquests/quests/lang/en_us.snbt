@@ -15,6 +15,10 @@
 		"Three ways to move things from A to B. Pick one"
 	]
 	"chapter.0E6C1780A2130FC3.title": "Lasers, Pipes and Routers"
+	"chapter.13799B3C4465F123.chapter_subtitle": [
+		"Your own spells, beasts made of light and gates between the worlds, all optional"
+	]
+	"chapter.13799B3C4465F123.title": "Sternweber: Your Magic"
 	"chapter.14E3211914265B4D.chapter_subtitle": [
 		"Every playthrough leaves something behind"
 	]
@@ -234,6 +238,13 @@
 		"To move house, break the cornerstone in the doorstep. The whole house is then inside it, with organs and supplies."
 	]
 	"quest.035621F54B144FDB.title": "The villa"
+	"quest.035C3A2BA786D181.quest_desc": [
+		"The &9whale&r needs a blue star. Show it tanks or machines that need water and it keeps filling them forever."
+		"Show it a chest and it puts fish inside. Your storage kraken likes those too."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy whale fills a tank or brings fish&r."
+	]
+	"quest.035C3A2BA786D181.title": "The whale pours"
 	"quest.036149BB6DE4F3ED.quest_desc": [
 		"Place the catcher above &bwater&r or a filled cauldron. Under Rain, crops and saplings grow at least twice as fast."
 	]
@@ -643,6 +654,12 @@
 		"Brings ice, lapis, diamonds and treasures from the sea. Your lasers get faster with every tier."
 	]
 	"quest.0EEE7C41EBFD1AAD.title": "The Ice Moon"
+	"quest.0EEE83D8253D0C8D.quest_desc": [
+		"The &bStar Eye&r casts one of your own spells in the direction you are facing when you place it."
+		"Put it near the loom, choose one of your own spells on the wand and click the eye with it. The light arrives without cables."
+		"Right-click without the wand to change the speed. A redstone signal stops the eye."
+	]
+	"quest.0EEE83D8253D0C8D.title": "It casts on its own"
 	"quest.0F0494AAED178A6D.quest_desc": [
 		"Grows a quarter faster, ripens a fifth faster. Eight of them fit in."
 	]
@@ -727,6 +744,13 @@
 		"&6Only turns green after:&r “There Is Still Room for a Village in the Sky” (Chapter 2: Power and Storage)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "City in a Glass"
+	"quest.107C4A91D4B2F3CB.quest_desc": [
+		"Put two eyes next to your field. One gets the template &bHarvest Circle&r, the other &bGrowth Circle&r."
+		"The first one only harvests ripe crops and replants right away. Put a chest right next to it, the harvest goes in there."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bOne eye harvests, the other makes things grow&r."
+	]
+	"quest.107C4A91D4B2F3CB.title": "Two eyes, one farm"
 	"quest.10A48A58952599A7.quest_desc": [
 		"LaserIO moves items, fluids and power through laser beams. Almost everything starts with this chip."
 		"You need nether quartz and gold for it."
@@ -757,6 +781,15 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.119F1DA9291CB4C1.title": "Cheat Sheet: Deep Ages"
+	"quest.11B94743D8C0AA8F.quest_desc": [
+		"&bSneak and right-click&r with the Star Wand to open the menu. Click the &bTemplates&r tab at the top and then &bVein Runner&r."
+		"Then right-click an ore or a tree trunk: everything of the same kind that is connected comes down at once. &cNever aim at your floor or it leaves a big hole!&r"
+		"The light for it comes from your loom. It needs stars in its sky and has to be loaded."
+		""
+		"&6Only turns green after:&r “The Star Wand” (Chapter 5: The World Tree)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCast Vein Runner from the templates&r."
+	]
+	"quest.11B94743D8C0AA8F.title": "Magic for the impatient"
 	"quest.11DD10E44E027935.quest_desc": [
 		"Dark Matter, a diamond block, two ghast tears and the Clockwork Heart. Then 120,000 mass, which works best with metal blocks."
 	]
@@ -797,6 +830,13 @@
 		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.1308CA272BD1C6CB.title": "A Table for Magic"
+	"quest.130F4E80A5047233.quest_desc": [
+		"Whatever the rings in your sky can transform, you can now order in the terminal, &bwithout any patterns&r. With a red ring also everything that can be smelted."
+		"The network needs crafting storage for this. If an owl belongs to the loom, it orders missing things by itself."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bOrdered a transformation in the terminal&r."
+	]
+	"quest.130F4E80A5047233.title": "A ring made to order"
 	"quest.1319466B08A8FEBF.quest_desc": [
 		"Nine frames form a gate, add the Teleporter, and two gates with the same name find each other."
 	]
@@ -832,6 +872,13 @@
 		"Whatever stands behind its back is its storage."
 	]
 	"quest.1489FD4CF2693593.title": "Taps for You"
+	"quest.149C410FFE7C43DD.quest_desc": [
+		"One gate stands near the loom, the other near a chest far away. Now you can show the fox that chest too."
+		"It stays loaded, even when you are somewhere else."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy fox carries through a Star Gate&r."
+	]
+	"quest.149C410FFE7C43DD.title": "A travelling fox"
 	"quest.14B708061EBE6131.quest_desc": [
 		"It happens to everyone. You keep 40% of the loot, and after 45 seconds you can go on. Your island stays intact."
 	]
@@ -844,6 +891,14 @@
 		"Six ages, six relics. Put them in frames on the wall, you have earned it."
 	]
 	"quest.14D2E392C86DFBBF.title": "Once Through Time"
+	"quest.14E5E20DD365FF6F.quest_desc": [
+		"Open the wand menu and go to the &bBeasts&r tab. A beast costs one star of its color of &esize 2 or more&r and &e200 light&r."
+		"Size 2 forms by itself as soon as three equal stars are in the pouch of the loom. Bait attracts the color you need."
+		"Then press &bShow&r and click the blocks it should work at with the wand. A click into the air ends this."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.14E5E20DD365FF6F.title": "Beasts made of starlight"
 	"quest.14FA82FFEB203051.quest_desc": [
 		"The Ember Eel likes meat and fish, even rotten ones. It brings nether quartz, glowstone and magma blocks, all without the Nether."
 	]
@@ -1335,6 +1390,15 @@
 		"Now oceans, crystal islands and villages drift by. An ocean island also gives endless water on the side."
 	]
 	"quest.23F3795A674526CD.title": "Sea and Crystal"
+	"quest.23FE3FAF092AB161.quest_desc": [
+		"Put an ME cable against the loom, it needs no channel. Your network needs a &bfluid cell&r in the drive."
+		"In the menu of the loom, the &bStore&r tab now shows the field &bME network&r on the left. Click it to set how much light should stay."
+		"The rest is stored in the network as a fluid and comes back as soon as it is needed."
+		""
+		"&6Only turns green after:&r “Your own invention” and “Your First ME Network” (AE2: The Digital Storage)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bStarlight is stored in the ME network&r."
+	]
+	"quest.23FE3FAF092AB161.title": "Light in the ME network"
 	"quest.249739FADC813E35.quest_desc": [
 		"From now on your furnace burns without wood."
 	]
@@ -1761,6 +1825,13 @@
 		"&bCtrl and right-click&r in the air opens the settings. Ctrl and right-click on the new blocks takes them back again."
 	]
 	"quest.30428846A465BAD1.title": "Extend Instead of Place"
+	"quest.30A538517F662A67.quest_desc": [
+		"The template &bWay Home&r brings you back to the loom from anywhere, even from the Nether and the End."
+		"Put it on a slot of its own and you always have it with you."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bJumped to the loom with Way Home&r."
+	]
+	"quest.30A538517F662A67.title": "Take me home"
 	"quest.30D27E038CDE0455.quest_desc": [
 		"Sixteen diamonds, each one mined by yourself. From chapter 2 on, machines do that."
 	]
@@ -1977,6 +2048,13 @@
 		"&bLiving netherite&r: hang a liver next to the acid gland. Each one takes one living diamond, one netherite ingot, four chitin plates and 500 mB of acid."
 	]
 	"quest.36D8668313EB34C9.title": "Indestructible"
+	"quest.3724EB3BA0B22877.quest_desc": [
+		"Press &bFeed&r in the menu. The beast eats the largest free star of its color from the pouch of the loom."
+		"It gets faster and stronger, remembers more places and may go further away. At level 15 it is fully grown."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA star beast has grown&r."
+	]
+	"quest.3724EB3BA0B22877.title": "Well fed"
 	"quest.372D7C3F503BCB7F.quest_desc": [
 		"Sneak and right-click with an empty hand to open and secure right away, no menu needed."
 		"From 75% unrest on, weak monsters come out. They vanish as soon as the rift closes."
@@ -2081,6 +2159,14 @@
 		"Put in enough nutrient gel, on average it takes about 130."
 	]
 	"quest.39FC0A908A9F6BF7.title": "Purebred"
+	"quest.3A3C631D5BB30B07.quest_desc": [
+		"In the menu choose an empty slot, a shape on the left and up to five colors at the bottom. The colors work one after the other."
+		"For practice: in the &bSpell&r tab the shape &bChain&r, then &eForce, Heat, Space&r. That mines, smelts and stores."
+		"The wand remembers six spells. Sneak and scroll to switch between them and your constellations."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bCast a spell of my own&r."
+	]
+	"quest.3A3C631D5BB30B07.title": "Your own invention"
 	"quest.3A590B70915EC45D.quest_desc": [
 		"Volcanic Glass is a rare find in caught bombs, from the stratovolcano on. You need 128 pieces, so build many bowls."
 	]
@@ -2320,6 +2406,13 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bChest emptied&r."
 	]
 	"quest.420E7B0C5F3AE127.title": "The Old Chest"
+	"quest.4216EECBE688388B.quest_desc": [
+		"The &cfox&r needs a red star. Show it one chest to take from and one to bring to."
+		"A second click on the same chest swaps the job, the next one removes the place. In the menu you choose what it may carry."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy fox carries things to another chest&r."
+	]
+	"quest.4216EECBE688388B.title": "The fox carries"
 	"quest.421E4526E605C585.quest_desc": [
 		"Dust in the kettle makes every bolt stronger: sand twice, &bredstone six times&r, quartz sixteen times, compared to a cloud without dust."
 	]
@@ -2603,6 +2696,13 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
 	"quest.4B874F03777B1FA1.title": "Even More Little Helpers"
+	"quest.4B89B08A20EF8D13.quest_desc": [
+		"The &dowl&r needs a violet star. Show it a chest for the stock and a second one with supplies."
+		"Then choose in the menu what should always be there. Scroll to change the amount."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy owl keeps a stock&r."
+	]
+	"quest.4B89B08A20EF8D13.title": "The owl remembers everything"
 	"quest.4BA0323BA564C225.quest_desc": [
 		"With this net you dream down to depth 12. It needs shards from four fears: Darkness, Deep Sea, Fire and Hunger."
 	]
@@ -2690,6 +2790,13 @@
 		"Dark Matter, shulker shells and a nether star. Each one doubles the number of mobs, four fit in."
 	]
 	"quest.4D7426706671337B.title": "Twin Horizon"
+	"quest.4D7ABC31CB534677.quest_desc": [
+		"&bSneak and click a chest with the wand.&r Everything a violet star stores ends up there, even from far away."
+		"Without a storage the loot goes into your inventory."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bChose a chest as storage with the wand&r."
+	]
+	"quest.4D7ABC31CB534677.title": "Where does it go?"
 	"quest.4D9938D6332B5397.quest_desc": [
 		"The slot at the bottom left of the winch is for lures. Sand attracts deserts, snow the cold islands."
 		"Meadows, deserts and snowy islands drift by. The other kinds need a better drum."
@@ -2856,10 +2963,24 @@
 		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.52338AF8263FFA57.title": "One Block, Many Jobs"
+	"quest.526528010B4CFF87.quest_desc": [
+		"Eight logs around one &bNight Dust&r give eight glowing logs. It works the same with leaves, and they never decay."
+		"Ember Dust, Forest Dust and Sea Dust give three more colors. Turn them into planks, stairs, fences and doors."
+		""
+		"&6Only turns green after:&r “It Rains Stardust” (Chapter 5: The World Tree)."
+	]
+	"quest.526528010B4CFF87.title": "Wood that glows"
 	"quest.5295AA7CD1FAB915.quest_desc": [
 		"Frost and emerald make tide. Prismarine, salt and sometimes a sponge, all without a sea."
 	]
 	"quest.5295AA7CD1FAB915.title": "The Sea on a Branch"
+	"quest.52B58B85D043D06F.quest_desc": [
+		"The swan needs a white star. Show it a chest with &bglass bottles and brewing ingredients&r and a second one for finished potions."
+		"It needs no water and no blaze powder. Click a potion in the menu and it keeps the effect on you all the time."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy swan keeps an effect on me&r."
+	]
+	"quest.52B58B85D043D06F.title": "The swan brews"
 	"quest.52C4A2CCA08CE87D.quest_desc": [
 		"Two cows and 16 magma blocks. The anchor collects the lava, take it with a bucket or pipe or put a tank next to it."
 	]
@@ -3588,6 +3709,13 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI fly wherever I want&r."
 	]
 	"quest.6B118A306D94F5E7.title": "The Sky Is Yours"
+	"quest.6B240B9D0688E15B.quest_desc": [
+		"The &ahare&r needs a green star. Show it furnaces and machines: wherever it sits, everything runs much faster."
+		"It leaves the planet, the World Tree and the other mods made for this pack alone, they have their own pace."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe hare sits on a furnace or a machine&r."
+	]
+	"quest.6B240B9D0688E15B.title": "The hare hurries"
 	"quest.6B4779C397D28365.quest_desc": [
 		"All paths, all combinations. There are no more skies to breed."
 		""
@@ -3738,6 +3866,15 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA planet orbits my sun&r."
 	]
 	"quest.6EF56606B59F5635.title": "The First Orbit"
+	"quest.6F2F28A5C1C30415.quest_desc": [
+		"One recipe gives you two gates. You only build the base, the ring above it needs &efive blocks of width and height&r."
+		"Click one gate with the wand, then the other. To travel, just walk through."
+		"It also works between the Overworld, the Nether and the End and costs nothing. Monsters stay outside."
+		""
+		"&6Only turns green after:&r “Your own invention” and “It Rains Stardust” (Chapter 5: The World Tree)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bWalked through a Star Gate&r."
+	]
+	"quest.6F2F28A5C1C30415.title": "One step, another world"
 	"quest.6F8C30000EB2F273.quest_desc": [
 		"Depth 25 and two fears at once. Mixed dreams also mix their attacks, but they give more loot for it."
 	]
@@ -4140,6 +4277,13 @@
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bPark next to homes&r."
 	]
 	"quest.7DA1650D506F7D3F.title": "A Bit of Green"
+	"quest.7DA8882522488CB1.quest_desc": [
+		"The &6lion&r needs a golden star. Show it any block and it hunts monsters around it. There is no loot from that."
+		"Keep it away from your monster farms. It leaves monsters with a name tag alone."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy lion stands guard&r."
+	]
+	"quest.7DA8882522488CB1.title": "The lion stands guard"
 	"quest.7DB5F3314513813D.quest_desc": [
 		"Put the card into your wireless access point. After that your storage reaches as far as the world does."
 		"A second card even makes it into other dimensions."
@@ -4201,6 +4345,7 @@
 	"task.005BFBAD847E6503.title": "This is my path"
 	"task.005C562E108D5335.title": "Grew into a town"
 	"task.007734DF9780E42D.title": "Unburned something"
+	"task.00EEA051D6CF3FB1.title": "Ordered a transformation in the terminal"
 	"task.02EE5A80160BD697.title": "My hall is standing"
 	"task.03366ED61D24DB71.title": "My giant harvests crops too"
 	"task.03D720820DD4C7C5.title": "This is my path"
@@ -4232,9 +4377,11 @@
 	"task.24D3809AD68DAE97.title": "Ready for neighbors"
 	"task.26E707BA5C621DD9.title": "This is my path"
 	"task.27FACD1FC56AE34F.title": "I fly wherever I want"
+	"task.280C7FA2FC9528CF.title": "One eye harvests, the other makes things grow"
 	"task.28674DBE4196011F.title": "All bright"
 	"task.2885A064B8850F9B.title": "Tried it out"
 	"task.28E0D45620E51F1F.title": "Found three chords"
+	"task.2B54ED55A2696885.title": "Cast a spell of my own"
 	"task.2C2B0B0756C93F59.title": "Disenchanted something"
 	"task.2D318502BA3DDCD5.title": "Granted a wish"
 	"task.2D3510B5197576D5.title": "Comes from the chapter of your path"
@@ -4256,6 +4403,7 @@
 	"task.399E28C462C8BA25.title": "Thunderstorm fully grown, 100% caught"
 	"task.3AAB46E7632DD46D.title": "Comes from the chapter of your path"
 	"task.3C54592943624E41.title": "Noted"
+	"task.3CCD519762FF5429.title": "Walked through a Star Gate"
 	"task.3D9C53F4C17D2FA3.title": "Comes from the chapter of your path"
 	"task.3E017ECBC1129C59.title": "Got it"
 	"task.409F32C299E0074B.title": "Noted"
@@ -4265,6 +4413,7 @@
 	"task.45106923AAF02CB3.title": "A Micro Hole floats above the socket"
 	"task.451F34D196BF9ECF.title": "Also good to know"
 	"task.46647C53F03A7E61.title": "Comes from the chapter of your path"
+	"task.4744F22188651CD1.title": "The hare sits on a furnace or a machine"
 	"task.48CB1E3D26619329.title": "My ants work for the ME network"
 	"task.4AEC34C5A00697F3.title": "Your own solar system"
 	"task.4BC63AF395891949.title": "My foundry runs on its own"
@@ -4279,9 +4428,14 @@
 	"task.5AE51D08C04B12AD.title": "Ordered from the house in the ME terminal"
 	"task.5B4AA1F59AADB735.title": "My palace is standing"
 	"task.5BA0F407D95ED1F9.title": "Noted"
+	"task.5C3C83DB07B0F137.title": "A star beast has grown"
+	"task.5C4DCC33B01BCD37.title": "My swan keeps an effect on me"
 	"task.5C77F0EA1C03A2F3.title": "Comes from the chapter of your path"
 	"task.5CBCECFCD7CF8977.title": "This is my path"
+	"task.5D3EE19CD735AEC3.title": "My fox carries through a Star Gate"
+	"task.5D46CC6D8806D465.title": "Jumped to the loom with Way Home"
 	"task.5EC4F66966417DF9.title": "Set the opening to more than 25%"
+	"task.5EDB2B155BC6739B.title": "My owl keeps a stock"
 	"task.5F9C1487A21AAD75.title": "Grew into a city"
 	"task.61BE4A81B9252CB7.title": "Attracted a color with bait"
 	"task.6232D3892809D693.title": "A planet orbits my sun"
@@ -4296,20 +4450,27 @@
 	"task.67398A84A2ACA2C1.title": "The hall is full"
 	"task.6835462CE49670C9.title": "I look good"
 	"task.68E92BAD0CD1E0BB.title": "Condensed power into shimmer"
+	"task.6984E3F6EA7FC793.title": "Got it"
 	"task.6A7EE48D0C148D6B.title": "This is my path"
 	"task.6B52D375BC6F6E51.title": "Comes from the chapter of your path"
 	"task.6C8A656785836715.title": "I'm flying"
 	"task.6CC81D6F0D9274C9.title": "Market built"
 	"task.6F3571C197A58C6D.title": "Your own solar system"
+	"task.6FE01EF264FD102B.title": "Chose a chest as storage with the wand"
+	"task.7008B9A6141B11DB.title": "Starlight is stored in the ME network"
 	"task.701A606F7E38ABB9.title": "Your own solar system"
+	"task.701BC3682E56D99F.title": "My lion stands guard"
 	"task.71373FF2353FE6C9.title": "Your own solar system"
 	"task.71A1782DEB9686F9.title": "I grow thick spruces"
 	"task.71DB33C831B0B735.title": "Noted"
+	"task.73040C5759F5FD65.title": "My fox carries things to another chest"
 	"task.739E6EF55C61F609.title": "Noted"
 	"task.73A98B1952AA7539.title": "I have one to spare"
 	"task.749C0329AB365B77.title": "Attracted an island with a lure"
 	"task.7505DBFBDD640FDF.title": "Comes from the chapter of your path"
 	"task.75D854C1C35F6431.title": "Copied something"
+	"task.782CF381E5FC21D3.title": "My whale fills a tank or brings fish"
+	"task.786878C50F4D4731.title": "Cast Vein Runner from the templates"
 	"task.7A0F29328980FD2B.title": "My island always keeps running"
 	"task.7B7F34D7A5DA08C1.title": "My first lightning went into the mast"
 	"task.7BF85764B07DD923.title": "I'm flying!"

@@ -15,6 +15,10 @@
 		"Drei Arten, Sachen von A nach B zu bringen. Such dir eine aus"
 	]
 	"chapter.0E6C1780A2130FC3.title": "Laser, Rohre und Router"
+	"chapter.13799B3C4465F123.chapter_subtitle": [
+		"Eigene Zauber, Tiere aus Licht und Tore zwischen den Welten, alles freiwillig"
+	]
+	"chapter.13799B3C4465F123.title": "Sternweber: Deine Magie"
 	"chapter.14E3211914265B4D.chapter_subtitle": [
 		"Jeder Durchgang hinterlässt etwas"
 	]
@@ -234,6 +238,13 @@
 		"Willst du umziehen, bau den Grundstein in der Türschwelle ab. Das ganze Haus steckt dann darin, mit Organen und Vorrat."
 	]
 	"quest.035621F54B144FDB.title": "Die Villa"
+	"quest.035C3A2BA786D181.quest_desc": [
+		"Der &9Wal&r braucht einen blauen Stern. Zeig ihm Tanks oder Maschinen, die Wasser brauchen, und er füllt sie endlos nach."
+		"Zeigst du ihm eine Kiste, legt er Fische hinein. Die mag auch deine Lagerkrake."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Wal füllt einen Tank oder bringt Fische&r."
+	]
+	"quest.035C3A2BA786D181.title": "Der Wal gießt ein"
 	"quest.036149BB6DE4F3ED.quest_desc": [
 		"Stell den Fänger über &bWasser&r oder einen gefüllten Kessel. Unter Regen wachsen Felder und Setzlinge mindestens doppelt so schnell."
 	]
@@ -643,6 +654,12 @@
 		"Bringt Eis, Lapis, Diamanten und Schätze aus dem Meer. Deine Laser werden mit jeder Stufe schneller."
 	]
 	"quest.0EEE7C41EBFD1AAD.title": "Der Eismond"
+	"quest.0EEE83D8253D0C8D.quest_desc": [
+		"Das &bSternenauge&r wirkt einen eigenen Zauber in die Richtung, in die du beim Aufstellen schaust."
+		"Stell es in die Nähe des Webstuhls, wähl am Stab einen eigenen Zauber und klick damit auf das Auge. Das Licht kommt ohne Kabel."
+		"Rechtsklick ohne Stab ändert das Tempo. Ein Redstone-Signal hält das Auge an."
+	]
+	"quest.0EEE83D8253D0C8D.title": "Es zaubert von allein"
 	"quest.0F0494AAED178A6D.quest_desc": [
 		"Ein Viertel schneller wachsen, ein Fünftel schneller reifen. Acht Stück passen hinein."
 	]
@@ -727,6 +744,13 @@
 		"&6Wird erst grün nach:&r „Ein Dorf passt noch in den Himmel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "Stadt im Glas"
+	"quest.107C4A91D4B2F3CB.quest_desc": [
+		"Stell zwei Augen neben dein Feld. Eines bekommt die Vorlage &bErntekreis&r, das andere &bWachstumskreis&r."
+		"Das erste erntet nur Reifes und sät gleich nach. Stell eine Kiste direkt daneben, dort hinein kommt die Ernte."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Auge erntet, das andere lässt wachsen&r."
+	]
+	"quest.107C4A91D4B2F3CB.title": "Zwei Augen, eine Farm"
 	"quest.10A48A58952599A7.quest_desc": [
 		"LaserIO bewegt Gegenstände, Flüssigkeiten und Strom durch Laserstrahlen. Fast alles beginnt mit diesem Chip."
 		"Du brauchst Netherquarz und Gold dafür."
@@ -757,6 +781,15 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.119F1DA9291CB4C1.title": "Spickzettel: Tiefe Zeiten"
+	"quest.11B94743D8C0AA8F.quest_desc": [
+		"&bSchleichen und Rechtsklick&r mit dem Sternenstab öffnet das Menü. Klick oben auf den Reiter &bVorlagen&r und dann auf &bAderlauf&r."
+		"Dann Rechtsklick auf ein Erz oder einen Baumstamm: Alles, was gleich ist und zusammenhängt, kommt auf einmal herunter. &cZiel nie auf deinen Boden, sonst klafft dort ein Loch!&r"
+		"Das Licht dafür kommt aus deinem Webstuhl. Er muss Sterne am Himmel haben und geladen sein."
+		""
+		"&6Wird erst grün nach:&r „Der Sternenstab“ (Kapitel 5: Der Weltenbaum)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bAderlauf aus den Vorlagen gewirkt&r."
+	]
+	"quest.11B94743D8C0AA8F.title": "Zaubern für Eilige"
 	"quest.11DD10E44E027935.quest_desc": [
 		"Dunkle Materie, ein Diamantblock, zwei Ghasttränen und das Uhrwerksherz. Danach 120.000 Masse, das geht am besten mit Metallblöcken."
 	]
@@ -797,6 +830,13 @@
 		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Funkeln im Dunkeln“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.1308CA272BD1C6CB.title": "Ein Tisch für Zauber"
+	"quest.130F4E80A5047233.quest_desc": [
+		"Was die Ringe an deinem Himmel verwandeln können, bestellst du jetzt im Terminal, &bganz ohne Muster&r. Mit einem roten Ring auch alles Schmelzbare."
+		"Das Netz braucht dafür einen Crafting-Speicher. Hängt eine Eule am Webstuhl, bestellt sie Fehlendes von selbst."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Verwandlung im Terminal bestellt&r."
+	]
+	"quest.130F4E80A5047233.title": "Ring auf Bestellung"
 	"quest.1319466B08A8FEBF.quest_desc": [
 		"Neun Rahmen bilden ein Tor, der Teleporter kommt dazu, zwei Tore mit gleichem Namen finden sich."
 	]
@@ -832,6 +872,13 @@
 		"Was hinter seinem Rücken steht, ist sein Lager."
 	]
 	"quest.1489FD4CF2693593.title": "Tippt für dich"
+	"quest.149C410FFE7C43DD.quest_desc": [
+		"Ein Tor steht nahe am Webstuhl, das andere nahe an einer weit entfernten Kiste. Jetzt darfst du dem Fuchs auch diese Kiste zeigen."
+		"Sie bleibt dabei geladen, auch wenn du gerade woanders bist."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Fuchs trägt durch ein Sternentor&r."
+	]
+	"quest.149C410FFE7C43DD.title": "Fuchs auf Reisen"
 	"quest.14B708061EBE6131.quest_desc": [
 		"Es passiert jedem. 40 % der Beute bleiben dir, und nach 45 Sekunden geht es weiter. Deine Insel bleibt heil."
 	]
@@ -844,6 +891,14 @@
 		"Sechs Epochen, sechs Relikte. Stell sie in Rahmen an die Wand, du hast es dir verdient."
 	]
 	"quest.14D2E392C86DFBBF.title": "Einmal durch die Zeit"
+	"quest.14E5E20DD365FF6F.quest_desc": [
+		"Öffne das Stab-Menü und dort den Reiter &bTiere&r. Ein Tier kostet einen Stern seiner Farbe &eab Größe 2&r und &e200 Licht&r."
+		"Größe 2 entsteht von selbst, sobald drei gleiche Sterne im Beutel des Webstuhls liegen. Ein Köder lockt die Farbe an, die du brauchst."
+		"Drück danach &bZeigen&r und klick mit dem Stab auf die Blöcke, an denen es arbeiten soll. Ein Klick in die Luft beendet das."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
+	]
+	"quest.14E5E20DD365FF6F.title": "Tiere aus Sternenlicht"
 	"quest.14FA82FFEB203051.quest_desc": [
 		"Der Glutaal mag Fleisch und Fisch, auch verrottetes. Er bringt Netherquarz, Glowstone und Magmablöcke, ganz ohne Nether."
 	]
@@ -1335,6 +1390,15 @@
 		"Jetzt treiben Ozeane, Kristallinseln und Dörfer vorbei. Eine Ozeaninsel liefert nebenbei endlos Wasser."
 	]
 	"quest.23F3795A674526CD.title": "Meer und Kristall"
+	"quest.23FE3FAF092AB161.quest_desc": [
+		"Leg ein ME-Kabel an den Webstuhl, einen Kanal braucht er nicht. Dein Netz braucht eine &bFlüssigkeitszelle&r im Laufwerk."
+		"Im Menü des Webstuhls steht dann im Reiter &bVorrat&r links das Feld &bME-Netz&r. Klick darauf und stell ein, wie viel Licht bleiben soll."
+		"Der Rest lagert als Flüssigkeit im Netz und kommt zurück, sobald er gebraucht wird."
+		""
+		"&6Wird erst grün nach:&r „Selbst ausgedacht“ und „Dein erstes ME-Netz“ (AE2: Das digitale Lager)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bSternenlicht liegt im ME-Netz&r."
+	]
+	"quest.23FE3FAF092AB161.title": "Licht im ME-Netz"
 	"quest.249739FADC813E35.quest_desc": [
 		"Ab jetzt brennt dein Ofen ohne Holz."
 	]
@@ -1761,6 +1825,13 @@
 		"&bStrg und Rechtsklick&r in die Luft öffnet die Einstellungen. Strg und Rechtsklick auf die neuen Blöcke nimmt sie wieder zurück."
 	]
 	"quest.30428846A465BAD1.title": "Verlängern statt setzen"
+	"quest.30A538517F662A67.quest_desc": [
+		"Die Vorlage &bHeimweg&r bringt dich von überall zurück zum Webstuhl, auch aus Nether und End."
+		"Leg sie auf einen eigenen Platz, dann hast du sie immer dabei."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMit Heimweg zum Webstuhl gesprungen&r."
+	]
+	"quest.30A538517F662A67.title": "Nach Hause, bitte"
 	"quest.30D27E038CDE0455.quest_desc": [
 		"Sechzehn Diamanten, jeden davon selbst geholt. Ab Kapitel 2 machen das Maschinen."
 	]
@@ -1977,6 +2048,13 @@
 		"&bLebender Netherit&r: Häng eine Leber neben die Säuredrüse. Je Stück braucht sie einen lebenden Diamanten, einen Netheritbarren, vier Chitinplatten und 500 mB Säure."
 	]
 	"quest.36D8668313EB34C9.title": "Unverwüstlich"
+	"quest.3724EB3BA0B22877.quest_desc": [
+		"Drück im Menü auf &bFüttern&r. Das Tier frisst den größten freien Stern seiner Farbe aus dem Beutel des Webstuhls."
+		"Es wird schneller und stärker, merkt sich mehr Plätze und darf weiter weg. Bei Stufe 15 ist es ausgewachsen."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Sternentier ist gewachsen&r."
+	]
+	"quest.3724EB3BA0B22877.title": "Gut gefüttert"
 	"quest.372D7C3F503BCB7F.quest_desc": [
 		"Schleichen und Rechtsklick mit leerer Hand öffnet und sichert sofort, ganz ohne Menü."
 		"Ab 75 % Unruhe kommen schwache Monster heraus. Sie verschwinden, sobald der Riss zugeht."
@@ -2081,6 +2159,14 @@
 		"Leg genug Nährgel hinein, im Schnitt sind es gut 130."
 	]
 	"quest.39FC0A908A9F6BF7.title": "Reinrassig"
+	"quest.3A3C631D5BB30B07.quest_desc": [
+		"Wähl im Menü einen leeren Platz, links die Form und unten bis zu fünf Farben. Die Farben arbeiten der Reihe nach."
+		"Zum Üben: im Reiter &bZauber&r die Form &bKette&r, dann &eKraft, Hitze, Raum&r. Das baut ab, schmilzt und lagert ein."
+		"Der Stab merkt sich sechs Zauber. Schleichen und Mausrad wechselt zwischen ihnen und deinen Sternbildern."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEinen eigenen Zauber gewirkt&r."
+	]
+	"quest.3A3C631D5BB30B07.title": "Selbst ausgedacht"
 	"quest.3A590B70915EC45D.quest_desc": [
 		"Vulkanglas steckt selten in gefangenen Bomben, ab dem Schichtvulkan. Du brauchst 128 Stück, also bau viele Kelche."
 	]
@@ -2320,6 +2406,13 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bKiste ausgeräumt&r."
 	]
 	"quest.420E7B0C5F3AE127.title": "Die alte Kiste"
+	"quest.4216EECBE688388B.quest_desc": [
+		"Der &cFuchs&r braucht einen roten Stern. Zeig ihm eine Kiste zum Abholen und eine zum Bringen."
+		"Ein zweiter Klick auf dieselbe Kiste tauscht die Aufgabe, der nächste löscht den Platz. Im Menü wählst du aus, was er tragen darf."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Fuchs trägt Sachen in eine andere Kiste&r."
+	]
+	"quest.4216EECBE688388B.title": "Der Fuchs trägt"
 	"quest.421E4526E605C585.quest_desc": [
 		"Staub im Kessel macht jeden Blitz stärker: Sand doppelt, &bRedstone sechsfach&r, Quarz sechzehnfach, verglichen mit einer Wolke ohne Staub."
 	]
@@ -2603,6 +2696,13 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.4B874F03777B1FA1.title": "Noch mehr kleine Helfer"
+	"quest.4B89B08A20EF8D13.quest_desc": [
+		"Die &dEule&r braucht einen violetten Stern. Zeig ihr eine Kiste für den Vorrat und eine zweite mit Nachschub."
+		"Wähl dann im Menü aus, was immer da sein soll. Das Mausrad ändert die Menge."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMeine Eule hält einen Vorrat&r."
+	]
+	"quest.4B89B08A20EF8D13.title": "Die Eule merkt sich alles"
 	"quest.4BA0323BA564C225.quest_desc": [
 		"Mit diesem Netz träumst du bis Tiefe 12. Es braucht Splitter aus vier Ängsten: Dunkelheit, Tiefsee, Feuer und Hunger."
 	]
@@ -2690,6 +2790,13 @@
 		"Dunkle Materie, Shulkerschalen und ein Netherstern. Jeder verdoppelt die Zahl der Mobs, vier passen hinein."
 	]
 	"quest.4D7426706671337B.title": "Zwillingshorizont"
+	"quest.4D7ABC31CB534677.quest_desc": [
+		"&bSchleich und klick mit dem Stab auf eine Kiste.&r Dort landet alles, was ein violetter Stern einlagert, auch von weit weg."
+		"Ohne Lager kommt die Beute in dein Inventar."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMit dem Stab eine Kiste als Lager gewählt&r."
+	]
+	"quest.4D7ABC31CB534677.title": "Wohin damit?"
 	"quest.4D9938D6332B5397.quest_desc": [
 		"Der Platz unten links in der Winde ist für Köder. Sand lockt Wüsten an, Schnee die kalten Inseln."
 		"Es treiben Wiesen, Wüsten und Schneeinseln vorbei. Die übrigen Arten brauchen eine bessere Trommel."
@@ -2856,10 +2963,24 @@
 		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.52338AF8263FFA57.title": "Ein Block, viele Berufe"
+	"quest.526528010B4CFF87.quest_desc": [
+		"Acht Baumstämme um einen &bNachtstaub&r ergeben acht leuchtende Stämme. Mit Laub geht es genauso, und es verwelkt nie."
+		"Glutstaub, Waldstaub und Meeresstaub geben drei weitere Farben. Daraus werden Bretter, Treppen, Zäune und Türen."
+		""
+		"&6Wird erst grün nach:&r „Es regnet Sternenstaub“ (Kapitel 5: Der Weltenbaum)."
+	]
+	"quest.526528010B4CFF87.title": "Holz, das leuchtet"
 	"quest.5295AA7CD1FAB915.quest_desc": [
 		"Frost und Smaragd ergeben Gezeiten. Prismarin, Salz und manchmal ein Schwamm, ganz ohne Meer."
 	]
 	"quest.5295AA7CD1FAB915.title": "Das Meer am Ast"
+	"quest.52B58B85D043D06F.quest_desc": [
+		"Der Schwan braucht einen weißen Stern. Zeig ihm eine Kiste mit &bGlasflaschen und Brauzutaten&r und eine zweite für fertige Tränke."
+		"Wasser und Lohenpulver braucht er nicht. Klick im Menü auf einen Trank, dann hält er die Wirkung dauerhaft auf dir."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Schwan hält eine Wirkung auf mir&r."
+	]
+	"quest.52B58B85D043D06F.title": "Der Schwan braut"
 	"quest.52C4A2CCA08CE87D.quest_desc": [
 		"Zwei Kühe und 16 Magmablöcke. Die Lava sammelt der Anker, hol sie mit einem Eimer oder Rohr oder stell einen Tank daneben."
 	]
@@ -3588,6 +3709,13 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bIch fliege, wohin ich will&r."
 	]
 	"quest.6B118A306D94F5E7.title": "Dir gehört der Himmel"
+	"quest.6B240B9D0688E15B.quest_desc": [
+		"Der &aHase&r braucht einen grünen Stern. Zeig ihm Öfen und Maschinen: Wo er sitzt, läuft alles viel schneller."
+		"Planet, Weltenbaum und die anderen eigenen Mods dieses Packs lässt er in Ruhe, sie haben ihr eigenes Tempo."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Hase sitzt auf einem Ofen oder einer Maschine&r."
+	]
+	"quest.6B240B9D0688E15B.title": "Der Hase hetzt"
 	"quest.6B4779C397D28365.quest_desc": [
 		"Alle Wege, alle Kombinationen. Mehr Himmel gibt es nicht zu züchten."
 		""
@@ -3738,6 +3866,15 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Planet kreist um meine Sonne&r."
 	]
 	"quest.6EF56606B59F5635.title": "Die erste Umlaufbahn"
+	"quest.6F2F28A5C1C30415.quest_desc": [
+		"Ein Rezept gibt gleich zwei Tore. Du baust nur den Fuß, der Ring darüber braucht &efünf Blöcke Breite und Höhe&r."
+		"Klick mit dem Stab erst auf das eine, dann auf das andere Tor. Zum Reisen gehst du einfach hindurch."
+		"Das geht auch zwischen Oberwelt, Nether und End und kostet nichts. Monster bleiben draußen."
+		""
+		"&6Wird erst grün nach:&r „Selbst ausgedacht“ und „Es regnet Sternenstaub“ (Kapitel 5: Der Weltenbaum)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDurch ein Sternentor gegangen&r."
+	]
+	"quest.6F2F28A5C1C30415.title": "Ein Schritt, eine andere Welt"
 	"quest.6F8C30000EB2F273.quest_desc": [
 		"Tiefe 25 und zwei Ängste zugleich. Gemischte Träume mischen auch ihre Angriffe, geben dafür mehr Beute."
 	]
@@ -4140,6 +4277,13 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bPark neben Wohnhäusern&r."
 	]
 	"quest.7DA1650D506F7D3F.title": "Ein bisschen Grün"
+	"quest.7DA8882522488CB1.quest_desc": [
+		"Der &6Löwe&r braucht einen goldenen Stern. Zeig ihm irgendeinen Block, und er jagt Monster rundherum. Beute gibt es dabei keine."
+		"Halte ihn von deinen Monsterfarmen fern. Monster mit Namensschild lässt er in Ruhe."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bMein Löwe hält Wache&r."
+	]
+	"quest.7DA8882522488CB1.title": "Der Löwe wacht"
 	"quest.7DB5F3314513813D.quest_desc": [
 		"Steck die Karte in deinen drahtlosen Zugriffspunkt. Danach reicht das Lager so weit wie die Welt."
 		"Eine zweite Karte schafft es sogar in andere Dimensionen."
@@ -4201,6 +4345,7 @@
 	"task.005BFBAD847E6503.title": "Diesen Weg gehe ich"
 	"task.005C562E108D5335.title": "Zur Kleinstadt ausgebaut"
 	"task.007734DF9780E42D.title": "Etwas entbrannt"
+	"task.00EEA051D6CF3FB1.title": "Eine Verwandlung im Terminal bestellt"
 	"task.02EE5A80160BD697.title": "Meine Halle steht"
 	"task.03366ED61D24DB71.title": "Mein Riese erntet auch Feldfrüchte"
 	"task.03D720820DD4C7C5.title": "Diesen Weg gehe ich"
@@ -4232,9 +4377,11 @@
 	"task.24D3809AD68DAE97.title": "Bereit für Nachbarn"
 	"task.26E707BA5C621DD9.title": "Diesen Weg gehe ich"
 	"task.27FACD1FC56AE34F.title": "Ich fliege, wohin ich will"
+	"task.280C7FA2FC9528CF.title": "Ein Auge erntet, das andere lässt wachsen"
 	"task.28674DBE4196011F.title": "Alles hell"
 	"task.2885A064B8850F9B.title": "Ausprobiert"
 	"task.28E0D45620E51F1F.title": "Drei Klänge gefunden"
+	"task.2B54ED55A2696885.title": "Einen eigenen Zauber gewirkt"
 	"task.2C2B0B0756C93F59.title": "Etwas entzaubert"
 	"task.2D318502BA3DDCD5.title": "Einen Wunsch erfüllt"
 	"task.2D3510B5197576D5.title": "Kommt aus dem Kapitel deines Wegs"
@@ -4256,6 +4403,7 @@
 	"task.399E28C462C8BA25.title": "Gewitter ausgewachsen, 100 % gefangen"
 	"task.3AAB46E7632DD46D.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.3C54592943624E41.title": "Gemerkt"
+	"task.3CCD519762FF5429.title": "Durch ein Sternentor gegangen"
 	"task.3D9C53F4C17D2FA3.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.3E017ECBC1129C59.title": "Verstanden"
 	"task.409F32C299E0074B.title": "Gemerkt"
@@ -4265,6 +4413,7 @@
 	"task.45106923AAF02CB3.title": "Über dem Sockel schwebt ein Mikroloch"
 	"task.451F34D196BF9ECF.title": "Auch gut zu wissen"
 	"task.46647C53F03A7E61.title": "Kommt aus dem Kapitel deines Wegs"
+	"task.4744F22188651CD1.title": "Der Hase sitzt auf einem Ofen oder einer Maschine"
 	"task.48CB1E3D26619329.title": "Meine Ameisen arbeiten für das ME-Netz"
 	"task.4AEC34C5A00697F3.title": "Dein eigenes Sonnensystem"
 	"task.4BC63AF395891949.title": "Meine Gießerei läuft allein"
@@ -4279,9 +4428,14 @@
 	"task.5AE51D08C04B12AD.title": "Im ME-Terminal beim Haus bestellt"
 	"task.5B4AA1F59AADB735.title": "Mein Palast steht"
 	"task.5BA0F407D95ED1F9.title": "Gemerkt"
+	"task.5C3C83DB07B0F137.title": "Ein Sternentier ist gewachsen"
+	"task.5C4DCC33B01BCD37.title": "Mein Schwan hält eine Wirkung auf mir"
 	"task.5C77F0EA1C03A2F3.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.5CBCECFCD7CF8977.title": "Diesen Weg gehe ich"
+	"task.5D3EE19CD735AEC3.title": "Mein Fuchs trägt durch ein Sternentor"
+	"task.5D46CC6D8806D465.title": "Mit Heimweg zum Webstuhl gesprungen"
 	"task.5EC4F66966417DF9.title": "Die Öffnung auf mehr als 25 % gestellt"
+	"task.5EDB2B155BC6739B.title": "Meine Eule hält einen Vorrat"
 	"task.5F9C1487A21AAD75.title": "Zur Stadt ausgebaut"
 	"task.61BE4A81B9252CB7.title": "Eine Farbe mit Köder angelockt"
 	"task.6232D3892809D693.title": "Ein Planet kreist um meine Sonne"
@@ -4296,20 +4450,27 @@
 	"task.67398A84A2ACA2C1.title": "Die Halle ist voll"
 	"task.6835462CE49670C9.title": "Ich sehe gut aus"
 	"task.68E92BAD0CD1E0BB.title": "Strom zu Schimmer verdichtet"
+	"task.6984E3F6EA7FC793.title": "Verstanden"
 	"task.6A7EE48D0C148D6B.title": "Diesen Weg gehe ich"
 	"task.6B52D375BC6F6E51.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.6C8A656785836715.title": "Ich fliege"
 	"task.6CC81D6F0D9274C9.title": "Markt gebaut"
 	"task.6F3571C197A58C6D.title": "Dein eigenes Sonnensystem"
+	"task.6FE01EF264FD102B.title": "Mit dem Stab eine Kiste als Lager gewählt"
+	"task.7008B9A6141B11DB.title": "Sternenlicht liegt im ME-Netz"
 	"task.701A606F7E38ABB9.title": "Dein eigenes Sonnensystem"
+	"task.701BC3682E56D99F.title": "Mein Löwe hält Wache"
 	"task.71373FF2353FE6C9.title": "Dein eigenes Sonnensystem"
 	"task.71A1782DEB9686F9.title": "Bei mir wachsen dicke Fichten"
 	"task.71DB33C831B0B735.title": "Gemerkt"
+	"task.73040C5759F5FD65.title": "Mein Fuchs trägt Sachen in eine andere Kiste"
 	"task.739E6EF55C61F609.title": "Gemerkt"
 	"task.73A98B1952AA7539.title": "Ich habe eins übrig"
 	"task.749C0329AB365B77.title": "Eine Insel mit Köder angelockt"
 	"task.7505DBFBDD640FDF.title": "Kommt aus dem Kapitel deines Wegs"
 	"task.75D854C1C35F6431.title": "Etwas abgeschrieben"
+	"task.782CF381E5FC21D3.title": "Mein Wal füllt einen Tank oder bringt Fische"
+	"task.786878C50F4D4731.title": "Aderlauf aus den Vorlagen gewirkt"
 	"task.7A0F29328980FD2B.title": "Meine Insel läuft immer"
 	"task.7B7F34D7A5DA08C1.title": "Mein erster Blitz ist im Mast"
 	"task.7BF85764B07DD923.title": "Ich fliege!"
