@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "weltenbaum:block/world_log"
+    },
+    "axis=z": {
+      "model": "weltenbaum:block/world_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "weltenbaum:block/world_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

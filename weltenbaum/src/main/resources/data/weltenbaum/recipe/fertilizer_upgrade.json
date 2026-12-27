@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "GWG",
+    "BGB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "G": {
+      "item": "weltenbaum:fruit_gold"
+    },
+    "W": {
+      "item": "weltenbaum:fruit_wild"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:fertilizer_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "grown=false": {
+      "model": "weltenbaum:block/root_heart_sapling"
+    },
+    "grown=true": {
+      "model": "weltenbaum:block/root_heart"
+    }
+  }
+}

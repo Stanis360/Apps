@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GEG",
+    "EBE",
+    "GEG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:dusts/glowstone"
+    },
+    "E": {
+      "item": "weltenbaum:fruit_ember"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:fireflies_upgrade",
+    "count": 1
+  }
+}

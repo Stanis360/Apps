@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "weltenbaum:block/fruit_wild_0"
+    },
+    "age=1": {
+      "model": "weltenbaum:block/fruit_wild_1"
+    },
+    "age=2": {
+      "model": "weltenbaum:block/fruit_wild_2"
+    },
+    "age=3": {
+      "model": "weltenbaum:block/fruit_wild_3"
+    }
+  }
+}

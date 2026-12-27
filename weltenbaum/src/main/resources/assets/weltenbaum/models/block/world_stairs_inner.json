@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "weltenbaum:block/world_planks",
+    "top": "weltenbaum:block/world_planks",
+    "side": "weltenbaum:block/world_planks"
+  }
+}

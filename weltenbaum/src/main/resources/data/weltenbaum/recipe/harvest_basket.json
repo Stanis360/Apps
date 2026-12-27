@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S S",
+    "PFP",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "F": {
+      "item": "weltenbaum:fruit_wild"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:harvest_basket",
+    "count": 1
+  }
+}

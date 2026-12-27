@@ -1,0 +1,26 @@
+{
+  "parent": "weltenbaum:ring_4",
+  "display": {
+    "icon": {
+      "id": "weltenbaum:ring_6"
+    },
+    "title": {
+      "translate": "advancement.weltenbaum.ring_6"
+    },
+    "description": {
+      "translate": "advancement.weltenbaum.ring_6.text"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weltenbaum:ring_6"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "tip=false": [
+      {
+        "model": "weltenbaum:block/drape_amethyst",
+        "y": 0
+      },
+      {
+        "model": "weltenbaum:block/drape_amethyst",
+        "y": 90
+      },
+      {
+        "model": "weltenbaum:block/drape_amethyst",
+        "y": 180
+      },
+      {
+        "model": "weltenbaum:block/drape_amethyst",
+        "y": 270
+      }
+    ],
+    "tip=true": [
+      {
+        "model": "weltenbaum:block/drape_amethyst_tip",
+        "y": 0
+      },
+      {
+        "model": "weltenbaum:block/drape_amethyst_tip",
+        "y": 90
+      },
+      {
+        "model": "weltenbaum:block/drape_amethyst_tip",
+        "y": 180
+      },
+      {
+        "model": "weltenbaum:block/drape_amethyst_tip",
+        "y": 270
+      }
+    ]
+  }
+}

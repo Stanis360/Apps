@@ -1,0 +1,84 @@
+{
+  "drops": [
+    {
+      "items": [
+        "minecraft:prismarine_shard"
+      ],
+      "chance": 1,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "items": [
+        "minecraft:prismarine_crystals"
+      ],
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "#c:dusts/salt"
+      ],
+      "chance": 0.5,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:kelp"
+      ],
+      "chance": 0.4,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:ink_sac"
+      ],
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:glow_ink_sac"
+      ],
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:nautilus_shell"
+      ],
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:sponge"
+      ],
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:turtle_scute"
+      ],
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:heart_of_the_sea"
+      ],
+      "chance": 0.01,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

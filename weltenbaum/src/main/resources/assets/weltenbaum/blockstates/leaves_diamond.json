@@ -1,0 +1,74 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "weltenbaum:block/leaves_diamond",
+        "y": 0
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond",
+        "y": 90
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy",
+        "y": 0,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy_2",
+        "y": 0,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy_2",
+        "y": 90,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy_2",
+        "y": 180,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_fluffy_2",
+        "y": 270,
+        "weight": 2
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_blooming",
+        "y": 0,
+        "weight": 1
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_blooming",
+        "y": 90,
+        "weight": 1
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_blooming",
+        "y": 180,
+        "weight": 1
+      },
+      {
+        "model": "weltenbaum:block/leaves_diamond_blooming",
+        "y": 270,
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "drops": [
+    {
+      "items": [
+        "minecraft:red_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:yellow_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:blue_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:green_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:white_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:black_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:brown_dye"
+      ],
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:sugar_cane"
+      ],
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:bamboo"
+      ],
+      "chance": 0.3,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "items": [
+        "minecraft:moss_block"
+      ],
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:oak_sapling"
+      ],
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "items": [
+        "minecraft:wheat_seeds"
+      ],
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

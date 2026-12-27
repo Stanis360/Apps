@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "weltenbaum:block/world_log_top",
+    "side": "weltenbaum:block/world_bark"
+  }
+}

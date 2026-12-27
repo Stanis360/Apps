@@ -1,0 +1,26 @@
+{
+  "parent": "weltenbaum:scion",
+  "display": {
+    "icon": {
+      "id": "weltenbaum:scion_iron"
+    },
+    "title": {
+      "translate": "advancement.weltenbaum.cross"
+    },
+    "description": {
+      "translate": "advancement.weltenbaum.cross.text"
+    }
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weltenbaum:scion_iron"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "weltenbaum:block/world_slab"
+    },
+    "half=top": {
+      "model": "weltenbaum:block/world_slab_top"
+    }
+  }
+}

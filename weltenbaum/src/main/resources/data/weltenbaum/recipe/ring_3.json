@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CEC",
+    "EME",
+    "CEC"
+  ],
+  "key": {
+    "C": {
+      "item": "weltenbaum:fruit_spark"
+    },
+    "E": {
+      "item": "weltenbaum:fruit_gold"
+    },
+    "M": {
+      "item": "weltenbaum:ring_2"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:ring_3",
+    "count": 1
+  }
+}

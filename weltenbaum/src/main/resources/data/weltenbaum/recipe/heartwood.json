@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "weltenbaum:world_log"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:heartwood",
+    "count": 2
+  }
+}

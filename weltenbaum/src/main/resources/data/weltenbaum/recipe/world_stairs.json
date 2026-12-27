@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "P  ",
+    "PP ",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "weltenbaum:world_planks"
+    }
+  },
+  "result": {
+    "id": "weltenbaum:world_stairs",
+    "count": 4
+  }
+}

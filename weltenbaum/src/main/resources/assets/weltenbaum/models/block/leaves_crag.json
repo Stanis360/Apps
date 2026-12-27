@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "weltenbaum:block/leaves_crag",
+    "leaves": "weltenbaum:block/leaves_crag",
+    "fluff": "weltenbaum:block/leaves_crag_fluff"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#leaves",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#leaves",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#leaves",
+          "cullface": "east",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#leaves",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#leaves",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#leaves",
+          "cullface": "down",
+          "tintindex": 0
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped"
+}

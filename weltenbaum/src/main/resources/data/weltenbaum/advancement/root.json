@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "weltenbaum:root_heart"
+    },
+    "title": {
+      "translate": "advancement.weltenbaum.root"
+    },
+    "description": {
+      "translate": "advancement.weltenbaum.root.text"
+    },
+    "background": "weltenbaum:textures/block/world_bark.png"
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "weltenbaum:root_heart"
+          }
+        ]
+      }
+    }
+  }
+}
