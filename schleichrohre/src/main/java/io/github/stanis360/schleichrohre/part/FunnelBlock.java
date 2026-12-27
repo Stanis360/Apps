@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 /** Saugtrichter: sammelt ein, was herumliegt. Ein Rohr daran holt es ab. */
 public final class FunnelBlock extends BaseEntityBlock {
     private static final MapCodec<FunnelBlock> CODEC = simpleCodec(FunnelBlock::new);
-    private static final VoxelShape SHAPE = Shapes.or(box(4, 0, 4, 12, 7, 12), box(1, 7, 1, 15, 12, 15));
+    private static final VoxelShape SHAPE = Shapes.or(box(0, 0, 0, 16, 4, 16), box(4, 4, 4, 12, 7, 12), box(1, 7, 1, 15, 12, 15));
 
     public FunnelBlock(Properties properties) {
         super(properties);

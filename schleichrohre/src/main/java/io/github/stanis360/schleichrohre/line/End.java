@@ -51,6 +51,7 @@ public final class End {
     @Nullable
     private BlockCapabilityCache<IEnergyStorage, Direction> energyCache;
 
+    /** Bis wann es sich nicht lohnt, es noch einmal zu versuchen. An der Quelle: niemand will es. Am Ziel: kein Platz dafür. */
     private final Object2LongOpenCustomHashMap<ItemStack> refused = new Object2LongOpenCustomHashMap<>(ItemStackLinkedSet.TYPE_AND_TAG);
     private int cursor;
     private int turn;
@@ -127,6 +128,10 @@ public final class End {
 
     /** Am Gerät hat sich etwas getan. Nie schneller als im eingestellten Takt. */
     public void wake() {
+        if (config.mode != Mode.TAKE) {
+            refused.clear();
+            return;
+        }
         pause = 0;
         next = Math.min(next, last + interval());
     }
@@ -135,7 +140,8 @@ public final class End {
     public void reset() {
         refused.clear();
         pause = 0;
-        next = 0;
+        // Nicht alle Enden im selben Tick, das verteilt die Arbeit großer Anlagen.
+        next = Lines.of(level()).time() + Math.floorMod(target().hashCode() * 31 + lane, interval());
     }
 
     private int interval() {
@@ -216,20 +222,17 @@ public final class End {
         ItemStack kind = offer.copyWithCount(1);
         int total = offer.getCount();
         int left = distribute(groups, total, (end, amount) -> {
-            IItemHandler to = end.items();
+            IItemHandler to = end.refused.getLong(kind) > time ? null : end.items();
             if (to == null) {
                 return 0;
             }
             int room = end.room(to, kind, amount);
-            if (room <= 0) {
-                end.fullAt = time;
-                return 0;
-            }
-            int fits = room - ItemHandlerHelper.insertItemStacked(to, kind.copyWithCount(room), true).getCount();
+            int fits = room <= 0 ? 0 : room - ItemHandlerHelper.insertItemStacked(to, kind.copyWithCount(room), true).getCount();
             if (fits < amount) {
                 end.fullAt = time;
             }
             if (fits <= 0) {
+                end.refuse(kind, time);
                 return 0;
             }
             ItemStack taken = source.extractItem(slot, fits, false);
@@ -250,13 +253,17 @@ public final class End {
             return went;
         }, end -> end.config.filter.test(kind));
         if (left == total) {
-            if (refused.size() > 256) {
-                refused.clear();
-            }
-            refused.put(kind, time + REFUSED);
+            refuse(kind, time);
         }
         count(ITEMS, total - left, time);
         return total - left;
+    }
+
+    private void refuse(ItemStack kind, long time) {
+        if (refused.size() > 256) {
+            refused.clear();
+        }
+        refused.put(kind, time + REFUSED);
     }
 
     /** Wie viel noch hinein darf, wenn das Rohr nur einen Vorrat halten soll. */
@@ -422,20 +429,14 @@ public final class End {
             }
             List<End> targets = group;
             Split.Sink sink = (i, n) -> put.put(targets.get(i), n);
+            int chunk = 1 << 2 * Math.min(config.level(), 3);
             switch (config.order) {
                 case NEAREST -> amount = Split.inOrder(amount, targets.size(), sink);
-                case RANDOM -> amount = Split.evenly(amount, targets.size(), level().random.nextInt(targets.size()), sink);
+                case RANDOM -> amount = Split.evenly(amount, targets.size(), level().random.nextInt(targets.size()), chunk, sink);
                 case TURNS -> {
-                    int[] served = {0};
-                    int first = turn;
-                    amount = Split.evenly(amount, targets.size(), first, (i, n) -> {
-                        int got = sink.put(i, n);
-                        if (got > 0) {
-                            served[0] = Math.floorMod(i - first, targets.size()) + 1;
-                        }
-                        return got;
-                    });
-                    turn = Math.floorMod(first + served[0], targets.size());
+                    int before = amount;
+                    amount = Split.evenly(amount, targets.size(), turn, chunk, sink);
+                    turn = Split.next(turn, before - amount, targets.size(), chunk);
                 }
             }
         }

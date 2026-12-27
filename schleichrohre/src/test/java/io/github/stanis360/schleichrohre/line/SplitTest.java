@@ -2,13 +2,14 @@ package io.github.stanis360.schleichrohre.line;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
 class SplitTest {
     private static int[] fill(int amount, int first, int[] room, int expectedRest) {
         int[] got = new int[room.length];
-        int rest = Split.evenly(amount, room.length, first, (i, n) -> {
+        int rest = Split.evenly(amount, room.length, first, 1, (i, n) -> {
             int fits = Math.min(n, room[i] - got[i]);
             got[i] += fits;
             return fits;
@@ -36,6 +37,31 @@ class SplitTest {
     void keepsWhatNobodyTakes() {
         assertArrayEquals(new int[] {3, 1}, fill(10, 1, new int[] {3, 1}, 6));
         assertArrayEquals(new int[0], fill(5, 0, new int[0], 5));
+    }
+
+    @Test
+    void unevenAmountsDifferByOneAtMost() {
+        assertArrayEquals(new int[] {2, 1, 1}, fill(4, 0, new int[] {9, 9, 9}, 0));
+    }
+
+    @Test
+    void everyoneGetsTheSameOverTime() {
+        for (int chunk : new int[] {1, 4, 16}) {
+            for (int amount : new int[] {1, 4, 8, 16, 50}) {
+                int[] got = new int[3];
+                int turn = 0;
+                for (int run = 0; run < 48; run++) {
+                    assertEquals(0, Split.evenly(amount, 3, turn, chunk, (i, n) -> {
+                        got[i] += n;
+                        return n;
+                    }));
+                    turn = Split.next(turn, amount, 3, chunk);
+                }
+                int most = Math.max(got[0], Math.max(got[1], got[2]));
+                int least = Math.min(got[0], Math.min(got[1], got[2]));
+                assertTrue(most - least <= 50, chunk + "/" + amount + ": " + got[0] + " " + got[1] + " " + got[2]);
+            }
+        }
     }
 
     @Test

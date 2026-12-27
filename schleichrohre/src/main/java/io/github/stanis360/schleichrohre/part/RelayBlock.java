@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class RelayBlock extends BaseEntityBlock {
     public static final BooleanProperty LINKED = BooleanProperty.create("linked");
     private static final MapCodec<RelayBlock> CODEC = simpleCodec(RelayBlock::new);
-    private static final VoxelShape SHAPE = box(2, 2, 2, 14, 14, 14);
+    private static final VoxelShape SHAPE = box(0, 0, 0, 16, 16, 16);
 
     public RelayBlock(Properties properties) {
         super(properties);

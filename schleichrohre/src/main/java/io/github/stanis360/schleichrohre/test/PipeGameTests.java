@@ -557,6 +557,7 @@ public final class PipeGameTests {
         nether.setBlockAndUpdate(far, Content.RELAY.get().defaultBlockState());
         nether.setBlockAndUpdate(far.east(), Content.PIPE.get().defaultBlockState());
         ((PipeBlockEntity) nether.getBlockEntity(far.east())).add(Lane.ORANGE, DOWN);
+        nether.setBlockAndUpdate(far.east(2), Blocks.AIR.defaultBlockState());
         nether.setBlockAndUpdate(far.east(2), Blocks.BARREL.defaultBlockState());
         box(helper, at(2, 2, 4), new ItemStack(Items.IRON_INGOT, 9));
         pipe(helper, at(3, 2, 4), Lane.ORANGE, DOWN);

@@ -120,8 +120,11 @@ for state, core in (('off', '#4a4f58'), ('on', '#5ff0e0')):
     png(f'block/relay_{state}', t)
     plugs = [cube(a, b, every('#flange')) for a, b in (((5, 5, 0), (11, 11, 2)), ((5, 5, 14), (11, 11, 16)), ((0, 5, 5), (2, 11, 11)), ((14, 5, 5), (16, 11, 11)),
                                                        ((5, 0, 5), (11, 2, 11)), ((5, 14, 5), (11, 16, 11)))]
+    # Rahmen bis an die Blockkante, damit flach liegende Rohre auch wirklich ankommen
+    frame = [cube(a, b, every('#flange')) for u in (0, 13) for v in (0, 13)
+             for a, b in (((0, u, v), (16, u + 3, v + 3)), ((u, 3, v), (u + 3, 13, v + 3)), ((u, v, 3), (u + 3, v + 3, 13)))]
     asset(f'models/block/relay_{state}', {'parent': 'block/block', 'textures': {'side': f'{MOD}:block/relay_{state}', 'flange': f'{MOD}:block/flange', 'particle': f'{MOD}:block/flange'},
-                                          'elements': [cube((2, 2, 2), (14, 14, 14), every('#side')), *plugs]})
+                                          'elements': [cube((2, 2, 2), (14, 14, 14), every('#side')), *plugs, *frame]})
 asset('blockstates/relay', {'variants': {'linked=false': {'model': f'{MOD}:block/relay_off'}, 'linked=true': {'model': f'{MOD}:block/relay_on'}}})
 asset('models/item/relay', {'parent': f'{MOD}:block/relay_on'})
 
@@ -135,7 +138,7 @@ for r in (2, 4.2, 6.4):
 png('block/funnel_inside', inside)
 asset('models/block/funnel', {'parent': 'block/block', 'textures': {'side': f'{MOD}:block/funnel_side', 'inside': f'{MOD}:block/funnel_inside', 'flange': f'{MOD}:block/flange',
                                                                    'particle': f'{MOD}:block/funnel_side'},
-                              'elements': [cube((4, 0, 4), (12, 7, 12), every('#flange')), cube((1, 7, 1), (15, 9, 15), {**every('#side'), 'up': '#inside'}),
+                              'elements': [cube((0, 0, 0), (16, 4, 16), every('#flange')), cube((4, 4, 4), (12, 7, 12), every('#flange')), cube((1, 7, 1), (15, 9, 15), {**every('#side'), 'up': '#inside'}),
                                            cube((1, 9, 1), (15, 12, 3), every('#side')), cube((1, 9, 13), (15, 12, 15), every('#side')),
                                            cube((1, 9, 3), (3, 12, 13), every('#side', ('north', 'south'))), cube((13, 9, 3), (15, 12, 13), every('#side', ('north', 'south')))]})
 asset('blockstates/funnel', {'variants': {'': {'model': f'{MOD}:block/funnel'}}})
