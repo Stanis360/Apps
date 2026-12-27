@@ -193,6 +193,7 @@ public final class PlanetGameTests {
             helper.assertTrue(count(anchor.automationItems(), ModContent.STAR_REMNANT.get()) == 4, "Vier Sternenreste erwartet");
             helper.assertTrue(planetBlocks(helper) < 200, "Der Planet muss weg sein: " + planetBlocks(helper));
 
+            helper.assertTrue(anchor.novaRestTicks() > 0 && anchor.isIgniterWaiting(), "Nach der Nova muss der Kern abkühlen");
             // Abbauen und neu setzen: Nova-Stufe und Beute bleiben.
             long loot = anchor.lootCount();
             ItemStack dropped = Block.getDrops(anchor.getBlockState(), helper.getLevel(), anchor.getBlockPos(), anchor).getFirst();
@@ -201,6 +202,22 @@ public final class PlanetGameTests {
             AnchorBlockEntity copy = helper.getBlockEntity(other);
             copy.applyComponentsFromItemStack(dropped);
             helper.assertTrue(copy.nova() == 1 && copy.lootCount() == loot, "Anker vergisst beim Abbauen: " + copy.nova() + ", " + copy.lootCount());
+            helper.assertTrue(copy.novaRestTicks() == anchor.novaRestTicks(), "Abbauen darf die Pause nicht verkürzen: " + copy.novaRestTicks());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void igniterWaitsUntilTheCoreHasCooled(GameTestHelper helper) {
+        AnchorBlockEntity anchor = grownStar(helper, 100, 100);
+        fillEnergy(anchor);
+        CompoundTag tag = anchor.saveWithoutMetadata(helper.getLevel().registryAccess());
+        tag.putLong("nova_ready_at", helper.getLevel().getGameTime() + 100);
+        anchor.loadWithComponents(tag, helper.getLevel().registryAccess());
+        anchor.items().setStackInSlot(AnchorBlockEntity.SPECIAL_SLOT, ModContent.NOVA_IGNITER.toStack());
+        helper.runAfterDelay(80, () -> helper.assertTrue(!anchor.isNova() && anchor.nova() == 0 && anchor.isIgniterWaiting(), "Zünder darf in der Pause nicht zünden"));
+        helper.runAfterDelay(400, () -> {
+            helper.assertTrue(anchor.nova() == 1, "Nach der Pause muss er zünden");
             helper.succeed();
         });
     }
@@ -345,7 +362,7 @@ public final class PlanetGameTests {
     public static void anchorFromFirstVersionStillLoads(GameTestHelper helper) {
         AnchorBlockEntity anchor = placeAnchor(helper, 3);
         CompoundTag tag = anchor.saveWithFullMetadata(helper.getLevel().registryAccess());
-        for (String key : List.of("nova", "vitality", "nova_flash", "loot", "mixed", "mixed_unlocked", "grown_mixed")) {
+        for (String key : List.of("nova", "nova_ready_at", "vitality", "nova_flash", "loot", "mixed", "mixed_unlocked", "grown_mixed")) {
             tag.remove(key);
         }
         tag.getCompound("items").putInt("Size", 8);

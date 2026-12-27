@@ -173,6 +173,13 @@ public final class AnchorScreen extends PanelScreen<AnchorMenu> {
                 anchor.energy() / (double) anchor.energyCapacity(), 0xFFFF6B4A);
         bar(g, 56, Component.translatable("gui.miniplanet.growth", cells, total), cells / (double) total, 0xFF6BE6FF);
 
+        // Fehlt Masse oder Energie, ist diese Warnung wichtiger als die Restzeit.
+        if (anchor.isIgniterWaiting() && anchor.status() != AnchorBlockEntity.Status.NO_MASS && anchor.status() != AnchorBlockEntity.Status.NO_ENERGY) {
+            g.drawString(font, Component.translatable("gui.miniplanet.nova_rest", Mth.positiveCeilDiv((int) anchor.novaRestTicks(), 1200)),
+                    leftPos + BAR_X, topPos + 73, 0xFFFFC04D, false);
+            renderOres(g);
+            return;
+        }
         if (anchor.lootCount() > 0) {
             g.drawString(font, Component.translatable("gui.miniplanet.loot", number(anchor.lootCount())), leftPos + BAR_X, topPos + 73, BORDER, false);
             renderOres(g);

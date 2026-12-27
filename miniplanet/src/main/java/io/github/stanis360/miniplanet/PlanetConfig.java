@@ -9,6 +9,7 @@ public final class PlanetConfig {
     public static final ModConfigSpec.DoubleValue LASER_SPEED;
     public static final ModConfigSpec.IntValue PLANET_HEIGHT;
     public static final ModConfigSpec.DoubleValue NOVA_LOOT;
+    public static final ModConfigSpec.IntValue NOVA_REST;
     public static final ModConfigSpec.DoubleValue MOON_SPEED;
     public static final ModConfigSpec.DoubleValue SHELL_POWER;
     public static final ModConfigSpec.DoubleValue STAR_SPEED;
@@ -29,6 +30,8 @@ public final class PlanetConfig {
                 .defineInRange("planet_height", 13, 9, 60);
         NOVA_LOOT = b.comment("Multiplikator auf die Beute einer Supernova")
                 .defineInRange("nova_loot", 1.0, 0, 100);
+        NOVA_REST = b.comment("So viele Minuten kühlt der Kern nach einer Supernova ab, bevor die nächste zündet (0 = keine Pause)")
+                .defineInRange("nova_rest_minutes", 20, 0, 1440);
         MOON_SPEED = b.comment("Multiplikator auf die Ausbeute von Monden und Ring")
                 .defineInRange("moon_speed", 1.0, 0, 100);
         SHELL_POWER = b.comment("Multiplikator auf den Strom der Planetenschale")

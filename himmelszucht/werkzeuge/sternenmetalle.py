@@ -13,6 +13,8 @@ import zipfile
 from pathlib import Path
 
 ZIEL = Path(__file__).parent.parent / "overrides/kubejs/data"
+# Mengen, die im Pack kleiner sind als in der Mod. Hier eingetragen, damit ein neuer Aufruf sie nicht zurücksetzt.
+MENGEN = {"advanced_ae:quantum_processor": 512}
 METALLE = {"allthemodium": "moon_silver", "vibranium": "lightning_gold", "unobtainium": "void_steel"}
 ALT = re.compile(r"^#?(?:c|allthemodium):(ores/|raw_materials/|)(allthemodium|vibranium|unobtainium)(_ore|_block|)$")
 
@@ -33,6 +35,8 @@ def tausche(knoten):
         return [w for i, w in enumerate(werte) if w not in werte[:i]]
     if isinstance(knoten, dict):
         werte = {k: tausche(v) for k, v in knoten.items()}
+        if knoten.get("item") in MENGEN and "count" in knoten:
+            werte["count"] = MENGEN[knoten["item"]]
         if knoten.get("type") == "minecraft:tag" and ALT.match(knoten["name"]):
             werte["type"] = "minecraft:item"
             werte.pop("expand", None)

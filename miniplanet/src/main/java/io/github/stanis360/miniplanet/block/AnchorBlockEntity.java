@@ -110,6 +110,8 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
      */
     private int novaTicks;
     private long syncedAt;
+    /** Spielzeit, ab der die nächste Supernova zünden darf. Wachstum, Laser und Kapsel laufen in der Pause weiter. */
+    private long novaReadyAt;
     private OrbitBonus bonus = OrbitBonus.NONE;
     private long bonusUntil;
     private double shellCover;
@@ -438,6 +440,9 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (special.isEmpty() || !fits(special) || loot.isFull() || !isGrownEnough()) {
             return;
         }
+        if (special.is(ModContent.NOVA_IGNITER) && novaRestTicks() > 0) {
+            return;
+        }
         checkAllCells(server);
         if (!isGrownEnough()) {
             return;
@@ -477,6 +482,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
             removeCells(server, 0);
             giveNovaLoot(server);
             nova = Math.min(OrbitMath.MAX_NOVA, nova + 1);
+            novaReadyAt = server.getGameTime() + PlanetConfig.NOVA_REST.get() * 1200L;
             server.playSound(null, center, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 12, 0.5f);
             server.playSound(null, center, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 4, 1.2f);
             server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5,
@@ -678,6 +684,16 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         return novaActive;
     }
 
+    /** Ticks, bis der Kern abgekühlt ist und die nächste Supernova zünden darf. */
+    public long novaRestTicks() {
+        return level == null ? 0 : Math.max(0, novaReadyAt - level.getGameTime());
+    }
+
+    /** Ein Zünder liegt bereit, aber der Kern ist noch zu heiß. */
+    public boolean isIgniterWaiting() {
+        return !novaActive && novaRestTicks() > 0 && items.getStackInSlot(SPECIAL_SLOT).is(ModContent.NOVA_IGNITER);
+    }
+
     // ---------------------------------------------------------------- Werte
 
     public void setSettings(int newHeat, int newPressure) {
@@ -851,7 +867,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (level == null || level.isClientSide) {
             return;
         }
-        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaActive ? novaTicks : 0, (int) grownHeat, (int) grownPressure, loot.total(), mixed, mixedUnlocked, isGrownMixed());
+        int hash = java.util.Objects.hash((int) mass, energy, heat, pressure, grownCells(), nova, vitality, novaActive ? novaTicks : 0, (int) grownHeat, (int) grownPressure, loot.total(), mixed, mixedUnlocked, isGrownMixed(), novaReadyAt);
         if (dirtyForClient || hash != lastSyncHash) {
             dirtyForClient = false;
             lastSyncHash = hash;
@@ -872,6 +888,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         tag.putDouble("grown_mixed", grownMixed);
         tag.putBoolean("nova_active", novaActive);
         tag.putInt("nova_ticks", novaTicks);
+        tag.putLong("nova_ready_at", novaReadyAt);
         tag.putDouble("grown_heat", grownHeat);
         tag.putDouble("grown_pressure", grownPressure);
         tag.put("items", items.serializeNBT(registries));
@@ -903,6 +920,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         grownMixed = tag.getDouble("grown_mixed");
         novaActive = tag.getBoolean("nova_active");
         novaTicks = tag.getInt("nova_ticks");
+        novaReadyAt = tag.getLong("nova_ready_at");
         syncedAt = level == null ? 0 : level.getGameTime();
         grownHeat = tag.contains("grown_heat") ? tag.getDouble("grown_heat") : heat;
         grownPressure = tag.contains("grown_pressure") ? tag.getDouble("grown_pressure") : pressure;
@@ -934,6 +952,10 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (nova > 0) {
             kept.putInt("nova", nova);
         }
+        // Sonst ließe sich die Pause mit Abbauen und Neusetzen umgehen.
+        if (novaRestTicks() > 0) {
+            kept.putLong("nova_ready_at", novaReadyAt);
+        }
         if (vitality > 0) {
             kept.putInt("vitality", vitality);
         }
@@ -956,6 +978,7 @@ public final class AnchorBlockEntity extends BlockEntity implements MenuProvider
         if (kept != null) {
             CompoundTag tag = kept.copyTag();
             nova = tag.getInt("nova");
+            novaReadyAt = tag.getLong("nova_ready_at");
             vitality = tag.getInt("vitality");
             mixedUnlocked = tag.getBoolean("mixed_unlocked");
             mixed = tag.getBoolean("mixed");

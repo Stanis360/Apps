@@ -60,6 +60,8 @@ Monde fressen überschüssige Masse vom Planeten und wachsen bis Stufe 5. Jede S
 
 Danach liegt im Anker Beute aus 20.000 Erzblöcken (jede weitere Supernova 10.000 mehr) und mindestens 4 **Sternenreste**. Kiste oder Rohr an den Anker stellen, um alles abzuholen. Der Kern wird dauerhaft 25 % schneller, bis zu achtmal. Das bleibt auch beim Abbauen des Ankers erhalten. Die Monde bringen ab jetzt bessere Beute.
 
+Nach jeder Supernova kühlt der Kern 20 Minuten ab, erst dann zündet die nächste. Der Planet wächst in der Zeit weiter, Laser und Kapsel gehen auch. Ein eingelegter Zünder wartet, das Menü zeigt die Restzeit. Einstellbar mit `nova_rest_minutes`, 0 schaltet die Pause ab.
+
 ## Planetenschale: Strom aus dem Planeten
 
 **Schalensteuerung** neben den Anker stellen und bis zu 96 Platten einlegen. Gold ist 5-mal, Diamant 25-mal und Stern 500-mal so stark wie Kupfer. Heiße Planeten liefern bis zu 20-mal so viel wie kalte. Es zählt die Hitze, mit der die Blöcke gewachsen sind, nicht die aktuelle Reglerstellung.
