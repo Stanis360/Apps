@@ -15,7 +15,7 @@ public final class WingMath {
     public static final int FLAPS = 3;
     public static final int ROLL_TICKS = 12;
     public static final int ROLL_COOLDOWN = 25;
-    public static final int HOME_HOLD_TICKS = 30;
+    public static final int HOME_HOLD_TICKS = 24;
     public static final int HOME_COOLDOWN = 100;
     /** So weit muss man über dem Nichts fallen, bis die Flügel zugreifen. */
     public static final float CATCH_AFTER = 16;

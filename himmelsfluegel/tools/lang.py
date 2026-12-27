@@ -4,8 +4,7 @@ M = 'himmelsfluegel'
 T = {
     f'itemGroup.{M}': ('Himmelsflügel', 'Sky Wings'),
     f'item.{M}.wings': ('Wachsende Flügel', 'Growing Wings'),
-    f'key.{M}.menu': ('Menü der Flügel', 'Wings menu'),
-    f'key.{M}.home': ('Heimflug (halten)', 'Fly home (hold)'),
+    f'key.{M}.menu': ('Flügel: Menü (tippen), Heimflug (halten)', 'Wings: menu (tap), fly home (hold)'),
 
     f'tooltip.{M}.stage': ('Stufe %s: %s', 'Level %s: %s'),
     f'tooltip.{M}.flown': ('Geflogen: %s von %s km', 'Flown: %s of %s km'),

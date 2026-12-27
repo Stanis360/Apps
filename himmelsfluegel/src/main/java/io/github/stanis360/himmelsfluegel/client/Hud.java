@@ -35,7 +35,7 @@ final class Hud {
         float partial = delta.getGameTimeDeltaPartialTick(false);
         float cx = g.guiWidth() / 2f;
         float cy = g.guiHeight() / 2f;
-        boolean busy = flight.mode.usesWind() || flight.wind < 0.999f && wings.knows(Trick.BOOST);
+        boolean busy = flight.mode.usesWind() || flight.mode == Mode.HOVER || flight.wind < 0.999f && wings.knows(Trick.BOOST);
         shown = Mth.clamp(shown + (busy ? 0.12f : -0.04f) * delta.getRealtimeDeltaTicks(), 0, 1);
         if (flight.mode.usesWind()) {
             streaks(g, (float) Mth.clamp((Mth.lerp(partial, Pilot.speedBefore, Pilot.speed) - 25) / 45, 0, 1));
@@ -43,7 +43,9 @@ final class Hud {
         if (shown > 0.05f) {
             int color = flight.spent ? 0xE0603C : 0x7FD4F2;
             arc(g, cx, cy, -48, 44, flight.wind, color, shown);
-            if (flight.mode.usesWind() || flight.mode == Mode.HOVER) {
+            if (flight.mode == Mode.HOVER) {
+                g.drawString(minecraft.font, Component.translatable("gui.himmelsfluegel.trick.hover"), (int) cx + 33, (int) cy - 4, Math.max(5, (int) (255 * shown)) << 24 | 0xBFEAFF, true);
+            } else if (flight.mode.usesWind()) {
                 int alpha = Math.max(5, (int) (255 * shown)) << 24;
                 g.drawString(minecraft.font, Component.translatable("gui.himmelsfluegel.wind"), (int) cx + 33, (int) cy - 9, alpha | 0xBFEAFF, true);
                 g.drawString(minecraft.font, Component.translatable("gui.himmelsfluegel.speed", Math.round(Mth.lerp(partial, Pilot.speedBefore, Pilot.speed))), (int) cx + 33, (int) cy + 2, alpha | 0xFFFFFF, true);

@@ -174,7 +174,7 @@ public final class WingScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
-        if (HimmelsfluegelClient.MENU.matches(key, scan) || minecraft.options.keyInventory.matches(key, scan)) {
+        if (HimmelsfluegelClient.KEY.matches(key, scan) || minecraft.options.keyInventory.matches(key, scan)) {
             onClose();
             return true;
         }
@@ -238,7 +238,7 @@ public final class WingScreen extends Screen {
         player.yHeadRot = player.yHeadRotO = yaw;
         player.setXRot(0);
         player.xRotO = 0;
-        WingLayer.forced = new Pose(1, 0.1f + 0.14f * Mth.sin(time * 0.09f), 0.14f - 0.06f * Mth.cos(time * 0.09f), 0.1f);
+        WingLayer.forced = Pose.flat(1, 0.1f + 0.14f * Mth.sin(time * 0.09f), 0.14f - 0.06f * Mth.cos(time * 0.09f), 0.1f);
         float span = Shape.of(Wings.of(player).style(), Wings.of(player).stage()).span();
         float size = Math.min(46, 66 / (span / 16 + 0.12f));
         try {
@@ -351,7 +351,7 @@ public final class WingScreen extends Screen {
             case HOVER -> text("key.both", options.keyShift.getTranslatedKeyMessage(), options.keyJump.getTranslatedKeyMessage());
             case ROLL -> text("key.sides", options.keyLeft.getTranslatedKeyMessage(), options.keyRight.getTranslatedKeyMessage());
             case DIVE -> text("key.both", options.keySprint.getTranslatedKeyMessage(), options.keyShift.getTranslatedKeyMessage());
-            case HOME -> text("key.hold", HimmelsfluegelClient.HOME.getTranslatedKeyMessage());
+            case HOME -> text("key.hold", HimmelsfluegelClient.KEY.getTranslatedKeyMessage());
         };
     }
 

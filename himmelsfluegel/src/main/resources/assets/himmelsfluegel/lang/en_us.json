@@ -1,8 +1,7 @@
 {
   "itemGroup.himmelsfluegel": "Sky Wings",
   "item.himmelsfluegel.wings": "Growing Wings",
-  "key.himmelsfluegel.menu": "Wings menu",
-  "key.himmelsfluegel.home": "Fly home (hold)",
+  "key.himmelsfluegel.menu": "Wings: menu (tap), fly home (hold)",
   "tooltip.himmelsfluegel.stage": "Level %s: %s",
   "tooltip.himmelsfluegel.flown": "Flown: %s of %s km",
   "tooltip.himmelsfluegel.wear": "Right-click: put them on your back. Armour can be worn as well",

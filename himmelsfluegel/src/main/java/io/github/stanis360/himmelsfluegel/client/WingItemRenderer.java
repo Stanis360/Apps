@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 /** Die Flügel als Gegenstand, immer so groß, dass sie ins Feld passen. */
 final class WingItemRenderer extends BlockEntityWithoutLevelRenderer implements IClientItemExtensions {
-    private static final Pose SHOWN = new Pose(0.9f, 0, 0, 0.1f);
+    private static final Pose SHOWN = Pose.flat(0.9f, 0, 0, 0.1f);
 
     WingItemRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());

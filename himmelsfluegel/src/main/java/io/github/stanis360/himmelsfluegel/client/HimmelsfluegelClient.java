@@ -4,12 +4,14 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.math.Axis;
 import io.github.stanis360.himmelsfluegel.Content;
 import io.github.stanis360.himmelsfluegel.Himmelsfluegel;
+import io.github.stanis360.himmelsfluegel.logic.Trick;
 import io.github.stanis360.himmelsfluegel.wings.Flight;
 import io.github.stanis360.himmelsfluegel.wings.Wings;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
@@ -22,6 +24,7 @@ import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.RenderPlayerEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -34,18 +37,18 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @Mod(value = Himmelsfluegel.ID, dist = Dist.CLIENT)
 public final class HimmelsfluegelClient {
     private static final String CATEGORY = "itemGroup.himmelsfluegel";
-    static final KeyMapping MENU = new KeyMapping("key.himmelsfluegel.menu", InputConstants.KEY_J, CATEGORY);
-    static final KeyMapping HOME = new KeyMapping("key.himmelsfluegel.home", InputConstants.KEY_H, CATEGORY);
+    /** Tippen öffnet das Menü, Halten fliegt heim. Eine einzige Taste, weil in großen Packs kaum welche frei sind. */
+    static final KeyMapping KEY = new KeyMapping("key.himmelsfluegel.menu", InputConstants.KEY_N, CATEGORY);
+    private static final int TAP_TICKS = 7;
+    private static boolean pressed;
+    private static int held;
     private static WindSound wind;
     /** Ein Spieler, dessen Blick für das Zeichnen kurz verstellt ist, mit den echten Werten. */
     private static float[] savedLook;
 
     public HimmelsfluegelClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        modBus.addListener((RegisterKeyMappingsEvent event) -> {
-            event.register(MENU);
-            event.register(HOME);
-        });
+        modBus.addListener((RegisterKeyMappingsEvent event) -> event.register(KEY));
         modBus.addListener((RegisterClientExtensionsEvent event) -> event.registerItem(new WingItemRenderer(), Content.ITEM.get()));
         modBus.addListener((RegisterGuiLayersEvent event) -> event.registerAbove(VanillaGuiLayers.CROSSHAIR, Himmelsfluegel.id("wind"), Hud::render));
         modBus.addListener((EntityRenderersEvent.AddLayers event) -> {
@@ -63,6 +66,7 @@ public final class HimmelsfluegelClient {
         NeoForge.EVENT_BUS.addListener(HimmelsfluegelClient::tick);
         NeoForge.EVENT_BUS.addListener(HimmelsfluegelClient::beforePlayer);
         NeoForge.EVENT_BUS.addListener(HimmelsfluegelClient::afterPlayer);
+        NeoForge.EVENT_BUS.addListener(HimmelsfluegelClient::trails);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event) -> {
             Pilot.reset();
             wind = null;
@@ -87,7 +91,7 @@ public final class HimmelsfluegelClient {
         if (player == null || minecraft.level == null || minecraft.isPaused()) {
             return;
         }
-        Pilot.after(player, minecraft.screen == null && HOME.isDown());
+        Pilot.after(player, minecraft.screen == null && pressed && held > TAP_TICKS);
         for (AbstractClientPlayer other : minecraft.level.players()) {
             if (Wings.of(other).worn()) {
                 Motion.of(other).tick(other);
@@ -100,11 +104,42 @@ public final class HimmelsfluegelClient {
             wind = new WindSound(player);
             minecraft.getSoundManager().play(wind);
         }
-        while (MENU.consumeClick()) {
-            if (minecraft.screen == null && Wings.of(player).worn()) {
+        key(minecraft, Wings.of(player));
+    }
+
+    private static void key(Minecraft minecraft, Wings wings) {
+        while (KEY.consumeClick()) {
+            pressed = true;
+            held = 0;
+        }
+        if (minecraft.screen != null || !wings.worn()) {
+            pressed = false;
+        }
+        if (!pressed) {
+            return;
+        }
+        held++;
+        boolean canFlyHome = wings.uses(Trick.HOME);
+        if (!canFlyHome || !KEY.isDown()) {
+            pressed = false;
+            if (!canFlyHome || held <= TAP_TICKS + 1) {
                 minecraft.setScreen(new WingScreen());
             }
         }
+    }
+
+    private static void trails(RenderLevelStageEvent event) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || minecraft.level == null) {
+            return;
+        }
+        var buffers = minecraft.renderBuffers().bufferSource();
+        for (AbstractClientPlayer player : minecraft.level.players()) {
+            if (Wings.of(player).worn()) {
+                Motion.of(player).ribbons(player, event.getPoseStack(), buffers.getBuffer(RenderType.debugQuads()), event.getCamera().getPosition(), event.getPartialTick().getGameTimeDeltaPartialTick(false));
+            }
+        }
+        buffers.endBatch(RenderType.debugQuads());
     }
 
     /** Legt den ganzen Körper in die Flugrichtung. Der Kopf schaut dabei weiter nach vorn. */

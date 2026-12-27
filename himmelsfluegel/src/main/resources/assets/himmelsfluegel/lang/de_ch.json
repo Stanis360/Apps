@@ -1,8 +1,7 @@
 {
   "itemGroup.himmelsfluegel": "Himmelsflügel",
   "item.himmelsfluegel.wings": "Wachsende Flügel",
-  "key.himmelsfluegel.menu": "Menü der Flügel",
-  "key.himmelsfluegel.home": "Heimflug (halten)",
+  "key.himmelsfluegel.menu": "Flügel: Menü (tippen), Heimflug (halten)",
   "tooltip.himmelsfluegel.stage": "Stufe %s: %s",
   "tooltip.himmelsfluegel.flown": "Geflogen: %s von %s km",
   "tooltip.himmelsfluegel.wear": "Rechtsklick: auf den Rücken setzen. Rüstung geht zusammen damit",

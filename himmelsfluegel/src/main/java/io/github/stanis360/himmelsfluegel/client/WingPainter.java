@@ -1,5 +1,6 @@
 package io.github.stanis360.himmelsfluegel.client;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import io.github.stanis360.himmelsfluegel.Himmelsfluegel;
@@ -24,6 +25,8 @@ final class WingPainter {
     private static final RenderType[] SKIN = new RenderType[WingMath.STAGES];
     private static final RenderType[] VEINS = new RenderType[WingMath.STAGES];
     private static final int CELLS = 8;
+    /** Angelegte Flügel hängen sonst zu tief am Rücken. */
+    private static final float RAISE = 0.75f;
 
     static {
         for (int i = 0; i < WingMath.STAGES; i++) {
@@ -35,11 +38,16 @@ final class WingPainter {
     private final PoseStack stack;
     private final MultiBufferSource buffers;
     private final int light;
+    /** Menüs zeichnet Minecraft weit weg von der Kamera, daran erkennt man sie. */
+    private final boolean menu = RenderSystem.getModelViewMatrix().m32() < -1000;
     private float open;
     private float curl;
     private float lift;
     private float sinSweep;
     private float cosSweep;
+    private float sinTurn;
+    private float cosTurn;
+    private float size;
     private float pulse;
 
     private WingPainter(PoseStack stack, MultiBufferSource buffers, int light) {
@@ -61,16 +69,18 @@ final class WingPainter {
             if (shape.membrane() != null) {
                 painter.membrane(buffers.getBuffer(SKIN[stage - 1]), shape.membrane(), light, 255);
             }
-            painter.bars(shape.bars(), false, look == Look.STAR ? time : -1);
+            painter.bars(shape.bars(), SOLID, false, look == Look.STAR ? time : -1);
+            painter.bars(shape.bars(), SOLID, true, look == Look.STAR ? time : -1);
             if (shape.membrane() != null) {
                 painter.membrane(buffers.getBuffer(VEINS[stage - 1]), shape.membrane(), LightTexture.FULL_BRIGHT, (int) (255 * Math.min(1, painter.pulse)));
             }
-            painter.bars(shape.bars(), true, look == Look.STAR ? time : -1);
+            painter.bars(shape.bars(), GLOW, true, look == Look.STAR ? time : -1);
             stack.popPose();
         }
-        painter.set(new Pose(1, 0, 0, 0));
-        painter.bars(shape.middle(), false, -1);
-        painter.bars(shape.middle(), true, -1);
+        painter.set(new Pose(1, 0, 0, 0, 0, (1 + pose.size()) / 2));
+        painter.bars(shape.middle(), SOLID, false, -1);
+        painter.bars(shape.middle(), SOLID, true, -1);
+        painter.bars(shape.middle(), GLOW, true, -1);
         if (look == Look.LIVING) {
             painter.eye(stage > 1 ? 5.4f : 4, time);
         }
@@ -82,11 +92,15 @@ final class WingPainter {
         lift = Mth.sin(pose.lift());
         sinSweep = Mth.sin(pose.sweep());
         cosSweep = Mth.cos(pose.sweep());
+        sinTurn = Mth.sin(pose.turn());
+        cosTurn = Mth.cos(pose.turn());
+        size = pose.size();
     }
 
     /** Biegt einen Punkt der Flügelebene in den Raum. */
     private Vector3f bend(float x, float y, float z) {
-        float along = x * P * open;
+        float along = (x * cosTurn + y * sinTurn) * P * open;
+        float up = (y * cosTurn - x * sinTurn) * P + along * lift + sinTurn * RAISE;
         float out = along;
         float back = 0;
         if (Math.abs(curl) > 0.001f) {
@@ -94,22 +108,21 @@ final class WingPainter {
             back = -(1 - Mth.cos(curl * along)) / curl;
         }
         back += z * P;
-        return new Vector3f(out * cosSweep - back * sinSweep, y * P + along * lift, out * sinSweep + back * cosSweep);
+        return new Vector3f(out * cosSweep - back * sinSweep, up, out * sinSweep + back * cosSweep).mul(size);
     }
 
-    private void bars(List<Shape.Bar> bars, boolean glow, float shimmer) {
+    /** Leuchtendes kommt zweimal: einmal fest, damit Wolken und Wasser dahinter bleiben, einmal so, dass Shader es leuchten lassen. */
+    private void bars(List<Shape.Bar> bars, RenderType type, boolean glow, float shimmer) {
         VertexConsumer out = null;
-        int number = 0;
         for (Shape.Bar bar : bars) {
-            number++;
             if (bar.glow() != glow) {
                 continue;
             }
             if (out == null) {
-                out = buffers.getBuffer(glow ? GLOW : SOLID);
+                out = buffers.getBuffer(type);
             }
-            float float0 = shimmer < 0 ? 0 : 0.35f * Mth.sin(shimmer * 0.09f + bar.x0() * 0.25f + bar.y0() * 0.4f);
-            box(out, bar, float0, glow ? LightTexture.FULL_BRIGHT : light);
+            float shift = shimmer < 0 ? 0 : 0.35f * Mth.sin(shimmer * 0.09f + bar.x0() * 0.25f + bar.y0() * 0.4f);
+            box(out, bar, shift, glow ? LightTexture.FULL_BRIGHT : light);
         }
     }
 
@@ -126,8 +139,8 @@ final class WingPainter {
         Vector3f normal = normal(cx, cy);
         Vector3f side = new Vector3f(along).cross(normal).normalize();
         normal.set(side).cross(along).normalize();
-        Vector3f w = new Vector3f(side).mul(bar.width() * P / 2);
-        Vector3f d = new Vector3f(normal).mul(bar.depth() * P / 2);
+        Vector3f w = new Vector3f(side).mul(bar.width() * P * size / 2);
+        Vector3f d = new Vector3f(normal).mul(bar.depth() * P * size / 2);
         int color = bar.color();
         if (bar.glow()) {
             color = Shape.mix(0, color, pulse);
@@ -162,7 +175,13 @@ final class WingPainter {
 
     private void vertex(VertexConsumer out, Vector3f p, Vector3f n, int color, int light, float u, float v) {
         PoseStack.Pose pose = stack.last();
-        out.addVertex(pose, p.x, p.y, p.z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose, n.x, n.y, n.z);
+        out.addVertex(pose, p.x, p.y, p.z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light);
+        if (light == LightTexture.FULL_BRIGHT) {
+            // So bekommt Leuchtendes auf allen Seiten die volle Farbe: In der Welt kommt das Licht von oben, in Menüs steht es kopf.
+            out.setNormal(0, menu ? -1 : 1, 0);
+        } else {
+            out.setNormal(pose, n.x, n.y, n.z);
+        }
     }
 
     private void membrane(VertexConsumer out, float[] size, int light, int brightness) {
@@ -188,6 +207,14 @@ final class WingPainter {
                 vertex(out, d, n, color, light, u0, 0);
             }
         }
+    }
+
+    /** Wo die Flügelspitze ist, x nach außen und z vom Rücken weg. */
+    static Vector3f tip(Look look, int stage, Pose pose) {
+        WingPainter painter = new WingPainter(new PoseStack(), type -> null, 0);
+        painter.set(pose);
+        float span = Shape.of(look, stage).span();
+        return painter.bend(span * 0.94f, span * 0.28f, 0);
     }
 
     /** Das Auge am Rücken blinzelt ab und zu. */
