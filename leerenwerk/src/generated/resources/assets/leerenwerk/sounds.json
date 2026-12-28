@@ -1,0 +1,181 @@
+{
+ "schleife.mahlen": {
+  "subtitle": "leerenwerk.untertitel.mahlen",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/mahlen",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.walzen": {
+  "subtitle": "leerenwerk.untertitel.walzen",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/walzen",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.lichtbogen": {
+  "subtitle": "leerenwerk.untertitel.lichtbogen",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/lichtbogen",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.glut": {
+  "subtitle": "leerenwerk.untertitel.glut",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/glut",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.blubbern": {
+  "subtitle": "leerenwerk.untertitel.blubbern",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/blubbern",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.kaelte": {
+  "subtitle": "leerenwerk.untertitel.kaelte",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/kaelte",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.surren": {
+  "subtitle": "leerenwerk.untertitel.surren",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/surren",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.singen": {
+  "subtitle": "leerenwerk.untertitel.singen",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/singen",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.gluckern": {
+  "subtitle": "leerenwerk.untertitel.gluckern",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/gluckern",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.bohren": {
+  "subtitle": "leerenwerk.untertitel.bohren",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/bohren",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.schwungrad": {
+  "subtitle": "leerenwerk.untertitel.schwungrad",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/schwungrad",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.turbine": {
+  "subtitle": "leerenwerk.untertitel.turbine",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/turbine",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.plasma": {
+  "subtitle": "leerenwerk.untertitel.plasma",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/plasma",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.welt": {
+  "subtitle": "leerenwerk.untertitel.welt",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/welt",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.erdwaerme": {
+  "subtitle": "leerenwerk.untertitel.erdwaerme",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/erdwaerme",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "schleife.leere": {
+  "subtitle": "leerenwerk.untertitel.leere",
+  "sounds": [
+   {
+    "name": "leerenwerk:schleife/leere",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "fertig": {
+  "subtitle": "leerenwerk.untertitel.fertig",
+  "sounds": [
+   {
+    "name": "leerenwerk:fertig",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "ausbau": {
+  "subtitle": "leerenwerk.untertitel.ausbau",
+  "sounds": [
+   {
+    "name": "leerenwerk:ausbau",
+    "attenuation_distance": 14
+   }
+  ]
+ },
+ "blitz": {
+  "subtitle": "leerenwerk.untertitel.blitz",
+  "sounds": [
+   {
+    "name": "leerenwerk:blitz_1",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "leerenwerk:blitz_2",
+    "attenuation_distance": 14
+   },
+   {
+    "name": "leerenwerk:blitz_3",
+    "attenuation_distance": 14
+   }
+  ]
+ }
+}

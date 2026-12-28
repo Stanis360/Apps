@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PMP",
+  "GRG",
+  "PKP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/bronze"
+  },
+  "M": {
+   "item": "leerenwerk:motor"
+  },
+  "G": {
+   "item": "leerenwerk:bohrgestaenge"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "K": {
+   "item": "minecraft:cauldron"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:erdwaerme",
+  "count": 1
+ }
+}

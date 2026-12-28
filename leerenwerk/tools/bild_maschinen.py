@@ -991,6 +991,65 @@ def weltmaschine(b):
     b.f("*violett", "oben", 2, 2, 14, 14, 16).f("weltplatte", "oben", 3, 3, 13, 13, 16.02).f("messing", "oben", 5, 5, 11, 11, 16.04).f("*magenta", "oben", 6, 6, 10, 10, 16.06)
 
 
+@anlage
+def erdwaerme(b):
+    """Bohrlochkopf: Schacht nach unten, darüber der Dampfkessel, hinten zwei Schlote, oben das Dampfrad des Renderers"""
+    for q in ((0, 0, 0, 16, 4, 4), (0, 0, 12, 16, 4, 16), (0, 0, 4, 4, 4, 12), (12, 0, 4, 16, 4, 12)):
+        b.k("huelle", *q)
+    b.k("trim", 0, 0, 0, 16, 1, 16, nur=["vorn", "hinten", "links", "rechts"])
+    b.f("innen", "rechts", 4, 0, 12, 4, 4).f("innen", "links", 4, 0, 12, 4, 12).f("innen", "vorn", 4, 0, 12, 4, 4).f("innen", "hinten", 4, 0, 12, 4, 12)
+    # Kessel mit Isolierung und glühendem Boden
+    b.z("dunkel", 8, 4.4, 8.6, 5.8, .8).z("*glut", 8, 5, 8.6, 5.4, .5)
+    b.z("glatt", 8, 8.2, 8.6, 5.6, 6).z("trim", 8, 6, 8.6, 6, .8).z("trim", 8, 10.6, 8.6, 6, .8)
+    b.z("kupfer", 8, 11.6, 8.6, 4.6, 1.2).z("trim", 8, 12.4, 8.6, 2.2, .8)
+    # Lager für das Dampfrad
+    for x in (1.2, 12.8):
+        b.k("huelle", x, 4, 7, x + 2, 13.4, 10.2).k("akzent", x, 13.4, 7, x + 2, 13.9, 10.2)
+        b.f("*orange", "vorn", x + .6, 5, x + 1.4, 12.6, 10.2)
+    # Schlote
+    for x in (3.5, 12.5):
+        b.z("stahl_v", x, 10.6, 3, 1.5, 13.4).z("trim", x, 7, 3, 1.9, .8).z("trim", x, 13, 3, 1.9, .8).z("trim", x, 17.4, 3, 2, 1.2).z("*weiss", x, 17.6, 3, 1.3, 1.1)
+    # Wasser rein, Dampf raus
+    rohr(b, (1.6, 4, 13.6), (1.6, 7.6, 13.6), 1.4, "blau")
+    rohr(b, (1.6, 7.6, 13.6), (4, 7.6, 13.6), 1.4, "blau")
+    rohr(b, (14.4, 4, 13.6), (14.4, 9, 13.6), 1.4, "kupfer")
+    rohr(b, (12, 9, 13.6), (14.4, 9, 13.6), 1.4, "kupfer")
+    # Wärmeanzeige vorn am Kessel
+    b.k("dunkel", 6.4, 4.6, 14, 9.6, 11.2, 14.7).f("*schirm_balken", "vorn", 7, 5.2, 9, 10.6, 14.7, uv=[2, 0, 9, 16])
+    b.f("*licht", "links", 5, 2, 11, 2.8, 0).f("*licht", "rechts", 5, 2, 11, 2.8, 16).f("*licht", "hinten", 5, 2, 11, 2.8, 0)
+    b.f("akzent", "vorn", 0, 3, 5, 4, 16).f("akzent", "vorn", 11, 3, 16, 4, 16)
+    tafel(b, 6, .5, 16, 4, 3)
+
+
+@anlage
+def leerenkraftwerk(b):
+    """Offenes Becken in die Leere. Wirbel und Ring zeichnet der Renderer."""
+    sockel(b)
+    b.k("huelle", 0, 1, 0, 16, 3, 16)
+    for q in ((0, 3, 0, 16, 9, 1.6), (0, 3, 14.4, 16, 9, 16), (0, 3, 1.6, 1.6, 9, 14.4), (14.4, 3, 1.6, 16, 9, 14.4)):
+        b.k("huelle", *q)
+    b.f("leere", "oben", 1.6, 1.6, 14.4, 14.4, 3.02)
+    b.f("leere", "vorn", 1.6, 3, 14.4, 9, 1.62).f("leere", "hinten", 1.6, 3, 14.4, 9, 14.38).f("leere", "rechts", 1.6, 3, 14.4, 9, 1.62).f("leere", "links", 1.6, 3, 14.4, 9, 14.38)
+    b.f("*violett", "oben", 6, 6, 10, 10, 3.06)
+    # Rand mit Leuchtfuge
+    for q in ((0, 9, 0, 16, 10, 2), (0, 9, 14, 16, 10, 16), (0, 9, 2, 2, 10, 14), (14, 9, 2, 16, 10, 14)):
+        b.k("trim", *q)
+    for s in ("vorn", "hinten", "links", "rechts"):
+        t = 16 if s in ("vorn", "rechts") else 0
+        b.f("*violett", s, 1, 7.6, 15, 8.2, t)
+    # Vier Magnetarme halten den Ring über dem Becken
+    for x in (0, 13):
+        for z in (0, 13):
+            b.k("huelle", x, 10, z, x + 3, 14.6, z + 3).k("akzent", x, 14.6, z, x + 3, 15.2, z + 3)
+            b.k("wicklung_blau", x - .01 if x else 0, 11.4, z, x + 3, 13, z + 3)
+            b.f("*licht", "vorn", x + 1, 10.3, x + 2, 11.2, z + 3)
+    # Schauglas vorn
+    b.k("dunkel", 4, 3.6, 16, 12, 7, 16.4).f("*violett", "vorn", 4.6, 4.2, 11.4, 6.4, 16.4).f("glas", "vorn", 4.6, 4.2, 11.4, 6.4, 16.5)
+    b.f("warn", "vorn", 0, 9, 16, 10, 16).f("warn", "hinten", 0, 9, 16, 10, 0).f("warn", "links", 0, 9, 16, 10, 0).f("warn", "rechts", 0, 9, 16, 10, 16)
+    tafel(b, 11, 1, 16, 4, 2.2)
+    lichtband(b, 1.4)
+
+
 # ================================================================ Teile für die Renderer, Mitte bei 8,8,8
 @teil
 def schwungrad_rad(b):
@@ -1097,6 +1156,47 @@ def weltkern(b):
     b.ring("messing", *m, 8, .7, .8, "z")
 
 
+@teil
+def sonde_rohr(b):
+    """Zwei Leitungen, blau hinunter und rot herauf, geht nahtlos ins nächste Stück über"""
+    b.k("stahl_v", 7, 0, 7, 9, 16, 9)
+    b.k("!licht", 5.4, 0, 7.3, 6.8, 16, 8.7, ohne=["oben", "unten"]).k("!orange", 9.2, 0, 7.3, 10.6, 16, 8.7, ohne=["oben", "unten"])
+    for y in (2, 10):
+        b.k("trim", 5, y, 6.4, 11, y + 1.6, 9.6)
+
+
+@teil
+def sonde_kopf(b):
+    """Wärmetauscher am Ende der Sonde, Spitze nach unten"""
+    b.z("trim", 8, 15, 8, 3.6, 2)
+    for y, r in ((13, 4.6), (10.6, 4.6), (8.2, 4.6), (5.8, 4.2)):
+        b.z("kupfer", 8, y, 8, r, 1)
+    b.z("!glut_an", 8, 9.4, 8, 3.4, 9).z("trim", 8, 4, 8, 3.4, 1.6).z("dunkel", 8, 2.4, 8, 1.8, 2)
+
+
+@teil
+def dampfrad(b):
+    """Liegendes Schaufelrad, dreht um y"""
+    b.z("trim", 8, 8, 8, 2, 2.6).z("!licht", 8, 9.2, 8, 1.2, .6)
+    b.ring("trim", 8, 8, 8, 4.6, .6, 1.8, "y")
+    for w in (0, 22.5, 45, -22.5):
+        d = ("y", w, (8, 8, 8)) if w else None
+        o = .03 * abs(w) / 22.5 + (.05 if w < 0 else 0)
+        b.k("stahl", 3.6, 7.3 + o, 7.6, 12.4, 8.7 + o, 8.4, dreh=d).k("stahl", 7.6, 7.3 + o, 3.6, 8.4, 8.7 + o, 12.4, dreh=d)
+
+
+@teil
+def leeren_wirbel(b):
+    """Eine Scheibe, der Renderer legt mehrere davon zu einem Trichter übereinander"""
+    b.f("!wirbel", "oben", 0, 0, 16, 16, 8, uv=G)
+
+
+@teil
+def leeren_ring(b):
+    b.ring("glatt", 8, 8, 8, 6.4, 1.2, 1.8, "y", lambda i: "wicklung_blau" if i % 4 == 0 else None)
+    b.ring("!violett", 8, 8, 8, 5.7, .3, .8, "y")
+
+
 # Wie die Teile im Inventarbild sitzen: Teil, Versatz x y z, Maßstab, Drehung
 MIT_TEIL = {
     "schwungrad": [("schwungrad_rad", 0, 13.6, 0, .44, None)],
@@ -1106,6 +1206,8 @@ MIT_TEIL = {
     "heliostat": [("heliostat_spiegel", 0, 2, 0, 1, ("x", 45))],
     "gasturbine": [("turbine_rotor", 0, 0, 0, 1, None)],
     "plasmakraftwerk": [("plasma_ring", 0, 0, 0, 1, None)],
+    "erdwaerme": [("dampfrad", 0, 6.4, .6, 1, None), ("sonde_kopf", 0, -12, 0, .8, None)],
+    "leerenkraftwerk": [("leeren_wirbel", 0, 0, 0, .8, None), ("leeren_ring", 0, 4.4, 0, 1, None)],
 }
 
 

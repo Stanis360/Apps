@@ -46,6 +46,8 @@ final class AnlagenClient {
         anmelden(e, "plasmakraftwerk", new AnlagenRenderer.Rotor(true));
         anmelden(e, "tank", new AnlagenRenderer.Fuellung());
         anmelden(e, "weltmaschine", new AnlagenRenderer.Welt());
+        anmelden(e, "erdwaerme", new KraftwerkRenderer.Erdwaerme());
+        anmelden(e, "leerenkraftwerk", new KraftwerkRenderer.Leere());
     }
 
     @SuppressWarnings("unchecked")

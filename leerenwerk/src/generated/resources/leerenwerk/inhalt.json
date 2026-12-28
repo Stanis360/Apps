@@ -1044,6 +1044,12 @@
    "farbe": 8011007,
    "gas": false,
    "brennwert": 0
+  },
+  {
+   "id": "dampf",
+   "farbe": 14478322,
+   "gas": true,
+   "brennwert": 8
   }
  ],
  "maschinen": [

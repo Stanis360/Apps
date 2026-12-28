@@ -11,6 +11,8 @@ import net.minecraft.world.entity.player.Inventory;
 public final class AnlagenMenu extends GrossMenu {
     public static final int ARBEIT = 0;
     public static final int SEITEN = 1;
+    /** Nur beim Leerenkraftwerk */
+    public static final int FILTER = 2;
 
     /** Nur im Client: welcher Reiter offen ist. */
     public int reiter;

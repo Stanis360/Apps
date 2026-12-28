@@ -50,7 +50,10 @@ import org.jetbrains.annotations.Nullable;
 /** Gemeinsames aller Anlagen: Fächer, Tanks, Strom, Seiten, ME-Netz und das Bild für den Client. */
 public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IInWorldGridNodeHost, AusbauItem.Ausbaubar {
     /** Wie viele Fächer und Tanks die Anlage hat und wohin ihr Strom fließt. */
-    protected record Mass(int rein, int raus, int module, int tankRein, int tankRaus, boolean nimmtStrom, boolean gibtStrom) {}
+    protected record Mass(int rein, int raus, int module, int tankRein, int tankRaus, boolean nimmtStrom, boolean gibtStrom) {
+        /** Anlagen in anderen Paketen brauchen ihn auch. */
+        public Mass {}
+    }
 
     protected final Mass mass;
     public final Lager rein;

@@ -77,6 +77,11 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
     private int wartezeit;
     private int aus;
     private boolean unterwegs;
+    /** Was gerade zermahlen wird, nur damit der Staub im Client die richtige Farbe hat. */
+    @Nullable
+    private net.minecraft.world.item.Item stoff;
+    private long stoffZeit;
+    private long letzterTon;
 
     public MaschinenBE(BlockPos pos, BlockState state) {
         super(Register.MASCHINENBE.get(), pos, state);
@@ -252,6 +257,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         fortschritt = 0;
         dauer = r.value().ticks();
         lage = Lage.LAEUFT;
+        stoffZeigen(r.value());
         setChanged();
     }
 
@@ -329,8 +335,60 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
             liefern();
             if (!unterwegs) {
                 starten();
+                fertigton();
             }
         }
+    }
+
+    /** Nur wenn wirklich nichts mehr zu tun ist, und höchstens alle zehn Sekunden. */
+    private void fertigton() {
+        if (laeuft == null && !beschaeftigt() && level.getGameTime() - letzterTon > 200) {
+            letzterTon = level.getGameTime();
+            level.playSound(null, worldPosition, io.github.stanis360.leerenwerk.leben.Leben.FERTIG.get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1);
+        }
+    }
+
+    /** Schickt den Stoff nur beim Zerlegen und höchstens alle zwei Sekunden an die Clients. */
+    private void stoffZeigen(Rezept r) {
+        if (!art.familie().equals("zerlegen") || r.eingaben().isEmpty() || level.getGameTime() - stoffZeit < 40) {
+            return;
+        }
+        ItemStack[] s = r.eingaben().getFirst().zutat().getItems();
+        if (s.length > 0 && s[0].getItem() != stoff) {
+            stoff = s[0].getItem();
+            stoffZeit = level.getGameTime();
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+        }
+    }
+
+    @Nullable
+    public net.minecraft.world.item.Item gezeigterStoff() {
+        return stoff;
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider p) {
+        CompoundTag t = new CompoundTag();
+        if (stoff != null) {
+            t.putString("stoff", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stoff).toString());
+        }
+        return t;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag t, HolderLookup.Provider p) {
+        ResourceLocation id = t.contains("stoff") ? ResourceLocation.tryParse(t.getString("stoff")) : null;
+        stoff = id == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection c, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket paket, HolderLookup.Provider p) {
+        handleUpdateTag(paket.getTag(), p);
     }
 
     private void fertigstellen(Rezept r) {

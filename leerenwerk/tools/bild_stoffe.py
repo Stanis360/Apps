@@ -688,3 +688,19 @@ def fluss(t):
 B["fluid_still"] = film(still, 16, 3)
 B["fluid_gas"] = film(gas, 16, 4)
 B["fluid_fluss"] = film(fluss, 16, 2, False)
+
+
+def wirbel(t):
+    """Drei Arme, die sich nach innen drehen, dazwischen ist frei"""
+    p = leer()
+    dx, dy = X - 7.5, Y - 7.5
+    r, w = np.hypot(dx, dy), np.arctan2(dy, dx)
+    arm = np.cos(3 * w + r * .85 - 2 * np.pi * t)
+    setze(p, (arm > .25) & (r < 7.9), 0x5A35C8)
+    setze(p, (arm > .62) & (r < 7.6), 0xA97BFF)
+    setze(p, (arm > .88) & (r < 7), 0xDCC8FF)
+    setze(p, r < 1.6, 0xF6EFFF)
+    return p
+
+
+T["wirbel"] = wirbel(0)

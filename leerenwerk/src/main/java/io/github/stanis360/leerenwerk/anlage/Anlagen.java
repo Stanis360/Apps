@@ -3,6 +3,8 @@ package io.github.stanis360.leerenwerk.anlage;
 import appeng.api.AECapabilities;
 import io.github.stanis360.leerenwerk.Register;
 import io.github.stanis360.leerenwerk.item.StufenBlockItem;
+import io.github.stanis360.leerenwerk.kraftwerk.ErdwaermeBE;
+import io.github.stanis360.leerenwerk.kraftwerk.LeerenkraftwerkBE;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -52,6 +54,8 @@ public final class Anlagen {
         anlage("akku", AkkuBE::new);
         anlage("tank", TankBE::new);
         anlage("weltmaschine", WeltmaschineBE::new);
+        anlage("erdwaerme", ErdwaermeBE::new);
+        anlage("leerenkraftwerk", LeerenkraftwerkBE::new);
     }
 
     private static void anlage(String id, BiFunction<BlockPos, BlockState, AnlagenBE> neu) {

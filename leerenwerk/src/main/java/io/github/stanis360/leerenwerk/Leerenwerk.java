@@ -1,6 +1,7 @@
 package io.github.stanis360.leerenwerk;
 
 import com.mojang.logging.LogUtils;
+import io.github.stanis360.leerenwerk.leben.Leben;
 import io.github.stanis360.leerenwerk.net.Netz;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -14,6 +15,7 @@ public final class Leerenwerk {
 
     public Leerenwerk(IEventBus bus) {
         Register.anmelden(bus);
+        Leben.anmelden(bus);
         bus.addListener(Netz::anmelden);
         bus.addListener(Faehigkeiten::anmelden);
     }

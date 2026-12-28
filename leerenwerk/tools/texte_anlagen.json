@@ -5,7 +5,7 @@
 "block.leerenwerk.schwungrad.info": ["Dein erstes Kraftwerk. Schleiche und klicke mit leerer Hand, um es anzustoßen. Kohle hält es am Laufen.", "Your first power plant. Sneak and click with an empty hand to push it. Coal keeps it running."],
 "block.leerenwerk.spiegelturm.info": ["Macht aus Sonnenlicht Strom. Stelle Heliostaten im Umkreis von 12 Blöcken auf.", "Turns sunlight into power. Place heliostats within 12 blocks."],
 "block.leerenwerk.heliostat.info": ["Lenkt Sonnenlicht auf den nächsten Spiegelturm. Er braucht freien Himmel. Er wird nicht ausgebaut.", "Reflects sunlight onto a nearby solar tower. It needs open sky. It has no upgrades."],
-"block.leerenwerk.gasturbine.info": ["Verbrennt Wasserstoff, Methan, Ethylen oder Bioöl zu Strom.", "Burns hydrogen, methane, ethylene or bio oil for power."],
+"block.leerenwerk.gasturbine.info": ["Verbrennt Wasserstoff, Methan, Ethylen oder Bioöl zu Strom. Auch Dampf treibt sie an.", "Burns hydrogen, methane, ethylene or bio oil for power. Steam drives it too."],
 "block.leerenwerk.plasmakraftwerk.info": ["Macht aus Plasma sehr viel Strom. Plasma kommt aus dem Teilchenring.", "Turns plasma into a huge amount of power. Plasma comes from the particle ring."],
 "block.leerenwerk.akku.info": ["Speichert Strom. Die Vorderseite gibt ihn ab, die anderen Seiten nehmen ihn an.", "Stores power. The front gives it out, the other sides take it in."],
 "block.leerenwerk.tank.info": ["Speichert eine Flüssigkeit. Klicke mit einem Eimer, um sie einzufüllen oder zu entnehmen.", "Stores one fluid. Click with a bucket to fill or empty it."],

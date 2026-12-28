@@ -14,6 +14,8 @@ EN = {m[2]: m[3] for m in I.METALLE} | {l[2]: l[3] for l in I.LEGIERUNGEN}
 
 
 def voll(ident):
+    if ident.startswith("#"):
+        return ident
     return ident if ":" in ident else "leerenwerk:" + ident
 
 
@@ -135,6 +137,8 @@ def tags():
     dazu("c:dusts/quartz", "quarzstaub")
     dazu("c:dusts/obsidian", "obsidianstaub")
     dazu("c:plastic", "kunststoffplatte")
+    for x in I.LEEREN_BILLIG:
+        dazu("leerenwerk:leeren_billig", x)
     for b in alle_bloecke():
         dazu("minecraft:mineable/pickaxe", b[0], "block")
     for (art, tag), werte in t.items():
