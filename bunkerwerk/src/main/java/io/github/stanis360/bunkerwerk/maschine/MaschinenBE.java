@@ -152,6 +152,12 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         return level == null || (g != null ? g.value().ein().stream().anyMatch(z -> z.zutat().test(s)) : Rezepte.braucht(level, art().id(), s));
     }
 
+    /** Ist diese Zutat hier richtig, oder geht es nur auch? Leitungen beliefern zuerst die Maschinen, für die sie der vorgesehene Weg ist. */
+    public boolean bevorzugt(ItemStack s) {
+        RecipeHolder<Rezept> g = Rezepte.finde(level, gewaehlt);
+        return (g != null ? List.of(g) : Rezepte.von(level, art().id())).stream().anyMatch(h -> (g != null || h.value().netz()) && h.value().ein().stream().anyMatch(z -> z.zutat().test(s)));
+    }
+
     private boolean darfHinein(int i, FluidStack f) {
         RecipeHolder<Rezept> g = level == null ? null : Rezepte.finde(level, gewaehlt);
         return level == null || (g != null ? g.value().fluidEin().stream().anyMatch(m -> m.fluid() == f.getFluid()) : Rezepte.braucht(level, art().id(), f));
@@ -466,7 +472,43 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
             Component was = h.value().aus().isEmpty() ? h.value().fluidAus().getFirst().stapel(1).getHoverName() : h.value().aus().getFirst().item().getDescription();
             return laeuftAnzahl > 1 ? Component.literal(laeuftAnzahl + "× ").append(was) : was;
         }
-        return zustand.text();
+        return zustand == Zustand.FEHLT ? fehlend() : zustand.text();
+    }
+
+    /** Nennt die erste Zutat, die dem gewählten Rezept fehlt, sonst dem, für das am meisten daliegt. */
+    private Component fehlend() {
+        RecipeHolder<Rezept> g = Rezepte.finde(level, gewaehlt);
+        Component bester = zustand.text();
+        int meiste = 0;
+        for (RecipeHolder<Rezept> h : g != null ? List.of(g) : Rezepte.von(level, art().id())) {
+            int da = 0;
+            Component erste = null;
+            for (Rezept.Zutat z : h.value().ein()) {
+                int n = 0;
+                for (int i = 0; i < EIN; i++) {
+                    n += z.zutat().test(ein.getStackInSlot(i)) ? ein.getStackInSlot(i).getCount() : 0;
+                }
+                da += n > 0 ? 1 : 0;
+                if (n < z.anzahl() && erste == null) {
+                    erste = Component.literal(z.anzahl() - n + "× ").append(Angebot.vertreter(z.zutat()).getHoverName());
+                }
+            }
+            for (Rezept.Menge m : h.value().fluidEin()) {
+                int n = 0;
+                for (int i = 0; i < 2; i++) {
+                    n += tanks.getFluidInTank(i).getFluid() == m.fluid() ? tanks.getFluidInTank(i).getAmount() : 0;
+                }
+                da += n > 0 ? 1 : 0;
+                if (n < m.menge() && erste == null) {
+                    erste = Component.literal(m.menge() - n + " mB ").append(m.stapel(1).getHoverName());
+                }
+            }
+            if (erste != null && (da > meiste || g != null)) {
+                meiste = da;
+                bester = Component.translatable("text.bunkerwerk.fehlt", erste);
+            }
+        }
+        return bester;
     }
 
     @Override
