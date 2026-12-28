@@ -188,21 +188,7 @@
 			tasks: [
 				{
 					id: "59D96B72351880AE"
-					type: "item"
-					item: {
-						id: "minecraft:raw_iron"
-						count: 1
-					}
-					count: 8L
-				}
-				{
-					id: "727862364F0B9488"
-					type: "item"
-					item: {
-						id: "minecraft:coal"
-						count: 1
-					}
-					count: 8L
+					type: "checkmark"
 				}
 			]
 			rewards: [
@@ -265,12 +251,7 @@
 			tasks: [
 				{
 					id: "03FDB486BFAF87DF"
-					type: "item"
-					item: {
-						id: "bunkerwerk:bruch_eisen"
-						count: 1
-					}
-					count: 16L
+					type: "checkmark"
 				}
 			]
 			rewards: [

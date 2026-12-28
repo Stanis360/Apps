@@ -52,6 +52,8 @@ public final class WerksMenu extends AbstractContainerMenu {
     /** Letzter Stand vom Server, auf dem Client immer da. */
     public CompoundTag daten = new CompoundTag();
     private int geraetefaecher;
+    /** Um so viel ist das Fenster höher als sonst. Geräte mit drei Reihen Fächern brauchen darüber noch Platz für ihre Anzeigen. */
+    public final int mehr;
 
     public WerksMenu(int id, Inventory inv, RegistryFriendlyByteBuf b) {
         this(id, inv, geraet(inv.player.level(), b.readBlockPos(), Block.stateById(b.readVarInt())), b.readBoolean());
@@ -77,6 +79,7 @@ public final class WerksMenu extends AbstractContainerMenu {
         this.pos = be == null ? BlockPos.ZERO : be.getBlockPos();
         this.fern = fern;
         this.spieler = inv.player;
+        this.mehr = be instanceof Faecher f && f.faecher().getSlots() > 18 ? 42 : 0;
         if (be instanceof MaschinenBE m) {
             for (int i = 0; i < MaschinenBE.EIN; i++) {
                 addSlot(new Fach(m.ein, i, 26 + i % 3 * 18, 34 + i / 3 * 18));
@@ -86,15 +89,15 @@ public final class WerksMenu extends AbstractContainerMenu {
             }
         } else if (be instanceof Faecher f) {
             for (int i = 0; i < f.faecher().getSlots(); i++) {
-                addSlot(new Fach(f.faecher(), i, f.fachX(i), f.fachY(i)));
+                addSlot(new Fach(f.faecher(), i, f.fachX(i), f.fachY(i) + mehr));
             }
         }
         geraetefaecher = slots.size();
         for (int i = 0; i < 27; i++) {
-            addSlot(new Slot(inv, i + 9, INVENTAR_X + i % 9 * 18, INVENTAR_Y + i / 9 * 18));
+            addSlot(new Slot(inv, i + 9, INVENTAR_X + i % 9 * 18, INVENTAR_Y + mehr + i / 9 * 18));
         }
         for (int i = 0; i < 9; i++) {
-            addSlot(new Slot(inv, i, INVENTAR_X + i * 18, INVENTAR_Y + 58));
+            addSlot(new Slot(inv, i, INVENTAR_X + i * 18, INVENTAR_Y + mehr + 58));
         }
     }
 

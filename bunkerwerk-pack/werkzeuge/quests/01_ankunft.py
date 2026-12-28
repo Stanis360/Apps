@@ -44,7 +44,7 @@ Klick es dann mit rechts an und leg Kohle in ein Fach. Nach einer Minute dreht e
 Then right-click it and put coal into a slot. After one minute it spins at full strength. When no power is needed, it burns no coal."""),
   nach="startkiste", symbol=B + "schwungrad", lohn=[Item(M + "coal", 8)])
 
-q("bohrer_an", ("Der Tunnelbohrer", "The Tunnel Borer"), [Item(M + "raw_iron", 8), Item(M + "coal", 8)],
+q("bohrer_an", ("Der Tunnelbohrer", "The Tunnel Borer"), [Haken(("Der Bohrer gräbt", "The borer is digging"))],
   ("""Auf der anderen Seite des Raums ist die Wand aufgebrochen und man sieht nackten Fels. Davor ist wieder ein Platz mit Warnstreifen. Stell dich mit Blick zum Fels hin und setz dort den &6Tunnelbohrer&r.
 Verbinde ihn mit &6Leitungen&r mit dem Schwungrad. Leitungen setzt du wie jeden anderen Block, sie schließen sich von selbst an.
 Klick den Bohrer mit rechts an. Dort siehst du, wie weit er schon ist. Nimm dir die ersten Funde heraus. An einem anderen Ort braucht er echten Stein direkt vor dem Bohrkopf.""",
@@ -60,10 +60,12 @@ Stell noch eine Kiste an dieselbe Leitung. Dort landet alles, was keine Maschine
 Put a chest on the same conduit. Everything no machine wants ends up there, and the borer never stops because of full slots."""),
   nach="bohrer_an", art="neben", symbol=B + "leitung", lohn=[Item(B + "leitung", 8)])
 
-q("brecher_an", ("Doppelt so viel Erz", "Twice the Ore"), [Item(B + "bruch_eisen", 16)],
+q("brecher_an", ("Doppelt so viel Erz", "Twice the Ore"), [Haken(("Der Brecher bricht Erz", "The crusher is crushing ore"))],
   ("""Im Startraum steht ein &6Brecher&r. Leg eine Leitung an ihn, klick ihn mit rechts an und leg rohes Eisen hinein.
+Steht der Ofen an derselben Leitung, wandert der Bruch gleich weiter zu ihm.
 Aus einem Stück Erz werden zwei Stück Bruch. Schmilz rohes Erz also nie direkt, du verschenkst sonst die Hälfte.""",
    """There is a &6crusher&r in the starting room. Run a conduit to it, right-click it and put raw iron inside.
+If the furnace is on the same conduit, the crushed ore moves straight on to it.
 One piece of ore becomes two pieces of crushed ore. Never smelt raw ore directly, or you waste half of it."""),
   nach="bohrer_an", symbol=B + "brecher", lohn=[Item(M + "raw_iron", 4)])
 
@@ -90,10 +92,10 @@ A furnace with a fixed recipe smelts only one metal. Build a second one for copp
 
 q("tuer_zerlegen", ("Die erste Tür", "The First Door"), [Fortschritt(B + "halle_zerlegen", ("Halle Zerlegen ist offen", "The Crushing hall is open"))],
   (f"""Geh durch das Kontrollzentrum in den Gang. Jede Hallentür frisst Ware. Die erste auf der rechten Seite will {tuerpreis("zerlegen")[0]}.
-Nimm die Barren in die Hand und klick die Tür mit rechts an. Mit leerer Hand öffnet sich ihr Menü, dort siehst du, was noch fehlt. Was sie schon bekommen hat, bleibt gespeichert, und auch eine Leitung an der Tür liefert.
+Klick die Tür mit leerer Hand an. In ihrem Menü siehst du, was noch fehlt, und gibst mit einem Knopf alles Passende aus dem Inventar ab. Was sie schon bekommen hat, bleibt gespeichert, und auch eine Leitung an der Tür liefert.
 Dahinter wartet die Halle Zerlegen. Weiter geht es im nächsten Kapitel.""",
    f"""Walk through the control center into the corridor. Every hall door eats goods. The first one on the right wants {tuerpreis("zerlegen")[1]}.
-Hold the ingots and right-click the door. With an empty hand its menu opens and shows what is still missing. Whatever it has received is remembered, and a conduit at the door delivers too.
+Right-click the door with an empty hand. Its menu shows what is still missing, and one button hands over everything that fits from your inventory. Whatever it has received is remembered, and a conduit at the door delivers too.
 The Crushing hall waits behind it. Continue in the next chapter."""),
   nach="strasse", art="halle", symbol=B + "bauplan_zerlegen", lohn=[Item(M + "cooked_beef", 16), Erfahrung(50)])
 

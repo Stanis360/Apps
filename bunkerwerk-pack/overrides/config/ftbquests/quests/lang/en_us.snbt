@@ -353,6 +353,8 @@
 	"quest.136D881C8095E676.quest_desc": [
 		"There is a &6crusher&r in the starting room. Run a conduit to it, right-click it and put raw iron inside."
 		""
+		"If the furnace is on the same conduit, the crushed ore moves straight on to it."
+		""
 		"One piece of ore becomes two pieces of crushed ore. Never smelt raw ore directly, or you waste half of it."
 	]
 	"quest.136D881C8095E676.title": "Twice the Ore"
@@ -427,7 +429,7 @@
 	"quest.185B3102ECF27870.quest_desc": [
 		"Walk through the control center into the corridor. Every hall door eats goods. The first one on the right wants &6128× Iron Ingot&r and &664× Copper Ingot&r."
 		""
-		"Hold the ingots and right-click the door. With an empty hand its menu opens and shows what is still missing. Whatever it has received is remembered, and a conduit at the door delivers too."
+		"Right-click the door with an empty hand. Its menu shows what is still missing, and one button hands over everything that fits from your inventory. Whatever it has received is remembered, and a conduit at the door delivers too."
 		""
 		"The Crushing hall waits behind it. Continue in the next chapter."
 	]
@@ -1754,6 +1756,7 @@
 		"&7First: “Resources and Power – Scrap Shaft”&r"
 	]
 	"quest.7FEEA192F89BCBCF.title": "Sorter"
+	"task.03FDB486BFAF87DF.title": "The crusher is crushing ore"
 	"task.0627D4DD14C30725.title": "Ordered goods for a door"
 	"task.07EC1671637DD7C4.title": "Learned harvest"
 	"task.08F1DC89A88FF74A.title": "Reached stage 3"
@@ -1790,6 +1793,7 @@
 	"task.5062512965C7DC5A.title": "The Smelting hall is open"
 	"task.544263590E813661.title": "Picked an offshoot"
 	"task.56BD08FED4A87B41.title": "Placed a placing offshoot"
+	"task.59D96B72351880AE.title": "The borer is digging"
 	"task.5DC2F16B8E143734.title": "I had a look at the gate"
 	"task.5DEF86B54F829598.title": "The High Tech hall is open"
 	"task.5E99A1CD13561C34.title": "Picked a layer"

@@ -353,6 +353,8 @@
 	"quest.136D881C8095E676.quest_desc": [
 		"Im Startraum steht ein &6Brecher&r. Leg eine Leitung an ihn, klick ihn mit rechts an und leg rohes Eisen hinein."
 		""
+		"Steht der Ofen an derselben Leitung, wandert der Bruch gleich weiter zu ihm."
+		""
 		"Aus einem Stück Erz werden zwei Stück Bruch. Schmilz rohes Erz also nie direkt, du verschenkst sonst die Hälfte."
 	]
 	"quest.136D881C8095E676.title": "Doppelt so viel Erz"
@@ -427,7 +429,7 @@
 	"quest.185B3102ECF27870.quest_desc": [
 		"Geh durch das Kontrollzentrum in den Gang. Jede Hallentür frisst Ware. Die erste auf der rechten Seite will &6128× Eisenbarren&r und &664× Kupferbarren&r."
 		""
-		"Nimm die Barren in die Hand und klick die Tür mit rechts an. Mit leerer Hand öffnet sich ihr Menü, dort siehst du, was noch fehlt. Was sie schon bekommen hat, bleibt gespeichert, und auch eine Leitung an der Tür liefert."
+		"Klick die Tür mit leerer Hand an. In ihrem Menü siehst du, was noch fehlt, und gibst mit einem Knopf alles Passende aus dem Inventar ab. Was sie schon bekommen hat, bleibt gespeichert, und auch eine Leitung an der Tür liefert."
 		""
 		"Dahinter wartet die Halle Zerlegen. Weiter geht es im nächsten Kapitel."
 	]
@@ -1754,6 +1756,7 @@
 		"&7Zuerst: „Rohstoffe und Strom – Schrottschacht“&r"
 	]
 	"quest.7FEEA192F89BCBCF.title": "Sortierer"
+	"task.03FDB486BFAF87DF.title": "Der Brecher bricht Erz"
 	"task.0627D4DD14C30725.title": "Ware für eine Tür bestellt"
 	"task.07EC1671637DD7C4.title": "Ernte gelernt"
 	"task.08F1DC89A88FF74A.title": "Stufe 3 erreicht"
@@ -1790,6 +1793,7 @@
 	"task.5062512965C7DC5A.title": "Halle Schmelzen ist offen"
 	"task.544263590E813661.title": "Einen Ableger gepflückt"
 	"task.56BD08FED4A87B41.title": "Einen Setz-Ableger gesetzt"
+	"task.59D96B72351880AE.title": "Der Bohrer gräbt"
 	"task.5DC2F16B8E143734.title": "Ich habe mir das Tor angesehen"
 	"task.5DEF86B54F829598.title": "Halle Hochtechnik ist offen"
 	"task.5E99A1CD13561C34.title": "Eine Schicht ausgewählt"

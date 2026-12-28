@@ -21,7 +21,7 @@ public final class GeraeteScreen extends WerksScreen<WerksMenu> {
     private final Rolle rolle = new Rolle();
 
     public GeraeteScreen(WerksMenu m, Inventory inv, Component titel) {
-        super(m, inv, titel, WerksMenu.BREITE, WerksMenu.HOEHE);
+        super(m, inv, titel, WerksMenu.BREITE, WerksMenu.HOEHE + m.mehr);
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class GeraeteScreen extends WerksScreen<WerksMenu> {
         kopf(imageWidth, title, 118);
         kopfrechts(d);
         faecher();
-        int unten = 134;
+        int unten = 134 + menu.mehr;
         for (int i = 0; i < menu.slots.size() - 36; i++) {
             unten = Math.min(unten, menu.slots.get(i).y - 4);
         }
@@ -169,12 +169,13 @@ public final class GeraeteScreen extends WerksScreen<WerksMenu> {
             return;
         }
         int f = Stufe.farbe(st);
-        mulde(6, 139, 36, 77);
-        s.mittig(t("menue.stufe"), 24, 150, ScreenStift.LEISE, 0.75f);
-        s.mittig(FormattedText.of(String.valueOf(st)), 24.5f, 164, f, 2);
+        int y = menu.mehr;
+        mulde(6, y + 139, 36, 77);
+        s.mittig(t("menue.stufe"), 24, y + 150, ScreenStift.LEISE, 0.75f);
+        s.mittig(FormattedText.of(String.valueOf(st)), 24.5f, y + 164, f, 2);
         for (int i = 0; i < 5; i++) {
-            s.rect(11 + i * 5.4f, 188, 4, 4, i < st ? f : 0x2B323A);
+            s.rect(11 + i * 5.4f, y + 188, 4, 4, i < st ? f : 0x2B323A);
         }
-        hinweis(6, 139, 36, 77, t("menue.stufe").append(" " + st).withColor(f), (st < 5 ? t("menue.stufe.hilfe", st + 1) : t("menue.stufe.hoechste")).withStyle(ChatFormatting.GRAY));
+        hinweis(6, y + 139, 36, 77, t("menue.stufe").append(" " + st).withColor(f), (st < 5 ? t("menue.stufe.hilfe", st + 1) : t("menue.stufe.hoechste")).withStyle(ChatFormatting.GRAY));
     }
 }

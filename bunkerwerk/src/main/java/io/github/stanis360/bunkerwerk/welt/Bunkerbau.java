@@ -89,8 +89,8 @@ final class Bunkerbau {
         rahmen(b, -18, -19, -14, -15, "warnstreifen");
         b.kasten(-17, 0, -18, -15, 0, -16, "stahlboden");
         // Kiste und Werkzeugecke
-        b.setz(-19, 1, -4, "chest[facing=north,type=right]");
-        b.setz(-18, 1, -4, "chest[facing=north,type=left]");
+        b.setz(-19, 1, -4, "chest[facing=north,type=left]");
+        b.setz(-18, 1, -4, "chest[facing=north,type=right]");
         List<ItemStack> kiste = new ArrayList<>();
         for (Inhalt.Ware w : Inhalt.STARTKISTE) {
             kiste.add(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(w.item())), w.anzahl()));

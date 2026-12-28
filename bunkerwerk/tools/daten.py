@@ -65,6 +65,8 @@ def texte():
         t[f"block.{MOD}.{i}"] = (de, en)
         t[f"block.{MOD}.{i}.text"] = (sde, sen)
     for i, de, en, sde, sen in hallen.anlagen():
+        if i == "anlagenteil":
+            continue  # ohne eigenen Namen zeigt Jade den der Anlage, zu der das Teil gehört
         t[f"block.{MOD}.{i}"] = (de, en)
         t[f"block.{MOD}.{i}.text"] = (sde, sen)
     for i, _, _, _, de, en in fluide.alle():
