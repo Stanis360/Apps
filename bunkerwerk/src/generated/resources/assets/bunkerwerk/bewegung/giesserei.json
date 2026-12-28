@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/giesserei_pfanne","art":"schwenken","achse":"x","drehpunkt":[8,16.5,10.5],"tempo":10,"weg":6,"phase":0,"leuchtet":false,"modell_aus":"bunkerwerk:block/teil/giesserei_pfanne_aus"},{"modell":"bunkerwerk:block/teil/giesserei_guss","art":"fest","achse":"y","drehpunkt":[8,8,8],"tempo":90,"weg":0,"phase":0,"leuchtet":true}]
