@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:bile",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:marrow"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.crystal"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.crystal.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

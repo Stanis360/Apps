@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LSL",
+    "SBS",
+    "LSL"
+  ],
+  "key": {
+    "L": {
+      "item": "lebendeswerk:living_steel"
+    },
+    "S": {
+      "tag": "lebendeswerk:sulfur"
+    },
+    "B": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "lebendeswerk:acid",
+    "count": 1
+  }
+}

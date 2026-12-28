@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:living_diamond",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:living_netherite"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.living_netherite"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.living_netherite.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

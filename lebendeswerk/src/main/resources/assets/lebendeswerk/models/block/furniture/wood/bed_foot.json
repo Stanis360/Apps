@@ -1,0 +1,8 @@
+{
+  "parent": "lebendeswerk:block/furniture/bed_foot",
+  "textures": {
+    "body": "lebendeswerk:block/wood/body",
+    "cloth": "lebendeswerk:block/wood/cloth",
+    "particle": "lebendeswerk:block/wood/body"
+  }
+}

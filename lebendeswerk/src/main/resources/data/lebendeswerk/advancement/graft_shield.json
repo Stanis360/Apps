@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:living_chestplate",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:graft_shield"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.graft_shield"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.graft_shield.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

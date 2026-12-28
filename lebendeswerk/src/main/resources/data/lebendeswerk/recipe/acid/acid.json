@@ -1,0 +1,22 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "acid",
+  "program": "acid",
+  "auto": true,
+  "items": [
+    {
+      "ingredient": {
+        "tag": "lebendeswerk:sulfur"
+      },
+      "count": 1
+    }
+  ],
+  "drinks": {
+    "oxygen": 100,
+    "water": 100
+  },
+  "juices": {
+    "acid": 500
+  },
+  "work": 1.0
+}

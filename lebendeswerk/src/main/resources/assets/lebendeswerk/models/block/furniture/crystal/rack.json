@@ -1,0 +1,8 @@
+{
+  "parent": "lebendeswerk:block/furniture/rack",
+  "textures": {
+    "body": "lebendeswerk:block/crystal/body",
+    "top": "lebendeswerk:block/crystal/top",
+    "particle": "lebendeswerk:block/crystal/body"
+  }
+}

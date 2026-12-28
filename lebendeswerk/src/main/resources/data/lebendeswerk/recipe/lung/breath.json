@@ -1,0 +1,14 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "lung",
+  "program": "breath",
+  "auto": true,
+  "drinks": {
+    "water": 100
+  },
+  "juices": {
+    "oxygen": 50,
+    "hydrogen": 100
+  },
+  "work": 1.0
+}

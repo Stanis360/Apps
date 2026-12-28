@@ -1,0 +1,6 @@
+{
+  "parent": "lebendeswerk:block/furniture/toilet",
+  "textures": {
+    "particle": "lebendeswerk:block/crystal/body"
+  }
+}

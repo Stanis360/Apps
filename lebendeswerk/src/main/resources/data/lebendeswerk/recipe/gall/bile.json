@@ -1,0 +1,21 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "gall",
+  "program": "bile",
+  "auto": true,
+  "items": [
+    {
+      "ingredient": {
+        "tag": "lebendeswerk:greens"
+      },
+      "count": 1
+    }
+  ],
+  "drinks": {
+    "water": 100
+  },
+  "juices": {
+    "bile": 250
+  },
+  "work": 1.0
+}

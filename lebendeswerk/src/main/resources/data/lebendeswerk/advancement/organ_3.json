@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:organ_2",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:nerve"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.organ_3"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.organ_3.text"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "nerve": "lebendeswerk:part/nerve",
+    "particle": "lebendeswerk:part/shell"
+  },
+  "elements": [
+    {
+      "from": [
+        5.4,
+        5.4,
+        5.4
+      ],
+      "to": [
+        10.6,
+        10.6,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            5.4,
+            5.4,
+            10.6,
+            10.6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        1,
+        7
+      ],
+      "to": [
+        9,
+        5.4,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            7,
+            10.6,
+            9,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            7,
+            10.6,
+            9,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            7,
+            10.6,
+            9,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            7,
+            10.6,
+            9,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            7,
+            7,
+            9,
+            9
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.2,
+        10.6,
+        7.2
+      ],
+      "to": [
+        8.8,
+        14,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            7.2,
+            2.0,
+            8.8,
+            5.4
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            7.2,
+            2.0,
+            8.8,
+            5.4
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            7.2,
+            2.0,
+            8.8,
+            5.4
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            7.2,
+            2.0,
+            8.8,
+            5.4
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            7.2,
+            7.2,
+            8.8,
+            8.8
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            7.2,
+            7.2,
+            8.8,
+            8.8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1.6,
+        7.3,
+        7.3
+      ],
+      "to": [
+        5.4,
+        8.7,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            1.6,
+            7.3,
+            5.4,
+            8.7
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            1.6,
+            7.3,
+            5.4,
+            8.7
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            1.6,
+            7.3,
+            5.4,
+            8.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        10.6,
+        7.3,
+        7.3
+      ],
+      "to": [
+        14.4,
+        8.7,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            1.5999999999999996,
+            7.3,
+            5.4,
+            8.7
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": -22.5
+      }
+    },
+    {
+      "from": [
+        1.6,
+        7.3,
+        7.3
+      ],
+      "to": [
+        5.4,
+        8.7,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            1.6,
+            7.3,
+            5.4,
+            8.7
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            1.6,
+            7.3,
+            5.4,
+            8.7
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            1.6,
+            7.3,
+            5.4,
+            8.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    },
+    {
+      "from": [
+        10.6,
+        7.3,
+        7.3
+      ],
+      "to": [
+        14.4,
+        8.7,
+        8.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#nerve",
+          "uv": [
+            1.5999999999999996,
+            7.3,
+            5.4,
+            8.7
+          ]
+        },
+        "east": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "south": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        },
+        "west": {
+          "texture": "#nerve",
+          "uv": [
+            7.3,
+            7.3,
+            8.7,
+            8.7
+          ]
+        },
+        "up": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        },
+        "down": {
+          "texture": "#nerve",
+          "uv": [
+            10.6,
+            7.3,
+            14.4,
+            8.7
+          ]
+        }
+      },
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": 22.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:living_iron",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:nest"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.stage_2"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.stage_2.text"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "arms",
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_netherite"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_diamond"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:chitin"
+      },
+      "count": 8
+    }
+  ],
+  "makes": [
+    {
+      "item": "lebendeswerk:living_boots",
+      "count": 1
+    }
+  ],
+  "work": 8
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "lebendeswerk:block/furniture/stove",
+  "textures": {
+    "body": "lebendeswerk:block/crystal/body",
+    "particle": "lebendeswerk:block/crystal/body"
+  }
+}

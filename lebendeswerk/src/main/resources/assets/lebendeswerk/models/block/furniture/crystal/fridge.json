@@ -1,0 +1,6 @@
+{
+  "parent": "lebendeswerk:block/furniture/fridge",
+  "textures": {
+    "particle": "lebendeswerk:block/crystal/body"
+  }
+}

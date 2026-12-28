@@ -1,0 +1,14 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "lung",
+  "program": "chlorine",
+  "auto": true,
+  "drinks": {
+    "brine": 100
+  },
+  "juices": {
+    "chlorine": 50,
+    "hydrogen": 50
+  },
+  "work": 1.0
+}

@@ -1,0 +1,28 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "liver",
+  "near": [
+    "ember"
+  ],
+  "items": [
+    {
+      "ingredient": {
+        "tag": "c:ingots/copper"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "c:ingots/tin"
+      },
+      "count": 1
+    }
+  ],
+  "makes": [
+    {
+      "tag": "c:ingots/bronze",
+      "count": 4
+    }
+  ],
+  "work": 2
+}

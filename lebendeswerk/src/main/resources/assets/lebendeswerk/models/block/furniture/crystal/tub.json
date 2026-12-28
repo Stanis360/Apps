@@ -1,0 +1,6 @@
+{
+  "parent": "lebendeswerk:block/furniture/tub",
+  "textures": {
+    "particle": "lebendeswerk:block/crystal/body"
+  }
+}

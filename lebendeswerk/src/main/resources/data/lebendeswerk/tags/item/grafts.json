@@ -1,0 +1,15 @@
+{
+  "values": [
+    "lebendeswerk:graft_sight",
+    "lebendeswerk:graft_breath",
+    "lebendeswerk:graft_feed",
+    "lebendeswerk:graft_flight",
+    "lebendeswerk:graft_heal",
+    "lebendeswerk:graft_stride",
+    "lebendeswerk:graft_jump",
+    "lebendeswerk:graft_soft",
+    "lebendeswerk:graft_magnet",
+    "lebendeswerk:graft_shield",
+    "lebendeswerk:graft_store"
+  ]
+}

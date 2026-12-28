@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:living_steel",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:living_diamond"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.living_diamond"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.living_diamond.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

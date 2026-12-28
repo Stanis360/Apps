@@ -1,0 +1,23 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "marrow",
+  "items": [
+    {
+      "ingredient": {
+        "item": "minecraft:bone_meal"
+      },
+      "count": 1
+    }
+  ],
+  "drinks": {
+    "bile": 100,
+    "hydrogen": 100
+  },
+  "makes": [
+    {
+      "item": "lebendeswerk:chitin",
+      "count": 2
+    }
+  ],
+  "work": 1.0
+}

@@ -1,0 +1,31 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "liver",
+  "near": [
+    "kidney"
+  ],
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "c:gems/diamond"
+      },
+      "count": 1
+    }
+  ],
+  "drinks": {
+    "essence:gold": 300
+  },
+  "makes": [
+    {
+      "item": "lebendeswerk:living_diamond",
+      "count": 1
+    }
+  ],
+  "work": 4
+}

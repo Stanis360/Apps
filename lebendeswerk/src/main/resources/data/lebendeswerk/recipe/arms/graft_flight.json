@@ -1,0 +1,34 @@
+{
+  "type": "lebendeswerk:organ",
+  "organ": "arms",
+  "items": [
+    {
+      "ingredient": {
+        "item": "lebendeswerk:living_netherite"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "lebendeswerk:chitin"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "c:feathers"
+      },
+      "count": 32
+    }
+  ],
+  "drinks": {
+    "hydrogen": 4000
+  },
+  "makes": [
+    {
+      "item": "lebendeswerk:graft_flight",
+      "count": 1
+    }
+  ],
+  "work": 16
+}

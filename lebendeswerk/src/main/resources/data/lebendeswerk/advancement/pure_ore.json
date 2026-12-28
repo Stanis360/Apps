@@ -1,0 +1,20 @@
+{
+  "parent": "lebendeswerk:chlorine",
+  "display": {
+    "icon": {
+      "id": "lebendeswerk:kidney"
+    },
+    "title": {
+      "translate": "advancement.lebendeswerk.pure_ore"
+    },
+    "description": {
+      "translate": "advancement.lebendeswerk.pure_ore.text"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
