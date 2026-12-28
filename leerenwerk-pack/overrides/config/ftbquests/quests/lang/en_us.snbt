@@ -1,25 +1,1860 @@
 {
-	"chapter.7C91B3D501A011C7.chapter_subtitle": [
-		"Vom Baum zum Bruchstein"
+	"chapter.23F12CC7AA7E789D.chapter_subtitle": [
+		"Lasers, cold, the particle ring and tier 4"
 	]
-	"chapter.7C91B3D501A011C7.title": "Erste Schritte"
+	"chapter.23F12CC7AA7E789D.title": "5. Megafactory"
+	"chapter.2A04AF8BF6E9105F.chapter_subtitle": [
+		"Finished halls for your machines"
+	]
+	"chapter.2A04AF8BF6E9105F.title": "Buildings at the Push of a Button"
+	"chapter.3523BA9EEC540901.chapter_subtitle": [
+		"Gases, plastic and tier 3"
+	]
+	"chapter.3523BA9EEC540901.title": "4. Chemistry and Electronics"
+	"chapter.36E6C28F4A50850F.chapter_subtitle": [
+		"Upgrade kits, ME storage and crafting on demand"
+	]
+	"chapter.36E6C28F4A50850F.title": "3. The Network"
+	"chapter.37279E4AEFFFBE8F.chapter_subtitle": [
+		"Bronze, steel and the first circuit"
+	]
+	"chapter.37279E4AEFFFBE8F.title": "2. First Line"
+	"chapter.39EC5AABEB010919.chapter_subtitle": [
+		"Island, drill and your first chain"
+	]
+	"chapter.39EC5AABEB010919.title": "1. First Ground"
+	"chapter.52357EBE4CCEB103.chapter_subtitle": [
+		"Plants, cells and loot from machines"
+	]
+	"chapter.52357EBE4CCEB103.title": "Life Without Animals"
+	"chapter.59D99C9EFFBB7F55.chapter_subtitle": [
+		"Little helpers that save a lot of time"
+	]
+	"chapter.59D99C9EFFBB7F55.title": "Tools and Comfort"
+	"chapter.64C35B8A2968216B.chapter_subtitle": [
+		"Big numbers for big factories"
+	]
+	"chapter.64C35B8A2968216B.title": "Milestones"
+	"chapter.66EED6D11F88AC8B.chapter_subtitle": [
+		"From the flywheel to the plasma reactor"
+	]
+	"chapter.66EED6D11F88AC8B.title": "Power"
+	"chapter.7C4475AEA45DA313.chapter_subtitle": [
+		"Everything from power"
+	]
+	"chapter.7C4475AEA45DA313.title": "6. The World Machine"
 	"chapter_group.31B206639D21F9AB.title": "Leerenwerk"
+	"chapter_group.5FDDF36B95E2D1E7.title": "Side Chapters"
 	"file.0000000000000001.title": "Leerenwerk"
-	"quest.516A4FC831844AC5.quest_desc": [
-		"Du stehst auf einer kleinen Insel, und ringsum ist nichts."
-		"Das reicht völlig."
+	"quest.01013E4D5E75BC15.quest_desc": [
+		"It mixes any substance. You need 512 plastic sheets, 256 pumps, 64 void crystals, 128 quantum circuits, 16 null cores and eight buckets of null fluid."
+		""
+		"A lot of bio oil goes into the plastic. A few tree chambers for leaves help a lot."
+	]
+	"quest.01013E4D5E75BC15.title": "World Retort"
+	"quest.0121B3CC3E59D0AB.quest_desc": [
+		"The assembler makes both. A capacitor stores power for a moment: two aluminum plates and one plastic sheet make four."
+		""
+		"A transistor is a tiny switch: one chip 1, one gold wire and one plastic granulate also make four."
+	]
+	"quest.0121B3CC3E59D0AB.title": "Capacitors and Transistors"
+	"quest.01B07CE88E14B18D.quest_desc": [
+		"Break wreck parts in the crusher. You get steel dust, often aluminum and now and then a little titanium."
+		""
+		"Keep the titanium safe. You need four ingots for tier 3, and the right drill layer only comes after that."
+	]
+	"quest.01B07CE88E14B18D.title": "Titanium from Wreck Parts"
+	"quest.01EC9F7A36AF5983.quest_desc": [
+		"The drill has a slot called “Search Sample”. Put an ore in it and the drill finds it five times as often. It is not used up."
+		""
+		"Put raw iron in it, that is what you need most right now."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAn ore is in the slot “Search Sample”&r."
+	]
+	"quest.01EC9F7A36AF5983.title": "The Drill Searches for You"
+	"quest.022CC3138AE20275.quest_desc": [
+		"Hold the key to the left of the 1 and break a block. All equal blocks next to it go with it."
+		""
+		"This works for trees, cobblestone and harvesting. It makes you hungry, so eat first."
+		""
+		"Sneak and turn the mouse wheel meanwhile to change the shape, for example to a tunnel."
 		""
 		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
 	]
-	"quest.516A4FC831844AC5.title": "Willkommen im Nichts"
+	"quest.022CC3138AE20275.title": "A Whole Vein at Once"
+	"quest.024EA4267DD2FB97.quest_desc": [
+		"Two titanium, two steel, one cobalt and some argon make four titanium steel in the alloy furnace."
+		""
+		"Eight ingots are exactly enough for one frame 3 and one upgrade kit 3. So do not use them for anything else."
+	]
+	"quest.024EA4267DD2FB97.title": "Titanium Steel"
+	"quest.02B76D57B52B29DB.quest_desc": [
+		"Fill bio oil into the separation column. You get ethylene, methane and sometimes a little sulfur."
+		""
+		"Ethylene becomes plastic. Methane burns well in the gas turbine and later helps to grow diamonds."
+	]
+	"quest.02B76D57B52B29DB.title": "Ethylene from Bio Oil"
+	"quest.02B938DFE052E677.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_lab.png width:192 height:108 align:center}"
+		""
+		"For lasers, vacuum, cold and the particle ring. Leave room for batteries next to it, these machines draw a lot of power."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: High Tech Lab&r."
+	]
+	"quest.02B938DFE052E677.title": "High Tech Lab"
+	"quest.02C83136A5D4CF03.quest_desc": [
+		"Four superconductor wires, one magnet coil and one titanium steel plate. Liquid nitrogen does the cooling."
+		""
+		"Three coils go into the particle ring, one into every quantum core."
+	]
+	"quest.02C83136A5D4CF03.title": "Superconducting Coils"
+	"quest.0354C5333F20D0AF.quest_desc": [
+		"The acid bath dissolves purified metal dust from the magnetic separator in sulfuric acid. Three dust become five metal salts."
+		""
+		"With water the crystal grower turns each salt into a crystal, and the arc furnace smelts it into an ingot."
+	]
+	"quest.0354C5333F20D0AF.title": "Five Ingots per Ore"
+	"quest.03C54435ECBE40F3.quest_desc": [
+		"With tier 3 and 96 rods the drill reaches the hard zone. There is only titanium, tungsten and niobium here."
+		""
+		"Titanium makes light, strong frames, tungsten survives extreme heat, and niobium becomes superconductors."
+		""
+		"All three are tough: every machine takes two to three times as long for them. So upgrade your ore chain to tier 3 next."
+		""
+		"&6Only turns green after:&r “Upgrade Kit 3” (4. Chemistry and Electronics)."
+	]
+	"quest.03C54435ECBE40F3.title": "The Hard Zone"
+	"quest.0530919415C7BFF3.quest_desc": [
+		"You need wood all the time: for chests, for charcoal and later for biomass. Keep a small supply of saplings."
+		""
+		"An oak sapling and a dye make any other tree at the crafting table. White gives birch, for example, and brown gives spruce."
+	]
+	"quest.0530919415C7BFF3.title": "A Small Forest"
+	"quest.0546FEEC1A73C7CF.quest_desc": [
+		"An ME drive has ten slots for storage cells. Each cell holds up to 63 different kinds, and a 1k cell holds about 8,000 items in total."
+		""
+		"Connect the energy acceptor, drive and terminal with cables. Put the cell into the drive and place something in the terminal. Your ME network is running!"
+		""
+		"Every device needs a &lchannel&r. Without a controller there are eight, which is plenty at first. Our machines need no channel at all."
+	]
+	"quest.0546FEEC1A73C7CF.title": "Drive and Storage Cell"
+	"quest.06153A4AD65FDDE7.quest_desc": [
+		"Open the tab &l“Recipes and ME”&r on a connected machine. Leave “Automatic” selected at the top. Click the small box at the far left of a recipe. Try it with iron plates in the rolling mill."
+		""
+		"Now open the terminal. The iron plate is listed there even if you have none. Click it, choose an amount, then “Next” and “Start”. The network sends iron to the rolling mill and collects the plates."
+		""
+		"You do not have to write patterns, the tick does that. Now tick the recipes from copper wire up to the circuit. Then order one circuit and all your machines work together."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bAn ordered item has arrived in the network&r."
+	]
+	"quest.06153A4AD65FDDE7.title": "Your First Order"
+	"quest.0670D8CE24A5299F.quest_desc": [
+		"Put a piece of leather into the cell tank as a sample and add cell culture. Out come beef and leather."
+		""
+		"It works the same for every animal: wool for sheep, a feather for chicken, an ink sac for squid, a slime ball for slime."
+		""
+		"If you are missing a sample, look it up in JEI. Almost all of them can be grown in the cell tank from simple things."
+	]
+	"quest.0670D8CE24A5299F.title": "Meat, Leather, Wool"
+	"quest.06C50FFEA601C0FD.quest_desc": [
+		"Hold sneak and right-click the wheel with an &lempty hand&r. Four pushes bring it to full speed without any fuel."
+		""
+		"To keep it running, click it with coal or charcoal. One coal lasts about 80 seconds at full speed."
+		""
+		"When its power buffer is full, the wheel uses no more fuel. You never waste coal."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe flywheel is spinning&r."
+	]
+	"quest.06C50FFEA601C0FD.title": "Push It and Heat It"
+	"quest.07152EA8C9DDFB79.quest_desc": [
+		"The first one belongs in the &lvoid drill&r again. It then reaches the hard zone with titanium and tungsten, and titanium is no longer a problem."
+		""
+		"A machine must always be tier 2 before it can become tier 3."
+		""
+		"At tier 3 the drill needs about 380 FE per tick. A tier 3 flywheel makes 1,500."
+	]
+	"quest.07152EA8C9DDFB79.title": "Upgrade Kit 3"
+	"quest.07415710D57A68D7.quest_desc": [
+		"There is no sieving here. Four cobblestone make four gravel at the crafting table, four gravel make four sand."
+		""
+		"Three gravel make one flint. You will need two of them for the crusher soon."
+	]
+	"quest.07415710D57A68D7.title": "Gravel and Sand"
+	"quest.076F3B12477466A9.quest_desc": [
+		"It breaks everything down into its smallest parts. You need 64 void steel plates, 256 diamond dust, 64 motors, 128 quantum circuits, 16 null cores and hydrochloric acid."
+		""
+		"The diamond dust comes from growing diamonds as in chapter 4 or from the matter printer."
+	]
+	"quest.076F3B12477466A9.title": "World Grinder"
+	"quest.09661E72DDCAA22F.quest_desc": [
+		"Place the World Machine at least two blocks above the ground. It sits in the middle of a wall and faces outwards, the cube grows behind it."
+		""
+		"Take casing and glass into your inventory, open the menu and click &l“Build”&r. It places all blocks by itself. If something is in the way, it shows you the spot."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe menu says “Done”&r."
+	]
+	"quest.09661E72DDCAA22F.title": "The Cube Stands"
+	"quest.0994BC3B9B11C6B1.quest_desc": [
+		"At tier 5 a plasma reactor makes 20 million FE per tick. You need several of them to feed a big World Machine."
+		""
+		"Mind the path of the power: flux plugs have a limit as well. Raise it in their window or place several."
+		""
+		"&6Only turns green after:&r “The Plasma Reactor” and “Upgrade Kit 5” (6. The World Machine)."
+	]
+	"quest.0994BC3B9B11C6B1.title": "Twenty Million"
+	"quest.0A3D1F6693934AAF.quest_desc": [
+		"Above the recipe list you see “×1”. That is the batch size: how many times the recipe is packed into one pattern."
+		""
+		"Leave it at 1 to begin with. When you order thousands of parts at once later, set it to 16 or 64. Then the network has to send far fewer packages."
+		""
+		"Keep in mind: with “×64” it always makes at least 64 times the recipe."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.0A3D1F6693934AAF.title": "Batch Size"
+	"quest.0B85AF9FDD0D6B4F.quest_desc": [
+		"All items are listed to the right of your inventory. Point at one and press &lR&r to see how to make it. Press &lU&r to see what it is used for."
+		""
+		"This also works for our machines: a recipe always shows the machine, the time and the power."
+		""
+		"Use the search box at the bottom right to find names. &l@leerenwerk&r shows only the items of our own mod."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.0B85AF9FDD0D6B4F.title": "Looking Up Recipes"
+	"quest.0C14F625538C4C11.quest_desc": [
+		"Give the upgraded drill more rods until 48 are installed. The &lCrystal Zone&r holds aluminum, diamonds, lithium, emeralds, sky stone, cobalt and fluorite."
+		""
+		"Put a diamond into the search sample as soon as you have one. Diamonds are what you need most for the ME network now."
+	]
+	"quest.0C14F625538C4C11.title": "The Crystal Zone"
+	"quest.0C9A3706B68908E1.quest_desc": [
+		"This needs chemistry, lasers and cold all at the same time. If it runs without a jam, you are ready for the World Machine."
+		""
+		"&6Only turns green after:&r “A Stack of Circuits” and “Quantum Circuit” (5. Megafactory)."
+	]
+	"quest.0C9A3706B68908E1.title": "Fine Electronics"
+	"quest.0CB595F22C43D063.quest_desc": [
+		"If two machines cannot stand side by side, a Schleichrohr pipe helps. It carries items, fluids and power, all in one."
+		""
+		"Right-click to lay it flat on a surface. Hold sneak and it disappears inside the wall."
+		""
+		"An end forms where the pipe touches a device. Click it with the pipe wrench and set the source to &l“Take out”&r. For power, “Power” must be on at both ends."
+	]
+	"quest.0CB595F22C43D063.title": "Creeping Pipes"
+	"quest.0D03CDFEB72340E3.quest_desc": [
+		"The lithograph burns fine lines onto the wafer with light. For the first chip tier one wafer and one redstone are enough."
+		""
+		"It needs 40 FE per tick, almost a whole flywheel. If power gets tight, look at the chapter “Power”."
+	]
+	"quest.0D03CDFEB72340E3.title": "The Lithograph"
+	"quest.0D1D97E3CF78A2F1.quest_desc": [
+		"Place barrels and chests from Sophisticated Storage close together and put the Storage Controller next to them. It joins them into one big storage."
+		""
+		"Let your machines eject into the controller. It sorts everything into the chest that already holds this kind of item."
+	]
+	"quest.0D1D97E3CF78A2F1.title": "All Chests in One Place"
+	"quest.0D25C76FCE4751A1.quest_desc": [
+		"The mill grinds almost anything to dust. Coal dust matters most right now: each coal gives two. You will soon make steel with it."
+		""
+		"It also turns one bone into six bone meal and wool into string."
+	]
+	"quest.0D25C76FCE4751A1.title": "The Mill"
+	"quest.0D71D912028303B3.quest_desc": [
+		"Tier 4 means 64 jobs at once. This first kit belongs in the void drill too, because one more layer is waiting at the very bottom."
+		""
+		"The drill then draws about 1,600 FE per tick."
+	]
+	"quest.0D71D912028303B3.title": "Upgrade Kit 4"
+	"quest.0D8D97632EBDB21B.quest_desc": [
+		"Helium only turns liquid at minus 269 degrees. That is why the gas liquefier cools it with liquid nitrogen first."
+		""
+		"Helium is scarce: ten buckets of void mist give only one. Set up several mist catchers, or bring one to tier 3."
+		""
+		"Much of it comes back later, because the cryo chamber returns evaporated helium."
+	]
+	"quest.0D8D97632EBDB21B.title": "Liquid Helium"
+	"quest.0DF26AE8255D2FFF.quest_desc": [
+		"The magnet crane pulls old electronics out of the void. The centrifuge splits them into copper, gold and quartz. With luck there is a whole circuit in it."
+		""
+		"&6Only turns green after:&r “Eight Ingots per Ore” and “The Magnet Crane” (2. First Line)."
+	]
+	"quest.0DF26AE8255D2FFF.title": "Treasure in Old Electronics"
+	"quest.0E9D0BF7309B7545.quest_desc": [
+		"Every block costs exactly itself. The tab &l“Material”&r lists what is needed and what you already have."
+		""
+		"The halls are made of cleanroom blocks. They are cheap: eight white concrete and one iron make 16 panels."
+		""
+		"If something is missing, the construction site waits. Add the material and it continues by itself."
+	]
+	"quest.0E9D0BF7309B7545.title": "Preparing Material"
+	"quest.0EEE65B9E9588BB1.quest_desc": [
+		"The rolling mill pulls three glass fibers from two glass. With a copper plate and epoxy resin the assembler turns them into a sturdy board."
+	]
+	"quest.0EEE65B9E9588BB1.title": "The Fiberglass Board"
+	"quest.0F48F00297EC860B.quest_desc": [
+		"It chases particles to almost the speed of light. That creates materials you cannot find anywhere else."
+		""
+		"The ring needs 2,000 FE per tick, some recipes up to 8,000. A battery in front of it helps with the peaks."
+	]
+	"quest.0F48F00297EC860B.title": "The Particle Ring"
+	"quest.0FA1FE9AFE97CAE7.quest_desc": [
+		"By hand this takes forever. Order them in the ME network and build something else in the meantime."
+		""
+		"&6Only turns green after:&r “A Thousand Copper” and “Your First Order” (3. The Network)."
+	]
+	"quest.0FA1FE9AFE97CAE7.title": "A Stack of Circuits"
+	"quest.0FDB39CCD8F26F43.quest_desc": [
+		"Certus quartz comes from the ore belt. Build an AE2 &lCharger&r, place it next to a flywheel and click it with a certus quartz crystal. After a short time the crystal sparkles and is charged."
+		""
+		"If you run out of certus quartz, the crystal grower multiplies it: grind one certus quartz and one ordinary quartz to dust. With water they grow into two certus quartz."
+	]
+	"quest.0FDB39CCD8F26F43.title": "Charged Certus Quartz"
+	"quest.0FE77A12AE184AF1.quest_desc": [
+		"You do not have to search for meteorites. The rolling mill stamps all four presses: two iron plates plus two silicon, gold, diamonds or certus quartz, depending on the press."
+		""
+		"With them you can use the AE2 Inscriber. You only need that if you want to go on with add-ons such as MEGA Cells."
+	]
+	"quest.0FE77A12AE184AF1.title": "Presses for AE2"
+	"quest.100163BE0C6EE77D.quest_desc": [
+		"27 more slots, and you can wear it on your back. Press &lB&r to open it."
+		""
+		"Iron, gold and diamonds make it bigger. Its contents stay inside."
+	]
+	"quest.100163BE0C6EE77D.title": "The Backpack"
+	"quest.109A3890F1E5C663.quest_desc": [
+		"Send nickel through the crusher, mill and magnetic separator. Now and then there is some cobalt dust with it. Smelt it into an ingot."
+		""
+		"From cobalt, a steel plate and six copper wires the assembler builds two magnet coils."
+	]
+	"quest.109A3890F1E5C663.title": "Cobalt on the Side"
+	"quest.10B512997D32CB23.quest_desc": [
+		"Now the alloy furnaces are busy. A few upgrade kits or a second furnace help a lot."
+		""
+		"&6Only turns green after:&r “A Thousand Iron” and “Steel” (2. First Line)."
+	]
+	"quest.10B512997D32CB23.title": "A Thousand Steel"
+	"quest.11219B849DB3A65B.quest_desc": [
+		"The Stone Block Generator makes cobblestone on its own. You need six smooth stone for it: smelt cobblestone twice."
+		""
+		"Place it between water and lava, they must be on exactly opposite sides. It pushes the cobblestone upwards, so put a chest on top. With other blocks on its left and right it makes other stones too, JEI shows which."
+	]
+	"quest.11219B849DB3A65B.title": "Automatic Stone"
+	"quest.117A307F82BDAAF7.quest_desc": [
+		"A drawer holds a single kind of item, but a lot of it. Build one for each metal."
+		""
+		"Right-click to put items in, left-click to take them out. Machines can eject straight into a drawer."
+	]
+	"quest.117A307F82BDAAF7.title": "A Tidy Storage"
+	"quest.11BA9710C54F4BEF.quest_desc": [
+		"Every machine has four slots for modules. “Speed” makes it half as fast again, but it needs a bit more power. Four of them make it three times as fast."
+		""
+		"Later you get “Efficiency” for less power and “Yield” for more output."
+	]
+	"quest.11BA9710C54F4BEF.title": "Modules: Faster or Cheaper"
+	"quest.11E65DB92A8B5E85.quest_desc": [
+		"Order four upgrade kits at once. Upgrade whatever is busiest first: arc furnace, crusher, assembler and flywheel."
+		""
+		"A tier 2 flywheel makes 300 instead of 60 FE per tick and gets more out of each coal. So it is often the best place for the next kit."
+		""
+		"By now a proper building is worth it, and so is a look at the chapter “Power”."
+	]
+	"quest.11E65DB92A8B5E85.title": "A Tier 2 Factory"
+	"quest.1216E7176A24592F.quest_desc": [
+		"Four diamond dust, two graphite and some methane grow into three new diamonds in the crystal grower. The mill makes two dust from one diamond, so you gain one every round."
+	]
+	"quest.1216E7176A24592F.title": "Growing Diamonds"
+	"quest.12BAFF112151B0C3.quest_desc": [
+		"Without air you can build things that would otherwise burn at once. First make vacuum tubes from glass, tungsten wire and a titanium plate."
+		""
+		"Two tubes, two magnet coils and two titanium steel plates make one beam tube."
+	]
+	"quest.12BAFF112151B0C3.title": "The Vacuum Chamber"
+	"quest.13082F9A5F8A6A8F.quest_desc": [
+		"The ME terminal is your window into the storage. You need an illuminated panel with glowstone dust, a logic processor and two cores."
+		""
+		"Place it on the side of a cable. It shows nothing yet, because the drive is missing."
+	]
+	"quest.13082F9A5F8A6A8F.title": "The Terminal"
+	"quest.1380241541C122FB.quest_desc": [
+		"The big brother of the wand: it places whole walls, columns and stairs from a distance."
+		""
+		"Sneak and right-click a block and it remembers it. Set size and shape in its menu. It needs power, so charge it first."
+		""
+		"&6Only turns green after:&r “The Magnet” and “The Crystal Zone” (3. The Network)."
+	]
+	"quest.1380241541C122FB.title": "The Building Gadget"
+	"quest.13F01B866C71A141.quest_desc": [
+		"Connect the wireless access point to your ME network. Put the terminal into the small slot in its window and it knows your storage."
+		""
+		"Now you can reach everything from anywhere nearby. If it runs out of power, recharge it in an AE2 charger."
+		""
+		"&6Only turns green after:&r “Light Without Torches” and “The Terminal” (3. The Network)."
+	]
+	"quest.13F01B866C71A141.title": "Storage in Your Hand"
+	"quest.140B14A59C32D11B.quest_desc": [
+		"A fiberglass board gets one graphene, one silver plate and some etchant. Power flows across it almost without loss."
+	]
+	"quest.140B14A59C32D11B.title": "The Graphene Board"
+	"quest.152418BC56C5F7C1.quest_desc": [
+		"Dig a hole of two by two blocks and pour water into two opposite corners. You can take water from it forever."
+		""
+		"Put it close to your building area. Many machines need water later, and you can fill them directly with a bucket."
+	]
+	"quest.152418BC56C5F7C1.title": "Endless Water"
+	"quest.15527E635D58BB41.quest_desc": [
+		"In the particle ring a quantum core, two void steel, a void crystal and a bucket of plasma fuse together. The ring needs 8,000 FE per tick for this."
+		""
+		"In total you need 98 null cores: 16 for each of the six parts and two for the machine itself. Every upgrade kit 5 costs another two."
+	]
+	"quest.15527E635D58BB41.title": "The Null Core"
+	"quest.15A306A7AC1F9F8D.quest_desc": [
+		"Your drill cannot reach the titanium layer yet. But there are two ways."
+		""
+		"Send aluminum through the crusher, mill and magnetic separator: now and then titanium dust drops out. Or break wreck parts from the magnet crane in the crusher."
+		""
+		"With the separator at tier 2 it goes four times as fast. You do not need more than four ingots for now."
+	]
+	"quest.15A306A7AC1F9F8D.title": "Your First Four Titanium Ingots"
+	"quest.15CC52458122CAA3.quest_desc": [
+		"Now everything comes together: fiberglass board, two chips 3, two capacitors, two transistors, one engineering processor and one solder ingot."
+		""
+		"You need two for the first upgrade kit 3. After that there is one in every high tech machine."
+	]
+	"quest.15CC52458122CAA3.title": "Precision Circuit"
+	"quest.16997082402FB579.quest_desc": [
+		"Silicon is what chips are made of. Put two quartz dust and one coal dust into the arc furnace, that gives two silicon."
+		""
+		"If the same furnace also gets ore, set up a second one just for silicon."
+	]
+	"quest.16997082402FB579.title": "Silicon"
+	"quest.16BE5C7871541C55.quest_desc": [
+		"Each drill rod takes the drill one block deeper. With 16 rods you reach the &lOre Belt&r: lead, nickel, silver, gold, quartz, certus quartz, lapis, sulfur and rock salt."
+		""
+		"Click the drill with the rods, or put them in the slot in its menu. It installs them bit by bit. At tier 1 it takes no more than 16."
+		""
+		"The menu shows the layers on the left. Click one and the drill works there. That way you can always go back to iron and copper. In the long run a second drill is better."
+	]
+	"quest.16BE5C7871541C55.title": "Deeper into the Void"
+	"quest.17EE6DAC08469847.quest_desc": [
+		"The screen of the terminal needs glowstone dust. It grows in the crystal grower from two redstone, one gold nugget and a little water."
+		""
+		"Feel free to make more. Blank patterns and many lamps need it too."
+	]
+	"quest.17EE6DAC08469847.title": "Glowstone Dust"
+	"quest.184AF6F682B8F4D7.quest_desc": [
+		"Place the void drill right next to the flywheel. Open the sides of the drill and set the side facing the flywheel to &lEject&r."
+		""
+		"The flywheel only accepts fuel. So the coal moves in on its own and everything else stays in the drill."
+		""
+		"A drill uses 20 FE per tick, the wheel makes 60. The rest is yours."
+		""
+		"&6Only turns green after:&r “Where Does Power Come From?” and “The Void Drill” (1. First Ground)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe flywheel gets its coal on its own&r."
+	]
+	"quest.184AF6F682B8F4D7.title": "The Drill Feeds the Flywheel"
+	"quest.186ADF4F9369D7E5.quest_desc": [
+		"One charged certus quartz, one redstone, one quartz and a little water go into the crystal grower. You get three fluix crystals."
+		""
+		"Fluix carries data. All cables in an ME network are made of it."
+	]
+	"quest.186ADF4F9369D7E5.title": "Fluix Crystals"
+	"quest.18BCB610EE53B3E5.quest_desc": [
+		"The mist catcher collects water without any power, two buckets every 20 seconds. Set one side to “Eject” and put a machine or a tank next to it."
+		""
+		"With power it catches twice as much, and half of that is void mist. You need it in chapter 4."
+	]
+	"quest.18BCB610EE53B3E5.title": "Water on Its Own"
+	"quest.1966B4BBB768F7C3.quest_desc": [
+		"Two ender chests with the same three colours share their contents. Click the buttons on the lid with dye to change the colours."
+		""
+		"Pipes can put things in and take them out. This sends items any distance without a single pipe in between."
+		""
+		"&6Only turns green after:&r “Waystones” and “Blaze Rods” (Life Without Animals)."
+	]
+	"quest.1966B4BBB768F7C3.title": "One Chest in Two Places"
+	"quest.1969184D0DAB12FF.quest_desc": [
+		"The &lFlux Plug&r takes power in, put it on the battery. The &lFlux Point&r gives it out again, put it on a machine."
+		""
+		"Right-click one of them and create a network. Then choose the same network on all devices."
+		""
+		"The cores need eyes of ender. The chapter “Life Without Animals” explains how to get blaze powder for them."
+		""
+		"&6Only turns green after:&r “Flux Dust” and “Blaze Rods” (Life Without Animals)."
+	]
+	"quest.1969184D0DAB12FF.title": "Power Without Cables"
+	"quest.19EA4D877882397B.quest_desc": [
+		"With argon the vacuum chamber turns eight silicon into six rods instead of two. And with diamond dust the wafer cutter gets 20 wafers from two rods instead of twelve."
+		""
+		"For big orders tick only one of the recipes, then the network always uses the good one."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.19EA4D877882397B.title": "More Wafers from Less Silicon"
+	"quest.1A101E53CC3850CD.quest_desc": [
+		"This is where everything comes together: board, chips and wire. Later this machine also makes the processors for your ME network."
+		""
+		"To build it you need gold wire from the wire drawer and a block of redstone."
+	]
+	"quest.1A101E53CC3850CD.title": "The Chip Factory"
+	"quest.1A75551244779F41.quest_desc": [
+		"Sulfur from the ore belt and half a bucket of water make half a bucket of sulfuric acid. Run the recipe twice, then click the machine with an empty bucket."
+		""
+		"The acid soon etches fine lines into a wafer. Later it dissolves metal out of ore."
+	]
+	"quest.1A75551244779F41.title": "Sulfuric Acid"
+	"quest.1B7D82457BD4C24B.quest_desc": [
+		"Big orders need a lot of memory in the CPU and many co-processing units. Each unit lets the network send out one more step at the same time."
+		""
+		"Build a solid box of crafting storages and co-processing units. For the last chapter it should be a big one."
+	]
+	"quest.1B7D82457BD4C24B.title": "Bigger CPUs"
+	"quest.1BD8654EA4DBA063.quest_desc": [
+		"An alloy is a mix of several metals. The alloy furnace makes them from ingots."
+		""
+		"You need iron and copper plates from the rolling mill and an ordinary furnace."
+	]
+	"quest.1BD8654EA4DBA063.title": "The Alloy Furnace"
+	"quest.1C322610CB3CD65F.quest_desc": [
+		"Run an ME cable to a machine. That is all, no bus and no interface. If a second machine stands right next to it, it joins the network too. So a single cable connects a whole row."
+		""
+		"As soon as it works, the bottom of the “Work” tab says “ME network”. A button in the “Sides” tab decides whether results go into the network or stay in the machine."
+		""
+		"Connect your drills as well. Then all ores go into the network on their own."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA machine puts its results into the ME network&r."
+	]
+	"quest.1C322610CB3CD65F.title": "Connecting Machines"
+	"quest.1C6D48A9D151A5A1.quest_desc": [
+		"A drill only works in one layer at a time. Build two more: one stays at the top for iron and copper, one brings quartz and gold."
+		""
+		"Pick the layer on the left of the menu and put a different search sample into each. That way you get exactly what you are missing."
+	]
+	"quest.1C6D48A9D151A5A1.title": "One Drill per Layer"
+	"quest.1CF3732398E86B8F.quest_desc": [
+		"No chicken in sight? Four biomass and two bone meal become an egg in the cell tank. It starts your first cell culture."
+	]
+	"quest.1CF3732398E86B8F.title": "First Comes the Egg"
+	"quest.1D7D616533EF26E9.quest_desc": [
+		"It pulls everything lying on the ground towards you. Turn it on and off with a right-click."
+		""
+		"It does not disturb your machines, because they hand their items on directly."
+		""
+		"&6Only turns green after:&r “The Elevator” and “Deeper into the Void” (1. First Ground)."
+	]
+	"quest.1D7D616533EF26E9.title": "The Magnet"
+	"quest.1FFEB08B28C1DFD7.quest_desc": [
+		"One motor, two steel plates and one sensor make two gripper arms. The test bench makes the sensor."
+		""
+		"&6Only turns green after:&r “Titanium Steel” and “Test Bench and Sensors” (2. First Line)."
+	]
+	"quest.1FFEB08B28C1DFD7.title": "Gripper Arms"
+	"quest.2006E1474BF34DB1.quest_desc": [
+		"Place these in a row: drill, crusher, arc furnace, chest."
+		""
+		"Open the drill and go to “Sides”. Click the side facing the crusher until it says &l“Eject”&r. Do the same on the crusher towards the furnace and on the furnace towards the chest."
+		""
+		"Left and right are as you see them when standing in front of the machine. If it does not work, simply try the other side."
+		""
+		"Whatever the crusher does not accept, such as coal, stays in the drill. Put a chest on a second side and set that to “Eject” too. Or put iron in the search sample and empty the rest now and then."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bDrill, crusher and furnace work on their own&r."
+	]
+	"quest.2006E1474BF34DB1.title": "A Chain Without Pipes"
+	"quest.203A0B4450455DFF.quest_desc": [
+		"It keeps growing in steps: 4k, 16k, 64k and 256k. Each cell holds four times as much as the one before."
+		""
+		"Fluids have their own cells. Build at least one, then acids and gases go into the network instead of tanks."
+	]
+	"quest.203A0B4450455DFF.title": "Bigger Cells"
+	"quest.20CFCA66FE7D9321.quest_desc": [
+		"Put it into the drive and your ME network accepts fluids and gases too. Each cell holds five kinds, about 8,000 buckets in total."
+		""
+		"It is best to build two right away. This chapter brings more than ten kinds together."
+	]
+	"quest.20CFCA66FE7D9321.title": "A Cell for Fluids"
+	"quest.210FEAC0AE6F7AC7.quest_desc": [
+		"A bucket of &lethylene&r gives 160,000 FE, methane 120,000 and bio oil 90,000. A bucket of hydrogen only gives 1,000."
+		""
+		"Making hydrogen in the electrolyzer costs more power than it returns. Only burn it when it is left over."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.210FEAC0AE6F7AC7.title": "Which Fuel Is Worth It?"
+	"quest.21A8F8D7E2724FE9.quest_desc": [
+		"Power is called FE here. Every machine shows in its window how much FE per tick it draws. Twenty ticks are one second."
+		""
+		"Add up what should run at the same time and always build a little more than that. If power runs short nothing breaks, things just run slower or wait."
+		""
+		"&6Only turns green after:&r “Push It and Heat It” (1. First Ground)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.21A8F8D7E2724FE9.title": "Where Does Power Come From?"
+	"quest.21ED7FFD7647F025.quest_desc": [
+		"The same for everything that grows on the ground: wheat, carrots, sugar cane, cactus, bamboo, flowers, mushrooms and kelp."
+		""
+		"One seed as a sample is enough. Flowers also supply your dyes."
+	]
+	"quest.21ED7FFD7647F025.title": "The Plant Chamber"
+	"quest.22156365B23EE2F3.quest_desc": [
+		"Chlorine and hydrogen make hydrochloric acid in the mixing reactor. Fluorite and hydrochloric acid make etchant."
+		""
+		"Etchant removes exactly those parts of the wafer that should not stay."
+	]
+	"quest.22156365B23EE2F3.title": "Hydrochloric Acid and Etchant"
+	"quest.22D58DB2742BED6B.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_power.png width:192 height:108 align:center}"
+		""
+		"Turbines and batteries in rows. Keep the solar tower outside, its heliostats need open sky."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Power Hall&r."
+	]
+	"quest.22D58DB2742BED6B.title": "Power Hall"
+	"quest.233A44E463767AA9.quest_desc": [
+		"For crafting table recipes, such as whole machines, you need the classic AE2 way: a pattern provider with a molecular assembler right next to it."
+		""
+		"Write the pattern in the encoding terminal, again with the plus sign in JEI, and put it into the provider."
+		""
+		"Our machines support this too. Set them to &l“Provider”&r and they offer nothing themselves and only take what the provider next to them delivers."
+	]
+	"quest.233A44E463767AA9.title": "Crafting Table Recipes"
+	"quest.238E0CD178236CEF.quest_desc": [
+		"The separation column splits a fluid into its parts. Water becomes ultrapure water, which keeps chips and crystals clean."
+		""
+		"Better build two: one for water, one for bio oil. Lock them with “Only this recipe” so nothing gets mixed up."
+	]
+	"quest.238E0CD178236CEF.title": "The Separation Column"
+	"quest.23C50D4DADDE2031.quest_desc": [
+		"Four coal dust become graphite in the arc furnace. One graphite and one copper wire make four resistors in the assembler."
+	]
+	"quest.23C50D4DADDE2031.title": "Graphite and Resistors"
+	"quest.2725C6B516D1F757.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_datacenter.png width:192 height:108 align:center}"
+		""
+		"The shelves take drives, and the glass hall in the middle fits a controller of up to 7 by 7 by 7 blocks."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: ME Data Center&r."
+	]
+	"quest.2725C6B516D1F757.title": "ME Data Center"
+	"quest.277A7DCE9740BB0B.quest_desc": [
+		"All 16 dyes are available from the start: white from bone meal, black from two coal, red, yellow and blue from flowers. One flower and two bone meal make two flowers."
+		""
+		"Concrete does not need to touch water. Put eight concrete powder around a water bucket in the crafting table, the bucket stays."
+	]
+	"quest.277A7DCE9740BB0B.title": "Dyes and Concrete"
+	"quest.27B667A0EEC65D91.quest_desc": [
+		"Put one wafer and one gold nugget into the lithograph and add some sulfuric acid. The wafer cutter then cuts the finished wafer again."
+		""
+		"If the acid is still in the mixing reactor, place the lithograph next to it and set the side between them to “Eject”. That works with fluids too."
+	]
+	"quest.27B667A0EEC65D91.title": "Chip 2"
+	"quest.2990E633130BA0B7.quest_desc": [
+		"The ME crafting terminal has a crafting table built in. Click the plus sign on a recipe in JEI and it fills itself from the network."
+	]
+	"quest.2990E633130BA0B7.title": "Crafting from Storage"
+	"quest.2A28F0016EF2BD19.quest_desc": [
+		"The menu has an “Undo” button. It takes down your last building and gives back all the material. This works for your last five buildings."
+		""
+		"Chests and machines in the way are never built over. So you cannot break anything."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.2A28F0016EF2BD19.title": "Changed Your Mind"
+	"quest.2B50AA18E2BEC86D.quest_desc": [
+		"Most starting islands have spawn eggs for chickens, sheep and cows in the chest. Build a fence first, then place the animals inside. Otherwise they walk off the edge."
+		""
+		"Sheep give wool, cows give leather. If you chose the island “Alone in the Void” there are no animals. That is fine: a smoker turns rotten flesh into leather, and later you grow everything in the cell tank."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.2B50AA18E2BEC86D.title": "Your First Animals"
+	"quest.2C14EBD93B43A63B.quest_desc": [
+		"This is where chemistry begins. The mixing reactor stirs fluids and solid materials together."
+		""
+		"Every fluid has its own tank in the menu. Shift and right-click a tank to empty it if it holds the wrong thing."
+	]
+	"quest.2C14EBD93B43A63B.title": "The Mixing Reactor"
+	"quest.2C73DF925E39F809.quest_desc": [
+		"Two tungsten, two graphite, one cobalt and some argon make three tungsten carbide in the alloy furnace."
+		""
+		"The recipe needs 240 FE per tick, and more at higher tiers. Check first whether your power plant can keep up."
+	]
+	"quest.2C73DF925E39F809.title": "Tungsten Carbide"
+	"quest.2CA9404C76C23871.quest_desc": [
+		"In the foundry two iron make three rods, and two steel even make eight."
+		""
+		"Start a supply now. The drill needs 48 in total for the next layer, plus an upgrade kit from the next chapter."
+	]
+	"quest.2CA9404C76C23871.title": "Cheap Drill Rods"
+	"quest.2D25CE7B766D88C7.quest_desc": [
+		"This is the longest breeding in the pack: four chorus fruit, two turtle scutes and two void crystals."
+		""
+		"You grow the scute from two plastic sheets and kelp. Void crystals come from drills in layer 5."
+		""
+		"The loot simulator continues with the first shell. Two shells and a chest make a shulker box, and the World Machine needs 64 of them."
+		""
+		"&6Only turns green after:&r “Chorus Fruit”, “The Void Floor” (5. Megafactory) and “Plastic” (4. Chemistry and Electronics)."
+	]
+	"quest.2D25CE7B766D88C7.title": "Shulker Shells"
+	"quest.2DCC5B2C5CDF5061.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_electronics.png width:192 height:108 align:center}"
+		""
+		"Wafer cutter, lithograph, assembler, chip factory and test bench under one roof. Put a single ME cable into the floor duct and the whole line is connected."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Electronics Cleanroom&r."
+	]
+	"quest.2DCC5B2C5CDF5061.title": "Electronics Cleanroom"
+	"quest.2E35C8523DA02A7B.quest_desc": [
+		"Place two elevator blocks exactly above each other. Stand on one: jump to go up, sneak to go down."
+		""
+		"It works across many floors and needs no power."
+	]
+	"quest.2E35C8523DA02A7B.title": "The Elevator"
+	"quest.2E91365493B93377.quest_desc": [
+		"Place the void drill directly next to the flywheel. It uses power to pull ores out of the void, about 30 per minute."
+		""
+		"It does not matter what is below it. It looks best at the edge of your island, where you can see the rods reach into the depths."
+		""
+		"You do not need drill rods yet. The top layer is called &lDrift Rock&r and gives iron, copper, coal, tin and redstone."
+	]
+	"quest.2E91365493B93377.title": "The Void Drill"
+	"quest.2EB62411FB707903.quest_desc": [
+		"A thousand cleanroom panels are more than enough for a starter hall. They cost little more than gravel, sand and dye."
+		""
+		"&6Only turns green after:&r “Show What Your Factory Can Do” and “Preparing Material” (Buildings at the Push of a Button)."
+	]
+	"quest.2EB62411FB707903.title": "Enough for a Hall"
+	"quest.2EBF2948CA994129.quest_desc": [
+		"Four silicon grow into one rod here. That takes 15 seconds. One rod becomes six wafers, so one is enough to start."
+	]
+	"quest.2EBF2948CA994129.title": "A Silicon Rod"
+	"quest.2EFC13EB156552CF.quest_desc": [
+		"At tier 3 every machine runs 16 jobs at once. You need three things for it: the precision circuit (top), titanium steel (middle) and a gripper arm."
+		""
+		"There are many gases and acids here. The easiest place to store them is a fluid cell in the ME network. Connect all chemistry machines to the network and they fetch their ingredients themselves."
+		""
+		"At the very bottom you find two optional steps for even more metal from your ore."
+		""
+		"&6Only turns green after:&r “Your First Order” (3. The Network)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.2EFC13EB156552CF.title": "Next Goal: Tier 3"
+	"quest.2F1E0816AB11FCD9.quest_desc": [
+		"The quests have given you plenty of experience levels by now. Here they become efficiency and unbreaking on your tools."
+		""
+		"Bookshelves around it improve the offers. Wood and sugar cane for them come from your chambers."
+	]
+	"quest.2F1E0816AB11FCD9.title": "The Enchanting Table"
+	"quest.30428846A465BAD1.quest_desc": [
+		"Click a wall or floor with it and it adds a whole row of the same blocks. It takes the blocks from your inventory."
+		""
+		"This way you extend your island in seconds, without balancing on the edge."
+	]
+	"quest.30428846A465BAD1.title": "The Construction Wand"
+	"quest.30DA5D9DC98398F7.quest_desc": [
+		"Graphene is a layer of carbon only one atom thick. The rolling mill presses it from four graphite and some argon."
+	]
+	"quest.30DA5D9DC98398F7.title": "Graphene"
+	"quest.320F3BA6475F5C85.quest_desc": [
+		"Did you use your iron for something else? Then smelt gravel in a furnace. Each block gives one iron nugget, nine nuggets are one ingot."
+		""
+		"It is slow, but you can never get stuck. You get copper and redstone from the quests if you do them in order."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.320F3BA6475F5C85.title": "If You Run Out of Iron"
+	"quest.34039BC30F3AA669.quest_desc": [
+		"Every machine has five tiers. At tier 1 it does one recipe at a time, at tier 2 four at once, then 16, 64 and at tier 5 even 256."
+		""
+		"You never have to rebuild it. You hold an upgrade kit and click the machine. You make your first one in chapter 3."
+		""
+		"A machine keeps its tier, its contents and all settings when you break it. You can move house at any time."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.34039BC30F3AA669.title": "Machines Grow With You"
+	"quest.3403D37ECB57ADD9.quest_desc": [
+		"Sand turns into glass in a furnace. You need two for the arc furnace and more for later machines."
+	]
+	"quest.3403D37ECB57ADD9.title": "Glass"
+	"quest.343BF9E822B6A361.quest_desc": [
+		"It grows crystals: silicon rods now, later certus, fluix, diamonds and pure metal crystals."
+		""
+		"Many of its recipes need water. Simply click the machine with a water bucket."
+	]
+	"quest.343BF9E822B6A361.title": "The Crystal Grower"
+	"quest.3489BACC75AF92BB.quest_desc": [
+		"A crafting table for your pocket. Right-click opens it anywhere. There are also versions of the stonecutter, the anvil and other tables."
+	]
+	"quest.3489BACC75AF92BB.title": "A Crafting Table on a Stick"
+	"quest.34BF04BCBCB5A56D.quest_desc": [
+		"The same machine presses half a bucket of bio oil from eight biomass and a little water."
+		""
+		"It is the base for rubber and later for plastic. It also burns well, in case you build a gas turbine."
+	]
+	"quest.34BF04BCBCB5A56D.title": "Bio Oil"
+	"quest.34F758D2FF18D427.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_complex.png width:192 height:108 align:center}"
+		""
+		"95 by 95 blocks and about 31,500 blocks of material: halls, corridors, yards and storage as one single complex."
+		""
+		"It is best to build it from the ME network and to stock up on panels and glass first. Choose the place well, your whole factory will stand here."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe complete works is built&r."
+	]
+	"quest.34F758D2FF18D427.title": "The Complete Works"
+	"quest.35AF4B7AFA3625B1.quest_desc": [
+		"Almost every machine contains a &lMachine Frame 1&r: four iron, two copper and two redstone."
+		""
+		"Make two. One becomes your power plant, the other your drill. The iron from the starting chest is enough for this on every island."
+	]
+	"quest.35AF4B7AFA3625B1.title": "The First Frames"
+	"quest.3656A1203F412827.quest_desc": [
+		"An ender pearl, two nutrient substrate and purple dye become a chorus flower in the cell tank. As a sample in the plant chamber it bears fruit."
+		""
+		"You need the fruit later for shulker shells."
+	]
+	"quest.3656A1203F412827.title": "Chorus Fruit"
+	"quest.365C185B0F8C270D.quest_desc": [
+		"Press &lM&r to open the map. Click the button for claimed chunks and drag the mouse over your island. Now it is yours."
+		""
+		"Hold shift while doing so and the area always stays loaded. Your machines keep working even when you are far away."
+		""
+		"Up to 100 chunks of 16 by 16 blocks can always stay loaded."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy factory is marked as always loaded&r."
+	]
+	"quest.365C185B0F8C270D.title": "Map and Claims"
+	"quest.3879AC5CF7071741.quest_desc": [
+		"The solar tower needs no fuel. Place it under the open sky and spread heliostats within 12 blocks around it."
+		""
+		"Each mirror adds 12 FE per tick, and tier 1 counts up to 16 of them. The sky above every heliostat must be clear."
+		""
+		"At night it only gives off its leftover heat. A battery gets you through to morning."
+		""
+		"&6Only turns green after:&r “The Battery”, “A Lens” (2. First Line), “Motors” (2. First Line), “Solder and Invar” (2. First Line) and “Steel” (2. First Line)."
+	]
+	"quest.3879AC5CF7071741.title": "Power from the Sun"
+	"quest.38B03FFC94829FC3.quest_desc": [
+		"One iron ingot and two coal dust make one steel ingot. The mill makes coal dust from coal or charcoal."
+		""
+		"You need steel all the time from now on. It is best to set up a second alloy furnace and lock it to steel with “Only this recipe”."
+	]
+	"quest.38B03FFC94829FC3.title": "Steel"
+	"quest.392C5D9829A07F8D.quest_desc": [
+		"The assembler builds battery cells from lithium, graphite, aluminum and sulfuric acid. You find lithium in the crystal zone."
+		""
+		"Two cells go into the efficiency module. One of them lowers the power use of a machine by a quarter."
+	]
+	"quest.392C5D9829A07F8D.title": "Batteries and Efficiency"
+	"quest.394DD6DB1AAB49A7.quest_desc": [
+		"The chip factory makes AE2 processors directly, without any presses: one chip 1, one redstone, plus gold for the logic processor or certus quartz for the calculation processor. You always get three."
+		""
+		"With a diamond you get the engineering processor. You need that one for the drive soon."
+	]
+	"quest.394DD6DB1AAB49A7.title": "Three Processors"
+	"quest.3962F9FAA4C90C6D.quest_desc": [
+		"Put the cooking pot on a stove or a campfire. Stews and soups keep you full for long and often add a nice effect."
+		""
+		"JEI shows what you can cook when you look up the uses of the pot."
+	]
+	"quest.3962F9FAA4C90C6D.title": "Real Cooking"
+	"quest.39CADEEAB59BF753.quest_desc": [
+		"192 rods, and the drill reaches the floor of the void. Here you find iridium, ancient debris for netherite and the rare &lvoid crystals&r."
+		""
+		"Put a void crystal into the search sample as soon as you have the first one. You will need a lot of them."
+	]
+	"quest.39CADEEAB59BF753.title": "The Void Floor"
+	"quest.3A28E0FD0B014BE1.quest_desc": [
+		"Are 256k cells no longer enough? MEGA Cells goes further: 1M, 4M, 16M, 64M and 256M. One 256M cell replaces a thousand 256k cells."
+		""
+		"You need sky steel for it: throw charged certus quartz, iron and sky stone into lava together. The AE2 Inscriber makes the accumulation processor."
+	]
+	"quest.3A28E0FD0B014BE1.title": "MEGA Cells"
+	"quest.3A3C4391DFD5F3DF.quest_desc": [
+		"It burns gases and bio oil and makes 400 FE per tick even at tier 1. At tier 5 it is 250,000."
+		""
+		"Bring in the fuel with a pipe. A nutrient mixer making bio oil is enough to begin with."
+		""
+		"&6Only turns green after:&r “More from Coal”, “Bio Oil” (3. The Network), “Advanced Circuit” (3. The Network) and “Machine Frame 2” (3. The Network)."
+	]
+	"quest.3A3C4391DFD5F3DF.title": "The Gas Turbine"
+	"quest.3A44A39279BC9081.quest_desc": [
+		"Glass and quartz dust become quartz fiber, and with fluix they become cables."
+		""
+		"The energy acceptor brings power into the ME network. Place it next to a flywheel or run a pipe to it."
+	]
+	"quest.3A44A39279BC9081.title": "Cables and Power"
+	"quest.3AF25BDF21E4D7E7.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_world.png width:192 height:108 align:center}"
+		""
+		"The right setting for the final project. The middle is free for 15 by 15 blocks and 20 blocks of height. The cube of the World Machine fits in with plenty of space around it."
+		""
+		"&6Only turns green after:&r “The Complete Works” and “The Final Project” (6. The World Machine)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe hall of the World Machine is built&r."
+	]
+	"quest.3AF25BDF21E4D7E7.title": "Hall of the World Machine"
+	"quest.3B8CB332CBEADBB9.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_drill.png width:192 height:108 align:center}"
+		""
+		"It belongs at the edge of your island, with the control room on solid ground. In the middle is a hole of three by three blocks that is open all the way down."
+		""
+		"This is the best place for your drills, and you can watch the rods at work."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Drilling Platform&r."
+	]
+	"quest.3B8CB332CBEADBB9.title": "Drilling Platform"
+	"quest.3C55408E6B13C3B1.quest_desc": [
+		"Nine ingots. The alloy furnace needs only half as much netherite scrap for them as the crafting table. Put it somewhere you will see it often."
+		""
+		"&6Only turns green after:&r “A Thousand Diamonds” and “Netherite” (5. Megafactory)."
+	]
+	"quest.3C55408E6B13C3B1.title": "A Block of Netherite"
+	"quest.3C6D0647F54731F9.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_smelter.png width:192 height:108 align:center}"
+		""
+		"For arc furnaces, alloy furnaces, the foundry and the rolling mill. You always need more of those than you think."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Smelting Hall&r."
+	]
+	"quest.3C6D0647F54731F9.title": "Smelting Hall"
+	"quest.3CB0B6175DCD224D.quest_desc": [
+		"No diamonds yet? Then use an &lME chest&r instead of the drive. It holds a single storage cell and only needs a second terminal as an ingredient."
+		""
+		"Connect it to the energy acceptor and the terminal. You already have a small ME network, and you can connect machines to it too. Later you move the cell into the drive."
+	]
+	"quest.3CB0B6175DCD224D.title": "A Network Without Diamonds"
+	"quest.3D99AB3C83E17577.quest_desc": [
+		"At tier 2 the tower counts 32 mirrors and each brings 40 FE per tick. That is 1,280 FE in total, and it does not cost you a single coal."
+		""
+		"The mirrors turn with the sun. It is worth stopping to watch them once."
+		""
+		"&6Only turns green after:&r “Power from the Sun” and “Your First Upgrade Kit” (3. The Network)."
+	]
+	"quest.3D99AB3C83E17577.title": "A Field of Mirrors"
+	"quest.3E99F6463AB3C099.quest_desc": [
+		"Put a template on the left, a diamond for example. It is not used up. Nine templates fit."
+		""
+		"A simple item costs one million FE, rare ones cost more. The price is shown next to the template."
+		""
+		"With “Stock” you decide how many of each template it keeps ready. If it is connected to the ME network you can also order single items there. Each order then uses one void dust."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe World Machine has made its first item&r."
+	]
+	"quest.3E99F6463AB3C099.title": "Something from Nothing"
+	"quest.3EE666D9E33061AF.quest_desc": [
+		"There is a text field at the top of the menu. Type what you want and press Enter. Each time you get a new variant. German words are understood best, for example “Lagerhalle 30x40 mit Keller” for a warehouse with a cellar."
+		""
+		"In the tab “Adjust” you set size, style, colour and roof yourself. Under “Draw” you can even paint your own floor plan."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.3EE666D9E33061AF.title": "Your Own Wish"
+	"quest.3F293FB6BAD35E2D.quest_desc": [
+		"The flywheel is your first power plant. It stores momentum and turns it into power, up to 60 FE per tick. &lFE&r is the unit for power, one tick is a twentieth of a second."
+		""
+		"It passes its power to everything placed directly next to it. You do not need cables yet."
+	]
+	"quest.3F293FB6BAD35E2D.title": "The Flywheel"
+	"quest.3FE2971E201C8885.quest_desc": [
+		"The assembler builds all six world parts. The amounts are so large that they only fit into its slots from tier 3 on. JEI shows the tier you need."
+		""
+		"One part draws 20,000 FE per tick and takes ten minutes at tier 1. At tier 4 or 5 it is almost twice as fast."
+		""
+		"Give this assembler its own power supply, best a flux point or a battery right next to it."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.3FE2971E201C8885.title": "How to Make the World Parts"
+	"quest.402831642D36BDB1.quest_desc": [
+		"A board holds the parts and connects them. The assembler makes two from one copper plate and one paper."
+		""
+		"Paper comes from sugar cane. The rolling mill gets twice as much paper out of three canes as the crafting table."
+	]
+	"quest.402831642D36BDB1.title": "The Copper Board"
+	"quest.40E3E472EC366FE1.quest_desc": [
+		"Two graphene boards, four chips 5, one quantum core, two quantum circuits, four superconductor wires and liquid helium. The test bench has the last word again."
+		""
+		"No more technology fits on a board. Only the last chapter is left now."
+	]
+	"quest.40E3E472EC366FE1.title": "Null Circuit"
+	"quest.41AB5BE216D01B81.quest_desc": [
+		"Equal parts of hydrogen and argon get so hot in the ring that they become plasma."
+		""
+		"You can burn it in the plasma reactor, which delivers 200,000 FE per tick. See the chapter “Power” for more."
+	]
+	"quest.41AB5BE216D01B81.title": "Plasma"
+	"quest.41D579B7D7BDFE15.quest_desc": [
+		"Cells grow in nutrient solution here. The cell tank replaces every animal."
+		""
+		"Connect a tank or a second nutrient mixer, because it needs nutrient solution all the time."
+		""
+		"&6Only turns green after:&r “Nutrient Solution”, “Your First Upgrade Kit” (3. The Network) and “The Crystal Zone” (3. The Network)."
+	]
+	"quest.41D579B7D7BDFE15.title": "The Cell Tank"
+	"quest.42736AE8F033AB21.quest_desc": [
+		"To craft something, the network needs a computer, the &lcrafting CPU&r. A single 1k crafting storage on a cable is enough to start."
+		""
+		"Each CPU handles one job at a time. Build two or three later. Bigger jobs need more memory, so put more crafting storages together into a solid box."
+	]
+	"quest.42736AE8F033AB21.title": "A Computer for Crafting"
+	"quest.43479702BD400933.quest_desc": [
+		"It cuts whatever is too fine or too hard for a blade. You need a block of diamond and two sensors."
+		""
+		"It turns two graphite and one plastic granulate into three carbon fibers."
+	]
+	"quest.43479702BD400933.title": "The Laser Cutter"
+	"quest.439DB3691DD48E8F.quest_desc": [
+		"At the end of this chapter you have an &lME network&r. It is a storage where everything is in one place. You order an item there, and your machines build it on their own with all the steps in between."
+		""
+		"First you need a better circuit and a better frame. The circuit is made along the top, the frame along the bottom. You can work on both at once."
+		""
+		"&6Only turns green after:&r “Three Ingots per Ore” (2. First Line)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.439DB3691DD48E8F.title": "A Storage That Thinks"
+	"quest.440E5D0554E7D139.quest_desc": [
+		"The centrifuge spins five salts into eight concentrates. With ultrapure water they grow into pure metal in the crystal grower."
+		""
+		"You cannot get more than eight ingots out of one ore. The full chain is most worthwhile for rare metals."
+	]
+	"quest.440E5D0554E7D139.title": "Eight Ingots per Ore"
+	"quest.44539701423FB53D.quest_desc": [
+		"White, bright and clean: eight white concrete and one iron become 16 cleanroom panels. There are tiles, frames, glass, grates and lights as well."
+		""
+		"The halls from the chapter “Buildings at the Push of a Button” are made of exactly these blocks."
+	]
+	"quest.44539701423FB53D.title": "The Cleanroom Look"
+	"quest.447AB11A311784C1.quest_desc": [
+		"Flux Networks sends power without cables, even from one island to another. You craft the dust at the crafting table: one obsidian in the middle, eight redstone around it."
+	]
+	"quest.447AB11A311784C1.title": "Flux Dust"
+	"quest.44B22EC22E09AB07.quest_desc": [
+		"When your network grows beyond eight devices, you need a controller. It provides 32 channels on every side. A glass cable carries eight of them, a dense cable all 32."
+		""
+		"Smelt the sky stone smooth in a furnace first."
+		""
+		"Tip: point at any AE2 item in your inventory and hold &lG&r. The guide of that mod opens."
+	]
+	"quest.44B22EC22E09AB07.title": "The ME Controller"
+	"quest.44F6FBC7C9868603.quest_desc": [
+		"These lamps always glow and need no power. You can dye them in any colour, and there are flat ones for walls and ceilings."
+		""
+		"Press &lF8&r to see where it is still dark enough for monsters."
+		""
+		"&6Only turns green after:&r “The Magnet” and “Charged Certus Quartz” (3. The Network)."
+	]
+	"quest.44F6FBC7C9868603.title": "Light Without Torches"
+	"quest.45289B889A46164D.quest_desc": [
+		"Place the nutrient mixer right next to the tree chamber. Let the chamber eject towards it and set the mixer to “Only this recipe”: leaves to biomass."
+		""
+		"Move the logs into a chest with a filtered pipe, otherwise they clog the mixer."
+	]
+	"quest.45289B889A46164D.title": "Self-Running Biomass"
+	"quest.4713D0AC82A1E21D.quest_desc": [
+		"Till dirt next to water and plant the wheat seeds. Tap sneak beside them and the wheat grows at once. Three wheat make one bread."
+		""
+		"Wheat seeds, a dye and bone meal also make other seeds at the crafting table, for example carrots with yellow or potatoes with light gray."
+	]
+	"quest.4713D0AC82A1E21D.title": "Something to Eat"
+	"quest.47226F11FE8C0E35.quest_desc": [
+		"An energy cell on the cable stores power for the network. It will not go dark at once when the flywheel stops for a moment."
+	]
+	"quest.47226F11FE8C0E35.title": "A Small Buffer"
+	"quest.47373B6999A72C77.quest_desc": [
+		"You do not have to go to the Nether for this. Four gunpowder, two sulfur and one gold ingot become the first blaze rod in the cell tank."
+		""
+		"It goes into the loot simulator as a sample, which then makes new ones all the time."
+		""
+		"Blaze powder and ender pearls make eyes of ender, and those give you wireless power and the ender chest."
+	]
+	"quest.47373B6999A72C77.title": "Blaze Rods"
+	"quest.4751E21542FF0B89.quest_desc": [
+		"Whatever goes in is gone. With a filter it only destroys what you choose."
+		""
+		"Put it at the end of a pipe and spare gravel never clogs your chain again."
+	]
+	"quest.4751E21542FF0B89.title": "The Trash Can"
+	"quest.47D7EBD616E71C01.quest_desc": [
+		"Give the mist catcher power and it also catches void mist. In its menu you choose how much of the catch is mist. Turn it all the way up."
+		""
+		"The separation column splits it into nitrogen, argon and helium. Argon protects hot metal from the air. Keep the helium as well, it becomes precious later."
+		""
+		"&6Only turns green after:&r “The Separation Column” and “Water on Its Own” (2. First Line)."
+	]
+	"quest.47D7EBD616E71C01.title": "Argon from the Mist"
+	"quest.4807F32A39F3886D.quest_desc": [
+		"The acid bath leaves spent acid behind. When its tank is full, the machine stops."
+		""
+		"Send it through a separation column. You get part of the acid back, plus some copper and silver now and then."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA separation column processes spent acid&r."
+	]
+	"quest.4807F32A39F3886D.title": "Getting Acid Back"
+	"quest.487F41ECD9409FED.quest_desc": [
+		"It stores two million FE and catches whatever you do not need right now. Big machines keep running even if they draw a lot for a moment."
+		""
+		"It gives power at the front and takes it in on all other sides. So point its front at the machines."
+		""
+		"With upgrade kits it holds 20 million, 200 million and much more."
+		""
+		"&6Only turns green after:&r “The Drill Feeds the Flywheel” and “Treasures of the Ore Belt” (2. First Line)."
+	]
+	"quest.487F41ECD9409FED.title": "The Battery"
+	"quest.48F136F077A24F7D.quest_desc": [
+		"Six tungsten carbide plates, four carbon fibers and one frame 3. The foundry needs 400 FE per tick for this."
+	]
+	"quest.48F136F077A24F7D.title": "Machine Frame 4"
+	"quest.494F772F75B4D551.quest_desc": [
+		"Put the exposed wafer back into the wafer cutter. It cuts it into four chips."
+		""
+		"It works like this at every tier: cut, expose, cut again. Only the ingredients get finer."
+	]
+	"quest.494F772F75B4D551.title": "The First Chip"
+	"quest.496877D81E57DED1.quest_desc": [
+		"It prints resources from plasma. Put in a sample, for example raw iridium or a diamond. It is not used up."
+		""
+		"That way you get exactly the resource you are missing."
+	]
+	"quest.496877D81E57DED1.title": "The Matter Printer"
+	"quest.49F7E116E4B7062F.quest_desc": [
+		"One flywheel makes 60 FE per tick. The drill needs 20, so does a crusher, and the arc furnace needs 30. Add it up and you know when it gets tight."
+		""
+		"Build two more wheels and place them next to your machines. If there is too little power nothing breaks, it only runs slower."
+	]
+	"quest.49F7E116E4B7062F.title": "Two Wheels Are Better"
+	"quest.4A0163E8D8A97B61.quest_desc": [
+		"The small repair talisman slowly mends everything you carry. It only has to be in your inventory."
+		""
+		"Later there is a stronger version that works faster."
+	]
+	"quest.4A0163E8D8A97B61.title": "Tools Repair Themselves"
+	"quest.4C2A15B5A020424D.quest_desc": [
+		"Thirty upgrade kits of the highest tier, one for every kind of machine. Feel free to use them all afterwards."
+		""
+		"A tier 5 factory is not only faster, it also does far more at once in every run."
+		""
+		"&6Only turns green after:&r “Fine Electronics” and “Upgrade Kit 5” (6. The World Machine)."
+	]
+	"quest.4C2A15B5A020424D.title": "Everything at Tier 5"
+	"quest.4E512B25973999E7.quest_desc": [
+		"Wood, food, leather, pearls, blaze rods: at some point you need lots of all of it. This chapter shows you the machines for that."
+		""
+		"The principle is always the same: a single piece serves as a &lsample&r. It sits in its own slot, is never used up, and the machine multiplies it."
+		""
+		"Start with the two chambers as soon as you have your first circuit."
+		""
+		"&6Only turns green after:&r “Basic Circuit” (2. First Line)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.4E512B25973999E7.title": "No Barn, No Mob Farm"
+	"quest.4F351D216DFBB8CF.quest_desc": [
+		"This time a wafer 3 is exposed once more, with electrum wire and graphene. One wafer only gives three chips now."
+		""
+		"Electrum is a mix of gold and silver."
+	]
+	"quest.4F351D216DFBB8CF.title": "Chip 4"
+	"quest.4F7E7F4BB819F7D5.quest_desc": [
+		"The cube is 5 by 5 by 5 blocks and hollow inside. The edges need 44 world casing. The faces hold 53 blocks, world glass looks best."
+		""
+		"In the faces you may also use casing, ME cables and batteries. If the glass is too expensive, use casing everywhere and finish the glass part of this quest later."
+	]
+	"quest.4F7E7F4BB819F7D5.title": "Casing and Glass"
+	"quest.505D6AD53F8D5057.quest_desc": [
+		"One pearl as a sample is enough. You get it from an enderman, with luck from the magnet crane, or you grow it in the cell tank from rotten flesh, two emeralds and void dust."
+		""
+		"Start a stock now. The World Machine needs 256 of them later."
+	]
+	"quest.505D6AD53F8D5057.title": "Endless Pearls"
+	"quest.507360865F8B1799.quest_desc": [
+		"The nutrient mixer turns two biomass, one bone meal and a bucket of water into a bucket of nutrient solution."
+		""
+		"Fill it into the chambers instead of water. Everything grows faster and you harvest about three times as much."
+		""
+		"You get bone meal from bones, which the magnet crane and skeletons supply."
+		""
+		"&6Only turns green after:&r “The Tree Chamber”, “The Plant Chamber” and “The Nutrient Mixer” (3. The Network)."
+	]
+	"quest.507360865F8B1799.title": "Nutrient Solution"
+	"quest.5139239E6075A0BB.quest_desc": [
+		"Big halls do not fit into your inventory. Sneak and click a chest with the blueprint and it takes the material from there."
+		""
+		"Later you click a device of your ME network instead. Then you build straight from your whole storage."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe blueprint is linked to a chest or the ME network&r."
+	]
+	"quest.5139239E6075A0BB.title": "Building from a Chest"
+	"quest.516A4FC831844AC5.quest_desc": [
+		"There is nothing below you. No ground, no caves, no villages. Everything you need comes out of the void with machines."
+		""
+		"This book guides you through the whole pack. Large and square icons are the main path. Round icons are optional but often useful."
+		""
+		"When a quest is done, click its reward here to collect it."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.516A4FC831844AC5.title": "Welcome to the Void"
+	"quest.5259A93AA16E119F.quest_desc": [
+		"Four steel plates, two rubber and one machine frame 1 go into the foundry."
+		""
+		"One goes into the upgrade kit right away. Keep the second one for chapter 4."
+	]
+	"quest.5259A93AA16E119F.title": "Machine Frame 2"
+	"quest.52851F6DD07DF177.quest_desc": [
+		"Place a waystone at home and one at your building site. Click both once, then you travel between them with a click."
+	]
+	"quest.52851F6DD07DF177.title": "Waystones"
+	"quest.53537928106254E9.quest_desc": [
+		"Others build houses from them. You need them for lasers, quantum cores and drill rods."
+		""
+		"&6Only turns green after:&r “A Thousand Steel” and “Growing Diamonds” (4. Chemistry and Electronics)."
+	]
+	"quest.53537928106254E9.title": "A Thousand Diamonds"
+	"quest.53A6D4FC8C5C3E49.quest_desc": [
+		"One copper board, one chip and two copper wires make your first circuit. Congratulations, that was your first long chain!"
+		""
+		"From now on almost every new machine needs one. Let the line run for a few minutes and keep ten in reserve."
+	]
+	"quest.53A6D4FC8C5C3E49.title": "Basic Circuit"
+	"quest.53E062E514293B9D.quest_desc": [
+		"One chip 2, one lens, one gold wire and one amethyst shard make two laser diodes."
+		""
+		"Grow amethyst in the crystal grower from two quartz dust, one iron nugget and water."
+	]
+	"quest.53E062E514293B9D.title": "Laser Diodes"
+	"quest.54047B8C665C9F19.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_ore.png width:192 height:108 align:center}"
+		""
+		"Long rows for crusher, mill, magnetic separator, acid bath and centrifuge. Place the machines in the order of the chain and they can eject straight into each other."
+		""
+		"The large version has room for several chains side by side."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Ore Processing&r."
+	]
+	"quest.54047B8C665C9F19.title": "Ore Processing"
+	"quest.547C6294779EEA35.quest_desc": [
+		"First the null fluid: two void crystals, liquid helium and void mist in the mixing reactor."
+		""
+		"Then tungsten carbide, iridium, void dust and null fluid go into the alloy furnace. Grind void crystals to get the void dust."
+		""
+		"The recipe needs 2,000 FE per tick."
+	]
+	"quest.547C6294779EEA35.title": "Void Steel"
+	"quest.5555E470F74CD20B.quest_desc": [
+		"The lithograph needs a wafer, a gold wire, photoresist and etchant. After that the wafer cutter cuts it with some ultrapure water."
+		""
+		"It is best to order this in the terminal. If all recipes are ticked, the network works out the whole chain down to the quartz."
+	]
+	"quest.5555E470F74CD20B.title": "Chip 3"
+	"quest.55721EF5F77D64D9.quest_desc": [
+		"The tick is enough almost every time. If you want to decide which ingredient the network uses, write your own pattern."
+		""
+		"Put a blank pattern into the ME pattern encoding terminal. Find the recipe in JEI and click the plus sign: it fills in everything correctly. Then click “Encode Pattern”."
+		""
+		"Set the machine to &l“Own patterns”&r under “Recipes and ME” and put the pattern straight into the machine. Nine of them fit."
+	]
+	"quest.55721EF5F77D64D9.title": "Own Patterns"
+	"quest.55F30B6CC902ECFD.quest_desc": [
+		"Build one furnace, or better two. You only need them at the start, machines take over later."
+		""
+		"Smelt logs into charcoal. It fuels your furnace, and soon your first power plant too."
+	]
+	"quest.55F30B6CC902ECFD.title": "A Furnace"
+	"quest.56155C490D486A5D.quest_desc": [
+		"It withstands any heat. You need 64 tungsten carbide plates, 512 heating coils, 32 netherite ingots, 128 quantum circuits, 16 null cores and four buckets of plasma."
+		""
+		"The heating coils eat more than 1,000 copper wires. Set “Keep in stock” for copper wire."
+	]
+	"quest.56155C490D486A5D.title": "World Forge"
+	"quest.565093013322F70D.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_storage.png width:192 height:108 align:center}"
+		""
+		"Two floors full of shelves for chests, barrels and drawers. Good for the time before your ME network holds everything."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Cleanroom Warehouse&r."
+	]
+	"quest.565093013322F70D.title": "Cleanroom Warehouse"
+	"quest.56EB15E89B4BF939.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_bio.png width:192 height:108 align:center}"
+		""
+		"Machine spots on the left, garden beds with water on the right. A good home for the plant chamber, the tree chamber and the cell tank."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Greenhouse Module&r."
+	]
+	"quest.56EB15E89B4BF939.title": "Greenhouse Module"
+	"quest.5741165A99D87B95.quest_desc": [
+		"It smelts like a furnace, but with power instead of coal. It also makes things a furnace cannot, such as silicon and graphite."
+		""
+		"Place it directly next to the crusher. You connect the two in the next quest."
+	]
+	"quest.5741165A99D87B95.title": "The Arc Furnace"
+	"quest.583718BF9C98550B.quest_desc": [
+		"One motor, two bronze plates and one rubber make two pumps. They go into the separation column, the cell tank and cooling spirals."
+	]
+	"quest.583718BF9C98550B.title": "Pumps"
+	"quest.59303386FED3F86D.quest_desc": [
+		"If you fall into the void you land back on top of your island. If anything else kills you, a gravestone with all your things stands there. Just pick them up."
+		""
+		"&l/home&r and &l/back&r take you back quickly. You set your home with &l/sethome&r."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.59303386FED3F86D.title": "If You Do Die"
+	"quest.5A1AC81E42EF90F1.quest_desc": [
+		"Hold the upgrade kit and right-click a machine. It jumps to tier 2: it now runs &lfour&r jobs at once, is a bit faster and needs less power per item."
+		""
+		"&6The first one belongs in the void drill.&r It then brings up four times as much and may enter the next layer."
+		""
+		"It also needs about 90 FE per tick then. Two flywheels are the minimum."
+	]
+	"quest.5A1AC81E42EF90F1.title": "Your First Upgrade Kit"
+	"quest.5A454EF850AB952F.quest_desc": [
+		"At the start you had a tree and a chest. Now you have a factory that can make anything from power."
+		""
+		"Thank you for playing! If you want to go on: upgrade the World Machine to tier 5, build the complete works from the building chapter or see what is still open under “Milestones”."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bI have filled the void&r."
+	]
+	"quest.5A454EF850AB952F.title": "You Did It"
+	"quest.5A565F01B4AFDB7B.quest_desc": [
+		"With the Flux Controller your network charges the devices you carry, such as the wireless terminal."
+		""
+		"Place it anywhere, connect it to your network and turn on wireless charging in its window."
+	]
+	"quest.5A565F01B4AFDB7B.title": "Charging on the Go"
+	"quest.5A7DB34210554207.quest_desc": [
+		"Four titanium steel plates, two plastic sheets and one frame 2 go into the foundry."
+	]
+	"quest.5A7DB34210554207.title": "Machine Frame 3"
+	"quest.5A85CA46AFC63059.quest_desc": [
+		"Ethylene and some oxygen from the electrolyzer make four plastic granulate in the mixing reactor."
+		""
+		"The foundry presses two of them into one sheet."
+	]
+	"quest.5A85CA46AFC63059.title": "Plastic"
+	"quest.5A9E85E366959975.quest_desc": [
+		"Open the drill and take out the ores. Put the coal straight back into the flywheel."
+		""
+		"Smelt the first ores in your furnace. The tab “Sides” shows an unfolded cube: every side of a machine can be set separately. More on that soon."
+	]
+	"quest.5A9E85E366959975.title": "Your First Ore"
+	"quest.5AFE0B88FD5F852F.quest_desc": [
+		"Nothing in this chapter is required. Every entry takes a small annoyance off your hands."
+		""
+		"On the left is what you can build right away. The further right something is, the later you get it."
+		""
+		"&6Only turns green after:&r “Endless Cobblestone” (1. First Ground)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.5AFE0B88FD5F852F.title": "Many Little Helpers"
+	"quest.5BCCA3864D09547B.quest_desc": [
+		"A wafer 4 is exposed with null fluid and superconductor wire. The lithograph draws 3,000 FE per tick for it."
+		""
+		"One wafer gives only two chips. So start the chip chain early."
+	]
+	"quest.5BCCA3864D09547B.title": "Chip 5"
+	"quest.5C276B2086478113.quest_desc": [
+		"Ethylene, chlorine and rock salt make epoxy resin. Mix resin with ultrapure water and magenta dye and you get photoresist."
+		""
+		"Photoresist hardens where light hits it. That is how the fine pattern gets onto the chip."
+	]
+	"quest.5C276B2086478113.title": "Epoxy Resin and Photoresist"
+	"quest.5C7B910B1BF34775.quest_desc": [
+		"The test bench calibrates sensors from a circuit, a lens and one redstone."
+		""
+		"Sensors are used in gripper arms and in the laser cutter. In chapter 5 it also tests the big circuits."
+	]
+	"quest.5C7B910B1BF34775.title": "Test Bench and Sensors"
+	"quest.5D1EB768E5332559.quest_desc": [
+		"Just a single ingot of every metal. For the last ones it helps to drill for them with a search pattern."
+		""
+		"&6Only turns green after:&r “Enough for a Hall” and “The Void Floor” (5. Megafactory)."
+	]
+	"quest.5D1EB768E5332559.title": "The Metal Collection"
+	"quest.5EE303EDBAC11A65.quest_desc": [
+		"Monsters only appear on dark surfaces. Place torches and you are safe. You do not need coal for that: logs turn into charcoal in a furnace."
+		""
+		"&lF8&r shows where it is still too dark."
+	]
+	"quest.5EE303EDBAC11A65.title": "Light Against Monsters"
+	"quest.5FBE39F2068C31F7.quest_desc": [
+		"In the crafting table, put four sand in the corners, four dirt on the sides and a water bucket in the middle. This gives eight clay blocks."
+		""
+		"Break them into clay balls and smelt those into bricks. Bricks are part of every hot machine."
+	]
+	"quest.5FBE39F2068C31F7.title": "Clay and Bricks"
+	"quest.601B6EC34753417B.quest_desc": [
+		"No monsters appear within 64 blocks any more, no matter how dark it is."
+		""
+		"Keep in mind that no more bones and pearls come walking by either. The loot simulator replaces them."
+		""
+		"&6Only turns green after:&r “The Magnet” and “The Crystal Zone” (3. The Network)."
+	]
+	"quest.601B6EC34753417B.title": "The Mega Torch"
+	"quest.60C3CE68BEF19EC5.quest_desc": [
+		"All six world parts, two null cores and one frame 5 go into the crafting table. This is the most valuable recipe in the whole pack."
+		""
+		"On its own it does nothing yet. It needs a casing around it."
+	]
+	"quest.60C3CE68BEF19EC5.title": "The World Machine"
+	"quest.60D797027105E2ED.quest_desc": [
+		"The magnet crane uses power to fish things out of the void: scrap, wreck parts, old electronics, string, bones and sometimes an ender pearl."
+		""
+		"It needs no rods. Set it up and simply let it run."
+	]
+	"quest.60D797027105E2ED.title": "The Magnet Crane"
+	"quest.60DC5FEC2C535D71.quest_desc": [
+		"The chisel turns one block into dozens of patterns. Put the block in and pick one. It is free and you can change it back."
+	]
+	"quest.60DC5FEC2C535D71.title": "Prettier Blocks"
+	"quest.620F77DA5E7F5579.quest_desc": [
+		"The ME Requester keeps a stock too, but for anything in the network, including crafting table recipes. Set an item and an amount and it orders more on its own."
+		""
+		"The difference to “Keep in stock” in a machine: it uses real orders, so it can also start long chains."
+	]
+	"quest.620F77DA5E7F5579.title": "The ME Requester"
+	"quest.623108BDFB63DACB.quest_desc": [
+		"Two iron plates, four copper wires and one redstone make two motors."
+		""
+		"They are in everything that spins. Make a few extra."
+	]
+	"quest.623108BDFB63DACB.title": "Motors"
+	"quest.62A290C2A3BB3CD7.quest_desc": [
+		"It turns leaves, saplings, seeds and crops into a mash: &lbiomass&r. Eight leaves make two biomass."
+		""
+		"Shears are the fastest way to get leaves. The tree chamber from the chapter “Life Without Animals” supplies them on its own."
+	]
+	"quest.62A290C2A3BB3CD7.title": "The Nutrient Mixer"
+	"quest.655C38A05A6EB2E5.quest_desc": [
+		"Four flywheels side by side make 240 FE per tick. With upgrade kits each wheel makes 300, then 1,500, 8,000 and 40,000."
+		""
+		"It is often smarter to upgrade one wheel than to place five new ones. Higher tiers also get more out of each piece of coal."
+	]
+	"quest.655C38A05A6EB2E5.title": "More from Coal"
+	"quest.661C2C80A6AB5EE9.quest_desc": [
+		"It remembers how every item is built. You need 64 null circuits, 256 chips 5, 64 quantum cores, 16 storage components of 256k, 16 null cores and liquid helium."
+		""
+		"This is the most expensive part. Start early and let it run in the background."
+	]
+	"quest.661C2C80A6AB5EE9.title": "World Brain"
+	"quest.667A014DB055F4B9.quest_desc": [
+		"250 million FE per tick. That is more than twelve plasma reactors at tier 5, or a very big battery."
+		""
+		"If it runs like this you have seen everything this pack has to offer. Thank you for playing!"
+		""
+		"&6Only turns green after:&r “Everything at Tier 5” and “Something from Nothing” (6. The World Machine)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bMy World Machine runs at tier 5&r."
+	]
+	"quest.667A014DB055F4B9.title": "The World Machine at Tier 5"
+	"quest.66EAD0AB7046D477.quest_desc": [
+		"It calculates a fight and spits out the loot. All you need is cell culture and a sample."
+		""
+		"A bone stands for the skeleton, gunpowder for the creeper, string for the spider, an ender pearl for the enderman. Rotten flesh even brings iron and potatoes at times."
+		""
+		"After that you can light up your whole island."
+	]
+	"quest.66EAD0AB7046D477.title": "The Loot Simulator"
+	"quest.66EFA6C4AFDD6679.quest_desc": [
+		"Two quantum circuits, one superconducting coil, one void crystal and liquid helium. The cryo chamber needs 20 seconds for it."
+	]
+	"quest.66EFA6C4AFDD6679.title": "Quantum Cores"
+	"quest.674F9E1BD0F622D1.quest_desc": [
+		"First you grow a skeleton skull from eight bones and one cell culture. With eight coal and four sulfur it becomes that of a wither skeleton."
+		""
+		"Put it into the loot simulator as a sample. Three skulls and four soul sand summon the Wither. Do it far away from your factory, it blows up everything near it!"
+	]
+	"quest.674F9E1BD0F622D1.title": "Wither Skeleton Skulls"
+	"quest.6797194F348C4883.quest_desc": [
+		"Two tin and one lead make solder. It holds later circuits together."
+		""
+		"Two iron and one nickel make invar. It becomes heating coils, which you need for the solar tower and the gas turbine."
+	]
+	"quest.6797194F348C4883.title": "Solder and Invar"
+	"quest.67A1604190EA0B2F.quest_desc": [
+		"The blueprint places finished halls in the world. You need two paper, a stick and blue dye."
+		""
+		"It is worth it already: a hall gives you flat ground, light and marked spots for machines. The chapter “Buildings at the Push of a Button” in the list on the left explains how."
+	]
+	"quest.67A1604190EA0B2F.title": "Buildings at the Push of a Button"
+	"quest.67DE61BA2280ED91.quest_desc": [
+		"This bath splits materials with power. Fill in water and you get hydrogen and oxygen."
+		""
+		"It can do more: it turns two redstone and one quartz dust into three redstone. You will never run out of redstone again."
+	]
+	"quest.67DE61BA2280ED91.title": "The Electrolyzer"
+	"quest.6855CFB1241A33C5.quest_desc": [
+		"Hold the blueprint, sneak and right-click. The menu opens. Under &l“Templates”&r you find the group of cleanroom factories, made for this pack."
+		""
+		"Pick a hall and click &l“Place”&r. You now see it floating in the world. This costs nothing yet."
+		""
+		"&6Only turns green after:&r “Buildings at the Push of a Button” (1. First Ground)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bA hall floats in the world as a preview&r."
+	]
+	"quest.6855CFB1241A33C5.title": "The Blueprint"
+	"quest.685CC81BDCF8A3D7.quest_desc": [
+		"The crusher breaks one raw ore into &ltwo&r chunks. Each chunk smelts into one ingot. That doubles your metal at once."
+		""
+		"Later, ores go through more and more machines. The yield rises from 1 to 2, 3, 5 and finally 8 ingots per ore."
+	]
+	"quest.685CC81BDCF8A3D7.title": "The Crusher"
+	"quest.68C607AA1EADF719.quest_desc": [
+		"In the cryo chamber three niobium wires, one silver wire, one tin and liquid helium become two superconductors."
+		""
+		"A superconductor carries power without any loss. With it you build magnets strong enough for the particle ring."
+	]
+	"quest.68C607AA1EADF719.title": "Superconductors"
+	"quest.68CA499D83E189F9.quest_desc": [
+		"The arc furnace turns one ancient debris into two netherite scrap. Four of them and four gold make two netherite ingots in the alloy furnace."
+		""
+		"You can craft the smithing template at a crafting table. It turns diamond tools into netherite tools."
+	]
+	"quest.68CA499D83E189F9.title": "Netherite"
+	"quest.6910849475377819.quest_desc": [
+		"It focuses energy into matter. You need 256 laser diodes, 64 beam tubes, 128 superconducting coils, four nether stars, 16 null cores and liquid nitrogen."
+		""
+		"The particle ring makes a nether star from four void crystals, a block of diamond and plasma. You do not have to fight the Wither."
+	]
+	"quest.6910849475377819.title": "World Lens"
+	"quest.6920958E14B7DE4F.quest_desc": [
+		"That is just under 16 stacks. With a chain of crusher, mill and arc furnace it goes faster than you think."
+	]
+	"quest.6920958E14B7DE4F.title": "A Thousand Iron"
+	"quest.698D5C3A32BEE1C5.quest_desc": [
+		"This is about big amounts. Whatever is counted has to be in your inventory all at once. Afterwards you simply put it back into storage."
+		""
+		"Nothing is used up. In return the rewards are a little bigger."
+		""
+		"&6Only turns green after:&r “A Chain Without Pipes” (1. First Ground)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.698D5C3A32BEE1C5.title": "Show What Your Factory Can Do"
+	"quest.6A6CED6149E8DE39.quest_desc": [
+		"Applied Flux stores FE in your ME network just like items. The cell goes into the drive, the Flux Accessor brings the power in and gives it to machines next to it."
+		""
+		"This way you supply a whole row of machines through the cable that is already there."
+		""
+		"&6Only turns green after:&r “Flux Dust”, “Drive and Storage Cell” (3. The Network) and “Plastic” (4. Chemistry and Electronics)."
+	]
+	"quest.6A6CED6149E8DE39.title": "Power in the ME Network"
+	"quest.6A953832C707832D.quest_desc": [
+		"Put rock salt into the electrolyzer and fill in water. You get equal amounts of chlorine and hydrogen."
+		""
+		"It is best to set up a separate electrolyzer for it. One for water, one for salt and one for redstone is a good split."
+	]
+	"quest.6A953832C707832D.title": "Chlorine from Rock Salt"
 	"quest.6B29233C349E91C9.quest_desc": [
-		"Wo Wasser auf Lava trifft, entsteht Bruchstein. Aus Bruchstein wird an der Werkbank Kies, aus Kies Sand."
+		"Cobblestone forms where flowing water meets lava. Mine it and it forms again."
+		""
+		"The Research Platform already has such a cobblestone maker. On the other islands you build it yourself: a channel with water at one end, lava at the other and one free space between."
+		""
+		"Tip: hold the key to the left of 1 while you mine a block. All matching blocks next to it break too."
 	]
-	"quest.6B29233C349E91C9.title": "Bruchstein"
+	"quest.6B29233C349E91C9.title": "Endless Cobblestone"
+	"quest.6B96A84683052E77.quest_desc": [
+		"Sneak and use the mouse wheel to turn the building. The arrow keys move it, Alt and the mouse wheel change its height."
+		""
+		"A right-click pins the preview, the next one starts building. A left-click releases it again or hides it."
+		""
+		"It may stick out over the edge of your island. The floor is simply built along with it."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.6B96A84683052E77.title": "Turning and Moving"
+	"quest.6BECFE20AE53749D.quest_desc": [
+		"Put a sapling into the sample slot and fill in water. Every 15 seconds you get logs and leaves, no axe needed."
+		""
+		"Oaks sometimes drop an apple too. Keep the leaves, they become biomass."
+	]
+	"quest.6BECFE20AE53749D.title": "The Tree Chamber"
+	"quest.6CE00720DABAC2FF.quest_desc": [
+		"A tank holds 64 buckets of one fluid. Click it with a full or an empty bucket."
+		""
+		"Set the tank to “Eject” and it keeps a machine next to it filled."
+	]
+	"quest.6CE00720DABAC2FF.title": "A Tank"
+	"quest.6D58D8F6A8D2B933.quest_desc": [
+		"The rolling mill presses an ingot into a plate. Almost all further machines need plates instead of ingots."
+		""
+		"It needs three stone, which is smelted cobblestone. Let it make a small supply of iron plates."
+	]
+	"quest.6D58D8F6A8D2B933.title": "The Rolling Mill"
+	"quest.6D81BCFE3CF3854F.quest_desc": [
+		"The foundry pours metal and glass into moulds. It makes machine frames for four iron and two copper nuggets, much cheaper than the crafting table."
+		""
+		"You need a cauldron made of seven iron to build it."
+	]
+	"quest.6D81BCFE3CF3854F.title": "The Foundry"
+	"quest.6D9C5093BC95BD5D.quest_desc": [
+		"The particle ring presses two void dust back into one void crystal. The beam tube almost always survives."
+		""
+		"The separation column also gives a little void dust when it processes void mist. With large amounts of mist that adds up."
+	]
+	"quest.6D9C5093BC95BD5D.title": "Void Crystals Without a Drill"
+	"quest.6DE58C7DB2F9CBF7.quest_desc": [
+		"Sneak and click a machine with the data card and it remembers all settings: sides, ticks, stock and batch size."
+		""
+		"A normal click applies them to the next one. On a different kind of machine only the sides and the network settings are applied."
+	]
+	"quest.6DE58C7DB2F9CBF7.title": "Copying Settings"
+	"quest.6DE771DE9F95A107.quest_desc": [
+		"A &lwafer&r is a thin slice of silicon. The wafer cutter saws it off the rod and needs a little water for that."
+		""
+		"You need this machine a second time later: it also cuts the finished wafer into single chips."
+	]
+	"quest.6DE771DE9F95A107.title": "The Wafer Cutter"
+	"quest.6E005A13553379E1.quest_desc": [
+		"One ingot becomes two wires here. Copper wire is used in motors, circuits and many machines."
+	]
+	"quest.6E005A13553379E1.title": "The Wire Drawer"
+	"quest.6E2E2DC7536CE645.quest_desc": [
+		"The chip factory first gives you an &luntested&r circuit. Only the test bench turns it into a finished one."
+		""
+		"So tick both recipes and the network takes care of the second step by itself."
+		""
+		"It draws 1,000 FE per tick and needs liquid nitrogen for cooling."
+	]
+	"quest.6E2E2DC7536CE645.title": "Quantum Circuit"
+	"quest.6FCF949BA82D1AEF.quest_desc": [
+		"The World Machine turns power into any item you own one piece of. For that you build six world parts, one from each area of your factory."
+		""
+		"Every part swallows mountains of material and 16 null cores. This is a project for several evenings, and that is what your factory is for."
+		""
+		"Order the parts one by one in the terminal and see what is missing. Whatever the network reports as missing is your next task."
+		""
+		"&6Only turns green after:&r “Null Circuit” (5. Megafactory)."
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above."
+	]
+	"quest.6FCF949BA82D1AEF.title": "The Final Project"
+	"quest.7034F5C328261243.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_crafting.png width:192 height:108 align:center}"
+		""
+		"This is the home of your crafting CPUs, the molecular assemblers and their providers. Attach it to the data center and both share the cable."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Autocrafting Hall&r."
+	]
+	"quest.7034F5C328261243.title": "Autocrafting Hall"
+	"quest.71AEE0C98444BA7D.quest_desc": [
+		"Order four upgrade kits 3 at once. Good places are the arc furnace, the assembler, the chip factory and your power plant."
+		""
+		"Then use the data card to copy settings from one machine to the next."
+	]
+	"quest.71AEE0C98444BA7D.title": "Everything to Tier 3"
+	"quest.72726A25A3832083.quest_desc": [
+		"Never want to run out of motors again? There is a dash to the right of every recipe in the list. Click it and a number appears."
+		""
+		"If the network holds less than that, the machine fetches the ingredients itself and refills. It needs no order and no CPU for this."
+		""
+		"Plates, wires, motors and silicon are good choices. Right-click lowers the number again."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &b“Keep in stock” is set for a recipe&r."
+	]
+	"quest.72726A25A3832083.title": "Keep in Stock"
+	"quest.737232F13381ADAF.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_home.png width:192 height:108 align:center}"
+		""
+		"A small home with furniture. Sleep here and you also wake up here again if something goes wrong."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Living Module&r."
+	]
+	"quest.737232F13381ADAF.title": "Living Module"
+	"quest.73BE7F537BF0E7FB.quest_desc": [
+		"Copper is in every wire and every motor. If you have enough of it you rarely have to wait."
+	]
+	"quest.73BE7F537BF0E7FB.title": "A Thousand Copper"
+	"quest.7544CD9A2ED6AF0B.quest_desc": [
+		"Without it the machine could not copy anything living. You need 1,024 cell cultures, 64 shulker shells, 256 ender pearls, 128 quantum circuits, 16 null cores and 16 buckets of nutrient solution."
+		""
+		"The ingredients come from the cell tank and the loot simulator. The chapter “Life Without Animals” explains both."
+		""
+		"&6Only turns green after:&r “The Null Core” and “Shulker Shells” (Life Without Animals)."
+	]
+	"quest.7544CD9A2ED6AF0B.title": "World Seed"
+	"quest.7641831BB85F98F5.quest_desc": [
+		"The yield module gives 15 percent more output but costs more power. Two fit into one machine."
+		""
+		"It helps most in the void drill and in the machines of the ore chain. It does not fit into machines that assemble parts."
+	]
+	"quest.7641831BB85F98F5.title": "More of Everything"
+	"quest.7722818F07F791F3.quest_desc": [
+		"Three coal dust, one sulfur and some bio oil become four rubber in the foundry."
+		""
+		"Rubber seals things. Without it there are no pumps and no frame 2."
+	]
+	"quest.7722818F07F791F3.title": "Rubber"
+	"quest.772ACF79CAB1C045.quest_desc": [
+		"The chip factory needs: one copper board, two chips 2, one basic circuit, two resistors and one solder nugget."
+		""
+		"You need two for your first upgrade kit. More go into the separation column and the electrolyzer in chapter 4."
+	]
+	"quest.772ACF79CAB1C045.title": "Advanced Circuit"
+	"quest.776E409464804311.quest_desc": [
+		"The highest tier: 256 jobs at once, double speed and only 60 percent of the power per item."
+		""
+		"Upgrade the particle ring and the cryo chamber first. That is where things pile up most."
+	]
+	"quest.776E409464804311.title": "Upgrade Kit 5"
+	"quest.77F5E4F1C0DB1F83.quest_desc": [
+		"If a machine holds ingredients for several recipes, it simply picks one. That can be annoying, for example with iron and coal dust."
+		""
+		"Open the tab “Recipes and ME”. There is a circle at the far right of every line. Click it and the machine only makes this recipe and only accepts its ingredients."
+		""
+		"The bottom of the “Work” tab shows the lock, and one click removes it."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bOne machine is locked to a single recipe&r."
+	]
+	"quest.77F5E4F1C0DB1F83.title": "Only This Recipe"
+	"quest.7821CC166878CEF3.quest_desc": [
+		"Grind quartz into quartz dust in the mill. Two glass and one quartz dust become a lens in the foundry."
+		""
+		"The lens goes into the lithograph soon, a machine that writes chips with light."
+	]
+	"quest.7821CC166878CEF3.title": "A Lens"
+	"quest.78A8B036CAFD7D5F.quest_desc": [
+		"Two biomass and one egg make two cell cultures. After that you need no more eggs: one cell culture and one biomass become two cell cultures again."
+		""
+		"Always keep a few back. Cell culture feeds everything else in this chapter."
+	]
+	"quest.78A8B036CAFD7D5F.title": "Cell Culture"
+	"quest.78D721228833EE1D.quest_desc": [
+		"It cools gases until they turn liquid. Two parts of nitrogen become one part of liquid nitrogen."
+		""
+		"You need a cooling spiral to build it. The assembler makes it from aluminum, copper and a pump. The nitrogen comes from void mist in the separation column."
+	]
+	"quest.78D721228833EE1D.title": "The Gas Liquefier"
+	"quest.79D0AD201B8BE935.quest_desc": [
+		"Three copper and one tin make four bronze. Bronze is used in pumps, in the assembler and in the first chemistry machines."
+	]
+	"quest.79D0AD201B8BE935.title": "Bronze"
 	"quest.7A368F50AA9AE8BB.quest_desc": [
-		"Fäll den Baum und heb die Setzlinge auf. Wer sich neben einem Setzling mehrmals duckt, lässt ihn schneller wachsen."
+		"Chop the tree and collect the saplings that drop from its leaves. Plant them again right away."
+		""
+		"Tip: stand next to a sapling and tap the sneak key several times. It grows within seconds. This also works for wheat, sugar cane and almost every other plant."
 	]
-	"quest.7A368F50AA9AE8BB.title": "Holz"
-	"task.393162969BB0333B.title": "Verstanden"
-	"task.706265D48CAD5365.title": "8 Stämme"
+	"quest.7A368F50AA9AE8BB.title": "Wood"
+	"quest.7A72141134AD5DA7.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_starter.png width:192 height:108 align:center}"
+		""
+		"13 by 11 blocks, about 800 blocks of material. That is just right for your first chain."
+		""
+		"The white spots with hazard stripes are meant for machines. Below the dark grates in the floor there is a duct: remove the grates, put in cables or pipes, put the grates back."
+		""
+		"The ducts connect all spots and end at the front door. If you attach the next building there, the cables simply go on."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bThe starter hall is built&r."
+	]
+	"quest.7A72141134AD5DA7.title": "The Starter Hall"
+	"quest.7B4FA29966780029.quest_desc": [
+		"Once all 16 rods are installed, the drill head moves down. That takes a moment."
+		""
+		"After that you find these ores. Collect them in a chest, you need some of everything in this chapter."
+		""
+		"At the end of this chapter you hold your first circuit. It opens the door to more than ten new machines."
+		""
+		"&6Only turns green after:&r “Deeper into the Void” (1. First Ground)."
+	]
+	"quest.7B4FA29966780029.title": "Treasures of the Ore Belt"
+	"quest.7B593D865CF56D3F.quest_desc": [
+		"Build a crafting table and a wooden pickaxe first. Use your first three cobblestone for a stone pickaxe."
+		""
+		"There is some stone on your island, or go straight to the next quest."
+		""
+		"&6Important:&r do not make iron tools. You need the iron from the chest for your first two machines."
+	]
+	"quest.7B593D865CF56D3F.title": "Crafting Table and Pickaxe"
+	"quest.7C2F49DFF7D13AF3.quest_desc": [
+		"Eight void steel plates, four graphene and one frame 4. This is the last frame, and one of them becomes the heart of the World Machine."
+	]
+	"quest.7C2F49DFF7D13AF3.title": "Machine Frame 5"
+	"quest.7D3DC1905512259B.quest_desc": [
+		"{image:leerenwerkpack:textures/bild/clean_chemistry.png width:192 height:108 align:center}"
+		""
+		"Room for mixing reactors, separation columns and electrolyzers, plus spots for tanks. It fits chapter 4 well."
+		""
+		"&6Tick this off yourself:&r Click the grey tick under “Tasks” above as soon as this is true: &bBuilt: Chemistry Hall&r."
+	]
+	"quest.7D3DC1905512259B.title": "Chemistry Hall"
+	"quest.7E90B5A4BC0B0EE9.quest_desc": [
+		"Put the magnetic separator behind the crusher and the mill. The route is now: crusher, mill, magnetic separator, arc furnace."
+		""
+		"One raw ore becomes three piles of purified dust and those become three ingots. There is a by-product too: nickel gives cobalt, copper gives gold."
+	]
+	"quest.7E90B5A4BC0B0EE9.title": "Three Ingots per Ore"
+	"quest.7F56A8F773091EB5.quest_desc": [
+		"When there is no room for a result, the machine stops. With the overflow module it throws the rest away and keeps running."
+		""
+		"Put it into a module slot at the bottom of the “Work” tab. It is great for the drill and for machines with by-products."
+		""
+		"For the cactus, mix sugar cane, sand and green dye."
+	]
+	"quest.7F56A8F773091EB5.title": "So Nothing Clogs Up"
+	"quest.7F6DAF8CEBC14FF5.quest_desc": [
+		"Even at tier 1 it makes 200,000 FE per tick, as much as 500 gas turbines. It runs on plasma from the particle ring."
+		""
+		"One bucket of plasma gives several million FE. Still keep some, the World Machine and the matter printer need it as well."
+		""
+		"Place high tier batteries next to it so nothing goes to waste."
+		""
+		"&6Only turns green after:&r “Power Without Cables”, “Plasma” (5. Megafactory), “Superconducting Coils” (5. Megafactory), “Machine Frame 4” (5. Megafactory) and “Quantum Circuit” (5. Megafactory)."
+	]
+	"quest.7F6DAF8CEBC14FF5.title": "The Plasma Reactor"
+	"quest.7FE89E2A694D3A33.quest_desc": [
+		"The assembler builds finished parts from plates, wires and small items. You will hardly use any machine more often."
+		""
+		"It needs two pistons: planks, cobblestone, iron and redstone."
+	]
+	"quest.7FE89E2A694D3A33.title": "The Assembler"
+	"task.024EA051FD235493.title": "A hall floats in the world as a preview"
+	"task.03A0FA7377D5E2B1.title": "Built: Living Module"
+	"task.050A7CFFF318CC21.title": "An ordered item has arrived in the network"
+	"task.07FDBC582101B08D.title": "Built: Chemistry Hall"
+	"task.080CB90EEEC7D08F.title": "Good to know"
+	"task.0868AC30D6F87D25.title": "Got it"
+	"task.08C8F2FAF069129D.title": "The flywheel is spinning"
+	"task.0ACFD79C3846FC93.title": "Built: Smelting Hall"
+	"task.0B193C7644E8AE6B.title": "I have filled the void"
+	"task.0D276CCBED45AA8B.title": "8 logs in your inventory"
+	"task.100AD2DFDC35243F.title": "My factory is marked as always loaded"
+	"task.1074BF1B0B03D713.title": "Built: Drilling Platform"
+	"task.133BA066C5232417.title": "Got it"
+	"task.136D6F834C3F85C1.title": "Good to know"
+	"task.159E24A82AE88047.title": "A machine puts its results into the ME network"
+	"task.1F1F3E6196609DD3.title": "Built: Autocrafting Hall"
+	"task.24DABFA309196A13.title": "Got it"
+	"task.2B9C6255071760C3.title": "Got it"
+	"task.2D1865FDFE3D40B1.title": "The menu says “Done”"
+	"task.2DE786306ABEB463.title": "The blueprint is linked to a chest or the ME network"
+	"task.3210C007E2DF0ED9.title": "Built: Ore Processing"
+	"task.34DE60482E34F40D.title": "Built: Greenhouse Module"
+	"task.3598A6D5B04A7CD7.title": "Got it"
+	"task.3B2666AACEF833DD.title": "One machine is locked to a single recipe"
+	"task.3C1BF45EBFE32F21.title": "The flywheel gets its coal on its own"
+	"task.3D5F34CF827A4593.title": "Built: ME Data Center"
+	"task.3E52E44E135AD6F5.title": "The complete works is built"
+	"task.3E5F16948E027571.title": "An ore is in the slot “Search Sample”"
+	"task.42970D565D4D9FED.title": "Good to know"
+	"task.47A033E6E0E431A1.title": "Good to know"
+	"task.4A2BA2C173240D69.title": "The hall of the World Machine is built"
+	"task.5022E5EBA5BFF273.title": "The World Machine has made its first item"
+	"task.5827DFD4D6FF73AF.title": "My World Machine runs at tier 5"
+	"task.583EB802F2CB4957.title": "Got it"
+	"task.5941F9E7ED339F21.title": "A separation column processes spent acid"
+	"task.5B1DC2694BEE771F.title": "Drill, crusher and furnace work on their own"
+	"task.61AFFFFC162DF86B.title": "Good to know"
+	"task.632FE870EC95B56F.title": "“Keep in stock” is set for a recipe"
+	"task.63A812C0DB04165D.title": "Built: Cleanroom Warehouse"
+	"task.663510E1BAA057B7.title": "Got it"
+	"task.67B5497AA2688A01.title": "Noted"
+	"task.691F817DA5DD5BE7.title": "Noted"
+	"task.696A7607B5963831.title": "Good to know"
+	"task.69BA85C63266709D.title": "Noted"
+	"task.6A754CB77EF0CC89.title": "Good to know"
+	"task.71D880498F52CB7F.title": "Built: Power Hall"
+	"task.7281091485BB76C9.title": "8 saplings in your inventory"
+	"task.74842FFDF188331D.title": "Got it"
+	"task.7684F29BCF0F81DD.title": "Noted"
+	"task.76A3A77BE738171B.title": "Noted"
+	"task.78FB8E5C85D80A97.title": "Built: High Tech Lab"
+	"task.7ADE571875B8E971.title": "Built: Electronics Cleanroom"
+	"task.7CF7607A8AC4581D.title": "The starter hall is built"
+	"task.7F849EED997EFC33.title": "Good to know"
 }

@@ -38,6 +38,13 @@ public abstract class GrossScreen<M extends GrossMenu> extends AbstractContainer
         imageHeight = hoehe;
     }
 
+    @Override
+    protected void init() {
+        super.init();
+        // Auch im kleinsten Fenster bleiben die Reiter über dem Menü sichtbar.
+        topPos = Math.max(topPos, 16);
+    }
+
     protected void senden(String was, String text, int wert) {
         PacketDistributor.sendToServer(new Netz.Aktion(menu.containerId, was, text, wert));
     }
@@ -65,6 +72,18 @@ public abstract class GrossScreen<M extends GrossMenu> extends AbstractContainer
 
     protected void text(GuiGraphics g, Component t, int x, int y, int farbe, int breite) {
         g.drawString(font, Farben.kuerzen(font, t.getString(), breite), leftPos + x, topPos + y, farbe, false);
+    }
+
+    /** Zeigt in einem leeren Fach blass, was hineingehört. */
+    protected void geist(GuiGraphics g, int x, int y, ItemStack was, boolean leer, Component... erklaerung) {
+        if (leer) {
+            g.renderFakeItem(was, leftPos + x, topPos + y);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            g.fill(leftPos + x, topPos + y, leftPos + x + 16, topPos + y + 16, 0xB0CAD4DC);
+            g.pose().popPose();
+            hinweis(leftPos + x, topPos + y, 16, 16, erklaerung);
+        }
     }
 
     protected void strom(GuiGraphics g, int x, int y, int w, int h, long da, long max) {
@@ -98,6 +117,7 @@ public abstract class GrossScreen<M extends GrossMenu> extends AbstractContainer
         hinweis = List.of();
         hinterReiter(g);
         Farben.platte(g, leftPos, topPos, imageWidth, imageHeight);
+        hintergrund(g);
         for (Slot s : menu.slots) {
             if (s.isActive()) {
                 Farben.fach(g, leftPos + s.x, topPos + s.y);
@@ -105,6 +125,9 @@ public abstract class GrossScreen<M extends GrossMenu> extends AbstractContainer
         }
         zeichnen(g, teil);
     }
+
+    /** Karten unter den Fächern. */
+    protected void hintergrund(GuiGraphics g) {}
 
     protected void hinterReiter(GuiGraphics g) {}
 

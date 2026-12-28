@@ -181,6 +181,7 @@ FORMEN["rohstaub"] = """
 033edcb3322ec210
 .0021ba1121ba00.
 ...0a000aa0000.."""
+FORMEN["reinstaub"] = FORMEN["staub"]
 FORMEN["salz"] = ""
 
 
@@ -226,6 +227,8 @@ def metallform(form, m):
     b.muster(text(form), r, STEIN)
     if form == "bruch":
         b.punkt(STEIN[3], (4, 4), (12, 5), (6, 11), (13, 12), (2, 13)).punkt(STEIN[1], (4, 6), (11, 7), (7, 12), (14, 13), (3, 13))
+    if form == "reinstaub":  # wie Staub, dazu ein Glanzstern
+        b.punkt(0xBFE8F7, (12, 1), (12, 5), (10, 3), (14, 3)).punkt(0xFFFFFF, (12, 2), (12, 3), (12, 4), (11, 3), (13, 3), (7, 7), (4, 10))
     if form in ("staub", "kristall") and m not in ("blei", "wolfram", "hartmetall"):
         b.punkt(0xFFFFFF, *({"staub": [(7, 7), (4, 10)], "kristall": [(8, 2), (1, 6)]}[form]))
     return b

@@ -141,18 +141,6 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         g.drawString(font, wert, leftPos + x + w - breit, topPos + y, farbe, false);
     }
 
-    /** Zeigt in einem leeren Fach blass, was hineingehört. */
-    private void geist(GuiGraphics g, int x, int y, ItemStack was, boolean leer, Component... erklaerung) {
-        if (leer) {
-            g.renderFakeItem(was, leftPos + x, topPos + y);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 200);
-            g.fill(leftPos + x, topPos + y, leftPos + x + 16, topPos + y + 16, 0xB0CAD4DC);
-            g.pose().popPose();
-            hinweis(leftPos + x, topPos + y, 16, 16, erklaerung);
-        }
-    }
-
     private void liegend(GuiGraphics g, int x, int y, int w, int h, double anteil, int farbe) {
         x += leftPos;
         y += topPos;

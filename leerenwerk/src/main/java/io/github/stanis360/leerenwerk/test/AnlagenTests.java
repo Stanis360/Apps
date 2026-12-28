@@ -130,7 +130,7 @@ public final class AnlagenTests {
         tief.rein.insertItem(0, new ItemStack(Register.item("bohrgestaenge"), 64), false);
         oben.ziel(0);
         h.runAfterDelay(405, () -> {
-            pruefe(oben.gestaengeZahl() == 32 && zahl(oben.rein) == 32, "Stufe 2 darf nur 32 Gestänge verbauen, es sind " + oben.gestaengeZahl());
+            pruefe(oben.gestaengeZahl() == 48 && zahl(oben.rein) == 16, "Stufe 2 darf nur 48 Gestänge verbauen, es sind " + oben.gestaengeZahl());
             pruefe(tief.gestaengeZahl() == 16 && tief.tiefe() == 16 && tief.schicht() == 1, "Stufe 1 muss Schicht 2 erreichen");
             pruefe(oben.schicht() == 0 && oben.tiefe() == 15, "Der Kopf bleibt nicht in Schicht 1");
             Set<Item> erlaubt = Bohrplan.chancen(0, Items.AIR).keySet();

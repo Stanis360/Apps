@@ -54,8 +54,11 @@ python3 werkzeuge/bilder.py      # Schriftzug im Hauptmenü
 sh werkzeuge/panorama.sh ordner  # Hintergrund im Hauptmenü aus sechs Bildschirmfotos
 python3 werkzeuge/questbuch.py [export_items.json]   # Questbuch aus werkzeuge/kapitel/k*.py
 python3 werkzeuge/erreichbar.py export_recipes.json mods-ordner [--quests] [--ohne-leerenwerk]
+python3 werkzeuge/reihenfolge.py export_recipes.json mods-ordner [--lohn]   # nur Dinge verlangt, die vorher machbar sind? Karte ohne Kreuzungen?
 python3 werkzeuge/pack.py --pruefen ausgabe/ eigene-mods/*.jar
 ```
+
+Texte im Questbuch stehen als "Deutsch|English" oder als zwei Textblöcke mit gleich vielen Zeilen, `questbuch.py` bricht bei fehlender Übersetzung ab.
 
 `werkzeuge/export.js` schreibt auf einem Testserver die beiden Exporte. `erreichbar.py` rechnet damit nach, was sich auf der kargsten Insel herstellen lässt.
 

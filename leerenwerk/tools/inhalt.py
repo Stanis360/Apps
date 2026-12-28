@@ -27,6 +27,7 @@ VANILLA = {"eisen", "kupfer", "gold"}
 ERZFORMEN = [
     ("bruch", "{}bruch", "Crushed {} Ore"),
     ("rohstaub", "Roher {}staub", "Impure {} Dust"),
+    ("reinstaub", "Gereinigter {}staub", "Purified {} Dust"),
     ("salz", "{}salz", "{} Salt"),
     ("konzentrat", "{}konzentrat", "{} Concentrate"),
     ("kristall", "{}kristall", "{} Crystal"),
@@ -191,10 +192,12 @@ for i, _, _, _, _, neben in METALLE:
     r("lichtbogenofen", f"bruch_{i}", f"bruch_{i}", form("barren", i), 100 * f)
     r("muehle", f"bruch_{i}", f"bruch_{i}", f"rohstaub_{i}", 60 * f)
     r("lichtbogenofen", f"rohstaub_{i}", f"rohstaub_{i}", form("barren", i), 100 * f)
-    r("magnetabscheider", f"rohstaub_{i}", f"2 rohstaub_{i}", [f"3 staub_{i}", f"staub_{neben} 8%"], 100 * f)
+    r("magnetabscheider", f"rohstaub_{i}", f"2 rohstaub_{i}", [f"3 reinstaub_{i}", f"staub_{neben} 8%"], 100 * f)
+    r("lichtbogenofen", f"reinstaub_{i}", f"reinstaub_{i}", form("barren", i), 80 * f)
     r("lichtbogenofen", f"staub_{i}", tag("staub", i), form("barren", i), 80 * f)
     saeure = "salzsaeure" if i in HART else "schwefelsaeure"
-    r("saeurebad", f"staub_{i}", [f"3 {tag('staub', i)}", f"200mb {saeure}"], [f"5 salz_{i}", "150mb saeurerest"], 160 * f)
+    # Nur gereinigter Staub aus Erz, sonst ließen sich gemahlene Barren endlos vermehren
+    r("saeurebad", f"reinstaub_{i}", [f"3 reinstaub_{i}", f"200mb {saeure}"], [f"5 salz_{i}", "150mb saeurerest"], 160 * f)
     r("zentrifuge", f"salz_{i}", f"5 salz_{i}", [f"8 konzentrat_{i}", f"salz_{neben} 15%"], 160 * f)
     r("kristallzuechter", f"salz_{i}", [f"salz_{i}", "50mb minecraft:water"], f"kristall_{i}", 80 * f)
     r("kristallzuechter", f"konzentrat_{i}", [f"konzentrat_{i}", "20mb reinstwasser"], f"kristall_{i}", 40 * f)
@@ -212,7 +215,7 @@ for i in DRAEHTE:
 r("muehle", "quarzstaub", "#c:gems/quartz", "quarzstaub", 60)
 r("muehle", "certusstaub", "#c:gems/certus_quartz", "ae2:certus_quartz_dust", 60)
 r("muehle", "fluixstaub", "#c:gems/fluix", "ae2:fluix_dust", 60)
-r("muehle", "himmelsstaub", "ae2:sky_stone_block", "2 ae2:sky_dust", 80)
+r("muehle", "himmelsstaub", "ae2:sky_stone_block", "ae2:sky_dust", 80)
 r("muehle", "enderstaub", "#c:ender_pearls", "2 ae2:ender_dust", 60)
 r("muehle", "kohlenstaub", "#minecraft:coals", "2 kohlenstaub", 60)
 r("muehle", "diamantstaub", "#c:gems/diamond", "2 diamantstaub", 120)
@@ -229,10 +232,12 @@ r("brecher", "schrott", "schrott", ["3 minecraft:iron_nugget", "klumpen_kupfer 6
 r("brecher", "wrackteil", "wrackteil", ["2 staub_stahl", "staub_aluminium 50%", "staub_titan 15%"], 120)
 r("zentrifuge", "altelektronik", "altelektronik", ["2 staub_kupfer", "staub_gold 40%", "schaltkreis_1 10%", "quarzstaub 50%", "schaltkreis_2 2%"], 160)
 r("zentrifuge", "erde", ["8 #minecraft:dirt"], ["2 minecraft:clay_ball", "4 minecraft:sand", "biomasse 50%"], 160)
-r("kristallzuechter", "quarz", ["4 quarzstaub", "100mb reinstwasser"], "5 minecraft:quartz", 200)
-r("kristallzuechter", "certus", ["ae2:certus_quartz_dust", "100mb minecraft:water"], "2 ae2:certus_quartz_crystal", 200)
+r("kristallzuechter", "quarz", ["4 quarzstaub", "100mb reinstwasser"], "4 minecraft:quartz", 200)
+r("kristallzuechter", "certus", ["ae2:certus_quartz_dust", "quarzstaub", "100mb minecraft:water"], "2 ae2:certus_quartz_crystal", 200)
 r("kristallzuechter", "certus_geladen", ["ae2:certus_quartz_crystal", "50mb reinstwasser"], "ae2:charged_certus_quartz_crystal", 60)
 r("kristallzuechter", "fluix", ["ae2:charged_certus_quartz_crystal", "#c:dusts/redstone", "#c:gems/quartz", "50mb minecraft:water"], "3 ae2:fluix_crystal", 100)
+# Früh genug für das erste ME-Terminal
+r("kristallzuechter", "glowstone", ["2 #c:dusts/redstone", "minecraft:gold_nugget", "100mb minecraft:water"], "2 minecraft:glowstone_dust", 160)
 r("kristallzuechter", "diamant", ["4 diamantstaub", "2 graphit", "250mb methan"], "3 minecraft:diamond", 400)
 r("kristallzuechter", "smaragd", ["staub_aluminium", "2 quarzstaub", "100mb reinstwasser"], "minecraft:emerald", 300)
 r("kristallzuechter", "lapis", ["staub_aluminium", "schwefel", "quarzstaub", "100mb minecraft:water"], "6 minecraft:lapis_lazuli", 200)
@@ -388,6 +393,7 @@ r("baumkammer", "mangrove", ["minecraft:mangrove_propagule 0%", f"250mb {N}"], [
 for name, pilz in (("karmesin", "crimson"), ("wirr", "warped")):
     r("baumkammer", name, [f"minecraft:{pilz}_fungus 0%", f"250mb {N}"], [f"16 minecraft:{pilz}_stem", "2 minecraft:shroomlight"], 240)
 r("zelltank", "zellkultur", ["2 biomasse", "minecraft:egg", f"250mb {N}"], "2 zellkultur", 200)
+r("zelltank", "ei", ["4 biomasse", "2 minecraft:bone_meal", f"250mb {N}"], "minecraft:egg", 300)
 r("zelltank", "zellkultur_mehr", ["zellkultur", "biomasse", f"250mb {N}"], "2 zellkultur", 160)
 for name, probe, aus in (("rind", "leather", ["3 minecraft:beef", "2 minecraft:leather"]), ("schwein", "porkchop", ["4 minecraft:porkchop"]), ("huhn", "feather", ["3 minecraft:chicken", "3 minecraft:feather", "minecraft:egg 50%"]),
                          ("schaf", "white_wool", ["4 minecraft:white_wool", "2 minecraft:mutton"]), ("tintenfisch", "ink_sac", ["4 minecraft:ink_sac"]), ("leuchttinte", "glow_ink_sac", ["4 minecraft:glow_ink_sac"]), ("fisch", "cod", ["4 minecraft:cod", "2 minecraft:salmon"]),
@@ -404,23 +410,28 @@ for ziel, ein in (("ender_pearl", ["4 minecraft:rotten_flesh", "2 minecraft:emer
                   ("phantom_membrane", ["2 minecraft:leather", "2 minecraft:feather", "leerenstaub"]), ("shulker_shell", ["4 minecraft:chorus_fruit", "2 minecraft:turtle_scute", "2 leerenkristall"]), ("wither_skeleton_skull", ["minecraft:skeleton_skull", "8 minecraft:coal", "4 schwefel"]),
                   ("skeleton_skull", ["8 minecraft:bone", "zellkultur"]), ("magma_cream", ["minecraft:slime_ball", "minecraft:blaze_powder"]), ("prismarine_shard", ["2 minecraft:quartz", "minecraft:cod", "minecraft:lapis_lazuli"]), ("breeze_rod", ["minecraft:blaze_rod", "4 minecraft:feather", "staub_kobalt"]),
                   ("honeycomb", ["2 minecraft:sugar", "2 minecraft:dandelion"]), ("turtle_scute", ["2 kunststoffplatte", "minecraft:kelp"]), ("glow_ink_sac", ["minecraft:ink_sac", "minecraft:glowstone_dust"]), ("chorus_flower", ["minecraft:ender_pearl", "2 naehrsubstrat", "minecraft:purple_dye"]),
-                  ("rabbit_hide", ["minecraft:leather", "minecraft:carrot"]), ("wither_rose", ["minecraft:poppy", "minecraft:wither_skeleton_skull"])):
+                  ("feather", ["minecraft:egg", "2 minecraft:string"]), ("porkchop", ["2 minecraft:rotten_flesh", "2 minecraft:carrot"]), ("crimson_fungus", ["minecraft:red_mushroom", "minecraft:blaze_powder"]),
+                  ("warped_fungus", ["minecraft:brown_mushroom", "minecraft:ender_pearl"]), ("rabbit_hide", ["minecraft:leather", "minecraft:carrot"]), ("wither_rose", ["minecraft:poppy", "minecraft:wither_skeleton_skull"])):
     r("zelltank", "probe_" + ziel, ein + [f"250mb {N}"], f"minecraft:{ziel}", 300)
 
+# Was sich zurückverwandeln lässt, darf mit dem Ertragsmodul nicht mehr werden
+OHNE_ERTRAG = {("muehle", x[1]) for x in REZEPTE if x[0] == "muehle" and x[1].startswith("barren_")} | {("brecher", "glowstone"), ("brecher", "stein")}
+OHNE_ERTRAG |= {("muehle", x) for x in ("quarzstaub", "certusstaub", "fluixstaub", "himmelsstaub", "diamantstaub", "leerenstaub", "enderstaub")}
+
 # --- Weltteile ---------------------------------------------------
-r("bestuecker", "weltteil_zerlegen", ["64 " + P("nullstahl"), "16 nullkern", "256 diamantstaub", "64 motor", "128 schaltkreis_4", "4000mb salzsaeure"], "weltteil_zerlegen", 2400, 20000)
-r("bestuecker", "weltteil_schmelzen", ["64 " + P("hartmetall"), "16 nullkern", "512 heizspule", "32 minecraft:netherite_ingot", "128 schaltkreis_4", "4000mb plasma"], "weltteil_schmelzen", 2400, 20000)
-r("bestuecker", "weltteil_chemie", ["512 kunststoffplatte", "16 nullkern", "256 pumpe", "64 leerenkristall", "128 schaltkreis_4", "8000mb nullfluid"], "weltteil_chemie", 2400, 20000)
-r("bestuecker", "weltteil_elektronik", ["64 schaltkreis_5", "16 nullkern", "256 chip_5", "64 quantenkern", "16 ae2:cell_component_256k", "4000mb fluessighelium"], "weltteil_elektronik", 2400, 20000)
-r("bestuecker", "weltteil_hochtechnik", ["256 laserdiode", "16 nullkern", "64 strahlrohr", "128 supraspule", "4 minecraft:nether_star", "4000mb fluessigstickstoff"], "weltteil_hochtechnik", 2400, 20000)
-r("bestuecker", "weltteil_leben", ["1024 zellkultur", "16 nullkern", "64 minecraft:shulker_shell", "256 minecraft:ender_pearl", "128 schaltkreis_4", "16000mb naehrloesung"], "weltteil_leben", 2400, 20000)
+r("bestuecker", "weltteil_zerlegen", ["64 " + P("nullstahl"), "16 nullkern", "256 diamantstaub", "64 motor", "128 schaltkreis_4", "4000mb salzsaeure"], "weltteil_zerlegen", 12000, 20000)
+r("bestuecker", "weltteil_schmelzen", ["64 " + P("hartmetall"), "16 nullkern", "512 heizspule", "32 minecraft:netherite_ingot", "128 schaltkreis_4", "4000mb plasma"], "weltteil_schmelzen", 12000, 20000)
+r("bestuecker", "weltteil_chemie", ["512 kunststoffplatte", "16 nullkern", "256 pumpe", "64 leerenkristall", "128 schaltkreis_4", "8000mb nullfluid"], "weltteil_chemie", 12000, 20000)
+r("bestuecker", "weltteil_elektronik", ["64 schaltkreis_5", "16 nullkern", "256 chip_5", "64 quantenkern", "16 ae2:cell_component_256k", "4000mb fluessighelium"], "weltteil_elektronik", 12000, 20000)
+r("bestuecker", "weltteil_hochtechnik", ["256 laserdiode", "16 nullkern", "64 strahlrohr", "128 supraspule", "4 minecraft:nether_star", "4000mb fluessigstickstoff"], "weltteil_hochtechnik", 12000, 20000)
+r("bestuecker", "weltteil_leben", ["1024 zellkultur", "16 nullkern", "64 minecraft:shulker_shell", "256 minecraft:ender_pearl", "128 schaltkreis_4", "16000mb naehrloesung"], "weltteil_leben", 12000, 20000)
 
 # ================================================================ Werkbank
 I, CU, RS, GL = B("eisen"), B("kupfer"), "#c:dusts/redstone", "minecraft:glass"
-w("rahmen_1", ["IGI", "R R", "IGI"], I=I, R=RS, G=GL)
+w("rahmen_1", ["ICI", "R R", "ICI"], I=I, R=RS, C=CU)
 w("leerenbohrer", [" C ", "CRC", "III"], C=CU, R="rahmen_1", I=I)
 w("bohrgestaenge", ["I", "I"], name="bohrgestaenge", I=I)
-w("schwungrad", ["CSC", "SRS", "CSC"], C=CU, R="rahmen_1", S="#c:stones")
+w("schwungrad", ["CSC", "SRS", "CSC"], C=CU, R="rahmen_1", S="#c:cobblestones")
 w("brecher", ["FIF", " R ", "CIC"], F="minecraft:flint", I=I, R="rahmen_1", C=CU)
 w("lichtbogenofen", ["CCC", "GRG", "BBB"], C=CU, G=GL, R="rahmen_1", B="minecraft:brick")
 w("walzwerk", ["III", " R ", "SSS"], I=I, R="rahmen_1", S="#c:stones")

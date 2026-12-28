@@ -1,0 +1,559 @@
+{
+	autofocus_id: "698D5C3A32BEE1C5"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "meilensteine"
+	group: "5FDDF36B95E2D1E7"
+	icon: {
+		id: "minecraft:netherite_ingot"
+	}
+	id: "64C35B8A2968216B"
+	order_index: 10
+	quest_links: [ ]
+	quests: [
+		{
+			id: "698D5C3A32BEE1C5"
+			shape: "gear"
+			size: 1.0d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "663510E1BAA057B7"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "4568397A2B8937DD"
+					type: "xp"
+					xp: 10
+				}
+			]
+			dependencies: [
+				"2006E1474BF34DB1"
+			]
+			icon: {
+				id: "minecraft:goat_horn"
+			}
+			optional: true
+		}
+		{
+			id: "6920958E14B7DE4F"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "6A988781921E327F"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+					count: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "2122DBA4B67B75DB"
+					item: {
+						count: 1
+						id: "leerenwerk:rahmen_1"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "14F85B0DF35D0807"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"698D5C3A32BEE1C5"
+			]
+		}
+		{
+			id: "73BE7F537BF0E7FB"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "36AC6CE13D6A6F35"
+					item: {
+						count: 1
+						id: "minecraft:copper_ingot"
+					}
+					type: "item"
+					count: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "5647D5D48582E9FD"
+					item: {
+						count: 1
+						id: "leerenwerk:motor"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "443FCBDAFE0039DF"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"698D5C3A32BEE1C5"
+			]
+		}
+		{
+			id: "2EB62411FB707903"
+			shape: "square"
+			size: 1.25d
+			x: 3.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "73E8A00A141E5FD9"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumplatte"
+					}
+					type: "item"
+					count: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "101D00226FECB5BD"
+					item: {
+						count: 1
+						id: "leerenwerk:reinraumlicht"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "36455A8C19EAEEAB"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"698D5C3A32BEE1C5"
+				"0E9D0BF7309B7545"
+			]
+		}
+		{
+			id: "10B512997D32CB23"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "1D290FEA3BAE574F"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_stahl"
+					}
+					type: "item"
+					count: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "49AAF84B55EAF3A9"
+					item: {
+						count: 1
+						id: "leerenwerk:ausbau_2"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "60E51BCD299ADD6F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"6920958E14B7DE4F"
+				"38B03FFC94829FC3"
+			]
+		}
+		{
+			id: "0FA1FE9AFE97CAE7"
+			shape: "square"
+			size: 1.25d
+			x: 6.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "783E84A9418EF42B"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_1"
+					}
+					type: "item"
+					count: 64L
+				}
+				{
+					id: "615B3DB18210E30D"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_2"
+					}
+					type: "item"
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "0D1F895A59669A51"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_2"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "180DCEBD96A8EEAD"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"73BE7F537BF0E7FB"
+				"06153A4AD65FDDE7"
+			]
+		}
+		{
+			id: "53537928106254E9"
+			shape: "square"
+			size: 1.25d
+			x: 9.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "7CEC3040E9ED6D81"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 1000L
+				}
+			]
+			rewards: [
+				{
+					id: "264DA2826EDBC813"
+					item: {
+						count: 1
+						id: "minecraft:emerald"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "10260BCD1415E317"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"10B512997D32CB23"
+				"1216E7176A24592F"
+			]
+		}
+		{
+			id: "0C9A3706B68908E1"
+			shape: "square"
+			size: 1.25d
+			x: 9.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "538C98379078DAF5"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_3"
+					}
+					type: "item"
+					count: 64L
+				}
+				{
+					id: "4EEA122093BF6CD7"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_4"
+					}
+					type: "item"
+					count: 64L
+				}
+			]
+			rewards: [
+				{
+					id: "5AD9F4EC748EFC6B"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_4"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "048BADC906E1810F"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"0FA1FE9AFE97CAE7"
+				"6E2E2DC7536CE645"
+			]
+		}
+		{
+			id: "5D1EB768E5332559"
+			shape: "square"
+			size: 1.25d
+			x: 9.0d
+			y: 2.5d
+			tasks: [
+				{
+					id: "31E6C6BF40794491"
+					item: {
+						count: 1
+						id: "minecraft:gold_ingot"
+					}
+					type: "item"
+				}
+				{
+					id: "03055C948BF34BF5"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_zinn"
+					}
+					type: "item"
+				}
+				{
+					id: "04DA2E18405AC37D"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_blei"
+					}
+					type: "item"
+				}
+				{
+					id: "2AAFC89EE76B803D"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_silber"
+					}
+					type: "item"
+				}
+				{
+					id: "0C51C796C3C6EC23"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_nickel"
+					}
+					type: "item"
+				}
+				{
+					id: "01AA51C144D1709B"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_aluminium"
+					}
+					type: "item"
+				}
+				{
+					id: "23C9447CD039BD8F"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_kobalt"
+					}
+					type: "item"
+				}
+				{
+					id: "277ED8FAD0891111"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_lithium"
+					}
+					type: "item"
+				}
+				{
+					id: "70FD7477125AFE5B"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_titan"
+					}
+					type: "item"
+				}
+				{
+					id: "60FBCD8EFC3450E5"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_niob"
+					}
+					type: "item"
+				}
+				{
+					id: "63C61C4FFB6067C7"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_wolfram"
+					}
+					type: "item"
+				}
+				{
+					id: "1E04E31CF5480F83"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_iridium"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5A38F04C16A76803"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "24FF2E062F6E8BEB"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"2EB62411FB707903"
+				"39CADEEAB59BF753"
+			]
+		}
+		{
+			id: "3C55408E6B13C3B1"
+			shape: "square"
+			size: 1.25d
+			x: 12.0d
+			y: -2.5d
+			tasks: [
+				{
+					id: "1B9CE32F3921D5B3"
+					item: {
+						count: 1
+						id: "minecraft:netherite_block"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1EB6E1103B23B789"
+					item: {
+						count: 1
+						id: "leerenwerk:leerenkristall"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "1545A13925E75F59"
+					type: "xp"
+					xp: 1000
+				}
+			]
+			dependencies: [
+				"53537928106254E9"
+				"68CA499D83E189F9"
+			]
+		}
+		{
+			id: "4C2A15B5A020424D"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "50356065A775EF2D"
+					item: {
+						count: 1
+						id: "leerenwerk:ausbau_5"
+					}
+					type: "item"
+					count: 30L
+				}
+			]
+			rewards: [
+				{
+					id: "00B8A6B10AEA8E89"
+					item: {
+						count: 1
+						id: "leerenwerk:nullkern"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "03674996A50E22AB"
+					type: "xp"
+					xp: 3000
+				}
+			]
+			dependencies: [
+				"0C9A3706B68908E1"
+				"776E409464804311"
+			]
+		}
+		{
+			id: "667A014DB055F4B9"
+			shape: "hexagon"
+			size: 2.0d
+			x: 15.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "5827DFD4D6FF73AF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "10F3D81DD56361FD"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+				{
+					id: "406F5A49C31B3F29"
+					type: "xp"
+					xp: 5000
+				}
+			]
+			dependencies: [
+				"4C2A15B5A020424D"
+				"3E99F6463AB3C099"
+			]
+			icon: {
+				id: "leerenwerk:weltmaschine"
+			}
+		}
+	]
+}

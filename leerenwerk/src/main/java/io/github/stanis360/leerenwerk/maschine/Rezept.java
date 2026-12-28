@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 
 /** Ein Rezept einer Maschine. Proben müssen in der Maschine liegen und werden nicht verbraucht. */
-public record Rezept(String maschine, List<Zutat> eingaben, List<Ingredient> proben, List<Menge> fluessigEin, List<Ausgabe> ausgaben, List<Menge> fluessigAus, int ticks, int fe)
+public record Rezept(String maschine, List<Zutat> eingaben, List<Ingredient> proben, List<Menge> fluessigEin, List<Ausgabe> ausgaben, List<Menge> fluessigAus, int ticks, int fe, boolean ertrag)
         implements Recipe<RecipeInput> {
     public record Zutat(Ingredient zutat, int anzahl) {
         static final Codec<Zutat> CODEC = RecordCodecBuilder.create(i -> i.group(Ingredient.CODEC_NONEMPTY.fieldOf("zutat").forGetter(Zutat::zutat),
@@ -115,7 +115,8 @@ public record Rezept(String maschine, List<Zutat> eingaben, List<Ingredient> pro
         private static final MapCodec<Rezept> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(Codec.STRING.fieldOf("maschine").forGetter(Rezept::maschine),
                 Zutat.CODEC.listOf().optionalFieldOf("eingaben", List.of()).forGetter(Rezept::eingaben), Ingredient.CODEC_NONEMPTY.listOf().optionalFieldOf("proben", List.of()).forGetter(Rezept::proben),
                 Menge.CODEC.listOf().optionalFieldOf("fluessig_ein", List.of()).forGetter(Rezept::fluessigEin), Ausgabe.CODEC.listOf().optionalFieldOf("ausgaben", List.of()).forGetter(Rezept::ausgaben),
-                Menge.CODEC.listOf().optionalFieldOf("fluessig_aus", List.of()).forGetter(Rezept::fluessigAus), Codec.INT.fieldOf("ticks").forGetter(Rezept::ticks), Codec.INT.fieldOf("fe").forGetter(Rezept::fe))
+                Menge.CODEC.listOf().optionalFieldOf("fluessig_aus", List.of()).forGetter(Rezept::fluessigAus), Codec.INT.fieldOf("ticks").forGetter(Rezept::ticks), Codec.INT.fieldOf("fe").forGetter(Rezept::fe),
+                Codec.BOOL.optionalFieldOf("ertrag", true).forGetter(Rezept::ertrag))
                 .apply(i, Rezept::new));
         private static final StreamCodec<RegistryFriendlyByteBuf, Rezept> STREAM = StreamCodec.of((b, r) -> {
             b.writeUtf(r.maschine);
@@ -126,8 +127,9 @@ public record Rezept(String maschine, List<Zutat> eingaben, List<Ingredient> pro
             Menge.STREAM.apply(ByteBufCodecs.list()).encode(b, r.fluessigAus);
             b.writeVarInt(r.ticks);
             b.writeVarInt(r.fe);
+            b.writeBoolean(r.ertrag);
         }, b -> new Rezept(b.readUtf(), Zutat.STREAM.apply(ByteBufCodecs.list()).decode(b), Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()).decode(b),
-                Menge.STREAM.apply(ByteBufCodecs.list()).decode(b), Ausgabe.STREAM.apply(ByteBufCodecs.list()).decode(b), Menge.STREAM.apply(ByteBufCodecs.list()).decode(b), b.readVarInt(), b.readVarInt()));
+                Menge.STREAM.apply(ByteBufCodecs.list()).decode(b), Ausgabe.STREAM.apply(ByteBufCodecs.list()).decode(b), Menge.STREAM.apply(ByteBufCodecs.list()).decode(b), b.readVarInt(), b.readVarInt(), b.readBoolean()));
 
         @Override
         public MapCodec<Rezept> codec() {

@@ -7,6 +7,12 @@
     "item": "ae2:certus_quartz_dust"
    },
    "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "leerenwerk:quarzstaub"
+   },
+   "anzahl": 1
   }
  ],
  "proben": [],

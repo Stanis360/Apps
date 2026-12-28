@@ -1,6 +1,7 @@
 package io.github.stanis360.leerenwerk.client;
 
 import io.github.stanis360.leerenwerk.Inhalt;
+import io.github.stanis360.leerenwerk.Register;
 import io.github.stanis360.leerenwerk.Stufe;
 import io.github.stanis360.leerenwerk.maschine.MaschinenBE;
 import io.github.stanis360.leerenwerk.maschine.MaschinenMenu;
@@ -15,7 +16,6 @@ import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
@@ -30,6 +30,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
 public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
     private static final int ZEILEN = 5;
     private static final int[] VORRAT = {0, 16, 64, 256, 1024, 4096, 16384, 65536, 262144, 1048576};
+    /** Der Pfeil zwischen Zutaten und Ergebnis, ein Klick darauf öffnet in JEI die Rezepte. */
+    public static final int PFEIL_X = 110;
     private static int zuletztReiter;
 
     private final Inhalt.Maschine art;
@@ -122,37 +124,44 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
     }
 
     private void arbeit(GuiGraphics g, CompoundTag z) {
-        strom(g, 8, 23, 11, 78, z.getInt("strom"), z.getInt("stromMax"));
+        strom(g, 9, 22, 11, 80, z.getInt("strom"), z.getInt("stromMax"));
         var reg = minecraft.level.registryAccess();
         int platz = Math.max(1, z.getInt("tank"));
+        int einX = MaschinenMenu.einX(art);
         for (int i = 0; i < art.fluessig_ein(); i++) {
             int j = i;
-            tank(g, 66 - (art.fluessig_ein() - i) * 14 - (art.faecherEin() == 0 ? -20 : 0), 23, 12, 54, FluidStack.parseOptional(reg, z.getCompound("ein").getCompound("t" + i)), platz, () -> senden("leeren", "", j));
+            tank(g, einX + i * MaschinenMenu.TANK - 1, 23, 13, 54, FluidStack.parseOptional(reg, z.getCompound("ein").getCompound("t" + i)), platz, () -> senden("leeren", "", j));
         }
+        int ausX = MaschinenMenu.ausX(art) + Math.min(2, art.faecherAus()) * 18;
         for (int i = 0; i < art.fluessig_aus(); i++) {
             int j = i + 3;
-            tank(g, (art.faecherAus() == 0 ? 146 : 180) + i * 14, 23, 12, 54, FluidStack.parseOptional(reg, z.getCompound("aus").getCompound("t" + i)), platz, () -> senden("leeren", "", j));
+            tank(g, ausX + i * MaschinenMenu.TANK, 23, 13, 54, FluidStack.parseOptional(reg, z.getCompound("aus").getCompound("t" + i)), platz, () -> senden("leeren", "", j));
         }
-        // Fortschritt als Pfeil
-        int px = leftPos + 109;
+        // Fortschritt als Pfeil, darüber was gerade entsteht, darunter wie oft zugleich
+        int px = leftPos + PFEIL_X;
         int py = topPos + 45;
         float f = z.getFloat("fortschritt");
-        g.fill(px, py + 3, px + 20, py + 7, Farben.FUGE);
-        g.fill(px, py + 3, px + Math.round(20 * f), py + 7, Farben.BLAU);
-        for (int i = 0; i < 5; i++) {
-            g.fill(px + 20 + i, py + i, px + 21 + i, py + 10 - i, f >= 0.99f ? Farben.BLAU : Farben.FUGE);
+        for (int i = 0; i < 24; i++) {
+            int h = i < 17 ? 2 : 24 - i;
+            g.fill(px + i, py + 6 - h, px + i + 1, py + 6 + h, i < Math.round(24 * f) ? Farben.BLAU : Farben.FUGE);
         }
         RecipeHolder<Rezept> r = rezept(z.getString("laeuft"));
         if (r != null) {
-            bild(g, r.value(), px + 4, py - 18);
-            hinweis(px, py - 18, 26, 32, name(r.value()), Component.literal("× " + z.getInt("menge")));
+            bild(g, r.value(), px + 4, py - 20);
+            String mal = z.getInt("menge") + "×";
+            g.drawString(font, mal, px + 12 - font.width(mal) / 2, py + 16, Farben.LEISE, false);
         }
+        List<Component> tipp = new ArrayList<>(r == null ? List.of() : List.of(beschreibung(r.value())));
+        tipp.add(Component.translatable("leerenwerk.pfeil").withStyle(ChatFormatting.GRAY));
+        hinweis(px - 1, py - 20, 26, 34, tipp.toArray(Component[]::new));
         if (art.faecherProben() > 0) {
-            text(g, Component.translatable("leerenwerk.probe"), 24, 88, Farben.LEISE, 44);
-            hinweis(leftPos + 24, topPos + 84, 44, 16, Component.translatable("leerenwerk.probe.hinweis"));
+            text(g, Component.translatable("leerenwerk.probe"), 27, 88, Farben.LEISE, 40);
+            hinweis(leftPos + 24, topPos + 84, 44, 16, Component.translatable("leerenwerk.probe"), Component.translatable("leerenwerk.probe.hinweis").withStyle(ChatFormatting.GRAY));
         } else {
-            text(g, Component.translatable("leerenwerk.module"), 100, 88, Farben.LEISE, 48);
+            Component m = Component.translatable("leerenwerk.module");
+            text(g, m, 143 - font.width(m), 88, Farben.LEISE, 60);
         }
+        module(g);
         MaschinenBE.Lage lage = MaschinenBE.Lage.values()[z.getInt("lage")];
         int farbe = switch (lage) {
             case LAEUFT -> Farben.GRUEN;
@@ -171,6 +180,21 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
         } else {
             boolean netz = z.getBoolean("netz");
             text(g, Component.translatable(netz ? "leerenwerk.netz.an" : "leerenwerk.netz.aus", z.getInt("angebote"), z.getInt("auftraege")), 18, 118, netz ? Farben.BLAU : Farben.LEISE, 200);
+        }
+    }
+
+    private void module(GuiGraphics g) {
+        for (int i = 0; i < 4; i++) {
+            geist(g, 150 + i * 18, 84, new ItemStack(Register.item(i % 2 == 0 ? "modul_tempo" : "modul_spar")), menu.be instanceof MaschinenBE m && m.module.getStackInSlot(i).isEmpty(),
+                    Component.translatable("leerenwerk.module"), Component.translatable(art.ertrag() ? "leerenwerk.module.hinweis.ertrag" : "leerenwerk.module.hinweis").withStyle(ChatFormatting.GRAY));
+        }
+    }
+
+    @Override
+    protected void hintergrund(GuiGraphics g) {
+        if (menu.reiter == MaschinenMenu.ARBEIT) {
+            Farben.karte(g, leftPos + 23, topPos + 19, 84, 62);
+            Farben.karte(g, leftPos + 138, topPos + 19, 84, 62);
         }
     }
 
@@ -266,7 +290,6 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
         // Aufgeklappter Würfel aus Sicht von vorn: oben, links, vorne, rechts, unten, hinten
         int[][] wo = {{2, 2}, {2, 0}, {2, 1}, {0, 1}, {1, 1}, {3, 1}};
         String[] namen = {"unten", "oben", "vorne", "hinten", "links", "rechts"};
-        String[] kurz = {"•", "◀", "▶", "✕"};
         int[] farben = {Farben.LEISE, Farben.BLAU, Farben.ORANGE, Farben.ROT};
         for (int i = 0; i < 6 && s.length == 6; i++) {
             int x = 9 + wo[i][0] * 26;
@@ -286,6 +309,7 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
             text(g, Component.translatable("leerenwerk.seite.name." + Seite.values()[i].name().toLowerCase(Locale.ROOT)), 132, y, Farben.TEXT, 90);
         }
         text(g, Component.translatable("leerenwerk.module"), 122, 73, Farben.LEISE, 100);
+        module(g);
         boolean netz = z.getBoolean("insNetz");
         knopf(g, 9, 104, 210, 13, Component.translatable(netz ? "leerenwerk.insnetz.an" : "leerenwerk.insnetz.aus").getString(), netz, b -> senden("netz", "", netz ? 0 : 1), Component.translatable("leerenwerk.insnetz.hinweis"));
         text(g, Component.translatable("leerenwerk.werte", Math.round(z.getFloat("tempo") * 100), Math.round(z.getFloat("verbrauch") * 100)), 9, 121, Farben.LEISE, 210);
@@ -298,14 +322,5 @@ public final class MaschinenScreen extends GrossScreen<MaschinenMenu> {
             return true;
         }
         return super.mouseScrolled(mx, my, sx, sy);
-    }
-
-    /** Für JEI: Hier geht es zu den Rezepten der Maschine. */
-    public int pfeilX() {
-        return 107;
-    }
-
-    static Direction vorne(MaschinenMenu m) {
-        return m.be.getBlockState().getValue(io.github.stanis360.leerenwerk.maschine.MaschinenBlock.FACING);
     }
 }

@@ -32,6 +32,13 @@ public final class Farben {
         g.fill(x + 2, y + 2, x + w - 2, y + h - 2, PLATTE);
     }
 
+    /** Helle Karte auf der Platte, fasst zusammen, was zusammengehört. */
+    public static void karte(GuiGraphics g, int x, int y, int w, int h) {
+        g.fill(x + 1, y, x + w - 1, y + h, FUGE);
+        g.fill(x, y + 1, x + w, y + h - 1, FUGE);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, PLATTE_HELL);
+    }
+
     public static void fach(GuiGraphics g, int x, int y) {
         g.fill(x - 1, y - 1, x + 17, y + 17, 0xFF8C9AA6);
         g.fill(x, y, x + 17, y + 17, PLATTE_HELL);

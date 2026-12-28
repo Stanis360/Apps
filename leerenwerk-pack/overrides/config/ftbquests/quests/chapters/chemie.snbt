@@ -1,0 +1,1050 @@
+{
+	autofocus_id: "2EFC13EB156552CF"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "chemie"
+	group: "31B206639D21F9AB"
+	icon: {
+		id: "leerenwerk:trennsaeule"
+	}
+	id: "3523BA9EEC540901"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2EFC13EB156552CF"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "2B9C6255071760C3"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "0A4D9135C8E85989"
+					item: {
+						count: 1
+						id: "ae2:cell_component_1k"
+					}
+					type: "item"
+				}
+				{
+					id: "52E601FD2A3F38A1"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"06153A4AD65FDDE7"
+			]
+			icon: {
+				id: "minecraft:brewing_stand"
+			}
+		}
+		{
+			id: "20CFCA66FE7D9321"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "16385EFCD4CB413D"
+					item: {
+						count: 1
+						id: "ae2:fluid_storage_cell_1k"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5709BEB5E2304B13"
+					item: {
+						count: 1
+						id: "ae2:cell_component_1k"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"2EFC13EB156552CF"
+			]
+			optional: true
+		}
+		{
+			id: "67DE61BA2280ED91"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 3.5d
+			tasks: [
+				{
+					id: "4F5FBC89FED6A689"
+					item: {
+						count: 1
+						id: "leerenwerk:elektrolysebad"
+					}
+					type: "item"
+				}
+				{
+					id: "1FE64A96FF77F609"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_sauerstoff"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6A27EC59E5640DE1"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "73AC58F8E8360A2B"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"2EFC13EB156552CF"
+			]
+		}
+		{
+			id: "238E0CD178236CEF"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "67578A4F9952ADE1"
+					item: {
+						count: 1
+						id: "leerenwerk:trennsaeule"
+					}
+					type: "item"
+				}
+				{
+					id: "2FCFA220DF6C369F"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_reinstwasser"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6D04627AFDE1E707"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "442F22471556DB75"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"67DE61BA2280ED91"
+			]
+		}
+		{
+			id: "02B76D57B52B29DB"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: 0.5d
+			tasks: [
+				{
+					id: "041A929732257F35"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_ethylen"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "29EC92C0E8EA2255"
+					item: {
+						count: 1
+						id: "leerenwerk:biomasse"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "750DB816693D4CB7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"238E0CD178236CEF"
+			]
+		}
+		{
+			id: "5A85CA46AFC63059"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "1EFCDCB82F9888C1"
+					item: {
+						count: 1
+						id: "leerenwerk:kunststoff"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "43911BC1E1938FF9"
+					item: {
+						count: 1
+						id: "leerenwerk:kunststoffplatte"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "6C920F33C6D4F725"
+					item: {
+						count: 1
+						id: "leerenwerk:kunststoff"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "50B887C2DE71269D"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"02B76D57B52B29DB"
+			]
+		}
+		{
+			id: "6DE58C7DB2F9CBF7"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "4D29E353682DC101"
+					item: {
+						count: 1
+						id: "leerenwerk:datenkarte"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "10B499F4652FA115"
+					type: "xp"
+					xp: 20
+				}
+			]
+			dependencies: [
+				"5A85CA46AFC63059"
+			]
+			optional: true
+		}
+		{
+			id: "0121B3CC3E59D0AB"
+			shape: "square"
+			size: 1.25d
+			x: 13.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "29585F73F603B3FB"
+					item: {
+						count: 1
+						id: "leerenwerk:kondensator"
+					}
+					type: "item"
+					count: 4L
+				}
+				{
+					id: "6E9956F789F6FD1F"
+					item: {
+						count: 1
+						id: "leerenwerk:transistor"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "55CF081B75F9B63F"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_aluminium"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "5FEBC944DD25C817"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5A85CA46AFC63059"
+			]
+		}
+		{
+			id: "392C5D9829A07F8D"
+			shape: "circle"
+			size: 1.0d
+			x: 13.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "26806AEE84405909"
+					item: {
+						count: 1
+						id: "leerenwerk:modul_spar"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "68CB4623C5134BFB"
+					item: {
+						count: 1
+						id: "leerenwerk:roh_lithium"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"0121B3CC3E59D0AB"
+			]
+			optional: true
+		}
+		{
+			id: "6A953832C707832D"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 6.5d
+			tasks: [
+				{
+					id: "3FEB5DD3D42A7211"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_chlor"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6E30989ACE59A9F1"
+					item: {
+						count: 1
+						id: "leerenwerk:steinsalz"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "57C1EF75562513DF"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"67DE61BA2280ED91"
+			]
+		}
+		{
+			id: "22156365B23EE2F3"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: 6.5d
+			tasks: [
+				{
+					id: "21498705B02E67BB"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_salzsaeure"
+					}
+					type: "item"
+				}
+				{
+					id: "4E10197BC2B921C7"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_aetzmittel"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7D7AC212947C60F3"
+					item: {
+						count: 1
+						id: "leerenwerk:fluorit"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "14C8C108FD655EF3"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"6A953832C707832D"
+			]
+		}
+		{
+			id: "5C276B2086478113"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "34FD8A952AC13E59"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_harz"
+					}
+					type: "item"
+				}
+				{
+					id: "7371309F65D62475"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_fotolack"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3620C854F520F103"
+					item: {
+						count: 1
+						id: "minecraft:magenta_dye"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "605CE7B09043C06F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"02B76D57B52B29DB"
+				"6A953832C707832D"
+			]
+		}
+		{
+			id: "0EEE65B9E9588BB1"
+			shape: "square"
+			size: 1.25d
+			x: 13.0d
+			y: 3.5d
+			tasks: [
+				{
+					id: "4F570263E1854B77"
+					item: {
+						count: 1
+						id: "leerenwerk:platine_2"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "4C7231800B4CECAD"
+					item: {
+						count: 1
+						id: "leerenwerk:glasfaser"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "4CF3DCF3F4C41EB7"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"5C276B2086478113"
+			]
+		}
+		{
+			id: "5555E470F74CD20B"
+			shape: "square"
+			size: 1.25d
+			x: 13.0d
+			y: 6.5d
+			tasks: [
+				{
+					id: "1E79EA119A5F226F"
+					item: {
+						count: 1
+						id: "leerenwerk:chip_3"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "5D8A1D2AB1847C9F"
+					item: {
+						count: 1
+						id: "leerenwerk:wafer"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "21F570727E125451"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"5C276B2086478113"
+				"22156365B23EE2F3"
+			]
+		}
+		{
+			id: "15CC52458122CAA3"
+			shape: "hexagon"
+			size: 2.0d
+			x: 16.5d
+			y: 3.5d
+			tasks: [
+				{
+					id: "08C2575CFE0F1517"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_3"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "53684CB5D92EF107"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_3"
+					}
+					type: "item"
+				}
+				{
+					id: "34A3EA3EADE98147"
+					type: "xp"
+					xp: 150
+				}
+			]
+			dependencies: [
+				"0121B3CC3E59D0AB"
+				"0EEE65B9E9588BB1"
+				"5555E470F74CD20B"
+			]
+		}
+		{
+			id: "47D7EBD616E71C01"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 11.5d
+			tasks: [
+				{
+					id: "3E5BEE430866C823"
+					item: {
+						count: 1
+						id: "leerenwerk:eimer_argon"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4BD9D4843595B3DD"
+					item: {
+						count: 1
+						id: "minecraft:bucket"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "4761AD381169180F"
+					type: "xp"
+					xp: 50
+				}
+			]
+			dependencies: [
+				"238E0CD178236CEF"
+				"18BCB610EE53B3E5"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "15A306A7AC1F9F8D"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 11.5d
+			tasks: [
+				{
+					id: "76F43D0D150F86C9"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_titan"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "0B1D5DAB8E5B45BB"
+					item: {
+						count: 1
+						id: "leerenwerk:roh_aluminium"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "4D6F0F19A1899CE3"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"47D7EBD616E71C01"
+			]
+		}
+		{
+			id: "024EA4267DD2FB97"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: 11.5d
+			tasks: [
+				{
+					id: "77E5D3AD0EF7121F"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_titanstahl"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "3D4EF3723FE39663"
+					item: {
+						count: 1
+						id: "leerenwerk:barren_kobalt"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "3E7CE17A7C68E8E7"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"15A306A7AC1F9F8D"
+			]
+		}
+		{
+			id: "5A7DB34210554207"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: 11.5d
+			tasks: [
+				{
+					id: "7FCFA73D503AE22B"
+					item: {
+						count: 1
+						id: "leerenwerk:rahmen_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0C2BA4A54CAE8EFF"
+					item: {
+						count: 1
+						id: "leerenwerk:rahmen_2"
+					}
+					type: "item"
+				}
+				{
+					id: "34B000AA2D242805"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"024EA4267DD2FB97"
+				"5A85CA46AFC63059"
+			]
+			hide_dependency_lines: true
+		}
+		{
+			id: "1FFEB08B28C1DFD7"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: 14.0d
+			tasks: [
+				{
+					id: "3548103DA8B735C5"
+					item: {
+						count: 1
+						id: "leerenwerk:kolbenarm"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "189F78EFC7C57435"
+					item: {
+						count: 1
+						id: "leerenwerk:sensor"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "4E4EBE1BB57EBB37"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"024EA4267DD2FB97"
+				"5C7B910B1BF34775"
+			]
+		}
+		{
+			id: "07152EA8C9DDFB79"
+			shape: "hexagon"
+			size: 2.0d
+			x: 11.0d
+			y: 11.5d
+			tasks: [
+				{
+					id: "5B5E3FF846681F87"
+					item: {
+						count: 1
+						id: "leerenwerk:ausbau_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "145B1A5B2102F839"
+					item: {
+						count: 1
+						id: "leerenwerk:bohrgestaenge"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "22AA5BA2224F1A65"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "2E193FC1A308C2C7"
+					type: "xp"
+					xp: 250
+				}
+			]
+			dependencies: [
+				"5A7DB34210554207"
+				"1FFEB08B28C1DFD7"
+				"15CC52458122CAA3"
+			]
+		}
+		{
+			id: "0354C5333F20D0AF"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: 17.5d
+			tasks: [
+				{
+					id: "75ECDA467FD86701"
+					item: {
+						count: 1
+						id: "leerenwerk:saeurebad"
+					}
+					type: "item"
+				}
+				{
+					id: "552A343E0EA5A38D"
+					item: {
+						count: 1
+						id: "leerenwerk:salz_eisen"
+					}
+					type: "item"
+					count: 5L
+				}
+			]
+			rewards: [
+				{
+					id: "39465E5AC050C2C1"
+					item: {
+						count: 1
+						id: "leerenwerk:schwefel"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "5A0C86B74CE8C587"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"2EFC13EB156552CF"
+			]
+			optional: true
+			hide_dependency_lines: true
+		}
+		{
+			id: "4807F32A39F3886D"
+			shape: "circle"
+			size: 1.0d
+			x: 0.0d
+			y: 20.0d
+			tasks: [
+				{
+					id: "5941F9E7ED339F21"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "061EBD9BE3666E17"
+					item: {
+						count: 1
+						id: "leerenwerk:schwefel"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"0354C5333F20D0AF"
+			]
+			icon: {
+				id: "leerenwerk:eimer_saeurerest"
+			}
+			optional: true
+		}
+		{
+			id: "440E5D0554E7D139"
+			shape: "diamond"
+			size: 1.25d
+			x: 3.0d
+			y: 17.5d
+			tasks: [
+				{
+					id: "35A9DC65CF59B315"
+					item: {
+						count: 1
+						id: "leerenwerk:zentrifuge"
+					}
+					type: "item"
+				}
+				{
+					id: "45F763B239669223"
+					item: {
+						count: 1
+						id: "leerenwerk:konzentrat_eisen"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "761C2F72DC8998B3"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_2"
+					}
+					type: "item"
+				}
+				{
+					id: "4F7E359DED1D7D2D"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"0354C5333F20D0AF"
+			]
+			optional: true
+		}
+		{
+			id: "0DF26AE8255D2FFF"
+			shape: "circle"
+			size: 1.0d
+			x: 3.0d
+			y: 20.0d
+			tasks: [
+				{
+					id: "12E82FAA7D75A9ED"
+					item: {
+						count: 1
+						id: "leerenwerk:altelektronik"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "5BBF4934B3B2B35B"
+					item: {
+						count: 1
+						id: "leerenwerk:schaltkreis_1"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"440E5D0554E7D139"
+				"60D797027105E2ED"
+			]
+			optional: true
+		}
+		{
+			id: "7641831BB85F98F5"
+			shape: "circle"
+			size: 1.0d
+			x: 11.0d
+			y: 14.8d
+			tasks: [
+				{
+					id: "31B2F16A42AB4A41"
+					item: {
+						count: 1
+						id: "leerenwerk:modul_ertrag"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4C1367988C5E9D1B"
+					item: {
+						count: 1
+						id: "minecraft:diamond"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"07152EA8C9DDFB79"
+			]
+			optional: true
+		}
+		{
+			id: "1216E7176A24592F"
+			shape: "circle"
+			size: 1.0d
+			x: 7.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "79C41C0D2E05CB2B"
+					item: {
+						count: 1
+						id: "leerenwerk:diamantstaub"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "174A8D3678062299"
+					item: {
+						count: 1
+						id: "leerenwerk:graphit"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"02B76D57B52B29DB"
+			]
+			optional: true
+		}
+	]
+}

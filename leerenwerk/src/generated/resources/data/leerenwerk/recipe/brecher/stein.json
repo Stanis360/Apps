@@ -20,5 +20,6 @@
  ],
  "fluessig_aus": [],
  "ticks": 40,
- "fe": 20
+ "fe": 20,
+ "ertrag": false
 }

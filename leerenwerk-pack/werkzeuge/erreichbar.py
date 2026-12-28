@@ -29,6 +29,7 @@ FOLGEN = {  # was man bekommt, sobald man etwas anderes hat
     "farmersdelight:cabbage_seeds": "farmersdelight:cabbage", "farmersdelight:tomato_seeds": "farmersdelight:tomato",
     "farmersdelight:flint_knife": "farmersdelight:straw", "fishing_rod": "cod salmon pufferfish tropical_fish",
     "mangrove_propagule": "mangrove_log mangrove_leaves",
+    "extendedae:entro_seed": "extendedae:entro_crystal",
     "amethyst_block": "amethyst_shard", "ae2:quartz_block": "ae2:certus_quartz_crystal",
 }
 for holz in "birch spruce jungle acacia dark_oak cherry".split():
@@ -49,7 +50,8 @@ def ergaenze_tags(ordner, rezepte, tags):
     """Der Export lässt einzelne Item-Tags aus. Die werden aus den Mod-Dateien nachgelesen."""
     fehlend = {t for r in rezepte for t in re.findall(r'"tag": ?"([^"]+)"', r)} - {t for t, v in tags.items() if v}
     roh = {}
-    for jar in Path(ordner).glob("*.jar"):
+    neoforge = (Path(ordner).parent / "server/libraries/net/neoforged/neoforge").glob("*/*universal.jar")
+    for jar in [*Path(ordner).glob("*.jar"), *(Path(ordner).parent / "eigene").glob("*.jar"), *neoforge]:
         with zipfile.ZipFile(jar) as z:
             for name in z.namelist():
                 treffer = re.fullmatch(r"data/([^/]+)/tags/item/(.+)\.json", name)
@@ -89,7 +91,32 @@ def bedarf(knoten, tags):
     return []
 
 
+def maschine(rezept, tags):
+    """Ein Rezept unserer Mod: Die Maschine selbst, Proben und Flüssigkeiten zählen mit."""
+    ein = [{"leerenwerk:" + rezept["maschine"]}]
+    for z in [e["zutat"] for e in rezept.get("eingaben", [])] + rezept.get("proben", []):
+        ein.append(bedarf(z, tags)[0] if bedarf(z, tags) else {"fehlt " + json.dumps(z)})
+    ein += [{"fluid " + f["fluid"]} for f in rezept.get("fluessig_ein", [])]
+    return ein, {a["id"] for a in rezept.get("ausgaben", [])} | {"fluid " + f["fluid"] for f in rezept.get("fluessig_aus", [])}
+
+
+def anlagen():
+    """Bohrer, Kran und Nebelfänger haben keine Rezepte, ihre Funde stehen in der Inhaltsliste der Mod."""
+    inhalt = json.loads((Path(__file__).parents[2] / "leerenwerk/src/generated/resources/leerenwerk/inhalt.json").read_text())
+    aus = []
+    for i, schicht in enumerate(inhalt["bohrer"]):
+        # Schicht 3 braucht Bohrer der Stufe 2 und so weiter
+        satz = [{f"leerenwerk:ausbau_{n}"} for n in range(2, i + 1)]
+        aus.append(([{"leerenwerk:leerenbohrer"}, {"leerenwerk:bohrgestaenge"}] + satz, {f["id"] for f in schicht["funde"]}))
+    aus += [([{f"fluid leerenwerk:{f['id']}"}, {"minecraft:bucket"}], {f"leerenwerk:eimer_{f['id']}"}) for f in inhalt["fluessig"]]
+    aus.append(([{"leerenwerk:magnetkran"}], {f["id"] for f in inhalt["kran"]}))
+    aus.append(([{"leerenwerk:nebelfaenger"}], {"fluid leerenwerk:leerennebel", "fluid minecraft:water"}))
+    return aus
+
+
 def zerlege(rezept, tags):
+    if rezept.get("type") == "leerenwerk:verarbeitung":
+        return maschine(rezept, tags)
     ein, aus = [], set()
     for name, wert in rezept.items():
         if name in ("type", "group", "category", "pattern", "neoforge:conditions", "conditions", "id", "sound"):
@@ -136,6 +163,10 @@ def main():
     datei, ordner, *gesucht = [a for a in sys.argv[1:] if not a.startswith("--")]
     daten = json.loads(Path(datei).read_text())
     tags = dict(daten["tags"])
+    # Die Rezepte unserer Mod kommen frisch aus dem Quellordner, damit nach einer Änderung kein neuer Export nötig ist.
+    quelle = Path(__file__).parents[2] / "leerenwerk/src/generated/resources/data/leerenwerk/recipe"
+    daten["recipes"] = {n: r for n, r in daten["recipes"].items() if not n.startswith("leerenwerk:")}
+    daten["recipes"] |= {f"leerenwerk:{p.relative_to(quelle).with_suffix('')}": p.read_text() for p in quelle.rglob("*.json")}
     ergaenze_tags(ordner, daten["recipes"].values(), tags)
     rezepte = []
     for name, roh in daten["recipes"].items():
@@ -145,9 +176,14 @@ def main():
         ein, aus = zerlege(rezept, tags)
         if ein and aus:
             rezepte.append((ein, aus))
-    habe = set(map(voll, INSEL + MONSTER))
+    if "--ohne-leerenwerk" not in schalter:
+        rezepte += anlagen()
+    habe = set(map(voll, INSEL + MONSTER)) | {"fluid minecraft:water", "fluid minecraft:lava"}
     wachse(habe, rezepte)
     ziele = {voll(g): "" for g in gesucht or ([] if "--quests" in schalter else GRUNDVERSORGUNG)}
+    if "--leerenwerk" in schalter:
+        ziele = {i: "" for r in rezepte for i in r[1] if "leerenwerk:" in i}
+        ziele |= {i: " (Zutat)" for n, r in daten["recipes"].items() if n.startswith("leerenwerk:") for m in zerlege(json.loads(r), tags)[0] if len(m) == 1 for i in m}
     if "--quests" in schalter:
         for kap in lade_kapitel():
             for q in kap.quests:

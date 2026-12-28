@@ -46,8 +46,12 @@ public abstract class FoerderBE extends AnlagenBE {
     @Override
     protected boolean arbeiten() {
         if (!fertig.isEmpty()) {
-            lage = "voll";
-            return false;
+            // Eine volle Sorte fällt zurück in die Leere, erst wenn gar nichts mehr passt, steht die Anlage.
+            if (chancen().keySet().stream().noneMatch(i -> raus.dazu(new ItemStack(i), true).isEmpty())) {
+                lage = "voll";
+                return false;
+            }
+            fertig.clear();
         }
         int kosten = feJeTick();
         double anteil = strom.weg(kosten, false) / (double) kosten;

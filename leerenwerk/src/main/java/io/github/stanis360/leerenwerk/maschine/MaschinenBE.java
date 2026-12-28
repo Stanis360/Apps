@@ -147,6 +147,11 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
                 * Math.pow(1.4, module(Register.item("modul_ertrag")));
     }
 
+    /** Wo ein Ertragsmodul nichts bringt, kostet es auch nichts. */
+    private double verbrauch(Rezept r) {
+        return r.ertrag() ? verbrauch() : verbrauch() / Math.pow(1.4, module(Register.item("modul_ertrag")));
+    }
+
     private void inhaltNeu() {
         suchpause = 0;
         setChanged();
@@ -212,7 +217,10 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
                 continue;
             }
             int n = moeglich(r.value());
-            if (n > 0) {
+            if (n > 0 && !hatPlatz(r.value())) {
+                // Ein volles Fach hält nur dieses Rezept auf, nicht die anderen.
+                lage = Lage.VOLL;
+            } else if (n > 0) {
                 n = Math.min(n, Stufe.gleichzeitig(stufe()));
                 verbrauchen(r.value(), n);
                 beginnen(r, n, false);
@@ -229,6 +237,14 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         dauer = r.value().ticks();
         lage = Lage.LAEUFT;
         setChanged();
+    }
+
+    private boolean hatPlatz(Rezept r) {
+        if (insNetz && me.verbunden() || module(Register.item("modul_ueberlauf")) > 0) {
+            return true;
+        }
+        return r.ausgaben().stream().allMatch(a -> !a.sicher() || raus.dazu(a.stapel(), true).isEmpty())
+                && r.fluessigAus().stream().allMatch(m -> tankRaus.dazu(new FluidStack(m.fluid(), m.menge()), true) == m.menge());
     }
 
     public boolean probenDa(Rezept r) {
@@ -286,7 +302,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         }
         dauer = r.value().ticks();
         double schritt = Math.min(tempo(), dauer - fortschritt);
-        double kosten = schritt * r.value().fe() * menge * verbrauch();
+        double kosten = schritt * r.value().fe() * menge * verbrauch(r.value());
         int bezahlt = strom.weg((int) Math.min(Integer.MAX_VALUE, Math.ceil(kosten)), false);
         // Zu wenig Strom macht langsam, nicht kaputt.
         double anteil = kosten <= 0 ? 1 : Math.min(1, bezahlt / kosten);
@@ -303,7 +319,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
 
     private void fertigstellen(Rezept r) {
         RandomSource zufall = level.random;
-        double mehr = 1 + 0.15 * module(Register.item("modul_ertrag"));
+        double mehr = r.ertrag() ? 1 + 0.15 * module(Register.item("modul_ertrag")) : 1;
         for (Rezept.Ausgabe a : r.ausgaben()) {
             // Bei großen Mengen genügt der Erwartungswert, gewürfelt wird nur der Rest.
             double erwartet = a.anzahl() * (double) menge;
@@ -522,7 +538,7 @@ public final class MaschinenBE extends BlockEntity implements MenuProvider, IInW
         t.putInt("tank", Stufe.tank(stufe()));
         RecipeHolder<Rezept> r = laeuft == null ? null : Rezepte.finde(level, art.id(), laeuft);
         t.putString("laeuft", laeuft == null ? "" : laeuft.toString());
-        t.putInt("fe", r == null ? 0 : (int) Math.min(Integer.MAX_VALUE, r.value().fe() * menge * verbrauch() * tempo()));
+        t.putInt("fe", r == null ? 0 : (int) Math.min(Integer.MAX_VALUE, r.value().fe() * menge * verbrauch(r.value()) * tempo()));
         t.putFloat("tempo", (float) tempo());
         t.putFloat("verbrauch", (float) verbrauch());
         t.putString("fest", fest == null ? "" : fest.toString());

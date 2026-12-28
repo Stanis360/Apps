@@ -30,9 +30,11 @@ public final class MaschinenMenu extends GrossMenu {
     public MaschinenMenu(int id, Inventory inv, MaschinenBE be) {
         super(Register.MASCHINENMENUE.get(), id, inv, be, () -> be.zustand(be.getLevel().registryAccess()));
         art = be.art();
+        int einX = einX(art) + art.fluessig_ein() * TANK;
+        int ausX = ausX(art);
         // Der Client rechnet mit eigenen Fächern, den Inhalt schickt der Server.
         for (int i = 0; i < art.faecherEin(); i++) {
-            addSlot(new Fach(be.rein, i, 70 + i % 2 * 18, 24 + i / 2 * 18, true, () -> reiter == ARBEIT));
+            addSlot(new Fach(be.rein, i, einX + i % 2 * 18, fachY(art.faecherEin(), i), true, () -> reiter == ARBEIT));
         }
         for (int i = 0; i < art.faecherProben(); i++) {
             addSlot(new Fach(be.proben, i, 70 + i * 18, 84, true, () -> reiter == ARBEIT));
@@ -44,9 +46,29 @@ public final class MaschinenMenu extends GrossMenu {
             addSlot(new Fach(be.me().muster, i, 33 + i * 18, 58, true, () -> reiter == REZEPTE && zustand.getInt("musterart") == Musterart.EIGENE.ordinal()));
         }
         for (int i = 0; i < art.faecherAus(); i++) {
-            addSlot(new Fach(be.raus, i, 140 + i % 2 * 18, 24 + i / 2 * 18, false, () -> reiter == ARBEIT));
+            addSlot(new Fach(be.raus, i, ausX + i % 2 * 18, fachY(art.faecherAus(), i), false, () -> reiter == ARBEIT));
         }
         spielerFaecher(inv, 33, 140);
+    }
+
+    /** Breite eines Tanks samt Abstand zum nächsten. */
+    public static final int TANK = 15;
+
+    /** Tanks und Fächer stehen zusammen in der Mitte ihrer Karte: links die Tanks, dann die Fächer, bei den Ergebnissen umgekehrt. */
+    public static int einX(Inhalt.Maschine m) {
+        return 65 - (m.fluessig_ein() * TANK + spalten(m.faecherEin()) * 18 - 2) / 2;
+    }
+
+    public static int ausX(Inhalt.Maschine m) {
+        return 180 - (m.fluessig_aus() * TANK + spalten(m.faecherAus()) * 18 - 2) / 2;
+    }
+
+    private static int spalten(int faecher) {
+        return Math.min(2, faecher);
+    }
+
+    private static int fachY(int faecher, int i) {
+        return 24 + (3 - (faecher + 1) / 2) * 9 + i / 2 * 18;
     }
 
     private MaschinenBE maschine() {

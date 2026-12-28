@@ -1,0 +1,34 @@
+{
+ "type": "leerenwerk:verarbeitung",
+ "maschine": "saeurebad",
+ "eingaben": [
+  {
+   "zutat": {
+    "item": "leerenwerk:reinstaub_zinn"
+   },
+   "anzahl": 3
+  }
+ ],
+ "proben": [],
+ "fluessig_ein": [
+  {
+   "fluid": "leerenwerk:schwefelsaeure",
+   "menge": 200
+  }
+ ],
+ "ausgaben": [
+  {
+   "id": "leerenwerk:salz_zinn",
+   "anzahl": 5,
+   "chance": 1.0
+  }
+ ],
+ "fluessig_aus": [
+  {
+   "fluid": "leerenwerk:saeurerest",
+   "menge": 150
+  }
+ ],
+ "ticks": 160,
+ "fe": 40
+}

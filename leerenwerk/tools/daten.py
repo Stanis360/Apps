@@ -68,6 +68,8 @@ def rezepte():
         assert (maschine, name) not in namen, (maschine, name)
         namen.add((maschine, name))
         d = {"type": "leerenwerk:verarbeitung", "maschine": maschine, "eingaben": [], "proben": [], "fluessig_ein": [], "ausgaben": [], "fluessig_aus": [], "ticks": ticks, "fe": fe}
+        if (maschine, name) in I.OHNE_ERTRAG:
+            d["ertrag"] = False
         for t in ein:
             a, b, c = zerlege(t)
             if a == "mb":

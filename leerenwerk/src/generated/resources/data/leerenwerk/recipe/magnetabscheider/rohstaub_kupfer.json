@@ -13,7 +13,7 @@
  "fluessig_ein": [],
  "ausgaben": [
   {
-   "id": "leerenwerk:staub_kupfer",
+   "id": "leerenwerk:reinstaub_kupfer",
    "anzahl": 3,
    "chance": 1.0
   },

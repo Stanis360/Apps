@@ -14,11 +14,12 @@
  "ausgaben": [
   {
    "id": "ae2:sky_dust",
-   "anzahl": 2,
+   "anzahl": 1,
    "chance": 1.0
   }
  ],
  "fluessig_aus": [],
  "ticks": 80,
- "fe": 30
+ "fe": 30,
+ "ertrag": false
 }

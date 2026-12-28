@@ -13,7 +13,7 @@
  "fluessig_ein": [],
  "ausgaben": [
   {
-   "id": "leerenwerk:staub_aluminium",
+   "id": "leerenwerk:reinstaub_aluminium",
    "anzahl": 3,
    "chance": 1.0
   },

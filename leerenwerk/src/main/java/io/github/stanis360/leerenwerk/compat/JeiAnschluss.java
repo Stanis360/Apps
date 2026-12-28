@@ -105,7 +105,7 @@ public final class JeiAnschluss implements IModPlugin {
         r.addGuiContainerHandler(MaschinenScreen.class, new IGuiContainerHandler<>() {
             @Override
             public Collection<IGuiClickableArea> getGuiClickableAreas(MaschinenScreen s, double mx, double my) {
-                return s.getMenu().reiter == MaschinenMenu.ARBEIT ? List.of(IGuiClickableArea.createBasic(107, 44, 28, 12, TYPEN.get(s.getMenu().art.id()))) : List.of();
+                return s.getMenu().reiter == MaschinenMenu.ARBEIT ? List.of(IGuiClickableArea.createBasic(MaschinenScreen.PFEIL_X - 1, 38, 26, 14, TYPEN.get(s.getMenu().art.id()))) : List.of();
             }
 
             @Override

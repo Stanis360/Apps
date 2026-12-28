@@ -15,6 +15,9 @@ public final class LeerenbohrerBE extends FoerderBE {
     public final Lager filter = new Lager(1, () -> 1, (i, s) -> erz(s), this::merken);
     private int gestaenge;
     private int ziel = Bohrplan.schichten().size() - 1;
+    /** Jede Stufe öffnet die nächste Schicht. */
+    private static final int[] HOECHSTENS = {16, 48, 96, 192, 256};
+
     private double tiefe;
     /** Nur im Client: Tiefe des Bohrkopfs. */
     public float gezeigteTiefe;
@@ -34,7 +37,7 @@ public final class LeerenbohrerBE extends FoerderBE {
     }
 
     public int hoechstens() {
-        return 16 << stufe() - 1;
+        return HOECHSTENS[stufe() - 1];
     }
 
     public int gestaengeZahl() {

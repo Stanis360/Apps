@@ -5,7 +5,8 @@ Mit einer Liste aller Item-Ids prüft das Skript auch, ob es jedes Item im Pack 
 
 Jede Datei k*.py enthält eine Funktion kapitel(Kapitel), die ein gefülltes Kapitel zurückgibt. Die Reihenfolge der
 Dateinamen ist die Reihenfolge im Buch, gleiche Gruppen stehen zusammen. Geschrieben wird auf Deutsch, die englische
-Fassung steht Zeile für Zeile in englisch.json. Was dort fehlt, erscheint auf Englisch vorerst deutsch.
+Fassung steht gleich daneben: kurze Texte als "Deutsch|English", lange Texte als zwei Blöcke mit gleich vielen Zeilen.
+Jede Zeile ist ein Absatz. Was auf Englisch fehlt, erscheint dort vorerst deutsch, und das Skript meldet es.
 """
 import hashlib
 import importlib.util
@@ -32,12 +33,24 @@ def kennung(*teile):
     return f"{(zahl & 0x7FFFFFFFFFFFFFFF) | 1:016X}"
 
 
+def absaetze(text):
+    return [z.strip() for z in text.strip().split("\n") if z.strip()]
+
+
 class Kapitel:
     def __init__(self, name, titel, untertitel, symbol, gruppe):
-        self.name, self.titel, self.untertitel = name, titel, untertitel
-        self.symbol, self.gruppe, self.quests = symbol, gruppe, []
+        self.englisch = {}
+        self.name, self.titel, self.untertitel = name, self.paar(titel), self.paar(untertitel)
+        self.symbol, self.gruppe, self.quests = symbol, self.paar(gruppe), []
 
-    def quest(self, name, titel, x, y, aufgaben, text, nach=(), lohn=(), art="neben", symbol=None, unter=None,
+    def paar(self, text):
+        """Trennt "Deutsch|English", merkt sich die Übersetzung und gibt den deutschen Teil zurück."""
+        deutsch, strich, englisch = text.partition("|")
+        if strich:
+            self.englisch[deutsch] = englisch
+        return deutsch
+
+    def quest(self, name, titel, x, y, aufgaben, text, en="", nach=(), lohn=(), art="neben", symbol=None, unter=None,
               eine_reicht=False, versteckt=False, ohne_linie=False, bild=None):
         """aufgaben: "id", ("id", anzahl), ("haken", text), ("fort", fortschritt[, titel]), ("jagd", wesen, anzahl), ("welt", dimension).
 
@@ -45,6 +58,14 @@ class Kapitel:
         lohn: "id", ("id", anzahl) oder eine Zahl für Erfahrung.
         bild: Name einer Datei in assets/leerenwerkpack/textures/bild (16:9), sie steht dann über dem Text.
         """
+        titel, unter = self.paar(titel), unter and self.paar(unter)
+        aufgaben = [("haken", self.paar(a[1])) if a[0] == "haken" else ("fort", a[1], self.paar(a[2])) if a[0] == "fort" and len(a) > 2 else a
+                    for a in aufgaben]
+        if en:
+            links, rechts = absaetze(text), absaetze(en)
+            if len(links) != len(rechts):
+                raise SystemExit(f"{name}: {len(links)} Absätze auf Deutsch, {len(rechts)} auf Englisch")
+            self.englisch |= dict(zip(links, rechts))
         self.quests.append(dict(name=name, titel=titel, x=x, y=y, aufgaben=aufgaben, text=text,
                                 nach=[nach] if isinstance(nach, str) else list(nach), lohn=list(lohn), art=art,
                                 symbol=symbol, unter=unter, eine_reicht=eine_reicht, versteckt=versteckt,
@@ -193,10 +214,14 @@ def pruefe(alle, items):
 def uebersetze(sprache, alle):
     """Ersetzt jede deutsche Zeile durch die englische und hängt an beide Sprachen die Hinweise an.
 
+    englisch.json darf Zeilen ergänzen, die in keinem Kapitel übersetzt sind.
+
     Fehlende und übrige Übersetzungen meldet das Skript nur, ein halb übersetztes Buch ist besser als keins.
     """
     datei = HIER / "englisch.json"
     tabelle = json.loads(datei.read_text()) if datei.exists() else {}
+    for kap in alle:
+        tabelle |= kap.englisch
     benutzt, fehlt = set(), []
 
     def zeile(text):
@@ -253,7 +278,7 @@ def main():
             sprache[f"quest.{qid}.title"] = q["titel"]
             if q["unter"]:
                 sprache[f"quest.{qid}.quest_subtitle"] = q["unter"]
-            zeilen = [z.strip() for z in q["text"].strip().split("\n")]
+            zeilen = [z for absatz in absaetze(q["text"]) for z in (absatz, "")][:-1]
             if q["bild"]:
                 zeilen = [f"{{image:leerenwerkpack:textures/bild/{q['bild']}.png width:192 height:108 align:center}}", ""] + zeilen
             sprache[f"quest.{qid}.quest_desc"] = zeilen
