@@ -8,7 +8,7 @@ Dazu kommen Gase und Chemie und zuletzt Arme, die dir einen lebenden Anzug bauen
 
 ## Installieren
 
-`lebendeswerk-neoforge-1.21.1-0.11.0.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
+`lebendeswerk-neoforge-1.21.1-0.11.1.jar` in den Ordner `mods` legen. Auf einem Server braucht sie der Server und jeder Spieler.
 
 ## So geht's los
 
@@ -234,7 +234,9 @@ Hinein geht es durch die Tür in der Mitte der rechten Hauswand, ab der Residenz
 
 **Auf den großen Controller umziehen:** AE2 erlaubt je Netz nur einen zusammenhängenden Controller. Bau darum zuerst den alten ab und setz an seine Stelle einen Energy Acceptor, dann hat ein Flux Point daneben weiter Anschluss. Danach baust du den neuen in der Nische auf. Er muss keine Leitung berühren und darf klein anfangen, solange alle Blöcke zusammenhängen.
 
-Ein Terminal braucht ein Stück Kabel hinter sich: erst Kabel ins Fach, dann das Terminal vorn darauf. Mit einer Kabelfassade sieht man vom Kabel nichts mehr. Kleine Nebennetze bau besser im Gang oder in einem freien Raum auf, denn in den Fächern gehört alles zum großen Netz.
+Ein Terminal braucht ein Stück Kabel hinter sich: erst Kabel ins Fach, dann das Terminal vorn darauf. Mit einer Kabelfassade sieht man vom Kabel nichts mehr.
+
+**Auch neben den Fächern:** Was im AE2-Raum an einer Wand steht, schließt das Haus genauso an, zum Beispiel Musteranbieter und Molekularassembler hinten im Quergang. Kleine Nebennetze lässt es dort in Ruhe. Es erkennt sie an einem Storage Bus, einer Quartz Fiber oder einem anderen Bauteil am Kabel oder daran, dass am Kabel eigener Strom hängt. Sie gehen also auch an der Wand, aber nicht in den Fächern, denn dort gehört alles zum großen Netz.
 
 Baust du den Grundstein ab, bleiben deine Maschinen stehen. Räum sie vorher aus.
 

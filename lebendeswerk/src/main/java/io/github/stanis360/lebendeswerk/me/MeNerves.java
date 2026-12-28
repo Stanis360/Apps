@@ -15,6 +15,9 @@ import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
+import appeng.api.implementations.parts.ICablePart;
+import appeng.api.networking.energy.IAEPowerStorage;
+import appeng.api.parts.IPart;
 import appeng.api.storage.IStorageProvider;
 import appeng.api.storage.MEStorage;
 import appeng.blockentity.networking.ControllerBlockEntity;
@@ -51,8 +54,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Das ME-Netz in den Wänden. Ein Knoten in der Mitte bietet dem Netz an, was die Organe herstellen können. An ihm hängt für jedes Regalfeld im Rechenzentrum und für jedes
- * Kabel außen am Haus ein eigener Knoten. Findet sich im Netz ein Controller, bekommt jeder davon eine eigene dichte Leitung dorthin, also 32 Kanäle.
+ * Das ME-Netz in den Wänden. Ein Knoten in der Mitte bietet dem Netz an, was die Organe herstellen können. An ihm hängt für jedes Regalfeld im Rechenzentrum, für jede
+ * Maschine an einer Wand daneben und für jedes Kabel außen am Haus ein eigener Knoten. Findet sich im Netz ein Controller, bekommt jeder davon eine eigene dichte Leitung dorthin, also 32 Kanäle.
  *
  * <p>Alle Verbindungen baut diese Klasse selbst. Würden die Wände sich den Maschinen als Nachbar anbieten, bauten beide Seiten dieselbe Verbindung
  * und AE2 bräche mit einem Fehler ab.
@@ -61,16 +64,19 @@ public final class MeNerves implements Nerves {
     private static final int LOOK_AGAIN = 100;
     /** Eine frisch gesetzte Maschine hat erst im nächsten Tick einen Knoten, ein großes Bauwerk braucht etwas länger. */
     private static final int SOON = 12;
+    private static final int NEAR = 16;
     /** So hoch, dass das Netz zuerst aus den anderen Lagern nimmt. */
     private static final int PRIORITY = 1_000_000;
     private static final IGridNodeListener<NestBlockEntity> LISTENER = (nest, node) -> {};
 
     private final NestBlockEntity nest;
     private final List<IManagedGridNode> bays = new ArrayList<>();
-    /** Ein Knoten für jedes Kabel, das außen an einer Wand liegt. So bekommt auch dort jedes seine eigene Leitung. */
+    /** Ein Knoten für jedes Kabel, das außen an einer Wand liegt, und für jede Maschine an einer Wand im AE2-Raum. So bekommt auch dort jedes seine eigene Leitung. */
     private final Map<BlockPos, IManagedGridNode> ports = new HashMap<>();
     private final List<IGridConnection> lines = new ArrayList<>();
     private final List<BlockPos> outside = new ArrayList<>();
+    /** Freie Plätze an den Wänden im AE2-Raum, die kein Fach sind. */
+    private final List<BlockPos> inside = new ArrayList<>();
     @Nullable
     private IManagedGridNode hub;
     @Nullable
@@ -106,7 +112,8 @@ public final class MeNerves implements Nerves {
         if (!body.equals(wired)) {
             wired = body;
             outside.clear();
-            outside(body);
+            inside.clear();
+            walls(body);
         }
         if (soon > 0 && (--soon == SOON - 2 || soon == 0) || (nest.getLevel().getGameTime() + nest.getBlockPos().hashCode()) % LOOK_AGAIN == 0) {
             connect(body);
@@ -267,17 +274,26 @@ public final class MeNerves implements Nerves {
         wired = null;
     }
 
-    /** Alle Plätze, die außen an einer Wand liegen. */
-    private void outside(Body body) {
+    /** Alle Plätze, die außen an einer Wand liegen, und im AE2-Raum die neben den Fächern. */
+    private void walls(Body body) {
         Plan plan = body.plan();
+        Set<Plan.Spot> taken = new HashSet<>();
+        plan.bays.forEach(taken::addAll);
         Set<BlockPos> seen = new HashSet<>();
         for (Plan.Spot spot : plan.pieces.keySet()) {
             BlockPos pos = body.at(spot);
             for (Direction side : Direction.values()) {
                 BlockPos next = pos.relative(side);
                 Plan.Spot there = body.spot(next);
-                if (!plan.pieces.containsKey(there) && !plan.hollow.contains(there) && seen.add(next)) {
-                    outside.add(next);
+                if (plan.pieces.containsKey(there)) {
+                    continue;
+                }
+                if (!plan.hollow.contains(there)) {
+                    if (seen.add(next)) {
+                        outside.add(next);
+                    }
+                } else if (!plan.bays.isEmpty() && side.getAxis().isHorizontal() && there.x() > Plan.WING_LEFT && there.y() <= Plan.WING_HEIGHT && !taken.contains(there) && seen.add(next)) {
+                    inside.add(next);
                 }
             }
         }
@@ -294,21 +310,57 @@ public final class MeNerves implements Nerves {
         }
         Set<BlockPos> gone = new HashSet<>(ports.keySet());
         for (BlockPos pos : outside) {
-            if (exposed(pos) == null) {
-                continue;
+            if (exposed(pos) != null) {
+                gone.remove(pos);
+                port(pos);
             }
-            gone.remove(pos);
-            IManagedGridNode port = ports.get(pos);
-            if (port == null) {
-                port = node(false);
-                GridHelper.createConnection(hub.getNode(), port.getNode());
-                ports.put(pos, port);
+        }
+        IGridNode controller = controller();
+        for (BlockPos pos : inside) {
+            IGridNode other = exposed(pos);
+            if (other != null && (ports.containsKey(pos) && connected(ports.get(pos).getNode(), other) || lonely(other, pos, controller != null))) {
+                gone.remove(pos);
+                port(pos);
             }
-            join(port.getNode(), pos, false);
         }
         gone.forEach(pos -> ports.remove(pos).destroy());
         own.bus = bus(body);
         lines();
+    }
+
+    private void port(BlockPos pos) {
+        IManagedGridNode port = ports.get(pos);
+        if (port == null) {
+            port = node(false);
+            GridHelper.createConnection(hub.getNode(), port.getNode());
+            ports.put(pos, port);
+        }
+        join(port.getNode(), pos, false);
+    }
+
+    /**
+     * Ob eine Maschine an der Wand im AE2-Raum zum großen Netz gehört. Ein Nebennetz bleibt für sich. Man erkennt es an Bauteilen wie einem
+     * Storage Bus oder an Kabeln mit eigenem Strom. Bloße Kabel ohne beides stören nicht. Ein zweiter Controller bleibt auch draußen, denn zwei legen das ganze Netz lahm.
+     */
+    private boolean lonely(IGridNode node, BlockPos pos, boolean controller) {
+        if (node.getGrid() == hub.getGrid()) {
+            return true;
+        }
+        // Ohne die Nachbarn sähe ein halb geladenes Nebennetz aus wie eine einzelne Maschine.
+        if (!nest.getLevel().hasChunksAt(pos.offset(-NEAR, 0, -NEAR), pos.offset(NEAR, 0, NEAR))) {
+            return false;
+        }
+        boolean cable = false;
+        boolean power = false;
+        for (IGridNode other : node.getGrid().getNodes()) {
+            Object owner = other.getOwner();
+            if (owner instanceof IPart && !(owner instanceof ICablePart) || controller && owner instanceof ControllerBlockEntity) {
+                return false;
+            }
+            cable |= owner instanceof ICablePart;
+            power |= other.getService(IAEPowerStorage.class) != null;
+        }
+        return !cable || !power;
     }
 
     /** Ob im Netz ein Storage Bus an der Hauswand hängt. */
