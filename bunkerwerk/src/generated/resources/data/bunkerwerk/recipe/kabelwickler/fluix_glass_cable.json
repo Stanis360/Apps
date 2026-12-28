@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kabelwickler",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:glasfaser"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "ae2:fluix_crystal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:fluix_glass_cable",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 240,
+ "netz": true
+}

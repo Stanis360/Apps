@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schleifmaschine",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:glass"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:linse",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
+}

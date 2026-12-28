@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gewindeschneider",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:pipes/copper"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:screws/iron"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:leitung",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 60,
+ "netz": true
+}

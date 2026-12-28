@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:coal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:wither_skeleton_skull",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 160,
+ "netz": false
+}

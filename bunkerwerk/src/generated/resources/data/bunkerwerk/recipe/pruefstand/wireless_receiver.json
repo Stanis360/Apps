@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pruefstand",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_2"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "ae2:fluix_crystal"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:ender_pearl"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:wireless_receiver",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 300,
+ "netz": false
+}

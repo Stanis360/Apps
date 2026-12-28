@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:bone",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:arrow",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 160,
+ "netz": false
+}

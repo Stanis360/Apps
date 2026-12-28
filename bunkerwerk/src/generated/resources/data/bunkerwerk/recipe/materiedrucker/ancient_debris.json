@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:obsidian"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:ancient_debris",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 3000,
+ "netz": true
+}

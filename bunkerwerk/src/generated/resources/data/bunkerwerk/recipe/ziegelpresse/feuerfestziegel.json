@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ziegelpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_quarz"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_stein"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:feuerfestziegel",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": false
+}

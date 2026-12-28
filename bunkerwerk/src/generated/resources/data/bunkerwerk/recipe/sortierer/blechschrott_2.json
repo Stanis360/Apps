@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sortierer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schrottballen"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:blechschrott",
+   "anzahl": 5,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:altkabel",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:altelektronik",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:altbatterie",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 80,
+ "netz": false
+}

@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/salt"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:erdgas",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:natron",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 700
+  },
+  {
+   "fluid": "bunkerwerk:stickstoff",
+   "menge": 200
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": false
+}

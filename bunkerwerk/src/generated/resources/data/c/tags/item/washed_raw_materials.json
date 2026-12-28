@@ -1,0 +1,17 @@
+{
+ "values": [
+  "#c:washed_raw_materials/iron",
+  "#c:washed_raw_materials/copper",
+  "#c:washed_raw_materials/gold",
+  "#c:washed_raw_materials/tin",
+  "#c:washed_raw_materials/lead",
+  "#c:washed_raw_materials/silver",
+  "#c:washed_raw_materials/nickel",
+  "#c:washed_raw_materials/aluminum",
+  "#c:washed_raw_materials/lithium",
+  "#c:washed_raw_materials/cobalt",
+  "#c:washed_raw_materials/titanium",
+  "#c:washed_raw_materials/tungsten",
+  "#c:washed_raw_materials/iridium"
+ ]
+}

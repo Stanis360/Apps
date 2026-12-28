@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "walzwerk",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:folie_gold",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 40,
+ "netz": true
+}

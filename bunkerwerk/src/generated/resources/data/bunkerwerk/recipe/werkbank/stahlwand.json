@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WPW",
+  "WWW",
+  "WPW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:stahlwand",
+  "count": 8
+ }
+}

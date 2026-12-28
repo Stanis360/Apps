@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:magma_cream"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:slime_ball",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:blaze_powder",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 160,
+ "fe": 40,
+ "netz": false
+}

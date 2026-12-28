@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/invar"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "D": {
+   "item": "bunkerwerk:duese"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_chemie"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:mischreaktor",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "GGG",
+  "PSP",
+  "PRP"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass"
+  },
+  "P": {
+   "tag": "c:plates/iron"
+  },
+  "S": {
+   "item": "bunkerwerk:schaltkreis_1"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:grossbildschirm",
+  "count": 4
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:dirt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:red_mushroom"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:brown_mushroom"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:mycelium",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetpresse",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten_carbide"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:platte_hartmetall",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 1500,
+ "netz": false
+}

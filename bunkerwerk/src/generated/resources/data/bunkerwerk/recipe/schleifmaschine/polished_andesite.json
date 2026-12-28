@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schleifmaschine",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:stone"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:polished_andesite",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 60,
+ "netz": false
+}

@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:werkbeton_stufe",
+  "count": 6
+ }
+}

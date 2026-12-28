@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:netherite_scrap"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:netherite_ingot",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 1500,
+ "netz": false
+}

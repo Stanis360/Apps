@@ -1,0 +1,13 @@
+{
+ "values": [
+  "bunkerwerk:meister_zerlegen",
+  "bunkerwerk:meister_schmelzen",
+  "bunkerwerk:meister_mechanik",
+  "bunkerwerk:meister_chemie",
+  "bunkerwerk:meister_leben",
+  "bunkerwerk:meister_baustoffe",
+  "bunkerwerk:meister_recycling",
+  "bunkerwerk:meister_elektronik",
+  "bunkerwerk:meister_hochtechnik"
+ ]
+}

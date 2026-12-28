@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schlacke"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_blei",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_zinn",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.4
+  },
+  {
+   "item": "bunkerwerk:staub_stein",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 40,
+ "netz": false
+}

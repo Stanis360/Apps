@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:prismarine"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:prismarine_shard",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 30,
+ "netz": false
+}

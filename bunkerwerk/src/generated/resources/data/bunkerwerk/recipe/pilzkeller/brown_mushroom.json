@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:dirt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:biomasse"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:brown_mushroom",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:red_mushroom",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
+}

@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetabscheider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:sand"
+   },
+   "anzahl": 16
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:erzsand",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:sand",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 30,
+ "netz": true
+}

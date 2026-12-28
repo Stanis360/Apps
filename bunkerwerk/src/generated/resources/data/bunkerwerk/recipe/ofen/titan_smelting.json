@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/titanium"
+  },
+  {
+   "tag": "c:crushed_raw_materials/titanium"
+  },
+  {
+   "tag": "c:washed_raw_materials/titanium"
+  },
+  {
+   "tag": "c:concentrates/titanium"
+  },
+  {
+   "tag": "c:dusts/titanium"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_titan"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

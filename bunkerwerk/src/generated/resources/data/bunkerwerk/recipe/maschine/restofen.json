@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "bunkerwerk:feuerfestziegel"
+  },
+  "B": {
+   "item": "bunkerwerk:heizspule"
+  },
+  "C": {
+   "item": "bunkerwerk:gitterrost"
+  },
+  "D": {
+   "item": "bunkerwerk:turbinenrad"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_recycling"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:restofen",
+  "count": 1
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aschewaescher",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:asche"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:naehrsubstrat",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_salz",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 140,
+ "fe": 80,
+ "netz": false
+}

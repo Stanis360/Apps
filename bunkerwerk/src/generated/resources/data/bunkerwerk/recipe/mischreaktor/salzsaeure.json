@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:chlor",
+   "menge": 500
+  },
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 500
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:salzsaeure",
+   "menge": 1000
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": true
+}

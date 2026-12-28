@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "loetstrasse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_3"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:chip_speicher"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:chip_leistung"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:kondensator"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:datenkabel"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/solder"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schaltkreis_4",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 320,
+ "netz": true
+}

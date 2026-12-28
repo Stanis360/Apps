@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:quartz"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:ghast_tear",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 160,
+ "netz": true
+}

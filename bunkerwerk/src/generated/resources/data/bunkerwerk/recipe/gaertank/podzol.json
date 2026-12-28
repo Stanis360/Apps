@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gaertank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:biomasse"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:dirt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:podzol",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": true
+}

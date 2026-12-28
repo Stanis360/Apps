@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/tin"
+  },
+  "B": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "C": {
+   "item": "bunkerwerk:motor"
+  },
+  "D": {
+   "item": "minecraft:bucket"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_baustoffe"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:faerbebad",
+  "count": 1
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "giesserei",
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:lava",
+   "menge": 1000
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:obsidian",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

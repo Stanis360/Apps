@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "baumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:jungle_sapling"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:jungle_log",
+   "anzahl": 24,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:jungle_sapling",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:jungle_leaves",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

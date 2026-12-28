@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "plasmaschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schrottballen"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:plasma",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_ingot",
+   "anzahl": 6,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:barren_aluminium",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:barren_titan",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 1500,
+ "netz": false
+}

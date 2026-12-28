@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:pumpkin_seeds"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:pumpkin",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:pumpkin_seeds",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

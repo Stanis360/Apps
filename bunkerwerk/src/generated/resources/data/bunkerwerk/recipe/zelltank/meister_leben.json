@@ -1,0 +1,58 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zelltank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:eiweiss"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:naehrsubstrat"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "minecraft:nether_star"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "minecraft:saplings"
+   },
+   "anzahl": 32
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 4000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_leben",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 120,
+ "netz": true
+}

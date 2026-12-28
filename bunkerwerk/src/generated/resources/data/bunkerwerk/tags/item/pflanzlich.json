@@ -1,0 +1,34 @@
+{
+ "values": [
+  "#minecraft:saplings",
+  "#minecraft:leaves",
+  "#minecraft:small_flowers",
+  "#c:crops",
+  {
+   "id": "#c:seeds",
+   "required": false
+  },
+  "minecraft:sweet_berries",
+  "minecraft:glow_berries",
+  "minecraft:kelp",
+  "minecraft:seagrass",
+  "minecraft:moss_block",
+  "minecraft:melon_slice",
+  "minecraft:melon",
+  "minecraft:pumpkin",
+  "minecraft:apple",
+  "minecraft:brown_mushroom",
+  "minecraft:red_mushroom",
+  "minecraft:bamboo",
+  "minecraft:short_grass",
+  "minecraft:lily_pad",
+  "minecraft:pink_petals",
+  "minecraft:vine",
+  "minecraft:cocoa_beans",
+  {
+   "id": "minecraft:chorus_fruit",
+   "required": false
+  },
+  "bunkerwerk:algen"
+ ]
+}

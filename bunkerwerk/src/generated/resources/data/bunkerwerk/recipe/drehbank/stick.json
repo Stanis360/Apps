@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "drehbank",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "minecraft:logs"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:stick",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 60,
+ "netz": false
+}

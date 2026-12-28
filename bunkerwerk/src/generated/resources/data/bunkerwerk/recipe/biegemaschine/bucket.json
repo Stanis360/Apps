@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "biegemaschine",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:bucket",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 60,
+ "netz": false
+}

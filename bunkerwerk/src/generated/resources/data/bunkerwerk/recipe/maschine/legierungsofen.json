@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/copper"
+  },
+  "B": {
+   "item": "minecraft:furnace"
+  },
+  "C": {
+   "item": "minecraft:brick"
+  },
+  "D": {
+   "item": "minecraft:redstone"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_schmelzen"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:legierungsofen",
+  "count": 1
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pilzkeller",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:moss_block"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:sweet_berries"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:glow_berries",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:glow_lichen",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 60,
+ "netz": true
+}

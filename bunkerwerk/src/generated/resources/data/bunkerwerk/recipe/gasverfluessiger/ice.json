@@ -1,0 +1,20 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gasverfluessiger",
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:ice",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": true
+}

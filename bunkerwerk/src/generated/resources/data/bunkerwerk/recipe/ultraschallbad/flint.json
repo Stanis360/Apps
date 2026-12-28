@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ultraschallbad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:gravel"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 200
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:flint",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:erzsand",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:sand",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 30,
+ "netz": false
+}

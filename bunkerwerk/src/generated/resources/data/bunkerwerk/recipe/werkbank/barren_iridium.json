@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:block_iridium"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_iridium",
+  "count": 9
+ }
+}

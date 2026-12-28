@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:netherite_scrap"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/gold"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:netherite_ingot",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 60,
+ "netz": true
+}

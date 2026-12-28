@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "LSL",
+  "TGT",
+  "KSK"
+ ],
+ "key": {
+  "L": {
+   "tag": "c:plates/titanium_steel"
+  },
+  "S": {
+   "item": "bunkerwerk:schaltkreis_3"
+  },
+  "T": {
+   "item": "bunkerwerk:turbinenrad"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_3"
+  },
+  "K": {
+   "item": "bunkerwerk:leistungskabel"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:gasturbine",
+  "count": 1
+ }
+}

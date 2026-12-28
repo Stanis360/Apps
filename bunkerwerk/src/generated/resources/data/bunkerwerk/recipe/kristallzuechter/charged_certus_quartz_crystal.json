@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kristallzuechter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:certus_quartz_crystal"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:redstone"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:charged_certus_quartz_crystal",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 160,
+ "netz": true
+}

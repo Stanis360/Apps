@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "DDD",
+  "DSD",
+  "DDD"
+ ],
+ "key": {
+  "D": {
+   "tag": "c:wires/copper"
+  },
+  "S": {
+   "tag": "c:rods/iron"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:spule",
+  "count": 1
+ }
+}

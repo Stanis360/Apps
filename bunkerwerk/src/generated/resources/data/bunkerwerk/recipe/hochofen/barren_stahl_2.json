@@ -1,0 +1,39 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hochofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/iron"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:koks"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:sauerstoff",
+   "menge": 200
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_stahl",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:schlacke",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 60,
+ "netz": false
+}

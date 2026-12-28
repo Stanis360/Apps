@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetpresse",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:wires/superconductor"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:magnet"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/titanium_steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:feldspule",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 1500,
+ "netz": true
+}

@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:bauplan_chemie"
+  },
+  {
+   "item": "minecraft:torch"
+  },
+  {
+   "item": "minecraft:glass"
+  },
+  {
+   "item": "minecraft:glass"
+  },
+  {
+   "item": "minecraft:redstone"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:leuchte_chemie",
+  "count": 8
+ }
+}

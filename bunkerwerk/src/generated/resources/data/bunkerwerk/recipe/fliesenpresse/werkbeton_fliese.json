@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fliesenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:werkbeton"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:werkbeton_fliese",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 80,
+ "netz": false
+}

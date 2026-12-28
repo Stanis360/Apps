@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fliesenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:staub_quarz"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/aluminum"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:keramik",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": true
+}

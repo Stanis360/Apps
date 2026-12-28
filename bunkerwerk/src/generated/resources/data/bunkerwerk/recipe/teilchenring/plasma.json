@@ -1,0 +1,19 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:plasma",
+   "menge": 500
+  }
+ ],
+ "zeit": 100,
+ "fe": 4000,
+ "netz": true
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sinterofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/obsidian"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schleifscheibe",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 80,
+ "netz": false
+}

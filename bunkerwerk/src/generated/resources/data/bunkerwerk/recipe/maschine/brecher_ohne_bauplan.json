@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IFI",
+  "PRP",
+  "IGI"
+ ],
+ "key": {
+  "I": {
+   "tag": "c:ingots/iron"
+  },
+  "F": {
+   "item": "minecraft:flint"
+  },
+  "P": {
+   "item": "minecraft:piston"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:brecher",
+  "count": 1
+ }
+}

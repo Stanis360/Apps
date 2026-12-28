@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "elektrolysebad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:natronlauge",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_aluminium",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 160,
+ "netz": false
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:glass"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "ae2:certus_quartz_dust"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:quartz_glass",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

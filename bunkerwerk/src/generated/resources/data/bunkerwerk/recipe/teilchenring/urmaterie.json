@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "teilchenring",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kristall_geladen"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:vakuumkapsel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:urmaterie",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 4000,
+ "netz": true
+}

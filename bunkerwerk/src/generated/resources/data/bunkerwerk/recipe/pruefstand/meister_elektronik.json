@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pruefstand",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_4"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:steuereinheit"
+   },
+   "anzahl": 32
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:lasermodul"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:akkuzelle"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:datenkabel"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_5"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_elektronik",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 300,
+ "netz": true
+}

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SPS",
+  "TGT",
+  "RHR"
+ ],
+ "key": {
+  "S": {
+   "tag": "c:plates/steel"
+  },
+  "P": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "T": {
+   "item": "bunkerwerk:turbinenrad"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "R": {
+   "tag": "c:pipes/steel"
+  },
+  "H": {
+   "item": "bunkerwerk:spule"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:erdwaerme",
+  "count": 1
+ }
+}

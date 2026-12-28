@@ -1,0 +1,49 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aschewaescher",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:asche"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_salz",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_titan",
+   "anzahl": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "bunkerwerk:staub_wolfram",
+   "anzahl": 1,
+   "chance": 0.2
+  },
+  {
+   "item": "bunkerwerk:staub_iridium",
+   "anzahl": 1,
+   "chance": 0.04
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:abwasser",
+   "menge": 500
+  }
+ ],
+ "zeit": 140,
+ "fe": 80,
+ "netz": false
+}

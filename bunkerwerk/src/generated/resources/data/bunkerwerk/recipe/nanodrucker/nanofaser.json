@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "nanodrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kohlefaser"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:graphit"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:plasma",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:nanofaser",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 2000,
+ "netz": true
+}

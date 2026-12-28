@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:block_blei"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_blei",
+  "count": 9
+ }
+}

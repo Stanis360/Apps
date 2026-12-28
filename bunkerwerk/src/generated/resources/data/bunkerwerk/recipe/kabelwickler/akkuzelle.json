@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kabelwickler",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:foils/copper"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:foils/aluminum"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/lithium"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/cobalt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:akkuzelle",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 240,
+ "netz": true
+}

@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "loetstrasse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:platine_fein"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:chip_logik"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:kondensator"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:widerstand"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:transistor"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/solder"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schaltkreis_3",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 320,
+ "netz": true
+}

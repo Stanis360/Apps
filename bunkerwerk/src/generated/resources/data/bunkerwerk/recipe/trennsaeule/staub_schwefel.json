@@ -1,0 +1,30 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:rohoel",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_schwefel",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:diesel",
+   "menge": 500
+  },
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 400
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": false
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "giesserei",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:gussform"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:ingots/gold"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:bell",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

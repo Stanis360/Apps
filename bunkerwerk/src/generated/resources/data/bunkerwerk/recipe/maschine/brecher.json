@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:ingots/iron"
+  },
+  "B": {
+   "item": "minecraft:flint"
+  },
+  "C": {
+   "item": "minecraft:piston"
+  },
+  "D": {
+   "item": "minecraft:piston"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_zerlegen"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:brecher",
+  "count": 1
+ }
+}

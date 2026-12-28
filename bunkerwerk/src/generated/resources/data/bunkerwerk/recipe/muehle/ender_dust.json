@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "muehle",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:ender_pearl"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:ender_dust",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 20,
+ "netz": true
+}

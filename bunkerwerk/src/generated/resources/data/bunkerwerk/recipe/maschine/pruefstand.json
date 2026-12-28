@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "item": "bunkerwerk:kunststoff"
+  },
+  "B": {
+   "item": "bunkerwerk:linse"
+  },
+  "C": {
+   "tag": "c:wires/silver"
+  },
+  "D": {
+   "item": "bunkerwerk:schaltkreis_2"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_elektronik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:pruefstand",
+  "count": 1
+ }
+}

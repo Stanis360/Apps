@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "kabelwickler",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:wires/electrum"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:gummi"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:leistungskabel",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 240,
+ "netz": true
+}

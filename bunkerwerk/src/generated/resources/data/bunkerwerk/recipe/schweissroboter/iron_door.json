@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schweissroboter",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 5
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_door",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 100,
+ "netz": false
+}

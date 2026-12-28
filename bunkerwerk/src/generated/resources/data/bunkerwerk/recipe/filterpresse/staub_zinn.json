@@ -1,0 +1,44 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "filterpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:metallkorn"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:metallsole",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_zinn",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_blei",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:abwasser",
+   "menge": 500
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": false
+}

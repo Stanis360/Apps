@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:plates/tungsten_carbide"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/obsidian"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/diamond"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:fraeskopf"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:motor_stark"
+   },
+   "anzahl": 32
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/primal_steel"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_zerlegen",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 30,
+ "netz": true
+}

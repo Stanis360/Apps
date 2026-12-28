@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:raw_materials/lithium"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bruch_lithium",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 20,
+ "netz": true
+}

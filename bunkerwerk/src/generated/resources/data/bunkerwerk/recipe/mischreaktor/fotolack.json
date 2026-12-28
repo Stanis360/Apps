@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:kunstharz",
+   "menge": 250
+  },
+  {
+   "fluid": "bunkerwerk:alkohol",
+   "menge": 250
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:fotolack",
+   "menge": 500
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": true
+}

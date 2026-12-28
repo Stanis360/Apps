@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "biegemaschine",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:wires/steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:feder_stahl",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 60,
+ "netz": true
+}

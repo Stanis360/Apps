@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "fraese",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/steel"
+   },
+   "anzahl": 3
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:schmierstoff",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:bohrkopf",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

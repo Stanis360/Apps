@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "batterieoeffner",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altbatterie"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:koks"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_blei",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:graphit",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "bunkerwerk:blechschrott",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "drehbank",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/tungsten"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:stab_wolfram",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 180,
+ "fe": 60,
+ "netz": true
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "muehle",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:sugar_cane"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:sugar",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 20,
+ "netz": true
+}

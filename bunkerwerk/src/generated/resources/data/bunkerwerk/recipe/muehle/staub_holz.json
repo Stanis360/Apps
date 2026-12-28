@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "muehle",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "minecraft:logs"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_holz",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 60,
+ "fe": 20,
+ "netz": true
+}

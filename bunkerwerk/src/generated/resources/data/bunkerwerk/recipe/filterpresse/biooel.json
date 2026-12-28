@@ -1,0 +1,21 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "filterpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:algen"
+   },
+   "anzahl": 8
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:biooel",
+   "menge": 800
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": false
+}

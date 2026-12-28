@@ -96,10 +96,7 @@ def main():
     schreib(HIER / "gegenstaende.json", zeichenliste())
     z = zeichenliste()
     print(len(z["gegenstaende"]), "Gegenstände,", len(z["bloecke"]), "Blöcke,", len(z["fluide"]), "Fluide,", len(t), "Texte")
-    try:
-        from inhalt import ausgabe
-    except ImportError:
-        return
+    from inhalt import ausgabe
     ausgabe.main(ZIEL, schreib)
 
 

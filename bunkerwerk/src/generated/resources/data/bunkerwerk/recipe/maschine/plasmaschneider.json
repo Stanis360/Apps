@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/tungsten"
+  },
+  "B": {
+   "item": "bunkerwerk:feldspule"
+  },
+  "C": {
+   "tag": "c:rods/tungsten"
+  },
+  "D": {
+   "item": "bunkerwerk:steuereinheit"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_3"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_hochtechnik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:plasmaschneider",
+  "count": 1
+ }
+}

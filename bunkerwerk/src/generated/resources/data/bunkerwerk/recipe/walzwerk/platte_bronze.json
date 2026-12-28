@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "walzwerk",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/bronze"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:platte_bronze",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 40,
+ "netz": true
+}

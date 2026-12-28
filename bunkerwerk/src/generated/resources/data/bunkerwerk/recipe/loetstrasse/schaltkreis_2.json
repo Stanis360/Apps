@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "loetstrasse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:leiterplatte"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:chip_logik"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/solder"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schaltkreis_2",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 320,
+ "netz": false
+}

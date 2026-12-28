@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sinterofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/tungsten"
+   },
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/cobalt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_hartmetall",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 80,
+ "netz": true
+}

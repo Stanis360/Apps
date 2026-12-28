@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:beef"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:rotten_flesh",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:iron_nugget",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 200,
+ "fe": 160,
+ "netz": true
+}

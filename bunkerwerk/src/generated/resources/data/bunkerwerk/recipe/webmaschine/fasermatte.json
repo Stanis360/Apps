@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "webmaschine",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:glasfaser"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:fasermatte",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": true
+}

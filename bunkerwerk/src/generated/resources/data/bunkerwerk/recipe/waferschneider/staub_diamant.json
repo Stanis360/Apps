@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "waferschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:diamond"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:kuehlmittel",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_diamant",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 240,
+ "netz": false
+}

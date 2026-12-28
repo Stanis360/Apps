@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "elektrolysebad",
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 1000
+  },
+  {
+   "fluid": "bunkerwerk:sauerstoff",
+   "menge": 500
+  }
+ ],
+ "zeit": 120,
+ "fe": 160,
+ "netz": true
+}

@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gaertank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:rotten_flesh"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:leather",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:bone_meal",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": false
+}

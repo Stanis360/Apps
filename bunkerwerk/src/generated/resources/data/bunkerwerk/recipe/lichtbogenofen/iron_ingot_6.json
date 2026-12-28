@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schrottballen"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_ingot",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:schlacke",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 40,
+ "netz": false
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aetzbad",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:foils/aluminum"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:aetzmittel",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_nugget",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 260,
+ "netz": false
+}

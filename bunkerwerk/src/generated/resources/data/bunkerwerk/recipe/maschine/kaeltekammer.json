@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/aluminum"
+  },
+  "B": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "C": {
+   "item": "bunkerwerk:leistungskabel"
+  },
+  "D": {
+   "item": "bunkerwerk:steuereinheit"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_3"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_hochtechnik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:kaeltekammer",
+  "count": 1
+ }
+}

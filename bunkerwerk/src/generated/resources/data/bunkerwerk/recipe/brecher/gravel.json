@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "brecher",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:cobblestone"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:gravel",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 20,
+ "netz": true
+}

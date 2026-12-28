@@ -1,0 +1,49 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:dirt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:bone_meal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:wheat_seeds",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:beetroot_seeds",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "minecraft:melon_seeds",
+   "anzahl": 1,
+   "chance": 0.3
+  },
+  {
+   "item": "minecraft:pumpkin_seeds",
+   "anzahl": 1,
+   "chance": 0.3
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": false
+}

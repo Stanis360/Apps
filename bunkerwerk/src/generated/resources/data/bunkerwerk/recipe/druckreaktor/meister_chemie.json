@@ -1,0 +1,58 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kunststoff"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:kohlefaser"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:epoxid"
+   },
+   "anzahl": 64
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:tiefenkristall"
+   },
+   "anzahl": 32
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:katalysator"
+   },
+   "anzahl": 32
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:kuehlmittel",
+   "menge": 4000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_chemie",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 180,
+ "netz": true
+}

@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "bestuecker",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:keramik"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/constantan"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:widerstand",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 300,
+ "netz": true
+}

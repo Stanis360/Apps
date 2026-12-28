@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kristallblock"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:tiefenkristall",
+   "anzahl": 9,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 30,
+ "netz": false
+}

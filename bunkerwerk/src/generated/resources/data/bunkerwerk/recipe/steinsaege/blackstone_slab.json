@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "steinsaege",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:blackstone"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:blackstone_slab",
+   "anzahl": 5,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 60,
+ "netz": false
+}

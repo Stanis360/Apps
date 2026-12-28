@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:washed_raw_materials/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_ingot",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 40,
+ "netz": false
+}

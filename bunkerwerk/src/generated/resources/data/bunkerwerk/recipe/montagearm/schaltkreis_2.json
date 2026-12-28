@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "montagearm",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_1"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "ae2:silicon"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/gold"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/solder"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schaltkreis_2",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 100,
+ "netz": true
+}

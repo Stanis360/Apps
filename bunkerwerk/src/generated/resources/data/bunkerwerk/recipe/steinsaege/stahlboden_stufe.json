@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:stonecutting",
+ "ingredient": {
+  "item": "bunkerwerk:stahlboden"
+ },
+ "result": {
+  "id": "bunkerwerk:stahlboden_stufe",
+  "count": 2
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pflanzenkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:poppy"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:blue_orchid",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 60,
+ "netz": true
+}

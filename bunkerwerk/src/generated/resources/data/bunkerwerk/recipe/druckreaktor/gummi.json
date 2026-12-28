@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/sulfur"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:gummi",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 180,
+ "netz": true
+}

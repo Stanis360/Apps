@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:wet_sponge"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:sponge",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 1000
+  }
+ ],
+ "zeit": 60,
+ "fe": 1000,
+ "netz": false
+}

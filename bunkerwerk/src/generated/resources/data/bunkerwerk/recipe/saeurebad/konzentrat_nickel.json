@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "saeurebad",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:crushed_raw_materials/nickel"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:schwefelsaeure",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:konzentrat_nickel",
+   "anzahl": 5,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 40,
+ "netz": true
+}

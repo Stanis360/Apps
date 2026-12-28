@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "bunkerwerk:block_titan"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_titan",
+  "count": 9
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:silicon"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:tiegel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:siliziumkristall",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 1000,
+ "netz": false
+}

@@ -1,0 +1,35 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zentrifuge",
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:lava",
+   "menge": 1000
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_wolfram",
+   "anzahl": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "bunkerwerk:staub_kobalt",
+   "anzahl": 1,
+   "chance": 0.25
+  },
+  {
+   "item": "minecraft:obsidian",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "bunkerwerk:staub_stein",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 40,
+ "netz": false
+}

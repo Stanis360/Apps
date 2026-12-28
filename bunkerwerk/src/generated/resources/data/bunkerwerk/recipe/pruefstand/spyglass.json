@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "pruefstand",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:linse"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/copper"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:spyglass",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 300,
+ "netz": true
+}

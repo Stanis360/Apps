@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:siliziumkristall"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:argon",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:wafer",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 800,
+ "netz": false
+}

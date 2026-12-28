@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/tungsten"
+  },
+  {
+   "tag": "c:crushed_raw_materials/tungsten"
+  },
+  {
+   "tag": "c:washed_raw_materials/tungsten"
+  },
+  {
+   "tag": "c:concentrates/tungsten"
+  },
+  {
+   "tag": "c:dusts/tungsten"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_wolfram"
+ },
+ "experience": 0.7,
+ "cookingtime": 200
+}

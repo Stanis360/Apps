@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "nanodrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:nanofaser"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/lithium"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/cobalt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:akkuzelle",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 2000,
+ "netz": false
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "spritzguss",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:pressmasse"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:wandpaneel",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": true
+}

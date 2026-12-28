@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/sulfur"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/salt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:gunpowder",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": false
+}

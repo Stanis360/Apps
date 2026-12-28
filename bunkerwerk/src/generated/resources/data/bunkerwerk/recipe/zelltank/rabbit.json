@@ -1,0 +1,44 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "zelltank",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:zellkultur"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:sweet_berries"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naehrloesung",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:rabbit",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:rabbit_hide",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:rabbit_foot",
+   "anzahl": 1,
+   "chance": 0.2
+  }
+ ],
+ "zeit": 200,
+ "fe": 120,
+ "netz": true
+}

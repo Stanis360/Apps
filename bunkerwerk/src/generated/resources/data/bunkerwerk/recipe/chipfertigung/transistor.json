@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "chipfertigung",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:wafer_fertig"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/copper"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:transistor",
+   "anzahl": 12,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 400,
+ "netz": true
+}

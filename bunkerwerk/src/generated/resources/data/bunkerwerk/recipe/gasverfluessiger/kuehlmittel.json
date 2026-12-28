@@ -1,0 +1,31 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "gasverfluessiger",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/salt"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fluessigstickstoff",
+   "menge": 250
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 750
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:kuehlmittel",
+   "menge": 1000
+  }
+ ],
+ "zeit": 120,
+ "fe": 140,
+ "netz": true
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "plasmaschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:obsidian"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:plasma",
+   "menge": 20
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_obsidian",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 1500,
+ "netz": false
+}

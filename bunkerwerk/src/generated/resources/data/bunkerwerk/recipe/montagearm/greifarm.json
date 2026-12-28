@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "montagearm",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:motor"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:rods/steel"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_1"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:springs/steel"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:greifarm",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 100,
+ "netz": true
+}

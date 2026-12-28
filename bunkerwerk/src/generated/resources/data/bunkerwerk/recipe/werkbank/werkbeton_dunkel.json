@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "WKW",
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  },
+  "K": {
+   "tag": "minecraft:coals"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:werkbeton_dunkel",
+  "count": 8
+ }
+}

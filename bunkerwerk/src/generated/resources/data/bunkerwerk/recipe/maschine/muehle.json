@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:ingots/iron"
+  },
+  "B": {
+   "item": "minecraft:smooth_stone"
+  },
+  "C": {
+   "item": "minecraft:flint"
+  },
+  "D": {
+   "item": "minecraft:redstone"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_zerlegen"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:muehle",
+  "count": 1
+ }
+}

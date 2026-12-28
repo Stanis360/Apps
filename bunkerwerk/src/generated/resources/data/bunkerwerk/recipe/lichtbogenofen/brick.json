@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lichtbogenofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:clay_ball"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:brick",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 40,
+ "netz": false
+}

@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schredder",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altelektronik"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:altplatine",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:blechschrott",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:altkabel",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:kunststoff",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": true
+}

@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/iridium"
+  },
+  "B": {
+   "item": "bunkerwerk:lasermodul"
+  },
+  "C": {
+   "item": "bunkerwerk:kristall_geladen"
+  },
+  "D": {
+   "item": "bunkerwerk:schaltkreis_4"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_3"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_hochtechnik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:materiedrucker",
+  "count": 1
+ }
+}

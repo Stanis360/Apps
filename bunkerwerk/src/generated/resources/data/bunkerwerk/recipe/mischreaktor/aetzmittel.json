@@ -1,0 +1,31 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/copper"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:salzsaeure",
+   "menge": 500
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:aetzmittel",
+   "menge": 1000
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": true
+}

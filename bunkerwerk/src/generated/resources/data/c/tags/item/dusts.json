@@ -1,0 +1,24 @@
+{
+ "values": [
+  "#c:dusts/iron",
+  "#c:dusts/copper",
+  "#c:dusts/gold",
+  "#c:dusts/tin",
+  "#c:dusts/lead",
+  "#c:dusts/silver",
+  "#c:dusts/nickel",
+  "#c:dusts/aluminum",
+  "#c:dusts/lithium",
+  "#c:dusts/cobalt",
+  "#c:dusts/titanium",
+  "#c:dusts/tungsten",
+  "#c:dusts/iridium",
+  "#c:dusts/coal",
+  "#c:dusts/sulfur",
+  "#c:dusts/salt",
+  "#c:dusts/diamond",
+  "#c:dusts/obsidian",
+  "#c:dusts/wood",
+  "#c:dusts/quartz"
+ ]
+}

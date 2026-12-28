@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "legierungsofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/iron"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "bunkerwerk:schmelzgut/nickel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_invar",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": true
+}

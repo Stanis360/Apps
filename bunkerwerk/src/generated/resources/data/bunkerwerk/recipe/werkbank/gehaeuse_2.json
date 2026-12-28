@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  "PGP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/steel"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:gehaeuse_2",
+  "count": 1
+ }
+}

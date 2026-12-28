@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hammerwerk",
+ "ein": [
+  {
+   "zutat": {
+    "item": "ae2:sky_stone_block"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:sky_dust",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 30,
+ "netz": true
+}

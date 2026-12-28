@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/iron"
+  },
+  "B": {
+   "item": "bunkerwerk:greifarm"
+  },
+  "C": {
+   "item": "minecraft:hopper"
+  },
+  "D": {
+   "item": "bunkerwerk:schaltkreis_2"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_recycling"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:sortierer",
+  "count": 1
+ }
+}

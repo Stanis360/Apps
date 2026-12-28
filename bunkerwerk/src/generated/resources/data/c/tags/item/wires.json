@@ -1,0 +1,13 @@
+{
+ "values": [
+  "#c:wires/copper",
+  "#c:wires/gold",
+  "#c:wires/silver",
+  "#c:wires/tungsten",
+  "#c:wires/steel",
+  "#c:wires/solder",
+  "#c:wires/electrum",
+  "#c:wires/constantan",
+  "#c:wires/superconductor"
+ ]
+}

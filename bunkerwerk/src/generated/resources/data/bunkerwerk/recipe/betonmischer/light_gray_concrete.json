@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "betonmischer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:zement"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "minecraft:sand"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "minecraft:light_gray_dye"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:light_gray_concrete",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": true
+}

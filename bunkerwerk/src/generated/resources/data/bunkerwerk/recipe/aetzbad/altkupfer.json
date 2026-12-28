@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aetzbad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altplatine"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:aetzmittel",
+   "menge": 200
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:altkupfer",
+   "anzahl": 5,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_gold",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 260,
+ "netz": false
+}

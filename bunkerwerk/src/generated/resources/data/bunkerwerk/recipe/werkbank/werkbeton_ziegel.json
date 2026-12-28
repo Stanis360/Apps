@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WW",
+  "WW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:werkbeton_ziegel",
+  "count": 4
+ }
+}

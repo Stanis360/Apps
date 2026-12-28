@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schredder",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altreifen"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:gummi",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:draht_stahl",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_schwefel",
+   "anzahl": 1,
+   "chance": 0.25
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": false
+}

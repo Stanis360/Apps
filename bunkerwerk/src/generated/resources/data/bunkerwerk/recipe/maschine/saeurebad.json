@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/lead"
+  },
+  "B": {
+   "item": "bunkerwerk:pumpe"
+  },
+  "C": {
+   "item": "minecraft:glass"
+  },
+  "D": {
+   "tag": "c:pipes/copper"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_zerlegen"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:saeurebad",
+  "count": 1
+ }
+}

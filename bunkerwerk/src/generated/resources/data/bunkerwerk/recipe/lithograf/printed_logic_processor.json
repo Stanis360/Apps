@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lithograf",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/gold"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fotolack",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:printed_logic_processor",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 320,
+ "netz": true
+}

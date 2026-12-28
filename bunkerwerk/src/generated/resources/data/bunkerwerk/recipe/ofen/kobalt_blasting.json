@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:blasting",
+ "category": "misc",
+ "ingredient": [
+  {
+   "tag": "c:raw_materials/cobalt"
+  },
+  {
+   "tag": "c:crushed_raw_materials/cobalt"
+  },
+  {
+   "tag": "c:washed_raw_materials/cobalt"
+  },
+  {
+   "tag": "c:concentrates/cobalt"
+  },
+  {
+   "tag": "c:dusts/cobalt"
+  }
+ ],
+ "result": {
+  "id": "bunkerwerk:barren_kobalt"
+ },
+ "experience": 0.7,
+ "cookingtime": 100
+}

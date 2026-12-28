@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aetzbad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:wafer_belichtet"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:aetzmittel",
+   "menge": 200
+  },
+  {
+   "fluid": "bunkerwerk:reinstwasser",
+   "menge": 200
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:wafer_fertig",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 260,
+ "netz": true
+}

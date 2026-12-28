@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "beutesimulator",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:koeder"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "minecraft:wither_skeleton_skull"
+   },
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "item": "minecraft:soul_sand"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:nether_star",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 800,
+ "fe": 160,
+ "netz": true
+}

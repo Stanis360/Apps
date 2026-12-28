@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "druckreaktor",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:stickstoff",
+   "menge": 250
+  },
+  {
+   "fluid": "bunkerwerk:wasserstoff",
+   "menge": 750
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:ammoniak",
+   "menge": 500
+  }
+ ],
+ "zeit": 120,
+ "fe": 180,
+ "netz": true
+}

@@ -1,0 +1,33 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hochofen",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:erzsand"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:koks"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:iron_ingot",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:schlacke",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 60,
+ "netz": false
+}

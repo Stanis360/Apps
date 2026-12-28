@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "aetzbad",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:fasermatte"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:foils/copper"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:aetzmittel",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:leiterplatte",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 260,
+ "netz": false
+}

@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sortierer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altglas"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:glass",
+   "anzahl": 6,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:glowstone_dust",
+   "anzahl": 1,
+   "chance": 0.3
+  },
+  {
+   "item": "bunkerwerk:staub_quarz",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": false
+}

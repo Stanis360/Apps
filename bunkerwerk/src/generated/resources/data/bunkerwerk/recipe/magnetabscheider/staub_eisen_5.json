@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetabscheider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:metallkorn"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_eisen",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_nickel",
+   "anzahl": 1,
+   "chance": 0.35
+  },
+  {
+   "item": "bunkerwerk:staub_kobalt",
+   "anzahl": 1,
+   "chance": 0.2
+  }
+ ],
+ "zeit": 120,
+ "fe": 30,
+ "netz": false
+}

@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "drahtzieher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:draht_stahl",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 40,
+ "netz": true
+}

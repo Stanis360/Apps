@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/steel"
+  },
+  "B": {
+   "item": "bunkerwerk:motor"
+  },
+  "C": {
+   "tag": "c:rods/steel"
+  },
+  "D": {
+   "tag": "c:gears/bronze"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_1"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_mechanik"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:biegemaschine",
+  "count": 1
+ }
+}

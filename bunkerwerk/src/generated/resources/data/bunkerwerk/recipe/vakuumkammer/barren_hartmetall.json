@@ -1,0 +1,40 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "vakuumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:dusts/tungsten"
+   },
+   "anzahl": 3
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/cobalt"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "tag": "c:dusts/coal"
+   },
+   "anzahl": 2
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:argon",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:barren_hartmetall",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 1000,
+ "netz": false
+}

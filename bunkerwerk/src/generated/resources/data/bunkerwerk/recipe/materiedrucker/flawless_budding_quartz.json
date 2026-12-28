@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "materiedrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "ae2:quartz_block"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "ae2:flawless_budding_quartz",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 300,
+ "fe": 3000,
+ "netz": true
+}

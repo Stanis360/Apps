@@ -1,0 +1,23 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "trennsaeule",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:biooel",
+   "menge": 1000
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:diesel",
+   "menge": 700
+  },
+  {
+   "fluid": "bunkerwerk:alkohol",
+   "menge": 200
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": false
+}

@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BBB",
+  "BBB"
+ ],
+ "key": {
+  "B": {
+   "tag": "c:ingots/tungsten_carbide"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:block_hartmetall",
+  "count": 1
+ }
+}

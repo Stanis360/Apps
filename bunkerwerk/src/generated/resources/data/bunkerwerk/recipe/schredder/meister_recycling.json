@@ -1,0 +1,52 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schredder",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altkupfer"
+   },
+   "anzahl": 512
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:schrottballen"
+   },
+   "anzahl": 32
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:filterstaub"
+   },
+   "anzahl": 128
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:asche"
+   },
+   "anzahl": 256
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/iridium"
+   },
+   "anzahl": 16
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:urmaterie"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:meister_recycling",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 80,
+ "netz": true
+}

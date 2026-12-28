@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "CXD",
+  "AGA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/steel"
+  },
+  "B": {
+   "item": "bunkerwerk:duese"
+  },
+  "C": {
+   "item": "bunkerwerk:gussform"
+  },
+  "D": {
+   "item": "bunkerwerk:schaltkreis_1"
+  },
+  "G": {
+   "item": "bunkerwerk:gehaeuse_2"
+  },
+  "X": {
+   "item": "bunkerwerk:bauplan_baustoffe"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:spritzguss",
+  "count": 1
+ }
+}

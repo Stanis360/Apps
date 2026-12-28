@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "WWW",
+  "WPW",
+  "WWW"
+ ],
+ "key": {
+  "W": {
+   "item": "bunkerwerk:werkbeton"
+  },
+  "P": {
+   "tag": "c:ingots/iron"
+  }
+ },
+ "result": {
+  "id": "bunkerwerk:stahlboden",
+  "count": 8
+ }
+}

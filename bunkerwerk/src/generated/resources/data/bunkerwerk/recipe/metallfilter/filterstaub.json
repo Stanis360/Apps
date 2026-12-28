@@ -1,0 +1,26 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "metallfilter",
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:abwasser",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:filterstaub",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 400
+  }
+ ],
+ "zeit": 160,
+ "fe": 100,
+ "netz": true
+}

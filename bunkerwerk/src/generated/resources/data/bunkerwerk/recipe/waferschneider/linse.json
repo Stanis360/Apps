@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "waferschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:reinraumglas"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:kuehlmittel",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:linse",
+   "anzahl": 6,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 240,
+ "netz": false
+}

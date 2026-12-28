@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "entloeter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altplatine"
+   },
+   "anzahl": 4
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:salzsaeure",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:altkupfer",
+   "anzahl": 6,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_gold",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_silber",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "ae2:silicon",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 100,
+ "netz": false
+}

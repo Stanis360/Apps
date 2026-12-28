@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetabscheider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:erzsand"
+   },
+   "anzahl": 4
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_eisen",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_nickel",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "bunkerwerk:staub_kobalt",
+   "anzahl": 1,
+   "chance": 0.15
+  }
+ ],
+ "zeit": 120,
+ "fe": 30,
+ "netz": false
+}

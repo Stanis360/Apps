@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "schredder",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:iron_pickaxe"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:metallkorn",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 80,
+ "netz": false
+}

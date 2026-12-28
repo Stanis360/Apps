@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "magnetpresse",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/primal_steel"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:platte_urstahl",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 240,
+ "fe": 1500,
+ "netz": true
+}

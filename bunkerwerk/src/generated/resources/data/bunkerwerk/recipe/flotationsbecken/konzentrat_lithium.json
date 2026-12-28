@@ -1,0 +1,32 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "flotationsbecken",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:washed_raw_materials/lithium"
+   },
+   "anzahl": 3
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:flotationsmittel",
+   "menge": 50
+  },
+  {
+   "fluid": "minecraft:water",
+   "menge": 200
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:konzentrat_lithium",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 140,
+ "fe": 40,
+ "netz": false
+}

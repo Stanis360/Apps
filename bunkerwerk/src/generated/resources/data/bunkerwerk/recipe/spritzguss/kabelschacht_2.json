@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "spritzguss",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:kunststoff"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/copper"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:kabelschacht",
+   "anzahl": 16,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 100,
+ "netz": false
+}

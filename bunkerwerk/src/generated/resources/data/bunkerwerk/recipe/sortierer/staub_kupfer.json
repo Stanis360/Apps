@@ -1,0 +1,37 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "sortierer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:metallkorn"
+   },
+   "anzahl": 8
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_kupfer",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_eisen",
+   "anzahl": 3,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_zinn",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_aluminium",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 160,
+ "fe": 80,
+ "netz": false
+}

@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "laserschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:druse"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:argon",
+   "menge": 50
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:quartz",
+   "anzahl": 4,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:amethyst_shard",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:diamond",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "minecraft:emerald",
+   "anzahl": 1,
+   "chance": 0.25
+  }
+ ],
+ "zeit": 160,
+ "fe": 800,
+ "netz": false
+}

@@ -1,0 +1,28 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "ballenpresse",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schrott"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "tag": "c:plates/iron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schrottwand",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 100,
+ "fe": 60,
+ "netz": true
+}

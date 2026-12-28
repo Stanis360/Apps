@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "steinsaege",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:werkbeton"
+   },
+   "anzahl": 2
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:werkbeton_saeule",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 40,
+ "fe": 60,
+ "netz": true
+}

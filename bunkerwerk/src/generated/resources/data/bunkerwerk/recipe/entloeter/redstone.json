@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "entloeter",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:comparator"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:redstone",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:quartz",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 120,
+ "fe": 100,
+ "netz": false
+}

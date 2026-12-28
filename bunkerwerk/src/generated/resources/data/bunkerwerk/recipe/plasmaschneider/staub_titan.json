@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "plasmaschneider",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:erzsand"
+   },
+   "anzahl": 16
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:plasma",
+   "menge": 100
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_titan",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_wolfram",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_iridium",
+   "anzahl": 1,
+   "chance": 0.4
+  },
+  {
+   "item": "bunkerwerk:staub_eisen",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 1500,
+ "netz": false
+}

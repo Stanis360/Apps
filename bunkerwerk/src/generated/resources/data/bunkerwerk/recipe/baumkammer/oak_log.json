@@ -1,0 +1,43 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "baumkammer",
+ "ein": [
+  {
+   "zutat": {
+    "item": "minecraft:oak_sapling"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 500
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:oak_log",
+   "anzahl": 12,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:oak_sapling",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:oak_leaves",
+   "anzahl": 8,
+   "chance": 1.0
+  },
+  {
+   "item": "minecraft:apple",
+   "anzahl": 2,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 80,
+ "netz": true
+}

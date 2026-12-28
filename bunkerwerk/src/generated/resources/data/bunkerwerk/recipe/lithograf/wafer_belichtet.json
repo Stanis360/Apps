@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "lithograf",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:wafer"
+   },
+   "anzahl": 4
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:maske"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:fotolack",
+   "menge": 200
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:wafer_belichtet",
+   "anzahl": 4,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 200,
+ "fe": 320,
+ "netz": true
+}

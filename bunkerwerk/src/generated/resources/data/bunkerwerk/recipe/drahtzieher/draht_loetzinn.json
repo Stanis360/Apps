@@ -1,0 +1,22 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "drahtzieher",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "c:ingots/solder"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:draht_loetzinn",
+   "anzahl": 3,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 40,
+ "netz": true
+}

@@ -1,0 +1,38 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "batterieoeffner",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:altbatterie"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:staub_blei",
+   "anzahl": 2,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_lithium",
+   "anzahl": 1,
+   "chance": 0.5
+  },
+  {
+   "item": "bunkerwerk:staub_nickel",
+   "anzahl": 1,
+   "chance": 0.5
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:schwefelsaeure",
+   "menge": 250
+  }
+ ],
+ "zeit": 120,
+ "fe": 80,
+ "netz": false
+}

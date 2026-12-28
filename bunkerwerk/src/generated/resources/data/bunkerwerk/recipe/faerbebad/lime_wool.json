@@ -1,0 +1,34 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "faerbebad",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "minecraft:wool"
+   },
+   "anzahl": 8
+  },
+  {
+   "zutat": {
+    "item": "minecraft:lime_dye"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "minecraft:water",
+   "menge": 250
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:lime_wool",
+   "anzahl": 8,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 80,
+ "fe": 60,
+ "netz": true
+}

@@ -1,0 +1,46 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "nanodrucker",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:schaltkreis_4"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:kristall_geladen"
+   },
+   "anzahl": 1
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:nanofaser"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "tag": "c:wires/superconductor"
+   },
+   "anzahl": 2
+  },
+  {
+   "zutat": {
+    "item": "bunkerwerk:lasermodul"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "bunkerwerk:schaltkreis_5",
+   "anzahl": 1,
+   "chance": 1.0
+  }
+ ],
+ "zeit": 400,
+ "fe": 2000,
+ "netz": true
+}

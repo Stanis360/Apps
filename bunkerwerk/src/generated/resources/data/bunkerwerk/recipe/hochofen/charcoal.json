@@ -1,0 +1,27 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "hochofen",
+ "ein": [
+  {
+   "zutat": {
+    "tag": "minecraft:logs"
+   },
+   "anzahl": 1
+  }
+ ],
+ "aus": [
+  {
+   "item": "minecraft:charcoal",
+   "anzahl": 1,
+   "chance": 1.0
+  },
+  {
+   "item": "bunkerwerk:staub_kohle",
+   "anzahl": 1,
+   "chance": 0.25
+  }
+ ],
+ "zeit": 80,
+ "fe": 60,
+ "netz": true
+}

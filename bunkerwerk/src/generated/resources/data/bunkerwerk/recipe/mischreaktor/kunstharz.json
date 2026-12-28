@@ -1,0 +1,31 @@
+{
+ "type": "bunkerwerk:verarbeitung",
+ "maschine": "mischreaktor",
+ "ein": [
+  {
+   "zutat": {
+    "item": "bunkerwerk:natron"
+   },
+   "anzahl": 1
+  }
+ ],
+ "fluid_ein": [
+  {
+   "fluid": "bunkerwerk:naphtha",
+   "menge": 500
+  },
+  {
+   "fluid": "bunkerwerk:chlor",
+   "menge": 250
+  }
+ ],
+ "fluid_aus": [
+  {
+   "fluid": "bunkerwerk:kunstharz",
+   "menge": 1000
+  }
+ ],
+ "zeit": 120,
+ "fe": 120,
+ "netz": true
+}
