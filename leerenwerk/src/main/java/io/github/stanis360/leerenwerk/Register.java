@@ -5,6 +5,8 @@ import io.github.stanis360.leerenwerk.anlage.Anlagen;
 import io.github.stanis360.leerenwerk.item.AusbauItem;
 import io.github.stanis360.leerenwerk.item.DatenkarteItem;
 import io.github.stanis360.leerenwerk.item.StufenBlockItem;
+import io.github.stanis360.leerenwerk.leitwarte.Leitwarten;
+import io.github.stanis360.leerenwerk.leitwarte.LeittablettItem;
 import io.github.stanis360.leerenwerk.maschine.MaschinenBlock;
 import io.github.stanis360.leerenwerk.maschine.MaschinenBE;
 import io.github.stanis360.leerenwerk.maschine.MaschinenMenu;
@@ -84,6 +86,7 @@ public final class Register {
         }
         MASCHINENBE = BES.register("maschine", () -> BlockEntityType.Builder.of(MaschinenBE::new, MASCHINE.values().stream().map(Supplier::get).toArray(Block[]::new)).build(null));
         Anlagen.laden();
+        Leitwarten.laden();
         for (Inhalt.Block b : Inhalt.ALLES.bloecke()) {
             BlockBehaviour.Properties p = BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(2, 8).sound(SoundType.METAL).lightLevel(s -> b.licht());
             DeferredBlock<? extends Block> block = b.art().equals("glas") || b.art().equals("gitter")
@@ -115,6 +118,9 @@ public final class Register {
         }
         if (id.equals("datenkarte")) {
             return new DatenkarteItem(new Item.Properties().stacksTo(1));
+        }
+        if (id.equals("leittablett")) {
+            return new LeittablettItem(new Item.Properties().stacksTo(1));
         }
         return new Item(new Item.Properties());
     }

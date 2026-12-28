@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PLP",
+  "PCP",
+  "PBP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/aluminum"
+  },
+  "L": {
+   "item": "leerenwerk:leitwarte"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  },
+  "B": {
+   "item": "leerenwerk:batterie"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:leittablett",
+  "count": 1
+ }
+}

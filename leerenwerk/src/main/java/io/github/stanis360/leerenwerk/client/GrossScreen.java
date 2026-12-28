@@ -70,6 +70,11 @@ public abstract class GrossScreen<M extends GrossMenu> extends AbstractContainer
         }
     }
 
+    /** Anklickbare Fläche ohne eigenes Bild, in Koordinaten des Fensters. Menüs aus anderen Paketen können den Record nicht selbst anlegen. */
+    protected void flaeche(int x, int y, int w, int h, java.util.function.IntConsumer klick) {
+        flaechen.add(new Flaeche(x, y, w, h, klick));
+    }
+
     protected void text(GuiGraphics g, Component t, int x, int y, int farbe, int breite) {
         g.drawString(font, Farben.kuerzen(font, t.getString(), breite), leftPos + x, topPos + y, farbe, false);
     }

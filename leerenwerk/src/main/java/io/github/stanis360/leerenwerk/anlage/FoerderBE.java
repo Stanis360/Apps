@@ -51,6 +51,7 @@ public abstract class FoerderBE extends AnlagenBE {
                 lage = "voll";
                 return false;
             }
+            fertig.forEach(s -> zaehlwerk.dazu(s.getItem(), -s.getCount(), level.getGameTime()));
             fertig.clear();
         }
         int kosten = feJeTick();
@@ -92,6 +93,7 @@ public abstract class FoerderBE extends AnlagenBE {
         if (n <= 0) {
             return;
         }
+        zaehlwerk.dazu(i, n, level.getGameTime());
         for (ItemStack s : fertig) {
             if (s.is(i)) {
                 s.grow(n);

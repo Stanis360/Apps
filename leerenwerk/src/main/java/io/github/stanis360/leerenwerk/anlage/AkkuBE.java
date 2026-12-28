@@ -86,6 +86,11 @@ public final class AkkuBE extends AnlagenBE {
     }
 
     @Override
+    public Betrieb betrieb() {
+        return Betrieb.SPEICHER;
+    }
+
+    @Override
     protected IEnergyStorage speicher() {
         return zelle;
     }

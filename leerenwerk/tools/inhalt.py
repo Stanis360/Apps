@@ -81,7 +81,7 @@ TECHNIK = [(f"rahmen_{n}", f"Maschinenrahmen {n}", f"Machine Frame {n}") for n i
 TECHNIK += [(f"ausbau_{n}", f"Ausbausatz {n}", f"Upgrade Kit {n}") for n in range(2, 6)]
 TECHNIK += [("modul_tempo", "Modul: Tempo", "Module: Speed"), ("modul_spar", "Modul: Sparsam", "Module: Efficiency"),
             ("modul_ertrag", "Modul: Ertrag", "Module: Yield"), ("modul_ueberlauf", "Modul: Überlauf", "Module: Overflow"),
-            ("datenkarte", "Datenkarte", "Data Card")]
+            ("datenkarte", "Datenkarte", "Data Card"), ("leittablett", "Leittablett", "Control Tablet")]
 WELTTEILE = [("weltteil_zerlegen", "Weltmahlwerk", "World Grinder"), ("weltteil_schmelzen", "Weltesse", "World Forge"), ("weltteil_chemie", "Weltretorte", "World Retort"),
              ("weltteil_elektronik", "Weltgehirn", "World Brain"), ("weltteil_hochtechnik", "Weltlinse", "World Lens"), ("weltteil_leben", "Weltsaat", "World Seed")]
 
@@ -130,6 +130,7 @@ ANLAGEN = [
     ("schwungrad", "Schwungrad", "Flywheel"), ("spiegelturm", "Spiegelturm", "Solar Tower"), ("heliostat", "Heliostat", "Heliostat"),
     ("gasturbine", "Gasturbine", "Gas Turbine"), ("plasmakraftwerk", "Plasmakraftwerk", "Plasma Reactor"),
     ("akku", "Akku", "Battery"), ("tank", "Tank", "Tank"), ("weltmaschine", "Weltmaschine", "World Machine"),
+    ("leitwarte", "Leitwarte", "Control Room Screen"),
 ]
 # Leerenbohrer: ab welcher Tiefe eine Schicht beginnt und was dort liegt, mit Gewicht
 BOHRER = [
@@ -486,6 +487,8 @@ w("modul_tempo", ["PSP", "MCM", "PSP"], P=P("kupfer"), S="minecraft:sugar", M="m
 w("modul_spar", ["PSP", "MCM", "PSP"], P=P("aluminium"), S="batterie", M=D("gold"), C="schaltkreis_2")
 w("modul_ertrag", ["PSP", "MCM", "PSP"], P=P("titan"), S="minecraft:diamond", M="sensor", C="schaltkreis_3")
 w("modul_ueberlauf", ["PSP", "MCM", "PSP"], P=P("eisen"), S="minecraft:lava_bucket", M="minecraft:cactus", C="schaltkreis_1")
+w("4 leitwarte", ["PGP", "LCL", "PSP"], P=P("stahl"), G=GL, L="linse", C="schaltkreis_2", S="sensor")
+w("leittablett", ["PLP", "PCP", "PBP"], P=P("aluminium"), L="leitwarte", C="schaltkreis_2", B="batterie")
 w("datenkarte", ["PC", "KP"], P="minecraft:paper", C="schaltkreis_1", K="kunststoff")
 w("16 reinraumplatte", ["SSS", "SES", "SSS"], S="minecraft:white_concrete", E=I)
 w("4 reinraumfliese", ["SS", "SS"], S="reinraumplatte", name="reinraumfliese")
