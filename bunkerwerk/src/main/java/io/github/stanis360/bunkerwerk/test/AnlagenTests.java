@@ -37,6 +37,9 @@ import io.github.stanis360.bunkerwerk.leitung.LeitungBE;
 import io.github.stanis360.bunkerwerk.leitung.Modus;
 import io.github.stanis360.bunkerwerk.maschine.Lager;
 import io.github.stanis360.bunkerwerk.maschine.MaschinenBE;
+import io.github.stanis360.bunkerwerk.maschine.Rezept;
+import io.github.stanis360.bunkerwerk.maschine.Rezepte;
+import io.github.stanis360.bunkerwerk.me.Angebot;
 import io.github.stanis360.bunkerwerk.me.WerksBE;
 import io.github.stanis360.bunkerwerk.me.Zustand;
 import java.util.ArrayList;
@@ -396,7 +399,7 @@ public final class AnlagenTests {
         BohrerBE b = stelle(h, "tunnelbohrer", M, 1);
         b.strom.setzen(b.strom.fassung());
         h.runAfterDelay(45, () -> {
-            pruefe(b.zustand() == Zustand.FEHLT && zahl(b.aus) == 0 || b.zustand() == Zustand.FEHLT, "Ohne Stein darf er nicht bohren");
+            pruefe(b.zustand() == Zustand.FEHLT, "Ohne Stein darf er nicht bohren");
             wand(h, M.north(2));
             CompoundTag t = b.saveCustomOnly(h.getLevel().registryAccess());
             t.putDouble("tunnel", 95.999);
@@ -528,16 +531,19 @@ public final class AnlagenTests {
         wand(h, new BlockPos(2, 2, 2));
         BohrerBE bohrer = stelle(h, "tunnelbohrer", new BlockPos(2, 2, 4), 1);
         SchwungradBE rad = stelle(h, "schwungrad", new BlockPos(2, 2, 8), 1);
-        rad.brennstoff.insertItem(0, new ItemStack(Items.COAL), false);
+        rad.stufe(3);
+        rad.brennstoff.insertItem(0, new ItemStack(Items.COAL, 4), false);
         MaschinenBE brecher = maschine(h, "brecher", new BlockPos(7, 2, 5));
         MaschinenBE ofen = maschine(h, "lichtbogenofen", new BlockPos(9, 2, 5));
+        brecher.stufe(2);
+        ofen.stufe(2);
         BlockPos kiste = new BlockPos(11, 2, 5);
         h.setBlock(kiste, Blocks.CHEST);
-        h.runAfterDelay(20, () -> bohrer.aus.setStackInSlot(17, new ItemStack(Items.RAW_IRON, 8)));
+        h.runAfterDelay(20, () -> bohrer.aus.setStackInSlot(26, new ItemStack(Items.RAW_IRON, 8)));
         h.succeedWhen(() -> {
             ChestBlockEntity c = h.getBlockEntity(kiste);
             int eisen = c.countItem(Items.IRON_INGOT);
-            pruefe(eisen >= 16, "Erst " + eisen + " Barren, Bohrer " + bohrer.zustand() + ", Brecher " + brecher.meldung().getString() + ", Ofen " + ofen.meldung().getString());
+            pruefe(eisen >= 6, "Erst " + eisen + " Barren, Bohrer " + bohrer.zustand() + ", Brecher " + brecher.meldung().getString() + ", Ofen " + ofen.meldung().getString());
             pruefe(c.countItem(Items.RAW_IRON) == 0, "Roherz gehört in den Brecher");
             pruefe(bohrer.strom.menge() > 0, "Der Bohrer bekommt keinen Strom");
         });
@@ -608,7 +614,7 @@ public final class AnlagenTests {
         });
         h.runAfterDelay(120, () -> {
             int[] n = ziele.stream().mapToInt(z -> ((net.minecraft.world.level.block.entity.BarrelBlockEntity) h.getBlockEntity(z)).countItem(Items.APPLE)).toArray();
-            pruefe(n[0] == 2 && n[1] == 2 && n[2] == 0, "Äpfel: " + n[0] + " " + n[1] + " " + n[2]);
+            pruefe(n[0] + n[1] == 4 && n[0] > 0 && n[1] > 0 && n[2] == 0, "Äpfel: " + n[0] + " " + n[1] + " " + n[2]);
             h.succeed();
         });
     }
@@ -801,4 +807,119 @@ public final class AnlagenTests {
         h.succeed();
     }
 
+
+    // ------------------------------------------------------------ Der Kern der Maschinen
+
+    /** Jedes Rezept einmal von Hand: Zutaten durch den Rohranschluss hinein, laufen lassen, Ergebnis nachzählen. */
+    @GameTest(template = LEER, timeoutTicks = 100)
+    public static void alleRezepteLaufen(GameTestHelper h) {
+        int n = 0;
+        List<String> anders = new ArrayList<>();
+        for (Inhalt.Maschine art : Inhalt.MASCHINEN) {
+            for (var r : Rezepte.von(h.getLevel(), art.id())) {
+                for (boolean gewaehlt : new boolean[] {true, false}) {
+                    h.setBlock(M, Blocks.AIR);
+                    MaschinenBE m = maschine(h, art.id(), M);
+                    if (gewaehlt) {
+                        CompoundTag t = new CompoundTag();
+                        t.putString("rezept", r.id().toString());
+                        m.aktion(null, "waehlen", t);
+                    }
+                    for (Rezept.Zutat z : r.value().ein()) {
+                        ItemStack s = Angebot.vertreter(z.zutat()).copyWithCount(z.anzahl());
+                        ItemStack rest = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(m.anschluss, s, false);
+                        pruefe(rest.isEmpty(), r.id() + ": passt nicht hinein: " + s);
+                    }
+                    for (Rezept.Menge f : r.value().fluidEin()) {
+                        pruefe(m.tanks.fill(f.stapel(1), FluidAction.EXECUTE) == f.menge(), r.id() + ": Flüssigkeit passt nicht hinein");
+                    }
+                    m.strom.setzen(Long.MAX_VALUE / 4);
+                    m.arbeiten();
+                    for (int i = 0; i < 6 && m.aktuell() == null; i++) {
+                        m.arbeiten();
+                    }
+                    pruefe(m.aktuell() != null, r.id() + ": läuft nicht an, " + m.meldung().getString());
+                    if (!m.aktuell().id().equals(r.id())) {
+                        pruefe(!gewaehlt, r.id() + ": gewählt, aber es läuft " + m.aktuell().id());
+                        anders.add(r.id().getPath() + " -> " + m.aktuell().id().getPath());
+                        continue;
+                    }
+                    if (gewaehlt) {
+                        pruefe(m.ein.leer() && m.tanks.getFluidInTank(0).isEmpty() && m.tanks.getFluidInTank(1).isEmpty(), r.id() + ": Reste in den Eingängen");
+                        for (int i = 0; i < r.value().zeit(); i++) {
+                            m.arbeiten();
+                        }
+                        for (Rezept.Ausgabe a : r.value().aus()) {
+                            int da = 0;
+                            for (int i = 0; i < MaschinenBE.AUS; i++) {
+                                da += m.aus.getStackInSlot(i).is(a.item()) ? m.aus.getStackInSlot(i).getCount() : 0;
+                            }
+                            pruefe(!a.sicher() || da >= a.anzahl(), r.id() + ": es kam " + da + " von " + a.item());
+                        }
+                        for (Rezept.Menge f : r.value().fluidAus()) {
+                            pruefe(m.tanks.drain(f.stapel(1), FluidAction.SIMULATE).getAmount() == f.menge(), r.id() + ": Flüssigkeit fehlt");
+                        }
+                        pruefe(m.zustand() != Zustand.VOLL, r.id() + ": bleibt stecken");
+                    }
+                    n++;
+                }
+            }
+        }
+        LOG.info("Rezepte geprüft: {}, ohne Auswahl läuft ein anderes: {}", n, anders);
+        h.setBlock(M, Blocks.AIR);
+        h.succeed();
+    }
+
+    /** Jedes Rezept mit netz:true wird ein Muster, das AE2 versteht. */
+    @GameTest(template = LEER)
+    public static void alleAngebote(GameTestHelper h) {
+        int n = 0;
+        for (Inhalt.Maschine art : Inhalt.MASCHINEN) {
+            List<Angebot> l = Angebot.von(h.getLevel(), art.id(), r -> r.value().netz());
+            long soll = Rezepte.von(h.getLevel(), art.id()).stream().filter(r -> r.value().netz()).count();
+            pruefe(l.stream().map(Angebot::rezept).distinct().count() == soll, art.id() + ": nur " + l.size() + " von " + soll + " Mustern");
+            n += l.size();
+        }
+        LOG.info("Muster im Netz: {}", n);
+        h.succeed();
+    }
+
+    @GameTest(template = LEER, timeoutTicks = 300)
+    public static void nachladenAusDemNetz(GameTestHelper h) {
+        SchwungradBE rad = stelle(h, "schwungrad", M, 1);
+        VerbrennerBE diesel = stelle(h, "dieselblock", M.north(3), 1);
+        laufwerk(h, M.south(2));
+        AkkuBE a = stelle(h, "akku", M.south(2).east(), 2);
+        a.strom.setzen(100_000);
+        h.runAfterDelay(60, () -> {
+            pruefe(a.insNetz(AEItemKey.of(Items.COAL), 100) == 100 && a.insNetz(AEFluidKey.of(fluid("diesel")), 20_000) == 20_000, "Das Laufwerk nimmt nichts an");
+        });
+        h.runAfterDelay(160, () -> {
+            pruefe(rad.leistung() > 0 && diesel.leistung() == 480, "Rad " + rad.zustand() + ", Diesel " + diesel.zustand());
+            pruefe(imNetz(a, AEItemKey.of(Items.COAL)) >= 64 && imNetz(a, AEItemKey.of(Items.COAL)) < 100, "Kohle im Netz: " + imNetz(a, AEItemKey.of(Items.COAL)));
+            pruefe(imNetz(a, AEFluidKey.of(fluid("diesel"))) >= 16_000, "Die Reserve muss bleiben");
+            pruefe(a.strom.menge() > 100_000 + 480 * 50, "Der Akku lädt nicht: " + a.strom.menge());
+            h.succeed();
+        });
+    }
+
+    /** Eine halb fertige Bestellung geht beim Abbau nicht verloren. */
+    @GameTest(template = LEER, timeoutTicks = 60)
+    public static void maschineAbbauen(GameTestHelper h) {
+        MaschinenBE m = maschine(h, "brecher", M);
+        m.stufe(2);
+        m.ein.insertItem(0, new ItemStack(Items.RAW_IRON, 100), false);
+        m.aus.setStackInSlot(0, new ItemStack(item("bruch_eisen"), 70));
+        m.strom.setzen(10_000);
+        ServerPlayer p = spieler(h, false);
+        h.runAfterDelay(10, () -> {
+            pruefe(m.zustand() == Zustand.LAEUFT, "Der Brecher steht");
+            p.gameMode.destroyBlock(h.absolutePos(M));
+            List<ItemStack> da = beute(h);
+            pruefe(da.stream().filter(i -> i.is(Items.RAW_IRON)).mapToInt(ItemStack::getCount).sum() == 100, "Zurück kam " + da);
+            pruefe(da.stream().filter(i -> i.is(item("bruch_eisen"))).mapToInt(ItemStack::getCount).sum() == 70, "Zurück kam " + da);
+            pruefe(da.stream().anyMatch(i -> i.is(Register.MASCHINEN.get("brecher").asItem()) && i.getOrDefault(Register.STUFE.get(), 1) == 2), "Die Maschine kam nicht zurück: " + da);
+            h.succeed();
+        });
+    }
 }

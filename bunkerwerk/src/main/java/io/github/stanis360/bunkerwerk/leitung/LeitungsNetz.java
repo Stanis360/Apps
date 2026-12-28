@@ -7,6 +7,7 @@ import io.github.stanis360.bunkerwerk.anlage.ErzeugerBE;
 import io.github.stanis360.bunkerwerk.anlage.TankBE;
 import io.github.stanis360.bunkerwerk.maschine.MaschinenBE;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
@@ -14,7 +15,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.energy.IEnergyStorage;
@@ -50,6 +53,8 @@ public final class LeitungsNetz {
         BlockPos kern;
         @Nullable
         BlockEntity geraet;
+        /** Ein Trichter, der auf uns zeigt. Ihn zu füllen hieße im Kreis zu fahren. */
+        boolean schiebtHerein;
 
         Ende(LeitungBE rohr, Direction seite) {
             this.rohr = rohr;
@@ -65,6 +70,8 @@ public final class LeitungsNetz {
             if (level.isLoaded(ziel)) {
                 kern = Anlagen.kernPos(level.getBlockState(ziel), ziel);
                 geraet = Anlagen.kern(level, ziel);
+                BlockState s = level.getBlockState(ziel);
+                schiebtHerein = s.getBlock() instanceof HopperBlock && s.getValue(HopperBlock.FACING) == seite.getOpposite();
             }
         }
 
@@ -85,7 +92,7 @@ public final class LeitungsNetz {
         }
 
         boolean nimmt() {
-            return modus() == Modus.HINEIN || modus() == Modus.AUTO;
+            return modus() == Modus.HINEIN || modus() == Modus.AUTO && !schiebtHerein;
         }
 
         int gruppe(int faecher, @Nullable ItemStack was) {
@@ -147,16 +154,16 @@ public final class LeitungsNetz {
     }
 
     /** Alle passenden Enden, jedes Mal bei einem anderen beginnend. */
-    private List<Ende> reihum(Predicate<Ende> ja) {
-        List<Ende> l = new ArrayList<>();
-        int n = enden.size();
-        for (int i = 0; i < n; i++) {
-            Ende e = enden.get(Math.floorMod(i + runde, n));
+    private List<Ende> reihum(Predicate<Ende> ja, int start) {
+        List<Ende> l = new ArrayList<>(enden.size());
+        for (Ende e : enden) {
             if (ja.test(e)) {
                 l.add(e);
             }
         }
-        runde++;
+        if (l.size() > 1) {
+            Collections.rotate(l, start % l.size());
+        }
         return l;
     }
 
@@ -195,14 +202,13 @@ public final class LeitungsNetz {
         }
         boolean vorher = beschaeftigt;
         beschaeftigt = true;
-        int merke = runde;
         ItemStack rest = s.copy();
         for (int g = 0; g < GRUPPEN && !rest.isEmpty(); g++) {
             int gr = g;
             List<Ende> ziele = reihum(e -> {
                 IItemHandler h = e.nimmt() && !e.kern.equals(nicht) && !e.ziel.equals(nicht) ? e.items.getCapability() : null;
                 return h != null && e.gruppe(h.getSlots(), s) == gr;
-            });
+            }, runde);
             // Erst jedem seinen Anteil, dann dem Nächstbesten den Rest
             int anteil = ziele.isEmpty() ? 0 : Math.max(1, rest.getCount() / ziele.size());
             if (nurProbe || ziele.size() < 2) {
@@ -221,8 +227,8 @@ public final class LeitungsNetz {
                 }
             }
         }
-        if (nurProbe) {
-            runde = merke;
+        if (!nurProbe) {
+            runde = runde + 1 & 0xFFFFFF;
         }
         beschaeftigt = vorher;
         return rest.isEmpty() ? ItemStack.EMPTY : rest;
@@ -263,11 +269,10 @@ public final class LeitungsNetz {
         }
         boolean vorher = beschaeftigt;
         beschaeftigt = true;
-        int merke = runde;
         int rest = f.getAmount();
         for (int g = 0; g < GRUPPEN && rest > 0; g++) {
             int gr = g;
-            List<Ende> ziele = reihum(e -> e.nimmt() && !e.kern.equals(nicht) && !e.ziel.equals(nicht) && e.gruppe(0, null) == gr && e.fluide.getCapability() != null);
+            List<Ende> ziele = reihum(e -> e.nimmt() && !e.kern.equals(nicht) && !e.ziel.equals(nicht) && e.gruppe(0, null) == gr && e.fluide.getCapability() != null, runde);
             int anteil = a.simulate() || ziele.size() < 2 ? rest : Math.max(1, rest / ziele.size());
             for (int lauf = 0; lauf < (a.simulate() ? 1 : 2) && rest > 0; lauf++) {
                 for (Ende e : ziele) {
@@ -278,8 +283,8 @@ public final class LeitungsNetz {
                 }
             }
         }
-        if (a.simulate()) {
-            runde = merke;
+        if (a.execute()) {
+            runde = runde + 1 & 0xFFFFFF;
         }
         beschaeftigt = vorher;
         return f.getAmount() - rest;
@@ -288,12 +293,14 @@ public final class LeitungsNetz {
     // ------------------------------------------------------------ Strom
 
     private void stromTick() {
-        List<Ende> kraftwerke = reihum(Ende::kraftwerk);
-        List<Ende> speicher = reihum(Ende::speicher);
+        // Der Strom zählt für sich, sonst trifft er mit den Gegenständen immer wieder dieselbe Reihenfolge
+        int takt = (int) (level.getGameTime() & 0xFFFFFF);
+        List<Ende> kraftwerke = reihum(Ende::kraftwerk, 0);
+        List<Ende> speicher = reihum(Ende::speicher, takt);
         if (kraftwerke.isEmpty() && speicher.isEmpty()) {
             return;
         }
-        List<Ende> verbraucher = reihum(Ende::verbraucher);
+        List<Ende> verbraucher = reihum(Ende::verbraucher, takt);
         fliessen(kraftwerke, verbraucher);
         fliessen(speicher, verbraucher);
         fliessen(kraftwerke, speicher);
@@ -320,10 +327,11 @@ public final class LeitungsNetz {
             return 0;
         }
         beschaeftigt = true;
+        int takt = (int) (level.getGameTime() & 0xFFFFFF);
         int rest = fe;
         try {
             for (int g = 0; g < 2 && rest > 0; g++) {
-                for (Ende z : reihum(g == 0 ? Ende::verbraucher : Ende::speicher)) {
+                for (Ende z : reihum(g == 0 ? Ende::verbraucher : Ende::speicher, takt)) {
                     if (rest > 0 && !z.kern.equals(nicht) && !z.ziel.equals(nicht)) {
                         rest -= z.strom.getCapability().receiveEnergy(rest, nurProbe);
                     }

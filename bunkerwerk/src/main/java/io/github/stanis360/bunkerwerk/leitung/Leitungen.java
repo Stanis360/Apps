@@ -10,19 +10,19 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.WeakHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.level.LevelEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.jetbrains.annotations.Nullable;
 
 /** Alle Leitungen einer Welt. Zusammenhängende Rohre bilden ein {@link LeitungsNetz}. Ändert sich eins, wird sein Netz im nächsten Tick neu gesucht, sonst kostet kein Rohr etwas. */
 @EventBusSubscriber(modid = Bunkerwerk.ID)
 public final class Leitungen {
-    private static final Map<ServerLevel, Leitungen> WELTEN = new WeakHashMap<>();
+    private static final Map<ServerLevel, Leitungen> WELTEN = new HashMap<>();
     private final Map<BlockPos, LeitungBE> rohre = new HashMap<>();
     private final Map<BlockPos, LeitungsNetz> zugehoerig = new HashMap<>();
     private final Set<LeitungsNetz> netze = new LinkedHashSet<>();
@@ -41,8 +41,8 @@ public final class Leitungen {
     }
 
     static void weg(LeitungBE be) {
-        Leitungen w = von(be);
-        if (w.rohre.remove(be.getBlockPos(), be)) {
+        Leitungen w = WELTEN.get((ServerLevel) be.getLevel());
+        if (w != null && w.rohre.remove(be.getBlockPos(), be)) {
             w.aufloesen(be.getBlockPos());
             w.offen.remove(be.getBlockPos());
         }
@@ -106,6 +106,13 @@ public final class Leitungen {
                 netze.add(n);
                 teile.forEach(b -> zugehoerig.put(b.getBlockPos(), n));
             }
+        }
+    }
+
+    @SubscribeEvent
+    static void schliessen(LevelEvent.Unload e) {
+        if (e.getLevel() instanceof ServerLevel l) {
+            WELTEN.remove(l);
         }
     }
 

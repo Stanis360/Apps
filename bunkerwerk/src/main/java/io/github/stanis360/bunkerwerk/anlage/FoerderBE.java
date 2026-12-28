@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Holt Gegenstände aus der Tiefe: ein Fund je Sekunde und je Faktor der Ausbaustufe. */
 public abstract class FoerderBE extends AnlagenBE {
     protected static final int TAKT = 20;
-    public final Lager aus = new Lager(18, () -> 64 * faktor(), (i, s) -> false, this::setChanged);
+    public final Lager aus = new Lager(27, () -> 64 * faktor(), (i, s) -> false, this::setChanged);
     public final Strom strom = new Strom(() -> 200L * verbrauch(), this::setChanged);
     private final int fe;
     protected int takt;
@@ -54,12 +54,7 @@ public abstract class FoerderBE extends AnlagenBE {
                 }
             }
         }
-        boolean frei = false;
-        for (int i = 0; i < aus.getSlots() && !frei; i++) {
-            frei = aus.getStackInSlot(i).isEmpty();
-        }
-        // Erst weiter, wenn mindestens ein Fach leer ist: was als Nächstes kommt, weiß man vorher nicht
-        if (!frei) {
+        if (!platz()) {
             return Zustand.VOLL;
         }
         if (!stromDa(verbrauch())) {
@@ -78,6 +73,36 @@ public abstract class FoerderBE extends AnlagenBE {
             }
         }
         return Zustand.LAEUFT;
+    }
+
+    /**
+     * Es geht weiter, solange jede Sorte ein Fach hat oder bekommen kann und mindestens eine noch passt. Von Sorten, deren Fach voll ist, fällt der Überschuss
+     * zurück in den Schacht. Sonst stünde der Bohrer, nur weil niemand den Feuerstein abholt.
+     */
+    private boolean platz() {
+        boolean leer = false;
+        for (int i = 0; i < aus.getSlots() && !leer; i++) {
+            leer = aus.getStackInSlot(i).isEmpty();
+        }
+        if (leer) {
+            return true;
+        }
+        boolean passt = false;
+        for (Inhalt.Fund f : funde()) {
+            Item was = item(f);
+            boolean fach = false;
+            for (int i = 0; i < aus.getSlots(); i++) {
+                ItemStack s = aus.getStackInSlot(i);
+                if (s.is(was)) {
+                    fach = true;
+                    passt |= s.getCount() < aus.fassung(s);
+                }
+            }
+            if (!fach) {
+                return false;
+            }
+        }
+        return passt;
     }
 
     private int[] ziehen(List<Inhalt.Fund> f, int n) {
