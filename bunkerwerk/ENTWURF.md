@@ -78,5 +78,5 @@ Stil: stillgelegter Industriebunker. Beton, dunkler Stahl, abgeriebene Farbe in 
 
 ## Zusammenarbeit
 
-Jeder arbeitet in seinem eigenen Worktree und fasst nur seine Dateien an. Erzeugte Dateien unter `src/generated/resources` werden eingecheckt. Kleine, vollständige Commits. Nichts pushen.
+Alle arbeiten gleichzeitig im selben Ordner /home/user/Apps auf demselben Branch. Jeder fasst nur die Dateien an, die ihm gehören, und committet nur seine Pfade (`git add -- <pfade>` und `git commit -m … -- <pfade>`, bei „index.lock“ kurz warten und nochmal). Kein stash, kein reset, kein checkout, kein Branchwechsel, nie `git add -A`. Ausgabe-Ordner nie ganz löschen, nur eigene Dateien darin. Java-Dateien immer in übersetzbarem Zustand ablegen. Erzeugte Dateien unter `src/generated/resources` werden eingecheckt. Nichts pushen.
 Rechner: 4 Kerne, mehrere arbeiten gleichzeitig. Kein Gradle-Daemon, keine Dauerläufer liegen lassen.
