@@ -1,0 +1,23 @@
+{
+  "parent": "bunkerwerk:halle_hochtechnik",
+  "display": {
+    "icon": {
+      "id": "bunkerwerk:meister_hochtechnik"
+    },
+    "title": {
+      "translate": "fortschritt.bunkerwerk.tor"
+    },
+    "description": {
+      "translate": "fortschritt.bunkerwerk.tor.text"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "von_selbst": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

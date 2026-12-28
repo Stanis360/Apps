@@ -32,6 +32,8 @@ public final class Fortschritt extends SavedData {
     private final Set<String> offen = new LinkedHashSet<>();
     private final Set<String> riegel = new LinkedHashSet<>();
     private final Map<String, Map<String, Long>> abgegeben = new HashMap<>();
+    /** Hallen, deren Panzerbeton schon zu Werkbeton geworden ist. */
+    final Set<String> umgebaut = new LinkedHashSet<>();
     private boolean torOffen;
     /** Mitte des Gangs am Anfang, auf Bodenhöhe. Null, solange kein Bunker steht. */
     @Nullable
@@ -121,6 +123,7 @@ public final class Fortschritt extends SavedData {
         Fortschritt f = new Fortschritt();
         t.getList("offen", Tag.TAG_STRING).forEach(s -> f.offen.add(s.getAsString()));
         t.getList("riegel", Tag.TAG_STRING).forEach(s -> f.riegel.add(s.getAsString()));
+        t.getList("umgebaut", Tag.TAG_STRING).forEach(s -> f.umgebaut.add(s.getAsString()));
         CompoundTag a = t.getCompound("abgegeben");
         for (String h : a.getAllKeys()) {
             CompoundTag w = a.getCompound(h);
@@ -135,6 +138,7 @@ public final class Fortschritt extends SavedData {
     public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
         t.put("offen", liste(offen));
         t.put("riegel", liste(riegel));
+        t.put("umgebaut", liste(umgebaut));
         CompoundTag a = new CompoundTag();
         abgegeben.forEach((h, m) -> {
             CompoundTag w = new CompoundTag();

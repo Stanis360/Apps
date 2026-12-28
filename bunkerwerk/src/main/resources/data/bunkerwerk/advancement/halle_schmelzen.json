@@ -1,0 +1,23 @@
+{
+  "parent": "bunkerwerk:halle_zerlegen",
+  "display": {
+    "icon": {
+      "id": "bunkerwerk:bauplan_schmelzen"
+    },
+    "title": {
+      "translate": "fortschritt.bunkerwerk.halle_schmelzen"
+    },
+    "description": {
+      "translate": "fortschritt.bunkerwerk.halle_schmelzen.text"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "von_selbst": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

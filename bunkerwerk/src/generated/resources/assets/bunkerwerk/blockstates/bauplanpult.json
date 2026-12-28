@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"bunkerwerk:block/bauplanpult"},"facing=east":{"model":"bunkerwerk:block/bauplanpult","y":90},"facing=south":{"model":"bunkerwerk:block/bauplanpult","y":180},"facing=west":{"model":"bunkerwerk:block/bauplanpult","y":270}}}
