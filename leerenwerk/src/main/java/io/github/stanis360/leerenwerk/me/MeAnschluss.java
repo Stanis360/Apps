@@ -552,9 +552,14 @@ public final class MeAnschluss implements ICraftingProvider, IActionHost, ICraft
         musterNeu();
     }
 
+    /** Name der Zutat als JSON, die dem Vorrat fehlt, sonst leer. */
+    public String vorratFehlt() {
+        return vorrat.isEmpty() || be.beschaeftigt() ? "" : vorratFehlt;
+    }
+
     public void zustand(CompoundTag t) {
         einstellungen(t);
-        t.putString("vorratFehlt", vorrat.isEmpty() || be.beschaeftigt() ? "" : vorratFehlt);
+        t.putString("vorratFehlt", vorratFehlt());
         t.putBoolean("netz", verbunden());
         t.putInt("angebote", angebote.size());
         t.putInt("unbrauchbar", unbrauchbar);

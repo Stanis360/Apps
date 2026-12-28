@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " GG",
+  "KRG",
+  "SK "
+ ],
+ "key": {
+  "G": {
+   "item": "leerenwerk:bohrgestaenge"
+  },
+  "K": {
+   "tag": "c:ingots/copper"
+  },
+  "R": {
+   "item": "leerenwerk:rahmen_1"
+  },
+  "S": {
+   "tag": "c:dusts/redstone"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:akkubohrer",
+  "count": 1
+ }
+}

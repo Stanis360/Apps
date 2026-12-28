@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PEP",
+  "TCT",
+  "PEP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/aluminum"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  },
+  "T": {
+   "item": "leerenwerk:batterie"
+  },
+  "E": {
+   "tag": "c:wires/copper"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:zusatzakku",
+  "count": 1
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ACA",
+  "B B",
+  "W W"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/aluminum"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  },
+  "B": {
+   "item": "leerenwerk:batterie"
+  },
+  "W": {
+   "item": "leerenwerk:gummi"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumhose",
+  "count": 1
+ }
+}

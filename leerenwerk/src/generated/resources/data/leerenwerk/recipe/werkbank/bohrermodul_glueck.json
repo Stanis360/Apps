@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PEP",
+  "TCT",
+  "PEP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/titanium"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_3"
+  },
+  "T": {
+   "item": "leerenwerk:sensor"
+  },
+  "E": {
+   "item": "minecraft:diamond"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:bohrermodul_glueck",
+  "count": 1
+ }
+}

@@ -2,6 +2,7 @@ package io.github.stanis360.leerenwerk;
 
 import com.mojang.serialization.Codec;
 import io.github.stanis360.leerenwerk.anlage.Anlagen;
+import io.github.stanis360.leerenwerk.ausruestung.Ausruestung;
 import io.github.stanis360.leerenwerk.item.AusbauItem;
 import io.github.stanis360.leerenwerk.item.DatenkarteItem;
 import io.github.stanis360.leerenwerk.item.StufenBlockItem;
@@ -116,7 +117,8 @@ public final class Register {
         if (id.equals("datenkarte")) {
             return new DatenkarteItem(new Item.Properties().stacksTo(1));
         }
-        return new Item(new Item.Properties());
+        Item ausruestung = Ausruestung.neu(id);
+        return ausruestung != null ? ausruestung : new Item(new Item.Properties());
     }
 
     private static void fluid(Inhalt.Fluid f) {

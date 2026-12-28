@@ -185,6 +185,11 @@ public abstract class AnlagenBE extends BlockEntity implements MenuProvider, IIn
         merken();
     }
 
+    /** Schlüssel des Textes unter leerenwerk.anlage.lage. */
+    public String lage() {
+        return lage;
+    }
+
     public int modul(String id) {
         int n = 0;
         Item item = Register.item(id);
