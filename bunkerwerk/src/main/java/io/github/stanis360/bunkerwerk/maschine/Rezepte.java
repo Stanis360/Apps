@@ -1,0 +1,62 @@
+package io.github.stanis360.bunkerwerk.maschine;
+
+import io.github.stanis360.bunkerwerk.Register;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.fluids.FluidStack;
+import org.jetbrains.annotations.Nullable;
+
+/** Rezepte je Maschine, vorsortiert. Nach /reload und beim Weltwechsel wird neu gelesen. */
+public final class Rezepte {
+    private static final Map<Boolean, Stand> STAND = new HashMap<>();
+
+    private record Stand(Object quelle, Map<String, List<RecipeHolder<Rezept>>> je, Map<ResourceLocation, RecipeHolder<Rezept>> nachId) {}
+
+    private Rezepte() {}
+
+    private static synchronized Stand stand(Level l) {
+        RecipeManager m = l.getRecipeManager();
+        var alle = m.getAllRecipesFor(Register.VERARBEITUNG_ART.get());
+        Stand s = STAND.get(l.isClientSide);
+        // Der Manager baut bei jedem Laden neue Rezepte, das erste verrät also, ob etwas neu ist
+        Object quelle = alle.isEmpty() ? m : alle.getFirst();
+        if (s == null || s.quelle != quelle) {
+            Map<String, List<RecipeHolder<Rezept>>> je = new HashMap<>();
+            Map<ResourceLocation, RecipeHolder<Rezept>> nachId = new HashMap<>();
+            for (RecipeHolder<Rezept> h : alle) {
+                je.computeIfAbsent(h.value().maschine(), k -> new ArrayList<>()).add(h);
+                nachId.put(h.id(), h);
+            }
+            je.values().forEach(v -> v.sort(Comparator.<RecipeHolder<Rezept>>comparingInt(h -> -h.value().zutaten()).thenComparing(RecipeHolder::id)));
+            s = new Stand(quelle, je, nachId);
+            STAND.put(l.isClientSide, s);
+        }
+        return s;
+    }
+
+    /** Alle Rezepte einer Maschine, die mit den meisten Zutaten zuerst. */
+    public static List<RecipeHolder<Rezept>> von(Level l, String maschine) {
+        return stand(l).je.getOrDefault(maschine, List.of());
+    }
+
+    @Nullable
+    public static RecipeHolder<Rezept> finde(Level l, @Nullable ResourceLocation id) {
+        return id == null ? null : stand(l).nachId.get(id);
+    }
+
+    public static boolean braucht(Level l, String maschine, ItemStack s) {
+        return von(l, maschine).stream().anyMatch(h -> h.value().ein().stream().anyMatch(z -> z.zutat().test(s)));
+    }
+
+    public static boolean braucht(Level l, String maschine, FluidStack f) {
+        return von(l, maschine).stream().anyMatch(h -> h.value().fluidEin().stream().anyMatch(m -> m.fluid() == f.getFluid()));
+    }
+}

@@ -4,6 +4,9 @@ plugins {
 }
 
 version = mod_version
+if (project.hasProperty('ausgabeIn')) {
+    layout.buildDirectory = file(ausgabeIn)
+}
 group = 'io.github.stanis360'
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

@@ -76,6 +76,22 @@ Anlagen: füllen 3×3×3 Blöcke, der Kern sitzt in der Mitte. Modell deshalb vo
 
 Stil: stillgelegter Industriebunker. Beton, dunkler Stahl, abgeriebene Farbe in der Hallenfarbe, Warnstreifen, kleine Lampen (aus rot, an grün). 16×16 Pixel je Fläche, klare Pixelkanten, Licht von oben, Kanten heller. Keine Farbverläufe über die ganze Fläche, kein Rauschen.
 
+## Der Java-Kern
+
+Schau dir die Klassen kurz an, sie sind klein:
+- `Register`: `block(id, bau, eigenschaften, item)`, `be(id, bau, blöcke…)`, `geraet()`. Sonderblöcke meldet jeder Bereich in seiner Klasse an: `anlage/AnlagenRegister`, `welt/WeltRegister`, `zentrale/ZentralenRegister` (statische Felder, `laden()` wird früh gerufen).
+- `me/WerksBE`: Grundlage aller Geräte. ME-Knoten ohne Kanal, `zustand()`, `meldung()`, `leistung()`, `fortschritt()`, `menueDaten(tag)` → Menü, `aktion(spieler, was, tag)` ← Menü, `insNetz`, `ausNetz`, `werk()`.
+- `me/Werksnetz`: alle Geräte an einem ME-Netz und deren gemeinsamer Strom (`holen`, `laden`, `Stromlager`).
+- `maschine/`: `Lager` (große Fächer), `Tanks`, `Strom`, `Rezept`, `Rezepte`, `MaschinenBE`, `MaschinenBlock`.
+- `net/WerksMenu`: ein Menü für alle Geräte, 256×222, `daten` ist der letzte Stand. `net/Netz.druecken(menü, was, tag)` schickt einen Knopfdruck.
+- `item/AusbauItem.Ausbaubar`, `anlage/Anlagen.kern(level, pos)` findet das Gerät hinter einem Füllblock.
+- `client/Teile`: Zeichner für bewegliche Teile, `client/ClientStart`: Anmeldung auf der Spielerseite. Weitere Client-Anmeldung je Bereich in einer eigenen Klasse (`client/AnlagenClient`, `client/WeltClient`, `client/ZentralenClient`) mit `@EventBusSubscriber`.
+- Fähigkeiten (Capabilities) je Bereich in einer eigenen Klasse mit `@EventBusSubscriber(bus = MOD)`.
+
+Bewegungsdatei zusätzlich: `modell_aus` (freiwillig) ist das Modell im Stand. `heben`: `weg` ist der Weg von der Ruhelage bis zum Ende und zurück. `schwenken`: `weg` ist der Ausschlag nach beiden Seiten.
+
+Übersetzen ohne die anderen zu stören: `./gradlew compileJava -q --project-cache-dir /tmp/gc-<bereich> -PausgabeIn=/tmp/bau-<bereich>` (eigener Ausgabeordner). Liegt ein Fehler in einer fremden Datei, kurz warten und nochmal.
+
 ## Zusammenarbeit
 
 Alle arbeiten gleichzeitig im selben Ordner /home/user/Apps auf demselben Branch. Jeder fasst nur die Dateien an, die ihm gehören, und committet nur seine Pfade (`git add -- <pfade>` und `git commit -m … -- <pfade>`, bei „index.lock“ kurz warten und nochmal). Kein stash, kein reset, kein checkout, kein Branchwechsel, nie `git add -A`. Ausgabe-Ordner nie ganz löschen, nur eigene Dateien darin. Java-Dateien immer in übersetzbarem Zustand ablegen. Erzeugte Dateien unter `src/generated/resources` werden eingecheckt. Nichts pushen.

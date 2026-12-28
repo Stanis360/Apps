@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "${mod_id}"
+version = "${mod_version}"
+displayName = "${mod_name}"
+authors = "Stanis360"
+description = '''
+Eine stillgelegte Fabrik tief im Stein: 72 Maschinen in neun Hallen, ein Kontrollzentrum und am Ende die Weltmaschine.
+'''
+
+[[dependencies.bunkerwerk]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.bunkerwerk]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.bunkerwerk]]
+modId = "ae2"
+type = "required"
+versionRange = "[19.2,)"
+ordering = "AFTER"
+side = "BOTH"
