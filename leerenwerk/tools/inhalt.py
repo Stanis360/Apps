@@ -106,9 +106,10 @@ FLUESSIG = [
     ("naehrloesung", "Nährlösung", "Nutrient Solution", 0x5AD26A, 0), ("fotolack", "Fotolack", "Photoresist", 0xF07AB0, 0),
     ("aetzmittel", "Ätzmittel", "Etchant", 0x4ACDB0, 0), ("harz", "Epoxidharz", "Epoxy Resin", 0xD8A24A, 0),
     ("plasma", "Plasma", "Plasma", 0xFF66E0, 1), ("nullfluid", "Nullfluid", "Null Fluid", 0x7A3CFF, 0),
+    ("dampf", "Dampf", "Steam", 0xDCEBF2, 1),
 ]
 # Heizwert für die Gasturbine in FE je mb
-BRENNWERT = {"wasserstoff": 1, "methan": 120, "ethylen": 160, "biooel": 90, "saeurerest": 4, "chlor": 2}
+BRENNWERT = {"wasserstoff": 1, "methan": 120, "ethylen": 160, "biooel": 90, "saeurerest": 4, "chlor": 2, "dampf": 8}
 
 # ---------------------------------------------------------------- Maschinen: id, deutsch, englisch, Familie, FE je Tick
 FAMILIEN = [("zerlegen", "Zerlegen", "Breaking"), ("schmelzen", "Schmelzen", "Smelting"), ("chemie", "Chemie", "Chemistry"),
@@ -140,7 +141,10 @@ ANLAGEN = [
     ("gasturbine", "Gasturbine", "Gas Turbine"), ("plasmakraftwerk", "Plasmakraftwerk", "Plasma Reactor"),
     ("akku", "Akku", "Battery"), ("tank", "Tank", "Tank"), ("weltmaschine", "Weltmaschine", "World Machine"),
     ("leitwarte", "Leitwarte", "Control Room Screen"),
+    ("erdwaerme", "Tiefenwärmekraftwerk", "Deep Heat Plant"), ("leerenkraftwerk", "Leerenkraftwerk", "Void Reactor"),
 ]
+# Gibt es ohne Strom in jeder Menge. Im Leerenkraftwerk zählt das immer nur den kleinsten Wert, auch wenn eine Maschine es teurer herstellt.
+LEEREN_BILLIG = ["#c:cobblestones", "#c:stones", "#c:gravels", "#c:sands", "#minecraft:dirt", "#c:netherracks", "minecraft:basalt", "minecraft:blackstone", "minecraft:clay_ball", "minecraft:flint", "minecraft:snowball"]
 # Leerenbohrer: ab welcher Tiefe eine Schicht beginnt und was dort liegt, mit Gewicht
 BOHRER = [
     (0, [("minecraft:raw_iron", 30), ("minecraft:raw_copper", 22), ("minecraft:coal", 18), ("roh_zinn", 12), ("minecraft:redstone", 10), ("minecraft:cobblestone", 12)]),
@@ -483,6 +487,8 @@ w("3 heliostatspiegel", ["GGG", "SSS"], G=GL, S=P("silber"), name="heliostatspie
 w("3 heliostatspiegel", ["GGG", "SSS"], G=GL, S=P("aluminium"), name="heliostatspiegel_alu")
 w("gasturbine", ["PMP", "HRH", "PCP"], P=P("invar"), M="motor", H="heizspule", R="rahmen_2", C="schaltkreis_2")
 w("plasmakraftwerk", ["SPS", "PRP", "CPC"], S="supraspule", P=P("hartmetall"), R="rahmen_4", C="schaltkreis_4")
+w("erdwaerme", ["PMP", "GRG", "PKP"], P=P("bronze"), M="motor", G="bohrgestaenge", R="rahmen_1", K="minecraft:cauldron")
+w("leerenkraftwerk", ["PSP", "MRM", "PCP"], P=P("titanstahl"), S="leerenstaub", M="magnetspule", R="rahmen_3", C="schaltkreis_3")
 w("akku", ["PRP", "BMB", "PRP"], P=P("eisen"), R=RS, B=P("blei"), M="rahmen_1")
 w("2 tank", ["PGP", "G G", "PGP"], P=P("eisen"), G=GL)
 w("weltmaschine", ["ABC", "NKN", "DEF"], A="weltteil_zerlegen", B="weltteil_schmelzen", C="weltteil_chemie", D="weltteil_elektronik", E="weltteil_hochtechnik", F="weltteil_leben", N="nullkern", K="rahmen_5")

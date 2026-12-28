@@ -41,7 +41,8 @@ import org.joml.Quaternionf;
 
 /** Alles, was sich an den Anlagen bewegt. */
 abstract class AnlagenRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
-    static final String[] TEILE = {"schwungrad_rad", "schwungrad_gestell", "bohrer_gestaenge", "bohrer_kopf", "heliostat_spiegel", "spiegelturm_glut", "turbine_rotor", "plasma_ring", "kran_magnet", "weltkern"};
+    static final String[] TEILE = {"schwungrad_rad", "schwungrad_gestell", "bohrer_gestaenge", "bohrer_kopf", "heliostat_spiegel", "spiegelturm_glut", "turbine_rotor", "plasma_ring", "kran_magnet", "weltkern",
+            "sonde_rohr", "sonde_kopf", "dampfrad", "leeren_wirbel", "leeren_ring"};
 
     static ModelResourceLocation ort(String teil) {
         return ModelResourceLocation.standalone(Leerenwerk.id("block/teil/" + teil));

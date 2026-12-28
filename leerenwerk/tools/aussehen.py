@@ -12,6 +12,7 @@ import bild_anzug  # noqa: E402
 import bild_items  # noqa: E402
 import bild_leitwarte  # noqa: E402
 import bild_maschinen as BM  # noqa: E402
+import bild_partikel  # noqa: E402
 import bild_stoffe as S  # noqa: E402
 import inhalt as I  # noqa: E402
 
@@ -53,7 +54,7 @@ def anzeige(massstab, dy=0):
 
 
 # Itembild für hohe Anlagen: Maßstab und Verschiebung
-HOCH = {"leerenbohrer": (.36, -3), "schwungrad": (.44, -2.2), "heliostat": (.5, -1), "magnetkran": (.52, 1), "trennsaeule": (.54, -1.2), "lichtbogenofen": (.58, -.8), "beutesimulator": (.58, -.8)}
+HOCH = {"leerenbohrer": (.36, -3), "schwungrad": (.44, -2.2), "heliostat": (.5, -1), "magnetkran": (.52, 1), "trennsaeule": (.54, -1.2), "lichtbogenofen": (.58, -.8), "beutesimulator": (.58, -.8), "erdwaerme": (.52, -.4)}
 
 
 def stufenmodelle(name, wort, b):
@@ -122,6 +123,14 @@ def bloecke():
         schreibe(f"models/item/eimer_{f[0]}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": ID + "item/eimer", "layer1": f"{ID}item/eimer_{'gas' if f[4] else 'inhalt'}"}})
 
 
+def partikel():
+    for art, bilder in bild_partikel.alle().items():
+        namen = [f"{art}_{i}" for i in range(len(bilder))]
+        for n, b in zip(namen, bilder):
+            bild(f"particle/{n}", b)
+        schreibe(f"particles/{art}.json", {"textures": [ID + n for n in namen]})
+
+
 def benutzte_stoffe():
     aus = set()
     for p in (ZIEL / "models").rglob("*.json"):
@@ -145,6 +154,7 @@ def main():
     bild_leitwarte.bauen(schreibe, bild)
     for name, b in S.B.items():
         bild(f"block/{name}", b)
+    partikel()
     noetig = benutzte_stoffe()
     for name, b in S.T.items():
         if f"block/m/{name}" in noetig:

@@ -164,4 +164,10 @@ public class MaschinenBlock extends BaseEntityBlock {
     protected net.minecraft.world.phys.shapes.VoxelShape getVisualShape(BlockState s, BlockGetter l, BlockPos p, net.minecraft.world.phys.shapes.CollisionContext c) {
         return net.minecraft.world.phys.shapes.Shapes.empty();
     }
+
+    /** Nur im Client. Den Inhalt kennt leben.Regung. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource zufall) {
+        io.github.stanis360.leerenwerk.leben.Regung.zeigen(state, level, pos, zufall);
+    }
 }

@@ -125,6 +125,21 @@ public final class MeKnoten implements IActionHost {
         return n >= f.getAmount() ? FluidStack.EMPTY : f.copyWithAmount((int) (f.getAmount() - n));
     }
 
+    /** Nimmt höchstens so viel aus dem Netz und gibt zurück, was es bekommen hat. */
+    public ItemStack holen(ItemStack s) {
+        if (s.isEmpty() || !verbunden()) {
+            return ItemStack.EMPTY;
+        }
+        return s.copyWithCount((int) knoten.getGrid().getStorageService().getInventory().extract(AEItemKey.of(s), s.getCount(), Actionable.MODULATE, quelle));
+    }
+
+    public FluidStack holen(FluidStack f) {
+        if (f.isEmpty() || !verbunden()) {
+            return FluidStack.EMPTY;
+        }
+        return f.copyWithAmount((int) knoten.getGrid().getStorageService().getInventory().extract(AEFluidKey.of(f), f.getAmount(), Actionable.MODULATE, quelle));
+    }
+
     public long bestand(ItemStack s) {
         return verbunden() ? knoten.getGrid().getStorageService().getCachedInventory().get(AEItemKey.of(s)) : 0;
     }

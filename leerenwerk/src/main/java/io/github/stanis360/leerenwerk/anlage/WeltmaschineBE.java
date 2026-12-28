@@ -9,6 +9,7 @@ import appeng.api.stacks.KeyCounter;
 import io.github.stanis360.leerenwerk.Inhalt;
 import io.github.stanis360.leerenwerk.Leerenwerk;
 import io.github.stanis360.leerenwerk.Register;
+import io.github.stanis360.leerenwerk.kraftwerk.Leerenwert;
 import io.github.stanis360.leerenwerk.maschine.Lager;
 import io.github.stanis360.leerenwerk.maschine.MaschinenBlock;
 import java.util.ArrayDeque;
@@ -35,6 +36,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.GameMasterBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -204,8 +206,12 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
         return !s.isEmpty() && s.getComponentsPatch().isEmpty() && !(s.getItem() instanceof GameMasterBlockItem) && !id.contains("creative") && !id.equals("bedrock") && !id.equals("weltmaschine");
     }
 
-    /** FE für ein Stück. */
-    public static long preis(Item item) {
+    /** FE für ein Stück. Nie weniger, als an Strom darin steckt, sonst würden gepresste Blöcke im Leerenkraftwerk zur Stromquelle. */
+    public static long preis(Level level, Item item) {
+        return Math.max(preis(item), (long) Math.ceil(Leerenwert.aufwand(level, item)));
+    }
+
+    private static long preis(Item item) {
         long f = switch (new ItemStack(item).getRarity()) {
             case COMMON -> 1;
             case UNCOMMON -> 5;
@@ -266,7 +272,7 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
         if (soll <= 0) {
             return false;
         }
-        long preis = preis(ding);
+        long preis = preis(level, ding);
         feJetzt = strom.weg((int) Math.min(LEISTUNG[stufe() - 1], soll * preis - gezahlt), false);
         gezahlt += feJetzt;
         lage = feJetzt == 0 && gezahlt < preis ? "strom" : "laeuft";
@@ -309,7 +315,7 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
             }
             boolean netz = insNetz && me.verbunden();
             // Je Runde höchstens Arbeit für eine Sekunde, damit alle Vorlagen drankommen.
-            long n = Math.min(4096, Math.max(1, LEISTUNG[stufe() - 1] * 20L / preis(v.getItem())));
+            long n = Math.min(4096, Math.max(1, LEISTUNG[stufe() - 1] * 20L / preis(level, v.getItem())));
             if (netz) {
                 n = Math.min(n, vorrat - me.bestand(v));
             } else {
@@ -417,7 +423,7 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
         t.putLong("feMax", LEISTUNG[stufe() - 1]);
         t.putString("ding", soll > 0 ? BuiltInRegistries.ITEM.getKey(ding).toString() : "");
         t.putLong("soll", soll);
-        t.putFloat("fortschritt", soll > 0 ? (float) ((double) gezahlt / preis(ding)) : 0);
+        t.putFloat("fortschritt", soll > 0 ? (float) ((double) gezahlt / preis(level, ding)) : 0);
         t.putLong("offen", offen());
         t.putLong("hergestellt", hergestellt);
     }

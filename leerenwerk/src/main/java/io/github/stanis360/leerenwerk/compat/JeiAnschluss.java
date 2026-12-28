@@ -4,6 +4,7 @@ import io.github.stanis360.leerenwerk.Inhalt;
 import io.github.stanis360.leerenwerk.Leerenwerk;
 import io.github.stanis360.leerenwerk.Register;
 import io.github.stanis360.leerenwerk.anlage.Bohrplan;
+import io.github.stanis360.leerenwerk.client.AnlagenScreen;
 import io.github.stanis360.leerenwerk.client.MaschinenScreen;
 import io.github.stanis360.leerenwerk.maschine.MaschinenMenu;
 import io.github.stanis360.leerenwerk.maschine.Rezept;
@@ -22,10 +23,12 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
+import mezz.jei.api.gui.handlers.IGhostIngredientHandler;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.ITypedIngredient;
 import mezz.jei.api.recipe.IFocusFactory;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
@@ -135,6 +138,32 @@ public final class JeiAnschluss implements IModPlugin {
             public List<Rect2i> getGuiExtraAreas(MaschinenScreen s) {
                 return List.of(new Rect2i(s.getGuiLeft(), s.getGuiTop() - 16, s.getXSize(), 16));
             }
+        });
+        // Stoffe aus der JEI-Liste auf die Filterfelder des Leerenkraftwerks ziehen
+        r.addGhostIngredientHandler(AnlagenScreen.class, new IGhostIngredientHandler<>() {
+            @Override
+            public <I> List<Target<I>> getTargetsTyped(AnlagenScreen s, ITypedIngredient<I> was, boolean start) {
+                List<Target<I>> aus = new ArrayList<>();
+                List<Rect2i> felder = was.getItemStack().isPresent() ? s.filterFelder() : List.of();
+                for (int i = 0; i < felder.size(); i++) {
+                    int nr = i;
+                    aus.add(new Target<>() {
+                        @Override
+                        public Rect2i getArea() {
+                            return felder.get(nr);
+                        }
+
+                        @Override
+                        public void accept(I ding) {
+                            s.filterSetzen(nr, was.getItemStack().orElse(ItemStack.EMPTY));
+                        }
+                    });
+                }
+                return aus;
+            }
+
+            @Override
+            public void onComplete() {}
         });
     }
 

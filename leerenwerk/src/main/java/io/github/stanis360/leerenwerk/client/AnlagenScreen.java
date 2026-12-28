@@ -13,6 +13,9 @@ import io.github.stanis360.leerenwerk.anlage.SpiegelturmBE;
 import io.github.stanis360.leerenwerk.anlage.TankBE;
 import io.github.stanis360.leerenwerk.anlage.VerbrennerBE;
 import io.github.stanis360.leerenwerk.anlage.WeltmaschineBE;
+import io.github.stanis360.leerenwerk.kraftwerk.ErdwaermeBE;
+import io.github.stanis360.leerenwerk.kraftwerk.LeerenkraftwerkBE;
+import io.github.stanis360.leerenwerk.kraftwerk.Leerenwert;
 import io.github.stanis360.leerenwerk.maschine.Seite;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +46,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
     public AnlagenScreen(AnlagenMenu menu, Inventory inv, Component titel) {
         super(menu, inv, titel, 228, 222);
         be = menu.anlage();
-        menu.reiter = zuletztReiter;
+        menu.reiter = zuletztReiter < reiter().length ? zuletztReiter : AnlagenMenu.ARBEIT;
     }
 
     private static MutableComponent t(String schluessel, Object... werte) {
@@ -54,11 +57,15 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         return t(schluessel, werte).withStyle(ChatFormatting.GRAY);
     }
 
+    private String[] reiter() {
+        return be instanceof LeerenkraftwerkBE ? new String[] {"reiter.arbeit", "reiter.seiten", "reiter.filter"} : new String[] {"reiter.arbeit", "reiter.seiten"};
+    }
+
     @Override
     protected void hinterReiter(GuiGraphics g) {
-        String[] namen = {"reiter.arbeit", "reiter.seiten"};
+        String[] namen = reiter();
         int x = leftPos + 6;
-        for (int i = 0; i < 2; i++) {
+        for (int i = 0; i < namen.length; i++) {
             String s = t(namen[i]).getString();
             int w = font.width(s) + 12;
             boolean an = menu.reiter == i;
@@ -91,6 +98,10 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             seiten(g, z);
             return;
         }
+        if (menu.reiter == AnlagenMenu.FILTER) {
+            filter(g, z);
+            return;
+        }
         HolderLookup.Provider reg = minecraft.level.registryAccess();
         switch (be) {
             case LeerenbohrerBE b -> bohrer(g, z);
@@ -102,6 +113,8 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             case AkkuBE b -> akku(g, z);
             case TankBE b -> tank(g, z, reg);
             case WeltmaschineBE b -> welt(g, z);
+            case ErdwaermeBE b -> erdwaerme(g, z, reg);
+            case LeerenkraftwerkBE b -> leere(g, z, reg);
             default -> { }
         }
         lage(g, z);
@@ -111,7 +124,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         String l = z.getString("lage");
         int farbe = switch (l) {
             case "laeuft", "bereit" -> Farben.GRUEN;
-            case "auslauf", "ohnestrom", "restwaerme", "stromvoll", "wartet", "leer", "nacht" -> Farben.ORANGE;
+            case "anwaermen", "wenigwasser", "futter", "schluckt", "auslauf", "ohnestrom", "restwaerme", "stromvoll", "wartet", "leer", "nacht" -> Farben.ORANGE;
             default -> Farben.ROT;
         };
         g.fill(leftPos + 9, topPos + 107, leftPos + 14, topPos + 112, farbe);
@@ -428,6 +441,157 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         unten(g, t(be instanceof VerbrennerBE.Plasma ? "plasma.hinweis" : "turbine.hinweis"), Farben.LEISE);
     }
 
+    // ------------------------------------------------------------ Tiefenwärme und Leerenkraftwerk
+
+    private void erdwaerme(GuiGraphics g, CompoundTag z, HolderLookup.Provider reg) {
+        strom(g, z);
+        int platz = Math.max(1, z.getInt("tank"));
+        tank(g, 26, 23, 14, 78, FluidStack.parseOptional(reg, z.getCompound("ein").getCompound("t0")), platz, () -> senden("leeren", "", 0));
+        tank(g, 110, 23, 14, 78, FluidStack.parseOptional(reg, z.getCompound("aus").getCompound("t0")), platz, () -> senden("leeren", "", 3));
+        // Schnitt durch die Leere: oben kühl, unten glühend, daneben die Sonde in echter Tiefe
+        int hoechstens = Math.max(1, z.getInt("hoechstens"));
+        float tiefe = z.getFloat("tiefe");
+        float warm = z.getFloat("waerme");
+        int x = leftPos + 46;
+        int y = topPos + 23;
+        Farben.feld(g, x - 1, y - 1, 42, 80);
+        g.fillGradient(x, y, x + 40, y + 40, 0xFF2A2F4C, 0xFF4A2A4E);
+        g.fillGradient(x, y + 40, x + 40, y + 78, 0xFF4A2A4E, 0xFFC2502A);
+        int kopf = (int) (6 + 62 * Math.min(1, tiefe / hoechstens));
+        int takt = (int) (minecraft.level.getGameTime() % 1000);
+        boolean an = z.getLong("fe") > 0;
+        g.fill(x + 15, y, x + 18, y + kopf, Farben.BLAU);
+        g.fill(x + 22, y, x + 25, y + kopf, Farben.ORANGE);
+        for (int i = 0; an && i < kopf; i += 6) {
+            int a = (i + takt) % kopf;
+            g.fill(x + 15, y + a, x + 18, y + a + 2, 0xFFBDEBFF);
+            g.fill(x + 22, y + kopf - a - 2, x + 25, y + kopf - a, 0xFFFFE0B0);
+        }
+        g.fill(x + 12, y + kopf, x + 28, y + kopf + 5, warm > 0.02 ? Farben.ROT : Farben.LEISE);
+        g.fill(x + 14, y + kopf + 5, x + 26, y + kopf + 7, warm > 0.02 ? Farben.ORANGE : Farben.LEISE);
+        int gestaenge = z.getInt("gestaenge");
+        hinweis(x, y, 40, 78, t("erd.sonde"), grau("erd.gestaenge.hinweis", gestaenge, hoechstens));
+        geist(g, 92, 23, new ItemStack(Register.item("bohrgestaenge")), be.rein.getStackInSlot(0).isEmpty(), t("bohrer.gestaenge"), grau("erd.gestaenge.hinweis", gestaenge, hoechstens));
+        leistung(g, z, 24);
+        zeile(g, 130, 58, 88, t("erd.tiefe"), Math.round(tiefe) + " / " + hoechstens, Farben.TEXT);
+        zeile(g, 130, 69, 88, t("erd.grad"), Math.round(warm * 100) + " %", Farben.ROT);
+        String mb = String.format(Locale.GERMAN, z.getFloat("mb") < 10 ? "%.1f mB/t" : "%.0f mB/t", z.getFloat("mb"));
+        zeile(g, 130, 80, 88, t("erd.wasser"), mb, Farben.BLAU);
+        zeile(g, 130, 91, 88, t("erd.dampf"), mb, Farben.LEISE);
+        unten(g, t(z.getBoolean("netz") ? "erd.netz" : "erd.hinweis"), z.getBoolean("netz") ? Farben.BLAU : Farben.LEISE);
+    }
+
+    private void leere(GuiGraphics g, CompoundTag z, HolderLookup.Provider reg) {
+        strom(g, z);
+        tank(g, 25, 23, 14, 78, FluidStack.parseOptional(reg, z.getCompound("ein").getCompound("t0")), Math.max(1, z.getInt("tank")), () -> senden("leeren", "", 0));
+        text(g, t("leere.fach"), 45, 22, Farben.LEISE, 44);
+        hinweis(leftPos + 44, topPos + 21, 40, 10, t("leere.fach"), grau("leere.fach.hinweis"));
+        leistung(g, z, 24);
+        // Wirbel, dreht mit der Leistung
+        float dreht = z.getFloat("stueck") > 0 ? Math.max(0.25f, (float) z.getLong("fe") / Math.max(1, z.getLong("feMax"))) : 0;
+        wirbel(g, leftPos + 106, topPos + 56, 20, dreht);
+        zeile(g, 130, 58, 88, t("leere.menge"), String.format(Locale.GERMAN, z.getFloat("stueck") < 100 ? "%.1f/t" : "%.0f/t", z.getFloat("stueck")), Farben.TEXT);
+        zeile(g, 130, 69, 88, t("leere.nebel"), t(z.getBoolean("nebel") ? "leere.nebel.an" : "leere.nebel.aus").getString(), z.getBoolean("nebel") ? 0xFF6E55C8 : Farben.LEISE);
+        boolean immer = z.getBoolean("immer");
+        knopf(g, 88, 87, 130, 14, t("leere.immer").getString(), immer, b -> senden("immer", "", immer ? 0 : 1), t("leere.immer"), grau("leere.immer.hinweis"));
+        unten(g, t("leere.hinweis"), Farben.LEISE);
+    }
+
+    private void wirbel(GuiGraphics g, int mx, int my, int r, float dreht) {
+        long jetzt = System.currentTimeMillis();
+        radWinkel += Math.min(100, jetzt - radZeit) * dreht * 0.4f;
+        radZeit = jetzt;
+        g.fill(mx - r - 1, my - r - 1, mx + r + 1, my + r + 1, 0xFF8C9AA6);
+        g.fill(mx - r, my - r, mx + r, my + r, 0xFF1A1230);
+        for (int arm = 0; arm < 3; arm++) {
+            for (int i = 2; i < 40; i++) {
+                double w = Math.toRadians(-radWinkel + arm * 120 + i * 9);
+                double a = i * (r - 2) / 40.0;
+                int px = mx + (int) Math.round(Math.cos(w) * a);
+                int py = my + (int) Math.round(Math.sin(w) * a);
+                g.fill(px - 1, py - 1, px + 1, py + 1, i < 12 ? 0xFFDCC8FF : i < 26 ? 0xFFA97BFF : 0xFF5A35C8);
+            }
+        }
+        g.fill(mx - 2, my - 2, mx + 2, my + 2, 0xFFF6EFFF);
+    }
+
+    /** Welche Stoffe aus dem Netz verschwinden dürfen und wie viel davon bleibt. */
+    private void filter(GuiGraphics g, CompoundTag z) {
+        var liste = z.getList("filter", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < liste.size(); i++) {
+            CompoundTag f = liste.getCompound(i);
+            int x = 9 + i % 2 * 106;
+            int y = 22 + i / 2 * 18;
+            int nr = i;
+            String id = f.getString("id");
+            Farben.fach(g, leftPos + x, topPos + y);
+            boolean maus = ueber(leftPos + x, topPos + y, 16, 16);
+            if (maus) {
+                g.fill(leftPos + x, topPos + y, leftPos + x + 16, topPos + y + 16, 0x60FFFFFF);
+            }
+            flaechen.add(new Flaeche(leftPos + x, topPos + y, 16, 16, b -> filterSetzen(nr, menu.getCarried())));
+            if (id.isEmpty()) {
+                text(g, t("leere.filter.frei"), x + 21, y + 4, Farben.FUGE, 80);
+                hinweis(leftPos + x, topPos + y, 100, 16, t("leere.filter"), grau("leere.filter.leer"));
+                continue;
+            }
+            Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
+            g.renderFakeItem(new ItemStack(item), leftPos + x, topPos + y);
+            int behalten = f.getInt("behalten");
+            long bestand = f.getLong("bestand");
+            hinweis(leftPos + x, topPos + y, 16, 16, item.getDescription(), grau("leere.bestand", Farben.kurz(bestand)), grau("leere.wert", zahl(f.getFloat("wert"))), grau("leere.filter.weg"));
+            int stufe = 0;
+            while (stufe < LeerenkraftwerkBE.SCHRITTE.length - 1 && LeerenkraftwerkBE.SCHRITTE[stufe] < behalten) {
+                stufe++;
+            }
+            int s = stufe;
+            knopf(g, x + 20, y + 1, 80, 14, t("leere.behalten", Farben.kurz(behalten)).getString(), bestand > behalten, b -> {
+                int schritt = hasShiftDown() ? 3 : 1;
+                senden("behalten", "", nr * 16 + Math.clamp(s + (b == 1 ? -schritt : schritt), 0, LeerenkraftwerkBE.SCHRITTE.length - 1));
+            }, t("leere.behalten", Farben.kurz(behalten)), grau("leere.behalten.hinweis"), grau("leere.behalten.klick"));
+        }
+        netzFilter(g, z);
+    }
+
+    private void netzFilter(GuiGraphics g, CompoundTag z) {
+        boolean an = z.getBoolean("netz");
+        unten(g, t(an ? "leere.netz.an" : "anlage.netz.aus"), an ? Farben.BLAU : Farben.ROT);
+    }
+
+    /** Auch JEI legt hier Gegenstände ab. */
+    public void filterSetzen(int nr, ItemStack s) {
+        senden("filter", s.isEmpty() ? "" : BuiltInRegistries.ITEM.getKey(s.getItem()).toString(), nr);
+    }
+
+    /** Die Felder der Filterliste in Bildschirmkoordinaten, leer auf den anderen Reitern */
+    public List<net.minecraft.client.renderer.Rect2i> filterFelder() {
+        List<net.minecraft.client.renderer.Rect2i> aus = new ArrayList<>();
+        for (int i = 0; menu.reiter == AnlagenMenu.FILTER && i < LeerenkraftwerkBE.FILTER; i++) {
+            aus.add(new net.minecraft.client.renderer.Rect2i(leftPos + 9 + i % 2 * 106, topPos + 22 + i / 2 * 18, 16, 16));
+        }
+        return aus;
+    }
+
+    private static String zahl(double d) {
+        return d < 100 ? String.format(Locale.GERMAN, "%.1f", d).replace(",0", "") : Farben.kurz(Math.round(d));
+    }
+
+    /** Im Leerenkraftwerk steht an jedem Gegenstand, was er bringt. */
+    @Override
+    protected List<Component> getTooltipFromContainerItem(ItemStack s) {
+        List<Component> text = super.getTooltipFromContainerItem(s);
+        if (be instanceof LeerenkraftwerkBE) {
+            text = new ArrayList<>(text);
+            if (Leerenwert.erlaubt(s)) {
+                double w = Leerenwert.steckt(minecraft.level, s.getItem()) * LeerenkraftwerkBE.anteil(Math.max(1, menu.zustand.getInt("stufe")));
+                text.add(1, t("leere.wert.nebel", zahl(w), zahl(w * LeerenkraftwerkBE.MIT_NEBEL)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            } else {
+                text.add(1, t("leere.nicht").withStyle(ChatFormatting.RED));
+            }
+        }
+        return text;
+    }
+
     // ------------------------------------------------------------ Weltmaschine
 
     private void welt(GuiGraphics g, CompoundTag z) {
@@ -450,8 +614,8 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             Item i = BuiltInRegistries.ITEM.get(ResourceLocation.parse(id));
             g.renderFakeItem(new ItemStack(i), leftPos + 88, topPos + 29);
             text(g, Component.literal(Farben.kurz(z.getLong("soll")) + "×"), 107, 28, Farben.TEXT, 50);
-            text(g, Component.literal(Farben.kurz(WeltmaschineBE.preis(i)) + " FE"), 107, 38, Farben.LEISE, 52);
-            hinweis(leftPos + 84, topPos + 24, 76, 26, i.getDescription(), grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(i))));
+            text(g, Component.literal(Farben.kurz(WeltmaschineBE.preis(minecraft.level, i)) + " FE"), 107, 38, Farben.LEISE, 52);
+            hinweis(leftPos + 84, topPos + 24, 76, 26, i.getDescription(), grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(minecraft.level, i))));
         }
         liegend(g, 84, 52, 76, 5, z.getFloat("fortschritt"), Farben.BLAU);
         int v = z.getInt("vorrat");
@@ -463,7 +627,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
         zeile(g, 24, 119, 194, t(z.getBoolean("netz") ? "welt.offen" : "anlage.netz.aus"), z.getBoolean("netz") ? Farben.kurz(z.getLong("offen")) : "", z.getBoolean("netz") ? Farben.BLAU : Farben.LEISE);
         ItemStack da = minecraft.player.containerMenu.getCarried();
         if (!da.isEmpty() && ueber(leftPos + 24, topPos + 34, 54, 54)) {
-            hinweis = List.of(WeltmaschineBE.erlaubt(da) ? grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(da.getItem()))) : t("welt.verboten").withStyle(ChatFormatting.RED));
+            hinweis = List.of(WeltmaschineBE.erlaubt(da) ? grau("welt.preis", Farben.kurz(WeltmaschineBE.preis(minecraft.level, da.getItem()))) : t("welt.verboten").withStyle(ChatFormatting.RED));
         } else {
             hinweis(leftPos + 24, topPos + 22, 54, 10, t("welt.vorlagen"), grau("welt.vorlagen.hinweis"));
         }
@@ -502,7 +666,7 @@ public final class AnlagenScreen extends GrossScreen<AnlagenMenu> {
             text(g, t("seite.name." + Seite.values()[i].name().toLowerCase(Locale.ROOT)), 132, y, Farben.TEXT, 90);
         }
         boolean netz = z.getBoolean("insNetz");
-        boolean kraftwerk = be instanceof SchwungradBE || be instanceof SpiegelturmBE || be instanceof VerbrennerBE;
+        boolean kraftwerk = be instanceof SchwungradBE || be instanceof SpiegelturmBE || be instanceof VerbrennerBE || be instanceof LeerenkraftwerkBE;
         if (!kraftwerk && !(be instanceof AkkuBE)) {
             knopf(g, 9, 104, 210, 13, t(netz ? "insnetz.an" : "insnetz.aus").getString(), netz, b -> senden("netz", "", netz ? 0 : 1), t("insnetz.hinweis"));
         } else {

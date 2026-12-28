@@ -180,4 +180,10 @@ public class AnlagenBlock extends BaseEntityBlock {
     protected VoxelShape getVisualShape(BlockState s, BlockGetter l, BlockPos p, CollisionContext c) {
         return Shapes.empty();
     }
+
+    /** Nur im Client. Den Inhalt kennt leben.Regung. */
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource zufall) {
+        io.github.stanis360.leerenwerk.leben.Regung.zeigen(state, level, pos, zufall);
+    }
 }

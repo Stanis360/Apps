@@ -1,10 +1,9 @@
 package io.github.stanis360.leerenwerk.item;
 
+import io.github.stanis360.leerenwerk.leben.Leben;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -40,8 +39,10 @@ public final class AusbauItem extends Item {
             return InteractionResult.FAIL;
         }
         be.ausbauen(stufe);
+        if (ctx.getLevel() instanceof net.minecraft.server.level.ServerLevel l) {
+            Leben.ausbau(l, ctx.getClickedPos());
+        }
         stack.consume(1, ctx.getPlayer());
-        ctx.getLevel().playSound(null, ctx.getClickedPos(), SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1, 1.2f);
         ctx.getPlayer().displayClientMessage(Component.translatable("leerenwerk.ausbau.fertig", stufe), true);
         return InteractionResult.SUCCESS;
     }

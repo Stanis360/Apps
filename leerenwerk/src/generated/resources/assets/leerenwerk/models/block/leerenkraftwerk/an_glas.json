@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/block","render_type":"minecraft:translucent","textures":{"particle":"leerenwerk:block/m/huelle","glas":"leerenwerk:block/m/glas"},"elements":[{"from":[4.6,4.2,-0.5],"to":[11.4,6.4,-0.5],"faces":{"north":{"texture":"#glas","uv":[4.6,9.6,11.4,11.8]}}}]}

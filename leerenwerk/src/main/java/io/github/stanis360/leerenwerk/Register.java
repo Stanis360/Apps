@@ -123,7 +123,6 @@ public final class Register {
         if (id.equals("leittablett")) {
             return new LeittablettItem(new Item.Properties().stacksTo(1));
         }
-        return new Item(new Item.Properties());
         Item ausruestung = Ausruestung.neu(id);
         return ausruestung != null ? ausruestung : new Item(new Item.Properties());
     }
