@@ -211,6 +211,8 @@
 	"quest.02B1D5D0B60E9ED1.quest_desc": [
 		"Vierte Stufe, bis zu 290.000 FE pro Tick. Ein großes Loch frisst einen guten Teil davon."
 		""
+		"&6Wird erst grün nach:&r „Strom im Überfluss“ (Kapitel 3: Die kleine Stadt)."
+		""
 		"&6So wird die Quest grün:&r Erledige im Kapitel deines Wegs die passende Quest."
 		"&bKlangkraftwerk:&r „Die Sinfonie“. Bau den Resonanzkern 4."
 		"&bSturmzucht:&r „Der Hurrikan“. Bau das Sturmherz 4."
@@ -254,8 +256,6 @@
 	"quest.038971045B40642B.title": "Gar nicht so schlimm"
 	"quest.039E190A02DE26E5.quest_desc": [
 		"Fünf Relikte, eines aus jeder Epoche ab der Eiszeit, dazu Zeitsplitter. Du wirst also noch einmal überall vorbeischauen."
-		""
-		"&6Wird erst grün nach:&r „Der Uhrwerksrahmen“ und „Mondsilber“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.039E190A02DE26E5.title": "Der Wendezünder"
 	"quest.039E93CDFCA26F8D.quest_desc": [
@@ -286,8 +286,6 @@
 	"quest.041B152C4A6A8FAD.title": "Spickzettel: Metalle"
 	"quest.04277F37989FD7DD.quest_desc": [
 		"Setz es in den Schlotkern, und der Berg darf doppelt so viele Schichten tragen."
-		""
-		"&6Wird erst grün nach:&r „Glutsplitter“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.04277F37989FD7DD.title": "Glutherz: Schlackenkegel"
 	"quest.04754ED655CC16F9.quest_desc": [
@@ -490,8 +488,6 @@
 	"quest.0A15FDE6455FDD2F.title": "Die nächste Presse"
 	"quest.0A43496F825C1D1D.quest_desc": [
 		"Der Pylon gibt dir Trankwirkungen, egal wie weit du weg bist. Welche, das sagt ihm der Filter."
-		""
-		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Funkeln im Dunkeln“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.0A43496F825C1D1D.title": "Eine Säule voller Wirkung"
 	"quest.0A4D661AD6F71643.quest_desc": [
@@ -588,7 +584,6 @@
 		"Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Mondsilber."
 		"Er braucht jetzt 21 Blöcke Platz nach oben."
 		""
-		"&6Wird erst grün nach:&r „Vor allem anderen“ und „Bis zur Krone“ (Kapitel 5: Der Weltenbaum)."
 		"&6Danach geht es weiter mit:&r „Die letzte Rohstoff-Stufe“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.0C5F1D8B5369DC8B.title": "Der Uhrwerksrahmen"
@@ -607,7 +602,7 @@
 		"Rohr an die Kiste, Rohr an die Maschine, fertig. Klick mit dem Schraubenschlüssel auf das Ende an der Kiste, dann zieht es Sachen heraus."
 		"Dieselben Rohre gibt es für Strom, Flüssigkeiten und Gase."
 		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Eisenzeit“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.0CB595F22C43D063.title": "Einfach ein Rohr"
 	"quest.0D079AD8C6FB3BB3.quest_desc": [
@@ -706,8 +701,6 @@
 	"quest.0F95BC9FF53488F5.quest_desc": [
 		"Ein Rechtsklick setzt ganze Reihen und Wände, die Blöcke kommen aus deinen Taschen. Das Gerät braucht Strom."
 		"Mit dem Flux-Regler lädt es sich in deiner Hand auf."
-		""
-		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Zehn Blöcke auf einmal"
 	"quest.0FAECFD160CFE201.quest_desc": [
@@ -734,7 +727,7 @@
 	"quest.100D39FD2FE57425.quest_desc": [
 		"Dein Rohstoff-Weg bringt Certusquarz ab der zweiten Stufe als ganze Blöcke. Ein Block ergibt vier Kristalle."
 		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Eine Stufe weiter“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.100D39FD2FE57425.title": "Kristalle für den Speicher"
 	"quest.101E0DB4F0633B97.quest_desc": [
@@ -752,7 +745,7 @@
 		"Oben Glas, in der Mitte ein Bett, unten ein Eisenblock zwischen zwei Flux-Kernen."
 		"Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin."
 		""
-		"&6Wird erst grün nach:&r „Ein Dorf passt noch in den Himmel“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Der Kern des Netzes“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "Stadt im Glas"
 	"quest.107C4A91D4B2F3CB.quest_desc": [
@@ -764,7 +757,7 @@
 		"LaserIO bewegt Gegenstände, Flüssigkeiten und Strom durch Laserstrahlen. Fast alles beginnt mit diesem Chip."
 		"Du brauchst Netherquarz und Gold dafür."
 		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Rotes Pulver“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.10A48A58952599A7.title": "Kleine graue Zellen"
 	"quest.11174F98FCF7841B.quest_desc": [
@@ -811,7 +804,7 @@
 		"Leg es mit Rechtsklick an Wand oder Boden, von einer Kiste zur anderen. Wo es ein Gerät berührt, legt es hinein."
 		"Klick mit dem &bRohrschlüssel&r auf das Ende an der ersten Kiste und stell &bHerausholen&r ein. Schon läuft es."
 		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Eisenzeit“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.120642037C8143FD.title": "Kaum zu sehen"
 	"quest.1209CB609769B397.quest_desc": [
@@ -955,7 +948,6 @@
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Noch einmal doppelte Ausbeute. Dahinter liegt die &bKristallzeit&r mit Platin, Iridium und Endstein."
 		""
-		"&6Wird erst grün nach:&r „Das Urmeer“, „Mehr davon“ (Kapitel 2: Strom und Vorrat) und „Die Erzstraße“ (Kapitel 2: Strom und Vorrat)."
 		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.164B59A8055B90C3.title": "Der Messingrahmen"
@@ -1157,7 +1149,6 @@
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"In dieser Tiefe hört man nichts mehr. Hier tragen sie Platin, Iridium und Endstein."
 		""
-		"&6Wird erst grün nach:&r „Harpunenturm“, „Mehr davon“ (Kapitel 2: Strom und Vorrat) und „Die Erzstraße“ (Kapitel 2: Strom und Vorrat)."
 		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Kette Stufe 3: Stille"
@@ -1303,12 +1294,12 @@
 	"quest.217874FB0A963F5B.quest_desc": [
 		"Lass den Planeten ganz auswachsen und stell Hitze und Druck auf mindestens 95. Sammle 1,5 Mio. FE im Anker."
 		"Dann kommt der Zünder in den mittleren Einzelplatz. Er wartet nicht auf dich."
-		""
-		"&6Wird erst grün nach:&r „Kernstufe 5“ und „Mondsilber“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.217874FB0A963F5B.title": "Der Zünder"
 	"quest.2187CA0D5AA91A8F.quest_desc": [
 		"Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei."
+		""
+		"&6Wird erst grün nach:&r „Die Kronenfrucht“ (Kapitel 5: Der Weltenbaum)."
 	]
 	"quest.2187CA0D5AA91A8F.title": "Teil 5: Kronenfrucht"
 	"quest.2192B9F51C639DC3.quest_desc": [
@@ -1341,8 +1332,6 @@
 	"quest.21F51D2A1FA2E591.title": "Härter als Eisen"
 	"quest.222B547B4B5E4D27.quest_desc": [
 		"Mit dem Schrumpfgerät passt du in einen Block hinein, in dem ein ganzer Raum steckt."
-		""
-		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Funkeln im Dunkeln“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.222B547B4B5E4D27.title": "Klein genug für die Tür"
 	"quest.22CDCC4FD0316139.quest_desc": [
@@ -1444,6 +1433,8 @@
 	"quest.2537EF65485CCC4D.title": "Keiner sieht dich"
 	"quest.257F1B990C017823.quest_desc": [
 		"Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier Herkulische Flux Lager. Dichte Energiezellen aus AE2 gehen genauso."
+		""
+		"&6Wird erst grün nach:&r „Die letzte Stufe“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.257F1B990C017823.title": "Teil 2: Ewiger Funke"
 	"quest.25B147A0CC3A0735.quest_desc": [
@@ -1460,7 +1451,6 @@
 		"&bKette Stufe 2&r reicht in den Kristallstrom. Dort warten Diamant, Osmium, Uran und Certusquarz."
 		"Die Fänge dort unten verlieren außerdem &bLeuchtschuppen&r."
 		""
-		"&6Wird erst grün nach:&r „Der tiefe Himmel“ und „Rotes Pulver“ (Kapitel 1: Allein im Nichts)."
 		"&6Danach geht es weiter mit:&r „Eine Stufe weiter“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.2608F12C37D84E51.title": "Eine längere Kette"
@@ -1474,6 +1464,8 @@
 	"quest.2631753045CAF8AF.title": "Lass den Himmel entscheiden"
 	"quest.268BAE55CD284083.quest_desc": [
 		"Dein Rohstoff-Weg arbeitet jetzt ohne dich. Stell eine Kiste daneben und schau zu, wie sie sich füllt."
+		""
+		"&6Wird erst grün nach:&r „Eine Stufe weiter“ (Kapitel 1: Allein im Nichts)."
 		""
 		"&6So wird die Quest grün:&r Erledige im Kapitel deines Wegs die passende Quest."
 		"&bLeviathan-Angeln:&r „Der Kran angelt allein“. Bau den Steuermann und die Ernteklaue für deinen Kran."
@@ -2192,6 +2184,8 @@
 	"quest.3A97F325EF1A5E47.quest_desc": [
 		"Vierte Stufe. Ab jetzt findest du auch antiken Schrott."
 		""
+		"&6Wird erst grün nach:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
+		""
 		"&6So wird die Quest grün:&r Erledige im Kapitel deines Wegs die passende Quest."
 		"&bLeviathan-Angeln:&r „Kette Stufe 4: Abgrund“. Bau die Kette Stufe 4."
 		"&bMini-Planet:&r „Kernstufe 4: Kristall“. Bau die Kernstufe 4."
@@ -2348,7 +2342,6 @@
 	"quest.40263FF7E6DDDB61.quest_desc": [
 		"Netherit und Diamantblöcke. Der Planet misst jetzt 15 Blöcke, darunter solltest du Platz gemacht haben."
 		""
-		"&6Wird erst grün nach:&r „Kernstufe 4: Kristall“ und „Bis zur Krone“ (Kapitel 5: Der Weltenbaum)."
 		"&6Danach geht es weiter mit:&r „Die letzte Rohstoff-Stufe“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.40263FF7E6DDDB61.title": "Kernstufe 5"
@@ -2467,7 +2460,6 @@
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"Der Planet wird noch einmal größer. Platin, Iridium und Endstein werden möglich."
 		""
-		"&6Wird erst grün nach:&r „Bohrlaser Mk2“, „Mehr davon“ (Kapitel 2: Strom und Vorrat) und „Die Erzstraße“ (Kapitel 2: Strom und Vorrat)."
 		"&6Danach geht es weiter mit:&r „Tiefer hinein“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.43A42D86BB23A88D.title": "Kernstufe 3: Glut"
@@ -2565,8 +2557,6 @@
 		"Rechtsklick öffnet das Gerät, dort stellst du die Größe ein: Minus macht kleiner, Plus macht größer."
 		"Schleichen und Rechtsklick verwandelt dich und auch wieder zurück. Jedes Mal kostet etwas Strom."
 		"Winzig passt du in jede Lücke, riesig siehst du über die ganze Insel."
-		""
-		"&6Wird erst grün nach:&r „Mehr als ein Fels“ und „Strom in der Tasche“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.46BFEC18BDD41F1F.title": "Zwei Blöcke sind zu groß"
 	"quest.46DCDD7257478279.quest_desc": [
@@ -2748,8 +2738,6 @@
 	"quest.4C73AB4C352101B9.title": "Höher als das Haus"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter."
-		""
-		"&6Wird erst grün nach:&r „Das Wölkchen“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.4C80CFBB435F029D.title": "Das Herz des Gewitters"
 	"quest.4CD230ADD8C39B5F.quest_desc": [
@@ -2823,7 +2811,6 @@
 	"quest.4DBDC7198DFDA847.quest_desc": [
 		"Netherit und Diamantblöcke halten auch einen Sternenwal. Er trägt einen Garten und das seltene Mondsilber."
 		""
-		"&6Wird erst grün nach:&r „Kette Stufe 4: Abgrund“ und „Bis zur Krone“ (Kapitel 5: Der Weltenbaum)."
 		"&6Danach geht es weiter mit:&r „Die letzte Rohstoff-Stufe“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.4DBDC7198DFDA847.title": "Kette Stufe 5: Sternengrund"
@@ -2897,8 +2884,6 @@
 	"quest.4FB8AA2469BF0917.title": "Endlich ein Haus"
 	"quest.4FC9ED8876B48277.quest_desc": [
 		"Sechs Kristalle, vier Töne je Takt und drei Takte. Jetzt lohnt es sich, ein richtiges Lied zu schreiben."
-		""
-		"&6Wird erst grün nach:&r „Sie wachsen“ und „Strom ohne Kabel“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.4FC9ED8876B48277.title": "Resonanzkern: Klingen"
 	"quest.5018E8D5C7B3D67D.quest_desc": [
@@ -2951,8 +2936,6 @@
 	"quest.51BC61D6C8BBCD95.title": "Mehr Spannung"
 	"quest.51BE4CC07D675EFD.quest_desc": [
 		"Ab Kernstufe 3 kannst du deinem Planeten Monde geben. Die Orbitstation kommt in die Nähe des Ankers, eine Kiste daneben."
-		""
-		"&6Wird erst grün nach:&r „Kernstufe 3: Glut“ und „Eine richtige Stadt“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.51BE4CC07D675EFD.title": "Ein Mond geht auf"
 	"quest.51C5C4D5F52CDAC7.quest_desc": [
@@ -2960,7 +2943,7 @@
 		"Sie passen zu jeder Rüstung, brauchen keinen Strom und bleiben auch nach dem Tod dran. Fallschaden bekommst du damit nicht mehr."
 		"In der Luft kannst du dreimal mit der Leertaste flattern. Hältst du sie, gleitest du."
 		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Das erste Metall“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.51C5C4D5F52CDAC7.title": "Flaum am Rücken"
 	"quest.51CFCBA8973E5249.quest_desc": [
@@ -2979,7 +2962,7 @@
 	"quest.52338AF8263FFA57.quest_desc": [
 		"Ein Router hat ein einziges Fach für Waren und neun für Module. Die Module arbeiten der Reihe nach und sagen ihm, was er tun soll."
 		""
-		"&6Wird erst grün nach:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Eisenzeit“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.52338AF8263FFA57.title": "Ein Block, viele Berufe"
 	"quest.526528010B4CFF87.quest_desc": [
@@ -3035,7 +3018,6 @@
 		"Ein Leviathan am Liegeplatz kann sich auf &bStufe 10&r häuten. Er beginnt wieder klein und bringt dafür für immer 25 % mehr Erz."
 		"Zurück bleiben ein Berg Erz und mindestens zwei &bUrschuppen&r. Bis zu achtmal geht das."
 		""
-		"&6Wird erst grün nach:&r „Kette Stufe 5: Sternengrund“ und „Mondsilber“ (Kapitel 6: Sterne zünden)."
 		"&6Danach geht es weiter mit:&r „Alles auf Anfang“ (Kapitel 6: Sterne zünden)."
 	]
 	"quest.5420AB07CF55A4B7.title": "Aus der Haut gefahren"
@@ -3181,7 +3163,7 @@
 	"quest.59C667BC82097119.quest_desc": [
 		"Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft."
 		""
-		"&6Wird erst grün nach:&r „Gold heizt besser“ (Kapitel 1: Allein im Nichts) und „Der erste Strom“."
+		"&6Wird erst grün nach:&r „Gold heizt besser“ (Kapitel 1: Allein im Nichts)."
 	]
 	"quest.59C667BC82097119.title": "Diamanten im Feuer"
 	"quest.5A082B4F923C8DE7.quest_desc": [
@@ -3203,6 +3185,8 @@
 	"quest.5A5841CE83D4B375.title": "Glut, Gold und Kristall"
 	"quest.5ABA5F4C35EB4A55.quest_desc": [
 		"Zwei Stück kommen in die Wiege. Mit dem Rest fütterst du deine Halteringe."
+		""
+		"&6Wird erst grün nach:&r „Dunkle Materie“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.5ABA5F4C35EB4A55.title": "Teil 4: Dunkle Materie"
 	"quest.5B0D875E52AF1B1D.quest_desc": [
@@ -3484,7 +3468,7 @@
 		"Setzlinge in die Ecken, Knochenblöcke oben und unten, Dunkle Materie an die Seiten und ein Moosblock in die Mitte."
 		"Such ihm einen Platz mit viel Luft darüber. Der Baum wird sehr groß."
 		""
-		"&6Wird erst grün nach:&r „Etwas will wachsen“ (Kapitel 4: Das Schwarze Loch)."
+		"&6Wird erst grün nach:&r „Dunkle Materie“ (Kapitel 4: Das Schwarze Loch)."
 	]
 	"quest.62F544F1C308989D.title": "Das Wurzelherz"
 	"quest.6316FA338776050B.quest_desc": [
@@ -3524,7 +3508,7 @@
 	"quest.64F40386173221DF.quest_desc": [
 		"Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde."
 		""
-		"&6Wird erst grün nach:&r „Drei Schädel“ und „Sechs Öfen in einem“ (Kapitel 2: Strom und Vorrat)."
+		"&6Wird erst grün nach:&r „Schatten stoßen zusammen“ und „Sechs Öfen in einem“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.64F40386173221DF.title": "Eine Sekunde"
 	"quest.6506DFD8EEC4029B.quest_desc": [
@@ -3939,7 +3923,7 @@
 		"Obsidian außen, oben eine Enderperle, in der Mitte ein Winzgetriebe zwischen zwei Stück dreifach komprimiertem Bruchstein (Cobblestone 3x)."
 		"Komprimieren heißt: neunmal dasselbe in die Werkbank, und das dreimal hintereinander. Materiekugeln aus AE2 gehen auch. Stell den Sockel frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen."
 		""
-		"&6Wird erst grün nach:&r „Etwas zieht dich an“ (Kapitel 3: Die kleine Stadt)."
+		"&6Wird erst grün nach:&r „Winzgetriebe“ (Kapitel 3: Die kleine Stadt)."
 	]
 	"quest.71AF6702D2A4332D.title": "Der Loch-Sockel"
 	"quest.71F6BD73F80CDB0B.quest_desc": [
@@ -4066,7 +4050,7 @@
 	"quest.7653E210D0CF73F5.quest_desc": [
 		"Mehr geht nicht. Fast nicht. Im Kapitel deines Wegs steht, was danach noch kommt."
 		""
-		"&6Wird erst grün nach:&r „Bis zur Krone“ (Kapitel 5: Der Weltenbaum)."
+		"&6Wird erst grün nach:&r „Was die Tiefe hergibt“ (Kapitel 3: Die kleine Stadt)."
 		""
 		"&6So wird die Quest grün:&r Erledige im Kapitel deines Wegs die passende Quest."
 		"&bLeviathan-Angeln:&r „Kette Stufe 5: Sternengrund“. Bau die Kette Stufe 5."
@@ -4316,9 +4300,7 @@
 	"quest.7E2A9054939B07B1.quest_desc": [
 		"Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben."
 		"Den Strom holt er sich aus dem Anker. Dafür genügt Kohle im Brennstoffplatz."
-		"Benutzen kannst du ihn sofort, auch wenn die Quest noch nicht grün wird."
 		""
-		"&6Wird erst grün nach:&r „Etwas mehr Druck“ und „Der erste Strom“ (Kapitel 2: Strom und Vorrat)."
 		"&6Danach geht es weiter mit:&r „Nie wieder von Hand“ (Kapitel 2: Strom und Vorrat)."
 	]
 	"quest.7E2A9054939B07B1.title": "Bohrlaser"

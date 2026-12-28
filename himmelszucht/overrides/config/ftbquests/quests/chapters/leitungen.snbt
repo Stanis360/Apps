@@ -53,7 +53,7 @@
 				}
 			]
 			dependencies: [
-				"268BAE55CD284083"
+				"6703FE821B8AA94D"
 			]
 			icon: {
 				id: "schleichrohre:pipe"
@@ -322,7 +322,7 @@
 				}
 			]
 			dependencies: [
-				"268BAE55CD284083"
+				"2E9EB975354D1C79"
 			]
 			optional: true
 		}
@@ -451,7 +451,7 @@
 				}
 			]
 			dependencies: [
-				"268BAE55CD284083"
+				"6703FE821B8AA94D"
 			]
 			optional: true
 		}
@@ -572,7 +572,7 @@
 				}
 			]
 			dependencies: [
-				"268BAE55CD284083"
+				"6703FE821B8AA94D"
 			]
 			optional: true
 		}

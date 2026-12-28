@@ -7,7 +7,7 @@ def kapitel(Kapitel):
     q("loch", "Der Loch-Sockel", 2, 0, ["schwarzesloch:hole"], """
         Obsidian außen, oben eine Enderperle, in der Mitte ein Winzgetriebe zwischen zwei Stück dreifach komprimiertem Bruchstein (Cobblestone 3x).
         Komprimieren heißt: neunmal dasselbe in die Werkbank, und das dreimal hintereinander. Materiekugeln aus AE2 gehen auch. Stell den Sockel frei auf. Hingeworfene Blöcke saugt er ein, deine Ausrüstung lässt er liegen.
-        """, "ende3", [("minecraft:cobblestone", 64), 100], "ziel", bild="loch")
+        """, "getriebe", [("minecraft:cobblestone", 64), 100], "ziel", bild="loch")
     q("mikroloch", "Es hat Hunger", 4, 0, [("haken", "Über dem Sockel schwebt ein Mikroloch")], """
         Klick mit einem Stapel Bruchstein auf den Sockel. Ab 64 Stück geht das Licht aus und das Loch an.
         """, "loch", [("minecraft:glass", 16), 30], "haupt", "minecraft:cobblestone")
@@ -100,7 +100,7 @@ def kapitel(Kapitel):
     # --- Die Stromquelle wird fertig --------------------------------------
     k.meilenstein("strom4", "Eine Viertelmillion", 24, -4, """
         Vierte Stufe, bis zu 290.000 FE pro Tick. Ein großes Loch frisst einen guten Teil davon.
-        """, "loch", [("minecraft:diamond_block", 1), 200], "minecraft:diamond_block")
+        """, "strom3", [("minecraft:diamond_block", 1), 200], "minecraft:diamond_block")
     k.meilenstein("strom5", "Die letzte Stufe", 24, -2, """
         Dein erster Netherstern steckt in der letzten Stufe deiner Stromquelle. Voll ausgebaut bringt sie 20 Millionen FE pro Tick.
         """, ["netherstern", "strom4"], [("minecraft:netherite_ingot", 2), 300], "minecraft:nether_star")
@@ -113,7 +113,7 @@ def kapitel(Kapitel):
 
     q("obsidianofen", "Eine Sekunde", 20, 4, ["ironfurnaces:obsidian_furnace"], """
         Lohenruten und Obsidian um einen Smaragdofen. Danach dauert jedes Stück nur noch eine Sekunde.
-        """, ["witherskelett", "ofenfabrik"], [("minecraft:obsidian", 16), 100])
+        """, ["kollision", "ofenfabrik"], [("minecraft:obsidian", 16), 100])
     q("netheritofen", "Blinzeln verboten", 22, 4, ["ironfurnaces:netherite_furnace"], """
         Vier Stück pro Sekunde, und mit dem Fabrik-Einsatz auf sechs Plätzen zugleich.
         """, "obsidianofen", [("minecraft:netherite_scrap", 4), 200])

@@ -53,7 +53,7 @@ def kapitel(q):
         """, "erstes_lied", [("minecraft:glass", 16), 30], "haupt")
     q("resonanzkern2", "Resonanzkern: Klingen", 8, 0, ["klangkraftwerk:heart_tier_2"], """
         Sechs Kristalle, vier Töne je Takt und drei Takte. Jetzt lohnt es sich, ein richtiges Lied zu schreiben.
-        """, ["klangsplitter", "fluxnetz"], [("minecraft:copper_block", 2), 60], "haupt")
+        """, "klangsplitter", [("minecraft:copper_block", 2), 60], "haupt")
     q("quarzkristall", "Hellere Stimmen", 10, 0, [("klangkraftwerk:crystal_2", 3)], """
         Klick mit dem Quarzkristall auf einen alten, und er nimmt dessen Platz ein. Nichts muss abgebaut werden.
         """, "resonanzkern2", [("minecraft:quartz", 16), 50], "haupt")

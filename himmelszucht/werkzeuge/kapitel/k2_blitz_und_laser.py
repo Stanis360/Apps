@@ -13,10 +13,10 @@ def kapitel(Kapitel):
         """, "strom", [("minecraft:redstone", 16), 30], "minecraft:lightning_rod")
     k.meilenstein("auto", "Nie wieder von Hand", 6, 0, """
         Dein Rohstoff-Weg arbeitet jetzt ohne dich. Stell eine Kiste daneben und schau zu, wie sie sich füllt.
-        """, "strom1", [("minecraft:raw_gold", 16), 50], "minecraft:hopper")
+        """, "roh2", [("minecraft:raw_gold", 16), 50], "minecraft:hopper")
     k.meilenstein("strom2", "Mehr davon", 16, -1, """
         Die zweite Stufe liefert rund 1.500 FE pro Tick. Genug für eine ganze Reihe Maschinen.
-        """, "fluxnetz", [("minecraft:gold_ingot", 8), 100], "minecraft:copper_block")
+        """, "strom1", [("minecraft:gold_ingot", 8), 100], "minecraft:copper_block")
 
     # --- Stromnetz --------------------------------------------------------
     q("obsidian", "Kaltes Feuer", 6, -2, [("minecraft:obsidian", 8)], """
@@ -74,11 +74,11 @@ def kapitel(Kapitel):
       symbol="minecraft:iron_ingot")
     k.meilenstein("roh3", "Tiefer hinein", 18, 0, """
         Dritte Stufe. Platin, Iridium und Endstein kommen dazu.
-        """, ["strom2", "erzstrasse"], [("minecraft:gold_block", 2), 150], "minecraft:end_stone")
+        """, "auto", [("minecraft:gold_block", 2), 150], "minecraft:end_stone")
     q("ende2", "Ein Dorf passt noch in den Himmel", 20, 0, [("haken", "Bereit für Nachbarn")], """
         Strom und Erz hast du im Griff. Was fehlt, sind Leute, die etwas damit anfangen können.
         In Kapitel 3 zieht eine kleine Stadt ein.
-        """, "roh3", [("minecraft:emerald", 16), ("minecraft:experience_bottle", 32), 300], "ziel", "minecraft:bell")
+        """, ["roh3", "strom2", "erzstrasse"], [("minecraft:emerald", 16), ("minecraft:experience_bottle", 32), 300], "ziel", "minecraft:bell")
 
     # --- Herausforderungen ------------------------------------------------
     q("millionen", "Viel Erz, wenig Arbeit", 16, 2.5, [("minecraft:diamond", 64), ("minecraft:gold_ingot", 256)], """
@@ -93,7 +93,7 @@ def kapitel(Kapitel):
     # --- Bessere Öfen -----------------------------------------------------
     q("diamantofen", "Diamanten im Feuer", 8, 6, ["ironfurnaces:diamond_furnace"], """
         Vier Sekunden pro Stück statt zehn. Im Menü stellst du ein, an welcher Seite er selbst einzieht und auswirft.
-        """, ["goldofen", "strom1"], [("minecraft:diamond", 2), 50], ohne_linie=True)
+        """, "goldofen", [("minecraft:diamond", 2), 50], ohne_linie=True)
     q("ofeneinsatz", "Eingebaut", 10, 6, ["ironfurnaces:augment_speed", "ironfurnaces:augment_fuel"], """
         Ein Einsatz macht den Ofen doppelt so schnell oder sparsam. Zwei weitere machen aus ihm einen Schmelzofen oder Räucherofen.
         """, "diamantofen", [("minecraft:charcoal", 32), 40])

@@ -65,8 +65,7 @@ def kapitel(q):
     q("laser", "Bohrlaser", 10, 0, ["miniplanet:laser_mk1"], """
         Nie wieder klettern. Stell den Laser im Umkreis von 16 Blöcken um den Anker auf und eine Kiste direkt daneben.
         Den Strom holt er sich aus dem Anker. Dafür genügt Kohle im Brennstoffplatz.
-        Benutzen kannst du ihn sofort, auch wenn die Quest noch nicht grün wird.
-        """, ["kern2", "strom1"], [("minecraft:glass", 8), ("minecraft:redstone", 16), 50], "ziel")
+        """, "kern2", [("minecraft:glass", 8), ("minecraft:redstone", 16), 50], "ziel")
     q("vier_laser", "Viermal so viel Licht", 10, 2, [("miniplanet:laser_mk1", 4)], """
         Mehrere Laser teilen sich den Planeten auf. Achte darauf, dass das Futter hinterherkommt.
         """, "laser", [("minecraft:raw_iron", 32), 40])
@@ -81,10 +80,10 @@ def kapitel(q):
         """, "laser2", [("allthecompressed:cobblestone_2x", 4), 40])
     q("kern3", "Kernstufe 3: Glut", 14, 0, ["miniplanet:core_tier_3"], """
         Der Planet wird noch einmal größer. Platin, Iridium und Endstein werden möglich.
-        """, ["laser2", "strom2", "erzstrasse"], [("minecraft:gold_block", 2), 150], "ziel")
+        """, "laser2", [("minecraft:gold_block", 2), 150], "ziel")
     q("monde", "Ein Mond geht auf", 16, 0, ["miniplanet:orbit_station"], """
         Ab Kernstufe 3 kannst du deinem Planeten Monde geben. Die Orbitstation kommt in die Nähe des Ankers, eine Kiste daneben.
-        """, ["kern3", "stadt3"], [("minecraft:amethyst_block", 2), 80], "haupt")
+        """, "kern3", [("minecraft:amethyst_block", 2), 80], "haupt")
     q("moosmond", "Der Moosmond", 15, 2, ["miniplanet:moon_moss"], """
         Bringt Samen, Setzlinge, Ton und Schleim und füttert nebenbei den Planeten.
         """, "monde", [("minecraft:slime_ball", 16), 60])
@@ -98,12 +97,12 @@ def kapitel(q):
         Die Schalensteuerung kommt direkt neben den Anker. Heiße Planeten geben viel mehr Strom als kalte.
         Offen lässt sie die Laser durch, geschlossen bringt sie mehr. Ab 75 Grad überhitzt sie.
         """, "monde", [("miniplanet:shell_cooler", 1), 80])
-    q("laser3", "Bohrlaser Mk3", 18, 0, ["miniplanet:laser_mk3"], """
+    q("laser3", "Bohrlaser Mk3", 20, 3.5, ["miniplanet:laser_mk3"], """
         Diamant, Amethyst, Glowstone und eine Winzlinse aus deiner Stadt.
         """, ["monde", "linse"], [("minecraft:glowstone", 8), 60], "haupt")
     q("kern4", "Kernstufe 4: Kristall", 20, 0, ["miniplanet:core_tier_4"], """
         Noch mehr Fläche, noch seltenere Erze. Ab jetzt findest du auch antiken Schrott.
-        """, "laser3", [("minecraft:diamond_block", 1), 200], "ziel")
+        """, "monde", [("minecraft:diamond_block", 1), 200], "ziel")
     q("ring", "Ein Ring aus Stein", 20, 2, [("miniplanet:ring_segment", 8)], """
         Bis zu 16 Segmente passen in die Orbitstation und liefern zufällige Erze.
         """, "kern4", [("miniplanet:ring_segment", 4), 100])
@@ -112,14 +111,14 @@ def kapitel(q):
         """, ["kern4", "sternfrucht"], [("weltenbaum:fruit_star", 1), 120], symbol="miniplanet:anchor")
     q("kern5", "Kernstufe 5", 22, 0, ["miniplanet:core_tier_5"], """
         Netherit und Diamantblöcke. Der Planet misst jetzt 15 Blöcke, darunter solltest du Platz gemacht haben.
-        """, ["kern4", "ende5"], [("minecraft:diamond_block", 2), 300], "ziel")
-    q("bohrlaser4", "Bohrlaser Mk4", 24, 2, ["miniplanet:laser_mk4"], """
+        """, "kern4", [("minecraft:diamond_block", 2), 300], "ziel")
+    q("bohrlaser4", "Bohrlaser Mk4", 24, 3.5, ["miniplanet:laser_mk4"], """
         Der letzte Laser. Mit Netherit, Smaragden und Diamanten schält er den Planeten schneller, als du zusehen kannst.
-        """, "kern5", [("miniplanet:fortune_lens", 3), 200], "haupt")
+        """, ["kern5", "laser3"], [("miniplanet:fortune_lens", 3), 200], "haupt")
     q("novazuender", "Der Zünder", 24, 0, ["miniplanet:nova_igniter"], """
         Lass den Planeten ganz auswachsen und stell Hitze und Druck auf mindestens 95. Sammle 1,5 Mio. FE im Anker.
         Dann kommt der Zünder in den mittleren Einzelplatz. Er wartet nicht auf dich.
-        """, ["kern5", "allthemodium"], [("minecraft:totem_of_undying", 1), 150], "haupt")
+        """, "kern5", [("minecraft:totem_of_undying", 1), 150], "haupt")
     q("supernova", "Supernova", 26, 0, [("miniplanet:star_remnant", 4)], """
         Dein Planet ist weg. Im Anker liegt die Beute aus 20.000 Erzen, dazu vier Sternenreste.
         Der Kern hat überlebt und wächst ab jetzt für immer 25 % schneller.

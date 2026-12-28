@@ -50,7 +50,7 @@ def kapitel(q):
         """, "woelkchen", [("minecraft:water_bucket", 1), 10], "info", "minecraft:water_bucket")
     q("herz2", "Das Herz des Gewitters", 6, 0, ["sturmzucht:heart_tier_2"], """
         Setz das Sturmherz in den Kessel. Die Wolke wird dunkler, breiter und lauter.
-        """, ["woelkchen", "fluxnetz"], [("minecraft:copper_block", 2), 60], "haupt")
+        """, "woelkchen", [("minecraft:copper_block", 2), 60], "haupt")
     q("mast2", "Stärkere Masten", 8, 0, [("sturmzucht:mast_mk2", 2)], """
         Mast Mk2 hält 500.000 FE pro Blitz aus. Zwei davon und dein Gewitter verpufft nicht mehr.
         """, "herz2", [("minecraft:gold_ingot", 8), 50], "haupt")

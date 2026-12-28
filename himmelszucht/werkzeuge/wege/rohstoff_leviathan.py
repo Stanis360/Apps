@@ -72,7 +72,7 @@ def kapitel(q):
     q("kette2", "Eine längere Kette", 8, 0, ["leviathan:chain_tier_2"], """
         &bKette Stufe 2&r reicht in den Kristallstrom. Dort warten Diamant, Osmium, Uran und Certusquarz.
         Die Fänge dort unten verlieren außerdem &bLeuchtschuppen&r.
-        """, ["zweite_zone", "redstone"], [("minecraft:coal_block", 2), 60], "ziel")
+        """, "zweite_zone", [("minecraft:coal_block", 2), 60], "ziel")
     q("widerhaken", "Widerhaken", 8, -2, ["leviathan:hooks"], """
         25 % mehr Erz pro Fang, und acht davon passen in den Kran.
         """, "kette2", [("minecraft:iron_ingot", 8), 30])
@@ -98,14 +98,14 @@ def kapitel(q):
         """, "nest", [("minecraft:hay_block", 16), 80], "haupt", "minecraft:egg")
     q("kette3", "Kette Stufe 3: Stille", 14, 0, ["leviathan:chain_tier_3"], """
         In dieser Tiefe hört man nichts mehr. Hier tragen sie Platin, Iridium und Endstein.
-        """, ["turm1", "strom2", "erzstrasse"], [("minecraft:gold_block", 2), 150], "ziel")
+        """, "turm1", [("minecraft:gold_block", 2), 150], "ziel")
     q("turm2", "Größere Harpunen", 14, -2, [("leviathan:harpoon_tower_mk2", 2)], """
         Viermal so viel Erz pro Schuss. Die alten Türme stecken im Rezept.
         """, "turm1", [("minecraft:raw_gold", 16), 60], "haupt")
-    q("glueck", "Glück am Haken", 16, -2, ["leviathan:charm"], """
+    q("glueck", "Glück am Haken", 16, -3.5, ["leviathan:charm"], """
         Der Glücksbringer wirkt auf Klaue und Harpunentürme wie Glück I. Drei davon passen hinein.
         """, "kette3", [("minecraft:lapis_block", 2), 60])
-    q("turm3", "Harpunen mit Zielglas", 16, 0, [("leviathan:harpoon_tower_mk3", 1)], """
+    q("turm3", "Harpunen mit Zielglas", 17, -2, [("leviathan:harpoon_tower_mk3", 1)], """
         Leuchtschuppen, Diamanten, Obsidian und eine &bWinzlinse&r aus deiner Stadt. Damit trifft der Turm auch im Dunkeln.
         """, ["kette3", "turm2", "linse"], [("minecraft:obsidian", 8), 80], "haupt")
     q("herde", "Eine kleine Herde", 16, 2, [("leviathan:dock", 3)], """
@@ -117,17 +117,17 @@ def kapitel(q):
     q("kette4", "Kette Stufe 4: Abgrund", 18, 0, ["leviathan:chain_tier_4"], """
         Trümmerwal, Sculkdrache und Abgrundglocke. Ab hier findest du auch antiken Schrott.
         Mach vor dem Hochziehen Platz. Der Sculkdrache ist länger als deine erste Insel.
-        """, "turm3", [("minecraft:diamond_block", 1), 200], "ziel")
+        """, "kette3", [("minecraft:diamond_block", 1), 200], "ziel")
     q("kette5", "Kette Stufe 5: Sternengrund", 20, 0, ["leviathan:chain_tier_5"], """
         Netherit und Diamantblöcke halten auch einen Sternenwal. Er trägt einen Garten und das seltene Mondsilber.
-        """, ["kette4", "ende5"], [("minecraft:diamond_block", 2), 300], "ziel")
+        """, "kette4", [("minecraft:diamond_block", 2), 300], "ziel")
     q("turm4", "Harpunenturm Mk4", 20, -2, ["leviathan:harpoon_tower_mk4"], """
         Der letzte Turm holt dreimal so viel wie sein Vorgänger und schießt schneller. Er braucht dafür ordentlich Strom.
-        """, "kette5", [("leviathan:charm", 1), 200], "haupt")
+        """, ["kette5", "turm3"], [("leviathan:charm", 1), 200], "haupt")
     q("haeutung", "Aus der Haut gefahren", 22, 0, [("leviathan:elder_scale", 2)], """
         Ein Leviathan am Liegeplatz kann sich auf &bStufe 10&r häuten. Er beginnt wieder klein und bringt dafür für immer 25 % mehr Erz.
         Zurück bleiben ein Berg Erz und mindestens zwei &bUrschuppen&r. Bis zu achtmal geht das.
-        """, ["kette5", "allthemodium"], [("minecraft:firework_rocket", 32), 1000], "ziel")
+        """, "kette5", [("minecraft:firework_rocket", 32), 1000], "ziel")
     q("kette6", "Die Urtiefe", 24, 0, ["leviathan:chain_tier_6"], """
         Zwei Urschuppen machen die letzte Kette. Unten warten Weltenschildkröte, Urdrache und Urnautilus.
         Nur sie tragen ganze Blöcke aus Blitzgold und Leerenstahl.

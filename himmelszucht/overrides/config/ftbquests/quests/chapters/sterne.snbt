@@ -42,7 +42,7 @@
 				}
 			]
 			dependencies: [
-				"1CF3BD28C312E333"
+				"3A97F325EF1A5E47"
 			]
 			icon: {
 				id: "minecraft:netherite_block"
@@ -79,7 +79,7 @@
 				}
 			]
 			dependencies: [
-				"0DF45A37E7DA48B1"
+				"7653E210D0CF73F5"
 			]
 			icon: {
 				id: "minecraft:nether_star"
@@ -216,7 +216,7 @@
 				}
 			]
 			dependencies: [
-				"3220DD71D9BEDBE3"
+				"2EA929CCBD2E5B81"
 			]
 			hide_dependency_lines: true
 		}
@@ -344,7 +344,7 @@
 				}
 			]
 			dependencies: [
-				"3220DD71D9BEDBE3"
+				"69C309A425B92F5F"
 			]
 			hide_dependency_lines: true
 		}
@@ -372,7 +372,7 @@
 				}
 			]
 			dependencies: [
-				"3220DD71D9BEDBE3"
+				"7BCDBACDE6A006A1"
 			]
 			hide_dependency_lines: true
 		}

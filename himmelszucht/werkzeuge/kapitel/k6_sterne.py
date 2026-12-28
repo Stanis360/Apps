@@ -6,11 +6,11 @@ def kapitel(Kapitel):
     # --- Der letzte Ausbau ------------------------------------------------
     k.meilenstein("roh5", "Die letzte Rohstoff-Stufe", 0, 0, """
         Mehr geht nicht. Fast nicht. Im Kapitel deines Wegs steht, was danach noch kommt.
-        """, "ende5", [("minecraft:diamond_block", 2), 300], "minecraft:netherite_block")
+        """, "roh4", [("minecraft:diamond_block", 2), 300], "minecraft:netherite_block")
     k.meilenstein("stern", "Alles auf Anfang", 6, 0, """
         Du hast deinen Rohstoff-Weg einmal bis zum Äußersten getrieben und etwas Einzigartiges dafür bekommen.
         Ab jetzt findest du dort auch Blitzgold und Leerenstahl, selten, aber gleich als ganzen Block.
-        """, "allthemodium", [("minecraft:firework_rocket", 32), 1000], "minecraft:nether_star")
+        """, "roh5", [("minecraft:firework_rocket", 32), 1000], "minecraft:nether_star")
     q("allthemodium", "Mondsilber", 2, 0, [("sternengiesserei:moon_silver_ingot", 4)], """
         Die letzte Stufe deines Rohstoff-Wegs bringt es hervor, selten, aber gleich als ganzen Block.
         Oder du gießt es selbst: Novametall wird nachts unter freiem Himmel zu Mondsilber. Wie das geht, steht im Kapitel „Metall unter Sternen“.
@@ -26,7 +26,7 @@ def kapitel(Kapitel):
         """, "stern", [100], "haupt", "minecraft:nether_star", ohne_linie=True)
     q("teil_funke", "Teil 2: Ewiger Funke", 16, -4, ["himmelszucht:ewiger_funke"], """
         Noch einmal die letzte Stufe deiner Stromquelle, vier Blitzableiter und vier Herkulische Flux Lager. Dichte Energiezellen aus AE2 gehen genauso.
-        """, "stern", [200], "haupt", ohne_linie=True)
+        """, "strom5", [200], "haupt", ohne_linie=True)
     q("metropole", "Metropole", 11, 3, [("haken", "Meine Stadt ist eine Metropole")], """
         Die letzte Ausbaustufe der Stadt im Glas. Stell sie dorthin, wo du nachts am liebsten sitzt.
         """, "grossstadt", [("minecraft:cake", 8), 500], "haupt", "stadtimglas:city")
@@ -38,10 +38,10 @@ def kapitel(Kapitel):
         """, "herzen", [500], "haupt")
     q("teil_dunkel", "Teil 4: Dunkle Materie", 16, 2, [("schwarzesloch:dark_matter", 16)], """
         Zwei Stück kommen in die Wiege. Mit dem Rest fütterst du deine Halteringe.
-        """, "stern", [200], "haupt", ohne_linie=True)
+        """, "dunkle_materie", [200], "haupt", ohne_linie=True)
     q("teil_krone", "Teil 5: Kronenfrucht", 18, 0.5, ["weltenbaum:crown_fruit_sky"], """
         Jede Kronenfrucht passt in die Wiege. Die Himmelsfrucht lässt dich fliegen, also reif dir am besten gleich zwei.
-        """, "stern", [200], "haupt", ohne_linie=True)
+        """, "kronenfrucht", [200], "haupt", ohne_linie=True)
     q("teil_legierung", "Teil 6: Sternenlegierung", 18, -2.5, [("himmelszucht:sternenlegierung", 2)], """
         Mondsilber, Blitzgold, Leerenstahl, Netheritblöcke, ein Sternenprisma aus deinem Webstuhl und in der Mitte ein Block Novametall oder Quantenlegierung.
         Novametall gießt du im Kapitel „Metall unter Sternen“, Quantenlegierung kommt aus Advanced AE im Kapitel „AE2: Das digitale Lager“. Eins von beiden reicht.

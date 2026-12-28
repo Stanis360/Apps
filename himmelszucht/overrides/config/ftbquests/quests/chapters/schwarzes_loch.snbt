@@ -44,7 +44,7 @@
 				}
 			]
 			dependencies: [
-				"4BA806095CBE5031"
+				"75792E093BFD466F"
 			]
 		}
 		{
@@ -1057,7 +1057,7 @@
 				}
 			]
 			dependencies: [
-				"71AF6702D2A4332D"
+				"6EC2EF18718BC481"
 			]
 			icon: {
 				id: "minecraft:diamond_block"
@@ -1190,7 +1190,7 @@
 				}
 			]
 			dependencies: [
-				"6316FA338776050B"
+				"6C40300B46701FA3"
 				"60E62D134084D717"
 			]
 			optional: true

@@ -58,7 +58,7 @@ def kapitel(q):
         """, "ausbruch", [("minecraft:basalt", 8), 20], "haupt", "minecraft:basalt")
     q("glutherz2", "Glutherz: Schlackenkegel", 8, 0, ["vulkanzucht:heart_tier_2"], """
         Setz es in den Schlotkern, und der Berg darf doppelt so viele Schichten tragen.
-        """, ["glutsplitter", "fluxnetz"], [("minecraft:copper_block", 2), 60], "haupt")
+        """, "glutsplitter", [("minecraft:copper_block", 2), 60], "haupt")
     q("hitzekern", "Mehr Hitze", 8, 2, ["vulkanzucht:heat_upgrade"], """
         25 % mehr Druck und damit Strom. Acht passen in den Schlotkern.
         """, "glutherz2", [("minecraft:gold_ingot", 4), 30])

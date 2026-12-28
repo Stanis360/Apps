@@ -10,7 +10,7 @@ def kapitel(Kapitel):
         Bau die &bWachsenden Flügel&r aus sechs Federn, einem Faden und einem Kupferbarren und setz sie mit einem Rechtsklick auf den Rücken.
         Sie passen zu jeder Rüstung, brauchen keinen Strom und bleiben auch nach dem Tod dran. Fallschaden bekommst du damit nicht mehr.
         In der Luft kannst du dreimal mit der Leertaste flattern. Hältst du sie, gleitest du.
-        """, "auto", [("minecraft:feather", 16), 30], "haupt", "himmelsfluegel:wings")
+        """, "kupfer", [("minecraft:feather", 16), 30], "haupt", "himmelsfluegel:wings")
     q("fl_kueken", "Raus aus dem Nest", 2, 0, [("fort", "himmelsfluegel:stage_2")], """
         Flieg &e500 Meter&r, dann wollen die Flügel wachsen. Tipp &bN&r für ihr Menü und klick auf &bWachsen&r. Es kostet 16 Eisenbarren.
         Ab jetzt fliegst du frei wie im Kreativmodus: zweimal schnell die Leertaste. Eine Grenze gibt es nicht.

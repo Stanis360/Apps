@@ -12,7 +12,7 @@ def kapitel(Kapitel):
     # --- Der Anfang -------------------------------------------------------
     q("certus", "Kristalle für den Speicher", 0, 0, [("ae2:certus_quartz_crystal", 32)], """
         Dein Rohstoff-Weg bringt Certusquarz ab der zweiten Stufe als ganze Blöcke. Ein Block ergibt vier Kristalle.
-        """, "auto", [("ae2:certus_quartz_crystal", 16), 30], "haupt", heimat="kleine_stadt")
+        """, "roh2", [("ae2:certus_quartz_crystal", 16), 30], "haupt", heimat="kleine_stadt")
     q("himmelsstein", "Stein aus dem Himmel", 0, -2, [("ae2:sky_stone_block", 16)], """
         Normalerweise steckt er in Meteoriten. Bei dir liefert ihn dein Rohstoff-Weg.
         """, "certus", [("ae2:sky_stone_block", 8), 30], heimat="kleine_stadt")

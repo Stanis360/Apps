@@ -94,14 +94,14 @@ def kapitel(q):
         """, "rahmen_stein", [("zeitriss:time_shard", 8), 50], "haupt")
     q("rahmen_messing", "Der Messingrahmen", 16, 0, ["zeitriss:frame_tier_3"], """
         Noch einmal doppelte Ausbeute. Dahinter liegt die &bKristallzeit&r mit Platin, Iridium und Endstein.
-        """, ["relikt4", "strom2", "erzstrasse"], [("minecraft:gold_block", 2), 150], "ziel")
+        """, "relikt4", [("minecraft:gold_block", 2), 150], "ziel")
     q("knotenfaenger", "Knotenfänger", 16, 2, ["zeitriss:catcher_upgrade"], """
         Jeder löst ein Drittel der Zeitknoten für dich, drei lösen alle. Im Rezept steckt ein Relikt der Grünzeit.
         """, "rahmen_messing", [("zeitriss:time_shard", 8), 50])
     q("zeitglueck", "Glück gehabt", 16, 3.5, ["zeitriss:fortune_upgrade"], """
         Erze fallen wie mit einer Stufe Glück mehr. Fünf passen hinein.
         """, "knotenfaenger", [("minecraft:lapis_block", 2), 60])
-    q("zeitpfeiler3", "Pfeiler mit Durchblick", 18, 0, ["zeitriss:stabilizer_mk3"], """
+    q("zeitpfeiler3", "Pfeiler mit Durchblick", 18, 2, ["zeitriss:stabilizer_mk3"], """
         Diamanten, Obsidian, Zeitsplitter und eine &bWinzlinse&r aus deiner Stadt. Vier davon, und auch die Kristallzeit gibt Ruhe.
         """, ["rahmen_messing", "zeitpfeiler2", "linse"], [("minecraft:obsidian", 8), 80], "haupt")
     q("relikt5", "Die Kristallzeit", 18, -2, [("zeitriss:relic_crystal", 2)], """
@@ -109,7 +109,7 @@ def kapitel(q):
         """, "rahmen_messing", [("minecraft:amethyst_block", 4), 80], "haupt")
     q("rahmen_kristall", "Der Kristallrahmen", 20, 0, ["zeitriss:frame_tier_4"], """
         Er öffnet den &bAnbeginn&r. Ab jetzt findest du auch antiken Schrott.
-        """, ["zeitpfeiler3", "relikt5"], [("minecraft:diamond_block", 1), 200], "ziel")
+        """, "relikt5", [("minecraft:diamond_block", 1), 200], "ziel")
     q("schleife", "Immer wieder derselbe Tag", 20, 2, [("fort", "zeitriss:loop")], """
         Eine &bZeitschleife&r nimmt deine nächste Ernte auf und wiederholt sie für immer, mit einem Viertel der Geschwindigkeit.
         Gleiche Schleifen legst du in der Werkbank übereinander, bis zu 16 Lagen.
@@ -120,10 +120,10 @@ def kapitel(q):
     q("rahmen_uhrwerk", "Der Uhrwerksrahmen", 22, 0, ["zeitriss:frame_tier_5"], """
         Netherit, Gold und zwei Relikte vom Anbeginn. Der größte Riss, sechs Zeitschleifen und das seltene Mondsilber.
         Er braucht jetzt 21 Blöcke Platz nach oben.
-        """, ["relikt6", "ende5"], [("minecraft:diamond_block", 2), 300], "ziel")
+        """, "relikt6", [("minecraft:diamond_block", 2), 300], "ziel")
     q("wendezuender", "Der Wendezünder", 24, 0, ["zeitriss:turning_igniter"], """
         Fünf Relikte, eines aus jeder Epoche ab der Eiszeit, dazu Zeitsplitter. Du wirst also noch einmal überall vorbeischauen.
-        """, ["rahmen_uhrwerk", "allthemodium"], [("minecraft:totem_of_undying", 1), 150], "haupt")
+        """, "rahmen_uhrwerk", [("minecraft:totem_of_undying", 1), 150], "haupt")
     q("zeitenwende", "Zeitenwende", 26, 0, [("zeitriss:eternal_moment", 4)], """
         Zünder in den Anker, Anbeginn wählen, mindestens &bTiefe 150&r erreichen und dann einmal absichtlich alles zusammenbrechen lassen.
         Du bekommst die fünffache Beute, vier &bEwige Augenblicke&r und für immer 25 % mehr.

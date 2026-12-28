@@ -68,6 +68,7 @@ Danach kommt das **Himmelsherz**, dein eigener Stern über der Insel. Es braucht
 ## Was im Pack anders ist
 
 - **Unsere eigenen Mods** brauchen jeweils etwas aus dem Kapitel davor: Die Stadt zwei Flux-Kerne, das Loch komprimierten Bruchstein und ein Winzgetriebe, der Baum Dunkle Materie, der Sternwebstuhl eine Kristallfrucht.
+- **Quests aus verschiedenen Kapiteln** warten nur dann aufeinander, wenn du aus dem anderen Kapitel wirklich etwas brauchst. Der Mini-Planet kommt so bis zur Supernova, ohne dass Stadt, Schwarzes Loch oder Weltenbaum fertig sind. Nur der dritte und vierte Bohrlaser brauchen eine Winzlinse aus der Stadt.
 - **Vier Teile kann nur die Stadt bauen**: Winzgetriebe für die dritte Stufe deiner Stromquelle, Winzlinsen für deinen Rohstoff-Weg, das Uhrwerksherz für den Haltering 4 und das Meisterwerk für die Sonnenwiege.
 - **Flux-Staub** gibt es an der Werkbank: acht Redstone um einen Obsidian.
 - **AE2-Pressen** haben Rezepte, weil es keine Meteoriten gibt.

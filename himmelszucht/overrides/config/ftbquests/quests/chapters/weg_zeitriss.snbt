@@ -677,8 +677,6 @@
 			]
 			dependencies: [
 				"6AEA6A27C7E262A1"
-				"6E1D30B4EBE116B7"
-				"012F33D45E0FF8B7"
 			]
 			hide_until_deps_visible: true
 		}
@@ -763,7 +761,7 @@
 			shape: "square"
 			size: 1.25d
 			x: 18.0d
-			y: 0.0d
+			y: 2.0d
 			tasks: [
 				{
 					id: "7AE7A2EB9344E963"
@@ -874,7 +872,6 @@
 				}
 			]
 			dependencies: [
-				"4AD22E8B1F00B2BD"
 				"566A8ABE9BD12ED3"
 			]
 			hide_until_deps_visible: true
@@ -995,7 +992,6 @@
 			]
 			dependencies: [
 				"300E22017A53AFBF"
-				"1CF3BD28C312E333"
 			]
 			hide_until_deps_visible: true
 		}
@@ -1032,7 +1028,6 @@
 			]
 			dependencies: [
 				"0C5F1D8B5369DC8B"
-				"0DF45A37E7DA48B1"
 			]
 			hide_until_deps_visible: true
 		}

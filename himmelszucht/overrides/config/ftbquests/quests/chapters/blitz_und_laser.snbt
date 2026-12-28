@@ -202,7 +202,7 @@
 				}
 			]
 			dependencies: [
-				"319F327C781CE7EB"
+				"4D154854AAE805BD"
 			]
 			icon: {
 				id: "minecraft:hopper"
@@ -239,7 +239,7 @@
 				}
 			]
 			dependencies: [
-				"04F216D69346FCE1"
+				"319F327C781CE7EB"
 			]
 			icon: {
 				id: "minecraft:copper_block"
@@ -814,8 +814,7 @@
 				}
 			]
 			dependencies: [
-				"6E1D30B4EBE116B7"
-				"012F33D45E0FF8B7"
+				"268BAE55CD284083"
 			]
 			icon: {
 				id: "minecraft:end_stone"
@@ -860,6 +859,8 @@
 			]
 			dependencies: [
 				"270250E7774687AD"
+				"6E1D30B4EBE116B7"
+				"012F33D45E0FF8B7"
 			]
 			icon: {
 				id: "minecraft:bell"
@@ -1039,7 +1040,6 @@
 			]
 			dependencies: [
 				"3B825DFE24E4D2A3"
-				"319F327C781CE7EB"
 			]
 			optional: true
 			hide_dependency_lines: true

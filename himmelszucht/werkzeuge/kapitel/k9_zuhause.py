@@ -95,7 +95,7 @@ def kapitel(Kapitel):
     # --- Fliegen ----------------------------------------------------------
     q("pylon", "Eine Säule voller Wirkung", 2, -6, ["pylons:infusion_pylon", "pylons:potion_filter"], """
         Der Pylon gibt dir Trankwirkungen, egal wie weit du weg bist. Welche, das sagt ihm der Filter.
-        """, ["zuhause", "diamant"], [("minecraft:glass_bottle", 8), 80])
+        """, "zuhause", [("minecraft:glass_bottle", 8), 80])
     q("flugtrank", "Flügel aus der Flasche", 4, -6, ["minecraft:phantom_membrane", "minecraft:popped_chorus_fruit"], """
         Brau der Reihe nach: &bSeltsamer Trank&r, dann Phantomhaut, dann fermentiertes Spinnenauge, dann geröstete Chorusfrucht.
         Zwei Mal Redstone hinterher, und der Trank hält eine halbe Stunde. Phantome entstehen im Schwarzen Loch aus Zombie und Huhn.
@@ -124,7 +124,7 @@ def kapitel(Kapitel):
     q("baugeraet", "Zehn Blöcke auf einmal", 2, 8, ["buildinggadgets2:gadget_building"], """
         Ein Rechtsklick setzt ganze Reihen und Wände, die Blöcke kommen aus deinen Taschen. Das Gerät braucht Strom.
         Mit dem Flux-Regler lädt es sich in deiner Hand auf.
-        """, ["zuhause", "fluxsteuerung"], [("minecraft:stone_bricks", 64), 60], ohne_linie=True)
+        """, "zuhause", [("minecraft:stone_bricks", 64), 60], ohne_linie=True)
     q("tauschgeraet", "Tapetenwechsel", 4, 8, ["buildinggadgets2:gadget_exchanging"], """
         Es tauscht Blöcke aus, die schon stehen. Aus der Bruchsteinwand wird in einem Zug eine schöne.
         """, "baugeraet", [("minecraft:quartz_block", 16), 60])
@@ -158,7 +158,7 @@ def kapitel(Kapitel):
     q("schrumpfen", "Klein genug für die Tür", 2, 10,
       [("compactmachines:wall", 6), "compactmachines:personal_shrinking_device"], """
         Mit dem Schrumpfgerät passt du in einen Block hinein, in dem ein ganzer Raum steckt.
-        """, ["zuhause", "diamant"], [("minecraft:ender_eye", 2), 60], ohne_linie=True)
+        """, "zuhause", [("minecraft:ender_eye", 2), 60], ohne_linie=True)
     q("kompaktraum", "Innen größer als außen", 4, 10, ["compactmachines:new_machine"], """
         Fang mit der Kammer an: 5 mal 5 mal 5 Blöcke, ideal für eine laute Maschinenreihe.
         Eine Stube ist 9 Blöcke breit, eine Halle 13. Im Garten wächst sogar Gras.
@@ -199,7 +199,7 @@ def kapitel(Kapitel):
         Rechtsklick öffnet das Gerät, dort stellst du die Größe ein: Minus macht kleiner, Plus macht größer.
         Schleichen und Rechtsklick verwandelt dich und auch wieder zurück. Jedes Mal kostet etwas Strom.
         Winzig passt du in jede Lücke, riesig siehst du über die ganze Insel.
-        """, ["zuhause", "fluxsteuerung"], [("minecraft:glass_bottle", 4), 50], ohne_linie=True)
+        """, "zuhause", [("minecraft:glass_bottle", 4), 50], ohne_linie=True)
     q("kostueme", "Schön statt schwer", 0, 4, [("haken", "Ich sehe gut aus")], """
         Im Inventar öffnet ein kleiner Knopf die kosmetische Rüstung. Was dort liegt, sieht man, geschützt wirst du von der echten.
         """, "helferlein", [("minecraft:leather", 8), 10], "neben", "minecraft:leather_chestplate")

@@ -7,7 +7,7 @@ def kapitel(Kapitel):
     q("stadt", "Stadt im Glas", 0, 0, ["stadtimglas:city"], """
         Oben Glas, in der Mitte ein Bett, unten ein Eisenblock zwischen zwei Flux-Kernen.
         Stell die Kuppel auf eine freie Fläche von 3 x 3 Blöcken. Zwei Häuser und eine Werkstatt stehen schon drin.
-        """, "ende2", [("minecraft:bread", 32), ("minecraft:oak_log", 32), 60], "ziel", bild="stadt")
+        """, "fluxkern", [("minecraft:bread", 32), ("minecraft:oak_log", 32), 60], "ziel", bild="stadt")
     q("einwohner", "Die Ersten ziehen ein", 2, 0, [("haken", "In meiner Stadt wohnt jemand")], """
         Im Reiter &bLager&r Essen hineinlegen, am schnellsten mit Umschalt-Klick. Wo es Essen und Betten gibt, ziehen Leute ein.
         """, "stadt", [("minecraft:baked_potato", 32), 30], "haupt", "minecraft:red_bed")
@@ -64,10 +64,10 @@ def kapitel(Kapitel):
         """, "getriebe", [("minecraft:quartz_block", 16), 120], "stadtimglas:gearbox")
     k.meilenstein("roh4", "Was die Tiefe hergibt", 14, -1, """
         Vierte Stufe. Ab jetzt findest du auch antiken Schrott.
-        """, ["linse", "strom3"], [("minecraft:diamond_block", 1), 200], "minecraft:ancient_debris")
+        """, "roh3", [("minecraft:diamond_block", 1), 200], "minecraft:ancient_debris")
     q("ende3", "Etwas zieht dich an", 16, 0, [("stadtimglas:gearbox", 8), ("stadtimglas:lens", 4)], """
         Die Stadt baut, und Erz kommt von allein. Nur Beute von Monstern sammelst du noch von Hand.
         Das ändert sich mit dem nächsten Bauwerk. Halt ein bisschen Abstand davon.
-        """, ["roh4", "strom3"], [("minecraft:ender_pearl", 16), ("minecraft:experience_bottle", 64), 400], "ziel", "minecraft:ender_pearl")
+        """, ["roh4", "strom3", "linse"], [("minecraft:ender_pearl", 16), ("minecraft:experience_bottle", 64), 400], "ziel", "minecraft:ender_pearl")
 
     return k

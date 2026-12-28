@@ -11,7 +11,7 @@ def kapitel(Kapitel):
         Unsere eigenen Rohre: Gegenstände, Flüssigkeiten und Strom laufen durch dasselbe kleine Rohr.
         Leg es mit Rechtsklick an Wand oder Boden, von einer Kiste zur anderen. Wo es ein Gerät berührt, legt es hinein.
         Klick mit dem &bRohrschlüssel&r auf das Ende an der ersten Kiste und stell &bHerausholen&r ein. Schon läuft es.
-        """, "auto", [("schleichrohre:pipe", 16), 30], "haupt", "schleichrohre:pipe")
+        """, "eisen", [("schleichrohre:pipe", 16), 30], "haupt", "schleichrohre:pipe")
     q("rohr_versteckt", "Hier war nie ein Rohr", 2, -4, [("fort", "schleichrohre:hidden")], """
         &bSchleichen und Rechtsklick&r mit einem Rohr auf einen vollen Block wie Stein, Holz oder Ziegel legt es in den Block hinein. Der sieht aus wie vorher.
         Hältst du den Rohrschlüssel, leuchten versteckte Rohre durch die Wand. Schleichen und Rechtsklick damit holt sie wieder heraus.
@@ -40,7 +40,7 @@ def kapitel(Kapitel):
     q("logikchip", "Kleine graue Zellen", 0, 0, [("laserio:logic_chip", 4)], """
         LaserIO bewegt Gegenstände, Flüssigkeiten und Strom durch Laserstrahlen. Fast alles beginnt mit diesem Chip.
         Du brauchst Netherquarz und Gold dafür.
-        """, "auto", [("laserio:logic_chip", 2), 20], heimat="blitz_und_laser")
+        """, "redstone", [("laserio:logic_chip", 2), 20], heimat="blitz_und_laser")
     q("laserknoten", "Knoten im Netz", 2, 0, [("laserio:laser_node", 2), "laserio:laser_wrench"], """
         Setz je einen Knoten an die Kiste und an das Ziel. Verbinde beide mit dem Schraubenschlüssel.
         """, "logikchip", ["laserio:laser_node", 30], heimat="blitz_und_laser")
@@ -52,7 +52,7 @@ def kapitel(Kapitel):
     q("rohre", "Einfach ein Rohr", 0, 2, [("pipez:item_pipe", 16), "pipez:wrench"], """
         Rohr an die Kiste, Rohr an die Maschine, fertig. Klick mit dem Schraubenschlüssel auf das Ende an der Kiste, dann zieht es Sachen heraus.
         Dieselben Rohre gibt es für Strom, Flüssigkeiten und Gase.
-        """, "auto", [("minecraft:iron_ingot", 16), 40], heimat="blitz_und_laser")
+        """, "eisen", [("minecraft:iron_ingot", 16), 40], heimat="blitz_und_laser")
     q("universalrohr", "Ein Rohr für alles", 2, 2, [("pipez:universal_pipe", 6)], """
         Gegenstände, Strom, Flüssigkeiten und Gase laufen hier durch dieselbe Leitung. Das spart eine Menge Platz.
         """, "rohre", [("minecraft:redstone", 32), 60], heimat="blitz_und_laser")
@@ -63,7 +63,7 @@ def kapitel(Kapitel):
     # --- Modular Routers --------------------------------------------------
     q("router", "Ein Block, viele Berufe", 0, 4, ["modularrouters:modular_router", ("modularrouters:blank_module", 4)], """
         Ein Router hat ein einziges Fach für Waren und neun für Module. Die Module arbeiten der Reihe nach und sagen ihm, was er tun soll.
-        """, "auto", [("minecraft:iron_ingot", 16), 40], heimat="blitz_und_laser")
+        """, "eisen", [("minecraft:iron_ingot", 16), 40], heimat="blitz_und_laser")
     q("routermodule", "Holen und schicken", 2, 4, ["modularrouters:puller_module_1", "modularrouters:sender_module_1"], """
         Halt ein Modul in der Hand und öffne es mit einem Rechtsklick. Dort stellst du die Richtung und den Filter ein.
         Holen auf der einen Seite, schicken auf der anderen, und die Kiste leert sich von selbst.

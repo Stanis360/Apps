@@ -211,6 +211,8 @@
 	"quest.02B1D5D0B60E9ED1.quest_desc": [
 		"Fourth tier, up to 290,000 FE per tick. A large hole eats a good part of that."
 		""
+		"&6Only turns green after:&r “Power in Abundance” (Chapter 3: The Little City)."
+		""
 		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
 		"&bSound Power Plant:&r “The Symphony”. Build the Resonance Core 4."
 		"&bStorm Breeding:&r “The Hurricane”. Build the Storm Heart 4."
@@ -254,8 +256,6 @@
 	"quest.038971045B40642B.title": "Not So Bad After All"
 	"quest.039E190A02DE26E5.quest_desc": [
 		"Five relics, one from each age from the Ice Age on, plus Time Shards. So you will be dropping in everywhere once more."
-		""
-		"&6Only turns green after:&r “The Clockwork Frame” and “Moon Silver” (Chapter 6: Lighting Stars)."
 	]
 	"quest.039E190A02DE26E5.title": "The Turning Igniter"
 	"quest.039E93CDFCA26F8D.quest_desc": [
@@ -286,8 +286,6 @@
 	"quest.041B152C4A6A8FAD.title": "Cheat Sheet: Metals"
 	"quest.04277F37989FD7DD.quest_desc": [
 		"Put it into the Vent Core and the mountain may carry twice as many layers."
-		""
-		"&6Only turns green after:&r “Ember Shards” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.04277F37989FD7DD.title": "Ember Heart: Cinder Cone"
 	"quest.04754ED655CC16F9.quest_desc": [
@@ -490,8 +488,6 @@
 	"quest.0A15FDE6455FDD2F.title": "The Next Press"
 	"quest.0A43496F825C1D1D.quest_desc": [
 		"The pylon gives you potion effects, no matter how far away you are. The filter tells it which ones."
-		""
-		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.0A43496F825C1D1D.title": "A Pillar Full of Effects"
 	"quest.0A4D661AD6F71643.quest_desc": [
@@ -588,7 +584,6 @@
 		"Netherite, gold and two relics of the Origin. The largest rift, six Time Loops and the rare moon silver."
 		"It now needs 21 blocks of room above."
 		""
-		"&6Only turns green after:&r “Before Everything Else” and “Up to the Crown” (Chapter 5: The World Tree)."
 		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.0C5F1D8B5369DC8B.title": "The Clockwork Frame"
@@ -607,7 +602,7 @@
 		"Pipe on the chest, pipe on the machine, done. Click the end at the chest with the wrench and it starts pulling items out."
 		"The same pipes exist for power, fluids and gases."
 		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
 	]
 	"quest.0CB595F22C43D063.title": "Just a Pipe"
 	"quest.0D079AD8C6FB3BB3.quest_desc": [
@@ -706,8 +701,6 @@
 	"quest.0F95BC9FF53488F5.quest_desc": [
 		"One right-click places whole rows and walls, the blocks come from your pockets. The gadget needs power."
 		"With the Flux Controller it charges in your hand."
-		""
-		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Storage)."
 	]
 	"quest.0F95BC9FF53488F5.title": "Ten Blocks at Once"
 	"quest.0FAECFD160CFE201.quest_desc": [
@@ -734,7 +727,7 @@
 	"quest.100D39FD2FE57425.quest_desc": [
 		"From its second tier your resource path delivers certus quartz as whole blocks. One block makes four crystals."
 		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.100D39FD2FE57425.title": "Crystals for Storage"
 	"quest.101E0DB4F0633B97.quest_desc": [
@@ -752,7 +745,7 @@
 		"Glass on top, a bed in the middle, at the bottom an iron block between two Flux Cores."
 		"Place the dome on a free area of 3 x 3 blocks. Two houses and a workshop are already inside."
 		""
-		"&6Only turns green after:&r “There Is Still Room for a Village in the Sky” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “The Core of the Network” (Chapter 2: Power and Storage)."
 	]
 	"quest.1057F0F94FD7E2D9.title": "City in a Glass"
 	"quest.107C4A91D4B2F3CB.quest_desc": [
@@ -764,7 +757,7 @@
 		"LaserIO moves items, fluids and power through laser beams. Almost everything starts with this chip."
 		"You need nether quartz and gold for it."
 		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “Red Dust” (Chapter 1: Alone in the Void)."
 	]
 	"quest.10A48A58952599A7.title": "Little Gray Cells"
 	"quest.11174F98FCF7841B.quest_desc": [
@@ -811,7 +804,7 @@
 		"Right-click to lay it on walls or floors, from one chest to the other. Wherever it touches a block with storage, it puts things in."
 		"Click the end at the first chest with the &bPipe Wrench&r and choose &bTake out&r. That is all."
 		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
 	]
 	"quest.120642037C8143FD.title": "Barely There"
 	"quest.1209CB609769B397.quest_desc": [
@@ -955,7 +948,6 @@
 	"quest.164B59A8055B90C3.quest_desc": [
 		"Double the yield once more. Beyond it lies the &bCrystal Age&r with platinum, iridium and end stone."
 		""
-		"&6Only turns green after:&r “The Primal Sea”, “More of It” (Chapter 2: Power and Storage) and “The Ore Line” (Chapter 2: Power and Storage)."
 		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.164B59A8055B90C3.title": "The Brass Frame"
@@ -1157,7 +1149,6 @@
 	"quest.1C38B1DA08EA1D7D.quest_desc": [
 		"You hear nothing at this depth anymore. Down here they carry platinum, iridium and end stone."
 		""
-		"&6Only turns green after:&r “Harpoon Tower”, “More of It” (Chapter 2: Power and Storage) and “The Ore Line” (Chapter 2: Power and Storage)."
 		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.1C38B1DA08EA1D7D.title": "Chain Tier 3: Silence"
@@ -1303,12 +1294,12 @@
 	"quest.217874FB0A963F5B.quest_desc": [
 		"Let the planet grow out completely and set heat and pressure to at least 95. Collect 1.5 million FE in the anchor."
 		"Then the igniter goes into the single slot in the middle. It won't wait for you."
-		""
-		"&6Only turns green after:&r “Core Tier 5” and “Moon Silver” (Chapter 6: Lighting Stars)."
 	]
 	"quest.217874FB0A963F5B.title": "The Igniter"
 	"quest.2187CA0D5AA91A8F.quest_desc": [
 		"Any crown fruit fits into the cradle. The Sky Fruit lets you fly, so it is best to ripen two right away."
+		""
+		"&6Only turns green after:&r “The Crown Fruit” (Chapter 5: The World Tree)."
 	]
 	"quest.2187CA0D5AA91A8F.title": "Part 5: Crown Fruit"
 	"quest.2192B9F51C639DC3.quest_desc": [
@@ -1341,8 +1332,6 @@
 	"quest.21F51D2A1FA2E591.title": "Harder Than Iron"
 	"quest.222B547B4B5E4D27.quest_desc": [
 		"With the shrinking device you fit into a block that contains a whole room."
-		""
-		"&6Only turns green after:&r “More Than a Rock” and “A Glint in the Dark” (Chapter 1: Alone in the Void)."
 	]
 	"quest.222B547B4B5E4D27.title": "Small Enough for the Door"
 	"quest.22CDCC4FD0316139.quest_desc": [
@@ -1444,6 +1433,8 @@
 	"quest.2537EF65485CCC4D.title": "Nobody Sees You"
 	"quest.257F1B990C017823.quest_desc": [
 		"The last tier of your power source once more, four lightning rods and four Herculean Flux Storages. Dense Energy Cells from AE2 work just as well."
+		""
+		"&6Only turns green after:&r “The Last Tier” (Chapter 4: The Black Hole)."
 	]
 	"quest.257F1B990C017823.title": "Part 2: Eternal Spark"
 	"quest.25B147A0CC3A0735.quest_desc": [
@@ -1460,7 +1451,6 @@
 		"&bChain Tier 2&r reaches into the Crystal Current. Diamond, osmium, uranium and certus quartz are waiting there."
 		"The catches down there also lose &bGlow Scales&r."
 		""
-		"&6Only turns green after:&r “The Deep Sky” and “Red Dust” (Chapter 1: Alone in the Void)."
 		"&6This also unlocks:&r “One Step Further” (Chapter 1: Alone in the Void)."
 	]
 	"quest.2608F12C37D84E51.title": "A Longer Chain"
@@ -1474,6 +1464,8 @@
 	"quest.2631753045CAF8AF.title": "Let the Sky Decide"
 	"quest.268BAE55CD284083.quest_desc": [
 		"Your resource path now works without you. Put a chest next to it and watch it fill up."
+		""
+		"&6Only turns green after:&r “One Step Further” (Chapter 1: Alone in the Void)."
 		""
 		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
 		"&bLeviathan Fishing:&r “The Crane Fishes Alone”. Build the Helmsman and the Harvest Claw for your crane."
@@ -2192,6 +2184,8 @@
 	"quest.3A97F325EF1A5E47.quest_desc": [
 		"Fourth tier. From now on you also find ancient debris."
 		""
+		"&6Only turns green after:&r “Deeper In” (Chapter 2: Power and Storage)."
+		""
 		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
 		"&bLeviathan Fishing:&r “Chain Tier 4: Abyss”. Build Chain Tier 4."
 		"&bMini Planet:&r “Core Tier 4: Crystal”. Build Core Tier 4."
@@ -2348,7 +2342,6 @@
 	"quest.40263FF7E6DDDB61.quest_desc": [
 		"Netherite and diamond blocks. The planet now measures 15 blocks, so you should have made room below it."
 		""
-		"&6Only turns green after:&r “Core Tier 4: Crystal” and “Up to the Crown” (Chapter 5: The World Tree)."
 		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.40263FF7E6DDDB61.title": "Core Tier 5"
@@ -2467,7 +2460,6 @@
 	"quest.43A42D86BB23A88D.quest_desc": [
 		"The planet gets even bigger. Platinum, iridium and end stone become possible."
 		""
-		"&6Only turns green after:&r “Mining Laser Mk2”, “More of It” (Chapter 2: Power and Storage) and “The Ore Line” (Chapter 2: Power and Storage)."
 		"&6This also unlocks:&r “Deeper In” (Chapter 2: Power and Storage)."
 	]
 	"quest.43A42D86BB23A88D.title": "Core Tier 3: Ember"
@@ -2565,8 +2557,6 @@
 		"Right-click opens the device, where you set the size: minus makes you smaller, plus makes you bigger."
 		"Sneak and right-click to transform, and again to change back. It costs a little power each time."
 		"Tiny, you fit through any gap. Giant, you can see across the whole island."
-		""
-		"&6Only turns green after:&r “More Than a Rock” and “Power in Your Pocket” (Chapter 2: Power and Storage)."
 	]
 	"quest.46BFEC18BDD41F1F.title": "Two Blocks Are Too Tall"
 	"quest.46DCDD7257478279.quest_desc": [
@@ -2748,8 +2738,6 @@
 	"quest.4C73AB4C352101B9.title": "Taller Than a House"
 	"quest.4C80CFBB435F029D.quest_desc": [
 		"Put the Storm Heart into the kettle. The cloud gets darker, wider and louder."
-		""
-		"&6Only turns green after:&r “The Little Cloud” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.4C80CFBB435F029D.title": "The Heart of the Thunderstorm"
 	"quest.4CD230ADD8C39B5F.quest_desc": [
@@ -2823,7 +2811,6 @@
 	"quest.4DBDC7198DFDA847.quest_desc": [
 		"Netherite and diamond blocks can hold even a Star Whale. It carries a garden and the rare moon silver."
 		""
-		"&6Only turns green after:&r “Chain Tier 4: Abyss” and “Up to the Crown” (Chapter 5: The World Tree)."
 		"&6This also unlocks:&r “The Last Resource Tier” (Chapter 6: Lighting Stars)."
 	]
 	"quest.4DBDC7198DFDA847.title": "Chain Tier 5: Star Floor"
@@ -2897,8 +2884,6 @@
 	"quest.4FB8AA2469BF0917.title": "A House at Last"
 	"quest.4FC9ED8876B48277.quest_desc": [
 		"Six crystals, four tones per bar and three bars. Now it is worth writing a real song."
-		""
-		"&6Only turns green after:&r “They Grow” and “Power Without Cables” (Chapter 2: Power and Storage)."
 	]
 	"quest.4FC9ED8876B48277.title": "Resonance Core: Ringing"
 	"quest.5018E8D5C7B3D67D.quest_desc": [
@@ -2951,8 +2936,6 @@
 	"quest.51BC61D6C8BBCD95.title": "More Voltage"
 	"quest.51BE4CC07D675EFD.quest_desc": [
 		"From core tier 3 on you can give your planet moons. The Orbit Station goes near the anchor, with a chest next to it."
-		""
-		"&6Only turns green after:&r “Core Tier 3: Ember” and “A Real City” (Chapter 3: The Little City)."
 	]
 	"quest.51BE4CC07D675EFD.title": "A Moon Rises"
 	"quest.51C5C4D5F52CDAC7.quest_desc": [
@@ -2960,7 +2943,7 @@
 		"They go with any armour, need no power and stay on even after death. You no longer take fall damage."
 		"In the air you can flap three times with the jump key. Hold it to glide."
 		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “The First Metal” (Chapter 1: Alone in the Void)."
 	]
 	"quest.51C5C4D5F52CDAC7.title": "Fluff on Your Back"
 	"quest.51CFCBA8973E5249.quest_desc": [
@@ -2979,7 +2962,7 @@
 	"quest.52338AF8263FFA57.quest_desc": [
 		"A router has a single slot for goods and nine for modules. The modules work in order and tell it what to do."
 		""
-		"&6Only turns green after:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “Iron Age” (Chapter 1: Alone in the Void)."
 	]
 	"quest.52338AF8263FFA57.title": "One Block, Many Jobs"
 	"quest.526528010B4CFF87.quest_desc": [
@@ -3035,7 +3018,6 @@
 		"A leviathan at the dock can molt at &blevel 10&r. It starts small again and in return brings 25% more ore forever."
 		"What remains is a mountain of ore and at least two &bElder Scales&r. This works up to eight times."
 		""
-		"&6Only turns green after:&r “Chain Tier 5: Star Floor” and “Moon Silver” (Chapter 6: Lighting Stars)."
 		"&6This also unlocks:&r “Back to the Beginning” (Chapter 6: Lighting Stars)."
 	]
 	"quest.5420AB07CF55A4B7.title": "Out of Its Skin"
@@ -3181,7 +3163,7 @@
 	"quest.59C667BC82097119.quest_desc": [
 		"Four seconds per item instead of ten. In the menu you choose which side pulls in and which side pushes out on its own."
 		""
-		"&6Only turns green after:&r “Gold Runs Hotter” (Chapter 1: Alone in the Void) and “The First Power”."
+		"&6Only turns green after:&r “Gold Runs Hotter” (Chapter 1: Alone in the Void)."
 	]
 	"quest.59C667BC82097119.title": "Diamonds in the Fire"
 	"quest.5A082B4F923C8DE7.quest_desc": [
@@ -3203,6 +3185,8 @@
 	"quest.5A5841CE83D4B375.title": "Ember, Gold and Amethyst"
 	"quest.5ABA5F4C35EB4A55.quest_desc": [
 		"Two pieces go into the cradle. Feed the rest to your Containment Rings."
+		""
+		"&6Only turns green after:&r “Dark Matter” (Chapter 4: The Black Hole)."
 	]
 	"quest.5ABA5F4C35EB4A55.title": "Part 4: Dark Matter"
 	"quest.5B0D875E52AF1B1D.quest_desc": [
@@ -3484,7 +3468,7 @@
 		"Saplings in the corners, bone blocks top and bottom, Dark Matter on the sides and a moss block in the middle."
 		"Find it a spot with plenty of air above. The tree gets very big."
 		""
-		"&6Only turns green after:&r “Something Wants to Grow” (Chapter 4: The Black Hole)."
+		"&6Only turns green after:&r “Dark Matter” (Chapter 4: The Black Hole)."
 	]
 	"quest.62F544F1C308989D.title": "The Root Heart"
 	"quest.6316FA338776050B.quest_desc": [
@@ -3524,7 +3508,7 @@
 	"quest.64F40386173221DF.quest_desc": [
 		"Blaze rods and obsidian around an emerald furnace. After that every item takes just one second."
 		""
-		"&6Only turns green after:&r “Three Skulls” and “Six Furnaces in One” (Chapter 2: Power and Storage)."
+		"&6Only turns green after:&r “Shadows Collide” and “Six Furnaces in One” (Chapter 2: Power and Storage)."
 	]
 	"quest.64F40386173221DF.title": "One Second"
 	"quest.6506DFD8EEC4029B.quest_desc": [
@@ -3939,7 +3923,7 @@
 		"Obsidian around the outside, an ender pearl on top, a Tiny Gearbox between two pieces of triple compressed cobblestone (Cobblestone 3x) in the middle."
 		"Compressing means putting nine of the same into the crafting table, three times over. Matter Balls from AE2 work too. Place the pedestal in the open. It pulls in blocks you throw down and leaves your gear alone."
 		""
-		"&6Only turns green after:&r “Something Pulls You In” (Chapter 3: The Little City)."
+		"&6Only turns green after:&r “Tiny Gearboxes” (Chapter 3: The Little City)."
 	]
 	"quest.71AF6702D2A4332D.title": "The Black Hole Socket"
 	"quest.71F6BD73F80CDB0B.quest_desc": [
@@ -4066,7 +4050,7 @@
 	"quest.7653E210D0CF73F5.quest_desc": [
 		"This is as far as it goes. Almost. The chapter of your path tells you what comes after."
 		""
-		"&6Only turns green after:&r “Up to the Crown” (Chapter 5: The World Tree)."
+		"&6Only turns green after:&r “What the Depths Hold” (Chapter 3: The Little City)."
 		""
 		"&6How to turn this quest green:&r Complete the matching quest in the chapter of your path."
 		"&bLeviathan Fishing:&r “Chain Tier 5: Star Floor”. Build Chain Tier 5."
@@ -4316,9 +4300,7 @@
 	"quest.7E2A9054939B07B1.quest_desc": [
 		"Never climb again. Place the laser within 16 blocks of the anchor and a chest right next to it."
 		"It draws its power from the anchor. Coal in the fuel slot is enough for that."
-		"You can use it right away, even if the quest does not turn green yet."
 		""
-		"&6Only turns green after:&r “A Little More Pressure” and “The First Power” (Chapter 2: Power and Storage)."
 		"&6This also unlocks:&r “Never by Hand Again” (Chapter 2: Power and Storage)."
 	]
 	"quest.7E2A9054939B07B1.title": "Mining Laser"

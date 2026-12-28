@@ -53,7 +53,7 @@
 				}
 			]
 			dependencies: [
-				"0C9C8C6F0FDB815B"
+				"0F83693569A750F5"
 			]
 		}
 		{
@@ -718,8 +718,7 @@
 				}
 			]
 			dependencies: [
-				"7821CC166878CEF3"
-				"6EC2EF18718BC481"
+				"270250E7774687AD"
 			]
 			icon: {
 				id: "minecraft:ancient_debris"
@@ -779,6 +778,7 @@
 			dependencies: [
 				"3A97F325EF1A5E47"
 				"6EC2EF18718BC481"
+				"7821CC166878CEF3"
 			]
 			icon: {
 				id: "minecraft:ender_pearl"
