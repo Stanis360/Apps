@@ -190,9 +190,12 @@ def client(eigene, mit_overrides):
     alle_holen(holliste)
     fertig.touch()
 
+    # Unter diesem Namen überspringt NeoForge das unveränderte Spiel und nimmt seine eigene Fassung.
+    spieljar = zuhause / f"versions/neoforge-{NEO}/neoforge-{NEO}.jar"
+    shutil.copy(zuhause / f"versions/{MC}/{MC}.jar", spieljar)
     werte = {"version_name": f"neoforge-{NEO}", "library_directory": str(zuhause / "libraries"), "classpath_separator": ":",
              "natives_directory": str(WURZEL / "natives"), "launcher_name": "bw-test", "launcher_version": "1",
-             "classpath": ":".join(pfade + [str(zuhause / f"versions/{MC}/{MC}.jar")]),
+             "classpath": ":".join(pfade + [str(spieljar)]),
              "auth_player_name": "Dev", "game_directory": str(ziel), "assets_root": str(zuhause / "assets"),
              "assets_index_name": verzeichnis["id"], "auth_uuid": "0" * 32, "auth_access_token": "0", "clientid": "0",
              "auth_xuid": "0", "user_type": "legacy", "version_type": "release"}

@@ -20,7 +20,7 @@ start)
   laeuft "$PIDDATEI" && { echo "Server läuft schon (PID $(cat "$PIDDATEI"))"; exit 1; }
   python3 "$HIER/testumgebung.py" server "${rest[@]}" || exit 1
   platz_abwarten
-  [ -n "$neu" ] && rm -rf "$ORT/world"
+  [ -n "$neu" ] && rm -rf "${ORT:?}/world"
   [ -n "$SEED" ] && sed -i "s/^level-seed=.*/level-seed=$SEED/" "$ORT/server.properties"
   # In den Export-Modus geht es nur auf Wunsch, siehe unten. Das Skript selbst stört im Betrieb nicht.
   mkdir -p "$ORT/kubejs/server_scripts"; cp "$HIER/export/export.js" "$ORT/kubejs/server_scripts/zz_export.js"
@@ -51,5 +51,5 @@ log) tail -n "${2:-40}" "$LOG";;
 stop)
   laeuft "$PIDDATEI" || { echo "Server läuft nicht"; exit 0; }
   printf 'stop\n' > "$ROHR"; beende "$PIDDATEI" 60;;
-*) sed -n '2,/^$/{/^#/s/^# \{0,1\}//p}' "$0";;
+*) hilfe "$0";;
 esac

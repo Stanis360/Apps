@@ -34,3 +34,6 @@ beende() {
   kill -0 "$pid" 2>/dev/null && { kill "$pid"; sleep 5; kill -9 "$pid" 2>/dev/null; }
   rm -f "$1"; echo "Beendet"
 }
+
+# Zeigt die Kommentare am Anfang eines Skripts.
+hilfe() { awk 'NR > 1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$1"; }
