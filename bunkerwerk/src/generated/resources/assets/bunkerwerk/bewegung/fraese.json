@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/fraese_fraeser","art":"drehen","achse":"y","drehpunkt":[8,12,7],"tempo":900,"weg":0,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/fraese_tisch","art":"heben","achse":"x","drehpunkt":[8,7,7],"tempo":10,"weg":2,"phase":0,"leuchtet":false}]

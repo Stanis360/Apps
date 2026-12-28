@@ -1,0 +1,1 @@
+[{"modell":"bunkerwerk:block/teil/stanze_stempel","art":"heben","achse":"y","drehpunkt":[7,14,6],"tempo":90,"weg":-2.2,"phase":0,"leuchtet":false},{"modell":"bunkerwerk:block/teil/stanze_schwungrad","art":"drehen","achse":"x","drehpunkt":[14.4,18.5,10.5],"tempo":200,"weg":0,"phase":0,"leuchtet":false}]
