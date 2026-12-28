@@ -1,0 +1,2542 @@
+{
+ "hallen": [
+  {
+   "id": "zerlegen",
+   "farbe": 13198362,
+   "preis": [
+    {
+     "item": "minecraft:iron_ingot",
+     "anzahl": 128
+    },
+    {
+     "item": "minecraft:copper_ingot",
+     "anzahl": 64
+    }
+   ]
+  },
+  {
+   "id": "schmelzen",
+   "farbe": 14170411,
+   "preis": [
+    {
+     "item": "bunkerwerk:bruch_eisen",
+     "anzahl": 512
+    }
+   ]
+  },
+  {
+   "id": "mechanik",
+   "farbe": 5145268,
+   "preis": [
+    {
+     "item": "bunkerwerk:platte_eisen",
+     "anzahl": 384
+    },
+    {
+     "item": "bunkerwerk:draht_kupfer",
+     "anzahl": 256
+    }
+   ]
+  },
+  {
+   "id": "chemie",
+   "farbe": 14209068,
+   "preis": [
+    {
+     "item": "bunkerwerk:platte_stahl",
+     "anzahl": 256
+    },
+    {
+     "item": "bunkerwerk:pumpe",
+     "anzahl": 32
+    }
+   ]
+  },
+  {
+   "id": "leben",
+   "farbe": 5025616,
+   "preis": [
+    {
+     "item": "minecraft:glass",
+     "anzahl": 512
+    },
+    {
+     "item": "bunkerwerk:pumpe",
+     "anzahl": 32
+    }
+   ]
+  },
+  {
+   "id": "baustoffe",
+   "farbe": 13148796,
+   "preis": [
+    {
+     "item": "minecraft:cobblestone",
+     "anzahl": 2048
+    },
+    {
+     "item": "bunkerwerk:motor",
+     "anzahl": 32
+    }
+   ]
+  },
+  {
+   "id": "recycling",
+   "farbe": 3123360,
+   "preis": [
+    {
+     "item": "bunkerwerk:zahnrad_eisen",
+     "anzahl": 256
+    },
+    {
+     "item": "bunkerwerk:motor",
+     "anzahl": 32
+    }
+   ]
+  },
+  {
+   "id": "elektronik",
+   "farbe": 8019158,
+   "preis": [
+    {
+     "item": "bunkerwerk:kunststoff",
+     "anzahl": 256
+    },
+    {
+     "item": "bunkerwerk:naehrsubstrat",
+     "anzahl": 128
+    },
+    {
+     "item": "bunkerwerk:reinraumglas",
+     "anzahl": 256
+    },
+    {
+     "item": "bunkerwerk:altkupfer",
+     "anzahl": 128
+    }
+   ]
+  },
+  {
+   "id": "hochtechnik",
+   "farbe": 5232895,
+   "preis": [
+    {
+     "item": "bunkerwerk:schaltkreis_3",
+     "anzahl": 128
+    },
+    {
+     "item": "bunkerwerk:platte_titanstahl",
+     "anzahl": 128
+    }
+   ]
+  }
+ ],
+ "maschinen": [
+  {
+   "id": "brecher",
+   "halle": "zerlegen",
+   "fe": 20
+  },
+  {
+   "id": "muehle",
+   "halle": "zerlegen",
+   "fe": 20
+  },
+  {
+   "id": "magnetabscheider",
+   "halle": "zerlegen",
+   "fe": 30
+  },
+  {
+   "id": "saeurebad",
+   "halle": "zerlegen",
+   "fe": 40
+  },
+  {
+   "id": "zentrifuge",
+   "halle": "zerlegen",
+   "fe": 40
+  },
+  {
+   "id": "hammerwerk",
+   "halle": "zerlegen",
+   "fe": 30
+  },
+  {
+   "id": "ultraschallbad",
+   "halle": "zerlegen",
+   "fe": 30
+  },
+  {
+   "id": "flotationsbecken",
+   "halle": "zerlegen",
+   "fe": 40
+  },
+  {
+   "id": "lichtbogenofen",
+   "halle": "schmelzen",
+   "fe": 40
+  },
+  {
+   "id": "legierungsofen",
+   "halle": "schmelzen",
+   "fe": 60
+  },
+  {
+   "id": "giesserei",
+   "halle": "schmelzen",
+   "fe": 60
+  },
+  {
+   "id": "walzwerk",
+   "halle": "schmelzen",
+   "fe": 40
+  },
+  {
+   "id": "drahtzieher",
+   "halle": "schmelzen",
+   "fe": 40
+  },
+  {
+   "id": "hochofen",
+   "halle": "schmelzen",
+   "fe": 60
+  },
+  {
+   "id": "sinterofen",
+   "halle": "schmelzen",
+   "fe": 80
+  },
+  {
+   "id": "stranggussanlage",
+   "halle": "schmelzen",
+   "fe": 80
+  },
+  {
+   "id": "stanze",
+   "halle": "mechanik",
+   "fe": 60
+  },
+  {
+   "id": "drehbank",
+   "halle": "mechanik",
+   "fe": 60
+  },
+  {
+   "id": "fraese",
+   "halle": "mechanik",
+   "fe": 80
+  },
+  {
+   "id": "biegemaschine",
+   "halle": "mechanik",
+   "fe": 60
+  },
+  {
+   "id": "gewindeschneider",
+   "halle": "mechanik",
+   "fe": 60
+  },
+  {
+   "id": "schleifmaschine",
+   "halle": "mechanik",
+   "fe": 60
+  },
+  {
+   "id": "schweissroboter",
+   "halle": "mechanik",
+   "fe": 100
+  },
+  {
+   "id": "montagearm",
+   "halle": "mechanik",
+   "fe": 100
+  },
+  {
+   "id": "mischreaktor",
+   "halle": "chemie",
+   "fe": 120
+  },
+  {
+   "id": "trennsaeule",
+   "halle": "chemie",
+   "fe": 120
+  },
+  {
+   "id": "elektrolysebad",
+   "halle": "chemie",
+   "fe": 160
+  },
+  {
+   "id": "kristallzuechter",
+   "halle": "chemie",
+   "fe": 160
+  },
+  {
+   "id": "gasverfluessiger",
+   "halle": "chemie",
+   "fe": 140
+  },
+  {
+   "id": "cracker",
+   "halle": "chemie",
+   "fe": 140
+  },
+  {
+   "id": "druckreaktor",
+   "halle": "chemie",
+   "fe": 180
+  },
+  {
+   "id": "filterpresse",
+   "halle": "chemie",
+   "fe": 100
+  },
+  {
+   "id": "pflanzenkammer",
+   "halle": "leben",
+   "fe": 60
+  },
+  {
+   "id": "baumkammer",
+   "halle": "leben",
+   "fe": 80
+  },
+  {
+   "id": "naehrstoffmischer",
+   "halle": "leben",
+   "fe": 80
+  },
+  {
+   "id": "zelltank",
+   "halle": "leben",
+   "fe": 120
+  },
+  {
+   "id": "beutesimulator",
+   "halle": "leben",
+   "fe": 160
+  },
+  {
+   "id": "algentank",
+   "halle": "leben",
+   "fe": 80
+  },
+  {
+   "id": "pilzkeller",
+   "halle": "leben",
+   "fe": 60
+  },
+  {
+   "id": "gaertank",
+   "halle": "leben",
+   "fe": 80
+  },
+  {
+   "id": "betonmischer",
+   "halle": "baustoffe",
+   "fe": 80
+  },
+  {
+   "id": "ziegelpresse",
+   "halle": "baustoffe",
+   "fe": 60
+  },
+  {
+   "id": "glasblaeser",
+   "halle": "baustoffe",
+   "fe": 80
+  },
+  {
+   "id": "steinsaege",
+   "halle": "baustoffe",
+   "fe": 60
+  },
+  {
+   "id": "fliesenpresse",
+   "halle": "baustoffe",
+   "fe": 80
+  },
+  {
+   "id": "faerbebad",
+   "halle": "baustoffe",
+   "fe": 60
+  },
+  {
+   "id": "spritzguss",
+   "halle": "baustoffe",
+   "fe": 100
+  },
+  {
+   "id": "webmaschine",
+   "halle": "baustoffe",
+   "fe": 80
+  },
+  {
+   "id": "schredder",
+   "halle": "recycling",
+   "fe": 80
+  },
+  {
+   "id": "sortierer",
+   "halle": "recycling",
+   "fe": 80
+  },
+  {
+   "id": "entloeter",
+   "halle": "recycling",
+   "fe": 100
+  },
+  {
+   "id": "ballenpresse",
+   "halle": "recycling",
+   "fe": 60
+  },
+  {
+   "id": "metallfilter",
+   "halle": "recycling",
+   "fe": 100
+  },
+  {
+   "id": "aschewaescher",
+   "halle": "recycling",
+   "fe": 80
+  },
+  {
+   "id": "batterieoeffner",
+   "halle": "recycling",
+   "fe": 80
+  },
+  {
+   "id": "restofen",
+   "halle": "recycling",
+   "fe": 80
+  },
+  {
+   "id": "waferschneider",
+   "halle": "elektronik",
+   "fe": 240
+  },
+  {
+   "id": "lithograf",
+   "halle": "elektronik",
+   "fe": 320
+  },
+  {
+   "id": "bestuecker",
+   "halle": "elektronik",
+   "fe": 300
+  },
+  {
+   "id": "chipfertigung",
+   "halle": "elektronik",
+   "fe": 400
+  },
+  {
+   "id": "pruefstand",
+   "halle": "elektronik",
+   "fe": 300
+  },
+  {
+   "id": "aetzbad",
+   "halle": "elektronik",
+   "fe": 260
+  },
+  {
+   "id": "loetstrasse",
+   "halle": "elektronik",
+   "fe": 320
+  },
+  {
+   "id": "kabelwickler",
+   "halle": "elektronik",
+   "fe": 240
+  },
+  {
+   "id": "laserschneider",
+   "halle": "hochtechnik",
+   "fe": 800
+  },
+  {
+   "id": "vakuumkammer",
+   "halle": "hochtechnik",
+   "fe": 1000
+  },
+  {
+   "id": "kaeltekammer",
+   "halle": "hochtechnik",
+   "fe": 800
+  },
+  {
+   "id": "teilchenring",
+   "halle": "hochtechnik",
+   "fe": 4000
+  },
+  {
+   "id": "materiedrucker",
+   "halle": "hochtechnik",
+   "fe": 3000
+  },
+  {
+   "id": "plasmaschneider",
+   "halle": "hochtechnik",
+   "fe": 1500
+  },
+  {
+   "id": "magnetpresse",
+   "halle": "hochtechnik",
+   "fe": 1500
+  },
+  {
+   "id": "nanodrucker",
+   "halle": "hochtechnik",
+   "fe": 2000
+  }
+ ],
+ "gegenstaende": [
+  {
+   "id": "roh_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "roh_blei",
+   "art": "normal"
+  },
+  {
+   "id": "roh_silber",
+   "art": "normal"
+  },
+  {
+   "id": "roh_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "roh_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "roh_lithium",
+   "art": "normal"
+  },
+  {
+   "id": "roh_kobalt",
+   "art": "normal"
+  },
+  {
+   "id": "roh_titan",
+   "art": "normal"
+  },
+  {
+   "id": "roh_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "roh_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_gold",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_blei",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_silber",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_lithium",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_kobalt",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_titan",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "bruch_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "rein_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "rein_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "rein_gold",
+   "art": "normal"
+  },
+  {
+   "id": "rein_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "rein_blei",
+   "art": "normal"
+  },
+  {
+   "id": "rein_silber",
+   "art": "normal"
+  },
+  {
+   "id": "rein_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "rein_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "rein_lithium",
+   "art": "normal"
+  },
+  {
+   "id": "rein_kobalt",
+   "art": "normal"
+  },
+  {
+   "id": "rein_titan",
+   "art": "normal"
+  },
+  {
+   "id": "rein_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "rein_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_gold",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_blei",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_silber",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_lithium",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_kobalt",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_titan",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "konzentrat_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "staub_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "staub_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "staub_gold",
+   "art": "normal"
+  },
+  {
+   "id": "staub_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "staub_blei",
+   "art": "normal"
+  },
+  {
+   "id": "staub_silber",
+   "art": "normal"
+  },
+  {
+   "id": "staub_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "staub_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "staub_lithium",
+   "art": "normal"
+  },
+  {
+   "id": "staub_kobalt",
+   "art": "normal"
+  },
+  {
+   "id": "staub_titan",
+   "art": "normal"
+  },
+  {
+   "id": "staub_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "staub_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "barren_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "barren_blei",
+   "art": "normal"
+  },
+  {
+   "id": "barren_silber",
+   "art": "normal"
+  },
+  {
+   "id": "barren_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "barren_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "barren_lithium",
+   "art": "normal"
+  },
+  {
+   "id": "barren_kobalt",
+   "art": "normal"
+  },
+  {
+   "id": "barren_titan",
+   "art": "normal"
+  },
+  {
+   "id": "barren_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "barren_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "barren_bronze",
+   "art": "normal"
+  },
+  {
+   "id": "barren_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "barren_loetzinn",
+   "art": "normal"
+  },
+  {
+   "id": "barren_elektrum",
+   "art": "normal"
+  },
+  {
+   "id": "barren_invar",
+   "art": "normal"
+  },
+  {
+   "id": "barren_konstantan",
+   "art": "normal"
+  },
+  {
+   "id": "barren_titanstahl",
+   "art": "normal"
+  },
+  {
+   "id": "barren_hartmetall",
+   "art": "normal"
+  },
+  {
+   "id": "barren_supraleiter",
+   "art": "normal"
+  },
+  {
+   "id": "barren_urstahl",
+   "art": "normal"
+  },
+  {
+   "id": "platte_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "platte_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "platte_gold",
+   "art": "normal"
+  },
+  {
+   "id": "platte_zinn",
+   "art": "normal"
+  },
+  {
+   "id": "platte_blei",
+   "art": "normal"
+  },
+  {
+   "id": "platte_silber",
+   "art": "normal"
+  },
+  {
+   "id": "platte_nickel",
+   "art": "normal"
+  },
+  {
+   "id": "platte_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "platte_titan",
+   "art": "normal"
+  },
+  {
+   "id": "platte_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "platte_iridium",
+   "art": "normal"
+  },
+  {
+   "id": "platte_bronze",
+   "art": "normal"
+  },
+  {
+   "id": "platte_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "platte_invar",
+   "art": "normal"
+  },
+  {
+   "id": "platte_titanstahl",
+   "art": "normal"
+  },
+  {
+   "id": "platte_hartmetall",
+   "art": "normal"
+  },
+  {
+   "id": "platte_urstahl",
+   "art": "normal"
+  },
+  {
+   "id": "draht_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "draht_gold",
+   "art": "normal"
+  },
+  {
+   "id": "draht_silber",
+   "art": "normal"
+  },
+  {
+   "id": "draht_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "draht_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "draht_loetzinn",
+   "art": "normal"
+  },
+  {
+   "id": "draht_elektrum",
+   "art": "normal"
+  },
+  {
+   "id": "draht_konstantan",
+   "art": "normal"
+  },
+  {
+   "id": "draht_supraleiter",
+   "art": "normal"
+  },
+  {
+   "id": "zahnrad_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "zahnrad_bronze",
+   "art": "normal"
+  },
+  {
+   "id": "zahnrad_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "zahnrad_titanstahl",
+   "art": "normal"
+  },
+  {
+   "id": "stab_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "stab_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "stab_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "stab_titan",
+   "art": "normal"
+  },
+  {
+   "id": "stab_wolfram",
+   "art": "normal"
+  },
+  {
+   "id": "schraube_eisen",
+   "art": "normal"
+  },
+  {
+   "id": "schraube_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "schraube_titan",
+   "art": "normal"
+  },
+  {
+   "id": "rohr_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "rohr_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "rohr_titan",
+   "art": "normal"
+  },
+  {
+   "id": "folie_kupfer",
+   "art": "normal"
+  },
+  {
+   "id": "folie_aluminium",
+   "art": "normal"
+  },
+  {
+   "id": "folie_gold",
+   "art": "normal"
+  },
+  {
+   "id": "feder_stahl",
+   "art": "normal"
+  },
+  {
+   "id": "staub_kohle",
+   "art": "normal"
+  },
+  {
+   "id": "staub_quarz",
+   "art": "normal"
+  },
+  {
+   "id": "staub_obsidian",
+   "art": "normal"
+  },
+  {
+   "id": "staub_diamant",
+   "art": "normal"
+  },
+  {
+   "id": "staub_schwefel",
+   "art": "normal"
+  },
+  {
+   "id": "staub_salz",
+   "art": "normal"
+  },
+  {
+   "id": "staub_holz",
+   "art": "normal"
+  },
+  {
+   "id": "staub_stein",
+   "art": "normal"
+  },
+  {
+   "id": "erzsand",
+   "art": "normal"
+  },
+  {
+   "id": "druse",
+   "art": "normal"
+  },
+  {
+   "id": "schlacke",
+   "art": "normal"
+  },
+  {
+   "id": "koks",
+   "art": "normal"
+  },
+  {
+   "id": "elektrode",
+   "art": "normal"
+  },
+  {
+   "id": "feuerfestziegel",
+   "art": "normal"
+  },
+  {
+   "id": "tiegel",
+   "art": "normal"
+  },
+  {
+   "id": "gussform",
+   "art": "normal"
+  },
+  {
+   "id": "gehaeuse_1",
+   "art": "normal"
+  },
+  {
+   "id": "gehaeuse_2",
+   "art": "normal"
+  },
+  {
+   "id": "gehaeuse_3",
+   "art": "normal"
+  },
+  {
+   "id": "motor",
+   "art": "normal"
+  },
+  {
+   "id": "motor_stark",
+   "art": "normal"
+  },
+  {
+   "id": "pumpe",
+   "art": "normal"
+  },
+  {
+   "id": "heizspule",
+   "art": "normal"
+  },
+  {
+   "id": "spule",
+   "art": "normal"
+  },
+  {
+   "id": "magnet",
+   "art": "normal"
+  },
+  {
+   "id": "lager",
+   "art": "normal"
+  },
+  {
+   "id": "welle",
+   "art": "normal"
+  },
+  {
+   "id": "ventil",
+   "art": "normal"
+  },
+  {
+   "id": "duese",
+   "art": "normal"
+  },
+  {
+   "id": "filter",
+   "art": "normal"
+  },
+  {
+   "id": "leiterplatte",
+   "art": "normal"
+  },
+  {
+   "id": "schaltkreis_1",
+   "art": "normal"
+  },
+  {
+   "id": "schaltkreis_2",
+   "art": "normal"
+  },
+  {
+   "id": "greifarm",
+   "art": "normal"
+  },
+  {
+   "id": "turbinenrad",
+   "art": "normal"
+  },
+  {
+   "id": "bohrkopf",
+   "art": "normal"
+  },
+  {
+   "id": "saegeblatt",
+   "art": "normal"
+  },
+  {
+   "id": "schleifscheibe",
+   "art": "normal"
+  },
+  {
+   "id": "fraeskopf",
+   "art": "normal"
+  },
+  {
+   "id": "kunststoff",
+   "art": "normal"
+  },
+  {
+   "id": "gummi",
+   "art": "normal"
+  },
+  {
+   "id": "epoxid",
+   "art": "normal"
+  },
+  {
+   "id": "natron",
+   "art": "normal"
+  },
+  {
+   "id": "katalysator",
+   "art": "normal"
+  },
+  {
+   "id": "aktivkohle",
+   "art": "normal"
+  },
+  {
+   "id": "graphit",
+   "art": "normal"
+  },
+  {
+   "id": "siliziumkristall",
+   "art": "normal"
+  },
+  {
+   "id": "tiefenkristall",
+   "art": "normal"
+  },
+  {
+   "id": "dotierstoff",
+   "art": "normal"
+  },
+  {
+   "id": "kohlefaser",
+   "art": "normal"
+  },
+  {
+   "id": "naehrsubstrat",
+   "art": "normal"
+  },
+  {
+   "id": "algen",
+   "art": "normal"
+  },
+  {
+   "id": "biomasse",
+   "art": "normal"
+  },
+  {
+   "id": "zellkultur",
+   "art": "normal"
+  },
+  {
+   "id": "eiweiss",
+   "art": "normal"
+  },
+  {
+   "id": "koeder",
+   "art": "normal"
+  },
+  {
+   "id": "zement",
+   "art": "normal"
+  },
+  {
+   "id": "pressmasse",
+   "art": "normal"
+  },
+  {
+   "id": "isolator",
+   "art": "normal"
+  },
+  {
+   "id": "glasfaser",
+   "art": "normal"
+  },
+  {
+   "id": "fasermatte",
+   "art": "normal"
+  },
+  {
+   "id": "keramik",
+   "art": "normal"
+  },
+  {
+   "id": "linse",
+   "art": "normal"
+  },
+  {
+   "id": "schrott",
+   "art": "normal"
+  },
+  {
+   "id": "blechschrott",
+   "art": "normal"
+  },
+  {
+   "id": "altelektronik",
+   "art": "normal"
+  },
+  {
+   "id": "altkabel",
+   "art": "normal"
+  },
+  {
+   "id": "altbatterie",
+   "art": "normal"
+  },
+  {
+   "id": "altreifen",
+   "art": "normal"
+  },
+  {
+   "id": "altglas",
+   "art": "normal"
+  },
+  {
+   "id": "restmuell",
+   "art": "normal"
+  },
+  {
+   "id": "altplatine",
+   "art": "normal"
+  },
+  {
+   "id": "altkupfer",
+   "art": "normal"
+  },
+  {
+   "id": "metallkorn",
+   "art": "normal"
+  },
+  {
+   "id": "filterstaub",
+   "art": "normal"
+  },
+  {
+   "id": "asche",
+   "art": "normal"
+  },
+  {
+   "id": "schrottballen",
+   "art": "normal"
+  },
+  {
+   "id": "wafer",
+   "art": "normal"
+  },
+  {
+   "id": "wafer_belichtet",
+   "art": "normal"
+  },
+  {
+   "id": "wafer_fertig",
+   "art": "normal"
+  },
+  {
+   "id": "maske",
+   "art": "normal"
+  },
+  {
+   "id": "chip_logik",
+   "art": "normal"
+  },
+  {
+   "id": "chip_speicher",
+   "art": "normal"
+  },
+  {
+   "id": "chip_leistung",
+   "art": "normal"
+  },
+  {
+   "id": "kondensator",
+   "art": "normal"
+  },
+  {
+   "id": "widerstand",
+   "art": "normal"
+  },
+  {
+   "id": "transistor",
+   "art": "normal"
+  },
+  {
+   "id": "platine_fein",
+   "art": "normal"
+  },
+  {
+   "id": "schaltkreis_3",
+   "art": "normal"
+  },
+  {
+   "id": "schaltkreis_4",
+   "art": "normal"
+  },
+  {
+   "id": "datenkabel",
+   "art": "normal"
+  },
+  {
+   "id": "leistungskabel",
+   "art": "normal"
+  },
+  {
+   "id": "steuereinheit",
+   "art": "normal"
+  },
+  {
+   "id": "lasermodul",
+   "art": "normal"
+  },
+  {
+   "id": "akkuzelle",
+   "art": "normal"
+  },
+  {
+   "id": "kristall_geladen",
+   "art": "normal"
+  },
+  {
+   "id": "feldspule",
+   "art": "normal"
+  },
+  {
+   "id": "nanofaser",
+   "art": "normal"
+  },
+  {
+   "id": "vakuumkapsel",
+   "art": "normal"
+  },
+  {
+   "id": "urmaterie",
+   "art": "normal"
+  },
+  {
+   "id": "schaltkreis_5",
+   "art": "normal"
+  },
+  {
+   "id": "plasmazelle",
+   "art": "normal"
+  },
+  {
+   "id": "ausbau_2",
+   "art": "ausbau",
+   "stufe": 2
+  },
+  {
+   "id": "ausbau_3",
+   "art": "ausbau",
+   "stufe": 3
+  },
+  {
+   "id": "ausbau_4",
+   "art": "ausbau",
+   "stufe": 4
+  },
+  {
+   "id": "ausbau_5",
+   "art": "ausbau",
+   "stufe": 5
+  },
+  {
+   "id": "bauplan_zerlegen",
+   "art": "bauplan",
+   "halle": "zerlegen"
+  },
+  {
+   "id": "bauplan_schmelzen",
+   "art": "bauplan",
+   "halle": "schmelzen"
+  },
+  {
+   "id": "bauplan_mechanik",
+   "art": "bauplan",
+   "halle": "mechanik"
+  },
+  {
+   "id": "bauplan_chemie",
+   "art": "bauplan",
+   "halle": "chemie"
+  },
+  {
+   "id": "bauplan_leben",
+   "art": "bauplan",
+   "halle": "leben"
+  },
+  {
+   "id": "bauplan_baustoffe",
+   "art": "bauplan",
+   "halle": "baustoffe"
+  },
+  {
+   "id": "bauplan_recycling",
+   "art": "bauplan",
+   "halle": "recycling"
+  },
+  {
+   "id": "bauplan_elektronik",
+   "art": "bauplan",
+   "halle": "elektronik"
+  },
+  {
+   "id": "bauplan_hochtechnik",
+   "art": "bauplan",
+   "halle": "hochtechnik"
+  },
+  {
+   "id": "meister_zerlegen",
+   "art": "normal",
+   "halle": "zerlegen"
+  },
+  {
+   "id": "meister_schmelzen",
+   "art": "normal",
+   "halle": "schmelzen"
+  },
+  {
+   "id": "meister_mechanik",
+   "art": "normal",
+   "halle": "mechanik"
+  },
+  {
+   "id": "meister_chemie",
+   "art": "normal",
+   "halle": "chemie"
+  },
+  {
+   "id": "meister_leben",
+   "art": "normal",
+   "halle": "leben"
+  },
+  {
+   "id": "meister_baustoffe",
+   "art": "normal",
+   "halle": "baustoffe"
+  },
+  {
+   "id": "meister_recycling",
+   "art": "normal",
+   "halle": "recycling"
+  },
+  {
+   "id": "meister_elektronik",
+   "art": "normal",
+   "halle": "elektronik"
+  },
+  {
+   "id": "meister_hochtechnik",
+   "art": "normal",
+   "halle": "hochtechnik"
+  }
+ ],
+ "fluide": [
+  {
+   "id": "rohoel",
+   "farbe": 2761504,
+   "gas": false
+  },
+  {
+   "id": "diesel",
+   "farbe": 13146682,
+   "gas": false
+  },
+  {
+   "id": "naphtha",
+   "farbe": 14205040,
+   "gas": false
+  },
+  {
+   "id": "schmierstoff",
+   "farbe": 10517024,
+   "gas": false
+  },
+  {
+   "id": "biooel",
+   "farbe": 11057210,
+   "gas": false
+  },
+  {
+   "id": "alkohol",
+   "farbe": 14999792,
+   "gas": false
+  },
+  {
+   "id": "metallsole",
+   "farbe": 7244428,
+   "gas": false
+  },
+  {
+   "id": "schwefelsaeure",
+   "farbe": 15261498,
+   "gas": false
+  },
+  {
+   "id": "salzsaeure",
+   "farbe": 13164682,
+   "gas": false
+  },
+  {
+   "id": "natronlauge",
+   "farbe": 12110056,
+   "gas": false
+  },
+  {
+   "id": "flotationsmittel",
+   "farbe": 14203040,
+   "gas": false
+  },
+  {
+   "id": "kunstharz",
+   "farbe": 13138474,
+   "gas": false
+  },
+  {
+   "id": "fotolack",
+   "farbe": 11549304,
+   "gas": false
+  },
+  {
+   "id": "aetzmittel",
+   "farbe": 6998090,
+   "gas": false
+  },
+  {
+   "id": "reinstwasser",
+   "farbe": 11065592,
+   "gas": false
+  },
+  {
+   "id": "kuehlmittel",
+   "farbe": 3848408,
+   "gas": false
+  },
+  {
+   "id": "fluessigstickstoff",
+   "farbe": 13166840,
+   "gas": false
+  },
+  {
+   "id": "naehrloesung",
+   "farbe": 8042570,
+   "gas": false
+  },
+  {
+   "id": "abwasser",
+   "farbe": 6974026,
+   "gas": false
+  },
+  {
+   "id": "erdgas",
+   "farbe": 14215368,
+   "gas": true
+  },
+  {
+   "id": "biogas",
+   "farbe": 11061370,
+   "gas": true
+  },
+  {
+   "id": "wasserstoff",
+   "farbe": 15266040,
+   "gas": true
+  },
+  {
+   "id": "sauerstoff",
+   "farbe": 12114168,
+   "gas": true
+  },
+  {
+   "id": "stickstoff",
+   "farbe": 13160680,
+   "gas": true
+  },
+  {
+   "id": "chlor",
+   "farbe": 13166682,
+   "gas": true
+  },
+  {
+   "id": "ammoniak",
+   "farbe": 11069656,
+   "gas": true
+  },
+  {
+   "id": "ethen",
+   "farbe": 15259832,
+   "gas": true
+  },
+  {
+   "id": "argon",
+   "farbe": 12098280,
+   "gas": true
+  },
+  {
+   "id": "plasma",
+   "farbe": 15761648,
+   "gas": true
+  }
+ ],
+ "bloecke": [
+  {
+   "id": "werkbeton",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "werkbeton_glatt",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "werkbeton_ziegel",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "werkbeton_fliese",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "werkbeton_dunkel",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "werkbeton_saeule",
+   "art": "saeule",
+   "licht": 0
+  },
+  {
+   "id": "werkbeton_treppe",
+   "art": "treppe",
+   "licht": 0,
+   "von": "werkbeton"
+  },
+  {
+   "id": "werkbeton_stufe",
+   "art": "stufe",
+   "licht": 0,
+   "von": "werkbeton"
+  },
+  {
+   "id": "werkbeton_ziegel_treppe",
+   "art": "treppe",
+   "licht": 0,
+   "von": "werkbeton_ziegel"
+  },
+  {
+   "id": "werkbeton_ziegel_stufe",
+   "art": "stufe",
+   "licht": 0,
+   "von": "werkbeton_ziegel"
+  },
+  {
+   "id": "werkbeton_dunkel_treppe",
+   "art": "treppe",
+   "licht": 0,
+   "von": "werkbeton_dunkel"
+  },
+  {
+   "id": "werkbeton_dunkel_stufe",
+   "art": "stufe",
+   "licht": 0,
+   "von": "werkbeton_dunkel"
+  },
+  {
+   "id": "warnstreifen",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "warnstreifen_rot",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "stahlboden",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "stahlboden_treppe",
+   "art": "treppe",
+   "licht": 0,
+   "von": "stahlboden"
+  },
+  {
+   "id": "stahlboden_stufe",
+   "art": "stufe",
+   "licht": 0,
+   "von": "stahlboden"
+  },
+  {
+   "id": "riffelblech",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "gitterrost",
+   "art": "gitter",
+   "licht": 0
+  },
+  {
+   "id": "lueftungsgitter",
+   "art": "gitter",
+   "licht": 0
+  },
+  {
+   "id": "stahltraeger",
+   "art": "saeule",
+   "licht": 0
+  },
+  {
+   "id": "stahlwand",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "rostblech",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "wellblech",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "kabelschacht",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "rohrwand",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "bleiwand",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "werkglas",
+   "art": "glas",
+   "licht": 0
+  },
+  {
+   "id": "werkglas_gerahmt",
+   "art": "glas",
+   "licht": 0
+  },
+  {
+   "id": "reinraumglas",
+   "art": "glas",
+   "licht": 0
+  },
+  {
+   "id": "reinraumwand",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "fliese_weiss",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "fliese_schwarz",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "fliese_schach",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "gummiboden",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "wandpaneel",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "akustikpaneel",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "schrottwand",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "kristallblock",
+   "art": "voll",
+   "licht": 10
+  },
+  {
+   "id": "leuchte_zerlegen",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_schmelzen",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_mechanik",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_chemie",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_leben",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_baustoffe",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_recycling",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_elektronik",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "leuchte_hochtechnik",
+   "art": "lampe",
+   "licht": 15
+  },
+  {
+   "id": "block_zinn",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_blei",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_silber",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_nickel",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_aluminium",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_lithium",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_kobalt",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_titan",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_wolfram",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_iridium",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_bronze",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_stahl",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_loetzinn",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_elektrum",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_invar",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_konstantan",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_titanstahl",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_hartmetall",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_supraleiter",
+   "art": "voll",
+   "licht": 0
+  },
+  {
+   "id": "block_urstahl",
+   "art": "voll",
+   "licht": 0
+  }
+ ],
+ "bohrer": [
+  {
+   "ab": 0,
+   "funde": [
+    {
+     "item": "minecraft:coal",
+     "gewicht": 26
+    },
+    {
+     "item": "minecraft:raw_iron",
+     "gewicht": 32
+    },
+    {
+     "item": "minecraft:raw_copper",
+     "gewicht": 20
+    },
+    {
+     "item": "bunkerwerk:roh_zinn",
+     "gewicht": 8
+    },
+    {
+     "item": "minecraft:clay_ball",
+     "gewicht": 6
+    },
+    {
+     "item": "minecraft:flint",
+     "gewicht": 3
+    },
+    {
+     "item": "minecraft:redstone",
+     "gewicht": 5
+    }
+   ]
+  },
+  {
+   "ab": 16,
+   "funde": [
+    {
+     "item": "minecraft:coal",
+     "gewicht": 22
+    },
+    {
+     "item": "minecraft:raw_iron",
+     "gewicht": 27
+    },
+    {
+     "item": "minecraft:raw_copper",
+     "gewicht": 16
+    },
+    {
+     "item": "bunkerwerk:roh_zinn",
+     "gewicht": 9
+    },
+    {
+     "item": "bunkerwerk:roh_blei",
+     "gewicht": 7
+    },
+    {
+     "item": "minecraft:redstone",
+     "gewicht": 9
+    },
+    {
+     "item": "minecraft:clay_ball",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:quartz",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:certus_quartz_crystal",
+     "gewicht": 5
+    },
+    {
+     "item": "ae2:sky_stone_block",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:raw_gold",
+     "gewicht": 3
+    }
+   ]
+  },
+  {
+   "ab": 48,
+   "funde": [
+    {
+     "item": "minecraft:coal",
+     "gewicht": 18
+    },
+    {
+     "item": "minecraft:raw_iron",
+     "gewicht": 22
+    },
+    {
+     "item": "minecraft:raw_copper",
+     "gewicht": 13
+    },
+    {
+     "item": "bunkerwerk:roh_zinn",
+     "gewicht": 8
+    },
+    {
+     "item": "bunkerwerk:roh_blei",
+     "gewicht": 7
+    },
+    {
+     "item": "bunkerwerk:roh_silber",
+     "gewicht": 5
+    },
+    {
+     "item": "bunkerwerk:roh_nickel",
+     "gewicht": 7
+    },
+    {
+     "item": "bunkerwerk:roh_aluminium",
+     "gewicht": 8
+    },
+    {
+     "item": "minecraft:redstone",
+     "gewicht": 9
+    },
+    {
+     "item": "minecraft:lapis_lazuli",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:quartz",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:certus_quartz_crystal",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:sky_stone_block",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:raw_gold",
+     "gewicht": 5
+    },
+    {
+     "item": "bunkerwerk:druse",
+     "gewicht": 3
+    },
+    {
+     "item": "bunkerwerk:staub_schwefel",
+     "gewicht": 5
+    }
+   ]
+  },
+  {
+   "ab": 96,
+   "funde": [
+    {
+     "item": "minecraft:coal",
+     "gewicht": 15
+    },
+    {
+     "item": "minecraft:raw_iron",
+     "gewicht": 20
+    },
+    {
+     "item": "minecraft:raw_copper",
+     "gewicht": 12
+    },
+    {
+     "item": "bunkerwerk:roh_zinn",
+     "gewicht": 8
+    },
+    {
+     "item": "bunkerwerk:roh_blei",
+     "gewicht": 7
+    },
+    {
+     "item": "bunkerwerk:roh_silber",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:roh_nickel",
+     "gewicht": 8
+    },
+    {
+     "item": "bunkerwerk:roh_aluminium",
+     "gewicht": 9
+    },
+    {
+     "item": "bunkerwerk:roh_lithium",
+     "gewicht": 5
+    },
+    {
+     "item": "bunkerwerk:roh_kobalt",
+     "gewicht": 5
+    },
+    {
+     "item": "bunkerwerk:roh_titan",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:redstone",
+     "gewicht": 9
+    },
+    {
+     "item": "minecraft:lapis_lazuli",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:quartz",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:certus_quartz_crystal",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:sky_stone_block",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:raw_gold",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:druse",
+     "gewicht": 4
+    },
+    {
+     "item": "bunkerwerk:staub_schwefel",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:diamond",
+     "gewicht": 2
+    },
+    {
+     "item": "minecraft:emerald",
+     "gewicht": 1
+    },
+    {
+     "item": "minecraft:glowstone_dust",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:obsidian",
+     "gewicht": 3
+    }
+   ]
+  },
+  {
+   "ab": 192,
+   "funde": [
+    {
+     "item": "minecraft:coal",
+     "gewicht": 12
+    },
+    {
+     "item": "minecraft:raw_iron",
+     "gewicht": 18
+    },
+    {
+     "item": "minecraft:raw_copper",
+     "gewicht": 12
+    },
+    {
+     "item": "bunkerwerk:roh_zinn",
+     "gewicht": 8
+    },
+    {
+     "item": "bunkerwerk:roh_blei",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:roh_silber",
+     "gewicht": 7
+    },
+    {
+     "item": "bunkerwerk:roh_nickel",
+     "gewicht": 8
+    },
+    {
+     "item": "bunkerwerk:roh_aluminium",
+     "gewicht": 10
+    },
+    {
+     "item": "bunkerwerk:roh_lithium",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:roh_kobalt",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:roh_titan",
+     "gewicht": 7
+    },
+    {
+     "item": "bunkerwerk:roh_wolfram",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:roh_iridium",
+     "gewicht": 2
+    },
+    {
+     "item": "minecraft:redstone",
+     "gewicht": 8
+    },
+    {
+     "item": "minecraft:lapis_lazuli",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:quartz",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:certus_quartz_crystal",
+     "gewicht": 6
+    },
+    {
+     "item": "ae2:sky_stone_block",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:raw_gold",
+     "gewicht": 7
+    },
+    {
+     "item": "bunkerwerk:druse",
+     "gewicht": 6
+    },
+    {
+     "item": "bunkerwerk:staub_schwefel",
+     "gewicht": 5
+    },
+    {
+     "item": "minecraft:diamond",
+     "gewicht": 3
+    },
+    {
+     "item": "minecraft:emerald",
+     "gewicht": 2
+    },
+    {
+     "item": "minecraft:glowstone_dust",
+     "gewicht": 4
+    },
+    {
+     "item": "minecraft:obsidian",
+     "gewicht": 3
+    }
+   ]
+  }
+ ],
+ "schrott": [
+  {
+   "item": "bunkerwerk:schrott",
+   "gewicht": 40
+  },
+  {
+   "item": "bunkerwerk:blechschrott",
+   "gewicht": 20
+  },
+  {
+   "item": "bunkerwerk:altelektronik",
+   "gewicht": 14
+  },
+  {
+   "item": "bunkerwerk:altkabel",
+   "gewicht": 12
+  },
+  {
+   "item": "bunkerwerk:altbatterie",
+   "gewicht": 7
+  },
+  {
+   "item": "bunkerwerk:altreifen",
+   "gewicht": 6
+  },
+  {
+   "item": "bunkerwerk:altglas",
+   "gewicht": 10
+  },
+  {
+   "item": "bunkerwerk:restmuell",
+   "gewicht": 16
+  }
+ ],
+ "brunnen": [
+  {
+   "ab": 0,
+   "fluid": "minecraft:water",
+   "menge": 1000
+  },
+  {
+   "ab": 1,
+   "fluid": "bunkerwerk:rohoel",
+   "menge": 250
+  },
+  {
+   "ab": 2,
+   "fluid": "bunkerwerk:erdgas",
+   "menge": 250
+  },
+  {
+   "ab": 3,
+   "fluid": "bunkerwerk:metallsole",
+   "menge": 250
+  }
+ ],
+ "brennwert": {
+  "bunkerwerk:rohoel": 40,
+  "bunkerwerk:diesel": 100,
+  "bunkerwerk:biooel": 80,
+  "bunkerwerk:erdgas": 60,
+  "bunkerwerk:biogas": 60,
+  "bunkerwerk:wasserstoff": 50,
+  "bunkerwerk:ethen": 90
+ },
+ "meister": [
+  "zerlegen",
+  "schmelzen",
+  "mechanik",
+  "chemie",
+  "leben",
+  "baustoffe",
+  "recycling",
+  "elektronik",
+  "hochtechnik"
+ ],
+ "startkiste": [
+  {
+   "item": "bunkerwerk:tunnelbohrer",
+   "anzahl": 1
+  },
+  {
+   "item": "bunkerwerk:schwungrad",
+   "anzahl": 1
+  },
+  {
+   "item": "bunkerwerk:leitung",
+   "anzahl": 32
+  },
+  {
+   "item": "minecraft:coal",
+   "anzahl": 64
+  },
+  {
+   "item": "minecraft:bread",
+   "anzahl": 32
+  },
+  {
+   "item": "minecraft:torch",
+   "anzahl": 64
+  },
+  {
+   "item": "minecraft:iron_pickaxe",
+   "anzahl": 1
+  },
+  {
+   "item": "minecraft:iron_axe",
+   "anzahl": 1
+  },
+  {
+   "item": "minecraft:iron_shovel",
+   "anzahl": 1
+  },
+  {
+   "item": "minecraft:bucket",
+   "anzahl": 2
+  },
+  {
+   "item": "minecraft:crafting_table",
+   "anzahl": 1
+  },
+  {
+   "item": "minecraft:furnace",
+   "anzahl": 1
+  },
+  {
+   "item": "minecraft:chest",
+   "anzahl": 2
+  },
+  {
+   "item": "minecraft:oak_sapling",
+   "anzahl": 8
+  },
+  {
+   "item": "minecraft:wheat_seeds",
+   "anzahl": 16
+  },
+  {
+   "item": "minecraft:carrot",
+   "anzahl": 8
+  },
+  {
+   "item": "minecraft:potato",
+   "anzahl": 8
+  },
+  {
+   "item": "minecraft:sugar_cane",
+   "anzahl": 4
+  },
+  {
+   "item": "minecraft:bone_meal",
+   "anzahl": 32
+  },
+  {
+   "item": "minecraft:dirt",
+   "anzahl": 32
+  },
+  {
+   "item": "minecraft:oak_log",
+   "anzahl": 16
+  },
+  {
+   "item": "minecraft:redstone",
+   "anzahl": 16
+  }
+ ]
+}
