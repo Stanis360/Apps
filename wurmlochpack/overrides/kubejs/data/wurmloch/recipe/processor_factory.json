@@ -1,0 +1,40 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:ring_3",
+      "count": 1
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 8
+    },
+    {
+      "item": "ae2:inscriber",
+      "count": 8
+    },
+    {
+      "item": "ae2:logic_processor",
+      "count": 16
+    },
+    {
+      "item": "ae2:calculation_processor",
+      "count": 16
+    },
+    {
+      "item": "ae2:engineering_processor",
+      "count": 16
+    },
+    {
+      "item": "wurmloch:frame_light",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:processor_factory",
+    "count": 1
+  },
+  "energy": 800000,
+  "time": 300,
+  "tier": 3
+}

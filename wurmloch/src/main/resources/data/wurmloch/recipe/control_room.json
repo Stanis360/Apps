@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DGD",
+    "GLG",
+    "MRM"
+  ],
+  "key": {
+    "D": {
+      "item": "wurmloch:frame_dark"
+    },
+    "G": {
+      "tag": "c:glass_panes"
+    },
+    "L": {
+      "item": "wurmloch:frame_lamp"
+    },
+    "M": {
+      "item": "wurmloch:warped_alloy"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "result": {
+    "id": "wurmloch:control_room",
+    "count": 1
+  }
+}

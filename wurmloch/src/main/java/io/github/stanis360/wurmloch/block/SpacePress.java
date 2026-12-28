@@ -27,8 +27,7 @@ final class SpacePress extends Machine {
         if (lookAgain) {
             lookAgain = false;
             PressRecipe before = recipe;
-            recipe = level.getRecipeManager().getRecipeFor(ModContent.PRESSING.get(), new PressRecipe.Input(inputs()), level)
-                    .map(holder -> holder.value()).orElse(null);
+            recipe = PressRecipe.of(level, false).filter(r -> r.matches(new PressRecipe.Input(inputs()), level)).findFirst().orElse(null);
             if (recipe != before) {
                 progress = 0;
             }
@@ -52,13 +51,9 @@ final class SpacePress extends Machine {
         return Status.RUNNING;
     }
 
-    private List<ItemStack> inputs() {
-        return java.util.stream.IntStream.range(0, kind.inputs).mapToObj(items::getStackInSlot).toList();
-    }
-
     /** Große Aufträge brauchen mehr Strom auf einmal als andere kleine Maschinen. */
     @Override
     public int energyCapacity() {
-        return Math.max(super.energyCapacity(), new int[]{40_000, 200_000, 2_000_000, 20_000_000, 100_000_000, 500_000_000}[tier - 1]);
+        return Math.max(super.energyCapacity(), new int[]{40_000, 200_000, 2_000_000, 20_000_000, 100_000_000, 500_000_000, 2_000_000_000}[tier - 1]);
     }
 }

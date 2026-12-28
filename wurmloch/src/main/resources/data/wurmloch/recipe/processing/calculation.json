@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "ae2:certus_quartz_crystal",
+      "count": 1
+    },
+    {
+      "tag": "c:silicon",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2:calculation_processor",
+    "count": 1
+  },
+  "tier": 3,
+  "factory": true
+}

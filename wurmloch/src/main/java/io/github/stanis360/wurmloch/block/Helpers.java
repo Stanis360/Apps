@@ -64,7 +64,7 @@ final class Helpers {
     }
 
     private abstract static class Hand extends Machine {
-        private static final int[] TICKS = {40, 20, 10, 5, 2, 1};
+        private static final int[] TICKS = {40, 20, 10, 5, 2, 1, 1};
 
         Hand(Kind kind, BlockPos pos, BlockState state) {
             super(kind, pos, state);
@@ -155,7 +155,7 @@ final class Helpers {
 
     /** Holt Wasser oder Lava aus der anderen Welt und reicht sie an die Nachbarn weiter. */
     static final class SpringHole extends Machine {
-        private static final int[][] RATE = {{50, 2}, {200, 10}, {1_000, 50}, {5_000, 250}, {20_000, 1_000}, {80_000, 4_000}};
+        private static final int[][] RATE = {{50, 2}, {200, 10}, {1_000, 50}, {5_000, 250}, {20_000, 1_000}, {80_000, 4_000}, {320_000, 16_000}};
         private final FluidTank tank = new FluidTank(16_000) {
             @Override
             protected void onContentsChanged() {

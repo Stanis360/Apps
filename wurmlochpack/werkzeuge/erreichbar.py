@@ -3,7 +3,7 @@
 Aufruf: python3 werkzeuge/erreichbar.py export_recipes.json export_stapel.json mods-ordner
 Den Export schreibt werkzeuge/export.js auf einem Testserver.
 
-Geht die sechs Stufen der Wurmlöcher durch: Jede Stufe öffnet neue Funde und die Rezepte der Raumpresse bis zu dieser Stufe.
+Geht die sieben Stufen der Wurmlöcher durch: Jede Stufe öffnet neue Funde und die Rezepte der Raumpresse bis zu dieser Stufe.
 Mengen, Strom, Flüssigkeiten und Gase werden nicht geprüft.
 """
 import json
@@ -42,6 +42,7 @@ FOLGEN = {  # was man bekommt, sobald man etwas anderes hat
     "ae2wtlib:wireless_pattern_encoding_terminal": "ae2wtlib:wireless_universal_terminal",
     "mekanism:thermal_evaporation_controller": "mekanism:dust_lithium",
     "ae2:charged_certus_quartz_crystal": "ae2:fluix_crystal", "ae2:condenser": "ae2:matter_ball ae2:singularity",
+    "wurmloch:eternal_wormhole": "wurmloch:eternity_shard",
     "extendedae:entro_seed": "extendedae:entro_crystal extendedae:entro_shard extendedae:entro_dust",
 }
 for holz in "oak birch spruce jungle acacia dark_oak cherry".split():
@@ -155,7 +156,7 @@ def main():
     zerlegt = [(r["tier"] if r["type"] == "wurmloch:pressing" else 1, *zerlege(r, tags)) for r in roh.values()]
     zerlegt = [z for z in zerlegt if z[1] and z[2]]
     habe, erreicht = set(map(voll, WINZIG)), {}
-    for stufe in range(1, 7):
+    for stufe in range(1, 8):
         if stufe > 1 and f"wurmloch:ring_{stufe}" not in habe:
             print(f"Stufe {stufe} ist nicht erreichbar")
             break

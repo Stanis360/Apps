@@ -57,6 +57,8 @@ public final class ModContent {
     public static final Supplier<DataComponentType<ResourceLocation>> CAUGHT = COMPONENTS.registerComponentType("caught",
             b -> b.persistent(ResourceLocation.CODEC).networkSynchronized(ResourceLocation.STREAM_CODEC));
     public static final TagKey<Item> GROWS = TagKey.create(Registries.ITEM, Wurmloch.id("grows"));
+    /** Woraus die Rahmen der Fabriken bestehen dürfen. */
+    public static final TagKey<Block> FRAMES = TagKey.create(Registries.BLOCK, Wurmloch.id("frames"));
     public static final TagKey<Item> NOT_FETCHABLE = TagKey.create(Registries.ITEM, Wurmloch.id("not_fetchable"));
 
     public static final Map<Kind, DeferredBlock<MachineBlock>> MACHINES = new EnumMap<>(Kind.class);
@@ -67,7 +69,7 @@ public final class ModContent {
             DeferredBlock<MachineBlock> block = BLOCKS.registerBlock(kind.id(), p -> new MachineBlock(kind, p), look(MapColor.COLOR_PURPLE, 2.5f)
                     .lightLevel(s -> kind.big ? 12 : 8).noOcclusion());
             MACHINES.put(kind, block);
-            ITEMS.register(kind.id(), () -> new MachineItem(block.get(), new Item.Properties().rarity(kind == Kind.ETERNAL_WORMHOLE ? Rarity.EPIC : Rarity.COMMON)));
+            ITEMS.register(kind.id(), () -> new MachineItem(block.get(), new Item.Properties().rarity(kind.maxTier == 1 && kind.power != Kind.Power.NONE ? Rarity.EPIC : Rarity.COMMON)));
             MACHINE_ENTITIES.put(kind, ENTITIES.register(kind.id(),
                     () -> BlockEntityType.Builder.of((pos, state) -> Machine.create(kind, pos, state), block.get()).build(null)));
         }
@@ -91,6 +93,8 @@ public final class ModContent {
     public static final DeferredItem<HintItem> EXOTIC = hint("exotic_matter", Rarity.RARE);
     public static final DeferredItem<HintItem> NULLPOINT = hint("nullpoint", Rarity.EPIC);
     private static final List<DeferredItem<HintItem>> RINGS = IntStream.rangeClosed(2, Kind.MAX_TIER).mapToObj(t -> hint("ring_" + t, Rarity.values()[Math.min(3, t / 2)])).toList();
+    /** Kommt nur aus dem offenen Ewigen Wurmloch und ist die Grundlage für alles danach. */
+    public static final DeferredItem<HintItem> ETERNITY = hint("eternity_shard", Rarity.EPIC);
     public static final DeferredItem<HintItem> BLANK_LENS = hint("lens_blank", Rarity.COMMON);
     public static final List<DeferredItem<LensItem>> LENSES = Stream.of(Worlds.Lens.values()).map(lens ->
             ITEMS.registerItem("lens_" + lens.name().toLowerCase(Locale.ROOT), p -> new LensItem(lens, p), new Item.Properties().stacksTo(1))).toList();

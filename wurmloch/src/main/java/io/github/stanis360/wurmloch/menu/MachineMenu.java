@@ -1,10 +1,14 @@
 package io.github.stanis360.wurmloch.menu;
 
+import io.github.stanis360.wurmloch.Kind;
 import io.github.stanis360.wurmloch.ModContent;
+import io.github.stanis360.wurmloch.block.ControlRoom;
 import io.github.stanis360.wurmloch.block.Machine;
 import io.github.stanis360.wurmloch.block.Status;
+import io.github.stanis360.wurmloch.net.OverviewPayload;
 import java.util.function.LongSupplier;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -13,6 +17,8 @@ import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
 
 /** Ein Menü für alle Maschinen. Die Zahl der Fächer und Knöpfe bestimmt seine Höhe. */
 public final class MachineMenu extends AbstractContainerMenu {
@@ -23,6 +29,11 @@ public final class MachineMenu extends AbstractContainerMenu {
     public static final int BUTTON_UPGRADE = 100;
 
     public final Machine machine;
+    private final Player viewer;
+    /** Nur in der Leitzentrale, kommt einmal pro Sekunde vom Server. */
+    @Nullable
+    public OverviewPayload overview;
+    private int sinceOverview = 20;
     private final long[] synced = new long[7];
 
     public MachineMenu(int id, Inventory inventory, RegistryFriendlyByteBuf data) {
@@ -32,6 +43,7 @@ public final class MachineMenu extends AbstractContainerMenu {
     public MachineMenu(int id, Inventory inventory, Machine machine) {
         super(ModContent.MENU.get(), id);
         this.machine = machine;
+        viewer = inventory.player;
         int in = machine.kind.inputs;
         int out = machine.kind.outputs;
         int inColumns = in == 8 ? 4 : columns(in);
@@ -43,12 +55,14 @@ public final class MachineMenu extends AbstractContainerMenu {
             addSlot(new SlotItemHandler(machine.items(), in + i, WIDTH - 8 - (outColumns - i % outColumns) * 18, SLOTS_Y + i / outColumns * 18));
         }
         int y = inventoryY(machine);
-        for (int row = 0; row < 3; row++) {
+        // Die Leitzentrale zeigt nur an und braucht den Platz selbst.
+        boolean inventoryShown = machine.kind != Kind.CONTROL_ROOM;
+        for (int row = 0; row < 3 && inventoryShown; row++) {
             for (int col = 0; col < 9; col++) {
                 addSlot(new Slot(inventory, 9 + row * 9 + col, 26 + col * 18, y + row * 18));
             }
         }
-        for (int col = 0; col < 9; col++) {
+        for (int col = 0; col < 9 && inventoryShown; col++) {
             addSlot(new Slot(inventory, col, 26 + col * 18, y + 58));
         }
         sync(0, () -> machine.energy().getEnergyStored());
@@ -58,6 +72,15 @@ public final class MachineMenu extends AbstractContainerMenu {
         sync(4, machine::extra);
         sync(5, () -> machine.status().ordinal());
         sync(6, () -> machine.tier() * 100L + machine.choice());
+    }
+
+    @Override
+    public void broadcastChanges() {
+        super.broadcastChanges();
+        if (machine instanceof ControlRoom room && viewer instanceof ServerPlayer player && ++sinceOverview >= 20) {
+            sinceOverview = 0;
+            PacketDistributor.sendToPlayer(player, room.overview(containerId, player));
+        }
     }
 
     private static int columns(int slots) {
@@ -139,7 +162,8 @@ public final class MachineMenu extends AbstractContainerMenu {
             }
             return false;
         }
-        machine.choose(id);
+        machine.choose(id, player);
+        sinceOverview = 20;
         return true;
     }
 

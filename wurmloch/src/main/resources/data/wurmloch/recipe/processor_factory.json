@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:ring_3",
+      "count": 1
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 8
+    },
+    {
+      "item": "minecraft:crafter",
+      "count": 4
+    },
+    {
+      "item": "minecraft:quartz_block",
+      "count": 32
+    },
+    {
+      "item": "wurmloch:frame_light",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:processor_factory",
+    "count": 1
+  },
+  "energy": 400000,
+  "time": 300,
+  "tier": 3
+}

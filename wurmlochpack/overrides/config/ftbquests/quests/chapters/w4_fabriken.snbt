@@ -1,0 +1,217 @@
+{
+	autofocus_id: "2FA0443B144DA93D"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "w4_fabriken"
+	group: "2FFE71BC63798E2F"
+	icon: {
+		id: "wurmloch:giant_smelter"
+	}
+	id: "5B319E403A70B645"
+	order_index: 9
+	quest_links: [ ]
+	quests: [
+		{
+			id: "2FA0443B144DA93D"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: -2.0d
+			tasks: [
+				{
+					id: "439DCE933380EA03"
+					item: {
+						count: 1
+						id: "wurmloch:control_room"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3DCBE69A52DF98E5"
+					type: "xp"
+					xp: 40
+				}
+			]
+			dependencies: [
+				"6736738E36D36233"
+			]
+		}
+		{
+			id: "3FD8DD7E605378BB"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "56BE3B4DD29856FB"
+					item: {
+						count: 1
+						id: "ae2:interface"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "03713A67822EA707"
+					type: "xp"
+					xp: 60
+				}
+			]
+			dependencies: [
+				"2FA0443B144DA93D"
+				"3743AEB2D5AB8F57"
+			]
+			optional: true
+		}
+		{
+			id: "6A65488C02F681FF"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "52981C421B07B42B"
+					item: {
+						count: 1
+						id: "wurmloch:giant_smelter"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "51ECB5CAF53C9FC3"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"13CEFA47CC271E75"
+			]
+		}
+		{
+			id: "39BB3D787771F8D5"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "61E1FC22D6D58DB3"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "01879069EF3C7D41"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "79FCBFB5359584DF"
+					item: {
+						count: 1
+						id: "wurmloch:frame_light"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"6A65488C02F681FF"
+			]
+			icon: {
+				id: "wurmloch:frame_brass"
+			}
+		}
+		{
+			id: "30E40E2571B5EC7B"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 2.0d
+			tasks: [
+				{
+					id: "7996DAF2EDE3335B"
+					item: {
+						count: 1
+						id: "wurmloch:processor_factory"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1558035314884603"
+					type: "xp"
+					xp: 100
+				}
+			]
+			dependencies: [
+				"13CEFA47CC271E75"
+				"3ACC42B969A312B5"
+			]
+		}
+		{
+			id: "637F1A68EA9545B7"
+			shape: "diamond"
+			size: 1.25d
+			x: 5.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "7727A9F666D7D145"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "043601049A816297"
+					type: "xp"
+					xp: 200
+				}
+			]
+			dependencies: [
+				"39BB3D787771F8D5"
+				"727D473EBCB5889F"
+			]
+			icon: {
+				id: "wurmloch:ring_4"
+			}
+			optional: true
+		}
+		{
+			id: "632A7E2FDD9715FD"
+			shape: "diamond"
+			size: 1.25d
+			x: 7.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "0EF067AE1D2058DF"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "6D0535959008270F"
+					type: "xp"
+					xp: 500
+				}
+			]
+			dependencies: [
+				"637F1A68EA9545B7"
+				"565F70607BCED911"
+			]
+			icon: {
+				id: "wurmloch:ring_6"
+			}
+			optional: true
+		}
+	]
+}

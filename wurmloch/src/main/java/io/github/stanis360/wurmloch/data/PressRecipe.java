@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.stanis360.wurmloch.ModContent;
 import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -13,6 +14,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -20,8 +22,8 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** Rezept der Raumpresse. Zutaten dürfen über mehrere Fächer verteilt sein und mehr als einen Stapel brauchen. */
-public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, int energy, int time, int tier) implements Recipe<PressRecipe.Input> {
+/** Rezept der Raumpresse oder, mit factory, der Prozessorfabrik. Zutaten dürfen über mehrere Fächer verteilt sein und mehr als einen Stapel brauchen. */
+public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, int energy, int time, int tier, boolean factory) implements Recipe<PressRecipe.Input> {
     public record Input(List<ItemStack> stacks) implements RecipeInput {
         @Override
         public ItemStack getItem(int index) {
@@ -34,6 +36,11 @@ public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, i
         }
     }
 
+    /** Alle Rezepte einer der beiden Maschinen. */
+    public static Stream<PressRecipe> of(Level level, boolean factory) {
+        return level.getRecipeManager().getAllRecipesFor(ModContent.PRESSING.get()).stream().map(RecipeHolder::value).filter(r -> r.factory == factory);
+    }
+
     @Override
     public boolean matches(Input input, Level level) {
         // Jeder Gegenstand im Fach muss zum Rezept gehören, sonst träfe ein kleines Rezept auch auf fremde Zutaten zu.
@@ -42,7 +49,12 @@ public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, i
                 return false;
             }
         }
-        return ingredients.stream().allMatch(i -> input.stacks().stream().filter(s -> i.ingredient().test(s)).mapToInt(ItemStack::getCount).sum() >= i.count());
+        return enough(input.stacks());
+    }
+
+    /** Reicht der Inhalt für einmal, egal was sonst noch dabeiliegt? */
+    public boolean enough(List<ItemStack> stacks) {
+        return ingredients.stream().allMatch(i -> stacks.stream().filter(s -> i.ingredient().test(s)).mapToInt(ItemStack::getCount).sum() >= i.count());
     }
 
     public void consume(ItemStackHandler items, int slots) {
@@ -97,10 +109,11 @@ public record PressRecipe(List<SizedIngredient> ingredients, ItemStack result, i
                 ItemStack.STRICT_CODEC.fieldOf("result").forGetter(PressRecipe::result),
                 Codec.INT.optionalFieldOf("energy", 2000).forGetter(PressRecipe::energy),
                 Codec.INT.optionalFieldOf("time", 100).forGetter(PressRecipe::time),
-                Codec.INT.optionalFieldOf("tier", 1).forGetter(PressRecipe::tier)).apply(i, PressRecipe::new));
+                Codec.INT.optionalFieldOf("tier", 1).forGetter(PressRecipe::tier),
+                Codec.BOOL.optionalFieldOf("factory", false).forGetter(PressRecipe::factory)).apply(i, PressRecipe::new));
         private static final StreamCodec<RegistryFriendlyByteBuf, PressRecipe> STREAM_CODEC = StreamCodec.composite(
                 SizedIngredient.STREAM_CODEC.apply(ByteBufCodecs.list()), PressRecipe::ingredients, ItemStack.STREAM_CODEC, PressRecipe::result,
-                ByteBufCodecs.VAR_INT, PressRecipe::energy, ByteBufCodecs.VAR_INT, PressRecipe::time, ByteBufCodecs.VAR_INT, PressRecipe::tier, PressRecipe::new);
+                ByteBufCodecs.VAR_INT, PressRecipe::energy, ByteBufCodecs.VAR_INT, PressRecipe::time, ByteBufCodecs.VAR_INT, PressRecipe::tier, ByteBufCodecs.BOOL, PressRecipe::factory, PressRecipe::new);
 
         @Override
         public MapCodec<PressRecipe> codec() {

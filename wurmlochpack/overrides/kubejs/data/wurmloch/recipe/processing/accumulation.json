@@ -1,0 +1,23 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/sky_steel",
+      "count": 1
+    },
+    {
+      "tag": "c:silicon",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/fluix",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "megacells:accumulation_processor",
+    "count": 1
+  },
+  "tier": 4,
+  "factory": true
+}

@@ -6,6 +6,10 @@ import io.github.stanis360.wurmloch.ModContent;
 import io.github.stanis360.wurmloch.menu.MachineMenu;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -40,13 +44,15 @@ import org.jetbrains.annotations.Nullable;
  * Die Unterklassen legen in {@link #work()} nur noch fest, was in einem Tick passiert.
  */
 public abstract class Machine extends BlockEntity implements MenuProvider {
+    private static final Set<Machine> LOADED = ConcurrentHashMap.newKeySet();
+
     public final Kind kind;
     protected final ItemStackHandler items;
     protected final MachineEnergy energy = new MachineEnergy(this);
     private final IItemHandler automation = new Automation();
     /** Erzeugtes, das noch in kein Ausgabefach passt. Solange hier etwas liegt, steht die Maschine. */
     private final List<ItemStack> waiting = new ArrayList<>();
-    protected int tier = 1;
+    protected int tier;
     protected int choice;
     protected int progress;
     protected int duration = 1;
@@ -58,6 +64,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     protected Machine(Kind kind, BlockPos pos, BlockState state) {
         super(ModContent.entityType(kind), pos, state);
         this.kind = kind;
+        tier = kind.minTier;
         items = new ItemStackHandler(kind.inputs + kind.outputs) {
             @Override
             public boolean isItemValid(int slot, ItemStack stack) {
@@ -92,6 +99,11 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
             case SPRING_HOLE -> new Helpers.SpringHole(pos, state);
             case LINK_HOLE -> new LinkHole(pos, state);
             case ETERNAL_WORMHOLE -> new EternalWormhole(pos, state);
+            case GIANT_SMELTER -> new Factory.GiantSmelter(pos, state);
+            case PROCESSOR_FACTORY -> new Factory.ProcessorFactory(pos, state);
+            case CONTROL_ROOM -> new ControlRoom(pos, state);
+            case WORLD_EXCAVATOR -> new Giants.WorldExcavator(pos, state);
+            case STAR_HEART -> new Giants.StarHeart(pos, state);
         };
     }
 
@@ -151,7 +163,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         if (kind.power == Kind.Power.MAKES) {
             pushEnergy();
         }
-        if (kind.outputs > 0 && level.getGameTime() % 5 == 0) {
+        if (kind.outputs > 0 && level.getGameTime() % (tier >= Kind.MAX_TIER || kind == Kind.WORLD_EXCAVATOR ? 1 : 5) == 0) {
             pushItems();
         }
         if (before != status) {
@@ -213,24 +225,29 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         return waiting.isEmpty();
     }
 
-    private void pushItems() {
+    protected void pushItems() {
         for (Direction side : Direction.values()) {
-            IItemHandler target = null;
-            for (int slot = kind.inputs; slot < items.getSlots(); slot++) {
-                ItemStack stack = items.getStackInSlot(slot);
-                if (stack.isEmpty()) {
-                    continue;
+            pushItems(worldPosition, side);
+        }
+    }
+
+    /** Gibt die Ausgabe an den Block neben from ab. */
+    protected final void pushItems(BlockPos from, Direction side) {
+        IItemHandler target = null;
+        for (int slot = kind.inputs; slot < items.getSlots(); slot++) {
+            ItemStack stack = items.getStackInSlot(slot);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (target == null) {
+                target = level.getCapability(Capabilities.ItemHandler.BLOCK, from.relative(side), side.getOpposite());
+                if (target == null || level.getBlockEntity(from.relative(side)) instanceof Machine) {
+                    break;
                 }
-                if (target == null) {
-                    target = level.getCapability(Capabilities.ItemHandler.BLOCK, worldPosition.relative(side), side.getOpposite());
-                    if (target == null || level.getBlockEntity(worldPosition.relative(side)) instanceof Machine) {
-                        break;
-                    }
-                }
-                ItemStack rest = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
-                if (rest.getCount() != stack.getCount()) {
-                    items.setStackInSlot(slot, rest);
-                }
+            }
+            ItemStack rest = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
+            if (rest.getCount() != stack.getCount()) {
+                items.setStackInSlot(slot, rest);
             }
         }
     }
@@ -283,6 +300,16 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
         }
     }
 
+    public void choose(int index, Player player) {
+        choose(index);
+    }
+
+    /** Die Zahl zum Status: die nötige Stufe oder wie viele Rahmenblöcke fehlen. */
+    public int needed() {
+        List<Option> options = options();
+        return status == Status.NEED_TIER && choice < options.size() ? options.get(choice).tier() : 0;
+    }
+
     protected final boolean choiceLocked() {
         List<Option> options = options();
         return choice < options.size() && options.get(choice).tier() > tier;
@@ -294,6 +321,39 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     }
 
     // --- Zugriff ---
+
+    /** Alle Maschinen in geladenen Chunks, für die Leitzentrale. */
+    static Stream<Machine> loaded() {
+        return LOADED.stream();
+    }
+
+    public static void clear() {
+        LOADED.clear();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        if (level != null && !level.isClientSide) {
+            LOADED.add(this);
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        LOADED.remove(this);
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        LOADED.remove(this);
+    }
+
+    protected final List<ItemStack> inputs() {
+        return IntStream.range(0, kind.inputs).mapToObj(items::getStackInSlot).toList();
+    }
 
     public final ItemStackHandler items() {
         return items;
@@ -332,7 +392,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     }
 
     public final boolean isUsed() {
-        boolean filled = !waiting.isEmpty() || energy.stored > 0 || tier > 1 || choice != 0 || extra() != 0;
+        boolean filled = !waiting.isEmpty() || energy.stored > 0 || tier > kind.minTier || choice != 0 || extra() != 0;
         for (int i = 0; i < items.getSlots() && !filled; i++) {
             filled = !items.getStackInSlot(i).isEmpty();
         }
@@ -372,7 +432,7 @@ public abstract class Machine extends BlockEntity implements MenuProvider {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        tier = Math.clamp(tag.getInt("tier"), 1, kind.maxTier);
+        tier = Math.clamp(tag.getInt("tier"), kind.minTier, kind.maxTier);
         choice = tag.getInt("choice");
         if (tag.contains("status")) {
             status = Status.values()[tag.getInt("status")];

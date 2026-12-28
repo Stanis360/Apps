@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/giant_smelter"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/giant_smelter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/giant_smelter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/giant_smelter",
+      "y": 270
+    }
+  }
+}

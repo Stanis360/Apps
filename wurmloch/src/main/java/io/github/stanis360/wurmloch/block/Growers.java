@@ -29,8 +29,8 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /** Pflanzen und Tiere leben hinter dem Loch. Auf der Insel steht nur die Maschine, das spart Platz und Ruckler. */
 final class Growers {
-    private static final int[] COUNT = {1, 2, 4, 16, 48, 128};
-    private static final int[] TICKS = {200, 160, 120, 100, 80, 60};
+    private static final int[] COUNT = {1, 2, 4, 16, 48, 128, 512};
+    private static final int[] TICKS = {200, 160, 120, 100, 80, 60, 40};
 
     private Growers() {}
 

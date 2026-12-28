@@ -31,9 +31,9 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 public final class LinkHole extends Machine {
     private static final Set<LinkHole> LOADED = new LinkedHashSet<>();
     private static final int EVERY = 10;
-    private static final int[] ITEMS = {8, 32, 128, 512, 2_304, 9_216};
-    private static final int[] FLUID = {1_000, 8_000, 64_000, 256_000, 1_000_000, 4_000_000};
-    private static final int[] ENERGY = {20_000, 200_000, 2_000_000, 20_000_000, 200_000_000, 2_000_000_000};
+    private static final int[] ITEMS = {8, 32, 128, 512, 2_304, 9_216, 36_864};
+    private static final int[] FLUID = {1_000, 8_000, 64_000, 256_000, 1_000_000, 4_000_000, 16_000_000};
+    private static final int[] ENERGY = {20_000, 200_000, 2_000_000, 20_000_000, 200_000_000, 2_000_000_000, 2_000_000_000};
     private UUID owner = new UUID(0, 0);
     private boolean exit;
 

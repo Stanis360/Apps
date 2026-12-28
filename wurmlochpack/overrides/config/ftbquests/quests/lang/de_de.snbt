@@ -11,6 +11,10 @@
 		"Stufe 2: Mekanism kommt dazu"
 	]
 	"chapter.220EBA777684E207.title": "Stahl und Chemie"
+	"chapter.29987F56DC857CF3.chapter_subtitle": [
+		"Stufe 7: Riesen, die es vorher nicht geben konnte"
+	]
+	"chapter.29987F56DC857CF3.title": "Nach dem Ende"
 	"chapter.4979C0E67BB15083.chapter_subtitle": [
 		"Stufe 3: AE2 übernimmt"
 	]
@@ -31,6 +35,10 @@
 		"Alles, was das Leben auf der Insel schöner macht"
 	]
 	"chapter.5AEA0677E6F4F911.title": "Zuhause"
+	"chapter.5B319E403A70B645.chapter_subtitle": [
+		"Leitzentrale, Riesenschmelze und Prozessorfabrik"
+	]
+	"chapter.5B319E403A70B645.title": "Große Fabriken"
 	"chapter.7C98A2C1E6749BCF.chapter_subtitle": [
 		"Acht Helfer, die dir die Arbeit abnehmen"
 	]
@@ -44,7 +52,7 @@
 	]
 	"quest.00B5CA9F0AB3BF29.title": "Wegsteine"
 	"quest.043F52B96247B803.quest_desc": [
-		"Bis hinauf zu Öfen aus Krümmungschips und Exotischer Materie."
+		"Bis hinauf zu Öfen aus Krümmungsrechnern und Exotischer Materie."
 	]
 	"quest.043F52B96247B803.title": "Schnellere Öfen"
 	"quest.058580FA1D602923.quest_desc": [
@@ -53,7 +61,7 @@
 	]
 	"quest.058580FA1D602923.title": "Tauschtor"
 	"quest.05F7EE0BB26C07DF.quest_desc": [
-		"Ein Terminal für die Hosentasche. Lager, Bauen und Muster von überall auf der Insel."
+		"Eine Konsole für die Hosentasche. Lager, Bauen und Schablonen von überall auf der Insel."
 	]
 	"quest.05F7EE0BB26C07DF.title": "Drahtlos bauen"
 	"quest.06D5C32478FD2C27.quest_desc": [
@@ -63,16 +71,20 @@
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.06D5C32478FD2C27.title": "Mach es dir schön"
+	"quest.0A78AE7C8A52C95B.quest_desc": [
+		"Sechzehn Ringe auf Vorrat. Danach gibt es auf deiner Insel wirklich nichts mehr, das zu langsam ist."
+	]
+	"quest.0A78AE7C8A52C95B.title": "Alles auf Anschlag"
 	"quest.0F83693569A750F5.quest_desc": [
-		"Strom ohne Kabel. Ein Stecker an den Generator, ein Punkt an jede Maschine. Flux-Staub stellst du aus Redstone und Obsidian her."
+		"Strom ohne Kabel. Ein Stecker an den Generator, ein Punkt an jede Maschine. Flux stellst du aus Redstone und Obsidian her."
 	]
 	"quest.0F83693569A750F5.title": "Flux-Netz"
 	"quest.0FE77A12AE184AF1.quest_desc": [
-		"Meteoriten gibt es hier nicht. Dafür kannst du die Pressen aus Himmelsstein und Eisen einfach herstellen."
+		"Meteoriten gibt es hier nicht. Dafür kannst du die Gravurdrucke aus Himmelsstein und Eisen einfach herstellen."
 	]
-	"quest.0FE77A12AE184AF1.title": "Die vier Pressen"
+	"quest.0FE77A12AE184AF1.title": "Die vier Gravurdrucke"
 	"quest.100D39FD2FE57425.quest_desc": [
-		"Beides kommt mit der Linse für die &dKristallwelt&r aus dem Bagger."
+		"Beides kommt mit der &dLinse: Kristallwelt&r aus dem Bagger."
 		""
 		"&6Vorher nötig:&r „Linse: Kristallwelt“ (Stahl und Chemie)."
 	]
@@ -84,12 +96,17 @@
 	"quest.13CEFA47CC271E75.quest_desc": [
 		"Ab jetzt lohnt es sich, Ringe auf Vorrat zu pressen. Die Raumpresse ist wieder zuerst dran."
 	]
-	"quest.13CEFA47CC271E75.title": "Ring für Stufe 3"
+	"quest.13CEFA47CC271E75.title": "Stahlring für Stufe 3"
 	"quest.13EDE12BEA5DFB4F.quest_desc": [
 		"Klick das Winzige Wurmloch mit leerer Hand &bschleichend&r mit rechts an. Bei jedem Griff bekommst du ein Item."
 		"Das geht viermal pro Sekunde. Von selbst arbeitet das Loch auch, nur langsamer. Normaler Rechtsklick öffnet das Menü."
 	]
 	"quest.13EDE12BEA5DFB4F.title": "Greif hinein"
+	"quest.14229F546725D81F.quest_desc": [
+		"Ein kleiner Stern zwischen zwei Löchern: &e150 Millionen FE pro Tick&r. Ein Netherstern hält ihn zehn Minuten am Brennen."
+		"Nethersterne wünschst du dir einfach stapelweise."
+	]
+	"quest.14229F546725D81F.title": "Sternenherz"
 	"quest.16E715DA92752793.quest_desc": [
 		"Gut für Dinge, von denen du sehr viel hast. AE2 kann den Controller direkt lesen."
 	]
@@ -104,6 +121,10 @@
 		"Wirf je einen geladenen Certus, Redstone und Quarz zusammen ins Wasser. Kurz warten, einsammeln."
 	]
 	"quest.186ADF4F9369D7E5.title": "Fluixkristalle"
+	"quest.18967249C5C9EC93.quest_desc": [
+		"Damit steigt jede Maschine noch eine Stufe auf. Ein Bagger bringt dann 1.024 Funde pro Sekunde. &6Fang wieder mit der Raumpresse an&r, die zwei Riesen brauchen sie auf Stufe 7."
+	]
+	"quest.18967249C5C9EC93.title": "Ewigkeitsring für Stufe 7"
 	"quest.194CBCFE27D53B8B.quest_desc": [
 		"Laser IO schickt Items, Flüssigkeiten und Strom als Strahl."
 	]
@@ -119,7 +140,7 @@
 	"quest.1B553F3CE8CEBABB.quest_desc": [
 		"Der größte Flux-Speicher und die besten Induktionszellen."
 	]
-	"quest.1B553F3CE8CEBABB.title": "Segment: Strom"
+	"quest.1B553F3CE8CEBABB.title": "Segment des Stroms"
 	"quest.1CAA3627032A9557.quest_desc": [
 		"Fünf Bagger mit fünf Linsen, und dein Lager füllt sich mit allem."
 	]
@@ -134,13 +155,13 @@
 	]
 	"quest.1EC2FFFC8D448C6B.title": "Sonnenfenster"
 	"quest.1F03D18CADAF312B.quest_desc": [
-		"Größere Musteranbieter, größere Laufwerke. Alles, was in AE2 zu klein war."
+		"Größere Schablonen-Provider, größere Laufwerke. Alles, was in AE2 zu klein war."
 	]
 	"quest.1F03D18CADAF312B.title": "Extended AE"
 	"quest.1FB50CF93743718B.quest_desc": [
 		"Öffne das Menü des Winzigen Wurmlochs. Rechts wählst du, woher die Items kommen:"
 		"&7Stein:&r Bruchstein, Kies, Sand, Erde, Ton"
-		"&6Erz:&r Kohle, Kupfer, Eisen, Gold und Raumscherben"
+		"&6Erz:&r Kohle, Kupfer, Eisen, Gold und Wurmlochsplitter"
 		"&aLeben:&r Setzlinge, Samen, Faden, Knochen"
 		"&cFeuer und Eis:&r Magma, Schnee, Eis, Obsidian"
 		""
@@ -170,29 +191,29 @@
 	"quest.227E1F0CCE6431CD.quest_desc": [
 		"Antimaterie ohne Reaktor: Polonium und Plutonium kommen aus der Raumpresse, Antimaterie auch."
 	]
-	"quest.227E1F0CCE6431CD.title": "Segment: Chemie"
+	"quest.227E1F0CCE6431CD.title": "Segment der Chemie"
 	"quest.23C4EB80C6FD7793.quest_desc": [
-		"Alles, was Orte verbindet: Verbindungslöcher, Teleporterkerne, Laserknoten, Warpstein und Quantenringe."
+		"Alles, was Orte verbindet: Verbindungslöcher, Teleportationskerne, Laser Nodes, Warpstein und ME-Quantentunnelringe."
 	]
-	"quest.23C4EB80C6FD7793.title": "Segment: Verbindung"
+	"quest.23C4EB80C6FD7793.title": "Segment der Verbindung"
 	"quest.28EE89D3B2122F25.quest_desc": [
-		"&dRaumscherben&r sind Splitter aus dem Rand eines Wurmlochs. Du brauchst sie für jede Maschine in diesem Pack."
+		"&dWurmlochsplitter&r brechen aus dem Rand eines Wurmlochs. Du brauchst sie für jede Maschine in diesem Pack."
 		"Sie kommen aus dem Fach &6Erz&r. Wenn sie knapp werden, bau ein zweites Loch."
 	]
-	"quest.28EE89D3B2122F25.title": "Raumscherben"
+	"quest.28EE89D3B2122F25.title": "Wurmlochsplitter"
 	"quest.2980B96F978B81DF.quest_desc": [
 		"Controller, Singularitäten und das Beste aus Advanced AE, Extended AE und MEGA Cells."
 	]
-	"quest.2980B96F978B81DF.title": "Segment: Netz"
+	"quest.2980B96F978B81DF.title": "Segment des Netzes"
 	"quest.29E8C22A7A5E06FB.quest_desc": [
 		"Der beste Schaltkreis von Mekanism."
 	]
-	"quest.29E8C22A7A5E06FB.title": "Ultimativer Schaltkreis"
+	"quest.29E8C22A7A5E06FB.title": "Ultimativer Steuerschaltkreis"
 	"quest.2A8C4C1AFB8E748F.quest_desc": [
 		"Certusquarz, Himmelsstein, Quarz und Amethyst. Damit öffnet sich im nächsten Kapitel &bAE2&r."
 		"Du kannst mit AE2 sofort anfangen, du musst nicht auf Stufe 3 warten."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 2“ (Das winzige Loch)."
+		"&6Vorher nötig:&r „Kupferring für Stufe 2“ (Das winzige Loch)."
 	]
 	"quest.2A8C4C1AFB8E748F.title": "Linse: Kristallwelt"
 	"quest.2BD98E79F0F4A63B.quest_desc": [
@@ -200,15 +221,29 @@
 	]
 	"quest.2BD98E79F0F4A63B.title": "Schleichrohre"
 	"quest.2EB5EE9873FFFBDD.quest_desc": [
-		"Der Prozessor von Extended AE. Seine Kristalle wachsen aus Entro-Samen, JEI zeigt den Weg."
+		"Der Prozessor von Extended AE. Seine Kristalle wachsen aus dem Entro Seed, JEI zeigt den Weg."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
-	"quest.2EB5EE9873FFFBDD.title": "Nebenläufiger Prozessor"
+	"quest.2EB5EE9873FFFBDD.title": "Concurrent Processor"
+	"quest.2FA0443B144DA93D.quest_desc": [
+		"Sie listet alle deine Wurmloch-Maschinen auf. Was steht, kommt zuerst, mit dem Grund dahinter. Fahr mit der Maus darüber, dann siehst du, wo die Maschine ist."
+		"Der Bildschirm darüber zeigt dasselbe in kurz, von vorn und von hinten."
+		""
+		"&6Vorher nötig:&r „Krumme Legierung“ (Das winzige Loch)."
+	]
+	"quest.2FA0443B144DA93D.title": "Leitzentrale"
 	"quest.2FA58D7DA278C6F5.quest_desc": [
 		"Ab Stufe 4 fällt Bruchstein so lange, bis er zum Diamanten wird."
 	]
 	"quest.2FA58D7DA278C6F5.title": "Fünfzehn Runden"
+	"quest.30E40E2571B5EC7B.quest_desc": [
+		"Gold, Certusquarz oder Diamant hinein, dazu Silizium und Redstone, und fertige Prozessoren kommen heraus. Gravurdrucke braucht sie nicht."
+		"Jede Zutat bekommt genau ein Fach, deshalb kannst du alles durch ein einziges Rohr schicken. Ab Stufe 4 macht sie auch die Prozessoren der AE2-Zusätze."
+		""
+		"&6Vorher nötig:&r „Stahlring für Stufe 3“ (Stahl und Chemie), „Gravurmaschine und Prozessoren“ (Das digitale Lager)."
+	]
+	"quest.30E40E2571B5EC7B.title": "Prozessorfabrik"
 	"quest.30FEC6BB81A098C9.quest_desc": [
 		"Das Ewige Wurmloch braucht irgendwann sehr viel auf einmal. Ein großer Speicher hilft."
 	]
@@ -216,7 +251,7 @@
 	"quest.316074431EC8A07D.quest_desc": [
 		"Der engste Teil eines Wurmlochs. Mit vier davon wächst eine Maschine auf Stufe 2."
 	]
-	"quest.316074431EC8A07D.title": "Schlund"
+	"quest.316074431EC8A07D.title": "Lochschlund"
 	"quest.3220DD71D9BEDBE3.quest_desc": [
 		"Das &6Tauschtor&r auf Stufe 5 gibt dir einen für 40.000 Punkte. Leg hinein, wovon du zu viel hast."
 		"Du musst keinen Wither besiegen, darfst aber."
@@ -227,9 +262,9 @@
 	]
 	"quest.3311630FF45A76B5.title": "Mehr aus jedem Erz"
 	"quest.3560ADC934B326B5.quest_desc": [
-		"Eine Raumscherbe in der Mitte, acht Mal Futter außen herum: Weizen ruft eine Kuh, Samen ein Huhn, eine Karotte ein Schwein. JEI zeigt alle zehn."
+		"Ein Wurmlochsplitter in der Mitte, acht Mal Futter außen herum: Weizen ruft eine Kuh, Samen ein Huhn, eine Karotte ein Schwein. JEI zeigt alle zehn."
 		""
-		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Tier aus Futter und Raumscherbe gerufen&r."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEin Tier aus Futter und Wurmlochsplitter gerufen&r."
 	]
 	"quest.3560ADC934B326B5.title": "Tiere rufen"
 	"quest.356CC8925ED2D4F3.quest_desc": [
@@ -240,48 +275,70 @@
 	]
 	"quest.356CC8925ED2D4F3.title": "Bagger auf Stufe 2"
 	"quest.3743AEB2D5AB8F57.quest_desc": [
-		"Laufwerk, Energieannahme und Terminal nebeneinander, Speicherzelle ins Laufwerk, Strom dran. Fertig."
-		"Ab jetzt liegt alles an einem Ort, und du baust direkt aus dem Terminal."
+		"ME-Laufwerk, Energieakzeptor und ME-Fertigungskonsole nebeneinander, Speicherzelle ins Laufwerk, Strom dran. Fertig."
+		"Ab jetzt liegt alles an einem Ort, und du baust direkt aus der Konsole."
 	]
 	"quest.3743AEB2D5AB8F57.title": "Dein erstes ME-Netz"
 	"quest.3814D28D302343E3.quest_desc": [
-		"Er reichert Metalle an. Mit Redstone wird Eisen zu angereicherter Legierung, mit Kohle zu Stahl."
+		"Sie reichert Metalle an. Mit Redstone wird Eisen zu infundierter Legierung, mit Kohle zu Stahl."
 	]
-	"quest.3814D28D302343E3.title": "Metallurgischer Infusor"
+	"quest.3814D28D302343E3.title": "Metallurgische Infusionsanlage"
 	"quest.3867A6EAAEB6842B.quest_desc": [
 		"Sie presst Teile so eng zusammen, dass sich der Raum verbiegt. Hier entstehen alle wichtigen Bauteile."
-		"&6Tipp:&r Drück im Menü in JEI auf das Pluszeichen, dann legt JEI die Zutaten für dich hinein. Strom fehlt noch, der kommt gleich."
+		"&6Tipp:&r Klick in JEI auf die Raumpresse und dann auf „Verwendung“, dann siehst du alles, was sie presst. Strom fehlt noch, der kommt gleich."
 	]
 	"quest.3867A6EAAEB6842B.title": "Raumpresse"
 	"quest.38B03FFC94829FC3.quest_desc": [
-		"Eisen und Kohle in den Infusor, das Ergebnis noch einmal mit Kohle, dann den Staub schmelzen."
+		"Eisen und Kohle in die Infusionsanlage, das Ergebnis noch einmal mit Kohle, dann den Staub schmelzen."
 	]
 	"quest.38B03FFC94829FC3.title": "Stahl"
 	"quest.3996F21DFCFE4881.quest_desc": [
 		"Er füttert ein kleines Loch mit Blöcken, bis es zusammenbricht. Bruchstein reicht. Drei Größen: größer heißt mehr Strom, aber auch mehr Blöcke."
 	]
 	"quest.3996F21DFCFE4881.title": "Kollaps-Generator"
+	"quest.39BB3D787771F8D5.quest_desc": [
+		"Nimm 28 Rahmenblöcke ins Inventar und klick im Menü auf &bRahmen bauen&r, dann setzen sie sich von selbst. Jede Sorte passt, auch gemischt."
+		"&6Rohre und Kabel:&r dürfen an jeden Block der unteren Kante."
+		"&6Fertiges:&r kommt aus den Messingblöcken in der Kante heraus. Stell dort eine Kiste davor."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bDer Rahmen 5 x 5 steht&r."
+	]
+	"quest.39BB3D787771F8D5.title": "Der erste Rahmen"
 	"quest.3A28E0FD0B014BE1.quest_desc": [
 		"Wenn 256k nicht mehr reichen, geht es hier mit Millionen weiter."
 	]
 	"quest.3A28E0FD0B014BE1.title": "MEGA Cells"
 	"quest.3ACC42B969A312B5.quest_desc": [
-		"Drei Prozessoren, die du von nun an ständig brauchst. Stell am besten gleich mehrere Gravierer auf."
+		"Drei Prozessoren, die du von nun an ständig brauchst. Stell am besten gleich mehrere Gravurmaschinen auf."
 	]
-	"quest.3ACC42B969A312B5.title": "Gravierer und Prozessoren"
+	"quest.3ACC42B969A312B5.title": "Gravurmaschine und Prozessoren"
+	"quest.3D22186E691F38CD.quest_desc": [
+		"Alle zehn Sekunden fällt aus dem offenen Ewigen Wurmloch ein &dEwigkeitssplitter&r, auch während es Wünsche erfüllt. Es muss nur Strom haben."
+		"Splitter lassen sich nicht herbeiwünschen. Alles andere für dieses Kapitel holt dir das Wurmloch."
+		""
+		"&6Vorher nötig:&r „Es ist offen“ (Das Ewige Wurmloch)."
+	]
+	"quest.3D22186E691F38CD.title": "Ewigkeitssplitter"
+	"quest.3FD8DD7E605378BB.quest_desc": [
+		"Stell eine &bME-Schnittstelle&r oder eine Kiste neben die Leitzentrale. Dann zählt sie mit, was du hast."
+		"Unten im Menü wählst du ein Segment, und sie zeigt dir, was dafür noch fehlt."
+		""
+		"&6Vorher nötig:&r „Dein erstes ME-Netz“ (Das digitale Lager)."
+	]
+	"quest.3FD8DD7E605378BB.title": "Was fehlt noch?"
 	"quest.416407D2F2496EE1.quest_desc": [
 		"Große Stapel-Aufwertungen, Netherit-Aufwertungen und viele 256k-Komponenten."
 	]
-	"quest.416407D2F2496EE1.title": "Segment: Lager"
+	"quest.416407D2F2496EE1.title": "Segment des Lagers"
 	"quest.423DCA364BBC21C3.quest_desc": [
 		"Klick eine Maschine mit dem Ring an, und sie steigt eine Stufe auf. Sie wird schneller, ihr Wurmloch größer, und im Menü gehen neue Dinge auf."
 		"Jede Maschine braucht ihren eigenen Ring. &6Fang mit der Raumpresse an&r, denn nur sie öffnet das nächste Kapitel."
 	]
-	"quest.423DCA364BBC21C3.title": "Ring für Stufe 2"
+	"quest.423DCA364BBC21C3.title": "Kupferring für Stufe 2"
 	"quest.434D7799B48208B5.quest_desc": [
 		"Ein Bagger auf Stufe 5 bringt 64 Funde pro Sekunde. Schau vorher, ob dein Lager das aushält."
 	]
-	"quest.434D7799B48208B5.title": "Ring für Stufe 5"
+	"quest.434D7799B48208B5.title": "Exotischer Ring für Stufe 5"
 	"quest.4566233ADA7E8247.quest_desc": [
 		"Ein kleiner Würfel mit einem großen Zimmer darin. Fünf Größen, gut für laute Fabriken."
 	]
@@ -299,7 +356,7 @@
 	]
 	"quest.481994253C2145CF.title": "Nullpunkt"
 	"quest.48D7C68DC63F1961.quest_desc": [
-		"Angereicherte Legierung und Diamantstaub in den Infusor."
+		"Infundierte Legierung und Diamantstaub in die Infusionsanlage."
 		""
 		"&6Vorher nötig:&r „Stabilisator“ (Stahl und Chemie)."
 	]
@@ -307,12 +364,12 @@
 	"quest.4955E2C649EEFE8B.quest_desc": [
 		"AE2 rechnet aus, wie stark sich der Raum biegen darf. Die Raumpresse muss auf &6Stufe 3&r sein."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 3“ (Stahl und Chemie)."
+		"&6Vorher nötig:&r „Stahlring für Stufe 3“ (Stahl und Chemie)."
 	]
-	"quest.4955E2C649EEFE8B.title": "Krümmungschip"
+	"quest.4955E2C649EEFE8B.title": "Krümmungsrechner"
 	"quest.4A7BB8D1BA7EC5DB.quest_desc": [
 		"Zwei Löcher bringen doppelt so viel, und jedes kann ein anderes Fach bedienen."
-		"Stell eine Kiste direkt daneben: Alle Wurmloch-Maschinen legen ihre Beute in Kisten und Rohre, wenn &bAuswurf&r an ist."
+		"Stell eine Kiste direkt daneben: Alle Wurmloch-Maschinen legen ihre Beute von selbst hinein."
 	]
 	"quest.4A7BB8D1BA7EC5DB.title": "Noch ein Loch"
 	"quest.4BE2F3E4D08D89A3.quest_desc": [
@@ -323,7 +380,7 @@
 	"quest.4E0D8473B2CD926D.quest_desc": [
 		"Enderperlen, Obsidian, Drachenatem und Shulkerschalen."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
 	"quest.4E0D8473B2CD926D.title": "Linse: Ende"
 	"quest.50BE8896554E2957.quest_desc": [
@@ -346,9 +403,9 @@
 		"&bWurmloch-Bagger:&r Bringt viel und bunt gemischt. Braucht Linsen und Strom."
 		"&dEndlosfall:&r Du bestimmst genau ein Erz. Braucht Bruchstein und Strom, seltene Dinge dauern länger."
 		"&6Tauschtor:&r Überschuss gegen Wunschware. Braucht keinen Strom, aber Nachschub."
-		"Alle drei gehen bis Stufe 6. Du kannst jederzeit wechseln oder mischen."
+		"Alle drei gehen bis Stufe 6, nach dem Ende noch eine weiter. Du kannst jederzeit wechseln oder mischen."
 		""
-		"&6Vorher nötig:&r „Krummlegierung“ (Das winzige Loch)."
+		"&6Vorher nötig:&r „Krumme Legierung“ (Das winzige Loch)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.555BFE8DDE2BA66F.title": "Welcher Weg passt zu dir?"
@@ -357,7 +414,7 @@
 		"Danach braucht es &c2 Billionen FE&r. Mit einem einzigen Generator auf Stufe 6 sind das gut neun Stunden, also bau mehrere."
 		"Die Reihenfolge ist egal. Such dir das aus, was du schon am besten kannst."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 6“ (Riesige Löcher)."
+		"&6Vorher nötig:&r „Nullpunktring für Stufe 6“ (Riesige Löcher)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.5590B6D707F876A7.title": "Der große Plan"
@@ -368,7 +425,7 @@
 	"quest.565F70607BCED911.quest_desc": [
 		"Der letzte und größte Ring. Über deiner Insel hängt jetzt ein Loch von acht Blöcken Breite."
 	]
-	"quest.565F70607BCED911.title": "Ring für Stufe 6"
+	"quest.565F70607BCED911.title": "Nullpunktring für Stufe 6"
 	"quest.5799AE251866FB07.quest_desc": [
 		"Er braucht Exotische Materie."
 	]
@@ -379,7 +436,7 @@
 		"&5Kollaps-Generator:&r Frisst Blöcke und gibt den Strom in Stößen ab. Am stärksten, wenn du ihn gut fütterst."
 		"Auf jeder Stufe liefern alle drei ähnlich viel. Es zählt, was zu deiner Fabrik passt."
 		""
-		"&6Vorher nötig:&r „Krummlegierung“ (Das winzige Loch)."
+		"&6Vorher nötig:&r „Krumme Legierung“ (Das winzige Loch)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.58A410A689A71F85.title": "Woher kommt dein Strom?"
@@ -388,19 +445,20 @@
 	]
 	"quest.59F445258981B6B7.title": "Das Tor"
 	"quest.5A5E9654B62DEB0D.quest_desc": [
-		"Eisen mit Redstone ergibt die Legierung, Osmium mit Redstone den einfachen Schaltkreis."
+		"Eisen mit Redstone ergibt die Legierung, Osmium mit Redstone den einfachen Steuerschaltkreis."
 	]
-	"quest.5A5E9654B62DEB0D.title": "Angereicherte Legierung"
+	"quest.5A5E9654B62DEB0D.title": "Infundierte Legierung"
 	"quest.5AB52509FF1567BD.quest_desc": [
 		"Alle acht Segmente hinein, Strom anschließen und zusehen."
 		"Danach suchst du im Menü ein Item aus, und das Wurmloch holt es dir, so oft du willst. &dDu hast es geschafft!&r"
+		"Wenn du magst, geht es im Kapitel &eNach dem Ende&r noch größer weiter."
 	]
 	"quest.5AB52509FF1567BD.title": "Es ist offen"
 	"quest.5C143FF95CCA8561.quest_desc": [
-		"Kunststoff aus Pflanzen: Biobrennstoff mit Wasser und Wasserstoff wird in der Druckreaktionskammer zu Substrat, mit Ethen und Sauerstoff zu HDPE."
+		"Kunststoff aus Pflanzen: Bio-Brennstoff mit Wasser und Wasserstoff wird in der Druckreaktionskammer zu Substrat, mit Ethen und Sauerstoff zu HDPE."
 		"Pflanzen liefert das &aGartenloch&r ohne Ende."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
 	"quest.5C143FF95CCA8561.title": "HDPE-Platten"
 	"quest.5C2AC75E946B72A1.quest_desc": [
@@ -434,34 +492,60 @@
 	"quest.61571FCB16B278EB.quest_desc": [
 		"Hier hinein kommt ein Winziges Wurmloch. So hat alles angefangen."
 	]
-	"quest.61571FCB16B278EB.title": "Segment: Ursprung"
+	"quest.61571FCB16B278EB.title": "Segment des Ursprungs"
 	"quest.61D508F59837F84B.quest_desc": [
 		"Der Materiekondensator presst alles, was du zu viel hast, zu Materiebällen. Leg eine Speicherkomponente hinein und schick Bruchstein durch."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 4“ (Das digitale Lager)."
+		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
 	"quest.61D508F59837F84B.title": "Materiebälle"
+	"quest.632A7E2FDD9715FD.quest_desc": [
+		"Auf Stufe 6 schmilzt sie 2.300 Items pro Sekunde. Der Rahmen braucht 76 Blöcke."
+		""
+		"&6Vorher nötig:&r „Nullpunktring für Stufe 6“ (Riesige Löcher)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Fabrik läuft mit dem Rahmen 11 x 11&r."
+	]
+	"quest.632A7E2FDD9715FD.title": "11 mal 11"
+	"quest.637F1A68EA9545B7.quest_desc": [
+		"Gib einer Fabrik den Rechenring und bau den Rahmen auf 7 x 7 aus. Bis der neue Rahmen steht, läuft sie im alten weiter. Den kleinen Rahmen kannst du danach abbauen."
+		""
+		"&6Vorher nötig:&r „Rechenring für Stufe 4“ (Das digitale Lager)."
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Fabrik läuft mit dem Rahmen 7 x 7&r."
+	]
+	"quest.637F1A68EA9545B7.title": "Sie wächst"
 	"quest.64979D3B1DADFEFB.quest_desc": [
-		"Schreib ein Rezept auf ein Muster, steck es in den Musteranbieter, und dein Lager baut auf Knopfdruck."
-		"&6Tipp:&r Ein Musteranbieter direkt an der &bRaumpresse&r presst dir alle Wurmloch-Teile automatisch. Die Presse gibt die fertigen Teile über den Auswurf zurück."
+		"Schreib ein Rezept auf eine Schablone, steck sie in den Schablonen-Provider, und dein Lager baut auf Knopfdruck."
+		"&6Tipp:&r Ein Schablonen-Provider direkt an der &bRaumpresse&r presst dir alle Wurmloch-Teile automatisch. Die Presse gibt die fertigen Teile von selbst zurück."
 	]
 	"quest.64979D3B1DADFEFB.title": "Es baut sich selbst"
 	"quest.66AEB3E0C4899025.quest_desc": [
 		"Verstärkte Legierung und Staub aus veredeltem Obsidian."
 		""
-		"&6Vorher nötig:&r „Verstärkte Legierung“ (Das digitale Lager), „Ring für Stufe 4“ (Das digitale Lager)."
+		"&6Vorher nötig:&r „Verstärkte Legierung“ (Das digitale Lager), „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
 	"quest.66AEB3E0C4899025.title": "Atomare Legierung"
 	"quest.6736738E36D36233.quest_desc": [
-		"Kupfer, Eisen und eine Raumscherbe in die Raumpresse. Das Metall ist danach überall gleichzeitig ein bisschen verbogen."
+		"Kupfer, Eisen und ein Wurmlochsplitter in die Raumpresse. Das Metall ist danach überall gleichzeitig ein bisschen verbogen."
 	]
-	"quest.6736738E36D36233.title": "Krummlegierung"
+	"quest.6736738E36D36233.title": "Krumme Legierung"
 	"quest.68CA499D83E189F9.quest_desc": [
 		"Antiken Schrott bringt der Bagger mit der Nether-Linse in Tiefe 3 und 4. Der Endlosfall macht ihn in der 17. Runde aus Bruchstein."
 		""
-		"&6Vorher nötig:&r „Linse: Nether“ (Das digitale Lager), „Ring für Stufe 4“ (Das digitale Lager)."
+		"&6Vorher nötig:&r „Linse: Nether“ (Das digitale Lager), „Rechenring für Stufe 4“ (Das digitale Lager)."
 	]
 	"quest.68CA499D83E189F9.title": "Netherit"
+	"quest.6A65488C02F681FF.quest_desc": [
+		"Sie schmilzt alle Fächer auf einmal, 32 Items pro Sekunde und mit jeder Stufe viel mehr."
+		"Stell sie in die Mitte einer freien Fläche. Kleine schwebende Würfel zeigen dir, wo der &6Rahmen&r hingehört: 5 x 5 Blöcke unten und vier Säulen."
+		""
+		"&6Vorher nötig:&r „Stahlring für Stufe 3“ (Stahl und Chemie)."
+	]
+	"quest.6A65488C02F681FF.title": "Riesenschmelze"
+	"quest.6AD8D1A959E18C2F.quest_desc": [
+		"Fünf Linsen, fünf Welten, alles gleichzeitig und immer in Tiefe 4. Er schafft so viel wie zehn Bagger auf Stufe 7."
+		"Er ist fast zwanzig Blöcke hoch, also stell ihn frei auf. Schließ dein Lager direkt an, Kisten sind in Sekunden voll."
+	]
+	"quest.6AD8D1A959E18C2F.title": "Weltenbagger"
 	"quest.6C49EADE3AAD1E37.quest_desc": [
 		"Baut ganze Wände auf einen Klick."
 	]
@@ -474,6 +558,12 @@
 		"Gefüllte Echokugel hinein, Beute und Erfahrungsflaschen heraus. Auf der Insel steht kein einziges Monster, deshalb ruckelt nichts."
 	]
 	"quest.701DBB0DA7D5FBFD.title": "Beuteloch"
+	"quest.70C016D5F783884F.quest_desc": [
+		"Riesenschmelze und Prozessorfabrik wachsen auf Stufe 7 noch einmal. Der Rahmen braucht dafür 92 Blöcke."
+		""
+		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken, sobald das stimmt: &bEine Fabrik läuft mit dem Rahmen 13 x 13&r."
+	]
+	"quest.70C016D5F783884F.title": "13 mal 13"
 	"quest.7227A0DC99D10ADD.quest_desc": [
 		"Aus Rahmen baust du alle Maschinen: Messing aus Kupfer, dunkel aus Bruchstein, hell aus Stein."
 		"Die Rahmen sehen auch als Bausteine gut aus."
@@ -482,7 +572,7 @@
 	"quest.727D473EBCB5889F.quest_desc": [
 		"Auf Stufe 4 verarbeiten deine Maschinen ganze Haufen auf einmal. Lagerplatz ist jetzt wichtiger als Tempo."
 	]
-	"quest.727D473EBCB5889F.title": "Ring für Stufe 4"
+	"quest.727D473EBCB5889F.title": "Rechenring für Stufe 4"
 	"quest.737B64D71864BE8F.quest_desc": [
 		"Lohenrute links, blaues Eis rechts: Das ist der größte Unterschied, den die Turbine kennt. Sie liefert damit doppelt so viel wie auf der Anzeige als Grundwert steht."
 	]
@@ -498,7 +588,7 @@
 	"quest.73FD407BD6282679.quest_desc": [
 		"Verzauberte Goldäpfel, Honig, Schleim, goldene Karotten und Erfahrung. Gartenloch und Beuteloch liefern."
 	]
-	"quest.73FD407BD6282679.title": "Segment: Leben"
+	"quest.73FD407BD6282679.title": "Segment des Lebens"
 	"quest.755D4F2051EBDE3D.quest_desc": [
 		"Leg einen Setzling, Samen oder eine Blume hinein. Hinter dem Loch wächst ein ganzes Feld davon, der Setzling bleibt dir."
 	]
@@ -506,14 +596,14 @@
 	"quest.756A4113B057A95B.quest_desc": [
 		"Quarz, Glowstone, Lohenruten und in großer Tiefe antiker Schrott. Ganz ohne Reise."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 3“ (Stahl und Chemie)."
+		"&6Vorher nötig:&r „Stahlring für Stufe 3“ (Stahl und Chemie)."
 	]
 	"quest.756A4113B057A95B.title": "Linse: Nether"
 	"quest.766BF8BCC160BC5B.quest_desc": [
 		"Diese Maschinen machen alles, was sonst Hände bräuchte. Alle steigen mit den gleichen Ringen auf wie die großen."
 		"&6Tipp:&r Im Menü zeigt die Zeile oben immer, was gerade fehlt."
 		""
-		"&6Vorher nötig:&r „Krummlegierung“ (Das winzige Loch)."
+		"&6Vorher nötig:&r „Krumme Legierung“ (Das winzige Loch)."
 		"&6Selbst abhaken:&r Klick oben unter „Aufgaben“ auf den grauen Haken."
 	]
 	"quest.766BF8BCC160BC5B.title": "Kleine Helfer"
@@ -530,9 +620,9 @@
 	]
 	"quest.7A368F50AA9AE8BB.title": "Holz und Werkbank"
 	"quest.7A48015B1C90B459.quest_desc": [
-		"Setz diese Linse in den Bagger. Sie bringt Osmium, Zinn, Blei, Flussspat, Uran und Schwefel, also alles für &bMekanism&r."
+		"Setz diese Linse in den Bagger. Sie bringt Osmium, Zinn, Blei, Fluorit, Uran und Schwefel, also alles für &bMekanism&r."
 		""
-		"&6Vorher nötig:&r „Ring für Stufe 2“ (Das winzige Loch)."
+		"&6Vorher nötig:&r „Kupferring für Stufe 2“ (Das winzige Loch)."
 	]
 	"quest.7A48015B1C90B459.title": "Linse: Industriewelt"
 	"quest.7B6BC1356FBB46D1.quest_desc": [
@@ -556,17 +646,21 @@
 	"quest.7E8F05646D0F4891.quest_desc": [
 		"Diamant, Smaragd, Netherit und Osmium in ganzen Stapeln. Hier zeigen deine Rohstoffwege, was sie können."
 	]
-	"quest.7E8F05646D0F4891.title": "Segment: Erz"
+	"quest.7E8F05646D0F4891.title": "Segment der Rohstoffe"
 	"task.0897F40412003835.title": "Ein anderes Fach gewählt"
 	"task.09A7CCE53470E9BD.title": "Öffne das Ewige Wurmloch"
+	"task.0EF067AE1D2058DF.title": "Eine Fabrik läuft mit dem Rahmen 11 x 11"
 	"task.10344D146EDE9C9B.title": "Verstanden"
+	"task.141AC95B7DD8CB3B.title": "Eine Fabrik läuft mit dem Rahmen 13 x 13"
 	"task.15EFA24FAD43A8AD.title": "Ein Generator läuft auf Stufe 2"
 	"task.17FF44E157DB90FF.title": "Verstanden"
 	"task.1CA623C2F2D18F6B.title": "Verstanden"
 	"task.2840608AAB94D20D.title": "Der Generator läuft auf Größe 3"
-	"task.42C7D6D5DB50F32D.title": "Ein Tier aus Futter und Raumscherbe gerufen"
+	"task.42C7D6D5DB50F32D.title": "Ein Tier aus Futter und Wurmlochsplitter gerufen"
 	"task.46000A1BA0E52B8D.title": "Verstanden"
 	"task.486752867A37C343.title": "Verstanden"
 	"task.48C7F58DDD579F95.title": "Verstanden"
+	"task.61E1FC22D6D58DB3.title": "Der Rahmen 5 x 5 steht"
 	"task.6F613E2C33ADC593.title": "Der Bagger läuft in Tiefe 2"
+	"task.7727A9F666D7D145.title": "Eine Fabrik läuft mit dem Rahmen 7 x 7"
 }

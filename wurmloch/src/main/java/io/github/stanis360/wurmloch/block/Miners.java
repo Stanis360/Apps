@@ -70,8 +70,8 @@ final class Miners {
 
     /** Greift durch das Loch in eine fremde Welt. Die Linse bestimmt welche, die Tiefe wie selten die Funde sind. */
     static final class Excavator extends Machine {
-        private static final int[] COUNT = {1, 2, 4, 16, 64, 256};
-        private static final int[] TICKS = {60, 40, 30, 20, 20, 20};
+        private static final int[] COUNT = {1, 2, 4, 16, 64, 256, 1024};
+        private static final int[] TICKS = {60, 40, 30, 20, 20, 20, 20};
 
         Excavator(BlockPos pos, BlockState state) {
             super(Kind.EXCAVATOR, pos, state);
@@ -120,8 +120,8 @@ final class Miners {
 
     /** Bruchstein fällt zwischen zwei Löchern im Kreis. Jede Runde macht ihn wertvoller, du sagst wann er herausdarf. */
     static final class EndlessFall extends Machine {
-        private static final int[] COUNT = {1, 2, 8, 32, 96, 384};
-        private static final int[] TICKS = {40, 30, 20, 15, 10, 10};
+        private static final int[] COUNT = {1, 2, 8, 32, 96, 384, 512};
+        private static final int[] TICKS = {40, 30, 20, 15, 10, 10, 3};
         private int falling;
 
         EndlessFall(BlockPos pos, BlockState state) {
@@ -191,8 +191,8 @@ final class Miners {
 
     /** Überschuss gegen Gewünschtes. Braucht keinen Strom, dafür Nachschub. */
     static final class TradeGate extends Machine {
-        private static final int[] PER_OP = {4, 16, 64, 256, 576, 576};
-        private static final int[] TICKS = {20, 20, 20, 20, 20, 5};
+        private static final int[] PER_OP = {4, 16, 64, 256, 576, 576, 576};
+        private static final int[] TICKS = {20, 20, 20, 20, 20, 5, 1};
         private long points;
 
         TradeGate(BlockPos pos, BlockState state) {

@@ -3,6 +3,7 @@ package io.github.stanis360.wurmloch.client;
 import io.github.stanis360.wurmloch.Kind;
 import io.github.stanis360.wurmloch.ModContent;
 import io.github.stanis360.wurmloch.block.EternalWormhole;
+import io.github.stanis360.wurmloch.block.Factory;
 import io.github.stanis360.wurmloch.block.Machine;
 import io.github.stanis360.wurmloch.block.Option;
 import io.github.stanis360.wurmloch.block.Status;
@@ -20,20 +21,11 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Oben steht groß, ob die Maschine läuft oder was ihr fehlt. Darunter Fächer, Auswahl und der nächste Ausbau. */
 public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
-    private static final int PANEL = 0xFF2B2745;
-    private static final int EDGE_LIGHT = 0xFF6F6A96;
-    private static final int EDGE_DARK = 0xFF14101F;
-    private static final int WELL = 0xFF1A1630;
-    private static final int BRASS = 0xFFE0B44C;
-    private static final int GOOD = 0xFF8DFFD8;
-    private static final int BAD = 0xFFFFB37A;
-    private static final int TEXT = 0xFFF4EEFF;
-    private static final int SOFT = 0xFFB9B0D8;
-
     private final Machine machine;
 
     public MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
@@ -52,23 +44,14 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         extraTooltips(g, mouseX, mouseY);
     }
 
-    private static void box(GuiGraphics g, int x, int y, int w, int h, int fill, int topLeft, int bottomRight) {
-        g.fill(x, y, x + w, y + h, bottomRight);
-        g.fill(x, y, x + w - 1, y + h - 1, topLeft);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, fill);
-    }
-
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mouseX, int mouseY) {
         g.pose().pushPose();
         g.pose().translate(leftPos, topPos, 0);
-        box(g, 0, 0, imageWidth, imageHeight, PANEL, EDGE_LIGHT, EDGE_DARK);
-        for (int[] c : new int[][] {{3, 3}, {imageWidth - 6, 3}, {3, imageHeight - 6}, {imageWidth - 6, imageHeight - 6}}) {
-            g.fill(c[0], c[1], c[0] + 3, c[1] + 3, BRASS);
-        }
-        box(g, 8, 18, imageWidth - 16, 28, WELL, EDGE_DARK, EDGE_LIGHT);
+        Look.panel(g, imageWidth, imageHeight);
+        Look.box(g, 8, 18, imageWidth - 16, 28, Look.WELL, Look.EDGE_DARK, Look.EDGE_LIGHT);
         for (Slot slot : menu.slots) {
-            box(g, slot.x - 1, slot.y - 1, 18, 18, WELL, EDGE_DARK, EDGE_LIGHT);
+            Look.box(g, slot.x - 1, slot.y - 1, 18, 18, Look.WELL, Look.EDGE_DARK, Look.EDGE_LIGHT);
         }
         ghosts(g);
         if (machine.kind.power != Kind.Power.NONE) {
@@ -76,7 +59,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
         Rect2i arrow = arrowArea();
         if (arrow != null) {
-            box(g, arrow.getX(), arrow.getY(), arrow.getWidth(), arrow.getHeight(), WELL, EDGE_DARK, EDGE_LIGHT);
+            Look.box(g, arrow.getX(), arrow.getY(), arrow.getWidth(), arrow.getHeight(), Look.WELL, Look.EDGE_DARK, Look.EDGE_LIGHT);
             g.fill(arrow.getX() + 1, arrow.getY() + 1, arrow.getX() + 1 + (int) ((arrow.getWidth() - 2) * menu.progress()), arrow.getY() + arrow.getHeight() - 1, 0xFFE04FD6);
         }
         List<Option> options = machine.options();
@@ -84,11 +67,14 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             Rect2i r = optionArea(i);
             boolean chosen = i == machine.choice();
             boolean locked = options.get(i).tier() > machine.tier();
-            box(g, r.getX(), r.getY(), 18, 18, chosen ? 0xFF8A6D14 : 0xFF47416B, chosen ? BRASS : EDGE_LIGHT, chosen ? BRASS : EDGE_DARK);
+            Look.box(g, r.getX(), r.getY(), r.getWidth(), 18, chosen ? 0xFF8A6D14 : 0xFF47416B, chosen ? Look.BRASS : Look.EDGE_LIGHT, chosen ? Look.BRASS : Look.EDGE_DARK);
             g.renderItem(options.get(i).icon(), r.getX() + 1, r.getY() + 1);
             if (locked) {
                 g.fill(net.minecraft.client.renderer.RenderType.guiOverlay(), r.getX() + 1, r.getY() + 1, r.getX() + 17, r.getY() + 17, 0xB01A1630);
             }
+        }
+        if (machine.kind.isFactory()) {
+            Look.fit(g, options.getFirst().name(), 31, MachineMenu.optionsY(machine) + 5, imageWidth - 40, Look.TEXT);
         }
         if (machine.kind.maxTier > 1) {
             upgradeRow(g, mouseX - leftPos, mouseY - topPos);
@@ -108,8 +94,16 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             if (hole.isOpen()) {
                 Rect2i r = wishArea();
-                box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), 0xFF4A1A86, BRASS, BRASS);
+                Look.box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), 0xFF4A1A86, Look.BRASS, Look.BRASS);
                 g.renderFakeItem(hole.wish(), r.getX() + 5, r.getY() + 5);
+            }
+        } else if (machine.kind == Kind.WORLD_EXCAVATOR || machine.kind == Kind.STAR_HEART) {
+            for (int i = 0; i < machine.kind.inputs; i++) {
+                Slot slot = menu.slots.get(i);
+                if (!slot.hasItem()) {
+                    g.renderFakeItem(wanted(i), slot.x, slot.y);
+                    g.fill(net.minecraft.client.renderer.RenderType.guiOverlay(), slot.x, slot.y, slot.x + 16, slot.y + 16, 0x901A1630);
+                }
             }
         } else if (machine.kind == Kind.EXCAVATOR && !menu.slots.getFirst().hasItem()) {
             Slot slot = menu.slots.getFirst();
@@ -118,11 +112,15 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         }
     }
 
+    private ItemStack wanted(int slot) {
+        return machine.kind == Kind.STAR_HEART ? new ItemStack(Items.NETHER_STAR) : ModContent.LENSES.get(slot).toStack();
+    }
+
     private void bar(GuiGraphics g, Rect2i r, float level) {
-        box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), WELL, EDGE_DARK, EDGE_LIGHT);
+        Look.box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), Look.WELL, Look.EDGE_DARK, Look.EDGE_LIGHT);
         if (r.getHeight() > r.getWidth()) {
             int h = Math.round((r.getHeight() - 2) * Math.min(1, level));
-            g.fillGradient(r.getX() + 1, r.getY() + r.getHeight() - 1 - h, r.getX() + r.getWidth() - 1, r.getY() + r.getHeight() - 1, GOOD, 0xFF13A08F);
+            g.fillGradient(r.getX() + 1, r.getY() + r.getHeight() - 1 - h, r.getX() + r.getWidth() - 1, r.getY() + r.getHeight() - 1, Look.GOOD, 0xFF13A08F);
         } else {
             g.fill(r.getX() + 1, r.getY() + 1, r.getX() + 1 + Math.round((r.getWidth() - 2) * Math.min(1, level)), r.getY() + r.getHeight() - 1, 0xFF4FE0B4);
         }
@@ -131,36 +129,26 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private void upgradeRow(GuiGraphics g, int mouseX, int mouseY) {
         int y = MachineMenu.upgradeY(machine);
         if (machine.tier() >= machine.kind.maxTier) {
-            g.drawString(font, Component.translatable("gui.wurmloch.max"), 10, y + 6, BRASS, false);
+            g.drawString(font, Component.translatable("gui.wurmloch.max"), 10, y + 6, Look.BRASS, false);
             return;
         }
         ItemStack ring = ModContent.ring(machine.tier() + 1).toStack();
         boolean ready = hasRing();
         Rect2i r = upgradeArea();
         boolean hover = inside(r, mouseX, mouseY);
-        box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), ready ? hover ? 0xFFA88420 : 0xFF8A6D14 : 0xFF38335A, ready ? BRASS : EDGE_LIGHT, ready ? BRASS : EDGE_DARK);
+        Look.box(g, r.getX(), r.getY(), r.getWidth(), r.getHeight(), ready ? hover ? 0xFFA88420 : 0xFF8A6D14 : 0xFF38335A, ready ? Look.BRASS : Look.EDGE_LIGHT, ready ? Look.BRASS : Look.EDGE_DARK);
         g.renderItem(ring, r.getX() + 2, r.getY() + 1);
         Component text = Component.translatable(ready ? "gui.wurmloch.upgrade" : "gui.wurmloch.next", ring.getHoverName());
-        fit(g, text, r.getX() + 21, r.getY() + 5, r.getWidth() - 24, ready ? 0xFFFFFFFF : SOFT);
-    }
-
-    /** Zu langer Text wird schmaler gezeichnet statt abgeschnitten. */
-    private void fit(GuiGraphics g, Component text, int x, int y, int width, int color) {
-        float scale = Math.min(1, (float) width / Math.max(1, font.width(text)));
-        g.pose().pushPose();
-        g.pose().translate(x, y + (1 - scale) * 4, 0);
-        g.pose().scale(scale, scale, 1);
-        g.drawString(font, text, 0, 0, color, false);
-        g.pose().popPose();
+        Look.fit(g, text, r.getX() + 21, r.getY() + 5, r.getWidth() - 24, ready ? 0xFFFFFFFF : Look.SOFT);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         Component tier = Component.translatable("gui.wurmloch.tier", machine.tier(), machine.kind.maxTier);
         int tierWidth = machine.kind.maxTier > 1 ? font.width(tier) : 0;
-        fit(g, title, 9, 7, imageWidth - 24 - tierWidth, TEXT);
+        Look.fit(g, title, 9, 7, imageWidth - 24 - tierWidth, Look.TEXT);
         if (tierWidth > 0) {
-            g.drawString(font, tier, imageWidth - 9 - tierWidth, 7, BRASS, false);
+            g.drawString(font, tier, imageWidth - 9 - tierWidth, 7, Look.BRASS, false);
         }
         Status status = menu.status();
         boolean good = status == Status.RUNNING || status == Status.DONE;
@@ -168,24 +156,22 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         Component flow = flowText();
         var wrapped = font.split(statusText(status), imageWidth - 24);
         if (wrapped.size() == 2 && detail.getString().isEmpty() && flow.getString().isEmpty()) {
-            g.drawString(font, wrapped.get(0), 12, 22, good ? GOOD : BAD, false);
-            g.drawString(font, wrapped.get(1), 12, 34, good ? GOOD : BAD, false);
+            g.drawString(font, wrapped.get(0), 12, 22, good ? Look.GOOD : Look.BAD, false);
+            g.drawString(font, wrapped.get(1), 12, 34, good ? Look.GOOD : Look.BAD, false);
             return;
         }
-        fit(g, statusText(status), 12, 22, imageWidth - 24, good ? GOOD : BAD);
+        Look.fit(g, statusText(status), 12, 22, imageWidth - 24, good ? Look.GOOD : Look.BAD);
         int flowWidth = font.width(flow);
-        fit(g, detail, 12, 34, imageWidth - 30 - flowWidth, SOFT);
-        g.drawString(font, flow, imageWidth - 12 - flowWidth, 34, SOFT, false);
+        Look.fit(g, detail, 12, 34, imageWidth - 30 - flowWidth, Look.SOFT);
+        g.drawString(font, flow, imageWidth - 12 - flowWidth, 34, Look.SOFT, false);
     }
 
     private Component statusText(Status status) {
-        String key = status.key();
-        if (status == Status.NEED) {
-            key += "." + machine.kind.id() + (machine instanceof EternalWormhole hole && hole.isOpen() ? ".open" : "");
-        }
+        // Der Status kommt übers Menü, die Maschine auf dem Client weiß ihn erst etwas später.
         List<Option> options = machine.options();
-        int needed = status == Status.NEED_TIER && machine.choice() < options.size() ? options.get(machine.choice()).tier() : machine.tier() + 1;
-        return Component.translatable(key, needed);
+        int needed = status == Status.NEED_TIER && machine.choice() < options.size() ? options.get(machine.choice()).tier()
+                : machine instanceof Factory factory ? factory.missing().size() : 0;
+        return Look.status(machine.kind, status, machine instanceof EternalWormhole hole && hole.isOpen(), needed);
     }
 
     private Component flowText() {
@@ -223,6 +209,14 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             if (machine.kind.power != Kind.Power.NONE) {
                 lines.add(Component.literal(Numbers.format(machine.kind.perTick(machine.tier())) + " > " + Numbers.format(machine.kind.perTick(machine.tier() + 1)) + " FE/t")
                         .withStyle(ChatFormatting.GRAY));
+            }
+        }
+        if (machine.kind == Kind.WORLD_EXCAVATOR || machine.kind == Kind.STAR_HEART) {
+            for (int i = 0; i < machine.kind.inputs; i++) {
+                Slot slot = menu.slots.get(i);
+                if (!slot.hasItem() && isHovering(slot.x, slot.y, 16, 16, mouseX, mouseY)) {
+                    lines.add(wanted(i).getHoverName());
+                }
             }
         }
         if (machine instanceof EternalWormhole hole) {
@@ -315,7 +309,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     private Rect2i optionArea(int index) {
-        return new Rect2i(8 + index % MachineMenu.PER_ROW * 18, MachineMenu.optionsY(machine) + index / MachineMenu.PER_ROW * 18, 18, 18);
+        return new Rect2i(8 + index % MachineMenu.PER_ROW * 18, MachineMenu.optionsY(machine) + index / MachineMenu.PER_ROW * 18, machine.kind.isFactory() ? imageWidth - 16 : 18, 18);
     }
 
     private Rect2i upgradeArea() {

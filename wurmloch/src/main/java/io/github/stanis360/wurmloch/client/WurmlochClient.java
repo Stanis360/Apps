@@ -3,7 +3,11 @@ package io.github.stanis360.wurmloch.client;
 import io.github.stanis360.wurmloch.Kind;
 import io.github.stanis360.wurmloch.ModContent;
 import io.github.stanis360.wurmloch.Wurmloch;
+import io.github.stanis360.wurmloch.menu.MachineMenu;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -18,7 +22,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 public final class WurmlochClient {
     public WurmlochClient(IEventBus modBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
-        modBus.addListener((RegisterMenuScreensEvent event) -> event.register(ModContent.MENU.get(), MachineScreen::new));
+        modBus.addListener((RegisterMenuScreensEvent event) -> event.register(ModContent.MENU.get(), WurmlochClient::screen));
         modBus.addListener((FMLClientSetupEvent event) -> event.enqueueWork(() -> ItemProperties.register(ModContent.ECHO_SPHERE.get(), Wurmloch.id("filled"),
                 (stack, level, entity, seed) -> stack.has(ModContent.CAUGHT.get()) ? 1 : 0)));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers event) -> {
@@ -28,5 +32,9 @@ public final class WurmlochClient {
                 }
             }
         });
+    }
+
+    private static AbstractContainerScreen<MachineMenu> screen(MachineMenu menu, Inventory inventory, Component title) {
+        return menu.machine.kind == Kind.CONTROL_ROOM ? new ControlScreen(menu, inventory, title) : new MachineScreen(menu, inventory, title);
     }
 }

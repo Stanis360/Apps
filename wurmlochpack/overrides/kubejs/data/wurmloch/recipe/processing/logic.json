@@ -1,0 +1,23 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/gold",
+      "count": 1
+    },
+    {
+      "tag": "c:silicon",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "ae2:logic_processor",
+    "count": 1
+  },
+  "tier": 3,
+  "factory": true
+}

@@ -1,9 +1,13 @@
 package io.github.stanis360.wurmloch;
 
+import io.github.stanis360.wurmloch.block.Factory;
 import io.github.stanis360.wurmloch.block.LinkHole;
 import io.github.stanis360.wurmloch.block.Machine;
+import io.github.stanis360.wurmloch.data.Smelting;
 import io.github.stanis360.wurmloch.net.FetchPayload;
+import io.github.stanis360.wurmloch.net.OverviewPayload;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -11,6 +15,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
@@ -23,8 +28,14 @@ public final class Wurmloch {
         container.registerConfig(ModConfig.Type.SERVER, Config.SPEC);
         modBus.addListener(Wurmloch::capabilities);
         modBus.addListener((RegisterPayloadHandlersEvent event) ->
-                event.registrar("1").playToServer(FetchPayload.TYPE, FetchPayload.CODEC, FetchPayload::handle));
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> LinkHole.clear());
+                event.registrar("2").playToServer(FetchPayload.TYPE, FetchPayload.CODEC, FetchPayload::handle)
+                        .playToClient(OverviewPayload.TYPE, OverviewPayload.CODEC, OverviewPayload::handle));
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+            LinkHole.clear();
+            Factory.clear();
+            Machine.clear();
+        });
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent event) -> Smelting.clear());
     }
 
     public static ResourceLocation id(String path) {
@@ -44,5 +55,14 @@ public final class Wurmloch {
                 event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, type, (machine, side) -> machine.fluids());
             }
         }
+        Block[] frames = {ModContent.FRAME_DARK.get(), ModContent.FRAME_LIGHT.get(), ModContent.FRAME_BRASS.get(), ModContent.FRAME_LAMP.get()};
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) -> {
+            Factory factory = Factory.at(level, pos);
+            return factory == null ? null : factory.automation();
+        }, frames);
+        event.registerBlock(Capabilities.EnergyStorage.BLOCK, (level, pos, state, entity, side) -> {
+            Factory factory = Factory.at(level, pos);
+            return factory == null ? null : factory.energy();
+        }, frames);
     }
 }

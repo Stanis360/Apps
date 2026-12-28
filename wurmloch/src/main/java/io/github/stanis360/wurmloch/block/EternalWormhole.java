@@ -19,6 +19,10 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class EternalWormhole extends Machine {
     private static final int FETCH_POWER = 2_000_000;
     private static final int FETCH_TICKS = 20;
+    /** So oft tropft ein Ewigkeitssplitter heraus, auch ohne Wunsch. */
+    private static final int SHARD_TICKS = 200;
+    private static final int IDLE_POWER = 200_000;
+    private int shard;
     private long charge;
     private boolean open;
     private ItemStack wish = ItemStack.EMPTY;
@@ -87,11 +91,17 @@ public final class EternalWormhole extends Machine {
             }
             changed();
         }
-        if (wish.isEmpty()) {
-            return Status.NEED;
-        }
-        if (!powered(FETCH_POWER)) {
+        if (!powered(wish.isEmpty() ? IDLE_POWER : FETCH_POWER)) {
             return Status.NO_POWER;
+        }
+        if (++shard >= SHARD_TICKS) {
+            shard = 0;
+            produce(List.of(ModContent.ETERNITY.toStack()));
+        }
+        if (wish.isEmpty()) {
+            flow = IDLE_POWER;
+            energy.take(IDLE_POWER, false);
+            return Status.RUNNING;
         }
         if (advance(FETCH_TICKS, FETCH_POWER)) {
             produce(List.of(wish.copyWithCount(wish.getMaxStackSize())));

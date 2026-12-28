@@ -20,6 +20,14 @@ def presse(name, zutaten, strom, zeit, stufe, anzahl=1):
     (ZIEL / f"{ergebnis.split(':')[1]}.json").write_text(json.dumps(daten, indent=2) + "\n")
 
 
+def fabrik(ergebnis, kern, stufe, pulver="#c:dusts/redstone"):
+    """Rezept der Prozessorfabrik. Strom und Zeit bestimmt dort die Stufe."""
+    daten = {"type": "wurmloch:pressing", "ingredients": [{"tag": i[1:], "count": 1} if i[0] == "#" else {"item": i, "count": 1} for i in (kern, "#c:silicon", pulver)],
+             "result": {"id": ergebnis, "count": 1}, "tier": stufe, "factory": True}
+    (ZIEL / "processing").mkdir(exist_ok=True)
+    (ZIEL / f"processing/{ergebnis.split(':')[1].removesuffix('_processor')}.json").write_text(json.dumps(daten, indent=2) + "\n")
+
+
 def main():
     shutil.rmtree(ZIEL, ignore_errors=True)
     ZIEL.mkdir(parents=True)
@@ -39,6 +47,17 @@ def main():
     presse("ring_4", [("wurmloch:curvature_chip", 8), ("wurmloch:stabilizer", 8), (brass, 64)], 10_000_000, 400, 3)
     presse("ring_5", [("wurmloch:exotic_matter", 8), ("wurmloch:curvature_chip", 16), (brass, 64)], 150_000_000, 600, 4)
     presse("ring_6", [("wurmloch:nullpoint", 2), ("wurmloch:exotic_matter", 8), (licht, 64)], 1_500_000_000, 800, 5)
+
+    # Fabriken aus mehreren Blöcken
+    presse("giant_smelter", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("mekanism:energized_smelter", 4), ("minecraft:magma_block", 64), (hell, 32)],
+           800_000, 300, 3)
+    presse("processor_factory", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("ae2:inscriber", 8), ("ae2:logic_processor", 16), ("ae2:calculation_processor", 16),
+                                 ("ae2:engineering_processor", 16), (hell, 32)], 800_000, 300, 3)
+    for ergebnis, kern, stufe, *pulver in (("ae2:logic_processor", "#c:ingots/gold", 3), ("ae2:calculation_processor", "ae2:certus_quartz_crystal", 3),
+                                           ("ae2:engineering_processor", "#c:gems/diamond", 3), ("extendedae:concurrent_processor", "#c:gems/entro", 4),
+                                           ("appflux:energy_processor", "appflux:charged_redstone", 4), ("megacells:accumulation_processor", "#c:ingots/sky_steel", 4, "#c:dusts/fluix"),
+                                           ("advanced_ae:quantum_processor", "advanced_ae:quantum_alloy", 5)):
+        fabrik(ergebnis, kern, stufe, *pulver)
 
     # Was in Mekanism sonst nur Reaktoren liefern
     presse("mekanism:pellet_polonium", [("#c:ingots/uranium", 32), ("mekanism:fluorite_gem", 32), ("mekanism:alloy_atomic", 1)], 10_000_000, 400, 5)
@@ -64,7 +83,7 @@ def main():
                              ("waystones:warp_stone", 1), ("ae2:quantum_ring", 16)], strom, zeit, 6)
     presse("segment_origin", [("wurmloch:nullpoint", 8), ("minecraft:nether_star", 8), ("wurmloch:exotic_matter", 32), ("wurmloch:tiny_hole", 1),
                               ("wurmloch:shard", 64)], strom, zeit, 6)
-    print(f"{len(list(ZIEL.glob('*.json')))} Rezepte geschrieben")
+    print(f"{len(list(ZIEL.rglob('*.json')))} Rezepte geschrieben")
 
 
 if __name__ == "__main__":

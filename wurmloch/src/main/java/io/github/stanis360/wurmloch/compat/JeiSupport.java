@@ -16,6 +16,7 @@ import java.util.Arrays;
 import java.util.List;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
@@ -38,12 +39,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.RecipeHolder;
 
 /** Zeigt Presse und Fundorte in JEI. Beim Ewigen Wurmloch lassen sich Wünsche aus JEI hineinziehen. */
 @JeiPlugin
 public final class JeiSupport implements IModPlugin {
     private static final RecipeType<PressRecipe> PRESSING = RecipeType.create(Wurmloch.ID, "pressing", PressRecipe.class);
+    private static final RecipeType<PressRecipe> PROCESSING = RecipeType.create(Wurmloch.ID, "processing", PressRecipe.class);
     private static final RecipeType<Source> SOURCE = RecipeType.create(Wurmloch.ID, "source", Source.class);
 
     /** Eine Quelle: diese Maschine macht aus in (darf leer sein) das hier. */
@@ -57,12 +58,13 @@ public final class JeiSupport implements IModPlugin {
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper gui = registration.getJeiHelpers().getGuiHelper();
-        registration.addRecipeCategories(new Pressing(gui), new Sources(gui));
+        registration.addRecipeCategories(new Pressing(gui, PRESSING, "jei.wurmloch.pressing", Kind.SPACE_PRESS), new Pressing(gui, PROCESSING, "jei.wurmloch.processing", Kind.PROCESSOR_FACTORY), new Sources(gui));
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(PRESSING, Minecraft.getInstance().level.getRecipeManager().getAllRecipesFor(ModContent.PRESSING.get()).stream().map(RecipeHolder::value).toList());
+        registration.addRecipes(PRESSING, PressRecipe.of(Minecraft.getInstance().level, false).toList());
+        registration.addRecipes(PROCESSING, PressRecipe.of(Minecraft.getInstance().level, true).toList());
         registration.addRecipes(SOURCE, sources());
     }
 
@@ -79,6 +81,7 @@ public final class JeiSupport implements IModPlugin {
             lens.available().forEach(f -> list.add(new Source(Kind.EXCAVATOR, item.toStack(), f.goods().stack(),
                     Component.translatable("jei.wurmloch.depth", percent(lens.chance(f, 0)), percent(lens.chance(f, 3))))));
         }
+        list.add(new Source(Kind.ETERNAL_WORMHOLE, ItemStack.EMPTY, ModContent.ETERNITY.toStack(), Component.translatable("jei.wurmloch.eternity")));
         List<Goods> fall = Worlds.fall();
         for (int i = 0; i < fall.size(); i++) {
             list.add(new Source(Kind.ENDLESS_FALL, new ItemStack(Items.COBBLESTONE), fall.get(i).stack(), Component.translatable("option.wurmloch.rounds", i + 1)
@@ -98,6 +101,9 @@ public final class JeiSupport implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.SPACE_PRESS), PRESSING);
+        registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.PROCESSOR_FACTORY), PROCESSING);
+        registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.GIANT_SMELTER), RecipeTypes.SMELTING);
+        registration.addRecipeCatalyst(ModContent.MACHINES.get(Kind.WORLD_EXCAVATOR), SOURCE);
         for (Kind kind : List.of(Kind.TINY_HOLE, Kind.EXCAVATOR, Kind.ENDLESS_FALL, Kind.TRADE_GATE, Kind.GRADIENT_TURBINE)) {
             registration.addRecipeCatalyst(ModContent.MACHINES.get(kind), SOURCE);
         }
@@ -182,8 +188,8 @@ public final class JeiSupport implements IModPlugin {
     }
 
     private static final class Pressing extends Category<PressRecipe> {
-        Pressing(IGuiHelper gui) {
-            super(PRESSING, "jei.wurmloch.pressing", gui.createDrawableItemLike(ModContent.MACHINES.get(Kind.SPACE_PRESS)), 68);
+        Pressing(IGuiHelper gui, RecipeType<PressRecipe> type, String title, Kind machine) {
+            super(type, title, gui.createDrawableItemLike(ModContent.MACHINES.get(machine)), 68);
         }
 
         @Override
@@ -198,7 +204,8 @@ public final class JeiSupport implements IModPlugin {
         @Override
         public void draw(PressRecipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
             text(g, Component.literal(">"), 84, 23, 20);
-            text(g, Component.translatable("jei.wurmloch.tier", recipe.tier()).append(", " + Numbers.format(recipe.energy()) + " FE"), 1, 58, 148);
+            Component tier = Component.translatable("jei.wurmloch.tier", recipe.tier());
+            text(g, recipe.factory() ? tier : tier.copy().append(", " + Numbers.format(recipe.energy()) + " FE"), 1, 58, 148);
         }
     }
 

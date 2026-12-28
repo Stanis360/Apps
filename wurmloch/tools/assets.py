@@ -25,7 +25,8 @@ MASCHINEN = {
     "tiny_hole": LILA, "space_press": LILA, "garden_hole": GRUEN, "prey_hole": ROT, "suction_hole": GRAU,
     "break_hole": SONNE, "place_hole": MINT, "spring_hole": BLAU, "link_hole": MINT,
 }
-GROSS = ["excavator", "endless_fall", "trade_gate", "gradient_turbine", "sun_window", "collapse_generator", "eternal_wormhole"]
+GROSS = ["excavator", "endless_fall", "trade_gate", "gradient_turbine", "sun_window", "collapse_generator", "eternal_wormhole",
+        "giant_smelter", "processor_factory", "control_room", "world_excavator", "star_heart"]
 
 
 def rgb(farbe, deckung=255):
@@ -123,7 +124,8 @@ def bloecke():
         wuerfel = {"parent": "minecraft:block/orientable", "textures": {"front": f"wurmloch:block/{name}", "side": "wurmloch:block/machine_side", "top": "wurmloch:block/machine_top"}}
         schreibe(ASSETS / f"models/block/{name}.json", wuerfel)
     # Sockel der großen Maschinen: Platte, Aufsatz und ein leuchtendes Band in der Farbe der Maschine.
-    farbe = {"excavator": LILA, "endless_fall": MINT, "trade_gate": LILA, "gradient_turbine": MINT, "sun_window": SONNE, "collapse_generator": ROT, "eternal_wormhole": BLAU}
+    farbe = {"excavator": LILA, "endless_fall": MINT, "trade_gate": LILA, "gradient_turbine": MINT, "sun_window": SONNE, "collapse_generator": ROT, "eternal_wormhole": BLAU,
+             "giant_smelter": SONNE, "processor_factory": MINT, "control_room": BLAU, "world_excavator": LILA, "star_heart": SONNE}
     for name in GROSS:
         f = farbe[name]
         sichere(bild(16, 16, lambda x, y: f[4] if (x + y) % 4 else f[3]), f"block/glow_{name}")
@@ -187,7 +189,65 @@ def symbol_gross(name, farben):
         kasten(13, 10, 19, 11, "#c2c7ca")
         kasten(13, 17, 19, 18, "#c8fffb")
         return b
-    if name == "gradient_turbine":
+    if name in ("giant_smelter", "processor_factory"):
+        # Der Rahmen mit vier Säulen, darin was die Fabrik macht.
+        for x in (2, 27):
+            kasten(x, 3, x + 3, 27, "#efe5d2")
+            kasten(x, 11, x + 3, 13, "#e0b44c")
+            kasten(x - 1, 2, x + 4, 5, "#e0b44c")
+            kasten(x, 0, x + 3, 2, farben[4])
+        kasten(5, 5, 27, 8, "#47416b")
+        kasten(1, 26, 31, 31, "#47416b")
+        for x in range(1, 31, 6):
+            kasten(x, 26, x + 3, 31, "#efe5d2")
+        if name == "giant_smelter":
+            kasten(7, 10, 25, 14, "#47416b")
+            kasten(9, 11, 23, 13, farben[3])
+            kasten(12, 11, 20, 12, farben[5])
+            kasten(6, 22, 26, 26, farben[2])
+            for x in range(7, 25, 4):
+                kasten(x, 22 + x % 3, x + 2, 23 + x % 3, farben[4])
+            kasten(10, 17, 13, 20, "#8d9296")
+            kasten(18, 16, 21, 19, "#ffd84a")
+        else:
+            ring(16, 17, 8.5, LILA)
+            kasten(12, 14, 20, 21, "#20343c")
+            kasten(14, 16, 18, 19, farben[3])
+            for y in (15, 17, 19):
+                kasten(10, y, 12, y + 1, "#ffd84a")
+                kasten(20, y, 22, y + 1, "#ffd84a")
+        return b
+    if name == "control_room":
+        kasten(1, 3, 31, 23, "#e0b44c")
+        kasten(2, 4, 30, 22, "#47416b")
+        kasten(4, 6, 28, 20, "#17102c")
+        for y, f in ((8, "#4fe0b4"), (11, "#ff7a5a"), (14, "#4fe0b4"), (17, "#4fe0b4")):
+            kasten(6, y, 7, y + 2, f)
+            kasten(8, y, 15, y + 1, "#b9b0d8")
+        for i in range(8):
+            w = i * math.pi / 4
+            x, y = round(22 + math.cos(w) * 4), round(12.5 + math.sin(w) * 4)
+            kasten(x - 1, y - 1, x + 1, y + 1, "#5fe6dd" if i in (6, 7) else "#ffd84a" if i == 0 else "#e04fd6" if i == 1 else "#4a3f7a")
+        kasten(14, 23, 18, 26, "#efe5d2")
+        kasten(6, 26, 26, 30, "#47416b")
+        kasten(6, 26, 26, 27, "#e0b44c")
+        return b
+    if name == "world_excavator":
+        ring(16, 17, 10.5, farben)
+        for i, pal in enumerate((GRUEN, SONNE, BLAU, ROT, LILA)):
+            w = math.pi * (1 + i / 4)
+            ring(16 + math.cos(w) * 12.8, 15.5 + math.sin(w) * 12.4, 3.4, pal, 4)
+        for x, y, f in ((12, 14, "#5fe6dd"), (17, 13, "#ffd84a"), (15, 19, "#8d9296"), (19, 18, "#e2794e")):
+            kasten(x, y, x + 3, y + 3, f)
+    elif name == "star_heart":
+        for x in range(32):
+            for y in range(32):
+                d = math.hypot(x - 15.5, y - 16)
+                if d < 6.5:
+                    b.putpixel((x, y), rgb(SONNE[5] if d < 2.5 else SONNE[4] if (x * 2 + y) % 5 < 2 else SONNE[3] if d < 5.4 else SONNE[2]))
+        ring(4.5, 16, 7, MINT)
+        ring(26.5, 16, 7, LILA)
+    elif name == "gradient_turbine":
         ring(9, 14, 8.5, SONNE)
         ring(23, 14, 8.5, MINT)
         kasten(14, 12, 18, 16, "#eafff8")
@@ -246,6 +306,7 @@ def loecher():
         return (255, 235, 255, int(max(0, v) ** 3 * 190 * min(1, r * 1.6)))
     sichere(bild(n, n, rand), "entity/hole_rim")
     sichere(bild(n, n, lambda x, y: (255, 255, 255, int(max(0, 1 - math.hypot(x - 31.5, y - 31.5) / 32) ** 1.6 * 255))), "entity/flash")
+    sichere(Image.new("RGBA", (4, 4), (255, 255, 255, 255)), "entity/white")
     # Blick in die fremden Welten: Himmel, Boden, Erzpunkte
     welten = {
         "overworld": (["#8fc8ff", "#bfe2ff"], ["#8d9296", "#7c8185"], ["#5ff0e6", "#ffd84a", "#e2794e", "#3a3f44"]),
@@ -292,7 +353,7 @@ def scheibe(aussen, innen, rand, r=6.8, spirale=True):
 
 def ringform(stufe):
     """Je höher die Stufe, desto mehr Klammern und desto heller der Kern."""
-    metall = {2: ("#f0a070", "#a85a34"), 3: ("#dfe6ea", "#7f8a94"), 4: ("#7ff0e0", "#1f8a88"), 5: ("#e58bff", "#7a2fb0"), 6: ("#fff0b0", "#c88a1c")}[stufe]
+    metall = {2: ("#f0a070", "#a85a34"), 3: ("#dfe6ea", "#7f8a94"), 4: ("#7ff0e0", "#1f8a88"), 5: ("#e58bff", "#7a2fb0"), 6: ("#fff0b0", "#c88a1c"), 7: ("#ffffff", "#5ff0e6")}[stufe]
     def punkt(x, y):
         a, b = x - 7.5, y - 7.5
         d = math.hypot(a, b)
@@ -308,6 +369,12 @@ def ringform(stufe):
 
 def gegenstaende():
     sichere(muster(FORM_SPLITTER, dict(zip("abcd", map(rgb, [LILA[1], LILA[2], LILA[3], LILA[4]])))), "item/shard")
+    # Der Ewigkeitssplitter ist derselbe Splitter, nur schimmert er in allen Farben der Segmente.
+    regenbogen = ["#5fe6dd", "#8dffd8", "#ffd84a", "#ffb4d8", "#e58bff", "#8fb0ff"]
+    def ewig(x, y):
+        z = FORM_SPLITTER[y][x]
+        return None if z == "." else "#ffffff" if z == "a" else misch(rgb(regenbogen[(x + y) // 3 % 6]), (255, 255, 255, 255), {"b": 0, "c": .25, "d": .7}[z])
+    sichere(bild(16, 16, ewig), "item/eternity_shard")
     def barren(x, y):
         if not (5 <= y <= 11 and 2 + max(0, 8 - y) // 2 <= x <= 13 - max(0, 8 - y) // 2):
             return None
@@ -330,7 +397,7 @@ def gegenstaende():
     sichere(bild(16, 16, chip), "item/curvature_chip")
     sichere(bild(16, 16, lambda x, y: (lambda d, w: None if d > 5.2 + 1.7 * math.sin(w * 5) else "#ffffff" if d < 1.8 else MINT[3] if (x * 3 + y * 5) % 7 < 3 else LILA[3] if (x + y) % 3 else LILA[1])(math.hypot(x - 7.5, y - 7.5), math.atan2(y - 7.5, x - 7.5))), "item/exotic_matter")
     sichere(bild(16, 16, lambda x, y: (lambda a, b: "#000000" if math.hypot(a, b) < 2.8 else "#fff0b0" if math.hypot(a, b) < 3.8 else "#ffab2e" if abs(math.hypot(a, b * 2.6) - 7) < 1.1 else None)(x - 7.5, y - 7.5)), "item/nullpoint")
-    for stufe in range(2, 7):
+    for stufe in range(2, 8):
         sichere(ringform(stufe), f"item/ring_{stufe}")
     glas = ("#ffe9a8", "#a37a24")
     for name, farben in (("blank", ["#5a6a7a", "#9ab4c4", "#cfe6f2", "#ffffff"] + ["#ffffff"] * 2), ("overworld", GRUEN), ("industry", SONNE), ("crystal", BLAU), ("nether", ROT), ("end", ["#120a22", "#6a4a9a", "#cfd48e", "#f4f8c8", "#ffffff", "#ffffff"])):
@@ -365,6 +432,12 @@ def zutat(z):
 def werkbank(name, reihen, belegung, anzahl=1):
     schreibe(DATEN / f"recipe/{name}.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": reihen,
              "key": {k: zutat(v) for k, v in belegung.items()}, "result": {"id": f"wurmloch:{name}", "count": anzahl}})
+
+
+def fabrik(name, ergebnis, zutaten, stufe=3):
+    """Rezept der Prozessorfabrik, nur wenn AE2 da ist."""
+    schreibe(DATEN / f"recipe/processing/{name}.json", {"neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "ae2"}], "type": "wurmloch:pressing",
+             "ingredients": [{**zutat(z), "count": n} for z, n in zutaten], "result": {"id": ergebnis, "count": 1}, "tier": stufe, "factory": True})
 
 
 def presse(name, zutaten, strom, zeit, stufe=1, anzahl=1):
@@ -421,15 +494,29 @@ def rezepte():
     presse("segment_origin", [("wurmloch:nullpoint", 8), ("nether_star", 8), ("wurmloch:exotic_matter", 64)], 1_000_000_000 // 2, 1200, 6)
     presse("eternal_wormhole", [("wurmloch:ring_6", 4), ("wurmloch:frame_brass", 64), ("wurmloch:frame_light", 64), ("wurmloch:frame_dark", 64), ("wurmloch:nullpoint", 4)], 500_000_000, 1200, 6)
 
+    werkbank("control_room", ["DGD", "GLG", "MRM"], {"D": d, "G": "#c:glass_panes", "L": "wurmloch:frame_lamp", "M": legierung, "R": "redstone_block"})
+    # Fabriken aus mehreren Blöcken
+    presse("giant_smelter", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("blast_furnace", 8), ("magma_block", 64), (h, 32)], 400_000, 300, 3)
+    presse("processor_factory", [("wurmloch:ring_3", 1), ("wurmloch:stabilizer", 8), ("crafter", 4), ("quartz_block", 32), (h, 32)], 400_000, 300, 3)
+    for name, kern in (("logic", "#c:ingots/gold"), ("calculation", "ae2:certus_quartz_crystal"), ("engineering", "#c:gems/diamond")):
+        fabrik(name, f"ae2:{name}_processor", [(kern, 1), ("#c:silicon", 1), ("#c:dusts/redstone", 1)])
+    # Nach dem Ende: alles aus Ewigkeitssplittern
+    ewig = "wurmloch:eternity_shard"
+    presse("ring_7", [(ewig, 16), ("wurmloch:nullpoint", 4), ("wurmloch:exotic_matter", 16), ("wurmloch:frame_lamp", 64)], 500_000_000, 1200, 6)
+    presse("world_excavator", [(ewig, 64), ("wurmloch:ring_7", 2), ("wurmloch:excavator", 5), ("wurmloch:nullpoint", 16), (m, 64)], 2_000_000_000, 1200, 7)
+    presse("star_heart", [(ewig, 64), ("wurmloch:ring_7", 2), ("wurmloch:sun_window", 4), ("wurmloch:collapse_generator", 4), ("nether_star", 16),
+                          ("wurmloch:nullpoint", 16)], 2_000_000_000, 1200, 7)
+
 
 def tags():
+    schreibe(DATEN / "tags/block/frames.json", {"values": [f"wurmloch:frame_{n}" for n in ("dark", "light", "brass", "lamp")]})
     schreibe(DATEN / "tags/item/grows.json", {"values": ["#minecraft:saplings", "#minecraft:villager_plantable_seeds", "minecraft:nether_wart", "minecraft:pumpkin_seeds",
              "minecraft:melon_seeds", "minecraft:sugar_cane", "minecraft:cactus", "minecraft:bamboo", "minecraft:kelp", "minecraft:cocoa_beans", "minecraft:sweet_berries",
              "minecraft:glow_berries", "minecraft:brown_mushroom", "minecraft:red_mushroom", "minecraft:crimson_fungus", "minecraft:warped_fungus", "minecraft:chorus_flower",
              "minecraft:vine", "minecraft:lily_pad", "minecraft:moss_block", "minecraft:sea_pickle", "#minecraft:small_flowers", "#c:seeds",
              {"id": "farmersdelight:rice", "required": False}, {"id": "farmersdelight:onion", "required": False}, {"id": "farmersdelight:cabbage_seeds", "required": False},
              {"id": "farmersdelight:tomato_seeds", "required": False}]})
-    schreibe(DATEN / "tags/item/not_fetchable.json", {"values": ["wurmloch:eternal_wormhole", "minecraft:bedrock", "minecraft:barrier", "minecraft:light", "minecraft:command_block",
+    schreibe(DATEN / "tags/item/not_fetchable.json", {"values": ["wurmloch:eternal_wormhole", "wurmloch:eternity_shard", "wurmloch:ring_7", "wurmloch:world_excavator", "wurmloch:star_heart", "minecraft:bedrock", "minecraft:barrier", "minecraft:light", "minecraft:command_block",
              "minecraft:chain_command_block", "minecraft:repeating_command_block", "minecraft:command_block_minecart", "minecraft:structure_block", "minecraft:structure_void", "minecraft:jigsaw",
              "minecraft:debug_stick", "minecraft:knowledge_book", "minecraft:spawner", "minecraft:trial_spawner", "minecraft:vault", "minecraft:end_portal_frame"]})
     alle = [f"wurmloch:{n}" for n in list(MASCHINEN) + GROSS + ["mirror", "frame_dark", "frame_light", "frame_brass", "frame_lamp"]]

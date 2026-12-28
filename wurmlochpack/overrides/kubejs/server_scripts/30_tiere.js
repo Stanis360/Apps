@@ -1,4 +1,4 @@
-// Auf einer kleinen Insel tauchen Tiere nur selten von selbst auf. Mit einer Raumscherbe und Futter kommen sie sicher.
+// Auf einer kleinen Insel tauchen Tiere nur selten von selbst auf. Mit einem Wurmlochsplitter und Futter kommen sie sicher.
 ServerEvents.recipes(event => {
   const tiere = {
     chicken: '#c:seeds', cow: 'minecraft:wheat', sheep: 'minecraft:short_grass', pig: 'minecraft:carrot', bee: '#minecraft:small_flowers',

@@ -3,10 +3,13 @@ package io.github.stanis360.wurmloch.test;
 import io.github.stanis360.wurmloch.Kind;
 import io.github.stanis360.wurmloch.ModContent;
 import io.github.stanis360.wurmloch.Wurmloch;
+import io.github.stanis360.wurmloch.block.ControlRoom;
 import io.github.stanis360.wurmloch.block.EternalWormhole;
+import io.github.stanis360.wurmloch.block.Factory;
 import io.github.stanis360.wurmloch.block.LinkHole;
 import io.github.stanis360.wurmloch.block.Machine;
 import io.github.stanis360.wurmloch.block.Status;
+import io.github.stanis360.wurmloch.data.PressRecipe;
 import io.github.stanis360.wurmloch.data.Trade;
 import io.github.stanis360.wurmloch.data.Worlds;
 import io.github.stanis360.wurmloch.menu.MachineMenu;
@@ -20,11 +23,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -329,5 +334,205 @@ public final class WurmlochTests {
         helper.assertTrue(handler.extractItem(0, 5, true).isEmpty(), "gibt Eingabe heraus");
         fall.setChanged();
         helper.succeed();
+    }
+
+    // --- Fabriken, Leitzentrale und die Zeit nach dem Ende ---
+
+    private static final BlockPos MIDDLE = new BlockPos(8, 2, 8);
+
+    private static int craftedCount(GameTestHelper helper, BlockPos chest, Item item) {
+        ChestBlockEntity entity = helper.getBlockEntity(chest);
+        int n = 0;
+        for (int i = 0; i < entity.getContainerSize(); i++) {
+            n += entity.getItem(i).is(item) ? entity.getItem(i).getCount() : 0;
+        }
+        return n;
+    }
+
+    /** Strom und Erz gehen durch irgendeinen Rahmenblock hinein, Barren kommen am Messingblock heraus. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void smelterWorksThroughItsFrame(GameTestHelper helper) {
+        Factory smelter = (Factory) place(helper, Kind.GIANT_SMELTER, MIDDLE, 3);
+        BlockPos dark = helper.absolutePos(MIDDLE.offset(2, 0, 1));
+        BlockPos chest = MIDDLE.offset(0, 0, -3);
+        helper.setBlock(chest, Blocks.CHEST);
+        helper.onEachTick(() -> fill(smelter));
+        smelter.items().setStackInSlot(0, new ItemStack(Items.RAW_IRON, 64));
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(smelter.status() == Status.NEED_FRAME && smelter.needed() == 28, "ohne Rahmen: " + smelter.status() + " " + smelter.needed());
+            smelter.build(helper.makeMockPlayer(GameType.CREATIVE));
+        });
+        helper.runAfterDelay(6, () -> {
+            var items = helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, dark, Direction.EAST);
+            var power = helper.getLevel().getCapability(Capabilities.EnergyStorage.BLOCK, dark, Direction.EAST);
+            helper.assertTrue(items != null && power != null, "Rahmen ist kein Anschluss");
+            helper.assertTrue(items.insertItem(1, new ItemStack(Items.RAW_GOLD, 64), false).isEmpty(), "nimmt kein Golderz");
+            helper.assertFalse(items.insertItem(2, new ItemStack(Items.STICK), true).isEmpty(), "nimmt Stöcke");
+        });
+        helper.runAfterDelay(110, () -> {
+            helper.assertTrue(craftedCount(helper, chest, Items.IRON_INGOT) == 64 && craftedCount(helper, chest, Items.GOLD_INGOT) == 64, "Barren fehlen in der Kiste");
+            helper.setBlock(MIDDLE.offset(2, 2, 2), Blocks.AIR);
+        });
+        helper.runAfterDelay(140, () -> {
+            helper.assertTrue(smelter.status() == Status.NEED_FRAME, "läuft mit kaputter Säule");
+            helper.assertTrue(helper.getLevel().getCapability(Capabilities.ItemHandler.BLOCK, dark, Direction.EAST) == null, "kaputter Rahmen ist noch Anschluss");
+            helper.succeed();
+        });
+    }
+
+    /** Nach dem Ausbau läuft die Fabrik im kleinen Rahmen weiter, bis der große steht. */
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void frameGrowsWithTier(GameTestHelper helper) {
+        Factory smelter = (Factory) place(helper, Kind.GIANT_SMELTER, MIDDLE, 3);
+        Player builder = helper.makeMockPlayer(GameType.CREATIVE);
+        smelter.build(builder);
+        helper.assertTrue(smelter.built() == 3, "5 x 5 steht nicht");
+        for (int tier = 4; tier <= Kind.MAX_TIER; tier++) {
+            smelter.upgrade();
+            int size = tier;
+            smelter.build(builder);
+            helper.assertTrue(smelter.built() == size && smelter.missing().isEmpty(), "Rahmen für Stufe " + size + " steht nicht");
+        }
+        helper.setBlock(MIDDLE.offset(6, 0, 0), Blocks.AIR);
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(smelter.built() == 6 && smelter.missing().size() == 1 && smelter.goal() == 7, "fällt nicht auf Stufe 6 zurück: " + smelter.built());
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void buildingTakesBlocksFromInventory(GameTestHelper helper) {
+        Factory smelter = (Factory) place(helper, Kind.GIANT_SMELTER, MIDDLE, 3);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().add(new ItemStack(ModContent.FRAME_DARK.get(), 20));
+        smelter.build(player);
+        helper.assertTrue(smelter.missing().size() == 8 && player.getInventory().countItem(ModContent.FRAME_DARK.get().asItem()) == 0, "falsch gesetzt: noch " + smelter.missing().size());
+        player.getInventory().add(new ItemStack(ModContent.FRAME_LIGHT.get(), 20));
+        smelter.build(player);
+        helper.assertTrue(smelter.missing().isEmpty() && player.getInventory().countItem(ModContent.FRAME_LIGHT.get().asItem()) == 12, "nimmt zu viel");
+        helper.succeed();
+    }
+
+    /** AE2 fehlt hier, deshalb mit einem eigenen Rezept. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void processorFactorySharesIngredients(GameTestHelper helper) {
+        var manager = helper.getLevel().getRecipeManager();
+        var all = new java.util.ArrayList<>(manager.getRecipes());
+        for (Item raw : new Item[] {Items.GOLD_INGOT, Items.DIAMOND}) {
+            var parts = java.util.List.of(SizedIngredient.of(raw, 1), SizedIngredient.of(Items.QUARTZ, 1));
+            all.add(new RecipeHolder<>(Wurmloch.id("test_" + BuiltInRegistries.ITEM.getKey(raw).getPath()), new PressRecipe(parts, new ItemStack(raw == Items.DIAMOND ? Items.COMPARATOR : Items.REPEATER), 0, 0, 3, true)));
+        }
+        manager.replaceRecipes(all);
+        Factory factory = (Factory) place(helper, Kind.PROCESSOR_FACTORY, MIDDLE, 3);
+        factory.build(helper.makeMockPlayer(GameType.CREATIVE));
+        factory.items().setStackInSlot(0, new ItemStack(Items.GOLD_INGOT, 64));
+        factory.items().setStackInSlot(1, new ItemStack(Items.DIAMOND, 64));
+        factory.items().setStackInSlot(2, new ItemStack(Items.QUARTZ, 16));
+        helper.assertFalse(factory.items().isItemValid(3, new ItemStack(Items.GOLD_INGOT)), "Gold belegt zwei Fächer");
+        helper.assertTrue(factory.items().isItemValid(0, new ItemStack(Items.GOLD_INGOT)), "Gold passt nicht zu Gold");
+        helper.onEachTick(() -> fill(factory));
+        helper.runAfterDelay(100, () -> {
+            helper.assertTrue(count(factory, Items.REPEATER) == 8 && count(factory, Items.COMPARATOR) == 8, "ungleich verteilt: " + count(factory, Items.REPEATER) + "/" + count(factory, Items.COMPARATOR));
+            // Tropft eine Zutat nur nach, kommen trotzdem beide Sorten dran.
+            for (int i = 0; i < 2; i++) {
+                factory.items().insertItem(2, new ItemStack(Items.QUARTZ), false);
+                for (int tick = 0; tick < 41; tick++) {
+                    fill(factory);
+                    factory.serverTick();
+                }
+            }
+            helper.assertTrue(count(factory, Items.REPEATER) == 9 && count(factory, Items.COMPARATOR) == 9, "eine Sorte verhungert: " + count(factory, Items.REPEATER) + "/" + count(factory, Items.COMPARATOR));
+            helper.assertTrue(factory.status() == Status.NEED && factory.items().getStackInSlot(0).getCount() == 55, "verbraucht falsch");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 500)
+    public static void openWormholeDripsShards(GameTestHelper helper) {
+        EternalWormhole hole = (EternalWormhole) place(helper, Kind.ETERNAL_WORMHOLE, AT, 1);
+        for (int i = 0; i < 8; i++) {
+            hole.items().setStackInSlot(i, ModContent.SEGMENTS.get(i).toStack());
+        }
+        for (ItemStack locked : new ItemStack[] {ModContent.ETERNITY.toStack(), ModContent.ring(7).toStack(), ModContent.MACHINES.get(Kind.STAR_HEART).toStack(), ModContent.MACHINES.get(Kind.WORLD_EXCAVATOR).toStack()}) {
+            helper.assertFalse(EternalWormhole.canFetch(locked), locked + " lässt sich herbeiwünschen");
+        }
+        helper.onEachTick(() -> {
+            if (!hole.isOpen()) {
+                hole.setExtra(Math.max(hole.extra(), 1_999_000_000_000L));
+            }
+            fill(hole);
+        });
+        helper.runAfterDelay(450, () -> {
+            helper.assertTrue(count(hole, ModContent.ETERNITY.get()) == 2, "Splitter: " + count(hole, ModContent.ETERNITY.get()));
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void giantsWork(GameTestHelper helper) {
+        Machine giant = place(helper, Kind.WORLD_EXCAVATOR, AT, 1);
+        helper.assertFalse(giant.items().isItemValid(1, lens(Worlds.Lens.OVERWORLD)), "Linse passt ins falsche Fach");
+        for (Worlds.Lens lens : Worlds.Lens.values()) {
+            giant.items().setStackInSlot(lens.ordinal(), lens(lens));
+        }
+        Machine star = place(helper, Kind.STAR_HEART, AT.above(), 1);
+        star.items().setStackInSlot(0, new ItemStack(Items.NETHER_STAR, 2));
+        helper.runAfterDelay(5, () -> helper.assertTrue(star.status() == Status.RUNNING && star.flow() == 150_000_000 && star.items().getStackInSlot(0).getCount() == 1,
+                "Stern brennt nicht: " + star.status()));
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(star.status() == Status.DONE, "voller Stern brennt weiter");
+            helper.assertTrue(total(giant) > 500, "Weltenbagger liefert nur " + total(giant));
+            helper.succeed();
+        });
+    }
+
+    /** Jede Tabelle in jeder Maschine muss bis zur höchsten Stufe reichen. */
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void everyMachineRunsAtItsHighestTier(GameTestHelper helper) {
+        for (Kind kind : Kind.values()) {
+            Machine machine = place(helper, kind, MIDDLE, kind.maxTier);
+            helper.assertTrue(machine.tier() == kind.maxTier && kind.capacity(kind.maxTier) >= 0, kind + " kommt nicht auf die höchste Stufe");
+            if (machine instanceof Factory factory) {
+                factory.build(helper.makeMockPlayer(GameType.CREATIVE));
+            }
+            for (int i = 0; i < kind.inputs; i++) {
+                for (ItemStack test : new ItemStack[] {new ItemStack(Items.COBBLESTONE, 64), new ItemStack(Items.OAK_SAPLING), lens(Worlds.Lens.END), new ItemStack(Items.MAGMA_BLOCK, 64), new ItemStack(Items.BLUE_ICE, 64)}) {
+                    machine.items().insertItem(i, test, false);
+                }
+            }
+            for (int choice = 0; choice < machine.options().size(); choice++) {
+                machine.choose(choice);
+                for (int tick = 0; tick < 60; tick++) {
+                    fill(machine);
+                    machine.serverTick();
+                }
+            }
+            for (int tick = 0; tick < 60; tick++) {
+                fill(machine);
+                machine.serverTick();
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void controlRoomShowsProblemsAndMissingParts(GameTestHelper helper) {
+        ControlRoom room = (ControlRoom) place(helper, Kind.CONTROL_ROOM, AT, 1);
+        Machine stopped = place(helper, Kind.EXCAVATOR, AT.above(), 2);
+        helper.setBlock(AT.east(), Blocks.CHEST);
+        ChestBlockEntity chest = helper.getBlockEntity(AT.east());
+        chest.setItem(0, new ItemStack(Items.DIAMOND_BLOCK, 40));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.getInventory().add(new ItemStack(Items.DIAMOND_BLOCK, 2));
+        helper.runAfterDelay(30, () -> {
+            var overview = room.overview(1, player);
+            var row = overview.rows().stream().filter(r -> r.pos().equals(stopped.getBlockPos())).findFirst();
+            helper.assertTrue(row.isPresent() && row.get().status() == Status.NEED.ordinal() && row.get().tier() == 2, "Bagger fehlt in der Liste");
+            helper.assertTrue(overview.connected() && overview.parts().stream().anyMatch(p -> p.stack().is(Items.DIAMOND_BLOCK) && p.need() == 64 && p.have() == 42), "Teile falsch: " + overview.parts());
+            helper.assertTrue(room.summary().standing() > 0, "Bildschirm leer");
+            helper.setBlock(AT.above(), Blocks.AIR);
+            helper.assertTrue(room.overview(1, player).rows().stream().noneMatch(r -> r.pos().equals(stopped.getBlockPos())), "abgebaute Maschine bleibt stehen");
+            helper.succeed();
+        });
     }
 }

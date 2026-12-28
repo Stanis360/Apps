@@ -40,6 +40,8 @@ neoForge {
 dependencies {
     // Nur die Schnittstelle, JEI selbst bleibt freiwillig.
     compileOnly "maven.modrinth:jei:${jei_version}"
+    // Ebenso AE2: die Leitzentrale liest darüber den Bestand des ME-Netzes.
+    compileOnly("org.appliedenergistics:appliedenergistics2:${ae2_version}") { transitive = false }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

@@ -1,0 +1,23 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "advanced_ae:quantum_alloy",
+      "count": 1
+    },
+    {
+      "tag": "c:silicon",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "advanced_ae:quantum_processor",
+    "count": 1
+  },
+  "tier": 5,
+  "factory": true
+}
