@@ -55,8 +55,10 @@ public final class Teile<T extends WerksBE> implements BlockEntityRenderer<T> {
         alle = neu;
     }
 
+    private static final Map<String, ModelResourceLocation> ORTE = new HashMap<>();
+
     public static BakedModel modell(String id) {
-        return Minecraft.getInstance().getModelManager().getModel(ModelResourceLocation.standalone(ResourceLocation.parse(id)));
+        return Minecraft.getInstance().getModelManager().getModel(ORTE.computeIfAbsent(id, k -> ModelResourceLocation.standalone(ResourceLocation.parse(k))));
     }
 
     @Override

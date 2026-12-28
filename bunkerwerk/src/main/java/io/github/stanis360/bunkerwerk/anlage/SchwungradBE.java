@@ -106,6 +106,9 @@ public final class SchwungradBE extends ErzeugerBE {
                 brennstoff.nehmen(i, 1);
                 if (!rest.isEmpty() && brennstoff.getStackInSlot(i).isEmpty()) {
                     brennstoff.setStackInSlot(i, rest);
+                } else if (!rest.isEmpty()) {
+                    // Ab Stufe 2 liegen zwei Lavaeimer in einem Fach
+                    net.minecraft.world.level.block.Block.popResource(level, worldPosition.above(2), brennstoff.verteilen(rest, false));
                 }
                 return true;
             }

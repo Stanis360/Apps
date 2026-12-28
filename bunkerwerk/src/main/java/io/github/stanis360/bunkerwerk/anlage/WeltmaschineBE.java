@@ -221,7 +221,7 @@ public final class WeltmaschineBE extends AnlagenBE implements ICraftingProvider
         Auftrag l = auftraege.peekLast();
         if (l != null && ItemStack.isSameItemSameComponents(l.was, was)) {
             auftraege.pollLast();
-            n += l.anzahl;
+            n = (int) Math.min(1_000_000, (long) n + l.anzahl);
         }
         auftraege.addLast(new Auftrag(was.copyWithCount(1), n));
         setChanged();
