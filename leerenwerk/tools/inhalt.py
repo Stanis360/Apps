@@ -85,6 +85,15 @@ TECHNIK += [("modul_tempo", "Modul: Tempo", "Module: Speed"), ("modul_spar", "Mo
 WELTTEILE = [("weltteil_zerlegen", "Weltmahlwerk", "World Grinder"), ("weltteil_schmelzen", "Weltesse", "World Forge"), ("weltteil_chemie", "Weltretorte", "World Retort"),
              ("weltteil_elektronik", "Weltgehirn", "World Brain"), ("weltteil_hochtechnik", "Weltlinse", "World Lens"), ("weltteil_leben", "Weltsaat", "World Seed")]
 
+# ---------------------------------------------------------------- Ausrüstung mit eigenem Code im Paket ausruestung
+AUSRUESTUNG = [("akkubohrer", "Akkubohrer", "Cordless Drill"), ("reinraumhelm", "Reinraumhelm", "Cleanroom Helmet"), ("reinraumjacke", "Reinraumjacke", "Cleanroom Jacket"),
+               ("reinraumhose", "Reinraumhose", "Cleanroom Trousers"), ("reinraumstiefel", "Reinraumstiefel", "Cleanroom Boots"), ("zusatzakku", "Modul: Zusatzakku", "Module: Extra Battery")]
+AUSRUESTUNG += [(f"anzugmodul_{i}", f"Anzugmodul: {d}", f"Suit Module: {e}") for i, d, e in (
+    ("nachtsicht", "Nachtsicht", "Night Vision"), ("atmung", "Atmung", "Breathing"), ("werkstattblick", "Werkstattblick", "Workshop Sight"), ("versorger", "Versorger", "Feeder"),
+    ("kraftschild", "Kraftschild", "Force Shield"), ("rueckenlader", "Rückenlader", "Backpack Charger"), ("reichweite", "Reichweite", "Reach"), ("hitzeschutz", "Hitzeschutz", "Heat Protection"),
+    ("tempo", "Tempo", "Speed"), ("stufensteiger", "Stufensteiger", "Step Assist"), ("sprung", "Sprung", "Jump"), ("daempfer", "Dämpfer", "Damper"))]
+AUSRUESTUNG += [(f"bohrermodul_{i}", f"Bohrermodul: {d}", f"Drill Module: {e}") for i, d, e in (("glueck", "Glück", "Fortune"), ("behutsam", "Behutsam", "Silk Touch"), ("me_sender", "ME-Sender", "ME Sender"))]
+
 # ---------------------------------------------------------------- Flüssigkeiten: id, deutsch, englisch, Farbe, Gas
 FLUESSIG = [
     ("schwefelsaeure", "Schwefelsäure", "Sulfuric Acid", 0xE8E03A, 0), ("salzsaeure", "Salzsäure", "Hydrochloric Acid", 0xB6F06A, 0),
@@ -499,3 +508,33 @@ w("8 reinraumlicht", ["GPG", "PLP", "GPG"], G=GL, P="reinraumplatte", L="minecra
 w("8 reinraumlichtstreifen", ["PPP", "BLB", "PPP"], P="reinraumplatte", B="minecraft:light_blue_dye", L="minecraft:torch")
 w("16 reinraumgitter", ["E E", " E ", "E E"], E=I)
 w("16 warnstreifen", ["PYP", "BPB", "PYP"], P="reinraumplatte", Y="minecraft:yellow_dye", B="minecraft:black_dye")
+
+# --- Ausrüstung --------------------------------------------------
+AL, TI = P("aluminium"), P("titan")
+w("akkubohrer", [" GG", "KRG", "SK "], G="bohrgestaenge", K=CU, R="rahmen_1", S=RS)
+w("reinraumhelm", ["ACA", "BGB"], A=AL, C="schaltkreis_1", B="batterie", G="reinraumglas")
+w("reinraumjacke", ["A A", "BCB", "AWA"], A=AL, C="schaltkreis_2", B="batterie", W="gummi")
+w("reinraumhose", ["ACA", "B B", "W W"], A=AL, C="schaltkreis_1", B="batterie", W="gummi")
+w("reinraumstiefel", ["BCB", "A A", "W W"], A=AL, C="schaltkreis_1", B="batterie", W="gummi")
+
+
+def modulrezept(ident, platte, schalt, teil, extra):
+    w(ident, ["PEP", "TCT", "PEP"], P=platte, C=f"schaltkreis_{schalt}", T=teil, E=extra)
+
+
+modulrezept("zusatzakku", AL, 1, "batterie", D("kupfer"))
+modulrezept("anzugmodul_nachtsicht", AL, 2, "linse", "#c:dusts/glowstone")
+modulrezept("anzugmodul_atmung", AL, 2, "pumpe", "minecraft:glass")
+modulrezept("anzugmodul_werkstattblick", AL, 2, "sensor", "linse")
+modulrezept("anzugmodul_tempo", AL, 2, "motor", "minecraft:sugar")
+modulrezept("anzugmodul_stufensteiger", AL, 2, "minecraft:piston", "gummi")
+modulrezept("anzugmodul_sprung", AL, 2, "motor", "minecraft:slime_ball")
+modulrezept("anzugmodul_daempfer", AL, 2, "gummi", "#minecraft:wool")
+modulrezept("anzugmodul_versorger", TI, 3, "pumpe", "zellkultur")
+modulrezept("anzugmodul_kraftschild", TI, 3, "magnetspule", "minecraft:diamond")
+modulrezept("anzugmodul_rueckenlader", TI, 3, "batterie", D("gold"))
+modulrezept("anzugmodul_reichweite", TI, 3, "kolbenarm", "sensor")
+modulrezept("anzugmodul_hitzeschutz", TI, 3, "kuehlspirale", "obsidianstaub")
+modulrezept("bohrermodul_glueck", TI, 3, "sensor", "minecraft:diamond")
+modulrezept("bohrermodul_behutsam", TI, 3, "kolbenarm", "kunststoffplatte")
+modulrezept("bohrermodul_me_sender", TI, 3, "ae2:wireless_receiver", "#c:gems/fluix")

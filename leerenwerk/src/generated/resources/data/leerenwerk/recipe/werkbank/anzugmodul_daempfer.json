@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PEP",
+  "TCT",
+  "PEP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/aluminum"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  },
+  "T": {
+   "item": "leerenwerk:gummi"
+  },
+  "E": {
+   "tag": "minecraft:wool"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:anzugmodul_daempfer",
+  "count": 1
+ }
+}

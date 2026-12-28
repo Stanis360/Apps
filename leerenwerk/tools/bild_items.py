@@ -915,7 +915,8 @@ def eimer_gas():
 
 def alle(items):
     """Name -> Bild für jeden Gegenstand"""
-    aus = {}
+    import bild_anzug  # benutzt selbst modul() von hier
+    aus, ausruestung = {}, bild_anzug.itembilder()
     for i in items:
         art, _, rest = i.partition("_")
         if rest in TON and (art in FORMEN or art == "konzentrat"):
@@ -928,6 +929,8 @@ def alle(items):
             aus[i] = schaltkreis(int(rest[0]), rest.endswith("roh"))
         elif art in ("chip", "platine", "rahmen", "ausbau"):
             aus[i] = {"chip": chip, "platine": platine, "rahmen": rahmen, "ausbau": ausbau}[art](int(rest))
-        else:
+        elif i in ausruestung:
+            aus[i] = ausruestung[i]
+        elif i != "akkubohrer":  # hat ein eigenes Modell
             raise SystemExit(f"Kein Bild für {i}")
     return aus | {"eimer": eimer(), "eimer_inhalt": eimer_inhalt(), "eimer_gas": eimer_gas()}

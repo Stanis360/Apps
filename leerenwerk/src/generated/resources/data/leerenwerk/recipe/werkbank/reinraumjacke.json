@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  "BCB",
+  "AWA"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/aluminum"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  },
+  "B": {
+   "item": "leerenwerk:batterie"
+  },
+  "W": {
+   "item": "leerenwerk:gummi"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumjacke",
+  "count": 1
+ }
+}

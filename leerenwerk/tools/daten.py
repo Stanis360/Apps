@@ -38,7 +38,7 @@ def gegenstaende():
         aus += [(f"staub_{ident}", f"{de}staub", f"{en} Dust", "metall"), (f"platte_{ident}", f"{de}platte", f"{en} Plate", "metall")]
         if ident in I.DRAEHTE:
             aus.append((f"draht_{ident}", f"{de}draht", f"{en} Wire", "metall"))
-    for gruppe, liste in (("mineral", I.MINERALE), ("bauteil", I.BAUTEILE), ("elektronik", I.ELEKTRONIK), ("technik", I.TECHNIK), ("welt", I.WELTTEILE)):
+    for gruppe, liste in (("mineral", I.MINERALE), ("bauteil", I.BAUTEILE), ("elektronik", I.ELEKTRONIK), ("technik", I.TECHNIK), ("welt", I.WELTTEILE), ("ausruestung", I.AUSRUESTUNG)):
         aus += [(*z, gruppe) for z in liste]
     return aus
 
@@ -135,6 +135,12 @@ def tags():
     dazu("c:dusts/quartz", "quarzstaub")
     dazu("c:dusts/obsidian", "obsidianstaub")
     dazu("c:plastic", "kunststoffplatte")
+    # Damit nehmen Bücher am Amboss, Rezepte und andere Mods die Ausrüstung als das, was sie ist
+    for tag in ("pickaxes", "axes", "shovels"):
+        dazu("minecraft:" + tag, "akkubohrer")
+    dazu("ftbultimine:included_tools", "akkubohrer")
+    for tag, ding in (("head", "helm"), ("chest", "jacke"), ("leg", "hose"), ("foot", "stiefel")):
+        dazu(f"minecraft:{tag}_armor", "reinraum" + ding)
     for b in alle_bloecke():
         dazu("minecraft:mineable/pickaxe", b[0], "block")
     for (art, tag), werte in t.items():

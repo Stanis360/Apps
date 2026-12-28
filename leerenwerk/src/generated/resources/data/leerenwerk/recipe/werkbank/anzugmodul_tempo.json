@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PEP",
+  "TCT",
+  "PEP"
+ ],
+ "key": {
+  "P": {
+   "tag": "c:plates/aluminum"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_2"
+  },
+  "T": {
+   "item": "leerenwerk:motor"
+  },
+  "E": {
+   "item": "minecraft:sugar"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:anzugmodul_tempo",
+  "count": 1
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ACA",
+  "BGB"
+ ],
+ "key": {
+  "A": {
+   "tag": "c:plates/aluminum"
+  },
+  "C": {
+   "item": "leerenwerk:schaltkreis_1"
+  },
+  "B": {
+   "item": "leerenwerk:batterie"
+  },
+  "G": {
+   "item": "leerenwerk:reinraumglas"
+  }
+ },
+ "result": {
+  "id": "leerenwerk:reinraumhelm",
+  "count": 1
+ }
+}

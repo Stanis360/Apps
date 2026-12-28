@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+import bild_anzug  # noqa: E402
 import bild_items  # noqa: E402
 import bild_leitwarte  # noqa: E402
 import bild_maschinen as BM  # noqa: E402
@@ -138,6 +139,7 @@ def main():
         bild(f"item/{name}", b)
         if not name.startswith("eimer"):
             schreibe(f"models/item/{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"{ID}item/{name}"}})
+    bild_anzug.schreiben(bild, schreibe, GEN)
     maschinen()
     bloecke()
     bild_leitwarte.bauen(schreibe, bild)
