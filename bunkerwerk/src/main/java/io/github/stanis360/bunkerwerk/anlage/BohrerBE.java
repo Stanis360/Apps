@@ -141,8 +141,6 @@ public final class BohrerBE extends FoerderBE {
             int von = Inhalt.BOHRER.get(n).ab();
             int bis = Inhalt.BOHRER.get(n + 1).ab();
             a.balken(Component.translatable("text.bunkerwerk.bohrer.naechste", n + 2, laenge(), bis), laenge() - von, bis - von, 0xC9641A);
-        } else {
-            a.zeile("bohrer.tiefe", laenge());
         }
         double summe = funde().stream().mapToDouble(Inhalt.Fund::gewicht).sum();
         MutableComponent zeile = Component.empty();

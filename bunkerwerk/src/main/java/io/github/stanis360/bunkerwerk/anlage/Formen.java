@@ -27,6 +27,9 @@ final class Formen {
     private Formen() {}
 
     static VoxelShape von(String id, Direction seite, Vec3i v) {
+        if (id.equals("tank")) {
+            return Shapes.block(); // Sonst klickt man durch das Glas hindurch
+        }
         return FERTIG.computeIfAbsent(id + seite.ordinal() + v.getX() + v.getY() + v.getZ(), k -> bauen(RASTER.computeIfAbsent(id, Formen::lesen), seite, v));
     }
 

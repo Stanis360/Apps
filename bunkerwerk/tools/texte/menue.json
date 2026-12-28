@@ -28,7 +28,7 @@
  "text.bunkerwerk.menue.stufe.hoechste": ["Höchste Stufe", "Highest tier"],
  "text.bunkerwerk.menue.bestellt": ["bestellt", "ordered"],
  "text.bunkerwerk.menue.bestellt.hilfe": ["Oben: Aufträge aus dem ME-Netz, die hier warten", "Top: ME network orders waiting here"],
- "text.bunkerwerk.menue.angebote": ["im Angebot", "offered"],
+ "text.bunkerwerk.menue.angebote": ["Angebote", "offered"],
  "text.bunkerwerk.menue.angebote.hilfe": ["Unten: Rezepte, die das ME-Netz hier bestellen kann", "Bottom: recipes the ME network can order here"],
  "text.bunkerwerk.menue.waehlen": ["Klick: nur noch das herstellen", "Click: make only this"],
  "text.bunkerwerk.menue.abwaehlen": ["Klick: wieder alles herstellen", "Click: make everything again"],
@@ -119,7 +119,7 @@
  "text.bunkerwerk.vorrat.fehlt": ["Es fehlt: %1$s", "Missing: %1$s"],
  "text.bunkerwerk.vorrat.kein_rezept": ["Keine Maschine am Netz stellt das her", "No machine in the network makes this"],
  "text.bunkerwerk.vorrat.keine_cpu": ["Keine Crafting-CPU am Netz", "No crafting CPU in the network"],
- "text.bunkerwerk.vorrat.cpu_besetzt": ["Alle Crafting-CPUs sind beschäftigt", "All crafting CPUs are busy"],
+ "text.bunkerwerk.vorrat.cpu_besetzt": ["Alle CPUs beschäftigt", "All CPUs are busy"],
  "text.bunkerwerk.vorrat.cpu_klein": ["Die Crafting-CPU ist zu klein", "The crafting CPU is too small"],
 
  "text.bunkerwerk.pult.tor": ["Das große Tor", "The great gate"],
