@@ -18,7 +18,8 @@
 #   zu (Menü schließen)   hauptmenue   chat               tasten (Belegung mit Konflikten)
 #
 # --frisch löscht Einstellungen und Welten des Testclients, wie beim ersten Start eines Spielers.
-# Umgebungsvariablen: SPEICHER=4G, GROESSE=1280x720, WARTEN=600 (Sekunden).
+# Umgebungsvariablen: SPEICHER=4G, GROESSE=1280x720, WARTEN=600 (Sekunden),
+# WIE_SPIELER=1 (keine Testvorgaben in options.txt, Ton und Begrüßungsbildschirm wie bei einem neuen Spieler).
 . "$(dirname "$(readlink -f "$0")")/gemeinsam.sh"
 ORT=$BW_TEST/client; PIDDATEI=$BW_TEST/client.pid; XPID=$BW_TEST/xvfb.pid; LOG=$ORT/logs/latest.log
 AUSGABE=$BW_TEST/client-ausgabe.log; ANZEIGE=:77

@@ -20,7 +20,7 @@ from pathlib import Path
 PACK = Path(__file__).resolve().parent.parent
 WURZEL = Path(os.environ.get("BW_TEST", "/tmp/bw-test"))
 MC, NEO = "1.21.1", "21.1.265"
-# Reine Client-Mods, die ein Server nicht laden soll. Fast alle anderen merken selbst, wo sie laufen.
+# Reine Client-Mods. Ein Server startet auch mit ihnen (geprüft mit ALLE_MODS=1), braucht sie aber nicht.
 NUR_CLIENT = ("sodium-", "iris-", "ImmediatelyFast-", "entityculling-", "Controlling-", "MouseTweaks-", "darkmodeeverywhere-",
               "sound-physics-", "ExtremeSoundMuffler-", "ToastControl-", "defaultoptions-")
 
@@ -64,7 +64,7 @@ def mods_hinlegen(ziel, eigene, server):
     shutil.rmtree(ordner, ignore_errors=True)
     ordner.mkdir(parents=True)
     for m in mods:
-        if not (server and m["jar"].startswith(NUR_CLIENT)):
+        if not (server and m["jar"].startswith(NUR_CLIENT)) or os.environ.get("ALLE_MODS"):
             (ordner / m["jar"]).symlink_to(WURZEL / "mods" / m["jar"])
     for jar in eigene:
         if not Path(jar).is_file():
@@ -217,11 +217,14 @@ def client(eigene, mit_overrides):
     mods_hinlegen(ziel, eigene + [testhilfe(zuhause, pfade)], False)
     if mit_overrides:
         overrides_hinlegen(ziel)
-    if not (ziel / "options.txt").exists():
-        # Ohne Hilfsbildschirme und leise. Alles andere soll wie bei einem Spieler aus dem Pack kommen.
-        (ziel / "options.txt").write_text(
-            "version:3955\nonboardAccessibility:false\nsoundCategory_master:0.0\nrenderDistance:6\nsimulationDistance:5\n"
-            "pauseOnLostFocus:false\nguiScale:2\nmaxFps:60\njoinedFirstServer:true\nskipMultiplayerWarning:true\n")
+    if not (ziel / "options.txt").exists() and not os.environ.get("WIE_SPIELER"):
+        # Die Vorgaben des Packs plus das, was beim Testen stört: Hilfsbildschirm, Ton, Pause ohne Fokus.
+        # Mit WIE_SPIELER=1 bleibt das aus und der erste Start läuft genau wie bei einem Spieler.
+        vorgabe = PACK / "overrides/config/defaultoptions/options.txt"
+        zeilen = dict(z.split(":", 1) for z in vorgabe.read_text().splitlines() if ":" in z) if mit_overrides and vorgabe.exists() else {}
+        zeilen |= {"version": "3955", "onboardAccessibility": "false", "soundCategory_master": "0.0", "renderDistance": "6",
+                   "simulationDistance": "5", "pauseOnLostFocus": "false", "guiScale": "2", "maxFps": "60"}
+        (ziel / "options.txt").write_text("".join(f"{k}:{w}\n" for k, w in zeilen.items()))
     print(f"Client bereit in {ziel}")
 
 
