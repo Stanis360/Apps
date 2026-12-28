@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:ring_6",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:frame_brass",
+      "count": 64
+    },
+    {
+      "item": "wurmloch:frame_light",
+      "count": 64
+    },
+    {
+      "item": "wurmloch:frame_dark",
+      "count": 64
+    },
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "wurmloch:eternal_wormhole",
+    "count": 1
+  },
+  "energy": 500000000,
+  "time": 1200,
+  "tier": 6
+}

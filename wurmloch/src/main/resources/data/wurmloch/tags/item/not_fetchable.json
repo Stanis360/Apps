@@ -1,0 +1,25 @@
+{
+  "values": [
+    "wurmloch:eternal_wormhole",
+    "wurmloch:eternity_shard",
+    "wurmloch:ring_7",
+    "wurmloch:world_excavator",
+    "wurmloch:star_heart",
+    "minecraft:bedrock",
+    "minecraft:barrier",
+    "minecraft:light",
+    "minecraft:command_block",
+    "minecraft:chain_command_block",
+    "minecraft:repeating_command_block",
+    "minecraft:command_block_minecart",
+    "minecraft:structure_block",
+    "minecraft:structure_void",
+    "minecraft:jigsaw",
+    "minecraft:debug_stick",
+    "minecraft:knowledge_book",
+    "minecraft:spawner",
+    "minecraft:trial_spawner",
+    "minecraft:vault",
+    "minecraft:end_portal_frame"
+  ]
+}

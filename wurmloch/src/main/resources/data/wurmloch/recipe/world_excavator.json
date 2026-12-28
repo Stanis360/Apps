@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:eternity_shard",
+      "count": 64
+    },
+    {
+      "item": "wurmloch:ring_7",
+      "count": 2
+    },
+    {
+      "item": "wurmloch:excavator",
+      "count": 5
+    },
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 16
+    },
+    {
+      "item": "wurmloch:frame_brass",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:world_excavator",
+    "count": 1
+  },
+  "energy": 2000000000,
+  "time": 1200,
+  "tier": 7
+}

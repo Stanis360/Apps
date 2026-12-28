@@ -1,0 +1,52 @@
+{
+  "hum_hole": {
+    "sounds": [
+      "wurmloch:hum_hole"
+    ]
+  },
+  "hum_power": {
+    "sounds": [
+      "wurmloch:hum_power"
+    ]
+  },
+  "hum_factory": {
+    "sounds": [
+      "wurmloch:hum_factory"
+    ]
+  },
+  "hum_giant": {
+    "sounds": [
+      "wurmloch:hum_giant"
+    ]
+  },
+  "press": {
+    "sounds": [
+      "wurmloch:press"
+    ],
+    "subtitle": "subtitles.wurmloch.press"
+  },
+  "collapse": {
+    "sounds": [
+      "wurmloch:collapse"
+    ],
+    "subtitle": "subtitles.wurmloch.collapse"
+  },
+  "upgrade": {
+    "sounds": [
+      "wurmloch:upgrade"
+    ],
+    "subtitle": "subtitles.wurmloch.upgrade"
+  },
+  "open": {
+    "sounds": [
+      "wurmloch:open"
+    ],
+    "subtitle": "subtitles.wurmloch.open"
+  },
+  "shard": {
+    "sounds": [
+      "wurmloch:shard"
+    ],
+    "subtitle": "subtitles.wurmloch.shard"
+  }
+}

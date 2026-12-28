@@ -1,0 +1,606 @@
+{
+	autofocus_id: "7A48015B1C90B459"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k2_strom_und_stahl"
+	group: "519CD3AEB7C09B17"
+	icon: {
+		id: "mekanism:steel_casing"
+	}
+	id: "220EBA777684E207"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			id: "7A48015B1C90B459"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "22BA00923ED2BAA1"
+					item: {
+						count: 1
+						id: "wurmloch:lens_industry"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "269B8A84334E1AD3"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "571853BF0088D9E1"
+					item: {
+						count: 1
+						id: "mekanism:raw_osmium"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"423DCA364BBC21C3"
+			]
+		}
+		{
+			id: "73DFD4D50DF2938B"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -2.0d
+			tasks: [
+				{
+					id: "21EE0CB9CE0A0679"
+					item: {
+						count: 1
+						id: "mekanism:ingot_osmium"
+					}
+					type: "item"
+					count: 16L
+				}
+				{
+					id: "46FDF654972CA597"
+					item: {
+						count: 1
+						id: "mekanism:ingot_tin"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "6A28542695312A9D"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "05B1567FB9D75FB9"
+					item: {
+						count: 1
+						id: "mekanism:raw_tin"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "15254B07859FCEB9"
+					item: {
+						count: 1
+						id: "mekanism:raw_osmium"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"7A48015B1C90B459"
+			]
+		}
+		{
+			id: "3814D28D302343E3"
+			shape: "square"
+			size: 1.25d
+			x: 5.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "0F49860AF52DEFFD"
+					item: {
+						count: 1
+						id: "mekanism:metallurgic_infuser"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2B879BEAAFB98D39"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "19559613B8B18333"
+					item: {
+						count: 1
+						id: "minecraft:redstone"
+					}
+					type: "item"
+					count: 32
+				}
+				{
+					id: "7D2A7A29F2569A89"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"73DFD4D50DF2938B"
+			]
+		}
+		{
+			id: "38B03FFC94829FC3"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -4.5d
+			tasks: [
+				{
+					id: "372E7D3BF7BD4FAF"
+					item: {
+						count: 1
+						id: "mekanism:ingot_steel"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "61D712CAA2F64FF1"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "2059F86E4BD027DB"
+					item: {
+						count: 1
+						id: "mekanism:ingot_steel"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "0621362BD2F3C1C5"
+					item: {
+						count: 1
+						id: "minecraft:coal"
+					}
+					type: "item"
+					count: 32
+				}
+			]
+			dependencies: [
+				"3814D28D302343E3"
+			]
+		}
+		{
+			id: "5A5E9654B62DEB0D"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -2.5d
+			tasks: [
+				{
+					id: "23AE3AA793DD5871"
+					item: {
+						count: 1
+						id: "mekanism:alloy_infused"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "06E01AE82F3752F9"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "0BA879DA1E9933F7"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "7A7056F6BEB26B0F"
+					item: {
+						count: 1
+						id: "mekanism:basic_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "52060FB4EBB98747"
+					item: {
+						count: 1
+						id: "mekanism:alloy_infused"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"3814D28D302343E3"
+			]
+		}
+		{
+			id: "5D95BF57DEC33685"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: -5.0d
+			tasks: [
+				{
+					id: "57F33DC65EA97F85"
+					item: {
+						count: 1
+						id: "wurmloch:stabilizer"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "7E7EDE330766D255"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "7D7B8ECD656D297F"
+					item: {
+						count: 1
+						id: "wurmloch:stabilizer"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"38B03FFC94829FC3"
+				"5A5E9654B62DEB0D"
+			]
+		}
+		{
+			id: "3311630FF45A76B5"
+			shape: "circle"
+			size: 1.0d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "3E5214FA08D4BC17"
+					item: {
+						count: 1
+						id: "mekanism:enrichment_chamber"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "66B4C52E619CD9D3"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "2C2702BC9EE64BB3"
+					item: {
+						count: 1
+						id: "mekanism:basic_tier_installer"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"73DFD4D50DF2938B"
+			]
+			optional: true
+		}
+		{
+			id: "469D1BE5147A817B"
+			shape: "circle"
+			size: 1.0d
+			x: 7.5d
+			y: -0.5d
+			tasks: [
+				{
+					id: "1E0E3094950F5325"
+					item: {
+						count: 1
+						id: "mekanism:crusher"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "5DF55321938C7AE3"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "796BECAFF89E1751"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_speed"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"3311630FF45A76B5"
+			]
+			optional: true
+		}
+		{
+			id: "226CA36A11303733"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "00F2DC024A11FA05"
+					item: {
+						count: 1
+						id: "mekanism:basic_energy_cube"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3BA4C21D05C8F733"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "3AA40C75C2F87303"
+					item: {
+						count: 1
+						id: "mekanism:basic_universal_cable"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"5A5E9654B62DEB0D"
+			]
+			optional: true
+		}
+		{
+			id: "6CE00720DABAC2FF"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "3942B946D800D307"
+					item: {
+						count: 1
+						id: "mekanism:basic_fluid_tank"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "446C1E5F5D8C6D63"
+					type: "xp"
+					xp: 30
+				}
+				{
+					id: "041390DEB346A045"
+					item: {
+						count: 1
+						id: "mekanism:basic_mechanical_pipe"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"5A5E9654B62DEB0D"
+			]
+			optional: true
+		}
+		{
+			id: "7C70355CBC240951"
+			shape: "circle"
+			size: 1.0d
+			x: 10.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "491EFB28FACB7601"
+					item: {
+						count: 1
+						id: "mekanism:basic_tier_installer"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6795D0A9EF2C80CF"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "170F2C0F87253E1B"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_energy"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "12D5877B4F13016D"
+					item: {
+						count: 1
+						id: "mekanism:upgrade_speed"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"469D1BE5147A817B"
+			]
+			optional: true
+		}
+		{
+			id: "179E2A6FA616FA03"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 0.0d
+			tasks: [
+				{
+					id: "15EFA24FAD43A8AD"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "08811C37AD225CB3"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "224F5DFCA226B7A7"
+					item: {
+						count: 1
+						id: "wurmloch:mirror"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "324E7EFD6F65458D"
+					item: {
+						count: 1
+						id: "minecraft:blaze_rod"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"7A48015B1C90B459"
+			]
+			icon: {
+				id: "wurmloch:gradient_turbine"
+			}
+		}
+		{
+			id: "2A8C4C1AFB8E748F"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "409E77AD13288FB7"
+					item: {
+						count: 1
+						id: "wurmloch:lens_crystal"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0216053148F40449"
+					type: "xp"
+					xp: 40
+				}
+				{
+					id: "7CB82CAAF0CF9411"
+					item: {
+						count: 1
+						id: "minecraft:amethyst_shard"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "7BB4D521A5794CF3"
+					item: {
+						count: 1
+						id: "ae2:certus_quartz_crystal"
+					}
+					type: "item"
+					count: 16
+				}
+			]
+			dependencies: [
+				"423DCA364BBC21C3"
+			]
+		}
+		{
+			id: "13CEFA47CC271E75"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.5d
+			y: -5.0d
+			tasks: [
+				{
+					id: "5138F5430756F6A3"
+					item: {
+						count: 1
+						id: "wurmloch:ring_3"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "40E4C58E46D7C05D"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "6C4ED78E2D80E8B7"
+					item: {
+						count: 1
+						id: "wurmloch:ring_3"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"5D95BF57DEC33685"
+			]
+		}
+	]
+}

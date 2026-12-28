@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "opened": {
+      "trigger": "wurmloch:eternal_wormhole_opened"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wurmloch:eternal_wormhole"
+    },
+    "title": {
+      "translate": "advancement.wurmloch.opened"
+    },
+    "description": {
+      "translate": "advancement.wurmloch.opened.text"
+    },
+    "frame": "challenge"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:lens_blank",
+      "count": 1
+    },
+    {
+      "item": "wurmloch:throat",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherrack",
+      "count": 64
+    },
+    {
+      "item": "minecraft:magma_block",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "wurmloch:lens_nether",
+    "count": 1
+  },
+  "energy": 40000,
+  "time": 200,
+  "tier": 2
+}

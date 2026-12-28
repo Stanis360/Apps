@@ -1,0 +1,36 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:exotic_matter",
+      "count": 8
+    },
+    {
+      "item": "minecraft:nether_star",
+      "count": 1
+    },
+    {
+      "item": "fluxnetworks:flux_core",
+      "count": 16
+    },
+    {
+      "item": "mekanism:ultimate_control_circuit",
+      "count": 8
+    },
+    {
+      "item": "extendedae:concurrent_processor",
+      "count": 16
+    },
+    {
+      "item": "ae2:matter_ball",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:nullpoint",
+    "count": 1
+  },
+  "energy": 400000000,
+  "time": 800,
+  "tier": 5
+}

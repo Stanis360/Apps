@@ -1,0 +1,28 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:eternity_shard",
+      "count": 16
+    },
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:exotic_matter",
+      "count": 16
+    },
+    {
+      "item": "wurmloch:frame_lamp",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:ring_7",
+    "count": 1
+  },
+  "energy": 500000000,
+  "time": 1200,
+  "tier": 6
+}

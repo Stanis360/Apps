@@ -1,0 +1,12 @@
+{
+	claiming: {
+		max_claimed_chunks: 1000
+	}
+	fake_players: {
+		fake_players: "allow"
+	}
+	force_loading: {
+		force_load_mode: "always"
+		max_force_loaded_chunks: 100
+	}
+}

@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:frame_brass",
+      "count": 16
+    },
+    {
+      "item": "wurmloch:frame_light",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "wurmloch:ring_3",
+    "count": 1
+  },
+  "energy": 200000,
+  "time": 300,
+  "tier": 2
+}

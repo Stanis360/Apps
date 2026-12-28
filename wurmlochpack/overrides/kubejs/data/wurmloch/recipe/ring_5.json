@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:exotic_matter",
+      "count": 8
+    },
+    {
+      "item": "wurmloch:curvature_chip",
+      "count": 16
+    },
+    {
+      "item": "wurmloch:frame_brass",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:ring_5",
+    "count": 1
+  },
+  "energy": 150000000,
+  "time": 600,
+  "tier": 4
+}

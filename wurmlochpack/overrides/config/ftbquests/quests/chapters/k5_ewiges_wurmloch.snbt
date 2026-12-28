@@ -1,0 +1,425 @@
+{
+	autofocus_id: "5590B6D707F876A7"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k5_ewiges_wurmloch"
+	group: "519CD3AEB7C09B17"
+	icon: {
+		id: "wurmloch:eternal_wormhole"
+	}
+	id: "4C19CC40CFBA28D1"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			id: "5590B6D707F876A7"
+			shape: "gear"
+			size: 1.25d
+			x: 0.0d
+			y: 0.0d
+			tasks: [
+				{
+					id: "1CA623C2F2D18F6B"
+					type: "checkmark"
+				}
+			]
+			rewards: [
+				{
+					id: "5F469143C09B73CF"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "2971C3027834189F"
+					item: {
+						count: 1
+						id: "wurmloch:frame_lamp"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"565F70607BCED911"
+			]
+			icon: {
+				id: "minecraft:map"
+			}
+		}
+		{
+			id: "7E8F05646D0F4891"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -9.0d
+			tasks: [
+				{
+					id: "7CC35CA0798A07DF"
+					item: {
+						count: 1
+						id: "wurmloch:segment_ore"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "37876EE3E15867F7"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "7C9C106BA485914D"
+					item: {
+						count: 1
+						id: "wurmloch:nullpoint"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "1B553F3CE8CEBABB"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -7.0d
+			tasks: [
+				{
+					id: "2B77CF4A72DDBC49"
+					item: {
+						count: 1
+						id: "wurmloch:segment_power"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "3554F1043196FD61"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "2980B96F978B81DF"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -5.0d
+			tasks: [
+				{
+					id: "4C81CC3EA4C021FD"
+					item: {
+						count: 1
+						id: "wurmloch:segment_network"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "2058EDB1449232EB"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "227E1F0CCE6431CD"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -3.0d
+			tasks: [
+				{
+					id: "525BC7CAB32A0B49"
+					item: {
+						count: 1
+						id: "wurmloch:segment_chemistry"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "0429070E9C158B31"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "416407D2F2496EE1"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6E884B924697F8A5"
+					item: {
+						count: 1
+						id: "wurmloch:segment_storage"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "671B1501C5590E1B"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "73FD407BD6282679"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 1.0d
+			tasks: [
+				{
+					id: "20DE2B693D29A1C3"
+					item: {
+						count: 1
+						id: "wurmloch:segment_life"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "450F39C919092761"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "41448AEDB838708B"
+					item: {
+						count: 1
+						id: "wurmloch:nullpoint"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "23C4EB80C6FD7793"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 3.0d
+			tasks: [
+				{
+					id: "4820F2BEDE252845"
+					item: {
+						count: 1
+						id: "wurmloch:segment_links"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "6BAC614979368FC5"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "61571FCB16B278EB"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 5.0d
+			tasks: [
+				{
+					id: "6036B24F15D5AE67"
+					item: {
+						count: 1
+						id: "wurmloch:segment_origin"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "740206E20DCA15AF"
+					type: "xp"
+					xp: 300
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "7BE7B9F314A06597"
+			shape: "circle"
+			size: 1.0d
+			x: 2.5d
+			y: 7.0d
+			tasks: [
+				{
+					id: "6E9C978E5BB14979"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "2B462D3124EA1FD1"
+					type: "xp"
+					xp: 200
+				}
+				{
+					id: "584D53F49A532C17"
+					item: {
+						count: 1
+						id: "mekanism:pellet_antimatter"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+			optional: true
+		}
+		{
+			id: "59F445258981B6B7"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 9.0d
+			tasks: [
+				{
+					id: "2CBCA4106988DD9D"
+					item: {
+						count: 1
+						id: "wurmloch:eternal_wormhole"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "1E4BA57B4EBA91CF"
+					type: "xp"
+					xp: 500
+				}
+				{
+					id: "1D7F60AD3C132669"
+					item: {
+						count: 1
+						id: "wurmloch:frame_brass"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "11C694B2EDEA1977"
+					item: {
+						count: 1
+						id: "wurmloch:frame_lamp"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"5590B6D707F876A7"
+			]
+		}
+		{
+			id: "5AB52509FF1567BD"
+			shape: "hexagon"
+			size: 2.0d
+			x: 5.0d
+			y: -1.0d
+			tasks: [
+				{
+					advancement: "wurmloch:opened"
+					criterion: ""
+					id: "09A7CCE53470E9BD"
+					type: "advancement"
+				}
+			]
+			rewards: [
+				{
+					id: "1E03EF11377E23D1"
+					type: "xp"
+					xp: 5000
+				}
+				{
+					id: "233789A895151253"
+					item: {
+						count: 1
+						id: "minecraft:firework_rocket"
+					}
+					type: "item"
+					count: 64
+				}
+				{
+					id: "3D1AC0497642BD49"
+					item: {
+						count: 1
+						id: "minecraft:dragon_egg"
+					}
+					type: "item"
+				}
+				{
+					id: "5AEB807EF6426827"
+					item: {
+						count: 1
+						id: "minecraft:elytra"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"7E8F05646D0F4891"
+				"1B553F3CE8CEBABB"
+				"2980B96F978B81DF"
+				"227E1F0CCE6431CD"
+				"416407D2F2496EE1"
+				"73FD407BD6282679"
+				"23C4EB80C6FD7793"
+				"61571FCB16B278EB"
+				"59F445258981B6B7"
+			]
+			icon: {
+				id: "wurmloch:eternal_wormhole"
+			}
+		}
+	]
+}

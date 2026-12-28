@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CSC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:stone"
+    },
+    "S": {
+      "item": "wurmloch:shard"
+    }
+  },
+  "result": {
+    "id": "wurmloch:frame_light",
+    "count": 8
+  }
+}

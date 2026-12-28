@@ -1,0 +1,23 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    },
+    {
+      "tag": "c:gems/diamond",
+      "count": 1
+    },
+    {
+      "tag": "c:ingots/osmium",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "mekanism:ingot_refined_obsidian",
+    "count": 4
+  },
+  "tier": 4,
+  "machine": "chemistry_factory"
+}

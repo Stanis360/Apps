@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DLD",
+    "RKR",
+    "DMD"
+  ],
+  "key": {
+    "D": {
+      "item": "wurmloch:frame_dark"
+    },
+    "L": {
+      "item": "wurmloch:warped_alloy"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "K": {
+      "item": "minecraft:dispenser"
+    },
+    "M": {
+      "item": "wurmloch:frame_brass"
+    }
+  },
+  "result": {
+    "id": "wurmloch:place_hole",
+    "count": 1
+  }
+}

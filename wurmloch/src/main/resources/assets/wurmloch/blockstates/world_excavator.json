@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/world_excavator"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/world_excavator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/world_excavator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/world_excavator",
+      "y": 270
+    }
+  }
+}

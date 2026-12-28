@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/uranium",
+      "count": 32
+    },
+    {
+      "item": "mekanism:fluorite_gem",
+      "count": 32
+    },
+    {
+      "item": "mekanism:alloy_atomic",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:pellet_polonium",
+    "count": 1
+  },
+  "energy": 10000000,
+  "time": 400,
+  "tier": 5
+}

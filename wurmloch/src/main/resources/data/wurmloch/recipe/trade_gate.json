@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HLH",
+    "MKM",
+    "DLD"
+  ],
+  "key": {
+    "H": {
+      "item": "wurmloch:frame_light"
+    },
+    "L": {
+      "item": "wurmloch:warped_alloy"
+    },
+    "M": {
+      "item": "wurmloch:frame_brass"
+    },
+    "K": {
+      "tag": "c:chests/wooden"
+    },
+    "D": {
+      "item": "wurmloch:frame_dark"
+    }
+  },
+  "result": {
+    "id": "wurmloch:trade_gate",
+    "count": 1
+  }
+}

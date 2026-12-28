@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:curvature_chip",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:frame_brass",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:ring_4",
+    "count": 1
+  },
+  "energy": 2000000,
+  "time": 400,
+  "tier": 3
+}

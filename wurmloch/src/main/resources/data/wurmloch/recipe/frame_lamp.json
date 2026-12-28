@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GMG",
+    "MSM",
+    "GMG"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "M": {
+      "item": "wurmloch:frame_brass"
+    },
+    "S": {
+      "item": "wurmloch:shard"
+    }
+  },
+  "result": {
+    "id": "wurmloch:frame_lamp",
+    "count": 4
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "values": [
+    "#minecraft:saplings",
+    "#minecraft:villager_plantable_seeds",
+    "minecraft:nether_wart",
+    "minecraft:pumpkin_seeds",
+    "minecraft:melon_seeds",
+    "minecraft:sugar_cane",
+    "minecraft:cactus",
+    "minecraft:bamboo",
+    "minecraft:kelp",
+    "minecraft:cocoa_beans",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:brown_mushroom",
+    "minecraft:red_mushroom",
+    "minecraft:crimson_fungus",
+    "minecraft:warped_fungus",
+    "minecraft:chorus_flower",
+    "minecraft:vine",
+    "minecraft:lily_pad",
+    "minecraft:moss_block",
+    "minecraft:sea_pickle",
+    "#minecraft:small_flowers",
+    "#c:seeds",
+    {
+      "id": "farmersdelight:rice",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:onion",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:cabbage_seeds",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:tomato_seeds",
+      "required": false
+    }
+  ]
+}

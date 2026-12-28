@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:throat",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/steel",
+      "count": 16
+    },
+    {
+      "item": "mekanism:alloy_infused",
+      "count": 8
+    },
+    {
+      "item": "mekanism:basic_control_circuit",
+      "count": 2
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 16
+    }
+  ],
+  "result": {
+    "id": "wurmloch:stabilizer",
+    "count": 1
+  },
+  "energy": 60000,
+  "time": 300,
+  "tier": 2
+}

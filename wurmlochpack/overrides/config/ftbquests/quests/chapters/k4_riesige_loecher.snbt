@@ -1,0 +1,557 @@
+{
+	autofocus_id: "68CA499D83E189F9"
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "k4_riesige_loecher"
+	group: "519CD3AEB7C09B17"
+	icon: {
+		id: "wurmloch:exotic_matter"
+	}
+	id: "12ABE18BAB9E93DF"
+	order_index: 3
+	quest_links: [ ]
+	quests: [
+		{
+			id: "68CA499D83E189F9"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -5.0d
+			tasks: [
+				{
+					id: "0A3E45858278A877"
+					item: {
+						count: 1
+						id: "minecraft:netherite_ingot"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "26129E41516A112D"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "3C51697DC229ECEB"
+					item: {
+						count: 1
+						id: "minecraft:netherite_scrap"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"756A4113B057A95B"
+				"727D473EBCB5889F"
+			]
+		}
+		{
+			id: "66AEB3E0C4899025"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -3.0d
+			tasks: [
+				{
+					id: "741F415F5FFE52FF"
+					item: {
+						count: 1
+						id: "mekanism:alloy_atomic"
+					}
+					type: "item"
+					count: 8L
+				}
+				{
+					id: "2E331AD063CE6135"
+					item: {
+						count: 1
+						id: "mekanism:elite_control_circuit"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "0BFBE596181978FF"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "56AFB34428185765"
+					item: {
+						count: 1
+						id: "mekanism:elite_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+				{
+					id: "7B062ABC05DBD2AB"
+					item: {
+						count: 1
+						id: "mekanism:alloy_atomic"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"48D7C68DC63F1961"
+				"727D473EBCB5889F"
+			]
+		}
+		{
+			id: "5C143FF95CCA8561"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: -1.0d
+			tasks: [
+				{
+					id: "6B9A03361326401B"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "7052BC5D2BA54F87"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "47B76153ADA52CD5"
+					item: {
+						count: 1
+						id: "mekanism:hdpe_sheet"
+					}
+					type: "item"
+					count: 8
+				}
+				{
+					id: "47859D0E6D09D005"
+					item: {
+						count: 1
+						id: "mekanism:bio_fuel"
+					}
+					type: "item"
+					count: 64
+				}
+			]
+			dependencies: [
+				"727D473EBCB5889F"
+			]
+		}
+		{
+			id: "61D508F59837F84B"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 1.0d
+			tasks: [
+				{
+					id: "6F63CE6A05A6EBAD"
+					item: {
+						count: 1
+						id: "ae2:matter_ball"
+					}
+					type: "item"
+					count: 16L
+				}
+			]
+			rewards: [
+				{
+					id: "7210232AADE3633D"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "027A62DA53F26967"
+					item: {
+						count: 1
+						id: "ae2:matter_ball"
+					}
+					type: "item"
+					count: 8
+				}
+			]
+			dependencies: [
+				"727D473EBCB5889F"
+			]
+		}
+		{
+			id: "4BE2F3E4D08D89A3"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -1.5d
+			tasks: [
+				{
+					id: "4F736956D34703C7"
+					item: {
+						count: 1
+						id: "wurmloch:exotic_matter"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "4953B7E715960D8D"
+					type: "xp"
+					xp: 150
+				}
+				{
+					id: "5A7FFBAF733701B5"
+					item: {
+						count: 1
+						id: "wurmloch:exotic_matter"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"68CA499D83E189F9"
+				"66AEB3E0C4899025"
+				"5C143FF95CCA8561"
+				"61D508F59837F84B"
+			]
+		}
+		{
+			id: "4E0D8473B2CD926D"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 3.0d
+			tasks: [
+				{
+					id: "72D36089D290353D"
+					item: {
+						count: 1
+						id: "wurmloch:lens_end"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "4452525B1D7B0F1B"
+					type: "xp"
+					xp: 60
+				}
+				{
+					id: "518ED4F0D646632D"
+					item: {
+						count: 1
+						id: "minecraft:ender_pearl"
+					}
+					type: "item"
+					count: 16
+				}
+				{
+					id: "6AEE8263151A42B3"
+					item: {
+						count: 1
+						id: "minecraft:shulker_shell"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"727D473EBCB5889F"
+			]
+		}
+		{
+			id: "434D7799B48208B5"
+			shape: "hexagon"
+			size: 2.0d
+			x: 5.0d
+			y: -1.5d
+			tasks: [
+				{
+					id: "37AE6F0F5B1A62E7"
+					item: {
+						count: 1
+						id: "wurmloch:ring_5"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "515153825566691D"
+					type: "xp"
+					xp: 400
+				}
+				{
+					id: "534B85A47AF721D9"
+					item: {
+						count: 1
+						id: "wurmloch:ring_5"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"4BE2F3E4D08D89A3"
+			]
+		}
+		{
+			id: "0F83693569A750F5"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: 2.5d
+			tasks: [
+				{
+					id: "76BAABE55DC3A4DB"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_controller"
+					}
+					type: "item"
+				}
+				{
+					id: "4F24CD2605FD8965"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_plug"
+					}
+					type: "item"
+				}
+				{
+					id: "42A207CFEB73B571"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "7AD650E2DABCBBF7"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "6923CE858D011EF5"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_point"
+					}
+					type: "item"
+					count: 4
+				}
+				{
+					id: "6748067A9A81D239"
+					item: {
+						count: 1
+						id: "fluxnetworks:flux_core"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"4E0D8473B2CD926D"
+			]
+		}
+		{
+			id: "29E8C22A7A5E06FB"
+			shape: "square"
+			size: 1.25d
+			x: 2.5d
+			y: -3.5d
+			tasks: [
+				{
+					id: "4F5CA842644EEA55"
+					item: {
+						count: 1
+						id: "mekanism:ultimate_control_circuit"
+					}
+					type: "item"
+					count: 4L
+				}
+			]
+			rewards: [
+				{
+					id: "79F26B71DFFDE373"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "2BD844D3994A5A9F"
+					item: {
+						count: 1
+						id: "mekanism:ultimate_control_circuit"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"66AEB3E0C4899025"
+			]
+		}
+		{
+			id: "3220DD71D9BEDBE3"
+			shape: "square"
+			size: 1.25d
+			x: 7.5d
+			y: -1.5d
+			tasks: [
+				{
+					id: "3498AE0CAB8E7D91"
+					item: {
+						count: 1
+						id: "minecraft:nether_star"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "54AEF111C6867CE3"
+					type: "xp"
+					xp: 100
+				}
+				{
+					id: "43F79C77308A31B9"
+					item: {
+						count: 1
+						id: "minecraft:beacon"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"434D7799B48208B5"
+			]
+		}
+		{
+			id: "2EB5EE9873FFFBDD"
+			shape: "square"
+			size: 1.25d
+			x: 0.0d
+			y: 5.0d
+			tasks: [
+				{
+					id: "76F033EE51301011"
+					item: {
+						count: 1
+						id: "extendedae:concurrent_processor"
+					}
+					type: "item"
+					count: 8L
+				}
+			]
+			rewards: [
+				{
+					id: "5401D5B78024139F"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "4BEE683F5FB9D1C9"
+					item: {
+						count: 1
+						id: "extendedae:concurrent_processor"
+					}
+					type: "item"
+					count: 4
+				}
+			]
+			dependencies: [
+				"727D473EBCB5889F"
+			]
+		}
+		{
+			id: "481994253C2145CF"
+			shape: "square"
+			size: 1.25d
+			x: 10.0d
+			y: 0.5d
+			tasks: [
+				{
+					id: "608FDF160E0C4F71"
+					item: {
+						count: 1
+						id: "wurmloch:nullpoint"
+					}
+					type: "item"
+					count: 2L
+				}
+			]
+			rewards: [
+				{
+					id: "164893691F529DDB"
+					type: "xp"
+					xp: 300
+				}
+				{
+					id: "7E28D71BB73DE2D7"
+					item: {
+						count: 1
+						id: "wurmloch:nullpoint"
+					}
+					type: "item"
+				}
+			]
+			dependencies: [
+				"434D7799B48208B5"
+				"3220DD71D9BEDBE3"
+				"0F83693569A750F5"
+				"29E8C22A7A5E06FB"
+				"2EB5EE9873FFFBDD"
+			]
+		}
+		{
+			id: "565F70607BCED911"
+			shape: "hexagon"
+			size: 2.0d
+			x: 12.5d
+			y: 0.5d
+			tasks: [
+				{
+					id: "552F1DCD9EA0FD61"
+					item: {
+						count: 1
+						id: "wurmloch:ring_6"
+					}
+					type: "item"
+				}
+			]
+			rewards: [
+				{
+					id: "29EBAA8691C4D5CB"
+					type: "xp"
+					xp: 800
+				}
+				{
+					id: "74F75F50145C6D11"
+					item: {
+						count: 1
+						id: "wurmloch:nullpoint"
+					}
+					type: "item"
+					count: 2
+				}
+			]
+			dependencies: [
+				"481994253C2145CF"
+			]
+		}
+	]
+}

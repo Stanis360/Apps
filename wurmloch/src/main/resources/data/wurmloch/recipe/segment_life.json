@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "minecraft:golden_apple",
+      "count": 64
+    },
+    {
+      "item": "minecraft:experience_bottle",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_life",
+    "count": 1
+  },
+  "energy": 500000000,
+  "time": 1200,
+  "tier": 6
+}

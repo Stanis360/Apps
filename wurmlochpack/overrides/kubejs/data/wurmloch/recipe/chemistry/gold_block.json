@@ -1,0 +1,16 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:storage_blocks/raw_gold",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:dust_gold",
+    "count": 9
+  },
+  "tier": 3,
+  "machine": "chemistry_factory",
+  "grows": true
+}

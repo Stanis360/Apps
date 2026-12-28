@@ -1,0 +1,27 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper",
+      "count": 4
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 4
+    },
+    {
+      "tag": "c:gems/diamond",
+      "count": 2
+    },
+    {
+      "item": "minecraft:obsidian",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:alloy_atomic",
+    "count": 4
+  },
+  "tier": 4,
+  "machine": "chemistry_factory"
+}

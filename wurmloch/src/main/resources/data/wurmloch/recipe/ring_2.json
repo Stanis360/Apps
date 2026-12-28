@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:throat",
+      "count": 4
+    },
+    {
+      "item": "wurmloch:frame_brass",
+      "count": 8
+    },
+    {
+      "item": "wurmloch:frame_dark",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "wurmloch:ring_2",
+    "count": 1
+  },
+  "energy": 20000,
+  "time": 200,
+  "tier": 1
+}

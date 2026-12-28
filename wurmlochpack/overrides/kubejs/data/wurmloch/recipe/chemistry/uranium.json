@@ -1,0 +1,16 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/uranium",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:dust_uranium",
+    "count": 1
+  },
+  "tier": 3,
+  "machine": "chemistry_factory",
+  "grows": true
+}

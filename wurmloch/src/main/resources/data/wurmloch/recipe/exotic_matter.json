@@ -1,0 +1,24 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:curvature_chip",
+      "count": 4
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 8
+    }
+  ],
+  "result": {
+    "id": "wurmloch:exotic_matter",
+    "count": 1
+  },
+  "energy": 6000000,
+  "time": 600,
+  "tier": 4
+}

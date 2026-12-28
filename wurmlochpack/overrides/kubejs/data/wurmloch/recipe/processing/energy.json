@@ -1,0 +1,23 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "appflux:charged_redstone",
+      "count": 1
+    },
+    {
+      "tag": "c:silicon",
+      "count": 1
+    },
+    {
+      "tag": "c:dusts/redstone",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "appflux:energy_processor",
+    "count": 1
+  },
+  "tier": 4,
+  "machine": "processor_factory"
+}

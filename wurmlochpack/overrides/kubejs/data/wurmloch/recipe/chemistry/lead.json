@@ -1,0 +1,16 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/lead",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "mekanism:dust_lead",
+    "count": 1
+  },
+  "tier": 3,
+  "machine": "chemistry_factory",
+  "grows": true
+}

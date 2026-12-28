@@ -1,0 +1,512 @@
+package io.github.stanis360.wurmloch.block;
+
+import io.github.stanis360.wurmloch.Config;
+import io.github.stanis360.wurmloch.Kind;
+import io.github.stanis360.wurmloch.ModContent;
+import io.github.stanis360.wurmloch.menu.MachineMenu;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+
+/**
+ * Gemeinsamer Kern aller Maschinen: Stufe, Fächer, Strom, Auswahl und Status.
+ * Die Unterklassen legen in {@link #work()} nur noch fest, was in einem Tick passiert.
+ */
+public abstract class Machine extends BlockEntity implements MenuProvider {
+    private static final Set<Machine> LOADED = ConcurrentHashMap.newKeySet();
+    /** Dasselbe auf der Seite des Spielers, für die Geräusche. */
+    public static final Set<Machine> SEEN = ConcurrentHashMap.newKeySet();
+
+    public final Kind kind;
+    protected final ItemStackHandler items;
+    protected final MachineEnergy energy = new MachineEnergy(this);
+    private final IItemHandler automation = new Automation();
+    /** Erzeugtes, das noch in kein Ausgabefach passt. Solange hier etwas liegt, steht die Maschine. */
+    private final List<ItemStack> waiting = new ArrayList<>();
+    protected int tier;
+    protected int choice;
+    protected int progress;
+    protected int duration = 1;
+    /** Strom, den die Maschine gerade pro Tick macht oder braucht. */
+    protected int flow;
+    protected Status status = Status.NEED;
+    private boolean dirtyForClient;
+
+    protected Machine(Kind kind, BlockPos pos, BlockState state) {
+        super(ModContent.entityType(kind), pos, state);
+        this.kind = kind;
+        tier = kind.minTier;
+        items = new ItemStackHandler(kind.inputs + kind.outputs) {
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return slot < kind.inputs && accepts(slot, stack);
+            }
+
+            @Override
+            protected void onContentsChanged(int slot) {
+                setChanged();
+                if (slot < kind.inputs) {
+                    inputChanged();
+                }
+            }
+        };
+    }
+
+    public static Machine create(Kind kind, BlockPos pos, BlockState state) {
+        return switch (kind) {
+            case TINY_HOLE -> new Miners.TinyHole(pos, state);
+            case EXCAVATOR -> new Miners.Excavator(pos, state);
+            case ENDLESS_FALL -> new Miners.EndlessFall(pos, state);
+            case TRADE_GATE -> new Miners.TradeGate(pos, state);
+            case GRADIENT_TURBINE -> new Generators.GradientTurbine(pos, state);
+            case SUN_WINDOW -> new Generators.SunWindow(pos, state);
+            case COLLAPSE_GENERATOR -> new Generators.CollapseGenerator(pos, state);
+            case SPACE_PRESS -> new SpacePress(pos, state);
+            case GARDEN_HOLE -> new Growers.GardenHole(pos, state);
+            case PREY_HOLE -> new Growers.PreyHole(pos, state);
+            case SUCTION_HOLE -> new Helpers.SuctionHole(pos, state);
+            case BREAK_HOLE -> new Helpers.BreakHole(pos, state);
+            case PLACE_HOLE -> new Helpers.PlaceHole(pos, state);
+            case SPRING_HOLE -> new Helpers.SpringHole(pos, state);
+            case LINK_HOLE -> new LinkHole(pos, state);
+            case ETERNAL_WORMHOLE -> new EternalWormhole(pos, state);
+            case GIANT_SMELTER -> new Factory.GiantSmelter(pos, state);
+            case PROCESSOR_FACTORY, CHEMISTRY_FACTORY -> new Factory.RecipeFactory(kind, pos, state);
+            case CONTROL_ROOM -> new ControlRoom(pos, state);
+            case WORLD_EXCAVATOR -> new Giants.WorldExcavator(pos, state);
+            case STAR_HEART -> new Giants.StarHeart(pos, state);
+        };
+    }
+
+    // --- Was die einzelnen Maschinen festlegen ---
+
+    protected abstract Status work();
+
+    protected boolean accepts(int slot, ItemStack stack) {
+        return true;
+    }
+
+    protected void inputChanged() {}
+
+    public List<Option> options() {
+        return List.of();
+    }
+
+    /** Zeile unter dem Status, zum Beispiel der Punktestand am Tauschtor. */
+    public Component detail() {
+        return Component.empty();
+    }
+
+    /** Eine Zahl, die das Menü zusätzlich kennt. */
+    public long extra() {
+        return 0;
+    }
+
+    public void setExtra(long value) {}
+
+    public void placedBy(Player player) {}
+
+    /** Schleichen und Rechtsklick. Bei false öffnet sich das Menü. */
+    public boolean handUse(Player player) {
+        return false;
+    }
+
+    public IFluidHandler fluids() {
+        return null;
+    }
+
+    // --- Ablauf ---
+
+    public final void serverTick() {
+        Status before = status;
+        if (level.hasNeighborSignal(worldPosition)) {
+            status = Status.PAUSED;
+            flow = 0;
+        } else if (!waiting.isEmpty() && !deliver()) {
+            status = Status.FULL;
+            flow = 0;
+        } else {
+            status = work();
+            if (status != Status.RUNNING) {
+                flow = 0;
+            }
+        }
+        if (kind.power == Kind.Power.MAKES) {
+            pushEnergy();
+        }
+        if (kind.outputs > 0 && level.getGameTime() % (tier >= Kind.MAX_TIER || kind == Kind.WORLD_EXCAVATOR ? 1 : 5) == 0) {
+            pushItems();
+        }
+        if (before != status) {
+            level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
+            dirtyForClient = true;
+        }
+        if (dirtyForClient && level.getGameTime() % 4 == 0) {
+            dirtyForClient = false;
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /** Verbraucht Strom und zählt hoch. Wahr, sobald der Arbeitsgang fertig ist. */
+    protected final boolean advance(int ticks, int fePerTick) {
+        duration = Math.max(1, ticks);
+        flow = fePerTick;
+        energy.take(fePerTick, false);
+        setChanged();
+        if (++progress < duration) {
+            return false;
+        }
+        progress = 0;
+        return true;
+    }
+
+    protected final boolean powered(int fePerTick) {
+        return energy.stored >= fePerTick;
+    }
+
+    protected final void produce(List<ItemStack> stacks) {
+        for (ItemStack stack : stacks) {
+            for (ItemStack rest = stack.copy(); !rest.isEmpty();) {
+                waiting.add(rest.split(rest.getMaxStackSize()));
+            }
+        }
+        deliver();
+    }
+
+    private boolean deliver() {
+        for (int i = 0; i < waiting.size(); i++) {
+            ItemStack stack = waiting.get(i);
+            for (int pass = 0; pass < 2 && !stack.isEmpty(); pass++) {
+                for (int slot = kind.inputs; slot < items.getSlots() && !stack.isEmpty(); slot++) {
+                    ItemStack there = items.getStackInSlot(slot);
+                    if (pass == 0 && !there.isEmpty() && ItemStack.isSameItemSameComponents(there, stack)) {
+                        int moved = Math.min(stack.getCount(), there.getMaxStackSize() - there.getCount());
+                        if (moved > 0) {
+                            items.setStackInSlot(slot, there.copyWithCount(there.getCount() + moved));
+                            stack.shrink(moved);
+                        }
+                    } else if (pass == 1 && there.isEmpty()) {
+                        items.setStackInSlot(slot, stack.copyAndClear());
+                    }
+                }
+            }
+        }
+        waiting.removeIf(ItemStack::isEmpty);
+        setChanged();
+        return waiting.isEmpty();
+    }
+
+    protected void pushItems() {
+        for (Direction side : Direction.values()) {
+            pushItems(worldPosition, side);
+        }
+    }
+
+    /** Gibt die Ausgabe an den Block neben from ab. */
+    protected final void pushItems(BlockPos from, Direction side) {
+        IItemHandler target = null;
+        for (int slot = kind.inputs; slot < items.getSlots(); slot++) {
+            ItemStack stack = items.getStackInSlot(slot);
+            if (stack.isEmpty()) {
+                continue;
+            }
+            if (target == null) {
+                target = level.getCapability(Capabilities.ItemHandler.BLOCK, from.relative(side), side.getOpposite());
+                if (target == null || level.getBlockEntity(from.relative(side)) instanceof Machine) {
+                    break;
+                }
+            }
+            ItemStack rest = ItemHandlerHelper.insertItemStacked(target, stack.copy(), false);
+            if (rest.getCount() != stack.getCount()) {
+                items.setStackInSlot(slot, rest);
+            }
+        }
+    }
+
+    private void pushEnergy() {
+        for (Direction side : Direction.values()) {
+            if (energy.stored == 0) {
+                return;
+            }
+            IEnergyStorage target = level.getCapability(Capabilities.EnergyStorage.BLOCK, worldPosition.relative(side), side.getOpposite());
+            if (target != null && target.canReceive()) {
+                energy.take(target.receiveEnergy(energy.stored, false), false);
+            }
+        }
+    }
+
+    protected final void sound(Supplier<SoundEvent> sound, float volume, float pitch) {
+        level.playSound(null, worldPosition, sound.get(), SoundSource.BLOCKS, volume, pitch);
+    }
+
+    protected final int scaled(int count) {
+        return Math.max(1, (int) Math.round(count * Config.get(Config.YIELD)));
+    }
+
+    // --- Stufen und Auswahl ---
+
+    public final int tier() {
+        return tier;
+    }
+
+    public final boolean isNextRing(ItemStack stack) {
+        return tier < kind.maxTier && stack.is(ModContent.ring(tier + 1).get());
+    }
+
+    public final void upgrade() {
+        tier++;
+        changed();
+        sound(ModContent.Sounds.UPGRADE, 0.8f, 0.8f + tier * 0.06f);
+        if (level instanceof ServerLevel server) {
+            server.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, worldPosition.getX() + 0.5, worldPosition.getY() + 1.2,
+                    worldPosition.getZ() + 0.5, 40, 0.5, 0.5, 0.5, 0.1);
+        }
+    }
+
+    public final int choice() {
+        return choice;
+    }
+
+    public void choose(int index) {
+        if (index >= 0 && index < options().size() && index != choice) {
+            choice = index;
+            progress = 0;
+            changed();
+        }
+    }
+
+    public void choose(int index, Player player) {
+        choose(index);
+    }
+
+    /** Die Zahl zum Status: die nötige Stufe oder wie viele Rahmenblöcke fehlen. */
+    public int needed() {
+        List<Option> options = options();
+        return status == Status.NEED_TIER && choice < options.size() ? options.get(choice).tier() : 0;
+    }
+
+    protected final boolean choiceLocked() {
+        List<Option> options = options();
+        return choice < options.size() && options.get(choice).tier() > tier;
+    }
+
+    protected final void changed() {
+        setChanged();
+        dirtyForClient = true;
+    }
+
+    // --- Zugriff ---
+
+    /** Alle Maschinen in geladenen Chunks, für die Leitzentrale. */
+    static Stream<Machine> loaded() {
+        return LOADED.stream();
+    }
+
+    public static void clear() {
+        LOADED.clear();
+    }
+
+    @Override
+    public void clearRemoved() {
+        super.clearRemoved();
+        if (level != null) {
+            (level.isClientSide ? SEEN : LOADED).add(this);
+        }
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        LOADED.remove(this);
+        SEEN.remove(this);
+    }
+
+    @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+        LOADED.remove(this);
+        SEEN.remove(this);
+    }
+
+    protected final List<ItemStack> inputs() {
+        return IntStream.range(0, kind.inputs).mapToObj(items::getStackInSlot).toList();
+    }
+
+    public final ItemStackHandler items() {
+        return items;
+    }
+
+    public final IItemHandler automation() {
+        return automation;
+    }
+
+    public final MachineEnergy energy() {
+        return energy;
+    }
+
+    public int energyCapacity() {
+        return kind.capacity(tier);
+    }
+
+    public final int flow() {
+        return flow;
+    }
+
+    public final int progress() {
+        return progress;
+    }
+
+    public final int duration() {
+        return duration;
+    }
+
+    public final Status status() {
+        return status;
+    }
+
+    public final Direction facing() {
+        return getBlockState().getValue(MachineBlock.FACING);
+    }
+
+    public final boolean isUsed() {
+        boolean filled = !waiting.isEmpty() || energy.stored > 0 || tier > kind.minTier || choice != 0 || extra() != 0;
+        for (int i = 0; i < items.getSlots() && !filled; i++) {
+            filled = !items.getStackInSlot(i).isEmpty();
+        }
+        return filled;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new MachineMenu(id, inventory, this);
+    }
+
+    // --- Speichern ---
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("items", items.serializeNBT(registries));
+        tag.putInt("energy", energy.stored);
+        tag.putInt("progress", progress);
+        ListTag list = new ListTag();
+        waiting.forEach(stack -> list.add(stack.save(registries)));
+        tag.put("waiting", list);
+        saveShared(tag);
+    }
+
+    /** Teil, den auch der Client zum Zeichnen braucht. */
+    protected void saveShared(CompoundTag tag) {
+        tag.putInt("tier", tier);
+        tag.putInt("choice", choice);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        tier = Math.clamp(tag.getInt("tier"), kind.minTier, kind.maxTier);
+        choice = tag.getInt("choice");
+        if (tag.contains("status")) {
+            status = Status.values()[tag.getInt("status")];
+        }
+        if (tag.contains("items")) {
+            CompoundTag saved = tag.getCompound("items");
+            // Die Zahl der Fächer gibt die Maschine vor, nicht der Spielstand.
+            saved.putInt("Size", kind.inputs + kind.outputs);
+            items.deserializeNBT(registries, saved);
+        }
+        if (tag.contains("energy")) {
+            energy.stored = tag.getInt("energy");
+            progress = tag.getInt("progress");
+            waiting.clear();
+            tag.getList("waiting", Tag.TAG_COMPOUND).forEach(t -> ItemStack.parse(registries, t).ifPresent(waiting::add));
+        }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        saveShared(tag);
+        tag.putInt("status", status.ordinal());
+        if (kind.inputs > 0) {
+            tag.put("items", items.serializeNBT(registries));
+        }
+        return tag;
+    }
+
+    @Nullable
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** Von außen: hinein nur in die Eingabe, heraus nur aus der Ausgabe. */
+    private final class Automation implements IItemHandler {
+        @Override
+        public int getSlots() {
+            return items.getSlots();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            return items.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            return slot < kind.inputs ? items.insertItem(slot, stack, simulate) : stack;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return slot < kind.inputs ? ItemStack.EMPTY : items.extractItem(slot, amount, simulate);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return items.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return items.isItemValid(slot, stack);
+        }
+    }
+}

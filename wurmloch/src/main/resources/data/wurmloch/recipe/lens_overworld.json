@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "KLR",
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "I": {
+      "item": "minecraft:raw_iron"
+    },
+    "K": {
+      "item": "minecraft:raw_copper"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "minecraft:raw_gold"
+    },
+    "L": {
+      "item": "wurmloch:lens_blank"
+    }
+  },
+  "result": {
+    "id": "wurmloch:lens_overworld",
+    "count": 1
+  }
+}

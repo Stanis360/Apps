@@ -1,0 +1,19 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "tag": "c:dusts/glowstone",
+      "count": 4
+    },
+    {
+      "tag": "c:ingots/osmium",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "mekanism:ingot_refined_glowstone",
+    "count": 4
+  },
+  "tier": 4,
+  "machine": "chemistry_factory"
+}

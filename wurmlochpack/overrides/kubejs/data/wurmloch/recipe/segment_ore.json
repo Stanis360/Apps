@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:nullpoint",
+      "count": 4
+    },
+    {
+      "item": "minecraft:diamond_block",
+      "count": 64
+    },
+    {
+      "item": "minecraft:emerald_block",
+      "count": 32
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 64
+    },
+    {
+      "item": "mekanism:block_osmium",
+      "count": 64
+    }
+  ],
+  "result": {
+    "id": "wurmloch:segment_ore",
+    "count": 1
+  },
+  "energy": 2000000000,
+  "time": 1200,
+  "tier": 6
+}

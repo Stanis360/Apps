@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/collapse_generator"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/collapse_generator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/collapse_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/collapse_generator",
+      "y": 270
+    }
+  }
+}

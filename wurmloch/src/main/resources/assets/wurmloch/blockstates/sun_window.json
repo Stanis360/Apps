@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "wurmloch:block/sun_window"
+    },
+    "facing=east": {
+      "model": "wurmloch:block/sun_window",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "wurmloch:block/sun_window",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "wurmloch:block/sun_window",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CSC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "S": {
+      "item": "wurmloch:shard"
+    }
+  },
+  "result": {
+    "id": "wurmloch:frame_dark",
+    "count": 8
+  }
+}

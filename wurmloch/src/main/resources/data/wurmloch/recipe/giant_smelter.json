@@ -1,0 +1,32 @@
+{
+  "type": "wurmloch:pressing",
+  "ingredients": [
+    {
+      "item": "wurmloch:ring_3",
+      "count": 1
+    },
+    {
+      "item": "wurmloch:stabilizer",
+      "count": 8
+    },
+    {
+      "item": "minecraft:blast_furnace",
+      "count": 8
+    },
+    {
+      "item": "minecraft:magma_block",
+      "count": 64
+    },
+    {
+      "item": "wurmloch:frame_light",
+      "count": 32
+    }
+  ],
+  "result": {
+    "id": "wurmloch:giant_smelter",
+    "count": 1
+  },
+  "energy": 400000,
+  "time": 300,
+  "tier": 3
+}
