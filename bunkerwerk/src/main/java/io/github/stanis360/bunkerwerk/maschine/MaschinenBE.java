@@ -54,7 +54,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
     public final Tanks tanks = new Tanks(2, 2, () -> 8000 * Math.max(1, gleichzeitig() / 2), this::darfHinein, this::setChanged);
     public final Strom strom = new Strom(() -> Math.max(20_000L, 40L * fe() * gleichzeitig()), this::setChanged);
 
-    /** Für Rohre und Trichter: hinein nur in die Eingänge, heraus nur aus den Ausgängen. */
+    /** Für Rohre und Trichter: hinein nur in die Eingänge, heraus nur aus den Ausgängen. Bei fest gewähltem Rezept geht auch heraus, was es nicht braucht. */
     public final IItemHandler anschluss = new IItemHandler() {
         @Override
         public int getSlots() {
@@ -73,7 +73,7 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
 
         @Override
         public ItemStack extractItem(int i, int n, boolean nurProbe) {
-            return i < EIN ? ItemStack.EMPTY : aus.extractItem(i - EIN, n, nurProbe);
+            return i >= EIN ? aus.extractItem(i - EIN, n, nurProbe) : fremd(ein.getStackInSlot(i)) ? ein.extractItem(i, n, nurProbe) : ItemStack.EMPTY;
         }
 
         @Override
@@ -153,6 +153,12 @@ public final class MaschinenBE extends WerksBE implements ICraftingProvider, io.
         }
         RecipeHolder<Rezept> g = level == null ? null : Rezepte.finde(level, gewaehlt);
         return level == null || (g != null ? g.value().ein().stream().anyMatch(z -> z.zutat().test(s)) : Rezepte.braucht(level, art().id(), s));
+    }
+
+    /** Liegt noch von früher da, das fest gewählte Rezept kann damit nichts anfangen. */
+    private boolean fremd(ItemStack s) {
+        RecipeHolder<Rezept> g = s.isEmpty() || level == null ? null : Rezepte.finde(level, gewaehlt);
+        return g != null && g.value().ein().stream().noneMatch(z -> z.zutat().test(s));
     }
 
     /** Ist diese Zutat hier richtig, oder geht es nur auch? Leitungen beliefern zuerst die Maschinen, für die sie der vorgesehene Weg ist. */

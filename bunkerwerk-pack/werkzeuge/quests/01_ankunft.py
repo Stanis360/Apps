@@ -85,9 +85,9 @@ Right-clicking a conduit end switches it: &6automatic, in, out, closed&r. Automa
 
 q("strasse", ("Die erste Straße", "Your First Line"), [Haken(("Aus Erz werden von selbst Barren", "Ore turns into ingots by itself"))],
   ("""Häng Tunnelbohrer, Schwungrad, Brecher, Lichtbogenofen und eine Kiste an dieselbe Leitung. Alle Enden bleiben auf automatisch. Erz geht dann in den Brecher, Bruch in den Ofen, Kohle ins Schwungrad und der Rest in die Kiste.
-Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus der Kiste.""",
+Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus der Kiste. Nimm gleich eine große Truhe, denn ist sie voll, stauen sich auch die Maschinen.""",
    """Put tunnel borer, flywheel, crusher, arc furnace and a chest on the same conduit. Leave all ends on automatic. Ore then goes to the crusher, crushed ore to the furnace, coal to the flywheel and the rest into the chest.
-A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the chest."""),
+A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the chest. Use a large chest from the start, because once it is full the machines back up too."""),
   nach="leitung_mehr", symbol=M + "hopper", lohn=[Item(M + "hopper", 1)])
 
 q("tuer_zerlegen", ("Die erste Tür", "The First Door"), [Fortschritt(B + "halle_zerlegen", ("Halle Zerlegen ist offen", "The Crushing hall is open"))],

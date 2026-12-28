@@ -21,9 +21,9 @@ In its menu you can later choose the depth it should search. That way you get ex
 
 q("m_muehle", ("Mühle", "Mill"), [Item(B + "muehle")],
   ("""Die Mühle mahlt Barren, Kohle und Quarz zu Pulver. Kohlenstaub und Quarzstaub zusammen werden im Lichtbogenofen zu Silizium, das du für das ME-Netz brauchst.
-Sie macht aus einem Knochen auch sechs Knochenmehl.""",
+Hängt sie an derselben Leitung wie die Öfen, dann wähl ihr Rezept im Menü fest. Sonst mahlt sie auch deine frischen Barren.""",
    """The mill grinds ingots, coal and quartz into powder. Coal dust and quartz dust together become silicon in the arc furnace, which you need for the ME network.
-It also turns one bone into six bone meal."""),
+If it shares a conduit with the furnaces, fix its recipe in the menu. Otherwise it also grinds your fresh ingots."""),
   nach="bohrer_tiefer", lohn=[Item(M + "redstone", 4)])
 
 q("silizium", ("Silizium", "Silicon"), [Item("ae2:silicon", 8)],

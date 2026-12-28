@@ -597,7 +597,7 @@
 	"quest.20A2CDAF900AA5C3.quest_desc": [
 		"Put tunnel borer, flywheel, crusher, arc furnace and a chest on the same conduit. Leave all ends on automatic. Ore then goes to the crusher, crushed ore to the furnace, coal to the flywheel and the rest into the chest."
 		""
-		"A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the chest."
+		"A furnace with a fixed recipe smelts only one metal. Build a second one for copper, its recipe needs no blueprint. Take whatever you want to process later out of the chest. Use a large chest from the start, because once it is full the machines back up too."
 	]
 	"quest.20A2CDAF900AA5C3.title": "Your First Line"
 	"quest.210792CE2EF07E20.quest_desc": [
@@ -883,7 +883,7 @@
 	"quest.3CCB80A74AF3DE9A.quest_desc": [
 		"The rolling mill turns each ingot into a plate. From now on you need iron and copper plates all the time."
 		""
-		"It also rolls plates into foil, which matters later for circuit boards."
+		"On a shared conduit it needs a fixed recipe, or it rolls every metal. It also rolls plates into foil, which matters later for circuit boards."
 	]
 	"quest.3CCB80A74AF3DE9A.title": "Rolling Mill"
 	"quest.3CCC10F81AC26DDF.quest_desc": [
@@ -1079,7 +1079,7 @@
 	"quest.4C79CA0C611CDABA.quest_desc": [
 		"The mill grinds ingots, coal and quartz into powder. Coal dust and quartz dust together become silicon in the arc furnace, which you need for the ME network."
 		""
-		"It also turns one bone into six bone meal."
+		"If it shares a conduit with the furnaces, fix its recipe in the menu. Otherwise it also grinds your fresh ingots."
 	]
 	"quest.4C79CA0C611CDABA.title": "Mill"
 	"quest.4CCA551DC7A597AD.quest_desc": [

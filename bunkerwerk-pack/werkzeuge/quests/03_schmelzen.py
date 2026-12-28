@@ -19,9 +19,9 @@ q("plan_schmelzen", ("Bauplan Schmelzen", "Smelting Blueprint"), [Item(B + "baup
 
 q("m_walzwerk", ("Walzwerk", "Rolling Mill"), [Item(B + "walzwerk"), Item(B + "platte_eisen", 16)],
   ("""Das Walzwerk macht aus jedem Barren eine Platte. Eisenplatten und Kupferplatten brauchst du ab jetzt ständig.
-Aus Platten walzt es auch Folie. Die wird später für Leiterplatten wichtig.""",
+An einer gemeinsamen Leitung braucht es ein fest gewähltes Rezept, sonst walzt es jedes Metall. Aus Platten wird hier auch Folie, die ist später für Leiterplatten wichtig.""",
    """The rolling mill turns each ingot into a plate. From now on you need iron and copper plates all the time.
-It also rolls plates into foil, which matters later for circuit boards."""),
+On a shared conduit it needs a fixed recipe, or it rolls every metal. It also rolls plates into foil, which matters later for circuit boards."""),
   nach="plan_schmelzen", lohn=[Item(M + "redstone", 4)])
 
 q("m_drahtzieher", ("Drahtzieher", "Wire Drawer"), [Item(B + "drahtzieher"), Item(B + "draht_kupfer", 24)],

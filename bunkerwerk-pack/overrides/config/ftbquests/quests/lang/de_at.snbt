@@ -597,7 +597,7 @@
 	"quest.20A2CDAF900AA5C3.quest_desc": [
 		"Häng Tunnelbohrer, Schwungrad, Brecher, Lichtbogenofen und eine Kiste an dieselbe Leitung. Alle Enden bleiben auf automatisch. Erz geht dann in den Brecher, Bruch in den Ofen, Kohle ins Schwungrad und der Rest in die Kiste."
 		""
-		"Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus der Kiste."
+		"Ein Ofen mit fest gewähltem Rezept schmilzt nur ein Metall. Bau für Kupfer einen zweiten, das Rezept dafür geht ohne Bauplan. Was du später verarbeiten willst, holst du aus der Kiste. Nimm gleich eine große Truhe, denn ist sie voll, stauen sich auch die Maschinen."
 	]
 	"quest.20A2CDAF900AA5C3.title": "Die erste Straße"
 	"quest.210792CE2EF07E20.quest_desc": [
@@ -883,7 +883,7 @@
 	"quest.3CCB80A74AF3DE9A.quest_desc": [
 		"Das Walzwerk macht aus jedem Barren eine Platte. Eisenplatten und Kupferplatten brauchst du ab jetzt ständig."
 		""
-		"Aus Platten walzt es auch Folie. Die wird später für Leiterplatten wichtig."
+		"An einer gemeinsamen Leitung braucht es ein fest gewähltes Rezept, sonst walzt es jedes Metall. Aus Platten wird hier auch Folie, die ist später für Leiterplatten wichtig."
 	]
 	"quest.3CCB80A74AF3DE9A.title": "Walzwerk"
 	"quest.3CCC10F81AC26DDF.quest_desc": [
@@ -1079,7 +1079,7 @@
 	"quest.4C79CA0C611CDABA.quest_desc": [
 		"Die Mühle mahlt Barren, Kohle und Quarz zu Pulver. Kohlenstaub und Quarzstaub zusammen werden im Lichtbogenofen zu Silizium, das du für das ME-Netz brauchst."
 		""
-		"Sie macht aus einem Knochen auch sechs Knochenmehl."
+		"Hängt sie an derselben Leitung wie die Öfen, dann wähl ihr Rezept im Menü fest. Sonst mahlt sie auch deine frischen Barren."
 	]
 	"quest.4C79CA0C611CDABA.title": "Mühle"
 	"quest.4CCA551DC7A597AD.quest_desc": [
