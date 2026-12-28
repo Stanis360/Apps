@@ -7,7 +7,7 @@ Ein Technik-Pack für Minecraft 1.21.1 mit NeoForge 21.1.265. Die ganze Welt ist
 1. `Bunkerwerk-<Version>.zip` herunterladen und nicht entpacken.
 2. In der CurseForge-App auf „Create“, dann auf „Import“ klicken und die Datei wählen. Die App lädt alle Mods selbst.
 3. Dem Profil 6 bis 8 GB Arbeitsspeicher geben.
-4. Beim ersten Start stellt der Globus im Hauptmenü die Sprache um. Deutsch und Englisch sind vollständig.
+4. Beim ersten Start stellt der Globus im Hauptmenü die Sprache um. Alles Eigene gibt es deutsch und englisch, einzelne fremde Mods nur englisch.
 5. Eine neue Welt anlegen. Das Questbuch liegt im Inventar.
 
 ## Inhalt
