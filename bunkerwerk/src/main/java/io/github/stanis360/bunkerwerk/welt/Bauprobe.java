@@ -10,7 +10,10 @@ import org.jetbrains.annotations.Nullable;
 public final class Bauprobe {
     private Bauprobe() {}
 
+    /** Die Testwelt bleibt zwischen zwei Läufen liegen, darum beginnt der Fortschritt hier von vorn. */
     public static void bauen(ServerLevel l, BlockPos u) {
+        Fortschritt.von(l.getServer()).zuruecksetzen();
+        Bunker.umbauVergessen();
         Bunkerbau.bauen(l, u);
         Fortschritt.von(l.getServer()).ursprung = u;
     }
